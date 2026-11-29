@@ -153,7 +153,7 @@ function fenceBlocks(src: string): Fence[] {
  * Trailing whitespace goes too -- invisible, and Prettier rewrites it per
  * file. What is left is the code, which no translation may touch.
  */
-const fenceBody = (body: string, language: string) =>
+export const fenceBody = (body: string, language: string) =>
   extractComments(body, language)
     .strippedCode.split("\n")
     .map((l) => l.replace(/[ \t]+$/, ""))

@@ -17,6 +17,9 @@ Each fix function is one of:
 | Brand-name mistranslations            | A known garbled brand form listed in `BRAND_GARBLE_CORRECTIONS`         | Only the listed garbles; no ETHGlossary lookup |
 | Code-fence drift                      | Translator put translated text inside ` ```python ` blocks              | Yes (split content / restore code)             |
 | Translated directive comments         | `// SPDX-License-Identifier: MIT` -> `// SPDX-लाइसेंस-पहचानकर्ता: MIT`  | Yes (`restoreDirectiveComments`, from English) |
+| Fence code drifted from English       | Indent lost, a code line swapped, untagged prompt translated            | Yes (`restoreFenceCode`, from English)         |
+| Glossary note pasted into a comment   | `// Когда Аккаунт (A digital identity ...)ы заморожены`                 | Yes (`restoreFenceCode`, English comment)      |
+| Code span in link text translated     | ``[`Cache.sol`](url)`` -> ``[`Kache.sol`](url)``                        | Yes (`restoreLinkTextCode`, from English)      |
 | BiDi corruption                       | RTL languages: Latin tokens followed by punctuation flip direction      | Yes (wrap in `<span dir="ltr">`)               |
 | Backslash escaping                    | Translator inserts backslash before closing HTML tag (`\</strong>`)     | Yes (strip the backslash)                      |
 | Asymmetric backticks                  | `` `code`` `` (single-open, double-close) — exposes raw HTML/JSX to MDX | Yes (rebalance)                                |

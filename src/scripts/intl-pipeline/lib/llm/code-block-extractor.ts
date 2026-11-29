@@ -514,8 +514,9 @@ export function extractComments(
       j++
     }
 
+    // `result` is the line minus any inline `/* */` or one-line docstring it held
     if (!foundComment && !inMultiLineComment) {
-      outputLines.push(line)
+      outputLines.push(result)
     }
   }
 

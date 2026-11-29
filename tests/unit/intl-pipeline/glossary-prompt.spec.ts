@@ -176,6 +176,10 @@ const NOTES: Record<string, Record<string, string>> = {
   ru: {
     "layer 2 (L2)": "Kept entirely lowercased as strictly requested.",
     Teku: "Transliteration of the product name Teku.",
+    // Live notes pasted into PR #19993's code comments (known-patterns 116)
+    "smart contract":
+      "Smart contract -- code deployed on the blockchain. NOT a legal agreement.",
+    MetaMask: "Developer tool or library; kept Latin in technical contexts.",
   },
 }
 
@@ -324,9 +328,61 @@ test.describe("brand and tool names stay Latin (known-patterns 113)", () => {
   test("a note on an entry the pipeline corrected is dropped", async () => {
     const ru = await glossaryFor("ru")
     expect(ru.get("layer 2 (L2)")).toBe("уровень 2 (L2)")
-    expect(ru.get("Teku")).toBe(
-      "Теку (Transliteration of the product name Teku.)"
+    expect(ru.notes.has("layer 2 (L2)")).toBe(false)
+    expect(ru.get("Teku")).toBe("Теку")
+    expect(ru.notes.get("Teku")).toBe(
+      "Transliteration of the product name Teku."
     )
+  })
+
+  test("glossary notes never reach a prompt inside the translation (known-patterns 116)", async () => {
+    const ru = await glossaryFor("ru")
+    const note = NOTES.ru["smart contract"]
+    expect(ru.get("smart contract")).toBe("смарт-контракт")
+
+    // Comment and attribute passes: the term only, no note anywhere
+    const comment = buildCommentPrompt({
+      comments: ["Deploy the smart contract with MetaMask", "address(0)"],
+      languageName: "Russian",
+      glossaryTerms: ru,
+    })
+    expect(comment).toMatch(/- "smart contract" -> "смарт-контракт"\n/)
+    expect(comment).not.toContain("NOT a legal agreement")
+    expect(comment).not.toContain("kept Latin in technical contexts")
+    expect(comment).toContain("`address(0)`, URLs, file names")
+    const attr = buildAttributePrompt(
+      extractAttributeLeaves(`<Card title="Audit a smart contract" />\n`),
+      "ru",
+      ru
+    )
+    expect(attr).toContain(`"smart contract" -> "смарт-контракт"`)
+    expect(attr).not.toContain(note)
+
+    // Main prompts: the note on its own line, outside the quoted translation
+    const incremental = buildIncrementalPrompt({
+      filePath: "x.md",
+      fileType: "markdown",
+      targetLanguage: "ru",
+      languageName: "Russian",
+      sections: [
+        {
+          id: "a",
+          action: "TRANSLATE",
+          content: "Write a smart contract and install MetaMask on L2.",
+        },
+      ],
+      glossaryTerms: ru,
+    })
+    expect(incremental).toContain(
+      `- "smart contract" -> "смарт-контракт"\n  Usage note (guidance only, never write it in the translation): ${note}`
+    )
+    expect(incremental).not.toContain(`смарт-контракт (${note}`)
+    // Names and bare abbreviations keep their as-written suffix, without notes
+    expect(incremental).toMatch(
+      /- "MetaMask" -> "MetaMask" \(English form, Latin script[^\n]*\)\n/
+    )
+    expect(incremental).not.toContain("kept Latin in technical contexts")
+    expect(incremental).toMatch(/- "L2" -> "L2" \(English form, Latin script/)
   })
 
   test("official Chinese brand names keep their glossary forms", async () => {
