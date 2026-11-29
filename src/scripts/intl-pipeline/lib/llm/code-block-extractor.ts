@@ -9,9 +9,11 @@
 
 import { MAX_CHUNK_BYTES } from "../../constants"
 import {
+  DIRECTIVE_COMMENT_RE,
   FENCED_BLOCK_RE,
   fenceLanguage,
   FRONTMATTER_RE,
+  INLINE_CODE_RE,
   PROSE_FENCE_TAGS,
 } from "../shared-patterns"
 
@@ -44,6 +46,9 @@ export interface CodeComment {
 
 const PLACEHOLDER_PREFIX = "<!-- CODE_BLOCK_"
 const PLACEHOLDER_SUFFIX = " -->"
+
+/** Any fence placeholder line a prose reply must keep exactly once. */
+export const CODE_BLOCK_MARKER_RE = /<!-- CODE_BLOCK_\d+ -->/g
 
 function makePlaceholder(index: number): string {
   return `${PLACEHOLDER_PREFIX}${index}${PLACEHOLDER_SUFFIX}`
@@ -121,6 +126,37 @@ export function extractCodeFencesOnly(markdown: string): ExtractionResult {
     prose: restoreCodeBlocks(prose, proseBlocks),
     blocks: blocks.filter((b) => !proseBlocks.includes(b)),
   }
+}
+
+export const inlineCodeTag = (i: number) => `<HTML-PLACEHOLDER-CODE-${i} />`
+const INLINE_CODE_TAG_RE = /<HTML-PLACEHOLDER-CODE-(\d+)\s*\/?>/g
+
+/**
+ * Swap each inline code span outside fences for a numbered placeholder, as the
+ * full path's normalizer does, so the model can't translate or reword code.
+ * `spans[i]` is what tag i stands for.
+ */
+export function liftInlineCode(markdown: string): {
+  prose: string
+  spans: string[]
+} {
+  const spans: string[] = []
+  const lift = (text: string) =>
+    text.replace(INLINE_CODE_RE, (span) => inlineCodeTag(spans.push(span) - 1))
+  let prose = ""
+  let last = 0
+  FENCED_BLOCK_RE.lastIndex = 0
+  for (const m of markdown.matchAll(FENCED_BLOCK_RE)) {
+    prose += lift(markdown.slice(last, m.index)) + m[0]
+    last = m.index + m[0].length
+  }
+  return { prose: prose + lift(markdown.slice(last)), spans }
+}
+
+/** Put lifted spans back; a tag the reply dropped stays lost for the checks to see. */
+export function restoreInlineCode(text: string, spans: string[]): string {
+  if (spans.length === 0) return text
+  return text.replace(INLINE_CODE_TAG_RE, (tag, i) => spans[Number(i)] ?? tag)
 }
 
 /**
@@ -273,7 +309,9 @@ function getCommentSyntax(language: string): CommentSyntax {
  * is not a comment, '#fff' is not a comment).
  *
  * Returns the code with comments replaced by empty lines (preserving
- * line count for reinsertion) and a list of extracted comments.
+ * line count for reinsertion) and a list of extracted comments. Tool
+ * directives (`DIRECTIVE_COMMENT_RE`) count as code: every comment
+ * translation path and the fence-code gate start here.
  */
 export function extractComments(
   code: string,
@@ -304,16 +342,31 @@ export function extractComments(
       if (endIndex >= 0) {
         const endLen = syntax === "js" ? 2 : 3
         multiLineBuffer += "\n" + line.substring(0, endIndex)
-        comments.push({
-          blockIndex: -1, // filled in by caller
-          line: multiLineStart,
-          endLine: i,
-          type: "multi",
-          text: multiLineBuffer.trim(),
-        })
-        // Keep any code after the comment end
-        const rest = line.substring(endIndex + endLen).trim()
-        outputLines.push(rest)
+        const text = multiLineBuffer.trim()
+        // A directive on any line keeps the whole block English; output lines
+        // map 1:1 to input lines, so the span is restored in place
+        if (
+          text
+            .split("\n")
+            .some((l) => DIRECTIVE_COMMENT_RE.test(l.replace(/^\s*\*?/, "")))
+        ) {
+          outputLines.splice(
+            multiLineStart,
+            i - multiLineStart,
+            ...lines.slice(multiLineStart, i)
+          )
+          outputLines.push(line)
+        } else {
+          comments.push({
+            blockIndex: -1, // filled in by caller
+            line: multiLineStart,
+            endLine: i,
+            type: "multi",
+            text,
+          })
+          // Keep any code after the comment end
+          outputLines.push(line.substring(endIndex + endLen).trim())
+        }
         inMultiLineComment = false
         multiLineBuffer = ""
       } else {
@@ -385,6 +438,17 @@ export function extractComments(
         continue
       }
 
+      // A single-line directive stays in the code, comment marker and all
+      if (
+        ((syntax === "js" && ch === "/" && next === "/") ||
+          (syntax !== "js" && ch === "#")) &&
+        DIRECTIVE_COMMENT_RE.test(line.substring(j + (ch === "#" ? 1 : 2)))
+      ) {
+        outputLines.push(result + line.substring(j))
+        foundComment = true
+        break
+      }
+
       // JS-style single-line comment
       if (syntax === "js" && ch === "/" && next === "/") {
         const commentText = line.substring(j + 2).trim()
@@ -407,7 +471,9 @@ export function extractComments(
         if (endIdx >= 0) {
           // Inline multi-line comment
           const commentText = line.substring(j + 2, endIdx).trim()
-          if (commentText) {
+          if (DIRECTIVE_COMMENT_RE.test(commentText)) {
+            result += line.substring(j, endIdx + 2)
+          } else if (commentText) {
             comments.push({
               blockIndex: -1,
               line: i,

@@ -1,9 +1,14 @@
 import * as fs from "fs"
 import * as path from "path"
 
+import { getCommentSyntax } from "./lib/llm/code-block-extractor"
 import {
   CODE_SPLIT_RE,
+  DIRECTIVE_LINE_RE,
   FENCE_SPLIT_RE,
+  FENCED_BLOCK_RE,
+  fenceLanguage,
+  PROSE_FENCE_TAGS,
   proseLineMask,
   replaceOutsideInlineCode,
 } from "./lib/shared-patterns"
@@ -60,6 +65,7 @@ const BLOCK_MDX_COMPONENTS = [
   "InfoBanner",
   "Tabs",
   "TabItem",
+  "Flowchart",
 ]
 
 function listFiles(
@@ -108,10 +114,8 @@ const COMMON_SPELLING_MISTAKES = [
 const CASE_SENSITIVE_SPELLING_MISTAKES = ["Metamask", "Github"]
 
 /**
- * Locales that use non-Latin scripts and require transliteration of brand names.
- * For these languages, brand names should be transliterated into the target script,
- * NOT kept in Latin. The sanitizer should NOT revert transliterated brands to English.
- * Locales that use non-Latin scripts for brand name transliteration.
+ * Non-Latin-script locales: author names are transliterated there, and the
+ * brand-count warning is skipped (see fixProtectedBrandNames).
  */
 const TRANSLITERATION_LOCALES = new Set([
   "hi",
@@ -131,9 +135,9 @@ const TRANSLITERATION_LOCALES = new Set([
 
 /**
  * Brand names that should NEVER be translated in ANY language.
- * These are proper nouns - programming languages, companies, products.
- * For Latin-script languages: must stay in English.
- * For non-Latin-script languages: must be TRANSLITERATED (phonetic), not translated.
+ * These are proper nouns - programming languages, companies, products. They
+ * stay in Latin script in every locale (known-patterns 113), except Ethereum
+ * and Bitcoin, which follow the glossary.
  */
 const PROTECTED_BRAND_NAMES = [
   // Programming languages
@@ -719,6 +723,55 @@ function fixTickerTranspositions(content: string): {
 }
 
 /**
+ * Restore capitals on digit-bearing acronyms (L1, L2s, ERC20) that English
+ * writes in capitals and never in lower case (known-patterns #53, #111).
+ */
+function fixLowercasedAcronyms(
+  translated: string,
+  english: string
+): { content: string; fixCount: number } {
+  const lowerRe = (acronym: string) =>
+    new RegExp(
+      `(?<![A-Za-z0-9_/#.={"\\-])${escapeRegex(acronym.toLowerCase())}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
+      "g"
+    )
+  const englishProse = english
+    .split(CODE_SPLIT_RE)
+    .filter((_, i) => i % 2 === 0)
+    .join("\n")
+  const acronyms = [
+    ...new Set(
+      [
+        ...englishProse.matchAll(
+          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*)s?(?![A-Za-z0-9])/g
+        ),
+      ].map((m) => m[1])
+    ),
+  ].filter((acronym) => !lowerRe(acronym).test(englishProse))
+
+  let fixCount = 0
+  const parts = translated.split(CODE_SPLIT_RE)
+  for (let i = 0; i < parts.length; i += 2) {
+    for (const acronym of acronyms) {
+      parts[i] = parts[i].replace(lowerRe(acronym), (_, plural) => {
+        fixCount++
+        return acronym + plural
+      })
+    }
+    // ETHGlossary's `layer 2 (l2)` entries inject the parenthetical even where
+    // English has no acronym; a lowercase one is never right.
+    parts[i] = parts[i].replace(
+      /([(（])l([1-3])([)）])/g,
+      (_, open, n, close) => {
+        fixCount++
+        return `${open}L${n}${close}`
+      }
+    )
+  }
+  return { content: parts.join(""), fixCount }
+}
+
+/**
  * Fix case-sensitive brand capitalization mistakes.
  *
  * Maps wrong-case variants to canonical forms. Skips URLs (github.com etc.)
@@ -926,12 +979,9 @@ function fixProtectedBrandNames(
     )
   }
 
-  // Warn: Brand names with count mismatches in body content
-  // SKIP for non-Latin locales -- brands are transliterated, won't match Latin regex
-  if (isTranslitLang) {
-    // For transliteration languages, brand count mismatches are expected
-    // (brands appear in native script, not Latin). No warnings needed.
-  } else {
+  // Off for non-Latin locales: older pages there transliterate brands, so it
+  // floods (counts in the sanitizer reference doc)
+  if (!isTranslitLang) {
     for (const brand of PROTECTED_BRAND_NAMES) {
       const brandRegex = new RegExp(`\\b${escapeRegex(brand)}\\b`, "g")
       const inEnglish = englishContent.match(brandRegex)
@@ -1241,6 +1291,69 @@ function warnCodeFenceContentDrift(
   }
 
   return warnings
+}
+
+/**
+ * Backstop for known-patterns 114: restore translated directive comment lines
+ * from the English fence with the same index, language and line position.
+ */
+function restoreDirectiveComments(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const englishFences = [...englishContent.matchAll(FENCED_BLOCK_RE)]
+  const fences = [...content.matchAll(FENCED_BLOCK_RE)]
+  if (englishFences.length !== fences.length) return { content, fixCount: 0 }
+
+  let fixCount = 0
+  let out = ""
+  let last = 0
+  fences.forEach((fence, i) => {
+    const english = englishFences[i]
+    const body = fence[4]
+    const englishBody = english[4]
+    // Empty fences match the regex's second alternative (groups 5-7)
+    const language = fenceLanguage(english[3] ?? english[7] ?? "")
+    if (
+      body === undefined ||
+      englishBody === undefined ||
+      fenceLanguage(fence[3] ?? fence[7] ?? "") !== language ||
+      PROSE_FENCE_TAGS.has(language)
+    ) {
+      return
+    }
+    const lines = body.split("\n")
+    const englishLines = englishBody.split("\n")
+    if (lines.length !== englishLines.length) return
+    const directiveRe =
+      getCommentSyntax(language) === "js"
+        ? DIRECTIVE_LINE_RE.js
+        : DIRECTIVE_LINE_RE.hash
+    englishLines.forEach((englishLine, ln) => {
+      const directive = englishLine.match(directiveRe)
+      const line = lines[ln]
+      if (!directive || !line.startsWith(directive[1])) return
+      // A `/* directive */` may be followed by a translated comment: restore only up to `*/`
+      const close = directive[1].endsWith("/*")
+        ? englishLine.indexOf("*/", directive[1].length)
+        : -1
+      let restored = englishLine
+      if (close >= 0) {
+        const ownClose = line.indexOf("*/", directive[1].length)
+        if (ownClose < 0) return
+        restored = englishLine.slice(0, close + 2) + line.slice(ownClose + 2)
+      }
+      if (restored === line) return
+      lines[ln] = restored
+      fixCount++
+    })
+    const restored = lines.join("\n")
+    if (restored === body) return
+    const bodyStart = fence.index + fence[0].indexOf("\n") + 1
+    out += content.slice(last, bodyStart) + restored
+    last = bodyStart + body.length
+  })
+  return { content: out + content.slice(last), fixCount }
 }
 
 /**
@@ -3546,9 +3659,12 @@ function escapeMdxAngleBrackets(content: string): {
  * Restore a dropped `</p>` closing tag on a single-line block paragraph.
  * Translation sometimes drops the closing `</p>` (e.g. inside `<AlertContent>`),
  * leaving an unclosed `<p>` that breaks MDX. Uses a conservative heuristic to
- * avoid touching genuinely multi-line `<p>...</p>` blocks: only appends `</p>`
- * when the next non-blank line begins with another tag (`<`), which means the
- * paragraph text could not legitimately continue there. Skips fenced code.
+ * avoid touching genuinely multi-line `<p>...</p>` blocks: the `<p>` line must
+ * carry text, the next non-blank line must open another `<p>` or a component,
+ * or close something other than the paragraph, and no `</p>` may follow before
+ * a blank line or the next `<p>`. A bare `<p>` opens a block, and a line
+ * starting with `<a>` or `<Emoji />` can continue the paragraph (a language
+ * that puts the link first). Skips fenced code.
  */
 function fixUnclosedParagraphTags(content: string): {
   content: string
@@ -3571,6 +3687,7 @@ function fixUnclosedParagraphTags(content: string): {
 
     const trimmed = line.trim()
     if (!/^<p(\s|>)/.test(trimmed)) continue
+    if (!trimmed.replace(/^<p(\s[^>]*)?>/, "").trim()) continue
 
     const opens = (line.match(/<p(\s|>)/g) || []).length
     const closes = (line.match(/<\/p>/g) || []).length
@@ -3582,12 +3699,19 @@ function fixUnclosedParagraphTags(content: string): {
     if (j >= lines.length) continue
     const nextTrimmed = lines[j].trim()
 
-    // Only restore if the next line starts a tag — prose continuation would
-    // mean this is a legitimate multi-line paragraph and we must not touch it.
-    if (nextTrimmed.startsWith("<")) {
-      lines[i] = line + "</p>"
-      fixCount++
+    if (!/^(<\/(?!p>)|<p(\s|>)|<[A-Z])/.test(nextTrimmed)) continue
+    let closed = false
+    for (let k = j; k < lines.length; k++) {
+      const next = lines[k].trim()
+      if (!next || /^<p(\s|>)/.test(next)) break
+      if (next.includes("</p>")) {
+        closed = true
+        break
+      }
     }
+    if (closed) continue
+    lines[i] = line + "</p>"
+    fixCount++
   }
 
   return { content: lines.join("\n"), fixCount }
@@ -5014,6 +5138,14 @@ function processMarkdownFile(
     content = brandResult.content
     issues.push(...brandResult.warnings)
 
+    const acronymResult = fixLowercasedAcronyms(content, englishMd)
+    if (acronymResult.fixCount > 0) {
+      issues.push(
+        `Restored capitals on ${acronymResult.fixCount} lowercased acronym(s)`
+      )
+    }
+    content = acronymResult.content
+
     // Restore abbreviations stripped from parentheses
     const abbrevResult = restoreStrippedAbbreviations(content, englishMd)
     if (abbrevResult.content !== content) {
@@ -5080,6 +5212,11 @@ function processMarkdownFile(
     // Warn on punctuation-only headings (dropped translation text)
     const punctuationHeadingWarnings = warnPunctuationOnlyHeadings(content)
     issues.push(...punctuationHeadingWarnings)
+
+    applyFix(
+      () => restoreDirectiveComments(content, englishMd),
+      (n) => `Restored ${n} translated directive comment(s) in code fences`
+    )
 
     // Warn on code fence content drift (translated code blocks)
     const codeFenceWarnings = warnCodeFenceContentDrift(content, englishMd)
@@ -5233,6 +5370,11 @@ function processMarkdownFile(
  * The app expects the English key name. This function compares each
  * translated JSON value against its English counterpart and restores
  * the original placeholder names.
+ *
+ * Only names English doesn't have are renamed, to the English names the value
+ * lacks. A value whose names all exist in English is left alone: languages
+ * reorder arguments ("{name}'s screenshot {index}"), and renaming by position
+ * would swap them.
  */
 function fixTranslatedJsonPlaceholders(
   translatedJson: string,
@@ -5262,21 +5404,22 @@ function fixTranslatedJsonPlaceholders(
     const trPlaceholders = trObj[key].match(/\{[a-zA-Z_]\w*\}/g)
     if (!trPlaceholders || trPlaceholders.length === 0) continue
 
-    // If counts match but names differ, map by position
-    if (enPlaceholders.length === trPlaceholders.length) {
-      let val = trObj[key]
-      let changed = false
-      for (let j = 0; j < enPlaceholders.length; j++) {
-        if (trPlaceholders[j] !== enPlaceholders[j]) {
-          val = val.replace(trPlaceholders[j], enPlaceholders[j])
-          changed = true
-        }
-      }
-      if (changed) {
-        trObj[key] = val
-        fixCount++
-      }
-    }
+    if (enPlaceholders.length !== trPlaceholders.length) continue
+    const count = (names: string[], name: string) =>
+      names.filter((p) => p === name).length
+    const unknown = [...new Set(trPlaceholders)].filter(
+      (p) => !enPlaceholders.includes(p)
+    )
+    const missing = [...new Set(enPlaceholders)].filter(
+      (p) => count(trPlaceholders, p) < count(enPlaceholders, p)
+    )
+    if (unknown.length === 0 || unknown.length !== missing.length) continue
+    const rename = new Map(unknown.map((p, j) => [p, missing[j]]))
+    trObj[key] = trObj[key].replace(
+      /\{[a-zA-Z_]\w*\}/g,
+      (p) => rename.get(p) ?? p
+    )
+    fixCount++
   }
 
   if (fixCount === 0) return { content: translatedJson, fixCount }
@@ -5313,6 +5456,34 @@ function convertSpansToJsonBidi(content: string): {
     return `\u2066${inner}\u2069`
   })
   return { content: fixed, fixCount }
+}
+
+/** fixLowercasedAcronyms per value, against the same key's English */
+function fixJsonLowercasedAcronyms(
+  translatedJson: string,
+  englishJson: string
+): { content: string; fixCount: number } {
+  let trObj: Record<string, unknown>
+  let enObj: Record<string, unknown>
+  try {
+    trObj = JSON.parse(translatedJson)
+    enObj = JSON.parse(englishJson)
+  } catch {
+    return { content: translatedJson, fixCount: 0 }
+  }
+
+  let fixCount = 0
+  for (const [key, value] of Object.entries(trObj)) {
+    const enVal = enObj[key]
+    if (typeof value !== "string" || typeof enVal !== "string") continue
+    const result = fixLowercasedAcronyms(value, enVal)
+    if (result.fixCount === 0) continue
+    trObj[key] = result.content
+    fixCount += result.fixCount
+  }
+
+  if (fixCount === 0) return { content: translatedJson, fixCount }
+  return { content: JSON.stringify(trObj, null, 2) + "\n", fixCount }
 }
 
 function processJsonFile(
@@ -5380,6 +5551,16 @@ function processJsonFile(
       content = punctResult.content
       issues.push(
         `Replaced ${punctResult.fixCount} CJK ideographic full stop(s) with locale-appropriate punctuation`
+      )
+    }
+  }
+
+  if (englishContent) {
+    const acronymResult = fixJsonLowercasedAcronyms(content, englishContent)
+    if (acronymResult.fixCount > 0) {
+      content = acronymResult.content
+      issues.push(
+        `Restored capitals on ${acronymResult.fixCount} lowercased acronym(s)`
       )
     }
   }
@@ -5821,6 +6002,8 @@ export const _testOnly = {
   removeStaleComponents,
   fixBlockComponentLineBreaks,
   fixTickerTranspositions,
+  fixLowercasedAcronyms,
+  fixJsonLowercasedAcronyms,
   fixBrandCapitalization,
   fixMisplacedBacktickAroundJsxFragment,
   escapeMdxAngleBrackets,
@@ -5850,6 +6033,7 @@ export const _testOnly = {
   fixCrowdinSplitBackticks,
   restoreDroppedBackslashEscapes,
   fixCollapsedComponentLineBreaks,
+  restoreDirectiveComments,
   // Warnings
   warnPunctuationOnlyHeadings,
   fixBackslashBeforeClosingTag,

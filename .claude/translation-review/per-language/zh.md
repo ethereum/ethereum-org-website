@@ -1,5 +1,35 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX; emphasis flanking not re-checked beyond the changed lines read).
+
+Fixed (critical): transliterated names on changed lines restored to Latin with CJK spacing (Nethermind, Reth, Besu, Erigon, Lighthouse, Lodestar, Prysm, MetaMask; ~28 lines; `X (Latin)` hybrids collapsed; `Go以太坊 (Geth)` to `Geth`/`Go Ethereum`); `最大可提取价值 (MEV)` to `MEV` (2); `卡佩拉 (Capella)` to `Capella` (3, matches line 216); added `一层网络 (L1)` / `（二层网络 (L2)）` in ethrex reduced to bare `L1`/`L2`.
+Open: `Gas`/`gas` casing mixed; `斑点` for blob (glossary); 100+ untouched lines still transliterate client names (`尼姆巴斯`, `普莱斯姆`, `泰库`); English typo `Dankrad Fiest` not present in zh text.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 72 md pages + 19 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~45 JSON keys, plus scripted sweeps (emphasis flanking clean, no U+3002/U+2060 issues).
+
+Fixed (critical): transliterated tool names on changed md lines restored to Latin with CJK spacing (Slither, Echidna, Uniswap, Reth, Erigon, Besu, Nethermind; 20 lines in archive-nodes, secure-development-workflow, smart-contract-security-guidelines, security, testing, dapps, rust); `以太坊虚拟机 (EVM)` over bare `EVM` (rust, security-guidelines); contributing `新译者的用户引导` (user onboarding) to `入门引导`.
+Open: `斑点` for blob follows ETHGlossary but reads as "spots" (glossary); `Reth`/`瑞斯` gloss hybrid kept in rust; `二层网络 (L2)` / bare `L2` mixed within pages (dev had `(l2)`); `您`/`你` mix in bug-bounty and secure-development-workflow; `gas 上限` lowercase.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.3/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical; full-width punctuation clean, no `**` flanking cases. Open: `gas 上限` lowercase beside `Gas` in `base-fee-label-limit`/`base-fee-description`; `node-clients-network-engine` is `Engine API` while its siblings use `引擎 API`.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: new account strings use `你`, new page-start strings use `您` (both already mixed on dev).
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: optimistic rollup to 乐观 Rollup x5, two CJK emphasis-flanking defects (strong tags), plus one in verifying. Open: lone 您 in pos, 先决 vs 前提条件, API over-expansion, leaked English glosses in portal-network, Blob vs 斑点.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.7/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: peer-das caption swap, shuangqian for equivocation, youxianfei. Open: di N bu vs buzhou N, plate three ways, custody tuoguan vs baoguan.
+
 > **PR:** #18418 (intl/pending-dev)
 > **Date:** 2026-06-16
 > **Quality Score:** 9.6/10
@@ -190,3 +220,16 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 **Open / notes:**
 
 - echidna title dropped the Latin `(Echidna)` gloss; glossary-correct, but the tool name now appears nowhere in prose while users type `echidna` -- glossary follow-up
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Spaces added around restored spans, as dev had.
+
+**Open / notes:**
+
+- API re-expanded on L21.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

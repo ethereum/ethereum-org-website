@@ -1,5 +1,48 @@
 # French (fr) Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 markdown files, changed lines; 7 diffs read in full (ethash, data-structures x3, frameworks, run-a-node, transactions) plus statelessness and privacy.
+
+**Fixed in this branch (7 critical, #112):** patricia-merkle-trie `interface de programmation d'application (API) JSON-RPC` -> `API JSON-RPC`; run-a-node `Processeur (CPU)` -> `CPU` (2 bullets); ethrex `couche 1 (L1)` / `couche 2 (L2)` -> `L1` / `(L2)`; statelessness `couche 1 (L1)` -> `verification L1` and `organisation autonome decentralisee (DAO)` -> `DAO`; privacy `organisations autonomes decentralisees (DAO)` -> `DAO`.
+
+**Open:** storage slot rendered `creneau` (ETHGlossary `slot` = `creneau` is the consensus-slot sense; `emplacement de stockage` reads better, dev already used `creneau de stockage` x2); `(PBS)` appended to `separation proposant-constructeur` (3 sites); patricia-merkle-trie last link text `Understanding the Ethereum trie` left in English (dev identical).
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 9.2/10
+Scope: 72 markdown pages + 20 JSON namespaces (incremental updates, dev-tools descriptions); 7 markdown diffs read in full, about 150 JSON keys sampled; scripted sweeps clean for U+3002/U+2060/foreign script; verify-structure: no new errors (`data-and-analytics` heading-count is on dev; 19 img-alt-untranslated warnings).
+
+**Fixed in this branch (about 31 sites):**
+
+- Long form added where English is bare `L1`/`L2` (known-patterns #112; the JSON fix pass did not cover markdown): `couche 1 (L1)`/`couche 2 (L2)` -> `L1`/`L2`/`la L1` in zkevm (8 lines), bridges, developers/docs/bridges (2), roadmap/security:104, zero-knowledge-proofs:103, social-networks:62, fusaka (4), dencun (4 sites), community/research (3), plus JSON `page-resources` gas-ethgastracker/gas-l2fees, `page-organizations-enterprise-privacy-compliance-description`, `tool-ethskills-description`. Where English says "layer 2"/"layer 1" the glossary form `couche 2 (L2)` was kept.
+- `dapp` spelled out where English is bare: bridges:47, `tool-ethskills-description` (also `DeFi`), glossary `transaction-fee-definition` (matches the tooltip file).
+- Glossary EOA: roadmap/security:78 `comptes détenus par des externes` -> `comptes détenus en externe`.
+
+**Open (native call needed):**
+
+- `shielded-pool-term`: `Réserve protégée` in glossary-tooltip vs `Pool masqué` in glossary (same term, two renderings).
+- community/research:173 `ponts de garde` for custodial bridges (carried from #19034).
+- contributing/index.md:28 `technologies sanctuaires` is a literal calque of "sanctuary technologies".
+- single-slot-finality title and `page-roadmap-single-slot-finality-title` `Finalité à slot unique` vs glossary `créneau` (pre-existing on dev).
+- gasper: `réduction` used for slashing alongside `sanctionné` (pre-existing mix).
+
+**Notes:** tu/vous consistent (vous), guillemets and French colon spacing intact, components (`GasperFinalityDiagram`, `VaultDepositDiagram`, ...) restored, tool and brand names stay Latin (RedStone Oracles, Band Protocol, UMA Oracle restored from translated forms).
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: 35 values with `(l1)`/`(l2)` and bare `la l1` uppercased.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.5/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: EOA comptes detenus en externe (optimistic-rollups L189). Open: gossip rendered potins, parenthetical English glosses in portal-network, sanctionne/reduction slashing mix.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 9.0/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: gas inline code, choix de fourche, frais de priorite, creneaux. Open: `creneau de stockage` for storage slot (native call), Engine API vs API Engine.
+
 ## PR #18942 (intl/pending-dev) -- 2026-08-05 -- Score 9.0/10
 Scope: accounts `CREATE2` + `page-app-descriptions`/`page-apps`/`page-developers-tools-descriptions`/`page-values`.
 
@@ -157,3 +200,16 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 
 - echidna:340 glossary `annuler` for revert reads as overflows being "cancelled" (L415/L422 unchanged, same issue) -- native call (#96)
 - ABI/EVM spelled out (#80)
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.6/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Glossary: `frais maximums` -> `frais maximum` (gas L87, L89).
+
+**Open / notes:**
+
+- `suite a un bloc plein` reverses "preceding" (gas:73, dev had `avant`); `telugu` -> `telougou`; `supplement` for tip.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

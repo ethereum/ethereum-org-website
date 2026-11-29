@@ -1,5 +1,47 @@
 # Brazilian Portuguese (pt-br) Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 9.1/10
+Scope: 15 markdown files, changed lines; 6 diffs read in full (ethash, data-structures x3, frameworks, transactions), sweeps over all 15.
+
+**Fixed in this branch (3 critical, #112):** ethrex `camada 1 (L1)` / `(camada 2 (L2))` -> `L1` / `(L2)`; privacy `organizacao autonoma descentralizada (DAO)` -> `DAOs`; frameworks Tenderly `experiencia do usuario (UX) de dapps` -> `UX de dapps`.
+
+**Open:** `taxas de gas` vs `gas` mixed in transactions (dev has both); `(PBS)` not added in pt-br statelessness.
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.8/10
+Scope: 71 markdown pages + 19 JSON namespaces (incremental updates, changed lines only; sampled ~25 pages and all JSON diffs). 3 critical, 0 build-breakers; verify-structure errors (data-and-analytics heading-count, anatomy python fences, erc-4626 heading-count) all pre-exist on dev.
+
+**Fixed in this branch:**
+
+- Bare `gas` -> `gás` (glossary): intro-to-ethereum description, `learn-quizzes.json` gas-2-c-explanation (`economizar no gás`), `page-resources.json` ethgastracker (`preços do gás`)
+- `glossary.json` `shielded-pool-term` `Pool blindada` -> `Pool blindado` (matches glossary-tooltip and the `pools blindados` tree form)
+
+**Open (native call needed):**
+
+- `glossary.json` byzantium-fork-definition `o EIP-649` (masculine) vs the tree's `a EIP`
+- bridges docs `podem fazer bridge entre eles` (glossary lists `fazer bridge` as a note-level alternative to `transferir via ponte`)
+- `page-get-eth-p2p-trusted-desc` mixes `Concordem` (plural) with `compartilhe`/`pague` (singular)
+- `Ethereum` gender drifts (`da Ethereum` in fusaka description vs `do Ethereum` elsewhere)
+- 19 untranslated image alts (pre-existing; verify-structure `img-alt-untranslated`)
+
+**Notes:**
+
+- No U+3002, U+2060 or foreign-script hits. No added long-form acronym expansions (`camada 2 (L2)` is the glossary form with capitals restored). Tool names (ETHBEAT, Lodestar, Slither, Echidna) stay Latin.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.1/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `Maquina Virtual Ethereum (EVM)` expanded in 16 dev-tools values where English has bare `EVM` (#112); `bond` kept English in labels.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.9/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: bare gas to gas accent forms across 3 files, proposer compound propositores. Open: slashed left English, L1/L2 casing, Juntas agreement, frontmatter tag accent.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 9.0/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: buscadores, taxas de prioridade, escolha de fork, penalizacoes, verkle inline code. Open: plural participle in vault key, `Mesma origem`, acronym over-expansion.
+
 ## PR #18942 (intl/pending-dev) -- 2026-08-05 -- Score 9.4/10
 Scope: accounts `CREATE2` + `page-app-descriptions`/`page-apps`/`page-developers-tools-descriptions`/`page-values`.
 
@@ -155,3 +197,16 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 **Open / notes:**
 
 - Unchanged frontmatter tag `"tes"` (truncated `testes`) in both files -- not fixed, out of scope
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.4/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Bare `gas` -> `gás` on 6 lines (gas L32, L34, L40, L54, L56, table headers); API acronym shortened on translation-program L9, L21.
+
+**Open / notes:**
+
+- Lines this PR did not change (L16-L26) still use `gas`; the glossary says `gás` for the bare term, compounds stay `taxa de gas`.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

@@ -1,5 +1,40 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.4/10
+Scope: 15 markdown pages, changed lines only; read 8 diffs (nodes-and-clients, run-a-node, transactions, merge, privacy, supply, statelessness, patricia) plus scripted sweeps. No JSON in this PR. U+3002/U+2060/foreign-script/SPDX/untranslated sweeps clean.
+
+Fixed (critical): client names Latin in run-a-node table/notes (`बेसू/एरिगॉन/गेथ/नेदरमाइंड/रेथ`, suffix spaced: `Geth चा`) and nodes-and-clients table rows, `टर्बो-गेथ (Turbo-Geth)`, Erigon/Lodestar paragraphs and link text, nodes-as-a-service `बेसू` L225 and `लाइटहाऊस` L101; `जेसॉन-आरपीसी` -> JSON-RPC (patricia, statelessness); `व्हॅलिडेटर्स` -> glossary `प्रमाणक` (statelessness 4, supply 6; same on dev, tree uses प्रमाणक in 90 files).
+
+Open (warnings): `मुख्यनेट` (glossary) in the nodes-and-clients table vs `मेननेट` in merge description (`इथरियम मेननेट`); `स्तर २` Devanagari numerals on changed lines (merge, privacy, nodes-and-clients, run-a-node; locale-wide, needs a separate sweep per the #18942 note); added Latin glosses `(post-merge)`, `(path-based)`, `(production-ready)`, `(implementation)`; `WEI`/`1ETH`/`1e+18wei` spacing and case in transactions `value` line; `ॲप्लिकेशन प्रोग्रामिंग इंटरफेस` expansion kept (mr allows first mention); `खाजगी लेखन` for "private writes" reads as private writing.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.3/10
+Scope: 91 mr files (71 markdown incremental updates, 20 JSON namespaces, 486 changed keys incl. dev-tools descriptions); sampled 20+ markdown diffs and ~100 JSON keys; scripted placeholder/tag/href/key-order check over all changed keys (clean) and anchor/component/fence check over all md (only pre-existing missing `{#mobula}`/`{#envio}` headings in data-and-analytics).
+
+Fixed: `SPDX-License-Identifier` translated inside two Solidity code blocks (interact-with-other-contracts-from-solidity, now restored); light-clients dropped the Latin `(Lodestar)/(Helios)/(Geth)/(Nimbus)` parentheticals dev had and swapped `सहमती` -> `एकमत` for consensus client (both reverted); `Slither` -> Latin on 4 changed lines of secure-development-workflow, `Erigon, Nethermind` (node-architecture) and `Reth` (rust) Latin; devcon-mumbai video keeps `डेवकॉन` (known-patterns #74 resolved form; dev still had Latin); storage `डिप्लॉय` -> `प्रस्थापित` (glossary); `शिल्डेड` -> `शील्डेड` in glossary-tooltip to match glossary.json; AaveKit left as is (see below).
+
+Open (native call / glossary-driven):
+
+- ETHGlossary mandates Devanagari for `Aave` (`आवे`), `Polygon`, `Chainlink`, `Uniswap`, `JSON-RPC` (`जेसॉन-आरपीसी`), `Lodestar/Nimbus/Teku/Prysm/Nethermind/Besu/Erigon/Reth` and `OpenZeppelin` (`ओपनझेपलिन`), which conflicts with the Latin-for-dev-tools policy; dev-tools descriptions (`tool-aavekit-description` x4 `आवे`, `tool-bankr-skills-description`, 8 `जेसॉन-आरपीसी`) and prose such as `स्लिदर` (2 unchanged lines in secure-development-workflow), `एरिगॉन/रेथ/गेथ/बेसू` (archive-nodes) follow it.
+- Glossary splits `इथरियम व्हर्च्युअल मशीन (EVM)` (roadmap/security, rust SputnikVM, Moralis) vs `इथेरियम` everywhere else; EVM long-form added on first mention (allowed for mr) plus `इथरियम सुधारणा प्रस्ताव` in eips description.
+- Pipeline adds Latin glosses beside already-translated terms (`(import)`, `(inherit)`, `(revert)`, `(consensus)`, `(canonical)`, `(epoch-boundary)`, `(externally owned accounts)`) in anatomy, gasper, roadmap/security; harmless but noisy.
+- `स्तर २ (L2)` Devanagari numeral split continues (see #53); `स्तर २ (L2)s` in `tool-drpc-description`; `कॉइनबेस् चे` (stray space) in `tool-base-account-sdk-description`.
+- `एकमत` vs `सहमती` vs `एक्झिक्यूशन` mixed for consensus/execution in tool descriptions; `उघडपणे` ("openly governed") in about description recalls the #48 `उघडपणा` issue; `निर्देशांक` for "index" in dencun.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: 37 values `(l1)`/`(l2)` uppercased. Open: `इथेरियम` vs `इथरियम मेननेट` split comes from the glossary.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.4/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: execution client x4 reverted to glossary form, epoch to parva, deployed to prasthapit x4, actors as performers, high-volume as aawaj, builder. Open: computed as mojlele (measured), state root as mool, l1 numeral.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.4/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: two placeholder swaps, builder, deploy, checkpoint, execution/consensus client, equivocation, contract. Open: fork choice spelling variants, scenario, mnemonic.
+
 ## PR #18942 (intl/pending-dev) -- 2026-08-05 -- Score 8.4/10
 Scope: accounts `CREATE2` + `page-app-descriptions`/`page-apps`/`page-developers-tools-descriptions`/`page-values`.
 
@@ -195,3 +230,15 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 
 - multi-client fully re-registered toward English loanwords (`लोकल`, `टेस्ट करावे`) although only sections changed -- native call
 - ABI/EVM spelled out (#80); echidna:747 same relative-clause issue as hi
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+
+**Open / notes:**
+
+- API over-expanded; translation-program:29 softened to "one way".
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

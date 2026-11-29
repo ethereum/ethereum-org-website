@@ -1,5 +1,61 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.2/10
+Scope: 16 md pages (ethash, data-structures trio, frameworks, nodes-and-clients index/nodes-as-a-service/run-a-node, transactions, glossary, merge, privacy, statelessness, verkle-trees, supply), changed lines only; all diffs read. Sweeps clean (U+3002/U+2060/CJK, SPDX, isolates, span balance, Eastern-Arabic digits in identifiers) apart from below.
+
+**Fixed in this branch:**
+
+- English dates in `<span dir="ltr">`/isolates: merge:3 (`September 2022`), statelessness:10/33/91 (`September 2026`, `July 2025` x2), run-a-node:104-105 (`September 2026`, `July 2023`) -> `ستمبر`/`جولائی`.
+- NaaS:288 `⩽ 1 sec` unit left English in the span -> `<span dir="ltr">⩽ 1</span> سیکنڈ`.
+- Expansions of bare English acronyms (#112): `ایتھیریم ورچوئل مشین (EVM)` x2 (nodes-and-clients), `تھرڈ پارٹی ایپلیکیشن پروگرامنگ انٹرفیس (API)` and `پبلک ... (API)` (nodes-and-clients:124,126), `زیادہ سے زیادہ قابل اخراج قدر (MEV)` x4 (merge, nodes-and-clients) -> bare/dev forms.
+- Tools re-transliterated on changed lines -> Latin (#113): OpenZeppelin SDK (frameworks:109), Geth in patricia-merkle-trie, NaaS:225 (Geth/Besu), run-a-node size table and notes, nodes-and-clients client tables and ~14 paragraph lines (Geth, Besu, Erigon, Nethermind, Reth, Lighthouse, Lodestar, Nimbus, Prysm, Teku).
+
+**Open (warnings):**
+
+- nodes-and-clients tables now carry `Mainnet, Sepolia, Hoodi` / `Beacon Chain` in Latin where dev had Urdu (matches English cells; native call).
+- transactions:55,77 `مثالی` ("ideal") for "Example"; `Gwei` where English writes `gwei`.
+- English glosses added where English has none: `(trie)`, `(opcodes)`, `(arguments)`, `(spec)`, `(draft)`, `(hexary trie)`, `(proving systems)`, `(bottleneck)`, `(cryptographic proof)`.
+- `Capella` Latin vs `کیپیلا` elsewhere in merge; `(PoW)`/`(PoA)` parentheticals dropped; many `dir="ltr"` spans around `24/7` removed (cosmetic).
+- Unchanged lines still transliterate clients (run-a-node:159-163, 244-308; nodes-and-clients paragraphs), so pages mix forms; Arabic-kaf `لامركزی` (#71) persists.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.5/10
+Scope: 70 md pages + 18 JSON namespaces, incremental updates; changed lines only. Sampled 12 md diffs and ~100 JSON keys; scripted sweeps (U+3002/U+2060/CJK, English sentences, isolate balance, glossary-translit names, expansions) clean apart from the items below. Most `(l1)`/`(l2)` diffs are only the sanitizer's capital fix on expansions dev already had.
+
+**Fixed in this branch:**
+
+- English dates left in `<span dir="ltr">` -> Urdu: developers/docs/bridges:127-132, bridges:140, pectra and fusaka descriptions (`May 7, 2025`, `December 3, 2025`).
+- `بدنیتی پر مبنی اداکاروں` ("malicious actors", film actors) -> `فریقوں` at zk-rollups (#106).
+- `// SPDX-License-Identifier: MIT` translated to `// SPDX-لائسنس-شناخت کنندہ: MIT` inside two Solidity fences (interact-with-other-contracts:18,108) -> restored.
+- Developer tools, clients and protocols re-transliterated on 23 changed md lines (Slither, Echidna, OpenZeppelin, Erigon, Nethermind, Nimbus, Lighthouse, Reth, Chainlink, Tellor, Starknet) -> Latin in `<span dir="ltr">` per #113. Reverses the #19556 choice (`سلدر`); policy now says developer tools stay Latin. MetaMask/Coinbase/Uniswap/Discord left.
+- glossary.json `checkpoint-definition`: `(⁦12 seconds⁩)` / `(⁦32 slots⁩)` English units in isolates -> `⁦12⁩ سیکنڈ`, `⁦32⁩ سلاٹس`.
+- ai-agents description: `غیر مرکزی مالیات (DeFi)` expanded where English has bare `DeFi` -> bare (#112).
+
+**Open (warnings):**
+
+- a-developers-guide-part-one: English glosses added where English has none (`(simulate)`, `(dependencies)`, `(denominations)`, `(helper methods)`, `(cents)`, `(tab completion)`); `<span dir="ltr">` dropped around Python/IPython/Web3.py.
+- Person names in bridges further-reading now Latin spans (dev had `دمتری بیرینزون (Dmitriy Berenzon)`).
+- zk-rollups heading `زیرو نالج رول اپس` vs body `صفر علم رول اپس`; `Devcon` Latin in devcon-mumbai while breadcrumb says `ڈیوکون`.
+- Glossary data: `wrapped` = `ریپڈ` (reads as "rapid") in `wrapped-token-definition`, 8 sites; Arabic-kaf `لامركزی` still pervasive (#71).
+- Untranslated image alt text in 17 files.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 8.9/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `لیئر ۱ (L1)` / `لیئر ۲ (L2)` first-mention expansions in 17 diagram values (#112; native numerals are the glossary form); `ZK-rollup` as `زیڈ کے رول اپ`; `لامركزی` with Arabic kaf in dev-tools (glossary data, #71). Western digits and `۔` full stops clean; bidi isolates wrap only Latin runs.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 8.8/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: `get-eth-description` `اپنے پتہ پر` -> `اپنے پتے پر` (glossary citation form not inflected). Open: `account-name-reserved` `کے لیے استعمال ہو سکتا ہے` reads as 'could be used for', not 'could pass for'; `account-sessions-hint` `یہ کبھی نہیں کہ` is clipped; `account-name-edit` `مدون کریں` for 'edit' (`ترمیم کریں`).
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.6/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: equivocating to dogla pan x2 (pos); follow-up fixed erc-721 L169 inversion, U+3002 x3, portal L17 Latin full stop. Open: actor as adakar (verifying), creation bytecode as takhliqi, burn as barn vs jalana, Western digits in prose; erc-1363 U+3002 pre-existing.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.4/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: peer-das caption swap (isolates preserved), transaction fee, builder and searcher across the MEV-Boost diagram, PoS in attestations description. Open: qadam vs marhala, polynomial, relay as `rileez`.
+
 ## PR #18868 (full pipeline import, 2026-07-22) -- 8.4/10 (lowest in fleet)
 - CRIT (NOT hand-fixed, needs pipeline re-pass): `gaming/index.md` -- two whole sections (`## Gaming on Ethereum`, `## Ethereum's gaming ecosystem overview`) verbatim English between translated sections. `developers/tutorials/yellow-paper-evm/index.md` -- ~half the explanatory prose (sec 9, 9.3, 9.4, 9.4.2, 9.4.3, Opcode cost, Expanding memory cost) left English. Block-matching coverage gap, not laziness.
 - WARN: "trade-off" -> تبادلہ (glossary's *swap* term) on single-slot-finality; zkEVM correctly used سمجھوتہ. Prefer سمجھوتہ / loanword ٹریڈ آف.
@@ -244,3 +300,16 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 **Open / notes:**
 
 - echidna:66 `نامانوس` (unfamiliar) for invalid; multi-client:205 `متضاد` (contradictory) for heterogeneous -- both pre-existing wording on changed lines, native call
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 9.4/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Only the two formula spans at gas L44 and L69 needed restoring (the review agent reported none).
+
+**Open / notes:**
+
+- `paused` lost its temporary sense (translation-program:29).
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
