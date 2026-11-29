@@ -44,6 +44,7 @@ import { Tag, type TagProps } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { trackCustomEvent } from "@/lib/utils/matomo"
+import { numberFormat } from "@/lib/utils/numbers"
 import { isLangRightToLeft } from "@/lib/utils/translations"
 
 import type {
@@ -273,6 +274,7 @@ const HistoryChapters = ({
   }
 
   const shift = isRtl ? -8 : 8
+  const formatCount = (n: number) => numberFormat(locale).format(n)
 
   // Pay and sold steps list that beat for every era read so far: rent, own,
   // rent again, as a running ledger.
@@ -327,6 +329,10 @@ const HistoryChapters = ({
     const body = renderBody(s, tooltipHost, sizer)
     return (
       <>
+        <div aria-hidden className="flex flex-col items-start gap-4 md:hidden">
+          <Tag status="tag">{active.chapterLabel}</Tag>
+          <p className="text-2xl font-black">{active.title}</p>
+        </div>
         {/* The era banner opens each chapter, so a new chapter reads as one. */}
         {i === 0 && (
           <div className="relative aspect-[3/1] shrink-0 overflow-hidden rounded-base bg-background-highlight">
@@ -484,11 +490,24 @@ const HistoryChapters = ({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                     />
                     {/* Same finished badge as the /courses hub cards. */}
-                    {isRead && (
+                    {/* Steps seen while part-read; the finished badge replaces it. */}
+                    {isRead ? (
                       <span className="absolute end-3 top-3 grid size-9 place-items-center rounded-full bg-green-700 text-white">
                         <Check className="size-5" strokeWidth={3} aria-hidden />
                         <span className="sr-only">{labels.read}</span>
                       </span>
+                    ) : (
+                      isPartial && (
+                        <span className="absolute end-3 top-3 flex h-9 items-center rounded-full bg-background px-3 text-sm font-bold shadow-sm">
+                          <span aria-hidden>
+                            {formatCount(seen)}/
+                            {formatCount(chapter.steps.length)}
+                          </span>
+                          <span className="sr-only">
+                            {chapter.steps[seen - 1].positionLabel}
+                          </span>
+                        </span>
+                      )
                     )}
                   </CardBanner>
                   <Tag status="tag" className="self-start">
@@ -500,24 +519,8 @@ const HistoryChapters = ({
                   <CardParagraph className="hidden md:block">
                     {chapter.hook}
                   </CardParagraph>
-                  {/* Pinned to the bottom so strips and links line up across a row. */}
+                  {/* Pinned to the bottom so the links line up across a row. */}
                   <div className="mt-auto flex flex-col gap-4">
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden className="flex flex-1 gap-1">
-                        {chapter.steps.map(({ id }, i) => (
-                          <span
-                            key={id}
-                            className={cn(
-                              "h-1.5 flex-1 rounded-full",
-                              i < seen ? "bg-primary" : "bg-body-light"
-                            )}
-                          />
-                        ))}
-                      </span>
-                      <span className="text-sm text-body-medium">
-                        {chapter.stepsCountLabel}
-                      </span>
-                    </div>
                     {/* Stretched over the card: the whole tile is the hit area. */}
                     <Button
                       ref={(node) => {
@@ -595,7 +598,7 @@ const HistoryChapters = ({
         >
           {active && step && (
             <>
-              <DialogHeader className="mb-4 flex flex-col items-start gap-4">
+              <DialogHeader className="mb-4 flex flex-col items-start gap-4 max-md:mb-2">
                 {/* Back sits up here, across from Close, so the footer holds
                     one full-width action on mobile in any language. Hidden,
                     not removed, on a first step so the header keeps its height. */}
@@ -610,14 +613,19 @@ const HistoryChapters = ({
                   <ChevronPrev />
                   {labels.back}
                 </Button>
-                <Tag status="tag">{active.chapterLabel}</Tag>
-                <DialogTitle>{active.title}</DialogTitle>
+                {/* Below md these scroll with the step (copy in renderStep) so
+                    only Back/Close and the bar stay fixed; the title still
+                    names the dialog while hidden. */}
+                <div className="flex flex-col items-start gap-4 max-md:hidden">
+                  <Tag status="tag">{active.chapterLabel}</Tag>
+                  <DialogTitle>{active.title}</DialogTitle>
+                </div>
               </DialogHeader>
 
               <div
                 role="group"
                 aria-label={labels.progress}
-                className="mb-4 flex"
+                className="mb-4 flex max-md:mb-6"
               >
                 {active.steps.map(({ id, goToLabel }, i) => (
                   <Button
@@ -627,11 +635,11 @@ const HistoryChapters = ({
                     aria-label={goToLabel}
                     aria-current={i === stepIndex ? "step" : undefined}
                     onClick={() => goTo(i)}
-                    className="min-h-0 flex-1 rounded-none px-0.5 py-3"
+                    className="min-h-0 flex-1 rounded-none px-0.5 py-3 max-md:pointer-events-none max-md:py-0"
                   >
                     <span
                       className={cn(
-                        "block h-1.5 w-full rounded-full",
+                        "block h-1.5 w-full rounded-full max-md:h-1",
                         i <= stepIndex ? "bg-primary" : "bg-body-light"
                       )}
                     />
