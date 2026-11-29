@@ -33,8 +33,8 @@ const Resolved = () => {
       chapters={getHistoryChapters(t, track, locale)}
       labels={getHistoryLabels(t)}
       startLabel={t("page-open-source-history-start")}
-      startHint={t("page-open-source-history-start-hint")}
       startEvent={track("Start from beginning")}
+      readAllEvent={track("Read all chapters")}
       finalCtas={[
         {
           label: t("page-open-source-history-cta-switch"),

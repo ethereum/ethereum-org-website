@@ -93,6 +93,9 @@ export interface HistoryLabels {
   ledgerPay: string
   ledgerSold: string
   progress: string
+  readAll: string
+  /** Title of the all-chapters dialog: the section heading. */
+  readAllTitle: string
 }
 
 const PREFIX = "page-open-source-history"
@@ -244,4 +247,6 @@ export const getHistoryLabels = (t: Translator): HistoryLabels => ({
   ledgerPay: t(`${PREFIX}-ledger-pay`),
   ledgerSold: t(`${PREFIX}-ledger-sold`),
   progress: t(`${PREFIX}-progress-label`),
+  readAll: t(`${PREFIX}-read-all`),
+  readAllTitle: t(`${PREFIX}-title`),
 })

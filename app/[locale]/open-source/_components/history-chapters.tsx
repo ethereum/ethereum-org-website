@@ -53,6 +53,8 @@ import type {
   HistoryStep,
 } from "@/data/open-source/history"
 
+import HistoryScrollBody from "./history-scroll-body"
+
 import { useLocalStorage } from "@/hooks/useLocalStorage"
 
 type HistoryChaptersProps = {
@@ -60,8 +62,8 @@ type HistoryChaptersProps = {
   labels: HistoryLabels
   /** Primary CTA under the grid; opens the first chapter. */
   startLabel: string
-  startHint: string
   startEvent: MatomoEventOptions
+  readAllEvent: MatomoEventOptions
   /** Page anchors the closing chapter hands off to. */
   finalCtas: { label: string; href: string }[]
   /** Further reading entries by footnote number, shown in place from a step. */
@@ -101,8 +103,8 @@ const HistoryChapters = ({
   chapters,
   labels,
   startLabel,
-  startHint,
   startEvent,
+  readAllEvent,
   finalCtas,
   citations,
 }: HistoryChaptersProps) => {
@@ -112,6 +114,7 @@ const HistoryChapters = ({
 
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
   const [stepIndex, setStepIndex] = useState(0)
+  const [readAllOpen, setReadAllOpen] = useState(false)
   // Highest 1-based step seen per chapter: drives the card progress strips.
   const [progress, setProgress] = useLocalStorage(STORAGE_KEY, NO_PROGRESS)
 
@@ -120,11 +123,15 @@ const HistoryChapters = ({
   // Anchor a hand-off link closed the dialog for; followed once it unmounts.
   const pendingJumpRef = useRef<string | null>(null)
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+  const readAllTriggerRef = useRef<HTMLButtonElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
   // Citations portal into the dialog (outside it, the modal blocks their links
   // and treats a click as dismissal), via an out-of-flow host: the portal's
   // wrapper div would otherwise take a flex gap and grow the dialog.
   const [tooltipHost, setTooltipHost] = useState<HTMLDivElement | null>(null)
+  const [readAllTooltipHost, setReadAllTooltipHost] =
+    useState<HTMLDivElement | null>(null)
 
   const activeIndex = chapters.findIndex(({ slug }) => slug === activeSlug)
   const active = activeIndex === -1 ? null : chapters[activeIndex]
@@ -194,6 +201,26 @@ const HistoryChapters = ({
   const handOff = (href: string) => {
     pendingJumpRef.current = href
     close()
+    setReadAllOpen(false)
+  }
+
+  // Runs after unmount, once the scroll lock has released: follow a pending
+  // hand-off, else return focus to whatever opened the dialog.
+  const onDialogClosed = (returnFocus: () => void) => (event: Event) => {
+    event.preventDefault()
+    const href = pendingJumpRef.current
+    pendingJumpRef.current = null
+    if (href) {
+      window.location.hash = href
+      return
+    }
+    returnFocus()
+  }
+
+  const goBack = () => {
+    // Back hides on a first step; hand its focus to the dialog, not the page.
+    if (stepIndex === 1) contentRef.current?.focus()
+    goTo(stepIndex - 1)
   }
 
   const jumpTo = (href: string) => (event: React.MouseEvent) => {
@@ -255,42 +282,49 @@ const HistoryChapters = ({
       return stat ? [{ slug, years, ...stat }] : []
     })
 
+  // A step's text with its citation markers; sizer copies get plain markers.
+  const renderBody = (
+    s: HistoryStep,
+    host: HTMLElement | null,
+    sizer = false
+  ) => (
+    <p className="text-lg">
+      {s.body}
+      {s.sources.map(({ number, label, event }) => (
+        <Fragment key={number}>
+          {"\u2060"}
+          {/* Preflight gives sup line-height 0; leading-none on the trigger
+              restores a box around the number for the tooltip to anchor to. */}
+          <sup className="ms-0.5">
+            {sizer ? (
+              `[${number}]`
+            ) : (
+              <Tooltip
+                asChild
+                container={host}
+                content={citations[number]}
+                customMatomoEvent={event}
+              >
+                <button
+                  type="button"
+                  aria-label={label}
+                  className="leading-none text-primary underline hover:text-primary-hover"
+                >
+                  [{number}]
+                </button>
+              </Tooltip>
+            )}
+          </sup>
+        </Fragment>
+      ))}
+    </p>
+  )
+
   const renderStep = (s: HistoryStep, i: number, sizer: boolean) => {
     if (!active) return null
     const { icon: BeatIcon, tag } = BEATS[s.id]
     const ledger = s.stat ? ledgerFor(s.id) : []
-    const body = (
-      <p className="text-lg">
-        {s.body}
-        {s.sources.map(({ number, label, event }) => (
-          <Fragment key={number}>
-            {"\u2060"}
-            {/* Preflight gives sup line-height 0; leading-none on the trigger
-                restores a box around the number for the tooltip to anchor to. */}
-            <sup className="ms-0.5">
-              {sizer ? (
-                `[${number}]`
-              ) : (
-                <Tooltip
-                  asChild
-                  container={tooltipHost}
-                  content={citations[number]}
-                  customMatomoEvent={event}
-                >
-                  <button
-                    type="button"
-                    aria-label={label}
-                    className="leading-none text-primary underline hover:text-primary-hover"
-                  >
-                    [{number}]
-                  </button>
-                </Tooltip>
-              )}
-            </sup>
-          </Fragment>
-        ))}
-      </p>
-    )
+    const body = renderBody(s, tooltipHost, sizer)
     return (
       <>
         {/* The era banner opens each chapter, so a new chapter reads as one. */}
@@ -349,23 +383,78 @@ const HistoryChapters = ({
             </dl>
           </div>
         )}
-        {i === active.steps.length - 1 && !nextChapter && (
-          <div className="flex flex-col gap-3 pt-2">
-            {finalCtas.map(({ label, href }, i) => (
-              <ButtonLink
-                key={href}
-                href={href}
-                variant={i === 0 ? "solid" : "outline"}
-                onClick={jumpTo(href)}
-              >
-                {label}
-              </ButtonLink>
-            ))}
-          </div>
-        )}
       </>
     )
   }
+
+  const renderCtas = (className?: string) => (
+    <div
+      className={cn(
+        "flex flex-col gap-3 sm:flex-row sm:justify-end",
+        className
+      )}
+    >
+      {finalCtas.map(({ label, href }, i) => (
+        <ButtonLink
+          key={href}
+          href={href}
+          variant={i === 0 ? "solid" : "outline"}
+          onClick={jumpTo(href)}
+        >
+          {label}
+        </ButtonLink>
+      ))}
+    </div>
+  )
+
+  // Every chapter stacked. The crawler copy is the same markup minus images
+  // and popovers, and carries the deep-link ids.
+  const renderFullStory = (crawler: boolean) =>
+    chapters.map((chapter) => (
+      <article key={chapter.slug} className="flex flex-col gap-8">
+        <div className="flex flex-col gap-4">
+          {!crawler && (
+            <div className="relative aspect-[3/1] overflow-hidden rounded-base bg-background-highlight">
+              <Image
+                src={chapter.image}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 640px"
+                className="object-cover"
+              />
+            </div>
+          )}
+          <Tag status="tag" className="self-start">
+            {chapter.chapterLabel}
+          </Tag>
+          <h3
+            id={crawler ? chapterHash(chapter.slug) : undefined}
+            className="text-h3"
+          >
+            {chapter.title}
+          </h3>
+        </div>
+        {chapter.steps.map((s) => {
+          const { icon: BeatIcon, tag } = BEATS[s.id]
+          return (
+            <section key={s.id} className="flex flex-col gap-3">
+              <Tag status={tag} className="gap-1.5 self-start">
+                <BeatIcon aria-hidden className="size-3.5" />
+                {s.eyebrow}
+              </Tag>
+              <h4 className="text-h5">{s.headline}</h4>
+              {renderBody(s, readAllTooltipHost, crawler)}
+              {s.stat && (
+                <p className="flex flex-col border-s-4 border-primary ps-4">
+                  <span className="font-bold">{s.stat.label}</span>
+                  <span className="text-body-medium">{s.stat.detail}</span>
+                </p>
+              )}
+            </section>
+          )
+        })}
+      </article>
+    ))
 
   return (
     <>
@@ -412,7 +501,7 @@ const HistoryChapters = ({
                     {chapter.hook}
                   </CardParagraph>
                   {/* Pinned to the bottom so strips and links line up across a row. */}
-                  <div className="mt-auto flex flex-col gap-2">
+                  <div className="mt-auto flex flex-col gap-4">
                     <div className="flex items-center gap-3">
                       <span aria-hidden className="flex flex-1 gap-1">
                         {chapter.steps.map(({ id }, i) => (
@@ -459,15 +548,24 @@ const HistoryChapters = ({
         </Grid>
       </EdgeScrollContainer>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
         <Button
           customEventOptions={startEvent}
           onClick={() => openChapter(chapters[0].slug)}
+          className="w-full sm:w-auto"
         >
           {startLabel}
           <ChevronNext className="size-5" />
         </Button>
-        <span className="text-sm text-body-medium">{startHint}</span>
+        <Button
+          ref={readAllTriggerRef}
+          variant="link"
+          aria-haspopup="dialog"
+          customEventOptions={readAllEvent}
+          onClick={() => setReadAllOpen(true)}
+        >
+          {labels.readAll}
+        </Button>
       </div>
 
       <Dialog
@@ -479,7 +577,8 @@ const HistoryChapters = ({
         fullscreenMobile
       >
         <DialogContent
-          className="flex flex-col max-md:h-dvh md:max-h-[85dvh]"
+          ref={contentRef}
+          className="flex flex-col gap-0 max-md:h-dvh md:max-h-[85dvh]"
           onKeyDown={onKeyDown}
           // Focus the dialog itself, not its first button, so Enter reaches
           // the primary action instead of activating the close button.
@@ -489,27 +588,37 @@ const HistoryChapters = ({
           }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          onCloseAutoFocus={(event) => {
-            event.preventDefault()
-            // Runs after unmount, once the scroll lock has released.
-            const href = pendingJumpRef.current
-            pendingJumpRef.current = null
-            if (href) {
-              window.location.hash = href
-              return
-            }
+          onCloseAutoFocus={onDialogClosed(() => {
             const slug = openedFromRef.current
             if (slug) triggerRefs.current[slug]?.focus()
-          }}
+          })}
         >
           {active && step && (
             <>
-              <DialogHeader className="flex flex-col items-start gap-4">
+              <DialogHeader className="mb-4 flex flex-col items-start gap-4">
+                {/* Back sits up here, across from Close, so the footer holds
+                    one full-width action on mobile in any language. Hidden,
+                    not removed, on a first step so the header keeps its height. */}
+                <Button
+                  variant="ghost"
+                  onClick={goBack}
+                  className={cn(
+                    "-ms-1 min-h-8 gap-1 py-1 ps-1 pe-3 [&>svg]:size-5",
+                    stepIndex === 0 && "invisible"
+                  )}
+                >
+                  <ChevronPrev />
+                  {labels.back}
+                </Button>
                 <Tag status="tag">{active.chapterLabel}</Tag>
                 <DialogTitle>{active.title}</DialogTitle>
               </DialogHeader>
 
-              <div role="group" aria-label={labels.progress} className="flex">
+              <div
+                role="group"
+                aria-label={labels.progress}
+                className="mb-4 flex"
+              >
                 {active.steps.map(({ id, goToLabel }, i) => (
                   <Button
                     key={id}
@@ -530,24 +639,26 @@ const HistoryChapters = ({
                 ))}
               </div>
 
-              <div
-                ref={bodyRef}
-                aria-live="polite"
-                className="min-h-0 flex-1 overflow-y-auto"
-              >
-                {/* Every step sits in one grid cell; invisible copies size it to
-                    the chapter's tallest step, so the dialog keeps one height. */}
-                <div className="grid">
-                  {active.steps.map((s, i) => (
-                    <div
-                      key={s.id}
-                      aria-hidden
-                      inert
-                      className="invisible col-start-1 row-start-1 flex flex-col gap-4"
-                    >
-                      {renderStep(s, i, true)}
-                    </div>
-                  ))}
+              {/* Invisible copies of every step share one grid cell to size it
+                  to the chapter's tallest step, so the dialog keeps one height;
+                  the step itself scrolls in a layer over them, so a short step
+                  never scrolls into their empty space. */}
+              <div className="relative grid min-h-0 flex-1 overflow-hidden">
+                {active.steps.map((s, i) => (
+                  <div
+                    key={s.id}
+                    aria-hidden
+                    inert
+                    className="invisible col-start-1 row-start-1 flex flex-col gap-4"
+                  >
+                    {renderStep(s, i, true)}
+                  </div>
+                ))}
+                <HistoryScrollBody
+                  ref={bodyRef}
+                  aria-live="polite"
+                  className="absolute inset-0"
+                >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={`${active.slug}-${step.id}`}
@@ -557,35 +668,23 @@ const HistoryChapters = ({
                         reduceMotion ? undefined : { opacity: 0, x: -shift }
                       }
                       transition={{ duration: 0.2 }}
-                      className="col-start-1 row-start-1 flex flex-col gap-4"
+                      className="flex flex-col gap-4"
                     >
                       {renderStep(step, stepIndex, false)}
                     </motion.div>
                   </AnimatePresence>
-                </div>
+                </HistoryScrollBody>
               </div>
 
-              {/* Stacked below sm with the primary action on top; side by side and
-                  equal height above. */}
-              <DialogFooter className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-between">
-                {/* No Back on a first step: closing (X, Esc, outside) returns to
-                    the chapters. */}
-                {stepIndex > 0 && (
-                  <Button
-                    variant="outline"
-                    isSecondary
-                    onClick={() => goTo(stepIndex - 1)}
-                  >
-                    <ChevronPrev className="size-5" />
-                    {labels.back}
-                  </Button>
-                )}
-                {/* One element for Next and Read next chapter, so focus survives
-                    the swap on a chapter's last step. */}
-                {footerAction && (
+              {/* Top padding matches the dialog's bottom padding. */}
+              <DialogFooter className="flex pt-6 md:pt-8">
+                {/* One element for Next and Read next chapter, so focus
+                    survives the swap on a chapter's last step. The closing
+                    chapter ends on its hand-offs instead. */}
+                {footerAction ? (
                   <Button
                     onClick={footerAction}
-                    className="text-start sm:ms-auto"
+                    className="w-full text-start sm:ms-auto sm:w-auto"
                   >
                     {isLast && nextChapter ? (
                       <span className="flex flex-col">
@@ -597,6 +696,8 @@ const HistoryChapters = ({
                     )}
                     <ChevronNext className="size-5 shrink-0" />
                   </Button>
+                ) : (
+                  renderCtas("w-full")
                 )}
               </DialogFooter>
             </>
@@ -605,23 +706,39 @@ const HistoryChapters = ({
         </DialogContent>
       </Dialog>
 
-      {/* The chapter text otherwise exists only inside the dialog; this copy is
+      {/* Every chapter stacked in one scroll, for reading straight through,
+          reader views and printing. Same strings as the stepped dialog. */}
+      <Dialog
+        open={readAllOpen}
+        onOpenChange={setReadAllOpen}
+        size="lg"
+        fullscreenMobile
+      >
+        <DialogContent
+          aria-describedby={undefined}
+          className="flex flex-col max-md:h-dvh md:max-h-[85dvh]"
+          onCloseAutoFocus={onDialogClosed(() =>
+            readAllTriggerRef.current?.focus()
+          )}
+        >
+          {/* Only the Close row stays put; the title scrolls with the story.
+              shrink-0: an empty flex item would otherwise collapse to 0. */}
+          <DialogHeader className="h-8 shrink-0 pe-0" />
+          <HistoryScrollBody bars={false} className="flex-1">
+            <DialogTitle className="mb-8">{labels.readAllTitle}</DialogTitle>
+            <div className="flex flex-col gap-16 pb-4">
+              {renderFullStory(false)}
+              {renderCtas("sm:justify-start")}
+            </div>
+          </HistoryScrollBody>
+          <div ref={setReadAllTooltipHost} className="absolute" />
+        </DialogContent>
+      </Dialog>
+
+      {/* The chapter text otherwise exists only inside a dialog; this copy is
           for crawlers and agents. Kept out of the a11y tree like the homepage's. */}
       <div aria-hidden="true" className="sr-only select-none">
-        {chapters.map((chapter) => (
-          <div key={chapter.slug}>
-            <h3 id={chapterHash(chapter.slug)}>{chapter.title}</h3>
-            <p>{chapter.years}</p>
-            {chapter.steps.map((s) => (
-              <Fragment key={s.id}>
-                <p>{s.headline}</p>
-                {s.stat && <p>{s.stat.label}</p>}
-                {s.stat && <p>{s.stat.detail}</p>}
-                <p>{s.body}</p>
-              </Fragment>
-            ))}
-          </div>
-        ))}
+        {renderFullStory(true)}
       </div>
     </>
   )
