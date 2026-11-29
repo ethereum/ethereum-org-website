@@ -47,6 +47,7 @@ import TrezorImage from "@/public/images/wallets/trezor.png"
 import TrustWalletImage from "@/public/images/wallets/trustwallet.png"
 import UniswapWalletImage from "@/public/images/wallets/uniswapwallet.png"
 import UnstoppableWalletImage from "@/public/images/wallets/unstoppable.png"
+import WalletChanImage from "@/public/images/wallets/walletchan.png"
 import ZerionImage from "@/public/images/wallets/zerion.png"
 
 /**
@@ -2892,6 +2893,75 @@ export const walletsData: WalletData[] = [
     rpc_importing: false,
     erc_20_support: true, // auto, but scam assets are filtered (can be selectively disabled)
     gas_fee_customization: false,
+  },
+  {
+    // https://github.com/ethereum/ethereum-org-website/issues/20000
+    last_updated: "2026-11-29",
+    name: "WalletChan",
+    fees: [
+      { type: "swap-bridge", percent: 0.1 },
+      { type: "shield-unshield", text: "variable" },
+    ],
+    image: WalletChanImage,
+    twBackgroundColor: "bg-[#09090B]",
+    twGradiantBrandColor: "from-[#09090B]",
+    url: "https://walletchan.com/",
+    active_development_team: true,
+    languages_supported: ["en"],
+    twitter: "https://x.com/walletchan_",
+    discord: "https://walletchan.com/discord",
+    reddit: "",
+    telegram: "",
+    ios: false,
+    android: false,
+    linux: false,
+    windows: false,
+    macOS: false,
+    firefox: true,
+    chromium: true,
+    hardware: false,
+    open_source: true,
+    repo_url: "https://github.com/walletchan/walletchan",
+    non_custodial: true,
+    security_audit: [],
+    scam_protection: true,
+    hardware_support: true,
+    rpc_importing: true,
+    nft_support: false,
+    connect_to_dapps: true,
+    staking: false,
+    swaps: true,
+    multichain: true,
+    layer_2: true,
+    gas_fee_customization: true,
+    ens_support: true,
+    erc_20_support: true,
+    buy_crypto: false,
+    withdraw_crypto: false,
+    multisig: true,
+    social_recovery: false,
+    eip_4337_support: true,
+    eip_7702_support: true,
+    onboard_documentation:
+      "https://docs.walletchan.com/getting-started/install",
+    documentation: "https://docs.walletchan.com/",
+    supported_chains: [
+      "Ethereum Mainnet",
+      "Arbitrum One",
+      "OP Mainnet",
+      "Base",
+      "Abstract",
+      "Blast",
+      "Ink",
+      "Linea",
+      "MegaETH Mainnet",
+      "Mode",
+      "Scroll",
+      "Unichain",
+      "World Chain",
+      "zkSync Mainnet",
+    ],
+    privacy: true,
   },
 ] as const satisfies Omit<WalletData, "new_to_crypto">[]
 
