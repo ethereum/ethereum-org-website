@@ -18,7 +18,7 @@ import {
 
 /**
  * Fetch ETHGlossary terms that appear anywhere in `fileContent` for `locale`.
- * Returns Map<english, translation>, notes appended in parentheses. A /filter
+ * Returns Map<english, translation>, with notes kept apart in `notes`. A /filter
  * failure returns an empty map; a style-guide failure (loadTermRoles) throws.
  */
 export async function loadGlossary(
@@ -71,10 +71,8 @@ export async function loadGlossary(
         term.note && safeTranslation === glossaryForm
           ? sanitize(term.note, 200)
           : ""
-      const value = safeNote
-        ? `${safeTranslation} (${safeNote})`
-        : safeTranslation
-      map.set(safeEnglish, value)
+      map.set(safeEnglish, safeTranslation)
+      if (safeNote) map.notes.set(safeEnglish, safeNote)
       occurrences.set(safeEnglish, term.occurrences ?? 0)
       if (
         keepsLatinName(
@@ -222,6 +220,8 @@ export class FileGlossary extends Map<string, string> {
   readonly unattributed = new Set<string>()
   /** Names whose glossary form is not the English name (`keepsLatinName`) */
   readonly keepLatin = new Set<string>()
+  /** ETHGlossary usage notes, never part of the translation (known-patterns 116) */
+  readonly notes = new Map<string, string>()
 
   attribute(
     fileContent: string,
@@ -370,6 +370,8 @@ export interface GlossaryLine {
   translation: string
   /** A name or bare abbreviation that keeps its English form */
   asWritten: boolean
+  /** ETHGlossary usage note; only the full and incremental prompts ask for it */
+  note?: string
 }
 
 const AS_WRITTEN =
@@ -377,7 +379,11 @@ const AS_WRITTEN =
 
 /** One glossary line as every prompt shows it */
 export const glossaryLine = (en: string, line: GlossaryLine) =>
-  `- "${en}" -> "${line.translation}"${line.asWritten ? AS_WRITTEN : ""}`
+  `- "${en}" -> "${line.translation}"${line.asWritten ? AS_WRITTEN : ""}${
+    line.note
+      ? `\n  Usage note (guidance only, never write it in the translation): ${line.note}`
+      : ""
+  }`
 
 /**
  * The glossary terms `text` uses (or its file could not place), as prompts show
@@ -385,13 +391,18 @@ export const glossaryLine = (en: string, line: GlossaryLine) =>
  */
 export function relevantGlossary(
   terms: Map<string, string>,
-  text: string
+  text: string,
+  withNotes = false
 ): Map<string, GlossaryLine> {
   const haystack = matchForms(countableText(text, "markdown", true))
   const unattributed =
     terms instanceof FileGlossary ? terms.unattributed : new Set<string>()
   const keepLatin =
     terms instanceof FileGlossary ? terms.keepLatin : new Set<string>()
+  const notes =
+    withNotes && terms instanceof FileGlossary
+      ? terms.notes
+      : new Map<string, string>()
   const relevant = new Map<string, GlossaryLine>()
   for (const [en, translated] of terms) {
     const forms = termForms(en)
@@ -406,7 +417,11 @@ export function relevantGlossary(
     } else if (keepLatin.has(en)) {
       relevant.set(en, { translation: en, asWritten: true })
     } else {
-      relevant.set(en, { translation: translated, asWritten: false })
+      relevant.set(en, {
+        translation: translated,
+        asWritten: false,
+        note: notes.get(en),
+      })
     }
   }
   return relevant
@@ -451,10 +466,12 @@ export function buildCommentPrompt(options: {
   )
   const glossaryHint =
     glossaryLines.length > 0
-      ? `\nUse these exact translations for glossary terms:\n${glossaryLines.slice(0, 30).join("\n")}`
+      ? `\nGlossary (use these translations where the term appears as a word, never inside an identifier, URL or code):\n${glossaryLines.slice(0, 30).join("\n")}`
       : ""
 
-  return `Translate these code comments to ${languageName}. Return ONLY a JSON object with the same keys and translated values. Do not add explanations.${glossaryHint}
+  return `Translate these code comments to ${languageName}. Return ONLY a JSON object with the same keys and translated values. Do not add explanations.
+- Keep identifiers, function and variable names, call expressions such as \`address(0)\`, URLs, file names and any other code exactly as written.
+- Translate only the comment's own words: never add notes, definitions or parenthetical glosses.${glossaryHint}
 
 ${JSON.stringify(payload, null, 2)}`
 }
@@ -613,7 +630,7 @@ export function formatGlossary(
   terms: Map<string, string>,
   sourceText: string
 ): string {
-  const relevant = relevantGlossary(terms, sourceText)
+  const relevant = relevantGlossary(terms, sourceText, true)
   if (relevant.size === 0) return ""
 
   const lines = Array.from(relevant.entries())
