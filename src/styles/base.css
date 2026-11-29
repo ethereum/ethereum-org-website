@@ -39,7 +39,8 @@
   h5,
   h6,
   section,
-  figure {
+  figure,
+  li[id] {
     @apply scroll-mt-32;
   }
 

@@ -216,7 +216,11 @@ export function scanTranslations(root: string): TranslationScan {
         ts.isNoSubstitutionTemplateLiteral(node)
       ) {
         if (!isRefArg(node)) literals.add(node.text)
-      } else if (ts.isTemplateExpression(node) && node.head.text) {
+      } else if (
+        ts.isTemplateExpression(node) &&
+        // Heads like `p${i}` or `nav-${id}` (DOM ids) would otherwise hide whole key families
+        (node.head.text.match(/-/g)?.length ?? 0) >= 2
+      ) {
         const [r] = resolve(node)
         if (r.kind === "template") looseTemplates.push(new RegExp(r.re))
       } else if (ts.isCallExpression(node)) {
@@ -304,12 +308,44 @@ function pageSegments(root: string) {
   return segs
 }
 
+/** `ns:key` strings in English markdown, e.g. `<UpgradeStatus dateKey="page-upgrades:...">` */
+function markdownKeyRefs(root: string) {
+  const refs = new Set<string>()
+  const collect = (dir: string) => {
+    if (!fs.existsSync(dir)) return
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) {
+        if (e.name !== "translations") collect(p)
+      } else if (e.name.endsWith(".md"))
+        for (const [, ref] of fs
+          .readFileSync(p, "utf8")
+          .matchAll(/["']([a-z0-9-]+:[a-z0-9-]+)["']/g))
+          refs.add(ref)
+    }
+  }
+  collect(path.join(root, "public/content"))
+  return refs
+}
+
 function yamlIds(root: string) {
   const file = path.join(root, "src/data/developer-docs-links.yaml")
   if (!fs.existsSync(file)) return new Set<string>()
   const text = fs.readFileSync(file, "utf8")
   return new Set(
     [...text.matchAll(/\b(?:id|description):\s*"?([\w-]+)/g)].map((m) => m[1])
+  )
+}
+
+/** `page-courses` lesson and exam keys are `${courseId}-...`, built from course data; tests/unit/courses/strings.spec.ts checks them both ways */
+async function courseIds(root: string): Promise<string[]> {
+  const file = path.join(root, "src/data/courses/index.ts")
+  if (!fs.existsSync(file)) return []
+  const { TRACKS }: typeof import("@/data/courses") = await import(
+    pathToFileURL(file).href
+  )
+  return TRACKS.flatMap(({ courses, upcoming = [] }) =>
+    [...courses, ...upcoming].map(({ id }) => id)
   )
 }
 
@@ -324,6 +360,8 @@ export async function findOrphanedKeys(root: string) {
   const quiz = quizKeys((await import(bankUrl.href)).default)
   const pages = pageSegments(root)
   const docsNav = yamlIds(root)
+  const courses = await courseIds(root)
+  const markdown = markdownKeyRefs(root)
 
   const direct = new Set<string>()
   const anyNs = new Set<string>()
@@ -346,11 +384,14 @@ export async function findOrphanedKeys(root: string) {
         anyNs.has(key) ||
         literals.has(key) ||
         literals.has(`${ns}:${key}`) ||
+        markdown.has(`${ns}:${key}`) ||
         literals.has(`${ns}.${key}`) ||
         (ns === "common" &&
           (/^(language|region)-/.test(key) || pages.has(key))) ||
         (ns === "learn-quizzes" && quiz.has(key)) ||
         docsNav.has(key) ||
+        (ns === "page-courses" &&
+          courses.some((id) => key.startsWith(`${id}-`))) ||
         // getLocalizedDescription: `${prefix}-${slugify(name)}-description`
         (ns.endsWith("-descriptions") && key.endsWith("-description")) ||
         (ns === "component-diagrams" &&

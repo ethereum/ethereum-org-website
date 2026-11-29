@@ -104,7 +104,10 @@ export function proseLineMask(lines: readonly string[]): boolean[] {
 }
 
 /** Inline code span, bounded to one line -- see {@link CODE_SPLIT_RE}. */
-const INLINE_CODE_RE = /`[^`\n]+`/g
+export const INLINE_CODE_RE = /`[^`\n]+`/g
+
+/** Any placeholder text, however mangled; none may reach shipped output. */
+export const PLACEHOLDER_RESIDUE_RE = /HTML-PLACEHOLDER-[^\s>]*/gi
 
 /**
  * Rewrite the prose runs of a single line, leaving inline code spans alone.
@@ -126,10 +129,81 @@ export function replaceOutsideInlineCode(
   return out + fn(line.slice(last))
 }
 
+/** Inline code spans outside fenced blocks, backticks included, in order. */
+export function inlineCodeSpans(text: string): string[] {
+  FENCED_BLOCK_RE.lastIndex = 0
+  const prose = text.replace(FENCED_BLOCK_RE, "")
+  return prose.match(INLINE_CODE_RE) ?? []
+}
+
+/**
+ * Inline code is copied, never translated: spans English has that the
+ * translation lacks, and spans the translation has that English doesn't.
+ */
+export function inlineCodeDrift(
+  english: string,
+  translated: string
+): { missing: string[]; extra: string[] } {
+  const left = new Map<string, number>()
+  for (const span of inlineCodeSpans(english))
+    left.set(span, (left.get(span) ?? 0) + 1)
+  const extra: string[] = []
+  for (const span of inlineCodeSpans(translated)) {
+    const n = left.get(span) ?? 0
+    if (n) left.set(span, n - 1)
+    else extra.push(span)
+  }
+  const missing = [...left].flatMap(([span, n]) => Array(n).fill(span))
+  return { missing, extra }
+}
+
 /** Normalize a fence info string to its bare language tag. */
 export function fenceLanguage(infoString: string): string {
   return infoString.trim().toLowerCase().split(/\s+/)[0] || ""
 }
+
+/** Comment text a compiler, linter or tool reads; never translated (known-patterns 114) */
+const DIRECTIVE = [
+  String.raw`SPDX-[A-Za-z]+(?:-[A-Za-z]+)*:`,
+  String.raw`(?:solhint|solium|ethlint|slither|eslint|tslint|jshint)-(?:disable|enable)`,
+  String.raw`\/\s*<(?:reference|amd-module)\b`,
+  String.raw`yaml-language-server:`,
+  String.raw`eslint-env\b`,
+  String.raw`prettier-ignore`,
+  String.raw`@ts-(?:ignore|expect-error|nocheck|check)\b`,
+  String.raw`(?:istanbul|c8|v8)\s+ignore\b`,
+  String.raw`forgefmt:`,
+  String.raw`biome-ignore\b`,
+  String.raw`deno-lint-ignore`,
+  String.raw`cspell:`,
+  String.raw`!\/`,
+  String.raw`type:\s*ignore\b`,
+  String.raw`(?:noqa|NOQA)\b`,
+  String.raw`(?:pylint|pyright|mypy|isort):`,
+  String.raw`fmt:\s*(?:off|on|skip)\b`,
+  String.raw`shellcheck\s+(?:disable|enable|source|shell)=`,
+  String.raw`pragma(?:\s+version\b|:)`,
+  String.raw`@version\b`,
+  String.raw`(?:nolint|NOLINT)\b`,
+  String.raw`go:(?:build|generate|embed)\b`,
+  String.raw`\+build\b`,
+  String.raw`-\*-.*-\*-`,
+].join("|")
+
+/** Comment text (after its `//`, `#` or `/*`) that is a tool directive. */
+export const DIRECTIVE_COMMENT_RE = new RegExp(String.raw`^\s*(?:${DIRECTIVE})`)
+
+const directiveLine = (marker: string) =>
+  new RegExp(String.raw`^(.*?(?:${marker}))\s*(?:${DIRECTIVE})`)
+
+/**
+ * A directive comment within a code line, by comment syntax (`//` and `/*`
+ * for the JS family, `#` for Python and shell); group 1 ends at the marker.
+ */
+export const DIRECTIVE_LINE_RE = {
+  js: directiveLine(String.raw`\/\/|\/\*`),
+  hash: directiveLine("#"),
+} as const
 
 // ---------------------------------------------------------------------------
 // JSX/HTML attributes
