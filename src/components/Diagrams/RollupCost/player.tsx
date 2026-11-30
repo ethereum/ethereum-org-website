@@ -54,6 +54,8 @@ export function RollupCostPlayer({
     idle: IDLE_STEP,
     last: ROLLUP_COST_LAST_STEP,
     initial: initialStep,
+    dwellMs: 3500,
+    dwellReducedMs: 3900,
     paused: !inView.visible,
   })
   const view = useMemo(() => getRollupCostView(count, step), [count, step])

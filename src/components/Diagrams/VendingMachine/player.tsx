@@ -64,6 +64,8 @@ export function VendingMachinePlayer({
     idle: IDLE_STEP,
     last: VENDING_MACHINE_LAST_STEP,
     initial: initialStep,
+    dwellMs: 3500,
+    dwellReducedMs: 3900,
     paused: !inView.visible,
   })
   const view = useMemo(
