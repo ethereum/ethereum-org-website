@@ -66,10 +66,12 @@ export function ZkProofGamePlayer({
 
   const [presetId, setPresetId] = useState<ZkProofGamePresetId>(initialPreset)
   const last = lastStep(presetId)
-  const { step, atEnd, advance, goTo, reset } = useStepPlayer({
+  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
     idle: IDLE_STEP,
     last,
     initial: initialStep,
+    dwellMs: 2600,
+    dwellReducedMs: 3200,
     paused: !inView.visible,
   })
   const view = useMemo(
@@ -157,12 +159,10 @@ export function ZkProofGamePlayer({
         <DiagramTransport
           inline
           primary={{
-            label:
-              view.step === IDLE_STEP || atEnd
-                ? t("zk-proof-game-run")
-                : t("diagram-next-step"),
+            label: t("zk-proof-game-run"),
             icon: <DoorOpen />,
-            onClick: advance,
+            onClick: run,
+            disabled: isRunning,
           }}
           current={view.step}
           total={last}

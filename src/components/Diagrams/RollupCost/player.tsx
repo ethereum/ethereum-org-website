@@ -50,7 +50,7 @@ export function RollupCostPlayer({
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [count, setCount] = useState<BatchSize>(initialPreset)
-  const { step, atEnd, advance, goTo, reset } = useStepPlayer({
+  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
     idle: IDLE_STEP,
     last: ROLLUP_COST_LAST_STEP,
     initial: initialStep,
@@ -135,12 +135,10 @@ export function RollupCostPlayer({
         <DiagramTransport
           inline
           primary={{
-            label:
-              view.step === IDLE_STEP || atEnd
-                ? t("rollup-cost-run")
-                : t("diagram-next-step"),
+            label: t("rollup-cost-run"),
             icon: <Bus />,
-            onClick: advance,
+            onClick: run,
+            disabled: isRunning,
           }}
           current={view.step}
           total={ROLLUP_COST_LAST_STEP}

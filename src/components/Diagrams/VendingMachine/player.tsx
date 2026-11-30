@@ -60,7 +60,7 @@ export function VendingMachinePlayer({
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState(initialPreset)
-  const { step, atEnd, advance, goTo, reset } = useStepPlayer({
+  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
     idle: IDLE_STEP,
     last: VENDING_MACHINE_LAST_STEP,
     initial: initialStep,
@@ -172,12 +172,10 @@ export function VendingMachinePlayer({
         <DiagramTransport
           inline
           primary={{
-            label:
-              view.step === IDLE_STEP || atEnd
-                ? t("vending-machine-run")
-                : t("diagram-next-step"),
+            label: t("vending-machine-run"),
             icon: <ShoppingCart />,
-            onClick: advance,
+            onClick: run,
+            disabled: isRunning,
           }}
           current={view.step}
           total={VENDING_MACHINE_LAST_STEP}

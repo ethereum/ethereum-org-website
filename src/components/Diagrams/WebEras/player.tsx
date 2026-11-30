@@ -51,10 +51,12 @@ export function WebErasPlayer({
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [era, setEra] = useState<EraId>(initialPreset)
-  const { step, atEnd, advance, goTo, reset } = useStepPlayer({
+  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
     idle: IDLE_STEP,
     last: WEB_ERAS_LAST_STEP,
     initial: initialStep,
+    dwellMs: 3200,
+    dwellReducedMs: 3600,
     paused: !inView.visible,
   })
   const view = useMemo(() => getWebErasView(era, step), [era, step])
@@ -119,12 +121,10 @@ export function WebErasPlayer({
         <DiagramTransport
           inline
           primary={{
-            label:
-              view.step === IDLE_STEP || atEnd
-                ? t("web-eras-run")
-                : t("diagram-next-step"),
+            label: t("web-eras-run"),
             icon: <CircleHelp />,
-            onClick: advance,
+            onClick: run,
+            disabled: isRunning,
           }}
           current={view.step}
           total={WEB_ERAS_LAST_STEP}
