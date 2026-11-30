@@ -1,5 +1,12 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.5/10
+Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
+
+**Fixed in this branch (~22 critical):** #113 Latin names restored on changed lines: `МетаМаск`:95, `Ерігон` x3:157, `Лодстар` x3:209 (`nodes-and-clients/index.md`); `run-a-node` table + note `Бесу/Ерігон/Незермайнд/Рет` -> `Besu/Erigon/Nethermind/Reth`; `nodes-as-a-service:225` `Бесу`; `statelessness:29,33` `Портал Нетворк` -> `Portal Network`. #112 long forms where English is bare: `frameworks:59,64` `(dapp)`; `nodes-and-clients:95` `(dapps)`, `:161` `рівня 1 (L1)`/`(рівень 2 (L2))`; `statelessness:29` `(DAO)`, `:81` `(L1)`; `privacy:122` `(DAO)`; `supply:45` `(NFT)`/`(DeFi)`. Glossary: `чайових з комісій` -> `пріоритетних комісій` (`merge:167`, glossary tip = пріоритетна комісія).
+
+**Open (warnings):** `(EOA)` x2 added to the English long form (`transactions:15,25`); `рівня 2 (L2)` kept where English says the long form; `чайових`/`чайові` on unchanged `merge:70,74` (pre-existing glossary deviation); unchanged lines still carry `Німбус`-style client transliterations.
+
 ## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 9.0/10
 Scope: 90 files (71 markdown, 19 JSON), incremental updates; all 71 markdown diffs and all 19 JSON diffs read in full against English. Scripted sweeps clean (no U+3002/U+2060, no foreign-script, no Russian-only letters).
 
@@ -245,3 +252,16 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `tip` -> `надбавка`/`заохочення`; `повинна бути принаймні не меншою` says "at least" twice (gas:89); `акаунт` vs `рахунок` in one paragraph.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.6/10
+Scope: 15 developer tutorials (incremental updates), changed lines only; no page-courses.json for this locale.
+
+**Fixed in this branch:**
+
+- all-you-can-cache:45 inline file name `Кеш.sol` -> `Cache.sol` (identifier translated)
+- yellow-paper-evm:37 `Кеччак-256` -> `Keccak-256` (name of a hash function; matches the table at :228 and ru)
+
+**Open / notes:**
+
+- `tags: ["рівень 2 (L2)"]` keeps the glossary `(L2)` that English lacks (case-only change in this PR); warning.
+- Pre-existing, untouched lines still carry transliterated names (`Юнісвоп`, `ОупенЗеппелін`, `МетаМаск`, `Лайтгаус`); out of scope.
