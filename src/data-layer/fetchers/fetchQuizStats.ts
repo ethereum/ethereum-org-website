@@ -105,13 +105,13 @@ export async function fetchQuizStats(): Promise<QuizStatsData> {
     report("Events.getAction"),
     report("Events.getName"),
     // Events.getName folds all but the top 500 names into "Others", which drops
-    // most QID rows. The "Question answered" action's name subtable is not
-    // truncated, so read it flattened and filtered to that action server-side.
+    // most QID rows. The "Question answered" action's name subtable keeps all of
+    // them on our instance; the filter still lets an "Others" row through.
     report("Events.getAction", {
       secondaryDimension: "eventName",
       flat: "1",
       filter_column: "label",
-      filter_pattern: `^${ANSWERED_ACTION} - ${QID_PREFIX}`,
+      filter_pattern: `^${ANSWERED_ACTION} - `,
     }),
   ])
 
@@ -140,17 +140,28 @@ export async function fetchQuizStats(): Promise<QuizStatsData> {
   const averageScore = (answered.sum_event_value / questionsAnswered) * 100
   const retryRate = (retried.nb_events / questionsAnswered) * 100
 
-  const questionRows = new Map(
-    questionRowList.flatMap((row) =>
-      row.Events_EventName?.startsWith(QID_PREFIX)
-        ? [[row.Events_EventName.slice(QID_PREFIX.length), row] as const]
-        : []
-    )
+  // A non-QID row means Matomo folded part of the subtable into "Others"; throw
+  // so the last good blob survives instead of storing partial per-quiz figures.
+  const unexpected = questionRowList.find(
+    (row) => !row.Events_EventName?.startsWith(QID_PREFIX)
   )
 
-  if (!questionRows.size) {
+  if (unexpected) {
+    throw new Error(
+      `Unexpected "${unexpected.label}" row in Matomo's "${ANSWERED_ACTION}" names; the subtable may be truncated`
+    )
+  }
+
+  if (!questionRowList.length) {
     throw new Error(`No "${QID_PREFIX}" rows returned by Matomo`)
   }
+
+  const questionRows = new Map(
+    questionRowList.map((row) => [
+      row.Events_EventName!.slice(QID_PREFIX.length),
+      row,
+    ])
+  )
 
   const byQuiz: Record<string, QuizStatsEntry> = {}
 
