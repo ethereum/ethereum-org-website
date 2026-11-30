@@ -1711,7 +1711,7 @@ export const walletsData: WalletData[] = [
   },
   {
     last_updated: "2024-11-21",
-    name: "Bitget wallet",
+    name: "Bitget Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: BitgetImage,
     twBackgroundColor: "bg-[#00F0FF]",
