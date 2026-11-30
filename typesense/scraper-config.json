@@ -2,6 +2,8 @@
   "index_name": "ethereumorg-staging",
   "stop_urls": [
     "/api/",
+    "/courses/[^/?#]+/[^/?#]+",
+    "/courses/profile",
     "\\.(png|jpg|jpeg|svg|gif|webp|ico|css|js)$"
   ],
   "selectors": {
