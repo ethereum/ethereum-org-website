@@ -155,6 +155,8 @@ export type CatalogWalletCard = Pick<
   fees?: string
   /** The viewer's own language, when this wallet speaks it. */
   localeLanguage?: string
+  /** `WalletData.notice` with its key already translated. */
+  notice?: { text: string; url?: string }
 }
 
 export const toCatalogCard = (
@@ -181,6 +183,12 @@ export const toCatalogCard = (
   }),
   ...(wallet.fees?.length && {
     fees: formatWalletFees(wallet.fees, intl.locale, intl.t),
+  }),
+  ...(wallet.notice && {
+    notice: {
+      text: intl.t(wallet.notice.key),
+      ...(wallet.notice.url && { url: wallet.notice.url }),
+    },
   }),
   // `enrichWallet` hoists the viewer's language to the front of the list.
   ...((wallet.languages_supported as string[]).includes(intl.locale) && {
