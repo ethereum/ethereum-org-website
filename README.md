@@ -2272,6 +2272,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/e
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Alike001"><img src="https://avatars.githubusercontent.com/u/211592156?v=4&size=100" width="100px" height="100px" alt="Hammed Ali Oyeleye "/><br /><sub><b>Hammed Ali Oyeleye </b></sub></a><br /><a href="https://github.com/ethereum/ethereum-org-website/issues?q=author%3AAlike001" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://www.cryptolwa.io"><img src="https://avatars.githubusercontent.com/u/275822270?v=4&size=100" width="100px" height="100px" alt="CryptoLwa.io"/><br /><sub><b>CryptoLwa.io</b></sub></a><br /><a href="#content-Lwa-of-Crypto" title="Content">🖋</a></td>
     </tr>
   </tbody>
 </table>
