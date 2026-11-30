@@ -129,6 +129,33 @@ export function replaceOutsideInlineCode(
   return out + fn(line.slice(last))
 }
 
+/**
+ * Markdown image `![alt](src "title")`. Groups: 1 alt (backslash escapes
+ * allowed, so `\]` does not end it), 2 src plus any title. Known limit: an
+ * alt with unescaped nested brackets (`![Storage[6]](x.png)`) is not matched.
+ */
+export const IMAGE_RE = /!\[((?:\\[\s\S]|[^\\\]])*)\]\(([^)]+)\)/g
+
+/**
+ * `original` (one IMAGE_RE match) with its alt replaced by a translation, src
+ * and title kept byte-for-byte. Newlines are collapsed, a bracket with an even
+ * run of backslashes before it is escaped and a dangling trailing backslash is
+ * dropped, since each would end or break the image; an empty reply keeps the
+ * English alt.
+ */
+export function rebuildImage(original: string, translatedAlt: string): string {
+  const anchored = new RegExp(`^${IMAGE_RE.source}$`)
+  const m = anchored.exec(original)
+  if (!m || translatedAlt === m[1]) return original
+  const alt = replaceOutsideInlineCode(
+    translatedAlt.replace(/\s*\n\s*/g, " "),
+    (run) => run.replace(/(?<!\\)((?:\\\\)*)([[\]])/g, "$1\\$2")
+  ).replace(/(?<!\\)((?:\\\\)*)\\$/, "$1")
+  const rebuilt = `![${alt.trim() ? alt : m[1]}](${m[2]})`
+  // A bracket hidden in a code span (or an odd backtick) defeats the escape.
+  return anchored.test(rebuilt) ? rebuilt : original
+}
+
 /** Inline code spans outside fenced blocks, backticks included, in order. */
 export function inlineCodeSpans(text: string): string[] {
   FENCED_BLOCK_RE.lastIndex = 0
