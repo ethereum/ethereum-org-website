@@ -408,7 +408,7 @@ const sitesOf = (urls) =>
 // The product's own sites, from the author-sourced URLs the agent cited; the request's links only when those give none.
 export function productSites(item, request = "") {
   const cited = sitesOf(
-    [...arr(item.criteria, 20), ...arr(item.facts, 15)]
+    [...arr(item.criteria, 20), ...optArr(item.facts, 15)]
       .filter((c) => c.source === "author")
       .map((c) => publicUrl(String(c.url || "")))
   )
@@ -604,6 +604,14 @@ const arr = (v, n = 15) => {
     throw new Error(`expected a JSON array, got ${typeof v}`)
   return v.filter((x) => x != null).slice(0, n)
 }
+// A malformed optional list is dropped so it can't stop the post.
+const optArr = (v, n) => {
+  try {
+    return arr(v, n)
+  } catch {
+    return []
+  }
+}
 
 // The quote must be ≥20 chars; "…" may join pieces of ≥12 chars that appear in order.
 export function quoteFound(quote, pageText) {
@@ -694,10 +702,11 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
     }
   }
 
-  if (!arr(item.criteria).length) throw new Error("no criteria submitted")
+  const submitted = arr(item.criteria, 32)
+  if (!submitted.length) throw new Error("no criteria submitted")
   let downgraded = 0
   const criteria = []
-  for (const c of arr(item.criteria, 32)) {
+  for (const c of submitted) {
     const x = {
       criterion: str(c.criterion, 200),
       status: STATUS.includes(c.status) ? c.status : "unknown",
@@ -717,7 +726,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
 
   let dropped = 0
   const facts = []
-  for (const f of arr(item.facts, 15)) {
+  for (const f of optArr(item.facts, 15)) {
     const x = { fact: str(f.fact, 300), ...base(f) }
     if (facts.length < 5 && x.fact && (await verify(x, f)) === "ok")
       facts.push(x)
@@ -726,7 +735,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
 
   // Kept only when the quoted text really is in that file on dev.
   const existing = []
-  for (const e of arr(item.existing, 5)) {
+  for (const e of optArr(item.existing, 5)) {
     const x = { path: str(e.path, 200), text: str(e.text, 200) }
     if (!/^[\w./[\]-]+$/.test(x.path) || x.path.includes("..")) continue
     if (squash(x.text).length < 8) continue
@@ -748,7 +757,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
     criteria,
     facts,
     existing,
-    askAuthor: arr(item.ask_author, 3).map((s) => str(s, 300)),
+    askAuthor: optArr(item.ask_author, 3).map((s) => str(s, 300)),
     injection: str(item.injection, 300),
     verification: { checked, downgraded, dropped },
   }
