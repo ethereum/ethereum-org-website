@@ -2901,6 +2901,7 @@ export const walletsData: WalletData[] = [
   {
     last_updated: "2026-11-30",
     name: "Ownbit",
+    fees: [{ type: "annual-membership", usd: 69, from: true }],
     image: OwnbitImage,
     twBackgroundColor: "bg-[#FFFFFF]",
     twGradiantBrandColor: "from-[#ffffff]",

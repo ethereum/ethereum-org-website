@@ -775,6 +775,7 @@ export type WalletFeeType =
   | "staking"
   | "shield-unshield"
   | "device"
+  | "annual-membership"
   /** One-off: renders the whole "Free tier, paid plans from {usd}/month" template */
   | "free-tier-plans"
 
