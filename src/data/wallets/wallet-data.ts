@@ -65,6 +65,10 @@ export const walletsData: WalletData[] = [
     twBackgroundColor: "bg-[#FFFFFF]",
     twGradiantBrandColor: "from-[#ffffff]",
     url: "https://keyst.one/",
+    notice: {
+      key: "page-find-wallet-notice-keystone",
+      url: "https://x.com/KeystoneWallet/status/2114719318722404578",
+    },
     active_development_team: true,
     languages_supported: ["en", "zh", "es", "ko", "ja", "de"],
     twitter: "https://x.com/KeystoneWallet",
