@@ -87,7 +87,7 @@ Block explorers have become a common place for people to track the progress of t
 - To - The address of the recipient or smart contract that the transaction interacts with
 - Tokens transferred - A list of tokens that were transferred as part of the transaction
 - Value - The total ETH value being transferred
-- Transaction fee - The amount paid to the validator to process the transaction (calculated by gas price\*gas used)
+- Transaction fee - The total fee paid for the transaction (calculated by gas price\*gas used). The base fee part is burned, and only the priority fee (tip) goes to the validator
 
 **Advanced data**
 
