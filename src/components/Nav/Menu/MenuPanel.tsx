@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/card"
 import Eyebrow from "@/components/ui/eyebrow"
 import { BaseLink } from "@/components/ui/Link"
-import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { isHrefActive } from "@/lib/utils/url"
@@ -96,14 +95,7 @@ export const FeaturedCard = ({
     <CardContent className="space-y-1">
       <Eyebrow>{featured.eyebrow}</Eyebrow>
       <CardTitle asChild size="sm" spacing="none">
-        <span className="flex flex-wrap items-center gap-2 font-bold">
-          {featured.label}
-          {featured.badge && (
-            <Tag asChild size="small" status="tag" variant="subtle">
-              <span>{featured.badge}</span>
-            </Tag>
-          )}
-        </span>
+        <span className="font-bold">{featured.label}</span>
       </CardTitle>
       <CardParagraph size="sm">{featured.description}</CardParagraph>
     </CardContent>

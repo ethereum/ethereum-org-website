@@ -118,7 +118,6 @@ export const buildNavigation = (
       label: t("nav-courses-label"),
       description: t("nav-courses-description"),
       href: "/courses/",
-      badge: t("docsearch-ask-beta"),
     },
     groups: [
       {

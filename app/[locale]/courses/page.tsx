@@ -29,7 +29,6 @@ import PageHero from "@/components/Hero/PageHero"
 import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
 import { Section } from "@/components/ui/section"
-import { Tag } from "@/components/ui/tag"
 
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
@@ -71,12 +70,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         <PageHero
           heroComponent={<HubNextUp tracks={catalog} />}
           breadcrumbs={{ slug: "courses" }}
-          eyebrow={
-            <Tag size="small" status="tag" variant="subtle">
-              {tCommon("docsearch-ask-beta")}
-            </Tag>
+          title={
+            <>
+              {t("page-courses-hero-title")}{" "}
+              <sup className="static align-super text-base font-bold text-primary lowercase lg:text-xl">
+                {tCommon("docsearch-ask-beta")}
+              </sup>
+            </>
           }
-          title={t("page-courses-hero-title")}
           description={t("page-courses-hero-description")}
         />
 
