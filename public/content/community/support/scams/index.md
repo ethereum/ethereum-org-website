@@ -12,7 +12,7 @@ Cryptocurrency scams target people of all experience levels, including professio
 <AlertContent>
 <AlertDescription>
 
-**No one can reverse blockchain transactions.** If someone contacts you claiming they can recover your funds for a fee, that is almost certainly a second scam. See [recovery scams](#scam-types) below.
+**No one can reverse blockchain transactions.** If someone contacts you claiming they can recover your funds for a fee, that is almost certainly a second scam. See [recovery scams](#recovery-scams) below.
 
 </AlertDescription>
 </AlertContent>
@@ -20,12 +20,15 @@ Cryptocurrency scams target people of all experience levels, including professio
 
 ## Secure your remaining assets {#secure-assets}
 
-If you interacted with a scammer or suspect your wallet is compromised, take these steps immediately:
+If you interacted with a scammer or suspect your wallet is compromised, take these steps immediately. If your account is empty, don't send ETH to it to pay fees: a malicious [EIP-7702 delegation](/guides/how-to-check-and-remove-eip-7702-delegation/) can take it instantly.
 
-1. **Move remaining funds** to a new, secure wallet that the scammer does not have access to
+1. **Move remaining funds** to a new wallet with a **new recovery phrase**, created on a device you trust. A new account inside the same wallet is not safe
 2. **Revoke token approvals.** Scammers often trick you into approving unlimited token spending. Revoking these permissions prevents further draining of your wallet
 3. **Change passwords** on any exchange accounts that may be linked
 4. **Enable two-factor authentication (2FA)** on all crypto-related accounts
+5. **Check for an account delegation** and [remove it](/guides/how-to-check-and-remove-eip-7702-delegation/) if you didn't set it up yourself
+
+If funds are being drained right now, [SEAL 911](https://securityalliance.org/our-work/seal-911) connects you with volunteer security researchers who respond to active hacks.
 
 ### How to revoke token approvals {#revoke-approvals}
 
@@ -55,13 +58,13 @@ Reporting helps warn other users and may assist law enforcement investigations. 
 
 - [PhishTank](https://phishtank.org/): submit and verify phishing URLs
 - [Google Safe Browsing](https://safebrowsing.google.com/safebrowsing/report_phish/): report phishing sites to Google so they get blocked in Chrome and other browsers
-- [Netcraft](https://report.netcraft.com/report/mistake): report malicious and fraudulent websites
+- [Netcraft](https://report.netcraft.com/report): report malicious and fraudulent websites
 - Report directly on the social media platform where the scam occurred (Twitter/X, Discord, Telegram all have reporting features)
 
 ### Report to law enforcement {#report-law-enforcement}
 
 - **United States:** [FBI Internet Crime Complaint Center (IC3)](https://www.ic3.gov/)
-- **United Kingdom:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **United Kingdom:** [Report Fraud](https://www.reportfraud.police.uk/) (England, Wales and Northern Ireland; in Scotland, call Police Scotland on 101)
 - **European Union:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Other countries:** file a report with your local police. Cryptocurrency fraud is a crime in most jurisdictions
 
@@ -82,47 +85,7 @@ Because Ethereum is decentralized, no central authority can reverse transactions
 
 Reporting is still valuable. Reports help law enforcement track organized fraud rings, and flagging addresses on Chainabuse and Etherscan warns future potential victims.
 
-## Types of scams to watch for {#scam-types}
-
-<ExpandableCard
-title="Giveaway and airdrop scams"
-contentPreview="No one is giving away free ETH. These offers are always scams."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
-
-Scammers create fake giveaways promising to multiply your ETH or give you free tokens. They often impersonate well-known figures like Vitalik Buterin. If you send ETH to a "giveaway" address, you will not receive anything back.
-
-**Remember:** Vitalik and other prominent figures will never ask you to send them ETH.
-
-[More on common scams](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Impersonation and fake support"
-contentPreview="No one from Ethereum or ethereum.org will ever contact you first."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-Scammers impersonate Ethereum team members, moderators, or support agents on Discord, Telegram, and social media. They may send you direct messages offering help or claiming there is a problem with your account.
-
-**Remember:**
-
-- There is no "Ethereum support team"
-- Real moderators will never DM you first
-- Never share your seed phrase or private keys with anyone, for any reason
-- Never click links sent in unsolicited messages
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Recovery scams"
-contentPreview="After being scammed, watch out for fake 'crypto recovery experts.'"
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
+## Watch out for recovery scams {#recovery-scams}
 
 Recovery scams specifically target people who have already lost funds. Scammers monitor social media for people talking about being scammed, then reach out posing as "blockchain investigators" or "crypto recovery experts."
 
@@ -130,30 +93,10 @@ They promise to trace and recover your stolen crypto for an upfront fee. After y
 
 **No legitimate service can reverse blockchain transactions.** Anyone promising this is lying. This is one of the most common follow-up scams.
 
-</ExpandableCard>
+## Learn to spot other scams {#scam-types}
 
-<ExpandableCard
-title="Phishing websites and fake apps"
-contentPreview="Scam sites mimic real wallets and exchanges to steal your credentials."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+Scammers reuse the same handful of tricks, from fake giveaways and impersonators to signature traps. Learning them is the best way to avoid being targeted again.
 
-Phishing sites look identical to real wallet apps, exchanges, or DeFi platforms. They trick you into entering your seed phrase or connecting your wallet, then drain your funds.
-
-**Protect yourself:**
-
-- Always verify the URL before connecting your wallet
-- Bookmark the official sites you use regularly
-- Never enter your seed phrase on any website. Legitimate apps never ask for it
-- Use [PhishTank](https://phishtank.org/) to check suspicious URLs
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  How to identify scam tokens
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Full guide to Ethereum security and scam prevention
+<DocLink href="/security/scams/">
+  How to spot crypto scams
 </DocLink>
