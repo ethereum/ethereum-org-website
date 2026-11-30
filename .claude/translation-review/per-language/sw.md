@@ -1,5 +1,43 @@
 # Swahili (sw) -- Translation Review Findings
 
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 7.9/10
+Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
+
+**Fixed in this branch (~16 critical):** #112 long forms where English is bare: `Kiolesura cha Kupanga Programu Tumizi (API)` -> `API` (`patricia-merkle-trie:209`, `frameworks:121`), `Kiambishi Awali cha Urefu Kijirudiacho (RLP)` -> `RLP` (`patricia:221`), `(DeFi)` x4, `(dapp)`, `(NFT)` (`frameworks`, `nodes-as-a-service:59`, `supply:45`), `tabaka la 1 (L1)` / `(tabaka la 2 (L2))` (`nodes-and-clients:161`, `statelessness:81`), `Thamani ya Juu Inayoweza Kutolewa (MEV)` (`merge:167`), `(DAO)` (`statelessness:29`, `privacy:122`). #113 `Potal Netwoki` -> `Portal Network` (`statelessness:29,33`). Glossary: `vidokezo vya ada` (hints) -> `ada za kipaumbele` for "fee tips" (`merge:167`).
+
+**Open (warnings):** `tabaka la 2 (L2)` / `tabaka la 1 (L1)` kept where English says the long form; `Kiambishi Awali cha Urefu Kijirudiacho (RLP)` at `transactions:102` (English long form); `Wajenga kizuizi` for block builders (glossary, `kizuizi` = obstruction; `privacy:44,58`); `imesafirishwa` for "shipped"; mixed `mteja`/`kiteja` for client.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.4/10
+Scope: 74 markdown (docs, tutorials, roadmap, staking, descriptions) + 19 JSON namespaces, changed lines only. 0 scripted-sweep hits (no U+3002/U+2060/foreign script in changed files).
+
+**Fixed in this branch:**
+
+- `glossary.json` block-builder-definition: `kuitoa` -> `kukitoa` (object is `kitalu`, class 7; the tooltip copy had it right)
+- zk-rollups: three new `maarifa sifuri` (heading + 2 body sites) -> `sifuri-maarifa`, matching the file's own form
+- programming-languages/javascript:60-62 software client rendered `mteja` (customer) -> `kiteja` (EthereumJS execution client, archived client label, validator client at L55); `mteja wa mwafaka` for Lodestar left (glossary)
+- archive-nodes:55 new `kila mteja` -> `kila kiteja`
+- secure-development-workflow:39 `Kiolesura cha Kupanga Programu Tumizi (API)` expansion of bare English `API` -> `API` (known-patterns #112, markdown not covered by the JSON fix pass)
+
+**Open (native call needed):**
+
+- `shielded pool`: tooltip `Bwawa lililokingiwa` vs glossary.json `Dimbwi fiche` vs organizations `Mabwawa ya faragha`; no ETHGlossary entry
+- `tabaka la 2 (L2)` / `tabaka la 1 (L1)` parenthetical added/uppercased on ~150 changed lines where English is bare `Layer 2` (the pipeline only changed case from `(l2)`; pre-existing expansion)
+- `block builder` glossary `mjenga kizuizi` (kizuizi = obstruction; known #113); `Wavinjari wa kitalu` for block explorers (glossary `kichunguzi`); `hamisho` for `uhamisho` in several new lines; `kipengele` used for `function` in interact-with-other-contracts (glossary-silent, KB prefers `kitendaji`); code comments `Fankisheni`/`Getter` in logging-events
+- erc-721 `tokani zisizobadilishika` vs glossary `tokheni mbadala`; ETHBEAT ranking text `muhtasari wa ukuaji` for scaling
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 8.6/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `Kiolesura cha Kupanga Programu Tumizi (API)` expanded x24 where English has bare `API`, and `tabaka la 1 (L1)` expansions in 17 diagram values (#112); `mjenga kizuizi` for block builder comes from the glossary but `kizuizi` means obstruction (block is `kitalu`, #113); prover = `mthibitishaji` collides with validator.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.5/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: ufungumanisho typo to ufungamanisho, by BALs to na BALs. Open: client regressed kiteja to mteja/wateja, validator plural, Piga simu for call, Kisheria for enshrined, coined terms.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.2/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: `angalau` (at least) for at-most in attestations inclusion delay, ada za kipaumbele, wathibitishaji plural, minyororo ya vitalu, ukataji, mchepuko. Open: relay Rilei vs wapeanaji, honest as halali.
+
 ## PR #18772 (community-stories.json, 2026-07-10) -- 9.1/10
 - CRIT fixed: passive-voice agency reversal in story-casio: "benki zote zilikataliwa maombi yangu" (banks WERE denied) -> "benki zote zilikataa maombi yangu" (banks denied my applications). Passive constructions are an inversion vector -- check polarity of passive renderings on every sw import.
 - WARN: "took for granted" -> "tulivichukulia poa" (considered them cool) weakens the idiom (story-yamille).
@@ -186,3 +224,29 @@ Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-clien
 
 - multi-client: software client as `wateja` (customer) at 6 changed sites plus unchanged L3/L7/L16. Not auto-fixed: ETHGlossary itself sanctions `mteja wa mwafaka` (consensus client) and lists `mteja wa utekelezaji` as an alias for execution client, so there is no single deterministic target. Glossary follow-up: reconcile `kiteja` vs `mteja` across client entries
 - multi-client:61/219 "mapped" -> `-chorwa` (drawn); 250 `matukio` for instances; `kichunguza bloku` vs glossary `kichunguzi cha bloku` -- native call
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.4/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Glossary: `Pochi` -> `Mikoba` (translation-program:9).
+
+**Open / notes:**
+
+- `inatambuliwa` for "determined" (dev had `inabainishwa`); `ufungamanisho` used for "no obligation"; msanidi/wasanidi drift.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.4/10
+Scope: 16 developer tutorials (incremental updates), changed lines only; no page-courses.json for this locale.
+
+**Fixed in this branch:**
+
+- all-you-can-cache:49 inline file name `Kache.sol` -> `Cache.sol` (identifier translated)
+- secret-state:170 `kiolesura cha mtumiaji (UI)` -> `UI` (English leaves UI bare; known-patterns #112)
+
+**Open / notes:**
+
+- `tags: ["tabaka la 2 (L2)"]` keeps the glossary `(L2)` that English lacks (case-only change in this PR); warning.
+- Glossary entries conflict internally (`block` = `kitalu`, `block builder` = `mjenga kizuizi`); see known-patterns #113.

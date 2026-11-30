@@ -25,7 +25,10 @@ import {
   mergeBranchInto,
 } from "./lib/github/branches"
 import { getDestinationFromPath, SharedCommitter } from "./lib/github/commits"
-import { restoreCodeBlocksStrict } from "./lib/llm/code-block-extractor"
+import {
+  restoreCodeBlocksStrict,
+  restoreInlineCode,
+} from "./lib/llm/code-block-extractor"
 import {
   callReserveUsd,
   minimumFuseUsd,
@@ -56,6 +59,7 @@ import {
 } from "./lib/llm/manifest-adapter"
 import { openRouterKeyStatus } from "./lib/llm/openrouter"
 import { planIncrementalBatches } from "./lib/llm/plan"
+import { loadGlossary, loadTermRoles } from "./lib/llm/prompt-builder"
 import { classifyFailure, Quarantine } from "./lib/quarantine"
 import { generateTempBranchName } from "./lib/utils/branch-naming"
 import type { TaskResult } from "./lib/utils/task-pool"
@@ -135,60 +139,6 @@ function getManifestPath(
   type: "source" | "translation"
 ): string {
   return path.join(MANIFESTS_DIR, destPath, `${type}.json`)
-}
-
-/**
- * Fetch glossary terms from ETHGlossary API, filtered to terms
- * that appear in the source content for a given language.
- * Returns Map<english, translation> for prompt injection.
- * Includes term notes as parenthetical context when available.
- */
-async function loadGlossary(
-  fileContent: string,
-  locale: string
-): Promise<Map<string, string>> {
-  try {
-    const res = await fetch(`${GLOSSARY_API_URL}/filter`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: fileContent, language: locale }),
-    })
-    if (!res.ok) {
-      console.warn(
-        `[glossary] API returned ${res.status} for ${locale}, continuing without glossary`
-      )
-      return new Map()
-    }
-    const data = (await res.json()) as {
-      terms: Array<{
-        english: string
-        translation: string
-        note?: string
-      }>
-    }
-    // Sanitize all glossary fields to prevent prompt injection
-    // eslint-disable-next-line no-control-regex
-    const controlCharRe = new RegExp("[\\u0000-\\u001f]", "g")
-    const sanitize = (s: string, maxLen: number) =>
-      s.replace(controlCharRe, "").replace(/\n/g, " ").slice(0, maxLen)
-
-    const map = new Map<string, string>()
-    for (const term of data.terms) {
-      const safeEnglish = sanitize(term.english, 200)
-      const safeTranslation = sanitize(term.translation, 500)
-      const safeNote = term.note ? sanitize(term.note, 200) : ""
-      const value = safeNote
-        ? `${safeTranslation} (${safeNote})`
-        : safeTranslation
-      map.set(safeEnglish, value)
-    }
-    return map
-  } catch (err) {
-    console.warn(
-      `[glossary] Failed to fetch for ${locale}: ${err instanceof Error ? err.message : String(err)}`
-    )
-    return new Map()
-  }
 }
 
 /**
@@ -363,7 +313,12 @@ async function buildGeminiTranslator(
     ? (langEntry as { code: string; name: string }).name
     : locale
 
-  const glossaryTerms = await loadGlossary(englishContent, locale)
+  const glossaryTerms = await loadGlossary(
+    englishContent,
+    fileType,
+    locale,
+    GLOSSARY_API_URL
+  )
   if (config.verbose && glossaryTerms.size > 0) {
     log(`  Glossary: ${glossaryTerms.size} terms for ${locale}`)
   }
@@ -394,6 +349,8 @@ async function buildGeminiTranslator(
     projectedBytes,
     translateCount,
     codeBlocks,
+    codeLoss,
+    inlineCode,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -451,21 +408,28 @@ async function buildGeminiTranslator(
     // So the batch is re-sent first: a malformed envelope is a sampling slip
     // that a fresh sample clears. The file budget is not charged for the
     // re-sends (see createFileBudget) -- the run fuse still meters them.
-    const { translations, tokens } = await translateBatchWithParseRetry(
-      batch,
-      (prompt) =>
-        callGeminiRaw(prompt, {
-          filePath,
-          targetLanguage: locale,
-          label: "incremental",
-          irreducible: batch.irreducible,
-        }),
-      (attempt, error) =>
-        log(
-          `  batch ${index + 1}/${plan.length} did not parse (attempt ${attempt}/${PARSE_ATTEMPTS}), re-sending: ${error.message.split("\n")[0]}`,
-          "warn"
-        )
-    )
+    const { translations, tokens, complaint } =
+      await translateBatchWithParseRetry(
+        batch,
+        (prompt) =>
+          callGeminiRaw(prompt, {
+            filePath,
+            targetLanguage: locale,
+            label: "incremental",
+            irreducible: batch.irreducible,
+          }),
+        (attempt, error) =>
+          log(
+            `  batch ${index + 1}/${plan.length} rejected (attempt ${attempt}/${PARSE_ATTEMPTS}), re-sending: ${error.message.split("\n")[0]}`,
+            "warn"
+          ),
+        codeLoss ?? undefined
+      )
+    if (complaint)
+      log(
+        `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
+        "warn"
+      )
     Object.assign(allTranslations, translations)
     totalInput += tokens.input
     totalOutput += tokens.output
@@ -503,10 +467,14 @@ async function buildGeminiTranslator(
         ? allTranslations[sectionId]
         : undefined
       if (!translated) return englishFallback
-      const blocks = codeBlocks.get(sectionId)
-      if (!blocks || blocks.length === 0) return translated
-      return restoreCodeBlocksStrict(
+      const prose = restoreInlineCode(
         translated,
+        inlineCode.get(sectionId) ?? []
+      )
+      const blocks = codeBlocks.get(sectionId)
+      if (!blocks || blocks.length === 0) return prose
+      return restoreCodeBlocksStrict(
+        prose,
         blocks,
         `${filePath} (${locale}) section "${sectionId}"`
       )
@@ -526,6 +494,7 @@ async function sanitizeAndGate(opts: {
   content: string
   file: FileContext
   baseline?: string
+  baselineEnglish?: string
   mode: "incremental" | "full"
 }): Promise<string> {
   let content = opts.content
@@ -545,6 +514,7 @@ async function sanitizeAndGate(opts: {
     english: opts.file.content,
     output: content,
     baseline: opts.baseline,
+    baselineEnglish: opts.baselineEnglish,
     mode: opts.mode,
   })
   if (!gate.ok) throw new GateError(opts.destPath, gate.failures)
@@ -566,7 +536,12 @@ async function runFullTranslation(
 ): Promise<TaskResult> {
   log(`[${locale}] ${file.path}: full translation...`)
 
-  const glossaryTerms = await loadGlossary(file.content, locale)
+  const glossaryTerms = await loadGlossary(
+    file.content,
+    file.type,
+    locale,
+    GLOSSARY_API_URL
+  )
   if (config.verbose && glossaryTerms.size > 0) {
     log(`[${locale}] Glossary: ${glossaryTerms.size} terms`)
   }
@@ -719,6 +694,23 @@ async function runIncremental(
 
   const englishB = file.content
 
+  // The content tree finds no headings in CRLF text, so the merge would take the
+  // whole page for its preamble and write English over the translation.
+  if (englishA.includes("\r\n") || englishB.includes("\r\n")) {
+    log(
+      `[${locale}] ${file.path}: CRLF English, falling back to full translation`
+    )
+    return runFullTranslation(
+      file,
+      locale,
+      destPath,
+      committer,
+      baseBranchSha,
+      committedFiles,
+      localeContent
+    )
+  }
+
   const llmSectionIds = getLlmSectionIds(englishA, englishB, file.type)
   log(`[${locale}] ${file.path}: ${llmSectionIds.length} section(s) need LLM`)
 
@@ -774,7 +766,12 @@ async function runIncremental(
   if (file.type === "markdown") {
     const leaves = extractAttributeLeaves(file.content)
     if (leaves.length > 0) {
-      const glossaryTerms = await loadGlossary(file.content, locale)
+      const glossaryTerms = await loadGlossary(
+        file.content,
+        "markdown",
+        locale,
+        GLOSSARY_API_URL
+      )
       const attrResult = await translateJsxAttributes({
         leaves,
         localeContent: finalContent,
@@ -801,6 +798,7 @@ async function runIncremental(
     content: finalContent,
     file,
     baseline: localeContent,
+    baselineEnglish: englishA,
     mode: "incremental",
   })
 
@@ -901,6 +899,10 @@ async function main() {
       `[WARN] Gemini direct: no provider-side spend ceiling exists on this key`
     )
   }
+
+  // Before any task: a failure inside one is recorded per file, not fatal
+  const termRoles = await loadTermRoles(GLOSSARY_API_URL)
+  log(`Glossary term roles: ${termRoles.size}`)
 
   // If the pending branch already exists (prior run against the same base),
   // use it as the baseline: merge current base into it first (fail-fast on
