@@ -13,19 +13,17 @@ import {
   DiagramTransport,
   InteractiveDiagram,
   useDiagramFormat,
+  useDiagramText,
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
 import {
-  CHOICES,
-  fakerOdds,
+  getZkProofGameValues,
   getZkProofGameView,
   lastStep,
-  MANY_ROUNDS,
   PRESET_IDS,
-  ROUNDS,
   type Side,
   ZK_PROOF_GAME_PARTS,
   type ZkProofGamePart,
@@ -63,6 +61,7 @@ export function ZkProofGamePlayer({
     })
     return (value: number) => formatter.format(value)
   }, [locale])
+  const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState<ZkProofGamePresetId>(initialPreset)
@@ -107,25 +106,14 @@ export function ZkProofGamePlayer({
     })
   }
 
-  const allRounds = ROUNDS.knows.length
-  const odds = {
-    two: format(CHOICES),
-    rounds: format(allRounds),
-    odds: format(fakerOdds(allRounds)),
-    many: format(MANY_ROUNDS),
-    manyOdds: format(fakerOdds(MANY_ROUNDS)),
-  }
+  const values = getZkProofGameValues(text)
 
   return (
     <InteractiveDiagram
       className={className}
       layout="stacked"
-      caption={t("zk-proof-game-caption", odds)}
-      description={t("zk-proof-game-description", {
-        ...odds,
-        a: sideLabels.a,
-        b: sideLabels.b,
-      })}
+      caption={t("zk-proof-game-caption", values)}
+      description={t("zk-proof-game-description", values)}
       fig={fig}
       title={t("zk-proof-game-title")}
       parts={parts}

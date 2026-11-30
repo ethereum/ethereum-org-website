@@ -1,3 +1,5 @@
+import type { DiagramText } from "@/lib/types"
+
 /**
  * Plain model for `VendingMachineDiagram` on /smart-contracts/ ("A digital
  * vending machine"). The page's steps: choose a product, see its price, pay,
@@ -129,5 +131,19 @@ export const getVendingMachineView = (
     released,
     reverted: done && !result.passed,
     stockLeft: stock - released,
+  }
+}
+
+/** Values the description quotes, for the player and the agent markdown. */
+export const getVendingMachineValues = ({ number, t, steps }: DiagramText) => {
+  const eth = (amount: number) =>
+    t("vending-machine-eth", {
+      amount: number(amount / MICRO_PER_ETH, { maximumFractionDigits: 6 }),
+    })
+  return {
+    price: eth(PRICE),
+    short: eth(VENDING_MACHINE_PRESETS.short.paid),
+    stock: number(START_STOCK),
+    ...steps(VENDING_MACHINE_LAST_STEP),
   }
 }

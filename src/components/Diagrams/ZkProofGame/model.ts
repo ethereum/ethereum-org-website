@@ -1,3 +1,5 @@
+import type { DiagramText } from "@/lib/types"
+
 /**
  * Plain model for `ZkProofGameDiagram` on /zero-knowledge-proofs/: the
  * page's Ali Baba cave story (Quisquater et al., "How to explain
@@ -143,3 +145,14 @@ export const getZkProofGameView = (
     verdict: caught ? "caught" : convinced ? "convinced" : null,
   }
 }
+
+/** Values the caption and description quote, for the player and the agent markdown. */
+export const getZkProofGameValues = ({ number, t }: DiagramText) => ({
+  two: number(CHOICES),
+  rounds: number(ROUNDS.knows.length),
+  odds: number(fakerOdds(ROUNDS.knows.length)),
+  many: number(MANY_ROUNDS),
+  manyOdds: number(fakerOdds(MANY_ROUNDS)),
+  a: t("zk-proof-game-side-a"),
+  b: t("zk-proof-game-side-b"),
+})

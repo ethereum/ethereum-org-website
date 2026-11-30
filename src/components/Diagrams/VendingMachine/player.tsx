@@ -13,16 +13,17 @@ import {
   DiagramTransport,
   InteractiveDiagram,
   useDiagramFormat,
+  useDiagramText,
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
 import {
+  getVendingMachineValues,
   getVendingMachineView,
   MICRO_PER_ETH,
   PRICE,
-  START_STOCK,
   VENDING_MACHINE_LAST_STEP,
   VENDING_MACHINE_PARTS,
   VENDING_MACHINE_PRESET_IDS,
@@ -55,6 +56,7 @@ export function VendingMachinePlayer({
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
+  const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState(initialPreset)
@@ -129,15 +131,10 @@ export function VendingMachinePlayer({
       illustrationClassName="max-w-2xl"
       className={className}
       caption={t("vending-machine-caption")}
-      description={t("vending-machine-description", {
-        price: eth(PRICE),
-        short: eth(VENDING_MACHINE_PRESETS.short.paid),
-        stock: format(START_STOCK),
-        step1: format(1),
-        step2: format(2),
-        step3: format(3),
-        step4: format(4),
-      })}
+      description={t(
+        "vending-machine-description",
+        getVendingMachineValues(text)
+      )}
       fig={fig}
       title={t("vending-machine-title")}
       parts={parts}
