@@ -23,6 +23,7 @@ export type NavGroup = {
 export type NavFeatured = NavLink & {
   eyebrow: string
   description: string
+  badge?: string
 }
 
 export type NavSectionDetail = {
