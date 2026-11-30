@@ -61,7 +61,7 @@ Reporting helps warn other users and may assist law enforcement investigations. 
 ### Report to law enforcement {#report-law-enforcement}
 
 - **United States:** [FBI Internet Crime Complaint Center (IC3)](https://www.ic3.gov/)
-- **United Kingdom:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **United Kingdom:** [Report Fraud](https://www.reportfraud.police.uk/)
 - **European Union:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Other countries:** file a report with your local police. Cryptocurrency fraud is a crime in most jurisdictions
 
