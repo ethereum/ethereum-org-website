@@ -195,20 +195,19 @@ Because stake can move in and out of the network faster, the change roughly halv
 
 Ethereum's Glamsterdam upgrade aims to improve the user experience, enhance data discoverability, and handle rising message sizes to prevent sync failures. This makes it easier to track what's happening onchain while preventing technical hiccups as the network scales.
 
-### Reduce intrinsic transaction gas costs {#reduce-intrinsic-transaction-gas-costs}
+### Resource-based intrinsic transaction gas {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Lowers the base fee for transactions, reducing the overall cost of a simple native ETH payment
-- Makes smaller transfers more affordable, boosting Ethereum's viability as a routine medium of exchange
+- Splits the flat base cost of every transaction into separate charges for the work the transaction actually causes
+- Keeps a standard ETH transfer between existing accounts at 21,000 gas
+- Makes a transfer that creates a new account pay for that account, raising its cost to about 204,600 gas
 
-All Ethereum transactions have a flat base gas fee today, regardless of how simple or complex it is to process. **Reduce intrinsic transaction gas (or EIP-2780)** proposes reducing that base fee to make a standard ETH transfer between existing accounts up to **71% cheaper**.
+Today every Ethereum transaction pays the same flat base cost of 21,000 gas, whether it is a simple payment or creates a new account that every node must store forever. **Resource-based intrinsic transaction gas (or EIP-2780)** breaks that flat cost into its parts: verifying the sender's signature and updating their account, touching the recipient, and writing the recipient's new balance. For an ETH transfer to an existing account these still add up to 21,000 gas, so everyday payments cost the same as before.
 
-Reduce intrinsic transaction gas works by breaking down the transaction fee to reflect only the basic, essential work the computers running the network actually do, like verifying a digital signature and updating a balance. Because a basic ETH payment doesn't execute complex code or carry extra data, this proposal would reduce its fee to match its lightweight footprint.
+The difference is in transfers that create a new account. Sending ETH to an address that has never held anything adds a permanent new record to Ethereum's state. Under EIP-2780, that transfer also pays the [state creation charge](#state-creation-gas-cost-increase) set by EIP-8037, currently 183,600 gas, for a total of about 204,600 gas, roughly ten times a standard transfer. The charge follows EIP-8037's cost per state byte, so it can change if that price is updated.
 
-The proposal introduces an exception for creating brand-new accounts to keep lower fees from overwhelming the network's state. If a transfer sends ETH to an empty, non-existent address, the network must create a permanent new record for it. A gas surcharge is added for that account creation to help cover its long-term storage burden.
-
-Together, the EIP-2780 aims to make everyday transfers between existing accounts more affordable while ensuring the network is still protected against database bloat by accurately pricing true state growth.
+**What this means for wallets and apps**: the new-account charge is applied after a transaction is accepted, not in the check that decides whether it is valid. A transfer to a new address sent with too little gas is still included in a block, but no ETH moves and the sender loses the fee. Wallets, exchanges and apps that use a fixed gas limit such as 21,000, or assume that a mined transfer always succeeded, need to estimate gas for each transfer instead.
 
 **Resources**: [EIP-2780 technical specification](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -294,9 +293,9 @@ The headline feature is ePBS (EIP-7732), which separates the heavy task of valid
 
 ### Will Glamsterdam lower fees on Ethereum (layer 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Yes, Glamsterdam will most likely reduce fees for everyday users! Reduce intrinsic transaction gas (or EIP-2780) reduces the base fee for sending ETH, making ETH much cheaper to use for everyday payments.
+Not directly. Under [resource-based intrinsic transaction gas (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), a standard ETH transfer between existing accounts still costs 21,000 gas. Actions that create new state, like sending ETH to a brand-new address, become more expensive, because they now pay for the permanent data they add.
 
-In addition, for long-term sustainability, Glamsterdam introduces Block-Level Access Lists (BALs). This enables parallel processing and prepares the L1 to safely handle higher overall gas limits in the future, which will likely reduce per-transaction gas costs as capacity grows.
+Over the longer term, Glamsterdam introduces Block-Level Access Lists (BALs). This enables parallel processing and prepares the L1 to safely handle higher overall gas limits in the future, which will likely reduce per-transaction gas costs as capacity grows.
 
 ### Will there be any changes to my existing smart contracts post-Glamsterdam? {#will-my-smart-contracts-change}
 
