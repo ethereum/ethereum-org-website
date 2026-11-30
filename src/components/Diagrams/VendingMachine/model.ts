@@ -64,7 +64,7 @@ export type RuleState = "pending" | "pass" | "fail" | "skipped"
 export interface VendingMachineView {
   step: number
   motion: VendingMachineStep
-  /** Caption and status key suffix. */
+  /** Step caption key suffix. */
   key: string
   litPart: VendingMachinePart | null
   chosen: boolean

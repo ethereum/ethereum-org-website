@@ -67,7 +67,7 @@ export const Mobile: Story = {
   },
 }
 
-/** Focusing a label highlights its part and shows its definition in the status line. */
+/** Focusing a label highlights its part and shows its definition in a tooltip. */
 export const HoverPart: Story = {
   args: { initialStep: 1 },
   play: async ({ canvasElement }) => {
