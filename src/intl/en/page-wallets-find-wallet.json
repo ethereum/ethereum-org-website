@@ -114,6 +114,7 @@
   "page-find-wallet-methodology-criterion-track-record": "Been live for at least six months, or built by a team with an established track record.",
   "page-find-wallet-methodology-criterion-maintenance": "Actively maintained, with support available for users.",
   "page-find-wallet-methodology-criterion-honest-info": "Provides honest, accurate listing information. Products that falsify details are removed.",
+  "page-find-wallet-methodology-criterion-pricing": "States clearly any fees users pay to use the wallet. Paid and subscription wallets can be listed.",
   "page-find-wallet-methodology-criterion-contact": "Has a named point of contact so we can verify information when it changes.",
   "page-find-wallet-methodology-criterion-eip1559": "Supports EIP-1559 (type 2) transactions on Ethereum Mainnet.",
   "page-find-wallet-methodology-criterion-ux": "Offers a reviewable user experience. If our team finds a product difficult to use, we may request improvements before listing it.",
