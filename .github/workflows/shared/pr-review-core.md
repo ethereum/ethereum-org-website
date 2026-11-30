@@ -18,6 +18,8 @@ The shell only runs read-only `git diff|show|log|merge-base|rev-parse|ls-files`,
 
 The `submit_review` fields define what to establish: the PR's `goal`, whether the `base` branch still needs it, which of its `claims` hold, and the `findings`. Past reviews missed most when they judged the diff without asking whether dev had moved on since the PR branched, whether the PR undoes a deliberate earlier decision, or whether other pages and keys still state what the PR changed. Git history (`git log`, `git log -S`) and grep answer those.
 
+Claims only cover what the author meant to change, so all of them holding does not make the PR correct. Separately, from the diff alone, work out everything that can now happen that could not before, wherever the change reaches, including what the description never mentions.
+
 Pick the lanes the PR touches from what the changes do; the paths below are typical signals, not rules. Read each picked lane's file in `.github/workflows/shared/review/` and follow it.
 
 | Lane | Typical signals | Lane file |
@@ -49,7 +51,7 @@ CI fails on ESLint, Prettier, type-check, markdownlint, unit tests (missing tran
 - `should fix` — a real defect with limited impact.
 - `nit` — optional, no behaviour change. At most three; a repeated pattern is one finding listing its places.
 
-When the author owns every changed file in `.github/CODEOWNERS` (read it from the base branch, not `pr-head`), take their description and factual claims (scores, awards, dates) as given: an empty body or an unverifiable claim is not a finding. Their changes still get the full review.
+When the author owns every changed file in `.github/CODEOWNERS` (read it from the base branch, not `pr-head`), take their factual claims (scores, awards, dates) as given: an empty body or an unverifiable claim is not a finding. Their reasoning about why the change is safe or correct is not taken as given, and their changes still get the full review.
 
 A `fix` must work as written and follow `AGENTS.md`; leave it empty rather than suggest something unchecked. No findings is a normal result.
 </findings>
