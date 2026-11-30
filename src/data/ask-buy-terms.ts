@@ -7,7 +7,9 @@
  * to the existing country tool.
  *
  * Matched literally, case-insensitive, as whole words against the normalised query (see
- * `matchBuyQuery` in app/api/ask/grounding.ts). Exchanges serving sanctioned regions are
+ * `matchBuyQuery` in app/api/ask/grounding.ts). typesense/curation.json pins some of these
+ * names to other pages (opay goes to /payments/), so change both lists together.
+ * Exchanges serving sanctioned regions are
  * deliberately left out. Wallet names are a different intent and stay out of scope.
  */
 

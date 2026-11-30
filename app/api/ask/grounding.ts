@@ -183,6 +183,26 @@ export const matchBuyQuery = (
   return terms.some((term) => haystack.includes(` ${term} `))
 }
 
+/** Words a person adds around a bare name, as in "how to buy ETH with M-Pesa". */
+const BUY_FILLER = ["buy", "eth", "ether", "use", "using", "send", "pay", "via"]
+
+/**
+ * Whether the query is only a payment app or exchange name, with optional buy words
+ * around it. Search answers these with a loosely related page, so they are routed before
+ * retrieval. "coinbase wallet" and "bridge from binance" stay with search.
+ */
+export const isBareBuyName = (
+  query: string,
+  terms: string[] = ASK_BUY_TERMS,
+  wholeQueryTerms: string[] = ASK_BUY_WHOLE_QUERY_TERMS
+): boolean => {
+  const name = keywordQuery(query)
+    .split(" ")
+    .filter((word) => word && !BUY_FILLER.includes(word))
+    .join(" ")
+  return !!name && (terms.includes(name) || wholeQueryTerms.includes(name))
+}
+
 export const buildMessages = (
   question: string,
   excerpts: Excerpt[],

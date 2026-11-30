@@ -11,6 +11,7 @@ import {
   Citations,
   citedSources,
   groupExcerpts,
+  isBareBuyName,
   matchBuyQuery,
   matchReferral,
   withLeads,
@@ -118,6 +119,25 @@ test.describe("matchBuyQuery", () => {
     expect(matchBuyQuery("")).toBe(false)
     expect(matchBuyQuery("what is proof of stake")).toBe(false)
     expect(matchBuyQuery("trust wallet")).toBe(false)
+  })
+})
+
+test.describe("isBareBuyName", () => {
+  test("routes a bare payment app or exchange name before search", () => {
+    expect(isBareBuyName("bkash")).toBe(true)
+    expect(isBareBuyName("Toobit")).toBe(true)
+    expect(isBareBuyName("dbbl rocket")).toBe(true)
+    expect(isBareBuyName("buy ETH with M-Pesa")).toBe(true)
+    expect(isBareBuyName("can I use opay?")).toBe(true)
+    expect(isBareBuyName("Dana")).toBe(true)
+  })
+
+  test("leaves a name inside a real question to search", () => {
+    expect(isBareBuyName("coinbase wallet")).toBe(false)
+    expect(isBareBuyName("bridge from binance")).toBe(false)
+    expect(isBareBuyName("what is a wave of liquidations")).toBe(false)
+    expect(isBareBuyName("rocket")).toBe(false)
+    expect(isBareBuyName("")).toBe(false)
   })
 })
 
