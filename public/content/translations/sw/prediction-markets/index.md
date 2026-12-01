@@ -13,6 +13,7 @@ buttons:
   - content: Gundua programu
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Masoko ya ubashiri huruhusu watu kununua na kuuza hisa kulingana na matokeo ya matukio ya baadaye. Bei ya hisa inaonyesha jinsi soko kwa ujumla linavyofikiri uwezekano wa matokeo hayo. Yalivutia hisia za wengi wakati wa uchaguzi wa Marekani wa 2024.

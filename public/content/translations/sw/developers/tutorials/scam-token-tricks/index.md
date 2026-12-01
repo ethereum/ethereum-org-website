@@ -83,7 +83,7 @@ Na kwa kweli, tukitazama kwenye Etherscan tunaona kwamba tapeli alitumia mkataba
 
 ### Kazi feki ya `_transfer` {#the-fake-transfer-function}
 
-Ni kawaida kuwa na uhamisho halisi unaofanyika kwa kutumia [kazi ya ndani ya `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Ni kawaida kuwa na uhamisho halisi unaofanyika kwa kutumia [kazi ya ndani ya `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 Katika `wARB` kazi hii inaonekana karibu halali:
 
@@ -235,7 +235,7 @@ Masuala haya ya ubora wa msimbo _hayathibitishi_ kwamba msimbo huu ni utapeli, l
 
 #### Kazi ya `mount` {#the-mount-function}
 
-Ingawa haijabainishwa katika [kiwango](https://eips.ethereum.org/EIPS/eip-20), kwa ujumla kazi inayounda tokeni mpya inaitwa [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Ingawa haijabainishwa katika [kiwango](https://eips.ethereum.org/EIPS/eip-20), kwa ujumla kazi inayounda tokeni mpya inaitwa [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Tukiangalia katika konstrukta ya `wARB`, tunaona kazi ya kufua muda imebadilishwa jina kuwa `mount` kwa sababu fulani, na inaitwa mara tano na sehemu ya tano ya usambazaji wa awali, badala ya mara moja kwa kiasi chote kwa ufanisi.
 

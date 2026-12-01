@@ -59,7 +59,7 @@ Anwani yako itakuwa sawa katika miradi yote ya Ethereum. Huhitaji kujisajili kib
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Thibitisha ombi la sahihi kwenye mkoba wako ili kuanzisha muunganisho. **Kusaini ujumbe huu hakupaswi kuhitaji kutumia ETH yoyote**.
-6. Ndio hivyo! Anza kutumia programu. Unaweza kupata baadhi ya miradi ya kuvutia kwenye [ukurasa wetu wa programu tumizi zilizogatuliwa (dapps)](/apps/#explore).
+6. Ndio hivyo! Anza kutumia programu. Unaweza kupata baadhi ya miradi ya kuvutia kwenye [ukurasa wetu wa programu tumizi zilizogatuliwa (dapps)](/apps/).
    <br />
 
 <Alert variant="update">
