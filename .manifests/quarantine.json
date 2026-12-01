@@ -286,39 +286,6 @@
       "firstSeen": "2026-12-01T05:01:45.025Z",
       "lastSeen": "2026-12-01T06:14:02.989Z",
       "expiresAt": "2026-12-15T06:14:02.989Z"
-    },
-    {
-      "file": "src/intl/en/page-courses.json",
-      "locale": "hi",
-      "englishHash": "7c0a29bd048d",
-      "class": "gate",
-      "reason": "[gate] src/intl/hi/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-custody-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-calls-wrong: {count} appears 1x in en, 2x in tr",
-      "attempts": 1,
-      "firstSeen": "2026-12-01T02:32:03.236Z",
-      "lastSeen": "2026-12-01T02:32:03.236Z",
-      "expiresAt": "2026-12-15T02:32:03.236Z"
-    },
-    {
-      "file": "src/intl/en/page-courses.json",
-      "locale": "it",
-      "englishHash": "7c0a29bd048d",
-      "class": "gate",
-      "reason": "[gate] src/intl/it/page-courses.json: 1 check(s) failed -- structure json-placeholder: page-courses-widget-exit-fast-settled: en={amount} tr={}",
-      "attempts": 1,
-      "firstSeen": "2026-12-01T02:30:36.513Z",
-      "lastSeen": "2026-12-01T02:30:36.513Z",
-      "expiresAt": "2026-12-15T02:30:36.513Z"
-    },
-    {
-      "file": "src/intl/en/page-courses.json",
-      "locale": "ta",
-      "englishHash": "7c0a29bd048d",
-      "class": "gate",
-      "reason": "[gate] src/intl/ta/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-reward-sort-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-red-flag-sort-hint: {count} appears 1x in en, 2x in tr",
-      "attempts": 1,
-      "firstSeen": "2026-12-01T03:54:00.802Z",
-      "lastSeen": "2026-12-01T03:54:00.802Z",
-      "expiresAt": "2026-12-15T03:54:00.802Z"
     }
   ]
 }
