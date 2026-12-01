@@ -20,7 +20,7 @@ _بلاک چین پر کوئی راز نہیں ہوتے_، جو کچھ بھی ہ
 
 آپ کنٹریکٹ کے لیے <span dir="ltr">Etherscan</span> پر جا کر، **کنٹریکٹ** ٹیب پر کلک کر کے اور پھر **<span dir="ltr">Switch to Opcodes View</span>** پر کلک کر کے آپ کوڈز حاصل کر سکتے ہیں۔ آپ کو ایک ایسا ویو ملے گا جس میں ہر لائن پر ایک آپ کوڈ ہوگا۔
 
-![Opcode View from Etherscan](opcode-view.png)
+![Etherscan سے آپ کوڈ ویو](opcode-view.png)
 
 تاہم، <span dir="ltr">jumps</span> کو سمجھنے کے لیے، آپ کو یہ جاننے کی ضرورت ہے کہ کوڈ میں ہر آپ کوڈ کہاں واقع ہے۔ ایسا کرنے کا ایک طریقہ یہ ہے کہ ایک <span dir="ltr">Google Spreadsheet</span> کھولیں اور آپ کوڈز کو کالم <span dir="ltr">C</span> میں پیسٹ کریں۔ [آپ اس پہلے سے تیار شدہ اسپریڈشیٹ کی کاپی بنا کر درج ذیل مراحل کو چھوڑ سکتے ہیں](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing)۔
 
@@ -599,7 +599,7 @@ Y کو `0x80-0x9F` پر لکھیں۔
 
 جب ہم [کسی کنٹریکٹ کو دیکھتے ہیں](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) تو ہم اس ٹرانزیکشن کو بھی دیکھ سکتے ہیں جس نے اسے بنایا تھا۔
 
-![Click the create transaction](create-tx.png)
+![تخلیق کی ٹرانزیکشن پر کلک کریں](create-tx.png)
 
 اگر ہم اس ٹرانزیکشن پر کلک کریں، اور پھر **حالت** ٹیب پر، تو ہم پیرامیٹرز کی ابتدائی قدریں دیکھ سکتے ہیں۔ خاص طور پر، ہم دیکھ سکتے ہیں کہ <span dir="ltr">Storage[3]</span> میں [<span dir="ltr">0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761</span>](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761) موجود ہے۔ اس کنٹریکٹ میں لازمی طور پر وہ گمشدہ فعالیت موجود ہونی چاہیے۔ ہم اسے انہی ٹولز کا استعمال کرتے ہوئے سمجھ سکتے ہیں جو ہم نے اس کنٹریکٹ کے لیے استعمال کیے تھے جس کی ہم تحقیق کر رہے ہیں۔
 
@@ -720,7 +720,7 @@ def unknown2e7ba6ef(uint256 _param1, uint256 _param2, uint256 _param3, array _pa
 
 فنکشن کے آخر میں ہم دیکھتے ہیں کہ ایک لاگ انٹری تیار کی جا رہی ہے۔ [تیار کردہ لاگ انٹریز کو دیکھیں](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) اور اس ٹاپک پر فلٹر کریں جو `0xdbd5...` سے شروع ہوتا ہے۔ اگر ہم [ایسی انٹری تیار کرنے والی ٹرانزیکشنز میں سے کسی ایک پر کلک کریں](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) تو ہم دیکھتے ہیں کہ واقعی یہ ایک دعویٰ لگتا ہے - اکاؤنٹ نے اس کنٹریکٹ کو ایک پیغام بھیجا جس کی ہم ریورس انجینئرنگ کر رہے ہیں، اور بدلے میں <span dir="ltr">ETH</span> حاصل کیا۔
 
-![A claim transaction](claim-tx.png)
+![ایک دعویٰ کی ٹرانزیکشن](claim-tx.png)
 
 ### <span dir="ltr">1e7df9d3</span> {#1e7df9d3}
 
