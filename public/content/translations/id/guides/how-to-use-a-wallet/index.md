@@ -59,7 +59,7 @@ Alamat Anda akan sama di semua proyek Ethereum. Anda tidak perlu mendaftar secar
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Konfirmasikan permintaan tanda tangan di dompet Anda untuk membuat koneksi. **Menandatangani pesan ini seharusnya tidak mewajibkan pengeluaran ETH apa pun**.
-6. Selesai! Mulai gunakan aplikasi. Anda dapat menemukan beberapa proyek menarik di [halaman aplikasi terdesentralisasi (dapp)](/apps/#explore) kami.
+6. Selesai! Mulai gunakan aplikasi. Anda dapat menemukan beberapa proyek menarik di [halaman aplikasi terdesentralisasi (dapp)](/apps/) kami.
    <br />
 
 <Alert variant="update">

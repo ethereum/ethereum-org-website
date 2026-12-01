@@ -13,6 +13,7 @@ buttons:
   - content: Jelajahi aplikasi
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Pasar prediksi memungkinkan orang membeli dan menjual saham pada hasil dari kejadian di masa depan. Harga saham menunjukkan seberapa besar kemungkinan hasil tersebut menurut pasar secara keseluruhan. Pasar ini menarik perhatian luas selama pemilihan umum AS tahun 2024.
