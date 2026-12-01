@@ -54,7 +54,7 @@ Die Aggregationseigenschaft, die BLS effizient macht (die Kombination von Hunder
 
 ### 2. Datenverfügbarkeit: KZG-Commitments {#data-availability-kzg}
 
-**Was sie tun**: Polynomische KZG-Commitments stellen sicher, dass Daten (insbesondere [Blob](/glossary/#blob)-Daten von Rollups) im Netzwerk verfügbar sind, ohne dass jeder Knoten alles davon herunterladen muss.
+**Was sie tun**: Polynomische KZG-Commitments stellen sicher, dass Daten (insbesondere [Blob](/glossary/#proto-danksharding)-Daten von Rollups) im Netzwerk verfügbar sind, ohne dass jeder Knoten alles davon herunterladen muss.
 
 **Warum sie anfällig sind**: KZG-Commitments beruhen auf Paarungen elliptischer Kurven, derselben mathematischen Struktur, die Quantencomputer angreifen können.
 
