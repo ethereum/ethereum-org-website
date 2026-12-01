@@ -470,7 +470,7 @@ interface IcuShape {
   flatCounts: Map<string, number>
   /** Selector uses per name outside any branch */
   selectors: Map<string, number>
-  /** Of those, plurals whose every branch renders the number with `#` */
+  /** Of those, plurals rendering `#` in every branch that needs its number */
   numberSelectors: Map<string, number>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
@@ -521,7 +521,9 @@ function icuShape(message: string): IcuShape | null {
         if (
           !branch &&
           isPluralElement(node) &&
-          Object.values(node.options).every((o) => hasPound(o.value))
+          Object.entries(node.options).every(
+            ([n, o]) => IDIOMATIC_WITHOUT_NUMBER.has(n) || hasPound(o.value)
+          )
         )
           shape.numberSelectors.set(
             node.value,
@@ -719,13 +721,12 @@ export function verifyJson(
           // A selector may repeat for agreement (hi/ta select noun and verb on
           // {count}) or become a plain {count} in a plural-less language (ja),
           // so without a translated selector each English one needs a plain use.
-          // A plural rendering `#` in every branch shows the number (pl/ru).
+          // A plural rendering `#` where it needs the number shows it (pl/ru).
           const enSel = a.selectors.get(name) ?? 0
           const ok = b.selectors.has(name)
-            ? got + (b.numberSelectors.get(name) ?? 0) >= count
-            : enSel
-              ? got >= count + enSel
-              : got === count
+            ? got + (b.numberSelectors.get(name) ?? 0) >= count &&
+              got <= count + enSel
+            : got >= count + Math.min(enSel, 1) && got <= count + enSel
           if (!ok)
             add(
               "json-placeholder",

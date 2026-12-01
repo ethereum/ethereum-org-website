@@ -226,11 +226,35 @@ test("a plain number pluralized with # passes (polish)", () => {
   ).toEqual([])
 })
 
-test("a plain number replaced by a plural without # still fails", () => {
+test("a plain number replaced by a plural without # fails", () => {
   expect(
     checks(
       "{count} blocks later",
       "{count, plural, one {blok} few {bloki} many {bloków} other {bloku}} później"
+    )
+  ).toContain("json-placeholder")
+})
+
+test("a plain number pluralized with a number-less one branch passes (czech)", () => {
+  expect(
+    checks(
+      "{count} years",
+      "{count, plural, one {rok} few {# roky} other {# let}}"
+    )
+  ).toEqual([])
+})
+
+test("one visible number beside a selector passes, a doubled one fails", () => {
+  expect(
+    checks(
+      "{count, plural, one {# day} other {# days}}",
+      "{count} {count, plural, one {den} other {dní}}"
+    )
+  ).toEqual([])
+  expect(
+    checks(
+      "{count, plural, one {# item} other {# items}}",
+      "{count}件{count}件"
     )
   ).toContain("json-placeholder")
 })
