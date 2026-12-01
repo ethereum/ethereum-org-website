@@ -160,7 +160,7 @@ Bản nâng cấp Cancun bao gồm một tập hợp các cải tiến đối v�
 - [Các bản cuộn lớp 2](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Đọc thông số kỹ thuật của bản nâng cấp Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Tóm tắt Deneb {#deneb-summary}
 
@@ -209,7 +209,7 @@ Bản nâng cấp Thượng Hải đã mang tính năng rút tiền đặt cọc
 
 </ExpandableCard>
 
-- [Đọc thông số kỹ thuật của bản nâng cấp Thượng Hải](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Thượng Hải](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Tóm tắt Capella {#capella-summary}
 
@@ -234,7 +234,7 @@ Bản nâng cấp cũng cung cấp chức năng quét tài khoản tự động,
 
 Bản nâng cấp Paris được kích hoạt khi Chuỗi khối Bằng chứng công việc (PoW) vượt qua [tổng độ khó cuối cùng](/glossary/#terminal-total-difficulty) là 58750000000000000000000. Điều này đã xảy ra tại khối 15537393 vào ngày 15 tháng 9 năm 2022, kích hoạt bản nâng cấp Paris ở khối tiếp theo. Paris là quá trình chuyển đổi [The Merge](/roadmap/merge/) - tính năng chính của nó là tắt thuật toán khai thác [Bằng chứng công việc (PoW)](/developers/docs/consensus-mechanisms/pow) cùng logic đồng thuận liên quan và thay vào đó là bật [Bằng chứng cổ phần (PoS)](/developers/docs/consensus-mechanisms/pos). Bản thân Paris là một bản nâng cấp cho các [ứng dụng khách thực thi](/developers/docs/nodes-and-clients/#execution-clients) (tương đương với Bellatrix trên lớp đồng thuận) cho phép chúng nhận lệnh từ các [ứng dụng khách đồng thuận](/developers/docs/nodes-and-clients/#consensus-clients) được kết nối. Điều này yêu cầu kích hoạt một tập hợp các phương thức API nội bộ mới, được gọi chung là [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). Đây được cho là bản nâng cấp quan trọng nhất trong lịch sử Ethereum kể từ [Homestead](#homestead)!
 
-- [Đọc thông số kỹ thuật của bản nâng cấp Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="Các EIP của Paris" contentPreview="Các cải tiến chính thức được bao gồm trong bản nâng cấp này.">
 
@@ -326,7 +326,7 @@ Altair là bản nâng cấp mạng lưới lớn đầu tiên có thời gian t
 
 #### Tóm tắt {#london-summary}
 
-Bản nâng cấp London đã giới thiệu [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), giúp cải tổ thị trường phí giao dịch, cùng với những thay đổi về cách xử lý hoàn trả Gas và lịch trình [Kỷ Băng Hà (Ice Age)](/glossary/#ice-age).
+Bản nâng cấp London đã giới thiệu [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), giúp cải tổ thị trường phí giao dịch, cùng với những thay đổi về cách xử lý hoàn trả Gas và lịch trình [Kỷ Băng Hà (Ice Age)](/glossary/#difficulty-bomb).
 
 #### Bản nâng cấp London / EIP-1559 là gì? {#eip-1559}
 
@@ -342,7 +342,7 @@ Việc triển khai [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) trong b�
 
 Video này giải thích về EIP-1559 và những lợi ích mà nó mang lại: [Giải thích về EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Bạn là nhà phát triển ứng dụng phi tập trung (dapp)? Hãy đảm bảo nâng cấp các thư viện và công cụ của bạn.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Bạn là nhà phát triển ứng dụng phi tập trung (dapp)? Hãy đảm bảo nâng cấp các thư viện và công cụ của bạn.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Đọc thông báo của Tổ chức Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Đọc bài giải thích của Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
