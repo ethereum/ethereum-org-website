@@ -5,6 +5,7 @@ Scope: `page-courses.json` (new, 4668 keys), 30 other JSON namespaces, 63 md pag
 
 **Fixed in this branch:**
 
+- prediction-markets: English `description` frontmatter (known-patterns #120) translated.
 - `پتہ` + postposition -> oblique `پتے` on 127 changed lines (courses 119, glamsterdam, wallet, web2-auth, transfers, 7702 guide).
 - `اسمارٹ` -> tree form `سمارٹ` (courses 39, security, wallet-descriptions, 7702 guide).
 - `لین دین کی فیس` -> `ٹرانزیکشن فیس` (courses x2, block-explorers, forks).

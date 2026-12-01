@@ -241,3 +241,16 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `단어` for "term" (translation-program:23); gas:69/:75 fluency regressions vs dev.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (블롭, 머클 증명, 펙트라, 푸사카, 위임).
+
+**Fixed in this branch:**
+
+- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated
+
+**Open / notes:**
+
+- `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
+- `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)

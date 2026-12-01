@@ -5,6 +5,7 @@ Scope: `page-courses.json` (new, 4668 keys), 28 other JSON namespaces, 58 md pag
 
 **Fixed in this branch:**
 
+- prediction-markets: English `description` frontmatter (known-patterns #120) translated.
 - English months/numbers in isolates: courses `May 7, 2025`, `May 2025`, `3.6 million ETH`; what-is-ethereum `July 2015`; merkle-proofs `March 2024`; 10-year `$123 billion`/`$75 billion` -> `مليار`.
 - 10-year `page-10-year-nft-link-label` `رمز مرور عشر سنوات` (calque of "Ten Years") -> `«عشر سنوات من إيثيريوم»`.
 - grants: `Uniswap` -> glossary `يونيسواب` (dev form).
