@@ -199,3 +199,20 @@ test("a selector becoming a plain placeholder passes (japanese)", () => {
     checks("{count, plural, one {# item} other {# items}}", "{count}件")
   ).toEqual([])
 })
+
+test("a selector dropped beside a plain use still fails", () => {
+  expect(
+    checks(
+      "{count} results. {count, plural, one {match} other {matches}}",
+      "{count} resultados."
+    )
+  ).toContain("json-placeholder")
+})
+
+test("a repeated selector's branches are checked together", () => {
+  const en =
+    "{count, plural, one {# item from {who}} other {# items from {who}}} {count, plural, one {is} other {are}} here."
+  const hi =
+    "{count, plural, one {# वस्तु} other {# वस्तुएँ}} {count, plural, one {है} other {{who} हैं}}।"
+  expect(checks(en, hi)).toEqual(["json-plural-branch"])
+})

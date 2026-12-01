@@ -467,8 +467,8 @@ interface IcuShape {
   inBranch: Set<string>
   /** Occurrences per name, branch contents and plural/select selectors excluded */
   flatCounts: Map<string, number>
-  /** Names used as a plural/select selector outside any branch */
-  selectors: Set<string>
+  /** Selector uses per name outside any branch */
+  selectors: Map<string, number>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
    * language-specific, but a branch that silently drops a placeholder is a
@@ -482,7 +482,7 @@ function icuShape(message: string): IcuShape | null {
     names: new Set(),
     inBranch: new Set(),
     flatCounts: new Map(),
-    selectors: new Set(),
+    selectors: new Map(),
     branchNames: new Map(),
   }
   let ast: MessageFormatElement[]
@@ -498,7 +498,8 @@ function icuShape(message: string): IcuShape | null {
   const record = (name: string, branch: boolean, selector = false) => {
     shape.names.add(name)
     if (branch) shape.inBranch.add(name)
-    else if (selector) shape.selectors.add(name)
+    else if (selector)
+      shape.selectors.set(name, (shape.selectors.get(name) ?? 0) + 1)
     else shape.flatCounts.set(name, (shape.flatCounts.get(name) ?? 0) + 1)
   }
 
@@ -697,9 +698,15 @@ export function verifyJson(
           const count = a.flatCounts.get(name) ?? 0
           const got = b.flatCounts.get(name) ?? 0
           // A selector may repeat for agreement (hi/ta select noun and verb on
-          // {count}) or become a plain {count} in a plural-less language (ja).
-          const selector = a.selectors.has(name) || b.selectors.has(name)
-          if (selector ? got < count : got !== count)
+          // {count}) or become a plain {count} in a plural-less language (ja),
+          // so without a translated selector each English one needs a plain use.
+          const enSel = a.selectors.get(name) ?? 0
+          const ok = b.selectors.has(name)
+            ? got >= count
+            : enSel
+              ? got >= count + enSel
+              : got === count
+          if (!ok)
             add(
               "json-placeholder",
               `${k}: {${name}} appears ${count}x in en, ${got}x in tr`
