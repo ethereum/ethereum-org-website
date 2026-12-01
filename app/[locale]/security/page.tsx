@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   TriangleAlert,
   User,
-  Users,
   Wallet,
 } from "lucide-react"
 import { getTranslations } from "next-intl/server"
@@ -42,6 +41,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Grid } from "@/components/ui/grid"
+import Link from "@/components/ui/Link"
 import { ListItem, UnorderedList } from "@/components/ui/list"
 import { Section } from "@/components/ui/section"
 
@@ -111,6 +111,10 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
       id: "how-ethereum-is-secured",
       title: t("page-security-how-title"),
     },
+    walkaway: {
+      id: "the-walkaway-test",
+      title: t("page-security-walkaway-title"),
+    },
     layers: {
       id: "who-keeps-you-safe",
       title: t("page-security-layers-title"),
@@ -159,12 +163,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
       icon: <Layers />,
       title: t("page-security-how-card-3-title"),
       description: t("page-security-how-card-3-description"),
-    },
-    {
-      id: "governance",
-      icon: <Users />,
-      title: t("page-security-how-card-4-title"),
-      description: t("page-security-how-card-4-description"),
     },
   ]
 
@@ -304,7 +302,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                 <h2>{t("page-security-summary-title")}</h2>
               </CardTitle>
               <UnorderedList className="mb-0">
-                {[1, 2, 3, 4].map((n) => (
+                {[1, 2, 3, 4, 5].map((n) => (
                   <ListItem key={n}>
                     {t.rich(`page-security-summary-item-${n}`, {
                       strong: Strong,
@@ -335,10 +333,23 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               <Lightbulb />
             </AlertIcon>
             <AlertContent>
-              <AlertTitle size="lg">
-                {t("page-security-remember-title")}
-              </AlertTitle>
-              <p className="mt-2">{t("page-security-remember-description")}</p>
+              <AlertDescription>
+                <p className="text-pretty">
+                  &ldquo;{t("page-security-mandate-quote-1")}
+                </p>
+                <p className="text-pretty">
+                  {t("page-security-mandate-quote-2")}&rdquo;
+                </p>
+                <p className="italic">
+                  &mdash;{" "}
+                  <Link
+                    href="/foundation/mandate/#iv-technical-pillar"
+                    customEventOptions={track(sections.keys.id, "Mandate")}
+                  >
+                    {t("page-security-mandate-source")}
+                  </Link>
+                </p>
+              </AlertDescription>
             </AlertContent>
           </Alert>
         </Section>
@@ -363,7 +374,11 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
         <Section id={sections.how.id}>
           <h2>{sections.how.title}</h2>
           <p>{t("page-security-how-description")}</p>
-          <Grid balanced={2} data-flow="cta">
+          <Grid
+            balanced={2}
+            className="*:last:odd:col-span-full"
+            data-flow="cta"
+          >
             {howCards.map(({ id, icon, title, description }) => (
               <Card key={id}>
                 <CardHeader>
@@ -396,6 +411,32 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             </Card>
           )}
           <p>{t.rich("page-security-track-record", { strong: Strong })}</p>
+        </Section>
+
+        <Section id={sections.walkaway.id}>
+          <h2>{sections.walkaway.title}</h2>
+          <p>
+            {t.rich("page-security-walkaway-description-1", {
+              strong: Strong,
+            })}
+          </p>
+          <h3>{t("page-security-walkaway-rules-title")}</h3>
+          <p>
+            {t.rich("page-security-walkaway-rules-description-1", {
+              a: linkTo(
+                "/developers/docs/consensus-mechanisms/pos/attack-and-defense/",
+                sections.walkaway.id,
+                "Attack and defense"
+              ),
+            })}
+          </p>
+          <p>
+            {t.rich("page-security-walkaway-rules-description-2", {
+              strong: Strong,
+            })}
+          </p>
+          <h3>{t("page-security-walkaway-users-title")}</h3>
+          <p>{t("page-security-walkaway-users-description")}</p>
         </Section>
 
         <Section id={sections.layers.id}>
