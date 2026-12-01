@@ -27,7 +27,7 @@ lang: ar
 تُدار هذه البرامج بواسطة بروتوكولات وشبكات محددة لدعم الفرق التي تبني داخل منظوماتها البيئية:
 
 - [برامج مؤسسة Arbitrum](https://arbitrum.foundation/grants) - _إعانات التدقيق، ورعاية الغاز، وأرصدة البنية التحتية للفرق التي تبني على Arbitrum_
-- [منح مؤسسة Uniswap](https://www.uniswapfoundation.org/build) - _منح Unichain و <span dir="ltr">Uniswap v4</span> ودعم لبناة DeFi_
+- [منح مؤسسة يونيسواب](https://www.uniswapfoundation.org/build) - _منح Unichain ويونيسواب <span dir="ltr">v4</span> ودعم لبناة DeFi_
 
 ## المنافع العامة والتأثير {#public-goods-and-impact}
 

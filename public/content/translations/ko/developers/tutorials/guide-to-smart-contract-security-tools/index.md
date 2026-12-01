@@ -33,7 +33,7 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 hevm을 사용한 <strong>심볼릭 실행</strong>은 가장 "무거운(heaviest weight)" 분석을 수행합니다. Echidna와 마찬가지로 사용자 제공 속성을 검사합니다. 실행하는 데 더 많은 시간이 필요하며, 복잡한 코드는 시간 초과를 일으키거나 결정적이지 않은 결과를 반환할 수 있지만, 완료되면 속성의 유효성을 증명할 수 있고 오탐을 보고하지 않습니다. Solidity 컴파일러에 내장된 [SMTChecker](https://docs.soliditylang.org/en/latest/smtchecker.html)는 `assert` 문을 검사하기 위한 또 다른 정형 검증 옵션입니다.
 
-## Suggested workflow {#suggested-workflow}
+## 권장 워크플로 {#suggested-workflow}
 
 Slither의 내장 탐지기로 시작하여 현재 단순한 버그가 없거나 나중에 도입되지 않도록 하세요. Slither를 사용하여 상속, 변수 종속성 및 구조적 문제와 관련된 속성을 확인하세요. 코드베이스가 커짐에 따라 Echidna를 사용하여 상태 머신의 더 복잡한 속성을 테스트하세요. 함수가 재정의되는 것을 방지하는 등 Solidity에서 사용할 수 없는 보호를 위한 사용자 정의 검사를 개발하려면 Slither를 다시 방문하세요. 마지막으로 심볼릭 실행을 사용하여 산술 연산과 같은 중요한 보안 속성에 대한 목표 검증을 수행하세요.
 
@@ -55,7 +55,7 @@ Slither의 내장 탐지기로 시작하여 현재 단순한 버그가 없거나
 - [PASTA](https://wikipedia.org/wiki/Threat_model#P.A.S.T.A.)
 - [어설션(Assertion) 사용](https://blog.regehr.org/archives/1091)
 
-### Components {#components}
+### 구성 요소 {#components}
 
 무엇을 확인하고 싶은지 아는 것은 올바른 도구를 선택하는 데에도 도움이 됩니다.
 
@@ -84,7 +84,7 @@ Slither의 내장 탐지기로 시작하여 현재 단순한 버그가 없거나
 - **표준 적합성(Standard conformance).** 이더리움 표준(예: ERC-20)은 설계상 결함의 역사를 가지고 있습니다. 기반으로 구축 중인 표준의 한계를 인지하세요.
   - Slither, Echidna 및 hevm은 주어진 표준에서 벗어난 부분을 감지하는 데 도움이 됩니다.
 
-### Tool selection cheatsheet {#tool-selection-cheatsheet}
+### 도구 선택 치트시트 {#tool-selection-cheatsheet}
 
 | 구성 요소 | 도구 | 예시 |
 | ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -151,7 +151,7 @@ function buy() payable public {
 
 في حالة نجاح عملية الشراء، يجب أن نرى حدثين في المعاملة: حدث `Transfer` للرمز المميز وحدث `Bought`.
 
-![حدثان في المعاملة: <span dir="ltr">Transfer</span> و <span dir="ltr">Bought</span>](./transfer-and-bought-events.png)
+![حدثان في المعاملة: Transfer و Bought](./transfer-and-bought-events.png)
 
 ## دالة البيع {#the-sell-function}
 
@@ -217,7 +217,7 @@ cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
 
 إذا سار كل شيء على ما يرام، يجب أن ترى حدثين (`Transfer` و `Sold`) في المعاملة وتحديث رصيد الرمز المميز ورصيد إيثر الخاصين بك.
 
-![حدثان في المعاملة: <span dir="ltr">Transfer</span> و <span dir="ltr">Sold</span>](./transfer-and-sold-events.png)
+![حدثان في المعاملة: Transfer و Sold](./transfer-and-sold-events.png)
 
 <Divider />
 

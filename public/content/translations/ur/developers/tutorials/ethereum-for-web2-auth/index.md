@@ -759,7 +759,7 @@ pnpm start
 
 ### تفصیلی وضاحت {#detailed-explanation-3}
 
-![ایتھیریم پتہ سے ای میل حاصل کرنا](./fig-06-saml-sig-n-email.png)
+![ایتھیریم پتے سے ای میل حاصل کرنا](./fig-06-saml-sig-n-email.png)
 
 نئے مراحل GraphQL مواصلات ہیں، مراحل <span dir="ltr">5.6</span> اور <span dir="ltr">5.7</span>۔
 

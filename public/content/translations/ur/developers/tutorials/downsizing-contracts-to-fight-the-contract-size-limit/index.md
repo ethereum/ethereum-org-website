@@ -13,7 +13,7 @@ sourceUrl: https://soliditydeveloper.com/max-contract-size
 
 ## حد کیوں ہے؟ {#why-is-there-a-limit}
 
-[<span dir="ltr">November 22, 2016</span>](https://blog.ethereum.org/2016/11/18/hard-fork-no-4-spurious-dragon) کو Spurious Dragon ہارڈ فورک نے [<span dir="ltr">EIP-170</span>](https://eips.ethereum.org/EIPS/eip-170) متعارف کرایا جس نے سمارٹ کنٹریکٹ کے سائز کی حد <span dir="ltr">24,576 bytes</span> (<span dir="ltr">24 KiB</span>) کا اضافہ کیا۔ ایک Solidity ڈیولپر کے طور پر آپ کے لیے اس کا مطلب یہ ہے کہ جب آپ اپنے کنٹریکٹ میں زیادہ سے زیادہ فنکشنلٹی شامل کرتے ہیں، تو کسی مقام پر آپ حد تک پہنچ جائیں گے اور کمپائلر آپ کو متنبہ کرے گا:
+[22 نومبر 2016](https://blog.ethereum.org/2016/11/18/hard-fork-no-4-spurious-dragon) کو Spurious Dragon ہارڈ فورک نے [<span dir="ltr">EIP-170</span>](https://eips.ethereum.org/EIPS/eip-170) متعارف کرایا جس نے سمارٹ کنٹریکٹ کے سائز کی حد <span dir="ltr">24,576 bytes</span> (<span dir="ltr">24 KiB</span>) کا اضافہ کیا۔ ایک Solidity ڈیولپر کے طور پر آپ کے لیے اس کا مطلب یہ ہے کہ جب آپ اپنے کنٹریکٹ میں زیادہ سے زیادہ فنکشنلٹی شامل کرتے ہیں، تو کسی مقام پر آپ حد تک پہنچ جائیں گے اور کمپائلر آپ کو متنبہ کرے گا:
 
 `Warning: Contract code size is 25000 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.`
 

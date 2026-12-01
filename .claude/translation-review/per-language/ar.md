@@ -1,5 +1,23 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: `page-courses.json` (new, 4668 keys), 28 other JSON namespaces, 58 md pages (incl. new 7702 guide, grants, privacy, glamsterdam, security; many alt-only), changed lines only. Scripted: verify-structure (0 new errors; gasless-token/maxeb heading counts and composability `/dao/` are pre-existing), ICU parse and placeholder/tag parity against en, isolate balance, MDX compile of all 119 RTL md files, U+3002/U+2060/CJK/Cyrillic sweeps: clean. courses read as a sample of 13 keys plus glossary term counts (`مُدَقِّق`, `التخزين`, `تجميع`, `رول أب متفائل` all glossary forms).
+
+**Fixed in this branch:**
+
+- prediction-markets: English `description` frontmatter (known-patterns #120) translated.
+- English months/numbers in isolates: courses `May 7, 2025`, `May 2025`, `3.6 million ETH`; what-is-ethereum `July 2015`; merkle-proofs `March 2024`; 10-year `$123 billion`/`$75 billion` -> `مليار`.
+- 10-year `page-10-year-nft-link-label` `رمز مرور عشر سنوات` (calque of "Ten Years") -> `«عشر سنوات من إيثيريوم»`.
+- grants: `Uniswap` -> glossary `يونيسواب` (dev form).
+- glamsterdam heading `(طبقة 1 (L1))` -> `(طبقة 1)` (English has no acronym).
+- 7702 guide: `<span dir="ltr">23 bytes</span>` units -> `23 بايت`.
+
+**Open (warnings):**
+
+- grants rewrites the tree term `نظام ... البيئي` (230 uses) to `منظومة ... البيئية` (7); `منظومة` is also used in foundation and design-principles, so the tree is mixed.
+- privacy: `<span dir="ltr">` wrappers dropped around Latin names (Raven, Kohaku, Spartan-WHIR, zkID, MACI, FOCIL), #109.
+- courses: `إيثريوم كلاسيك` vs `إيثيريوم` in the same line (glossary form, left); some Latin units in spans (`20 days`-style) remain in tutorials.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.5/10
 Scope: 17 developer tutorials (ai-trading-agent, all-you-can-cache, app-plasma, clear-signing, downsizing-contracts, erc20-annotated-code, erc20-with-safety-rails, monitoring-geth, reverse-engineering, run-node-raspberry-pi, secret-state, server-components, short-abi, stealth-addr, token-integration-checklist, uniswap-v2-annotated-code, yellow-paper-evm), changed lines only. Read 7 diffs (ai-trading-agent, all-you-can-cache, reverse-engineering, run-node, secret-state, short-abi, clear-signing) plus a word diff of uniswap. Scripted sweeps (U+3002/U+2060/CJK/Cyrillic/Indic, SPDX, span/isolate balance, anchors, components, link order, English months, English units in spans, `(ABBR)` against English, transliterated tool names) clean apart from the items below. Glossary spot checks (overflow = تجاوز السعة, token = رمز مميز) match.
 

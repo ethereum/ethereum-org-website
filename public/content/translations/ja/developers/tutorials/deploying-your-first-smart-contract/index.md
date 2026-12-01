@@ -14,7 +14,7 @@ address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 
 心配はいりません。これは初めてのスマート・コントラクトなので、ブラウザ内で実行されるシミュレートされたブロックチェーンにデプロイします。そのため、デプロイに費用はかからず、好きなだけ試すことができます。これは実際の[ネットワーク](/developers/docs/networks/)ではないため、そこでの操作が他の人と共有されることはありません。
 
-## Writing our contract {#writing-our-contract}
+## コントラクトの作成 {#writing-our-contract}
 
 最初のステップは、[Remixにアクセス](https://remix.ethereum.org/)して新しいファイルを作成することです。Remixインターフェースの左上部分で新しいファイルを追加し、任意のファイル名を入力します。
 
@@ -53,7 +53,7 @@ contract Counter {
 
 初めてのシンプルなスマート・コントラクトについては以上です。ご存知かもしれませんが、JavaやC++などのOOP(オブジェクト指向プログラミング)言語のクラスに似ています。それでは、コントラクトを動かしてみましょう。
 
-## Deploying our contract {#deploying-our-contract}
+## コントラクトのデプロイ {#deploying-our-contract}
 
 初めてのスマート・コントラクトを作成したので、次はそれをブロックチェーンにデプロイして動かせるようにします。
 

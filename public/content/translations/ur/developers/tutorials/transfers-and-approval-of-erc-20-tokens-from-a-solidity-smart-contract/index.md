@@ -189,7 +189,7 @@ cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2
 export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
 
 # ٹوکن کے approve فنکشن کو کال کریں
-# dex پتہ کو بطور خرچ کنندہ منظور کریں
+# dex پتے کو بطور خرچ کنندہ منظور کریں
 # اور اسے آپ کے کتنے ٹوکنز خرچ کرنے کی اجازت ہے
 cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
 ```
