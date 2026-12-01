@@ -20,7 +20,7 @@ Eine Wallet ist eine App, die Ihnen hilft, Ihr Ethereum-Konto zu verwalten. Es s
 
 Wenn Sie neu sind, können Sie auf der Seite "Finde eine Wallet" den Filter „Neu bei Krypto“ auswählen, um Wallets zu finden, die alle notwendigen Funktionen für Anfänger enthalten sollten.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Filterauswahl auf der Seite 'Finde eine Wallet'](./wallet-box.png)
 
 Es gibt auch andere Profilfilter, um Ihren Bedürfnissen gerecht zu werden. Dies sind Beispiele für häufig verwendete Wallets – Sie sollten Ihre eigenen Recherchen anstellen, bevor Sie einer Software vertrauen.
 

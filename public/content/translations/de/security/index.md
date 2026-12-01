@@ -79,7 +79,7 @@ Es ist unmöglich, Betrüger vollständig zu stoppen, aber wir können sie wenig
 
 ### Twitter-Anzeigen-Phishing {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Twitter-Link-Phishing](./twitterPhishingScam.png)
 
 Es gibt eine Methode zur Manipulation der Link-Vorschau-Funktion (Unfurling) von Twitter (auch bekannt als X), um Benutzer potenziell in dem Glauben zu täuschen, sie würden eine legitime Website besuchen. Diese Technik nutzt den Mechanismus von Twitter zur Generierung von Vorschauen für in Tweets geteilte URLs aus und zeigt beispielsweise _von ethereum.org_ an (siehe oben), während sie in Wirklichkeit auf eine bösartige Website umgeleitet werden.
 
@@ -97,7 +97,7 @@ Diese Betrügereien geben in der Regel ein begrenztes Zeitfenster vor, um das Gi
 
 Eine aufsehenerregende Version davon ereignete sich im Juli 2020, als die Twitter-Konten prominenter Persönlichkeiten und Organisationen gehackt wurden. Der Hacker postete gleichzeitig ein Bitcoin-Giveaway auf den gehackten Konten. Obwohl die irreführenden Tweets schnell bemerkt und gelöscht wurden, gelang es den Hackern dennoch, mit 11 Bitcoin (oder 500.000 US-Dollar Stand September 2021) davonzukommen.
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Ein Betrug auf Twitter](./appleTwitterScam.png)
 
 ### Promi-Giveaway {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin wird bei diesem Betrug am häufigsten verwendet, aber auch viele
 
 **Giveaways sind immer Betrug. Wenn Sie Ihre Gelder an diese Konten senden, werden Sie sie für immer verlieren.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Ein Betrug auf YouTube](./youtubeScam.png)
 
 ### Support-Betrug {#support-scams}
 
@@ -115,7 +115,7 @@ Kryptowährung ist eine relativ junge und missverstandene Technologie. Ein häuf
 
 Ein Großteil der Diskussionen über Ethereum findet auf Discord statt. Support-Betrüger finden ihr Ziel in der Regel, indem sie in öffentlichen Discord-Kanälen nach Support-Fragen suchen und dem Fragesteller dann eine private Nachricht senden, in der sie Unterstützung anbieten. Durch den Aufbau von Vertrauen versuchen Support-Betrüger, Sie dazu zu bringen, Ihre privaten Schlüssel preiszugeben oder Ihre Gelder an ihre Wallets zu senden.
 
-![A support scam on Discord](./discordScam.png)
+![Ein Support-Betrug auf Discord](./discordScam.png)
 
 Als allgemeine Regel gilt, dass Mitarbeiter niemals über private, inoffizielle Kanäle mit Ihnen kommunizieren werden. Einige einfache Dinge, die Sie im Umgang mit dem Support beachten sollten:
 
@@ -162,7 +162,7 @@ Diese Betrüger finden oft Ziele, indem sie gefälschte Konten auf YouTube verwe
 
 **Vertrauen Sie keinen Fremden im Internet, die in Ihrem Namen investieren wollen. Sie werden Ihre Krypto verlieren.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Ein Trading-Broker-Betrug auf YouTube](./brokerScam.png)
 
 ### Krypto-Mining-Pool-Betrug {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Ein sicheres Passwort, das bei einer Datenschutzverletzung offengelegt wurde, is
 
 Sich sichere, eindeutige Passwörter für jedes Ihrer Konten zu merken, ist nicht ideal. Ein Passwort-Manager bietet einen sicheren, verschlüsselten Speicher für alle Ihre Passwörter, auf den Sie über ein starkes Master-Passwort zugreifen können. Sie schlagen auch sichere Passwörter vor, wenn Sie sich für einen neuen Dienst anmelden, sodass Sie keine eigenen erstellen müssen. Viele Passwort-Manager teilen Ihnen auch mit, ob Sie in eine Datenschutzverletzung verwickelt waren, sodass Sie die Passwörter vor böswilligen Angriffen ändern können.
 
-![Example of using a password manager](./passwordManager.png)
+![Beispiel für die Verwendung eines Passwort-Managers](./passwordManager.png)
 
 #### Probieren Sie einen Passwort-Manager aus: {#try-password-manager}
 

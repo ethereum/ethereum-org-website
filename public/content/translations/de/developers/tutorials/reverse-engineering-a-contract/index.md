@@ -20,7 +20,7 @@ Um diesen Artikel verstehen zu können, sollten Sie bereits die Grundlagen der E
 
 Sie können die Opcodes abrufen, indem Sie auf Etherscan für den Vertrag gehen, auf den Reiter **Contract** klicken und dann **Switch to Opcodes View** auswählen. Sie erhalten eine Ansicht mit einem Opcode pro Zeile.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Opcode-Ansicht von Etherscan](opcode-view.png)
 
 Um jedoch Sprünge verstehen zu können, müssen Sie wissen, wo sich jeder Opcode im Code befindet. Eine Möglichkeit dazu besteht darin, ein Google Spreadsheet zu öffnen und die Opcodes in Spalte C einzufügen. [Sie können die folgenden Schritte überspringen, indem Sie eine Kopie dieses bereits vorbereiteten Spreadsheets erstellen](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Aber wir wissen, dass jede andere Funktionalität durch den Vertrag in Storage[3
 
 Wenn wir [uns einen Vertrag ansehen](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), können wir auch die Transaktion sehen, die ihn erstellt hat.
 
-![Click the create transaction](create-tx.png)
+![Klick auf die Erstellungstransaktion](create-tx.png)
 
 Wenn wir auf diese Transaktion und dann auf den Reiter **Zustand** klicken, können wir die Anfangswerte der Parameter sehen. Genauer gesagt können wir sehen, dass Storage[3] [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761) enthält. Dieser Vertrag muss die fehlende Funktionalität enthalten. Wir können ihn mit denselben Werkzeugen verstehen, die wir für den Vertrag verwendet haben, den wir gerade untersuchen.
 
@@ -720,7 +720,7 @@ Es sieht also so aus, als ob der Vertrag versucht, ETH an `_param2` zu senden. W
 
 Am Ende der Funktion sehen wir, dass ein Log-Eintrag generiert wird. [Sehen Sie sich die generierten Log-Einträge an](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) und filtern Sie nach dem Topic, das mit `0xdbd5...` beginnt. Wenn wir [auf eine der Transaktionen klicken, die einen solchen Eintrag generiert haben](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), sehen wir, dass es tatsächlich wie ein Anspruch aussieht – das Konto hat eine Nachricht an den Vertrag gesendet, den wir per Reverse Engineering untersuchen, und im Gegenzug ETH erhalten.
 
-![A claim transaction](claim-tx.png)
+![Eine Anspruchstransaktion](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 
