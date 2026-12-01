@@ -79,7 +79,7 @@ lang: zh-tw
 
 ### 推特廣告網路釣魚 {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![推特連結網路釣魚](./twitterPhishingScam.png)
 
 有一種方法可以偽造推特（也稱為 X）的連結預覽功能（展開），從而可能欺騙使用者，讓他們以為自己正在造訪一個合法的網站。這種技術利用了推特為推文中分享的 URL 產生預覽的機制，例如顯示 _來自 ethereum.org_（如上所示），而實際上他們正被重新導向到一個惡意網站。
 
@@ -97,7 +97,7 @@ lang: zh-tw
 
 2020 年 7 月發生了一起備受矚目的此類事件，當時知名名人和組織的推特帳戶遭到駭客攻擊。駭客同時在被駭的帳戶上發布了比特幣贈品活動。儘管這些欺騙性的推文很快被發現並刪除，但駭客仍然成功捲走了 11 枚比特幣（截至 2021 年 9 月價值 50 萬美元）。
 
-![A scam on Twitter](./appleTwitterScam.png)
+![推特上的詐騙](./appleTwitterScam.png)
 
 ### 名人贈品 {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ lang: zh-tw
 
 **贈品活動永遠都是詐騙。如果你將資金發送到這些帳戶，你將永遠失去它們。**
 
-![A scam on YouTube](./youtubeScam.png)
+![YouTube 上的詐騙](./youtubeScam.png)
 
 ### 支援詐騙 {#support-scams}
 
@@ -115,7 +115,7 @@ lang: zh-tw
 
 關於以太坊的許多討論都發生在 Discord 上。支援詐騙者通常會透過在公開的 Discord 頻道中搜尋支援問題來尋找目標，然後向詢問者發送私人訊息提供支援。透過建立信任，支援詐騙者試圖欺騙你洩露你的私鑰或將你的資金發送到他們的錢包。
 
-![A support scam on Discord](./discordScam.png)
+![Discord 上的支援詐騙](./discordScam.png)
 
 作為一般規則，工作人員絕不會透過私人的、非官方的管道與你溝通。在處理支援問題時，請記住以下幾點簡單的事項：
 
@@ -162,7 +162,7 @@ _注意：有一些衍生代幣/代號可能代表已質押的 ETH（例如 Rock
 
 **不要相信網路上的陌生人代你投資。你會失去你的加密貨幣。**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![YouTube 上的交易經紀人詐騙](./brokerScam.png)
 
 ### 加密貨幣礦池詐騙 {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ _注意：有一些衍生代幣/代號可能代表已質押的 ETH（例如 Rock
 
 記住你擁有的每個帳戶的強大、獨特密碼並不理想。密碼管理員為你的所有密碼提供了一個安全、加密的儲存空間，你可以透過一個強大的主密碼來存取。當你註冊新服務時，它們還會建議強密碼，因此你不必自己建立。許多密碼管理員還會告訴你是否捲入了資料外洩事件，讓你在任何惡意攻擊發生之前更改密碼。
 
-![Example of using a password manager](./passwordManager.png)
+![使用密碼管理員的範例](./passwordManager.png)
 
 #### 嘗試使用密碼管理員： {#try-password-manager}
 
