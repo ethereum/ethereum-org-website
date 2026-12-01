@@ -50,7 +50,7 @@ Os aplicativos são alimentados por contratos inteligentes — pedaços de códi
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustração de um desenvolvedor Ethereum construindo blocos](./developers-eth-blocks.png)
 
 </div>
 

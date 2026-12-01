@@ -79,7 +79,7 @@ Muitas carteiras Ethereum oferecem proteção de limites para proteger contra o 
 
 ### Phishing de anúncios no Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing de link no Twitter](./twitterPhishingScam.png)
 
 Existe um método para falsificar o recurso de visualização de links do Twitter (também conhecido como X) para potencialmente enganar os usuários, fazendo-os pensar que estão visitando um site legítimo. Essa técnica explora o mecanismo do Twitter para gerar visualizações de URLs compartilhados em tweets e mostra _from ethereum.org_ por exemplo (mostrado acima), quando na verdade eles estão sendo redirecionados para um site malicioso.
 
@@ -97,7 +97,7 @@ Esses golpes geralmente estipulam um tempo limitado de oportunidade para reivind
 
 Uma versão de grande repercussão disso ocorreu em julho de 2020, quando as contas do Twitter de celebridades e organizações proeminentes foram hackeadas. O hacker postou simultaneamente uma distribuição gratuita de Bitcoin nas contas hackeadas. Embora os tweets enganosos tenham sido rapidamente notados e excluídos, os hackers ainda conseguiram escapar com 11 bitcoins (ou US$ 500.000 em setembro de 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Um golpe no Twitter](./appleTwitterScam.png)
 
 ### Distribuição gratuita de celebridades {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin é usado com mais frequência neste golpe, mas muitas outras pes
 
 **Distribuições gratuitas são sempre golpes. Se você enviar seus fundos para essas contas, você os perderá para sempre.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Um golpe no YouTube](./youtubeScam.png)
 
 ### Golpes de suporte {#support-scams}
 
@@ -115,7 +115,7 @@ A criptomoeda é uma tecnologia relativamente jovem e mal compreendida. Um golpe
 
 Grande parte da discussão sobre o Ethereum acontece no Discord. Os golpistas de suporte geralmente encontram seu alvo pesquisando perguntas de suporte em canais públicos do Discord e, em seguida, enviando ao inquiridor uma mensagem privada oferecendo suporte. Ao construir confiança, os golpistas de suporte tentam enganá-lo para que revele suas chaves privadas ou envie seus fundos para as carteiras deles.
 
-![A support scam on Discord](./discordScam.png)
+![Um golpe de suporte no Discord](./discordScam.png)
 
 Como regra geral, a equipe nunca se comunicará com você por meio de canais privados e não oficiais. Algumas coisas simples a ter em mente ao lidar com o suporte:
 
@@ -162,7 +162,7 @@ Esses fraudadores geralmente encontram alvos usando contas falsas no YouTube par
 
 **Não confie em estranhos da internet para investir em seu nome. Você perderá sua cripto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Um golpe de corretor de negociação no YouTube](./brokerScam.png)
 
 ### Golpes de pools de mineração de cripto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Uma senha forte que foi revelada em uma violação de dados não é mais uma sen
 
 Lembrar senhas fortes e exclusivas para cada conta que você possui não é o ideal. Um gerenciador de senhas oferece um armazenamento seguro e criptografado para todas as suas senhas, que você pode acessar por meio de uma senha mestra forte. Eles também sugerem senhas fortes ao se inscrever em um novo serviço, para que você não precise criar a sua própria. Muitos gerenciadores de senhas também informarão se você esteve envolvido em uma violação de dados, permitindo que você altere as senhas antes de quaisquer ataques maliciosos.
 
-![Example of using a password manager](./passwordManager.png)
+![Exemplo de uso de um gerenciador de senhas](./passwordManager.png)
 
 #### Experimente um gerenciador de senhas: {#try-password-manager}
 

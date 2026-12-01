@@ -22,13 +22,13 @@ Em 1989, no CERN, em Genebra, Tim Berners-Lee estava ocupado desenvolvendo os pr
 
 A primeira concepção da criação de Berners-Lee, agora conhecida como 'Web 1.0', ocorreu aproximadamente entre 1990 e 2004. A Web 1.0 era composta principalmente por sites estáticos de propriedade de empresas, e havia quase zero interação entre os usuários - os indivíduos raramente produziam conteúdo - o que a levou a ser conhecida como a web de somente leitura.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Arquitetura cliente-servidor, representando a Web 1.0](./web1.png)
 
 ### Web 2.0: Leitura e escrita (2004-hoje) {#web2}
 
 O período da Web 2.0 começou em 2004 com o surgimento das plataformas de mídia social. Em vez de ser somente leitura, a web evoluiu para leitura e escrita. Em vez de as empresas fornecerem conteúdo aos usuários, elas também começaram a fornecer plataformas para compartilhar conteúdo gerado pelo usuário e se envolver em interações de usuário para usuário. À medida que mais pessoas ficavam online, um punhado de empresas líderes começou a controlar uma quantidade desproporcional do tráfego e do valor gerado na web. A Web 2.0 também deu origem ao modelo de receita impulsionado por publicidade. Embora os usuários pudessem criar conteúdo, eles não eram donos dele nem se beneficiavam de sua monetização.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Arquitetura cliente-servidor, representando a Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ O período da Web 2.0 começou em 2004 com o surgimento das plataformas de mídi
 
 A premissa da 'Web 3.0' foi cunhada pelo cofundador do [Ethereum](/), Gavin Wood, logo após o lançamento do Ethereum em 2014. Gavin colocou em palavras uma solução para um problema que muitos dos primeiros adeptos de cripto sentiam: a Web exigia muita confiança. Ou seja, a maior parte da Web que as pessoas conhecem e usam hoje depende de confiar em um punhado de empresas privadas para agir de acordo com os melhores interesses do público.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Arquitetura de nó descentralizada, representando a Web3](./web3.png)
 
 ### O que é a Web3? {#what-is-web3}
 

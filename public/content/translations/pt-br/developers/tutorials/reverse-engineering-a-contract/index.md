@@ -20,7 +20,7 @@ Para conseguir entender este artigo, você já deve conhecer os conceitos básic
 
 Você pode obter os códigos de operação acessando o Etherscan para o contrato, clicando na aba **Contract** e depois em **Switch to Opcodes View**. Você terá uma visualização de um código de operação por linha.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Visualização de código de operação do Etherscan](opcode-view.png)
 
 Para conseguir entender os saltos, no entanto, você precisa saber onde cada código de operação está localizado no código. Para fazer isso, uma maneira é abrir uma Planilha do Google e colar os códigos de operação na coluna C. [Você pode pular as etapas a seguir fazendo uma cópia desta planilha já preparada](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Mas sabemos que qualquer outra funcionalidade é fornecida pelo contrato em Stor
 
 Quando [analisamos um contrato](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), também podemos ver a transação que o criou.
 
-![Click the create transaction](create-tx.png)
+![Clique na transação de criação](create-tx.png)
 
 Se clicarmos nessa transação, e depois na aba **Estado**, podemos ver os valores iniciais dos parâmetros. Especificamente, podemos ver que Storage[3] contém [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Esse contrato deve conter a funcionalidade ausente. Podemos entendê-lo usando as mesmas ferramentas que usamos para o contrato que estamos investigando.
 
@@ -720,7 +720,7 @@ Então parece que o contrato tenta enviar ETH para `_param2`. Se conseguir, óti
 
 No final da função, vemos um log sendo gerado. [Observe os logs gerados](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) e filtre pelo tópico que começa com `0xdbd5...`. Se [clicarmos em uma das transações que gerou tal entrada](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), veremos que de fato parece uma reivindicação - a conta enviou uma mensagem para o contrato que estamos fazendo engenharia reversa e, em troca, recebeu ETH.
 
-![A claim transaction](claim-tx.png)
+![Uma transação de reivindicação](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 
