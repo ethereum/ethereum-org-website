@@ -13,6 +13,7 @@ buttons:
   - content: অ্যাপ এক্সপ্লোর করুন
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 পূর্বাভাস বাজার মানুষকে ভবিষ্যতের ইভেন্টের ফলাফলের উপর শেয়ার কেনাবেচা করার সুযোগ দেয়। একটি শেয়ারের দাম নির্দেশ করে যে সামগ্রিকভাবে বাজার সেই ফলাফলটি ঘটার সম্ভাবনা কতটা বলে মনে করে। 2024 সালের মার্কিন নির্বাচনের সময় এগুলো ব্যাপক মনোযোগ আকর্ষণ করেছিল।
