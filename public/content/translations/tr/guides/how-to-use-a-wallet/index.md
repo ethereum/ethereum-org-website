@@ -59,7 +59,7 @@ Adresiniz tüm Ethereum projelerinde aynı olacaktır. Herhangi bir projeye ayr�
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Bağlantıyı kurmak için cüzdanınızdaki imza isteğini onaylayın. **Bu mesajı imzalama herhangi bir ETH harcamayı gerektirmemelidir**.
-6. İşte bu kadar! Uygulamayı kullanmaya başlayın. [merkeziyetsiz uygulamalar (dapp'ler) sayfamızda](/apps/#explore) bazı ilginç projeler bulabilirsiniz.
+6. İşte bu kadar! Uygulamayı kullanmaya başlayın. [merkeziyetsiz uygulamalar (dapp'ler) sayfamızda](/apps/) bazı ilginç projeler bulabilirsiniz.
    <br />
 
 <Alert variant="update">

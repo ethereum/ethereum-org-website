@@ -34,9 +34,9 @@ Kripto para ve Blokzincir teknolojisinin avantajlarından yararlanan merkeziyets
 - [Web3j Kopya Kağıdı](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 EVM tabanlı blokzincirlerle etkileşim kurmak için asenkron, yüksek performanslı bir Kotlin kütüphanesi olan [ethers-kt](https://github.com/Kr1ptal/ethers-kt)'yi nasıl kullanacağınızı öğrenin. JVM ve Android platformlarını hedefler.
-- [ERC-20 token'larını transfer etmek](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [Olay dinleme ile UniswapV2 takası](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [ETH / ERC-20 bakiye takipçisi](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [ERC-20 token'larını transfer etmek](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [Olay dinleme ile UniswapV2 takası](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [ETH / ERC-20 bakiye takipçisi](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## Orta seviye makaleler {#intermediate-articles}
 

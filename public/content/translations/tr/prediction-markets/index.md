@@ -13,6 +13,7 @@ buttons:
   - content: Uygulamaları keşfet
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Tahmin piyasaları, insanların gelecekteki olayların sonuçlarına dair pay alıp satmalarını sağlar. Bir payın fiyatı, piyasanın bir bütün olarak o sonucun gerçekleşme olasılığını nasıl gördüğünü gösterir. 2024 ABD seçimleri sırasında geniş ilgi topladılar.
