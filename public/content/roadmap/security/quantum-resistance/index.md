@@ -102,10 +102,10 @@ These standards provide a foundation for the broader industry's post-quantum tra
 
 The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026, led by Thomas Coratger. The team's work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org).
 
-### Current activity (as of November 2026) {#current-activity}
+### Current activity {#current-activity}
 
-- **Interop devnets**: About ten client teams are building post-quantum consensus clients against leanSpec and test them together in regular interoperability devnets.
-- **Poseidon Prize**: A $1 million research prize targeting improvements in hash-based cryptographic primitives. The [Poseidon1 collision prize](https://www.poseidon-initiative.info/) has been paused since 1 August 2026.
+- **Interop devnets**: As of mid-2026, about ten client teams were building post-quantum consensus clients against leanSpec and testing them together in interoperability devnets.
+- **Poseidon Prize**: The [Poseidon1 collision prize](https://www.poseidon-initiative.info/) has a total bounty budget of $992,000 for partial collisions in the Poseidon1 hash function. The program has been paused since 1 August 2026.
 - **Open-source implementations**: leanXMSS, leanVM, leanSpec (Python), leanSig (Rust), and leanMultisig are all available under the [leanEthereum GitHub organization](https://github.com/leanEthereum).
 - **2nd Annual Post-Quantum Research Workshop**: Held from 10 to 12 October 2026 in Cambridge, UK. [Session recordings](https://pq.ethereum.org/cambridge/) are available.
 - **Post-quantum key registration**: [EIP-8483](https://github.com/ethereum/EIPs/pull/12609) (draft) would let validators commit to a future post-quantum key through their withdrawal address, before a quantum computer could forge BLS signatures. It was proposed for inclusion in the Hegotá upgrade in [November 2026](https://github.com/ethereum/pm/issues/2291).
