@@ -16,7 +16,7 @@ Kendi dilinizde bir eğitim kaynağı biliyor musunuz? Listeye eklemek için [bi
 
 Ethereum.org, her sayfanın üst kısmında bulunan dil seçici menümüzü kullanarak bulabileceğiniz 40'tan fazla dile yerel olarak çevrilmiştir.
 
-![Language selector menu](./language-selector-menu.png)
+![Dil seçici menüsü](./language-selector-menu.png)
 
 İki dil biliyorsanız ve daha fazla kişiye ulaşmamıza yardımcı olmak istiyorsanız, [ethereum.org Çeviri Programı](/contributing/translation-program/)'na katılabilir ve web sitesini çevirmemize yardımcı olabilirsiniz.
 

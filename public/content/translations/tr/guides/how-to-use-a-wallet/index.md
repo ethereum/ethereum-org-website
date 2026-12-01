@@ -37,7 +37,7 @@ Başka bir cüzdana ETH göndermek ister misiniz?
 3. Adresi manuel olarak yazmak zorunda kalmamak için alıcı adresini girin veya kameranızla bir QR kodu tarayın.
 4. Cüzdanınızdaki "Gönder" düğmesine (veya benzer şekilde ifade edilen bir alternatife) tıklayın.
 
-![Send field for crypto address](./send.png)
+![Kripto adresi için gönderim alanı](./send.png)
 <br/>
 
 5. DAI veya USDC gibi birçok varlık birden fazla ağda bulunur. Kripto token'ları transfer ederken, bunlar birbirinin yerine kullanılamayacağından alıcının sizinle aynı ağı kullandığından emin olun.
@@ -52,11 +52,11 @@ Adresiniz tüm Ethereum projelerinde aynı olacaktır. Herhangi bir projeye ayr�
 2. Projenin açılış sayfası yalnızca projenin statik bir açıklamasıysa, menüde sizi asıl web uygulamasına yönlendirecek olan "Uygulamayı Aç" düğmesine tıklayabilmelisiniz.
 3. Uygulamaya girdikten sonra "Bağlan"a tıklayın.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Kullanıcının web sitesine bir cüzdanla bağlanmasını sağlayan düğme](./connect1.png)
 
 4. Sunulan seçenekler listesinden cüzdanınızı seçin. Cüzdanınızı göremiyorsanız, "WalletConnect" seçeneğinin altına gizlenmiş olabilir.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Bağlanılacak cüzdanlar listesinden seçim yapma](./connect2.png)
 
 5. Bağlantıyı kurmak için cüzdanınızdaki imza isteğini onaylayın. **Bu mesajı imzalama herhangi bir ETH harcamayı gerektirmemelidir**.
 6. İşte bu kadar! Uygulamayı kullanmaya başlayın. [merkeziyetsiz uygulamalar (dapp'ler) sayfamızda](/apps/) bazı ilginç projeler bulabilirsiniz.
