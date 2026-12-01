@@ -13,6 +13,7 @@ buttons:
   - content: Изучить приложения
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Рынки предсказаний позволяют людям покупать и продавать доли на исход будущих событий. Цена доли показывает, насколько вероятным рынок в целом считает этот исход. Они привлекли широкое внимание во время выборов в США в 2024 году.
