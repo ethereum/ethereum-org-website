@@ -1,7 +1,7 @@
 # Tamil (ta) Translation Review Findings
 
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.2/10
-Scope: 58 md + 31 JSON (no page-courses; ta still pending); scripted sweeps, 6 diffs. Fixed (critical): English `description:` in prediction-markets (INDIC-1); `நெட்வொர்க்குகள்` -> glossary `பிணையங்கள்` (page-wallet-descriptions 3 keys, community/grants:27; the 2 other wallet keys are unchanged dev lines). Open: injected English glosses (`(private time)`, `(compilation framework)`, `(Abstract Syntax Trees - AST)`, `(content identifier - CID)`); `ஒப்பந்தம்` vs glossary `திறன் ஒப்பந்தம்`; `எத்திரியம்`/`எத்தேரியம்`/`எத்தீரியம்` drift; `நாங்கள்` in mock-solidity tutorial.
+Scope: 58 md + 31 JSON (no page-courses; ta still pending); scripted sweeps, 6 diffs. Fixed (critical): English `description:` in prediction-markets (#120); `நெட்வொர்க்குகள்` -> glossary `பிணையங்கள்` (page-wallet-descriptions 3 keys, community/grants:27; the 2 other wallet keys are unchanged dev lines). Open: injected English glosses (`(private time)`, `(compilation framework)`, `(Abstract Syntax Trees - AST)`, `(content identifier - CID)`); `ஒப்பந்தம்` vs glossary `திறன் ஒப்பந்தம்`; `எத்திரியம்`/`எத்தேரியம்`/`எத்தீரியம்` drift; `நாங்கள்` in mock-solidity tutorial.
 
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.5/10
 Scope: 17 developer tutorials (incremental updates), changed lines only; read 5 diffs (clear-signing, reverse-engineering-a-contract, secret-state, token-integration-checklist, short-abi) plus scripted sweeps. No JSON.

@@ -245,7 +245,7 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 **Fixed in this branch:**
 
-- `prediction-markets` frontmatter `description` was English; translated (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
 
 **Open / notes:**
 

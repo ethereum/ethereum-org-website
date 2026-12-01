@@ -258,7 +258,7 @@ Scope: 55 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 **Fixed in this branch:**
 
 - `how-to-mock-solidity-contracts-for-testing`: 13 lines used double-backtick code spans (``x``) where English has single; normalized (inline-code gate false positives)
-- `prediction-markets` frontmatter `description` was English; translated (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
 
 **Open / notes:**
 
