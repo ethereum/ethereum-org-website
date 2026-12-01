@@ -352,6 +352,17 @@
       "firstSeen": "2026-12-01T02:30:36.513Z",
       "lastSeen": "2026-12-01T02:30:36.513Z",
       "expiresAt": "2026-12-15T02:30:36.513Z"
+    },
+    {
+      "file": "src/intl/en/page-courses.json",
+      "locale": "ta",
+      "englishHash": "7c0a29bd048d",
+      "class": "gate",
+      "reason": "[gate] src/intl/ta/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-reward-sort-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-red-flag-sort-hint: {count} appears 1x in en, 2x in tr",
+      "attempts": 1,
+      "firstSeen": "2026-12-01T03:54:00.802Z",
+      "lastSeen": "2026-12-01T03:54:00.802Z",
+      "expiresAt": "2026-12-15T03:54:00.802Z"
     }
   ]
 }
