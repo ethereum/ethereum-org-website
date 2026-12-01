@@ -37,7 +37,7 @@ Bạn có muốn gửi ETH sang một ví khác không?
 3. Nhập địa chỉ nhận hoặc quét mã QR bằng camera của bạn để bạn không phải viết địa chỉ theo cách thủ công.
 4. Nhấp vào nút “Send” (Gửi) trong ví của bạn (hoặc một tùy chọn thay thế có từ ngữ tương tự).
 
-![Send field for crypto address](./send.png)
+![Trường gửi cho địa chỉ tiền mã hóa](./send.png)
 <br/>
 
 5. Nhiều tài sản, như DAI hoặc USDC, tồn tại trên nhiều mạng lưới. Khi chuyển các token tiền mã hóa, hãy đảm bảo rằng người nhận đang sử dụng cùng một mạng lưới với bạn, vì chúng không thể thay thế cho nhau.
@@ -52,11 +52,11 @@ Bạn có muốn gửi ETH sang một ví khác không?
 2. Nếu trang đích của dự án chỉ là một mô tả tĩnh về dự án, bạn có thể nhấp vào nút "Open the App" (Mở ứng dụng) trong menu, nút này sẽ điều hướng bạn đến ứng dụng web thực tế.
 3. Khi bạn đã ở trong ứng dụng, hãy nhấp vào “Connect” (Kết nối).
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Nút cho phép người dùng kết nối với trang web bằng ví](./connect1.png)
 
 4. Chọn ví của bạn từ danh sách các tùy chọn được cung cấp. Nếu bạn không thể thấy ví của mình, nó có thể bị ẩn dưới tùy chọn “WalletConnect”.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Chọn từ danh sách các ví để kết nối](./connect2.png)
 
 5. Xác nhận yêu cầu chữ ký trong ví của bạn để thiết lập kết nối. **Việc ký thông điệp này sẽ không yêu cầu chi tiêu bất kỳ ETH nào**.
 6. Vậy là xong! Bắt đầu sử dụng ứng dụng. Bạn có thể tìm thấy một số dự án thú vị trên [trang ứng dụng phi tập trung (dapp)](/apps/) của chúng tôi.

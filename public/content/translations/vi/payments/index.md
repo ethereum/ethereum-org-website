@@ -19,7 +19,7 @@ Mỗi ngày, hàng triệu người phải đối mặt với cùng một thách
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo Ethereum trên màn hình máy tính](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Cũng có những thời gian phản hồi tương tự đối với các thảm
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Hình ảnh robot Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Với Ethereum, mọi người đều có thể thấy tiền di chuyển như t
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Hình ảnh đi bộ](./walking.png)
 
 </div>
 

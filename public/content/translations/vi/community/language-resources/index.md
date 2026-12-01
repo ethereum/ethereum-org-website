@@ -16,7 +16,7 @@ Bạn biết một tài nguyên giáo dục bằng ngôn ngữ của bạn? Hãy
 
 Ethereum.org được dịch nguyên bản sang hơn 40 ngôn ngữ mà bạn có thể tìm thấy bằng cách sử dụng menu chọn ngôn ngữ của chúng tôi, nằm ở đầu mỗi trang.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu chọn ngôn ngữ](./language-selector-menu.png)
 
 Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp cận nhiều người hơn, bạn cũng có thể tham gia vào [Chương trình Dịch thuật ethereum.org](/contributing/translation-program/) và giúp chúng tôi dịch trang web.
 
