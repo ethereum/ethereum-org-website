@@ -16,7 +16,7 @@ lang: zh
 
 Ethereum.org 已被原生翻译成 40 多种语言，你可以使用位于每个页面顶部的语言选择器菜单找到它们。
 
-![Language selector menu](./language-selector-menu.png)
+![语言选择器菜单](./language-selector-menu.png)
 
 如果你精通双语并希望帮助我们触达更多人，你也可以参与 [ethereum.org 翻译计划](/contributing/translation-program/)，帮助我们翻译网站。
 
