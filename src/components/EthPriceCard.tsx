@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState, type ChangeEvent } from "react"
+import { type ChangeEvent, useId, useState } from "react"
 import { ArrowUpRight, Info } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
