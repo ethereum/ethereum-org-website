@@ -216,3 +216,21 @@ test("a repeated selector's branches are checked together", () => {
     "{count, plural, one {# वस्तु} other {# वस्तुएँ}} {count, plural, one {है} other {{who} हैं}}।"
   expect(checks(en, hi)).toEqual(["json-plural-branch"])
 })
+
+test("a plain number pluralized with # passes (polish)", () => {
+  expect(
+    checks(
+      "{count} blocks later",
+      "{count, plural, one {# blok} few {# bloki} many {# bloków} other {# bloku}} później"
+    )
+  ).toEqual([])
+})
+
+test("a plain number replaced by a plural without # still fails", () => {
+  expect(
+    checks(
+      "{count} blocks later",
+      "{count, plural, one {blok} few {bloki} many {bloków} other {bloku}} później"
+    )
+  ).toContain("json-placeholder")
+})

@@ -17,6 +17,7 @@ import {
   isDateElement,
   isNumberElement,
   isPluralElement,
+  isPoundElement,
   isSelectElement,
   isTagElement,
   isTimeElement,
@@ -469,6 +470,8 @@ interface IcuShape {
   flatCounts: Map<string, number>
   /** Selector uses per name outside any branch */
   selectors: Map<string, number>
+  /** Of those, plurals whose every branch renders the number with `#` */
+  numberSelectors: Map<string, number>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
    * language-specific, but a branch that silently drops a placeholder is a
@@ -483,6 +486,7 @@ function icuShape(message: string): IcuShape | null {
     inBranch: new Set(),
     flatCounts: new Map(),
     selectors: new Map(),
+    numberSelectors: new Map(),
     branchNames: new Map(),
   }
   let ast: MessageFormatElement[]
@@ -514,6 +518,15 @@ function icuShape(message: string): IcuShape | null {
         record(node.value, branch)
       } else if (isPluralElement(node) || isSelectElement(node)) {
         record(node.value, branch, true)
+        if (
+          !branch &&
+          isPluralElement(node) &&
+          Object.values(node.options).every((o) => hasPound(o.value))
+        )
+          shape.numberSelectors.set(
+            node.value,
+            (shape.numberSelectors.get(node.value) ?? 0) + 1
+          )
         const perBranch =
           shape.branchNames.get(node.value) ?? new Map<string, Set<string>>()
         for (const [branchName, option] of Object.entries(node.options)) {
@@ -530,6 +543,12 @@ function icuShape(message: string): IcuShape | null {
   }
   walk(ast, false)
   return shape
+}
+
+function hasPound(nodes: MessageFormatElement[]): boolean {
+  return nodes.some(
+    (n) => isPoundElement(n) || (isTagElement(n) && hasPound(n.children))
+  )
 }
 
 /** Placeholder names directly reachable in a branch body. */
@@ -700,9 +719,10 @@ export function verifyJson(
           // A selector may repeat for agreement (hi/ta select noun and verb on
           // {count}) or become a plain {count} in a plural-less language (ja),
           // so without a translated selector each English one needs a plain use.
+          // A plural rendering `#` in every branch shows the number (pl/ru).
           const enSel = a.selectors.get(name) ?? 0
           const ok = b.selectors.has(name)
-            ? got >= count
+            ? got + (b.numberSelectors.get(name) ?? 0) >= count
             : enSel
               ? got >= count + enSel
               : got === count
