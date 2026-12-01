@@ -59,7 +59,7 @@ lang: ko
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. 연결을 설정하려면 지갑에서 서명 요청을 확인하세요. **이 메시지에 서명하는 데는 어떠한 ETH도 소비되지 않아야 합니다**.
-6. 끝입니다! 앱 사용을 시작해 보세요. [탈중앙화 애플리케이션 (dapp) 페이지](/apps/#explore)에서 흥미로운 프로젝트들을 찾아볼 수 있습니다.
+6. 끝입니다! 앱 사용을 시작해 보세요. [탈중앙화 애플리케이션 (dapp) 페이지](/apps/)에서 흥미로운 프로젝트들을 찾아볼 수 있습니다.
    <br />
 
 <Alert variant="update">
