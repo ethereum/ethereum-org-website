@@ -37,7 +37,7 @@ lang: ko
 3. 주소를 수동으로 입력하지 않도록 수신 주소를 입력하거나 카메라로 QR 코드를 스캔합니다.
 4. 지갑에서 "전송(Send)" 버튼(또는 이와 유사한 버튼)을 클릭합니다.
 
-![Send field for crypto address](./send.png)
+![암호화폐 주소 전송 필드](./send.png)
 <br/>
 
 5. DAI나 USDC와 같은 많은 자산은 여러 네트워크에 존재합니다. 암호화폐 토큰을 전송할 때, 이러한 토큰들은 서로 호환되지 않으므로 수신자가 여러분과 동일한 네트워크를 사용하고 있는지 확인하세요.
@@ -52,11 +52,11 @@ lang: ko
 2. 프로젝트의 랜딩 페이지가 프로젝트에 대한 정적인 설명만 있는 경우, 메뉴에서 "앱 열기(Open the App)" 버튼을 클릭하여 실제 웹 앱으로 이동할 수 있습니다.
 3. 앱에 접속한 후 "연결(Connect)"을 클릭합니다.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![사용자가 지갑으로 웹사이트에 연결할 수 있는 버튼](./connect1.png)
 
 4. 제공된 옵션 목록에서 지갑을 선택합니다. 지갑이 보이지 않는다면 "WalletConnect" 옵션 아래에 숨겨져 있을 수 있습니다.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![연결할 지갑 목록에서 선택하기](./connect2.png)
 
 5. 연결을 설정하려면 지갑에서 서명 요청을 확인하세요. **이 메시지에 서명하는 데는 어떠한 ETH도 소비되지 않아야 합니다**.
 6. 끝입니다! 앱 사용을 시작해 보세요. [탈중앙화 애플리케이션 (dapp) 페이지](/apps/)에서 흥미로운 프로젝트들을 찾아볼 수 있습니다.

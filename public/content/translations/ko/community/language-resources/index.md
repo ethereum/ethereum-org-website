@@ -16,7 +16,7 @@ lang: ko
 
 Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 페이지 상단에 있는 언어 선택 메뉴를 사용하여 찾을 수 있습니다.
 
-![Language selector menu](./language-selector-menu.png)
+![언어 선택 메뉴](./language-selector-menu.png)
 
 두 가지 언어를 구사할 수 있고 우리가 더 많은 사람들에게 다가갈 수 있도록 돕고 싶다면, [ethereum.org 번역 프로그램](/contributing/translation-program/)에 참여하여 웹사이트 번역을 도울 수도 있습니다.
 
