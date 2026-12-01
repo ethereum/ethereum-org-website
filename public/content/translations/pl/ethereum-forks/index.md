@@ -160,7 +160,7 @@ W szczególności obejmuje to EIP-4844, znane jako **proto-danksharding**, któr
 - [Rollupy warstwy 2](/layer-2/)
 - [Proto-danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Przeczytaj specyfikację aktualizacji Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Przeczytaj specyfikację aktualizacji Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Podsumowanie Deneb {#deneb-summary}
 
@@ -209,7 +209,7 @@ Aktualizacja Szanghaj wprowadziła wypłaty ze stakingu do warstwy wykonawczej. 
 
 </ExpandableCard>
 
-- [Przeczytaj specyfikację aktualizacji Szanghaj](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Przeczytaj specyfikację aktualizacji Szanghaj](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Podsumowanie aktualizacji Capella {#capella-summary}
 
@@ -234,7 +234,7 @@ Aktualizacja zapewniła również funkcję automatycznego omiatania kont (accoun
 
 Aktualizacja Paris została uruchomiona, gdy blockchain oparty na dowodzie pracy (PoW) przekroczył [końcową całkowitą trudność](/glossary/#terminal-total-difficulty) wynoszącą 58750000000000000000000. Miało to miejsce na bloku 15537393 w dniu 15 września 2022 r., co uruchomiło aktualizację Paris w następnym bloku. Paris był przejściem znanym jako [The Merge](/roadmap/merge/) – jego główną cechą było wyłączenie algorytmu kopania opartego na [dowodzie pracy](/developers/docs/consensus-mechanisms/pow) i powiązanej z nim logiki konsensusu, a włączenie w to miejsce [dowodu stawki (PoS)](/developers/docs/consensus-mechanisms/pos). Sama aktualizacja Paris dotyczyła [klientów wykonawczych](/developers/docs/nodes-and-clients/#execution-clients) (odpowiednik Bellatrix w warstwie konsensusu) i umożliwiła im przyjmowanie instrukcji od połączonych z nimi [klientów konsensusu](/developers/docs/nodes-and-clients/#consensus-clients). Wymagało to aktywacji nowego zestawu wewnętrznych metod API, znanych zbiorczo jako [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). Była to prawdopodobnie najbardziej znacząca aktualizacja w historii Ethereum od czasu [Homestead](#homestead)!
 
-- [Przeczytaj specyfikację aktualizacji Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Przeczytaj specyfikację aktualizacji Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIP Paryż" contentPreview="Oficjalne ulepszenia zawarte w tej aktualizacji.">
 
@@ -326,7 +326,7 @@ Altair był pierwszą dużą aktualizacją sieci, która miała dokładny czas w
 
 #### Podsumowanie {#london-summary}
 
-Aktualizacja London wprowadziła [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), który zreformował rynek opłat transakcyjnych, a także zmiany w sposobie obsługi zwrotów gazu i harmonogramie [epoki lodowcowej](/glossary/#ice-age).
+Aktualizacja London wprowadziła [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), który zreformował rynek opłat transakcyjnych, a także zmiany w sposobie obsługi zwrotów gazu i harmonogramie [epoki lodowcowej](/glossary/#difficulty-bomb).
 
 #### Czym była aktualizacja London / EIP-1559? {#eip-1559}
 
@@ -342,7 +342,7 @@ Wdrożenie [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) w aktualizacji Lo
 
 Ten film wyjaśnia EIP-1559 i korzyści, jakie przynosi: [Wyjaśnienie EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Jesteś programistą zdecentralizowanych aplikacji (dapp)? Pamiętaj o aktualizacji swoich bibliotek i narzędzi.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Jesteś programistą zdecentralizowanych aplikacji (dapp)? Pamiętaj o aktualizacji swoich bibliotek i narzędzi.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Przeczytaj ogłoszenie Fundacji Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Przeczytaj wyjaśnienie od Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

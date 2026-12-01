@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-trillion-dollar-security.json",
-  "generatedAt": "2026-11-27T09:55:10.856Z",
-  "rootHash": "b41490a97cf4",
+  "generatedAt": "2026-12-01T04:26:33.973Z",
+  "rootHash": "21b569cb5334",
   "tree": {
-    "contentHash": "25ae98f92de6",
-    "anchorHash": "a618ce3cd888",
+    "contentHash": "6fef726b6448",
+    "anchorHash": "b948098e17b0",
     "children": {
       "page-trillion-dollar-security-meta-title": {
         "contentHash": "76b9058eefe6",
@@ -65,20 +65,8 @@
         "contentHash": "e9895f299f24",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-trillion-dollar-security-report-card-title": {
-        "contentHash": "6ca2335901da",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-trillion-dollar-security-download-report": {
         "contentHash": "6183be0883d2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-trillion-dollar-security-divider-heading": {
-        "contentHash": "6ca2335901da",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-trillion-dollar-security-content-overview-title": {
-        "contentHash": "d4b1ea5708dd",
         "anchorHash": "e3b0c44298fc"
       },
       "page-trillion-dollar-security-user-experience-title": {
@@ -821,10 +809,7 @@
       "page-trillion-dollar-security-hero-paragraph-4",
       "page-trillion-dollar-security-hero-paragraph-5",
       "page-trillion-dollar-security-hero-paragraph-6",
-      "page-trillion-dollar-security-report-card-title",
       "page-trillion-dollar-security-download-report",
-      "page-trillion-dollar-security-divider-heading",
-      "page-trillion-dollar-security-content-overview-title",
       "page-trillion-dollar-security-user-experience-title",
       "page-trillion-dollar-security-user-experience-description",
       "page-trillion-dollar-security-smart-contract-title",
@@ -1006,5 +991,5 @@
       "page-trillion-dollar-security-image-alt-report"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

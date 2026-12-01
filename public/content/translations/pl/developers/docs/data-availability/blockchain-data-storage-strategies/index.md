@@ -63,7 +63,7 @@ Dane wywołania odnoszą się do bajtów wysyłanych jako część transakcji. S
 
 Jest to najtańsza metoda na trwałe umieszczenie danych na blockchainie. Koszt za bajt wynosi 4 jednostki gazu wykonawczego (jeśli bajt ma wartość zero) lub 16 jednostek gazu (dowolna inna wartość). Jeśli dane są skompresowane, co jest standardową praktyką, to każda wartość bajtu jest równie prawdopodobna, więc średni koszt wynosi około 15,95 gazu za bajt.
 
-W momencie pisania tego tekstu ceny wynoszą 12 gwei/gaz i 2300 USD/ETH, co oznacza, że koszt wynosi około 45 centów za kilobajt. Ponieważ była to najtańsza metoda przed EIP-4844, to właśnie jej używały rollupy do przechowywania informacji o transakcjach, które muszą być dostępne dla [wyzwań błędów (fault challenges)](https://docs.optimism.io/stack/protocol/overview#fault-proofs), ale nie muszą być dostępne bezpośrednio onchain.
+W momencie pisania tego tekstu ceny wynoszą 12 gwei/gaz i 2300 USD/ETH, co oznacza, że koszt wynosi około 45 centów za kilobajt. Ponieważ była to najtańsza metoda przed EIP-4844, to właśnie jej używały rollupy do przechowywania informacji o transakcjach, które muszą być dostępne dla [wyzwań błędów (fault challenges)](https://docs.optimism.io/op-stack/fault-proofs/explainer), ale nie muszą być dostępne bezpośrednio onchain.
 
 Oto adresy, pod którymi można zobaczyć transakcje opublikowane przez niektóre znane rollupy.
 
