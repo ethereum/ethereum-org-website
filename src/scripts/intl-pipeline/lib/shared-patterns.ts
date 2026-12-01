@@ -129,6 +129,33 @@ export function replaceOutsideInlineCode(
   return out + fn(line.slice(last))
 }
 
+/**
+ * Markdown image `![alt](src "title")`. Groups: 1 alt (backslash escapes
+ * allowed, so `\]` does not end it), 2 src plus any title. Known limit: an
+ * alt with unescaped nested brackets (`![Storage[6]](x.png)`) is not matched.
+ */
+export const IMAGE_RE = /!\[((?:\\[\s\S]|[^\\\]])*)\]\(([^)]+)\)/g
+
+/**
+ * `original` (one IMAGE_RE match) with its alt replaced by a translation, src
+ * and title kept byte-for-byte. Newlines are collapsed, a bracket with an even
+ * run of backslashes before it is escaped and a dangling trailing backslash is
+ * dropped, since each would end or break the image; an empty reply keeps the
+ * English alt.
+ */
+export function rebuildImage(original: string, translatedAlt: string): string {
+  const anchored = new RegExp(`^${IMAGE_RE.source}$`)
+  const m = anchored.exec(original)
+  if (!m || translatedAlt === m[1]) return original
+  const alt = replaceOutsideInlineCode(
+    translatedAlt.replace(/\s*\n\s*/g, " "),
+    (run) => run.replace(/(?<!\\)((?:\\\\)*)([[\]])/g, "$1\\$2")
+  ).replace(/(?<!\\)((?:\\\\)*)\\$/, "$1")
+  const rebuilt = `![${alt.trim() ? alt : m[1]}](${m[2]})`
+  // A bracket hidden in a code span (or an odd backtick) defeats the escape.
+  return anchored.test(rebuilt) ? rebuilt : original
+}
+
 /** Inline code spans outside fenced blocks, backticks included, in order. */
 export function inlineCodeSpans(text: string): string[] {
   FENCED_BLOCK_RE.lastIndex = 0
@@ -161,6 +188,49 @@ export function inlineCodeDrift(
 export function fenceLanguage(infoString: string): string {
   return infoString.trim().toLowerCase().split(/\s+/)[0] || ""
 }
+
+/** Comment text a compiler, linter or tool reads; never translated (known-patterns 114) */
+const DIRECTIVE = [
+  String.raw`SPDX-[A-Za-z]+(?:-[A-Za-z]+)*:`,
+  String.raw`(?:solhint|solium|ethlint|slither|eslint|tslint|jshint)-(?:disable|enable)`,
+  String.raw`\/\s*<(?:reference|amd-module)\b`,
+  String.raw`yaml-language-server:`,
+  String.raw`eslint-env\b`,
+  String.raw`prettier-ignore`,
+  String.raw`@ts-(?:ignore|expect-error|nocheck|check)\b`,
+  String.raw`(?:istanbul|c8|v8)\s+ignore\b`,
+  String.raw`forgefmt:`,
+  String.raw`biome-ignore\b`,
+  String.raw`deno-lint-ignore`,
+  String.raw`cspell:`,
+  String.raw`!\/`,
+  String.raw`type:\s*ignore\b`,
+  String.raw`(?:noqa|NOQA)\b`,
+  String.raw`(?:pylint|pyright|mypy|isort):`,
+  String.raw`fmt:\s*(?:off|on|skip)\b`,
+  String.raw`shellcheck\s+(?:disable|enable|source|shell)=`,
+  String.raw`pragma(?:\s+version\b|:)`,
+  String.raw`@version\b`,
+  String.raw`(?:nolint|NOLINT)\b`,
+  String.raw`go:(?:build|generate|embed)\b`,
+  String.raw`\+build\b`,
+  String.raw`-\*-.*-\*-`,
+].join("|")
+
+/** Comment text (after its `//`, `#` or `/*`) that is a tool directive. */
+export const DIRECTIVE_COMMENT_RE = new RegExp(String.raw`^\s*(?:${DIRECTIVE})`)
+
+const directiveLine = (marker: string) =>
+  new RegExp(String.raw`^(.*?(?:${marker}))\s*(?:${DIRECTIVE})`)
+
+/**
+ * A directive comment within a code line, by comment syntax (`//` and `/*`
+ * for the JS family, `#` for Python and shell); group 1 ends at the marker.
+ */
+export const DIRECTIVE_LINE_RE = {
+  js: directiveLine(String.raw`\/\/|\/\*`),
+  hash: directiveLine("#"),
+} as const
 
 // ---------------------------------------------------------------------------
 // JSX/HTML attributes

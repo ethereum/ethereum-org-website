@@ -18,8 +18,9 @@ import {
 
 import {
   CODE_BLOCK_MARKER_RE,
+  imageLoss,
   inlineCodeTag,
-  restoreInlineCode,
+  restoreSectionProse,
 } from "./code-block-extractor"
 import { RunFuseExceededError } from "./cost-meter"
 import {
@@ -28,7 +29,7 @@ import {
   parseFrontmatterDoc,
 } from "./frontmatter"
 import { getLanguageGroup, getSiteSpecificNotes } from "./language-groups"
-import { formatGlossary } from "./prompt-builder"
+import { formatGlossary, IMAGE_ALT_RULE } from "./prompt-builder"
 
 // Types for section-level translation
 interface SectionForPrompt {
@@ -113,10 +114,13 @@ export function buildIncrementalPrompt(
   const group = getLanguageGroup(targetLanguage)
   const siteNotes = getSiteSpecificNotes(group, fileType, targetLanguage)
   const translateSections = sections.filter((s) => s.action === "TRANSLATE")
+  // A JSON section's heading is its key, not text to translate
   const glossarySection = formatGlossary(
     glossaryTerms,
     translateSections
-      .map((s) => `${s.headingText ?? ""}\n${s.content}`)
+      .map((s) =>
+        fileType === "json" ? s.content : `${s.headingText ?? ""}\n${s.content}`
+      )
       .join("\n")
   )
 
@@ -146,6 +150,7 @@ PLACEHOLDER RULES:
 HTML comment placeholders like \`<!-- CODE_BLOCK_0 -->\` are code block stand-ins managed by our pipeline. You MUST preserve them EXACTLY as-is -- same text, same position, same line. Do NOT remove, translate, modify, or replace them with code. They will be restored automatically after translation.
 Self-closing placeholders (preserve exactly): <HTML-PLACEHOLDER-CODEBLOCK-****** />, <HTML-PLACEHOLDER-CODE-****** />, <HTML-PLACEHOLDER-IMAGE-****** />
 Wrapper placeholders (translate text between tags): <HTML-PLACEHOLDER-LINK-******>text</...>, <HTML-PLACEHOLDER-HTMLTAG-******>text</...>, <HTML-PLACEHOLDER-COMPONENT-******>text</...>
+<HTML-PLACEHOLDER-IMAGE-******>text</...> holds ${IMAGE_ALT_RULE}
 You MAY reorder wrapper placeholders to match natural ${targetLanguage} word order.
 
 OUTPUT FORMAT:
@@ -288,16 +293,21 @@ const CODE_TAG_INDEX_RE = /<HTML-PLACEHOLDER-CODE-(\d+)\s*\/?>/g
 /**
  * Code a section's reply lost, checked once `spans` (its lifted inline code)
  * are restored: inline spans dropped, altered or tagged twice, fence markers
- * not kept exactly once, and placeholder tags left over. Leftover tags fail
- * the gate as a lost marker fails the restore, so they rank alike. Backticks
- * the model merely added are style, so they alone are no loss.
+ * not kept exactly once, placeholder tags left over, and images dropped,
+ * repeated, invented or emptied (see `imageLoss`). Leftover tags fail the gate
+ * as a lost marker fails the restore, and a lost image fails it unless the
+ * locale being replaced already had that finding (then the reply ships with a
+ * warning), so they rank alike. Backticks the model merely added are style, so
+ * they alone are no loss.
  */
 export function sectionCodeLoss(
   sent: string,
   reply: string,
-  spans: string[] = []
+  spans: string[] = [],
+  images: string[] = []
 ): CodeLoss | null {
-  const translated = restoreInlineCode(reply, spans)
+  const translated = restoreSectionProse(reply, spans, images)
+  const lostImages = imageLoss(sent, reply, translated, images)
   const { missing, extra } = inlineCodeDrift(sent, translated)
   const markers = [...new Set(sent.match(CODE_BLOCK_MARKER_RE) ?? [])].filter(
     (m) => translated.split(m).length !== 2
@@ -318,16 +328,25 @@ export function sectionCodeLoss(
     const slots = spans.filter((s) => s === span).length
     return n > slots ? [{ span, extra: n - slots }] : []
   })
-  if (!missing.length && !markers.length && !residueCount && !repeated.length)
+  if (
+    !missing.length &&
+    !markers.length &&
+    !residueCount &&
+    !repeated.length &&
+    !lostImages.length
+  )
     return null
   const label = (span: string) => {
     const i = spans.indexOf(span)
     return i < 0 ? span : `${inlineCodeTag(i)} (${span})`
   }
   return {
-    markers: markers.length + residueCount,
+    // A lost image fails the gate (img-src, img-alt-count, img-alt-empty) unless
+    // the locale it replaces already had that finding, so it ranks as a marker.
+    markers: markers.length + residueCount + lostImages.length,
     spans: missing.length + repeated.reduce((n, r) => n + r.extra, 0),
     detail: [
+      ...lostImages,
       ...missing.map((c) => `missing ${label(c)}`),
       ...markers.map((m) => `${m} must appear exactly once`),
       ...(residueCount
@@ -345,7 +364,7 @@ function codeInstruction(complaint: string): string {
     "",
     "YOUR PREVIOUS RESPONSE LOST CODE.",
     complaint,
-    "Send every translated section again. Keep every <HTML-PLACEHOLDER-CODE-n /> tag and every <!-- CODE_BLOCK_n --> line exactly once, unchanged, and copy any `backticked` span byte for byte: never translate, drop, merge or repeat code.",
+    "Send every translated section again. Keep every <HTML-PLACEHOLDER-CODE-n /> tag, every <HTML-PLACEHOLDER-IMAGE-n> tag pair and every <!-- CODE_BLOCK_n --> line exactly once, unchanged, and copy any `backticked` span byte for byte: never translate, drop, merge or repeat code.",
   ].join("\n")
 }
 

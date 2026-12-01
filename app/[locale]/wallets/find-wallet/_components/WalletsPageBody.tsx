@@ -102,6 +102,7 @@ const WalletsPageBody = async ({
       feesTooltip: t("page-find-wallet-fee-row-tooltip"),
       fullDetails: t("page-find-wallet-full-details"),
       visitWebsite: tItem("catalog-item-visit-website"),
+      learnMore: tCommon("learn-more"),
       links: {
         link: tItem.raw("catalog-item-link-label"),
         sourceCode: tItem("catalog-item-source-code"),

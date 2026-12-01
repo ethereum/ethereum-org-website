@@ -465,4 +465,4 @@ Given a sequence of pipeline runs against the same base:
 - Multi-file batching (test is per-file)
 - Chunking for large files
 - Post-import sanitization
-- Image alt text translation (known gap; alt text in markdown images is not currently classified as translatable by the parser)
+- Image alt text translation (covered by `tests/unit/intl-pipeline/image-alt.spec.ts`)

@@ -28,6 +28,7 @@ import { extractComments } from "./llm/code-block-extractor"
 import {
   FENCED_BLOCK_RE,
   fenceLanguage,
+  IMAGE_RE,
   inlineCodeDrift,
   PLACEHOLDER_RESIDUE_RE,
   PROSE_FENCE_TAGS,
@@ -153,7 +154,7 @@ function fenceBlocks(src: string): Fence[] {
  * Trailing whitespace goes too -- invisible, and Prettier rewrites it per
  * file. What is left is the code, which no translation may touch.
  */
-const fenceBody = (body: string, language: string) =>
+export const fenceBody = (body: string, language: string) =>
   extractComments(body, language)
     .strippedCode.split("\n")
     .map((l) => l.replace(/[ \t]+$/, ""))
@@ -177,7 +178,8 @@ export const fenceCode = (src: string) =>
 /** Headings outside fenced code. */
 export const headingCount = (src: string) => headings(src).length
 const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
-const altText = (src: string) => all(src, /!\[([^\]]*)\]/g)
+const images = (src: string) =>
+  [...src.matchAll(IMAGE_RE)].map((m) => ({ alt: m[1], src: m[2] }))
 const attrValues = (src: string, attr: string) =>
   all(src, new RegExp(`<[A-Z][A-Za-z0-9]*[^>]*?\\s${attr}="([^"]*)"`, "g"))
 
@@ -324,20 +326,30 @@ export function verifyMarkdown(
     })
   }
 
-  // Image alt text is reader-visible; flag values left identical to English.
-  const ealt = altText(enSrc)
-  const talt = altText(trSrc)
-  if (ealt.length !== talt.length)
-    add("img-alt-count", `en=${ealt.length} tr=${talt.length}`)
-  else
-    talt.forEach((v, i) => {
-      if (
-        v === ealt[i] &&
-        /[A-Za-z]{3}/.test(v) &&
-        v.trim().split(/\s+/).length > 1
-      )
-        add("img-alt-untranslated", `"${v}"`, "warn")
-    })
+  // Images: same count, every src (and title) byte-identical, and an alt
+  // English gives is never emptied. Alt left identical to English only warns.
+  // Paired by src, in order per src: the model may reorder images in a sentence.
+  const eimg = images(enSrc)
+  const timg = images(trSrc)
+  // One finding per src: the incremental gate fails only findings the locale it
+  // replaces did not have, so a combined one would let an old mismatch hide a new.
+  for (const d of diffMultiset(
+    eimg.map((i) => i.src),
+    timg.map((i) => i.src)
+  ))
+    add("img-src", d)
+  if (eimg.length !== timg.length)
+    add("img-alt-count", `en=${eimg.length} tr=${timg.length}`)
+  const enAlts = new Map<string, string[]>()
+  for (const { alt, src } of eimg)
+    enAlts.set(src, [...(enAlts.get(src) ?? []), alt])
+  for (const { alt: v, src } of timg) {
+    const en = enAlts.get(src)?.shift()
+    if (en === undefined) continue
+    if (en.trim() && !v.trim()) add("img-alt-empty", `image ${src}`)
+    if (v === en && /[A-Za-z]{3}/.test(v) && v.trim().split(/\s+/).length > 1)
+      add("img-alt-untranslated", `"${v}"`, "warn")
+  }
 
   // Headings left verbatim English (whole-block translation miss).
   if (eh.length === th.length) {

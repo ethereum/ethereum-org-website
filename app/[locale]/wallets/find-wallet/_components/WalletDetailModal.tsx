@@ -17,6 +17,7 @@ import type { CatalogWalletCard } from "@/lib/utils/walletData"
 import { getDeviceLabels, type WalletDeviceId } from "@/data/wallets/devices"
 
 import WalletLanguages from "./WalletLanguages"
+import WalletNotice from "./WalletNotice"
 
 const LANGUAGES_SHOWN = 5
 
@@ -32,6 +33,7 @@ export type WalletModalLabels = {
   feesTooltip: string
   fullDetails: string
   visitWebsite: string
+  learnMore: string
   links: CatalogItemLinkLabels
   /** CROPS rows, in display order; `key` is matched against `advancedFlags`. */
   crops: { key: string; label: string; tooltip: string }[]
@@ -74,6 +76,10 @@ const WalletDetailModal = ({
       }}
     >
       <div className="flex flex-col gap-6">
+        {wallet.notice && (
+          <WalletNotice {...wallet.notice} learnMore={labels.learnMore} />
+        )}
+
         {description && <p className="text-body-medium">{description}</p>}
 
         <div className="flex flex-col gap-2">
