@@ -130,12 +130,8 @@ export function InteractiveDiagram({
             illustration={
               <DiagramIllustration
                 figLabel={
-                  layout === "stacked"
-                    ? undefined
-                    : (figLabel ??
-                      (fig
-                        ? t("diagram-fig", { number: format(fig) })
-                        : undefined))
+                  figLabel ??
+                  (fig ? t("diagram-fig", { number: format(fig) }) : undefined)
                 }
                 title={title}
                 status={status}

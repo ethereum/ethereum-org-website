@@ -259,7 +259,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               <p>{t("page-layer-2-learn-how-does-layer-2-work-rollups-1")}</p>
               <p>{t("page-layer-2-learn-how-does-layer-2-work-rollups-2")}</p>
             </div>
-            <RollupCostDiagram className="w-full" />
+            <RollupCostDiagram fig={1} className="w-full" />
           </Section>
 
           <Section id="rollup-cards">
