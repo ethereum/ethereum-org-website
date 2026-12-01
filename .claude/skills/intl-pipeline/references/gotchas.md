@@ -18,7 +18,7 @@ If a `ChangeSet` or `DiffResult` looks wrong, the bug may be in the package, not
 
 - The mutation appears in the package's own test fixtures
 - The output of `parseMarkdown`/`parseJson` on the affected content
-- Whether your change is a known limitation (e.g., HTML `<img alt>` is not translated; markdown image alt is, but only in sections the pipeline retranslates -- known-patterns #119)
+- Whether your change is a known limitation (e.g., HTML `<img alt>` is not translated; markdown image alt is, but only in sections the pipeline retranslates -- known-patterns #119; `mode: alt_backfill` catches up the rest)
 
 ## HTML entity handling in JSX attribute pass
 

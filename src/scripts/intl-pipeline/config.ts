@@ -91,7 +91,12 @@ assertStampScope({
   targetPaths,
   targetLanguages: targetLanguagesInput,
 })
-const mode = (process.env.MODE || "auto") as "auto" | "full" | "estimate"
+const MODES = ["auto", "full", "estimate", "alt_backfill"] as const
+const mode = (process.env.MODE || "auto") as (typeof MODES)[number]
+// An unknown mode would otherwise run as "auto" and translate
+if (!MODES.includes(mode)) {
+  throw new Error(`Unknown MODE "${mode}" (have: ${MODES.join(", ")})`)
+}
 const concurrency = parseInt(process.env.GEMINI_CONCURRENCY || "16", 10)
 
 // Parse GitHub repository from env (format: "owner/repo")

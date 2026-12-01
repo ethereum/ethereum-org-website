@@ -569,6 +569,39 @@ export const IMAGE_ALT_RULE =
   "image alt text: translate it like a short caption, on one line. Keep any placeholder tags inside it; do not add markdown or brackets. Keep acronyms, brand names and Latin terms as the other rules say. Never leave it empty."
 
 /**
+ * Prompt for the alt backfill (`mode: alt_backfill`): alts an existing
+ * translation left in English, each with the translated text around its image.
+ * Reply: a JSON object, key -> translated alt.
+ */
+export function buildAltPrompt(options: {
+  alts: Array<{ alt: string; context: string }>
+  languageName: string
+  targetLanguage: string
+  glossaryTerms: Map<string, string>
+}): string {
+  const { alts, languageName, targetLanguage, glossaryTerms } = options
+  const payload: Record<string, { alt: string; context: string }> = {}
+  alts.forEach((a, i) => {
+    payload[`a${i}`] = a
+  })
+  const glossaryLines: string[] = []
+  relevantGlossary(glossaryTerms, alts.map((a) => a.alt).join("\n")).forEach(
+    (line, en) => glossaryLines.push(glossaryLine(en, line))
+  )
+  const glossaryHint = glossaryLines.length
+    ? `\nGlossary (use these translations where the term appears):\n${glossaryLines.join("\n")}`
+    : ""
+
+  return `Translate the "alt" value of each entry from English to ${languageName} (${targetLanguage}). Each is the alt text of an image on an ethereum.org page; "context" is the already translated text around that image, for terminology and tone only: never translate or return it.
+Return ONLY a JSON object mapping each key to its translated alt text, e.g. {"a0": "..."}. No explanations.
+- Each value is ${IMAGE_ALT_RULE}
+- Placeholder tags such as <HTML-PLACEHOLDER-CODE-0 /> stand for code: copy each one exactly once.
+- Keep software, product, protocol and company names (MetaMask, Uniswap, Geth) and acronyms (ETH, EVM, L2) as written in English; Ethereum, Ether, Bitcoin and people's names follow the glossary.${glossaryHint}
+
+${JSON.stringify(payload, null, 2)}`
+}
+
+/**
  * Format rules for content that has been pre-processed by the normalizer.
  *
  * The normalizer has already:
