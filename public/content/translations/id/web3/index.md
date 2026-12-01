@@ -22,13 +22,13 @@ Pada tahun 1989, di CERN, Jenewa, Tim Berners-Lee sibuk mengembangkan protokol y
 
 Awal mula ciptaan Berners-Lee, yang kini dikenal sebagai 'Web 1.0', terjadi kira-kira antara tahun 1990 hingga 2004. Web 1.0 sebagian besar adalah situs web statis yang dimiliki oleh perusahaan, dan hampir tidak ada interaksi antar pengguna - individu jarang memproduksi konten - sehingga dikenal sebagai web hanya-baca.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Arsitektur klien-server, mewakili Web 1.0](./web1.png)
 
 ### Web 2.0: Baca-Tulis (2004-sekarang) {#web2}
 
 Periode Web 2.0 dimulai pada tahun 2004 dengan munculnya platform media sosial. Alih-alih hanya-baca, web berevolusi menjadi baca-tulis. Alih-alih perusahaan menyediakan konten kepada pengguna, mereka juga mulai menyediakan platform untuk berbagi konten yang dibuat pengguna dan terlibat dalam interaksi antar pengguna. Seiring semakin banyaknya orang yang daring, segelintir perusahaan teratas mulai mengendalikan jumlah lalu lintas dan nilai yang dihasilkan di web secara tidak proporsional. Web 2.0 juga melahirkan model pendapatan yang didorong oleh iklan. Meskipun pengguna dapat membuat konten, mereka tidak memilikinya atau mendapatkan keuntungan dari monetisasinya.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Arsitektur klien-server, mewakili Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Periode Web 2.0 dimulai pada tahun 2004 dengan munculnya platform media sosial. 
 
 Premis 'Web 3.0' diciptakan oleh salah satu pendiri [Ethereum](/), Gavin Wood, tak lama setelah Ethereum diluncurkan pada tahun 2014. Gavin merumuskan solusi untuk masalah yang dirasakan oleh banyak pengadopsi awal kripto: Web membutuhkan terlalu banyak kepercayaan. Artinya, sebagian besar Web yang dikenal dan digunakan orang saat ini bergantung pada kepercayaan terhadap segelintir perusahaan swasta untuk bertindak demi kepentingan terbaik publik.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Arsitektur node terdesentralisasi, mewakili Web3](./web3.png)
 
 ### Apa itu Web3? {#what-is-web3}
 

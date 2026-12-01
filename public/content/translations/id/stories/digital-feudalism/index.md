@@ -29,7 +29,7 @@ Feodalisme digital: Anda membuat konten, membangun komunitas, menghasilkan data.
 
 Ketentuan mereka berubah. Hasil kerja Anda menghilang. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Karakter penjelajah permainan video berdiri di depan pintu yang terhalang](./tarrance-image-1.png)
 
 Tidak ada tempat di mana feodalisme digital lebih terlihat jelas selain dalam game.
 
@@ -37,13 +37,13 @@ Ketika penerbit game Ubisoft mematikan The Crew, mereka juga mencabut lisensi se
 
 [Gerakan 'Stop Killing Games'](https://en.wikipedia.org/wiki/Stop_Killing_Games) ada karena para pemain sudah muak. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Tangkapan layar permainan video dengan akses pengguna yang dicabut](./tarrance-2.png)
 
 Ini adalah bagian dari cerita asal-usul Ethereum yang legendaris.
 
 Ketika Blizzard melemahkan (nerf) karakter World of Warcraft milik Vitalik Buterin (salah satu pendiri Ethereum), dia menyadari bahayanya: kendali terpusat berarti semua yang Anda bangun dapat dihancurkan sesuka hati. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Karakter penjelajah permainan video yang sedang melihat rune](./tarrance-3.png) 
 
 Bahkan ketika game bertahan, semua yang Anda bangun berada dalam risiko.
 
@@ -59,7 +59,7 @@ Ketika game Star Wars Galaxies ditutup, ribuan orang masuk (login) untuk menyaks
 
 Mereka menyalakan kembang api dan mengucapkan selamat tinggal. Itu adalah pemakaman untuk dunia yang mereka bangun dan cintai tetapi tidak pernah mereka miliki. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Tangkapan layar lanskap permainan dan komunitas selama kejadian penutupan permainan Star Wars Galaxies di dalam permainan](./tarrance-4.png) 
 
 ## Apa yang terjadi ketika pemain mengendalikan dunia mereka {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Ini adalah akhir dari feodalisme digital dan awal dari kontrak sosial yang baru.
 
 Sebuah Deklarasi Hak Asasi digital.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Ilustrasi deklarasi hak asasi digital](./tarrance-5.png) 
 
 Semangat [game onchain](/gaming/) adalah semangat sumber terbuka (open-source).
 
@@ -77,13 +77,13 @@ Ketika Unity mengkhianati pengembang game dengan Biaya Runtime, [Godot Engine](h
 
 Kini mesin onchain seperti [Dojo](https://dojoengine.org/) menawarkan alternatif bagi studio game selain merilis game di server terpusat.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Tangkapan layar gambar kampanye dengan teks 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Richard Garfield menciptakan merek bernilai miliaran dolar pertama milik Hasbro, *Magic: The Gathering*. 
 
 Sekarang dia membangun game onchain agar pemain dapat "terus memainkan game ini bahkan setelah kami berhenti mendukungnya secara resmi."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Gambar setumpuk kartu Magic: The Gathering](./tarrance-7.png) 
 
 Ini dimulai dengan [proyek Loot](https://www.lootproject.com/) milik [Dom Hofmann](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Ini dimulai dengan [proyek Loot](https://www.lootproject.com/) milik [Dom Hofman
 - Pembangun seperti [Cartridge](https://cartridge.gg/) mengubahnya menjadi kenyataan.
 - Mesin seperti [Dojo](https://dojoengine.org/) membuat dunia terbuka secara bawaan.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Tas NFT Loot yang mencantumkan delapan item: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Jika Anda ingin tahu bagaimana rasanya melarikan diri dari feodalisme digital, jangan hanya percaya kata-kata saya.
 
@@ -101,7 +101,7 @@ Mainkan [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 Masa depan yang saya bicarakan? Itu sudah aktif.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Tangkapan layar permainan video Loot Survivor yang menggambarkan seorang ksatria bertarung melawan monster](./tarrance-9.png) 
 
 ## Membuat kripto menghilang {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Ketika server game ditutup, dunia dan budaya yang unik musnah begitu saja.
 
 Kebakaran itu tidak bisa dihindari. Sentralisasi adalah sebuah pilihan. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Ilustrasi buku-buku yang terbakar](./tarrance-10.png) 
 
 Membangun game onchain bukanlah membangun brankas yang lebih aman untuk dunia Anda.
 
@@ -157,7 +157,7 @@ Ini seperti memberi mereka mesin cetak: kekuatan untuk ada di mana-mana pada saa
 
 Disalin, diperluas, dibangun kembali, dilestarikan, bukan dikunci di balik satu pintu. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Ilustrasi peta dunia dengan simpul-simpul bercahaya yang terhubung melintasi negara-negara](./tarrance-11.png) 
 
 Ketika kodenya onchain:
 
@@ -179,7 +179,7 @@ Ketika Anda memiliki dunia Anda, nilai mengalir melalui Anda, bukan dari Anda.
 
 Itu bukan sekadar pengalaman bermain game yang lebih baik. Itu adalah kebebasan. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Karakter penjelajah permainan video melihat ke arah bumi yang bercahaya di langit malam yang penuh dengan planet-planet bumi](./tarrance-12.png) 
 
 <Divider />
 

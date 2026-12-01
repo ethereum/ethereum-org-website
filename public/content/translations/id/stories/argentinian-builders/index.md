@@ -36,7 +36,7 @@ Kini, orang Argentina secara naluriah beralih ke dolar.
 
 Namun ketika mereka tidak bisa mendapatkannya, mereka mencari apa pun yang menyerupainya.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Tangkapan layar dari Google Search Trends yang menunjukkan Argentina sebagai negara teratas untuk pencarian Ethereum DAI](./santiago2.jpeg)
 
 _[Sumber](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Perjalanan saya sendiri dimulai dengan teknologinya, pada tahun 2017. Saya secar
 
 Saya langsung terpikat. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Gambar rumah coworking Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire - Sumber](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire akan menjadi tempat persemaian bagi banyak proyek kripto, seperti [Open
 
 Namun, ini hanyalah beberapa dari sekian banyak proyek yang lahir dan dibesarkan di Argentina.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Kolase logo proyek kripto Argentina](./santiago4.jpeg)
 
 Dan bukan hanya proyek.
 
@@ -68,13 +68,13 @@ Pembangun asal Argentina dapat ditemukan di seluruh Web3. Jika Anda bekerja di p
 
 Kami tidak hanya menggunakan kripto—kami membangunnya.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Daftar proyek kripto Argentina](./santiago5.jpeg)
 
 Tahukah Anda bahwa Argentina memiliki pembangun Web3 aktif 2,8 kali lebih banyak daripada AS, jika dinormalisasi berdasarkan total pengembang?
 
 Dan itu baru mereka yang melaporkan sendiri lokasi mereka.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Tingkat pengembang Web3 berdasarkan negara](./santiago6.jpeg)
 
 _Sumber: [Electric Capital Developer Report](https://www.developerreport.com/), [GitHub Innovation Graph](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ Tidak heran hal ini menyebabkan banyak peristiwa penting dalam sejarah Ethereum 
 
 Hanya sedikit orang yang tahu bahwa sebuah bahasa kontrak pintar, pendahulu Vyper, ditarik dari peredaran berdasarkan audit yang berasal dari sebuah rumah di Argentina.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Tangkapan layar Tweet Vitalik Buterin tentang bahasa Serpent](./santiago7.jpeg)
 
 _[Sumber](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ Saking bersemangatnya, kami telah mendorong untuk membawa Devcon(nect) ke sini s
 
 (ya, kaus di bawah ini bertuliskan “Devcon BA 2020”)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Foto para pembangun Argentina yang mengenakan kaus Devcon BA 2020](./santiago9.jpeg)
 
 _[Sumber](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ Bagi saya dan banyak pembangun lainnya, mengadakan Devconnect di sini adalah mim
 
 Bukan hanya karena ini menunjukkan komitmen Ethereum terhadap desentralisasi, tetapi juga karena kami dapat menunjukkan kepada dunia kemampuan kami yang sebenarnya.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Pemandangan udara Buenos Aires dari liputan Devconnect](./santiago10.jpeg)
 
 _[Sumber](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 
