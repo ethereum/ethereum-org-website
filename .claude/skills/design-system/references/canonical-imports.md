@@ -27,7 +27,7 @@ The canonical card primitive. Composable parts. If `href` is provided, the card 
 - `background`: `"accent-a" | "accent-b" | "accent-c" | "primary" | "body" | "none"` (default `body`)
 - `size`: `"full" | "lg" | "base" | "sm" | "thumbnail-lg" | "thumbnail"` (default `base`)
 - `fit`: `"cover" | "contain"` (default `cover`)
-- `zoom`: `true` (default) | `false` — when the parent `Card` has `href`, controls whether the image scales on hover/focus via `group/link`
+- `zoom`: opt-in boolean, **off by default** — pass it to propagate the parent `group/link` hover into an image scale-up
 
 When `fit="contain"` and you pass a single `<Image>` child, the banner auto-clones it as a blurred backdrop behind a sharp foreground. Pass two children and you lose this magic.
 
@@ -45,7 +45,7 @@ These are feature components. Don't reuse them outside their domain.
 import { Grid } from "@/components/ui/grid"
 ```
 
-`<Grid columns={N}>` instead of hand-rolling `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3`. Renders at most `columns` columns and folds down responsively; tune the per-item min width with `size` and switch `auto-fill`→`auto-fit` with `fit`. See `components.md` for the variant matrix. (The raw `grid-cols-auto-*` utility backs it; the older `grid-cols-fill-*` / `grid-cols-fit-*` classes are legacy.)
+`<Grid columns={N}>` instead of hand-rolling `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3`. Renders at most `columns` columns and folds down responsively; tune the per-item min width with `size` and switch `auto-fill`→`auto-fit` with `fit`. See `components.md` for the variant matrix. (The raw `grid-cols-auto-*` utility backs it.)
 
 Exception: a _fixed_ set of **4 cards** that must reflow **symmetrically** (`4 → 2×2 → 1`, never a lone 3-up row) wants `<Grid balanced={4}>` (a fixed breakpoint ladder that overrides `columns`; `balanced={2}` exists for a fixed pair) or an explicit breakpoint grid — auto-fill would introduce an orphan intermediate row.
 
@@ -59,7 +59,7 @@ Three import paths. Pick by use case.
 import Modal from "@/components/ui/dialog-modal"
 ```
 
-The high-level convenience: title + content + optional action button, with `size: "md" | "lg" | "xl"` and `variant: "simulator" | "unstyled"`. This is what you want 90% of the time.
+The high-level convenience: title + content + optional action button, with `size: "md" | "lg" | "xl"` and `variant: "simulator" | "unstyled" | "stacked"` (`stacked` puts the close button on its own top row so a long or translated title gets the full width). This is what you want 90% of the time.
 
 ```tsx
 <Modal
@@ -166,15 +166,16 @@ If you use `LinkBox` without `LinkOverlay` somewhere inside, the whole-card-clic
 ## Heroes
 
 ```tsx
-import { HomeHero, HubHero, MdxHero, PageHero } from "@/components/Hero"
+import { HomeHero, HubHero, PageHero } from "@/components/Hero"
 ```
 
 | Hero | Use case |
 |---|---|
-| `PageHero` | The workhorse for most internal pages. 2-column with image, breadcrumb (or `header` eyebrow), and up to two buttons -- **or** text-only when you omit `heroImg`. |
+| `PageHero` | The workhorse for most internal pages. 2-column with breadcrumbs, an optional `eyebrow`, an aside (`heroImg` **or** `heroComponent`), and up to two buttons -- **or** text-only when you pass neither aside. With `variant="no-divider"` and no aside/`description`, it's the minimal breadcrumb + h1 article hero (the `StaticLayout` default). |
 | `HubHero` | Full-bleed hero image with overlay text card. |
 | `HomeHero` | Homepage only. Async server component. |
-| `MdxHero` | Minimal: breadcrumb + h1. For long-form articles. |
+
+> The former `MdxHero` (minimal breadcrumb + h1 for long-form articles) was removed. Use `PageHero` text-only with `variant="no-divider"` instead.
 
 ### `PageHero` props
 
@@ -184,7 +185,7 @@ import { HomeHero, HubHero, MdxHero, PageHero } from "@/components/Hero"
 import { PageHero } from "@/components/Hero"
 ```
 
-Pass `breadcrumbs` **or** `header` (mutually exclusive eyebrow slot), plus `heroImg` (optional -- omit for text-only), `title`, `description`, `buttons` (up to two), and `variant`.
+Pass `breadcrumbs` (a `{ slug }` object or a custom `<Breadcrumb>` element), an optional `eyebrow` (`ReactNode` above the title), an optional aside -- `heroImg` **or** `heroComponent`, mutually exclusive (omit both for text-only) -- plus `title`, `description`, `buttons` (up to two), and `variant`. `title` is always the `<h1>` (there is no `header` prop).
 
 ## Banners / Callouts / Alerts
 
@@ -217,37 +218,15 @@ One primitive covers both shapes via `variant`:
 
 ### Do NOT import `BannerNotification`
 
-```tsx
-// DON'T -- file deleted May 2026:
-import BannerNotification from "@/components/Banners/BannerNotification"
-```
-
-The `Banners/` subdirectory is gone. Use `<Alert variant="banner">` for top-of-page ribbons.
+The `Banners/` subdirectory is gone. Use `<Alert variant="banner">` for top-of-page ribbons (migration recipe in `cleanup-playbook.md`).
 
 ### Card-shaped in-content callouts: `Callout`
 
 ```tsx
-import Callout, {
-  CalloutBanner,
-  CalloutButtons,
-  CalloutContent,
-  CalloutDescription,
-  CalloutRoot,
-  CalloutTitle,
-} from "@/components/ui/callout"
+import Callout from "@/components/ui/callout"
 ```
 
-Server-renderable, takes literal `title` / `description` strings (call site resolves intl). Optional `image` banner (overhangs the gradient card); omit for a content-only callout. `variant`: `base` (default) | `sm`. Children render as buttons via `CalloutButtons`.
-
-```tsx
-<Callout image={someImage} alt="..." title={t("...")} description={t("...")}>
-  <ButtonLink href="/...">{t("...")}</ButtonLink>
-</Callout>
-```
-
-The default export covers the common shape. The named primitives are available for custom composition (interleaving children between parts, applying classNames on individual slots). The legacy `Callout` / `CalloutSSR` / `CalloutBanner` / `CalloutBannerSSR` files at the root of `src/components/` were removed during the unification — do not reintroduce.
-
-Side-by-side equalization is automatic: when two or more `Callout`s share a parent at `md+` viewport, banners pin to a 16rem min-height and buttons bottom-align across cards. See `callout-walkthrough.md`.
+Server-renderable; takes literal `title` / `description` strings (call site resolves intl), an optional `image` banner, `variant` `base` | `sm`, and children rendered as buttons. Do NOT reach for the legacy root-level `Callout*` files (removed). Full walkthrough (parts, equalization, variants, checklist): `callout-walkthrough.md`.
 
 ## Tabs / Tab Navigation
 
@@ -294,9 +273,10 @@ Don't inline a `<div className="rounded-full">` for a user avatar -- use `Avatar
 
 ```tsx
 import { Tag, TagButton } from "@/components/ui/tag"
+import TagFilter from "@/components/ui/tag-filter"
 ```
 
-Big variant matrix: `status` × `variant` × `size`. See `references/components.md` for the full set.
+Big variant matrix: `status` × `variant` × `size`. See `references/components.md` for the full set. `TagFilter` is the controlled multi-select chip filter for tag-filtered lists -- prefer it over a hand-rolled `TagButton` row.
 
 ## Tables
 
@@ -315,13 +295,13 @@ Variants: `simple | minimal | minimal-striped | simple-striped | product | highl
 
 For markdown-rendered tables, `mdxTableComponents` shims the same primitive.
 
-Domain-specific tables (`DataTable`, `Layer2NetworksTable`, `FindWalletProductTable`, `StablecoinsTable`, `ProductTable`) wrap `ui/table` for specific data shapes. Use them only if the data shape matches.
+The domain-specific `StablecoinsTable` wraps `ui/table` for a specific data shape. Use it only if the data shape matches.
 
 ## i18n & Formatting Utilities
 
 For locale-aware number/date formatting, RTL helpers, and directional-icon imports, see `references/i18n-rtl.md`. Quick pointers:
 
-- `numberFormat` / `dateTimeFormat` from `@/lib/utils/numbers` and `@/lib/utils/date`
+- `numberFormat` / `formatDateTime` from `@/lib/utils/numbers` and `@/lib/utils/date`
 - `useRtlFlip` from `@/hooks/useRtlFlip`
 - `ChevronNext` / `ChevronPrev` from `@/components/Chevron` (RTL-aware)
 

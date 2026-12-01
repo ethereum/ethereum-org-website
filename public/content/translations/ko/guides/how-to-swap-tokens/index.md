@@ -1,6 +1,6 @@
 ---
-title: 토큰 스왑 방법
-description: 이더리움에서 토큰을 스왑하는 방법에 대한 가이드입니다.
+title: "토큰 스왑 방법"
+description: "이더리움에서 토큰을 스왑하는 단계별 가이드: 지갑을 탈중앙화 거래소에 연결하고, 수수료와 슬리피지를 검토한 후, 거래를 확정하세요."
 lang: ko
 ---
 
@@ -27,19 +27,19 @@ lang: ko
 ## 2. 스왑할 토큰 쌍 선택하기 {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 예를 들어 ETH와 DAI를 선택합니다. 두 토큰 중 하나에 자금이 있는지 확인하세요.
-![Common interface for swapping](./swap1.png)
+![스왑을 위한 일반적인 인터페이스](./swap1.png)
 
 ## 3. 거래할 토큰 수량을 입력하고 스왑 클릭하기 {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 거래소에서 받을 토큰 수량을 자동으로 계산해 줍니다.
 
-![Common interface for swapping](./swap2.png)
+![스왑을 위한 일반적인 인터페이스](./swap2.png)
 
 ## 4. 트랜잭션 확인하기 {#4-confirm-the-transaction}
 
 트랜잭션 세부 정보를 검토합니다. 예상치 못한 상황을 방지하기 위해 환율과 기타 수수료를 확인하세요.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![트랜잭션 검토를 위한 일반적인 인터페이스](./swap3.png)
 
 ## 5. 트랜잭션이 처리될 때까지 대기하기 {#5-wait-for-the-transaction-to-be-processed}
 

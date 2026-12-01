@@ -90,18 +90,18 @@ Cerchi futuri aggiornamenti del protocollo? [Scopri i prossimi aggiornamenti sul
 
 <NetworkUpgradeSummary name="pectra" />
 
-L'aggiornamento Prague-Electra ("Pectra") ha incluso diversi miglioramenti al protocollo di Ethereum volti a migliorare l'esperienza per tutti gli utenti, le reti layer 2 (L2), gli staker e gli operatori di nodo.
+L'aggiornamento Prague-Electra ("Pectra") ha incluso diversi miglioramenti al protocollo di Ethereum volti a migliorare l'esperienza per tutti gli utenti, le reti di layer 2, gli staker e gli operatori di nodo.
 
-Lo staking ha ricevuto un aggiornamento con gli account dei validatori a capitalizzazione composta e un controllo migliorato sui fondi in staking utilizzando l'indirizzo di prelievo dell'esecuzione. L'EIP-7251 ha aumentato il saldo effettivo massimo per un singolo validatore a 2048, migliorando l'efficienza del capitale per gli staker. L'EIP-7002 ha consentito a un account di esecuzione di attivare in modo sicuro le azioni del validatore, inclusa l'uscita o il prelievo di porzioni dei fondi, migliorando l'esperienza per gli staker di ETH e contribuendo al contempo a rafforzare la responsabilità degli operatori di nodo.
+Lo staking ha ricevuto un aggiornamento con account di validatore a capitalizzazione (compounding), e un migliore controllo sui fondi in staking utilizzando l'indirizzo di prelievo di esecuzione. L'EIP-7251 ha aumentato il saldo effettivo massimo per un singolo validatore a 2048, migliorando l'efficienza del capitale per gli staker. L'EIP-7002 ha permesso a un account di esecuzione di innescare in modo sicuro le azioni del validatore, tra cui l'uscita o il prelievo di porzioni dei fondi, migliorando l'esperienza per gli staker di ETH e contribuendo al contempo a rafforzare la responsabilità degli operatori di nodo.
 
-Altre parti dell'aggiornamento si sono concentrate sul miglioramento dell'esperienza per gli utenti normali. L'EIP-7702 ha introdotto la capacità per un normale account non di smart contract ([EOA](/glossary/#eoa)) di eseguire codice in modo simile a uno smart contract. Questo ha sbloccato nuove funzionalità illimitate per gli account Ethereum tradizionali, come il batching delle transazioni, la sponsorizzazione del gas, l'autenticazione alternativa, i controlli di spesa programmabili, i meccanismi di recupero dell'account e altro ancora.
+Altre parti dell'aggiornamento si sono concentrate sul miglioramento dell'esperienza per gli utenti normali. L'EIP-7702 ha introdotto la possibilità per un normale account non di smart contract ([EOA](/glossary/#eoa)) di eseguire codice in modo simile a uno smart contract. Questo ha sbloccato nuove e illimitate funzionalità per gli account tradizionali di Ethereum, come il batching delle transazioni, la sponsorizzazione del gas, l'autenticazione alternativa, i controlli di spesa programmabili, i meccanismi di recupero dell'account e altro ancora.
 
 <ExpandableCard title="EIP di Pectra" contentPreview="Miglioramenti ufficiali inclusi in questo aggiornamento.">
 
 Migliore esperienza utente:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>Impostare il codice dell'account EOA</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>Imposta il codice dell'account EOA</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>Aumento della capacità transazionale dei blob</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>Aumento del costo dei dati di chiamata</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>Aggiunta della pianificazione dei blob ai file di configurazione dell'EL</em></li>
@@ -111,22 +111,21 @@ Migliore esperienza di staking:
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em>Aumento del <code>MAX_EFFECTIVE_BALANCE</code></em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Uscite attivabili dal livello di esecuzione</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Richieste del livello di esecuzione di uso generale</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Uscite innescabili dal livello di esecuzione</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Richieste del livello di esecuzione per uso generale</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>Fornitura dei depositi dei validatori onchain</em></li>
 </ul>
 
 Miglioramenti all'efficienza e alla sicurezza del protocollo:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>Precompilato per le operazioni della curva BLS12-381</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>Salvataggio degli hash dei blocchi storici nello stato</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Spostamento dell'indice del comitato all'esterno dell'attestazione</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>Precompilato per le operazioni sulla curva BLS12-381</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>Salvataggio degli hash storici dei blocchi nello stato</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Spostamento dell'indice del comitato al di fuori dell'attestazione</em></li>
 </ul>
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [Come Pectra migliorerà l'esperienza di staking](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [Leggi le specifiche dell'aggiornamento Electra](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
 - [FAQ su Prague-Electra ("Pectra")](/roadmap/pectra/)
@@ -161,7 +160,7 @@ In particolare, questo include l'EIP-4844, noto come **Proto-Danksharding**, che
 - [Rollup di layer 2](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Leggi le specifiche dell'aggiornamento Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Leggi le specifiche dell'aggiornamento Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Riepilogo di Deneb {#deneb-summary}
 
@@ -210,7 +209,7 @@ L'aggiornamento Shanghai ha portato i prelievi di staking al livello di esecuzio
 
 </ExpandableCard>
 
-- [Leggi le specifiche dell'aggiornamento Shanghai](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Leggi le specifiche dell'aggiornamento Shanghai](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Riepilogo di Capella {#capella-summary}
 
@@ -235,7 +234,7 @@ L'aggiornamento ha anche fornito la funzionalità di scansione automatica degli 
 
 L'aggiornamento Paris è stato attivato quando la blockchain basata sulla Prova di lavoro (PoW) ha superato una [difficoltà totale terminale](/glossary/#terminal-total-difficulty) di 58750000000000000000000. Questo è avvenuto al blocco 15537393 il 15 settembre 2022, innescando l'aggiornamento Paris al blocco successivo. Paris è stata la transizione a [The Merge](/roadmap/merge/): la sua caratteristica principale è stata la disattivazione dell'algoritmo di minaggio basato sulla [Prova di lavoro (PoW)](/developers/docs/consensus-mechanisms/pow) e della logica di consenso associata, per passare invece alla [Proof-of-Stake (PoS)](/developers/docs/consensus-mechanisms/pos). Paris in sé è stato un aggiornamento per i [client di esecuzione](/developers/docs/nodes-and-clients/#execution-clients) (equivalente a Bellatrix sul livello di consenso) che ha permesso loro di ricevere istruzioni dai rispettivi [client di consenso](/developers/docs/nodes-and-clients/#consensus-clients) connessi. Ciò ha richiesto l'attivazione di un nuovo set di metodi API interni, noti collettivamente come [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). Questo è stato probabilmente l'aggiornamento più significativo nella storia di Ethereum dai tempi di [Homestead](#homestead)!
 
-- [Leggi le specifiche dell'aggiornamento Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Leggi le specifiche dell'aggiornamento Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIP di Paris" contentPreview="Miglioramenti ufficiali inclusi in questo aggiornamento.">
 
@@ -327,7 +326,7 @@ Altair è stato il primo importante aggiornamento della rete ad avere un orario 
 
 #### Riepilogo {#london-summary}
 
-L'aggiornamento London ha introdotto l'[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), che ha riformato il mercato delle commissioni di transazione, insieme a modifiche al modo in cui vengono gestiti i rimborsi del gas e alla programmazione dell'[Era Glaciale](/glossary/#ice-age).
+L'aggiornamento London ha introdotto l'[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), che ha riformato il mercato delle commissioni di transazione, insieme a modifiche al modo in cui vengono gestiti i rimborsi del gas e alla programmazione dell'[Era Glaciale](/glossary/#difficulty-bomb).
 
 #### Cos'era l'aggiornamento London / EIP-1559? {#eip-1559}
 
@@ -343,7 +342,7 @@ L'implementazione dell'[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) nell'
 
 Questo video spiega l'EIP-1559 e i vantaggi che comporta: [Spiegazione dell'EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Sei uno sviluppatore di dapp? Assicurati di aggiornare le tue librerie e i tuoi strumenti.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Sei uno sviluppatore di dapp? Assicurati di aggiornare le tue librerie e i tuoi strumenti.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Leggi l'annuncio della Fondazione Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Leggi la spiegazione degli Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

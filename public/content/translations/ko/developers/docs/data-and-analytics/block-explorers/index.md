@@ -21,12 +21,13 @@ sidebarDepth: 3
 
 ## 서비스 {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - 프라이빗 이더리움 탐색기. (멤풀) 데이터를 정렬하고 필터링하는 기능도 제공합니다. 스페인어, 프랑스어, 이탈리아어, 네덜란드어, 포르투갈어, 러시아어, 중국어, 페르시아어로 제공됩니다.
+- [Blockchair](https://blockchair.com/ethereum) - 프라이빗 이더리움 탐색기입니다. (멤풀) 데이터를 정렬하고 필터링하는 기능도 제공합니다. 스페인어, 프랑스어, 이탈리아어, 네덜란드어, 포르투갈어, 러시아어, 중국어, 페르시아어로 제공됩니다.
 - [Chainlens](https://www.chainlens.com/)
-- [DexGuru Block Explorer](https://ethereum.dex.guru/)
+- [DexGuru 블록 탐색기](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - 중국어, 한국어, 러시아어, 일본어로도 제공됩니다.
-- [Ethplorer](https://ethplorer.io/) - 토큰에 중점을 둔 블록 탐색기. 중국어, 스페인어, 프랑스어, 튀르키예어, 러시아어, 한국어, 베트남어로도 제공됩니다.
+- [Ethplorer](https://ethplorer.io/) - 토큰에 중점을 둔 블록 탐색기입니다. 중국어, 스페인어, 프랑스어, 터키어, 러시아어, 한국어, 베트남어로도 제공됩니다.
+- [Ethscanner](https://ethscanner.io/) - Routescan에서 제공합니다. 검증된 컨트랙트를 Verifier Alliance의 오픈 데이터 세트에 기여하고 크로스체인 트랜잭션을 보여줍니다.
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,7 +75,7 @@ sidebarDepth: 3
 
 ### 트랜잭션 {#transactions}
 
-블록 탐색기는 사람들이 트랜잭션 진행 상황을 추적하는 일반적인 장소가 되었습니다. 얻을 수 있는 세부 정보 수준이 추가적인 확실성을 제공하기 때문입니다. 트랜잭션 데이터는 다음을 포함합니다.
+블록 탐색기는 사람들이 트랜잭션의 진행 상황을 추적하는 일반적인 장소가 되었습니다. 얻을 수 있는 세부 정보의 수준이 추가적인 확실성을 제공하기 때문입니다. 트랜잭션 데이터는 다음과 같습니다.
 
 **표준 데이터**
 
@@ -82,18 +83,18 @@ sidebarDepth: 3
 - 상태(Status) - 트랜잭션이 대기 중인지, 실패했는지, 성공했는지를 나타내는 표시
 - 블록(Block) - 트랜잭션이 포함된 블록
 - 타임스탬프(Timestamp) - 검증자가 제안한 블록에 트랜잭션이 포함된 시간
-- 보낸 사람(From) - 트랜잭션을 제출한 계정의 주소
-- 받는 사람(To) - 트랜잭션이 상호 작용하는 수신자 또는 스마트 컨트랙트의 주소
+- 발신자(From) - 트랜잭션을 제출한 계정의 주소
+- 수신자(To) - 트랜잭션이 상호작용하는 수신자 또는 스마트 컨트랙트의 주소
 - 전송된 토큰(Tokens transferred) - 트랜잭션의 일부로 전송된 토큰 목록
 - 가치(Value) - 전송되는 총 ETH 가치
-- 트랜잭션 수수료(Transaction fee) - 트랜잭션을 처리하기 위해 검증자에게 지불된 금액(가스 가격\*사용된 가스로 계산됨)
+- 트랜잭션 수수료(Transaction fee) - 트랜잭션에 대해 지불된 총 수수료(가스 가격\*사용된 가스로 계산됨). 기본 수수료 부분은 소각되며, 우선순위 수수료(팁)만 검증자에게 전달됩니다.
 
 **고급 데이터**
 
 - 가스 한도(Gas limit) - 이 트랜잭션이 소비할 수 있는 최대 가스 단위 수
-- 사용된 가스(Gas used) - 트랜잭션이 실제로 소비한 가스 단위의 양
+- 사용된 가스(Gas used) - 트랜잭션이 소비한 실제 가스 단위 수
 - 가스 가격(Gas price) - 가스 단위당 설정된 가격
-- 논스(Nonce) - `from` 주소에 대한 트랜잭션 번호(이 번호는 0부터 시작하므로 논스가 `100`인 경우 실제로는 이 계정에서 제출한 101번째 트랜잭션이 됩니다)
+- 논스(Nonce) - `from` 주소에 대한 트랜잭션 번호(0부터 시작하므로 논스가 `100`인 경우 실제로는 이 계정에서 제출한 101번째 트랜잭션이 됩니다)
 - 입력 데이터(Input data) - 트랜잭션에 필요한 추가 정보
 
 ### 계정 {#accounts}

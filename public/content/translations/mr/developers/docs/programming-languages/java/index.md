@@ -34,9 +34,9 @@ incomplete: true
 - [Web3j चीट शीट](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 EVM-आधारित ब्लॉकचेनशी संवाद साधण्यासाठी एक असिंक (async), उच्च-कार्यक्षमता असलेली Kotlin लायब्ररी, [ethers-kt](https://github.com/Kr1ptal/ethers-kt) कशी वापरायची ते शिका. ही JVM आणि Android प्लॅटफॉर्म्सना लक्ष्य करते.
-- [ERC20 टोकन्सचे हस्तांतरण](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [इव्हेंट लिसनिंगसह UniswapV2 अदलाबदल](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [ETH / ERC20 बॅलन्स ट्रॅकर](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [ERC20 टोकन्सचे हस्तांतरण](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [इव्हेंट लिसनिंगसह UniswapV2 अदलाबदल](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [ETH / ERC20 बॅलन्स ट्रॅकर](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## मध्यवर्ती (Intermediate) लेख {#intermediate-articles}
 

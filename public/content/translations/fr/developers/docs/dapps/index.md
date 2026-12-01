@@ -1,6 +1,6 @@
 ---
 title: Introduction technique aux dapps
-description:
+description: "Une introduction technique aux dapps : comment les applications décentralisées combinent des contrats intelligents sur Ethereum avec un front-end, et en quoi elles diffèrent des applications web."
 lang: fr
 ---
 
@@ -47,9 +47,9 @@ Un contrat intelligent est un code qui réside sur la chaîne de blocs Ethereum 
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## Outils pour créer des dapps {#dapp-tools}
+## Outils pour créer des applications décentralisées (dapps) {#dapp-tools}
 
-**Scaffold-ETH _- Expérimentez rapidement avec Solidity en utilisant un front-end qui s'adapte à votre contrat intelligent._**
+**Scaffold-ETH 2 _- Expérimentez rapidement avec Solidity à l'aide d'un front-end qui s'adapte à votre contrat intelligent._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [Exemple de dapp](https://punkwallet.io/)
@@ -58,7 +58,7 @@ Un contrat intelligent est un code qui réside sur la chaîne de blocs Ethereum 
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- Outil FOSS pour générer des front-ends de dapp à partir d'une [ABI](/glossary/#abi)._**
+**One Click Dapp _- Outil FOSS pour générer des front-ends de dapps à partir d'une [ABI](/glossary/#abi)._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
@@ -79,7 +79,6 @@ Un contrat intelligent est un code qui réside sur la chaîne de blocs Ethereum 
 - [crossmint.com](https://www.crossmint.com)
 - [Documentation](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## Lectures complémentaires {#further-reading}
 
 - [Explorer les dapps](/apps)
@@ -97,8 +96,7 @@ _Vous connaissez une ressource communautaire qui vous a aidé ? Modifiez cette p
 
 ## Tutoriels : Créer des applications et des front-ends sur Ethereum {#tutorials}
 
-- [Parcours du contrat Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Un parcours annoté des contrats de base d'Uniswap v2 expliquant le fonctionnement du teneur de marché automatisé (AMM)._
-- [Créer une interface utilisateur pour votre contrat](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Comment créer un front-end moderne React + Wagmi qui se connecte à votre contrat intelligent._
-- [Contrat intelligent Hello World pour les débutants – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Tutoriel de bout en bout : écrire, déployer et créer un front-end pour un contrat intelligent simple._
-- [Composants serveur et agents pour les applications Web3](/developers/tutorials/server-components/) _– Comment écrire des composants serveur TypeScript qui écoutent les événements de la chaîne de blocs et répondent par des transactions._
+- [Examen détaillé du contrat Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Un examen détaillé et annoté des contrats principaux d'Uniswap v2 expliquant le fonctionnement du teneur de marché automatisé (AMM)._
+- [Créer une interface utilisateur pour votre contrat](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Comment créer un front-end moderne avec React + Wagmi qui se connecte à votre contrat intelligent._
+- [Composants serveur et agents pour les applications Web3](/developers/tutorials/server-components/) _– Comment écrire des composants serveur en TypeScript qui écoutent les événements de la chaîne de blocs et répondent par des transactions._
 - [IPFS pour les interfaces utilisateur décentralisées](/developers/tutorials/ipfs-decentralized-ui/) _– Comment héberger le front-end de votre dapp sur IPFS pour résister à la censure._

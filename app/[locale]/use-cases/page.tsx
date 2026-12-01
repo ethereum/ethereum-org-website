@@ -12,6 +12,7 @@ import Callout from "@/components/ui/callout"
 import {
   Card,
   CardBanner,
+  CardButtonFake,
   CardContent,
   CardFooter,
   CardHeader,
@@ -28,7 +29,7 @@ import { getMetadata } from "@/lib/utils/metadata"
 import UseCasesPageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
-import aiAgentsHero from "@/public/images/ai-agents/hero-image.png"
+import aiAgentsHero from "@/public/images/community-campfire-people-robot-cut-out.png"
 import ethImg from "@/public/images/eth.png"
 import ethGifCat from "@/public/images/eth-gif-cat.png"
 import ethereumLearn from "@/public/images/ethereum-learn.png"
@@ -57,7 +58,7 @@ const UseCaseCard = ({
   description: string
   ctaLabel: string
 }) => (
-  <Card>
+  <Card href={href}>
     <CardHeader>
       <CardBanner background="none" fit="contain">
         <Image
@@ -72,9 +73,7 @@ const UseCaseCard = ({
       <CardParagraph>{description}</CardParagraph>
     </CardContent>
     <CardFooter>
-      <ButtonLink href={href} className="w-full">
-        {ctaLabel}
-      </ButtonLink>
+      <CardButtonFake>{ctaLabel}</CardButtonFake>
     </CardFooter>
   </Card>
 )
@@ -82,6 +81,7 @@ const UseCaseCard = ({
 export default async function Page(props: { params: Promise<PageParams> }) {
   const params = await props.params
   const { locale } = params
+
   const t = await getTranslations("page-use-cases")
 
   const { contributors, lastEditLocaleTimestamp } =
@@ -99,7 +99,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
   }))
 
   const heroContent: HubHeroProps = {
-    title: t("hero-title"),
+    breadcrumbs: { slug: "use-cases" },
     header: t("hero-header"),
     description: t("hero-description"),
     heroImg: heroImage,
@@ -182,7 +182,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
               ctaLabel={t("prediction-markets-cta")}
             />
             <UseCaseCard
-              href="https://institutions.ethereum.org/"
+              href="/organizations/enterprise/"
               image={restaking}
               title={t("institutions-title")}
               description={t("institutions-description")}
@@ -306,6 +306,7 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale } = params
+
   const t = await getTranslations("page-use-cases")
 
   return await getMetadata({

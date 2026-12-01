@@ -54,11 +54,12 @@ lang: ko
 ## 플러그인 및 확장 프로그램 {#plugins-extensions}
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code용 이더리움 Solidity 언어
-- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat 팀이 지원하는 Solidity 및 Hardhat
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat 팀이 제공하는 Solidity 및 Hardhat 지원
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Prettier를 사용하는 코드 포매터
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc 및 Foundry로 구동되는 빠른 Solidity 언어 서버
 
 ## 더 읽어보기 {#further-reading}
 
-- [이더리움 IDE](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- Alchemy의 이더리움 IDE 목록_
+- [이더리움 IDE](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- Alchemy의 이더리움 IDE 목록_
 
 _도움이 된 커뮤니티 리소스를 알고 계신가요? 이 페이지를 편집하여 추가해 주세요!_

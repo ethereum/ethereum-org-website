@@ -1,7 +1,7 @@
 ---
-title: Wprowadzenie do inteligentnych kontraktów
+title: "Wprowadzenie do inteligentnych kontraktów"
 metaTitle: "Inteligentne kontrakty: Czym są i jakie mają zalety"
-description: Nietechniczne wprowadzenie do inteligentnych kontraktów
+description: "Czym są inteligentne kontrakty? Nietechniczne wprowadzenie do programów, które działają na Ethereum i napędzają aplikacje takie jak DeFi, NFT i DAO bez pośredników."
 lang: pl
 ---
 
@@ -71,7 +71,7 @@ Mogą wykonywać obliczenia, tworzyć walutę, przechowywać dane, wybijać [NFT
 
 - [Stablecoiny](/stablecoins/)
 - [Tworzenie i dystrybucja unikalnych zasobów cyfrowych](/nft/)
-- [Automatyczna, otwarta wymiana walut](/get-eth/#dex)
+- [Automatyczna, otwarta wymiana walut](/defi/#swaps)
 - [Zdecentralizowane gry](/apps/categories/gaming)
 - [Polisa ubezpieczeniowa, która wypłaca środki automatycznie](https://etherisc.com/)
 - [Standard, który pozwala ludziom tworzyć spersonalizowane, interoperacyjne waluty](/developers/docs/standards/tokens/)

@@ -1,11 +1,11 @@
 ---
-title: 以太坊的能源消耗
-metaTitle: 以太坊能源消耗
-description: 了解以太坊能源消耗所需的基本資訊。
+title: "以太坊的能源消耗"
+metaTitle: "以太坊能源消耗"
+description: "了解以太坊能源消耗所需的基本資訊。"
 lang: zh-tw
 ---
 
-[以太坊](/)是一個環保的區塊鏈。以太坊的[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)共識機制使用 ETH 而不是[能源來保護網路安全](/developers/docs/consensus-mechanisms/pow)。以太坊在全球網路的能源消耗約為 [~0.0026 TWh/yr](https://carbon-ratings.com/eth-report-2022)。
+[以太坊](/)是一個環保的區塊鏈。以太坊的[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)共識機制使用 ETH 而不是[能源來保護網路安全](/developers/docs/consensus-mechanisms/pow)。以太坊在全球網路的能源消耗約為 [\~0.0026 TWh/yr](https://carbon-ratings.com/eth-report-2022)。
 
 以太坊的能源消耗估算來自 [CCRI（加密貨幣碳評級機構）](https://carbon-ratings.com)的一項研究。他們由下而上估算了以太坊網路的電力消耗和碳足跡（[查看報告](https://carbon-ratings.com/eth-report-2022)）。他們測量了具有各種硬體和客戶端軟體配置的不同節點的電力消耗。應用特定地區的碳強度係數，該網路預估的年度電力消耗 **2,601 MWh**（0.0026 TWh）相當於每年 **870 噸二氧化碳當量 (CO2e)** 的碳排放量。這個數值會隨著節點加入和離開網路而改變——你可以使用[劍橋區塊鏈網路永續性指數](https://ccaf.io/cbnsi/ethereum)的 7 天滾動平均估算值來追蹤（請注意，他們使用的估算方法略有不同——詳情請見其網站）。
 
@@ -50,7 +50,7 @@ lang: zh-tw
 
 從一開始，以太坊就計畫實施基於權益證明的共識機制，但在不犧牲安全性和去中心化的情況下做到這一點，花費了多年的專注研發。因此，最初使用了工作量證明機制來啟動網路。工作量證明要求礦工使用他們的運算硬體來計算一個數值，在此過程中會消耗能源。
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![比較以太坊在合併前後的能源消耗，左側使用艾菲爾鐵塔（高 330 公尺）來象徵合併前的高能源消耗，右側則使用 4 公分高的樂高小人來代表合併後能源使用量的大幅減少](energy_consumption_pre_post_merge.png)
 
 CCRI 估計，合併 (The Merge) 使以太坊的年化電力消耗減少了 **99.988%** 以上。同樣地，以太坊的碳足跡減少了約 **99.992%**（從 11,016,000 噸降至 870 噸二氧化碳當量）。客觀來看，如上圖所示，排放量的減少就像是從艾菲爾鐵塔的高度縮小到一個小塑膠玩具人偶。因此，保護網路安全的環境成本大幅降低。同時，網路的安全性也被認為有所提升。
 
@@ -83,3 +83,5 @@ Web3 原生的公共財資助平台（如 [Gitcoin](https://gitcoin.co)）舉辦
 
 - [信標鏈](/roadmap/beacon-chain)
 - [合併](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

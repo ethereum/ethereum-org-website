@@ -1,6 +1,6 @@
 ---
 title: "去中心化應用程式 (dapp) 技術簡介"
-description:
+description: "dapp 技術簡介：去中心化應用程式如何將以太坊上的智能合約與前端結合，以及它們與網路應用程式有何不同。"
 lang: zh-tw
 ---
 
@@ -47,23 +47,23 @@ dapp 可以使用任何語言編寫前端程式碼和使用者介面（就像一
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## 建立 dapp 的工具 {#dapp-tools}
+## 建立去中心化應用程式 (dapp) 的工具 {#dapp-tools}
 
-**Scaffold-ETH _- 使用適應你智能合約的前端快速試驗 Solidity。_**
+**Scaffold-ETH 2 _- 使用能適應你智能合約的前端，快速試驗 Solidity。_**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
-- [dapp 範例](https://punkwallet.io/)
+- [範例 dapp](https://punkwallet.io/)
 
-**Create Eth App _- 使用一個指令建立由以太坊驅動的應用程式。_**
+**Create Eth App _- 使用單一指令建立由以太坊驅動的應用程式。_**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- 從 [ABI](/glossary/#abi) 產生 dapp 前端的自由開源軟體 (FOSS) 工具。_**
+**One Click Dapp _- 從 [ABI](/glossary/#abi) 產生 dapp 前端的自由與開源軟體 (FOSS) 工具。_**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- 供以太坊開發人員測試其節點，並從瀏覽器編寫和除錯 RPC 呼叫的自由開源軟體 (FOSS) 工具。_**
+**Etherflow _- 供以太坊開發人員測試其節點，並從瀏覽器編寫與除錯 RPC 呼叫的 FOSS 工具。_**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
@@ -74,12 +74,11 @@ dapp 可以使用任何語言編寫前端程式碼和使用者介面（就像一
 - [文件](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- 企業級 Web3 開發平台，用於部署智能合約、啟用信用卡和跨鏈支付，並使用 API 建立、分發、銷售、儲存和編輯 NFT。_**
+**Crossmint _- 企業級 Web3 開發平台，用於部署智能合約、啟用信用卡和跨鏈支付，並使用 API 來建立、分發、銷售、儲存和編輯 NFT。_**
 
 - [crossmint.com](https://www.crossmint.com)
 - [文件](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## 延伸閱讀 {#further-reading}
 
 - [探索 dapp](/apps)
@@ -95,10 +94,9 @@ _知道有幫助過你的社群資源嗎？編輯此頁面並加入它！_
 - [以太坊堆疊簡介](/developers/docs/ethereum-stack/)
 - [開發框架](/developers/docs/frameworks/)
 
-## 教學：在以太坊上建立應用程式和前端 {#tutorials}
+## 教學：在以太坊上建立應用程式與前端 {#tutorials}
 
-- [尤尼斯瓦普 v2 合約演練](/developers/tutorials/uniswap-v2-annotated-code/) _– 尤尼斯瓦普 v2 核心合約的註解演練，解釋自動做市商 (AMM) 的運作方式。_
-- [為你的合約建立使用者介面](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– 如何建立一個連接到你智能合約的現代 React + Wagmi 前端。_
-- [適合初學者的 Hello World 智能合約 – 全端](/developers/tutorials/hello-world-smart-contract-fullstack/) _– 端到端教學：為一個簡單的智能合約編寫、部署並建立前端。_
-- [Web3 應用程式的伺服器元件和代理](/developers/tutorials/server-components/) _– 如何編寫監聽區塊鏈事件並以交易回應的 TypeScript 伺服器元件。_
-- [用於去中心化使用者介面的 IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 如何將 dapp 的前端託管在 IPFS 上以實現抗審查性。_
+- [Uniswap v2 合約導覽](/developers/tutorials/uniswap-v2-annotated-code/) _– Uniswap v2 核心合約的附註導覽，解釋 AMM 的運作方式。_
+- [為你的合約建立使用者介面](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– 如何建立一個連接到你智能合約的現代化 React + Wagmi 前端。_
+- [Web3 應用程式的伺服器元件與代理程式](/developers/tutorials/server-components/) _– 如何撰寫監聽區塊鏈事件並以交易回應的 TypeScript 伺服器元件。_
+- [用於去中心化使用者介面的 IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 如何將你的 dapp 前端託管在 IPFS 上以實現抗審查性。_

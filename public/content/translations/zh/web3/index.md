@@ -1,7 +1,7 @@
 ---
-title: Web3 简介
-metaTitle: 什么是 Web3 以及它为什么重要？
-description: Web3（万维网的下一次演进）简介及其重要性。
+title: "Web3 简介"
+metaTitle: "什么是 Web3 以及它为什么重要？"
+description: "Web3（万维网的下一次演进）简介及其重要性。"
 lang: zh
 ---
 
@@ -22,13 +22,13 @@ Web3 就是解决这个困境的答案。Web3 拥抱去中心化，由用户构�
 
 伯纳斯-李的创造的最初形态，现在被称为“Web 1.0”，大约发生在 1990 年到 2004 年之间。Web 1.0 主要是由公司拥有的静态网站，用户之间几乎没有任何互动——个人很少产生内容——导致它被称为只读网络。
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![客户端-服务器架构，代表 Web 1.0](./web1.png)
 
 ### Web 2.0：读写 (2004-至今) {#web2}
 
 Web 2.0 时期始于 2004 年社交媒体平台的出现。网络不再是只读的，而是演变成了读写的。公司不再仅仅向用户提供内容，他们也开始提供平台来分享用户生成的内容并参与用户之间的互动。随着越来越多的人上网，少数顶级公司开始控制网络上产生的不成比例的流量和价值。Web 2.0 还催生了广告驱动的收入模式。虽然用户可以创建内容，但他们并不拥有它，也无法从其货币化中受益。
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![客户端-服务器架构，代表 Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Web 2.0 时期始于 2004 年社交媒体平台的出现。网络不再是只读
 
 “Web 3.0”的前提是由[以太坊](/)联合创始人加文·伍德在 2014 年以太坊推出后不久提出的。加文用语言表达了许多早期加密货币采用者所感受到的问题的解决方案：网络需要太多的信任。也就是说，人们今天所了解和使用的大部分网络都依赖于信任少数私营公司会为了公众的最大利益行事。
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![去中心化的节点架构，代表 Web3](./web3.png)
 
 ### 什么是 Web3？ {#what-is-web3}
 
@@ -128,9 +128,9 @@ Web3 使用像 [ETH](/glossary/#ether) 这样的代币直接在浏览器中汇�
 
 ### 教育 {#education}
 
-Web3 引入了新的范式，需要学习与 Web 2.0 中使用的不同的心智模型。在 20 世纪 90 年代末 Web 1.0 普及的过程中，也发生过类似的教育活动；万维网的支持者使用了一系列教育技术来教育公众，从简单的隐喻（信息高速公路、浏览器、网上冲浪）到[电视广播](https://www.youtube.com/watch?v=SzQLI7BxfYI)。Web3 并不难，但它有所不同。向 Web2 用户普及这些 Web3 范式的教育举措对其成功至关重要。
+Web3 引入了新的范式，这要求人们学习与 Web 2.0 不同的心智模型。在 20 世纪 90 年代末 Web 1.0 普及之时，也发生过类似的教育运动；万维网的支持者使用了大量的教育手段来向公众普及，从简单的隐喻（信息高速公路、浏览器、网上冲浪）到[电视广播](https://www.youtube.com/watch?v=SzQLI7BxfYI)。Web3 并不难，只是有所不同。向 Web2 用户普及这些 Web3 范式的教育举措对其成功至关重要。
 
-Ethereum.org 通过我们的[翻译计划](/contributing/translation-program/)为 Web3 教育做出贡献，旨在将重要的以太坊内容翻译成尽可能多的语言。
+Ethereum.org 通过其[翻译计划](/contributing/translation-program/)为 Web3 教育做出了贡献，使得重要的以太坊内容能够以数十种语言呈现。
 
 ### 中心化基础设施 {#centralized-infrastructure}
 

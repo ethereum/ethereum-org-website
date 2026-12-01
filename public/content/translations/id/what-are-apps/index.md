@@ -50,7 +50,7 @@ Aplikasi didukung oleh kontrak pintar — potongan kode yang hidup di rantai blo
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustrasi pengembang Ethereum membangun blok](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Ketika semua aplikasi dibangun di Ethereum, semuanya kompatibel. Sebuah token un
 <ExpandableCard title="Apa dompet kripto terbaik?" visible>
   <p>Dompet kripto memungkinkan Anda menyimpan token dan mengelola akun Ethereum Anda. Ada banyak dompet hebat, masing-masing melayani tujuan yang berbeda. Untuk mengetahui dompet mana yang terbaik untuk Anda, kunjungi [daftar dompet](/wallets/find-wallet) kami.</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

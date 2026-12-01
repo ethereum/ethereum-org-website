@@ -1,6 +1,6 @@
 ---
-title: "Ein App-spezifisches Plasma schreiben, das die Privatsphäre wahrt"
-description: "In diesem Tutorial bauen wir eine halbgeheime Bank für Einlagen. Die Bank ist eine zentralisierte Komponente; sie kennt den Kontostand jedes Nutzers. Diese Informationen werden jedoch nicht onchain gespeichert. Stattdessen veröffentlicht die Bank einen Hash des Zustands. Jedes Mal, wenn eine Transaktion stattfindet, veröffentlicht die Bank den neuen Hash zusammen mit einem Zero-Knowledge-Beweis, dass sie eine signierte Transaktion hat, die den Hash-Zustand in den neuen ändert. Nach dem Lesen dieses Tutorials werden Sie nicht nur verstehen, wie man Zero-Knowledge-Beweise verwendet, sondern auch, warum man sie verwendet und wie man dies sicher tut."
+title: "Schreiben Sie ein App-spezifisches Plasma, das die Privatsphäre wahrt"
+description: "In diesem Tutorial bauen wir eine halbgeheime Bank für Einlagen. Die Bank ist eine zentralisierte Komponente; sie kennt den Kontostand jedes Nutzers. Diese Informationen werden jedoch nicht onchain gespeichert. Stattdessen veröffentlicht die Bank einen Hash des Zustands. Jedes Mal, wenn eine Transaktion stattfindet, veröffentlicht die Bank den neuen Hash zusammen mit einem Zero-Knowledge-Beweis, dass sie eine signierte Transaktion hat, die den Hash-Zustand in den neuen ändert. Nachdem Sie dieses Tutorial gelesen haben, werden Sie nicht nur verstehen, wie man Zero-Knowledge-Beweise verwendet, sondern auch, warum man sie verwendet und wie man dies sicher tut."
 author: Ori Pomerantz
 tags: ["Zero-Knowledge", "Server", "offchain", "Privatsphäre"]
 skill: advanced
@@ -8,40 +8,41 @@ breadcrumb: App-spezifisches Plasma
 lang: de
 published: 2025-10-15
 ---
+
 ## Einführung {#introduction}
 
-Im Gegensatz zu [Rollups](/developers/docs/scaling/zk-rollups/) nutzen [Plasmas](/developers/docs/scaling/plasma) das Ethereum Mainnet für die Integrität, aber nicht für die Verfügbarkeit. In diesem Artikel schreiben wir eine Anwendung, die sich wie ein Plasma verhält, wobei Ethereum die Integrität garantiert (keine unautorisierten Änderungen), aber nicht die Verfügbarkeit (eine zentralisierte Komponente kann ausfallen und das gesamte System lahmlegen).
+Im Gegensatz zu [Rollups](/developers/docs/scaling/zk-rollups/) nutzen [Plasmas](/developers/docs/scaling/plasma) das Ethereum Mainnet für die Integrität, aber nicht für die Verfügbarkeit. In diesem Artikel schreiben wir eine Anwendung, die sich wie ein Plasma verhält, wobei Ethereum die Integrität (keine unautorisierten Änderungen), aber nicht die Verfügbarkeit garantiert (eine zentralisierte Komponente kann ausfallen und das gesamte System lahmlegen).
 
-Die Anwendung, die wir hier schreiben, ist eine Bank, die die Privatsphäre wahrt. Verschiedene Adressen haben Konten mit Guthaben, und sie können Geld (ETH) an andere Konten senden. Die Bank veröffentlicht Hashes des Zustands (Konten und deren Guthaben) und der Transaktionen, behält aber die tatsächlichen Guthaben offchain, wo sie privat bleiben können.
+Die Anwendung, die wir hier schreiben, ist eine Bank, welche die Privatsphäre wahrt. Verschiedene Adressen haben Konten mit Guthaben und können Geld (ETH) an andere Konten senden. Die Bank veröffentlicht Hashes des Zustands (Konten und deren Guthaben) und der Transaktionen, behält aber die tatsächlichen Guthaben offchain, wo sie privat bleiben können.
 
 ## Design {#design}
 
-Dies ist kein produktionsreifes System, sondern ein Lehrmittel. Daher wurde es mit einigen vereinfachenden Annahmen geschrieben.
+Dies ist kein produktionsreifes System, sondern ein Lehrmittel. Daher ist es mit einigen vereinfachenden Annahmen geschrieben.
 
-- Fester Kontenpool. Es gibt eine bestimmte Anzahl von Konten, und jedes Konto gehört zu einer vorgegebenen Adresse. Dies macht das System viel einfacher, da es schwierig ist, Datenstrukturen variabler Größe in Zero-Knowledge-Beweisen zu handhaben. Für ein produktionsreifes System können wir die [Merkle-Wurzel](/developers/tutorials/merkle-proofs-for-offline-data-integrity/) als Zustands-Hash verwenden und Merkle-Beweise für die erforderlichen Guthaben bereitstellen.
+- Fester Kontopool. Es gibt eine bestimmte Anzahl von Konten, und jedes Konto gehört zu einer vorgegebenen Adresse. Dies führt zu einem viel einfacheren System, da es schwierig ist, Datenstrukturen variabler Größe in Zero-Knowledge-Beweisen zu handhaben. Für ein produktionsreifes System können wir die [Merkle-Wurzel](/developers/tutorials/merkle-proofs-for-offline-data-integrity/) als Zustands-Hash verwenden und Merkle-Beweise für die benötigten Guthaben bereitstellen.
 
-- Speicherung im Arbeitsspeicher. In einem Produktionssystem müssen wir alle Kontostände auf die Festplatte schreiben, um sie im Falle eines Neustarts zu erhalten. Hier ist es in Ordnung, wenn die Informationen einfach verloren gehen.
+- Speicherhaltung (Memory Storage). In einem Produktionssystem müssen wir alle Kontostände auf die Festplatte schreiben, um sie im Falle eines Neustarts zu erhalten. Hier ist es in Ordnung, wenn die Informationen einfach verloren gehen.
 
-- Nur Transfers. Ein Produktionssystem würde eine Möglichkeit erfordern, Vermögenswerte bei der Bank einzuzahlen und abzuheben. Aber der Zweck hier ist nur, das Konzept zu veranschaulichen, daher ist diese Bank auf Transfers beschränkt.
+- Nur Transfers. Ein Produktionssystem würde eine Möglichkeit erfordern, Vermögenswerte in die Bank einzuzahlen und abzuheben. Aber der Zweck hier ist nur, das Konzept zu veranschaulichen, daher ist diese Bank auf Transfers beschränkt.
 
 ### Zero-Knowledge-Beweise {#zero-knowledge-proofs}
 
-Auf einer grundlegenden Ebene zeigt ein Zero-Knowledge-Beweis, dass der Beweiser einige Daten, _Data<sub>private</sub>_, kennt, sodass eine Beziehung _Relationship_ zwischen einigen öffentlichen Daten, _Data<sub>public</sub>_, und _Data<sub>private</sub>_ besteht. Der Verifizierer kennt _Relationship_ und _Data<sub>public</sub>_.
+Auf grundlegender Ebene zeigt ein Zero-Knowledge-Beweis, dass der Beweiser einige Daten _Data<sub>private</sub>_ kennt, sodass es eine Beziehung _Relationship_ zwischen einigen öffentlichen Daten _Data<sub>public</sub>_ und _Data<sub>private</sub>_ gibt. Der Verifizierer kennt _Relationship_ und _Data<sub>public</sub>_.
 
 Um die Privatsphäre zu wahren, müssen die Zustände und die Transaktionen privat sein. Um jedoch die Integrität zu gewährleisten, muss der [kryptografische Hash](https://en.wikipedia.org/wiki/Cryptographic_hash_function) der Zustände öffentlich sein. Um den Personen, die Transaktionen einreichen, zu beweisen, dass diese Transaktionen wirklich stattgefunden haben, müssen wir auch Transaktions-Hashes veröffentlichen.
 
-In den meisten Fällen ist _Data<sub>private</sub>_ die Eingabe für das Zero-Knowledge-Beweis-Programm und _Data<sub>public</sub>_ die Ausgabe.
+In den meisten Fällen ist _Data<sub>private</sub>_ die Eingabe für das Zero-Knowledge-Beweisprogramm und _Data<sub>public</sub>_ ist die Ausgabe.
 
-Diese Felder in _Data<sub>private</sub>_:
+Diese Felder befinden sich in _Data<sub>private</sub>_:
 
 - _State<sub>n</sub>_, der alte Zustand
 - _State<sub>n+1</sub>_, der neue Zustand
 - _Transaction_, eine Transaktion, die vom alten Zustand in den neuen wechselt. Diese Transaktion muss folgende Felder enthalten:
-  - _Zieladresse_, die den Transfer empfängt
-  - _Betrag_, der transferiert wird
+  - _Zieladresse (Destination address)_, die den Transfer empfängt
+  - _Betrag (Amount)_, der transferiert wird
   - _Nonce_, um sicherzustellen, dass jede Transaktion nur einmal verarbeitet werden kann.
     Die Quelladresse muss nicht in der Transaktion enthalten sein, da sie aus der Signatur wiederhergestellt werden kann.
-- _Signature_, eine Signatur, die autorisiert ist, die Transaktion durchzuführen. In unserem Fall ist die einzige Adresse, die zur Durchführung einer Transaktion autorisiert ist, die Quelladresse. Da unser Zero-Knowledge-System so funktioniert, wie es funktioniert, benötigen wir zusätzlich zur Ethereum-Signatur auch den öffentlichen Schlüssel des Kontos.
+- _Signature_, eine Signatur, die autorisiert ist, die Transaktion durchzuführen. In unserem Fall ist die einzige Adresse, die autorisiert ist, eine Transaktion durchzuführen, die Quelladresse. Da unser Zero-Knowledge-System so funktioniert, wie es funktioniert, benötigen wir neben der Ethereum-Signatur auch den öffentlichen Schlüssel des Kontos.
 
 Dies sind die Felder in _Data<sub>public</sub>_:
 
@@ -49,10 +50,10 @@ Dies sind die Felder in _Data<sub>public</sub>_:
 - _Hash(State<sub>n+1</sub>)_, der Hash des neuen Zustands
 - _Hash(Transaction)_, der Hash der Transaktion, die den Zustand von _State<sub>n</sub>_ zu _State<sub>n+1</sub>_ ändert.
 
-Die Beziehung überprüft mehrere Bedingungen:
+Die Beziehung prüft mehrere Bedingungen:
 
 - Die öffentlichen Hashes sind tatsächlich die korrekten Hashes für die privaten Felder.
-- Die Transaktion führt, wenn sie auf den alten Zustand angewendet wird, zum neuen Zustand.
+- Die Transaktion, wenn sie auf den alten Zustand angewendet wird, führt zu dem neuen Zustand.
 - Die Signatur stammt von der Quelladresse der Transaktion.
 
 Aufgrund der Eigenschaften kryptografischer Hashfunktionen reicht der Beweis dieser Bedingungen aus, um die Integrität sicherzustellen.
@@ -65,61 +66,70 @@ Die primäre Datenstruktur ist der Zustand, der vom Server gehalten wird. Für j
 
 Dieses System erfordert zwei Komponenten:
 
-- Der _Server_, der Transaktionen empfängt, sie verarbeitet und Hashes zusammen mit den Zero-Knowledge-Beweisen auf der Chain veröffentlicht.
-- Ein _Smart Contract_, der die Hashes speichert und die Zero-Knowledge-Beweise verifiziert, um sicherzustellen, dass Zustandsübergänge legitim sind.
+- Den _Server_, der Transaktionen empfängt, diese verarbeitet und Hashes zusammen mit den Zero-Knowledge-Beweisen auf der Chain veröffentlicht.
+- Einen _Smart Contract_, der die Hashes speichert und die Zero-Knowledge-Beweise verifiziert, um sicherzustellen, dass Zustandsübergänge legitim sind.
 
 ### Daten- und Kontrollfluss {#flows}
 
-Auf diese Weise kommunizieren die verschiedenen Komponenten, um von einem Konto auf ein anderes zu transferieren.
+Dies sind die Arten, wie die verschiedenen Komponenten kommunizieren, um einen Transfer von einem Konto zu einem anderen durchzuführen.
 
-1. Ein Webbrowser reicht eine signierte Transaktion ein, die um einen Transfer vom Konto des Unterzeichners auf ein anderes Konto bittet.
+1. Ein Webbrowser reicht eine signierte Transaktion ein, die einen Transfer vom Konto des Unterzeichners auf ein anderes Konto anfordert.
 
 2. Der Server verifiziert, dass die Transaktion gültig ist:
 
-   - Der Unterzeichner hat ein Konto bei der Bank mit ausreichendem Guthaben.
-   - Der Empfänger hat ein Konto bei der Bank.
+   - Der Unterzeichner hat ein Konto in der Bank mit ausreichendem Guthaben.
+   - Der Empfänger hat ein Konto in der Bank.
 
 3. Der Server berechnet den neuen Zustand, indem er den transferierten Betrag vom Guthaben des Unterzeichners abzieht und ihn dem Guthaben des Empfängers hinzufügt.
 
-4. Der Server berechnet einen Zero-Knowledge-Beweis, dass die Zustandsänderung gültig ist.
+4. Der Server berechnet einen Zero-Knowledge-Beweis dafür, dass die Zustandsänderung gültig ist.
 
-5. Der Server reicht bei Ethereum eine Transaktion ein, die Folgendes enthält:
+5. Der Server reicht bei Ethereum eine Transaktion ein, die Folgendes beinhaltet:
 
    - Den neuen Zustands-Hash
-   - Den Transaktions-Hash (damit der Sender der Transaktion weiß, dass sie verarbeitet wurde)
-   - Den Zero-Knowledge-Beweis, der beweist, dass der Übergang in den neuen Zustand gültig ist
+   - Den Transaktions-Hash (damit der Absender der Transaktion weiß, dass sie verarbeitet wurde)
+   - Den Zero-Knowledge-Beweis, der belegt, dass der Übergang in den neuen Zustand gültig ist
 
 6. Der Smart Contract verifiziert den Zero-Knowledge-Beweis.
 
-7. Wenn der Zero-Knowledge-Beweis erfolgreich ist, führt der Smart Contract diese Aktionen aus:
+7. Wenn der Zero-Knowledge-Beweis gültig ist, führt der Smart Contract diese Aktionen durch:
    - Aktualisierung des aktuellen Zustands-Hashes auf den neuen Zustands-Hash
    - Ausgabe eines Log-Eintrags mit dem neuen Zustands-Hash und dem Transaktions-Hash
 
-### Werkzeuge {#tools}
+### Tools {#tools}
 
-Für den clientseitigen Code werden wir [Vite](https://vite.dev/), [React](https://react.dev/), [Viem](https://viem.sh/) und [Wagmi](https://wagmi.sh/) verwenden. Dies sind branchenübliche Werkzeuge; wenn Sie nicht mit ihnen vertraut sind, können Sie [dieses Tutorial](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) nutzen.
+Für den clientseitigen Code werden wir [Vite](https://vite.dev/), [React](https://react.dev/), [Viem](https://viem.sh/) und [Wagmi](https://wagmi.sh/) verwenden. Dies sind branchenübliche Tools; wenn Sie nicht mit ihnen vertraut sind, können Sie [dieses Tutorial](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) nutzen.
 
-Der Großteil des Servers ist in JavaScript unter Verwendung von [Node](https://nodejs.org/en) geschrieben. Der Zero-Knowledge-Teil ist in [Noir](https://noir-lang.org/) geschrieben. Wir benötigen Version `1.0.0-beta.10`, also führen Sie, nachdem Sie [Noir wie angewiesen installiert haben](https://noir-lang.org/docs/getting_started/quick_start), Folgendes aus:
+Der Großteil des Servers ist in JavaScript unter Verwendung von [Node](https://nodejs.org/en) geschrieben. Der Zero-Knowledge-Teil ist in [Noir](https://noir-lang.org/) geschrieben. Wir benötigen die Version `1.0.0-beta.10`, also führen Sie, nachdem Sie [Noir wie angewiesen installiert haben](https://noir-lang.org/docs/getting_started/quick_start), Folgendes aus:
 
-```
+```sh
 noirup -v 1.0.0-beta.10
 ```
+
+Um Beweise zu erstellen, die Onchain verifiziert werden können (in Stufe 3), benötigen wir außerdem [Barretenberg](https://barretenberg.aztec.network/docs/getting_started) (`bb`), das Proving-Backend, in der Version, die zu diesem Noir-Release passt. Installieren Sie `bbup`, den Barretenberg-Installer, und verwenden Sie ihn dann, um `bb` Version `0.87.0` zu installieren (wenn `bbup` nicht gefunden wird, öffnen Sie ein neues Terminal, damit der aktualisierte `PATH` wirksam wird):
+
+```sh
+curl -L https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/heads/next/barretenberg/bbup/install | bash
+bbup -v 0.87.0
+```
+
+Dieses Tutorial wurde mit `nargo` 1.0.0-beta.10, `bb` 0.87.0 und (auf dem Server) `@noir-lang/noir_js` 1.0.0-beta.11 getestet. Verwenden Sie keine neueren Versionen: Der Noir-Code lässt sich mit den aktuellen 1.0-Release-Kandidaten nicht kompilieren, und aktuelle Versionen von `bb` können keine Schaltkreise lesen, die von `nargo` 1.0.0-beta.10 kompiliert wurden, und akzeptieren das Flag `--oracle_hash` nicht mehr.
 
 Die Blockchain, die wir verwenden, ist `anvil`, eine lokale Test-Blockchain, die Teil von [Foundry](https://getfoundry.sh/introduction/installation) ist.
 
 ## Implementierung {#implementation}
 
-Da dies ein komplexes System ist, werden wir es in Phasen implementieren.
+Da es sich um ein komplexes System handelt, werden wir es schrittweise implementieren.
 
-### Phase 1 - Manuelles Zero-Knowledge {#stage-1}
+### Stufe 1 - Manuelles Zero-Knowledge {#stage-1}
 
-Für die erste Phase werden wir eine Transaktion im Browser signieren und die Informationen dann manuell für den Zero-Knowledge-Beweis bereitstellen. Der Zero-Knowledge-Code erwartet diese Informationen in `server/noir/Prover.toml` (dokumentiert [hier](https://noir-lang.org/docs/getting_started/project_breakdown#provertoml-1)).
+Für die erste Stufe werden wir eine Transaktion im Browser signieren und die Informationen dann manuell dem Zero-Knowledge-Beweis bereitstellen. Der Zero-Knowledge-Code erwartet diese Informationen in der Datei `server/noir/Prover.toml` (dokumentiert [hier](https://noir-lang.org/docs/getting_started/project_breakdown#provertoml-1)).
 
-Um es in Aktion zu sehen:
+Um dies in Aktion zu sehen:
 
-1. Stellen Sie sicher, dass Sie [Node](https://nodejs.org/en/download) und [Noir](https://noir-lang.org/install) installiert haben. Installieren Sie diese vorzugsweise auf einem UNIX-System wie macOS, Linux oder [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+1. Stellen Sie sicher, dass Sie [Node](https://nodejs.org/en/download) und [Noir](https://noir-lang.org/docs/installation) installiert haben. Installieren Sie diese vorzugsweise auf einem UNIX-System wie macOS, Linux oder [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-2. Laden Sie den Code für Phase 1 herunter und starten Sie den Webserver, um den Client-Code bereitzustellen.
+2. Laden Sie den Code der Stufe 1 herunter und starten Sie den Webserver, um den Client-Code bereitzustellen.
 
    ```sh
    git clone https://github.com/qbzzt/250911-zk-bank.git -b 01-manual-zk
@@ -129,21 +139,21 @@ Um es in Aktion zu sehen:
    npm run dev
    ```
 
-   Der Grund, warum Sie hier einen Webserver benötigen, ist, dass viele Wallets (wie MetaMask) zur Verhinderung bestimmter Arten von Betrug keine Dateien akzeptieren, die direkt von der Festplatte bereitgestellt werden.
+   Der Grund, warum Sie hier einen Webserver benötigen, ist, dass zur Vermeidung bestimmter Arten von Betrug viele Wallets (wie MetaMask) keine Dateien akzeptieren, die direkt von der Festplatte bereitgestellt werden.
 
 3. Öffnen Sie einen Browser mit einer Wallet.
 
-4. Geben Sie in der Wallet eine neue Passphrase ein. Beachten Sie, dass dadurch Ihre bestehende Passphrase gelöscht wird, _stellen Sie also sicher, dass Sie ein Backup haben_.
+4. Geben Sie in der Wallet eine neue Passphrase ein. Beachten Sie, dass dadurch Ihre bestehende Passphrase gelöscht wird. _Stellen Sie also sicher, dass Sie ein Backup haben_.
 
-   Die Passphrase lautet `test test test test test test test test test test test junk`, die Standard-Test-Passphrase für Anvil.
+   Die Passphrase lautet `test test test test test test test test test test test junk`, die standardmäßige Test-Passphrase für anvil.
 
-5. Navigieren Sie zu [dem clientseitigen Code](http://localhost:5173/).
+5. Navigieren Sie im Browser zu [dem clientseitigen Code](http://localhost:5173/).
 
-6. Verbinden Sie sich mit der Wallet und wählen Sie Ihr Zielkonto und den Betrag aus.
+6. Verbinden Sie sich mit der Wallet, wählen Sie Ihr Zielkonto und den Betrag aus.
 
 7. Klicken Sie auf **Sign** und signieren Sie die Transaktion.
 
-8. Unter der Überschrift **Prover.toml** finden Sie Text. Ersetzen Sie `server/noir/Prover.toml` durch diesen Text.
+8. Unter der Überschrift **Prover.toml** finden Sie Text. Ersetzen Sie `server/noir/Prover.toml` mit diesem Text.
 
 9. Führen Sie den Zero-Knowledge-Beweis aus.
 
@@ -152,17 +162,17 @@ Um es in Aktion zu sehen:
    nargo execute
    ```
 
-   Die Ausgabe sollte ähnlich aussehen wie
+   Die Ausgabe sollte ähnlich wie diese aussehen:
 
-      ```
-ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
+   ```
+   ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
 
    [zkBank] Circuit witness successfully solved
    [zkBank] Witness saved to target/zkBank.gz
    [zkBank] Circuit output: (0x199aa62af8c1d562a6ec96e66347bf3240ab2afb5d022c895e6bf6a5e617167b, 0x0cfc0a67cb7308e4e9b254026b54204e34f6c8b041be207e64c5db77d95dd82d, 0x450cf9da6e180d6159290554ae3d8787, 0x6d8bc5a15b9037e52fb59b6b98722a85)
-      ```
+   ```
 
-10. Vergleichen Sie die letzten beiden Werte mit dem Hash, den Sie im Webbrowser sehen, um zu überprüfen, ob die Nachricht korrekt gehasht wurde.
+10. Vergleichen Sie die letzten beiden Werte mit dem Hash, den Sie im Webbrowser sehen, um zu prüfen, ob die Nachricht korrekt gehasht wurde.
 
 #### `server/noir/Prover.toml` {#server-noir-prover-toml}
 
@@ -172,9 +182,9 @@ ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
 message="send 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 500 finney (milliEth) 0                             "
 ```
 
-Die Nachricht liegt im Textformat vor, was es dem Benutzer leicht macht, sie zu verstehen (was beim Signieren notwendig ist), und dem Noir-Code, sie zu parsen. Der Betrag wird in Finney angegeben, um einerseits gebrochene Transfers zu ermöglichen und andererseits leicht lesbar zu sein. Die letzte Zahl ist die [Nonce](https://en.wikipedia.org/wiki/Cryptographic_nonce).
+Die Nachricht ist im Textformat, was es für den Benutzer leicht verständlich macht (was beim Signieren notwendig ist) und für den Noir-Code einfach zu parsen. Der Betrag ist in Finneys angegeben, um einerseits bruchteilige Transfers zu ermöglichen und andererseits leicht lesbar zu sein. Die letzte Zahl ist die [Nonce](https://en.wikipedia.org/wiki/Cryptographic_nonce).
 
-Der String ist 100 Zeichen lang. Zero-Knowledge-Beweise können mit Daten variabler Größe nicht gut umgehen, daher ist es oft notwendig, Daten aufzufüllen (Padding).
+Die Zeichenfolge ist 100 Zeichen lang. Zero-Knowledge-Beweise können mit Daten variabler Größe nicht gut umgehen, daher ist es oft notwendig, Daten aufzufüllen (Padding).
 
 ```toml
 pubKeyX=["0x83",...,"0x75"]
@@ -182,7 +192,7 @@ pubKeyY=["0x35",...,"0xa5"]
 signature=["0xb1",...,"0x0d"]
 ```
 
-Diese drei Parameter sind Byte-Arrays mit fester Größe.
+Diese drei Parameter sind Byte-Arrays fester Größe.
 
 ```toml
 [[accounts]]
@@ -196,7 +206,7 @@ balance=100_000
 nonce=0
 ```
 
-Dies ist die Methode, um ein Array von Strukturen anzugeben. Für jeden Eintrag geben wir die Adresse, den Kontostand (in milliETH, auch bekannt als [Finney](https://cryptovalleyjournal.com/glossary/finney/)) und den nächsten Nonce-Wert an.
+Dies ist die Methode, ein Array von Strukturen anzugeben. Für jeden Eintrag geben wir die Adresse, das Guthaben (in milliETH, auch bekannt als [Finney](https://cryptovalleyjournal.com/glossary/finney/)) und den nächsten Nonce-Wert an.
 
 #### `client/src/Transfer.tsx` {#client-src-transfer-tsx}
 
@@ -208,7 +218,7 @@ Hier ist die Erklärung der interessanteren Teile.
 export default attrs =>  {
 ```
 
-Diese Funktion erstellt die React-Komponente `Transfer`, die von anderen Dateien importiert werden kann.
+Diese Funktion erstellt die `Transfer`-React-Komponente, die andere Dateien importieren können.
 
 ```tsx
   const accounts = [
@@ -235,13 +245,13 @@ Diese [Wagmi-Hooks](https://wagmi.sh/react/api/hooks) ermöglichen uns den Zugri
   const message = `send ${toAccount} ${ethAmount*1000} finney (milliEth) ${nonce}`.padEnd(100, " ")
 ```
 
-Dies ist die Nachricht, aufgefüllt mit Leerzeichen. Jedes Mal, wenn sich eine der Variablen [`useState`](https://react.dev/reference/react/useState) ändert, wird die Komponente neu gezeichnet und `message` wird aktualisiert.
+Dies ist die Nachricht, aufgefüllt mit Leerzeichen. Jedes Mal, wenn sich eine der [`useState`](https://react.dev/reference/react/useState)-Variablen ändert, wird die Komponente neu gezeichnet und `message` wird aktualisiert.
 
 ```tsx
   const sign = async () => {
 ```
 
-Diese Funktion wird aufgerufen, wenn der Benutzer auf die Schaltfläche **Sign** klickt. Die Nachricht wird automatisch aktualisiert, aber die Signatur erfordert die Zustimmung des Benutzers in der Wallet, und wir möchten diese nicht anfordern, es sei denn, es ist erforderlich.
+Diese Funktion wird aufgerufen, wenn der Benutzer auf die Schaltfläche **Sign** (Signieren) klickt. Die Nachricht wird automatisch aktualisiert, aber die Signatur erfordert die Genehmigung des Benutzers in der Wallet, und wir wollen diese nur anfragen, wenn sie benötigt wird.
 
 ```tsx
     const signature = await wallet.signMessage({
@@ -250,13 +260,13 @@ Diese Funktion wird aufgerufen, wenn der Benutzer auf die Schaltfläche **Sign**
     })
 ```
 
-Bitten Sie die Wallet, [die Nachricht zu signieren](https://viem.sh/docs/accounts/local/signMessage). 
+Die Wallet bitten, [die Nachricht zu signieren](https://viem.sh/docs/accounts/local/signMessage). 
 
 ```tsx
     const hash = hashMessage(message)
 ```
 
-Holen Sie sich den Nachrichten-Hash. Es ist hilfreich, ihn dem Benutzer zum Debuggen (des Noir-Codes) zur Verfügung zu stellen. 
+Den Hash der Nachricht abrufen. Es ist hilfreich, diesen dem Benutzer zum Debuggen (des Noir-Codes) bereitzustellen. 
 
 ```tsx
     const pubKey = await recoverPublicKey({
@@ -265,7 +275,7 @@ Holen Sie sich den Nachrichten-Hash. Es ist hilfreich, ihn dem Benutzer zum Debu
     })
 ```
 
-[Holen Sie sich den öffentlichen Schlüssel](https://viem.sh/docs/utilities/recoverPublicKey). Dies ist für die Funktion [Noir `ecrecover`](https://github.com/colinnielsen/ecrecover-noir) erforderlich.
+[Den öffentlichen Schlüssel abrufen](https://viem.sh/docs/utilities/recoverPublicKey). Dies wird für die [Noir-Funktion `ecrecover`](https://github.com/colinnielsen/ecrecover-noir) benötigt.
 
 ```tsx
     setSignature(signature)
@@ -273,7 +283,7 @@ Holen Sie sich den Nachrichten-Hash. Es ist hilfreich, ihn dem Benutzer zum Debu
     setPubKey(pubKey)
 ```
 
-Setzen Sie die Zustandsvariablen. Dadurch wird die Komponente neu gezeichnet (nachdem die Funktion `sign` beendet ist) und dem Benutzer werden die aktualisierten Werte angezeigt.
+Die Zustandsvariablen setzen. Dies zeichnet die Komponente neu (nachdem die `sign`-Funktion beendet wurde) und zeigt dem Benutzer die aktualisierten Werte.
 
 ```tsx
     let proverToml = `
@@ -288,24 +298,24 @@ pubKeyX=${hexToArray(pubKey.slice(4,4+2*32))}
 pubKeyY=${hexToArray(pubKey.slice(4+2*32))}
 ```
 
-Viem stellt uns den öffentlichen Schlüssel als 65-Byte-Hexadezimalstring zur Verfügung. Das erste Byte ist `0x04`, eine Versionsmarkierung. Darauf folgen 32 Bytes für das `x` des öffentlichen Schlüssels und dann 32 Bytes für das `y` des öffentlichen Schlüssels.
+Viem liefert uns den öffentlichen Schlüssel als einen 65-Byte-Hexadezimalstring. Das erste Byte ist `0x04`, eine Versionsmarkierung. Darauf folgen 32 Bytes für das `x` des öffentlichen Schlüssels und dann 32 Bytes für das `y` des öffentlichen Schlüssels.
 
-Noir erwartet diese Informationen jedoch als zwei Byte-Arrays, eines für `x` und eines für `y`. Es ist einfacher, dies hier auf dem Client zu parsen, anstatt als Teil des Zero-Knowledge-Beweises.
+Noir erwartet jedoch, diese Informationen als zwei Byte-Arrays zu erhalten, eines für `x` und eines für `y`. Es ist einfacher, dies hier im Client zu parsen als innerhalb des Zero-Knowledge-Beweises.
 
-Beachten Sie, dass dies im Allgemeinen eine gute Praxis bei Zero-Knowledge ist. Code innerhalb eines Zero-Knowledge-Beweises ist teuer, daher _sollte_ jede Verarbeitung, die außerhalb des Zero-Knowledge-Beweises durchgeführt werden kann, auch außerhalb des Zero-Knowledge-Beweises erfolgen.
+Beachten Sie, dass dies generell eine gute Praxis bei Zero-Knowledge ist. Code innerhalb eines Zero-Knowledge-Beweises ist teuer, daher sollte jede Verarbeitung, die außerhalb des Zero-Knowledge-Beweises durchgeführt werden kann, _auch außerhalb_ des Zero-Knowledge-Beweises durchgeführt werden.
 
 ```tsx
 signature=${hexToArray(signature.slice(2,-2))}
 ```
 
-Die Signatur wird ebenfalls als 65-Byte-Hexadezimalstring bereitgestellt. Das letzte Byte ist jedoch nur erforderlich, um den öffentlichen Schlüssel wiederherzustellen. Da der öffentliche Schlüssel dem Noir-Code bereits zur Verfügung gestellt wird, benötigen wir ihn nicht zur Verifizierung der Signatur, und der Noir-Code erfordert ihn nicht.
+Die Signatur wird ebenfalls als ein 65-Byte-Hexadezimalstring bereitgestellt. Das letzte Byte ist jedoch nur zur Wiederherstellung des öffentlichen Schlüssels erforderlich. Da der öffentliche Schlüssel dem Noir-Code bereits bereitgestellt wird, benötigen wir dieses Byte nicht zur Verifizierung der Signatur, und der Noir-Code erfordert es ebenfalls nicht.
 
 ```tsx
 ${accounts.map(accountInProverToml).reduce((a,b) => a+b, "")}
 `
 ```
 
-Stellen Sie die Konten bereit.
+Die Konten bereitstellen.
 
 ```tsx
     setProverToml(proverToml)
@@ -326,7 +336,7 @@ Dies ist das HTML-Format (genauer gesagt [JSX](https://react.dev/learn/writing-m
 use std::hash::pedersen_hash;
 ```
 
-Der [Pedersen-Hash](https://rya-sge.github.io/access-denied/2024/05/07/pedersen-hash-function/) wird mit der [Noir-Standardbibliothek](https://noir-lang.org/docs/noir/standard_library/cryptographic_primitives/hashes#pedersen_hash) bereitgestellt. Zero-Knowledge-Beweise verwenden diese Hashfunktion häufig. Sie ist innerhalb von [arithmetischen Schaltkreisen](https://rareskills.io/post/arithmetic-circuit) im Vergleich zu Standard-Hashfunktionen viel einfacher zu berechnen.
+Der [Pedersen-Hash](https://rya-sge.github.io/access-denied/2024/05/07/pedersen-hash-function/) wird mit der [Noir-Standardbibliothek](https://noir-lang.org/docs/noir/standard_library/cryptographic_primitives/hashes#pedersen_hash) bereitgestellt. Zero-Knowledge-Beweise verwenden diese Hashfunktion häufig. Sie ist innerhalb von [arithmetischen Schaltkreisen](https://rareskills.io/post/arithmetic-circuit) im Vergleich zu den Standard-Hashfunktionen viel einfacher zu berechnen.
 
 ```
 use keccak256::keccak256;
@@ -339,9 +349,9 @@ Diese beiden Funktionen sind externe Bibliotheken, die in [`Nargo.toml`](https:/
 global ACCOUNT_NUMBER : u32 = 5;
 ```
 
-Noir ist von [Rust](https://www.rust-lang.org/) inspiriert. Variablen sind standardmäßig Konstanten. Auf diese Weise definieren wir globale Konfigurationskonstanten. Insbesondere ist `ACCOUNT_NUMBER` die Anzahl der Konten, die wir speichern.
+Noir ist von [Rust](https://www.rust-lang.org/) inspiriert. Variablen sind standardmäßig Konstanten. So definieren wir globale Konfigurationskonstanten. Insbesondere ist `ACCOUNT_NUMBER` die Anzahl der Konten, die wir speichern.
 
-Datentypen mit dem Namen `u<number>` haben diese Anzahl von Bits, vorzeichenlos. Die einzigen unterstützten Typen sind `u8`, `u16`, `u32`, `u64` und `u128`.
+Datentypen mit dem Namen `u<number>` sind vorzeichenlos und haben die entsprechende Anzahl an Bits. Die einzigen unterstützten Typen sind `u8`, `u16`, `u32`, `u64` und `u128`.
 
 ```
 global FLAT_ACCOUNT_FIELDS : u32 = 2;
@@ -353,7 +363,7 @@ Diese Variable wird für den Pedersen-Hash der Konten verwendet, wie unten erkl�
 global MESSAGE_LENGTH : u32 = 100;
 ```
 
-Wie oben erklärt, ist die Nachrichtenlänge fest. Sie wird hier angegeben.
+Wie oben erklärt, ist die Nachrichtenlänge festgelegt. Sie wird hier angegeben.
 
 ```
 global ASCII_MESSAGE_LENGTH : [u8; 3] = [0x31, 0x30, 0x30];
@@ -370,7 +380,7 @@ struct Account {
 }
 ```
 
-Die Informationen, die wir über ein Konto speichern. [`Field`](https://noir-lang.org/docs/noir/concepts/data_types/fields) ist eine Zahl, typischerweise bis zu 253 Bits, die direkt in dem [arithmetischen Schaltkreis](https://rareskills.io/post/arithmetic-circuit) verwendet werden kann, der den Zero-Knowledge-Beweis implementiert. Hier verwenden wir das `Field`, um eine 160-Bit-Ethereum-Adresse zu speichern.
+Die Informationen, die wir über ein Konto speichern. [`Field`](https://noir-lang.org/docs/noir/concepts/data_types/fields) ist eine Zahl, typischerweise bis zu 253 Bits, die direkt im [arithmetischen Schaltkreis](https://rareskills.io/post/arithmetic-circuit) verwendet werden kann, der den Zero-Knowledge-Beweis implementiert. Hier verwenden wir das `Field`, um eine 160-Bit-Ethereum-Adresse zu speichern.
 
 ```
 struct TransferTxn {
@@ -387,19 +397,19 @@ Die Informationen, die wir für eine Transfer-Transaktion speichern.
 fn flatten_account(account: Account) -> [Field; FLAT_ACCOUNT_FIELDS] {
 ```
 
-Eine Funktionsdefinition. Der Parameter sind `Account`-Informationen. Das Ergebnis ist ein Array von `Field`-Variablen, dessen Länge `FLAT_ACCOUNT_FIELDS` beträgt.
+Eine Funktionsdefinition. Der Parameter sind `Account`-Informationen. Das Ergebnis ist ein Array von `Field`-Variablen, dessen Länge `FLAT_ACCOUNT_FIELDS` ist.
 
 ```
-let flat = [
+    let flat = [
         account.address,
         ((account.balance << 32) + account.nonce.into()).into(),
     ];
 ```
 
-Der erste Wert im Array ist die Kontoadresse. Der zweite enthält sowohl den Kontostand als auch die Nonce. Die `.into()`-Aufrufe ändern eine Zahl in den Datentyp, den sie haben muss. `account.nonce` ist ein `u32`-Wert, aber um ihn zu `account.balance << 32`, einem `u128`-Wert, hinzuzufügen, muss er ein `u128` sein. Das ist das erste `.into()`. Das zweite konvertiert das `u128`-Ergebnis in ein `Field`, damit es in das Array passt.
+Der erste Wert im Array ist die Kontoadresse. Der zweite enthält sowohl das Guthaben als auch die Nonce. Die `.into()`-Aufrufe ändern eine Zahl in den Datentyp, der benötigt wird. `account.nonce` ist ein `u32`-Wert, aber um ihn zu `account.balance << 32`, einem `u128`-Wert, hinzuzufügen, muss er ein `u128` sein. Das ist das erste `.into()`. Das zweite konvertiert das `u128`-Ergebnis in ein `Field`, damit es in das Array passt.
 
 ```
-flat
+    flat
 }
 ```
 
@@ -412,19 +422,19 @@ fn flatten_accounts(accounts: [Account; ACCOUNT_NUMBER]) -> [Field; FLAT_ACCOUNT
 Diese Funktion wandelt das Konten-Array in ein `Field`-Array um, das als Eingabe für einen Pedersen-Hash verwendet werden kann.
 
 ```
-let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
+    let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
 ```
 
 So geben Sie eine veränderbare Variable an, also _keine_ Konstante. Variablen in Noir müssen immer einen Wert haben, daher initialisieren wir diese Variable mit lauter Nullen.
 
 ```
-for i in 0..ACCOUNT_NUMBER {
+    for i in 0..ACCOUNT_NUMBER {
 ```
 
-Dies ist eine `for`-Schleife. Beachten Sie, dass die Grenzen Konstanten sind. Bei Noir-Schleifen müssen die Grenzen zur Kompilierzeit bekannt sein. Der Grund dafür ist, dass arithmetische Schaltkreise keine Flusskontrolle unterstützen. Bei der Verarbeitung einer `for`-Schleife fügt der Compiler den darin enthaltenen Code einfach mehrmals ein, einmal für jede Iteration.
+Dies ist eine `for`-Schleife. Beachten Sie, dass die Grenzen Konstanten sind. Bei Noir-Schleifen müssen die Grenzen zur Kompilierzeit bekannt sein. Der Grund dafür ist, dass arithmetische Schaltkreise keine Kontrollflusssteuerung unterstützen. Bei der Verarbeitung einer `for`-Schleife fügt der Compiler den Code darin einfach mehrmals ein, einmal für jede Iteration.
 
 ```
-let fields = flatten_account(accounts[i]);
+        let fields = flatten_account(accounts[i]);
         for j in 0..FLAT_ACCOUNT_FIELDS {
             flat[i*FLAT_ACCOUNT_FIELDS + j] = fields[j];
         }
@@ -453,11 +463,11 @@ fn find_account(accounts: [Account; ACCOUNT_NUMBER], address: Field) -> u32 {
 
 Diese Funktion findet das Konto mit einer bestimmten Adresse. Diese Funktion wäre in Standardcode furchtbar ineffizient, da sie über alle Konten iteriert, selbst nachdem sie die Adresse gefunden hat.
 
-In Zero-Knowledge-Beweisen gibt es jedoch keine Flusskontrolle. Wenn wir jemals eine Bedingung überprüfen müssen, müssen wir sie jedes Mal überprüfen.
+In Zero-Knowledge-Beweisen gibt es jedoch keine Kontrollflusssteuerung. Wenn wir jemals eine Bedingung überprüfen müssen, müssen wir sie jedes Mal überprüfen.
 
 Ähnliches passiert mit `if`-Anweisungen. Die `if`-Anweisung in der obigen Schleife wird in diese mathematischen Anweisungen übersetzt.
 
-_condition<sub>result</sub> = accounts[i].address == address_ // eins, wenn sie gleich sind, andernfalls null
+_condition<sub>result</sub> = accounts[i].address == address_ // eins, wenn sie gleich sind, sonst null
 
 _account<sub>new</sub> = condition<sub>result</sub>\*i + (1-condition<sub>result</sub>)\*account<sub>old</sub>_
 
@@ -468,7 +478,7 @@ _account<sub>new</sub> = condition<sub>result</sub>\*i + (1-condition<sub>result
 }
 ```
 
-Die Funktion [`assert`](https://noir-lang.org/docs/dev/noir/concepts/assert) führt dazu, dass der Zero-Knowledge-Beweis abstürzt, wenn die Behauptung falsch ist. In diesem Fall, wenn wir kein Konto mit der entsprechenden Adresse finden können. Um die Adresse zu melden, verwenden wir einen [Format-String](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings).
+Die Funktion [`assert`](https://noir-lang.org/docs/language/assert) führt dazu, dass der Zero-Knowledge-Beweis abstürzt, wenn die Behauptung falsch ist. In diesem Fall, wenn wir kein Konto mit der entsprechenden Adresse finden können. Um die Adresse zu melden, verwenden wir einen [Formatstring](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings).
 
 ```rust
 fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> [Account; ACCOUNT_NUMBER] {
@@ -484,7 +494,7 @@ Diese Funktion wendet eine Transfer-Transaktion an und gibt das neue Konten-Arra
         (txn.from, txn.amount, txn.nonce, accounts[from].nonce);
 ```
 
-Wir können in Noir nicht auf Strukturelemente innerhalb eines Format-Strings zugreifen, daher erstellen wir eine nutzbare Kopie.
+Wir können in Noir nicht auf Strukturelemente innerhalb eines Formatstrings zugreifen, also erstellen wir eine nutzbare Kopie.
 
 ```rust
     assert (accounts[from].balance >= txn.amount,
@@ -507,13 +517,13 @@ Dies sind zwei Bedingungen, die eine Transaktion ungültig machen könnten.
 }
 ```
 
-Erstellen Sie das neue Konten-Array und geben Sie es dann zurück.
+Das neue Konten-Array erstellen und dann zurückgeben.
 
 ```rust
 fn readAddress(messageBytes: [u8; MESSAGE_LENGTH]) -> Field
 ```
 
-Diese Funktion liest die Adresse aus der Nachricht. 
+Diese Funktion liest die Adresse aus der Nachricht.
 
 ```rust
 {
@@ -543,7 +553,7 @@ Die Adresse ist immer 20 Bytes (also 40 hexadezimale Ziffern) lang und beginnt b
 fn readAmountAndNonce(messageBytes: [u8; MESSAGE_LENGTH]) -> (u128, u32)
 ```
 
-Lesen Sie den Betrag und die Nonce aus der Nachricht. 
+Den Betrag und die Nonce aus der Nachricht lesen.
 
 ```rust
 {
@@ -554,7 +564,7 @@ Lesen Sie den Betrag und die Nonce aus der Nachricht.
     let mut stillReadingNonce: bool = false;
 ```
 
-In der Nachricht ist die erste Zahl nach der Adresse der Betrag in Finney (also ein Tausendstel eines ETH), der transferiert werden soll. Die zweite Zahl ist die Nonce. Jeglicher Text dazwischen wird ignoriert.
+In der Nachricht ist die erste Zahl nach der Adresse der Betrag in Finney (also Tausendstel eines ETH), der transferiert werden soll. Die zweite Zahl ist die Nonce. Jeglicher Text dazwischen wird ignoriert.
 
 ```rust
     for i in 48..MESSAGE_LENGTH {
@@ -588,7 +598,7 @@ In der Nachricht ist die erste Zahl nach der Adresse der Betrag in Finney (also 
 }
 ```
 
-Die Rückgabe eines [Tupels](https://noir-lang.org/docs/noir/concepts/data_types/tuples) ist die Noir-Methode, um mehrere Werte aus einer Funktion zurückzugeben.
+Die Rückgabe eines [Tupels](https://noir-lang.org/docs/noir/concepts/data_types/tuples) ist die Noir-Art, mehrere Werte aus einer Funktion zurückzugeben.
 
 ```rust
 fn readTransferTxn(message: str<MESSAGE_LENGTH>) -> TransferTxn 
@@ -690,14 +700,14 @@ Um Fälle zu vermeiden, in denen eine Anwendung den Benutzer auffordert, eine Na
     assert(MESSAGE_LENGTH < 1000, "Messages whose length is over three digits are not supported");
 ```
 
-Behandeln Sie Nachrichtenlängen bis zu 999 und schlagen Sie fehl, wenn sie größer sind. Ich habe diesen Code hinzugefügt, obwohl die Nachrichtenlänge eine Konstante ist, weil es so einfacher ist, sie zu ändern. Auf einem Produktionssystem würden Sie wahrscheinlich einfach davon ausgehen, dass sich `MESSAGE_LENGTH` aus Gründen der besseren Leistung nicht ändert.
+Nachrichtenlängen bis zu 999 verarbeiten und fehlschlagen, wenn sie größer sind. Ich habe diesen Code hinzugefügt, obwohl die Nachrichtenlänge eine Konstante ist, weil es so einfacher ist, sie zu ändern. In einem Produktionssystem würden Sie wahrscheinlich einfach davon ausgehen, dass sich `MESSAGE_LENGTH` zugunsten einer besseren Leistung nicht ändert.
 
 ```rust
     keccak256::keccak256(buffer, HASH_BUFFER_SIZE)
 }
 ```
 
-Verwenden Sie die Ethereum-Standardfunktion `keccak256`.
+Die Ethereum-Standardfunktion `keccak256` verwenden.
 
 ```rust
 fn signatureToAddressAndHash(
@@ -709,9 +719,9 @@ fn signatureToAddressAndHash(
 {
 ```
 
-Diese Funktion verifiziert die Signatur, was den Nachrichten-Hash erfordert. Sie liefert uns dann die Adresse, die sie signiert hat, und den Nachrichten-Hash. Der Nachrichten-Hash wird in zwei `Field`-Werten geliefert, da diese im Rest des Programms einfacher zu verwenden sind als ein Byte-Array.
+Diese Funktion verifiziert die Signatur, was den Nachrichten-Hash erfordert. Sie liefert uns dann die Adresse, die sie signiert hat, und den Nachrichten-Hash. Der Nachrichten-Hash wird in zwei `Field`-Werten bereitgestellt, da diese im Rest des Programms einfacher zu verwenden sind als ein Byte-Array.
 
-Wir müssen zwei `Field`-Werte verwenden, da Feldberechnungen [modulo](https://en.wikipedia.org/wiki/Modulo) einer großen Zahl durchgeführt werden, diese Zahl jedoch typischerweise weniger als 256 Bits beträgt (andernfalls wäre es schwierig, diese Berechnungen in der EVM durchzuführen).
+Wir müssen zwei `Field`-Werte verwenden, da Feldberechnungen [modulo](https://en.wikipedia.org/wiki/Modulo) einer großen Zahl durchgeführt werden, diese Zahl jedoch typischerweise kleiner als 256 Bits ist (andernfalls wäre es schwierig, diese Berechnungen in der EVM durchzuführen).
 
 ```rust
     let hash = hashMessage(message);
@@ -724,7 +734,7 @@ Wir müssen zwei `Field`-Werte verwenden, da Feldberechnungen [modulo](https://e
     }
 ```
 
-Geben Sie `hash1` und `hash2` als veränderbare Variablen an und schreiben Sie den Hash Byte für Byte in sie hinein.
+`hash1` und `hash2` als veränderbare Variablen angeben und den Hash Byte für Byte in sie schreiben.
 
 ```rust
     (
@@ -733,7 +743,7 @@ Geben Sie `hash1` und `hash2` als veränderbare Variablen an und schreiben Sie d
     
 Dies ist ähnlich wie [Soliditys `ecrecover`](https://docs.soliditylang.org/en/v0.8.30/cheatsheet.html#mathematical-and-cryptographic-functions), mit zwei wichtigen Unterschieden:
 
-- Wenn die Signatur nicht gültig ist, schlägt der Aufruf bei einem `assert` fehl und das Programm wird abgebrochen.
+- Wenn die Signatur nicht gültig ist, schlägt der Aufruf mit einem `assert` fehl und das Programm wird abgebrochen.
 - Während der öffentliche Schlüssel aus der Signatur und dem Hash wiederhergestellt werden kann, ist dies eine Verarbeitung, die extern durchgeführt werden kann und sich daher nicht lohnt, innerhalb des Zero-Knowledge-Beweises durchgeführt zu werden. Wenn jemand versucht, uns hier zu betrügen, wird die Signaturverifizierung fehlschlagen.
 
 ```rust
@@ -749,8 +759,8 @@ fn main(
         pubKeyY: [u8; 32],
         signature: [u8; 64],
     ) -> pub (
-        Field,  // Hash des alten Konten-Arrays
-        Field,  // Hash des neuen Konten-Arrays
+        Field,  // Hash des alten Konto-Arrays
+        Field,  // Hash des neuen Konto-Arrays
         Field,  // Erste 16 Bytes des Nachrichten-Hashs
         Field,  // Letzte 16 Bytes des Nachrichten-Hashs
     )
@@ -763,7 +773,7 @@ Schließlich erreichen wir die Funktion `main`. Wir müssen beweisen, dass wir e
     let mut txn = readTransferTxn(message);
 ```
 
-Wir benötigen, dass `txn` veränderbar ist, da wir die Absenderadresse nicht aus der Nachricht lesen, sondern aus der Signatur. 
+Wir benötigen, dass `txn` veränderbar ist, da wir die Absenderadresse nicht aus der Nachricht lesen, sondern aus der Signatur.
 
 ```rust
     let (fromAddress, txnHash1, txnHash2) = signatureToAddressAndHash(
@@ -785,11 +795,11 @@ Wir benötigen, dass `txn` veränderbar ist, da wir die Absenderadresse nicht au
 }
 ```
 
-### Phase 2 - Hinzufügen eines Servers {#stage-2}
+### Stufe 2 – Hinzufügen eines Servers {#stage-2}
 
-In der zweiten Phase fügen wir einen Server hinzu, der Transfer-Transaktionen vom Browser empfängt und implementiert.
+In der zweiten Stufe fügen wir einen Server hinzu, der Transfer-Transaktionen vom Browser empfängt und implementiert.
 
-Um es in Aktion zu sehen:
+Um dies in Aktion zu sehen:
 
 1. Stoppen Sie Vite, falls es läuft.
 
@@ -803,7 +813,7 @@ Um es in Aktion zu sehen:
    npm install
    ```
 
-   Es ist nicht nötig, den Noir-Code zu kompilieren, es ist derselbe Code, den Sie für Phase 1 verwendet haben.
+   Es ist nicht nötig, den Noir-Code zu kompilieren, es ist derselbe Code, den Sie für Stufe 1 verwendet haben.
 
 3. Starten Sie den Server.
 
@@ -811,7 +821,7 @@ Um es in Aktion zu sehen:
    npm run start
    ```
 
-4. Führen Sie in einem separaten Befehlszeilenfenster Vite aus, um den Browser-Code bereitzustellen.
+4. Führen Sie in einem separaten Befehlszeilenfenster, ausgehend vom Repository-Stammverzeichnis, Vite aus, um den Browser-Code bereitzustellen.
 
    ```sh
    cd client
@@ -820,18 +830,18 @@ Um es in Aktion zu sehen:
 
 5. Navigieren Sie zum Client-Code unter [http://localhost:5173](http://localhost:5173)
 
-6. Bevor Sie eine Transaktion ausgeben können, müssen Sie die Nonce sowie den Betrag kennen, den Sie senden können. Um diese Informationen zu erhalten, klicken Sie auf **Update account data** und signieren Sie die Nachricht.
+6. Bevor Sie eine Transaktion ausgeben können, müssen Sie die Nonce sowie den Betrag kennen, den Sie senden können. Um diese Informationen zu erhalten, klicken Sie auf **Update account data** (Kontodaten aktualisieren) und signieren Sie die Nachricht.
 
-   Wir haben hier ein Dilemma. Einerseits möchten wir keine Nachricht signieren, die wiederverwendet werden kann (ein [Replay-Angriff](https://en.wikipedia.org/wiki/Replay_attack)), weshalb wir überhaupt eine Nonce wollen. Wir haben jedoch noch keine Nonce. Die Lösung besteht darin, eine Nonce zu wählen, die nur einmal verwendet werden kann und die wir bereits auf beiden Seiten haben, wie zum Beispiel die aktuelle Uhrzeit.
+   Wir haben hier ein Dilemma. Einerseits wollen wir keine Nachricht signieren, die wiederverwendet werden kann (ein [Replay-Angriff](https://en.wikipedia.org/wiki/Replay_attack)), weshalb wir überhaupt erst eine Nonce wollen. Wir haben jedoch noch keine Nonce. Die Lösung besteht darin, eine Nonce zu wählen, die nur einmal verwendet werden kann und die wir bereits auf beiden Seiten haben, wie zum Beispiel die aktuelle Uhrzeit.
 
-   Das Problem bei dieser Lösung ist, dass die Zeit möglicherweise nicht perfekt synchronisiert ist. Stattdessen signieren wir also einen Wert, der sich jede Minute ändert. Das bedeutet, dass unser Zeitfenster für die Anfälligkeit gegenüber Replay-Angriffen höchstens eine Minute beträgt. In Anbetracht der Tatsache, dass die signierte Anfrage in der Produktion durch TLS geschützt wird und dass die andere Seite des Tunnels – der Server – den Kontostand und die Nonce bereits offenlegen kann (er muss sie kennen, um zu funktionieren), ist dies ein akzeptables Risiko.
+   Das Problem bei dieser Lösung ist, dass die Zeit möglicherweise nicht perfekt synchronisiert ist. Stattdessen signieren wir also einen Wert, der sich jede Minute ändert. Das bedeutet, dass unser Zeitfenster für die Anfälligkeit gegenüber Replay-Angriffen höchstens eine Minute beträgt. In Anbetracht der Tatsache, dass die signierte Anfrage in der Produktion durch TLS geschützt sein wird und dass die andere Seite des Tunnels – der Server – das Guthaben und die Nonce bereits offenlegen kann (er muss sie kennen, um zu funktionieren), ist dies ein akzeptables Risiko.
 
-7. Sobald der Browser den Kontostand und die Nonce zurückerhält, zeigt er das Transferformular an. Wählen Sie die Zieladresse und den Betrag aus und klicken Sie auf **Transfer**. Signieren Sie diese Anfrage.
+7. Sobald der Browser das Guthaben und die Nonce zurückerhält, zeigt er das Transfer-Formular an. Wählen Sie die Zieladresse und den Betrag aus und klicken Sie auf **Transfer** (Transferieren). Signieren Sie diese Anfrage.
 
-8. Um den Transfer zu sehen, klicken Sie entweder auf **Update account data** oder schauen Sie in das Fenster, in dem Sie den Server ausführen. Der Server protokolliert den Zustand jedes Mal, wenn er sich ändert.
+8. Um den Transfer zu sehen, klicken Sie entweder auf **Update account data** (Kontodaten aktualisieren) oder schauen Sie in das Fenster, in dem Sie den Server ausführen. Der Server protokolliert den Zustand jedes Mal, wenn er sich ändert.
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -858,7 +868,7 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
     0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC has 100000 (0)
     0x90F79bf6EB2c4f870365E785982E1f101E93b906 has 139000 (0)
     0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 has 100000 (0)
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-1}
 
@@ -868,14 +878,14 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 import { Noir } from '@noir-lang/noir_js'
 ```
 
-Die Bibliothek [noir.js](https://www.npmjs.com/package/@noir-lang/noir_js) bildet die Schnittstelle zwischen JavaScript-Code und Noir-Code.
+Die Bibliothek [noir.js](https://www.npmjs.com/package/@noir-lang/noir_js) bildet die Schnittstelle zwischen dem JavaScript-Code und dem Noir-Code.
 
 ```js
 const circuit = JSON.parse(await fs.readFile("./noir/target/zkBank.json"))
 const noir = new Noir(circuit)
 ```
 
-Laden Sie den arithmetischen Schaltkreis – das kompilierte Noir-Programm, das wir in der vorherigen Phase erstellt haben – und bereiten Sie dessen Ausführung vor.
+Den arithmetischen Schaltkreis – das kompilierte Noir-Programm, das wir in der vorherigen Stufe erstellt haben – laden und auf dessen Ausführung vorbereiten.
 
 ```js
 // Wir stellen Kontoinformationen nur als Antwort auf eine signierte Anfrage bereit
@@ -886,13 +896,13 @@ const accountInformation = async signature => {
     })
 ```
 
-Um Kontoinformationen bereitzustellen, benötigen wir nur die Signatur. Der Grund dafür ist, dass wir bereits wissen, wie die Nachricht lauten wird, und somit auch den Nachrichten-Hash kennen.
+Um Kontoinformationen bereitzustellen, benötigen wir nur die Signatur. Der Grund dafür ist, dass wir bereits wissen, wie die Nachricht aussehen wird, und somit auch den Hash der Nachricht kennen.
 
 ```js
 const processMessage = async (message, signature) => {
 ```
 
-Verarbeiten Sie eine Nachricht und führen Sie die darin codierte Transaktion aus.
+Eine Nachricht verarbeiten und die darin kodierte Transaktion ausführen.
 
 ```js
     // Den öffentlichen Schlüssel abrufen
@@ -902,7 +912,7 @@ Verarbeiten Sie eine Nachricht und führen Sie die darin codierte Transaktion au
     })
 ```
 
-Da wir nun JavaScript auf dem Server ausführen, können wir den öffentlichen Schlüssel dort anstatt auf dem Client abrufen.
+Da wir nun JavaScript auf dem Server ausführen, können wir den öffentlichen Schlüssel dort abrufen und nicht auf dem Client.
 
 ```js
     let noirResult
@@ -916,7 +926,7 @@ Da wir nun JavaScript auf dem Server ausführen, können wir den öffentlichen S
         })
 ```
 
-`noir.execute` führt das Noir-Programm aus. Die Parameter entsprechen denen, die in [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml) bereitgestellt werden. Beachten Sie, dass lange Werte als Array von hexadezimalen Strings (`["0x60", "0xA7"]`) bereitgestellt werden, nicht als einzelner hexadezimaler Wert (`0x60A7`), wie es Viem tut.
+`noir.execute` führt das Noir-Programm aus. Die Parameter sind äquivalent zu denen, die in [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml) bereitgestellt werden. Beachten Sie, dass lange Werte als ein Array von Hexadezimalstrings (`["0x60", "0xA7"]`) bereitgestellt werden und nicht als ein einzelner Hexadezimalwert (`0x60A7`), so wie es Viem macht.
 
 ```js
     } catch (err) {
@@ -925,7 +935,7 @@ Da wir nun JavaScript auf dem Server ausführen, können wir den öffentlichen S
     }
 ```
 
-Wenn ein Fehler auftritt, fangen Sie ihn ab und leiten Sie dann eine vereinfachte Version an den Client weiter.
+Wenn ein Fehler auftritt, diesen abfangen und dann eine vereinfachte Version an den Client weiterleiten.
 
 ```js
     Accounts[fromAccountNumber].nonce++
@@ -933,7 +943,7 @@ Wenn ein Fehler auftritt, fangen Sie ihn ab und leiten Sie dann eine vereinfacht
     Accounts[toAccountNumber].balance += amount
 ```
 
-Wenden Sie die Transaktion an. Wir haben dies bereits im Noir-Code getan, aber es ist einfacher, es hier noch einmal zu tun, anstatt das Ergebnis von dort zu extrahieren.
+Die Transaktion anwenden. Wir haben das zwar schon im Noir-Code gemacht, aber es ist einfacher, es hier noch einmal durchzuführen, anstatt das Ergebnis von dort zu extrahieren.
 
 ```js
 let Accounts = [
@@ -946,7 +956,7 @@ let Accounts = [
 
 Die anfängliche `Accounts`-Struktur.
 
-### Phase 3 - Ethereum Smart Contracts {#stage-3}
+### Stufe 3 – Ethereum Smart Contracts {#stage-3}
 
 1. Stoppen Sie die Server- und Client-Prozesse.
 
@@ -971,7 +981,7 @@ Die anfängliche `Accounts`-Struktur.
    cp target/Verifier.sol ../../smart-contracts/src
    ```
 
-5. Gehen Sie zu den Smart Contracts und setzen Sie die Umgebungsvariablen, um die `anvil`-Blockchain zu verwenden.
+5. Gehen Sie zu den Smart Contracts und legen Sie die Umgebungsvariablen fest, um die `anvil`-Blockchain zu verwenden.
 
    ```sh
    cd ../../smart-contracts
@@ -986,14 +996,14 @@ Die anfängliche `Accounts`-Struktur.
    echo $VERIFIER_ADDRESS
    ```
 
-7. Stellen Sie den Vertrag `ZkBank` bereit.
+7. Stellen Sie den `ZkBank`-Vertrag bereit.
 
    ```sh
    ZKBANK_ADDRESS=`forge create ZkBank --private-key $ETH_PRIVATE_KEY --broadcast --constructor-args $VERIFIER_ADDRESS 0x199aa62af8c1d562a6ec96e66347bf3240ab2afb5d022c895e6bf6a5e617167b | awk '/Deployed to:/ {print $3}'`
    echo $ZKBANK_ADDRESS
    ```
 
-   Der Wert `0x199..67b` ist der Pedersen-Hash des anfänglichen Zustands von `Accounts`. Wenn Sie diesen anfänglichen Zustand in `server/index.mjs` ändern, können Sie eine Transaktion ausführen, um den anfänglichen Hash zu sehen, der vom Zero-Knowledge-Beweis gemeldet wird.
+   Der Wert `0x199..67b` ist der Pedersen-Hash des Anfangszustands von `Accounts`. Wenn Sie diesen Anfangszustand in `server/index.mjs` ändern, können Sie eine Transaktion ausführen, um den anfänglichen Hash zu sehen, der vom Zero-Knowledge-Beweis gemeldet wird.
 
 8. Starten Sie den Server.
 
@@ -1002,7 +1012,7 @@ Die anfängliche `Accounts`-Struktur.
    npm run start
    ```
 
-9. Führen Sie den Client in einem anderen Befehlszeilenfenster aus.
+9. Führen Sie den Client in einem anderen Befehlszeilenfenster aus, ausgehend vom Repository-Stammverzeichnis.
 
    ```sh
    cd client
@@ -1011,12 +1021,12 @@ Die anfängliche `Accounts`-Struktur.
 
 10. Führen Sie einige Transaktionen aus.
 
-11. Um zu überprüfen, ob sich der Zustand Onchain geändert hat, starten Sie den Serverprozess neu. Sie werden sehen, dass `ZkBank` keine Transaktionen mehr akzeptiert, da der ursprüngliche Hash-Wert in den Transaktionen von dem Onchain gespeicherten Hash-Wert abweicht.
+11. Um zu verifizieren, dass sich der Zustand Onchain geändert hat, starten Sie den Serverprozess neu. Sie werden sehen, dass `ZkBank` keine Transaktionen mehr akzeptiert, da sich der ursprüngliche Hash-Wert in den Transaktionen von dem Onchain gespeicherten Hash-Wert unterscheidet.
 
     Dies ist die Art von Fehler, die erwartet wird.
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -1029,11 +1039,11 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
         address:   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
         function:  processTransaction(bytes _proof, bytes32[] _publicInputs)
         args:                        (0x0000000000000000000000000000000000000000000000042ab5d6d1986846cf00000000000000000000000000000000000000000000000b75c020998797da7800000000000000000000000000000000000000000000000
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-2}
 
-Die Änderungen in dieser Datei beziehen sich hauptsächlich auf die Erstellung des eigentlichen Beweises und dessen Übermittlung Onchain.
+Die Änderungen in dieser Datei beziehen sich hauptsächlich auf die Erstellung des eigentlichen Beweises und dessen Onchain-Übermittlung.
 
 ```js
 import { exec } from 'child_process'
@@ -1042,9 +1052,9 @@ import util from 'util'
 const execPromise = util.promisify(exec)
 ```
 
-Wir müssen [das Barretenberg-Paket](https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg) verwenden, um den eigentlichen Beweis zu erstellen, der Onchain gesendet werden soll. Wir können dieses Paket entweder über die Befehlszeilenschnittstelle (`bb`) oder über die [JavaScript-Bibliothek `bb.js`](https://www.npmjs.com/package/@aztec/bb.js) verwenden. Die JavaScript-Bibliothek ist viel langsamer als die native Ausführung von Code, daher verwenden wir hier [`exec`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback), um die Befehlszeile zu nutzen.
+Wir müssen [das Barretenberg-Paket](https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg) verwenden, um den eigentlichen Beweis zu erstellen, der Onchain gesendet werden soll. Wir können dieses Paket entweder durch Ausführen der Befehlszeilenschnittstelle (`bb`) oder durch Verwendung der [JavaScript-Bibliothek `bb.js`](https://www.npmjs.com/package/@aztec/bb.js) nutzen. Die JavaScript-Bibliothek ist viel langsamer als die native Ausführung von Code, daher verwenden wir hier [`exec`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback), um die Befehlszeile zu nutzen.
 
-Beachten Sie, dass Sie, wenn Sie sich für die Verwendung von `bb.js` entscheiden, eine Version verwenden müssen, die mit der von Ihnen verwendeten Noir-Version kompatibel ist. Zum Zeitpunkt des Schreibens verwendet die aktuelle Noir-Version (1.0.0-beta.11) die `bb.js`-Version 0.87.
+Beachten Sie, dass Sie, wenn Sie sich für die Verwendung von `bb.js` entscheiden, eine Version verwenden müssen, die mit der von Ihnen verwendeten Noir-Version kompatibel ist. Zum Beispiel passen Noir 1.0.0-beta.10 und 1.0.0-beta.11 beide zu `bb` und `bb.js` Version 0.87.
 
 ```js
 const zkBankAddress = process.env.ZKBANK_ADDRESS || "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
@@ -1060,32 +1070,32 @@ const walletClient = createWalletClient({
 })
 ```
 
-Dieser private Schlüssel gehört zu einem der standardmäßig vorfinanzierten Konten in `anvil`. 
+Dieser private Schlüssel ist eines der standardmäßig vorfinanzierten Konten in `anvil`.
 
 ```js
 const generateProof = async (witness, fileID) => {
 ```
 
-Generieren Sie einen Beweis mit der ausführbaren Datei `bb`.
+Einen Beweis mit der ausführbaren Datei `bb` generieren.
 
-```js 
+```js
     const fname = `witness-${fileID}.gz`    
     await fs.writeFile(fname, witness)
 ```
 
-Schreiben Sie den Zeugen in eine Datei.
+Den Zeugen in eine Datei schreiben.
 
 ```js
     await execPromise(`bb prove -b ./noir/target/zkBank.json -w ${fname} -o ${fileID} --oracle_hash keccak --output_format fields`)
 ```
 
-Erstellen Sie nun den eigentlichen Beweis. Dieser Schritt erstellt auch eine Datei mit den öffentlichen Variablen, aber diese benötigen wir nicht. Wir haben diese Variablen bereits von `noir.execute` erhalten.
+Den Beweis tatsächlich erstellen. Dieser Schritt erstellt auch eine Datei mit den öffentlichen Variablen, aber diese benötigen wir nicht. Wir haben diese Variablen bereits von `noir.execute` erhalten.
 
 ```js
     const proof = "0x" + JSON.parse(await fs.readFile(`./${fileID}/proof_fields.json`)).reduce((a,b) => a+b, "").replace(/0x/g, "")
 ```
 
-Der Beweis ist ein JSON-Array von `Field`-Werten, die jeweils als hexadezimaler Wert dargestellt werden. Wir müssen ihn jedoch in der Transaktion als einzelnen `bytes`-Wert senden, den Viem durch einen großen hexadezimalen String darstellt. Hier ändern wir das Format, indem wir alle Werte verketten, alle `0x` entfernen und dann am Ende eines hinzufügen.
+Der Beweis ist ein JSON-Array von `Field`-Werten, die jeweils als hexadezimaler Wert dargestellt werden. Wir müssen ihn jedoch in der Transaktion als einen einzigen `bytes`-Wert senden, den Viem durch einen großen hexadezimalen String darstellt. Hier ändern wir das Format, indem wir alle Werte verketten, alle `0x` entfernen und dann am Ende eines hinzufügen.
 
 ```js
     await execPromise(`rm -r ${fname} ${fileID}`)
@@ -1094,7 +1104,7 @@ Der Beweis ist ein JSON-Array von `Field`-Werten, die jeweils als hexadezimaler 
 }
 ```
 
-Räumen Sie auf und geben Sie den Beweis zurück.
+Aufräumen und den Beweis zurückgeben.
 
 ```js
 const processMessage = async (message, signature) => {
@@ -1111,7 +1121,7 @@ Die öffentlichen Felder müssen ein Array von 32-Byte-Werten sein. Da wir jedoc
     const proof = await generateProof(noirResult.witness, `${fromAddress}-${nonce}`)
 ```
 
-Jede Adresse verwendet jede Nonce nur einmal, sodass wir eine Kombination aus `fromAddress` und `nonce` als eindeutigen Bezeichner für die Zeugendatei und das Ausgabeverzeichnis verwenden können.
+Jede Adresse verwendet jede Nonce nur einmal, sodass wir eine Kombination aus `fromAddress` und `nonce` als eindeutigen Identifikator für die Zeugendatei und das Ausgabeverzeichnis verwenden können.
 
 ```js
     try {
@@ -1127,7 +1137,7 @@ Jede Adresse verwendet jede Nonce nur einmal, sodass wir eine Kombination aus `f
 }
 ```
 
-Senden Sie die Transaktion an die Chain.
+Die Transaktion an die Chain senden.
 
 #### `smart-contracts/src/ZkBank.sol` {#smart-contracts-src-zkbank-sol}
 
@@ -1150,7 +1160,7 @@ contract ZkBank {
     }
 ```
 
-Der Onchain-Code muss zwei Variablen verfolgen: den Verifizierer (ein separater Vertrag, der von `nargo` erstellt wird) und den aktuellen Zustands-Hash.
+Der Onchain-Code muss zwei Variablen verfolgen: den Verifizierer (ein separater Vertrag, der von Barretenbergs `bb write_solidity_verifier` generiert wird) und den aktuellen Zustands-Hash.
 
 ```solidity
     event TransactionProcessed(
@@ -1169,10 +1179,10 @@ Jedes Mal, wenn sich der Zustand ändert, geben wir ein `TransactionProcessed`-E
     ) public {
 ```
 
-Diese Funktion verarbeitet Transaktionen. Sie erhält den Beweis (als `bytes`) und die öffentlichen Eingaben (als `bytes32`-Array) in dem Format, das der Verifizierer benötigt (um die Onchain-Verarbeitung und damit die Gaskosten zu minimieren).
+Diese Funktion verarbeitet Transaktionen. Sie erhält den Beweis (als `bytes`) und die öffentlichen Eingaben (als ein `bytes32`-Array) in dem Format, das der Verifizierer benötigt (um die Onchain-Verarbeitung und damit die Gaskosten zu minimieren).
 
 ```solidity
-        require(_publicInputs[0] == currentStateHash,
+        require(_publicFields[0] == currentStateHash,
             "Wrong old state hash");
 ```
 
@@ -1182,7 +1192,7 @@ Der Zero-Knowledge-Beweis muss belegen, dass die Transaktion von unserem aktuell
         myVerifier.verify(_proof, _publicFields);
 ```
 
-Rufen Sie den Verifizierer-Vertrag auf, um den Zero-Knowledge-Beweis zu verifizieren. Dieser Schritt macht die Transaktion rückgängig, wenn der Zero-Knowledge-Beweis falsch ist.
+Den Verifizierer-Vertrag aufrufen, um den Zero-Knowledge-Beweis zu verifizieren. Dieser Schritt macht die Transaktion rückgängig, wenn der Zero-Knowledge-Beweis falsch ist.
 
 ```solidity
         currentStateHash = _publicFields[1];
@@ -1196,60 +1206,60 @@ Rufen Sie den Verifizierer-Vertrag auf, um den Zero-Knowledge-Beweis zu verifizi
 }
 ```
 
-Wenn alles in Ordnung ist, aktualisieren Sie den Zustands-Hash auf den neuen Wert und geben Sie ein `TransactionProcessed`-Ereignis aus.
+Wenn alles in Ordnung ist, den Zustands-Hash auf den neuen Wert aktualisieren und ein `TransactionProcessed`-Ereignis ausgeben.
 
 ## Missbrauch durch die zentralisierte Komponente {#abuses}
 
-Informationssicherheit besteht aus drei Eigenschaften:
+Informationssicherheit besteht aus drei Attributen:
 
-- _Vertraulichkeit_, Benutzer können keine Informationen lesen, für die sie nicht autorisiert sind.
-- _Integrität_, Informationen können nur von autorisierten Benutzern auf autorisierte Weise geändert werden.
-- _Verfügbarkeit_, autorisierte Benutzer können das System nutzen.
+- _Vertraulichkeit_: Benutzer können keine Informationen lesen, für deren Lektüre sie nicht autorisiert sind.
+- _Integrität_: Informationen können nicht geändert werden, außer durch autorisierte Benutzer auf eine autorisierte Art und Weise.
+- _Verfügbarkeit_: Autorisierte Benutzer können das System nutzen.
 
-In diesem System wird die Integrität durch Zero-Knowledge-Beweise gewährleistet. Die Verfügbarkeit ist viel schwerer zu garantieren, und Vertraulichkeit ist unmöglich, da die Bank den Kontostand jedes Kontos und alle Transaktionen kennen muss. Es gibt keine Möglichkeit, eine Entität, die über Informationen verfügt, daran zu hindern, diese Informationen weiterzugeben.
+In diesem System wird Integrität durch Zero-Knowledge-Beweise gewährleistet. Verfügbarkeit ist viel schwerer zu garantieren, und Vertraulichkeit ist unmöglich, da die Bank den Kontostand jedes Kontos und alle Transaktionen kennen muss. Es gibt keine Möglichkeit zu verhindern, dass eine Entität, die über Informationen verfügt, diese Informationen teilt.
 
 Es könnte möglich sein, eine wirklich vertrauliche Bank mithilfe von [Stealth-Adressen](https://vitalik.eth.limo/general/2023/01/20/stealth.html) zu erstellen, aber das würde den Rahmen dieses Artikels sprengen.
 
 ### Falsche Informationen {#false-info}
 
-Eine Möglichkeit, wie der Server die Integrität verletzen kann, besteht darin, falsche Informationen bereitzustellen, wenn [Daten angefordert werden](https://github.com/qbzzt/250911-zk-bank/blob/03-smart-contracts/server/index.mjs#L278-L291).
+Eine Möglichkeit, wie der Server die Integrität verletzen kann, besteht darin, falsche Informationen bereitzustellen, wenn [Daten angefragt werden](https://github.com/qbzzt/250911-zk-bank/blob/03-smart-contracts/server/index.mjs#L278-L291).
 
-Um dies zu lösen, können wir ein zweites Noir-Programm schreiben, das die Konten als private Eingabe und die Adresse, für die Informationen angefordert werden, als öffentliche Eingabe erhält. Die Ausgabe ist der Kontostand und die Nonce dieser Adresse sowie der Hash der Konten.
+Um dies zu lösen, können wir ein zweites Noir-Programm schreiben, welches die Konten als private Eingabe und die Adresse, für welche die Informationen angefragt werden, als öffentliche Eingabe erhält. Die Ausgabe ist das Guthaben und die Nonce dieser Adresse sowie der Hash der Konten.
 
-Natürlich kann dieser Beweis nicht onchain verifiziert werden, da wir Nonces und Kontostände nicht onchain veröffentlichen wollen. Er kann jedoch durch den Client-Code verifiziert werden, der im Browser ausgeführt wird.
+Natürlich kann dieser Beweis nicht onchain verifiziert werden, da wir keine Nonces und Guthaben onchain veröffentlichen wollen. Er kann jedoch durch den im Browser ausgeführten Client-Code verifiziert werden.
 
-### Erzwungene Transaktionen {#forced-txns}
+### Erzwungene Transaktionen (Forced Transactions) {#forced-txns}
 
-Der übliche Mechanismus zur Gewährleistung der Verfügbarkeit und zur Verhinderung von Zensur auf L2s sind [erzwungene Transaktionen](https://docs.optimism.io/stack/transactions/forced-transaction). Aber erzwungene Transaktionen lassen sich nicht mit Zero-Knowledge-Beweisen kombinieren. Der Server ist die einzige Entität, die Transaktionen verifizieren kann.
+Der übliche Mechanismus zur Sicherstellung der Verfügbarkeit und zur Verhinderung von Zensur auf L2s sind [erzwungene Transaktionen](https://docs.optimism.io/stack/transactions/forced-transaction). Aber erzwungene Transaktionen lassen sich nicht mit Zero-Knowledge-Beweisen kombinieren. Der Server ist die einzige Entität, die Transaktionen verifizieren kann.
 
-Wir können `smart-contracts/src/ZkBank.sol` so modifizieren, dass es erzwungene Transaktionen akzeptiert und den Server daran hindert, den Zustand zu ändern, bis sie verarbeitet sind. Dies macht uns jedoch anfällig für einen einfachen Denial-of-Service-Angriff. Was ist, wenn eine erzwungene Transaktion ungültig und daher unmöglich zu verarbeiten ist?
+Wir können `smart-contracts/src/ZkBank.sol` so modifizieren, dass erzwungene Transaktionen akzeptiert werden, und den Server daran hindern, den Zustand zu ändern, bis sie verarbeitet sind. Dies öffnet jedoch die Tür für einen einfachen Denial-of-Service-Angriff. Was ist, wenn eine erzwungene Transaktion ungültig ist und daher unmöglich verarbeitet werden kann?
 
-Die Lösung besteht darin, einen Zero-Knowledge-Beweis dafür zu haben, dass eine erzwungene Transaktion ungültig ist. Dies gibt dem Server drei Optionen:
+Die Lösung besteht darin, einen Zero-Knowledge-Beweis dafür zu haben, dass eine erzwungene Transaktion ungültig ist. Dies gibt dem Server drei Möglichkeiten:
 
-- Die erzwungene Transaktion verarbeiten und einen Zero-Knowledge-Beweis dafür liefern, dass sie verarbeitet wurde, sowie den neuen Zustands-Hash.
-- Die erzwungene Transaktion ablehnen und dem Vertrag einen Zero-Knowledge-Beweis dafür liefern, dass die Transaktion ungültig ist (unbekannte Adresse, falsche Nonce oder unzureichender Kontostand).
-- Die erzwungene Transaktion ignorieren. Es gibt keine Möglichkeit, den Server zu zwingen, die Transaktion tatsächlich zu verarbeiten, aber das bedeutet, dass das gesamte System nicht verfügbar ist.
+- Verarbeiten der erzwungenen Transaktion, wobei ein Zero-Knowledge-Beweis für ihre Verarbeitung und der neue Zustands-Hash bereitgestellt wird.
+- Ablehnen der erzwungenen Transaktion, und Bereitstellen eines Zero-Knowledge-Beweises für den Vertrag, dass die Transaktion ungültig ist (unbekannte Adresse, falsche Nonce oder unzureichendes Guthaben).
+- Ignorieren der erzwungenen Transaktion. Es gibt keine Möglichkeit, den Server zu zwingen, die Transaktion tatsächlich zu verarbeiten, aber das bedeutet, dass das gesamte System nicht verfügbar ist.
 
-#### Verfügbarkeitskautionen {#avail-bonds}
+#### Verfügbarkeits-Bonds (Availability Bonds) {#avail-bonds}
 
-In einer realen Implementierung gäbe es wahrscheinlich ein Profitmotiv, um den Server am Laufen zu halten. Wir können diesen Anreiz verstärken, indem der Server eine Verfügbarkeitskaution hinterlegt, die jeder verbrennen kann, wenn eine erzwungene Transaktion nicht innerhalb eines bestimmten Zeitraums verarbeitet wird.
+In einer realen Implementierung gäbe es wahrscheinlich ein gewisses Profitmotiv, um den Server am Laufen zu halten. Wir können diesen Anreiz verstärken, indem der Server eine Verfügbarkeits-Kaution (Bond) hinterlegt, die jeder verbrennen kann, wenn eine erzwungene Transaktion nicht innerhalb einer bestimmten Zeitspanne verarbeitet wird.
 
 ### Schlechter Noir-Code {#bad-noir-code}
 
-Normalerweise laden wir den Quellcode in einen [Block-Explorer](https://eth.blockscout.com/address/0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b?tab=contract) hoch, damit die Leute einem Smart Contract vertrauen. Im Falle von Zero-Knowledge-Beweisen ist das jedoch unzureichend.
+Normalerweise laden wir den Quellcode in einen [Block-Explorer](https://eth.blockscout.com/address/0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b?tab=contract) hoch, um das Vertrauen der Leute in einen Smart Contract zu gewinnen. Im Falle von Zero-Knowledge-Beweisen ist das jedoch unzureichend.
 
-`Verifier.sol` enthält den Verifizierungsschlüssel, der eine Funktion des Noir-Programms ist. Dieser Schlüssel sagt uns jedoch nicht, was das Noir-Programm war. Um tatsächlich eine vertrauenswürdige Lösung zu haben, müssen Sie das Noir-Programm (und die Version, die es erstellt hat) hochladen. Andernfalls könnten die Zero-Knowledge-Beweise ein anderes Programm widerspiegeln, eines mit einer Hintertür.
+`Verifier.sol` enthält den Verifizierungsschlüssel, der eine Funktion des Noir-Programms ist. Dieser Schlüssel sagt uns jedoch nicht, wie das Noir-Programm aussah. Um tatsächlich eine vertrauenswürdige Lösung zu haben, müssen Sie das Noir-Programm (und die Version, die es erstellt hat) hochladen. Andernfalls könnten die Zero-Knowledge-Beweise ein anderes Programm widerspiegeln, eines mit einer Hintertür (Backdoor).
 
-Bis Block-Explorer es uns ermöglichen, Noir-Programme hochzuladen und zu verifizieren, sollten Sie dies selbst tun (vorzugsweise auf [IPFS](/developers/tutorials/ipfs-decentralized-ui/)). Dann können erfahrene Benutzer den Quellcode herunterladen, ihn selbst kompilieren, `Verifier.sol` erstellen und verifizieren, dass er mit dem onchain identisch ist.
+Bis Block-Explorer es uns ermöglichen, Noir-Programme hochzuladen und zu verifizieren, sollten Sie es selbst tun (vorzugsweise auf [IPFS](/developers/tutorials/ipfs-decentralized-ui/)). Dann werden erfahrene Benutzer in der Lage sein, den Quellcode herunterzuladen, ihn selbst zu kompilieren, `Verifier.sol` zu erstellen und zu verifizieren, dass dieser mit dem onchain identisch ist.
 
 ## Fazit {#conclusion}
 
-Plasma-artige Anwendungen erfordern eine zentralisierte Komponente als Informationsspeicher. Dies eröffnet potenzielle Schwachstellen, ermöglicht es uns aber im Gegenzug, die Privatsphäre auf eine Art und Weise zu wahren, die auf der Blockchain selbst nicht verfügbar ist. Mit Zero-Knowledge-Beweisen können wir die Integrität sicherstellen und es für den Betreiber der zentralisierten Komponente möglicherweise wirtschaftlich vorteilhaft machen, die Verfügbarkeit aufrechtzuerhalten.
+Anwendungen im Plasma-Stil benötigen eine zentralisierte Komponente zur Informationsspeicherung. Dies eröffnet potenzielle Schwachstellen, ermöglicht es uns aber im Gegenzug, die Privatsphäre auf eine Art und Weise zu wahren, die auf der Blockchain selbst nicht verfügbar ist. Mit Zero-Knowledge-Beweisen können wir die Integrität sicherstellen und es möglicherweise wirtschaftlich vorteilhaft für denjenigen machen, der die zentralisierte Komponente betreibt, um die Verfügbarkeit aufrechtzuerhalten.
 
-[Hier finden Sie weitere meiner Arbeiten](https://cryptodocguy.pro/).
+[Weitere Arbeiten von mir finden Sie hier](https://cryptodocguy.pro/).
 
 ## Danksagungen {#acknowledgements}
 
 - Josh Crites hat einen Entwurf dieses Artikels gelesen und mir bei einem kniffligen Noir-Problem geholfen.
 
-Alle verbleibenden Fehler liegen in meiner Verantwortung.
+Für eventuell verbleibende Fehler bin ich verantwortlich.

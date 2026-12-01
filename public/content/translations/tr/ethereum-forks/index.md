@@ -1,6 +1,6 @@
 ---
-title: Tüm Ethereum çatallanmalarının zaman çizelgesi (2014'ten günümüze)
-description: Önemli kilometre taşları, sürümler ve çatallanmalar dahil olmak üzere Ethereum blokzincirinin tarihi.
+title: "Tüm Ethereum çatallanmalarının zaman çizelgesi (2014'ten günümüze)"
+description: "Önemli kilometre taşları, sürümler ve çatallanmalar dahil olmak üzere Ethereum blokzincirinin tarihi."
 lang: tr
 sidebarDepth: 1
 authors: ["Nixo"]
@@ -86,15 +86,15 @@ Gelecekteki protokol güncellemelerini mi arıyorsunuz? [Ethereum yol haritasın
 
 [Fusaka hakkında daha fazla bilgi](/roadmap/fusaka/)
 
-### Prag-Electra ("Pectra") {#pectra}
+### Prague-Electra ("Pectra") {#pectra}
 
 <NetworkUpgradeSummary name="pectra" />
 
-Prag-Electra ("Pectra") güncellemesi, tüm kullanıcılar, katman 2 ağları, stake edenler ve düğüm operatörleri için deneyimi geliştirmeyi amaçlayan Ethereum protokolünde çeşitli iyileştirmeler içeriyordu.
+Prague-Electra ("Pectra") güncellemesi, tüm kullanıcılar, katman 2 ağları, staker'lar ve düğüm operatörleri için deneyimi geliştirmeyi amaçlayan Ethereum protokolüne yönelik çeşitli iyileştirmeler içeriyordu.
 
-Staking, bileşik doğrulayıcı hesapları ve yürütme çekim adresi kullanılarak stake edilen fonlar üzerinde iyileştirilmiş kontrol ile bir güncelleme aldı. EIP-7251, tek bir doğrulayıcı için maksimum etkin bakiyeyi 2048'e çıkararak stake edenler için sermaye verimliliğini artırdı. EIP-7002, bir yürütme hesabının çıkış yapma veya fonların bir kısmının çekimini yapma dahil olmak üzere doğrulayıcı eylemlerini güvenli bir şekilde tetiklemesini sağlayarak ETH stake edenler için deneyimi iyileştirirken, düğüm operatörleri için hesap verebilirliği güçlendirmeye yardımcı oldu.
+Staking, bileşik doğrulayıcı hesapları ve yürütme çekim adresi kullanılarak stake edilen fonlar üzerinde iyileştirilmiş kontrol ile bir güncelleme aldı. EIP-7251, tek bir doğrulayıcı için maksimum etkin bakiyeyi 2048'e çıkararak staker'lar için sermaye verimliliğini artırdı. EIP-7002, bir yürütme hesabının çıkış yapma veya fonların bir kısmını çekme dahil olmak üzere doğrulayıcı eylemlerini güvenli bir şekilde tetiklemesini sağlayarak ETH staker'ları için deneyimi iyileştirirken, düğüm operatörleri için hesap verebilirliği güçlendirmeye yardımcı oldu.
 
-Güncellemenin diğer kısımları, normal kullanıcılar için deneyimi iyileştirmeye odaklandı. EIP-7702, akıllı sözleşme olmayan normal bir hesabın ([EOA](/glossary/#eoa)) akıllı sözleşmeye benzer şekilde kod yürütme yeteneğini getirdi. Bu, geleneksel Ethereum hesapları için işlemleri toplu işleme, gaz sponsorluğu, alternatif kimlik doğrulama, programlanabilir harcama kontrolleri, hesap kurtarma mekanizmaları ve daha fazlası gibi sınırsız yeni işlevlerin kilidini açtı.
+Güncellemenin diğer kısımları normal kullanıcılar için deneyimi iyileştirmeye odaklandı. EIP-7702, normal bir akıllı sözleşme olmayan hesabın ([EOA](/glossary/#eoa)) bir akıllı sözleşmeye benzer şekilde kod yürütme yeteneğini getirdi. Bu, geleneksel Ethereum hesapları için işlem toplu işleme, gaz sponsorluğu, alternatif kimlik doğrulama, programlanabilir harcama kontrolleri, hesap kurtarma mekanizmaları ve daha fazlası gibi sınırsız yeni işlevlerin kilidini açtı.
 
 <ExpandableCard title="Pectra EIP'leri" contentPreview="Bu güncellemeye dahil edilen resmi iyileştirmeler.">
 
@@ -104,7 +104,7 @@ Daha iyi kullanıcı deneyimi:
   <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOA hesap kodunu ayarla</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>Blob işlem kapasitesi artışı</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>Çağrı verisi maliyetini artır</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL yapılandırma dosyalarına blob takvimi ekle</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL yapılandırma dosyalarına blob programı ekle</em></li>
 </ul>
 
 Daha iyi staking deneyimi:
@@ -113,7 +113,7 @@ Daha iyi staking deneyimi:
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em><code>MAX_EFFECTIVE_BALANCE</code> değerini artır</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Yürütme katmanı tarafından tetiklenebilir çıkışlar</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Genel amaçlı yürütme katmanı istekleri</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>Zincir içi doğrulayıcı depozitoları sağla</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>Doğrulayıcı depozitolarını zincir içi sağla</em></li>
 </ul>
 
 Protokol verimliliği ve güvenlik iyileştirmeleri:
@@ -126,10 +126,9 @@ Protokol verimliliği ve güvenlik iyileştirmeleri:
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [Pectra staking deneyimini nasıl geliştirecek](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [Electra güncelleme spesifikasyonlarını okuyun](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
-- [Prag-Electra ("Pectra") SSS](/roadmap/pectra/)
+- [Electra güncellemesi spesifikasyonlarını okuyun](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
+- [Prague-Electra ("Pectra") SSS](/roadmap/pectra/)
 
 <Divider />
 
@@ -161,7 +160,7 @@ Kankun güncellemesi, Deneb mutabakat güncellemeleriyle birlikte Ethereum'un ö
 - [Katman 2 toplamaları](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Kankun güncellemesi spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Kankun güncellemesi spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Deneb özeti {#deneb-summary}
 
@@ -210,7 +209,7 @@ EIP-7514, doğrulayıcıların ağa katılabileceği "dalgalanma" oranını dön
 
 </ExpandableCard>
 
-- [Şanghay güncelleme spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Şanghay güncelleme spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella özeti {#capella-summary}
 
@@ -235,7 +234,7 @@ Güncelleme ayrıca, mevcut ödül ödemeleri veya tam çekim işlemleri için D
 
 Paris güncellemesi, İş Kanıtı (PoW) blokzincirinin 58750000000000000000000 değerindeki [terminal toplam zorluk](/glossary/#terminal-total-difficulty) seviyesini geçmesiyle tetiklendi. Bu durum 15 Eylül 2022'de 15537393 numaralı blokta gerçekleşti ve bir sonraki blokta Paris güncellemesini tetikledi. Paris, [Birleşme](/roadmap/merge/) geçişiydi; en önemli özelliği [İş Kanıtı (PoW)](/developers/docs/consensus-mechanisms/pow) madencilik algoritmasını ve ilgili mutabakat mantığını kapatıp yerine [Hisse Kanıtı (PoS)](/developers/docs/consensus-mechanisms/pos) sistemini devreye almasıydı. Paris'in kendisi, [yürütme istemcilerine](/developers/docs/nodes-and-clients/#execution-clients) yönelik (mutabakat katmanındaki Bellatrix'e eşdeğer) bir güncellemeydi ve bağlı oldukları [mutabakat istemcilerinden](/developers/docs/nodes-and-clients/#consensus-clients) talimat almalarını sağladı. Bu, topluca [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) olarak bilinen yeni bir dizi dahili API yönteminin etkinleştirilmesini gerektirdi. Bu, tartışmasız [Homestead](#homestead)'ten bu yana Ethereum tarihindeki en önemli güncellemeydi!
 
-- [Paris güncellemesi spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Paris güncellemesi spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="Paris EIP'leri" contentPreview="Bu güncellemeye dahil edilen resmi iyileştirmeler.">
 
@@ -327,7 +326,7 @@ Altair, kesin bir yayınlanma zamanına sahip olan ilk büyük ağ güncellemesi
 
 #### Özet {#london-summary}
 
-London güncellemesi, işlem ücreti piyasasında reform yapan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'u, gaz iadelerinin nasıl ele alındığına dair değişiklikleri ve [Buz Devri](/glossary/#ice-age) programını tanıttı.
+London güncellemesi, işlem ücreti piyasasında reform yapan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'u, gaz iadelerinin nasıl ele alındığına dair değişiklikleri ve [Buz Devri](/glossary/#difficulty-bomb) programını tanıttı.
 
 #### London Güncellemesi / EIP-1559 neydi? {#eip-1559}
 
@@ -343,7 +342,7 @@ London Güncellemesinde [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'un u
 
 Bu video EIP-1559'u ve getirdiği faydaları açıklamaktadır: [EIP-1559 Açıklaması](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Bir merkeziyetsiz uygulama (dapp) geliştiricisi misiniz? Kütüphanelerinizi ve araçlarınızı güncellediğinizden emin olun.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Bir merkeziyetsiz uygulama (dapp) geliştiricisi misiniz? Kütüphanelerinizi ve araçlarınızı güncellediğinizden emin olun.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Ethereum Vakfı duyurusunu okuyun](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders'ın açıklamasını okuyun](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

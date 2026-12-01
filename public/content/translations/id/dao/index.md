@@ -1,7 +1,7 @@
 ---
 title: Apa itu DAO?
 metaTitle: Apa itu DAO? | Organisasi Otonom Terdesentralisasi
-description: Gambaran umum tentang DAO di Ethereum
+description: Apa itu DAO? Pelajari bagaimana organisasi otonom terdesentralisasi menggunakan kontrak pintar dan token untuk membuat keputusan dan mengelola dana bersama di Ethereum.
 lang: id
 template: use-cases
 sidebarDepth: 2
@@ -135,18 +135,16 @@ _Biasanya digunakan untuk pengembangan terdesentralisasi dan tata kelola protoko
 
 ### Memulai DAO {#start-a-dao}
 
-- [Buat DAO dengan DAOHaus](https://app.daohaus.club/summon)
+- [Panggil DAO dengan DAOHaus](https://app.daohaus.club/summon)
 - [Mulai Governor DAO dengan Tally](https://www.tally.xyz/get-started)
 - [Buat DAO yang didukung Aragon](https://aragon.org/product)
-- [Mulai sebuah colony](https://colony.io/)
-- [Buat DAO dengan konsensus holografik DAOstack](https://alchemy.daostack.io/daos/create)
+- [Mulai colony](https://colony.io/)
 - [Luncurkan DAO dengan DeGov Launcher](https://docs.degov.ai/integration/deploy)
-
 ## Bacaan lebih lanjut {#further-reading}
 
 ### Artikel DAO {#dao-articles}
 
-- [Apa itu DAO?](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [Apa itu DAO?](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [House of DAOs](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [Apa itu DAO dan apa fungsinya?](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [Cara Memulai Komunitas Digital yang Didukung DAO](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

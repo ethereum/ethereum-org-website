@@ -1,6 +1,6 @@
 ---
 title: Ethereum Whitepaper
-description: Ein Einführungspapier zu Ethereum, das 2013 vor seinem Start veröffentlicht wurde.
+description: "Ein Einführungspapier zu Ethereum, das 2013 vor seinem Start veröffentlicht wurde."
 lang: de
 sidebarDepth: 2
 hideEditButton: true
@@ -13,19 +13,19 @@ _Obwohl es schon einige Jahre alt ist, behalten wir das ursprüngliche Papier un
 
 ## Eine Plattform der nächsten Generation für Smart Contracts und dezentrale Anwendungen {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Satoshi Nakamotos Entwicklung von Bitcoin im Jahr 2009 wurde oft als radikale Entwicklung im Bereich Geld und Währung gefeiert, da es das erste Beispiel für einen digitalen Vermögenswert ist, der gleichzeitig keine Deckung oder "[inneren Wert](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" und keinen zentralen Emittenten oder Kontrolleur hat. Ein anderer, wohl noch wichtigerer Teil des Bitcoin-Experiments ist jedoch die zugrunde liegende Blockchain-Technologie als Werkzeug für verteilten Konsens, und die Aufmerksamkeit verlagert sich zunehmend auf diesen anderen Aspekt von Bitcoin. Häufig genannte alternative Anwendungen der Blockchain-Technologie umfassen die Nutzung von digitalen Vermögenswerten auf der Blockchain zur Darstellung benutzerdefinierter Währungen und Finanzinstrumente ("[Colored Coins](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), das Eigentum an einem zugrunde liegenden physischen Gerät ("[Smart Property](https://en.bitcoin.it/wiki/Smart_Property)"), nicht-fungible Vermögenswerte wie Domainnamen ("[Namecoin](http://namecoin.org)") sowie komplexere Anwendungen, bei denen digitale Vermögenswerte direkt durch ein Stück Code gesteuert werden, das beliebige Regeln implementiert ("[Smart Contracts](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)"), oder sogar Blockchain-basierte "[dezentrale autonome Organisationen](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAOs). Was Ethereum bieten möchte, ist eine Blockchain mit einer integrierten, vollwertigen, Turing-vollständigen Programmiersprache, mit der "Verträge" erstellt werden können, die dazu dienen, beliebige Zustandsübergangsfunktionen zu kodieren. Dies ermöglicht es Benutzern, jedes der oben beschriebenen Systeme sowie viele andere, die wir uns noch nicht vorgestellt haben, zu erstellen, indem sie einfach die Logik in ein paar Zeilen Code schreiben.
+Satoshi Nakamotos Entwicklung von Bitcoin im Jahr 2009 wurde oft als radikale Entwicklung im Bereich Geld und Währung gefeiert, da es das erste Beispiel für einen digitalen Vermögenswert ist, der gleichzeitig keine Deckung oder "[inneren Wert](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" und keinen zentralen Emittenten oder Kontrolleur hat. Ein anderer, wohl noch wichtigerer Teil des Bitcoin-Experiments ist jedoch die zugrunde liegende Blockchain-Technologie als Werkzeug für verteilten Konsens, und die Aufmerksamkeit verlagert sich zunehmend auf diesen anderen Aspekt von Bitcoin. Häufig genannte alternative Anwendungen der Blockchain-Technologie umfassen die Nutzung von digitalen Vermögenswerten auf der Blockchain zur Darstellung benutzerdefinierter Währungen und Finanzinstrumente ("[Colored Coins](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), das Eigentum an einem zugrunde liegenden physischen Gerät ("[Smart Property](https://en.bitcoin.it/wiki/Smart_Property)"), nicht-fungible Vermögenswerte wie Domainnamen ("[Namecoin](http://namecoin.org)") sowie komplexere Anwendungen, bei denen digitale Vermögenswerte direkt durch ein Stück Code gesteuert werden, das beliebige Regeln implementiert ("[Smart Contracts](https://nakamotoinstitute.org/smart-contracts/)"), oder sogar Blockchain-basierte "[dezentrale autonome Organisationen](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAOs). Was Ethereum bieten möchte, ist eine Blockchain mit einer integrierten, vollwertigen, Turing-vollständigen Programmiersprache, mit der "Verträge" erstellt werden können, die dazu dienen, beliebige Zustandsübergangsfunktionen zu kodieren. Dies ermöglicht es Benutzern, jedes der oben beschriebenen Systeme sowie viele andere, die wir uns noch nicht vorgestellt haben, zu erstellen, indem sie einfach die Logik in ein paar Zeilen Code schreiben.
 
 ## Einführung in Bitcoin und bestehende Konzepte {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Geschichte {#history}
 
-Das Konzept einer dezentralen digitalen Währung sowie alternativer Anwendungen wie Eigentumsregister gibt es schon seit Jahrzehnten. Die anonymen E-Cash-Protokolle der 1980er und 1990er Jahre, die sich meist auf eine kryptographische Primitive namens Chaum'sches Blinding stützten, boten eine Währung mit einem hohen Maß an Privatsphäre, aber die Protokolle konnten sich größtenteils nicht durchsetzen, da sie auf einen zentralisierten Vermittler angewiesen waren. Im Jahr 1998 wurde Wei Dais [b-money](http://www.weidai.com/bmoney.txt) zum ersten Vorschlag, der die Idee einführte, Geld durch das Lösen von Rechenrätseln sowie durch dezentralen Konsens zu schaffen, aber der Vorschlag enthielt kaum Details darüber, wie ein dezentraler Konsens tatsächlich implementiert werden könnte. Im Jahr 2005 stellte Hal Finney das Konzept der „[wiederverwendbaren Proofs-of-Work](https://nakamotoinstitute.org/finney/rpow/)“ vor, ein System, das Ideen von b-money zusammen mit Adam Backs rechenintensiven Hashcash-Rätseln nutzt, um ein Konzept für eine Kryptowährung zu schaffen, das jedoch erneut hinter dem Ideal zurückblieb, da es sich auf Trusted Computing als Backend verließ. Im Jahr 2009 wurde erstmals eine dezentrale Währung in der Praxis von Satoshi Nakamoto implementiert, die etablierte Primitiven zur Verwaltung von Eigentum durch Kryptographie mit öffentlichen Schlüsseln mit einem Konsensalgorithmus kombinierte, um nachzuverfolgen, wem Coins gehören, bekannt als „Proof-of-Work (PoW)“.
+Das Konzept einer dezentralen digitalen Währung sowie alternativer Anwendungen wie Eigentumsregister gibt es schon seit Jahrzehnten. Die anonymen E-Cash-Protokolle der 1980er und 1990er Jahre, die sich meist auf eine kryptographische Primitive namens Chaum'sches Blinding stützten, boten eine Währung mit einem hohen Maß an Privatsphäre, aber die Protokolle konnten sich größtenteils nicht durchsetzen, da sie auf einen zentralisierten Vermittler angewiesen waren. Im Jahr 1998 wurde Wei Dais [b-money](https://nakamotoinstitute.org/b-money/) zum ersten Vorschlag, der die Idee einführte, Geld durch das Lösen von Rechenrätseln sowie durch dezentralen Konsens zu schaffen, aber der Vorschlag enthielt kaum Details darüber, wie ein dezentraler Konsens tatsächlich implementiert werden könnte. Im Jahr 2005 stellte Hal Finney das Konzept der „[wiederverwendbaren Proofs-of-Work](https://nakamotoinstitute.org/finney/rpow/)“ vor, ein System, das Ideen von b-money zusammen mit Adam Backs rechenintensiven Hashcash-Rätseln nutzt, um ein Konzept für eine Kryptowährung zu schaffen, das jedoch erneut hinter dem Ideal zurückblieb, da es sich auf Trusted Computing als Backend verließ. Im Jahr 2009 wurde erstmals eine dezentrale Währung in der Praxis von Satoshi Nakamoto implementiert, die etablierte Primitiven zur Verwaltung von Eigentum durch Kryptographie mit öffentlichen Schlüsseln mit einem Konsensalgorithmus kombinierte, um nachzuverfolgen, wem Coins gehören, bekannt als „Proof-of-Work (PoW)“.
 
 Der Mechanismus hinter Proof-of-Work war ein Durchbruch in diesem Bereich, da er gleichzeitig zwei Probleme löste. Erstens bot er einen einfachen und mäßig effektiven Konsensalgorithmus, der es den Knoten im Netzwerk ermöglichte, sich kollektiv auf eine Reihe von kanonischen Aktualisierungen für den Zustand des Bitcoin-Ledgers zu einigen. Zweitens bot er einen Mechanismus, der einen freien Eintritt in den Konsensprozess ermöglichte und das politische Problem löste, wer den Konsens beeinflussen darf, während er gleichzeitig Sybil-Angriffe verhinderte. Dies geschieht, indem eine formale Teilnahmebarriere, wie die Anforderung, als eindeutige Entität auf einer bestimmten Liste registriert zu sein, durch eine wirtschaftliche Barriere ersetzt wird – das Gewicht eines einzelnen Knotens im Konsensabstimmungsprozess ist direkt proportional zur Rechenleistung, die der Knoten einbringt. Seitdem wurde ein alternativer Ansatz namens _Proof-of-Stake (PoS)_ vorgeschlagen, bei dem das Gewicht eines Knotens proportional zu seinen Währungsbeständen und nicht zu seinen Rechenressourcen berechnet wird; die Diskussion über die relativen Vorzüge der beiden Ansätze würde den Rahmen dieses Whitepapers sprengen, aber es sollte angemerkt werden, dass beide Ansätze als Rückgrat einer Kryptowährung dienen können.
 
 ### Bitcoin als Zustandsübergangssystem {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Ethereum-Zustandsübergang](./ethereum-state-transition.png)
 
 Aus technischer Sicht kann das Ledger einer Kryptowährung wie Bitcoin als ein Zustandsübergangssystem betrachtet werden, bei dem es einen „Zustand“ gibt, der aus dem Eigentumsstatus aller existierenden Bitcoins besteht, und eine „Zustandsübergangsfunktion“, die einen Zustand und eine Transaktion aufnimmt und einen neuen Zustand als Ergebnis ausgibt. In einem Standard-Bankensystem ist der Zustand beispielsweise eine Bilanz, eine Transaktion ist eine Anfrage, $X von A nach B zu verschieben, und die Zustandsübergangsfunktion reduziert den Wert auf As Konto um $X und erhöht den Wert auf Bs Konto um $X. Wenn As Konto von vornherein weniger als $X aufweist, gibt die Zustandsübergangsfunktion einen Fehler zurück. Daher kann man formal definieren:
 
@@ -73,7 +73,7 @@ Die erste Hälfte des ersten Schritts verhindert, dass Transaktionssender Coins 
 
 ### Mining {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Ethereum-Blöcke](./ethereum-blocks.png)
 
 Wenn wir Zugang zu einem vertrauenswürdigen zentralisierten Dienst hätten, wäre dieses System trivial zu implementieren; es könnte einfach genau wie beschrieben programmiert werden, wobei die Festplatte eines zentralisierten Servers verwendet wird, um den Zustand nachzuverfolgen. Mit Bitcoin versuchen wir jedoch, ein dezentrales Währungssystem aufzubauen, daher müssen wir das Zustandstransaktionssystem mit einem Konsenssystem kombinieren, um sicherzustellen, dass sich alle über die Reihenfolge der Transaktionen einig sind. Der dezentrale Konsensprozess von Bitcoin erfordert, dass Knoten im Netzwerk kontinuierlich versuchen, Pakete von Transaktionen zu produzieren, die „Blöcke“ genannt werden. Das Netzwerk soll etwa alle zehn Minuten einen Block produzieren, wobei jeder Block einen Zeitstempel, eine Nonce, einen Verweis auf (d. h. den Hash von) den vorherigen Block und eine Liste aller Transaktionen enthält, die seit dem vorherigen Block stattgefunden haben. Im Laufe der Zeit entsteht so eine persistente, stetig wachsende „Blockchain“, die sich ständig aktualisiert, um den neuesten Zustand des Bitcoin-Ledgers darzustellen.
 
@@ -186,7 +186,7 @@ Beachten Sie, dass die durch eine Transaktion oder einen Vertrag zugewiesene Gas
 
 ### Ethereum-Zustandsübergangsfunktion {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Ether-Zustandsübergang](./ether-state-transition.png)
 
 Die Ethereum-Zustandsübergangsfunktion `APPLY(S,TX) -> S'` kann wie folgt definiert werden:
 
@@ -231,7 +231,7 @@ Das formale Ausführungsmodell von EVM-Code ist überraschend einfach. Während 
 
 ### Blockchain und Mining {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagramm zur Blockanwendung bei Ethereum](./ethereum-apply-block-diagram.png)
 
 Die Ethereum-Blockchain ist der Bitcoin-Blockchain in vielerlei Hinsicht ähnlich, weist jedoch einige Unterschiede auf. Der Hauptunterschied zwischen Ethereum und Bitcoin in Bezug auf die Blockchain-Architektur besteht darin, dass Ethereum-Blöcke im Gegensatz zu Bitcoin eine Kopie sowohl der Transaktionsliste als auch des aktuellsten Zustands enthalten. Abgesehen davon werden auch zwei weitere Werte, die Blocknummer und die Schwierigkeit, im Block gespeichert. Der grundlegende Algorithmus zur Blockvalidierung in Ethereum sieht wie folgt aus:
 
@@ -449,7 +449,7 @@ Das Emissionsmodell wird wie folgt aussehen:
 
 #### Langfristige Wachstumsrate des Angebots (Prozent) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Ethereum-Inflation](./ethereum-inflation.png)
 
 _Trotz der linearen Währungsemission tendiert die Wachstumsrate des Angebots im Laufe der Zeit, genau wie bei Bitcoin, dennoch gegen null._
 
@@ -496,7 +496,7 @@ Das Konzept einer beliebigen Zustandsübergangsfunktion, wie es durch das Ethere
 1. [Intrinsischer Wert](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Smart Property](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Smart Contracts](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Wiederverwendbare Proofs-of-Work](https://nakamotoinstitute.org/finney/rpow/)
 6. [Sichere Eigentumstitel mit Eigentümerautorität](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Bitcoin-Whitepaper](https://bitcoin.org/bitcoin.pdf)
@@ -509,7 +509,7 @@ Das Konzept einer beliebigen Zustandsübergangsfunktion, wie es durch das Ethere
 14. [Merkle-Bäume](https://wikipedia.org/wiki/Merkle_tree)
 15. [Patricia-Bäume](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ und autonome Agenten, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ und autonome Agenten, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn über Smart Property auf dem Turing Festival](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [Ethereum RLP](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Ethereum Merkle-Patricia-Bäume](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

@@ -1,7 +1,7 @@
 ---
-title: Cómo crear una cuenta de Ethereum
-metaTitle: Cómo "crear" una cuenta de Ethereum
-description: Una guía paso a paso sobre la creación de una cuenta de Ethereum usando una billetera.
+title: "Cómo crear una cuenta de Ethereum"
+metaTitle: "Cómo \"crear\" una cuenta de Ethereum"
+description: "Una guía paso a paso para crear una cuenta de Ethereum: elige una billetera, haz una copia de seguridad de tu frase de recuperación de forma segura y obtén tu primera dirección de Ethereum."
 lang: es
 ---
 
@@ -20,7 +20,7 @@ Una billetera es una aplicación que te ayuda a administrar tu cuenta de Ethereu
 
 Si eres nuevo, puedes seleccionar el filtro "Nuevo en cripto" en la página "buscar una billetera" para identificar las billeteras que deberían incluir todas las características necesarias adecuadas para principiantes.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Selección de filtro en la página 'buscar una billetera'](./wallet-box.png)
 
 También hay otros filtros de perfil para satisfacer tus necesidades. Estos son ejemplos de billeteras de uso común; debes hacer tu propia investigación antes de confiar en cualquier software.
 

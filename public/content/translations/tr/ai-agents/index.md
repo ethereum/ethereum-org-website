@@ -1,11 +1,11 @@
 ---
 title: "Yapay zeka ajanları"
 metaTitle: "Yapay zeka ajanları | Ethereum'da yapay zeka ajanları"
-description: "Ethereum'daki yapay zeka ajanlarına genel bir bakış"
+description: "Ethereum'daki yapay zeka ajanları nedir? Otonom ajanların nasıl varlık tuttuğunu, alım satım yaptığını, DeFi kullandığını ve birbirlerine zincir içi ödeme yaptığını, ayrıca dikkat edilmesi gereken riskleri öğrenin."
 lang: tr
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "Terminal masasında toplanmış insanlar"
 summaryPoints:
   - "Blokzincir ile etkileşime giren ve bağımsız olarak alım satım yapan yapay zeka"

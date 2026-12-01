@@ -1,7 +1,7 @@
 ---
 title: Wie man ein Ethereum-Konto erstellt
 metaTitle: Wie man ein Ethereum-Konto "erstellt"
-description: Eine Schritt-für-Schritt-Anleitung zur Erstellung eines Ethereum-Kontos mit einer Wallet.
+description: "Eine Schritt-für-Schritt-Anleitung zur Erstellung eines Ethereum-Kontos: Wählen Sie eine Wallet, sichern Sie Ihre Wiederherstellungsphrase und erhalten Sie Ihre erste Ethereum-Adresse."
 lang: de
 ---
 
@@ -20,7 +20,7 @@ Eine Wallet ist eine App, die Ihnen hilft, Ihr Ethereum-Konto zu verwalten. Es s
 
 Wenn Sie neu sind, können Sie auf der Seite "Finde eine Wallet" den Filter „Neu bei Krypto“ auswählen, um Wallets zu finden, die alle notwendigen Funktionen für Anfänger enthalten sollten.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Filterauswahl auf der Seite 'Finde eine Wallet'](./wallet-box.png)
 
 Es gibt auch andere Profilfilter, um Ihren Bedürfnissen gerecht zu werden. Dies sind Beispiele für häufig verwendete Wallets – Sie sollten Ihre eigenen Recherchen anstellen, bevor Sie einer Software vertrauen.
 

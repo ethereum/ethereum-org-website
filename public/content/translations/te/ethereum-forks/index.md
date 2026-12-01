@@ -1,6 +1,6 @@
 ---
-title: అన్ని ఎథీరియం ఫోర్క్‌ల కాలక్రమం (2014 నుండి ఇప్పటి వరకు)
-description: ప్రధాన మైలురాళ్లు, విడుదలలు మరియు ఫోర్క్‌లతో సహా ఎథీరియం బ్లాక్‌చైన్ చరిత్ర.
+title: "అన్ని ఎథీరియం ఫోర్క్‌ల కాలక్రమం (2014 నుండి ఇప్పటి వరకు)"
+description: "ప్రధాన మైలురాళ్లు, విడుదలలు మరియు ఫోర్క్‌లతో సహా ఎథీరియం బ్లాక్‌చైన్ చరిత్ర."
 lang: te
 sidebarDepth: 1
 authors: ["నిక్సో"]
@@ -90,46 +90,45 @@ authors: ["నిక్సో"]
 
 <NetworkUpgradeSummary name="pectra" />
 
-ప్రేగ్-ఎలెక్ట్రా ("పెక్ట్రా") నవీకరణలో వినియోగదారులందరికీ, లేయర్ 2 (l2) నెట్‌వర్క్‌లకు, స్టేకర్లకు మరియు నోడ్ ఆపరేటర్లకు అనుభవాన్ని మెరుగుపరచడం లక్ష్యంగా ఎథీరియం ప్రోటోకాల్‌కు అనేక మెరుగుదలలు చేర్చబడ్డాయి.
+ప్రేగ్-ఎలెక్ట్రా ("పెక్ట్రా") నవీకరణలో ఎథీరియం ప్రోటోకాల్‌కు అనేక మెరుగుదలలు ఉన్నాయి, ఇవి వినియోగదారులందరికీ, లేయర్ 2 (L2) నెట్‌వర్క్‌లకు, స్టేకర్లకు మరియు నోడ్ ఆపరేటర్లకు అనుభవాన్ని మెరుగుపరచడం లక్ష్యంగా పెట్టుకున్నాయి.
 
-కాంపౌండింగ్ ధృవీకర్త ఖాతాలతో స్టేకింగ్ ఒక నవీకరణను పొందింది మరియు అమలు ఉపసంహరణ చిరునామాను ఉపయోగించి స్టేక్ చేసిన నిధులపై మెరుగైన నియంత్రణను పొందింది. EIP-7251 ఒకే ధృవీకర్త కోసం గరిష్ట ప్రభావవంతమైన నిల్వను 2048కి పెంచింది, స్టేకర్లకు మూలధన సామర్థ్యాన్ని మెరుగుపరుస్తుంది. EIP-7002 ఒక అమలు ఖాతాను సురక్షితంగా ధృవీకర్త చర్యలను ప్రేరేపించడానికి అనుమతించింది, ఇందులో నిష్క్రమణ లేదా నిధులలో కొంత భాగాన్ని ఉపసంహరించుకోవడం వంటివి ఉన్నాయి, ఇది ETH స్టేకర్ల అనుభవాన్ని మెరుగుపరుస్తుంది, అదే సమయంలో నోడ్ ఆపరేటర్లకు జవాబుదారీతనాన్ని బలోపేతం చేయడంలో సహాయపడుతుంది.
+కంపౌండింగ్ ధృవీకర్త ఖాతాలతో స్టేకింగ్ నవీకరణను పొందింది మరియు అమలు ఉపసంహరణ చిరునామాను ఉపయోగించి స్టేక్ చేసిన నిధులపై మెరుగైన నియంత్రణను పొందింది. EIP-7251 ఒకే ధృవీకర్త కోసం గరిష్ట ప్రభావవంతమైన నిల్వను 2048కి పెంచింది, ఇది స్టేకర్లకు మూలధన సామర్థ్యాన్ని మెరుగుపరుస్తుంది. EIP-7002 అమలు ఖాతాను సురక్షితంగా ధృవీకర్త చర్యలను ప్రేరేపించడానికి అనుమతించింది, ఇందులో నిష్క్రమణ లేదా నిధులలో కొంత భాగాన్ని ఉపసంహరించుకోవడం వంటివి ఉన్నాయి, ఇది ETH స్టేకర్లకు అనుభవాన్ని మెరుగుపరుస్తుంది, అదే సమయంలో నోడ్ ఆపరేటర్లకు జవాబుదారీతనాన్ని బలోపేతం చేయడంలో సహాయపడుతుంది.
 
-నవీకరణలోని ఇతర భాగాలు సాధారణ వినియోగదారుల అనుభవాన్ని మెరుగుపరచడంపై దృష్టి సారించాయి. EIP-7702 సాధారణ నాన్-స్మార్ట్-కాంట్రాక్ట్ ఖాతా ([EOA](/glossary/#eoa)) స్మార్ట్ కాంట్రాక్ట్ మాదిరిగానే కోడ్‌ను అమలు చేసే సామర్థ్యాన్ని తీసుకువచ్చింది. ఇది సాంప్రదాయ ఎథీరియం ఖాతాల కోసం లావాదేవీ బ్యాచింగ్, గ్యాస్ స్పాన్సర్‌షిప్, ప్రత్యామ్నాయ ప్రామాణీకరణ, ప్రోగ్రామబుల్ వ్యయ నియంత్రణలు, ఖాతా పునరుద్ధరణ యంత్రాంగాలు మరియు మరిన్నింటి వంటి అపరిమితమైన కొత్త కార్యాచరణను అన్‌లాక్ చేసింది.
+నవీకరణలోని ఇతర భాగాలు సాధారణ వినియోగదారుల అనుభవాన్ని మెరుగుపరచడంపై దృష్టి సారించాయి. EIP-7702 సాధారణ స్మార్ట్ కాంట్రాక్ట్ కాని ఖాతాకు ([EOA](/glossary/#eoa)) స్మార్ట్ కాంట్రాక్ట్ లాంటి కోడ్‌ను అమలు చేసే సామర్థ్యాన్ని తీసుకువచ్చింది. ఇది సాంప్రదాయ ఎథీరియం ఖాతాల కోసం లావాదేవీ బ్యాచింగ్, గ్యాస్ స్పాన్సర్‌షిప్, ప్రత్యామ్నాయ ప్రామాణీకరణ, ప్రోగ్రామబుల్ వ్యయ నియంత్రణలు, ఖాతా పునరుద్ధరణ యంత్రాంగాలు మరియు మరిన్నింటి వంటి అపరిమితమైన కొత్త కార్యాచరణను అన్‌లాక్ చేసింది.
 
 <ExpandableCard title="పెక్ట్రా EIPలు" contentPreview="ఈ నవీకరణలో చేర్చబడిన అధికారిక మెరుగుదలలు.">
 
 మెరుగైన వినియోగదారు అనుభవం:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOA ఖాతా కోడ్‌ను సెట్ చేయండి</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOA ఖాతా కోడ్‌ను సెట్ చేయడం</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>బ్లాబ్ లావాదేవీల సామర్థ్యం పెంపు</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>కాల్ డేటా ఖర్చు పెంపు</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL కాన్ఫిగరేషన్ ఫైల్‌లకు బ్లాబ్ షెడ్యూల్‌ను జోడించండి</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>కాల్ డేటా ఖర్చును పెంచడం</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL కాన్ఫిగరేషన్ ఫైల్‌లకు బ్లాబ్ షెడ్యూల్‌ను జోడించడం</em></li>
 </ul>
 
 మెరుగైన స్టేకింగ్ అనుభవం:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em><code>MAX_EFFECTIVE_BALANCE</code>ని పెంచండి</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>అమలు పొర ద్వారా ప్రేరేపించగల నిష్క్రమణలు</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em><code>MAX_EFFECTIVE_BALANCE</code>ను పెంచడం</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>అమలు పొర ప్రేరేపించగల నిష్క్రమణలు</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>సాధారణ ప్రయోజన అమలు పొర అభ్యర్థనలు</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>ఆన్‌చైన్‌లో ధృవీకర్త డిపాజిట్లను సరఫరా చేయండి</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>ఆన్‌చైన్‌లో ధృవీకర్త డిపాజిట్లను సరఫరా చేయడం</em></li>
 </ul>
 
 ప్రోటోకాల్ సామర్థ్యం మరియు భద్రతా మెరుగుదలలు:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>BLS12-381 కర్వ్ ఆపరేషన్ల కోసం ప్రీకంపైల్</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>చారిత్రక బ్లాక్ హాష్‌లను స్థితిలో సేవ్ చేయండి</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>కమిటీ సూచికను ధృవీకరణ వెలుపలికి తరలించండి</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>BLS12-381 వక్రరేఖ కార్యకలాపాల కోసం ప్రీకంపైల్</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>చారిత్రక బ్లాక్ హాష్‌లను స్థితిలో సేవ్ చేయడం</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>కమిటీ సూచికను ధృవీకరణ వెలుపలికి తరలించడం</em></li>
 </ul>
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [పెక్ట్రా స్టేకింగ్ అనుభవాన్ని ఎలా మెరుగుపరుస్తుంది](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [ఎలెక్ట్రా నవీకరణ స్పెసిఫికేషన్‌లను చదవండి](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
-- [ప్రేగ్-ఎలెక్ట్రా ("పెక్ట్రా") తరచుగా అడిగే ప్రశ్నలు (FAQ)](/roadmap/pectra/)
+- [ప్రేగ్-ఎలెక్ట్రా ("పెక్ట్రా") తరచుగా అడిగే ప్రశ్నలు](/roadmap/pectra/)
 
 <Divider />
 
@@ -161,7 +160,7 @@ authors: ["నిక్సో"]
 - [లేయర్ 2 రోల్అప్‌లు](/layer-2/)
 - [ప్రోటో-డాంక్‌షార్డింగ్](/roadmap/scaling/#proto-danksharding)
 - [డాంక్‌షార్డింగ్](/roadmap/danksharding/)
-- [కాన్‌కున్ నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [కాన్‌కున్ నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### డెనెబ్ సారాంశం {#deneb-summary}
 
@@ -210,7 +209,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
 
 </ExpandableCard>
 
-- [షాంఘై నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [షాంఘై నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### కాపెల్లా సారాంశం {#capella-summary}
 
@@ -235,7 +234,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
 
 ప్రూఫ్-ఆఫ్-వర్క్ (PoW) బ్లాక్‌చైన్ [టెర్మినల్ మొత్తం క్లిష్టత](/glossary/#terminal-total-difficulty) 58750000000000000000000 ను దాటడం ద్వారా పారిస్ నవీకరణ ప్రేరేపించబడింది. ఇది 15 సెప్టెంబర్ 2022న బ్లాక్ 15537393 వద్ద జరిగింది, తర్వాతి బ్లాక్‌లో పారిస్ నవీకరణను ప్రేరేపించింది. పారిస్ అనేది [ది మెర్జ్](/roadmap/merge/) పరివర్తన - దీని ప్రధాన లక్షణం [ప్రూఫ్-ఆఫ్-వర్క్](/developers/docs/consensus-mechanisms/pow) మైనింగ్ అల్గారిథమ్ మరియు దానికి సంబంధించిన ఏకాభిప్రాయ లాజిక్‌ను ఆపివేసి, దానికి బదులుగా [ప్రూఫ్-ఆఫ్-స్టేక్ (PoS)](/developers/docs/consensus-mechanisms/pos)ని ఆన్ చేయడం. పారిస్ అనేది [అమలు క్లయింట్‌ల](/developers/docs/nodes-and-clients/#execution-clients)కు (ఏకాభిప్రాయ పొరపై బెల్లాట్రిక్స్‌కు సమానం) ఒక నవీకరణ, ఇది వాటికి కనెక్ట్ చేయబడిన [ఏకాభిప్రాయ క్లయింట్‌ల](/developers/docs/nodes-and-clients/#consensus-clients) నుండి సూచనలను తీసుకోవడానికి వీలు కల్పించింది. దీని కోసం అంతర్గత API పద్ధతుల యొక్క కొత్త సెట్‌ను సక్రియం చేయడం అవసరం, వీటిని సమిష్టిగా [ఇంజిన్ API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) అని పిలుస్తారు. [హోమ్‌స్టెడ్](#homestead) తర్వాత ఎథీరియం చరిత్రలో ఇది అత్యంత ముఖ్యమైన నవీకరణ అని చెప్పవచ్చు!
 
-- [పారిస్ నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [పారిస్ నవీకరణ స్పెసిఫికేషన్‌ను చదవండి](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="పారిస్ EIPలు" contentPreview="ఈ నవీకరణలో చేర్చబడిన అధికారిక మెరుగుదలలు.">
 
@@ -327,7 +326,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
 
 #### సారాంశం {#london-summary}
 
-లండన్ నవీకరణ [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)ను ప్రవేశపెట్టింది, ఇది లావాదేవీ రుసుము మార్కెట్‌ను సంస్కరించింది, అలాగే గ్యాస్ వాపసులను ఎలా నిర్వహించాలి మరియు [ఐస్ ఏజ్](/glossary/#ice-age) షెడ్యూల్‌లో మార్పులను తీసుకువచ్చింది.
+లండన్ నవీకరణ [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)ను ప్రవేశపెట్టింది, ఇది లావాదేవీ రుసుము మార్కెట్‌ను సంస్కరించింది, అలాగే గ్యాస్ వాపసులను ఎలా నిర్వహించాలి మరియు [ఐస్ ఏజ్](/glossary/#difficulty-bomb) షెడ్యూల్‌లో మార్పులను తీసుకువచ్చింది.
 
 #### లండన్ నవీకరణ / EIP-1559 అంటే ఏమిటి? {#eip-1559}
 
@@ -343,7 +342,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
 
 ఈ వీడియో EIP-1559 మరియు అది తీసుకువచ్చే ప్రయోజనాలను వివరిస్తుంది: [EIP-1559 వివరణ](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [మీరు dapp డెవలపరా? మీ లైబ్రరీలు మరియు టూలింగ్‌ను తప్పకుండా అప్‌గ్రేడ్ చేయండి.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [మీరు dapp డెవలపరా? మీ లైబ్రరీలు మరియు టూలింగ్‌ను తప్పకుండా అప్‌గ్రేడ్ చేయండి.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [ఎథీరియం ఫౌండేషన్ ప్రకటనను చదవండి](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders వివరణను చదవండి](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -452,7 +451,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
 
 - [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine) లోని కొన్ని చర్యల యొక్క [గ్యాస్](/glossary/#gas) ఖర్చును ఆప్టిమైజ్ చేసింది.
 - డినియల్-ఆఫ్-సర్వీస్ (denial-of-service) దాడులను తట్టుకునే సామర్థ్యాన్ని మెరుగుపరిచింది.
-- SNARKs మరియు STARKs ఆధారిత [లేయర్ 2 (l2) స్కేలింగ్](/developers/docs/scaling/#layer-2-scaling) పరిష్కారాలను మరింత మెరుగ్గా పనిచేసేలా చేసింది.
+- SNARKs మరియు STARKs ఆధారిత [లేయర్ 2 (L2) స్కేలింగ్](/developers/docs/scaling/#layer-2-scaling) పరిష్కారాలను మరింత మెరుగ్గా పనిచేసేలా చేసింది.
 - ఎథీరియం మరియు Zcash పరస్పరం పనిచేసేలా (interoperate) వీలు కల్పించింది.
 - మరింత సృజనాత్మక విధులను ప్రవేశపెట్టడానికి కాంట్రాక్ట్‌లను అనుమతించింది.
 
@@ -465,7 +464,7 @@ EIP-7514 నెట్‌వర్క్‌లో ధృవీకర్తలు 
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>[గ్యాస్](/glossary/#gas) ఖర్చులను మెరుగుపరచడానికి చౌకైన గూఢలిపి శాస్త్రం.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em><code>CHAINID</code> [ఆప్‌కోడ్](/developers/docs/ethereum-stack/#ethereum-virtual-machine)ను జోడించడం ద్వారా రీప్లే దాడుల నుండి ఎథీరియంను రక్షిస్తుంది.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>వినియోగం ఆధారంగా ఆప్‌కోడ్ గ్యాస్ ధరలను ఆప్టిమైజ్ చేస్తుంది.</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>బ్లాక్‌లలో మరింత డేటాను అనుమతించడానికి కాల్ డేటా (CallData) ఖర్చును తగ్గిస్తుంది – ఇది [లేయర్ 2 (l2) స్కేలింగ్](/developers/docs/scaling/#layer-2-scaling)కు మంచిది.</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>బ్లాక్‌లలో మరింత డేటాను అనుమతించడానికి కాల్ డేటా (CallData) ఖర్చును తగ్గిస్తుంది – ఇది [లేయర్ 2 (L2) స్కేలింగ్](/developers/docs/scaling/#layer-2-scaling)కు మంచిది.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>ఇతర ఆప్‌కోడ్ గ్యాస్ ధర మార్పులు.</em></li>
 </ul>
 

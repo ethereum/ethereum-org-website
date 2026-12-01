@@ -1,7 +1,7 @@
 ---
 title: Introduzione agli smart contract
 metaTitle: "Smart contract: cosa sono e i loro vantaggi"
-description: Un'introduzione non tecnica agli smart contract
+description: Cosa sono gli smart contract? Un'introduzione non tecnica ai programmi che vengono eseguiti su Ethereum e alimentano app come DeFi, NFT e DAO senza intermediari.
 lang: it
 ---
 
@@ -71,7 +71,7 @@ Possono eseguire calcoli, creare valuta, archiviare dati, coniare [NFT](/glossar
 
 - [Stablecoin](/stablecoins/)
 - [Creazione e distribuzione di asset digitali unici](/nft/)
-- [Un cambio valuta automatico e aperto](/get-eth/#dex)
+- [Un cambio valuta automatico e aperto](/defi/#swaps)
 - [Gaming decentralizzato](/apps/categories/gaming)
 - [Una polizza assicurativa che paga automaticamente](https://etherisc.com/)
 - [Uno standard che consente alle persone di creare valute personalizzate e interoperabili](/developers/docs/standards/tokens/)

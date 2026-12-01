@@ -1,6 +1,6 @@
 ---
 title: "dappの技術的概要"
-description:
+description: "dappの技術的概要：分散型アプリケーションがイーサリアム上のスマート・コントラクトとフロントエンドをどのように組み合わせているか、またWebアプリとどう違うのかについて説明します。"
 lang: ja
 ---
 
@@ -47,9 +47,9 @@ dappを紹介するには、適切な言葉が見つかりませんが、dappの
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## dapp作成ツール {#dapp-tools}
+## dappを作成するためのツール {#dapp-tools}
 
-**Scaffold-ETH _- スマート・コントラクトに適応するフロントエンドを使用して、Solidityをすばやく試すことができます。_**
+**Scaffold-ETH 2 _- スマート・コントラクトに適応するフロントエンドを使用して、Solidityをすばやく試すことができます。_**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [dappの例](https://punkwallet.io/)
@@ -74,12 +74,11 @@ dappを紹介するには、適切な言葉が見つかりませんが、dappの
 - [ドキュメント](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- スマート・コントラクトのデプロイ、クレジットカードおよびクロスチェーン決済の有効化、APIを使用したNFTの作成、配布、販売、保存、編集を行うためのエンタープライズグレードのWeb3開発プラットフォーム。_**
+**Crossmint _- スマート・コントラクトをデプロイし、クレジットカードおよびクロスチェーン決済を可能にし、APIを使用してNFTを作成、配布、販売、保存、および編集するためのエンタープライズグレードのWeb3開発プラットフォーム。_**
 
 - [crossmint.com](https://www.crossmint.com)
 - [ドキュメント](https://docs.crossmint.com)
 - [ディスコード](https://discord.com/invite/crossmint)
-
 ## 参考文献 {#further-reading}
 
 - [dappを探す](/apps)
@@ -97,8 +96,7 @@ _役に立ったコミュニティリソースをご存知ですか？このペ�
 
 ## チュートリアル: イーサリアムでのアプリとフロントエンドの構築 {#tutorials}
 
-- [ユニスワップ-v2 コントラクトのウォークスルー](/developers/tutorials/uniswap-v2-annotated-code/) _– 自動マーケットメーカー (AMM) の仕組みを説明する、ユニスワップ v2 コアコントラクトの注釈付きウォークスルー。_
+- [Uniswap v2コントラクトのウォークスルー](/developers/tutorials/uniswap-v2-annotated-code/) _– AMMの仕組みを説明する、Uniswap v2のコアコントラクトの注釈付きウォークスルー。_
 - [コントラクトのユーザーインターフェースの構築](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– スマート・コントラクトに接続する最新のReact + Wagmiフロントエンドを構築する方法。_
-- [初心者のためのHello Worldスマート・コントラクト – フルスタック](/developers/tutorials/hello-world-smart-contract-fullstack/) _– エンドツーエンドのチュートリアル: シンプルなスマート・コントラクトの作成、デプロイ、およびフロントエンドの構築。_
 - [Web3アプリのサーバーコンポーネントとエージェント](/developers/tutorials/server-components/) _– ブロックチェーンのイベントをリッスンし、トランザクションで応答するTypeScriptサーバーコンポーネントの記述方法。_
-- [分散型ユーザーインターフェースのためのIPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 検閲耐性のためにdappのフロントエンドをIPFSでホストする方法。_
+- [分散型ユーザーインターフェースのためのIPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 検閲耐性を持たせるために、dappのフロントエンドをIPFSでホストする方法。_

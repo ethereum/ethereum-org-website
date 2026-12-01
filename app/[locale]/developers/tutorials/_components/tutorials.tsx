@@ -1,85 +1,42 @@
 "use client"
 
-import React, {
-  type ButtonHTMLAttributes,
-  forwardRef,
-  useEffect,
-  useMemo,
-  useState,
-} from "react"
+import { type ReactNode, useEffect, useMemo, useState } from "react"
 import {
-  ChevronDown,
-  ChevronUp,
+  ArchiveX,
   Code,
-  ExternalLink,
   GraduationCap,
   Layers,
   Search,
   Trophy,
   X,
 } from "lucide-react"
-import { useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
 
-import { ITutorial, Lang, SectionNavDetails } from "@/lib/types"
+import { ITutorial, SectionNavDetails } from "@/lib/types"
 
 import Emoji from "@/components/Emoji"
 import Translation from "@/components/Translation"
-import { getSkillTranslationId } from "@/components/TutorialMetadata"
-import TutorialTags from "@/components/TutorialTags"
+import {
+  Alert,
+  AlertCloseButton,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+} from "@/components/ui/alert"
 import { Button } from "@/components/ui/buttons/Button"
-import { Flex } from "@/components/ui/flex"
 import Input from "@/components/ui/input"
-import { BaseLink } from "@/components/ui/Link"
 import TabNav from "@/components/ui/TabNav"
-import { Tag, TagButton } from "@/components/ui/tag"
+import { Tag } from "@/components/ui/tag"
+import TagFilter from "@/components/ui/tag-filter"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
-import { getLocaleTimestamp } from "@/lib/utils/time"
-import {
-  filterTutorialsByLang,
-  getSortedTutorialTagsForLang,
-} from "@/lib/utils/tutorial"
+import { getTagCounts } from "@/lib/utils/tags"
 
-import externalTutorials from "@/data/externalTutorials.json"
-
-import { DEFAULT_LOCALE } from "@/lib/constants"
-
-import useTranslation from "@/hooks/useTranslation"
+import TutorialCard from "./tutorial-card"
 
 const MAX_DEFAULT_TAGS = 12
 
-const FilterTag = forwardRef<
-  HTMLButtonElement,
-  { isActive: boolean; name: string } & ButtonHTMLAttributes<HTMLButtonElement>
->((props, ref) => {
-  const { isActive, name, ...rest } = props
-  return (
-    <TagButton
-      ref={ref}
-      variant={isActive ? "solid" : "outline"}
-      status={isActive ? "tag" : "normal"}
-      className="justify-center"
-      {...rest}
-    >
-      {name}
-    </TagButton>
-  )
-})
-
-FilterTag.displayName = "FilterTag"
-
-const published = (locale: string, published: string) => {
-  const localeTimestamp = getLocaleTimestamp(locale as Lang, published)
-
-  return localeTimestamp !== "Invalid Date" ? (
-    <span>
-      <Emoji text=":calendar:" className="ms-2 me-2 text-sm" />
-      {localeTimestamp}
-    </span>
-  ) : null
-}
-
-const SKILL_ICONS: Record<string, React.ReactNode> = {
+const SKILL_ICONS: Record<string, ReactNode> = {
   all: <Layers className="stroke-1" />,
   beginner: <GraduationCap className="stroke-1" />,
   intermediate: <Code className="stroke-1" />,
@@ -87,34 +44,29 @@ const SKILL_ICONS: Record<string, React.ReactNode> = {
 }
 
 type TutorialsListProps = {
-  internalTutorials: ITutorial[]
+  tutorials: ITutorial[]
 }
 
-const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
-  const { t } = useTranslation("page-developers-tutorials")
-  const locale = useLocale()
-  const effectiveLocale = internalTutorials.length > 0 ? locale : DEFAULT_LOCALE
-  const filteredTutorialsByLang = useMemo(
-    () =>
-      filterTutorialsByLang(
-        internalTutorials,
-        externalTutorials,
-        effectiveLocale as Lang
-      ),
-    [internalTutorials, effectiveLocale]
-  )
+const TutorialsList = ({ tutorials }: TutorialsListProps) => {
+  const t = useTranslations("page-developers-tutorials")
+  const tCommon = useTranslations("common")
 
-  const allTags = useMemo(
-    () => getSortedTutorialTagsForLang(filteredTutorialsByLang),
-    [filteredTutorialsByLang]
+  // Count-descending tag entries, dropping one-off tags (count <= 1) which add
+  // noise to the filter row.
+  const eligibleTags = useMemo(
+    () =>
+      getTagCounts(tutorials, (tutorial) => tutorial.tags).filter(
+        ([, count]) => count > 1
+      ),
+    [tutorials]
   )
 
   // Build skill level sections for TabNav (same pattern as events ContinentTabs)
   const skillSections: SectionNavDetails[] = useMemo(() => {
     const counts: Record<string, number> = {
-      all: filteredTutorialsByLang.length,
+      all: tutorials.length,
     }
-    filteredTutorialsByLang.forEach((tutorial) => {
+    tutorials.forEach((tutorial) => {
       if (tutorial.skill)
         counts[tutorial.skill] = (counts[tutorial.skill] || 0) + 1
     })
@@ -141,50 +93,36 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
         icon: SKILL_ICONS.advanced,
       },
     ]
-  }, [filteredTutorialsByLang, t])
+  }, [tutorials, t])
 
-  const [filteredTutorials, setFilteredTutorials] = useState(
-    filteredTutorialsByLang
-  )
   const [selectedTags, setSelectedTags] = useState<Array<string>>([])
   const [selectedSkill, setSelectedSkill] = useState<string>("all")
   const [searchQuery, setSearchQuery] = useState("")
-  const [showAllTags, setShowAllTags] = useState(false)
+  const [showRemovedNotice, setShowRemovedNotice] = useState(false)
 
-  // Split tags into popular (top N by count) and niche (the rest)
-  const { popularTags, nicheTags } = useMemo(() => {
-    const eligible: Array<[string, number]> = []
-
-    Object.entries(allTags).forEach(([tagName, tagCount]) => {
-      const count = tagCount as number
-      if (count <= 1) return
-      eligible.push([tagName, count])
-    })
-
-    // Sort by count descending for visual hierarchy
-    eligible.sort((a, b) => b[1] - a[1])
-
-    // Top tags shown by default, rest behind expander
-    const popular = eligible.slice(0, MAX_DEFAULT_TAGS)
-    const niche = eligible.slice(MAX_DEFAULT_TAGS)
-
-    return { popularTags: popular, nicheTags: niche }
-  }, [allTags])
+  // Retired tutorials redirect here with ?removed (redirects.config.js). Read
+  // window.location, not useSearchParams, to keep the page static; then drop
+  // the param so a refresh or shared link doesn't repeat the notice.
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has("removed")) return
+    setShowRemovedNotice(true)
+    url.searchParams.delete("removed")
+    window.history.replaceState(window.history.state, "", url)
+  }, [])
 
   // Combined filtering: skill + tags + search
-  useEffect(() => {
-    let tutorials = filteredTutorialsByLang
+  const filteredTutorials = useMemo(() => {
+    let filtered = tutorials
 
     // Skill filter
     if (selectedSkill !== "all") {
-      tutorials = tutorials.filter(
-        (tutorial) => tutorial.skill === selectedSkill
-      )
+      filtered = filtered.filter((tutorial) => tutorial.skill === selectedSkill)
     }
 
     // Tag filter (AND logic)
     if (selectedTags.length) {
-      tutorials = tutorials.filter((tutorial) => {
+      filtered = filtered.filter((tutorial) => {
         return selectedTags.every((tag) => (tutorial.tags || []).includes(tag))
       })
     }
@@ -192,7 +130,7 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
     // Search filter (matches title, description, tags, author)
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase().trim()
-      tutorials = tutorials.filter((tutorial) => {
+      filtered = filtered.filter((tutorial) => {
         const titleMatch = tutorial.title?.toLowerCase().includes(query)
         const descMatch = tutorial.description?.toLowerCase().includes(query)
         const tagMatch = (tutorial.tags || []).some((tag) =>
@@ -203,30 +141,25 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
       })
     }
 
-    setFilteredTutorials(tutorials)
-  }, [filteredTutorialsByLang, selectedTags, selectedSkill, searchQuery])
+    return filtered
+  }, [tutorials, selectedTags, selectedSkill, searchQuery])
 
-  const handleTagSelect = (tagName: string) => {
-    const tempSelectedTags = [...selectedTags]
+  // Assumes a single-tag delta per call (chip toggle or one active-filter
+  // removal) and reports exactly one Matomo event. A multi-tag change (e.g. a
+  // future "clear all") would only track the first diff.
+  const handleTagsChange = (next: Array<string>) => {
+    const added = next.find((tag) => !selectedTags.includes(tag))
+    const removed = selectedTags.find((tag) => !next.includes(tag))
 
-    const index = tempSelectedTags.indexOf(tagName)
-    if (index > -1) {
-      tempSelectedTags.splice(index, 1)
+    if (added || removed) {
       trackCustomEvent({
         eventCategory: "tutorial tags",
         eventAction: "click",
-        eventName: `${tagName} remove`,
-      })
-    } else {
-      tempSelectedTags.push(tagName)
-      trackCustomEvent({
-        eventCategory: "tutorial tags",
-        eventAction: "click",
-        eventName: `${tagName} add`,
+        eventName: `${added ?? removed} ${added ? "add" : "remove"}`,
       })
     }
 
-    setSelectedTags(tempSelectedTags)
+    setSelectedTags(next)
   }
 
   const handleSkillSelect = (key: string) => {
@@ -254,10 +187,27 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
     selectedSkill !== "all" ||
     searchQuery.trim() !== ""
 
-  const visibleTags = showAllTags ? [...popularTags, ...nicheTags] : popularTags
-
   return (
     <>
+      {showRemovedNotice && (
+        <div className="px-page pt-page">
+          <Alert variant="warning" role="status">
+            <AlertIcon>
+              <ArchiveX />
+            </AlertIcon>
+            <AlertContent>
+              <AlertDescription>
+                {t("page-tutorial-removed-notice")}
+              </AlertDescription>
+            </AlertContent>
+            <AlertCloseButton
+              aria-label={tCommon("close")}
+              onClick={() => setShowRemovedNotice(false)}
+            />
+          </Alert>
+        </div>
+      )}
+
       {/* Skill level TabNav + Search */}
       <div className="flex gap-6 px-page pt-page max-lg:flex-col md:max-lg:w-fit lg:items-center">
         <TabNav
@@ -299,42 +249,12 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
         <p className="mb-space-half text-xs tracking-wider text-body-medium uppercase">
           <Translation id="page-developers-tutorials:page-tutorial-topics" />
         </p>
-        <div className="flex flex-wrap gap-2">
-          {visibleTags.map(([tagName, tagCount]) => {
-            const isActive = selectedTags.includes(tagName)
-            return (
-              <FilterTag
-                key={tagName}
-                onClick={() => handleTagSelect(tagName)}
-                name={`${tagName} (${tagCount})`}
-                isActive={isActive}
-              />
-            )
-          })}
-
-          {/* Show more / Show less toggle */}
-          {nicheTags.length > 0 && (
-            <button
-              onClick={() => setShowAllTags(!showAllTags)}
-              className="inline-flex items-center gap-1 rounded-full border border-dashed border-body-medium px-3 py-0.5 text-xs text-body-medium uppercase transition-colors hover:border-primary hover:text-primary"
-            >
-              {showAllTags ? (
-                <>
-                  <Translation id="show-less" />{" "}
-                  <ChevronUp className="size-3" />
-                </>
-              ) : (
-                <>
-                  <Translation
-                    id="page-developers-tutorials:page-tutorial-more-tags"
-                    values={{ count: nicheTags.length }}
-                  />{" "}
-                  <ChevronDown className="size-3" />
-                </>
-              )}
-            </button>
-          )}
-        </div>
+        <TagFilter
+          tags={eligibleTags}
+          value={selectedTags}
+          onChange={handleTagsChange}
+          defaultVisible={MAX_DEFAULT_TAGS}
+        />
 
         {/* Row 3: Active filters summary (only when filters active) */}
         {hasActiveFilters && (
@@ -361,7 +281,9 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
                 status="tag"
                 variant="solid"
                 className="cursor-pointer gap-1"
-                onClick={() => handleTagSelect(tag)}
+                onClick={() =>
+                  handleTagsChange(selectedTags.filter((t) => t !== tag))
+                }
               >
                 {tag}
                 <X className="size-3" />
@@ -407,68 +329,8 @@ const TutorialsList = ({ internalTutorials }: TutorialsListProps) => {
         <h2 className="sr-only">{t("page-tutorials-available")}</h2>
       )}
 
-      {/* Tutorial cards */}
       {filteredTutorials.map((tutorial) => (
-        <BaseLink
-          key={tutorial.href}
-          href={tutorial.href ?? undefined}
-          className="flow block border-b px-page py-8 no-underline duration-100 hover:bg-background-highlight"
-          hideArrow
-        >
-          <Flex className="items-start justify-between gap-4 max-md:flex-col">
-            <h3 className="relative me-0 text-2xl text-body md:me-24">
-              {tutorial.title}
-              {tutorial.isExternal && (
-                <ExternalLink className="ms-[0.25em] mb-[0.25em] inline-block size-[0.875em]" />
-              )}
-            </h3>
-            {tutorial.skill && (
-              <Tag
-                variant="outline"
-                status={
-                  tutorial.skill === "beginner"
-                    ? "tag-green"
-                    : tutorial.skill === "intermediate"
-                      ? "tag-yellow"
-                      : tutorial.skill === "advanced"
-                        ? "tag-red"
-                        : "normal"
-                }
-              >
-                <Translation id={getSkillTranslationId(tutorial.skill)} />
-              </Tag>
-            )}
-          </Flex>
-          <p className="text-body-medium uppercase">
-            <Emoji text=":writing_hand:" className="me-2 text-sm" />
-            {tutorial.author}
-            {tutorial.published ? (
-              <> •{published(locale, tutorial.published!)}</>
-            ) : null}
-            {tutorial.timeToRead && (
-              <>
-                {" "}
-                •
-                <Emoji text=":stopwatch:" className="mx-2 text-sm" />
-                {tutorial.timeToRead}{" "}
-                <Translation id="page-developers-tutorials:page-tutorial-read-time" />
-              </>
-            )}
-            {tutorial.isExternal && (
-              <>
-                {" "}
-                •<Emoji text=":link:" className="mx-2 text-sm" />
-                <span className="cursor-pointer text-primary">
-                  <Translation id="page-developers-tutorials:page-tutorial-external-link" />
-                </span>
-              </>
-            )}
-          </p>
-          <p className="text-body-medium">{tutorial.description}</p>
-          <Flex className="flex-wrap gap-2">
-            <TutorialTags tags={tutorial.tags ?? []} />
-          </Flex>
-        </BaseLink>
+        <TutorialCard key={tutorial.href} tutorial={tutorial} />
       ))}
     </>
   )

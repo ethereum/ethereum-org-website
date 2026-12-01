@@ -1,7 +1,7 @@
 ---
 title: "నాన్-ఫంజిబుల్ టోకెన్‌లు (NFT)"
 metaTitle: "NFTలు అంటే ఏమిటి? | ప్రయోజనాలు మరియు ఉపయోగాలు"
-description: "ఎథీరియంపై NFTల అవలోకనం"
+description: "NFTలు అంటే ఏమిటి? ఎథీరియంలో డిజిటల్ ఆర్ట్, సేకరించదగినవి, టిక్కెట్‌లు మరియు మరిన్నింటి యాజమాన్యాన్ని నాన్-ఫంజిబుల్ టోకెన్‌లు ఎలా నిరూపిస్తాయో, మరియు వాటిని ఉపయోగిస్తున్నప్పుడు ఎలా సురక్షితంగా ఉండాలో తెలుసుకోండి."
 lang: te
 template: use-cases
 sidebarDepth: 2
@@ -101,16 +101,14 @@ NFTలకు సంబంధించిన భద్రతా సమస్య�
   భద్రత గురించి మరింత
 </ButtonLink>
 
-## తదుపరి పఠనం {#further-reading}
+## మరింత చదవడానికి {#further-reading}
 
-- [NFTలకు ప్రారంభ మార్గదర్శి](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _లిండా జి, జనవరి 2020_
+- [NFTలకు ప్రారంభకుల గైడ్](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _లిండా జి, జనవరి 2020_
 - [Etherscan NFT ట్రాకర్](https://etherscan.io/nft-top-contracts)
 - [Blockscout NFT ట్రాకర్](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [ERC-721 టోకెన్ ప్రమాణం](/developers/docs/standards/tokens/erc-721/)
 - [ERC-1155 టోకెన్ ప్రమాణం](/developers/docs/standards/tokens/erc-1155/)
-- [ప్రసిద్ధ NFT యాప్‌లు మరియు సాధనాలు](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [NFT ప్రమాణాల వికీ](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## ఇతర వనరులు {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

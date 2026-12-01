@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/community/online/index.md",
-  "generatedAt": "2026-06-08T07:21:57.535Z",
-  "rootHash": "9e9ff834bd63",
+  "generatedAt": "2026-09-30T18:17:48.406Z",
+  "rootHash": "ad6525917ed6",
   "tree": {
-    "contentHash": "3a77d4e426c4",
-    "anchorHash": "4448e502bf51",
+    "contentHash": "8e38c6d6fd44",
+    "anchorHash": "d4feae7ed5f9",
     "children": {
       "frontmatter:title": {
         "contentHash": "639f07268b31",
@@ -286,7 +286,7 @@
       },
       "chat-rooms": {
         "contentHash": "3dc6dc1229b9",
-        "anchorHash": "06307ca6330a",
+        "anchorHash": "3067f662b21a",
         "labelHash": "3806835a3cc6",
         "children": {
           "_label": {
@@ -347,7 +347,7 @@
           },
           "html-tag:9": {
             "contentHash": "ae83b396019f",
-            "anchorHash": "85121bdb1770"
+            "anchorHash": "868f2bb8dae8"
           },
           "prose:22": {
             "contentHash": "ed10a2ed6143",
@@ -395,7 +395,7 @@
           },
           "html-tag:17": {
             "contentHash": "e62d3031a1ff",
-            "anchorHash": "9fd0aba2b525"
+            "anchorHash": "a389cb182b37"
           },
           "prose:26": {
             "contentHash": "17ed862655d0",
@@ -434,8 +434,8 @@
         ]
       },
       "youtube-and-twitter": {
-        "contentHash": "d00b5c4d39ea",
-        "anchorHash": "dedc09207af9",
+        "contentHash": "5e50d4d14c55",
+        "anchorHash": "711ca7c9391e",
         "labelHash": "c726c60c61ab",
         "children": {
           "_label": {
@@ -495,8 +495,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:14": {
-            "contentHash": "a07cb894f0de",
-            "anchorHash": "6636cf5858ea",
+            "contentHash": "c9781ed3cb5e",
+            "anchorHash": "4f8da96aaab1",
             "children": {
               "attr:title": {
                 "contentHash": "71cf55c20b00",
@@ -506,15 +506,29 @@
                 "contentHash": "a02d11845aa8",
                 "anchorHash": "e3b0c44298fc"
               },
-              "html-tag:0": {
-                "contentHash": "8bfaab7f30f6",
-                "anchorHash": "159721152fa8"
+              "component:0": {
+                "contentHash": "4b8848298355",
+                "anchorHash": "3212c61df9e3",
+                "children": {
+                  "attr:href": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "f43ed3432d2b"
+                  },
+                  "prose:0": {
+                    "contentHash": "cb8792e44c07",
+                    "anchorHash": "e3b0c44298fc"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:href",
+                  "prose:0"
+                ]
               }
             },
             "childrenOrder": [
               "attr:title",
               "attr:description",
-              "html-tag:0"
+              "component:0"
             ]
           }
         },
@@ -550,5 +564,5 @@
       "youtube-and-twitter"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
 }

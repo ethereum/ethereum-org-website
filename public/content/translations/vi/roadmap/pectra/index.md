@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Tìm hiểu về bản nâng cấp giao thức Pectra
+description: "Pectra đã chính thức hoạt động vào ngày 07 tháng 05 năm 2025. Tìm hiểu những thay đổi của bản nâng cấp Ethereum này, bao gồm tài khoản thông minh EIP-7702 và số dư trình xác thực tối đa 2048 ETH."
 lang: vi
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -44,7 +45,7 @@ Nhưng lợi ích của một hệ thống phần thưởng tốt hơn cho các 
 
 Các khối dữ liệu cung cấp [tính khả dụng của dữ liệu](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) cho các L2. Chúng đã được giới thiệu trong [bản nâng cấp mạng lưới trước đó](/roadmap/dencun/). 
 
-Hiện tại, mạng lưới nhắm mục tiêu trung bình 3 khối dữ liệu mỗi khối với tối đa 6 khối dữ liệu. Với [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691), số lượng khối dữ liệu trung bình sẽ được tăng lên 6, với tối đa 9 khối dữ liệu mỗi khối, dẫn đến việc tăng dung lượng cho các bản cuộn Ethereum. EIP này giúp thu hẹp khoảng cách cho đến khi [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) cho phép số lượng khối dữ liệu thậm chí còn cao hơn.
+Trước Pectra, mạng lưới nhắm mục tiêu trung bình 3 khối dữ liệu mỗi khối với tối đa là 6. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) đã nâng mục tiêu lên 6 và tối đa lên 9 cho mỗi khối, làm tăng dung lượng cho các bản cuộn Ethereum. Nó đã lấp đầy khoảng trống cho đến khi có [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), tính năng được phát hành trong [Fusaka](/roadmap/fusaka/) và cho phép số lượng khối dữ liệu thậm chí còn cao hơn.
 
 ### Tăng chi phí dữ liệu lệnh gọi {#7623}
 
@@ -76,7 +77,7 @@ Hợp đồng tiền biên dịch mới bổ sung khả năng cho mọi nhà ph�
 
 EVM hiện cung cấp mã lệnh `BLOCKHASH` cho phép các nhà phát triển hợp đồng truy xuất mã băm của một khối trực tiếp trong lớp thực thi. Tuy nhiên, điều này chỉ giới hạn ở 256 khối gần nhất và có thể trở thành vấn đề đối với các ứng dụng khách phi trạng thái trong tương lai.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) tạo ra một hợp đồng hệ thống mới có thể cung cấp 8192 mã băm khối gần nhất dưới dạng các khe lưu trữ. Điều này giúp giao thức bắt kịp tương lai cho việc thực thi phi trạng thái và trở nên hiệu quả hơn khi các cây verkle được áp dụng. Tuy nhiên, ngoài điều này, các bản cuộn có thể hưởng lợi từ điều này ngay lập tức, vì chúng có thể truy vấn hợp đồng trực tiếp với một khoảng thời gian lịch sử dài hơn.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) tạo ra một hợp đồng hệ thống mới có thể cung cấp 8192 mã băm khối gần nhất dưới dạng các khe lưu trữ. Điều này giúp giao thức bắt kịp tương lai cho việc thực thi phi trạng thái. Tuy nhiên, ngoài điều này, các bản cuộn có thể hưởng lợi từ điều này ngay lập tức, vì chúng có thể truy vấn hợp đồng trực tiếp với một khoảng thời gian lịch sử dài hơn.
 
 ### Di chuyển chỉ số ủy ban ra ngoài Chứng thực {#7549}
 
@@ -121,7 +122,6 @@ _Bản nâng cấp Pectra của Ethereum: Những điều người đặt cọc 
 
 - [Lộ trình Ethereum](/roadmap/)
 - [Câu hỏi thường gặp về Pectra](https://epf.wiki/#/wiki/pectra-faq)
-- [Trang thông tin Pectra.wtf](https://pectra.wtf)
 - [Cách Pectra nâng cao trải nghiệm của người đặt cọc](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [Trang thông tin EIP-7702](https://eip7702.io/)
+- [Trang thông tin EIP7702](https://eip7702.io/)
 - [Các devnet của Pectra](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

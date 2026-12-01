@@ -1,6 +1,6 @@
 ---
-title: 如何將代幣橋接至第二層 (L2)
-description: 說明如何使用跨鏈橋將代幣從以太坊轉移至第二層 (L2) 的指南。
+title: "如何將代幣橋接至第二層 (L2)"
+description: "說明如何使用跨鏈橋將代幣從以太坊轉移至第二層 (L2) 的指南。"
 lang: zh-tw
 ---
 
@@ -27,19 +27,19 @@ lang: zh-tw
 
 確保你的錢包已連接到以太坊主網網路。如果沒有，網站將自動提示你切換網路。
 
-![Common interface for bridging tokens](./bridge1.png)
+![代幣跨鏈橋的常見介面](./bridge1.png)
 
 ## 4. 指定金額並轉移資金 {#4-specify-the-amount-and-move-the-funds}
 
 檢查你在第二層 (L2) 網路上將獲得的金額以及費用，以避免出現令人不快的意外。
 
-![Common interface for bridging tokens](./bridge2.png)
+![代幣跨鏈橋的常見介面](./bridge2.png)
 
 ## 5. 在你的錢包中確認交易 {#5-confirm-the-transaction-in-your-wallet}
 
 你將需要以 ETH 的形式支付一筆費用（稱為[燃料](/glossary/#gas)）來處理交易。
 
-![Common interface for bridging tokens](./bridge3.png)
+![代幣跨鏈橋的常見介面](./bridge3.png)
 
 ## 6. 等待你的資金轉移 {#6-wait-for-your-funds-to-be-moved}
 

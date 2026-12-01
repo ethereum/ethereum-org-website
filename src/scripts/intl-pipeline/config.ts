@@ -8,12 +8,12 @@ dotenv.config({ path: ".env.local" })
 
 // Glossary API (ETHGlossary)
 export const GLOSSARY_API_URL =
-  process.env.GLOSSARY_API_URL ||
-  "https://ethglossary.visual-20-hoists.workers.dev/api/v1"
+  process.env.GLOSSARY_API_URL || "https://glossary.ethereum.org/api/v1"
 
-// GitHub API configuration
+// GitHub API configuration. MODE=estimate never writes to GitHub (it assembles
+// prompts from the working tree and sends nothing), so it runs without a token.
 const githubApiToken = process.env.GITHUB_API_TOKEN || ""
-if (!githubApiToken) {
+if (!githubApiToken && process.env.MODE !== "estimate") {
   console.error("[ERROR] Missing GITHUB_API_TOKEN environment variable")
   throw new Error("No GitHub API token found (GITHUB_API_TOKEN)")
 }
@@ -67,7 +67,36 @@ const stampOnly = ["1", "true", "yes", "on"].includes(
 const dryRun = ["1", "true", "yes", "on"].includes(
   (process.env.DRY_RUN || "").toLowerCase()
 )
-const mode = (process.env.MODE || "auto") as "auto" | "full"
+
+/**
+ * A stamp declares each pair's locale current with English without translating
+ * it. Unscoped, it would bury every pending English change in every locale, so
+ * it must name the files and locales that were fixed by hand.
+ */
+export function assertStampScope(opts: {
+  stampOnly: boolean
+  targetPaths: string[]
+  targetLanguages: string[]
+}): void {
+  if (!opts.stampOnly) return
+  if (opts.targetPaths.length && opts.targetLanguages.length) return
+  throw new Error(
+    "STAMP_ONLY needs TARGET_PATH and TARGET_LANGUAGES: name the files and the " +
+      "locales you fixed by hand. Refusing to stamp every pair."
+  )
+}
+
+assertStampScope({
+  stampOnly,
+  targetPaths,
+  targetLanguages: targetLanguagesInput,
+})
+const MODES = ["auto", "full", "estimate", "alt_backfill"] as const
+const mode = (process.env.MODE || "auto") as (typeof MODES)[number]
+// An unknown mode would otherwise run as "auto" and translate
+if (!MODES.includes(mode)) {
+  throw new Error(`Unknown MODE "${mode}" (have: ${MODES.join(", ")})`)
+}
 const concurrency = parseInt(process.env.GEMINI_CONCURRENCY || "16", 10)
 
 // Parse GitHub repository from env (format: "owner/repo")
@@ -178,8 +207,7 @@ export function normalizeTargetPath(
   //    only bare relative paths get prefixed. Note "public/content" has no
   //    trailing slash, so the root itself must be matched explicitly.
   const underJsonRoot = p === "src/intl/en" || p.startsWith("src/intl/en/")
-  const underMdRoot =
-    p === "public/content" || p.startsWith("public/content/")
+  const underMdRoot = p === "public/content" || p.startsWith("public/content/")
   if (underJsonRoot || underMdRoot) {
     // already rooted -- no prefix needed
   } else if (p.endsWith(".json")) {

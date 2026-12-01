@@ -1,7 +1,7 @@
 ---
 title: Tokeni zisizoweza kubadilishana (NFT)
 metaTitle: NFT ni nini? | Faida na matumizi
-description: Muhtasari wa NFT kwenye Ethereum
+description: NFT ni nini? Jifunze jinsi tokani zisizobadilishika zinavyothibitisha umiliki wa sanaa ya kidijitali, vitu vya kukusanywa, tiketi na zaidi kwenye Ethereum, na jinsi ya kuwa salama wakati wa kuzitumia.
 lang: sw
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Au fikiria tiketi ya tukio la michezo. Kama vile **mratibu wa tukio anavyoweza k
 
 Kwenye ethereum.org, **NFT zinatumika kuonyesha kwamba watu wamechangia kwa maana** kwenye hazina yetu ya GitHub (kupanga tovuti, kuandika au kurekebisha makala...), kutafsiri maudhui yetu, au kuhudhuria simu zetu za jamii, na hata tuna jina letu la kikoa la NFT. Ikiwa unachangia kwenye ethereum.org, unaweza kudai NFT ya [POAP](/glossary/#poap). Baadhi ya mikutano ya kripto imetumia POAP kama tiketi. [Zaidi kuhusu kuchangia](/contributing/#poap). Pia unaweza kugundua ukurasa wetu wa [vitu vya kukusanywa vya ethereum.org](/collectibles/) ili kuona NFT za mafanikio ya jamii.
 
-![ethereum.org POAP](./poap.png)
+![POAP ya ethereum.org](./poap.png)
 
 Tovuti hii pia ina jina mbadala la kikoa linalowezeshwa na NFT, **ethereum.eth**. Anwani yetu ya `.org` inasimamiwa kuu na mtoa huduma wa mfumo wa majina ya vikoa (DNS), ilhali ethereum`.eth` imesajiliwa kwenye Ethereum kupitia Huduma ya Jina la Ethereum (ENS). Na inamilikiwa na kusimamiwa na sisi. [Angalia rekodi yetu ya ENS](https://app.ens.domains/name/ethereum.eth)
 
@@ -108,9 +108,7 @@ Masuala ya usalama yanayohusiana na NFT mara nyingi yanahusiana na ulaghai wa ku
 - [Kifuatiliaji cha NFT cha Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Kiwango cha tokeni cha ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Kiwango cha tokeni cha ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Programu na Zana Maarufu za NFT](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki ya Viwango vya NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Rasilimali nyingine {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

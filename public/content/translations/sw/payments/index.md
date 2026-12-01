@@ -1,7 +1,7 @@
 ---
 title: Malipo ya Ethereum
 metaTitle: Malipo kwenye Ethereum
-description: Muhtasari wa malipo kwenye Ethereum
+description: Malipo yanafanyaje kazi kwenye Ethereum? Jifunze jinsi ya kutuma pesa ulimwenguni kote ukitumia ETH na sarafu dhabiti, mara nyingi ndani ya sekunde chache na kwa gharama nafuu, bila kuhitaji benki katikati.
 lang: sw
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ Hii si ndoto ya mbali—inafanyika leo kwenye Ethereum. Ingawa taasisi za kifedh
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Nembo ya Ethereum kwenye skrini ya kompyuta](./computer.png)
 
 </div>
 
@@ -99,18 +99,18 @@ Kadi hizi huunganishwa moja kwa moja na mikoba isiyo ya udhamini au akaunti za m
 
 ## Malipo madogo kwa tovuti na mawakala (x402) {#x402}
 
-[x402](https://www.x402.org/) ni kiwango wazi cha malipo kinacholeta malipo ya asili kwa kila matumizi kwenye wavuti. Kwa kutumia [sarafu dhabiti](/stablecoins/) kwenye [mitandao ya tabaka la 2 (l2) ya Ethereum](/layer-2/) ya gharama nafuu, kiwango cha x402 kinafanya iwe nafuu kwa binadamu na mashine kulipa moja kwa moja kwa kitendo kimoja, kama vile kusoma makala ya habari au kuita API, badala ya kusimamia funguo za API, usajili, au "kulipa" kwa kutoa umakini kwenye matangazo.
+[x402](https://www.x402.org/) ni kiwango wazi cha malipo kinacholeta malipo ya asili kwa kila matumizi kwenye wavuti. Kwa kutumia [sarafu dhabiti](/stablecoins/) kwenye [mitandao ya tabaka la 2 (L2) ya Ethereum](/layer-2/) ya gharama nafuu, kiwango cha x402 kinafanya iwe nafuu kwa binadamu na mashine kulipa moja kwa moja kwa kitendo kimoja, kama vile kusoma makala ya habari au kuita API, badala ya kusimamia funguo za API, usajili, au "kulipa" kwa kutoa umakini kwenye matangazo.
 
 - **Kuondoa vizuizi vya malipo na kuingia:** Badala ya kufungua akaunti na kushiriki maelezo ya kibinafsi ili kusoma makala moja ya habari, mkoba wako unaweza kulipa senti chache zinazohitajika kuifungua.
 - **Malipo kwa mawakala wa AI:** x402 inawezesha programu zinazojitegemea ("Mawakala wa AI") kulipia data na miito ya API wanayohitaji ili kufanya kazi, bila uingiliaji wa binadamu.
 
 ### Jinsi kiwango cha malipo cha x402 kinavyofanya kazi {#x402-how}
 
-Mteja anapoomba rasilimali, seva hutuma msimbo wa hitilafu wa `402 Payment Required` pamoja na maagizo ya malipo (bei, akaunti, na ni tokeni na minyororo gani inatumika).
+Kiteja kinapoomba rasilimali, seva hutuma msimbo wa hitilafu wa `402 Payment Required` pamoja na maagizo ya malipo (bei, akaunti, na ni tokeni na minyororo gani inatumika).
 
 - [Mkoba](/wallets/) wako unatambua ombi na kushughulikia malipo (mara nyingi kwa kubofya mara moja ili kuidhinisha, au kiotomatiki kwa kutumia kibali kilichoidhinishwa mapema)
 - [Mawakala wa AI](/ai-agents/) walio na ufikiaji wa salio la mkoba lililoidhinishwa mapema wanaweza kutambua bei kiotomatiki na kulipa papo hapo ili kufikia data au huduma
-- Mteja anahitaji kuwa na mojawapo ya sarafu dhabiti zinazotumika kwenye mkoba wake, lakini hahitaji kuwa na ETH yoyote kwa ajili ya [gharama za gesi](/gas/)
+- Kiteja kinahitaji kuwa na mojawapo ya sarafu dhabiti zinazotumika kwenye mkoba wake, lakini hakihitaji kuwa na ETH yoyote kwa ajili ya [gharama za gesi](/gas/)
 
 Hii inafungua uchumi mpya wa "mashine kwa mashine" ambapo mawakala wa AI wanaweza kununua rasilimali peke yao, na ambapo huduma za API zinaweza kufikiwa kwa ufanisi zaidi.
 
@@ -142,7 +142,7 @@ Pia kulikuwa na nyakati sawa za mwitikio kwa majanga yaliyotokea India na Ukrain
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Picha ya Roboti ya Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Ukiwa na Ethereum, kila mtu anaweza kuona jinsi pesa inavyosonga na jinsi gharam
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![picha ya kutembea](./walking.png)
 
 </div>
 
@@ -206,3 +206,7 @@ Kuanzia kuwezesha misaada ya haraka ya majanga hadi kuwawezesha wafanyakazi wa k
   </ButtonLink>
 </AlertContent>
 </Alert>
+
+<Divider />
+
+<QuizWidget quizKey="payments" />

@@ -1,6 +1,6 @@
 ---
 title: "Technický úvod do dapp"
-description:
+description: "Technický úvod do dapp: jak decentralizované aplikace kombinují chytré kontrakty na Ethereu s frontendem a jak se liší od webových aplikací."
 lang: cs
 ---
 
@@ -49,37 +49,36 @@ Chytrý kontrakt je kód, který žije na blockchainu Etherea a běží přesně
 
 ## Nástroje pro tvorbu dapp {#dapp-tools}
 
-**Scaffold-ETH _– Rychle experimentujte se Solidity pomocí frontendu, který se přizpůsobí vašemu chytrému kontraktu._**
+**Scaffold-ETH 2 _- Rychle experimentujte se Solidity pomocí frontendu, který se přizpůsobí vašemu chytrému kontraktu._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [Ukázková dapp](https://punkwallet.io/)
 
-**Create Eth App _– Vytvářejte aplikace poháněné Ethereem pomocí jednoho příkazu._**
+**Create Eth App _- Vytvářejte aplikace poháněné Ethereem pomocí jednoho příkazu._**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _– FOSS nástroj pro generování frontendů dapp z [ABI](/glossary/#abi)._**
+**One Click Dapp _- FOSS nástroj pro generování frontendů dapp z [ABI](/glossary/#abi)._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _– FOSS nástroj pro vývojáře na Ethereu k testování jejich uzlu a sestavování a ladění RPC volání z prohlížeče._**
+**Etherflow _- FOSS nástroj pro vývojáře na Ethereu k testování jejich uzlu a sestavování a ladění RPC volání z prohlížeče._**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _– SDK v každém jazyce, chytré kontrakty, nástroje a infrastruktura pro vývoj ve Web3._**
+**thirdweb _- SDK v každém jazyce, chytré kontrakty, nástroje a infrastruktura pro vývoj ve Web3._**
 
 - [Domovská stránka](https://thirdweb.com/)
 - [Dokumentace](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _– Podniková platforma pro vývoj ve Web3 k nasazování chytrých kontraktů, umožnění plateb kreditními kartami a cross-chain plateb a používání API k vytváření, distribuci, prodeji, ukládání a úpravám NFT._**
+**Crossmint _- Vývojová platforma pro Web3 na podnikové úrovni pro nasazování chytrých kontraktů, umožnění plateb kreditními kartami a cross-chain plateb a používání API k vytváření, distribuci, prodeji, ukládání a úpravám NFT._**
 
 - [crossmint.com](https://www.crossmint.com)
 - [Dokumentace](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## Další čtení {#further-reading}
 
 - [Prozkoumejte dapp](/apps)
@@ -95,10 +94,9 @@ _Víte o komunitním zdroji, který vám pomohl? Upravte tuto stránku a přidej
 - [Úvod do technologického zásobníku Etherea](/developers/docs/ethereum-stack/)
 - [Vývojové frameworky](/developers/docs/frameworks/)
 
-## Návody: Tvorba aplikací a frontendů na Ethereu {#tutorials}
+## Návody: Vytvářejte aplikace a frontendy na Ethereu {#tutorials}
 
-- [Průvodce kontrakty Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Komentovaný průvodce hlavními kontrakty Uniswap v2 vysvětlující, jak funguje automatizovaný tvůrce trhu (AMM)._
+- [Průvodce kontrakty Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Komentovaný průvodce hlavními kontrakty Uniswap v2, který vysvětluje, jak funguje AMM._
 - [Tvorba uživatelského rozhraní pro váš kontrakt](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Jak vytvořit moderní frontend pomocí React + Wagmi, který se připojí k vašemu chytrému kontraktu._
-- [Chytrý kontrakt Hello World pro začátečníky – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Komplexní návod: napište, nasaďte a vytvořte frontend pro jednoduchý chytrý kontrakt._
-- [Serverové komponenty a agenti pro aplikace Web3](/developers/tutorials/server-components/) _– Jak psát serverové komponenty v TypeScriptu, které naslouchají událostem na blockchainu a reagují transakcemi._
-- [IPFS pro decentralizovaná uživatelská rozhraní](/developers/tutorials/ipfs-decentralized-ui/) _– Jak hostovat frontend vaší dapp na IPFS pro odolnost vůči cenzuře._
+- [Serverové komponenty a agenti pro Web3 aplikace](/developers/tutorials/server-components/) _– Jak psát serverové komponenty v TypeScriptu, které naslouchají událostem na blockchainu a reagují transakcemi._
+- [IPFS pro decentralizovaná uživatelská rozhraní](/developers/tutorials/ipfs-decentralized-ui/) _– Jak hostovat frontend vaší dapp na IPFS pro zajištění odolnosti vůči cenzuře._

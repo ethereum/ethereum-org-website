@@ -1,7 +1,7 @@
 ---
 title: "ڈاؤ (DAO) کیا ہے؟"
 metaTitle: "ڈاؤ (DAO) کیا ہے؟ | ⁦Decentralized Autonomous Organization⁩"
-description: "⁦Ethereum⁩ پر ڈاؤز (DAOs) کا ایک جائزہ"
+description: "ڈاؤ (⁦DAO⁩) کیا ہے؟ جانیں کہ کس طرح غیر مرکزی خود مختار تنظیمیں ایتھیریم پر فیصلے کرنے اور مشترکہ فنڈز کا انتظام کرنے کے لیے سمارٹ کنٹریکٹس اور ٹوکنز کا استعمال کرتی ہیں۔"
 lang: ur
 template: use-cases
 sidebarDepth: 2
@@ -135,18 +135,16 @@ _عام طور پر پروٹوکولز اور [غیر مرکزی ایپلی کی
 
 ### ⁦DAO⁩ شروع کریں {#start-a-dao}
 
-- [DAOHaus کے ساتھ ایک ⁦DAO⁩ بلائیں](https://app.daohaus.club/summon)
+- [DAOHaus کے ساتھ ایک ⁦DAO⁩ بنائیں](https://app.daohaus.club/summon)
 - [Tally کے ساتھ ایک گورنر ⁦DAO⁩ شروع کریں](https://www.tally.xyz/get-started)
 - [Aragon سے چلنے والا ⁦DAO⁩ بنائیں](https://aragon.org/product)
-- [ایک کالونی شروع کریں](https://colony.io/)
-- [DAOstack کے ہولوگرافک اتفاقِ رائے کے ساتھ ایک ⁦DAO⁩ بنائیں](https://alchemy.daostack.io/daos/create)
+- [ایک Colony شروع کریں](https://colony.io/)
 - [DeGov لانچر کے ساتھ ایک ⁦DAO⁩ لانچ کریں](https://docs.degov.ai/integration/deploy)
-
 ## مزید مطالعہ {#further-reading}
 
 ### ⁦DAO⁩ کے مضامین {#dao-articles}
 
-- [ڈاؤ (DAO) کیا ہے؟](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [ڈاؤ (DAO) کیا ہے؟](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [ڈاؤز (DAOs) کا گھر](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [ڈاؤ (DAO) کیا ہے اور یہ کس لیے ہے؟](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [DAO سے چلنے والی ڈیجیٹل کمیونٹی کیسے شروع کریں](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

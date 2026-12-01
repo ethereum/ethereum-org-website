@@ -26,32 +26,61 @@ published: 2022-04-01
 
 ## L2トランザクションのコストをさらに削減するにはどうすればよいか？ {#how-can-we-further-reduce-the-cost-of-l2-transactions}
 
-[オプティミスティック・ロールアップ](/developers/docs/scaling/optimistic-rollups)は、誰でも履歴を確認して現在の状態が正しいことを検証できるように、すべての過去のトランザクションの記録を保存する必要があります。
-イーサリアム・メインネットにデータを取り込む最も安価な方法は、それをコールデータとして書き込むことです。
-この解決策は、[オプティミズム](https://help.optimism.io/hc/en-us/articles/4413163242779-What-is-a-rollup-)と[アービトラム](https://developer.offchainlabs.com/docs/rollup_basics#intro-to-rollups)の両方で採用されています。
+[オプティミスティック・ロールアップ](/developers/docs/scaling/optimistic-rollups)は、誰もが履歴をたどって現在の状態が正しいことを検証できるように、すべての過去のトランザクションの記録を保存する必要があります。
+この記事が書かれた時点では、イーサリアム・メインネットにデータを取り込む最も安価な方法は、コールデータとして書き込むことでした。
+このソリューションは、[Optimism](https://docs.optimism.io/op-stack/protocol/overview)と[Arbitrum](https://docs.arbitrum.io/welcome/arbitrum-gentle-introduction)の両方で採用されました。
+デンクン・アップグレード（2024年3月）以降、ロールアップはこのデータを代わりに[ブロブ](/roadmap/danksharding/)に投稿できるようになり、はるかに安価になりました。
 
 ### L2トランザクションのコスト {#cost-of-l2-transactions}
 
 L2トランザクションのコストは、次の2つの要素で構成されています。
 
-1. L2の処理（通常は非常に安価）
-2. L1のストレージ（メインネットのガスコストに連動）
+1. L2での処理（通常は非常に安価）
+2. L1でのストレージ（メインネットのガスコストに連動）
 
-この記事を書いている時点では、オプティミズムでのL2ガスのコストは0.001[Gwei](/developers/docs/gas/#pre-london)です。
-一方、L1ガスのコストは約40 Gweiです。
-[現在の価格はこちらで確認できます](https://public-grafana.optimism.io/d/9hkhMxn7z/public-dashboard?orgId=1&refresh=5m)。
+私が2022年にこの記事を書いたとき、OptimismでのL2ガスのコストは0.001 [Gwei](/developers/docs/gas/#what-is-gas)でした。
+一方、L1ガスのコストは約40 Gweiでした。
 
-コールデータの1バイトのコストは、4ガス（ゼロの場合）または16ガス（それ以外の値の場合）です。
-EVMで最も高価な操作の1つは、ストレージへの書き込みです。
-L2で32バイトのワードをストレージに書き込む最大コストは22100ガスです。現在、これは22.1 Gweiに相当します。
-したがって、コールデータのゼロバイトを1つ節約できれば、約200バイトをストレージに書き込んでもまだ得をすることになります。
+コールデータの1バイトは、4ガス（ゼロの場合）または16ガス（その他の値の場合）のコストがかかります。
+EVMで最もコストのかかる操作の1つは、ストレージへの書き込みです。
+L2で32バイトのワードをストレージに書き込む最大コストは22100ガスです。当時はこれが22.1 Gweiでした。
+したがって、コールデータのゼロバイトを1つでも節約できれば、約200バイトをストレージに書き込んでもお釣りがくる計算になります。
+
+#### 2024年におけるL2コストの変化 {#how-l2-costs-changed-in-2024}
+
+OP Stackの[L1データ手数料](https://docs.optimism.io/op-stack/transactions/fees#l1-data-fee)の計算式は、この記事が書かれてから2回変更されました。
+
+- [Ecotoneアップグレード](https://docs.optimism.io/op-stack/transactions/fees#ecotone)（2024年3月）により、OP Stackチェーンはトランザクションデータをブロブに投稿するようになりました。ブロブの価格は、別の（そして通常ははるかに低い）ブロブ基本料金によって決定されます。
+- [Fjordアップグレード](https://docs.optimism.io/op-stack/transactions/fees#fjord)（2024年7月）により、L1データ手数料は[FastLZ](https://github.com/ariya/FastLZ)圧縮後のトランザクションサイズの推定値に基づいて計算されるようになり、トランザクションあたり最小100バイトとなりました（[仕様を参照](https://specs.optimism.io/protocol/fjord/exec-engine.html)）。
+
+これにより、この記事の残りの部分における分析は、次の3つの点で変わります。
+
+1. ゼロバイトは圧縮率が高いため、ほぼ無料になります。
+   以下の1バイトあたり4ガスおよび16ガスという数値は、L1コールデータのコストであり、現在のOP Stackチェーンでトランザクションデータに対して支払うコストではありません。
+2. 最小値である100バイトを下回る場合、コールデータを短くしてもコストは節約できません。
+   たとえば、2026年10月のOP Mainnetでは、標準的なERC-20の`transfer`（68バイトのコールデータ）と、この記事で紹介する23バイトの短いバージョンは、まったく同じL1データ手数料（最小値である約1 Gwei（10<sup>-9</sup> ETH））を支払うことになります。
+3. ブロブのスペースは安価であるため、現在ではL2の実行手数料がL1のデータ手数料を上回ることがよくあります。
+   L2のガス価格が0.001 Gweiの場合、1000ガスのコストは1 Gweiとなり、L1データ手数料全体と同じになります。そのため、プロキシ・コントラクトを経由するための追加の実行ガスは、節約できるバイト数よりも高くつく可能性があります。
+
+原則は依然として有効です。圧縮後のバイト数が少ないほど、L1データ手数料は低くなります。
+短いABIは、圧縮しにくいデータが大量に含まれるトランザクションや、L1データが高価なチェーンまたは時期に最も意味を持ちます。
+特定のトランザクションがいくら支払うかを確認するには、未署名のトランザクションを使用して[`GasPriceOracle`の事前デプロイ](https://specs.optimism.io/protocol/predeploys.html#gaspriceoracle)で`getL1Fee`を呼び出します。
+たとえば、[Foundry](https://getfoundry.sh/introduction/installation/)の`cast`を使用する場合は次のようになります。
+
+```sh
+TX=$(cast mktx --raw-unsigned --from <your address> --chain 10 --nonce 0 --gas-limit 100000 \
+  --priority-gas-price 1000000 --gas-price 1000000 <destination address> <calldata>)
+cast call 0x420000000000000000000000000000000000000F "getL1Fee(bytes)(uint256)" $TX --rpc-url https://mainnet.optimism.io
+```
+
+結果はWeiで表示されます。
 
 ### ABI {#the-abi}
 
 トランザクションの大部分は、外部所有アカウントからコントラクトにアクセスします。
 ほとんどのコントラクトはSolidityで書かれており、[アプリケーション・バイナリ・インターフェース (ABI)](https://docs.soliditylang.org/en/latest/abi-spec.html#formal-specification-of-the-encoding)に従ってデータフィールドを解釈します。
 
-しかし、ABIは、コールデータの1バイトが算術演算4回分とほぼ同じコストであるL1向けに設計されたものであり、コールデータの1バイトが算術演算1000回分以上のコストとなるL2向けではありません。
+しかし、ABIはL1向けに設計されたものであり、L1ではコールデータの1バイトのコストが約4回の算術演算と同じです。一方、L2では（2022年の価格で）コールデータの1バイトのコストが1000回以上の算術演算に相当します。
 コールデータは次のように分割されます。
 
 | セクション | 長さ | バイト | 無駄なバイト | 無駄なガス | 必要なバイト | 必要なガス |
@@ -59,26 +88,39 @@ L2で32バイトのワードをストレージに書き込む最大コストは2
 | 関数セレクタ |      4 |   0-3 |            3 |         48 |               1 |            16 |
 | ゼロ |     12 |  4-15 |           12 |         48 |               0 |             0 |
 | 宛先アドレス |     20 | 16-35 |            0 |          0 |              20 |           320 |
-| 金額 |     32 | 36-67 |           17 |         64 |              15 |           240 |
-| 合計 |     68 |       |              |        160 |                 |           576 |
+| 金額 |     32 | 36-67 |           17 |         68 |              15 |           240 |
+| 合計 |     68 |       |              |        164 |                 |           576 |
 
 説明：
 
 - **関数セレクタ**: コントラクトの関数は256個未満であるため、1バイトで区別できます。
   これらのバイトは通常ゼロではないため、[16ガスのコストがかかります](https://eips.ethereum.org/EIPS/eip-2028)。
 - **ゼロ**: 20バイトのアドレスを保持するのに32バイトのワードは必要ないため、これらのバイトは常にゼロになります。
-  ゼロを保持するバイトは4ガスのコストがかかります（[イエロー・ペーパー](https://ethereum.github.io/yellowpaper/paper.pdf)の付録G、27ページ、`G`<sub>`txdatazero`</sub>の値を参照）。
+  ゼロを保持するバイトには4ガスのコストがかかります（[イエロー・ペーパー](https://ethereum.github.io/yellowpaper/paper.pdf)の付録G、27ページの`G`<sub>`txdatazero`</sub>の値を参照）。
 - **金額**: このコントラクトで`decimals`が18（通常の値）であり、送金するトークンの最大量が10<sup>18</sup>であると仮定すると、最大量は10<sup>36</sup>になります。
   256<sup>15</sup> &gt; 10<sup>36</sup>であるため、15バイトで十分です。
 
-L1での160ガスの無駄は通常無視できるレベルです。トランザクションには少なくとも[21,000ガス](https://yakkomajuri.medium.com/blockchain-definition-of-the-week-ethereum-gas-2f976af774ed)かかるため、追加の0.8%は問題になりません。
-しかし、L2では状況が異なります。トランザクションのコストのほぼすべては、L1への書き込みによるものです。
+L1での164ガスの無駄は通常無視できます。トランザクションには少なくとも[21,000ガス](https://yakkomajuri.medium.com/blockchain-definition-of-the-week-ethereum-gas-2f976af774ed)のコストがかかるため、0.8%の追加は問題になりません。
+しかし、2022年のL2では状況が異なりました。トランザクションのコストのほぼすべてがL1への書き込みでした。
 トランザクションのコールデータに加えて、109バイトのトランザクションヘッダー（宛先アドレス、署名など）があります。
-したがって、合計コストは`109*16+576+160=2480`となり、そのうち約6.5%を無駄にしていることになります。
+したがって、合計コストは`109*16+576+164=2484`となり、そのうちの約6.6%を無駄にしていることになります。
 
 ## 宛先を制御できない場合のコスト削減 {#reducing-costs-when-you-dont-control-the-destination}
 
-宛先コントラクトを制御できないと仮定しても、[これ](https://github.com/qbzzt/ethereum.org-20220330-shortABI)に似た解決策を使用できます。
+宛先コントラクトを制御できないと仮定しても、[これ](https://github.com/qbzzt/ethereum.org-20220330-shortABI)に似たソリューションを使用できます。
+
+これを実行するには、[Node.js](https://nodejs.org/)とgitが必要です。
+
+```sh
+git clone https://github.com/qbzzt/ethereum.org-20220330-shortABI.git
+cd ethereum.org-20220330-shortABI
+npm install
+npx hardhat test
+```
+
+テストではコントラクトをHardhatの組み込みローカルネットワークにデプロイするため、ETHは必要ありません。
+リポジトリはHardhat 2.9を使用しているため、現在のバージョンのNode.jsではNode.jsのバージョンがサポートされていないという警告が出ますが、テストは引き続きパスします。
+
 関連するファイルを見ていきましょう。
 
 ### Token.sol {#token-sol}
@@ -99,7 +141,7 @@ L1での160ガスの無駄は通常無視できるレベルです。トランザ
 
 ### CalldataInterpreter.sol {#calldatainterpreter-sol}
 
-[これは、トランザクションが短いコールデータで呼び出すことを想定しているコントラクトです](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/contracts/CalldataInterpreter.sol)。
+[これは、トランザクションがより短いコールデータで呼び出すことを想定しているコントラクトです](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/contracts/CalldataInterpreter.sol)。
 1行ずつ見ていきましょう。
 
 ```solidity
@@ -110,30 +152,30 @@ pragma solidity ^0.8.0;
 import { OrisUselessToken } from "./Token.sol";
 ```
 
-呼び出し方を知るために、トークン関数が必要です。
+トークン関数をどのように呼び出すかを知る必要があります。
 
 ```solidity
-コントラクト CalldataInterpreter {
+contract CalldataInterpreter {
 
     OrisUselessToken public immutable token;
 ```
 
-プロキシとして機能するトークンのアドレスです。
+プロキシの対象となるトークンのアドレスです。
 
 ```solidity
 
     /**
-     * @dev トークンのアドレスを指定します
-     * @param tokenAddr_ ERC-20コントラクトのアドレス
+     * @dev トークンアドレスを指定する
+     * @param tokenAddr_ ERC-20コントラクトアドレス
      */
-    コンストラクタ(
+    constructor(
         address tokenAddr_
     )  {
         token = OrisUselessToken(tokenAddr_);
-    }   // constructor
+    }   // コンストラクタ
 ```
 
-トークンアドレスは、指定する必要がある唯一のパラメータです。
+指定する必要があるパラメータはトークンのアドレスのみです。
 
 ```solidity
     function calldataVal(uint startByte, uint length)
@@ -152,7 +194,7 @@ import { OrisUselessToken } from "./Token.sol";
             "calldataVal trying to read beyond calldatasize");
 ```
 
-1つの32バイト（256ビット）ワードをメモリにロードし、目的のフィールドの一部ではないバイトを削除します。
+1つの32バイト（256ビット）のワードをメモリにロードし、目的のフィールドの一部ではないバイトを削除します。
 このアルゴリズムは32バイトより長い値には機能せず、もちろんコールデータの末尾を超えて読み取ることはできません。
 L1ではガスを節約するためにこれらのテストをスキップする必要があるかもしれませんが、L2ではガスが非常に安価であるため、考えられるあらゆる健全性チェックを有効にすることができます。
 
@@ -162,10 +204,10 @@ L1ではガスを節約するためにこれらのテストをスキップする
         }
 ```
 
-呼び出しから`fallback()`にデータをコピーすることもできましたが（下記参照）、EVMのアセンブリ言語である[Yul](https://docs.soliditylang.org/en/v0.8.12/yul.html)を使用する方が簡単です。
+`fallback()`への呼び出しからデータをコピーすることもできましたが（以下を参照）、EVMのアセンブリ言語である[Yul](https://docs.soliditylang.org/en/v0.8.12/yul.html)を使用する方が簡単です。
 
 ここでは、[CALLDATALOADオペコード](https://www.evm.codes/#35)を使用して、バイト`startByte`から`startByte+31`をスタックに読み込みます。
-一般に、Yulでのオペコードの構文は`<opcode name>(<first stack value, if any>,<second stack value, if any>...)`です。
+一般的に、Yulにおけるオペコードの構文は`<opcode name>(<first stack value, if any>,<second stack value, if any>...)`です。
 
 ```solidity
 
@@ -184,8 +226,8 @@ L1ではガスを節約するためにこれらのテストをスキップする
     fallback() external {
 ```
 
-Solidityコントラクトへの呼び出しがどの関数シグネチャとも一致しない場合、[`fallback()`関数](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function)が呼び出されます（存在すると仮定して）。
-`CalldataInterpreter`の場合、他の`external`や`public`関数がないため、_すべての_呼び出しがここに到達します。
+Solidityコントラクトへの呼び出しがどの関数シグネチャとも一致しない場合、[`fallback()`関数](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function)が呼び出されます（存在すると仮定した場合）。
+`CalldataInterpreter`の場合、他の`external`関数や`public`関数がないため、_あらゆる_呼び出しがここに到達します。
 
 ```solidity
         uint _func;
@@ -196,24 +238,24 @@ Solidityコントラクトへの呼び出しがどの関数シグネチャとも
 コールデータの最初のバイトを読み取ります。これにより、関数がわかります。
 ここで関数が利用できない理由は2つあります。
 
-1. `pure`または`view`である関数は、状態を変更せず、（オフチェーンで呼び出された場合）ガスを消費しません。
-   それらのガスコストを削減しようとすることは無意味です。
+1. `pure`または`view`である関数は、状態を変更せず、（オフチェーンで呼び出された場合）ガスのコストがかかりません。
+   これらのガスコストを削減しようとすることは無意味です。
 2. [`msg.sender`](https://docs.soliditylang.org/en/v0.8.12/units-and-global-variables.html#block-and-transaction-properties)に依存する関数。
    `msg.sender`の値は、呼び出し元ではなく`CalldataInterpreter`のアドレスになります。
 
-残念ながら、[ERC-20の仕様を見ると](https://eips.ethereum.org/EIPS/eip-20)、残る関数は`transfer`の1つだけです。
-これにより、残る関数は2つだけになります。`transfer`（`transferFrom`を呼び出せるため）と`faucet`（呼び出し元にトークンを送金し直すことができるため）です。
+残念ながら、[ERC-20の仕様を見ると](https://eips.ethereum.org/EIPS/eip-20)、標準関数は`transfer`の1つしか残りません（`transferFrom`を呼び出すことができるため）。
+テストトークンには`faucet`もありますが、呼び出し元にトークンを送金し返すことができるため、これをサポートできます。
 
 ```solidity
 
-        // 以下を使用してトークンの状態を変更するメソッドを呼び出します
+        // 次を使用してトークンの状態変更メソッドを呼び出す
         // コールデータからの情報
 
-        // faucet
+        // フォーセット
         if (_func == 1) {
 ```
 
-パラメータを持たない`faucet()`への呼び出し。
+`faucet()`への呼び出し。パラメータはありません。
 
 ```solidity
             token.faucet();
@@ -227,7 +269,7 @@ Solidityコントラクトへの呼び出しがどの関数シグネチャとも
 そのため、すべてのトークンを呼び出し元に送金します。
 
 ```solidity
-        // 送金（そのためのアローワンスがあると仮定します）
+        // 送金（そのためのアローワンスがあると仮定する）
         if (_func == 2) {
 ```
 
@@ -251,31 +293,31 @@ Solidityコントラクトへの呼び出しがどの関数シグネチャとも
                 calldataVal(21, 2)
 ```
 
-この特定のコントラクトでは、誰かが送金したいと思うトークンの最大数が2バイト（65536未満）に収まると仮定します。
+この特定のコントラクトでは、誰かが送金したいと思うトークンの最大数が2バイト（65536未満）に収まると仮定しています。
 
 ```solidity
             );
         }
 ```
 
-全体として、送金には35バイトのコールデータが必要です。
+全体として、送金には23バイトのコールデータが必要です。
 
 | セクション | 長さ | バイト |
 | ------------------- | -----: | ----: |
 | 関数セレクタ |      1 |     0 |
-| 宛先アドレス |     32 |  1-32 |
-| 金額 |      2 | 33-34 |
+| 宛先アドレス |     20 |  1-20 |
+| 金額 |      2 | 21-22 |
 
 ```solidity
     }   // fallback
 
-}       // contract CalldataInterpreter
+}       // コントラクト CalldataInterpreter
 ```
 
 ### test.js {#test-js}
 
 [このJavaScriptの単体テスト](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/test/test.js)は、このメカニズムの使用方法（および正しく機能することの検証方法）を示しています。
-[chai](https://www.chaijs.com/)と[ethers](https://docs.ethers.io/v5/)を理解していると仮定し、コントラクトに特に関連する部分のみを説明します。
+[chai](https://www.chaijs.com/)と[ethers](https://docs.ethers.org/v5/)を理解していると仮定し、コントラクトに特に関連する部分のみを説明します。
 
 ```js
 const { expect } = require("chai");
@@ -323,7 +365,7 @@ ABIに従っていないため、トランザクションを作成するため�
     await (await signer.sendTransaction(faucetTx)).wait()
 ```
 
-すでに宛先（`faucetTx.to`）を指定しており、トランザクションに署名する必要があるため、[署名者の`sendTransaction`メソッド](https://docs.ethers.io/v5/api/signer/#Signer-sendTransaction)を呼び出します。
+すでに宛先（`faucetTx.to`）を指定しており、トランザクションに署名する必要があるため、[署名者の`sendTransaction`メソッド](https://docs.ethers.org/v5/api/signer/#Signer-sendTransaction)を呼び出します。
 
 ```javascript
 // faucetがトークンを正しく提供するか確認します
@@ -369,10 +411,16 @@ const transferTx = {
 
 宛先コントラクトを制御できる場合は、コールデータ・インタープリターを信頼しているため、`msg.sender`のチェックをバイパスする関数を作成できます。
 [これがどのように機能するかの例は、こちらの`control-contract`ブランチで確認できます](https://github.com/qbzzt/ethereum.org-20220330-shortABI/tree/control-contract)。
+これを実行するには、先ほどクローンしたリポジトリでそのブランチに切り替え、テストを再度実行します。
 
-コントラクトが外部トランザクションにのみ応答する場合、コントラクトを1つ持つだけで済みます。
+```sh
+git checkout control-contract
+npx hardhat test
+```
+
+コントラクトが外部トランザクションにのみ応答する場合であれば、1つのコントラクトを持つだけで済むかもしれません。
 しかし、それでは[コンポーザビリティ](/developers/docs/smart-contracts/composability/)が損なわれます。
-通常のERC-20呼び出しに応答するコントラクトと、短いコールデータを持つトランザクションに応答する別のコントラクトを持つ方がはるかに優れています。
+通常のERC-20呼び出しに応答するコントラクトと、短いコールデータを持つトランザクションに応答する別のコントラクトを用意する方がはるかに優れています。
 
 ### Token.sol {#token-sol-2}
 
@@ -574,11 +622,12 @@ expect(await token.balanceOf(destAddr2)).to.equal(255)
 2つの新しい関数をテストします。
 `transferFromTx`には、アローワンスの付与者と受信者の2つのアドレスパラメータが必要であることに注意してください。
 
-## おわりに {#conclusion}
+## まとめ {#conclusion}
 
-[オプティミズム](https://medium.com/ethereum-optimism/the-road-to-sub-dollar-transactions-part-2-compression-edition-6bb2890e3e92)と[アービトラム](https://developer.offchainlabs.com/docs/special_features)はどちらも、L1に書き込まれるコールデータのサイズを縮小し、それによってトランザクションのコストを削減する方法を模索しています。
-しかし、汎用的な解決策を模索するインフラストラクチャ・プロバイダーとして、私たちの能力には限界があります。
-dapp開発者であるあなたは、アプリケーション固有の知識を持っているため、私たちが汎用的な解決策で行うよりもはるかにうまくコールデータを最適化できます。
-この記事が、あなたのニーズに合った理想的な解決策を見つけるのに役立つことを願っています。
+[Optimism](https://docs.optimism.io/op-stack/transactions/fees#fjord)と[Arbitrum](https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees)は現在、トランザクションのコストを削減するために、L1に書き込むデータを圧縮し、圧縮後のサイズに基づいて各トランザクションに課金しています。
+しかし、汎用的なソリューションを模索するインフラストラクチャ・プロバイダーとして、私たちの能力には限界があります。
+dapp開発者であるあなたはアプリケーション固有の知識を持っているため、私たちが汎用的なソリューションで行うよりもはるかにうまくコールデータを最適化できます。
+この記事が、あなたのニーズに合った理想的なソリューションを見つけるのに役立つことを願っています。
 
 [私の他の記事はこちらをご覧ください](https://cryptodocguy.pro/)。
+

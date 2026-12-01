@@ -30,11 +30,11 @@ Cuando ejecutas un validador, tienes un conjunto de credenciales de retiro. Esta
 
 1. Credenciales de retiro de **Tipo 0**: Si las credenciales de retiro de tu validador comienzan con `0x00...`, depositaste antes de la bifurcación dura Shapella y aún no tienes configurada una dirección de retiro.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Credencial de retiro de Tipo 0](./0x00-wd.png)
 
 2. Credenciales de retiro de **Tipo 1**: Si las credenciales de retiro de tu validador comienzan con `0x01...`, depositaste después de la bifurcación dura Shapella o ya convertiste tus credenciales de **Tipo 0** a credenciales de **Tipo 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Credencial de retiro de Tipo 1](./0x01-wd.png)
 
 3. Credenciales de retiro de **Tipo 2**: Este nuevo tipo de credencial de retiro comenzará con `0x02...` y se habilitará después de Pectra. A los validadores con credenciales de retiro de **Tipo 2** a veces se les llama "**validadores de capitalización**" (compounding validators).
 
@@ -80,7 +80,7 @@ El validador debe...
 - no estar en estado de salida (ni haber sufrido un recorte)
 - no tener retiros pendientes activados manualmente (no se aplica a los barridos automáticos)
 
-![conversion illustration](./conversion.png)
+![Ilustración de conversión](./conversion.png)
 
 ### Requisitos para consolidar {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ El validador de destino debe:
 - tener credenciales de retiro de **Tipo 2**
 - no estar en estado de salida.
 
-![consolidation illustration](./consolidation.png)
+![Ilustración de consolidación](./consolidation.png)
 
 ### La solicitud de consolidación {#the-consolidation-request}
 
@@ -144,9 +144,7 @@ Hay varias herramientas disponibles para gestionar las consolidaciones. La herra
 ## Preguntas frecuentes {#faq}
 
 ### ¿Optar por participar cambia mi suerte en las propuestas o mis recompensas? {#change-luck-or-rewards}
-
-No. Optar por participar no disminuye tus posibilidades de propuesta: tus deberes y la selección de propuestas siguen siendo los mismos. Por ejemplo, si tienes dos validadores de 32 ETH frente a un validador de 64 ETH, tendrás las mismas posibilidades totales de ser seleccionado para proponer un bloque y ganar recompensas.
-
+No. Optar por participar no disminuye tu probabilidad de proponer: tus deberes y la selección de propuestas siguen siendo los mismos. Por ejemplo, si tienes dos validadores de 32 ETH frente a un validador de 64 ETH, tendrás las mismas posibilidades totales de ser seleccionado para proponer un bloque y ganar recompensas.
 ### ¿Optar por participar cambia mi riesgo de recorte? {#change-slashing-risk}
 
 Para los operadores más pequeños o no profesionales, la respuesta corta es no. La respuesta más larga es que, para los operadores profesionales que ejecutan muchos validadores por nodo con alertas rápidas, la consolidación en menos validadores puede reducir su capacidad de reaccionar ante un recorte y prevenir eventos en cascada. La *penalización* inicial por recorte para todos los validadores se ha reducido drásticamente de 1 ETH (por cada 32 ETH) a 0,0078125 ETH (por cada 32 ETH) para compensar este riesgo.

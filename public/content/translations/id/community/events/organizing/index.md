@@ -113,7 +113,7 @@ Setelah Anda memanfaatkan dukungan lokal, perluas jangkauan Anda ke pemain globa
 
 #### Bentuk alternatif pendanaan peristiwa Anda {#alternative-forms-of-funding-your-event}
 
-Hibah adalah sumber pendanaan potensial lainnya yang sering diabaikan oleh banyak penyelenggara. Program seperti [Program Dukungan Ekosistem](https://esp.ethereum.foundation/) (ESP) dari Yayasan Ethereum dan [inisiatif hibah lainnya](https://ethereum.org/community/grants/#ethereum-grants) ada untuk mendukung peristiwa yang digerakkan oleh komunitas.
+Hibah adalah sumber pendanaan potensial lainnya yang sering diabaikan oleh banyak penyelenggara. Program seperti [Program Dukungan Ekosistem](https://esp.ethereum.foundation/) (ESP) dari Yayasan Ethereum dan [inisiatif hibah lainnya](/community/grants/) ada untuk mendukung peristiwa yang digerakkan oleh komunitas.
 
 Selain sponsor finansial, pertimbangkan kemitraan dalam bentuk barang (in-kind), terutama untuk makanan dan minuman. Merek yang selaras dengan budaya lokal atau komunitas teknologi dapat menjadi mitra yang hebat untuk peristiwa Anda. Merek kopi, perusahaan minuman, atau bahkan kedai pizza lokal mungkin bersedia menyediakan produk sebagai imbalan atas visibilitas di peristiwa tersebut. Kolaborasi ini dapat membantu mengurangi biaya sekaligus meningkatkan pengalaman peserta.
 
@@ -210,10 +210,10 @@ Podcast: Cara menyelenggarakan dan mempromosikan peristiwa ETH dari A-Z:
 
 - [Studi kasus ETHWarsaw, oleh Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
-Twitter space:
+Twitter Space:
 
 - [AMA Komunitas ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Artikel:
 
-- [Membangun ETHKL, oleh Danny H.](https://sekto.tech/ethkl24)
+

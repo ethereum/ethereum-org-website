@@ -1,6 +1,6 @@
 ---
-title: آن لائن کمیونٹیز
-description: آن لائن فورمز، چیٹ رومز، اور سوشل میڈیا کمیونٹیز دریافت کریں جہاں ایتھیریم کے شائقین بات چیت اور تعاون کے لیے جمع ہوتے ہیں۔
+title: "آن لائن کمیونٹیز"
+description: "آن لائن فورمز، چیٹ رومز، اور سوشل میڈیا کمیونٹیز دریافت کریں جہاں ایتھیریم کے شائقین بات چیت اور تعاون کے لیے جمع ہوتے ہیں۔"
 lang: ur
 ---
 
@@ -48,11 +48,11 @@ lang: ur
 <SocialListItem socialIcon="discord"><Link href="https://ethglobal.com/discord"><span dir="ltr">Ethereum Hackers</span></Link> - ETHGlobal کے زیر انتظام ڈسکارڈ چیٹ: دنیا بھر کے ایتھیریم ہیکرز کے لیے ایک آن لائن کمیونٹی</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/5W5tVb3"><span dir="ltr">CryptoDevs</span></Link> - ایتھیریم ڈیولپمنٹ پر مرکوز ڈسکارڈ کمیونٹی</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethstaker">EthStaker ڈسکارڈ</Link> - موجودہ اور ممکنہ اسٹیکرز کے لیے کمیونٹی کے زیر انتظام رہنمائی، تعلیم، تعاون، اور وسائل</SocialListItem>
-<SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethereum-org"><span dir="ltr">Ethereum.org</span> ویب سائٹ ٹیم</Link> - آئیں اور ٹیم اور کمیونٹی کے لوگوں کے ساتھ <span dir="ltr">ethereum.org</span> ویب ڈیولپمنٹ اور ڈیزائن پر بات چیت کریں</SocialListItem>
+<SocialListItem socialIcon="discord"><Link href="/discord/"><span dir="ltr">Ethereum.org</span> ویب سائٹ ٹیم</Link> - آئیں اور ٹیم اور کمیونٹی کے لوگوں کے ساتھ <span dir="ltr">ethereum.org</span> ویب ڈیولپمنٹ اور ڈیزائن پر بات چیت کریں</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.matos.club/"><span dir="ltr">Matos</span> ڈسکارڈ</Link> - Web3 تخلیق کاروں کی کمیونٹی جہاں بلڈرز، صنعتی رہنما، اور ایتھیریم کے شائقین جمع ہوتے ہیں۔ ہم Web3 ڈیولپمنٹ، ڈیزائن، اور کلچر کے بارے میں پرجوش ہیں۔ آئیں ہمارے ساتھ مل کر بنائیں۔</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://matrix.to/#/#ethereum_solidity:gitter.im"><span dir="ltr">Solidity Matrix</span></Link> - Solidity ڈیولپمنٹ کے لیے چیٹ (<span dir="ltr">Matrix</span>)</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://ethereum.stackexchange.com/"><span dir="ltr">Ethereum Stack Exchange</span></Link> <i>- سوال و جواب کا فورم</i></SocialListItem>
-<SocialListItem socialIcon="webpage"><Link href="https://app.peera.ai/"><span dir="ltr">Peera Community Forum</span></Link> <i>- لامركزی سوال و جواب کا فورم</i></SocialListItem>
+<SocialListItem socialIcon="webpage"><Link href="https://www.peera.ai/community-forum"><span dir="ltr">Peera Community Forum</span></Link> <i>- لامركزی سوال و جواب کا فورم</i></SocialListItem>
 
 ## یوٹیوب اور X (سابقہ ٹوئٹر) {#youtube-and-twitter}
 

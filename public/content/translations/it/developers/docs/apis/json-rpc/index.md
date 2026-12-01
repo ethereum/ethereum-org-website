@@ -1394,7 +1394,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 Restituisce inoltre _uno dei seguenti_ :
 
 - `root` : `DATA` 32 byte della radice di stato post-transazione (pre-Byzantium)
-- `status`: `QUANTITY `1` (successo) oppure `0` (fallimento)
+- `status`: `QUANTITY` `1` (successo) oppure `0` (fallimento)
 
 **Esempio**
 
@@ -1889,7 +1889,7 @@ Questa era solo una breve introduzione ad alcune delle attività più comuni, ch
 
 ## Argomenti correlati {#related-topics}
 
-- [Specifica JSON-RPC](http://www.jsonrpc.org/specification)
+- [Specifica JSON-RPC](https://www.jsonrpc.org/specification)
 - [Nodi e client](/developers/docs/nodes-and-clients/)
 - [API JavaScript](/developers/docs/apis/javascript/)
 - [API di backend](/developers/docs/apis/backend/)

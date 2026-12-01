@@ -64,7 +64,7 @@ export class HomePage extends BasePage {
     await buildButton.hover()
 
     const builderHomeLink = this.primaryNav.getByRole("link", {
-      name: testData.navigation.menu[2].subsections[0], // Builder's home
+      name: new RegExp(`^${testData.navigation.menu[2].subsections[0]}`), // Developers hub
     })
     await builderHomeLink.click()
 
@@ -85,21 +85,14 @@ export class HomePage extends BasePage {
    */
   async navigateFromMobileMenu(
     section: string,
-    subsection: string,
     link: string,
     expectedUrl: string | RegExp
   ) {
     // Click on main section
     const sectionButton = this.mobileSidebar.getByRole("button", {
-      name: section,
+      name: new RegExp(`^${section}`, "i"),
     })
     await sectionButton.click()
-
-    // Click on subsection
-    const subsectionButton = this.mobileSidebar.getByRole("button", {
-      name: new RegExp(`^${subsection}`, "i"),
-    })
-    await subsectionButton.click()
 
     // Click on final link
     const finalLink = this.mobileSidebar.getByRole("link", {
@@ -128,7 +121,9 @@ export class HomePage extends BasePage {
   async verifyMobileNavigation() {
     for (const section of testData.navigation.menu) {
       await expect(
-        this.mobileSidebar.getByRole("button", { name: section.name })
+        this.mobileSidebar.getByRole("button", {
+          name: new RegExp(`^${section.name}`),
+        })
       ).toBeVisible()
     }
   }

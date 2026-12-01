@@ -50,7 +50,7 @@ Uygulamalar, Ethereum blokzincirinde yaşayan kod parçacıkları olan akıllı 
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ethereum geliştiricisi Blok inşası illüstrasyonu](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Uygulamaların tümü Ethereum üzerinde inşa edildiğinde, hepsi birbiriyle uy
 <ExpandableCard title="En iyi kripto cüzdanı hangisidir?" visible>
   <p>Kripto cüzdanı, token'larınızı tutmanızı ve Ethereum hesabınızı yönetmenizi sağlar. Her biri farklı bir amaca hizmet eden birçok harika cüzdan vardır. Sizin için en iyi cüzdanın hangisi olduğunu öğrenmek için [cüzdan listemizi](/wallets/find-wallet) ziyaret edin.</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

@@ -1393,7 +1393,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 இது _இரண்டில் ஒன்றையும்_ வழங்குகிறது:
 
 - `root` : `DATA` பரிவர்த்தனைக்குப் பிந்தைய நிலை ரூட்டின் 32 பைட்டுகள் (பைசான்டியத்திற்கு முந்தையது)
-- `status`: `QUANTITY `1` (வெற்றி) அல்லது `0` (தோல்வி)
+- `status`: `QUANTITY` `1` (வெற்றி) அல்லது `0` (தோல்வி)
 
 **எடுத்துக்காட்டு**
 
@@ -1887,7 +1887,7 @@ web3.sha3("Print(uint256)")
 
 ## தொடர்புடைய தலைப்புகள் {#related-topics}
 
-- [ஜேசன்-ஆர்பிசி விவரக்குறிப்பு](http://www.jsonrpc.org/specification)
+- [ஜேசன்-ஆர்பிசி விவரக்குறிப்பு](https://www.jsonrpc.org/specification)
 - [கணுக்கள் மற்றும் கிளையண்டுகள்](/developers/docs/nodes-and-clients/)
 - [JavaScript APIகள்](/developers/docs/apis/javascript/)
 - [பின்தள APIகள்](/developers/docs/apis/backend/)

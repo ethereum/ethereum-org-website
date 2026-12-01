@@ -1,6 +1,6 @@
 ---
 title: Comment identifier les jetons frauduleux
-description: Comprendre les jetons frauduleux, comment ils se font passer pour légitimes et comment les éviter.
+description: "Comprendre les jetons frauduleux, comment ils se font passer pour légitimes et comment les éviter."
 lang: fr
 ---
 
@@ -14,7 +14,7 @@ Il y a deux façons dont ils sont susceptibles de vous tromper :
 Pour illustrer ce que sont les jetons frauduleux et comment les identifier, nous allons en examiner un exemple : [`wARB`](https://eth.blockscout.com/token/0xB047c8032b99841713b8E3872F06cF32beb27b82). Ce jeton tente de ressembler au jeton légitime [`ARB`](https://eth.blockscout.com/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1).
 
 <ExpandableCard
-title="What is ARB?"
+title="Qu'est-ce qu'ARB ?"
 contentPreview=''>
 
 Arbitrum est une organisation qui développe et gère des [rollups optimistes](/developers/docs/scaling/optimistic-rollups/). Initialement, Arbitrum était organisée comme une entreprise à but lucratif, mais a ensuite pris des mesures pour se décentraliser. Dans le cadre de ce processus, ils ont émis un [jeton de gouvernance](/dao/#token-based-membership) échangeable.
@@ -22,7 +22,7 @@ Arbitrum est une organisation qui développe et gère des [rollups optimistes](/
 </ExpandableCard>
 
 <ExpandableCard
-title="Why is the scam token called wARB?"
+title="Pourquoi le jeton frauduleux s'appelle-t-il wARB ?"
 contentPreview=''>
 
 Il existe une convention sur Ethereum selon laquelle, lorsqu'un actif n'est pas conforme à la norme ERC-20, nous en créons une version « enveloppée » dont le nom commence par « w ». Ainsi, par exemple, nous avons le wBTC pour le bitcoin et le <a href="https://cointelegraph.com/news/what-is-wrapped-ethereum-weth-and-how-does-it-work">wETH pour l'ether</a>.
@@ -36,7 +36,7 @@ Il n'est pas logique de créer une version enveloppée d'un jeton ERC-20 qui est
 L'intérêt principal d'Ethereum est la décentralisation. Cela signifie qu'il n'y a pas d'autorité centrale qui puisse confisquer vos actifs ou vous empêcher de déployer un contrat intelligent. Mais cela signifie également que les escrocs peuvent déployer n'importe quel contrat intelligent qu'ils souhaitent.
 
 <ExpandableCard
-title="What are smart contracts?"
+title="Que sont les contrats intelligents ?"
 contentPreview=''>
 
 Les [contrats intelligents](/developers/docs/smart-contracts/) sont les programmes qui s'exécutent sur la chaîne de blocs Ethereum. Chaque jeton ERC-20, par exemple, est implémenté sous la forme d'un contrat intelligent.
@@ -73,17 +73,17 @@ La meilleure pratique pour éviter cela est de vérifier attentivement l'URL des
 
 Les jetons frauduleux ont généralement de minuscules réserves de liquidité, voire aucune, car les escrocs ne veulent pas risquer de vrais actifs. Par exemple, la réserve Uniswap `ARB`/`ETH` détient environ un million de dollars ([voir ici pour la valeur actualisée](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) et l'achat ou la vente d'une petite quantité ne va pas modifier le prix :
 
-![Buying a legitimate token](./uniswap-real.png)
+![Achat d'un jeton légitime](./uniswap-real.png)
 
 Mais lorsque vous essayez d'acheter le jeton frauduleux `wARB`, même un achat infime modifierait le prix de plus de 90 % :
 
-![Buying a scam token](./uniswap-scam.png)
+![Achat d'un jeton frauduleux](./uniswap-scam.png)
 
 C'est une autre preuve qui nous montre que `wARB` n'est probablement pas un jeton légitime.
 
 3. **Regardez sur Etherscan**. De nombreux jetons frauduleux ont déjà été identifiés et signalés par la communauté. Ces jetons sont [marqués dans Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Bien qu'Etherscan ne soit pas une source de vérité absolue (c'est la nature des réseaux décentralisés qu'il ne puisse y avoir de source faisant autorité en matière de légitimité), les jetons identifiés par Etherscan comme des arnaques sont très probablement des arnaques.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Jeton frauduleux sur Etherscan](./etherscan-scam.png)
 
 ## Conclusion {#conclusion}
 

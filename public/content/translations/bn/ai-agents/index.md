@@ -1,11 +1,11 @@
 ---
 title: "এআই এজেন্ট"
 metaTitle: "এআই এজেন্ট | ইথেরিয়ামে এআই এজেন্ট"
-description: "ইথেরিয়ামে এআই এজেন্টগুলির একটি ওভারভিউ"
+description: "ইথেরিয়ামে এআই এজেন্ট কী? কীভাবে স্বায়ত্তশাসিত এজেন্টরা সম্পদ ধারণ করে, ট্রেড করে, DeFi ব্যবহার করে এবং অনচেইনে একে অপরকে অর্থ প্রদান করে, সেই সাথে কোন ঝুঁকিগুলোর দিকে নজর রাখতে হবে তা জানুন।"
 lang: bn
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "টার্মিনাল টেবিলে জড়ো হওয়া মানুষ"
 summaryPoints:
   - "এআই যা ব্লকচেইনের সাথে যোগাযোগ করে এবং স্বাধীনভাবে ট্রেড করে"

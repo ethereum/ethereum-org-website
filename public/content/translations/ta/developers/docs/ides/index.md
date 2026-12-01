@@ -54,11 +54,12 @@ lang: ta
 ## செருகுநிரல்கள் மற்றும் நீட்டிப்புகள் {#plugins-extensions}
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code-க்கான எத்திரியம் Solidity மொழி
-- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat குழுவின் Solidity மற்றும் Hardhat ஆதரவு
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier ஐப் பயன்படுத்தும் குறியீட்டு வடிவமைப்பான் (Code formatter)
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat குழு வழங்கும் Solidity மற்றும் Hardhat ஆதரவு
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier-ஐப் பயன்படுத்தும் குறியீட்டு வடிவமைப்பான்
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc மற்றும் Foundry மூலம் இயங்கும் வேகமான Solidity மொழி சேவையகம்
 
 ## மேலும் படிக்க {#further-reading}
 
-- [எத்திரியம் IDEகள்](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- Alchemy-இன் எத்திரியம் IDEகளின் பட்டியல்_
+- [எத்திரியம் IDEகள்](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- Alchemy-இன் எத்திரியம் IDEகளின் பட்டியல்_
 
 _உங்களுக்கு உதவிய சமூக வளம் பற்றித் தெரியுமா? இந்தப் பக்கத்தைத் திருத்தி அதைச் சேர்க்கவும்!_

@@ -1,6 +1,6 @@
 ---
-title: 如何兑换代币
-description: 关于如何在以太坊上兑换代币的指南。
+title: "如何兑换代币"
+description: "在以太坊上兑换代币的分步指南：将你的钱包连接到去中心化交易所，查看费用和滑点，并确认交易。"
 lang: zh
 ---
 
@@ -27,19 +27,19 @@ lang: zh
 ## 2. 选择你希望兑换的代币对 {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 例如，ETH 和 DAI。确保你拥有这两种代币中其中一种的资金。
-![Common interface for swapping](./swap1.png)
+![常见的兑换界面](./swap1.png)
 
 ## 3. 输入你想要交易的代币数量并点击兑换 {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 交易所将自动计算你将获得多少代币。
 
-![Common interface for swapping](./swap2.png)
+![常见的兑换界面](./swap2.png)
 
 ## 4. 确认交易 {#4-confirm-the-transaction}
 
 检查交易详情。查看汇率和任何其他费用，以防出现意外情况。
 
-![Common interface for reviewing the transaction](./swap3.png)
+![常见的审查交易界面](./swap3.png)
 
 ## 5. 等待交易被处理 {#5-wait-for-the-transaction-to-be-processed}
 

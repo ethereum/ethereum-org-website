@@ -1393,7 +1393,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 它还会返回以下_其中之一_：
 
 - `root` : `DATA` 32 字节的交易后状态根（拜占庭升级前）
-- `status`: `QUANTITY `1`（成功）或 `0`（失败）
+- `status`: `QUANTITY` `1`（成功）或 `0`（失败）
 
 **示例**
 
@@ -1887,7 +1887,7 @@ web3.sha3("Print(uint256)")
 
 ## 相关主题 {#related-topics}
 
-- [JSON-RPC 规范](http://www.jsonrpc.org/specification)
+- [JSON-RPC 规范](https://www.jsonrpc.org/specification)
 - [节点与客户端](/developers/docs/nodes-and-clients/)
 - [JavaScript API](/developers/docs/apis/javascript/)
 - [后端 API](/developers/docs/apis/backend/)

@@ -1,22 +1,20 @@
 "use client"
 
 import React from "react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import { Progress } from "@/components/ui/progress"
 
-import { dateTimeFormat } from "@/lib/utils/date"
+import { getLocaleYear } from "@/lib/utils/date"
 
 import { type BadgeWithOwned } from "../CollectiblesContent"
-
-import useTranslation from "@/hooks/useTranslation"
 
 type CollectiblesProgressProps = {
   badges: BadgeWithOwned[]
 }
 
 const CollectiblesProgress = ({ badges }: CollectiblesProgressProps) => {
-  const { t } = useTranslation("page-collectibles")
+  const t = useTranslations("page-collectibles")
   const locale = useLocale()
 
   const currentYear = new Date().getFullYear().toString()
@@ -40,9 +38,7 @@ const CollectiblesProgress = ({ badges }: CollectiblesProgressProps) => {
       {contributorSinceYear < Infinity && (
         <p className="text-body-medium">
           {t("page-collectibles-contributing-since")}:{" "}
-          {dateTimeFormat(locale, {
-            year: "numeric",
-          }).format(new Date().setFullYear(contributorSinceYear))}
+          {getLocaleYear(locale, Date.UTC(contributorSinceYear, 0, 1))}
         </p>
       )}
       <div className="space-y-1">

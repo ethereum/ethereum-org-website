@@ -1,19 +1,16 @@
 import { pick } from "lodash"
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
 
-import ActionCard from "@/components/ActionCard"
 import ContentFeedback from "@/components/ContentFeedback"
 import PageHero from "@/components/Hero/PageHero"
 import I18nProvider from "@/components/I18nProvider"
+import { Image } from "@/components/Image"
 import MainArticle from "@/components/MainArticle"
 import { Flex } from "@/components/ui/flex"
 import InlineLink from "@/components/ui/Link"
+import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { ListItem, OrderedList } from "@/components/ui/list"
 import { Section } from "@/components/ui/section"
 
@@ -28,6 +25,7 @@ import quarterData from "@/data/translation-reports/quarter/quarter-data.json"
 import ThemedCertificate from "./_components/themed-certificate"
 import TranslationLeaderboard from "./_components/translation-leaderboard"
 import PageJsonLD from "./page-jsonld"
+import { getTranslationLeaderboardRows } from "./utils"
 
 import heroImg from "@/public/images/doge-computer.png"
 import whatIsEthereumImg from "@/public/images/what-is-ethereum.png"
@@ -35,8 +33,6 @@ import whatIsEthereumImg from "@/public/images/what-is-ethereum.png"
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations(
     "page-contributing-translation-program-acknowledgements"
@@ -53,6 +49,12 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     "contributing/translation-program/acknowledgements",
     locale as Lang
   )
+
+  // Sort and trim the raw reports here so only the rows the leaderboard can
+  // render reach the client component.
+  const monthRows = getTranslationLeaderboardRows(monthData)
+  const quarterRows = getTranslationLeaderboardRows(quarterData)
+  const allTimeRows = getTranslationLeaderboardRows(allTimeData)
 
   return (
     <>
@@ -107,14 +109,26 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           </h2>
           <I18nProvider locale={locale} messages={messages}>
             <TranslationLeaderboard
-              monthData={monthData}
-              quarterData={quarterData}
-              allTimeData={allTimeData}
+              monthData={monthRows}
+              quarterData={quarterRows}
+              allTimeData={allTimeRows}
             />
           </I18nProvider>
           <p>
             {t(
               "page-contributing-translation-program-acknowledgements-translation-leaderboard-1"
+            )}
+          </p>
+          <p>
+            {t.rich(
+              "page-contributing-translation-program-acknowledgements-translatathon-leaderboard",
+              {
+                a: (chunks) => (
+                  <InlineLink href="/contributing/translation-program/translatathon/leaderboard/">
+                    {chunks}
+                  </InlineLink>
+                ),
+              }
             )}
           </p>
         </Section>
@@ -130,18 +144,36 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               "page-contributing-translation-program-acknowledgements-our-translators-1"
             )}
           </p>
-          <ActionCard
-            className="my-8"
-            imageWidth={260}
-            href="/contributing/translation-program/contributors/"
-            title={t(
-              "page-contributing-translation-program-acknowledgements-our-translators-view-all"
-            )}
-            description={t(
-              "page-contributing-translation-program-acknowledgements-our-translators-cta"
-            )}
-            image={whatIsEthereumImg}
-          />
+          <LinkBox className="my-8 flex flex-col shadow-lg hover:scale-[1.02] hover:rounded hover:bg-background-highlight hover:shadow-xl hover:duration-100 focus:scale-[1.02] focus:rounded focus:shadow-xl focus:duration-100 md:flex-row">
+            <Flex className="flex h-65 flex-row items-end justify-center bg-fade-accent-a">
+              <Image
+                src={whatIsEthereumImg}
+                alt=""
+                className="max-h-full w-65 shrink-0 self-center object-cover p-4"
+                sizes="260px"
+              />
+            </Flex>
+            <div className="flex flex-col justify-center p-6">
+              <h3 className="mt-2 mb-4 text-2xl leading-snug">
+                <LinkOverlay asChild>
+                  <InlineLink
+                    href="/contributing/translation-program/contributors/"
+                    hideArrow
+                    className="text-body no-underline"
+                  >
+                    {t(
+                      "page-contributing-translation-program-acknowledgements-our-translators-view-all"
+                    )}
+                  </InlineLink>
+                </LinkOverlay>
+              </h3>
+              <p className={"mb-0 text-body/65"}>
+                {t(
+                  "page-contributing-translation-program-acknowledgements-our-translators-cta"
+                )}
+              </p>
+            </div>
+          </LinkBox>
         </Section>
 
         <Section className="space-y-8" id="certificate">
@@ -184,7 +216,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               {t(
                 "page-contributing-translation-program-acknowledgements-how-to-claim-1"
               )}{" "}
-              <InlineLink href="https://discord.gg/ethereum-org">
+              <InlineLink href="/discord/">
                 {t(
                   "page-contributing-translation-program-acknowledgements-how-to-claim-1-discord"
                 )}

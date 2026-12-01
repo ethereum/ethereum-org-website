@@ -1,7 +1,8 @@
 ---
 title: Danksharding
-description: Dowiedz się o proto-dankshardingu i dankshardingu – dwóch kolejnych aktualizacjach skalujących Ethereum.
+description: "Dowiedz się o proto-dankshardingu i dankshardingu – dwóch kolejnych aktualizacjach skalujących Ethereum."
 lang: pl
+template: roadmap
 summaryPoints:
   - Danksharding to wieloetapowa aktualizacja mająca na celu poprawę skalowalności i przepustowości Ethereum.
   - Pierwszy etap, proto-danksharding, dodaje bloby danych do bloków.
@@ -13,7 +14,7 @@ summaryPoints:
 
 ## Czym jest proto-danksharding? {#what-is-protodanksharding}
 
-Proto-danksharding, znany również jako [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), to sposób dla [rollupów](/layer-2/#rollups) na dodawanie tańszych danych do bloków. Nazwa pochodzi od dwóch badaczy, którzy zaproponowali ten pomysł: Protolambdy i Dankrada Feista. Historycznie rzecz biorąc, rollupy były ograniczone w tym, jak tanie mogą być transakcje użytkowników, przez fakt, że publikują one swoje transakcje w `CALLDATA`.
+Proto-danksharding, znany również jako [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), to sposób dla [rollupów](/layer-2/learn/#how-does-layer-2-work) na dodawanie tańszych danych do bloków. Nazwa pochodzi od dwóch badaczy, którzy zaproponowali ten pomysł: Protolambdy i Dankrada Feista. Historycznie rzecz biorąc, rollupy były ograniczone w tym, jak tanie mogą być transakcje użytkowników, przez fakt, że publikują one swoje transakcje w `CALLDATA`.
 
 Jest to drogie, ponieważ jest przetwarzane przez wszystkie węzły Ethereum i pozostaje onchain na zawsze, mimo że rollupy potrzebują tych danych tylko przez krótki czas. Proto-danksharding wprowadza bloby danych, które mogą być wysyłane i dołączane do bloków. Dane w tych blobach nie są dostępne dla EVM i są automatycznie usuwane po ustalonym czasie (w momencie pisania tego tekstu jest to 4096 epok, czyli około 18 dni). Oznacza to, że rollupy mogą wysyłać swoje dane znacznie taniej i przekazywać oszczędności użytkownikom końcowym w postaci tańszych transakcji.
 

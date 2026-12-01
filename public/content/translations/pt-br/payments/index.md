@@ -1,7 +1,7 @@
 ---
 title: Pagamentos na Ethereum
 metaTitle: Pagamentos na Ethereum
-description: "Uma visão geral dos pagamentos na Ethereum"
+description: "Como os pagamentos funcionam na Ethereum? Aprenda a enviar dinheiro globalmente com ETH e stablecoins, muitas vezes em segundos e com baixo custo, sem um banco intermediário."
 lang: pt-br
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ Isso não é um sonho distante — está acontecendo hoje na Ethereum. Embora as
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo do Ethereum na tela do computador](./computer.png)
 
 </div>
 
@@ -99,7 +99,7 @@ Esses cartões se conectam diretamente a carteiras não custodiais ou contas de 
 
 ## Micropagamentos para sites e agentes (x402) {#x402}
 
-O [x402](https://www.x402.org/) é um padrão de pagamento aberto que traz pagamentos nativos por uso para a web. Ao usar [stablecoins](/stablecoins/) em [redes de camada 2 (l2) da Ethereum](/layer-2/) de baixo custo, o padrão x402 torna econômico para humanos e máquinas pagarem diretamente por uma única ação, como ler um artigo de notícias ou chamar uma API, em vez de gerenciar chaves de API, assinaturas ou "pagar" dando atenção à publicidade.
+O [x402](https://www.x402.org/) é um padrão de pagamento aberto que traz pagamentos nativos por uso para a web. Ao usar [stablecoins](/stablecoins/) em [redes de camada 2 (L2) da Ethereum](/layer-2/) de baixo custo, o padrão x402 torna econômico para humanos e máquinas pagarem diretamente por uma única ação, como ler um artigo de notícias ou chamar uma API, em vez de gerenciar chaves de API, assinaturas ou "pagar" dando atenção à publicidade.
 
 - **Removendo paywalls e logins:** Em vez de criar uma conta e compartilhar informações pessoais para ler um artigo de notícias, sua carteira pode pagar os poucos centavos necessários para desbloqueá-lo.
 - **Pagamentos para agentes de IA:** O x402 permite que softwares autônomos ("Agentes de IA") paguem pelos dados e chamadas de API de que precisam para funcionar, sem intervenção humana.
@@ -142,7 +142,7 @@ Também houve tempos de resposta semelhantes para tragédias que aconteceram na 
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Imagem de robô do Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Com a Ethereum, todos podem ver como o dinheiro se move e como os custos são im
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Imagem de caminhada](./walking.png)
 
 </div>
 
@@ -206,3 +206,7 @@ Desde facilitar o socorro rápido em desastres até capacitar trabalhadores glob
   </ButtonLink>
 </AlertContent>
 </Alert>
+
+<Divider />
+
+<QuizWidget quizKey="payments" />

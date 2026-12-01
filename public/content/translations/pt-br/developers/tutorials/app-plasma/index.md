@@ -2,7 +2,11 @@
 title: "Escreva um Plasma específico de aplicativo que preserva a privacidade"
 description: "Neste tutorial, construímos um banco semissecreto para depósitos. O banco é um componente centralizado; ele conhece o saldo de cada usuário. No entanto, essa informação não é armazenada onchain. Em vez disso, o banco publica um hash do estado. Toda vez que ocorre uma transação, o banco publica o novo hash, junto com uma prova de conhecimento zero de que possui uma transação assinada que altera o estado do hash para o novo. Após ler este tutorial, você entenderá não apenas como usar provas de conhecimento zero, mas também por que usá-las e como fazer isso com segurança."
 author: Ori Pomerantz
-tags: ["conhecimento zero", "servidor", "offchain", "privacidade"]
+tags:
+  - conhecimento zero
+  - servidor
+  - offchain
+  - privacidade
 skill: advanced
 breadcrumb: "Plasma específico de aplicativo"
 lang: pt-br
@@ -16,21 +20,21 @@ O aplicativo que escrevemos aqui é um banco que preserva a privacidade. Diferen
 
 ## Design {#design}
 
-Este não é um sistema pronto para produção, mas sim uma ferramenta de ensino. Como tal, ele é escrito com várias suposições simplificadoras.
+Este não é um sistema pronto para produção, mas uma ferramenta de ensino. Como tal, ele é escrito com várias suposições simplificadoras.
 
-- Pool de contas fixo. Há um número específico de contas, e cada conta pertence a um endereço predeterminado. Isso torna o sistema muito mais simples, pois é difícil lidar com estruturas de dados de tamanho variável em provas de conhecimento zero. Para um sistema pronto para produção, podemos usar a [raiz de Merkle](/developers/tutorials/merkle-proofs-for-offline-data-integrity/) como o hash de estado e fornecer provas de Merkle para os saldos exigidos.
+- Pool de contas fixo. Há um número específico de contas, e cada conta pertence a um endereço predeterminado. Isso torna o sistema muito mais simples, porque é difícil lidar com estruturas de dados de tamanho variável em provas de conhecimento zero. Para um sistema pronto para produção, podemos usar a [raiz de Merkle](/developers/tutorials/merkle-proofs-for-offline-data-integrity/) como o hash de estado e fornecer provas de Merkle para os saldos necessários.
 
-- Armazenamento em memória. Em um sistema de produção, precisamos gravar todos os saldos das contas em disco para preservá-los em caso de reinicialização. Aqui, não há problema se a informação for simplesmente perdida.
+- Armazenamento em memória. Em um sistema de produção, precisamos gravar todos os saldos das contas no disco para preservá-los em caso de reinicialização. Aqui, não há problema se a informação for simplesmente perdida.
 
-- Apenas transferências. Um sistema de produção exigiria uma maneira de depositar ativos no banco e sacá-los. Mas o objetivo aqui é apenas ilustrar o conceito, então este banco é limitado a transferências.
+- Apenas transferências. Um sistema de produção exigiria uma maneira de depositar ativos no banco e retirá-los. Mas o objetivo aqui é apenas ilustrar o conceito, então este banco é limitado a transferências.
 
 ### Provas de conhecimento zero {#zero-knowledge-proofs}
 
-Em um nível fundamental, uma prova de conhecimento zero mostra que o provador conhece alguns dados, _Dados<sub>privados</sub>_, de modo que existe um relacionamento _Relacionamento_ entre alguns dados públicos, _Dados<sub>públicos</sub>_, e _Dados<sub>privados</sub>_. O verificador conhece o _Relacionamento_ e os _Dados<sub>públicos</sub>_.
+Em um nível fundamental, uma prova de conhecimento zero mostra que o provador conhece alguns dados, _Dados<sub>privados</sub>_, de tal forma que existe uma relação _Relação_ entre alguns dados públicos, _Dados<sub>públicos</sub>_, e _Dados<sub>privados</sub>_. O verificador conhece a _Relação_ e os _Dados<sub>públicos</sub>_.
 
 Para preservar a privacidade, precisamos que os estados e as transações sejam privados. Mas para garantir a integridade, precisamos que o [hash criptográfico](https://en.wikipedia.org/wiki/Cryptographic_hash_function) dos estados seja público. Para provar às pessoas que enviam transações que essas transações realmente aconteceram, também precisamos publicar os hashes das transações.
 
-Na maioria dos casos, os _Dados<sub>privados</sub>_ são a entrada para o programa de prova de conhecimento zero, e os _Dados<sub>públicos</sub>_ são a saída.
+Na maioria dos casos, _Dados<sub>privados</sub>_ é a entrada para o programa de prova de conhecimento zero, e _Dados<sub>públicos</sub>_ é a saída.
 
 Estes campos em _Dados<sub>privados</sub>_:
 
@@ -40,8 +44,8 @@ Estes campos em _Dados<sub>privados</sub>_:
   - _Endereço de destino_ que recebe a transferência
   - _Valor_ sendo transferido
   - _Nonce_ para garantir que cada transação só possa ser processada uma vez.
-    O endereço de origem não precisa estar na transação, pois pode ser recuperado a partir da assinatura.
-- _Assinatura_, uma assinatura que está autorizada a realizar a transação. Em nosso caso, o único endereço autorizado a realizar uma transação é o endereço de origem. Como nosso sistema de conhecimento zero funciona da maneira que funciona, também precisamos da chave pública da conta, além da assinatura do Ethereum.
+    O endereço de origem não precisa estar na transação, porque pode ser recuperado a partir da assinatura.
+- _Assinatura_, uma assinatura que está autorizada a realizar a transação. No nosso caso, o único endereço autorizado a realizar uma transação é o endereço de origem. Como nosso sistema de conhecimento zero funciona da maneira que funciona, também precisamos da chave pública da conta, além da assinatura do Ethereum.
 
 Estes são os campos em _Dados<sub>públicos</sub>_:
 
@@ -49,7 +53,7 @@ Estes são os campos em _Dados<sub>públicos</sub>_:
 - _Hash(Estado<sub>n+1</sub>)_ o hash do novo estado
 - _Hash(Transação)_ o hash da transação que muda o estado de _Estado<sub>n</sub>_ para _Estado<sub>n+1</sub>_.
 
-O relacionamento verifica várias condições:
+A relação verifica várias condições:
 
 - Os hashes públicos são de fato os hashes corretos para os campos privados.
 - A transação, quando aplicada ao estado antigo, resulta no novo estado.
@@ -97,13 +101,22 @@ Estas são as maneiras pelas quais os vários componentes se comunicam para tran
 
 ### Ferramentas {#tools}
 
-Para o código do lado do cliente, usaremos [Vite](https://vite.dev/), [React](https://react.dev/), [Viem](https://viem.sh/) e [Wagmi](https://wagmi.sh/). Estas são ferramentas padrão da indústria; se você não estiver familiarizado com elas, pode usar [este tutorial](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/).
+Para o código do lado do cliente, vamos usar [Vite](https://vite.dev/), [React](https://react.dev/), [Viem](https://viem.sh/) e [Wagmi](https://wagmi.sh/). Estas são ferramentas padrão da indústria; se você não estiver familiarizado com elas, pode usar [este tutorial](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/).
 
-A maior parte do servidor é escrita em JavaScript usando [Node](https://nodejs.org/en). A parte de conhecimento zero é escrita em [Noir](https://noir-lang.org/). Precisamos da versão `1.0.0-beta.10`, então, depois de [instalar o Noir conforme as instruções](https://noir-lang.org/docs/getting_started/quick_start), execute:
+A maior parte do servidor é escrita em JavaScript usando [Node](https://nodejs.org/en). A parte de conhecimento zero é escrita em [Noir](https://noir-lang.org/). Precisamos da versão `1.0.0-beta.10`, então depois de [instalar o Noir conforme as instruções](https://noir-lang.org/docs/getting_started/quick_start), execute:
 
-```
+```sh
 noirup -v 1.0.0-beta.10
 ```
+
+Para criar provas que possam ser verificadas onchain (no estágio 3), também precisamos do [Barretenberg](https://barretenberg.aztec.network/docs/getting_started) (`bb`), o backend provador, na versão que corresponde a este lançamento do Noir. Instale o `bbup`, o instalador do Barretenberg, e então use-o para instalar o `bb` versão `0.87.0` (se o `bbup` não for encontrado, abra um novo terminal para que o `PATH` atualizado entre em vigor):
+
+```sh
+curl -L https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/heads/next/barretenberg/bbup/install | bash
+bbup -v 0.87.0
+```
+
+Este tutorial foi testado com `nargo` 1.0.0-beta.10, `bb` 0.87.0 e (no servidor) `@noir-lang/noir_js` 1.0.0-beta.11. Não use versões mais recentes: o código Noir não compila com os atuais candidatos a lançamento 1.0, e as versões atuais do `bb` não conseguem ler circuitos compilados pelo `nargo` 1.0.0-beta.10 e não aceitam mais a flag `--oracle_hash`.
 
 A blockchain que usamos é a `anvil`, uma blockchain de teste local que faz parte do [Foundry](https://getfoundry.sh/introduction/installation).
 
@@ -117,7 +130,7 @@ Para a primeira etapa, assinaremos uma transação no navegador e, em seguida, f
 
 Para ver isso em ação:
 
-1. Certifique-se de ter o [Node](https://nodejs.org/en/download) e o [Noir](https://noir-lang.org/install) instalados. De preferência, instale-os em um sistema UNIX, como macOS, Linux ou [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+1. Certifique-se de ter o [Node](https://nodejs.org/en/download) e o [Noir](https://noir-lang.org/docs/installation) instalados. De preferência, instale-os em um sistema UNIX, como macOS, Linux ou [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 2. Baixe o código da etapa 1 e inicie o servidor web para servir o código do cliente.
 
@@ -133,7 +146,7 @@ Para ver isso em ação:
 
 3. Abra um navegador com uma carteira.
 
-4. Na carteira, insira uma nova frase secreta (passphrase). Observe que isso excluirá sua frase secreta existente, portanto, _certifique-se de ter um backup_.
+4. Na carteira, insira uma nova frase secreta. Observe que isso excluirá sua frase secreta existente, portanto, _certifique-se de ter um backup_.
 
    A frase secreta é `test test test test test test test test test test test junk`, a frase secreta de teste padrão para o anvil.
 
@@ -141,7 +154,7 @@ Para ver isso em ação:
 
 6. Conecte-se à carteira e selecione sua conta de destino e o valor.
 
-7. Clique em **Sign** (Assinar) e assine a transação.
+7. Clique em **Sign** e assine a transação.
 
 8. Sob o título **Prover.toml**, você encontrará um texto. Substitua `server/noir/Prover.toml` por esse texto.
 
@@ -154,15 +167,15 @@ Para ver isso em ação:
 
    A saída deve ser semelhante a
 
-      ```
-ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
+   ```
+   ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
 
    [zkBank] Circuit witness successfully solved
    [zkBank] Witness saved to target/zkBank.gz
    [zkBank] Circuit output: (0x199aa62af8c1d562a6ec96e66347bf3240ab2afb5d022c895e6bf6a5e617167b, 0x0cfc0a67cb7308e4e9b254026b54204e34f6c8b041be207e64c5db77d95dd82d, 0x450cf9da6e180d6159290554ae3d8787, 0x6d8bc5a15b9037e52fb59b6b98722a85)
-      ```
+   ```
 
-10. Compare os dois últimos valores com o hash que você vê no navegador web para ver se a mensagem foi submetida ao hash corretamente.
+10. Compare os dois últimos valores com o hash que você vê no navegador web para ver se a mensagem foi submetida a hash corretamente.
 
 #### `server/noir/Prover.toml` {#server-noir-prover-toml}
 
@@ -196,7 +209,7 @@ balance=100_000
 nonce=0
 ```
 
-Esta é a maneira de especificar uma matriz de estruturas. Para cada entrada, especificamos o endereço, o saldo (em milliETH, também conhecido como [finney](https://cryptovalleyjournal.com/glossary/finney/)) e o próximo valor do nonce.
+Esta é a maneira de especificar uma matriz de estruturas. Para cada entrada, especificamos o endereço, o saldo (em milliETH, também conhecido como [finney](https://cryptovalleyjournal.com/glossary/finney/)) e o próximo valor de nonce.
 
 #### `client/src/Transfer.tsx` {#client-src-transfer-tsx}
 
@@ -241,7 +254,7 @@ Esta é a mensagem, preenchida com espaços. Toda vez que uma das variáveis [`u
   const sign = async () => {
 ```
 
-Esta função é chamada quando o usuário clica no botão **Sign** (Assinar). A mensagem é atualizada automaticamente, mas a assinatura exige a aprovação do usuário na carteira, e não queremos solicitá-la a menos que seja necessário.
+Esta função é chamada quando o usuário clica no botão **Sign**. A mensagem é atualizada automaticamente, mas a assinatura exige a aprovação do usuário na carteira, e não queremos solicitá-la a menos que seja necessário.
 
 ```tsx
     const signature = await wallet.signMessage({
@@ -288,11 +301,11 @@ pubKeyX=${hexToArray(pubKey.slice(4,4+2*32))}
 pubKeyY=${hexToArray(pubKey.slice(4+2*32))}
 ```
 
-O Viem nos fornece a chave pública como uma string hexadecimal de 65 bytes. O primeiro byte é `0x04`, um marcador de versão. Isso é seguido por 32 bytes para o `x` da chave pública e, em seguida, 32 bytes para o `y` da chave pública.
+A Viem nos fornece a chave pública como uma string hexadecimal de 65 bytes. O primeiro byte é `0x04`, um marcador de versão. Isso é seguido por 32 bytes para o `x` da chave pública e, em seguida, 32 bytes para o `y` da chave pública.
 
-No entanto, o Noir espera obter essas informações como duas matrizes de bytes, uma para `x` e outra para `y`. É mais fácil analisá-las aqui no cliente do que como parte da prova de conhecimento zero.
+No entanto, o Noir espera obter essas informações como duas matrizes de bytes, uma para `x` e uma para `y`. É mais fácil analisá-lo aqui no cliente do que como parte da prova de conhecimento zero.
 
-Observe que essa é uma boa prática em conhecimento zero em geral. O código dentro de uma prova de conhecimento zero é caro, portanto, qualquer processamento que possa ser feito fora da prova de conhecimento zero _deve_ ser feito fora da prova de conhecimento zero.
+Observe que esta é uma boa prática em conhecimento zero em geral. O código dentro de uma prova de conhecimento zero é caro, portanto, qualquer processamento que possa ser feito fora da prova de conhecimento zero _deve_ ser feito fora da prova de conhecimento zero.
 
 ```tsx
 signature=${hexToArray(signature.slice(2,-2))}
@@ -341,7 +354,7 @@ global ACCOUNT_NUMBER : u32 = 5;
 
 O Noir é inspirado no [Rust](https://www.rust-lang.org/). As variáveis, por padrão, são constantes. É assim que definimos constantes de configuração globais. Especificamente, `ACCOUNT_NUMBER` é o número de contas que armazenamos.
 
-Os tipos de dados nomeados `u<number>` representam esse número de bits, sem sinal. Os únicos tipos suportados são `u8`, `u16`, `u32`, `u64` e `u128`.
+Os tipos de dados nomeados `u<number>` têm esse número de bits, sem sinal. Os únicos tipos suportados são `u8`, `u16`, `u32`, `u64` e `u128`.
 
 ```
 global FLAT_ACCOUNT_FIELDS : u32 = 2;
@@ -387,10 +400,10 @@ As informações que armazenamos para uma transação de transferência.
 fn flatten_account(account: Account) -> [Field; FLAT_ACCOUNT_FIELDS] {
 ```
 
-Uma definição de função. O parâmetro é a informação de `Account`. O resultado é uma matriz de variáveis `Field`, cujo comprimento é `FLAT_ACCOUNT_FIELDS`
+Uma definição de função. O parâmetro é a informação da `Account`. O resultado é uma matriz de variáveis `Field`, cujo comprimento é `FLAT_ACCOUNT_FIELDS`
 
 ```
-let flat = [
+    let flat = [
         account.address,
         ((account.balance << 32) + account.nonce.into()).into(),
     ];
@@ -399,7 +412,7 @@ let flat = [
 O primeiro valor na matriz é o endereço da conta. O segundo inclui tanto o saldo quanto o nonce. As chamadas `.into()` alteram um número para o tipo de dados que ele precisa ser. `account.nonce` é um valor `u32`, mas para adicioná-lo a `account.balance << 32`, um valor `u128`, ele precisa ser um `u128`. Esse é o primeiro `.into()`. O segundo converte o resultado `u128` em um `Field` para que ele caiba na matriz.
 
 ```
-flat
+    flat
 }
 ```
 
@@ -409,22 +422,22 @@ No Noir, as funções só podem retornar um valor no final (não há retorno ant
 fn flatten_accounts(accounts: [Account; ACCOUNT_NUMBER]) -> [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] {
 ```
 
-Esta função transforma a matriz de contas em uma matriz `Field`, que pode ser usada como entrada para um Hash de Petersen.
+Esta função transforma a matriz de contas em uma matriz `Field`, que pode ser usada como entrada para um hash de Pedersen.
 
 ```
-let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
+    let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
 ```
 
 É assim que você especifica uma variável mutável, ou seja, _não_ uma constante. As variáveis no Noir devem sempre ter um valor, então inicializamos essa variável com todos os zeros.
 
 ```
-for i in 0..ACCOUNT_NUMBER {
+    for i in 0..ACCOUNT_NUMBER {
 ```
 
-Este é um loop `for`. Observe que os limites são constantes. Os loops no Noir precisam ter seus limites conhecidos em tempo de compilação. O motivo é que os circuitos aritméticos não suportam controle de fluxo. Ao processar um loop `for`, o compilador simplesmente coloca o código dentro dele várias vezes, uma para cada iteração.
+Este é um loop `for`. Observe que os limites são constantes. Os loops do Noir precisam ter seus limites conhecidos em tempo de compilação. O motivo é que os circuitos aritméticos não suportam controle de fluxo. Ao processar um loop `for`, o compilador simplesmente coloca o código dentro dele várias vezes, uma para cada iteração.
 
 ```
-let fields = flatten_account(accounts[i]);
+        let fields = flatten_account(accounts[i]);
         for j in 0..FLAT_ACCOUNT_FIELDS {
             flat[i*FLAT_ACCOUNT_FIELDS + j] = fields[j];
         }
@@ -468,7 +481,7 @@ _account<sub>new</sub> = condition<sub>result</sub>\*i + (1-condition<sub>result
 }
 ```
 
-A função [`assert`](https://noir-lang.org/docs/dev/noir/concepts/assert) faz com que a prova de conhecimento zero falhe se a asserção for falsa. Neste caso, se não conseguirmos encontrar uma conta com o endereço relevante. Para relatar o endereço, usamos uma [string de formato](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings).
+A função [`assert`](https://noir-lang.org/docs/language/assert) faz com que a prova de conhecimento zero falhe se a asserção for falsa. Neste caso, se não conseguirmos encontrar uma conta com o endereço relevante. Para relatar o endereço, usamos uma [string de formato](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings).
 
 ```rust
 fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> [Account; ACCOUNT_NUMBER] {
@@ -494,7 +507,7 @@ Não podemos acessar elementos de estrutura dentro de uma string de formato no N
         f"Transaction has nonce {txnNonce}, but the account is expected to use {accountNonce}");
 ```
 
-Estas são duas condições que poderiam tornar uma transação inválida.
+Estas são duas condições que podem tornar uma transação inválida.
 
 ```rust
     let mut newAccounts = accounts;
@@ -565,7 +578,7 @@ Na mensagem, o primeiro número após o endereço é a quantidade de finney (ou 
                 amount = amount*10 + digit.into();
             }
 
-            if lookingForNonce {    // Acabamos de encontrá-lo
+            if lookingForNonce {    // Acabamos de encontrar
                 stillReadingNonce = true;
                 lookingForNonce = false;
             }
@@ -613,7 +626,7 @@ Esta função converte a mensagem em bytes e, em seguida, converte os valores em
 fn hashMessage(message: str<MESSAGE_LENGTH>) -> [u8;32] {
 ```
 
-Conseguimos usar o Hash de Pedersen para as contas porque elas só são submetidas ao hash dentro da prova de conhecimento zero. No entanto, neste código, precisamos verificar a assinatura da mensagem, que é gerada pelo navegador. Para isso, precisamos seguir o formato de assinatura do Ethereum na [EIP-191](https://eips.ethereum.org/EIPS/eip-191). Isso significa que precisamos criar um buffer combinado com um prefixo padrão, o comprimento da mensagem em ASCII e a própria mensagem, e usar o keccak256 padrão do Ethereum para fazer o hash.
+Conseguimos usar o hash de Pedersen para as contas porque elas só são submetidas a hash dentro da prova de conhecimento zero. No entanto, neste código, precisamos verificar a assinatura da mensagem, que é gerada pelo navegador. Para isso, precisamos seguir o formato de assinatura do Ethereum na [EIP-191](https://eips.ethereum.org/EIPS/eip-191). Isso significa que precisamos criar um buffer combinado com um prefixo padrão, o comprimento da mensagem em ASCII e a própria mensagem, e usar o keccak256 padrão do Ethereum para fazer o hash.
 
 ```rust
     // Prefixo ASCII
@@ -734,7 +747,7 @@ Especifique `hash1` e `hash2` como variáveis mutáveis e grave o hash nelas byt
 Isso é semelhante ao [`ecrecover` do Solidity](https://docs.soliditylang.org/en/v0.8.30/cheatsheet.html#mathematical-and-cryptographic-functions), com duas diferenças importantes:
 
 - Se a assinatura não for válida, a chamada falha em um `assert` e o programa é abortado.
-- Embora a chave pública possa ser recuperada da assinatura e do hash, esse é um processamento que pode ser feito externamente e, portanto, não vale a pena fazer dentro da prova de conhecimento zero. Se alguém tentar nos enganar aqui, a verificação da assinatura falhará.
+- Embora a chave pública possa ser recuperada da assinatura e do hash, este é um processamento que pode ser feito externamente e, portanto, não vale a pena fazer dentro da prova de conhecimento zero. Se alguém tentar nos enganar aqui, a verificação da assinatura falhará.
 
 ```rust
         hash1,
@@ -750,7 +763,7 @@ fn main(
         signature: [u8; 64],
     ) -> pub (
         Field,  // Hash do array de contas antigas
-        Field,  // Hash do array de novas contas
+        Field,  // Hash do array de contas novas
         Field,  // Primeiros 16 bytes do hash da mensagem
         Field,  // Últimos 16 bytes do hash da mensagem
     )
@@ -763,7 +776,7 @@ Finalmente, chegamos à função `main`. Precisamos provar que temos uma transa�
     let mut txn = readTransferTxn(message);
 ```
 
-Precisamos que `txn` seja mutável porque não lemos o endereço de origem (from) da mensagem, nós o lemos da assinatura. 
+Precisamos que `txn` seja mutável porque não lemos o endereço de origem da mensagem, nós o lemos da assinatura. 
 
 ```rust
     let (fromAddress, txnHash1, txnHash2) = signatureToAddressAndHash(
@@ -811,7 +824,7 @@ Para ver isso em ação:
    npm run start
    ```
 
-4. Em uma janela de linha de comando separada, execute o Vite para servir o código do navegador.
+4. Em uma janela de linha de comando separada, a partir da raiz do repositório, execute o Vite para servir o código do navegador.
 
    ```sh
    cd client
@@ -820,18 +833,18 @@ Para ver isso em ação:
 
 5. Navegue até o código do cliente em [http://localhost:5173](http://localhost:5173)
 
-6. Antes de poder emitir uma transação, você precisa saber o nonce, bem como o valor que pode enviar. Para obter essas informações, clique em **Update account data** (Atualizar dados da conta) e assine a mensagem.
+6. Antes de poder emitir uma transação, você precisa saber o nonce, bem como o valor que pode enviar. Para obter essas informações, clique em **Update account data** e assine a mensagem.
 
    Temos um dilema aqui. Por um lado, não queremos assinar uma mensagem que possa ser reutilizada (um [ataque de repetição](https://en.wikipedia.org/wiki/Replay_attack)), e é por isso que queremos um nonce em primeiro lugar. No entanto, ainda não temos um nonce. A solução é escolher um nonce que possa ser usado apenas uma vez e que já tenhamos em ambos os lados, como a hora atual.
 
    O problema com essa solução é que o tempo pode não estar perfeitamente sincronizado. Então, em vez disso, assinamos um valor que muda a cada minuto. Isso significa que nossa janela de vulnerabilidade a ataques de repetição é de no máximo um minuto. Considerando que na produção a solicitação assinada será protegida por TLS, e que o outro lado do túnel---o servidor---já pode divulgar o saldo e o nonce (ele precisa conhecê-los para funcionar), este é um risco aceitável.
 
-7. Assim que o navegador receber de volta o saldo e o nonce, ele mostrará o formulário de transferência. Selecione o endereço de destino e o valor e clique em **Transfer** (Transferir). Assine esta solicitação.
+7. Assim que o navegador receber de volta o saldo e o nonce, ele mostrará o formulário de transferência. Selecione o endereço de destino e o valor e clique em **Transfer**. Assine esta solicitação.
 
-8. Para ver a transferência, clique em **Update account data** (Atualizar dados da conta) ou olhe na janela onde você executa o servidor. O servidor registra o estado em log toda vez que ele muda.
+8. Para ver a transferência, clique em **Update account data** ou olhe na janela onde você executa o servidor. O servidor faz o log do estado toda vez que ele muda.
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -858,7 +871,7 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
     0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC has 100000 (0)
     0x90F79bf6EB2c4f870365E785982E1f101E93b906 has 139000 (0)
     0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 has 100000 (0)
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-1}
 
@@ -878,7 +891,7 @@ const noir = new Noir(circuit)
 Carregue o circuito aritmético---o programa Noir compilado que criamos na etapa anterior---e prepare-se para executá-lo.
 
 ```js
-// Fornecemos informações da conta apenas em resposta a uma solicitação assinada
+// Fornecemos informações de conta apenas em resposta a uma requisição assinada
 const accountInformation = async signature => {
     const fromAddress = await recoverAddress({
         hash: hashMessage("Get account data " + Math.floor((new Date().getTime())/60000)),
@@ -916,7 +929,7 @@ Agora que executamos o JavaScript no servidor, podemos recuperar a chave públic
         })
 ```
 
-`noir.execute` executa o programa Noir. Os parâmetros são equivalentes aos fornecidos em [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml). Observe que valores longos são fornecidos como uma matriz de strings hexadecimais (`["0x60", "0xA7"]`), não como um único valor hexadecimal (`0x60A7`), da maneira que o Viem faz.
+`noir.execute` executa o programa Noir. Os parâmetros são equivalentes aos fornecidos em [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml). Observe que valores longos são fornecidos como uma matriz de strings hexadecimais (`["0x60", "0xA7"]`), não como um único valor hexadecimal (`0x60A7`), da maneira que a Viem faz.
 
 ```js
     } catch (err) {
@@ -925,7 +938,7 @@ Agora que executamos o JavaScript no servidor, podemos recuperar a chave públic
     }
 ```
 
-Se houver um erro, capture-o e, em seguida, retransmita uma versão simplificada para o cliente.
+Se houver um erro, capture-o e retransmita uma versão simplificada para o cliente.
 
 ```js
     Accounts[fromAccountNumber].nonce++
@@ -993,7 +1006,7 @@ A estrutura inicial de `Accounts`.
    echo $ZKBANK_ADDRESS
    ```
 
-   O valor `0x199..67b` é o hash de Pederson do estado inicial de `Accounts`. Se você modificar esse estado inicial em `server/index.mjs`, poderá executar uma transação para ver o hash inicial relatado pela prova de conhecimento zero.
+   O valor `0x199..67b` é o hash de Pedersen do estado inicial de `Accounts`. Se você modificar esse estado inicial em `server/index.mjs`, poderá executar uma transação para ver o hash inicial relatado pela prova de conhecimento zero.
 
 8. Execute o servidor.
 
@@ -1002,7 +1015,7 @@ A estrutura inicial de `Accounts`.
    npm run start
    ```
 
-9. Execute o cliente em uma janela de linha de comando diferente.
+9. Execute o cliente em uma janela de linha de comando diferente, a partir da raiz do repositório.
 
    ```sh
    cd client
@@ -1015,8 +1028,8 @@ A estrutura inicial de `Accounts`.
 
     Este é o tipo de erro esperado.
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -1029,7 +1042,7 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
         address:   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
         function:  processTransaction(bytes _proof, bytes32[] _publicInputs)
         args:                        (0x0000000000000000000000000000000000000000000000042ab5d6d1986846cf00000000000000000000000000000000000000000000000b75c020998797da7800000000000000000000000000000000000000000000000
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-2}
 
@@ -1044,13 +1057,13 @@ const execPromise = util.promisify(exec)
 
 Precisamos usar [o pacote Barretenberg](https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg) para criar a prova real para enviar onchain. Podemos usar este pacote executando a interface de linha de comando (`bb`) ou usando a [biblioteca JavaScript, `bb.js`](https://www.npmjs.com/package/@aztec/bb.js). A biblioteca JavaScript é muito mais lenta do que executar o código nativamente, então usamos [`exec`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback) aqui para usar a linha de comando.
 
-Observe que, se você decidir usar `bb.js`, precisará usar uma versão compatível com a versão do Noir que você está usando. No momento da redação deste artigo, a versão atual do Noir (1.0.0-beta.11) usa a versão 0.87 do `bb.js`.
+Observe que, se você decidir usar `bb.js`, precisará usar uma versão compatível com a versão do Noir que você está usando. Por exemplo, o Noir 1.0.0-beta.10 e 1.0.0-beta.11 funcionam com `bb` e `bb.js` versão 0.87.
 
 ```js
 const zkBankAddress = process.env.ZKBANK_ADDRESS || "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
 ```
 
-O endereço aqui é aquele que você obtém quando começa com um `anvil` limpo e segue as instruções acima.
+O endereço aqui é o que você obtém quando começa com um `anvil` limpo e segue as instruções acima.
 
 ```js
 const walletClient = createWalletClient({ 
@@ -1085,7 +1098,7 @@ Crie a prova de fato. Esta etapa também cria um arquivo com as variáveis públ
     const proof = "0x" + JSON.parse(await fs.readFile(`./${fileID}/proof_fields.json`)).reduce((a,b) => a+b, "").replace(/0x/g, "")
 ```
 
-A prova é uma matriz JSON de valores `Field`, cada um representado como um valor hexadecimal. No entanto, precisamos enviá-la na transação como um único valor `bytes`, que o Viem representa por uma grande string hexadecimal. Aqui, alteramos o formato concatenando todos os valores, removendo todos os `0x` e, em seguida, adicionando um no final.
+A prova é uma matriz JSON de valores `Field`, cada um representado como um valor hexadecimal. No entanto, precisamos enviá-la na transação como um único valor `bytes`, que a Viem representa por uma grande string hexadecimal. Aqui, alteramos o formato concatenando todos os valores, removendo todos os `0x` e, em seguida, adicionando um no final.
 
 ```js
     await execPromise(`rm -r ${fname} ${fileID}`)
@@ -1105,7 +1118,7 @@ const processMessage = async (message, signature) => {
     const publicFields = noirResult.returnValue.map(x=>'0x' + x.slice(2).padStart(64, "0"))
 ```
 
-Os campos públicos precisam ser uma matriz de valores de 32 bytes. No entanto, como precisávamos dividir o hash da transação entre dois valores `Field`, ele aparece como um valor de 16 bytes. Aqui adicionamos zeros para que o Viem entenda que na verdade são 32 bytes.
+Os campos públicos precisam ser uma matriz de valores de 32 bytes. No entanto, como precisávamos dividir o hash da transação entre dois valores `Field`, ele aparece como um valor de 16 bytes. Aqui adicionamos zeros para que a Viem entenda que na verdade são 32 bytes.
 
 ```js
     const proof = await generateProof(noirResult.witness, `${fromAddress}-${nonce}`)
@@ -1150,7 +1163,7 @@ contract ZkBank {
     }
 ```
 
-O código onchain precisa acompanhar duas variáveis: o verificador (um contrato separado que é criado por `nargo`) e o hash de estado atual.
+O código onchain precisa acompanhar duas variáveis: o verificador (um contrato separado que é gerado pelo `bb write_solidity_verifier` do Barretenberg) e o hash de estado atual.
 
 ```solidity
     event TransactionProcessed(
@@ -1172,7 +1185,7 @@ Toda vez que o estado muda, emitimos um evento `TransactionProcessed`.
 Esta função processa transações. Ela obtém a prova (como `bytes`) e as entradas públicas (como uma matriz `bytes32`), no formato que o verificador exige (para minimizar o processamento onchain e, portanto, os custos de gás).
 
 ```solidity
-        require(_publicInputs[0] == currentStateHash,
+        require(_publicFields[0] == currentStateHash,
             "Wrong old state hash");
 ```
 
@@ -1214,7 +1227,7 @@ Pode ser possível criar um banco verdadeiramente confidencial usando [endereço
 
 Uma maneira pela qual o servidor pode violar a integridade é fornecer informações falsas quando [os dados são solicitados](https://github.com/qbzzt/250911-zk-bank/blob/03-smart-contracts/server/index.mjs#L278-L291).
 
-Para resolver isso, podemos escrever um segundo programa Noir que recebe as contas como uma entrada privada e o endereço para o qual as informações são solicitadas como uma entrada pública. A saída é o saldo e o nonce desse endereço, e o hash das contas.
+Para resolver isso, podemos escrever um segundo programa Noir que recebe as contas como uma entrada privada e o endereço para o qual a informação é solicitada como uma entrada pública. A saída é o saldo e o nonce desse endereço, e o hash das contas.
 
 Claro, essa prova não pode ser verificada onchain, porque não queremos publicar nonces e saldos onchain. No entanto, ela pode ser verificada pelo código do cliente em execução no navegador.
 
@@ -1232,24 +1245,24 @@ A solução é ter uma prova de conhecimento zero de que uma transação forçad
 
 #### Garantias de disponibilidade {#avail-bonds}
 
-Em uma implementação na vida real, provavelmente haveria algum tipo de motivo de lucro para manter o servidor em execução. Podemos fortalecer esse incentivo fazendo com que o servidor deposite uma garantia de disponibilidade que qualquer um pode queimar se uma transação forçada não for processada dentro de um determinado período.
+Em uma implementação na vida real, provavelmente haveria algum tipo de motivo de lucro para manter o servidor funcionando. Podemos fortalecer esse incentivo fazendo com que o servidor publique uma garantia de disponibilidade que qualquer um pode queimar se uma transação forçada não for processada dentro de um determinado período.
 
 ### Código Noir ruim {#bad-noir-code}
 
-Normalmente, para fazer com que as pessoas confiem em um contrato inteligente, fazemos o upload do código-fonte para um [explorador de blocos](https://eth.blockscout.com/address/0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b?tab=contract). No entanto, no caso de provas de conhecimento zero, isso é insuficiente.
+Normalmente, para fazer com que as pessoas confiem em um contrato inteligente, enviamos o código-fonte para um [explorador de blocos](https://eth.blockscout.com/address/0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b?tab=contract). No entanto, no caso de provas de conhecimento zero, isso é insuficiente.
 
-`Verifier.sol` contém a chave de verificação, que é uma função do programa Noir. No entanto, essa chave não nos diz qual era o programa Noir. Para realmente ter uma solução confiável, você precisa fazer o upload do programa Noir (e da versão que o criou). Caso contrário, as provas de conhecimento zero podem refletir um programa diferente, um com um backdoor.
+`Verifier.sol` contém a chave de verificação, que é uma função do programa Noir. No entanto, essa chave não nos diz qual era o programa Noir. Para realmente ter uma solução confiável, você precisa enviar o programa Noir (e a versão que o criou). Caso contrário, as provas de conhecimento zero podem refletir um programa diferente, um com um backdoor.
 
-Até que os exploradores de blocos comecem a nos permitir fazer o upload e verificar programas Noir, você deve fazer isso por conta própria (de preferência no [IPFS](/developers/tutorials/ipfs-decentralized-ui/)). Então, usuários sofisticados poderão baixar o código-fonte, compilá-lo eles mesmos, criar `Verifier.sol` e verificar se é idêntico ao que está onchain.
+Até que os exploradores de blocos comecem a nos permitir enviar e verificar programas Noir, você deve fazer isso por conta própria (de preferência no [IPFS](/developers/tutorials/ipfs-decentralized-ui/)). Então, usuários sofisticados poderão baixar o código-fonte, compilá-lo eles mesmos, criar `Verifier.sol` e verificar se é idêntico ao que está onchain.
 
 ## Conclusão {#conclusion}
 
-Aplicativos do tipo Plasma exigem um componente centralizado como armazenamento de informações. Isso abre espaço para possíveis vulnerabilidades, mas, em contrapartida, nos permite preservar a privacidade de maneiras que não estão disponíveis na própria blockchain. Com provas de conhecimento zero, podemos garantir a integridade e possivelmente tornar economicamente vantajoso para quem estiver executando o componente centralizado manter a disponibilidade.
+Aplicativos do tipo Plasma exigem um componente centralizado como armazenamento de informações. Isso abre espaço para possíveis vulnerabilidades, mas, em contrapartida, nos permite preservar a privacidade de maneiras não disponíveis na própria blockchain. Com provas de conhecimento zero, podemos garantir a integridade e possivelmente tornar economicamente vantajoso para quem estiver executando o componente centralizado manter a disponibilidade.
 
 [Veja aqui mais do meu trabalho](https://cryptodocguy.pro/).
 
 ## Agradecimentos {#acknowledgements}
 
-- Josh Crites leu um rascunho deste artigo e me ajudou com um problema espinhoso no Noir.
+- Josh Crites leu um rascunho deste artigo e me ajudou com um problema complicado no Noir.
 
 Quaisquer erros remanescentes são de minha responsabilidade.

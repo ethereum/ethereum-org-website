@@ -1,6 +1,6 @@
 ---
 title: "Dapp Geliştirme Çerçeveleri"
-description: "Çerçevelerin avantajlarını keşfedin ve mevcut seçenekleri karşılaştırın."
+description: "Foundry ve Hardhat gibi Ethereum geliştirme çerçevelerini karşılaştırın. Bir çerçevenin akıllı sözleşmeleri derlemek, test etmek ve dağıtmak için size neler sağladığını öğrenin."
 lang: tr
 ---
 
@@ -39,28 +39,29 @@ Tam teşekküllü bir merkeziyetsiz uygulama (dapp) oluşturmak, farklı teknolo
 - [Belgeler](https://docs.apeworx.io/ape/stable/)
 - [GitHub](https://github.com/ApeWorX/ape)
 
-**Web3j -** **_JVM üzerinde blokzincir uygulamaları geliştirmek için bir platform._**
+**Web3j -** **_JVM üzerinde Blokzincir uygulamaları geliştirmek için bir platform._**
 
 - [Ana Sayfa](https://www.web3labs.com/web3j-sdk)
 - [Belgeler](https://docs.web3j.io)
 - [GitHub](https://github.com/web3j/web3j)
 
-**ethers-kt -** **_EVM tabanlı blokzincirler için asenkron, yüksek performanslı Kotlin/Java/Android kütüphanesi._**
+**ethers-kt -** **_EVM tabanlı Blokzincirler için asenkron, yüksek performanslı Kotlin/Java/Android kütüphanesi._**
 
 - [GitHub](https://github.com/Kr1ptal/ethers-kt)
 - [Örnekler](https://github.com/Kr1ptal/ethers-kt/tree/master/examples)
 - [Discord](https://discord.gg/rx35NzQGSb)
 
-**Create Eth App -** **_Tek bir komutla Ethereum destekli uygulamalar oluşturun. Aralarından seçim yapabileceğiniz geniş bir kullanıcı arayüzü çerçeveleri ve merkeziyetsiz finans (DeFi) şablonları yelpazesiyle birlikte gelir._**
+**Create Eth App -** **_Tek bir komutla Ethereum destekli uygulamalar oluşturun. Aralarından seçim yapabileceğiniz geniş bir kullanıcı arayüzü çerçeveleri ve DeFi şablonları yelpazesiyle birlikte gelir._**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 - [Şablonlar](https://github.com/PaulRBerg/create-eth-app/tree/develop/templates)
 
-**Scaffold-Eth -** **_Web3 için Ethers.js + Hardhat + React bileşenleri ve kancaları (hooks): akıllı sözleşmelerle desteklenen merkeziyetsiz uygulamalar oluşturmaya başlamak için ihtiyacınız olan her şey._**
+**Scaffold-ETH 2 -** **_Hardhat veya Foundry seçenekleriyle Next.js, Wagmi, Viem ve RainbowKit: sözleşme anında yeniden yükleme, özel React kancaları, tek kullanımlık bir cüzdan ve yerel musluk ve tam yığın dapp geliştirmesi için uzantı modülleri._**
 
+- [Web Sitesi](https://scaffoldeth.io/)
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 
-**Tenderly -** **_Blokzincir geliştiricilerinin akıllı sözleşmeler oluşturmasına, test etmesine, hata ayıklamasına, izlemesine ve çalıştırmasına ve dapp kullanıcı deneyimini (UX) iyileştirmesine olanak tanıyan Web3 geliştirme platformu._**
+**Tenderly -** **_Blokzincir geliştiricilerinin akıllı sözleşmeler oluşturmasına, test etmesine, hata ayıklamasına, izlemesine ve çalıştırmasına ve dapp kullanıcı deneyimini iyileştirmesine olanak tanıyan Web3 geliştirme platformu._**
 
 - [Web Sitesi](https://tenderly.co/)
 - [Belgeler](https://docs.tenderly.co/)
@@ -68,7 +69,7 @@ Tam teşekküllü bir merkeziyetsiz uygulama (dapp) oluşturmak, farklı teknolo
 **The Graph -** **_Blokzincir verilerini verimli bir şekilde sorgulamak için The Graph._**
 
 - [Web Sitesi](https://thegraph.com/)
-- [Eğitim](/developers/tutorials/the-graph-fixing-web3-data-querying/)
+- [Belgeler](https://thegraph.com/docs/en/)
 
 **Alchemy -** **_Ethereum Geliştirme Platformu._**
 
@@ -103,32 +104,31 @@ Tam teşekküllü bir merkeziyetsiz uygulama (dapp) oluşturmak, farklı teknolo
 
 - [Belgeler](https://eth-brownie.readthedocs.io/en/latest/)
 - [GitHub](https://github.com/eth-brownie/brownie)
-- **Brownie'nin bakımı şu anda yapılmamaktadır**
+- **Brownie'nin şu anda bakımı yapılmamaktadır**
 
 **OpenZeppelin SDK -** **_Nihai Akıllı Sözleşme Araç Takımı: Akıllı sözleşmeler geliştirmenize, derlemenize, yükseltmenize, dağıtmanıza ve bunlarla etkileşime girmenize yardımcı olacak bir araç paketi._**
 
-- [OpenZeppelin Defender SDK](https://docs.openzeppelin.com/defender/sdk)
 - [GitHub](https://github.com/OpenZeppelin/openzeppelin-sdk)
 - [Topluluk Forumu](https://forum.openzeppelin.com/c/support/17)
 - **OpenZeppelin SDK geliştirmesi sona erdi**
 
-**Catapulta -** **_Çok zincirli akıllı sözleşme dağıtım aracı; blok gezginlerinde doğrulamaları otomatikleştirin, dağıtılan akıllı sözleşmeleri takip edin ve dağıtım raporlarını paylaşın, Foundry ve Hardhat projeleri için tak-çalıştır._**
+**Catapulta -** **_Çok zincirli akıllı sözleşme dağıtım aracı, blok gezginlerinde doğrulamaları otomatikleştirin, dağıtılan akıllı sözleşmeleri takip edin ve dağıtım raporlarını paylaşın, Foundry ve Hardhat projeleri için tak-çalıştır._**
 
 - [GitHub](https://github.com/catapulta-sh)
 
-**GoldRush (Covalent tarafından desteklenmektedir) -** **_GoldRush, geliştiriciler, analistler ve işletmeler için en kapsamlı blokzincir veri API paketini sunar. İster bir DeFi panosu, ister bir cüzdan, bir ticaret botu, bir yapay zeka ajanı veya bir uyumluluk platformu oluşturuyor olun, veri API'leri ihtiyacınız olan temel zincir içi verilere hızlı, doğru ve geliştirici dostu erişim sağlar_**
+**GoldRush (Covalent tarafından desteklenmektedir) -** **_GoldRush, geliştiriciler, analistler ve işletmeler için en kapsamlı Blokzincir veri API paketini sunar. İster bir DeFi panosu, ister bir cüzdan, bir ticaret botu, bir yapay zeka ajanı veya bir uyumluluk platformu oluşturuyor olun, veri API'leri ihtiyacınız olan temel zincir içi verilere hızlı, doğru ve geliştirici dostu erişim sağlar_**
 
 - [Web Sitesi](https://goldrush.dev/)
 - [Belgeler](https://goldrush.dev/docs/chains/ethereum)
 - [GitHub](https://github.com/covalenthq)
 - [Discord](https://www.covalenthq.com/discord/)
 
-**Wake -** **_Sözleşme testi, bulanıklaştırma (fuzzing), dağıtım, güvenlik açığı taraması ve kodda gezinme için hepsi bir arada Python çerçevesi._**
+**Wake -** **_Sözleşme testi, fuzzing, dağıtım, güvenlik açığı taraması ve kodda gezinme için hepsi bir arada Python çerçevesi._**
 
 - [Ana Sayfa](https://getwake.io/)
 - [Belgeler](https://ackeeblockchain.com/wake/docs/latest/)
 - [GitHub](https://github.com/Ackee-Blockchain/wake)
-- [VS Code Eklentisi](https://marketplace.visualstudio.com/items?itemName=AckeeBlockchain.tools-for-solidity)
+- [VS Code Uzantısı](https://marketplace.visualstudio.com/items?itemName=AckeeBlockchain.tools-for-solidity)
 
 **Veramo -** **_Merkeziyetsiz uygulama geliştiricilerinin uygulamalarına merkeziyetsiz kimlikler ve doğrulanabilir kimlik bilgileri oluşturmasını kolaylaştıran açık kaynaklı, modüler ve agnostik çerçeve._**
 
@@ -137,6 +137,11 @@ Tam teşekküllü bir merkeziyetsiz uygulama (dapp) oluşturmak, farklı teknolo
 - [GitHub](https://github.com/uport-project/veramo)
 - [Discord](https://discord.com/invite/FRRBdjemHV)
 - [NPM Paketi](https://www.npmjs.com/package/@veramo/core)
+
+**Moccasin -** **_Titanoboa üzerine inşa edilmiş, Vyper için hızlı, Pythonic bir akıllı sözleşme geliştirme ve test çerçevesi._**
+
+- [Belgeler](https://cyfrin.github.io/moccasin/)
+- [GitHub](https://github.com/Cyfrin/moccasin)
 
 ## Daha fazla bilgi {#further-reading}
 
@@ -148,4 +153,4 @@ _Size yardımcı olan bir topluluk kaynağı mı biliyorsunuz? Bu sayfayı düze
 
 ## Eğitimler: Ethereum üzerinde geliştirme çerçeveleri {#tutorials}
 
-- [Yeni Başlayanlar İçin Merhaba Dünya Akıllı Sözleşmesi – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Hardhat kullanarak bir merhaba dünya akıllı sözleşmesi oluşturun ve dağıtın, ardından bunu bir ön yüze bağlayın._
+- [Yeni Başlayanlar İçin Merhaba Dünya Akıllı Sözleşmesi](/developers/tutorials/hello-world-smart-contract/) _– Hardhat kullanarak bir merhaba dünya akıllı sözleşmesi oluşturun ve dağıtın._

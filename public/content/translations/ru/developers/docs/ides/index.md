@@ -53,12 +53,13 @@ lang: ru
 
 ## Плагины и расширения {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) — Язык Эфириума Solidity для Visual Studio Code
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) — Язык Solidity для Эфириума в Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) — Поддержка Solidity и Hardhat от команды Hardhat
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) — Форматтер кода с использованием prettier
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) — Инструмент форматирования кода с использованием Prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) — Быстрый языковой сервер Solidity на базе solc и Foundry
 
 ## Дополнительная литература {#further-reading}
 
-- [IDE для Эфириума](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _— Список IDE для Эфириума от Alchemy_
+- [IDE для Эфириума](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _— Список IDE для Эфириума от Alchemy_
 
 _Знаете ресурс сообщества, который вам помог? Отредактируйте эту страницу и добавьте его!_

@@ -1,11 +1,11 @@
 ---
 title: "AI 에이전트"
 metaTitle: "AI 에이전트 | 이더리움의 AI 에이전트"
-description: "이더리움의 AI 에이전트 개요"
+description: "이더리움의 AI 에이전트란 무엇인가요? 자율 에이전트가 자산을 보유하고, 거래하며, 탈중앙화 금융(DeFi)을 사용하고, 온체인에서 서로 결제하는 방법과 주의해야 할 리스크에 대해 알아보세요."
 lang: ko
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "터미널 테이블에 모여 있는 사람들"
 summaryPoints:
   - "블록체인과 상호작용하며 독립적으로 거래하는 AI"

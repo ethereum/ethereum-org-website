@@ -4,9 +4,9 @@ description: "Tổng quan về các mạng lưới của Ethereum và nơi nhậ
 lang: vi
 ---
 
-Các mạng lưới [Ethereum](/) là các nhóm máy tính được kết nối với nhau, giao tiếp bằng giao thức Ethereum. Chỉ có một Mạng chính Ethereum duy nhất, nhưng các mạng lưới độc lập tuân thủ cùng các quy tắc giao thức có thể được tạo ra cho mục đích thử nghiệm và phát triển. Có nhiều "mạng lưới" độc lập tuân thủ giao thức mà không tương tác với nhau. Bạn thậm chí có thể khởi chạy một mạng lưới cục bộ trên máy tính của riêng mình để thử nghiệm các hợp đồng thông minh và ứng dụng phi tập trung (dapp) Web3 của bạn.
+Các mạng lưới [Ethereum](/) là các nhóm máy tính được kết nối với nhau, giao tiếp bằng giao thức Ethereum. Chỉ có một Mạng chính Ethereum duy nhất, nhưng các mạng lưới độc lập tuân thủ cùng các quy tắc giao thức có thể được tạo ra cho mục đích thử nghiệm và phát triển. Có nhiều "mạng lưới" độc lập tuân thủ giao thức mà không tương tác với nhau. Bạn thậm chí có thể khởi chạy một mạng lưới cục bộ trên máy tính của riêng mình để thử nghiệm các hợp đồng thông minh và ứng dụng Web3 của bạn.
 
-Tài khoản Ethereum của bạn sẽ hoạt động trên các mạng lưới khác nhau, nhưng số dư tài khoản và lịch sử giao dịch của bạn sẽ không được chuyển sang từ mạng lưới Ethereum chính. Cho mục đích thử nghiệm, việc biết những mạng lưới nào có sẵn và cách nhận ETH mạng thử nghiệm để thử nghiệm là rất hữu ích. Nhìn chung, vì lý do bảo mật, không nên sử dụng lại các tài khoản mạng chính trên các mạng thử nghiệm hoặc ngược lại.
+Tài khoản Ethereum của bạn sẽ hoạt động trên các mạng lưới khác nhau, nhưng số dư tài khoản và lịch sử giao dịch của bạn sẽ không được chuyển sang từ mạng lưới Ethereum chính. Cho mục đích thử nghiệm, việc biết những mạng lưới nào có sẵn và cách nhận ETH mạng thử nghiệm để thử nghiệm là rất hữu ích. Nhìn chung, vì lý do bảo mật, không nên sử dụng lại các tài khoản Mạng chính trên các mạng thử nghiệm hoặc ngược lại.
 
 ## Điều kiện tiên quyết {#prerequisites}
 
@@ -14,11 +14,11 @@ Bạn nên hiểu [những điều cơ bản về Ethereum](/developers/docs/int
 
 ## Các mạng lưới công khai {#public-networks}
 
-Bất kỳ ai trên thế giới có kết nối internet đều có thể truy cập các mạng lưới công khai. Bất kỳ ai cũng có thể đọc hoặc tạo các giao dịch trên một chuỗi khối công khai và xác thực các giao dịch đang được thực thi. Sự đồng thuận giữa các máy ngang hàng quyết định việc đưa các giao dịch vào và trạng thái của mạng lưới.
+Các mạng lưới công khai có thể được truy cập bởi bất kỳ ai trên thế giới có kết nối internet. Bất kỳ ai cũng có thể đọc hoặc tạo các giao dịch trên một chuỗi khối công khai và xác thực các giao dịch đang được thực thi. Sự đồng thuận giữa các máy ngang hàng quyết định việc đưa các giao dịch vào và trạng thái của mạng lưới.
 
 ### Mạng chính Ethereum {#ethereum-mainnet}
 
-Mạng chính là chuỗi khối sản xuất Ethereum công khai chính, nơi các giao dịch có giá trị thực diễn ra trên sổ cái phân tán.
+Mạng chính là chuỗi khối sản xuất Ethereum công khai chính, nơi các giao dịch có giá trị thực tế diễn ra trên sổ cái phân tán.
 
 Khi mọi người và các sàn giao dịch thảo luận về giá ETH, họ đang nói về ETH trên Mạng chính.
 
@@ -28,7 +28,7 @@ Ngoài Mạng chính, còn có các mạng thử nghiệm công khai. Đây là 
 
 Bạn nên thử nghiệm bất kỳ mã hợp đồng nào bạn viết trên một mạng thử nghiệm trước khi triển khai lên Mạng chính. Trong số các ứng dụng phi tập trung (dapp) tích hợp với các hợp đồng thông minh hiện có, hầu hết các dự án đều có các bản sao được triển khai trên các mạng thử nghiệm.
 
-Hầu hết các mạng thử nghiệm bắt đầu bằng cách sử dụng cơ chế đồng thuận bằng chứng ủy quyền (PoA) có cấp phép. Điều này có nghĩa là một số lượng nhỏ các nút được chọn để xác thực các giao dịch và tạo các khối mới – đặt cọc danh tính của họ trong quá trình này. Ngoài ra, một số mạng thử nghiệm có cơ chế đồng thuận bằng chứng cổ phần (PoS) mở, nơi mọi người có thể thử nghiệm chạy một trình xác thực, giống như Mạng chính Ethereum.
+Hầu hết các mạng thử nghiệm bắt đầu bằng cách sử dụng cơ chế đồng thuận bằng chứng ủy quyền (PoA) có cấp phép. Điều này có nghĩa là một số lượng nhỏ các nút được chọn để xác thực các giao dịch và tạo các khối mới – đặt cọc danh tính của họ trong quá trình này. Ngoài ra, một số mạng thử nghiệm có cơ chế đồng thuận Bằng chứng cổ phần (PoS) mở, nơi mọi người có thể thử nghiệm chạy một trình xác thực, giống như Mạng chính Ethereum.
 
 ETH trên các mạng thử nghiệm được cho là không có giá trị thực; tuy nhiên, đã có những thị trường được tạo ra cho một số loại ETH mạng thử nghiệm trở nên khan hiếm hoặc khó kiếm. Vì bạn cần ETH để thực sự tương tác với Ethereum (ngay cả trên các mạng thử nghiệm), hầu hết mọi người nhận ETH mạng thử nghiệm miễn phí từ các vòi. Hầu hết các vòi là các ứng dụng web nơi bạn có thể nhập một địa chỉ mà bạn yêu cầu gửi ETH đến.
 
@@ -53,17 +53,17 @@ Hai mạng thử nghiệm công khai mà các nhà phát triển máy khách hi�
 - [Vòi Alchemy Sepolia](https://www.alchemy.com/faucets/ethereum-sepolia)
 - [Vòi Chain Platform Sepolia](https://faucet.chainplatform.co/faucets/ethereum-sepolia/)
 - [Vòi Chainstack Sepolia](https://faucet.chainstack.com/sepolia-testnet-faucet)
-- [Vòi Hệ sinh thái Ethereum](https://www.ethereum-ecosystem.com/faucets/ethereum-sepolia)
 - [Vòi ethfaucet.com Sepolia](https://ethfaucet.com/networks/ethereum)
 - [Vòi Google Cloud Web3 Sepolia](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)
 - [Grabteeth](https://grabteeth.xyz/)
 - [Vòi Infura Sepolia](https://www.infura.io/faucet)
+- [Vòi OpenFaucet.org Sepolia](https://openfaucet.org/ethereum-sepolia)
 - [Vòi PoW](https://sepolia-faucet.pk910.de/)
 - [Vòi QuickNode Sepolia](https://faucet.quicknode.com/ethereum/sepolia)
 
 #### Hoodi {#hoodi}
 
-Hoodi là một mạng thử nghiệm để thử nghiệm việc xác thực và đặt cọc. Mạng lưới Hoodi mở cho những người dùng muốn chạy một trình xác thực mạng thử nghiệm. Do đó, những người đặt cọc muốn thử nghiệm các bản nâng cấp giao thức trước khi chúng được triển khai lên mạng chính nên sử dụng Hoodi.
+Hoodi là một mạng thử nghiệm để thử nghiệm việc xác thực và đặt cọc. Mạng lưới Hoodi mở cho những người dùng muốn chạy một trình xác thực mạng thử nghiệm. Do đó, những người đặt cọc muốn thử nghiệm các bản nâng cấp giao thức trước khi chúng được triển khai lên Mạng chính nên sử dụng Hoodi.
 
 - Tập hợp trình xác thực mở, những người đặt cọc có thể thử nghiệm các bản nâng cấp mạng lưới
 - Trạng thái lớn, hữu ích cho việc thử nghiệm các tương tác hợp đồng thông minh phức tạp
@@ -82,6 +82,7 @@ Hoodi là một mạng thử nghiệm để thử nghiệm việc xác thực v�
 
 - [Vòi Chain Platform Hoodi](https://faucet.chainplatform.co/faucets/ethereum-hoodi/)
 - [Vòi Hoodi](https://hoodi.ethpandaops.io/)
+- [Vòi OpenFaucet.org Hoodi](https://openfaucet.org/ethereum-hoodi)
 - [Vòi PoW](https://hoodi-faucet.pk910.de/)
 
 #### Ephemery {#ephemery}
@@ -111,14 +112,14 @@ Ephemery là một loại mạng thử nghiệm độc đáo được thiết l�
 
 #### Holesky (đã ngừng hoạt động) {#holesky}
 
-Mạng thử nghiệm Holesky đã ngừng hoạt động kể từ tháng 9 năm 2025. Các nhà điều hành đặt cọc và nhà cung cấp cơ sở hạ tầng thay vào đó nên sử dụng Hoodi để thử nghiệm trình xác thực.
+Mạng thử nghiệm Holesky đã ngừng hoạt động kể từ tháng 9 năm 2025. Các nhà điều hành đặt cọc và nhà cung cấp cơ sở hạ tầng nên sử dụng Hoodi để thử nghiệm trình xác thực thay thế.
 
 - [Thông báo ngừng hoạt động mạng thử nghiệm Holesky](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement) - _Blog EF, 1-Tháng 9-2025_
 - [Cập nhật mạng thử nghiệm Holesky và Hoodi](https://blog.ethereum.org/2025/03/18/hoodi-holesky) - _Blog EF, 18-Tháng 3-2025_
 
-### Các mạng thử nghiệm lớp 2 (L2) {#layer-2-testnets}
+### Các mạng thử nghiệm lớp 2 {#layer-2-testnets}
 
-[Lớp 2 (L2)](/layer-2/) là một thuật ngữ chung để mô tả một tập hợp các giải pháp mở rộng quy mô Ethereum cụ thể. Một lớp 2 (L2) là một chuỗi khối riêng biệt mở rộng Ethereum và kế thừa các đảm bảo bảo mật của Ethereum. Các mạng thử nghiệm lớp 2 (L2) thường được liên kết chặt chẽ với các mạng thử nghiệm Ethereum công khai.
+[lớp 2 (l2)](/layer-2/) là một thuật ngữ chung để mô tả một tập hợp cụ thể các giải pháp mở rộng quy mô Ethereum. Một lớp 2 là một chuỗi khối riêng biệt mở rộng Ethereum và kế thừa các đảm bảo bảo mật của Ethereum. Các mạng thử nghiệm lớp 2 thường được liên kết chặt chẽ với các mạng thử nghiệm Ethereum công khai.
 
 #### Arbitrum Sepolia {#arbitrum-sepolia}
 
@@ -134,6 +135,7 @@ Một mạng thử nghiệm cho [Arbitrum](https://arbitrum.io/).
 - [Vòi Alchemy Arbitrum Sepolia](https://www.alchemy.com/faucets/arbitrum-sepolia)
 - [Vòi Chainlink Arbitrum Sepolia](https://faucets.chain.link/arbitrum-sepolia)
 - [Vòi ethfaucet.com Arbitrum Sepolia](https://ethfaucet.com/networks/arbitrum)
+- [Vòi OpenFaucet.org Arbitrum Sepolia](https://openfaucet.org/arbitrum-sepolia)
 - [Vòi QuickNode Arbitrum Sepolia](https://faucet.quicknode.com/arbitrum/sepolia)
 
 #### Optimistic Sepolia {#optimistic-sepolia}
@@ -150,7 +152,8 @@ Một mạng thử nghiệm cho [Optimism](https://www.optimism.io/).
 - [Vòi Alchemy](https://www.alchemy.com/faucets/optimism-sepolia)
 - [Vòi Chainlink](https://faucets.chain.link/optimism-sepolia)
 - [Vòi ethfaucet.com Optimism Sepolia](https://ethfaucet.com/networks/optimism)
-- [Vòi mạng thử nghiệm](https://docs.optimism.io/builders/tools/build/faucets)
+- [Vòi OpenFaucet.org Optimism Sepolia](https://openfaucet.org/optimism-sepolia)
+- [Vòi mạng thử nghiệm](https://docs.optimism.io/app-developers/tools/faucets)
 
 #### Starknet Sepolia {#starknet-sepolia}
 
@@ -178,32 +181,32 @@ Có các dự án và công cụ chuyên dụng để hỗ trợ việc này. T�
 
 ### Các mạng lưới liên minh {#consortium-networks}
 
-Quá trình đồng thuận được kiểm soát bởi một tập hợp các nút được xác định trước và đáng tin cậy. Ví dụ: một mạng lưới riêng tư của các tổ chức học thuật đã biết, mỗi tổ chức quản lý một nút duy nhất và các khối được xác thực bởi một ngưỡng những người ký trong mạng lưới.
+Quá trình đồng thuận được kiểm soát bởi một tập hợp các nút được xác định trước và đáng tin cậy. Ví dụ: một mạng lưới riêng tư của các tổ chức học thuật đã biết, mỗi tổ chức quản lý một nút duy nhất và các khối được xác thực bởi một ngưỡng các bên ký kết trong mạng lưới.
 
 Nếu một mạng lưới Ethereum công khai giống như internet công cộng, thì một mạng lưới liên minh giống như một mạng nội bộ (intranet) riêng tư.
 
-## <Emoji text="🚉" /> Tại sao các mạng thử nghiệm Ethereum được đặt tên theo các ga tàu điện ngầm? {#why-naming}
+## <Emoji text="🚉" /> Tại sao các mạng thử nghiệm Ethereum được đặt tên theo các trạm tàu điện ngầm? {#why-naming}
 
-Nhiều mạng thử nghiệm Ethereum được đặt tên theo các ga tàu điện ngầm hoặc ga xe lửa trong thế giới thực. Truyền thống đặt tên này bắt đầu từ sớm và phản ánh các thành phố toàn cầu nơi những người đóng góp đã sống hoặc làm việc. Nó mang tính biểu tượng, dễ nhớ và thiết thực. Giống như các mạng thử nghiệm bị cô lập khỏi mạng chính Ethereum, các tuyến tàu điện ngầm chạy tách biệt với giao thông trên mặt đất.
+Nhiều mạng thử nghiệm Ethereum được đặt tên theo các trạm tàu điện ngầm hoặc nhà ga xe lửa trong thế giới thực. Truyền thống đặt tên này bắt đầu từ sớm và phản ánh các thành phố toàn cầu nơi những người đóng góp đã sống hoặc làm việc. Nó mang tính biểu tượng, dễ nhớ và thiết thực. Giống như các mạng thử nghiệm bị cô lập khỏi Mạng chính Ethereum, các tuyến tàu điện ngầm chạy tách biệt với giao thông trên mặt đất.
 
 ### <Emoji text="🚧" /> Các mạng thử nghiệm thường dùng và cũ {#common-and-legacy-testnets}
 
-- **Sepolia** - Một khu phố có kết nối tàu điện ngầm ở Athens, Hy Lạp. Hiện được sử dụng để thử nghiệm hợp đồng thông minh và ứng dụng phi tập trung (dapp).
-- **Hoodi** - Được đặt theo tên ga tàu điện ngầm Hoodi ở Bengaluru, Ấn Độ. Được sử dụng để thử nghiệm trình xác thực và nâng cấp giao thức.
-- **Goerli** _(đã ngừng hoạt động)_ - Được đặt theo tên Görlitzer Bahnhof ở Berlin, Đức.
-- **Rinkeby** _(đã ngừng hoạt động)_ - Được đặt theo tên một vùng ngoại ô Stockholm có ga tàu điện ngầm.
+- **Sepolia** - Một khu phố có kết nối tàu điện ngầm ở Athens, Hy Lạp. Hiện được sử dụng để thử nghiệm hợp đồng thông minh và dapp.
+- **Hoodi** - Được đặt tên theo trạm tàu điện ngầm Hoodi ở Bengaluru, Ấn Độ. Được sử dụng để thử nghiệm trình xác thực và nâng cấp giao thức.
+- **Goerli** _(đã ngừng hoạt động)_ - Được đặt tên theo Görlitzer Bahnhof ở Berlin, Đức.
+- **Rinkeby** _(đã ngừng hoạt động)_ - Được đặt tên theo một vùng ngoại ô của Stockholm có trạm tàu điện ngầm.
 - **Ropsten** _(đã ngừng hoạt động)_ - Đề cập đến một khu vực và bến phà/tàu điện ngầm cũ ở Stockholm.
-- **Kovan** _(đã ngừng hoạt động)_ - Được đặt theo tên một ga tàu điện ngầm (MRT) ở Singapore.
-- **Morden** _(đã ngừng hoạt động)_ - Được đặt theo tên một ga tàu điện ngầm ở London. Mạng thử nghiệm công khai đầu tiên của Ethereum.
+- **Kovan** _(đã ngừng hoạt động)_ - Được đặt tên theo một trạm MRT ở Singapore.
+- **Morden** _(đã ngừng hoạt động)_ - Được đặt tên theo một trạm Tàu điện ngầm London. Mạng thử nghiệm công khai đầu tiên của Ethereum.
 
 ### <Emoji text="🧪" /> Các mạng thử nghiệm chuyên biệt khác {#other-testnets}
 
-Một số mạng thử nghiệm được tạo ra cho việc thử nghiệm ngắn hạn hoặc dành riêng cho bản nâng cấp và không nhất thiết phải theo chủ đề tàu điện ngầm:
+Một số mạng thử nghiệm được tạo ra cho việc thử nghiệm ngắn hạn hoặc thử nghiệm nâng cấp cụ thể và không nhất thiết phải theo chủ đề tàu điện ngầm:
 
-- **Holesky** _(đã ngừng hoạt động)_ - Được đặt theo tên ga Holešovice ở Praha. Được sử dụng để thử nghiệm trình xác thực; đã ngừng hoạt động vào năm 2025.
+- **Holesky** _(đã ngừng hoạt động)_ - Được đặt tên theo trạm Holešovice ở Praha. Được sử dụng để thử nghiệm trình xác thực; đã ngừng hoạt động vào năm 2025.
 - **Kiln**, **Zhejiang**, **Shandong**, **Prater**, **Pyrmont**, **Olympic** _(tất cả đều đã ngừng hoạt động)_ và **Ephemery** - Được xây dựng có mục đích cho các mô phỏng nâng cấp như The Merge, Thượng Hải hoặc các thử nghiệm trình xác thực. Một số tên mang tính khu vực hoặc theo chủ đề thay vì dựa trên tàu điện ngầm.
 
-Việc sử dụng tên các ga tàu điện ngầm giúp các nhà phát triển nhanh chóng xác định và ghi nhớ các mạng thử nghiệm mà không cần phải dựa vào ID chuỗi bằng số. Nó cũng phản ánh văn hóa của Ethereum: thiết thực, toàn cầu và lấy con người làm trung tâm.
+Việc sử dụng tên các trạm tàu điện ngầm giúp các nhà phát triển nhanh chóng xác định và ghi nhớ các mạng thử nghiệm mà không cần phải dựa vào các ID chuỗi bằng số. Nó cũng phản ánh văn hóa của Ethereum: thiết thực, toàn cầu và lấy con người làm trung tâm.
 
 ## Các công cụ liên quan {#related-tools}
 

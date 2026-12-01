@@ -13,19 +13,19 @@ _Meskipun sudah berusia beberapa tahun, kami mempertahankan makalah asli di bawa
 
 ## Platform Kontrak Pintar dan Aplikasi Terdesentralisasi Generasi Berikutnya {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Pengembangan Bitcoin oleh Satoshi Nakamoto pada tahun 2009 sering dipuji sebagai perkembangan radikal dalam uang dan mata uang, menjadi contoh pertama dari aset digital yang secara bersamaan tidak memiliki dukungan atau "[nilai intrinsik](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" dan tidak memiliki penerbit atau pengendali terpusat. Namun, bagian lain dari eksperimen Bitcoin yang bisa dibilang lebih penting adalah teknologi rantai blok yang mendasarinya sebagai alat konsensus terdistribusi, dan perhatian mulai beralih dengan cepat ke aspek lain dari Bitcoin ini. Aplikasi alternatif dari teknologi rantai blok yang sering dikutip meliputi penggunaan aset digital di rantai blok untuk mewakili mata uang kustom dan instrumen keuangan ("[koin berwarna](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), kepemilikan perangkat fisik yang mendasarinya ("[properti pintar](https://en.bitcoin.it/wiki/Smart_Property)"), aset yang tidak dapat dipertukarkan seperti nama domain ("[Namecoin](http://namecoin.org)"), serta aplikasi yang lebih kompleks yang melibatkan aset digital yang dikendalikan secara langsung oleh sepotong kode yang mengimplementasikan aturan arbitrer ("[kontrak pintar](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)") atau bahkan "[organisasi otonom terdesentralisasi](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) berbasis rantai blok. Apa yang ingin disediakan oleh Ethereum adalah rantai blok dengan bahasa pemrograman Turing-complete bawaan yang sepenuhnya matang, yang dapat digunakan untuk membuat "kontrak" yang dapat digunakan untuk menyandikan fungsi transisi state arbitrer, memungkinkan pengguna untuk membuat sistem apa pun yang dijelaskan di atas, serta banyak sistem lain yang belum kita bayangkan, hanya dengan menuliskan logikanya dalam beberapa baris kode.
+Pengembangan Bitcoin oleh Satoshi Nakamoto pada tahun 2009 sering dipuji sebagai perkembangan radikal dalam uang dan mata uang, menjadi contoh pertama dari aset digital yang secara bersamaan tidak memiliki dukungan atau "[nilai intrinsik](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" dan tidak memiliki penerbit atau pengendali terpusat. Namun, bagian lain dari eksperimen Bitcoin yang bisa dibilang lebih penting adalah teknologi rantai blok yang mendasarinya sebagai alat konsensus terdistribusi, dan perhatian mulai beralih dengan cepat ke aspek lain dari Bitcoin ini. Aplikasi alternatif dari teknologi rantai blok yang sering dikutip meliputi penggunaan aset digital di rantai blok untuk mewakili mata uang kustom dan instrumen keuangan ("[koin berwarna](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), kepemilikan perangkat fisik yang mendasarinya ("[properti pintar](https://en.bitcoin.it/wiki/Smart_Property)"), aset yang tidak dapat dipertukarkan seperti nama domain ("[Namecoin](http://namecoin.org)"), serta aplikasi yang lebih kompleks yang melibatkan aset digital yang dikendalikan secara langsung oleh sepotong kode yang mengimplementasikan aturan arbitrer ("[kontrak pintar](https://nakamotoinstitute.org/smart-contracts/)") atau bahkan "[organisasi otonom terdesentralisasi](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) berbasis rantai blok. Apa yang ingin disediakan oleh Ethereum adalah rantai blok dengan bahasa pemrograman Turing-complete bawaan yang sepenuhnya matang, yang dapat digunakan untuk membuat "kontrak" yang dapat digunakan untuk menyandikan fungsi transisi state arbitrer, memungkinkan pengguna untuk membuat sistem apa pun yang dijelaskan di atas, serta banyak sistem lain yang belum kita bayangkan, hanya dengan menuliskan logikanya dalam beberapa baris kode.
 
 ## Pengantar Bitcoin dan Konsep yang Ada {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Sejarah {#history}
 
-Konsep mata uang digital terdesentralisasi, serta aplikasi alternatif seperti pendaftaran properti, telah ada selama beberapa dekade. Protokol e-cash anonim pada tahun 1980-an dan 1990-an, yang sebagian besar bergantung pada primitif kriptografi yang dikenal sebagai Chaumian blinding, menyediakan mata uang dengan tingkat privasi yang tinggi, tetapi protokol tersebut sebagian besar gagal mendapatkan daya tarik karena ketergantungannya pada perantara terpusat. Pada tahun 1998, [b-money](http://www.weidai.com/bmoney.txt) dari Wei Dai menjadi proposal pertama yang memperkenalkan ide penciptaan uang melalui pemecahan teka-teki komputasi serta konsensus terdesentralisasi, tetapi proposal tersebut kurang merinci tentang bagaimana konsensus terdesentralisasi dapat benar-benar diimplementasikan. Pada tahun 2005, Hal Finney memperkenalkan konsep "[bukti kerja yang dapat digunakan kembali](https://nakamotoinstitute.org/finney/rpow/)", sebuah sistem yang menggunakan ide-ide dari b-money bersama dengan teka-teki Hashcash yang sulit secara komputasi dari Adam Back untuk menciptakan konsep mata uang kripto, tetapi sekali lagi gagal mencapai ideal karena bergantung pada komputasi tepercaya sebagai backend. Pada tahun 2009, mata uang terdesentralisasi untuk pertama kalinya diimplementasikan dalam praktiknya oleh Satoshi Nakamoto, menggabungkan primitif yang sudah mapan untuk mengelola kepemilikan melalui kriptografi kunci publik dengan algoritma konsensus untuk melacak siapa yang memiliki koin, yang dikenal sebagai "Bukti Kerja (PoW)".
+Konsep mata uang digital terdesentralisasi, serta aplikasi alternatif seperti pendaftaran properti, telah ada selama beberapa dekade. Protokol e-cash anonim pada tahun 1980-an dan 1990-an, yang sebagian besar bergantung pada primitif kriptografi yang dikenal sebagai Chaumian blinding, menyediakan mata uang dengan tingkat privasi yang tinggi, tetapi protokol tersebut sebagian besar gagal mendapatkan daya tarik karena ketergantungannya pada perantara terpusat. Pada tahun 1998, [b-money](https://nakamotoinstitute.org/b-money/) dari Wei Dai menjadi proposal pertama yang memperkenalkan ide penciptaan uang melalui pemecahan teka-teki komputasi serta konsensus terdesentralisasi, tetapi proposal tersebut kurang merinci tentang bagaimana konsensus terdesentralisasi dapat benar-benar diimplementasikan. Pada tahun 2005, Hal Finney memperkenalkan konsep "[bukti kerja yang dapat digunakan kembali](https://nakamotoinstitute.org/finney/rpow/)", sebuah sistem yang menggunakan ide-ide dari b-money bersama dengan teka-teki Hashcash yang sulit secara komputasi dari Adam Back untuk menciptakan konsep mata uang kripto, tetapi sekali lagi gagal mencapai ideal karena bergantung pada komputasi tepercaya sebagai backend. Pada tahun 2009, mata uang terdesentralisasi untuk pertama kalinya diimplementasikan dalam praktiknya oleh Satoshi Nakamoto, menggabungkan primitif yang sudah mapan untuk mengelola kepemilikan melalui kriptografi kunci publik dengan algoritma konsensus untuk melacak siapa yang memiliki koin, yang dikenal sebagai "Bukti Kerja (PoW)".
 
 Mekanisme di balik Bukti Kerja (PoW) adalah sebuah terobosan di ruang ini karena secara bersamaan memecahkan dua masalah. Pertama, ini menyediakan algoritma konsensus yang sederhana dan cukup efektif, memungkinkan node dalam jaringan untuk secara kolektif menyetujui serangkaian pembaruan kanonikal pada state buku besar Bitcoin. Kedua, ini menyediakan mekanisme untuk memungkinkan masuk secara bebas ke dalam proses konsensus, memecahkan masalah politik dalam memutuskan siapa yang dapat memengaruhi konsensus, sekaligus mencegah serangan sybil. Ini dilakukan dengan mengganti hambatan formal untuk berpartisipasi, seperti persyaratan untuk terdaftar sebagai entitas unik pada daftar tertentu, dengan hambatan ekonomi - bobot satu node dalam proses pemungutan suara konsensus berbanding lurus dengan daya komputasi yang dibawa oleh node tersebut. Sejak saat itu, pendekatan alternatif telah diusulkan yang disebut _Bukti Kepemilikan (PoS)_, yang menghitung bobot sebuah node sebanding dengan kepemilikan mata uangnya dan bukan sumber daya komputasi; diskusi tentang manfaat relatif dari kedua pendekatan tersebut berada di luar cakupan buku putih ini, tetapi perlu dicatat bahwa kedua pendekatan tersebut dapat digunakan untuk berfungsi sebagai tulang punggung mata uang kripto.
 
 ### Bitcoin Sebagai Sistem Transisi State {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transisi state Ethereum](./ethereum-state-transition.png)
 
 Dari sudut pandang teknis, buku besar mata uang kripto seperti Bitcoin dapat dianggap sebagai sistem transisi state, di mana terdapat "state" yang terdiri dari status kepemilikan semua bitcoin yang ada dan "fungsi transisi state" yang mengambil state dan transaksi lalu menghasilkan state baru sebagai hasilnya. Dalam sistem perbankan standar, misalnya, state adalah neraca, transaksi adalah permintaan untuk memindahkan $X dari A ke B, dan fungsi transisi state mengurangi nilai di akun A sebesar $X dan meningkatkan nilai di akun B sebesar $X. Jika akun A memiliki kurang dari $X sejak awal, fungsi transisi state akan mengembalikan kesalahan. Oleh karena itu, seseorang dapat mendefinisikannya secara formal:
 
@@ -73,7 +73,7 @@ Bagian pertama dari langkah pertama mencegah pengirim transaksi membelanjakan ko
 
 ### Penambangan {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Blok Ethereum](./ethereum-blocks.png)
 
 Jika kita memiliki akses ke layanan terpusat yang dapat dipercaya, sistem ini akan sangat mudah diimplementasikan; ini bisa dikodekan persis seperti yang dijelaskan, menggunakan hard drive server terpusat untuk melacak state. Namun, dengan Bitcoin kita mencoba membangun sistem mata uang terdesentralisasi, jadi kita perlu menggabungkan sistem transaksi state dengan sistem konsensus untuk memastikan bahwa semua orang menyetujui urutan transaksi. Proses konsensus terdesentralisasi Bitcoin mewajibkan node dalam jaringan untuk terus berupaya menghasilkan paket transaksi yang disebut "blok". Jaringan ini dimaksudkan untuk menghasilkan kira-kira satu blok setiap sepuluh menit, dengan setiap blok berisi stempel waktu, nonce, referensi ke (yaitu, hash dari) blok sebelumnya dan daftar semua transaksi yang telah terjadi sejak blok sebelumnya. Seiring waktu, ini menciptakan "rantai blok" yang persisten dan terus berkembang yang secara konstan diperbarui untuk mewakili state terbaru dari buku besar Bitcoin.
 
@@ -103,7 +103,7 @@ Setelah langkah (1) terjadi, setelah beberapa menit beberapa penambang akan mema
 
 ### Pohon Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV di Bitcoin](./spv-bitcoin.png)
 
 _Kiri: cukup menyajikan hanya sejumlah kecil node dalam pohon Merkle untuk memberikan bukti validitas sebuah cabang._
 
@@ -186,7 +186,7 @@ Perhatikan bahwa jatah gas yang ditetapkan oleh sebuah transaksi atau kontrak be
 
 ### Fungsi Transisi State Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transisi state Ether](./ether-state-transition.png)
 
 Fungsi transisi state Ethereum, `APPLY(S,TX) -> S'` dapat didefinisikan sebagai berikut:
 
@@ -231,7 +231,7 @@ Model eksekusi formal dari kode EVM secara mengejutkan sangat sederhana. Saat me
 
 ### Rantai Blok dan Penambangan {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagram penerapan blok Ethereum](./ethereum-apply-block-diagram.png)
 
 Rantai blok Ethereum dalam banyak hal mirip dengan rantai blok Bitcoin, meskipun memiliki beberapa perbedaan. Perbedaan utama antara Ethereum dan Bitcoin sehubungan dengan arsitektur rantai blok adalah bahwa, tidak seperti Bitcoin, blok Ethereum berisi salinan dari daftar transaksi dan state terbaru. Selain itu, dua nilai lainnya, nomor blok dan kesulitan, juga disimpan di dalam blok. Algoritma validasi blok dasar di Ethereum adalah sebagai berikut:
 
@@ -447,7 +447,7 @@ Model penerbitan akan menjadi sebagai berikut:
 
 #### Tingkat Pertumbuhan Pasokan Jangka Panjang (persen) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflasi Ethereum](./ethereum-inflation.png)
 
 _Meskipun penerbitan mata uang linier, sama seperti Bitcoin seiring berjalannya waktu tingkat pertumbuhan pasokan tetap cenderung menuju nol._
 
@@ -494,7 +494,7 @@ Konsep fungsi transisi state arbitrer seperti yang diimplementasikan oleh protok
 1. [Nilai intrinsik](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Properti pintar](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Kontrak pintar](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Bukti kerja yang dapat digunakan kembali](https://nakamotoinstitute.org/finney/rpow/)
 6. [Sertifikat properti yang aman dengan otoritas pemilik](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Buku putih Bitcoin](https://bitcoin.org/bitcoin.pdf)
@@ -507,7 +507,7 @@ Konsep fungsi transisi state arbitrer seperti yang diimplementasikan oleh protok
 14. [Pohon Merkle](https://wikipedia.org/wiki/Merkle_tree)
 15. [Pohon Patricia](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ dan Agen Otonom, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ dan Agen Otonom, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn tentang Properti Pintar di Turing Festival](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [RLP Ethereum](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Pohon Merkle Patricia Ethereum](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

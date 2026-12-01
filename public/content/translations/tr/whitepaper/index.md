@@ -1,6 +1,6 @@
 ---
-title: Ethereum Tanıtım Belgesi
-description: Ethereum'un piyasaya sürülmesinden önce 2013 yılında yayımlanan tanıtım belgesi.
+title: "Ethereum Tanıtım Belgesi"
+description: "Ethereum'un piyasaya sürülmesinden önce 2013 yılında yayımlanan tanıtım belgesi."
 lang: tr
 sidebarDepth: 2
 hideEditButton: true
@@ -13,19 +13,19 @@ _Birkaç yıllık olmasına rağmen, faydalı bir referans olmaya devam ettiği 
 
 ## Yeni Nesil Akıllı Sözleşme ve Merkeziyetsiz Uygulama Platformu {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Satoshi Nakamoto'nun 2009 yılında Bitcoin'i geliştirmesi, aynı anda hiçbir dayanağı veya "[içsel değeri](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" olmayan ve merkezi bir ihraççısı veya kontrol edicisi bulunmayan bir dijital varlığın ilk örneği olması nedeniyle, para ve para birimi alanında radikal bir gelişme olarak sıkça övülmüştür. Ancak, Bitcoin deneyinin tartışmasız daha önemli olan bir diğer parçası, dağıtık mutabakat aracı olarak altta yatan blokzincir teknolojisidir ve dikkatler hızla Bitcoin'in bu diğer yönüne kaymaya başlamaktadır. Blokzincir teknolojisinin yaygın olarak bahsedilen alternatif uygulamaları arasında; özel para birimlerini ve finansal araçları temsil etmek için blokzincir üzerindeki dijital varlıkları kullanmak ("[renkli coin'ler](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), temeldeki fiziksel bir cihazın mülkiyeti ("[akıllı mülkiyet](https://en.bitcoin.it/wiki/Smart_Property)"), alan adları gibi misli olmayan varlıklar ("[Namecoin](http://namecoin.org)") ve dijital varlıkların keyfi kurallar uygulayan bir kod parçası tarafından doğrudan kontrol edilmesini içeren daha karmaşık uygulamalar ("[akıllı sözleşmeler](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)") veya hatta blokzincir tabanlı "[merkeziyetsiz otonom organizasyonlar](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO'lar) yer almaktadır. Ethereum'un sağlamayı amaçladığı şey, keyfi durum geçiş fonksiyonlarını kodlamak için kullanılabilecek "sözleşmeler" oluşturmaya yarayan, yerleşik, tam teşekküllü ve Turing tam (Turing-complete) bir programlama diline sahip bir blokzincirdir. Bu, kullanıcıların yukarıda açıklanan sistemlerin herhangi birini ve henüz hayal bile etmediğimiz daha pek çoğunu, sadece birkaç satır kodla mantığını yazarak oluşturmalarına olanak tanır.
+Satoshi Nakamoto'nun 2009 yılında Bitcoin'i geliştirmesi, aynı anda hiçbir dayanağı veya "[içsel değeri](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" olmayan ve merkezi bir ihraççısı veya kontrol edicisi bulunmayan bir dijital varlığın ilk örneği olması nedeniyle, para ve para birimi alanında radikal bir gelişme olarak sıkça övülmüştür. Ancak, Bitcoin deneyinin tartışmasız daha önemli olan bir diğer parçası, dağıtık mutabakat aracı olarak altta yatan blokzincir teknolojisidir ve dikkatler hızla Bitcoin'in bu diğer yönüne kaymaya başlamaktadır. Blokzincir teknolojisinin yaygın olarak bahsedilen alternatif uygulamaları arasında; özel para birimlerini ve finansal araçları temsil etmek için blokzincir üzerindeki dijital varlıkları kullanmak ("[renkli coin'ler](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), temeldeki fiziksel bir cihazın mülkiyeti ("[akıllı mülkiyet](https://en.bitcoin.it/wiki/Smart_Property)"), alan adları gibi misli olmayan varlıklar ("[Namecoin](http://namecoin.org)") ve dijital varlıkların keyfi kurallar uygulayan bir kod parçası tarafından doğrudan kontrol edilmesini içeren daha karmaşık uygulamalar ("[akıllı sözleşmeler](https://nakamotoinstitute.org/smart-contracts/)") veya hatta blokzincir tabanlı "[merkeziyetsiz otonom organizasyonlar](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO'lar) yer almaktadır. Ethereum'un sağlamayı amaçladığı şey, keyfi durum geçiş fonksiyonlarını kodlamak için kullanılabilecek "sözleşmeler" oluşturmaya yarayan, yerleşik, tam teşekküllü ve Turing tam (Turing-complete) bir programlama diline sahip bir blokzincirdir. Bu, kullanıcıların yukarıda açıklanan sistemlerin herhangi birini ve henüz hayal bile etmediğimiz daha pek çoğunu, sadece birkaç satır kodla mantığını yazarak oluşturmalarına olanak tanır.
 
 ## Bitcoin'e Giriş ve Mevcut Kavramlar {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Tarihçe {#history}
 
-Merkeziyetsiz dijital para birimi kavramı ve mülkiyet sicilleri gibi alternatif uygulamalar onlarca yıldır varlığını sürdürmektedir. 1980'lerin ve 1990'ların, çoğunlukla Chaumian körlemesi (Chaumian blinding) olarak bilinen bir kriptografik ilkele dayanan anonim e-nakit protokolleri, yüksek derecede gizlilik sağlayan bir para birimi sundu, ancak protokoller merkezi bir aracıya dayanmaları nedeniyle büyük ölçüde ilgi görmekte başarısız oldu. 1998'de Wei Dai'nin [b-money](http://www.weidai.com/bmoney.txt)'si, hesaplamalı bulmacaları çözerek para yaratma fikrini ve merkeziyetsiz mutabakatı tanıtan ilk teklif oldu, ancak teklif merkeziyetsiz mutabakatın gerçekte nasıl uygulanabileceğine dair ayrıntılar açısından yetersizdi. 2005 yılında Hal Finney, bir kripto para birimi konsepti oluşturmak için b-money'den gelen fikirleri Adam Back'in hesaplama açısından zor Hashcash bulmacalarıyla birlikte kullanan bir sistem olan "[yeniden kullanılabilir iş kanıtları](https://nakamotoinstitute.org/finney/rpow/)" kavramını tanıttı, ancak arka planda güvenilir bilgi işleme dayanarak bir kez daha idealin gerisinde kaldı. 2009 yılında, açık anahtar kriptografisi aracılığıyla sahipliği yönetmek için yerleşik ilkeleri, coin'lerin kime ait olduğunu takip etmek için "İş Kanıtı (PoW)" olarak bilinen bir mutabakat algoritmasıyla birleştiren merkeziyetsiz bir para birimi, ilk kez Satoshi Nakamoto tarafından uygulamaya kondu.
+Merkeziyetsiz dijital para birimi kavramı ve mülkiyet sicilleri gibi alternatif uygulamalar onlarca yıldır varlığını sürdürmektedir. 1980'lerin ve 1990'ların, çoğunlukla Chaumian körlemesi (Chaumian blinding) olarak bilinen bir kriptografik ilkele dayanan anonim e-nakit protokolleri, yüksek derecede gizlilik sağlayan bir para birimi sundu, ancak protokoller merkezi bir aracıya dayanmaları nedeniyle büyük ölçüde ilgi görmekte başarısız oldu. 1998'de Wei Dai'nin [b-money](https://nakamotoinstitute.org/b-money/)'si, hesaplamalı bulmacaları çözerek para yaratma fikrini ve merkeziyetsiz mutabakatı tanıtan ilk teklif oldu, ancak teklif merkeziyetsiz mutabakatın gerçekte nasıl uygulanabileceğine dair ayrıntılar açısından yetersizdi. 2005 yılında Hal Finney, bir kripto para birimi konsepti oluşturmak için b-money'den gelen fikirleri Adam Back'in hesaplama açısından zor Hashcash bulmacalarıyla birlikte kullanan bir sistem olan "[yeniden kullanılabilir iş kanıtları](https://nakamotoinstitute.org/finney/rpow/)" kavramını tanıttı, ancak arka planda güvenilir bilgi işleme dayanarak bir kez daha idealin gerisinde kaldı. 2009 yılında, açık anahtar kriptografisi aracılığıyla sahipliği yönetmek için yerleşik ilkeleri, coin'lerin kime ait olduğunu takip etmek için "İş Kanıtı (PoW)" olarak bilinen bir mutabakat algoritmasıyla birleştiren merkeziyetsiz bir para birimi, ilk kez Satoshi Nakamoto tarafından uygulamaya kondu.
 
 İş Kanıtı (PoW) arkasındaki mekanizma bu alanda bir dönüm noktasıydı çünkü aynı anda iki sorunu çözdü. İlk olarak, ağdaki düğümlerin Bitcoin defterinin durumuna yönelik bir dizi kurallı güncelleme üzerinde toplu olarak anlaşmasına olanak tanıyan basit ve orta derecede etkili bir mutabakat algoritması sağladı. İkinci olarak, mutabakat sürecine serbest girişe izin veren bir mekanizma sağlayarak, mutabakatı kimin etkileyeceğine karar verme şeklindeki politik sorunu çözerken aynı zamanda sybil saldırılarını da engelledi. Bunu, belirli bir listede benzersiz bir varlık olarak kaydedilme gerekliliği gibi katılıma yönelik resmi bir engeli, ekonomik bir engelle değiştirerek yapar; mutabakat oylama sürecinde tek bir düğümün ağırlığı, düğümün getirdiği hesaplama gücüyle doğru orantılıdır. O zamandan beri, bir düğümün ağırlığını hesaplama kaynaklarıyla değil, elinde tuttuğu para birimiyle orantılı olarak hesaplayan _Hisse Kanıtı (PoS)_ adı verilen alternatif bir yaklaşım önerilmiştir; iki yaklaşımın göreceli yararlarının tartışılması bu belgenin kapsamı dışındadır, ancak her iki yaklaşımın da bir kripto paranın omurgası olarak hizmet etmek üzere kullanılabileceği unutulmamalıdır.
 
 ### Bir Durum Geçiş Sistemi Olarak Bitcoin {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Ethereum durum geçişi](./ethereum-state-transition.png)
 
 Teknik bir bakış açısıyla, Bitcoin gibi bir kripto paranın defteri, mevcut tüm bitcoin'lerin sahiplik statüsünden oluşan bir "durum" ve bir durum ile bir işlemi alıp sonuç olarak yeni bir durum çıkaran bir "durum geçiş fonksiyonu"nun bulunduğu bir durum geçiş sistemi olarak düşünülebilir. Örneğin standart bir bankacılık sisteminde durum bir bilançodur, işlem X$'ı A'dan B'ye taşımak için bir taleptir ve durum geçiş fonksiyonu A'nın hesabındaki değeri X$ kadar azaltır ve B'nin hesabındaki değeri X$ kadar artırır. Eğer A'nın hesabında en başta X$'dan daha az para varsa, durum geçiş fonksiyonu bir hata döndürür. Dolayısıyla, resmi olarak şu şekilde tanımlanabilir:
 
@@ -73,7 +73,7 @@ Durum geçiş fonksiyonu `APPLY(S,TX) -> S'` kabaca şu şekilde tanımlanabilir
 
 ### Madencilik {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Ethereum blokları](./ethereum-blocks.png)
 
 Güvenilir merkezi bir hizmete erişimimiz olsaydı, bu sistemin uygulanması çok kolay olurdu; durumu takip etmek için merkezi bir sunucunun sabit diskini kullanarak tam olarak açıklandığı gibi kodlanabilirdi. Ancak Bitcoin ile merkeziyetsiz bir para sistemi kurmaya çalışıyoruz, bu nedenle herkesin işlemlerin sırası üzerinde hemfikir olmasını sağlamak için durum işlem sistemini bir mutabakat sistemiyle birleştirmemiz gerekecek. Bitcoin'in merkeziyetsiz mutabakat süreci, ağdaki düğümlerin sürekli olarak "bloklar" adı verilen işlem paketleri üretmeye çalışmasını gerektirir. Ağın kabaca her on dakikada bir blok üretmesi amaçlanmıştır; her blok bir zaman damgası, bir nonce, önceki bloğa bir referans (yani hash'i) ve önceki bloktan bu yana gerçekleşen tüm işlemlerin bir listesini içerir. Zamanla bu, Bitcoin defterinin en son durumunu temsil etmek üzere sürekli güncellenen, kalıcı ve sürekli büyüyen bir "blokzincir" yaratır.
 
@@ -103,7 +103,7 @@ Adım (1) gerçekleştikten sonra, birkaç dakika içinde bir madenci işlemi bi
 
 ### Merkle Ağaçları {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![Bitcoin'de SPV](./spv-bitcoin.png)
 
 _Sol: Bir dalın geçerliliğinin kanıtını sunmak için bir Merkle ağacında yalnızca az sayıda düğüm sunmak yeterlidir._
 
@@ -186,7 +186,7 @@ Bir işlem veya sözleşme tarafından atanan gaz harcama izninin, o işlem ve t
 
 ### Ethereum Durum Geçiş İşlevi {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Ether durum geçişi](./ether-state-transition.png)
 
 Ethereum durum geçiş işlevi `APPLY(S,TX) -> S'` şu şekilde tanımlanabilir:
 
@@ -231,7 +231,7 @@ EVM kodunun resmi yürütme modeli şaşırtıcı derecede basittir. Ethereum sa
 
 ### Blokzincir ve Madencilik {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Ethereum blok uygulama diyagramı](./ethereum-apply-block-diagram.png)
 
 Ethereum blokzinciri birçok yönden Bitcoin blokzincirine benzer, ancak bazı farklılıkları vardır. Blokzincir mimarisi açısından Ethereum ve Bitcoin arasındaki temel fark, Bitcoin'in aksine Ethereum bloklarının hem işlem listesinin hem de en son durumun bir kopyasını içermesidir. Bunun dışında, blok numarası ve zorluk olmak üzere iki değer daha blokta saklanır. Ethereum'daki temel blok doğrulama algoritması aşağıdaki gibidir:
 
@@ -448,7 +448,7 @@ Bu, "dolar" ve "sent" veya "BTC" ve "satoshi" kavramının genişletilmiş bir v
 
 #### Uzun Vadeli Arz Büyüme Oranı (yüzde) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Ethereum enflasyonu](./ethereum-inflation.png)
 
 _Doğrusal para birimi ihracına rağmen, tıpkı Bitcoin'de olduğu gibi zamanla arz büyüme oranı yine de sıfıra eğilimlidir._
 
@@ -495,7 +495,7 @@ Ethereum protokolü tarafından uygulandığı şekliyle isteğe bağlı bir dur
 1. [İçsel değer](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Akıllı mülkiyet](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Akıllı sözleşmeler](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Yeniden kullanılabilir iş kanıtları](https://nakamotoinstitute.org/finney/rpow/)
 6. [Sahip yetkisiyle güvenli mülkiyet tapuları](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Bitcoin tanıtım belgesi](https://bitcoin.org/bitcoin.pdf)
@@ -508,7 +508,7 @@ Ethereum protokolü tarafından uygulandığı şekliyle isteğe bağlı bir dur
 14. [Merkle ağaçları](https://wikipedia.org/wiki/Merkle_tree)
 15. [Patricia ağaçları](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ ve Otonom Ajanlar, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ ve Otonom Ajanlar, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Turing Festivali'nde Akıllı Mülkiyet Üzerine Mike Hearn](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [Ethereum RLP](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Ethereum Merkle Patricia ağaçları](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

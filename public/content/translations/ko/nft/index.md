@@ -1,7 +1,7 @@
 ---
 title: "대체 불가능한 토큰 (NFT)"
 metaTitle: "NFT란 무엇인가요? | 이점 및 사용 사례"
-description: "이더리움의 NFT 개요"
+description: "NFT란 무엇인가요? 대체 불가능 토큰이 이더리움에서 디지털 예술품, 수집품, 티켓 등의 소유권을 증명하는 방법과 이를 안전하게 사용하는 방법에 대해 알아보세요."
 lang: ko
 template: use-cases
 sidebarDepth: 2
@@ -103,14 +103,12 @@ NFT와 관련된 보안 문제는 대부분 피싱 사기, 스마트 컨트랙�
 
 ## 더 읽어보기 {#further-reading}
 
-- [초보자를 위한 NFT 가이드](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _린다 시에(Linda Xie), 2020년 1월_
+- [초보자를 위한 NFT 가이드](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, 2020년 1월_
 - [Etherscan NFT 트래커](https://etherscan.io/nft-top-contracts)
 - [Blockscout NFT 트래커](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [ERC-721 토큰 표준](/developers/docs/standards/tokens/erc-721/)
 - [ERC-1155 토큰 표준](/developers/docs/standards/tokens/erc-1155/)
-- [인기 있는 NFT 앱 및 도구](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [NFT 표준 위키](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## 기타 자료 {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

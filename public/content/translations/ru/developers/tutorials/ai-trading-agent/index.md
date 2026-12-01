@@ -42,7 +42,9 @@ sidebarDepth: 3
 
 ### OpenAI {#openai}
 
-В качестве большой языковой модели (LLM) для начала я выбрал [OpenAI](https://openai.com/). Для запуска приложения из этого руководства вам потребуется оплатить доступ к API. Минимального платежа в 5 долларов будет более чем достаточно.
+В качестве большой языковой модели для начала я выбрал [OpenAI](https://openai.com/). Чтобы запустить приложение из этого руководства, вам нужно будет оплатить доступ к API. Минимального платежа в 5 долларов будет более чем достаточно.
+
+Библиотека OpenAI для Python также может взаимодействовать с любой другой конечной точкой, совместимой с OpenAI, включая модель, запущенную на вашем собственном компьютере. О том, как перенаправить ее в другое место, см. в разделе [Взаимодействие с LLM](#interface-llm).
 
 ## Разработка шаг за шагом {#step-by-step}
 
@@ -215,7 +217,7 @@ class PoolInfo:
         sqrt_price_x96 = Decimal(self.contract.functions.slot0().call(block_identifier=block)[0])
 ```
 
-Синтаксис для вызова функции в EVM из Web3 выглядит так: `<contract object>.functions.<function name>().call(<parameters>)`. Параметрами могут быть параметры функции EVM (если они есть; здесь их нет) или [именованные параметры](https://en.wikipedia.org/wiki/Named_parameter) для изменения поведения блокчейна. Здесь мы используем один из них, `block_identifier`, чтобы указать [номер блока](/developers/docs/apis/json-rpc/#default-block), в котором мы хотим выполнить функцию.
+Синтаксис для вызова функции в EVM из Web3 выглядит так: `<contract object>.functions.<function name>().call(<parameters>)`. Параметрами могут быть параметры функции EVM (если они есть; здесь их нет) или [именованные параметры](https://en.wikipedia.org/wiki/Named_parameter) для изменения поведения блокчейна. Здесь мы используем один из них, `block_identifier`, чтобы указать [номер блока](/developers/docs/apis/json-rpc/#block-parameter), в котором мы хотим выполнить функцию.
 
 Результатом является [эта структура в виде массива](https://github.com/Uniswap/v3-core/blob/main/contracts/UniswapV3Pool.sol#L56-L72). Первое значение — это функция обменного курса между двумя токенами.
 
@@ -354,15 +356,15 @@ uv run agent.py
 Теперь выводом будет промпт для LLM, похожий на:
 
 ```
-Учитывая эти котировки:
-Актив: WETH/USDC
+Given these quotes:
+Asset: WETH/USDC
         2026-01-20T16:34 3016.21
         .
         .
         .
         2026-02-01T17:49 2299.10
 
-Актив: WBTC/WETH
+Asset: WBTC/WETH
         2026-01-20T16:34 29.84
         .
         .
@@ -370,10 +372,10 @@ uv run agent.py
         2026-02-01T17:50 33.46
 
 
-Каким, по вашему мнению, будет значение WETH/USDC в момент времени 2026-02-02T17:56?
+What would you expect the value for WETH/USDC to be at time 2026-02-02T17:56?
 
-Предоставьте свой ответ в виде одного числа, округленного до двух знаков после запятой,
-без какого-либо другого текста.
+Provide your answer as a single number rounded to two decimal places,
+without any other text.
 ```
 
 Обратите внимание, что здесь представлены котировки для двух активов: `WETH/USDC` и `WBTC/WETH`. Добавление котировок другого актива может повысить точность прогноза.
@@ -524,35 +526,52 @@ print(make_prompt(wethusdc_quotes + wethwbtc_quotes, future_time, wethusdc_pool.
    export OPENAI_API_KEY=sk-<the rest of the key goes here>
    ```
 
-5. Переключитесь на нужную ветку и запустите агента
+5. Извлеките агента
 
    ```sh
    git checkout 04-interface-llm
+   ```
+
+6. Код в репозитории использует модель `gpt-4-turbo`, которую [OpenAI отключит 23 октября 2026 года](https://developers.openai.com/api/docs/deprecations). Переключите ее на `gpt-6-luna`, текущую недорогую модель. Поскольку `gpt-6-luna` является моделью рассуждений, команда также отключает рассуждения (`reasoning_effort="none"`, что позволяет использовать `temperature`) и заменяет устаревший параметр `max_tokens` на `max_completion_tokens`.
+
+   ```sh
+   sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
+   ```
+
+7. Запустите агента
+
+   ```sh
    uv run agent.py
    ```
+
+Если вы предпочитаете использовать другую конечную точку, совместимую с OpenAI, например, модель, которую вы размещаете локально, библиотека OpenAI считывает конечную точку из переменной среды `OPENAI_BASE_URL`. Установите ее, поместите любое непустое значение в `OPENAI_API_KEY`, если сервер не проверяет ключи, и измените `gpt-6-luna` в `agent.py` и `test-predictor.py` на имя модели, которую предоставляет этот сервер. Если сервер отклоняет `reasoning_effort`, удалите этот параметр.
+
+```sh
+export OPENAI_BASE_URL=http://localhost:<port>/v1
+```
 
 Вот новый код.
 
 ```python
 from openai import OpenAI
 
-open_ai = OpenAI()  # Клиент читает переменную окружения OPENAI_API_KEY
+open_ai = OpenAI()  # The client reads the OPENAI_API_KEY environment variable
 ```
 
-Импортируем и создаем экземпляр API OpenAI.
+Импортируйте и создайте экземпляр API OpenAI. Клиент также считывает `OPENAI_BASE_URL`, если она установлена, поэтому тот же код работает с другими конечными точками, совместимыми с OpenAI.
 
 ```python
 response = open_ai.chat.completions.create(
-    model="gpt-4-turbo",
+    model="gpt-6-luna", reasoning_effort="none",
     messages=[
         {"role": "user", "content": prompt}
     ],
     temperature=0.0,
-    max_tokens=16,
+    max_completion_tokens=16,
 )
 ```
 
-Вызываем API OpenAI (`open_ai.chat.completions.create`) для создания ответа.
+Вызовите API OpenAI (`open_ai.chat.completions.create`), чтобы создать ответ. Значение `temperature`, равное нулю, запрашивает наиболее предсказуемый ответ, а `max_completion_tokens` ограничивает длину ответа, который должен содержать только число. В модели рассуждений `max_completion_tokens` также подсчитывает токены, которые модель использует для размышлений, что является еще одной причиной установить для `reasoning_effort` значение `none`.
 
 ```python
 expected_price = Decimal(response.choices[0].message.content.strip())
@@ -567,7 +586,7 @@ else:
     print(f"Sell, I expect the price to go down by {current_price - expected_price} USD")
 ```
 
-Выводим цену и предоставляем рекомендацию о покупке или продаже.
+Выведите цену и предоставьте рекомендацию о покупке или продаже.
 
 #### Тестирование прогнозов {#testing-the-predictions}
 
@@ -580,21 +599,21 @@ uv run test-predictor.py
 Ожидаемый результат выглядит примерно так:
 
 ```
-Прогноз на 2026-01-05T19:50: прогнозируемая 3138.93 USD, реальная 3218.92 USD, ошибка 79.99 USD
-Прогноз на 2026-01-06T19:56: прогнозируемая 3243.39 USD, реальная 3221.08 USD, ошибка 22.31 USD
-Прогноз на 2026-01-07T20:02: прогнозируемая 3223.24 USD, реальная 3146.89 USD, ошибка 76.35 USD
-Прогноз на 2026-01-08T20:11: прогнозируемая 3150.47 USD, реальная 3092.04 USD, ошибка 58.43 USD
+Prediction for 2026-01-05T19:50: predicted 3138.93 USD, real 3218.92 USD, error 79.99 USD
+Prediction for 2026-01-06T19:56: predicted 3243.39 USD, real 3221.08 USD, error 22.31 USD
+Prediction for 2026-01-07T20:02: predicted 3223.24 USD, real 3146.89 USD, error 76.35 USD
+Prediction for 2026-01-08T20:11: predicted 3150.47 USD, real 3092.04 USD, error 58.43 USD
 .
 .
 .
-Прогноз на 2026-01-31T22:33: прогнозируемая 2637.73 USD, реальная 2417.77 USD, ошибка 219.96 USD
-Прогноз на 2026-02-01T22:41: прогнозируемая 2381.70 USD, реальная 2318.84 USD, ошибка 62.86 USD
-Прогноз на 2026-02-02T22:49: прогнозируемая 2234.91 USD, реальная 2349.28 USD, ошибка 114.37 USD
-Средняя ошибка прогноза по 29 прогнозам: 83.87103448275862068965517241 USD
-Среднее изменение на рекомендацию: 4.787931034482758620689655172 USD
-Стандартная дисперсия изменений: 104.42 USD
-Прибыльные дни: 51.72%
-Убыточные дни: 48.28%
+Prediction for 2026-01-31T22:33: predicted 2637.73 USD, real 2417.77 USD, error 219.96 USD
+Prediction for 2026-02-01T22:41: predicted 2381.70 USD, real 2318.84 USD, error 62.86 USD
+Prediction for 2026-02-02T22:49: predicted 2234.91 USD, real 2349.28 USD, error 114.37 USD
+Mean prediction error over 29 predictions: 83.87103448275862068965517241 USD
+Mean change per recommendation: 4.787931034482758620689655172 USD
+Standard variance of changes: 104.42 USD
+Profitable days: 51.72%
+Losing days: 48.28%
 ```
 
 Большая часть тестера идентична агенту, но вот новые или измененные части.
@@ -703,18 +722,18 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    anvil --fork-url https://eth.drpc.org --block-time 12
    ```
 
-   `anvil` прослушивает URL-адрес по умолчанию для Foundry, http://localhost:8545, поэтому нам не нужно указывать URL-адрес для [команды `cast`](https://getfoundry.sh/cast/overview), которую мы используем для управления блокчейном.
+   `anvil` прослушивает URL-адрес по умолчанию для Foundry, http://localhost:8545, поэтому нам не нужно указывать URL-адрес для [команды `cast`](https://getfoundry.sh/cast/overview), которую мы используем для манипуляций с блокчейном.
 
-3. При запуске в `anvil` доступно десять тестовых аккаунтов, на которых есть ETH — установите переменные среды для первого из них
+3. При запуске в `anvil` есть десять тестовых аккаунтов, на которых есть ETH — установите переменные среды для первого из них
 
    ```sh
    PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
    ADDRESS=`cast wallet address $PRIVATE_KEY`
    ```
 
-4. Это контракты, которые нам нужно использовать. [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) — это контракт Юнисвоп v3, который мы используем для фактической торговли. Мы могли бы торговать напрямую через пул, но так гораздо проще.
+4. Это контракты, которые нам нужно использовать. [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) — это контракт Uniswap v3, который мы используем для фактической торговли. Мы могли бы торговать напрямую через пул, но так гораздо проще.
 
-   Две нижние переменные — это пути Юнисвоп v3, необходимые для свопа между WETH и USDC.
+   Две нижние переменные — это пути Uniswap v3, необходимые для обмена между WETH и USDC.
 
    ```sh
    WETH_ADDRESS=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
@@ -731,7 +750,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    cast send $WETH_ADDRESS "deposit()" --value 1000ether --private-key $PRIVATE_KEY
    ```
 
-6. Используйте `SwapRouter` для обмена 500 WETH на USDC.
+6. Используйте `SwapRouter`, чтобы обменять 500 WETH на USDC.
 
    ```sh
    cast send $WETH_ADDRESS "approve(address,uint256)" $SWAP_ROUTER 500ether --private-key $PRIVATE_KEY
@@ -742,7 +761,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
        --private-key $PRIVATE_KEY
    ```
 
-   Вызов `approve` создает разрешение, которое позволяет `SwapRouter` тратить часть наших токенов. Контракты не могут отслеживать события, поэтому, если мы переведем токены напрямую на контракт `SwapRouter`, он не узнает, что ему заплатили. Вместо этого мы разрешаем контракту `SwapRouter` потратить определенную сумму, а затем `SwapRouter` делает это. Это делается через функцию, вызываемую `SwapRouter`, поэтому он знает, была ли операция успешной.
+   Вызов `approve` создает разрешение, которое позволяет `SwapRouter` тратить часть наших токенов. Контракты не могут отслеживать события, поэтому, если бы мы перевели токены напрямую на контракт `SwapRouter`, он бы не узнал, что ему заплатили. Вместо этого мы разрешаем контракту `SwapRouter` потратить определенную сумму, а затем `SwapRouter` делает это. Это делается через функцию, вызываемую `SwapRouter`, поэтому он знает, была ли она успешной.
 
 7. Убедитесь, что у вас достаточно обоих токенов.
 
@@ -754,33 +773,36 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
 Теперь, когда у нас есть WETH и USDC, мы можем фактически запустить агента.
 
 ```sh
-git checkout 05-trade
+git checkout -f 05-trade
+sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
 uv run agent.py
 ```
+
+Команда `-f` отменяет изменение модели, которое вы сделали в предыдущей ветке, поэтому команда `sed` применяет его снова к новой версии `agent.py`.
 
 Вывод будет выглядеть примерно так:
 
 ```
 (ai-trading-agent) qbzzt@Ori-Cloudnomics:~/260215-ai-agent$ uv run agent.py
-Текущая цена: 1843.16
-В 2026-02-06T23:07 ожидаемая цена: 1724.41 USD
-Балансы аккаунта до сделки:
-Баланс USDC: 927301.578272
-Баланс WETH: 500
-Продажа, я ожидаю, что цена снизится на 118.75 USD
-Транзакция одобрения отправлена: 74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
-Транзакция одобрения добыта.
-Транзакция продажи отправлена: fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
-Транзакция продажи добыта.
-Балансы аккаунта после сделки:
-Баланс USDC: 929143.797116
-Баланс WETH: 499
+Current price: 1843.16
+In 2026-02-06T23:07, expected price: 1724.41 USD
+Account balances before trade:
+USDC Balance: 927301.578272
+WETH Balance: 500
+Sell, I expect the price to go down by 118.75 USD
+Approve transaction sent: 74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
+Approve transaction mined.
+Sell transaction sent: fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
+Sell transaction mined.
+Account balances after trade:
+USDC Balance: 929143.797116
+WETH Balance: 499
 ```
 
-Чтобы использовать его на практике, вам потребуется внести несколько незначительных изменений.
+Чтобы использовать его на практике, вам нужно внести несколько незначительных изменений.
 
 - В строке 14 измените `MAINNET_URL` на реальную точку доступа, например `https://eth.drpc.org`
-- В строке 28 измените `PRIVATE_KEY` на ваш собственный приватный ключ
+- В строке 28 измените `PRIVATE_KEY` на свой собственный приватный ключ
 - Если вы не очень богаты и не можете покупать или продавать 1 ETH каждый день для непроверенного агента, вы, вероятно, захотите изменить строку 29, чтобы уменьшить `WETH_TRADE_AMOUNT`
 
 #### Объяснение кода {#trading-code}
@@ -811,7 +833,7 @@ ERC20_ABI = [
 ]
 ```
 
-Для фактической торговли нам нужна функция `approve`. Мы также хотим показывать балансы до и после, поэтому нам также понадобится `balanceOf`.
+Для фактической торговли нам нужна функция `approve`. Мы также хотим показать балансы до и после, поэтому нам также нужна `balanceOf`.
 
 ```python
 SWAP_ROUTER_ABI = [
@@ -819,7 +841,7 @@ SWAP_ROUTER_ABI = [
 ]
 ```
 
-В ABI `SwapRouter` нам нужна только `exactInput`. Существует связанная функция `exactOutput`, которую мы могли бы использовать для покупки ровно одного WETH, но для простоты мы используем `exactInput` в обоих случаях.
+В ABI `SwapRouter` нам нужна только `exactInput`. Существует связанная функция `exactOutput`, которую мы могли бы использовать для покупки ровно одного WETH, но для простоты мы просто используем `exactInput` в обоих случаях.
 
 ```python
 account = w3.eth.account.from_key(PRIVATE_KEY)
@@ -847,7 +869,7 @@ def txn_params() -> dict:
 def approve_token(contract: Contract, amount: int):
 ```
 
-Одобряем разрешение на использование токенов для `SwapRouter`.
+Одобрить разрешение на токены для `SwapRouter`.
 
 ```python
     txn = contract.functions.approve(SWAP_ROUTER_ADDRESS, amount).build_transaction(txn_params())
@@ -863,7 +885,7 @@ def approve_token(contract: Contract, amount: int):
     print("Approve transaction mined.")
 ```
 
-[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) ждет, пока транзакция не будет добыта. При необходимости она возвращает квитанцию.
+[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) ожидает, пока транзакция не будет добыта. При необходимости она возвращает квитанцию.
 
 ```python
 SELL_PARAMS = {
@@ -924,7 +946,7 @@ def balances():
     print(f"{wethusdc_pool.token1.symbol} Balance: {Decimal(token1_balance) / Decimal(10 ** wethusdc_pool.token1.decimals)}")
 ```
 
-Сообщаем балансы пользователя в обеих валютах.
+Сообщить о балансах пользователя в обеих валютах.
 
 ```python
 print("Account balances before trade:")
@@ -941,7 +963,7 @@ print("Account balances after trade:")
 balances()
 ```
 
-В настоящее время этот агент срабатывает только один раз. Однако вы можете изменить его для непрерывной работы, либо запуская его из [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html), либо обернув строки 368-400 в цикл и используя [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) для ожидания времени следующего цикла.
+В настоящее время этот агент работает только один раз. Однако вы можете изменить его для непрерывной работы, либо запустив его из [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html), либо обернув строки 368-397 в цикл и используя [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) для ожидания времени следующего цикла.
 
 ## Возможные улучшения {#improvements}
 
@@ -959,7 +981,7 @@ balances()
 
 Поставщики ИИ могут видеть запросы, которые вы отправляете их LLM, что может раскрыть гениальную торговую систему, которую вы разработали с помощью своего агента. Торговая система, которую использует слишком много людей, бесполезна, потому что слишком много людей пытаются купить, когда вы хотите купить (и цена идет вверх), и пытаются продать, когда вы хотите продать (и цена идет вниз).
 
-Вы можете запустить LLM локально, например, используя [LM-Studio](https://lmstudio.ai/), чтобы избежать этой проблемы.
+Вы можете запустить LLM локально, например, используя `llama-server` из [llama.cpp](https://github.com/ggml-org/llama.cpp), чтобы избежать этой проблемы. Он предоставляет конечную точку, совместимую с OpenAI, поэтому вам нужно только установить `OPENAI_BASE_URL` и имя модели, как описано в разделе [Взаимодействие с LLM](#interface-llm).
 
 ### От ИИ-бота к ИИ-агенту {#bot-to-agent}
 

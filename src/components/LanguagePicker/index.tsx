@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
-import { useParams } from "next/navigation"
+import { useEffect, useRef } from "react"
 
 import type { LocaleDisplayInfo } from "@/lib/types"
 
@@ -11,25 +10,22 @@ import { trackCustomEvent } from "@/lib/utils/matomo"
 import LanguagePickerMenu from "./LanguagePickerMenu"
 import { useLanguagePicker } from "./useLanguagePicker"
 
-import { usePathname, useRouter } from "@/i18n/navigation"
+import { getPathname, usePathname } from "@/i18n/navigation"
 
 type LanguagePickerProps = {
   className?: string
   languages: LocaleDisplayInfo[]
   onSelect?: (value: string) => void
-  onNoResultsClose?: () => void
 }
 
 const LanguagePicker = ({
   languages,
   className,
   onSelect,
-  onNoResultsClose,
 }: LanguagePickerProps) => {
   const pathname = usePathname()
-  const { push } = useRouter()
-  const params = useParams()
   const { languages: sortedLanguages } = useLanguagePicker(languages)
+  const noResultsQuery = useRef("")
 
   useEffect(() => {
     trackCustomEvent({
@@ -44,37 +40,33 @@ const LanguagePicker = ({
         eventAction: "Open or close language picker",
         eventName: "Closed",
       })
+
+      // One event per session: the last filter query that matched nothing
+      const query = noResultsQuery.current.trim().toLowerCase().slice(0, 32)
+      if (query) {
+        trackCustomEvent({
+          eventCategory: `Language picker`,
+          eventAction: "No results query",
+          eventName: query,
+        })
+      }
     }
   }, [])
 
   const handleMenuItemSelect = (currentValue: string) => {
     onSelect?.(currentValue)
 
-    push(
-      // @ts-expect-error -- TypeScript will validate that only known `params`
-      // are used in combination with a given `pathname`. Since the two will
-      // always match for the current route, we can skip runtime checks.
-      { pathname, params },
-      {
-        locale: currentValue,
-      }
-    )
-
     trackCustomEvent({
       eventCategory: `Language picker`,
       eventAction: "Locale chosen",
       eventName: currentValue,
     })
-  }
 
-  const handleNoResultsClose = () => {
-    onNoResultsClose?.()
-
-    trackCustomEvent({
-      eventCategory: `Language picker`,
-      eventAction: "Translation program link (no results)",
-      eventName: "/contributing/translation-program",
-    })
+    // Hard navigation, not a soft push: a soft nav to an intercepting `@modal`
+    // route (e.g. the tool-detail page) would re-open the modal instead of
+    // switching locale — a known Next.js intercepting-routes limitation.
+    const href = getPathname({ href: pathname, locale: currentValue })
+    window.location.href = `${href}${window.location.search}${window.location.hash}`
   }
 
   return (
@@ -83,7 +75,9 @@ const LanguagePicker = ({
         className="min-h-0 flex-1 gap-2 overflow-y-auto p-4"
         languages={sortedLanguages}
         onSelect={handleMenuItemSelect}
-        onClose={handleNoResultsClose}
+        onNoResults={(query) => {
+          noResultsQuery.current = query
+        }}
       />
     </div>
   )

@@ -1,6 +1,6 @@
 ---
 title: "Decentralizované sociální sítě"
-description: "Přehled decentralizovaných sociálních sítí na Ethereu"
+description: "Co jsou decentralizované sociální sítě? Zjistěte, jak vám sociální aplikace založené na Ethereu umožňují vlastnit svou identitu, obsah a publikum místo platformy."
 lang: cs
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Uživatelé k platbám za položky používají nativní [ERC-20](/glossary/#erc
 
 ### Farcaster {#farcaster}
 
-[Farcaster](https://farcaster.xyz/) je „dostatečně decentralizovaná“ sociální síť podobná X a Redditu, která uživatelům umožňuje sdílet a objevovat „casty“. Je postavena na síti vrstvy 2 (L2) Optimism, aby se transakce udržely relativně levné.
+[Farcaster](https://farcaster.xyz/) je „dostatečně decentralizovaná“ sociální síť podobná X a Redditu, která uživatelům umožňuje sdílet a objevovat „casty“. Je postavena na síti vrstvy 2 (L2) Optimism, aby transakce zůstaly relativně levné.
 
 ## Používejte decentralizované sociální sítě {#use-decentralized-social-networks}
 

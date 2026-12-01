@@ -1,7 +1,7 @@
 ---
-title: Bằng chứng không kiến thức là gì?
-metaTitle: Bằng chứng không kiến thức
-description: Giới thiệu phi kỹ thuật về bằng chứng không kiến thức dành cho người mới bắt đầu.
+title: "Bằng chứng không kiến thức là gì?"
+metaTitle: "Bằng chứng không kiến thức"
+description: "Bằng chứng không kiến thức là gì? Bài giới thiệu dễ hiểu cho người mới bắt đầu về cách bằng chứng ZK xác minh một khẳng định mà không tiết lộ dữ liệu, và cách Ethereum sử dụng chúng."
 lang: vi
 ---
 
@@ -58,8 +58,10 @@ Bằng chứng không kiến thức đặc biệt hữu ích trong bối cảnh 
       <p>
         Tìm hiểu thêm về NDI của Bhutan trong <a href="/decentralized-identity/#national-and-government-id">nghiên cứu tình huống về Danh tính phi tập trung</a>.
       </p>
-    </AlertDescription>
-  </AlertContent>
+ 
+</AlertDescription>
+ 
+</AlertContent>
 </Alert>
 
 ### Bằng chứng nhân tính {#proof-of-humanity}
@@ -98,7 +100,7 @@ Chuỗi cần một cách để xác thực các giao dịch ngoài chuỗi mà 
 
 [Bản cuộn không tri thức](/developers/docs/scaling/zk-rollups) và [validium](/developers/docs/scaling/validium/) là hai giải pháp mở rộng quy mô ngoài chuỗi sử dụng bằng chứng tính hợp lệ để cung cấp khả năng mở rộng an toàn. Các giao thức này thực thi hàng ngàn giao dịch ngoài chuỗi và gửi bằng chứng để xác minh trên Ethereum. Những kết quả đó có thể được áp dụng ngay lập tức sau khi bằng chứng được xác minh, cho phép Ethereum xử lý nhiều giao dịch hơn mà không làm tăng tính toán trên lớp cơ sở.
 
-Vượt ra ngoài việc mở rộng quy mô lớp 2 (l2), bằng chứng không kiến thức cũng có thể tự xác minh việc thực thi khối Ethereum L1. [zkEVM cho xác minh L1](/roadmap/zkevm/) sẽ cho phép các trình xác thực xác minh các khối bằng cách kiểm tra một bằng chứng thay vì thực thi lại tất cả các giao dịch—cho phép giới hạn Gas cao hơn mà không làm tăng yêu cầu phần cứng của trình xác thực.
+Vượt ra ngoài việc mở rộng quy mô lớp 2 (L2), bằng chứng không kiến thức cũng có thể tự xác minh việc thực thi khối Ethereum L1. [zkEVM cho xác minh L1](/roadmap/zkevm/) sẽ cho phép các trình xác thực xác minh các khối bằng cách kiểm tra một bằng chứng thay vì thực thi lại tất cả các giao dịch—cho phép giới hạn Gas cao hơn mà không làm tăng yêu cầu phần cứng của trình xác thực.
 
 ### Giảm thiểu hối lộ và thông đồng trong bỏ phiếu trên chuỗi {#secure-blockchain-voting}
 
@@ -235,5 +237,9 @@ ZK-STARK được coi là miễn nhiễm với mối đe dọa của điện to�
 - [ZK-STARKs — Tạo niềm tin có thể xác minh, ngay cả với Máy tính lượng tử](https://medium.com/coinmonks/zk-starks-create-verifiable-trust-even-against-quantum-computers-dd9c6a2bb13d) — _Adam Luciano_
 - [Giới thiệu sơ lược về cách zk-SNARKs có thể thực hiện được](https://vitalik.eth.limo/general/2021/01/26/snarks.html) — _Vitalik Buterin_
 - [Tại sao Bằng chứng không kiến thức (ZKP) là yếu tố thay đổi cuộc chơi đối với Danh tính tự chủ](https://frankiefab.hashnode.dev/why-zero-knowledge-proofs-zkps-is-a-game-changer-for-self-sovereign-identity) — _Franklin Ohaegbulam_
-- [Giải thích EIP-7503: Kích hoạt chuyển khoản riêng tư trên Ethereum với Bằng chứng ZK](https://research.2077.xyz/eip-7503-zero-knowledge-wormholes-for-private-ethereum-transactions#introduction) — _Emmanuel Awosika_
+- [Giải thích EIP-7503: Kích hoạt chuyển khoản riêng tư trên Ethereum với Bằng chứng ZK](https://web.archive.org/web/20251116093505/https://research.2077.xyz/eip-7503-zero-knowledge-wormholes-for-private-ethereum-transactions/) — _Emmanuel Awosika_
 - [Trò chơi thẻ bài ZK: trò chơi để tìm hiểu các nguyên tắc cơ bản của ZK và các trường hợp sử dụng trong đời thực](https://github.com/ZK-card/zk-cards) - _ZK-Cards_
+
+<Divider />
+
+<QuizWidget quizKey="zero-knowledge-proofs" />

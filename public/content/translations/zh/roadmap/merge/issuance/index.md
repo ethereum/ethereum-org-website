@@ -1,6 +1,6 @@
 ---
-title: 合并如何影响 ETH 供应
-description: 详细分析合并如何影响 ETH 供应
+title: "合并如何影响 ETH 供应"
+description: "详细分析合并如何影响 ETH 供应"
 lang: zh
 ---
 
@@ -14,7 +14,7 @@ ETH 的**发行**是创建以前不存在的 ETH 的过程。ETH 的**销毁**�
 
 <Card
 emoji=":chart_decreasing:"
-title="ETH issuance tldr">
+title="ETH 发行速览">
 
 - 在过渡到权益证明 (PoS) 之前，矿工每天大约获得 13,000 ETH 的发行量
 - 基于总计约 1400 万 ETH 的质押量，质押者每天大约获得 1,700 ETH 的发行量
@@ -84,7 +84,7 @@ ETH 总供应量：**约 120,520,000 ETH**（在 2022 年 9 月合并时）
 
 ### 合并后通胀明细 {#post-merge-inflation-breakdown}
 
-- [ETH 总供应量](/eth/supply/)：**约 120,520,000 ETH**（在 2022 年 9 月合并时）
+- [ETH 总供应量](/what-is-ether/supply/)：**约 120,520,000 ETH**（在 2022 年 9 月合并时）
 - 执行层发行：**0**
 - 共识层发行：同上，**约 0.52%** 的年化发行率（总计 1400 万 ETH 质押）
 

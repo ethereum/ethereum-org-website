@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/staking/withdrawals/index.md",
-  "generatedAt": "2026-04-30T23:52:48.160Z",
-  "rootHash": "6925aef238b8",
+  "generatedAt": "2026-08-19T21:51:46.574Z",
+  "rootHash": "a385c6c1728b",
   "tree": {
-    "contentHash": "f8d749f0ef24",
-    "anchorHash": "305ac8487e98",
+    "contentHash": "af3ba00b4712",
+    "anchorHash": "2fe13f1cddea",
     "children": {
       "frontmatter:title": {
         "contentHash": "815840a47399",
@@ -27,33 +27,61 @@
         "contentHash": "e3b0c44298fc",
         "anchorHash": "00bce36feb43"
       },
-      "frontmatter:alt": {
-        "contentHash": "cab48efb3413",
-        "anchorHash": "e3b0c44298fc"
-      },
       "frontmatter:sidebarDepth": {
         "contentHash": "e3b0c44298fc",
         "anchorHash": "d4735e3a265e"
       },
       "frontmatter:summaryPoints": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "7ae68a95094c",
+        "anchorHash": "01e58d9bfef2",
+        "children": {
+          "0": {
+            "contentHash": "3a91a9b09546",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "fee333e69d0e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "781b64bf3f2b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "3": {
+            "contentHash": "514ad0b4fe94",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
       },
-      "prose:1": {
-        "contentHash": "c7a65acbc0dd",
+      "prose:2": {
+        "contentHash": "1fa1e2a58159",
         "anchorHash": "e3b0c44298fc"
       },
       "link:0": {
+        "contentHash": "a13bebeb57e1",
+        "anchorHash": "8a5edab28263"
+      },
+      "prose:3": {
+        "contentHash": "6e7e34a6094e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:1": {
         "contentHash": "663ce70934d1",
         "anchorHash": "6b3c01636366"
       },
-      "prose:2": {
+      "prose:4": {
         "contentHash": "6c35be1daf22",
         "anchorHash": "e3b0c44298fc"
       },
       "staking-rewards": {
-        "contentHash": "60a50746184e",
-        "anchorHash": "245a1ef0d667",
+        "contentHash": "272eff21d401",
+        "anchorHash": "54c9e7efe4e9",
         "labelHash": "df034dbceb98",
         "children": {
           "_label": {
@@ -65,32 +93,22 @@
             "anchorHash": "e3b0c44298fc"
           },
           "how-did-we-get-here": {
-            "contentHash": "c18dd73b5ffb",
-            "anchorHash": "5eb493ceb97f",
+            "contentHash": "7fbd9abeb060",
+            "anchorHash": "4b9f7d802648",
             "labelHash": "d723013ce2c7",
             "children": {
               "_label": {
                 "contentHash": "d723013ce2c7",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
-                "contentHash": "5ee730df5039",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "link:0": {
-                "contentHash": "a13bebeb57e1",
-                "anchorHash": "8a5edab28263"
-              },
-              "prose:2": {
-                "contentHash": "57f387720d4c",
+              "prose:0": {
+                "contentHash": "a8c4522c0333",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
-              "link:0",
-              "prose:2"
+              "prose:0"
             ]
           },
           "how-do-i-prepare": {
@@ -113,8 +131,8 @@
             ]
           },
           "important-notices": {
-            "contentHash": "23e5073c2207",
-            "anchorHash": "f24634749744",
+            "contentHash": "8909ea6e5705",
+            "anchorHash": "0c668ae2e7ee",
             "labelHash": "e49d84cc75e8",
             "children": {
               "_label": {
@@ -126,24 +144,26 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "component:2": {
-                "contentHash": "33b2aee5d030",
-                "anchorHash": "7da2d26311ae",
+                "contentHash": "d6ad93a8b83a",
+                "anchorHash": "fc5b85056061",
                 "children": {
                   "attr:variant": {
                     "contentHash": "e3b0c44298fc",
                     "anchorHash": "4bd9354bb652"
                   },
-                  "component:0": {
-                    "contentHash": "4b9f7d802648",
-                    "anchorHash": "67d055e0a384",
-                    "children": {
-                      "attr:text": {
-                        "contentHash": "e3b0c44298fc",
-                        "anchorHash": "f07ac0638d44"
-                      }
-                    }
+                  "html-tag:0": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e3b0c44298fc"
                   },
-                  "component:1": {
+                  "html-tag:1": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "prose:2": {
+                    "contentHash": "89f9e3db6c01",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "component:3": {
                     "contentHash": "ed71026b7299",
                     "anchorHash": "fb3c2f4b6ca6",
                     "children": {
@@ -162,8 +182,10 @@
                 },
                 "childrenOrder": [
                   "attr:variant",
-                  "component:0",
-                  "component:1"
+                  "html-tag:0",
+                  "html-tag:1",
+                  "prose:2",
+                  "component:3"
                 ]
               }
             },
@@ -184,8 +206,8 @@
         ]
       },
       "compounding-validators": {
-        "contentHash": "352d1e4c2830",
-        "anchorHash": "18ef577668b4",
+        "contentHash": "0a22eff2b6f2",
+        "anchorHash": "8a3c554b8df5",
         "labelHash": "d55839737a7a",
         "children": {
           "_label": {
@@ -205,24 +227,26 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:4": {
-            "contentHash": "0a2980fffe91",
-            "anchorHash": "c77595fe5a85",
+            "contentHash": "d282af2a746a",
+            "anchorHash": "c8bfae0f26cf",
             "children": {
               "attr:variant": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "4bd9354bb652"
               },
-              "component:0": {
-                "contentHash": "4b9f7d802648",
-                "anchorHash": "67d055e0a384",
-                "children": {
-                  "attr:text": {
-                    "contentHash": "e3b0c44298fc",
-                    "anchorHash": "f07ac0638d44"
-                  }
-                }
+              "html-tag:0": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "e3b0c44298fc"
               },
-              "component:1": {
+              "html-tag:1": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:2": {
+                "contentHash": "89f9e3db6c01",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "component:3": {
                 "contentHash": "ef0757d66905",
                 "anchorHash": "dcebc1f43a19",
                 "children": {
@@ -264,8 +288,10 @@
             },
             "childrenOrder": [
               "attr:variant",
-              "component:0",
-              "component:1"
+              "html-tag:0",
+              "html-tag:1",
+              "prose:2",
+              "component:3"
             ]
           }
         },
@@ -307,8 +333,8 @@
         ]
       },
       "how-do-withdrawals-work": {
-        "contentHash": "668cca5775a5",
-        "anchorHash": "8a236d2777e1",
+        "contentHash": "09fecdaf49e1",
+        "anchorHash": "aac4fc1fbb64",
         "labelHash": "fac66e8aa758",
         "children": {
           "_label": {
@@ -350,8 +376,8 @@
             ]
           },
           "validator-sweeping": {
-            "contentHash": "c4633f7a4f1f",
-            "anchorHash": "4d4a75e7f808",
+            "contentHash": "c11ecafbdbd6",
+            "anchorHash": "88676f444a6d",
             "labelHash": "2874eeeaf976",
             "children": {
               "_label": {
@@ -363,24 +389,26 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "component:2": {
-                "contentHash": "76e3070be265",
-                "anchorHash": "6914f6a2c82b",
+                "contentHash": "423af430f43e",
+                "anchorHash": "c2936bb4eb17",
                 "children": {
                   "attr:variant": {
                     "contentHash": "e3b0c44298fc",
                     "anchorHash": "2937013f2181"
                   },
-                  "component:0": {
-                    "contentHash": "4b9f7d802648",
-                    "anchorHash": "9da703ca3014",
-                    "children": {
-                      "attr:text": {
-                        "contentHash": "e3b0c44298fc",
-                        "anchorHash": "8e29a27b9fd8"
-                      }
-                    }
+                  "html-tag:0": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e3b0c44298fc"
                   },
-                  "component:1": {
+                  "html-tag:1": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "prose:2": {
+                    "contentHash": "89f9e3db6c01",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "component:3": {
                     "contentHash": "aac6bc7e4e70",
                     "anchorHash": "fb3c2f4b6ca6",
                     "children": {
@@ -399,8 +427,10 @@
                 },
                 "childrenOrder": [
                   "attr:variant",
-                  "component:0",
-                  "component:1"
+                  "html-tag:0",
+                  "html-tag:1",
+                  "prose:2",
+                  "component:3"
                 ]
               },
               "checking-an-account-for-withdrawals": {
@@ -501,72 +531,487 @@
         ]
       },
       "faq": {
-        "contentHash": "5ae94a99127b",
-        "anchorHash": "4d49fb8f39ab",
+        "contentHash": "09f26c98f537",
+        "anchorHash": "457109c80194",
         "labelHash": "e956a9404b46",
         "children": {
           "_label": {
             "contentHash": "e956a9404b46",
             "anchorHash": "e3b0c44298fc"
           },
-          "html-tag:0": {
-            "contentHash": "14caeb7b9c42",
-            "anchorHash": "13e9b07cc207"
+          "component:1": {
+            "contentHash": "b24757bbc946",
+            "anchorHash": "a3ce0c5fc9a4",
+            "children": {
+              "attr:title": {
+                "contentHash": "c77715077aa2",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "c77715077aa2"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:0": {
+                "contentHash": "b94907d40876",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:0"
+            ]
           },
-          "html-tag:1": {
-            "contentHash": "55223b081a05",
-            "anchorHash": "1a75d1410e0b"
+          "component:2": {
+            "contentHash": "6aeeec50eb69",
+            "anchorHash": "25e26db8516e",
+            "children": {
+              "attr:title": {
+                "contentHash": "b1214d29eda3",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "b1214d29eda3"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:2": {
+                "contentHash": "7fb46f64192a",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "9b1f8f831f24",
+                "anchorHash": "8de0cb72cfbc"
+              },
+              "prose:3": {
+                "contentHash": "8d4bed9d0832",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "4f9f0dabcd26",
+                "anchorHash": "85d7b98bbfb6"
+              },
+              "prose:4": {
+                "contentHash": "559b3389e729",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
+            ]
           },
-          "html-tag:2": {
-            "contentHash": "e3c0a5667a9c",
-            "anchorHash": "3761b60bc9f8"
+          "component:3": {
+            "contentHash": "c6132bf5b090",
+            "anchorHash": "9ca12f7a1e6f",
+            "children": {
+              "attr:title": {
+                "contentHash": "a2260a087a24",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a2260a087a24"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:3": {
+                "contentHash": "c0dd8a94846d",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "663ce70934d1",
+                "anchorHash": "6b3c01636366"
+              },
+              "prose:4": {
+                "contentHash": "87e5865b98ee",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "3e8bc0ee7018",
+                "anchorHash": "de52a8b91623"
+              },
+              "prose:5": {
+                "contentHash": "6de1e68f50ff",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "031674481d31",
+                "anchorHash": "5dd929c34d64"
+              },
+              "prose:6": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:3",
+              "link:0",
+              "prose:4",
+              "link:1",
+              "prose:5",
+              "link:2",
+              "prose:6"
+            ]
           },
-          "html-tag:3": {
-            "contentHash": "6a381bb81360",
-            "anchorHash": "efe81ec667d4"
+          "component:4": {
+            "contentHash": "7f1e39478518",
+            "anchorHash": "a87b0ac65c95",
+            "children": {
+              "attr:title": {
+                "contentHash": "111686fcf0f7",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "111686fcf0f7"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:0": {
+                "contentHash": "2c41e1f3d142",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:0"
+            ]
           },
-          "html-tag:4": {
-            "contentHash": "aa00ed8f1380",
-            "anchorHash": "fb9accbd5abd"
+          "component:5": {
+            "contentHash": "f783e59c7a49",
+            "anchorHash": "660950a089fe",
+            "children": {
+              "attr:title": {
+                "contentHash": "71e6a830b8ba",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "71e6a830b8ba"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:0": {
+                "contentHash": "985bf5cf4613",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:0"
+            ]
           },
-          "html-tag:5": {
-            "contentHash": "51b1fc1b590d",
-            "anchorHash": "bd96af472384"
+          "component:6": {
+            "contentHash": "24d835e3db9d",
+            "anchorHash": "59586d1ffbd2",
+            "children": {
+              "attr:title": {
+                "contentHash": "0b5a2a6cf628",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "0b5a2a6cf628"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:2": {
+                "contentHash": "d9891466066e",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "53563177be9d",
+                "anchorHash": "b55841e0051f"
+              },
+              "prose:3": {
+                "contentHash": "720236db94f3",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "f75456651e9b",
+                "anchorHash": "7306f53aac6f"
+              },
+              "prose:4": {
+                "contentHash": "305f69df00e9",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
+            ]
           },
-          "html-tag:6": {
-            "contentHash": "c18ebd91b58a",
-            "anchorHash": "5ae65cfc880f"
+          "component:7": {
+            "contentHash": "5a390e5b8f97",
+            "anchorHash": "0fb0bd97f979",
+            "children": {
+              "attr:title": {
+                "contentHash": "a2ea493fe85d",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a2ea493fe85d"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:0": {
+                "contentHash": "5ef7afe5f653",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:0"
+            ]
           },
-          "html-tag:7": {
-            "contentHash": "c7d436ea85d8",
-            "anchorHash": "82e077d154d7"
+          "component:8": {
+            "contentHash": "c414c9457fdb",
+            "anchorHash": "9f13a0e90795",
+            "children": {
+              "attr:title": {
+                "contentHash": "faa6866d32f0",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "faa6866d32f0"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:1": {
+                "contentHash": "4f2bbfc8dc84",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "c62726187571",
+                "anchorHash": "384f05f55011"
+              },
+              "prose:2": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:1",
+              "link:0",
+              "prose:2"
+            ]
           },
-          "html-tag:8": {
-            "contentHash": "884599f976b2",
-            "anchorHash": "1bf834d594c9"
+          "component:9": {
+            "contentHash": "e2bc8e8f1a1a",
+            "anchorHash": "4e101f4a4d0c",
+            "children": {
+              "attr:title": {
+                "contentHash": "92098d623e98",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "92098d623e98"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:2": {
+                "contentHash": "a947a9e288f8",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "d7b54d52b41f",
+                "anchorHash": "990c370ac8f1"
+              },
+              "prose:3": {
+                "contentHash": "a39023ff5f6b",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "c62726187571",
+                "anchorHash": "384f05f55011"
+              },
+              "prose:4": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
+            ]
           },
-          "html-tag:9": {
-            "contentHash": "72f85060b8db",
-            "anchorHash": "f23fa96b446c"
+          "component:10": {
+            "contentHash": "3f3a742ff3d9",
+            "anchorHash": "f95eab0afb37",
+            "children": {
+              "attr:title": {
+                "contentHash": "c609123bfedb",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:eventCategory": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "dbc468a14b60"
+              },
+              "attr:eventAction": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "c609123bfedb"
+              },
+              "attr:eventName": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "a3055c979d2b"
+              },
+              "prose:3": {
+                "contentHash": "e1afa8df2e2c",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "00f384b17c1b",
+                "anchorHash": "d9d83a207b8e"
+              },
+              "prose:4": {
+                "contentHash": "21b3244c8f67",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "8a28bd01909a",
+                "anchorHash": "6f8fd5f112c4"
+              },
+              "prose:5": {
+                "contentHash": "3973e022e932",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "70a7580ea9fa",
+                "anchorHash": "0d9f7701bb4e"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:eventCategory",
+              "attr:eventAction",
+              "attr:eventName",
+              "prose:3",
+              "link:0",
+              "prose:4",
+              "link:1",
+              "prose:5",
+              "link:2"
+            ]
           }
         },
         "childrenOrder": [
           "_label",
-          "html-tag:0",
-          "html-tag:1",
-          "html-tag:2",
-          "html-tag:3",
-          "html-tag:4",
-          "html-tag:5",
-          "html-tag:6",
-          "html-tag:7",
-          "html-tag:8",
-          "html-tag:9"
+          "component:1",
+          "component:2",
+          "component:3",
+          "component:4",
+          "component:5",
+          "component:6",
+          "component:7",
+          "component:8",
+          "component:9",
+          "component:10"
         ]
       },
       "further-reading": {
-        "contentHash": "922fabeaf85d",
-        "anchorHash": "26d82049d72e",
+        "contentHash": "24aa9582919c",
+        "anchorHash": "ca66cdbc7475",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -628,6 +1073,16 @@
           "link:6": {
             "contentHash": "9d72165d2362",
             "anchorHash": "d4092d4b77a0"
+          },
+          "component:15": {
+            "contentHash": "4b9f7d802648",
+            "anchorHash": "e11d40979e63",
+            "children": {
+              "attr:className": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "534c526bc36f"
+              }
+            }
           }
         },
         "childrenOrder": [
@@ -645,7 +1100,8 @@
           "prose:12",
           "link:5",
           "prose:13",
-          "link:6"
+          "link:6",
+          "component:15"
         ]
       }
     },
@@ -655,12 +1111,13 @@
       "frontmatter:lang",
       "frontmatter:template",
       "frontmatter:image",
-      "frontmatter:alt",
       "frontmatter:sidebarDepth",
       "frontmatter:summaryPoints",
-      "prose:1",
-      "link:0",
       "prose:2",
+      "link:0",
+      "prose:3",
+      "link:1",
+      "prose:4",
       "staking-rewards",
       "compounding-validators",
       "exiting-staking-entirely",
@@ -669,5 +1126,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "4fec705a363c6773a0b9e094f9e66bd54cc83dd5"
+  "sourceCommitSha": "2641eb7bbb8dcc9aad93a92fe6aaaf7639e40152"
 }

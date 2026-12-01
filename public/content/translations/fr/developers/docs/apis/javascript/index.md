@@ -239,7 +239,7 @@ ethers.utils.formatEther(balance)
 
 ## Bibliothèques disponibles {#available-libraries}
 
-**Web3.js -** **_API JavaScript Ethereum._**
+**Web3.js -** **_API JavaScript pour Ethereum._**
 
 - [Documentation](https://docs.web3js.org)
 - [GitHub](https://github.com/ethereum/web3.js)
@@ -250,25 +250,35 @@ ethers.utils.formatEther(balance)
 - [Documentation](https://docs.ethers.io)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
-**The Graph -** **_Un protocole pour indexer les données Ethereum et IPFS et les interroger à l'aide de GraphQL._**
+**The Graph -** **_Un protocole pour indexer les données d'Ethereum et d'IPFS et les interroger à l'aide de GraphQL._**
 
 - [The Graph](https://thegraph.com)
-- [Explorateur Graph](https://thegraph.com/explorer)
+- [Graph Explorer](https://thegraph.com/explorer)
 - [Documentation](https://thegraph.com/docs)
 - [GitHub](https://github.com/graphprotocol)
 - [Discord](https://thegraph.com/discord)
 
-**Alchemy SDK -** **_Enveloppe (wrapper) autour d'Ethers.js avec des API améliorées._**
+**Alchemy SDK -** **_Wrapper autour d'Ethers.js avec des API améliorées._**
 
 - [Documentation](https://www.alchemy.com/docs)
 - [GitHub](https://github.com/alchemyplatform/alchemy-sdk-js)
 
-**Viem -** **_Interface TypeScript pour Ethereum._**
+**viem -** **_Interface TypeScript pour Ethereum._**
 
 - [Documentation](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
 
-**Codex -** **_API de données de chaîne de blocs enrichies en temps réel sur des dizaines de chaînes._**
+**wagmi -** **_Bibliothèque de hooks React pour Ethereum, construite sur viem._**
+
+- [Documentation](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit -** **_Bibliothèque React pour ajouter la connexion de portefeuille aux applications décentralisées (dapps), construite sur wagmi et viem._**
+
+- [Documentation](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
+
+**Codex -** **_API de données de chaîne de blocs enrichies en temps réel à travers des dizaines de chaînes._**
 
 - [Documentation](https://docs.codex.io)
 - [Explorateur](https://docs.codex.io/explore)
@@ -279,7 +289,6 @@ ethers.utils.formatEther(balance)
 
 - [Documentation](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Complément d'information {#further-reading}
 
 _Vous connaissez une ressource communautaire qui vous a aidé ? Modifiez cette page et ajoutez-la !_ 
@@ -291,9 +300,7 @@ _Vous connaissez une ressource communautaire qui vous a aidé ? Modifiez cette p
 
 ## Tutoriels connexes {#related-tutorials}
 
-- [Configurer Web3.js pour utiliser la chaîne de blocs Ethereum en JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Instructions pour configurer Web3.js dans votre projet._
-- [Appeler un contrat intelligent depuis JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– En utilisant le jeton DAI, découvrez comment appeler une fonction de contrat à l'aide de JavaScript._
-- [Envoyer des transactions à l'aide de Web3 et Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Guide étape par étape pour envoyer des transactions depuis le backend._
+- [Envoyer des transactions à l'aide de web3 et Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Guide étape par étape pour envoyer des transactions depuis le backend._
 
 ## Tutoriels : API JavaScript et WebSockets sur Ethereum {#tutorials}
 

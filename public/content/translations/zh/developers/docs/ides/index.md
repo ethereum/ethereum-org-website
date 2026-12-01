@@ -53,12 +53,13 @@ lang: zh
 
 ## 插件和扩展 {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - 适用于 Visual Studio Code 的以太坊 Solidity 语言插件
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - 适用于 Visual Studio Code 的以太坊 Solidity 语言
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - 由 Hardhat 团队提供的 Solidity 和 Hardhat 支持
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - 使用 Prettier 的代码格式化工具
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - 使用 prettier 的代码格式化工具
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - 由 solc 和 Foundry 驱动的快速 Solidity 语言服务器
 
 ## 延伸阅读 {#further-reading}
 
-- [以太坊 IDE](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- Alchemy 的以太坊 IDE 列表_
+- [以太坊 IDE](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- Alchemy 的以太坊 IDE 列表_
 
 _知道对你有帮助的社区资源吗？编辑本页面并添加它！_

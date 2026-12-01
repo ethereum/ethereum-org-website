@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Pectra protokol güncellemesi hakkında bilgi edinin
+description: "Pectra, 7 Mayıs 2025'te yayına girdi. EIP-7702 akıllı hesapları ve 2048 ETH maksimum doğrulayıcı bakiyesi dahil olmak üzere bu Ethereum güncellemesinin neleri değiştirdiğini öğrenin."
 lang: tr
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -42,9 +43,9 @@ MaxEB hakkında daha derinlemesine bir incelemeyi [buradan](/roadmap/pectra/maxe
 
 ### Blob işlem kapasitesi artışı {#7691}
 
-Bloblar, L2'ler için [veri kullanılabilirliği](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) sağlar. Bunlar [önceki ağ güncellemesinde](/roadmap/dencun/) tanıtılmıştı. 
+Bloblar, L2'ler için [veri kullanılabilirliği](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) sağlar. [Önceki ağ güncellemesinde](/roadmap/dencun/) tanıtıldılar. 
 
-Şu anda ağ, blok başına ortalama 3 blob ve maksimum 6 blob hedeflemektedir. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) ile ortalama blob sayısı 6'ya, blok başına maksimum 9'a çıkarılacak ve bu da Ethereum toplamaları için artan bir kapasiteyle sonuçlanacaktır. Bu EIP, [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) daha da yüksek blob sayılarına olanak tanıyana kadar aradaki boşluğu kapatmaya yardımcı olur.
+Pectra'dan önce ağ, blok başına ortalama 3 ve maksimum 6 blob hedefliyordu. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691), hedefi 6'ya ve maksimumu blok başına 9'a çıkararak Ethereum toplamaları için kapasiteyi artırdı. Bu, [Fusaka](/roadmap/fusaka/)'da kullanıma sunulan ve daha da yüksek blob sayılarına olanak tanıyan [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594)'a kadar aradaki boşluğu doldurdu.
 
 ### Çağrı verisi maliyetini artırma {#7623}
 
@@ -74,9 +75,9 @@ Yeni ön derleme, her geliştiriciye bu eğriyi kullanarak kriptografik işlemle
 
 ### Geçmiş blok hash'lerini durumdan sunma {#2935}
 
-EVM şu anda, sözleşme geliştiricilerinin bir bloğun hash'ini doğrudan yürütme katmanında almasını sağlayan `BLOCKHASH` işlem kodunu sağlamaktadır. Ancak bu, yalnızca son 256 blokla sınırlıdır ve gelecekte durumsuz istemciler için sorunlu hale gelebilir.
+EVM şu anda, sözleşme geliştiricilerinin bir bloğun hash'ini doğrudan yürütme katmanında almasını sağlayan `BLOCKHASH` işlem kodunu sağlar. Ancak bu, yalnızca son 256 blokla sınırlıdır ve gelecekte durumsuz istemciler için sorunlu hale gelebilir.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935), son 8192 blok hash'ini depolama yuvaları olarak sunabilen yeni bir sistem sözleşmesi oluşturur. Bu, protokolü durumsuz yürütme için geleceğe hazırlamaya yardımcı olur ve verkle ağaçları (verkle tries) benimsendiğinde daha verimli hale gelir. Ancak bunun dışında, sözleşmeyi daha uzun bir geçmiş penceresiyle doğrudan sorgulayabildikleri için toplamalar bundan hemen faydalanabilir.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935), son 8192 blok hash'ini depolama yuvaları olarak sunabilen yeni bir sistem sözleşmesi oluşturur. Bu, protokolü durumsuz yürütme için geleceğe hazırlamaya yardımcı olur. Ancak bunun dışında, toplamalar sözleşmeyi daha uzun bir geçmiş penceresiyle doğrudan sorgulayabildikleri için bundan hemen faydalanabilirler.
 
 ### Komite endeksini Onay dışına taşıma {#7549}
 
@@ -117,11 +118,10 @@ _Pectra Güncellemesinde Neler Var? - Christine Kim_
 
 _Ethereum Pectra Güncellemesi: Stake Edenlerin Bilmesi Gerekenler — Blockdaemon_
 
-## Daha fazla okuma {#further-reading}
+## Daha fazla bilgi {#further-reading}
 
 - [Ethereum yol haritası](/roadmap/)
 - [Pectra SSS](https://epf.wiki/#/wiki/pectra-faq)
-- [Pectra.wtf bilgi sayfası](https://pectra.wtf)
 - [Pectra, stake edenlerin deneyimini nasıl geliştiriyor?](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [EIP7702 bilgi sayfası](https://eip7702.io/)
-- [Pectra geliştirici ağları (devnets)](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)
+- [Pectra geliştirici ağları](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

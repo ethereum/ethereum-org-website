@@ -1,7 +1,7 @@
 ---
-title: Cách tổ chức một sự kiện Ethereum
-metaTitle: Tổ chức một sự kiện Ethereum
-description: Cách tổ chức một sự kiện Ethereum
+title: "Cách tổ chức một sự kiện Ethereum"
+metaTitle: "Tổ chức một sự kiện Ethereum"
+description: "Cách tổ chức một sự kiện Ethereum"
 lang: vi
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ Khi bạn đã khai thác được sự hỗ trợ của địa phương, hãy m
 
 #### Các hình thức tài trợ thay thế cho sự kiện của bạn {#alternative-forms-of-funding-your-event}
 
-Các khoản tài trợ (grants) là một nguồn tài trợ tiềm năng khác mà nhiều nhà tổ chức bỏ qua. Các chương trình như [Chương trình Hỗ trợ Hệ sinh thái](https://esp.ethereum.foundation/) (ESP) của Tổ chức Ethereum và [các sáng kiến tài trợ khác](https://ethereum.org/community/grants/#ethereum-grants) tồn tại để hỗ trợ các sự kiện do cộng đồng thúc đẩy.
+Các khoản tài trợ (grants) là một nguồn tài trợ tiềm năng khác mà nhiều nhà tổ chức bỏ qua. Các chương trình như [Chương trình Hỗ trợ Hệ sinh thái](https://esp.ethereum.foundation/) (ESP) của Tổ chức Ethereum và [các sáng kiến tài trợ khác](/community/grants/) tồn tại để hỗ trợ các sự kiện do cộng đồng thúc đẩy.
 
 Ngoài các khoản tài trợ tài chính, hãy xem xét các quan hệ đối tác bằng hiện vật, đặc biệt là đối với đồ ăn và thức uống. Các thương hiệu phù hợp với văn hóa địa phương hoặc cộng đồng công nghệ có thể là những đối tác tuyệt vời cho sự kiện của bạn. Các thương hiệu cà phê, công ty đồ uống hoặc thậm chí là các tiệm bánh pizza địa phương có thể sẵn sàng cung cấp sản phẩm để đổi lấy sự hiện diện tại sự kiện. Những sự hợp tác này có thể giúp giảm chi phí đồng thời nâng cao trải nghiệm của người tham dự.
 
@@ -204,16 +204,14 @@ Chìa khóa là giữ cho động lực luôn tồn tại. Tiếp tục tương 
 
 Xin gửi lời cảm ơn chân thành đến tất cả những người đã đóng góp cho bài viết này bằng cách chia sẻ những hiểu biết của họ: Slavo Fabisik từ ETHBratislava; Lola từ ETH Kipu và ETH Latam; Tanja Mladenovic từ ETH Belgrade, Juan David từ Ethereum Bogota; Monika Zając từ ETHWarsaw; Raffaele Orefice từ NapulETH; Xiao Wu(Ling) từ ETH Riyadh; Marco từ urbe.eth; Caolán Walsh từ ETH Dublin; Alex Males từ ETHCluj; và Stanko Devic từ ETH Slovenia.
 
-## Tài nguyên {#resources}
-
 Podcast: Cách tổ chức và quảng bá một sự kiện ETH từ A-Z:
 
-- [Nghiên cứu điển hình về ETHWarsaw, bởi Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [Nghiên cứu tình huống ETHWarsaw, bởi Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 Twitter space:
 
-- [AMA Cộng đồng ETH](https://x.com/NapulETH/status/1905732699094151623)
+- [AMA của cộng đồng ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Bài viết:
 
-- [Xây dựng ETHKL, bởi Danny H.](https://sekto.tech/ethkl24)
+

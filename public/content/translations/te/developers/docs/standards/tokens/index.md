@@ -31,11 +31,14 @@ incomplete: true
 
 ## మరింత చదవడానికి {#further-reading}
 
-_మీకు సహాయపడిన కమ్యూనిటీ వనరు గురించి తెలుసా? ఈ పేజీని సవరించి, దానిని జోడించండి!_
+_మీకు సహాయపడిన కమ్యూనిటీ వనరు ఏదైనా తెలుసా? ఈ పేజీని సవరించి, దాన్ని జోడించండి!_
 
+- [టోకెన్ ఇంటిగ్రేషన్ చెక్‌లిస్ట్](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md) - _Trail of Bits_
+- [ఓపెన్‌జెప్పెలిన్ డాక్యుమెంటేషన్: టోకెన్‌లు](https://docs.openzeppelin.com/contracts/5.x/tokens) - _ఓపెన్‌జెప్పెలిన్_
+- [టోకెన్ ఇంటిగ్రేషన్ యొక్క ప్రమాదాలు (PDF)](https://github.com/OpenZeppelin/workshops/blob/master/11-dangers-token-integration/slides.pdf) - _ఓపెన్‌జెప్పెలిన్_
 ## సంబంధిత ట్యుటోరియల్స్ {#related-tutorials}
 
 - [టోకెన్ ఇంటిగ్రేషన్ చెక్‌లిస్ట్](/developers/tutorials/token-integration-checklist/) _– టోకెన్‌లతో పరస్పర చర్య చేస్తున్నప్పుడు పరిగణించవలసిన విషయాల చెక్‌లిస్ట్._
-- [ERC20 టోకెన్ స్మార్ట్ కాంట్రాక్ట్‌ను అర్థం చేసుకోండి](/developers/tutorials/understand-the-erc-20-token-smart-contract/) _– ఎథీరియం టెస్ట్ నెట్‌వర్క్‌లో మీ మొదటి స్మార్ట్ కాంట్రాక్ట్‌ను డిప్లాయ్ చేయడానికి ఒక పరిచయం._
+- [ERC-20 కాంట్రాక్ట్ వాక్‌త్రూ](/developers/tutorials/erc20-annotated-code/) _– ఓపెన్‌జెప్పెలిన్ ERC-20 కాంట్రాక్ట్ అమలు యొక్క లైన్-బై-లైన్ ఉల్లేఖన వాక్‌త్రూ._
 - [Solidity స్మార్ట్ కాంట్రాక్ట్ నుండి ERC20 టోకెన్‌ల బదిలీలు మరియు ఆమోదం](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _– Solidity భాషను ఉపయోగించి టోకెన్‌తో పరస్పర చర్య చేయడానికి స్మార్ట్ కాంట్రాక్ట్‌ను ఎలా ఉపయోగించాలి._
-- [ERC721 మార్కెట్‌ను అమలు చేయడం [ఒక మార్గదర్శి]](/developers/tutorials/how-to-implement-an-erc721-market/) _– వికేంద్రీకృత క్లాసిఫైడ్స్ బోర్డులో టోకనైజ్ చేయబడిన వస్తువులను అమ్మకానికి ఎలా ఉంచాలి._
+- [ERC721 మార్కెట్‌ను అమలు చేయడం [ఒక హౌ-టు గైడ్]](/developers/tutorials/how-to-implement-an-erc721-market/) _– వికేంద్రీకృత క్లాసిఫైడ్స్ బోర్డులో టోకనైజ్ చేయబడిన వస్తువులను అమ్మకానికి ఎలా ఉంచాలి._

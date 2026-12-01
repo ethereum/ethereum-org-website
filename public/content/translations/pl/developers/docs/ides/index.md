@@ -53,12 +53,13 @@ Większość uznanych środowisk IDE posiada wtyczki, które ulepszają doświad
 
 ## Wtyczki i rozszerzenia {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) – Język Ethereum Solidity dla Visual Studio Code
-- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) – Wsparcie dla Solidity i Hardhat od zespołu Hardhat
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) – Formater kodu używający Prettier
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Język Ethereum Solidity dla Visual Studio Code
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Wsparcie dla Solidity i Hardhat od zespołu Hardhat
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Formater kodu wykorzystujący prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Szybki serwer języka Solidity oparty na solc i Foundry
 
 ## Dalsza lektura {#further-reading}
 
-- [Środowiska IDE dla Ethereum](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _– Lista środowisk IDE dla Ethereum od Alchemy_
+- [Środowiska IDE dla Ethereum](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _– Lista środowisk IDE dla Ethereum od Alchemy_
 
 _Znasz zasób społeczności, który Ci pomógł? Edytuj tę stronę i dodaj go!_

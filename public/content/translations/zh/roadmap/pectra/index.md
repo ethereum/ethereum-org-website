@@ -1,8 +1,9 @@
 ---
-title: 佩克特拉
-metaTitle: Prague-Electra (佩克特拉)
-description: 了解佩克特拉协议升级
+title: "佩克特拉"
+metaTitle: "Prague-Electra (佩克特拉)"
+description: "佩克特拉于 2025 年 5 月 7 日上线。了解此次以太坊升级带来了哪些变化，包括 EIP-7702 智能账户和 2048 ETH 的最大验证者余额。"
 lang: zh
+template: upgrade
 authors: ["Nixo", "马里奥·哈维尔"]
 ---
 
@@ -42,9 +43,9 @@ authors: ["Nixo", "马里奥·哈维尔"]
 
 ### 斑点吞吐量增加 {#7691}
 
-斑点为二层网络 (L2) 提供[数据可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)。它们是在[上一次网络升级](/roadmap/dencun/)中引入的。 
+斑点为二层网络 (L2) 提供[数据可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)。它们是在[上一次网络升级](/roadmap/dencun/)中引入的。
 
-目前，网络的目标是每个区块平均 3 个斑点，最多 6 个斑点。通过 [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)，平均斑点数量将增加到 6 个，每个区块最多 9 个，从而增加以太坊汇总的容量。该 EIP 有助于在 [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) 实现更高的斑点数量之前起到过渡作用。
+在佩克特拉升级之前，网络的目标是每个区块平均包含 3 个斑点，最多 6 个。[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) 将目标提高到 6 个，每个区块最多 9 个，从而增加了以太坊汇总的容量。它填补了 [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) 推出之前的空白，后者在[弗萨卡](/roadmap/fusaka/)升级中发布，并允许更高的斑点数量。
 
 ### 增加调用数据成本 {#7623}
 
@@ -76,7 +77,7 @@ authors: ["Nixo", "马里奥·哈维尔"]
 
 EVM 目前提供 `BLOCKHASH` 操作码，使合约开发者能够直接在执行层中检索区块的哈希。然而，这仅限于最近的 256 个区块，并且在未来可能会对无状态客户端造成问题。
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) 创建了一个新的系统合约，可以将最近的 8192 个区块哈希作为存储槽提供。这有助于协议适应未来的无状态执行，并在采用 Verkle 树时变得更加高效。然而，除此之外，汇总可以立即从中受益，因为它们可以直接使用更长的历史窗口查询该合约。
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) 创建了一个新的系统合约，可以将最近的 8192 个区块哈希作为存储槽提供。这有助于协议适应未来的无状态执行。然而，除此之外，汇总可以立即从中受益，因为它们可以直接查询该合约以获取更长的历史窗口。
 
 ### 将委员会索引移出证明 {#7549}
 
@@ -103,7 +104,7 @@ EVM 目前提供 `BLOCKHASH` 操作码，使合约开发者能够直接在执行
 ## 硬分叉后如何转换 ETH？ {#scam-alert}
 
 - **您的 ETH 无需任何操作**：在以太坊佩克特拉升级之后，您无需转换或升级您的 ETH。您的账户余额将保持不变，并且您目前持有的 ETH 在硬分叉后仍将以现有形式可用。
-- **谨防诈骗！** <Emoji text="⚠️" /> **任何指示您“升级” ETH 的人都是在试图诈骗您。**关于此次升级，您不需要做任何事情。您的资产将完全不受影响。请记住，保持信息灵通是防范诈骗的最佳方法。
+- **谨防诈骗！** <Emoji text="⚠️" /> <strong>任何指示您“升级” ETH 的人都是在试图诈骗您。</strong>关于此次升级，您不需要做任何事情。您的资产将完全不受影响。请记住，保持信息灵通是防范诈骗的最佳方法。
 
 [了解更多关于识别和避免诈骗的信息](/security/)
 
@@ -121,7 +122,6 @@ _以太坊佩克特拉升级：质押者需要知道什么 — Blockdaemon_
 
 - [以太坊路线图](/roadmap/)
 - [佩克特拉常见问题解答](https://epf.wiki/#/wiki/pectra-faq)
-- [Pectra.wtf 信息页面](https://pectra.wtf)
 - [佩克特拉如何提升质押者体验](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [EIP-7702 信息页面](https://eip7702.io/)
-- [佩克特拉开发者网络 (devnets)](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)
+- [EIP7702 信息页](https://eip7702.io/)
+- [佩克特拉开发者网络](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

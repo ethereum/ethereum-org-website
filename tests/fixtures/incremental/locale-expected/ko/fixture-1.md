@@ -1,6 +1,6 @@
 ---
 title: "오픈 소스 라이선스 이해하기"
-description: "자유 소프트웨어 라이선스 및 협업 개발을 위한 실용적인 가이드"
+description: "오픈 소스 라이선스, 규정 준수 및 협업에 대한 종합 가이드"
 image: /images/open-source/hero-licensing-v2.png
 alt: "다양한 라이선스 유형을 보여주는 다이어그램"
 template: tutorial
@@ -50,6 +50,7 @@ _명확한 라이선스가 없다면_, 모든 프로젝트는 맞춤형 법률 �
 자유 소프트웨어(free software)에서 "자유(free)"라는 단어는 비용이 아니라 자유(liberty)를 의미합니다. 독점 소프트웨어도 무료일 수 있으며, 자유 소프트웨어도 상업적으로 판매될 수 있습니다. 자세한 설명은 [GNU 철학](https://www.gnu.org/philosophy/free-sw.html)을 참조하세요.
 
 </InfoBanner>
+
 ## 라이선스 선택하기 {#choosing-a-license}
 
 ### 카피레프트 라이선스 {#copyleft-licenses}
@@ -86,11 +87,30 @@ contract ProjectRegistry {
 카피레프트 규정 준수에 대한 일반적인 질문은 <a href="https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility">GPL FAQ</a>를 확인하세요.
 
 </ExpandableCard>
+
 ### 퍼미시브 라이선스 {#permissive-licenses}
 
 `MIT` 및 `Apache-2.0`와 같은 퍼미시브 라이선스는 독점적인 파생물을 허용합니다. `BSD-2-Clause`는 제한이 최소화된 또 다른 인기 있는 퍼미시브 옵션입니다.
 
 ```python
+# 예시: 디스크에서 프로젝트의 라이선스 불러오기
+def read_license(path: str) -> str:
+  """LICENSE 파일의 내용을 읽고 반환합니다."""
+  with open(path, "r") as f:
+    return f.read()
+
+# 라이선스가 허용적인지 확인합니다
+def is_permissive(license_text: str) -> bool:
+  permissive_keywords = ["MIT", "Apache", "BSD"]
+  return any(kw in license_text for kw in permissive_keywords)
+```
+
+퍼미시브 라이선스의 주요 장점은 채택을 극대화할 수 있다는 것입니다. 코드 사용 방법에 대한 제한이 없기 때문에 기업들이 퍼미시브 라이선스 프로젝트를 사용하고 기여할 가능성이 더 높습니다.
+
+[GitHub 리포지토리](https://github.com/new)를 사용하여 모든 호스팅 플랫폼에 프로젝트를 배포할 수 있으며, [SPDX](https://spdx.org/)를 통해 규정 준수를 확인할 수 있습니다.
+
+프로덕션 환경에 배포하기 전에 [Holesky](https://holesky.dev/)에서 [블록 탐색기](https://eth.blockscout.com/)와 함께 [Remix](https://remix.ethereum.org/)를 사용하여 [스마트 컨트랙트](/glossary/#smart-contract)를 테스트하세요.
+
 ### 비교 표 {#comparison-table}
 
 | 라이선스 | 유형 | 파생 저작물 | 특허 부여 |
@@ -102,6 +122,61 @@ contract ProjectRegistry {
 | Apache-2.0 | 퍼미시브 | 모든 라이선스 | 예 |
 | BSD-2-Clause | 퍼미시브 | 모든 라이선스 | 아니요 |
 | MPL-2.0 | 파일 수준 카피레프트 | 수정된 파일은 MPL이어야 함 | 예 |
+
+## 컴플라이언스 및 감사 {#compliance-and-auditing}
+
+오픈 소스 소프트웨어를 사용하는 조직은 종속성을 추적하고 라이선스 컴플라이언스를 보장해야 합니다<sup>1</sup>. [FOSSA](https://fossa.com/) 및 [Snyk](https://snyk.io/)와 같은 도구를 사용하면 이 프로세스를 자동화할 수 있습니다.
+
+<CardGrid>
+  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
+  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
+</CardGrid>
+
+### 라이선스 스캐닝 {#license-scanning}
+
+자동화된 라이선스 스캐닝은 모든 CI/CD 파이프라인의 일부여야 합니다. 이는 호환되지 않는 라이선스가 종속성 트리에 들어가기 전에 잡아냅니다.
+
+```bash
+# 프로젝트에서 라이선스 스캔을 실행합니다
+npx license-checker --production --json > licenses.json
+
+# 프로덕션 의존성에서 카피레프트 라이선스를 확인합니다
+npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
+```
+
+종속성을 최신 상태로 유지하고 라이선스 변경 사항을 모니터링하려면 <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> 사용을 고려해 보세요.
+
+```json
+{
+  "license-scan": {
+    "production": true,
+    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
+  }
+}
+```
+
+### SBOM 생성 {#sbom-generation}
+
+소프트웨어 자재 명세서(Software Bill of Materials, SBOM)는 소프트웨어의 모든 구성 요소를 나열합니다. 특히 보안에 민감한 산업에서는 규제 준수를 위해 SBOM 생성이 점점 더 요구되고 있습니다.
+
+<YouTube id="spec-fixture-002" />
+
+### 주요 용어 {#key-terms}
+
+<GlossaryDefinition term="open-source" />
+
+<GlossaryDefinition term="copyleft" />
+
+라이선스에 대해 <strong>정보에 입각한 결정</strong>을 내리려면 이러한 용어를 이해하는 것이 <em>필수적</em>입니다.
+
+<Alert variant="info">
+<Emoji text="📋" />
+<div>
+
+추가적인 정의는 전체 [용어집](/glossary/)을 검토하세요. 이 리소스는 커뮤니티에서 유지 관리하며 정기적으로 업데이트됩니다.
+
+</div>
+</Alert>
 
 ## 커뮤니티 협업 {#community-collaboration}
 
@@ -144,63 +219,9 @@ contract ProjectRegistry {
 
 <QuizWidget quizKey="oss-licensing-v2" />
 
-
 ## 이중 라이선스 {#dual-licensing}
 
 일부 프로젝트는 코드를 두 가지 라이선스로 동시에 제공합니다. 이를 통해 상업적 사용자는 독점 라이선스를 구매할 수 있으며, 오픈 소스 버전은 카피레프트 조건에 따라 계속 사용할 수 있습니다. [Qt](https://www.qt.io/licensing/) 및 [MySQL](https://www.mysql.com/about/legal/licensing/)과 같은 프로젝트가 이 모델을 사용합니다.
-## 컴플라이언스 및 감사 {#compliance-and-auditing}
-
-오픈 소스 소프트웨어를 사용하는 조직은 종속성을 추적하고 라이선스 컴플라이언스를 보장해야 합니다<sup>1</sup>. [FOSSA](https://fossa.com/) 및 [Snyk](https://snyk.io/)와 같은 도구를 사용하면 이 프로세스를 자동화할 수 있습니다.
-
-<CardGrid>
-  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
-  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
-</CardGrid>
-
-### 라이선스 스캐닝 {#license-scanning}
-
-자동화된 라이선스 스캐닝은 모든 CI/CD 파이프라인의 일부가 되어야 합니다. 이는 호환되지 않는 라이선스가 종속성 트리에 들어가기 전에 잡아냅니다.
-
-```bash
-# 프로젝트에서 라이선스 스캔을 실행합니다.
-npx license-checker --production --json > licenses.json
-
-# 프로덕션 의존성에서 카피레프트 라이선스를 확인합니다.
-npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
-```
-
-종속성을 최신 상태로 유지하고 라이선스 변경 사항을 모니터링하려면 <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> 사용을 고려해 보세요.
-
-```json
-{
-  "license-scan": {
-    "production": true,
-    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
-  }
-}
-```
-### SBOM 생성 {#sbom-generation}
-
-소프트웨어 자재 명세서(Software Bill of Materials, SBOM)는 소프트웨어의 모든 구성 요소를 나열합니다. 특히 보안에 민감한 산업에서는 규제 준수를 위해 SBOM 생성이 점점 더 요구되고 있습니다.
-
-<YouTube id="spec-fixture-002" />
-
-### 주요 용어 {#key-terms}
-
-<GlossaryDefinition term="open-source" />
-
-<GlossaryDefinition term="copyleft" />
-
-라이선스에 대해 <strong>정보에 입각한 결정</strong>을 내리려면 이러한 용어를 이해하는 것이 <em>필수적</em>입니다.
-
-<Alert variant="info">
-<Emoji text="📋" />
-<div>
-
-추가적인 정의는 전체 [용어집](/glossary/)을 검토하세요. 이 리소스는 커뮤니티에서 유지 관리하며 정기적으로 업데이트됩니다.
-
-</div>
-</Alert>
 
 ## 추가 자료 {#further-reading}
 

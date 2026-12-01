@@ -31,11 +31,14 @@ incomplete: true
 
 ## மேலும் படிக்க {#further-reading}
 
-_உங்களுக்கு உதவிய சமூக வளம் பற்றித் தெரியுமா? இந்தப் பக்கத்தைத் திருத்தி அதைச் சேர்க்கவும்!_
+_உங்களுக்கு உதவிய சமூக வளம் பற்றி தெரியுமா? இந்தப் பக்கத்தைத் திருத்தி அதைச் சேர்க்கவும்!_
 
+- [வில்லை ஒருங்கிணைப்பு சரிபார்ப்புப் பட்டியல்](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md) - _Trail of Bits_
+- [ஓப்பன்செப்பெலின் ஆவணங்கள்: வில்லைகள்](https://docs.openzeppelin.com/contracts/5.x/tokens) - _ஓப்பன்செப்பெலின்_
+- [வில்லை ஒருங்கிணைப்பின் ஆபத்துகள் (PDF)](https://github.com/OpenZeppelin/workshops/blob/master/11-dangers-token-integration/slides.pdf) - _ஓப்பன்செப்பெலின்_
 ## தொடர்புடைய பயிற்சிகள் {#related-tutorials}
 
 - [வில்லை ஒருங்கிணைப்பு சரிபார்ப்புப் பட்டியல்](/developers/tutorials/token-integration-checklist/) _– வில்லைகளுடன் தொடர்பு கொள்ளும்போது கருத்தில் கொள்ள வேண்டிய விஷயங்களின் சரிபார்ப்புப் பட்டியல்._
-- [ERC20 வில்லை திறன் ஒப்பந்தத்தைப் புரிந்துகொள்ளுதல்](/developers/tutorials/understand-the-erc-20-token-smart-contract/) _– எத்திரியம் சோதனைப் பிணையத்தில் உங்கள் முதல் திறன் ஒப்பந்தத்தைப் பயன்படுத்துவதற்கான அறிமுகம்._
-- [Solidity திறன் ஒப்பந்தத்திலிருந்து ERC20 வில்லைகளின் இடமாற்றங்கள் மற்றும் ஒப்புதல்](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _– Solidity மொழியைப் பயன்படுத்தி ஒரு வில்லையுடன் தொடர்பு கொள்ள திறன் ஒப்பந்தத்தை எவ்வாறு பயன்படுத்துவது._
+- [ERC-20 ஒப்பந்தத்தின் படிப்படியான வழிகாட்டுதல்](/developers/tutorials/erc20-annotated-code/) _– OpenZeppelin ERC-20 ஒப்பந்தச் செயலாக்கத்தின் வரிக்கு வரி சிறுகுறிப்பு செய்யப்பட்ட படிப்படியான வழிகாட்டுதல்._
+- [Solidity திறன் ஒப்பந்தத்திலிருந்து ERC20 வில்லைகளின் பரிமாற்றங்கள் மற்றும் ஒப்புதல்](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _– Solidity மொழியைப் பயன்படுத்தி ஒரு வில்லையுடன் தொடர்பு கொள்ள திறன் ஒப்பந்தத்தை எவ்வாறு பயன்படுத்துவது._
 - [ERC721 சந்தையைச் செயல்படுத்துதல் [ஒரு வழிகாட்டி]](/developers/tutorials/how-to-implement-an-erc721-market/) _– பரவலாக்கப்பட்ட விளம்பரப் பலகையில் வில்லைகளாக்கப்பட்ட பொருட்களை எவ்வாறு விற்பனைக்கு வைப்பது._

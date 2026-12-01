@@ -54,11 +54,12 @@ Sebagian besar IDE yang sudah mapan telah membangun plugin untuk meningkatkan pe
 ## Plugin dan ekstensi {#plugins-extensions}
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Bahasa Solidity Ethereum untuk Visual Studio Code
-- [Solidity + Hardhat untuk VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Dukungan Solidity dan Hardhat oleh tim Hardhat
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Dukungan Solidity dan Hardhat oleh tim Hardhat
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Pemformat kode menggunakan prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Server bahasa Solidity yang cepat, didukung oleh solc dan Foundry
 
 ## Bacaan lebih lanjut {#further-reading}
 
-- [IDE Ethereum](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- Daftar IDE Ethereum dari Alchemy_
+- [IDE Ethereum](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- Daftar IDE Ethereum dari Alchemy_
 
 _Tahu tentang sumber daya komunitas yang membantu Anda? Edit halaman ini dan tambahkan!_

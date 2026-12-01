@@ -268,10 +268,20 @@ ethers.utils.formatEther(balance)
 - [Documentação](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
 
-**Codex -** **_API de dados de blockchain enriquecidos em tempo real em dezenas de redes._**
+**wagmi -** **_Biblioteca de hooks React para Ethereum, construída sobre o viem._**
+
+- [Documentação](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit -** **_Biblioteca React para adicionar conexão de carteira a aplicativos descentralizados (dapps), construída sobre o wagmi e o viem._**
+
+- [Documentação](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
+
+**Codex -** **_API de dados de blockchain enriquecidos e em tempo real em dezenas de redes._**
 
 - [Documentação](https://docs.codex.io)
-- [Explorer](https://docs.codex.io/explore)
+- [Explorador](https://docs.codex.io/explore)
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
@@ -279,7 +289,6 @@ ethers.utils.formatEther(balance)
 
 - [Documentação](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Leitura adicional {#further-reading}
 
 _Conhece algum recurso da comunidade que o ajudou? Edite esta página e adicione-o!_
@@ -291,9 +300,7 @@ _Conhece algum recurso da comunidade que o ajudou? Edite esta página e adicione
 
 ## Tutoriais relacionados {#related-tutorials}
 
-- [Configurar o Web3js para usar a blockchain do Ethereum em JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Instruções para configurar o web3.js no seu projeto._
-- [Chamando um contrato inteligente a partir do JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– Usando o token DAI, veja como chamar funções de contratos usando JavaScript._
-- [Enviando transações usando web3 e Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Passo a passo para enviar transações a partir do backend._
+- [Enviando transações usando Web3 e Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Passo a passo para enviar transações a partir do backend._
 
 ## Tutoriais: APIs JavaScript e WebSockets no Ethereum {#tutorials}
 

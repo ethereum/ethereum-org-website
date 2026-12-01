@@ -1,6 +1,6 @@
 ---
-title: Tokenler katman 2'ye nasıl köprülenir
-description: Bir köprü kullanarak tokenleri Ethereum'dan katman 2'ye nasıl taşıyacağınızı açıklayan bir rehber.
+title: "Tokenler katman 2'ye nasıl köprülenir"
+description: "Bir köprü kullanarak tokenleri Ethereum'dan katman 2'ye nasıl taşıyacağınızı açıklayan bir rehber."
 lang: tr
 ---
 
@@ -27,19 +27,19 @@ Bazı popüler katman 2'ler şunlardır:
 
 Cüzdanınızın Ethereum Ana Ağı'na bağlı olduğundan emin olun. Eğer bağlı değilse, web sitesi sizden otomatik olarak ağ değiştirmenizi isteyecektir.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Token köprüleme için ortak arayüz](./bridge1.png)
 
 ## 4. Miktarı belirleyin ve fonları taşıyın {#4-specify-the-amount-and-move-the-funds}
 
 Hoş olmayan sürprizlerden kaçınmak için katman 2 ağında karşılığında alacağınız miktarı ve ücretleri gözden geçirin.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Token köprüleme için ortak arayüz](./bridge2.png)
 
 ## 5. Cüzdanınızdaki işlemi onaylayın {#5-confirm-the-transaction-in-your-wallet}
 
 İşlemin gerçekleştirilmesi için ETH cinsinden bir ücret ([gaz](/glossary/#gas) olarak adlandırılır) ödemeniz gerekecektir.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Token köprüleme için ortak arayüz](./bridge3.png)
 
 ## 6. Fonlarınızın taşınmasını bekleyin {#6-wait-for-your-funds-to-be-moved}
 

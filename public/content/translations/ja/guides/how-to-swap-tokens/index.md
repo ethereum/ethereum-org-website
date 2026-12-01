@@ -1,6 +1,6 @@
 ---
-title: トークンのスワップ方法
-description: イーサリアムでトークンをスワップする方法のガイド。
+title: "トークンのスワップ方法"
+description: "イーサリアムでトークンをスワップするためのステップバイステップガイド：ウォレットを分散型取引所に接続し、手数料とスリッページを確認して、取引を確定します。"
 lang: ja
 ---
 
@@ -27,19 +27,19 @@ lang: ja
 ## 2. スワップしたいトークンのペアを選択する {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 例えば、ETHとDAIです。2つのトークンのうち、どちらかの資金があることを確認してください。
-![Common interface for swapping](./swap1.png)
+![スワップの一般的なインターフェース](./swap1.png)
 
 ## 3. 取引したいトークンの数量を入力し、スワップをクリックする {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 取引所は、受け取るトークンの数量を自動的に計算します。
 
-![Common interface for swapping](./swap2.png)
+![スワップの一般的なインターフェース](./swap2.png)
 
 ## 4. トランザクションを確認する {#4-confirm-the-transaction}
 
 トランザクションの詳細を確認します。予期せぬ事態を防ぐために、為替レートやその他の手数料を確認してください。
 
-![Common interface for reviewing the transaction](./swap3.png)
+![トランザクションを確認するための一般的なインターフェース](./swap3.png)
 
 ## 5. トランザクションが処理されるのを待つ {#5-wait-for-the-transaction-to-be-processed}
 

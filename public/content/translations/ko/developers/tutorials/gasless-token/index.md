@@ -763,7 +763,7 @@ export {Token}
 
 또한, 우리는 사용자의 잘못된 행동을 조장하고 있습니다. 다음은 우리가 사용자에게 서명하도록 요청하는 내용입니다.
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![불투명한 콜 데이터가 포함된 화면 캡처](./fig-1-opaque-calldata.png)
 
 <em>우리</em>는 이것이 사용자가 전송하고자 하는 토큰, 금액, 목적지 주소에 대한 합법적인 ERC-20 전송이라는 것을 알고 있습니다. 하지만 대부분의 사용자는 콜 데이터를 해석하는 방법을 모르며, 자신이 무엇에 서명하고 있는지 전혀 알지 못합니다. 이는 두 가지 이유에서 잘못된 설계입니다.
 
@@ -772,11 +772,11 @@ export {Token}
 
 해결책은 전송과 같이 자주 사용되는 함수를 위해 `UserProxy`에 별도의 함수를 두는 것입니다. 그러면 사용자는 자신이 이해하는 내용에 서명할 수 있습니다.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![전송 세부 정보가 포함된 화면 캡처](./fig-2-transparent-signature.png)
 
 **참고:** 사용자는 원하는 지갑을 사용할 수 있지만, EIP-712를 사용하는 애플리케이션은 [전체 서명 데이터를 보여주는](https://rabby.io/) 지갑을 사용하도록 권장하는 것이 좋습니다. 일부 지갑은 주소를 잘라서 표시하는데, 이는 안전하지 않습니다. 공격자는 시작과 끝 문자는 같지만 중간이 다른 주소를 생성할 수 있습니다.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![잘린 주소가 포함된 화면 캡처](./fig-3-truncated-addresses.png)
 
 ## 결론 {#conclusion}
 

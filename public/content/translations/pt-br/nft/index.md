@@ -1,7 +1,7 @@
 ---
 title: "Tokens não fungíveis (NFT)"
 metaTitle: "O que são NFTs? | Benefícios e uso"
-description: "Uma visão geral dos NFTs no Ethereum"
+description: "O que são NFTs? Aprenda como os tokens não fungíveis comprovam a propriedade de arte digital, itens colecionáveis, ingressos e muito mais no Ethereum, e como se manter seguro ao usá-los."
 lang: pt-br
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Ou considere um ingresso para um evento esportivo. Assim como um **organizador d
 
 No ethereum.org, **os NFTs são usados para demonstrar que as pessoas contribuíram significativamente** para o nosso repositório no GitHub (programaram o site, escreveram ou modificaram um artigo...), traduziram nosso conteúdo ou participaram de nossas chamadas da comunidade, e nós até temos nosso próprio nome de domínio NFT. Se você contribuir para o ethereum.org, poderá reivindicar um NFT [POAP](/glossary/#poap). Alguns encontros cripto usaram POAPs como ingressos. [Mais sobre como contribuir](/contributing/#poap). Você também pode explorar nossa página de [colecionáveis do ethereum.org](/collectibles/) para ver os NFTs de conquistas da comunidade.
 
-![ethereum.org POAP](./poap.png)
+![POAP do ethereum.org](./poap.png)
 
 Este site também tem um nome de domínio alternativo alimentado por NFTs, **ethereum.eth**. Nosso endereço `.org` é gerenciado centralmente por um provedor de sistema de nomes de domínio (DNS), enquanto ethereum`.eth` é registrado no Ethereum por meio do Ethereum Name Service (ENS). E é de nossa propriedade e gerenciado por nós. [Verifique nosso registro ENS](https://app.ens.domains/name/ethereum.eth)
 
@@ -104,13 +104,11 @@ Problemas de segurança relacionados a NFTs estão mais frequentemente relaciona
 ## Leitura adicional {#further-reading}
 
 - [Um guia para iniciantes sobre NFTs](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, janeiro de 2020_
-- [Rastreador de NFT do Etherscan](https://etherscan.io/nft-top-contracts)
-- [Rastreador de NFT do Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
+- [Rastreador de NFTs do Etherscan](https://etherscan.io/nft-top-contracts)
+- [Rastreador de NFTs do Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Padrão de token ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Padrão de token ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Aplicativos e ferramentas populares de NFT](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki de padrões de NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Outros recursos {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

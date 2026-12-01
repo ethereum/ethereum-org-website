@@ -46,7 +46,9 @@ AI 領域最廣泛使用的語言是 [Python](https://www.python.org/)，因此�
 
 ### OpenAI {#openai}
 
-至於大型語言模型 (LLM)，我選擇從 [OpenAI](https://openai.com/) 開始。要執行本教學中的應用程式，你需要付費取得 API 存取權限。最低 5 美元的付款已經綽綽有餘。
+對於大型語言模型，我選擇從 [OpenAI](https://openai.com/) 開始。要執行本教學中的應用程式，你需要付費取得 API 存取權限。最低付款金額 5 美元已經非常足夠。
+
+OpenAI Python 函式庫也可以與任何其他相容於 OpenAI 的端點通訊，包含在你自己的電腦上執行的模型。請參閱[與 LLM 互動](#interface-llm)以了解如何將其指向其他地方。
 
 ## 逐步開發 {#step-by-step}
 
@@ -219,7 +221,7 @@ class PoolInfo:
         sqrt_price_x96 = Decimal(self.contract.functions.slot0().call(block_identifier=block)[0])
 ```
 
-從 Web3 呼叫 EVM 上函式的語法如下：`<contract object>.functions.<function name>().call(<parameters>)`。參數可以是 EVM 函式的參數（如果有的話；這裡沒有），或者是用於修改區塊鏈行為的[具名參數](https://en.wikipedia.org/wiki/Named_parameter)。這裡我們使用了一個 `block_identifier`，來指定我們希望在哪個[區塊號碼](/developers/docs/apis/json-rpc/#default-block)中執行。
+從 Web3 呼叫 EVM 上函式的語法如下：`<contract object>.functions.<function name>().call(<parameters>)`。參數可以是 EVM 函式的參數（如果有的話；這裡沒有），或者是用於修改區塊鏈行為的[具名參數](https://en.wikipedia.org/wiki/Named_parameter)。這裡我們使用了一個 `block_identifier`，來指定我們希望在哪個[區塊號碼](/developers/docs/apis/json-rpc/#block-parameter)中執行。
 
 結果是[這個結構 (struct) 的陣列形式](https://github.com/Uniswap/v3-core/blob/main/contracts/UniswapV3Pool.sol#L56-L72)。第一個值是兩種代幣之間匯率的函數。
 
@@ -358,15 +360,15 @@ uv run agent.py
 輸出現在將成為給 LLM 的提示詞，類似於：
 
 ```
-根據這些報價：
-資產：WETH/USDC
+Given these quotes:
+Asset: WETH/USDC
         2026-01-20T16:34 3016.21
         .
         .
         .
         2026-02-01T17:49 2299.10
 
-資產：WBTC/WETH
+Asset: WBTC/WETH
         2026-01-20T16:34 29.84
         .
         .
@@ -374,10 +376,10 @@ uv run agent.py
         2026-02-01T17:50 33.46
 
 
-你預期 WETH/USDC 在 2026-02-02T17:56 時的價值會是多少？
+What would you expect the value for WETH/USDC to be at time 2026-02-02T17:56?
 
-請提供單一數字作為答案，四捨五入至小數點後兩位，
-不要包含任何其他文字。
+Provide your answer as a single number rounded to two decimal places,
+without any other text.
 ```
 
 請注意，這裡有兩種資產的報價：`WETH/USDC` 和 `WBTC/WETH`。加入另一種資產的報價可能會提高預測的準確性。
@@ -515,48 +517,65 @@ print(make_prompt(wethusdc_quotes + wethwbtc_quotes, future_time, wethusdc_pool.
 
 決定我們想要估計的未來時間點，並建立提示詞。
 
-### 與 LLM 介接 {#interface-llm}
+### 與 LLM 互動 {#interface-llm}
 
-接下來，我們向實際的 LLM 發出提示詞並接收預期的未來價值。我使用 OpenAI 編寫了這個程式，所以如果你想使用不同的提供者，你需要進行調整。
+接下來，我們向實際的 LLM 提供提示詞並接收預期的未來價值。我使用 OpenAI 編寫了這個程式，因此如果你想使用不同的提供者，你需要進行調整。
 
-1. 取得一個 [OpenAI 帳戶](https://auth.openai.com/create-account)
-2. [為帳戶儲值](https://platform.openai.com/settings/organization/billing/overview)——在撰寫本文時，最低金額為 5 美元
+1. 取得 [OpenAI 帳戶](https://auth.openai.com/create-account)
+2. [為帳戶儲值](https://platform.openai.com/settings/organization/billing/overview)——撰寫本文時的最低金額為 5 美元
 3. [建立 API 金鑰](https://platform.openai.com/settings/organization/api-keys)
-4. 在命令列中，匯出 API 金鑰，以便你的程式可以使用它
+4. 在命令列中，匯出 API 金鑰以便你的程式可以使用它
 
    ```sh
    export OPENAI_API_KEY=sk-<the rest of the key goes here>
    ```
 
-5. 簽出 (Checkout) 並執行代理
+5. 簽出代理
 
    ```sh
    git checkout 04-interface-llm
+   ```
+
+6. 儲存庫中的程式碼使用 `gpt-4-turbo` 模型，[OpenAI 將於 2026 年 10 月 23 日關閉該模型](https://developers.openai.com/api/docs/deprecations)。將其切換為 `gpt-6-luna`，這是一個目前的低成本模型。因為 `gpt-6-luna` 是一個推理模型，該指令也會關閉推理功能（`reasoning_effort="none"`，這會保持 `temperature` 可用），並將已棄用的 `max_tokens` 參數替換為 `max_completion_tokens`。
+
+   ```sh
+   sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
+   ```
+
+7. 執行代理
+
+   ```sh
    uv run agent.py
    ```
+
+如果你寧願使用不同的 OpenAI 相容端點，例如你在本機託管的模型，OpenAI 函式庫會從 `OPENAI_BASE_URL` 環境變數讀取端點。設定它，如果伺服器不檢查金鑰，請在 `OPENAI_API_KEY` 中放入任何非空值，並將 `agent.py` 和 `test-predictor.py` 中的 `gpt-6-luna` 變更為該伺服器提供的模型名稱。如果伺服器拒絕 `reasoning_effort`，請移除該參數。
+
+```sh
+export OPENAI_BASE_URL=http://localhost:<port>/v1
+```
 
 這是新的程式碼。
 
 ```python
 from openai import OpenAI
 
-open_ai = OpenAI()  # 客戶端讀取 OPENAI_API_KEY 環境變數
+open_ai = OpenAI()  # 用戶端讀取 OPENAI_API_KEY 環境變數
 ```
 
-匯入並實例化 OpenAI API。
+匯入並實例化 OpenAI API。如果設定了 `OPENAI_BASE_URL`，客戶端也會讀取它，因此相同的程式碼適用於其他 OpenAI 相容端點。
 
 ```python
 response = open_ai.chat.completions.create(
-    model="gpt-4-turbo",
+    model="gpt-6-luna", reasoning_effort="none",
     messages=[
         {"role": "user", "content": prompt}
     ],
     temperature=0.0,
-    max_tokens=16,
+    max_completion_tokens=16,
 )
 ```
 
-呼叫 OpenAI API (`open_ai.chat.completions.create`) 來建立回應。
+呼叫 OpenAI API (`open_ai.chat.completions.create`) 來建立回應。將 `temperature` 設為零會要求最可預測的答案，而 `max_completion_tokens` 限制了答案的長度，因為答案只需要包含一個數字。對於推理模型，`max_completion_tokens` 也會計算模型用來思考的代幣數量，這也是將 `reasoning_effort` 設為 `none` 的另一個原因。
 
 ```python
 expected_price = Decimal(response.choices[0].message.content.strip())
@@ -584,21 +603,21 @@ uv run test-predictor.py
 預期結果類似於：
 
 ```
-2026-01-05T19:50 的預測：預測值 3138.93 USD，實際值 3218.92 USD，誤差 79.99 USD
-2026-01-06T19:56 的預測：預測值 3243.39 USD，實際值 3221.08 USD，誤差 22.31 USD
-2026-01-07T20:02 的預測：預測值 3223.24 USD，實際值 3146.89 USD，誤差 76.35 USD
-2026-01-08T20:11 的預測：預測值 3150.47 USD，實際值 3092.04 USD，誤差 58.43 USD
+Prediction for 2026-01-05T19:50: predicted 3138.93 USD, real 3218.92 USD, error 79.99 USD
+Prediction for 2026-01-06T19:56: predicted 3243.39 USD, real 3221.08 USD, error 22.31 USD
+Prediction for 2026-01-07T20:02: predicted 3223.24 USD, real 3146.89 USD, error 76.35 USD
+Prediction for 2026-01-08T20:11: predicted 3150.47 USD, real 3092.04 USD, error 58.43 USD
 .
 .
 .
-2026-01-31T22:33 的預測：預測值 2637.73 USD，實際值 2417.77 USD，誤差 219.96 USD
-2026-02-01T22:41 的預測：預測值 2381.70 USD，實際值 2318.84 USD，誤差 62.86 USD
-2026-02-02T22:49 的預測：預測值 2234.91 USD，實際值 2349.28 USD，誤差 114.37 USD
-29 次預測的平均預測誤差：83.87103448275862068965517241 USD
-每次建議的平均變動：4.787931034482758620689655172 USD
-變動的標準變異數：104.42 USD
-獲利天數：51.72%
-虧損天數：48.28%
+Prediction for 2026-01-31T22:33: predicted 2637.73 USD, real 2417.77 USD, error 219.96 USD
+Prediction for 2026-02-01T22:41: predicted 2381.70 USD, real 2318.84 USD, error 62.86 USD
+Prediction for 2026-02-02T22:49: predicted 2234.91 USD, real 2349.28 USD, error 114.37 USD
+Mean prediction error over 29 predictions: 83.87103448275862068965517241 USD
+Mean change per recommendation: 4.787931034482758620689655172 USD
+Standard variance of changes: 104.42 USD
+Profitable days: 51.72%
+Losing days: 48.28%
 ```
 
 測試程式的大部分與代理相同，但以下是新增或修改的部分。
@@ -695,9 +714,9 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
 
 ### 提交交易 {#submit-txn}
 
-現在我們需要實際提交交易。然而，在系統被證明有效之前，我不想在此階段花費真金白銀。相反地，我們將建立一個主網的本地分叉，並在該網路上進行「交易」。
+現在我們需要實際提交交易。然而，在系統被證明有效之前，我不想在這個階段花費真金白銀。相反地，我們將建立一個主網的本機分叉，並在該網路上進行「交易」。
 
-以下是建立本地分叉並啟用交易的步驟。
+以下是建立本機分叉並啟用交易的步驟。
 
 1. 安裝 [Foundry](https://getfoundry.sh/introduction/installation)
 
@@ -707,7 +726,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    anvil --fork-url https://eth.drpc.org --block-time 12
    ```
 
-   `anvil` 正在監聽 Foundry 的預設 URL (http://localhost:8545)，因此我們不需要為用來操作區塊鏈的[`cast` 指令](https://getfoundry.sh/cast/overview)指定 URL。
+   `anvil` 正在監聽 Foundry 的預設 URL http://localhost:8545，因此我們不需要為用來操作區塊鏈的 [`cast` 指令](https://getfoundry.sh/cast/overview)指定 URL。
 
 3. 在 `anvil` 中執行時，有十個擁有 ETH 的測試帳戶——為第一個帳戶設定環境變數
 
@@ -716,9 +735,9 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    ADDRESS=`cast wallet address $PRIVATE_KEY`
    ```
 
-4. 這些是我們需要使用的合約。[`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) 是我們用來實際交易的尤尼斯瓦普 v3 合約。我們可以直接透過資金池進行交易，但這樣做容易得多。
+4. 這些是我們需要使用的合約。[`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) 是我們用來實際交易的 Uniswap v3 合約。我們可以直接透過資金池進行交易，但這樣做容易得多。
 
-   底部的兩個變數是在 WETH 和 USDC 之間兌換所需的尤尼斯瓦普 v3 路徑。
+   底部的兩個變數是在 WETH 和 USDC 之間進行兌換所需的 Uniswap v3 路徑。
 
    ```sh
    WETH_ADDRESS=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
@@ -746,7 +765,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
        --private-key $PRIVATE_KEY
    ```
 
-   `approve` 呼叫會建立一個授權額度，允許 `SwapRouter` 花費我們的一些代幣。合約無法監控事件，因此如果我們直接將代幣轉帳給 `SwapRouter` 合約，它不會知道自己已收到付款。相反地，我們允許 `SwapRouter` 合約花費特定金額，然後由 `SwapRouter` 來執行。這是透過由 `SwapRouter` 呼叫的函式來完成的，因此它會知道是否成功。
+   `approve` 呼叫會建立一個授權額度，允許 `SwapRouter` 花費我們的一些代幣。合約無法監控事件，因此如果我們直接將代幣轉帳到 `SwapRouter` 合約，它不會知道已經收到付款。相反地，我們允許 `SwapRouter` 合約花費特定金額，然後 `SwapRouter` 會執行此操作。這是透過 `SwapRouter` 呼叫的函式來完成的，因此它知道是否成功。
 
 7. 驗證你擁有足夠的兩種代幣。
 
@@ -758,34 +777,37 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
 現在我們有了 WETH 和 USDC，我們可以實際執行代理了。
 
 ```sh
-git checkout 05-trade
+git checkout -f 05-trade
+sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
 uv run agent.py
 ```
+
+`-f` 會捨棄你在上一個分支所做的模型變更，因此 `sed` 指令會將其再次套用到新版本的 `agent.py`。
 
 輸出將類似於：
 
 ```
 (ai-trading-agent) qbzzt@Ori-Cloudnomics:~/260215-ai-agent$ uv run agent.py
-目前價格：1843.16
-在 2026-02-06T23:07，預期價格：1724.41 USD
-交易前帳戶餘額：
-USDC 餘額：927301.578272
-WETH 餘額：500
-賣出，我預期價格將下跌 118.75 USD
-授權交易已發送：74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
-授權交易已打包。
-賣出交易已發送：fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
-賣出交易已打包。
-交易後帳戶餘額：
-USDC 餘額：929143.797116
-WETH 餘額：499
+Current price: 1843.16
+In 2026-02-06T23:07, expected price: 1724.41 USD
+Account balances before trade:
+USDC Balance: 927301.578272
+WETH Balance: 500
+Sell, I expect the price to go down by 118.75 USD
+Approve transaction sent: 74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
+Approve transaction mined.
+Sell transaction sent: fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
+Sell transaction mined.
+Account balances after trade:
+USDC Balance: 929143.797116
+WETH Balance: 499
 ```
 
-要實際使用它，你需要進行一些小修改。
+要實際使用它，你需要進行一些小幅修改。
 
 - 在第 14 行，將 `MAINNET_URL` 變更為真實的存取點，例如 `https://eth.drpc.org`
 - 在第 28 行，將 `PRIVATE_KEY` 變更為你自己的私鑰
-- 除非你非常富有，可以每天為一個未經證實的代理買入或賣出 1 ETH，否則你可能需要修改第 29 行以減少 `WETH_TRADE_AMOUNT`
+- 除非你非常富有，並且可以每天為一個未經證實的代理買入或賣出 1 ETH，否則你可能想要變更第 29 行以減少 `WETH_TRADE_AMOUNT`
 
 #### 程式碼解釋 {#trading-code}
 
@@ -804,7 +826,7 @@ PRIVATE_KEY="0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 WETH_TRADE_AMOUNT=1
 ```
 
-交易金額。
+要交易的金額。
 
 ```python
 ERC20_ABI = [
@@ -815,7 +837,7 @@ ERC20_ABI = [
 ]
 ```
 
-為了實際進行交易，我們需要 `approve` 函式。我們還想顯示交易前後的餘額，因此我們也需要 `balanceOf`。
+要實際進行交易，我們需要 `approve` 函式。我們也想顯示交易前後的餘額，因此我們還需要 `balanceOf`。
 
 ```python
 SWAP_ROUTER_ABI = [
@@ -823,7 +845,7 @@ SWAP_ROUTER_ABI = [
 ]
 ```
 
-在 `SwapRouter` ABI 中，我們只需要 `exactInput`。有一個相關的函式 `exactOutput`，我們可以用它來精確買入 1 WETH，但為了簡單起見，我們在兩種情況下都只使用 `exactInput`。
+在 `SwapRouter` ABI 中，我們只需要 `exactInput`。有一個相關的函式 `exactOutput`，我們可以用它來精確買入一個 WETH，但為了簡單起見，我們在兩種情況下都只使用 `exactInput`。
 
 ```python
 account = w3.eth.account.from_key(PRIVATE_KEY)
@@ -845,13 +867,13 @@ def txn_params() -> dict:
     }
 ```
 
-交易參數。我們在這裡需要一個函式，因為[隨機數 (nonce)](https://en.wikipedia.org/wiki/Cryptographic_nonce)每次都必須改變。
+交易參數。我們在這裡需要一個函式，因為[隨機數](https://en.wikipedia.org/wiki/Cryptographic_nonce)每次都必須改變。
 
 ```python
 def approve_token(contract: Contract, amount: int):
 ```
 
-為 `SwapRouter` 授權代幣額度。
+為 `SwapRouter` 授權代幣授權額度。
 
 ```python
     txn = contract.functions.approve(SWAP_ROUTER_ADDRESS, amount).build_transaction(txn_params())
@@ -859,7 +881,7 @@ def approve_token(contract: Contract, amount: int):
     tx_hash = w3.eth.send_raw_transaction(signed_txn.raw_transaction)
 ```
 
-這是我們在 Web3 中發送交易的方式。首先，我們使用[`Contract` 物件](https://web3py.readthedocs.io/en/stable/web3.contract.html)來建立交易。然後，我們使用 [`web3.eth.account.sign_transaction`](https://web3py.readthedocs.io/en/stable/web3.eth.account.html#sign-a-contract-transaction) 並透過 `PRIVATE_KEY` 來簽署交易。最後，我們使用 [`w3.eth.send_raw_transaction`](https://web3py.readthedocs.io/en/stable/transactions.html#chapter-2-w3-eth-send-raw-transaction) 來發送交易。
+這就是我們在 Web3 中發送交易的方式。首先，我們使用 [`Contract` 物件](https://web3py.readthedocs.io/en/stable/web3.contract.html)來建立交易。然後，我們使用 [`web3.eth.account.sign_transaction`](https://web3py.readthedocs.io/en/stable/web3.eth.account.html#sign-a-contract-transaction) 並使用 `PRIVATE_KEY` 來簽署交易。最後，我們使用 [`w3.eth.send_raw_transaction`](https://web3py.readthedocs.io/en/stable/transactions.html#chapter-2-w3-eth-send-raw-transaction) 來發送交易。
 
 ```python
     print(f"Approve transaction sent: {tx_hash.hex()}")
@@ -867,7 +889,7 @@ def approve_token(contract: Contract, amount: int):
     print("Approve transaction mined.")
 ```
 
-[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) 會等待直到交易被打包。如果需要，它會傳回交易收據。
+[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) 會等待直到交易被挖出。如果需要，它會回傳收據。
 
 ```python
 SELL_PARAMS = {
@@ -892,7 +914,7 @@ def make_buy_params(quote: Quote) -> dict:
     }
 ```
 
-與 `SELL_PARAMS` 相反，買入參數可能會改變。輸入金額是 1 WETH 的成本，可從 `quote` 中取得。
+與 `SELL_PARAMS` 相反，買入參數可以改變。輸入金額是 1 WETH 的成本，如 `quote` 中所提供。
 
 ```python
 def buy(quote: Quote):
@@ -917,7 +939,7 @@ def sell():
     print("Sell transaction mined.")
 ```
 
-`buy()` 和 `sell()` 函式幾乎完全相同。首先我們為 `SwapRouter` 授權足夠的額度，然後我們使用正確的路徑和金額來呼叫它。
+`buy()` 和 `sell()` 函式幾乎完全相同。首先，我們為 `SwapRouter` 授權足夠的授權額度，然後我們使用正確的路徑和金額來呼叫它。
 
 ```python
 def balances():
@@ -945,7 +967,7 @@ print("Account balances after trade:")
 balances()
 ```
 
-此代理目前只會執行一次。不過，你可以將其變更為持續執行，方法是透過 [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) 執行它，或者將第 368-400 行包裝在迴圈中，並使用 [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) 等待直到下一個週期的時間到來。
+這個代理目前只能運作一次。然而，你可以將其變更為持續運作，方法是從 [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) 執行它，或者將第 368-397 行包裝在一個迴圈中，並使用 [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) 等待直到下一個週期的時間到來。
 
 ## 可能的改進 {#improvements}
 
@@ -961,9 +983,9 @@ balances()
 
 ### 如果你想對你的交易策略保密怎麼辦？ {#secret}
 
-AI 供應商可以看到你發送給他們 LLM 的查詢，這可能會暴露你用代理開發的天才交易系統。太多人使用的交易系統是毫無價值的，因為當你想買入時，太多人也想買入（價格就會上漲），而當你想賣出時，太多人也想賣出（價格就會下跌）。
+AI 供應商可以看到你發送給他們 LLM 的查詢，這可能會暴露你用代理開發的天才交易系統。太多人使用的交易系統是毫無價值的，因為當你想買入時，太多人也試圖買入（導致價格上漲），而當你想賣出時，太多人也試圖賣出（導致價格下跌）。
 
-你可以在本地端執行 LLM，例如使用 [LM-Studio](https://lmstudio.ai/)，以避免這個問題。
+你可以在本機執行 LLM，例如使用 [llama.cpp](https://github.com/ggml-org/llama.cpp) 的 `llama-server`，以避免這個問題。它提供了一個相容於 OpenAI 的端點，因此你只需要設定 `OPENAI_BASE_URL` 和模型名稱，如[與 LLM 互動](#interface-llm)中所述。
 
 ### 從 AI 機器人到 AI 代理 {#bot-to-agent}
 

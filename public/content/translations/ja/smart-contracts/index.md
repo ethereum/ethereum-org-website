@@ -1,7 +1,7 @@
 ---
-title: スマート・コントラクトの紹介
+title: "スマート・コントラクトの紹介"
 metaTitle: "スマート・コントラクト: 概要とメリット"
-description: スマート・コントラクトの非技術的な紹介
+description: "スマート・コントラクトとは？イーサリアム上で実行され、仲介者なしでDeFi、NFT、DAOなどのアプリを動かすプログラムについての非技術的な入門です。"
 lang: ja
 ---
 
@@ -71,7 +71,7 @@ Finematicsによるスマート・コントラクトの解説をご覧くださ�
 
 - [ステーブルコイン](/stablecoins/)
 - [ユニークなデジタル資産の作成と配布](/nft/)
-- [自動化されたオープンな通貨取引所](/get-eth/#dex)
+- [自動化されたオープンな通貨取引所](/defi/#swaps)
 - [分散型ゲーム](/apps/categories/gaming)
 - [自動的に支払いが行われる保険契約](https://etherisc.com/)
 - [カスタマイズされた相互運用可能な通貨を作成できる標準](/developers/docs/standards/tokens/)

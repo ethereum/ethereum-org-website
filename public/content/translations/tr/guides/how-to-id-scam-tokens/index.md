@@ -1,6 +1,6 @@
 ---
-title: Dolandırıcı token'lar nasıl tespit edilir
-description: Dolandırıcı token'ları, kendilerini nasıl meşru gösterdiklerini ve onlardan nasıl kaçınılacağını anlamak.
+title: "Dolandırıcı token'lar nasıl tespit edilir"
+description: "Dolandırıcı token'ları, kendilerini nasıl meşru gösterdiklerini ve onlardan nasıl kaçınılacağını anlamak."
 lang: tr
 ---
 
@@ -14,7 +14,7 @@ Sizi kandırmalarının muhtemel iki yolu vardır:
 Dolandırıcı Token'ların ne olduğunu ve nasıl tespit edileceğini göstermek için bir örneğe bakacağız: [`wARB`](https://eth.blockscout.com/token/0xB047c8032b99841713b8E3872F06cF32beb27b82). Bu Token, meşru [`ARB`](https://eth.blockscout.com/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1) Token'ı gibi görünmeye çalışır.
 
 <ExpandableCard
-title="What is ARB?"
+title="ARB nedir?"
 contentPreview=''>
 
 Arbitrum, [iyimser toplamalar (optimistic rollups)](/developers/docs/scaling/optimistic-rollups/) geliştiren ve yöneten bir organizasyondur. Başlangıçta Arbitrum kâr amacı güden bir şirket olarak organize edilmişti, ancak daha sonra merkeziyetsiz olmak için adımlar attı. Bu sürecin bir parçası olarak, ticareti yapılabilir bir [yönetişim token'ı](/dao/#token-based-membership) çıkardılar.
@@ -22,7 +22,7 @@ Arbitrum, [iyimser toplamalar (optimistic rollups)](/developers/docs/scaling/opt
 </ExpandableCard>
 
 <ExpandableCard
-title="Why is the scam token called wARB?"
+title="Dolandırıcı token'a neden wARB deniyor?"
 contentPreview=''>
 
 Ethereum'da, bir varlık ERC-20 uyumlu olmadığında, adının "w" ile başladığı "sarılmış" (wrapped) bir versiyonunu oluşturduğumuz bir gelenek vardır. Örneğin, Bitcoin için wBTC ve <a href="https://cointelegraph.com/news/what-is-wrapped-ethereum-weth-and-how-does-it-work">Ether için wETH</a> vardır.
@@ -36,7 +36,7 @@ Zaten Ethereum'da bulunan bir ERC-20 Token'ının sarılmış bir versiyonunu ol
 Ethereum'un tüm amacı merkeziyetsizliktir. Bu, varlıklarınıza el koyabilecek veya bir akıllı sözleşme dağıtmanızı engelleyebilecek merkezi bir otorite olmadığı anlamına gelir. Ancak bu aynı zamanda dolandırıcıların diledikleri herhangi bir akıllı sözleşmeyi dağıtabilecekleri anlamına da gelir.
 
 <ExpandableCard
-title="What are smart contracts?"
+title="Akıllı sözleşmeler nedir?"
 contentPreview=''>
 
 [Akıllı sözleşmeler](/developers/docs/smart-contracts/), Ethereum Blokzinciri üzerinde çalışan programlardır. Örneğin her ERC-20 Token'ı, bir akıllı sözleşme olarak uygulanır.
@@ -73,17 +73,17 @@ Bundan kaçınmak için en iyi uygulama, ziyaret ettiğiniz sitelerin URL'sini d
 
 Dolandırıcı Token'ların genellikle çok küçük likidite havuzları vardır (eğer varsa), çünkü dolandırıcılar gerçek varlıkları riske atmak istemezler. Örneğin, `ARB`/`ETH` Uniswap havuzu yaklaşık bir milyon dolar tutar ([güncel değer için buraya bakın](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) ve küçük bir miktar almak veya satmak fiyatı değiştirmeyecektir:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Meşru bir Token satın alma](./uniswap-real.png)
 
 Ancak dolandırıcı Token `wARB`'yi satın almaya çalıştığınızda, çok küçük bir satın alma işlemi bile fiyatı %90'ın üzerinde değiştirecektir:
 
-![Buying a scam token](./uniswap-scam.png)
+![Dolandırıcı bir Token satın alma](./uniswap-scam.png)
 
 Bu, `wARB`'nin meşru bir Token olma ihtimalinin düşük olduğunu bize gösteren başka bir kanıttır.
 
 3. **Etherscan'e bakın**. Birçok dolandırıcı Token topluluk tarafından halihazırda tespit edilmiş ve bildirilmiştir. Bu tür Token'lar [Etherscan'de işaretlenmiştir](https://info.etherscan.com/etherscan-token-reputation/). Etherscan yetkili bir doğruluk kaynağı olmasa da (meşruiyet için yetkili bir kaynak olamaması merkeziyetsiz ağların doğasıdır), Etherscan tarafından dolandırıcılık olarak tanımlanan Token'ların dolandırıcı olma ihtimali yüksektir.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan'de dolandırıcı Token](./etherscan-scam.png)
 
 ## Sonuç {#conclusion}
 

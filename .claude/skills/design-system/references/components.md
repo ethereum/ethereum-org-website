@@ -2,8 +2,6 @@
 
 Reference for the components in `src/components/ui/` and notable feature components. For the "which import wins" decision tree, see `canonical-imports.md`. For confusion landmines, see `gotchas.md`.
 
-> **STATUS**: This document is the skeleton. Sections marked TODO need their canonical-usage examples filled in during the next pass.
-
 ## Conventions
 
 Each entry has:
@@ -51,6 +49,14 @@ ALL anchor tags. Auto-detects external (new tab + sr-only "(opens in new tab)"),
 
 `"use client"` because of `usePathname` and tracking.
 
+### `ArrowNext` / `ArrowPrev` (`ui/arrow`)
+
+```tsx
+import { ArrowNext, ArrowPrev } from "@/components/ui/arrow"
+```
+
+RTL-aware Lucide `ArrowRight`/`ArrowLeft` wrappers (bake in `rtl:-scale-x-100`). Use for directional "forward/back" arrows -- `LinkWithArrow` and `CardLinkFake`'s `withForwardArrow` both render `ArrowNext`. Chevron equivalents: `ChevronNext`/`ChevronPrev` from `@/components/Chevron`.
+
 ## Cards & Containers
 
 ### `Card` (+ parts)
@@ -59,76 +65,25 @@ ALL anchor tags. Auto-detects external (new tab + sr-only "(opens in new tab)"),
 import {
   Card,
   CardBanner,
+  CardButtonFake,
   CardContent,
   CardEmoji,
   CardFooter,
   CardHeader,
+  CardIconContainer,
+  CardLinkFake,
   CardParagraph,
   CardTitle,
 } from "@/components/ui/card"
 ```
 
-The canonical card primitive. **Driven by CSS variables set on `Card`** (`--card-pad`, `--content-space`, `--banner-radius`) so children respond automatically when you change a parent variant. `Card` with `href` automatically wraps in `BaseLink` and adds a `group/link` class so descendants can react to card-level hover/focus.
+The canonical card primitive, driven by CSS variables set on `Card` (`--card-pad`, `--content-space`, `--banner-radius`). **Pick variants, don't reach for `className`** -- a padding/background/radius/text override via `className` means the variant matrix is missing a case. The full system (anatomy, interaction rules, every part's variants, checklist) lives in **`card-walkthrough.md`** -- read that for any card work. Quick facts:
 
-**Core principle**: pick variants, don't reach for `className`. If you're tempted to override padding, spacing, background, border-radius, or text color via `className`, the variant matrix is probably missing a case — add the variant in `card.tsx` instead. See `card-walkthrough.md` for the full guide.
-
-```tsx
-<Card href="/x" variant="base" size="base">
-  <CardHeader>
-    <CardBanner background="accent-a">
-      <Image src="..." alt="..." />
-    </CardBanner>
-  </CardHeader>
-  <CardContent>
-    <CardTitle>Title</CardTitle>
-    <CardParagraph>Description</CardParagraph>
-  </CardContent>
-  <CardFooter>
-    <ButtonLink href="...">CTA</ButtonLink>
-  </CardFooter>
-</Card>
-```
-
-**`Card` variants**:
-
-- `variant`: `base` (default, `bg-background-highlight` grey) | `nested` (`bg-background`, use when inside a colored section) | `ghost` (no bg; auto-widens `--banner-radius` for edge-to-edge banners) | `header-bar` (highlight only on the header, bordered card, header laid out as an icon+text row with bottom border — all baked in, just drop a `CardHeader` inside).
-- `size`: `lg | base (default) | md | sm | xs`. Controls `--card-pad` (between/around parts) and `--content-space` (within `CardContent`). `xs` = zero padding for edge-to-edge banner imagery.
-- `href`: pass to wrap in `BaseLink` and get whole-card-clickable behavior with `group/link` propagation.
+- `variant`: `base` (default grey) | `nested` (for colored sections) | `ghost` (no bg) | `header-bar` (highlight header row, bordered card).
+- `size`: `lg | base (default) | md | sm | xs` -- controls `--card-pad` / `--content-space`; `xs` = zero padding for edge-to-edge banners.
+- `href` makes the whole card the link and auto-applies the hover affordance + lift; the footer CTA is then `CardButtonFake`/`CardLinkFake`, never a real `Button`/`ButtonLink` (nested-anchor invalid HTML).
 - Card is always vertical (`flex flex-col`); there is no `orientation` variant.
-
-**`CardHeader`**: no own variants. The parent `Card variant="header-bar"` applies the row layout / bottom border to descendant headers automatically.
-
-**`CardContent` variants**:
-
-- `spacing` (optional override): `lg | md | sm | xs`. Replaces `--content-space` locally when the body needs a different rhythm from the card-level `size`. Omit to inherit.
-- Expands to fill height (`flex-1`) so `CardFooter` pushes to the bottom and footers align across cards of varying content.
-- Default text color is `text-body-medium`; `CardTitle` and `<strong>` re-assert `text-body`. Don't set per-paragraph colors.
-
-**`CardFooter` variants**:
-
-- `buttons`: `full (default)` stretches buttons/ButtonLinks to full width with centered text | `compact` sizes them to fit | `inherit` opts out so children render at intrinsic width.
-
-**`CardBanner` variants**:
-
-- `background`: `body (default)` | `accent-a` | `accent-b` | `accent-c` | `primary` | `none`. `none` only when the image won't cover the full rectangle.
-- `size`: `full | lg | base (default) | sm | thumbnail-lg | thumbnail`. Use these instead of `className="h-..."` to stay on-rhythm. `thumbnail-lg` is a 128px square; `thumbnail` is 64px — both `shrink-0` for small logo/icon placements.
-- `fit`: `cover (default) | contain`. With `fit="contain"` and a single `<Image>` child, the banner auto-clones the image as a blurred backdrop. Two children breaks the magic.
-- `zoom`: `true (default) | false`. Controls hover zoom propagation from a parent `group/link`.
-- Placement: inside `CardHeader` for padded; as a direct child of `Card` (pair with `Card size="xs"` or `variant="ghost"`) for edge-to-edge.
-
-**`CardTitle` variants**:
-
-- `variant`: `semibold | bold (default) | black`.
-- `spacing` (gap before a following `CardParagraph` only): `quarter (default) | none | inherit`. Uses `:has(+...)` selector.
-- **`asChild`**: required when `<h3>` would break the document's heading outline. Pass your own semantic tag inside.
-
-**`CardParagraph` variants**:
-
-- `size`: omit (16px / `text-body-medium`) | `sm` (14px). Avoid other sizes.
-- `variant`: `uppercase | subtitle`.
-- `textColor="body"`: re-assert base body color (rare; inherits correctly by default).
-
-**`CardEmoji`**: wraps `<Emoji text=":rocket:" />` in a fixed-size `div` to prevent layout shift on client-side hydration. Typically lives in `CardHeader`.
+- `CardIconContainer` (Lucide icon) is preferred over `CardEmoji` for new/refactored cards.
 
 ### `Grid`
 
@@ -153,10 +108,10 @@ Responsive grid for laying out a collection of items (cards, tiles, badges). Ren
 **`Grid` variants**:
 
 - `columns`: `2`–`12` (default `4`). Max column count at full width; maps to a static `grid-cols-auto-N` class.
-- `size`: `small (7rem) | narrow (12rem) | base (18rem, default) | wide (22rem) | wider (26rem)`. The **min item width** (`--grid-item-min`) — the floor an item shrinks to before a column drops, and so the fold-aggressiveness lever. Pick by item shape: `small` for badges, `base` for standard content cards, `wide`/`wider` for horizontal items like callouts. Larger sizes wrap sooner; keep `columns` small enough that N items of the chosen width fit (min ≤ container/N).
+- `size`: `small (7rem) | narrow (12rem) | slim (15rem) | base (18rem, default) | wide (22rem) | wider (26rem)`. The **min item width** (`--grid-item-min`) — the floor an item shrinks to before a column drops, and so the fold-aggressiveness lever. Pick by item shape: `small` for badges, `slim` for cards that should fold straight to one column on phones instead of orphaning a card in a two-column row, `base` for standard content cards, `wide`/`wider` for horizontal items like callouts. Larger sizes wrap sooner; keep `columns` small enough that N items of the chosen width fit (min ≤ container/N).
 - `fit`: `boolean` (auto-fill mode only). Default keeps empty tracks (`auto-fill`); `fit` collapses them (`auto-fit`) so a partially-filled row stretches to fill the width.
 - `balanced`: `2 | 4`. A fixed, deterministic **breakpoint** reflow (overrides `columns` via `!important`; `size`/`fit` inert). `balanced={4}` → `4 → 2×2 → 1`, never an orphan 3-up row (which auto-fill produces); `balanced={2}` → `2 → 1` at `md`, a breakpoint-driven alternative to `columns={2}` (which folds by content width). Both fold `1 → 2` at `md`. Use with a **fixed set** of that many items (or a multiple).
-- Applies `gap-4`. `className` is spread last, so override the gap (or `--grid-item-min` / `--grid-repeat`) per call site only when genuinely needed.
+- Applies `gap-4`. `className` is spread last, so override the gap (or `--grid-item-min` / `--grid-repeat`) per call site only when genuinely needed. **If you override the gap, mirror it in `--grid-gap`** (e.g. `gap-x-8 [--grid-gap:--spacing(8)]`): the `grid-cols-auto-*` fold math assumes the gutter via `var(--grid-gap, 1rem)`, and with a wider real gap the even-share term is computed against the wrong gutter -- a second column may **never** form.
 
 ### `Section`
 
@@ -199,7 +154,7 @@ Layout primitives.
 `Stack` supports a `separator` prop that clones a separator element between children:
 
 ```tsx
-<Stack separator={<Divider />}>{items}</Stack>
+<Stack separator={<HR />}>{items}</Stack>
 ```
 
 ### `LinkBox` / `LinkOverlay`
@@ -322,6 +277,15 @@ import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 
 Bare hover-only Radix tooltip. Used only inside `@/components/Tooltip`. Use `@/components/Tooltip` instead.
 
+#### Floating surfaces (Popover, Tooltip) -- the `popover-outline` utility + `nested`
+
+Both `PopoverContent` and `TooltipContent` share the `popover-outline` utility (`src/styles/utilities.css`) for their border + elevation. It exists because a plain CSS `border` traces only the content box and **severs the Radix `Arrow`** (a separate SVG outside the box). `popover-outline` instead draws the 1px themed border *and* the lift as a stack of `drop-shadow()` filters, which follow the box + arrow as one shape.
+
+- **Don't add `border`/`box-shadow` back.** Depth must stay inside the same `filter` -- a `box-shadow` halo becomes the filter's input and the border drop-shadows would trace the faded halo edge and vanish. Adjust elevation by editing the utility, not the call site.
+- **No `overflow-hidden` on the content** -- it clips the Arrow.
+- **Shadow color is themed** via `hsla(var(--body), var(--shadow-opacity))`; `--shadow-opacity` (`0.1` light / `0.15` dark) is set inside the utility, so in dark mode the lift is a light halo by design, not a bug.
+- **`nested` prop** (both components, and `@/components/Tooltip`): swaps the surface + arrow fill from `bg-background-highlight` to the base `bg-background`. Pass it when the floating surface opens over a container that is itself `bg-background-highlight` (e.g. a wallet table row on hover) and would otherwise blend in.
+
 ### `DropdownMenu`
 
 ```tsx
@@ -329,6 +293,8 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, ... } from "@/c
 ```
 
 Many subparts. Note: this file currently uses several stale shadcn class names that don't resolve in this project's tokens (see `gotchas.md`).
+
+`DropdownMenuContent` is capped to `--radix-dropdown-menu-content-available-height` and scrolls (`overflow-y-auto`) by default, so long menus never overflow off-screen on short displays -- don't hand-roll `max-h`/`overflow` on the consumer. Pass `scrollAffordance` for the up/down chevron + fade indicators (instead of a native scrollbar) when content is clipped; the affordance logic lives in `ui/dropdown-menu-scroll-area.tsx`. `ButtonDropdown` is the reference consumer.
 
 ### `Select`
 
@@ -356,13 +322,7 @@ import { Input } from "@/components/ui/input"
 
 **Props**: `size: md | sm`, `hasError: boolean`. (Default omits `size` from `InputHTMLAttributes` to free the prop.)
 
-### `Textarea`
-
-```tsx
-import { Textarea } from "@/components/ui/textarea"
-```
-
-Same shape as `Input`.
+> There is no `Textarea` -- it was removed with zero consumers. Re-add the stock shadcn primitive if a multi-line input is ever needed.
 
 ### `Checkbox` / `Switch`
 
@@ -390,6 +350,25 @@ Big variant matrix.
 **`status`**: `normal | tag | success | error | warning | update | accent-a | accent-b | accent-c | primary | tag-green | tag-yellow | tag-red`
 **`variant`**: `subtle | high-contrast | solid | outline`
 **`size`**: `small | medium`
+
+### `TagFilter`
+
+```tsx
+import TagFilter from "@/components/ui/tag-filter"
+```
+
+Controlled, presentational multi-select chip filter built on `TagButton` -- a wrapping chip row with an optional show-more/show-less expander. **Reach for this instead of hand-rolling a `TagButton` row** whenever a page filters a list by tags. Selection and match semantics (AND vs OR) live in the parent; the component only renders chips and reports toggles.
+
+```tsx
+<TagFilter
+  tags={getTagCounts(items, (i) => i.tags)} // [name, count][], caller pre-sorts/filters
+  value={selectedTags}
+  onChange={setSelectedTags}
+  defaultVisible={12} // chips before the expander; selected-but-hidden tags stay pinned-visible
+/>
+```
+
+**Props**: `tags` (`[name, count][]`, rendered as-is), `value` / `onChange` (controlled), `defaultVisible` (cutoff; omit to show all), `showCount` (default `true`, formats via `numberFormat(locale)`), `className`. Pair with `getTagCounts` from `@/lib/utils/tags` to build count-descending entries from any item list.
 
 ### `Alert`
 
@@ -445,8 +424,8 @@ Notice/callout primitive. Covers both inline article callouts and the full-bleed
 - `AlertContent` -- wraps the body (flex column, takes remaining width)
 - `AlertTitle` -- bold standard-font-size lead-in line for an alert. Renders `<p>` (not a heading -- changed from `<h6>` to avoid jumping heading levels in flow content); `asChild` available for `Slot`. **Use this whenever an alert needs a bold opening line** -- don't roll your own `<p><strong>...</strong></p>`.
 - `AlertDescription` -- prose container for the alert body. Handles paragraph spacing internally (first `<p>` has `mt-0`, last has `mb-0`, others have `mb-4`). **Wrap body paragraphs in this** -- don't apply your own `mt-`/`mb-` classes to paragraphs inside an Alert.
-- `AlertEmoji` -- emoji glyph aligned to start
-- `AlertIcon` -- Lucide-style SVG slot (inherits variant's text color)
+- `AlertEmoji` -- **deprecated**: emoji glyph aligned to start. Alert glyphs are moving to Lucide icons; use `AlertIcon` for new content
+- `AlertIcon` -- Lucide-style SVG slot (inherits variant's text color). Child SVG is 24px; `size="lg"` (40px) and `size="xl"` (48px) scale it up -- use the variant, not a `[&>svg]:size-*` override
 - `AlertCloseButton` -- dismiss button (`<X />`)
 
 **Anti-pattern**: don't manually compose a bold-lead-in-plus-body shape with inline `<strong>` and margin classes:
@@ -473,7 +452,7 @@ Notice/callout primitive. Covers both inline article callouts and the full-bleed
 
 The sub-components handle font weight, color, and paragraph spacing -- callers shouldn't be adding `mt-`/`mb-`/`font-bold` to paragraphs inside an Alert.
 
-**Migration**: `BannerNotification` was absorbed in May 2026 -- replace any lingering `<BannerNotification shouldShow>...` with `<Alert variant="banner">...`. The standalone `BugBountyBanner` wrapper was removed in the same pass; inline `<Alert variant="banner">` at the call site.
+**Migration**: `BannerNotification` and `BugBountyBanner` no longer exist -- replace any lingering import with `<Alert variant="banner">` (recipe in `cleanup-playbook.md`).
 
 ### `Avatar`
 
@@ -516,7 +495,7 @@ import {
 } from "@/components/ui/accordion"
 ```
 
-Custom chevron rotation, RTL `dir(rtl)` variant included.
+Custom chevron rotation, RTL `dir(rtl)` variant included. `AccordionTrigger` renders the heading around its button: `headingLevel` (`h2`/`h3`/`h4`, default `h3`) and `headingId` (stable anchor). Only the title goes inside -- see `a11y.md`.
 
 ### `Breadcrumb`
 
@@ -568,13 +547,25 @@ import Spinner from "@/components/ui/spinner"
 
 Wraps `Loader2` from Lucide.
 
-### `Divider` (deprecation track)
+### `HR` (and the deprecated `Divider`)
 
 ```tsx
-import Divider from "@/components/ui/divider"
+import HR from "@/components/ui/hr" // default export
 ```
 
-Project-specific look: `my-16 h-1 w-[10%] bg-primary-high-contrast` purple bar. **Largely deprecated in current usage.** For visual section separation, prefer a border (`border-t border-border` on a subsequent element) over rendering a `<Divider />`. Don't introduce new `Divider` usage; existing uses can be left until a deliberate cleanup.
+The canonical horizontal rule, also wired as the `hr` MDX element. Always carries `my-space-3x` vertical rhythm. Default (no props) is a plain full-width rule. Two optional axes:
+
+- **`variant`**: `narrow` -- the short legacy purple bar (`h-1 w-1/10 bg-primary-high-contrast`). **Deprecated direction** (per design); it exists only to back the `Divider` wrapper. Don't reach for it in new work -- a plain `<HR />` is the going-forward separator.
+- **`position`**: `indent` -- insets both sides by the responsive `page` padding token via `mx-page` (`--spacing-page`, the same `--page-pad` used for page gutters). Use margin (`mx-`), not padding (`px-`): a default `HR` renders its line as the top border, which spans the full border-box and ignores padding -- only margin shortens it. Only for a full-bleed `HR`; skip it when the rule already sits inside a padded section (e.g. a `px-page` `Section`), or you'll double the gutter.
+
+```tsx
+<HR />               // plain full-width rule
+<HR position="indent" /> // inset on both sides by the page gutter
+```
+
+**`Divider` is deprecated** -- a thin `forwardRef` wrapper that renders `<HR variant="narrow" />`, kept only for backward compatibility and exported (named) from the same file: `import { Divider } from "@/components/ui/hr"`. Don't introduce new `Divider` usage; reach for `HR` directly. For plain section separation, a border on a following element (`border-t border-border`) is still lighter than rendering a rule.
+
+> The old `@/components/ui/divider` file is gone -- both `HR` and `Divider` live in `@/components/ui/hr`. Siblings: `Blockquote` (`@/components/ui/blockquote`) and `KBD` (`@/components/ui/kbd`), both default exports wired as the `blockquote` / `kbd` MDX elements.
 
 ### `Table`
 
@@ -616,6 +607,8 @@ import {
 
 CSS-var driven (`--edge-spacing`, `--edge-mask-size`, `--edge-overflow-y-pad`). Mask fade only at `2xl+`.
 
+`--edge-spacing` defaults to `1rem` (`md:2rem`) so it tracks `px-page`. On the standard model — `px-page` on `<main>`, page content sitting in that padded column — the negative-margin breakout lands flush with the page padding and needs **no override**. Don't reach for a flat `[--edge-spacing:Nrem]`: if it exceeds the surrounding horizontal padding at any breakpoint (e.g. `2rem` while mobile `px-page` is `1rem`), the breakout overshoots and the page scrolls horizontally. Override it only for a genuine exception where the surrounding padding really differs from `px-page`.
+
 ### `Swiper` (deprecation track)
 
 ```tsx
@@ -624,6 +617,8 @@ import { Swiper, ... } from "@/components/ui/swiper"
 ```
 
 `"use client"`, wraps swiper.js. On the deprecation track. Migrate existing consumers to `EdgeScrollContainer`.
+
+**i18n requirement:** `Swiper` binds `useTranslations("component-swiper")` for its a11y slide announcements. Every page that renders one must ship that namespace to the client — register the route in `src/lib/utils/translations.ts` (`EXACT_PATH_ADDITIONAL_NAMESPACES` / `PREFIX_PATH_ADDITIONAL_NAMESPACES`) or add `"component-swiper"` to the page's `pick()` for its `I18nProvider`. Missing it means screen readers announce raw key tails (`swiper-next-slide`). Currently registered: `/` (hand-pick), `/developers/` (scoped providers), `/start/`, `/10years/`, `/apps/`.
 
 ### `List` / `OrderedList` / `UnorderedList` / `ListItem`
 
@@ -662,7 +657,7 @@ import { Chart, ... } from "@/components/ui/chart"
 
 Recharts wrapper.
 
-> Has the lone remaining `value.toLocaleString()` in `src/` (line 241). Replace with `numberFormat()` when touching this file.
+> Has the lone remaining `value.toLocaleString()` in `src/` (in its tooltip formatter). Replace with `numberFormat()` when touching this file.
 
 ### `Collapsible`
 
@@ -712,28 +707,20 @@ For prominent numeric displays (e.g., "$3000" prize amounts, statistics). Don't 
 ### Heroes -- `@/components/Hero`
 
 ```tsx
-import { HomeHero, HubHero, MdxHero, PageHero } from "@/components/Hero"
+import { HomeHero, HubHero, PageHero } from "@/components/Hero"
 ```
 
-See `canonical-imports.md` for selection.
+See `canonical-imports.md` for selection. (The former `MdxHero` was removed -- use `PageHero` text-only with `variant="no-divider"`.)
 
 ### Banner-named components
 
-The `Banners/` subdirectory was removed in May 2026. `BannerNotification` is now `<Alert variant="banner">`; the standalone `BugBountyBanner` wrapper was deleted (inline `<Alert variant="banner">` at call sites).
-
-The remaining `*Banner*`-named files at the root of `src/components/` are:
+The `Banners/` subdirectory is gone (`BannerNotification` -> `<Alert variant="banner">`). The remaining `*Banner*`-named files at the root of `src/components/`:
 
 - `EnvWarningBanner` -- exemplary thin wrap of `<Alert variant="warning">`
-- `TranslationBanner` -- floating Arabic/Urdu translation feedback CTA; still a raw `<aside>` (deprecation candidate -- could be migrated to `<Alert variant="banner">` next time it's touched)
-- (The legacy `Callout` / `CalloutBanner` / `CalloutSSR` / `CalloutBannerSSR` files at the root of `src/components/` were unified into `@/components/ui/callout` — see `canonical-imports.md` and `callout-walkthrough.md`. Unrelated to the top-of-page ribbon.)
+- `TranslationBanner` -- floating Arabic/Urdu translation feedback CTA; still a raw `<aside>` (deprecation candidate -- migrate to `<Alert variant="banner">` next time it's touched)
+- The legacy root-level `Callout*` files were unified into `@/components/ui/callout` (see `callout-walkthrough.md`); unrelated to the top-of-page ribbon.
 
-### `Faq`
-
-```tsx
-import { Faq, FaqContent, FaqItem, FaqTrigger } from "@/components/Faq"
-```
-
-Compositional FAQ primitive. Stories exist; ready for use in pages that need an expandable Q&A list.
+> There is no `Faq` component -- for an expandable Q&A list, reach for `ExpandableCard` (`@/components/ExpandableCard`).
 
 ### `MdComponents`
 
@@ -744,6 +731,16 @@ import { MdComponents } from "@/components/MdComponents"
 
 The shortcode registry for markdown content. To add a markdown shortcode, add the component to `MdComponents`.
 
+### `MarkdownVideo` (markdown clips)
+
+Renders `![](./x.mp4)` in markdown content (reached via `MarkdownImage`; not imported in app code) — the modern GIF replacement: silent, looping, plays only while on-screen, no autoplay under `prefers-reduced-motion`.
+
+**Playback controls are always visible** so any user can stop the looping motion (WCAG 2.2.2) — a clip that loops past 5s needs a pause affordance, not one gated on `prefers-reduced-motion`. A user pause is latched in a ref and suppresses the in-view autoplay branch, otherwise scrolling away and back restarts the clip they just stopped. PiP/cast/download are turned off (`controlsList`, `disablePictureInPicture`, `disableRemotePlayback`) to keep the control surface minimal on decorative clips. Keep `preload="metadata"`: these clips are offscreen-gated by design, and `auto` downloads every clip on the page in full at load.
+
+**Sizing convention**: an optional `#WxH` fragment on the markdown src declares the clip's intrinsic dimensions — `![](./demo.mp4#800x400)` — and sizes the box to the clip's own aspect ratio (landscape fills the content width; taller-than-wide is height-capped). Without it, a fixed 16:9 box (9:16 via the `-portrait` filename suffix) letterboxes the clip with `object-contain`.
+
+Use the fragment for any off-ratio clip — screen captures usually are. It's presentation metadata only: browsers strip fragments before requesting, so the asset URL stays canonical (one CDN/browser cache entry, no file renames) and references without it — e.g. not-yet-repropagated translations — still play in the default box. **Never rename a video asset to encode metadata.** Implementation notes: `rehypeImg` and `MarkdownImage` strip the fragment before extension checks (an mp4 falling into the image path makes `image-size` throw at build); `MarkdownVideo` sets `width`/`height` attributes plus explicit CSS `aspect-ratio` because the attribute→ratio mapping is unreliable on `<video>` and `h-auto` overrides the height attribute — together they reserve the box before video metadata loads (no CLS).
+
 ## Components NOT to Use
 
 ### Legacy / deprecated
@@ -751,6 +748,12 @@ The shortcode registry for markdown content. To add a markdown shortcode, add th
 - `@/components/PageHero` (old default export) -- the canonical `PageHero` is a named export from `@/components/Hero`.
 - `@/hooks/useColorModeValue` -- Chakra leftover; use Tailwind `dark:` variant
 
+### Removed with zero consumers (restorable from git history)
+
+Deleted after verifying zero consumers; listed so a future search finds the removal rather than assuming the component never existed: `Faq/` (prefer `ExpandableCard`), `ui/textarea.tsx`, `CodeModal.tsx`, `GitStars.tsx`, `IntersectionObserverReveal.tsx`, `StatErrorMessage.tsx`, `UpgradeTableOfContents.tsx`, `ScrollDepthTracker.tsx`.
+
+`src/components/AB/` looks equally orphaned but is **kept deliberately** -- zero consumers is the normal state between experiments. See `docs/ab-testing.md`.
+
 ### Markdown shortcode wrapper
 
-- `@/components/MarkdownCard` -- backs the `<Card>` markdown shortcode (registered in `MdComponents`). Composes the `@/components/ui/card` primitives with an MDX-friendly prop shape (`emoji`, `title`, `description`, `ctaLabel`, `href`). Importing it from app code is allowed but rare — most app-code cards should compose the primitives directly from `@/components/ui/card`.
+- `@/components/MarkdownCard` -- backs the `<Card>` markdown shortcode (registered in `MdComponents`). Composes the `@/components/ui/card` primitives with an MDX-friendly prop shape (`emoji` _or_ `icon` (mutually exclusive; prefer a Lucide `icon`), `title`, `description`, `ctaLabel`, `href`). Importing it from app code is allowed but rare — most app-code cards should compose the primitives directly from `@/components/ui/card`.

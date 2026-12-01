@@ -56,9 +56,10 @@ lang: hi
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code के लिए इथेरियम Solidity भाषा
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat टीम द्वारा Solidity और Hardhat समर्थन
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier का उपयोग करने वाला कोड फ़ॉर्मेटर
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc और Foundry द्वारा संचालित तेज़ Solidity लैंग्वेज सर्वर
 
 ## आगे की सामग्री {#further-reading}
 
-- [इथेरियम IDE](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- Alchemy की इथेरियम IDE की सूची_
+- [इथेरियम IDE](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- Alchemy की इथेरियम IDE की सूची_
 
 _क्या आप किसी ऐसे सामुदायिक संसाधन के बारे में जानते हैं जिसने आपकी मदद की हो? इस पेज को संपादित करें और इसे जोड़ें!_

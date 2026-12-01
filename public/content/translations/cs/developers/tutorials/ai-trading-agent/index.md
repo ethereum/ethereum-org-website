@@ -46,7 +46,9 @@ Existuje [mnoho decentralizovaných burz (DEX)](/apps/categories/defi/), které 
 
 ### OpenAI {#openai}
 
-Jako velký jazykový model (LLM) jsem pro začátek zvolil [OpenAI](https://openai.com/). Ke spuštění aplikace v tomto tutoriálu si budete muset zaplatit přístup k API. Minimální platba 5 dolarů je více než dostačující.
+Pro velký jazykový model jsem se rozhodl začít s [OpenAI](https://openai.com/). Ke spuštění aplikace v tomto tutoriálu budete muset zaplatit za přístup k API. Minimální platba 5 $ je více než dostačující.
+
+Knihovna OpenAI pro Python dokáže komunikovat i s jakýmkoli jiným koncovým bodem kompatibilním s OpenAI, včetně modelu, který běží na vašem vlastním počítači. V části [Propojení s LLM](#interface-llm) najdete informace o tom, jak ji nasměrovat jinam.
 
 ## Vývoj krok za krokem {#step-by-step}
 
@@ -219,7 +221,7 @@ Kdybychom uměli číst budoucnost, nepotřebovali bychom k obchodování AI.
         sqrt_price_x96 = Decimal(self.contract.functions.slot0().call(block_identifier=block)[0])
 ```
 
-Syntaxe pro volání funkce na EVM z Web3 je následující: `<contract object>.functions.<function name>().call(<parameters>)`. Parametry mohou být parametry funkce EVM (pokud nějaké jsou; zde nejsou) nebo [pojmenované parametry](https://en.wikipedia.org/wiki/Named_parameter) pro úpravu chování blockchainu. Zde používáme jeden, `block_identifier`, k určení [čísla bloku](/developers/docs/apis/json-rpc/#default-block), ve kterém chceme funkci spustit.
+Syntaxe pro volání funkce na EVM z Web3 je následující: `<contract object>.functions.<function name>().call(<parameters>)`. Parametry mohou být parametry funkce EVM (pokud nějaké jsou; zde nejsou) nebo [pojmenované parametry](https://en.wikipedia.org/wiki/Named_parameter) pro úpravu chování blockchainu. Zde používáme jeden, `block_identifier`, k určení [čísla bloku](/developers/docs/apis/json-rpc/#block-parameter), ve kterém chceme funkci spustit.
 
 Výsledkem je [tato struktura ve formě pole](https://github.com/Uniswap/v3-core/blob/main/contracts/UniswapV3Pool.sol#L56-L72). První hodnota je funkcí směnného kurzu mezi těmito dvěma tokeny.
 
@@ -358,15 +360,15 @@ uv run agent.py
 Výstupem nyní bude prompt pro LLM, podobný tomuto:
 
 ```
-Vzhledem k těmto cenovým nabídkám:
-Aktivum: WETH/USDC
+Given these quotes:
+Asset: WETH/USDC
         2026-01-20T16:34 3016.21
         .
         .
         .
         2026-02-01T17:49 2299.10
 
-Aktivum: WBTC/WETH
+Asset: WBTC/WETH
         2026-01-20T16:34 29.84
         .
         .
@@ -374,10 +376,10 @@ Aktivum: WBTC/WETH
         2026-02-01T17:50 33.46
 
 
-Jakou hodnotu byste očekávali pro WETH/USDC v čase 2026-02-02T17:56?
+What would you expect the value for WETH/USDC to be at time 2026-02-02T17:56?
 
-Uveďte svou odpověď jako jediné číslo zaokrouhlené na dvě desetinná místa,
-bez jakéhokoli dalšího textu.
+Provide your answer as a single number rounded to two decimal places,
+without any other text.
 ```
 
 Všimněte si, že zde jsou cenové nabídky pro dvě aktiva, `WETH/USDC` a `WBTC/WETH`. Přidání cenových nabídek z dalšího aktiva by mohlo zlepšit přesnost predikce.
@@ -517,46 +519,63 @@ Určí budoucí časový bod, pro který chceme odhad, a vytvoří prompt.
 
 ### Propojení s LLM {#interface-llm}
 
-Dále zadáme prompt skutečnému LLM a obdržíme očekávanou budoucí hodnotu. Tento program jsem napsal s využitím OpenAI, takže pokud chcete použít jiného poskytovatele, budete jej muset upravit.
+Dále zadáme prompt skutečnému LLM a obdržíme očekávanou budoucí hodnotu. Tento program jsem napsal pomocí OpenAI, takže pokud chcete použít jiného poskytovatele, budete ho muset upravit.
 
-1. Založte si [účet u OpenAI](https://auth.openai.com/create-account).
-2. [Vložte na účet prostředky](https://platform.openai.com/settings/organization/billing/overview) – minimální částka v době psaní tohoto textu je 5 dolarů.
-3. [Vytvořte si API klíč](https://platform.openai.com/settings/organization/api-keys).
-4. V příkazovém řádku exportujte API klíč, aby jej váš program mohl používat.
+1. Získejte [účet OpenAI](https://auth.openai.com/create-account)
+2. [Vložte na účet prostředky](https://platform.openai.com/settings/organization/billing/overview) – minimální částka v době psaní tohoto textu je 5 $
+3. [Vytvořte klíč API](https://platform.openai.com/settings/organization/api-keys)
+4. V příkazovém řádku exportujte klíč API, aby jej váš program mohl použít
 
    ```sh
    export OPENAI_API_KEY=sk-<the rest of the key goes here>
    ```
 
-5. Přepněte větev (checkout) a spusťte agenta.
+5. Přepněte se na agenta (checkout)
 
    ```sh
    git checkout 04-interface-llm
+   ```
+
+6. Kód v repozitáři používá model `gpt-4-turbo`, který [OpenAI ukončí 23. října 2026](https://developers.openai.com/api/docs/deprecations). Přepněte jej na `gpt-6-luna`, což je aktuální nízkonákladový model. Protože `gpt-6-luna` je model uvažování (reasoning model), příkaz také vypne uvažování (`reasoning_effort="none"`, což zachová použitelnost `temperature`) a nahradí zastaralý parametr `max_tokens` parametrem `max_completion_tokens`.
+
+   ```sh
+   sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
+   ```
+
+7. Spusťte agenta
+
+   ```sh
    uv run agent.py
    ```
+
+Pokud byste raději použili jiný koncový bod kompatibilní s OpenAI, například model, který hostujete lokálně, knihovna OpenAI načte koncový bod z proměnné prostředí `OPENAI_BASE_URL`. Nastavte ji, vložte jakoukoli neprázdnou hodnotu do `OPENAI_API_KEY`, pokud server nekontroluje klíče, a změňte `gpt-6-luna` v `agent.py` a `test-predictor.py` na název modelu, který daný server poskytuje. Pokud server odmítne `reasoning_effort`, tento parametr odstraňte.
+
+```sh
+export OPENAI_BASE_URL=http://localhost:<port>/v1
+```
 
 Zde je nový kód.
 
 ```python
 from openai import OpenAI
 
-open_ai = OpenAI()  # Klient čte proměnnou prostředí OPENAI_API_KEY
+open_ai = OpenAI()  # Klient načítá proměnnou prostředí OPENAI_API_KEY
 ```
 
-Importuje a instancuje OpenAI API.
+Importujte a instancujte API OpenAI. Klient také čte `OPENAI_BASE_URL`, pokud je nastavena, takže stejný kód funguje i s jinými koncovými body kompatibilními s OpenAI.
 
 ```python
 response = open_ai.chat.completions.create(
-    model="gpt-4-turbo",
+    model="gpt-6-luna", reasoning_effort="none",
     messages=[
         {"role": "user", "content": prompt}
     ],
     temperature=0.0,
-    max_tokens=16,
+    max_completion_tokens=16,
 )
 ```
 
-Zavolá OpenAI API (`open_ai.chat.completions.create`) k vytvoření odpovědi.
+Zavolejte API OpenAI (`open_ai.chat.completions.create`) k vytvoření odpovědi. Hodnota `temperature` rovna nule žádá o nejpředvídatelnější odpověď a `max_completion_tokens` omezuje délku odpovědi, která potřebuje obsahovat pouze číslo. U modelu uvažování `max_completion_tokens` také počítá tokeny, které model používá k přemýšlení, což je další důvod, proč nastavit `reasoning_effort` na `none`.
 
 ```python
 expected_price = Decimal(response.choices[0].message.content.strip())
@@ -571,7 +590,7 @@ else:
     print(f"Sell, I expect the price to go down by {current_price - expected_price} USD")
 ```
 
-Vypíše cenu a poskytne doporučení k nákupu nebo prodeji.
+Vypište cenu a poskytněte doporučení k nákupu nebo prodeji.
 
 #### Testování predikcí {#testing-the-predictions}
 
@@ -584,21 +603,21 @@ uv run test-predictor.py
 Očekávaný výsledek je podobný tomuto:
 
 ```
-Predikce pro 2026-01-05T19:50: předpovězeno 3138.93 USD, skutečnost 3218.92 USD, chyba 79.99 USD
-Predikce pro 2026-01-06T19:56: předpovězeno 3243.39 USD, skutečnost 3221.08 USD, chyba 22.31 USD
-Predikce pro 2026-01-07T20:02: předpovězeno 3223.24 USD, skutečnost 3146.89 USD, chyba 76.35 USD
-Predikce pro 2026-01-08T20:11: předpovězeno 3150.47 USD, skutečnost 3092.04 USD, chyba 58.43 USD
+Prediction for 2026-01-05T19:50: predicted 3138.93 USD, real 3218.92 USD, error 79.99 USD
+Prediction for 2026-01-06T19:56: predicted 3243.39 USD, real 3221.08 USD, error 22.31 USD
+Prediction for 2026-01-07T20:02: predicted 3223.24 USD, real 3146.89 USD, error 76.35 USD
+Prediction for 2026-01-08T20:11: predicted 3150.47 USD, real 3092.04 USD, error 58.43 USD
 .
 .
 .
-Predikce pro 2026-01-31T22:33: předpovězeno 2637.73 USD, skutečnost 2417.77 USD, chyba 219.96 USD
-Predikce pro 2026-02-01T22:41: předpovězeno 2381.70 USD, skutečnost 2318.84 USD, chyba 62.86 USD
-Predikce pro 2026-02-02T22:49: předpovězeno 2234.91 USD, skutečnost 2349.28 USD, chyba 114.37 USD
-Průměrná chyba predikce z 29 predikcí: 83.87103448275862068965517241 USD
-Průměrná změna na doporučení: 4.787931034482758620689655172 USD
-Standardní rozptyl změn: 104.42 USD
-Ziskové dny: 51.72%
-Ztrátové dny: 48.28%
+Prediction for 2026-01-31T22:33: predicted 2637.73 USD, real 2417.77 USD, error 219.96 USD
+Prediction for 2026-02-01T22:41: predicted 2381.70 USD, real 2318.84 USD, error 62.86 USD
+Prediction for 2026-02-02T22:49: predicted 2234.91 USD, real 2349.28 USD, error 114.37 USD
+Mean prediction error over 29 predictions: 83.87103448275862068965517241 USD
+Mean change per recommendation: 4.787931034482758620689655172 USD
+Standard variance of changes: 104.42 USD
+Profitable days: 51.72%
+Losing days: 48.28%
 ```
 
 Většina testeru je identická s agentem, ale zde jsou části, které jsou nové nebo upravené.
@@ -695,28 +714,28 @@ Použijte [`filter`](https://www.w3schools.com/python/ref_func_filter.asp) ke sp
 
 ### Odesílání transakcí {#submit-txn}
 
-Nyní musíme skutečně odesílat transakce. V této fázi, než se systém osvědčí, však nechci utrácet skutečné peníze. Místo toho vytvoříme lokální fork sítě Mainnet a budeme „obchodovat“ na této síti.
+Nyní musíme skutečně odesílat transakce. V této fázi, než se systém osvědčí, však nechci utrácet skutečné peníze. Místo toho vytvoříme lokální fork sítě Mainnet a budeme „obchodovat“ v této síti.
 
 Zde jsou kroky k vytvoření lokálního forku a povolení obchodování.
 
-1. Nainstalujte [Foundry](https://getfoundry.sh/introduction/installation).
+1. Nainstalujte [Foundry](https://getfoundry.sh/introduction/installation)
 
-2. Spusťte [`anvil`](https://getfoundry.sh/anvil/overview).
+2. Spusťte [`anvil`](https://getfoundry.sh/anvil/overview)
 
    ```sh
    anvil --fork-url https://eth.drpc.org --block-time 12
    ```
 
-   `anvil` naslouchá na výchozí URL adrese pro Foundry, http://localhost:8545, takže nemusíme specifikovat URL pro [příkaz `cast`](https://getfoundry.sh/cast/overview), který používáme k manipulaci s blockchainem.
+   `anvil` naslouchá na výchozí URL pro Foundry, http://localhost:8545, takže nemusíme specifikovat URL pro [příkaz `cast`](https://getfoundry.sh/cast/overview), který používáme k manipulaci s blockchainem.
 
-3. Při spuštění v `anvil` je k dispozici deset testovacích účtů, které mají ETH – nastavte proměnné prostředí pro ten první.
+3. Při spuštění v `anvil` existuje deset testovacích účtů, které mají ETH – nastavte proměnné prostředí pro ten první
 
    ```sh
    PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
    ADDRESS=`cast wallet address $PRIVATE_KEY`
    ```
 
-4. Toto jsou kontrakty, které potřebujeme použít. [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) je kontrakt Uniswap v3, který používáme k samotnému obchodování. Mohli bychom obchodovat přímo přes pool, ale toto je mnohem jednodušší.
+4. Toto jsou kontrakty, které musíme použít. [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) je kontrakt Uniswap v3, který používáme ke skutečnému obchodování. Mohli bychom obchodovat přímo přes pool, ale toto je mnohem jednodušší.
 
    Dvě spodní proměnné jsou cesty Uniswap v3 potřebné pro swap mezi WETH a USDC.
 
@@ -735,7 +754,7 @@ Zde jsou kroky k vytvoření lokálního forku a povolení obchodování.
    cast send $WETH_ADDRESS "deposit()" --value 1000ether --private-key $PRIVATE_KEY
    ```
 
-6. Použijte `SwapRouter` k provedení obchodu 500 WETH za USDC.
+6. Použijte `SwapRouter` k provedení swapu 500 WETH za USDC.
 
    ```sh
    cast send $WETH_ADDRESS "approve(address,uint256)" $SWAP_ROUTER 500ether --private-key $PRIVATE_KEY
@@ -746,7 +765,7 @@ Zde jsou kroky k vytvoření lokálního forku a povolení obchodování.
        --private-key $PRIVATE_KEY
    ```
 
-   Volání `approve` vytvoří povolený limit, který umožňuje kontraktu `SwapRouter` utratit část našich tokenů. Kontrakty nemohou monitorovat události, takže pokud bychom převedli tokeny přímo na kontrakt `SwapRouter`, nevěděl by, že mu bylo zaplaceno. Místo toho povolíme kontraktu `SwapRouter` utratit určitou částku a `SwapRouter` to pak provede. To se děje prostřednictvím funkce volané kontraktem `SwapRouter`, takže ví, zda byl úspěšný.
+   Volání `approve` vytvoří povolený limit, který umožňuje `SwapRouter` utratit některé z našich tokenů. Kontrakty nemohou sledovat události, takže pokud bychom převedli tokeny přímo na kontrakt `SwapRouter`, nevěděl by, že mu bylo zaplaceno. Místo toho povolíme kontraktu `SwapRouter` utratit určitou částku a poté to `SwapRouter` provede. To se děje prostřednictvím funkce volané `SwapRouter`, takže ví, zda to bylo úspěšné.
 
 7. Ověřte, že máte dostatek obou tokenů.
 
@@ -758,34 +777,37 @@ Zde jsou kroky k vytvoření lokálního forku a povolení obchodování.
 Nyní, když máme WETH a USDC, můžeme agenta skutečně spustit.
 
 ```sh
-git checkout 05-trade
+git checkout -f 05-trade
+sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
 uv run agent.py
 ```
+
+Příkaz `-f` zahodí změnu modelu, kterou jste provedli v předchozí větvi, takže příkaz `sed` ji znovu aplikuje na novou verzi `agent.py`.
 
 Výstup bude vypadat podobně jako tento:
 
 ```
 (ai-trading-agent) qbzzt@Ori-Cloudnomics:~/260215-ai-agent$ uv run agent.py
-Aktuální cena: 1843.16
-V 2026-02-06T23:07, očekávaná cena: 1724.41 USD
-Zůstatky na účtu před obchodem:
-Zůstatek USDC: 927301.578272
-Zůstatek WETH: 500
-Prodat, očekávám, že cena klesne o 118.75 USD
-Transakce schválení odeslána: 74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
-Transakce schválení vytěžena.
-Transakce prodeje odeslána: fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
-Transakce prodeje vytěžena.
-Zůstatky na účtu po obchodu:
-Zůstatek USDC: 929143.797116
-Zůstatek WETH: 499
+Current price: 1843.16
+In 2026-02-06T23:07, expected price: 1724.41 USD
+Account balances before trade:
+USDC Balance: 927301.578272
+WETH Balance: 500
+Sell, I expect the price to go down by 118.75 USD
+Approve transaction sent: 74e367ddbb407c1aaf567d87aa5863049991b1d2aa092b6b85195d925e2bd41f
+Approve transaction mined.
+Sell transaction sent: fad1bcf938585c9e90364b26ac7a80eea9efd34c37e5db81e58d7655bcae28bf
+Sell transaction mined.
+Account balances after trade:
+USDC Balance: 929143.797116
+WETH Balance: 499
 ```
 
-Abyste jej mohli skutečně používat, potřebujete několik drobných změn.
+Abyste jej mohli skutečně použít, potřebujete několik drobných změn.
 
-- Na řádku 14 změňte `MAINNET_URL` na skutečný přístupový bod, jako je `https://eth.drpc.org`.
-- Na řádku 28 změňte `PRIVATE_KEY` na svůj vlastní soukromý klíč.
-- Pokud nejste velmi bohatí a nemůžete si dovolit kupovat nebo prodávat 1 ETH každý den pro neověřeného agenta, možná budete chtít změnit řádek 29 a snížit `WETH_TRADE_AMOUNT`.
+- Na řádku 14 změňte `MAINNET_URL` na skutečný přístupový bod, jako je `https://eth.drpc.org`
+- Na řádku 28 změňte `PRIVATE_KEY` na svůj vlastní soukromý klíč
+- Pokud nejste velmi bohatí a nemůžete si dovolit koupit nebo prodat 1 ETH každý den pro neověřeného agenta, možná budete chtít změnit řádek 29 a snížit `WETH_TRADE_AMOUNT`
 
 #### Vysvětlení kódu {#trading-code}
 
@@ -815,7 +837,7 @@ ERC20_ABI = [
 ]
 ```
 
-K samotnému obchodování potřebujeme funkci `approve`. Chceme také zobrazit zůstatky před a po, takže potřebujeme i `balanceOf`.
+Abychom mohli skutečně obchodovat, potřebujeme funkci `approve`. Chceme také zobrazit zůstatky před a po, takže potřebujeme i `balanceOf`.
 
 ```python
 SWAP_ROUTER_ABI = [
@@ -851,7 +873,7 @@ Parametry transakce. Zde potřebujeme funkci, protože [nonce](https://en.wikipe
 def approve_token(contract: Contract, amount: int):
 ```
 
-Schválí povolený limit tokenů pro `SwapRouter`.
+Schválit povolený limit tokenů pro `SwapRouter`.
 
 ```python
     txn = contract.functions.approve(SWAP_ROUTER_ADDRESS, amount).build_transaction(txn_params())
@@ -867,7 +889,7 @@ Takto odesíláme transakci ve Web3. Nejprve použijeme [objekt `Contract`](http
     print("Approve transaction mined.")
 ```
 
-[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) čeká, dokud není transakce vytěžena. V případě potřeby vrací stvrzenku.
+[`w3.eth.wait_for_transaction_receipt`](https://web3py.readthedocs.io/en/stable/web3.eth.html#web3.eth.Eth.wait_for_transaction_receipt) čeká, dokud není transakce vytěžena. V případě potřeby vrátí stvrzenku.
 
 ```python
 SELL_PARAMS = {
@@ -928,7 +950,7 @@ def balances():
     print(f"{wethusdc_pool.token1.symbol} Balance: {Decimal(token1_balance) / Decimal(10 ** wethusdc_pool.token1.decimals)}")
 ```
 
-Nahlásí zůstatky uživatele v obou měnách.
+Nahlásit zůstatky uživatele v obou měnách.
 
 ```python
 print("Account balances before trade:")
@@ -945,7 +967,7 @@ print("Account balances after trade:")
 balances()
 ```
 
-Tento agent v současnosti funguje pouze jednou. Můžete jej však změnit tak, aby pracoval nepřetržitě, a to buď jeho spuštěním z [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html), nebo zabalením řádků 368-400 do smyčky a použitím [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) k čekání, dokud nenastane čas pro další cyklus.
+Tento agent v současné době funguje pouze jednou. Můžete jej však změnit tak, aby fungoval nepřetržitě, a to buď jeho spuštěním z [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html), nebo zabalením řádků 368-397 do smyčky a použitím [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) k čekání, dokud nenastane čas pro další cyklus.
 
 ## Možná vylepšení {#improvements}
 
@@ -963,7 +985,7 @@ Existují dva důležité fakty, které agent při rozhodování, co dělat, ign
 
 Prodejci AI mohou vidět dotazy, které posíláte jejich LLM, což by mohlo odhalit geniální obchodní systém, který jste se svým agentem vyvinuli. Obchodní systém, který používá příliš mnoho lidí, je bezcenný, protože příliš mnoho lidí se snaží nakupovat, když chcete nakupovat vy (a cena stoupá), a snaží se prodávat, když chcete prodávat vy (a cena klesá).
 
-Abyste se tomuto problému vyhnuli, můžete spustit LLM lokálně, například pomocí [LM-Studio](https://lmstudio.ai/).
+Abyste se tomuto problému vyhnuli, můžete spustit LLM lokálně, například pomocí `llama-server` z [llama.cpp](https://github.com/ggml-org/llama.cpp). Poskytuje koncový bod kompatibilní s OpenAI, takže stačí nastavit `OPENAI_BASE_URL` a název modelu, jak je vysvětleno v části [Propojení s LLM](#interface-llm).
 
 ### Od AI bota k AI agentovi {#bot-to-agent}
 

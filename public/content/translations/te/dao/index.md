@@ -1,7 +1,7 @@
 ---
 title: "⁦DAO⁩ అంటే ఏమిటి?"
 metaTitle: "⁦DAO⁩ అంటే ఏమిటి? | వికేంద్రీకృత స్వయంప్రతిపత్తి సంస్థ"
-description: "ఎథీరియంపై ⁦DAOs⁩ యొక్క అవలోకనం"
+description: "DAO అంటే ఏమిటి? ఎథీరియంపై నిర్ణయాలు తీసుకోవడానికి మరియు భాగస్వామ్య నిధులను నిర్వహించడానికి వికేంద్రీకృత స్వయంప్రతిపత్త సంస్థలు స్మార్ట్ కాంట్రాక్ట్‌లు మరియు టోకెన్‌లను ఎలా ఉపయోగిస్తాయో తెలుసుకోండి."
 lang: te
 template: use-cases
 sidebarDepth: 2
@@ -138,15 +138,13 @@ _సాధారణంగా ప్రోటోకాల్‌లు మరి�
 - [DAOHausతో DAOని సృష్టించండి](https://app.daohaus.club/summon)
 - [Tallyతో గవర్నర్ DAOని ప్రారంభించండి](https://www.tally.xyz/get-started)
 - [Aragon-ఆధారిత DAOని సృష్టించండి](https://aragon.org/product)
-- [కాలనీని ప్రారంభించండి](https://colony.io/)
-- [DAOstack యొక్క హోలోగ్రాఫిక్ ఏకాభిప్రాయంతో DAOని సృష్టించండి](https://alchemy.daostack.io/daos/create)
+- [Colonyని ప్రారంభించండి](https://colony.io/)
 - [DeGov లాంచర్‌తో DAOని ప్రారంభించండి](https://docs.degov.ai/integration/deploy)
-
 ## మరింత చదవడానికి {#further-reading}
 
 ### DAO కథనాలు {#dao-articles}
 
-- [DAO అంటే ఏమిటి?](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [DAO అంటే ఏమిటి?](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [హౌస్ ఆఫ్ DAOs](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [DAO అంటే ఏమిటి మరియు అది దేని కోసం?](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [DAO-ఆధారిత డిజిటల్ కమ్యూనిటీని ఎలా ప్రారంభించాలి](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

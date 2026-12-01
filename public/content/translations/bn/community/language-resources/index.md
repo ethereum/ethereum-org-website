@@ -1,6 +1,6 @@
 ---
-title: ভাষার রিসোর্স
-description: ইথেরিয়াম সম্পর্কে জানার জন্য ইংরেজি ছাড়া অন্যান্য ভাষার রিসোর্স
+title: "ভাষার রিসোর্স"
+description: "ইথেরিয়াম সম্পর্কে জানার জন্য ইংরেজি ছাড়া অন্যান্য ভাষার রিসোর্স"
 lang: bn
 ---
 
@@ -16,9 +16,9 @@ lang: bn
 
 Ethereum.org 40-টিরও বেশি ভাষায় অনুবাদ করা হয়েছে, যা আপনি প্রতিটি পৃষ্ঠার শীর্ষে থাকা আমাদের ভাষা নির্বাচক মেনু ব্যবহার করে খুঁজে পেতে পারেন।
 
-![Language selector menu](./language-selector-menu.png)
+![ভাষা নির্বাচক মেনু](./language-selector-menu.png)
 
-আপনি যদি দ্বিভাষিক হন এবং আমাদের আরও বেশি মানুষের কাছে পৌঁছাতে সাহায্য করতে চান, তবে আপনি [ethereum.org অনুবাদ প্রোগ্রামে](/contributing/translation-program/#translation-program) যুক্ত হতে পারেন এবং ওয়েবসাইটটি অনুবাদ করতে আমাদের সাহায্য করতে পারেন।
+আপনি যদি দ্বিভাষিক হন এবং আমাদের আরও বেশি মানুষের কাছে পৌঁছাতে সাহায্য করতে চান, তবে আপনি [ethereum.org অনুবাদ প্রোগ্রামে](/contributing/translation-program/) যুক্ত হতে পারেন এবং ওয়েবসাইটটি অনুবাদ করতে আমাদের সাহায্য করতে পারেন।
 
 ## কমিউনিটি রিসোর্স {#community}
 
@@ -27,7 +27,7 @@ Ethereum.org 40-টিরও বেশি ভাষায় অনুবাদ ক
 **খবর**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - ক্রিপ্টোকারেন্সি খবর এবং আর্টিকেল, যার মধ্যে এক্সচেঞ্জের একটি তালিকা রয়েছে, যা ব্রাজিলে উপলব্ধ
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - Cointelegraph-এর ব্রাজিলিয়ান সংস্করণ, যা একটি প্রধান ক্রিপ্টোকারেন্সি সংবাদ মাধ্যম
+- [Cointelegraph](https://cointelegraph.com.br/) - Cointelegraph-এর ব্রাজিলিয়ান সংস্করণ, যা একটি প্রধান ক্রিপ্টোকারেন্সি সংবাদ মাধ্যম
 - [Livecoins](http://www.livecoins.com.br/ethereum) - ক্রিপ্টোকারেন্সি খবর এবং টুল
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - ক্রিপ্টোকারেন্সি খবর এবং রিপোর্ট
 - [Modular Crypto](https://modularcrypto.xyz/) - ক্রিপ্টোকারেন্সি খবর এবং শিক্ষামূলক আর্টিকেল
@@ -37,7 +37,7 @@ Ethereum.org 40-টিরও বেশি ভাষায় অনুবাদ ক
 - [web3dev](https://www.web3dev.com.br/) - Web3 ডেভেলপারদের জন্য কনটেন্ট হাব এবং ডিসকর্ড কমিউনিটি।
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - Web3 এবং বিকেন্দ্রীভূত অর্থব্যবস্থা (DeFi) শেখার রিসোর্স
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - ক্রিপ্টোকারেন্সি খবর এবং শিক্ষা, যার মধ্যে নতুনদের জন্য 'ইথেরিয়াম' এবং নতুনদের জন্য 'DeFi' অন্তর্ভুক্ত
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - ক্রিপ্টোকারেন্সি স্পেস থেকে ইনসাইট, শিক্ষা এবং ব্লগ
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - ক্রিপ্টোকারেন্সি স্পেস থেকে ইনসাইট, শিক্ষা এবং ব্লগ
 - [Cointimes](http://www.cointimes.com.br/) - ক্রিপ্টোকারেন্সি খবর এবং শিক্ষা
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - ক্রিপ্টো সম্পর্কিত সবচেয়ে সাধারণ এবং মৌলিক প্রশ্নগুলোর উত্তর দেওয়ার একটি গাইড
 
@@ -45,7 +45,7 @@ Ethereum.org 40-টিরও বেশি ভাষায় অনুবাদ ক
 
 **সাধারণ রিসোর্স**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - কমিউনিটি পরিচালিত কনটেন্ট, যা কনসেনসাস লেয়ার আপগ্রেড, সমস্ত কোর ডেভ মিটিং নোট, লেয়ার ২ (l2) ইত্যাদি কভার করে।
+- [Ethereum.cn](https://www.ethereum.cn/) - কমিউনিটি পরিচালিত কনটেন্ট, যা কনসেনসাস লেয়ার আপগ্রেড, সমস্ত কোর ডেভ মিটিং নোট, লেয়ার ২ (L2) ইত্যাদি কভার করে।
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - ইথেরিয়ামের বেসিক থেকে শুরু করে অ্যাডভান্সড বিষয়গুলো শিখুন
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - কমিউনিটি পরিচালিত কনটেন্ট, যা ইথেরিয়াম, DeFi, NFT, Web3-সম্পর্কিত জ্ঞান কভার করে
 - [123ETH](https://123eth.org/) - ইথেরিয়াম ইকোসিস্টেমের একটি পোর্টাল

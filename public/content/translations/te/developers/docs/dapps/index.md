@@ -1,6 +1,6 @@
 ---
 title: "dapps కు సాంకేతిక పరిచయం"
-description:
+description: "dapps కు సాంకేతిక పరిచయం: వికేంద్రీకృత అప్లికేషన్‌లు ఎథీరియంపై స్మార్ట్ కాంట్రాక్ట్‌లను ఫ్రంటెండ్‌తో ఎలా మిళితం చేస్తాయి మరియు అవి వెబ్ యాప్‌ల నుండి ఎలా భిన్నంగా ఉంటాయి."
 lang: te
 ---
 
@@ -47,9 +47,9 @@ dappsను పరిచయం చేయడానికి, మనం స్మ�
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## dapps సృష్టించడానికి సాధనాలు {#dapp-tools}
+## dappsను సృష్టించడానికి సాధనాలు {#dapp-tools}
 
-**Scaffold-ETH _- మీ స్మార్ట్ కాంట్రాక్ట్‌కు అనుగుణంగా ఉండే ఫ్రంటెండ్‌ను ఉపయోగించి Solidityతో త్వరగా ప్రయోగాలు చేయండి._**
+**Scaffold-ETH 2 _- మీ స్మార్ట్ కాంట్రాక్ట్‌కు అనుగుణంగా ఉండే ఫ్రంటెండ్‌ను ఉపయోగించి Solidityతో త్వరగా ప్రయోగాలు చేయండి._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [ఉదాహరణ dapp](https://punkwallet.io/)
@@ -58,7 +58,7 @@ dappsను పరిచయం చేయడానికి, మనం స్మ�
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- [ABI](/glossary/#abi) నుండి dapp ఫ్రంటెండ్‌లను రూపొందించడానికి FOSS సాధనం._**
+**One Click Dapp _- ఒక [ABI](/glossary/#abi) నుండి dapp ఫ్రంటెండ్‌లను రూపొందించడానికి FOSS సాధనం._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
@@ -79,7 +79,6 @@ dappsను పరిచయం చేయడానికి, మనం స్మ�
 - [crossmint.com](https://www.crossmint.com)
 - [డాక్యుమెంటేషన్](https://docs.crossmint.com)
 - [డిస్కార్డ్](https://discord.com/invite/crossmint)
-
 ## మరింత చదవడానికి {#further-reading}
 
 - [dappsను అన్వేషించండి](/apps)
@@ -99,6 +98,5 @@ _మీకు సహాయపడిన కమ్యూనిటీ వనరు 
 
 - [యూనిస్వాప్-v2 కాంట్రాక్ట్ వాక్‌త్రూ](/developers/tutorials/uniswap-v2-annotated-code/) _– స్వయంచాలక మార్కెట్ మేకర్ (amm) ఎలా పనిచేస్తుందో వివరిస్తూ యూనిస్వాప్ v2 కోర్ కాంట్రాక్ట్‌ల యొక్క ఉల్లేఖన వాక్‌త్రూ._
 - [మీ కాంట్రాక్ట్ కోసం యూజర్ ఇంటర్‌ఫేస్‌ను నిర్మించడం](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– మీ స్మార్ట్ కాంట్రాక్ట్‌కు కనెక్ట్ అయ్యే ఆధునిక React + Wagmi ఫ్రంటెండ్‌ను ఎలా నిర్మించాలి._
-- [ప్రారంభకుల కోసం హలో వరల్డ్ స్మార్ట్ కాంట్రాక్ట్ – ఫుల్‌స్టాక్](/developers/tutorials/hello-world-smart-contract-fullstack/) _– ఎండ్-టు-ఎండ్ ట్యుటోరియల్: ఒక సాధారణ స్మార్ట్ కాంట్రాక్ట్ కోసం ఫ్రంటెండ్‌ను వ్రాయండి, డిప్లాయ్ చేయండి మరియు నిర్మించండి._
-- [Web3 యాప్‌ల కోసం సర్వర్ కాంపోనెంట్‌లు మరియు ఏజెంట్‌లు](/developers/tutorials/server-components/) _– బ్లాక్‌చైన్ ఈవెంట్‌లను వినే మరియు లావాదేవీలతో ప్రతిస్పందించే TypeScript సర్వర్ కాంపోనెంట్‌లను ఎలా వ్రాయాలి._
-- [వికేంద్రీకృత యూజర్ ఇంటర్‌ఫేస్‌ల కోసం IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– సెన్సార్‌షిప్ నిరోధకత కోసం మీ dapp యొక్క ఫ్రంటెండ్‌ను IPFSలో ఎలా హోస్ట్ చేయాలి._
+- [Web3 యాప్‌ల కోసం సర్వర్ కాంపోనెంట్‌లు మరియు ఏజెంట్‌లు](/developers/tutorials/server-components/) _– బ్లాక్‌చైన్ ఘటనలను వినే మరియు లావాదేవీలతో ప్రతిస్పందించే TypeScript సర్వర్ కాంపోనెంట్‌లను ఎలా వ్రాయాలి._
+- [వికేంద్రీకృత యూజర్ ఇంటర్‌ఫేస్‌ల కోసం IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– సెన్సార్‌షిప్ నిరోధకత కోసం మీ dapp యొక్క ఫ్రంటెండ్‌ను IPFS పై ఎలా హోస్ట్ చేయాలి._

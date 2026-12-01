@@ -3,7 +3,6 @@ import type { NextPage } from "next"
 import type { AppProps } from "next/app"
 import type { StaticImageData } from "next/image"
 import type { ReactElement, ReactNode } from "react"
-import type { ColumnDef } from "@tanstack/react-table"
 
 import type {
   BlogFrontmatter,
@@ -17,19 +16,14 @@ import type {
 import type { BreadcrumbsProps } from "@/components/Breadcrumbs"
 import type { CallToActionProps } from "@/components/Hero/CallToAction"
 import type { SimulatorNav } from "@/components/Simulator/interfaces"
+import type { TagProps } from "@/components/ui/tag"
 
 import chains from "@/data/chains"
-import { Rollup, Rollups } from "@/data/networks/networks"
+import type { Rollup } from "@/data/networks/networks"
 import allQuizData from "@/data/quizzes"
 import allQuestionData from "@/data/quizzes/questionBank"
 
-import {
-  DeveloperToolCategory,
-  DeveloperToolTag,
-} from "../../app/[locale]/developers/tools/types"
-
 import { screens } from "./utils/screen"
-import { WALLETS_FILTERS_DEFAULT } from "./constants"
 
 import { layoutMapping } from "@/layouts"
 
@@ -240,12 +234,20 @@ export type RawQuiz = {
 
 export type QuizStatus = "neutral" | "success" | "error"
 
-type QuizLevel = "beginner" | "intermediate" | "advanced"
+export type QuizLevel = "beginner" | "intermediate" | "advanced"
 
 export type QuizzesSection = {
   id: QuizKey
   level: QuizLevel
   next?: QuizKey
+}
+
+/** A hub section. Adding one here is enough: the hub and getNextQuiz both derive from it. */
+export type QuizzesHubSection = {
+  id: string
+  titleKey: string
+  descriptionKey: string
+  quizzes: QuizzesSection[]
 }
 
 export type RawQuizzes = Record<string, RawQuiz>
@@ -303,7 +305,7 @@ export type LocaleContributions = {
 }
 
 export type LocaleDisplayInfo = {
-  localeOption: string
+  localeOption: Lang
   sourceName: string
   targetName: string
   englishName: string
@@ -378,22 +380,6 @@ export type CostLeaderboardData = Pick<
   }
 
 // GitHub contributors
-
-export type Commit = {
-  commit: {
-    author: {
-      name: string
-      email: string
-      date: string
-    }
-    message: string
-  }
-  author: {
-    avatar_url: string
-    login: string
-    html_url: string
-  }
-}
 
 export type Author = {
   name: string
@@ -503,7 +489,7 @@ export type CommonHeroProps<
   /**
    * Preface text about the content in the given page
    */
-  description: ReactNode
+  description?: ReactNode
   /**
    * Optional CSS class name(s) to apply to the hero component root for styling and layout customization.
    */
@@ -545,18 +531,11 @@ export type EtherscanTxCountResponse = {
   result: EtherscanTxCountItem[]
 }
 
-export type DefiLlamaTVLResponse = {
-  date: number
-  tvl: number
-}[]
-
 export type MetricReturnData = ValueOrError<number>
 
 export type EthPriceData =
   | { value: number; timestamp?: number; percentChange24h?: number }
   | { error: string }
-
-export type StatsBoxState = ValueOrError<string>
 
 export type GrowThePieMetricKey = "txCount" | "txCostsMedianUsd"
 
@@ -607,6 +586,15 @@ export type BlogPost = {
   image?: string
 }
 
+/** Card preview for a long-form story, sourced from its markdown frontmatter. */
+export type StoryPreview = {
+  slug: string
+  title: string
+  description: string
+  image: string
+  published: string
+}
+
 export type GrowThePieData = Record<GrowThePieMetricKey, MetricReturnData> & {
   dailyTxCosts: Record<string, number | undefined>
   activeAddresses: Record<string, number | undefined>
@@ -624,18 +612,14 @@ export type GrowThePieMasterData = {
   launchDates: Record<string, string>
 }
 
-export type GithubRepoData = {
-  starCount: number
-  languages: string[]
-}
-
 export type L2beatData = {
   projects: Record<
     string,
     {
       stage: string
+      type?: "layer2" | "layer3"
       tvl: { total: number }
-      tvs: { breakdown: { total: number } }
+      tvs: { breakdown: { total: number; stablecoin?: number } }
       risks: Array<{ name: string; sentiment: string }>
     }
   >
@@ -644,17 +628,6 @@ export type L2beatData = {
     data: number[][]
   }
 }
-
-export type HomepageActivityMetric =
-  | "ethPrice" // Use with `totalEthStaked` to convert ETH to USD
-  | "totalEthStaked"
-  | "totalValueLocked"
-  | GrowThePieMetricKey
-
-export type AllHomepageActivityData = Record<
-  HomepageActivityMetric,
-  MetricReturnData
->
 
 export type EnterpriseActivityMetric =
   | "txCount"
@@ -668,14 +641,6 @@ export type AllEnterpriseActivityData = Record<
   MetricReturnData
 >
 
-export type StatsBoxMetric = {
-  label: string
-  description?: string
-  state: StatsBoxState
-  apiUrl?: string
-  apiProvider?: string
-}
-
 export type SimulatorNavProps = {
   nav: SimulatorNav
 }
@@ -687,8 +652,9 @@ export type PhoneScreenProps = SimulatorNavProps & {
 // Events (Geode Labs Supabase API)
 export interface GeodeApiEventItem {
   title: string
-  logoImage: string
-  bannerImage: string
+  // Nullable: the feed sends null for events with no image.
+  logoImage: string | null
+  bannerImage: string | null
   startTime: string
   endTime: string | null
   location: string
@@ -710,6 +676,9 @@ export type EventType =
   | "other"
 
 export interface EventItem extends GeodeApiEventItem {
+  // Narrowed from the raw feed: transformEvent normalizes a missing image to "".
+  logoImage: string
+  bannerImage: string
   id: string // slugified title
   eventTypes: EventType[]
   eventTypesLabels?: string[]
@@ -763,7 +732,7 @@ export type ChainIdNetworkResponse = {
 
 export type Chain = Pick<
   ChainIdNetworkResponse,
-  "name" | "infoURL" | "chainId" | "nativeCurrency" | "chain"
+  "name" | "infoURL" | "chainId" | "nativeCurrency" | "chain" | "shortName"
 >
 
 export type ChainName = (typeof chains)[number]["name"]
@@ -772,28 +741,96 @@ export type NonEVMChainName = "Starknet"
 
 export type AppOnlyChainName = "Immutable zkEVM" | "Ronin"
 
-export type ExtendedRollup = Rollup & {
-  networkMaturity: MaturityLevel
-  txCosts: number | undefined
+export type NetworkMetrics = {
   tvl: number
-  walletsSupported: string[]
-  activeAddresses: number | undefined
+  txCosts: number | null
+  activeAddresses: number | null
   launchDate: string | null
-  walletsSupportedCount: string
-  blockspaceData: {
-    nft: number
-    defi: number
-    social: number
-    token_transfers: number
-    unlabeled: number
-  } | null
+  /** Slugs of the listed wallets that support the network */
+  walletSlugs: string[]
+}
+
+/** A layer 2 listed in the networks catalog, with its live metrics */
+export type CatalogNetwork = Rollup &
+  NetworkMetrics & {
+    networkMaturity: MaturityLevel
+    blockspaceData: BlockspaceData | null
+  }
+
+/** Ethereum itself: the catalog's pinned reference, never a listed network */
+export type MainnetNetwork = NetworkMetrics & {
+  name: string
+  chainName: ChainName
+  logo: StaticImageData
+  feeToken: string[]
 }
 
 // Wallets
+/** Fee category; maps to the `page-find-wallet-fee-label-*` intl strings */
+export type WalletFeeType =
+  | "swap"
+  | "swap-bridge"
+  | "buy"
+  | "buy-sell"
+  | "staking"
+  | "shield-unshield"
+  | "device"
+  /** One-off: renders the whole "Free tier, paid plans from {usd}/month" template */
+  | "free-tier-plans"
+
+/** Non-numeric fee values; maps to the `page-find-wallet-fee-value-*` intl strings */
+export type WalletFeeText = "variable" | "undisclosed" | "set-by-provider"
+
+/** Wraps the formatted value; maps to the `page-find-wallet-fee-qualifier-*` intl strings */
+export type WalletFeeQualifier =
+  | "of-rewards"
+  | "per-card"
+  | "lower-with-premium"
+  | "tpt-holder-discounts"
+  /** Requires `qualifierPercent` */
+  | "stablecoins"
+  /** Requires `qualifierPercent` */
+  | "stablecoins-lower-l2"
+  /** Requires `qualifierUsd` */
+  | "free-under-fox-discounts"
+
+/** Exact amount, or [min, max] range */
+export type WalletFeeAmount = number | [min: number, max: number]
+
+export type WalletFee = (
+  | {
+      /** Human-readable percent: 0.875 renders as "0.875%" */
+      percent: WalletFeeAmount
+      /** Renders as "from {value}" */
+      from?: boolean
+      usd?: never
+      text?: never
+    }
+  | {
+      usd: WalletFeeAmount
+      /** Renders as "from {value}" */
+      from?: boolean
+      percent?: never
+      text?: never
+    }
+  | { text: WalletFeeText; percent?: never; usd?: never; from?: never }
+) & {
+  type: WalletFeeType
+  qualifier?: WalletFeeQualifier
+  /** Human-readable percent interpolated into the qualifier string */
+  qualifierPercent?: number
+  /** USD amount interpolated into the qualifier string */
+  qualifierUsd?: number
+}
+
 export type WalletData = {
   last_updated: string
   name: string
+  /** Set only to keep a URL stable across a rename; defaults to slugified name. */
+  slug?: string
   image: StaticImageData
+  banner?: StaticImageData
+  screenshots?: StaticImageData[]
   twBackgroundColor: string
   twGradiantBrandColor: string
   url: string
@@ -839,111 +876,21 @@ export type WalletData = {
   mpc?: boolean
   new_to_crypto?: boolean
   privacy?: boolean
+  /**
+   * Fees shown on the wallet card, e.g. "Swap fee: 0.85%" or "Device: $149".
+   * Rendered by formatWalletFees; omitted when the wallet has no fee to surface.
+   */
+  fees?: WalletFee[]
+  /**
+   * Temporary warning on the wallet's modal and page, e.g. after a security
+   * incident. `key` lives in `page-wallets-find-wallet`; `url` adds "Learn more".
+   */
+  notice?: { key: string; url?: string }
 }
 
 export type Wallet = WalletData & {
   supportedLanguages: string[]
 }
-
-export type WalletRow = Wallet & { id: string }
-
-export type WalletFilter = typeof WALLETS_FILTERS_DEFAULT
-
-export interface WalletFilterData {
-  title: TranslationKey
-  filterKey?: string
-  description: TranslationKey | ""
-}
-
-export type FilterInputState = boolean | Lang | string | string[] | null
-
-export type FilterOption = {
-  title: string
-  showFilterOption: boolean
-  items: Array<FilterItem>
-}
-
-type FilterItem = {
-  filterKey: string
-  filterLabel: string
-  description: string
-  inputState: FilterInputState
-  ignoreFilterReset?: boolean
-  input: FilterInput
-  options: Array<FilterOptionItem>
-  optionsLegend?: string // sr-only legend for the nested fieldset wrapping `options` (when present)
-}
-
-type FilterInput = (
-  filterIndex: number,
-  itemIndex: number,
-  state: FilterInputState,
-  updateFilterState: UpdateFilterState
-) => ReactElement<unknown>
-
-type FilterOptionItem = {
-  filterKey: string
-  filterLabel: string
-  description: string
-  ignoreFilterReset?: boolean
-  inputState: FilterInputState
-  input: FilterOptionInput
-}
-
-type FilterOptionInput = (
-  filterIndex: number,
-  itemIndex: number,
-  optionIndex: number,
-  state: FilterInputState,
-  updateFilterState: UpdateFilterState
-) => ReactElement<unknown>
-
-type UpdateFilterState = (
-  filterIndex: number,
-  itemIndex: number,
-  inputState: FilterInputState,
-  optionIndex?: number
-) => void
-
-export interface WalletPersonas {
-  title: string
-  description: string
-  presetFilters: {
-    android: boolean
-    ios: boolean
-    linux: boolean
-    windows: boolean
-    macOS: boolean
-    firefox: boolean
-    chromium: boolean
-    hardware: boolean
-    open_source: boolean
-    non_custodial: boolean
-    hardware_support: boolean
-    rpc_importing: boolean
-    nft_support: boolean
-    connect_to_dapps: boolean
-    staking: boolean
-    swaps: boolean
-    layer_2: boolean
-    gas_fee_customization: boolean
-    ens_support: boolean
-    erc_20_support: boolean
-    buy_crypto: boolean
-    withdraw_crypto: boolean
-    multisig: boolean
-    social_recovery: boolean
-    new_to_crypto?: boolean
-  }
-}
-
-export type TPresetFilters = WalletPersonas[]
-
-export type ProductTablePresetFilters = WalletPersonas[]
-
-export type ProductTableColumnDefs = ColumnDef<Wallet | Rollups>
-
-export type ProductTableRow = Wallet | Rollup
 
 export interface DropdownOption {
   label: string
@@ -1001,11 +948,15 @@ export type GHIssue = {
   title: string
   html_url: string
   created_at: string
+  /**
+   * The issue author. GitHub's REST API returns `null` for issues authored by
+   * deleted ("ghost") accounts, so consumers must guard against it.
+   */
   user: {
     login: string
     html_url: string
     avatar_url: string
-  }
+  } | null
   labels: GHLabel[]
 }
 
@@ -1026,6 +977,89 @@ export type RSSItem = {
   sourceFeedUrl: string
   sourceUrl: string
   imgSrc?: string
+  /** Plain-text excerpt extracted from the feed item, truncated for cards. */
+  description?: string
+  /** Publication-wide category assigned via the source config. */
+  category?: string
+}
+
+/**
+ * A single content source for the /latest page. Drives both RSS ingestion
+ * (every entry has a `feed`) and the "Read more on these websites" directory.
+ */
+export type LatestSource = {
+  /** Display name, also used as the per-item `source` label. */
+  name: string
+  /** Public website URL (directory link). */
+  link: string
+  /** RSS/Atom feed URL. Required — feedless sources are not listed. */
+  feed: string
+  /** Publication-wide category applied to every item from this feed. */
+  category: string
+  /**
+   * Path into /public for the directory icon. Optional for now — the
+   * directory falls back to a generic icon when absent (icons are mocked).
+   */
+  icon?: string
+  /**
+   * Optional RSS `<category>` allow-list for sources whose feed mixes unrelated
+   * posts (e.g. Besu inside the wider LF Decentralized Trust feed) — only items
+   * tagged with one of these categories are kept.
+   */
+  categoryFilter?: string[]
+  /**
+   * Optional item-link host rewrite. Some feeds publish links to a dead/old
+   * domain while the live articles sit elsewhere (e.g. Vitalik's feed, served
+   * via the eth.limo ENS gateway, still links to the now-defunct vitalik.ca).
+   * Item links beginning with `from` have that prefix swapped for `to`.
+   */
+  linkReplace?: { from: string; to: string }
+}
+
+/** A hardcoded editorial highlight card. `href` may be internal or external. */
+export type LatestHighlight = {
+  /**
+   * Article href. When it matches an article in the merged /latest stream, the
+   * card's metadata (title, image, date, etc.) is resolved from that article —
+   * so an internal builder highlight needs nothing but its href.
+   */
+  href: string
+  /**
+   * Optional overrides applied on top of the resolved article. They also act as
+   * a standalone fallback for an href that isn't in the stream (e.g. an external
+   * post that has aged out of the RSS window) — a `title` is the minimum needed
+   * to render in that case.
+   */
+  title?: string
+  description?: string
+  image?: string
+  source?: string
+  /** Publication date (ISO `YYYY-MM-DD`), shown in the card footer. */
+  date?: string
+}
+
+/**
+ * Unified article shape for the /latest grid, merged from first-party builder
+ * posts and external RSS items. Optional fields degrade gracefully for RSS.
+ */
+export type LatestArticle = {
+  title: string
+  href: string
+  /** ISO-ish date string used for chronological sorting. */
+  date: string
+  /** "Ethereum.org" for builder posts; the feed name for RSS items. */
+  source: string
+  /** Curated category facet (drives the filter chips). */
+  category: string
+  /** All filterable tags: `[category, ...topicTags]`. */
+  tags: string[]
+  isExternal: boolean
+  image?: string
+  author?: string
+  /** Authoring team/org behind a builder post; paired with `author` in the byline. */
+  team?: string
+  description?: string
+  timeToRead?: number
 }
 
 export type RSSChannel = {
@@ -1046,16 +1080,17 @@ export type RSSChannel = {
     link: string[]
     guid: string[]
     pubDate: string[]
-    description: string[]
-    category: string[]
-    enclosure: {
+    description?: string[]
+    category?: string[]
+    "content:encoded"?: string[]
+    enclosure?: {
       $: {
-        url: string[]
-        length: string[]
-        type: string[]
+        url: string
+        length: string
+        type: string
       }
     }[]
-    "media:content": { $: { url: string } }[]
+    "media:content"?: { $: { url: string } }[]
   }[]
 }
 
@@ -1102,16 +1137,6 @@ export type AtomResult = {
 export type CommunityBlog = {
   href: string
 } & ({ name: string; feed?: string } | { name?: string; feed: string })
-
-type NestedDivs = {
-  div: NestedDivs[]
-}
-
-export type HTMLResult = {
-  html: {
-    body: Record<string, NestedDivs>[]
-  }
-}
 
 export type EventCardProps = {
   title: string
@@ -1297,10 +1322,20 @@ export type AppData =
   | PrivacyApp
   | GovernanceDaoApp
 
+export interface MeetupGroup {
+  title: string
+  location: string
+  link: string
+  logoImage?: string
+  bannerImage?: string
+}
+
 export type CommunityPick = {
   name: string
   twitterURL: string
   twitterHandle: string
+  /** S3 avatar; `""` = mirroring failed, `undefined` = not synced yet */
+  avatarImage?: string
   app1Name: string | null
   app2Name: string | null
   app3Name: string | null
@@ -1333,13 +1368,34 @@ export type TimeLeftLabels = Record<
   TimeLeftLabel
 >
 
-export type Story = {
+/** Community story as authored in src/data/tenYearStories.ts */
+export type StoryData = {
+  /** Key in the "community-stories" namespace holding the translatable story copy */
+  storyKey: string
+  /** Story text verbatim as submitted (English for English submissions) */
+  storyOriginal: string
+  /** BCP-47 language code of the original submission (not necessarily a site locale) */
+  originalLocale: string
+  category: string
   name: string
-  storyEnglish: string
+  date: string
+  country: string
+  twitter: string
+  region: string
+}
+
+/** Community story resolved for rendering; see getCommunityStories */
+export type Story = {
+  storyKey: string
+  name: string
+  /** Story copy resolved to the viewer's locale (falls back to English) */
+  story: string
   storyOriginal: string | null
   twitter: string | null
   country: string | null
   date: string
+  /** Comma-separated category labels used by the /stories community filter. */
+  category?: string
 }
 
 export type SectionNavDetails = {
@@ -1356,15 +1412,154 @@ export interface MatomoEventOptions {
   eventValue?: string
 }
 
-export type DeveloperToolsResponse = {
+export type DeveloperToolsRepoLink = {
+  href: string
+  stargazers?: number
+  forks?: number
+  watchers?: number
+  subscribers?: number
+  openIssues?: number
+  isArchived?: boolean
+  isFork?: boolean
+  daysSincePush?: number
+  officialScore?: number
+  inferredScore?: number
+  finalScore?: number
+  scoreSource?: "official-weight" | "github-inferred" | "unscored"
+  lastUpdated?: string | null
+  license?: string | null
+}
+
+export type DeveloperToolsPackageLink = {
+  href: string
+  downloads?: number
+}
+
+export type BuilderResourcesCatalogResource = {
+  name: string
+  description: string
+  thumbnail_url?: string | null
+  banner_url?: string | null
+  twitter?: string | null
+  repos: Array<string | DeveloperToolsRepoLink>
+  packages?: Array<string | DeveloperToolsPackageLink>
+  tags: string[]
+  website?: string | null
+  llmstext?: string | null
+  crops_native?: true
+  subcategory_id: string
+  resource_raw_score?: number
+  resource_score?: number
+  resource_rank?: number
+  resource_score_source?: "official-weight" | "github-inferred" | "unscored"
+  /** Last edit of this entry in the upstream catalog (ISO date). */
+  updated_at?: string
+}
+
+export type DeveloperToolsRankingCoverage = {
+  totalResources: number
+  scoredResources: number
+  usedMedianFallbackCount: number
+  matchedOfficialRepoCount: number
+  inferredRepoCount: number
+  unscoredRepoCount: number
+  trainingSampleCount: number
+}
+
+export type DeveloperToolsRankingMetadata = {
+  rankingAlgorithmVersion: string
+  damping: number
+  maxIterations: number
+  rules: Record<string, number>
+  coverage: DeveloperToolsRankingCoverage
+}
+
+export interface BuilderResourcesTaxonomySubcategory {
   id: string
   name: string
   description: string
-  thumbnail_url?: string
-  banner_url?: string
-  twitter?: string
-  repos: string[]
-  tags: DeveloperToolTag[]
-  website?: string
-  category: DeveloperToolCategory
 }
+
+export interface BuilderResourcesTaxonomyCategory {
+  id: string
+  name: string
+  description: string
+  subcategories: BuilderResourcesTaxonomySubcategory[]
+}
+
+export interface BuilderResourcesTaxonomy {
+  categories: {
+    definitions: BuilderResourcesTaxonomyCategory[]
+  }
+  tags: string[]
+}
+
+export type CatalogItemKind = "app" | "tool" | "wallet" | "network"
+
+export type CatalogItemLinkKind =
+  | "x"
+  | "discord"
+  | "telegram"
+  | "reddit"
+  | "farcaster"
+  | "github"
+  | "code"
+
+export interface CatalogItemLink {
+  kind: CatalogItemLinkKind
+  href: string
+}
+
+export interface CatalogItem {
+  kind: CatalogItemKind
+  slug: string
+  name: string
+  logo?: string | StaticImageData
+  banner?: string | StaticImageData
+  screenshots: (string | StaticImageData)[]
+  /** `node` replaces the default `Tag` render, e.g. for an interactive badge. */
+  tags: { label: string; status?: TagProps["status"]; node?: ReactNode }[]
+  subtitle?: string
+  chains: ChainName[]
+  /** Localized; rendered as markdown. */
+  description?: string
+  primaryLink?: { href: string; label: string }
+  /** Labelled outline buttons after the primary one */
+  secondaryLinks?: { href: string; label: string }[]
+  socialLinks: CatalogItemLink[]
+  infoRows: { label: string; value: ReactNode; tooltip?: string }[]
+  /** Page path; the trail comes from the breadcrumb IA map, closed by `name` */
+  breadcrumbSlug: string
+  next?: { name: string; href: string }
+}
+
+/** ICU values for a diagram string: formatted text, or raw numbers for plurals. */
+export type DiagramValues = Record<string, string | number>
+
+/** Locale formatting a diagram model fills its strings with. */
+export interface DiagramText {
+  /** A locale number, through `numberFormat()`. */
+  number: (value: number, options?: Intl.NumberFormatOptions) => string
+  /** A `component-diagrams` message. */
+  t: (key: string, values?: DiagramValues) => string
+  /** `step1` to `step{last}`, the step numbers a description quotes. */
+  steps: (last: number) => DiagramValues
+}
+
+/** How a diagram's markdown tag reads as text: its key prefix and values. */
+export interface DiagramFigureText {
+  /** Prefix of its `-title`, `-caption` and `-description` keys. */
+  prefix: string
+  /** Every value its title, caption and description quote. */
+  values: (text: DiagramText) => DiagramValues
+  /** The caption's values, when an argument means something else there. */
+  captionValues?: (text: DiagramText) => DiagramValues
+  /** Scenarios whose description values differ: each preset's label key and values. */
+  presets?: { label: string; values: (text: DiagramText) => DiagramValues }[]
+}
+
+/**
+ * How an MDX tag reads in the agent-facing markdown, given its figure number
+ * on the page (diagrams only). Throws when it can't be written.
+ */
+export type AgentTagText = (fig: number) => string

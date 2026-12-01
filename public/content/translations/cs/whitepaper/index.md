@@ -1,6 +1,6 @@
 ---
-title: Bílá kniha Etherea
-description: Úvodní dokument k Ethereu, publikovaný v roce 2013 před jeho spuštěním.
+title: "Bílá kniha Etherea"
+description: "Úvodní dokument k Ethereu, publikovaný v roce 2013 před jeho spuštěním."
 lang: cs
 sidebarDepth: 2
 hideEditButton: true
@@ -13,19 +13,19 @@ _Ačkoli je již několik let starý, ponecháváme níže původní dokument, p
 
 ## Platforma pro chytré kontrakty a decentralizované aplikace nové generace {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Vývoj Bitcoinu Satoshi Nakamotem v roce 2009 je často oslavován jako radikální pokrok v oblasti peněz a měn, přičemž jde o první příklad digitálního aktiva, které současně nemá žádné krytí ani „[vnitřní hodnotu](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)“ a nemá žádného centralizovaného vydavatele ani správce. Nicméně další, pravděpodobně důležitější součástí bitcoinového experimentu je základní technologie blockchainu jakožto nástroj distribuovaného konsensu a pozornost se rychle začíná přesouvat k tomuto dalšímu aspektu Bitcoinu. Mezi běžně uváděné alternativní aplikace technologie blockchain patří využití digitálních aktiv na blockchainu k reprezentaci vlastních měn a finančních nástrojů („[colored coins](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)“), vlastnictví podkladového fyzického zařízení („[chytrý majetek](https://en.bitcoin.it/wiki/Smart_Property)“), nezaměnitelných aktiv, jako jsou doménová jména („[Namecoin](http://namecoin.org)“), a také složitější aplikace, které zahrnují digitální aktiva přímo řízená kusem kódu implementujícím libovolná pravidla („[chytré kontrakty](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)“), nebo dokonce na blockchainu založené „[decentralizované autonomní organizace](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)“ (DAO). To, co Ethereum zamýšlí poskytnout, je blockchain s vestavěným plnohodnotným Turingovsky úplným programovacím jazykem, který lze použít k vytvoření „kontraktů“, jež mohou kódovat libovolné funkce přechodu stavu, což uživatelům umožňuje vytvořit jakýkoli z výše popsaných systémů, stejně jako mnoho dalších, které jsme si dosud ani nedokázali představit, jednoduše zapsáním logiky do několika řádků kódu.
+Vývoj Bitcoinu Satoshi Nakamotem v roce 2009 je často oslavován jako radikální pokrok v oblasti peněz a měn, přičemž jde o první příklad digitálního aktiva, které současně nemá žádné krytí ani „[vnitřní hodnotu](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)“ a nemá žádného centralizovaného vydavatele ani správce. Nicméně další, pravděpodobně důležitější součástí bitcoinového experimentu je základní technologie blockchainu jakožto nástroj distribuovaného konsensu a pozornost se rychle začíná přesouvat k tomuto dalšímu aspektu Bitcoinu. Mezi běžně uváděné alternativní aplikace technologie blockchain patří využití digitálních aktiv na blockchainu k reprezentaci vlastních měn a finančních nástrojů („[colored coins](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)“), vlastnictví podkladového fyzického zařízení („[chytrý majetek](https://en.bitcoin.it/wiki/Smart_Property)“), nezaměnitelných aktiv, jako jsou doménová jména („[Namecoin](http://namecoin.org)“), a také složitější aplikace, které zahrnují digitální aktiva přímo řízená kusem kódu implementujícím libovolná pravidla („[chytré kontrakty](https://nakamotoinstitute.org/smart-contracts/)“), nebo dokonce na blockchainu založené „[decentralizované autonomní organizace](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)“ (DAO). To, co Ethereum zamýšlí poskytnout, je blockchain s vestavěným plnohodnotným Turingovsky úplným programovacím jazykem, který lze použít k vytvoření „kontraktů“, jež mohou kódovat libovolné funkce přechodu stavu, což uživatelům umožňuje vytvořit jakýkoli z výše popsaných systémů, stejně jako mnoho dalších, které jsme si dosud ani nedokázali představit, jednoduše zapsáním logiky do několika řádků kódu.
 
 ## Úvod do Bitcoinu a existujících konceptů {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Historie {#history}
 
-Koncept decentralizované digitální měny, stejně jako alternativní aplikace typu registrů majetku, existuje již desítky let. Anonymní protokoly elektronické hotovosti (e-cash) z 80. a 90. let, většinou spoléhající na kryptografické primitivum známé jako Chaumovo slepé podepisování (Chaumian blinding), poskytovaly měnu s vysokou mírou soukromí, ale tyto protokoly se z velké části neuchytily kvůli své závislosti na centralizovaném zprostředkovateli. V roce 1998 se [b-money](http://www.weidai.com/bmoney.txt) od Wei Daie stal prvním návrhem, který představil myšlenku vytváření peněz řešením výpočetních hádanek a decentralizovaného konsensu, ale návrh postrádal detaily o tom, jak by mohl být decentralizovaný konsensus skutečně implementován. V roce 2005 představil Hal Finney koncept „[opakovaně použitelných důkazů prací](https://nakamotoinstitute.org/finney/rpow/)“ (reusable proofs of work), systém, který využívá myšlenky z b-money společně s výpočetně náročnými hádankami Hashcash od Adama Backa k vytvoření konceptu kryptoměny, ale opět nedosáhl ideálu, protože spoléhal na důvěryhodné výpočty (trusted computing) jako backend. V roce 2009 byla decentralizovaná měna poprvé implementována v praxi Satoshi Nakamotem, který zkombinoval zavedená primitiva pro správu vlastnictví pomocí kryptografie veřejného klíče s algoritmem konsensu pro sledování toho, kdo vlastní mince, známým jako „důkaz prací (PoW)“.
+Koncept decentralizované digitální měny, stejně jako alternativní aplikace typu registrů majetku, existuje již desítky let. Anonymní protokoly elektronické hotovosti (e-cash) z 80. a 90. let, většinou spoléhající na kryptografické primitivum známé jako Chaumovo slepé podepisování (Chaumian blinding), poskytovaly měnu s vysokou mírou soukromí, ale tyto protokoly se z velké části neuchytily kvůli své závislosti na centralizovaném zprostředkovateli. V roce 1998 se [b-money](https://nakamotoinstitute.org/b-money/) od Wei Daie stal prvním návrhem, který představil myšlenku vytváření peněz řešením výpočetních hádanek a decentralizovaného konsensu, ale návrh postrádal detaily o tom, jak by mohl být decentralizovaný konsensus skutečně implementován. V roce 2005 představil Hal Finney koncept „[opakovaně použitelných důkazů prací](https://nakamotoinstitute.org/finney/rpow/)“ (reusable proofs of work), systém, který využívá myšlenky z b-money společně s výpočetně náročnými hádankami Hashcash od Adama Backa k vytvoření konceptu kryptoměny, ale opět nedosáhl ideálu, protože spoléhal na důvěryhodné výpočty (trusted computing) jako backend. V roce 2009 byla decentralizovaná měna poprvé implementována v praxi Satoshi Nakamotem, který zkombinoval zavedená primitiva pro správu vlastnictví pomocí kryptografie veřejného klíče s algoritmem konsensu pro sledování toho, kdo vlastní mince, známým jako „důkaz prací (PoW)“.
 
 Mechanismus za důkazem prací (PoW) byl v tomto prostoru průlomový, protože současně řešil dva problémy. Zaprvé poskytl jednoduchý a středně efektivní algoritmus konsensu, který umožnil uzlům v síti kolektivně se shodnout na sadě kanonických aktualizací stavu účetní knihy Bitcoinu. Zadruhé poskytl mechanismus umožňující volný vstup do procesu konsensu, čímž vyřešil politický problém rozhodování o tom, kdo může konsensus ovlivňovat, a zároveň zabránil Sybil útokům. Dělá to tak, že nahrazuje formální bariéru účasti, jako je požadavek na registraci jako jedinečná entita na konkrétním seznamu, ekonomickou bariérou – váha jednoho uzlu v procesu hlasování o konsensu je přímo úměrná výpočetnímu výkonu, který uzel přináší. Od té doby byl navržen alternativní přístup zvaný _důkaz podílem (PoS)_, který vypočítává váhu uzlu jako úměrnou jeho držbě měny a nikoli výpočetním zdrojům; diskuse o relativních výhodách obou přístupů přesahuje rámec tohoto dokumentu, ale je třeba poznamenat, že oba přístupy lze použít jako páteř kryptoměny.
 
 ### Bitcoin jako systém přechodu stavů {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Přechod stavu Etherea](./ethereum-state-transition.png)
 
 Z technického hlediska lze účetní knihu kryptoměny, jako je Bitcoin, považovat za systém přechodu stavů, kde existuje „stav“ skládající se ze stavu vlastnictví všech existujících bitcoinů a „funkce přechodu stavu“, která vezme stav a transakci a na výstupu vytvoří nový stav, který je výsledkem. Ve standardním bankovním systému je například stavem rozvaha, transakce je požadavek na přesun X $ od A k B a funkce přechodu stavu sníží hodnotu na účtu A o X $ a zvýší hodnotu na účtu B o X $. Pokud má účet A na prvním místě méně než X $, funkce přechodu stavu vrátí chybu. Lze tedy formálně definovat:
 
@@ -73,7 +73,7 @@ První polovina prvního kroku brání odesílatelům transakcí utrácet mince,
 
 ### Těžba {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Bloky Etherea](./ethereum-blocks.png)
 
 Pokud bychom měli přístup k důvěryhodné centralizované službě, implementace tohoto systému by byla triviální; mohl by být jednoduše naprogramován přesně tak, jak je popsáno, s využitím pevného disku centralizovaného serveru ke sledování stavu. S Bitcoinem se však snažíme vybudovat decentralizovaný měnový systém, takže budeme muset zkombinovat systém stavových transakcí se systémem konsensu, abychom zajistili, že se všichni shodnou na pořadí transakcí. Proces decentralizovaného konsensu Bitcoinu vyžaduje, aby se uzly v síti neustále pokoušely vytvářet balíčky transakcí zvané „bloky“. Síť má produkovat zhruba jeden blok každých deset minut, přičemž každý blok obsahuje časové razítko, nonce, odkaz na (tj. hash) předchozí blok a seznam všech transakcí, které proběhly od předchozího bloku. Postupem času to vytváří trvalý, neustále rostoucí „blockchain“, který se neustále aktualizuje, aby reprezentoval nejnovější stav účetní knihy Bitcoinu.
 
@@ -103,7 +103,7 @@ Jakmile proběhne krok (1), po několika minutách nějaký těžař zahrne tran
 
 ### Merkleovy stromy {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV v Bitcoinu](./spv-bitcoin.png)
 
 _Vlevo: k poskytnutí důkazu o platnosti větve stačí prezentovat pouze malý počet uzlů v Merkleově stromu._
 
@@ -186,7 +186,7 @@ Všimněte si, že povolený limit gasu přidělený transakcí nebo kontraktem 
 
 ### Funkce přechodu stavu Etherea {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Přechod stavu etheru](./ether-state-transition.png)
 
 Funkci přechodu stavu Etherea, `APPLY(S,TX) -> S'`, lze definovat následovně:
 
@@ -231,7 +231,7 @@ Formální model provádění kódu EVM je překvapivě jednoduchý. Zatímco vi
 
 ### Blockchain a těžba {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagram aplikace bloku Etherea](./ethereum-apply-block-diagram.png)
 
 Blockchain Etherea je v mnoha ohledech podobný blockchainu Bitcoinu, ačkoli má určité rozdíly. Hlavní rozdíl mezi Ethereem a Bitcoinem s ohledem na architekturu blockchainu spočívá v tom, že na rozdíl od Bitcoinu obsahují bloky Etherea kopii jak seznamu transakcí, tak nejnovějšího stavu. Kromě toho jsou v bloku uloženy také dvě další hodnoty, číslo bloku a obtížnost. Základní algoritmus pro validaci bloku v Ethereu je následující:
 
@@ -449,7 +449,7 @@ Model emise bude následující:
 
 #### Dlouhodobá míra růstu nabídky (v procentech) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflace Etherea](./ethereum-inflation.png)
 
 _Navzdory lineární emisi měny, stejně jako u sítě Bitcoin, míra růstu nabídky v průběhu času přesto klesá k nule._
 
@@ -496,7 +496,7 @@ Koncept libovolné funkce přechodu stavu, jak ji implementuje protokol Ethereum
 1. [Vnitřní hodnota](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Chytrý majetek](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Chytré kontrakty](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Opakovaně použitelné důkazy prací (PoW)](https://nakamotoinstitute.org/finney/rpow/)
 6. [Bezpečné vlastnické tituly s autoritou vlastníka](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)
@@ -509,7 +509,7 @@ Koncept libovolné funkce přechodu stavu, jak ji implementuje protokol Ethereum
 14. [Merkleovy stromy](https://wikipedia.org/wiki/Merkle_tree)
 15. [Patricia stromy](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ a autonomní agenti, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ a autonomní agenti, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn o chytrém majetku na Turing Festivalu](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [Ethereum RLP](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Ethereum Merkle Patricia stromy](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

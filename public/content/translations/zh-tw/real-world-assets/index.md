@@ -1,7 +1,7 @@
 ---
 title: "真實世界資產 (RWA)"
 metaTitle: "什麼是 RWA？ | 真實世界資產的優勢與用途"
-description: "以太坊上的真實世界資產概覽"
+description: "什麼是真實世界資產 (RWA)？了解國債、房地產和商品等資產如何在以太坊上被代幣化，以及其優勢與風險。"
 lang: zh-tw
 template: use-cases
 image: /images/man-and-dog-playing.png
@@ -33,7 +33,7 @@ RWA 代幣沒有任何內在價值。相反地，它們反映了其所代表物�
   <Card title="全球機會" emoji="🌏" description="真實世界資產 (RWA) 消除了投資的地理障礙。您可以購買位於世界各地資產的代幣。" />
   <Card title="讓資產具備流動性" emoji="🖼️" description="許多資產缺乏流動性。它們很有價值，但這與擁有可花費的現金不同。透過將資產代幣化，所有者可以將其部分或全部轉化為可使用的價值。"/>
   <Card title="全球市場" emoji="💰" description="尋求將資產變現的所有者可以接觸到更廣泛的投資者，而不僅僅是那些通常買得起土地、股權、藝術品或傳統金融工具的人。" />
-  <Card title="省去中間人" emoji="👩‍💻" description="代幣在智慧合約上運行，這意味著代幣可以點對點交易，無需中間人及其相關費用。" />
+  <Card title="省去中間人" emoji="👩‍💻" description="代幣在智能合約上運行，這意味著代幣可以點對點交易，無需中間人及其相關費用。" />
 </Grid>
 
 ## RWA 是如何運作的？ {#how-rwas-work}

@@ -14,7 +14,7 @@ Es gibt zwei wahrscheinliche Wege, auf denen sie versuchen, Sie zu täuschen:
 Um zu veranschaulichen, was Scam-Token sind und wie man sie erkennt, sehen wir uns ein Beispiel an: [`wARB`](https://eth.blockscout.com/token/0xB047c8032b99841713b8E3872F06cF32beb27b82). Dieser Token versucht, wie der legitime [`ARB`](https://eth.blockscout.com/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1)-Token auszusehen.
 
 <ExpandableCard
-title="What is ARB?"
+title="Was ist ARB?"
 contentPreview=''>
 
 Arbitrum ist eine Organisation, die [Optimistic Rollups](/developers/docs/scaling/optimistic-rollups/) entwickelt und verwaltet. Ursprünglich war Arbitrum als gewinnorientiertes Unternehmen organisiert, unternahm dann aber Schritte, um dezentral zu werden. Als Teil dieses Prozesses gaben sie einen handelbaren [Governance-Token](/dao/#token-based-membership) heraus.
@@ -22,7 +22,7 @@ Arbitrum ist eine Organisation, die [Optimistic Rollups](/developers/docs/scalin
 </ExpandableCard>
 
 <ExpandableCard
-title="Why is the scam token called wARB?"
+title="Warum heißt der Betrugs-Token wARB?"
 contentPreview=''>
 
 Es gibt in Ethereum die Konvention, dass wir, wenn ein Vermögenswert nicht ERC-20-konform ist, eine "Wrapped"-Version (eingepackte Version) davon erstellen, deren Name mit "w" beginnt. So haben wir zum Beispiel wBTC für Bitcoin und <a href="https://cointelegraph.com/news/what-is-wrapped-ethereum-weth-and-how-does-it-work">wETH für Ether</a>.
@@ -36,7 +36,7 @@ Es macht keinen Sinn, eine Wrapped-Version eines ERC-20-Tokens zu erstellen, der
 Der ganze Sinn von Ethereum ist die Dezentralisierung. Das bedeutet, dass es keine zentrale Autorität gibt, die Ihre Vermögenswerte beschlagnahmen oder Sie daran hindern kann, einen Smart Contract bereitzustellen. Es bedeutet aber auch, dass Betrüger jeden beliebigen Smart Contract bereitstellen können, den sie möchten.
 
 <ExpandableCard
-title="What are smart contracts?"
+title="Was sind Smart Contracts?"
 contentPreview=''>
 
 [Smart Contracts](/developers/docs/smart-contracts/) sind die Programme, die auf der Ethereum-Blockchain ausgeführt werden. Jeder ERC-20-Token ist beispielsweise als Smart Contract implementiert.
@@ -73,17 +73,17 @@ Die beste Methode, um dies zu vermeiden, besteht darin, die URL der von Ihnen be
 
 Scam-Token haben in der Regel winzige Liquiditätspools, wenn überhaupt, da die Betrüger keine echten Vermögenswerte riskieren wollen. Zum Beispiel hält der `ARB`/`ETH` Uniswap-Pool etwa eine Million Dollar ([siehe hier für den aktuellen Wert](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) und der Kauf oder Verkauf eines kleinen Betrags wird den Preis nicht verändern:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Kauf eines legitimen Tokens](./uniswap-real.png)
 
 Wenn Sie jedoch versuchen, den Scam-Token `wARB` zu kaufen, würde selbst ein winziger Kauf den Preis um über 90 % verändern:
 
-![Buying a scam token](./uniswap-scam.png)
+![Kauf eines Scam-Tokens](./uniswap-scam.png)
 
 Dies ist ein weiterer Beweis, der uns zeigt, dass `wARB` wahrscheinlich kein legitimer Token ist.
 
 3. **Suchen Sie in Etherscan**. Viele Scam-Token wurden bereits von der Community identifiziert und gemeldet. Solche Token sind [in Etherscan markiert](https://info.etherscan.com/etherscan-token-reputation/). Obwohl Etherscan keine maßgebliche Quelle der Wahrheit ist (es liegt in der Natur dezentraler Netzwerke, dass es keine maßgebliche Quelle für Legitimität geben kann), sind Token, die von Etherscan als Betrug identifiziert werden, wahrscheinlich auch Betrug.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Scam-Token in Etherscan](./etherscan-scam.png)
 
 ## Fazit {#conclusion}
 

@@ -1,6 +1,6 @@
 ---
 title: "⁦dapps⁧ ची तांत्रिक ओळख"
-description:
+description: "dapps ची तांत्रिक ओळख: विकेंद्रित ॲप्लिकेशन्स इथेरियमवरील स्मार्ट कॉन्ट्रॅक्ट्स आणि फ्रंटएंड कसे एकत्र करतात आणि ते वेब ॲप्सपेक्षा कसे वेगळे आहेत."
 lang: mr
 ---
 
@@ -49,7 +49,7 @@ dapps ची ओळख करून देण्यासाठी, आपल्
 
 ## dapps तयार करण्यासाठी टूल्स {#dapp-tools}
 
-**Scaffold-ETH _- तुमच्या स्मार्ट कॉन्ट्रॅक्टशी जुळवून घेणारा फ्रंटएंड वापरून Solidity सह त्वरित प्रयोग करा._**
+**Scaffold-ETH 2 _- तुमच्या स्मार्ट कॉन्ट्रॅक्टशी जुळवून घेणारा फ्रंटएंड वापरून Solidity सह त्वरित प्रयोग करा._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [उदाहरण dapp](https://punkwallet.io/)
@@ -63,12 +63,12 @@ dapps ची ओळख करून देण्यासाठी, आपल्
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- इथेरियम डेव्हलपर्ससाठी त्यांचा नोड तपासण्यासाठी आणि ब्राउझरमधून RPC कॉल्स तयार करण्यासाठी आणि डीबग करण्यासाठी FOSS टूल._**
+**Etherflow _- इथेरियम डेव्हलपर्ससाठी त्यांच्या नोडची चाचणी करण्यासाठी आणि ब्राउझरमधून RPC कॉल्स तयार करण्यासाठी आणि डीबग करण्यासाठी FOSS टूल._**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _- Web3 डेव्हलपमेंटसाठी प्रत्येक भाषेतील SDKs, स्मार्ट कॉन्ट्रॅक्ट्स, टूल्स आणि पायाभूत सुविधा._**
+**thirdweb _- Web3 डेव्हलपमेंटसाठी प्रत्येक भाषेतील SDKs, स्मार्ट कॉन्ट्रॅक्ट्स, टूल्स आणि इन्फ्रास्ट्रक्चर._**
 
 - [होमपेज](https://thirdweb.com/)
 - [डॉक्युमेंटेशन](https://portal.thirdweb.com/)
@@ -79,7 +79,6 @@ dapps ची ओळख करून देण्यासाठी, आपल्
 - [crossmint.com](https://www.crossmint.com)
 - [डॉक्युमेंटेशन](https://docs.crossmint.com)
 - [डिस्कॉर्ड्](https://discord.com/invite/crossmint)
-
 ## पुढील वाचन {#further-reading}
 
 - [dapps एक्सप्लोर करा](/apps)
@@ -97,8 +96,7 @@ _तुम्हाला मदत केलेल्या एखाद्य�
 
 ## ट्युटोरियल्स: इथेरियमवर ॲप्स आणि फ्रंटएंड्स तयार करा {#tutorials}
 
-- [युनिस्वॅप-v2 कॉन्ट्रॅक्ट वॉक-थ्रू](/developers/tutorials/uniswap-v2-annotated-code/) _– स्वयंचलित बाजार निर्माता (AMM) कसे कार्य करते हे स्पष्ट करणारे युनिस्वॅप v2 कोअर कॉन्ट्रॅक्ट्सचे भाष्य केलेले वॉकथ्रू._
-- [तुमच्या कॉन्ट्रॅक्टसाठी यूजर इंटरफेस तयार करणे](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– तुमच्या स्मार्ट कॉन्ट्रॅक्टशी कनेक्ट होणारा आधुनिक React + Wagmi फ्रंटएंड कसा तयार करायचा._
-- [नवशिक्यांसाठी हॅलो वर्ल्ड स्मार्ट कॉन्ट्रॅक्ट – फुलस्टॅक](/developers/tutorials/hello-world-smart-contract-fullstack/) _– एंड-टू-एंड ट्युटोरियल: एका साध्या स्मार्ट कॉन्ट्रॅक्टसाठी फ्रंटएंड लिहा, प्रस्थापित करा आणि तयार करा._
-- [Web3 ॲप्ससाठी सर्व्हर कंपोनंट्स आणि एजंट्स](/developers/tutorials/server-components/) _– ब्लॉकचेन घटना ऐकणारे आणि व्यवहारांसह प्रतिसाद देणारे TypeScript सर्व्हर कंपोनंट्स कसे लिहायचे._
-- [विकेंद्रित यूजर इंटरफेसेससाठी IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– सेन्सॉरशिपला विरोध करण्यासाठी तुमच्या dapp चा फ्रंटएंड IPFS वर कसा होस्ट करायचा._
+- [युनिस्वॅप-v2 कॉन्ट्रॅक्ट वॉक-थ्रू](/developers/tutorials/uniswap-v2-annotated-code/) _– AMM कसे कार्य करते हे स्पष्ट करणाऱ्या युनिस्वॅप v2 कोअर कॉन्ट्रॅक्ट्सचा ॲनोटेटेड वॉक-थ्रू._
+- [तुमच्या कॉन्ट्रॅक्टसाठी यूजर इंटरफेस तयार करणे](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– तुमच्या स्मार्ट कॉन्ट्रॅक्टशी कनेक्ट होणारा आधुनिक React + Wagmi फ्रंटएंड कसा तयार करावा._
+- [Web3 ॲप्ससाठी सर्व्हर कंपोनंट्स आणि एजंट्स](/developers/tutorials/server-components/) _– ब्लॉकचेन घटना ऐकणारे आणि व्यवहारांसह प्रतिसाद देणारे TypeScript सर्व्हर कंपोनंट्स कसे लिहावेत._
+- [विकेंद्रित यूजर इंटरफेससाठी IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– सेन्सॉरशिपला विरोध करण्यासाठी तुमच्या dapp चे फ्रंटएंड IPFS वर कसे होस्ट करावे._

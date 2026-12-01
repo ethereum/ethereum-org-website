@@ -1,7 +1,7 @@
 ---
 title: Finanza decentralizzata (DeFi)
 metaTitle: "Cos'è la DeFi? | Vantaggi e utilizzo della finanza decentralizzata"
-description: Una panoramica sulla DeFi su Ethereum
+description: "Cos'è la DeFi? Scopri come la finanza decentralizzata su Ethereum permette a chiunque di prestare, assumere prestiti, fare trading e guadagnare interessi senza banche, e i rischi connessi."
 lang: it
 template: use-cases
 image: /images/use-cases/defi.png
@@ -102,7 +102,7 @@ Come blockchain, Ethereum è progettata per inviare transazioni in modo sicuro e
 
 #### Trasmettere denaro in streaming in tutto il mondo... {#stream-money}
 
-Puoi anche trasmettere denaro in streaming su Ethereum. Questo ti permette di pagare a qualcuno il suo stipendio al secondo, dandogli accesso al suo denaro ogni volta che ne ha bisogno. O affittare qualcosa al secondo, come un armadietto o un monopattino elettrico.
+Puoi anche trasmettere denaro in streaming su Ethereum. Invece di inviare un unico grande pagamento, i pagamenti in streaming trasferiscono piccoli importi in modo continuo nel tempo. Questo ti permette di pagare a qualcuno il suo stipendio al secondo, dandogli accesso al proprio denaro ogni volta che ne ha bisogno. Può anche essere utilizzato per pagare servizi che vengono fatturati in modo continuo, come l'affitto di un armadietto o di un monopattino elettrico.
 
 E se non vuoi inviare o trasmettere in streaming [ETH](/glossary/#ether) a causa di quanto può cambiare il suo valore, ci sono valute alternative su Ethereum: le [stablecoin](/glossary/#stablecoin).
 

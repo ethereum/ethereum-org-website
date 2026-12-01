@@ -1,14 +1,14 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/tutorials/scam-token-tricks/index.md",
-  "generatedAt": "2026-06-17T00:42:20.990Z",
-  "rootHash": "917539f8bba3",
+  "generatedAt": "2026-12-01T04:54:10.320Z",
+  "rootHash": "7d211fe786b8",
   "tree": {
-    "contentHash": "c14d5af540a6",
-    "anchorHash": "f17592866275",
+    "contentHash": "985af9d09ffd",
+    "anchorHash": "f13b4d2007c8",
     "children": {
       "frontmatter:title": {
-        "contentHash": "a7bc175bd546",
+        "contentHash": "bafabb4840a1",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
@@ -20,8 +20,37 @@
         "anchorHash": "db965b80c20c"
       },
       "frontmatter:tags": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0133a590f738"
+        "contentHash": "96d2da9e727f",
+        "anchorHash": "58df6e0693de",
+        "children": {
+          "0": {
+            "contentHash": "de5d4b32ca82",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "659dae769fc3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "845516ec99f3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "3": {
+            "contentHash": "eda71746c01c",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "4": {
+            "contentHash": "969545dde158",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
       },
       "frontmatter:skill": {
         "contentHash": "e3b0c44298fc",
@@ -202,7 +231,7 @@
       },
       "compare-legit-erc20": {
         "contentHash": "111c8079b6e0",
-        "anchorHash": "e392cf81d05f",
+        "anchorHash": "36b4a60c9428",
         "labelHash": "87141252a980",
         "children": {
           "_label": {
@@ -223,7 +252,7 @@
           },
           "constants-for-privileged-addresses": {
             "contentHash": "a79645684e8f",
-            "anchorHash": "56ea16984564",
+            "anchorHash": "3da41301ca56",
             "labelHash": "4be401e2e42e",
             "children": {
               "_label": {
@@ -343,7 +372,7 @@
           },
           "the-fake-transfer-function": {
             "contentHash": "cf5bcad8c59b",
-            "anchorHash": "2b94e57189c4",
+            "anchorHash": "7de1368f9696",
             "labelHash": "adc9911cd0de",
             "children": {
               "_label": {
@@ -356,7 +385,7 @@
               },
               "link:0": {
                 "contentHash": "b1b53b0cdb59",
-                "anchorHash": "6f754d53dba3"
+                "anchorHash": "9f3732e2a6e1"
               },
               "prose:3": {
                 "contentHash": "256b8cea73fd",
@@ -697,7 +726,7 @@
           },
           "code-quality-issues": {
             "contentHash": "34d4d0b7985f",
-            "anchorHash": "19abc67e82b1",
+            "anchorHash": "296671aa3fda",
             "labelHash": "48dd5a3e5970",
             "children": {
               "_label": {
@@ -710,7 +739,7 @@
               },
               "the-mount-function": {
                 "contentHash": "ea49162561d0",
-                "anchorHash": "2c3fca1ec946",
+                "anchorHash": "864d064aba8a",
                 "labelHash": "0b6b1a7d1f53",
                 "children": {
                   "_label": {
@@ -731,7 +760,7 @@
                   },
                   "link:1": {
                     "contentHash": "e922b2d39a3d",
-                    "anchorHash": "a2d350a6b16b"
+                    "anchorHash": "566052fcde0c"
                   },
                   "prose:6": {
                     "contentHash": "806980f927a7",
@@ -1436,5 +1465,5 @@
       "conclusion"
     ]
   },
-  "sourceCommitSha": "011881e8a574cb2bf80cd15a02cdf42419d97687"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

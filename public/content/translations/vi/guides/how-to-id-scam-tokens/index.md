@@ -1,6 +1,6 @@
 ---
-title: Cách nhận biết token lừa đảo
-description: Tìm hiểu về token lừa đảo, cách chúng ngụy trang thành hợp pháp và cách phòng tránh.
+title: "Cách nhận biết token lừa đảo"
+description: "Tìm hiểu về token lừa đảo, cách chúng ngụy trang thành hợp pháp và cách phòng tránh."
 lang: vi
 ---
 
@@ -14,7 +14,7 @@ Có hai cách mà chúng có thể lừa dối bạn:
 Để minh họa token lừa đảo là gì và cách nhận biết chúng, chúng ta sẽ xem xét một ví dụ: [`wARB`](https://eth.blockscout.com/token/0xB047c8032b99841713b8E3872F06cF32beb27b82). Token này cố gắng ngụy trang giống như token [`ARB`](https://eth.blockscout.com/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1) hợp pháp.
 
 <ExpandableCard
-title="What is ARB?"
+title="ARB là gì?"
 contentPreview=''>
 
 Arbitrum là một tổ chức phát triển và quản lý các [bản cuộn optimistic (optimistic rollups)](/developers/docs/scaling/optimistic-rollups/). Ban đầu, Arbitrum được tổ chức dưới dạng một công ty vì lợi nhuận, nhưng sau đó đã thực hiện các bước để phi tập trung hóa. Là một phần của quá trình đó, họ đã phát hành một [token quản trị](/dao/#token-based-membership) có thể giao dịch.
@@ -22,7 +22,7 @@ Arbitrum là một tổ chức phát triển và quản lý các [bản cuộn o
 </ExpandableCard>
 
 <ExpandableCard
-title="Why is the scam token called wARB?"
+title="Tại sao token lừa đảo lại được gọi là wARB?"
 contentPreview=''>
 
 Có một quy ước trên Ethereum là khi một tài sản không tuân thủ ERC-20, chúng ta tạo ra một phiên bản "được bọc" (wrapped) của nó với tên bắt đầu bằng chữ "w". Vì vậy, ví dụ, chúng ta có wBTC cho bitcoin và <a href="https://cointelegraph.com/news/what-is-wrapped-ethereum-weth-and-how-does-it-work">wETH cho ether</a>.
@@ -36,7 +36,7 @@ Việc tạo ra một phiên bản được bọc của một token ERC-20 đã 
 Mục đích cốt lõi của Ethereum là sự phi tập trung. Điều này có nghĩa là không có cơ quan trung ương nào có thể tịch thu tài sản của bạn hoặc ngăn cản bạn triển khai một hợp đồng thông minh. Nhưng điều đó cũng có nghĩa là những kẻ lừa đảo có thể triển khai bất kỳ hợp đồng thông minh nào chúng muốn.
 
 <ExpandableCard
-title="What are smart contracts?"
+title="Hợp đồng thông minh là gì?"
 contentPreview=''>
 
 [Hợp đồng thông minh](/developers/docs/smart-contracts/) là các chương trình chạy trên chuỗi khối Ethereum. Ví dụ, mọi token ERC-20 đều được triển khai dưới dạng một hợp đồng thông minh.
@@ -73,17 +73,17 @@ Cách tốt nhất để tránh điều này là kiểm tra cẩn thận URL c�
 
 Các token lừa đảo thường có các pool thanh khoản rất nhỏ, nếu có, bởi vì những kẻ lừa đảo không muốn mạo hiểm với tài sản thật. Ví dụ, pool Uniswap `ARB`/`ETH` nắm giữ khoảng một triệu đô la ([xem tại đây để biết giá trị cập nhật](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) và việc mua hoặc bán một lượng nhỏ sẽ không làm thay đổi giá:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Mua một token hợp pháp](./uniswap-real.png)
 
 Nhưng khi bạn cố gắng mua token lừa đảo `wARB`, ngay cả một giao dịch mua rất nhỏ cũng sẽ làm thay đổi giá hơn 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Mua một token lừa đảo](./uniswap-scam.png)
 
 Đây là một bằng chứng khác cho chúng ta thấy `wARB` không có khả năng là một token hợp pháp.
 
 3. **Tra cứu trên Etherscan**. Rất nhiều token lừa đảo đã được cộng đồng xác định và báo cáo. Những token như vậy được [đánh dấu trên Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Mặc dù Etherscan không phải là một nguồn sự thật có thẩm quyền (bản chất của các mạng phi tập trung là không thể có một nguồn có thẩm quyền về tính hợp pháp), nhưng các token được Etherscan xác định là lừa đảo thì rất có khả năng là lừa đảo.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Token lừa đảo trên Etherscan](./etherscan-scam.png)
 
 ## Kết luận {#conclusion}
 

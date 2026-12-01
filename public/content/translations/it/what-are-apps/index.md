@@ -50,7 +50,7 @@ Le app sono alimentate da smart contract: frammenti di codice che risiedono sull
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Illustrazione di uno sviluppatore Ethereum che costruisce un blocco](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Quando le app sono tutte costruite su Ethereum, sono tutte compatibili. Un token
 <ExpandableCard title="Qual è il miglior portafoglio cripto?" visible>
   <p>Un portafoglio cripto ti permette di conservare i tuoi token e gestire il tuo account Ethereum. Ci sono molti ottimi portafogli, ognuno con uno scopo diverso. Per scoprire quale portafoglio è il migliore per te, visita il nostro [elenco di portafogli](/wallets/find-wallet).</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

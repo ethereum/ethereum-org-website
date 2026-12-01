@@ -1,7 +1,7 @@
 ---
-title: Comment créer un compte Ethereum
-metaTitle: Comment « créer » un compte Ethereum
-description: Un guide étape par étape sur la création d'un compte Ethereum à l'aide d'un portefeuille.
+title: "Comment créer un compte Ethereum"
+metaTitle: "Comment « créer » un compte Ethereum"
+description: "Un guide étape par étape pour créer un compte Ethereum : choisissez un portefeuille, sauvegardez votre phrase de récupération en toute sécurité et obtenez votre première adresse Ethereum."
 lang: fr
 ---
 
@@ -20,7 +20,7 @@ Un portefeuille est une application qui vous aide à gérer votre compte Ethereu
 
 Si vous êtes novice, vous pouvez sélectionner le filtre « Nouveau dans la crypto » sur la page « trouver un portefeuille » pour identifier les portefeuilles qui devraient inclure toutes les fonctionnalités nécessaires adaptées aux débutants.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Sélection de filtre sur la page « trouver un portefeuille »](./wallet-box.png)
 
 Il existe également d'autres filtres de profil pour répondre à vos besoins. Ce sont des exemples de portefeuilles couramment utilisés - vous devriez faire vos propres recherches avant de faire confiance à un logiciel.
 

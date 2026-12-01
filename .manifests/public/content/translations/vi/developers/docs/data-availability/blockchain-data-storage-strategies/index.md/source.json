@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/data-availability/blockchain-data-storage-strategies/index.md",
-  "generatedAt": "2026-06-17T21:45:16.990Z",
-  "rootHash": "ec4849a883b8",
+  "generatedAt": "2026-12-01T04:32:11.844Z",
+  "rootHash": "335df0722c94",
   "tree": {
     "contentHash": "115c25e9bb39",
-    "anchorHash": "97af23d89184",
+    "anchorHash": "4798dcbdd198",
     "children": {
       "frontmatter:title": {
         "contentHash": "2415f9a10fe5",
@@ -322,7 +322,7 @@
       },
       "calldata": {
         "contentHash": "a77eea551f56",
-        "anchorHash": "3d82867b753f",
+        "anchorHash": "78b23365d16d",
         "labelHash": "4bf2b086b753",
         "children": {
           "_label": {
@@ -335,7 +335,7 @@
           },
           "link:0": {
             "contentHash": "8fdf31440713",
-            "anchorHash": "e9cde01b56d8"
+            "anchorHash": "f32a848e3fa7"
           },
           "prose:8": {
             "contentHash": "3ddffff82db1",
@@ -666,5 +666,5 @@
       "summary"
     ]
   },
-  "sourceCommitSha": "f26be930391cbd4b6e0fa6c38957c436ace60c17"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

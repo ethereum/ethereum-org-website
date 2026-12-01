@@ -1,6 +1,6 @@
 ---
-title: Языковые ресурсы
-description: Ресурсы на других языках для изучения Эфириума
+title: "Языковые ресурсы"
+description: "Ресурсы на других языках для изучения Эфириума"
 lang: ru
 ---
 
@@ -16,9 +16,9 @@ lang: ru
 
 Сайт Ethereum.org переведен более чем на 40 языков, которые вы можете найти с помощью нашего меню выбора языка, расположенного в верхней части каждой страницы.
 
-![Language selector menu](./language-selector-menu.png)
+![Меню выбора языка](./language-selector-menu.png)
 
-Если вы владеете двумя языками и хотите помочь нам охватить больше людей, вы также можете принять участие в [Программе перевода ethereum.org](/contributing/translation-program/#translation-program) и помочь нам перевести сайт.
+Если вы владеете двумя языками и хотите помочь нам охватить больше людей, вы также можете принять участие в [Программе перевода ethereum.org](/contributing/translation-program/) и помочь нам перевести сайт.
 
 ## Ресурсы сообщества {#community}
 
@@ -27,7 +27,7 @@ lang: ru
 **Новости**
 
 - [BeInCrypto](http://www.beincrypto.com.br) — новости и статьи о криптовалюте, включая список бирж, доступных в Бразилии
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) — бразильская версия Cointelegraph, крупного новостного издания о криптовалюте
+- [Cointelegraph](https://cointelegraph.com.br/) — бразильская версия Cointelegraph, крупного новостного издания о криптовалюте
 - [Livecoins](http://www.livecoins.com.br/ethereum) — новости и инструменты для криптовалют
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) — новости и отчеты о криптовалюте
 - [Modular Crypto](https://modularcrypto.xyz/) — новости о криптовалюте и образовательные статьи
@@ -37,7 +37,7 @@ lang: ru
 - [web3dev](https://www.web3dev.com.br/) — центр контента и сообщество в Дискорд для разработчиков Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) — ресурсы для изучения Web3 и децентрализованных финансов (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) — новости и обучение по криптовалюте, включая «Эфириум для начинающих» и «DeFi для начинающих»
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) — аналитика из криптовалютного пространства, обучение и блог
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) — аналитика из криптовалютного пространства, обучение и блог
 - [Cointimes](http://www.cointimes.com.br/) — новости и обучение по криптовалюте
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) — руководство, отвечающее на самые частые и фундаментальные вопросы о криптовалюте
 
@@ -45,7 +45,7 @@ lang: ru
 
 **Общие ресурсы**
 
-- [Ethereum.cn](https://www.ethereum.cn/) — контент, поддерживаемый сообществом, охватывающий обновление уровня консенсуса, все заметки со встреч основных разработчиков, уровень 2 (l2) и т. д.
+- [Ethereum.cn](https://www.ethereum.cn/) — контент, поддерживаемый сообществом, охватывающий обновление уровня консенсуса, все заметки со встреч основных разработчиков, уровень 2 (L2) и т. д.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) — изучите все: от основ до продвинутых тем об Эфириуме
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) — контент, поддерживаемый сообществом, охватывающий знания об Эфириуме, DeFi, NFT и Web3
 - [123ETH](https://123eth.org/) — портал в экосистему Эфириума

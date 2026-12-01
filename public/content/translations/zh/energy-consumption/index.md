@@ -1,7 +1,7 @@
 ---
-title: 以太坊的能源消耗
-metaTitle: 以太坊能源消耗
-description: 了解以太坊能源消耗所需的基本信息。
+title: "以太坊的能源消耗"
+metaTitle: "以太坊能源消耗"
+description: "了解以太坊能源消耗所需的基本信息。"
 lang: zh
 ---
 
@@ -50,7 +50,7 @@ lang: zh
 
 从一开始，以太坊就计划实施基于权益证明的共识机制，但在不牺牲安全性和去中心化的前提下做到这一点，需要多年的专注研发。因此，最初使用了工作量证明机制来启动网络。工作量证明要求矿工使用他们的计算硬件来计算一个值，在此过程中会消耗能源。
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![比较以太坊合并前后的能源消耗，左侧用埃菲尔铁塔（330米高）象征合并前的高能耗，右侧用一个4厘米高的乐高小人代表合并后能耗的大幅减少](energy_consumption_pre_post_merge.png)
 
 CCRI 估计，合并 (The Merge) 使以太坊的年化电力消耗减少了 **99.988%** 以上。同样，以太坊的碳足迹减少了约 **99.992%**（从 11,016,000 吨降至 870 吨二氧化碳当量）。客观地看，这种排放量的减少就像从埃菲尔铁塔的高度缩小到一个小塑料玩具人偶，如上图所示。因此，保护网络安全的环境成本大幅降低。同时，网络的安全性也被认为得到了提高。
 
@@ -83,3 +83,5 @@ Web3 原生公共物品融资平台（如 [Gitcoin](https://gitcoin.co)）开展
 
 - [信标链](/roadmap/beacon-chain)
 - [合并](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

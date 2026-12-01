@@ -1,11 +1,11 @@
 ---
 title: Ajenti wa akili bandia
 metaTitle: Ajenti wa akili bandia | Ajenti wa akili bandia kwenye Ethereum
-description: Muhtasari wa ajenti wa akili bandia kwenye Ethereum
+description: Ajenti wa akili bandia kwenye Ethereum ni nini? Jifunze jinsi ajenti wanaojitegemea wanavyoshikilia mali, kufanya biashara, kutumia fedha zilizogatuliwa (DeFi) na kulipana mnyororoni, pamoja na hatari za kuzingatia.
 lang: sw
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: Watu wamekusanyika kwenye meza ya terminali
 summaryPoints:
   - "Akili bandia inayoingiliana na mnyororo wa vitalu na kufanya biashara kwa kujitegemea"

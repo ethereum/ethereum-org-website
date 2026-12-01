@@ -5,7 +5,7 @@ description: Le informazioni di base necessarie per comprendere il consumo energ
 lang: it
 ---
 
-[Ethereum](/) è una blockchain ecologica. Il meccanismo di consenso [Proof-of-Stake (PoS)](/developers/docs/consensus-mechanisms/pos) di Ethereum utilizza ETH invece di [energia per proteggere la rete](/developers/docs/consensus-mechanisms/pow). Il consumo energetico di Ethereum è di circa [~0,0026 TWh/anno](https://carbon-ratings.com/eth-report-2022) sull'intera rete globale.
+[Ethereum](/) è una blockchain ecologica. Il meccanismo di consenso [Proof-of-Stake (PoS)](/developers/docs/consensus-mechanisms/pos) di Ethereum utilizza ETH invece di [energia per proteggere la rete](/developers/docs/consensus-mechanisms/pow). Il consumo energetico di Ethereum è di circa [\~0,0026 TWh/anno](https://carbon-ratings.com/eth-report-2022) sull'intera rete globale.
 
 La stima del consumo energetico per Ethereum proviene da uno studio del [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Hanno generato stime dal basso verso l'alto (bottom-up) del consumo di elettricità e dell'impronta di carbonio della rete Ethereum ([vedi il rapporto](https://carbon-ratings.com/eth-report-2022)). Hanno misurato il consumo di elettricità di diversi nodi con varie configurazioni hardware e software dei client. I **2.601 MWh** (0,0026 TWh) stimati per il consumo annuo di elettricità della rete corrispondono a emissioni annuali di carbonio pari a **870 tonnellate di CO2e** applicando fattori di intensità di carbonio specifici per regione. Questo valore cambia man mano che i nodi entrano ed escono dalla rete: puoi tenerne traccia utilizzando una stima della media mobile a 7 giorni fornita dal [Cambridge Blockchain Network Sustainability Index](https://ccaf.io/cbnsi/ethereum) (nota che utilizzano un metodo leggermente diverso per le loro stime; i dettagli sono disponibili sul loro sito).
 
@@ -50,7 +50,7 @@ Il dispendio energetico di Ethereum è molto basso, ma non è sempre stato così
 
 Fin dall'inizio, Ethereum aveva pianificato di implementare un meccanismo di consenso basato sulla Proof-of-Stake, ma farlo senza sacrificare la sicurezza e la decentralizzazione ha richiesto anni di ricerca e sviluppo mirati. Pertanto, è stato utilizzato un meccanismo di Prova di lavoro per avviare la rete. La Prova di lavoro richiede ai minatori di utilizzare il proprio hardware informatico per calcolare un valore, consumando energia nel processo.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Confronto del consumo energetico di Ethereum prima e dopo The Merge, utilizzando la Torre Eiffel (alta 330 metri) a sinistra per simboleggiare l'elevato consumo energetico prima di The Merge, e un piccolo omino Lego alto 4 cm a destra per rappresentare la drastica riduzione del consumo di energia dopo The Merge](energy_consumption_pre_post_merge.png)
 
 Il CCRI stima che The Merge abbia ridotto il consumo di elettricità annualizzato di Ethereum di oltre il **99,988%**. Allo stesso modo, l'impronta di carbonio di Ethereum è diminuita di circa il **99,992%** (da 11.016.000 a 870 tonnellate di CO2e). Per mettere questo in prospettiva, la riduzione delle emissioni è come passare dall'altezza della Torre Eiffel a un piccolo omino giocattolo di plastica, come illustrato nella figura sopra. Di conseguenza, il costo ambientale per proteggere la rete è drasticamente ridotto. Allo stesso tempo, si ritiene che la sicurezza della rete sia migliorata.
 
@@ -83,3 +83,5 @@ Le piattaforme di finanziamento dei beni pubblici native del Web3 come [Gitcoin]
 
 - [La Beacon Chain](/roadmap/beacon-chain)
 - [The Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

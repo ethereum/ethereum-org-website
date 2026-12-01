@@ -50,7 +50,7 @@ summary: "التطبيقات على إيثيريوم مجانية وعالمية
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![رسم توضيحي لمطور إيثيريوم يقوم ببناء كتلة](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "التطبيقات على إيثيريوم مجانية وعالمية
 <ExpandableCard title="ما هي أفضل محفظة كريبتو؟" visible>
   <p>تتيح لك محفظة كريبتو الاحتفاظ برموزك المميزة وإدارة حساب إيثيريوم الخاص بك. هناك العديد من المحافظ الرائعة، كل منها يخدم غرضًا مختلفًا. لمعرفة المحفظة الأفضل لك، قم بزيارة [قائمة المحافظ](/wallets/find-wallet) الخاصة بنا.</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

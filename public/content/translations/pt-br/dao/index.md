@@ -1,7 +1,7 @@
 ---
 title: "O que é uma DAO?"
 metaTitle: "O que é uma DAO? | Organização Autônoma Descentralizada"
-description: "Uma visão geral das DAOs no Ethereum"
+description: "O que é uma DAO? Aprenda como as organizações autônomas descentralizadas usam contratos inteligentes e tokens para tomar decisões e gerenciar fundos compartilhados no Ethereum."
 lang: pt-br
 template: use-cases
 sidebarDepth: 2
@@ -135,18 +135,16 @@ _Tipicamente usado para desenvolvimento descentralizado e governança de protoco
 
 ### Inicie uma DAO {#start-a-dao}
 
-- [Invoque uma DAO com a DAOHaus](https://app.daohaus.club/summon)
-- [Inicie uma Governor DAO com a Tally](https://www.tally.xyz/get-started)
-- [Crie uma DAO com a tecnologia da Aragon](https://aragon.org/product)
-- [Inicie uma colônia](https://colony.io/)
-- [Crie uma DAO com o consenso holográfico da DAOstack](https://alchemy.daostack.io/daos/create)
+- [Crie uma DAO com a DAOHaus](https://app.daohaus.club/summon)
+- [Inicie uma DAO Governor com a Tally](https://www.tally.xyz/get-started)
+- [Crie uma DAO baseada na Aragon](https://aragon.org/product)
+- [Inicie uma Colony](https://colony.io/)
 - [Lance uma DAO com o DeGov Launcher](https://docs.degov.ai/integration/deploy)
-
 ## Leitura adicional {#further-reading}
 
 ### Artigos sobre DAO {#dao-articles}
 
-- [O que é uma DAO?](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [O que é uma DAO?](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [A Casa das DAOs](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [O que é uma DAO e para que serve?](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [Como iniciar uma comunidade digital movida a DAO](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

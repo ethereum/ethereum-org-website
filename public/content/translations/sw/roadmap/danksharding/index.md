@@ -2,6 +2,7 @@
 title: Danksharding
 description: Jifunze kuhusu Proto-Danksharding na danksharding - masasisho mawili yanayofuatana kwa ajili ya kuongeza uwezo wa Ethereum.
 lang: sw
+template: roadmap
 summaryPoints:
   - Danksharding ni sasisho la awamu nyingi ili kuboresha uwezo wa kuongezeka na uwezo wa Ethereum.
   - Hatua ya kwanza, Proto-Danksharding, inaongeza mablobu ya data kwenye vitalu
@@ -9,11 +10,11 @@ summaryPoints:
   - Baadaye, danksharding kamili itasambaza jukumu la kuthibitisha mablobu ya data kwenye vikundi vidogo vya nodi, na kuongeza uwezo wa Ethereum zaidi hadi miamala zaidi ya 100,000 kwa sekunde.
 ---
 
-**Danksharding** ni jinsi [Ethereum](/) inavyokuwa mnyororo wa vitalu wenye uwezo wa kuongezeka kweli, lakini kuna masasisho kadhaa ya itifaki yanayohitajika kufika huko. **Proto-Danksharding** ni hatua ya kati njiani. Zote zinalenga kufanya miamala kwenye tabaka la 2 (l2) kuwa nafuu iwezekanavyo kwa watumiaji na zinapaswa kuongeza uwezo wa Ethereum hadi miamala >100,000 kwa sekunde.
+**Danksharding** ni jinsi [Ethereum](/) inavyokuwa mnyororo wa vitalu wenye uwezo wa kuongezeka kweli, lakini kuna masasisho kadhaa ya itifaki yanayohitajika kufika huko. **Proto-Danksharding** ni hatua ya kati njiani. Zote zinalenga kufanya miamala kwenye tabaka la 2 (L2) kuwa nafuu iwezekanavyo kwa watumiaji na zinapaswa kuongeza uwezo wa Ethereum hadi miamala >100,000 kwa sekunde.
 
 ## Proto-Danksharding ni nini? {#what-is-protodanksharding}
 
-Proto-Danksharding, inayojulikana pia kama [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), ni njia kwa [mikusanyiko](/layer-2/#rollups) kuongeza data nafuu kwenye vitalu. Jina linatokana na watafiti wawili waliopendekeza wazo hilo: Protolambda na Dankrad Feist. Kihistoria, mikusanyiko ilikuwa imezuiwa katika jinsi inavyoweza kufanya miamala ya watumiaji kuwa nafuu kutokana na ukweli kwamba inachapisha miamala yao katika `CALLDATA`.
+Proto-Danksharding, inayojulikana pia kama [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), ni njia kwa [mikusanyiko](/layer-2/learn/#how-does-layer-2-work) kuongeza data nafuu kwenye vitalu. Jina linatokana na watafiti wawili waliopendekeza wazo hilo: Protolambda na Dankrad Feist. Kihistoria, mikusanyiko ilikuwa imezuiwa katika jinsi inavyoweza kufanya miamala ya watumiaji kuwa nafuu kutokana na ukweli kwamba inachapisha miamala yao katika `CALLDATA`.
 
 Hii ni ghali kwa sababu inachakatwa na nodi zote za Ethereum na inakaa mnyororoni milele, ingawa mikusanyiko inahitaji data hiyo kwa muda mfupi tu. Proto-Danksharding inaleta mablobu ya data yanayoweza kutumwa na kuambatishwa kwenye vitalu. Data katika mablobu haya haipatikani kwa EVM na inafutwa kiotomatiki baada ya kipindi maalum cha muda (imewekwa kuwa epoki 4096 wakati wa kuandika, au takriban siku 18). Hii inamaanisha mikusanyiko inaweza kutuma data yao kwa bei nafuu zaidi na kupitisha akiba kwa watumiaji wa mwisho kwa njia ya miamala nafuu zaidi.
 
@@ -35,7 +36,7 @@ Mikusanyiko inachapisha miamala inayoitekeleza katika mablobu ya data. Pia inach
 
 ### KZG ni nini? {#what-is-kzg}
 
-KZG inasimama kwa Kate-Zaverucha-Goldberg - majina ya [waandishi asili](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) watatu wa mpango unaopunguza blobu ya data hadi kuwa ["ufungamanisho" mdogo wa kifumbaji](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html). Blobu ya data iliyowasilishwa na rollup inapaswa kuthibitishwa ili kuhakikisha rollup haifanyi vibaya. Hii inahusisha mthibitishaji kutekeleza upya miamala katika blobu ili kukagua kwamba ufungamanisho ulikuwa halali. Hii kimsingi ni sawa na jinsi wateja wa utekelezaji wanavyokagua uhalali wa miamala ya Ethereum kwenye tabaka la 1 (l1) kwa kutumia uthibitisho wa Merkle. KZG ni uthibitisho mbadala unaoweka mlinganyo wa polinomiali kwenye data. Ufungamanisho unatathmini polinomiali katika baadhi ya pointi za siri za data. Mthibitishaji angeweka polinomiali hiyo hiyo juu ya data na kuitathmini katika maadili hayo hayo, akikagua kwamba matokeo ni sawa. Hii ni njia ya kuthibitisha data inayoendana na mbinu za sifuri-maarifa zinazotumiwa na baadhi ya mikusanyiko na hatimaye sehemu nyingine za itifaki ya Ethereum.
+KZG inasimama kwa Kate-Zaverucha-Goldberg - majina ya [waandishi asili](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) watatu wa mpango unaopunguza blobu ya data hadi kuwa ["ufungamanisho" mdogo wa kifumbaji](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html). Blobu ya data iliyowasilishwa na rollup inapaswa kuthibitishwa ili kuhakikisha rollup haifanyi vibaya. Hii inahusisha mthibitishaji kutekeleza upya miamala katika blobu ili kukagua kwamba ufungamanisho ulikuwa halali. Hii kimsingi ni sawa na jinsi wateja wa utekelezaji wanavyokagua uhalali wa miamala ya Ethereum kwenye tabaka la 1 (L1) kwa kutumia uthibitisho wa Merkle. KZG ni uthibitisho mbadala unaoweka mlinganyo wa polinomiali kwenye data. Ufungamanisho unatathmini polinomiali katika baadhi ya pointi za siri za data. Mthibitishaji angeweka polinomiali hiyo hiyo juu ya data na kuitathmini katika maadili hayo hayo, akikagua kwamba matokeo ni sawa. Hii ni njia ya kuthibitisha data inayoendana na mbinu za sifuri-maarifa zinazotumiwa na baadhi ya mikusanyiko na hatimaye sehemu nyingine za itifaki ya Ethereum.
 
 ### Sherehe ya KZG ilikuwa nini? {#what-is-a-kzg-ceremony}
 

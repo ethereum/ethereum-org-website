@@ -1,8 +1,9 @@
 ---
-title: ペクトラ
-metaTitle: Prague-Electra (ペクトラ)
-description: ペクトラ・プロトコル・アップグレードについて学ぶ
+title: "ペクトラ"
+metaTitle: "Prague-Electra (ペクトラ)"
+description: "ペクトラは2025年5月7日に稼働を開始しました。EIP-7702のスマート・アカウントや2048 ETHの最大バリデータ残高など、このイーサリアムのアップグレードによる変更点について学びましょう。"
 lang: ja
+template: upgrade
 authors: ["Nixo", "マリオ・ハベル"]
 ---
 
@@ -42,9 +43,9 @@ MaxEBの詳細については、[こちら](/roadmap/pectra/maxeb/)をお読み�
 
 ### ブロブのスループット向上 {#7691}
 
-ブロブはL2に[データ可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)を提供します。これらは[前回のネットワーク・アップグレード](/roadmap/dencun/)で導入されました。 
+ブロブはL2に[データ可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)を提供します。これらは[前回のネットワーク・アップグレード](/roadmap/dencun/)で導入されました。
 
-現在、ネットワークはブロックあたり平均3つのブロブ、最大6つのブロブを目標としています。[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)により、平均ブロブ数は6に増加し、ブロックあたり最大9つになるため、イーサリアムのロールアップの容量が増加します。このEIPは、[PeerDAS](https://eips.ethereum.org/EIPS/eip-7594)がさらに多くのブロブ数を可能にするまでのギャップを埋めるのに役立ちます。
+ペクトラ以前は、ネットワークは1ブロックあたり平均3個、最大6個のブロブを目標としていました。[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)は、この目標を6個、最大を1ブロックあたり9個に引き上げ、イーサリアムのロールアップの容量を増加させました。これは、[フサカ](/roadmap/fusaka/)で導入され、さらに多くのブロブ数を可能にする[PeerDAS](https://eips.ethereum.org/EIPS/eip-7594)までのギャップを埋めるものでした。
 
 ### コールデータ・コストの引き上げ {#7623}
 
@@ -74,9 +75,9 @@ MaxEBの詳細については、[こちら](/roadmap/pectra/maxeb/)をお読み�
 
 ### 状態からの過去のブロック・ハッシュの提供 {#2935}
 
-EVMは現在、コントラクト開発者が実行レイヤーで直接ブロックのハッシュを取得できるようにする`BLOCKHASH`オペコードを提供しています。ただし、これは過去256ブロックのみに制限されており、将来的にステートレス・クライアントにとって問題になる可能性があります。
+EVMは現在、コントラクト開発者が実行レイヤーで直接ブロックのハッシュを取得できるようにする`BLOCKHASH`オペコードを提供しています。しかし、これは直近の256ブロックに限定されており、将来的にステートレス・クライアントにとって問題になる可能性があります。
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935)は、過去8192個のブロック・ハッシュをストレージ・スロットとして提供できる新しいシステム・コントラクトを作成します。これは、ステートレス実行のためのプロトコルの将来性を確保するのに役立ち、Verkleトライが採用された際により効率的になります。しかし、これとは別に、ロールアップはより長い履歴ウィンドウでコントラクトに直接クエリを実行できるため、すぐにこの恩恵を受けることができます。
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935)は、直近の8192個のブロック・ハッシュをストレージ・スロットとして提供できる新しいシステム・コントラクトを作成します。これにより、ステートレスな実行に向けてプロトコルの将来性を確保することができます。しかし、これとは別に、ロールアップはより長い履歴ウィンドウでコントラクトに直接クエリを実行できるため、すぐにこの恩恵を受けることができます。
 
 ### コミッティ・インデックスをアテステーションの外部に移動 {#7549}
 
@@ -121,7 +122,6 @@ _イーサリアムのペクトラ・アップグレード：ステーカーが�
 
 - [イーサリアムのロードマップ](/roadmap/)
 - [ペクトラFAQ](https://epf.wiki/#/wiki/pectra-faq)
-- [Pectra.wtf 情報ページ](https://pectra.wtf)
 - [ペクトラがステーカーの体験をどのように向上させるか](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [EIP7702 情報ページ](https://eip7702.io/)
+- [EIP7702情報ページ](https://eip7702.io/)
 - [ペクトラ・デブネット](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

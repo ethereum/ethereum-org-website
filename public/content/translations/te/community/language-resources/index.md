@@ -1,6 +1,6 @@
 ---
-title: భాషా వనరులు
-description: ఎథీరియం గురించి తెలుసుకోవడానికి ఆంగ్లేతర వనరులు
+title: "భాషా వనరులు"
+description: "ఎథీరియం గురించి తెలుసుకోవడానికి ఆంగ్లేతర వనరులు"
 lang: te
 ---
 
@@ -16,9 +16,9 @@ lang: te
 
 Ethereum.org స్థానికంగా 40కి పైగా భాషల్లోకి అనువదించబడింది, ప్రతి పేజీ ఎగువన ఉన్న మా భాషల ఎంపిక మెనుని ఉపయోగించి మీరు దీన్ని కనుగొనవచ్చు.
 
-![Language selector menu](./language-selector-menu.png)
+![భాష ఎంపిక మెను](./language-selector-menu.png)
 
-మీరు ద్విభాషా నిపుణులు అయితే మరియు మరింత మందిని చేరుకోవడంలో మాకు సహాయం చేయాలనుకుంటే, మీరు [ethereum.org అనువాద ప్రోగ్రామ్](/contributing/translation-program/#translation-program)లో కూడా పాల్గొనవచ్చు మరియు వెబ్‌సైట్‌ను అనువదించడంలో మాకు సహాయపడవచ్చు.
+మీరు ద్విభాషా నిపుణులు అయితే మరియు మరింత మందిని చేరుకోవడంలో మాకు సహాయం చేయాలనుకుంటే, మీరు [ethereum.org అనువాద ప్రోగ్రామ్](/contributing/translation-program/)లో కూడా పాల్గొనవచ్చు మరియు వెబ్‌సైట్‌ను అనువదించడంలో మాకు సహాయపడవచ్చు.
 
 ## కమ్యూనిటీ వనరులు {#community}
 
@@ -27,7 +27,7 @@ Ethereum.org స్థానికంగా 40కి పైగా భాషల�
 **వార్తలు**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - బ్రెజిల్‌లో అందుబాటులో ఉన్న ఎక్స్ఛేంజీల జాబితాతో సహా క్రిప్టోకరెన్సీ వార్తలు మరియు కథనాలు
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - Cointelegraph యొక్క బ్రెజిలియన్ వెర్షన్, ఇది ఒక ప్రధాన క్రిప్టోకరెన్సీ వార్తా సంస్థ
+- [Cointelegraph](https://cointelegraph.com.br/) - Cointelegraph యొక్క బ్రెజిలియన్ వెర్షన్, ఇది ఒక ప్రధాన క్రిప్టోకరెన్సీ వార్తా సంస్థ
 - [Livecoins](http://www.livecoins.com.br/ethereum) - క్రిప్టోకరెన్సీ వార్తలు మరియు సాధనాలు
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - క్రిప్టోకరెన్సీ వార్తలు మరియు నివేదికలు
 - [Modular Crypto](https://modularcrypto.xyz/) - క్రిప్టోకరెన్సీ వార్తలు మరియు విద్యాపరమైన కథనాలు
@@ -37,7 +37,7 @@ Ethereum.org స్థానికంగా 40కి పైగా భాషల�
 - [web3dev](https://www.web3dev.com.br/) - Web3 డెవలపర్‌ల కోసం కంటెంట్ హబ్ మరియు డిస్కార్డ్ కమ్యూనిటీ.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - Web3 మరియు వికేంద్రీకృత ఫైనాన్స్ (DeFi) నేర్చుకోవడానికి వనరులు
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - ప్రారంభకులకు 'ఎథీరియం' మరియు ప్రారంభకులకు 'DeFi'తో సహా క్రిప్టోకరెన్సీ వార్తలు మరియు విద్య
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - క్రిప్టోకరెన్సీ స్పేస్, విద్య మరియు బ్లాగ్ నుండి అంతర్దృష్టులు
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - క్రిప్టోకరెన్సీ స్పేస్, విద్య మరియు బ్లాగ్ నుండి అంతర్దృష్టులు
 - [Cointimes](http://www.cointimes.com.br/) - క్రిప్టోకరెన్సీ వార్తలు మరియు విద్య
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - తరచుగా అడిగే మరియు ప్రాథమిక క్రిప్టో ప్రశ్నలకు సమాధానమిచ్చే గైడ్
 
@@ -45,7 +45,7 @@ Ethereum.org స్థానికంగా 40కి పైగా భాషల�
 
 **సాధారణ వనరులు**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - ఏకాభిప్రాయ పొర అప్‌గ్రేడ్, అన్ని కోర్ డెవ్ మీటింగ్ నోట్స్, లేయర్ 2 (l2) మొదలైనవాటిని కవర్ చేసే కమ్యూనిటీ నిర్వహించే కంటెంట్.
+- [Ethereum.cn](https://www.ethereum.cn/) - ఏకాభిప్రాయ పొర అప్‌గ్రేడ్, అన్ని కోర్ డెవ్ మీటింగ్ నోట్స్, లేయర్ 2 (L2) మొదలైనవాటిని కవర్ చేసే కమ్యూనిటీ నిర్వహించే కంటెంట్.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - ప్రాథమిక అంశాల నుండి అధునాతన ఎథీరియం అంశాల వరకు ప్రతిదీ నేర్చుకోండి
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - ఎథీరియం, వికేంద్రీకృత ఫైనాన్స్ (DeFi), NFT, Web3-సంబంధిత జ్ఞానాన్ని కవర్ చేసే కమ్యూనిటీ నిర్వహించే కంటెంట్
 - [123ETH](https://123eth.org/) - ఎథీరియం పర్యావరణ వ్యవస్థకు ఒక పోర్టల్

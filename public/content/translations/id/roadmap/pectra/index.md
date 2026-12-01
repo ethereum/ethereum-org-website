@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Pelajari tentang pembaruan protokol Pectra
+description: Pectra diluncurkan pada 7 Mei 2025. Pelajari apa saja yang diubah oleh pembaruan Ethereum ini, termasuk akun pintar EIP-7702 dan saldo validator maksimum 2048 ETH.
 lang: id
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -42,9 +43,9 @@ Baca pembahasan mendalam tentang MaxEB [di sini](/roadmap/pectra/maxeb/)
 
 ### Peningkatan laju pemrosesan blob {#7691}
 
-Blob menyediakan ketersediaan data untuk L2. Blob diperkenalkan pada [pembaruan jaringan sebelumnya](/roadmap/dencun/). 
+Blob menyediakan [ketersediaan data](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) untuk L2. Blob diperkenalkan pada [pembaruan jaringan sebelumnya](/roadmap/dencun/). 
 
-Saat ini, jaringan menargetkan rata-rata 3 blob per blok dengan maksimum 6 blob. Dengan [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691), jumlah blob rata-rata akan ditingkatkan menjadi 6, dengan maksimum 9 per blok, yang menghasilkan peningkatan kapasitas untuk rollup Ethereum. EIP ini membantu menjembatani kesenjangan hingga [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) memungkinkan jumlah blob yang lebih tinggi.
+Sebelum Pectra, jaringan menargetkan rata-rata 3 blob per blok dengan maksimum 6. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) menaikkan target menjadi 6 dan maksimum menjadi 9 per blok, meningkatkan kapasitas untuk rollup Ethereum. Ini menjembatani kesenjangan hingga [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), yang dirilis di [Fusaka](/roadmap/fusaka/) dan memungkinkan jumlah blob yang lebih tinggi lagi.
 
 ### Peningkatan biaya calldata {#7623}
 
@@ -74,9 +75,9 @@ Prakompilasi baru ini menambahkan kemampuan bagi setiap pengembang untuk dengan 
 
 ### Menyajikan hash blok historis dari state {#2935}
 
-EVM saat ini menyediakan opcode `BLOCKHASH` yang memungkinkan pengembang kontrak untuk mengambil hash dari sebuah blok secara langsung di lapisan eksekusi. Namun, ini terbatas hanya pada 256 blok terakhir dan mungkin menjadi masalah bagi klien stateless di masa mendatang.
+EVM saat ini menyediakan opcode `BLOCKHASH` yang memungkinkan pengembang kontrak untuk mengambil hash dari sebuah blok secara langsung di lapisan eksekusi. Namun, ini hanya terbatas pada 256 blok terakhir dan mungkin menjadi masalah bagi klien stateless di masa depan.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) membuat kontrak sistem baru yang dapat menyajikan 8192 hash blok terakhir sebagai slot penyimpanan. Ini membantu mempersiapkan protokol untuk masa depan untuk eksekusi stateless dan menjadi lebih efisien ketika verkle tries diadopsi. Namun, terlepas dari ini, rollup dapat langsung memanfaatkannya, karena mereka dapat meminta kontrak secara langsung dengan jendela historis yang lebih panjang.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) membuat kontrak sistem baru yang dapat menyajikan 8192 hash blok terakhir sebagai slot penyimpanan. Hal ini membantu mempersiapkan protokol untuk masa depan bagi eksekusi stateless. Namun, terlepas dari hal ini, rollup dapat langsung merasakan manfaatnya, karena mereka dapat melakukan kueri ke kontrak secara langsung dengan jendela historis yang lebih panjang.
 
 ### Memindahkan indeks komite ke luar Atestasi {#7549}
 
@@ -121,7 +122,6 @@ _Pembaruan Pectra Ethereum: Apa yang Perlu Diketahui Staker — Blockdaemon_
 
 - [Peta jalan Ethereum](/roadmap/)
 - [Tanya Jawab Pectra](https://epf.wiki/#/wiki/pectra-faq)
-- [Halaman info Pectra.wtf](https://pectra.wtf)
 - [Bagaimana Pectra meningkatkan pengalaman staker](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [Halaman info EIP-7702](https://eip7702.io/)
+- [Halaman info EIP7702](https://eip7702.io/)
 - [Devnet Pectra](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

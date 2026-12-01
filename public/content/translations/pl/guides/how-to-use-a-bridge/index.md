@@ -1,6 +1,6 @@
 ---
-title: Jak przenieść tokeny przez most do warstwy 2
-description: Przewodnik wyjaśniający, jak przenieść tokeny z Ethereum do warstwy 2 za pomocą mostu.
+title: "Jak przenieść tokeny przez most do warstwy 2"
+description: "Przewodnik wyjaśniający, jak przenieść tokeny z Ethereum do warstwy 2 za pomocą mostu."
 lang: pl
 ---
 
@@ -27,19 +27,19 @@ Niektóre popularne warstwy 2 to:
 
 Upewnij się, że Twój portfel jest połączony z siecią główną Ethereum. Jeśli tak nie jest, strona internetowa automatycznie poprosi Cię o zmianę sieci.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Typowy interfejs do mostkowania tokenów](./bridge1.png)
 
 ## 4. Określ kwotę i przenieś środki {#4-specify-the-amount-and-move-the-funds}
 
 Sprawdź kwotę, którą otrzymasz w zamian w sieci warstwy 2, oraz opłaty, aby uniknąć nieprzyjemnych niespodzianek.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Typowy interfejs do mostkowania tokenów](./bridge2.png)
 
 ## 5. Potwierdź transakcję w swoim portfelu {#5-confirm-the-transaction-in-your-wallet}
 
 Będziesz musiał zapłacić opłatę (zwaną [gazem](/glossary/#gas)) w postaci ETH za przetworzenie transakcji.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Typowy interfejs do mostkowania tokenów](./bridge3.png)
 
 ## 6. Poczekaj na przeniesienie środków {#6-wait-for-your-funds-to-be-moved}
 

@@ -1,6 +1,6 @@
 ---
-title: Jak přemostit tokeny na vrstvu 2
-description: Průvodce vysvětlující, jak přesunout tokeny z Etherea na vrstvu 2 pomocí mostu.
+title: "Jak přemostit tokeny na vrstvu 2"
+description: "Průvodce vysvětlující, jak přesunout tokeny z Etherea na vrstvu 2 pomocí mostu."
 lang: cs
 ---
 
@@ -27,19 +27,19 @@ Některé populární vrstvy 2 jsou:
 
 Ujistěte se, že je vaše peněženka připojena k síti Ethereum Mainnet. Pokud není, webová stránka vás automaticky vyzve k přepnutí sítí.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Běžné rozhraní pro přemostění tokenů](./bridge1.png)
 
 ## 4. Zadejte částku a přesuňte prostředky {#4-specify-the-amount-and-move-the-funds}
 
 Zkontrolujte částku, kterou získáte zpět v síti vrstvy 2, a poplatky, abyste se vyhnuli nepříjemným překvapením.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Běžné rozhraní pro přemostění tokenů](./bridge2.png)
 
 ## 5. Potvrďte transakci ve své peněžence {#5-confirm-the-transaction-in-your-wallet}
 
 Za zpracování transakce budete muset zaplatit poplatek (zvaný [gas](/glossary/#gas)) ve formě ETH.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Běžné rozhraní pro přemostění tokenů](./bridge3.png)
 
 ## 6. Počkejte na přesun vašich prostředků {#6-wait-for-your-funds-to-be-moved}
 

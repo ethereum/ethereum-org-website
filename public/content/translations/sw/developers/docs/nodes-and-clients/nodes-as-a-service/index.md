@@ -49,20 +49,20 @@ Soma zaidi kuhusu [faida za kuendesha nodi yako mwenyewe](/developers/docs/nodes
 
 ## Huduma maarufu za nodi {#popular-node-services}
 
-Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie huru kuongeza yoyote ambayo inakosekana! Kila huduma ya nodi inatoa faida na vipengele tofauti pamoja na viwango vya bure au vya kulipia, unapaswa kuchunguza ni zipi zinazofaa zaidi mahitaji yako kabla ya kufanya uamuzi.
+Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie huru kuongeza yoyote ambayo haipo! Kila huduma ya nodi inatoa faida na vipengele tofauti pamoja na viwango vya bure au vya kulipia, unapaswa kuchunguza ni zipi zinazofaa zaidi mahitaji yako kabla ya kufanya uamuzi.
 
 - [**Alchemy**](https://alchemy.com/)
   - [Nyaraka](https://www.alchemy.com/docs/)
   - Vipengele
-    - Kiwango kikubwa zaidi cha bure chenye vitengo vya kompyuta Milioni 300 kwa mwezi (\~maombi Milioni 30 ya getLatestBlock)
+    - Kiwango kikubwa zaidi cha bure chenye vitengo vya kompyuta milioni 300 kwa mwezi (takriban maombi milioni 30 ya getLatestBlock)
     - Usaidizi wa minyororo mingi kwa Polygon, Starknet, Optimism, Arbitrum
-    - Inawezesha ~70% ya programu tumizi zilizogatuliwa (dapps) kubwa zaidi za Ethereum na kiasi cha miamala ya fedha zilizogatuliwa (DeFi)
+    - Inawezesha takriban 70% ya programu tumizi zilizogatuliwa (dapps) kubwa zaidi za Ethereum na kiasi cha miamala ya DeFi
     - Arifa za webhook za wakati halisi kupitia Alchemy Notify
     - Usaidizi bora zaidi katika darasa lake na kutegemewa / uthabiti
     - API ya NFT ya Alchemy
-    - Dashibodi yenye Kichunguzi cha Maombi, Mwangalizi wa Mempool, na Kitunzi
+    - Dashibodi yenye Kichunguzi cha Maombi, Kifuatiliaji cha mempool, na Kitunzi
     - Ufikiaji uliojumuishwa wa bomba la mtandao wa majaribio
-    - Jumuiya hai ya wajenzi ya Discord yenye watumiaji 18k
+    - Jumuiya hai ya wajenzi kwenye Discord yenye watumiaji 18k
 
 - [**Allnodes**](https://www.allnodes.com/)
   - [Nyaraka](https://docs.allnodes.com/)
@@ -75,7 +75,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Picha za minyororo ya vitalu 100+ kwenye [PublicNode](https://www.publicnode.com/snapshots)
     - Usaidizi wa kiufundi wa 24/7 na SLA ya muda wa kufanya kazi wa 99.90%-99.98% (inategemea mpango).
     - Bei ya kulipa kwa saa
-    - Lipa kwa Kadi ya Mkopo, PayPal au Kripto
+    - Lipa kwa Kadi ya Mkopo, PayPal au kripto
 
 - [**All That Node**](https://allthatnode.com/)
   - [Nyaraka](https://docs.allthatnode.com/)
@@ -97,7 +97,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Inapatikana katika kanda sita
     - JSON-RPC kupitia HTTP na WebSockets salama
     - Inasaidia minyororo 3
-    - SLAs, Usaidizi wa AWS 24/7
+    - SLA, Usaidizi wa AWS 24/7
     - Go-ethereum na Lighthouse
 
 - [**Ankr**](https://www.ankr.com/)
@@ -105,9 +105,9 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
   - Vipengele
     - Itifaki ya Ankr - ufikiaji wazi wa vituo vya mwisho vya API ya RPC ya Umma kwa minyororo 8+
     - Usawazishaji wa mzigo na ufuatiliaji wa afya ya nodi kwa lango la haraka na la kutegemewa kwa nodi iliyo karibu inayopatikana
-    - Kiwango cha malipo kinachowezesha kituo cha mwisho cha WSS na kikomo cha kiwango kisicho na ukomo
+    - Kiwango cha malipo kinachowezesha kituo cha mwisho cha WSS na kikomo cha kiwango kisicho na kikomo
     - Usambazaji wa nodi kamili na nodi ya mthibitishaji kwa mbofyo mmoja kwa minyororo 40+
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
     - Zana za uchanganuzi
     - Dashibodi
     - Vituo vya mwisho vya RPC, HTTPS na WSS
@@ -117,7 +117,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
   - [Nyaraka](https://docs.blastapi.io/)
   - Vipengele
     - Usaidizi wa RPC na WSS
-    - Upangishaji wa nodi wa kanda nyingi
+    - Upangishaji wa nodi katika kanda nyingi
     - Miundombinu iliyogatuliwa
     - API ya Umma
     - Mpango Maalum wa Bure
@@ -143,17 +143,17 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Kifurushi cha kujisajili bila malipo na kifurushi cha kila mwezi
     - Mbinu ya kufuatilia + Usaidizi wa data ya kumbukumbu
     - Vifurushi vyenye uhalali wa hadi siku 90
-    - Mpango maalum na malipo ya kulipa unavyotumia
+    - Mpango maalum na malipo ya kulipa kadiri unavyotumia
     - Lipa kwa kripto
     - Usaidizi wa moja kwa moja na Usaidizi wa kiufundi
 
 - [**Chainbase**](https://www.chainbase.com/)
   - [Nyaraka](https://docs.chainbase.com)
   - Vipengele
-    - Huduma ya RPC inayopatikana sana, ya haraka, na inayoweza kupanuka
+    - Huduma ya RPC inayopatikana kwa urahisi, ya haraka, na inayoweza kuongezwa
     - Usaidizi wa minyororo mingi
     - Ushuru wa bure
-    - Dashibodi inayofaa mtumiaji
+    - Dashibodi inayofaa kwa mtumiaji
     - Hutoa huduma za data za mnyororo wa vitalu zaidi ya RPC
 
 - [**Chainstack**](https://chainstack.com/)
@@ -171,13 +171,13 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 
 - [**dRPC**](https://drpc.org/)
   - [Nyaraka](https://drpc.org/docs)
-  - NodeCloud: Miundombinu ya RPC ya kuchomeka-na-kucheza kuanzia $10 (USD)—kasi kamili, hakuna vikomo
+  - NodeCloud: Miundombinu ya RPC ya kuchomeka na kutumia kuanzia $10 (USD)—kasi kamili, hakuna vikomo
   - Vipengele vya NodeCloud:
     - Usaidizi wa API kwa mitandao 185
     - Dimbwi lililosambazwa la watoa huduma 40+
     - Ufikiaji wa kimataifa na makundi tisa (9) ya kijiografia
-    - Mfumo wa kusawazisha mzigo unaoendeshwa na AI
-    - Bei bapa ya kulipa unavyotumia—hakuna ongezeko, hakuna kuisha muda, hakuna kufungiwa
+    - Mfumo wa usawazishaji wa mzigo unaoendeshwa na AI
+    - Bei bapa ya kulipa kadiri unavyotumia—hakuna ongezeko, hakuna kuisha muda, hakuna kufungiwa
     - Funguo zisizo na kikomo, marekebisho ya kina ya funguo, majukumu ya timu, ulinzi wa mbele
     - Kiwango bapa cha mbinu kwa vitengo 20 vya kompyuta (CUs) kwa kila mbinu
     - [Orodha ya minyororo ya kituo cha mwisho cha umma](https://drpc.org/chainlist)
@@ -190,7 +190,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Ufikiaji wa nodi 40+ za mnyororo wa vitalu
     - Maombi 40K ya bure ya kila siku
     - Idadi isiyo na kikomo ya funguo za API
-    - Kasi ya juu ya muunganisho kwa 1GB/sek
+    - Kasi ya juu ya muunganisho kwa 1GB/sekunde
     - Kufuatilia+Kumbukumbu
     - Uchanganuzi wa hali ya juu
     - Masasisho ya kiotomatiki
@@ -199,7 +199,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 - [**InfStones**](https://infstones.com/)
   - Vipengele
     - Chaguo la kiwango cha bure
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
     - Uchanganuzi
     - Dashibodi
     - Vituo vya mwisho vya kipekee vya API
@@ -209,10 +209,10 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Ufikiaji wa nodi 50+ za mnyororo wa vitalu
 
 - [**Infura**](https://infura.io/)
-  - [Nyaraka](https://infura.io/docs)
+  - [Nyaraka](https://docs.infura.io/)
   - Vipengele
     - Chaguo la kiwango cha bure
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
     - Data ya kumbukumbu inayolipiwa
     - Usaidizi wa Moja kwa Moja
     - Dashibodi
@@ -225,24 +225,24 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Wateja na algoriti zinazoweza kubinafsishwa (Geth, Quorum & Besu || PoA, IBFT & Raft)
     - API 500+ za usimamizi na huduma
     - Kiolesura cha RESTful cha uwasilishaji wa muamala wa Ethereum (inayoungwa mkono na Apache Kafka)
-    - Mitiririko ya nje kwa uwasilishaji wa matukio (inayoungwa mkono na Apache Kafka)
+    - Mitiririko ya nje kwa uwasilishaji wa tukio (inayoungwa mkono na Apache Kafka)
     - Mkusanyiko wa kina wa huduma za "nje ya mnyororo" na huduma za ziada (k.m., usafirishaji wa ujumbe uliosimbwa kwa njia mbili)
     - Uingizaji wa mtandao wa moja kwa moja na utawala na udhibiti wa ufikiaji kulingana na jukumu
     - Usimamizi wa kisasa wa mtumiaji kwa wasimamizi na watumiaji wa mwisho
-    - Miundombinu inayoweza kupanuka sana, thabiti, ya kiwango cha biashara
+    - Miundombinu inayoweza kuongezwa sana, thabiti, ya kiwango cha biashara
     - Usimamizi wa ufunguo wa siri wa Cloud HSM
     - Uunganishaji wa Mtandao Mkuu wa Ethereum
     - Vyeti vya ISO 27k na SOC 2, Aina ya 2
     - Usanidi wa wakati wa utekelezaji unaobadilika (k.m., kuongeza miunganisho ya wingu, kubadilisha viingilio vya nodi, n.k.)
-    - Usaidizi wa wingu nyingi, kanda nyingi na mipangilio ya usambazaji mseto
+    - Usaidizi wa upangaji wa usambazaji wa wingu nyingi, kanda nyingi na mseto
     - Bei rahisi ya kila saa kulingana na SaaS
-    - SLAs na usaidizi wa 24x7
+    - SLA na usaidizi wa 24x7
 
 - [**Lava Network**](https://www.lavanet.xyz/)
   - [Nyaraka](https://docs.lavanet.xyz/)
   - Vipengele
     - Matumizi ya Bure ya Mtandao wa Majaribio
-    - Uziada Uliogatuliwa kwa Muda wa Juu wa Kufanya Kazi
+    - Upunguzaji Uliogatuliwa kwa Muda wa Juu wa Kufanya Kazi
     - Chanzo wazi
     - SDK Iliyogatuliwa Kikamilifu
     - Ujumuishaji wa Ethers.js
@@ -257,7 +257,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Nodi za kumbukumbu za pamoja za bure
     - Inayozingatia faragha (sera ya kutokuwa na kumbukumbu)
     - Usaidizi wa minyororo mtambuka
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
     - Dashibodi
     - SDK ya kipekee ya Ethereum
     - Vituo vya mwisho vya kipekee vya API
@@ -266,26 +266,26 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 - [**NodeReal MegaNode**](https://nodereal.io/)
   - [Nyaraka](https://docs.nodereal.io/docs/introduction)
   - Vipengele
-    - Huduma za API za RPC zinazotegemewa, za haraka na zinazoweza kupanuka
-    - API iliyoboreshwa kwa watengenezaji wa Web3
+    - Huduma za API za RPC zinazotegemewa, za haraka na zinazoweza kuongezwa
+    - API iliyoboreshwa kwa wajenzi wa Web3
     - Usaidizi wa minyororo mingi
     - Anza bila malipo
 
 - [**NodeFlare**](https://nodeflare.app/)
   - [Nyaraka](https://nodeflare.app/docs/quick-start)
   - Vipengele
-    - Minyororo 8 ya EVM ikijumuisha Ethereum, Base, Arbitrum One, na Optimism
-    - Kanda 4 (Ulaya, Asia, Amerika Kaskazini) na ubadilishaji kiotomatiki hadi nodi yenye afya iliyo karibu
-    - Kituo cha mwisho cha umma cha bure (hakuna ufunguo wa API) + mpango wa bure wenye vitengo vya kompyuta 3M/mwezi
-    - Malipo ya Kitengo cha Kompyuta — lipa tu kwa kile unachotumia, simu nzito zinagharimu zaidi
-    - Hakuna kupunguza kasi kwenye mipango inayolipiwa
+    - Minyororo 17 ya EVM ikijumuisha Ethereum, Base, Arbitrum One, Optimism, na Unichain
+    - Nodi zake za chuma tupu, zenye malango huko Frankfurt, London, Ashburn, Chicago, Los Angeles, na Singapore
+    - Kituo cha mwisho cha umma cha bure (hakuna ufunguo wa API, maombi 50 kwa sekunde 10 kwa kila IP)
+    - Ufunguo wa API wa bure wenye vitengo vya kompyuta milioni 3/mwezi na maombi 10/sekunde, hakuna kadi ya mkopo
+    - Malipo ya kitengo cha kompyuta — simu nzito zinagharimu zaidi
 
 - [**NOWNodes**](https://nownodes.io/)
   - Vipengele
     - Ufikiaji wa nodi 50+ za mnyororo wa vitalu
     - Ufunguo wa API wa Bure
     - Wachunguzi wa Kitalu
-    - Muda wa Kujibu wa API ⩽ sek 1
+    - Muda wa Kujibu wa API ⩽ sekunde 1
     - Timu ya Usaidizi ya 24/7
     - Meneja wa Akaunti ya Kibinafsi
     - Nodi za pamoja, za kumbukumbu, za chelezo na maalum
@@ -294,55 +294,55 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
   - [Nyaraka](https://docs.pokt.network/)
   - Vipengele
     - Itifaki ya RPC Iliyogatuliwa na Soko
-    - Kiwango cha Bure cha Maombi 1M Kwa Siku (kwa kila kituo cha mwisho, upeo 2)
-    - Mpango wa Pre-Stake+ (ikiwa unahitaji zaidi ya maombi 1M kwa siku)
+    - Kiwango cha Bure cha Maombi Milioni 1 Kwa Siku (kwa kila kituo cha mwisho, upeo 2)
+    - Mpango wa Pre-Stake+ (ikiwa unahitaji zaidi ya maombi milioni 1 kwa siku)
     - Minyororo ya vitalu 15+ Inayotumika
-    - Nodi 6400+ zinazopata POKT kwa kuhudumia programu
+    - Nodi 6400+ zinazopata POKT kwa kuhudumia programu tumizi
     - Nodi ya Kumbukumbu, Nodi ya Kumbukumbu yenye Kufuatilia, na Usaidizi wa Nodi ya Mtandao wa Majaribio
     - Anuwai ya Wateja wa Nodi ya Mtandao Mkuu wa Ethereum
     - Hakuna Sehemu Moja ya Kushindwa
-    - Hakuna Muda wa Kutofanya Kazi
+    - Hakuna Muda wa Kupumzika
     - Tokenomics ya Gharama Nafuu Inayokaribia Sifuri (weka dhamana ya POKT mara moja kwa kipimo data cha mtandao)
     - Hakuna gharama za kila mwezi zilizozama, geuza miundombinu yako kuwa rasilimali
     - Usawazishaji wa Mzigo uliojengwa ndani ya Itifaki
-    - Ongeza idadi ya maombi kwa siku na nodi kwa saa bila kikomo unavyoendelea
+    - Ongeza idadi ya maombi kwa siku na nodi kwa saa bila kikomo kadiri unavyoendelea
     - Chaguo la faragha zaidi, linalostahimili udhibiti
-    - Usaidizi wa vitendo wa msanidi programu
+    - Usaidizi wa vitendo wa mjenzi
     - Dashibodi na uchanganuzi wa [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Nyaraka](https://www.quicknode.com/docs/)
   - Vipengele
-    - Usaidizi wa kiufundi wa 24/7 na jumuiya ya wasanidi programu ya Discord
+    - Usaidizi wa kiufundi wa 24/7 na jumuiya ya wajenzi kwenye Discord
     - Mtandao uliosawazishwa kijiografia, wingu/chuma nyingi, wa ucheleweshaji mdogo
-    - Usaidizi wa minyororo mingi (Optimism, Arbitrum, Polygon + 11 zingine)
+    - Usaidizi wa minyororo mingi (Optimism, Arbitrum, Polygon + zingine 11)
     - Tabaka za kati kwa kasi na uthabiti (uelekezaji wa simu, kache, uwekaji faharisi)
     - Ufuatiliaji wa Mkataba Mahiri kupitia Webhooks
     - Dashibodi inayoeleweka, kitengo cha uchanganuzi, kitunzi cha RPC
     - Vipengele vya usalama vya hali ya juu (JWT, kuficha, kuorodhesha)
     - Data ya NFT na API ya uchanganuzi
     - [Imethibitishwa na SOC2](https://www.quicknode.com/security)
-    - Inafaa kwa Wasanidi Programu hadi Biashara
+    - Inafaa kwa Wajenzi hadi Biashara
 
 - [**Rivet**](https://rivet.cloud/)
   - [Nyaraka](https://rivet.readthedocs.io/en/latest/)
   - Vipengele
     - Chaguo la kiwango cha bure
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
 
 - [**SenseiNode**](https://senseinode.com)
   - [Nyaraka](https://docs.senseinode.com/)
   - Vipengele
     - Nodi Maalum na za Pamoja
     - Dashibodi
-    - Upangishaji nje ya AWS kwa watoa huduma wengi wa upangishaji katika maeneo tofauti katika Amerika ya Kusini
+    - Upangishaji nje ya AWS kwa watoa huduma wengi wa upangishaji katika maeneo tofauti Amerika ya Kusini
     - Wateja wa Prysm na Lighthouse
 
 - [**SettleMint**](https://console.settlemint.com/)
   - [Nyaraka](https://docs.settlemint.com/)
   - Vipengele
     - Jaribio la bure
-    - Ongeza ukubwa unavyoendelea
+    - Ongeza kadiri unavyoendelea
     - Usaidizi wa GraphQL
     - Vituo vya mwisho vya RPC na WSS
     - Nodi kamili maalum
@@ -355,12 +355,12 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 - [**Tenderly**](https://tenderly.co/web3-gateway)
   - [Nyaraka](https://docs.tenderly.co/web3-gateway/web3-gateway)
   - Vipengele
-    - Kiwango cha bure ikijumuisha Vitengo vya Tenderly milioni 25 kwa mwezi
+    - Kiwango cha bure ikijumuisha Vitengo milioni 25 vya Tenderly kwa mwezi
     - Ufikiaji wa bure wa data ya kihistoria
-    - Hadi 8x kasi zaidi ya kazi nzito za kusoma
-    - Ufikiaji thabiti wa kusoma wa 100%
+    - Hadi mara 8 kwa kasi zaidi kwa mizigo ya kazi nzito ya kusoma
+    - Ufikiaji wa kusoma thabiti kwa 100%
     - Vituo vya mwisho vya JSON-RPC
-    - Kijenzi cha maombi cha RPC kulingana na UI na onyesho la awali la maombi
+    - Kijenzi cha maombi cha RPC kulingana na UI na onyesho la kukagua maombi
     - Imeunganishwa kwa karibu na zana za ukuzaji, utatuzi, na majaribio za Tenderly
     - Uigaji wa muamala
     - Uchanganuzi wa matumizi na uchujaji
@@ -370,11 +370,11 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 - [**Tokenview**](https://services.tokenview.io/)
   - [Nyaraka](https://services.tokenview.io/docs?type=nodeService)
   - Vipengele
-    - Usaidizi wa kiufundi wa 24/7 na jumuiya ya Wasanidi Programu ya Telegram
+    - Usaidizi wa kiufundi wa 24/7 na jumuiya ya Wajenzi kwenye Telegram
     - Usaidizi wa minyororo mingi (Bitcoin, Ethereum, Tron, BNB Smart Chain, Ethereum Asilia)
     - Vituo vyote vya mwisho vya RPC na WSS viko wazi kutumika
     - Ufikiaji usio na kikomo wa API ya data ya kumbukumbu
-    - Dashibodi yenye Kichunguzi cha Maombi na Mwangalizi wa Mempool
+    - Dashibodi yenye Kichunguzi cha Maombi na Kifuatiliaji cha mempool
     - API ya data ya NFT na arifa ya Webhook
     - Lipa kwa Kripto
     - Usaidizi wa nje kwa mahitaji ya ziada ya tabia
@@ -382,9 +382,9 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 - [**Watchdata**](https://watchdata.io/)
   - [Nyaraka](https://docs.watchdata.io/)
   - Vipengele
-    - Utegemezi wa data
-    - Muunganisho usiokatizwa bila muda wa kutofanya kazi
-    - Uendeshaji wa kiotomatiki wa mchakato
+    - Kutegemewa kwa data
+    - Muunganisho usiokatizwa bila muda wa kupumzika
+    - Uendeshaji wa mchakato kiotomatiki
     - Ushuru wa bure
     - Vikomo vya juu vinavyofaa mtumiaji yeyote
     - Usaidizi kwa nodi mbalimbali
@@ -396,7 +396,7 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
   - Vipengele
     - Utangulizaji muamala kama huduma
     - Mempool ya miamala ya kimataifa yenye mbinu za kutafuta/kuchuja
-    - Ada ya TX isiyo na kikomo na Gesi isiyo na mwisho kwa kutuma miamala
+    - Ada isiyo na kikomo ya TX na Gesi isiyo na kikomo kwa kutuma miamala
     - Kupata kitalu kipya kwa haraka zaidi na kusoma mnyororo wa vitalu
     - Dhamana ya bei nzuri zaidi kwa kila simu ya API
 
@@ -408,9 +408,8 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Huduma za miundombinu ya Web3 zilizoongezwa thamani kama vile hifadhi iliyogatuliwa, utambulisho uliogatuliwa na API za data za Leja ya Mnyororo wa vitalu kwa matukio ya matumizi ya ulimwengu halisi
     - Usaidizi wa 24/7 na ufuatiliaji makini huhakikisha afya ya nodi wakati wote.
     - Vituo vya mwisho vya RPC hutoa ufikiaji ulioidhinishwa kwa API, usimamizi usio na usumbufu na dashibodi inayoeleweka na uchanganuzi.
-    - Hutoa chaguo zote mbili za wingu linalosimamiwa na kuleta wingu lako mwenyewe za kuchagua na inasaidia watoa huduma wote wakuu wa wingu kama AWS, Azure, Google Cloud, Digital Ocean na kwenye eneo.
-    - Tunatumia uelekezaji wa akili kugonga nodi iliyo karibu zaidi na mtumiaji wako kila wakati
-
+    - Hutoa chaguo zote mbili za wingu linalosimamiwa na kuleta wingu lako mwenyewe za kuchagua na inasaidia watoa huduma wote wakuu wa wingu kama AWS, Azure, Google Cloud, Digital Ocean na kwenye majengo.
+    - Tunatumia uelekezaji mahiri kufikia nodi iliyo karibu zaidi na mtumiaji wako kila wakati
 
 ## Usomaji zaidi {#further-reading}
 
@@ -422,5 +421,4 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
 
 ## Mafunzo yanayohusiana {#related-tutorials}
 
-- [Kuanza na ukuzaji wa Ethereum kwa kutumia Alchemy](/developers/tutorials/getting-started-with-ethereum-development-using-alchemy/)
 - [Mwongozo wa kutuma miamala kwa kutumia Web3 na Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)

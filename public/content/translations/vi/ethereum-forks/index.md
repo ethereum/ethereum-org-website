@@ -1,6 +1,6 @@
 ---
-title: Dòng thời gian của tất cả các đợt phân nhánh Ethereum (2014 đến nay)
-description: Lịch sử của chuỗi khối Ethereum bao gồm các cột mốc, bản phát hành và đợt phân nhánh chính.
+title: "Dòng thời gian của tất cả các đợt phân nhánh Ethereum (2014 đến nay)"
+description: "Lịch sử của chuỗi khối Ethereum bao gồm các cột mốc, bản phát hành và đợt phân nhánh chính."
 lang: vi
 sidebarDepth: 1
 authors: ["Nixo"]
@@ -90,11 +90,11 @@ Bạn đang tìm kiếm các bản nâng cấp giao thức trong tương lai? [T
 
 <NetworkUpgradeSummary name="pectra" />
 
-Bản nâng cấp Prague-Electra ("Pectra") bao gồm một số cải tiến đối với Giao thức Ethereum nhằm nâng cao trải nghiệm cho tất cả người dùng, các mạng lưới lớp 2 (l2), người đặt cọc và người vận hành nút.
+Bản nâng cấp Prague-Electra ("Pectra") bao gồm một số cải tiến đối với Giao thức Ethereum nhằm nâng cao trải nghiệm cho tất cả người dùng, các mạng lưới lớp 2, người đặt cọc và người vận hành nút.
 
-Việc đặt cọc đã được nâng cấp với các tài khoản trình xác thực có khả năng cộng dồn và cải thiện quyền kiểm soát đối với các khoản tiền đặt cọc bằng cách sử dụng địa chỉ rút tiền thực thi. EIP-7251 đã tăng số dư hiệu dụng tối đa cho một trình xác thực duy nhất lên 2048, cải thiện hiệu quả sử dụng vốn cho người đặt cọc. EIP-7002 cho phép một tài khoản thực thi kích hoạt các hành động của trình xác thực một cách an toàn, bao gồm thoát hoặc rút một phần tiền, cải thiện trải nghiệm cho người đặt cọc ETH, đồng thời giúp tăng cường trách nhiệm giải trình cho người vận hành nút.
+Việc đặt cọc đã được nâng cấp với các tài khoản trình xác thực gộp, và cải thiện khả năng kiểm soát đối với các khoản tiền đặt cọc bằng cách sử dụng địa chỉ rút tiền thực thi. EIP-7251 đã tăng số dư hiệu dụng tối đa cho một trình xác thực duy nhất lên 2048, cải thiện hiệu quả sử dụng vốn cho người đặt cọc. EIP-7002 cho phép một tài khoản thực thi kích hoạt các hành động của trình xác thực một cách an toàn, bao gồm việc thoát hoặc rút một phần tiền, cải thiện trải nghiệm cho những người đặt cọc ETH, đồng thời giúp tăng cường trách nhiệm giải trình cho những người vận hành nút.
 
-Các phần khác của bản nâng cấp tập trung vào việc cải thiện trải nghiệm cho người dùng thông thường. EIP-7702 mang lại khả năng cho một tài khoản không phải hợp đồng thông minh thông thường ([EOA](/glossary/#eoa)) thực thi mã tương tự như một hợp đồng thông minh. Điều này đã mở khóa chức năng mới không giới hạn cho các tài khoản Ethereum truyền thống, chẳng hạn như gom lô giao dịch, tài trợ Gas, xác thực thay thế, kiểm soát chi tiêu có thể lập trình, cơ chế khôi phục tài khoản và hơn thế nữa.
+Các phần khác của bản nâng cấp tập trung vào việc cải thiện trải nghiệm cho người dùng thông thường. EIP-7702 mang lại khả năng cho một tài khoản thông thường không phải hợp đồng thông minh ([EOA](/glossary/#eoa)) thực thi mã tương tự như một hợp đồng thông minh. Điều này đã mở khóa các chức năng mới không giới hạn cho các tài khoản Ethereum truyền thống, chẳng hạn như gom lô giao dịch, tài trợ Gas, xác thực thay thế, kiểm soát chi tiêu có thể lập trình, cơ chế khôi phục tài khoản và hơn thế nữa.
 
 <ExpandableCard title="Các EIP của Pectra" contentPreview="Các cải tiến chính thức được bao gồm trong bản nâng cấp này.">
 
@@ -111,22 +111,21 @@ Trải nghiệm đặt cọc tốt hơn:
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em>Tăng <code>MAX_EFFECTIVE_BALANCE</code></em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Các lượt thoát có thể kích hoạt từ lớp thực thi</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Các yêu cầu lớp thực thi đa mục đích</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Các lệnh thoát có thể kích hoạt từ lớp thực thi</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Các yêu cầu lớp thực thi đa dụng</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>Cung cấp các khoản tiền đặt cọc của trình xác thực trên chuỗi</em></li>
 </ul>
 
-Cải thiện hiệu quả và bảo mật của Giao thức:
+Các cải tiến về hiệu quả và bảo mật của giao thức:
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>Hợp đồng tiền biên dịch cho các phép toán đường cong BLS12-381</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>Lưu mã băm khối lịch sử trong trạng thái</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Di chuyển chỉ số ủy ban ra ngoài Chứng thực</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>Hợp đồng tiền biên dịch cho các hoạt động đường cong BLS12-381</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>Lưu mã băm của các khối lịch sử trong trạng thái</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Di chuyển chỉ số ủy ban ra ngoài chứng thực</em></li>
 </ul>
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [Cách Pectra sẽ nâng cao trải nghiệm đặt cọc](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [Đọc thông số kỹ thuật của bản nâng cấp Electra](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
 - [Câu hỏi thường gặp về Prague-Electra ("Pectra")](/roadmap/pectra/)
@@ -161,7 +160,7 @@ Bản nâng cấp Cancun bao gồm một tập hợp các cải tiến đối v�
 - [Các bản cuộn lớp 2](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Đọc thông số kỹ thuật của bản nâng cấp Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Tóm tắt Deneb {#deneb-summary}
 
@@ -210,7 +209,7 @@ Bản nâng cấp Thượng Hải đã mang tính năng rút tiền đặt cọc
 
 </ExpandableCard>
 
-- [Đọc thông số kỹ thuật của bản nâng cấp Thượng Hải](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Thượng Hải](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Tóm tắt Capella {#capella-summary}
 
@@ -235,7 +234,7 @@ Bản nâng cấp cũng cung cấp chức năng quét tài khoản tự động,
 
 Bản nâng cấp Paris được kích hoạt khi Chuỗi khối Bằng chứng công việc (PoW) vượt qua [tổng độ khó cuối cùng](/glossary/#terminal-total-difficulty) là 58750000000000000000000. Điều này đã xảy ra tại khối 15537393 vào ngày 15 tháng 9 năm 2022, kích hoạt bản nâng cấp Paris ở khối tiếp theo. Paris là quá trình chuyển đổi [The Merge](/roadmap/merge/) - tính năng chính của nó là tắt thuật toán khai thác [Bằng chứng công việc (PoW)](/developers/docs/consensus-mechanisms/pow) cùng logic đồng thuận liên quan và thay vào đó là bật [Bằng chứng cổ phần (PoS)](/developers/docs/consensus-mechanisms/pos). Bản thân Paris là một bản nâng cấp cho các [ứng dụng khách thực thi](/developers/docs/nodes-and-clients/#execution-clients) (tương đương với Bellatrix trên lớp đồng thuận) cho phép chúng nhận lệnh từ các [ứng dụng khách đồng thuận](/developers/docs/nodes-and-clients/#consensus-clients) được kết nối. Điều này yêu cầu kích hoạt một tập hợp các phương thức API nội bộ mới, được gọi chung là [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). Đây được cho là bản nâng cấp quan trọng nhất trong lịch sử Ethereum kể từ [Homestead](#homestead)!
 
-- [Đọc thông số kỹ thuật của bản nâng cấp Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Đọc thông số kỹ thuật của bản nâng cấp Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="Các EIP của Paris" contentPreview="Các cải tiến chính thức được bao gồm trong bản nâng cấp này.">
 
@@ -327,7 +326,7 @@ Altair là bản nâng cấp mạng lưới lớn đầu tiên có thời gian t
 
 #### Tóm tắt {#london-summary}
 
-Bản nâng cấp London đã giới thiệu [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), giúp cải tổ thị trường phí giao dịch, cùng với những thay đổi về cách xử lý hoàn trả Gas và lịch trình [Kỷ Băng Hà (Ice Age)](/glossary/#ice-age).
+Bản nâng cấp London đã giới thiệu [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), giúp cải tổ thị trường phí giao dịch, cùng với những thay đổi về cách xử lý hoàn trả Gas và lịch trình [Kỷ Băng Hà (Ice Age)](/glossary/#difficulty-bomb).
 
 #### Bản nâng cấp London / EIP-1559 là gì? {#eip-1559}
 
@@ -343,7 +342,7 @@ Việc triển khai [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) trong b�
 
 Video này giải thích về EIP-1559 và những lợi ích mà nó mang lại: [Giải thích về EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Bạn là nhà phát triển ứng dụng phi tập trung (dapp)? Hãy đảm bảo nâng cấp các thư viện và công cụ của bạn.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Bạn là nhà phát triển ứng dụng phi tập trung (dapp)? Hãy đảm bảo nâng cấp các thư viện và công cụ của bạn.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Đọc thông báo của Tổ chức Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Đọc bài giải thích của Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

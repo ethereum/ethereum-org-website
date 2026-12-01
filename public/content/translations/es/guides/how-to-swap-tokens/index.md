@@ -1,6 +1,6 @@
 ---
-title: Cómo intercambiar tokens
-description: Una guía sobre cómo intercambiar tokens en Ethereum.
+title: "Cómo intercambiar tokens"
+description: "Una guía paso a paso para intercambiar tokens en Ethereum: conecta tu billetera a un exchange descentralizado, revisa las tarifas y el deslizamiento, y confirma la transacción."
 lang: es
 ---
 
@@ -27,19 +27,19 @@ Algunos exchanges populares son:
 ## 2. Selecciona el par de tokens que deseas intercambiar {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Por ejemplo, ETH y DAI. Asegúrate de tener fondos en uno de los dos tokens.
-![Common interface for swapping](./swap1.png)
+![Interfaz común para intercambiar](./swap1.png)
 
 ## 3. Introduce la cantidad de tokens que quieres intercambiar y haz clic en intercambiar {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 El exchange calculará automáticamente cuántos tokens obtendrás.
 
-![Common interface for swapping](./swap2.png)
+![Interfaz común para intercambiar](./swap2.png)
 
 ## 4. Confirma la transacción {#4-confirm-the-transaction}
 
 Revisa los detalles de la transacción. Comprueba el tipo de cambio y cualquier otra tarifa para evitar sorpresas desagradables.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Interfaz común para revisar la transacción](./swap3.png)
 
 ## 5. Espera a que se procese la transacción {#5-wait-for-the-transaction-to-be-processed}
 

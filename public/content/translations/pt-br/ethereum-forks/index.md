@@ -1,6 +1,6 @@
 ---
-title: Linha do tempo de todos os forks do Ethereum (2014 até o presente)
-description: Um histórico da blockchain Ethereum, incluindo os principais marcos, lançamentos e forks.
+title: "Linha do tempo de todos os forks do Ethereum (2014 até o presente)"
+description: "Um histórico da blockchain Ethereum, incluindo os principais marcos, lançamentos e forks."
 lang: pt-br
 sidebarDepth: 1
 authors: ["Nixo"]
@@ -90,21 +90,21 @@ Procurando por futuras atualizações do protocolo? [Saiba mais sobre as próxim
 
 <NetworkUpgradeSummary name="pectra" />
 
-A atualização Prague-Electra ("Pectra") incluiu várias melhorias no protocolo Ethereum com o objetivo de aprimorar a experiência para todos os usuários, redes de camada 2 (l2), stakers e operadores de nó.
+A atualização Prague-Electra ("Pectra") incluiu várias melhorias no protocolo Ethereum com o objetivo de aprimorar a experiência para todos os usuários, redes da camada 2 (L2), stakers e operadores de nó.
 
-O staking recebeu uma atualização com contas de validador com rendimento composto e controle aprimorado sobre os fundos em staking usando o endereço de saque de execução. A EIP-7251 aumentou o saldo efetivo máximo para um único validador para 2048, melhorando a eficiência de capital para os stakers. A EIP-7002 permitiu que uma conta de execução acionasse com segurança ações do validador, incluindo a saída ou o saque de partes dos fundos, melhorando a experiência para os stakers de ETH, ao mesmo tempo em que ajuda a fortalecer a responsabilidade dos operadores de nó.
+O staking recebeu uma atualização com contas de validador com composição de rendimentos e melhor controle sobre os fundos em staking usando o endereço de saque de execução. A EIP-7251 aumentou o saldo efetivo máximo para um único validador para 2048, melhorando a eficiência de capital para os stakers. A EIP-7002 permitiu que uma conta de execução acionasse com segurança ações do validador, incluindo a saída ou o saque de partes dos fundos, melhorando a experiência para os stakers de ETH, ao mesmo tempo em que ajuda a fortalecer a responsabilidade dos operadores de nó.
 
 Outras partes da atualização se concentraram em melhorar a experiência para usuários comuns. A EIP-7702 trouxe a capacidade para uma conta comum que não é de contrato inteligente ([EOA](/glossary/#eoa)) executar código semelhante a um contrato inteligente. Isso desbloqueou novas funcionalidades ilimitadas para contas tradicionais do Ethereum, como processamento em lote de transações, patrocínio de gás, autenticação alternativa, controles de gastos programáveis, mecanismos de recuperação de conta e muito mais.
 
-<ExpandableCard title="EIPs da Pectra" contentPreview="Melhorias oficiais incluídas nesta atualização.">
+<ExpandableCard title="EIPs de Pectra" contentPreview="Melhorias oficiais incluídas nesta atualização.">
 
 Melhor experiência do usuário:
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>Definir código de conta EOA</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>Aumento da vazão de blob</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>Aumentar o custo de dados de chamada</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>Adicionar cronograma de blob aos arquivos de configuração da camada de execução</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>Aumentar o custo dos dados de chamada</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>Adicionar cronograma de blob aos arquivos de configuração da EL</em></li>
 </ul>
 
 Melhor experiência de staking:
@@ -112,24 +112,23 @@ Melhor experiência de staking:
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em>Aumentar o <code>MAX_EFFECTIVE_BALANCE</code></em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>Saídas acionáveis pela camada de execução</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Solicitações de camada de execução de uso geral</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>Solicitações de uso geral da camada de execução</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>Fornecer depósitos de validador onchain</em></li>
 </ul>
 
-Melhorias de eficiência e segurança do protocolo:
+Melhorias na eficiência e segurança do protocolo:
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>Pré-compilado para operações de curva BLS12-381</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>Salvar hashes de blocos históricos no estado</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Mover o índice do comitê para fora da atestação</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>Mover o índice do comitê para fora da Atestação</em></li>
 </ul>
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [Como a Pectra aprimorará a experiência de staking](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [Leia as especificações da atualização Electra](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
-- [Perguntas frequentes sobre a Prague-Electra ("Pectra")](/roadmap/pectra/)
+- [Perguntas frequentes sobre Prague-Electra ("Pectra")](/roadmap/pectra/)
 
 <Divider />
 
@@ -143,7 +142,7 @@ Melhorias de eficiência e segurança do protocolo:
 
 A atualização Cancun contém um conjunto de melhorias para a _execução_ do Ethereum com o objetivo de melhorar a escalabilidade, em conjunto com as atualizações de consenso Deneb.
 
-Notavelmente, isso inclui a EIP-4844, conhecida como **Proto-Danksharding**, que diminui significativamente o custo de armazenamento de dados para rollups da camada 2 (l2). Isso é alcançado através da introdução de "blobs" de dados, o que permite que os rollups publiquem dados na Mainnet por um curto período de tempo. Isso resulta em taxas de transação significativamente mais baixas para usuários de rollups da camada 2 (l2).
+Notavelmente, isso inclui a EIP-4844, conhecida como **Proto-Danksharding**, que diminui significativamente o custo de armazenamento de dados para rollups da camada 2 (L2). Isso é alcançado através da introdução de "blobs" de dados, o que permite que os rollups publiquem dados na Mainnet por um curto período de tempo. Isso resulta em taxas de transação significativamente mais baixas para usuários de rollups da camada 2 (L2).
 
 <ExpandableCard title="EIPs de Cancun" contentPreview="Melhorias oficiais incluídas nesta atualização.">
 
@@ -158,10 +157,10 @@ Notavelmente, isso inclui a EIP-4844, conhecida como **Proto-Danksharding**, que
 
 </ExpandableCard>
 
-- [Rollups da camada 2 (l2)](/layer-2/)
+- [Rollups da camada 2 (L2)](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Leia a especificação da atualização Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Leia a especificação da atualização Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Resumo de Deneb {#deneb-summary}
 
@@ -210,7 +209,7 @@ A atualização Shanghai trouxe os saques de staking para a camada de execução
 
 </ExpandableCard>
 
-- [Leia a especificação da atualização Shanghai](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Leia a especificação da atualização Shanghai](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Resumo da Capella {#capella-summary}
 
@@ -235,7 +234,7 @@ A atualização também forneceu a funcionalidade de varredura automática de co
 
 A atualização Paris foi acionada pela blockchain de Prova de Trabalho (PoW) ultrapassando uma [dificuldade total terminal](/glossary/#terminal-total-difficulty) de 58750000000000000000000. Isso aconteceu no bloco 15537393 em 15 de setembro de 2022, acionando a atualização Paris no bloco seguinte. Paris foi a transição [The Merge](/roadmap/merge/) - sua principal característica foi desligar o algoritmo de mineração de [Prova de Trabalho (PoW)](/developers/docs/consensus-mechanisms/pow) e a lógica de consenso associada, ativando a [Prova de Participação (PoS)](/developers/docs/consensus-mechanisms/pos) em seu lugar. A própria Paris foi uma atualização para os [clientes de execução](/developers/docs/nodes-and-clients/#execution-clients) (equivalente à Bellatrix na camada de consenso) que permitiu que eles recebessem instruções de seus [clientes de consenso](/developers/docs/nodes-and-clients/#consensus-clients) conectados. Isso exigiu que um novo conjunto de métodos de API internos, conhecidos coletivamente como [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md), fosse ativado. Esta foi indiscutivelmente a atualização mais significativa na história do Ethereum desde a [Homestead](#homestead)!
 
-- [Leia a especificação da atualização Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Leia a especificação da atualização Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIPs de Paris" contentPreview="Melhorias oficiais incluídas nesta atualização.">
 
@@ -327,7 +326,7 @@ Altair foi a primeira grande atualização da rede que teve um horário exato de
 
 #### Resumo {#london-summary}
 
-A atualização Londres introduziu a [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), que reformulou o mercado de taxas de transação, juntamente com mudanças na forma como os reembolsos de gás são tratados e no cronograma da [Era do Gelo](/glossary/#ice-age).
+A atualização Londres introduziu a [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), que reformulou o mercado de taxas de transação, juntamente com mudanças na forma como os reembolsos de gás são tratados e no cronograma da [Era do Gelo](/glossary/#difficulty-bomb).
 
 #### O que foi a atualização Londres / EIP-1559? {#eip-1559}
 
@@ -343,7 +342,7 @@ A implementação da [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) na atua
 
 Este vídeo explica a EIP-1559 e os benefícios que ela traz: [EIP-1559 Explicada](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Você é um desenvolvedor de aplicativo descentralizado (dapp)? Certifique-se de atualizar suas bibliotecas e ferramentas.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Você é um desenvolvedor de aplicativo descentralizado (dapp)? Certifique-se de atualizar suas bibliotecas e ferramentas.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Leia o anúncio da Fundação Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Leia a explicação do Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

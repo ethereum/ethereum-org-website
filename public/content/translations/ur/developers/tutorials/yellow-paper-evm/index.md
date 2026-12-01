@@ -13,61 +13,63 @@ published: 2022-05-15
 
 ## کون سا یلو پیپر؟ {#which-yellow-paper}
 
-ایتھیریم میں تقریباً ہر دوسری چیز کی طرح، یلو پیپر بھی وقت کے ساتھ ساتھ ارتقاء پذیر ہوتا ہے۔ کسی مخصوص ورژن کا حوالہ دینے کے قابل ہونے کے لیے، میں نے [لکھتے وقت کا موجودہ ورژن](yellow-paper-berlin.pdf) اپ لوڈ کر دیا ہے۔ میں جو سیکشن، صفحہ، اور مساوات کے نمبر استعمال کروں گا وہ اسی ورژن کا حوالہ دیں گے۔ اس دستاویز کو پڑھتے وقت اسے کسی دوسری ونڈو میں کھلا رکھنا ایک اچھا خیال ہے۔
+ایتھیریم میں تقریباً ہر دوسری چیز کی طرح، یلو پیپر بھی وقت کے ساتھ ساتھ تیار ہوتا ہے۔ کسی مخصوص ورژن کا حوالہ دینے کے قابل ہونے کے لیے، میں نے [وہ ورژن اپ لوڈ کیا جو لکھتے وقت موجود تھا](yellow-paper-berlin.pdf) (برلن ورژن، 2022)۔ اس ٹیوٹوریل میں سیکشن، صفحہ، اور مساوات کے نمبر اسی ورژن کا حوالہ دیتے ہیں۔ [تازہ ترین ورژن](https://ethereum.github.io/yellowpaper/paper.pdf) کو اس کے بعد سے اپ ڈیٹ کیا گیا ہے، اس لیے اس کے نمبر مختلف ہو سکتے ہیں۔ اس دستاویز کو پڑھتے وقت اسے ایک مختلف ونڈو میں کھلا رکھنا ایک اچھا خیال ہے۔
 
-### <span dir="ltr">EVM</span> کیوں؟ {#why-the-evm}
+### EVM کیوں؟ {#why-the-evm}
 
-اصل یلو پیپر ایتھیریم کی ترقی کے بالکل آغاز میں لکھا گیا تھا۔ یہ اصل ثبوتِ کار (PoW) پر مبنی اتفاق رائے کا طریقہ کار بیان کرتا ہے جو اصل میں نیٹ ورک کو محفوظ بنانے کے لیے استعمال کیا گیا تھا۔ تاہم، ایتھیریم نے ثبوتِ کار (PoW) کو بند کر دیا اور <span dir="ltr">September 2022</span> میں حصہ داری کا ثبوت (PoS) پر مبنی اتفاق رائے کا استعمال شروع کر دیا۔ یہ ٹیوٹوریل یلو پیپر کے ان حصوں پر توجہ مرکوز کرے گا جو ایتھیریم ورچوئل مشین کی وضاحت کرتے ہیں۔ <span dir="ltr">EVM</span> حصہ داری کا ثبوت (PoS) کی طرف منتقلی سے غیر تبدیل شدہ رہا (سوائے DIFFICULTY آپ کوڈ کی واپسی کی قدر کے)۔
+اصل یلو پیپر ایتھیریم کی ترقی کے بالکل آغاز میں لکھا گیا تھا۔ یہ اصل ثبوتِ کار (PoW) پر مبنی اتفاق رائے کا طریقہ کار بیان کرتا ہے جو ابتدائی طور پر نیٹ ورک کو محفوظ بنانے کے لیے استعمال کیا گیا تھا۔ تاہم، ایتھیریم نے ثبوتِ کار (PoW) کو بند کر دیا اور ستمبر <span dir="ltr">2022</span> میں حصہ داری کا ثبوت (PoS) پر مبنی اتفاق رائے کا استعمال شروع کر دیا۔ یہ ٹیوٹوریل یلو پیپر کے ان حصوں پر توجہ مرکوز کرے گا جو ایتھیریم ورچوئل مشین (EVM) کی وضاحت کرتے ہیں۔ حصہ داری کا ثبوت (PoS) کی طرف منتقلی نے EVM کو بمشکل ہی تبدیل کیا: `DIFFICULTY` آپ کوڈ (<span dir="ltr">0x44</span>) کا نام بدل کر [`PREVRANDAO`](https://eips.ethereum.org/EIPS/eip-4399) رکھ دیا گیا اور اب یہ بیکن چین سے ایک بے ترتیب قدر واپس کرتا ہے۔
 
-## <span dir="ltr">9</span> عمل درآمد کا ماڈل {#9-execution-model}
+بعد میں نیٹ ورک اپ گریڈز نے EVM کو تبدیل کیا۔ انہوں نے آپ کوڈز شامل کیے جیسے [`PUSH0`](https://eips.ethereum.org/EIPS/eip-3855)، [`TLOAD` اور `TSTORE`](https://eips.ethereum.org/EIPS/eip-1153) (عارضی اسٹوریج)، [`MCOPY`](https://eips.ethereum.org/EIPS/eip-5656)، [`BLOBHASH`](https://eips.ethereum.org/EIPS/eip-4844)، اور [`BLOBBASEFEE`](https://eips.ethereum.org/EIPS/eip-7516)، اور [`SELFDESTRUCT`](https://eips.ethereum.org/EIPS/eip-6780) کے برتاؤ کو تبدیل کیا۔ یلو پیپر ان تمام تبدیلیوں کا احاطہ نہیں کرتا ہے۔ سب سے تازہ ترین تفصیلات [Python عمل درآمد کی تہہ کی تفصیلات](https://github.com/ethereum/execution-specs) ہیں۔
 
-اس سیکشن (صفحہ <span dir="ltr">12-14</span>) میں <span dir="ltr">EVM</span> کی زیادہ تر تعریف شامل ہے۔
+## 9 Execution model {#9-execution-model}
 
-اصطلاح _سسٹم کی حالت_ میں وہ سب کچھ شامل ہے جو آپ کو سسٹم کو چلانے کے لیے اس کے بارے میں جاننے کی ضرورت ہے۔ ایک عام کمپیوٹر میں، اس کا مطلب میموری، رجسٹرز کا مواد وغیرہ ہے۔
+This section (p. 14-16) includes most of the definition of the EVM.
 
-ایک [ٹیورنگ مشین](https://en.wikipedia.org/wiki/Turing_machine) ایک کمپیوٹیشنل ماڈل ہے۔ بنیادی طور پر، یہ کمپیوٹر کا ایک سادہ ورژن ہے، جس کے بارے میں ثابت ہو چکا ہے کہ اس میں حساب کتاب چلانے کی وہی صلاحیت ہے جو ایک عام کمپیوٹر میں ہوتی ہے (ہر وہ چیز جس کا حساب ایک کمپیوٹر لگا سکتا ہے، ایک ٹیورنگ مشین بھی اس کا حساب لگا سکتی ہے اور اس کے برعکس)۔ یہ ماڈل اس بارے میں مختلف نظریات کو ثابت کرنا آسان بناتا ہے کہ کیا قابلِ حساب ہے اور کیا نہیں۔
+The term _system state_ includes everything you need to know about the system to run it. In a typical computer, this means the memory, content of registers, etc.
 
-اصطلاح [ٹیورنگ-مکمل](https://en.wikipedia.org/wiki/Turing_completeness) کا مطلب ایک ایسا کمپیوٹر ہے جو ٹیورنگ مشین کی طرح ہی حساب کتاب چلا سکتا ہے۔ ٹیورنگ مشینیں لامحدود لوپس میں پھنس سکتی ہیں، اور <span dir="ltr">EVM</span> ایسا نہیں کر سکتی کیونکہ اس کی گیس ختم ہو جائے گی، اس لیے یہ صرف نیم-ٹیورنگ-مکمل ہے۔
+A [Turing machine](https://en.wikipedia.org/wiki/Turing_machine) is a computational model. Essentially, it is a simplified version of a computer, which is proved to have the same ability to run computations that a normal computer can (everything that a computer can calculate a Turing machine can calculate and vice versa). This model makes it easier to prove various theorems about what is and what isn't computable.
 
+The term [Turing-complete](https://en.wikipedia.org/wiki/Turing_completeness) means a computer that can run the same calculations as a Turing machine. Turing machines can get into infinite loops, and the EVM cannot because it would run out of gas, so it's only quasi-Turing-complete.
 ## <span dir="ltr">9.1</span> بنیادی باتیں {#91-basics}
 
-یہ سیکشن <span dir="ltr">EVM</span> کی بنیادی باتیں فراہم کرتا ہے اور یہ بتاتا ہے کہ اس کا دیگر کمپیوٹیشنل ماڈلز سے کیسے موازنہ کیا جاتا ہے۔
+یہ سیکشن EVM کی بنیادی باتیں بتاتا ہے اور یہ کہ اس کا دیگر کمپیوٹیشنل ماڈلز سے کیسے موازنہ کیا جاتا ہے۔
 
-ایک [اسٹیک مشین](https://en.wikipedia.org/wiki/Stack_machine) ایک ایسا کمپیوٹر ہے جو درمیانی ڈیٹا کو رجسٹرز میں نہیں، بلکہ ایک [**اسٹیک**](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>) میں محفوظ کرتا ہے۔ یہ ورچوئل مشینوں کے لیے ترجیحی فن تعمیر ہے کیونکہ اسے نافذ کرنا آسان ہے جس کا مطلب ہے کہ بگز اور سیکیورٹی کے خطرات کا امکان بہت کم ہوتا ہے۔ اسٹیک میں میموری کو <span dir="ltr">256-bit</span> الفاظ میں تقسیم کیا گیا ہے۔ اسے اس لیے منتخب کیا گیا تھا کیونکہ یہ ایتھیریم کے بنیادی کرپٹوگرافک آپریشنز جیسے کیچاک-۲۵۶ ہیشنگ اور بیضوی منحنی کے حساب کتاب کے لیے آسان ہے۔ اسٹیک کا زیادہ سے زیادہ سائز <span dir="ltr">1024</span> آئٹمز (<span dir="ltr">1024 x 256 bits</span>) ہے۔ جب آپ کوڈز پر عمل درآمد کیا جاتا ہے تو وہ عام طور پر اپنے پیرامیٹرز اسٹیک سے حاصل کر رہے ہوتے ہیں۔ اسٹیک میں عناصر کو دوبارہ ترتیب دینے کے لیے خاص طور پر آپ کوڈز موجود ہیں جیسے `POP` (اسٹیک کے اوپری حصے سے آئٹم کو ہٹاتا ہے)، `DUP_N` (اسٹیک میں N ویں آئٹم کی نقل بناتا ہے)، وغیرہ۔
+ایک [اسٹیک مشین](https://en.wikipedia.org/wiki/Stack_machine) ایک ایسا کمپیوٹر ہے جو درمیانی ڈیٹا کو رجسٹرز میں نہیں، بلکہ ایک [**اسٹیک**](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>) میں اسٹور کرتا ہے۔ ورچوئل مشینوں کے لیے یہ ترجیحی فن تعمیر ہے کیونکہ اسے نافذ کرنا آسان ہے جس کا مطلب ہے کہ بگز، اور سیکیورٹی کے خطرات کا امکان بہت کم ہوتا ہے۔ اسٹیک میں میموری کو <span dir="ltr">256-bit</span> الفاظ میں تقسیم کیا گیا ہے۔ اسے اس لیے منتخب کیا گیا کیونکہ یہ ایتھیریم کے بنیادی کرپٹوگرافک آپریشنز جیسے کیچاک-۲۵۶ ہیشنگ اور بیضوی منحنی کی گنتی کے لیے آسان ہے۔ اسٹیک کا زیادہ سے زیادہ سائز 1024 آئٹمز (<span dir="ltr">1024 x 256 bits</span>) ہے۔ جب آپ کوڈز پر عمل درآمد کیا جاتا ہے تو وہ عام طور پر اپنے پیرامیٹرز اسٹیک سے حاصل کر رہے ہوتے ہیں۔ اسٹیک میں عناصر کو دوبارہ ترتیب دینے کے لیے خاص طور پر آپ کوڈز موجود ہیں جیسے `POP` (اسٹیک کے اوپری حصے سے آئٹم کو ہٹاتا ہے)، `DUP_N` (اسٹیک میں Nویں آئٹم کی نقل بناتا ہے)، وغیرہ۔
 
-<span dir="ltr">EVM</span> میں ایک غیر مستقل جگہ بھی ہوتی ہے جسے **میموری** کہا جاتا ہے جو عمل درآمد کے دوران ڈیٹا کو محفوظ کرنے کے لیے استعمال ہوتی ہے۔ یہ میموری <span dir="ltr">32-byte</span> الفاظ میں ترتیب دی گئی ہے۔ تمام میموری کے مقامات کو صفر پر شروع کیا جاتا ہے۔ اگر آپ میموری میں ایک لفظ شامل کرنے کے لیے اس [Yul](https://docs.soliditylang.org/en/latest/yul.html) کوڈ پر عمل درآمد کرتے ہیں، تو یہ لفظ میں خالی جگہ کو صفر سے بھر کر میموری کے <span dir="ltr">32 bytes</span> کو پُر کر دے گا، یعنی یہ ایک لفظ بناتا ہے - جس میں مقامات <span dir="ltr">0-29</span> پر صفر، <span dir="ltr">30</span> پر 0x60، اور <span dir="ltr">31</span> پر 0xA7 ہوتا ہے۔
+EVM میں ایک غیر مستحکم (volatile) جگہ بھی ہوتی ہے جسے **میموری** کہا جاتا ہے جو عمل درآمد کے دوران ڈیٹا کو اسٹور کرنے کے لیے استعمال ہوتی ہے۔ اس میموری کو <span dir="ltr">32-byte</span> الفاظ میں منظم کیا گیا ہے۔ تمام میموری کے مقامات کو صفر پر شروع کیا جاتا ہے۔ اگر آپ میموری میں ایک لفظ شامل کرنے کے لیے اس [Yul](https://docs.soliditylang.org/en/latest/yul.html) کوڈ پر عمل درآمد کرتے ہیں، تو یہ لفظ میں خالی جگہ کو صفر سے بھر کر میموری کے 32 بائٹس کو بھر دے گا، یعنی، یہ ایک لفظ بناتا ہے - جس میں <span dir="ltr">0-29</span> مقامات پر صفر، 30 پر <span dir="ltr">0x60</span>، اور 31 پر <span dir="ltr">0xA7</span> ہوتا ہے۔
 
 ```yul
 mstore(0, 0x60A7)
 ```
 
-`mstore` ان تین آپ کوڈز میں سے ایک ہے جو <span dir="ltr">EVM</span> میموری کے ساتھ تعامل کے لیے فراہم کرتا ہے - یہ میموری میں ایک لفظ لوڈ کرتا ہے۔ دیگر دو `mstore8` ہیں جو میموری میں ایک بائٹ لوڈ کرتا ہے، اور `mload` جو میموری سے اسٹیک میں ایک لفظ منتقل کرتا ہے۔
+`mstore` ان تین آپ کوڈز میں سے ایک ہے جو EVM میموری کے ساتھ تعامل کے لیے فراہم کرتا ہے - یہ میموری میں ایک لفظ لوڈ کرتا ہے۔ دیگر دو `mstore8` ہیں جو میموری میں ایک بائٹ لوڈ کرتا ہے، اور `mload` جو میموری سے اسٹیک میں ایک لفظ منتقل کرتا ہے۔
 
-<span dir="ltr">EVM</span> میں ایک الگ غیر متزلزل **اسٹوریج** ماڈل بھی ہے جسے سسٹم کی حالت کے حصے کے طور پر برقرار رکھا جاتا ہے - یہ میموری الفاظ کی صفوں (اسٹیک میں ورڈ-ایڈریس ایبل بائٹ صفوں کے برعکس) میں ترتیب دی گئی ہے۔ یہ اسٹوریج وہ جگہ ہے جہاں کنٹریکٹس مستقل ڈیٹا رکھتے ہیں - ایک کنٹریکٹ صرف اپنے اسٹوریج کے ساتھ تعامل کر سکتا ہے۔ اسٹوریج کو کلید-قدر کی میپنگز میں ترتیب دیا گیا ہے۔
+EVM میں ایک الگ پائیدار (non-volatile) **اسٹوریج** ماڈل بھی ہے جسے سسٹم کی حالت کے حصے کے طور پر برقرار رکھا جاتا ہے - یہ میموری <span dir="ltr">256-bit</span> کلیدوں کو <span dir="ltr">256-bit</span> اقدار سے میپ کرتی ہے (میموری کے برعکس، جو ایک بائٹ-ایڈریس ایبل سرنی ہے)۔ یہ اسٹوریج وہ جگہ ہے جہاں کنٹریکٹس مستقل ڈیٹا رکھتے ہیں - ایک کنٹریکٹ صرف اپنے اسٹوریج کے ساتھ تعامل کر سکتا ہے۔ اسٹوریج کو کلید-قدر (key-value) میپنگز میں منظم کیا گیا ہے۔
 
-اگرچہ یلو پیپر کے اس حصے میں اس کا ذکر نہیں کیا گیا ہے، لیکن یہ جاننا بھی مفید ہے کہ میموری کی ایک چوتھی قسم بھی ہے۔ **کال ڈیٹا** بائٹ-ایڈریس ایبل صرف پڑھنے کے قابل میموری ہے جو ٹرانزیکشن کے `data` پیرامیٹر کے ساتھ پاس کی گئی قدر کو محفوظ کرنے کے لیے استعمال ہوتی ہے۔ <span dir="ltr">EVM</span> کے پاس `calldata` کو منظم کرنے کے لیے مخصوص آپ کوڈز ہیں۔ `calldatasize` ڈیٹا کا سائز واپس کرتا ہے۔ `calldataload` ڈیٹا کو اسٹیک میں لوڈ کرتا ہے۔ `calldatacopy` ڈیٹا کو میموری میں کاپی کرتا ہے۔
+کینکون اپ گریڈ کے بعد سے، **عارضی اسٹوریج** ([<span dir="ltr">EIP-1153</span>](https://eips.ethereum.org/EIPS/eip-1153)) بھی موجود ہے۔ اس تک اسٹوریج کی طرح رسائی حاصل کی جاتی ہے، `TLOAD` اور `TSTORE` آپ کوڈز کا استعمال کرتے ہوئے، لیکن اسے ہر ٹرانزیکشن کے اختتام پر صاف کر دیا جاتا ہے۔
 
-معیاری [وان نیومین فن تعمیر](https://en.wikipedia.org/wiki/Von_Neumann_architecture) کوڈ اور ڈیٹا کو ایک ہی میموری میں محفوظ کرتا ہے۔ <span dir="ltr">EVM</span> سیکیورٹی وجوہات کی بنا پر اس معیار کی پیروی نہیں کرتا ہے - غیر مستقل میموری کا اشتراک پروگرام کوڈ کو تبدیل کرنا ممکن بناتا ہے۔ اس کے بجائے، کوڈ کو اسٹوریج میں محفوظ کیا جاتا ہے۔
+اگرچہ یلو پیپر کے اس حصے میں اس کا ذکر نہیں کیا گیا ہے، لیکن یہ جاننا بھی مفید ہے کہ میموری کی ایک اور قسم بھی ہے۔ **کال ڈیٹا** بائٹ-ایڈریس ایبل ریڈ-اونلی میموری ہے جو ٹرانزیکشن کے `data` پیرامیٹر کے ساتھ پاس کی گئی قدر کو اسٹور کرنے کے لیے استعمال ہوتی ہے۔ EVM میں `calldata` کو منظم کرنے کے لیے مخصوص آپ کوڈز ہیں۔ `calldatasize` ڈیٹا کا سائز واپس کرتا ہے۔ `calldataload` ڈیٹا کو اسٹیک میں لوڈ کرتا ہے۔ `calldatacopy` ڈیٹا کو میموری میں کاپی کرتا ہے۔
 
-صرف دو صورتیں ہیں جن میں کوڈ پر میموری سے عمل درآمد کیا جاتا ہے:
+معیاری [Von Neumann فن تعمیر](https://en.wikipedia.org/wiki/Von_Neumann_architecture) کوڈ اور ڈیٹا کو ایک ہی میموری میں اسٹور کرتا ہے۔ EVM سیکیورٹی وجوہات کی بنا پر اس معیار کی پیروی نہیں کرتا - غیر مستحکم میموری کا اشتراک پروگرام کوڈ کو تبدیل کرنا ممکن بناتا ہے۔ اس کے بجائے، کوڈ کو دنیا کی حالت میں کنٹریکٹ کے اکاؤنٹ کے حصے کے طور پر ناقابل تغیر طور پر اسٹور کیا جاتا ہے، جو میموری اور کنٹریکٹ کے اسٹوریج دونوں سے الگ ہوتا ہے۔
+
+صرف دو صورتیں ہیں جن میں کوڈ کو میموری سے عمل میں لایا جاتا ہے:
 
 - جب ایک کنٹریکٹ دوسرا کنٹریکٹ بناتا ہے ([`CREATE`](https://www.evm.codes/#f0) یا [`CREATE2`](https://www.evm.codes/#f5) کا استعمال کرتے ہوئے)، تو کنٹریکٹ کنسٹرکٹر کا کوڈ میموری سے آتا ہے۔
 - _کسی بھی_ کنٹریکٹ کی تخلیق کے دوران، کنسٹرکٹر کوڈ چلتا ہے اور پھر اصل کنٹریکٹ کے کوڈ کے ساتھ واپس آتا ہے، وہ بھی میموری سے۔
 
-اصطلاح غیر معمولی عمل درآمد کا مطلب ایک ایسی استثنا ہے جو موجودہ کنٹریکٹ کے عمل درآمد کو روکنے کا سبب بنتی ہے۔
+غیر معمولی عمل درآمد (exceptional execution) کی اصطلاح کا مطلب ایک ایسی استثنا (exception) ہے جو موجودہ کنٹریکٹ کے عمل درآمد کو روکنے کا سبب بنتی ہے۔
 
 ## <span dir="ltr">9.2</span> فیس کا جائزہ {#92-fees-overview}
 
 یہ سیکشن بتاتا ہے کہ گیس کی فیس کا حساب کیسے لگایا جاتا ہے۔ اس کی تین لاگتیں ہیں:
 
-### آپ کوڈ کی لاگت {#opcode-cost}
+### Opcode cost {#opcode-cost}
 
-مخصوص آپ کوڈ کی موروثی لاگت۔ یہ قدر حاصل کرنے کے لیے، ضمیمہ H (صفحہ <span dir="ltr">28</span>، مساوات (<span dir="ltr">327</span>) کے تحت) میں آپ کوڈ کا لاگت گروپ تلاش کریں، اور مساوات (<span dir="ltr">324</span>) میں لاگت گروپ تلاش کریں۔ یہ آپ کو ایک لاگت کا فنکشن دیتا ہے، جو زیادہ تر معاملات میں ضمیمہ G (صفحہ <span dir="ltr">27</span>) سے پیرامیٹرز استعمال کرتا ہے۔
+The inherent cost of the specific opcode. To get this value, find the cost group of the opcode in Appendix H (p. 29, under equation (329)), and find the cost group in equation (326). This gives you a cost function, which in most cases uses parameters from Appendix G (p. 28).
 
-مثال کے طور پر، آپ کوڈ [`CALLDATACOPY`](https://www.evm.codes/#37) گروپ _W<sub>copy</sub>_ کا رکن ہے۔ اس گروپ کے لیے آپ کوڈ کی لاگت _G<sub>verylow</sub>+G<sub>copy</sub>×⌈μ<sub>s</sub>[2]÷32⌉_ ہے۔ ضمیمہ G کو دیکھتے ہوئے، ہم دیکھتے ہیں کہ دونوں مستقل <span dir="ltr">3</span> ہیں، جو ہمیں _3+3×⌈μ<sub>s</sub>[2]÷32⌉_ دیتا ہے۔
+For example, the opcode [`CALLDATACOPY`](https://www.evm.codes/#37) is a member of group _W<sub>copy</sub>_. The opcode cost for that group is _G<sub>verylow</sub>+G<sub>copy</sub>×⌈μ<sub>s</sub>[2]÷32⌉_. Looking at Appendix G, we see that both constants are 3, which gives us _3+3×⌈μ<sub>s</sub>[2]÷32⌉_.
 
-ہمیں ابھی بھی اظہار _⌈μ<sub>s</sub>[2]÷32⌉_ کو سمجھنے کی ضرورت ہے۔ سب سے بیرونی حصہ، _⌈ \<value\> ⌉_ سیلنگ فنکشن ہے، ایک ایسا فنکشن جو کسی قدر کے دیے جانے پر سب سے چھوٹا عدد واپس کرتا ہے جو اس قدر سے چھوٹا نہیں ہوتا۔ مثال کے طور پر، _⌈2.5⌉ = ⌈3⌉ = 3_۔ اندرونی حصہ _μ<sub>s</sub>[2]÷32_ ہے۔ صفحہ <span dir="ltr">3</span> پر سیکشن <span dir="ltr">3</span> (روایات) کو دیکھتے ہوئے، _μ_ مشین کی حالت ہے۔ مشین کی حالت کی تعریف صفحہ <span dir="ltr">13</span> پر سیکشن <span dir="ltr">9.4.1</span> میں کی گئی ہے۔ اس سیکشن کے مطابق، مشین کی حالت کے پیرامیٹرز میں سے ایک اسٹیک کے لیے _s_ ہے۔ ان سب کو ملا کر، ایسا لگتا ہے کہ _μ<sub>s</sub>[2]_ اسٹیک میں مقام #<span dir="ltr">2</span> ہے۔ [آپ کوڈ](https://www.evm.codes/#37) کو دیکھتے ہوئے، اسٹیک میں مقام #<span dir="ltr">2</span> بائٹس میں ڈیٹا کا سائز ہے۔ گروپ W<sub>copy</sub> میں دیگر آپ کوڈز، [`CODECOPY`](https://www.evm.codes/#39) اور [`RETURNDATACOPY`](https://www.evm.codes/#3e) کو دیکھتے ہوئے، ان کے پاس بھی اسی مقام پر ڈیٹا کا سائز ہوتا ہے۔ لہذا _⌈μ<sub>s</sub>[2]÷32⌉_ کاپی کیے جانے والے ڈیٹا کو محفوظ کرنے کے لیے درکار <span dir="ltr">32 byte</span> الفاظ کی تعداد ہے۔ ہر چیز کو ملا کر، [`CALLDATACOPY`](https://www.evm.codes/#37) کی موروثی لاگت <span dir="ltr">3</span> گیس کے علاوہ کاپی کیے جانے والے ڈیٹا کے فی لفظ <span dir="ltr">3</span> ہے۔
-
+We still need to decipher the expression _⌈μ<sub>s</sub>[2]÷32⌉_. The outmost part, _⌈ \<value\> ⌉_ is the ceiling function, a function that given a value returns the smallest integer that is still not smaller than the value. For example, _⌈2.5⌉ = ⌈3⌉ = 3_. The inner part is _μ<sub>s</sub>[2]÷32_. Looking at section 3 (Conventions) on p. 3, _μ_ is the machine state. The machine state is defined in section 9.4.1 on p. 15. According to that section, one of the machine state parameters is _s_ for the stack. Putting it all together, it seems that _μ<sub>s</sub>[2]_ is location #2 in the stack. Looking at [the opcode](https://www.evm.codes/#37), location #2 in the stack is the size of the data in bytes. Looking at the other opcodes in group W<sub>copy</sub>, [`CODECOPY`](https://www.evm.codes/#39) and [`RETURNDATACOPY`](https://www.evm.codes/#3e), they also have a size of data in the same location. So _⌈μ<sub>s</sub>[2]÷32⌉_ is the number of 32 byte words required to store the data being copied. Putting everything together, the inherent cost of [`CALLDATACOPY`](https://www.evm.codes/#37) is 3 gas plus 3 per word of data being copied.
 ### چلانے کی لاگت {#running-cost}
 
 اس کوڈ کو چلانے کی لاگت جسے ہم کال کر رہے ہیں۔
@@ -75,204 +77,199 @@ mstore(0, 0x60A7)
 - [`CREATE`](https://www.evm.codes/#f0) اور [`CREATE2`](https://www.evm.codes/#f5) کے معاملے میں، نئے کنٹریکٹ کے لیے کنسٹرکٹر۔
 - [`CALL`](https://www.evm.codes/#f1)، [`CALLCODE`](https://www.evm.codes/#f2)، [`STATICCALL`](https://www.evm.codes/#fa)، یا [`DELEGATECALL`](https://www.evm.codes/#f4) کے معاملے میں، وہ کنٹریکٹ جسے ہم کال کرتے ہیں۔
 
-### میموری کو بڑھانے کی لاگت {#expanding-memory-cost}
+### Expanding memory cost {#expanding-memory-cost}
 
-میموری کو بڑھانے کی لاگت (اگر ضروری ہو)۔
+The cost of expanding memory (if necessary).
 
-مساوات <span dir="ltr">324</span> میں، یہ قدر _C<sub>mem</sub>(μ<sub>i</sub>')-C<sub>mem</sub>(μ<sub>i</sub>)_ کے طور پر لکھی گئی ہے۔ سیکشن <span dir="ltr">9.4.1</span> کو دوبارہ دیکھتے ہوئے، ہم دیکھتے ہیں کہ _μ<sub>i</sub>_ میموری میں الفاظ کی تعداد ہے۔ لہذا _μ<sub>i</sub>_ آپ کوڈ سے پہلے میموری میں الفاظ کی تعداد ہے اور _μ<sub>i</sub>'_ آپ کوڈ کے بعد میموری میں الفاظ کی تعداد ہے۔
+In equation 326, this value is written as _C<sub>mem</sub>(μ<sub>i</sub>')-C<sub>mem</sub>(μ<sub>i</sub>)_. Looking at section 9.4.1 again, we see that _μ<sub>i</sub>_ is the number of words in memory. So _μ<sub>i</sub>_ is the number of words in memory before the opcode and _μ<sub>i</sub>'_ is the number of words in memory after the opcode.
 
-فنکشن _C<sub>mem</sub>_ کی تعریف مساوات <span dir="ltr">326</span> میں کی گئی ہے: _C<sub>mem</sub>(a) = G<sub>memory</sub> × a + ⌊a<sup>2</sup> ÷ 512⌋_۔ _⌊x⌋_ فلور فنکشن ہے، ایک ایسا فنکشن جو کسی قدر کے دیے جانے پر سب سے بڑا عدد واپس کرتا ہے جو اس قدر سے بڑا نہیں ہوتا۔ مثال کے طور پر، _⌊2.5⌋ = ⌊2⌋ = 2_۔ جب _a < √512_، _a<sup>2</sup> < 512_، اور فلور فنکشن کا نتیجہ صفر ہوتا ہے۔ لہذا پہلے <span dir="ltr">22</span> الفاظ (<span dir="ltr">704 bytes</span>) کے لیے، لاگت درکار میموری الفاظ کی تعداد کے ساتھ لکیری طور پر بڑھتی ہے۔ اس مقام کے بعد _⌊a<sup>2</sup> ÷ 512⌋_ مثبت ہے۔ جب درکار میموری کافی زیادہ ہو تو گیس کی لاگت میموری کی مقدار کے مربع کے متناسب ہوتی ہے۔
+The function _C<sub>mem</sub>_ is defined in equation 328: _C<sub>mem</sub>(a) = G<sub>memory</sub> × a + ⌊a<sup>2</sup> ÷ 512⌋_. _⌊x⌋_ is the floor function, a function that given a value returns the largest integer that is still not larger than the value. For example, _⌊2.5⌋ = ⌊2⌋ = 2._ When _a < √512_, _a<sup>2</sup> < 512_, and the result of the floor function is zero. So for the first 22 words (704 bytes), the cost rises linearly with the number of memory words required. Beyond that point _⌊a<sup>2</sup> ÷ 512⌋_ is positive. When the memory required is high enough the gas cost is proportional to the square of the amount of memory.
 
-**نوٹ** کریں کہ یہ عوامل صرف _موروثی_ گیس کی لاگت کو متاثر کرتے ہیں - یہ فیس مارکیٹ یا توثیق کاروں کو دی جانے والی ٹپس کو مدنظر نہیں رکھتا جو یہ طے کرتے ہیں کہ آخری صارف کو کتنی ادائیگی کرنی ہے - یہ صرف <span dir="ltr">EVM</span> پر کسی خاص آپریشن کو چلانے کی خام لاگت ہے۔
+**Note** that these factors only influence the _inherent_ gas cost - it does not take into account the fee market or tips to validators that determine how much an end user is required to pay - this is just the raw cost of running a particular operation on the EVM.
 
-[گیس کے بارے میں مزید پڑھیں](/developers/docs/gas/)۔
-
+[Read more about gas](/developers/docs/gas/).
 ## <span dir="ltr">9.3</span> عمل درآمد کا ماحول {#93-execution-env}
 
-عمل درآمد کا ماحول ایک ٹپل، _I_ ہے، جس میں ایسی معلومات شامل ہیں جو بلاک چین کی حالت یا <span dir="ltr">EVM</span> کا حصہ نہیں ہیں۔
+عمل درآمد کا ماحول ایک ٹوپل (tuple)، _I_ ہے، جس میں وہ معلومات شامل ہیں جو بلاک چین کی حالت یا EVM کا حصہ نہیں ہیں۔
 
-| پیرامیٹر       | ڈیٹا تک رسائی کے لیے آپ کوڈ                                                                                        | ڈیٹا تک رسائی کے لیے Solidity کوڈ         |
+| پیرامیٹر | ڈیٹا تک رسائی کے لیے آپ کوڈ | ڈیٹا تک رسائی کے لیے Solidity کوڈ |
 | --------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| _I<sub>a</sub>_ | [`ADDRESS`](https://www.evm.codes/#30)                                                                           | `address(this)`                          |
-| _I<sub>o</sub>_ | [`ORIGIN`](https://www.evm.codes/#32)                                                                            | `tx.origin`                              |
-| _I<sub>p</sub>_ | [`GASPRICE`](https://www.evm.codes/#3a)                                                                          | `tx.gasprice`                            |
-| _I<sub>d</sub>_ | [`CALLDATALOAD`](https://www.evm.codes/#35)، وغیرہ۔                                                                | `msg.data`                               |
-| _I<sub>s</sub>_ | [`CALLER`](https://www.evm.codes/#33)                                                                            | `msg.sender`                             |
-| _I<sub>v</sub>_ | [`CALLVALUE`](https://www.evm.codes/#34)                                                                         | `msg.value`                              |
-| _I<sub>b</sub>_ | [`CODECOPY`](https://www.evm.codes/#39)                                                                          | `address(this).code`                     |
-| _I<sub>H</sub>_ | بلاک ہیڈر فیلڈز، جیسے [`NUMBER`](https://www.evm.codes/#43) اور [`DIFFICULTY`](https://www.evm.codes/#44) | `block.number`، `block.difficulty`، وغیرہ۔ |
-| _I<sub>e</sub>_ | کنٹریکٹس کے درمیان کالز کے لیے کال اسٹیک کی گہرائی (بشمول کنٹریکٹ کی تخلیق)                                |
-| _I<sub>w</sub>_ | کیا <span dir="ltr">EVM</span> کو حالت تبدیل کرنے کی اجازت ہے، یا یہ جامد طور پر چل رہا ہے                                                  |
+| _I<sub>a</sub>_ | [`ADDRESS`](https://www.evm.codes/#30) | `address(this)` |
+| _I<sub>o</sub>_ | [`ORIGIN`](https://www.evm.codes/#32) | `tx.origin` |
+| _I<sub>p</sub>_ | [`GASPRICE`](https://www.evm.codes/#3a) | `tx.gasprice` |
+| _I<sub>d</sub>_ | [`CALLDATALOAD`](https://www.evm.codes/#35)، وغیرہ۔ | `msg.data` |
+| _I<sub>s</sub>_ | [`CALLER`](https://www.evm.codes/#33) | `msg.sender` |
+| _I<sub>v</sub>_ | [`CALLVALUE`](https://www.evm.codes/#34) | `msg.value` |
+| _I<sub>b</sub>_ | [`CODECOPY`](https://www.evm.codes/#39) | `address(this).code` |
+| _I<sub>H</sub>_ | بلاک ہیڈر فیلڈز، جیسے [`NUMBER`](https://www.evm.codes/#43) اور [`PREVRANDAO`](https://www.evm.codes/#44) | `block.number`، `block.prevrandao`، وغیرہ۔ |
+| _I<sub>e</sub>_ | کنٹریکٹس کے درمیان کالز کے لیے کال اسٹیک کی گہرائی (بشمول کنٹریکٹ کی تخلیق) |
+| _I<sub>w</sub>_ | کیا EVM کو حالت تبدیل کرنے کی اجازت ہے، یا یہ جامد (statically) طور پر چل رہا ہے |
 
-سیکشن <span dir="ltr">9</span> کے باقی حصے کو سمجھنے کے لیے کچھ اور پیرامیٹرز ضروری ہیں:
+سیکشن 9 کے باقی حصے کو سمجھنے کے لیے کچھ اور پیرامیٹرز ضروری ہیں:
 
-| پیرامیٹر | سیکشن میں بیان کردہ   | معنی                                                                                                                                                                                                                  |
+| پیرامیٹر | سیکشن میں بیان کردہ | معنی |
 | --------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| _σ_       | <span dir="ltr">2</span> (صفحہ <span dir="ltr">2</span>، مساوات <span dir="ltr">1</span>) | بلاک چین کی حالت                                                                                                                                                                                              |
-| _g_       | <span dir="ltr">9.3</span> (صفحہ <span dir="ltr">13</span>)          | باقی ماندہ گیس                                                                                                                                                                                                            |
-| _A_       | <span dir="ltr">6.1</span> (صفحہ <span dir="ltr">8</span>)           | جمع شدہ ذیلی حالت (ٹرانزیکشن ختم ہونے پر طے شدہ تبدیلیاں)                                                                                                                                                       |
-| _o_       | <span dir="ltr">9.3</span> (صفحہ <span dir="ltr">13</span>)          | آؤٹ پٹ - اندرونی ٹرانزیکشن (جب ایک کنٹریکٹ دوسرے کو کال کرتا ہے) اور ویو فنکشنز کی کالز (جب آپ صرف معلومات مانگ رہے ہوتے ہیں، اس لیے ٹرانزیکشن کا انتظار کرنے کی ضرورت نہیں ہوتی) کے معاملے میں واپس کیا گیا نتیجہ |
+| _σ_ | 2 (صفحہ 2، مساوات 1) | بلاک چین کی حالت |
+| _g_ | <span dir="ltr">9.3</span> (صفحہ 14) | باقی ماندہ گیس |
+| _A_ | <span dir="ltr">6.1</span> (صفحہ 9) | جمع شدہ ذیلی حالت (ٹرانزیکشن ختم ہونے پر شیڈول کی گئی تبدیلیاں) |
+| _o_ | <span dir="ltr">9.3</span> (صفحہ 14) | آؤٹ پٹ - اندرونی ٹرانزیکشن کی صورت میں واپس کیا گیا نتیجہ (جب ایک کنٹریکٹ دوسرے کو کال کرتا ہے) اور ویو فنکشنز (view functions) کو کالز (جب آپ صرف معلومات مانگ رہے ہوں، اس لیے ٹرانزیکشن کا انتظار کرنے کی ضرورت نہیں ہے) |
 
-## <span dir="ltr">9.4</span> عمل درآمد کا جائزہ {#94-execution-overview}
+## 9.4 Execution overview {#94-execution-overview}
 
-اب جب کہ ہمارے پاس تمام ابتدائی معلومات ہیں، ہم آخر کار اس پر کام شروع کر سکتے ہیں کہ <span dir="ltr">EVM</span> کیسے کام کرتا ہے۔
+Now that have all the preliminaries, we can finally start working on how the EVM works.
 
-مساوات <span dir="ltr">137-142</span> ہمیں <span dir="ltr">EVM</span> چلانے کے لیے ابتدائی شرائط فراہم کرتی ہیں:
+Equations 146-151 give us the initial conditions for running the EVM:
 
-| علامت           | ابتدائی قدر | معنی                                                                                                                                                                                                                                                     |
+| Symbol           | Initial value | Meaning                                                                                                                                                                                                                                                     |
 | ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| _μ<sub>g</sub>_  | _g_           | باقی ماندہ گیس                                                                                                                                                                                                                                               |
-| _μ<sub>pc</sub>_ | _0_           | پروگرام کاؤنٹر، عمل درآمد کے لیے اگلی ہدایت کا پتہ                                                                                                                                                                                             |
-| _μ<sub>m</sub>_  | _(0, 0, ...)_ | میموری، تمام صفر پر شروع کی گئی                                                                                                                                                                                                                            |
-| _μ<sub>i</sub>_  | _0_           | استعمال شدہ سب سے اعلیٰ میموری کا مقام                                                                                                                                                                                                                                |
-| _μ<sub>s</sub>_  | _()_          | اسٹیک، ابتدائی طور پر خالی                                                                                                                                                                                                                                  |
-| _μ<sub>o</sub>_  | _∅_           | آؤٹ پٹ، خالی سیٹ جب تک کہ ہم واپسی کے ڈیٹا کے ساتھ ([`RETURN`](https://www.evm.codes/#f3) یا [`REVERT`](https://www.evm.codes/#fd)) یا اس کے بغیر ([`STOP`](https://www.evm.codes/#00) یا [`SELFDESTRUCT`](https://www.evm.codes/#ff)) نہ رکیں۔ |
+| _μ<sub>g</sub>_  | _g_           | Gas remaining                                                                                                                                                                                                                                               |
+| _μ<sub>pc</sub>_ | _0_           | Program counter, the address of the next instruction to execute                                                                                                                                                                                             |
+| _μ<sub>m</sub>_  | _(0, 0, ...)_ | Memory, initialized to all zeros                                                                                                                                                                                                                            |
+| _μ<sub>i</sub>_  | _0_           | Highest memory location used                                                                                                                                                                                                                                |
+| _μ<sub>s</sub>_  | _()_          | The stack, initially empty                                                                                                                                                                                                                                  |
+| _μ<sub>o</sub>_  | _∅_           | The output, empty set until and unless we stop either with return data ([`RETURN`](https://www.evm.codes/#f3) or [`REVERT`](https://www.evm.codes/#fd)) or without it ([`STOP`](https://www.evm.codes/#00) or [`SELFDESTRUCT`](https://www.evm.codes/#ff)). |
 
-مساوات <span dir="ltr">143</span> ہمیں بتاتی ہے کہ عمل درآمد کے دوران ہر وقت چار ممکنہ شرائط ہوتی ہیں، اور ان کے ساتھ کیا کرنا ہے:
+Equation 152 tells us there are four possible conditions at each point in time during execution, and what to do with them:
 
-1.  `Z(σ,μ,A,I)`۔ Z ایک ایسے فنکشن کی نمائندگی کرتا ہے جو یہ جانچتا ہے کہ آیا کوئی آپریشن ایک غلط حالت کی منتقلی پیدا کرتا ہے ([غیر معمولی رکاوٹ](#942-exceptional-halt) دیکھیں)۔ اگر یہ درست (True) ثابت ہوتا ہے، تو نئی حالت پرانی حالت جیسی ہی ہوتی ہے (سوائے اس کے کہ گیس جل جاتی ہے) کیونکہ تبدیلیاں نافذ نہیں کی گئی ہیں۔
-2.  اگر عمل درآمد کیا جانے والا آپ کوڈ [`REVERT`](https://www.evm.codes/#fd) ہے، تو نئی حالت پرانی حالت جیسی ہی ہوتی ہے، کچھ گیس ضائع ہو جاتی ہے۔
-3.  اگر آپریشنز کی ترتیب ختم ہو گئی ہے، جیسا کہ [`RETURN`](https://www.evm.codes/#f3) سے ظاہر ہوتا ہے)، تو حالت کو نئی حالت میں اپ ڈیٹ کر دیا جاتا ہے۔
-4.  اگر ہم اختتامی شرائط <span dir="ltr">1-3</span> میں سے کسی ایک پر نہیں ہیں، تو چلنا جاری رکھیں۔
-
+1.  `Z(σ,μ,A,I)`. Z represents a function that tests whether an operation creates an invalid state transition (see [exceptional halting](#942-exceptional-halt)). If it evaluates to True, the new state is identical to the old one (except gas gets burned) because the changes have not been implemented.
+2.  If the opcode being executed is [`REVERT`](https://www.evm.codes/#fd), the new state is the same as the old state, some gas is lost.
+3.  If the sequence of operations is finished, as signified by a [`RETURN`](https://www.evm.codes/#f3)), the state is updated to the new state.
+4.  If we aren't at one of the end conditions 1-3, continue running.
 ## <span dir="ltr">9.4.1</span> مشین کی حالت {#941-machine-state}
 
 یہ سیکشن مشین کی حالت کو مزید تفصیل سے بیان کرتا ہے۔ یہ بتاتا ہے کہ _w_ موجودہ آپ کوڈ ہے۔ اگر _μ<sub>pc</sub>_ کوڈ کی لمبائی _||I<sub>b</sub>||_ سے کم ہے، تو وہ بائٹ (_I<sub>b</sub>[μ<sub>pc</sub>]_) آپ کوڈ ہے۔ بصورت دیگر، آپ کوڈ کو [`STOP`](https://www.evm.codes/#00) کے طور پر بیان کیا جاتا ہے۔
 
 چونکہ یہ ایک [اسٹیک مشین](https://en.wikipedia.org/wiki/Stack_machine) ہے، اس لیے ہمیں ہر آپ کوڈ کے ذریعے نکالے گئے (_δ_) اور ڈالے گئے (_α_) آئٹمز کی تعداد کا ٹریک رکھنے کی ضرورت ہے۔
 
-## <span dir="ltr">9.4.2</span> غیر معمولی رکاوٹ {#942-exceptional-halt}
+## <span dir="ltr">9.4.2</span> غیر معمولی رکاوٹ (Exceptional Halting) {#942-exceptional-halt}
 
-یہ سیکشن _Z_ فنکشن کی تعریف کرتا ہے، جو یہ بتاتا ہے کہ کب ہمارے پاس غیر معمولی اختتام ہوتا ہے۔ یہ ایک [بولین](https://en.wikipedia.org/wiki/Boolean_data_type) فنکشن ہے، اس لیے یہ [منطقی 'یا' (or) کے لیے _∨_](https://en.wikipedia.org/wiki/Logical_disjunction) اور [منطقی 'اور' (and) کے لیے _∧_](https://en.wikipedia.org/wiki/Logical_conjunction) استعمال کرتا ہے۔
+یہ سیکشن _Z_ فنکشن کی وضاحت کرتا ہے، جو یہ بتاتا ہے کہ کب ہمارا غیر معمولی اختتام ہوتا ہے۔ یہ ایک [بولین (Boolean)](https://en.wikipedia.org/wiki/Boolean_data_type) فنکشن ہے، اس لیے یہ [منطقی 'یا' (logical or) کے لیے _∨_](https://en.wikipedia.org/wiki/Logical_disjunction) اور [منطقی 'اور' (logical and) کے لیے _∧_](https://en.wikipedia.org/wiki/Logical_conjunction) کا استعمال کرتا ہے۔
 
-ہمارے پاس ایک غیر معمولی رکاوٹ ہوتی ہے اگر ان میں سے کوئی بھی شرط درست ہو:
+اگر ان میں سے کوئی بھی شرط درست ہو تو ہمارے پاس ایک غیر معمولی رکاوٹ ہوتی ہے:
 
 - **_μ<sub>g</sub> < C(σ,μ,A,I)_**
-  جیسا کہ ہم نے سیکشن <span dir="ltr">9.2</span> میں دیکھا، _C_ وہ فنکشن ہے جو گیس کی لاگت بتاتا ہے۔ اگلے آپ کوڈ کو کور کرنے کے لیے کافی گیس نہیں بچی ہے۔
+  جیسا کہ ہم نے سیکشن <span dir="ltr">9.2</span> میں دیکھا، _C_ وہ فنکشن ہے جو گیس کی لاگت کی وضاحت کرتا ہے۔ اگلے آپ کوڈ کو کور کرنے کے لیے کافی گیس باقی نہیں ہے۔
 
 - **_δ<sub>w</sub>=∅_**
-  اگر کسی آپ کوڈ کے لیے نکالے گئے آئٹمز کی تعداد غیر متعین ہے، تو آپ کوڈ خود غیر متعین ہے۔
+  اگر کسی آپ کوڈ کے لیے نکالے گئے (popped) آئٹمز کی تعداد غیر متعین ہے، تو آپ کوڈ خود غیر متعین ہے۔
 
 - **_|| μ<sub>s</sub> || < δ<sub>w</sub>_**
   اسٹیک انڈر فلو، موجودہ آپ کوڈ کے لیے اسٹیک میں کافی آئٹمز نہیں ہیں۔
 
 - **_w = JUMP ∧ μ<sub>s</sub>[0]∉D(I<sub>b</sub>)_**
-  آپ کوڈ [`JUMP`](https://www.evm.codes/#56) ہے اور پتہ [`JUMPDEST`](https://www.evm.codes/#5b) نہیں ہے۔ جمپس _صرف_ اس وقت درست ہوتے ہیں جب منزل [`JUMPDEST`](https://www.evm.codes/#5b) ہو۔
+  آپ کوڈ [`JUMP`](https://www.evm.codes/#56) ہے اور پتہ [`JUMPDEST`](https://www.evm.codes/#5b) نہیں ہے۔ جمپس _صرف_ اس وقت درست ہوتے ہیں جب منزل ایک [`JUMPDEST`](https://www.evm.codes/#5b) ہو۔
 
 - **_w = JUMPI ∧ μ<sub>s</sub>[1]≠0 ∧ μ<sub>s</sub>[0] ∉ D(I<sub>b</sub>)_**
-  آپ کوڈ [`JUMPI`](https://www.evm.codes/#57) ہے، شرط درست ہے (غیر صفر) اس لیے جمپ ہونا چاہیے، اور پتہ [`JUMPDEST`](https://www.evm.codes/#5b) نہیں ہے۔ جمپس _صرف_ اس وقت درست ہوتے ہیں جب منزل [`JUMPDEST`](https://www.evm.codes/#5b) ہو۔
+  آپ کوڈ [`JUMPI`](https://www.evm.codes/#57) ہے، شرط درست ہے (غیر صفر) اس لیے جمپ ہونا چاہیے، اور پتہ [`JUMPDEST`](https://www.evm.codes/#5b) نہیں ہے۔ جمپس _صرف_ اس وقت درست ہوتے ہیں جب منزل ایک [`JUMPDEST`](https://www.evm.codes/#5b) ہو۔
 
 - **_w = RETURNDATACOPY ∧ μ<sub>s</sub>[1]+μ<sub>s</sub>[2]>|| μ<sub>o</sub> ||_**
   آپ کوڈ [`RETURNDATACOPY`](https://www.evm.codes/#3e) ہے۔ اس آپ کوڈ میں اسٹیک عنصر _μ<sub>s</sub>[1]_ ریٹرن ڈیٹا بفر میں پڑھنے کے لیے آفسیٹ ہے، اور اسٹیک عنصر _μ<sub>s</sub>[2]_ ڈیٹا کی لمبائی ہے۔ یہ شرط اس وقت پیش آتی ہے جب آپ ریٹرن ڈیٹا بفر کے اختتام سے آگے پڑھنے کی کوشش کرتے ہیں۔ نوٹ کریں کہ کال ڈیٹا یا خود کوڈ کے لیے ایسی کوئی شرط نہیں ہے۔ جب آپ ان بفرز کے اختتام سے آگے پڑھنے کی کوشش کرتے ہیں تو آپ کو صرف صفر ملتے ہیں۔
 
 - **_|| μ<sub>s</sub> || - δ<sub>w</sub> + α<sub>w</sub> > 1024_**
 
-  اسٹیک اوور فلو۔ اگر آپ کوڈ چلانے کے نتیجے میں اسٹیک میں <span dir="ltr">1024</span> سے زیادہ آئٹمز ہو جائیں گے، تو منسوخ کر دیں۔
+  اسٹیک اوور فلو۔ اگر آپ کوڈ چلانے کے نتیجے میں 1024 سے زیادہ آئٹمز کا اسٹیک بنتا ہے، تو منسوخ کر دیں۔
 
 - **_¬I<sub>w</sub> ∧ W(w,μ)_**
-  کیا ہم جامد طور پر چل رہے ہیں ([¬ نفی ہے](https://en.wikipedia.org/wiki/Negation) اور _I<sub>w</sub>_ اس وقت درست ہوتا ہے جب ہمیں بلاک چین کی حالت تبدیل کرنے کی اجازت ہوتی ہے)؟ اگر ایسا ہے، اور ہم حالت تبدیل کرنے والے آپریشن کی کوشش کر رہے ہیں، تو یہ نہیں ہو سکتا۔
+  کیا ہم جامد (statically) طور پر چل رہے ہیں ([¬ نفی (negation) ہے](https://en.wikipedia.org/wiki/Negation) اور _I<sub>w</sub>_ اس وقت درست ہوتا ہے جب ہمیں بلاک چین کی حالت تبدیل کرنے کی اجازت ہوتی ہے)؟ اگر ایسا ہے، اور ہم حالت تبدیل کرنے والے آپریشن کی کوشش کر رہے ہیں، تو یہ نہیں ہو سکتا۔
 
-  فنکشن _W(w,μ)_ کی تعریف بعد میں مساوات <span dir="ltr">150</span> میں کی گئی ہے۔ _W(w,μ)_ درست ہے اگر ان میں سے کوئی ایک شرط درست ہو:
+  فنکشن _W(w,μ)_ کو بعد میں مساوات 159 میں بیان کیا گیا ہے۔ _W(w,μ)_ درست ہے اگر ان میں سے کوئی ایک شرط درست ہو:
 
   - **_w ∈ \{CREATE, CREATE2, SSTORE, SELFDESTRUCT}_**
-    یہ آپ کوڈز حالت کو تبدیل کرتے ہیں، یا تو نیا کنٹریکٹ بنا کر، کوئی قدر محفوظ کر کے، یا موجودہ کنٹریکٹ کو خود تلفی کر کے۔
+    یہ آپ کوڈز حالت کو تبدیل کرتے ہیں، یا تو نیا کنٹریکٹ بنا کر، کوئی قدر اسٹور کر کے، یا موجودہ کنٹریکٹ کی خود تلفی کر کے۔ `TSTORE`، جسے یلو پیپر کے اس ورژن کے بعد شامل کیا گیا تھا، جامد سیاق و سباق میں بھی ممنوع ہے۔
 
   - **_LOG0≤w ∧ w≤LOG4_**
     اگر ہمیں جامد طور پر کال کیا جاتا ہے تو ہم لاگ اندراجات خارج نہیں کر سکتے۔
-    لاگ آپ کوڈز تمام [`LOG0` (A0)](https://www.evm.codes/#a0) اور [`LOG4` (A4)](https://www.evm.codes/#a4) کے درمیان کی حد میں ہیں۔
+    لاگ آپ کوڈز تمام [`LOG0` (<span dir="ltr">A0</span>)](https://www.evm.codes/#a0) اور [`LOG4` (<span dir="ltr">A4</span>)](https://www.evm.codes/#a4) کے درمیان کی حد میں ہیں۔
     لاگ آپ کوڈ کے بعد کا نمبر بتاتا ہے کہ لاگ اندراج میں کتنے موضوعات شامل ہیں۔
   - **_w=CALL ∧ μ<sub>s</sub>[2]≠0_**
     جب آپ جامد ہوں تو آپ کسی دوسرے کنٹریکٹ کو کال کر سکتے ہیں، لیکن اگر آپ ایسا کرتے ہیں تو آپ اسے ETH منتقل نہیں کر سکتے۔
 
 - **_w = SSTORE ∧ μ<sub>g</sub> ≤ G<sub>callstipend</sub>_**
-  آپ [`SSTORE`](https://www.evm.codes/#55) نہیں چلا سکتے جب تک کہ آپ کے پاس G<sub>callstipend</sub> (ضمیمہ G میں <span dir="ltr">2300</span> کے طور پر بیان کیا گیا ہے) سے زیادہ گیس نہ ہو۔
+  آپ [`SSTORE`](https://www.evm.codes/#55) نہیں چلا سکتے جب تک کہ آپ کے پاس G<sub>callstipend</sub> (ضمیمہ G میں 2300 کے طور پر بیان کیا گیا ہے) سے زیادہ گیس نہ ہو۔
 
-## <span dir="ltr">9.4.3</span> جمپ کی منزل کا درست ہونا {#943-jump-dest-valid}
+## 9.4.3 Jump Destination Validity {#943-jump-dest-valid}
 
-یہاں ہم باضابطہ طور پر بیان کرتے ہیں کہ [`JUMPDEST`](https://www.evm.codes/#5b) آپ کوڈز کیا ہیں۔ ہم صرف بائٹ ویلیو 0x5B کو نہیں دیکھ سکتے، کیونکہ یہ PUSH کے اندر ہو سکتا ہے (اور اس لیے ڈیٹا ہو سکتا ہے نہ کہ آپ کوڈ)۔
+Here we formally define what are the [`JUMPDEST`](https://www.evm.codes/#5b) opcodes. We cannot just look for byte value 0x5B, because it might be inside a PUSH (and therefore data and not an opcode).
 
-مساوات (<span dir="ltr">153</span>) میں ہم ایک فنکشن، _N(i,w)_ کی تعریف کرتے ہیں۔ پہلا پیرامیٹر، _i_، آپ کوڈ کا مقام ہے۔ دوسرا، _w_، خود آپ کوڈ ہے۔ اگر _w∈[PUSH1, PUSH32]_ ہے تو اس کا مطلب ہے کہ آپ کوڈ ایک PUSH ہے (مربع بریکٹ ایک ایسی حد کی وضاحت کرتے ہیں جس میں اختتامی مقامات شامل ہوتے ہیں)۔ اس صورت میں اگلا آپ کوڈ _i+2+(w−PUSH1)_ پر ہے۔ [`PUSH1`](https://www.evm.codes/#60) کے لیے ہمیں دو بائٹس (خود PUSH اور ایک بائٹ ویلیو) آگے بڑھنے کی ضرورت ہے، [`PUSH2`](https://www.evm.codes/#61) کے لیے ہمیں تین بائٹس آگے بڑھنے کی ضرورت ہے کیونکہ یہ دو بائٹ ویلیو ہے، وغیرہ۔ دیگر تمام <span dir="ltr">EVM</span> آپ کوڈز صرف ایک بائٹ لمبے ہیں، اس لیے دیگر تمام صورتوں میں _N(i,w)=i+1_ ہے۔
+In equation (162) we define a function, _N(i,w)_. The first parameter, _i_, is the opcode's location. The second, _w_, is the opcode itself. If _w∈[PUSH1, PUSH32]_ that means the opcode is a PUSH (square brackets define a range that includes the endpoints). If that case the next opcode is at _i+2+(w−PUSH1)_. For [`PUSH1`](https://www.evm.codes/#60) we need to advance by two bytes (the PUSH itself and the one byte value), for [`PUSH2`](https://www.evm.codes/#61) we need to advance by three bytes because it's a two byte value, etc. All other EVM opcodes are just one byte long, so in all other cases _N(i,w)=i+1_.
 
-یہ فنکشن مساوات (<span dir="ltr">152</span>) میں _D<sub>J</sub>(c,i)_ کی تعریف کرنے کے لیے استعمال ہوتا ہے، جو کوڈ _c_ میں تمام درست جمپ منزلوں کا [سیٹ](<https://en.wikipedia.org/wiki/Set_(mathematics)>) ہے، جو آپ کوڈ کے مقام _i_ سے شروع ہوتا ہے۔ اس فنکشن کی تعریف تکراری طور پر کی گئی ہے۔ اگر _i≥||c||_ ہے، تو اس کا مطلب ہے کہ ہم کوڈ کے اختتام پر یا اس کے بعد ہیں۔ ہمیں مزید کوئی جمپ منزلیں نہیں ملنے والی ہیں، اس لیے بس خالی سیٹ واپس کر دیں۔
+This function is used in equation (161) to define _D<sub>J</sub>(c,i)_, which is the [set](<https://en.wikipedia.org/wiki/Set_(mathematics)>) of all valid jump destinations in code _c_, starting with opcode location _i_. This function is defined recursively. If _i≥||c||_, that means that we're at or after the end of the code. We are not going to find any more jump destinations, so just return the empty set.
 
-دیگر تمام صورتوں میں ہم اگلے آپ کوڈ پر جا کر اور اس سے شروع ہونے والا سیٹ حاصل کر کے باقی کوڈ کو دیکھتے ہیں۔ _c[i]_ موجودہ آپ کوڈ ہے، اس لیے _N(i,c[i])_ اگلے آپ کوڈ کا مقام ہے۔ لہذا _D<sub>J</sub>(c,N(i,c[i]))_ درست جمپ منزلوں کا سیٹ ہے جو اگلے آپ کوڈ سے شروع ہوتا ہے۔ اگر موجودہ آپ کوڈ `JUMPDEST` نہیں ہے، تو بس وہ سیٹ واپس کر دیں۔ اگر یہ `JUMPDEST` ہے، تو اسے رزلٹ سیٹ میں شامل کریں اور اسے واپس کریں۔
+In all other cases we look at the rest of the code by going to the next opcode and getting the set starting from it. _c[i]_ is the current opcode, so _N(i,c[i])_ is the location of the next opcode. _D<sub>J</sub>(c,N(i,c[i]))_ is therefore the set of valid jump destinations that starts at the next opcode. If the current opcode isn't a `JUMPDEST`, just return that set. If it is `JUMPDEST`, include it in the result set and return that.
+## <span dir="ltr">9.4.4</span> عام رکاوٹ (Normal halting) {#944-normal-halt}
 
-## <span dir="ltr">9.4.4</span> عام رکاوٹ {#944-normal-halt}
+رکاوٹ کا فنکشن (halting function) _H_، تین قسم کی اقدار واپس کر سکتا ہے۔
 
-رکاوٹ کا فنکشن _H_، تین قسم کی قدریں واپس کر سکتا ہے۔
+- اگر ہم ہالٹ (halt) آپ کوڈ میں نہیں ہیں، تو _∅_، خالی سیٹ واپس کریں۔ روایت کے مطابق، اس قدر کی تشریح بولین (Boolean) غلط (false) کے طور پر کی جاتی ہے۔
+- اگر ہمارے پاس ایک ہالٹ آپ کوڈ ہے جو آؤٹ پٹ پیدا نہیں کرتا ہے (یا تو [`STOP`](https://www.evm.codes/#00) یا [`SELFDESTRUCT`](https://www.evm.codes/#ff))، تو واپسی کی قدر کے طور پر صفر بائٹس کے سائز کی ایک ترتیب واپس کریں۔ نوٹ کریں کہ یہ خالی سیٹ سے بہت مختلف ہے۔ اس قدر کا مطلب ہے کہ EVM واقعی رک گیا تھا، بس پڑھنے کے لیے کوئی ریٹرن ڈیٹا نہیں ہے۔ (یہ بھی نوٹ کریں کہ [<span dir="ltr">EIP-6780</span>](https://eips.ethereum.org/EIPS/eip-6780) کے بعد سے، `SELFDESTRUCT` کنٹریکٹ کو صرف اسی صورت میں حذف کرتا ہے اگر اسے اسی ٹرانزیکشن میں کال کیا جائے جس نے کنٹریکٹ بنایا تھا۔ بصورت دیگر، یہ صرف کنٹریکٹ کا ETH منتقل کرتا ہے۔)
+- اگر ہمارے پاس ایک ہالٹ آپ کوڈ ہے جو آؤٹ پٹ پیدا کرتا ہے (یا تو [`RETURN`](https://www.evm.codes/#f3) یا [`REVERT`](https://www.evm.codes/#fd))، تو اس آپ کوڈ کے ذریعہ متعین کردہ بائٹس کی ترتیب واپس کریں۔ یہ ترتیب میموری سے لی گئی ہے، اسٹیک کے اوپری حصے کی قدر (_μ<sub>s</sub>[0]_) پہلا بائٹ ہے، اور اس کے بعد کی قدر (_μ<sub>s</sub>[1]_) لمبائی ہے۔
 
-- اگر ہم ہالٹ آپ کوڈ میں نہیں ہیں، تو _∅_، خالی سیٹ واپس کریں۔ روایت کے مطابق، اس قدر کی تشریح بولین غلط (false) کے طور پر کی جاتی ہے۔
-- اگر ہمارے پاس ایک ہالٹ آپ کوڈ ہے جو آؤٹ پٹ پیدا نہیں کرتا ہے (یا تو [`STOP`](https://www.evm.codes/#00) یا [`SELFDESTRUCT`](https://www.evm.codes/#ff))، تو واپسی کی قدر کے طور پر صفر بائٹس کے سائز کی ترتیب واپس کریں۔ نوٹ کریں کہ یہ خالی سیٹ سے بہت مختلف ہے۔ اس قدر کا مطلب ہے کہ <span dir="ltr">EVM</span> واقعی رک گیا تھا، بس پڑھنے کے لیے کوئی واپسی کا ڈیٹا نہیں ہے۔
-- اگر ہمارے پاس ایک ہالٹ آپ کوڈ ہے جو آؤٹ پٹ پیدا کرتا ہے (یا تو [`RETURN`](https://www.evm.codes/#f3) یا [`REVERT`](https://www.evm.codes/#fd))، تو اس آپ کوڈ کے ذریعے بتائی گئی بائٹس کی ترتیب واپس کریں۔ یہ ترتیب میموری سے لی گئی ہے، اسٹیک کے اوپری حصے کی قدر (_μ<sub>s</sub>[0]_) پہلی بائٹ ہے، اور اس کے بعد کی قدر (_μ<sub>s</sub>[1]_) لمبائی ہے۔
+## <span dir="ltr">H.2</span> ہدایات کا مجموعہ {#h2-instruction-set}
 
-## H.2 ہدایات کا سیٹ {#h2-instruction-set}
+اس سے پہلے کہ ہم <span dir="ltr">EVM</span> کے آخری ذیلی حصے، <span dir="ltr">9.5</span> کی طرف بڑھیں، آئیے خود ہدایات پر ایک نظر ڈالتے ہیں۔ ان کی وضاحت ضمیمہ <span dir="ltr">H.2</span> میں کی گئی ہے جو صفحہ <span dir="ltr">30</span> سے شروع ہوتا ہے۔ کوئی بھی چیز جس کے بارے میں یہ واضح نہیں کیا گیا کہ وہ اس مخصوص آپ کوڈ کے ساتھ تبدیل ہو رہی ہے، اس کے بارے میں توقع کی جاتی ہے کہ وہ ویسے ہی رہے گی۔ جو متغیرات تبدیل ہوتے ہیں انہیں \<something\>′ کے طور پر واضح کیا جاتا ہے۔
 
-<span dir="ltr">EVM</span> کے آخری ذیلی حصے، <span dir="ltr">9.5</span> پر جانے سے پہلے، آئیے خود ہدایات پر نظر ڈالتے ہیں۔ ان کی تعریف ضمیمہ H.2 میں کی گئی ہے جو صفحہ <span dir="ltr">29</span> سے شروع ہوتا ہے۔ کوئی بھی چیز جس کے بارے میں یہ نہیں بتایا گیا کہ وہ اس مخصوص آپ کوڈ کے ساتھ تبدیل ہو رہی ہے، اس کے ویسے ہی رہنے کی توقع ہے۔ جو متغیرات تبدیل ہوتے ہیں انہیں \<something\>′ کے طور پر بیان کیا جاتا ہے۔
+مثال کے طور پر، آئیے [`ADD`](https://www.evm.codes/#01) آپ کوڈ پر ایک نظر ڈالتے ہیں۔
 
-مثال کے طور پر، آئیے [`ADD`](https://www.evm.codes/#01) آپ کوڈ کو دیکھتے ہیں۔
-
-| قدر | یادداشت | δ   | α   | تفصیل                                               |
+| قدر | نیمونک | δ | α | تفصیل |
 | ----: | -------- | --- | --- | --------------------------------------------------------- |
-|  0x01 | ADD      | <span dir="ltr">2</span>   | <span dir="ltr">1</span>   | اضافے کا آپریشن۔                                       |
-|       |          |     |     | _μ′<sub>s</sub>[0] ≡ μ<sub>s</sub>[0] + μ<sub>s</sub>[1]_ |
+| 0x01 | ADD | 2 | 1 | جمع کا عمل۔ |
+| | | | | _μ′<sub>s</sub>[0] ≡ μ<sub>s</sub>[0] + μ<sub>s</sub>[1]_ |
 
-_δ_ ان قدروں کی تعداد ہے جو ہم اسٹیک سے نکالتے ہیں۔ اس صورت میں دو، کیونکہ ہم اوپر کی دو قدروں کو جوڑ رہے ہیں۔
+_δ_ ان اقدار کی تعداد ہے جو ہم اسٹیک سے نکالتے (pop) ہیں۔ اس صورت میں دو، کیونکہ ہم اوپر کی دو اقدار کو جمع کر رہے ہیں۔
 
-_α_ ان قدروں کی تعداد ہے جو ہم واپس ڈالتے ہیں۔ اس صورت میں ایک، مجموعہ۔
+_α_ ان اقدار کی تعداد ہے جو ہم واپس ڈالتے (push) ہیں۔ اس صورت میں ایک، یعنی مجموعہ۔
 
-لہذا نیا اسٹیک ٹاپ (_μ′<sub>s</sub>[0]_) پرانے اسٹیک ٹاپ (_μ<sub>s</sub>[0]_) اور اس کے نیچے پرانی قدر (_μ<sub>s</sub>[1]_) کا مجموعہ ہے۔
+لہذا نیا اسٹیک ٹاپ (_μ′<sub>s</sub>[0]_) پرانے اسٹیک ٹاپ (_μ<sub>s</sub>[0]_) اور اس کے نیچے موجود پرانی قدر (_μ<sub>s</sub>[1]_) کا مجموعہ ہے۔
 
-ایک "آنکھیں چندھیا دینے والی فہرست" کے ساتھ تمام آپ کوڈز پر جانے کے بجائے، یہ مضمون صرف ان آپ کوڈز کی وضاحت کرتا ہے جو کچھ نیا متعارف کراتے ہیں۔
+تمام آپ کوڈز کی ایک طویل اور بورنگ فہرست پر نظر ڈالنے کے بجائے، یہ مضمون صرف ان آپ کوڈز کی وضاحت کرتا ہے جو کچھ نیا متعارف کراتے ہیں۔
 
-| قدر | یادداشت  | δ   | α   | تفصیل                                                                                                |
+| قدر | نیمونک | δ | α | تفصیل |
 | ----: | --------- | --- | --- | ---------------------------------------------------------------------------------------------------------- |
-|  0x20 | KECCAK256 | <span dir="ltr">2</span>   | <span dir="ltr">1</span>   | کیچاک-۲۵۶ ہیش کا حساب لگائیں۔                                                                                   |
-|       |           |     |     | _μ′<sub>s</sub>[0] ≡ KEC(μ<sub>m</sub>[μ<sub>s</sub>[0] . . . (μ<sub>s</sub>[0] + μ<sub>s</sub>[1] − 1)])_ |
-|       |           |     |     | _μ′<sub>i</sub> ≡ M(μ<sub>i</sub>,μ<sub>s</sub>[0],μ<sub>s</sub>[1])_                                      |
+| 0x20 | KECCAK256 | 2 | 1 | کیچاک-۲۵۶ ہیش کا حساب لگائیں۔ |
+| | | | | _μ′<sub>s</sub>[0] ≡ KEC(μ<sub>m</sub>[μ<sub>s</sub>[0] . . . (μ<sub>s</sub>[0] + μ<sub>s</sub>[1] − 1)])_ |
+| | | | | _μ′<sub>i</sub> ≡ M(μ<sub>i</sub>,μ<sub>s</sub>[0],μ<sub>s</sub>[1])_ |
 
-یہ پہلا آپ کوڈ ہے جو میموری تک رسائی حاصل کرتا ہے (اس صورت میں، صرف پڑھنے کے لیے)۔ تاہم، یہ میموری کی موجودہ حدود سے آگے بڑھ سکتا ہے، اس لیے ہمیں _μ<sub>i</sub>_ کو اپ ڈیٹ کرنے کی ضرورت ہے۔ ہم یہ صفحہ <span dir="ltr">29</span> پر مساوات <span dir="ltr">328</span> میں بیان کردہ _M_ فنکشن کا استعمال کرتے ہوئے کرتے ہیں۔
+یہ پہلا آپ کوڈ ہے جو میموری تک رسائی حاصل کرتا ہے (اس صورت میں، صرف پڑھنے کے لیے)۔ تاہم، یہ میموری کی موجودہ حدود سے آگے بڑھ سکتا ہے، اس لیے ہمیں _μ<sub>i</sub>_ کو اپ ڈیٹ کرنے کی ضرورت ہے۔ ہم یہ صفحہ <span dir="ltr">30</span> پر مساوات <span dir="ltr">330</span> میں بیان کردہ _M_ فنکشن کا استعمال کرتے ہوئے کرتے ہیں۔
 
-| قدر | یادداشت | δ   | α   | تفصیل                       |
+| قدر | نیمونک | δ | α | تفصیل |
 | ----: | -------- | --- | --- | --------------------------------- |
-|  0x31 | BALANCE  | <span dir="ltr">1</span>   | <span dir="ltr">1</span>   | دیے گئے اکاؤنٹ کا بیلنس حاصل کریں۔ |
-|       |          |     |     | ...                               |
+| 0x31 | BALANCE | 1 | 1 | دیے گئے اکاؤنٹ کا بیلنس حاصل کریں۔ |
+| | | | | ... |
 
-وہ پتہ جس کا بیلنس ہمیں تلاش کرنے کی ضرورت ہے وہ _μ<sub>s</sub>[0] mod 2<sup>160</sup>_ ہے۔ اسٹیک کا اوپری حصہ پتہ ہے، لیکن چونکہ پتے صرف <span dir="ltr">160 bits</span> کے ہوتے ہیں، اس لیے ہم قدر [ماڈیولو](https://en.wikipedia.org/wiki/Modulo_operation) 2<sup>160</sup> کا حساب لگاتے ہیں۔
+وہ پتہ جس کا بیلنس ہمیں تلاش کرنے کی ضرورت ہے وہ _μ<sub>s</sub>[0] mod 2<sup>160</sup>_ ہے۔ اسٹیک کا اوپری حصہ پتہ ہے، لیکن چونکہ پتے صرف <span dir="ltr">160 bits</span> کے ہوتے ہیں، اس لیے ہم قدر کا [ماڈیولو (modulo)](https://en.wikipedia.org/wiki/Modulo_operation) <span dir="ltr">2<sup>160</sup></span> حساب لگاتے ہیں۔
 
-اگر _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>] ≠ ∅_ ہے، تو اس کا مطلب ہے کہ اس پتے کے بارے میں معلومات موجود ہیں۔ اس صورت میں، _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>]<sub>b</sub>_ اس پتے کا بیلنس ہے۔ اگر _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>] = ∅_ ہے، تو اس کا مطلب ہے کہ یہ پتہ غیر شروع شدہ ہے اور بیلنس صفر ہے۔ آپ صفحہ <span dir="ltr">4</span> پر سیکشن <span dir="ltr">4.1</span> میں اکاؤنٹ کی معلومات کے فیلڈز کی فہرست دیکھ سکتے ہیں۔
+اگر _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>] ≠ ∅_ ہے، تو اس کا مطلب ہے کہ اس پتے کے بارے میں معلومات موجود ہیں۔ اس صورت میں، _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>]<sub>b</sub>_ اس پتے کا بیلنس ہے۔ اگر _σ[μ<sub>s</sub>[0] mod 2<sup>160</sup>] = ∅_ ہے، تو اس کا مطلب ہے کہ یہ پتہ غیر شروع شدہ (uninitialized) ہے اور بیلنس صفر ہے۔ آپ صفحہ <span dir="ltr">4</span> پر سیکشن <span dir="ltr">4.1</span> میں اکاؤنٹ کی معلومات کے فیلڈز کی فہرست دیکھ سکتے ہیں۔
 
-دوسری مساوات، _A'<sub>a</sub> ≡ A<sub>a</sub> ∪ \{μ<sub>s</sub>[0] mod 2<sup>160</sup>}_، گرم اسٹوریج (وہ اسٹوریج جس تک حال ہی میں رسائی حاصل کی گئی ہے اور جس کے کیش ہونے کا امکان ہے) اور کولڈ اسٹوریج (وہ اسٹوریج جس تک رسائی حاصل نہیں کی گئی ہے اور جس کے سست اسٹوریج میں ہونے کا امکان ہے جسے بازیافت کرنا زیادہ مہنگا ہے) تک رسائی کے درمیان لاگت کے فرق سے متعلق ہے۔ _A<sub>a</sub>_ ان پتوں کی فہرست ہے جن تک ٹرانزیکشن کے ذریعے پہلے رسائی حاصل کی گئی تھی، اس لیے ان تک رسائی سستی ہونی چاہیے، جیسا کہ صفحہ <span dir="ltr">8</span> پر سیکشن <span dir="ltr">6.1</span> میں بیان کیا گیا ہے۔ آپ اس موضوع کے بارے میں [<span dir="ltr">EIP-2929</span>](https://eips.ethereum.org/EIPS/eip-2929) میں مزید پڑھ سکتے ہیں۔
+دوسری مساوات، _A'<sub>a</sub> ≡ A<sub>a</sub> ∪ \{μ<sub>s</sub>[0] mod 2<sup>160</sup>\}_، گرم اسٹوریج (وہ اسٹوریج جس تک حال ہی میں رسائی حاصل کی گئی ہو اور جس کے کیشے (cached) ہونے کا امکان ہو) اور ٹھنڈے اسٹوریج (وہ اسٹوریج جس تک رسائی حاصل نہ کی گئی ہو اور جس کے سست اسٹوریج میں ہونے کا امکان ہو جسے بازیافت کرنا زیادہ مہنگا ہو) تک رسائی کی لاگت میں فرق سے متعلق ہے۔ _A<sub>a</sub>_ ان پتوں کی فہرست ہے جن تک ٹرانزیکشن کے ذریعے پہلے رسائی حاصل کی گئی تھی، اس لیے ان تک رسائی سستی ہونی چاہیے، جیسا کہ صفحہ <span dir="ltr">9</span> پر سیکشن <span dir="ltr">6.1</span> میں بیان کیا گیا ہے۔ آپ اس موضوع کے بارے میں مزید [<span dir="ltr">EIP-2929</span>](https://eips.ethereum.org/EIPS/eip-2929) میں پڑھ سکتے ہیں۔
 
-| قدر | یادداشت | δ   | α   | تفصیل                             |
+| قدر | نیمونک | δ | α | تفصیل |
 | ----: | -------- | --- | --- | --------------------------------------- |
-|  0x8F | DUP16    | <span dir="ltr">16</span>  | <span dir="ltr">17</span>  | <span dir="ltr">16</span> ویں اسٹیک آئٹم کی نقل بنائیں۔              |
-|       |          |     |     | _μ′<sub>s</sub>[0] ≡ μ<sub>s</sub>[15]_ |
+| 0x8F | DUP16 | 16 | 17 | اسٹیک کے <span dir="ltr">16</span> ویں آئٹم کی نقل بنائیں۔ |
+| | | | | _μ′<sub>s</sub>[0] ≡ μ<sub>s</sub>[15]_ |
 
-نوٹ کریں کہ کسی بھی اسٹیک آئٹم کو استعمال کرنے کے لیے، ہمیں اسے نکالنے کی ضرورت ہے، جس کا مطلب ہے کہ ہمیں اس کے اوپر موجود تمام اسٹیک آئٹمز کو بھی نکالنے کی ضرورت ہے۔ [`DUP<n>`](https://www.evm.codes/#8f) اور [`SWAP<n>`](https://www.evm.codes/#9f) کے معاملے میں، اس کا مطلب ہے کہ سولہ قدروں تک کو نکالنا اور پھر ڈالنا پڑتا ہے۔
-
+نوٹ کریں کہ کسی بھی اسٹیک آئٹم کو استعمال کرنے کے لیے، ہمیں اسے نکالنا (pop) پڑتا ہے، جس کا مطلب ہے کہ ہمیں اس کے اوپر موجود تمام اسٹیک آئٹمز کو بھی نکالنا ہوگا۔ [`DUP<n>`](https://www.evm.codes/#8f) اور [`SWAP<n>`](https://www.evm.codes/#9f) کے معاملے میں، اس کا مطلب ہے کہ سولہ اقدار تک کو نکالنا اور پھر واپس ڈالنا (push) پڑتا ہے۔
 ## <span dir="ltr">9.5</span> عمل درآمد کا چکر {#95-exec-cycle}
 
-اب جب کہ ہمارے پاس تمام حصے ہیں، ہم آخر کار سمجھ سکتے ہیں کہ <span dir="ltr">EVM</span> کے عمل درآمد کے چکر کو کیسے دستاویزی شکل دی گئی ہے۔
+اب چونکہ ہمارے پاس تمام حصے موجود ہیں، ہم بالآخر سمجھ سکتے ہیں کہ <span dir="ltr">EVM</span> کے عمل درآمد کے چکر کو کس طرح دستاویزی شکل دی گئی ہے۔
 
-مساوات (<span dir="ltr">155</span>) کہتی ہے کہ دی گئی حالت میں:
+مساوات (<span dir="ltr">164</span>) کہتی ہے کہ دی گئی حالت کے مطابق:
 
 - _σ_ (عالمی بلاک چین کی حالت)
 - _μ_ (<span dir="ltr">EVM</span> کی حالت)
-- _A_ (ذیلی حالت، ٹرانزیکشن ختم ہونے پر ہونے والی تبدیلیاں)
+- _A_ (ذیلی حالت، وہ تبدیلیاں جو ٹرانزیکشن کے ختم ہونے پر ہوں گی)
 - _I_ (عمل درآمد کا ماحول)
 
 نئی حالت _(σ', μ', A', I')_ ہے۔
 
-مساوات (<span dir="ltr">156</span>)-(<span dir="ltr">158</span>) اسٹیک اور آپ کوڈ (_μ<sub>s</sub>_) کی وجہ سے اس میں ہونے والی تبدیلی کی وضاحت کرتی ہیں۔ مساوات (<span dir="ltr">159</span>) گیس میں تبدیلی (_μ<sub>g</sub>_) ہے۔ مساوات (<span dir="ltr">160</span>) پروگرام کاؤنٹر میں تبدیلی (_μ<sub>pc</sub>_) ہے۔ آخر میں، مساوات (<span dir="ltr">161</span>)-(<span dir="ltr">164</span>) بتاتی ہیں کہ دیگر پیرامیٹرز ویسے ہی رہتے ہیں، جب تک کہ آپ کوڈ کے ذریعے واضح طور پر تبدیل نہ کیے جائیں۔
+مساوات (<span dir="ltr">165</span>)-(<span dir="ltr">167</span>) اسٹیک اور ایک آپ کوڈ (_μ<sub>s</sub>_) کی وجہ سے اس میں ہونے والی تبدیلی کی وضاحت کرتی ہیں۔ مساوات (<span dir="ltr">168</span>) گیس (_μ<sub>g</sub>_) میں تبدیلی ہے۔ مساوات (<span dir="ltr">169</span>) پروگرام کاؤنٹر (_μ<sub>pc</sub>_) میں تبدیلی ہے۔ آخر میں، مساوات (<span dir="ltr">170</span>)-(<span dir="ltr">173</span>) یہ واضح کرتی ہیں کہ دیگر پیرامیٹرز ویسے ہی رہتے ہیں، جب تک کہ آپ کوڈ کے ذریعے واضح طور پر تبدیل نہ کیے جائیں۔
 
-اس کے ساتھ <span dir="ltr">EVM</span> کی مکمل تعریف ہو جاتی ہے۔
-
+اس کے ساتھ <span dir="ltr">EVM</span> کی مکمل وضاحت ہو جاتی ہے۔
 ## نتیجہ {#conclusion}
 
-ریاضیاتی اشارے قطعی ہیں اور انہوں نے یلو پیپر کو ایتھیریم کی ہر تفصیل بتانے کی اجازت دی ہے۔ تاہم، اس کی کچھ خامیاں ہیں:
+ریاضیاتی اشارے (Mathematical notation) قطعی ہیں اور انہوں نے یلو پیپر کو ایتھیریم کی ہر تفصیل کی وضاحت کرنے کی اجازت دی ہے۔ تاہم، اس کی کچھ خامیاں ہیں:
 
-- اسے صرف انسان ہی سمجھ سکتے ہیں، جس کا مطلب ہے کہ [تعمیل کے ٹیسٹ](https://github.com/ethereum/tests) دستی طور پر لکھے جانے چاہئیں۔
+- اسے صرف انسان ہی سمجھ سکتے ہیں، جس کا مطلب ہے کہ [تعمیل کے ٹیسٹ (compliance tests)](https://github.com/ethereum/tests) دستی طور پر لکھے جانے چاہئیں۔
 - پروگرامرز کمپیوٹر کوڈ کو سمجھتے ہیں۔
   وہ ریاضیاتی اشارے کو سمجھ بھی سکتے ہیں اور نہیں بھی۔
 
-شاید انہی وجوہات کی بنا پر، نئی [اتفاق رائے کی تہہ کی تفصیلات](https://github.com/ethereum/consensus-specs/blob/master/tests/core/pyspec/README.md) Python میں لکھی گئی ہیں۔ Python میں [عمل درآمد کی تہہ کی تفصیلات](https://ethereum.github.io/execution-specs) موجود ہیں، لیکن وہ مکمل نہیں ہیں۔ جب تک کہ پورا یلو پیپر بھی Python یا اس جیسی کسی زبان میں ترجمہ نہیں ہو جاتا، یلو پیپر سروس میں رہے گا، اور اسے پڑھنے کے قابل ہونا مددگار ہے۔
+ان وجوہات کی بنا پر، [اتفاق رائے کی تہہ کی تفصیلات](https://github.com/ethereum/consensus-specs) Python میں لکھی گئی ہیں، اور اسی طرح [عمل درآمد کی تہہ کی تفصیلات](https://github.com/ethereum/execution-specs) بھی۔ Python عمل درآمد کی تہہ کی تفصیلات اب EVM کے کام کرنے کے طریقے کے لیے برقرار رکھا گیا حوالہ ہے، اور اس میں ان اپ گریڈز کی تبدیلیاں شامل ہیں جن کا یلو پیپر احاطہ نہیں کرتا ہے۔ یلو پیپر اب بھی ایک مفید رسمی تفصیل ہے، اور اسے پڑھنے کے قابل ہونا آپ کو دیگر متعلقہ ریاضیاتی مقالے پڑھنے میں مدد کرتا ہے۔

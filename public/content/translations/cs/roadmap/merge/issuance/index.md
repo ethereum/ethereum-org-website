@@ -1,6 +1,6 @@
 ---
-title: Jak Merge ovlivnil nabídku ETH
-description: Rozbor toho, jak Merge ovlivnil nabídku ETH
+title: "Jak Merge ovlivnil nabídku ETH"
+description: "Rozbor toho, jak Merge ovlivnil nabídku ETH"
 lang: cs
 ---
 
@@ -14,7 +14,7 @@ Nabídku ETH můžeme rozdělit na dvě hlavní síly: emisi a spalování.
 
 <Card
 emoji=":chart_decreasing:"
-title="ETH issuance tldr">
+title="Emise ETH ve zkratce">
 
 - Před přechodem na důkaz podílem (PoS) bylo těžařům emitováno přibližně 13 000 ETH denně
 - Stakerům je emitováno přibližně 1 700 ETH denně, na základě celkových zhruba 14 milionů stakovaných ETH
@@ -38,18 +38,18 @@ Validátoři na Beacon chainu jsou odměňováni v ETH za potvrzování stavu ř
 
 ### Rozbor emise před Merge {#pre-merge-issuance-breakdown}
 
-Celková nabídka ETH: **~120 520 000 ETH** (v době Merge v září 2022)
+Celková nabídka ETH: **\~120 520 000 ETH** (v době Merge v září 2022)
 
 **Emise na exekuční vrstvě:**
 
-- Byla odhadována na 2,08 ETH za 13,3 sekundy\*: **~4 930 000** ETH emitovaných za rok
+- Byla odhadována na 2,08 ETH za 13,3 sekundy\*: **\~4 930 000** ETH emitovaných za rok
 - Vedla k míře inflace **přibližně 4,09 %** (4,93 mil. ročně / 120,5 mil. celkem)
 - \*To zahrnuje 2 ETH za kanonický blok plus průměrně 0,08 ETH v průběhu času z ommer bloků. Také využívá 13,3 sekundy, což je základní cíl času bloku bez jakéhokoli vlivu [bomby obtížnosti](/glossary/#difficulty-bomb). ([Viz zdroj](https://bitinfocharts.com/ethereum/))
 
 **Emise na vrstvě konsensu:**
 
 - Při celkovém počtu 14 000 000 stakovaných ETH je míra emise ETH přibližně 1 700 ETH denně ([Viz zdroj](https://ultrasound.money/))
-- Vede k **~620 500** ETH emitovaným za rok
+- Vede k **\~620 500** ETH emitovaným za rok
 - Vedla k míře inflace **přibližně 0,52 %** (620,5 tis. ročně / 119,3 mil. celkem)
 
 <Alert variant="update">
@@ -57,9 +57,9 @@ Celková nabídka ETH: **~120 520 000 ETH** (v době Merge v září 2022)
 <AlertDescription>
 **Celková anualizovaná míra emise (před Merge): ~4,61 %** (4,09 % + 0,52 %)
 
-**~88,7 %** emise šlo těžařům na exekuční vrstvě (4,09 / 4,61 * 100)
+**\~88,7 %** emise šlo těžařům na exekuční vrstvě (4,09 / 4,61 * 100)
 
-**~11,3 %** bylo emitováno stakerům na vrstvě konsensu (0,52 / 4,61 * 100)
+**\~11,3 %** bylo emitováno stakerům na vrstvě konsensu (0,52 / 4,61 * 100)
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -84,16 +84,16 @@ S tím, jak bude vybírat více validátorů, se maximální počet vystupujíc�
 
 ### Rozbor inflace po Merge {#post-merge-inflation-breakdown}
 
-- [Celková nabídka ETH](/eth/supply/): **~120 520 000 ETH** (v době Merge v září 2022)
+- [Celková nabídka ETH](/what-is-ether/supply/): **\~120 520 000 ETH** (v době Merge v září 2022)
 - Emise na exekuční vrstvě: **0**
-- Emise na vrstvě konsensu: Stejná jako výše, **~0,52 %** anualizovaná míra emise (při celkovém počtu 14 milionů stakovaných ETH)
+- Emise na vrstvě konsensu: Stejná jako výše, **\~0,52 %** anualizovaná míra emise (při celkovém počtu 14 milionů stakovaných ETH)
 
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Celková anualizovaná míra emise: **~0,52 %**
+Celková anualizovaná míra emise: **\~0,52 %**
 
-Čisté snížení roční emise ETH: **~88,7 %** ((4,61 % - 0,52 %) / 4,61 % * 100)
+Čisté snížení roční emise ETH: **\~88,7 %** ((4,61 % - 0,52 %) / 4,61 % * 100)
 </AlertDescription>
 </AlertContent>
 </Alert>

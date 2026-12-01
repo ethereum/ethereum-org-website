@@ -1393,7 +1393,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 ఇది వీటిలో _ఏదో ఒకదాన్ని_ కూడా అందిస్తుంది:
 
 - `root` : `DATA` లావాదేవీ అనంతర స్థితి రూట్ యొక్క 32 బైట్‌లు (బైజాంటియమ్‌కు ముందు)
-- `status`: `QUANTITY `1` (విజయం) లేదా `0` (వైఫల్యం)
+- `status`: `QUANTITY` `1` (విజయం) లేదా `0` (వైఫల్యం)
 
 **ఉదాహరణ**
 
@@ -1887,7 +1887,7 @@ web3.sha3("Print(uint256)")
 
 ## సంబంధిత అంశాలు {#related-topics}
 
-- [జేసన్-ఆర్‌పీసీ స్పెసిఫికేషన్](http://www.jsonrpc.org/specification)
+- [జేసన్-ఆర్‌పీసీ స్పెసిఫికేషన్](https://www.jsonrpc.org/specification)
 - [నోడ్‌లు మరియు క్లయింట్‌లు](/developers/docs/nodes-and-clients/)
 - [JavaScript APIలు](/developers/docs/apis/javascript/)
 - [బ్యాకెండ్ APIలు](/developers/docs/apis/backend/)

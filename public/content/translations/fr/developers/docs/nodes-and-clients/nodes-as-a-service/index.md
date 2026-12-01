@@ -55,8 +55,8 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - [Documentation](https://www.alchemy.com/docs/)
   - Fonctionnalités
     - Le plus grand niveau gratuit avec 300 millions d'unités de calcul par mois (\~30 millions de requêtes getLatestBlock)
-    - Prise en charge multicachaîne pour Polygon, Starknet, Optimism, Arbitrum
-    - Alimente environ 70 % des plus grandes applications décentralisées (dapps) Ethereum et du volume de transactions de la finance décentralisée (DeFi)
+    - Prise en charge multichaîne pour Polygon, Starknet, Optimism, Arbitrum
+    - Alimente environ 70 % des plus grandes dapps Ethereum et du volume de transactions DeFi
     - Alertes webhook en temps réel via Alchemy Notify
     - Support et fiabilité / stabilité de premier ordre
     - API NFT d'Alchemy
@@ -75,7 +75,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Instantanés pour plus de 100 chaînes de blocs sur [PublicNode](https://www.publicnode.com/snapshots)
     - Support technique 24h/24 et 7j/7 avec un SLA de disponibilité de 99,90 % à 99,98 % (selon le forfait).
     - Tarification à l'heure
-    - Paiement par carte de crédit, PayPal ou crypto
+    - Payez par carte de crédit, PayPal ou crypto
 
 - [**All That Node**](https://allthatnode.com/)
   - [Documentation](https://docs.allthatnode.com/)
@@ -95,7 +95,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - Fonctionnalités
     - Nœuds Ethereum entièrement gérés
     - Disponible dans six régions
-    - JSON-RPC via HTTP et WebSockets sécurisés
+    - JSON-RPC sur HTTP et WebSockets sécurisés
     - Prend en charge 3 chaînes
     - SLA, support AWS 24h/24 et 7j/7
     - Go-ethereum et Lighthouse
@@ -106,7 +106,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Protocole Ankr - accès ouvert aux points de terminaison de l'API RPC publique pour plus de 8 chaînes
     - Équilibrage de charge et surveillance de l'état des nœuds pour une passerelle rapide et fiable vers le nœud disponible le plus proche
     - Niveau Premium permettant un point de terminaison WSS et une limite de débit non plafonnée
-    - Déploiement en un clic de nœuds complets et de nœuds de validateur pour plus de 40 chaînes
+    - Déploiement en un clic de nœuds complets et de nœuds validateurs pour plus de 40 chaînes
     - Évolutivité à la demande
     - Outils d'analyse
     - Tableau de bord
@@ -121,18 +121,18 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Infrastructure décentralisée
     - API publique
     - Forfait gratuit dédié
-    - Prise en charge multicachaîne (plus de 17 chaînes de blocs)
+    - Prise en charge multichaîne (plus de 17 chaînes de blocs)
     - Nœuds d'archives
     - Support Discord 24h/24 et 7j/7
     - Surveillance et alertes 24h/24 et 7j/7
     - Un SLA global de 99,9 %
-    - Paiement en crypto
+    - Payez en crypto
 
 - [**BlockDaemon**](https://blockdaemon.com/)
   - [Documentation](https://ubiquity.docs.blockdaemon.com/)
   - Avantages
     - Tableau de bord
-    - Base par nœud
+    - Par nœud
     - Analyses
 
 - [**BlockPI**](https://blockpi.io/)
@@ -144,14 +144,14 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Méthode Trace + prise en charge des données d'archives
     - Forfaits valables jusqu'à 90 jours
     - Forfait personnalisé et paiement à l'utilisation
-    - Paiement en crypto
+    - Payez en crypto
     - Support direct et support technique
 
 - [**Chainbase**](https://www.chainbase.com/)
   - [Documentation](https://docs.chainbase.com)
   - Fonctionnalités
     - Service RPC hautement disponible, rapide et évolutif
-    - Prise en charge multicachaîne
+    - Prise en charge multichaîne
     - Tarifs gratuits
     - Tableau de bord convivial
     - Fournit des services de données de chaîne de blocs au-delà du RPC
@@ -165,13 +165,13 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Points de terminaison RPC et WSS
     - Nœuds complets et d'archives dédiés
     - Temps de synchronisation rapide pour les déploiements dédiés
-    - Apportez votre propre cloud
+    - Apportez votre cloud
     - Tarification à l'heure
     - Support direct 24h/24 et 7j/7
 
 - [**dRPC**](https://drpc.org/)
   - [Documentation](https://drpc.org/docs)
-  - NodeCloud : Infrastructure RPC prête à l'emploi à partir de 10 $ (USD) — vitesse maximale, sans limites
+  - NodeCloud : infrastructure RPC prête à l'emploi à partir de 10 $ (USD) — vitesse maximale, sans limites
   - Fonctionnalités de NodeCloud :
     - Prise en charge de l'API pour 185 réseaux
     - Pool distribué de plus de 40 fournisseurs
@@ -182,7 +182,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Tarif forfaitaire des méthodes à 20 unités de calcul (CU) par méthode
     - [Liste des chaînes de points de terminaison publics](https://drpc.org/chainlist)
     - [Calculateur de prix](https://drpc.org/pricing#calculator)
-  - NodeCore : pile open-source pour les organisations souhaitant un contrôle total
+  - NodeCore : pile open source pour les organisations souhaitant un contrôle total
 
 - [**GetBlock**](https://getblock.io/)
   - [Documentation](https://getblock.io/docs/get-started/authentication-with-api-key/)
@@ -209,7 +209,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Accès à plus de 50 nœuds de chaîne de blocs
 
 - [**Infura**](https://infura.io/)
-  - [Documentation](https://infura.io/docs)
+  - [Documentation](https://docs.infura.io/)
   - Fonctionnalités
     - Option de niveau gratuit
     - Évolutivité à la demande
@@ -221,13 +221,13 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - [Documentation](https://docs.kaleido.io/)
   - Fonctionnalités
     - Niveau de démarrage gratuit
-    - Déploiement de nœud Ethereum en un clic
-    - Clients et algorithmes personnalisables (Geth, Quorum & Besu || PoA, IBFT & Raft)
+    - Déploiement de nœuds Ethereum en un clic
+    - Clients et algorithmes personnalisables (Geth, Quorum et Besu || PoA, IBFT et Raft)
     - Plus de 500 API d'administration et de service
     - Interface RESTful pour la soumission de transactions Ethereum (soutenue par Apache Kafka)
     - Flux sortants pour la livraison d'événements (soutenus par Apache Kafka)
-    - Vaste collection de services « hors chaîne » et auxiliaires (par exemple, transport de messagerie cryptée bilatérale)
-    - Intégration réseau simple avec gouvernance et contrôle d'accès basé sur les rôles
+    - Vaste collection de services hors chaîne et auxiliaires (par exemple, transport de messagerie cryptée bilatérale)
+    - Intégration simple au réseau avec gouvernance et contrôle d'accès basé sur les rôles
     - Gestion sophistiquée des utilisateurs pour les administrateurs et les utilisateurs finaux
     - Infrastructure hautement évolutive, résiliente et de niveau entreprise
     - Gestion des clés privées Cloud HSM
@@ -243,12 +243,12 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - Fonctionnalités
     - Utilisation gratuite du réseau de test
     - Redondance décentralisée pour une haute disponibilité
-    - Open-source
+    - Open source
     - SDK entièrement décentralisé
     - Intégration Ethers.js
     - Interface de gestion de projet intuitive
     - Intégrité des données basée sur le consensus
-    - Prise en charge multicachaîne
+    - Prise en charge multichaîne
 
 - [**Moralis**](https://moralis.io/)
   - [Documentation](https://docs.moralis.io/)
@@ -268,17 +268,17 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - Fonctionnalités
     - Services d'API RPC fiables, rapides et évolutifs
     - API améliorée pour les développeurs Web3
-    - Prise en charge multicachaîne
-    - Démarrage gratuit
+    - Prise en charge multichaîne
+    - Commencez gratuitement
 
 - [**NodeFlare**](https://nodeflare.app/)
   - [Documentation](https://nodeflare.app/docs/quick-start)
   - Fonctionnalités
-    - 8 chaînes EVM, y compris Ethereum, Base, Arbitrum One et Optimism
-    - 4 régions (Europe, Asie, Amérique du Nord) avec basculement automatique vers le nœud sain le plus proche
-    - Point de terminaison public gratuit (sans clé API) + forfait gratuit avec 3 millions d'unités de calcul/mois
-    - Facturation par unité de calcul — ne payez que ce que vous utilisez, les appels plus lourds coûtent plus cher
-    - Aucune limitation sur les forfaits payants
+    - 17 chaînes EVM, y compris Ethereum, Base, Arbitrum One, Optimism et Unichain
+    - Nœuds bare-metal propres, avec des passerelles à Francfort, Londres, Ashburn, Chicago, Los Angeles et Singapour
+    - Point de terminaison public gratuit (sans clé API, 50 requêtes par 10 secondes par IP)
+    - Clé API gratuite avec 3 millions d'unités de calcul/mois et 10 requêtes/seconde, sans carte de crédit
+    - Facturation par unité de calcul — les appels plus lourds coûtent plus cher
 
 - [**NOWNodes**](https://nownodes.io/)
   - Fonctionnalités
@@ -302,10 +302,10 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Diversité des clients de nœuds du réseau principal Ethereum
     - Aucun point de défaillance unique
     - Zéro temps d'arrêt
-    - Tokenomics rentables quasi nuls (staker des POKT une fois pour la bande passante du réseau)
+    - Tokenomics rentables proches de zéro (stakez des POKT une fois pour la bande passante du réseau)
     - Aucun coût irrécupérable mensuel, transformez votre infrastructure en un actif
     - Équilibrage de charge intégré au protocole
-    - Faites évoluer à l'infini le nombre de requêtes par jour et de nœuds par heure au fur et à mesure
+    - Faites évoluer à l'infini le nombre de requêtes par jour et de nœuds par heure à la demande
     - L'option la plus privée et résistante à la censure
     - Support pratique pour les développeurs
     - Tableau de bord et analyses [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
@@ -314,10 +314,10 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - [Documentation](https://www.quicknode.com/docs/)
   - Fonctionnalités
     - Support technique 24h/24 et 7j/7 et communauté de développeurs sur Discord
-    - Réseau géo-équilibré, multi-cloud/métal, à faible latence
-    - Prise en charge multicachaîne (Optimism, Arbitrum, Polygon + 11 autres)
+    - Réseau géo-équilibré, multi-cloud/metal, à faible latence
+    - Prise en charge multichaîne (Optimism, Arbitrum, Polygon + 11 autres)
     - Couches intermédiaires pour la vitesse et la stabilité (routage des appels, cache, indexation)
-    - Surveillance des contrats intelligents via Webhooks
+    - Surveillance des contrats intelligents via des webhooks
     - Tableau de bord intuitif, suite d'analyses, compositeur RPC
     - Fonctionnalités de sécurité avancées (JWT, masquage, liste blanche)
     - API de données et d'analyses NFT
@@ -346,7 +346,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Prise en charge de GraphQL
     - Points de terminaison RPC et WSS
     - Nœuds complets dédiés
-    - Apportez votre propre cloud
+    - Apportez votre cloud
     - Outils d'analyse
     - Tableau de bord
     - Tarification à l'heure
@@ -371,12 +371,12 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - [Documentation](https://services.tokenview.io/docs?type=nodeService)
   - Fonctionnalités
     - Support technique 24h/24 et 7j/7 et communauté de développeurs sur Telegram
-    - Prise en charge multicachaîne (Bitcoin, Ethereum, Tron, BNB Smart Chain, Ethereum Classic)
+    - Prise en charge multichaîne (Bitcoin, Ethereum, Tron, BNB Smart Chain, Ethereum Classic)
     - Les points de terminaison RPC et WSS sont ouverts à l'utilisation
     - Accès illimité à l'API de données d'archives
     - Tableau de bord avec Request Explorer et Mempool Watcher
-    - API de données NFT et notification Webhook
-    - Paiement en crypto
+    - API de données NFT et notification par webhook
+    - Payez en crypto
     - Support externe pour les exigences de comportement supplémentaires
 
 - [**Watchdata**](https://watchdata.io/)
@@ -386,7 +386,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Connexion ininterrompue sans temps d'arrêt
     - Automatisation des processus
     - Tarifs gratuits
-    - Limites élevées adaptées à tout utilisateur
+    - Limites élevées qui conviennent à tout utilisateur
     - Prise en charge de divers nœuds
     - Mise à l'échelle des ressources
     - Vitesses de traitement élevées
@@ -403,14 +403,13 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
 - [**Zeeve**](https://www.zeeve.io/)
   - [Documentation](https://www.zeeve.io/docs/)
   - Fonctionnalités
-    - Plateforme d'automatisation sans code de niveau entreprise offrant le déploiement, la surveillance et la gestion de nœuds et de réseaux de chaînes de blocs
+    - Plateforme d'automatisation sans code de niveau entreprise offrant le déploiement, la surveillance et la gestion de nœuds et de réseaux de chaîne de blocs
     - Plus de 30 protocoles et intégrations pris en charge, et d'autres à venir
-    - Services d'infrastructure Web3 à valeur ajoutée tels que le stockage décentralisé, l'identité décentralisée (DID) et les API de données de registre de chaîne de blocs pour des cas d'utilisation réels
+    - Services d'infrastructure Web3 à valeur ajoutée tels que le stockage décentralisé, l'identité décentralisée et les API de données de registre de chaîne de blocs pour des cas d'utilisation réels
     - Le support 24h/24 et 7j/7 et la surveillance proactive garantissent la santé des nœuds à tout moment.
     - Les points de terminaison RPC offrent un accès authentifié aux API, une gestion sans tracas avec un tableau de bord intuitif et des analyses.
     - Fournit à la fois des options de cloud géré et d'apport de votre propre cloud, et prend en charge tous les principaux fournisseurs de cloud tels qu'AWS, Azure, Google Cloud, Digital Ocean et sur site.
     - Nous utilisons un routage intelligent pour atteindre le nœud le plus proche de votre utilisateur à chaque fois
-
 
 ## Complément d'information {#further-reading}
 
@@ -422,5 +421,4 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
 
 ## Tutoriels connexes {#related-tutorials}
 
-- [Premiers pas avec le développement Ethereum en utilisant Alchemy](/developers/tutorials/getting-started-with-ethereum-development-using-alchemy/)
 - [Guide pour envoyer des transactions en utilisant Web3 et Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)

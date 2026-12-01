@@ -239,12 +239,12 @@ ethers.utils.formatEther(balance)
 
 ## Mevcut kütüphaneler {#available-libraries}
 
-**Web3.js -** **_Ethereum JavaScript API._**
+**Web3.js -** **_Ethereum JavaScript API'si._**
 
 - [Belgeler](https://docs.web3js.org)
 - [GitHub](https://github.com/ethereum/web3.js)
 
-**Ethers.js -** **_JavaScript ve TypeScript'te eksiksiz Ethereum cüzdan uygulaması ve yardımcı programları._**
+**Ethers.js -** **_JavaScript ve TypeScript'te tam Ethereum cüzdan uygulaması ve yardımcı programları._**
 
 - [Ethers.js ana sayfası](https://ethers.org/)
 - [Belgeler](https://docs.ethers.io)
@@ -253,7 +253,7 @@ ethers.utils.formatEther(balance)
 **The Graph -** **_Ethereum ve IPFS verilerini indekslemek ve GraphQL kullanarak sorgulamak için bir protokol._**
 
 - [The Graph](https://thegraph.com)
-- [Graph Gezgini](https://thegraph.com/explorer)
+- [Graph Explorer](https://thegraph.com/explorer)
 - [Belgeler](https://thegraph.com/docs)
 - [GitHub](https://github.com/graphprotocol)
 - [Discord](https://thegraph.com/discord)
@@ -268,6 +268,16 @@ ethers.utils.formatEther(balance)
 - [Belgeler](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
 
+**wagmi -** **_viem üzerine inşa edilmiş, Ethereum için React hooks kütüphanesi._**
+
+- [Belgeler](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit -** **_wagmi ve viem üzerine inşa edilmiş, merkeziyetsiz uygulamalara (dapp) cüzdan bağlantısı eklemek için React kütüphanesi._**
+
+- [Belgeler](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
+
 **Codex -** **_Düzinelerce zincirde gerçek zamanlı, zenginleştirilmiş blokzincir veri API'si._**
 
 - [Belgeler](https://docs.codex.io)
@@ -275,11 +285,10 @@ ethers.utils.formatEther(balance)
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
-**Drift -** **_Yerleşik önbelleğe alma, kancalar (hooks) ve test taklitleri (mocks) içeren TypeScript meta kütüphanesi._**
+**Drift -** **_Yerleşik önbelleğe alma, hook'lar ve test mock'ları içeren TypeScript meta kütüphanesi._**
 
 - [Belgeler](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Daha fazla bilgi {#further-reading}
 
 _Size yardımcı olan bir topluluk kaynağı mı biliyorsunuz? Bu sayfayı düzenleyin ve ekleyin!_
@@ -291,9 +300,7 @@ _Size yardımcı olan bir topluluk kaynağı mı biliyorsunuz? Bu sayfayı düze
 
 ## İlgili eğitimler {#related-tutorials}
 
-- [JavaScript'te Ethereum blokzincirini kullanmak için Web3js'i kurun](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Projenizde web3.js'i kurmak için talimatlar._
-- [JavaScript'ten bir akıllı sözleşme çağırma](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– DAI token'ını kullanarak, JavaScript ile sözleşme işlevlerinin nasıl çağrılacağını görün._
-- [web3 ve Alchemy kullanarak işlem gönderme](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Arka uçtan işlem göndermek için adım adım kılavuz._
+- [Web3 ve Alchemy kullanarak işlem gönderme](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Arka uçtan işlem göndermek için adım adım kılavuz._
 
 ## Eğitimler: Ethereum'da JavaScript API'leri ve WebSocket'ler {#tutorials}
 

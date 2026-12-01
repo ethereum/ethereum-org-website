@@ -1,6 +1,6 @@
 ---
-title: すべてのイーサリアム・フォークのタイムライン（2014年〜現在）
-description: 主要なマイルストーン、リリース、フォークを含むイーサリアム・ブロックチェーンの歴史。
+title: "すべてのイーサリアム・フォークのタイムライン（2014年〜現在）"
+description: "主要なマイルストーン、リリース、フォークを含むイーサリアム・ブロックチェーンの歴史。"
 lang: ja
 sidebarDepth: 1
 authors: ["Nixo"]
@@ -86,28 +86,28 @@ authors: ["Nixo"]
 
 [フサカの詳細](/roadmap/fusaka/)
 
-### Prague-Electra（「ペクトラ」） {#pectra}
+### プラハ・エレクトラ（「ペクトラ」） {#pectra}
 
 <NetworkUpgradeSummary name="pectra" />
 
-Prague-Electra（「ペクトラ」）アップグレードには、すべてのユーザー、レイヤー2 (L2) ネットワーク、ステーカー、およびノードオペレーターのエクスペリエンスを向上させることを目的とした、イーサリアム・プロトコルに対するいくつかの改善が含まれています。
+プラハ・エレクトラ（「ペクトラ」）アップグレードには、すべてのユーザー、レイヤー2 (L2) ネットワーク、ステーカー、およびノード・オペレーターのエクスペリエンス向上を目的とした、イーサリアム・プロトコルに対するいくつかの改善が含まれています。
 
-ステーキングは、複利運用されるバリデータ・アカウントや、実行レイヤーの引き出しアドレスを使用したステークされた資金の制御の改善により、アップグレードされました。EIP-7251は、単一のバリデータの最大エフェクティブ・バランスを2048に増やし、ステーカーの資本効率を向上させました。EIP-7002は、実行アカウントがエグジットや資金の一部の引き出しを含むバリデータのアクションを安全にトリガーできるようにし、ETHステーカーのエクスペリエンスを向上させると同時に、ノードオペレーターの説明責任を強化するのに役立ちました。
+ステーキングは、バリデータ・アカウントの複利運用や、実行レイヤーの引き出しアドレスを使用したステークされた資金のコントロールの改善により、アップグレードされました。EIP-7251は、単一のバリデータの最大エフェクティブ・バランスを2048に引き上げ、ステーカーの資本効率を向上させました。EIP-7002は、実行アカウントがエグジットや資金の一部の引き出しを含むバリデータのアクションを安全にトリガーできるようにし、ETHステーカーのエクスペリエンスを向上させるとともに、ノード・オペレーターの責任を強化するのに役立ちました。
 
-アップグレードのその他の部分は、一般ユーザーのエクスペリエンスの向上に焦点を当てていました。EIP-7702は、通常の非スマート・コントラクト・アカウント（[EOA](/glossary/#eoa)）がスマート・コントラクトと同様にコードを実行する機能をもたらしました。これにより、トランザクションのバッチ処理、ガスのスポンサーシップ、代替認証、プログラム可能な支出制御、アカウント回復メカニズムなど、従来のイーサリアム・アカウントに対する無限の新しい機能が解放されました。
+アップグレードのその他の部分は、一般ユーザーのエクスペリエンス向上に焦点を当てています。EIP-7702は、通常の非スマート・コントラクト・アカウント（[EOA](/glossary/#eoa)）がスマート・コントラクトと同様にコードを実行する機能をもたらしました。これにより、トランザクションのバッチ処理、ガスのスポンサーシップ、代替認証、プログラム可能な支出コントロール、アカウント復旧メカニズムなど、従来のイーサリアム・アカウントに対する無限の新しい機能が解放されました。
 
 <ExpandableCard title="ペクトラ EIPs" contentPreview="このアップグレードに含まれる公式の改善提案。">
 
-ユーザーエクスペリエンスの向上:
+ユーザー・エクスペリエンスの向上：
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOAアカウントコードの設定</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOAアカウント・コードの設定</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>ブロブのスループット向上</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>コールデータコストの増加</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL設定ファイルへのブロブスケジュールの追加</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>コールデータのコスト増加</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>実行レイヤー（EL）の設定ファイルにブロブのスケジュールを追加</em></li>
 </ul>
 
-ステーキングエクスペリエンスの向上:
+ステーキング・エクスペリエンスの向上：
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em><code>MAX_EFFECTIVE_BALANCE</code>の増加</em></li>
@@ -116,20 +116,19 @@ Prague-Electra（「ペクトラ」）アップグレードには、すべての
   <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>オンチェーンでのバリデータ・デポジットの供給</em></li>
 </ul>
 
-プロトコルの効率性とセキュリティの向上:
+プロトコルの効率性とセキュリティの向上：
 
 <ul>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>BLS12-381曲線演算のプリコンパイル</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>過去のブロックハッシュを状態に保存</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> - <em>BLS12-381曲線操作のプリコンパイル</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2935">EIP-2935</a> - <em>過去のブロック・ハッシュを状態に保存</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7549">EIP-7549</a> - <em>コミッティ・インデックスをアテステーションの外部に移動</em></li>
 </ul>
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
-- [ペクトラがステーキングエクスペリエンスをどのように向上させるか](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [Electraアップグレードの仕様を読む](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
-- [Prague-Electra（「ペクトラ」）FAQ](/roadmap/pectra/)
+- [ペクトラがステーキング・エクスペリエンスをどのように向上させるか](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
+- [エレクトラ・アップグレードの仕様を読む](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
+- [プラハ・エレクトラ（「ペクトラ」）FAQ](/roadmap/pectra/)
 
 <Divider />
 
@@ -161,7 +160,7 @@ Prague-Electra（「ペクトラ」）アップグレードには、すべての
 - [レイヤー2 (L2) ロールアップ](/layer-2/)
 - [プロト・ダンクシャーディング](/roadmap/scaling/#proto-danksharding)
 - [ダンクシャーディング](/roadmap/danksharding/)
-- [カンクン・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [カンクン・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### デネブの概要 {#deneb-summary}
 
@@ -210,7 +209,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 </ExpandableCard>
 
-- [シャンハイ・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [シャンハイ・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### カペラの概要 {#capella-summary}
 
@@ -235,7 +234,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 パリ・アップグレードは、プルーフ・オブ・ワーク (PoW) ブロックチェーンが58750000000000000000000の[最終合計難易度](/glossary/#terminal-total-difficulty)を超えたことによってトリガーされました。これは2022年9月15日のブロック15537393で発生し、次のブロックでパリ・アップグレードがトリガーされました。パリは[マージ](/roadmap/merge/)への移行でした。その主な特徴は、[プルーフ・オブ・ワーク (PoW)](/developers/docs/consensus-mechanisms/pow)のマイニング・アルゴリズムと関連するコンセンサス・ロジックをオフにし、代わりに[プルーフ・オブ・ステーク (PoS)](/developers/docs/consensus-mechanisms/pos)をオンにすることでした。パリ自体は、[実行クライアント](/developers/docs/nodes-and-clients/#execution-clients)に対するアップグレードであり（コンセンサス・レイヤーにおけるベラトリックスに相当）、接続された[コンセンサス・クライアント](/developers/docs/nodes-and-clients/#consensus-clients)からの指示を受け取ることができるようにするものでした。これには、総称して[Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)と呼ばれる新しい内部APIメソッドのセットを有効にする必要がありました。これは間違いなく、[ホームステッド](#homestead)以来のイーサリアムの歴史において最も重要なアップグレードでした！
 
-- [パリ・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [パリ・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="パリ EIPs" contentPreview="このアップグレードに含まれる公式の改善提案。">
 
@@ -327,7 +326,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 #### 概要 {#london-summary}
 
-ロンドン（London）アップグレードでは、トランザクション手数料市場を改革する[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)が導入されたほか、ガスの払い戻しの処理方法や[アイスエイジ](/glossary/#ice-age)のスケジュールに変更が加えられました。
+ロンドン（London）アップグレードでは、トランザクション手数料市場を改革する[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)が導入されたほか、ガスの払い戻しの処理方法や[アイスエイジ](/glossary/#difficulty-bomb)のスケジュールに変更が加えられました。
 
 #### ロンドン・アップグレード / EIP-1559とは？ {#eip-1559}
 
@@ -343,7 +342,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 以下の動画では、EIP-1559とそのメリットについて解説しています：[EIP-1559の解説](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [分散型アプリケーション (dapp) の開発者ですか？ライブラリとツールのアップグレードを忘れないでください。](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [分散型アプリケーション (dapp) の開発者ですか？ライブラリとツールのアップグレードを忘れないでください。](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [イーサリアム財団の発表を読む](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herdersの解説を読む](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

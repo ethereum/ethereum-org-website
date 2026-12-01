@@ -1,7 +1,7 @@
 ---
 title: "नॉन-फंजिबल टोकन्स (NFT)"
 metaTitle: "NFTs म्हणजे काय? | फायदे आणि उपयोग"
-description: "इथेरियमवरील NFTs चा आढावा"
+description: "NFTs म्हणजे काय? इथेरियमवर डिजिटल कला, संग्रहणीय वस्तू, तिकिटे आणि बरेच काही यांची मालकी नॉन-फंजिबल टोकन्स कशी सिद्ध करतात आणि त्यांचा वापर करताना सुरक्षित कसे राहावे ते जाणून घ्या."
 lang: mr
 template: use-cases
 sidebarDepth: 2
@@ -103,14 +103,12 @@ NFTs शी संबंधित सुरक्षा समस्या ब�
 
 ## पुढील वाचन {#further-reading}
 
-- [NFTs साठी नवशिक्यांचे मार्गदर्शक](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _लिंडा झी, जानेवारी 2020_
+- [NFTs साठी नवशिक्यांसाठी मार्गदर्शक](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _लिंडा झी, जानेवारी 2020_
 - [Etherscan NFT ट्रॅकर](https://etherscan.io/nft-top-contracts)
 - [Blockscout NFT ट्रॅकर](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [ERC-721 टोकन मानक](/developers/docs/standards/tokens/erc-721/)
 - [ERC-1155 टोकन मानक](/developers/docs/standards/tokens/erc-1155/)
-- [लोकप्रिय NFT ॲप्स आणि टूल्स](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [NFT मानके विकी](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## इतर संसाधने {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

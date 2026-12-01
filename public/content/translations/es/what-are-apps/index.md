@@ -50,7 +50,7 @@ Las aplicaciones funcionan con contratos inteligentes: fragmentos de código que
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustración de un desarrollador de Ethereum construyendo bloques](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Cuando todas las aplicaciones se construyen en Ethereum, todas son compatibles. 
 <ExpandableCard title="¿Cuál es la mejor billetera cripto?" visible>
   <p>Una billetera cripto te permite guardar tus tokens y administrar tu cuenta de Ethereum. Hay muchas billeteras excelentes, cada una con un propósito diferente. Para descubrir qué billetera es mejor para ti, visita nuestra [lista de billeteras](/wallets/find-wallet).</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

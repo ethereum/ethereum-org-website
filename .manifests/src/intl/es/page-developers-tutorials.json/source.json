@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-developers-tutorials.json",
-  "generatedAt": "2026-06-16T15:31:59.505Z",
-  "rootHash": "45190abb6a6b",
+  "generatedAt": "2026-11-27T09:56:26.289Z",
+  "rootHash": "01d6015dff9e",
   "tree": {
-    "contentHash": "f2331f3a97cb",
-    "anchorHash": "a592926d3633",
+    "contentHash": "2e24f2bd9632",
+    "anchorHash": "087638480653",
     "children": {
       "comp-tutorial-metadata-minute-read": {
         "contentHash": "6b28e739783c",
@@ -145,28 +145,9 @@
         "contentHash": "4879962894bf",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-tutorial-more-tags": {
-        "contentHash": "9b45ef9f23ee",
-        "anchorHash": "f13222720333",
-        "children": {
-          "prose:1": {
-            "contentHash": "a318c24216de",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "icu:0": {
-            "contentHash": "e3b0c44298fc",
-            "anchorHash": "9307b2fa1323"
-          },
-          "prose:2": {
-            "contentHash": "187897ce0afc",
-            "anchorHash": "e3b0c44298fc"
-          }
-        },
-        "childrenOrder": [
-          "prose:1",
-          "icu:0",
-          "prose:2"
-        ]
+      "page-tutorial-removed-notice": {
+        "contentHash": "da48e1c755c4",
+        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [
@@ -195,8 +176,8 @@
       "page-tutorial-topics",
       "page-tutorial-search-placeholder",
       "page-tutorial-filtering-by",
-      "page-tutorial-more-tags"
+      "page-tutorial-removed-notice"
     ]
   },
-  "sourceCommitSha": "b4cc44352022b9220b8ea8c01a595ecb84789aeb"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

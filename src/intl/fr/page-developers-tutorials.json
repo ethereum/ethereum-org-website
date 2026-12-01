@@ -24,5 +24,5 @@
   "page-tutorial-topics": "Sujets",
   "page-tutorial-search-placeholder": "Rechercher des tutoriels...",
   "page-tutorial-filtering-by": "Filtrer par :",
-  "page-tutorial-more-tags": "+{count} autres"
+  "page-tutorial-removed-notice": "Le tutoriel que vous avez demandé n'est plus disponible. Parcourez les tutoriels maintenus ci-dessous."
 }

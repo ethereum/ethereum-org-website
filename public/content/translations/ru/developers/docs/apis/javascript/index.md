@@ -253,7 +253,7 @@ ethers.utils.formatEther(balance)
 **The Graph —** **_Протокол для индексирования данных Эфириума и IPFS и их запроса с использованием GraphQL._**
 
 - [The Graph](https://thegraph.com)
-- [Обозреватель Graph](https://thegraph.com/explorer)
+- [Graph Explorer](https://thegraph.com/explorer)
 - [Документация](https://thegraph.com/docs)
 - [GitHub](https://github.com/graphprotocol)
 - [Дискорд](https://thegraph.com/discord)
@@ -263,10 +263,20 @@ ethers.utils.formatEther(balance)
 - [Документация](https://www.alchemy.com/docs)
 - [GitHub](https://github.com/alchemyplatform/alchemy-sdk-js)
 
-**Viem —** **_Интерфейс TypeScript для Эфириума._**
+**viem —** **_Интерфейс TypeScript для Эфириума._**
 
 - [Документация](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
+
+**wagmi —** **_Библиотека хуков React для Эфириума, созданная на базе viem._**
+
+- [Документация](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit —** **_Библиотека React для добавления подключения кошелька к децентрализованным приложениям (dapp), созданная на базе wagmi и viem._**
+
+- [Документация](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
 
 **Codex —** **_API обогащенных данных блокчейна в реальном времени для десятков сетей._**
 
@@ -279,7 +289,6 @@ ethers.utils.formatEther(balance)
 
 - [Документация](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Дополнительная литература {#further-reading}
 
 _Знаете ресурс сообщества, который вам помог? Отредактируйте эту страницу и добавьте его!_
@@ -291,9 +300,7 @@ _Знаете ресурс сообщества, который вам помо�
 
 ## Связанные руководства {#related-tutorials}
 
-- [Настройка Web3js для использования блокчейна Эфириума в JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _— Инструкции по настройке Web3.js в вашем проекте._
-- [Вызов смарт-контракта из JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _— На примере токена DAI узнайте, как вызывать функции контрактов с помощью JavaScript._
-- [Отправка транзакций с использованием Web3 и Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _— Пошаговое руководство по отправке транзакций из бэкенда._
+- [Отправка транзакций с использованием Web3 и Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _— Пошаговое руководство по отправке транзакций с бэкенда._
 
 ## Руководства: JavaScript API и WebSockets в Эфириуме {#tutorials}
 

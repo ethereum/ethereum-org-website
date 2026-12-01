@@ -9,6 +9,7 @@ import { _testOnly } from "@/scripts/intl-pipeline/intl-sanitizer"
 
 const {
   fixDuplicatedHeadings,
+  fixIcuApostropheBeforeSyntax,
   fixDuplicateHeadingBlocks,
   fixBrokenMarkdownLinks,
   fixEscapedBoldAndItalic,
@@ -60,6 +61,7 @@ const {
   fixEscapedQuotesInJsxAttributes,
   fixTranslatedJsonPlaceholders,
   fixBareRtlValues,
+  fixBareRtlDates,
   fixUnitOutsideSpan,
   fixMisalignedCodeFences,
   convertSpansToJsonBidi,
@@ -464,6 +466,44 @@ test.describe("Standalone Fixes", () => {
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
     })
+
+    test("restores when the next line closes the parent", () => {
+      const input = "<AlertContent>\n<p>Gut zu wissen\n</AlertContent>"
+      const { content, fixCount } = fixUnclosedParagraphTags(input)
+      expect(content).toBe(
+        "<AlertContent>\n<p>Gut zu wissen</p>\n</AlertContent>"
+      )
+      expect(fixCount).toBe(1)
+    })
+
+    test("leaves a bare <p> whose text opens with a link (zero-knowledge-proofs, bn)", () => {
+      const input =
+        '<AlertDescription>\n  <p>\n    <a href="/decentralized-identity/">বিকেন্দ্রীভূত পরিচয়</a> সম্পর্কে আরও জানুন\n  </p>\n</AlertDescription>'
+      const { content, fixCount } = fixUnclosedParagraphTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a paragraph that continues with an inline tag", () => {
+      const input = '<p>Mehr dazu\n<a href="/x/">hier</a> lesen.</p>'
+      const { content, fixCount } = fixUnclosedParagraphTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a paragraph that continues with a component", () => {
+      const input = '<p>Mehr dazu\n<Emoji text=":eyes:" /> hier lesen.</p>'
+      const { content, fixCount } = fixUnclosedParagraphTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a paragraph closed on the next line", () => {
+      const input = "<p>Mehr dazu\n</p>"
+      const { content, fixCount } = fixUnclosedParagraphTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
   })
 
   test.describe("fixFullwidthParensInLinks", () => {
@@ -582,6 +622,36 @@ test.describe("Standalone Fixes", () => {
   })
 
   test.describe("fixBlockComponentLineBreaks", () => {
+    test("splits a Flowchart squashed onto its list", () => {
+      // The Flowchart build throws "<Flowchart> must contain a markdown list"
+      // when a translation collapses the tag and its list onto one line.
+      const { content } = fixBlockComponentLineBreaks(
+        "<Flowchart>- Punto de entrada (0x00)\n  - ¿Datos cortos?</Flowchart>"
+      )
+      expect(content).toBe(
+        "<Flowchart>\n- Punto de entrada (0x00)\n  - ¿Datos cortos?\n</Flowchart>"
+      )
+    })
+
+    test("splits a closer that follows inline code", () => {
+      const { content } = fixBlockComponentLineBreaks(
+        "<Alert>\n\nRun `npm i`</Alert>"
+      )
+      expect(content).toBe("<Alert>\n\nRun `npm i`\n</Alert>")
+    })
+
+    test("leaves JSX attribute values and indented closers alone", () => {
+      const input = [
+        '  <Card title="Low barrier" icon={<Fish />} description="Stake any amount." />',
+        "<Alert>",
+        "  Text",
+        "  </Alert>",
+      ].join("\n")
+      const { content, fixCount } = fixBlockComponentLineBreaks(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
     test("adds newline before closing tag", () => {
       const input = "Some content</Card>"
       const { content, fixCount } = fixBlockComponentLineBreaks(input)
@@ -729,6 +799,23 @@ test.describe("Standalone Fixes", () => {
   })
 
   test.describe("normalizeBlockHtmlLines", () => {
+    test("leaves an indented closer and code alone", () => {
+      const input = [
+        "<div>",
+        "  text",
+        "  </div>",
+        "",
+        "```tsx",
+        "      <div>",
+        "        status",
+        "      </div>",
+        "```",
+        "",
+        "Close it with `x</div>`.",
+      ].join("\n")
+      expect(normalizeBlockHtmlLines(input)).toBe(input)
+    })
+
     test("splits inline closing tag to own line", () => {
       const input = "some text</section>"
       const result = normalizeBlockHtmlLines(input)
@@ -2507,10 +2594,10 @@ author: Ori Pomerantz
   test.describe("fixEscapedQuotesInJsxAttributes", () => {
     test("removes backslash-escaped quotes in JSX attributes", () => {
       const input =
-        '<ButtonLink variant=\\"outline-color\\" href=\\"/roadmap/danksharding/\\">Zaidi</ButtonLink>'
+        '<ButtonLink variant=\\"outline\\" href=\\"/roadmap/danksharding/\\">Zaidi</ButtonLink>'
       const { content, fixCount } = fixEscapedQuotesInJsxAttributes(input)
       expect(content).toBe(
-        '<ButtonLink variant="outline-color" href="/roadmap/danksharding/">Zaidi</ButtonLink>'
+        '<ButtonLink variant="outline" href="/roadmap/danksharding/">Zaidi</ButtonLink>'
       )
       expect(fixCount).toBeGreaterThan(0)
     })
@@ -2872,6 +2959,36 @@ author: Ori Pomerantz
       const { fixCount } = fixTranslatedJsonPlaceholders(tr, en)
       expect(fixCount).toBe(0)
     })
+
+    test("leaves arguments a language reordered", () => {
+      const en = JSON.stringify({ k: "Screenshot {index} of {name}" })
+      const tr = JSON.stringify({ k: "{name}-এর {index} নং স্ক্রিনশট" })
+      const { content, fixCount } = fixTranslatedJsonPlaceholders(tr, en)
+      expect(content).toBe(tr)
+      expect(fixCount).toBe(0)
+    })
+
+    test("renames only the translated name in a reordered value", () => {
+      const en = JSON.stringify({ k: "{count} of {total}" })
+      const tr = JSON.stringify({ k: "{jumla} ya {count}" })
+      const { content, fixCount } = fixTranslatedJsonPlaceholders(tr, en)
+      expect(JSON.parse(content).k).toBe("{total} ya {count}")
+      expect(fixCount).toBe(1)
+    })
+
+    test("renames a translated copy of a repeated name", () => {
+      const en = JSON.stringify({ k: "{days} days, {days} left" })
+      const tr = JSON.stringify({ k: "{siku} siku, {days} zimebaki" })
+      const { content } = fixTranslatedJsonPlaceholders(tr, en)
+      expect(JSON.parse(content).k).toBe("{days} siku, {days} zimebaki")
+    })
+
+    test("renames every occurrence of a translated name", () => {
+      const en = JSON.stringify({ k: "{days} days, {days} left" })
+      const tr = JSON.stringify({ k: "{siku} siku, {siku} zimebaki" })
+      const { content } = fixTranslatedJsonPlaceholders(tr, en)
+      expect(JSON.parse(content).k).toBe("{days} siku, {days} zimebaki")
+    })
   })
 
   test.describe("fixBareRtlValues", () => {
@@ -2959,6 +3076,51 @@ author: Ori Pomerantz
       const { content, fixCount } = fixBareRtlValues(input, "ur")
       expect(content).toBe('سائز <span dir="ltr">2x</span> ہے')
       expect(fixCount).toBe(1)
+    })
+
+    // Frontmatter-only files (e.g. /videos stubs) may have no trailing newline
+    // after the closing `---`; the guard must still treat it all as frontmatter.
+    test("skips frontmatter with no trailing newline", () => {
+      const input = "---\ntitle: 32 ETH staking\n---"
+      const { content, fixCount } = fixBareRtlValues(input, "ur")
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+  })
+
+  test.describe("fixBareRtlDates", () => {
+    test("wraps a bare date in body prose", () => {
+      const input = "اپ ڈیٹ 2025-12-09 کو جاری ہوئی"
+      const { content, fixCount } = fixBareRtlDates(input, "ur")
+      expect(content).toBe(
+        'اپ ڈیٹ <span dir="ltr">2025-12-09</span> کو جاری ہوئی'
+      )
+      expect(fixCount).toBe(1)
+    })
+
+    test("skips frontmatter", () => {
+      const input = "---\nuploadDate: 2025-12-09\n---\n\nمتن"
+      const { content, fixCount } = fixBareRtlDates(input, "ur")
+      expect(content).toContain("uploadDate: 2025-12-09")
+      expect(fixCount).toBe(0)
+    })
+
+    // Regression: PR #18938 shipped `uploadDate: <span dir="ltr">2025-12-09</span>`
+    // in ar/ur video stubs. Those files are frontmatter-only with no trailing
+    // newline, so the old guard failed to match and wrapped the YAML date,
+    // breaking formatDate() and the schema.org VideoObject uploadDate.
+    test("skips frontmatter-only file with no trailing newline", () => {
+      const input = '---\nuploadDate: 2025-12-09\nduration: "0:21:15"\n---'
+      const { content, fixCount } = fixBareRtlDates(input, "ur")
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("no-ops for non-RTL locales", () => {
+      const input = "released on 2025-12-09"
+      const { content, fixCount } = fixBareRtlDates(input, "es")
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
     })
   })
 
@@ -3216,6 +3378,21 @@ author: Ori Pomerantz
   })
 
   test.describe("fixDroppedAutolinkClose", () => {
+    test("leaves a URL whose file name follows the parentheses", () => {
+      const input = "[source](<https://x.example/files/PayPal-(1).pdf>)"
+      const { content, fixCount } = fixDroppedAutolinkClose(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a URL whose path continues after the parentheses", () => {
+      const input =
+        "- [Web3j Cheat Sheet](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)"
+      const { content, fixCount } = fixDroppedAutolinkClose(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
     test("restores a dropped > on a wiki autolink ending in )", () => {
       const input =
         "[Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type))"
@@ -3227,8 +3404,7 @@ author: Ori Pomerantz
     })
 
     test("restores a dropped > with locale text glued after", () => {
-      const input =
-        "[Set](<https://en.wikipedia.org/wiki/Set_(mathematics)인"
+      const input = "[Set](<https://en.wikipedia.org/wiki/Set_(mathematics)인"
       const { content, fixCount } = fixDroppedAutolinkClose(input)
       expect(content).toBe(
         "[Set](<https://en.wikipedia.org/wiki/Set_(mathematics)>)인"
@@ -3315,6 +3491,26 @@ author: Ori Pomerantz
     test("does not touch the standard ERC-165 name in prose", () => {
       const input = "ERC-165 and ERC-20 are token standards"
       const { content, fixCount } = fixHyphenatedInterfaceIdentifiers(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+  })
+
+  test.describe("fixIcuApostropheBeforeSyntax", () => {
+    test("doubles a lone apostrophe before a tag or placeholder", () => {
+      const input =
+        '{"a": "Slashing dell\'<strong>1%</strong>", "b": "l\'{name}"}'
+      const { content, fixCount } = fixIcuApostropheBeforeSyntax(input)
+      expect(content).toBe(
+        '{"a": "Slashing dell\'\'<strong>1%</strong>", "b": "l\'\'{name}"}'
+      )
+      expect(fixCount).toBe(2)
+    })
+
+    test("leaves escaped and ordinary apostrophes alone", () => {
+      const input =
+        '{"a": "dell\'\'<strong>x</strong>", "b": "l\'esprit <b>y</b>"}'
+      const { content, fixCount } = fixIcuApostropheBeforeSyntax(input)
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
     })

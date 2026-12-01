@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import type { ChildOnlyProp, Lang } from "@/lib/types"
 
@@ -15,15 +15,14 @@ import { WEBSITE_EMAIL } from "@/lib/constants"
 import Select from "../Select"
 
 import { useCentralizedExchanges } from "@/hooks/useCentralizedExchanges"
-import { useTranslation } from "@/hooks/useTranslation"
 
 const ListContainer = (props: ChildOnlyProp) => (
-  <div className="mt-16 flex flex-col gap-4" {...props} />
+  <div className="mt-16 flex w-full flex-col gap-4 md:flex-1" {...props} />
 )
 
 const ResultsContainer = (props: ChildOnlyProp) => (
   <div
-    className="flex w-full max-w-screen-md flex-wrap justify-center md:flex-nowrap first:md:me-6"
+    className="flex w-full max-w-screen-md flex-wrap justify-center gap-x-8 md:flex-nowrap"
     {...props}
   />
 )
@@ -37,7 +36,10 @@ const SuccessContainer = (props: ChildOnlyProp) => (
 )
 
 const EmptyStateText = (props: ChildOnlyProp) => (
-  <p className="m-8 max-w-[450px] text-center text-xl" {...props} />
+  <p
+    className="m-8 max-w-[450px] text-center text-xl text-body-medium"
+    {...props}
+  />
 )
 
 const NoResults = ({ children }) => (
@@ -53,7 +55,7 @@ const NoResults = ({ children }) => (
 
 const NoResultsSingle = ({ children }) => (
   <div className="mt-6 flex flex-col items-center justify-center">
-    <p className="mb-16 max-w-[450px]">
+    <p className="mb-16 max-w-[450px] text-body-medium">
       {/* TODO: Fix `children` structure to include email link within i18n string */}
       {children}{" "}
       <InlineLink href={`mailto:${WEBSITE_EMAIL}`}>{WEBSITE_EMAIL}</InlineLink>.
@@ -67,7 +69,7 @@ type CentralizedExchangesProps = { lastDataUpdateDate: string }
 const CentralizedExchanges = ({
   lastDataUpdateDate,
 }: CentralizedExchangesProps) => {
-  const { t } = useTranslation("page-get-eth")
+  const t = useTranslations("page-get-eth")
   const locale = useLocale()
   const {
     selectOptions,
@@ -75,8 +77,12 @@ const CentralizedExchanges = ({
     hasSelectedCountry,
     placeholderString,
     hasExchangeResults,
+    hasP2pResults,
     filteredExchanges,
+    filteredP2p,
   } = useCentralizedExchanges()
+
+  const hasAnyResults = hasExchangeResults || hasP2pResults
 
   const lastUpdated = getLocaleTimestamp(locale as Lang, lastDataUpdateDate)
 
@@ -94,16 +100,8 @@ const CentralizedExchanges = ({
           className="z-50"
         />
       </div>
-      {!hasSelectedCountry && (
-        <EmptyStateContainer>
-          <Emoji text=":world_map:" className="text-[80px]" />
-          <EmptyStateText>
-            {t("page-get-eth-exchanges-empty-state-text")}
-          </EmptyStateText>
-        </EmptyStateContainer>
-      )}
       {/* No results */}
-      {hasSelectedCountry && !hasExchangeResults && (
+      {hasSelectedCountry && !hasAnyResults && (
         <ResultsContainer>
           <NoResults>
             {t("page-get-eth-exchanges-no-exchanges-or-wallets")}
@@ -111,27 +109,41 @@ const CentralizedExchanges = ({
         </ResultsContainer>
       )}
       {/* Has results */}
-      {hasExchangeResults && (
+      {hasAnyResults && (
         <>
           <ResultsContainer>
             <ListContainer>
               <h3 className="text-xl md:text-2xl">
                 {t("page-get-eth-exchanges-header-exchanges")}
               </h3>
-              {hasExchangeResults && (
+              {hasExchangeResults ? (
                 <SuccessContainer>
-                  <p>{t("page-get-eth-exchanges-success-exchange")}</p>
+                  <p className="text-body-medium">
+                    {t("page-get-eth-exchanges-success-exchange")}
+                  </p>
                   <CardList items={filteredExchanges} />
                 </SuccessContainer>
-              )}
-              {!hasExchangeResults && (
+              ) : (
                 <NoResultsSingle>
                   {t("page-get-eth-exchanges-no-exchanges")}
                 </NoResultsSingle>
               )}
             </ListContainer>
+            {hasP2pResults && (
+              <ListContainer>
+                <h3 className="text-xl md:text-2xl">
+                  {t("page-get-eth-exchanges-header-p2p")}
+                </h3>
+                <SuccessContainer>
+                  <p className="text-body-medium">
+                    {t("page-get-eth-exchanges-success-p2p")}
+                  </p>
+                  <CardList items={filteredP2p} />
+                </SuccessContainer>
+              </ListContainer>
+            )}
           </ResultsContainer>
-          <p className="mt-16 max-w-screen-lg">
+          <p className="mt-16 max-w-screen-lg text-body-medium">
             {t("page-get-eth-exchanges-disclaimer")}{" "}
             <InlineLink href={`mailto:${WEBSITE_EMAIL}`}>
               {WEBSITE_EMAIL}

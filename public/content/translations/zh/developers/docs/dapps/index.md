@@ -1,6 +1,6 @@
 ---
 title: "去中心化应用 (dapp) 技术简介"
-description:
+description: "去中心化应用 (dapp) 技术简介：去中心化应用如何将以太坊上的智能合约与前端相结合，以及它们与 Web 应用有何不同。"
 lang: zh
 ---
 
@@ -49,37 +49,36 @@ dapp 可以使用任何语言编写前端代码和用户界面（就像传统应
 
 ## 创建去中心化应用 (dapp) 的工具 {#dapp-tools}
 
-**Scaffold-ETH _- 使用适应你智能合约的前端快速体验 Solidity。_**
+**Scaffold-ETH 2 _- 使用可适应你的智能合约的前端快速试验 Solidity。_**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [示例 dapp](https://punkwallet.io/)
 
-**Create Eth App _- 使用一条命令创建由以太坊驱动的应用程序。_**
+**Create Eth App _- 通过一条命令创建由以太坊驱动的应用程序。_**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- 从 [ABI](/glossary/#abi) 生成 dapp 前端的自由和开源软件 (FOSS) 工具。_**
+**One Click Dapp _- 用于从 [ABI](/glossary/#abi) 生成 dapp 前端的自由及开源软件 (FOSS) 工具。_**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- 供以太坊开发者测试其节点，并在浏览器中编写和调试 RPC 调用的自由和开源软件 (FOSS) 工具。_**
+**Etherflow _- 供以太坊开发者测试其节点，并在浏览器中编写和调试 RPC 调用的自由及开源软件 (FOSS) 工具。_**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _- 提供各种语言的 SDK、智能合约、工具以及用于 Web3 开发的基础设施。_**
+**thirdweb _- 适用于 Web3 开发的各种语言的 SDK、智能合约、工具和基础设施。_**
 
 - [主页](https://thirdweb.com/)
 - [文档](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- 企业级 Web3 开发平台，用于部署智能合约、启用信用卡和跨链支付，并使用 API 创建、分发、销售、存储和编辑 NFT。_**
+**Crossmint _- 企业级 Web3 开发平台，用于部署智能合约、支持信用卡和跨链支付，并使用 API 创建、分发、出售、存储和编辑 NFT。_**
 
 - [crossmint.com](https://www.crossmint.com)
 - [文档](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## 延伸阅读 {#further-reading}
 
 - [探索去中心化应用 (dapp)](/apps)
@@ -95,10 +94,9 @@ _知道对你有帮助的社区资源吗？编辑本页面并添加它！_
 - [以太坊技术栈简介](/developers/docs/ethereum-stack/)
 - [开发框架](/developers/docs/frameworks/)
 
-## 教程：在以太坊上构建应用程序和前端 {#tutorials}
+## 教程：在以太坊上构建应用和前端 {#tutorials}
 
-- [尤尼斯瓦普-v2 合约演练](/developers/tutorials/uniswap-v2-annotated-code/) _– 尤尼斯瓦普 v2 核心合约的带注释演练，解释了自动做市商 (AMM) 的工作原理。_
+- [Uniswap v2 合约演练](/developers/tutorials/uniswap-v2-annotated-code/) _– Uniswap v2 核心合约的带注释的演练，解释自动做市商 (AMM) 的工作原理。_
 - [为你的合约构建用户界面](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– 如何构建一个连接到你的智能合约的现代 React + Wagmi 前端。_
-- [面向初学者的 Hello World 智能合约 – 全栈](/developers/tutorials/hello-world-smart-contract-fullstack/) _– 端到端教程：为一个简单的智能合约编写、部署并构建前端。_
-- [Web3 应用程序的服务器组件和代理](/developers/tutorials/server-components/) _– 如何编写监听区块链事件并以交易响应的 TypeScript 服务器组件。_
-- [用于去中心化用户界面的 IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 如何将你的 dapp 前端托管在 IPFS 上以实现抗审查性。_
+- [Web3 应用的服务器组件和代理](/developers/tutorials/server-components/) _– 如何编写监听区块链事件并以交易响应的 TypeScript 服务器组件。_
+- [用于去中心化用户界面的 IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– 如何将你的去中心化应用 (dapp) 前端托管在 IPFS 上以实现抗审查性。_

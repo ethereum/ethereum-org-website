@@ -250,7 +250,7 @@ ethers.utils.formatEther(balance)
 - [Tài liệu](https://docs.ethers.io)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
-**The Graph -** **_Một giao thức để lập chỉ mục dữ liệu Ethereum và IPFS và truy vấn nó bằng GraphQL._**
+**The Graph -** **_Một giao thức để lập chỉ mục dữ liệu Ethereum và IPFS và truy vấn dữ liệu đó bằng GraphQL._**
 
 - [The Graph](https://thegraph.com)
 - [Graph Explorer](https://thegraph.com/explorer)
@@ -258,28 +258,37 @@ ethers.utils.formatEther(balance)
 - [GitHub](https://github.com/graphprotocol)
 - [Discord](https://thegraph.com/discord)
 
-**Alchemy SDK -** **_Trình bao bọc xung quanh Ethers.js với các API được nâng cao._**
+**Alchemy SDK -** **_Trình bao bọc xung quanh Ethers.js với các API nâng cao._**
 
 - [Tài liệu](https://www.alchemy.com/docs)
 - [GitHub](https://github.com/alchemyplatform/alchemy-sdk-js)
 
-**viem -** **_Giao diện TypeScript cho Ethereum._**
+**Viem -** **_Giao diện TypeScript cho Ethereum._**
 
 - [Tài liệu](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
 
-**Codex -** **_API dữ liệu chuỗi khối được làm phong phú, theo thời gian thực trên hàng chục chuỗi._**
+**Wagmi -** **_Thư viện React hooks cho Ethereum, được xây dựng trên nền tảng Viem._**
+
+- [Tài liệu](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit -** **_Thư viện React để thêm kết nối ví vào các ứng dụng phi tập trung (dapp), được xây dựng trên Wagmi và Viem._**
+
+- [Tài liệu](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
+
+**Codex -** **_API dữ liệu chuỗi khối phong phú, theo thời gian thực trên hàng chục chuỗi._**
 
 - [Tài liệu](https://docs.codex.io)
 - [Trình khám phá](https://docs.codex.io/explore)
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
-**Drift -** **_Siêu thư viện TypeScript với bộ nhớ đệm, hook và test mock được tích hợp sẵn._**
+**Drift -** **_Siêu thư viện TypeScript được tích hợp sẵn bộ nhớ đệm, hooks và test mocks._**
 
 - [Tài liệu](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Đọc thêm {#further-reading}
 
 _Bạn biết một tài nguyên cộng đồng nào đó đã giúp ích cho bạn? Hãy chỉnh sửa trang này và thêm nó vào!_
@@ -291,9 +300,7 @@ _Bạn biết một tài nguyên cộng đồng nào đó đã giúp ích cho b�
 
 ## Các hướng dẫn liên quan {#related-tutorials}
 
-- [Thiết lập Web3js để sử dụng chuỗi khối Ethereum trong JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Hướng dẫn thiết lập web3.js trong dự án của bạn._
-- [Gọi một hợp đồng thông minh từ JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– Sử dụng token DAI, xem cách gọi hàm của hợp đồng bằng JavaScript._
-- [Gửi giao dịch bằng web3 và Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Hướng dẫn từng bước để gửi giao dịch từ backend._
+- [Gửi giao dịch bằng Web3 và Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Hướng dẫn từng bước để gửi giao dịch từ backend._
 
 ## Hướng dẫn: API JavaScript & WebSocket trên Ethereum {#tutorials}
 

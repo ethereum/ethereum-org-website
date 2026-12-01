@@ -16,9 +16,9 @@ Vous connaissez une ressource éducative dans votre langue ? [Ouvrez une issue](
 
 Ethereum.org est traduit nativement dans plus de 40 langues que vous pouvez trouver en utilisant notre menu de sélection de langues, situé en haut de chaque page.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu de sélection de langues](./language-selector-menu.png)
 
-Si vous êtes bilingue et souhaitez nous aider à toucher plus de personnes, vous pouvez également vous impliquer dans le [Programme de traduction d'ethereum.org](/contributing/translation-program/#translation-program) et nous aider à traduire le site Web.
+Si vous êtes bilingue et souhaitez nous aider à toucher plus de personnes, vous pouvez également vous impliquer dans le [Programme de traduction d'ethereum.org](/contributing/translation-program/) et nous aider à traduire le site Web.
 
 ## Ressources de la communauté {#community}
 
@@ -27,7 +27,7 @@ Si vous êtes bilingue et souhaitez nous aider à toucher plus de personnes, vou
 **Actualités**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - actualités et articles sur les cryptomonnaies, y compris une liste de plateformes d'échange, disponibles au Brésil
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - version brésilienne de Cointelegraph, un important média d'actualités sur les cryptomonnaies
+- [Cointelegraph](https://cointelegraph.com.br/) - version brésilienne de Cointelegraph, un important média d'actualités sur les cryptomonnaies
 - [Livecoins](http://www.livecoins.com.br/ethereum) - actualités et outils sur les cryptomonnaies
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - actualités et rapports sur les cryptomonnaies
 - [Modular Crypto](https://modularcrypto.xyz/) - actualités sur les cryptomonnaies et articles éducatifs
@@ -37,7 +37,7 @@ Si vous êtes bilingue et souhaitez nous aider à toucher plus de personnes, vou
 - [web3dev](https://www.web3dev.com.br/) - Centre de contenu et communauté Discord pour les développeurs Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - ressources pour apprendre le Web3 et la finance décentralisée (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - actualités et éducation sur les cryptomonnaies, y compris « Ethereum pour les débutants » et « DeFi pour les débutants »
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - analyses de l'espace des cryptomonnaies, éducation et blog
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - analyses de l'espace des cryptomonnaies, éducation et blog
 - [Cointimes](http://www.cointimes.com.br/) - actualités et éducation sur les cryptomonnaies
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - un guide répondant aux questions fondamentales et les plus fréquemment posées sur la crypto
 
@@ -45,7 +45,7 @@ Si vous êtes bilingue et souhaitez nous aider à toucher plus de personnes, vou
 
 **Ressources générales**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - contenu maintenu par la communauté, couvrant la mise à niveau de la couche de consensus, toutes les notes de réunion des développeurs principaux, la couche 2 (l2), etc.
+- [Ethereum.cn](https://www.ethereum.cn/) - contenu maintenu par la communauté, couvrant la mise à niveau de la couche de consensus, toutes les notes de réunion des développeurs principaux, la couche 2 (L2), etc.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - apprenez tout, des bases aux sujets avancés sur Ethereum
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - contenu maintenu par la communauté, couvrant les connaissances liées à Ethereum, à la DeFi, aux NFT et au Web3
 - [123ETH](https://123eth.org/) - un portail vers l'écosystème Ethereum

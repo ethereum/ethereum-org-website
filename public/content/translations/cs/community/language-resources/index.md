@@ -1,6 +1,6 @@
 ---
-title: Jazykové zdroje
-description: Neanglické zdroje pro výuku o Ethereu
+title: "Jazykové zdroje"
+description: "Neanglické zdroje pro výuku o Ethereu"
 lang: cs
 ---
 
@@ -16,9 +16,9 @@ Víte o vzdělávacím zdroji ve vašem jazyce? [Otevřete issue](https://github
 
 Ethereum.org je nativně přeloženo do více než 40 jazyků, které najdete pomocí naší nabídky pro výběr jazyka umístěné v horní části každé stránky.
 
-![Language selector menu](./language-selector-menu.png)
+![Nabídka pro výběr jazyka](./language-selector-menu.png)
 
-Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se také zapojit do [překladatelského programu ethereum.org](/contributing/translation-program/#translation-program) a pomoci nám s překladem webu.
+Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se také zapojit do [překladatelského programu ethereum.org](/contributing/translation-program/) a pomoci nám s překladem webu.
 
 ## Komunitní zdroje {#community}
 
@@ -27,7 +27,7 @@ Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se tak�
 **Novinky**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - novinky a články o kryptoměnách, včetně seznamu burz dostupných v Brazílii
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - brazilská verze Cointelegraphu, významného zpravodajského portálu o kryptoměnách
+- [Cointelegraph](https://cointelegraph.com.br/) - brazilská verze Cointelegraphu, významného zpravodajského portálu o kryptoměnách
 - [Livecoins](http://www.livecoins.com.br/ethereum) - novinky a nástroje pro kryptoměny
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - novinky a zprávy o kryptoměnách
 - [Modular Crypto](https://modularcrypto.xyz/) - novinky a vzdělávací články o kryptoměnách
@@ -37,7 +37,7 @@ Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se tak�
 - [web3dev](https://www.web3dev.com.br/) - obsahové centrum a komunita na Discordu pro vývojáře Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - zdroje pro výuku Web3 a decentralizovaných financí (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - novinky a vzdělávání o kryptoměnách, včetně „Etherea pro začátečníky“ a „DeFi pro začátečníky“
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - postřehy z kryptoměnového prostoru, vzdělávání a blog
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - postřehy z kryptoměnového prostoru, vzdělávání a blog
 - [Cointimes](http://www.cointimes.com.br/) - novinky a vzdělávání o kryptoměnách
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - průvodce odpovídající na nejčastější a základní otázky ohledně krypta
 
@@ -45,7 +45,7 @@ Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se tak�
 
 **Obecné zdroje**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - komunitou spravovaný obsah pokrývající upgrade vrstvy konsensu, poznámky ze všech schůzek hlavních vývojářů, vrstvu 2 (l2) atd.
+- [Ethereum.cn](https://www.ethereum.cn/) - komunitou spravovaný obsah pokrývající upgrade vrstvy konsensu, poznámky ze všech schůzek hlavních vývojářů, vrstvu 2 (L2) atd.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - naučte se vše od základů až po pokročilá témata Etherea
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - komunitou spravovaný obsah pokrývající znalosti týkající se Etherea, decentralizovaných financí (DeFi), NFT a Web3
 - [123ETH](https://123eth.org/) - portál do ekosystému Etherea

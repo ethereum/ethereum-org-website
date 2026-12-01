@@ -50,7 +50,7 @@ summary: "इथेरियमवरील ॲप्स विनामूल�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![इथेरियम डेव्हलपरच्या ब्लॉक बांधणीचे चित्र](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "इथेरियमवरील ॲप्स विनामूल�
 <ExpandableCard title="सर्वोत्तम क्रिप्टो वॉलेट कोणते आहे?" visible>
   <p>क्रिप्टो वॉलेट तुम्हाला तुमचे टोकन ठेवू देते आणि तुमचे इथेरियम खाते व्यवस्थापित करू देते. अनेक उत्तम वॉलेट्स आहेत, प्रत्येक वेगळ्या उद्देशासाठी काम करते. तुमच्यासाठी कोणते वॉलेट सर्वोत्तम आहे हे शोधण्यासाठी, आमच्या [वॉलेट्सच्या सूचीला](/wallets/find-wallet) भेट द्या.</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

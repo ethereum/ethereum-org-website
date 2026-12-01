@@ -1,6 +1,6 @@
 ---
-title: イーサリアム・ホワイトペーパー
-description: 2013年のローンチ前に公開された、イーサリアムの入門書となる論文です。
+title: "イーサリアム・ホワイトペーパー"
+description: "2013年のローンチ前に公開された、イーサリアムの入門書となる論文です。"
 lang: ja
 sidebarDepth: 2
 hideEditButton: true
@@ -13,19 +13,19 @@ _数年前のものですが、引き続き有用なリファレンスとして�
 
 ## 次世代のスマート・コントラクトおよび分散型アプリケーション・プラットフォーム {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-2009年のサトシ・ナカモトによるビットコインの開発は、裏付けや「[本質的価値](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)」を持たず、同時に中央集権的な発行者や管理者も存在しないデジタル資産の最初の例として、貨幣や通貨における画期的な進歩としてしばしば称賛されてきました。しかし、ビットコインの実験において、おそらくさらに重要なもう一つの部分は、分散型コンセンサスのツールとしての基盤となるブロックチェーン技術であり、ビットコインのこの別の側面に急速に注目が集まり始めています。ブロックチェーン技術の代替的な応用例としてよく挙げられるものには、ブロックチェーン上のデジタル資産を使用して独自の通貨や金融商品（「[カラードコイン](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)」）を表現すること、基盤となる物理的デバイスの所有権（「[スマートプロパティ](https://en.bitcoin.it/wiki/Smart_Property)」）、ドメイン名のような代替不可能な資産（「[Namecoin](http://namecoin.org)」）のほか、任意のルールを実装したコードによってデジタル資産を直接制御するより複雑なアプリケーション（「[スマート・コントラクト](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)」）や、ブロックチェーンベースの「[分散型自律組織](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)」（DAO）などがあります。イーサリアムが提供しようとしているのは、本格的なチューリング完全なプログラミング言語を組み込んだブロックチェーンです。これを使用することで、任意の状態遷移関数をエンコードできる「コントラクト」を作成でき、ユーザーは数行のコードでロジックを記述するだけで、上記で説明したあらゆるシステムや、まだ想像もつかないような他の多くのシステムを作成できるようになります。
+2009年のサトシ・ナカモトによるビットコインの開発は、裏付けや「[本質的価値](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)」を持たず、同時に中央集権的な発行者や管理者も存在しないデジタル資産の最初の例として、貨幣や通貨における画期的な進歩としてしばしば称賛されてきました。しかし、ビットコインの実験において、おそらくさらに重要なもう一つの部分は、分散型コンセンサスのツールとしての基盤となるブロックチェーン技術であり、ビットコインのこの別の側面に急速に注目が集まり始めています。ブロックチェーン技術の代替的な応用例としてよく挙げられるものには、ブロックチェーン上のデジタル資産を使用して独自の通貨や金融商品（「[カラードコイン](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)」）を表現すること、基盤となる物理的デバイスの所有権（「[スマートプロパティ](https://en.bitcoin.it/wiki/Smart_Property)」）、ドメイン名のような代替不可能な資産（「[Namecoin](http://namecoin.org)」）のほか、任意のルールを実装したコードによってデジタル資産を直接制御するより複雑なアプリケーション（「[スマート・コントラクト](https://nakamotoinstitute.org/smart-contracts/)」）や、ブロックチェーンベースの「[分散型自律組織](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)」（DAO）などがあります。イーサリアムが提供しようとしているのは、本格的なチューリング完全なプログラミング言語を組み込んだブロックチェーンです。これを使用することで、任意の状態遷移関数をエンコードできる「コントラクト」を作成でき、ユーザーは数行のコードでロジックを記述するだけで、上記で説明したあらゆるシステムや、まだ想像もつかないような他の多くのシステムを作成できるようになります。
 
 ## ビットコインと既存の概念の紹介 {#introduction-to-bitcoin-and-existing-concepts}
 
 ### 歴史 {#history}
 
-分散型デジタル通貨の概念や、財産登録などの代替アプリケーションは、何十年も前から存在していました。1980年代および1990年代の匿名電子マネーのプロトコルは、主にChaumian blinding（ブラインド署名）として知られる暗号技術のプリミティブに依存しており、高度なプライバシーを備えた通貨を提供していましたが、中央集権的な仲介者に依存していたため、プロトコルはほとんど普及しませんでした。1998年、ウェイ・ダイの[b-money](http://www.weidai.com/bmoney.txt)は、計算パズルを解くことによる貨幣の作成と分散型コンセンサスのアイデアを導入した最初の提案となりましたが、分散型コンセンサスを実際にどのように実装できるかについての詳細は乏しいものでした。2005年、ハル・フィニーは「[再利用可能なプルーフ・オブ・ワーク](https://nakamotoinstitute.org/finney/rpow/)」の概念を導入しました。これは、b-moneyのアイデアとアダム・バックの計算的に困難なHashcashパズルを組み合わせて暗号資産の概念を作成するシステムでしたが、バックエンドとして信頼できるコンピューティングに依存していたため、再び理想には届きませんでした。2009年、サトシ・ナカモトによって初めて分散型通貨が実際に実装されました。これは、公開鍵暗号技術を通じて所有権を管理するための確立されたプリミティブと、誰がコインを所有しているかを追跡するための「プルーフ・オブ・ワーク (PoW)」として知られるコンセンサスアルゴリズムを組み合わせたものでした。
+分散型デジタル通貨の概念や、財産登録などの代替アプリケーションは、何十年も前から存在していました。1980年代および1990年代の匿名電子マネーのプロトコルは、主にChaumian blinding（ブラインド署名）として知られる暗号技術のプリミティブに依存しており、高度なプライバシーを備えた通貨を提供していましたが、中央集権的な仲介者に依存していたため、プロトコルはほとんど普及しませんでした。1998年、ウェイ・ダイの[b-money](https://nakamotoinstitute.org/b-money/)は、計算パズルを解くことによる貨幣の作成と分散型コンセンサスのアイデアを導入した最初の提案となりましたが、分散型コンセンサスを実際にどのように実装できるかについての詳細は乏しいものでした。2005年、ハル・フィニーは「[再利用可能なプルーフ・オブ・ワーク](https://nakamotoinstitute.org/finney/rpow/)」の概念を導入しました。これは、b-moneyのアイデアとアダム・バックの計算的に困難なHashcashパズルを組み合わせて暗号資産の概念を作成するシステムでしたが、バックエンドとして信頼できるコンピューティングに依存していたため、再び理想には届きませんでした。2009年、サトシ・ナカモトによって初めて分散型通貨が実際に実装されました。これは、公開鍵暗号技術を通じて所有権を管理するための確立されたプリミティブと、誰がコインを所有しているかを追跡するための「プルーフ・オブ・ワーク (PoW)」として知られるコンセンサスアルゴリズムを組み合わせたものでした。
 
 プルーフ・オブ・ワーク (PoW) の背後にあるメカニズムは、2つの問題を同時に解決したため、この分野における画期的な進歩でした。第一に、シンプルで適度に効果的なコンセンサスアルゴリズムを提供し、ネットワーク内のノードがビットコイン台帳の状態に対する一連の正規の更新について集合的に合意できるようにしました。第二に、コンセンサスプロセスへの自由な参加を許可するメカニズムを提供し、誰がコンセンサスに影響を与えるかを決定するという政治的問題を解決すると同時に、シビル攻撃を防ぎました。これは、特定のリストに一意のエンティティとして登録される要件などの参加に対する形式的な障壁を、経済的な障壁に置き換えることで実現しています。つまり、コンセンサスの投票プロセスにおける単一のノードの重みは、そのノードがもたらす計算能力に正比例します。それ以来、ノードの重みを計算リソースではなく通貨の保有量に比例して計算する、_プルーフ・オブ・ステーク (PoS)_ と呼ばれる代替アプローチが提案されています。これら2つのアプローチの相対的なメリットについての議論はこのホワイトペーパーの範囲外ですが、どちらのアプローチも暗号資産のバックボーンとして機能するために使用できることに留意する必要があります。
 
 ### 状態遷移システムとしてのビットコイン {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![イーサリアムの状態遷移](./ethereum-state-transition.png)
 
 技術的な観点から見ると、ビットコインのような暗号資産の台帳は状態遷移システムと考えることができます。そこには、既存のすべてのビットコインの所有状況からなる「状態」と、状態とトランザクションを受け取り、その結果として新しい状態を出力する「状態遷移関数」が存在します。例えば、標準的な銀行システムでは、状態は貸借対照表であり、トランザクションはAからBへXドルを移動するリクエストであり、状態遷移関数はAのアカウントの値をXドル減らし、Bのアカウントの値をXドル増やします。そもそもAのアカウントにXドル未満しかない場合、状態遷移関数はエラーを返します。したがって、次のように正式に定義できます。
 
@@ -73,7 +73,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### マイニング {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![イーサリアムのブロック](./ethereum-blocks.png)
 
 信頼できる中央集権的なサービスにアクセスできるのであれば、このシステムの実装は簡単です。中央集権的なサーバーのハードドライブを使用して状態を追跡し、説明したとおりに正確にコーディングするだけです。しかし、ビットコインでは分散型通貨システムを構築しようとしているため、誰もがトランザクションの順序に合意できるように、状態遷移システムとコンセンサスシステムを組み合わせる必要があります。ビットコインの分散型コンセンサスプロセスでは、ネットワーク内のノードが「ブロック」と呼ばれるトランザクションのパッケージを継続的に生成しようと試みる必要があります。ネットワークは、およそ10分ごとに1つのブロックを生成するように設計されており、各ブロックにはタイムスタンプ、ナンス、前のブロックへの参照（つまりハッシュ）、および前のブロック以降に発生したすべてのトランザクションのリストが含まれています。時間の経過とともに、これにより、ビットコイン台帳の最新の状態を表すために常に更新される、永続的で成長し続ける「ブロックチェーン」が作成されます。
 
@@ -103,7 +103,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### マークル・ツリー {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![ビットコインのSPV](./spv-bitcoin.png)
 
 _左：ブランチの有効性の証明を提供するには、マークル・ツリー内の少数のノードを提示するだけで十分です。_
 
@@ -186,7 +186,7 @@ _右：マークル・ツリーの任意の部分を変更しようとする試�
 
 ### Ethereum State Transition Function {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![イーサの状態遷移](./ether-state-transition.png)
 
 イーサリアムの状態遷移関数 `APPLY(S,TX) -> S'` は、次のように定義できます。
 
@@ -231,7 +231,7 @@ EVMコードの正式な実行モデルは驚くほどシンプルです。イ�
 
 ### Blockchain and Mining {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![イーサリアムのブロック適用図](./ethereum-apply-block-diagram.png)
 
 イーサリアムのブロックチェーンは、いくつかの違いはありますが、多くの点でビットコインのブロックチェーンに似ています。ブロックチェーンのアーキテクチャに関するイーサリアムとビットコインの主な違いは、ビットコインとは異なり、イーサリアムのブロックにはトランザクション・リストと最新の状態の両方のコピーが含まれていることです。それとは別に、ブロック番号と難易度という2つの他の値もブロックに保存されます。イーサリアムの基本的なブロック検証アルゴリズムは次のとおりです。
 
@@ -446,7 +446,7 @@ C50: (run one step of a program and record the change in storage)
 
 #### 長期的な供給成長率（パーセント） {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![イーサリアムのインフレーション](./ethereum-inflation.png)
 
 _線形な通貨発行にもかかわらず、ビットコインと同様に、時間の経過とともに供給成長率はゼロに近づきます。_
 
@@ -493,7 +493,7 @@ _線形な通貨発行にもかかわらず、ビットコインと同様に、�
 1. [本質的価値](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [スマート・プロパティ](https://en.bitcoin.it/wiki/Smart_Property)
 3. [スマート・コントラクト](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [再利用可能なプルーフ・オブ・ワーク](https://nakamotoinstitute.org/finney/rpow/)
 6. [所有者権限を持つ安全な財産権](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [ビットコインのホワイトペーパー](https://bitcoin.org/bitcoin.pdf)
@@ -506,7 +506,7 @@ _線形な通貨発行にもかかわらず、ビットコインと同様に、�
 14. [マークル・ツリー](https://wikipedia.org/wiki/Merkle_tree)
 15. [パトリシア・ツリー](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJと自律エージェント、Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJと自律エージェント、Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [チューリング・フェスティバルでのMike Hearnによるスマート・プロパティに関する講演](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [イーサリアムのRLP](/developers/docs/data-structures-and-encoding/rlp/)
 20. [イーサリアムのマークル・パトリシア・ツリー](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

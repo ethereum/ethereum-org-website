@@ -1,6 +1,6 @@
 ---
 title: "Comprender las licencias de código abierto"
-description: "Una guía práctica sobre licencias de software libre y desarrollo colaborativo"
+description: "Una guía exhaustiva sobre licencias de código abierto, cumplimiento y colaboración"
 image: /images/open-source/hero-licensing-v2.png
 alt: "Diagrama que muestra diferentes tipos de licencias"
 template: tutorial
@@ -47,6 +47,7 @@ Estas cuatro libertades son la base filosófica de todo el movimiento del softwa
 La palabra "free" (libre/gratis) en el software libre se refiere a la libertad, no al costo. El software privativo puede ser gratuito y el software libre puede venderse comercialmente. Consulte la [filosofía de GNU](https://www.gnu.org/philosophy/free-sw.html) para obtener una explicación detallada.
 
 </InfoBanner>
+
 ## Elegir una licencia {#choosing-a-license}
 
 ### Licencias copyleft {#copyleft-licenses}
@@ -83,11 +84,30 @@ La desventaja es que algunas empresas evitan las dependencias con licencia copyl
 Consulte las <a href="https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility">preguntas frecuentes sobre la GPL</a> para conocer las dudas comunes sobre el cumplimiento del copyleft.
 
 </ExpandableCard>
+
 ### Licencias permisivas {#permissive-licenses}
 
 Las licencias permisivas como `MIT` y `Apache-2.0` permiten derivados privativos. La `BSD-2-Clause` es otra opción permisiva popular con restricciones mínimas.
 
 ```python
+# Ejemplo: cargar la licencia de un proyecto desde el disco
+def read_license(path: str) -> str:
+  """Leer y devolver el contenido de un archivo LICENSE."""
+  with open(path, "r") as f:
+    return f.read()
+
+# Verificar si la licencia es permisiva
+def is_permissive(license_text: str) -> bool:
+  permissive_keywords = ["MIT", "Apache", "BSD"]
+  return any(kw in license_text for kw in permissive_keywords)
+```
+
+La principal ventaja de las licencias permisivas es la máxima adopción. Es más probable que las empresas utilicen y contribuyan a proyectos con licencias permisivas porque no hay restricciones sobre cómo se puede usar el código.
+
+Puede desplegar proyectos usando [Repositorios de GitHub](https://github.com/new) en cualquier plataforma de alojamiento, y verificar el cumplimiento con [SPDX](https://spdx.org/).
+
+Use [Remix](https://remix.ethereum.org/) en [Holesky](https://holesky.dev/) con un [explorador de bloques](https://eth.blockscout.com/) para probar [contratos inteligentes](/glossary/#smart-contract) antes de desplegar en producción.
+
 ### Tabla comparativa {#comparison-table}
 
 | Licencia | Tipo | Obras derivadas | Concesión de patentes |
@@ -99,6 +119,61 @@ Las licencias permisivas como `MIT` y `Apache-2.0` permiten derivados privativos
 | Apache-2.0 | Permisiva | Cualquier licencia | Sí |
 | BSD-2-Clause | Permisiva | Cualquier licencia | No |
 | MPL-2.0 | Copyleft a nivel de archivo | Los archivos modificados deben ser MPL | Sí |
+
+## Cumplimiento y auditoría {#compliance-and-auditing}
+
+Las organizaciones que utilizan software de código abierto deben rastrear sus dependencias y garantizar el cumplimiento de las licencias<sup>1</sup>. Herramientas como [FOSSA](https://fossa.com/) y [Snyk](https://snyk.io/) pueden automatizar este proceso.
+
+<CardGrid>
+  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
+  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
+</CardGrid>
+
+### Escaneo de licencias {#license-scanning}
+
+El escaneo automatizado de licencias debe ser parte de cada canalización (pipeline) de CI/CD. Detecta licencias incompatibles antes de que ingresen a su árbol de dependencias.
+
+```bash
+# Ejecutar un escaneo de licencias en tu proyecto
+npx license-checker --production --json > licenses.json
+
+# Verificar si hay licencias copyleft en las dependencias de producción
+npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
+```
+
+Considere usar <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> para mantener las dependencias actualizadas y monitorear los cambios de licencia.
+
+```json
+{
+  "license-scan": {
+    "production": true,
+    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
+  }
+}
+```
+
+### Generación de SBOM {#sbom-generation}
+
+Una lista de materiales de software (SBOM) enumera todos los componentes de su software. La generación de un SBOM es cada vez más necesaria para el cumplimiento normativo, especialmente en industrias sensibles a la seguridad.
+
+<YouTube id="spec-fixture-002" />
+
+### Términos clave {#key-terms}
+
+<GlossaryDefinition term="open-source" />
+
+<GlossaryDefinition term="copyleft" />
+
+Comprender estos términos es <em>esencial</em> para tomar <strong>decisiones informadas</strong> sobre las licencias.
+
+<Alert variant="info">
+<Emoji text="📋" />
+<div>
+
+Revise el [glosario de términos](/glossary/) completo para obtener definiciones adicionales. Este recurso es mantenido por la comunidad y se actualiza regularmente.
+
+</div>
+</Alert>
 
 ## Colaboración comunitaria {#community-collaboration}
 
@@ -141,63 +216,9 @@ La revisión de código es esencial para mantener la calidad en proyectos colabo
 
 <QuizWidget quizKey="oss-licensing-v2" />
 
-
 ## Licencia dual {#dual-licensing}
 
 Algunos proyectos ofrecen su código bajo dos licencias simultáneamente. Esto permite a los usuarios comerciales comprar una licencia privativa mientras mantienen la versión de código abierto disponible bajo términos copyleft. Proyectos como [Qt](https://www.qt.io/licensing/) y [MySQL](https://www.mysql.com/about/legal/licensing/) utilizan este modelo.
-## Cumplimiento y auditoría {#compliance-and-auditing}
-
-Las organizaciones que utilizan software de código abierto deben rastrear sus dependencias y garantizar el cumplimiento de las licencias<sup>1</sup>. Herramientas como [FOSSA](https://fossa.com/) y [Snyk](https://snyk.io/) pueden automatizar este proceso.
-
-<CardGrid>
-  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
-  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
-</CardGrid>
-
-### Escaneo de licencias {#license-scanning}
-
-El escaneo automatizado de licencias debe ser parte de cada CI/CD pipeline. Detecta licencias incompatibles antes de que entren en su árbol de dependencias.
-
-```bash
-# Ejecutar un escaneo de licencias en tu proyecto
-npx license-checker --production --json > licenses.json
-
-# Comprobar si hay licencias copyleft en las dependencias de producción
-npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
-```
-
-Considere usar <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> para mantener las dependencias actualizadas y monitorear los cambios de licencia.
-
-```json
-{
-  "license-scan": {
-    "production": true,
-    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
-  }
-}
-```
-### Generación de SBOM {#sbom-generation}
-
-Una lista de materiales de software (SBOM) enumera todos los componentes de su software. La generación de un SBOM es cada vez más necesaria para el cumplimiento normativo, especialmente en industrias sensibles a la seguridad.
-
-<YouTube id="spec-fixture-002" />
-
-### Términos clave {#key-terms}
-
-<GlossaryDefinition term="open-source" />
-
-<GlossaryDefinition term="copyleft" />
-
-Comprender estos términos es <em>esencial</em> para tomar <strong>decisiones informadas</strong> sobre las licencias.
-
-<Alert variant="info">
-<Emoji text="📋" />
-<div>
-
-Revise el [glosario de términos](/glossary/) completo para obtener definiciones adicionales. Este recurso es mantenido por la comunidad y se actualiza regularmente.
-
-</div>
-</Alert>
 
 ## Lecturas adicionales {#further-reading}
 

@@ -1,11 +1,11 @@
 ---
-title: Mức tiêu thụ năng lượng của Ethereum
-metaTitle: Mức tiêu thụ năng lượng của Ethereum
-description: Những thông tin cơ bản bạn cần để hiểu về mức tiêu thụ năng lượng của Ethereum.
+title: "Mức tiêu thụ năng lượng của Ethereum"
+metaTitle: "Mức tiêu thụ năng lượng của Ethereum"
+description: "Những thông tin cơ bản bạn cần để hiểu về mức tiêu thụ năng lượng của Ethereum."
 lang: vi
 ---
 
-[Ethereum](/) là một Chuỗi khối xanh. Cơ chế đồng thuận [Bằng chứng cổ phần (PoS)](/developers/docs/consensus-mechanisms/pos) của Ethereum sử dụng ETH thay vì [năng lượng để bảo mật mạng lưới](/developers/docs/consensus-mechanisms/pow). Mức tiêu thụ năng lượng của Ethereum xấp xỉ [~0,0026 TWh/năm](https://carbon-ratings.com/eth-report-2022) trên toàn bộ mạng lưới toàn cầu.
+[Ethereum](/) là một Chuỗi khối xanh. Cơ chế đồng thuận [Bằng chứng cổ phần (PoS)](/developers/docs/consensus-mechanisms/pos) của Ethereum sử dụng ETH thay vì [năng lượng để bảo mật mạng lưới](/developers/docs/consensus-mechanisms/pow). Mức tiêu thụ năng lượng của Ethereum xấp xỉ [\~0,0026 TWh/năm](https://carbon-ratings.com/eth-report-2022) trên toàn bộ mạng lưới toàn cầu.
 
 Ước tính mức tiêu thụ năng lượng của Ethereum đến từ một nghiên cứu của [CCRI (Viện Xếp hạng Carbon Tiền mã hóa)](https://carbon-ratings.com). Họ đã tạo ra các ước tính từ dưới lên về mức tiêu thụ điện năng và lượng khí thải carbon của mạng lưới Ethereum ([xem báo cáo](https://carbon-ratings.com/eth-report-2022)). Họ đã đo lường mức tiêu thụ điện năng của các node khác nhau với nhiều cấu hình phần cứng và phần mềm client khác nhau. Ước tính **2.601 MWh** (0,0026 TWh) cho mức tiêu thụ điện năng hàng năm của mạng lưới tương đương với lượng khí thải carbon hàng năm là **870 tấn CO2e** khi áp dụng các hệ số cường độ carbon đặc thù của từng khu vực. Giá trị này thay đổi khi các node tham gia và rời khỏi mạng lưới - bạn có thể theo dõi bằng cách sử dụng ước tính trung bình động 7 ngày của [Chỉ số Bền vững Mạng lưới Chuỗi khối Cambridge](https://ccaf.io/cbnsi/ethereum) (lưu ý rằng họ sử dụng một phương pháp hơi khác cho các ước tính của mình - chi tiết có sẵn trên trang web của họ).
 
@@ -50,7 +50,7 @@ Chi phí năng lượng của Ethereum rất thấp, nhưng không phải lúc n
 
 Ngay từ đầu, Ethereum đã lên kế hoạch triển khai một cơ chế đồng thuận dựa trên Bằng chứng cổ phần (PoS), nhưng việc thực hiện điều đó mà không hy sinh tính bảo mật và sự phi tập trung đã mất nhiều năm tập trung nghiên cứu và phát triển. Do đó, một cơ chế Bằng chứng công việc (PoW) đã được sử dụng để khởi động mạng lưới. Bằng chứng công việc (PoW) yêu cầu các thợ đào sử dụng phần cứng máy tính của họ để tính toán một giá trị, tiêu tốn năng lượng trong quá trình này.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![So sánh mức tiêu thụ năng lượng của Ethereum trước và sau The Merge, sử dụng Tháp Eiffel (cao 330 mét) ở bên trái để tượng trưng cho mức tiêu thụ năng lượng cao trước The Merge, và một nhân vật Lego nhỏ cao 4 cm ở bên phải để thể hiện sự sụt giảm đáng kể về mức sử dụng năng lượng sau The Merge](energy_consumption_pre_post_merge.png)
 
 CCRI ước tính rằng The Merge đã giảm mức tiêu thụ điện năng hàng năm của Ethereum hơn **99,988%**. Tương tự như vậy, lượng khí thải carbon của Ethereum đã giảm khoảng **99,992%** (từ 11.016.000 xuống còn 870 tấn CO2e). Để dễ hình dung, việc giảm lượng khí thải giống như việc đi từ chiều cao của Tháp Eiffel xuống một mô hình đồ chơi bằng nhựa nhỏ, như được minh họa trong hình trên. Kết quả là, chi phí môi trường để bảo mật mạng lưới đã giảm đáng kể. Đồng thời, tính bảo mật của mạng lưới được cho là đã được cải thiện.
 
@@ -83,3 +83,5 @@ Các nền tảng tài trợ hàng hóa công cộng gốc Web3 như [Gitcoin](h
 
 - [Chuỗi Beacon](/roadmap/beacon-chain)
 - [The Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

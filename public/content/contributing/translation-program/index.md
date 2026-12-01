@@ -1,36 +1,44 @@
 ---
 title: Translation Program
 lang: en
-description: Information about the ethereum.org Translation Program
+description: Help translate Ethereum by reviewing terms in your language on ETHGlossary. The terms you approve are the ones ethereum.org uses.
 ---
 
-The Translation Program is a collaborative effort to translate ethereum.org into different languages in order to make the website more accessible to billions of non-English speakers around the world.
+Ethereum should read naturally in every language. The best way to help right now is [ETHGlossary](https://glossary.ethereum.org/), a shared, community-reviewed glossary of Ethereum terms in 24 languages.
+
+**The terms you approve are the terms ethereum.org uses in your language.** Wallets, apps and documentation teams can use them too, through the glossary's open API.
+
+<ButtonLink href="https://glossary.ethereum.org/translations">
+  Review terms in your language
+</ButtonLink>
 
 ![](./enterprise-eth.png)
 
-## Help us translate {#help-us-translate}
+## How it works {#how-it-works}
 
-The ethereum.org Translation Program is open and anyone can contribute!
+1. **Pick your language.** Every language has the same set of Ethereum terms, each with a draft translation.
+2. **Review a term.** Approve it, propose a better alternative, or add context on how it is used in your community.
+3. **It ships.** Reviewed terms guide ethereum.org's translations and are published through the ETHGlossary API.
 
-1. You will need to log in to your Crowdin account or sign up.
-2. Select the language you want to contribute to.
-3. Before starting, please check out the [How to translate](/contributing/translation-program/how-to-translate/) guide to learn how to use Crowdin, and the [Translation Style Guide](/contributing/translation-program/translators-guide/) for tips and best practices.
-4. Machine translations will not be approved.
-5. All translations are reviewed before being added to the site, so there will be a short delay before your translations go live.
+There is no commitment. Reviewing a single term takes a couple of minutes.
 
-_Join the [ethereum.org Discord](https://discord.gg/ethereum-org) to collaborate on translations, ask questions, share feedback and ideas, or join a translation group._
+**Languages:** Arabic, Bengali, Chinese (Simplified and Traditional), Czech, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Marathi, Polish, Portuguese (Brazil), Russian, Spanish, Swahili, Tamil, Telugu, Turkish, Ukrainian, Urdu and Vietnamese.
 
-<ButtonLink href="https://crowdin.com/project/ethereum-org/">
-  Start translating
-</ButtonLink>
+## Program status {#program-status}
+
+Full-page translation through Crowdin is paused, and we are not accepting new translation submissions there. Reviewing terms on [ETHGlossary](https://glossary.ethereum.org/) is how to contribute in the meantime.
+
+We are deeply grateful to the thousands of community translators who made ethereum.org available in dozens of languages over the years—their work remains live on the site, and their recognition on the [acknowledgements](/contributing/translation-program/acknowledgements/) and [contributors](/contributing/translation-program/contributors/) pages stays in place.
+
+If you spot an error in an existing translation, please [open an issue on GitHub](https://github.com/ethereum/ethereum-org-website/issues/new/choose).
+
+_Join the [ethereum.org Discord](/discord/) to ask questions or share feedback._
 
 ## About the Translation Program {#about-us}
 
 The [Ethereum](/) community aims to be global and inclusive, yet much of its content only caters to English speakers, leaving out the world's 6 billion non-English speakers. For ethereum.org to act as the portal into Ethereum for the worldwide community, we believe providing non-English speakers with Ethereum content in their native languages is essential.
 
-The ethereum.org Translation Program aims to make Ethereum accessible to everyone by translating ethereum.org and other Ethereum content into as many languages as possible.
-
-Read more about the ethereum.org Translation Program [mission and vision](/contributing/translation-program/mission-and-vision).
+The ethereum.org Translation Program aimed to make Ethereum accessible to everyone by translating ethereum.org and other Ethereum content into as many languages as possible.
 
 ### Our progress so far {#our-progress}
 
@@ -42,7 +50,7 @@ Read more about the ethereum.org Translation Program [mission and vision](/contr
 
 ### Acknowledgements {#acknowledgements}
 
-Ethereum.org is translated by thousands of community members and they are the key part of the Translation Program.
+Ethereum.org has been translated by thousands of community members, and they are the key part of the Translation Program.
 We want to acknowledge our translators and support them on their career paths. Here are some of our translator acknowledgements:
 
 #### Certificate {#certificate}
@@ -61,28 +69,23 @@ Public acknowledgements of our top translators using [leaderboards](/contributin
 
 In the past, we have retroactively rewarded our most active contributors with tickets to Ethereum conferences like [Devcon](https://devcon.org/en/) and [Devconnect](https://devconnect.org/), as well as exclusive ethereum.org merch.
 
-We're constantly thinking of new and innovative ways to reward our contributors, so stay tuned!
-
 ### Guides and resources {#guides-and-resources}
 
-If you are contributing to the Translation Program or thinking about getting involved, you should check out the translation guides below:
+These reference materials remain available for translation communities and projects running their own programs:
 
 - [Translation Style Guide](/contributing/translation-program/translators-guide/) _– instructions and tips for ethereum.org translators_
-- [Translation FAQs](/contributing/translation-program/faq/) _– frequently asked questions and answers about the ethereum.org Translation Program_
-- [Crowdin online editor guide](https://support.crowdin.com/online-editor/) _– an in-depth guide to using the Crowdin online editor and some of Crowdin's advanced features_
 
 For other useful translation tools, translator communities and Translation Program blog posts, please visit the [Resources page](/contributing/translation-program/resources/).
 
 ## Get in touch {#get-in-touch}
 
-Do you have any questions? Or want to collaborate with our team and other translators? Please post in the #translations channel of our [ethereum.org Discord server](https://discord.gg/ethereum-org)
+Do you have any questions? Or want to collaborate with our team and other translators? Please post in the #translations channel of our [ethereum.org Discord server](/discord/)
 
 You can also reach out to us at translations@ethereum.org
 
 ## Starting your own translation program {#starting-a-translation-program}
 
-We are dedicated to translating Ethereum content into as many languages as possible and making educational content available to everyone.
-In line with our focus on translations, we want to help other Ethereum projects organize, manage, and improve their own translation efforts.
+Making educational content available to everyone remains a priority for ethereum.org, and we want to help other Ethereum projects organize, manage, and improve their own translation efforts.
 
 For this reason, we have created a [Translation Program playbook](/contributing/translation-program/playbook/) that contains some tips and best practices we have picked up in the process of translating ethereum.org.
 

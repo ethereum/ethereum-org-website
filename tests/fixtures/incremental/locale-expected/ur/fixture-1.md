@@ -1,6 +1,6 @@
 ---
 title: "اوپن سورس لائسنسنگ کو سمجھنا"
-description: "مفت سافٹ ویئر لائسنسز اور باہمی ترقی کے لیے ایک عملی گائیڈ"
+description: "اوپن سورس لائسنسز، تعمیل، اور تعاون کے لیے ایک جامع گائیڈ"
 image: /images/open-source/hero-licensing-v2.png
 alt: "مختلف لائسنس کی اقسام کو ظاہر کرنے والا خاکہ"
 template: tutorial
@@ -47,6 +47,7 @@ _واضح لائسنسنگ کے بغیر_، ہر پروجیکٹ کو حسب ضر
 فری سافٹ ویئر میں لفظ "فری" سے مراد آزادی ہے، قیمت نہیں۔ ملکیتی سافٹ ویئر مفت ہو سکتا ہے، اور فری سافٹ ویئر تجارتی طور پر فروخت کیا جا سکتا ہے۔ تفصیلی وضاحت کے لیے [GNU philosophy](https://www.gnu.org/philosophy/free-sw.html) دیکھیں۔
 
 </InfoBanner>
+
 ## لائسنس کا انتخاب کرنا {#choosing-a-license}
 
 ### کاپی لیفٹ لائسنسز {#copyleft-licenses}
@@ -83,11 +84,30 @@ contract ProjectRegistry {
 کاپی لیفٹ کی تعمیل کے بارے میں عام سوالات کے لیے <a href="https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility">GPL FAQ</a> دیکھیں۔
 
 </ExpandableCard>
+
 ### اجازت دینے والے لائسنس {#permissive-licenses}
 
 `MIT` اور `Apache-2.0` جیسے اجازت دینے والے لائسنس ملکیتی ماخوذات کی اجازت دیتے ہیں۔ `BSD-2-Clause` کم سے کم پابندیوں کے ساتھ ایک اور مقبول اجازت دینے والا آپشن ہے۔
 
 ```python
+# مثال: ڈسک سے پروجیکٹ کا لائسنس لوڈ کرنا
+def read_license(path: str) -> str:
+  """LICENSE فائل کے مندرجات کو پڑھیں اور واپس کریں۔"""
+  with open(path, "r") as f:
+    return f.read()
+
+# چیک کریں کہ آیا لائسنس پرمیسیو ہے
+def is_permissive(license_text: str) -> bool:
+  permissive_keywords = ["MIT", "Apache", "BSD"]
+  return any(kw in license_text for kw in permissive_keywords)
+```
+
+اجازت دینے والے لائسنسز کا بنیادی فائدہ زیادہ سے زیادہ اپنانا ہے۔ کمپنیوں کے اجازت دینے والے لائسنس یافتہ پروجیکٹس کو استعمال کرنے اور ان میں حصہ ڈالنے کا زیادہ امکان ہوتا ہے کیونکہ اس بات پر کوئی پابندی نہیں ہوتی کہ کوڈ کو کس طرح استعمال کیا جا سکتا ہے۔
+
+آپ کسی بھی ہوسٹنگ پلیٹ فارم پر [GitHub Repositories](https://github.com/new) کا استعمال کرتے ہوئے پروجیکٹس تعینات کر سکتے ہیں، اور [<span dir="ltr">SPDX</span>](https://spdx.org/) کے ساتھ تعمیل کی تصدیق کر سکتے ہیں۔
+
+پروڈکشن میں تعینات کرنے سے پہلے سمارٹ کنٹریکٹس کو ٹیسٹ کرنے کے لیے [<span dir="ltr">Holesky</span>](https://holesky.dev/) پر [بلاک ایکسپلورر](https://eth.blockscout.com/) کے ساتھ [<span dir="ltr">Remix</span>](https://remix.ethereum.org/) کا استعمال کریں۔
+
 ### موازنہ جدول {#comparison-table}
 
 | لائسنس | قسم | ماخوذ کام | پیٹنٹ گرانٹ |
@@ -99,6 +119,61 @@ contract ProjectRegistry {
 | <span dir="ltr">Apache-2.0</span> | اجازت دینے والا | کوئی بھی لائسنس | ہاں |
 | <span dir="ltr">BSD-2-Clause</span> | اجازت دینے والا | کوئی بھی لائسنس | نہیں |
 | <span dir="ltr">MPL-2.0</span> | فائل لیول کاپی لیفٹ | تبدیل شدہ فائلیں <span dir="ltr">MPL</span> ہونی چاہئیں | ہاں |
+
+## تعمیل اور آڈیٹنگ {#compliance-and-auditing}
+
+اوپن سورس سافٹ ویئر استعمال کرنے والی تنظیموں کو اپنے انحصار کو ٹریک کرنا چاہیے اور لائسنس کی تعمیل کو یقینی بنانا چاہیے<sup>1</sup>۔ [FOSSA](https://fossa.com/) اور [Snyk](https://snyk.io/) جیسے ٹولز اس عمل کو خودکار بنا سکتے ہیں۔
+
+<CardGrid>
+  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
+  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
+</CardGrid>
+
+### لائسنس اسکیننگ {#license-scanning}
+
+خودکار لائسنس اسکیننگ ہر <span dir="ltr">CI/CD</span> پائپ لائن کا حصہ ہونی چاہیے۔ یہ غیر مطابقت پذیر لائسنسوں کو آپ کے انحصار کے درخت (dependency tree) میں داخل ہونے سے پہلے ہی پکڑ لیتی ہے۔
+
+```bash
+# اپنے پروجیکٹ پر لائسنس اسکین چلائیں
+npx license-checker --production --json > licenses.json
+
+# پروڈکشن ڈیپینڈینسیز میں کاپی لیفٹ لائسنسز کی جانچ کریں
+npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
+```
+
+انحصار کو اپ ڈیٹ رکھنے اور لائسنس کی تبدیلیوں کی نگرانی کے لیے <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> استعمال کرنے پر غور کریں۔
+
+```json
+{
+  "license-scan": {
+    "production": true,
+    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
+  }
+}
+```
+
+### SBOM جنریشن {#sbom-generation}
+
+ایک سافٹ ویئر بل آف میٹریلز (<span dir="ltr">SBOM</span>) آپ کے سافٹ ویئر کے تمام اجزاء کی فہرست بناتا ہے۔ <span dir="ltr">SBOM</span> تیار کرنا ریگولیٹری تعمیل کے لیے تیزی سے ضروری ہوتا جا رہا ہے، خاص طور پر سیکیورٹی کے لحاظ سے حساس صنعتوں میں۔
+
+<YouTube id="spec-fixture-002" />
+
+### کلیدی اصطلاحات {#key-terms}
+
+<GlossaryDefinition term="open-source" />
+
+<GlossaryDefinition term="copyleft" />
+
+لائسنسنگ کے بارے میں <strong>باخبر فیصلے</strong> کرنے کے لیے ان اصطلاحات کو سمجھنا <em>ضروری</em> ہے۔
+
+<Alert variant="info">
+<Emoji text="📋" />
+<div>
+
+اضافی تعریفوں کے لیے مکمل [اصطلاحات کی فرہنگ](/glossary/) کا جائزہ لیں۔ یہ وسیلہ کمیونٹی کے ذریعے برقرار رکھا جاتا ہے اور اسے باقاعدگی سے اپ ڈیٹ کیا جاتا ہے۔
+
+</div>
+</Alert>
 
 ## کمیونٹی کا تعاون {#community-collaboration}
 
@@ -141,63 +216,9 @@ contract ProjectRegistry {
 
 <QuizWidget quizKey="oss-licensing-v2" />
 
-
 ## دوہرا لائسنسنگ {#dual-licensing}
 
 کچھ پروجیکٹس بیک وقت دو لائسنسوں کے تحت اپنا کوڈ پیش کرتے ہیں۔ یہ تجارتی صارفین کو ملکیتی لائسنس خریدنے کی اجازت دیتا ہے جبکہ اوپن سورس ورژن کو کاپی لیفٹ شرائط کے تحت دستیاب رکھتا ہے۔ [Qt](https://www.qt.io/licensing/) اور [MySQL](https://www.mysql.com/about/legal/licensing/) جیسے پروجیکٹس اس ماڈل کا استعمال کرتے ہیں۔
-## تعمیل اور آڈیٹنگ {#compliance-and-auditing}
-
-اوپن سورس سافٹ ویئر استعمال کرنے والی تنظیموں کو اپنے انحصار کو ٹریک کرنا چاہیے اور لائسنس کی تعمیل کو یقینی بنانا چاہیے<sup>1</sup>۔ [FOSSA](https://fossa.com/) اور [Snyk](https://snyk.io/) جیسے ٹولز اس عمل کو خودکار بنا سکتے ہیں۔
-
-<CardGrid>
-  <Card title="License Audit" description="Scan your project for license conflicts" href="/tools/license-audit/" />
-  <Card title="SBOM Generator" description="Create a software bill of materials" href="/tools/sbom/" />
-</CardGrid>
-
-### لائسنس اسکیننگ {#license-scanning}
-
-خودکار لائسنس اسکیننگ ہر <span dir="ltr">CI/CD</span> پائپ لائن کا حصہ ہونی چاہیے۔ یہ غیر مطابقت پذیر لائسنسوں کو آپ کے انحصار کے درخت (dependency tree) میں داخل ہونے سے پہلے پکڑ لیتی ہے۔
-
-```bash
-# اپنے پروجیکٹ پر لائسنس اسکین چلائیں
-npx license-checker --production --json > licenses.json
-
-# پروڈکشن کے انحصار میں کاپی لیفٹ لائسنس چیک کریں
-npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
-```
-
-انحصار کو اپ ڈیٹ رکھنے اور لائسنس کی تبدیلیوں کی نگرانی کے لیے <a href="https://docs.github.com/en/code-security/dependabot" target="_blank">Dependabot</a> استعمال کرنے پر غور کریں۔
-
-```json
-{
-  "license-scan": {
-    "production": true,
-    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause"]
-  }
-}
-```
-### SBOM جنریشن {#sbom-generation}
-
-ایک سافٹ ویئر بل آف میٹریلز (<span dir="ltr">SBOM</span>) آپ کے سافٹ ویئر کے تمام اجزاء کی فہرست بناتا ہے۔ <span dir="ltr">SBOM</span> تیار کرنا ریگولیٹری تعمیل کے لیے تیزی سے ضروری ہوتا جا رہا ہے، خاص طور پر سیکیورٹی کے لحاظ سے حساس صنعتوں میں۔
-
-<YouTube id="spec-fixture-002" />
-
-### کلیدی اصطلاحات {#key-terms}
-
-<GlossaryDefinition term="open-source" />
-
-<GlossaryDefinition term="copyleft" />
-
-لائسنسنگ کے بارے میں <strong>باخبر فیصلے</strong> کرنے کے لیے ان اصطلاحات کو سمجھنا <em>ضروری</em> ہے۔
-
-<Alert variant="info">
-<Emoji text="📋" />
-<div>
-
-اضافی تعریفوں کے لیے مکمل [اصطلاحات کی فرہنگ](/glossary/) کا جائزہ لیں۔ یہ وسیلہ کمیونٹی کے ذریعے برقرار رکھا جاتا ہے اور اسے باقاعدگی سے اپ ڈیٹ کیا جاتا ہے۔
-
-</div>
-</Alert>
 
 ## مزید مطالعہ {#further-reading}
 

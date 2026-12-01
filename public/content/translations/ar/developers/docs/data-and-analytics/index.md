@@ -1,6 +1,6 @@
 ---
 title: "البيانات والتحليلات"
-description: "كيفية الحصول على التحليلات والبيانات على السلسلة لاستخدامها في تطبيقاتك اللامركزية (dapps)"
+description: "كيفية الحصول على بيانات على السلسلة لـ ⁦dapp⁩ الخاص بك: المفهرسات، والرسومات البيانية الفرعية، ومستكشفات الكتل، ومنصات تحليلات ⁦SQL⁩، و⁦APIs⁩ للاستعلام عن بيانات إيثيريوم وتحليلها."
 lang: ar
 ---
 
@@ -60,22 +60,30 @@ lang: ar
 
 للبدء، قم بزيارة [الوثائق](https://docs.codex.io)، أو جرب [المستكشف](https://docs.codex.io/explore)، أو قم بالتسجيل في [لوحة المعلومات](https://dashboard.codex.io/signup).
 
+
+[Mobula](https://mobula.io/) هي واجهة برمجة تطبيقات (API) لبيانات الكريبتو عالية الأداء توفر بيانات السوق في الوقت الفعلي والتاريخية، والبيانات الوصفية للرموز المميزة، ومحافظ الأصول، والتحليلات على السلسلة عبر أكثر من <span dir="ltr">90+</span> سلسلة كتل. يمكن للمطورين الوصول إلى نقاط نهاية REST و GraphQL لأسعار الرموز المميزة، والقيمة السوقية، وأحجام التداول، وبيانات السيولة، وأرصدة المحافظ متعددة السلاسل دون تشغيل بنيتهم التحتية الخاصة. تقدم Mobula خططًا مجانية (<span dir="ltr">100K</span> طلب/شهر) ومدفوعة لتطبيقات الإنتاج.
+
+للبدء، قم بزيارة [الوثائق](https://docs.mobula.io)، أو استكشف [مرجع API](https://docs.mobula.io/reference/)، أو قم بالتسجيل في [لوحة المعلومات](https://mobula.io/).
 ## لغة استعلام EVM {#evm-query-language}
 
 لغة استعلام EVM (EQL) هي لغة تشبه SQL مصممة للاستعلام عن سلاسل EVM (آلة إيثيريوم الافتراضية). الهدف النهائي لـ EQL هو دعم الاستعلامات العلائقية المعقدة على المواطنين من الدرجة الأولى في سلسلة EVM (الكتل، والحسابات، والمعاملات) مع تزويد المطورين والباحثين ببنية مريحة للاستخدام اليومي. باستخدام EQL، يمكن للمطورين جلب بيانات سلسلة الكتل باستخدام بنية مألوفة تشبه SQL والقضاء على الحاجة إلى التعليمات البرمجية المعيارية المعقدة. تدعم EQL طلبات بيانات سلسلة الكتل القياسية (على سبيل المثال، استرداد الرقم الفريد (nonce) والرصيد لحساب على إيثيريوم أو جلب حجم الكتلة الحالي والطابع الزمني) وتضيف باستمرار دعمًا للطلبات ومجموعات الميزات الأكثر تعقيدًا.
 
-## قراءة إضافية {#further-reading}
 
-- [استكشاف بيانات الكريبتو 1: معماريات تدفق البيانات](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
+[Envio](https://envio.dev/) هو إطار عمل للفهرسة يحول الأحداث على السلسلة إلى واجهة برمجة تطبيقات (API) من نوع GraphQL قابلة للاستعلام. وهو يدعم إيثيريوم وأي سلسلة متوافقة مع EVM. يكتب المطورون معالجات الأحداث بلغة TypeScript أو JavaScript أو ReScript لتقديم بيانات في الوقت الفعلي وتاريخية، مع دعم إعادة التنظيم، والفهرسة متعددة السلاسل، والاستضافة المدارة على Envio Cloud أو الاستضافة الذاتية.
+
+للبدء، اتبع [دليل البدء السريع لـ HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) لإنشاء ونشر والاستعلام عن مفهرس.
+## قراءات إضافية {#further-reading}
+
+- [استكشاف بيانات الكريبتو 1: بنيات تدفق البيانات](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [نظرة عامة على شبكة Graph](https://thegraph.com/docs/en/about/)
-- [ساحة لعب استعلامات Graph](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
-- [أمثلة على أكواد API على Etherscan](https://etherscan.io/apis#contracts)
+- [مستكشف Graph](https://thegraph.com/explorer)
+- [أمثلة على التعليمات البرمجية لـ API على Etherscan](https://etherscan.io/apis#contracts)
 - [وثائق API على Blockscout](https://docs.blockscout.com/devs/apis)
 - [مستكشف سلسلة المنارة Beaconcha.in](https://beaconcha.in)
 - [أساسيات Dune](https://docs.dune.com/#dune-basics)
 - [دليل البدء السريع لإيثيريوم من SubQuery](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
 - [نظرة عامة على شبكة SQD](https://docs.sqd.dev/)
-- [لغة استعلام EVM](https://eql.sh/blog/alpha-release-notes)
+- [لغة استعلام EVM](https://web.archive.org/web/20250719151453/https://www.eql.sh/blog/alpha-release-notes)
 
 ## برامج تعليمية: البيانات والتحليلات / SQL على إيثيريوم {#tutorials}
 

@@ -27,6 +27,7 @@ You should understand the basic concepts of Ethereum so you can make sense of th
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Also available in Chinese, Korean, Russian, and Japanese
 - [Ethplorer](https://ethplorer.io/) - A block explorer with a focus on tokens. Also available in Chinese, Spanish, French, Turkish, Russian, Korean and Vietnamese
+- [Ethscanner](https://ethscanner.io/) - By Routescan. Contributes verified contracts to the Verifier Alliance's open dataset and shows cross-chain transactions
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -86,7 +87,7 @@ Block explorers have become a common place for people to track the progress of t
 - To - The address of the recipient or smart contract that the transaction interacts with
 - Tokens transferred - A list of tokens that were transferred as part of the transaction
 - Value - The total ETH value being transferred
-- Transaction fee - The amount paid to the validator to process the transaction (calculated by gas price\*gas used)
+- Transaction fee - The total fee paid for the transaction (calculated by gas price\*gas used). The base fee part is burned, and only the priority fee (tip) goes to the validator
 
 **Advanced data**
 

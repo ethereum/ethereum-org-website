@@ -1,7 +1,7 @@
 ---
-title: Comment organiser un événement Ethereum
-metaTitle: Organiser un événement Ethereum
-description: Comment organiser un événement Ethereum
+title: "Comment organiser un événement Ethereum"
+metaTitle: "Organiser un événement Ethereum"
+description: "Comment organiser un événement Ethereum"
 lang: fr
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ Une fois que vous avez exploité le soutien local, élargissez votre portée aux
 
 #### Formes alternatives de financement de votre événement {#alternative-forms-of-funding-your-event}
 
-Les subventions sont une autre source de financement potentielle que de nombreux organisateurs négligent. Des programmes comme l'[Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) de la Fondation Ethereum et [d'autres initiatives de subventions](https://ethereum.org/community/grants/#ethereum-grants) existent pour soutenir les événements axés sur la communauté.
+Les subventions sont une autre source de financement potentielle que de nombreux organisateurs négligent. Des programmes comme l'[Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) de la Fondation Ethereum et [d'autres initiatives de subventions](/community/grants/) existent pour soutenir les événements axés sur la communauté.
 
 Au-delà des parrainages financiers, envisagez des partenariats en nature, en particulier pour la nourriture et les boissons. Les marques qui s'alignent sur la culture locale ou la communauté technologique peuvent être d'excellents partenaires pour votre événement. Les marques de café, les entreprises de boissons ou même les pizzerias locales pourraient être disposées à fournir des produits en échange d'une visibilité lors de l'événement. Ces collaborations peuvent aider à réduire les coûts tout en améliorant l'expérience des participants.
 
@@ -204,11 +204,9 @@ La clé est de maintenir la dynamique. Continuez à vous engager avec votre comm
 
 Un grand merci à tous ceux qui ont contribué à cet article en partageant leurs idées : Slavo Fabisik d'ETHBratislava ; Lola d'ETH Kipu et ETH Latam ; Tanja Mladenovic d'ETH Belgrade, Juan David d'Ethereum Bogota ; Monika Zając d'ETHWarsaw ; Raffaele Orefice de NapulETH ; Xiao Wu(Ling) d'ETH Riyadh ; Marco d'urbe.eth ; Caolán Walsh d'ETH Dublin ; Alex Males d'ETHCluj ; et Stanko Devic d'ETH Slovenia.
 
-## Ressources {#resources}
-
 Podcast : Comment organiser et promouvoir un événement ETH de A à Z :
 
-- [L'étude de cas ETHWarsaw, par Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [L'étude de cas d'ETHWarsaw, par Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 Espace Twitter :
 
@@ -216,4 +214,4 @@ Espace Twitter :
 
 Articles :
 
-- [Construire ETHKL, par Danny H.](https://sekto.tech/ethkl24)
+

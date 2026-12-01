@@ -1,7 +1,7 @@
 ---
-title: 如何使用錢包
-metaTitle: 如何使用以太坊錢包 | 逐步指南
-description: 說明如何發送、接收代幣以及連接至 Web3 專案的指南。
+title: "如何使用錢包"
+metaTitle: "如何使用以太坊錢包 | 逐步指南"
+description: "說明如何發送、接收代幣以及連接至 Web3 專案的指南。"
 lang: zh-tw
 ---
 
@@ -37,7 +37,7 @@ lang: zh-tw
 3. 輸入接收地址或用相機掃描 QR 碼，這樣你就不必手動輸入地址。
 4. 點擊錢包中的「發送」按鈕（或類似字眼的替代選項）。
 
-![Send field for crypto address](./send.png)
+![加密貨幣地址的發送欄位](./send.png)
 <br/>
 
 5. 許多資產（如 DAI 或 USDC）存在於多個網路上。轉帳加密貨幣代幣時，請確保接收者使用的網路與你相同，因為它們不可互換。
@@ -52,14 +52,14 @@ lang: zh-tw
 2. 如果專案的登陸頁面只是專案的靜態描述，你應該能夠點擊選單中的「開啟應用程式」按鈕，這將引導你進入實際的網路應用程式。
 3. 進入應用程式後，點擊「連接」。
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![允許使用者使用錢包連接到網站的按鈕](./connect1.png)
 
 4. 從提供的選項清單中選擇你的錢包。如果你看不到你的錢包，它可能隱藏在「WalletConnect」選項下。
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![從清單中選擇要連接的錢包](./connect2.png)
 
 5. 在你的錢包中確認簽章請求以建立連接。**簽署此訊息不應要求花費任何 ETH**。
-6. 就是這樣！開始使用應用程式吧。你可以在我們的[去中心化應用程式 (dapp) 頁面](/apps/#explore)上找到一些有趣的專案。
+6. 就是這樣！開始使用應用程式吧。你可以在我們的[去中心化應用程式 (dapp) 頁面](/apps/)上找到一些有趣的專案。
    <br />
 
 <Alert variant="update">

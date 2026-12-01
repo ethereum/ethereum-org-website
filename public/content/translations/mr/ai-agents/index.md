@@ -1,11 +1,11 @@
 ---
 title: "एआय एजंट"
 metaTitle: "एआय एजंट | इथेरियमवरील एआय एजंट"
-description: "इथेरियमवरील एआय एजंट्सचा आढावा"
+description: "इथेरियमवर एआय एजंट म्हणजे काय? स्वायत्त एजंट मालमत्ता कशी धारण करतात, व्यापार कसा करतात, विकेंद्रित वित्त (DeFi) कसे वापरतात आणि एकमेकांना ऑनचेन पेमेंट कसे करतात, तसेच कोणत्या धोक्यांकडे लक्ष दिले पाहिजे याबद्दल जाणून घ्या."
 lang: mr
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "टर्मिनल टेबलवर जमलेले लोक"
 summaryPoints:
   - "एआय जे ब्लॉकचेनशी संवाद साधते आणि स्वतंत्रपणे व्यापार करते"

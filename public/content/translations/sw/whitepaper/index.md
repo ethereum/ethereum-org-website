@@ -13,19 +13,19 @@ _Ingawa una umri wa miaka kadhaa, tunadumisha waraka asili hapa chini kwa sababu
 
 ## Jukwaa la Kizazi Kijacho la Mkataba Mahiri na Programu Tumizi Iliyogatuliwa {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Uundaji wa Bitcoin uliofanywa na Satoshi Nakamoto mnamo 2009 mara nyingi umesifiwa kama maendeleo makubwa katika pesa na sarafu, ukiwa mfano wa kwanza wa rasilimali ya dijitali ambayo kwa wakati mmoja haina dhamana au "[thamani ya asili](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" na haina mtoaji au mdhibiti aliyewekwa kati. Hata hivyo, sehemu nyingine, ambayo inaweza kusemwa kuwa muhimu zaidi, ya jaribio la Bitcoin ni teknolojia ya msingi ya mnyororo wa vitalu kama zana ya mwafaka uliosambazwa, na umakini unaanza kuhamia kwa kasi kwenye kipengele hiki kingine cha Bitcoin. Matumizi mbadala yanayotajwa mara kwa mara ya teknolojia ya mnyororo wa vitalu yanajumuisha kutumia rasilimali za dijitali zilizo kwenye mnyororo wa vitalu kuwakilisha sarafu maalum na zana za kifedha ("[sarafu za rangi](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), umiliki wa kifaa halisi cha msingi ("[mali mahiri](https://en.bitcoin.it/wiki/Smart_Property)"), rasilimali zisizoweza kubadilishana kama vile majina ya kikoa ("[Namecoin](http://namecoin.org)"), pamoja na programu tumizi ngumu zaidi zinazohusisha kuwa na rasilimali za dijitali zinazodhibitiwa moja kwa moja na kipande cha msimbo kinachotekeleza sheria za kiholela ("[mikataba mahiri](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)") au hata "[mashirika yanayojitegemea yaliyogatuliwa](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAOs) yanayotegemea mnyororo wa vitalu. Kile ambacho Ethereum inakusudia kutoa ni mnyororo wa vitalu wenye lugha ya programu iliyokamilika ya Turing iliyojengewa ndani inayoweza kutumika kuunda "mikataba" inayoweza kutumika kusimba vitendaji vya kiholela vya mpito wa hali, kuruhusu watumiaji kuunda mfumo wowote kati ya iliyoelezwa hapo juu, pamoja na mingine mingi ambayo bado hatujafikiria, kwa kuandika tu mantiki katika mistari michache ya msimbo.
+Uundaji wa Bitcoin uliofanywa na Satoshi Nakamoto mnamo 2009 mara nyingi umesifiwa kama maendeleo makubwa katika pesa na sarafu, ukiwa mfano wa kwanza wa rasilimali ya dijitali ambayo kwa wakati mmoja haina dhamana au "[thamani ya asili](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" na haina mtoaji au mdhibiti aliyewekwa kati. Hata hivyo, sehemu nyingine, ambayo inaweza kusemwa kuwa muhimu zaidi, ya jaribio la Bitcoin ni teknolojia ya msingi ya mnyororo wa vitalu kama zana ya mwafaka uliosambazwa, na umakini unaanza kuhamia kwa kasi kwenye kipengele hiki kingine cha Bitcoin. Matumizi mbadala yanayotajwa mara kwa mara ya teknolojia ya mnyororo wa vitalu yanajumuisha kutumia rasilimali za dijitali zilizo kwenye mnyororo wa vitalu kuwakilisha sarafu maalum na zana za kifedha ("[sarafu za rangi](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), umiliki wa kifaa halisi cha msingi ("[mali mahiri](https://en.bitcoin.it/wiki/Smart_Property)"), rasilimali zisizoweza kubadilishana kama vile majina ya kikoa ("[Namecoin](http://namecoin.org)"), pamoja na programu tumizi ngumu zaidi zinazohusisha kuwa na rasilimali za dijitali zinazodhibitiwa moja kwa moja na kipande cha msimbo kinachotekeleza sheria za kiholela ("[mikataba mahiri](https://nakamotoinstitute.org/smart-contracts/)") au hata "[mashirika yanayojitegemea yaliyogatuliwa](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAOs) yanayotegemea mnyororo wa vitalu. Kile ambacho Ethereum inakusudia kutoa ni mnyororo wa vitalu wenye lugha ya programu iliyokamilika ya Turing iliyojengewa ndani inayoweza kutumika kuunda "mikataba" inayoweza kutumika kusimba vitendaji vya kiholela vya mpito wa hali, kuruhusu watumiaji kuunda mfumo wowote kati ya iliyoelezwa hapo juu, pamoja na mingine mingi ambayo bado hatujafikiria, kwa kuandika tu mantiki katika mistari michache ya msimbo.
 
 ## Utangulizi wa Bitcoin na Dhana Zilizopo {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Historia {#history}
 
-Dhana ya sarafu ya dijitali iliyogatuliwa, pamoja na programu mbadala kama vile sajili za mali, imekuwepo kwa miongo kadhaa. Itifaki za pesa za kielektroniki zisizojulikana za miaka ya 1980 na 1990, zikitegemea zaidi msingi wa kriptografia unaojulikana kama Chaumian blinding, zilitoa sarafu yenye kiwango cha juu cha faragha, lakini itifaki hizo kwa kiasi kikubwa zilishindwa kupata umaarufu kwa sababu ya kutegemea mpatanishi aliyewekwa kati. Mnamo 1998, [b-money](http://www.weidai.com/bmoney.txt) ya Wei Dai ikawa pendekezo la kwanza kuanzisha wazo la kuunda pesa kupitia kutatua mafumbo ya kimahesabu pamoja na mwafaka uliogatuliwa, lakini pendekezo hilo lilikuwa na maelezo machache kuhusu jinsi mwafaka uliogatuliwa ungeweza kutekelezwa kiuhalisia. Mnamo 2005, Hal Finney alianzisha dhana ya "[uthibitisho wa kazi unaoweza kutumika tena](https://nakamotoinstitute.org/finney/rpow/)", mfumo ambao unatumia mawazo kutoka kwa b-money pamoja na mafumbo magumu ya kimahesabu ya Hashcash ya Adam Back ili kuunda dhana ya sarafu-fiche, lakini kwa mara nyingine tena ilishindwa kufikia lengo kwa kutegemea kompyuta inayoaminika kama mfumo wa nyuma. Mnamo 2009, sarafu iliyogatuliwa ilitekelezwa kwa vitendo kwa mara ya kwanza na Satoshi Nakamoto, ikichanganya misingi iliyothibitishwa ya kusimamia umiliki kupitia kriptografia ya ufunguo wa umma na algoriti ya mwafaka ya kufuatilia nani anamiliki sarafu, inayojulikana kama "Uthibitisho wa Kazi (PoW)".
+Dhana ya sarafu ya dijitali iliyogatuliwa, pamoja na programu mbadala kama vile sajili za mali, imekuwepo kwa miongo kadhaa. Itifaki za pesa za kielektroniki zisizojulikana za miaka ya 1980 na 1990, zikitegemea zaidi msingi wa kriptografia unaojulikana kama Chaumian blinding, zilitoa sarafu yenye kiwango cha juu cha faragha, lakini itifaki hizo kwa kiasi kikubwa zilishindwa kupata umaarufu kwa sababu ya kutegemea mpatanishi aliyewekwa kati. Mnamo 1998, [b-money](https://nakamotoinstitute.org/b-money/) ya Wei Dai ikawa pendekezo la kwanza kuanzisha wazo la kuunda pesa kupitia kutatua mafumbo ya kimahesabu pamoja na mwafaka uliogatuliwa, lakini pendekezo hilo lilikuwa na maelezo machache kuhusu jinsi mwafaka uliogatuliwa ungeweza kutekelezwa kiuhalisia. Mnamo 2005, Hal Finney alianzisha dhana ya "[uthibitisho wa kazi unaoweza kutumika tena](https://nakamotoinstitute.org/finney/rpow/)", mfumo ambao unatumia mawazo kutoka kwa b-money pamoja na mafumbo magumu ya kimahesabu ya Hashcash ya Adam Back ili kuunda dhana ya sarafu-fiche, lakini kwa mara nyingine tena ilishindwa kufikia lengo kwa kutegemea kompyuta inayoaminika kama mfumo wa nyuma. Mnamo 2009, sarafu iliyogatuliwa ilitekelezwa kwa vitendo kwa mara ya kwanza na Satoshi Nakamoto, ikichanganya misingi iliyothibitishwa ya kusimamia umiliki kupitia kriptografia ya ufunguo wa umma na algoriti ya mwafaka ya kufuatilia nani anamiliki sarafu, inayojulikana kama "Uthibitisho wa Kazi (PoW)".
 
 Utaratibu ulio nyuma ya Uthibitisho wa Kazi (PoW) ulikuwa mafanikio makubwa katika nyanja hii kwa sababu ulitatua matatizo mawili kwa wakati mmoja. Kwanza, ulitoa algoriti rahisi na yenye ufanisi wa wastani ya mwafaka, ikiruhusu nodi katika mtandao kukubaliana kwa pamoja juu ya seti ya masasisho rasmi kwa hali ya leja ya Bitcoin. Pili, ulitoa utaratibu wa kuruhusu kuingia kwa uhuru katika mchakato wa mwafaka, kutatua tatizo la kisiasa la kuamua nani anapata kushawishi mwafaka, huku ukizuia mashambulizi ya sybil kwa wakati mmoja. Inafanya hivi kwa kubadilisha kizuizi rasmi cha ushiriki, kama vile hitaji la kusajiliwa kama chombo cha kipekee kwenye orodha fulani, na kizuizi cha kiuchumi - uzito wa nodi moja katika mchakato wa kupiga kura wa mwafaka unalingana moja kwa moja na nguvu ya kompyuta ambayo nodi inaleta. Tangu wakati huo, mbinu mbadala imependekezwa inayoitwa _Uthibitisho wa Dau (PoS)_, ikikokotoa uzito wa nodi kuwa unalingana na umiliki wake wa sarafu na sio rasilimali za kimahesabu; mjadala wa faida za kulinganisha za mbinu hizi mbili uko nje ya upeo wa waraka huu lakini inapaswa kuzingatiwa kuwa mbinu zote mbili zinaweza kutumika kutumika kama uti wa mgongo wa sarafu-fiche.
 
 ### Bitcoin Kama Mfumo wa Mpito wa Hali {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Mpito wa hali ya Ethereum](./ethereum-state-transition.png)
 
 Kutoka kwa mtazamo wa kiufundi, leja ya sarafu-fiche kama vile Bitcoin inaweza kufikiriwa kama mfumo wa mpito wa hali, ambapo kuna "hali" inayojumuisha hali ya umiliki wa bitcoins zote zilizopo na "kazi ya mpito wa hali" ambayo inachukua hali na muamala na kutoa hali mpya ambayo ni matokeo. Katika mfumo wa kawaida wa kibenki, kwa mfano, hali ni mizania, muamala ni ombi la kuhamisha $X kutoka A hadi B, na kazi ya mpito wa hali inapunguza thamani katika akaunti ya A kwa $X na kuongeza thamani katika akaunti ya B kwa $X. Ikiwa akaunti ya A ina chini ya $X hapo awali, kazi ya mpito wa hali inarudisha hitilafu. Kwa hivyo, mtu anaweza kufafanua rasmi:
 
@@ -73,7 +73,7 @@ Nusu ya kwanza ya hatua ya kwanza inazuia watumaji wa muamala kutumia sarafu amb
 
 ### Uchimbaji {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Vitalu vya Ethereum](./ethereum-blocks.png)
 
 Ikiwa tungekuwa na ufikiaji wa huduma inayoaminika iliyowekwa kati, mfumo huu ungekuwa rahisi sana kutekeleza; ungeweza tu kuwekwa msimbo kama ilivyoelezwa, kwa kutumia diski kuu ya seva iliyowekwa kati kufuatilia hali. Hata hivyo, kwa Bitcoin tunajaribu kujenga mfumo wa sarafu iliyogatuliwa, kwa hivyo tutahitaji kuchanganya mfumo wa muamala wa hali na mfumo wa mwafaka ili kuhakikisha kwamba kila mtu anakubaliana juu ya mpangilio wa miamala. Mchakato wa mwafaka uliogatuliwa wa Bitcoin unahitaji nodi katika mtandao kujaribu mfululizo kuzalisha vifurushi vya miamala vinavyoitwa "vitalu". Mtandao unakusudiwa kuzalisha takriban kitalu kimoja kila baada ya dakika kumi, huku kila kitalu kikiwa na muhuri wa muda, nonsi, rejeleo la (yaani, heshi ya) kitalu kilichotangulia na orodha ya miamala yote ambayo imefanyika tangu kitalu kilichotangulia. Baada ya muda, hii inaunda "mnyororo wa vitalu" unaoendelea, unaokua kila wakati ambao unasasishwa kila mara ili kuwakilisha hali ya hivi punde ya leja ya Bitcoin.
 
@@ -103,7 +103,7 @@ Mara tu hatua ya (1) imefanyika, baada ya dakika chache mchimbaji fulani atajumu
 
 ### Miti ya Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV katika Bitcoin](./spv-bitcoin.png)
 
 _Kushoto: inatosha kuwasilisha idadi ndogo tu ya nodi katika mti wa Merkle ili kutoa uthibitisho wa uhalali wa tawi._
 
@@ -186,7 +186,7 @@ Kumbuka kwamba kibali cha gesi kilichotolewa na muamala au mkataba kinatumika kw
 
 ### Kitendaji cha Mpito wa Hali ya Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Mpito wa hali ya Etha](./ether-state-transition.png)
 
 Kitendaji cha mpito wa hali ya Ethereum, `APPLY(S,TX) -> S'` kinaweza kufafanuliwa kama ifuatavyo:
 
@@ -231,7 +231,7 @@ Muundo rasmi wa utekelezaji wa msimbo wa EVM ni rahisi kwa kushangaza. Wakati ma
 
 ### Mnyororo wa vitalu na Uchimbaji {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Mchoro wa kutumia kitalu cha Ethereum](./ethereum-apply-block-diagram.png)
 
 Mnyororo wa vitalu wa Ethereum kwa njia nyingi unafanana na mnyororo wa vitalu wa Bitcoin, ingawa una tofauti kadhaa. Tofauti kuu kati ya Ethereum na Bitcoin kuhusiana na usanifu wa mnyororo wa vitalu ni kwamba, tofauti na Bitcoin, vitalu vya Ethereum vina nakala ya orodha ya miamala na hali ya hivi karibuni. Mbali na hayo, thamani nyingine mbili, nambari ya kitalu na ugumu, pia zimehifadhiwa kwenye kitalu. Kanuni ya msingi ya uthibitishaji wa kitalu katika Ethereum ni kama ifuatavyo:
 
@@ -447,7 +447,7 @@ Muundo wa utoaji utakuwa kama ifuatavyo:
 
 #### Kiwango cha Ukuaji wa Usambazaji wa Muda Mrefu (asilimia) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Mfumuko wa bei wa Ethereum](./ethereum-inflation.png)
 
 _Licha ya utoaji wa sarafu wa mstari (linear), kama ilivyo kwa Bitcoin kadiri muda unavyopita kiwango cha ukuaji wa usambazaji hata hivyo huelekea sifuri._
 
@@ -494,7 +494,7 @@ Dhana ya utendakazi wa mpito wa hali wowote ule kama inavyotekelezwa na itifaki 
 1. [Thamani ya asili](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Mali mahiri](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Mikataba mahiri](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Uthibitisho wa kazi unaoweza kutumika tena](https://nakamotoinstitute.org/finney/rpow/)
 6. [Hati miliki salama zenye mamlaka ya mmiliki](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Waraka mweupe wa Bitcoin](https://bitcoin.org/bitcoin.pdf)
@@ -507,7 +507,7 @@ Dhana ya utendakazi wa mpito wa hali wowote ule kama inavyotekelezwa na itifaki 
 14. [Miti ya Merkle](https://wikipedia.org/wiki/Merkle_tree)
 15. [Miti ya Patricia](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ na Mawakala Wanaojitegemea, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ na Mawakala Wanaojitegemea, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn kuhusu Mali Mahiri kwenye Tamasha la Turing](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [RLP ya Ethereum](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Miti ya Merkle Patricia ya Ethereum](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

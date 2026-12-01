@@ -1,7 +1,7 @@
 ---
 title: Wie man eine Wallet verwendet
-metaTitle: Wie man Ethereum-Wallets verwendet | Schritt für Schritt
-description: Ein Leitfaden, der erklärt, wie man Token sendet, empfängt und sich mit Web3-Projekten verbindet.
+metaTitle: "Wie man Ethereum-Wallets verwendet | Schritt für Schritt"
+description: "Ein Leitfaden, der erklärt, wie man Token sendet, empfängt und sich mit Web3-Projekten verbindet."
 lang: de
 ---
 
@@ -37,7 +37,7 @@ Möchtest du ETH an eine andere Wallet senden?
 3. Gib die Empfangsadresse ein oder scanne einen QR-Code mit deiner Kamera, damit du die Adresse nicht manuell schreiben musst.
 4. Klicke in deiner Wallet auf die Schaltfläche „Senden“ (oder eine ähnlich formulierte Alternative).
 
-![Send field for crypto address](./send.png)
+![Senden-Feld für Krypto-Adresse](./send.png)
 <br/>
 
 5. Viele Vermögenswerte, wie DAI oder USDC, existieren in mehreren Netzwerken. Wenn du Krypto-Token transferierst, stelle sicher, dass der Empfänger dasselbe Netzwerk wie du verwendet, da diese nicht austauschbar sind.
@@ -52,14 +52,14 @@ Deine Adresse ist in allen Ethereum-Projekten dieselbe. Du musst dich bei keinem
 2. Wenn die Startseite des Projekts nur eine statische Beschreibung des Projekts ist, solltest du im Menü auf eine Schaltfläche wie "App öffnen" klicken können, die dich zur eigentlichen Web-App weiterleitet.
 3. Sobald du in der App bist, klicke auf „Verbinden“.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Schaltfläche, die es dem Benutzer ermöglicht, sich über eine Wallet mit der Website zu verbinden](./connect1.png)
 
 4. Wähle deine Wallet aus der bereitgestellten Optionsliste aus. Wenn du deine Wallet nicht sehen kannst, ist sie möglicherweise unter der Option „WalletConnect“ verborgen.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Auswahl aus einer Liste von Wallets zur Verbindung](./connect2.png)
 
 5. Bestätige die Signaturanfrage in deiner Wallet, um die Verbindung herzustellen. **Das Signieren dieser Nachricht sollte keine Ausgabe von ETH erfordern**.
-6. Das war's! Beginne mit der Nutzung der App. Du kannst einige interessante Projekte auf unserer [Dapps-Seite](/apps/#explore) finden.
+6. Das war's! Beginne mit der Nutzung der App. Du kannst einige interessante Projekte auf unserer [Dapps-Seite](/apps/) finden.
    <br />
 
 <Alert variant="update">

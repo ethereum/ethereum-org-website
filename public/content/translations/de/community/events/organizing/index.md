@@ -113,7 +113,7 @@ Sobald Sie lokale Unterstützung erschlossen haben, weiten Sie Ihre Reichweite a
 
 #### Alternative Formen der Finanzierung Ihres Ereignisses {#alternative-forms-of-funding-your-event}
 
-Zuschüsse (Grants) sind eine weitere potenzielle Finanzierungsquelle, die viele Organisatoren übersehen. Programme wie das [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) der Ethereum Foundation und [andere Zuschussinitiativen](https://ethereum.org/community/grants/#ethereum-grants) existieren, um Community-gesteuerte Ereignisse zu unterstützen.
+Zuschüsse (Grants) sind eine weitere potenzielle Finanzierungsquelle, die viele Organisatoren übersehen. Programme wie das [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) der Ethereum Foundation und [andere Zuschussinitiativen](/community/grants/) existieren, um Community-gesteuerte Ereignisse zu unterstützen.
 
 Ziehen Sie neben finanziellen Sponsorings auch Sachpartnerschaften in Betracht, insbesondere für Speisen und Getränke. Marken, die zur lokalen Kultur oder Tech-Community passen, können großartige Partner für Ihr Ereignis sein. Kaffeemarken, Getränkehersteller oder sogar lokale Pizzerien könnten bereit sein, Produkte im Austausch für Sichtbarkeit auf dem Ereignis bereitzustellen. Diese Kooperationen können helfen, Kosten zu senken und gleichzeitig das Erlebnis der Teilnehmer zu verbessern.
 
@@ -208,7 +208,7 @@ Ein großes Dankeschön an alle, die zu diesem Artikel beigetragen haben, indem 
 
 Podcast: Wie man ein ETH-Ereignis von A bis Z organisiert und bewirbt:
 
-- [Die ETHWarsaw-Fallstudie, von Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [Die ETHWarsaw-Fallstudie von Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 Twitter Space:
 
@@ -216,4 +216,4 @@ Twitter Space:
 
 Artikel:
 
-- [Aufbau von ETHKL, von Danny H.](https://sekto.tech/ethkl24)
+

@@ -1,7 +1,7 @@
 ---
 title: "مدفوعات إيثيريوم"
 metaTitle: "المدفوعات على إيثيريوم"
-description: "نظرة عامة على المدفوعات على إيثيريوم"
+description: "كيف تعمل المدفوعات على إيثيريوم؟ تعرف على كيفية إرسال الأموال عالميًا باستخدام ⁦ETH⁩ والعملات المستقرة، غالبًا في غضون ثوانٍ وبتكلفة منخفضة، دون الحاجة إلى بنك وسيط."
 lang: ar
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![شعار إيثيريوم على شاشة الكمبيوتر](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![صورة روبوت إيثيريوم](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![صورة مشي](./walking.png)
 
 </div>
 
@@ -206,3 +206,7 @@ summaryPoints:
   </ButtonLink>
 </AlertContent>
 </Alert>
+
+<Divider />
+
+<QuizWidget quizKey="payments" />

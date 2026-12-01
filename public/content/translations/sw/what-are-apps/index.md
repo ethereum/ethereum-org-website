@@ -50,7 +50,7 @@ Programu tumizi zinaendeshwa na mikataba mahiri — vipande vya msimbo vinavyois
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Kielelezo cha msanidi wa Ethereum akijenga kitalu](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Wakati programu tumizi zote zinajengwa kwenye Ethereum, zote zinaendana. Tokeni 
 <ExpandableCard title="Ni mkoba gani bora wa kripto?" visible>
   <p>Mkoba wa kripto unakuruhusu kushikilia tokeni zako na kudhibiti akaunti yako ya Ethereum. Kuna mikoba mingi mizuri, kila mmoja ukitumika kwa madhumuni tofauti. Ili kujua ni mkoba upi ulio bora kwako, tembelea [orodha yetu ya mikoba](/wallets/find-wallet).</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

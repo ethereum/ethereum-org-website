@@ -1,7 +1,7 @@
 ---
-title: Cómo organizar un evento de Ethereum
+title: "Cómo organizar un evento de Ethereum"
 metaTitle: Organizar un evento de Ethereum
-description: Cómo organizar un evento de Ethereum
+description: "Cómo organizar un evento de Ethereum"
 lang: es
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ Una vez que hayas aprovechado el apoyo local, amplía tu alcance a los actores g
 
 #### Formas alternativas de financiar tu evento {#alternative-forms-of-funding-your-event}
 
-Las subvenciones son otra posible fuente de financiamiento que muchos organizadores pasan por alto. Existen programas como el [Programa de Apoyo al Ecosistema](https://esp.ethereum.foundation/) (ESP) de la Fundación Ethereum y [otras iniciativas de subvenciones](https://ethereum.org/community/grants/#ethereum-grants) para apoyar eventos impulsados por la comunidad.
+Las subvenciones son otra posible fuente de financiamiento que muchos organizadores pasan por alto. Existen programas como el [Programa de Apoyo al Ecosistema](https://esp.ethereum.foundation/) (ESP) de la Fundación Ethereum y [otras iniciativas de subvenciones](/community/grants/) para apoyar eventos impulsados por la comunidad.
 
 Más allá de los patrocinios financieros, considera las asociaciones en especie, especialmente para alimentos y bebidas. Las marcas que se alinean con la cultura local o la comunidad tecnológica pueden ser excelentes socios para tu evento. Las marcas de café, las empresas de bebidas o incluso las pizzerías locales podrían estar dispuestas a proporcionar productos a cambio de visibilidad en el evento. Estas colaboraciones pueden ayudar a reducir costos al tiempo que mejoran la experiencia de los asistentes.
 
@@ -208,7 +208,7 @@ Un gran agradecimiento a todos los que contribuyeron a este artículo compartien
 
 Podcast: Cómo organizar y promocionar un evento de ETH de la A a la Z:
 
-- [El estudio de caso de ETHWarsaw, por Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [El caso de estudio de ETHWarsaw, por Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 Espacio de Twitter:
 
@@ -216,4 +216,4 @@ Espacio de Twitter:
 
 Artículos:
 
-- [Construyendo ETHKL, por Danny H.](https://sekto.tech/ethkl24)
+

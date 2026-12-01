@@ -80,14 +80,9 @@ Questa è ancora una semplificazione: gli interi e gli zeri negli schemi precede
 
 Quindi i valori effettivi per i tipi a lunghezza variabile sono memorizzati in un heap alla fine dell'oggetto serializzato, con i loro offset memorizzati nelle posizioni corrette nella lista ordinata dei campi.
 
-Ci sono anche alcuni casi speciali che richiedono un trattamento specifico, come il tipo `BitList` che richiede l'aggiunta di un limite di lunghezza durante la serializzazione e la sua rimozione durante la deserializzazione. I dettagli completi sono disponibili nelle [specifiche SSZ](https://github.com/ethereum/consensus-specs/blob/master/ssz/simple-serialize.md).
+Ci sono anche alcuni casi speciali che richiedono un trattamento specifico, come il tipo `BitList` che richiede l'aggiunta di un limite di lunghezza durante la serializzazione e la sua rimozione durante la deserializzazione. I dettagli completi sono disponibili nelle [specifiche SSZ](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/simple-serialize.md).
 
-### Deserializzazione {#deserialization}
-
-Per deserializzare questo oggetto è necessario lo <b>schema</b>. Lo schema definisce il layout preciso dei dati serializzati in modo che ogni elemento specifico possa essere deserializzato da un blob di byte in un oggetto significativo con gli elementi che hanno il tipo, il valore, la dimensione e la posizione corretti. È lo schema che dice al deserializzatore quali valori sono valori effettivi e quali sono offset. Tutti i nomi dei campi scompaiono quando un oggetto viene serializzato, ma vengono reistanziati durante la deserializzazione in base allo schema.
-
-Consulta [ssz.dev](https://www.ssz.dev/overview) per una spiegazione interattiva al riguardo.
-
+La deserializzazione di questo oggetto richiede lo <b>schema</b>. Lo schema definisce la disposizione precisa dei dati serializzati in modo che ogni elemento specifico possa essere deserializzato da un blob di byte in un oggetto significativo con gli elementi che hanno il tipo, il valore, la dimensione e la posizione corretti. È lo schema che indica al deserializzatore quali valori sono valori effettivi e quali sono offset. Tutti i nomi dei campi scompaiono quando un oggetto viene serializzato, ma vengono ripristinati durante la deserializzazione in base allo schema.
 ## Merkleizzazione {#merkleization}
 
 Questo oggetto serializzato SSZ può quindi essere merkleizzato, ovvero trasformato in una rappresentazione ad albero di Merkle degli stessi dati. Innanzitutto, viene determinato il numero di blocchi da 32 byte nell'oggetto serializzato. Queste sono le "foglie" dell'albero. Il numero totale di foglie deve essere una potenza di 2 in modo che l'hashing congiunto delle foglie produca infine una singola radice dell'albero di hash (hash-tree-root). Se questo non è naturalmente il caso, vengono aggiunte foglie aggiuntive contenenti 32 byte di zeri. Sotto forma di diagramma:
@@ -124,7 +119,7 @@ Questa rappresentazione produce un indice del nodo per ogni porzione di dati nel
 
 ## Multiprove {#multiproofs}
 
-Fornire la lista di indici generalizzati che rappresentano un elemento specifico ci consente di verificarlo rispetto alla radice dell'albero di hash (hash-tree-root). Questa radice è la nostra versione accettata della realtà. Qualsiasi dato ci venga fornito può essere verificato rispetto a quella realtà inserendolo nel posto giusto nell'albero di Merkle (determinato dal suo indice generalizzato) e osservando che la radice rimane costante. Ci sono funzioni nelle specifiche [qui](https://github.com/ethereum/consensus-specs/blob/master/ssz/merkle-proofs.md#merkle-multiproofs) che mostrano come calcolare l'insieme minimo di nodi richiesto per verificare i contenuti di un particolare insieme di indici generalizzati.
+Fornire la lista di indici generalizzati che rappresentano un elemento specifico ci consente di verificarlo rispetto alla radice dell'albero di hash (hash-tree-root). Questa radice è la nostra versione accettata della realtà. Qualsiasi dato ci venga fornito può essere verificato rispetto a quella realtà inserendolo nel posto giusto nell'albero di Merkle (determinato dal suo indice generalizzato) e osservando che la radice rimane costante. Ci sono funzioni nelle specifiche [qui](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/merkle-proofs.md#merkle-multiproofs) che mostrano come calcolare l'insieme minimo di nodi richiesto per verificare i contenuti di un particolare insieme di indici generalizzati.
 
 Ad esempio, per verificare i dati nell'indice 9 nell'albero sottostante, abbiamo bisogno dell'hash dei dati agli indici 8, 9, 5, 3, 1.
 L'hash di (8,9) dovrebbe essere uguale all'hash (4), che viene sottoposto a hashing con 5 per produrre 2, che viene sottoposto a hashing con 3 per produrre la radice dell'albero 1. Se venissero forniti dati errati per 9, la radice cambierebbe: lo rileveremmo e la verifica del ramo fallirebbe.
@@ -138,10 +133,7 @@ L'hash di (8,9) dovrebbe essere uguale all'hash (4), che viene sottoposto a hash
 8*     9*   10    11   12    13    14    15
 ```
 
-## Letture consigliate {#further-reading}
-
 - [Aggiornare Ethereum: SSZ](https://eth2book.info/altair/part2/building_blocks/ssz)
 - [Aggiornare Ethereum: Merkleizzazione](https://eth2book.info/altair/part2/building_blocks/merkleization)
 - [Implementazioni SSZ](https://github.com/ethereum/consensus-specs/issues/2138)
 - [Calcolatore SSZ](https://simpleserialize.com/)
-- [SSZ.dev](https://www.ssz.dev/)

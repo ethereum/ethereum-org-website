@@ -1,6 +1,6 @@
 ---
-title: 언어 리소스
-description: 이더리움에 대해 배울 수 있는 영어가 아닌 리소스
+title: "언어 리소스"
+description: "이더리움에 대해 배울 수 있는 영어가 아닌 리소스"
 lang: ko
 ---
 
@@ -16,9 +16,9 @@ lang: ko
 
 Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 페이지 상단에 있는 언어 선택 메뉴를 사용하여 찾을 수 있습니다.
 
-![Language selector menu](./language-selector-menu.png)
+![언어 선택 메뉴](./language-selector-menu.png)
 
-두 가지 언어를 구사할 수 있고 우리가 더 많은 사람들에게 다가갈 수 있도록 돕고 싶다면, [ethereum.org 번역 프로그램](/contributing/translation-program/#translation-program)에 참여하여 웹사이트 번역을 도울 수도 있습니다.
+두 가지 언어를 구사할 수 있고 우리가 더 많은 사람들에게 다가갈 수 있도록 돕고 싶다면, [ethereum.org 번역 프로그램](/contributing/translation-program/)에 참여하여 웹사이트 번역을 도울 수도 있습니다.
 
 ## 커뮤니티 리소스 {#community}
 
@@ -27,7 +27,7 @@ Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 
 **뉴스**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - 브라질에서 이용 가능한 거래소 목록을 포함한 암호화폐 뉴스와 기사
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - 주요 암호화폐 뉴스 매체인 Cointelegraph의 브라질 버전
+- [Cointelegraph](https://cointelegraph.com.br/) - 주요 암호화폐 뉴스 매체인 Cointelegraph의 브라질 버전
 - [Livecoins](http://www.livecoins.com.br/ethereum) - 암호화폐 뉴스와 도구
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - 암호화폐 뉴스와 보고서
 - [Modular Crypto](https://modularcrypto.xyz/) - 암호화폐 뉴스와 교육 기사
@@ -37,7 +37,7 @@ Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 
 - [web3dev](https://www.web3dev.com.br/) - Web3 개발자를 위한 콘텐츠 허브 및 디스코드 커뮤니티.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - Web3 및 탈중앙화 금융(DeFi) 학습을 위한 리소스
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - '초보자를 위한 이더리움' 및 '초보자를 위한 DeFi'를 포함한 암호화폐 뉴스와 교육
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - 암호화폐 분야의 인사이트, 교육 및 블로그
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - 암호화폐 분야의 인사이트, 교육 및 블로그
 - [Cointimes](http://www.cointimes.com.br/) - 암호화폐 뉴스와 교육
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - 가장 자주 묻는 기본적인 암호화폐 질문에 답하는 가이드
 
@@ -45,7 +45,7 @@ Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 
 
 **일반 리소스**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - 합의 레이어 업그레이드, 모든 코어 개발자 회의 노트, 레이어 2(l2) 등을 다루는 커뮤니티 유지 관리 콘텐츠.
+- [Ethereum.cn](https://www.ethereum.cn/) - 합의 레이어 업그레이드, 모든 코어 개발자 회의 노트, 레이어 2(L2) 등을 다루는 커뮤니티 유지 관리 콘텐츠.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - 기초부터 고급 이더리움 주제까지 모든 것을 배울 수 있습니다.
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - 이더리움, 탈중앙화 금융(DeFi), NFT, Web3 관련 지식을 다루는 커뮤니티 유지 관리 콘텐츠.
 - [123ETH](https://123eth.org/) - 이더리움 생태계 포털

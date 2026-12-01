@@ -1,7 +1,7 @@
 ---
 title: Niewymienialne tokeny (NFT)
 metaTitle: "Czym są NFT? | Korzyści i zastosowanie"
-description: "Przegląd NFT na Ethereum"
+description: "Czym są NFT? Dowiedz się, jak niewymienne tokeny potwierdzają własność sztuki cyfrowej, przedmiotów kolekcjonerskich, biletów i nie tylko na Ethereum, oraz jak bezpiecznie z nich korzystać."
 lang: pl
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Albo weźmy pod uwagę bilet na wydarzenie sportowe. Podobnie jak **organizator 
 
 Na ethereum.org **NFT są używane do wykazania, że ludzie wnieśli znaczący wkład** do naszego repozytorium GitHub (zaprogramowali stronę internetową, napisali lub zmodyfikowali artykuł...), przetłumaczyli nasze treści lub uczestniczyli w naszych spotkaniach społeczności, a nawet mamy własną nazwę domeny NFT. Jeśli wnosisz wkład w ethereum.org, możesz odebrać NFT [POAP](/glossary/#poap). Niektóre spotkania krypto używały POAP-ów jako biletów. [Więcej o wnoszeniu wkładu](/contributing/#poap). Możesz również odwiedzić naszą stronę [przedmiotów kolekcjonerskich ethereum.org](/collectibles/), aby zobaczyć NFT osiągnięć społeczności.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 Ta strona internetowa ma również alternatywną nazwę domeny zasilaną przez NFT, **ethereum.eth**. Nasz adres `.org` jest centralnie zarządzany przez dostawcę systemu nazw domen (DNS), podczas gdy ethereum`.eth` jest zarejestrowane na Ethereum za pośrednictwem Ethereum Name Service (ENS). I jest naszą własnością oraz jest przez nas zarządzane. [Sprawdź nasz rekord ENS](https://app.ens.domains/name/ethereum.eth)
 
@@ -104,13 +104,11 @@ Kwestie bezpieczeństwa związane z NFT najczęściej dotyczą oszustw typu phis
 ## Dalsza lektura {#further-reading}
 
 - [Przewodnik po NFT dla początkujących](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, styczeń 2020 r._
-- [Śledzenie NFT na Etherscan](https://etherscan.io/nft-top-contracts)
-- [Śledzenie NFT na Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
+- [Narzędzie do śledzenia NFT Etherscan](https://etherscan.io/nft-top-contracts)
+- [Narzędzie do śledzenia NFT Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Standard tokena ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Standard tokena ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Popularne aplikacje i narzędzia NFT](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki standardów NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Inne zasoby {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

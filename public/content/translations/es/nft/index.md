@@ -1,7 +1,7 @@
 ---
 title: Tokens no fungibles (NFT)
 metaTitle: "¿Qué son los NFT? | Beneficios y uso"
-description: "Una descripción general de los NFT en Ethereum"
+description: "¿Qué son los NFT? Aprende cómo los tokens no fungibles demuestran la propiedad de arte digital, coleccionables, entradas y más en Ethereum, y cómo mantenerte seguro al usarlos."
 lang: es
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ O considera una entrada para un evento deportivo. Así como el **organizador de 
 
 En ethereum.org, **los NFT se utilizan para demostrar que las personas han contribuido significativamente** a nuestro repositorio de GitHub (programado el sitio web, escrito o modificado un artículo...), traducido nuestro contenido o asistido a nuestras llamadas comunitarias, e incluso tenemos nuestro propio nombre de dominio NFT. Si contribuyes a ethereum.org, puedes reclamar un NFT [POAP](/glossary/#poap). Algunas reuniones cripto han utilizado los POAP como entradas. [Más sobre cómo contribuir](/contributing/#poap). También puedes explorar nuestra página de [coleccionables de ethereum.org](/collectibles/) para ver los NFT de logros de la comunidad.
 
-![ethereum.org POAP](./poap.png)
+![POAP de ethereum.org](./poap.png)
 
 Este sitio web también tiene un nombre de dominio alternativo impulsado por NFT, **ethereum.eth**. Nuestra dirección `.org` es administrada de forma centralizada por un proveedor de sistema de nombres de dominio (DNS), mientras que ethereum`.eth` está registrado en Ethereum a través del Servicio de Nombres de Ethereum (ENS). Y es de nuestra propiedad y está administrado por nosotros. [Consulta nuestro registro de ENS](https://app.ens.domains/name/ethereum.eth)
 
@@ -101,16 +101,14 @@ Los problemas de seguridad relacionados con los NFT suelen estar relacionados co
   Más sobre seguridad
 </ButtonLink>
 
-## Lecturas adicionales {#further-reading}
+## Más información {#further-reading}
 
 - [Una guía para principiantes sobre los NFT](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, enero de 2020_
 - [Rastreador de NFT de Etherscan](https://etherscan.io/nft-top-contracts)
 - [Rastreador de NFT de Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Estándar de token ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Estándar de token ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Aplicaciones y herramientas populares de NFT](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki de estándares de NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Otros recursos {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

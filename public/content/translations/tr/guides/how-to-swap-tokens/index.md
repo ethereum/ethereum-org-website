@@ -1,6 +1,6 @@
 ---
-title: Token takası nasıl yapılır
-description: Ethereum'da token takasının nasıl yapılacağına dair bir rehber.
+title: "Token takası nasıl yapılır"
+description: "Ethereum'da token takası yapmak için adım adım rehber: cüzdanınızı bir merkeziyetsiz borsaya bağlayın, ücretleri ve fiyat kaymasını gözden geçirin ve işlemi onaylayın."
 lang: tr
 ---
 
@@ -27,19 +27,19 @@ Bazı popüler borsalar şunlardır:
 ## 2. Takas etmek istediğiniz token çiftini seçin {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Örneğin, ETH ve DAI. İki token'dan birinde fonunuz olduğundan emin olun.
-![Common interface for swapping](./swap1.png)
+![Takas için ortak arayüz](./swap1.png)
 
 ## 3. Alım satım yapmak istediğiniz token miktarını girin ve takas et'e tıklayın {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Borsa, kaç token alacağınızı otomatik olarak hesaplayacaktır.
 
-![Common interface for swapping](./swap2.png)
+![Takas için ortak arayüz](./swap2.png)
 
 ## 4. İşlemi onaylayın {#4-confirm-the-transaction}
 
 İşlemin detaylarını gözden geçirin. Kötü sürprizleri önlemek için döviz kurunu ve diğer ücretleri kontrol edin.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![İşlemi gözden geçirmek için ortak arayüz](./swap3.png)
 
 ## 5. İşlemin işlenmesini bekleyin {#5-wait-for-the-transaction-to-be-processed}
 

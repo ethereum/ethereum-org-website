@@ -57,13 +57,13 @@ className="from-[#5c1eb4] to-[#7b3fd8]"
 // After:
 className="bg-error"
 className="border-primary/10"
-// For gradients, check utilities.css for an existing one (e.g., bg-gradient-main, bg-card-gradient-secondary).
+// For gradients, check utilities.css for an existing one (e.g., bg-linear-primary, bg-radial-primary).
 // If no token fits, add it to semantic-tokens.css before using a hex value in a component.
 ```
 
 ## Stale shadcn token names -> project semantic tokens
 
-These appear in `ui/select.tsx`, `ui/dialog.tsx`, `ui/dropdown-menu.tsx`, `ui/tabs.tsx` and DON'T resolve in this project's tokens.
+These linger in `ui/select.tsx`, `ui/dialog.tsx`, `ui/dropdown-menu.tsx` (and `ring-offset-background` in `ui/tabs.tsx`) and DON'T resolve in this project's tokens.
 
 | Stale | Replace with |
 |---|---|
@@ -92,33 +92,20 @@ return <div className="bg-background" />  // Token swaps automatically
 return <div className="bg-white dark:bg-gray-900" />
 ```
 
-## `<div className="text-5xl font-bold">` -> semantic heading
+## Hand-rolled heading sizing -> semantic tag / `text-h*`
 
 ```tsx
 // Before:
 <div className="text-5xl font-bold">Page Title</div>
-
-// After:
-<h1>Page Title</h1>  // base.css already styles this
-```
-
-If you need a heading at a different level's size, reuse the matching `text-h*` utility on the element:
-
-```tsx
-<h2 className="text-h1">Custom-sized Heading</h2>  // h2 semantics, h1 size
-```
-
-## `text-3xl lg:text-4xl` (to match a heading size) -> `text-h*`
-
-```tsx
-// Before -- hand-reconstructs h2 sizing; drifts when the scale changes:
 <p className="text-3xl lg:text-4xl">Looks like an h2</p>
 
-// After -- one token, tracks base.css (size + line-height only, no weight):
-<p className="text-h2">Looks like an h2</p>
+// After:
+<h1>Page Title</h1>                          // base.css already styles this
+<h2 className="text-h1">Custom-sized h2</h2>  // real heading at another level's size
+<p className="text-h2">Looks like an h2</p>   // non-heading matching a heading size
 ```
 
-The `text-h1`-`text-h6` utilities (`src/styles/utilities.css`) are the single source of truth for heading sizing. Anytime the intent is "match heading level N's size," use `text-hN` rather than the raw responsive size classes.
+The `text-h1`-`text-h6` utilities are the single source of truth for heading sizing (see `spacing-typography.md`) -- never the raw responsive pair.
 
 ## `<p className="text-Xxl font-bold">number</p>` -> `BigNumber`
 
@@ -149,14 +136,14 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 ```tsx
 // Before:
-<div className="flex flex-col gap-3 rounded-3xl border border-[rgba(159,43,212,0.11)] bg-card-gradient-secondary p-6 hover:bg-card-gradient-secondary-hover hover:shadow-lg">
+<div className="flex flex-col gap-3 rounded-3xl border border-[rgba(159,43,212,0.11)] bg-linear-primary p-6 hover:shadow-lg">
   <h3>Title</h3>
   <p>Description</p>
 </div>
 
 // After:
 import { Card, CardContent, CardTitle, CardParagraph } from "@/components/ui/card"
-<Card decoration="purple-gradient">  {/* once the variant is added */}
+<Card className="bg-background bg-tint-primary">  {/* wash via the bg-tint-* family */}
   <CardContent>
     <CardTitle>Title</CardTitle>
     <CardParagraph>Description</CardParagraph>
@@ -164,7 +151,7 @@ import { Card, CardContent, CardTitle, CardParagraph } from "@/components/ui/car
 </Card>
 ```
 
-If the matching variant doesn't exist yet, add it to `Card` before this cleanup.
+Pick the closest `Card` variant (`base`/`nested`/`ghost`/`header-bar`); if the look recurs and no variant fits, add one to `card.tsx` before this cleanup (see `card-walkthrough.md`).
 
 ## `value.toLocaleString()` -> `numberFormat()`
 
@@ -178,7 +165,7 @@ import { numberFormat } from "@/lib/utils/numbers"
 {numberFormat(locale, options).format(value)}
 ```
 
-## Native date methods -> `dateTimeFormat()`
+## Native date methods -> `formatDateTime()`
 
 ```tsx
 // Before:
@@ -187,8 +174,8 @@ date.toLocaleTimeString()
 new Intl.DateTimeFormat(locale).format(date)
 
 // After:
-import { dateTimeFormat } from "@/lib/utils/date"
-dateTimeFormat(locale, options).format(date)
+import { formatDateTime } from "@/lib/utils/date"
+formatDateTime(locale, date, options)
 ```
 
 ## Hard-coded `left-`/`right-` -> logical equivalents
@@ -252,15 +239,16 @@ Add the new key to `src/intl/en/[namespace].json`.
 ```tsx
 import { PageHero } from "@/components/Hero"
 <PageHero
-  header={...}      // small uppercase eyebrow (h1); or use `breadcrumbs` instead
-  heroImg={...}     // omit for a text-only hero
-  title={...}       // large heading
+  breadcrumbs={{ slug }} // fills the slot above the title
+  eyebrow={...}          // optional ReactNode (status/tag) above the title
+  heroImg={...}          // or `heroComponent` (mutually exclusive); omit both for text-only
+  title={...}            // large heading -- always the <h1>
   description={...}
-  buttons={[...]}   // up to two
+  buttons={[...]}        // up to two
 />
 ```
 
-Porting an older `content={{ title, header, subtitle, image, alt }}` shape? Mind the field swap: the old `title` was the eyebrow (now `header`), the old `header` was the large heading (now `title`), `image`/`alt` -> `heroImg` (decorative), and `isReverse` is gone (the layout auto-reverses when `heroImg` is present). See `references/page-hero-walkthrough.md`.
+Porting an older `content={{ title, header, subtitle, image, alt }}` shape? Mind the field swap: the old `title` was the eyebrow and the old `header` was the large heading -- now `title` is the large heading **and** the `<h1>` (there is no `header` prop; use `breadcrumbs` for the slot above it, and `eyebrow` for any extra label). `image`/`alt` -> `heroImg` (decorative; or `heroComponent` for a widget), and `isReverse` is gone (the layout auto-places the aside). See `references/page-hero-walkthrough.md`.
 
 ## `BannerNotification` -> `Alert variant="banner"`
 
@@ -280,9 +268,7 @@ import { Alert } from "@/components/ui/alert"
 )}
 ```
 
-`BannerNotification` was deleted in May 2026; if you find the import in stale code, this is the replacement. The `shouldShow` prop has no equivalent on `Alert` -- gate at the JSX level (`{condition && <Alert>...</Alert>}`).
-
-`BugBountyBanner` (a thin one-off wrapper around `BannerNotification`) was deleted in the same pass with no replacement file -- inline `<Alert variant="banner">` at the call site.
+The `shouldShow` prop has no equivalent on `Alert` -- gate at the JSX level (`{condition && <Alert>...</Alert>}`). `BugBountyBanner` (a thin wrapper around `BannerNotification`) is gone too -- inline `<Alert variant="banner">` at the call site.
 
 ## Inline `<strong>` lead-in inside `Alert` -> `AlertTitle` + `AlertDescription`
 
@@ -323,19 +309,82 @@ className="z-popover"  // 1500
 
 See `tokens.md` for the full named z-index scale.
 
-## Inlined gradient with hex stops -> token gradient
+## Gradients -> named utilities (closed set)
+
+Gradients are the highest-duplication area of the styling system. The target is one class per gradient, with direction/stops/opacity/dark/RTL baked into the definition - no recipe rebuilt at a call site. See `tokens.md` ("Gradient backgrounds") for the decision ladder and rules; the live inventory is the `src/styles/__stories__/gradients.stories.tsx` story (Design System / Gradients).
+
+### Inlined multi-stop hex gradient -> token utility
 
 ```tsx
 // Before:
 className="bg-linear-to-br from-[#7f7fd5]/20 via-[#86a8e7]/20 to-[#91eae4]/20"
 
 // After (if a token gradient matches):
-className="bg-gradient-main"
+className="bg-linear-primary"
 
-// If no existing gradient matches:
-// 1. Add a new @utility to utilities.css
-// 2. Use it
+// If no existing gradient matches: add a new @utility to utilities.css, then use it.
 ```
+
+### Re-spelled token recipe -> named utility / component variant
+
+```tsx
+// Before (this exact recipe is hand-copied dozens of times):
+className="bg-linear-to-b from-accent-a/5 to-accent-a/10 dark:from-accent-a/10 dark:to-accent-a/20"
+
+// After (closed-set named utility):
+className="bg-tint-accent-a"
+
+// After (when a component variant already applies it internally):
+<CardBanner background="accent-a">...</CardBanner>
+```
+
+### Our-brand hex -> semantic token
+
+```tsx
+// Before (our-brand purples typed as hex):
+className="bg-linear-to-b from-[#5c1eb4] to-[#7b3fd8]"
+
+// After:
+className="bg-linear-to-b from-primary to-primary-hover"
+```
+
+Hex is permitted **only** to match an exact *external* brand color -- and then via the `bg-brand-tint` custom-property pattern, not a per-entry class. Rules and the pattern: `tokens.md` ("Gradient backgrounds").
+
+### Deprecated v3 gradient syntax -> v4
+
+```tsx
+// Before (Tailwind v3):
+className="bg-gradient-to-b from-purple-700 to-purple-500"
+
+// After (v4 - the project standard):
+className="bg-linear-to-b from-purple-700 to-purple-500"
+```
+
+### Dead gradient utilities
+
+- A gradient `@utility` with zero references is dead - remove it rather than carry it.
+- Don't add a second `@utility` that duplicates an existing gradient under a new name; reuse the existing one.
+
+## Deprecated shadow tokens -> Tailwind defaults / two custom utilities
+
+The old multi-layer CSS-variable shadow set was removed in favor of the Tailwind default scale plus two custom utilities. Map any remaining reference to a default first; only the brand-tinted cases use a custom. The consistent swaps:
+
+| Old custom | Replace with | Notes |
+|---|---|---|
+| `shadow-table-box` | `shadow-xl` | full-width list/article containers |
+| `shadow-drop` | `shadow-lg` | floating tiles / widgets / dropdowns |
+| `shadow-widget` | `shadow-lg` | |
+| `shadow-svg-button-link` | `shadow-lg` | |
+| `shadow-window-box` | `shadow-primary-xl` (custom) | brand-tinted large framed boxes |
+| `shadow-[4px_4px_…primary-low-contrast]` | `shadow-primary-no-blur-1` (custom) | solid hover offset (`-1` = 4px, `-0.5` = 2px) |
+| `shadow-table-item-box` | drop it | hairline rarely read; remove unless clearly needed |
+| `shadow-table-box-hover` (hover lift) | `Card hoverLift` / `hover-lift-*` | not a manual shadow swap |
+| `shadow-[1px_0px_0px_…]` (edge line) | a real `border` / `border-e` | shadow-as-border is a smell |
+
+Rules:
+- **Default to the Tailwind scale** (`shadow-md`/`-lg`/`-xl`). A custom shadow needs a brand-tint justification.
+- **Hover elevation is `hover-lift-*`** (`-xs`/`-base`/`-sm`/`-md`) or `Card hoverLift`, never a per-component resting/hover shadow pair.
+- **Custom shadows are raw `box-shadow`** (`@utility` writing the property directly), never arbitrary `shadow-[...]` -- arbitrary shadows route color through `--tw-shadow-color`, which `* { dark:shadow-body }` overrides to gray in dark mode.
 
 ## Inline `<div className="flex flex-col gap-2">` -> `Stack`
 
@@ -353,45 +402,15 @@ import { Stack } from "@/components/ui/flex"
 ## Per-section `src/layouts/md/<Section>Layout` -> `TopicLayout` config
 
 ```tsx
-// Before -- a section gets its own layout file that duplicates 90% of every other section's layout:
-// src/layouts/md/Staking.tsx
-export const StakingLayout = ({ children, frontmatter, slug, ... }) => {
-  const { t } = useTranslation("page-staking")
-  const dropdownLinks = { text: t("..."), items: [ /* ... */ ] }
-  const heroProps = { ...frontmatter, breadcrumbs: { slug, startDepth: 1 }, heroImg: { ... } }
-  return <ContentLayout dropdownLinks={dropdownLinks} heroSection={<PageHero {...heroProps} />}>{children}</ContentLayout>
-}
+// Before -- a per-section layout file duplicating 90% of every other section's layout:
+export const StakingLayout = ({ children, frontmatter, slug, ... }) => { /* dropdown + hero + ContentLayout */ }
 
 // After -- the data lives in a config file, no layout component needed:
-// src/data/topics/staking.ts
-import type { TopicConfig } from "."
-export const staking: TopicConfig = {
-  translationNs: "page-staking",
-  dropdown: {
-    textKey: "page-staking-dropdown-staking-options",
-    ariaLabelKey: "page-staking-dropdown-staking-options-alt",
-    matomoCategory: "Staking dropdown",
-    items: [
-      { textKey: "page-staking-dropdown-home", href: "/staking/", matomoEvent: "clicked staking home" },
-      // ...
-    ],
-  },
-  heroImage: { width: 800, height: 605 },
-}
-
-// src/layouts/index.ts
-export const layoutMapping = {
-  // ...
-  staking: TopicLayout,  // was: StakingLayout
-}
+// src/data/topics/staking.ts exports a TopicConfig (translationNs, dropdown, heroImage)
+// src/layouts/index.ts: layoutMapping.staking = TopicLayout  // was: StakingLayout
 ```
 
-After the move:
-- Keep the section's MDX component bundle (`stakingComponents`) in `src/layouts/md/<key>.tsx`; only the layout export goes away.
-- Delete any per-section heading overrides (`Heading1`/`Heading2`/etc. with extra className). The defaults in `MdComponents` are the baseline.
-- If the section needs a swap-in component (HubHero on a specific slug, content after the markdown), use `config.hubHero` or the `afterContent` prop -- don't fork a new layout.
-
-See `references/layouts.md` for the full inventory and `docs/topic-layout-refactor.md` for the worked migration.
+After the move: keep the section's MDX component bundle in `src/layouts/md/<key>.tsx` (only the layout export goes away); delete per-section heading overrides (the `MdComponents` defaults are the baseline); use `config.hubHero` / `afterContent` for swap-ins rather than forking a layout. Worked config example and slot inventory: `references/layouts.md`.
 
 ## One-off styled layout/heading wrappers -> semantic tags + `.flow` + `Section`
 
@@ -441,7 +460,7 @@ className="p-hero lg:px-hero-1.5x lg:py-hero-2x"
 
 ## `Page` / `ContentContainer` (MdComponents) -> `<main>` + `<MainArticle className="flow">`
 
-Both were removed (June 2026) -- they were thin wrappers around `Flex`/`MainArticle`.
+Both were removed -- they were thin wrappers around `Flex`/`MainArticle`.
 
 ```tsx
 // Before (import now broken):
@@ -452,3 +471,17 @@ import { Page, ContentContainer } from "@/components/MdComponents"
 import MainArticle from "@/components/MainArticle"
 <main className="p-page"><MainArticle className="flow">{children}</MainArticle></main>
 ```
+
+## Per-item style + `last:`-reset -> `not-last:`
+
+Don't declare a style on every item and then cancel it on the last one -- express it as "all but the last" with `not-last:`.
+
+```tsx
+// Before -- declare then undo:
+className="border-b last:border-b-0"          // or last-of-type:border-0
+
+// After:
+className="not-last:border-b"
+```
+
+Applies to any per-item divider/spacing that shouldn't hit the final item (`not-last:border-b`, `not-last:me-*`, `not-last:pb-*`). One rule instead of two, and it reads as the intent.

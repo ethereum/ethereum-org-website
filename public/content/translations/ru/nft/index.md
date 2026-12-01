@@ -1,7 +1,7 @@
 ---
 title: "Невзаимозаменяемые токены (NFT)"
 metaTitle: "Что такое NFT? | Преимущества и использование"
-description: "Обзор NFT в Эфириуме"
+description: "Что такое NFT? Узнайте, как невзаимозаменяемые токены подтверждают право собственности на цифровое искусство, предметы коллекционирования, билеты и многое другое в Эфириуме, и как безопасно их использовать."
 lang: ru
 template: use-cases
 sidebarDepth: 2
@@ -103,14 +103,12 @@ NFT, как и любые цифровые предметы в блокчейн�
 
 ## Дополнительная литература {#further-reading}
 
-- [Руководство по NFT для начинающих](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) — _Линда Се, январь 2020 г._
+- [Руководство по NFT для начинающих](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) — _Linda Xie, январь 2020 г._
 - [Трекер NFT на Etherscan](https://etherscan.io/nft-top-contracts)
 - [Трекер NFT на Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Стандарт токенов ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Стандарт токенов ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Популярные приложения и инструменты для NFT](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Вики по стандартам NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Другие ресурсы {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

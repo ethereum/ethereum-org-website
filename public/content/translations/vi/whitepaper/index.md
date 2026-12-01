@@ -1,6 +1,6 @@
 ---
-title: Sách trắng Ethereum
-description: Một bài viết giới thiệu về Ethereum, được xuất bản vào năm 2013 trước khi ra mắt.
+title: "Sách trắng Ethereum"
+description: "Một bài viết giới thiệu về Ethereum, được xuất bản vào năm 2013 trước khi ra mắt."
 lang: vi
 sidebarDepth: 2
 hideEditButton: true
@@ -13,19 +13,19 @@ _Mặc dù đã vài năm tuổi, chúng tôi vẫn giữ nguyên bài viết g�
 
 ## Nền tảng Ứng dụng phi tập trung và Hợp đồng thông minh Thế hệ tiếp theo {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-Sự phát triển Bitcoin của Satoshi Nakamoto vào năm 2009 thường được ca ngợi là một bước phát triển mang tính bước ngoặt trong lĩnh vực tiền tệ, là ví dụ đầu tiên về một tài sản kỹ thuật số đồng thời không có tài sản đảm bảo hay "[giá trị nội tại](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" và không có tổ chức phát hành hay kiểm soát tập trung nào. Tuy nhiên, một phần khác, có thể nói là quan trọng hơn, của thử nghiệm Bitcoin chính là công nghệ chuỗi khối nền tảng như một công cụ của sự đồng thuận phân tán, và sự chú ý đang nhanh chóng bắt đầu chuyển hướng sang khía cạnh khác này của Bitcoin. Các ứng dụng thay thế thường được trích dẫn của công nghệ chuỗi khối bao gồm việc sử dụng các tài sản kỹ thuật số trên chuỗi khối để đại diện cho các loại tiền tệ và công cụ tài chính tùy chỉnh ("[colored coin](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), quyền sở hữu một thiết bị vật lý cơ sở ("[tài sản thông minh](https://en.bitcoin.it/wiki/Smart_Property)"), các tài sản không thể thay thế như tên miền ("[Namecoin](http://namecoin.org)"), cũng như các ứng dụng phức tạp hơn liên quan đến việc các tài sản kỹ thuật số được kiểm soát trực tiếp bởi một đoạn mã thực thi các quy tắc tùy ý ("[hợp đồng thông minh](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)") hoặc thậm chí là các "[tổ chức tự trị phi tập trung](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) dựa trên chuỗi khối. Những gì Ethereum dự định cung cấp là một chuỗi khối được tích hợp sẵn một ngôn ngữ lập trình Turing hoàn chỉnh và toàn diện, có thể được sử dụng để tạo ra các "hợp đồng" dùng để mã hóa các hàm chuyển đổi trạng thái tùy ý, cho phép người dùng tạo ra bất kỳ hệ thống nào được mô tả ở trên, cũng như nhiều hệ thống khác mà chúng ta chưa thể tưởng tượng ra, chỉ đơn giản bằng cách viết logic trong một vài dòng mã.
+Sự phát triển Bitcoin của Satoshi Nakamoto vào năm 2009 thường được ca ngợi là một bước phát triển mang tính bước ngoặt trong lĩnh vực tiền tệ, là ví dụ đầu tiên về một tài sản kỹ thuật số đồng thời không có tài sản đảm bảo hay "[giá trị nội tại](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" và không có tổ chức phát hành hay kiểm soát tập trung nào. Tuy nhiên, một phần khác, có thể nói là quan trọng hơn, của thử nghiệm Bitcoin chính là công nghệ chuỗi khối nền tảng như một công cụ của sự đồng thuận phân tán, và sự chú ý đang nhanh chóng bắt đầu chuyển hướng sang khía cạnh khác này của Bitcoin. Các ứng dụng thay thế thường được trích dẫn của công nghệ chuỗi khối bao gồm việc sử dụng các tài sản kỹ thuật số trên chuỗi khối để đại diện cho các loại tiền tệ và công cụ tài chính tùy chỉnh ("[colored coin](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), quyền sở hữu một thiết bị vật lý cơ sở ("[tài sản thông minh](https://en.bitcoin.it/wiki/Smart_Property)"), các tài sản không thể thay thế như tên miền ("[Namecoin](http://namecoin.org)"), cũng như các ứng dụng phức tạp hơn liên quan đến việc các tài sản kỹ thuật số được kiểm soát trực tiếp bởi một đoạn mã thực thi các quy tắc tùy ý ("[hợp đồng thông minh](https://nakamotoinstitute.org/smart-contracts/)") hoặc thậm chí là các "[tổ chức tự trị phi tập trung](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) dựa trên chuỗi khối. Những gì Ethereum dự định cung cấp là một chuỗi khối được tích hợp sẵn một ngôn ngữ lập trình Turing hoàn chỉnh và toàn diện, có thể được sử dụng để tạo ra các "hợp đồng" dùng để mã hóa các hàm chuyển đổi trạng thái tùy ý, cho phép người dùng tạo ra bất kỳ hệ thống nào được mô tả ở trên, cũng như nhiều hệ thống khác mà chúng ta chưa thể tưởng tượng ra, chỉ đơn giản bằng cách viết logic trong một vài dòng mã.
 
 ## Giới thiệu về Bitcoin và các Khái niệm Hiện có {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Lịch sử {#history}
 
-Khái niệm về tiền kỹ thuật số phi tập trung, cũng như các ứng dụng thay thế như sổ đăng ký tài sản, đã xuất hiện từ nhiều thập kỷ trước. Các giao thức tiền điện tử ẩn danh của những năm 1980 và 1990, chủ yếu dựa trên một nguyên thủy mật mã học được gọi là Chaumian blinding, đã cung cấp một loại tiền tệ có mức độ quyền riêng tư cao, nhưng các giao thức này phần lớn không thu hút được sự chú ý vì chúng phụ thuộc vào một bên trung gian tập trung. Năm 1998, [b-money](http://www.weidai.com/bmoney.txt) của Wei Dai trở thành đề xuất đầu tiên giới thiệu ý tưởng tạo ra tiền thông qua việc giải các câu đố tính toán cũng như sự đồng thuận phi tập trung, nhưng đề xuất này lại thiếu chi tiết về cách thức sự đồng thuận phi tập trung có thể thực sự được triển khai. Năm 2005, Hal Finney đã giới thiệu khái niệm về "[bằng chứng công việc có thể tái sử dụng](https://nakamotoinstitute.org/finney/rpow/)", một hệ thống sử dụng các ý tưởng từ b-money cùng với các câu đố Hashcash khó về mặt tính toán của Adam Back để tạo ra khái niệm cho một loại tiền mã hóa, nhưng một lần nữa lại không đạt được lý tưởng do phụ thuộc vào điện toán tin cậy (trusted computing) làm backend. Năm 2009, một loại tiền tệ phi tập trung lần đầu tiên được Satoshi Nakamoto triển khai trong thực tế, kết hợp các nguyên thủy đã được thiết lập để quản lý quyền sở hữu thông qua mật mã học khóa công khai với một thuật toán đồng thuận để theo dõi ai sở hữu tiền, được gọi là "bằng chứng công việc (PoW)".
+Khái niệm về tiền kỹ thuật số phi tập trung, cũng như các ứng dụng thay thế như sổ đăng ký tài sản, đã xuất hiện từ nhiều thập kỷ trước. Các giao thức tiền điện tử ẩn danh của những năm 1980 và 1990, chủ yếu dựa trên một nguyên thủy mật mã học được gọi là Chaumian blinding, đã cung cấp một loại tiền tệ có mức độ quyền riêng tư cao, nhưng các giao thức này phần lớn không thu hút được sự chú ý vì chúng phụ thuộc vào một bên trung gian tập trung. Năm 1998, [b-money](https://nakamotoinstitute.org/b-money/) của Wei Dai trở thành đề xuất đầu tiên giới thiệu ý tưởng tạo ra tiền thông qua việc giải các câu đố tính toán cũng như sự đồng thuận phi tập trung, nhưng đề xuất này lại thiếu chi tiết về cách thức sự đồng thuận phi tập trung có thể thực sự được triển khai. Năm 2005, Hal Finney đã giới thiệu khái niệm về "[bằng chứng công việc có thể tái sử dụng](https://nakamotoinstitute.org/finney/rpow/)", một hệ thống sử dụng các ý tưởng từ b-money cùng với các câu đố Hashcash khó về mặt tính toán của Adam Back để tạo ra khái niệm cho một loại tiền mã hóa, nhưng một lần nữa lại không đạt được lý tưởng do phụ thuộc vào điện toán tin cậy (trusted computing) làm backend. Năm 2009, một loại tiền tệ phi tập trung lần đầu tiên được Satoshi Nakamoto triển khai trong thực tế, kết hợp các nguyên thủy đã được thiết lập để quản lý quyền sở hữu thông qua mật mã học khóa công khai với một thuật toán đồng thuận để theo dõi ai sở hữu tiền, được gọi là "bằng chứng công việc (PoW)".
 
 Cơ chế đằng sau bằng chứng công việc (PoW) là một bước đột phá trong không gian này vì nó đồng thời giải quyết được hai vấn đề. Thứ nhất, nó cung cấp một thuật toán đồng thuận đơn giản và hiệu quả ở mức độ vừa phải, cho phép các nút trong mạng lưới cùng nhau thống nhất về một tập hợp các bản cập nhật chính tắc đối với trạng thái của sổ cái Bitcoin. Thứ hai, nó cung cấp một cơ chế cho phép tham gia tự do vào quá trình đồng thuận, giải quyết vấn đề chính trị trong việc quyết định ai có quyền ảnh hưởng đến sự đồng thuận, đồng thời ngăn chặn các cuộc tấn công sybil. Nó thực hiện điều này bằng cách thay thế một rào cản tham gia chính thức, chẳng hạn như yêu cầu phải được đăng ký như một thực thể duy nhất trong một danh sách cụ thể, bằng một rào cản kinh tế - trọng số của một nút duy nhất trong quá trình bỏ phiếu đồng thuận tỷ lệ thuận trực tiếp với sức mạnh tính toán mà nút đó mang lại. Kể từ đó, một phương pháp thay thế đã được đề xuất gọi là _bằng chứng cổ phần (PoS)_, tính toán trọng số của một nút tỷ lệ thuận với lượng tiền tệ mà nó nắm giữ chứ không phải tài nguyên tính toán; việc thảo luận về giá trị tương đối của hai phương pháp này nằm ngoài phạm vi của bài viết này nhưng cần lưu ý rằng cả hai phương pháp đều có thể được sử dụng làm xương sống của một loại tiền mã hóa.
 
 ### Bitcoin Như Một Hệ Thống Chuyển Đổi Trạng Thái {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Chuyển đổi trạng thái Ethereum](./ethereum-state-transition.png)
 
 Từ quan điểm kỹ thuật, sổ cái của một loại tiền mã hóa như Bitcoin có thể được coi là một hệ thống chuyển đổi trạng thái, trong đó có một "trạng thái" bao gồm tình trạng sở hữu của tất cả các bitcoin hiện có và một "hàm chuyển đổi trạng thái" nhận vào một trạng thái và một giao dịch rồi xuất ra một trạng thái mới là kết quả. Ví dụ, trong một hệ thống ngân hàng tiêu chuẩn, trạng thái là một bảng cân đối kế toán, một giao dịch là một yêu cầu chuyển $X từ A sang B, và hàm chuyển đổi trạng thái sẽ giảm giá trị trong tài khoản của A đi $X và tăng giá trị trong tài khoản của B lên $X. Nếu tài khoản của A có ít hơn $X ngay từ đầu, hàm chuyển đổi trạng thái sẽ trả về một lỗi. Do đó, người ta có thể định nghĩa một cách chính thức:
 
@@ -73,7 +73,7 @@ Nửa đầu của bước đầu tiên ngăn người gửi giao dịch chi ti�
 
 ### Khai thác {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Các khối Ethereum](./ethereum-blocks.png)
 
 Nếu chúng ta có quyền truy cập vào một dịch vụ tập trung đáng tin cậy, hệ thống này sẽ rất dễ triển khai; nó có thể được lập trình chính xác như mô tả, sử dụng ổ cứng của một máy chủ tập trung để theo dõi trạng thái. Tuy nhiên, với Bitcoin, chúng ta đang cố gắng xây dựng một hệ thống tiền tệ phi tập trung, vì vậy chúng ta sẽ cần kết hợp hệ thống giao dịch trạng thái với một hệ thống đồng thuận để đảm bảo rằng mọi người đều đồng ý về thứ tự của các giao dịch. Quá trình đồng thuận phi tập trung của Bitcoin yêu cầu các nút trong mạng lưới liên tục cố gắng tạo ra các gói giao dịch được gọi là "khối". Mạng lưới được thiết kế để tạo ra khoảng một khối mỗi mười phút, với mỗi khối chứa một dấu thời gian, một nonce, một tham chiếu đến (tức là mã băm của) khối trước đó và một danh sách tất cả các giao dịch đã diễn ra kể từ khối trước đó. Theo thời gian, điều này tạo ra một "chuỗi khối" liên tục, không ngừng phát triển, liên tục cập nhật để đại diện cho trạng thái mới nhất của sổ cái Bitcoin.
 
@@ -103,7 +103,7 @@ Khi bước (1) đã diễn ra, sau vài phút, một thợ đào nào đó sẽ
 
 ### Cây Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV trong Bitcoin](./spv-bitcoin.png)
 
 _Trái: chỉ cần trình bày một số lượng nhỏ các nút trong cây Merkle là đủ để đưa ra bằng chứng về tính hợp lệ của một nhánh._
 
@@ -186,7 +186,7 @@ Lưu ý rằng hạn mức Gas được chỉ định bởi một giao dịch ho
 
 ### Hàm chuyển đổi trạng thái Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Chuyển đổi trạng thái ether](./ether-state-transition.png)
 
 Hàm chuyển đổi trạng thái Ethereum, `APPLY(S,TX) -> S'` có thể được định nghĩa như sau:
 
@@ -231,7 +231,7 @@ Mô hình thực thi chính thức của mã EVM đơn giản một cách đáng
 
 ### Chuỗi khối và Khai thác {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Sơ đồ áp dụng khối Ethereum](./ethereum-apply-block-diagram.png)
 
 Chuỗi khối Ethereum về nhiều mặt tương tự như chuỗi khối Bitcoin, mặc dù nó có một số điểm khác biệt. Sự khác biệt chính giữa Ethereum và Bitcoin liên quan đến kiến trúc chuỗi khối là, không giống như Bitcoin, các khối Ethereum chứa một bản sao của cả danh sách giao dịch và trạng thái gần đây nhất. Ngoài ra, hai giá trị khác là số khối và độ khó cũng được lưu trữ trong khối. Thuật toán xác thực khối cơ bản trong Ethereum như sau:
 
@@ -447,7 +447,7 @@ Mô hình phát hành sẽ như sau:
 
 #### Tốc độ tăng trưởng nguồn cung dài hạn (phần trăm) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Lạm phát Ethereum](./ethereum-inflation.png)
 
 _Mặc dù phát hành tiền tệ tuyến tính, giống như Bitcoin theo thời gian, tốc độ tăng trưởng nguồn cung vẫn có xu hướng tiến về 0._
 
@@ -494,7 +494,7 @@ Khái niệm về một hàm chuyển đổi trạng thái tùy ý như được
 1. [Giá trị nội tại](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Tài sản thông minh](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Hợp đồng thông minh](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Bằng chứng công việc (PoW) có thể tái sử dụng](https://nakamotoinstitute.org/finney/rpow/)
 6. [Quyền sở hữu tài sản an toàn với thẩm quyền của chủ sở hữu](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Sách trắng Bitcoin](https://bitcoin.org/bitcoin.pdf)
@@ -507,7 +507,7 @@ Khái niệm về một hàm chuyển đổi trạng thái tùy ý như được
 14. [Cây Merkle](https://wikipedia.org/wiki/Merkle_tree)
 15. [Cây Patricia](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ và Các tác nhân tự trị, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ và Các tác nhân tự trị, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn nói về Tài sản thông minh tại Turing Festival](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [Ethereum RLP](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Cây Merkle Patricia của Ethereum](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

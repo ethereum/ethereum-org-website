@@ -244,7 +244,7 @@ ethers.utils.formatEther(balance)
 - [Nyaraka](https://docs.web3js.org)
 - [GitHub](https://github.com/ethereum/web3.js)
 
-**Ethers.js -** **_Utekelezaji kamili wa mkoba wa Ethereum na matumizi katika JavaScript na TypeScript._**
+**Ethers.js -** **_Utekelezaji kamili wa mkoba wa Ethereum na huduma katika JavaScript na TypeScript._**
 
 - [Ukurasa wa mwanzo wa Ethers.js](https://ethers.org/)
 - [Nyaraka](https://docs.ethers.io)
@@ -263,23 +263,32 @@ ethers.utils.formatEther(balance)
 - [Nyaraka](https://www.alchemy.com/docs)
 - [GitHub](https://github.com/alchemyplatform/alchemy-sdk-js)
 
-**viem -** **_Kiolesura cha TypeScript cha Ethereum._**
+**Viem -** **_Kiolesura cha TypeScript kwa ajili ya Ethereum._**
 
 - [Nyaraka](https://viem.sh)
 - [GitHub](https://github.com/wagmi-dev/viem)
 
-**Codex -** **_API ya data ya mnyororo wa vitalu iliyoboreshwa na ya wakati halisi katika minyororo mingi._**
+**Wagmi -** **_Maktaba ya React hooks kwa ajili ya Ethereum, iliyojengwa juu ya Viem._**
+
+- [Nyaraka](https://wagmi.sh)
+- [GitHub](https://github.com/wevm/wagmi)
+
+**RainbowKit -** **_Maktaba ya React ya kuongeza muunganisho wa mkoba kwenye programu tumizi zilizogatuliwa (dapps), iliyojengwa juu ya Wagmi na Viem._**
+
+- [Nyaraka](https://www.rainbowkit.com)
+- [GitHub](https://github.com/rainbow-me/rainbowkit)
+
+**Codex -** **_API ya data ya mnyororo wa vitalu iliyoboreshwa, ya wakati halisi katika makumi ya minyororo._**
 
 - [Nyaraka](https://docs.codex.io)
 - [Kichunguzi](https://docs.codex.io/explore)
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
-**Drift -** **_Maktaba kuu ya TypeScript yenye uakibishaji uliojengewa ndani, ndoano, na majaribio ya kuiga._**
+**Drift -** **_Meta-maktaba ya TypeScript yenye uwekaji akiba, hooks, na test mocks zilizojengewa ndani._**
 
 - [Nyaraka](https://ryangoree.github.io/drift/)
 - [GitHub](https://github.com/ryangoree/drift/)
-
 ## Usomaji zaidi {#further-reading}
 
 _Unajua rasilimali ya jamii iliyokusaidia? Hariri ukurasa huu na uiongeze!_
@@ -291,9 +300,7 @@ _Unajua rasilimali ya jamii iliyokusaidia? Hariri ukurasa huu na uiongeze!_
 
 ## Mafunzo yanayohusiana {#related-tutorials}
 
-- [Sanidi Web3js ili kutumia mnyororo wa vitalu wa Ethereum katika JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Maagizo ya kusanidi web3.js katika mradi wako._
-- [Kuita mkataba mahiri kutoka JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– Kwa kutumia tokeni ya DAI, ona jinsi ya kuita vitendaji vya mikataba kwa kutumia JavaScript._
-- [Kutuma miamala kwa kutumia web3 na Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Mwongozo wa hatua kwa hatua wa kutuma miamala kutoka nyuma (backend)._
+- [Kutuma miamala kwa kutumia Web3 na Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Mwongozo wa hatua kwa hatua wa kutuma miamala kutoka kwenye backend._
 
 ## Mafunzo: API za JavaScript & WebSockets kwenye Ethereum {#tutorials}
 

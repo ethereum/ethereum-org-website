@@ -2,6 +2,7 @@ import { ReactElement } from "react"
 
 import type { CommonHeroProps } from "@/lib/types"
 
+import Breadcrumbs, { type BreadcrumbsProps } from "@/components/Breadcrumbs"
 import { CallToAction } from "@/components/Hero/CallToAction"
 import { Image } from "@/components/Image"
 import { Stack } from "@/components/ui/flex"
@@ -10,11 +11,14 @@ import { cn } from "@/lib/utils/cn"
 
 export type HubHeroProps = Omit<
   CommonHeroProps,
-  "breadcrumbs" | "blurDataURL"
-> & { className?: string }
+  "breadcrumbs" | "blurDataURL" | "title"
+> & {
+  className?: string
+  breadcrumbs?: BreadcrumbsProps
+}
 const HubHero = ({
+  breadcrumbs,
   heroImg,
-  title,
   header,
   description,
   buttons,
@@ -42,7 +46,7 @@ const HubHero = ({
           "gap-4 p-4 lg:p-8",
           "text-center xl:text-start",
           "xl:rounded",
-          "xl:bg-hub-hero-content",
+          "xl:bg-background/80 xl:dark:bg-background-highlight/80",
           "xl:absolute xl:top-1/2 xl:max-w-sm",
           "xl:-translate-y-1/2 xl:transform",
           "xl:backdrop-blur xl:backdrop-filter",
@@ -50,41 +54,37 @@ const HubHero = ({
           "xl:start-[32px]"
         )}
       >
-        {title ? (
-          <h1
-            data-label="breadcrumb"
-            className="text-md font-normal text-body-medium uppercase"
-          >
-            {title}
-          </h1>
-        ) : null}
+        {breadcrumbs && (
+          <Breadcrumbs
+            {...breadcrumbs}
+            className="[&_ol]:justify-center xl:[&_ol]:justify-start"
+          />
+        )}
         <Stack className="max-w-screen-md gap-2 self-center md:gap-1">
-          {title ? (
-            <h2 className="text-4xl lg:text-5xl">{header}</h2>
-          ) : (
-            <h1 className="text-4xl lg:text-5xl">{header}</h1>
-          )}
+          <h1 className="text-4xl lg:text-5xl">{header}</h1>
 
           <p className="text-lg">{description}</p>
         </Stack>
-        <Stack
-          className={cn(
-            "flex-col gap-4 md:flex-row",
-            "md:justify-center xl:justify-start"
-          )}
-        >
-          {buttons?.map((button, idx) => {
-            if (!button) return
+        {buttons && (
+          <Stack
+            className={cn(
+              "flex-col gap-4 md:flex-row",
+              "md:justify-center xl:justify-start"
+            )}
+          >
+            {buttons?.map((button, idx) => {
+              if (!button) return
 
-            // If it's a React element, render it directly
-            if (typeof button === "object" && "type" in button) {
-              return <div key={idx}>{button as ReactElement<unknown>}</div>
-            }
+              // If it's a React element, render it directly
+              if (typeof button === "object" && "type" in button) {
+                return <div key={idx}>{button as ReactElement<unknown>}</div>
+              }
 
-            // Otherwise, render as button props
-            return <CallToAction key={idx} index={idx} {...button} />
-          })}
-        </Stack>
+              // Otherwise, render as button props
+              return <CallToAction key={idx} index={idx} {...button} />
+            })}
+          </Stack>
+        )}
       </Stack>
     </div>
   )

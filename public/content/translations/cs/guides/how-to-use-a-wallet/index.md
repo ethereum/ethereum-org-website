@@ -1,7 +1,7 @@
 ---
-title: Jak používat peněženku
-metaTitle: Jak používat Ethereum peněženky | Krok za krokem
-description: Průvodce vysvětlující, jak odesílat a přijímat tokeny a jak se připojit k web3 projektům.
+title: "Jak používat peněženku"
+metaTitle: "Jak používat Ethereum peněženky | Krok za krokem"
+description: "Průvodce vysvětlující, jak odesílat a přijímat tokeny a jak se připojit k web3 projektům."
 lang: cs
 ---
 
@@ -37,7 +37,7 @@ Chtěli byste odeslat ETH do jiné peněženky?
 3. Zadejte přijímací adresu nebo naskenujte QR kód pomocí fotoaparátu, abyste nemuseli adresu psát ručně.
 4. Klikněte na tlačítko „Odeslat“ ve své peněžence (nebo na podobně formulovanou alternativu).
 
-![Send field for crypto address](./send.png)
+![Pole pro odeslání na krypto adresu](./send.png)
 <br/>
 
 5. Mnoho aktiv, jako jsou DAI nebo USDC, existuje na více sítích. Při převodu krypto tokenů se ujistěte, že příjemce používá stejnou síť jako vy, protože tyto sítě nejsou zaměnitelné.
@@ -52,14 +52,14 @@ Vaše adresa bude ve všech Ethereum projektů stejná. Nemusíte se registrovat
 2. Pokud je vstupní stránka projektu pouze jeho statickým popisem, měli byste mít možnost kliknout v nabídce na tlačítko „Otevřít aplikaci“, které vás přesměruje do samotné webové aplikace.
 3. Jakmile jste v aplikaci, klikněte na „Připojit“.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Tlačítko umožňující uživateli připojit se k webu pomocí peněženky](./connect1.png)
 
 4. Vyberte svou peněženku z poskytnutého seznamu možností. Pokud svou peněženku nevidíte, může být skrytá pod možností „WalletConnect“.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Výběr ze seznamu peněženek pro připojení](./connect2.png)
 
 5. Potvrďte žádost o podpis ve své peněžence, abyste navázali spojení. **Podepisování této zprávy by nemělo vyžadovat utracení žádného ETH**.
-6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/#explore).
+6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Erfahre mehr über das Pectra-Protokoll-Upgrade
+description: "Pectra ging am 7. Mai 2025 live. Erfahre, was dieses Ethereum-Upgrade geändert hat, einschließlich EIP-7702-Smart-Konten und einem maximalen Validator-Guthaben von 2048 ETH."
 lang: de
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -44,7 +45,7 @@ Lies [hier](/roadmap/pectra/maxeb/) eine detaillierte Analyse zu MaxEB
 
 Blobs bieten [Datenverfügbarkeit](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) für L2s. Sie wurden im [vorherigen Netzwerk-Upgrade](/roadmap/dencun/) eingeführt. 
 
-Derzeit zielt das Netzwerk auf durchschnittlich 3 Blobs pro Block mit einem Maximum von 6 Blobs ab. Mit [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) wird die durchschnittliche Blob-Anzahl auf 6 erhöht, mit einem Maximum von 9 pro Block, was zu einer erhöhten Kapazität für Ethereum-Rollups führt. Dieses EIP hilft, die Lücke zu überbrücken, bis [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) noch höhere Blob-Anzahlen ermöglicht.
+Vor Pectra strebte das Netzwerk durchschnittlich 3 Blobs pro Block bei einem Maximum von 6 an. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) erhöhte das Ziel auf 6 und das Maximum auf 9 pro Block, was die Kapazität für Ethereum-Rollups erhöht. Dies diente als Überbrückung bis zu [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), das mit [Fusaka](/roadmap/fusaka/) eingeführt wurde und noch höhere Blob-Anzahlen ermöglicht.
 
 ### Erhöhung der Kosten für Aufrufdaten {#7623}
 
@@ -74,9 +75,9 @@ Die neue Vorkompilierung fügt für jeden Entwickler die Fähigkeit hinzu, krypt
 
 ### Bereitstellung historischer Block-Hashes aus dem Zustand {#2935}
 
-Die EVM stellt derzeit den Opcode `BLOCKHASH` bereit, der es Vertragsentwicklern ermöglicht, den Hash eines Blocks direkt in der Ausführungsschicht abzurufen. Dies ist jedoch auf die letzten 256 Blöcke beschränkt und könnte in Zukunft für zustandslose Clients problematisch werden.
+Die EVM bietet derzeit den Opcode `BLOCKHASH`, der es Vertragsentwicklern ermöglicht, den Hash eines Blocks direkt in der Ausführungsschicht abzurufen. Dies ist jedoch auf die letzten 256 Blöcke beschränkt und könnte in Zukunft für zustandslose Clients problematisch werden.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) erstellt einen neuen Systemvertrag, der die letzten 8192 Block-Hashes als Speicher-Slots bereitstellen kann. Dies hilft, das Protokoll für die zustandslose Ausführung zukunftssicher zu machen, und wird effizienter, wenn Verkle Tries übernommen werden. Abgesehen davon können Rollups jedoch sofort davon profitieren, da sie den Vertrag direkt mit einem längeren historischen Fenster abfragen können.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) erstellt einen neuen Systemvertrag, der die letzten 8192 Block-Hashes als Speicherplätze bereitstellen kann. Dies hilft, das Protokoll für eine zustandslose Ausführung zukunftssicher zu machen. Abgesehen davon können Rollups jedoch sofort davon profitieren, da sie den Vertrag direkt mit einem längeren historischen Fenster abfragen können.
 
 ### Verschiebung des Komitee-Index außerhalb der Attestierung {#7549}
 
@@ -121,7 +122,6 @@ _Ethereum Pectra-Upgrade: Was Staker wissen müssen — Blockdaemon_
 
 - [Ethereum-Roadmap](/roadmap/)
 - [Pectra-FAQ](https://epf.wiki/#/wiki/pectra-faq)
-- [Pectra.wtf-Infoseite](https://pectra.wtf)
-- [Wie Pectra die Staker-Erfahrung verbessert](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
+- [Wie Pectra die Erfahrung für Staker verbessert](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [EIP-7702-Infoseite](https://eip7702.io/)
 - [Pectra-Devnets](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

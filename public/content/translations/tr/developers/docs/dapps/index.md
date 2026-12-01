@@ -1,6 +1,6 @@
 ---
 title: "Merkeziyetsiz uygulamalara (dapp) teknik giriş"
-description:
+description: "Dapp'lere teknik bir giriş: Merkeziyetsiz uygulamaların Ethereum üzerindeki akıllı sözleşmeleri bir ön yüz ile nasıl birleştirdiği ve web uygulamalarından nasıl farklılaştığı."
 lang: tr
 ---
 
@@ -49,7 +49,7 @@ Bir akıllı sözleşme, Ethereum blokzinciri üzerinde yaşayan ve tam olarak p
 
 ## Dapp oluşturma araçları {#dapp-tools}
 
-**Scaffold-ETH _- Akıllı sözleşmenize uyum sağlayan bir ön uç kullanarak Solidity ile hızlıca denemeler yapın._**
+**Scaffold-ETH 2 _- Akıllı sözleşmenize uyum sağlayan bir ön uç kullanarak Solidity ile hızlıca denemeler yapın._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [Örnek dapp](https://punkwallet.io/)
@@ -58,28 +58,27 @@ Bir akıllı sözleşme, Ethereum blokzinciri üzerinde yaşayan ve tam olarak p
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- Bir [ABI](/glossary/#abi)'den dapp ön uçları oluşturmak için FOSS (Özgür ve Açık Kaynaklı Yazılım) aracı._**
+**One Click Dapp _- Bir [ABI](/glossary/#abi) üzerinden dapp ön uçları oluşturmak için FOSS aracı._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- Ethereum geliştiricilerinin düğümlerini test etmeleri ve tarayıcıdan RPC çağrıları oluşturup hata ayıklamaları için FOSS aracı._**
+**Etherflow _- Ethereum geliştiricilerinin düğümlerini test etmeleri ve tarayıcı üzerinden RPC çağrıları oluşturup hata ayıklamaları için FOSS aracı._**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
 **thirdweb _- Web3 geliştirmesi için her dilde SDK'lar, akıllı sözleşmeler, araçlar ve altyapı._**
 
-- [Ana Sayfa](https://thirdweb.com/)
-- [Belgeler](https://portal.thirdweb.com/)
+- [Ana sayfa](https://thirdweb.com/)
+- [Dokümantasyon](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- Akıllı sözleşmeleri dağıtmak, kredi kartı ve zincirler arası ödemeleri etkinleştirmek ve NFT'ler oluşturmak, dağıtmak, satmak, depolamak ve düzenlemek için API'leri kullanmak üzere kurumsal düzeyde Web3 geliştirme platformu._**
+**Crossmint _- Akıllı sözleşmeleri dağıtmak, kredi kartı ve zincirler arası ödemeleri etkinleştirmek ve NFT'ler oluşturmak, dağıtmak, satmak, depolamak ve düzenlemek amacıyla API'leri kullanmak için kurumsal düzeyde Web3 geliştirme platformu._**
 
 - [crossmint.com](https://www.crossmint.com)
-- [Belgeler](https://docs.crossmint.com)
+- [Dokümantasyon](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## Daha fazla bilgi {#further-reading}
 
 - [Dapp'leri keşfedin](/apps)
@@ -95,10 +94,9 @@ _Size yardımcı olan bir topluluk kaynağı mı biliyorsunuz? Bu sayfayı düze
 - [Ethereum yığınına giriş](/developers/docs/ethereum-stack/)
 - [Geliştirme çerçeveleri](/developers/docs/frameworks/)
 
-## Eğitimler: Ethereum üzerinde uygulamalar ve ön uçlar oluşturun {#tutorials}
+## Öğreticiler: Ethereum üzerinde uygulamalar ve ön yüzler oluşturun {#tutorials}
 
-- [Uniswap-v2 Sözleşme İncelemesi](/developers/tutorials/uniswap-v2-annotated-code/) _– Otomatik piyasa yapıcı (AMM) sisteminin nasıl çalıştığını açıklayan Uniswap v2 çekirdek sözleşmelerinin açıklamalı bir incelemesi._
-- [Sözleşmeniz için bir kullanıcı arayüzü oluşturma](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Akıllı sözleşmenize bağlanan modern bir React + Wagmi ön ucunun nasıl oluşturulacağı._
-- [Yeni Başlayanlar İçin Merhaba Dünya Akıllı Sözleşmesi – Tam Yığın (Fullstack)](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Uçtan uca eğitim: basit bir akıllı sözleşme yazın, dağıtın ve bir ön uç oluşturun._
+- [Uniswap-v2 Sözleşme İncelemesi](/developers/tutorials/uniswap-v2-annotated-code/) _– AMM'nin nasıl çalıştığını açıklayan Uniswap v2 çekirdek sözleşmelerinin açıklamalı bir incelemesi._
+- [Sözleşmeniz için bir kullanıcı arayüzü oluşturma](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Akıllı sözleşmenize bağlanan modern bir React + Wagmi ön yüzünün nasıl oluşturulacağı._
 - [Web3 uygulamaları için sunucu bileşenleri ve aracıları](/developers/tutorials/server-components/) _– Blokzincir olaylarını dinleyen ve işlemlerle yanıt veren TypeScript sunucu bileşenlerinin nasıl yazılacağı._
-- [Merkeziyetsiz kullanıcı arayüzleri için IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– Sansür direncini sağlamak için dapp'inizin ön ucunu IPFS üzerinde nasıl barındıracağınız._
+- [Merkeziyetsiz kullanıcı arayüzleri için IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– Sansür direnci için dapp'inizin ön yüzünün IPFS üzerinde nasıl barındırılacağı._

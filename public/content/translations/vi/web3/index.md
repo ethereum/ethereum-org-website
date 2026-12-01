@@ -1,7 +1,7 @@
 ---
-title: Giới thiệu về Web3
-metaTitle: Web3 là gì và tại sao nó lại quan trọng?
-description: Giới thiệu về Web3—bước tiến hóa tiếp theo của World Wide Web—và lý do tại sao nó lại quan trọng.
+title: "Giới thiệu về Web3"
+metaTitle: "Web3 là gì và tại sao nó lại quan trọng?"
+description: "Giới thiệu về Web3—bước tiến hóa tiếp theo của World Wide Web—và lý do tại sao nó lại quan trọng."
 lang: vi
 ---
 
@@ -22,13 +22,13 @@ Năm 1989, tại CERN, Geneva, Tim Berners-Lee đang bận rộn phát triển c
 
 Sự khởi đầu đầu tiên cho sáng tạo của Berners-Lee, nay được gọi là 'Web 1.0', diễn ra trong khoảng từ năm 1990 đến 2004. Web 1.0 chủ yếu là các trang web tĩnh thuộc sở hữu của các công ty và gần như không có sự tương tác nào giữa những người dùng - các cá nhân hiếm khi tạo ra nội dung - dẫn đến việc nó được biết đến như là web chỉ đọc.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Kiến trúc máy khách-máy chủ, đại diện cho Web 1.0](./web1.png)
 
 ### Web 2.0: Đọc-Ghi (2004-nay) {#web2}
 
 Giai đoạn Web 2.0 bắt đầu vào năm 2004 với sự xuất hiện của các nền tảng mạng xã hội. Thay vì chỉ đọc, web đã tiến hóa thành đọc-ghi. Thay vì các công ty cung cấp nội dung cho người dùng, họ cũng bắt đầu cung cấp các nền tảng để chia sẻ nội dung do người dùng tạo ra và tham gia vào các tương tác giữa người dùng với nhau. Khi có nhiều người trực tuyến hơn, một số ít các công ty hàng đầu bắt đầu kiểm soát một lượng lớn không cân xứng lưu lượng truy cập và giá trị được tạo ra trên web. Web 2.0 cũng khai sinh ra mô hình doanh thu dựa trên quảng cáo. Mặc dù người dùng có thể tạo nội dung, nhưng họ không sở hữu nó hoặc không được hưởng lợi từ việc kiếm tiền từ nó.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Kiến trúc máy khách-máy chủ, đại diện cho Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Giai đoạn Web 2.0 bắt đầu vào năm 2004 với sự xuất hiện của 
 
 Tiền đề của 'Web 3.0' được đưa ra bởi nhà đồng sáng lập [Ethereum](/) Gavin Wood ngay sau khi Ethereum ra mắt vào năm 2014. Gavin đã diễn đạt thành lời một giải pháp cho vấn đề mà nhiều người dùng tiền mã hóa đời đầu cảm nhận được: Web yêu cầu quá nhiều sự tin tưởng. Nghĩa là, hầu hết môi trường Web mà mọi người biết và sử dụng ngày nay đều dựa vào việc tin tưởng một số ít các công ty tư nhân sẽ hành động vì lợi ích tốt nhất của công chúng.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Kiến trúc nút phi tập trung, đại diện cho Web3](./web3.png)
 
 ### Web3 là gì? {#what-is-web3}
 
@@ -128,9 +128,9 @@ Rào cản kỹ thuật để gia nhập vào việc sử dụng Web3 hiện t�
 
 ### Giáo dục {#education}
 
-Web3 giới thiệu các mô hình mới đòi hỏi phải học các mô hình tư duy khác với những mô hình được sử dụng trong Web 2.0. Một nỗ lực giáo dục tương tự đã diễn ra khi Web 1.0 trở nên phổ biến vào cuối những năm 1990; những người ủng hộ world wide web đã sử dụng một loạt các kỹ thuật giáo dục để giáo dục công chúng từ những phép ẩn dụ đơn giản (xa lộ thông tin, trình duyệt, lướt web) cho đến [các chương trình phát sóng truyền hình](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 không khó, nhưng nó khác biệt. Các sáng kiến giáo dục thông báo cho người dùng Web2 về các mô hình Web3 này là rất quan trọng đối với sự thành công của nó.
+Web3 giới thiệu các mô hình mới yêu cầu học các mô hình tư duy khác so với những mô hình được sử dụng trong Web 2.0. Một nỗ lực giáo dục tương tự đã diễn ra khi Web 1.0 trở nên phổ biến vào cuối những năm 1990; những người ủng hộ World Wide Web đã sử dụng hàng loạt các kỹ thuật giáo dục để giáo dục công chúng từ những phép ẩn dụ đơn giản (xa lộ thông tin, trình duyệt, lướt web) cho đến [các chương trình phát sóng trên truyền hình](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 không khó, nhưng nó khác biệt. Các sáng kiến giáo dục nhằm cung cấp thông tin cho người dùng Web2 về các mô hình Web3 này là rất quan trọng đối với sự thành công của nó.
 
-Ethereum.org đóng góp vào việc giáo dục Web3 thông qua [Chương trình Dịch thuật](/contributing/translation-program/) của chúng tôi, nhằm mục đích dịch các nội dung quan trọng của Ethereum sang càng nhiều ngôn ngữ càng tốt.
+Ethereum.org đã đóng góp vào việc giáo dục Web3 thông qua [Chương trình Dịch thuật](/contributing/translation-program/) của mình, giúp cung cấp các nội dung quan trọng về Ethereum bằng hàng chục ngôn ngữ.
 
 ### Cơ sở hạ tầng tập trung {#centralized-infrastructure}
 

@@ -1,6 +1,6 @@
 ---
-title: زبان کے وسائل
-description: ایتھیریم کے بارے میں جاننے کے لیے غیر انگریزی وسائل
+title: "زبان کے وسائل"
+description: "ایتھیریم کے بارے میں جاننے کے لیے غیر انگریزی وسائل"
 lang: ur
 ---
 
@@ -16,9 +16,9 @@ lang: ur
 
 <span dir="ltr">Ethereum.org</span> کا مقامی طور پر <span dir="ltr">40</span> سے زیادہ زبانوں میں ترجمہ کیا گیا ہے جسے آپ ہمارے زبان کے انتخاب کنندہ مینو کا استعمال کرتے ہوئے تلاش کر سکتے ہیں، جو ہر صفحے کے اوپری حصے میں واقع ہے۔
 
-![Language selector menu](./language-selector-menu.png)
+![زبان کے انتخاب کنندہ مینو](./language-selector-menu.png)
 
-اگر آپ دو زبانیں بولتے ہیں اور زیادہ لوگوں تک پہنچنے میں ہماری مدد کرنا چاہتے ہیں، تو آپ [<span dir="ltr">ethereum.org</span> کے ترجمہ پروگرام](/contributing/translation-program/#translation-program) میں بھی شامل ہو سکتے ہیں اور ویب سائٹ کا ترجمہ کرنے میں ہماری مدد کر سکتے ہیں۔
+اگر آپ دو زبانیں بولتے ہیں اور زیادہ لوگوں تک پہنچنے میں ہماری مدد کرنا چاہتے ہیں، تو آپ [<span dir="ltr">ethereum.org</span> کے ترجمہ پروگرام](/contributing/translation-program/) میں بھی شامل ہو سکتے ہیں اور ویب سائٹ کا ترجمہ کرنے میں ہماری مدد کر سکتے ہیں۔
 
 ## کمیونٹی کے وسائل {#community}
 
@@ -27,7 +27,7 @@ lang: ur
 **خبریں**
 
 - [<span dir="ltr">BeInCrypto</span>](http://www.beincrypto.com.br) - کرپٹو کرنسی کی خبریں اور مضامین، بشمول ایکسچینجز کی فہرست، جو برازیل میں دستیاب ہیں
-- [<span dir="ltr">Cointelegraph</span>](http://cointelegraph.com.br/category/analysis) - <span dir="ltr">Cointelegraph</span> کا برازیلی ورژن، جو کرپٹو کرنسی کی خبروں کا ایک بڑا ادارہ ہے
+- [<span dir="ltr">Cointelegraph</span>](https://cointelegraph.com.br/) - <span dir="ltr">Cointelegraph</span> کا برازیلی ورژن، جو کرپٹو کرنسی کی خبروں کا ایک بڑا ادارہ ہے
 - [<span dir="ltr">Livecoins</span>](http://www.livecoins.com.br/ethereum) - کرپٹو کرنسی کی خبریں اور ٹولز
 - [<span dir="ltr">Seudinheiro</span>](http://www.seudinheiro.com/criptomoedas/) - کرپٹو کرنسی کی خبریں اور رپورٹس
 - [<span dir="ltr">Modular Crypto</span>](https://modularcrypto.xyz/) - کرپٹو کرنسی کی خبریں اور تعلیمی مضامین
@@ -37,7 +37,7 @@ lang: ur
 - [<span dir="ltr">web3dev</span>](https://www.web3dev.com.br/) - <span dir="ltr">Web3</span> ڈیولپرز کے لیے مواد کا مرکز اور ڈسکارڈ کمیونٹی۔
 - [<span dir="ltr">Web3Brasil</span>](https://github.com/web3brasil/web3brasil) - <span dir="ltr">Web3</span> اور غیر مرکزی مالیات (DeFi) سیکھنے کے وسائل
 - [<span dir="ltr">CriptoFacil</span>](http://www.criptofacil.com/ultimas-noticias/) - کرپٹو کرنسی کی خبریں اور تعلیم، بشمول مبتدیوں کے لیے 'ایتھیریم' اور مبتدیوں کے لیے 'غیر مرکزی مالیات (DeFi)'
-- [<span dir="ltr">CriptoAtivos</span>](http://www.criptoativos.wiki.br/) - کرپٹو کرنسی کی دنیا سے بصیرت، تعلیم اور بلاگ
+- [<span dir="ltr">CriptoAtivos</span>](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - کرپٹو کرنسی کی دنیا سے بصیرت، تعلیم اور بلاگ
 - [<span dir="ltr">Cointimes</span>](http://www.cointimes.com.br/) - کرپٹو کرنسی کی خبریں اور تعلیم
 - [<span dir="ltr">Web3 starter pack</span>](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - ایک گائیڈ جو کرپٹو کے سب سے زیادہ پوچھے جانے والے اور بنیادی سوالات کے جوابات دیتی ہے
 
@@ -45,7 +45,7 @@ lang: ur
 
 **عمومی وسائل**
 
-- [<span dir="ltr">Ethereum.cn</span>](https://www.ethereum.cn/) - کمیونٹی کے زیر انتظام مواد، جس میں اتفاق رائے کی تہہ کی اپ گریڈ، تمام بنیادی ڈیولپرز کی میٹنگ کے نوٹس، لیئر ۲ (l2) وغیرہ شامل ہیں۔
+- [<span dir="ltr">Ethereum.cn</span>](https://www.ethereum.cn/) - کمیونٹی کے زیر انتظام مواد، جس میں اتفاق رائے کی تہہ کی اپ گریڈ، تمام بنیادی ڈیولپرز کی میٹنگ کے نوٹس، لیئر ۲ (L2) وغیرہ شامل ہیں۔
 - [<span dir="ltr">EthFans</span>](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - بنیادی باتوں سے لے کر جدید ایتھیریم موضوعات تک سب کچھ سیکھیں
 - [<span dir="ltr">Unitimes</span>](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - کمیونٹی کے زیر انتظام مواد، جس میں ایتھیریم، غیر مرکزی مالیات (DeFi)، <span dir="ltr">NFT</span>، اور <span dir="ltr">Web3</span> سے متعلق علم شامل ہے
 - [<span dir="ltr">123ETH</span>](https://123eth.org/) - ایتھیریم ایکو سسٹم کا ایک پورٹل

@@ -49,7 +49,7 @@ Other types include:
 
 For more explanation, take a look at the docs:
 
-- [See Vyper types](https://docs.vyperlang.org/en/v0.1.0-beta.6/types.html#value-types)
+- [See Vyper types](https://docs.vyperlang.org/en/stable/types.html#value-types)
 - [See Solidity types](https://docs.soliditylang.org/en/latest/types.html#value-types)
 
 ### Memory {#memory}
@@ -112,12 +112,12 @@ function balanceOf(address _owner) public view returns (uint256 _balance) {
 ```
 
 ```python
-dappName: public(string)
+dappName: public(String[64])
 
 @view
-@public
-def readName() -> string:
-  return dappName
+@external
+def readName() -> String[64]:
+  return self.dappName
 ```
 
 What is considered modifying state:
@@ -151,7 +151,7 @@ constructor() public {
 ```python
 # Vyper example
 
-@external
+@deploy
 def __init__(_beneficiary: address, _bidding_time: uint256):
     self.beneficiary = _beneficiary
     self.auctionStart = block.timestamp
@@ -328,7 +328,7 @@ import "../node_modules/@openzeppelin/contracts/math/SafeMath.sol";
 // Learn more: https://solidity.readthedocs.io/en/v0.5.10/contracts.html#inheritance
 contract CryptoPizza is IERC721, ERC165 {
     // Uses OpenZeppelin's SafeMath library to perform arithmetic operations safely.
-    // Learn more: https://docs.openzeppelin.com/contracts/2.x/api/math#SafeMath
+    // Learn more: https://docs.openzeppelin.com/contracts/3.x/api/math#safemath
     using SafeMath for uint256;
 
     // Constant state variables in Solidity are similar to other languages
@@ -598,7 +598,7 @@ contract CryptoPizza is IERC721, ERC165 {
     {
         address owner = pizzaToOwner[pizzaId];
         // Disable solium check because of
-        // https://github.com/duaraghav8/Solium/issues/175
+        // https://github.com/duaraghav8/Ethlint/issues/175
         // solium-disable-next-line operator-whitespace
         return (spender == owner ||
             this.getApproved(pizzaId) == spender ||

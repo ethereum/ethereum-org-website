@@ -1,6 +1,6 @@
 ---
-title: Communautés en ligne
-description: Découvrez les forums en ligne, les salons de discussion et les communautés sur les réseaux sociaux où les passionnés d'Ethereum se réunissent pour discuter et collaborer.
+title: "Communautés en ligne"
+description: "Découvrez les forums en ligne, les salons de discussion et les communautés sur les réseaux sociaux où les passionnés d'Ethereum se réunissent pour discuter et collaborer."
 lang: fr
 ---
 
@@ -48,11 +48,11 @@ Si vous pensez qu'une communauté devrait être ajoutée ou supprimée sur la ba
 <SocialListItem socialIcon="discord"><Link href="https://ethglobal.com/discord">Ethereum Hackers</Link> - salon Discord géré par ETHGlobal : une communauté en ligne pour les hackers Ethereum du monde entier</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/5W5tVb3">CryptoDevs</Link> - communauté Discord axée sur le développement Ethereum</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethstaker">EthStaker Discord</Link> - conseils, éducation, soutien et ressources gérés par la communauté pour les stakers actuels et potentiels</SocialListItem>
-<SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethereum-org">Équipe du site Web Ethereum.org</Link> - passez discuter du développement Web et du design d'ethereum.org avec l'équipe et les membres de la communauté</SocialListItem>
+<SocialListItem socialIcon="discord"><Link href="/discord/">Équipe du site Web Ethereum.org</Link> - passez discuter du développement Web et du design d'ethereum.org avec l'équipe et les membres de la communauté</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.matos.club/">Matos Discord</Link> - communauté de créateurs Web3 où se retrouvent les bâtisseurs, les figures de proue de l'industrie et les passionnés d'Ethereum. Nous sommes passionnés par le développement, le design et la culture Web3. Venez construire avec nous.</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://matrix.to/#/#ethereum_solidity:gitter.im">Solidity Matrix</Link> - salon de discussion pour le développement Solidity (Matrix)</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://ethereum.stackexchange.com/">Ethereum Stack Exchange</Link> <i>- forum de questions-réponses</i></SocialListItem>
-<SocialListItem socialIcon="webpage"><Link href="https://app.peera.ai/">Peera Community Forum</Link> <i>- forum de questions-réponses décentralisé</i></SocialListItem>
+<SocialListItem socialIcon="webpage"><Link href="https://www.peera.ai/community-forum">Peera Community Forum</Link> <i>- forum de questions-réponses décentralisé</i></SocialListItem>
 
 ## YouTube et X (anciennement Twitter) {#youtube-and-twitter}
 

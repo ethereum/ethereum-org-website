@@ -1,7 +1,7 @@
 ---
-title: Einführung in Smart Contracts
+title: "Einführung in Smart Contracts"
 metaTitle: "Smart Contracts: Was sie sind und ihre Vorteile"
-description: Eine nicht-technische Einführung in Smart Contracts
+description: "Was sind Smart Contracts? Eine nicht-technische Einführung in die Programme, die auf Ethereum laufen und Apps wie DeFi, NFTs und DAOs ohne Vermittler antreiben."
 lang: de
 ---
 
@@ -71,7 +71,7 @@ Sie können Berechnungen durchführen, Währungen erstellen, Daten speichern, [N
 
 - [Stablecoins](/stablecoins/)
 - [Erstellung und Verteilung einzigartiger digitaler Vermögenswerte](/nft/)
-- [Ein automatischer, offener Währungsaustausch](/get-eth/#dex)
+- [Ein automatischer, offener Währungsaustausch](/defi/#swaps)
 - [Dezentrales Gaming](/apps/categories/gaming)
 - [Eine Versicherungspolice, die automatisch auszahlt](https://etherisc.com/)
 - [Ein Standard, der es Menschen ermöglicht, maßgeschneiderte, interoperable Währungen zu erstellen](/developers/docs/standards/tokens/)

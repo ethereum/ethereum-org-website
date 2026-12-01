@@ -1,7 +1,7 @@
 ---
-title: 이더리움의 에너지 소비량
-metaTitle: 이더리움 에너지 소비량
-description: 이더리움의 에너지 소비량을 이해하는 데 필요한 기본 정보입니다.
+title: "이더리움의 에너지 소비량"
+metaTitle: "이더리움 에너지 소비량"
+description: "이더리움의 에너지 소비량을 이해하는 데 필요한 기본 정보입니다."
 lang: ko
 ---
 
@@ -50,7 +50,7 @@ lang: ko
 
 초기부터 이더리움은 지분 증명 기반의 합의 메커니즘을 구현할 계획이었지만, 보안과 탈중앙화를 희생하지 않고 이를 달성하기 위해서는 수년간의 집중적인 연구 개발이 필요했습니다. 따라서 네트워크를 시작하기 위해 작업증명 메커니즘이 사용되었습니다. 작업증명은 채굴자가 컴퓨팅 하드웨어를 사용하여 값을 계산하도록 요구하며, 이 과정에서 에너지를 소비합니다.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![머지 전후 이더리움의 에너지 소비량 비교: 왼쪽의 에펠탑(높이 330m)은 머지 이전의 높은 에너지 소비량을 상징하고, 오른쪽의 4cm 높이의 작은 레고 피규어는 머지 이후 에너지 사용량의 극적인 감소를 나타냄](energy_consumption_pre_post_merge.png)
 
 CCRI는 머지로 인해 이더리움의 연간 전력 소비량이 **99.988%** 이상 감소했다고 추정합니다. 마찬가지로 이더리움의 탄소 발자국은 약 **99.992%**(11,016,000톤에서 870톤 CO2e로) 감소했습니다. 이를 이해하기 쉽게 설명하자면, 배출량 감소는 위 그림에 설명된 것처럼 에펠탑 높이에서 작은 플라스틱 장난감 피규어 크기로 줄어든 것과 같습니다. 결과적으로 네트워크를 보호하는 데 드는 환경적 비용이 크게 감소했습니다. 동시에 네트워크의 보안도 향상된 것으로 여겨집니다.
 
@@ -83,3 +83,5 @@ CCRI는 머지로 인해 이더리움의 연간 전력 소비량이 **99.988%** 
 
 - [비콘 체인](/roadmap/beacon-chain)
 - [머지](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

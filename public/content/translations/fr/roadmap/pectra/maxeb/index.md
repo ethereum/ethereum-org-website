@@ -30,11 +30,11 @@ Lorsque vous gérez un validateur, vous disposez d'un ensemble d'identifiants de
 
 1. Identifiants de retrait de **Type 0** : Si les identifiants de retrait de votre validateur commencent par `0x00...`, vous avez effectué votre dépôt avant le hard fork Shapella et vous n'avez pas encore configuré d'adresse de retrait.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Identifiant de retrait de type 0](./0x00-wd.png)
 
 2. Identifiants de retrait de **Type 1** : Si les identifiants de retrait de votre validateur commencent par `0x01...`, vous avez effectué votre dépôt après le hard fork Shapella ou vous avez déjà converti vos identifiants de **Type 0** en identifiants de **Type 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Identifiant de retrait de type 1](./0x01-wd.png)
 
 3. Identifiants de retrait de **Type 2** : Ce nouveau type d'identifiant de retrait commencera par `0x02...` et sera activé après Pectra. Les validateurs disposant d'identifiants de retrait de **Type 2** sont parfois appelés « **validateurs à composition** » (compounding validators).
 
@@ -80,7 +80,7 @@ Le validateur doit...
 - ne pas être dans un état de sortie (ou avoir subi une réduction)
 - ne pas avoir de retraits déclenchés manuellement en attente (ne s'applique pas aux balayages automatiques)
 
-![conversion illustration](./conversion.png)
+![Illustration de conversion](./conversion.png)
 
 ### Prérequis pour la consolidation {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Le validateur cible doit
 - avoir des identifiants de retrait de **Type 2**
 - ne pas être dans un état de sortie.
 
-![consolidation illustration](./consolidation.png)
+![Illustration de consolidation](./consolidation.png)
 
 ### La demande de consolidation {#the-consolidation-request}
 
@@ -145,8 +145,7 @@ Plusieurs outils sont disponibles pour gérer les consolidations. L'outil offici
 
 ### Le fait d'y souscrire modifie-t-il ma chance de proposition ou mes récompenses ? {#change-luck-or-rewards}
 
-Non. Le fait d'y souscrire ne diminue pas vos chances de proposition - vos tâches et la sélection des propositions restent les mêmes. Par exemple, si vous avez deux validateurs de 32 ETH contre un validateur de 64 ETH, vous aurez au total les mêmes chances d'être sélectionné pour proposer un bloc et gagner des récompenses.
-
+Non. Le fait d'y souscrire ne diminue pas vos chances de proposition - vos tâches et la sélection pour les propositions restent les mêmes. Par exemple, si vous avez deux validateurs de 32 ETH contre un seul validateur de 64 ETH, vous aurez au total les mêmes chances d'être sélectionné pour proposer un bloc et gagner des récompenses.
 ### Le fait d'y souscrire modifie-t-il mon risque de réduction ? {#change-slashing-risk}
 
 Pour les opérateurs plus petits ou non professionnels, la réponse courte est non. La réponse plus longue est que, pour les opérateurs professionnels gérant de nombreux validateurs par nœud avec des alertes rapides, la consolidation en un nombre réduit de validateurs peut réduire leur capacité à réagir à une réduction et à prévenir les événements en cascade. La *pénalité* de réduction initiale pour tous les validateurs a été considérablement diminuée, passant de 1 ETH (par 32 ETH) à 0,0078125 ETH (par 32 ETH) pour compenser ce risque.

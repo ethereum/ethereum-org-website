@@ -56,11 +56,11 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - Funkce
     - Největší bezplatná úroveň s 300 miliony výpočetních jednotek měsíčně (\~30 milionů požadavků getLatestBlock)
     - Podpora více řetězců pro Polygon, Starknet, Optimism, Arbitrum
-    - Pohání ~70 % největších decentralizovaných aplikací (dapp) na Ethereu a objemu transakcí decentralizovaných financí (DeFi)
-    - Upozornění webhooků v reálném čase prostřednictvím Alchemy Notify
-    - Nejlepší podpora ve své třídě a spolehlivost / stabilita
-    - NFT API od Alchemy
-    - Řídicí panel s Request Explorer, Mempool Watcher a Composer
+    - Pohání ~70 % největších decentralizovaných aplikací (dapp) na Ethereu a objemu transakcí v decentralizovaných financích (DeFi)
+    - Upozornění webhooků v reálném čase přes Alchemy Notify
+    - Nejlepší podpora a spolehlivost / stabilita ve své třídě
+    - API NFT od Alchemy
+    - Ovládací panel s Request Explorer, Mempool Watcher a Composer
     - Integrovaný přístup k testnetovému faucetu
     - Aktivní komunita tvůrců na Discordu s 18 tisíci uživateli
 
@@ -68,27 +68,27 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - [Dokumentace](https://docs.allnodes.com/)
   - Funkce
     - Žádné limity rychlosti s tokenem PublicNode vytvořeným na stránce portfolia Allnodes.
-    - Bezplatné RPC koncové body zaměřené na soukromí (100+ blockchainů) na [PublicNode](https://www.publicnode.com)
-    - Vyhrazené uzly bez limitů rychlosti pro 90+ blockchainů
-    - Vyhrazené archivní uzly pro 30+ blockchainů
+    - Bezplatné koncové body RPC zaměřené na soukromí (více než 100 blockchainů) na [PublicNode](https://www.publicnode.com)
+    - Vyhrazené uzly bez limitů rychlosti pro více než 90 blockchainů
+    - Vyhrazené archivní uzly pro více než 30 blockchainů
     - Dostupné ve 3 regionech (USA, EU, Asie)
-    - Snímky pro 100+ blockchainů na [PublicNode](https://www.publicnode.com/snapshots)
-    - Technická podpora 24/7 s SLA dostupností 99,90 % - 99,98 % (v závislosti na plánu).
-    - Ceny za hodinu
+    - Snímky pro více než 100 blockchainů na [PublicNode](https://www.publicnode.com/snapshots)
+    - Technická podpora 24/7 se SLA dostupností 99,90 % - 99,98 % (v závislosti na plánu).
+    - Hodinové účtování
     - Platba kreditní kartou, přes PayPal nebo krypto
 
 - [**All That Node**](https://allthatnode.com/)
   - [Dokumentace](https://docs.allthatnode.com/)
   - Funkce
-    - 50 000 požadavků denně s bezplatnou úrovní
+    - 50 000 požadavků denně v bezplatné úrovni
     - Podpora pro více než 40 protokolů
-    - Podporována rozhraní JSON-RPC (EVM, Tendermint), REST a Websocket API
+    - Podpora API JSON-RPC (EVM, Tendermint), REST a Websocket
     - Neomezený přístup k archivním datům
     - Technická podpora 24/7 a dostupnost přes 99,9 %
     - Faucet dostupný na více řetězcích
     - Neomezený přístup ke koncovým bodům s neomezeným počtem klíčů API
     - Podpora Trace/Debug API
-    - Automatické aktualizace
+    - Automatizované aktualizace
 
 - [**Amazon Managed Blockchain**](https://aws.amazon.com/managed-blockchain/)
   - [Dokumentace](https://aws.amazon.com/managed-blockchain/resources/)
@@ -98,18 +98,18 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - JSON-RPC přes HTTP a zabezpečené WebSockets
     - Podporuje 3 řetězce
     - SLA, podpora AWS 24/7
-    - Go Ethereum (Geth) a Lighthouse
+    - Go-ethereum a Lighthouse
 
 - [**Ankr**](https://www.ankr.com/)
   - [Dokumentace](https://docs.ankr.com/)
   - Funkce
-    - Protokol Ankr - otevřený přístup k veřejným koncovým bodům RPC API pro 8+ řetězců
+    - Protokol Ankr - otevřený přístup k veřejným koncovým bodům RPC API pro více než 8 řetězců
     - Vyrovnávání zátěže a monitorování stavu uzlů pro rychlou a spolehlivou bránu k nejbližšímu dostupnému uzlu
     - Prémiová úroveň umožňující koncový bod WSS a neomezený limit rychlosti
-    - Nasazení plného uzlu a uzlu validátoru jedním kliknutím pro 40+ řetězců
+    - Nasazení plného uzlu a uzlu validátoru jedním kliknutím pro více než 40 řetězců
     - Škálování podle potřeby
     - Analytické nástroje
-    - Řídicí panel
+    - Ovládací panel
     - Koncové body RPC, HTTPS a WSS
     - Přímá podpora
 
@@ -117,11 +117,11 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - [Dokumentace](https://docs.blastapi.io/)
   - Funkce
     - Podpora RPC a WSS
-    - Hostování uzlů ve více regionech
+    - Hosting uzlů ve více regionech
     - Decentralizovaná infrastruktura
     - Veřejné API
     - Vyhrazený bezplatný plán
-    - Podpora více řetězců (17+ blockchainů)
+    - Podpora více řetězců (více než 17 blockchainů)
     - Archivní uzly
     - Podpora na Discordu 24/7
     - Monitorování a upozornění 24/7
@@ -131,7 +131,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
 - [**BlockDaemon**](https://blockdaemon.com/)
   - [Dokumentace](https://ubiquity.docs.blockdaemon.com/)
   - Výhody
-    - Řídicí panel
+    - Ovládací panel
     - Na bázi jednotlivých uzlů
     - Analytika
 
@@ -143,7 +143,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Bezplatný registrační balíček a měsíční balíček
     - Metoda Trace + podpora archivních dat
     - Balíčky s platností až 90 dní
-    - Vlastní plán a platba podle využití (pay-as-you-go)
+    - Vlastní plán a platba podle využití
     - Platba v kryptu
     - Přímá podpora a technická podpora
 
@@ -153,7 +153,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Vysoce dostupná, rychlá a škálovatelná služba RPC
     - Podpora více řetězců
     - Bezplatné tarify
-    - Uživatelsky přívětivý řídicí panel
+    - Uživatelsky přívětivý ovládací panel
     - Poskytuje datové služby blockchainu nad rámec RPC
 
 - [**Chainstack**](https://chainstack.com/)
@@ -165,19 +165,19 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Koncové body RPC a WSS
     - Vyhrazené plné a archivní uzly
     - Rychlá doba synchronizace pro vyhrazená nasazení
-    - Přineste si vlastní cloud (Bring your cloud)
-    - Ceny za hodinu
+    - Přineste si vlastní cloud
+    - Hodinové účtování
     - Přímá podpora 24/7
 
 - [**dRPC**](https://drpc.org/)
   - [Dokumentace](https://drpc.org/docs)
-  - NodeCloud: Plug-n-play RPC infrastruktura od 10 $ (USD) – plná rychlost, žádné limity
+  - NodeCloud: Plug-n-play RPC infrastruktura od 10 USD – plná rychlost, žádné limity
   - Funkce NodeCloud:
     - Podpora API pro 185 sítí
-    - Distribuovaný fond 40+ poskytovatelů
+    - Distribuovaný fond více než 40 poskytovatelů
     - Globální pokrytí s devíti (9) geoklastry
     - Systém vyrovnávání zátěže poháněný umělou inteligencí
-    - Paušální ceny podle využití (pay-as-you-go) – žádné zdražování, žádné vypršení platnosti, žádné vázanosti
+    - Paušální ceny podle využití – žádné zdražování, žádné vypršení platnosti, žádné vázanosti
     - Neomezené klíče, granulární úpravy klíčů, týmové role, ochrana front-endu
     - Paušální sazba metod na 20 výpočetních jednotek (CU) za metodu
     - [Seznam řetězců veřejných koncových bodů](https://drpc.org/chainlist)
@@ -187,13 +187,13 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
 - [**GetBlock**](https://getblock.io/)
   - [Dokumentace](https://getblock.io/docs/get-started/authentication-with-api-key/)
   - Funkce
-    - Přístup k 40+ uzlům blockchainu
+    - Přístup k více než 40 uzlům blockchainu
     - 40 tisíc bezplatných požadavků denně
     - Neomezený počet klíčů API
     - Vysoká rychlost připojení 1 GB/s
     - Trace+Archive
     - Pokročilá analytika
-    - Automatické aktualizace
+    - Automatizované aktualizace
     - Technická podpora
 
 - [**InfStones**](https://infstones.com/)
@@ -201,32 +201,32 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Možnost bezplatné úrovně
     - Škálování podle potřeby
     - Analytika
-    - Řídicí panel
+    - Ovládací panel
     - Unikátní koncové body API
     - Vyhrazené plné uzly
     - Rychlá doba synchronizace pro vyhrazená nasazení
     - Přímá podpora 24/7
-    - Přístup k 50+ uzlům blockchainu
+    - Přístup k více než 50 uzlům blockchainu
 
 - [**Infura**](https://infura.io/)
-  - [Dokumentace](https://infura.io/docs)
+  - [Dokumentace](https://docs.infura.io/)
   - Funkce
     - Možnost bezplatné úrovně
     - Škálování podle potřeby
     - Placená archivní data
     - Přímá podpora
-    - Řídicí panel
+    - Ovládací panel
 
 - [**Kaleido**](https://kaleido.io/)
   - [Dokumentace](https://docs.kaleido.io/)
   - Funkce
-    - Bezplatná startovací úroveň
+    - Bezplatná počáteční úroveň
     - Nasazení uzlu Etherea jedním kliknutím
     - Přizpůsobitelní klienti a algoritmy (Geth, Quorum a Besu || PoA, IBFT a Raft)
-    - 500+ administrativních a servisních API
+    - Více než 500 administrativních a servisních API
     - RESTful rozhraní pro odesílání transakcí Etherea (podporováno Apache Kafka)
     - Odchozí streamy pro doručování událostí (podporováno Apache Kafka)
-    - Hluboká sbírka offchain a doplňkových služeb (např. bilaterální šifrovaný přenos zpráv)
+    - Hluboká sbírka „offchain“ a doplňkových služeb (např. oboustranný šifrovaný přenos zpráv)
     - Přímý onboarding do sítě se správou a řízením přístupu na základě rolí
     - Sofistikovaná správa uživatelů pro administrátory i koncové uživatele
     - Vysoce škálovatelná, odolná infrastruktura podnikové třídy
@@ -234,7 +234,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Tethering na Ethereum Mainnet
     - Certifikace ISO 27k a SOC 2, Type 2
     - Dynamická konfigurace za běhu (např. přidávání cloudových integrací, změna vstupů uzlů atd.)
-    - Podpora pro orchestraci nasazení ve více cloudech, více regionech a hybridních nasazeních
+    - Podpora pro orchestrace nasazení ve více cloudech, více regionech a hybridních nasazení
     - Jednoduché hodinové ceny na bázi SaaS
     - SLA a podpora 24x7
 
@@ -246,7 +246,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Open-source
     - Plně decentralizované SDK
     - Integrace Ethers.js
-    - Intuitivní rozhraní pro řízení projektů
+    - Intuitivní rozhraní pro správu projektů
     - Integrita dat založená na konsensu
     - Podpora více řetězců
 
@@ -255,10 +255,10 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - Funkce
     - Bezplatné sdílené uzly
     - Bezplatné sdílené archivní uzly
-    - Zaměřeno na soukromí (zásada neuchovávání protokolů)
+    - Zaměřeno na soukromí (zásada neuchovávání záznamů)
     - Podpora napříč řetězci
     - Škálování podle potřeby
-    - Řídicí panel
+    - Ovládací panel
     - Unikátní Ethereum SDK
     - Unikátní koncové body API
     - Přímá technická podpora
@@ -274,15 +274,15 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
 - [**NodeFlare**](https://nodeflare.app/)
   - [Dokumentace](https://nodeflare.app/docs/quick-start)
   - Funkce
-    - 8 EVM řetězců včetně Etherea, Base, Arbitrum One a Optimism
-    - 4 regiony (Evropa, Asie, Severní Amerika) s automatickým převzetím služeb při selhání na nejbližší zdravý uzel
-    - Bezplatný veřejný koncový bod (bez klíče API) + bezplatný plán s 3 miliony výpočetních jednotek měsíčně
-    - Účtování výpočetních jednotek – platíte jen za to, co využijete, náročnější volání stojí více
-    - Žádné omezování rychlosti u placených plánů
+    - 17 EVM řetězců včetně Etherea, Base, Arbitrum One, Optimism a Unichain
+    - Vlastní bare-metal uzly s bránami ve Frankfurtu, Londýně, Ashburnu, Chicagu, Los Angeles a Singapuru
+    - Bezplatný veřejný koncový bod (bez klíče API, 50 požadavků za 10 sekund na IP)
+    - Bezplatný klíč API s 3 miliony výpočetních jednotek měsíčně a 10 požadavky za sekundu, bez kreditní karty
+    - Účtování výpočetních jednotek – náročnější volání stojí více
 
 - [**NOWNodes**](https://nownodes.io/)
   - Funkce
-    - Přístup k 50+ uzlům blockchainu
+    - Přístup k více než 50 uzlům blockchainu
     - Bezplatný klíč API
     - Průzkumníky bloků
     - Doba odezvy API ⩽ 1 s
@@ -296,9 +296,9 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Decentralizovaný protokol RPC a tržiště
     - Bezplatná úroveň 1 milion požadavků denně (na koncový bod, max. 2)
     - Program Pre-Stake+ (pokud potřebujete více než 1 milion požadavků denně)
-    - Podpora 15+ blockchainů
-    - 6400+ uzlů vydělávajících POKT za obsluhu aplikací
-    - Podpora archivních uzlů, archivních uzlů s trasováním a testnetových uzlů
+    - Podpora více než 15 blockchainů
+    - Více než 6400 uzlů vydělávajících POKT za obsluhu aplikací
+    - Podpora archivního uzlu, archivního uzlu s trasováním a testnetového uzlu
     - Klientská diverzita uzlů na Ethereum Mainnet
     - Žádný jediný bod selhání
     - Nulové prostoje
@@ -308,17 +308,17 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Nekonečné škálování počtu požadavků za den a uzlů za hodinu podle potřeby
     - Nejsoukromější možnost odolná vůči cenzuře
     - Praktická podpora pro vývojáře
-    - Řídicí panel a analytika [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Ovládací panel a analytika [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentace](https://www.quicknode.com/docs/)
   - Funkce
     - Technická podpora 24/7 a vývojářská komunita na Discordu
-    - Geograficky vyvážená síť s nízkou latencí, využívající více cloudů/bare metal
+    - Geograficky vyvážená síť s nízkou latencí, multi cloud/metal
     - Podpora více řetězců (Optimism, Arbitrum, Polygon + 11 dalších)
-    - Střední vrstvy pro rychlost a stabilitu (směrování volání, mezipaměť, indexování)
-    - Monitorování chytrých kontraktů prostřednictvím webhooků
-    - Intuitivní řídicí panel, analytická sada, RPC composer
+    - Střední vrstvy pro rychlost a stabilitu (směrování hovorů, mezipaměť, indexování)
+    - Monitorování chytrých kontraktů přes Webhooky
+    - Intuitivní ovládací panel, analytická sada, RPC composer
     - Pokročilé bezpečnostní funkce (JWT, maskování, whitelisting)
     - API pro data a analytiku NFT
     - [Certifikace SOC2](https://www.quicknode.com/security)
@@ -334,8 +334,8 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - [Dokumentace](https://docs.senseinode.com/)
   - Funkce
     - Vyhrazené a sdílené uzly
-    - Řídicí panel
-    - Hostování mimo AWS u více poskytovatelů hostingu v různých lokalitách v Latinské Americe
+    - Ovládací panel
+    - Hosting mimo AWS u více poskytovatelů hostingu na různých místech v Latinské Americe
     - Klienti Prysm a Lighthouse
 
 - [**SettleMint**](https://console.settlemint.com/)
@@ -346,10 +346,10 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Podpora GraphQL
     - Koncové body RPC a WSS
     - Vyhrazené plné uzly
-    - Přineste si vlastní cloud (Bring your cloud)
+    - Přineste si vlastní cloud
     - Analytické nástroje
-    - Řídicí panel
-    - Ceny za hodinu
+    - Ovládací panel
+    - Hodinové účtování
     - Přímá podpora
 
 - [**Tenderly**](https://tenderly.co/web3-gateway)
@@ -360,12 +360,12 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Až 8x rychlejší pracovní zátěže náročné na čtení
     - 100% konzistentní přístup ke čtení
     - Koncové body JSON-RPC
-    - Nástroj pro tvorbu požadavků RPC a náhled požadavků na bázi uživatelského rozhraní
+    - Nástroj pro tvorbu požadavků RPC a náhled požadavků založený na uživatelském rozhraní
     - Úzce integrováno s vývojovými, ladicími a testovacími nástroji Tenderly
     - Simulace transakcí
     - Analytika využití a filtrování
     - Snadná správa přístupových klíčů
-    - Vyhrazená inženýrská podpora prostřednictvím chatu, e-mailu a Discordu
+    - Vyhrazená inženýrská podpora přes chat, e-mail a Discord
 
 - [**Tokenview**](https://services.tokenview.io/)
   - [Dokumentace](https://services.tokenview.io/docs?type=nodeService)
@@ -374,8 +374,8 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Podpora více řetězců (Bitcoin, Ethereum, Tron, BNB Smart Chain, Ethereum Classic)
     - Koncové body RPC i WSS jsou otevřené k použití
     - Neomezený přístup k API archivních dat
-    - Řídicí panel s Request Explorer a Mempool Watcher
-    - API pro data NFT a upozornění webhooků
+    - Ovládací panel s Request Explorer a Mempool Watcher
+    - API pro data NFT a upozornění Webhook
     - Platba v kryptu
     - Externí podpora pro dodatečné požadavky na chování
 
@@ -387,7 +387,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Automatizace procesů
     - Bezplatné tarify
     - Vysoké limity, které vyhovují každému uživateli
-    - Podpora různých uzlů
+    - Podpora pro různé uzly
     - Škálování zdrojů
     - Vysoké rychlosti zpracování
 
@@ -404,13 +404,12 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - [Dokumentace](https://www.zeeve.io/docs/)
   - Funkce
     - No-code automatizační platforma podnikové třídy poskytující nasazení, monitorování a správu uzlů a sítí blockchainu
-    - 30+ podporovaných protokolů a integrací a další přibývají
-    - Služby infrastruktury Web3 s přidanou hodnotou, jako je decentralizované úložiště, decentralizovaná identita (DID) a datová API blockchainové účetní knihy pro reálné případy použití
-    - Podpora 24/7 a proaktivní monitorování zajišťují neustálé zdraví uzlů.
-    - Koncové body RPC nabízejí ověřený přístup k API, bezproblémovou správu s intuitivním řídicím panelem a analytikou.
-    - Poskytuje na výběr možnosti spravovaného cloudu i vlastního cloudu (bring your own cloud) a podporuje všechny hlavní poskytovatele cloudu, jako jsou AWS, Azure, Google Cloud, Digital Ocean a on-premise řešení.
+    - Více než 30 podporovaných protokolů a integrací a další přibývají
+    - Služby infrastruktury Web3 s přidanou hodnotou, jako je decentralizované úložiště, decentralizovaná identita a datová API blockchainové účetní knihy pro reálné případy použití
+    - Podpora 24/7 a proaktivní monitorování neustále zajišťují zdraví uzlů.
+    - Koncové body RPC nabízejí ověřený přístup k API, bezproblémovou správu s intuitivním ovládacím panelem a analytikou.
+    - Poskytuje na výběr možnosti spravovaného cloudu i vlastního cloudu a podporuje všechny hlavní poskytovatele cloudu, jako jsou AWS, Azure, Google Cloud, Digital Ocean a on-premise.
     - Používáme inteligentní směrování, abychom pokaždé zasáhli uzel nejblíže vašemu uživateli
-
 
 ## Další čtení {#further-reading}
 
@@ -422,5 +421,4 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
 
 ## Související návody {#related-tutorials}
 
-- [Začínáme s vývojem na Ethereu pomocí Alchemy](/developers/tutorials/getting-started-with-ethereum-development-using-alchemy/)
 - [Průvodce odesíláním transakcí pomocí Web3 a Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)

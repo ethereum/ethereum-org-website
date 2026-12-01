@@ -50,7 +50,7 @@ summary: "以太坊上的應用程式是免費、全球性的，並且使用公�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![以太坊開發者建構區塊的插圖](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "以太坊上的應用程式是免費、全球性的，並且使用公�
 <ExpandableCard title="哪個是最好的加密貨幣錢包？" visible>
   <p>加密貨幣錢包讓您持有代幣並管理您的以太坊帳戶。有許多很棒的錢包，每個都有不同的用途。要找出最適合您的錢包，請造訪我們的[錢包列表](/wallets/find-wallet)。</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

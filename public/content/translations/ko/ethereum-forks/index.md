@@ -1,6 +1,6 @@
 ---
-title: 모든 이더리움 포크 타임라인 (2014년~현재)
-description: 주요 마일스톤, 릴리스 및 포크를 포함한 이더리움 블록체인의 역사입니다.
+title: "모든 이더리움 포크 타임라인 (2014년~현재)"
+description: "주요 마일스톤, 릴리스 및 포크를 포함한 이더리움 블록체인의 역사입니다."
 lang: ko
 sidebarDepth: 1
 authors: ["닉소"]
@@ -24,7 +24,7 @@ authors: ["닉소"]
 
 **실행 업그레이드 명명 규칙**
 
-2021년부터 **실행 계층**의 업그레이드는 연대순으로 [이전 데브콘(Devcon) 및 데브커넥트(Devconnect) 개최지](https://devcon.org/en/past-events/)의 도시 이름을 따서 명명됩니다.
+2021년부터 <strong>실행 계층</strong>의 업그레이드는 연대순으로 [이전 데브콘(Devcon) 및 데브커넥트(Devconnect) 개최지](https://devcon.org/en/past-events/)의 도시 이름을 따서 명명됩니다.
 
 | 업그레이드 이름 | 데브콘(넥트) 연도 | 데브콘 횟수 | 업그레이드 날짜 |
 | -------------- | ----------------- | ------------- | ------------ |
@@ -43,7 +43,7 @@ authors: ["닉소"]
 
 **합의 업그레이드 명명 규칙**
 
-[비콘 체인](/glossary/#beacon-chain) 출시 이후, **합의 레이어**의 업그레이드는 알파벳 순서로 시작하는 천체 별의 이름을 따서 명명됩니다.
+[비콘 체인](/glossary/#beacon-chain) 출시 이후, <strong>합의 레이어</strong>의 업그레이드는 알파벳 순서로 시작하는 천체 별의 이름을 따서 명명됩니다.
 
 | 업그레이드 이름                                              | 업그레이드 날짜 |
 | --------------------------------------------------------- | ------------ |
@@ -86,15 +86,13 @@ authors: ["닉소"]
 
 [푸사카에 대해 더 알아보기](/roadmap/fusaka/)
 
-### 프라하-엘렉트라 ("펙트라") {#pectra}
-
 <NetworkUpgradeSummary name="pectra" />
 
-프라하-엘렉트라("펙트라") 업그레이드에는 모든 사용자, 레이어 2 네트워크, 스테이커 및 노드 운영자의 경험을 향상시키는 것을 목표로 하는 이더리움 프로토콜에 대한 몇 가지 개선 사항이 포함되었습니다.
+프라하-엘렉트라("펙트라") 업그레이드에는 모든 사용자, 레이어 2 (L2) 네트워크, 스테이커 및 노드 운영자의 경험을 향상시키는 것을 목표로 하는 이더리움 프로토콜에 대한 몇 가지 개선 사항이 포함되었습니다.
 
-스테이킹은 복리 검증자 계정과 실행 인출 주소를 사용하여 스테이킹된 자금에 대한 제어력을 향상시키는 업그레이드를 받았습니다. EIP-7251은 단일 검증자의 최대 유효 잔고를 2048로 늘려 스테이커의 자본 효율성을 개선했습니다. EIP-7002는 실행 계정이 자금의 일부를 인출하거나 종료하는 것을 포함하여 검증자 작업을 안전하게 트리거할 수 있도록 하여 ETH 스테이커의 경험을 개선하는 동시에 노드 운영자의 책임성을 강화하는 데 도움을 주었습니다.
+스테이킹은 검증자 계정의 복리 적용과 실행 인출 주소를 사용한 스테이킹된 자금에 대한 제어력 향상으로 업그레이드되었습니다. EIP-7251은 단일 검증자의 최대 유효 잔고를 2048로 늘려 스테이커의 자본 효율성을 향상시켰습니다. EIP-7002는 실행 계정이 종료 또는 자금의 일부 인출을 포함한 검증자 작업을 안전하게 트리거할 수 있도록 하여 ETH 스테이커의 경험을 개선하는 동시에 노드 운영자의 책임성을 강화하는 데 도움을 주었습니다.
 
-업그레이드의 다른 부분은 일반 사용자의 경험을 개선하는 데 중점을 두었습니다. EIP-7702는 일반적인 비 스마트 컨트랙트 계정([EOA](/glossary/#eoa))이 스마트 컨트랙트와 유사한 코드를 실행할 수 있는 기능을 도입했습니다. 이를 통해 트랜잭션 일괄 처리, 가스 스폰서십, 대체 인증, 프로그래밍 가능한 지출 제어, 계정 복구 메커니즘 등 기존 이더리움 계정에 대한 무한한 새로운 기능이 열렸습니다.
+업그레이드의 다른 부분은 일반 사용자의 경험을 개선하는 데 중점을 두었습니다. EIP-7702는 일반 비 스마트 컨트랙트 계정([외부 소유 계정(EOA)](/glossary/#eoa))이 스마트 컨트랙트와 유사한 코드를 실행할 수 있는 기능을 도입했습니다. 이는 트랜잭션 일괄 처리, 가스 대납, 대체 인증, 프로그래밍 가능한 지출 제어, 계정 복구 메커니즘 등 기존 이더리움 계정에 대한 무한한 새로운 기능을 열어주었습니다.
 
 <ExpandableCard title="펙트라 EIPs" contentPreview="이 업그레이드에 포함된 공식 개선 사항입니다.">
 
@@ -104,7 +102,7 @@ authors: ["닉소"]
   <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>EOA 계정 코드 설정</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>블롭 처리량 증가</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>콜 데이터 비용 증가</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>실행 계층(EL) 구성 파일에 블롭 일정 추가</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>EL 구성 파일에 블롭 일정 추가</em></li>
 </ul>
 
 더 나은 스테이킹 경험:
@@ -126,13 +124,11 @@ authors: ["닉소"]
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [펙트라가 스테이킹 경험을 향상시키는 방법](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [엘렉트라 업그레이드 사양 읽기](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
+- [엘렉트라 업그레이드 사양 읽어보기](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
 - [프라하-엘렉트라("펙트라") FAQ](/roadmap/pectra/)
 
 <Divider />
-
 ## 2024 {#2024}
 
 ### 칸쿤-데넵 ("덴쿤") {#dencun}
@@ -141,9 +137,9 @@ authors: ["닉소"]
 
 #### 칸쿤 요약 {#cancun-summary}
 
-칸쿤 업그레이드에는 데넵 합의 업그레이드와 함께 확장성 향상을 목표로 하는 이더리움의 _실행_에 대한 일련의 개선 사항이 포함되어 있습니다.
+칸쿤 업그레이드에는 데넵 합의 업그레이드와 함께 확장성 향상을 목표로 하는 이더리움의 <em>실행</em>에 대한 일련의 개선 사항이 포함되어 있습니다.
 
-특히 여기에는 레이어 2 롤업의 데이터 저장 비용을 크게 줄여주는 **프로토 댕크샤딩**으로 알려진 EIP-4844가 포함됩니다. 이는 롤업이 짧은 기간 동안 메인넷에 데이터를 게시할 수 있게 해주는 데이터 "블롭"의 도입을 통해 달성됩니다. 결과적으로 레이어 2 롤업 사용자의 트랜잭션 수수료가 크게 낮아집니다.
+특히 여기에는 레이어 2 롤업의 데이터 저장 비용을 크게 줄여주는 <strong>프로토 댕크샤딩</strong>으로 알려진 EIP-4844가 포함됩니다. 이는 롤업이 짧은 기간 동안 메인넷에 데이터를 게시할 수 있게 해주는 데이터 "블롭"의 도입을 통해 달성됩니다. 결과적으로 레이어 2 롤업 사용자의 트랜잭션 수수료가 크게 낮아집니다.
 
 <ExpandableCard title="칸쿤 EIPs" contentPreview="이 업그레이드에 포함된 공식 개선 사항입니다.">
 
@@ -161,15 +157,15 @@ authors: ["닉소"]
 - [레이어 2 롤업](/layer-2/)
 - [프로토 댕크샤딩](/roadmap/scaling/#proto-danksharding)
 - [댕크샤딩](/roadmap/danksharding/)
-- [칸쿤 업그레이드 사양 읽어보기](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [칸쿤 업그레이드 사양 읽어보기](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### 데넵 요약 {#deneb-summary}
 
-데넵 업그레이드에는 확장성 향상을 목표로 하는 이더리움의 _합의_에 대한 일련의 개선 사항이 포함되어 있습니다. 이 업그레이드는 비콘 체인에 대한 다른 개선 사항과 함께 프로토 댕크샤딩(EIP-4844)을 활성화하기 위해 칸쿤 실행 업그레이드와 함께 제공됩니다.
+데넵 업그레이드에는 확장성 향상을 목표로 하는 이더리움의 <em>합의</em>에 대한 일련의 개선 사항이 포함되어 있습니다. 이 업그레이드는 비콘 체인에 대한 다른 개선 사항과 함께 프로토 댕크샤딩(EIP-4844)을 활성화하기 위해 칸쿤 실행 업그레이드와 함께 제공됩니다.
 
 사전 생성된 서명된 "자발적 종료 메시지"가 더 이상 만료되지 않으므로, 제3자 노드 운영자에게 자금을 스테이킹하는 사용자에게 더 많은 제어권을 제공합니다. 이 서명된 종료 메시지를 통해 스테이커는 노드 운영을 위임하는 동시에 누구의 허락을 받을 필요 없이 언제든지 안전하게 종료하고 자금을 인출할 수 있는 기능을 유지할 수 있습니다.
 
-EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" 비율을 에포크당 8개로 제한하여 ETH 발행을 강화합니다. ETH 발행량은 스테이킹된 총 ETH에 비례하므로, 참여하는 검증자 수를 제한하면 새로 발행되는 ETH의 _증가율_이 제한되는 동시에 노드 운영자의 하드웨어 요구 사항이 줄어들어 탈중앙화에 도움이 됩니다.
+EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" 비율을 에포크당 8개로 제한하여 ETH 발행을 강화합니다. ETH 발행량은 스테이킹된 총 ETH에 비례하므로, 참여하는 검증자 수를 제한하면 새로 발행되는 ETH의 <em>증가율</em>이 제한되는 동시에 노드 운영자의 하드웨어 요구 사항이 줄어들어 탈중앙화에 도움이 됩니다.
 
 <ExpandableCard title="데넵 EIPs" contentPreview="이 업그레이드에 포함된 공식 개선 사항">
 
@@ -210,7 +206,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
 
 </ExpandableCard>
 
-- [상하이 업그레이드 사양 읽어보기](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [상하이 업그레이드 사양 읽어보기](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### 카펠라 요약 {#capella-summary}
 
@@ -235,7 +231,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
 
 파리 업그레이드는 작업증명 블록체인이 58750000000000000000000의 [종단 총 난이도](/glossary/#terminal-total-difficulty)를 넘어서면서 촉발되었습니다. 이 현상은 2022년 9월 15일 15537393번째 블록에서 발생했으며, 다음 블록에서 파리 업그레이드가 촉발되었습니다. 파리는 [머지](/roadmap/merge/) 전환이었습니다. 주요 특징은 [작업증명](/developers/docs/consensus-mechanisms/pow) 채굴 알고리즘과 관련 합의 로직을 끄고 대신 [지분 증명](/developers/docs/consensus-mechanisms/pos)을 켜는 것이었습니다. 파리 자체는 연결된 [합의 클라이언트](/developers/docs/nodes-and-clients/#consensus-clients)로부터 지시를 받을 수 있도록 하는 [실행 클라이언트](/developers/docs/nodes-and-clients/#execution-clients)의 업그레이드(합의 레이어의 벨라트릭스에 해당)였습니다. 이를 위해서는 [엔진 API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)로 통칭되는 새로운 내부 API 메서드 세트를 활성화해야 했습니다. 이는 틀림없이 [홈스테드](#homestead) 이후 이더리움 역사상 가장 중요한 업그레이드였습니다!
 
-- [파리 업그레이드 사양 읽어보기](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [파리 업그레이드 사양 읽어보기](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="파리 EIPs" contentPreview="이 업그레이드에 포함된 공식 개선 사항입니다.">
 
@@ -327,7 +323,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
 
 #### 요약 {#london-summary}
 
-런던 업그레이드는 트랜잭션 수수료 시장을 개편한 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)를 도입했으며, 가스 환불 처리 방식 및 [빙하기](/glossary/#ice-age) 일정에 대한 변경 사항을 포함했습니다.
+런던 업그레이드는 트랜잭션 수수료 시장을 개편한 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)를 도입했으며, 가스 환불 처리 방식 및 [빙하기](/glossary/#difficulty-bomb) 일정에 대한 변경 사항을 포함했습니다.
 
 #### 런던 업그레이드 / EIP-1559란 무엇인가요? {#eip-1559}
 
@@ -343,7 +339,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
 
 다음 영상은 EIP-1559와 그 이점에 대해 설명합니다: [EIP-1559 설명](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [탈중앙화 애플리케이션 (dapp) 개발자이신가요? 라이브러리와 도구를 반드시 업그레이드하세요.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [탈중앙화 애플리케이션 (dapp) 개발자이신가요? 라이브러리와 도구를 반드시 업그레이드하세요.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [이더리움 재단 발표 읽어보기](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders의 설명 읽어보기](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -452,7 +448,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
 
 - [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine) 내 특정 작업의 [가스](/glossary/#gas) 비용을 최적화했습니다.
 - 서비스 거부(DoS) 공격에 대한 복원력을 향상시켰습니다.
-- SNARK 및 STARK 기반의 [레이어 2 (l2) 확장](/developers/docs/scaling/#layer-2-scaling) 솔루션 성능을 개선했습니다.
+- SNARK 및 STARK 기반의 [레이어 2 (L2) 확장](/developers/docs/scaling/#layer-2-scaling) 솔루션 성능을 개선했습니다.
 - 이더리움과 Zcash가 상호 운용될 수 있도록 했습니다.
 - 컨트랙트가 더 창의적인 기능을 도입할 수 있도록 허용했습니다.
 
@@ -465,7 +461,7 @@ EIP-7514는 검증자가 네트워크에 참여할 수 있는 "변동(churn)" �
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>[가스](/glossary/#gas) 비용을 개선하기 위해 더 저렴한 암호학을 도입합니다.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em><code>CHAINID</code> [연산 코드](/developers/docs/ethereum-stack/#ethereum-virtual-machine)를 추가하여 리플레이 공격으로부터 이더리움을 보호합니다.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>소비량에 따라 연산 코드 가스 가격을 최적화합니다.</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>블록에 더 많은 데이터를 포함할 수 있도록 콜 데이터 비용을 줄입니다. 이는 [레이어 2 (l2) 확장](/developers/docs/scaling/#layer-2-scaling)에 유용합니다.</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>블록에 더 많은 데이터를 포함할 수 있도록 콜 데이터 비용을 줄입니다. 이는 [레이어 2 (L2) 확장](/developers/docs/scaling/#layer-2-scaling)에 유용합니다.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>기타 연산 코드 가스 가격을 변경합니다.</em></li>
 </ul>
 

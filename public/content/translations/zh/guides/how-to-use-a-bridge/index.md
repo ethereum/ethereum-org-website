@@ -1,6 +1,6 @@
 ---
-title: 如何将代币跨链至二层网络 (l2)
-description: 本指南解释了如何使用跨链桥将代币从以太坊转移到二层网络 (l2)。
+title: "如何将代币跨链至二层网络 (l2)"
+description: "本指南解释了如何使用跨链桥将代币从以太坊转移到二层网络 (l2)。"
 lang: zh
 ---
 
@@ -27,19 +27,19 @@ lang: zh
 
 确保你的钱包已连接到以太坊主网。如果没有，网站将自动提示你切换网络。
 
-![Common interface for bridging tokens](./bridge1.png)
+![常见的代币跨链桥界面](./bridge1.png)
 
 ## 4. 指定金额并转移资金 {#4-specify-the-amount-and-move-the-funds}
 
 仔细检查你将在二层网络上获得的金额以及相关费用，以避免出现意外情况。
 
-![Common interface for bridging tokens](./bridge2.png)
+![常见的代币跨链桥界面](./bridge2.png)
 
 ## 5. 在你的钱包中确认交易 {#5-confirm-the-transaction-in-your-wallet}
 
 你将需要以 ETH 的形式支付一笔费用（称为 [Gas](/glossary/#gas)）来处理该交易。
 
-![Common interface for bridging tokens](./bridge3.png)
+![常见的代币跨链桥界面](./bridge3.png)
 
 ## 6. 等待资金转移 {#6-wait-for-your-funds-to-be-moved}
 

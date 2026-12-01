@@ -1,6 +1,6 @@
 ---
 title: "مقدمة فنية عن التطبيقات اللامركزية (dapps)"
-description: 
+description: "مقدمة فنية عن التطبيقات اللامركزية (dapps): كيف تجمع التطبيقات اللامركزية بين العقود الذكية على إيثيريوم وواجهة أمامية، وكيف تختلف عن تطبيقات الويب."
 lang: ar
 ---
 
@@ -49,37 +49,36 @@ lang: ar
 
 ## أدوات لإنشاء التطبيقات اللامركزية (dapps) {#dapp-tools}
 
-**Scaffold-ETH _- جرب Solidity بسرعة باستخدام واجهة أمامية تتكيف مع عقدك الذكي._**
+**<span dir="ltr">Scaffold-ETH 2</span> _- جرب <span dir="ltr">Solidity</span> بسرعة باستخدام واجهة أمامية تتكيف مع عقدك الذكي._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [تطبيق لامركزي (dapp) كمثال](https://punkwallet.io/)
 
-**Create Eth App _- أنشئ تطبيقات مدعومة بإيثيريوم بأمر واحد._**
+**<span dir="ltr">Create Eth App</span> _- أنشئ تطبيقات مدعومة بإيثيريوم بأمر واحد._**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- أداة مجانية ومفتوحة المصدر (FOSS) لإنشاء واجهات أمامية للتطبيقات اللامركزية من [ABI](/glossary/#abi)._**
+**<span dir="ltr">One Click Dapp</span> _- أداة مجانية ومفتوحة المصدر (<span dir="ltr">FOSS</span>) لإنشاء واجهات أمامية للتطبيقات اللامركزية (dapps) من [ABI](/glossary/#abi)._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- أداة مجانية ومفتوحة المصدر (FOSS) لمطوري إيثيريوم لاختبار العقدة الخاصة بهم، وتكوين وتصحيح استدعاءات RPC من المتصفح._**
+**<span dir="ltr">Etherflow</span> _- أداة مجانية ومفتوحة المصدر (<span dir="ltr">FOSS</span>) لمطوري إيثيريوم لاختبار عقدتهم، وإنشاء وتصحيح استدعاءات <span dir="ltr">RPC</span> من المتصفح._**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _- حزم تطوير البرمجيات (SDKs) بكل لغة، وعقود ذكية، وأدوات، وبنية تحتية لتطوير Web3._**
+**<span dir="ltr">thirdweb</span> _- حزم تطوير البرمجيات (<span dir="ltr">SDKs</span>) بكل لغة، وعقود ذكية، وأدوات، وبنية تحتية لتطوير <span dir="ltr">Web3</span>._**
 
 - [الصفحة الرئيسية](https://thirdweb.com/)
 - [الوثائق](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- منصة تطوير Web3 على مستوى المؤسسات لنشر العقود الذكية، وتمكين مدفوعات بطاقات الائتمان والمدفوعات عبر السلاسل، واستخدام واجهات برمجة التطبيقات (APIs) لإنشاء وتوزيع وبيع وتخزين وتعديل الرموز غير القابلة للاستبدال (NFTs)._**
+**<span dir="ltr">Crossmint</span> _- منصة تطوير <span dir="ltr">Web3</span> على مستوى المؤسسات لنشر العقود الذكية، وتمكين مدفوعات بطاقات الائتمان والمدفوعات عبر السلاسل، واستخدام واجهات برمجة التطبيقات (<span dir="ltr">APIs</span>) لإنشاء وتوزيع وبيع وتخزين وتعديل الرموز غير القابلة للاستبدال (<span dir="ltr">NFTs</span>)._**
 
 - [crossmint.com](https://www.crossmint.com)
 - [الوثائق](https://docs.crossmint.com)
 - [ديسكورد](https://discord.com/invite/crossmint)
-
 ## قراءات إضافية {#further-reading}
 
 - [استكشف التطبيقات اللامركزية (dapps)](/apps)
@@ -97,8 +96,7 @@ _هل تعرف موردًا مجتمعيًا ساعدك؟ قم بتعديل هذ
 
 ## برامج تعليمية: بناء التطبيقات والواجهات الأمامية على إيثيريوم {#tutorials}
 
-- [جولة في عقد يونيسواب الإصدار الثاني (Uniswap-v2)](/developers/tutorials/uniswap-v2-annotated-code/) _– جولة مشروحة في العقود الأساسية ليونيسواب الإصدار الثاني تشرح كيف يعمل صانع السوق الآلي (AMM)._
-- [بناء واجهة مستخدم لعقدك](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– كيفية بناء واجهة أمامية حديثة باستخدام React + Wagmi تتصل بعقدك الذكي._
-- [عقد ذكي "Hello World" للمبتدئين – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– برنامج تعليمي شامل: كتابة ونشر وبناء واجهة أمامية لعقد ذكي بسيط._
+- [جولة في عقد <span dir="ltr">Uniswap-v2</span>](/developers/tutorials/uniswap-v2-annotated-code/) _– جولة مشروحة في عقود يونيسواب الأساسية للإصدار الثاني (<span dir="ltr">v2</span>) تشرح كيف يعمل صانع السوق الآلي (AMM)._
+- [بناء واجهة مستخدم لعقدك](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– كيفية بناء واجهة أمامية حديثة باستخدام <span dir="ltr">React + wagmi</span> تتصل بعقدك الذكي._
 - [مكونات الخادم والوكلاء لتطبيقات Web3](/developers/tutorials/server-components/) _– كيفية كتابة مكونات خادم TypeScript تستمع إلى أحداث سلسلة الكتل وتستجيب بالمعاملات._
 - [IPFS لواجهات المستخدم اللامركزية](/developers/tutorials/ipfs-decentralized-ui/) _– كيفية استضافة الواجهة الأمامية لتطبيقك اللامركزي (dapp) على IPFS لمقاومة الرقابة._

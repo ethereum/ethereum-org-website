@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Aprenda sobre a atualização do protocolo Pectra
+description: "A Pectra foi ativada em 7 de maio de 2025. Saiba o que essa atualização do Ethereum mudou, incluindo as contas inteligentes da EIP-7702 e um saldo máximo de validador de 2048 ETH."
 lang: pt-br
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -42,9 +43,9 @@ Leia uma exploração detalhada sobre o MaxEB [aqui](/roadmap/pectra/maxeb/)
 
 ### Aumento da vazão de blobs {#7691}
 
-Os blobs fornecem [disponibilidade de dados](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) para L2s. Eles foram introduzidos na [atualização de rede anterior](/roadmap/dencun/). 
+Os blobs fornecem [disponibilidade de dados](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) para as L2s. Eles foram introduzidos na [atualização de rede anterior](/roadmap/dencun/). 
 
-Atualmente, a rede tem como meta uma média de 3 blobs por bloco, com um máximo de 6 blobs. Com a [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691), a contagem média de blobs será aumentada para 6, com um máximo de 9 por bloco, resultando em maior capacidade para os rollups do Ethereum. Esta EIP ajuda a preencher a lacuna até que o [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) permita contagens de blobs ainda maiores.
+Antes da Pectra, a rede tinha como meta uma média de 3 blobs por bloco, com um máximo de 6. A [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) aumentou a meta para 6 e o máximo para 9 por bloco, aumentando a capacidade para os rollups do Ethereum. Ela preencheu a lacuna até o [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), que foi lançado na [Fusaka](/roadmap/fusaka/) e permite contagens de blobs ainda maiores.
 
 ### Aumento do custo de dados de chamada {#7623}
 
@@ -74,9 +75,9 @@ O novo pré-compilado adiciona a capacidade para que todo desenvolvedor realize 
 
 ### Fornecer hashes de blocos históricos a partir do estado {#2935}
 
-A EVM atualmente fornece o código de operação `BLOCKHASH`, que permite aos desenvolvedores de contratos recuperar o hash de um bloco diretamente na camada de execução. No entanto, isso é limitado apenas aos últimos 256 blocos e pode se tornar problemático para clientes sem estado no futuro.
+Atualmente, a EVM fornece o código de operação `BLOCKHASH` que permite aos desenvolvedores de contratos recuperar o hash de um bloco diretamente na camada de execução. No entanto, isso é limitado apenas aos últimos 256 blocos e pode se tornar problemático para clientes sem estado no futuro.
 
-A [EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) cria um novo contrato de sistema que pode fornecer os últimos 8192 hashes de blocos como slots de armazenamento. Isso ajuda a preparar o protocolo para o futuro para execução sem estado e se torna mais eficiente quando as árvores verkle (verkle tries) forem adotadas. No entanto, além disso, os rollups podem se beneficiar disso imediatamente, pois podem consultar o contrato diretamente com uma janela histórica mais longa.
+A [EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) cria um novo contrato de sistema que pode fornecer os últimos 8192 hashes de blocos como slots de armazenamento. Isso ajuda a preparar o protocolo para o futuro da execução sem estado. No entanto, além disso, os rollups podem se beneficiar disso imediatamente, pois podem consultar o contrato diretamente com uma janela histórica mais longa.
 
 ### Mover o índice do comitê para fora da Atestação {#7549}
 
@@ -121,7 +122,6 @@ _Atualização Pectra do Ethereum: O que os stakers precisam saber — Blockdaem
 
 - [Roteiro do Ethereum](/roadmap/)
 - [Perguntas Frequentes (FAQ) da Pectra](https://epf.wiki/#/wiki/pectra-faq)
-- [Página de informações Pectra.wtf](https://pectra.wtf)
 - [Como a Pectra melhora a experiência do staker](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
-- [Página de informações da EIP-7702](https://eip7702.io/)
+- [Página de informações da EIP7702](https://eip7702.io/)
 - [Devnets da Pectra](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

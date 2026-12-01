@@ -1,11 +1,11 @@
 ---
 title: "ИИ-агенты"
 metaTitle: "ИИ-агенты | ИИ-агенты в Эфириуме"
-description: "Обзор ИИ-агентов в Эфириуме"
+description: "Что такое ИИ-агенты в Эфириуме? Узнайте, как автономные агенты хранят активы, торгуют, используют DeFi и платят друг другу ончейн, а также о рисках, на которые стоит обратить внимание."
 lang: ru
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "Люди собрались за столом с терминалом"
 summaryPoints:
   - "ИИ, который взаимодействует с блокчейном и торгует самостоятельно"

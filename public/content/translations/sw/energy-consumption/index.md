@@ -5,9 +5,9 @@ description: Maelezo ya msingi unayohitaji ili kuelewa matumizi ya nishati ya Et
 lang: sw
 ---
 
-[Ethereum](/) ni mnyororo wa vitalu wa kijani. Utaratibu wa makubaliano wa [Uthibitisho wa Dau (PoS)](/developers/docs/consensus-mechanisms/pos) wa Ethereum unatumia ETH badala ya [nishati kulinda mtandao](/developers/docs/consensus-mechanisms/pow). Matumizi ya nishati ya Ethereum ni takriban [~0.0026 TWh/kwa mwaka](https://carbon-ratings.com/eth-report-2022) katika mtandao mzima wa kimataifa.
+[Ethereum](/) ni mnyororo wa vitalu wa kijani. Utaratibu wa makubaliano wa [Uthibitisho wa Dau (PoS)](/developers/docs/consensus-mechanisms/pos) wa Ethereum unatumia ETH badala ya [nishati kulinda mtandao](/developers/docs/consensus-mechanisms/pow). Matumizi ya nishati ya Ethereum ni takriban [\~0.0026 TWh/kwa mwaka](https://carbon-ratings.com/eth-report-2022) katika mtandao mzima wa kimataifa.
 
-Kadirio la matumizi ya nishati kwa Ethereum linatoka kwenye utafiti wa [CCRI (Taasisi ya Ukadiriaji wa Kaboni ya Kripto)](https://carbon-ratings.com). Walizalisha makadirio ya kuanzia chini kwenda juu ya matumizi ya umeme na kiwango cha kaboni cha mtandao wa Ethereum ([tazama ripoti](https://carbon-ratings.com/eth-report-2022)). Walipima matumizi ya umeme ya nodi tofauti zenye maunzi mbalimbali na usanidi wa programu za mteja. Kadirio la **2,601 MWh** (0.0026 TWh) kwa matumizi ya umeme ya kila mwaka ya mtandao linalingana na uzalishaji wa kaboni wa kila mwaka wa **tani 870 za CO2e** kwa kutumia vipengele vya ukubwa wa kaboni vya kikanda. Thamani hii inabadilika kadiri nodi zinavyoingia na kutoka kwenye mtandao - unaweza kufuatilia ukitumia kadirio la wastani wa siku 7 linaloendelea na [Faharisi ya Uendelevu wa Mtandao wa Mnyororo wa Vitalu wa Cambridge](https://ccaf.io/cbnsi/ethereum) (kumbuka kuwa wanatumia mbinu tofauti kidogo kwa makadirio yao - maelezo yanapatikana kwenye tovuti yao).
+Kadirio la matumizi ya nishati kwa Ethereum linatoka kwenye utafiti wa [CCRI (Taasisi ya Ukadiriaji wa Kaboni ya Kripto)](https://carbon-ratings.com). Walizalisha makadirio ya kuanzia chini kwenda juu ya matumizi ya umeme na kiwango cha kaboni cha mtandao wa Ethereum ([tazama ripoti](https://carbon-ratings.com/eth-report-2022)). Walipima matumizi ya umeme ya nodi tofauti zenye maunzi mbalimbali na usanidi wa programu za kiteja. Kadirio la **2,601 MWh** (0.0026 TWh) kwa matumizi ya umeme ya kila mwaka ya mtandao linalingana na uzalishaji wa kaboni wa kila mwaka wa **tani 870 za CO2e** kwa kutumia vipengele vya ukubwa wa kaboni vya kikanda. Thamani hii inabadilika kadiri nodi zinavyoingia na kutoka kwenye mtandao - unaweza kufuatilia ukitumia kadirio la wastani wa siku 7 linaloendelea na [Faharisi ya Uendelevu wa Mtandao wa Mnyororo wa Vitalu wa Cambridge](https://ccaf.io/cbnsi/ethereum) (kumbuka kuwa wanatumia mbinu tofauti kidogo kwa makadirio yao - maelezo yanapatikana kwenye tovuti yao).
 
 Ili kuweka matumizi ya nishati ya Ethereum katika muktadha, tunaweza kulinganisha makadirio ya kila mwaka kwa baadhi ya bidhaa na viwanda vingine. Hii inatusaidia kuelewa vyema ikiwa kadirio la Ethereum ni kubwa au dogo.
 
@@ -50,7 +50,7 @@ Matumizi ya nishati ya Ethereum ni madogo sana, lakini haijawa hivi kila wakati.
 
 Tangu mwanzo kabisa, Ethereum ilipanga kutekeleza utaratibu wa makubaliano unaotegemea Uthibitisho wa Dau (PoS), lakini kufanya hivyo bila kuathiri usalama na ugatuzi kulichukua miaka ya utafiti na maendeleo yaliyolengwa. Kwa hivyo, utaratibu wa Uthibitisho wa Kazi (PoW) ulitumika kuanzisha mtandao. Uthibitisho wa Kazi (PoW) unahitaji wachimbaji kutumia maunzi yao ya kompyuta kukokotoa thamani, na kutumia nishati katika mchakato huo.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Kulinganisha matumizi ya nishati ya Ethereum kabla na baada ya Unganisho, kwa kutumia Mnara wa Eiffel (wenye urefu wa mita 330) upande wa kushoto kuashiria matumizi makubwa ya nishati kabla ya Unganisho, na kinyago kidogo cha Lego chenye urefu wa sm 4 upande wa kulia kuwakilisha upungufu mkubwa wa matumizi ya nishati baada ya Unganisho](energy_consumption_pre_post_merge.png)
 
 CCRI inakadiria kuwa Unganisho lilipunguza matumizi ya umeme ya kila mwaka ya Ethereum kwa zaidi ya **99.988%**. Vile vile, kiwango cha kaboni cha Ethereum kilipunguzwa kwa takriban **99.992%** (kutoka 11,016,000 hadi tani 870 za CO2e). Ili kuweka hili katika mtazamo, kupungua kwa uzalishaji ni kama kutoka kwenye urefu wa Mnara wa Eiffel hadi kwenye kinyago kidogo cha plastiki, kama inavyoonyeshwa kwenye kielelezo hapo juu. Kutokana na hili, gharama ya kimazingira ya kulinda mtandao imepunguzwa kwa kiasi kikubwa. Wakati huo huo, usalama wa mtandao unaaminika kuwa umeimarika.
 
@@ -83,3 +83,5 @@ Majukwaa asilia ya Web3 ya kufadhili bidhaa za umma kama vile [Gitcoin](https://
 
 - [Mnyororo wa Beacon](/roadmap/beacon-chain)
 - [Unganisho](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

@@ -1,6 +1,6 @@
 ---
-title: トークンをレイヤー2にブリッジする方法
-description: ブリッジを使用してイーサリアムからレイヤー2にトークンを移動する方法を説明するガイド。
+title: "トークンをレイヤー2にブリッジする方法"
+description: "ブリッジを使用してイーサリアムからレイヤー2にトークンを移動する方法を説明するガイド。"
 lang: ja
 ---
 
@@ -27,19 +27,19 @@ lang: ja
 
 ウォレットがイーサリアム・メインネットのネットワークに接続されていることを確認してください。接続されていない場合、ウェブサイトは自動的にネットワークを切り替えるように促します。
 
-![Common interface for bridging tokens](./bridge1.png)
+![トークンをブリッジするための一般的なインターフェース](./bridge1.png)
 
 ## 4. 金額を指定して資金を移動する {#4-specify-the-amount-and-move-the-funds}
 
 予期せぬ事態を避けるために、レイヤー2ネットワークで受け取る金額と手数料を確認してください。
 
-![Common interface for bridging tokens](./bridge2.png)
+![トークンをブリッジするための一般的なインターフェース](./bridge2.png)
 
 ## 5. ウォレットでトランザクションを確認する {#5-confirm-the-transaction-in-your-wallet}
 
 トランザクションを処理するために、ETHの形で手数料 ([ガス](/glossary/#gas)と呼ばれます) を支払う必要があります。
 
-![Common interface for bridging tokens](./bridge3.png)
+![トークンをブリッジするための一般的なインターフェース](./bridge3.png)
 
 ## 6. 資金が移動するのを待つ {#6-wait-for-your-funds-to-be-moved}
 

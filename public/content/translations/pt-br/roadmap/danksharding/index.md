@@ -1,7 +1,8 @@
 ---
 title: Danksharding
-description: Aprenda sobre o Proto-Danksharding e o Danksharding - duas atualizações sequenciais para escalar a Ethereum.
+description: "Aprenda sobre o Proto-Danksharding e o Danksharding - duas atualizações sequenciais para escalar a Ethereum."
 lang: pt-br
+template: roadmap
 summaryPoints:
   - O Danksharding é uma atualização em várias fases para melhorar a escalabilidade e a capacidade da Ethereum.
   - A primeira etapa, o Proto-Danksharding, adiciona blobs de dados aos blocos
@@ -9,11 +10,11 @@ summaryPoints:
   - Mais tarde, o Danksharding completo distribuirá a responsabilidade de verificar os blobs de dados entre subconjuntos de nós, escalando ainda mais a Ethereum para mais de 100.000 transações por segundo.
 ---
 
-O **Danksharding** é como a [Ethereum](/) se torna uma blockchain verdadeiramente escalável, mas há várias atualizações de protocolo exigidas para chegar lá. O **Proto-Danksharding** é uma etapa intermediária ao longo do caminho. Ambos visam tornar as transações na camada 2 (l2) o mais baratas possível para os usuários e devem escalar a Ethereum para >100.000 transações por segundo.
+O **Danksharding** é como a [Ethereum](/) se torna uma blockchain verdadeiramente escalável, mas há várias atualizações de protocolo exigidas para chegar lá. O **Proto-Danksharding** é uma etapa intermediária ao longo do caminho. Ambos visam tornar as transações na camada 2 (L2) o mais baratas possível para os usuários e devem escalar a Ethereum para >100.000 transações por segundo.
 
 ## O que é o Proto-Danksharding? {#what-is-protodanksharding}
 
-O Proto-Danksharding, também conhecido como [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), é uma maneira de os [rollups](/layer-2/#rollups) adicionarem dados mais baratos aos blocos. O nome vem dos dois pesquisadores que propuseram a ideia: Protolambda e Dankrad Feist. Historicamente, os rollups eram limitados em quão baratas podiam tornar as transações dos usuários pelo fato de publicarem suas transações em `CALLDATA`.
+O Proto-Danksharding, também conhecido como [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), é uma maneira de os [rollups](/layer-2/learn/#how-does-layer-2-work) adicionarem dados mais baratos aos blocos. O nome vem dos dois pesquisadores que propuseram a ideia: Protolambda e Dankrad Feist. Historicamente, os rollups eram limitados em quão baratas podiam tornar as transações dos usuários pelo fato de publicarem suas transações em `CALLDATA`.
 
 Isso é caro porque é processado por todos os nós da Ethereum e vive onchain para sempre, mesmo que os rollups precisem dos dados apenas por um curto período. O Proto-Danksharding introduz blobs de dados que podem ser enviados e anexados aos blocos. Os dados nesses blobs não são acessíveis à EVM e são excluídos automaticamente após um período de tempo fixo (definido como 4096 épocas no momento da redação, ou cerca de 18 dias). Isso significa que os rollups podem enviar seus dados de forma muito mais barata e repassar a economia aos usuários finais na forma de transações mais baratas.
 
@@ -35,7 +36,7 @@ Os rollups publicam as transações que executam em blobs de dados. Eles também
 
 ### O que é KZG? {#what-is-kzg}
 
-KZG significa Kate-Zaverucha-Goldberg - os nomes dos três [autores originais](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) de um esquema que reduz um blob de dados a um pequeno ["compromisso" criptográfico](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html). O blob de dados enviado por um rollup deve ser verificado para garantir que o rollup não esteja se comportando mal. Isso envolve um provador reexecutando as transações no blob para verificar se o compromisso era válido. Isso é conceitualmente o mesmo que a maneira como os clientes de execução verificam a validade das transações da Ethereum na camada 1 (l1) usando provas de Merkle. KZG é uma prova alternativa que ajusta uma equação polinomial aos dados. O compromisso avalia o polinômio em alguns pontos de dados secretos. Um provador ajustaria o mesmo polinômio sobre os dados e o avaliaria nos mesmos valores, verificando se o resultado é o mesmo. Esta é uma maneira de verificar os dados que é compatível com técnicas de conhecimento zero usadas por alguns rollups e, eventualmente, outras partes do protocolo Ethereum.
+KZG significa Kate-Zaverucha-Goldberg - os nomes dos três [autores originais](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) de um esquema que reduz um blob de dados a um pequeno ["compromisso" criptográfico](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html). O blob de dados enviado por um rollup deve ser verificado para garantir que o rollup não esteja se comportando mal. Isso envolve um provador reexecutando as transações no blob para verificar se o compromisso era válido. Isso é conceitualmente o mesmo que a maneira como os clientes de execução verificam a validade das transações da Ethereum na camada 1 (L1) usando provas de Merkle. KZG é uma prova alternativa que ajusta uma equação polinomial aos dados. O compromisso avalia o polinômio em alguns pontos de dados secretos. Um provador ajustaria o mesmo polinômio sobre os dados e o avaliaria nos mesmos valores, verificando se o resultado é o mesmo. Esta é uma maneira de verificar os dados que é compatível com técnicas de conhecimento zero usadas por alguns rollups e, eventualmente, outras partes do protocolo Ethereum.
 
 ### O que foi a Cerimônia KZG? {#what-is-a-kzg-ceremony}
 

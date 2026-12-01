@@ -1,8 +1,9 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: Découvrez la mise à jour du protocole Fusaka
+description: "Fusaka a été déployée le 3 décembre 2025. Découvrez ce que cette mise à jour d'Ethereum a changé, y compris PeerDAS, qui met à l'échelle les blobs pour des transactions de couche 2 moins chères."
 lang: fr
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -26,9 +27,9 @@ La mise à jour Fusaka n'est qu'une étape parmi les objectifs de développement
 
 #### PeerDAS {#peerdas}
 
-C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 (l2) publient actuellement leurs données sur Ethereum sous forme de blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existaient. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données devient insoutenable en termes de ressources.
+C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 (L2) publient actuellement leurs données sur Ethereum sous forme de blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existaient. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données devient insoutenable en termes de ressources.
 
-Avec l'[échantillonnage de la disponibilité des données](https://notes.ethereum.org/@fradamt/das-fork-choice), au lieu de devoir stocker toutes les données des blobs, chaque nœud sera responsable d'un sous-ensemble des données de blob. Les blobs sont distribués de manière uniformément aléatoire sur les nœuds du réseau, chaque nœud complet ne détenant qu'un huitième (1/8) des données, ce qui permet une mise à l'échelle théorique jusqu'à 8x. Pour garantir la disponibilité des données, n'importe quelle portion des données peut être reconstruite à partir de n'importe quel 50 % existant de l'ensemble, avec des méthodes qui réduisent la probabilité de données erronées ou manquantes à un niveau cryptographiquement négligeable (~une sur 10<sup>20</sup> à une sur 10<sup>24</sup>).
+Avec l'[échantillonnage de la disponibilité des données](https://notes.ethereum.org/@fradamt/das-fork-choice), au lieu de devoir stocker toutes les données des blobs, chaque nœud sera responsable d'un sous-ensemble des données de blob. Les blobs sont distribués de manière uniformément aléatoire sur les nœuds du réseau, chaque nœud complet ne détenant qu'un huitième (1/8) des données, ce qui permet une mise à l'échelle théorique jusqu'à 8x. Pour garantir la disponibilité des données, n'importe quelle portion des données peut être reconstruite à partir de n'importe quel 50 % existant de l'ensemble, avec des méthodes qui réduisent la probabilité de données erronées ou manquantes à un niveau cryptographiquement négligeable (\~une sur 10<sup>20</sup> à une sur 10<sup>24</sup>).
 
 Cela permet de maintenir les exigences matérielles et de bande passante des nœuds à un niveau acceptable tout en permettant la mise à l'échelle des blobs, ce qui se traduit par une plus grande capacité de mise à l'échelle avec des frais réduits pour les couches 2.
 
@@ -52,7 +53,7 @@ Les forks de paramètres de blob uniquement peuvent être définis par les clien
 
 Lorsque les blobs ont été ajoutés pour la première fois au réseau lors de la mise à jour Dencun, la cible était de 3. Cela a été augmenté à 6 dans Pectra et, après Fusaka, cela peut maintenant être augmenté à un rythme soutenable indépendamment de ces mises à jour majeures du réseau.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Graphique montrant le nombre moyen de blobs par bloc et l'augmentation des cibles avec les mises à jour](./average-blob-count-per-block.webp)
 
 Source du graphique : [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
@@ -73,7 +74,7 @@ L'EIP-7918 fixe un prix de réserve proportionnel sous chaque blob. Lorsque la r
 - [Spécification technique de l'EIP-7918](https://eips.ethereum.org/EIPS/eip-7918)
 - [Explication Storybook](https://notes.ethereum.org/@anderselowsson/AIG)
 
-### Mise à l'échelle de la couche 1 (l1) {#scale-l1}
+### Mise à l'échelle de la L1 {#scale-l1}
 
 #### Expiration de l'historique et reçus simplifiés {#history-expiry}
 
@@ -136,9 +137,9 @@ L'objectif est de limiter le temps de propagation/validation dans le pire des ca
 
 Avant d'augmenter la limite de gaz de 30M à 36M en février 2025 (puis à 45M), cette valeur n'avait pas changé depuis La Fusion (septembre 2022). Cet EIP vise à faire de la mise à l'échelle cohérente une priorité.
 
-L'EIP-7935 coordonne les équipes clientes de la couche d'exécution pour augmenter la limite de gaz par défaut au-dessus des 45M actuels pour Fusaka. Il s'agit d'un EIP informatif, mais il demande explicitement aux clients de tester des limites plus élevées sur les devnets, de converger vers une valeur sûre et d'intégrer ce nombre dans leurs versions Fusaka.
+L'EIP-7935 a coordonné les équipes clientes de la couche d'exécution pour augmenter la limite de gaz par défaut au-dessus des 45M qui précédaient Fusaka. Il s'agit d'un EIP informatif, mais il a explicitement demandé aux clients de tester des limites plus élevées sur les devnets, de converger vers une valeur sûre et d'intégrer ce nombre dans leurs versions pour Fusaka.
 
-La planification sur devnet vise un stress d'environ 60M (blocs pleins avec charge synthétique) et des augmentations itératives ; la recherche indique que les pathologies de taille de bloc dans le pire des cas ne devraient pas être contraignantes en dessous d'environ 150M. Le déploiement doit être associé au plafond de la limite de gaz par transaction (EIP-7825) afin qu'aucune transaction unique ne puisse dominer à mesure que les limites augmentent.
+Les tests sur devnet visaient environ 60M sous contrainte (blocs pleins avec une charge synthétique) avec des augmentations itératives ; la recherche indique que les pathologies de taille de bloc dans le pire des cas ne devraient pas poser de problème en dessous d'environ 150M. Le déploiement a été associé au plafond de la limite de gaz par transaction (EIP-7825) afin qu'aucune transaction unique ne puisse dominer à mesure que les limites augmentent. Les clients ont intégré 60M comme valeur par défaut pour Fusaka.
 
 **Ressources** : [Spécification technique de l'EIP-7935](https://eips.ethereum.org/EIPS/eip-7935)
 
@@ -160,7 +161,7 @@ Cette fonctionnalité ajoute une petite instruction EVM, le **comptage des zéro
 
 #### Précompilé pour la prise en charge de la courbe secp256r1 {#secp256r1-precompile}
 
-Introduit un vérificateur de signature secp256r1 (P-256) intégré, de type clé d'accès, à l'adresse fixe `0x100` en utilisant le même format d'appel déjà adopté par de nombreuses couches 2 et en corrigeant les cas extrêmes, de sorte que les contrats écrits pour ces environnements fonctionnent sur la couche 1 (l1) sans modification.
+Introduit un vérificateur de signature secp256r1 (P-256) intégré, de type clé d'accès, à l'adresse fixe `0x100` en utilisant le même format d'appel déjà adopté par de nombreuses couches 2 et en corrigeant les cas extrêmes, de sorte que les contrats écrits pour ces environnements fonctionnent sur la L1 sans modification.
 
 Mise à niveau de l'expérience utilisateur ! Pour les utilisateurs, cela débloque la signature native sur l'appareil et les clés d'accès. Les portefeuilles peuvent exploiter directement Apple Secure Enclave, le magasin de clés Android, les modules de sécurité matériels (HSM) et FIDO2/WebAuthn - pas de phrase secrète, une intégration plus fluide et des flux d'authentification multifacteur qui ressemblent aux applications modernes. Cela se traduit par une meilleure expérience utilisateur, une récupération plus facile et des modèles d'abstraction de compte qui correspondent à ce que font déjà des milliards d'appareils.
 
@@ -204,7 +205,7 @@ Le zèbre est la « mascotte » choisie par les développeurs pour Fusaka car se
 
 La Fusion en 2022 [a utilisé un panda](https://x.com/hwwonx/status/1431970802040127498) comme mascotte pour signaler la jonction des couches d'exécution et de consensus. Depuis lors, des mascottes ont été choisies de manière informelle pour chaque fork et apparaissent sous forme d'art ASCII dans les journaux des clients au moment de la mise à jour. C'est juste une façon amusante de célébrer.
 
-### Quelles améliorations sont incluses pour la mise à l'échelle des couches 2 (L2) ? {#what-improvements-are-included-for-l2-scaling}
+### Quelles améliorations sont incluses pour la mise à l'échelle des L2 ? {#what-improvements-are-included-for-l2-scaling}
 
 [PeerDAS](/roadmap/fusaka/peerdas) est la fonctionnalité principale du fork. Il implémente l'échantillonnage de la disponibilité des données (DAS) qui débloque plus d'évolutivité pour les rollups, mettant théoriquement à l'échelle l'espace des blobs jusqu'à 8 fois sa taille actuelle. Le marché des frais de blob sera également amélioré pour réagir efficacement à la congestion et garantir que les couches 2 paient des frais significatifs pour le calcul et l'espace que les blobs imposent aux nœuds.
 
@@ -227,7 +228,7 @@ Exemple de ce à quoi cela pourrait ressembler :
 
 ### Cela réduira-t-il les frais sur Ethereum (couche 1) {#will-this-lower-gas}
 
-Cette mise à jour ne réduit pas les frais de gaz sur la couche 1 (l1), du moins pas directement. L'objectif principal est d'offrir plus d'espace de blob pour les données de rollup, réduisant ainsi les frais sur la couche 2. Cela pourrait avoir quelques effets secondaires sur le marché des frais de la couche 1, mais aucun changement significatif n'est attendu.
+Cette mise à jour ne réduit pas les frais de gaz sur la L1, du moins pas directement. L'objectif principal est d'offrir plus d'espace de blob pour les données de rollup, réduisant ainsi les frais sur la couche 2. Cela pourrait avoir quelques effets secondaires sur le marché des frais de la L1, mais aucun changement significatif n'est attendu.
 
 ### En tant que staker, que dois-je faire pour la mise à jour ? {#as-a-staker-what-do-i-need-to-do-for-the-upgrade}
 
@@ -250,9 +251,9 @@ Les nœuds réguliers sans aucun validateur ne s'abonneront qu'à 4 sous-réseau
 
 #### Stakers en solo {#solo-stakers}
 
-Si le nœud est utilisé pour un client validateur, il doit conserver plus de colonnes et donc traiter plus de données. Avec un validateur ajouté, le nœud s'abonne à au moins 8 sous-réseaux de colonnes et traite donc deux fois plus de données qu'un nœud régulier, mais toujours moins qu'avant Fusaka. Si le solde du validateur est supérieur à 287 ETH, il s'abonnera à de plus en plus de sous-réseaux.
+Si le nœud est utilisé pour un client validateur, il doit conserver plus de colonnes et donc traiter plus de données. Avec l'ajout d'un validateur, le nœud s'abonne à au moins 8 sous-réseaux de colonnes et traite donc deux fois plus de données qu'un nœud régulier, mais toujours moins qu'avant Fusaka. Si le solde du validateur est supérieur à 287 ETH, il s'abonnera à de plus en plus de sous-réseaux.
 
-Pour un staker en solo, cela signifie que son utilisation du disque et sa bande passante de téléchargement diminueront d'environ 50 %. Cependant, pour construire des blocs localement et télécharger tous les blobs sur le réseau, une plus grande bande passante d'envoi (upload) est nécessaire. Les constructeurs locaux auront besoin d'une bande passante d'envoi 2 à 3 fois plus élevée qu'auparavant au moment de Fusaka et avec la cible BPO2 de 15/21 blobs, la bande passante d'envoi finale nécessaire devra être environ 5 fois plus élevée, à 100 Mbps.
+Pour un staker en solo, cela signifie que son utilisation du disque et sa bande passante de téléchargement diminueront d'environ 50 %. Cependant, pour construire des blocs localement et envoyer tous les blobs sur le réseau, une plus grande bande passante d'envoi est nécessaire. Les constructeurs locaux auront besoin d'une bande passante d'envoi 2 à 3 fois supérieure à celle d'avant au moment de Fusaka et avec la cible BPO2 de 15/21 blobs, la bande passante d'envoi finale nécessaire devra être environ 5 fois plus élevée, à 100 Mbps.
 
 #### Grands validateurs {#large-validators}
 

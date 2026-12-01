@@ -1,6 +1,6 @@
 ---
-title: The Merge đã tác động đến nguồn cung ETH như thế nào
-description: Phân tích chi tiết về cách The Merge tác động đến nguồn cung ETH
+title: "The Merge đã tác động đến nguồn cung ETH như thế nào"
+description: "Phân tích chi tiết về cách The Merge tác động đến nguồn cung ETH"
 lang: vi
 ---
 
@@ -14,7 +14,7 @@ Việc **phát hành** ETH là quá trình tạo ra ETH chưa từng tồn tại
 
 <Card
 emoji=":chart_decreasing:"
-title="ETH issuance tldr">
+title="Tóm tắt về phát hành ETH">
 
 - Trước khi chuyển sang Bằng chứng cổ phần (PoS), các thợ đào được phát hành khoảng 13.000 ETH/ngày
 - Những người đặt cọc được phát hành khoảng 1.700 ETH/ngày, dựa trên tổng số khoảng 14 triệu ETH được đặt cọc
@@ -38,18 +38,18 @@ Các trình xác thực trên Chuỗi Beacon được thưởng ETH vì đã ch�
 
 ### Phân tích chi tiết lượng phát hành trước The Merge {#pre-merge-issuance-breakdown}
 
-Tổng nguồn cung ETH: **~120.520.000 ETH** (tại thời điểm The Merge vào tháng 9 năm 2022)
+Tổng nguồn cung ETH: **\~120.520.000 ETH** (tại thời điểm The Merge vào tháng 9 năm 2022)
 
 **Phát hành ở lớp thực thi:**
 
-- Được ước tính ở mức 2,08 ETH mỗi 13,3 giây\*: **~4.930.000** ETH được phát hành trong một năm
+- Được ước tính ở mức 2,08 ETH mỗi 13,3 giây\*: **\~4.930.000** ETH được phát hành trong một năm
 - Dẫn đến tỷ lệ lạm phát **khoảng 4,09%** (4,93 triệu mỗi năm / tổng số 120,5 triệu)
 - \*Con số này bao gồm 2 ETH cho mỗi khối chính tắc, cộng với trung bình 0,08 ETH theo thời gian từ các khối ommer. Đồng thời sử dụng 13,3 giây, mục tiêu thời gian tạo khối cơ sở mà không có bất kỳ ảnh hưởng nào từ [bom độ khó](/glossary/#difficulty-bomb). ([Xem nguồn](https://bitinfocharts.com/ethereum/))
 
 **Phát hành ở lớp đồng thuận:**
 
 - Sử dụng tổng số 14.000.000 ETH được đặt cọc, tỷ lệ phát hành ETH là khoảng 1700 ETH/ngày ([Xem nguồn](https://ultrasound.money/))
-- Dẫn đến **~620.500** ETH được phát hành trong một năm
+- Dẫn đến **\~620.500** ETH được phát hành trong một năm
 - Dẫn đến tỷ lệ lạm phát **khoảng 0,52%** (620,5 nghìn mỗi năm / tổng số 119,3 triệu)
 
 <Alert variant="update">
@@ -57,9 +57,9 @@ Tổng nguồn cung ETH: **~120.520.000 ETH** (tại thời điểm The Merge v�
 <AlertDescription>
 **Tổng tỷ lệ phát hành hàng năm (trước The Merge): ~4,61%** (4,09% + 0,52%)
 
-**~88,7%** lượng phát hành được chuyển cho các thợ đào trên lớp thực thi (4,09 / 4,61 * 100)
+**\~88,7%** lượng phát hành được chuyển cho các thợ đào trên lớp thực thi (4,09 / 4,61 * 100)
 
-**~11,3%** được phát hành cho những người đặt cọc trên lớp đồng thuận (0,52 / 4,61 * 100)
+**\~11,3%** được phát hành cho những người đặt cọc trên lớp đồng thuận (0,52 / 4,61 * 100)
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -84,16 +84,16 @@ Khi có nhiều trình xác thực rút tiền hơn, số lượng tối đa cá
 
 ### Phân tích chi tiết lạm phát sau The Merge {#post-merge-inflation-breakdown}
 
-- [Tổng nguồn cung ETH](/eth/supply/): **~120.520.000 ETH** (tại thời điểm The Merge vào tháng 9 năm 2022)
+- [Tổng nguồn cung ETH](/what-is-ether/supply/): **\~120.520.000 ETH** (tại thời điểm The Merge vào tháng 9 năm 2022)
 - Phát hành ở lớp thực thi: **0**
-- Phát hành ở lớp đồng thuận: Giống như trên, tỷ lệ phát hành hàng năm **~0,52%** (với tổng số 14 triệu ETH được đặt cọc)
+- Phát hành ở lớp đồng thuận: Giống như trên, tỷ lệ phát hành hàng năm **\~0,52%** (với tổng số 14 triệu ETH được đặt cọc)
 
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Tổng tỷ lệ phát hành hàng năm: **~0,52%**
+Tổng tỷ lệ phát hành hàng năm: **\~0,52%**
 
-Mức giảm ròng trong lượng phát hành ETH hàng năm: **~88,7%** ((4,61% - 0,52%) / 4,61% * 100)
+Mức giảm ròng trong lượng phát hành ETH hàng năm: **\~88,7%** ((4,61% - 0,52%) / 4,61% * 100)
 </AlertDescription>
 </AlertContent>
 </Alert>

@@ -1,11 +1,11 @@
 ---
-title: Ethereum'un enerji harcaması
-metaTitle: Ethereum Enerji Tüketimi
-description: Ethereum'un enerji tüketimini anlamak için ihtiyacınız olan temel bilgiler.
+title: "Ethereum'un enerji harcaması"
+metaTitle: "Ethereum Enerji Tüketimi"
+description: "Ethereum'un enerji tüketimini anlamak için ihtiyacınız olan temel bilgiler."
 lang: tr
 ---
 
-[Ethereum](/) yeşil bir Blokzincirdir. Ethereum'un [Hisse Kanıtı (PoS)](/developers/docs/consensus-mechanisms/pos) mutabakat mekanizması, [ağı güvence altına almak için enerji](/developers/docs/consensus-mechanisms/pow) yerine ETH kullanır. Ethereum'un enerji tüketimi, tüm küresel ağ genelinde yaklaşık [~0,0026 TWh/yıl](https://carbon-ratings.com/eth-report-2022)'dır.
+[Ethereum](/) yeşil bir Blokzincirdir. Ethereum'un [Hisse Kanıtı (PoS)](/developers/docs/consensus-mechanisms/pos) mutabakat mekanizması, [ağı güvence altına almak için enerji](/developers/docs/consensus-mechanisms/pow) yerine ETH kullanır. Ethereum'un enerji tüketimi, tüm küresel ağ genelinde yaklaşık [\~0,0026 TWh/yıl](https://carbon-ratings.com/eth-report-2022)'dır.
 
 Ethereum için enerji tüketimi tahmini, bir [CCRI (Kripto Karbon Derecelendirme Enstitüsü)](https://carbon-ratings.com) çalışmasından gelmektedir. Ethereum ağının elektrik tüketimi ve karbon ayak izi hakkında aşağıdan yukarıya tahminler ürettiler ([rapora bakın](https://carbon-ratings.com/eth-report-2022)). Çeşitli donanım ve istemci yazılımı yapılandırmalarına sahip farklı düğümlerin elektrik tüketimini ölçtüler. Ağın yıllık elektrik tüketimi için tahmin edilen **2.601 MWh** (0,0026 TWh), bölgeye özgü karbon yoğunluğu faktörleri uygulandığında yıllık **870 ton CO2e** karbon emisyonuna karşılık gelmektedir. Bu değer, düğümler ağa girip çıktıkça değişir; [Cambridge Blokzincir Ağı Sürdürülebilirlik Endeksi](https://ccaf.io/cbnsi/ethereum) tarafından sağlanan 7 günlük hareketli ortalama tahminini kullanarak bunu takip edebilirsiniz (tahminleri için biraz farklı bir yöntem kullandıklarını unutmayın - ayrıntılar sitelerinde mevcuttur).
 
@@ -50,7 +50,7 @@ Ethereum'un enerji harcaması çok düşüktür, ancak bu her zaman böyle olmam
 
 En başından beri Ethereum, Hisse Kanıtı (PoS) tabanlı bir mutabakat mekanizması uygulamayı planladı, ancak bunu güvenlikten ve merkeziyetsizlikten ödün vermeden yapmak yıllarca süren odaklanmış araştırma ve geliştirme gerektirdi. Bu nedenle, ağı başlatmak için bir İş Kanıtı (PoW) mekanizması kullanıldı. İş Kanıtı (PoW), madencilerin bir değeri hesaplamak için bilgi işlem donanımlarını kullanmalarını ve bu süreçte enerji harcamalarını gerektirir.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Ethereum'un Birleşme öncesi ve sonrası enerji tüketiminin karşılaştırması: Birleşme öncesindeki yüksek enerji tüketimini sembolize etmek için solda Eyfel Kulesi (330 metre yüksekliğinde), Birleşme sonrasındaki enerji kullanımındaki çarpıcı düşüşü temsil etmek için ise sağda 4 cm boyunda küçük bir Lego figürü kullanılıyor](energy_consumption_pre_post_merge.png)
 
 CCRI, Birleşme'nin Ethereum'un yıllıklandırılmış elektrik tüketimini **%99,988**'den fazla azalttığını tahmin etmektedir. Benzer şekilde, Ethereum'un karbon ayak izi yaklaşık **%99,992** oranında (11.016.000'den 870 ton CO2e'ye) azaltıldı. Bunu bir perspektife oturtmak gerekirse, emisyonlardaki azalma, yukarıdaki şekilde gösterildiği gibi Eyfel Kulesi'nin yüksekliğinden küçük bir plastik oyuncak figürüne inmek gibidir. Sonuç olarak, ağı güvence altına almanın çevresel maliyeti büyük ölçüde azalmıştır. Aynı zamanda, ağın güvenliğinin arttığına inanılmaktadır.
 
@@ -83,3 +83,5 @@ Ethereum'un enerji tüketimi çok düşük olmakla birlikte, Ethereum üzerinde 
 
 - [İşaret zinciri](/roadmap/beacon-chain)
 - [Birleşme](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

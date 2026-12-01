@@ -1,7 +1,8 @@
 ---
 title: Single slot finality
-description: Explanation of single slot finality
+description: "Single slot finality could cut Ethereum's time to finality from about 15 minutes to a single slot. Learn how it works and the tradeoffs involved."
 lang: en
+template: roadmap
 ---
 
 It takes about 15 minutes for an [Ethereum](/) block to finalize. However, we can make Ethereum's consensus mechanism validate blocks more efficiently and decrease time-to-finality dramatically. Instead of waiting for fifteen minutes, blocks could get proposed and finalized in the same slot. This concept is known as **single slot finality (SSF)**.
@@ -31,7 +32,7 @@ With the current mechanism design, in order to reduce the time to finality, it i
 
 ## Routes to SSF {#routes-to-ssf}
 
-<ExpandableCard title= "Why can't we have SSF today?" eventCategory="/roadmap/single-slot-finality" eventName="clicked Why can't we hear SSF today?">
+<ExpandableCard title="Why can't we have SSF today?" eventCategory="/roadmap/single-slot-finality" eventName="clicked Why can't we hear SSF today?">
 
 The current consensus mechanism combines attestations from multiple validators, known as committees, to reduce the number of messages each validator has to process to validate a block. Every validator has an opportunity to attest in each epoch (32 slots) but in each slot, only a subset of validators, known as a 'committee' attest. They do so by dividing up into subnets in which a few validators are selected to be 'aggregators'. Those aggregators each combine all the signatures they see from other validators in their subnet into a single aggregate signature. The aggregator that includes the greatest number of individual contributions passes their aggregate signature to the block proposer, who includes it in the block along with the aggregate signature from the other committees.
 
@@ -56,7 +57,7 @@ The problem with scaling aggregation by growing the number of validators per sub
 
 ## Current progress {#current-progress}
 
-SSF is in the research phase. It is not expected to ship for several years, likely after other substantial upgrades such as [Verkle trees](/roadmap/verkle-trees/) and [Danksharding](/roadmap/danksharding/).
+SSF is in the research phase. It is not expected to ship for several years, likely after other substantial upgrades such as a new state tree (currently proposed as a binary tree in [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) and [Danksharding](/roadmap/danksharding/).
 
 ## Further reading {#further-reading}
 

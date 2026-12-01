@@ -1,7 +1,7 @@
 ---
-title: 智能合約簡介
+title: "智能合約簡介"
 metaTitle: "智能合約：它們是什麼及其好處"
-description: 智能合約的非技術性簡介
+description: "什麼是智能合約？這是一篇非技術性的簡介，介紹在以太坊上運行，並在沒有中介機構的情況下驅動 DeFi、NFT 和 DAO 等應用程式的程式。"
 lang: zh-tw
 ---
 
@@ -71,7 +71,7 @@ lang: zh-tw
 
 - [穩定幣](/stablecoins/)
 - [建立和分發獨特的數位資產](/nft/)
-- [自動化、開放的貨幣交易所](/get-eth/#dex)
+- [自動化、開放的貨幣交易所](/defi/#swaps)
 - [去中心化遊戲](/apps/categories/gaming)
 - [自動理賠的保險單](https://etherisc.com/)
 - [讓人們建立客製化、可互操作的貨幣標準](/developers/docs/standards/tokens/)

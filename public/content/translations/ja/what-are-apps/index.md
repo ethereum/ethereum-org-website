@@ -50,7 +50,7 @@ summary: "イーサリアム上のアプリは無料でグローバルであり�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![ブロックを構築するイーサリアム開発者のイラスト](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "イーサリアム上のアプリは無料でグローバルであり�
 <ExpandableCard title="最適な暗号資産ウォレットはどれですか？" visible>
   <p>暗号資産ウォレットを使用すると、トークンを保持し、イーサリアムのアカウントを管理できます。それぞれ異なる目的を果たす優れたウォレットが多数あります。どのウォレットが自分に最適かを見つけるには、[ウォレットのリスト](/wallets/find-wallet)をご覧ください。</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

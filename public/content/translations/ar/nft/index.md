@@ -1,7 +1,7 @@
 ---
 title: "الرموز غير القابلة للاستبدال (⁦NFT⁩)"
 metaTitle: "ما هي الرموز غير القابلة للاستبدال (⁦NFTs⁩)؟ | الفوائد والاستخدام"
-description: "نظرة عامة على الرموز غير القابلة للاستبدال (⁦NFTs⁩) على إيثيريوم"
+description: "ما هي الرموز غير القابلة للاستبدال (⁦NFTs⁩)؟ تعرف على كيفية إثبات الرموز غير القابلة للاستبدال لملكية الفن الرقمي، والمقتنيات، والتذاكر، والمزيد على إيثيريوم، وكيفية البقاء آمنًا عند استخدامها."
 lang: ar
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ summaryPoints:
 
 على <span dir="ltr">ethereum.org</span>، **تُستخدم <span dir="ltr">NFTs</span> لإثبات أن الأشخاص قد ساهموا بشكل هادف** في مستودع <span dir="ltr">GitHub</span> الخاص بنا (برمجة الموقع، كتابة أو تعديل مقال...)، أو ترجمة محتوانا، أو حضور مكالمات مجتمعنا، ولدينا حتى اسم نطاق <span dir="ltr">NFT</span> الخاص بنا. إذا ساهمت في <span dir="ltr">ethereum.org</span>، يمكنك المطالبة بـ <span dir="ltr">NFT</span> من نوع [<span dir="ltr">POAP</span>](/glossary/#poap). استخدمت بعض لقاءات الكريبتو <span dir="ltr">POAPs</span> كتذاكر. [المزيد حول المساهمة](/contributing/#poap). يمكنك أيضًا استكشاف صفحة [مقتنيات <span dir="ltr">ethereum.org</span>](/collectibles/) الخاصة بنا لرؤية <span dir="ltr">NFTs</span> لإنجازات المجتمع.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 يحتوي هذا الموقع أيضًا على اسم نطاق بديل مدعوم بـ <span dir="ltr">NFTs</span>، وهو **<span dir="ltr">ethereum.eth</span>**. يُدار عنوان `.org` الخاص بنا مركزيًا بواسطة مزود نظام أسماء النطاقات (<span dir="ltr">DNS</span>)، بينما يتم تسجيل <span dir="ltr">ethereum</span>`.eth` على إيثيريوم عبر خدمة أسماء إيثيريوم (<span dir="ltr">ENS</span>). وهو مملوك ومُدار من قبلنا. [تحقق من سجل <span dir="ltr">ENS</span> الخاص بنا](https://app.ens.domains/name/ethereum.eth)
 
@@ -101,16 +101,14 @@ summaryPoints:
   المزيد حول الأمان
 </ButtonLink>
 
-## قراءة إضافية {#further-reading}
+## قراءات إضافية {#further-reading}
 
-- [دليل المبتدئين لـ <span dir="ltr">NFTs</span>](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _ليندا شيه، يناير <span dir="ltr">2020</span>_
-- [متتبع <span dir="ltr">NFT</span> من <span dir="ltr">Etherscan</span>](https://etherscan.io/nft-top-contracts)
-- [متتبع <span dir="ltr">NFT</span> من <span dir="ltr">Blockscout</span>](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
+- [دليل المبتدئين إلى الرموز غير القابلة للاستبدال (<span dir="ltr">NFTs</span>)](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _ليندا شي، يناير 2020_
+- [متتبع <span dir="ltr">NFT</span> على <span dir="ltr">Etherscan</span>](https://etherscan.io/nft-top-contracts)
+- [متتبع <span dir="ltr">NFT</span> على <span dir="ltr">Blockscout</span>](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [معيار الرمز المميز <span dir="ltr">ERC-721</span>](/developers/docs/standards/tokens/erc-721/)
 - [معيار الرمز المميز <span dir="ltr">ERC-1155</span>](/developers/docs/standards/tokens/erc-1155/)
-- [تطبيقات وأدوات <span dir="ltr">NFT</span> الشائعة](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [ويكي معايير <span dir="ltr">NFT</span>](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## موارد أخرى {#other-resources}
 
 - [<span dir="ltr">NFTScan</span>](https://nftscan.com/)

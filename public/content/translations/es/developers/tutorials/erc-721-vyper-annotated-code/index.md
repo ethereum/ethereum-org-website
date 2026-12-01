@@ -5,7 +5,7 @@ author: Ori Pomerantz
 lang: es
 tags: ["Vyper", "erc-721", "Python"]
 skill: beginner
-breadcrumb: "ERC-721 en Vyper"
+breadcrumb: ERC-721 en Vyper
 published: 2021-04-01
 ---
 
@@ -13,8 +13,8 @@ published: 2021-04-01
 
 El estándar [ERC-721](/developers/docs/standards/tokens/erc-721/) se utiliza para mantener la propiedad de los tokens no fungibles (NFT).
 Los tokens [ERC-20](/developers/docs/standards/tokens/erc-20/) se comportan como una materia prima, ya que no hay diferencia entre los tokens individuales.
-Por el contrario, los tokens ERC-721 están diseñados para activos que son similares pero no idénticos, como diferentes [dibujos de gatos](https://www.cryptokitties.co/)
-o títulos de diferentes bienes raíces.
+En contraste con eso, los tokens ERC-721 están diseñados para activos que son similares pero no idénticos, como diferentes [dibujos de gatos](https://www.cryptokitties.co/)
+o títulos de diferentes propiedades inmobiliarias.
 
 En este artículo analizaremos [el contrato ERC-721 de Ryuya Nakamura](https://github.com/vyperlang/vyper/blob/master/examples/tokens/ERC721.vy).
 Este contrato está escrito en [Vyper](https://vyper.readthedocs.io/en/latest/index.html), un lenguaje de contratos similar a Python diseñado para que sea más difícil escribir código inseguro de lo que es en Solidity.
@@ -22,7 +22,15 @@ Este contrato está escrito en [Vyper](https://vyper.readthedocs.io/en/latest/in
 ## El contrato {#contract}
 
 ```python
-# @dev Implementación del estándar de token no fungible ERC-721.
+#pragma version >0.3.10
+```
+
+La línea `#pragma version` le dice al compilador para qué versiones de Vyper está escrito el contrato. `>0.3.10` acepta cualquier
+versión posterior a la 0.3.10, pero este contrato de hecho necesita Vyper 0.4.1 o posterior: registra eventos con argumentos de palabras clave
+(por ejemplo `log IERC721.Transfer(...)`), una característica añadida en Vyper 0.4.1, por lo que no compila en la 0.4.0.
+
+```python
+# @dev Implementación del estándar de token no fungible (NFT) ERC-721.
 # @author Ryuya Nakamura (@nrryuya)
 # Modificado de: https://github.com/vyperlang/vyper/blob/de74722bf2d8718cca46902be165f9fe0e3641dd/examples/tokens/ERC721.vy
 ```
@@ -31,18 +39,17 @@ Los comentarios en Vyper, al igual que en Python, comienzan con un hash (`#`) y 
 `@<keyword>` son utilizados por [NatSpec](https://vyper.readthedocs.io/en/latest/natspec.html) para producir documentación legible por humanos.
 
 ```python
-from vyper.interfaces import ERC721
+from ethereum.ercs import IERC165
+from ethereum.ercs import IERC721
 
-implements: ERC721
+implements: IERC721
+implements: IERC165
 ```
 
-La interfaz ERC-721 está integrada en el lenguaje Vyper.
-[Puede ver la definición del código aquí](https://github.com/vyperlang/vyper/blob/master/vyper/builtin_interfaces/ERC721.py).
-La definición de la interfaz está escrita en Python, en lugar de Vyper, porque las interfaces se utilizan no solo dentro de la
-cadena de bloques, sino también al enviar a la cadena de bloques una transacción desde un cliente externo, que puede estar escrito en
-Python.
-
-La primera línea importa la interfaz y la segunda especifica que la estamos implementando aquí.
+Las interfaces ERC-165 y ERC-721 vienen con el compilador de Vyper, por lo que las importamos de `ethereum.ercs` en lugar de
+escribirlas nosotros mismos. [Puedes ver la definición de la interfaz ERC-721 aquí](https://github.com/vyperlang/vyper/blob/master/vyper/builtins/interfaces/IERC721.vyi).
+Las líneas `implements:` declaran que este contrato proporciona ambas interfaces, y el compilador verifica que cada
+función que requieren esté definida a continuación.
 
 ### La interfaz ERC721Receiver {#receiver-interface}
 
@@ -55,7 +62,7 @@ interface ERC721Receiver:
 ERC-721 admite dos tipos de transferencia:
 
 - `transferFrom`, que permite al remitente especificar cualquier dirección de destino y pone la responsabilidad
-  de la transferencia en el remitente. Esto significa que puede transferir a una dirección no válida, en cuyo caso
+  de la transferencia en el remitente. Esto significa que puedes transferir a una dirección no válida, en cuyo caso
   el NFT se pierde para siempre.
 - `safeTransferFrom`, que comprueba si la dirección de destino es un contrato. Si es así, el contrato ERC-721
   pregunta al contrato receptor si desea recibir el NFT.
@@ -68,7 +75,8 @@ Para responder a las solicitudes de `safeTransferFrom`, un contrato receptor tie
 ```
 
 La dirección `_from` es el propietario actual del token. La dirección `_operator` es la que
-solicitó la transferencia (esas dos pueden no ser la misma, debido a las asignaciones).
+solicitó la transferencia (esas dos pueden no ser la misma, debido a las asignaciones). Por convención, la mayoría de los parámetros de función
+en este contrato comienzan con un guion bajo (`_`).
 
 ```python
             _tokenId: uint256,
@@ -84,80 +92,42 @@ represente el token.
 La solicitud puede tener hasta 1024 bytes de datos de usuario.
 
 ```python
-        ) -> bytes32: view
+        ) -> bytes4: nonpayable
 ```
 
 Para evitar casos en los que un contrato acepte accidentalmente una transferencia, el valor de retorno no es un booleano,
-sino 256 bits con un valor específico.
-
-Esta función es un `view`, lo que significa que puede leer el estado de la cadena de bloques, pero no modificarlo.
+sino un valor específico de cuatro bytes, el selector de función de `onERC721Received`. La función es `nonpayable` porque un
+contrato receptor puede cambiar su propio estado cuando acepta un token.
 
 ### Eventos {#events}
 
 Los [eventos](/developers/docs/smart-contracts/anatomy/#events-and-logs)
-se emiten para informar a los usuarios y servidores fuera de la cadena de bloques sobre los eventos. Tenga en cuenta que el contenido de los eventos
-no está disponible para los contratos en la cadena de bloques.
+se emiten para informar a los usuarios y servidores fuera de la cadena de bloques sobre los eventos. Ten en cuenta que el contenido de los eventos
+no está disponible para los contratos en la cadena de bloques. Los tres eventos ERC-721 están definidos por la interfaz `IERC721` que
+importamos, por lo que este contrato no los declara por sí mismo; los emite con `log IERC721.<Event>(...)`, como veremos
+en las funciones de transferencia a continuación.
 
-```python
-# @dev Se emite cuando la propiedad de cualquier NFT cambia por cualquier mecanismo. Este evento se emite cuando los NFTs son
-#      creados (`from` == 0) y destruidos (`to` == 0). Excepción: durante la creación del contrato, cualquier
-#      cantidad de NFTs puede ser creada y asignada sin emitir Transfer. En el momento de cualquier
-#      transferencia, la dirección aprobada para ese NFT (si la hay) se restablece a ninguna.
-# @param _from Remitente del NFT (si la dirección es la dirección cero, indica la creación del token).
-# @param _to Receptor del NFT (si la dirección es la dirección cero, indica la destrucción del token).
-# @param _tokenId El NFT que fue transferido.
-event Transfer:
-    sender: indexed(address)
-    receiver: indexed(address)
-    tokenId: indexed(uint256)
-```
+`Transfer` (`sender`, `receiver`, `token_id`) informa de un cambio en la propiedad de un NFT. Esto es similar al
+evento Transfer de ERC-20, excepto que informamos de un `token_id` en lugar de una cantidad. Nadie es dueño de la dirección cero, por lo que por
+convención la usamos para informar de la creación y destrucción de tokens. La única excepción es la creación de contratos, durante la
+cual se puede crear y asignar cualquier número de NFT sin emitir `Transfer`.
 
-Esto es similar al evento Transfer de ERC-20, excepto que reportamos un `tokenId` en lugar de una cantidad.
-Nadie es dueño de la dirección cero, por lo que por convención la usamos para reportar la creación y destrucción de tokens.
+Una aprobación ERC-721 es similar a una asignación ERC-20: se permite a una dirección específica transferir un token específico,
+y se emite `Approval` (`owner`, `approved`, `token_id`) cada vez que se establece o reafirma esa dirección aprobada.
+Esto proporciona un mecanismo para que los contratos respondan cuando aceptan un token. Los contratos no pueden escuchar eventos, por lo que si
+simplemente les transfieres el token, no lo "saben". De esta manera, el propietario primero envía una aprobación y
+luego envía una solicitud al contrato: "Aprobé que transfieras el token X, por favor haz...". Esta es una elección de diseño
+para hacer que el estándar ERC-721 sea similar al estándar ERC-20. Debido a que los tokens ERC-721 no son fungibles, un
+contrato también puede identificar que obtuvo un token específico al observar la propiedad del token.
 
-```python
-# @dev Esto se emite cuando la dirección aprobada para un NFT se cambia o reafirma. La dirección cero
-#      indica que no hay dirección aprobada. Cuando se emite un evento Transfer, esto también
-#      indica que la dirección aprobada para ese NFT (si la hay) se restablece a ninguna.
-# @param _owner Propietario del NFT.
-# @param _approved Dirección que estamos aprobando.
-# @param _tokenId NFT que estamos aprobando.
-event Approval:
-    owner: indexed(address)
-    approved: indexed(address)
-    tokenId: indexed(uint256)
-```
-
-Una aprobación ERC-721 es similar a una asignación ERC-20. A una dirección específica se le permite transferir un token
-específico. Esto proporciona un mecanismo para que los contratos respondan cuando aceptan un token. Los contratos no pueden
-escuchar eventos, por lo que si simplemente les transfiere el token, no lo "saben". De esta manera, el
-propietario primero envía una aprobación y luego envía una solicitud al contrato: "Aprobé que transfieras el token
-X, por favor hazlo...".
-
-Esta es una elección de diseño para hacer que el estándar ERC-721 sea similar al estándar ERC-20. Debido a que
-los tokens ERC-721 no son fungibles, un contrato también puede identificar que obtuvo un token específico al
-observar la propiedad del token.
-
-```python
-# @dev Esto se emite cuando un operador es habilitado o deshabilitado para un propietario. El operador puede gestionar
-#      todos los NFTs del propietario.
-# @param _owner Propietario del NFT.
-# @param _operator Dirección a la que estamos estableciendo derechos de operador.
-# @param _approved Estado de los derechos de operador (verdadero si se otorgan derechos de operador y falso si
-# se revocan).
-event ApprovalForAll:
-    owner: indexed(address)
-    operator: indexed(address)
-    approved: bool
-```
-
-A veces es útil tener un _operador_ que pueda administrar todos los tokens de una cuenta de un tipo específico (aquellos que son administrados por
-un contrato específico), similar a un poder notarial. Por ejemplo, podría querer otorgar tal poder a un contrato que verifique si
-no lo he contactado durante seis meses, y si es así, distribuya mis activos a mis herederos (si uno de ellos lo solicita, los contratos
-no pueden hacer nada sin ser llamados por una transacción). En ERC-20 simplemente podemos dar una alta asignación a un contrato de herencia,
-pero eso no funciona para ERC-721 porque los tokens no son fungibles. Este es el equivalente.
-
-El valor `approved` nos dice si el evento es para una aprobación o el retiro de una aprobación.
+Finalmente, `ApprovalForAll` (`owner`, `operator`, `approved`) se emite cuando se habilita o deshabilita un _operador_ para
+un propietario. A veces es útil tener un operador que pueda administrar todos los tokens de una cuenta de un tipo específico
+(aquellos que son administrados por un contrato específico), similar a un poder notarial. Por ejemplo, podría querer otorgar
+tal poder a un contrato que verifique si no lo he contactado durante seis meses, y si es así, distribuya mis activos a
+mis herederos (si uno de ellos lo pide, los contratos no pueden hacer nada sin ser llamados por una transacción). En ERC-20
+podemos simplemente dar una alta asignación a un contrato de herencia, pero eso no funciona para ERC-721 porque los tokens
+no son fungibles. Este es el equivalente. El valor `approved` nos dice si el evento es para una aprobación o para el
+retiro de una aprobación.
 
 ### Variables de estado {#state-vars}
 
@@ -187,7 +157,7 @@ la única forma de identificar los tokens que posee un propietario específico e
 y ver los eventos `Transfer` apropiados. Podemos usar esta variable para saber cuándo tenemos todos los NFT y no
 necesitamos buscar aún más atrás en el tiempo.
 
-Tenga en cuenta que este algoritmo solo funciona para interfaces de usuario y servidores externos. El código que se ejecuta en la propia cadena de bloques
+Ten en cuenta que este algoritmo solo funciona para interfaces de usuario y servidores externos. El código que se ejecuta en la propia cadena de bloques
 no puede leer eventos pasados.
 
 ```python
@@ -196,9 +166,9 @@ ownerToOperators: HashMap[address, HashMap[address, bool]]
 ```
 
 Una cuenta puede tener más de un solo operador. Un simple `HashMap` es insuficiente para
-realizar un seguimiento de ellos, porque cada clave conduce a un solo valor. En su lugar, puede usar
+realizar un seguimiento de ellos, porque cada clave conduce a un solo valor. En su lugar, puedes usar
 `HashMap[address, bool]` como valor. Por defecto, el valor para cada dirección es `False`, lo que significa que no
-es un operador. Puede establecer valores en `True` según sea necesario.
+es un operador. Puedes establecer valores en `True` según sea necesario.
 
 ```python
 # @dev Dirección del acuñador, quien puede acuñar un token
@@ -210,18 +180,18 @@ Los nuevos tokens tienen que crearse de alguna manera. En este contrato hay una 
 crear una lógica de negocio más complicada.
 
 ```python
-# @dev Mapeo del id de la interfaz a booleano sobre si es compatible o no
-supportedInterfaces: HashMap[bytes32, bool]
-
-# @dev ID de interfaz ERC-165 de ERC-165
-ERC165_INTERFACE_ID: constant(bytes32) = 0x0000000000000000000000000000000000000000000000000000000001ffc9a7
-
-# @dev ID de interfaz ERC-165 de ERC-721
-ERC721_INTERFACE_ID: constant(bytes32) = 0x0000000000000000000000000000000000000000000000000000000080ac58cd
+# @dev Lista estática de IDs de interfaz ERC-165 compatibles
+SUPPORTED_INTERFACES: constant(bytes4[2]) = [
+    # ID de interfaz ERC-165 de ERC-165
+    0x01ffc9a7,
+    # ID de interfaz ERC-165 de ERC-721
+    0x80ac58cd,
+]
 ```
 
 [ERC-165](https://eips.ethereum.org/EIPS/eip-165) especifica un mecanismo para que un contrato revele cómo las aplicaciones
-pueden comunicarse con él, a qué ERC se ajusta. En este caso, el contrato se ajusta a ERC-165 y ERC-721.
+pueden comunicarse con él, a qué ERC se ajusta. `SUPPORTED_INTERFACES` es una lista constante de los dos ID de interfaz de cuatro bytes
+a los que se ajusta este contrato: el propio ERC-165 y ERC-721.
 
 ### Funciones {#functions}
 
@@ -230,11 +200,12 @@ Estas son las funciones que realmente implementan ERC-721.
 #### Constructor {#constructor}
 
 ```python
-@external
+@deploy
 def __init__():
 ```
 
-En Vyper, al igual que en Python, la función del constructor se llama `__init__`.
+En Vyper, al igual que en Python, la función del constructor se llama `__init__`. Está marcada con la decoración `@deploy`,
+lo que significa que se ejecuta una vez, cuando se despliega el contrato.
 
 ```python
     """
@@ -242,22 +213,21 @@ En Vyper, al igual que en Python, la función del constructor se llama `__init__
     """
 ```
 
-En Python, y en Vyper, también puede crear un comentario especificando una cadena de varias líneas (que comienza y termina
+En Python, y en Vyper, también puedes crear un comentario especificando una cadena de varias líneas (que comienza y termina
 con `"""`), y no usarla de ninguna manera. Estos comentarios también pueden incluir
 [NatSpec](https://vyper.readthedocs.io/en/latest/natspec.html).
 
 ```python
-    self.supportedInterfaces[ERC165_INTERFACE_ID] = True
-    self.supportedInterfaces[ERC721_INTERFACE_ID] = True
     self.minter = msg.sender
 ```
 
-Para acceder a las variables de estado se utiliza `self.<variable name>` (de nuevo, igual que en Python).
+Para acceder a las variables de estado usas `self.<variable name>` (de nuevo, igual que en Python). El constructor registra la
+cuenta que desplegó el contrato como el `minter`.
 
 #### Funciones de vista {#views}
 
 Estas son funciones que no modifican el estado de la cadena de bloques y, por lo tanto, se pueden ejecutar de forma
-gratuita si se llaman externamente. Si las funciones de vista son llamadas por un contrato, aún tienen que ejecutarse en
+gratuita si se llaman externamente. Si las funciones de vista son llamadas por un contrato, todavía tienen que ejecutarse en
 cada nodo y, por lo tanto, cuestan gas.
 
 ```python
@@ -265,30 +235,29 @@ cada nodo y, por lo tanto, cuestan gas.
 @external
 ```
 
-Estas palabras clave previas a la definición de una función que comienzan con un signo de arroba (`@`) se denominan _decoraciones_.
+Estas palabras clave antes de la definición de una función que comienzan con un signo de arroba (`@`) se llaman _decoraciones_.
 Especifican las circunstancias en las que se puede llamar a una función.
 
 - `@view` especifica que esta función es una vista.
 - `@external` especifica que esta función en particular puede ser llamada por transacciones y por otros contratos.
 
 ```python
-def supportsInterface(_interfaceID: bytes32) -> bool:
+def supportsInterface(interface_id: bytes4) -> bool:
 ```
 
 A diferencia de Python, Vyper es un [lenguaje de tipado estático](https://wikipedia.org/wiki/Type_system#Static_type_checking).
-No se puede declarar una variable, o un parámetro de función, sin identificar el [tipo de datos](https://vyper.readthedocs.io/en/latest/types.html). En este caso, el parámetro de entrada es `bytes32`, un valor de 256 bits
-(256 bits es el tamaño de palabra nativo de la [Máquina Virtual de Ethereum](/developers/docs/evm/)). La salida es un valor booleano.
-Por convención, los nombres de los parámetros de función comienzan con un guion bajo (`_`).
+No puedes declarar una variable, o un parámetro de función, sin identificar el [tipo de datos](https://vyper.readthedocs.io/en/latest/types.html). En este caso, el parámetro de entrada es `bytes4`, un valor de cuatro bytes, y la salida es un valor
+booleano.
 
 ```python
     """
     @dev La identificación de la interfaz se especifica en ERC-165.
-    @param _interfaceID Id de la interfaz
+    @param interface_id ID de la interfaz
     """
-    return self.supportedInterfaces[_interfaceID]
+    return interface_id in SUPPORTED_INTERFACES
 ```
 
-Devuelve el valor del HashMap `self.supportedInterfaces`, que se establece en el constructor (`__init__`).
+Devuelve `True` si `interface_id` es uno de los ID de interfaz en la lista `SUPPORTED_INTERFACES`.
 
 ```python
 ### FUNCIONES DE VISTA ###
@@ -301,15 +270,15 @@ Estas son las funciones de vista que ponen la información sobre los tokens a di
 @external
 def balanceOf(_owner: address) -> uint256:
     """
-    @dev Devuelve el número de NFTs propiedad de `_owner`.
-         Revierte si `_owner` es la dirección cero. Los NFTs asignados a la dirección cero se consideran inválidos.
+    @dev Devuelve el número de NFTs que posee `_owner`.
+         Lanza un error si `_owner` es la dirección cero. Los NFTs asignados a la dirección cero se consideran inválidos.
     @param _owner Dirección para la cual consultar el saldo.
     """
-    assert _owner != ZERO_ADDRESS
+    assert _owner != empty(address)
 ```
 
 Esta línea [afirma](https://vyper.readthedocs.io/en/latest/statements.html#assert) que `_owner` no es
-cero. Si lo es, hay un error y la operación se revierte.
+la dirección cero, escrita como `empty(address)`. Si lo es, hay un error y la operación se revierte.
 
 ```python
     return self.ownerToNFTokenCount[_owner]
@@ -319,12 +288,12 @@ cero. Si lo es, hay un error y la operación se revierte.
 def ownerOf(_tokenId: uint256) -> address:
     """
     @dev Devuelve la dirección del propietario del NFT.
-         Revierte si `_tokenId` no es un NFT válido.
+         Lanza un error si `_tokenId` no es un NFT válido.
     @param _tokenId El identificador de un NFT.
     """
     owner: address = self.idToOwner[_tokenId]
-    # Revierte si `_tokenId` no es un NFT válido
-    assert owner != ZERO_ADDRESS
+    # Lanza un error si `_tokenId` no es un NFT válido
+    assert owner != empty(address)
     return owner
 ```
 
@@ -337,16 +306,16 @@ caso, la función se revierte.
 @external
 def getApproved(_tokenId: uint256) -> address:
     """
-    @dev Obtiene la dirección aprobada para un solo NFT.
-         Revierte si `_tokenId` no es un NFT válido.
-    @param _tokenId ID del NFT para consultar la aprobación.
+    @dev Obtiene la dirección aprobada para un único NFT.
+         Lanza un error si `_tokenId` no es un NFT válido.
+    @param _tokenId ID del NFT del cual consultar la aprobación.
     """
-    # Revierte si `_tokenId` no es un NFT válido
-    assert self.idToOwner[_tokenId] != ZERO_ADDRESS
+    # Lanza un error si `_tokenId` no es un NFT válido
+    assert self.idToOwner[_tokenId] != empty(address)
     return self.idToApprovals[_tokenId]
 ```
 
-Tenga en cuenta que `getApproved` _puede_ devolver cero. Si el token es válido, devuelve `self.idToApprovals[_tokenId]`.
+Ten en cuenta que `getApproved` _puede_ devolver cero. Si el token es válido, devuelve `self.idToApprovals[_tokenId]`.
 Si no hay un aprobador, ese valor es cero.
 
 ```python
@@ -370,7 +339,7 @@ Estas funciones implementan operaciones que forman parte de la transferencia o a
 
 ```python
 
-### AYUDANTES DE FUNCIÓN DE TRANSFERENCIA ###
+### FUNCIONES AUXILIARES DE TRANSFERENCIA ###
 
 @view
 @internal
@@ -409,10 +378,10 @@ función que _pueda_ ser una vista _debería_ ser una vista.
 def _addTokenTo(_to: address, _tokenId: uint256):
     """
     @dev Añade un NFT a una dirección dada
-         Revierte si `_tokenId` es propiedad de alguien.
+         Lanza un error si `_tokenId` es propiedad de alguien.
     """
-    # Revierte si `_tokenId` es propiedad de alguien
-    assert self.idToOwner[_tokenId] == ZERO_ADDRESS
+    # Lanza un error si `_tokenId` es propiedad de alguien
+    assert self.idToOwner[_tokenId] == empty(address)
     # Cambia el propietario
     self.idToOwner[_tokenId] = _to
     # Cambia el seguimiento del recuento
@@ -423,12 +392,12 @@ def _addTokenTo(_to: address, _tokenId: uint256):
 def _removeTokenFrom(_from: address, _tokenId: uint256):
     """
     @dev Elimina un NFT de una dirección dada
-         Revierte si `_from` no es el propietario actual.
+         Lanza un error si `_from` no es el propietario actual.
     """
-    # Revierte si `_from` no es el propietario actual
+    # Lanza un error si `_from` no es el propietario actual
     assert self.idToOwner[_tokenId] == _from
     # Cambia el propietario
-    self.idToOwner[_tokenId] = ZERO_ADDRESS
+    self.idToOwner[_tokenId] = empty(address)
     # Cambia el seguimiento del recuento
     self.ownerToNFTokenCount[_from] -= 1
 ```
@@ -440,16 +409,16 @@ Cuando hay un problema con una transferencia, revertimos la llamada.
 def _clearApproval(_owner: address, _tokenId: uint256):
     """
     @dev Borra una aprobación de una dirección dada
-         Revierte si `_owner` no es el propietario actual.
+         Lanza un error si `_owner` no es el propietario actual.
     """
-    # Revierte si `_owner` no es el propietario actual
+    # Lanza un error si `_owner` no es el propietario actual
     assert self.idToOwner[_tokenId] == _owner
-    if self.idToApprovals[_tokenId] != ZERO_ADDRESS:
+    if self.idToApprovals[_tokenId] != empty(address):
         # Restablece las aprobaciones
-        self.idToApprovals[_tokenId] = ZERO_ADDRESS
+        self.idToApprovals[_tokenId] = empty(address)
 ```
 
-Solo cambie el valor si es necesario. Las variables de estado viven en el almacenamiento. Escribir en el almacenamiento es
+Solo cambia el valor si es necesario. Las variables de estado viven en el almacenamiento. Escribir en el almacenamiento es
 una de las operaciones más costosas que realiza la EVM (Máquina Virtual de Ethereum) (en términos de
 [gas](/developers/docs/gas/)). Por lo tanto, es una buena idea minimizarlo, incluso escribir el
 valor existente tiene un alto costo.
@@ -459,11 +428,11 @@ valor existente tiene un alto costo.
 def _transferFrom(_from: address, _to: address, _tokenId: uint256, _sender: address):
     """
     @dev Ejecuta la transferencia de un NFT.
-         Revierte a menos que `msg.sender` sea el propietario actual, un operador autorizado, o la dirección
-         aprobada para este NFT. (NOTA: `msg.sender` no está permitido en una función privada, así que pase `_sender`.)
-         Revierte si `_to` es la dirección cero.
-         Revierte si `_from` no es el propietario actual.
-         Revierte si `_tokenId` no es un NFT válido.
+         Lanza un error a menos que `msg.sender` sea el propietario actual, un operador autorizado o la dirección
+         aprobada para este NFT. (NOTA: no se permite `msg.sender` en una función privada, así que pase `_sender`).
+         Lanza un error si `_to` es la dirección cero.
+         Lanza un error si `_from` no es el propietario actual.
+         Lanza un error si `_tokenId` no es un NFT válido.
     """
 ```
 
@@ -473,19 +442,21 @@ queremos solo una única ubicación en el código donde lo hagamos para facilita
 ```python
     # Comprueba los requisitos
     assert self._isApprovedOrOwner(_sender, _tokenId)
-    # Revierte si `_to` es la dirección cero
-    assert _to != ZERO_ADDRESS
-    # Borra la aprobación. Revierte si `_from` no es el propietario actual
+    # Lanza un error si `_to` es la dirección cero
+    assert _to != empty(address)
+    # Borra la aprobación. Lanza un error si `_from` no es el propietario actual
     self._clearApproval(_from, _tokenId)
-    # Elimina el NFT. Revierte si `_tokenId` no es un NFT válido
+    # Elimina el NFT. Lanza un error si `_tokenId` no es un NFT válido
     self._removeTokenFrom(_from, _tokenId)
     # Añade el NFT
     self._addTokenTo(_to, _tokenId)
     # Registra la transferencia
-    log Transfer(_from, _to, _tokenId)
+    log IERC721.Transfer(sender=_from, receiver=_to, token_id=_tokenId)
 ```
 
-Para emitir un evento en Vyper se utiliza una declaración `log` ([consulte aquí para obtener más detalles](https://vyper.readthedocs.io/en/latest/event-logging.html#event-logging)).
+Para emitir un evento en Vyper usas una declaración `log` ([mira aquí para más detalles](https://vyper.readthedocs.io/en/latest/event-logging.html#event-logging)).
+Debido a que los eventos pertenecen a la interfaz importada, nos referimos a ellos como `IERC721.Transfer` y pasamos sus campos por
+palabra clave.
 
 #### Funciones de transferencia {#transfer-funs}
 
@@ -494,13 +465,14 @@ Para emitir un evento en Vyper se utiliza una declaración `log` ([consulte aqu�
 ### FUNCIONES DE TRANSFERENCIA ###
 
 @external
+@payable
 def transferFrom(_from: address, _to: address, _tokenId: uint256):
     """
-    @dev Revierte a menos que `msg.sender` sea el propietario actual, un operador autorizado, o la dirección
+    @dev Lanza un error a menos que `msg.sender` sea el propietario actual, un operador autorizado o la dirección
          aprobada para este NFT.
-         Revierte si `_from` no es el propietario actual.
-         Revierte si `_to` es la dirección cero.
-         Revierte si `_tokenId` no es un NFT válido.
+         Lanza un error si `_from` no es el propietario actual.
+         Lanza un error si `_to` es la dirección cero.
+         Lanza un error si `_tokenId` no es un NFT válido.
     @notice El llamador es responsable de confirmar que `_to` es capaz de recibir NFTs o de lo contrario
             podrían perderse permanentemente.
     @param _from El propietario actual del NFT.
@@ -510,11 +482,15 @@ def transferFrom(_from: address, _to: address, _tokenId: uint256):
     self._transferFrom(_from, _to, _tokenId, msg.sender)
 ```
 
-Esta función le permite transferir a una dirección arbitraria. A menos que la dirección sea un usuario, o un contrato que
-sepa cómo transferir tokens, cualquier token que transfiera quedará atascado en esa dirección y será inútil.
+Esta función te permite transferir a una dirección arbitraria. A menos que la dirección sea un usuario, o un contrato que
+sepa cómo transferir tokens, cualquier token que transfieras quedará atascado en esa dirección y será inútil.
+
+La decoración `@payable` está aquí porque la interfaz `IERC721` declara `transferFrom`, `safeTransferFrom` y
+`approve` como pagables (payable), por lo que un contrato que implementa la interfaz tiene que coincidir con esas firmas.
 
 ```python
 @external
+@payable
 def safeTransferFrom(
         _from: address,
         _to: address,
@@ -523,14 +499,13 @@ def safeTransferFrom(
     ):
     """
     @dev Transfiere la propiedad de un NFT de una dirección a otra dirección.
-         Revierte a menos que `msg.sender` sea el propietario actual, un operador autorizado, o la
+         Lanza un error a menos que `msg.sender` sea el propietario actual, un operador autorizado o la
          dirección aprobada para este NFT.
-         Revierte si `_from` no es el propietario actual.
-         Revierte si `_to` es la dirección cero.
-         Revierte si `_tokenId` no es un NFT válido.
-         Si `_to` es un contrato inteligente, llama a `onERC721Received` en `_to` y revierte si
+         Lanza un error si `_from` no es el propietario actual.
+         Lanza un error si `_to` es la dirección cero.
+         Lanza un error si `_tokenId` no es un NFT válido.
+         Si `_to` es un contrato inteligente, llama a `onERC721Received` en `_to` y lanza un error si
          el valor de retorno no es `bytes4(keccak256("onERC721Received(address,address,uint256,bytes)"))`.
-         NOTA: bytes4 se representa mediante bytes32 con relleno
     @param _from El propietario actual del NFT.
     @param _to El nuevo propietario.
     @param _tokenId El NFT a transferir.
@@ -546,43 +521,45 @@ por lo que todo lo hecho en la llamada será cancelado.
     if _to.is_contract: # comprueba si `_to` es una dirección de contrato
 ```
 
-Primero compruebe si la dirección es un contrato (si tiene código). Si no es así, asuma que es una dirección de usuario
-y el usuario podrá usar el token o transferirlo. Pero no deje que esto le dé una falsa sensación de seguridad. Puede perder tokens, incluso con `safeTransferFrom`, si los transfiere
-a una dirección para la cual nadie conoce la clave privada.
+Primero comprueba si la dirección es un contrato (si tiene código). Si no, asume que es una dirección de usuario
+y el usuario podrá usar el token o transferirlo. Pero no dejes que te dé una falsa sensación de seguridad.
+Puedes perder tokens, incluso con `safeTransferFrom`, si los transfieres a una dirección para la cual nadie conoce la clave privada.
 
 ```python
-        returnValue: bytes32 = ERC721Receiver(_to).onERC721Received(msg.sender, _from, _tokenId, _data)
+        returnValue: bytes4 = extcall ERC721Receiver(_to).onERC721Received(msg.sender, _from, _tokenId, _data)
 ```
 
-Llame al contrato de destino para ver si puede recibir tokens ERC-721.
+Llama al contrato de destino para ver si puede recibir tokens ERC-721. Vyper 0.4 requiere que las llamadas a otros contratos
+estén marcadas, por lo que la llamada tiene el prefijo `extcall`.
 
 ```python
-        # Revierte si el destino de la transferencia es un contrato que no implementa 'onERC721Received'
-        assert returnValue == method_id("onERC721Received(address,address,uint256,bytes)", output_type=bytes32)
+        # Lanza un error si el destino de la transferencia es un contrato que no implementa 'onERC721Received'
+        assert returnValue == method_id("onERC721Received(address,address,uint256,bytes)", output_type=bytes4)
 ```
 
 Si el destino es un contrato, pero uno que no acepta tokens ERC-721 (o que decidió no aceptar esta
-transferencia en particular), revierta.
+transferencia en particular), revierte.
 
 ```python
 @external
+@payable
 def approve(_approved: address, _tokenId: uint256):
     """
     @dev Establece o reafirma la dirección aprobada para un NFT. La dirección cero indica que no hay dirección aprobada.
-         Revierte a menos que `msg.sender` sea el propietario actual del NFT, o un operador autorizado del propietario actual.
-         Revierte si `_tokenId` no es un NFT válido. (NOTA: Esto no está escrito en el EIP)
-         Revierte si `_approved` es el propietario actual. (NOTA: Esto no está escrito en el EIP)
+         Lanza un error a menos que `msg.sender` sea el propietario actual del NFT, o un operador autorizado del propietario actual.
+         Lanza un error si `_tokenId` no es un NFT válido. (NOTA: Esto no está escrito en el EIP)
+         Lanza un error si `_approved` es el propietario actual. (NOTA: Esto no está escrito en el EIP)
     @param _approved Dirección a ser aprobada para el ID de NFT dado.
     @param _tokenId ID del token a ser aprobado.
     """
     owner: address = self.idToOwner[_tokenId]
-    # Revierte si `_tokenId` no es un NFT válido
-    assert owner != ZERO_ADDRESS
-    # Revierte si `_approved` es el propietario actual
+    # Lanza un error si `_tokenId` no es un NFT válido
+    assert owner != empty(address)
+    # Lanza un error si `_approved` es el propietario actual
     assert _approved != owner
 ```
 
-Por convención, si desea no tener un aprobador, designa la dirección cero, no a usted mismo.
+Por convención, si no quieres tener un aprobador, designas la dirección cero, no a ti mismo.
 
 ```python
     # Comprueba los requisitos
@@ -591,34 +568,34 @@ Por convención, si desea no tener un aprobador, designa la dirección cero, no 
     assert (senderIsOwner or senderIsApprovedForAll)
 ```
 
-Para establecer una aprobación, puede ser el propietario o un operador autorizado por el propietario.
+Para establecer una aprobación, puedes ser el propietario o un operador autorizado por el propietario.
 
 ```python
     # Establece la aprobación
     self.idToApprovals[_tokenId] = _approved
-    log Approval(owner, _approved, _tokenId)
+    log IERC721.Approval(owner=owner, approved=_approved, token_id=_tokenId)
 
 
 @external
 def setApprovalForAll(_operator: address, _approved: bool):
     """
-    @dev Habilita o deshabilita la aprobación para que un tercero ("operador") gestione todos los
+    @dev Habilita o deshabilita la aprobación para que un tercero ("operador") administre todos los
          activos de `msg.sender`. También emite el evento ApprovalForAll.
-         Revierte si `_operator` es el `msg.sender`. (NOTA: Esto no está escrito en el EIP)
+         Lanza un error si `_operator` es el `msg.sender`. (NOTA: Esto no está escrito en el EIP)
     @notice Esto funciona incluso si el remitente no posee ningún token en ese momento.
     @param _operator Dirección a añadir al conjunto de operadores autorizados.
     @param _approved Verdadero si el operador está aprobado, falso para revocar la aprobación.
     """
-    # Revierte si `_operator` es el `msg.sender`
+    # Lanza un error si `_operator` es el `msg.sender`
     assert _operator != msg.sender
     self.ownerToOperators[msg.sender][_operator] = _approved
-    log ApprovalForAll(msg.sender, _operator, _approved)
+    log IERC721.ApprovalForAll(owner=msg.sender, operator=_operator, approved=_approved)
 ```
 
 #### Acuñar nuevos tokens y destruir los existentes {#mint-burn}
 
-La cuenta que creó el contrato es el `minter`, el superusuario que está autorizado a acuñar
-nuevos NFT. Sin embargo, ni siquiera a él se le permite quemar tokens existentes. Solo el propietario, o una entidad
+La cuenta que creó el contrato es el `minter`, el superusuario que está autorizado para acuñar
+nuevos NFT. Sin embargo, ni siquiera a él se le permite quemar los tokens existentes. Solo el propietario, o una entidad
 autorizada por el propietario, puede hacerlo.
 
 ```python
@@ -633,28 +610,28 @@ Esta función siempre devuelve `True`, porque si la operación falla, se reviert
 ```python
     """
     @dev Función para acuñar tokens
-         Revierte si `msg.sender` no es el acuñador.
-         Revierte si `_to` es la dirección cero.
-         Revierte si `_tokenId` es propiedad de alguien.
+         Lanza un error si `msg.sender` no es el acuñador.
+         Lanza un error si `_to` es la dirección cero.
+         Lanza un error si `_tokenId` es propiedad de alguien.
     @param _to La dirección que recibirá los tokens acuñados.
     @param _tokenId El id del token a acuñar.
     @return Un booleano que indica si la operación fue exitosa.
     """
-    # Revierte si `msg.sender` no es el acuñador
+    # Lanza un error si `msg.sender` no es el acuñador
     assert msg.sender == self.minter
 ```
 
 Solo el acuñador (la cuenta que creó el contrato ERC-721) puede acuñar nuevos tokens. Esto puede ser un
 problema en el futuro si queremos cambiar la identidad del acuñador. En
-un contrato de producción, probablemente querría una función que permita al acuñador transferir
+un contrato de producción, probablemente querrías una función que permita al acuñador transferir
 los privilegios de acuñador a otra persona.
 
 ```python
-    # Revierte si `_to` es la dirección cero
-    assert _to != ZERO_ADDRESS
-    # Añade el NFT. Revierte si `_tokenId` es propiedad de alguien
+    # Lanza un error si `_to` es la dirección cero
+    assert _to != empty(address)
+    # Añade el NFT. Lanza un error si `_tokenId` es propiedad de alguien
     self._addTokenTo(_to, _tokenId)
-    log Transfer(ZERO_ADDRESS, _to, _tokenId)
+    log IERC721.Transfer(sender=empty(address), receiver=_to, token_id=_tokenId)
     return True
 ```
 
@@ -666,46 +643,46 @@ Por convención, la acuñación de nuevos tokens cuenta como una transferencia d
 def burn(_tokenId: uint256):
     """
     @dev Quema un token ERC-721 específico.
-         Revierte a menos que `msg.sender` sea el propietario actual, un operador autorizado, o la dirección
+         Lanza un error a menos que `msg.sender` sea el propietario actual, un operador autorizado o la dirección
          aprobada para este NFT.
-         Revierte si `_tokenId` no es un NFT válido.
+         Lanza un error si `_tokenId` no es un NFT válido.
     @param _tokenId uint256 id del token ERC-721 a ser quemado.
     """
     # Comprueba los requisitos
     assert self._isApprovedOrOwner(msg.sender, _tokenId)
     owner: address = self.idToOwner[_tokenId]
-    # Revierte si `_tokenId` no es un NFT válido
-    assert owner != ZERO_ADDRESS
+    # Lanza un error si `_tokenId` no es un NFT válido
+    assert owner != empty(address)
     self._clearApproval(owner, _tokenId)
     self._removeTokenFrom(owner, _tokenId)
-    log Transfer(owner, ZERO_ADDRESS, _tokenId)
+    log IERC721.Transfer(sender=owner, receiver=empty(address), token_id=_tokenId)
 ```
 
 Cualquiera a quien se le permita transferir un token se le permite quemarlo. Si bien una quema parece equivalente a
 una transferencia a la dirección cero, la dirección cero en realidad no recibe el token. Esto nos permite
-liberar todo el almacenamiento que se utilizó para el token, lo que puede reducir el costo de gas de la transacción.
+liberar todo el almacenamiento que se usó para el token, lo que puede reducir el costo de gas de la transacción.
 
 ## Uso de este contrato {#using-contract}
 
 A diferencia de Solidity, Vyper no tiene herencia. Esta es una elección de diseño deliberada para hacer que el
-código sea más claro y, por lo tanto, más fácil de asegurar. Así que para crear su propio contrato ERC-721 en Vyper, toma [este
-contrato](https://github.com/vyperlang/vyper/blob/master/examples/tokens/ERC721.vy) y lo modifica
-para implementar la lógica de negocio que desee.
+código sea más claro y, por lo tanto, más fácil de asegurar. Así que para crear tu propio contrato ERC-721 en Vyper, tomas [este
+contrato](https://github.com/vyperlang/vyper/blob/master/examples/tokens/ERC721.vy) y lo modificas
+para implementar la lógica de negocio que desees.
 
 ## Conclusión {#conclusion}
 
 A modo de repaso, aquí están algunas de las ideas más importantes en este contrato:
 
 - Para recibir tokens ERC-721 con una transferencia segura, los contratos tienen que implementar la interfaz `ERC721Receiver`.
-- Incluso si utiliza una transferencia segura, los tokens aún pueden quedar atascados si los envía a una dirección cuya clave privada
+- Incluso si usas una transferencia segura, los tokens aún pueden quedar atascados si los envías a una dirección cuya clave privada
   es desconocida.
-- Cuando hay un problema con una operación, es una buena idea revertir la llamada con `revert`, en lugar de simplemente devolver
-  un valor de falla.
+- Cuando hay un problema con una operación, es una buena idea `revert` la llamada, en lugar de simplemente devolver
+  un valor de fallo.
 - Los tokens ERC-721 existen cuando tienen un propietario.
-- Hay tres formas de estar autorizado para transferir un NFT. Puede ser el propietario, estar aprobado para un token específico,
+- Hay tres formas de estar autorizado para transferir un NFT. Puedes ser el propietario, estar aprobado para un token específico,
   o ser un operador para todos los tokens del propietario.
 - Los eventos pasados son visibles solo fuera de la cadena de bloques. El código que se ejecuta dentro de la cadena de bloques no puede verlos.
 
-Ahora vaya e implemente contratos seguros en Vyper.
+Ahora ve e implementa contratos seguros en Vyper.
 
-[Consulte aquí para ver más de mi trabajo](https://cryptodocguy.pro/).
+[Mira aquí para ver más de mi trabajo](https://cryptodocguy.pro/).

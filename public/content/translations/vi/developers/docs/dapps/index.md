@@ -1,6 +1,6 @@
 ---
 title: "Giới thiệu kỹ thuật về dapp"
-description:
+description: "Giới thiệu kỹ thuật về dapp: cách các ứng dụng phi tập trung kết hợp các hợp đồng thông minh trên Ethereum với một frontend, và cách chúng khác biệt so với các ứng dụng web."
 lang: vi
 ---
 
@@ -47,14 +47,14 @@ Một hợp đồng thông minh là mã tồn tại trên Chuỗi khối Ethereu
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## Các công cụ để tạo dapp {#dapp-tools}
+## Các công cụ để tạo ứng dụng phi tập trung (dapp) {#dapp-tools}
 
-**Scaffold-ETH _- Nhanh chóng thử nghiệm với Solidity bằng cách sử dụng một frontend thích ứng với hợp đồng thông minh của bạn._**
+**Scaffold-ETH 2 _- Nhanh chóng thử nghiệm với Solidity bằng cách sử dụng một frontend thích ứng với hợp đồng thông minh của bạn._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [Dapp ví dụ](https://punkwallet.io/)
 
-**Create Eth App _- Tạo các ứng dụng được hỗ trợ bởi Ethereum chỉ với một lệnh._**
+**Create Eth App _- Tạo các ứng dụng được hỗ trợ bởi Ethereum chỉ bằng một lệnh._**
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
@@ -63,23 +63,22 @@ Một hợp đồng thông minh là mã tồn tại trên Chuỗi khối Ethereu
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- Công cụ FOSS dành cho các nhà phát triển Ethereum để kiểm tra nút của họ, cũng như soạn thảo & gỡ lỗi các lệnh gọi RPC từ trình duyệt._**
+**Etherflow _- Công cụ FOSS dành cho các nhà phát triển Ethereum để kiểm tra nút của họ, cũng như soạn thảo và gỡ lỗi các lệnh gọi RPC từ trình duyệt._**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _- SDK bằng mọi ngôn ngữ, hợp đồng thông minh, công cụ và cơ sở hạ tầng cho phát triển Web3._**
+**thirdweb _- Các SDK bằng mọi ngôn ngữ, hợp đồng thông minh, công cụ và cơ sở hạ tầng cho việc phát triển Web3._**
 
 - [Trang chủ](https://thirdweb.com/)
 - [Tài liệu](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- Nền tảng phát triển Web3 cấp doanh nghiệp để triển khai hợp đồng thông minh, cho phép thanh toán bằng thẻ tín dụng và xuyên Chuỗi, đồng thời sử dụng API để tạo, phân phối, bán, lưu trữ và chỉnh sửa NFT._**
+**Crossmint _- Nền tảng phát triển Web3 cấp doanh nghiệp để triển khai hợp đồng thông minh, cho phép thanh toán bằng thẻ tín dụng và thanh toán xuyên Chuỗi, đồng thời sử dụng các API để tạo, phân phối, bán, lưu trữ và chỉnh sửa NFT._**
 
 - [crossmint.com](https://www.crossmint.com)
 - [Tài liệu](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## Đọc thêm {#further-reading}
 
 - [Khám phá các dapp](/apps)
@@ -95,10 +94,9 @@ _Bạn biết một tài nguyên cộng đồng nào đó đã giúp ích cho b�
 - [Giới thiệu về ngăn xếp Ethereum](/developers/docs/ethereum-stack/)
 - [Các framework phát triển](/developers/docs/frameworks/)
 
-## Hướng dẫn: Xây dựng ứng dụng và frontend trên Ethereum {#tutorials}
+## Hướng dẫn: Xây dựng các ứng dụng và frontend trên Ethereum {#tutorials}
 
-- [Hướng dẫn chi tiết về Hợp đồng Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Một hướng dẫn có chú thích về các hợp đồng cốt lõi của Uniswap v2 giải thích cách nhà tạo lập thị trường tự động (AMM) hoạt động._
+- [Hướng dẫn chi tiết về hợp đồng Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Hướng dẫn chi tiết có chú thích về các hợp đồng cốt lõi của Uniswap v2 giải thích cách nhà tạo lập thị trường tự động (AMM) hoạt động._
 - [Xây dựng giao diện người dùng cho hợp đồng của bạn](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Cách xây dựng một frontend React + Wagmi hiện đại kết nối với hợp đồng thông minh của bạn._
-- [Hợp đồng thông minh Hello World cho người mới bắt đầu – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Hướng dẫn từ đầu đến cuối: viết, triển khai và xây dựng frontend cho một hợp đồng thông minh đơn giản._
-- [Các thành phần máy chủ và tác nhân cho ứng dụng Web3](/developers/tutorials/server-components/) _– Cách viết các thành phần máy chủ TypeScript lắng nghe các sự kiện Chuỗi khối và phản hồi bằng các giao dịch._
-- [IPFS cho các giao diện người dùng phi tập trung](/developers/tutorials/ipfs-decentralized-ui/) _– Cách lưu trữ frontend của dapp của bạn trên IPFS để chống kiểm duyệt._
+- [Các thành phần máy chủ và tác nhân cho các ứng dụng Web3](/developers/tutorials/server-components/) _– Cách viết các thành phần máy chủ TypeScript lắng nghe các sự kiện Chuỗi khối và phản hồi bằng các giao dịch._
+- [IPFS cho các giao diện người dùng phi tập trung](/developers/tutorials/ipfs-decentralized-ui/) _– Cách lưu trữ frontend dapp của bạn trên IPFS để có khả năng chống kiểm duyệt._

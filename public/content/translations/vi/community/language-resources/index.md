@@ -1,6 +1,6 @@
 ---
-title: Tài nguyên ngôn ngữ
-description: Các tài nguyên không phải tiếng Anh để tìm hiểu về Ethereum
+title: "Tài nguyên ngôn ngữ"
+description: "Các tài nguyên không phải tiếng Anh để tìm hiểu về Ethereum"
 lang: vi
 ---
 
@@ -16,9 +16,9 @@ Bạn biết một tài nguyên giáo dục bằng ngôn ngữ của bạn? Hãy
 
 Ethereum.org được dịch nguyên bản sang hơn 40 ngôn ngữ mà bạn có thể tìm thấy bằng cách sử dụng menu chọn ngôn ngữ của chúng tôi, nằm ở đầu mỗi trang.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu chọn ngôn ngữ](./language-selector-menu.png)
 
-Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp cận nhiều người hơn, bạn cũng có thể tham gia vào [Chương trình Dịch thuật ethereum.org](/contributing/translation-program/#translation-program) và giúp chúng tôi dịch trang web.
+Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp cận nhiều người hơn, bạn cũng có thể tham gia vào [Chương trình Dịch thuật ethereum.org](/contributing/translation-program/) và giúp chúng tôi dịch trang web.
 
 ## Tài nguyên cộng đồng {#community}
 
@@ -27,7 +27,7 @@ Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp c�
 **Tin tức**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - tin tức và bài viết về tiền mã hóa, bao gồm danh sách các sàn giao dịch, có sẵn tại Brazil
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - phiên bản Brazil của Cointelegraph, một hãng tin tức lớn về tiền mã hóa
+- [Cointelegraph](https://cointelegraph.com.br/) - phiên bản Brazil của Cointelegraph, một hãng tin tức lớn về tiền mã hóa
 - [Livecoins](http://www.livecoins.com.br/ethereum) - tin tức và công cụ về tiền mã hóa
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - tin tức và báo cáo về tiền mã hóa
 - [Modular Crypto](https://modularcrypto.xyz/) - tin tức và các bài viết giáo dục về tiền mã hóa
@@ -37,7 +37,7 @@ Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp c�
 - [web3dev](https://www.web3dev.com.br/) - Trung tâm nội dung và cộng đồng Discord dành cho các nhà phát triển Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - tài nguyên để học Web3 và tài chính phi tập trung (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - tin tức và giáo dục về tiền mã hóa, bao gồm 'Ethereum cho người mới bắt đầu' và 'DeFi' cho người mới bắt đầu
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - thông tin chuyên sâu từ không gian tiền mã hóa, giáo dục và blog
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - thông tin chuyên sâu từ không gian tiền mã hóa, giáo dục và blog
 - [Cointimes](http://www.cointimes.com.br/) - tin tức và giáo dục về tiền mã hóa
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - hướng dẫn trả lời các câu hỏi cơ bản và thường gặp nhất về tiền mã hóa
 
@@ -45,7 +45,7 @@ Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp c�
 
 **Tài nguyên chung**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - nội dung do cộng đồng duy trì, bao gồm bản nâng cấp lớp đồng thuận, tất cả các ghi chú cuộc họp của nhà phát triển cốt lõi, lớp 2 (l2), v.v.
+- [Ethereum.cn](https://www.ethereum.cn/) - nội dung do cộng đồng duy trì, bao gồm bản nâng cấp lớp đồng thuận, tất cả các ghi chú cuộc họp của nhà phát triển cốt lõi, lớp 2 (L2), v.v.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - tìm hiểu mọi thứ từ cơ bản đến các chủ đề nâng cao về Ethereum
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - nội dung do cộng đồng duy trì, bao gồm kiến thức liên quan đến Ethereum, DeFi, NFT, Web3
 - [123ETH](https://123eth.org/) - Cổng thông tin vào hệ sinh thái Ethereum

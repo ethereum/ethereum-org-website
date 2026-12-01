@@ -1,6 +1,6 @@
 ---
-title: Cộng đồng trực tuyến
-description: Khám phá các diễn đàn trực tuyến, phòng trò chuyện và cộng đồng mạng xã hội nơi những người đam mê Ethereum tụ họp để thảo luận và hợp tác.
+title: "Cộng đồng trực tuyến"
+description: "Khám phá các diễn đàn trực tuyến, phòng trò chuyện và cộng đồng mạng xã hội nơi những người đam mê Ethereum tụ họp để thảo luận và hợp tác."
 lang: vi
 ---
 
@@ -48,11 +48,11 @@ Nếu bạn cho rằng một cộng đồng nên được thêm vào hoặc xóa
 <SocialListItem socialIcon="discord"><Link href="https://ethglobal.com/discord">Ethereum Hackers</Link> - trò chuyện Discord do ETHGlobal điều hành: một cộng đồng trực tuyến dành cho các hacker Ethereum trên toàn thế giới</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/5W5tVb3">CryptoDevs</Link> - cộng đồng Discord tập trung vào phát triển Ethereum</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethstaker">EthStaker Discord</Link> - hướng dẫn, giáo dục, hỗ trợ và tài nguyên do cộng đồng điều hành dành cho những người đặt cọc hiện tại và tiềm năng</SocialListItem>
-<SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethereum-org">Nhóm trang web Ethereum.org</Link> - ghé qua và trò chuyện về phát triển và thiết kế web ethereum.org với nhóm và những người từ cộng đồng</SocialListItem>
+<SocialListItem socialIcon="discord"><Link href="/discord/">Nhóm trang web Ethereum.org</Link> - ghé qua và trò chuyện về phát triển và thiết kế web ethereum.org với nhóm và những người từ cộng đồng</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.matos.club/">Matos Discord</Link> - cộng đồng những người sáng tạo Web3 nơi các nhà xây dựng, những nhân vật tiêu biểu trong ngành và những người đam mê Ethereum tụ tập. Chúng tôi đam mê phát triển, thiết kế và văn hóa Web3. Hãy đến xây dựng cùng chúng tôi.</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://matrix.to/#/#ethereum_solidity:gitter.im">Solidity Matrix</Link> - trò chuyện về phát triển Solidity (Matrix)</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://ethereum.stackexchange.com/">Ethereum Stack Exchange</Link> <i>- diễn đàn hỏi đáp</i></SocialListItem>
-<SocialListItem socialIcon="webpage"><Link href="https://app.peera.ai/">Peera Community Forum</Link> <i>- diễn đàn hỏi đáp phi tập trung</i></SocialListItem>
+<SocialListItem socialIcon="webpage"><Link href="https://www.peera.ai/community-forum">Peera Community Forum</Link> <i>- diễn đàn hỏi đáp phi tập trung</i></SocialListItem>
 
 ## YouTube và X (trước đây là Twitter) {#youtube-and-twitter}
 

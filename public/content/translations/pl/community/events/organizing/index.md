@@ -1,7 +1,7 @@
 ---
-title: Jak zorganizować wydarzenie Ethereum
+title: "Jak zorganizować wydarzenie Ethereum"
 metaTitle: Organizacja wydarzenia Ethereum
-description: Jak zorganizować wydarzenie Ethereum
+description: "Jak zorganizować wydarzenie Ethereum"
 lang: pl
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ Kiedy już wykorzystasz lokalne wsparcie, rozszerz swój zasięg na globalnych g
 
 #### Alternatywne formy finansowania wydarzenia {#alternative-forms-of-funding-your-event}
 
-Granty to kolejne potencjalne źródło finansowania, które wielu organizatorów pomija. Programy takie jak [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) Fundacji Ethereum i [inne inicjatywy grantowe](https://ethereum.org/community/grants/#ethereum-grants) istnieją po to, aby wspierać wydarzenia organizowane przez społeczność.
+Granty to kolejne potencjalne źródło finansowania, które wielu organizatorów pomija. Programy takie jak [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) Fundacji Ethereum i [inne inicjatywy grantowe](/community/grants/) istnieją po to, aby wspierać wydarzenia organizowane przez społeczność.
 
 Poza sponsoringiem finansowym, rozważ partnerstwa barterowe, zwłaszcza w zakresie jedzenia i napojów. Marki, które pasują do lokalnej kultury lub społeczności technologicznej, mogą być świetnymi partnerami dla Twojego wydarzenia. Marki kawowe, firmy produkujące napoje, a nawet lokalne pizzerie mogą być skłonne dostarczyć produkty w zamian za widoczność na wydarzeniu. Taka współpraca może pomóc obniżyć koszty, jednocześnie poprawiając wrażenia uczestników.
 
@@ -208,7 +208,7 @@ Ogromne podziękowania dla wszystkich, którzy przyczynili się do powstania teg
 
 Podcast: Jak zorganizować i promować wydarzenie ETH od A do Z:
 
-- [Studium przypadku ETHWarsaw, autorstwa Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [Studium przypadku ETHWarsaw autorstwa Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 Twitter Space:
 
@@ -216,4 +216,4 @@ Twitter Space:
 
 Artykuły:
 
-- [Budowanie ETHKL, autorstwa Danny'ego H.](https://sekto.tech/ethkl24)
+

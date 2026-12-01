@@ -1,6 +1,6 @@
 ---
-title: ஆன்லைன் சமூகங்கள்
-description: எத்திரியம் ஆர்வலர்கள் கூடி விவாதிக்கவும் ஒத்துழைக்கவும் பயன்படுத்தும் ஆன்லைன் மன்றங்கள், அரட்டை அறைகள் மற்றும் சமூக ஊடக சமூகங்களைக் கண்டறியவும்.
+title: "ஆன்லைன் சமூகங்கள்"
+description: "எத்திரியம் ஆர்வலர்கள் கூடி விவாதிக்கவும் ஒத்துழைக்கவும் பயன்படுத்தும் ஆன்லைன் மன்றங்கள், அரட்டை அறைகள் மற்றும் சமூக ஊடக சமூகங்களைக் கண்டறியவும்."
 lang: ta
 ---
 
@@ -48,11 +48,11 @@ lang: ta
 <SocialListItem socialIcon="discord"><Link href="https://ethglobal.com/discord">Ethereum Hackers</Link> - ETHGlobal ஆல் நடத்தப்படும் டிஸ்கார்ட் அரட்டை: உலகெங்கிலும் உள்ள எத்திரியம் ஹேக்கர்களுக்கான ஆன்லைன் சமூகம்</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/5W5tVb3">CryptoDevs</Link> - எத்திரியம் மேம்பாட்டை மையமாகக் கொண்ட டிஸ்கார்ட் சமூகம்</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethstaker">EthStaker Discord</Link> - தற்போதைய மற்றும் சாத்தியமான பங்குவைப்பாளர்களுக்கான சமூகம் நடத்தும் வழிகாட்டுதல், கல்வி, ஆதரவு மற்றும் வளங்கள்</SocialListItem>
-<SocialListItem socialIcon="discord"><Link href="https://discord.gg/ethereum-org">Ethereum.org website team</Link> - குழு மற்றும் சமூகத்தைச் சேர்ந்தவர்களுடன் ethereum.org இணைய மேம்பாடு மற்றும் வடிவமைப்பு பற்றி அரட்டையடிக்க வாருங்கள்</SocialListItem>
+<SocialListItem socialIcon="discord"><Link href="/discord/">Ethereum.org website team</Link> - குழு மற்றும் சமூகத்தைச் சேர்ந்தவர்களுடன் ethereum.org இணைய மேம்பாடு மற்றும் வடிவமைப்பு பற்றி அரட்டையடிக்க வாருங்கள்</SocialListItem>
 <SocialListItem socialIcon="discord"><Link href="https://discord.matos.club/">Matos Discord</Link> - உருவாக்குநர்கள், தொழில்துறைத் தலைவர்கள் மற்றும் எத்திரியம் ஆர்வலர்கள் கூடும் Web3 படைப்பாளிகள் சமூகம். Web3 மேம்பாடு, வடிவமைப்பு மற்றும் கலாச்சாரத்தில் நாங்கள் ஆர்வமாக உள்ளோம். எங்களுடன் இணைந்து உருவாக்குங்கள்.</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://matrix.to/#/#ethereum_solidity:gitter.im">Solidity Matrix</Link> - Solidity மேம்பாட்டிற்கான அரட்டை (Matrix)</SocialListItem>
 <SocialListItem socialIcon="webpage"><Link href="https://ethereum.stackexchange.com/">Ethereum Stack Exchange</Link> <i>- கேள்வி மற்றும் பதில் மன்றம்</i></SocialListItem>
-<SocialListItem socialIcon="webpage"><Link href="https://app.peera.ai/">Peera Community Forum</Link> <i>- பரவலாக்கப்பட்ட கேள்வி மற்றும் பதில் மன்றம்</i></SocialListItem>
+<SocialListItem socialIcon="webpage"><Link href="https://www.peera.ai/community-forum">Peera Community Forum</Link> <i>- பரவலாக்கப்பட்ட கேள்வி மற்றும் பதில் மன்றம்</i></SocialListItem>
 
 ## யூடியூப் மற்றும் X (முன்னர் ட்விட்டர்) {#youtube-and-twitter}
 

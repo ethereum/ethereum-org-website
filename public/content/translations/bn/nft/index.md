@@ -1,7 +1,7 @@
 ---
 title: "নন-ফাঞ্জিবল টোকেন (NFT)"
 metaTitle: "NFT কী? | সুবিধা এবং ব্যবহার"
-description: "ইথেরিয়ামে NFT-এর একটি ওভারভিউ"
+description: "NFT কী? জানুন কীভাবে ইথেরিয়ামে নন-ফাঞ্জিবল টোকেন (NFT) ডিজিটাল আর্ট, সংগ্রহযোগ্য জিনিসপত্র, টিকিট এবং আরও অনেক কিছুর মালিকানা প্রমাণ করে এবং এগুলো ব্যবহারের সময় কীভাবে নিরাপদে থাকা যায়।"
 lang: bn
 template: use-cases
 sidebarDepth: 2
@@ -108,9 +108,7 @@ NFT সম্পর্কিত নিরাপত্তা সমস্যা�
 - [Blockscout NFT ট্র্যাকার](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [ERC-721 টোকেন স্ট্যান্ডার্ড](/developers/docs/standards/tokens/erc-721/)
 - [ERC-1155 টোকেন স্ট্যান্ডার্ড](/developers/docs/standards/tokens/erc-1155/)
-- [জনপ্রিয় NFT অ্যাপ এবং টুল](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
-- [NFT স্ট্যান্ডার্ড উইকি](https://nft-standards.gitbook.io/nft-standards-wiki)
-
+- [NFT স্ট্যান্ডার্ডস উইকি](https://nft-standards.gitbook.io/nft-standards-wiki)
 ## অন্যান্য রিসোর্স {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

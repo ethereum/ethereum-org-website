@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/smart-contracts/index.md",
-  "generatedAt": "2026-06-08T10:57:17.094Z",
-  "rootHash": "7b44d4ea0233",
+  "generatedAt": "2026-11-27T09:59:51.306Z",
+  "rootHash": "180c167fd903",
   "tree": {
-    "contentHash": "cff526a80480",
-    "anchorHash": "cb4c0f7c116c",
+    "contentHash": "f86c4bd83056",
+    "anchorHash": "1f59def212db",
     "children": {
       "frontmatter:title": {
         "contentHash": "e1361e357c31",
@@ -13,10 +13,10 @@
       },
       "frontmatter:metaTitle": {
         "contentHash": "e3b0c44298fc",
-        "anchorHash": "7caee18d4d27"
+        "anchorHash": "2aab5d2bfaf4"
       },
       "frontmatter:description": {
-        "contentHash": "23c836a0ea27",
+        "contentHash": "f9b8ccfdc003",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -232,7 +232,7 @@
       },
       "use-cases": {
         "contentHash": "da19a45cc45b",
-        "anchorHash": "4a619346c17b",
+        "anchorHash": "530af157e7dc",
         "labelHash": "278792281b45",
         "children": {
           "_label": {
@@ -269,7 +269,7 @@
           },
           "link:3": {
             "contentHash": "e5cf3c9bddc6",
-            "anchorHash": "2c888d4f4819"
+            "anchorHash": "98aad1217874"
           },
           "prose:11": {
             "contentHash": "3973e022e932",
@@ -413,5 +413,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

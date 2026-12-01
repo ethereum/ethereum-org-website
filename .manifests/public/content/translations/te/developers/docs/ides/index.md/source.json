@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/ides/index.md",
-  "generatedAt": "2026-06-16T22:51:19.251Z",
-  "rootHash": "93dfb7febd40",
+  "generatedAt": "2026-12-01T04:32:42.192Z",
+  "rootHash": "ad1e06b5e02c",
   "tree": {
-    "contentHash": "b934d1613b65",
-    "anchorHash": "e717a5fa9713",
+    "contentHash": "bcf847898cd8",
+    "anchorHash": "804e11ddbdce",
     "children": {
       "frontmatter:title": {
         "contentHash": "806dd64b2f7c",
@@ -270,15 +270,15 @@
         ]
       },
       "plugins-extensions": {
-        "contentHash": "1549e96271d2",
-        "anchorHash": "4ed6e171ae12",
+        "contentHash": "191a95877587",
+        "anchorHash": "3ee33cfe3b83",
         "labelHash": "036a79294373",
         "children": {
           "_label": {
             "contentHash": "036a79294373",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:3": {
+          "prose:4": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
@@ -286,7 +286,7 @@
             "contentHash": "659dae769fc3",
             "anchorHash": "5d7dc1777b9c"
           },
-          "prose:4": {
+          "prose:5": {
             "contentHash": "9bb741b25a9f",
             "anchorHash": "e3b0c44298fc"
           },
@@ -294,7 +294,7 @@
             "contentHash": "fbe352dc3707",
             "anchorHash": "023e6bc33de1"
           },
-          "prose:5": {
+          "prose:6": {
             "contentHash": "1cd35dd47fd2",
             "anchorHash": "e3b0c44298fc"
           },
@@ -302,25 +302,35 @@
             "contentHash": "1ff209423081",
             "anchorHash": "412a75351add"
           },
-          "prose:6": {
-            "contentHash": "1e82f2dc92fa",
+          "prose:7": {
+            "contentHash": "c3414f71611c",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:3": {
+            "contentHash": "01e8a1799fa5",
+            "anchorHash": "9fd120a7a0f1"
+          },
+          "prose:8": {
+            "contentHash": "c7de5d4b0824",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:3",
-          "link:0",
           "prose:4",
-          "link:1",
+          "link:0",
           "prose:5",
+          "link:1",
+          "prose:6",
           "link:2",
-          "prose:6"
+          "prose:7",
+          "link:3",
+          "prose:8"
         ]
       },
       "further-reading": {
         "contentHash": "7153ae36a073",
-        "anchorHash": "84aca16abc1d",
+        "anchorHash": "3e8d4cd82901",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -333,7 +343,7 @@
           },
           "link:0": {
             "contentHash": "cb27d63db08c",
-            "anchorHash": "9738570c047f"
+            "anchorHash": "59a7a39f953e"
           },
           "prose:2": {
             "contentHash": "1edd079949e3",
@@ -361,5 +371,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "011881e8a574cb2bf80cd15a02cdf42419d97687"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

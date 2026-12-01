@@ -29,7 +29,7 @@ Os contratos inteligentes do Ethereum são como APIs públicas, então qualquer 
 
 ### Ciclo de desenvolvimento mais curto {#shorter-development-cycle}
 
-A composabilidade reduz o trabalho que os desenvolvedores têm ao criar [dapps](/apps/#what-are-dapps). [Como diz Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Código aberto significa que cada problema só precisa ser resolvido uma vez."
+A composabilidade reduz o trabalho que os desenvolvedores têm ao criar [dapps](/what-are-apps/). [Como diz Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Código aberto significa que cada problema só precisa ser resolvido uma vez."
 
 Se houver um contrato inteligente que resolva um problema, outros desenvolvedores poderão reutilizá-lo, para que não precisem resolver o mesmo problema. Dessa forma, os desenvolvedores podem pegar bibliotecas de software existentes e adicionar funcionalidades extras para criar novos dapps.
 
@@ -62,10 +62,6 @@ Construir sistemas de governança sob medida para uma [DAO](/dao/) pode ser caro
 ### Gerenciamento de identidade {#identity-management}
 
 Em vez de construir um sistema de autenticação personalizado ou depender de provedores centralizados, você pode integrar ferramentas de identidade descentralizada (DID) para gerenciar a autenticação dos usuários. Um exemplo é o [SpruceID](https://www.spruceid.com/), um kit de ferramentas de código aberto que oferece a funcionalidade "Sign in with Ethereum" (Entrar com Ethereum), que permite aos usuários autenticar identidades com uma carteira Ethereum.
-
-## Tutoriais relacionados {#related-tutorials}
-
-- [Dê o pontapé inicial no desenvolvimento do frontend do seu dapp com o create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Uma visão geral de como usar o create-eth-app para criar aplicativos com contratos inteligentes populares prontos para uso._
 
 ## Leitura adicional {#further-reading}
 

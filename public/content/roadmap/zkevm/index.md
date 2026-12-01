@@ -2,6 +2,7 @@
 title: zkEVM for L1 block verification
 description: Learn how zero-knowledge proofs can verify Ethereum block execution, enabling higher throughput and lower validator requirements.
 lang: en
+template: roadmap
 ---
 
 zkEVM is a technology that uses [zero-knowledge proofs](/zero-knowledge-proofs/) to verify Ethereum block execution. Instead of requiring every [validator](/glossary/#validator) to re-execute all transactions in a block, a single specialized actor (called a "prover") executes the block and generates a cryptographic proof that the execution was correct. Any node can then verify this proof—a process that is orders of magnitude cheaper than re-executing all the transactions.
@@ -98,7 +99,7 @@ These use RISC-V based virtual machines to execute EVM bytecode, then generate Z
 
 zkEVM L1 verification connects with several other Ethereum roadmap items:
 
-- **[Verkle Trees](/roadmap/verkle-trees/)**: Enable smaller witnesses for stateless verification, reducing the data provers need to work with
+- **New state tree**: A unified binary tree ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), proposed in place of the earlier [Verkle tree](/roadmap/verkle-trees/) design, would enable smaller witnesses for stateless verification and is designed to be easier to prove
 - **[Statelessness](/roadmap/statelessness/)**: zkEVM is a key enabler—with ZK proofs of execution, nodes don't need full state to verify blocks
 - **[PBS](/roadmap/pbs/)**: Block builders could potentially integrate proof generation, or a separate prover market could emerge
 - **[Single Slot Finality](/roadmap/single-slot-finality/)**: Faster proof generation could enable single-slot finality with cryptographic guarantees

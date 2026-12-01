@@ -1,7 +1,7 @@
 ---
 title: "DAO là gì?"
 metaTitle: "DAO là gì? | Tổ chức tự trị phi tập trung"
-description: "Tổng quan về các DAO trên Ethereum"
+description: "DAO là gì? Tìm hiểu cách các tổ chức tự trị phi tập trung sử dụng các hợp đồng thông minh và token để đưa ra quyết định và quản lý quỹ chung trên Ethereum."
 lang: vi
 template: use-cases
 sidebarDepth: 2
@@ -135,18 +135,16 @@ _Thường được sử dụng cho việc phát triển và quản trị phi t�
 
 ### Bắt đầu một DAO {#start-a-dao}
 
-- [Triệu hồi một DAO với DAOHaus](https://app.daohaus.club/summon)
+- [Khởi tạo một DAO với DAOHaus](https://app.daohaus.club/summon)
 - [Bắt đầu một Governor DAO với Tally](https://www.tally.xyz/get-started)
 - [Tạo một DAO được hỗ trợ bởi Aragon](https://aragon.org/product)
 - [Bắt đầu một colony](https://colony.io/)
-- [Tạo một DAO với đồng thuận toàn ảnh của DAOstack](https://alchemy.daostack.io/daos/create)
 - [Khởi chạy một DAO với DeGov Launcher](https://docs.degov.ai/integration/deploy)
-
 ## Đọc thêm {#further-reading}
 
 ### Các bài viết về DAO {#dao-articles}
 
-- [DAO là gì?](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [DAO là gì?](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [Ngôi nhà của các DAO](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [DAO là gì và nó dùng để làm gì?](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [Cách bắt đầu một cộng đồng kỹ thuật số được hỗ trợ bởi DAO](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

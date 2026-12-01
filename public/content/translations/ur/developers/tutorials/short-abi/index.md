@@ -3,7 +3,7 @@ title: "کال ڈیٹا کی بہتری کے لیے مختصر ⁦ABIs⁩"
 description: "آپٹیمسٹک رول اپس کے لیے سمارٹ کنٹریکٹس کو بہتر بنانا"
 author: "اوری پومرانٹز"
 lang: ur
-tags: ["لیئر ۲ (l2)"]
+tags: ["لیئر ۲ (L2)"]
 skill: intermediate
 breadcrumb: "مختصر ⁦ABIs⁩"
 published: 2022-04-01
@@ -21,37 +21,66 @@ published: 2022-04-01
 
 ### اصطلاحات {#terminology}
 
-رول اپس پر بات کرتے وقت، اصطلاح 'لیئر ۱ (l1)' مین نیٹ، یعنی پروڈکشن ایتھیریم نیٹ ورک کے لیے استعمال ہوتی ہے۔
-اصطلاح 'لیئر ۲ (l2)' رول اپ یا کسی دوسرے ایسے سسٹم کے لیے استعمال ہوتی ہے جو سیکیورٹی کے لیے <span dir="ltr">L1</span> پر انحصار کرتا ہے لیکن اپنی زیادہ تر پروسیسنگ آف چین کرتا ہے۔
+رول اپس پر بات کرتے وقت، اصطلاح 'لیئر ۱ (L1)' مین نیٹ، یعنی پروڈکشن ایتھیریم نیٹ ورک کے لیے استعمال ہوتی ہے۔
+اصطلاح 'لیئر ۲ (L2)' رول اپ یا کسی دوسرے ایسے سسٹم کے لیے استعمال ہوتی ہے جو سیکیورٹی کے لیے <span dir="ltr">L1</span> پر انحصار کرتا ہے لیکن اپنی زیادہ تر پروسیسنگ آف چین کرتا ہے۔
 
 ## ہم <span dir="ltr">L2</span> ٹرانزیکشنز کی لاگت کو مزید کیسے کم کر سکتے ہیں؟ {#how-can-we-further-reduce-the-cost-of-l2-transactions}
 
-[آپٹیمسٹک رول اپس](/developers/docs/scaling/optimistic-rollups) کو ہر تاریخی ٹرانزیکشن کا ریکارڈ محفوظ کرنا ہوتا ہے تاکہ کوئی بھی ان کا جائزہ لے سکے اور تصدیق کر سکے کہ موجودہ حالت درست ہے۔
-ایتھیریم مین نیٹ میں ڈیٹا داخل کرنے کا سب سے سستا طریقہ اسے کال ڈیٹا کے طور پر لکھنا ہے۔
-یہ حل [آپٹیمزم](https://help.optimism.io/hc/en-us/articles/4413163242779-What-is-a-rollup-) اور [آربٹرم](https://developer.offchainlabs.com/docs/rollup_basics#intro-to-rollups) دونوں نے منتخب کیا تھا۔
+[آپٹیمسٹک رول اپس](/developers/docs/scaling/optimistic-rollups) کو ہر تاریخی ٹرانزیکشن کا ریکارڈ محفوظ رکھنا پڑتا ہے تاکہ کوئی بھی ان کا جائزہ لے سکے اور تصدیق کر سکے کہ موجودہ حالت درست ہے۔
+جب یہ مضمون لکھا گیا تھا، تو ایتھیریم مین نیٹ میں ڈیٹا داخل کرنے کا سب سے سستا طریقہ اسے کال ڈیٹا کے طور پر لکھنا تھا۔
+یہ حل [آپٹیمزم](https://docs.optimism.io/op-stack/protocol/overview) اور [آربٹرم](https://docs.arbitrum.io/welcome/arbitrum-gentle-introduction) دونوں نے منتخب کیا تھا۔
+ڈینکن اپ گریڈ (مارچ ۲۰۲۴) کے بعد سے، رول اپس اس ڈیٹا کو اس کے بجائے [بلابز](/roadmap/danksharding/) میں پوسٹ کر سکتے ہیں، جو بہت سستے ہیں۔
 
 ### <span dir="ltr">L2</span> ٹرانزیکشنز کی لاگت {#cost-of-l2-transactions}
 
 <span dir="ltr">L2</span> ٹرانزیکشنز کی لاگت دو اجزاء پر مشتمل ہوتی ہے:
 
 1. <span dir="ltr">L2</span> پروسیسنگ، جو عام طور پر انتہائی سستی ہوتی ہے
-2. <span dir="ltr">L1</span> اسٹوریج، جو مین نیٹ گیس کی لاگت سے منسلک ہے
+2. <span dir="ltr">L1</span> اسٹوریج، جو مین نیٹ گیس کی لاگت سے منسلک ہوتی ہے
 
-جب میں یہ لکھ رہا ہوں، آپٹیمزم پر <span dir="ltr">L2</span> گیس کی لاگت [<span dir="ltr">0.001 Gwei</span>](/developers/docs/gas/#pre-london) ہے۔
-دوسری طرف، <span dir="ltr">L1</span> گیس کی لاگت تقریباً <span dir="ltr">40 Gwei</span> ہے۔
-[آپ موجودہ قیمتیں یہاں دیکھ سکتے ہیں](https://public-grafana.optimism.io/d/9hkhMxn7z/public-dashboard?orgId=1&refresh=5m)۔
+جب میں نے یہ مضمون ۲۰۲۲ میں لکھا تھا، تو آپٹیمزم پر <span dir="ltr">L2</span> گیس کی لاگت <span dir="ltr">0.001</span> [Gwei](/developers/docs/gas/#what-is-gas) تھی۔
+دوسری طرف، <span dir="ltr">L1</span> گیس کی لاگت تقریباً <span dir="ltr">40 Gwei</span> تھی۔
 
-کال ڈیٹا کے ایک بائٹ کی لاگت یا تو <span dir="ltr">4</span> گیس (اگر یہ صفر ہے) یا <span dir="ltr">16</span> گیس (اگر یہ کوئی اور قدر ہے) ہوتی ہے۔
-<span dir="ltr">EVM</span> پر سب سے مہنگے آپریشنز میں سے ایک اسٹوریج میں لکھنا ہے۔
-<span dir="ltr">L2</span> پر اسٹوریج میں <span dir="ltr">32-byte</span> کا لفظ لکھنے کی زیادہ سے زیادہ لاگت <span dir="ltr">22,100</span> گیس ہے۔ فی الحال، یہ <span dir="ltr">22.1 Gwei</span> ہے۔
-لہذا اگر ہم کال ڈیٹا کا ایک بھی صفر بائٹ بچا سکیں، تو ہم اسٹوریج میں تقریباً <span dir="ltr">200 bytes</span> لکھنے کے قابل ہو جائیں گے اور پھر بھی فائدے میں رہیں گے۔
+کال ڈیٹا کے ایک بائٹ کی لاگت یا تو <span dir="ltr">4</span> گیس (اگر یہ صفر ہو) یا <span dir="ltr">16</span> گیس (اگر یہ کوئی اور قدر ہو) ہوتی ہے۔
+EVM پر سب سے مہنگے آپریشنز میں سے ایک اسٹوریج میں لکھنا ہے۔
+<span dir="ltr">L2</span> پر اسٹوریج میں <span dir="ltr">32-byte</span> کا لفظ لکھنے کی زیادہ سے زیادہ لاگت <span dir="ltr">22,100</span> گیس ہے۔ اس وقت، یہ <span dir="ltr">22.1 Gwei</span> تھی۔
+لہذا اگر ہم کال ڈیٹا کا ایک بھی صفر بائٹ بچا سکیں، تو ہم اسٹوریج میں تقریباً <span dir="ltr">200</span> بائٹس لکھنے کے قابل ہوں گے اور پھر بھی فائدے میں رہیں گے۔
+
+#### ۲۰۲۴ میں <span dir="ltr">L2</span> کی لاگت کیسے تبدیل ہوئی {#how-l2-costs-changed-in-2024}
+
+اس مضمون کے لکھے جانے کے بعد سے OP Stack کی [<span dir="ltr">L1</span> ڈیٹا فیس](https://docs.optimism.io/op-stack/transactions/fees#l1-data-fee) کا فارمولا دو بار تبدیل ہو چکا ہے:
+
+- [Ecotone اپ گریڈ](https://docs.optimism.io/op-stack/transactions/fees#ecotone) (مارچ ۲۰۲۴) کے ساتھ، OP Stack چینز نے ٹرانزیکشن ڈیٹا کو بلابز میں پوسٹ کرنا شروع کر دیا، جن کی قیمت ایک الگ (اور عام طور پر بہت کم) بلاب بنیادی فیس کے ذریعے طے کی جاتی ہے۔
+- [Fjord اپ گریڈ](https://docs.optimism.io/op-stack/transactions/fees#fjord) (جولائی ۲۰۲۴) کے ساتھ، <span dir="ltr">L1</span> ڈیٹا فیس [FastLZ](https://github.com/ariya/FastLZ) کمپریشن کے بعد ٹرانزیکشن کے سائز کے تخمینے پر مبنی ہے، جس میں فی ٹرانزیکشن کم از کم <span dir="ltr">100</span> بائٹس ہوتے ہیں ([تفصیلات دیکھیں](https://specs.optimism.io/protocol/fjord/exec-engine.html))۔
+
+یہ اس مضمون کے باقی حصے میں تجزیے کو تین طریقوں سے تبدیل کرتا ہے:
+
+1. صفر بائٹس اچھی طرح کمپریس ہو جاتے ہیں، اس لیے وہ تقریباً مفت ہوتے ہیں۔
+   نیچے دیے گئے فی بائٹ <span dir="ltr">4</span> اور <span dir="ltr">16</span> گیس کے اعداد و شمار <span dir="ltr">L1</span> کال ڈیٹا کی لاگت ہیں، نہ کہ وہ جو آپ آج OP Stack چین پر ٹرانزیکشن ڈیٹا کے لیے ادا کرتے ہیں۔
+2. کم از کم <span dir="ltr">100-byte</span> سے نیچے، چھوٹا کال ڈیٹا کچھ نہیں بچاتا۔
+   مثال کے طور پر، اکتوبر ۲۰۲۶ میں OP Mainnet پر ایک معیاری <span dir="ltr">ERC-20</span> `transfer` (<span dir="ltr">68</span> بائٹس کا کال ڈیٹا) اور اس مضمون میں <span dir="ltr">23-byte</span> کا مختصر ورژن بالکل ایک ہی <span dir="ltr">L1</span> ڈیٹا فیس ادا کرتے، جو کہ کم از کم، تقریباً <span dir="ltr">1 Gwei</span> (<span dir="ltr">10<sup>-9</sup> ETH</span>) ہے۔
+3. چونکہ بلاب اسپیس سستی ہے، اس لیے <span dir="ltr">L2</span> ایگزیکیوشن فیس اب اکثر <span dir="ltr">L1</span> ڈیٹا فیس سے زیادہ ہوتی ہے۔
+   <span dir="ltr">0.001 Gwei</span> کی <span dir="ltr">L2</span> گیس کی قیمت پر، <span dir="ltr">1000</span> گیس کی لاگت <span dir="ltr">1 Gwei</span> ہوتی ہے، جو کہ پوری <span dir="ltr">L1</span> ڈیٹا فیس کے برابر ہے، اس لیے پراکسی کنٹریکٹ کے ذریعے جانے والی اضافی ایگزیکیوشن گیس کی لاگت ان بائٹس سے زیادہ ہو سکتی ہے جو یہ بچاتی ہے۔
+
+اصول اب بھی برقرار ہے: کم کمپریسڈ بائٹس کا مطلب کم <span dir="ltr">L1</span> ڈیٹا فیس ہے۔
+مختصر <span dir="ltr">ABIs</span> ان ٹرانزیکشنز کے لیے سب سے زیادہ معنی خیز ہیں جن میں بہت زیادہ ڈیٹا ہوتا ہے جو اچھی طرح کمپریس نہیں ہوتا، اور ان چینز پر یا ایسے اوقات میں جب <span dir="ltr">L1</span> ڈیٹا مہنگا ہوتا ہے۔
+یہ دیکھنے کے لیے کہ کوئی مخصوص ٹرانزیکشن کیا ادا کرے گی، غیر دستخط شدہ ٹرانزیکشن کے ساتھ [`GasPriceOracle` پری ڈیپلائے](https://specs.optimism.io/protocol/predeploys.html#gaspriceoracle) پر `getL1Fee` کو کال کریں۔
+مثال کے طور پر، [Foundry](https://getfoundry.sh/introduction/installation/) کا `cast` استعمال کرتے ہوئے:
+
+```sh
+TX=$(cast mktx --raw-unsigned --from <your address> --chain 10 --nonce 0 --gas-limit 100000 \
+  --priority-gas-price 1000000 --gas-price 1000000 <destination address> <calldata>)
+cast call 0x420000000000000000000000000000000000000F "getL1Fee(bytes)(uint256)" $TX --rpc-url https://mainnet.optimism.io
+```
+
+نتیجہ Wei میں ہے۔
 
 ### <span dir="ltr">ABI</span> {#the-abi}
 
-ٹرانزیکشنز کی اکثریت ایک بیرونی ملکیت والے اکاؤنٹ سے کنٹریکٹ تک رسائی حاصل کرتی ہے۔
-زیادہ تر کنٹریکٹس Solidity میں لکھے جاتے ہیں اور [ایپلیکیشن بائنری انٹرفیس (<span dir="ltr">ABI</span>)](https://docs.soliditylang.org/en/latest/abi-spec.html#formal-specification-of-the-encoding) کے مطابق اپنے ڈیٹا فیلڈ کی تشریح کرتے ہیں۔
+ٹرانزیکشنز کی اکثریت بیرونی ملکیت والے اکاؤنٹ سے کنٹریکٹ تک رسائی حاصل کرتی ہے۔
+زیادہ تر کنٹریکٹس Solidity میں لکھے جاتے ہیں اور [ایپلیکیشن بائنری انٹرفیس (ABI)](https://docs.soliditylang.org/en/latest/abi-spec.html#formal-specification-of-the-encoding) کے مطابق اپنے ڈیٹا فیلڈ کی تشریح کرتے ہیں۔
 
-تاہم، <span dir="ltr">ABI</span> کو <span dir="ltr">L1</span> کے لیے ڈیزائن کیا گیا تھا، جہاں کال ڈیٹا کے ایک بائٹ کی لاگت تقریباً چار ریاضیاتی آپریشنز کے برابر ہوتی ہے، نہ کہ <span dir="ltr">L2</span> کے لیے جہاں کال ڈیٹا کے ایک بائٹ کی لاگت ایک ہزار سے زیادہ ریاضیاتی آپریشنز کے برابر ہوتی ہے۔
+تاہم، <span dir="ltr">ABI</span> کو <span dir="ltr">L1</span> کے لیے ڈیزائن کیا گیا تھا، جہاں کال ڈیٹا کے ایک بائٹ کی لاگت تقریباً چار ریاضیاتی آپریشنز کے برابر ہوتی ہے، نہ کہ <span dir="ltr">L2</span> کے لیے جہاں (۲۰۲۲ کی قیمتوں پر) کال ڈیٹا کے ایک بائٹ کی لاگت ایک ہزار سے زیادہ ریاضیاتی آپریشنز سے زیادہ ہوتی ہے۔
 کال ڈیٹا کو اس طرح تقسیم کیا گیا ہے:
 
 | سیکشن | لمبائی | بائٹس | ضائع شدہ بائٹس | ضائع شدہ گیس | ضروری بائٹس | ضروری گیس |
@@ -59,8 +88,8 @@ published: 2022-04-01
 | فنکشن سلیکٹر | 4 | 0-3 | 3 | 48 | 1 | 16 |
 | صفر | 12 | 4-15 | 12 | 48 | 0 | 0 |
 | منزل کا پتہ | 20 | 16-35 | 0 | 0 | 20 | 320 |
-| رقم | 32 | 36-67 | 17 | 64 | 15 | 240 |
-| کل | 68 | | | 160 | | 576 |
+| رقم | 32 | 36-67 | 17 | 68 | 15 | 240 |
+| کل | 68 | | | 164 | | 576 |
 
 وضاحت:
 
@@ -69,17 +98,30 @@ published: 2022-04-01
 - **صفر**: یہ بائٹس ہمیشہ صفر ہوتے ہیں کیونکہ بیس بائٹ کے پتے کو رکھنے کے لیے بتیس بائٹ کے لفظ کی ضرورت نہیں ہوتی۔
   صفر رکھنے والے بائٹس کی لاگت چار گیس ہوتی ہے ([یلو پیپر دیکھیں](https://ethereum.github.io/yellowpaper/paper.pdf)، ضمیمہ G،
   صفحہ 27، `G`<sub>`txdatazero`</sub> کی قدر)۔
-- **رقم**: اگر ہم فرض کریں کہ اس کنٹریکٹ میں `decimals` اٹھارہ ہے (عام قدر) اور ہم جو ٹوکنز منتقل کریں گے ان کی زیادہ سے زیادہ رقم <span dir="ltr">10<sup>18</sup></span> ہوگی، تو ہمیں زیادہ سے زیادہ رقم <span dir="ltr">10<sup>36</sup></span> ملتی ہے۔
+- **رقم**: اگر ہم فرض کریں کہ اس کنٹریکٹ میں `decimals` اٹھارہ ہے (عام قدر) اور ہم جو ٹوکنز منتقل کریں گے ان کی زیادہ سے زیادہ رقم <span dir="ltr">10<sup>18</sup></span> ہوگی، تو ہمیں زیادہ سے زیادہ <span dir="ltr">10<sup>36</sup></span> کی رقم ملتی ہے۔
   <span dir="ltr">256<sup>15</sup> &gt; 10<sup>36</sup></span>، اس لیے پندرہ بائٹس کافی ہیں۔
 
-<span dir="ltr">L1</span> پر <span dir="ltr">160</span> گیس کا ضیاع عام طور پر نہ ہونے کے برابر ہے۔ ایک ٹرانزیکشن کی لاگت کم از کم [<span dir="ltr">21,000</span> گیس](https://yakkomajuri.medium.com/blockchain-definition-of-the-week-ethereum-gas-2f976af774ed) ہوتی ہے، اس لیے اضافی <span dir="ltr">0.8%</span> سے کوئی فرق نہیں پڑتا۔
-تاہم، <span dir="ltr">L2</span> پر، صورتحال مختلف ہے۔ ٹرانزیکشن کی تقریباً پوری لاگت اسے <span dir="ltr">L1</span> پر لکھنے کی ہوتی ہے۔
-ٹرانزیکشن کال ڈیٹا کے علاوہ، ٹرانزیکشن ہیڈر (منزل کا پتہ، دستخط، وغیرہ) کے <span dir="ltr">109 bytes</span> ہوتے ہیں۔
-لہذا کل لاگت `109*16+576+160=2480` ہے، اور ہم اس کا تقریباً <span dir="ltr">6.5%</span> ضائع کر رہے ہیں۔
+<span dir="ltr">L1</span> پر <span dir="ltr">164</span> گیس کا ضیاع عام طور پر نہ ہونے کے برابر ہے۔ ایک ٹرانزیکشن کی لاگت کم از کم [<span dir="ltr">21,000</span> گیس](https://yakkomajuri.medium.com/blockchain-definition-of-the-week-ethereum-gas-2f976af774ed) ہوتی ہے، اس لیے اضافی <span dir="ltr">0.8%</span> سے کوئی فرق نہیں پڑتا۔
+تاہم، ۲۰۲۲ میں <span dir="ltr">L2</span> پر، حالات مختلف تھے۔ ٹرانزیکشن کی تقریباً پوری لاگت اسے <span dir="ltr">L1</span> پر لکھنے کی تھی۔
+ٹرانزیکشن کال ڈیٹا کے علاوہ، ٹرانزیکشن ہیڈر (منزل کا پتہ، دستخط، وغیرہ) کے <span dir="ltr">109</span> بائٹس ہوتے ہیں۔
+اس لیے کل لاگت `109*16+576+164=2484` ہے، اور ہم اس کا تقریباً <span dir="ltr">6.6%</span> ضائع کر رہے ہیں۔
 
-## جب منزل پر آپ کا کنٹرول نہ ہو تو لاگت کو کم کرنا {#reducing-costs-when-you-dont-control-the-destination}
+## جب آپ کا منزل پر کنٹرول نہ ہو تو لاگت کو کم کرنا {#reducing-costs-when-you-dont-control-the-destination}
 
-یہ فرض کرتے ہوئے کہ منزل کے کنٹریکٹ پر آپ کا کنٹرول نہیں ہے، آپ پھر بھی [اس جیسا](https://github.com/qbzzt/ethereum.org-20220330-shortABI) حل استعمال کر سکتے ہیں۔
+یہ فرض کرتے ہوئے کہ آپ کا منزل کے کنٹریکٹ پر کنٹرول نہیں ہے، آپ پھر بھی [اس جیسے](https://github.com/qbzzt/ethereum.org-20220330-shortABI) حل کا استعمال کر سکتے ہیں۔
+
+اسے چلانے کے لیے، آپ کو [Node.js](https://nodejs.org/) اور git کی ضرورت ہے:
+
+```sh
+git clone https://github.com/qbzzt/ethereum.org-20220330-shortABI.git
+cd ethereum.org-20220330-shortABI
+npm install
+npx hardhat test
+```
+
+ٹیسٹ کنٹریکٹس کو Hardhat کے بلٹ ان لوکل نیٹ ورک پر ڈیپلائے کرتا ہے، اس لیے آپ کو کسی ETH کی ضرورت نہیں ہے۔
+ریپوزٹری Hardhat 2.9 استعمال کرتی ہے، اس لیے Node.js کے موجودہ ورژنز پر یہ متنبہ کرتی ہے کہ آپ کا Node.js ورژن تعاون یافتہ نہیں ہے، لیکن ٹیسٹ پھر بھی پاس ہو جاتا ہے۔
+
 آئیے متعلقہ فائلوں کا جائزہ لیتے ہیں۔
 
 ### Token.sol {#token-sol}
@@ -99,7 +141,7 @@ published: 2022-04-01
 
 ### CalldataInterpreter.sol {#calldatainterpreter-sol}
 
-[یہ وہ کنٹریکٹ ہے جسے ٹرانزیکشنز کو مختصر کال ڈیٹا کے ساتھ کال کرنا چاہیے](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/contracts/CalldataInterpreter.sol)۔
+[یہ وہ کنٹریکٹ ہے جسے ٹرانزیکشنز کو چھوٹے کال ڈیٹا کے ساتھ کال کرنا چاہیے](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/contracts/CalldataInterpreter.sol)۔
 آئیے اس کا لائن بہ لائن جائزہ لیتے ہیں۔
 
 ```solidity
@@ -110,10 +152,10 @@ pragma solidity ^0.8.0;
 import { OrisUselessToken } from "./Token.sol";
 ```
 
-ہمیں ٹوکن فنکشن کی ضرورت ہے تاکہ معلوم ہو سکے کہ اسے کیسے کال کرنا ہے۔
+ہمیں ٹوکن فنکشن کی ضرورت ہے تاکہ یہ معلوم ہو سکے کہ اسے کیسے کال کرنا ہے۔
 
 ```solidity
-کنٹریکٹ CalldataInterpreter {
+contract CalldataInterpreter {
 
     OrisUselessToken public immutable token;
 ```
@@ -126,11 +168,11 @@ import { OrisUselessToken } from "./Token.sol";
      * @dev ٹوکن کا پتہ متعین کریں
      * @param tokenAddr_ ERC-20 کنٹریکٹ کا پتہ
      */
-    کنسٹرکٹر(
+    constructor(
         address tokenAddr_
     )  {
         token = OrisUselessToken(tokenAddr_);
-    }   // constructor
+    }   // کنسٹرکٹر
 ```
 
 ٹوکن کا پتہ واحد پیرامیٹر ہے جسے ہمیں بتانے کی ضرورت ہے۔
@@ -152,9 +194,9 @@ import { OrisUselessToken } from "./Token.sol";
             "calldataVal trying to read beyond calldatasize");
 ```
 
-ہم میموری میں ایک <span dir="ltr">32-byte (256-bit)</span> کا لفظ لوڈ کرنے جا رہے ہیں اور ان بائٹس کو ہٹا دیں گے جو ہمارے مطلوبہ فیلڈ کا حصہ نہیں ہیں۔
-یہ الگورتھم <span dir="ltr">32 bytes</span> سے لمبی قدروں کے لیے کام نہیں کرتا، اور یقیناً ہم کال ڈیٹا کے اختتام سے آگے نہیں پڑھ سکتے۔
-<span dir="ltr">L1</span> پر گیس بچانے کے لیے ان ٹیسٹس کو چھوڑنا ضروری ہو سکتا ہے، لیکن <span dir="ltr">L2</span> پر گیس انتہائی سستی ہے، جو ہمیں ہر قسم کے ضروری چیکس شامل کرنے کے قابل بناتی ہے۔
+ہم میموری میں ایک <span dir="ltr">32-byte</span> (<span dir="ltr">256-bit</span>) کا لفظ لوڈ کرنے جا رہے ہیں اور ان بائٹس کو ہٹا دیں گے جو ہمارے مطلوبہ فیلڈ کا حصہ نہیں ہیں۔
+یہ الگورتھم <span dir="ltr">32</span> بائٹس سے لمبی قدروں کے لیے کام نہیں کرتا، اور یقیناً ہم کال ڈیٹا کے اختتام سے آگے نہیں پڑھ سکتے۔
+<span dir="ltr">L1</span> پر گیس بچانے کے لیے ان ٹیسٹس کو چھوڑنا ضروری ہو سکتا ہے، لیکن <span dir="ltr">L2</span> پر گیس انتہائی سستی ہے، جو ہمیں کسی بھی قسم کے سیکیورٹی چیکس کو فعال کرنے کی سہولت دیتی ہے جو ہم سوچ سکتے ہیں۔
 
 ```solidity
         assembly {
@@ -162,7 +204,7 @@ import { OrisUselessToken } from "./Token.sol";
         }
 ```
 
-ہم `fallback()` کی کال سے ڈیٹا کاپی کر سکتے تھے (نیچے دیکھیں)، لیکن <span dir="ltr">EVM</span> کی اسمبلی زبان، [Yul](https://docs.soliditylang.org/en/v0.8.12/yul.html) کا استعمال کرنا زیادہ آسان ہے۔
+ہم کال سے ڈیٹا کو `fallback()` میں کاپی کر سکتے تھے (نیچے دیکھیں)، لیکن EVM کی اسمبلی زبان، [Yul](https://docs.soliditylang.org/en/v0.8.12/yul.html) کا استعمال کرنا زیادہ آسان ہے۔
 
 یہاں ہم اسٹیک میں بائٹس `startByte` سے `startByte+31` تک پڑھنے کے لیے [CALLDATALOAD آپ کوڈ](https://www.evm.codes/#35) استعمال کرتے ہیں۔
 عام طور پر، Yul میں آپ کوڈ کا سنٹیکس `<opcode name>(<first stack value, if any>,<second stack value, if any>...)` ہوتا ہے۔
@@ -173,7 +215,7 @@ import { OrisUselessToken } from "./Token.sol";
 ```
 
 صرف سب سے اہم `length` بائٹس فیلڈ کا حصہ ہیں، اس لیے ہم دیگر قدروں سے چھٹکارا پانے کے لیے [رائٹ شفٹ](https://en.wikipedia.org/wiki/Logical_shift) کرتے ہیں۔
-اس کا ایک اضافی فائدہ یہ ہے کہ قدر فیلڈ کے دائیں طرف منتقل ہو جاتی ہے، اس لیے یہ قدر بذات خود ہوتی ہے نہ کہ قدر ضرب <span dir="ltr">256<sup>something</sup></span>۔
+اس کا ایک اضافی فائدہ یہ ہے کہ یہ قدر کو فیلڈ کے دائیں طرف منتقل کر دیتا ہے، اس لیے یہ قدر خود ہوتی ہے نہ کہ قدر ضرب <span dir="ltr">256<sup>something</sup></span>۔
 
 ```solidity
 
@@ -184,8 +226,8 @@ import { OrisUselessToken } from "./Token.sol";
     fallback() external {
 ```
 
-جب کسی Solidity کنٹریکٹ کی کال کسی بھی فنکشن کے دستخطوں سے میل نہیں کھاتی، تو یہ [`fallback()` فنکشن](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function) کو کال کرتی ہے (یہ فرض کرتے ہوئے کہ وہاں ایک موجود ہے)۔
-`CalldataInterpreter` کے معاملے میں، _کوئی بھی_ کال یہاں آتی ہے کیونکہ کوئی اور `external` یا `public` فنکشنز نہیں ہیں۔
+جب کسی Solidity کنٹریکٹ کی کال کسی بھی فنکشن کے دستخط سے میل نہیں کھاتی، تو یہ [`fallback()` فنکشن](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function) کو کال کرتی ہے (یہ فرض کرتے ہوئے کہ وہاں ایک موجود ہے)۔
+`CalldataInterpreter` کے معاملے میں، _کوئی بھی_ کال یہاں پہنچتی ہے کیونکہ کوئی اور `external` یا `public` فنکشنز نہیں ہیں۔
 
 ```solidity
         uint _func;
@@ -196,20 +238,20 @@ import { OrisUselessToken } from "./Token.sol";
 کال ڈیٹا کا پہلا بائٹ پڑھیں، جو ہمیں فنکشن بتاتا ہے۔
 یہاں کسی فنکشن کے دستیاب نہ ہونے کی دو وجوہات ہیں:
 
-1. وہ فنکشنز جو `pure` یا `view` ہیں، حالت کو تبدیل نہیں کرتے اور ان پر گیس خرچ نہیں ہوتی (جب آف چین کال کیا جائے)۔
+1. وہ فنکشنز جو `pure` یا `view` ہیں وہ حالت کو تبدیل نہیں کرتے اور ان پر گیس خرچ نہیں ہوتی (جب انہیں آف چین کال کیا جائے)۔
    ان کی گیس کی لاگت کو کم کرنے کی کوشش کرنے کا کوئی فائدہ نہیں ہے۔
 2. وہ فنکشنز جو [`msg.sender`](https://docs.soliditylang.org/en/v0.8.12/units-and-global-variables.html#block-and-transaction-properties) پر انحصار کرتے ہیں۔
-   `msg.sender` کی قدر `CalldataInterpreter` کا پتہ ہوگی، نہ کہ کال کرنے والے کا۔
+   `msg.sender` کی قدر کال کرنے والے کی نہیں بلکہ `CalldataInterpreter` کا پتہ ہوگی۔
 
-بدقسمتی سے، [<span dir="ltr">ERC-20</span> کی خصوصیات کو دیکھتے ہوئے](https://eips.ethereum.org/EIPS/eip-20)، اس سے صرف ایک فنکشن، `transfer` بچتا ہے۔
-اس سے ہمارے پاس صرف دو فنکشنز بچتے ہیں: `transfer` (کیونکہ ہم `transferFrom` کو کال کر سکتے ہیں) اور `faucet` (کیونکہ ہم ٹوکنز واپس اسی کو منتقل کر سکتے ہیں جس نے ہمیں کال کیا تھا)۔
+بدقسمتی سے، [<span dir="ltr">ERC-20</span> کی تفصیلات کو دیکھتے ہوئے](https://eips.ethereum.org/EIPS/eip-20)، اس سے صرف ایک معیاری فنکشن، `transfer` بچتا ہے (کیونکہ ہم `transferFrom` کو کال کر سکتے ہیں)۔
+ہمارے ٹیسٹ ٹوکن میں `faucet` بھی ہے، جس کی ہم حمایت کر سکتے ہیں کیونکہ ہم ٹوکنز واپس اسی کو منتقل کر سکتے ہیں جس نے ہمیں کال کی تھی۔
 
 ```solidity
 
         // ٹوکن کے حالت تبدیل کرنے والے میتھڈز کو استعمال کرتے ہوئے کال کریں
         // کال ڈیٹا سے معلومات
 
-        // faucet
+        // فوسٹ
         if (_func == 1) {
 ```
 
@@ -223,15 +265,15 @@ import { OrisUselessToken } from "./Token.sol";
 ```
 
 جب ہم `token.faucet()` کو کال کرتے ہیں تو ہمیں ٹوکنز ملتے ہیں۔ تاہم، پراکسی کنٹریکٹ کے طور پر، ہمیں ٹوکنز کی **ضرورت** نہیں ہے۔
-<span dir="ltr">EOA</span> (بیرونی ملکیت والا اکاؤنٹ) یا کنٹریکٹ جس نے ہمیں کال کیا ہے، اسے ضرورت ہوتی ہے۔
-اس لیے ہم اپنے تمام ٹوکنز اسی کو منتقل کر دیتے ہیں جس نے ہمیں کال کیا تھا۔
+بیرونی ملکیت والا اکاؤنٹ (EOA) یا کنٹریکٹ جس نے ہمیں کال کی تھی، اسے ضرورت ہوتی ہے۔
+اس لیے ہم اپنے تمام ٹوکنز اسی کو منتقل کر دیتے ہیں جس نے ہمیں کال کی تھی۔
 
 ```solidity
         // منتقلی (فرض کریں کہ ہمارے پاس اس کے لیے الاؤنس ہے)
         if (_func == 2) {
 ```
 
-ٹوکنز منتقل کرنے کے لیے دو پیرامیٹرز کی ضرورت ہوتی ہے: منزل کا پتہ اور رقم۔
+ٹوکنز کی منتقلی کے لیے دو پیرامیٹرز کی ضرورت ہوتی ہے: منزل کا پتہ اور رقم۔
 
 ```solidity
             token.transferFrom(
@@ -245,37 +287,37 @@ import { OrisUselessToken } from "./Token.sol";
 ```
 
 منزل کا پتہ بائٹ #1 سے شروع ہوتا ہے (بائٹ #0 فنکشن ہے)۔
-ایک پتے کے طور پر، یہ <span dir="ltr">20-bytes</span> لمبا ہوتا ہے۔
+ایک پتے کے طور پر، یہ <span dir="ltr">20-byte</span> لمبا ہوتا ہے۔
 
 ```solidity
                 calldataVal(21, 2)
 ```
 
-اس مخصوص کنٹریکٹ کے لیے ہم فرض کرتے ہیں کہ ٹوکنز کی زیادہ سے زیادہ تعداد جسے کوئی بھی منتقل کرنا چاہے گا، وہ دو بائٹس میں سما سکتی ہے (<span dir="ltr">65536</span> سے کم)۔
+اس مخصوص کنٹریکٹ کے لیے ہم فرض کرتے ہیں کہ کوئی بھی شخص زیادہ سے زیادہ جتنے ٹوکنز منتقل کرنا چاہے گا وہ دو بائٹس میں آ جائیں گے (<span dir="ltr">65536</span> سے کم)۔
 
 ```solidity
             );
         }
 ```
 
-مجموعی طور پر، ایک منتقلی میں کال ڈیٹا کے <span dir="ltr">35 bytes</span> لگتے ہیں:
+مجموعی طور پر، ایک منتقلی میں کال ڈیٹا کے <span dir="ltr">23</span> بائٹس لگتے ہیں:
 
 | سیکشن | لمبائی | بائٹس |
 | ------------------- | -----: | ----: |
 | فنکشن سلیکٹر | 1 | 0 |
-| منزل کا پتہ | 32 | 1-32 |
-| رقم | 2 | 33-34 |
+| منزل کا پتہ | 20 | 1-20 |
+| رقم | 2 | 21-22 |
 
 ```solidity
     }   // fallback
 
-}       // contract CalldataInterpreter
+}       // کنٹریکٹ CalldataInterpreter
 ```
 
 ### test.js {#test-js}
 
 [یہ JavaScript یونٹ ٹیسٹ](https://github.com/qbzzt/ethereum.org-20220330-shortABI/blob/master/test/test.js) ہمیں دکھاتا ہے کہ اس طریقہ کار کو کیسے استعمال کیا جائے (اور یہ کیسے تصدیق کی جائے کہ یہ صحیح طریقے سے کام کرتا ہے)۔
-میں یہ فرض کرنے جا رہا ہوں کہ آپ [chai](https://www.chaijs.com/) اور [ethers](https://docs.ethers.io/v5/) کو سمجھتے ہیں اور صرف ان حصوں کی وضاحت کروں گا جو خاص طور پر کنٹریکٹ پر لاگو ہوتے ہیں۔
+میں یہ فرض کرنے جا رہا ہوں کہ آپ [chai](https://www.chaijs.com/) اور [ethers](https://docs.ethers.org/v5/) کو سمجھتے ہیں اور صرف ان حصوں کی وضاحت کروں گا جو خاص طور پر کنٹریکٹ پر لاگو ہوتے ہیں۔
 
 ```js
 const { expect } = require("chai");
@@ -323,7 +365,7 @@ describe("CalldataInterpreter", function () {
     await (await signer.sendTransaction(faucetTx)).wait()
 ```
 
-ہم [سائنر کے `sendTransaction` طریقہ کار](https://docs.ethers.io/v5/api/signer/#Signer-sendTransaction) کو کال کرتے ہیں کیونکہ ہم نے پہلے ہی منزل (`faucetTx.to`) بتا دی ہے اور ہمیں ٹرانزیکشن پر دستخط کرنے کی ضرورت ہے۔
+ہم [سائنر کے `sendTransaction` طریقہ کار](https://docs.ethers.org/v5/api/signer/#Signer-sendTransaction) کو کال کرتے ہیں کیونکہ ہم نے پہلے ہی منزل (`faucetTx.to`) بتا دی ہے اور ہمیں ٹرانزیکشن پر دستخط کرنے کی ضرورت ہے۔
 
 ```javascript
 // چیک کریں کہ faucet ٹوکن درست طریقے سے فراہم کرتا ہے
@@ -365,14 +407,20 @@ const transferTx = {
 })      // describe
 ```
 
-## جب منزل کے کنٹریکٹ پر آپ کا کنٹرول ہو تو لاگت کو کم کرنا {#reducing-the-cost-when-you-do-control-the-destination-contract}
+## جب آپ کا منزل کے کنٹریکٹ پر کنٹرول ہو تو لاگت کو کم کرنا {#reducing-the-cost-when-you-do-control-the-destination-contract}
 
-اگر منزل کے کنٹریکٹ پر آپ کا کنٹرول ہے تو آپ ایسے فنکشنز بنا سکتے ہیں جو `msg.sender` چیکس کو نظر انداز کر دیں کیونکہ وہ کال ڈیٹا انٹرپریٹر پر بھروسہ کرتے ہیں۔
-[آپ یہاں `control-contract` برانچ میں اس کی ایک مثال دیکھ سکتے ہیں کہ یہ کیسے کام کرتا ہے](https://github.com/qbzzt/ethereum.org-20220330-shortABI/tree/control-contract)۔
+اگر آپ کا منزل کے کنٹریکٹ پر کنٹرول ہے تو آپ ایسے فنکشنز بنا سکتے ہیں جو `msg.sender` چیکس کو نظر انداز کر دیں کیونکہ وہ کال ڈیٹا انٹرپریٹر پر بھروسہ کرتے ہیں۔
+[آپ یہاں، `control-contract` برانچ میں اس کی ایک مثال دیکھ سکتے ہیں کہ یہ کیسے کام کرتا ہے](https://github.com/qbzzt/ethereum.org-20220330-shortABI/tree/control-contract)۔
+اسے چلانے کے لیے، اس ریپوزٹری میں اس برانچ پر سوئچ کریں جسے آپ نے پہلے کلون کیا تھا اور ٹیسٹ کو دوبارہ چلائیں:
+
+```sh
+git checkout control-contract
+npx hardhat test
+```
 
 اگر کنٹریکٹ صرف بیرونی ٹرانزیکشنز کا جواب دے رہا ہوتا، تو ہم صرف ایک کنٹریکٹ رکھ کر کام چلا سکتے تھے۔
 تاہم، اس سے [ترکیب پذیری](/developers/docs/smart-contracts/composability/) ٹوٹ جائے گی۔
-یہ بہت بہتر ہے کہ ایک ایسا کنٹریکٹ ہو جو عام <span dir="ltr">ERC-20</span> کالز کا جواب دے، اور دوسرا کنٹریکٹ جو مختصر کال ڈیٹا والی ٹرانزیکشنز کا جواب دے۔
+یہ بہت بہتر ہے کہ ایک ایسا کنٹریکٹ ہو جو عام <span dir="ltr">ERC-20</span> کالز کا جواب دے، اور دوسرا کنٹریکٹ جو چھوٹے کال ڈیٹا والی ٹرانزیکشنز کا جواب دے۔
 
 ### Token.sol {#token-sol-2}
 
@@ -576,9 +624,10 @@ expect(await token.balanceOf(destAddr2)).to.equal(255)
 
 ## نتیجہ {#conclusion}
 
-[آپٹیمزم](https://medium.com/ethereum-optimism/the-road-to-sub-dollar-transactions-part-2-compression-edition-6bb2890e3e92) اور [آربٹرم](https://developer.offchainlabs.com/docs/special_features) دونوں <span dir="ltr">L1</span> پر لکھے گئے کال ڈیٹا کے سائز کو کم کرنے اور اس طرح ٹرانزیکشنز کی لاگت کو کم کرنے کے طریقے تلاش کر رہے ہیں۔
+اب [آپٹیمزم](https://docs.optimism.io/op-stack/transactions/fees#fjord) اور [آربٹرم](https://docs.arbitrum.io/how-arbitrum-works/deep-dives/gas-and-fees) دونوں اس ڈیٹا کو کمپریس کرتے ہیں جو وہ <span dir="ltr">L1</span> پر لکھتے ہیں، اور ٹرانزیکشنز کی لاگت کو کم کرنے کے لیے ہر ٹرانزیکشن پر اس کے کمپریسڈ سائز کی بنیاد پر چارج کرتے ہیں۔
 تاہم، عام حل تلاش کرنے والے انفراسٹرکچر فراہم کنندگان کے طور پر، ہماری صلاحیتیں محدود ہیں۔
-غیر مرکزی ایپلی کیشن (dapp) کے ڈویلپر کے طور پر، آپ کے پاس ایپلی کیشن سے متعلق مخصوص علم ہوتا ہے، جو آپ کو اپنے کال ڈیٹا کو اس سے کہیں بہتر طریقے سے بہتر بنانے کی سہولت دیتا ہے جتنا ہم کسی عام حل میں کر سکتے ہیں۔
-امید ہے کہ یہ مضمون آپ کو اپنی ضروریات کے لیے مثالی حل تلاش کرنے میں مدد کرے گا۔
+dapp ڈیولپر کے طور پر، آپ کے پاس ایپلیکیشن سے متعلق مخصوص علم ہوتا ہے، جو آپ کو اپنے کال ڈیٹا کو اس سے کہیں بہتر طریقے سے بہتر بنانے کی سہولت دیتا ہے جتنا ہم کسی عام حل میں کر سکتے ہیں۔
+امید ہے کہ یہ مضمون آپ کو اپنی ضروریات کے لیے مثالی حل تلاش کرنے میں مدد دے گا۔
 
 [میرے مزید کام کے لیے یہاں دیکھیں](https://cryptodocguy.pro/)۔
+

@@ -1,6 +1,6 @@
 ---
-title: भाषा संसाधन
-description: इथेरियम के बारे में जानने के लिए गैर-अंग्रेज़ी संसाधन
+title: "भाषा संसाधन"
+description: "इथेरियम के बारे में जानने के लिए गैर-अंग्रेज़ी संसाधन"
 lang: hi
 ---
 
@@ -16,9 +16,9 @@ lang: hi
 
 Ethereum.org का मूल रूप से 40 से अधिक भाषाओं में अनुवाद किया गया है जिसे आप हमारे भाषा चयनकर्ता मेनू का उपयोग करके पा सकते हैं, जो हर पृष्ठ के शीर्ष पर स्थित है।
 
-![Language selector menu](./language-selector-menu.png)
+![भाषा चयनकर्ता मेनू](./language-selector-menu.png)
 
-यदि आप द्विभाषी हैं और अधिक लोगों तक पहुँचने में हमारी मदद करना चाहते हैं, तो आप [ethereum.org अनुवाद कार्यक्रम](/contributing/translation-program/#translation-program) से भी जुड़ सकते हैं और वेबसाइट का अनुवाद करने में हमारी मदद कर सकते हैं।
+यदि आप द्विभाषी हैं और अधिक लोगों तक पहुँचने में हमारी मदद करना चाहते हैं, तो आप [ethereum.org अनुवाद कार्यक्रम](/contributing/translation-program/) से भी जुड़ सकते हैं और वेबसाइट का अनुवाद करने में हमारी मदद कर सकते हैं।
 
 ## सामुदायिक संसाधन {#community}
 
@@ -27,7 +27,7 @@ Ethereum.org का मूल रूप से 40 से अधिक भाष�
 **समाचार**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - क्रिप्टोकरेंसी समाचार और लेख, जिसमें ब्राज़ील में उपलब्ध एक्सचेंजों की सूची शामिल है
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - Cointelegraph का ब्राज़ीलियाई संस्करण, जो एक प्रमुख क्रिप्टोकरेंसी समाचार आउटलेट है
+- [Cointelegraph](https://cointelegraph.com.br/) - Cointelegraph का ब्राज़ीलियाई संस्करण, जो एक प्रमुख क्रिप्टोकरेंसी समाचार आउटलेट है
 - [Livecoins](http://www.livecoins.com.br/ethereum) - क्रिप्टोकरेंसी समाचार और उपकरण
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - क्रिप्टोकरेंसी समाचार और रिपोर्ट
 - [Modular Crypto](https://modularcrypto.xyz/) - क्रिप्टोकरेंसी समाचार और शैक्षिक लेख
@@ -37,7 +37,7 @@ Ethereum.org का मूल रूप से 40 से अधिक भाष�
 - [web3dev](https://www.web3dev.com.br/) - Web3 डेवलपर्स के लिए सामग्री हब और डिस्कॉर्ड समुदाय।
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - Web3 और विकेंद्रीकृत वित्त (DeFi) सीखने के लिए संसाधन
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - क्रिप्टोकरेंसी समाचार और शिक्षा, जिसमें शुरुआती लोगों के लिए 'इथेरियम' और शुरुआती लोगों के लिए 'DeFi' शामिल है
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - क्रिप्टोकरेंसी स्पेस, शिक्षा और ब्लॉग से अंतर्दृष्टि
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - क्रिप्टोकरेंसी स्पेस, शिक्षा और ब्लॉग से अंतर्दृष्टि
 - [Cointimes](http://www.cointimes.com.br/) - क्रिप्टोकरेंसी समाचार और शिक्षा
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - सबसे अधिक पूछे जाने वाले और बुनियादी क्रिप्टो सवालों के जवाब देने वाली एक मार्गदर्शिका
 
@@ -45,7 +45,7 @@ Ethereum.org का मूल रूप से 40 से अधिक भाष�
 
 **सामान्य संसाधन**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें सर्वसम्मति परत अपग्रेड, सभी कोर देव मीटिंग नोट्स, लेयर 2 (l2), आदि शामिल हैं।
+- [Ethereum.cn](https://www.ethereum.cn/) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें सर्वसम्मति परत अपग्रेड, सभी कोर देव मीटिंग नोट्स, लेयर 2 (L2), आदि शामिल हैं।
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - बुनियादी बातों से लेकर उन्नत इथेरियम विषयों तक सब कुछ सीखें
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें इथेरियम, DeFi, NFT, Web3 से संबंधित ज्ञान शामिल है
 - [123ETH](https://123eth.org/) - इथेरियम इकोसिस्टम का एक पोर्टल

@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Jak používat Slither {#how-to-use-slither}
@@ -22,35 +22,51 @@ Cílem tohoto tutoriálu je ukázat, jak používat Slither k automatickému hle
 
 ## Instalace {#installation}
 
-Slither vyžaduje Python >= 3.6. Lze jej nainstalovat přes pip nebo pomocí Dockeru.
+Slither vyžaduje Python 3.10 nebo novější. Lze jej nainstalovat pomocí [uv](https://github.com/astral-sh/uv), pomocí pipu ve virtuálním prostředí nebo pomocí Dockeru.
 
-Slither přes pip:
+Slither přes uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
+```
+
+Slither přes pip, ve virtuálním prostředí:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
+```
+
+Pokud váš projekt nepoužívá [podporovaný kompilační framework](https://github.com/crytic/crytic-compile), jako je Foundry nebo Hardhat, Slither potřebuje kompilátor Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) vám umožňuje instalovat a přepínat mezi verzemi kompilátoru. Výše uvedená instalace přes pip jej zahrnuje ve virtuálním prostředí; s uv jej nainstalujte pomocí `uv tool install solc-select`. Vyberte verzi, kterou používají vaše kontrakty, například:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
 Slither přes Docker:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
 ```
 
-_Poslední příkaz spustí eth-security-toolbox v Dockeru, který má přístup k vašemu aktuálnímu adresáři. Můžete měnit soubory ze svého hostitelského systému a spouštět nástroje na souborech z Dockeru._
+_Poslední příkaz spustí [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) v Dockeru, který má přístup k vašemu aktuálnímu adresáři. Můžete měnit soubory ze svého hostitelského systému a spouštět nástroje na souborech z Dockeru._
 
 Uvnitř Dockeru spusťte:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Obraz obsahuje několik předinstalovaných verzí `solc`. Použijte `solc-select versions` k jejich vypsání a `solc-select install` a `solc-select use`, jak je ukázáno výše, ke změně verzí.
 
 ### Spuštění skriptu {#running-a-script}
 
-Pro spuštění Python skriptu pomocí Pythonu 3:
+Pro spuštění skriptu v Pythonu pomocí Pythonu 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
@@ -58,13 +74,11 @@ python3 script.py
 
 **Příkazový řádek versus uživatelsky definované skripty.** Slither přichází se sadou předdefinovaných detektorů, které nacházejí mnoho běžných chyb. Volání Slitheru z příkazového řádku spustí všechny detektory, není potřeba žádná detailní znalost statické analýzy:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Kromě detektorů má Slither schopnosti revize kódu prostřednictvím svých [nástrojů pro výpis (printers)](https://github.com/crytic/slither#printers) a [nástrojů](https://github.com/crytic/slither#tools).
-
-Použijte [crytic.io](https://github.com/crytic) pro získání přístupu k soukromým detektorům a integraci s GitHubem.
+Kromě detektorů má Slither schopnosti pro revizi kódu prostřednictvím svých [nástrojů pro výpis (printers)](https://github.com/crytic/slither#printers) a [nástrojů (tools)](https://github.com/crytic/slither#tools).
 
 ## Statická analýza {#static-analysis}
 
@@ -103,7 +117,7 @@ Odpovídající AST je zobrazen na:
 
 Slither používá AST exportovaný pomocí solc.
 
-Ačkoli je snadné jej sestavit, AST je vnořená struktura. Někdy to není to nejpřímočařejší pro analýzu. Například k identifikaci operací použitých výrazem `a + b <= a` musíte nejprve analyzovat `<=` a poté `+`. Běžným přístupem je použití takzvaného návrhového vzoru návštěvník (visitor pattern), který prochází stromem rekurzivně. Slither obsahuje obecného návštěvníka v [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Ačkoli je snadné jej sestavit, AST je vnořená struktura. Někdy to není ta nejpřímočařejší věc k analýze. Například k identifikaci operací použitých výrazem `a + b <= a` musíte nejprve analyzovat `<=` a poté `+`. Běžným přístupem je použití takzvaného návrhového vzoru návštěvník (visitor pattern), který rekurzivně prochází stromem. Slither obsahuje generického návštěvníka v [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
 Následující kód používá `ExpressionVisitor` k detekci, zda výraz obsahuje sčítání:
 
@@ -112,6 +126,11 @@ from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Musí být nastaveno před super().__init__(), které navštěvuje expression
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -171,19 +190,19 @@ Příklad použití datové závislosti lze nalézt v [detektoru nebezpečné st
 
 #### Výpočet pevného bodu (Fixed-point computation) {#fixed-point-computation-2}
 
-Pokud vaše analýza prochází CFG a sleduje hrany, pravděpodobně uvidíte již navštívené uzly. Například pokud je smyčka prezentována tak, jak je znázorněno níže:
+Pokud vaše analýza prochází CFG a sleduje hrany, pravděpodobně narazíte na již navštívené uzly. Například, pokud je přítomna smyčka, jak je znázorněno níže:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-Vaše analýza bude muset vědět, kdy se zastavit. Zde existují dvě hlavní strategie: (1) iterovat na každém uzlu konečný početkrát, (2) vypočítat takzvaný _pevný bod (fixpoint)_. Pevný bod v podstatě znamená, že analýza tohoto uzlu neposkytuje žádné smysluplné informace.
+Vaše analýza bude muset vědět, kdy se zastavit. Zde existují dvě hlavní strategie: (1) iterovat přes každý uzel konečný početkrát, (2) vypočítat takzvaný _pevný bod (fixpoint)_. Pevný bod v podstatě znamená, že analýza tohoto uzlu již neposkytuje žádné smysluplné informace.
 
-Příklad použití pevného bodu lze nalézt v detektorech reentrance: Slither prozkoumává uzly a hledá externí volání, zápis a čtení do úložiště. Jakmile dosáhne pevného bodu ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), zastaví průzkum a analyzuje výsledky, aby zjistil, zda je přítomna reentrance, prostřednictvím různých vzorů reentrance ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Příklad použití pevného bodu lze nalézt v detektorech reentrance: Slither prozkoumává uzly a hledá externí volání, zápisy a čtení z úložiště. Jakmile dosáhne pevného bodu ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), zastaví průzkum a analyzuje výsledky, aby zjistil, zda je přítomna reentrance, a to prostřednictvím různých vzorů reentrance ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
-Psaní analýz pomocí efektivního výpočtu pevného bodu vyžaduje dobré pochopení toho, jak analýza šíří své informace.
+Psaní analýz pomocí efektivního výpočtu pevného bodu vyžaduje dobré porozumění tomu, jak analýza šíří své informace.
 
 ### Průběžná reprezentace {#intermediate-representation}
 
@@ -203,13 +222,13 @@ slither = Slither('/path/to/project')
 
 ```
 
-### Zkoumání kontraktů a funkcí {#exploring-contracts-and-functions}
+### Průzkum kontraktů a funkcí {#exploring-contracts-and-functions}
 
 Objekt `Slither` má:
 
 - `contracts (list(Contract)`: seznam kontraktů
-- `contracts_derived (list(Contract)`: seznam kontraktů, které nejsou zděděny jiným kontraktem (podmnožina kontraktů)
-- `get_contract_from_name (str)`: Vrátí kontrakt podle jeho názvu
+- `contracts_derived (list(Contract)`: seznam kontraktů, ze kterých nedědí žádný jiný kontrakt (podmnožina kontraktů)
+- `get_contract_from_name (str)`: Vrátí seznam kontraktů s tímto názvem (použijte `[0]` pro první z nich)
 
 Objekt `Contract` má:
 
@@ -225,10 +244,10 @@ Objekt `Contract` má:
 Objekt `Function` nebo `Modifier` má:
 
 - `name (str)`: Název funkce
-- `contract (contract)`: kontrakt, kde je funkce deklarována
+- `contract (contract)`: Kontrakt, ve kterém je funkce deklarována
 - `nodes (list(Node))`: Seznam uzlů tvořících CFG funkce/modifikátoru
 - `entry_point (Node)`: Vstupní bod CFG
 - `variables_read (list(Variable))`: Seznam čtených proměnných
 - `variables_written (list(Variable))`: Seznam zapisovaných proměnných
-- `state_variables_read (list(StateVariable))`: Seznam čtených stavových proměnných (podmnožina variables`read)
-- `state_variables_written (list(StateVariable))`: Seznam zapisovaných stavových proměnných (podmnožina variables`written)
+- `state_variables_read (list(StateVariable))`: Seznam čtených stavových proměnných (podmnožina `variables_read`)
+- `state_variables_written (list(StateVariable))`: Seznam zapisovaných stavových proměnných (podmnožina `variables_written`)

@@ -50,7 +50,7 @@ summary: "Приложения на Эфириуме бесплатны, гло�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Иллюстрация создания блока разработчиком Эфириума](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "Приложения на Эфириуме бесплатны, гло�
 <ExpandableCard title="Какой криптовалютный кошелек самый лучший?" visible>
   <p>Криптовалютный кошелек позволяет вам хранить ваши токены и управлять вашим аккаунтом Эфириума. Существует множество отличных кошельков, каждый из которых служит своей цели. Чтобы узнать, какой кошелек лучше всего подходит для вас, посетите наш [список кошельков](/wallets/find-wallet).</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

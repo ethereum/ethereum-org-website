@@ -182,10 +182,9 @@ Beberapa standar alternatif telah muncul dari masalah ini seperti [ERC-223](/dev
 - [ERC-1363](/developers/docs/standards/tokens/erc-1363)
 - [ERC-777](/developers/docs/standards/tokens/erc-777)
 - [ERC-4626 - Brankas yang ditokenisasi](/developers/docs/standards/tokens/erc-4626)
-
+- [ERC-7540 - Brankas yang ditokenisasi asinkron](/developers/docs/standards/tokens/erc-7540)
 ## Tutorial: Membangun dengan ERC-20 di Ethereum {#tutorials}
 
 - [Panduan Kontrak ERC-20](/developers/tutorials/erc20-annotated-code/) _– Panduan beranotasi baris demi baris dari implementasi kontrak ERC-20 OpenZeppelin._
-- [ERC-20 dengan Rel Pengaman](/developers/tutorials/erc20-with-safety-rails/) _– Cara menambahkan pengamanan pada token ERC-20 untuk membantu pengguna menghindari kesalahan umum._
-- [Mengirim Token Menggunakan Ethers.js](/developers/tutorials/send-token-ethersjs/) _– Panduan ramah pemula untuk mentransfer token ERC-20 menggunakan Ethers.js._
-- [Beberapa trik yang digunakan oleh token penipuan dan cara mendeteksinya](/developers/tutorials/scam-token-tricks/) _– Eksplorasi mendetail tentang pola token ERC-20 penipuan dan cara mengidentifikasinya._
+- [ERC-20 dengan Pagar Pengaman](/developers/tutorials/erc20-with-safety-rails/) _– Cara menambahkan perlindungan pada token ERC-20 untuk membantu pengguna menghindari kesalahan umum._
+- [Beberapa trik yang digunakan oleh token penipuan dan cara mendeteksinya](/developers/tutorials/scam-token-tricks/) _– Pembahasan mendalam tentang pola token ERC-20 penipuan dan cara mengidentifikasinya._

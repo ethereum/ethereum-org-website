@@ -1,7 +1,7 @@
 ---
 title: Wprowadzenie do Web3
-metaTitle: Czym jest Web3 i dlaczego jest ważne?
-description: Wprowadzenie do Web3 — kolejnego etapu ewolucji World Wide Web — i dlaczego ma to znaczenie.
+metaTitle: "Czym jest Web3 i dlaczego jest ważne?"
+description: "Wprowadzenie do Web3 — kolejnego etapu ewolucji World Wide Web — i dlaczego ma to znaczenie."
 lang: pl
 ---
 
@@ -22,13 +22,13 @@ W 1989 roku w CERN w Genewie Tim Berners-Lee był zajęty opracowywaniem protoko
 
 Pierwsze wcielenie dzieła Bernersa-Lee, znane obecnie jako „Web 1.0”, miało miejsce mniej więcej w latach 1990-2004. Web 1.0 to głównie statyczne strony internetowe należące do firm, a interakcja między użytkownikami była bliska zeru - jednostki rzadko tworzyły treści - co doprowadziło do tego, że nazwano ją siecią tylko do odczytu.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Architektura klient-serwer, reprezentująca Web 1.0](./web1.png)
 
 ### Web 2.0: Odczyt i zapis (2004-obecnie) {#web2}
 
 Okres Web 2.0 rozpoczął się w 2004 roku wraz z pojawieniem się platform mediów społecznościowych. Zamiast tylko do odczytu, sieć ewoluowała do odczytu i zapisu. Zamiast firm dostarczających treści użytkownikom, zaczęły one również udostępniać platformy do dzielenia się treściami generowanymi przez użytkowników i angażowania się w interakcje między nimi. W miarę jak coraz więcej osób zaczęło korzystać z internetu, garstka czołowych firm zaczęła kontrolować nieproporcjonalnie dużą część ruchu i wartości generowanej w sieci. Web 2.0 dało również początek modelowi przychodów opartemu na reklamach. Chociaż użytkownicy mogli tworzyć treści, nie byli ich właścicielami ani nie czerpali korzyści z ich monetyzacji.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Architektura klient-serwer, reprezentująca Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Okres Web 2.0 rozpoczął się w 2004 roku wraz z pojawieniem się platform medi
 
 Założenie „Web 3.0” zostało sformułowane przez współzałożyciela [Ethereum](/), Gavina Wooda, krótko po uruchomieniu Ethereum w 2014 roku. Gavin ubrał w słowa rozwiązanie problemu, który odczuwało wielu wczesnych entuzjastów krypto: sieć wymagała zbyt dużego zaufania. Oznacza to, że większość sieci, którą ludzie znają i z której korzystają dzisiaj, opiera się na zaufaniu do garstki prywatnych firm, że będą działać w najlepszym interesie publicznym.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Zdecentralizowana architektura węzłów, reprezentująca Web3](./web3.png)
 
 ### Czym jest Web3? {#what-is-web3}
 
@@ -128,9 +128,9 @@ Techniczna bariera wejścia do korzystania z Web3 jest obecnie zbyt wysoka. Uży
 
 ### Edukacja {#education}
 
-Web3 wprowadza nowe paradygmaty, które wymagają nauczenia się innych modeli mentalnych niż te używane w Web 2.0. Podobna kampania edukacyjna miała miejsce, gdy Web 1.0 zyskiwało na popularności pod koniec lat 90.; zwolennicy World Wide Web używali mnóstwa technik edukacyjnych, aby edukować społeczeństwo, od prostych metafor (autostrada informacyjna, przeglądarki, surfowanie po sieci) po [transmisje telewizyjne](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 nie jest trudne, ale jest inne. Inicjatywy edukacyjne informujące użytkowników Web2 o tych paradygmatach Web3 są kluczowe dla jego sukcesu.
+Web3 wprowadza nowe paradygmaty, które wymagają przyswojenia innych modeli mentalnych niż te używane w Web 2.0. Podobna kampania edukacyjna miała miejsce, gdy Web 1.0 zyskiwało na popularności pod koniec lat 90.; zwolennicy World Wide Web wykorzystywali mnóstwo technik edukacyjnych, aby uczyć społeczeństwo, od prostych metafor (autostrada informacyjna, przeglądarki, surfowanie po sieci) po [transmisje telewizyjne](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 nie jest trudne, ale jest inne. Inicjatywy edukacyjne informujące użytkowników Web2 o tych paradygmatach Web3 są kluczowe dla jego sukcesu.
 
-Ethereum.org przyczynia się do edukacji o Web3 poprzez nasz [Program Tłumaczeń](/contributing/translation-program/), którego celem jest przetłumaczenie ważnych treści dotyczących Ethereum na jak najwięcej języków.
+Ethereum.org przyczyniło się do edukacji o Web3 poprzez swój [Program Tłumaczeń](/contributing/translation-program/), który udostępnił ważne treści o Ethereum w dziesiątkach języków.
 
 ### Scentralizowana infrastruktura {#centralized-infrastructure}
 

@@ -1,6 +1,6 @@
 ---
 title: "dapps का तकनीकी परिचय"
-description:
+description: "dapps का एक तकनीकी परिचय: कैसे विकेंद्रीकृत एप्लिकेशन इथेरियम पर स्मार्ट अनुबंधों को एक फ्रंटएंड के साथ जोड़ते हैं, और वे वेब ऐप्स से कैसे भिन्न होते हैं।"
 lang: hi
 ---
 
@@ -47,9 +47,9 @@ dapps का परिचय देने के लिए, हमें स्�
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## dapps बनाने के लिए टूल {#dapp-tools}
+## विकेंद्रीकृत एप्लिकेशन (dapp) बनाने के लिए टूल {#dapp-tools}
 
-**Scaffold-ETH _- आपके स्मार्ट अनुबंध के अनुकूल फ्रंटएंड का उपयोग करके Solidity के साथ तेज़ी से प्रयोग करें।_**
+**Scaffold-ETH 2 _- आपके स्मार्ट अनुबंध के अनुकूल होने वाले फ्रंटएंड का उपयोग करके Solidity के साथ तेज़ी से प्रयोग करें।_**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [उदाहरण dapp](https://punkwallet.io/)
@@ -58,7 +58,7 @@ dapps का परिचय देने के लिए, हमें स्�
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- [ABI](/glossary/#abi) से dapp फ्रंटएंड जनरेट करने के लिए FOSS टूल।_**
+**One Click Dapp _- एक [ABI](/glossary/#abi) से dapp फ्रंटएंड जनरेट करने के लिए FOSS टूल।_**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
@@ -74,12 +74,11 @@ dapps का परिचय देने के लिए, हमें स्�
 - [दस्तावेज़ीकरण](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- स्मार्ट अनुबंधों को तैनात करने, क्रेडिट-कार्ड और क्रॉस चेन भुगतान सक्षम करने, और NFT बनाने, वितरित करने, बेचने, संग्रहीत करने और संपादित करने के लिए API का उपयोग करने के लिए एंटरप्राइज़-ग्रेड Web3 विकास प्लेटफ़ॉर्म।_**
+**Crossmint _- स्मार्ट अनुबंध तैनात करने, क्रेडिट-कार्ड और क्रॉस-चेन भुगतान सक्षम करने, और NFT बनाने, वितरित करने, बेचने, संग्रहीत करने और संपादित करने के लिए API का उपयोग करने के लिए एंटरप्राइज़-ग्रेड Web3 विकास प्लेटफ़ॉर्म।_**
 
 - [crossmint.com](https://www.crossmint.com)
 - [दस्तावेज़ीकरण](https://docs.crossmint.com)
 - [डिस्कॉर्ड](https://discord.com/invite/crossmint)
-
 ## आगे की पढ़ाई {#further-reading}
 
 - [dapps एक्सप्लोर करें](/apps)
@@ -97,8 +96,7 @@ _क्या आप किसी ऐसे सामुदायिक सं�
 
 ## ट्यूटोरियल: इथेरियम पर ऐप और फ्रंटएंड बनाएँ {#tutorials}
 
-- [यूनिस्वैप-v2 अनुबंध वॉक-थ्रू](/developers/tutorials/uniswap-v2-annotated-code/) _– यूनिस्वैप v2 कोर अनुबंधों का एक एनोटेटेड वॉकथ्रू जो बताता है कि स्वचालित बाज़ार निर्माता (एएमएम) कैसे काम करता है।_
+- [यूनिस्वैप-v2 अनुबंध वॉक-थ्रू](/developers/tutorials/uniswap-v2-annotated-code/) _– यूनिस्वैप v2 कोर अनुबंधों का एक एनोटेटेड वॉकथ्रू जो समझाता है कि स्वचालित बाज़ार निर्माता (एएमएम) कैसे काम करता है।_
 - [अपने अनुबंध के लिए यूज़र इंटरफ़ेस बनाना](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– एक आधुनिक React + Wagmi फ्रंटएंड कैसे बनाएँ जो आपके स्मार्ट अनुबंध से जुड़ता है।_
-- [शुरुआती लोगों के लिए हैलो वर्ल्ड स्मार्ट अनुबंध – फुलस्टैक](/developers/tutorials/hello-world-smart-contract-fullstack/) _– एंड-टू-एंड ट्यूटोरियल: एक साधारण स्मार्ट अनुबंध लिखें, तैनात करें और उसके लिए फ्रंटएंड बनाएँ।_
-- [Web3 ऐप्स के लिए सर्वर कंपोनेंट और एजेंट](/developers/tutorials/server-components/) _– TypeScript सर्वर कंपोनेंट कैसे लिखें जो ब्लॉकचेन घटनाओं को सुनते हैं और लेन-देन के साथ प्रतिक्रिया देते हैं।_
+- [Web3 ऐप्स के लिए सर्वर कंपोनेंट और एजेंट](/developers/tutorials/server-components/) _– TypeScript सर्वर कंपोनेंट कैसे लिखें जो ब्लॉकचेन इवेंट सुनते हैं और लेन-देन के साथ प्रतिक्रिया देते हैं।_
 - [विकेंद्रीकृत यूज़र इंटरफ़ेस के लिए IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– सेंसरशिप प्रतिरोध के लिए अपने dapp के फ्रंटएंड को IPFS पर कैसे होस्ट करें।_

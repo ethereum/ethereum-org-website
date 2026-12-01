@@ -1393,7 +1393,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 Ayrıca _şunlardan birini_ döndürür:
 
 - `root` : `DATA` 32 baytlık işlem sonrası durum kökü (Bizans öncesi)
-- `status`: `QUANTITY `1` (başarılı) veya `0` (başarısız)
+- `status`: `QUANTITY` `1` (başarılı) veya `0` (başarısız)
 
 **Örnek**
 
@@ -1887,7 +1887,7 @@ Bu, JSON-RPC'nin doğrudan kullanımını gösteren, en yaygın görevlerden baz
 
 ## İlgili konular {#related-topics}
 
-- [JSON-RPC spesifikasyonu](http://www.jsonrpc.org/specification)
+- [JSON-RPC spesifikasyonu](https://www.jsonrpc.org/specification)
 - [Düğümler ve istemciler](/developers/docs/nodes-and-clients/)
 - [JavaScript API'leri](/developers/docs/apis/javascript/)
 - [Arka uç API'leri](/developers/docs/apis/backend/)

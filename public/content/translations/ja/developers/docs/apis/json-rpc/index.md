@@ -1393,7 +1393,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 また、以下の_いずれか_を返します。
 
 - `root` : `DATA` 32バイトのトランザクション後の状態ルート（ビザンチウム以前）
-- `status`: `QUANTITY `1`（成功）または `0`（失敗）のいずれか
+- `status`: `QUANTITY` `1`（成功）または `0`（失敗）のいずれか
 
 **例**
 
@@ -1887,7 +1887,7 @@ web3.sha3("Print(uint256)")
 
 ## 関連トピック {#related-topics}
 
-- [JSON-RPC仕様](http://www.jsonrpc.org/specification)
+- [JSON-RPC仕様](https://www.jsonrpc.org/specification)
 - [ノードとクライアント](/developers/docs/nodes-and-clients/)
 - [JavaScript API](/developers/docs/apis/javascript/)
 - [バックエンドAPI](/developers/docs/apis/backend/)

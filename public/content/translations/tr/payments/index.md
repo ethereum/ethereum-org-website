@@ -1,7 +1,7 @@
 ---
-title: Ethereum Ödemeleri
-metaTitle: Ethereum'da Ödemeler
-description: Ethereum'daki ödemelere genel bir bakış
+title: "Ethereum Ödemeleri"
+metaTitle: "Ethereum'da Ödemeler"
+description: "Ethereum'da ödemeler nasıl çalışır? Aracı bir banka olmadan, ETH ve sabitcoin'lerle küresel olarak, genellikle saniyeler içinde ve düşük maliyetle nasıl para göndereceğinizi öğrenin."
 lang: tr
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ Bu uzak bir hayal değil; bugün Ethereum'da gerçekleşiyor. Geleneksel finans 
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Bilgisayar ekranında Ethereum logosu](./computer.png)
 
 </div>
 
@@ -62,7 +62,7 @@ El Salvador ve Orta Afrika Cumhuriyeti gibi ülkeler kripto paraları yasal öde
 <AlertEmoji text=":eyes:"/>
 <AlertContent className="justify-between flex-row items-center">
   <div>Bugün bir cüzdan uygulamasıyla Ethereum hesabınızı oluşturun.</div>
-  <ButtonLink href="/wallets/find-wallet">
+<ButtonLink href="/wallets/find-wallet">
     Başlayın
   </ButtonLink>
 </AlertContent>
@@ -142,7 +142,7 @@ Hindistan ve Ukrayna'da yaşanan trajediler için de benzer tepki süreleri oldu
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Ethereum Robot Görseli](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Ethereum ile, bunların çoğunun bilinmediği geleneksel kuruluşların aksine,
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![yürüme görseli](./walking.png)
 
 </div>
 
@@ -206,3 +206,7 @@ Hızlı afet yardımını kolaylaştırmaktan küresel çalışanları güçlend
   </ButtonLink>
 </AlertContent>
 </Alert>
+
+<Divider />
+
+<QuizWidget quizKey="payments" />

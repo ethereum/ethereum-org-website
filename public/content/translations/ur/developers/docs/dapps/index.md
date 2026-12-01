@@ -1,6 +1,6 @@
 ---
 title: "⁦dapps⁩ کا تکنیکی تعارف"
-description: 
+description: "⁦dapps⁩ کا تکنیکی تعارف: کس طرح غیر مرکزی ایپلی کیشنز ایتھیریم پر سمارٹ کنٹریکٹس کو فرنٹ اینڈ کے ساتھ یکجا کرتی ہیں، اور وہ ویب ایپس سے کس طرح مختلف ہیں۔"
 lang: ur
 ---
 
@@ -47,9 +47,9 @@ dapps کو متعارف کرانے کے لیے، ہمیں سمارٹ کنٹری�
 
 <VideoWatch slug="what-is-a-dapp" />
 
-## dapps بنانے کے ٹولز {#dapp-tools}
+## dapps بنانے کے لیے ٹولز {#dapp-tools}
 
-**Scaffold-ETH _- ایک ایسے فرنٹ اینڈ کا استعمال کرتے ہوئے تیزی سے Solidity کے ساتھ تجربہ کریں جو آپ کے سمارٹ کنٹریکٹ کے مطابق ڈھل جاتا ہے۔_**
+**Scaffold-ETH 2 _- ایک ایسے فرنٹ اینڈ کا استعمال کرتے ہوئے Solidity کے ساتھ تیزی سے تجربہ کریں جو آپ کے سمارٹ کنٹریکٹ کے مطابق ڈھل جاتا ہے۔_**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [مثالی dapp](https://punkwallet.io/)
@@ -58,28 +58,27 @@ dapps کو متعارف کرانے کے لیے، ہمیں سمارٹ کنٹری�
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _- ایک [<span dir="ltr">ABI</span>](/glossary/#abi) سے dapp فرنٹ اینڈز بنانے کے لیے <span dir="ltr">FOSS</span> ٹول۔_**
+**One Click Dapp _- ایک [ABI](/glossary/#abi) سے dapp فرنٹ اینڈز بنانے کے لیے <span dir="ltr">FOSS</span> ٹول۔_**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
 
-**Etherflow _- ایتھیریم ڈیولپرز کے لیے اپنے نوڈ کو ٹیسٹ کرنے، اور براؤزر سے <span dir="ltr">RPC</span> کالز کو مرتب اور ڈیبگ کرنے کے لیے <span dir="ltr">FOSS</span> ٹول۔_**
+**Etherflow _- ایتھیریم ڈیولپرز کے لیے اپنے نوڈ کو ٹیسٹ کرنے، اور براؤزر سے <span dir="ltr">RPC</span> کالز بنانے اور ڈیبگ کرنے کے لیے <span dir="ltr">FOSS</span> ٹول۔_**
 
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _- ہر زبان میں <span dir="ltr">SDKs</span>، سمارٹ کنٹریکٹس، ٹولز، اور Web3 ڈیولپمنٹ کے لیے انفراسٹرکچر۔_**
+**thirdweb _- Web3 ڈیولپمنٹ کے لیے ہر زبان میں <span dir="ltr">SDKs</span>، سمارٹ کنٹریکٹس، ٹولز، اور انفراسٹرکچر۔_**
 
 - [ہوم پیج](https://thirdweb.com/)
 - [دستاویزات](https://portal.thirdweb.com/)
 - [GitHub](https://github.com/thirdweb-dev/)
 
-**Crossmint _- سمارٹ کنٹریکٹس تعینات کرنے، کریڈٹ کارڈ اور کراس چین ادائیگیوں کو فعال کرنے، اور <span dir="ltr">NFTs</span> بنانے، تقسیم کرنے، فروخت کرنے، ذخیرہ کرنے اور ان میں ترمیم کرنے کے لیے <span dir="ltr">APIs</span> استعمال کرنے کے لیے انٹرپرائز گریڈ Web3 ڈیولپمنٹ پلیٹ فارم۔_**
+**Crossmint _- سمارٹ کنٹریکٹس تعینات کرنے، کریڈٹ کارڈ اور کراس چین ادائیگیوں کو فعال کرنے، اور <span dir="ltr">NFTs</span> بنانے، تقسیم کرنے، فروخت کرنے، محفوظ کرنے اور ان میں ترمیم کرنے کے لیے <span dir="ltr">APIs</span> کا استعمال کرنے کے لیے انٹرپرائز گریڈ Web3 ڈیولپمنٹ پلیٹ فارم۔_**
 
 - [crossmint.com](https://www.crossmint.com)
 - [دستاویزات](https://docs.crossmint.com)
 - [ڈسکارڈ](https://discord.com/invite/crossmint)
-
 ## مزید مطالعہ {#further-reading}
 
 - [dapps دریافت کریں](/apps)
@@ -97,8 +96,7 @@ _کسی ایسے کمیونٹی وسیلے کے بارے میں جانتے ہی�
 
 ## ٹیوٹوریلز: ایتھیریم پر ایپس اور فرنٹ اینڈز بنائیں {#tutorials}
 
-- [یونی سویپ-v2 کنٹریکٹ واک تھرو](/developers/tutorials/uniswap-v2-annotated-code/) _– یونی سویپ <span dir="ltr">v2</span> کے بنیادی کنٹریکٹس کا ایک تشریحی واک تھرو جو یہ بتاتا ہے کہ خودکار بازار ساز (اے ایم ایم) کیسے کام کرتا ہے۔_
-- [اپنے کنٹریکٹ کے لیے یوزر انٹرفیس بنانا](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– ایک جدید React + Wagmi فرنٹ اینڈ کیسے بنایا جائے جو آپ کے سمارٹ کنٹریکٹ سے جڑتا ہو۔_
-- [ابتدائی افراد کے لیے ہیلو ورلڈ سمارٹ کنٹریکٹ – فل اسٹیک](/developers/tutorials/hello-world-smart-contract-fullstack/) _– اینڈ ٹو اینڈ ٹیوٹوریل: ایک سادہ سمارٹ کنٹریکٹ لکھیں، تعینات کریں، اور اس کے لیے فرنٹ اینڈ بنائیں۔_
-- [Web3 ایپس کے لیے سرور کمپوننٹس اور ایجنٹس](/developers/tutorials/server-components/) _– TypeScript سرور کمپوننٹس کیسے لکھیں جو بلاک چین ایونٹس کو سنتے ہیں اور ٹرانزیکشنز کے ساتھ جواب دیتے ہیں۔_
-- [لامركزی یوزر انٹرفیسز کے لیے IPFS](/developers/tutorials/ipfs-decentralized-ui/) _– سنسرشپ کے خلاف مزاحمت کے لیے اپنی dapp کے فرنٹ اینڈ کو IPFS پر کیسے ہوسٹ کریں۔_
+- [یونی سویپ-<span dir="ltr">v2</span> کنٹریکٹ کا تفصیلی جائزہ](/developers/tutorials/uniswap-v2-annotated-code/) _– یونی سویپ <span dir="ltr">v2</span> کے بنیادی کنٹریکٹس کا ایک تشریحی جائزہ جو یہ بتاتا ہے کہ خودکار بازار ساز (اے ایم ایم) کیسے کام کرتا ہے۔_
+- [اپنے کنٹریکٹ کے لیے یوزر انٹرفیس بنانا](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– ایک جدید <span dir="ltr">React + Wagmi</span> فرنٹ اینڈ بنانے کا طریقہ جو آپ کے سمارٹ کنٹریکٹ سے جڑتا ہے۔_
+- [<span dir="ltr">Web3</span> ایپس کے لیے سرور کمپوننٹس اور ایجنٹس](/developers/tutorials/server-components/) _– <span dir="ltr">TypeScript</span> سرور کمپوننٹس لکھنے کا طریقہ جو بلاک چین ایونٹس کو سنتے ہیں اور ٹرانزیکشنز کے ساتھ جواب دیتے ہیں۔_
+- [لامركزی یوزر انٹرفیسز کے لیے <span dir="ltr">IPFS</span>](/developers/tutorials/ipfs-decentralized-ui/) _– سنسرشپ کے خلاف مزاحمت کے لیے اپنی <span dir="ltr">dapp</span> کے فرنٹ اینڈ کو <span dir="ltr">IPFS</span> پر ہوسٹ کرنے کا طریقہ۔_

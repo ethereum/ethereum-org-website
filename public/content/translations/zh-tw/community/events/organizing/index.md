@@ -1,7 +1,7 @@
 ---
-title: 如何舉辦以太坊活動
-metaTitle: 舉辦以太坊活動
-description: 如何舉辦以太坊活動
+title: "如何舉辦以太坊活動"
+metaTitle: "舉辦以太坊活動"
+description: "如何舉辦以太坊活動"
 lang: zh-tw
 hideEditButton: true
 ---
@@ -43,7 +43,7 @@ hideEditButton: true
 
 - **多樣化您的活動形式：** 不要只侷限於一種聚會類型。將聚會、短期黑客松、小組討論和交流活動混合在一起。您可以嘗試舉辦共同工作日或教育課程。
 - **多樣化主題：** 以太坊不僅僅是一項技術；它也是一套涉及法律、行銷和商業的價值觀。
-- **向您的社群徵求**回饋和想法。
+- <strong>向您的社群徵求</strong>回饋和想法。
 - **與不同的受眾群體互動**。針對不同經驗水準量身打造內容和活動——從首次探索以太坊的初學者，到經驗豐富的開發者和企業家。
 
 透過提供多樣化的學習、合作和成長機會，您可以確保您的社群保持活躍，並為舉辦會議等更大規模的計畫做好準備。
@@ -74,7 +74,7 @@ hideEditButton: true
 
 在開始制定議程或聯繫贊助商之前，另一個重要步驟是選擇日期。雖然這聽起來很簡單，但您應該事先考慮幾個重要因素。其中一些是：
 
-- **避免與大型會議**或活動的日期衝突
+- <strong>避免與大型會議</strong>或活動的日期衝突
 - **考慮當地條件和情況**（例如季節、重大節日等）
 - **將市場狀況納入考量**
 - **給自己足夠的時間來籌備一切**——至少九個月
@@ -113,7 +113,7 @@ hideEditButton: true
 
 #### 為您的活動提供資金的替代形式 {#alternative-forms-of-funding-your-event}
 
-贈款是許多主辦方忽略的另一個潛在資金來源。像以太坊基金會的[生態系統支援計畫](https://esp.ethereum.foundation/) (ESP) 和[其他贈款計畫](https://ethereum.org/community/grants/#ethereum-grants)的存在，就是為了支持社群驅動的活動。
+贈款是許多主辦方忽略的另一個潛在資金來源。像以太坊基金會的[生態系統支援計畫](https://esp.ethereum.foundation/) (ESP) 和[其他贈款計畫](/community/grants/)的存在，就是為了支持社群驅動的活動。
 
 除了資金贊助外，還可以考慮實物合作夥伴關係，特別是在餐飲方面。與當地文化或科技社群契合的品牌可以成為您活動的絕佳合作夥伴。咖啡品牌、飲料公司，甚至是當地的披薩店，可能都願意提供產品以換取在活動中的曝光度。這些合作有助於降低成本，同時提升與會者的體驗。
 
@@ -206,14 +206,14 @@ X.com 將成為您社群媒體宣傳的骨幹。盡量保持活躍並持續在�
 
 ## 資源 {#resources}
 
-Podcast：如何從頭到尾舉辦和宣傳 ETH 活動：
+Podcast：如何從頭到尾舉辦並宣傳一場 ETH 活動：
 
-- [ETHWarsaw 案例研究，作者 Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [ETHWarsaw 案例研究，由 Out of Ordinary 提供](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
-推特空間 (Twitter space)：
+推特 Space：
 
 - [ETH 社群 AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 文章：
 
-- [建立 ETHKL，作者 Danny H.](https://sekto.tech/ethkl24)
+

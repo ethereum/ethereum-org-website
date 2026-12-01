@@ -1,7 +1,8 @@
 ---
 title: Finalitas slot tunggal
-description: Penjelasan tentang finalitas slot tunggal
+description: Finalitas slot tunggal dapat memangkas waktu menuju finalitas Ethereum dari sekitar 15 menit menjadi satu slot tunggal. Pelajari cara kerjanya dan pertukaran yang terlibat.
 lang: id
+template: roadmap
 ---
 
 Dibutuhkan sekitar 15 menit agar sebuah blok [Ethereum](/) difinalisasi. Namun, kita dapat membuat mekanisme konsensus Ethereum memvalidasi blok dengan lebih efisien dan mengurangi waktu menuju finalitas secara drastis. Alih-alih menunggu selama lima belas menit, blok dapat diusulkan dan difinalisasi dalam slot yang sama. Konsep ini dikenal sebagai **finalitas slot tunggal (SSF)**.
@@ -31,7 +32,7 @@ Dengan desain mekanisme saat ini, untuk mengurangi waktu menuju finalitas, perlu
 
 ## Rute menuju SSF {#routes-to-ssf}
 
-<ExpandableCard title= "Why can't we have SSF today?" eventCategory="/roadmap/single-slot-finality" eventName="clicked Why can't we hear SSF today?">
+<ExpandableCard title="Mengapa kita belum bisa memiliki SSF sekarang?" eventCategory="/roadmap/single-slot-finality" eventName="clicked Why can't we hear SSF today?">
 
 Mekanisme konsensus saat ini menggabungkan atestasi dari beberapa validator, yang dikenal sebagai komite, untuk mengurangi jumlah pesan yang harus diproses oleh setiap validator untuk memvalidasi sebuah blok. Setiap validator memiliki kesempatan untuk melakukan atestasi di setiap Epok (32 slot) tetapi di setiap slot, hanya sebagian validator, yang dikenal sebagai 'komite' yang melakukan atestasi. Mereka melakukannya dengan membagi diri ke dalam subjaringan (subnet) di mana beberapa validator dipilih menjadi 'agregator'. Masing-masing agregator tersebut menggabungkan semua tanda tangan yang mereka lihat dari validator lain di subnet mereka menjadi satu tanda tangan agregat. Agregator yang menyertakan jumlah kontribusi individu terbanyak meneruskan tanda tangan agregat mereka ke pengusul blok, yang menyertakannya ke dalam blok bersama dengan tanda tangan agregat dari komite lainnya.
 
@@ -56,7 +57,7 @@ Masalah dengan penskalaan agregasi dengan menumbuhkan jumlah validator per subne
 
 ## Kemajuan saat ini {#current-progress}
 
-SSF sedang dalam fase penelitian. Ini tidak diharapkan untuk diluncurkan selama beberapa tahun, kemungkinan setelah peningkatan substansial lainnya seperti [Pohon Verkle](/roadmap/verkle-trees/) dan [danksharding](/roadmap/danksharding/).
+SSF sedang dalam fase penelitian. Peningkatan ini diperkirakan tidak akan diluncurkan selama beberapa tahun, kemungkinan setelah peningkatan substansial lainnya seperti pohon state baru (saat ini diusulkan sebagai pohon biner dalam [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) dan [danksharding](/roadmap/danksharding/).
 
 ## Bacaan lebih lanjut {#further-reading}
 

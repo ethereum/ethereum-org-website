@@ -1,11 +1,11 @@
 ---
 title: "ШІ-агенти"
 metaTitle: "ШІ-агенти | ШІ-агенти в Етеріумі"
-description: "Огляд ШІ-агентів в Етеріумі"
+description: "Що таке ШІ-агенти в Етеріумі? Дізнайтеся, як автономні агенти зберігають активи, торгують, використовують DeFi та платять один одному ончейн, а також про ризики, на які слід зважати."
 lang: uk
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "Люди зібралися за столом з терміналом"
 summaryPoints:
   - "ШІ, який взаємодіє з блокчейном і торгує самостійно"

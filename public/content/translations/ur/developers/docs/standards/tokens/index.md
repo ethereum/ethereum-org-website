@@ -33,9 +33,12 @@ incomplete: true
 
 _کسی ایسے کمیونٹی وسیلے کے بارے میں جانتے ہیں جس نے آپ کی مدد کی ہو؟ اس صفحے میں ترمیم کریں اور اسے شامل کریں!_
 
+- [ٹوکن انضمام کی چیک لسٹ](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md) - _Trail of Bits_
+- [اوپن زیپلن دستاویزات: ٹوکنز](https://docs.openzeppelin.com/contracts/5.x/tokens) - _اوپن زیپلن_
+- [ٹوکن انضمام کے خطرات (<span dir="ltr">PDF</span>)](https://github.com/OpenZeppelin/workshops/blob/master/11-dangers-token-integration/slides.pdf) - _اوپن زیپلن_
 ## متعلقہ ٹیوٹوریلز {#related-tutorials}
 
 - [ٹوکن انضمام کی چیک لسٹ](/developers/tutorials/token-integration-checklist/) _– ٹوکنز کے ساتھ تعامل کرتے وقت غور کرنے والی چیزوں کی ایک چیک لسٹ۔_
-- [<span dir="ltr">ERC20</span> ٹوکن سمارٹ کنٹریکٹ کو سمجھیں](/developers/tutorials/understand-the-erc-20-token-smart-contract/) _– ایتھیریم ٹیسٹ نیٹ ورک پر اپنا پہلا سمارٹ کنٹریکٹ تعینات کرنے کا تعارف۔_
+- [<span dir="ltr">ERC-20</span> کنٹریکٹ کا جائزہ](/developers/tutorials/erc20-annotated-code/) _– <span dir="ltr">OpenZeppelin</span> <span dir="ltr">ERC-20</span> کنٹریکٹ کے نفاذ کا لائن بہ لائن تشریحی جائزہ۔_
 - [<span dir="ltr">Solidity</span> سمارٹ کنٹریکٹ سے <span dir="ltr">ERC20</span> ٹوکنز کی منتقلی اور منظوری](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _– <span dir="ltr">Solidity</span> زبان کا استعمال کرتے ہوئے ٹوکن کے ساتھ تعامل کرنے کے لیے سمارٹ کنٹریکٹ کا استعمال کیسے کریں۔_
-- [<span dir="ltr">ERC721</span> مارکیٹ کا نفاذ [ایک رہنمائی کا طریقہ]](/developers/tutorials/how-to-implement-an-erc721-market/) _– ٹوکنائزڈ اشیاء کو لامركزی کلاسیفائیڈ بورڈ پر فروخت کے لیے کیسے پیش کریں۔_
+- [<span dir="ltr">ERC721</span> مارکیٹ کا نفاذ [ایک رہنمائی]](/developers/tutorials/how-to-implement-an-erc721-market/) _– لامركزی کلاسیفائیڈ بورڈ پر ٹوکنائزڈ اشیاء کو فروخت کے لیے کیسے پیش کریں۔_

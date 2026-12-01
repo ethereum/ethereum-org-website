@@ -1,7 +1,7 @@
 ---
 title: Comment utiliser un portefeuille
-metaTitle: Comment utiliser les portefeuilles Ethereum | Étape par étape
-description: Un guide expliquant comment envoyer et recevoir des jetons, et se connecter à des projets Web3.
+metaTitle: "Comment utiliser les portefeuilles Ethereum | Étape par étape"
+description: "Un guide expliquant comment envoyer et recevoir des jetons, et se connecter à des projets Web3."
 lang: fr
 ---
 
@@ -37,7 +37,7 @@ Souhaitez-vous envoyer des ETH vers un autre portefeuille ?
 3. Saisissez l'adresse de réception ou scannez un code QR avec votre appareil photo pour ne pas avoir à écrire l'adresse manuellement.
 4. Cliquez sur un bouton « Envoyer » dans votre portefeuille (ou une alternative formulée de manière similaire).
 
-![Send field for crypto address](./send.png)
+![Champ d'envoi pour adresse crypto](./send.png)
 <br/>
 
 5. De nombreux actifs, comme le DAI ou l'USDC, existent sur plusieurs réseaux. Lors du transfert de jetons crypto, assurez-vous que le destinataire utilise le même réseau que vous, car ceux-ci ne sont pas interchangeables.
@@ -52,14 +52,14 @@ Votre adresse sera la même dans tous les projets Ethereum. Vous n'avez pas beso
 2. Si la page d'accueil du projet n'est qu'une description statique du projet, vous devriez pouvoir cliquer sur un bouton « Ouvrir l'application » dans le menu qui vous dirigera vers l'application Web proprement dite.
 3. Une fois dans l'application, cliquez sur « Se connecter ».
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Bouton permettant à l'utilisateur de se connecter au site Web avec un portefeuille](./connect1.png)
 
 4. Sélectionnez votre portefeuille dans la liste d'options fournie. Si vous ne voyez pas votre portefeuille, il se peut qu'il soit caché sous l'option « WalletConnect ».
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Sélection dans une liste de portefeuilles pour se connecter](./connect2.png)
 
 5. Confirmez la demande de signature dans votre portefeuille pour établir la connexion. **Signer ce message ne devrait nécessiter aucune dépense en ETH**.
-6. C'est tout ! Commencez à utiliser l'application. Vous pouvez trouver des projets intéressants sur notre [page des dapps](/apps/#explore).
+6. C'est tout ! Commencez à utiliser l'application. Vous pouvez trouver des projets intéressants sur notre [page des dapps](/apps/).
    <br />
 
 <Alert variant="update">

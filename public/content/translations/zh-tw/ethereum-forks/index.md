@@ -1,6 +1,6 @@
 ---
-title: 所有以太坊分叉時間表（2014 年至今）
-description: 以太坊區塊鏈的歷史，包含重要里程碑、版本發佈與分叉。
+title: "所有以太坊分叉時間表（2014 年至今）"
+description: "以太坊區塊鏈的歷史，包含重要里程碑、版本發佈與分叉。"
 lang: zh-tw
 sidebarDepth: 1
 authors: ["尼克索"]
@@ -86,15 +86,15 @@ authors: ["尼克索"]
 
 [更多關於富薩卡的資訊](/roadmap/fusaka/)
 
-### Prague-Electra (「佩克特拉」) {#pectra}
+### 布拉格-Electra (「佩克特拉」) {#pectra}
 
 <NetworkUpgradeSummary name="pectra" />
 
-Prague-Electra (「佩克特拉」) 升級包含了對以太坊協定的幾項改進，旨在提升所有使用者、第二層 (L2) 網路、質押者和節點營運者的體驗。
+布拉格-Electra (「佩克特拉」) 升級包含了對以太坊協定的幾項改進，旨在提升所有使用者、第二層 (L2) 網路、質押者與節點營運商的體驗。
 
-質押功能得到了升級，引入了複利驗證者帳戶，並透過執行提款地址改善了對質押資金的控制。EIP-7251 將單一驗證者的最大有效餘額增加到 2048，提高了質押者的資金效率。EIP-7002 允許執行帳戶安全地觸發驗證者操作，包括退出或提取部分資金，從而改善了 ETH 質押者的體驗，同時有助於加強節點營運者的當責性。
+質押功能獲得了升級，具備複利驗證者帳戶，並透過執行提款地址改善了對質押資金的控制。EIP-7251 將單一驗證者的最大有效餘額增加至 2048，提高了質押者的資金效率。EIP-7002 允許執行帳戶安全地觸發驗證者操作，包括退出或提取部分資金，從而改善了 ETH 質押者的體驗，同時有助於加強節點營運商的問責制。
 
-升級的其他部分則著重於改善一般使用者的體驗。EIP-7702 為一般的非智能合約帳戶 ([EOA](/glossary/#eoa)) 帶來了執行類似智能合約程式碼的能力。這為傳統的以太坊帳戶解鎖了無限的新功能，例如交易批次處理、燃料贊助、替代身分驗證、可程式化支出控制、帳戶復原機制等。
+升級的其他部分則著重於改善一般使用者的體驗。EIP-7702 為一般非智能合約帳戶（[外部擁有帳戶 (EOA)](/glossary/#eoa)）帶來了執行類似智能合約程式碼的能力。這為傳統以太坊帳戶解鎖了無限的新功能，例如交易批次處理、燃料贊助、替代身分驗證、可程式化支出控制、帳戶復原機制等。
 
 <ExpandableCard title="佩克特拉 EIP" contentPreview="包含在此次升級中的官方改進。">
 
@@ -104,14 +104,14 @@ Prague-Electra (「佩克特拉」) 升級包含了對以太坊協定的幾項�
   <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a> - <em>設定 EOA 帳戶程式碼</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7691">EIP-7691</a> - <em>增加資料塊吞吐量</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7623">EIP-7623</a> - <em>增加呼叫資料成本</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>將資料塊排程新增至執行層設定檔</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7840">EIP-7840</a> - <em>將資料塊排程新增至執行層 (EL) 設定檔</em></li>
 </ul>
 
 更好的質押體驗：
 
 <ul>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a> - <em>增加 <code>MAX_EFFECTIVE_BALANCE</code></em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>執行層可觸發退出</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-7002">EIP-7002</a> - <em>執行層可觸發的退出</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-7685">EIP-7685</a> - <em>通用執行層請求</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-6110">EIP-6110</a> - <em>在鏈上提供驗證者存款</em></li>
 </ul>
@@ -126,13 +126,11 @@ Prague-Electra (「佩克特拉」) 升級包含了對以太坊協定的幾項�
 
 </ExpandableCard>
 
-- [Pectra.wtf](https://pectra.wtf)
 - [佩克特拉將如何提升質押體驗](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [閱讀 Electra 升級規格](https://github.com/ethereum/consensus-specs/tree/master/specs/electra/)
-- [Prague-Electra (「佩克特拉」) 常見問題](/roadmap/pectra/)
+- [布拉格-Electra (「佩克特拉」) 常見問題](/roadmap/pectra/)
 
 <Divider />
-
 ## 2024 {#2024}
 
 ### 坎昆-Deneb ("Dencun") {#dencun}
@@ -161,7 +159,7 @@ Prague-Electra (「佩克特拉」) 升級包含了對以太坊協定的幾項�
 - [第二層 (L2) 匯總](/layer-2/)
 - [原始 Danksharding](/roadmap/scaling/#proto-danksharding)
 - [丹克分片](/roadmap/danksharding/)
-- [閱讀坎昆升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [閱讀坎昆升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Deneb 摘要 {#deneb-summary}
 
@@ -210,7 +208,7 @@ EIP-7514 透過將驗證者加入網路的「流動」率限制為每個紀元�
 
 </ExpandableCard>
 
-- [閱讀上海升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [閱讀上海升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella 摘要 {#capella-summary}
 
@@ -235,7 +233,7 @@ Capella 升級是共識層（信標鏈）的第三次重大升級，並啟用了
 
 巴黎升級是由工作量證明 (PoW) 區塊鏈超過 58750000000000000000000 的[終端總難度](/glossary/#terminal-total-difficulty)所觸發。這發生在 2022 年 9 月 15 日的第 15537393 個區塊，並在下一個區塊觸發了巴黎升級。巴黎升級是[合併](/roadmap/merge/)過渡——其主要特徵是關閉[工作量證明 (PoW)](/developers/docs/consensus-mechanisms/pow)挖礦演算法及相關的共識邏輯，並改為啟用[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)。巴黎升級本身是對[執行用戶端](/developers/docs/nodes-and-clients/#execution-clients)的升級（相當於共識層上的 Bellatrix 升級），使它們能夠接收來自其連接的[共識用戶端](/developers/docs/nodes-and-clients/#consensus-clients)的指令。這需要啟用一組新的內部 API 方法，統稱為[引擎 API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)。這可以說是以太坊歷史上自[霍姆斯特德](#homestead)以來最重要的升級！
 
-- [閱讀巴黎升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [閱讀巴黎升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="巴黎 EIP" contentPreview="包含在此次升級中的官方改進。">
 
@@ -327,7 +325,7 @@ Altair 是第一個具有確切推出時間的重大網路升級。在此之前�
 
 #### 摘要 {#london-summary}
 
-倫敦升級引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易手續費市場，並改變了 Gas 退款的處理方式以及[冰河時期](/glossary/#ice-age)的時程。
+倫敦升級引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易手續費市場，並改變了 Gas 退款的處理方式以及[冰河時期](/glossary/#difficulty-bomb)的時程。
 
 #### 什麼是倫敦升級 / EIP-1559？ {#eip-1559}
 
@@ -343,7 +341,7 @@ Altair 是第一個具有確切推出時間的重大網路升級。在此之前�
 
 這部影片解釋了 EIP-1559 及其帶來的好處：[EIP-1559 解釋](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [您是去中心化應用程式 (dapp) 開發者嗎？請務必升級您的函式庫和工具。](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [您是去中心化應用程式 (dapp) 開發者嗎？請務必升級您的函式庫和工具。](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [閱讀以太坊基金會公告](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [閱讀 Ethereum Cat Herders 的解釋文章](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

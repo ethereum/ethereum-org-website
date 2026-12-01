@@ -1,6 +1,6 @@
 ---
-title: 如何兌換代幣
-description: 關於如何在以太坊上兌換代幣的指南。
+title: "如何兌換代幣"
+description: "在以太坊上兌換代幣的逐步指南：將您的錢包連接到去中心化交易所，檢查費用和滑價，並確認交易。"
 lang: zh-tw
 ---
 
@@ -27,19 +27,19 @@ lang: zh-tw
 ## 2. 選擇您想要兌換的代幣對 {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 例如，ETH 和 DAI。請確保您擁有這兩種代幣中其中一種的資金。
-![Common interface for swapping](./swap1.png)
+![常見的兌換介面](./swap1.png)
 
 ## 3. 輸入您想要交易的代幣數量並點擊兌換 {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 交易所將自動計算您會獲得多少代幣。
 
-![Common interface for swapping](./swap2.png)
+![常見的兌換介面](./swap2.png)
 
 ## 4. 確認交易 {#4-confirm-the-transaction}
 
 檢查交易的詳細資訊。確認匯率和任何其他費用，以避免出現不愉快的意外。
 
-![Common interface for reviewing the transaction](./swap3.png)
+![常見的檢閱交易介面](./swap3.png)
 
 ## 5. 等待交易處理完成 {#5-wait-for-the-transaction-to-be-processed}
 

@@ -53,12 +53,13 @@ lang: ar
 
 ## الإضافات والملحقات {#plugins-extensions}
 
-- [<span dir="ltr">solidity</span>](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - لغة Solidity لإيثيريوم على <span dir="ltr">Visual Studio Code</span>
-- [Solidity + Hardhat لـ <span dir="ltr">VS Code</span>](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - دعم Solidity وHardhat من فريق Hardhat
-- [<span dir="ltr">Prettier Solidity</span>](https://github.com/prettier-solidity/prettier-plugin-solidity) - منسق أكواد باستخدام <span dir="ltr">prettier</span>
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - لغة Solidity لإيثيريوم لبيئة <span dir="ltr">Visual Studio Code</span>
+- [<span dir="ltr">Solidity + Hardhat for VS Code</span>](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - دعم Solidity وHardhat من فريق Hardhat
+- [<span dir="ltr">Prettier Solidity</span>](https://github.com/prettier-solidity/prettier-plugin-solidity) - منسق أكواد باستخدام prettier
+- [<span dir="ltr">Solidity Language Server</span>](https://github.com/asyncswap/solidity-language-server) - خادم لغة Solidity سريع مدعوم بواسطة solc وFoundry
 
 ## قراءة إضافية {#further-reading}
 
-- [بيئات التطوير المتكاملة لإيثيريوم](https://www.alchemy.com/list-of/web3-ides-on-ethereum) _- قائمة Alchemy لبيئات التطوير المتكاملة لإيثيريوم_
+- [بيئات التطوير المتكاملة لإيثيريوم](https://www.alchemy.com/dapps/list-of/solidity-developer-tools-on-ethereum) _- قائمة Alchemy لبيئات التطوير المتكاملة لإيثيريوم_
 
 _هل تعرف موردًا مجتمعيًا ساعدك؟ قم بتعديل هذه الصفحة وأضفه!_

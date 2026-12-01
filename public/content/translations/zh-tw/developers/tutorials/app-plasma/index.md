@@ -1,34 +1,39 @@
 ---
-title: "撰寫一個保護隱私的特定應用程式電漿"
-description: "在本教學中，我們將建立一個用於存款的半機密銀行。該銀行是一個中心化元件；它知道每個使用者的餘額。然而，這些資訊並未儲存在鏈上。相反地，銀行會發布狀態的雜湊值。每次發生交易時，銀行都會發布新的雜湊值，以及一個零知識證明，證明它擁有一個已簽署的交易，該交易將雜湊狀態更改為新的狀態。閱讀本教學後，您不僅會了解如何使用零知識證明，還會了解為什麼要使用它們以及如何安全地進行操作。"
+title: "撰寫一個保護隱私的應用程式專屬電漿 (plasma)"
+description: "在本教學中，我們將建立一個半機密的存款銀行。該銀行是一個中心化元件；它知道每個使用者的餘額。然而，這些資訊並未儲存在鏈上。相反地，銀行會發布狀態的雜湊。每次發生交易時，銀行都會發布新的雜湊，以及一個零知識證明，證明它擁有一個已簽署的交易，該交易將雜湊狀態更改為新狀態。閱讀本教學後，您不僅會了解如何使用零知識證明，還會了解為什麼要使用它們以及如何安全地使用。"
 author: "奧里·波梅蘭茨"
-tags: ["零知識", "伺服器", "鏈下", "隱私"]
+tags:
+  - 零知識
+  - 伺服器
+  - 鏈下
+  - 隱私
 skill: advanced
-breadcrumb: "特定應用程式電漿"
+breadcrumb: "應用程式專屬電漿"
 lang: zh-tw
 published: 2025-10-15
 ---
+
 ## 簡介 {#introduction}
 
-與[匯總](/developers/docs/scaling/zk-rollups/)相反，[電漿](/developers/docs/scaling/plasma)使用以太坊主網來確保完整性，但不保證可用性。在本文中，我們將撰寫一個行為類似於電漿的應用程式，由以太坊保證完整性（沒有未經授權的更改），但不保證可用性（中心化元件可能會停機並使整個系統癱瘓）。
+與[匯總 (rollups)](/developers/docs/scaling/zk-rollups/)相反，[電漿 (plasmas)](/developers/docs/scaling/plasma)使用以太坊主網來確保完整性，但不保證可用性。在本文中，我們將撰寫一個行為類似電漿的應用程式，由以太坊保證完整性（沒有未經授權的更改），但不保證可用性（中心化元件可能會停機並使整個系統癱瘓）。
 
-我們在此撰寫的應用程式是一個保護隱私的銀行。不同的地址擁有帶有餘額的帳戶，並且它們可以將資金（ETH）發送給其他帳戶。銀行會發布狀態（帳戶及其餘額）和交易的雜湊值，但將實際餘額保留在鏈下，以保持其隱私。
+我們在此撰寫的應用程式是一個保護隱私的銀行。不同的地址擁有帶有餘額的帳戶，並且可以將資金 (ETH) 發送到其他帳戶。銀行會發布狀態（帳戶及其餘額）和交易的雜湊，但將實際餘額保留在鏈下，以保持其隱私。
 
 ## 設計 {#design}
 
-這不是一個可用於生產環境的系統，而是一個教學工具。因此，在編寫時採用了幾個簡化的假設。
+這不是一個可用於生產環境的系統，而是一個教學工具。因此，它的編寫基於幾個簡化的假設。
 
-- 固定的帳戶池。帳戶數量是特定的，且每個帳戶屬於一個預先決定的地址。這使得系統簡單得多，因為在零知識證明中很難處理可變大小的資料結構。對於可用於生產環境的系統，我們可以使用 [默克爾根](/developers/tutorials/merkle-proofs-for-offline-data-integrity/) 作為狀態雜湊，並為所需的餘額提供默克爾證明。
+- 固定的帳戶池。有特定數量的帳戶，每個帳戶屬於一個預定的地址。這使得系統簡單得多，因為在零知識證明中很難處理可變大小的資料結構。對於可用於生產環境的系統，我們可以使用[默克爾根](/developers/tutorials/merkle-proofs-for-offline-data-integrity/)作為狀態雜湊，並為所需的餘額提供默克爾證明。
 
-- 記憶體儲存。在生產系統上，我們需要將所有帳戶餘額寫入磁碟，以便在重新啟動時保留它們。在這裡，如果資訊直接遺失也沒關係。
+- 記憶體儲存。在生產系統上，我們需要將所有帳戶餘額寫入磁碟，以便在重新啟動時保留它們。在這裡，如果資訊遺失也沒關係。
 
-- 僅限轉帳。生產系統需要一種將資產存入銀行並提取的方法。但這裡的目的只是為了說明概念，因此這家銀行僅限於轉帳。
+- 僅限轉帳。生產系統需要一種將資產存入銀行並提取的方法。但這裡的目的只是為了說明概念，因此該銀行僅限於轉帳。
 
 ### 零知識證明 {#zero-knowledge-proofs}
 
-從根本上來說，零知識證明表明證明者知道某些資料 _Data<sub>private</sub>_，使得某些公開資料 _Data<sub>public</sub>_ 與 _Data<sub>private</sub>_ 之間存在某種關係 _Relationship_。驗證者知道 _Relationship_ 和 _Data<sub>public</sub>_。
+在基本層面上，零知識證明顯示證明者知道某些資料 _Data<sub>private</sub>_，使得某些公開資料 _Data<sub>public</sub>_ 和 _Data<sub>private</sub>_ 之間存在關係 _Relationship_。驗證者知道 _Relationship_ 和 _Data<sub>public</sub>_。
 
-為了保護隱私，我們需要狀態和交易保持私密。但為了確保完整性，我們需要狀態的 [密碼學雜湊](https://en.wikipedia.org/wiki/Cryptographic_hash_function) 是公開的。為了向提交交易的人證明這些交易確實發生了，我們還需要發布交易雜湊值。
+為了保護隱私，我們需要狀態和交易是私密的。但為了確保完整性，我們需要狀態的[密碼學雜湊](https://en.wikipedia.org/wiki/Cryptographic_hash_function)是公開的。為了向提交交易的人證明這些交易確實發生了，我們還需要發布交易雜湊值。
 
 在大多數情況下，_Data<sub>private</sub>_ 是零知識證明程式的輸入，而 _Data<sub>public</sub>_ 是輸出。
 
@@ -37,10 +42,10 @@ _Data<sub>private</sub>_ 中的這些欄位：
 - _State<sub>n</sub>_，舊狀態
 - _State<sub>n+1</sub>_，新狀態
 - _Transaction_，將舊狀態更改為新狀態的交易。此交易需要包含以下欄位：
-  - 接收轉帳的 _目標地址_
-  - 正在轉帳的 _金額_
-  - _隨機數_，以確保每筆交易只能被處理一次。
-    來源地址不需要包含在交易中，因為它可以從簽章中還原。
+  - 接收轉帳的_目標地址_
+  - 轉帳_金額_
+  - _隨機數_，以確保每筆交易只能處理一次。
+    來源地址不需要在交易中，因為它可以從簽章中恢復。
 - _Signature_，授權執行交易的簽章。在我們的案例中，唯一被授權執行交易的地址是來源地址。由於我們的零知識系統的運作方式，除了以太坊簽章之外，我們還需要帳戶的公鑰。
 
 這些是 _Data<sub>public</sub>_ 中的欄位：
@@ -49,39 +54,39 @@ _Data<sub>private</sub>_ 中的這些欄位：
 - _Hash(State<sub>n+1</sub>)_ 新狀態的雜湊
 - _Hash(Transaction)_ 將狀態從 _State<sub>n</sub>_ 更改為 _State<sub>n+1</sub>_ 的交易雜湊值。
 
-該關係會檢查幾個條件：
+該關係檢查幾個條件：
 
 - 公開雜湊確實是私密欄位的正確雜湊。
 - 將交易應用於舊狀態時，會產生新狀態。
 - 簽章來自交易的來源地址。
 
-由於密碼學雜湊函數的特性，證明這些條件就足以確保完整性。
+由於密碼學雜湊函數的特性，證明這些條件足以確保完整性。
 
 ### 資料結構 {#data-structures}
 
-主要的資料結構是伺服器所持有的狀態。對於每個帳戶，伺服器會追蹤帳戶餘額和一個 [隨機數](https://en.wikipedia.org/wiki/Cryptographic_nonce)，用於防止 [重放攻擊](https://en.wikipedia.org/wiki/Replay_attack)。
+主要的資料結構是伺服器持有的狀態。對於每個帳戶，伺服器會追蹤帳戶餘額和一個[隨機數](https://en.wikipedia.org/wiki/Cryptographic_nonce)，用於防止[重放攻擊](https://en.wikipedia.org/wiki/Replay_attack)。
 
 ### 元件 {#components}
 
-此系統需要兩個元件：
+該系統需要兩個元件：
 
-- _伺服器_，負責接收交易、處理交易，並將雜湊連同零知識證明發布到鏈上。
-- _智能合約_，負責儲存雜湊並驗證零知識證明，以確保狀態轉換是合法的。
+- 接收交易、處理交易並將雜湊連同零知識證明發布到鏈上的_伺服器_。
+- 儲存雜湊並驗證零知識證明以確保狀態轉換合法的_智能合約_。
 
 ### 資料與控制流程 {#flows}
 
-這些是各個元件之間進行通訊以從一個帳戶轉帳到另一個帳戶的方式。
+這些是各個元件進行通訊以從一個帳戶轉帳到另一個帳戶的方式。
 
-1. 網頁瀏覽器提交一筆已簽署的交易，要求從簽署者的帳戶轉帳到另一個不同的帳戶。
+1. 網頁瀏覽器提交已簽署的交易，要求從簽署者的帳戶轉帳到不同的帳戶。
 
-2. 伺服器驗證該交易是否有效：
+2. 伺服器驗證交易是否有效：
 
-   - 簽署者在銀行中有一個餘額充足的帳戶。
-   - 接收者在銀行中有一個帳戶。
+   - 簽署者在銀行擁有帳戶且餘額充足。
+   - 接收者在銀行擁有帳戶。
 
-3. 伺服器透過從簽署者的餘額中減去轉帳金額，並將其加到接收者的餘額中，來計算新狀態。
+3. 伺服器透過從簽署者的餘額中減去轉帳金額並將其加到接收者的餘額中來計算新狀態。
 
-4. 伺服器計算一個零知識證明，證明該狀態變更是有效的。
+4. 伺服器計算一個零知識證明，證明狀態變更是有效的。
 
 5. 伺服器向以太坊提交一筆交易，其中包含：
 
@@ -91,35 +96,44 @@ _Data<sub>private</sub>_ 中的這些欄位：
 
 6. 智能合約驗證零知識證明。
 
-7. 如果零知識證明驗證通過，智能合約會執行以下操作：
+7. 如果零知識證明驗證通過，智能合約將執行以下操作：
    - 將當前狀態雜湊更新為新狀態雜湊
-   - 發出一個包含新狀態雜湊和交易雜湊值的日誌條目
+   - 發出包含新狀態雜湊和交易雜湊值的日誌條目
 
 ### 工具 {#tools}
 
-對於客戶端程式碼，我們將使用 [Vite](https://vite.dev/)、[React](https://react.dev/)、[Viem](https://viem.sh/) 和 [Wagmi](https://wagmi.sh/)。這些是業界標準的工具；如果您對它們不熟悉，可以使用 [本教學](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/)。
+對於客戶端程式碼，我們將使用 [Vite](https://vite.dev/)、[React](https://react.dev/)、[Viem](https://viem.sh/) 和 [Wagmi](https://wagmi.sh/)。這些是業界標準的工具；如果您對它們不熟悉，可以使用[本教學](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/)。
 
-伺服器的大部分程式碼是使用 [Node](https://nodejs.org/en) 以 JavaScript 編寫的。零知識部分是以 [Noir](https://noir-lang.org/) 編寫的。我們需要 `1.0.0-beta.10` 版本，因此在您 [按照指示安裝 Noir](https://noir-lang.org/docs/getting_started/quick_start) 之後，請執行：
+伺服器的大部分程式碼是使用 [Node](https://nodejs.org/en) 以 JavaScript 編寫的。零知識部分則以 [Noir](https://noir-lang.org/) 編寫。我們需要 `1.0.0-beta.10` 版本，因此在您[按照指示安裝 Noir](https://noir-lang.org/docs/getting_started/quick_start) 後，請執行：
 
-```
+```sh
 noirup -v 1.0.0-beta.10
 ```
 
-我們使用的區塊鏈是 `anvil`，這是一個本地測試區塊鏈，也是 [Foundry](https://getfoundry.sh/introduction/installation) 的一部分。
+為了建立可以在鏈上驗證的證明（在第 3 階段），我們還需要 [Barretenberg](https://barretenberg.aztec.network/docs/getting_started) (`bb`)，即證明後端，其版本必須與此 Noir 版本相符。安裝 `bbup`（Barretenberg 安裝程式），然後使用它來安裝 `bb` 的 `0.87.0` 版本（如果找不到 `bbup`，請開啟新的終端機，以便更新後的 `PATH` 生效）：
+
+```sh
+curl -L https://raw.githubusercontent.com/AztecProtocol/aztec-packages/refs/heads/next/barretenberg/bbup/install | bash
+bbup -v 0.87.0
+```
+
+本教學已使用 `nargo` 1.0.0-beta.10、`bb` 0.87.0 以及（在伺服器中）`@noir-lang/noir_js` 1.0.0-beta.11 進行測試。請勿使用較新的版本：Noir 程式碼無法使用目前的 1.0 候選版本進行編譯，且目前版本的 `bb` 無法讀取由 `nargo` 1.0.0-beta.10 編譯的電路，並且不再接受 `--oracle_hash` 標誌。
+
+我們使用的區塊鏈是 `anvil`，這是一個本地測試區塊鏈，屬於 [Foundry](https://getfoundry.sh/introduction/installation) 的一部分。
 
 ## 實作 {#implementation}
 
-因為這是一個複雜的系統，我們將分階段實作。
+因為這是一個複雜的系統，我們將分階段實作它。
 
 ### 第 1 階段 - 手動零知識 {#stage-1}
 
-在第一階段，我們將在瀏覽器中簽署一筆交易，然後手動將資訊提供給零知識證明。零知識程式碼預期在 `server/noir/Prover.toml` 中取得該資訊（文件請見[此處](https://noir-lang.org/docs/getting_started/project_breakdown#provertoml-1)）。
+在第一階段，我們將在瀏覽器中簽署一筆交易，然後手動將資訊提供給零知識證明。零知識程式碼預期在 `server/noir/Prover.toml` 中獲取該資訊（文件在[這裡](https://noir-lang.org/docs/getting_started/project_breakdown#provertoml-1)）。
 
 要查看實際運作情況：
 
-1. 確保你已安裝 [Node](https://nodejs.org/en/download) 和 [Noir](https://noir-lang.org/install)。最好將它們安裝在 UNIX 系統上，例如 macOS、Linux 或 [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)。
+1. 確保您已安裝 [Node](https://nodejs.org/en/download) 和 [Noir](https://noir-lang.org/docs/installation)。最好將它們安裝在 UNIX 系統上，例如 macOS、Linux 或 [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)。
 
-2. 下載第 1 階段的程式碼並啟動網頁伺服器以提供客戶端程式碼。
+2. 下載第 1 階段程式碼並啟動網頁伺服器以提供客戶端程式碼。
 
    ```sh
    git clone https://github.com/qbzzt/250911-zk-bank.git -b 01-manual-zk
@@ -129,21 +143,21 @@ noirup -v 1.0.0-beta.10
    npm run dev
    ```
 
-   這裡需要網頁伺服器的原因是，為了防止某些類型的詐欺，許多錢包（例如梅塔馬斯克）不接受直接從磁碟提供的檔案
+   這裡需要網頁伺服器的原因是，為了防止某些類型的詐欺，許多錢包（例如梅塔馬斯克 (MetaMask)）不接受直接從磁碟提供的檔案
 
 3. 開啟帶有錢包的瀏覽器。
 
-4. 在錢包中，輸入新的密碼短語。請注意，這將刪除你現有的密碼短語，因此_請確保你已備份_。
+4. 在錢包中，輸入新的助記詞。請注意，這將刪除您現有的助記詞，因此_請確保您有備份_。
 
-   密碼短語為 `test test test test test test test test test test test junk`，這是 anvil 的預設測試密碼短語。
+   助記詞是 `test test test test test test test test test test test junk`，這是 anvil 的預設測試助記詞。
 
 5. 瀏覽至[客戶端程式碼](http://localhost:5173/)。
 
-6. 連接至錢包並選擇你的目標帳戶與金額。
+6. 連接到錢包並選擇您的目標帳戶和金額。
 
-7. 點擊 **Sign** 並簽署交易。
+7. 點擊 **Sign**（簽署）並簽署交易。
 
-8. 在 **Prover.toml** 標題下，你會找到文字。將 `server/noir/Prover.toml` 替換為該文字。
+8. 在 **Prover.toml** 標題下，您會找到文字。將 `server/noir/Prover.toml` 替換為該文字。
 
 9. 執行零知識證明。
 
@@ -154,15 +168,15 @@ noirup -v 1.0.0-beta.10
 
    輸出應類似於
 
-      ```
-ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
+   ```
+   ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
 
    [zkBank] Circuit witness successfully solved
    [zkBank] Witness saved to target/zkBank.gz
    [zkBank] Circuit output: (0x199aa62af8c1d562a6ec96e66347bf3240ab2afb5d022c895e6bf6a5e617167b, 0x0cfc0a67cb7308e4e9b254026b54204e34f6c8b041be207e64c5db77d95dd82d, 0x450cf9da6e180d6159290554ae3d8787, 0x6d8bc5a15b9037e52fb59b6b98722a85)
-      ```
+   ```
 
-10. 將最後兩個值與你在網頁瀏覽器上看到的雜湊進行比較，以查看訊息是否被正確雜湊。
+10. 將最後兩個值與您在網頁瀏覽器上看到的雜湊進行比較，以查看訊息是否被正確雜湊。
 
 #### `server/noir/Prover.toml` {#server-noir-prover-toml}
 
@@ -172,9 +186,9 @@ ori@CryptoDocGuy:~/noir/250911-zk-bank/server/noir$ nargo execute
 message="send 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 500 finney (milliEth) 0                             "
 ```
 
-訊息採用純文字格式，這使得使用者易於理解（在簽署時這是必要的），也便於 Noir 程式碼進行解析。金額以芬尼為單位報價，一方面可以實現小數轉帳，另一方面也易於閱讀。最後一個數字是[隨機數](https://en.wikipedia.org/wiki/Cryptographic_nonce)。
+訊息採用文字格式，這使得使用者易於理解（在簽署時這是必要的），也便於 Noir 程式碼解析。金額以芬尼為單位報價，一方面可以實現小數轉帳，另一方面也易於閱讀。最後一個數字是[隨機數](https://en.wikipedia.org/wiki/Cryptographic_nonce)。
 
-字串長度為 100 個字元。零知識證明無法很好地處理可變大小的資料，因此通常需要對資料進行填充。
+字串長度為 100 個字元。零知識證明無法很好地處理可變大小的資料，因此通常需要填充資料。
 
 ```toml
 pubKeyX=["0x83",...,"0x75"]
@@ -196,19 +210,19 @@ balance=100_000
 nonce=0
 ```
 
-這是指定結構陣列的方法。對於每個條目，我們指定地址、餘額（以 milliETH 即[芬尼](https://cryptovalleyjournal.com/glossary/finney/)為單位）以及下一個隨機數值。
+這是指定結構陣列的方法。對於每個條目，我們指定地址、餘額（以 milliETH，即[芬尼](https://cryptovalleyjournal.com/glossary/finney/)為單位）以及下一個隨機數值。
 
 #### `client/src/Transfer.tsx` {#client-src-transfer-tsx}
 
 [此檔案](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/client/src/Transfer.tsx)實作了客戶端處理並產生 `server/noir/Prover.toml` 檔案（包含零知識參數的檔案）。
 
-以下是較有趣部分的說明。
+以下是較有趣部分的解釋。
 
 ```tsx
 export default attrs =>  {
 ```
 
-此函數建立了 `Transfer` React 元件，其他檔案可以匯入該元件。
+此函數建立 `Transfer` React 元件，其他檔案可以匯入該元件。
 
 ```tsx
   const accounts = [
@@ -220,7 +234,7 @@ export default attrs =>  {
   ]
 ```
 
-這些是帳戶地址，由 `test ... test junk` 密碼短語建立的地址。如果你想使用自己的地址，只需修改此定義即可。
+這些是帳戶地址，由 `test ... test junk` 助記詞建立的地址。如果您想使用自己的地址，只需修改此定義即可。
 
 ```tsx
   const account = useAccount()
@@ -229,19 +243,19 @@ export default attrs =>  {
   })
 ```
 
-這些 [Wagmi hooks](https://wagmi.sh/react/api/hooks) 讓我們能夠存取 [viem](https://viem.sh/) 函式庫和錢包。
+這些 [Wagmi hooks](https://wagmi.sh/react/api/hooks) 讓我們可以存取 [viem](https://viem.sh/) 函式庫和錢包。
 
 ```tsx
   const message = `send ${toAccount} ${ethAmount*1000} finney (milliEth) ${nonce}`.padEnd(100, " ")
 ```
 
-這是訊息，用空格填充。每當 [`useState`](https://react.dev/reference/react/useState) 變數之一發生變化時，元件就會重新繪製並更新 `message`。
+這是用空格填充的訊息。每次其中一個 [`useState`](https://react.dev/reference/react/useState) 變數發生變化時，元件都會重新繪製並更新 `message`。
 
 ```tsx
   const sign = async () => {
 ```
 
-當使用者點擊 **Sign** 按鈕時會呼叫此函數。訊息會自動更新，但簽章需要使用者在錢包中批准，除非必要，否則我們不想要求批准。
+當使用者點擊 **Sign**（簽署）按鈕時，會呼叫此函數。訊息會自動更新，但簽章需要使用者在錢包中批准，除非必要，否則我們不想要求批准。
 
 ```tsx
     const signature = await wallet.signMessage({
@@ -265,7 +279,7 @@ export default attrs =>  {
     })
 ```
 
-[取得公鑰](https://viem.sh/docs/utilities/recoverPublicKey)。這是 [Noir `ecrecover`](https://github.com/colinnielsen/ecrecover-noir) 函數所要求的。
+[取得公鑰](https://viem.sh/docs/utilities/recoverPublicKey)。這是 [Noir `ecrecover`](https://github.com/colinnielsen/ecrecover-noir) 函數所必需的。
 
 ```tsx
     setSignature(signature)
@@ -288,9 +302,9 @@ pubKeyX=${hexToArray(pubKey.slice(4,4+2*32))}
 pubKeyY=${hexToArray(pubKey.slice(4+2*32))}
 ```
 
-Viem 以 65 位元組的十六進位字串形式向我們提供公鑰。第一個位元組是 `0x04`，這是一個版本標記。接下來是 32 位元組的公鑰 `x`，然後是 32 位元組的公鑰 `y`。
+Viem 將公鑰作為 65 位元組的十六進位字串提供給我們。第一個位元組是 `0x04`，一個版本標記。接下來是公鑰 `x` 的 32 個位元組，然後是公鑰 `y` 的 32 個位元組。
 
-然而，Noir 預期以兩個位元組陣列的形式取得此資訊，一個用於 `x`，另一個用於 `y`。在客戶端這裡解析它比作為零知識證明的一部分更容易。
+然而，Noir 預期將此資訊作為兩個位元組陣列獲取，一個用於 `x`，一個用於 `y`。在客戶端這裡解析它比作為零知識證明的一部分更容易。
 
 請注意，這通常是零知識中的良好實踐。零知識證明內部的程式碼成本很高，因此任何可以在零知識證明外部完成的處理_都應該_在零知識證明外部完成。
 
@@ -298,7 +312,7 @@ Viem 以 65 位元組的十六進位字串形式向我們提供公鑰。第一�
 signature=${hexToArray(signature.slice(2,-2))}
 ```
 
-簽章也以 65 位元組的十六進位字串形式提供。然而，最後一個位元組僅用於恢復公鑰。由於公鑰已經提供給 Noir 程式碼，我們不需要它來驗證簽章，且 Noir 程式碼也不要求它。
+簽章也作為 65 位元組的十六進位字串提供。然而，最後一個位元組僅用於恢復公鑰。由於公鑰已經提供給 Noir 程式碼，我們不需要它來驗證簽章，而且 Noir 程式碼也不需要它。
 
 ```tsx
 ${accounts.map(accountInProverToml).reduce((a,b) => a+b, "")}
@@ -316,7 +330,7 @@ ${accounts.map(accountInProverToml).reduce((a,b) => a+b, "")}
         <h2>Transfer</h2>
 ```
 
-這是元件的 HTML（更準確地說，是 [JSX](https://react.dev/learn/writing-markup-with-jsx)）格式。
+這是元件的 HTML（更準確地說是 [JSX](https://react.dev/learn/writing-markup-with-jsx)）格式。
 
 #### `server/noir/src/main.nr` {#server-noir-src-main-nr}
 
@@ -353,7 +367,7 @@ global FLAT_ACCOUNT_FIELDS : u32 = 2;
 global MESSAGE_LENGTH : u32 = 100;
 ```
 
-如上所述，訊息長度是固定的。它在此處指定。
+如上所述，訊息長度是固定的。它在這裡指定。
 
 ```
 global ASCII_MESSAGE_LENGTH : [u8; 3] = [0x31, 0x30, 0x30];
@@ -390,41 +404,41 @@ fn flatten_account(account: Account) -> [Field; FLAT_ACCOUNT_FIELDS] {
 函數定義。參數是 `Account` 資訊。結果是一個 `Field` 變數陣列，其長度為 `FLAT_ACCOUNT_FIELDS`
 
 ```
-let flat = [
+    let flat = [
         account.address,
         ((account.balance << 32) + account.nonce.into()).into(),
     ];
 ```
 
-陣列中的第一個值是帳戶地址。第二個值包含餘額和隨機數。`.into()` 呼叫將數字變更為其所需的資料類型。`account.nonce` 是一個 `u32` 值，但要將其加到 `account.balance << 32`（一個 `u128` 值）中，它必須是一個 `u128`。這就是第一個 `.into()` 的作用。第二個呼叫將 `u128` 結果轉換為 `Field`，以便它適合放入陣列中。
+陣列中的第一個值是帳戶地址。第二個值包含餘額和隨機數。`.into()` 呼叫將數字轉換為其所需的資料類型。`account.nonce` 是一個 `u32` 值，但要將其加到 `account.balance << 32`（一個 `u128` 值）中，它必須是一個 `u128`。這就是第一個 `.into()` 的作用。第二個將 `u128` 結果轉換為 `Field`，以便它能放入陣列中。
 
 ```
-flat
+    flat
 }
 ```
 
-在 Noir 中，函數只能在最後回傳一個值（沒有提前回傳）。要指定回傳值，你需要在函數的右括號之前對其進行求值。
+在 Noir 中，函數只能在最後回傳一個值（沒有提早回傳）。要指定回傳值，您需要在函數的右括號之前對其進行求值。
 
 ```
 fn flatten_accounts(accounts: [Account; ACCOUNT_NUMBER]) -> [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] {
 ```
 
-此函數將帳戶陣列轉換為 `Field` 陣列，該陣列可用作 Petersen 雜湊的輸入。
+此函數將帳戶陣列轉換為 `Field` 陣列，該陣列可用作 Pedersen 雜湊的輸入。
 
 ```
-let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
+    let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
 ```
 
-這就是你指定可變變數（即_不是_常數）的方式。Noir 中的變數必須始終具有值，因此我們將此變數初始化為全零。
+這是指定可變變數（即_不是_常數）的方法。Noir 中的變數必須始終具有值，因此我們將此變數初始化為全零。
 
 ```
-for i in 0..ACCOUNT_NUMBER {
+    for i in 0..ACCOUNT_NUMBER {
 ```
 
-這是一個 `for` 迴圈。請注意，邊界是常數。Noir 迴圈必須在編譯時知道其邊界。原因是算術電路不支援流程控制。在處理 `for` 迴圈時，編譯器只是將其中的程式碼放置多次，每次迭代一次。
+這是一個 `for` 迴圈。請注意，邊界是常數。Noir 迴圈的邊界必須在編譯時已知。原因是算術電路不支援流程控制。在處理 `for` 迴圈時，編譯器只是將其中的程式碼放入多次，每次迭代一次。
 
 ```
-let fields = flatten_account(accounts[i]);
+        let fields = flatten_account(accounts[i]);
         for j in 0..FLAT_ACCOUNT_FIELDS {
             flat[i*FLAT_ACCOUNT_FIELDS + j] = fields[j];
         }
@@ -453,9 +467,9 @@ fn find_account(accounts: [Account; ACCOUNT_NUMBER], address: Field) -> u32 {
 
 此函數尋找具有特定地址的帳戶。在標準程式碼中，此函數的效率會非常低，因為即使找到了地址，它也會迭代所有帳戶。
 
-然而，在零知識證明中，沒有流程控制。如果我們需要檢查某個條件，我們必須每次都檢查它。
+然而，在零知識證明中，沒有流程控制。如果我們需要檢查一個條件，我們必須每次都檢查它。
 
-`if` 敘述也會發生類似的情況。上述迴圈中的 `if` 敘述被轉換為這些數學敘述。
+類似的情況也發生在 `if` 語句中。上述迴圈中的 `if` 語句被轉換為這些數學語句。
 
 _condition<sub>result</sub> = accounts[i].address == address_ // 如果它們相等則為 1，否則為 0
 
@@ -468,7 +482,7 @@ _account<sub>new</sub> = condition<sub>result</sub>\*i + (1-condition<sub>result
 }
 ```
 
-如果斷言為假，[`assert`](https://noir-lang.org/docs/dev/noir/concepts/assert) 函數會導致零知識證明崩潰。在這種情況下，如果我們找不到具有相關地址的帳戶。為了報告地址，我們使用[格式化字串](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings)。
+如果斷言為假，[`assert`](https://noir-lang.org/docs/language/assert) 函數會導致零知識證明崩潰。在這種情況下，如果我們找不到具有相關地址的帳戶。為了報告地址，我們使用[格式字串](https://noir-lang.org/docs/noir/concepts/data_types/strings#format-strings)。
 
 ```rust
 fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> [Account; ACCOUNT_NUMBER] {
@@ -484,7 +498,7 @@ fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> 
         (txn.from, txn.amount, txn.nonce, accounts[from].nonce);
 ```
 
-我們無法在 Noir 的格式化字串中存取結構元素，因此我們建立一個可用的副本。
+我們無法在 Noir 的格式字串中存取結構元素，因此我們建立一個可用的副本。
 
 ```rust
     assert (accounts[from].balance >= txn.amount,
@@ -494,7 +508,7 @@ fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> 
         f"Transaction has nonce {txnNonce}, but the account is expected to use {accountNonce}");
 ```
 
-這是兩個可能導致交易無效的條件。
+這兩個條件可能會使交易無效。
 
 ```rust
     let mut newAccounts = accounts;
@@ -507,13 +521,13 @@ fn apply_transfer_txn(accounts: [Account; ACCOUNT_NUMBER], txn: TransferTxn) -> 
 }
 ```
 
-建立新的帳戶陣列然後將其回傳。
+建立新的帳戶陣列，然後回傳它。
 
 ```rust
 fn readAddress(messageBytes: [u8; MESSAGE_LENGTH]) -> Field
 ```
 
-此函數從訊息中讀取地址。 
+此函數從訊息中讀取地址。
 
 ```rust
 {
@@ -522,7 +536,7 @@ fn readAddress(messageBytes: [u8; MESSAGE_LENGTH]) -> Field
     for i in 7..47 {
 ```
 
-地址長度始終為 20 位元組（即 40 個十六進位數字），並從第 7 個字元開始。
+地址長度始終為 20 個位元組（即 40 個十六進位數字），並從第 7 個字元開始。
 
 ```rust
         result *= 0x10;
@@ -543,7 +557,7 @@ fn readAddress(messageBytes: [u8; MESSAGE_LENGTH]) -> Field
 fn readAmountAndNonce(messageBytes: [u8; MESSAGE_LENGTH]) -> (u128, u32)
 ```
 
-從訊息中讀取金額和隨機數。 
+從訊息中讀取金額和隨機數。
 
 ```rust
 {
@@ -554,7 +568,7 @@ fn readAmountAndNonce(messageBytes: [u8; MESSAGE_LENGTH]) -> (u128, u32)
     let mut stillReadingNonce: bool = false;
 ```
 
-在訊息中，地址後的第一個數字是要轉帳的芬尼（即千分之一 ETH）金額。第二個數字是隨機數。它們之間的任何文字都會被忽略。
+在訊息中，地址後面的第一個數字是要轉帳的芬尼（即千分之一 ETH）金額。第二個數字是隨機數。它們之間的任何文字都會被忽略。
 
 ```rust
     for i in 48..MESSAGE_LENGTH {
@@ -565,7 +579,7 @@ fn readAmountAndNonce(messageBytes: [u8; MESSAGE_LENGTH]) -> (u128, u32)
                 amount = amount*10 + digit.into();
             }
 
-            if lookingForNonce {    // 我們剛剛找到了它
+            if lookingForNonce {    // 我們剛找到它
                 stillReadingNonce = true;
                 lookingForNonce = false;
             }
@@ -608,7 +622,7 @@ fn readTransferTxn(message: str<MESSAGE_LENGTH>) -> TransferTxn
 此函數將訊息轉換為位元組，然後將金額轉換為 `TransferTxn`。
 
 ```rust
-// 等同於 Viem 的 hashMessage
+// 相當於 Viem 的 hashMessage
 // https://viem.sh/docs/utilities/hashMessage#hashmessage
 fn hashMessage(message: str<MESSAGE_LENGTH>) -> [u8;32] {
 ```
@@ -690,7 +704,7 @@ fn hashMessage(message: str<MESSAGE_LENGTH>) -> [u8;32] {
     assert(MESSAGE_LENGTH < 1000, "Messages whose length is over three digits are not supported");
 ```
 
-處理長度最多為 999 的訊息，如果更大則失敗。我加入了這段程式碼，即使訊息長度是一個常數，因為這使得更改它變得更容易。在生產系統上，為了獲得更好的效能，你可能會直接假設 `MESSAGE_LENGTH` 不會改變。
+處理長度最多為 999 的訊息，如果大於該長度則失敗。我加入了這段程式碼，即使訊息長度是常數，因為這使得更改它變得更容易。在生產系統上，為了獲得更好的效能，您可能會假設 `MESSAGE_LENGTH` 不會改變。
 
 ```rust
     keccak256::keccak256(buffer, HASH_BUFFER_SIZE)
@@ -709,9 +723,9 @@ fn signatureToAddressAndHash(
 {
 ```
 
-此函數驗證簽章，這需要訊息雜湊。然後它向我們提供簽署它的地址和訊息雜湊。訊息雜湊以兩個 `Field` 值提供，因為在程式的其餘部分中，它們比位元組陣列更容易使用。
+此函數驗證簽章，這需要訊息雜湊。然後它為我們提供簽署它的地址和訊息雜湊。訊息雜湊以兩個 `Field` 值提供，因為在程式的其餘部分中，它們比位元組陣列更容易使用。
 
-我們需要使用兩個 `Field` 值，因為欄位計算是對一個大數字進行[模運算](https://en.wikipedia.org/wiki/Modulo)，但該數字通常小於 256 位元（否則很難在 EVM 中執行這些計算）。
+我們需要使用兩個 `Field` 值，因為欄位計算是對一個大數字進行[模除](https://en.wikipedia.org/wiki/Modulo)，但該數字通常小於 256 位元（否則很難在 EVM 中執行這些計算）。
 
 ```rust
     let hash = hashMessage(message);
@@ -724,7 +738,7 @@ fn signatureToAddressAndHash(
     }
 ```
 
-將 `hash1` 和 `hash2` 指定為可變變數，並逐位元組將雜湊寫入其中。
+將 `hash1` 和 `hash2` 指定為可變變數，並將雜湊逐個位元組寫入其中。
 
 ```rust
     (
@@ -733,7 +747,7 @@ fn signatureToAddressAndHash(
     
 這類似於 [Solidity 的 `ecrecover`](https://docs.soliditylang.org/en/v0.8.30/cheatsheet.html#mathematical-and-cryptographic-functions)，但有兩個重要的區別：
 
-- 如果簽章無效，呼叫將在 `assert` 處失敗，並且程式將中止。
+- 如果簽章無效，呼叫會使 `assert` 失敗，並且程式會中止。
 - 雖然可以從簽章和雜湊中恢復公鑰，但這是可以在外部完成的處理，因此不值得在零知識證明內部進行。如果有人試圖在這裡欺騙我們，簽章驗證將會失敗。
 
 ```rust
@@ -756,14 +770,14 @@ fn main(
     )
 ```
 
-最後，我們到達了 `main` 函數。我們需要證明我們有一筆交易，該交易有效地將帳戶的雜湊從舊值變更為新值。我們還需要證明它具有這個特定的交易雜湊值，以便發送它的人知道他們的交易已被處理。
+最後，我們來到了 `main` 函數。我們需要證明我們有一筆交易，該交易有效地將帳戶的雜湊從舊值更改為新值。我們還需要證明它具有這個特定的交易雜湊值，以便發送它的人知道他們的交易已被處理。
 
 ```rust
 {
     let mut txn = readTransferTxn(message);
 ```
 
-我們需要 `txn` 是可變的，因為我們不是從訊息中讀取發送方地址，而是從簽章中讀取。 
+我們需要 `txn` 是可變的，因為我們不是從訊息中讀取發送者地址，而是從簽章中讀取。
 
 ```rust
     let (fromAddress, txnHash1, txnHash2) = signatureToAddressAndHash(
@@ -789,11 +803,11 @@ fn main(
 
 在第二階段，我們加入一個伺服器，該伺服器接收並實作來自瀏覽器的轉帳交易。
 
-要查看實際運作情況：
+要查看其實際運作：
 
 1. 如果 Vite 正在執行，請將其停止。
 
-2. 下載包含伺服器的分支，並確保你擁有所有必要的模組。
+2. 下載包含伺服器的分支，並確保您擁有所有必要的模組。
 
    ```sh
    git checkout 02-add-server
@@ -803,7 +817,7 @@ fn main(
    npm install
    ```
 
-   不需要編譯 Noir 程式碼，它與你在第 1 階段使用的程式碼相同。
+   不需要編譯 Noir 程式碼，它與您在第 1 階段使用的程式碼相同。
 
 3. 啟動伺服器。
 
@@ -811,27 +825,27 @@ fn main(
    npm run start
    ```
 
-4. 在單獨的命令列視窗中，執行 Vite 以提供瀏覽器程式碼。
+4. 在單獨的命令列視窗中，從儲存庫根目錄開始，執行 Vite 以提供瀏覽器程式碼。
 
    ```sh
    cd client
    npm run dev
    ```
 
-5. 瀏覽至客戶端程式碼 [http://localhost:5173](http://localhost:5173)
+5. 瀏覽至 [http://localhost:5173](http://localhost:5173) 的客戶端程式碼。
 
-6. 在發出交易之前，你需要知道隨機數以及你可以發送的金額。要取得此資訊，請點擊 **Update account data** 並簽署訊息。
+6. 在發出交易之前，您需要知道隨機數以及您可以發送的金額。要取得此資訊，請點擊 **Update account data**（更新帳戶資料）並簽署訊息。
 
-   我們在這裡面臨一個兩難。一方面，我們不想簽署可以被重複使用的訊息（[重放攻擊](https://en.wikipedia.org/wiki/Replay_attack)），這就是為什麼我們一開始就需要隨機數。然而，我們還沒有隨機數。解決方案是選擇一個只能使用一次且雙方都已經擁有的隨機數，例如當前時間。
+   我們在這裡遇到了一個兩難。一方面，我們不想簽署可以重複使用的訊息（[重放攻擊](https://en.wikipedia.org/wiki/Replay_attack)），這就是我們首先需要隨機數的原因。然而，我們還沒有隨機數。解決方案是選擇一個只能使用一次且我們雙方都已經擁有的隨機數，例如當前時間。
 
-   這個解決方案的問題在於時間可能無法完美同步。因此，我們改為簽署一個每分鐘變更一次的值。這意味著我們容易受到重放攻擊的空窗期最多為一分鐘。考慮到在生產環境中，已簽署的請求將受到 TLS 的保護，並且通道的另一端（伺服器）已經可以揭露餘額和隨機數（它必須知道它們才能運作），這是一個可接受的風險。
+   這個解決方案的問題在於時間可能無法完美同步。因此，我們改為簽署一個每分鐘都會改變的值。這意味著我們容易受到重放攻擊的空窗期最多為一分鐘。考慮到在生產環境中，已簽署的請求將受到 TLS 的保護，並且通道的另一端（伺服器）已經可以揭露餘額和隨機數（它必須知道它們才能運作），這是一個可接受的風險。
 
-7. 一旦瀏覽器取回餘額和隨機數，它就會顯示轉帳表單。選擇目標地址和金額，然後點擊 **Transfer**。簽署此請求。
+7. 一旦瀏覽器取回餘額和隨機數，它就會顯示轉帳表單。選擇目標地址和金額，然後點擊 **Transfer**（轉帳）。簽署此請求。
 
-8. 要查看轉帳，請點擊 **Update account data** 或查看執行伺服器的視窗。伺服器會在每次狀態變更時記錄日誌。
+8. 要查看轉帳，請點擊 **Update account data**（更新帳戶資料）或查看執行伺服器的視窗。伺服器會在狀態每次改變時記錄日誌。
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -858,11 +872,11 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
     0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC has 100000 (0)
     0x90F79bf6EB2c4f870365E785982E1f101E93b906 has 139000 (0)
     0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 has 100000 (0)
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-1}
 
-[此檔案](https://github.com/qbzzt/250911-zk-bank/blob/02-add-server/server/index.mjs)包含伺服器程序，並與 [`main.nr`](https://github.com/qbzzt/250911-zk-bank/blob/02-add-server/server/noir/src/main.nr) 處的 Noir 程式碼互動。以下是較有趣部分的說明。
+[此檔案](https://github.com/qbzzt/250911-zk-bank/blob/02-add-server/server/index.mjs)包含伺服器程序，並與 [`main.nr`](https://github.com/qbzzt/250911-zk-bank/blob/02-add-server/server/noir/src/main.nr) 處的 Noir 程式碼互動。以下是較有趣部分的解釋。
 
 ```js
 import { Noir } from '@noir-lang/noir_js'
@@ -875,10 +889,10 @@ const circuit = JSON.parse(await fs.readFile("./noir/target/zkBank.json"))
 const noir = new Noir(circuit)
 ```
 
-載入算術電路——我們在上一階段建立的已編譯 Noir 程式——並準備執行它。
+載入算術電路（我們在上一階段建立的已編譯 Noir 程式）並準備執行它。
 
 ```js
-// 我們僅在回應已簽章的請求時提供帳戶資訊
+// 我們只在回應已簽章的請求時提供帳戶資訊
 const accountInformation = async signature => {
     const fromAddress = await recoverAddress({
         hash: hashMessage("Get account data " + Math.floor((new Date().getTime())/60000)),
@@ -902,7 +916,7 @@ const processMessage = async (message, signature) => {
     })
 ```
 
-現在我們在伺服器上執行 JavaScript，我們可以在那裡而不是在客戶端上擷取公鑰。
+現在我們在伺服器上執行 JavaScript，我們可以在那裡而不是在客戶端檢索公鑰。
 
 ```js
     let noirResult
@@ -916,7 +930,7 @@ const processMessage = async (message, signature) => {
         })
 ```
 
-`noir.execute` 執行 Noir 程式。參數等同於 [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml) 中提供的參數。請注意，長值以十六進位字串陣列（`["0x60", "0xA7"]`）的形式提供，而不是像 Viem 那樣作為單一十六進位值（`0x60A7`）提供。
+`noir.execute` 執行 Noir 程式。參數等同於 [`Prover.toml`](https://github.com/qbzzt/250911-zk-bank/blob/01-manual-zk/server/noir/Prover.toml) 中提供的參數。請注意，長值是作為十六進位字串陣列 (`["0x60", "0xA7"]`) 提供的，而不是像 Viem 那樣作為單個十六進位值 (`0x60A7`) 提供。
 
 ```js
     } catch (err) {
@@ -925,7 +939,7 @@ const processMessage = async (message, signature) => {
     }
 ```
 
-如果發生錯誤，請捕捉它，然後將簡化版本中繼給客戶端。
+如果發生錯誤，請捕獲它，然後將簡化版本中繼給客戶端。
 
 ```js
     Accounts[fromAccountNumber].nonce++
@@ -933,7 +947,7 @@ const processMessage = async (message, signature) => {
     Accounts[toAccountNumber].balance += amount
 ```
 
-套用交易。我們已經在 Noir 程式碼中做過了，但在這裡再做一次比從那裡提取結果更容易。
+應用交易。我們已經在 Noir 程式碼中做過了，但在這裡再做一次比從那裡提取結果更容易。
 
 ```js
 let Accounts = [
@@ -950,7 +964,7 @@ let Accounts = [
 
 1. 停止伺服器和客戶端程序。
 
-2. 下載包含智能合約的分支，並確保你擁有所有必要的模組。
+2. 下載包含智能合約的分支，並確保您擁有所有必要的模組。
 
    ```sh
    git checkout 03-smart-contracts
@@ -993,7 +1007,7 @@ let Accounts = [
    echo $ZKBANK_ADDRESS
    ```
 
-   `0x199..67b` 值是 `Accounts` 初始狀態的 Pederson 雜湊。如果你在 `server/index.mjs` 中修改此初始狀態，你可以執行一筆交易來查看零知識證明報告的初始雜湊。
+   `0x199..67b` 值是 `Accounts` 初始狀態的 Pedersen 雜湊。如果您在 `server/index.mjs` 中修改此初始狀態，您可以執行一筆交易來查看零知識證明報告的初始雜湊。
 
 8. 執行伺服器。
 
@@ -1002,7 +1016,7 @@ let Accounts = [
    npm run start
    ```
 
-9. 在不同的命令列視窗中執行客戶端。
+9. 在不同的命令列視窗中，從儲存庫根目錄開始執行客戶端。
 
    ```sh
    cd client
@@ -1011,12 +1025,12 @@ let Accounts = [
 
 10. 執行一些交易。
 
-11. 要驗證狀態是否在鏈上發生變更，請重新啟動伺服器程序。你會看到 `ZkBank` 不再接受交易，因為交易中的原始雜湊值與儲存在鏈上的雜湊值不同。
+11. 要驗證狀態是否在鏈上發生了改變，請重新啟動伺服器程序。您會看到 `ZkBank` 不再接受交易，因為交易中的原始雜湊值與儲存在鏈上的雜湊值不同。
 
-    這是預期的錯誤類型。
+    這是預期中的錯誤類型。
 
-        ```
-ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
+    ```
+    ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
 
     > server@1.0.0 start
     > node --experimental-json-modules index.mjs
@@ -1029,7 +1043,7 @@ ori@CryptoDocGuy:~/x/250911-zk-bank/server$ npm run start
         address:   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
         function:  processTransaction(bytes _proof, bytes32[] _publicInputs)
         args:                        (0x0000000000000000000000000000000000000000000000042ab5d6d1986846cf00000000000000000000000000000000000000000000000b75c020998797da7800000000000000000000000000000000000000000000000
-        ```
+    ```
 
 #### `server/index.mjs` {#server-index-mjs-2}
 
@@ -1042,15 +1056,15 @@ import util from 'util'
 const execPromise = util.promisify(exec)
 ```
 
-我們需要使用 [Barretenberg 套件](https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg)來建立要發送到鏈上的實際證明。我們可以透過執行命令列介面（`bb`）或使用 [JavaScript 函式庫 `bb.js`](https://www.npmjs.com/package/@aztec/bb.js) 來使用此套件。JavaScript 函式庫比原生執行程式碼慢得多，因此我們在這裡使用 [`exec`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback) 來使用命令列。
+我們需要使用 [Barretenberg 套件](https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg)來建立要發送到鏈上的實際證明。我們可以透過執行命令列介面 (`bb`) 或使用 [JavaScript 函式庫 `bb.js`](https://www.npmjs.com/package/@aztec/bb.js) 來使用此套件。JavaScript 函式庫比原生執行程式碼慢得多，因此我們在這裡使用 [`exec`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback) 來使用命令列。
 
-請注意，如果你決定使用 `bb.js`，你需要使用與你正在使用的 Noir 版本相容的版本。在撰寫本文時，目前的 Noir 版本（1.0.0-beta.11）使用 `bb.js` 版本 0.87。
+請注意，如果您決定使用 `bb.js`，您需要使用與您正在使用的 Noir 版本相容的版本。例如，Noir 1.0.0-beta.10 和 1.0.0-beta.11 都與 `bb` 和 `bb.js` 版本 0.87 相容。
 
 ```js
 const zkBankAddress = process.env.ZKBANK_ADDRESS || "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
 ```
 
-這裡的地址是當你從乾淨的 `anvil` 開始並遵循上述指示時獲得的地址。
+這裡的地址是當您從乾淨的 `anvil` 開始並遵循上述指示時獲得的地址。
 
 ```js
 const walletClient = createWalletClient({ 
@@ -1060,7 +1074,7 @@ const walletClient = createWalletClient({
 })
 ```
 
-此私鑰是 `anvil` 中預設的預先注資帳戶之一。 
+此私鑰是 `anvil` 中預設的預先注資帳戶之一。
 
 ```js
 const generateProof = async (witness, fileID) => {
@@ -1068,7 +1082,7 @@ const generateProof = async (witness, fileID) => {
 
 使用 `bb` 執行檔產生證明。
 
-```js 
+```js
     const fname = `witness-${fileID}.gz`    
     await fs.writeFile(fname, witness)
 ```
@@ -1079,13 +1093,13 @@ const generateProof = async (witness, fileID) => {
     await execPromise(`bb prove -b ./noir/target/zkBank.json -w ${fname} -o ${fileID} --oracle_hash keccak --output_format fields`)
 ```
 
-實際建立證明。此步驟還會建立一個包含公共變數的檔案，但我們不需要它。我們已經從 `noir.execute` 取得了這些變數。
+實際建立證明。此步驟還會建立一個包含公共變數的檔案，但我們不需要它。我們已經從 `noir.execute` 獲得了這些變數。
 
 ```js
     const proof = "0x" + JSON.parse(await fs.readFile(`./${fileID}/proof_fields.json`)).reduce((a,b) => a+b, "").replace(/0x/g, "")
 ```
 
-證明是一個 `Field` 值的 JSON 陣列，每個值都表示為十六進位值。然而，我們需要在交易中將其作為單一 `bytes` 值發送，Viem 將其表示為一個大型十六進位字串。在這裡，我們透過連接所有值、移除所有 `0x`，然後在最後加入一個來變更格式。
+證明是一個包含 `Field` 值的 JSON 陣列，每個值都表示為十六進位值。然而，我們需要在交易中將其作為單個 `bytes` 值發送，Viem 將其表示為一個大的十六進位字串。在這裡，我們透過連接所有值、移除所有 `0x`，然後在最後加上一個來更改格式。
 
 ```js
     await execPromise(`rm -r ${fname} ${fileID}`)
@@ -1105,7 +1119,7 @@ const processMessage = async (message, signature) => {
     const publicFields = noirResult.returnValue.map(x=>'0x' + x.slice(2).padStart(64, "0"))
 ```
 
-公共欄位需要是 32 位元組值的陣列。然而，由於我們需要將交易雜湊值劃分在兩個 `Field` 值之間，因此它顯示為 16 位元組的值。在這裡我們加入零，以便 Viem 了解它實際上是 32 位元組。
+公共欄位需要是一個 32 位元組值的陣列。然而，由於我們需要將交易雜湊值劃分到兩個 `Field` 值中，因此它顯示為 16 位元組的值。在這裡，我們加入零，以便 Viem 能夠理解它實際上是 32 個位元組。
 
 ```js
     const proof = await generateProof(noirResult.witness, `${fromAddress}-${nonce}`)
@@ -1150,7 +1164,7 @@ contract ZkBank {
     }
 ```
 
-鏈上程式碼需要追蹤兩個變數：驗證者（由 `nargo` 建立的獨立合約）和目前的狀態雜湊。
+鏈上程式碼需要追蹤兩個變數：驗證者（由 Barretenberg 的 `bb write_solidity_verifier` 產生的獨立合約）和當前狀態雜湊。
 
 ```solidity
     event TransactionProcessed(
@@ -1160,7 +1174,7 @@ contract ZkBank {
     );
 ```
 
-每次狀態變更時，我們都會發出一個 `TransactionProcessed` 事件。
+每次狀態改變時，我們都會發出一個 `TransactionProcessed` 事件。
 
 ```solidity
     function processTransaction(
@@ -1172,11 +1186,11 @@ contract ZkBank {
 此函數處理交易。它以驗證者要求的格式取得證明（作為 `bytes`）和公共輸入（作為 `bytes32` 陣列）（以最小化鏈上處理，從而降低燃料成本）。
 
 ```solidity
-        require(_publicInputs[0] == currentStateHash,
+        require(_publicFields[0] == currentStateHash,
             "Wrong old state hash");
 ```
 
-零知識證明需要證明交易從我們目前的雜湊變更為新的雜湊。
+零知識證明需要證明交易從我們當前的雜湊更改為新的雜湊。
 
 ```solidity
         myVerifier.verify(_proof, _publicFields);
@@ -1202,54 +1216,54 @@ contract ZkBank {
 
 資訊安全包含三個屬性：
 
-- _機密性_：使用者無法讀取未經授權的資訊。
-- _完整性_：除非由授權使用者以授權的方式進行，否則無法更改資訊。
-- _可用性_：授權使用者可以使用該系統。
+- _機密性_，使用者無法讀取未經授權讀取的資訊。
+- _完整性_，除非由授權使用者以授權方式進行，否則無法更改資訊。
+- _可用性_，授權使用者可以使用系統。
 
-在這個系統中，完整性是透過零知識證明來提供的。可用性則難以保證，而機密性是不可能的，因為銀行必須知道每個帳戶的餘額和所有交易。我們無法阻止擁有資訊的實體分享該資訊。
+在此系統上，完整性是透過零知識證明提供的。可用性要難以保證得多，而機密性是不可能的，因為銀行必須知道每個帳戶的餘額和所有交易。無法阻止擁有資訊的實體分享該資訊。
 
-或許可以使用[隱形地址](https://vitalik.eth.limo/general/2023/01/20/stealth.html)來建立一個真正機密的銀行，但這超出了本文的範圍。
+也許可以使用[隱形地址](https://vitalik.eth.limo/general/2023/01/20/stealth.html)建立一個真正機密的銀行，但這超出了本文的範圍。
 
 ### 虛假資訊 {#false-info}
 
-伺服器破壞完整性的一種方式是，在[請求資料](https://github.com/qbzzt/250911-zk-bank/blob/03-smart-contracts/server/index.mjs#L278-L291)時提供虛假資訊。
+伺服器違反完整性的一種方式是在[請求資料](https://github.com/qbzzt/250911-zk-bank/blob/03-smart-contracts/server/index.mjs#L278-L291)時提供虛假資訊。
 
-為了解決這個問題，我們可以編寫第二個 Noir 程式，該程式接收帳戶作為私密輸入，並將請求資訊的地址作為公開輸入。輸出則是該地址的餘額與隨機數，以及帳戶的雜湊值。
+為了解決這個問題，我們可以撰寫第二個 Noir 程式，該程式接收帳戶作為私密輸入，並將請求資訊的地址作為公開輸入。輸出是該地址的餘額和隨機數，以及帳戶的雜湊。
 
-當然，這個證明無法在鏈上驗證，因為我們不想將隨機數和餘額發布到鏈上。然而，它可以由在瀏覽器中執行的用戶端程式碼來驗證。
+當然，這個證明無法在鏈上驗證，因為我們不想在鏈上發布隨機數和餘額。然而，它可以由在瀏覽器中執行的客戶端程式碼進行驗證。
 
 ### 強制交易 {#forced-txns}
 
-在 L2 上確保可用性並防止審查的常見機制是[強制交易](https://docs.optimism.io/stack/transactions/forced-transaction)。但是強制交易無法與零知識證明結合。伺服器是唯一可以驗證交易的實體。
+確保 L2 可用性並防止審查的常見機制是[強制交易](https://docs.optimism.io/stack/transactions/forced-transaction)。但強制交易無法與零知識證明結合。伺服器是唯一可以驗證交易的實體。
 
-我們可以修改 `smart-contracts/src/ZkBank.sol` 以接受強制交易，並在處理這些交易之前防止伺服器更改狀態。然而，這會讓我們面臨簡單的阻斷服務攻擊。如果強制交易無效且因此無法處理怎麼辦？
+我們可以修改 `smart-contracts/src/ZkBank.sol` 以接受強制交易，並防止伺服器在處理它們之前更改狀態。然而，這使我們容易受到簡單的阻斷服務攻擊。如果強制交易無效因此無法處理怎麼辦？
 
-解決方案是提供一個零知識證明來證明強制交易無效。這為伺服器提供了三個選項：
+解決方案是提供一個零知識證明，證明強制交易無效。這為伺服器提供了三個選項：
 
-- 處理強制交易，提供已處理該交易的零知識證明以及新的狀態雜湊值。
-- 拒絕強制交易，並向合約提供該交易無效（未知地址、錯誤的隨機數或餘額不足）的零知識證明。
-- 忽略強制交易。沒有辦法強迫伺服器實際處理該交易，但這意味著整個系統將無法使用。
+- 處理強制交易，提供它已被處理的零知識證明和新狀態雜湊。
+- 拒絕強制交易，並向合約提供交易無效（未知地址、錯誤的隨機數或餘額不足）的零知識證明。
+- 忽略強制交易。無法強迫伺服器實際處理交易，但這意味著整個系統不可用。
 
 #### 可用性保證金 {#avail-bonds}
 
-在現實生活中的實作中，可能會有某種利潤動機來維持伺服器運作。我們可以透過讓伺服器提交可用性保證金來加強這種誘因，如果強制交易未在特定期間內處理，任何人都可以銷毀該保證金。
+在現實生活中的實作中，保持伺服器執行可能會有某種利潤動機。我們可以透過讓伺服器發布可用性保證金來加強這種激勵，如果強制交易在特定期限內未被處理，任何人都可以銷毀該保證金。
 
 ### 糟糕的 Noir 程式碼 {#bad-noir-code}
 
 通常，為了讓人們信任智能合約，我們會將原始碼上傳到[區塊鏈瀏覽器](https://eth.blockscout.com/address/0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b?tab=contract)。然而，在零知識證明的情況下，這是不夠的。
 
-`Verifier.sol` 包含驗證金鑰，這是 Noir 程式的一個函數。然而，該金鑰並未告訴我們 Noir 程式是什麼。要真正擁有一個受信任的解決方案，你需要上傳 Noir 程式（以及建立它的版本）。否則，零知識證明可能反映的是一個不同的程式，一個帶有後門的程式。
+`Verifier.sol` 包含驗證金鑰，這是 Noir 程式的一個函數。然而，該金鑰並沒有告訴我們 Noir 程式是什麼。要真正擁有一個受信任的解決方案，您需要上傳 Noir 程式（以及建立它的版本）。否則，零知識證明可能反映的是一個不同的程式，一個帶有後門的程式。
 
-在區塊鏈瀏覽器開始允許我們上傳並驗證 Noir 程式之前，你應該自己動手（最好上傳到 [IPFS](/developers/tutorials/ipfs-decentralized-ui/)）。這樣一來，進階使用者就能夠下載原始碼，自行編譯，建立 `Verifier.sol`，並驗證它與鏈上的版本完全相同。
+在區塊鏈瀏覽器開始允許我們上傳和驗證 Noir 程式之前，您應該自己動手（最好上傳到 [IPFS](/developers/tutorials/ipfs-decentralized-ui/)）。然後，進階使用者將能夠下載原始碼，自行編譯，建立 `Verifier.sol`，並驗證它與鏈上的程式相同。
 
 ## 結論 {#conclusion}
 
-電漿類型的應用程式需要一個中心化組件作為資訊儲存。這會帶來潛在的漏洞，但作為回報，它允許我們以區塊鏈本身無法提供的方式來保護隱私。透過零知識證明，我們可以確保完整性，並可能使運行該中心化組件的人在經濟上有利可圖，從而維持其可用性。
+電漿類型的應用程式需要一個中心化元件作為資訊儲存。這開啟了潛在的漏洞，但作為回報，它允許我們以區塊鏈本身無法提供的方式保護隱私。透過零知識證明，我們可以確保完整性，並可能使執行中心化元件的人在經濟上維持可用性是有利的。
 
-[點擊此處查看我的更多作品](https://cryptodocguy.pro/)。
+[點擊這裡查看我的更多作品](https://cryptodocguy.pro/)。
 
 ## 致謝 {#acknowledgements}
 
-- Josh Crites 閱讀了本文的草稿，並協助我解決了一個棘手的 Noir 問題。
+- Josh Crites 閱讀了本文的草稿，並幫助我解決了一個棘手的 Noir 問題。
 
-任何剩餘的錯誤均由本人負責。
+任何剩餘的錯誤均由我負責。

@@ -1,11 +1,11 @@
 ---
 title: Agenci AI
 metaTitle: Agenci AI | Agenci AI w Ethereum
-description: "Przegląd agentów AI w Ethereum"
+description: "Czym są agenci AI w Ethereum? Dowiedz się, jak autonomiczni agenci przechowują aktywa, handlują, korzystają z DeFi i płacą sobie nawzajem onchain, a także na jakie ryzyka należy uważać."
 lang: pl
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: Ludzie zgromadzeni przy stole z terminalem
 summaryPoints:
   - "Sztuczna inteligencja, która wchodzi w interakcje z blockchainem i samodzielnie handluje"

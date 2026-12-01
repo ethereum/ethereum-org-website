@@ -50,7 +50,7 @@ Aplikace jsou poháněny chytrými kontrakty – kousky kódu, které žijí na 
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustrace vývojáře Etherea sestavujícího blok](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ Když jsou všechny aplikace postaveny na Ethereu, jsou navzájem kompatibilní.
 <ExpandableCard title="Jaká je nejlepší krypto peněženka?" visible>
   <p>Krypto peněženka vám umožňuje držet vaše tokeny a spravovat váš účet na Ethereu. Existuje mnoho skvělých peněženek, z nichž každá slouží k jinému účelu. Chcete-li zjistit, která peněženka je pro vás nejlepší, navštivte náš [seznam peněženek](/wallets/find-wallet).</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

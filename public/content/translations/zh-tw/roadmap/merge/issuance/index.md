@@ -1,6 +1,6 @@
 ---
-title: 合併如何影響 ETH 供應量
-description: 合併如何影響 ETH 供應量的詳細分析
+title: "合併如何影響 ETH 供應量"
+description: "合併如何影響 ETH 供應量的詳細分析"
 lang: zh-tw
 ---
 
@@ -14,7 +14,7 @@ ETH 的**發行**是創造以前不存在的 ETH 的過程。ETH 的**銷毀**�
 
 <Card
 emoji=":chart_decreasing:"
-title="ETH issuance tldr">
+title="ETH 發行摘要">
 
 - 在過渡到權益證明之前，礦工每天大約被發行 13,000 ETH
 - 根據總共約 1,400 萬 ETH 的質押量，質押者每天大約被發行 1,700 ETH
@@ -84,7 +84,7 @@ ETH 總供應量：**約 120,520,000 ETH**（在 2022 年 9 月合併時）
 
 ### 合併後通貨膨脹明細 {#post-merge-inflation-breakdown}
 
-- [ETH 總供應量](/eth/supply/)：**約 120,520,000 ETH**（在 2022 年 9 月合併時）
+- [ETH 總供應量](/what-is-ether/supply/)：**約 120,520,000 ETH**（在 2022 年 9 月合併時）
 - 執行層發行：**0**
 - 共識層發行：同上，**約 0.52%** 的年化發行率（總共 1,400 萬 ETH 質押）
 

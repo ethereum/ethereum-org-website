@@ -1,5 +1,5 @@
 ---
-title: Documento técnico de Ethereum
+title: "Documento técnico de Ethereum"
 description: Un documento introductorio a Ethereum, publicado en 2013 antes de su lanzamiento.
 lang: es
 sidebarDepth: 2
@@ -13,19 +13,19 @@ _Aunque tiene varios años, mantenemos el documento original a continuación por
 
 ## Una plataforma de contratos inteligentes y aplicaciones descentralizadas de próxima generación {#a-next-generation-smart-contract-and-decentralized-application-platform}
 
-El desarrollo de Bitcoin por Satoshi Nakamoto en 2009 a menudo ha sido aclamado como un avance radical en el dinero y la moneda, siendo el primer ejemplo de un activo digital que simultáneamente no tiene respaldo ni "[valor intrínseco](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" y carece de un emisor o controlador centralizado. Sin embargo, otra parte del experimento de Bitcoin, posiblemente más importante, es la tecnología subyacente de la cadena de bloques como herramienta de consenso distribuido, y la atención está comenzando a desplazarse rápidamente hacia este otro aspecto de Bitcoin. Las aplicaciones alternativas comúnmente citadas de la tecnología de la cadena de bloques incluyen el uso de activos digitales en la cadena de bloques para representar monedas e instrumentos financieros personalizados ("[monedas coloreadas](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), la propiedad de un dispositivo físico subyacente ("[propiedad inteligente](https://en.bitcoin.it/wiki/Smart_Property)"), activos no fungibles como nombres de dominio ("[Namecoin](http://namecoin.org)"), así como aplicaciones más complejas que implican que los activos digitales sean controlados directamente por un fragmento de código que implementa reglas arbitrarias ("[contratos inteligentes](http://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/idea.html)") o incluso "[organizaciones autónomas descentralizadas](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) basadas en la cadena de bloques. Lo que Ethereum pretende proporcionar es una cadena de bloques con un lenguaje de programación Turing completo totalmente integrado que se puede utilizar para crear "contratos" que pueden emplearse para codificar funciones de transición de estado arbitrarias, permitiendo a los usuarios crear cualquiera de los sistemas descritos anteriormente, así como muchos otros que aún no hemos imaginado, simplemente escribiendo la lógica en unas pocas líneas de código.
+El desarrollo de Bitcoin por Satoshi Nakamoto en 2009 a menudo ha sido aclamado como un avance radical en el dinero y la moneda, siendo el primer ejemplo de un activo digital que simultáneamente no tiene respaldo ni "[valor intrínseco](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)" y carece de un emisor o controlador centralizado. Sin embargo, otra parte del experimento de Bitcoin, posiblemente más importante, es la tecnología subyacente de la cadena de bloques como herramienta de consenso distribuido, y la atención está comenzando a desplazarse rápidamente hacia este otro aspecto de Bitcoin. Las aplicaciones alternativas comúnmente citadas de la tecnología de la cadena de bloques incluyen el uso de activos digitales en la cadena de bloques para representar monedas e instrumentos financieros personalizados ("[monedas coloreadas](https://docs.google.com/a/buterin.com/document/d/1AnkP_cVZTCMLIzw4DvsW6M8Q2JC0lIzrTLuoWu2z1BE/edit)"), la propiedad de un dispositivo físico subyacente ("[propiedad inteligente](https://en.bitcoin.it/wiki/Smart_Property)"), activos no fungibles como nombres de dominio ("[Namecoin](http://namecoin.org)"), así como aplicaciones más complejas que implican que los activos digitales sean controlados directamente por un fragmento de código que implementa reglas arbitrarias ("[contratos inteligentes](https://nakamotoinstitute.org/smart-contracts/)") o incluso "[organizaciones autónomas descentralizadas](http://bitcoinmagazine.com/7050/bootstrapping-a-decentralized-autonomous-corporation-part-i/)" (DAO) basadas en la cadena de bloques. Lo que Ethereum pretende proporcionar es una cadena de bloques con un lenguaje de programación Turing completo totalmente integrado que se puede utilizar para crear "contratos" que pueden emplearse para codificar funciones de transición de estado arbitrarias, permitiendo a los usuarios crear cualquiera de los sistemas descritos anteriormente, así como muchos otros que aún no hemos imaginado, simplemente escribiendo la lógica en unas pocas líneas de código.
 
 ## Introducción a Bitcoin y conceptos existentes {#introduction-to-bitcoin-and-existing-concepts}
 
 ### Historia {#history}
 
-El concepto de moneda digital descentralizada, así como aplicaciones alternativas como los registros de propiedad, ha existido durante décadas. Los protocolos anónimos de dinero electrónico (e-cash) de las décadas de 1980 y 1990, que dependían en su mayoría de una primitiva criptográfica conocida como firma ciega de Chaum (Chaumian blinding), proporcionaban una moneda con un alto grado de privacidad, pero los protocolos fracasaron en gran medida a la hora de ganar tracción debido a su dependencia de un intermediario centralizado. En 1998, el [b-money](http://www.weidai.com/bmoney.txt) de Wei Dai se convirtió en la primera propuesta en introducir la idea de crear dinero mediante la resolución de acertijos computacionales, así como el consenso descentralizado, pero la propuesta carecía de detalles sobre cómo podría implementarse realmente el consenso descentralizado. En 2005, Hal Finney introdujo el concepto de «[pruebas de trabajo reutilizables](https://nakamotoinstitute.org/finney/rpow/)», un sistema que utiliza ideas de b-money junto con los acertijos computacionalmente difíciles de Hashcash de Adam Back para crear un concepto de criptomoneda, pero una vez más se quedó corto respecto al ideal al depender de la computación confiable como backend. En 2009, Satoshi Nakamoto implementó por primera vez en la práctica una moneda descentralizada, combinando primitivas establecidas para gestionar la propiedad a través de la criptografía de clave pública con un algoritmo de consenso para realizar un seguimiento de quién posee las monedas, conocido como «prueba de trabajo (PoW)».
+El concepto de moneda digital descentralizada, así como aplicaciones alternativas como los registros de propiedad, ha existido durante décadas. Los protocolos anónimos de dinero electrónico (e-cash) de las décadas de 1980 y 1990, que dependían en su mayoría de una primitiva criptográfica conocida como firma ciega de Chaum (Chaumian blinding), proporcionaban una moneda con un alto grado de privacidad, pero los protocolos fracasaron en gran medida a la hora de ganar tracción debido a su dependencia de un intermediario centralizado. En 1998, el [b-money](https://nakamotoinstitute.org/b-money/) de Wei Dai se convirtió en la primera propuesta en introducir la idea de crear dinero mediante la resolución de acertijos computacionales, así como el consenso descentralizado, pero la propuesta carecía de detalles sobre cómo podría implementarse realmente el consenso descentralizado. En 2005, Hal Finney introdujo el concepto de «[pruebas de trabajo reutilizables](https://nakamotoinstitute.org/finney/rpow/)», un sistema que utiliza ideas de b-money junto con los acertijos computacionalmente difíciles de Hashcash de Adam Back para crear un concepto de criptomoneda, pero una vez más se quedó corto respecto al ideal al depender de la computación confiable como backend. En 2009, Satoshi Nakamoto implementó por primera vez en la práctica una moneda descentralizada, combinando primitivas establecidas para gestionar la propiedad a través de la criptografía de clave pública con un algoritmo de consenso para realizar un seguimiento de quién posee las monedas, conocido como «prueba de trabajo (PoW)».
 
 El mecanismo detrás de la prueba de trabajo (PoW) fue un gran avance en el espacio porque resolvió simultáneamente dos problemas. En primer lugar, proporcionó un algoritmo de consenso simple y moderadamente efectivo, permitiendo a los nodos de la red acordar colectivamente un conjunto de actualizaciones canónicas para el estado del libro mayor de Bitcoin. En segundo lugar, proporcionó un mecanismo para permitir la entrada libre al proceso de consenso, resolviendo el problema político de decidir quién puede influir en el consenso, al tiempo que prevenía simultáneamente los ataques Sybil. Lo hace sustituyendo una barrera formal de participación, como el requisito de estar registrado como una entidad única en una lista particular, por una barrera económica: el peso de un solo nodo en el proceso de votación de consenso es directamente proporcional a la potencia de cálculo que aporta el nodo. Desde entonces, se ha propuesto un enfoque alternativo llamado _prueba de participación (PoS)_, que calcula el peso de un nodo como proporcional a sus tenencias de moneda y no a sus recursos computacionales; la discusión sobre los méritos relativos de los dos enfoques está más allá del alcance de este documento técnico, pero cabe señalar que ambos enfoques pueden utilizarse para servir como la columna vertebral de una criptomoneda.
 
 ### Bitcoin como un sistema de transición de estado {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transición de estado de Ethereum](./ethereum-state-transition.png)
 
 Desde un punto de vista técnico, el libro mayor de una criptomoneda como Bitcoin puede considerarse como un sistema de transición de estado, donde hay un «estado» que consiste en el estado de propiedad de todos los bitcoins existentes y una «función de transición de estado» que toma un estado y una transacción y genera un nuevo estado que es el resultado. En un sistema bancario estándar, por ejemplo, el estado es un balance general, una transacción es una solicitud para mover $X de A a B, y la función de transición de estado reduce el valor en la cuenta de A en $X y aumenta el valor en la cuenta de B en $X. Si la cuenta de A tiene menos de $X en primer lugar, la función de transición de estado devuelve un error. Por lo tanto, se puede definir formalmente:
 
@@ -73,7 +73,7 @@ La primera mitad del primer paso evita que los remitentes de transacciones gaste
 
 ### Minería {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Bloques de Ethereum](./ethereum-blocks.png)
 
 Si tuviéramos acceso a un servicio centralizado confiable, este sistema sería trivial de implementar; simplemente podría codificarse exactamente como se describe, utilizando el disco duro de un servidor centralizado para realizar un seguimiento del estado. Sin embargo, con Bitcoin estamos intentando construir un sistema de moneda descentralizada, por lo que necesitaremos combinar el sistema de transacciones de estado con un sistema de consenso para garantizar que todos estén de acuerdo en el orden de las transacciones. El proceso de consenso descentralizado de Bitcoin requiere que los nodos de la red intenten continuamente producir paquetes de transacciones llamados «bloques». La red está diseñada para producir aproximadamente un bloque cada diez minutos, y cada bloque contiene una marca de tiempo, un nonce, una referencia (es decir, el hash) al bloque anterior y una lista de todas las transacciones que han tenido lugar desde el bloque anterior. Con el tiempo, esto crea una «cadena de bloques» persistente y en constante crecimiento que se actualiza constantemente para representar el último estado del libro mayor de Bitcoin.
 
@@ -103,7 +103,7 @@ Una vez que se ha llevado a cabo el paso (1), después de unos minutos, algún m
 
 ### Árboles de Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV en Bitcoin](./spv-bitcoin.png)
 
 _Izquierda: basta con presentar solo un pequeño número de nodos en un árbol de Merkle para dar una prueba de la validez de una rama._
 
@@ -186,7 +186,7 @@ Tenga en cuenta que la asignación de gas asignada por una transacción o contra
 
 ### Función de transición de estado de Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transición de estado de ether](./ether-state-transition.png)
 
 La función de transición de estado de Ethereum, `APPLY(S,TX) -> S'` se puede definir de la siguiente manera:
 
@@ -231,7 +231,7 @@ El modelo de ejecución formal del código EVM es sorprendentemente simple. Mien
 
 ### Cadena de bloques y minería {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagrama de aplicación de bloque de Ethereum](./ethereum-apply-block-diagram.png)
 
 La cadena de bloques de Ethereum es en muchos sentidos similar a la cadena de bloques de Bitcoin, aunque tiene algunas diferencias. La principal diferencia entre Ethereum y Bitcoin con respecto a la arquitectura de la cadena de bloques es que, a diferencia de Bitcoin, los bloques de Ethereum contienen una copia tanto de la lista de transacciones como del estado más reciente. Aparte de eso, otros dos valores, el número de bloque y la dificultad, también se almacenan en el bloque. El algoritmo básico de validación de bloques en Ethereum es el siguiente:
 
@@ -447,7 +447,7 @@ El modelo de emisión será el siguiente:
 
 #### Tasa de crecimiento de la oferta a largo plazo (porcentaje) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflación de Ethereum](./ethereum-inflation.png)
 
 _A pesar de la emisión lineal de la moneda, al igual que con Bitcoin, con el tiempo la tasa de crecimiento de la oferta tiende a cero._
 
@@ -494,7 +494,7 @@ El concepto de una función de transición de estado arbitraria, tal como la imp
 1. [Valor intrínseco](https://bitcoinmagazine.com/culture/an-exploration-of-intrinsic-value-what-it-is-why-bitcoin-doesnt-have-it-and-why-bitcoin-does-have-it)
 2. [Propiedad inteligente](https://en.bitcoin.it/wiki/Smart_Property)
 3. [Contratos inteligentes](https://en.bitcoin.it/wiki/Contracts)
-4. [B-money](http://www.weidai.com/bmoney.txt)
+4. [B-money](https://nakamotoinstitute.org/b-money/)
 5. [Pruebas de trabajo reutilizables](https://nakamotoinstitute.org/finney/rpow/)
 6. [Títulos de propiedad seguros con autoridad del propietario](https://nakamotoinstitute.org/library/secure-property-titles/)
 7. [Documento técnico de Bitcoin](https://bitcoin.org/bitcoin.pdf)
@@ -507,7 +507,7 @@ El concepto de una función de transición de estado arbitraria, tal como la imp
 14. [Árboles de Merkle](https://wikipedia.org/wiki/Merkle_tree)
 15. [Árboles Patricia](https://wikipedia.org/wiki/Patricia_tree)
 16. [GHOST](https://eprint.iacr.org/2013/881.pdf)
-17. [StorJ y agentes autónomos, Jeff Garzik](http://garzikrants.blogspot.ca/2013/01/storj-and-bitcoin-autonomous-agents.html)
+17. [StorJ y agentes autónomos, Jeff Garzik](https://garzikrants.blogspot.com/2013/01/storj-and-bitcoin-autonomous-agents.html)
 18. [Mike Hearn sobre la propiedad inteligente en el Turing Festival](https://www.youtube.com/watch?v=MVyv4t0OKe4)
 19. [RLP de Ethereum](/developers/docs/data-structures-and-encoding/rlp/)
 20. [Árboles Merkle Patricia de Ethereum](/developers/docs/data-structures-and-encoding/patricia-merkle-trie/)

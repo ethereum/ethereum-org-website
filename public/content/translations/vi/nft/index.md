@@ -1,7 +1,7 @@
 ---
 title: "Token không thể thay thế (NFT)"
 metaTitle: "NFT là gì? | Lợi ích và cách sử dụng"
-description: "Tổng quan về NFT trên Ethereum"
+description: "NFT là gì? Tìm hiểu cách các token không thể thay thế chứng minh quyền sở hữu đối với nghệ thuật kỹ thuật số, đồ sưu tầm, vé và nhiều thứ khác trên Ethereum, cũng như cách giữ an toàn khi sử dụng chúng."
 lang: vi
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Hoặc xem xét một vé tham dự một sự kiện thể thao. Giống như *
 
 Trên ethereum.org, **NFT được sử dụng để chứng minh rằng mọi người đã đóng góp một cách có ý nghĩa** cho kho lưu trữ GitHub của chúng tôi (lập trình trang web, viết hoặc sửa đổi một bài viết...), dịch nội dung của chúng tôi hoặc tham dự các cuộc gọi cộng đồng của chúng tôi và chúng tôi thậm chí còn có tên miền NFT của riêng mình. Nếu bạn đóng góp cho ethereum.org, bạn có thể yêu cầu nhận một NFT [POAP](/glossary/#poap). Một số buổi gặp mặt tiền mã hóa đã sử dụng POAP làm vé. [Tìm hiểu thêm về việc đóng góp](/contributing/#poap). Bạn cũng có thể khám phá trang [đồ sưu tầm ethereum.org](/collectibles/) của chúng tôi để xem các NFT thành tựu của cộng đồng.
 
-![ethereum.org POAP](./poap.png)
+![POAP của ethereum.org](./poap.png)
 
 Trang web này cũng có một tên miền thay thế được hỗ trợ bởi NFT, **ethereum.eth**. Địa chỉ `.org` của chúng tôi được quản lý tập trung bởi một nhà cung cấp hệ thống phân giải tên miền (DNS), trong khi ethereum`.eth` được đăng ký trên Ethereum thông qua Dịch vụ Tên miền Ethereum (ENS). Và nó được sở hữu và quản lý bởi chúng tôi. [Kiểm tra bản ghi ENS của chúng tôi](https://app.ens.domains/name/ethereum.eth)
 
@@ -108,7 +108,6 @@ Các vấn đề bảo mật liên quan đến NFT thường liên quan nhất �
 - [Trình theo dõi NFT của Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Tiêu chuẩn token ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Tiêu chuẩn token ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Các ứng dụng và công cụ NFT phổ biến](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki về các tiêu chuẩn NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
 
 ## Các tài nguyên khác {#other-resources}

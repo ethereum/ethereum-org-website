@@ -11,7 +11,7 @@ Start by reading about the ethereum.org mission and values in our [code of condu
 ## Developers <Emoji text=":computer:" size={1} />‍ {#developers}
 
 - Learn about and try Ethereum at [ethereum.org/developers/](/developers/)
-- Attend an [ETHGlobal](https://ethglobal.co/) hackathon near you!
+- Attend an [ETHGlobal](https://ethglobal.com/) hackathon near you!
 - Check out [projects related to your area of expertise or programming language of choice](/developers/docs/programming-languages/)
 - Watch or participate in the [Consensus and Execution Layer calls](https://www.youtube.com/@EthereumProtocol/streams)
 - [Ecosystem Support Program's wishlist](https://esp.ethereum.foundation/wishlist/) - tooling, documentation, and infrastructure areas where the Ethereum Ecosystem Support Program is actively seeking grant applications
@@ -59,10 +59,10 @@ If you’re not a developer, it can be hard to know where to start in Ethereum. 
 
 - There are many open-source community calls, and having notetakers is a huge help. If you’re interested, join the [Ethereum Cat Herders discord](https://discord.com/invite/Nz6rtfJ8Cu), and introduce yourself!
 
-### Translate Ethereum content into your native language {#translate-ethereum}
+### Help improve translated Ethereum content {#translate-ethereum}
 
-- ethereum.org maintains a Translation Program that translates the website, and other resources, into many different languages
-- Find out how to get involved [here](/contributing/translation-program)
+- The ethereum.org Translation Program is winding down and is no longer onboarding new translators—see the [program page](/contributing/translation-program/) for its status and history
+- You can still help by [reporting errors in existing translations](https://github.com/ethereum/ethereum-org-website/issues/new/choose)
 
 ### Run a node {#run-a-node}
 
@@ -80,7 +80,7 @@ By staking your ETH you can earn rewards whilst helping to secure the Ethereum n
 
 The Ethereum ecosystem is on a mission to fund public goods and impactful projects. With very small donations you can show your support and allow important work to be realized.
 
-- [Gitcoin](https://gitcoin.co/fund)
+- [Gitcoin](https://grants.gitcoin.co/)
 - [clr.fund](https://clr.fund/#/about)
 
 ## Financial professionals & Accountants <Emoji text=":chart_with_upwards_trend:" size={1} />‍ {#financial-professionals}

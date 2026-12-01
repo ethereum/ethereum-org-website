@@ -1,11 +1,11 @@
 ---
 title: Ethereums Energieverbrauch
 metaTitle: Ethereum-Energieverbrauch
-description: Die grundlegenden Informationen, die du benötigst, um den Energieverbrauch von Ethereum zu verstehen.
+description: "Die grundlegenden Informationen, die du benötigst, um den Energieverbrauch von Ethereum zu verstehen."
 lang: de
 ---
 
-[Ethereum](/) ist eine grüne Blockchain. Ethereums [Proof-of-Stake](/developers/docs/consensus-mechanisms/pos)-Konsensmechanismus verwendet ETH anstelle von [Energie, um das Netzwerk zu sichern](/developers/docs/consensus-mechanisms/pow). Der Energieverbrauch von Ethereum beträgt im gesamten globalen Netzwerk ungefähr [~0,0026 TWh/Jahr](https://carbon-ratings.com/eth-report-2022).
+[Ethereum](/) ist eine grüne Blockchain. Ethereums [Proof-of-Stake](/developers/docs/consensus-mechanisms/pos)-Konsensmechanismus verwendet ETH anstelle von [Energie, um das Netzwerk zu sichern](/developers/docs/consensus-mechanisms/pow). Der Energieverbrauch von Ethereum beträgt im gesamten globalen Netzwerk ungefähr [\~0,0026 TWh/Jahr](https://carbon-ratings.com/eth-report-2022).
 
 Die Schätzung des Energieverbrauchs für Ethereum stammt aus einer Studie des [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Sie erstellten Bottom-up-Schätzungen des Stromverbrauchs und des CO2-Fußabdrucks des Ethereum-Netzwerks ([siehe Bericht](https://carbon-ratings.com/eth-report-2022)). Sie maßen den Stromverbrauch verschiedener Nodes mit unterschiedlichen Hardware- und Client-Software-Konfigurationen. Die geschätzten **2.601 MWh** (0,0026 TWh) für den jährlichen Stromverbrauch des Netzwerks entsprechen jährlichen CO2-Emissionen von **870 Tonnen CO2e** unter Anwendung regionalspezifischer CO2-Intensitätsfaktoren. Dieser Wert ändert sich, wenn Nodes dem Netzwerk beitreten oder es verlassen – du kannst dies anhand eines gleitenden 7-Tage-Durchschnitts des [Cambridge Blockchain Network Sustainability Index](https://ccaf.io/cbnsi/ethereum) verfolgen (beachte, dass sie für ihre Schätzungen eine leicht abweichende Methode verwenden – Details dazu auf ihrer Website).
 
@@ -50,7 +50,7 @@ Der Energieverbrauch von Ethereum ist sehr gering, aber das war nicht immer so. 
 
 Von Anfang an plante Ethereum die Implementierung eines auf Proof-of-Stake basierenden Konsensmechanismus, aber dies ohne Einbußen bei Sicherheit und Dezentralisierung zu tun, erforderte Jahre fokussierter Forschung und Entwicklung. Daher wurde ein Proof-of-Work-Mechanismus verwendet, um das Netzwerk zu starten. Proof-of-Work erfordert, dass Miner ihre Computerhardware verwenden, um einen Wert zu berechnen, wobei Energie verbraucht wird.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Vergleich des Energieverbrauchs von Ethereum vor und nach dem Merge, mit dem Eiffelturm (330 Meter hoch) auf der linken Seite als Symbol für den hohen Energieverbrauch vor dem Merge und einer kleinen, 4 cm großen Lego-Figur auf der rechten Seite zur Darstellung der drastischen Reduzierung des Energieverbrauchs nach dem Merge.](energy_consumption_pre_post_merge.png)
 
 Das CCRI schätzt, dass der Merge den annualisierten Stromverbrauch von Ethereum um mehr als **99,988 %** gesenkt hat. Ebenso wurde der CO2-Fußabdruck von Ethereum um etwa **99,992 %** (von 11.016.000 auf 870 Tonnen CO2e) verringert. Um dies ins rechte Licht zu rücken: Die Reduzierung der Emissionen ist vergleichbar mit dem Sprung von der Höhe des Eiffelturms zu einer kleinen Plastikspielfigur, wie in der obigen Abbildung dargestellt. Infolgedessen sind die Umweltkosten für die Sicherung des Netzwerks drastisch gesunken. Gleichzeitig geht man davon aus, dass sich die Sicherheit des Netzwerks verbessert hat.
 
@@ -83,3 +83,5 @@ Web3-native Finanzierungsplattformen für Öffentliche Güter wie [Gitcoin](http
 
 - [Die Beacon Chain](/roadmap/beacon-chain)
 - [Der Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

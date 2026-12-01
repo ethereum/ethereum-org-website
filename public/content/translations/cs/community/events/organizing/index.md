@@ -1,7 +1,7 @@
 ---
-title: Jak zorganizovat událost Etherea
-metaTitle: Organizace události Etherea
-description: Jak zorganizovat událost Etherea
+title: "Jak zorganizovat událost Etherea"
+metaTitle: "Organizace události Etherea"
+description: "Jak zorganizovat událost Etherea"
 lang: cs
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ Jakmile využijete místní podporu, rozšiřte svůj dosah na globální hráč
 
 #### Alternativní formy financování vaší události {#alternative-forms-of-funding-your-event}
 
-Granty jsou dalším potenciálním zdrojem financování, který mnoho organizátorů přehlíží. Programy jako [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) od Nadace Ethereum a [další grantové iniciativy](https://ethereum.org/community/grants/#ethereum-grants) existují za účelem podpory událostí řízených komunitou.
+Granty jsou dalším potenciálním zdrojem financování, který mnoho organizátorů přehlíží. Programy jako [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) od Nadace Ethereum a [další grantové iniciativy](/community/grants/) existují za účelem podpory událostí řízených komunitou.
 
 Kromě finančního sponzorství zvažte i věcná partnerství, zejména pokud jde o jídlo a nápoje. Značky, které ladí s místní kulturou nebo technologickou komunitou, mohou být pro vaši událost skvělými partnery. Značky kávy, nápojové společnosti nebo dokonce místní pizzerie mohou být ochotny poskytnout produkty výměnou za zviditelnění na události. Tyto spolupráce mohou pomoci snížit náklady a zároveň zlepšit zážitek účastníků.
 
@@ -204,16 +204,14 @@ Klíčem je udržet dynamiku naživu. Pokračujte v zapojování své komunity, 
 
 Velké poděkování patří všem, kteří přispěli k tomuto článku sdílením svých poznatků: Slavo Fabisik z ETHBratislava; Lola z ETH Kipu a ETH Latam; Tanja Mladenovic z ETH Belgrade, Juan David z Ethereum Bogota; Monika Zając z ETHWarsaw; Raffaele Orefice z NapulETH; Xiao Wu(Ling) z ETH Riyadh; Marco z urbe.eth; Caolán Walsh z ETH Dublin; Alex Males z ETHCluj; a Stanko Devic z ETH Slovenia.
 
-## Zdroje {#resources}
-
-Podcast: Jak zorganizovat a propagovat událost ETH od A do Z:
+Podcast: Jak zorganizovat a propagovat ETH událost od A do Z:
 
 - [Případová studie ETHWarsaw od Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
-Twitter Space:
+Twitter space:
 
-- [AMA komunity ETH](https://x.com/NapulETH/status/1905732699094151623)
+- [AMA ETH komunity](https://x.com/NapulETH/status/1905732699094151623)
 
 Články:
 
-- [Budování ETHKL od Dannyho H.](https://sekto.tech/ethkl24)
+

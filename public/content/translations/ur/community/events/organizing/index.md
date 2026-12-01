@@ -1,7 +1,7 @@
 ---
-title: ایتھیریم ایونٹ کا انعقاد کیسے کریں
-metaTitle: ایتھیریم ایونٹ کا انعقاد
-description: ایتھیریم ایونٹ کا انعقاد کیسے کریں
+title: "ایتھیریم ایونٹ کا انعقاد کیسے کریں"
+metaTitle: "ایتھیریم ایونٹ کا انعقاد"
+description: "ایتھیریم ایونٹ کا انعقاد کیسے کریں"
 lang: ur
 hideEditButton: true
 ---
@@ -113,7 +113,7 @@ hideEditButton: true
 
 #### آپ کے ایونٹ کی فنڈنگ کے متبادل طریقے {#alternative-forms-of-funding-your-event}
 
-گرانٹس فنڈنگ کا ایک اور ممکنہ ذریعہ ہیں جسے بہت سے منتظمین نظر انداز کر دیتے ہیں۔ ایتھیریم فاؤنڈیشن کے [ایکو سسٹم سپورٹ پروگرام](https://esp.ethereum.foundation/) (<span dir="ltr">ESP</span>) اور [دیگر گرانٹ اقدامات](https://ethereum.org/community/grants/#ethereum-grants) جیسے پروگرام کمیونٹی کے زیر انتظام ایونٹس کی حمایت کے لیے موجود ہیں۔
+گرانٹس فنڈنگ کا ایک اور ممکنہ ذریعہ ہیں جسے بہت سے منتظمین نظر انداز کر دیتے ہیں۔ ایتھیریم فاؤنڈیشن کے [ایکو سسٹم سپورٹ پروگرام](https://esp.ethereum.foundation/) (<span dir="ltr">ESP</span>) اور [دیگر گرانٹ اقدامات](/community/grants/) جیسے پروگرام کمیونٹی کے زیر انتظام ایونٹس کی حمایت کے لیے موجود ہیں۔
 
 مالی اسپانسرشپس کے علاوہ، ان کائنڈ شراکت داریوں پر غور کریں، خاص طور پر کھانے اور مشروبات کے لیے۔ وہ برانڈز جو مقامی ثقافت یا ٹیک کمیونٹی کے ساتھ ہم آہنگ ہیں آپ کے ایونٹ کے لیے بہترین شراکت دار ہو سکتے ہیں۔ کافی کے برانڈز، مشروبات کی کمپنیاں، یا یہاں تک کہ مقامی پزیریا ایونٹ میں نمائش کے بدلے مصنوعات فراہم کرنے کے لیے تیار ہو سکتے ہیں۔ یہ تعاون شرکاء کے تجربے کو بڑھاتے ہوئے اخراجات کو کم کرنے میں مدد کر سکتے ہیں۔
 
@@ -206,14 +206,14 @@ hideEditButton: true
 
 ## وسائل {#resources}
 
-پوڈ کاسٹ: <span dir="ltr">A-Z</span> تک <span dir="ltr">ETH</span> ایونٹ کا انعقاد اور پروموٹ کیسے کریں:
+پوڈ کاسٹ: ایک ETH ایونٹ کو A سے Z تک کیسے منظم اور پروموٹ کیا جائے:
 
-- [<span dir="ltr">Out of Ordinary</span> کی جانب سے <span dir="ltr">ETHWarsaw</span> کیس اسٹڈی](https://www.youtube.com/watch?v=io2Dx1ouz8o)
+- [ETHWarsaw کیس اسٹڈی، از Out of Ordinary](https://www.youtube.com/watch?v=io2Dx1ouz8o)
 
 ٹوئٹر اسپیس:
 
-- [<span dir="ltr">ETH</span> کمیونٹی <span dir="ltr">AMA</span>](https://x.com/NapulETH/status/1905732699094151623)
+- [ETH کمیونٹی AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 مضامین:
 
-- [<span dir="ltr">Danny H.</span> کی جانب سے <span dir="ltr">ETHKL</span> کی تعمیر](https://sekto.tech/ethkl24)
+

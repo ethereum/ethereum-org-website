@@ -1,11 +1,11 @@
 ---
-title: Spotřeba energie Etherea
-metaTitle: Spotřeba energie Etherea
-description: Základní informace, které potřebujete k pochopení spotřeby energie Etherea.
+title: "Spotřeba energie Etherea"
+metaTitle: "Spotřeba energie Etherea"
+description: "Základní informace, které potřebujete k pochopení spotřeby energie Etherea."
 lang: cs
 ---
 
-[Ethereum](/) je ekologický blockchain. [Mechanismus konsensu důkaz podílem (PoS)](/developers/docs/consensus-mechanisms/pos) Etherea využívá k [zabezpečení sítě](/developers/docs/consensus-mechanisms/pow) ETH namísto energie. Spotřeba energie Etherea je přibližně [~0,0026 TWh/rok](https://carbon-ratings.com/eth-report-2022) v rámci celé globální sítě.
+[Ethereum](/) je ekologický blockchain. [Mechanismus konsensu důkaz podílem (PoS)](/developers/docs/consensus-mechanisms/pos) Etherea využívá k [zabezpečení sítě](/developers/docs/consensus-mechanisms/pow) ETH namísto energie. Spotřeba energie Etherea je přibližně [\~0,0026 TWh/rok](https://carbon-ratings.com/eth-report-2022) v rámci celé globální sítě.
 
 Odhad spotřeby energie pro Ethereum pochází ze studie [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Vytvořili odhady spotřeby elektřiny a uhlíkové stopy sítě Ethereum zdola nahoru ([viz zpráva](https://carbon-ratings.com/eth-report-2022)). Měřili spotřebu elektřiny různých uzlů s různými konfiguracemi hardwaru a klientského softwaru. Odhadovaných **2 601 MWh** (0,0026 TWh) roční spotřeby elektřiny sítě odpovídá ročním emisím uhlíku ve výši **870 tun CO2e** při použití regionálně specifických faktorů uhlíkové náročnosti. Tato hodnota se mění s tím, jak uzly vstupují do sítě a opouštějí ji – můžete ji sledovat pomocí klouzavého 7denního průměru odhadu z [Cambridge Blockchain Network Sustainability Index](https://ccaf.io/cbnsi/ethereum) (upozorňujeme, že pro své odhady používají mírně odlišnou metodu – podrobnosti jsou k dispozici na jejich webu).
 
@@ -50,7 +50,7 @@ Spotřeba energie Etherea je velmi nízká, ale nebylo tomu tak vždy. Ethereum 
 
 Od samého začátku Ethereum plánovalo implementovat mechanismus konsensu založený na důkazu podílem, ale učinit tak bez obětování bezpečnosti a decentralizace si vyžádalo roky soustředěného výzkumu a vývoje. Proto byl k nastartování sítě použit mechanismus důkazu prací. Důkaz prací vyžaduje, aby těžaři používali svůj výpočetní hardware k výpočtu hodnoty, přičemž v tomto procesu spotřebovávají energii.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Porovnání spotřeby energie Etherea před a po Merge pomocí Eiffelovy věže (vysoké 330 metrů) vlevo, která symbolizuje vysokou spotřebu energie před Merge, a malé 4 cm vysoké figurky Lego vpravo, která představuje dramatické snížení spotřeby energie po Merge.](energy_consumption_pre_post_merge.png)
 
 CCRI odhaduje, že Merge snížil anualizovanou spotřebu elektřiny Etherea o více než **99,988 %**. Podobně se uhlíková stopa Etherea snížila o přibližně **99,992 %** (z 11 016 000 na 870 tun CO2e). Abychom to uvedli do perspektivy, snížení emisí je jako přechod z výšky Eiffelovy věže na malou plastovou figurku, jak je znázorněno na obrázku výše. V důsledku toho se drasticky snížily ekologické náklady na zabezpečení sítě. Zároveň se má za to, že se bezpečnost sítě zlepšila.
 
@@ -83,3 +83,5 @@ Platformy pro financování veřejných statků nativní pro Web3, jako je [Gitc
 
 - [Beacon chain](/roadmap/beacon-chain)
 - [Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

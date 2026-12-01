@@ -1,7 +1,7 @@
 ---
-title: 智能合约简介
+title: "智能合约简介"
 metaTitle: "智能合约：它们是什么及其优势"
-description: 智能合约的非技术性简介
+description: "什么是智能合约？对在以太坊上运行的程序的非技术性介绍，这些程序在无需中介的情况下为 DeFi、NFT 和 DAO 等应用提供支持。"
 lang: zh
 ---
 
@@ -71,7 +71,7 @@ lang: zh
 
 - [稳定币](/stablecoins/)
 - [创建和分发独特的数字资产](/nft/)
-- [自动、开放的货币交易所](/get-eth/#dex)
+- [自动、开放的货币交易所](/defi/#swaps)
 - [去中心化游戏](/apps/categories/gaming)
 - [自动理赔的保险单](https://etherisc.com/)
 - [允许人们创建定制化、可互操作货币的标准](/developers/docs/standards/tokens/)

@@ -1,11 +1,11 @@
 ---
 title: Agen AI
 metaTitle: Agen AI | Agen AI di Ethereum
-description: Gambaran umum tentang agen AI di Ethereum
+description: Apa itu agen AI di Ethereum? Pelajari bagaimana agen otonom menyimpan aset, berdagang, menggunakan DeFi, dan saling membayar secara onchain, serta risiko yang perlu diwaspadai.
 lang: id
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: Orang-orang berkumpul di meja terminal
 summaryPoints:
   - "AI yang berinteraksi dengan rantai blok dan berdagang secara mandiri"

@@ -2,6 +2,7 @@
 title: Danksharding
 description: Pelajari tentang Proto-Danksharding dan Danksharding - dua pembaruan berurutan untuk menskalakan Ethereum.
 lang: id
+template: roadmap
 summaryPoints:
   - Danksharding adalah pembaruan multi-fase untuk meningkatkan skalabilitas dan kapasitas Ethereum.
   - Tahap pertama, Proto-Danksharding, menambahkan blob data ke dalam blok.
@@ -13,7 +14,7 @@ summaryPoints:
 
 ## Apa itu Proto-Danksharding? {#what-is-protodanksharding}
 
-Proto-Danksharding, juga dikenal sebagai [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), adalah cara bagi [rollup](/layer-2/#rollups) untuk menambahkan data yang lebih murah ke dalam blok. Nama ini berasal dari dua peneliti yang mengusulkan ide tersebut: Protolambda dan Dankrad Feist. Secara historis, rollup telah dibatasi dalam seberapa murah mereka dapat membuat transaksi pengguna oleh fakta bahwa mereka memposting transaksi mereka di `CALLDATA`.
+Proto-Danksharding, juga dikenal sebagai [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), adalah cara bagi [rollup](/layer-2/learn/#how-does-layer-2-work) untuk menambahkan data yang lebih murah ke dalam blok. Nama ini berasal dari dua peneliti yang mengusulkan ide tersebut: Protolambda dan Dankrad Feist. Secara historis, rollup telah dibatasi dalam seberapa murah mereka dapat membuat transaksi pengguna oleh fakta bahwa mereka memposting transaksi mereka di `CALLDATA`.
 
 Ini mahal karena diproses oleh semua node Ethereum dan hidup onchain selamanya, meskipun rollup hanya membutuhkan data tersebut untuk waktu yang singkat. Proto-Danksharding memperkenalkan blob data yang dapat dikirim dan dilampirkan ke blok. Data dalam blob ini tidak dapat diakses oleh EVM dan secara otomatis dihapus setelah periode waktu tertentu (ditetapkan ke 4096 epoch pada saat penulisan, atau sekitar 18 hari). Ini berarti rollup dapat mengirim data mereka dengan jauh lebih murah dan meneruskan penghematan tersebut kepada pengguna akhir dalam bentuk transaksi yang lebih murah.
 

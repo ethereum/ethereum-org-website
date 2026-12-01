@@ -7,6 +7,8 @@ import type { CommunityBlog } from "./types"
 export const OLD_CONTENT_DIR = "src/content" // For old git commit history -- do not remove
 export const CONTENT_DIR = "public/content"
 export const CONTENT_PATH = "/content"
+// Build output: content pages with their diagrams written out as text; md-redirects.config.js mirrors it
+export const AGENT_CONTENT_DIR = "public/agent-md"
 export const TRANSLATED_IMAGES_DIR = "/content/translations"
 export const PLACEHOLDER_IMAGE_DIR = "src/data/placeholders"
 export const INTERNAL_TUTORIALS_JSON = "src/data/internalTutorials.json"
@@ -29,8 +31,10 @@ export const SITE_URL =
 
 export const IS_PRODUCTION_DEPLOY =
   process.env.NEXT_PUBLIC_CONTEXT === "production"
-export const DISCORD_PATH = "https://discord.gg/ethereum-org/"
-export const ENTERPRISE_ETHEREUM_URL = "https://institutions.ethereum.org/"
+// Internal path; redirects.config.js holds the one canonical invite URL.
+export const DISCORD_PATH = "/discord/"
+/** Absolute form of DISCORD_PATH, for link hrefs and JSON-LD. */
+export const DISCORD_URL = new URL(DISCORD_PATH, SITE_URL).href
 export const GITHUB_REPO_URL =
   "https://github.com/ethereum/ethereum-org-website/"
 export const EDIT_CONTENT_URL = `https://github.com/ethereum/ethereum-org-website/tree/dev/`
@@ -45,6 +49,8 @@ export const GITHUB_BASE_API =
   "https://api.github.com/repos/ethereum/ethereum-org-website"
 export const GITHUB_COMMITS_URL = GITHUB_BASE_API + "/commits"
 export const GITHUB_URL = `https://github.com/`
+// Looser than GitHub's signup rule: legacy handles like `p-` end in a hyphen
+export const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$/
 export const COLOR_MODE_STORAGE_KEY = "theme"
 
 // API timing
@@ -58,9 +64,6 @@ export const PROGRESS_BAR_GAP = "4px"
 export const PASSING_QUIZ_SCORE = 65
 export const USER_STATS_KEY = "quizzes-stats"
 export const INITIAL_QUIZ = "what-is-ethereum"
-export const TOTAL_QUIZ_QUESTIONS_ANSWERED = 100000
-export const TOTAL_QUIZ_AVERAGE_SCORE = 67.4
-export const TOTAL_QUIZ_RETRY_RATE = 15.6
 
 // Crowdin
 export const CROWDIN_PROJECT_URL = "https://crowdin.com/project/ethereum-org"
@@ -73,36 +76,6 @@ export const DUNE_API_URL = "https://api.dune.com"
 
 // Wallets
 export const NUMBER_OF_SUPPORTED_LANGUAGES_SHOWN = 5
-
-export const WALLETS_FILTERS_DEFAULT = {
-  android: false,
-  ios: false,
-  linux: false,
-  windows: false,
-  macOS: false,
-  firefox: false,
-  chromium: false,
-  hardware: false,
-  open_source: false,
-  non_custodial: false,
-  hardware_support: false,
-  rpc_importing: false,
-  nft_support: false,
-  connect_to_dapps: false,
-  staking: false,
-  swaps: false,
-  layer_2: false,
-  gas_fee_customization: false,
-  ens_support: false,
-  erc_20_support: false,
-  buy_crypto: false,
-  withdraw_crypto: false,
-  multisig: false,
-  social_recovery: false,
-  eip_4337_support: false,
-  eip_7702_support: false,
-  new_to_crypto: false,
-}
 
 export const NEW_TO_CRYPTO_FEATURES = ["new_to_crypto"]
 
@@ -160,8 +133,9 @@ export const SECTION_LABELS: NavSectionKey[] = [
   "learn",
   "use",
   "build",
-  "participate",
-  "research",
+  "roadmap",
+  "community",
+  "organizations",
 ]
 
 // Glossary Definition Component

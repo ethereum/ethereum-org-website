@@ -1,7 +1,7 @@
 ---
 title: Como criar uma conta Ethereum
 metaTitle: Como "criar" uma conta Ethereum
-description: Um guia passo a passo sobre a criação de uma conta Ethereum usando uma carteira.
+description: "Um guia passo a passo para criar uma conta Ethereum: escolha uma carteira, faça o backup da sua frase de recuperação com segurança e obtenha seu primeiro endereço Ethereum."
 lang: pt-br
 ---
 
@@ -20,7 +20,7 @@ Uma carteira é um aplicativo que ajuda você a gerenciar sua conta Ethereum. Ex
 
 Se você é iniciante, pode selecionar o filtro "Novo em cripto" na página "encontre uma carteira" para identificar carteiras que devem incluir todos os recursos necessários adequados para iniciantes.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Seleção de filtro na página 'encontre uma carteira'](./wallet-box.png)
 
 Também existem outros filtros de perfil para atender às suas necessidades. Estes são exemplos de carteiras comumente usadas - você deve fazer sua própria pesquisa antes de confiar em qualquer software.
 

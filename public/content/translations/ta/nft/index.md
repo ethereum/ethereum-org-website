@@ -1,7 +1,7 @@
 ---
 title: "மாற்ற முடியாத வில்லைகள் (NFT)"
 metaTitle: "NFTகள் என்றால் என்ன? | நன்மைகள் மற்றும் பயன்பாடு"
-description: "எத்திரியத்தில் உள்ள NFTகளின் மேலோட்டம்"
+description: "NFTகள் என்றால் என்ன? எத்திரியத்தில் டிஜிட்டல் கலை, சேகரிப்புகள், டிக்கெட்டுகள் மற்றும் பலவற்றின் உரிமையை பதிலீடு செய்ய முடியாத டோக்கன்கள் (NFT) எவ்வாறு நிரூபிக்கின்றன என்பதையும், அவற்றைப் பயன்படுத்தும் போது எவ்வாறு பாதுகாப்பாக இருப்பது என்பதையும் அறிக."
 lang: ta
 template: use-cases
 sidebarDepth: 2
@@ -103,14 +103,12 @@ NFTகள் தொடர்பான பாதுகாப்புச் ச�
 
 ## மேலும் படிக்க {#further-reading}
 
-- [NFTகளுக்கான தொடக்கநிலை வழிகாட்டி](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _லிண்டா ஸி (Linda Xie), ஜனவரி 2020_
-- [Etherscan NFT டிராக்கர்](https://etherscan.io/nft-top-contracts)
-- [Blockscout NFT டிராக்கர்](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
+- [NFTகளுக்கான தொடக்கநிலை வழிகாட்டி](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _லிண்டா ஸி, ஜனவரி 2020_
+- [Etherscan NFT கண்காணிப்பான்](https://etherscan.io/nft-top-contracts)
+- [Blockscout NFT கண்காணிப்பான்](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [ERC-721 வில்லைத் தரநிலை](/developers/docs/standards/tokens/erc-721/)
 - [ERC-1155 வில்லைத் தரநிலை](/developers/docs/standards/tokens/erc-1155/)
-- [பிரபலமான NFT பயன்பாடுகள் மற்றும் கருவிகள்](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [NFT தரநிலைகள் விக்கி](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## பிற ஆதாரங்கள் {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

@@ -16,9 +16,9 @@ Je, unajua rasilimali ya kuelimisha katika lugha yako? [Fungua suala](https://gi
 
 Ethereum.org imetafsiriwa kiasili katika zaidi ya lugha 40 ambazo unaweza kuzipata kwa kutumia menyu yetu ya kuchagua lugha, inayopatikana juu ya kila ukurasa.
 
-![Language selector menu](./language-selector-menu.png)
+![Menyu ya kuchagua lugha](./language-selector-menu.png)
 
-Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, unaweza pia kushiriki katika [Programu ya Kutafsiri ya ethereum.org](/contributing/translation-program/#translation-program) na kutusaidia kutafsiri tovuti.
+Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, unaweza pia kushiriki katika [Programu ya Kutafsiri ya ethereum.org](/contributing/translation-program/) na kutusaidia kutafsiri tovuti.
 
 ## Rasilimali za jumuiya {#community}
 
@@ -27,7 +27,7 @@ Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, un
 **Habari**
 
 - [BeInCrypto](http://www.beincrypto.com.br) - habari na makala za sarafu-fiche, ikijumuisha orodha ya mabadilishano, inayopatikana nchini Brazili
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) - Toleo la Brazili la Cointelegraph, chombo kikuu cha habari cha sarafu-fiche
+- [Cointelegraph](https://cointelegraph.com.br/) - Toleo la Brazili la Cointelegraph, chombo kikuu cha habari cha sarafu-fiche
 - [Livecoins](http://www.livecoins.com.br/ethereum) - habari na zana za sarafu-fiche
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) - habari na ripoti za sarafu-fiche
 - [Modular Crypto](https://modularcrypto.xyz/) - habari na makala za kuelimisha za sarafu-fiche
@@ -37,7 +37,7 @@ Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, un
 - [web3dev](https://www.web3dev.com.br/) - Kitovu cha maudhui na jumuiya ya Discord kwa wasanidi wa Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) - rasilimali za kujifunza Web3 na fedha zilizogatuliwa (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) - habari na elimu ya sarafu-fiche, ikijumuisha 'Ethereum kwa wanaoanza' na 'DeFi' kwa wanaoanza
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) - maarifa kutoka kwenye nafasi ya sarafu-fiche, elimu na blogu
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) - maarifa kutoka kwenye nafasi ya sarafu-fiche, elimu na blogu
 - [Cointimes](http://www.cointimes.com.br/) - habari na elimu ya sarafu-fiche
 - [Kifurushi cha kuanzia cha Web3](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) - mwongozo unaojibu maswali yanayoulizwa mara kwa mara na ya msingi ya kripto
 
@@ -45,7 +45,7 @@ Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, un
 
 **Rasilimali za jumla**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - maudhui yanayodumishwa na jumuiya, yanayohusu uboreshaji wa tabaka la mwafaka, madokezo yote ya mikutano ya wasanidi wakuu, tabaka la 2 (l2), n.k.
+- [Ethereum.cn](https://www.ethereum.cn/) - maudhui yanayodumishwa na jumuiya, yanayohusu uboreshaji wa tabaka la mwafaka, madokezo yote ya mikutano ya wasanidi wakuu, tabaka la 2 (L2), n.k.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - jifunze kila kitu kuanzia mambo ya msingi hadi mada za juu za Ethereum
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - maudhui yanayodumishwa na jumuiya, yanayohusu Ethereum, DeFi, NFT, na maarifa yanayohusiana na Web3
 - [123ETH](https://123eth.org/) - Lango la mfumo wa ikolojia wa Ethereum

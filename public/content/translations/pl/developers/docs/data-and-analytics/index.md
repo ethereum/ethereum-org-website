@@ -1,6 +1,6 @@
 ---
 title: Dane i analityka
-description: "Jak uzyskać analitykę i dane onchain do wykorzystania w twoich zdecentralizowanych aplikacjach (dapp)"
+description: "Jak uzyskać dane onchain dla dappa: indeksatory, podgrafy, eksploratory bloków, platformy analityczne SQL i API do odpytywania i analizowania danych Ethereum."
 lang: pl
 ---
 
@@ -60,22 +60,34 @@ Aby rozpocząć, odwiedź [przewodnik szybkiego startu dla Ethereum](https://aca
 
 Aby rozpocząć, odwiedź [dokumentację](https://docs.codex.io), wypróbuj [Eksplorator](https://docs.codex.io/explore) lub zarejestruj się w [panelu nawigacyjnym](https://dashboard.codex.io/signup).
 
+
+## Mobula {#mobula}
+
+[Mobula](https://mobula.io/) to wysokowydajne API danych krypto, dostarczające w czasie rzeczywistym i historyczne dane rynkowe, metadane tokenów, zawartość portfeli oraz analitykę onchain w ponad 90 blockchainach. Deweloperzy mogą uzyskać dostęp do punktów końcowych REST i GraphQL dla cen tokenów, kapitalizacji rynkowych, wolumenów obrotu, danych o płynności i sald portfeli w wielu łańcuchach bez konieczności uruchamiania własnej infrastruktury. Mobula oferuje zarówno darmowe (100 tys. żądań/miesiąc), jak i płatne plany dla aplikacji produkcyjnych.
+
+Aby rozpocząć, odwiedź [dokumentację](https://docs.mobula.io), zapoznaj się z [dokumentacją API](https://docs.mobula.io/reference/) lub zarejestruj się w [panelu nawigacyjnym](https://mobula.io/).
 ## EVM Query Language {#evm-query-language}
 
 EVM Query Language (EQL) to język podobny do SQL, zaprojektowany do odpytywania łańcuchów EVM (Ethereum Virtual Machine). Ostatecznym celem EQL jest obsługa złożonych zapytań relacyjnych na obywatelach pierwszej kategorii łańcucha EVM (blokach, kontach i transakcjach), zapewniając jednocześnie deweloperom i badaczom ergonomiczną składnię do codziennego użytku. Dzięki EQL deweloperzy mogą pobierać dane z blockchaina przy użyciu znanej składni podobnej do SQL i wyeliminować potrzebę stosowania złożonego, powtarzalnego kodu. EQL obsługuje standardowe żądania danych z blockchaina (np. pobieranie nonce i salda konta w Ethereum lub pobieranie bieżącego rozmiaru bloku i znacznika czasu) i stale dodaje obsługę bardziej złożonych żądań i zestawów funkcji.
 
+
+## Envio {#envio}
+
+[Envio](https://envio.dev/) to framework indeksujący, który przekształca zdarzenia onchain w API GraphQL z możliwością odpytywania. Obsługuje Ethereum i każdy łańcuch kompatybilny z EVM. Deweloperzy piszą procedury obsługi zdarzeń w języku TypeScript, JavaScript lub ReScript, aby serwować dane w czasie rzeczywistym i historyczne, z obsługą reorganizacji łańcucha, indeksowaniem w wielu łańcuchach oraz zarządzanym hostingiem w Envio Cloud lub samodzielnym hostingiem.
+
+Aby rozpocząć, postępuj zgodnie z [przewodnikiem szybkiego startu HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart), aby utworzyć, wdrożyć i odpytać indeksator.
 ## Dalsza lektura {#further-reading}
 
 - [Eksploracja danych krypto I: Architektury przepływu danych](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Przegląd sieci Graph](https://thegraph.com/docs/en/about/)
-- [Środowisko testowe zapytań Graph](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Eksplorator Graph](https://thegraph.com/explorer)
 - [Przykłady kodu API w Etherscan](https://etherscan.io/apis#contracts)
 - [Dokumentacja API w Blockscout](https://docs.blockscout.com/devs/apis)
 - [Eksplorator Beacon Chain Beaconcha.in](https://beaconcha.in)
 - [Podstawy Dune](https://docs.dune.com/#dune-basics)
 - [Przewodnik szybkiego startu SubQuery dla Ethereum](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
 - [Przegląd sieci SQD](https://docs.sqd.dev/)
-- [EVM Query Language](https://eql.sh/blog/alpha-release-notes)
+- [EVM Query Language](https://web.archive.org/web/20250719151453/https://www.eql.sh/blog/alpha-release-notes)
 
 ## Samouczki: Dane i analityka / SQL na Ethereum {#tutorials}
 

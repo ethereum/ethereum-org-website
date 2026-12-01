@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useState } from "react"
 import { Howl } from "howler"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Portal } from "@radix-ui/react-portal"
 
 import PlayerWidget from "@/components/ListenToPlayer/PlayerWidget"
@@ -14,14 +14,17 @@ import { trackCustomEvent } from "@/lib/utils/matomo"
 import { getPlaylistBySlug } from "@/data/listen-to-feature/playlist"
 
 import { FeedbackWidgetContext } from "@/contexts/FeedbackWidgetContext"
-import { useTranslation } from "@/hooks/useTranslation"
 
-const ListenToPlayer = ({ slug }: { slug: string }) => {
+type ListenToPlayerProps = {
+  slug: string
+  className?: string
+}
+const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   const locale = useLocale()
   const { setShowFeedbackWidget } = useContext(FeedbackWidgetContext)
   const { playlist, index } = getPlaylistBySlug(slug)
 
-  const { t } = useTranslation()
+  const t = useTranslations("common")
   const [startedPlaying, setStartedPlaying] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [showWidget, setShowWidget] = useState(false)
@@ -45,6 +48,7 @@ const ListenToPlayer = ({ slug }: { slug: string }) => {
     const audioPlayer = new Howl({
       src: [playlist[currentTrackIndex].audioFile],
       html5: true,
+      preload: "metadata",
       onload: () => {
         setSound(audioPlayer)
         setTimeRemaining(audioPlayer.duration())
@@ -222,7 +226,9 @@ const ListenToPlayer = ({ slug }: { slug: string }) => {
         isPlaying={isPlaying}
         handlePlayPause={handlePlayPause}
         timeRemaining={timeRemaining}
+        className={className}
       />
+
       <Portal>
         <div
           className={cn(
@@ -239,7 +245,7 @@ const ListenToPlayer = ({ slug }: { slug: string }) => {
               isExpanded={isExpanded}
               setIsExpanded={setIsExpanded}
               title={
-                countdown > 0
+                countdown > 0 && playlist[currentTrackIndex + 1]
                   ? `${t(playlist[currentTrackIndex + 1].title)} in ${countdown}s`
                   : t(playlist[currentTrackIndex].title)
               }

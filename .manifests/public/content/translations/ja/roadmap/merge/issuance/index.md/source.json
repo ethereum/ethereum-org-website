@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/roadmap/merge/issuance/index.md",
-  "generatedAt": "2026-06-08T10:24:15.522Z",
-  "rootHash": "ce563a53f2f1",
+  "generatedAt": "2026-10-21T22:19:10.757Z",
+  "rootHash": "1ca42cf45882",
   "tree": {
-    "contentHash": "a4ef57320efa",
-    "anchorHash": "175384bf597b",
+    "contentHash": "bd3a08b9828c",
+    "anchorHash": "d87a23753b82",
     "children": {
       "frontmatter:title": {
         "contentHash": "53b7490818a9",
@@ -32,27 +32,46 @@
         "anchorHash": "e3b0c44298fc"
       },
       "components-of-eth-issuance": {
-        "contentHash": "b00d58110a02",
-        "anchorHash": "e266ae6930f5",
+        "contentHash": "443526ac67b3",
+        "anchorHash": "cdbae0c21660",
         "labelHash": "640e988e3d7f",
         "children": {
           "_label": {
             "contentHash": "640e988e3d7f",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:1": {
+          "prose:0": {
             "contentHash": "3e09bc169b19",
             "anchorHash": "e3b0c44298fc"
           },
-          "html-tag:0": {
-            "contentHash": "2aeb0ffe94b8",
-            "anchorHash": "cf33a81cca02"
+          "component:2": {
+            "contentHash": "107cf72a5c66",
+            "anchorHash": "c891b518721c",
+            "children": {
+              "attr:title": {
+                "contentHash": "c8559648a0d6",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "attr:emoji": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "f4f828dfb319"
+              },
+              "prose:0": {
+                "contentHash": "b129fc7f0ca2",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "attr:title",
+              "attr:emoji",
+              "prose:0"
+            ]
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:1",
-          "html-tag:0"
+          "prose:0",
+          "component:2"
         ]
       },
       "pre-merge": {
@@ -222,7 +241,7 @@
       },
       "post-merge": {
         "contentHash": "b7ee08293cd1",
-        "anchorHash": "8fb9a108e1cb",
+        "anchorHash": "2e0b4ba6d836",
         "labelHash": "d99f7639a8f7",
         "children": {
           "_label": {
@@ -269,7 +288,7 @@
           },
           "post-merge-inflation-breakdown": {
             "contentHash": "505e9f65dc55",
-            "anchorHash": "feca66795529",
+            "anchorHash": "d93cf86fb890",
             "labelHash": "9f91123f2e70",
             "children": {
               "_label": {
@@ -282,7 +301,7 @@
               },
               "link:0": {
                 "contentHash": "a0d74a027b8e",
-                "anchorHash": "94f254dbdfb4"
+                "anchorHash": "68f65f0eae8f"
               },
               "prose:2": {
                 "contentHash": "ca24447a7f3f",
@@ -683,5 +702,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
 }

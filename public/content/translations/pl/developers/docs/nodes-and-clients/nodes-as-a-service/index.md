@@ -49,18 +49,18 @@ Przeczytaj więcej o [korzyściach z uruchomienia własnego węzła](/developers
 
 ## Popularne usługi węzłów {#popular-node-services}
 
-Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmiało dodaj tych, których brakuje! Każda usługa węzła oferuje inne korzyści i funkcje, a także darmowe lub płatne plany. Przed podjęciem decyzji powinieneś sprawdzić, które z nich najlepiej odpowiadają Twoim potrzebom.
+Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum. Śmiało dodaj tych, których brakuje! Każda usługa węzła oferuje inne korzyści i funkcje, a także darmowe lub płatne plany. Przed podjęciem decyzji powinieneś sprawdzić, które z nich najlepiej odpowiadają Twoim potrzebom.
 
 - [**Alchemy**](https://alchemy.com/)
   - [Dokumentacja](https://www.alchemy.com/docs/)
   - Funkcje
     - Największy darmowy plan z 300 mln jednostek obliczeniowych miesięcznie (\~30 mln żądań getLatestBlock)
     - Obsługa wielu łańcuchów dla Polygon, Starknet, Optimism, Arbitrum
-    - Obsługuje ~70% największych zdecentralizowanych aplikacji (dapp) Ethereum i wolumenu transakcji zdecentralizowanych finansów (DeFi)
+    - Obsługuje ~70% największych dappów Ethereum i wolumenu transakcji DeFi
     - Alerty webhook w czasie rzeczywistym za pośrednictwem Alchemy Notify
     - Najlepsze w swojej klasie wsparcie oraz niezawodność / stabilność
     - API NFT od Alchemy
-    - Pulpit nawigacyjny z Request Explorer, Mempool Watcher i Composer
+    - Panel z Request Explorer, Mempool Watcher i Composer
     - Zintegrowany dostęp do kranika sieci testowej
     - Aktywna społeczność budowniczych na Discordzie licząca 18 tys. użytkowników
 
@@ -68,12 +68,12 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - [Dokumentacja](https://docs.allnodes.com/)
   - Funkcje
     - Brak limitów zapytań z tokenem PublicNode utworzonym na stronie portfolio Allnodes.
-    - Skupione na prywatności darmowe punkty końcowe RPC (ponad 100 blockchainów) na [PublicNode](https://www.publicnode.com)
+    - Darmowe punkty końcowe RPC z naciskiem na prywatność (ponad 100 blockchainów) na [PublicNode](https://www.publicnode.com)
     - Dedykowane węzły bez limitów zapytań dla ponad 90 blockchainów
     - Dedykowane węzły archiwalne dla ponad 30 blockchainów
     - Dostępne w 3 regionach (USA, UE, Azja)
-    - Migawki (snapshots) dla ponad 100 blockchainów na [PublicNode](https://www.publicnode.com/snapshots)
-    - Całodobowe wsparcie techniczne z SLA na poziomie 99,90%-99,98% czasu sprawności (w zależności od planu).
+    - Migawki dla ponad 100 blockchainów na [PublicNode](https://www.publicnode.com/snapshots)
+    - Wsparcie techniczne 24/7 z SLA na poziomie 99,90%-99,98% czasu sprawności (w zależności od planu).
     - Cennik godzinowy
     - Płatność kartą kredytową, PayPal lub krypto
 
@@ -83,10 +83,10 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - 50 000 żądań dziennie w darmowym planie
     - Obsługa ponad 40 protokołów
     - Obsługa API JSON-RPC (EVM, Tendermint), REST i Websocket
-    - Nielimitowany dostęp do danych archiwalnych
-    - Całodobowe wsparcie techniczne i ponad 99,9% czasu sprawności
+    - Nieograniczony dostęp do danych archiwalnych
+    - Wsparcie techniczne 24/7 i ponad 99,9% czasu sprawności
     - Kranik dostępny na wielu łańcuchach
-    - Nielimitowany dostęp do punktów końcowych z nieograniczoną liczbą kluczy API
+    - Nieograniczony dostęp do punktów końcowych z nielimitowaną liczbą kluczy API
     - Obsługa API Trace/Debug
     - Zautomatyzowane aktualizacje
 
@@ -97,7 +97,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Dostępne w sześciu regionach
     - JSON-RPC przez HTTP i bezpieczne WebSockets
     - Obsługuje 3 łańcuchy
-    - SLA, całodobowe wsparcie AWS
+    - SLA, wsparcie AWS 24/7
     - Go-ethereum i Lighthouse
 
 - [**Ankr**](https://www.ankr.com/)
@@ -105,11 +105,11 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - Funkcje
     - Protokół Ankr - otwarty dostęp do publicznych punktów końcowych API RPC dla ponad 8 łańcuchów
     - Równoważenie obciążenia i monitorowanie stanu węzłów dla szybkiej i niezawodnej bramy do najbliższego dostępnego węzła
-    - Plan Premium umożliwiający punkt końcowy WSS i brak limitów zapytań
+    - Plan Premium umożliwiający punkt końcowy WSS i brak limitu zapytań
     - Wdrożenie pełnego węzła i węzła walidatora jednym kliknięciem dla ponad 40 łańcuchów
     - Skalowanie w miarę potrzeb
     - Narzędzia analityczne
-    - Pulpit nawigacyjny
+    - Panel
     - Punkty końcowe RPC, HTTPS i WSS
     - Bezpośrednie wsparcie
 
@@ -123,15 +123,15 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Dedykowany darmowy plan
     - Obsługa wielu łańcuchów (ponad 17 blockchainów)
     - Węzły archiwalne
-    - Całodobowe wsparcie na Discordzie
-    - Całodobowe monitorowanie i alerty
+    - Wsparcie 24/7 na Discordzie
+    - Monitorowanie i alerty 24/7
     - Ogólne SLA na poziomie 99,9%
     - Płatność w krypto
 
 - [**BlockDaemon**](https://blockdaemon.com/)
   - [Dokumentacja](https://ubiquity.docs.blockdaemon.com/)
   - Korzyści
-    - Pulpit nawigacyjny
+    - Panel
     - Rozliczenie za węzeł
     - Analityka
 
@@ -143,7 +143,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Darmowy pakiet powitalny i pakiet miesięczny
     - Metoda Trace + obsługa danych archiwalnych
     - Pakiety ważne do 90 dni
-    - Niestandardowy plan i płatność zgodnie z użyciem (pay as you go)
+    - Niestandardowy plan i płatność w miarę użycia
     - Płatność w krypto
     - Bezpośrednie wsparcie i wsparcie techniczne
 
@@ -152,9 +152,9 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - Funkcje
     - Wysoce dostępna, szybka i skalowalna usługa RPC
     - Obsługa wielu łańcuchów
-    - Darmowe taryfy
-    - Przyjazny dla użytkownika pulpit nawigacyjny
-    - Zapewnia usługi danych blockchain wykraczające poza RPC
+    - Darmowe plany
+    - Przyjazny dla użytkownika panel
+    - Zapewnia usługi danych blockchain poza RPC
 
 - [**Chainstack**](https://chainstack.com/)
   - [Dokumentacja](https://docs.chainstack.com/)
@@ -165,9 +165,9 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Punkty końcowe RPC i WSS
     - Dedykowane pełne węzły i węzły archiwalne
     - Szybki czas synchronizacji dla dedykowanych wdrożeń
-    - Przynieś własną chmurę (Bring your cloud)
+    - Możliwość użycia własnej chmury
     - Cennik godzinowy
-    - Bezpośrednie całodobowe wsparcie
+    - Bezpośrednie wsparcie 24/7
 
 - [**dRPC**](https://drpc.org/)
   - [Dokumentacja](https://drpc.org/docs)
@@ -177,7 +177,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Rozproszona pula ponad 40 dostawców
     - Globalny zasięg z dziewięcioma (9) klastrami geograficznymi
     - System równoważenia obciążenia oparty na sztucznej inteligencji
-    - Płatność zgodnie z użyciem ze stałą stawką — bez podwyżek, bez wygasania, bez długoterminowych zobowiązań
+    - Płatność w miarę użycia ze stałą stawką — bez podwyżek, bez wygasania, bez długoterminowych zobowiązań
     - Nielimitowane klucze, szczegółowe dostosowywanie kluczy, role w zespole, ochrona front-endu
     - Stała stawka za metody wynosząca 20 jednostek obliczeniowych (CU) na metodę
     - [Lista łańcuchów publicznych punktów końcowych](https://drpc.org/chainlist)
@@ -201,21 +201,21 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Opcja darmowego planu
     - Skalowanie w miarę potrzeb
     - Analityka
-    - Pulpit nawigacyjny
+    - Panel
     - Unikalne punkty końcowe API
     - Dedykowane pełne węzły
     - Szybki czas synchronizacji dla dedykowanych wdrożeń
-    - Bezpośrednie całodobowe wsparcie
+    - Bezpośrednie wsparcie 24/7
     - Dostęp do ponad 50 węzłów blockchain
 
 - [**Infura**](https://infura.io/)
-  - [Dokumentacja](https://infura.io/docs)
+  - [Dokumentacja](https://docs.infura.io/)
   - Funkcje
     - Opcja darmowego planu
     - Skalowanie w miarę potrzeb
     - Płatne dane archiwalne
     - Bezpośrednie wsparcie
-    - Pulpit nawigacyjny
+    - Panel
 
 - [**Kaleido**](https://kaleido.io/)
   - [Dokumentacja](https://docs.kaleido.io/)
@@ -231,12 +231,12 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Zaawansowane zarządzanie użytkownikami zarówno dla administratorów, jak i użytkowników końcowych
     - Wysoce skalowalna, odporna infrastruktura klasy korporacyjnej
     - Zarządzanie kluczami prywatnymi w chmurze HSM
-    - Tethering do sieci głównej Ethereum
+    - Powiązanie z siecią główną Ethereum (Ethereum Mainnet Tethering)
     - Certyfikaty ISO 27k i SOC 2, Typ 2
-    - Dynamiczna konfiguracja w czasie wykonywania (np. dodawanie integracji z chmurą, zmiana wejść węzłów itp.)
+    - Dynamiczna konfiguracja w czasie działania (np. dodawanie integracji z chmurą, zmiana wejść węzłów itp.)
     - Obsługa orkiestracji wdrożeń wielochmurowych, wieloregionalnych i hybrydowych
     - Prosty cennik godzinowy oparty na modelu SaaS
-    - SLA i całodobowe wsparcie
+    - SLA i wsparcie 24/7
 
 - [**Lava Network**](https://www.lavanet.xyz/)
   - [Dokumentacja](https://docs.lavanet.xyz/)
@@ -258,7 +258,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Skupienie na prywatności (polityka braku logów)
     - Obsługa wielu łańcuchów (cross-chain)
     - Skalowanie w miarę potrzeb
-    - Pulpit nawigacyjny
+    - Panel
     - Unikalne SDK Ethereum
     - Unikalne punkty końcowe API
     - Bezpośrednie wsparcie techniczne
@@ -267,18 +267,18 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - [Dokumentacja](https://docs.nodereal.io/docs/introduction)
   - Funkcje
     - Niezawodne, szybkie i skalowalne usługi API RPC
-    - Ulepszone API dla programistów Web3
+    - Ulepszone API dla deweloperów Web3
     - Obsługa wielu łańcuchów
     - Rozpocznij za darmo
 
 - [**NodeFlare**](https://nodeflare.app/)
   - [Dokumentacja](https://nodeflare.app/docs/quick-start)
   - Funkcje
-    - 8 łańcuchów EVM, w tym Ethereum, Base, Arbitrum One i Optimism
-    - 4 regiony (Europa, Azja, Ameryka Północna) z automatycznym przełączaniem awaryjnym na najbliższy sprawny węzeł
-    - Darmowy publiczny punkt końcowy (bez klucza API) + darmowy plan z 3 mln jednostek obliczeniowych miesięcznie
-    - Rozliczanie w jednostkach obliczeniowych — płać tylko za to, z czego korzystasz, cięższe wywołania kosztują więcej
-    - Brak ograniczania przepustowości (throttling) w płatnych planach
+    - 17 łańcuchów EVM, w tym Ethereum, Base, Arbitrum One, Optimism i Unichain
+    - Własne węzły bare-metal z bramami we Frankfurcie, Londynie, Ashburn, Chicago, Los Angeles i Singapurze
+    - Darmowy publiczny punkt końcowy (bez klucza API, 50 żądań na 10 sekund na IP)
+    - Darmowy klucz API z 3 mln jednostek obliczeniowych miesięcznie i 10 żądaniami na sekundę, bez karty kredytowej
+    - Rozliczanie w jednostkach obliczeniowych — cięższe wywołania kosztują więcej
 
 - [**NOWNodes**](https://nownodes.io/)
   - Funkcje
@@ -286,7 +286,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Darmowy klucz API
     - Eksploratory bloków
     - Czas odpowiedzi API ⩽ 1 sek.
-    - Całodobowy zespół wsparcia
+    - Zespół wsparcia 24/7
     - Osobisty opiekun konta
     - Węzły współdzielone, archiwalne, zapasowe i dedykowane
 
@@ -298,31 +298,31 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Program Pre-Stake+ (jeśli potrzebujesz więcej niż 1 mln żądań dziennie)
     - Obsługa ponad 15 blockchainów
     - Ponad 6400 węzłów zarabiających POKT za obsługę aplikacji
-    - Obsługa węzłów archiwalnych, węzłów archiwalnych z funkcją Tracing i węzłów sieci testowej
-    - Różnorodność klientów węzłów w sieci głównej Ethereum
+    - Obsługa węzłów archiwalnych, węzłów archiwalnych z tracingiem i węzłów sieci testowej
+    - Różnorodność klientów węzłów sieci głównej Ethereum
     - Brak pojedynczego punktu awarii
     - Zerowy czas przestoju
-    - Opłacalna tokenomika bliska zeru (stakuj POKT raz, aby uzyskać przepustowość sieci)
+    - Opłacalna tokenomika bliska zeru (zastakuj POKT raz, aby uzyskać przepustowość sieci)
     - Brak miesięcznych kosztów utopionych, zamień swoją infrastrukturę w aktywo
     - Równoważenie obciążenia wbudowane w protokół
     - Nieskończone skalowanie liczby żądań dziennie i węzłów na godzinę w miarę potrzeb
     - Najbardziej prywatna, odporna na cenzurę opcja
-    - Praktyczne wsparcie dla programistów
-    - Pulpit nawigacyjny i analityka [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Praktyczne wsparcie dla deweloperów
+    - Panel i analityka [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentacja](https://www.quicknode.com/docs/)
   - Funkcje
-    - Całodobowe wsparcie techniczne i społeczność programistów na Discordzie
-    - Zrównoważona geograficznie, wielochmurowa/sprzętowa sieć o niskich opóźnieniach
+    - Wsparcie techniczne 24/7 i społeczność deweloperów na Discordzie
+    - Zrównoważona geograficznie, wielochmurowa/metalowa sieć o niskich opóźnieniach
     - Obsługa wielu łańcuchów (Optimism, Arbitrum, Polygon + 11 innych)
     - Warstwy pośrednie dla szybkości i stabilności (routing wywołań, pamięć podręczna, indeksowanie)
-    - Monitorowanie inteligentnych kontraktów za pomocą Webhooków
-    - Intuicyjny pulpit nawigacyjny, pakiet analityczny, kompozytor RPC
+    - Monitorowanie inteligentnych kontraktów za pomocą webhooków
+    - Intuicyjny panel, pakiet analityczny, kompozytor RPC
     - Zaawansowane funkcje bezpieczeństwa (JWT, maskowanie, białe listy)
     - API danych i analityki NFT
     - [Certyfikat SOC2](https://www.quicknode.com/security)
-    - Odpowiednie dla programistów i przedsiębiorstw
+    - Odpowiednie dla deweloperów i przedsiębiorstw
 
 - [**Rivet**](https://rivet.cloud/)
   - [Dokumentacja](https://rivet.readthedocs.io/en/latest/)
@@ -334,7 +334,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - [Dokumentacja](https://docs.senseinode.com/)
   - Funkcje
     - Węzły dedykowane i współdzielone
-    - Pulpit nawigacyjny
+    - Panel
     - Hosting poza AWS u wielu dostawców hostingu w różnych lokalizacjach w Ameryce Łacińskiej
     - Klienty Prysm i Lighthouse
 
@@ -346,9 +346,9 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Obsługa GraphQL
     - Punkty końcowe RPC i WSS
     - Dedykowane pełne węzły
-    - Przynieś własną chmurę (Bring your cloud)
+    - Możliwość użycia własnej chmury
     - Narzędzia analityczne
-    - Pulpit nawigacyjny
+    - Panel
     - Cennik godzinowy
     - Bezpośrednie wsparcie
 
@@ -370,11 +370,11 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
 - [**Tokenview**](https://services.tokenview.io/)
   - [Dokumentacja](https://services.tokenview.io/docs?type=nodeService)
   - Funkcje
-    - Całodobowe wsparcie techniczne i społeczność programistów na Telegramie
+    - Wsparcie techniczne 24/7 i społeczność deweloperów na Telegramie
     - Obsługa wielu łańcuchów (Bitcoin, Ethereum, Tron, BNB Smart Chain, Ethereum Classic)
     - Zarówno punkty końcowe RPC, jak i WSS są otwarte do użytku
-    - Nielimitowany dostęp do API danych archiwalnych
-    - Pulpit nawigacyjny z Request Explorer i Mempool Watcher
+    - Nieograniczony dostęp do API danych archiwalnych
+    - Panel z Request Explorer i Mempool Watcher
     - API danych NFT i powiadomienia Webhook
     - Płatność w krypto
     - Zewnętrzne wsparcie dla dodatkowych wymagań dotyczących zachowania
@@ -385,8 +385,8 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
     - Niezawodność danych
     - Nieprzerwane połączenie bez przestojów
     - Automatyzacja procesów
-    - Darmowe taryfy
-    - Wysokie limity, które odpowiadają każdemu użytkownikowi
+    - Darmowe plany
+    - Wysokie limity, które pasują każdemu użytkownikowi
     - Obsługa różnych węzłów
     - Skalowanie zasobów
     - Wysokie prędkości przetwarzania
@@ -394,7 +394,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
 - [**ZMOK**](https://zmok.io/)
   - [Dokumentacja](https://docs.zmok.io/)
   - Funkcje
-    - Wyprzedzanie transakcji (front-running) jako usługa
+    - Wyprzedzanie transakcji jako usługa
     - Globalny mempool transakcji z metodami wyszukiwania/filtrowania
     - Nielimitowana opłata za transakcję i nieskończony gaz do wysyłania transakcji
     - Najszybsze pobieranie nowego bloku i odczyt blockchaina
@@ -404,13 +404,12 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
   - [Dokumentacja](https://www.zeeve.io/docs/)
   - Funkcje
     - Platforma automatyzacji no-code klasy korporacyjnej zapewniająca wdrażanie, monitorowanie i zarządzanie węzłami i sieciami blockchain
-    - Ponad 30 obsługiwanych protokołów i integracji, a wciąż dodawane są kolejne
+    - Ponad 30 obsługiwanych protokołów i integracji, a kolejne są dodawane
     - Usługi infrastruktury Web3 o wartości dodanej, takie jak zdecentralizowane przechowywanie, zdecentralizowana tożsamość i API danych księgi blockchain dla rzeczywistych przypadków użycia
-    - Całodobowe wsparcie i proaktywne monitorowanie zapewniają ciągłą sprawność węzłów.
-    - Punkty końcowe RPC oferują uwierzytelniony dostęp do API, bezproblemowe zarządzanie dzięki intuicyjnemu pulpitowi nawigacyjnemu i analityce.
-    - Zapewnia do wyboru opcje zarządzanej chmury i własnej chmury (bring your own cloud) oraz obsługuje wszystkich głównych dostawców chmury, takich jak AWS, Azure, Google Cloud, Digital Ocean, a także rozwiązania lokalne (on-premise).
+    - Wsparcie 24/7 i proaktywne monitorowanie zapewniają ciągłe zdrowie węzłów.
+    - Punkty końcowe RPC oferują uwierzytelniony dostęp do API, bezproblemowe zarządzanie z intuicyjnym panelem i analityką.
+    - Zapewnia do wyboru opcje zarządzanej chmury i własnej chmury oraz obsługuje wszystkich głównych dostawców chmury, takich jak AWS, Azure, Google Cloud, Digital Ocean i rozwiązania lokalne (on-premise).
     - Używamy inteligentnego routingu, aby za każdym razem trafiać do węzła znajdującego się najbliżej Twojego użytkownika
-
 
 ## Dalsza lektura {#further-reading}
 
@@ -422,5 +421,4 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum, śmia
 
 ## Powiązane samouczki {#related-tutorials}
 
-- [Wprowadzenie do programowania w Ethereum przy użyciu Alchemy](/developers/tutorials/getting-started-with-ethereum-development-using-alchemy/)
 - [Przewodnik po wysyłaniu transakcji przy użyciu Web3 i Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)

@@ -80,14 +80,9 @@ Ceci reste une simplification : les entiers et les zéros dans les schémas ci-d
 
 Ainsi, les valeurs réelles pour les types à longueur variable sont stockées dans un tas à la fin de l'objet sérialisé, avec leurs décalages stockés à leurs positions correctes dans la liste ordonnée des champs.
 
-Il existe également des cas particuliers qui nécessitent un traitement spécifique, comme le type `BitList` qui nécessite l'ajout d'une limite de longueur lors de la sérialisation et sa suppression lors de la désérialisation. Tous les détails sont disponibles dans les [spécifications SSZ](https://github.com/ethereum/consensus-specs/blob/master/ssz/simple-serialize.md).
+Il existe également des cas particuliers qui nécessitent un traitement spécifique, comme le type `BitList` qui nécessite l'ajout d'une limite de longueur lors de la sérialisation et sa suppression lors de la désérialisation. Tous les détails sont disponibles dans les [spécifications SSZ](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/simple-serialize.md).
 
-### Désérialisation {#deserialization}
-
-Désérialiser cet objet nécessite le <b>schéma</b>. Le schéma définit la disposition précise des données sérialisées afin que chaque élément spécifique puisse être désérialisé à partir d'un blob d'octets en un objet significatif dont les éléments ont le bon type, la bonne valeur, la bonne taille et la bonne position. C'est le schéma qui indique au désérialiseur quelles valeurs sont des valeurs réelles et lesquelles sont des décalages. Tous les noms de champs disparaissent lorsqu'un objet est sérialisé, mais sont réinstanciés lors de la désérialisation conformément au schéma.
-
-Consultez [ssz.dev](https://www.ssz.dev/overview) pour une explication interactive à ce sujet.
-
+La désérialisation de cet objet nécessite le <b>schéma</b>. Le schéma définit la disposition précise des données sérialisées afin que chaque élément spécifique puisse être désérialisé à partir d'un blob d'octets en un objet significatif dont les éléments ont le bon type, la bonne valeur, la bonne taille et la bonne position. C'est le schéma qui indique au désérialiseur quelles valeurs sont des valeurs réelles et lesquelles sont des décalages. Tous les noms de champs disparaissent lorsqu'un objet est sérialisé, mais sont réinstanciés lors de la désérialisation conformément au schéma.
 ## Merkleisation {#merkleization}
 
 Cet objet sérialisé SSZ peut ensuite être merkleisé, c'est-à-dire transformé en une représentation en arbre de Merkle de ces mêmes données. Tout d'abord, le nombre de morceaux de 32 octets dans l'objet sérialisé est déterminé. Ce sont les « feuilles » de l'arbre. Le nombre total de feuilles doit être une puissance de 2 afin que le hachage conjoint des feuilles produise finalement une seule racine d'arbre de hachage (hash-tree-root). Si ce n'est pas naturellement le cas, des feuilles supplémentaires contenant 32 octets de zéros sont ajoutées. Sous forme de diagramme :
@@ -124,7 +119,7 @@ Cette représentation fournit un indice de nœud pour chaque donnée dans l'arbr
 
 ## Preuves multiples (Multiproofs) {#multiproofs}
 
-Fournir la liste des indices généralisés représentant un élément spécifique nous permet de le vérifier par rapport à la racine de l'arbre de hachage (hash-tree-root). Cette racine est notre version acceptée de la réalité. Toute donnée qui nous est fournie peut être vérifiée par rapport à cette réalité en l'insérant au bon endroit dans l'arbre de Merkle (déterminé par son indice généralisé) et en observant que la racine reste constante. Il existe des fonctions dans les spécifications [ici](https://github.com/ethereum/consensus-specs/blob/master/ssz/merkle-proofs.md#merkle-multiproofs) qui montrent comment calculer l'ensemble minimal de nœuds requis pour vérifier le contenu d'un ensemble particulier d'indices généralisés.
+Fournir la liste des indices généralisés représentant un élément spécifique nous permet de le vérifier par rapport à la racine de l'arbre de hachage (hash-tree-root). Cette racine est notre version acceptée de la réalité. Toute donnée qui nous est fournie peut être vérifiée par rapport à cette réalité en l'insérant au bon endroit dans l'arbre de Merkle (déterminé par son indice généralisé) et en observant que la racine reste constante. Il existe des fonctions dans les spécifications [ici](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/merkle-proofs.md#merkle-multiproofs) qui montrent comment calculer l'ensemble minimal de nœuds requis pour vérifier le contenu d'un ensemble particulier d'indices généralisés.
 
 Par exemple, pour vérifier les données à l'indice 9 dans l'arbre ci-dessous, nous avons besoin du hash des données aux indices 8, 9, 5, 3, 1.
 Le hash de (8,9) doit être égal au hash (4), qui est haché avec 5 pour produire 2, qui est haché avec 3 pour produire la racine de l'arbre 1. Si des données incorrectes étaient fournies pour 9, la racine changerait ; nous le détecterions et la vérification de la branche échouerait.
@@ -138,10 +133,7 @@ Le hash de (8,9) doit être égal au hash (4), qui est haché avec 5 pour produi
 8*     9*   10    11   12    13    14    15
 ```
 
-## Complément d'information {#further-reading}
-
-- [Mise à niveau d'Ethereum : SSZ](https://eth2book.info/altair/part2/building_blocks/ssz)
-- [Mise à niveau d'Ethereum : Merkleisation](https://eth2book.info/altair/part2/building_blocks/merkleization)
+- [Upgrading Ethereum : SSZ](https://eth2book.info/altair/part2/building_blocks/ssz)
+- [Upgrading Ethereum : Merkleisation](https://eth2book.info/altair/part2/building_blocks/merkleization)
 - [Implémentations SSZ](https://github.com/ethereum/consensus-specs/issues/2138)
 - [Calculateur SSZ](https://simpleserialize.com/)
-- [SSZ.dev](https://www.ssz.dev/)

@@ -1,7 +1,7 @@
 ---
-title: Úvod do Web3
-metaTitle: Co je Web3 a proč je důležitý?
-description: Úvod do Web3 – další evoluce World Wide Webu – a proč na něm záleží.
+title: "Úvod do Web3"
+metaTitle: "Co je Web3 a proč je důležitý?"
+description: "Úvod do Web3 – další evoluce World Wide Webu – a proč na něm záleží."
 lang: cs
 ---
 
@@ -22,13 +22,13 @@ V roce 1989 v ženevském CERNu Tim Berners-Lee pilně vyvíjel protokoly, ze kt
 
 První zrod Berners-Leeova výtvoru, dnes známého jako „Web 1.0“, proběhl zhruba v letech 1990 až 2004. Web 1.0 tvořily převážně statické webové stránky vlastněné společnostmi a interakce mezi uživateli se blížila nule – jednotlivci zřídkakdy vytvářeli obsah – což vedlo k tomu, že se stal známým jako web pouze pro čtení.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Architektura klient-server reprezentující Web 1.0](./web1.png)
 
 ### Web 2.0: Čtení a zápis (2004–současnost) {#web2}
 
 Období Web 2.0 začalo v roce 2004 s nástupem platforem sociálních médií. Místo webu pouze pro čtení se web vyvinul na web pro čtení i zápis. Místo toho, aby společnosti pouze poskytovaly obsah uživatelům, začaly také poskytovat platformy pro sdílení obsahu vytvářeného uživateli a zapojení do interakcí mezi uživateli. Jak se na internet připojovalo stále více lidí, hrstka předních společností začala ovládat neúměrné množství provozu a hodnoty generované na webu. Web 2.0 také zrodil model příjmů založený na reklamě. Ačkoli uživatelé mohli vytvářet obsah, nevlastnili jej a neměli prospěch z jeho monetizace.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Architektura klient-server reprezentující Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Období Web 2.0 začalo v roce 2004 s nástupem platforem sociálních médií. 
 
 Koncept „Web 3.0“ vytvořil spoluzakladatel [Etherea](/) Gavin Wood krátce po spuštění Etherea v roce 2014. Gavin zformuloval řešení problému, který pociťovalo mnoho raných osvojitelů kryptoměn: web vyžadoval příliš mnoho důvěry. To znamená, že většina webu, který lidé dnes znají a používají, spoléhá na důvěru v hrstku soukromých společností, že budou jednat v nejlepším zájmu veřejnosti.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Decentralizovaná architektura uzlů reprezentující Web3](./web3.png)
 
 ### Co je Web3? {#what-is-web3}
 
@@ -128,9 +128,9 @@ Technická bariéra vstupu pro používání Web3 je v současné době příli�
 
 ### Vzdělávání {#education}
 
-Web3 představuje nová paradigmata, která vyžadují osvojení si jiných mentálních modelů, než jaké se používají ve Web 2.0. Podobná vzdělávací kampaň proběhla, když Web 1.0 získával na popularitě na konci 90. let; zastánci World Wide Webu používali řadu vzdělávacích technik ke vzdělávání veřejnosti, od jednoduchých metafor (informační dálnice, prohlížeče, surfování po webu) až po [televizní vysílání](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 není těžký, ale je jiný. Vzdělávací iniciativy informující uživatele Web2 o těchto paradigmatech Web3 jsou pro jeho úspěch zásadní.
+Web3 přináší nová paradigmata, která vyžadují osvojení si jiných mentálních modelů než těch, které se používají ve Web 2.0. Podobná vzdělávací kampaň proběhla, když koncem 90. let získával na popularitě Web 1.0; zastánci World Wide Webu využívali k edukaci veřejnosti řadu vzdělávacích technik, od jednoduchých metafor (informační dálnice, prohlížeče, surfování po webu) až po [televizní vysílání](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 není složitý, ale je jiný. Vzdělávací iniciativy, které informují uživatele Web2 o těchto paradigmatech Web3, jsou pro jeho úspěch naprosto zásadní.
 
-Ethereum.org přispívá ke vzdělávání o Web3 prostřednictvím našeho [překladatelského programu](/contributing/translation-program/), jehož cílem je přeložit důležitý obsah o Ethereu do co nejvíce jazyků.
+Ethereum.org přispělo ke vzdělávání o Web3 prostřednictvím svého [překladatelského programu](/contributing/translation-program/), díky kterému je důležitý obsah o Ethereu dostupný v desítkách jazyků.
 
 ### Centralizovaná infrastruktura {#centralized-infrastructure}
 

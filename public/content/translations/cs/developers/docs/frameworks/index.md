@@ -1,6 +1,6 @@
 ---
 title: "Frameworky pro vývoj dapp"
-description: "Prozkoumejte výhody frameworků a porovnejte dostupné možnosti."
+description: "Porovnejte vývojové frameworky Etherea, jako jsou Foundry a Hardhat. Zjistěte, co vám framework nabízí pro kompilaci, testování a nasazení chytrých kontraktů."
 lang: cs
 ---
 
@@ -30,9 +30,9 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 
 ## Dostupné frameworky {#available-frameworks}
 
-**Foundry** - **_Foundry je bleskově rychlá, přenositelná a modulární sada nástrojů pro vývoj aplikací na Ethereu_**
+**Foundry** - **_Foundry je bleskově rychlá, přenositelná a modulární sada nástrojů pro vývoj aplikací na Ethereu._**
 
-- [Nainstalovat Foundry](https://book.getfoundry.sh/)
+- [Instalace Foundry](https://book.getfoundry.sh/)
 - [Kniha o Foundry](https://book.getfoundry.sh/)
 - [Komunitní chat Foundry na Telegramu](https://t.me/foundry_support)
 - [Awesome Foundry](https://github.com/crisgarner/awesome-foundry)
@@ -64,19 +64,20 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 - [Šablony](https://github.com/PaulRBerg/create-eth-app/tree/develop/templates)
 
-**Scaffold-ETH -** **_Ethers.js + Hardhat + React komponenty a hooky pro Web3: vše, co potřebujete, abyste mohli začít budovat decentralizované aplikace poháněné chytrými kontrakty._**
+**Scaffold-ETH 2 -** **_Next.js, Wagmi, Viem a RainbowKit s možností volby mezi Hardhat nebo Foundry: hot reload kontraktů, vlastní React hooky, jednorázová peněženka (burner wallet) a lokální faucet, a rozšiřující moduly pro full-stack vývoj decentralizovaných aplikací (dapp)._**
 
+- [Webové stránky](https://scaffoldeth.io/)
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 
-**Tenderly -** **_Vývojová platforma pro Web3, která umožňuje blockchainovým vývojářům budovat, testovat, ladit, monitorovat a provozovat chytré kontrakty a zlepšovat UX dapp._**
+**Tenderly -** **_Vývojová platforma pro Web3, která umožňuje blockchainovým vývojářům vytvářet, testovat, ladit, monitorovat a provozovat chytré kontrakty a zlepšovat UX dapp._**
 
-- [Webová stránka](https://tenderly.co/)
+- [Webové stránky](https://tenderly.co/)
 - [Dokumentace](https://docs.tenderly.co/)
 
 **The Graph -** **_The Graph pro efektivní dotazování na blockchainová data._**
 
-- [Webová stránka](https://thegraph.com/)
-- [Návod](/developers/tutorials/the-graph-fixing-web3-data-querying/)
+- [Webové stránky](https://thegraph.com/)
+- [Dokumentace](https://thegraph.com/docs/en/)
 
 **Alchemy -** **_Vývojová platforma pro Ethereum._**
 
@@ -90,7 +91,7 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 - [GitHub](https://github.com/node-real)
 - [Discord](https://discord.gg/V5k5gsuE)
 
-**thirdweb SDK -** **_Budujte Web3 aplikace, které mohou interagovat s vašimi chytrými kontrakty pomocí našich výkonných SDK a CLI._**
+**thirdweb SDK -** **_Vytvářejte Web3 aplikace, které mohou komunikovat s vašimi chytrými kontrakty pomocí našich výkonných SDK a CLI._**
 
 - [Dokumentace](https://portal.thirdweb.com/sdk/)
 - [GitHub](https://github.com/thirdweb-dev/)
@@ -101,9 +102,9 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 - [GitHub](https://github.com/chainstack)
 - [Discord](https://discord.gg/BSb5zfp9AT)
 
-**Crossmint -** **_Podniková vývojová platforma pro Web3, která vám umožňuje budovat NFT aplikace na všech hlavních řetězcích EVM (a dalších)._**
+**Crossmint -** **_Podniková vývojová platforma pro Web3, která vám umožňuje vytvářet aplikace NFT na všech hlavních řetězcích EVM (a dalších)._**
 
-- [Webová stránka](https://www.crossmint.com)
+- [Webové stránky](https://www.crossmint.com)
 - [Dokumentace](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
 
@@ -111,11 +112,10 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 
 - [Dokumentace](https://eth-brownie.readthedocs.io/en/latest/)
 - [GitHub](https://github.com/eth-brownie/brownie)
-- **Brownie je v současné době neudržovaný**
+- **Brownie v současné době není udržován**
 
-**OpenZeppelin SDK -** **_Ultimátní sada nástrojů pro chytré kontrakty: Sada nástrojů, která vám pomůže vyvíjet, kompilovat, aktualizovat, nasadit a interagovat s chytrými kontrakty._**
+**OpenZeppelin SDK -** **_Ultimátní sada nástrojů pro chytré kontrakty: Sada nástrojů, která vám pomůže vyvíjet, kompilovat, aktualizovat, nasazovat a komunikovat s chytrými kontrakty._**
 
-- [OpenZeppelin Defender SDK](https://docs.openzeppelin.com/defender/sdk)
 - [GitHub](https://github.com/OpenZeppelin/openzeppelin-sdk)
 - [Komunitní fórum](https://forum.openzeppelin.com/c/support/17)
 - **Vývoj OpenZeppelin SDK byl ukončen**
@@ -124,27 +124,32 @@ Než se ponoříte do frameworků, doporučujeme vám nejprve si přečíst ná�
 
 - [GitHub](https://github.com/catapulta-sh)
 
-**GoldRush (poháněno Covalent) -** **_GoldRush nabízí nejkomplexnější sadu API pro blockchainová data pro vývojáře, analytiky a podniky. Ať už budujete DeFi dashboard, peněženku, obchodního bota, AI agenta nebo platformu pro dodržování předpisů, datová API poskytují rychlý, přesný a pro vývojáře přívětivý přístup k nezbytným onchain datům, která potřebujete_**
+**GoldRush (poháněno Covalent) -** **_GoldRush nabízí nejkomplexnější sadu API pro blockchainová data pro vývojáře, analytiky a podniky. Ať už vytváříte řídicí panel DeFi, peněženku, obchodního bota, AI agenta nebo platformu pro dodržování předpisů, datová API poskytují rychlý, přesný a pro vývojáře přívětivý přístup k nezbytným onchain datům, která potřebujete._**
 
-- [Webová stránka](https://goldrush.dev/)
+- [Webové stránky](https://goldrush.dev/)
 - [Dokumentace](https://goldrush.dev/docs/chains/ethereum)
 - [GitHub](https://github.com/covalenthq)
 - [Discord](https://www.covalenthq.com/discord/)
 
-**Wake -** **_Komplexní framework v Pythonu pro testování kontraktů, fuzzing, nasazení, skenování zranitelností a navigaci v kódu._**
+**Wake -** **_All-in-one framework v Pythonu pro testování kontraktů, fuzzing, nasazení, skenování zranitelností a navigaci v kódu._**
 
 - [Domovská stránka](https://getwake.io/)
 - [Dokumentace](https://ackeeblockchain.com/wake/docs/latest/)
 - [GitHub](https://github.com/Ackee-Blockchain/wake)
 - [Rozšíření pro VS Code](https://marketplace.visualstudio.com/items?itemName=AckeeBlockchain.tools-for-solidity)
 
-**Veramo -** **_Open source, modulární a agnostický framework, který vývojářům decentralizovaných aplikací usnadňuje zabudování decentralizovaných identit a ověřitelných pověření do jejich aplikací._**
+**Veramo -** **_Open source, modulární a agnostický framework, který vývojářům decentralizovaných aplikací (dapp) usnadňuje zabudování decentralizovaných identit a ověřitelných pověření do jejich aplikací._**
 
 - [Domovská stránka](https://veramo.io/)
 - [Dokumentace](https://veramo.io/docs/basics/introduction)
 - [GitHub](https://github.com/uport-project/veramo)
 - [Discord](https://discord.com/invite/FRRBdjemHV)
 - [NPM balíček](https://www.npmjs.com/package/@veramo/core)
+
+**Moccasin -** **_Rychlý, pythonický framework pro vývoj a testování chytrých kontraktů pro Vyper, postavený na Titanoboa._**
+
+- [Dokumentace](https://cyfrin.github.io/moccasin/)
+- [GitHub](https://github.com/Cyfrin/moccasin)
 
 ## Další čtení {#further-reading}
 
@@ -154,6 +159,6 @@ _Víte o komunitním zdroji, který vám pomohl? Upravte tuto stránku a přidej
 
 - [Nastavení lokálního vývojového prostředí](/developers/local-environment/)
 
-## Návody: Vývojové frameworky na Ethereu {#tutorials}
+## Tutoriály: Vývojové frameworky na Ethereu {#tutorials}
 
-- [Chytrý kontrakt Hello World pro začátečníky – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Vytvořte a nasaďte chytrý kontrakt hello world pomocí Hardhat a poté jej připojte k frontendu._
+- [Chytrý kontrakt Hello World pro začátečníky](/developers/tutorials/hello-world-smart-contract/) _– Vytvořte a nasaďte chytrý kontrakt hello world pomocí Hardhat._

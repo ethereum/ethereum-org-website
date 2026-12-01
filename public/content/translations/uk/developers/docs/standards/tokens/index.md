@@ -29,13 +29,16 @@ incomplete: true
 
 Повний список пропозицій [ERC](https://eips.ethereum.org/erc).
 
-## Додаткові матеріали {#further-reading}
+## Додаткова література {#further-reading}
 
 _Знаєте ресурс спільноти, який вам допоміг? Відредагуйте цю сторінку та додайте його!_
 
+- [Контрольний список інтеграції токенів](https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md) — _Trail of Bits_
+- [Документація ОупенЗеппелін: Токени](https://docs.openzeppelin.com/contracts/5.x/tokens) — _ОупенЗеппелін_
+- [Небезпеки інтеграції токенів (PDF)](https://github.com/OpenZeppelin/workshops/blob/master/11-dangers-token-integration/slides.pdf) — _ОупенЗеппелін_
 ## Пов'язані посібники {#related-tutorials}
 
 - [Контрольний список інтеграції токенів](/developers/tutorials/token-integration-checklist/) _— контрольний список речей, які слід враховувати під час взаємодії з токенами._
-- [Розуміння смарт-контракту токена ERC20](/developers/tutorials/understand-the-erc-20-token-smart-contract/) _— вступ до розгортання вашого першого смарт-контракту в тестовій мережі Етеріуму._
-- [Перекази та схвалення токенів ERC20 зі смарт-контракту Solidity](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _— як використовувати смарт-контракт для взаємодії з токеном за допомогою мови Solidity._
-- [Реалізація ринку ERC721 [практичний посібник]](/developers/tutorials/how-to-implement-an-erc721-market/) _— як виставити токенізовані предмети на продаж на децентралізованій дошці оголошень._
+- [Огляд контракту ERC-20](/developers/tutorials/erc20-annotated-code/) _— детальний огляд реалізації контракту ERC-20 від ОупенЗеппелін з поясненням кожного рядка._
+- [Передача та схвалення токенів ERC-20 зі смарт-контракту на Solidity](/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/) _— як використовувати смарт-контракт для взаємодії з токеном за допомогою мови Solidity._
+- [Реалізація ринку ERC-721 [практичний посібник]](/developers/tutorials/how-to-implement-an-erc721-market/) _— як виставити токенізовані предмети на продаж на децентралізованій дошці оголошень._

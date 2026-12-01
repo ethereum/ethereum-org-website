@@ -1,17 +1,14 @@
 "use client"
-
 import { Fragment, useState } from "react"
+import { useTranslations } from "next-intl"
 
 import type { StablecoinType } from "@/lib/types"
 
 import { Image } from "@/components/Image"
-
-import { cn } from "@/lib/utils/cn"
-
-import { Button } from "./ui/buttons/Button"
-import { Flex } from "./ui/flex"
-import InlineLink from "./ui/Link"
-import { LinkBox, LinkOverlay } from "./ui/link-box"
+import { Button } from "@/components/ui/buttons/Button"
+import { Flex } from "@/components/ui/flex"
+import InlineLink from "@/components/ui/Link"
+import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import {
   Table,
   TableBody,
@@ -19,32 +16,36 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "./ui/table"
-import { Tag } from "./ui/tag"
+} from "@/components/ui/table"
+import { Tag } from "@/components/ui/tag"
 
-import useTranslation from "@/hooks/useTranslation"
+import { cn } from "@/lib/utils/cn"
 
-export type TableRow = {
+export type StablecoinsTableRow = {
   name: string
   marketCap: string
   image?: string
-  type: string
+  type: StablecoinType
   url?: string
   symbol: string
   peg: string
 }
 
 export type StablecoinsTableProps = {
-  content: Array<TableRow>
+  content: StablecoinsTableRow[]
   hasError: boolean
+  /** Rows shown initially and added per "Show more" */
+  pageSize?: number
 }
 
-const PAGE_SIZE = 10
+const StablecoinsTable = ({
+  content,
+  hasError,
+  pageSize = 10,
+}: StablecoinsTableProps) => {
+  const t = useTranslations("page-stablecoins")
 
-const StablecoinsTable = ({ content, hasError }: StablecoinsTableProps) => {
-  const { t } = useTranslation("page-stablecoins")
-
-  const [visibleRows, setVisibleRows] = useState(PAGE_SIZE)
+  const [visibleRows, setVisibleRows] = useState(pageSize)
 
   const hasMoreRows = content.length > visibleRows
   const displayedContent = content.slice(0, visibleRows)
@@ -57,8 +58,8 @@ const StablecoinsTable = ({ content, hasError }: StablecoinsTableProps) => {
   }
 
   return (
-    <div className="mt-6 w-full overflow-x-auto">
-      <Table variant="minimal" className="min-w-[520px]">
+    <div className="w-full overflow-x-auto">
+      <Table variant="minimal" className="min-w-lg">
         <TableHeader>
           <TableRow>
             <TableHead className="w-2/5 whitespace-nowrap">
@@ -145,11 +146,11 @@ const StablecoinsTable = ({ content, hasError }: StablecoinsTableProps) => {
         </TableBody>
       </Table>
       {hasMoreRows && (
-        <div className="mt-6 flex justify-center">
-          <Button onClick={() => setVisibleRows((prev) => prev + PAGE_SIZE)}>
+        <Flex className="mt-6 justify-center">
+          <Button onClick={() => setVisibleRows((prev) => prev + pageSize)}>
             {t("page-stablecoins-show-more")}
           </Button>
-        </div>
+        </Flex>
       )}
     </div>
   )

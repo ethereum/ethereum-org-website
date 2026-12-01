@@ -1,11 +1,11 @@
 ---
 title: AI agenti
 metaTitle: AI agenti | AI agenti na Ethereu
-description: "Přehled AI agentů na Ethereu"
+description: "Co jsou AI agenti na Ethereu? Zjistěte, jak autonomní agenti drží aktiva, obchodují, využívají DeFi a platí si navzájem onchain, a na jaká rizika si dát pozor."
 lang: cs
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "Lidé shromáždění u stolu s terminálem"
 summaryPoints:
   - "Umělá inteligence, která interaguje s blockchainem a nezávisle obchoduje"

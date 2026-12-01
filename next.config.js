@@ -5,6 +5,7 @@ const createNextIntlPlugin = require("next-intl/plugin")
 
 const { withSentryConfig } = require("@sentry/nextjs")
 
+const mdRedirects = require("./md-redirects.config")
 const redirects = require("./redirects.config")
 
 const i18nConfigJson = require("./i18n.config.json")
@@ -12,6 +13,18 @@ const i18nConfigJson = require("./i18n.config.json")
 const withNextIntl = createNextIntlPlugin()
 
 const LIMIT_CPUS = Number(process.env.LIMIT_CPUS ?? 2)
+
+// Written by `pnpm learner-db:prepare` on Netlify: whether this deploy gets
+// the learner database, and a preview's own database name. Absent locally
+const learnerDb = (() => {
+  try {
+    return JSON.parse(
+      require("fs").readFileSync(".netlify/learner-db.json", "utf8")
+    )
+  } catch {
+    return {}
+  }
+})()
 
 const experimental = LIMIT_CPUS
   ? {
@@ -46,6 +59,9 @@ module.exports = (phase) => {
       // (e.g. useStakingProductsCardGrid) can opt out of randomization during
       // visual test builds. Server code reads it from process.env directly.
       IS_VISUAL_TEST: process.env.IS_VISUAL_TEST,
+      LEARNER_DB_ENABLED:
+        learnerDb.enabled === undefined ? "" : String(learnerDb.enabled),
+      LEARNER_DB_NAME: learnerDb.database ?? "",
     },
     webpack: (config) => {
       config.module.rules.push({
@@ -125,7 +141,14 @@ module.exports = (phase) => {
     // Replaces config.externals.push("pino-pretty", "lokijs", "encoding")
     serverExternalPackages: ["pino-pretty", "lokijs", "encoding"],
     trailingSlash: true,
+    // Show the proxy the raw path. Otherwise Netlify appends the trailing slash
+    // before the proxy runs, hiding slash-less URLs from its 301 (#19703).
+    skipProxyUrlNormalize: true,
     images: {
+      // Disable Next's on-disk image LRU: its eager mkdir('.next/cache/images')
+      // crashes on Netlify's read-only Lambda FS as an unhandled rejection.
+      // Images are served via Netlify's image CDN (NEXT_FORCE_EDGE_IMAGES) anyway.
+      maximumDiskCacheSize: 0,
       qualities: [5, 10, 20, 35, 40, 75, 90, 100],
       deviceSizes: [640, 750, 828, 1080, 1200, 1504, 1920],
       remotePatterns: [
@@ -168,21 +191,40 @@ module.exports = (phase) => {
               key: "X-Frame-Options",
               value: "DENY",
             },
+            {
+              // RFC 8288 discovery pointer for agents; static, so no Vary
+              // fragmentation of the CDN cache.
+              key: "Link",
+              value: '</llms.txt>; rel="describedby"; type="text/plain"',
+            },
           ],
         },
       ]
     },
     async redirects() {
-      // Build a strict locale matcher from configured locales
-      const LOCALE_ALTS = i18nConfigJson.map(({ code }) => code).join("|") // e.g. "en|es|fr|..."
+      // Build a strict locale matcher from configured locales, minus the
+      // default locale, which is served unprefixed
+      const DEFAULT_LOCALE = "en"
+      const LOCALE_ALTS = i18nConfigJson
+        .map(({ code }) => code)
+        .filter((code) => code !== DEFAULT_LOCALE)
+        .join("|") // e.g. "es|fr|..."
 
-      // Helper function to generate both English (no prefix) and locale-prefixed redirects
+      // Helper function to generate English (no prefix) and locale-prefixed redirects
       const createRedirect = (source, destination, permanent = true) => {
         // For external URLs, don't modify the destination
         const isExternal = destination.startsWith("http")
 
         // English / default-locale: no prefix in source or destination
         const defaultRedirect = { source, destination, permanent }
+
+        // On Netlify the proxy issues these redirects itself (resolvePathRoute);
+        // these rules cover environments where Next's redirects run first.
+        const defaultLocaleRedirect = {
+          source: `/${DEFAULT_LOCALE}${source}`,
+          destination,
+          permanent,
+        }
 
         // Locale-prefixed: only match allowed locales (prevents matching arbitrary segments)
         const localeRedirect = {
@@ -191,7 +233,7 @@ module.exports = (phase) => {
           permanent,
         }
 
-        return [defaultRedirect, localeRedirect]
+        return [defaultRedirect, defaultLocaleRedirect, localeRedirect]
       }
 
       return [
@@ -207,6 +249,8 @@ module.exports = (phase) => {
         ...redirects.flatMap(([source, destination, permanent]) =>
           createRedirect(source, destination, permanent)
         ),
+        // Agent-facing markdown source redirects (see md-redirects.config.js)
+        ...mdRedirects(),
       ]
     },
   }
@@ -238,21 +282,43 @@ module.exports = (phase) => {
           "node_modules/@sentry/cli/**/*",
           "node_modules/canvas/**/*",
           "node_modules/@playwright/**/*",
+          // sharp's musl native binaries never load on Netlify's glibc Lambda.
+          // The Netlify plugin already strips them in CI (but not in local
+          // `netlify build`), so excluding here mainly keeps local bundle
+          // measurements representative of production; harmless in CI. sharp
+          // keeps its glibc binary for build-time plaiceholder use.
+          "**/@img+sharp-libvips-linuxmusl-x64@*/**",
+          "**/@img+sharp-linuxmusl-x64@*/**",
           "src/data",
           "public/**/*.jpg",
           "public/**/*.png",
           "public/**/*.webp",
           "public/**/*.svg",
           "public/**/*.gif",
+          "public/**/*.mp4",
           "public/**/*.json",
           "public/**/*.txt",
           "public/**/*.xml",
           "public/**/*.pdf",
           "public/**/*.mp3",
           "public/audio/**",
+          "public/videos",
           "public/fonts",
           "public/images",
           "public/content",
+          // Dev-only files that get traced from the package root but are never
+          // read by the SSR handler at runtime. Keep dir excludes anchored with
+          // "/**" -- Turbopack matches these globs as substrings during trace
+          // pruning, so a bare "docs" also matches the search modal's SSR chunk
+          // (the package name contains "docsearch") and drops it, 502ing ISR
+          // pages that use search.
+          "tests/**",
+          "docs/**",
+          "README.md",
+          ".all-contributorsrc",
+          "tsconfig.tsbuildinfo",
+          "deno.lock",
+          "AGENTS.md",
           // Exclude source maps generated by Sentry to reduce function bundle size
           ".next/server/**/*.map",
           // Translation manifests (canonical name in src/scripts/intl-pipeline/constants.ts)
@@ -270,21 +336,27 @@ module.exports = (phase) => {
        * so the `[locale]` brackets must be escaped to match literally.
        */
       outputFileTracingIncludes: {
+        // Homepage "Latest updates" widget reads builder posts at runtime.
+        "\\[locale\\]": [
+          "./public/content/latest/**/*.md",
+          "./public/content/translations/*/latest/**/*.md",
+        ],
         "\\[locale\\]/latest": [
           "./public/content/latest/**/*.md",
           "./public/content/translations/*/latest/**/*.md",
         ],
-        "\\[locale\\]/developers/tutorials": [
-          "./public/content/developers/tutorials/**/*.md",
-          "./public/content/translations/*/developers/tutorials/**/*.md",
-        ],
-        "\\[locale\\]/videos": [
-          "./public/content/videos/**/*.md",
-          "./public/content/translations/*/videos/**/*.md",
-        ],
         "\\[locale\\]/developers": [
           "./public/content/latest/**/*.md",
           "./public/content/translations/*/latest/**/*.md",
+        ],
+        "\\[locale\\]/community": [
+          "./public/content/stories/**/*.md",
+          "./public/content/translations/*/stories/**/*.md",
+        ],
+        // Story pages also read co-located and hero images from disk.
+        "\\[locale\\]/stories": [
+          "./public/content/stories/**/*",
+          "./public/content/translations/*/stories/**/*.md",
         ],
       },
     }

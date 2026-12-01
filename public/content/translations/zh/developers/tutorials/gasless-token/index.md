@@ -676,7 +676,7 @@ const Token = () => {
 
 ```js
          <br /><br />
-         <input type="text" placeholder="或输入现有代理地址" value={newProxyAddr} onChange={proxyAddressChange} />
+         <input type="text" placeholder="Or enter existing proxy address" value={newProxyAddr} onChange={proxyAddressChange} />
          <br /><br />
          <button
             onClick={() => setProxyAddr(newProxyAddr)}
@@ -766,7 +766,7 @@ export {Token}
 
 此外，我们正在鼓励不良的用户行为。这是我们要求用户签名的内容：
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![包含不透明调用数据的屏幕截图](./fig-1-opaque-calldata.png)
 
 <em>我们</em>知道这是针对用户想要转账的代币、金额和目标地址的合法 ERC-20 转账。但大多数用户不知道如何解释调用数据，也不知道他们正在签名什么。这是糟糕的设计，原因有两个：
 
@@ -775,11 +775,11 @@ export {Token}
 
 解决方案是在 `UserProxy` 中为常用函数（例如转账）提供单独的函数。这样用户就可以对他们理解的内容进行签名。
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![包含转账详情的屏幕截图](./fig-2-transparent-signature.png)
 
 <strong>注意：</strong>虽然用户可以使用他们想要的任何钱包，但强烈建议使用 EIP-712 的应用程序鼓励他们使用[显示完整签名数据](https://rabby.io/)的钱包。一些钱包会截断地址，这是不安全的。攻击者可以创建一个开头和结尾字符相同，但中间不同的地址。
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![包含截断地址的屏幕截图](./fig-3-truncated-addresses.png)
 
 ## 结论 {#conclusion}
 

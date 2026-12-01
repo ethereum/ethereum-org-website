@@ -1,11 +1,11 @@
 ---
 title: Agentes de IA
 metaTitle: Agentes de IA | Agentes de IA no Ethereum
-description: "Uma visão geral dos agentes de IA no Ethereum"
+description: "O que são agentes de IA no Ethereum? Aprenda como agentes autônomos detêm ativos, negociam, usam DeFi e pagam uns aos outros onchain, além dos riscos a serem observados."
 lang: pt-br
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: Pessoas reunidas em uma mesa com terminal
 summaryPoints:
   - "IA que interage com a blockchain e negocia de forma independente"

@@ -1,8 +1,9 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: Scopri l'aggiornamento del protocollo Fusaka
+description: "Fusaka è stato attivato il 3 dicembre 2025. Scopri cosa ha cambiato questo aggiornamento di Ethereum, incluso PeerDAS, che scala i blob per transazioni dei layer 2 più economiche."
 lang: it
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -26,7 +27,7 @@ L'aggiornamento Fusaka è solo un singolo passo negli obiettivi di sviluppo a lu
 
 #### PeerDAS {#peerdas}
 
-Questo è il _fiore all'occhiello_ del fork Fusaka, la funzionalità principale aggiunta in questo aggiornamento. I layer 2 (l2) attualmente pubblicano i loro dati su Ethereum nei blob, il tipo di dati effimero creato specificamente per i layer 2. Prima di Fusaka, ogni nodo completo doveva archiviare ogni blob per garantire che i dati esistessero. Con l'aumento della capacità transazionale dei blob, dover scaricare tutti questi dati diventa insostenibile in termini di risorse.
+Questo è il _fiore all'occhiello_ del fork Fusaka, la funzionalità principale aggiunta in questo aggiornamento. I layer 2 (L2) attualmente pubblicano i loro dati su Ethereum nei blob, il tipo di dati effimero creato specificamente per i layer 2. Prima di Fusaka, ogni nodo completo doveva archiviare ogni blob per garantire che i dati esistessero. Con l'aumento della capacità transazionale dei blob, dover scaricare tutti questi dati diventa insostenibile in termini di risorse.
 
 Con il [campionamento della disponibilità dei dati](https://notes.ethereum.org/@fradamt/das-fork-choice), invece di dover archiviare tutti i dati dei blob, ogni nodo sarà responsabile di un sottoinsieme dei dati dei blob. I blob sono distribuiti in modo uniforme e casuale tra i nodi della rete, con ogni nodo completo che detiene solo 1/8 dei dati, consentendo quindi una scalabilità teorica fino a 8 volte. Per garantire la disponibilità dei dati, qualsiasi porzione dei dati può essere ricostruita da un qualsiasi 50% esistente del totale con metodi che riducono la probabilità di dati errati o mancanti a un livello crittograficamente trascurabile (da ~uno su 10<sup>20</sup> a uno su 10<sup>24</sup>).
 
@@ -52,7 +53,7 @@ I fork di soli parametri dei blob possono essere impostati dai client, in modo s
 
 Quando i blob sono stati aggiunti per la prima volta alla rete nell'aggiornamento Dencun, l'obiettivo era 3. Questo è stato aumentato a 6 in Pectra e, dopo Fusaka, ora può essere aumentato a un ritmo sostenibile indipendentemente da questi importanti aggiornamenti della rete.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Grafico che mostra il numero medio di blob per blocco e l'aumento degli obiettivi con gli aggiornamenti](./average-blob-count-per-block.webp)
 
 Fonte del grafico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
@@ -132,13 +133,13 @@ L'obiettivo è limitare il tempo di propagazione/convalida nel caso peggiore e a
 
 **Risorse**: [Specifica tecnica dell'EIP-7934](https://eips.ethereum.org/EIPS/eip-7934)
 
-#### Impostazione del limite di gas predefinito a 60 milioni {#set-default-gas-limit-to-60-million}
+#### Impostare il limite di gas predefinito a 60 milioni {#set-default-gas-limit-to-60-million}
 
-Prima di aumentare il limite di gas da 30M a 36M a febbraio 2025 (e successivamente a 45M), questo valore non era cambiato da The Merge (settembre 2022). Questo EIP mira a rendere la scalabilità coerente una priorità.
+Prima di aumentare il limite di gas da 30M a 36M a febbraio 2025 (e successivamente a 45M), questo valore non era cambiato dal The Merge (settembre 2022). Questa EIP mira a rendere la scalabilità coerente una priorità.
 
-L'EIP-7935 coordina i team dei client del livello di esecuzione per aumentare il limite di gas predefinito oltre gli attuali 45M per Fusaka. È un EIP informativo, ma chiede esplicitamente ai client di testare limiti più elevati sulle devnet, convergere su un valore sicuro e distribuire quel numero nelle loro versioni di Fusaka.
+L'EIP-7935 ha coordinato i team dei client EL per aumentare il limite di gas predefinito oltre i 45M che hanno preceduto Fusaka. Si tratta di una EIP informativa, ma ha esplicitamente chiesto ai client di testare limiti più elevati sulle devnet, convergere su un valore sicuro e distribuire quel numero nelle loro versioni di Fusaka.
 
-La pianificazione delle devnet punta a uno stress di ~60M (blocchi completi con carico sintetico) e ad aumenti iterativi; la ricerca afferma che le patologie della dimensione del blocco nel caso peggiore non dovrebbero vincolare al di sotto di ~150M. Il lancio dovrebbe essere abbinato al limite massimo di gas per transazione (EIP-7825) in modo che nessuna singola transazione possa dominare man mano che i limiti aumentano.
+I test sulle devnet hanno puntato a ~60M sotto stress (blocchi pieni con carico sintetico) con incrementi iterativi; la ricerca afferma che le patologie relative alle dimensioni dei blocchi nel caso peggiore non dovrebbero essere vincolanti al di sotto di ~150M. Il lancio è stato abbinato al tetto massimo del limite di gas per transazione (EIP-7825) in modo che nessuna singola transazione possa dominare man mano che i limiti aumentano. I client hanno distribuito 60M come impostazione predefinita di Fusaka.
 
 **Risorse**: [Specifica tecnica dell'EIP-7935](https://eips.ethereum.org/EIPS/eip-7935)
 
@@ -160,11 +161,11 @@ Questa funzionalità aggiunge una piccola istruzione EVM, il **conteggio degli z
 
 #### Precompilato per il supporto della curva secp256r1 {#secp256r1-precompile}
 
-Introduce un verificatore di firma secp256r1 (P-256) integrato in stile passkey all'indirizzo fisso `0x100` utilizzando lo stesso formato di chiamata già adottato da molti layer 2 (l2) e risolvendo i casi limite, in modo che i contratti scritti per quegli ambienti funzionino sul layer 1 (l1) senza modifiche.
+Introduce un verificatore di firma secp256r1 (P-256) integrato in stile passkey all'indirizzo fisso `0x100` utilizzando lo stesso formato di chiamata già adottato da molti layer 2 (L2) e risolvendo i casi limite, in modo che i contratti scritti per quegli ambienti funzionino sul layer 1 (L1) senza modifiche.
 
 Aggiornamento dell'UX! Per gli utenti, questo sblocca la firma nativa del dispositivo e le passkey. I portafogli possono attingere direttamente ad Apple Secure Enclave, Android Keystore, moduli di sicurezza hardware (HSM) e FIDO2/WebAuthn: nessuna frase seme, un inserimento più fluido e flussi multi-fattore che sembrano app moderne. Ciò si traduce in una migliore UX, un recupero più semplice e modelli di astrazione dell'account che corrispondono a ciò che miliardi di dispositivi fanno già.
 
-Per gli sviluppatori, accetta un input di 160 byte e restituisce un output di 32 byte, semplificando il porting di librerie esistenti e contratti dei layer 2 (l2). Internamente, include controlli del punto all'infinito e di confronto modulare per eliminare casi limite insidiosi senza interrompere i chiamanti validi.
+Per gli sviluppatori, accetta un input di 160 byte e restituisce un output di 32 byte, semplificando il porting di librerie esistenti e contratti dei layer 2 (L2). Internamente, include controlli del punto all'infinito e di confronto modulare per eliminare casi limite insidiosi senza interrompere i chiamanti validi.
 
 **Risorse**:
 
@@ -206,7 +207,7 @@ The Merge nel 2022 [ha utilizzato un panda](https://x.com/hwwonx/status/14319708
 
 ### Quali miglioramenti sono inclusi per la scalabilità dei layer 2 (L2)? {#what-improvements-are-included-for-l2-scaling}
 
-[PeerDAS](/roadmap/fusaka/peerdas) è la funzionalità principale del fork. Implementa il campionamento della disponibilità dei dati (DAS) che sblocca maggiore scalabilità per i rollup, scalando teoricamente lo spazio dei blob fino a 8 volte la dimensione attuale. Anche il mercato delle commissioni per i blob sarà migliorato per reagire in modo efficiente alla congestione e garantire che i layer 2 (l2) paghino una commissione significativa per il calcolo e lo spazio che i blob impongono ai nodi.
+[PeerDAS](/roadmap/fusaka/peerdas) è la funzionalità principale del fork. Implementa il campionamento della disponibilità dei dati (DAS) che sblocca maggiore scalabilità per i rollup, scalando teoricamente lo spazio dei blob fino a 8 volte la dimensione attuale. Anche il mercato delle commissioni per i blob sarà migliorato per reagire in modo efficiente alla congestione e garantire che i layer 2 (L2) paghino una commissione significativa per il calcolo e lo spazio che i blob impongono ai nodi.
 
 ### In che modo i fork BPO sono diversi? {#how-are-bpo-forks-different}
 
@@ -227,7 +228,7 @@ Esempio di come potrebbe apparire:
 
 ### Questo abbasserà le commissioni su Ethereum (layer 1)? {#will-this-lower-gas}
 
-Questo aggiornamento non abbassa le commissioni del gas sul layer 1 (l1), almeno non direttamente. L'obiettivo principale è avere più spazio nei blob per i dati dei rollup, abbassando quindi le commissioni sul layer 2 (l2). Ciò potrebbe avere alcuni effetti collaterali sul mercato delle commissioni del layer 1, ma non si prevede alcun cambiamento significativo.
+Questo aggiornamento non abbassa le commissioni del gas sul layer 1 (L1), almeno non direttamente. L'obiettivo principale è avere più spazio nei blob per i dati dei rollup, abbassando quindi le commissioni sul layer 2 (L2). Ciò potrebbe avere alcuni effetti collaterali sul mercato delle commissioni del layer 1, ma non si prevede alcun cambiamento significativo.
 
 ### Come staker, cosa devo fare per l'aggiornamento? {#as-a-staker-what-do-i-need-to-do-for-the-upgrade}
 
@@ -248,11 +249,11 @@ I requisiti dei nodi rientrano ancora nei [margini consigliati](https://eips.eth
 
 I nodi regolari senza alcun validatore si iscriveranno a sole 4 sottoreti, fornendo la custodia per 1/8 dei dati originali. Ciò significa che con la stessa quantità di dati dei blob, la larghezza di banda del nodo per scaricarli sarebbe inferiore di un fattore otto (8). L'utilizzo del disco e la larghezza di banda di download dei blob per un normale nodo completo potrebbero diminuire di circa l'80%, a soli pochi Mb.
 
-#### Staker solitari {#solo-stakers}
+#### Solo staker {#solo-stakers}
 
 Se il nodo viene utilizzato per un client del validatore, deve custodire più colonne e quindi elaborare più dati. Con l'aggiunta di un validatore, il nodo si iscrive ad almeno 8 sottoreti di colonne e quindi elabora il doppio dei dati rispetto a un nodo regolare, ma comunque meno rispetto a prima di Fusaka. Se il saldo del validatore è superiore a 287 ETH, verranno sottoscritte sempre più sottoreti.
 
-Per uno staker solitario, ciò significa che l'utilizzo del disco e la larghezza di banda di download diminuiranno di circa il 50%. Tuttavia, per costruire blocchi localmente e caricare tutti i blob sulla rete, è necessaria una maggiore larghezza di banda di upload. I costruttori locali avranno bisogno di una larghezza di banda di upload 2-3 volte superiore rispetto a prima al momento di Fusaka e con il target BPO2 di 15/21 blob, la larghezza di banda di upload finale necessaria dovrà essere circa 5 volte superiore, a 100 Mbps.
+Per un solo staker, ciò significa che l'utilizzo del disco e la larghezza di banda di download diminuiranno di circa il 50%. Tuttavia, per costruire blocchi localmente e caricare tutti i blob sulla rete, è necessaria una maggiore larghezza di banda di upload. I builder locali avranno bisogno di una larghezza di banda di upload 2-3 volte superiore rispetto a prima al momento di Fusaka e, con il target BPO2 di 15/21 blob, la larghezza di banda di upload finale necessaria dovrà essere circa 5 volte superiore, a 100 Mbps.
 
 #### Grandi validatori {#large-validators}
 

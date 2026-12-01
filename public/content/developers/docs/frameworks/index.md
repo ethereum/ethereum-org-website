@@ -1,6 +1,6 @@
 ---
 title: Dapp Development Frameworks
-description: Explore the advantages of frameworks and compare available options.
+description: "Compare Ethereum development frameworks like Foundry and Hardhat. Learn what a framework gives you for compiling, testing and deploying smart contracts."
 lang: en
 ---
 
@@ -64,8 +64,9 @@ Before diving into frameworks, we recommend you first read through our introduct
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 - [Templates](https://github.com/PaulRBerg/create-eth-app/tree/develop/templates)
 
-**Scaffold-Eth -** **_Ethers.js + Hardhat + React components and hooks for web3: everything you need to get started building decentralized applications powered by smart contracts._**
+**Scaffold-ETH 2 -** **_Next.js, Wagmi, Viem and RainbowKit with your choice of Hardhat or Foundry: contract hot reload, custom React hooks, a burner wallet and local faucet, and extension modules for full-stack dapp development._**
 
+- [Website](https://scaffoldeth.io/)
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 
 **Tenderly -** **_Web3 development platform that enables blockchain developers to build, test, debug, monitor, and operate smart contracts and improve dapp UX._**
@@ -76,7 +77,7 @@ Before diving into frameworks, we recommend you first read through our introduct
 **The Graph -** **_The Graph for querying blockchain data efficiently._**
 
 - [Website](https://thegraph.com/)
-- [Tutorial](/developers/tutorials/the-graph-fixing-web3-data-querying/)
+- [Documentation](https://thegraph.com/docs/en/)
 
 **Alchemy -** **_Ethereum Development Platform._**
 
@@ -115,7 +116,6 @@ Before diving into frameworks, we recommend you first read through our introduct
 
 **OpenZeppelin SDK -** **_The Ultimate Smart Contract Toolkit: A suite of tools to help you develop, compile, upgrade, deploy and interact with smart contracts._**
 
-- [OpenZeppelin Defender SDK](https://docs.openzeppelin.com/defender/sdk)
 - [GitHub](https://github.com/OpenZeppelin/openzeppelin-sdk)
 - [Community Forum](https://forum.openzeppelin.com/c/support/17)
 - **OpenZeppelin SDK development has ended**
@@ -146,6 +146,11 @@ Before diving into frameworks, we recommend you first read through our introduct
 - [Discord](https://discord.com/invite/FRRBdjemHV)
 - [NPM Package](https://www.npmjs.com/package/@veramo/core)
 
+**Moccasin -** **_A fast, Pythonic smart contract development and testing framework for Vyper, built on Titanoboa._**
+
+- [Documentation](https://cyfrin.github.io/moccasin/)
+- [GitHub](https://github.com/Cyfrin/moccasin)
+
 ## Further reading {#further-reading}
 
 _Know of a community resource that helped you? Edit this page and add it!_
@@ -156,4 +161,4 @@ _Know of a community resource that helped you? Edit this page and add it!_
 
 ## Tutorials: Development frameworks on Ethereum {#tutorials}
 
-- [Hello World Smart Contract for Beginners – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Build and deploy a hello world smart contract using Hardhat, then connect it to a frontend._
+- [Hello World Smart Contract for Beginners](/developers/tutorials/hello-world-smart-contract/) _– Build and deploy a hello world smart contract using Hardhat._

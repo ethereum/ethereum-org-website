@@ -2,18 +2,24 @@
 
 /** @type { [string, string, boolean | undefined][] } */
 module.exports = [
-  ["/discord", "https://discord.gg/ethereum-org"],
+  ["/discord", "https://discord.gg/MWpjbnsfNE"],
   ["/writing-cohort", "https://ethereumwriterscohort.carrd.co/"],
   ["/pdfs/:path*", "/"],
   ["/brand", "/assets/"],
   ["/ethereum.html", "/what-is-ethereum/"],
   ["/ether", "/what-is-ether/"],
   ["/eth", "/what-is-ether/"],
+  ["/eth/supply", "/what-is-ether/supply/"],
   ["/token", "/developers/"],
   ["/crowdsale", "/developers/"],
   ["/cli", "/developers/"],
   ["/greeter", "/developers/"],
   ["/roadmap/vision", "/roadmap/"],
+  ["/roadmap/future-proofing", "/roadmap/security/"],
+  [
+    "/roadmap/future-proofing/quantum-resistance",
+    "/roadmap/security/quantum-resistance/",
+  ],
   ["/search", "/"],
   ["/garden", "/roadmap/"],
   ["/download", "/wallets/find-wallet/"],
@@ -37,8 +43,61 @@ module.exports = [
   ],
   ["/beginners", "/what-is-ethereum/"],
   ["/build", "/developers/tools/"],
-  ["/developers/learning-tools", "/developers/tools/education/"],
+  [
+    "/developers/learning-tools",
+    "/developers/tools/categories/education-standards/",
+  ],
   ["/developers/local-environment", "/developers/tools/"],
+  [
+    "/developers/tools/interoperability",
+    "/developers/tools/categories/network-infrastructure/",
+  ],
+  [
+    "/developers/tools/transactions",
+    "/developers/tools/categories/app-integration/",
+  ],
+  [
+    "/developers/tools/analytics",
+    "/developers/tools/categories/network-infrastructure/",
+  ],
+  [
+    "/developers/tools/education",
+    "/developers/tools/categories/education-standards/",
+  ],
+  ["/developers/tools/sdks", "/developers/tools/categories/app-integration/"],
+  [
+    "/developers/tools/contracts",
+    "/developers/tools/categories/contract-tooling/",
+  ],
+  [
+    "/developers/tools/security",
+    "/developers/tools/categories/security-testing/",
+  ],
+  // Legacy flat category URLs, now under /categories/.
+  [
+    "/developers/tools/contract-tooling",
+    "/developers/tools/categories/contract-tooling/",
+  ],
+  [
+    "/developers/tools/security-testing",
+    "/developers/tools/categories/security-testing/",
+  ],
+  [
+    "/developers/tools/app-integration",
+    "/developers/tools/categories/app-integration/",
+  ],
+  [
+    "/developers/tools/network-infrastructure",
+    "/developers/tools/categories/network-infrastructure/",
+  ],
+  [
+    "/developers/tools/agent-tooling",
+    "/developers/tools/categories/agent-tooling/",
+  ],
+  [
+    "/developers/tools/education-standards",
+    "/developers/tools/categories/education-standards/",
+  ],
   ["/eth2/beacon-chain", "/roadmap/beacon-chain/"],
   ["/eth2/the-beacon-chain", "/roadmap/beacon-chain/"],
   ["/upgrades/the-beacon-chain", "/roadmap/beacon-chain/"],
@@ -53,19 +112,19 @@ module.exports = [
   ["/upgrades/shard-chains", "/roadmap/danksharding/"],
   ["/upgrades/sharding", "/roadmap/danksharding/"],
   ["/upgrades/merge", "/roadmap/merge/"],
-  ["/upgrades/merge/issuance", "/roadmap/merge/issuance"],
-  ["/upgrades/beacon-chain", "/roadmap/beacon-chain"],
+  ["/upgrades/merge/issuance", "/roadmap/merge/issuance/"],
+  ["/upgrades/beacon-chain", "/roadmap/beacon-chain/"],
   ["/upgrades/vision", "/roadmap/"],
-  ["/upgrades", "/roadmap"],
-  ["/upgrades/get-involved", "/contributing"],
+  ["/upgrades", "/roadmap/"],
+  ["/upgrades/get-involved", "/contributing/"],
   ["/eth2/staking", "/staking/"],
-  ["/eth2/vision", "/roadmap/vision/"],
+  ["/eth2/vision", "/roadmap/"],
   ["/eth2/get-involved", "/contributing/"],
   ["/eth2/get-involved/bug-bounty", "/bug-bounty/"],
   ["/upgrades/get-involved/bug-bounty", "/bug-bounty/"],
   ["/eth2/deposit-contract", "/staking/deposit-contract/"],
   ["/eth2", "/roadmap/"],
-  ["/developers/docs/scaling/layer-2-rollups", "/developers/docs/scaling"],
+  ["/developers/docs/scaling/layer-2-rollups", "/developers/docs/scaling/"],
   ["/developers/docs/layer-2-scaling", "/layer-2/"],
   ["/about/web-developer", "/about/#open-jobs"],
   ["/about/product-designer", "/about/#open-jobs"],
@@ -73,7 +132,19 @@ module.exports = [
   ["/dapps", "/apps/"],
   [
     "/contributing/translation-program/translation-guide",
-    "/contributing/translation-program/faq/",
+    "/contributing/translation-program/",
+  ],
+  [
+    "/contributing/translation-program/faq",
+    "/contributing/translation-program/",
+  ],
+  [
+    "/contributing/translation-program/how-to-translate",
+    "/contributing/translation-program/",
+  ],
+  [
+    "/contributing/translation-program/mission-and-vision",
+    "/contributing/translation-program/",
   ],
   [
     "/contributing/translation-program/content-versions",
@@ -97,14 +168,15 @@ module.exports = [
     "/guides/how-to-create-an-ethereum-account/",
   ],
   ["/deprecated-software", "/apps/"],
-  ["/enterprise", "https://institutions.ethereum.org/"],
-  ["/enterprise/private-ethereum", "https://institutions.ethereum.org/"],
-  ["/enterprise/use-cases", "https://institutions.ethereum.org/", false],
-  ["/dashboards", "/resources"],
-  ["/tds", "/reports/trillion-dollar-security"],
-  ["/trillion-dollar-security", "/reports/trillion-dollar-security"],
-  ["/10-years", "/10years"],
-  ["/history", "/ethereum-forks"],
+  ["/enterprise", "/organizations/enterprise/"],
+  ["/enterprise/private-ethereum", "/organizations/enterprise/enterprise-l2s/"],
+  ["/enterprise/use-cases", "/organizations/enterprise/"],
+  ["/founders", "/organizations/founders/"],
+  ["/dashboards", "/resources/"],
+  ["/tds", "/reports/trillion-dollar-security/"],
+  ["/trillion-dollar-security", "/reports/trillion-dollar-security/"],
+  ["/10-years", "/10years/"],
+  ["/history", "/ethereum-forks/"],
   ["/developers/docs/scaling/rollups", "/developers/docs/scaling/#rollups"],
   ["/eth2/get-involved/staking-community-grants", "/staking/"],
   ["/developers/docs/zk", "/zero-knowledge-proofs/"],
@@ -171,9 +243,60 @@ module.exports = [
     "/layer-2-scaling/state-channels",
     "/developers/docs/scaling/state-channels/",
   ],
-  ["/developers/docs/privacy-enhancements", "/privacy/"],
+  ["/developers/docs/privacy-enhancements", "/privacy/ethereum/"],
   ["/developers/docs/wallets", "/wallets/"],
+  // Retired tutorials: ?removed shows a notice on the tutorials page
+  [
+    "/developers/tutorials/calling-a-smart-contract-from-javascript",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/getting-started-with-ethereum-development-using-alchemy",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/hello-world-smart-contract-fullstack",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/how-to-use-tellor-as-your-oracle",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app",
+    "/developers/tutorials/?removed",
+  ],
+  ["/developers/tutorials/nft-minter", "/developers/tutorials/?removed"],
+  [
+    "/developers/tutorials/optimism-std-bridge-annotated-code",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/send-token-ethersjs",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/solidity-and-truffle-continuous-integration-setup",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/the-graph-fixing-web3-data-querying",
+    "/developers/tutorials/?removed",
+  ],
+  [
+    "/developers/tutorials/understand-the-erc-20-token-smart-contract",
+    "/developers/tutorials/?removed",
+  ],
   ["/blog", "https://blog.ethereum.org"],
+  ["/latest/feed.xml", "/latest/feed/"],
   // Storybook (Chromatic) convenience redirects
   ["/storybook", "https://master--63b7ea99632763723c7f4d6b.chromatic.com/"],
   ["/storybook/dev", "https://dev--63b7ea99632763723c7f4d6b.chromatic.com/"],
@@ -181,4 +304,7 @@ module.exports = [
     "/storybook/staging",
     "https://staging--63b7ea99632763723c7f4d6b.chromatic.com/",
   ],
+  // Former URLs still requested by external links (see #19140)
+  ["/apps/cowswap", "/apps/cow-swap/"],
+  ["/apps/scout-game", "/apps/"],
 ]

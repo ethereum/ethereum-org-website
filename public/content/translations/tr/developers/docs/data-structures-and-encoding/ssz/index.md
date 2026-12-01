@@ -80,14 +80,11 @@ Bu hala bir basitleştirmedir; yukarıdaki şemalardaki tam sayılar ve sıfırl
 
 Yani değişken uzunluklu türlerin gerçek değerleri, serileştirilmiş nesnenin sonundaki bir yığında saklanırken, sapmaları sıralı alanlar listesindeki doğru konumlarında saklanır.
 
-Serileştirme sırasında bir uzunluk sınırının eklenmesini ve serileştirmeden çıkarma sırasında kaldırılmasını gerektiren `BitList` türü gibi özel işlem gerektiren bazı özel durumlar da vardır. Tüm detaylar [SSZ spesifikasyonunda](https://github.com/ethereum/consensus-specs/blob/master/ssz/simple-serialize.md) mevcuttur.
+Serileştirme sırasında bir uzunluk sınırının eklenmesini ve serileştirmeden çıkarma sırasında kaldırılmasını gerektiren `BitList` türü gibi özel işlem gerektiren bazı özel durumlar da vardır. Tüm detaylar [SSZ spesifikasyonunda](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/simple-serialize.md) mevcuttur.
 
-### Serileştirmeden Çıkarma {#deserialization}
+### Serileştirmeden çıkarma {#deserialization}
 
-Bu nesneyi serileştirmeden çıkarmak için <b>şema</b> gereklidir. Şema, serileştirilmiş verilerin kesin düzenini tanımlar, böylece her bir belirli öğe bir bayt blob'undan doğru türe, değere, boyuta ve konuma sahip öğelerle anlamlı bir nesneye dönüştürülebilir. Serileştirmeden çıkarıcıya hangi değerlerin gerçek değerler ve hangilerinin sapma olduğunu söyleyen şemadır. Bir nesne serileştirildiğinde tüm alan adları kaybolur, ancak şemaya göre serileştirmeden çıkarma sırasında yeniden oluşturulur.
-
-Bu konuda etkileşimli bir açıklama için [ssz.dev](https://www.ssz.dev/overview) adresine bakın.
-
+Bu nesneyi serileştirmeden çıkarmak için <b>şema</b> gereklidir. Şema, serileştirilmiş verilerin kesin düzenini tanımlar; böylece her bir belirli öğe, bir bayt blob'undan doğru türe, değere, boyuta ve konuma sahip öğeler içeren anlamlı bir nesneye dönüştürülerek serileştirmeden çıkarılabilir. Serileştirmeden çıkarıcıya hangi değerlerin gerçek değerler, hangilerinin sapma olduğunu belirten şey şemadır. Bir nesne serileştirildiğinde tüm alan adları kaybolur, ancak serileştirmeden çıkarma sırasında şemaya göre yeniden oluşturulur.
 ## Merkleizasyon {#merkleization}
 
 Bu SSZ serileştirilmiş nesnesi daha sonra merkleize edilebilir; yani aynı verilerin bir Merkle ağacı temsiline dönüştürülebilir. İlk olarak, serileştirilmiş nesnedeki 32 baytlık parçaların sayısı belirlenir. Bunlar ağacın "yapraklarıdır". Yaprakların birlikte hashlenmesinin sonunda tek bir hash ağacı kökü (hash-tree-root) üretmesi için toplam yaprak sayısı 2'nin bir kuvveti olmalıdır. Eğer doğal olarak durum böyle değilse, 32 baytlık sıfırlar içeren ek yapraklar eklenir. Şematik olarak:
@@ -124,7 +121,7 @@ Bu temsil, Merkle ağacındaki her bir veri parçası için bir düğüm endeksi
 
 ## Çoklu kanıtlar (Multiproofs) {#multiproofs}
 
-Belirli bir öğeyi temsil eden genelleştirilmiş endekslerin listesini sağlamak, onu hash ağacı köküne karşı doğrulamamıza olanak tanır. Bu kök, bizim kabul ettiğimiz gerçeklik versiyonudur. Bize sağlanan herhangi bir veri, Merkle ağacında doğru yere (genelleştirilmiş endeksi tarafından belirlenir) yerleştirilerek ve kökün sabit kaldığı gözlemlenerek bu gerçekliğe karşı doğrulanabilir. Spesifikasyonda [burada](https://github.com/ethereum/consensus-specs/blob/master/ssz/merkle-proofs.md#merkle-multiproofs), belirli bir genelleştirilmiş endeks kümesinin içeriğini doğrulamak için gereken minimum düğüm kümesinin nasıl hesaplanacağını gösteren işlevler bulunmaktadır.
+Belirli bir öğeyi temsil eden genelleştirilmiş endekslerin listesini sağlamak, onu hash ağacı köküne karşı doğrulamamıza olanak tanır. Bu kök, bizim kabul ettiğimiz gerçeklik versiyonudur. Bize sağlanan herhangi bir veri, Merkle ağacında doğru yere (genelleştirilmiş endeksi tarafından belirlenir) yerleştirilerek ve kökün sabit kaldığı gözlemlenerek bu gerçekliğe karşı doğrulanabilir. Spesifikasyonda [burada](https://github.com/ethereum/consensus-specs/blob/v1.6.1/ssz/merkle-proofs.md#merkle-multiproofs), belirli bir genelleştirilmiş endeks kümesinin içeriğini doğrulamak için gereken minimum düğüm kümesinin nasıl hesaplanacağını gösteren işlevler bulunmaktadır.
 
 Örneğin, aşağıdaki ağaçta 9. endeksteki verileri doğrulamak için 8, 9, 5, 3, 1 endekslerindeki verilerin hash'ine ihtiyacımız var.
 (8,9)'un hash'i, 2'yi üretmek için 5 ile hashlenen ve ağaç kökü 1'i üretmek için 3 ile hashlenen hash (4)'e eşit olmalıdır. 9 için yanlış veri sağlanmış olsaydı, kök değişirdi; bunu tespit ederdik ve dalı doğrulayamazdık.
@@ -140,8 +137,7 @@ Belirli bir öğeyi temsil eden genelleştirilmiş endekslerin listesini sağlam
 
 ## Daha fazla bilgi {#further-reading}
 
-- [Ethereum'u Yükseltmek: SSZ](https://eth2book.info/altair/part2/building_blocks/ssz)
-- [Ethereum'u Yükseltmek: Merkleizasyon](https://eth2book.info/altair/part2/building_blocks/merkleization)
+- [Upgrading Ethereum: SSZ](https://eth2book.info/altair/part2/building_blocks/ssz)
+- [Upgrading Ethereum: Merkleizasyon](https://eth2book.info/altair/part2/building_blocks/merkleization)
 - [SSZ uygulamaları](https://github.com/ethereum/consensus-specs/issues/2138)
 - [SSZ hesaplayıcısı](https://simpleserialize.com/)
-- [SSZ.dev](https://www.ssz.dev/)

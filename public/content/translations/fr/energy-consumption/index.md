@@ -1,11 +1,11 @@
 ---
-title: Dépense énergétique d'Ethereum
-metaTitle: Consommation énergétique d'Ethereum
-description: Les informations de base dont vous avez besoin pour comprendre la consommation énergétique d'Ethereum.
+title: "Dépense énergétique d'Ethereum"
+metaTitle: "Consommation énergétique d'Ethereum"
+description: "Les informations de base dont vous avez besoin pour comprendre la consommation énergétique d'Ethereum."
 lang: fr
 ---
 
-[Ethereum](/) est une chaîne de blocs écologique. Le mécanisme de consensus à [preuve d'enjeu (PoS)](/developers/docs/consensus-mechanisms/pos) d'Ethereum utilise de l'ETH au lieu de [l'énergie pour sécuriser le réseau](/developers/docs/consensus-mechanisms/pow). La consommation énergétique d'Ethereum est d'environ [~0,0026 TWh/an](https://carbon-ratings.com/eth-report-2022) sur l'ensemble du réseau mondial.
+[Ethereum](/) est une chaîne de blocs écologique. Le mécanisme de consensus à [preuve d'enjeu (PoS)](/developers/docs/consensus-mechanisms/pos) d'Ethereum utilise de l'ETH au lieu de [l'énergie pour sécuriser le réseau](/developers/docs/consensus-mechanisms/pow). La consommation énergétique d'Ethereum est d'environ [\~0,0026 TWh/an](https://carbon-ratings.com/eth-report-2022) sur l'ensemble du réseau mondial.
 
 L'estimation de la consommation énergétique d'Ethereum provient d'une étude du [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Ils ont généré des estimations ascendantes de la consommation d'électricité et de l'empreinte carbone du réseau Ethereum ([voir le rapport](https://carbon-ratings.com/eth-report-2022)). Ils ont mesuré la consommation d'électricité de différents nœuds avec diverses configurations matérielles et de logiciels clients. L'estimation de **2 601 MWh** (0,0026 TWh) pour la consommation annuelle d'électricité du réseau correspond à des émissions annuelles de carbone de **870 tonnes d'éq. CO2** en appliquant des facteurs d'intensité carbone spécifiques aux régions. Cette valeur change à mesure que des nœuds entrent et sortent du réseau - vous pouvez suivre cela en utilisant une estimation moyenne mobile sur 7 jours par l'[indice de durabilité du réseau de la chaîne de blocs de Cambridge (Cambridge Blockchain Network Sustainability Index)](https://ccaf.io/cbnsi/ethereum) (notez qu'ils utilisent une méthode légèrement différente pour leurs estimations - détails disponibles sur leur site).
 
@@ -50,7 +50,7 @@ La dépense énergétique d'Ethereum est très faible, mais cela n'a pas toujour
 
 Dès le début, Ethereum prévoyait de mettre en œuvre un mécanisme de consensus basé sur la preuve d'enjeu, mais y parvenir sans sacrifier la sécurité et la décentralisation a nécessité des années de recherche et développement ciblées. Par conséquent, un mécanisme de preuve de travail a été utilisé pour démarrer le réseau. La preuve de travail oblige les mineurs à utiliser leur matériel informatique pour calculer une valeur, dépensant ainsi de l'énergie dans le processus.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Comparaison de la consommation d'énergie d'Ethereum avant et après La Fusion, utilisant la tour Eiffel (330 mètres de haut) à gauche pour symboliser la forte consommation d'énergie avant La Fusion, et une petite figurine Lego de 4 cm de haut à droite pour représenter la réduction spectaculaire de la consommation d'énergie après La Fusion](energy_consumption_pre_post_merge.png)
 
 Le CCRI estime que La Fusion a réduit la consommation d'électricité annualisée d'Ethereum de plus de **99,988 %**. De même, l'empreinte carbone d'Ethereum a diminué d'environ **99,992 %** (passant de 11 016 000 à 870 tonnes d'éq. CO2). Pour mettre cela en perspective, la réduction des émissions revient à passer de la hauteur de la tour Eiffel à une petite figurine en plastique, comme illustré dans la figure ci-dessus. En conséquence, le coût environnemental de la sécurisation du réseau est considérablement réduit. Dans le même temps, on estime que la sécurité du réseau s'est améliorée.
 
@@ -83,3 +83,5 @@ Les plateformes de financement de biens publics natives du Web3 telles que [Gitc
 
 - [La chaîne balise](/roadmap/beacon-chain)
 - [La Fusion](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

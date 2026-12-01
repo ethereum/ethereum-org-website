@@ -1,7 +1,7 @@
 ---
-title: Web3'e Giriş
-metaTitle: Web3 nedir ve neden önemlidir?
-description: World Wide Web'in bir sonraki evrimi olan Web3'e giriş ve neden önemli olduğu.
+title: "Web3'e Giriş"
+metaTitle: "Web3 nedir ve neden önemlidir?"
+description: "World Wide Web'in bir sonraki evrimi olan Web3'e giriş ve neden önemli olduğu."
 lang: tr
 ---
 
@@ -22,13 +22,13 @@ Web3 hakkında konuşmadan önce, buraya nasıl geldiğimizi inceleyelim.
 
 Berners-Lee'nin eserinin şu anda 'Web 1.0' olarak bilinen ilk başlangıcı, kabaca 1990 ile 2004 yılları arasında gerçekleşti. Web 1.0, temel olarak şirketlerin sahip olduğu statik web sitelerinden oluşuyordu ve kullanıcılar arasında neredeyse sıfır etkileşim vardı (bireyler nadiren içerik üretiyordu), bu da onun salt okunur web olarak bilinmesine yol açtı.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Web 1.0'ı temsil eden istemci-sunucu mimarisi](./web1.png)
 
 ### Web 2.0: Okuma-Yazma (2004-günümüz) {#web2}
 
 Web 2.0 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkmasıyla başladı. Web, salt okunur olmak yerine okuma-yazma şeklinde evrimleşti. Şirketler kullanıcılara içerik sağlamak yerine, kullanıcı tarafından oluşturulan içeriği paylaşmak ve kullanıcıdan kullanıcıya etkileşimlerde bulunmak için platformlar da sağlamaya başladı. Daha fazla insan çevrim içi oldukça, bir avuç en büyük şirket, web üzerinde oluşturulan trafiğin ve değerin orantısız bir miktarını kontrol etmeye başladı. Web 2.0 ayrıca reklam odaklı gelir modelini de doğurdu. Kullanıcılar içerik oluşturabilse de, bu içeriğe sahip değillerdi veya bundan para kazanılmasından faydalanamıyorlardı.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Web 2.0'ı temsil eden istemci-sunucu mimarisi](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Web 2.0 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkması
 
 'Web 3.0' kavramı, 2014 yılında Ethereum'un piyasaya sürülmesinden kısa bir süre sonra [Ethereum](/) kurucu ortağı Gavin Wood tarafından ortaya atıldı. Gavin, kriptoyu ilk benimseyenlerin çoğunun hissettiği bir soruna yönelik bir çözümü kelimelere döktü: Web çok fazla güven gerektiriyordu. Yani, bugün insanların bildiği ve kullandığı Web'in çoğu, kamu yararına hareket etmeleri için bir avuç özel şirkete güvenmeye dayanıyor.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Web3'ü temsil eden merkeziyetsiz düğüm mimarisi](./web3.png)
 
 ### Web3 nedir? {#what-is-web3}
 
@@ -128,9 +128,9 @@ Web3'ü kullanmaya başlamanın önündeki teknik engel şu anda çok yüksektir
 
 ### Eğitim {#education}
 
-Web3, Web 2.0'da kullanılanlardan farklı zihinsel modeller öğrenmeyi gerektiren yeni paradigmalar sunar. 1990'ların sonlarında Web 1.0 popülerlik kazanırken benzer bir eğitim hamlesi gerçekleşti; world wide web savunucuları, halkı eğitmek için basit metaforlardan (bilgi otoyolu, tarayıcılar, web'de gezinmek) [televizyon yayınlarına](https://www.youtube.com/watch?v=SzQLI7BxfYI) kadar bir dizi eğitim tekniği kullandı. Web3 zor değildir, ancak farklıdır. Web2 kullanıcılarını bu Web3 paradigmaları hakkında bilgilendiren eğitim girişimleri, başarısı için hayati önem taşır.
+Web3, Web 2.0'da kullanılanlardan farklı zihinsel modellerin öğrenilmesini gerektiren yeni paradigmalar sunar. Benzer bir eğitim hamlesi, 1990'ların sonlarında Web 1.0 popülerlik kazanırken de yaşandı; World Wide Web savunucuları, halkı eğitmek için basit metaforlardan (bilgi otoyolu, tarayıcılar, web'de gezinmek) [televizyon yayınlarına](https://www.youtube.com/watch?v=SzQLI7BxfYI) kadar bir dizi eğitim tekniği kullandı. Web3 zor değildir, ancak farklıdır. Web2 kullanıcılarını bu Web3 paradigmaları hakkında bilgilendiren eğitim girişimleri, onun başarısı için hayati önem taşır.
 
-Ethereum.org, önemli Ethereum içeriğini mümkün olduğunca çok dile çevirmeyi amaçlayan [Çeviri Programımız](/contributing/translation-program/) aracılığıyla Web3 eğitimine katkıda bulunur.
+Ethereum.org, önemli Ethereum içeriğini düzinelerce dilde erişilebilir kılan [Çeviri Programı](/contributing/translation-program/) aracılığıyla Web3 eğitimine katkıda bulunmuştur.
 
 ### Merkezi altyapı {#centralized-infrastructure}
 

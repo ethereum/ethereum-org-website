@@ -1,11 +1,11 @@
 ---
 title: Gasto de energia do Ethereum
 metaTitle: Consumo de energia do Ethereum
-description: As informações básicas que você precisa para entender o consumo de energia do Ethereum.
+description: "As informações básicas que você precisa para entender o consumo de energia do Ethereum."
 lang: pt-br
 ---
 
-[Ethereum](/) é uma blockchain verde. O mecanismo de consenso de [Prova de Participação (PoS)](/developers/docs/consensus-mechanisms/pos) do Ethereum usa ETH em vez de [energia para proteger a rede](/developers/docs/consensus-mechanisms/pow). O consumo de energia do Ethereum é de aproximadamente [~0,0026 TWh/ano](https://carbon-ratings.com/eth-report-2022) em toda a rede global.
+[Ethereum](/) é uma blockchain verde. O mecanismo de consenso de [Prova de Participação (PoS)](/developers/docs/consensus-mechanisms/pos) do Ethereum usa ETH em vez de [energia para proteger a rede](/developers/docs/consensus-mechanisms/pow). O consumo de energia do Ethereum é de aproximadamente [\~0,0026 TWh/ano](https://carbon-ratings.com/eth-report-2022) em toda a rede global.
 
 A estimativa de consumo de energia do Ethereum vem de um estudo do [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Eles geraram estimativas de baixo para cima (bottom-up) do consumo de eletricidade e da pegada de carbono da rede Ethereum ([veja o relatório](https://carbon-ratings.com/eth-report-2022)). Eles mediram o consumo de eletricidade de diferentes nós com várias configurações de hardware e software de cliente. Os **2.601 MWh** (0,0026 TWh) estimados para o consumo anual de eletricidade da rede correspondem a emissões anuais de carbono de **870 toneladas de CO2e**, aplicando fatores de intensidade de carbono específicos da região. Esse valor muda à medida que os nós entram e saem da rede - você pode acompanhar usando uma estimativa de média móvel de 7 dias pelo [índice de sustentabilidade da rede Cambridge Blockchain](https://ccaf.io/cbnsi/ethereum) (observe que eles usam um método ligeiramente diferente para suas estimativas - detalhes disponíveis no site deles).
 
@@ -50,7 +50,7 @@ O gasto de energia do Ethereum é muito baixo, mas nem sempre foi assim. O Ether
 
 Desde o início, o Ethereum planejou implementar um mecanismo de consenso baseado em Prova de Participação, mas fazer isso sem sacrificar a segurança e a descentralização levou anos de pesquisa e desenvolvimento focados. Portanto, um mecanismo de Prova de Trabalho foi usado para iniciar a rede. A Prova de Trabalho exige que os mineradores usem seu hardware de computação para calcular um valor, gastando energia no processo.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Comparando o consumo de energia do Ethereum antes e depois do The Merge, usando a Torre Eiffel (330 metros de altura) à esquerda para simbolizar o alto consumo de energia antes do The Merge, e um pequeno boneco de Lego de 4 cm de altura à direita para representar a redução drástica no uso de energia após o The Merge](energy_consumption_pre_post_merge.png)
 
 O CCRI estima que The Merge reduziu o consumo anualizado de eletricidade do Ethereum em mais de **99,988%**. Da mesma forma, a pegada de carbono do Ethereum diminuiu em aproximadamente **99,992%** (de 11.016.000 para 870 toneladas de CO2e). Para colocar isso em perspectiva, a redução nas emissões é como ir da altura da Torre Eiffel para um pequeno boneco de plástico, conforme ilustrado na figura acima. Como resultado, o custo ambiental de proteger a rede é drasticamente reduzido. Ao mesmo tempo, acredita-se que a segurança da rede tenha melhorado.
 
@@ -83,3 +83,5 @@ Plataformas de financiamento de bens públicos nativas da Web3, como o [Gitcoin]
 
 - [A Beacon Chain](/roadmap/beacon-chain)
 - [The Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

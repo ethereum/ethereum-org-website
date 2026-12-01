@@ -1,7 +1,7 @@
 ---
 title: Jetons non fongibles (NFT)
 metaTitle: Que sont les NFT ? | Avantages et utilisation
-description: "Un aperçu des NFT sur Ethereum"
+description: "Que sont les NFT ? Découvrez comment les jetons non fongibles prouvent la propriété d'œuvres d'art numériques, d'objets de collection, de billets et bien plus sur Ethereum, et comment les utiliser en toute sécurité."
 lang: fr
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Ou considérez un billet pour un événement sportif. Tout comme un **organisate
 
 Sur ethereum.org, **les NFT sont utilisés pour démontrer que des personnes ont contribué de manière significative** à notre dépôt GitHub (programmé le site web, écrit ou modifié un article...), traduit notre contenu, ou assisté à nos appels communautaires, et nous avons même notre propre nom de domaine NFT. Si vous contribuez à ethereum.org, vous pouvez réclamer un NFT [POAP](/glossary/#poap). Certaines rencontres crypto ont utilisé des POAP comme billets. [En savoir plus sur les contributions](/contributing/#poap). Vous pouvez également explorer notre page d'[objets de collection ethereum.org](/collectibles/) pour voir les NFT de réussite de la communauté.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 Ce site web possède également un nom de domaine alternatif propulsé par des NFT, **ethereum.eth**. Notre adresse `.org` est gérée de manière centralisée par un fournisseur de système de noms de domaine (DNS), tandis qu'ethereum`.eth` est enregistré sur Ethereum via l'Ethereum Name Service (ENS). Et il est possédé et géré par nous. [Vérifier notre enregistrement ENS](https://app.ens.domains/name/ethereum.eth)
 
@@ -101,16 +101,14 @@ Les problèmes de sécurité liés aux NFT sont le plus souvent liés à des esc
   En savoir plus sur la sécurité
 </ButtonLink>
 
-## Lectures complémentaires {#further-reading}
+## Pour aller plus loin {#further-reading}
 
-- [Un guide pour débutants sur les NFT](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, janvier 2020_
+- [Guide pour débutants sur les NFT](https://linda.mirror.xyz/df649d61efb92c910464a4e74ae213c4cab150b9cbcc4b7fb6090fc77881a95d) – _Linda Xie, janvier 2020_
 - [Traqueur de NFT Etherscan](https://etherscan.io/nft-top-contracts)
 - [Traqueur de NFT Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Standard de jeton ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Standard de jeton ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Applications et outils NFT populaires](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki des standards NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Autres ressources {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

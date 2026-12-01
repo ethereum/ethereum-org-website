@@ -1,7 +1,7 @@
 ---
 title: "什么是 DAO？"
 metaTitle: "什么是 DAO？| 去中心化自治组织"
-description: "以太坊上的 DAO 概览"
+description: "什么是 DAO？了解去中心化自治组织 (DAO) 如何在以太坊上使用智能合约和代币来做出决策并管理共享资金。"
 lang: zh
 template: use-cases
 sidebarDepth: 2
@@ -135,18 +135,16 @@ _通常用于协议和[去中心化应用 (dapp)](/glossary/#dapp)的去中心�
 
 ### 创建 DAO {#start-a-dao}
 
-- [使用 DAOHaus 召唤 DAO](https://app.daohaus.club/summon)
+- [使用 DAOHaus 创建 DAO](https://app.daohaus.club/summon)
 - [使用 Tally 创建 Governor DAO](https://www.tally.xyz/get-started)
 - [创建由 Aragon 驱动的 DAO](https://aragon.org/product)
-- [创建一个 colony](https://colony.io/)
-- [使用 DAOstack 的全息共识创建 DAO](https://alchemy.daostack.io/daos/create)
+- [创建 Colony](https://colony.io/)
 - [使用 DeGov Launcher 启动 DAO](https://docs.degov.ai/integration/deploy)
-
 ## 延伸阅读 {#further-reading}
 
 ### DAO 文章 {#dao-articles}
 
-- [什么是 DAO？](https://aragon.org/dao) —— [Aragon](https://aragon.org/)
+- [什么是 DAO？](https://blog.aragon.org/what-is-a-dao/) —— [Aragon](https://aragon.org/)
 - [DAO 之家 (House of DAOs)](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) —— [Metagame](https://wiki.metagame.wtf/)
 - [什么是 DAO，它有什么用？](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) —— [DAOhaus](https://daohaus.club/)
 - [如何启动由 DAO 驱动的数字社区](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) —— [DAOhaus](https://daohaus.club/)

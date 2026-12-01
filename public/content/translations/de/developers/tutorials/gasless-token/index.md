@@ -673,7 +673,7 @@ Lassen Sie den Nutzer einen neuen `UserProxy` bereitstellen.
 
 ```js
          <br /><br />
-         <input type="text" placeholder="Oder bestehende Proxy-Adresse eingeben" value={newProxyAddr} onChange={proxyAddressChange} />
+         <input type="text" placeholder="Or enter existing proxy address" value={newProxyAddr} onChange={proxyAddressChange} />
          <br /><br />
          <button
             onClick={() => setProxyAddr(newProxyAddr)}
@@ -763,7 +763,7 @@ Unser Server ist anfällig für Denial-of-Service-Angriffe. Dieser Angriff wird 
 
 Zusätzlich fördern wir schlechtes Nutzerverhalten. Dies ist es, was wir den Nutzer bitten zu signieren:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Screenshot mit undurchsichtigen Aufrufdaten](./fig-1-opaque-calldata.png)
 
 _Wir_ wissen, dass dies ein legitimer ERC-20-Transfer für den Token, den Betrag und die Zieladresse ist, die der Nutzer transferieren möchte. Aber die meisten Nutzer wissen nicht, wie sie Aufrufdaten interpretieren sollen, und haben keine Ahnung, was sie signieren. Das ist aus zwei Gründen ein schlechtes Design:
 
@@ -772,11 +772,11 @@ _Wir_ wissen, dass dies ein legitimer ERC-20-Transfer für den Token, den Betrag
 
 Die Lösung besteht darin, separate Funktionen in `UserProxy` für häufig verwendete Funktionen wie Transfer zu haben. Dann können Nutzer etwas signieren, das sie verstehen.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Screenshot mit Transferdetails](./fig-2-transparent-signature.png)
 
 **Hinweis:** Während Nutzer jede beliebige Wallet verwenden können, wird dringend empfohlen, dass Anwendungen, die EIP-712 verwenden, sie dazu ermutigen, eine Wallet zu verwenden, die [die gesamten Signaturdaten anzeigt](https://rabby.io/). Einige Wallets kürzen die Adresse ab, was unsicher ist. Ein Angreifer kann eine Adresse erstellen, die die gleichen Anfangs- und Endzeichen hat, sich aber in der Mitte unterscheidet.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Screenshot mit abgekürzten Adressen](./fig-3-truncated-addresses.png)
 
 ## Fazit {#conclusion}
 

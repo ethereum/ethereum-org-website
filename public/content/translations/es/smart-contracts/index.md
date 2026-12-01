@@ -1,7 +1,7 @@
 ---
-title: Introducción a los contratos inteligentes
+title: "Introducción a los contratos inteligentes"
 metaTitle: "Contratos inteligentes: qué son y sus beneficios"
-description: Una introducción no técnica a los contratos inteligentes
+description: "¿Qué son los contratos inteligentes? Una introducción no técnica a los programas que se ejecutan en Ethereum e impulsan aplicaciones como DeFi, NFT y DAO sin intermediarios."
 lang: es
 ---
 
@@ -71,7 +71,7 @@ Pueden realizar cálculos, crear moneda, almacenar datos, acuñar [NFT](/glossar
 
 - [Monedas estables](/stablecoins/)
 - [Creación y distribución de activos digitales únicos](/nft/)
-- [Un intercambio de divisas automático y abierto](/get-eth/#dex)
+- [Un intercambio de divisas automático y abierto](/defi/#swaps)
 - [Juegos descentralizados](/apps/categories/gaming)
 - [Una póliza de seguro que paga automáticamente](https://etherisc.com/)
 - [Un estándar que permite a las personas crear monedas personalizadas e interoperables](/developers/docs/standards/tokens/)

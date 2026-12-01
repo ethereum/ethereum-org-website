@@ -49,17 +49,17 @@ Scopri di più sui [vantaggi di eseguire il tuo nodo](/developers/docs/nodes-and
 
 ## Servizi di nodi popolari {#popular-node-services}
 
-Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti libero di aggiungere quelli mancanti! Ogni servizio di nodi offre vantaggi e funzionalità diversi oltre a livelli gratuiti o a pagamento; dovresti indagare su quali si adattano meglio alle tue esigenze prima di prendere una decisione.
+Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti libero di aggiungere quelli mancanti! Ogni servizio di nodi offre vantaggi e funzionalità diversi oltre a livelli gratuiti o a pagamento, dovresti indagare su quali si adattano meglio alle tue esigenze prima di prendere una decisione.
 
 - [**Alchemy**](https://alchemy.com/)
   - [Documentazione](https://www.alchemy.com/docs/)
   - Funzionalità
     - Il livello gratuito più ampio con 300 milioni di unità di calcolo al mese (\~30 milioni di richieste getLatestBlock)
     - Supporto multi-catena per Polygon, Starknet, Optimism, Arbitrum
-    - Alimenta circa il 70% delle più grandi dapp di Ethereum e del volume delle transazioni della DeFi
+    - Alimenta circa il 70% delle più grandi dapp di Ethereum e del volume di transazioni della DeFi
     - Avvisi webhook in tempo reale tramite Alchemy Notify
     - Supporto e affidabilità/stabilità ai vertici della categoria
-    - API NFT di Alchemy
+    - API per NFT di Alchemy
     - Dashboard con Request Explorer, Mempool Watcher e Composer
     - Accesso integrato al faucet della testnet
     - Comunità attiva di costruttori su Discord con 18.000 utenti
@@ -88,7 +88,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Faucet disponibile su più catene
     - Accesso illimitato agli endpoint con un numero illimitato di chiavi API
     - API Trace/Debug supportate
-    - Aggiornamenti automatici
+    - Aggiornamenti automatizzati
 
 - [**Amazon Managed Blockchain**](https://aws.amazon.com/managed-blockchain/)
   - [Documentazione](https://aws.amazon.com/managed-blockchain/resources/)
@@ -104,8 +104,8 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
   - [Documentazione](https://docs.ankr.com/)
   - Funzionalità
     - Protocollo Ankr: accesso aperto agli endpoint API RPC pubblici per oltre 8 catene
-    - Bilanciamento del carico e monitoraggio dell'integrità dei nodi per un gateway veloce e affidabile verso il nodo disponibile più vicino
-    - Livello Premium che abilita l'endpoint WSS e un limite di frequenza illimitato
+    - Bilanciamento del carico e monitoraggio dello stato dei nodi per un gateway veloce e affidabile verso il nodo disponibile più vicino
+    - Livello Premium che abilita l'endpoint WSS e limiti di frequenza illimitati
     - Distribuzione di nodi completi e nodi validatori con un clic per oltre 40 catene
     - Scala in base alle tue esigenze
     - Strumenti di analisi
@@ -171,16 +171,16 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
 
 - [**dRPC**](https://drpc.org/)
   - [Documentazione](https://drpc.org/docs)
-  - NodeCloud: infrastruttura RPC plug-n-play a partire da 10 $ (USD) — massima velocità, nessun limite
+  - NodeCloud: infrastruttura RPC plug-and-play a partire da 10 $ (USD) — massima velocità, nessun limite
   - Funzionalità di NodeCloud:
     - Supporto API per 185 reti
     - Pool distribuito di oltre 40 fornitori
     - Copertura globale con nove (9) geo-cluster
     - Sistema di bilanciamento del carico basato sull'intelligenza artificiale
-    - Prezzi forfettari a consumo: nessun aumento, nessuna scadenza, nessun vincolo
+    - Prezzi fissi a consumo: nessun aumento, nessuna scadenza, nessun vincolo
     - Chiavi illimitate, modifiche granulari delle chiavi, ruoli del team, protezione front-end
     - Tariffa fissa per i metodi a 20 unità di calcolo (CU) per metodo
-    - [Elenco delle catene di endpoint pubblici](https://drpc.org/chainlist)
+    - [Elenco delle catene degli endpoint pubblici](https://drpc.org/chainlist)
     - [Calcolatore dei prezzi](https://drpc.org/pricing#calculator)
   - NodeCore: stack open source per le organizzazioni che desiderano il pieno controllo
 
@@ -193,7 +193,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Alta velocità di connessione a 1 GB/sec
     - Trace+Archive
     - Analisi avanzate
-    - Aggiornamenti automatici
+    - Aggiornamenti automatizzati
     - Supporto tecnico
 
 - [**InfStones**](https://infstones.com/)
@@ -209,7 +209,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Accesso a oltre 50 nodi blockchain
 
 - [**Infura**](https://infura.io/)
-  - [Documentazione](https://infura.io/docs)
+  - [Documentazione](https://docs.infura.io/)
   - Funzionalità
     - Opzione di livello gratuito
     - Scala in base alle tue esigenze
@@ -221,32 +221,32 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
   - [Documentazione](https://docs.kaleido.io/)
   - Funzionalità
     - Livello iniziale gratuito
-    - Distribuzione del nodo Ethereum con un clic
+    - Distribuzione di nodi Ethereum con un clic
     - Client e algoritmi personalizzabili (Geth, Quorum e Besu || PoA, IBFT e Raft)
     - Oltre 500 API amministrative e di servizio
     - Interfaccia RESTful per l'invio di transazioni Ethereum (supportata da Apache Kafka)
     - Flussi in uscita per la consegna degli eventi (supportati da Apache Kafka)
-    - Vasta raccolta di servizi "offchain" e ausiliari (ad es. trasporto di messaggistica crittografata bilaterale)
+    - Ampia raccolta di servizi "offchain" e ausiliari (ad es. trasporto di messaggistica crittografata bilaterale)
     - Inserimento diretto nella rete con governance e controllo degli accessi basato sui ruoli
     - Gestione sofisticata degli utenti sia per gli amministratori che per gli utenti finali
-    - Infrastruttura altamente scalabile, resiliente e di livello aziendale
+    - Infrastruttura di livello aziendale altamente scalabile e resiliente
     - Gestione delle chiavi private Cloud HSM
     - Tethering alla Mainnet di Ethereum
     - Certificazioni ISO 27k e SOC 2, Tipo 2
-    - Configurazione dinamica a runtime (ad es. aggiunta di integrazioni cloud, modifica degli ingressi dei nodi, ecc.)
+    - Configurazione di runtime dinamica (ad es. aggiunta di integrazioni cloud, modifica degli ingressi dei nodi, ecc.)
     - Supporto per orchestrazioni di distribuzione multi-cloud, multi-regione e ibride
-    - Semplici prezzi orari basati su SaaS
-    - SLA e supporto 24x7
+    - Prezzi orari semplici basati su SaaS
+    - SLA e supporto 24/7
 
 - [**Lava Network**](https://www.lavanet.xyz/)
   - [Documentazione](https://docs.lavanet.xyz/)
   - Funzionalità
     - Uso gratuito della testnet
-    - Ridondanza decentralizzata per un elevato uptime
+    - Ridondanza decentralizzata per un uptime elevato
     - Open source
     - SDK completamente decentralizzato
     - Integrazione con Ethers.js
-    - Interfaccia intuitiva per la gestione dei progetti
+    - Interfaccia di gestione dei progetti intuitiva
     - Integrità dei dati basata sul consenso
     - Supporto multi-catena
 
@@ -274,11 +274,11 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
 - [**NodeFlare**](https://nodeflare.app/)
   - [Documentazione](https://nodeflare.app/docs/quick-start)
   - Funzionalità
-    - 8 catene EVM tra cui Ethereum, Base, Arbitrum One e Optimism
-    - 4 regioni (Europa, Asia, Nord America) con failover automatico al nodo integro più vicino
-    - Endpoint pubblico gratuito (nessuna chiave API) + piano gratuito con 3 milioni di unità di calcolo/mese
-    - Fatturazione per unità di calcolo: paghi solo per ciò che usi, le chiamate più pesanti costano di più
-    - Nessuna limitazione sui piani a pagamento
+    - 17 catene EVM tra cui Ethereum, Base, Arbitrum One, Optimism e Unichain
+    - Nodi bare-metal di proprietà, con gateway a Francoforte, Londra, Ashburn, Chicago, Los Angeles e Singapore
+    - Endpoint pubblico gratuito (nessuna chiave API, 50 richieste ogni 10 secondi per IP)
+    - Chiave API gratuita con 3 milioni di unità di calcolo al mese e 10 richieste al secondo, nessuna carta di credito
+    - Fatturazione per unità di calcolo: le chiamate più pesanti costano di più
 
 - [**NOWNodes**](https://nownodes.io/)
   - Funzionalità
@@ -300,7 +300,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Oltre 6400 nodi che guadagnano POKT per servire le applicazioni
     - Supporto per nodi di archivio, nodi di archivio con tracciamento e nodi di testnet
     - Diversità dei client dei nodi della Mainnet di Ethereum
-    - Nessun singolo punto di guasto
+    - Nessun singolo punto di errore
     - Zero tempi di inattività
     - Tokenomics conveniente quasi a zero (metti in staking POKT una volta per la larghezza di banda della rete)
     - Nessun costo irrecuperabile mensile, trasforma la tua infrastruttura in un asset
@@ -317,12 +317,12 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Rete geo-bilanciata, multi-cloud/metal, a bassa latenza
     - Supporto multi-catena (Optimism, Arbitrum, Polygon + altre 11)
     - Livelli intermedi per velocità e stabilità (instradamento delle chiamate, cache, indicizzazione)
-    - Monitoraggio dei contratti intelligenti tramite webhook
+    - Monitoraggio degli smart contract tramite webhook
     - Dashboard intuitiva, suite di analisi, compositore RPC
     - Funzionalità di sicurezza avanzate (JWT, mascheramento, whitelisting)
-    - API per dati e analisi NFT
+    - API per dati e analisi degli NFT
     - [Certificato SOC2](https://www.quicknode.com/security)
-    - Adatto dagli sviluppatori alle imprese
+    - Adatto dagli sviluppatori alle aziende
 
 - [**Rivet**](https://rivet.cloud/)
   - [Documentazione](https://rivet.readthedocs.io/en/latest/)
@@ -335,7 +335,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
   - Funzionalità
     - Nodi dedicati e condivisi
     - Dashboard
-    - Hosting al di fuori di AWS su più fornitori di hosting in diverse località dell'America Latina
+    - Hosting fuori da AWS su più fornitori di hosting in diverse località dell'America Latina
     - Client Prysm e Lighthouse
 
 - [**SettleMint**](https://console.settlemint.com/)
@@ -364,7 +364,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Strettamente integrato con gli strumenti di sviluppo, debug e test di Tenderly
     - Simulazioni di transazioni
     - Analisi e filtraggio dell'utilizzo
-    - Gestione semplificata delle chiavi di accesso
+    - Gestione delle chiavi di facile accesso
     - Supporto ingegneristico dedicato tramite chat, e-mail e Discord
 
 - [**Tokenview**](https://services.tokenview.io/)
@@ -375,7 +375,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Entrambi gli endpoint RPC e WSS sono aperti all'uso
     - Accesso illimitato all'API dei dati di archivio
     - Dashboard con Request Explorer e Mempool Watcher
-    - API per dati NFT e notifiche webhook
+    - API per i dati degli NFT e notifiche webhook
     - Paga in cripto
     - Supporto esterno per requisiti di comportamento aggiuntivi
 
@@ -405,12 +405,11 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
   - Funzionalità
     - Piattaforma di automazione no-code di livello aziendale che fornisce distribuzione, monitoraggio e gestione di nodi e reti blockchain
     - Oltre 30 protocolli e integrazioni supportati, in continuo aumento
-    - Servizi infrastrutturali Web3 a valore aggiunto come archiviazione decentralizzata, identità decentralizzata e API di dati del registro blockchain per casi d'uso reali
-    - Il supporto 24/7 e il monitoraggio proattivo garantiscono l'integrità dei nodi in ogni momento.
+    - Servizi di infrastruttura Web3 a valore aggiunto come archiviazione decentralizzata, identità decentralizzata e API di dati del registro blockchain per casi d'uso reali
+    - Il supporto 24/7 e il monitoraggio proattivo garantiscono la salute dei nodi in ogni momento.
     - Gli endpoint RPC offrono accesso autenticato alle API, gestione senza problemi con dashboard intuitiva e analisi.
-    - Fornisce opzioni sia di cloud gestito che di "porta il tuo cloud" tra cui scegliere e supporta tutti i principali fornitori di cloud come AWS, Azure, Google Cloud, Digital Ocean e on-premise.
+    - Fornisce opzioni di cloud gestito e "porta il tuo cloud" tra cui scegliere e supporta tutti i principali fornitori di cloud come AWS, Azure, Google Cloud, Digital Ocean e on-premise.
     - Utilizziamo un instradamento intelligente per raggiungere ogni volta il nodo più vicino al tuo utente
-
 
 ## Letture consigliate {#further-reading}
 
@@ -422,5 +421,4 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
 
 ## Tutorial correlati {#related-tutorials}
 
-- [Iniziare con lo sviluppo su Ethereum utilizzando Alchemy](/developers/tutorials/getting-started-with-ethereum-development-using-alchemy/)
 - [Guida all'invio di transazioni utilizzando Web3 e Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)

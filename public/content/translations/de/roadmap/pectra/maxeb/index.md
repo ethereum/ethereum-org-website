@@ -30,11 +30,11 @@ Wenn du einen Validator betreibst, hast du einen Satz von Auszahlungsberechtigun
 
 1. Auszahlungsberechtigungen vom **Typ 0**: Wenn die Auszahlungsberechtigungen deines Validators mit `0x00...` beginnen, hast du vor dem Shapella-Hard-Fork eingezahlt und noch keine Abhebungsadresse festgelegt.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Auszahlungsberechtigung vom Typ 0](./0x00-wd.png)
 
 2. Auszahlungsberechtigungen vom **Typ 1**: Wenn die Auszahlungsberechtigungen deines Validators mit `0x01...` beginnen, hast du nach dem Shapella-Hard-Fork eingezahlt oder deine Berechtigungen vom **Typ 0** bereits in Berechtigungen vom **Typ 1** umgewandelt.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Auszahlungsberechtigung vom Typ 1](./0x01-wd.png)
 
 3. Auszahlungsberechtigungen vom **Typ 2**: Dieser neue Typ von Auszahlungsberechtigungen beginnt mit `0x02...` und wird nach Pectra aktiviert. Validatoren mit Auszahlungsberechtigungen vom **Typ 2** werden manchmal als „**Compounding-Validatoren**“ bezeichnet.
 
@@ -80,7 +80,7 @@ Der Validator muss...
 - sich nicht in einem Austritts-Zustand befinden (oder vom Slashing betroffen sein)
 - keine ausstehenden manuell ausgelösten Abhebungen haben (gilt nicht für automatische Sweeps)
 
-![conversion illustration](./conversion.png)
+![Illustration der Umwandlung](./conversion.png)
 
 ### Voraussetzungen für die Konsolidierung {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Der Ziel-Validator muss
 - Auszahlungsberechtigungen vom **Typ 2** haben
 - sich nicht in einem Austritts-Zustand befinden.
 
-![consolidation illustration](./consolidation.png)
+![Illustration der Konsolidierung](./consolidation.png)
 
 ### Die Konsolidierungsanfrage {#the-consolidation-request}
 
@@ -143,10 +143,8 @@ Es stehen mehrere Tools zur Verwaltung von Konsolidierungen zur Verfügung. Das 
 
 ## FAQ {#faq}
 
-### Ändert die Teilnahme mein Vorschlags-Glück oder meine Belohnungen? {#change-luck-or-rewards}
-
-Nein. Die Teilnahme verringert nicht deine Chance auf einen Vorschlag – deine Aufgaben und die Vorschlagsauswahl bleiben gleich. Wenn du beispielsweise zwei 32-ETH-Validatoren im Vergleich zu einem 64-ETH-Validator hast, hast du insgesamt die gleichen Chancen, ausgewählt zu werden, um einen Block vorzuschlagen und Belohnungen zu verdienen.
-
+### Ändert die Teilnahme mein Vorschlagsglück oder meine Belohnungen? {#change-luck-or-rewards}
+Nein. Die Teilnahme verringert nicht deine Chance auf einen Vorschlag – deine Aufgaben und die Vorschlagsauswahl bleiben gleich. Wenn du zum Beispiel zwei 32-ETH-Validatoren gegenüber einem 64-ETH-Validator hast, hast du insgesamt die gleichen Chancen, ausgewählt zu werden, um einen Block vorzuschlagen und Belohnungen zu verdienen.
 ### Ändert die Teilnahme mein Slashing-Risiko? {#change-slashing-risk}
 
 Für kleinere oder nicht-professionelle Betreiber lautet die kurze Antwort: Nein. Die längere Antwort ist, dass für professionelle Betreiber, die viele Validatoren pro Knoten mit schnellen Warnsystemen betreiben, die Konsolidierung in weniger Validatoren ihre Fähigkeit verringern kann, auf ein Slashing zu reagieren und Kaskadenereignisse zu verhindern. Die anfängliche Slashing-*Strafe* für alle Validatoren wurde drastisch von 1 ETH (pro 32 ETH) auf 0,0078125 ETH (pro 32 ETH) reduziert, um dieses Risiko auszugleichen.

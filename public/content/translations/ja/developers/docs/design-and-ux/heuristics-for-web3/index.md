@@ -35,7 +35,7 @@ lang: ja
 **例:**
 トランザクションに関わる各ステップを表示することで、ユーザーはプロセス内のどこにいるかを知ることができます。適切なアイコンにより、ユーザーは自分のアクションのステータスを知ることができます。
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![トークンをスワップする際の各ステップをユーザーに通知する](./Image1.png)
 
 ### 2. セキュリティと信頼が組み込まれている {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ lang: ja
 **例:** 
 フッターに監査結果を目立つサイズで含めます。
 
-![Audits referenced in the website footer](./Image2.png)
+![ウェブサイトのフッターで参照されている監査](./Image2.png)
 
 ### 3. 最も重要な情報が明確である {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ lang: ja
 
 **例:** フルカラーの大きなトークンは、スキャン時に見つけやすくなります。APRは大きく、アクセントカラーで強調表示されています。
 
-![The token and APR are easy to find](./Image3.png)
+![トークンとAPRが見つけやすい](./Image3.png)
 
 ### 4. 明確な用語 {#clear-terminology}
 
@@ -85,7 +85,7 @@ lang: ja
 **例:**
 「あなたの報酬（Your rewards）」は、広く理解されている中立的な用語であり、このプロジェクトのために作られた新しい言葉ではありません。報酬自体が別のトークンであっても、現実世界のメンタルモデルに合わせるために、報酬はUSD建てで表示されます。
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![米ドルで表示されたトークン報酬](./Image4.png)
 
 ### 5. アクションは可能な限り短くする {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ lang: ja
 
 **例:** 「流動性の追加」と「ステーク」を組み合わせることは、ユーザーの時間とガスの両方を節約するアクセラレータの簡単な例です。
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![入金とステークのアクションを組み合わせるスイッチを示すモーダル](./Image5.png)
 
 ### 6. ネットワーク接続が可視化され、柔軟である {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ lang: ja
 
 **例:** ユーザーが接続しているネットワークを表示し、アプリバーで変更できるようにします。
 
-![Dropdown button showing the connected network](./Image6.png)
+![接続されているネットワークを示すドロップダウンボタン](./Image6.png)
 
 ### 7. ウォレットからではなく、アプリから制御する {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Web3では、UIで行うアクションとウォレットで行うアクショ�
 
 **例:** さりげないコンテナにより、ユーザーはウォレットにどのような関連トークンを持っているかがわかり、メインのCTAはネットワークを変更するためのショートカットを提供します。
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![ユーザーにネットワークの切り替えを促すメインCTA](./Image7.png)

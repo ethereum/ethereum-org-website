@@ -1,7 +1,7 @@
 ---
 title: "DAO क्या है?"
 metaTitle: "DAO क्या है? | विकेंद्रीकृत स्वायत्त संगठन (DAO)"
-description: "इथेरियम पर DAO का अवलोकन"
+description: "DAO क्या है? जानें कि कैसे विकेंद्रीकृत स्वायत्त संगठन इथेरियम पर निर्णय लेने और साझा फंड का प्रबंधन करने के लिए स्मार्ट अनुबंधों और टोकन का उपयोग करते हैं।"
 lang: hi
 template: use-cases
 sidebarDepth: 2
@@ -138,15 +138,13 @@ _आमतौर पर प्रोटोकॉल और [विकेंद�
 - [DAOHaus के साथ एक DAO बनाएं](https://app.daohaus.club/summon)
 - [Tally के साथ एक गवर्नर DAO शुरू करें](https://www.tally.xyz/get-started)
 - [Aragon-संचालित DAO बनाएं](https://aragon.org/product)
-- [एक कॉलोनी (colony) शुरू करें](https://colony.io/)
-- [DAOstack की होलोग्राफिक सर्वसम्मति के साथ एक DAO बनाएं](https://alchemy.daostack.io/daos/create)
+- [एक Colony शुरू करें](https://colony.io/)
 - [DeGov लॉन्चर के साथ एक DAO लॉन्च करें](https://docs.degov.ai/integration/deploy)
-
 ## आगे की पढ़ाई {#further-reading}
 
 ### DAO लेख {#dao-articles}
 
-- [DAO क्या है?](https://aragon.org/dao) – [Aragon](https://aragon.org/)
+- [DAO क्या है?](https://blog.aragon.org/what-is-a-dao/) – [Aragon](https://aragon.org/)
 - [House of DAOs](https://wiki.metagame.wtf/docs/great-houses/house-of-daos) – [Metagame](https://wiki.metagame.wtf/)
 - [DAO क्या है और यह किस लिए है?](https://daohaus.substack.com/p/-what-is-a-dao-and-what-is-it-for) – [DAOhaus](https://daohaus.club/)
 - [DAO-संचालित डिजिटल समुदाय कैसे शुरू करें](https://daohaus.substack.com/p/four-and-a-half-steps-to-start-a) – [DAOhaus](https://daohaus.club/)

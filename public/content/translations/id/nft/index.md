@@ -1,7 +1,7 @@
 ---
 title: Token non-fungible (NFT)
 metaTitle: Apa itu NFT? | Manfaat dan kegunaan
-description: Gambaran umum tentang NFT di Ethereum
+description: Apa itu NFT? Pelajari bagaimana token yang tidak dapat dipertukarkan membuktikan kepemilikan seni digital, barang koleksi, tiket, dan lainnya di Ethereum, serta cara tetap aman saat menggunakannya.
 lang: id
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Atau pertimbangkan tiket ke acara olahraga. Sama seperti **penyelenggara acara d
 
 Di ethereum.org, **NFT digunakan untuk menunjukkan bahwa orang-orang telah berkontribusi secara bermakna** ke repositori GitHub kami (memprogram situs web, menulis atau memodifikasi artikel...), menerjemahkan konten kami, atau menghadiri panggilan komunitas kami, dan kami bahkan memiliki nama domain NFT kami sendiri. Jika Anda berkontribusi pada ethereum.org, Anda dapat melakukan klaim NFT [POAP](/glossary/#poap). Beberapa pertemuan kripto telah menggunakan POAP sebagai tiket. [Lebih lanjut tentang berkontribusi](/contributing/#poap). Anda juga dapat menjelajahi halaman [barang koleksi ethereum.org](/collectibles/) kami untuk melihat NFT pencapaian komunitas.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 Situs web ini juga memiliki nama domain alternatif yang didukung oleh NFT, **ethereum.eth**. Alamat `.org` kami dikelola secara terpusat oleh penyedia sistem nama domain (DNS), sedangkan ethereum`.eth` terdaftar di Ethereum melalui Ethereum Name Service (ENS). Dan itu dimiliki serta dikelola oleh kami. [Periksa catatan ENS kami](https://app.ens.domains/name/ethereum.eth)
 
@@ -108,9 +108,7 @@ Masalah keamanan yang berkaitan dengan NFT paling sering terkait dengan penipuan
 - [Pelacak NFT Blockscout](https://eth.blockscout.com/tokens?type=ERC-721,ERC-1155,ERC-404)
 - [Standar token ERC-721](/developers/docs/standards/tokens/erc-721/)
 - [Standar token ERC-1155](/developers/docs/standards/tokens/erc-1155/)
-- [Aplikasi dan Alat NFT Populer](https://www.ethereum-ecosystem.com/blockchains/ethereum/nfts)
 - [Wiki Standar NFT](https://nft-standards.gitbook.io/nft-standards-wiki)
-
 ## Sumber daya lainnya {#other-resources}
 
 - [NFTScan](https://nftscan.com/)

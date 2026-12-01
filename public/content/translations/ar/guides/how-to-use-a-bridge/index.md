@@ -1,6 +1,6 @@
 ---
-title: كيفية نقل الرموز عبر جسر إلى طبقة 2 (⁦L2⁩)
-description: دليل يشرح كيفية نقل الرموز من إيثيريوم إلى طبقة 2 (⁦L2⁩) باستخدام جسر.
+title: "كيفية نقل الرموز عبر جسر إلى طبقة 2 (⁦L2⁩)"
+description: "دليل يشرح كيفية نقل الرموز من إيثيريوم إلى طبقة 2 (⁦L2⁩) باستخدام جسر."
 lang: ar
 ---
 
@@ -27,19 +27,19 @@ lang: ar
 
 تأكد من أن محفظتك متصلة بـ شبكة إيثيريوم الرئيسية. إذا لم تكن كذلك، فسيطلب منك الموقع تلقائيًا تبديل الشبكات.
 
-![Common interface for bridging tokens](./bridge1.png)
+![واجهة شائعة لجسر الرموز المميزة](./bridge1.png)
 
 ## 4. تحديد المبلغ ونقل الأموال {#4-specify-the-amount-and-move-the-funds}
 
 راجع المبلغ الذي ستحصل عليه في المقابل على شبكة طبقة 2 (L2) والرسوم لتجنب المفاجآت غير السارة.
 
-![Common interface for bridging tokens](./bridge2.png)
+![واجهة شائعة لجسر الرموز المميزة](./bridge2.png)
 
 ## 5. تأكيد المعاملة في محفظتك {#5-confirm-the-transaction-in-your-wallet}
 
 سيتعين عليك دفع رسوم (تسمى [غاز](/glossary/#gas)) في شكل <span dir="ltr">ETH</span> لمعالجة المعاملة.
 
-![Common interface for bridging tokens](./bridge3.png)
+![واجهة شائعة لجسر الرموز المميزة](./bridge3.png)
 
 ## 6. انتظار نقل أموالك {#6-wait-for-your-funds-to-be-moved}
 

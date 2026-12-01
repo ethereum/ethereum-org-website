@@ -1,7 +1,8 @@
 ---
 title: Danksharding
-description: Tìm hiểu về Proto-Danksharding và Danksharding - hai bản nâng cấp tuần tự để mở rộng quy mô Ethereum.
+description: "Tìm hiểu về Proto-Danksharding và Danksharding - hai bản nâng cấp tuần tự để mở rộng quy mô Ethereum."
 lang: vi
+template: roadmap
 summaryPoints:
   - Danksharding là một bản nâng cấp gồm nhiều giai đoạn để cải thiện khả năng mở rộng và dung lượng của Ethereum.
   - Giai đoạn đầu tiên, Proto-Danksharding, thêm các khối dữ liệu vào các khối
@@ -9,11 +10,11 @@ summaryPoints:
   - Sau này, Danksharding đầy đủ sẽ phân bổ trách nhiệm xác minh các khối dữ liệu trên các tập hợp con của các nút, tiếp tục mở rộng quy mô Ethereum lên hơn 100.000 giao dịch mỗi giây.
 ---
 
-**Danksharding** là cách [Ethereum](/) trở thành một Chuỗi khối thực sự có thể mở rộng, nhưng có một số bản nâng cấp giao thức được yêu cầu để đạt được điều đó. **Proto-Danksharding** là một bước trung gian trong quá trình này. Cả hai đều nhằm mục đích làm cho các giao dịch trên lớp 2 (l2) rẻ nhất có thể cho người dùng và sẽ mở rộng quy mô Ethereum lên >100.000 giao dịch mỗi giây.
+**Danksharding** là cách [Ethereum](/) trở thành một Chuỗi khối thực sự có thể mở rộng, nhưng có một số bản nâng cấp giao thức được yêu cầu để đạt được điều đó. **Proto-Danksharding** là một bước trung gian trong quá trình này. Cả hai đều nhằm mục đích làm cho các giao dịch trên lớp 2 (L2) rẻ nhất có thể cho người dùng và sẽ mở rộng quy mô Ethereum lên >100.000 giao dịch mỗi giây.
 
 ## Proto-Danksharding là gì? {#what-is-protodanksharding}
 
-Proto-Danksharding, còn được gọi là [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), là một cách để các [bản cuộn](/layer-2/#rollups) thêm dữ liệu rẻ hơn vào các khối. Tên gọi này xuất phát từ hai nhà nghiên cứu đã đề xuất ý tưởng: Protolambda và Dankrad Feist. Trong lịch sử, các bản cuộn đã bị giới hạn về mức độ rẻ mà chúng có thể tạo ra cho các giao dịch của người dùng bởi thực tế là chúng đăng các giao dịch của mình trong `CALLDATA`.
+Proto-Danksharding, còn được gọi là [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), là một cách để các [bản cuộn](/layer-2/learn/#how-does-layer-2-work) thêm dữ liệu rẻ hơn vào các khối. Tên gọi này xuất phát từ hai nhà nghiên cứu đã đề xuất ý tưởng: Protolambda và Dankrad Feist. Trong lịch sử, các bản cuộn đã bị giới hạn về mức độ rẻ mà chúng có thể tạo ra cho các giao dịch của người dùng bởi thực tế là chúng đăng các giao dịch của mình trong `CALLDATA`.
 
 Điều này rất tốn kém vì nó được xử lý bởi tất cả các nút Ethereum và tồn tại trên chuỗi vĩnh viễn, mặc dù các bản cuộn chỉ cần dữ liệu trong một thời gian ngắn. Proto-Danksharding giới thiệu các khối dữ liệu có thể được gửi và đính kèm vào các khối. Dữ liệu trong các khối dữ liệu này không thể truy cập được đối với EVM và tự động bị xóa sau một khoảng thời gian cố định (được đặt thành 4096 kỷ nguyên tại thời điểm viết bài, hoặc khoảng 18 ngày). Điều này có nghĩa là các bản cuộn có thể gửi dữ liệu của chúng rẻ hơn nhiều và chuyển khoản tiết kiệm đó cho người dùng cuối dưới dạng các giao dịch rẻ hơn.
 
@@ -35,7 +36,7 @@ Các bản cuộn đăng các giao dịch mà chúng thực thi trong các khố
 
 ### KZG là gì? {#what-is-kzg}
 
-KZG là viết tắt của Kate-Zaverucha-Goldberg - tên của ba [tác giả ban đầu](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) của một cơ chế giúp giảm một khối dữ liệu xuống thành một ["cam kết" mật mã](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html) nhỏ. Khối dữ liệu được gửi bởi một Rollup phải được xác minh để đảm bảo Rollup không hoạt động sai. Điều này liên quan đến việc một trình chứng minh thực thi lại các giao dịch trong khối dữ liệu để kiểm tra xem cam kết có hợp lệ hay không. Về mặt khái niệm, điều này giống với cách các ứng dụng khách thực thi kiểm tra tính hợp lệ của các giao dịch Ethereum trên lớp 1 (l1) bằng cách sử dụng bằng chứng Merkle. KZG là một bằng chứng thay thế khớp một phương trình đa thức với dữ liệu. Cam kết đánh giá đa thức tại một số điểm dữ liệu bí mật. Một trình chứng minh sẽ khớp cùng một đa thức trên dữ liệu và đánh giá nó tại cùng các giá trị, kiểm tra xem kết quả có giống nhau không. Đây là một cách để xác minh dữ liệu tương thích với các kỹ thuật không tri thức được sử dụng bởi một số bản cuộn và cuối cùng là các phần khác của giao thức Ethereum.
+KZG là viết tắt của Kate-Zaverucha-Goldberg - tên của ba [tác giả ban đầu](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) của một cơ chế giúp giảm một khối dữ liệu xuống thành một ["cam kết" mật mã](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html) nhỏ. Khối dữ liệu được gửi bởi một Rollup phải được xác minh để đảm bảo Rollup không hoạt động sai. Điều này liên quan đến việc một trình chứng minh thực thi lại các giao dịch trong khối dữ liệu để kiểm tra xem cam kết có hợp lệ hay không. Về mặt khái niệm, điều này giống với cách các ứng dụng khách thực thi kiểm tra tính hợp lệ của các giao dịch Ethereum trên lớp 1 (L1) bằng cách sử dụng bằng chứng Merkle. KZG là một bằng chứng thay thế khớp một phương trình đa thức với dữ liệu. Cam kết đánh giá đa thức tại một số điểm dữ liệu bí mật. Một trình chứng minh sẽ khớp cùng một đa thức trên dữ liệu và đánh giá nó tại cùng các giá trị, kiểm tra xem kết quả có giống nhau không. Đây là một cách để xác minh dữ liệu tương thích với các kỹ thuật không tri thức được sử dụng bởi một số bản cuộn và cuối cùng là các phần khác của giao thức Ethereum.
 
 ### Buổi lễ KZG là gì? {#what-is-a-kzg-ceremony}
 

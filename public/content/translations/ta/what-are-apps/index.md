@@ -50,7 +50,7 @@ summary: "எத்திரியத்தில் உள்ள செயல�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![எத்திரியம் டெவலப்பர் தொகுதி உருவாக்கத்தின் விளக்கப்படம்](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "எத்திரியத்தில் உள்ள செயல�
 <ExpandableCard title="சிறந்த கிரிப்டோ பணப்பை எது?" visible>
   <p>கிரிப்டோ பணப்பை உங்கள் வில்லைகளை வைத்திருக்கவும் உங்கள் எத்திரியம் கணக்கை நிர்வகிக்கவும் உங்களை அனுமதிக்கிறது. பல சிறந்த பணப்பைகள் உள்ளன, ஒவ்வொன்றும் வெவ்வேறு நோக்கத்திற்காக சேவை செய்கின்றன. உங்களுக்கு எந்தப் பணப்பை சிறந்தது என்பதைக் கண்டறிய, எங்கள் [பணப்பைகளின் பட்டியலைப்](/wallets/find-wallet) பார்வையிடவும்.</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />

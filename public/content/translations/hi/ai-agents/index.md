@@ -1,11 +1,11 @@
 ---
 title: "एआई एजेंट"
 metaTitle: "एआई एजेंट | इथेरियम पर एआई एजेंट"
-description: "इथेरियम पर एआई एजेंट का अवलोकन"
+description: "इथेरियम पर एआई एजेंट क्या हैं? जानें कि कैसे स्वायत्त एजेंट एसेट रखते हैं, ट्रेड करते हैं, विकेंद्रीकृत वित्त (DeFi) का उपयोग करते हैं और ऑनचेन एक-दूसरे को भुगतान करते हैं, साथ ही ध्यान रखने योग्य जोखिमों के बारे में भी जानें।"
 lang: hi
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "टर्मिनल टेबल पर इकट्ठा हुए लोग"
 summaryPoints:
   - "एआई जो ब्लॉकचेन के साथ इंटरैक्ट करता है और स्वतंत्र रूप से ट्रेड करता है"

@@ -1,11 +1,11 @@
 ---
-title: Zużycie energii przez Ethereum
-metaTitle: Zużycie energii przez Ethereum
-description: Podstawowe informacje, których potrzebujesz, aby zrozumieć zużycie energii przez Ethereum.
+title: "Zużycie energii przez Ethereum"
+metaTitle: "Zużycie energii przez Ethereum"
+description: "Podstawowe informacje, których potrzebujesz, aby zrozumieć zużycie energii przez Ethereum."
 lang: pl
 ---
 
-[Ethereum](/) to ekologiczny blockchain. [Dowód stawki (PoS)](/developers/docs/consensus-mechanisms/pos) jako mechanizm konsensusu Ethereum wykorzystuje ETH zamiast [energii do zabezpieczania sieci](/developers/docs/consensus-mechanisms/pow). Zużycie energii przez Ethereum wynosi około [~0,0026 TWh/rok](https://carbon-ratings.com/eth-report-2022) w całej globalnej sieci.
+[Ethereum](/) to ekologiczny blockchain. [Dowód stawki (PoS)](/developers/docs/consensus-mechanisms/pos) jako mechanizm konsensusu Ethereum wykorzystuje ETH zamiast [energii do zabezpieczania sieci](/developers/docs/consensus-mechanisms/pow). Zużycie energii przez Ethereum wynosi około [\~0,0026 TWh/rok](https://carbon-ratings.com/eth-report-2022) w całej globalnej sieci.
 
 Szacunki dotyczące zużycia energii przez Ethereum pochodzą z badania [CCRI (Crypto Carbon Ratings Institute)](https://carbon-ratings.com). Wygenerowali oni oddolne szacunki zużycia energii elektrycznej i śladu węglowego sieci Ethereum ([zobacz raport](https://carbon-ratings.com/eth-report-2022)). Zmierzyli zużycie energii elektrycznej przez różne węzły o różnych konfiguracjach sprzętowych i oprogramowania klienckiego. Szacowane **2601 MWh** (0,0026 TWh) rocznego zużycia energii elektrycznej przez sieć odpowiada rocznej emisji dwutlenku węgla na poziomie **870 ton CO2e** przy zastosowaniu specyficznych dla danego regionu wskaźników intensywności emisji. Wartość ta zmienia się w miarę jak węzły dołączają do sieci i ją opuszczają – można to śledzić za pomocą 7-dniowej średniej kroczącej szacowanej przez [Cambridge Blockchain Network Sustainability Index](https://ccaf.io/cbnsi/ethereum) (należy pamiętać, że używają oni nieco innej metody do swoich szacunków – szczegóły dostępne na ich stronie).
 
@@ -50,7 +50,7 @@ Zużycie energii przez Ethereum jest bardzo niskie, ale nie zawsze tak było. Et
 
 Od samego początku Ethereum planowało wdrożenie mechanizmu konsensusu opartego na dowodzie stawki, ale zrobienie tego bez poświęcania bezpieczeństwa i decentralizacji wymagało lat ukierunkowanych badań i rozwoju. Dlatego do uruchomienia sieci użyto mechanizmu dowodu pracy. Dowód pracy wymaga od górników użycia ich sprzętu komputerowego do obliczenia wartości, co wiąże się ze zużyciem energii w tym procesie.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Porównanie zużycia energii przez Ethereum przed i po The Merge, gdzie Wieża Eiffla (330 metrów wysokości) po lewej stronie symbolizuje wysokie zużycie energii przed The Merge, a mała, 4-centymetrowa figurka Lego po prawej stronie reprezentuje drastyczny spadek zużycia energii po The Merge](energy_consumption_pre_post_merge.png)
 
 CCRI szacuje, że The Merge zmniejszyło roczne zużycie energii elektrycznej przez Ethereum o ponad **99,988%**. Podobnie ślad węglowy Ethereum został zmniejszony o około **99,992%** (z 11 016 000 do 870 ton CO2e). Aby uświadomić sobie skalę, redukcja emisji jest jak przejście od wysokości Wieży Eiffla do małej plastikowej figurki, jak zilustrowano na powyższym rysunku. W rezultacie koszt środowiskowy zabezpieczenia sieci został drastycznie zmniejszony. Jednocześnie uważa się, że bezpieczeństwo sieci uległo poprawie.
 
@@ -83,3 +83,5 @@ Natywne dla Web3 platformy finansowania dóbr publicznych, takie jak [Gitcoin](h
 
 - [Beacon Chain](/roadmap/beacon-chain)
 - [The Merge](/roadmap/merge/)
+
+<QuizWidget quizKey="energy-consumption" />

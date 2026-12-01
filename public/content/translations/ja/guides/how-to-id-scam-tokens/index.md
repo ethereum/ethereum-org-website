@@ -1,6 +1,6 @@
 ---
-title: 詐欺トークンを見分ける方法
-description: 詐欺トークンとは何か、どのようにして正当に見せかけているのか、そしてどのように回避するのかを理解します。
+title: "詐欺トークンを見分ける方法"
+description: "詐欺トークンとは何か、どのようにして正当に見せかけているのか、そしてどのように回避するのかを理解します。"
 lang: ja
 ---
 
@@ -14,7 +14,7 @@ lang: ja
 詐欺トークンとは何か、そしてそれらをどのように見分けるかを説明するために、その一例である[`wARB`](https://eth.blockscout.com/token/0xB047c8032b99841713b8E3872F06cF32beb27b82)を見てみましょう。このトークンは、正当な[`ARB`](https://eth.blockscout.com/address/0xb50721bcf8d664c30412cfbc6cf7a15145234ad1)トークンのように見せかけようとしています。
 
 <ExpandableCard
-title="What is ARB?"
+title="ARBとは何ですか？"
 contentPreview=''>
 
 アービトラムは、[オプティミスティック・ロールアップ](/developers/docs/scaling/optimistic-rollups/)を開発および管理する組織です。当初、アービトラムは営利企業として組織されていましたが、その後、分散化への措置を講じました。そのプロセスの一環として、彼らは取引可能な[ガバナンス・トークン](/dao/#token-based-membership)を発行しました。
@@ -22,7 +22,7 @@ contentPreview=''>
 </ExpandableCard>
 
 <ExpandableCard
-title="Why is the scam token called wARB?"
+title="詐欺トークンがwARBと呼ばれるのはなぜですか？"
 contentPreview=''>
 
 イーサリアムには、資産がERC-20に準拠していない場合、名前が「w」で始まる「ラップド」バージョンを作成するという慣例があります。たとえば、ビットコインにはwBTCがあり、<a href="https://cointelegraph.com/news/what-is-wrapped-ethereum-weth-and-how-does-it-work">イーサにはwETH</a>があります。
@@ -36,7 +36,7 @@ contentPreview=''>
 イーサリアムの最大のポイントは分散化です。これは、あなたの資産を没収したり、スマート・コントラクトをデプロイするのを防いだりできる中央権威が存在しないことを意味します。しかし、それは同時に、詐欺師が望む任意のスマート・コントラクトをデプロイできることも意味します。
 
 <ExpandableCard
-title="What are smart contracts?"
+title="スマート・コントラクトとは何ですか？"
 contentPreview=''>
 
 [スマート・コントラクト](/developers/docs/smart-contracts/)は、イーサリアムのブロックチェーン上で実行されるプログラムです。たとえば、すべてのERC-20トークンはスマート・コントラクトとして実装されています。
@@ -73,17 +73,17 @@ contentPreview=''>
 
 詐欺師は実際の資産を危険にさらしたくないため、詐欺トークンには通常、流動性プールがあったとしてもごくわずかです。たとえば、`ARB`/`ETH`のユニスワッププールには約100万ドルが保持されており（[最新の価値はこちらを参照](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)）、少額の売買で価格が変わることはありません。
 
-![Buying a legitimate token](./uniswap-real.png)
+![正規のトークンの購入](./uniswap-real.png)
 
 しかし、詐欺トークンである`wARB`を購入しようとすると、ごくわずかな購入でも価格が90%以上変動します。
 
-![Buying a scam token](./uniswap-scam.png)
+![詐欺トークンの購入](./uniswap-scam.png)
 
 これは、`wARB`が正当なトークンである可能性が低いことを示すもう1つの証拠です。
 
 3. **Etherscanで確認する**: 多くの詐欺トークンはすでにコミュニティによって特定され、報告されています。そのようなトークンは[Etherscanでマークされています](https://info.etherscan.com/etherscan-token-reputation/)。Etherscanは信頼できる唯一の情報源ではありませんが（正当性に対する権威ある情報源が存在し得ないのが分散型ネットワークの性質です）、Etherscanによって詐欺として特定されたトークンは詐欺である可能性が高いです。
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan上の詐欺トークン](./etherscan-scam.png)
 
 ## 結論 {#conclusion}
 

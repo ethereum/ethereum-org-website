@@ -1,11 +1,11 @@
 ---
 title: "AI 代理"
 metaTitle: "AI 代理 | 以太坊上的 AI 代理"
-description: "以太坊上的 AI 代理概述"
+description: "以太坊上的 AI 代理是什么？了解自主代理如何持有资产、进行交易、使用 DeFi 并在链上相互支付，以及需要注意的风险。"
 lang: zh
 template: use-cases
 sidebarDepth: 2
-image: /images/ai-agents/hero-image.png
+image: /images/community-campfire-people-robot-cut-out.png
 alt: "聚集在终端桌旁的人们"
 summaryPoints:
   - "与区块链交互并独立交易的 AI"

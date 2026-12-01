@@ -1,6 +1,6 @@
 ---
-title: Мовні ресурси
-description: Неангломовні ресурси для вивчення Етеріуму
+title: "Мовні ресурси"
+description: "Неангломовні ресурси для вивчення Етеріуму"
 lang: uk
 ---
 
@@ -16,9 +16,9 @@ lang: uk
 
 Ethereum.org перекладено більш ніж 40 мовами, які ви можете знайти за допомогою нашого меню вибору мови, розташованого у верхній частині кожної сторінки.
 
-![Language selector menu](./language-selector-menu.png)
+![Меню вибору мови](./language-selector-menu.png)
 
-Якщо ви володієте двома мовами і хочете допомогти нам охопити більше людей, ви також можете долучитися до [Програми перекладу ethereum.org](/contributing/translation-program/#translation-program) та допомогти нам перекладати вебсайт.
+Якщо ви володієте двома мовами і хочете допомогти нам охопити більше людей, ви також можете долучитися до [Програми перекладу ethereum.org](/contributing/translation-program/) та допомогти нам перекладати вебсайт.
 
 ## Ресурси спільноти {#community}
 
@@ -27,7 +27,7 @@ Ethereum.org перекладено більш ніж 40 мовами, які в
 **Новини**
 
 - [BeInCrypto](http://www.beincrypto.com.br) — новини та статті про криптовалюту, включно зі списком бірж, доступних у Бразилії
-- [Cointelegraph](http://cointelegraph.com.br/category/analysis) — бразильська версія Cointelegraph, великого новинного видання про криптовалюту
+- [Cointelegraph](https://cointelegraph.com.br/) — бразильська версія Cointelegraph, великого новинного видання про криптовалюту
 - [Livecoins](http://www.livecoins.com.br/ethereum) — новини та інструменти для криптовалюти
 - [Seudinheiro](http://www.seudinheiro.com/criptomoedas/) — новини та звіти про криптовалюту
 - [Modular Crypto](https://modularcrypto.xyz/) — новини та освітні статті про криптовалюту
@@ -37,7 +37,7 @@ Ethereum.org перекладено більш ніж 40 мовами, які в
 - [web3dev](https://www.web3dev.com.br/) — контент-хаб та спільнота в Discord для розробників Web3.
 - [Web3Brasil](https://github.com/web3brasil/web3brasil) — ресурси для вивчення Web3 та децентралізованих фінансів (DeFi)
 - [CriptoFacil](http://www.criptofacil.com/ultimas-noticias/) — новини та освіта про криптовалюту, включно з «Етеріум для початківців» та «DeFi для початківців»
-- [CriptoAtivos](http://www.criptoativos.wiki.br/) — інсайти з криптовалютного простору, освіта та блог
+- [CriptoAtivos](https://web.archive.org/web/20220916210708/https://www.criptoativos.wiki.br/) — інсайти з криптовалютного простору, освіта та блог
 - [Cointimes](http://www.cointimes.com.br/) — новини та освіта про криптовалюту
 - [Web3 starter pack](https://docs.google.com/document/d/1X8PSTFH7FTw9J-gbKWM6Y430SWCBT8d4t4pJgFQHJ8E/) — посібник, що відповідає на найпоширеніші та фундаментальні питання про крипто
 
@@ -45,7 +45,7 @@ Ethereum.org перекладено більш ніж 40 мовами, які в
 
 **Загальні ресурси**
 
-- [Ethereum.cn](https://www.ethereum.cn/) — контент, що підтримується спільнотою, охоплює оновлення рівня консенсусу, нотатки з усіх зустрічей основних розробників, рівень 2 (l2) тощо.
+- [Ethereum.cn](https://www.ethereum.cn/) — контент, що підтримується спільнотою, охоплює оновлення рівня консенсусу, нотатки з усіх зустрічей основних розробників, рівень 2 (L2) тощо.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) — вивчайте все: від основ до просунутих тем про Етеріум
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) — контент, що підтримується спільнотою, охоплює знання, пов'язані з Етеріумом, децентралізованими фінансами (DeFi), NFT та Web3
 - [123ETH](https://123eth.org/) — портал до екосистеми Етеріуму

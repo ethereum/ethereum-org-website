@@ -1,8 +1,9 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Přečtěte si o aktualizaci protokolu Pectra
+description: "Pectra byla spuštěna 7. května 2025. Zjistěte, co tato aktualizace Etherea změnila, včetně chytrých účtů EIP-7702 a maximálního zůstatku validátora 2048 ETH."
 lang: cs
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -44,7 +45,7 @@ Přečtěte si podrobnější informace o MaxEB [zde](/roadmap/pectra/maxeb/)
 
 Bloby poskytují [dostupnost dat](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) pro L2. Byly představeny v [předchozí aktualizaci sítě](/roadmap/dencun/). 
 
-V současné době síť cílí na průměrně 3 bloby na blok s maximem 6 blobů. S [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) se průměrný počet blobů zvýší na 6, s maximem 9 na blok, což povede ke zvýšení kapacity pro Ethereum rollupy. Toto EIP pomáhá překlenout mezeru, dokud [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) neumožní ještě vyšší počty blobů.
+Před aktualizací Pectra síť cílila na průměrně 3 bloby na blok s maximem 6. [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) zvýšil cíl na 6 a maximum na 9 na blok, čímž se zvýšila kapacita pro rollupy Etherea. Překlenul tak mezeru do zavedení [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), který byl spuštěn v aktualizaci [Fusaka](/roadmap/fusaka/) a umožňuje ještě vyšší počet blobů.
 
 ### Zvýšení nákladů na data volání {#7623}
 
@@ -76,7 +77,7 @@ Nový předkompilovaný kontrakt přidává každému vývojáři možnost snadn
 
 EVM v současné době poskytuje operační kód `BLOCKHASH`, který umožňuje vývojářům kontraktů získat hash bloku přímo v exekuční vrstvě. To je však omezeno pouze na posledních 256 bloků a v budoucnu by to mohlo být problematické pro bezstavové klienty.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) vytváří nový systémový kontrakt, který může poskytovat posledních 8192 hashů bloků jako úložné sloty. To pomáhá připravit protokol na budoucnost pro bezstavovou exekuci a stává se efektivnějším při přijetí Verkle stromů. Kromě toho z toho však mohou okamžitě těžit rollupy, protože se mohou dotazovat kontraktu přímo s delším historickým oknem.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) vytváří nový systémový kontrakt, který může poskytovat posledních 8192 hashů bloků jako úložné sloty. To pomáhá připravit protokol na budoucnost pro bezstavovou exekuci. Kromě toho z toho však mohou okamžitě těžit rollupy, protože mohou kontrakt dotazovat přímo s delším historickým oknem.
 
 ### Přesun indexu výboru mimo atestaci {#7549}
 
@@ -121,7 +122,6 @@ _Aktualizace Etherea Pectra: Co potřebují vědět stakeři — Blockdaemon_
 
 - [Plán vývoje Etherea](/roadmap/)
 - [Často kladené dotazy (FAQ) k aktualizaci Pectra](https://epf.wiki/#/wiki/pectra-faq)
-- [Informační stránka Pectra.wtf](https://pectra.wtf)
-- [Jak Pectra vylepšuje zkušenosti stakerů](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
+- [Jak Pectra zlepšuje zkušenosti stakerů](https://www.kiln.fi/post/next-ethereum-upgrade-how-pectra-will-enhance-the-staking-experience)
 - [Informační stránka EIP-7702](https://eip7702.io/)
-- [Devnety Pectra](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)
+- [Devnety aktualizace Pectra](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/Pectra/pectra-pm.md)

@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/roadmap/danksharding/index.md",
-  "generatedAt": "2026-06-08T10:08:53.396Z",
-  "rootHash": "68526f6e0bf9",
+  "generatedAt": "2026-12-01T05:02:11.440Z",
+  "rootHash": "fb6dbea1d624",
   "tree": {
-    "contentHash": "c5f55c4dbe33",
-    "anchorHash": "eb90f9241f31",
+    "contentHash": "1db5325eafea",
+    "anchorHash": "b069b74931a0",
     "children": {
       "frontmatter:title": {
         "contentHash": "d5c7c6294c3d",
@@ -19,9 +19,37 @@
         "contentHash": "e3b0c44298fc",
         "anchorHash": "dbd3a49d0d90"
       },
-      "frontmatter:summaryPoints": {
+      "frontmatter:template": {
         "contentHash": "e3b0c44298fc",
-        "anchorHash": "e3b0c44298fc"
+        "anchorHash": "3de1580490d2"
+      },
+      "frontmatter:summaryPoints": {
+        "contentHash": "7a729b4d9169",
+        "anchorHash": "01e58d9bfef2",
+        "children": {
+          "0": {
+            "contentHash": "e95d94690a4f",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "56983244173f",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "2ac991ef1dcd",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "3": {
+            "contentHash": "3b87bcae36e2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
       },
       "prose:1": {
         "contentHash": "462a5225342b",
@@ -37,7 +65,7 @@
       },
       "what-is-protodanksharding": {
         "contentHash": "b297bcd9c5b7",
-        "anchorHash": "dfdb0c996850",
+        "anchorHash": "58568e4097b4",
         "labelHash": "50dc2ad15f24",
         "children": {
           "_label": {
@@ -58,7 +86,7 @@
           },
           "link:1": {
             "contentHash": "8bffd6eadddc",
-            "anchorHash": "36e3c993af37"
+            "anchorHash": "b02bb33485f5"
           },
           "prose:5": {
             "contentHash": "ac70337b8119",
@@ -556,6 +584,7 @@
       "frontmatter:title",
       "frontmatter:description",
       "frontmatter:lang",
+      "frontmatter:template",
       "frontmatter:summaryPoints",
       "prose:1",
       "link:0",
@@ -564,5 +593,5 @@
       "what-is-danksharding"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

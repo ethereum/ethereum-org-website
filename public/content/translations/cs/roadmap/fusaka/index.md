@@ -1,8 +1,9 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: Přečtěte si o aktualizaci protokolu Fusaka
+description: "Fusaka byla spuštěna 3. prosince 2025. Zjistěte, co tato aktualizace Etherea změnila, včetně PeerDAS, který škáluje bloby pro levnější transakce na vrstvě 2 (L2)."
 lang: cs
+template: upgrade
 authors: ["Nixo", "Mario Havel"]
 ---
 
@@ -26,11 +27,11 @@ Aktualizace Fusaka je pouze jedním krokem v dlouhodobých cílech vývoje Ether
 
 #### PeerDAS {#peerdas}
 
-Toto je _hlavní tahák_ forku Fusaka, hlavní funkce přidaná v této aktualizaci. Sítě vrstvy 2 (l2) v současnosti odesílají svá data do Etherea v blobech, což je dočasný datový typ vytvořený speciálně pro vrstvu 2 (l2). Před Fusakou musel každý plný uzel ukládat každý blob, aby se zajistilo, že data existují. S rostoucí propustností blobů se stahování všech těchto dat stává neudržitelně náročným na zdroje.
+Toto je _hlavní tahák_ forku Fusaka, hlavní funkce přidaná v této aktualizaci. Sítě vrstvy 2 (L2) v současnosti odesílají svá data do Etherea v blobech, což je dočasný datový typ vytvořený speciálně pro vrstvu 2 (L2). Před Fusakou musel každý plný uzel ukládat každý blob, aby se zajistilo, že data existují. S rostoucí propustností blobů se stahování všech těchto dat stává neudržitelně náročným na zdroje.
 
-Díky [vzorkování dostupnosti dat (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice) bude každý uzel zodpovědný pouze za podmnožinu dat blobu, místo aby musel ukládat všechna data. Bloby jsou rovnoměrně a náhodně distribuovány mezi uzly v síti, přičemž každý plný uzel uchovává pouze 1/8 dat, což umožňuje teoretické škálování až na osminásobek. Pro zajištění dostupnosti dat lze jakoukoli část dat zrekonstruovat z jakýchkoli existujících 50 % celku pomocí metod, které snižují pravděpodobnost chybných nebo chybějících dat na kryptograficky zanedbatelnou úroveň (~jedna ku 10<sup>20</sup> až jedna ku 10<sup>24</sup>).
+Díky [vzorkování dostupnosti dat (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice) bude každý uzel zodpovědný pouze za podmnožinu dat blobu, místo aby musel ukládat všechna data. Bloby jsou rovnoměrně a náhodně distribuovány mezi uzly v síti, přičemž každý plný uzel uchovává pouze 1/8 dat, což umožňuje teoretické škálování až na osminásobek. Pro zajištění dostupnosti dat lze jakoukoli část dat zrekonstruovat z jakýchkoli existujících 50 % celku pomocí metod, které snižují pravděpodobnost chybných nebo chybějících dat na kryptograficky zanedbatelnou úroveň (\~jedna ku 10<sup>20</sup> až jedna ku 10<sup>24</sup>).
 
-To udržuje požadavky na hardware a šířku pásma pro uzly na přijatelné úrovni a zároveň umožňuje škálování blobů, což vede k většímu škálování s menšími poplatky pro sítě vrstvy 2 (l2).
+To udržuje požadavky na hardware a šířku pásma pro uzly na přijatelné úrovni a zároveň umožňuje škálování blobů, což vede k většímu škálování s menšími poplatky pro sítě vrstvy 2 (L2).
 
 [Přečtěte si více o PeerDAS](/roadmap/fusaka/peerdas/)
 
@@ -42,17 +43,17 @@ To udržuje požadavky na hardware a šířku pásma pro uzly na přijatelné ú
 
 #### Forky pouze pro parametry blobů (Blob-Parameter-Only) {#blob-parameter-only-forks}
 
-Sítě vrstvy 2 (l2) škálují Ethereum – jak jejich sítě rostou, potřebují do Etherea odesílat více dat. To znamená, že Ethereum bude muset postupem času zvyšovat počet blobů, které mají k dispozici. Ačkoli PeerDAS umožňuje škálování dat blobů, je třeba to dělat postupně a bezpečně.
+Sítě vrstvy 2 (L2) škálují Ethereum – jak jejich sítě rostou, potřebují do Etherea odesílat více dat. To znamená, že Ethereum bude muset postupem času zvyšovat počet blobů, které mají k dispozici. Ačkoli PeerDAS umožňuje škálování dat blobů, je třeba to dělat postupně a bezpečně.
 
 Protože Ethereum je kód běžící na tisících nezávislých uzlů, které vyžadují shodu na stejných pravidlech, nemůžeme jednoduše zavádět změny, jako je zvýšení počtu blobů, stejným způsobem, jakým nasazujete aktualizaci webových stránek. Jakákoli změna pravidel musí být koordinovanou aktualizací, při které se každý uzel, klient a software validátoru aktualizuje před stejným předem určeným blokem.
 
-Tyto koordinované aktualizace obecně zahrnují mnoho změn, vyžadují spoustu testování a to zabere čas. Aby se bylo možné rychleji přizpůsobit měnícím se potřebám blobů na vrstvě 2 (l2), forky pouze pro parametry blobů zavádějí mechanismus pro zvýšení počtu blobů, aniž by se muselo čekat na plán těchto velkých aktualizací.
+Tyto koordinované aktualizace obecně zahrnují mnoho změn, vyžadují spoustu testování a to zabere čas. Aby se bylo možné rychleji přizpůsobit měnícím se potřebám blobů na vrstvě 2 (L2), forky pouze pro parametry blobů zavádějí mechanismus pro zvýšení počtu blobů, aniž by se muselo čekat na plán těchto velkých aktualizací.
 
 Forky pouze pro parametry blobů mohou být nastaveny klienty, podobně jako jiná konfigurace, například limit plynu. Mezi hlavními aktualizacemi Etherea se klienti mohou dohodnout na zvýšení `target` a `max` blobů např. na 9 a 12 a provozovatelé uzlů se pak aktualizují, aby se tohoto drobného forku zúčastnili. Tyto forky pouze pro parametry blobů lze nakonfigurovat kdykoli.
 
 Když byly bloby poprvé přidány do sítě v aktualizaci Dencun, cíl byl 3. V aktualizaci Pectra se tento počet zvýšil na 6 a po Fusace jej lze nyní zvyšovat udržitelným tempem nezávisle na těchto velkých aktualizacích sítě.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Graf znázorňující průměrný počet blobů na blok a rostoucí cíle s aktualizacemi](./average-blob-count-per-block.webp)
 
 Zdroj grafu: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
@@ -60,12 +61,12 @@ Zdroj grafu: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildo
 
 #### Základní poplatek za blob ohraničený exekučními náklady {#blob-base-fee-bounded-by-execution-costs}
 
-Sítě vrstvy 2 (l2) platí při odesílání dat dva účty: poplatek za blob a exekuční gas potřebný k ověření těchto blobů. Pokud dominuje exekuční gas, aukce poplatků za blob může klesnout až na 1 Wei a přestat fungovat jako cenový signál.
+Sítě vrstvy 2 (L2) platí při odesílání dat dva účty: poplatek za blob a exekuční gas potřebný k ověření těchto blobů. Pokud dominuje exekuční gas, aukce poplatků za blob může klesnout až na 1 Wei a přestat fungovat jako cenový signál.
 
 EIP-7918 stanovuje pod každý blob proporcionální rezervní cenu. Když je rezerva vyšší než nominální základní poplatek za blob, algoritmus pro úpravu poplatků považuje blok za překračující cíl, přestane tlačit poplatek dolů a umožní mu normálně růst. V důsledku toho:
 
 - trh s poplatky za blob vždy reaguje na přetížení sítě
-- sítě vrstvy 2 (l2) platí alespoň smysluplnou část výpočetního výkonu, který vyžadují od uzlů
+- sítě vrstvy 2 (L2) platí alespoň smysluplnou část výpočetního výkonu, který vyžadují od uzlů
 - skoky základního poplatku na exekuční vrstvě již nemohou srazit poplatek za blob na 1 Wei
 
 **Zdroje**:
@@ -73,7 +74,7 @@ EIP-7918 stanovuje pod každý blob proporcionální rezervní cenu. Když je re
 - [Technická specifikace EIP-7918](https://eips.ethereum.org/EIPS/eip-7918)
 - [Vysvětlení ve Storybooku](https://notes.ethereum.org/@anderselowsson/AIG)
 
-### Škálování vrstvy 1 (l1) {#scale-l1}
+### Škálování vrstvy 1 (L1) {#scale-l1}
 
 #### Exspirace historie a jednodušší účtenky {#history-expiry}
 
@@ -136,9 +137,9 @@ Cílem je omezit čas propagace/validace v nejhorším případě a sladit se s 
 
 Před zvýšením limitu plynu z 30M na 36M v únoru 2025 (a následně na 45M) se tato hodnota od Merge (září 2022) nezměnila. Cílem tohoto EIP je učinit z konzistentního škálování prioritu.
 
-EIP-7935 koordinuje týmy klientů exekuční vrstvy, aby pro Fusaku zvýšily výchozí limit plynu nad dnešních 45M. Jedná se o informační EIP, ale výslovně žádá klienty, aby otestovali vyšší limity na devnetech, shodli se na bezpečné hodnotě a dodali toto číslo ve svých vydáních pro Fusaku.
+EIP-7935 koordinoval týmy klientů exekuční vrstvy (EL), aby zvýšily výchozí limit plynu nad 45M, který předcházel Fusace. Jedná se o informativní EIP, ale výslovně žádal klienty, aby otestovali vyšší limity na devnetech, shodli se na bezpečné hodnotě a dodali toto číslo ve svých vydáních pro Fusaku.
 
-Plánování devnetu cílí na zátěž ~60M (plné bloky se syntetickou zátěží) a iterativní zvyšování; výzkum říká, že patologie velikosti bloku v nejhorším případě by neměly představovat omezení pod ~150M. Zavedení by mělo být spojeno se zastropováním limitu plynu pro transakce (EIP-7825), aby žádná jednotlivá transakce nemohla dominovat při zvyšování limitů.
+Testování na devnetech cílilo na ~60M při zátěži (plné bloky se syntetickou zátěží) s iterativním navyšováním; výzkum říká, že patologie velikosti bloku v nejhorším případě by neměly představovat omezení pod ~150M. Zavedení bylo spojeno se stropem limitu plynu pro transakce (EIP-7825), aby žádná jednotlivá transakce nemohla dominovat při zvyšování limitů. Klienti dodali 60M jako výchozí hodnotu pro Fusaku.
 
 **Zdroje**: [Technická specifikace EIP-7935](https://eips.ethereum.org/EIPS/eip-7935)
 
@@ -160,11 +161,11 @@ Tato funkce přidává malou instrukci EVM, **počítání úvodních nul (CLZ)*
 
 #### Předkompilovaný kontrakt pro podporu křivky secp256r1 {#secp256r1-precompile}
 
-Zavádí vestavěnou kontrolu podpisů secp256r1 (P-256) ve stylu přístupových klíčů na pevné adrese `0x100` pomocí stejného formátu volání, který již přijalo mnoho sítí vrstvy 2 (l2), a opravuje okrajové případy, takže kontrakty napsané pro tato prostředí fungují na vrstvě 1 (l1) beze změn.
+Zavádí vestavěnou kontrolu podpisů secp256r1 (P-256) ve stylu přístupových klíčů na pevné adrese `0x100` pomocí stejného formátu volání, který již přijalo mnoho sítí vrstvy 2 (L2), a opravuje okrajové případy, takže kontrakty napsané pro tato prostředí fungují na vrstvě 1 (L1) beze změn.
 
 Vylepšení UX! Pro uživatele to odemyká nativní podepisování na zařízení a přístupové klíče. Peněženky mohou přímo využívat Apple Secure Enclave, úložiště klíčů Android, hardwarové bezpečnostní moduly (HSM) a FIDO2/WebAuthn – žádná seed fráze, plynulejší onboarding a vícefaktorové toky, které působí jako moderní aplikace. Výsledkem je lepší UX, snazší obnova a vzorce abstrakce účtu, které odpovídají tomu, co již dělají miliardy zařízení.
 
-Pro vývojáře to znamená, že přijímá 160bajtový vstup a vrací 32bajtový výstup, což usnadňuje portování existujících knihoven a kontraktů z vrstvy 2 (l2). Interně zahrnuje kontroly bodu v nekonečnu a modulárního porovnání, aby se eliminovaly záludné okrajové případy bez narušení platných volajících.
+Pro vývojáře to znamená, že přijímá 160bajtový vstup a vrací 32bajtový výstup, což usnadňuje portování existujících knihoven a kontraktů z vrstvy 2 (L2). Interně zahrnuje kontroly bodu v nekonečnu a modulárního porovnání, aby se eliminovaly záludné okrajové případy bez narušení platných volajících.
 
 **Zdroje**:
 
@@ -204,9 +205,9 @@ Zebra je vývojáři zvoleným „maskotem“ Fusaky, protože její pruhy odrá
 
 Merge v roce 2022 [použil jako maskota pandu](https://x.com/hwwonx/status/1431970802040127498), aby signalizoval spojení exekuční vrstvy a vrstvy konsensu. Od té doby jsou maskoti neformálně vybíráni pro každý fork a objevují se jako ASCII art v protokolech klientů v době aktualizace. Je to jen zábavný způsob oslavy.
 
-### Jaká vylepšení jsou zahrnuta pro škálování vrstvy 2 (l2)? {#what-improvements-are-included-for-l2-scaling}
+### Jaká vylepšení jsou zahrnuta pro škálování vrstvy 2 (L2)? {#what-improvements-are-included-for-l2-scaling}
 
-[PeerDAS](/roadmap/fusaka/peerdas) je hlavní funkcí forku. Implementuje vzorkování dostupnosti dat (DAS), které odemyká větší škálovatelnost pro rollupy, čímž teoreticky škáluje prostor pro bloby až na 8násobek současné velikosti. Trh s poplatky za blob bude také vylepšen, aby efektivně reagoval na přetížení a zaručil, že sítě vrstvy 2 (l2) zaplatí smysluplný poplatek za výpočetní výkon a prostor, který bloby vyžadují od uzlů.
+[PeerDAS](/roadmap/fusaka/peerdas) je hlavní funkcí forku. Implementuje vzorkování dostupnosti dat (DAS), které odemyká větší škálovatelnost pro rollupy, čímž teoreticky škáluje prostor pro bloby až na 8násobek současné velikosti. Trh s poplatky za blob bude také vylepšen, aby efektivně reagoval na přetížení a zaručil, že sítě vrstvy 2 (L2) zaplatí smysluplný poplatek za výpočetní výkon a prostor, který bloby vyžadují od uzlů.
 
 ### V čem se liší forky BPO? {#how-are-bpo-forks-different}
 
@@ -227,7 +228,7 @@ Příklad, jak by to mohlo vypadat:
 
 ### Sníží to poplatky na Ethereu (vrstva 1) {#will-this-lower-gas}
 
-Tato aktualizace nesnižuje poplatky za gas na vrstvě 1 (l1), alespoň ne přímo. Hlavním zaměřením je více prostoru pro bloby pro data rollupů, a tím snížení poplatků na vrstvě 2 (l2). To může mít určité vedlejší účinky na trh s poplatky na vrstvě 1 (l1), ale neočekává se žádná významná změna.
+Tato aktualizace nesnižuje poplatky za gas na vrstvě 1 (L1), alespoň ne přímo. Hlavním zaměřením je více prostoru pro bloby pro data rollupů, a tím snížení poplatků na vrstvě 2 (L2). To může mít určité vedlejší účinky na trh s poplatky na vrstvě 1 (L1), ale neočekává se žádná významná změna.
 
 ### Co musím jako staker udělat pro aktualizaci? {#as-a-staker-what-do-i-need-to-do-for-the-upgrade}
 
@@ -248,11 +249,11 @@ Požadavky na uzly jsou i po BPO Fusaky stále v rámci [doporučených mezí](h
 
 Běžné uzly bez jakýchkoli validátorů se přihlásí k odběru pouze 4 podsítí, čímž zajistí správu 1/8 původních dat. To znamená, že při stejném množství dat blobů by šířka pásma uzlu pro jejich stahování byla osmkrát (8x) menší. Využití disku a šířka pásma pro stahování blobů u normálního plného uzlu by se mohly snížit přibližně o 80 % na pouhých několik Mb.
 
-#### Sóloví stakeři {#solo-stakers}
+#### Sólo stakeři {#solo-stakers}
 
-Pokud je uzel používán pro klienta validátoru, musí spravovat více sloupců, a proto zpracovávat více dat. S přidaným validátorem se uzel přihlásí k odběru alespoň 8 sloupcových podsítí, a proto zpracovává dvakrát více dat než běžný uzel, ale stále méně než před Fusakou. Pokud je zůstatek validátoru vyšší než 287 ETH, bude se přihlašovat k odběru stále více podsítí.
+Pokud je uzel používán pro klienta validátoru, musí spravovat více sloupců, a proto zpracovávat více dat. S přidaným validátorem se uzel přihlásí k odběru alespoň 8 podsítí sloupců, a proto zpracovává dvakrát více dat než běžný uzel, ale stále méně než před Fusakou. Pokud je zůstatek validátoru vyšší než 287 ETH, bude odebírat stále více podsítí.
 
-Pro sólového stakera to znamená, že jeho využití disku a šířka pásma pro stahování se sníží přibližně o 50 %. K lokálnímu sestavování bloků a nahrávání všech blobů do sítě je však zapotřebí větší šířka pásma pro nahrávání. Lokální tvůrci bloků budou v době Fusaky potřebovat 2-3krát vyšší šířku pásma pro nahrávání než dříve a s cílem BPO2 15/21 blobů bude muset být konečná potřebná šířka pásma pro nahrávání přibližně 5krát vyšší, na úrovni 100 Mbps.
+Pro sólo stakera to znamená, že jeho využití disku a šířka pásma pro stahování klesne přibližně o 50 %. K lokálnímu vytváření bloků a nahrávání všech blobů do sítě je však zapotřebí větší šířka pásma pro nahrávání. Lokální tvůrci budou v době Fusaky potřebovat 2-3krát vyšší šířku pásma pro nahrávání než dříve a s cílem BPO2 15/21 blobů bude muset být konečná potřebná šířka pásma pro nahrávání přibližně 5krát vyšší, a to 100 Mbps.
 
 #### Velcí validátoři {#large-validators}
 

@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-resources.json",
-  "generatedAt": "2026-05-26T16:41:10.947Z",
-  "rootHash": "02f802692a82",
+  "generatedAt": "2026-12-01T04:25:26.606Z",
+  "rootHash": "98b99eb040cb",
   "tree": {
-    "contentHash": "16370f425ec4",
-    "anchorHash": "fbae56276362",
+    "contentHash": "1d9944f0d68e",
+    "anchorHash": "cb1d241d4cfa",
     "children": {
       "page-resources-network-title": {
         "contentHash": "1b32d67cd02d",
@@ -36,11 +36,19 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-network-layer2-l2beat-description": {
-        "contentHash": "b5347c89616d",
+        "contentHash": "edaf31c4d49f",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-network-layer2-growthepie-description": {
         "contentHash": "ef0822fd4f66",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-resources-network-layer2-rollupwtf-description": {
+        "contentHash": "639cc2f33121",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-resources-network-layer2-l2safety-description": {
+        "contentHash": "4abd195e8eb1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-block-explorers-title": {
@@ -103,12 +111,8 @@
         "contentHash": "1656d356f969",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-gas-blocknative-description": {
-        "contentHash": "695d21c70b57",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-resources-gas-gasfees-description": {
-        "contentHash": "44f196b5d4fe",
+      "page-resources-gas-l2fees-description": {
+        "contentHash": "dfe269caf56e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-defi-title": {
@@ -195,8 +199,12 @@
         "contentHash": "a55a2375c7db",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-roadmap-ethroadmap-description": {
-        "contentHash": "6d29d31d727d",
+      "page-resources-roadmap-forkcast-description": {
+        "contentHash": "ae00a7e4d849",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-resources-roadmap-eipsinsight-description": {
+        "contentHash": "5620bafaafd3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-blobs-title": {
@@ -251,10 +259,6 @@
         "contentHash": "8ad1bc112fdd",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-network-resilience-neutralitywatch-description": {
-        "contentHash": "8cb24a4f542b",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-network-resilience-sunshine-description": {
         "contentHash": "9167f84c35a5",
         "anchorHash": "e3b0c44298fc"
@@ -296,7 +300,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-mev-mevboost-description": {
-        "contentHash": "9008ec110f1c",
+        "contentHash": "59c4e539a240",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-mev-mevwatch-description": {
@@ -307,12 +311,16 @@
         "contentHash": "e7fd629133a1",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-wallets-wallet-beat-description": {
-        "contentHash": "526d5c3e135a",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-wallets-bundlebear-description": {
         "contentHash": "dfbf926bedf1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-resources-wallets-jiffyscan-description": {
+        "contentHash": "f4e4e885806d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-resources-wallets-erc4337-description": {
+        "contentHash": "d5672be03587",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-zk-adoption-title": {
@@ -324,15 +332,15 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-zk-adoption-l2beat-description": {
-        "contentHash": "5aa5e8dcd707",
+        "contentHash": "3528f739b63f",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-mempool-title": {
         "contentHash": "f2845b922706",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-mempool-mempool-description": {
-        "contentHash": "a74751df3485",
+      "page-resources-mempool-mempoolpics-description": {
+        "contentHash": "c84789d03fb3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-meta-title": {
@@ -341,10 +349,6 @@
       },
       "page-resources-meta-description": {
         "contentHash": "f7b8e45ffd3e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-resources-hero-title": {
-        "contentHash": "e89b30aa1dc3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-hero-header": {
@@ -398,6 +402,8 @@
       "page-resources-network-layer2-chart-label",
       "page-resources-network-layer2-l2beat-description",
       "page-resources-network-layer2-growthepie-description",
+      "page-resources-network-layer2-rollupwtf-description",
+      "page-resources-network-layer2-l2safety-description",
       "page-resources-block-explorers-title",
       "page-resources-block-explorers-chart-label",
       "page-resources-block-explorers-blockscout-description",
@@ -413,8 +419,7 @@
       "page-resources-gas-title",
       "page-resources-gas-etherscan-description",
       "page-resources-gas-ethgastracker-description",
-      "page-resources-gas-blocknative-description",
-      "page-resources-gas-gasfees-description",
+      "page-resources-gas-l2fees-description",
       "page-resources-defi-title",
       "page-resources-defi-defillama-description",
       "page-resources-defi-eigenphi-description",
@@ -436,7 +441,8 @@
       "page-resources-adoption-reserves-description",
       "page-resources-roadmap-title",
       "page-resources-roadmap-metric-label",
-      "page-resources-roadmap-ethroadmap-description",
+      "page-resources-roadmap-forkcast-description",
+      "page-resources-roadmap-eipsinsight-description",
       "page-resources-blobs-title",
       "page-resources-blobs-metric-total-label",
       "page-resources-blobs-metric-fee-label",
@@ -450,7 +456,6 @@
       "page-resources-nodes-pectrified-description",
       "page-resources-nodes-validatorqueue-description",
       "page-resources-network-resilience-title",
-      "page-resources-network-resilience-neutralitywatch-description",
       "page-resources-network-resilience-sunshine-description",
       "page-resources-network-resilience-clientdiversity-description",
       "page-resources-network-resilience-supermajority-description",
@@ -464,16 +469,16 @@
       "page-resources-mev-mevboost-description",
       "page-resources-mev-mevwatch-description",
       "page-resources-wallets-title",
-      "page-resources-wallets-wallet-beat-description",
       "page-resources-wallets-bundlebear-description",
+      "page-resources-wallets-jiffyscan-description",
+      "page-resources-wallets-erc4337-description",
       "page-resources-zk-adoption-title",
       "page-resources-zk-adoption-ethproofs-description",
       "page-resources-zk-adoption-l2beat-description",
       "page-resources-mempool-title",
-      "page-resources-mempool-mempool-description",
+      "page-resources-mempool-mempoolpics-description",
       "page-resources-meta-title",
       "page-resources-meta-description",
-      "page-resources-hero-title",
       "page-resources-hero-header",
       "page-resources-hero-description",
       "page-resources-find-more",
@@ -486,5 +491,5 @@
       "page-resources-share-feedback"
     ]
   },
-  "sourceCommitSha": "a8478a15398e05bbd134fb0d64575a708b5b3efd"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

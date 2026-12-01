@@ -1,39 +1,12 @@
-import { Info } from "lucide-react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
-import type { ChildOnlyProp, StakingStatsData } from "@/lib/types"
+import type { StakingStatsData } from "@/lib/types"
 
-import Tooltip from "@/components/Tooltip"
-import { Flex, VStack } from "@/components/ui/flex"
+import BigNumber from "@/components/BigNumber"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
-import InlineLink from "../ui/Link"
-
-import { useTranslation } from "@/hooks/useTranslation"
-
-const Cell = ({ children }: ChildOnlyProp) => (
-  <VStack className="gap-2 px-8 py-4">{children}</VStack>
-)
-
-const Value = ({ children }: ChildOnlyProp) => (
-  <code className="inline-block bg-none p-0 pe-1 font-monospace text-3xl font-bold text-primary">
-    {children}
-  </code>
-)
-
-const Label = ({ children }: ChildOnlyProp) => (
-  <Flex className="items-center justify-center gap-2 text-sm uppercase">
-    {children}
-  </Flex>
-)
-
-// DataSourceTooltip component
-const DataSourceTooltip = ({ children }: ChildOnlyProp) => (
-  <Tooltip content={children}>
-    <Info className="active:primary focus:primary size-[1em] text-md hover:text-primary" />
-  </Tooltip>
-)
+const DUNE = { sourceName: "Dune Analytics", sourceUrl: "https://dune.com/" }
 
 // StatsBox component
 type StakingStatsBoxProps = {
@@ -41,7 +14,7 @@ type StakingStatsBoxProps = {
 }
 const StakingStatsBox = ({ data }: StakingStatsBoxProps) => {
   const locale = useLocale()
-  const { t } = useTranslation("page-staking")
+  const t = useTranslations("page-staking")
 
   // Helper functions
   const formatInteger = (amount: number): string =>
@@ -61,47 +34,32 @@ const StakingStatsBox = ({ data }: StakingStatsBoxProps) => {
   const currentApr = formatPercentage(data.apr)
 
   return (
-    <Flex className="flex-col md:flex-row">
-      <Cell>
-        <Value>{totalEth}</Value>
-        <Label>
-          {t("page-staking-stats-box-metric-1")}
-          <DataSourceTooltip>
-            <div className="normal-case">
-              <p>{t("page-staking-stats-box-metric-1-tooltip")}</p>
-              {t("common:data-provided-by")}{" "}
-              <InlineLink href="https://dune.com/">Dune Analytics</InlineLink>
-            </div>
-          </DataSourceTooltip>
-        </Label>
-      </Cell>
-      <Cell>
-        <Value>{percentStaked}</Value>
-        <Label>
-          {t("page-staking-stats-box-metric-2")}
-          <DataSourceTooltip>
-            <div className="normal-case">
-              <p>{t("page-staking-stats-box-metric-2-tooltip")}</p>
-              {t("common:data-provided-by")}{" "}
-              <InlineLink href="https://dune.com/">Dune Analytics</InlineLink>
-            </div>
-          </DataSourceTooltip>
-        </Label>
-      </Cell>
-      <Cell>
-        <Value>{currentApr}</Value>
-        <Label>
-          {t("page-staking-stats-box-metric-3")}
-          <DataSourceTooltip>
-            <div className="normal-case">
-              <p>{t("page-staking-stats-box-metric-3-tooltip")}</p>
-              {t("common:data-provided-by")}{" "}
-              <InlineLink href="https://dune.com/">Dune Analytics</InlineLink>
-            </div>
-          </DataSourceTooltip>
-        </Label>
-      </Cell>
-    </Flex>
+    <div className="flex flex-col md:flex-row">
+      <BigNumber
+        variant="ruled"
+        value={totalEth}
+        sourceDescription={t("page-staking-stats-box-metric-1-tooltip")}
+        {...DUNE}
+      >
+        {t("page-staking-stats-box-metric-1")}
+      </BigNumber>
+      <BigNumber
+        variant="ruled"
+        value={percentStaked}
+        sourceDescription={t("page-staking-stats-box-metric-2-tooltip")}
+        {...DUNE}
+      >
+        {t("page-staking-stats-box-metric-2")}
+      </BigNumber>
+      <BigNumber
+        variant="ruled"
+        value={currentApr}
+        sourceDescription={t("page-staking-stats-box-metric-3-tooltip")}
+        {...DUNE}
+      >
+        {t("page-staking-stats-box-metric-3")}
+      </BigNumber>
+    </div>
   )
 }
 

@@ -1,6 +1,6 @@
 ---
 title: "Techniczne wprowadzenie do dappów"
-description:
+description: "Techniczne wprowadzenie do dappów: jak zdecentralizowane aplikacje łączą inteligentne kontrakty na Ethereum z frontendem i czym różnią się od aplikacji internetowych."
 lang: pl
 ---
 
@@ -49,7 +49,7 @@ Inteligentny kontrakt to kod, który istnieje na blockchainie Ethereum i działa
 
 ## Narzędzia do tworzenia dappów {#dapp-tools}
 
-**Scaffold-ETH _– Szybko eksperymentuj z Solidity, używając frontendu, który dostosowuje się do Twojego inteligentnego kontraktu._**
+**Scaffold-ETH 2 _– Szybko eksperymentuj z Solidity, używając frontendu, który dostosowuje się do Twojego inteligentnego kontraktu._**
 
 - [GitHub](https://github.com/scaffold-eth/scaffold-eth-2)
 - [Przykładowy dapp](https://punkwallet.io/)
@@ -58,7 +58,7 @@ Inteligentny kontrakt to kod, który istnieje na blockchainie Ethereum i działa
 
 - [GitHub](https://github.com/paulrberg/create-eth-app)
 
-**One Click Dapp _– Narzędzie FOSS do generowania frontendów dappów z [ABI](/glossary/#abi)._**
+**One Click Dapp _– Narzędzie FOSS do generowania frontendów dappów na podstawie [ABI](/glossary/#abi)._**
 
 - [oneclickdapp.com](https://oneclickdapp.com)
 - [GitHub](https://github.com/oneclickdapp/oneclickdapp-v1)
@@ -68,7 +68,7 @@ Inteligentny kontrakt to kod, który istnieje na blockchainie Ethereum i działa
 - [etherflow.quiknode.io](https://etherflow.quiknode.io/)
 - [GitHub](https://github.com/abunsen/etherflow)
 
-**thirdweb _– SDK w każdym języku, inteligentne kontrakty, narzędzia i infrastruktura do tworzenia w Web3._**
+**thirdweb _– Pakiety SDK w każdym języku, inteligentne kontrakty, narzędzia i infrastruktura do programowania w Web3._**
 
 - [Strona główna](https://thirdweb.com/)
 - [Dokumentacja](https://portal.thirdweb.com/)
@@ -79,7 +79,6 @@ Inteligentny kontrakt to kod, który istnieje na blockchainie Ethereum i działa
 - [crossmint.com](https://www.crossmint.com)
 - [Dokumentacja](https://docs.crossmint.com)
 - [Discord](https://discord.com/invite/crossmint)
-
 ## Dalsza lektura {#further-reading}
 
 - [Odkrywaj dappy](/apps)
@@ -97,8 +96,7 @@ _Znasz zasób społeczności, który Ci pomógł? Edytuj tę stronę i dodaj go!
 
 ## Samouczki: Tworzenie aplikacji i frontendów na Ethereum {#tutorials}
 
-- [Przewodnik po kontraktach Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Przewodnik z adnotacjami po głównych kontraktach Uniswap v2 wyjaśniający, jak działa zautomatyzowany animator rynku (AMM)._
-- [Budowanie interfejsu użytkownika dla Twojego kontraktu](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Jak zbudować nowoczesny frontend w React + Wagmi, który łączy się z Twoim inteligentnym kontraktem._
-- [Inteligentny kontrakt Hello World dla początkujących – Fullstack](/developers/tutorials/hello-world-smart-contract-fullstack/) _– Kompleksowy samouczek: napisz, wdróż i zbuduj frontend dla prostego inteligentnego kontraktu._
+- [Przewodnik po kontraktach Uniswap-v2](/developers/tutorials/uniswap-v2-annotated-code/) _– Opatrzony komentarzami przewodnik po głównych kontraktach Uniswap v2 wyjaśniający, jak działa AMM._
+- [Tworzenie interfejsu użytkownika dla Twojego kontraktu](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) _– Jak zbudować nowoczesny frontend React + Wagmi, który łączy się z Twoim inteligentnym kontraktem._
 - [Komponenty serwerowe i agenci dla aplikacji Web3](/developers/tutorials/server-components/) _– Jak pisać komponenty serwerowe w TypeScript, które nasłuchują zdarzeń na blockchainie i odpowiadają transakcjami._
 - [IPFS dla zdecentralizowanych interfejsów użytkownika](/developers/tutorials/ipfs-decentralized-ui/) _– Jak hostować frontend swojego dappa w IPFS, aby zapewnić odporność na cenzurę._

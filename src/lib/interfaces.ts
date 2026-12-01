@@ -1,5 +1,3 @@
-import type { StaticImageData } from "next/image"
-
 import type {
   CommonHeroProps,
   FileContributor,
@@ -112,46 +110,6 @@ export interface MdPageContent {
   lastDeployLocaleTimestamp: string
   contentNotTranslated: boolean
   contributors: FileContributor[]
-}
-
-/**
- * Community events
- */
-
-export interface CommunityEventsReturnType {
-  pastEventData: CommunityEvent[]
-  upcomingEventData: CommunityEvent[]
-}
-
-export interface CommunityEvent {
-  date: string
-  title: string
-  calendarLink: string
-}
-
-export interface ReqCommunityEvent {
-  start: { dateTime: string }
-  summary: string
-  htmlLink: string
-  location: string
-}
-
-/**
- * Community page
- */
-
-export interface ICard {
-  image: StaticImageData
-  title: string
-  description: string
-  alt: string
-  href: string
-}
-
-export interface IGetInvolvedCard {
-  emoji: string
-  title: string
-  description: string
 }
 
 /**

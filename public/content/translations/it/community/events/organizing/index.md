@@ -113,7 +113,7 @@ Una volta ottenuto il supporto locale, espandi la tua portata agli attori global
 
 #### Forme alternative di finanziamento del tuo evento {#alternative-forms-of-funding-your-event}
 
-Le sovvenzioni (grant) sono un'altra potenziale fonte di finanziamento che molti organizzatori trascurano. Esistono programmi come l'[Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) della Fondazione Ethereum e [altre iniziative di sovvenzione](https://ethereum.org/community/grants/#ethereum-grants) per supportare gli eventi guidati dalla community.
+Le sovvenzioni (grant) sono un'altra potenziale fonte di finanziamento che molti organizzatori trascurano. Esistono programmi come l'[Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) della Fondazione Ethereum e [altre iniziative di sovvenzione](/community/grants/) per supportare gli eventi guidati dalla community.
 
 Oltre alle sponsorizzazioni finanziarie, prendi in considerazione le partnership in natura, in particolare per cibo e bevande. I marchi che si allineano con la cultura locale o la community tecnologica possono essere ottimi partner per il tuo evento. Marchi di caffè, aziende di bevande o persino pizzerie locali potrebbero essere disposti a fornire prodotti in cambio di visibilità all'evento. Queste collaborazioni possono aiutare a ridurre i costi migliorando al contempo l'esperienza dei partecipanti.
 
@@ -216,4 +216,4 @@ Spazio Twitter:
 
 Articoli:
 
-- [Costruire ETHKL, di Danny H.](https://sekto.tech/ethkl24)
+

@@ -50,7 +50,7 @@ summary: "इथेरियम पर एप्लिकेशन मुफ़�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![इथेरियम डेवलपर द्वारा ब्लॉक निर्माण का चित्रण](./developers-eth-blocks.png)
 
 </div>
 
@@ -79,3 +79,7 @@ summary: "इथेरियम पर एप्लिकेशन मुफ़�
 <ExpandableCard title="सबसे अच्छा क्रिप्टो वॉलेट कौन सा है?" visible>
   <p>क्रिप्टो वॉलेट आपको अपने टोकन रखने और अपने इथेरियम खाते को प्रबंधित करने की अनुमति देता है। कई बेहतरीन वॉलेट हैं, जिनमें से प्रत्येक एक अलग उद्देश्य पूरा करता है। यह जानने के लिए कि आपके लिए कौन सा वॉलेट सबसे अच्छा है, हमारी [वॉलेट की सूची](/wallets/find-wallet) पर जाएं।</p>
 </ExpandableCard>
+
+<Divider />
+
+<QuizWidget quizKey="what-are-apps" />
