@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/learn-quizzes.json",
-  "generatedAt": "2026-09-30T18:05:30.271Z",
-  "rootHash": "1002430679c2",
+  "generatedAt": "2026-12-01T04:20:07.113Z",
+  "rootHash": "11f13ecf821b",
   "tree": {
-    "contentHash": "d5780789b99e",
-    "anchorHash": "1dcd1f31bc9c",
+    "contentHash": "0588adcd9559",
+    "anchorHash": "19157a02cbb2",
     "children": {
       "add-quiz": {
         "contentHash": "acb537ff65b3",
@@ -2282,10 +2282,6 @@
         "contentHash": "e29c9c180c62",
         "anchorHash": "e3b0c44298fc"
       },
-      "run-a-node-2-d-explanation": {
-        "contentHash": "956e0cddf5be",
-        "anchorHash": "e3b0c44298fc"
-      },
       "run-a-node-3-prompt": {
         "contentHash": "cab912202111",
         "anchorHash": "e3b0c44298fc"
@@ -2335,7 +2331,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-b-label": {
-        "contentHash": "7ef1b45deadb",
+        "contentHash": "040f8ad1efa3",
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-b-explanation": {
@@ -2343,11 +2339,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-c-label": {
-        "contentHash": "c5ee18948447",
+        "contentHash": "c9bccb92804e",
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-c-explanation": {
-        "contentHash": "8fa98a571a12",
+        "contentHash": "7749859c90f1",
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-d-label": {
@@ -2355,7 +2351,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-4-d-explanation": {
-        "contentHash": "6a4813635f9f",
+        "contentHash": "bf7c025c05b8",
         "anchorHash": "e3b0c44298fc"
       },
       "run-a-node-5-prompt": {
@@ -5134,10 +5130,6 @@
         "contentHash": "60a33e6cf515",
         "anchorHash": "e3b0c44298fc"
       },
-      "ethereum-vs-bitcoin-5-b-explanation": {
-        "contentHash": "ffb619893042",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-proof-of-stake": {
         "contentHash": "c7a6db281618",
         "anchorHash": "e3b0c44298fc"
@@ -5192,10 +5184,6 @@
       },
       "proof-of-stake-2-b-label": {
         "contentHash": "60a33e6cf515",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "proof-of-stake-2-b-explanation": {
-        "contentHash": "368950d706d9",
         "anchorHash": "e3b0c44298fc"
       },
       "proof-of-stake-3-prompt": {
@@ -5908,7 +5896,6 @@
       "run-a-node-2-b-label",
       "run-a-node-2-c-label",
       "run-a-node-2-d-label",
-      "run-a-node-2-d-explanation",
       "run-a-node-3-prompt",
       "run-a-node-3-a-label",
       "run-a-node-3-a-explanation",
@@ -6621,7 +6608,6 @@
       "ethereum-vs-bitcoin-5-a-label",
       "ethereum-vs-bitcoin-5-a-explanation",
       "ethereum-vs-bitcoin-5-b-label",
-      "ethereum-vs-bitcoin-5-b-explanation",
       "page-proof-of-stake",
       "proof-of-stake-1-prompt",
       "proof-of-stake-1-a-label",
@@ -6636,7 +6622,6 @@
       "proof-of-stake-2-a-label",
       "proof-of-stake-2-a-explanation",
       "proof-of-stake-2-b-label",
-      "proof-of-stake-2-b-explanation",
       "proof-of-stake-3-prompt",
       "proof-of-stake-3-a-label",
       "proof-of-stake-3-a-explanation",
@@ -6675,5 +6660,5 @@
       "proof-of-stake-6-d-explanation"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

@@ -1,5 +1,34 @@
 # Vietnamese (vi) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 57 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `ai-trading-agent` code comment `Client` -> `Máy khách` (matches the next paragraph).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev).
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.7/10
+Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
+
+**Fixed in this branch (~12 critical):** #112 long forms where English is bare: `(DeFi)` x3, `(dapp)` x2, `(NFT)` x2, `Giao diện Lập trình Ứng dụng (API)` (`frameworks:54,59,97,119`, `nodes-and-clients:95`, `supply:45`); `lớp 1 (L1)` / `(lớp 2 (L2))` (`nodes-and-clients:161`); `Giá trị có thể trích xuất tối đa (MEV)` (`nodes-and-clients:185`); `(DAO)` (`privacy:122`, `statelessness:29`); `lớp 1 (L1)` (`statelessness:81`). Glossary: `tiền boa phí` (gratuity) -> `phí ưu tiên` (`merge:167`).
+
+**Open (warnings):** `lớp 2 (L2)` kept where English says the long form; `(PBS)` added to English long form (`statelessness:68,91`); glossary-capitalized mid-sentence `Chuỗi khối`, `Ví`, `Giao thức`, `Nút`, `Mạng chính` (about 20 sites, `nodes-and-clients`, `verkle-trees`, `supply`); `bằng chứng dữ liệu` for "witness".
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.8/10
+Scope: 75 markdown pages (mostly SEO descriptions, L2BEAT to ETHBEAT, l1/l2 to L1/L2, Verkle to EIP-7864 rewrites, a few full prose passes) + 19 JSON namespaces. Full diff read (all md and JSON), placeholder/tag parity vs en clean, no foreign-script, U+3002 or U+2060, no untranslated English prose.
+
+Fixed: `contributing/index.md:25` `trình xây dựng` (builder tool) -> `người xây dựng` for "builder article"; `formal-verification/index.md:59` curly quotes introduced around the ERC-20 invariant restored to straight quotes.
+
+Open: `glossary-tooltip.json:142` `Pool bảo mật` vs `glossary.json:332` `Hồ chứa ẩn danh` for the same new term (prose uses Latin `shielded pool`); `glossary(-tooltip).json` light-client term `Máy khách nhẹ` but definition says `ứng dụng khách`; `roadmap/zkevm:102` bare `witness` (was `nhân chứng`); `storage:10` Latin `client` among `máy khách`; `interact-with-other-contracts` `chúng tôi` flipped from `chúng ta` at L54/L56; `single-slot-finality` title keeps `slot` while body/description use `khe`; `contributing/index.md:28` `công nghệ bảo vệ an toàn` hedges the en typo `sanctuary technologies`; glossary casing leak (`Chuỗi`, `Phân nhánh`, `Kỷ nguyên`) continues.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical; `Tai trong` is payload, not Get. Open: glossary-capitalized `Giao thuc`, `Thu vien`, `Vi`, `Chuoi khoi` mid-sentence x17 (#113); `trinh tao block` mixes Latin `block` with `khoi` in one value.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: `page-start-steps-wallet-title` `Tai vi` (download) -> `Nhan vi` (get); same `Tai` = download trap as #19076 `get-wallet`. Open: none.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -197,3 +226,14 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - Glossary capitals (`Giao thuc`, `Tai khoan`, `Vi`) leak into mid-sentence; ambiguous clause at gas:89.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.4/10
+Scope: 15 developer tutorials (incremental updates), changed lines only; no page-courses.json for this locale.
+
+**Fixed in this branch:** none beyond the coordinator's. Sweeps found nothing critical.
+
+**Open / notes:**
+
+- Glossary capitals leak mid-sentence on changed lines (`Tài khoản`, `Địa chỉ`, `Chuỗi khối`, `Gas`; erc20-annotated-code, short-abi); warning, known-patterns #113.
+- `khối dữ liệu` for "blob" (short-abi:32, :53, :62) collides with `khối` = block; warning.
+- `tags: ["lớp 2 (L2)"]` keeps the glossary `(L2)` that English lacks (case-only change in this PR); warning.

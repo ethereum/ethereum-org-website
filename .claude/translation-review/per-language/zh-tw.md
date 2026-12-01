@@ -1,5 +1,31 @@
 # Traditional Chinese (zh-tw) Translation Review Findings
 
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.0/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 80 courses keys and 5 tutorial diffs read.
+
+Fixed (critical): second `<strong>EIP</strong>` restored in `upgrades-eips-intro-p1`; `(L2)` added to `第二層` in 32 courses values, `(L2)` in uniswap-v2, `(PoW)`/`(PoS)` in yellow-paper-evm; one English sentence left in reverse-engineering-a-contract (line 45).
+Open (warnings): register mixes 你 (about 1,630) and 您 (about 570 across 160 runs of keys, plus the secret-state tutorial); common.json on dev uses 您 only while this file and `page-values` use 你, so pick one site-wide (`sed 's/您/你/g'` over the courses file is lossless; 你們 occurs once, 您們 never). `Gas`/`燃料` mixed (glossary 燃料; the tree mixes both); `Rollup`/`匯總`/`卷疊` mixed (glossary conflict, see known-patterns 113); Latin glosses on terms English leaves bare (`兌換 (Swap)`, `分叉 (Fork)`, `待處理 (Pending)`, `愛麗絲 (Alice)`).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 8.9/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX).
+
+Fixed (critical): transliterated names on changed lines restored to Latin with CJK spacing (Nethermind, Reth, Besu, Erigon, Lodestar, Lighthouse; ~20 lines; `X (Latin)` hybrids collapsed; `Go 以太坊 (Geth)` to `Go Ethereum`/`Geth`); `非同質化代幣 (NFT)` to `NFT`; ethrex `第一層 (L1)`/`（第二層 (L2)）` to bare `L1`/`L2`; `區塊提議者` to `區塊提案者`, `區塊建構者` to `區塊構建者` (glossary).
+Open: `Gas 費` (2) vs glossary `燃料` (dev uses both: 455 `燃料`, 50 `Gas 費`); `提案者與建構者分離` vs `構建者`; `您`/`你` mix; English typo `Dankrad Fiest` mirrored in verkle-trees L64; untouched lines still transliterate (`寧布斯`, `普萊斯姆`, `泰庫`).
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.8/10
+Scope: 71 md pages + 18 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~40 JSON keys, plus scripted sweeps.
+
+Fixed (critical): transliterated tool names on changed md lines restored to Latin with CJK spacing (Slither, Lodestar, Lighthouse, Reth, Erigon, Nethermind, Besu, Uniswap; ~22 lines; `Lighthouse (Lighthouse)` and `Reth (Reth)` dupes collapsed); expansions over bare `API`/`EVM` (oracles L402, secure-development-workflow L42, rust L44, pectra L80). `埃奇德納` Echidna and `曼蒂科爾` forms on unchanged lines left.
+Open: `您`/`你` mix (secure-development-workflow, bug-bounty); `時槽` vs `時隙`; `零知識卷疊` vs `匯總`; mainland vocabulary (`運行`, `輸出工具`) persists; `邊境` for Frontier.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.1/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical; full-width punctuation clean. Open: `應用程式介面 (API)` expanded x7 where English has bare `API` (#112); `發佈` (22) and `發布` (18) both used in one file; rollup is `匯總` in most labels but `零知識卷疊` for ZK (glossary split, #113).
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: `你` in account strings vs `您` in page-start (both mixed on dev); `get-eth-description` renders `讓您 可以` with a stray space from the plural branch.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.6/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -225,3 +251,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `approve` rendered `授權` (authorize) -- `核准` fits the page; `滿區塊` vs dev `滿載區塊`.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: 55 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 默克爾證明, 委託, 助記詞, 智能帳戶).
+
+**Fixed in this branch:**
+
+- `how-to-mock-solidity-contracts-for-testing`: 13 lines used double-backtick code spans (``x``) where English has single; normalized (inline-code gate false positives)
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
+
+**Open / notes:**
+
+- Double-backtick spans are a zh-tw-only habit (13 lines in one file, none in ja/ko/zh)

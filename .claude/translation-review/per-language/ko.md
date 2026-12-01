@@ -1,5 +1,33 @@
 # Korean (ko) Translation Review Findings
 
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 17 md files (16 tutorials + community/grants), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read.
+
+Fixed (critical): second `<strong>EIP</strong>` restored in `upgrades-eips-intro-p1` (the translation had merged it into a parenthetical, so tag counts differed from English); `(PoW)`/`(PoS)`/`(L2)` added to long forms the English writes without them (11 courses lines, plus yellow-paper-evm x2 and uniswap-v2 x1); `Slither` as 슬리더 (token-integration-checklist x2), `Goerli` as 괴를리 (all-you-can-cache x4), `Holesky` as 홀스카이 (server-components), `Launchpad` as 런치패드 (run-node-raspberry-pi x3), `Keccak-256` as 케착-256 (yellow-paper-evm x2) all back to Latin.
+Open (warnings): second-person register is mixed across the courses file: 여러분 (223), 내/내가 (104), 귀하 (about 50, mostly trading-and-lending, nfts-exam, smart-contracts-exam, widgets) and 당신 (a few); pick one (여러분 dominates) in a native pass. `package.json와` should be `package.json과` (stealth-addr); Latin glosses on terms English leaves bare (`초안(Draft)`, `배치(batch)`, `단일 장애점(single point of failure)`); `{count, plural, other {#개의 설명이}} 잘못된 …` splits one clause around the plural block (renders correctly).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX).
+
+Fixed (critical): clipped word `**프로토콜 업그레이**` to `**프로토콜 업그레이드**` (roadmap/privacy L116); hangul client/brand names on changed lines restored to Latin (Nethermind, Besu, Erigon, Reth, Lodestar, Lighthouse, MetaMask, Optimism, Arbitrum One; `에리곤(Erigon)` hybrids collapsed; `고 이더리움 (geth)` to `Geth`/`Go Ethereum`); added long forms over bare English `L1`/`L2` (ethrex), `DeFi`, `dapp UX`, `DAO` removed.
+Open: English parentheticals added after terms (`쉴드 풀(shielded pool)`, `익명성 세트(anonymity set)`, `연산 코드(opcode)`); English typo `Dankrad Fiest` mirrored; `레이어 2 (L2)` where English says `layer 2` kept (glossary form).
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.8/10
+Scope: 71 md pages + 20 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~45 JSON keys, plus scripted sweeps.
+
+Fixed (critical): hybrid `한글(Latin)` tool/brand names in `page-developers-tools-descriptions.json` collapsed to Latin (Lighthouse, Lodestar, Nethermind, Nimbus, Prysm, MetaMask, Coinbase, Optimism, Uniswap, Aave, Chainlink; 17 values); expansions of bare `DeFi`/`API`/`L2` (5 values, particles re-checked); md: transliterated clients/tools on changed lines restored to Latin (archive-nodes, light-clients, javascript, secure-development-workflow, smart-contract-security-guidelines, dapps, security, social-networks; ~20 lines); `이더리움 가상 머신 (EVM)` over bare `EVM` in pectra/security; attestations particle `0`로 to `0`으로.
+Open: `레이어 2 (L2) 체인(L2)` doubled acronym in trillion-dollar-security; `fusaka-gas-item-2` present tense for English `Raised`; `비디오` over `동영상` (matches dev's dominant form); 100+ untouched dev lines still transliterate tool names.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 8.8/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: `레이어 1 (l1)` etc. uppercased in 19 values; `L2에서 트랜잭 실행됨` to `트랜잭션`; `일(day) 셀` to `하루 셀`. Open: `{x}을(를)` particle pairs throughout; `채권` for bond; `증명` for attest.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: `page-start-steps-wallet-title` `지갑 만들기` ('create') for 'Get a wallet'; the step links to choosing a wallet, `지갑 받기`/`지갑 선택하기` fits better.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.5/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -213,3 +241,16 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `단어` for "term" (translation-program:23); gas:69/:75 fluency regressions vs dev.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (블롭, 머클 증명, 펙트라, 푸사카, 위임).
+
+**Fixed in this branch:**
+
+- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated
+
+**Open / notes:**
+
+- `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
+- `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)

@@ -1,5 +1,36 @@
 # Czech (cs) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 54 md (294 alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps (structure, MDX compile, ICU, stray chars, glossary regress vs dev, URL parity) over all files.
+
+**Fixed (3 critical groups):** `prediction-markets` frontmatter `description` was the English string verbatim; `merkle-proofs-for-offline-data-integrity` had 7 headings regressed to English (dev had them translated: `Úvod`, `Jak to funguje?`, `Implementace`, `Vytvoření Merkleho kořene`, `Onchain kód`, `Merkleovy důkazy a rollupy se k sobě nehodí`, `Závěr`).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev). `zero-knowledge` (`s nulovým vědomím`) is not used in courses (`s nulovou znalostí` forms instead; glossary has both). `gasless-token` fence errors are an English-side verifier quirk, unchanged.
+
+## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 9.0/10
+Scope: 17 tutorials, changed lines; sweeps over all 17 plus a prose read of uniswap-v2 and short-abi. 0 critical; no glossary-note leaks, abbreviation expansions or translated code found. Open: none notable.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.9/10
+Scope: 15 markdown files (nodes-and-clients + subpages, frameworks, data structures, transactions, glossary, roadmap, supply), changed lines; 7 diffs read in full, sweeps over all 15.
+
+**Fixed in this branch (15 critical, #112):** `(API)` in patricia-merkle-trie (JSON-RPC API), `(NFT)` long form x6 (nodes-as-a-service x3, frameworks Crossmint, supply), `(DID)` in nodes-as-a-service, GoldRush `rozhrani ... (API)` and `(DeFi)` (frameworks, supply), `(DAO)` long form in statelessness, `vrstve 1 (L1)` in statelessness (English `L1` bare), `(dapp)` long forms in nodes-and-clients and the Tenderly UX line.
+
+**Open:** `(PBS)` appended to the proposer-builder separation long form in statelessness (3 sites; English has no `(PBS)`); `plyn` vs `gas` mixed in transactions; `Verkle stromy` vs `Verkleuv strom` between roadmap pages; `operacnich kodu (opcodes)` in patricia-merkle-trie.
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX and directive comments, untranslated English sentences.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.9/10
+Scope: 91 cs files (71 markdown, 20 JSON incl. 277 rewritten dev-tools descriptions), changed lines only; 16 markdown diffs read, 60+ JSON keys sampled. No U+3002/U+2060/foreign-script hits in the PR files.
+
+Fixed (12 criticals): `Můstky` -> `Mosty` (adding-layer-2s:45, bridge term regression); `důkazy s nulovým vědomím` -> `nulovou znalostí` (page-learn `glossary-card-description`, `more-on-ethereum-protocol-zero-knowledge-proofs`); `plynu`/`plyn` -> `gasu`/`gas` on changed lines (page-roadmap `page-roadmap-fusaka-gas-item-2`, page-what-is-the-ethereum-network `layer-2s-section-description-1`); added long forms on bare English abbreviations: Slither API (secure-development-workflow:39), DeFi x3 (dev-tools `tool-pendle-ai`, `tool-updraft`, `tool-web3-ethereum-defi`), GUI (`tool-stereum`), NFT (`tool-railgun-wallet-sdk`); `web3.py` casing; typo `reprodukovovat` (a-developers-guide-to-ethereum-part-one:28).
+
+Open (warnings): glossary.json `byzantium-fork-definition` lost a comma/`a` ("EIP-649 Metropolis odložení"); `technologiemi útočiště` for "sanctuary technologies" (contributing:28; dev had `bezpečnými`); dev bridges link texts now English (dev had Czech titles); `rollup` undeclined in page-resources l2beat description; `nacenit` (tool-1inch-ai); `odkaz supervětšiny` vs prior `spojení`; `glosář` (contributing) vs `slovníček` (page-learn).
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: 19 values with `(l1)`/`(l2)` uppercased. Open: `okno`/`období pro zpochybnění` and `odkaz`/`spojení supervětšiny` vary for window/link.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.4/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 

@@ -195,20 +195,19 @@ Ponieważ stawka może szybciej wchodzić i wychodzić z sieci, zmiana ta w przy
 
 Aktualizacja Glamsterdam w Ethereum ma na celu poprawę doświadczenia użytkownika, zwiększenie wykrywalności danych i obsługę rosnących rozmiarów wiadomości, aby zapobiec awariom synchronizacji. Ułatwia to śledzenie tego, co dzieje się onchain, jednocześnie zapobiegając problemom technicznym w miarę skalowania sieci.
 
-### Zmniejszenie wewnętrznych kosztów gazu transakcji {#reduce-intrinsic-transaction-gas-costs}
+### Wewnętrzny gaz transakcyjny oparty na zasobach {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Obniża opłatę podstawową za transakcje, zmniejszając całkowity koszt prostej natywnej płatności w ETH
-- Sprawia, że mniejsze transfery są bardziej przystępne cenowo, zwiększając opłacalność Ethereum jako rutynowego środka wymiany
+- Dzieli stały koszt bazowy każdej transakcji na oddzielne opłaty za pracę, którą transakcja faktycznie powoduje
+- Utrzymuje standardowy transfer ETH między istniejącymi kontami na poziomie 21 000 gazu
+- Sprawia, że transfer tworzący nowe konto płaci za to konto, podnosząc jego koszt do około 204 600 gazu
 
-Wszystkie transakcje Ethereum mają dziś zryczałtowaną podstawową opłatę za gaz, niezależnie od tego, jak proste lub złożone jest ich przetworzenie. **Zmniejszenie wewnętrznego gazu transakcji (czyli EIP-2780)** proponuje obniżenie tej opłaty podstawowej, aby standardowy transfer ETH między istniejącymi kontami był nawet o **71% tańszy**.
+Obecnie każda transakcja Ethereum płaci ten sam stały koszt bazowy wynoszący 21 000 gazu, niezależnie od tego, czy jest to prosta płatność, czy tworzy nowe konto, które każdy węzeł musi przechowywać na zawsze. **Wewnętrzny gaz transakcyjny oparty na zasobach (czyli EIP-2780)** dzieli ten stały koszt na części składowe: weryfikację podpisu nadawcy i aktualizację jego konta, interakcję z odbiorcą oraz zapisanie nowego salda odbiorcy. W przypadku transferu ETH na istniejące konto nadal sumuje się to do 21 000 gazu, więc codzienne płatności kosztują tyle samo, co wcześniej.
 
-Zmniejszenie wewnętrznego gazu transakcji działa poprzez rozbicie opłaty transakcyjnej tak, aby odzwierciedlała tylko podstawową, niezbędną pracę, którą faktycznie wykonują komputery obsługujące sieć, taką jak weryfikacja podpisu cyfrowego i aktualizacja salda. Ponieważ podstawowa płatność w ETH nie wykonuje złożonego kodu ani nie przenosi dodatkowych danych, ta propozycja obniżyłaby jej opłatę, aby dopasować ją do jej lekkiego śladu.
+Różnica polega na transferach, które tworzą nowe konto. Wysłanie ETH na adres, który nigdy niczego nie posiadał, dodaje nowy, stały rekord do stanu Ethereum. Zgodnie z EIP-2780, taki transfer opłaca również [opłatę za utworzenie stanu](#state-creation-gas-cost-increase) ustaloną przez EIP-8037, wynoszącą obecnie 183 600 gazu, co daje łącznie około 204 600 gazu, czyli mniej więcej dziesięciokrotność standardowego transferu. Opłata ta jest zgodna z kosztem za bajt stanu według EIP-8037, więc może ulec zmianie, jeśli ta cena zostanie zaktualizowana.
 
-Propozycja wprowadza wyjątek dla tworzenia zupełnie nowych kont, aby zapobiec przytłoczeniu stanu sieci przez niższe opłaty. Jeśli transfer wysyła ETH na pusty, nieistniejący adres, sieć musi utworzyć dla niego nowy stały rekord. Do tworzenia tego konta dodawana jest dopłata za gaz, aby pomóc pokryć jego długoterminowe obciążenie pamięci masowej.
-
-Razem, EIP-2780 ma na celu uczynienie codziennych transferów między istniejącymi kontami bardziej przystępnymi cenowo, przy jednoczesnym zapewnieniu, że sieć jest nadal chroniona przed rozrostem bazy danych poprzez dokładne wycenianie prawdziwego wzrostu stanu.
+**Co to oznacza dla portfeli i aplikacji**: opłata za nowe konto jest naliczana po zaakceptowaniu transakcji, a nie podczas sprawdzania, które decyduje o jej ważności. Transfer na nowy adres wysłany ze zbyt małą ilością gazu nadal jest włączany do bloku, ale żadne ETH nie zostaje przeniesione, a nadawca traci opłatę. Portfele, giełdy i aplikacje, które używają stałego limitu gazu, takiego jak 21 000, lub zakładają, że wydobyty transfer zawsze kończy się sukcesem, muszą zamiast tego szacować gaz dla każdego transferu.
 
 **Zasoby**: [Specyfikacja techniczna EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -294,9 +293,9 @@ Główną funkcją jest ePBS (EIP-7732), która oddziela ciężkie zadanie walid
 
 ### Czy Glamsterdam obniży opłaty w Ethereum (warstwa 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Tak, Glamsterdam najprawdopodobniej obniży opłaty dla codziennych użytkowników! Zmniejszenie wewnętrznego gazu transakcji (czyli EIP-2780) obniża opłatę podstawową za wysyłanie ETH, sprawiając, że używanie ETH do codziennych płatności będzie znacznie tańsze.
+Nie bezpośrednio. W ramach [wewnętrznego gazu transakcyjnego opartego na zasobach (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), standardowy transfer ETH między istniejącymi kontami nadal kosztuje 21 000 gazu. Działania, które tworzą nowy stan, takie jak wysłanie ETH na zupełnie nowy adres, stają się droższe, ponieważ teraz płacą za stałe dane, które dodają.
 
-Ponadto, w celu zapewnienia długoterminowego zrównoważonego rozwoju, Glamsterdam wprowadza Listy dostępu na poziomie bloku (BAL). Umożliwia to przetwarzanie równoległe i przygotowuje L1 do bezpiecznej obsługi wyższych ogólnych limitów gazu w przyszłości, co prawdopodobnie obniży koszty gazu na transakcję w miarę wzrostu pojemności.
+W dłuższej perspektywie Glamsterdam wprowadza listy dostępu na poziomie bloku (BALs). Umożliwia to przetwarzanie równoległe i przygotowuje L1 do bezpiecznej obsługi wyższych ogólnych limitów gazu w przyszłości, co prawdopodobnie obniży koszty gazu na transakcję w miarę wzrostu przepustowości.
 
 ### Czy po Glamsterdam nastąpią jakieś zmiany w moich istniejących inteligentnych kontraktach? {#will-my-smart-contracts-change}
 

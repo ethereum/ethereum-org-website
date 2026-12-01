@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-app-descriptions.json",
-  "generatedAt": "2026-09-30T18:06:24.052Z",
-  "rootHash": "fe66d3d7fd2f",
+  "generatedAt": "2026-12-01T04:20:36.487Z",
+  "rootHash": "660c5ce1aec4",
   "tree": {
-    "contentHash": "a2fe67e6db29",
-    "anchorHash": "77462870fb34",
+    "contentHash": "3a57fb0da471",
+    "anchorHash": "6fc53b4a0e8d",
     "children": {
       "app-0xbow-description": {
         "contentHash": "d6f1ff938878",
@@ -307,10 +307,6 @@
         "contentHash": "c340ee44ba26",
         "anchorHash": "e3b0c44298fc"
       },
-      "app-for-the-kingdom-description": {
-        "contentHash": "e6a812514cb3",
-        "anchorHash": "e3b0c44298fc"
-      },
       "app-foundation-description": {
         "contentHash": "dd7af7203ac7",
         "anchorHash": "e3b0c44298fc"
@@ -379,10 +375,6 @@
         "contentHash": "3d8f6ae744b9",
         "anchorHash": "e3b0c44298fc"
       },
-      "app-interface-description": {
-        "contentHash": "121cd3fed6a2",
-        "anchorHash": "e3b0c44298fc"
-      },
       "app-jokerace-description": {
         "contentHash": "30e3ef9fedbd",
         "anchorHash": "e3b0c44298fc"
@@ -417,6 +409,10 @@
       },
       "app-legends-of-elumia-description": {
         "contentHash": "0251e6157deb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "app-legends-of-rimhaven-description": {
+        "contentHash": "50fad8f36f5a",
         "anchorHash": "e3b0c44298fc"
       },
       "app-lemon-description": {
@@ -940,7 +936,6 @@
       "app-fluid-description",
       "app-fluidkey-description",
       "app-focus-tree-description",
-      "app-for-the-kingdom-description",
       "app-foundation-description",
       "app-franklin-templeton-benji-description",
       "app-frax-description",
@@ -958,7 +953,6 @@
       "app-huddle01-description",
       "app-human-passport-description",
       "app-illuvium-description",
-      "app-interface-description",
       "app-jokerace-description",
       "app-jokers-of-neon-description",
       "app-juiceboxeth-description",
@@ -968,6 +962,7 @@
       "app-kyberswap-description",
       "app-layerswap-description",
       "app-legends-of-elumia-description",
+      "app-legends-of-rimhaven-description",
       "app-lemon-description",
       "app-liquity-description",
       "app-livepeer-description",
@@ -1081,5 +1076,5 @@
       "app-zupass-description"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

@@ -1,7 +1,7 @@
 ---
 title: Cara membuat akun Ethereum
 metaTitle: Cara "membuat" akun Ethereum
-description: Panduan langkah demi langkah tentang pembuatan akun Ethereum menggunakan dompet.
+description: "Panduan langkah demi langkah untuk membuat akun Ethereum: pilih dompet, cadangkan frasa pemulihan Anda dengan aman, dan dapatkan alamat Ethereum pertama Anda."
 lang: id
 ---
 
@@ -20,7 +20,7 @@ Dompet adalah aplikasi yang membantu Anda mengelola akun Ethereum Anda. Ada pulu
 
 Jika Anda baru, Anda dapat memilih filter "Baru mengenal kripto" di halaman "temukan dompet" untuk mengidentifikasi dompet yang seharusnya mencakup semua fitur yang diperlukan dan cocok untuk pemula.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Pemilihan filter di halaman 'temukan dompet'](./wallet-box.png)
 
 Ada juga filter profil lain untuk memenuhi kebutuhan Anda. Ini adalah contoh dompet yang umum digunakan - Anda harus melakukan riset sendiri sebelum memercayai perangkat lunak apa pun.
 

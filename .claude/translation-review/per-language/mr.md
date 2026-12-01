@@ -1,5 +1,40 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.3/10
+Scope: 56 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 4 diffs. Fixed (critical): English `description:` in prediction-markets (#120); Devanagari digits in alts (`३ रांगा`, `३३० मीटर`) -> Western. Open: `स्तर २ (L2)` is glossary-sourced (#122); `अधिकारप्रदान` (glossary) for delegation reads stiff in the courses; `Zoe`/`Kofi` names kept Latin in mr and transliterated in te; hello-world fence 8 lost its `sh` tag (code-fence-lang error, predates the PR; fix by pipeline re-run).
+
+## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.6/10
+Scope: 17 developer tutorials plus community/grants (restructured page; headings and anchors match English), changed lines only; read 5 diffs (clear-signing, stealth-addr, token-integration-checklist, reverse-engineering-a-contract, grants) plus scripted sweeps. No JSON.
+
+Fixed (critical): Devanagari digits -> Western (`स्तर २ (L2)`/`स्तर १ (L1)` short-abi:6,24,25; `स्तर २` uniswap-v2:759); `स्लिदरचे` -> `Slither चे` (token-integration-checklist:73-74).
+
+Open (warnings): added `(EOA)`/`(PoW)`/`(PoS)`/`(L2)` after spelled-out long forms kept under the mr first-mention allowance (erc20-with-safety-rails:98-99 repeats `(EOA)` x4, short-abi:80/269, yellow-paper-evm:20); `मुख्यनेट` (glossary) and `मेननेट` mixed in short-abi; heading `द एंट्री पॉइंट` vs `एंट्री पॉइंट` in the flowchart (reverse-engineering:43/65); `सहमती` (tree-dominant) vs glossary `एकमत`; injected English glosses; `मेटामास्क` app-plasma:142 and `ऑप्टिमिझम्` erc20-with-safety-rails:53 unchanged from dev.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.4/10
+Scope: 15 markdown pages, changed lines only; read 8 diffs (nodes-and-clients, run-a-node, transactions, merge, privacy, supply, statelessness, patricia) plus scripted sweeps. No JSON in this PR. U+3002/U+2060/foreign-script/SPDX/untranslated sweeps clean.
+
+Fixed (critical): client names Latin in run-a-node table/notes (`बेसू/एरिगॉन/गेथ/नेदरमाइंड/रेथ`, suffix spaced: `Geth चा`) and nodes-and-clients table rows, `टर्बो-गेथ (Turbo-Geth)`, Erigon/Lodestar paragraphs and link text, nodes-as-a-service `बेसू` L225 and `लाइटहाऊस` L101; `जेसॉन-आरपीसी` -> JSON-RPC (patricia, statelessness); `व्हॅलिडेटर्स` -> glossary `प्रमाणक` (statelessness 4, supply 6; same on dev, tree uses प्रमाणक in 90 files).
+
+Open (warnings): `मुख्यनेट` (glossary) in the nodes-and-clients table vs `मेननेट` in merge description (`इथरियम मेननेट`); `स्तर २` Devanagari numerals on changed lines (merge, privacy, nodes-and-clients, run-a-node; locale-wide, needs a separate sweep per the #18942 note); added Latin glosses `(post-merge)`, `(path-based)`, `(production-ready)`, `(implementation)`; `WEI`/`1ETH`/`1e+18wei` spacing and case in transactions `value` line; `ॲप्लिकेशन प्रोग्रामिंग इंटरफेस` expansion kept (mr allows first mention); `खाजगी लेखन` for "private writes" reads as private writing.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.3/10
+Scope: 91 mr files (71 markdown incremental updates, 20 JSON namespaces, 486 changed keys incl. dev-tools descriptions); sampled 20+ markdown diffs and ~100 JSON keys; scripted placeholder/tag/href/key-order check over all changed keys (clean) and anchor/component/fence check over all md (only pre-existing missing `{#mobula}`/`{#envio}` headings in data-and-analytics).
+
+Fixed: `SPDX-License-Identifier` translated inside two Solidity code blocks (interact-with-other-contracts-from-solidity, now restored); light-clients dropped the Latin `(Lodestar)/(Helios)/(Geth)/(Nimbus)` parentheticals dev had and swapped `सहमती` -> `एकमत` for consensus client (both reverted); `Slither` -> Latin on 4 changed lines of secure-development-workflow, `Erigon, Nethermind` (node-architecture) and `Reth` (rust) Latin; devcon-mumbai video keeps `डेवकॉन` (known-patterns #74 resolved form; dev still had Latin); storage `डिप्लॉय` -> `प्रस्थापित` (glossary); `शिल्डेड` -> `शील्डेड` in glossary-tooltip to match glossary.json; AaveKit left as is (see below).
+
+Open (native call / glossary-driven):
+
+- ETHGlossary mandates Devanagari for `Aave` (`आवे`), `Polygon`, `Chainlink`, `Uniswap`, `JSON-RPC` (`जेसॉन-आरपीसी`), `Lodestar/Nimbus/Teku/Prysm/Nethermind/Besu/Erigon/Reth` and `OpenZeppelin` (`ओपनझेपलिन`), which conflicts with the Latin-for-dev-tools policy; dev-tools descriptions (`tool-aavekit-description` x4 `आवे`, `tool-bankr-skills-description`, 8 `जेसॉन-आरपीसी`) and prose such as `स्लिदर` (2 unchanged lines in secure-development-workflow), `एरिगॉन/रेथ/गेथ/बेसू` (archive-nodes) follow it.
+- Glossary splits `इथरियम व्हर्च्युअल मशीन (EVM)` (roadmap/security, rust SputnikVM, Moralis) vs `इथेरियम` everywhere else; EVM long-form added on first mention (allowed for mr) plus `इथरियम सुधारणा प्रस्ताव` in eips description.
+- Pipeline adds Latin glosses beside already-translated terms (`(import)`, `(inherit)`, `(revert)`, `(consensus)`, `(canonical)`, `(epoch-boundary)`, `(externally owned accounts)`) in anatomy, gasper, roadmap/security; harmless but noisy.
+- `स्तर २ (L2)` Devanagari numeral split continues (see #53); `स्तर २ (L2)s` in `tool-drpc-description`; `कॉइनबेस् चे` (stray space) in `tool-base-account-sdk-description`.
+- `एकमत` vs `सहमती` vs `एक्झिक्यूशन` mixed for consensus/execution in tool descriptions; `उघडपणे` ("openly governed") in about description recalls the #48 `उघडपणा` issue; `निर्देशांक` for "index" in dencun.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: 37 values `(l1)`/`(l2)` uppercased. Open: `इथेरियम` vs `इथरियम मेननेट` split comes from the glossary.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.4/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 

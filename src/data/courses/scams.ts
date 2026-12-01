@@ -24,6 +24,13 @@ export const scamsCourse: Course = {
           options: ["sign", "stop", "free"],
           correct: ["stop"],
         },
+        {
+          id: "marks",
+          type: "choice",
+          options: ["hurry", "good", "fear", "ask"],
+          correct: ["hurry", "fear", "ask"],
+          multi: true,
+        },
         { id: "takeaway", type: "concept", paragraphs: 1, takeaway: true },
       ],
     },
@@ -79,6 +86,13 @@ export const scamsCourse: Course = {
         { id: "intro", type: "concept", paragraphs: 1 },
         { id: "spot", type: "interactive", widget: "claim-site" },
         { id: "trail", type: "concept", paragraphs: 2 },
+        {
+          id: "handover",
+          type: "choice",
+          options: ["connect", "sign", "open", "approve"],
+          correct: ["sign", "approve"],
+          multi: true,
+        },
         {
           id: "signed",
           type: "choice",
@@ -220,6 +234,18 @@ export const scamsCourse: Course = {
       source: "/community/support/scams/#scam-types",
       type: "choice",
       options: ["ignore", "pay", "half"],
+    },
+    {
+      id: "label",
+      source: "/security/#double-check-transactions",
+      type: "choice",
+      options: ["sign", "revoke", "close"],
+    },
+    {
+      id: "support",
+      source: "/security/#protect-private-keys",
+      type: "choice",
+      options: ["logo", "reply", "ignore"],
     },
   ],
 }

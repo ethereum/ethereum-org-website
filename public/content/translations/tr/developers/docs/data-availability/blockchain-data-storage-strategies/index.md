@@ -63,7 +63,7 @@ Yazının yazıldığı sırada EIP-4844'te yayın yapmanın maliyeti bayt baş�
 
 Bu, verileri blokzincire kalıcı olarak koymanın en ucuz yöntemidir. Bayt başına maliyet 4 yürütme gazı (bayt sıfırsa) veya 16 gazdır (diğer herhangi bir değer). Veriler sıkıştırılmışsa (ki bu standart bir uygulamadır), her bayt değerinin olasılığı eşittir, bu nedenle ortalama maliyet bayt başına yaklaşık 15,95 gazdır.
 
-Yazının yazıldığı sırada fiyatlar 12 Gwei/gaz ve 2300 $/ETH'dir, bu da maliyetin kilobayt başına yaklaşık 45 sent olduğu anlamına gelir. EIP-4844'ten önce en ucuz yöntem bu olduğu için, toplamaların [hata itirazları](https://docs.optimism.io/stack/protocol/overview#fault-proofs) için erişilebilir olması gereken ancak doğrudan zincir içi erişilebilir olması gerekmeyen işlem bilgilerini depolamak için kullandığı yöntem buydu.
+Yazının yazıldığı sırada fiyatlar 12 Gwei/gaz ve 2300 $/ETH'dir, bu da maliyetin kilobayt başına yaklaşık 45 sent olduğu anlamına gelir. EIP-4844'ten önce en ucuz yöntem bu olduğu için, toplamaların [hata itirazları](https://docs.optimism.io/op-stack/fault-proofs/explainer) için erişilebilir olması gereken ancak doğrudan zincir içi erişilebilir olması gerekmeyen işlem bilgilerini depolamak için kullandığı yöntem buydu.
 
 İşte bazı ünlü toplamalar tarafından yayınlanan işlemleri görebileceğiniz adresler.
 

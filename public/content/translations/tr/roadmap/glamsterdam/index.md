@@ -195,20 +195,19 @@ Stake ağa daha hızlı girip çıkabildiğinden, bu değişiklik bir düğümü
 
 Ethereum'un Glamsterdam yükseltmesi, kullanıcı deneyimini iyileştirmeyi, veri keşfedilebilirliğini artırmayı ve eşzamanlama hatalarını önlemek için artan mesaj boyutlarını idare etmeyi amaçlamaktadır. Bu, ağ ölçeklenirken teknik aksaklıkları önlerken zincir içi (onchain) neler olup bittiğini izlemeyi kolaylaştırır.
 
-### İçsel işlem gaz maliyetlerini azaltma {#reduce-intrinsic-transaction-gas-costs}
+### Kaynak tabanlı içsel işlem gazı {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- İşlemler için taban ücreti düşürerek basit bir yerel ETH ödemesinin genel maliyetini azaltır
-- Daha küçük transferleri daha uygun fiyatlı hale getirerek Ethereum'un rutin bir değişim aracı olarak uygulanabilirliğini artırır
+- Her işlemin sabit taban maliyetini, işlemin fiilen neden olduğu iş için ayrı ücretlere böler
+- Mevcut hesaplar arasındaki standart bir ETH transferini 21.000 gazda tutar
+- Yeni bir hesap oluşturan bir transferin bu hesap için ödeme yapmasını sağlayarak maliyetini yaklaşık 204.600 gaza çıkarır
 
-Bugün tüm Ethereum işlemleri, işlenmesinin ne kadar basit veya karmaşık olduğuna bakılmaksızın sabit bir taban gaz ücretine sahiptir. **İçsel işlem gazını azaltma (veya EIP-2780)**, mevcut hesaplar arasında standart bir ETH transferini **%71'e kadar daha ucuz** hale getirmek için bu taban ücreti düşürmeyi teklif eder.
+Bugün her Ethereum işlemi, ister basit bir ödeme olsun ister her düğümün sonsuza kadar saklaması gereken yeni bir hesap oluştursun, 21.000 gazlık aynı sabit taban maliyeti öder. **Kaynak tabanlı içsel işlem gazı (veya EIP-2780)** bu sabit maliyeti parçalarına ayırır: gönderenin imzasını doğrulamak ve hesabını güncellemek, alıcıya dokunmak ve alıcının yeni bakiyesini yazmak. Mevcut bir hesaba yapılan bir ETH transferi için bunlar hala toplam 21.000 gaz eder, bu nedenle günlük ödemeler eskisiyle aynı maliyettedir.
 
-İçsel işlem gazını azaltma, işlem ücretini yalnızca ağı çalıştıran bilgisayarların dijital imza doğrulamak ve bakiye güncellemek gibi fiilen yaptığı temel, zorunlu işi yansıtacak şekilde parçalara ayırarak çalışır. Temel bir ETH ödemesi karmaşık kod yürütmediğinden veya ekstra veri taşımadığından, bu teklif ücretini hafif ayak iziyle eşleşecek şekilde düşürecektir.
+Fark, yeni bir hesap oluşturan transferlerdedir. Hiçbir şey tutmamış bir adrese ETH göndermek, Ethereum'un durumuna kalıcı yeni bir kayıt ekler. EIP-2780 kapsamında, bu transfer aynı zamanda EIP-8037 tarafından belirlenen ve şu anda 183.600 gaz olan [durum oluşturma ücretini](#state-creation-gas-cost-increase) de öder; bu da standart bir transferin kabaca on katı olan toplam yaklaşık 204.600 gaza eşdeğerdir. Ücret, EIP-8037'nin durum baytı başına maliyetini takip eder, bu nedenle bu fiyat güncellenirse değişebilir.
 
-Teklif, daha düşük ücretlerin ağın durumunu bunaltmasını önlemek için yepyeni hesaplar oluşturmaya yönelik bir istisna getirir. Bir transfer boş, var olmayan bir adrese ETH gönderirse, ağ bunun için kalıcı yeni bir kayıt oluşturmalıdır. Uzun vadeli depolama yükünü karşılamaya yardımcı olmak için bu hesap oluşturma işlemine bir gaz ek ücreti eklenir.
-
-Birlikte EIP-2780, mevcut hesaplar arasındaki günlük transferleri daha uygun fiyatlı hale getirmeyi amaçlarken, gerçek durum büyümesini doğru bir şekilde fiyatlandırarak ağın veritabanı şişkinliğine karşı hala korunmasını sağlar.
+**Bunun cüzdanlar ve uygulamalar için anlamı**: yeni hesap ücreti, işlemin geçerli olup olmadığına karar veren kontrolde değil, işlem kabul edildikten sonra uygulanır. Çok az gazla gönderilen yeni bir adrese yapılan transfer yine de bir bloğa dahil edilir, ancak hiçbir ETH hareket etmez ve gönderen ücreti kaybeder. 21.000 gibi sabit bir gaz limiti kullanan veya kazılmış bir transferin her zaman başarılı olduğunu varsayan cüzdanlar, borsalar ve uygulamalar, bunun yerine her transfer için gaz tahmini yapmalıdır.
 
 **Kaynaklar**: [EIP-2780 teknik spesifikasyonu](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -292,11 +291,11 @@ Glamsterdam Ana Ağ'da etkinleştirilmeden önce kurulumunuzu doğrulamak için 
 
 Öne çıkan özellik, ağ işlemlerini doğrulamanın ağır görevini mutabakata varma görevinden ayıran ePBS'dir (EIP-7732). Bu, veri yayılma penceresini 2 saniyeden kabaca 9 saniyeye çıkararak Ethereum'un çok daha yüksek işlem kapasitesini güvenli bir şekilde idare etme ve katman 2 ağları için daha fazla veri blob'unu barındırma yeteneğinin önünü açar.
 
-### Glamsterdam, Ethereum'daki (katman 1) ücretleri düşürecek mi? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
+### Glamsterdam, Ethereum'da (katman 1) ücretleri düşürecek mi? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Evet, Glamsterdam büyük olasılıkla günlük kullanıcılar için ücretleri düşürecektir! İçsel işlem gazını azaltma (veya EIP-2780), ETH göndermek için taban ücreti düşürerek ETH'yi günlük ödemeler için kullanmayı çok daha ucuz hale getirir.
+Doğrudan değil. [Kaynak tabanlı içsel işlem gazı (EIP-2780)](#reduce-intrinsic-transaction-gas-costs) kapsamında, mevcut hesaplar arasındaki standart bir ETH transferi hala 21.000 gaza mal olmaktadır. Yepyeni bir adrese ETH göndermek gibi yeni durum oluşturan eylemler daha pahalı hale gelir, çünkü artık ekledikleri kalıcı veri için ödeme yaparlar.
 
-Buna ek olarak, uzun vadeli sürdürülebilirlik için Glamsterdam, Blok Düzeyinde Erişim Listeleri (BAL'ler) sunar. Bu, paralel işlemeyi etkinleştirir ve Katman 1'i (L1) gelecekte daha yüksek genel gaz limitlerini güvenli bir şekilde idare etmeye hazırlar, bu da kapasite arttıkça işlem başına gaz maliyetlerini muhtemelen azaltacaktır.
+Daha uzun vadede Glamsterdam, Blok Düzeyinde Erişim Listeleri (BAL'ler) sunar. Bu, paralel işlemeyi mümkün kılar ve L1'i gelecekte daha yüksek genel gaz limitlerini güvenli bir şekilde idare etmeye hazırlar; bu da kapasite arttıkça işlem başına gaz maliyetlerini muhtemelen düşürecektir.
 
 ### Glamsterdam sonrasında mevcut akıllı sözleşmelerimde herhangi bir değişiklik olacak mı? {#will-my-smart-contracts-change}
 

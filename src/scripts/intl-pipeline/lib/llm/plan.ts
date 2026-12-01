@@ -20,7 +20,7 @@ import {
   type CodeBlock,
   extractCodeFencesOnly,
   extractComments,
-  liftInlineCode,
+  liftSectionProse,
 } from "./code-block-extractor"
 import { createFileBudget, type FileBudget } from "./cost-meter"
 import {
@@ -57,7 +57,7 @@ export interface IncrementalPlan {
   translatableBytes: number
   /** Content bytes only, no envelope -- what the model actually renders */
   translatableContentBytes: number
-  /** Rules + glossary bytes carried by every call for this file+locale */
+  /** Rules and scaffolding bytes every call carries; glossary terms vary per batch */
   overheadBytes: number
   translateCount: number
   budget: FileBudget
@@ -74,6 +74,8 @@ export interface IncrementalPlan {
   codeLoss: ((id: string, reply: string) => CodeLoss | null) | null
   /** Inline code spans lifted out of each TRANSLATE section, by tag index */
   inlineCode: Map<string, string[]>
+  /** Markdown images lifted out of each TRANSLATE section, by tag index; restored before inline code */
+  images: Map<string, string[]>
   /**
    * Prompt bytes for the separate code-comment call, 0 when the lifted fences
    * hold no comments. Rendered from the real prompt and counted in
@@ -146,13 +148,14 @@ export function planIncrementalBatches(
       .map((s) => [s.id, s.content || ""])
   )
   const inlineCode = new Map<string, string[]>()
+  const images = new Map<string, string[]>()
   if (fileType === "markdown") {
     for (const section of sectionList) {
       if (section.action !== "TRANSLATE") continue
-      const { prose, spans } = liftInlineCode(section.content || "")
-      if (spans.length === 0) continue
-      section.content = prose
-      inlineCode.set(section.id, spans)
+      const lifted = liftSectionProse(section.content || "")
+      if (lifted.spans.length) inlineCode.set(section.id, lifted.spans)
+      if (lifted.images.length) images.set(section.id, lifted.images)
+      section.content = lifted.prose
     }
   }
 
@@ -229,9 +232,9 @@ export function planIncrementalBatches(
     if (contentBudget <= MIN_CONTENT_BUDGET_BYTES) break
   }
 
-  // Overhead is what every call carries regardless of content: rules, the
-  // glossary, and the prompt scaffolding. Reported so a run can see why its
-  // content budget shrank.
+  // Overhead is what every call carries regardless of content: rules and the
+  // prompt scaffolding (each batch adds only the glossary terms it uses).
+  // Reported so a run can see why its content budget shrank.
   const overheadBytes = Buffer.byteLength(
     buildIncrementalPrompt({
       filePath,
@@ -248,7 +251,7 @@ export function planIncrementalBatches(
     throw new Error(
       `[cost-guard] ${filePath} (${locale}): cannot fit batches under the ` +
         `${MAX_PLANNED_PROMPT_BYTES.toLocaleString("en-US")}-byte planning ceiling. Prompt overhead is ` +
-        `${overheadBytes.toLocaleString("en-US")} bytes (rules + ${glossaryTerms.size} glossary terms) ` +
+        `${overheadBytes.toLocaleString("en-US")} bytes of rules, plus each batch's share of ${glossaryTerms.size} glossary terms, ` +
         `and context is capped at ${MAX_CONTEXT_BYTES.toLocaleString("en-US")}. Refusing to send.`
     )
   }
@@ -310,10 +313,16 @@ export function planIncrementalBatches(
         ? (id, reply) => {
             const sent = sentContent.get(id)
             if (sent === undefined) return null
-            return sectionCodeLoss(sent, reply, inlineCode.get(id))
+            return sectionCodeLoss(
+              sent,
+              reply,
+              inlineCode.get(id),
+              images.get(id)
+            )
           }
         : null,
     inlineCode,
+    images,
     commentPromptBytes,
   }
 }
@@ -326,9 +335,4 @@ export function planIncrementalBatches(
  */
 export function isIrreducibleChunk(chunkBytes: number): boolean {
   return chunkBytes > MAX_CHUNK_BYTES
-}
-
-/** Chunks the translatable content genuinely needs, for reporting. */
-export function chunksNeeded(translatableBytes: number): number {
-  return Math.max(1, Math.ceil(translatableBytes / MAX_CHUNK_BYTES))
 }

@@ -65,13 +65,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscan 트랜잭션 탐색기 뷰 스크린샷](./etherscan_view.png)
 
 [Blockscout의 EF 컨트랙트 페이지.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Dune 쿼리 대시보드 스크린샷](./dune_view.png)
 
 대시보드는 [여기](https://dune.com/paulapivat/Learn-Ethereum)에서 찾을 수 있습니다. 테이블을 클릭하여 쿼리를 확인하세요(위 내용도 참조).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Dune의 SQL 출력 결과는 다음과 같습니다.
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![이더리움 트랜잭션 목록 스크린샷](./list_of_txn.png)
 
 이 단일 블록이 체인에 추가되면 이더리움 가상 머신(EVM)([EVM](/developers/docs/evm/))의 상태가 변경됩니다. 수십 개, 때로는 수백 개의 트랜잭션이 한 번에 검증됩니다. 이 특정 사례에서는 222개의 트랜잭션이 포함되었습니다.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 블록 12396854의 경우 총 222개의 트랜잭션 중 204개가 성공적으로 검증되었습니다.
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![성공적인 이더리움 트랜잭션 스크린샷](./successful_txn.png)
 
 트랜잭션 요청은 초당 수십 번 발생하지만 블록은 주기적으로만 추가됩니다([출처](/developers/docs/blocks/)). 작업증명(PoW) 하에서는 편차가 크긴 했지만 평균적으로 13\~15초마다 블록이 채굴되었습니다. 2022년 9월 [머지](/roadmap/merge/) 이후, 지분 증명(PoS)은 시간을 12초 슬롯으로 나누며 각 슬롯에는 최대 하나의 블록이 포함될 수 있습니다.
 
@@ -172,11 +172,11 @@ WHERE block_number = 12396854 AND success = true
 
 일일 생성된 이더리움 블록 차트(2016년 - 2021년)는 다음과 같습니다.
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![일일 이더리움 블록 생성을 보여주는 차트](./daily_blocks.png)
 
 이 기간 동안 매일 생성된 평균 블록 수는 약 5,874개입니다.
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![일일 이더리움 블록 생성을 보여주는 차트](./avg_daily_blocks.png)
 
 쿼리는 다음과 같습니다.
 
@@ -220,7 +220,7 @@ GROUP BY 1
 
 블록 가스 한도를 개념화하는 한 가지 방법은 이를 트랜잭션을 일괄 처리할 수 있는 사용 가능한 블록 공간의 <strong>공급</strong>으로 생각하는 것입니다. 블록 가스 한도는 2016년부터 현재까지 조회하고 시각화할 수 있습니다.
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![시간에 따른 평균 이더리움 가스 한도를 보여주는 차트](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 그리고 이더리움 체인에서 수행되는 컴퓨팅(예: 트랜잭션 전송, 스마트 컨트랙트 호출, 대체 불가능 토큰(NFT) 발행) 비용을 지불하기 위해 매일 사용되는 실제 가스가 있습니다. 이것이 사용 가능한 이더리움 블록 공간에 대한 <strong>수요</strong>입니다.
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![일일 이더리움 가스 사용량을 보여주는 차트](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ ORDER BY 1
 
 마지막으로 이더리움 체인의 일일 평균 가스 가격을 조회하고 싶을 수 있지만, 그렇게 하면 쿼리 시간이 특히 길어지므로 이더리움 재단이 트랜잭션당 지불한 평균 가스 양으로 쿼리를 필터링하겠습니다.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![이더리움 재단의 일일 가스 사용량을 보여주는 차트](./ef_daily_gas.png)
 
 수년에 걸쳐 이더리움 재단 주소로 이루어진 모든 트랜잭션에 대해 지불된 가스 가격을 볼 수 있습니다. 쿼리는 다음과 같습니다.
 

@@ -36,7 +36,7 @@ Aujourd'hui, les Argentins sont conditionnés à rechercher des dollars.
 
 Mais lorsqu'ils ne pouvaient pas s'en procurer, ils cherchaient tout ce qui y ressemblait.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Capture d'écran de Google Search Trends montrant l'Argentine comme le premier pays pour les recherches d'Ethereum DAI](./santiago2.jpeg)
 
 _[Source](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Mon propre parcours a commencé avec la technologie, en 2017. J'ai visité par h
 
 J'ai été converti. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Image de l'espace de coworking Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire - Source](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire allait devenir la pépinière de nombreux projets crypto, tels que [Ope
 
 Mais ce ne seraient là que quelques-uns des nombreux projets nés et développés en Argentine.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Collage de logos de projets crypto argentins](./santiago4.jpeg)
 
 Et pas seulement des projets.
 
@@ -68,13 +68,13 @@ On trouve des bâtisseurs argentins partout dans le Web3. Si vous travaillez dan
 
 Nous ne nous contentons pas d'utiliser la crypto — nous la construisons.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Liste de projets crypto argentins](./santiago5.jpeg)
 
 Saviez-vous que l'Argentine compte 2,8 fois plus de bâtisseurs Web3 actifs que les États-Unis, proportionnellement au nombre total de développeurs ?
 
 Et ce ne sont que ceux qui déclarent eux-mêmes leur emplacement.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Taux de développeurs Web3 par pays](./santiago6.jpeg)
 
 _Sources : [Electric Capital Developer Report](https://www.developerreport.com/), [GitHub Innovation Graph](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ Il n'est pas étonnant que cela ait conduit à de nombreux événements marquant
 
 Peu de gens savent qu'un langage de contrat intelligent, le prédécesseur de Vyper, a été retiré de la circulation suite à un audit réalisé depuis une maison en Argentine.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Capture d'écran d'un tweet de Vitalik Buterin à propos du langage Serpent](./santiago7.jpeg)
 
 _[Source](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ Nous, les Argentins, sommes passionnés par notre pays et notre culture. Et nous
 
 (oui, on peut lire « Devcon BA 2020 » sur les t-shirts ci-dessous)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Photo de bâtisseurs argentins portant des t-shirts Devcon BA 2020](./santiago9.jpeg)
 
 _[Source](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ Pour moi et de nombreux autres bâtisseurs, avoir Devconnect ici est un rêve de
 
 Non seulement parce que cela montre l'engagement d'Ethereum envers la décentralisation, mais aussi parce que nous pouvons montrer au monde de quoi nous sommes capables.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Vue aérienne de Buenos Aires issue de la couverture de Devconnect](./santiago10.jpeg)
 
 _[Source](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-collectibles.json",
-  "generatedAt": "2026-09-30T18:07:58.622Z",
-  "rootHash": "4e6f812ec36d",
+  "generatedAt": "2026-12-01T04:21:39.026Z",
+  "rootHash": "0a165e704a3e",
   "tree": {
-    "contentHash": "add9f33cf991",
-    "anchorHash": "f9d75714a6c6",
+    "contentHash": "f788a78ca161",
+    "anchorHash": "a9625fcc7dea",
     "children": {
       "page-collectibles-already-desc": {
         "contentHash": "14ad5df25dd5",
@@ -53,18 +53,6 @@
       },
       "page-collectibles-code-content-developer-title": {
         "contentHash": "3fb7b39416f1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-1pr": {
-        "contentHash": "0454aab00103",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-desc": {
-        "contentHash": "30bbed4594bc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-title": {
-        "contentHash": "7afd89be66e1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-collectibles-code-content-instructions-1": {
@@ -139,10 +127,6 @@
       },
       "page-collectibles-hero-header": {
         "contentHash": "bd16f9725e02",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-hero-title": {
-        "contentHash": "185d8ef0ae5e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-collectibles-how-step1-desc": {
@@ -321,9 +305,6 @@
       "page-collectibles-code-content-developer-5pr",
       "page-collectibles-code-content-developer-desc",
       "page-collectibles-code-content-developer-title",
-      "page-collectibles-code-content-gitpoap-1pr",
-      "page-collectibles-code-content-gitpoap-desc",
-      "page-collectibles-code-content-gitpoap-title",
       "page-collectibles-code-content-instructions-1",
       "page-collectibles-code-content-instructions-2",
       "page-collectibles-code-content-instructions-3",
@@ -339,7 +320,6 @@
       "page-collectibles-get-started",
       "page-collectibles-hero-description",
       "page-collectibles-hero-header",
-      "page-collectibles-hero-title",
       "page-collectibles-how-step1-desc",
       "page-collectibles-how-step1-title",
       "page-collectibles-how-step2-desc",
@@ -373,5 +353,5 @@
       "page-collectibles-translations-title"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

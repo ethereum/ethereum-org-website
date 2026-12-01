@@ -1,11 +1,12 @@
 {
   "name": "ethereum-org-website",
-  "version": "11.39.0",
+  "version": "11.40.0",
   "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "dev:webpack": "next dev --webpack",
+    "prebuild": "pnpm agent-md",
     "build": "next build",
     "build:webpack": "next build --webpack",
     "start": "next start",
@@ -30,6 +31,7 @@
     "lint:md:fix": "markdownlint-cli2 --fix \"public/content/**/*.md\" \"!public/content/translations/**\"",
     "intl:estimate": "MODE=estimate tsx ./src/scripts/intl-pipeline/estimate.ts",
     "intl:identity-sweep": "tsx ./src/scripts/intl-pipeline/identity-sweep.ts",
+    "agent-md": "tsx src/scripts/agent-markdown.ts",
     "update-tutorials": "tsx src/scripts/update-tutorials-list.ts",
     "sync-upgrades": "tsx src/scripts/sync-upgrades/main.ts",
     "prepare": "husky",
@@ -46,7 +48,8 @@
     "trigger:deploy": "trigger deploy --env-file src/data-layer/.env.local",
     "typesense:promote": "tsx src/scripts/typesense/promote.ts",
     "typesense:curate": "tsx src/scripts/typesense/curate.ts",
-    "typesense:localize-curation": "tsx src/scripts/typesense/localize-curation.ts"
+    "typesense:localize-curation": "tsx src/scripts/typesense/localize-curation.ts",
+    "indexnow:submit": "node netlify/plugins/indexnow/cli.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1115.0",

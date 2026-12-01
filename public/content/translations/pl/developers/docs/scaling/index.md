@@ -100,14 +100,14 @@ _Uwaga: wyjaśnienie w filmie używa terminu "warstwa 2" w odniesieniu do wszyst
 ## Dalsza lektura {#further-reading}
 
 - [Mapa drogowa Ethereum skoncentrowana na rollupach](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698) _Vitalik Buterin_
-- [Aktualne analizy rozwiązań skalujących warstwy 2 dla Ethereum](https://www.l2beat.com/)
+- [Aktualne analizy rozwiązań skalujących warstwy 2 dla Ethereum](https://ethbeat.org/)
 - [Ocena rozwiązań skalujących warstwy 2 Ethereum: ramy porównawcze](https://medium.com/matter-labs/evaluating-ethereum-l2-scaling-solutions-a-comparison-framework-b6b2f410f955)
 - [Niekompletny przewodnik po rollupach](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
 - [Rollupy ZK oparte na Ethereum: światowi liderzy](https://hackmd.io/@canti/rkUT0BD8K)
 - [Optymistyczne rollupy a rollupy ZK](https://limechain.tech/blog/optimistic-rollups-vs-zk-rollups/)
 - [Dlaczego rollupy i shardy danych są jedynym zrównoważonym rozwiązaniem dla wysokiej skalowalności](https://polynya.medium.com/why-rollups-data-shards-are-the-only-sustainable-solution-for-high-scalability-c9aabd6fbb48)
 - [Jakie warstwy 3 mają sens?](https://vitalik.eth.limo/general/2022/09/17/layer_3.html)
-- [Dostępność danych, czyli: jak rollupy przestały się martwiować i pokochały Ethereum](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Dostępność danych, czyli: jak rollupy przestały się martwiować i pokochały Ethereum](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [Praktyczny przewodnik po rollupach Ethereum](https://web.archive.org/web/20241108192208/https://research.2077.xyz/the-practical-guide-to-ethereum-rollups)
 
 _Znasz zasób społeczności, który Ci pomógł? Edytuj tę stronę i dodaj go!_

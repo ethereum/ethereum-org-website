@@ -23,10 +23,11 @@ sidebarDepth: 3
 
 - [Blockchair](https://blockchair.com/ethereum) - 注重隱私的以太坊瀏覽器。也可用於排序和過濾（記憶體池）資料。提供西班牙文、法文、義大利文、荷蘭文、葡萄牙文、俄文、中文和波斯文版本
 - [Chainlens](https://www.chainlens.com/)
-- [DexGuru Block Explorer](https://ethereum.dex.guru/)
+- [DexGuru 區塊鏈瀏覽器](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
-- [Etherscan](https://etherscan.io/) - 亦提供中文、韓文、俄文和日文版本
-- [Ethplorer](https://ethplorer.io/) - 專注於代幣的區塊鏈瀏覽器。亦提供中文、西班牙文、法文、土耳其文、俄文、韓文和越南文版本
+- [Etherscan](https://etherscan.io/) - 也提供中文、韓文、俄文和日文版本
+- [Ethplorer](https://ethplorer.io/) - 專注於代幣的區塊鏈瀏覽器。也提供中文、西班牙文、法文、土耳其文、俄文、韓文和越南文版本
+- [Ethscanner](https://ethscanner.io/) - 由 Routescan 提供。將已驗證的合約貢獻給 Verifier Alliance 的開放資料集，並顯示跨鏈交易
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -79,22 +80,22 @@ sidebarDepth: 3
 **標準資料**
 
 - 交易雜湊值 - 提交交易時產生的雜湊
-- 狀態 - 指示交易是待處理、失敗還是成功
+- 狀態 - 指示交易是處於待處理、失敗還是成功狀態
 - 區塊 - 包含該交易的區塊
 - 時間戳記 - 交易被包含在驗證者提出的區塊中的時間
-- 發送方 (From) - 提交交易的帳戶地址
-- 接收方 (To) - 交易互動的接收者或智能合約地址
+- 發送方 - 提交交易的帳戶地址
+- 接收方 - 交易互動的接收方或智能合約的地址
 - 轉移的代幣 - 作為交易一部分被轉移的代幣清單
 - 價值 - 正在轉移的 ETH 總價值
-- 交易手續費 - 支付給驗證者以處理交易的金額（由 Gas 價格 \* 已用燃料計算得出）
+- 交易手續費 - 為交易支付的總費用（由 Gas 價格\*已用燃料計算得出）。基礎費用部分會被銷毀，只有優先費（小費）會歸驗證者所有
 
 **進階資料**
 
 - Gas 限制 - 此交易可消耗的最大燃料單位數
 - 已用燃料 - 交易實際消耗的燃料單位數
 - Gas 價格 - 每個燃料單位設定的價格
-- 隨機數 - `from` 地址的交易編號（請記住，這是從 0 開始的，因此隨機數為 `100` 實際上會是此帳戶提交的第 101 筆交易）
-- 輸入資料 - 交易所需要的任何額外資訊
+- 隨機數 - `from` 地址的交易編號（請記住，這是從 0 開始的，因此隨機數為 `100` 實際上是該帳戶提交的第 101 筆交易）
+- 輸入資料 - 交易所需的任何額外資訊
 
 ### 帳戶 {#accounts}
 

@@ -52,6 +52,13 @@ export const smartAccountsCourse: Course = {
           options: ["everything", "small", "nothing"],
           correct: ["nothing"],
         },
+        {
+          id: "can",
+          type: "choice",
+          options: ["undo", "limit", "gas", "recover"],
+          correct: ["limit", "recover"],
+          multi: true,
+        },
         { id: "takeaway", type: "concept", paragraphs: 1, takeaway: true },
       ],
     },
@@ -203,6 +210,18 @@ export const smartAccountsCourse: Course = {
       source: "/roadmap/pectra/7702/#best-practices",
       type: "choice",
       options: ["app", "familiar", "wallet"],
+    },
+    {
+      id: "tokens",
+      source: "/developers/docs/accounts/#key-differences",
+      type: "choice",
+      options: ["itself", "helper", "validators"],
+    },
+    {
+      id: "setup",
+      source: "/roadmap/pectra/7702/#abstract",
+      type: "choice",
+      options: ["delegate", "smart", "wallet"],
     },
   ],
 }

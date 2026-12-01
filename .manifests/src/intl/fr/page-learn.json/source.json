@@ -1,18 +1,14 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-learn.json",
-  "generatedAt": "2026-09-30T18:09:18.072Z",
-  "rootHash": "94791a737545",
+  "generatedAt": "2026-12-01T04:25:24.530Z",
+  "rootHash": "dea78f23e2b4",
   "tree": {
-    "contentHash": "06a4ed9e1662",
-    "anchorHash": "630346a9ebc3",
+    "contentHash": "a3872b18531b",
+    "anchorHash": "52bb58e2682b",
     "children": {
       "about-ethereum-video-series": {
         "contentHash": "5560b6bc4617",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "toc-learn-hub": {
-        "contentHash": "22ea313b228a",
         "anchorHash": "e3b0c44298fc"
       },
       "toc-what-is-crypto-ethereum": {
@@ -31,8 +27,8 @@
         "contentHash": "060d957bd9bc",
         "anchorHash": "e3b0c44298fc"
       },
-      "toc-learn-about-the-ethereum-community": {
-        "contentHash": "9fab0fa97e16",
+      "toc-reference-and-resources": {
+        "contentHash": "05cbd8bca8fa",
         "anchorHash": "e3b0c44298fc"
       },
       "toc-books-and-podcasts": {
@@ -65,14 +61,6 @@
       },
       "what-is-ethereum-card-title": {
         "contentHash": "ac6e184ddd15",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "what-is-ethereum-card-description": {
-        "contentHash": "3aa8228098e2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "what-is-ethereum-card-image-alt": {
-        "contentHash": "39e9453ad285",
         "anchorHash": "e3b0c44298fc"
       },
       "understand-ethereum-card-description": {
@@ -117,18 +105,6 @@
       },
       "ethereum-vs-bitcoin-cta": {
         "contentHash": "52a36b735d33",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-history-card-title": {
-        "contentHash": "9e9bbf154f04",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-history-card-description": {
-        "contentHash": "e8918fd76617",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-history-cta": {
-        "contentHash": "11b3a8a587ef",
         "anchorHash": "e3b0c44298fc"
       },
       "what-is-web3-card-title": {
@@ -179,20 +155,8 @@
         "contentHash": "8e1ae6a7e72b",
         "anchorHash": "e3b0c44298fc"
       },
-      "additional-reading-what-are-smart-contracts": {
-        "contentHash": "683cbba4b58f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "additional-reading-what-is-web3": {
-        "contentHash": "f5d8be05c68e",
-        "anchorHash": "e3b0c44298fc"
-      },
       "additional-reading-ethereum-in-thirty-minutes": {
         "contentHash": "5507780c542f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "additional-reading-get-eth": {
-        "contentHash": "6c458b941781",
         "anchorHash": "e3b0c44298fc"
       },
       "how-do-i-use-ethereum-1": {
@@ -201,14 +165,6 @@
       },
       "what-is-a-wallet-card-title": {
         "contentHash": "5f491e83bc51",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "what-is-a-wallet-card-description": {
-        "contentHash": "6e04bca96fe9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "what-is-a-wallet-card-alt": {
-        "contentHash": "98ab8960a9a0",
         "anchorHash": "e3b0c44298fc"
       },
       "find-a-wallet-card-title": {
@@ -259,32 +215,8 @@
         "contentHash": "b31ed2645860",
         "anchorHash": "e3b0c44298fc"
       },
-      "ethereum-networks-card-title": {
-        "contentHash": "52281e65571f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-networks-card-description": {
-        "contentHash": "b07e2207894d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-networks-card-button": {
-        "contentHash": "0a4a2fdf9be7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "things-to-consider-banner-title": {
-        "contentHash": "865909ee5a9e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "things-to-consider-banner-1": {
-        "contentHash": "c236225e0c11",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "things-to-consider-banner-2": {
-        "contentHash": "c2869c1e3659",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "things-to-consider-banner-layer-2": {
-        "contentHash": "33a83196e94f",
+      "get-started-link": {
+        "contentHash": "a7a708372cab",
         "anchorHash": "e3b0c44298fc"
       },
       "additional-reading-more-on-using-ethereum": {
@@ -307,64 +239,16 @@
         "contentHash": "eb759566d397",
         "anchorHash": "e3b0c44298fc"
       },
+      "additional-reading-bridges": {
+        "contentHash": "b0e70485eb5c",
+        "anchorHash": "e3b0c44298fc"
+      },
       "additional-reading-support": {
         "contentHash": "111d5a875726",
         "anchorHash": "e3b0c44298fc"
       },
-      "additional-reading-layer-2": {
-        "contentHash": "c4dff0c7ed41",
-        "anchorHash": "e3b0c44298fc"
-      },
       "what-is-ethereum-used-for-1": {
         "contentHash": "eb79a232db24",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "defi-card-title": {
-        "contentHash": "6143770ec287",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "defi-card-description": {
-        "contentHash": "7660f91ea032",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "defi-card-button": {
-        "contentHash": "55320059ff29",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "stablecoins-card-title": {
-        "contentHash": "2d46a862ce8b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "stablecoins-card-description": {
-        "contentHash": "c413c0736bb1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "stablecoins-card-button": {
-        "contentHash": "c9772c2b4378",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nft-card-title": {
-        "contentHash": "132d548bd673",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nft-card-description": {
-        "contentHash": "fd44db40f49a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nft-card-button": {
-        "contentHash": "7ef5f87b1312",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "dao-card-title": {
-        "contentHash": "96b9b0c7e7d7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "dao-card-description": {
-        "contentHash": "60952ae7ce57",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "dao-card-button": {
-        "contentHash": "be778c2c3c1d",
         "anchorHash": "e3b0c44298fc"
       },
       "explore-use-cases-card-title": {
@@ -403,6 +287,46 @@
         "contentHash": "70df0a6c0eea",
         "anchorHash": "e3b0c44298fc"
       },
+      "reference-and-resources-description": {
+        "contentHash": "4ba4734e4b93",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "what-are-apps-card-title": {
+        "contentHash": "58a0b40a99da",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "what-are-apps-card-description": {
+        "contentHash": "c92c3b4ad0a8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "what-are-apps-cta": {
+        "contentHash": "2b8128515732",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "glossary-card-title": {
+        "contentHash": "e4c68a9413a8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "glossary-card-description": {
+        "contentHash": "c49a1716561d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "glossary-cta": {
+        "contentHash": "b36a65bb4e8d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "resources-card-title": {
+        "contentHash": "5ad3134e1fd7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "resources-card-description": {
+        "contentHash": "3eada2197237",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "resources-cta": {
+        "contentHash": "09a28a834d47",
+        "anchorHash": "e3b0c44298fc"
+      },
       "privacy-card-title": {
         "contentHash": "d452cb414fe3",
         "anchorHash": "e3b0c44298fc"
@@ -417,14 +341,6 @@
       },
       "energy-consumption-card-title": {
         "contentHash": "f794597f5b8f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "energy-consumption-card-description": {
-        "contentHash": "4bfaaf808a45",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "energy-consumption-card-button": {
-        "contentHash": "a46f5a1f5064",
         "anchorHash": "e3b0c44298fc"
       },
       "ethereum-upgrades-card-title": {
@@ -467,52 +383,12 @@
         "contentHash": "f62f79756117",
         "anchorHash": "e3b0c44298fc"
       },
-      "more-on-ethereum-protocol-nodes-and-clients": {
-        "contentHash": "d1eb519a3432",
+      "more-on-ethereum-protocol-zero-knowledge-proofs": {
+        "contentHash": "ae5bb240b17e",
         "anchorHash": "e3b0c44298fc"
       },
-      "ethereum-community-description": {
-        "contentHash": "14f0ae9cfc55",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "community-hub-card-title": {
-        "contentHash": "c2f9c96f91b7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "community-hub-card-description": {
-        "contentHash": "49a79a9fe43c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "community-hub-card-alt": {
-        "contentHash": "dfa679df2124",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "community-hub-card-button": {
-        "contentHash": "6fac593fa3c3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "get-involved-card-title": {
-        "contentHash": "759088733728",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "get-involved-card-description": {
-        "contentHash": "aa5233a88a5e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "get-involved-cta": {
-        "contentHash": "c700aff4eddd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "online-communities-card-title": {
-        "contentHash": "639f07268b31",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "online-communities-card-description": {
-        "contentHash": "1d9d579eba12",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "online-communities-card-button": {
-        "contentHash": "9ee9a4e1de2e",
+      "more-on-ethereum-protocol-run-a-node": {
+        "contentHash": "40fbade57ccb",
         "anchorHash": "e3b0c44298fc"
       },
       "books-about-ethereum": {
@@ -614,12 +490,11 @@
     },
     "childrenOrder": [
       "about-ethereum-video-series",
-      "toc-learn-hub",
       "toc-what-is-crypto-ethereum",
       "toc-how-do-i-use-ethereum",
       "toc-what-is-ethereum-used-for",
       "toc-go-deeper",
-      "toc-learn-about-the-ethereum-community",
+      "toc-reference-and-resources",
       "toc-books-and-podcasts",
       "hero-header",
       "hero-subtitle",
@@ -628,8 +503,6 @@
       "what-is-crypto-2-before-link",
       "what-is-crypto-2-after-link",
       "what-is-ethereum-card-title",
-      "what-is-ethereum-card-description",
-      "what-is-ethereum-card-image-alt",
       "understand-ethereum-card-description",
       "understand-ethereum-cta",
       "ethereum-network-card-title",
@@ -641,9 +514,6 @@
       "ethereum-vs-bitcoin-card-title",
       "ethereum-vs-bitcoin-card-description",
       "ethereum-vs-bitcoin-cta",
-      "ethereum-history-card-title",
-      "ethereum-history-card-description",
-      "ethereum-history-cta",
       "what-is-web3-card-title",
       "what-is-web3-card-description",
       "what-is-web3-cta",
@@ -656,14 +526,9 @@
       "values-hub-desc",
       "guides-hub-desc",
       "quiz-hub-desc",
-      "additional-reading-what-are-smart-contracts",
-      "additional-reading-what-is-web3",
       "additional-reading-ethereum-in-thirty-minutes",
-      "additional-reading-get-eth",
       "how-do-i-use-ethereum-1",
       "what-is-a-wallet-card-title",
-      "what-is-a-wallet-card-description",
-      "what-is-a-wallet-card-alt",
       "find-a-wallet-card-title",
       "find-a-wallet-card-description",
       "find-a-wallet-button",
@@ -676,33 +541,15 @@
       "stories-card-title",
       "stories-card-description",
       "stories-cta",
-      "ethereum-networks-card-title",
-      "ethereum-networks-card-description",
-      "ethereum-networks-card-button",
-      "things-to-consider-banner-title",
-      "things-to-consider-banner-1",
-      "things-to-consider-banner-2",
-      "things-to-consider-banner-layer-2",
+      "get-started-link",
       "additional-reading-more-on-using-ethereum",
       "additional-reading-how-to-create-an-ethereum-account",
       "additional-reading-how-to-use-a-wallet",
       "additional-reading-security",
       "additional-reading-gas",
+      "additional-reading-bridges",
       "additional-reading-support",
-      "additional-reading-layer-2",
       "what-is-ethereum-used-for-1",
-      "defi-card-title",
-      "defi-card-description",
-      "defi-card-button",
-      "stablecoins-card-title",
-      "stablecoins-card-description",
-      "stablecoins-card-button",
-      "nft-card-title",
-      "nft-card-description",
-      "nft-card-button",
-      "dao-card-title",
-      "dao-card-description",
-      "dao-card-button",
       "explore-use-cases-card-title",
       "explore-use-cases-card-description",
       "explore-use-cases-cta",
@@ -712,12 +559,20 @@
       "more-on-ethereum-history",
       "keep-learning-title",
       "go-deeper-description",
+      "reference-and-resources-description",
+      "what-are-apps-card-title",
+      "what-are-apps-card-description",
+      "what-are-apps-cta",
+      "glossary-card-title",
+      "glossary-card-description",
+      "glossary-cta",
+      "resources-card-title",
+      "resources-card-description",
+      "resources-cta",
       "privacy-card-title",
       "privacy-card-description",
       "privacy-card-button",
       "energy-consumption-card-title",
-      "energy-consumption-card-description",
-      "energy-consumption-card-button",
       "ethereum-upgrades-card-title",
       "ethereum-upgrades-card-description",
       "ethereum-upgrades-card-button",
@@ -728,18 +583,8 @@
       "more-on-ethereum-protocol-ethereum-for-developers",
       "more-on-ethereum-protocol-consensus",
       "more-on-ethereum-protocol-evm",
-      "more-on-ethereum-protocol-nodes-and-clients",
-      "ethereum-community-description",
-      "community-hub-card-title",
-      "community-hub-card-description",
-      "community-hub-card-alt",
-      "community-hub-card-button",
-      "get-involved-card-title",
-      "get-involved-card-description",
-      "get-involved-cta",
-      "online-communities-card-title",
-      "online-communities-card-description",
-      "online-communities-card-button",
+      "more-on-ethereum-protocol-zero-knowledge-proofs",
+      "more-on-ethereum-protocol-run-a-node",
       "books-about-ethereum",
       "proof-of-stake-title",
       "proof-of-stake-description",
@@ -766,5 +611,5 @@
       "the-daily-gwei-description"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

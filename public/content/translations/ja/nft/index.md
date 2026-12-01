@@ -1,7 +1,7 @@
 ---
 title: "非代替性トークン (NFT)"
 metaTitle: "NFTとは？ | メリットと用途"
-description: "イーサリアム上のNFTの概要"
+description: "NFTとは？イーサリアム上で非代替性トークン（NFT）がデジタルアート、収集品、チケットなどの所有権をどのように証明するのか、そしてそれらを安全に使用する方法について学びましょう。"
 lang: ja
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ NFTは、以下を含む多くの用途で使用されています。
 
 ethereum.orgでは、**NFTは、人々が私たちのGitHubリポジトリに有意義な貢献をしたこと**（ウェブサイトのプログラミング、記事の執筆や修正など）、コンテンツを翻訳したこと、またはコミュニティコールに参加したことを証明するために使用されており、独自のNFTドメイン名も持っています。ethereum.orgに貢献すると、[POAP](/glossary/#poap) NFTを請求できます。一部の暗号資産ミートアップでは、POAPをチケットとして使用しています。[貢献についての詳細](/contributing/#poap)。また、[ethereum.orgの収集品](/collectibles/)ページで、コミュニティの達成を示すNFTを見ることもできます。
 
-![ethereum.org POAP](./poap.png)
+![ethereum.orgのPOAP](./poap.png)
 
 このウェブサイトには、NFTを利用した代替ドメイン名である**ethereum.eth**もあります。私たちの`.org`アドレスはドメインネームシステム（DNS）プロバイダーによって中央集権的に管理されていますが、ethereum`.eth`はEthereum Name Service（ENS）を通じてイーサリアム上に登録されています。そして、それは私たちが所有し、管理しています。[私たちのENSレコードを確認する](https://app.ens.domains/name/ethereum.eth)
 

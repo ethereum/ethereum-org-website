@@ -1,7 +1,7 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: "Fusaka protokol güncellemesi hakkında bilgi edinin"
+description: "Fusaka 3 Aralık 2025'te yayına girdi. Daha ucuz katman 2 işlemleri için blob'ları ölçeklendiren PeerDAS da dahil olmak üzere, bu Ethereum güncellemesinin neleri değiştirdiğini öğrenin."
 lang: tr
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -53,7 +53,7 @@ Yalnızca blob parametreli çatallanmalar, gaz limiti gibi diğer yapılandırma
 
 Blob'lar Dencun güncellemesinde ağa ilk eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı ve Fusaka'dan sonra, artık bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Blok başına ortalama blob sayısını ve güncellemelerle artan hedefleri gösteren grafik](./average-blob-count-per-block.webp)
 
 Grafik kaynağı: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

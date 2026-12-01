@@ -29,7 +29,7 @@ Chytré kontrakty na Ethereu jsou jako veřejná API, takže kdokoli může s ko
 
 ### Kratší vývojový cyklus {#shorter-development-cycle}
 
-Skládatelnost snižuje množství práce, kterou musí vývojáři odvést při vytváření [dapp](/apps/#what-are-dapps). [Jak říká Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) „Open source znamená, že každý problém se musí vyřešit jen jednou.“
+Skládatelnost snižuje množství práce, kterou musí vývojáři odvést při vytváření [dapp](/what-are-apps/). [Jak říká Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) „Open source znamená, že každý problém se musí vyřešit jen jednou.“
 
 Pokud existuje chytrý kontrakt, který řeší jeden problém, ostatní vývojáři jej mohou znovu použít, takže nemusí řešit stejný problém. Tímto způsobem mohou vývojáři vzít stávající softwarové knihovny a přidat další funkce k vytvoření nových dapp.
 
@@ -62,10 +62,6 @@ Budování systémů správy na míru pro [DAO](/dao/) může být drahé a čas
 ### Správa identit {#identity-management}
 
 Místo budování vlastního autentizačního systému nebo spoléhání se na centralizované poskytovatele můžete integrovat nástroje pro decentralizovanou identitu (DID) ke správě autentizace uživatelů. Příkladem je [SpruceID](https://www.spruceid.com/), open-source sada nástrojů, která nabízí funkci „Přihlásit se pomocí Etherea“ (Sign in with Ethereum), jež uživatelům umožňuje autentizovat identity pomocí ethereové peněženky.
-
-## Související návody {#related-tutorials}
-
-- [Nastartujte vývoj frontendu vaší dapp pomocí create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Přehled toho, jak používat create-eth-app k vytváření aplikací s populárními chytrými kontrakty v základu._
 
 ## Další čtení {#further-reading}
 

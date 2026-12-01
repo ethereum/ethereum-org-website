@@ -65,13 +65,13 @@ Bu, Etherscan'ın işlem sayfasında sağlananla aynı bilgileri verecektir. Kar
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscan işlem gezgini görünümünün ekran görüntüsü](./etherscan_view.png)
 
 [Blockscout'ta EF'nin sözleşme sayfası.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Bir Dune sorgu panosunun ekran görüntüsü](./dune_view.png)
 
 Kontrol panelini [burada](https://dune.com/paulapivat/Learn-Ethereum) bulabilirsiniz. Sorguyu görmek için tabloya tıklayın (ayrıca yukarıya bakın).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 İşte Dune'daki SQL çıktısı:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Bir Ethereum işlemleri listesinin ekran görüntüsü](./list_of_txn.png)
 
 Zincire eklenen bu tek blok, Ethereum Sanal Makinesi'nin ([EVM](/developers/docs/evm/)) durumunu değiştirir. Bazen düzinelerce, bazen yüzlerce işlem aynı anda doğrulanır. Bu özel durumda, 222 işlem dahil edildi.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 12396854 numaralı blok için, toplam 222 işlemden 204'ü başarıyla doğrulandı:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Başarılı bir Ethereum işleminin ekran görüntüsü](./successful_txn.png)
 
 İşlem istekleri saniyede düzinelerce kez gerçekleşir, ancak bloklar yalnızca periyodik olarak eklenir ([kaynak](/developers/docs/blocks/)). İş Kanıtı (PoW) altında, bir blok ortalama olarak her 13 ila 15 saniyede bir, çok fazla varyasyonla çıkarılıyordu. Eylül 2022'deki [Birleşme](/roadmap/merge/)'den bu yana, Hisse Kanıtı (PoS) zamanı 12 saniyelik slot'lara böler ve her slot en fazla bir bloğa sahip olabilir.
 
@@ -172,11 +172,11 @@ Yani bugün günde en fazla 86400 / 12 = 7200 blok olabilir. Uygulamada biraz da
 
 Günlük üretilen Ethereum blokları grafiği (2016 - 2021) şöyledir:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Günlük Ethereum blok üretimini gösteren grafik](./daily_blocks.png)
 
 Bu zaman diliminde günlük üretilen ortalama blok sayısı ~5.874'tür:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Günlük Ethereum blok üretimini gösteren grafik](./avg_daily_blocks.png)
 
 Sorgular şunlardır:
 
@@ -220,7 +220,7 @@ Blokların boyutu sınırlıdır. Her bloğun bir gaz limiti vardır ve [EIP-155
 
 Blok gaz limitini kavramsallaştırmanın bir yolu, onu işlemleri gruplamak için mevcut blok alanının **arzı** olarak düşünmektir. Blok gaz limiti 2016'dan günümüze kadar sorgulanabilir ve görselleştirilebilir:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Zaman içinde ortalama Ethereum gaz limitini gösteren grafik](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 Bir de Ethereum zincirinde yapılan hesaplamalar (yani işlem gönderme, akıllı sözleşme çağırma, bir NFT basımı) için ödeme yapmak üzere günlük olarak kullanılan gerçek gaz vardır. Bu, mevcut Ethereum blok alanı için **taleptir**:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Günlük kullanılan Ethereum gazını gösteren grafik](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ Bu nedenle, mevcut arz göz önüne alındığında, gaz fiyatlarını Ethereum 
 
 Son olarak, Ethereum zinciri için ortalama günlük gaz fiyatlarını sorgulamak isteyebiliriz, ancak bunu yapmak özellikle uzun bir sorgu süresine neden olacaktır, bu nedenle sorgumuzu Ethereum Vakfı tarafından işlem başına ödenen ortalama gaz miktarına göre filtreleyeceğiz.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Ethereum Vakfı günlük gaz kullanımını gösteren grafik](./ef_daily_gas.png)
 
 Yıllar boyunca Ethereum Vakfı adresine yapılan tüm işlemler için ödenen gaz fiyatlarını görebiliriz. İşte sorgu:
 

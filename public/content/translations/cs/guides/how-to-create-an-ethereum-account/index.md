@@ -1,7 +1,7 @@
 ---
 title: "Jak si vytvořit účet na Ethereu"
 metaTitle: "Jak si „vytvořit“ účet na Ethereu"
-description: "Průvodce krok za krokem k vytvoření účtu na Ethereu pomocí peněženky."
+description: "Průvodce krok za krokem k vytvoření účtu na Ethereu: vyberte si peněženku, bezpečně si zálohujte svou obnovovací frázi a získejte svou první adresu na Ethereu."
 lang: cs
 ---
 
@@ -20,7 +20,7 @@ Peněženka je aplikace, která vám pomáhá spravovat váš účet na Ethereu.
 
 Pokud jste nováčci, můžete na stránce „najít peněženku“ vybrat filtr „Nováček v kryptu“, abyste našli peněženky, které by měly obsahovat všechny potřebné funkce vhodné pro začátečníky.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Výběr filtru na stránce „najít peněženku“](./wallet-box.png)
 
 K dispozici jsou také další filtry profilů, které vyhoví vašim potřebám. Toto jsou příklady běžně používaných peněženek – než začnete důvěřovat jakémukoli softwaru, měli byste si udělat vlastní průzkum.
 

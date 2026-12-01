@@ -35,6 +35,7 @@ export const sendingCourse: Course = {
         {
           id: "predict",
           type: "choice",
+          predict: true,
           options: ["fails", "waits", "less"],
           correct: ["waits"],
         },
@@ -79,6 +80,7 @@ export const sendingCourse: Course = {
         {
           id: "predict",
           type: "choice",
+          predict: true,
           options: ["both", "fee", "nothing"],
           correct: ["fee"],
         },
@@ -189,6 +191,18 @@ export const sendingCourse: Course = {
         "/developers/docs/data-and-analytics/block-explorers/#transactions",
       type: "choice",
       options: ["fee", "value", "status"],
+    },
+    {
+      id: "helper",
+      source: "/roadmap/account-abstraction/#better-user-experience",
+      type: "choice",
+      options: ["eth", "other", "none"],
+    },
+    {
+      id: "tipped",
+      source: "/developers/docs/gas/#priority-fee",
+      type: "choice",
+      options: ["sooner", "receive", "safer"],
     },
   ],
 }

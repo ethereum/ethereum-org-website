@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone adalah dompet perangkat keras sumber terbuka. Ini berpasangan dengan dompet perangkat lunak seperti MetaMask dan Rabby untuk menandatangani transaksi secara luring.",
   "wallet-railway-wallet-description": "Railway Wallet adalah dompet berfokus pada privasi yang mengintegrasikan protokol Railgun di Ethereum dan rantai EVM lainnya, untuk transfer privat dan akses privat ke keuangan terdesentralisasi (DeFi).",
-  "wallet-ready-wallet-description": "Ready, sebelumnya Argent, adalah dompet akun pintar kustodian mandiri untuk Starknet, tersedia di seluler dan peramban. Aplikasi seluler menggunakan penjaga (guardians) untuk pemulihan akun alih-alih frasa benih.",
+  "wallet-ready-wallet-description": "Ready X, sebelumnya Ready Wallet dan Argent X, adalah dompet akun pintar kustodian mandiri untuk Starknet, tersedia di perangkat seluler dan peramban. Aplikasi selulernya menggunakan penjaga untuk pemulihan akun alih-alih frasa benih.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet adalah dompet kustodian mandiri untuk jaringan EVM, termasuk jaringan lapisan 2, dengan dukungan token yang tidak dapat dipertukarkan (NFT), tersedia sebagai ekstensi peramban dan sebagai aplikasi iOS dan Android.",
   "wallet-frame-description": "Frame adalah dompet Ethereum berfokus pada privasi yang berjalan secara native di macOS, Windows, dan Linux.",
   "wallet-metamask-description": "MetaMask adalah dompet kustodian mandiri yang tersedia sebagai ekstensi peramban dan aplikasi seluler, digunakan untuk menyimpan aset dan terhubung ke aplikasi Ethereum.",

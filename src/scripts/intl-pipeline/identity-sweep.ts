@@ -128,7 +128,12 @@ async function main() {
       { MANIFESTS_DIR },
       { config, getExcludedReason },
       { buildSectionList, extractJsonSections, extractSections },
-      { extractCodeFencesOnly, restoreCodeBlocksStrict },
+      {
+        extractCodeFencesOnly,
+        liftSectionProse,
+        restoreCodeBlocksStrict,
+        restoreSectionProse,
+      },
     ] = await Promise.all([
       import("./pipeline"),
       import("./lib/llm/manifest-adapter"),
@@ -149,27 +154,40 @@ async function main() {
       type: "markdown" | "json"
     ) => {
       const extract = type === "json" ? extractJsonSections : extractSections
-      const lifted = new Map<string, ReturnType<typeof extractCodeFencesOnly>>()
+      const lifted = new Map<
+        string,
+        ReturnType<typeof extractCodeFencesOnly> & {
+          spans: string[]
+          images: string[]
+        }
+      >()
       const ids = getLlmSectionIds(englishA, englishB, type)
       for (const s of buildSectionList(
         extract(englishB),
         extract(localeA),
         ids,
         type
-      ))
-        if (s.action === "TRANSLATE")
-          lifted.set(
-            s.id,
-            type === "json"
-              ? { prose: s.content || "", blocks: [] }
-              : extractCodeFencesOnly(s.content || "")
-          )
+      )) {
+        if (s.action !== "TRANSLATE") continue
+        if (type === "json") {
+          lifted.set(s.id, {
+            prose: s.content || "",
+            blocks: [],
+            spans: [],
+            images: [],
+          })
+          continue
+        }
+        const fenced = extractCodeFencesOnly(s.content || "")
+        lifted.set(s.id, { ...fenced, ...liftSectionProse(fenced.prose) })
+      }
       return (id: string, fallback: string) => {
         const l = lifted.get(id)
         if (!l?.prose) return fallback
+        const prose = restoreSectionProse(l.prose, l.spans, l.images)
         return l.blocks.length
-          ? restoreCodeBlocksStrict(l.prose, l.blocks, id)
-          : l.prose
+          ? restoreCodeBlocksStrict(prose, l.blocks, id)
+          : prose
       }
     }
 

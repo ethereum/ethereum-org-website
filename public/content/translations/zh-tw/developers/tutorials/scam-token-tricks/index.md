@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### 假的 `_transfer` 函式 {#the-fake-transfer-function}
 
-使用[內部 `_transfer` 函式](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer)來進行實際轉帳是標準做法。
+使用[內部 `_transfer` 函式](/developers/tutorials/erc20-annotated-code/#transfer)來進行實際轉帳是標準做法。
 
 在 `wARB` 中，這個函式看起來幾乎是合法的：
 
@@ -235,7 +235,7 @@ ERC-20 合約應該有一個用於授權額度的 [`approve` 函式](/developers
 
 #### `mount` 函式 {#the-mount-function}
 
-雖然[標準](https://eips.ethereum.org/EIPS/eip-20)中沒有具體說明，但一般來說，建立新代幣的函式稱為 [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn)。
+雖然[標準](https://eips.ethereum.org/EIPS/eip-20)中沒有具體說明，但一般來說，建立新代幣的函式稱為 [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn)。
 
 如果我們查看 `wARB` 建構函式，我們會發現鑄造函式不知為何被重新命名為 `mount`，並且被呼叫了五次，每次鑄造初始供應量的五分之一，而不是為了效率一次鑄造全部數量。
 

@@ -1,5 +1,47 @@
 # id Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 53 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim.
+
+**Open:** `roadmap/pectra/maxeb` lacks the first FAQ entry (`{#change-luck-or-rewards}` heading and answer), also missing on dev. Slither tutorial still links `findbugs.sourceforge.net` (English moved to `spotbugs.github.io`).
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.6/10
+Scope: 15 markdown files (roadmap statelessness/privacy/merge/verkle, nodes-and-clients x3, frameworks, glossary, supply, transactions, data-structures x3, ethash), changed lines only; no JSON in this PR. Sweeps clean (U+3002, U+2060, foreign script, English leftovers). 12 diffs read.
+
+**Fixed in this branch (3 critical, #112):** long forms added where English is bare: `merge:167` `Nilai Ekstrak Maksimal (MEV)` -> `MEV`; `statelessness:29` `organisasi otonom terdesentralisasi (DAO)` -> `DAO`; `nodes-and-clients:161` `lapisan 1 (L1)` / `(lapisan 2 (L2))` -> `L1` / `(L2)`.
+
+**Open (warnings):** `lapisan 2 (L2)` / `lapisan 1 (L1)` glossary expansions kept where English writes the long form (dev had them lowercase); `(PBS)` / `(RLP)` / `(EOA)`-style parentheticals added to English long forms (`statelessness:79`); `Recursive Length Prefix (RLP)` translated at `transactions:102` but left English at `:218`; `memerlukan` -> `mewajibkan` / `diwajibkan` churn for "requires" (`transactions`, `merge`); `Miskonsepsi` -> `Kesalahpahaman` and `MBit/dtk` -> `MBit/s` churn, `1 dtk` kept in nodes-as-a-service.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.6/10
+Scope: 76 markdown pages + 20 JSON namespaces (incl. 280 dev-tools descriptions), incremental updates, changed lines; sampled all MD diffs and ~120 JSON keys.
+
+**Fixed in this branch:**
+
+- Bare-abbreviation expansions the JSON fix pass missed (known-patterns 112): `tool-tatum`, `tool-watchdata` (`Antarmuka Pemrograman Aplikasi (API)` -> `API`), `tool-swiftnodes` (`lapisan 2 (L2)-nya` -> `L2-nya`), `tool-web3-ethereum-defi` (`keuangan terdesentralisasi (DeFi)` -> `DeFi`)
+- about:L110 `menyisih` (opt out) -> `memilih keluar`; secure-development-workflow:30 `pihak ke-3` -> `pihak ketiga`
+
+**Open (warnings):**
+
+- Capitalization leak `Pustaka` mid-sentence (~20 sites in tools-descriptions), `Likuiditas` (eth-prices), `Bukti tanpa pengetahuan` capitalized mid-sentence (railgun, rsp)
+- `OperasiPengguna` (fused calque of "user operations") at 5 sites; pre-existing form on dev, English is lowercase prose
+- `dikirimkan sebagai` for "ships as" (Account Kit, GoldRush) and `mengirimkan paket Go`; `melawan percabangan privat` (against -> terhadap); `dan wajibkan` for `require` in coddy-solidity-course
+- ETHGlossary `zero-knowledge proof` = `Bukti tanpa pengetahuan`; `page-learn` `more-on-ethereum-protocol-zero-knowledge-proofs` and `glossary-card-description` use `Zero-knowledge proof`
+- `shielded-pool-term`: `Shielded pool` (glossary.json) vs `Kolam terlindung` (glossary-tooltip.json); `escrow-term` `Escrow` vs `eskro` (page-get-eth); neither term is in ETHGlossary
+- `additional-reading-bridges` uses `Bridge` where the locale uses `jembatan`
+- logging-events-smart-contracts: body moved to `kejadian`/`dikirimkan`, title/L13-15 still `peristiwa`/`dikirimkan`; anatomy still `Memancarkan kejadian`
+- `hadiah staking` (page-get-eth meta description) vs `imbalan` (#56); `mensyaratkan`/`disyaratkan` for "required" in roadmap/user-experience and bug-bounty; `kompilator` vs `kompiler` split
+
+**Notes:**
+
+- L1/L2 casing and `(l1)` expansion drops are clean. Brand/tool names stay Latin in tools-descriptions and markdown. No U+3002, U+2060 or foreign-script hits in the PR's id files. Code/comment translations in tutorials follow English.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 8.8/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: 33 values `(l1)`/`l1` uppercased; numeral order (`selama putaran {rounds}` to `selama {rounds} putaran`, `nilai {leaves}`, `sel hari {days}`, `entri {leaves} pertama`, `jejak langkah eksekusi {steps}`). Open: `memperdebatkan` (debate) for dispute.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.4/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -179,3 +221,13 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - API expanded on L21 after L9.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
+Scope: 17 developer tutorials (incremental updates), changed lines only; no page-courses.json for this locale.
+
+**Fixed in this branch:** none beyond the coordinator's (fence indentation, ai-trading-agent fence 33). Sweeps (U+3002/U+2060/foreign script, `(ABBR)` additions, brand and code-fence checks) found nothing critical.
+
+**Open / notes:**
+
+- `tags: ["lapisan 2 (L2)"]` keeps the glossary `(L2)` that English `layer 2` lacks (only the case was fixed from `(l2)`); warning.
+- `Mesin Virtual Ethereum (EVM)` in yellow-paper-evm adds `(EVM)` to an English long form; acceptable.

@@ -1,5 +1,43 @@
 # Turkish (tr) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 55 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim.
+
+**Open:** none; none of the historical client/mainnet/EHT failure modes recur in the changed lines.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.8/10
+Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 9 diffs read.
+
+**Fixed in this branch (6 critical):** #112 `Özyineli Uzunluk Öneki (RLP) kodlamasıdır` -> `RLP kodlamasıdır` (`patricia:221`); `katman 1 (L1)` / `(katman 2 (L2))` -> `L1` / `(L2)` (`nodes-and-clients:161`); `merkeziyetsiz uygulamalarının (dapp)` -> `dapp'lerinin` (`nodes-as-a-service:59`); `(DAO)` (`privacy:122`, `statelessness:29`). Glossary: `ücret bahşişlerine` -> `öncelik ücretlerine` (`merge:167`, glossary tip = öncelik ücreti).
+
+**Open (warnings):** `katman 2 (L2)` kept where English says the long form; `(PBS)` added to English long form (`statelessness:68,91`); mid-sentence `Gaz`, `Blokzincir`, `Cüzdanlar`, `Protokol` capitalized (`transactions:152`, `run-a-node:68,463`, `verkle-trees:21`); `bahşiş` still on unchanged lines `merge:70,74`.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.8/10
+Scope: 73 markdown pages + 19 JSON namespaces, mostly small incremental updates (dev-tools descriptions not in this list). Sampled ~25 markdown diffs and ~90 changed JSON keys; scripted sweeps (U+3002, U+2060, foreign scripts, English leftovers, ICU/tag parity, anchors, component parity).
+
+**Fixed in this branch (5 critical):**
+
+- `developers/docs/smart-contracts/anatomy/index.md`: 60 code-comment lines regressed (about 25 comments left in English, `Sözleşme`/`Adres bilgisi` mid-sentence capitals, `işlev` -> `fonksiyon` drift). English only changed two URLs, so file restored from dev and the two URLs (OpenZeppelin 3.x SafeMath, Ethlint issue) applied.
+- `programming-languages/javascript/index.md:7`: garbled opening sentence rewritten.
+- `a-developers-guide-to-ethereum-part-one:151`: `` `Web3.` `` code span split from its period (`` `Web3`. ``) restored.
+- `roadmap/dencun`: `1-of-N güven modeli` -> `N'de 1 güven modeli` (earlier wording).
+- `oracles`: Stork `sürekli işlem piyasaları` -> `sürekli vadeli işlem piyasaları` (perpetuals). `payments` meta description `sabit paralarla` -> `sabitcoin'lerle` (locale convention).
+
+**Open (warnings):**
+
+- `developers/docs/bridges` further-reading titles now English (was translated); `ETHBEAT Bridge Risk Framework` etc.
+- Glossary-driven mid-sentence capitals: `Protokoller`, `Düğümler`, `Gaz` (dencun), `Likiditeyi` (page-stablecoins-tools-pharos-description), `Ana ağ` vs `Ana Ağ` (page-layer-2-networks-main-network).
+- `Harici olarak sahip olunan hesapların` (roadmap/security:78) for EOA vs glossary `harici sahipli hesap` (prior PR #19556 flag).
+- `teklifçi` vs `teklif edici` mixed within attestations; `gaz`/`gas` mixed across docs; `değiştirilemez token` (erc-721 heading) vs corpus `misli olmayan`.
+- Pre-existing, not this PR: data-and-analytics lacks `{#mobula}` and `{#envio}` anchors vs English.
+
+**Notes:** none of tr's historical failure modes recurred (istemci, Ana Ağ, no katillik/MeFi/EHT/BSL, no cross-script).
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.1/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: batch is `yigin` in 8 optimistic-rollup labels and `parti` in the zk-rollup set and in `optimistic-rollup-title`; glossary-capitalized `Protokol` mid-sentence x6; `(subgraphs)`/`(seedless)` English parentheticals added in dev-tools.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.1/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -231,3 +269,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `tip` rendered `teşvik` at gas:36, :46 instead of glossary `öncelik ücreti`; left as is (tautology), the review agent called it critical -- native/maintainer call.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.7/10
+Scope: 17 developer tutorials (incremental updates), changed lines only; no page-courses.json for this locale.
+
+**Fixed in this branch:**
+
+- all-you-can-cache:45 inline file name `Önbellek.sol` -> `Cache.sol` (identifier translated)
+
+**Open / notes:**
+
+- `tags: ["katman 2 (L2)"]` keeps the glossary `(L2)` that English lacks (case-only change in this PR); warning.
+- `kontrat` for "contract" in short-abi (13 sites, glossary `sözleşme`) and capitalized `Token` mid-sentence are pre-existing dev style, not introduced here.

@@ -1,18 +1,18 @@
 {
   "version": 2,
   "sourceFile": "public/content/security/index.md",
-  "generatedAt": "2026-06-08T10:53:53.381Z",
-  "rootHash": "7f0456edcad4",
+  "generatedAt": "2026-12-01T06:12:49.645Z",
+  "rootHash": "e1c141ebcbef",
   "tree": {
-    "contentHash": "669df36bb27f",
-    "anchorHash": "146ebd46eee3",
+    "contentHash": "06a57a86aea5",
+    "anchorHash": "912472ccdc5e",
     "children": {
       "frontmatter:title": {
         "contentHash": "d9e12940a383",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "2769cac1b79b",
+        "contentHash": "1a7c1ecef8ba",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -293,8 +293,8 @@
         ]
       },
       "common-scams": {
-        "contentHash": "64fa1e303f9e",
-        "anchorHash": "fc107edb7eaf",
+        "contentHash": "56ccbaa4d609",
+        "anchorHash": "3456e05860bd",
         "labelHash": "af68b4a5d599",
         "children": {
           "_label": {
@@ -589,8 +589,8 @@
             ]
           },
           "airdrop-scams": {
-            "contentHash": "b99193cfce55",
-            "anchorHash": "221f5c401847",
+            "contentHash": "3a480a5dad45",
+            "anchorHash": "faceeaff08f6",
             "labelHash": "8f9b8bb47dc3",
             "children": {
               "_label": {
@@ -598,12 +598,94 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:1": {
-                "contentHash": "f99dc600122c",
+                "contentHash": "8f15d201aff5",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
                 "contentHash": "e908ede74123",
                 "anchorHash": "71b460b7f1b4"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0"
+            ]
+          },
+          "delegation-phishing": {
+            "contentHash": "02319c53b1f6",
+            "anchorHash": "18a3e63b2a81",
+            "labelHash": "6f16f4e7bbc3",
+            "children": {
+              "_label": {
+                "contentHash": "6f16f4e7bbc3",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:2": {
+                "contentHash": "6da232c0545c",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "00f384b17c1b",
+                "anchorHash": "d9d83a207b8e"
+              },
+              "prose:3": {
+                "contentHash": "61e92a0931fa",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "e39854e7b5d6",
+                "anchorHash": "7306d5317252"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1"
+            ]
+          },
+          "permit-phishing": {
+            "contentHash": "c82177edbafa",
+            "anchorHash": "aec4c858fbd8",
+            "labelHash": "b69df99c5506",
+            "children": {
+              "_label": {
+                "contentHash": "b69df99c5506",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "4106af9a638e",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "d8d58a776ff6",
+                "anchorHash": "e99a14df0c81"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0"
+            ]
+          },
+          "address-poisoning": {
+            "contentHash": "35479b2d6837",
+            "anchorHash": "25cc7b02eb0c",
+            "labelHash": "491138a9490e",
+            "children": {
+              "_label": {
+                "contentHash": "491138a9490e",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "f537aed7d542",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "797029360ec8",
+                "anchorHash": "72149e08f989"
               },
               "component:3": {
                 "contentHash": "e3b0c44298fc",
@@ -630,12 +712,15 @@
           "phishing-scams",
           "broker-scams",
           "mining-pool-scams",
-          "airdrop-scams"
+          "airdrop-scams",
+          "delegation-phishing",
+          "permit-phishing",
+          "address-poisoning"
         ]
       },
       "web-security": {
-        "contentHash": "ac4bfd50d3f5",
-        "anchorHash": "03b0daec1519",
+        "contentHash": "4f00eeca7386",
+        "anchorHash": "fbe135bd9422",
         "labelHash": "e091ed64e221",
         "children": {
           "_label": {
@@ -733,8 +818,8 @@
             ]
           },
           "use-password-manager": {
-            "contentHash": "0d1708690be6",
-            "anchorHash": "e7a0c26cee48",
+            "contentHash": "0be0ad59a6ab",
+            "anchorHash": "7c8eafc34564",
             "labelHash": "2d537aee3eda",
             "children": {
               "_label": {
@@ -791,15 +876,15 @@
                 "anchorHash": "1a0fd2308df4"
               },
               "try-password-manager": {
-                "contentHash": "9ac4058a42e8",
-                "anchorHash": "9c3bce3b76d8",
+                "contentHash": "6a4c0ccdd2ea",
+                "anchorHash": "af778a63ff7a",
                 "labelHash": "13fc49a89bdb",
                 "children": {
                   "_label": {
                     "contentHash": "13fc49a89bdb",
                     "anchorHash": "e3b0c44298fc"
                   },
-                  "prose:4": {
+                  "prose:5": {
                     "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
@@ -807,7 +892,7 @@
                     "contentHash": "fb54e0f95e21",
                     "anchorHash": "67805718b311"
                   },
-                  "prose:5": {
+                  "prose:6": {
                     "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
@@ -815,7 +900,7 @@
                     "contentHash": "d2ccd00e79bc",
                     "anchorHash": "1622ddfe53cc"
                   },
-                  "prose:6": {
+                  "prose:7": {
                     "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
@@ -823,25 +908,35 @@
                     "contentHash": "4a9e4a5e58be",
                     "anchorHash": "a72551848dc7"
                   },
-                  "prose:7": {
-                    "contentHash": "7db7175c14fe",
+                  "prose:8": {
+                    "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:3": {
+                    "contentHash": "1c8dbd91abbf",
+                    "anchorHash": "0f66a35a6637"
+                  },
+                  "prose:9": {
+                    "contentHash": "7db7175c14fe",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:4": {
                     "contentHash": "e64349950c5f",
                     "anchorHash": "787acdeb9fa7"
                   }
                 },
                 "childrenOrder": [
                   "_label",
-                  "prose:4",
-                  "link:0",
                   "prose:5",
-                  "link:1",
+                  "link:0",
                   "prose:6",
-                  "link:2",
+                  "link:1",
                   "prose:7",
-                  "link:3"
+                  "link:2",
+                  "prose:8",
+                  "link:3",
+                  "prose:9",
+                  "link:4"
                 ]
               }
             },
@@ -1264,5 +1359,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "a54dd655c861eec9cb2c30555a5a8feed222186c"
 }

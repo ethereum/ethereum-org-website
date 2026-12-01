@@ -1,7 +1,7 @@
 ---
 title: "フサカ 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: "フサカ・プロトコル・アップグレードについて学ぶ"
+description: "フサカは2025年12月3日に稼働しました。より安価なレイヤー2のトランザクションを実現するためにブロブをスケーリングするPeerDASなど、このイーサリアムのアップグレードによる変更点について学びましょう。"
 lang: ja
 template: upgrade
 authors: ["Nixo", "マリオ・ハベル"]
@@ -53,7 +53,7 @@ authors: ["Nixo", "マリオ・ハベル"]
 
 デンクン・アップグレードで初めてネットワークにブロブが追加されたとき、ターゲットは3でした。それはペクトラで6に増やされ、フサカ以降は、これらの主要なネットワーク・アップグレードとは独立して、持続可能なペースで増やすことができるようになります。
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![1ブロックあたりの平均ブロブ数とアップグレードに伴うターゲットの増加を示すチャート](./average-blob-count-per-block.webp)
 
 グラフの出典: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

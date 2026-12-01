@@ -1,5 +1,31 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.3/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read. Register is uniform (你 only, no 您).
+
+Fixed (critical): `<strong>tip</strong>` dropped in `gas-fees-intro-p1` (restored as `<strong>优先费</strong>，也称<strong>小费</strong>`); two U+200B inside `blockchains-exam-link-prompt`; `(L2)` added to `二层网络` in 32 courses values, `(PoW)`/`(PoS)` in 10, `(EOA)` in short-abi, `(L2)` in uniswap-v2.
+Open (warnings): `斑点` for blob matches the zh tree (dev) but reads oddly; `Rollup`/`汇总` mixed (汇总 as the noun in titles and prose, `Rollup` elsewhere; glossary says `Rollup`); lowercase `gas` in a few strings against glossary `Gas`; `<strong>` followed by a space in a few values (`<strong>提案作者</strong> 写下`); Latin glosses on terms English leaves bare (`兑换 (Swap)`, `复刻 (Fork)`, `草案 (Draft)`).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX; emphasis flanking not re-checked beyond the changed lines read).
+
+Fixed (critical): transliterated names on changed lines restored to Latin with CJK spacing (Nethermind, Reth, Besu, Erigon, Lighthouse, Lodestar, Prysm, MetaMask; ~28 lines; `X (Latin)` hybrids collapsed; `Go以太坊 (Geth)` to `Geth`/`Go Ethereum`); `最大可提取价值 (MEV)` to `MEV` (2); `卡佩拉 (Capella)` to `Capella` (3, matches line 216); added `一层网络 (L1)` / `（二层网络 (L2)）` in ethrex reduced to bare `L1`/`L2`.
+Open: `Gas`/`gas` casing mixed; `斑点` for blob (glossary); 100+ untouched lines still transliterate client names (`尼姆巴斯`, `普莱斯姆`, `泰库`); English typo `Dankrad Fiest` not present in zh text.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 72 md pages + 19 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~45 JSON keys, plus scripted sweeps (emphasis flanking clean, no U+3002/U+2060 issues).
+
+Fixed (critical): transliterated tool names on changed md lines restored to Latin with CJK spacing (Slither, Echidna, Uniswap, Reth, Erigon, Besu, Nethermind; 20 lines in archive-nodes, secure-development-workflow, smart-contract-security-guidelines, security, testing, dapps, rust); `以太坊虚拟机 (EVM)` over bare `EVM` (rust, security-guidelines); contributing `新译者的用户引导` (user onboarding) to `入门引导`.
+Open: `斑点` for blob follows ETHGlossary but reads as "spots" (glossary); `Reth`/`瑞斯` gloss hybrid kept in rust; `二层网络 (L2)` / bare `L2` mixed within pages (dev had `(l2)`); `您`/`你` mix in bug-bounty and secure-development-workflow; `gas 上限` lowercase.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.3/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical; full-width punctuation clean, no `**` flanking cases. Open: `gas 上限` lowercase beside `Gas` in `base-fee-label-limit`/`base-fee-description`; `node-clients-network-engine` is `Engine API` while its siblings use `引擎 API`.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: new account strings use `你`, new page-start strings use `您` (both already mixed on dev).
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
@@ -213,3 +239,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - API re-expanded on L21.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 弗萨卡, 格拉姆斯特丹, 默克尔证明, 委托, 二层网络 (L2)).
+
+**Fixed in this branch:**
+
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
+
+**Open / notes:**
+
+- `recovery phrase` is `恢复短语` (matches 12 existing uses; glossary only has `助记词` for seed phrase)
+- `汇总` for rollup (glossary says leave `Rollup`) is the long-standing convention on the site; informational

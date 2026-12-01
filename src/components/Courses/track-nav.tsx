@@ -1,7 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Check, ChevronDown, LayoutList } from "lucide-react"
+import { useEffect, useId, useRef, useState } from "react"
+import {
+  Check,
+  ChevronDown,
+  Construction,
+  LayoutList,
+  Trophy,
+} from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import type { Lang } from "@/lib/types"
@@ -32,10 +38,17 @@ const chip = cn(statChip, "py-1 text-base")
 const FADE = "2rem"
 
 /** Share of a track mastered, as a ring that turns into a check when full */
-const TrackRing = ({ share }: { share: number }) => {
+const TrackRing = ({
+  share,
+  keepEmpty,
+}: {
+  share: number
+  /** Show the bare ring before any progress, instead of nothing */
+  keepEmpty?: boolean
+}) => {
   const r = 9
   const length = 2 * Math.PI * r
-  if (share <= 0) return null
+  if (share <= 0 && !keepEmpty) return null
   if (share >= 1)
     return (
       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-success text-white">
@@ -92,6 +105,7 @@ const TrackNav = ({
   shown: CatalogTrack[]
 }) => {
   const t = useTranslations("page-courses")
+  const uid = useId()
   const locale = useLocale()
   const format = numberFormat(locale).format
   const isClient = useIsClient()
@@ -173,6 +187,13 @@ const TrackNav = ({
       count: courses.length
         ? `${format(done)}/${format(courses.length)}`
         : null,
+      countLabel: courses.length
+        ? t("page-courses-track-mastered", {
+            done: format(done),
+            total: format(courses.length),
+            count: courses.length,
+          })
+        : t("page-courses-coming-soon"),
     }
   })
   const current = tracks.find(({ id }) => id === active) ?? tracks[0]
@@ -187,11 +208,12 @@ const TrackNav = ({
         className="relative m-0 -my-1 hidden list-none items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none] md:flex"
         style={{ maskImage: mask }}
       >
-        {tracks.map(({ id, title, share, count }) => (
+        {tracks.map(({ id, title, share, countLabel }) => (
           <li key={id} data-track={id} className="m-0 shrink-0">
             <a
               href={`#${id}`}
               aria-current={id === active ? "location" : undefined}
+              aria-labelledby={`${uid}-${id}-title ${uid}-${id}-count`}
               onClick={(event) => {
                 event.preventDefault()
                 scrollToTrack(id)
@@ -205,8 +227,10 @@ const TrackNav = ({
               )}
             >
               <TrackRing share={share} />
-              {title}
-              <span className="sr-only">{count}</span>
+              <span id={`${uid}-${id}-title`}>{title}</span>
+              <span id={`${uid}-${id}-count`} className="sr-only">
+                {countLabel}
+              </span>
             </a>
           </li>
         ))}
@@ -230,20 +254,40 @@ const TrackNav = ({
           </span>
           <ChevronDown aria-hidden className="size-4 shrink-0" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-64">
-          {tracks.map(({ id, title, share, count }) => (
+        <DropdownMenuContent
+          align="end"
+          collisionPadding={16}
+          className="min-w-64"
+        >
+          {tracks.map(({ id, title, share, count, countLabel }) => (
             <DropdownMenuItem
               key={id}
               onSelect={() => scrollToTrack(id)}
+              aria-labelledby={`${uid}-${id}-menu-title ${uid}-${id}-menu-count`}
               className={cn("gap-3", id === active && "text-primary")}
             >
-              {/* Holds the ring's place so the names line up */}
-              <span className="grid size-6 shrink-0 place-items-center">
-                <TrackRing share={share} />
+              {count ? (
+                <TrackRing share={share} keepEmpty />
+              ) : (
+                <Construction
+                  aria-hidden
+                  className="size-6 shrink-0 text-primary opacity-20"
+                />
+              )}
+              <span id={`${uid}-${id}-menu-title`} className="flex-1">
+                {title}
               </span>
-              <span className="flex-1">{title}</span>
-              <span className="text-sm text-body-medium tabular-nums">
-                {count}
+              <span
+                id={`${uid}-${id}-menu-count`}
+                className="flex items-center gap-1 text-sm text-body-medium tabular-nums"
+              >
+                {count && (
+                  <>
+                    <Trophy aria-hidden className="size-4" />
+                    <span aria-hidden>{count}</span>
+                  </>
+                )}
+                <span className="sr-only">{countLabel}</span>
               </span>
             </DropdownMenuItem>
           ))}

@@ -34,9 +34,9 @@ Dowiedz się, jak korzystać z [Web3j](https://github.com/web3j/web3j) i Hyperle
 - [Ściągawka Web3j](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 Dowiedz się, jak korzystać z [ethers-kt](https://github.com/Kr1ptal/ethers-kt), asynchronicznej, wysokowydajnej biblioteki Kotlin do interakcji z blockchainami opartymi na EVM. Przeznaczona dla platform JVM i Android.
-- [Transfer tokenów ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [Wymiana na UniswapV2 z nasłuchiwaniem zdarzeń](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [Śledzenie salda ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [Transfer tokenów ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [Wymiana na UniswapV2 z nasłuchiwaniem zdarzeń](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [Śledzenie salda ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## Artykuły dla średniozaawansowanych {#intermediate-articles}
 

@@ -1,5 +1,92 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
+Scope: `page-courses.json` (new, 4668 keys), 30 other JSON namespaces, 63 md pages (incl. new 7702 guide, short-abi, ai-trading-agent, downsizing, grants, security), changed lines only. Scripted sweeps and gates as for ar (verify-structure, ICU, tags, isolates, MDX compile of all md): clean apart from the items below.
+
+**Fixed in this branch:**
+
+- prediction-markets: English `description` frontmatter (known-patterns #120) translated.
+- `پتہ` + postposition -> oblique `پتے` on 127 changed lines (courses 119, glamsterdam, wallet, web2-auth, transfers, 7702 guide).
+- `اسمارٹ` -> tree form `سمارٹ` (courses 39, security, wallet-descriptions, 7702 guide).
+- `لین دین کی فیس` -> `ٹرانزیکشن فیس` (courses x2, block-explorers, forks).
+- 163 `page-courses.json` option labels lost a closing `۔` that English does not have.
+- English dates/numbers in isolates: courses `May 7, 2025`; what-is-ethereum `July 2015`/`December 2025`; ai-trading-agent `October 23, 2026`; downsizing `November 22, 2016`; courses `3.6 million ETH`; 10-year `$123/$75 billion` -> `ارب`.
+- short-abi: dev-correct `آپٹیمسٹک رول اپس`/`آپٹیمزم`/`آربٹرم` link text restored from Latin (4 sites); bare-`ABI` expansions collapsed (title line, `{#the-abi}` heading, one body line); `(EOA)` expansion and ungrammatical `بیرونی ملکیت کا اکاؤنٹ` -> `بیرونی ملکیت والے اکاؤنٹ`; word order in a code comment; lost closing `۔`.
+- ai-trading-agent:757 list item 6 had its number inside a span and `USD</span>C` split -> real list item with `USDC` isolated.
+- 7702 guide: `جے سن آر پی سی` -> `JSON-RPC`; `سمجھوتہ شدہ اکاؤنٹ` (compromised, KB #19115) -> `ہیک شدہ اکاؤنٹ`. `صفر ایڈریس` is the ETHGlossary form: kept.
+
+**Open (warnings):**
+
+- Numerals mixed in courses (`لیئر ۲`, `۱۸ دن` against Western digits elsewhere); `گھپلے` vs `اسکیم` for scam; `سکرین`/`اسکرین` split in alts.
+- Latin `Uniswap Foundation`/`Arbitrum Foundation`/`EF Ecosystem Support Program` in grants (glossary: `یونی سویپ`, `آربٹرم`); `<strong>` doubled in what-is-ethereum governments-benefit-1/2 (cosmetic).
+- English glosses added in mock-solidity and merkle tutorials (`(mock)`, `(inheritance)`, `(keyword)`); units left English in spans (`20-byte`, `49,152 bytes`).
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.4/10
+Scope: 14 developer tutorials (all-you-can-cache, app-plasma, clear-signing, erc20-annotated-code, erc20-with-safety-rails, monitoring-geth, reverse-engineering, run-node-raspberry-pi, secret-state, server-components, stealth-addr, token-integration-checklist, uniswap-v2-annotated-code, yellow-paper-evm), changed lines only. Read 7 diffs (all-you-can-cache, run-node, clear-signing, yellow-paper, uniswap word diff, reverse-engineering, token-integration). Scripted sweeps (U+3002/U+2060/CJK/Cyrillic/Indic, SPDX, span/isolate balance, anchors, components, link targets, English months/units, `(ABBR)` against English, transliterated tool names, `پتہ`+postposition, `لین دین`, `اداکار`) clean apart from the items below.
+
+**Fixed in this branch:**
+
+- all-you-can-cache:49 file name `` `کیشے.sol` `` -> `` `Cache.sol` `` (the link target is `Cache.sol`; verify-structure `inline-code` warning).
+- Hybrid `Optimism گورلی` x3 (:773, :796, :817) -> `<span dir="ltr">Optimism Goerli</span>` (#44).
+- token-integration-checklist:73,74 Slither `سلدر` -> `<span dir="ltr">Slither</span>` (#113).
+- yellow-paper-evm:20 `<span dir="ltr">September 2022</span>` -> `ستمبر 2022`.
+- yellow-paper-evm:47 semantic inversion: `non-volatile` storage rendered `غیر مستحکم (non-volatile)` (the word used for volatile memory two paragraphs earlier) -> `پائیدار (non-volatile)`.
+- run-node:94,106 LTR spans split across a parenthesis (`<span>9000 (TCP</span> اور <span>UDP)</span>`) -> `<span>9000</span> (<span>TCP</span> اور <span>UDP</span>)`.
+- Oblique case before a postposition: token-integration-checklist:16,69,98 x2 `پتہ پر`/`پتہ کی` -> `پتے`; run-node:148 `اپنے پتہ سے` -> `اپنے پتے سے`.
+
+**Open (warnings):**
+
+- uniswap: English glosses added where English has none (`(destination)`, `(square root)`, `(pair exchanges)`, `(pairs)`, `(volatile memory)`, `(chain identifier)`, `(approve)`); `لیئر ۲ (L2)` expansion kept from dev; `تبادلہ` used for both swap and exchange.
+- yellow-paper: `(PoW)`/`(PoS)` parentheticals and `(Boolean)` glosses; `غیر مستحکم` also used for volatile memory (L39, L53; `عارضی` is closer); `لفظ میں خالی جگہ` at L41 is clipped.
+- all-you-can-cache: units left English in spans (`100 bytes`, `22100 gas`, `256 bit`); Arabic-kaf `لامركزی` at erc20-annotated-code:30 (glossary data, #71).
+- run-node: `میمونک فریز (mnemonic phrase)` gloss; `ہم منصبوں` for peers; untranslated image alt text in 3 files (pre-existing).
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.2/10
+Scope: 16 md pages (ethash, data-structures trio, frameworks, nodes-and-clients index/nodes-as-a-service/run-a-node, transactions, glossary, merge, privacy, statelessness, verkle-trees, supply), changed lines only; all diffs read. Sweeps clean (U+3002/U+2060/CJK, SPDX, isolates, span balance, Eastern-Arabic digits in identifiers) apart from below.
+
+**Fixed in this branch:**
+
+- English dates in `<span dir="ltr">`/isolates: merge:3 (`September 2022`), statelessness:10/33/91 (`September 2026`, `July 2025` x2), run-a-node:104-105 (`September 2026`, `July 2023`) -> `ستمبر`/`جولائی`.
+- NaaS:288 `⩽ 1 sec` unit left English in the span -> `<span dir="ltr">⩽ 1</span> سیکنڈ`.
+- Expansions of bare English acronyms (#112): `ایتھیریم ورچوئل مشین (EVM)` x2 (nodes-and-clients), `تھرڈ پارٹی ایپلیکیشن پروگرامنگ انٹرفیس (API)` and `پبلک ... (API)` (nodes-and-clients:124,126), `زیادہ سے زیادہ قابل اخراج قدر (MEV)` x4 (merge, nodes-and-clients) -> bare/dev forms.
+- Tools re-transliterated on changed lines -> Latin (#113): OpenZeppelin SDK (frameworks:109), Geth in patricia-merkle-trie, NaaS:225 (Geth/Besu), run-a-node size table and notes, nodes-and-clients client tables and ~14 paragraph lines (Geth, Besu, Erigon, Nethermind, Reth, Lighthouse, Lodestar, Nimbus, Prysm, Teku).
+
+**Open (warnings):**
+
+- nodes-and-clients tables now carry `Mainnet, Sepolia, Hoodi` / `Beacon Chain` in Latin where dev had Urdu (matches English cells; native call).
+- transactions:55,77 `مثالی` ("ideal") for "Example"; `Gwei` where English writes `gwei`.
+- English glosses added where English has none: `(trie)`, `(opcodes)`, `(arguments)`, `(spec)`, `(draft)`, `(hexary trie)`, `(proving systems)`, `(bottleneck)`, `(cryptographic proof)`.
+- `Capella` Latin vs `کیپیلا` elsewhere in merge; `(PoW)`/`(PoA)` parentheticals dropped; many `dir="ltr"` spans around `24/7` removed (cosmetic).
+- Unchanged lines still transliterate clients (run-a-node:159-163, 244-308; nodes-and-clients paragraphs), so pages mix forms; Arabic-kaf `لامركزی` (#71) persists.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.5/10
+Scope: 70 md pages + 18 JSON namespaces, incremental updates; changed lines only. Sampled 12 md diffs and ~100 JSON keys; scripted sweeps (U+3002/U+2060/CJK, English sentences, isolate balance, glossary-translit names, expansions) clean apart from the items below. Most `(l1)`/`(l2)` diffs are only the sanitizer's capital fix on expansions dev already had.
+
+**Fixed in this branch:**
+
+- English dates left in `<span dir="ltr">` -> Urdu: developers/docs/bridges:127-132, bridges:140, pectra and fusaka descriptions (`May 7, 2025`, `December 3, 2025`).
+- `بدنیتی پر مبنی اداکاروں` ("malicious actors", film actors) -> `فریقوں` at zk-rollups (#106).
+- `// SPDX-License-Identifier: MIT` translated to `// SPDX-لائسنس-شناخت کنندہ: MIT` inside two Solidity fences (interact-with-other-contracts:18,108) -> restored.
+- Developer tools, clients and protocols re-transliterated on 23 changed md lines (Slither, Echidna, OpenZeppelin, Erigon, Nethermind, Nimbus, Lighthouse, Reth, Chainlink, Tellor, Starknet) -> Latin in `<span dir="ltr">` per #113. Reverses the #19556 choice (`سلدر`); policy now says developer tools stay Latin. MetaMask/Coinbase/Uniswap/Discord left.
+- glossary.json `checkpoint-definition`: `(⁦12 seconds⁩)` / `(⁦32 slots⁩)` English units in isolates -> `⁦12⁩ سیکنڈ`, `⁦32⁩ سلاٹس`.
+- ai-agents description: `غیر مرکزی مالیات (DeFi)` expanded where English has bare `DeFi` -> bare (#112).
+
+**Open (warnings):**
+
+- a-developers-guide-part-one: English glosses added where English has none (`(simulate)`, `(dependencies)`, `(denominations)`, `(helper methods)`, `(cents)`, `(tab completion)`); `<span dir="ltr">` dropped around Python/IPython/Web3.py.
+- Person names in bridges further-reading now Latin spans (dev had `دمتری بیرینزون (Dmitriy Berenzon)`).
+- zk-rollups heading `زیرو نالج رول اپس` vs body `صفر علم رول اپس`; `Devcon` Latin in devcon-mumbai while breadcrumb says `ڈیوکون`.
+- Glossary data: `wrapped` = `ریپڈ` (reads as "rapid") in `wrapped-token-definition`, 8 sites; Arabic-kaf `لامركزی` still pervasive (#71).
+- Untranslated image alt text in 17 files.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 8.9/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `لیئر ۱ (L1)` / `لیئر ۲ (L2)` first-mention expansions in 17 diagram values (#112; native numerals are the glossary form); `ZK-rollup` as `زیڈ کے رول اپ`; `لامركزی` with Arabic kaf in dev-tools (glossary data, #71). Western digits and `۔` full stops clean; bidi isolates wrap only Latin runs.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 8.8/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: `get-eth-description` `اپنے پتہ پر` -> `اپنے پتے پر` (glossary citation form not inflected). Open: `account-name-reserved` `کے لیے استعمال ہو سکتا ہے` reads as 'could be used for', not 'could pass for'; `account-sessions-hint` `یہ کبھی نہیں کہ` is clipped; `account-name-edit` `مدون کریں` for 'edit' (`ترمیم کریں`).
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.6/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 

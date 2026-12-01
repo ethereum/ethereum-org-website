@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Staking Launchpad ला भेट द्या",
   "comp-withdrawal-credentials-placeholder": "प्रमाणक निर्देशांक",
   "comp-withdrawal-credentials-verify": "{network} वर पडताळणी करा",
-  "page-staking-withdrawals-when": "उपलब्ध झाले!",
   "page-staking-image-alt": "स्टेकिंग लाँचपॅडसाठी रायनो शुभंकराची प्रतिमा.",
   "page-staking-benefits-1-title": "बक्षिसे मिळवा",
   "page-staking-benefits-1-description": "नेटवर्कला <a>एकमत</a> गाठण्यात मदत करणाऱ्या कृतींसाठी बक्षिसे दिली जातात. व्यवहारांना नवीन ब्लॉक्समध्ये योग्यरित्या एकत्रित करणारे आणि इतर प्रमाणकांच्या कामाची तपासणी करणारे सॉफ्टवेअर चालवल्याबद्दल तुम्हाला बक्षिसे मिळतील कारण यामुळेच चेन सुरक्षितपणे चालत राहते.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "तुमचे ETH स्टेक कसे करावे",
   "page-staking-toc-comparison-of-options": "स्टेकिंग पर्यायांची तुलना",
   "page-staking-toc-further": "पुढील वाचन",
-  "page-staking-dom-info-title": "इथेरियम सोबत स्टेकिंग",
   "page-staking-join-community": "स्टेकर समुदायात सामील व्हा",
   "page-staking-join-community-desc": "EthStaker हा इथेरियमवरील स्टेकिंगबद्दल चर्चा करण्यासाठी आणि शिकण्यासाठी सर्वांसाठी एक समुदाय आहे. सल्ला, समर्थन आणि स्टेकिंगच्या सर्व गोष्टींवर बोलण्यासाठी जगभरातील हजारो सदस्यांमध्ये सामील व्हा.",
   "page-staking-meta-description": "इथेरियम स्टेकिंगचा आढावा: धोके, बक्षिसे, आवश्यकता आणि ते कुठे करावे.",
   "page-staking-meta-title": "इथेरियम स्टेकिंग: ते कसे काम करते?",
-  "page-staking-withdrawals-important-notices": "महत्त्वाच्या सूचना",
-  "page-staking-withdrawals-important-notices-desc": "रक्कम काढणे अद्याप उपलब्ध नाही. अधिक माहितीसाठी कृपया <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">ईथ२ मर्ज आणि मर्ज-नंतरचे FAQ</a> वाचा.",
   "page-upgrades-merge-btn": "द मर्ज बद्दल अधिक",
-  "subscribe-to-ef-blog": "नवीनतम प्रोटोकॉल घोषणांसाठी ईमेल सूचना प्राप्त करण्यासाठी <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF Blog चे सदस्य व्हा</a>.",
   "page-staking-any-amount": "कोणतीही रक्कम",
   "page-staking-network-testnet": "{network} टेस्टनेट"
 }

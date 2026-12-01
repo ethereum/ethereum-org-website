@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/quantum-resistance/index.md",
-  "generatedAt": "2026-09-30T18:33:32.307Z",
-  "rootHash": "5f35c6a419c6",
+  "generatedAt": "2026-12-01T05:03:27.861Z",
+  "rootHash": "c01703791df9",
   "tree": {
     "contentHash": "282925e2cf76",
-    "anchorHash": "531103cbf9a5",
+    "anchorHash": "b0b0a9567469",
     "children": {
       "frontmatter:title": {
         "contentHash": "4382c08d5852",
@@ -149,7 +149,7 @@
       },
       "four-vulnerable-areas": {
         "contentHash": "a0abc7153f5a",
-        "anchorHash": "4040761e1164",
+        "anchorHash": "036135caa2a4",
         "labelHash": "8c33c8dd9068",
         "children": {
           "_label": {
@@ -228,7 +228,7 @@
           },
           "data-availability-kzg": {
             "contentHash": "23768d242307",
-            "anchorHash": "e0482c1544dd",
+            "anchorHash": "dbf54a730fd4",
             "labelHash": "492ea23aeb40",
             "children": {
               "_label": {
@@ -241,7 +241,7 @@
               },
               "link:0": {
                 "contentHash": "fa2c8cc4f281",
-                "anchorHash": "292cec1fcc1b"
+                "anchorHash": "bd61b5188025"
               },
               "prose:2": {
                 "contentHash": "8c9b7c4c1740",
@@ -818,5 +818,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

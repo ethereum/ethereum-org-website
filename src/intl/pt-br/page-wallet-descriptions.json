@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "A Keystone é uma carteira de hardware de código aberto. Ela se emparelha com carteiras de software, como MetaMask e Rabby, para assinar transações offline.",
   "wallet-railway-wallet-description": "A Railway Wallet é uma carteira focada em privacidade que integra o protocolo Railgun no Ethereum e em outras cadeias EVM, para transferências privadas e acesso privado a finanças descentralizadas (DeFi).",
-  "wallet-ready-wallet-description": "A Ready, anteriormente Argent, é uma carteira de conta inteligente de autocustódia para a Starknet, disponível em dispositivos móveis e no navegador. O aplicativo móvel usa guardiões para a recuperação da conta em vez de uma frase semente.",
+  "wallet-ready-wallet-description": "A Ready X, anteriormente Ready Wallet e Argent X, é uma carteira de conta inteligente de autocustódia para a Starknet, disponível para celular e no navegador. O aplicativo móvel usa guardiões para a recuperação de conta em vez de uma frase semente.",
   "wallet-coinbase-wallet-description": "A Coinbase Wallet é uma carteira de autocustódia para redes EVM, incluindo redes de camada 2, com suporte a tokens não fungíveis (NFTs), disponível como uma extensão de navegador e como aplicativos para iOS e Android.",
   "wallet-frame-description": "A Frame é uma carteira Ethereum focada em privacidade que roda nativamente no macOS, Windows e Linux.",
   "wallet-metamask-description": "A MetaMask é uma carteira de autocustódia disponível como uma extensão de navegador e aplicativo móvel, usada para guardar ativos e se conectar a aplicativos do Ethereum.",

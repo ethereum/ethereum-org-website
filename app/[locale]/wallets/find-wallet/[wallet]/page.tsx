@@ -34,6 +34,7 @@ import {
 import { buildPersonaLabels } from "@/data/wallets/personas"
 
 import WalletCard from "../_components/WalletCard"
+import WalletNotice from "../_components/WalletNotice"
 
 import WalletDetailPageJsonLD from "./page-jsonld"
 
@@ -47,9 +48,10 @@ type WalletPageParams = PageParams & { wallet: string }
 const Page = async (props: { params: Promise<WalletPageParams> }) => {
   const { locale, wallet: walletSlug } = await props.params
 
-  const [t, tItem, walletDescriptions] = await Promise.all([
+  const [t, tItem, tCommon, walletDescriptions] = await Promise.all([
     getTranslations({ locale, namespace: "page-wallets-find-wallet" }),
     getTranslations({ locale, namespace: "component-catalog-item" }),
+    getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "page-wallet-descriptions" }),
   ])
 
@@ -131,6 +133,15 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
       <WalletDetailPageJsonLD locale={locale} wallet={wallet} />
       <CatalogItemLayout
         item={item}
+        notice={
+          wallet.notice && (
+            <WalletNotice
+              text={t(wallet.notice.key)}
+              url={wallet.notice.url}
+              learnMore={tCommon("learn-more")}
+            />
+          )
+        }
         related={
           relatedWallets.length > 0 && (
             <RelatedCatalogItems title={t("page-find-wallet-related-title")}>

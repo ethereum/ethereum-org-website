@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### Фейкова функція `_transfer` {#the-fake-transfer-function}
 
-Стандартною практикою є здійснення фактичних переказів за допомогою [внутрішньої функції `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Стандартною практикою є здійснення фактичних переказів за допомогою [внутрішньої функції `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 У `wARB` ця функція виглядає майже легітимною:
 
@@ -235,7 +235,7 @@ modifier auth() {
 
 #### Функція `mount` {#the-mount-function}
 
-Хоча це не вказано в [стандарті](https://eips.ethereum.org/EIPS/eip-20), загалом функція, яка створює нові токени, називається [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Хоча це не вказано в [стандарті](https://eips.ethereum.org/EIPS/eip-20), загалом функція, яка створює нові токени, називається [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Якщо ми подивимося в конструктор `wARB`, то побачимо, що функція карбування з якоїсь причини була перейменована на `mount` і викликається п'ять разів з п'ятою частиною початкової пропозиції, замість одного разу для всієї суми задля ефективності.
 

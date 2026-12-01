@@ -32,14 +32,17 @@ const outcome = (limit: number) => {
 
 /**
  * Sandbox: start from the wallet's suggested limit, then see that lowering it
- * never cuts the fee, and that too low a limit fails and still costs
+ * never cuts the fee, that too low a limit fails and still costs, and that
+ * raising it changes nothing either
  */
 const GasLimitWidget = ({ onComplete }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
-  const sliderId = useId()
+  const uid = useId()
+  const sliderId = `${uid}-slider`
   const [stop, setStop] = useState(SUGGESTED)
   const done = useRef(false)
+  const seen = useRef({ failed: false, raised: false })
 
   const int = numberFormat(locale)
   const compact = numberFormat(locale, { notation: "compact" })
@@ -59,8 +62,10 @@ const GasLimitWidget = ({ onComplete }: WidgetProps) => {
 
   const handleChange = (next: number) => {
     setStop(next)
-    // Done once a too-low limit has failed: the cost of guessing low
-    if (!done.current && !outcome(STOPS[next]).ok) {
+    if (!outcome(STOPS[next]).ok) seen.current.failed = true
+    if (next > SUGGESTED) seen.current.raised = true
+    // The explanation covers a failed low limit and a raised one
+    if (!done.current && seen.current.failed && seen.current.raised) {
       done.current = true
       onComplete()
     }
@@ -87,14 +92,21 @@ const GasLimitWidget = ({ onComplete }: WidgetProps) => {
           htmlFor={sliderId}
           className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-bold"
         >
-          <span>{t("page-courses-widget-limit-label")}</span>
+          <span id={`${uid}-label`}>
+            {t("page-courses-widget-limit-label")}
+          </span>
           <span className="flex items-center gap-2">
             {stop === SUGGESTED && (
-              <span className="rounded-full bg-background px-2 py-0.5 text-sm whitespace-nowrap">
+              <span
+                id={`${uid}-suggested`}
+                className="rounded-full bg-background px-2 py-0.5 text-sm whitespace-nowrap"
+              >
                 {t("page-courses-widget-limit-suggested")}
               </span>
             )}
-            <span className={courseText}>{gasLabel(limit)}</span>
+            <span aria-hidden className={courseText}>
+              {gasLabel(limit)}
+            </span>
           </span>
         </label>
         <input
@@ -105,6 +117,11 @@ const GasLimitWidget = ({ onComplete }: WidgetProps) => {
           step={1}
           value={stop}
           aria-valuetext={gasLabel(limit)}
+          aria-labelledby={
+            stop === SUGGESTED
+              ? `${uid}-label ${uid}-suggested`
+              : `${uid}-label`
+          }
           onChange={(e) => handleChange(Number(e.target.value))}
           className="w-full accent-(--course)"
         />

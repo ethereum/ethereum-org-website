@@ -113,6 +113,13 @@ export const walletsCourse: Course = {
           options: ["password", "exchange", "phrase"],
           correct: ["exchange"],
         },
+        {
+          id: "own",
+          type: "choice",
+          options: ["freeze", "reset", "backup", "exchange"],
+          correct: ["freeze", "backup"],
+          multi: true,
+        },
         { id: "storage", type: "concept", paragraphs: 2 },
         { id: "sort", type: "interactive", widget: "custody-sort" },
         {
@@ -267,6 +274,19 @@ export const walletsCourse: Course = {
       source: "/guides/how-to-use-a-wallet/#send-cryptocurrency",
       type: "choice",
       options: ["connect", "sign", "send"],
+    },
+    {
+      id: "typo",
+      source:
+        "/guides/how-to-create-an-ethereum-account/#if-i-lose-my-phonehardware-wallet-do-i-need-to-use-the-same-wallet-app-again-to-recover-the-lost-funds",
+      type: "choice",
+      options: ["word", "new", "sync"],
+    },
+    {
+      id: "privacy",
+      source: "/roadmap/privacy/#private-payments",
+      type: "choice",
+      options: ["separate", "usual", "connect"],
     },
   ],
 }

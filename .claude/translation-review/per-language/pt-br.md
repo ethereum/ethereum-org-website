@@ -1,5 +1,51 @@
 # Brazilian Portuguese (pt-br) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract` had `The buy function` / `The sell function` headings regressed to English (dev: `A função de compra` / `A função de venda`).
+
+**Open:** none.
+
+## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.6/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 17 tutorials (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
+
+**Fixed in this branch (about 90 values):** LLM glossary-note annotations leaked into code comments in `app-plasma` (lines 624, 721, 765-768, 894; restored from English/dev). `(L2)` added in `uniswap-v2-annotated-code:757`. Courses: 299 values wrote `gas` (and `Gas`) where ETHGlossary and the whole pt-br tree use `gás`; replaced in 66 values (placeholders such as `{gas}` untouched). 11 values kept English decimals (`0.00042`, `12.5`) while the rest uses comma. `(PoW)`, `(PoS)`, `(L2)` removed where English spells the term out (3 keys).
+
+**Open:** `a Ethereum` (24, mostly the blockchains course, "blockchain" feminine) vs `o Ethereum` (about 390, and the dev tree's form); `Wei`/`wei` mixed (glossary says `Wei`); `Prova de Trabalho` capitalized where dev uses lowercase. Register is consistent `voce`.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 9.1/10
+Scope: 15 markdown files, changed lines; 6 diffs read in full (ethash, data-structures x3, frameworks, transactions), sweeps over all 15.
+
+**Fixed in this branch (3 critical, #112):** ethrex `camada 1 (L1)` / `(camada 2 (L2))` -> `L1` / `(L2)`; privacy `organizacao autonoma descentralizada (DAO)` -> `DAOs`; frameworks Tenderly `experiencia do usuario (UX) de dapps` -> `UX de dapps`.
+
+**Open:** `taxas de gas` vs `gas` mixed in transactions (dev has both); `(PBS)` not added in pt-br statelessness.
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 8.8/10
+Scope: 71 markdown pages + 19 JSON namespaces (incremental updates, changed lines only; sampled ~25 pages and all JSON diffs). 3 critical, 0 build-breakers; verify-structure errors (data-and-analytics heading-count, anatomy python fences, erc-4626 heading-count) all pre-exist on dev.
+
+**Fixed in this branch:**
+
+- Bare `gas` -> `gás` (glossary): intro-to-ethereum description, `learn-quizzes.json` gas-2-c-explanation (`economizar no gás`), `page-resources.json` ethgastracker (`preços do gás`)
+- `glossary.json` `shielded-pool-term` `Pool blindada` -> `Pool blindado` (matches glossary-tooltip and the `pools blindados` tree form)
+
+**Open (native call needed):**
+
+- `glossary.json` byzantium-fork-definition `o EIP-649` (masculine) vs the tree's `a EIP`
+- bridges docs `podem fazer bridge entre eles` (glossary lists `fazer bridge` as a note-level alternative to `transferir via ponte`)
+- `page-get-eth-p2p-trusted-desc` mixes `Concordem` (plural) with `compartilhe`/`pague` (singular)
+- `Ethereum` gender drifts (`da Ethereum` in fusaka description vs `do Ethereum` elsewhere)
+- 19 untranslated image alts (pre-existing; verify-structure `img-alt-untranslated`)
+
+**Notes:**
+
+- No U+3002, U+2060 or foreign-script hits. No added long-form acronym expansions (`camada 2 (L2)` is the glossary form with capitals restored). Tool names (ETHBEAT, Lodestar, Slither, Echidna) stay Latin.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.1/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `Maquina Virtual Ethereum (EVM)` expanded in 16 dev-tools values where English has bare `EVM` (#112); `bond` kept English in labels.
+
 ## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.9/10
 Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
 
