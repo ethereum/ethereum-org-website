@@ -27,19 +27,19 @@ lang: ru
 ## 2. Выберите пару токенов, которые вы хотите обменять {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Например, ETH и DAI. Убедитесь, что у вас есть средства в одном из двух токенов.
-![Common interface for swapping](./swap1.png)
+![Стандартный интерфейс для свопа](./swap1.png)
 
 ## 3. Введите количество токенов, которое вы хотите обменять, и нажмите «Обменять» {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Биржа автоматически рассчитает, сколько токенов вы получите.
 
-![Common interface for swapping](./swap2.png)
+![Стандартный интерфейс для свопа](./swap2.png)
 
 ## 4. Подтвердите транзакцию {#4-confirm-the-transaction}
 
 Проверьте детали транзакции. Проверьте обменный курс и любые другие комиссии, чтобы избежать неприятных сюрпризов.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Стандартный интерфейс для проверки транзакции](./swap3.png)
 
 ## 5. Дождитесь обработки транзакции {#5-wait-for-the-transaction-to-be-processed}
 
