@@ -34,7 +34,7 @@ The opening proof is only one part of a witness. A witness also contains the acc
 
 <ExpandableCard title="Exactly how much can Verkle trees reduce witness size?" eventCategory="/roadmap/verkle-trees" eventName="clicked exactly how much can Verkle trees reduce witness size?">
 
-The witness size varies depending on the number of leaves it includes. Assuming the witness covers 1000 leaves, a witness for today's hexary Merkle Patricia Trie would be about 3.5MB (assuming 7 levels to the trie). A witness for the same data in a Verkle tree (assuming 4 levels to the tree) would be about 150 kB - **about 23x smaller**. This reduction in witness size would have made stateless client witnesses acceptably small. Of that, the opening proof itself is only about 0.128-1 kB, depending on which specific polynomial commitment is used; the rest is the accessed values and commitments.
+The witness size varies depending on the number of leaves it includes. Assuming the witness covers 1000 leaves, a witness for today's hexary Merkle Patricia Trie would be about 3.5MB (assuming 7 levels to the trie). A witness for the same data in a Verkle tree (assuming 4 levels to the tree) would be about 150 kB - **about 23x smaller**. This reduction in witness size would have made stateless client witnesses acceptably small.
 
 </ExpandableCard>
 
