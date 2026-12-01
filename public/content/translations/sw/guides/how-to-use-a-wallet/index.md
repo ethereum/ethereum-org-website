@@ -37,7 +37,7 @@ Je, ungependa kutuma ETH kwenye mkoba mwingine?
 3. Weka anwani ya kupokea au changanua msimbo wa QR na kamera yako ili usilazimike kuandika anwani wewe mwenyewe.
 4. Bofya kitufe cha “Tuma” kwenye mkoba wako (au mbadala wenye maneno sawa).
 
-![Send field for crypto address](./send.png)
+![Sehemu ya kutuma kwa anwani ya kripto](./send.png)
 <br/>
 
 5. Rasilimali nyingi, kama DAI au USDC, zipo kwenye mitandao mingi. Unapofanya hamisho la tokeni za kripto, hakikisha kuwa mpokeaji anatumia mtandao sawa na wewe, kwa kuwa hizi haziwezi kubadilishana.
@@ -52,11 +52,11 @@ Anwani yako itakuwa sawa katika miradi yote ya Ethereum. Huhitaji kujisajili kib
 2. Ikiwa ukurasa wa kutua wa mradi ni maelezo tu ya mradi, unapaswa kuweza kubofya kitufe cha "Fungua Programu" kwenye menyu ambacho kitakuelekeza kwenye programu halisi ya wavuti.
 3. Pindi unapokuwa kwenye programu bofya “Unganisha”.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Kitufe kinachoruhusu mtumiaji kuunganisha kwenye tovuti kwa kutumia mkoba](./connect1.png)
 
 4. Chagua mkoba wako kutoka kwenye orodha ya chaguo zilizotolewa. Ikiwa huwezi kuona mkoba wako, unaweza kuwa umefichwa chini ya chaguo la “WalletConnect”.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Kuchagua kutoka kwenye orodha ya mikoba ili kuunganisha](./connect2.png)
 
 5. Thibitisha ombi la sahihi kwenye mkoba wako ili kuanzisha muunganisho. **Kusaini ujumbe huu hakupaswi kuhitaji kutumia ETH yoyote**.
 6. Ndio hivyo! Anza kutumia programu. Unaweza kupata baadhi ya miradi ya kuvutia kwenye [ukurasa wetu wa programu tumizi zilizogatuliwa (dapps)](/apps/).

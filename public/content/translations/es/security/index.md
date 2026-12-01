@@ -79,7 +79,7 @@ Es imposible detener a los estafadores por completo, pero podemos hacerlos menos
 
 ### Phishing en anuncios de Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing de enlaces en Twitter](./twitterPhishingScam.png)
 
 Existe un método para falsificar la función de vista previa de enlaces de Twitter (también conocido como X) para engañar potencialmente a los usuarios haciéndoles creer que están visitando un sitio web legítimo. Esta técnica explota el mecanismo de Twitter para generar vistas previas de las URL compartidas en los tuits, y muestra _from ethereum.org_ por ejemplo (como se muestra arriba), cuando en realidad están siendo redirigidos a un sitio malicioso.
 
@@ -97,7 +97,7 @@ Estas estafas suelen estipular un tiempo limitado de oportunidad para reclamar e
 
 Una versión de alto perfil de esto ocurrió en julio de 2020, cuando las cuentas de Twitter de celebridades y organizaciones prominentes fueron hackeadas. El pirata informático publicó simultáneamente un sorteo de Bitcoin en las cuentas hackeadas. Aunque los tuits engañosos se notaron y eliminaron rápidamente, los piratas informáticos aún lograron salirse con la suya con 11 bitcoin (o $500,000 a partir de septiembre de 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Una estafa en Twitter](./appleTwitterScam.png)
 
 ### Sorteos de celebridades {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin se usa con mayor frecuencia en esta estafa, pero también se usa
 
 **Los sorteos siempre son estafas. Si envías tus fondos a estas cuentas, los perderás para siempre.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Una estafa en YouTube](./youtubeScam.png)
 
 ### Estafas de soporte {#support-scams}
 
@@ -115,7 +115,7 @@ Las criptomonedas son una tecnología relativamente joven e incomprendida. Una e
 
 Gran parte de la discusión sobre Ethereum ocurre en Discord. Los estafadores de soporte comúnmente encontrarán su objetivo buscando preguntas de soporte en canales públicos de Discord y luego enviando al solicitante un mensaje privado ofreciendo soporte. Al generar confianza, los estafadores de soporte intentan engañarte para que reveles tus claves privadas o envíes tus fondos a sus billeteras.
 
-![A support scam on Discord](./discordScam.png)
+![Una estafa de soporte en Discord](./discordScam.png)
 
 Como regla general, el personal nunca se comunicará contigo a través de canales privados y no oficiales. Algunas cosas simples a tener en cuenta al tratar con el soporte:
 
@@ -162,7 +162,7 @@ Estos estafadores a menudo encuentran objetivos utilizando cuentas falsas en You
 
 **No confíes en extraños de Internet para que inviertan en tu nombre. Perderás tus cripto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Una estafa de bróker de trading en YouTube](./brokerScam.png)
 
 ### Estafas de grupos de minería de cripto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Una contraseña segura que ha sido revelada en una violación de datos ya no es 
 
 Recordar contraseñas seguras y únicas para cada cuenta que tienes no es lo ideal. Un administrador de contraseñas ofrece un almacenamiento seguro y encriptado para todas tus contraseñas al que puedes acceder a través de una contraseña maestra segura. También sugieren contraseñas seguras al registrarse en un nuevo servicio, por lo que no tienes que crear las tuyas propias. Muchos administradores de contraseñas también te dirán si has estado involucrado en una violación de datos, lo que te permite cambiar las contraseñas antes de cualquier ataque malicioso.
 
-![Example of using a password manager](./passwordManager.png)
+![Ejemplo de uso de un administrador de contraseñas](./passwordManager.png)
 
 #### Prueba un administrador de contraseñas: {#try-password-manager}
 

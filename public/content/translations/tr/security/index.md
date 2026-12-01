@@ -79,7 +79,7 @@ Dolandırıcıları tamamen durdurmak imkansızdır, ancak en çok kullandıklar
 
 ### Twitter reklam kimlik avı {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Twitter bağlantısı kimlik avı](./twitterPhishingScam.png)
 
 Kullanıcıları potansiyel olarak meşru bir web sitesini ziyaret ettiklerini düşünmeleri için kandırmak amacıyla Twitter'ın (X olarak da bilinir) bağlantı önizleme özelliğini (açma) taklit etmeye yönelik bir yöntem vardır. Bu teknik, Twitter'ın tweetlerde paylaşılan URL'lerin önizlemelerini oluşturma mekanizmasını istismar eder ve örneğin (yukarıda gösterildiği gibi) _ethereum.org'dan_ gösterir, oysa aslında kötü niyetli bir siteye yönlendiriliyorlardır.
 
@@ -97,7 +97,7 @@ Bu dolandırıcılıklar genellikle sahte bir aciliyet hissi yaratmak için çek
 
 Bunun yüksek profilli bir versiyonu, Temmuz 2020'de önde gelen ünlülerin ve kuruluşların Twitter hesaplarının hacklenmesiyle meydana geldi. Bilgisayar korsanı, hacklenen hesaplarda eşzamanlı olarak bir Bitcoin çekilişi yayınladı. Aldatıcı tweetler hızla fark edilip silinmesine rağmen, bilgisayar korsanları yine de 11 bitcoin (veya Eylül 2021 itibarıyla 500.000 $) ile kaçmayı başardılar.
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Twitter'da bir dolandırıcılık](./appleTwitterScam.png)
 
 ### Ünlü çekilişi {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin bu dolandırıcılıkta en sık kullanılan kişidir, ancak krip
 
 **Çekilişler her zaman dolandırıcılıktır. Fonlarınızı bu hesaplara gönderirseniz, onları sonsuza dek kaybedersiniz.**
 
-![A scam on YouTube](./youtubeScam.png)
+![YouTube'da bir dolandırıcılık](./youtubeScam.png)
 
 ### Destek dolandırıcılıkları {#support-scams}
 
@@ -115,7 +115,7 @@ Kripto para nispeten genç ve yanlış anlaşılan bir teknolojidir. Bundan yara
 
 Ethereum hakkındaki tartışmaların çoğu Discord'da gerçekleşir. Destek dolandırıcıları genellikle herkese açık discord kanallarında destek soruları arayarak ve ardından soruyu soran kişiye destek sunan özel bir mesaj göndererek hedeflerini bulurlar. Güven inşa ederek, destek dolandırıcıları sizi özel anahtarlarınızı ifşa etmeniz veya fonlarınızı cüzdanlarına göndermeniz için kandırmaya çalışırlar.
 
-![A support scam on Discord](./discordScam.png)
+![Discord'da bir destek dolandırıcılığı](./discordScam.png)
 
 Genel bir kural olarak, personel sizinle asla özel, resmi olmayan kanallar aracılığıyla iletişim kurmaz. Destek ile ilgilenirken akılda tutulması gereken bazı basit şeyler:
 
@@ -162,7 +162,7 @@ Bu dolandırıcılar genellikle YouTube'da sahte hesaplar kullanarak 'komisyoncu
 
 **Sizin adınıza yatırım yapmaları için internetteki yabancılara güvenmeyin. Kriptonuzu kaybedersiniz.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![YouTube'da bir yatırım aracısı dolandırıcılığı](./brokerScam.png)
 
 ### Kripto madencilik havuzu dolandırıcılıkları {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Bir veri ihlalinde ortaya çıkan güçlü bir şifre artık güçlü bir şifre
 
 Sahip olduğunuz her hesap için güçlü, benzersiz şifreleri hatırlamak ideal değildir. Bir şifre yöneticisi, tek bir güçlü ana şifre aracılığıyla erişebileceğiniz tüm şifreleriniz için güvenli, şifrelenmiş bir depo sunar. Ayrıca yeni bir hizmete kaydolurken güçlü şifreler önerirler, böylece kendi şifrenizi oluşturmak zorunda kalmazsınız. Birçok şifre yöneticisi, bir veri ihlaline karışıp karışmadığınızı da size bildirerek herhangi bir kötü niyetli saldırıdan önce şifreleri değiştirmenize olanak tanır.
 
-![Example of using a password manager](./passwordManager.png)
+![Bir şifre yöneticisi kullanma örneği](./passwordManager.png)
 
 #### Bir şifre yöneticisi deneyin: {#try-password-manager}
 

@@ -18,7 +18,7 @@ published: 2022-08-15
 మీరు పూర్తి సోర్స్ కోడ్‌ను చూడాలనుకుంటే:
 
 1. [Remix IDE](https://remix.ethereum.org/)ని తెరవండి.
-2. క్లోన్ GitHub చిహ్నాన్ని క్లిక్ చేయండి (![clone github icon](icon-clone.png)).
+2. క్లోన్ GitHub చిహ్నాన్ని క్లిక్ చేయండి (![క్లోన్ GitHub చిహ్నం](icon-clone.png)).
 3. GitHub రిపోజిటరీ `https://github.com/qbzzt/20220815-erc20-safety-rails`ని క్లోన్ చేయండి.
 4. **contracts > erc20-safety-rails.sol**ని తెరవండి.
 

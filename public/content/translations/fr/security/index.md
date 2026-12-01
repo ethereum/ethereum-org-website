@@ -79,7 +79,7 @@ Il est impossible d'arrêter complètement les arnaqueurs, mais nous pouvons les
 
 ### Hameçonnage via les publicités Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Hameçonnage par lien Twitter](./twitterPhishingScam.png)
 
 Il existe une méthode pour usurper la fonctionnalité d'aperçu de lien de Twitter (également connu sous le nom de X) afin de tromper potentiellement les utilisateurs en leur faisant croire qu'ils visitent un site web légitime. Cette technique exploite le mécanisme de Twitter pour générer des aperçus des URL partagées dans les tweets, et affiche _from ethereum.org_ par exemple (illustré ci-dessus), alors qu'en réalité ils sont redirigés vers un site malveillant.
 
@@ -97,7 +97,7 @@ Ces arnaques stipulent généralement un temps limité pour réclamer le cadeau 
 
 Une version très médiatisée de ce phénomène s'est produite en juillet 2020, lorsque les comptes Twitter de célébrités et d'organisations de premier plan ont été piratés. Le pirate a simultanément publié un cadeau en Bitcoin sur les comptes piratés. Bien que les tweets trompeurs aient été rapidement remarqués et supprimés, les pirates ont tout de même réussi à s'enfuir avec 11 bitcoins (soit 500 000 $ en septembre 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Une arnaque sur Twitter](./appleTwitterScam.png)
 
 ### Cadeaux de célébrités {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin est le plus souvent utilisé dans cette arnaque, mais de nombreu
 
 **Les cadeaux sont toujours des arnaques. Si vous envoyez vos fonds sur ces comptes, vous les perdrez pour toujours.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Une arnaque sur YouTube](./youtubeScam.png)
 
 ### Arnaques à l'assistance {#support-scams}
 
@@ -115,7 +115,7 @@ La cryptomonnaie est une technologie relativement jeune et mal comprise. Une arn
 
 Une grande partie des discussions sur Ethereum a lieu sur Discord. Les arnaqueurs à l'assistance trouvent généralement leur cible en recherchant des questions d'assistance dans les canaux Discord publics, puis en envoyant à la personne qui pose la question un message privé proposant de l'aide. En instaurant la confiance, les arnaqueurs à l'assistance essaient de vous inciter à révéler vos clés privées ou à envoyer vos fonds vers leurs portefeuilles.
 
-![A support scam on Discord](./discordScam.png)
+![Une arnaque à l'assistance sur Discord](./discordScam.png)
 
 En règle générale, le personnel ne communiquera jamais avec vous par des canaux privés et non officiels. Quelques éléments simples à garder à l'esprit lorsque vous traitez avec l'assistance :
 
@@ -162,7 +162,7 @@ Ces fraudeurs trouvent souvent des cibles en utilisant de faux comptes sur YouTu
 
 **Ne faites pas confiance à des inconnus sur Internet pour investir en votre nom. Vous perdrez votre crypto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Une arnaque de courtier en trading sur YouTube](./brokerScam.png)
 
 ### Arnaques aux pools de minage crypto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Un mot de passe fort qui a été révélé lors d'une violation de données n'es
 
 Se souvenir de mots de passe forts et uniques pour chaque compte que vous possédez n'est pas idéal. Un gestionnaire de mots de passe offre un stockage sécurisé et crypté pour tous vos mots de passe auquel vous pouvez accéder via un mot de passe maître fort. Ils suggèrent également des mots de passe forts lors de l'inscription à un nouveau service, vous n'avez donc pas à créer le vôtre. De nombreux gestionnaires de mots de passe vous diront également si vous avez été impliqué dans une violation de données, vous permettant de modifier les mots de passe avant toute attaque malveillante.
 
-![Example of using a password manager](./passwordManager.png)
+![Exemple d'utilisation d'un gestionnaire de mots de passe](./passwordManager.png)
 
 #### Essayez un gestionnaire de mots de passe : {#try-password-manager}
 

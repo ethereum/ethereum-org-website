@@ -763,7 +763,7 @@ Nasz serwer jest podatny na ataki typu odmowa usługi. Atak ten został wyjaśni
 
 Dodatkowo zachęcamy do złych zachowań użytkowników. Oto, o co prosimy użytkownika, aby podpisał:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Zrzut ekranu z nieczytelnymi danymi wywołania](./fig-1-opaque-calldata.png)
 
 _My_ wiemy, że jest to legalny transfer ERC-20 dla tokena, kwoty i adresu docelowego, który użytkownik chce przetransferować. Ale większość użytkowników nie wie, jak interpretować dane wywołania (calldata) i nie ma pojęcia, co podpisuje. To zły projekt z dwóch powodów:
 
@@ -772,11 +772,11 @@ _My_ wiemy, że jest to legalny transfer ERC-20 dla tokena, kwoty i adresu docel
 
 Rozwiązaniem jest posiadanie oddzielnych funkcji w `UserProxy` dla powszechnie używanych funkcji, takich jak transfer. Wtedy użytkownicy mogą podpisać coś, co rozumieją.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Zrzut ekranu ze szczegółami transferu](./fig-2-transparent-signature.png)
 
 **Uwaga:** Chociaż użytkownicy mogą korzystać z dowolnego portfela, wysoce zalecane jest, aby aplikacje korzystające z EIP-712 zachęcały ich do korzystania z portfela, który [pokazuje całe dane podpisu](https://rabby.io/). Niektóre portfele obcinają adres, co jest niebezpieczne. Atakujący może utworzyć adres, który ma te same znaki początkowe i końcowe, ale różni się w środku.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Zrzut ekranu ze skróconymi adresami](./fig-3-truncated-addresses.png)
 
 ## Wnioski {#conclusion}
 

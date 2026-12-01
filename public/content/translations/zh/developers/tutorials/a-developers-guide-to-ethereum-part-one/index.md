@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>注意：以太坊经常使用<a href="https://wikipedia.org/wiki/Hash_function">哈希函数</a>来生成固定大小的值（“哈希”）。哈希在以太坊中扮演着重要角色，但你现在可以放心地将它们视为唯一 ID。</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![展示区块链及每个区块内部数据的图表](./blockchain-diagram.png)
 
 _区块链本质上是一个链表；每个区块都有对前一个区块的引用。_
 
@@ -61,7 +61,7 @@ _区块链本质上是一个链表；每个区块都有对前一个区块的引�
 
 [以太坊客户端](/developers/docs/nodes-and-clients/)可以配置为通过 [IPC](https://wikipedia.org/wiki/Inter-process_communication)、HTTP 或 Websockets 进行访问，因此 Web3.py 需要与此配置保持一致。Web3.py 将这些连接选项称为**提供者 (providers)**。你需要选择这三种提供者之一，将 Web3.py 实例与你的节点连接起来。
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![展示 Web3.py 如何使用 IPC 将你的应用程序连接到以太坊节点的图表](./web3py-and-nodes.png)
 
 _配置以太坊节点和 Web3.py 以通过相同的协议进行通信，例如本图中的 IPC。_
 
@@ -164,7 +164,7 @@ Web3 模块上的其他实用方法包括数据格式转换器（例如 [`to_hex
 
 虽然这是一种“真实”的操作方式，但同步过程需要数小时，如果你只是想要一个开发环境，则完全没有必要。为此，Web3.py 暴露了第四种提供者，即 **EthereumTesterProvider**。这个测试提供者链接到一个模拟的以太坊节点，该节点具有宽松的权限和用于测试的假币。
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![展示 EthereumTesterProvider 将你的 Web3.py 应用程序链接到模拟以太坊节点的图表](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider 连接到一个模拟节点，非常适合快速搭建开发环境。_
 

@@ -79,7 +79,7 @@ lang: ko
 
 ### 트위터 광고 피싱 {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Twitter 링크 피싱](./twitterPhishingScam.png)
 
 트위터(X라고도 함)의 링크 미리보기 기능(언펄링)을 스푸핑하여 사용자가 합법적인 웹사이트를 방문하고 있다고 착각하게 만드는 수법이 있습니다. 이 기법은 트윗에 공유된 URL의 미리보기를 생성하는 트위터의 메커니즘을 악용하여, 실제로는 악성 사이트로 리디렉션되면서도 예를 들어 _from ethereum.org_(위 사진 참고)처럼 표시되게 합니다.
 
@@ -97,7 +97,7 @@ lang: ko
 
 2020년 7월, 유명 인사와 기관의 트위터 계정이 해킹당하면서 이 스캠의 대규모 버전이 발생했습니다. 해커는 해킹된 계정들에 동시에 비트코인 경품 행사를 게시했습니다. 기만적인 트윗은 금방 발견되어 삭제되었지만, 해커들은 여전히 11 비트코인(2021년 9월 기준 50만 달러)을 탈취하는 데 성공했습니다.
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Twitter 스캠](./appleTwitterScam.png)
 
 ### 유명인 경품 행사 {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ lang: ko
 
 **경품 행사는 항상 스캠입니다. 이러한 계정으로 자금을 보내면 영원히 잃게 됩니다.**
 
-![A scam on YouTube](./youtubeScam.png)
+![YouTube 스캠](./youtubeScam.png)
 
 ### 지원 스캠 {#support-scams}
 
@@ -115,7 +115,7 @@ lang: ko
 
 이더리움에 대한 많은 논의는 디스코드에서 이루어집니다. 지원 스캐머들은 일반적으로 공개 디스코드 채널에서 지원 관련 질문을 검색하여 타겟을 찾은 다음, 질문자에게 지원을 제안하는 개인 메시지를 보냅니다. 신뢰를 쌓은 후, 지원 스캐머들은 여러분을 속여 개인 키를 알아내거나 자신들의 지갑으로 자금을 보내도록 유도합니다.
 
-![A support scam on Discord](./discordScam.png)
+![Discord 지원 스캠](./discordScam.png)
 
 원칙적으로 직원은 비공식적인 개인 채널을 통해 여러분과 소통하지 않습니다. 지원팀과 소통할 때 명심해야 할 몇 가지 간단한 사항은 다음과 같습니다.
 
@@ -162,7 +162,7 @@ _참고: 스테이킹된 ETH를 나타내는 파생 토큰/티커(예: Rocket Po
 
 **인터넷에서 만난 낯선 사람이 대신 투자해 주겠다는 말을 믿지 마세요. 암호화폐를 잃게 됩니다.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![YouTube 거래 브로커 스캠](./brokerScam.png)
 
 ### 암호화폐 채굴 풀 스캠 {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ _참고: 스테이킹된 ETH를 나타내는 파생 토큰/티커(예: Rocket Po
 
 모든 계정에 대해 강력하고 고유한 비밀번호를 기억하는 것은 이상적이지 않습니다. 비밀번호 관리자는 하나의 강력한 마스터 비밀번호를 통해 접근할 수 있는 안전하고 암호화된 비밀번호 저장소를 제공합니다. 또한 새로운 서비스에 가입할 때 강력한 비밀번호를 제안해 주므로 직접 만들 필요가 없습니다. 많은 비밀번호 관리자는 데이터 유출에 연루되었는지 여부도 알려주어 악의적인 공격이 발생하기 전에 비밀번호를 변경할 수 있도록 도와줍니다.
 
-![Example of using a password manager](./passwordManager.png)
+![비밀번호 관리자 사용 예시](./passwordManager.png)
 
 #### 비밀번호 관리자 사용해 보기: {#try-password-manager}
 

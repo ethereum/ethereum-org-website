@@ -73,17 +73,17 @@ contentPreview=''>
 
 詐騙代幣通常只有極小的流動性池（如果有的話），因為詐騙者不想拿真實資產冒險。例如，`ARB`/`ETH` 尤尼斯瓦普池持有約一百萬美元（[在此處查看最新價值](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)），買賣少量代幣不會改變價格：
 
-![Buying a legitimate token](./uniswap-real.png)
+![購買合法的代幣](./uniswap-real.png)
 
 但是當你嘗試購買詐騙代幣 `wARB` 時，即使是極小的購買量也會使價格改變超過 90%：
 
-![Buying a scam token](./uniswap-scam.png)
+![購買詐騙代幣](./uniswap-scam.png)
 
 這是另一個向我們表明 `wARB` 不太可能是合法代幣的證據。
 
 3. **在 Etherscan 中查看**。許多詐騙代幣已經被社群識別並舉報。這些代幣會[在 Etherscan 中被標記](https://info.etherscan.com/etherscan-token-reputation/)。雖然 Etherscan 不是權威的真相來源（去中心化網路的本質決定了不可能有權威的合法性來源），但被 Etherscan 識別為詐騙的代幣很可能就是詐騙。
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan 中的詐騙代幣](./etherscan-scam.png)
 
 ## 結論 {#conclusion}
 

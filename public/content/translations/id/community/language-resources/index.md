@@ -16,7 +16,7 @@ Tahu tentang sumber daya pendidikan dalam bahasa Anda? [Buka sebuah isu](https:/
 
 Ethereum.org diterjemahkan secara asli ke dalam lebih dari 40 bahasa yang dapat Anda temukan menggunakan menu pemilih bahasa kami, yang terletak di bagian atas setiap halaman.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu pemilih bahasa](./language-selector-menu.png)
 
 Jika Anda menguasai dua bahasa dan ingin membantu kami menjangkau lebih banyak orang, Anda juga dapat terlibat dengan [Program Terjemahan ethereum.org](/contributing/translation-program/) dan membantu kami menerjemahkan situs web ini.
 

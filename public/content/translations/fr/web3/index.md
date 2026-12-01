@@ -22,13 +22,13 @@ En 1989, au CERN, à Genève, Tim Berners-Lee était occupé à développer les 
 
 La première version de la création de Berners-Lee, aujourd'hui connue sous le nom de « Web 1.0 », a vu le jour approximativement entre 1990 et 2004. Le Web 1.0 était principalement constitué de sites web statiques appartenant à des entreprises, et il n'y avait pratiquement aucune interaction entre les utilisateurs - les individus produisaient rarement du contenu - ce qui lui a valu le nom de web en lecture seule.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Architecture client-serveur, représentant le Web 1.0](./web1.png)
 
 ### Web 2.0 : Lecture-Écriture (2004-aujourd'hui) {#web2}
 
 La période du Web 2.0 a commencé en 2004 avec l'émergence des plateformes de médias sociaux. Au lieu d'être en lecture seule, le web a évolué vers la lecture-écriture. Au lieu que les entreprises fournissent du contenu aux utilisateurs, elles ont également commencé à fournir des plateformes pour partager du contenu généré par les utilisateurs et s'engager dans des interactions entre utilisateurs. À mesure que de plus en plus de personnes se connectaient, une poignée de grandes entreprises a commencé à contrôler une part disproportionnée du trafic et de la valeur générés sur le web. Le Web 2.0 a également donné naissance au modèle de revenus basé sur la publicité. Bien que les utilisateurs puissent créer du contenu, ils n'en étaient pas propriétaires et ne profitaient pas de sa monétisation.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Architecture client-serveur, représentant le Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ La période du Web 2.0 a commencé en 2004 avec l'émergence des plateformes de 
 
 Le concept de « Web 3.0 » a été inventé par le cofondateur d'[Ethereum](/), Gavin Wood, peu après le lancement d'Ethereum en 2014. Gavin a mis des mots sur une solution à un problème ressenti par de nombreux premiers adeptes de la crypto : le Web exigeait trop de confiance. C'est-à-dire que la majeure partie du Web que les gens connaissent et utilisent aujourd'hui repose sur la confiance accordée à une poignée d'entreprises privées pour agir dans le meilleur intérêt du public.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Architecture de nœuds décentralisée, représentant le Web3](./web3.png)
 
 ### Qu'est-ce que le Web3 ? {#what-is-web3}
 

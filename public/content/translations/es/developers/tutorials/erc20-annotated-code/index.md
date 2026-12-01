@@ -34,7 +34,7 @@ El propósito de un estándar como ERC-20 es permitir muchas implementaciones de
 puede usar las mismas definiciones en la interfaz y ser compatible con todos los contratos de tokens que la usen, ya sea una billetera como
 MetaMask, una dapp como etherscan.io, o un contrato diferente como un fondo de liquidez.
 
-![Illustration of the ERC-20 interface](erc20_interface.png)
+![Ilustración de la interfaz ERC-20](erc20_interface.png)
 
 Si eres un programador experimentado, probablemente recuerdes haber visto construcciones similares en [Java](https://www.w3schools.com/java/java_interface.asp)
 o incluso en [archivos de cabecera de C](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html).

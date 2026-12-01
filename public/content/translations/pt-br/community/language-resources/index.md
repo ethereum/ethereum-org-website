@@ -16,7 +16,7 @@ Conhece um recurso educacional no seu idioma? [Abra uma issue](https://github.co
 
 O ethereum.org é traduzido nativamente para mais de 40 idiomas, que você pode encontrar usando nosso menu seletor de idiomas, localizado no topo de cada página.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu seletor de idiomas](./language-selector-menu.png)
 
 Se você é bilíngue e quer nos ajudar a alcançar mais pessoas, você também pode se envolver com o [Programa de Tradução do ethereum.org](/contributing/translation-program/) e nos ajudar a traduzir o site.
 

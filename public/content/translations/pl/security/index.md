@@ -79,7 +79,7 @@ Całkowite powstrzymanie oszustów jest niemożliwe, ale możemy sprawić, że b
 
 ### Phishing w reklamach na Twitterze {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing przez link na Twitterze](./twitterPhishingScam.png)
 
 Istnieje metoda fałszowania funkcji podglądu linków na Twitterze (znanym również jako X), która może potencjalnie oszukać użytkowników, sugerując im, że odwiedzają legalną stronę internetową. Technika ta wykorzystuje mechanizm Twittera do generowania podglądów adresów URL udostępnianych w tweetach i pokazuje na przykład _z ethereum.org_ (jak pokazano powyżej), podczas gdy w rzeczywistości użytkownicy są przekierowywani na złośliwą stronę.
 
@@ -97,7 +97,7 @@ Oszustwa te zazwyczaj określają ograniczony czas na odebranie nagrody, aby stw
 
 Głośna wersja tego oszustwa miała miejsce w lipcu 2020 r., kiedy to zhakowano konta na Twitterze znanych celebrytów i organizacji. Haker jednocześnie opublikował na zhakowanych kontach informację o rozdawnictwie Bitcoinów. Chociaż zwodnicze tweety zostały szybko zauważone i usunięte, hakerom i tak udało się uciec z 11 bitcoinami (czyli 500 000 USD według stanu na wrzesień 2021 r.).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Oszustwo na Twitterze](./appleTwitterScam.png)
 
 ### Rozdawnictwo z udziałem celebrytów {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin jest najczęściej wykorzystywany w tym oszustwie, ale wykorzyst
 
 **Rozdawnictwa to zawsze oszustwa. Jeśli wyślesz swoje środki na te konta, stracisz je na zawsze.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Oszustwo na YouTube](./youtubeScam.png)
 
 ### Oszustwa na wsparcie techniczne {#support-scams}
 
@@ -115,7 +115,7 @@ Kryptowaluty to stosunkowo młoda i niezrozumiana technologia. Powszechnym oszus
 
 Duża część dyskusji na temat Ethereum odbywa się na Discordzie. Oszuści podszywający się pod wsparcie często znajdują swój cel, wyszukując pytania o pomoc na publicznych kanałach Discorda, a następnie wysyłając pytającemu prywatną wiadomość z ofertą wsparcia. Budując zaufanie, oszuści próbują nakłonić Cię do ujawnienia kluczy prywatnych lub wysłania środków na ich portfele.
 
-![A support scam on Discord](./discordScam.png)
+![Oszustwo na wsparcie na Discordzie](./discordScam.png)
 
 Zasadniczo personel nigdy nie będzie komunikował się z Tobą za pośrednictwem prywatnych, nieoficjalnych kanałów. Kilka prostych rzeczy, o których należy pamiętać podczas kontaktów ze wsparciem:
 
@@ -162,7 +162,7 @@ Ci oszuści często znajdują cele, używając fałszywych kont na YouTube do ro
 
 **Nie ufaj nieznajomym z internetu, że zainwestują w Twoim imieniu. Stracisz swoje krypto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Oszustwo na brokera handlowego na YouTube](./brokerScam.png)
 
 ### Oszustwa na pule wydobywcze krypto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Silne hasło, które zostało ujawnione w wyniku wycieku danych, nie jest już s
 
 Zapamiętywanie silnych, unikalnych haseł do każdego posiadanego konta nie jest idealnym rozwiązaniem. Menedżer haseł oferuje bezpieczny, zaszyfrowany magazyn dla wszystkich Twoich haseł, do którego możesz uzyskać dostęp za pomocą jednego silnego hasła głównego. Sugerują one również silne hasła podczas rejestracji w nowej usłudze, więc nie musisz tworzyć własnych. Wiele menedżerów haseł poinformuje Cię również, czy brałeś udział w wycieku danych, umożliwiając zmianę haseł przed jakimikolwiek złośliwymi atakami.
 
-![Example of using a password manager](./passwordManager.png)
+![Przykład użycia menedżera haseł](./passwordManager.png)
 
 #### Wypróbuj menedżera haseł: {#try-password-manager}
 

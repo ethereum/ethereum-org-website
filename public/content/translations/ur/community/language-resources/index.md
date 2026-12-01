@@ -16,7 +16,7 @@ lang: ur
 
 <span dir="ltr">Ethereum.org</span> کا مقامی طور پر <span dir="ltr">40</span> سے زیادہ زبانوں میں ترجمہ کیا گیا ہے جسے آپ ہمارے زبان کے انتخاب کنندہ مینو کا استعمال کرتے ہوئے تلاش کر سکتے ہیں، جو ہر صفحے کے اوپری حصے میں واقع ہے۔
 
-![Language selector menu](./language-selector-menu.png)
+![زبان کے انتخاب کنندہ مینو](./language-selector-menu.png)
 
 اگر آپ دو زبانیں بولتے ہیں اور زیادہ لوگوں تک پہنچنے میں ہماری مدد کرنا چاہتے ہیں، تو آپ [<span dir="ltr">ethereum.org</span> کے ترجمہ پروگرام](/contributing/translation-program/) میں بھی شامل ہو سکتے ہیں اور ویب سائٹ کا ترجمہ کرنے میں ہماری مدد کر سکتے ہیں۔
 

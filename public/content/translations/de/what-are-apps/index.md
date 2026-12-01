@@ -50,7 +50,7 @@ Apps werden durch Smart Contracts angetrieben – Code-Schnipsel, die auf der Et
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Illustration eines Ethereum-Entwicklers bei der Block-Erstellung](./developers-eth-blocks.png)
 
 </div>
 

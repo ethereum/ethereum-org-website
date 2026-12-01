@@ -25,7 +25,7 @@ _虽然已经过去了好几年，但我们仍然保留了下面的原始论文�
 
 ### 作为状态转换系统的比特币 {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![以太坊状态转换](./ethereum-state-transition.png)
 
 从技术角度来看，诸如比特币之类的加密货币账本可以被认为是一个状态转换系统，其中存在一个由所有现有比特币的所有权状态组成的“状态”，以及一个接收状态和交易并输出作为结果的新状态的“状态转换函数”。例如，在标准银行系统中，状态是资产负债表，交易是将 $X 从 A 转移到 B 的请求，状态转换函数将 A 账户中的价值减少 $X，并将 B 账户中的价值增加 $X。如果 A 的账户一开始少于 $X，则状态转换函数返回错误。因此，可以正式定义：
 
@@ -73,7 +73,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 挖矿 {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![以太坊区块](./ethereum-blocks.png)
 
 如果我们能够访问值得信赖的中心化服务，这个系统将很容易实现；它可以完全按照描述进行编码，使用中心化服务器的硬盘来跟踪状态。然而，对于比特币，我们试图建立一个去中心化的货币系统，因此我们需要将状态转换系统与共识系统结合起来，以确保每个人都对交易顺序达成一致。比特币的去中心化共识过程要求网络中的节点不断尝试生成称为“区块”的交易包。网络旨在每十分钟左右生成一个区块，每个区块包含一个时间戳、一个随机数、对前一个区块的引用（即哈希）以及自前一个区块以来发生的所有交易的列表。随着时间的推移，这创建了一个持久的、不断增长的“区块链”，它不断更新以代表比特币账本的最新状态。
 
@@ -103,7 +103,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 默克尔树 {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![比特币中的 SPV](./spv-bitcoin.png)
 
 _左图：只需提供默克尔树中的少量节点即可证明分支的有效性。_
 
@@ -186,7 +186,7 @@ _右图：任何试图更改默克尔树任何部分的尝试最终都会导致�
 
 ### 以太坊状态转换函数 {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![以太币状态转换](./ether-state-transition.png)
 
 以太坊状态转换函数 `APPLY(S,TX) -> S'` 可以定义如下：
 
@@ -231,7 +231,7 @@ EVM 代码的正式执行模型出奇地简单。当以太坊虚拟机运行时�
 
 ### 区块链和挖矿 {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![以太坊应用区块示意图](./ethereum-apply-block-diagram.png)
 
 以太坊区块链在许多方面类似于比特币区块链，尽管它确实有一些不同之处。在区块链架构方面，以太坊和比特币之间的主要区别在于，与比特币不同，以太坊区块包含交易列表和最新状态的副本。除此之外，区块中还存储了另外两个值：区块号和难度。以太坊中的基本区块验证算法如下：
 
@@ -444,7 +444,7 @@ C50: (run one step of a program and record the change in storage)
 
 #### 长期供应增长率（百分比） {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![以太坊通胀](./ethereum-inflation.png)
 
 _尽管货币发行是线性的，但就像比特币一样，随着时间的推移，供应增长率仍然趋于零。_
 

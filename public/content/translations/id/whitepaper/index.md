@@ -25,7 +25,7 @@ Mekanisme di balik Bukti Kerja (PoW) adalah sebuah terobosan di ruang ini karena
 
 ### Bitcoin Sebagai Sistem Transisi State {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transisi state Ethereum](./ethereum-state-transition.png)
 
 Dari sudut pandang teknis, buku besar mata uang kripto seperti Bitcoin dapat dianggap sebagai sistem transisi state, di mana terdapat "state" yang terdiri dari status kepemilikan semua bitcoin yang ada dan "fungsi transisi state" yang mengambil state dan transaksi lalu menghasilkan state baru sebagai hasilnya. Dalam sistem perbankan standar, misalnya, state adalah neraca, transaksi adalah permintaan untuk memindahkan $X dari A ke B, dan fungsi transisi state mengurangi nilai di akun A sebesar $X dan meningkatkan nilai di akun B sebesar $X. Jika akun A memiliki kurang dari $X sejak awal, fungsi transisi state akan mengembalikan kesalahan. Oleh karena itu, seseorang dapat mendefinisikannya secara formal:
 
@@ -73,7 +73,7 @@ Bagian pertama dari langkah pertama mencegah pengirim transaksi membelanjakan ko
 
 ### Penambangan {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Blok Ethereum](./ethereum-blocks.png)
 
 Jika kita memiliki akses ke layanan terpusat yang dapat dipercaya, sistem ini akan sangat mudah diimplementasikan; ini bisa dikodekan persis seperti yang dijelaskan, menggunakan hard drive server terpusat untuk melacak state. Namun, dengan Bitcoin kita mencoba membangun sistem mata uang terdesentralisasi, jadi kita perlu menggabungkan sistem transaksi state dengan sistem konsensus untuk memastikan bahwa semua orang menyetujui urutan transaksi. Proses konsensus terdesentralisasi Bitcoin mewajibkan node dalam jaringan untuk terus berupaya menghasilkan paket transaksi yang disebut "blok". Jaringan ini dimaksudkan untuk menghasilkan kira-kira satu blok setiap sepuluh menit, dengan setiap blok berisi stempel waktu, nonce, referensi ke (yaitu, hash dari) blok sebelumnya dan daftar semua transaksi yang telah terjadi sejak blok sebelumnya. Seiring waktu, ini menciptakan "rantai blok" yang persisten dan terus berkembang yang secara konstan diperbarui untuk mewakili state terbaru dari buku besar Bitcoin.
 
@@ -103,7 +103,7 @@ Setelah langkah (1) terjadi, setelah beberapa menit beberapa penambang akan mema
 
 ### Pohon Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV di Bitcoin](./spv-bitcoin.png)
 
 _Kiri: cukup menyajikan hanya sejumlah kecil node dalam pohon Merkle untuk memberikan bukti validitas sebuah cabang._
 
@@ -186,7 +186,7 @@ Perhatikan bahwa jatah gas yang ditetapkan oleh sebuah transaksi atau kontrak be
 
 ### Fungsi Transisi State Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transisi state Ether](./ether-state-transition.png)
 
 Fungsi transisi state Ethereum, `APPLY(S,TX) -> S'` dapat didefinisikan sebagai berikut:
 
@@ -231,7 +231,7 @@ Model eksekusi formal dari kode EVM secara mengejutkan sangat sederhana. Saat me
 
 ### Rantai Blok dan Penambangan {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagram penerapan blok Ethereum](./ethereum-apply-block-diagram.png)
 
 Rantai blok Ethereum dalam banyak hal mirip dengan rantai blok Bitcoin, meskipun memiliki beberapa perbedaan. Perbedaan utama antara Ethereum dan Bitcoin sehubungan dengan arsitektur rantai blok adalah bahwa, tidak seperti Bitcoin, blok Ethereum berisi salinan dari daftar transaksi dan state terbaru. Selain itu, dua nilai lainnya, nomor blok dan kesulitan, juga disimpan di dalam blok. Algoritma validasi blok dasar di Ethereum adalah sebagai berikut:
 
@@ -447,7 +447,7 @@ Model penerbitan akan menjadi sebagai berikut:
 
 #### Tingkat Pertumbuhan Pasokan Jangka Panjang (persen) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflasi Ethereum](./ethereum-inflation.png)
 
 _Meskipun penerbitan mata uang linier, sama seperti Bitcoin seiring berjalannya waktu tingkat pertumbuhan pasokan tetap cenderung menuju nol._
 

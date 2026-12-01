@@ -23,7 +23,7 @@ lang: ar
 
 محاولة إحداث تغيير جذري في نظام هوليوود القديم لأنه سيء للغاية. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![مقطع متحرك للقطات من أعمال الفيديو الخاصة بـ pplpleasr](./pplpleasr-intro.mp4)
 
 جاءت أول لحظة انتشار واسع لي عندما صنعت [فيديو الإعلان عن الإصدار الثالث من يونيسواب (<span dir="ltr">Uniswap v3</span>)](https://x.com/Uniswap/status/1374069664297406467?s=20) في عام 2021، والذي حصد أكثر من <span dir="ltr">500,000</span> مشاهدة خلال 24 ساعة.
 
@@ -39,7 +39,7 @@ lang: ar
 
 أطلقت عملية البيع تلك موجة من تكوين رأس المال الجماعي التي لا نزال نشعر بتأثيرها حتى اليوم. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![صورة مجمعة للقطات شاشة لعناوين وسائل الإعلام التي تغطي إطلاق وعملية شراء PleasrDAO](./pplpleasr-2.jpeg) 
 
 لقد كانت لحظة ثقافية أثبتت أن تنسيق رأس المال الجماعي على إيثيريوم لم يكن ممكنًا فحسب، بل كان قويًا أيضًا. وقد ساعد ذلك في إلهام بروتوكول <span dir="ltr">Juicebox</span>، و<span dir="ltr">PartyDAO</span>، والمزيد.
 
@@ -49,7 +49,7 @@ lang: ar
 
 جمع الفيلم <span dir="ltr">1,036 ETH</span> في 48 ساعة، بتمويل كامل من مجتمع إيثيريوم. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![لقطة شاشة للتمويل الجماعي الذي يجمع ETH لفيلم إيثيريوم: الحديقة اللانهائية](./pplpleasr-3.jpeg) 
 
 جعلني هذا أطرح سؤالاً أكبر: إذا كانت إيثيريوم قادرة على تمويل فيلم واحد، فلماذا لا تمول العديد من الأفلام؟
 
@@ -64,13 +64,13 @@ lang: ar
 - قاموا بتخزين حصة للتصويت على قرارات الحبكة مباشرة في المشغل
 - ربحوا رمز <span dir="ltr">ERC-20</span> مميز (رمز الانتباه الخاص بنا) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![عرض توضيحي لأنمي White Rabbit بأسلوب اختر مغامرتك الخاصة](./white-rabbit.mp4#800x400)
 
 تم إصدار رمز <span dir="ltr">ERC-20</span> المميز على منحنى ترابط. كلما كنت مبكرًا وأكثر تفاعلاً، زادت أرباحك. تمت عمليات التصويت (مثل تسمية الشخصية الرئيسية ميراي) عبر <span dir="ltr">Snapshot</span>. 
 
 لم تكن المشاركة مجرد شيء يُكافأ عليه، بل ساعدت في تشكيل القصة نفسها.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![لقطة شاشة لتصويت على السلسلة لحاملي الرموز المميزة لتحديد اسم الشخصية الرئيسية في مسلسل الأنمي White Rabbit](./pplpleasr-5.jpeg) 
 
 من أكثر الأجزاء التي أفتخر بها: شارة النهاية (الاعتمادات). لم تكن ثابتة، بل كانت تُحدّث في الوقت الفعلي.
 
@@ -80,7 +80,7 @@ lang: ar
 - منتج مساعد
 - مساعد إنتاج (للمركز الأخير، هههه) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![لقطة شاشة لاعتمادات الفيلم في مسلسل الأنمي White Rabbit](./pplpleasr-6.jpeg) 
 
 كل منتج في شارة النهاية هو عبارة عن عنوان <span dir="ltr">ENS</span> أو عنوان محفظة. يتم تحديث الترتيب مباشرة، مثل دفتر الأستاذ.
 
@@ -94,7 +94,7 @@ lang: ar
 
 لا يتعلق الأمر بالسعي وراء النفوذ، بل بأن قصص إيثيريوم يمكنها أن تحرك الثقافة. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![صورة مجمعة تعرض صورة من العرض الأول لـ White Rabbit في Devcon ولقطة شاشة لـ Mirai على غلاف Vogue Taiwan](./pplpleasr-7.png) 
 
 لقد أطلقنا للتو 5 حلقات تجريبية أصلية عبر أنواع مختلفة، كل منها من إبداع صانع مختلف. تم تمويلها وإنتاجها بالاشتراك معنا.
 
@@ -116,7 +116,7 @@ lang: ar
 
 معًا يمكننا إثبات نجاح هذا النظام، بحيث يرغب المزيد من المبدعين والمعجبين في القدوم إلى <span dir="ltr">Web3</span>. ليس لأنهم مضطرون لذلك، بل لأنه أفضل.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![صورة مجمعة تعرض لقطتين من أفلام Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

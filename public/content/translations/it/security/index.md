@@ -79,7 +79,7 @@ Molti portafogli Ethereum offrono una protezione dei limiti per salvaguardare gl
 
 ### Phishing tramite annunci su Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Link di phishing su Twitter](./twitterPhishingScam.png)
 
 Esiste un metodo per falsificare la funzione di anteprima dei link di Twitter (noto anche come X) per ingannare potenzialmente gli utenti facendogli credere di visitare un sito web legittimo. Questa tecnica sfrutta il meccanismo di Twitter per generare anteprime degli URL condivisi nei tweet e mostra ad esempio _da ethereum.org_ (come mostrato sopra), quando in realtà vengono reindirizzati a un sito dannoso.
 
@@ -97,7 +97,7 @@ Queste truffe di solito stabiliscono un tempo limitato per il riscatto del givea
 
 Una versione di alto profilo di questo fenomeno si è verificata nel luglio 2020, quando gli account Twitter di celebrità e organizzazioni di spicco sono stati hackerati. L'hacker ha pubblicato simultaneamente un giveaway di Bitcoin sugli account violati. Sebbene i tweet ingannevoli siano stati rapidamente notati ed eliminati, gli hacker sono comunque riusciti a fuggire con 11 bitcoin (o 500.000 dollari a settembre 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Una truffa su Twitter](./appleTwitterScam.png)
 
 ### Giveaway di celebrità {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin è usato più spesso in questa truffa, ma vengono usate anche mo
 
 **I giveaway sono sempre truffe. Se invii i tuoi fondi a questi account, li perderai per sempre.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Una truffa su YouTube](./youtubeScam.png)
 
 ### Truffe del supporto {#support-scams}
 
@@ -115,7 +115,7 @@ La criptovaluta è una tecnologia relativamente giovane e incompresa. Una truffa
 
 Gran parte delle discussioni su Ethereum avviene su Discord. I truffatori del supporto trovano comunemente il loro bersaglio cercando domande di supporto nei canali Discord pubblici e inviando poi a chi ha fatto la domanda un messaggio privato offrendo supporto. Costruendo fiducia, i truffatori del supporto cercano di ingannarti per farti rivelare le tue chiavi private o inviare i tuoi fondi ai loro portafogli.
 
-![A support scam on Discord](./discordScam.png)
+![Una truffa del supporto su Discord](./discordScam.png)
 
 Come regola generale, lo staff non comunicherà mai con te attraverso canali privati e non ufficiali. Alcune semplici cose da tenere a mente quando si ha a che fare con il supporto:
 
@@ -162,7 +162,7 @@ Questi truffatori spesso trovano bersagli usando account falsi su YouTube per av
 
 **Non fidarti di sconosciuti su internet per investire per tuo conto. Perderai le tue cripto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Una truffa di un broker di trading su YouTube](./brokerScam.png)
 
 ### Truffe delle pool di minaggio cripto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Una password complessa che è stata rivelata in una violazione dei dati non è p
 
 Ricordare password complesse e univoche per ogni account che possiedi non è l'ideale. Un gestore di password offre un archivio sicuro e crittografato per tutte le tue password a cui puoi accedere tramite un'unica password principale complessa. Suggeriscono anche password complesse quando ti iscrivi a un nuovo servizio, così non devi crearne una tua. Molti gestori di password ti diranno anche se sei stato coinvolto in una violazione dei dati, permettendoti di cambiare le password prima di qualsiasi attacco dannoso.
 
-![Example of using a password manager](./passwordManager.png)
+![Esempio di utilizzo di un gestore di password](./passwordManager.png)
 
 #### Prova un gestore di password: {#try-password-manager}
 

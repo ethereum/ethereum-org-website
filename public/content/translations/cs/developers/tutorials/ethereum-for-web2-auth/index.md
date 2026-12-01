@@ -31,7 +31,7 @@ SAML je centralizovaný protokol. Poskytovatel služeb (SP) přijímá tvrzení 
 
 Například SP může být cestovní kancelář poskytující cestovní služby firmám a IdP může být interní webová stránka firmy. Když si zaměstnanci potřebují zarezervovat služební cestu, cestovní kancelář je před samotnou rezervací pošle k autentizaci do jejich firmy.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Proces SAML krok za krokem](./fig-01-saml.png)
 
 Tímto způsobem tyto tři subjekty – prohlížeč, SP a IdP – vyjednávají o přístupu. SP nepotřebuje o uživateli používajícím prohlížeč vědět předem vůbec nic, stačí mu pouze důvěřovat IdP.
 
@@ -39,11 +39,11 @@ Tímto způsobem tyto tři subjekty – prohlížeč, SP a IdP – vyjednávají
 
 Ethereum je decentralizovaný systém. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Přihlášení přes Ethereum](./fig-02-eth-logon.png)
 
 Uživatelé mají soukromý klíč (obvykle uložený v rozšíření prohlížeče). Ze soukromého klíče lze odvodit veřejný klíč a z něj 20bajtovou adresu. Když se uživatelé potřebují přihlásit do systému, jsou požádáni, aby podepsali zprávu s nonce (hodnotou na jedno použití). Server pak může ověřit, že podpis byl vytvořen touto adresou.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Získání dalších dat z atestací](./fig-03-eas-data.png)
 
 Podpis ověřuje pouze adresu na Ethereu. K získání dalších atributů uživatele se obvykle používají [atestace](https://attest.org/). Atestace má obvykle tyto pole:
 
@@ -90,7 +90,7 @@ Prvním krokem je zajistit, aby spolu SAML SP a SAML IdP komunikovaly.
 
 Zde je krok za krokem popsáno, co se stane:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Běžné přihlášení SAML bez Etherea](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ Vezměte prosím na vědomí, že v tuto chvíli nevíme, jak získat e-mailovou
 
 Změny jsou v krocích 4-5 v předchozím diagramu.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![SAML s Ethereum podpisem](./fig-05-saml-w-signature.png)
 
 Jediný soubor, který jsme změnili, je `idp.mts`. Zde jsou změněné části.
 
@@ -762,7 +762,7 @@ Ať tak či onak, jakmile to uděláte, přejděte na [http://localhost:3000](ht
 
 ### Podrobné vysvětlení {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Získání e-mailu z Ethereum adresy](./fig-06-saml-sig-n-email.png)
 
 Nové kroky jsou komunikace přes GraphQL, kroky 5.6 a 5.7.
 

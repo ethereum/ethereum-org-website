@@ -35,7 +35,7 @@ Pengguna memutuskan langkah selanjutnya berdasarkan hasil dari langkah sebelumny
 **Contoh:**
 Menunjukkan setiap langkah yang terlibat dalam transaksi membantu pengguna mengetahui di mana posisi mereka dalam proses tersebut. Ikon yang sesuai memberi tahu pengguna tentang status tindakan mereka.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Memberi tahu pengguna tentang setiap langkah saat menukar token](./Image1.png)
 
 ### 2. Keamanan dan kepercayaan sudah tertanam {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Orang-orang sangat peduli dengan data mereka. Keamanan sering kali menjadi perha
 **Contoh:** 
 Sertakan audit Anda di bagian bawah (footer), dengan ukuran yang menonjol.
 
-![Audits referenced in the website footer](./Image2.png)
+![Audit direferensikan di footer situs web](./Image2.png)
 
 ### 3. Info terpenting terlihat jelas {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Terlalu banyak informasi akan sangat membebani dan pengguna biasanya berpatokan 
 
 **Contoh:** Token besar dengan warna penuh mudah ditemukan saat memindai. APR-nya besar dan disorot dengan warna aksen.
 
-![The token and APR are easy to find](./Image3.png)
+![Token dan APR mudah ditemukan](./Image3.png)
 
 ### 4. Terminologi yang jelas {#clear-terminology}
 
@@ -85,7 +85,7 @@ Cobalah untuk menggunakan istilah sederhana yang akan dipahami oleh kelompok ora
 **Contoh:**
 "Hadiah Anda" adalah istilah netral yang dipahami secara luas; bukan kata baru yang dibuat untuk proyek ini. Hadiah didenominasi dalam USD agar sesuai dengan model mental dunia nyata, meskipun hadiah itu sendiri dalam bentuk token lain.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Hadiah token, ditampilkan dalam dolar AS](./Image4.png)
 
 ### 5. Tindakan sesingkat mungkin {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Hal ini dapat dilakukan pada tingkat kontrak pintar, serta UI. Pengguna tidak pe
 
 **Contoh:** Menggabungkan "tambah likuiditas" dan "stake" adalah contoh sederhana dari akselerator yang menghemat waktu dan gas pengguna.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Modal yang menunjukkan tombol alih untuk menggabungkan tindakan deposit dan stake](./Image5.png)
 
 ### 6. Koneksi jaringan terlihat dan fleksibel {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Hal ini sangat penting pada aplikasi multirantai. Fungsi utama aplikasi harus te
 
 **Contoh:** Tunjukkan kepada pengguna jaringan mana yang terhubung dengan mereka, dan izinkan mereka untuk mengubahnya, di bilah aplikasi (appbar).
 
-![Dropdown button showing the connected network](./Image6.png)
+![Tombol dropdown yang menunjukkan jaringan yang terhubung](./Image6.png)
 
 ### 7. Kontrol dari aplikasi, bukan dompet {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Di Web3, ada tindakan yang Anda ambil di UI, dan tindakan yang Anda ambil di dom
 
 **Contoh:** Wadah yang halus menunjukkan kepada pengguna token relevan apa yang mereka miliki di dompet mereka, dan CTA utama menyediakan pintasan untuk mengubah jaringan.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![CTA utama meminta pengguna untuk beralih jaringan](./Image7.png)

@@ -36,7 +36,7 @@ Devconnect नोव्हेंबरमध्ये [अर्जेंटि�
 
 परंतु जेव्हा त्यांना ते मिळू शकले नाहीत, तेव्हा त्यांनी त्यांच्यासारख्या दिसणाऱ्या कोणत्याही गोष्टीचा शोध घेतला.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![इथेरियम DAI च्या शोधांसाठी अर्जेंटिना हा सर्वोच्च देश असल्याचे दर्शवणारा Google Search Trends चा स्क्रीनशॉट](./santiago2.jpeg)
 
 _[स्रोत](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ _[स्रोत](https://trends.google.com/trends/explore?date=2018-01-01%2020
 
 मला याची भुरळ पडली. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire कोवर्किंग हाऊसचे चित्र](./santiago3.jpeg)
 
 _[कासा व्होल्टेअर - स्रोत](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ _[कासा व्होल्टेअर - स्रोत](https://www.lan
 
 परंतु अर्जेंटिनामध्ये जन्मलेल्या आणि वाढलेल्या अनेक प्रकल्पांपैकी हे फक्त काही प्रकल्प असतील.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![अर्जेंटिनाच्या क्रिप्टो प्रकल्पांच्या लोगोचा कोलाज](./santiago4.jpeg)
 
 आणि फक्त प्रकल्पच नाही.
 
@@ -68,13 +68,13 @@ _[कासा व्होल्टेअर - स्रोत](https://www.lan
 
 आम्ही फक्त क्रिप्टो वापरत नाही—आम्ही ते बनवतो.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![अर्जेंटिनाच्या क्रिप्टो प्रकल्पांची यादी](./santiago5.jpeg)
 
 तुम्हाला माहीत आहे का की एकूण डेव्हलपर्सच्या तुलनेत प्रमाणित केल्यावर, अर्जेंटिनामध्ये अमेरिकेच्या तुलनेत 2.8 पट अधिक सक्रिय Web3 बिल्डर्स आहेत?
 
 आणि हे फक्त तेच आहेत जे स्वतः त्यांचे स्थान नोंदवतात.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![देशानुसार Web3 डेव्हलपर्सचे प्रमाण](./santiago6.jpeg)
 
 _स्रोत: [इलेक्ट्रिक कॅपिटल डेव्हलपर रिपोर्ट](https://www.developerreport.com/), [GitHub इनोव्हेशन ग्राफ](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ _स्रोत: [इलेक्ट्रिक कॅपिटल डेव�
 
 फार कमी लोकांना माहीत आहे की स्मार्ट कॉन्ट्रॅक्ट भाषा, जी Vyper ची पूर्ववर्ती होती, ती अर्जेंटिनामधील एका घरातून आलेल्या ऑडिटच्या आधारे चलनातून मागे घेण्यात आली होती.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Serpent भाषेबद्दल विटालिक् बुटेरिन् यांच्या ट्विटचा स्क्रीनशॉट](./santiago7.jpeg)
 
 _[स्रोत](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ _[स्रोत](https://medium.com/@AugurProject/serpent-compiler-vulnerabili
 
 (होय, खालील टी-शर्ट्सवर “Devcon BA 2020” असे लिहिलेले आहे)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020 टी-शर्ट घातलेल्या अर्जेंटिनाच्या बिल्डर्सचे चित्र](./santiago9.jpeg)
 
 _[स्रोत](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[स्रोत](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020
 
 केवळ यामुळे नाही की ते इथेरियमची विकेंद्रीकरणाप्रती असलेली बांधिलकी दर्शवते, तर यामुळे देखील की आम्ही जगाला दाखवू शकतो की आम्ही कशाचे बनलेले आहोत.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect कव्हरेजमधून ब्युनोस आयर्सचे हवाई दृश्य](./santiago10.jpeg)
 
 _[स्रोत](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

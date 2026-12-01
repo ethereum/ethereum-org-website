@@ -25,11 +25,11 @@ Sau khi bạn đã tạo tài khoản Alchemy, bạn có thể tạo khóa API b
 
 1.  Điều hướng đến trang "Create new app" (Tạo ứng dụng mới) trong Bảng điều khiển Alchemy của bạn bằng cách chọn "Select an app" (Chọn một ứng dụng) trên thanh điều hướng và nhấp vào "Create new app"
 
-![Hello world create app](./hello-world-create-app.png)
+![Tạo ứng dụng Hello world](./hello-world-create-app.png)
 
 2. Đặt tên cho ứng dụng của bạn là “Hello World”, cung cấp một mô tả ngắn và chọn một trường hợp sử dụng, ví dụ: "Infra & Tooling". Tiếp theo, tìm kiếm "Ethereum" và chọn mạng lưới.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Giao diện tạo ứng dụng Hello world](./create-app-view-hello-world.png)
 
 3. Nhấp vào "Next" (Tiếp theo) để tiếp tục, sau đó nhấp vào “Create app” (Tạo ứng dụng) và thế là xong! Ứng dụng của bạn sẽ xuất hiện trong menu thả xuống của thanh điều hướng, với một Khóa API có sẵn để sao chép.
 
@@ -41,7 +41,7 @@ Bạn có thể tải xuống MetaMask và tạo một Tài khoản Ethereum mi�
 
 Nếu bạn không thấy Sepolia trong danh sách, hãy mở menu ở góc trên cùng bên phải, chọn "Networks" (Mạng lưới) và bật "Show test networks" (Hiển thị mạng lưới thử nghiệm) ở cuối danh sách mạng lưới (xem [hướng dẫn của MetaMask về cách xem các mạng lưới thử nghiệm](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)). Sau đó chọn "Sepolia" trong menu chọn mạng lưới.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![Ví dụ MetaMask Sepolia](./metamask-sepolia-example.png)
 
 ## Bước 4: Thêm ether từ một vòi {#step-4}
 
@@ -200,7 +200,7 @@ Tạo một tệp `.env` trong thư mục gốc của dự án và thêm khóa r
 - Làm theo [các hướng dẫn này](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) để xuất khóa riêng tư của bạn
 - Xem bên dưới để lấy URL API Alchemy HTTP
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Lấy khóa API Alchemy](./get-alchemy-api-key.png)
 
 Sao chép URL API Alchemy
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 Nếu chúng ta truy cập [Etherscan Sepolia](https://sepolia.etherscan.io/) và tìm kiếm Địa chỉ hợp đồng của mình, chúng ta sẽ có thể thấy rằng nó đã được triển khai thành công. Giao dịch sẽ trông giống như thế này:
 
-![etherscan contract](./etherscan-contract.png)
+![Hợp đồng Etherscan](./etherscan-contract.png)
 
 Địa chỉ `From` phải khớp với Địa chỉ Tài khoản MetaMask của bạn và Địa chỉ `To` sẽ ghi là “Contract Creation” (Tạo hợp đồng) nhưng nếu chúng ta nhấp vào giao dịch, chúng ta sẽ thấy Địa chỉ hợp đồng của mình trong trường `To`:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Giao dịch Etherscan](./etherscan-transaction.png)
 
 Chúc mừng! Bạn vừa triển khai một hợp đồng thông minh lên Chuỗi Ethereum 🎉
 

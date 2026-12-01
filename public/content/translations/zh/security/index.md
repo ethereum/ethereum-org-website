@@ -79,7 +79,7 @@ lang: zh
 
 ### 推特广告网络钓鱼 {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![推特链接网络钓鱼](./twitterPhishingScam.png)
 
 有一种方法可以欺骗推特（也称为 X）的链接预览功能（展开），从而可能欺骗用户，让他们以为自己正在访问一个合法的网站。这种技术利用了推特为推文中分享的 URL 生成预览的机制，例如显示 _来自 ethereum.org_（如上所示），而实际上他们被重定向到了一个恶意网站。
 
@@ -97,7 +97,7 @@ lang: zh
 
 2020 年 7 月发生了一起备受瞩目的此类事件，当时知名名人和组织的推特账户遭到黑客攻击。黑客同时在被黑账户上发布了比特币赠品活动。尽管这些欺骗性推文很快被发现并删除，但黑客仍然成功卷走了 11 个比特币（截至 2021 年 9 月价值 50 万美元）。
 
-![A scam on Twitter](./appleTwitterScam.png)
+![推特上的骗局](./appleTwitterScam.png)
 
 ### 名人赠品 {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ lang: zh
 
 **赠品活动总是骗局。如果你将资金发送到这些账户，你将永远失去它们。**
 
-![A scam on YouTube](./youtubeScam.png)
+![YouTube 上的骗局](./youtubeScam.png)
 
 ### 客服支持骗局 {#support-scams}
 
@@ -115,7 +115,7 @@ lang: zh
 
 许多关于以太坊的讨论都发生在 Discord 上。客服支持骗子通常会通过在公共 Discord 频道中搜索支持问题来寻找目标，然后向提问者发送私信提供支持。通过建立信任，客服支持骗子试图诱骗你泄露私钥或将资金发送到他们的钱包。
 
-![A support scam on Discord](./discordScam.png)
+![Discord 上的客服支持骗局](./discordScam.png)
 
 作为一般规则，工作人员绝不会通过私人的、非官方的渠道与你沟通。在与客服支持人员打交道时，请记住以下几点：
 
@@ -162,7 +162,7 @@ _注意：存在可能代表已质押 ETH 的衍生代币/代码（即来自 Roc
 
 **不要相信互联网上的陌生人代你投资。你会失去你的加密货币。**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![YouTube 上的交易经纪人骗局](./brokerScam.png)
 
 ### 加密货币矿池骗局 {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ _注意：存在可能代表已质押 ETH 的衍生代币/代码（即来自 Roc
 
 记住你拥有的每个账户的强大、唯一的密码并不理想。密码管理器为你所有的密码提供了一个安全的加密存储库，你可以通过一个强大的主密码来访问它。在注册新服务时，它们还会建议使用强密码，因此你无需自己创建。许多密码管理器还会告诉你是否卷入了数据泄露事件，从而允许你在任何恶意攻击发生之前更改密码。
 
-![Example of using a password manager](./passwordManager.png)
+![使用密码管理器的示例](./passwordManager.png)
 
 #### 尝试使用密码管理器： {#try-password-manager}
 

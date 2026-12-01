@@ -79,7 +79,7 @@ Mustahil untuk menghentikan penipu sepenuhnya, tetapi kita dapat membuat mereka 
 
 ### Phishing iklan Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing tautan Twitter](./twitterPhishingScam.png)
 
 Ada metode untuk memalsukan fitur pratinjau tautan Twitter (juga dikenal sebagai X) (unfurling) untuk berpotensi menipu pengguna agar berpikir bahwa mereka mengunjungi situs web yang sah. Teknik ini mengeksploitasi mekanisme Twitter untuk menghasilkan pratinjau URL yang dibagikan dalam tweet, dan menampilkan _dari ethereum.org_ misalnya (ditunjukkan di atas), padahal sebenarnya mereka dialihkan ke situs berbahaya.
 
@@ -97,7 +97,7 @@ Penipuan ini biasanya menetapkan waktu kesempatan yang terbatas untuk mengklaim 
 
 Versi tingkat tinggi dari hal ini terjadi pada Juli 2020, ketika akun Twitter selebritas dan organisasi terkemuka diretas. Peretas secara bersamaan memposting giveaway Bitcoin di akun yang diretas. Meskipun tweet yang menipu dengan cepat diketahui dan dihapus, para peretas masih berhasil lolos dengan 11 bitcoin (atau $500.000 pada September 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Penipuan di Twitter](./appleTwitterScam.png)
 
 ### Giveaway selebritas {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin paling sering digunakan dalam penipuan ini, tetapi banyak orang 
 
 **Giveaway selalu merupakan penipuan. Jika Anda mengirim dana Anda ke akun-akun ini, Anda akan kehilangannya selamanya.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Penipuan di YouTube](./youtubeScam.png)
 
 ### Penipuan dukungan {#support-scams}
 
@@ -115,7 +115,7 @@ Mata uang kripto adalah teknologi yang relatif muda dan sering disalahpahami. Pe
 
 Sebagian besar diskusi tentang Ethereum terjadi di Discord. Penipu dukungan umumnya akan menemukan target mereka dengan mencari pertanyaan dukungan di saluran discord publik dan kemudian mengirimkan pesan pribadi kepada penanya yang menawarkan dukungan. Dengan membangun kepercayaan, penipu dukungan mencoba menipu Anda agar mengungkapkan kunci privat Anda atau mengirim dana Anda ke dompet mereka.
 
-![A support scam on Discord](./discordScam.png)
+![Penipuan dukungan di Discord](./discordScam.png)
 
 Sebagai aturan umum, staf tidak akan pernah berkomunikasi dengan Anda melalui saluran pribadi yang tidak resmi. Beberapa hal sederhana yang perlu diingat saat berurusan dengan dukungan:
 
@@ -162,7 +162,7 @@ Para penipu ini sering menemukan target dengan menggunakan akun palsu di YouTube
 
 **Jangan memercayai orang asing di internet untuk berinvestasi atas nama Anda. Anda akan kehilangan kripto Anda.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Penipuan broker trading di YouTube](./brokerScam.png)
 
 ### Penipuan pool penambangan kripto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Kata sandi kuat yang telah terungkap dalam pelanggaran data tidak lagi menjadi k
 
 Mengingat kata sandi yang kuat dan unik untuk setiap akun yang Anda miliki tidaklah ideal. Pengelola kata sandi menawarkan penyimpanan terenkripsi yang aman untuk semua kata sandi Anda yang dapat Anda akses melalui satu kata sandi utama yang kuat. Mereka juga menyarankan kata sandi yang kuat saat mendaftar untuk layanan baru, sehingga Anda tidak perlu membuatnya sendiri. Banyak pengelola kata sandi juga akan memberi tahu Anda jika Anda telah terlibat dalam pelanggaran data, memungkinkan Anda untuk mengubah kata sandi sebelum serangan berbahaya apa pun.
 
-![Example of using a password manager](./passwordManager.png)
+![Contoh penggunaan pengelola kata sandi](./passwordManager.png)
 
 #### Coba pengelola kata sandi: {#try-password-manager}
 

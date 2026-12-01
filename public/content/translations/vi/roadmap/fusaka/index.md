@@ -53,7 +53,7 @@ Các Phân nhánh chỉ dành cho tham số khối dữ liệu có thể đượ
 
 Khi các khối dữ liệu lần đầu tiên được thêm vào mạng lưới trong bản nâng cấp Dencun, mục tiêu là 3. Con số đó đã được tăng lên 6 trong Pectra và, sau Fusaka, giờ đây nó có thể được tăng lên ở một tốc độ bền vững độc lập với các bản nâng cấp mạng lưới lớn này.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Biểu đồ cho thấy số lượng khối dữ liệu trung bình mỗi khối và mục tiêu tăng dần qua các bản nâng cấp](./average-blob-count-per-block.webp)
 
 Nguồn biểu đồ: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

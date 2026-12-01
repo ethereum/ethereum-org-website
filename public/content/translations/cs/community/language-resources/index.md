@@ -16,7 +16,7 @@ Víte o vzdělávacím zdroji ve vašem jazyce? [Otevřete issue](https://github
 
 Ethereum.org je nativně přeloženo do více než 40 jazyků, které najdete pomocí naší nabídky pro výběr jazyka umístěné v horní části každé stránky.
 
-![Language selector menu](./language-selector-menu.png)
+![Nabídka pro výběr jazyka](./language-selector-menu.png)
 
 Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se také zapojit do [překladatelského programu ethereum.org](/contributing/translation-program/) a pomoci nám s překladem webu.
 

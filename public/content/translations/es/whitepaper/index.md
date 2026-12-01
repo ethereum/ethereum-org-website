@@ -25,7 +25,7 @@ El mecanismo detrás de la prueba de trabajo (PoW) fue un gran avance en el espa
 
 ### Bitcoin como un sistema de transición de estado {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transición de estado de Ethereum](./ethereum-state-transition.png)
 
 Desde un punto de vista técnico, el libro mayor de una criptomoneda como Bitcoin puede considerarse como un sistema de transición de estado, donde hay un «estado» que consiste en el estado de propiedad de todos los bitcoins existentes y una «función de transición de estado» que toma un estado y una transacción y genera un nuevo estado que es el resultado. En un sistema bancario estándar, por ejemplo, el estado es un balance general, una transacción es una solicitud para mover $X de A a B, y la función de transición de estado reduce el valor en la cuenta de A en $X y aumenta el valor en la cuenta de B en $X. Si la cuenta de A tiene menos de $X en primer lugar, la función de transición de estado devuelve un error. Por lo tanto, se puede definir formalmente:
 
@@ -73,7 +73,7 @@ La primera mitad del primer paso evita que los remitentes de transacciones gaste
 
 ### Minería {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Bloques de Ethereum](./ethereum-blocks.png)
 
 Si tuviéramos acceso a un servicio centralizado confiable, este sistema sería trivial de implementar; simplemente podría codificarse exactamente como se describe, utilizando el disco duro de un servidor centralizado para realizar un seguimiento del estado. Sin embargo, con Bitcoin estamos intentando construir un sistema de moneda descentralizada, por lo que necesitaremos combinar el sistema de transacciones de estado con un sistema de consenso para garantizar que todos estén de acuerdo en el orden de las transacciones. El proceso de consenso descentralizado de Bitcoin requiere que los nodos de la red intenten continuamente producir paquetes de transacciones llamados «bloques». La red está diseñada para producir aproximadamente un bloque cada diez minutos, y cada bloque contiene una marca de tiempo, un nonce, una referencia (es decir, el hash) al bloque anterior y una lista de todas las transacciones que han tenido lugar desde el bloque anterior. Con el tiempo, esto crea una «cadena de bloques» persistente y en constante crecimiento que se actualiza constantemente para representar el último estado del libro mayor de Bitcoin.
 
@@ -103,7 +103,7 @@ Una vez que se ha llevado a cabo el paso (1), después de unos minutos, algún m
 
 ### Árboles de Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV en Bitcoin](./spv-bitcoin.png)
 
 _Izquierda: basta con presentar solo un pequeño número de nodos en un árbol de Merkle para dar una prueba de la validez de una rama._
 
@@ -186,7 +186,7 @@ Tenga en cuenta que la asignación de gas asignada por una transacción o contra
 
 ### Función de transición de estado de Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transición de estado de ether](./ether-state-transition.png)
 
 La función de transición de estado de Ethereum, `APPLY(S,TX) -> S'` se puede definir de la siguiente manera:
 
@@ -231,7 +231,7 @@ El modelo de ejecución formal del código EVM es sorprendentemente simple. Mien
 
 ### Cadena de bloques y minería {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagrama de aplicación de bloque de Ethereum](./ethereum-apply-block-diagram.png)
 
 La cadena de bloques de Ethereum es en muchos sentidos similar a la cadena de bloques de Bitcoin, aunque tiene algunas diferencias. La principal diferencia entre Ethereum y Bitcoin con respecto a la arquitectura de la cadena de bloques es que, a diferencia de Bitcoin, los bloques de Ethereum contienen una copia tanto de la lista de transacciones como del estado más reciente. Aparte de eso, otros dos valores, el número de bloque y la dificultad, también se almacenan en el bloque. El algoritmo básico de validación de bloques en Ethereum es el siguiente:
 
@@ -447,7 +447,7 @@ El modelo de emisión será el siguiente:
 
 #### Tasa de crecimiento de la oferta a largo plazo (porcentaje) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflación de Ethereum](./ethereum-inflation.png)
 
 _A pesar de la emisión lineal de la moneda, al igual que con Bitcoin, con el tiempo la tasa de crecimiento de la oferta tiende a cero._
 

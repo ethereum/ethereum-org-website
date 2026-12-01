@@ -23,7 +23,7 @@ Zde je moje cesta od animátorky memů ze světa decentralizovaných financí (D
 
 Snažím se narušit starý hollywoodský systém, protože je na nic. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Animovaný sestřih záběrů z videotvorby pplpleasr](./pplpleasr-intro.mp4)
 
 Můj první virální moment přišel, když jsem v roce 2021 vytvořila [oznamovací video pro Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20), které získalo přes 500 000 zhlédnutí za 24 hodin.
 
@@ -39,7 +39,7 @@ Nebyla to žádná velryba. Bylo to 23 adres peněženek, které na místě zalo
 
 Tento prodej odstartoval vlnu kolektivní tvorby kapitálu, kterou pociťujeme dodnes. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Koláž snímků obrazovky s titulky médií o spuštění a nákupu PleasrDAO](./pplpleasr-2.jpeg) 
 
 Byl to kulturní moment, který dokázal, že koordinace kolektivního kapitálu na Ethereu je nejen možná, ale i mocná. Pomohlo to inspirovat protokol Juicebox, PartyDAO a další.
 
@@ -49,7 +49,7 @@ Později toho léta jsem vytvořila NFT, která pomohla zafinancovat [Ethereum: 
 
 Za 48 hodin se vybralo 1 036 ETH, financováno výhradně komunitou Etherea. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Snímek obrazovky crowdfundingu vybírajícího ETH pro Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 Přimělo mě to položit si větší otázku: Pokud Ethereum dokáže zafinancovat jeden film, proč ne mnoho dalších?
 
@@ -64,13 +64,13 @@ Naším prvním experimentem byl anime seriál s názvem [White Rabbit](https://
 - Stakovali je, aby mohli hlasovat o rozhodnutích v ději přímo v přehrávači
 - Získávali ERC-20 (náš token pozornosti) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Demo anime White Rabbit ve stylu vyber si své vlastní dobrodružství](./white-rabbit.mp4#800x400)
 
 Token ERC-20 byl vydáván na základě bonding křivky (bonding curve). Čím dříve a více jste se zapojili, tím více jste získali. Hlasování (například o pojmenování hlavní postavy Mirai) probíhalo přes Snapshot. 
 
 Účast nebyla jen odměňována, pomáhala utvářet samotný příběh.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Snímek obrazovky onchain hlasování držitelů tokenů o jménu hlavní postavy v anime seriálu White Rabbit](./pplpleasr-5.jpeg) 
 
 Jedna z částí, na kterou jsem nejvíce hrdá: titulky. Nebyly statické, ale aktualizovaly se v reálném čase.
 
@@ -80,7 +80,7 @@ Na základě příspěvku byli fanoušci uvedeni jako:
 - Přidružený producent
 - Asistent produkce (za poslední místo, lol) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Snímek obrazovky filmových titulků v anime seriálu White Rabbit](./pplpleasr-6.jpeg) 
 
 Každý producent v titulcích je ENS nebo adresa peněženky. Pořadí se aktualizuje živě, jako účetní kniha.
 
@@ -94,7 +94,7 @@ White Rabbit měl premiéru na hlavním pódiu na Devconu 2024. Byl nominován n
 
 Nejde o honbu za slávou, ale spíše o to, že příběhy z Etherea mohou posouvat kulturu. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Kombinovaný obrázek ukazující fotografii z premiéry White Rabbit na Devconu a snímek obrazovky Mirai na obálce Vogue Taiwan](./pplpleasr-7.png) 
 
 Právě jsme vydali 5 originálních pilotních dílů napříč různými žánry, každý od jiného tvůrce. Financováno a koprodukováno námi.
 
@@ -116,7 +116,7 @@ Pokud dostatek z nás přispěje cenou jedné kávy, můžeme financovat skvěl�
 
 Společně můžeme dokázat, že tento systém funguje, takže do Web3 bude chtít přijít více tvůrců a fanoušků. Ne proto, že musí, ale proto, že je to lepší.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Kombinovaný obrázek ukazující dva záběry z filmů Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

@@ -20,7 +20,7 @@ Portfel to aplikacja, która pomaga zarządzać kontem Ethereum. Do wyboru są d
 
 Jeśli jesteś początkujący, możesz wybrać filtr „Nowy w krypto” na stronie „znajdź portfel”, aby zidentyfikować portfele, które powinny zawierać wszystkie niezbędne funkcje odpowiednie dla początkujących.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Wybór filtra na stronie „znajdź portfel”](./wallet-box.png)
 
 Dostępne są również inne filtry profili, aby dostosować wybór do Twoich potrzeb. Oto przykłady powszechnie używanych portfeli – przed zaufaniem jakiemukolwiek oprogramowaniu powinieneś przeprowadzić własne rozeznanie.
 

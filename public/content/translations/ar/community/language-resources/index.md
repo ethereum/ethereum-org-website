@@ -16,7 +16,7 @@ lang: ar
 
 تمت ترجمة <span dir="ltr">Ethereum.org</span> بشكل أصلي إلى أكثر من <span dir="ltr">40</span> لغة والتي يمكنك العثور عليها باستخدام قائمة اختيار اللغات الخاصة بنا، والموجودة في أعلى كل صفحة.
 
-![Language selector menu](./language-selector-menu.png)
+![قائمة اختيار اللغة](./language-selector-menu.png)
 
 إذا كنت ثنائي اللغة وترغب في مساعدتنا في الوصول إلى المزيد من الأشخاص، يمكنك أيضًا المشاركة في [برنامج ترجمة <span dir="ltr">ethereum.org</span>](/contributing/translation-program/) ومساعدتنا في ترجمة الموقع.
 

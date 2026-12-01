@@ -16,7 +16,7 @@ Si prefiere leer en su idioma nativo o conoce a alguien que no habla inglés, a 
 
 Ethereum.org está traducido de forma nativa a más de 40 idiomas que puede encontrar utilizando nuestro menú selector de idiomas, ubicado en la parte superior de cada página.
 
-![Language selector menu](./language-selector-menu.png)
+![Menú selector de idiomas](./language-selector-menu.png)
 
 Si es bilingüe y quiere ayudarnos a llegar a más personas, también puede participar en el [Programa de traducción de ethereum.org](/contributing/translation-program/) y ayudarnos a traducir el sitio web.
 

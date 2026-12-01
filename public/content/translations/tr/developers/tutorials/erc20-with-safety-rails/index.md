@@ -18,7 +18,7 @@ Ethereum hakkındaki harika şeylerden biri, işlemlerinizi değiştirebilecek v
 Tam kaynak kodunu görmek isterseniz:
 
 1. [Remix IDE](https://remix.ethereum.org/)'yi açın.
-2. GitHub'ı klonla simgesine tıklayın (![clone github icon](icon-clone.png)).
+2. GitHub'ı klonla simgesine tıklayın (![GitHub'ı klonla simgesi](icon-clone.png)).
 3. `https://github.com/qbzzt/20220815-erc20-safety-rails` GitHub deposunu klonlayın.
 4. **contracts > erc20-safety-rails.sol** dosyasını açın.
 

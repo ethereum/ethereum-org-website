@@ -89,7 +89,7 @@ JSON 파일 편집을 마치면, 이미지를 업로드할 때와 동일한 단�
 
 이제 컨트랙트와 상호 작용하기 위해 코드에 컨트랙트 인스턴스를 만들어야 합니다. 이를 위해서는 1부에서 배포 스크립트가 출력한 컨트랙트 주소가 필요합니다. 컨트랙트를 배포할 때 사용한 주소를 조회하여 [Etherscan](https://sepolia.etherscan.io/)이나 [Blockscout](https://eth-sepolia.blockscout.com/)에서도 찾을 수 있습니다.
 
-![View your contract address on Etherscan](./view-contract-etherscan.png)
+![Etherscan에서 컨트랙트 주소 보기](./view-contract-etherscan.png)
 
 위의 예에서 컨트랙트 주소는 0x5a738a5c5fe46a1fd5ee7dd7e38f722e2aef7778입니다.
 
@@ -176,7 +176,7 @@ Pinata에 업로드한 `nft-metadata.json`을 기억하시나요? Pinata에서 �
 
 > 새 창에서 `https://gateway.pinata.cloud/ipfs/<metadata-CID>`를 로드하여 복사한 CID가 <strong>nft-metadata.json</strong>에 연결되는지 다시 확인하세요. 페이지는 아래 스크린샷과 유사해야 합니다:
 
-![Your page should display the json metadata](./metadataJSON.png)_페이지에 json 메타데이터가 표시되어야 합니다_
+![페이지에 json 메타데이터가 표시되어야 합니다](./metadataJSON.png)_페이지에 json 메타데이터가 표시되어야 합니다_
 
 전체적으로 코드는 다음과 같아야 합니다:
 
@@ -222,7 +222,7 @@ Your NFT was minted in block <block number>
 
 트랜잭션의 세부 정보를 보려면 [Etherscan](https://sepolia.etherscan.io/)이나 [Blockscout](https://eth-sepolia.blockscout.com/)에서 해당 해시를 검색하세요.
 
-![View your NFT transaction hash on Etherscan](./view-nft-etherscan.png)_Etherscan에서 NFT 트랜잭션 해시 보기_
+![Etherscan에서 NFT 트랜잭션 해시 보기](./view-nft-etherscan.png)_Etherscan에서 NFT 트랜잭션 해시 보기_
 
 이것으로 끝입니다! 이제 이더리움 블록체인에 NFT를 배포하고 발행했습니다 <Emoji text=":money_mouth_face:" size={1} />
 

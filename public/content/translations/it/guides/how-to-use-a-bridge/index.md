@@ -27,19 +27,19 @@ Alcuni layer 2 popolari sono:
 
 Assicurati che il tuo portafoglio sia connesso alla rete Mainnet di Ethereum. In caso contrario, il sito web ti chiederà automaticamente di cambiare rete.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Interfaccia comune per trasferire token tramite ponte](./bridge1.png)
 
 ## 4. Specifica l'importo e sposta i fondi {#4-specify-the-amount-and-move-the-funds}
 
 Controlla l'importo che otterrai in cambio sulla rete layer 2 e le commissioni per evitare spiacevoli sorprese.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Interfaccia comune per trasferire token tramite ponte](./bridge2.png)
 
 ## 5. Conferma la transazione nel tuo portafoglio {#5-confirm-the-transaction-in-your-wallet}
 
 Dovrai pagare una commissione (chiamata [gas](/glossary/#gas)) sotto forma di ETH per l'elaborazione della transazione.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Interfaccia comune per trasferire token tramite ponte](./bridge3.png)
 
 ## 6. Attendi che i tuoi fondi vengano spostati {#6-wait-for-your-funds-to-be-moved}
 

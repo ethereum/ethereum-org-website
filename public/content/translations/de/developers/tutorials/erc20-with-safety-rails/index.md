@@ -18,7 +18,7 @@ Beachten Sie, dass wir zwar den [OpenZeppelin ERC-20-Token-Vertrag](https://gith
 Wenn Sie den vollständigen Quellcode sehen möchten:
 
 1. Öffnen Sie die [Remix IDE](https://remix.ethereum.org/).
-2. Klicken Sie auf das GitHub-Klonen-Symbol (![clone github icon](icon-clone.png)).
+2. Klicken Sie auf das GitHub-Klonen-Symbol (![GitHub-Klonen-Symbol](icon-clone.png)).
 3. Klonen Sie das GitHub-Repository `https://github.com/qbzzt/20220815-erc20-safety-rails`.
 4. Öffnen Sie **contracts > erc20-safety-rails.sol**.
 

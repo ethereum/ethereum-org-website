@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  نیویگیشن بار میں <span dir="ltr">"Select an app"</span> کو منتخب کر کے اور <span dir="ltr">"Create new app"</span> پر کلک کر کے اپنے Alchemy ڈیش بورڈ میں <span dir="ltr">"Create new app"</span> صفحہ پر جائیں۔
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world ایپ بنائیں](./hello-world-create-app.png)
 
 2. اپنی ایپ کا نام <span dir="ltr">"Hello World"</span> رکھیں، ایک مختصر تفصیل فراہم کریں، اور استعمال کا کیس منتخب کریں، مثلاً، <span dir="ltr">"Infra & Tooling"</span>۔ اس کے بعد، <span dir="ltr">"Ethereum"</span> تلاش کریں اور نیٹ ورک منتخب کریں۔
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world ایپ بنانے کا منظر](./create-app-view-hello-world.png)
 
 3. آگے بڑھنے کے لیے <span dir="ltr">"Next"</span> پر کلک کریں، پھر <span dir="ltr">"Create app"</span> اور بس! آپ کی ایپ نیویگیشن بار کے ڈراپ ڈاؤن مینو میں ظاہر ہونی چاہیے، جس کے ساتھ کاپی کرنے کے لیے ایک API کلید دستیاب ہوگی۔
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 اگر آپ کو Sepolia فہرست میں نظر نہیں آتا، تو اوپری دائیں کونے میں مینو کھولیں، <span dir="ltr">"Networks"</span> کو منتخب کریں، اور نیٹ ورک کی فہرست کے نیچے <span dir="ltr">"Show test networks"</span> کو آن کریں ([ٹیسٹ نیٹس دیکھنے کے لیے میٹاماسک کی گائیڈ](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) دیکھیں)۔ پھر نیٹ ورک کے انتخاب کے مینو میں <span dir="ltr">"Sepolia"</span> کو منتخب کریں۔
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia کی مثال](./metamask-sepolia-example.png)
 
 ## مرحلہ 4: فوسٹ سے ایتھر شامل کریں {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - اپنی نجی کلید ایکسپورٹ کرنے کے لیے [ان ہدایات](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) پر عمل کریں۔
 - HTTP Alchemy API URL حاصل کرنے کے لیے نیچے دیکھیں۔
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API کلید حاصل کریں](./get-alchemy-api-key.png)
 
 Alchemy API URL کاپی کریں
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 اگر ہم [Sepolia Etherscan](https://sepolia.etherscan.io/) پر جائیں اور اپنے کنٹریکٹ کا پتہ تلاش کریں تو ہمیں یہ دیکھنے کے قابل ہونا چاہیے کہ اسے کامیابی سے تعینات کر دیا گیا ہے۔ ٹرانزیکشن کچھ اس طرح نظر آئے گی:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan کنٹریکٹ](./etherscan-contract.png)
 
 `From` کا پتہ آپ کے میٹاماسک اکاؤنٹ کے پتے سے میل کھانا چاہیے اور To کے پتے میں <span dir="ltr">“Contract Creation”</span> لکھا ہوگا لیکن اگر ہم ٹرانزیکشن پر کلک کریں تو ہمیں `To` فیلڈ میں اپنے کنٹریکٹ کا پتہ نظر آئے گا:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan ٹرانزیکشن](./etherscan-transaction.png)
 
 مبارک ہو! آپ نے ابھی ایتھیریم چین پر ایک سمارٹ کنٹریکٹ تعینات کیا ہے 🎉
 

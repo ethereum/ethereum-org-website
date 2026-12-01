@@ -79,7 +79,7 @@ Không thể ngăn chặn hoàn toàn những kẻ lừa đảo, nhưng chúng t
 
 ### Lừa đảo qua quảng cáo trên Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Lừa đảo qua liên kết trên Twitter](./twitterPhishingScam.png)
 
 Có một phương pháp giả mạo tính năng xem trước liên kết của Twitter (còn được gọi là X) (unfurling) để có khả năng đánh lừa người dùng nghĩ rằng họ đang truy cập một trang web hợp pháp. Kỹ thuật này khai thác cơ chế của Twitter để tạo bản xem trước của các URL được chia sẻ trong các tweet và hiển thị _từ ethereum.org_ chẳng hạn (như hình trên), trong khi thực tế họ đang bị chuyển hướng đến một trang web độc hại.
 
@@ -97,7 +97,7 @@ Những trò lừa đảo này thường quy định một khoảng thời gian 
 
 Một phiên bản nổi tiếng của việc này đã xảy ra vào tháng 7 năm 2020, khi tài khoản Twitter của các tổ chức và người nổi tiếng bị tấn công. Tin tặc đã đồng thời đăng một chương trình tặng Bitcoin trên các tài khoản bị tấn công. Mặc dù các tweet lừa đảo đã nhanh chóng bị phát hiện và xóa, nhưng tin tặc vẫn tẩu thoát với 11 bitcoin (hoặc 500.000 đô la tính đến tháng 9 năm 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Một vụ lừa đảo trên Twitter](./appleTwitterScam.png)
 
 ### Tặng quà từ người nổi tiếng {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin được sử dụng thường xuyên nhất trong trò lừa đ
 
 **Các chương trình tặng quà luôn là lừa đảo. Nếu bạn gửi tiền của mình vào các tài khoản này, bạn sẽ mất chúng vĩnh viễn.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Một vụ lừa đảo trên YouTube](./youtubeScam.png)
 
 ### Lừa đảo hỗ trợ {#support-scams}
 
@@ -115,7 +115,7 @@ Tiền mã hóa là một công nghệ tương đối non trẻ và hay bị hi�
 
 Phần lớn các cuộc thảo luận về Ethereum diễn ra trên Discord. Những kẻ lừa đảo hỗ trợ thường sẽ tìm thấy mục tiêu của chúng bằng cách tìm kiếm các câu hỏi hỗ trợ trong các kênh discord công khai và sau đó gửi cho người hỏi một tin nhắn riêng tư đề nghị hỗ trợ. Bằng cách xây dựng lòng tin, những kẻ lừa đảo hỗ trợ cố gắng lừa bạn tiết lộ khóa riêng tư hoặc gửi tiền vào ví của chúng.
 
-![A support scam on Discord](./discordScam.png)
+![Một vụ lừa đảo hỗ trợ trên Discord](./discordScam.png)
 
 Theo nguyên tắc chung, nhân viên sẽ không bao giờ giao tiếp với bạn thông qua các kênh riêng tư, không chính thức. Một số điều đơn giản cần ghi nhớ khi giải quyết vấn đề hỗ trợ:
 
@@ -162,7 +162,7 @@ Những kẻ lừa đảo này thường tìm mục tiêu bằng cách sử dụ
 
 **Đừng tin tưởng những người lạ trên internet để đầu tư thay cho bạn. Bạn sẽ mất tiền mã hóa của mình.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Một vụ lừa đảo môi giới giao dịch trên YouTube](./brokerScam.png)
 
 ### Lừa đảo nhóm khai thác tiền mã hóa {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Một mật khẩu mạnh đã bị tiết lộ trong một vụ vi phạm dữ 
 
 Việc ghi nhớ các mật khẩu mạnh, duy nhất cho mọi tài khoản bạn có không phải là lý tưởng. Trình quản lý mật khẩu cung cấp một kho lưu trữ an toàn, được mã hóa cho tất cả các mật khẩu của bạn mà bạn có thể truy cập thông qua một mật khẩu chính mạnh. Chúng cũng đề xuất các mật khẩu mạnh khi đăng ký một dịch vụ mới, vì vậy bạn không cần phải tự tạo. Nhiều trình quản lý mật khẩu cũng sẽ cho bạn biết nếu bạn có liên quan đến một vụ vi phạm dữ liệu, cho phép bạn thay đổi mật khẩu trước bất kỳ cuộc tấn công độc hại nào.
 
-![Example of using a password manager](./passwordManager.png)
+![Ví dụ về việc sử dụng trình quản lý mật khẩu](./passwordManager.png)
 
 #### Dùng thử một trình quản lý mật khẩu: {#try-password-manager}
 

@@ -50,7 +50,7 @@ lang: zh-tw
 
 從一開始，以太坊就計畫實施基於權益證明的共識機制，但在不犧牲安全性和去中心化的情況下做到這一點，花費了多年的專注研發。因此，最初使用了工作量證明機制來啟動網路。工作量證明要求礦工使用他們的運算硬體來計算一個數值，在此過程中會消耗能源。
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![比較以太坊在合併前後的能源消耗，左側使用艾菲爾鐵塔（高 330 公尺）來象徵合併前的高能源消耗，右側則使用 4 公分高的樂高小人來代表合併後能源使用量的大幅減少](energy_consumption_pre_post_merge.png)
 
 CCRI 估計，合併 (The Merge) 使以太坊的年化電力消耗減少了 **99.988%** 以上。同樣地，以太坊的碳足跡減少了約 **99.992%**（從 11,016,000 噸降至 870 噸二氧化碳當量）。客觀來看，如上圖所示，排放量的減少就像是從艾菲爾鐵塔的高度縮小到一個小塑膠玩具人偶。因此，保護網路安全的環境成本大幅降低。同時，網路的安全性也被認為有所提升。
 

@@ -31,7 +31,7 @@ SAMLは中央集権型のプロトコルです。サービスプロバイダー�
 
 例えば、SPは企業に旅行サービスを提供する旅行代理店であり、IdPは企業の社内ウェブサイトである場合があります。従業員が出張を予約する必要がある場合、旅行代理店は実際に旅行を予約させる前に、企業による認証のために従業員を送信します。
 
-![Step by step SAML process](./fig-01-saml.png)
+![ステップバイステップのSAMLプロセス](./fig-01-saml.png)
 
 これは、ブラウザ、SP、IdPの3つのエンティティがアクセスを交渉する方法です。SPは、ブラウザを使用しているユーザーについて事前に何も知る必要はなく、IdPを信頼するだけで済みます。
 
@@ -39,11 +39,11 @@ SAMLは中央集権型のプロトコルです。サービスプロバイダー�
 
 イーサリアムは分散型システムです。
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![イーサリアムのログオン](./fig-02-eth-logon.png)
 
 ユーザーは秘密鍵（通常はブラウザ拡張機能に保持されます）を持っています。秘密鍵から公開鍵を導出でき、そこから20バイトのアドレスを導出できます。ユーザーがシステムにログインする必要がある場合、ナンス（1回限りの値）を含むメッセージに署名するよう求められます。サーバーは、その署名がそのアドレスによって作成されたことを検証できます。
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![アテステーションからの追加データの取得](./fig-03-eas-data.png)
 
 署名はイーサリアムのアドレスのみを検証します。他のユーザー属性を取得するには、通常[アテステーション](https://attest.org/)を使用します。アテステーションには通常、以下のフィールドがあります。
 
@@ -88,7 +88,7 @@ yarn start
 
 ステップバイステップで何が起こるかを説明します。
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![イーサリアムを使用しない通常のSAMLログオン](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -484,7 +484,7 @@ yarn start
 
 変更点は、前の図のステップ4〜5にあります。
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![イーサリアム署名を使用したSAML](./fig-05-saml-w-signature.png)
 
 変更したファイルは`idp.mts`のみです。変更された部分は以下の通りです。
 
@@ -718,7 +718,7 @@ yarn start
 
 ### 詳細な説明 {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![イーサリアムアドレスからメールアドレスを取得](./fig-06-saml-sig-n-email.png)
 
 新しいステップは、GraphQL通信であるステップ5.6と5.7です。
 
