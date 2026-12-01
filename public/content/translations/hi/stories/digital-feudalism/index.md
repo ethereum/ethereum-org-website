@@ -29,7 +29,7 @@ lang: hi
 
 उनकी शर्तें बदलती हैं। आपका काम गायब हो जाता है। 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![एक बंद दरवाजे पर खड़ा एक वीडियो गेम एक्सप्लोरर कैरेक्टर](./tarrance-image-1.png)
 
 गेमिंग से ज्यादा डिजिटल सामंतवाद कहीं और स्पष्ट नहीं है।
 
@@ -37,13 +37,13 @@ lang: hi
 
 ['Stop Killing Games' आंदोलन](https://en.wikipedia.org/wiki/Stop_Killing_Games) इसलिए मौजूद है क्योंकि खिलाड़ी अब तंग आ चुके हैं। 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![उपयोगकर्ता का एक्सेस रद्द किए गए वीडियो गेम का स्क्रीनशॉट](./tarrance-2.png)
 
 यह इथेरियम की प्रसिद्ध मूल कहानी का हिस्सा है।
 
 जब Blizzard ने विटालिक बुटेरिन (इथेरियम के सह-संस्थापक) के World of Warcraft कैरेक्टर को कमजोर (nerf) कर दिया, तो उन्हें खतरे का एहसास हुआ: केंद्रीकृत नियंत्रण का मतलब है कि आपके द्वारा बनाई गई हर चीज को एक झटके में नष्ट किया जा सकता है। 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![रून्स को देखता हुआ एक वीडियो गेम एक्सप्लोरर कैरेक्टर](./tarrance-3.png) 
 
 यहाँ तक कि जब गेम बचे रहते हैं, तब भी आपके द्वारा बनाई गई हर चीज़ खतरे में होती है।
 
@@ -59,7 +59,7 @@ Valve ने रातों-रात ट्रेड-इन नियम ब�
 
 उन्होंने आतिशबाजी की और अलविदा कहा। यह उस दुनिया का अंतिम संस्कार था जिसे उन्होंने बनाया और प्यार किया, लेकिन जिसके वे कभी मालिक नहीं थे। 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies गेम के बंद होने वाले इन-गेम इवेंट के दौरान गेम लैंडस्केप और कम्युनिटी का स्क्रीनशॉट](./tarrance-4.png) 
 
 ## क्या होता है जब खिलाड़ी अपनी दुनिया को नियंत्रित करते हैं {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Valve ने रातों-रात ट्रेड-इन नियम ब�
 
 अधिकारों की एक डिजिटल घोषणा।
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![अधिकारों की डिजिटल घोषणा का चित्रण](./tarrance-5.png) 
 
 [ऑनचेन गेमिंग](/gaming/) की भावना ओपन-सोर्स की भावना है।
 
@@ -77,13 +77,13 @@ Valve ने रातों-रात ट्रेड-इन नियम ब�
 
 अब [Dojo](https://dojoengine.org/) जैसे ऑनचेन इंजन गेम स्टूडियो को केंद्रीकृत सर्वर पर गेम शिप करने का एक विकल्प प्रदान करते हैं।
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+!['The unity runtime fee is dead' टेक्स्ट वाली एक कैंपेन इमेज का स्क्रीनशॉट](./tarrance-6.png) 
 
 रिचर्ड गारफील्ड ने Hasbro का पहला बिलियन-डॉलर ब्रांड, *Magic: The Gathering* बनाया। 
 
 अब वह ऑनचेन गेम बना रहे हैं ताकि खिलाड़ी "हमारे द्वारा आधिकारिक तौर पर समर्थन बंद करने के बाद भी इन खेलों को खेलना जारी रख सकें।"
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gathering कार्ड्स के डेक की छवि](./tarrance-7.png) 
 
 इसकी शुरुआत [डॉम हॉफमैन के](https://domhofmann.com/) [Loot प्रोजेक्ट](https://www.lootproject.com/) से हुई।
 
@@ -93,7 +93,7 @@ Valve ने रातों-रात ट्रेड-इन नियम ब�
 - [Cartridge](https://cartridge.gg/) जैसे बिल्डर्स ने इसे हकीकत में बदल दिया।
 - [Dojo](https://dojoengine.org/) जैसे इंजन दुनिया को डिफ़ॉल्ट रूप से खुला बनाते हैं।
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![आठ आइटम सूचीबद्ध करने वाला Loot NFT बैग: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 यदि आप जानना चाहते हैं कि डिजिटल सामंतवाद से बचना कैसा लगता है, तो केवल मेरी बात पर विश्वास न करें।
 
@@ -101,7 +101,7 @@ Valve ने रातों-रात ट्रेड-इन नियम ब�
 
 मैं जिस भविष्य की बात कर रहा हूँ? वह लाइव है।
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![एक राक्षस से लड़ते हुए शूरवीर को दर्शाने वाले Loot Survivor वीडियो गेम का स्क्रीनशॉट](./tarrance-9.png) 
 
 ## क्रिप्टो को अदृश्य बनाना {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA, Warcraft III के अंदर समुदाय द्वारा ब
 
 आग अपरिहार्य थी। केंद्रीकरण एक विकल्प था। 
 
-![Illustration of books burning](./tarrance-10.png) 
+![बर्न होती किताबों का चित्रण](./tarrance-10.png) 
 
 ऑनचेन गेम बनाना आपकी दुनिया के लिए एक सुरक्षित वॉल्ट बनाना नहीं है।
 
@@ -157,7 +157,7 @@ DOTA, Warcraft III के अंदर समुदाय द्वारा ब
 
 कॉपी किया गया, विस्तारित किया गया, फिर से बनाया गया, संरक्षित किया गया, न कि एक ही दरवाजे के पीछे बंद किया गया। 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![देशों के बीच जुड़ने वाले चमकते नोड्स के साथ एक विश्व मानचित्र का चित्रण](./tarrance-11.png) 
 
 जब कोड ऑनचेन होता है:
 
@@ -179,7 +179,7 @@ DOTA, Warcraft III के अंदर समुदाय द्वारा ब
 
 यह सिर्फ बेहतर गेमिंग नहीं है। यह स्वतंत्रता है। 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![पृथ्वी जैसे ग्रहों से भरे रात के आकाश में चमकती पृथ्वी को देखता हुआ एक वीडियो गेम एक्सप्लोरर कैरेक्टर](./tarrance-12.png) 
 
 <Divider />
 

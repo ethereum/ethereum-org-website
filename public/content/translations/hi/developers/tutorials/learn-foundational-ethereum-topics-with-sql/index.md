@@ -65,13 +65,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscan लेन-देन एक्सप्लोरर व्यू का स्क्रीनशॉट](./etherscan_view.png)
 
 [Blockscout पर EF का अनुबंध पृष्ठ।](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Dune क्वेरी डैशबोर्ड का स्क्रीनशॉट](./dune_view.png)
 
 आप डैशबोर्ड [यहाँ](https://dune.com/paulapivat/Learn-Ethereum) पा सकते हैं। क्वेरी देखने के लिए टेबल पर क्लिक करें (ऊपर भी देखें)।
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 यहाँ Dune पर SQL आउटपुट है:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![इथेरियम लेन-देन की सूची का स्क्रीनशॉट](./list_of_txn.png)
 
 चेन में जोड़ा जा रहा यह एकल ब्लॉक इथेरियम वर्चुअल मशीन (EVM) की स्थिति को बदल देता है ([EVM](/developers/docs/evm/))। कभी-कभी दर्जनों, सैकड़ों लेन-देन एक साथ सत्यापित किए जाते हैं। इस विशिष्ट मामले में, 222 लेन-देन शामिल थे।
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 ब्लॉक 12396854 के लिए, कुल 222 लेन-देन में से, 204 सफलतापूर्वक सत्यापित किए गए थे:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![एक सफल इथेरियम लेन-देन का स्क्रीनशॉट](./successful_txn.png)
 
 लेन-देन के अनुरोध प्रति सेकंड दर्जनों बार होते हैं, लेकिन ब्लॉक केवल समय-समय पर जोड़े जाते हैं ([स्रोत](/developers/docs/blocks/))। प्रूफ-ऑफ-वर्क (PoW) के तहत, बहुत अधिक भिन्नता के साथ औसतन हर 13 से 15 सेकंड में एक ब्लॉक माइन किया जाता था। सितंबर 2022 में [द मर्ज](/roadmap/merge/) के बाद से, प्रूफ-ऑफ़-स्टेक (PoS) समय को 12 सेकंड के स्लॉटों में विभाजित करता है, और प्रत्येक स्लॉट में अधिकतम एक ब्लॉक हो सकता है।
 
@@ -172,11 +172,11 @@ WHERE block_number = 12396854 AND success = true
 
 प्रति दिन उत्पादित इथेरियम ब्लॉकों (2016 - 2021) का चार्ट है:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![दैनिक इथेरियम ब्लॉक उत्पादन दिखाने वाला चार्ट](./daily_blocks.png)
 
 इस समयावधि में प्रतिदिन उत्पादित ब्लॉकों की औसत संख्या ~5,874 है:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![दैनिक इथेरियम ब्लॉक उत्पादन दिखाने वाला चार्ट](./avg_daily_blocks.png)
 
 क्वेरी हैं:
 
@@ -220,7 +220,7 @@ GROUP BY 1
 
 ब्लॉक गैस सीमा की अवधारणा करने का एक तरीका इसे उपलब्ध ब्लॉक स्थान की **आपूर्ति** के रूप में सोचना है जिसमें लेन-देन को बैच किया जा सकता है। ब्लॉक गैस सीमा को 2016 से वर्तमान दिन तक क्वेरी और विज़ुअलाइज़ किया जा सकता है:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![समय के साथ औसत इथेरियम गैस सीमा दिखाने वाला चार्ट](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 फिर इथेरियम चेन पर किए गए कंप्यूटिंग (यानी, लेन-देन भेजना, स्मार्ट अनुबंध को कॉल करना, NFT की मिंटिंग करना) के भुगतान के लिए प्रतिदिन उपयोग की जाने वाली वास्तविक गैस है। यह उपलब्ध इथेरियम ब्लॉक स्थान की **मांग** है:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![उपयोग की गई दैनिक इथेरियम गैस दिखाने वाला चार्ट](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ ORDER BY 1
 
 अंत में, हम इथेरियम चेन के लिए औसत दैनिक गैस की कीमतों को क्वेरी करना चाह सकते हैं, हालाँकि, ऐसा करने से क्वेरी का समय विशेष रूप से लंबा हो जाएगा, इसलिए हम अपनी क्वेरी को एथेरियम फाउंडेशन द्वारा प्रति लेन-देन भुगतान की गई गैस की औसत मात्रा तक फ़िल्टर करेंगे।
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![एथेरियम फाउंडेशन का दैनिक गैस उपयोग दिखाने वाला चार्ट](./ef_daily_gas.png)
 
 हम पिछले कुछ वर्षों में एथेरियम फाउंडेशन के पते पर किए गए सभी लेन-देन के लिए भुगतान की गई गैस की कीमतें देख सकते हैं। यहाँ क्वेरी है:
 
