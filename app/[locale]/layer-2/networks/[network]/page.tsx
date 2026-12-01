@@ -168,7 +168,9 @@ const Page = async (props: { params: Promise<NetworkPageParams> }) => {
                   maturityLabel={t(
                     `page-layer-2-networks-${entry.networkMaturity}-label`
                   )}
-                  walletsCount={t.raw("page-layer-2-networks-wallets-count")}
+                  walletsCount={t("page-layer-2-networks-wallets-count", {
+                    count: "{count}",
+                  })}
                   href={getNetworkHref(entry.slug)}
                 />
               ))}
