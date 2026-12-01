@@ -63,7 +63,7 @@ I dati di chiamata si riferiscono ai byte inviati come parte della transazione. 
 
 Questo è il metodo più economico per inserire permanentemente i dati nella blockchain. Il costo per byte è di 4 gas di esecuzione (se il byte è zero) o 16 gas (qualsiasi altro valore). Se i dati sono compressi, il che è pratica standard, allora ogni valore di byte è ugualmente probabile, quindi il costo medio è di circa 15,95 gas per byte.
 
-Al momento della stesura, i prezzi sono 12 Gwei/gas e 2300 $/ETH, il che significa che il costo è di circa 45 centesimi per kilobyte. Poiché questo era il metodo più economico prima dell'EIP-4844, questo è il metodo utilizzato dai rollup per archiviare le informazioni sulle transazioni, che devono essere disponibili per le [contestazioni di errore](https://docs.optimism.io/stack/protocol/overview#fault-proofs), ma non devono essere accessibili direttamente onchain.
+Al momento della stesura, i prezzi sono 12 Gwei/gas e 2300 $/ETH, il che significa che il costo è di circa 45 centesimi per kilobyte. Poiché questo era il metodo più economico prima dell'EIP-4844, questo è il metodo utilizzato dai rollup per archiviare le informazioni sulle transazioni, che devono essere disponibili per le [contestazioni di errore](https://docs.optimism.io/op-stack/fault-proofs/explainer), ma non devono essere accessibili direttamente onchain.
 
 Ecco gli indirizzi per vedere le transazioni pubblicate da alcuni famosi rollup.
 

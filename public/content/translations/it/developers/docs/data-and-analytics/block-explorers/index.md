@@ -75,19 +75,19 @@ Non solo i block explorer ti forniranno dati sull'utilizzo del gas nelle transaz
 
 ### Transazioni {#transactions}
 
-I block explorer sono diventati un luogo comune in cui le persone tengono traccia dell'avanzamento delle loro transazioni. Questo perché il livello di dettaglio che puoi ottenere fornisce un'ulteriore certezza. I dati della transazione includono:
+I block explorer sono diventati un luogo comune in cui le persone possono monitorare l'avanzamento delle proprie transazioni. Questo perché il livello di dettaglio che si può ottenere fornisce una maggiore certezza. I dati delle transazioni includono:
 
 **Dati standard**
 
 - Hash della transazione - Un hash generato quando la transazione viene inviata
-- Stato - Un'indicazione se la transazione è in sospeso, fallita o riuscita
+- Stato - Un'indicazione se la transazione è in sospeso, non riuscita o andata a buon fine
 - Blocco - Il blocco in cui è stata inclusa la transazione
 - Timestamp - L'ora in cui una transazione è stata inclusa in un blocco proposto da un validatore
 - Da - L'indirizzo dell'account che ha inviato la transazione
-- A - L'indirizzo del destinatario o dello smart contract con cui interagisce la transazione
+- A - L'indirizzo del destinatario o dello smart contract con cui la transazione interagisce
 - Token trasferiti - Un elenco di token che sono stati trasferiti come parte della transazione
-- Valore - Il valore totale in ETH trasferito
-- Commissione di transazione - L'importo pagato al validatore per elaborare la transazione (calcolato da prezzo del gas\*gas utilizzato)
+- Valore - Il valore totale in ETH che viene trasferito
+- Commissione di transazione - La commissione totale pagata per la transazione (calcolata da prezzo del gas\*gas utilizzato). La parte della commissione di base viene bruciata e solo la commissione di priorità (commissione prioritaria) va al validatore
 
 **Dati avanzati**
 
@@ -95,7 +95,7 @@ I block explorer sono diventati un luogo comune in cui le persone tengono tracci
 - Gas utilizzato - La quantità effettiva di unità di gas consumate dalla transazione
 - Prezzo del gas - Il prezzo impostato per unità di gas
 - Nonce - Il numero di transazione per l'indirizzo `from` (tieni presente che inizia da 0, quindi un nonce di `100` sarebbe in realtà la 101esima transazione inviata da questo account)
-- Dati di input - Qualsiasi informazione extra richiesta dalla transazione
+- Dati di input - Qualsiasi informazione aggiuntiva richiesta dalla transazione
 
 ### Account {#accounts}
 
