@@ -13,6 +13,7 @@ buttons:
   - content: Prozkoumat aplikace
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Predikční trhy umožňují lidem kupovat a prodávat podíly na výsledku budoucích událostí. Cena podílu ukazuje, jak pravděpodobný se daný výsledek zdá trhu jako celku. Získaly si širokou pozornost během voleb v USA v roce 2024.
