@@ -251,3 +251,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `approve` rendered `授權` (authorize) -- `核准` fits the page; `滿區塊` vs dev `滿載區塊`.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: 55 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 默克爾證明, 委託, 助記詞, 智能帳戶).
+
+**Fixed in this branch:**
+
+- `how-to-mock-solidity-contracts-for-testing`: 13 lines used double-backtick code spans (``x``) where English has single; normalized (inline-code gate false positives)
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #121)
+
+**Open / notes:**
+
+- Double-backtick spans are a zh-tw-only habit (13 lines in one file, none in ja/ko/zh)

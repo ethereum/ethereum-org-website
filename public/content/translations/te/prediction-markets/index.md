@@ -13,7 +13,7 @@ buttons:
   - content: యాప్‌లను అన్వేషించండి
     toId: find-a-prediction-market
     isSecondary: false
-description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
+description: "అంచనా మార్కెట్‌లు అంటే ఏమిటి? ఎథీరియం ఆధారిత మార్కెట్‌లు ఎవరినైనా వాస్తవ ప్రపంచ ఘటనల ఫలితాలపై ట్రేడ్ చేయడానికి ఎలా అనుమతిస్తాయో, వాటి ఆడ్స్ ఇంత ఖచ్చితంగా ఎందుకు ఉండగలవో తెలుసుకోండి."
 ---
 
 అంచనా మార్కెట్‌లు భవిష్యత్తులో జరిగే ఘటనల ఫలితాలపై షేర్లను కొనుగోలు చేయడానికి మరియు విక్రయించడానికి ప్రజలను అనుమతిస్తాయి. ఒక షేరు ధర, ఆ ఫలితం వస్తుందని మార్కెట్ మొత్తంగా ఎంత అవకాశం ఉందని భావిస్తుందో చూపుతుంది. 2024 U.S. ఎన్నికల సమయంలో ఇవి విస్తృత దృష్టిని ఆకర్షించాయి.

@@ -536,7 +536,7 @@ print(make_prompt(wethusdc_quotes + wethwbtc_quotes, future_time, wethusdc_pool.
    git checkout 04-interface-llm
    ```
 
-6. ریپوزٹری میں موجود کوڈ `gpt-4-turbo` ماڈل استعمال کرتا ہے، جسے [<span dir="ltr">OpenAI</span> <span dir="ltr">October 23, 2026</span> کو بند کر رہا ہے](https://developers.openai.com/api/docs/deprecations)۔ اسے `gpt-6-luna` پر سوئچ کریں، جو کہ ایک موجودہ کم لاگت والا ماڈل ہے۔ چونکہ `gpt-6-luna` ایک ریزننگ ماڈل ہے، اس لیے کمانڈ ریزننگ کو بھی بند کر دیتی ہے (`reasoning_effort="none"`، جو `temperature` کو قابل استعمال رکھتا ہے) اور متروک `max_tokens` پیرامیٹر کو `max_completion_tokens` سے بدل دیتی ہے۔
+6. ریپوزٹری میں موجود کوڈ `gpt-4-turbo` ماڈل استعمال کرتا ہے، جسے [<span dir="ltr">OpenAI</span> 23 اکتوبر 2026 کو بند کر رہا ہے](https://developers.openai.com/api/docs/deprecations)۔ اسے `gpt-6-luna` پر سوئچ کریں، جو کہ ایک موجودہ کم لاگت والا ماڈل ہے۔ چونکہ `gpt-6-luna` ایک ریزننگ ماڈل ہے، اس لیے کمانڈ ریزننگ کو بھی بند کر دیتی ہے (`reasoning_effort="none"`، جو `temperature` کو قابل استعمال رکھتا ہے) اور متروک `max_tokens` پیرامیٹر کو `max_completion_tokens` سے بدل دیتی ہے۔
 
    ```sh
    sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
@@ -754,7 +754,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    cast send $WETH_ADDRESS "deposit()" --value 1000ether --private-key $PRIVATE_KEY
    ```
 
-<span dir="ltr">6. USD</span>C کے لیے <span dir="ltr">500 WETH</span> کی ٹریڈ کرنے کے لیے `SwapRouter` کا استعمال کریں۔
+6. <span dir="ltr">500 WETH</span> کو <span dir="ltr">USDC</span> کے بدلے ٹریڈ کرنے کے لیے `SwapRouter` کا استعمال کریں۔
 
    ```sh
    cast send $WETH_ADDRESS "approve(address,uint256)" $SWAP_ROUTER 500ether --private-key $PRIVATE_KEY

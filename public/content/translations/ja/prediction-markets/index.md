@@ -13,7 +13,7 @@ buttons:
   - content: アプリを探す
     toId: find-a-prediction-market
     isSecondary: false
-description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
+description: "予測市場とは何か。イーサリアムベースの市場で誰もが現実世界のイベントの結果に対して取引できる仕組みと、そのオッズが非常に正確になり得る理由を解説します。"
 ---
 
 予測市場では、将来のイベントの結果に対するシェア（持ち分）を売買できます。シェアの価格は、市場全体がその結果をどの程度起こり得ると考えているかを示しています。2024年の米国選挙の際に大きな注目を集めました。

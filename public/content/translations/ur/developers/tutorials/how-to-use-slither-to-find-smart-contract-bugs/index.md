@@ -113,7 +113,7 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 متعلقہ <span dir="ltr">AST</span> اس میں دکھایا گیا ہے:
 
-![<span dir="ltr">AST</span>](./ast.png)
+![AST](./ast.png)
 
 Slither <span dir="ltr">solc</span> کے ذریعے ایکسپورٹ کردہ <span dir="ltr">AST</span> کا استعمال کرتا ہے۔
 

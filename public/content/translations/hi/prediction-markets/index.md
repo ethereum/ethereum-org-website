@@ -13,7 +13,7 @@ buttons:
   - content: ऐप्स एक्सप्लोर करें
     toId: find-a-prediction-market
     isSecondary: false
-description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
+description: "भविष्यवाणी बाजार क्या हैं? जानें कि इथेरियम-आधारित बाजार कैसे किसी को भी वास्तविक दुनिया के इवेंट के परिणाम पर ट्रेड करने देते हैं, और उनकी संभावनाएं इतनी सटीक क्यों हो सकती हैं।"
 ---
 
 भविष्यवाणी बाजार लोगों को भविष्य के इवेंट के परिणामों में शेयर खरीदने और बेचने की सुविधा देते हैं। किसी शेयर की कीमत यह दर्शाती है कि पूरे बाजार के अनुसार उस परिणाम के होने की कितनी संभावना है। 2024 के अमेरिकी चुनावों के दौरान उन्होंने व्यापक ध्यान आकर्षित किया।
