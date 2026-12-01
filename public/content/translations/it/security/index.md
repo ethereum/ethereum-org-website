@@ -180,9 +180,41 @@ Alcune cose da ricordare:
 
 ### Truffe degli airdrop {#airdrop-scams}
 
-Le truffe degli airdrop coinvolgono un progetto truffaldino che invia tramite airdrop un asset (NFT, token) nel tuo portafoglio e ti indirizza a un sito web truffa per riscattare l'asset ricevuto. Ti verrà chiesto di accedere con il tuo portafoglio Ethereum e di "approvare" una transazione quando tenti il riscatto. Questa transazione compromette il tuo account inviando le tue chiavi pubbliche e private al truffatore. Una forma alternativa di questa truffa potrebbe farti confermare una transazione che invia fondi all'account del truffatore.
+Le truffe degli airdrop coinvolgono un progetto truffaldino che invia tramite airdrop un asset (NFT, token) nel tuo portafoglio e ti indirizza a un sito web truffa per riscattare l'asset ricevuto. Ti verrà chiesto di accedere con il tuo portafoglio Ethereum e di "approvare" una transazione quando tenti il riscatto. Quella firma non invia la tua chiave privata da nessuna parte, ma può concedere al truffatore il permesso di spostare i tuoi fondi: un'approvazione di token, un "permit" firmato o una delega del tuo intero account (vedi sotto). Una forma alternativa di questa truffa potrebbe farti confermare una transazione che invia fondi all'account del truffatore.
 
 [Maggiori informazioni sulle truffe degli airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Phishing di delega (EIP-7702) {#delegation-phishing}
+
+A partire dall'[aggiornamento Pectra](/roadmap/pectra/), un account Ethereum può delegare il proprio comportamento a uno smart contract utilizzando l'EIP-7702. I portafogli lo utilizzano per funzionalità come il batching e la sponsorizzazione del gas. Anche i truffatori lo usano. Qualcuno che ha già la tua frase di recupero può delegare il tuo account a un contratto che prende qualsiasi ETH inviato ad esso. Un sito falso potrebbe cercare di farti firmare una delega al proprio contratto. E con uno smart account attivato, una singola conferma può raggruppare diverse approvazioni di token in una volta sola. Un contratto delegato malevolo viene eseguito ogni volta che il tuo account viene chiamato o riceve ETH, quindi può spostare i tuoi ETH, token e NFT.
+
+Una delega rimane in vigore finché non la rimuovi, e alcune sono firmate per funzionare su ogni rete che supporta l'EIP-7702.
+
+- Le app non dovrebbero chiederti di firmare una delega, quindi un sito web che ne richiede una è un campanello d'allarme
+- Se il tuo portafoglio dice che una richiesta cambierà il codice del tuo account, fermati a meno che non l'abbia avviata tu stesso
+
+[Come controllare e rimuovere una delega EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Phishing di firma (permit) {#permit-phishing}
+
+Alcuni token ti permettono di approvare la spesa con una firma invece che con una transazione. Questo è chiamato "permit" (ERC-2612), e molte app usano un contratto condiviso chiamato Permit2 per fare lo stesso per quasi tutti i token. Poiché nulla viene inviato alla blockchain quando firmi, non costa nulla e sembra innocuo. Ma chiunque possieda quella firma può inviarla e impostare un'autorizzazione di spesa sui tuoi token. La scadenza di un permit può essere impostata così in là nel tempo che non scade mai veramente.
+
+- Tratta qualsiasi richiesta di "firma per riscattare", "firma per verificare" o "firma per accedere" che nomina un token, un importo o uno spenditore come un'approvazione
+- Leggi ciò che mostra il tuo portafoglio prima di firmare, specialmente l'indirizzo dello spenditore e l'importo
+- Revoca le approvazioni di token di cui non hai più bisogno, incluse le approvazioni a Permit2
+
+[Come revocare l'accesso degli smart contract ai tuoi fondi cripto](/guides/how-to-revoke-token-access/)
+
+### Avvelenamento dell'indirizzo {#address-poisoning}
+
+I truffatori creano un indirizzo che inizia e finisce con gli stessi caratteri di uno a cui hai inviato in precedenza. Poi fanno apparire un trasferimento che coinvolge quell'indirizzo nella tua cronologia, a volte uno che sembra inviato da te: un trasferimento di valore zero, una minuscola quantità di "dust" o una copia falsa di un token reale. In seguito, quando copi un indirizzo dalla tua cronologia, copi il loro per errore e invii loro i tuoi fondi.
+
+- Non copiare mai un indirizzo dalla cronologia delle tue transazioni
+- Salva gli indirizzi che usi spesso nella rubrica del tuo portafoglio
+- Controlla l'intero indirizzo, non solo i primi e gli ultimi caratteri
+- Invia prima un piccolo importo di prova per qualsiasi somma elevata, conferma con il destinatario che sia arrivato, quindi incolla di nuovo l'indirizzo dalla tua rubrica, non dalla tua cronologia
+
+[Maggiori informazioni sull'avvelenamento dell'indirizzo](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -235,6 +267,7 @@ Ricordare password complesse e univoche per ogni account che possiedi non è l'i
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Oppure dai un'occhiata ad altri [gestori di password consigliati](https://www.privacytools.io/secure-password-manager)
 
 ### Usa l'autenticazione a due fattori {#two-factor-authentication}
