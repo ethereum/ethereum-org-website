@@ -246,3 +246,17 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - "remain high indefinitely" rendered as "infinitely high" (gas:32); API over-expanded (#80).
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: 58 markdown files (110 locales' worth were alt-only backfills) and 36 JSON namespaces, changed lines only. Glossary lookups clean (ブロブ, マークル証明, ペクトラ, シード・フレーズ, 委任).
+
+**Fixed in this branch:**
+
+- `deploying-your-first-smart-contract` headings reverted to English; restored (known-patterns #120)
+- `prediction-markets` frontmatter `description` was English; translated
+- `ethereum-for-web2-auth`: 76 code fences had lost their language tag; restored from English
+
+**Open / notes:**
+
+- `ethereum-for-web2-auth` code fences are stale vs English (`config.spUrl` vs `spPort`, 73 `code-fence-content` errors once the tags are back, `/sp/login` href); pre-existing, refreshes on the next full translation
+- `コンピュータ` (merkle-proofs) vs `コンピューター` elsewhere; `委任の実際の仕組み` for "What a delegation actually is" shifts meaning slightly (informational)

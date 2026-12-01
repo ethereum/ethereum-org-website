@@ -60,7 +60,7 @@ SAMLは中央集権型のプロトコルです。サービスプロバイダー�
 
 1. ソフトウェアをダウンロードします。この記事のサンプルソフトウェアは[GitHub上](https://github.com/qbzzt/250420-saml-ethereum)にあります。異なるステージは異なるブランチに保存されており、このステージでは`saml-only`が必要です。
 
-```
+```sh
 git clone https://github.com/qbzzt/saml-eth-idp.git
 cd saml-eth-idp
 git checkout stage-1
@@ -69,14 +69,14 @@ yarn
 
 2. 自己署名証明書を使用して鍵を作成します。これは、鍵がそれ自身の認証局であることを意味し、サービスプロバイダーに手動でインポートする必要があります。詳細については、[OpenSSLのドキュメント](https://docs.openssl.org/master/man1/openssl-req/)を参照してください。
 
-```
+```sh
 openssl req -x509 -newkey rsa:4096 -keyout src/idp-private-key.pem -out src/idp-public-cert.pem -days 365 -nodes
 openssl req -x509 -newkey rsa:4096 -keyout src/sp-private-key.pem -out src/sp-public-cert.pem -days 365 -nodes
 ```
 
 3. サーバー（SPとIdPの両方）を起動します。
 
-```
+```sh
 yarn start
 ```
 
@@ -94,7 +94,7 @@ yarn start
 
 このファイルには、アイデンティティプロバイダーとサービスプロバイダーの両方の設定が含まれています。通常、これら2つは異なるエンティティですが、ここでは簡略化のためにコードを共有できます。
 
-```
+```typescript
 // 簡略化のために、SPとIdPの両方の設定をここに置きます。
 // 実際のシステムでは、これらは別々のエンティティになります。
 
@@ -107,7 +107,7 @@ const idpUrl = "http://localhost:3001"
 
 今のところテスト中なので、HTTPを使用しても問題ありません。
 
-```
+```typescript
 // 公開鍵を読み込みます。これらは通常、両方のコンポーネントで利用可能です
 // （直接信頼されるか、信頼できる認証局によって署名されています）。
 const idpPubKey = fs.readFileSync("src/idp-public-cert.pem", "utf8")
@@ -116,7 +116,7 @@ const spPubKey = fs.readFileSync("src/sp-public-cert.pem", "utf8")
 
 公開鍵を読み込みます。これは通常、両方のコンポーネントで利用可能です（直接信頼されるか、信頼できる認証局によって署名されています）。
 
-```
+```typescript
 // サービスプロバイダーの公開データ
 export const spPublicData = {
   entityID: `${spUrl}/sp/metadata`,
@@ -132,7 +132,7 @@ export const spPublicData = {
 
 両方のコンポーネントのURLです。
 
-```
+```typescript
 // サービスプロバイダーの公開データ
 export const spPublicData = {
   entityID: `${spUrl}/sp/metadata`,
@@ -148,13 +148,13 @@ export const spPublicData = {
 
 サービスプロバイダーの公開データです。
 
-```
+```typescript
   entityID: `${spUrl}/sp/metadata`,
 ```
 
 慣例として、SAMLでは`entityID`はエンティティのメタデータが利用可能なURLです。このメタデータは、XML形式であることを除いて、ここでの公開データに対応します。
 
-```
+```typescript
   assertionConsumerService: [
     {
       Binding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
@@ -165,7 +165,7 @@ export const spPublicData = {
 
 私たちの目的において最も重要な定義は`assertionConsumerServer`です。これは、サービスプロバイダーに何かをアサートする（例えば、「この情報を送信するユーザーはsomebody@example.comである」）には、URL `http://localhost:3000/sp/assertion`に対して[HTTP POST](https://www.w3schools.com/tags/ref_httpmethods.asp)を使用する必要があることを意味します。
 
-```
+```typescript
 // アイデンティティプロバイダーの公開データ
 export const idpPublicData = {
   entityID: `${idpUrl}/idp/metadata`,
@@ -191,13 +191,13 @@ export const idpPublicData = {
 
 これはサービスプロバイダーを実装するコードです。
 
-```
+```typescript
 import * as samlify from "samlify"
 ```
 
 SAMLを実装するために[`samlify`](https://www.npmjs.com/package/samlify)ライブラリを使用します。
 
-```
+```typescript
 import * as validator from "@authenio/samlify-node-xmllint"
 
 samlify.setSchemaValidator(validator)
@@ -205,14 +205,14 @@ samlify.setSchemaValidator(validator)
 
 `samlify`ライブラリは、XMLが正しいこと、期待される公開鍵で署名されていることなどを検証するパッケージがあることを想定しています。この目的のために[`@authenio/samlify-node-xmllint`](https://www.npmjs.com/package/@authenio/samlify-node-xmllint)を使用します。
 
-```
+```typescript
 import express from "express"
 const spRouter = express.Router()
 ```
 
 [`express`](https://expressjs.com/)の[`Router`](https://expressjs.com/en/5x/api.html#router)は、ウェブサイト内にマウントできる「ミニウェブサイト」です。この場合、すべてのサービスプロバイダーの定義をグループ化するために使用します。
 
-```
+```typescript
 import fs from "fs"
 import { spPublicData, idpPublicData } from "./config.mjs"
 
@@ -224,13 +224,13 @@ const sp = samlify.ServiceProvider({
 
 サービスプロバイダー自身の表現は、すべての公開データと、情報に署名するために使用する秘密鍵です。
 
-```
+```typescript
 const idp = samlify.IdentityProvider(idpPublicData)
 ```
 
 公開データには、サービスプロバイダーがアイデンティティプロバイダーについて知る必要があるすべてが含まれています。
 
-```
+```typescript
 spRouter.get("/metadata", (req, res) => {
   res.header("Content-Type", "text/xml").send(sp.getMetadata())
 })
@@ -238,7 +238,7 @@ spRouter.get("/metadata", (req, res) => {
 
 他のSAMLコンポーネントとのインターオペラビリティを可能にするために、サービスプロバイダーとアイデンティティプロバイダーは、公開データ（メタデータと呼ばれます）をXML形式で`/metadata`で利用できるようにする必要があります。
 
-```
+```typescript
 spRouter.post("/acs", async (req, res) => {
   try {
     // console.log(Buffer.from(req.body.SAMLResponse, 'base64').toString('utf8'))
@@ -246,19 +246,19 @@ spRouter.post("/acs", async (req, res) => {
 
 これは、ブラウザが自身を識別するためにアクセスするページです。アサーションにはユーザー識別子（ここではメールアドレスを使用）が含まれ、追加の属性を含めることができます。これは、上記のシーケンス図のステップ7のハンドラーです。
 
-```
+```typescript
     // console.log(Buffer.from(req.body.SAMLResponse, 'base64').toString('utf8'))
 ```
 
 コメントアウトされたコマンドを使用して、アサーションで提供されたXMLデータを確認できます。これは[Base64エンコード](https://en.wikipedia.org/wiki/Base64)されています。
 
-```
+```typescript
     const { extract } = await sp.parseLoginResponse(idp, "post", req)
 ```
 
 アイデンティティサーバーからのログインリクエストを解析します。
 
-```
+```typescript
     res.send(`
       <html>
         <body>
@@ -271,7 +271,7 @@ spRouter.post("/acs", async (req, res) => {
 
 ログインを受け取ったことをユーザーに示すために、HTMLレスポンスを送信します。
 
-```
+```typescript
   } catch (e) {
     console.error(e)
     res.status(500).send("Login failed")
@@ -281,19 +281,19 @@ spRouter.post("/acs", async (req, res) => {
 
 失敗した場合はユーザーに通知します。
 
-```
+```typescript
 spRouter.get("/login", (req, res) => {
 ```
 
 ブラウザがこのページを取得しようとしたときにログインリクエストを作成します。これは、上記のシーケンス図のステップ1のハンドラーです。
 
-```
+```typescript
   const { id, context } = sp.createLoginRequest(idp, "redirect")
 ```
 
 ログインリクエストをPOSTするための情報を取得します。
 
-```
+```typescript
   res.send(`
     <html>
       <body onload="document.forms[0].submit()">
@@ -301,13 +301,13 @@ spRouter.get("/login", (req, res) => {
 
 このページはフォーム（下記参照）を自動的に送信します。これにより、ユーザーはリダイレクトされるために何もする必要がありません。これは、上記のシーケンス図のステップ2です。
 
-```
+```typescript
         <form method="post" action="${context.split("?")[0]}">
 ```
 
 `loginRequest.entityEndpoint`（アイデンティティプロバイダーのエンドポイントのURL）にPOSTします。
 
-```
+```typescript
           <input type="hidden" name="SAMLRequest" value="${
             context.split("=")[1]
           }" />
@@ -321,20 +321,20 @@ spRouter.get("/login", (req, res) => {
 
 入力名は`loginRequest.type`（`SAMLRequest`）です。そのフィールドのコンテンツは`loginRequest.context`であり、これもBase64エンコードされたXMLです。
 
-```
+```typescript
 const app = express()
 app.use(express.urlencoded({ extended: true }))
 ```
 
 [このミドルウェア](https://expressjs.com/en/5x/api.html#express.urlencoded)は、[HTTPリクエスト](https://www.tutorialspoint.com/http/http_requests.htm)のボディを読み取ります。ほとんどのリクエストでは必要ないため、デフォルトではExpressはこれを無視します。POSTはボディを使用するため、これが必要です。
 
-```
+```typescript
 app.use("/sp", spRouter)
 ```
 
 サービスプロバイダーのディレクトリ（`/sp`）にルーターをマウントします。
 
-```
+```typescript
 app.get("/", (req, res) => {
   res.send(`
     <html>
@@ -349,7 +349,7 @@ app.get("/", (req, res) => {
 
 ブラウザがルートディレクトリを取得しようとした場合、ログインページへのリンクを提供します。
 
-```
+```typescript
 app.listen(3000, () => {
   console.log("SP listening on port 3000")
 })
@@ -361,14 +361,14 @@ app.listen(3000, () => {
 
 これはアイデンティティプロバイダーです。サービスプロバイダーと非常に似ており、以下の説明は異なる部分に関するものです。
 
-```
+```typescript
 import { XMLParser } from "fast-xml-parser"
 const parser = new XMLParser({ ignoreAttributes: false })
 ```
 
 サービスプロバイダーから受け取るXMLリクエストを読み取り、理解する必要があります。
 
-```
+```typescript
 const loginPage = (reqId: string) => `
   <html>
     <body>
@@ -378,7 +378,7 @@ const loginPage = (reqId: string) => `
 
 この関数は、上記のシーケンス図のステップ4で返される、自動送信フォームを含むページを作成します。
 
-```
+```typescript
         <input type="hidden" name="reqId" value="${reqId}" />
         <input type="text" name="email" placeholder="Email" />
 ```
@@ -388,20 +388,20 @@ const loginPage = (reqId: string) => `
 1. 応答している`requestId`。
 2. ユーザー識別子（今のところ、ユーザーが提供するメールアドレスを使用します）。
 
-```
+```typescript
 idpRouter.post("/login", async (req, res) => {
 ```
 
 これは、上記のシーケンス図のステップ5のハンドラーです。[`idp.createLoginResponse`](https://github.com/tngan/samlify/blob/master/src/entity-idp.ts#L73-L125)はログインレスポンスを作成します。
 
-```
+```typescript
   const { id, context } = await idp.createLoginResponse(
     sp,
 ```
 
 オーディエンスはサービスプロバイダーです。
 
-```
+```typescript
     {
       extract: {
         request: {
@@ -413,13 +413,13 @@ idpRouter.post("/login", async (req, res) => {
 
 リクエストから抽出された情報です。リクエストで私たちが気にする唯一のパラメーターはrequestIdであり、これによりサービスプロバイダーはリクエストとそのレスポンスを一致させることができます。
 
-```
+```typescript
     "post",
 ```
 
 レスポンスに署名するためのデータを持つために`signingKey`が必要です。サービスプロバイダーは署名されていないリクエストを信頼しません。
 
-```
+```typescript
     {
       nameID: req.body.email,
     }
@@ -428,7 +428,7 @@ idpRouter.post("/login", async (req, res) => {
 
 これは、サービスプロバイダーに送り返すユーザー情報を含むフィールドです。
 
-```
+```typescript
   res.send(`
     <html>
       <body onload="document.forms[0].submit()">
@@ -446,13 +446,13 @@ idpRouter.post("/login", async (req, res) => {
 
 ここでも、自動送信フォームを使用します。これは、上記のシーケンス図のステップ6です。
 
-```
+```typescript
 idpRouter.post("/sso", async (req, res) => {
 ```
 
 これは、サービスプロバイダーからログインリクエストを受け取るエンドポイントです。これは、上記のシーケンス図のステップ3のハンドラーです。
 
-```
+```typescript
   const xml = Buffer.from(req.body.SAMLRequest, "base64").toString("utf8")
   const parsed = parser.parse(xml)
   const reqId = parsed["samlp:AuthnRequest"]["@_ID"]
@@ -470,7 +470,7 @@ idpRouter.post("/sso", async (req, res) => {
 
 これを実際に確認するには、既存のIdPとSPを停止し、以下のコマンドを実行します。
 
-```
+```sh
 git checkout stage-2
 yarn
 yarn start
@@ -488,7 +488,7 @@ yarn start
 
 変更したファイルは`idp.mts`のみです。変更された部分は以下の通りです。
 
-```
+```typescript
 import { v4 as uuidv4 } from "uuid"
 import { verifyMessage } from "viem"
 ```
@@ -497,7 +497,7 @@ import { verifyMessage } from "viem"
 
 [`viem`](https://viem.sh/)ライブラリを使用すると、イーサリアムの定義を使用できます。ここでは、署名が実際に有効であることを検証するために必要です。
 
-```
+```typescript
 const loginPage = (nonce: string) => `
   <html>
     <body>
@@ -507,7 +507,7 @@ const loginPage = (nonce: string) => `
 
 ウォレットは、メッセージに署名する許可をユーザーに求めます。単なるナンスであるメッセージはユーザーを混乱させる可能性があるため、このプロンプトを含めます。
 
-```
+```typescript
 const reqIds: Record<string, string> = {}
 ```
 
@@ -521,7 +521,7 @@ const reqIds: Record<string, string> = {}
 
 本番システムでは、データベースを使用し、何らかの有効期限メカニズムを実装します。
 
-```
+```typescript
 idpRouter.post("/sso", async (req, res) => {
   const xml = Buffer.from(req.body.SAMLRequest, "base64").toString("utf8")
   const parsed = parser.parse(xml)
@@ -534,19 +534,19 @@ idpRouter.post("/sso", async (req, res) => {
 
 ナンスを作成し、将来の使用のために`requestId`を保存します。
 
-```
+```typescript
       <script type="module">
 ```
 
 このJavaScriptは、ページが読み込まれたときに自動的に実行されます。
 
-```
+```typescript
         import { createWalletClient, custom } from 'https://esm.sh/viem'
 ```
 
 `viem`からいくつかの関数が必要です。
 
-```
+```typescript
         if (!window.ethereum) {
           alert('Please install a wallet to log in.')
           window.location.reload()
@@ -555,13 +555,13 @@ idpRouter.post("/sso", async (req, res) => {
 
 ブラウザにウォレットがある場合にのみ機能します。
 
-```
+```typescript
         const [account] = await window.ethereum.request({ method: 'eth_requestAccounts' })
 ```
 
 ウォレットからアカウントのリストをリクエストします（`window.ethereum`）。少なくとも1つあると仮定し、最初のものだけを保存します。
 
-```
+```typescript
         const client = createWalletClient({
           account,
           transport: custom(window.ethereum)
@@ -570,25 +570,25 @@ idpRouter.post("/sso", async (req, res) => {
 
 ブラウザのウォレットと対話するための[ウォレットクライアント](https://viem.sh/docs/clients/wallet)を作成します。
 
-```
+```typescript
         const signature = await client.signMessage({ message: "${nonce}" })
 ```
 
 ユーザーにメッセージへの署名を求めます。このHTML全体が[テンプレート文字列](https://viem.sh/docs/clients/wallet)内にあるため、idpプロセスで定義された変数を使用できます。これはシーケンス図のステップ4.5です。
 
-```
+```typescript
         window.location.href = \`/idp/login?nonce=${nonce}&signature=\${signature}&account=\${account}\`
 ```
 
 `/idp/signature/<nonce>/<address>/<signature>`にリダイレクトします。これはシーケンス図のステップ5です。
 
-```
+```typescript
       </script>
 ```
 
 署名はブラウザによって送り返されますが、ブラウザは潜在的に悪意がある可能性があります（ブラウザで単に`http://localhost:3001/idp/signature/bad-nonce/bad-address/bad-signature`を開くことを止めるものは何もありません）。したがって、IdPプロセスが不正な署名を正しく処理することを検証することが重要です。
 
-```
+```typescript
     </body>
   </html>
 `
@@ -596,13 +596,13 @@ idpRouter.post("/sso", async (req, res) => {
 
 残りは単なる標準的なHTMLです。
 
-```
+```typescript
 idpRouter.get("/login", async (req, res) => {
 ```
 
 これはシーケンス図のステップ5のハンドラーです。
 
-```
+```typescript
   const nonce = req.query.nonce as string
   const reqId = reqIds[nonce]
   delete reqIds[nonce]
@@ -610,13 +610,13 @@ idpRouter.get("/login", async (req, res) => {
 
 リクエストIDを取得し、再利用できないように`nonces`からナンスを削除します。
 
-```
+```typescript
   try {
 ```
 
 署名が無効になる可能性のある方法は非常に多いため、スローされたエラーをキャッチするためにこれを`try ... catch`ブロックでラップします。
 
-```
+```typescript
     const valid = await verifyMessage({
       address: req.query.account as `0x${string}`,
       message: nonce,
@@ -629,7 +629,7 @@ idpRouter.get("/login", async (req, res) => {
 
 シーケンス図のステップ5.5を実装するために[`verifyMessage`](https://viem.sh/docs/actions/public/verifyMessage#verifymessage)を使用します。
 
-```
+```typescript
     const { id, context } = await idp.createLoginResponse(
       sp,
       {
@@ -648,13 +648,13 @@ idpRouter.get("/login", async (req, res) => {
 
 ハンドラーの残りの部分は、1つの小さな変更を除いて、以前に`/loginSubmitted`ハンドラーで行ったことと同等です。
 
-```
+```typescript
         nameID: `${req.query.account} (not an email)`,
 ```
 
 実際のメールアドレスは持っていないため（次のセクションで取得します）、今のところはイーサリアムのアドレスを返し、それがメールアドレスではないことを明確にマークします。
 
-```
+```typescript
 idpRouter.post("/sso", async (req, res) => {
 ```
 
@@ -694,7 +694,7 @@ query GetAttestationsByRecipient {
 
 これを実際に確認するには、既存のIdPとSPを停止し、以下のコマンドを実行します。
 
-```
+```sh
 git checkout stage-3
 yarn
 yarn start
@@ -724,7 +724,7 @@ yarn start
 
 繰り返しになりますが、`idp.mts`の変更された部分は以下の通りです。
 
-```
+```typescript
 import { GraphQLClient, gql } from "graphql-request"
 import { SchemaEncoder } from "@ethereum-attestation-service/eas-sdk"
 import { getAddress } from "viem"
@@ -732,44 +732,44 @@ import { getAddress } from "viem"
 
 必要なライブラリをインポートします。
 
-```
+```typescript
 const EAS_GRAPHQL_URL = "https://optimism.easscan.org/graphql"
 ```
 
 [各ブロックチェーンに個別のエンドポイント](https://docs.attest.org/docs/developer-tools/api)があります。
 
-```
+```typescript
 const graphQLClient = new GraphQLClient(EAS_GRAPHQL_URL)
 ```
 
 エンドポイントのクエリに使用できる新しい`GraphQLClient`クライアントを作成します。
 
-```
+```typescript
 const schemaEncoder = new SchemaEncoder("string email")
 ```
 
 GraphQLは、バイトを含む不透明なデータオブジェクトのみを提供します。それを理解するにはスキーマが必要です。
 
-```
+```typescript
 const getEmail = async (ethAddr: string) => {
 ```
 
 イーサリアムのアドレスからメールアドレスを取得する関数です。
 
-```
+```typescript
   const query = gql`
 ```
 
 これはGraphQLクエリです。
 
-```
+```typescript
     query GetAttestationsByRecipient {
       attestations(
 ```
 
 アテステーションを探しています。
 
-```
+```typescript
         where: { 
           recipient: { equals: "${getAddress(ethAddr)}" }
           schemaId: { equals: "0xfa2eff59a916e3cc3246f9aec5e0ca00874ae9d09e4678e5016006f07622f977" }
@@ -778,13 +778,13 @@ const getEmail = async (ethAddr: string) => {
 
 必要なアテステーションは、受信者が`getAddress(ethAddr)`であるスキーマ内のものです。[`getAddress`](https://viem.sh/docs/utilities/getAddress#getaddress)関数は、アドレスが正しい[チェックサム](https://github.com/ethereum/ercs/blob/master/ERCS/erc-55.md)を持っていることを確認します。GraphQLは大文字と小文字を区別するため、これが必要です。「0xBAD060A7」、「0xBad060A7」、および「0xbad060a7」は異なる値です。
 
-```
+```typescript
         take: 1
 ```
 
 見つかったアテステーションの数に関係なく、最初のものだけが必要です。
 
-```
+```typescript
       ) { 
         data
         id
@@ -800,7 +800,7 @@ const getEmail = async (ethAddr: string) => {
 - `id`: アテステーションID。この値を使用して[オンチェーンでアテステーションを読み取り](https://optimism.blockscout.com/address/0x4200000000000000000000000000000000000021?tab=read_proxy&source_address=0x4E0275Ea5a89e7a3c1B58411379D1a0eDdc5b088#0xa3112a64)、GraphQLクエリからの情報が正しいことを検証できます。
 - `data`: スキーマデータ（この場合はメールアドレス）。
 
-```
+```typescript
   const response: any = await graphQLClient.request(query)
 
   if (response.attestations.length === 0) {
@@ -810,7 +810,7 @@ const getEmail = async (ethAddr: string) => {
 
 アテステーションがない場合は、明らかに間違っているが、サービスプロバイダーには有効に見える値を返します。
 
-```
+```typescript
   const decodedData = schemaEncoder.decodeData(response.attestations[0].data)
   return decodedData[0].value.value
 }
@@ -818,7 +818,7 @@ const getEmail = async (ethAddr: string) => {
 
 値がある場合は、`decodeData`を使用してデータをデコードします。それが提供するメタデータは必要なく、値自体だけが必要です。
 
-```
+```typescript
       {
         nameID: await getEmail(req.query.account as string),
       }
