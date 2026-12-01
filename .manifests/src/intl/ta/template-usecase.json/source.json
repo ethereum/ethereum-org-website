@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/template-usecase.json",
-  "generatedAt": "2026-05-25T10:49:22.230Z",
-  "rootHash": "758f4827a81f",
+  "generatedAt": "2026-12-01T04:29:29.279Z",
+  "rootHash": "c9aafe04ad5f",
   "tree": {
-    "contentHash": "ee1f5d2a4a4b",
-    "anchorHash": "5738c578adbf",
+    "contentHash": "36f62dbd8f7e",
+    "anchorHash": "0dbc7d81a7fd",
     "children": {
       "template-usecase-dropdown-ai-agents": {
         "contentHash": "3d9e43485a12",
@@ -21,10 +21,6 @@
       },
       "template-usecase-dropdown-dao": {
         "contentHash": "96b9b0c7e7d7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "template-usecase-dropdown-apps": {
-        "contentHash": "0d502367792d",
         "anchorHash": "e3b0c44298fc"
       },
       "template-usecase-dropdown-payments": {
@@ -89,7 +85,6 @@
       "template-usecase-dropdown-defi",
       "template-usecase-dropdown-nft",
       "template-usecase-dropdown-dao",
-      "template-usecase-dropdown-apps",
       "template-usecase-dropdown-payments",
       "template-usecase-dropdown-prediction-markets",
       "template-usecase-dropdown-social-networks",
@@ -106,5 +101,5 @@
       "template-usecase-dropdown-rwa"
     ]
   },
-  "sourceCommitSha": "647106d896d17d983a5bec54d4f14ca23f4039cf"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }
