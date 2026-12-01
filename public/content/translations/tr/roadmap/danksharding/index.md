@@ -1,6 +1,6 @@
 ---
 title: Danksharding
-description: Ethereum'u ölçeklendirmek için birbirini izleyen iki güncelleme olan Proto-Danksharding ve Danksharding hakkında bilgi edinin.
+description: "Ethereum'u ölçeklendirmek için birbirini izleyen iki güncelleme olan Proto-Danksharding ve Danksharding hakkında bilgi edinin."
 lang: tr
 template: roadmap
 summaryPoints:
@@ -14,7 +14,7 @@ summaryPoints:
 
 ## Proto-Danksharding nedir? {#what-is-protodanksharding}
 
-[EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) olarak da bilinen Proto-Danksharding, [toplamalar](/layer-2/#rollups) için bloklara daha ucuz veri eklemenin bir yoludur. Adı, fikri öneren iki araştırmacıdan gelir: Protolambda ve Dankrad Feist. Tarihsel olarak toplamalar, işlemlerini `CALLDATA` içinde yayınladıkları için kullanıcı işlemlerini ne kadar ucuzlatabilecekleri konusunda sınırlı kalmışlardı.
+[EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) olarak da bilinen Proto-Danksharding, [toplamalar](/layer-2/learn/#how-does-layer-2-work) için bloklara daha ucuz veri eklemenin bir yoludur. Adı, fikri öneren iki araştırmacıdan gelir: Protolambda ve Dankrad Feist. Tarihsel olarak toplamalar, işlemlerini `CALLDATA` içinde yayınladıkları için kullanıcı işlemlerini ne kadar ucuzlatabilecekleri konusunda sınırlı kalmışlardı.
 
 Bu pahalıdır çünkü toplamalar veriye sadece kısa bir süreliğine ihtiyaç duysa da, tüm Ethereum Düğümleri tarafından işlenir ve sonsuza kadar zincir içi yaşar. Proto-Danksharding, gönderilebilen ve bloklara eklenebilen veri blob'larını tanıtır. Bu blob'lardaki verilere EVM tarafından erişilemez ve sabit bir süre sonra (yazının yazıldığı sırada 4096 dönem veya yaklaşık 18 gün olarak ayarlanmıştır) otomatik olarak silinir. Bu, toplamaların verilerini çok daha ucuza gönderebileceği ve tasarrufları son kullanıcılara daha ucuz işlemler şeklinde yansıtabileceği anlamına gelir.
 

@@ -27,19 +27,19 @@ lang: ur
 ## 2. ان ٹوکنز کا جوڑا منتخب کریں جن کا آپ تبادلہ کرنا چاہتے ہیں {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 مثال کے طور پر، <span dir="ltr">ETH</span> اور <span dir="ltr">DAI</span>۔ یقینی بنائیں کہ آپ کے پاس دونوں میں سے کسی ایک ٹوکن میں فنڈز موجود ہیں۔
-![Common interface for swapping](./swap1.png)
+![تبادلہ کرنے کے لیے عام انٹرفیس](./swap1.png)
 
 ## 3. ان ٹوکنز کی مقدار درج کریں جن کی آپ ٹریڈ کرنا چاہتے ہیں اور تبادلہ پر کلک کریں {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 ایکسچینج خود بخود حساب لگائے گا کہ آپ کو کتنے ٹوکنز ملیں گے۔
 
-![Common interface for swapping](./swap2.png)
+![تبادلہ کرنے کے لیے عام انٹرفیس](./swap2.png)
 
 ## 4. ٹرانزیکشن کی تصدیق کریں {#4-confirm-the-transaction}
 
 ٹرانزیکشن کی تفصیلات کا جائزہ لیں۔ کسی بھی ناخوشگوار حیرت سے بچنے کے لیے ایکسچینج ریٹ اور دیگر فیسوں کو چیک کریں۔
 
-![Common interface for reviewing the transaction](./swap3.png)
+![ٹرانزیکشن کا جائزہ لینے کے لیے عام انٹرفیس](./swap3.png)
 
 ## 5. ٹرانزیکشن کے پروسیس ہونے کا انتظار کریں {#5-wait-for-the-transaction-to-be-processed}
 

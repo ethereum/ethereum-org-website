@@ -30,7 +30,7 @@ Interfejs użytkownika (UI) zazwyczaj składa się z trzech elementów:
 2. Przycisku
 3. Panelu szczegółów
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![Ogólny interfejs użytkownika DEX, pokazujący trzy główne elementy](./1.png)
 
 
 ## Warianty {#variations}
@@ -49,13 +49,13 @@ Jest to pole, w którym faktycznie wybierasz token, który chcesz wymienić. Kom
 
 Giełdy DEX zazwyczaj wyświetlają dodatkowe szczegóły w jednym rzędzie powyżej i jednym rzędzie poniżej, chociaż można to skonfigurować inaczej.
 
-![Input row, with a details row above and below](./2.png)
+![Wiersz wprowadzania danych, z wierszem szczegółów powyżej i poniżej](./2.png)
 
 ## Warianty {#variations2}
 
 Pokazano tutaj dwa warianty interfejsu użytkownika; jeden bez żadnych obramowań, tworzący bardzo otwarty projekt, oraz drugi, w którym wiersz wprowadzania danych ma obramowanie, co skupia uwagę na tym elemencie.
 
-![Two UI variations of the main form](./3.png)
+![Dwa warianty interfejsu użytkownika głównego formularza](./3.png)
 
 Ta podstawowa struktura pozwala na wyświetlenie **czterech kluczowych informacji** w projekcie: po jednej w każdym rogu. Jeśli istnieje tylko jeden górny/dolny rząd, dostępne są tylko dwa miejsca.
 
@@ -78,7 +78,7 @@ Dodatkowe szczegóły można wyświetlić pod głównym formularzem. Ponieważ t
 - ograniczenie ich do minimum, lub;
 - ukrycie ich w panelu rozwijanym (akordeonie)
 
-![Details shown in the corners of that main form](./4.png)
+![Szczegóły pokazane w rogach tego głównego formularza](./4.png)
 
 ## Dodatkowe informacje do uwzględnienia {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Większość użytkowników i tak pozostawi domyślny poślizg cenowy.
 
 Wielu użytkowników (zwłaszcza tych wymieniających małe kwoty) nie będzie dbać o te szczegóły; po prostu wpiszą liczbę i klikną wymianę.
 
-![Some details show the same thing](./5.png)
+![Niektóre szczegóły pokazują to samo](./5.png)
 
 To, jakie dokładnie szczegóły zostaną pokazane, będzie zależeć od Twoich odbiorców i tego, jaki charakter ma mieć aplikacja.
 
 Jeśli uwzględnisz tolerancję na poślizg cenowy w panelu szczegółów, powinieneś również umożliwić jej edycję bezpośrednio z tego miejsca. Jest to dobry przykład „akceleratora”; sprytnego triku UX, który może przyspieszyć przepływ doświadczonych użytkowników, bez wpływu na ogólną użyteczność aplikacji.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Poślizg cenowy może być kontrolowany z panelu szczegółów](./6.png)
 
 Warto dokładnie przemyśleć nie tylko jedną konkretną informację na jednym ekranie, ale cały przepływ:
 Wprowadzanie liczb w głównym formularzu → Skanowanie szczegółów → Kliknięcie ekranu podglądu (jeśli masz ekran podglądu). 
@@ -147,17 +147,17 @@ Dołączony zestaw Figma zawiera puste, obramowane i wypełnione komponenty.
 
 Spójrz na poniższe przykłady, aby zobaczyć różne sposoby na połączenie tego wszystkiego:
 
-![3 rows in a filled style](./7.png)
+![3 wiersze w stylu wypełnionym](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 wiersze w stylu z obramowaniem](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 wiersze w pustym stylu](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 wiersze w stylu z obramowaniem, z panelem szczegółów](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 wiersze z wierszem wprowadzania danych w stylu z obramowaniem](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 wiersze w stylu wypełnionym](./12.png)
 
 ## Ale po której stronie powinien znajdować się token? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Konwencja finansowa tradycyjnie umieszcza symbol waluty przed liczbą, np. $50, 
 
 Dla przeciętnego użytkownika – zwłaszcza kogoś, kto czyta od lewej do prawej, z góry na dół – token po prawej stronie prawdopodobnie wydaje się bardziej naturalny.
 
-![A UI with tokens on the left](./13.png)
+![Interfejs użytkownika z tokenami po lewej stronie](./13.png)
 
 Umieszczenie tokena po lewej stronie i wszystkich liczb po prawej wygląda przyjemnie symetrycznie, co jest plusem, ale ten układ ma też inną wadę.
 
@@ -181,9 +181,9 @@ Ostatecznie obie opcje mają swoje plusy i minusy, ale ciekawe jest to, że tren
 
 Nie twórz osobnego przycisku do zatwierdzania. Nie wymagaj też osobnego kliknięcia, aby zatwierdzić. Użytkownik chce dokonać wymiany, więc po prostu napisz „wymiana” na przycisku i zainicjuj zatwierdzenie jako pierwszy krok. Okno modalne może pokazywać postęp za pomocą wskaźnika kroków lub prostego powiadomienia „transakcja 1 z 2 - zatwierdzanie”.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Interfejs użytkownika z osobnymi przyciskami „zatwierdzić” i „wymiana”](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Interfejs użytkownika z jednym przyciskiem z napisem „zatwierdzić”](./15.png)
 
 ### Przycisk jako pomoc kontekstowa {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Jeśli główna akcja – WYMIANA – jest niedostępna z powodu błędu, powód
 
 Przycisk może być również **przypisany do akcji**, którą należy wykonać. Na przykład, jeśli użytkownik nie może dokonać wymiany, ponieważ znajduje się w niewłaściwej sieci, przycisk powinien mówić „przełącz na Ethereum”, a gdy użytkownik kliknie przycisk, powinien przełączyć sieć na Ethereum. To znacznie przyspiesza przepływ użytkownika.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Kluczowe akcje inicjowane z głównego CTA](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Wiadomość o błędzie pokazana w głównym CTA](./17.png)
 
 ## Zbuduj własny za pomocą tego pliku Figma {#build-your-own-with-this-figma-file}
 

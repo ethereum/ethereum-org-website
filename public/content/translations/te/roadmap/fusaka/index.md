@@ -53,7 +53,7 @@ authors: ["నిక్సో", "మారియో హావెల్"]
 
 డెన్‌కున్ నవీకరణలో నెట్‌వర్క్‌కు మొదటిసారిగా బ్లాబ్‌లను జోడించినప్పుడు, లక్ష్యం 3. అది పెక్ట్రాలో 6కి పెంచబడింది మరియు ఫుసాకా తర్వాత, ఈ ప్రధాన నెట్‌వర్క్ నవీకరణలతో సంబంధం లేకుండా ఇప్పుడు దానిని స్థిరమైన రేటుతో పెంచవచ్చు.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![ప్రతి బ్లాక్‌కు సగటు బ్లాబ్ కౌంట్ మరియు నవీకరణలతో పెరుగుతున్న లక్ష్యాలను చూపే చార్ట్](./average-blob-count-per-block.webp)
 
 గ్రాఫ్ మూలం: [ఎథీరియం బ్లాబ్‌లు - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

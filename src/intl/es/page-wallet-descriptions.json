@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone es una billetera de hardware de código abierto. Se empareja con billeteras de software como MetaMask y Rabby para firmar transacciones sin conexión.",
   "wallet-railway-wallet-description": "Railway Wallet es una billetera centrada en la privacidad que integra el protocolo Railgun en Ethereum y otras cadenas de la Máquina Virtual de Ethereum (EVM), para transferencias privadas y acceso privado a las finanzas descentralizadas (DeFi).",
-  "wallet-ready-wallet-description": "Ready, anteriormente Argent, es una billetera de cuenta inteligente de autocustodia para Starknet, disponible en dispositivos móviles y en el navegador. La aplicación móvil utiliza guardianes para la recuperación de la cuenta en lugar de una frase semilla.",
+  "wallet-ready-wallet-description": "Ready X, anteriormente Ready Wallet y Argent X, es una billetera de cuenta inteligente de autocustodia para Starknet, disponible en dispositivos móviles y en el navegador. La aplicación móvil utiliza guardianes para la recuperación de la cuenta en lugar de una frase semilla.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet es una billetera de autocustodia para redes de la Máquina Virtual de Ethereum (EVM), incluidas las redes de capa 2, con soporte para tokens no fungibles (NFT), disponible como extensión de navegador y como aplicaciones para iOS y Android.",
   "wallet-frame-description": "Frame es una billetera de Ethereum centrada en la privacidad que se ejecuta de forma nativa en macOS, Windows y Linux.",
   "wallet-metamask-description": "MetaMask es una billetera de autocustodia disponible como extensión de navegador y aplicación móvil, que se utiliza para guardar activos y conectarse a aplicaciones de Ethereum.",

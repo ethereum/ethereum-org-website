@@ -16,9 +16,9 @@ Kennen Sie eine Bildungsressource in Ihrer Sprache? [Eröffnen Sie ein Issue](ht
 
 Ethereum.org wird nativ in über 40 Sprachen übersetzt, die Sie über unser Sprachauswahlmenü oben auf jeder Seite finden können.
 
-![Language selector menu](./language-selector-menu.png)
+![Sprachauswahlmenü](./language-selector-menu.png)
 
-Wenn Sie zweisprachig sind und uns helfen möchten, mehr Menschen zu erreichen, können Sie sich auch am [ethereum.org-Übersetzungsprogramm](/contributing/translation-program/#translation-program) beteiligen und uns bei der Übersetzung der Website helfen.
+Wenn Sie zweisprachig sind und uns helfen möchten, mehr Menschen zu erreichen, können Sie sich auch am [ethereum.org-Übersetzungsprogramm](/contributing/translation-program/) beteiligen und uns bei der Übersetzung der Website helfen.
 
 ## Community-Ressourcen {#community}
 

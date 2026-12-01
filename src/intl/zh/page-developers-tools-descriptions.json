@@ -12,6 +12,7 @@
   "tool-across-toolkit-description": "Across toolkit 是一个 SDK，用于通过 Across 进行跨链和基于意图的转账。构建者导入它以获取报价、提交存款，并通过应用代码在链之间转移资金。",
   "tool-act-description": "Act 是以太坊的声明式规范语言和工具链，用于描述 EVM 程序的所有行为，以便 SMT 求解器、定理证明器或经济分析工具能够推理字节码级别的正确性和激励兼容性，包括针对具体实现的自动求精证明。",
   "tool-aderyn-description": "Aderyn 是 Cyfrin 开源的、基于 Rust 的 Solidity 智能合约静态分析器，旨在帮助协议工程师和安全研究人员在 Solidity 代码库中发现漏洞。",
+  "tool-aeon-sc-audit-description": "这是一种代理技能，用于审计以太坊和 EVM L2 上的 Solidity 代码库和实时已验证合约，可在 Claude Code 中运行，或在开源 Aeon 框架中按计划运行。它首先对协议不变量进行建模，运行 Slither 以及代理式源码审查来寻找破坏每个不变量的路径，对每个候选路径进行对抗性验证，尝试使用 Echidna 或 Medusa 模糊测试来证明破坏，并编写按严重程度评级的审计报告。",
   "tool-agent-commerce-gateway-description": "Agent Commerce Gateway 是一个自托管的非托管网关，它将现有的 HTTP API 置于 AI 代理之前，通过 HTTP 或 MCP 暴露其端点，并使用 x402 或实验性 MPP 支付对其收费。付费调用通过 EIP-3009 transferWithAuthorization 在 Base 等 EVM 网络上以 USDC 结算，直接进入商家钱包，因此构建者可以按请求向代理收费，而无需在其后端添加支付代码。",
   "tool-agora-description": "Agora 是一个链上治理应用，被 Optimism、ENS 和尤尼斯瓦普 (Uniswap) 等协议用于运行委托投票。它是一个由 DAO 部署的 Next.js 应用，而不是构建者导入的库。",
   "tool-alchemy-aa-sdk-account-kit-description": "Alchemy aa-sdk（作为 Account Kit 发布）是一个全栈智能钱包 SDK，具有嵌入式钱包和 Gas 管理器。应用构建者使用它为用户提供账户和赞助交易，而无需单独的钱包应用。",

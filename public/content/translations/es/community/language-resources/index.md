@@ -16,9 +16,9 @@ Si prefiere leer en su idioma nativo o conoce a alguien que no habla inglés, a 
 
 Ethereum.org está traducido de forma nativa a más de 40 idiomas que puede encontrar utilizando nuestro menú selector de idiomas, ubicado en la parte superior de cada página.
 
-![Language selector menu](./language-selector-menu.png)
+![Menú selector de idiomas](./language-selector-menu.png)
 
-Si es bilingüe y quiere ayudarnos a llegar a más personas, también puede participar en el [Programa de traducción de ethereum.org](/contributing/translation-program/#translation-program) y ayudarnos a traducir el sitio web.
+Si es bilingüe y quiere ayudarnos a llegar a más personas, también puede participar en el [Programa de traducción de ethereum.org](/contributing/translation-program/) y ayudarnos a traducir el sitio web.
 
 ## Recursos de la comunidad {#community}
 
@@ -45,7 +45,7 @@ Si es bilingüe y quiere ayudarnos a llegar a más personas, también puede part
 
 **Recursos generales**
 
-- [Ethereum.cn](https://www.ethereum.cn/): contenido mantenido por la comunidad, que cubre la actualización de la capa de consenso, todas las notas de las reuniones de desarrolladores principales, la capa 2 (l2), etc.
+- [Ethereum.cn](https://www.ethereum.cn/): contenido mantenido por la comunidad, que cubre la actualización de la capa de consenso, todas las notas de las reuniones de desarrolladores principales, la capa 2 (L2), etc.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/): aprenda todo, desde los conceptos básicos hasta temas avanzados de Ethereum.
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA): contenido mantenido por la comunidad, que cubre conocimientos relacionados con Ethereum, finanzas descentralizadas (DeFi), NFT y Web3.
 - [123ETH](https://123eth.org/): un portal al ecosistema de Ethereum.

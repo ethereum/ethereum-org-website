@@ -496,7 +496,7 @@ Review body format:
 Where `{FIXES_LINE}` is one of:
 
 - `Critical fixes applied: {N}` -- when running locally with auto-fix enabled and fixes were committed to this branch
-- `No fixes applied (review-only)` -- when running in GitHub Actions without `--fix`, or when `--no-fix` was passed locally
+- `No fixes applied (review-only)` -- when `--no-fix` was passed
 - `No critical issues found` -- when there were no critical issues to fix in the first place
 
 | Language | Files | Quality Score | Issues                                   |

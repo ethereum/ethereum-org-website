@@ -16,9 +16,9 @@ lang: ja
 
 Ethereum.orgは40以上の言語にネイティブに翻訳されており、すべてのページの上部にある言語選択メニューを使用して見つけることができます。
 
-![Language selector menu](./language-selector-menu.png)
+![言語選択メニュー](./language-selector-menu.png)
 
-バイリンガルで、より多くの人々にリーチするのを手伝いたい場合は、[ethereum.org翻訳プログラム](/contributing/translation-program/#translation-program)に参加して、ウェブサイトの翻訳を手伝うこともできます。
+バイリンガルで、より多くの人々にリーチするのを手伝いたい場合は、[ethereum.org翻訳プログラム](/contributing/translation-program/)に参加して、ウェブサイトの翻訳を手伝うこともできます。
 
 ## コミュニティリソース {#community}
 

@@ -80,5 +80,5 @@ lang: zh-tw
 - [資料可用性委員會。](https://medium.com/starkware/data-availability-e5564c416424)
 - [權益證明資料可用性委員會。](https://blog.matter-labs.io/zkporter-a-breakthrough-in-l2-scaling-ed5e48842fbf)
 - [資料可檢索性問題的解決方案](https://notes.ethereum.org/@vbuterin/data_sharding_roadmap#Who-would-store-historical-data-under-sharding)
-- [資料可用性，或：匯總如何學會停止擔憂並愛上以太坊](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [資料可用性，或：匯總如何學會停止擔憂並愛上以太坊](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [EIP-7623：增加呼叫資料成本](https://web.archive.org/web/20250515194659/https://research.2077.xyz/eip-7623-increase-calldata-cost)

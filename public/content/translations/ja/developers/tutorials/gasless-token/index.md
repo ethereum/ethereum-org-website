@@ -766,7 +766,7 @@ export {Token}
 
 さらに、私たちはユーザーの悪い行動を助長しています。これがユーザーに署名を求めているものです。
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![不透明なコールデータを含むスクリーンキャプチャ](./fig-1-opaque-calldata.png)
 
 <em>私たち</em>は、これがユーザーが送金したいトークン、金額、および宛先アドレスに対する正当なERC-20の送金であることを知っています。しかし、ほとんどのユーザーはコールデータの解釈方法を知らず、自分が何に署名しているのかまったくわかりません。これは2つの理由から悪い設計です。
 
@@ -775,11 +775,11 @@ export {Token}
 
 解決策は、送金などの一般的に使用される関数用に、`UserProxy`に個別の関数を用意することです。そうすれば、ユーザーは自分が理解できるものに署名できます。
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![送金の詳細を含むスクリーンキャプチャ](./fig-2-transparent-signature.png)
 
 **注:** ユーザーは好きなウォレットを使用できますが、EIP-712を使用するアプリケーションでは、[署名データ全体を表示する](https://rabby.io/)ウォレットを使用することを強くお勧めします。一部のウォレットはアドレスを切り詰めますが、これは安全ではありません。攻撃者は、最初と最後の文字が同じで、真ん中が異なるアドレスを作成できます。
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![切り詰められたアドレスを含むスクリーンキャプチャ](./fig-3-truncated-addresses.png)
 
 ## 結論 {#conclusion}
 

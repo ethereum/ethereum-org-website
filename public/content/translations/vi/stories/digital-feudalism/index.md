@@ -29,7 +29,7 @@ Chế độ phong kiến kỹ thuật số: bạn tạo ra nội dung, xây dự
 
 Điều khoản của họ thay đổi. Công sức của bạn biến mất. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Một nhân vật nhà thám hiểm trong trò chơi điện tử đứng trước một cánh cửa bị chặn](./tarrance-image-1.png)
 
 Không ở đâu chế độ phong kiến kỹ thuật số lại rõ ràng hơn trong lĩnh vực game.
 
@@ -37,13 +37,13 @@ Khi nhà phát hành game Ubisoft đóng cửa The Crew, họ cũng thu hồi gi
 
 Phong trào ['Stop Killing Games' (Ngừng giết chết các trò chơi)](https://en.wikipedia.org/wiki/Stop_Killing_Games) tồn tại vì người chơi đã chịu đựng quá đủ. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Ảnh chụp màn hình trò chơi điện tử khi quyền truy cập của người dùng bị thu hồi](./tarrance-2.png)
 
 Đó là một phần trong câu chuyện nguồn gốc huyền thoại của Ethereum.
 
 Khi Blizzard giảm sức mạnh nhân vật World of Warcraft của Vitalik Buterin (nhà đồng sáng lập Ethereum), anh đã nhận ra mối nguy hiểm: sự kiểm soát tập trung có nghĩa là mọi thứ bạn xây dựng đều có thể bị phá hủy chỉ vì một ý thích bất chợt. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Một nhân vật nhà thám hiểm trong trò chơi điện tử đang nhìn vào các cổ ngữ](./tarrance-3.png) 
 
 Ngay cả khi các trò chơi tồn tại, mọi thứ bạn xây dựng đều gặp rủi ro.
 
@@ -59,7 +59,7 @@ Khi trò chơi Star Wars Galaxies đóng cửa, hàng ngàn người đã đăng
 
 Họ đốt pháo hoa và nói lời tạm biệt. Đó là một đám tang cho một thế giới mà họ đã xây dựng và yêu thương nhưng chưa bao giờ sở hữu. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Ảnh chụp màn hình phong cảnh trò chơi và cộng đồng trong sự kiện trong trò chơi khi Star Wars Galaxies đóng cửa](./tarrance-4.png) 
 
 ## Điều gì xảy ra khi người chơi kiểm soát thế giới của họ {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Vậy điều gì sẽ xảy ra khi người chơi kiểm soát thế giới gam
 
 Một Tuyên ngôn Nhân quyền kỹ thuật số.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Hình minh họa tuyên ngôn nhân quyền kỹ thuật số](./tarrance-5.png) 
 
 Tinh thần của [chơi game trên chuỗi](/gaming/) là tinh thần của mã nguồn mở.
 
@@ -77,13 +77,13 @@ Khi Unity phản bội các nhà phát triển game bằng Phí Runtime, [Godot 
 
 Giờ đây, các engine trên chuỗi như [Dojo](https://dojoengine.org/) cung cấp cho các studio game một giải pháp thay thế cho việc phát hành game trên các máy chủ tập trung.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Ảnh chụp màn hình hình ảnh chiến dịch với dòng chữ 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Richard Garfield đã tạo ra thương hiệu tỷ đô đầu tiên của Hasbro, *Magic: The Gathering*. 
 
 Giờ đây, ông đang xây dựng các trò chơi trên chuỗi để người chơi có thể "tiếp tục chơi những trò chơi này ngay cả sau khi chúng tôi ngừng hỗ trợ chính thức."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Hình ảnh một bộ bài Magic: The Gathering](./tarrance-7.png) 
 
 Mọi thứ bắt đầu với [dự án Loot](https://www.lootproject.com/) của [Dom Hofmann](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Mọi thứ bắt đầu với [dự án Loot](https://www.lootproject.com/) c�
 - Những nhà xây dựng như [Cartridge](https://cartridge.gg/) đã biến nó thành hiện thực.
 - Các engine như [Dojo](https://dojoengine.org/) làm cho các thế giới trở nên mở theo mặc định.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Túi Loot NFT liệt kê tám vật phẩm: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Nếu bạn muốn biết cảm giác thoát khỏi chế độ phong kiến kỹ thuật số là như thế nào, đừng chỉ nghe lời tôi.
 
@@ -101,7 +101,7 @@ Hãy chơi thử [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 Tương lai mà tôi đang nói đến? Nó đang diễn ra.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Ảnh chụp màn hình trò chơi điện tử Loot Survivor mô tả một hiệp sĩ đang chiến đấu với một con quái vật](./tarrance-9.png) 
 
 ## Làm cho tiền mã hóa biến mất {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Khi các máy chủ game đóng cửa, những thế giới và văn hóa độc
 
 Ngọn lửa là điều không thể tránh khỏi. Sự tập trung hóa là một sự lựa chọn. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Hình minh họa những cuốn sách đang bị đốt](./tarrance-10.png) 
 
 Xây dựng các trò chơi trên chuỗi không phải là xây dựng một kho tiền an toàn hơn cho thế giới của bạn.
 
@@ -157,7 +157,7 @@ Xây dựng các trò chơi trên chuỗi không phải là xây dựng một kh
 
 Được sao chép, mở rộng, xây dựng lại, bảo tồn, chứ không bị khóa kín sau một cánh cửa duy nhất. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Hình minh họa bản đồ thế giới với các nút phát sáng kết nối khắp các quốc gia](./tarrance-11.png) 
 
 Khi mã nguồn nằm trên chuỗi:
 
@@ -179,7 +179,7 @@ Khi bạn sở hữu thế giới của mình, giá trị chảy qua bạn, ch�
 
 Đó không chỉ là trải nghiệm chơi game tốt hơn. Đó là sự tự do. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Một nhân vật nhà thám hiểm trong trò chơi điện tử đang nhìn ra trái đất phát sáng trên bầu trời đêm đầy các hành tinh trái đất](./tarrance-12.png) 
 
 <Divider />
 

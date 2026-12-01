@@ -1,5 +1,12 @@
 # Brazilian Portuguese (pt-br) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract` had `The buy function` / `The sell function` headings regressed to English (dev: `A função de compra` / `A função de venda`).
+
+**Open:** none.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.6/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 tutorials (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
 

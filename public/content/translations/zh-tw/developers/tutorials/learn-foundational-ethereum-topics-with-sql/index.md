@@ -69,13 +69,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscan 交易瀏覽器視圖的螢幕截圖](./etherscan_view.png)
 
 [以太坊基金會在 Blockscout 上的合約頁面。](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Dune 查詢儀表板的螢幕截圖](./dune_view.png)
 
 您可以在[此處](https://dune.com/paulapivat/Learn-Ethereum)找到儀表板。點擊資料表以查看查詢（另請參見上文）。
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 以下是 Dune 上的 SQL 輸出：
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![以太坊交易列表的螢幕截圖](./list_of_txn.png)
 
 這個被加入到鏈中的單一區塊改變了以太坊虛擬機 (EVM) 的狀態（[EVM](/developers/docs/evm/)）。有時幾十筆，有時數百筆交易會同時被驗證。在這個特定案例中，包含了 222 筆交易。
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 對於區塊 12396854，在總共 222 筆交易中，有 204 筆成功通過驗證：
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![成功以太坊交易的螢幕截圖](./successful_txn.png)
 
 交易請求每秒發生數十次，但區塊只會定期新增（[來源](/developers/docs/blocks/)）。在工作量證明 (PoW) 下，平均每 13 到 15 秒挖出一個區塊，且變異很大。自 2022 年 9 月[合併](/roadmap/merge/)以來，權益證明 (PoS) 將時間劃分為 12 秒的時槽，每個時槽最多可以有一個區塊。
 
@@ -176,11 +176,11 @@ WHERE block_number = 12396854 AND success = true
 
 每天產生的以太坊區塊圖表（2016 - 2021）如下：
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![顯示每日以太坊區塊產量的圖表](./daily_blocks.png)
 
 在此期間，每天平均產生的區塊數量約為 5,874 個：
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![顯示每日以太坊區塊產量的圖表](./avg_daily_blocks.png)
 
 查詢如下：
 
@@ -224,7 +224,7 @@ GROUP BY 1
 
 概念化區塊 Gas 限制的一種方法是將其視為可用於批次處理交易的可用區塊空間的 **供給**。可以查詢並視覺化從 2016 年至今的區塊 Gas 限制：
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![顯示以太坊平均 Gas 限制隨時間變化的圖表](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 接著是每天實際用於支付在以太坊鏈上進行運算（例如發送交易、呼叫智能合約、鑄造非同質化代幣 (NFT)）的燃料。這是對可用以太坊區塊空間的 **需求**：
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![顯示每日以太坊燃料使用量的圖表](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ ORDER BY 1
 
 最後，我們可能想要查詢以太坊鏈的每日平均燃料價格，然而，這樣做會導致查詢時間特別長，因此我們將查詢篩選為以太坊基金會每筆交易支付的平均燃料量。
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![顯示以太坊基金會每日燃料使用量的圖表](./ef_daily_gas.png)
 
 我們可以看到多年來發送至以太坊基金會地址的所有交易所支付的燃料價格。查詢如下：
 

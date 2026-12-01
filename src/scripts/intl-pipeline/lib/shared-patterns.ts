@@ -129,6 +129,81 @@ export function replaceOutsideInlineCode(
   return out + fn(line.slice(last))
 }
 
+/**
+ * Markdown image `![alt](src "title")`. Groups: 1 alt (backslash escapes
+ * allowed, so `\]` does not end it), 2 src plus any title. Known limit: an
+ * alt with unescaped nested brackets (`![Storage[6]](x.png)`) is not matched.
+ */
+export const IMAGE_RE = /!\[((?:\\[\s\S]|[^\\\]])*)\]\(([^)]+)\)/g
+
+/** An HTML/JSX tag: 1 closing slash, 2 name, 3 self-closing slash */
+const ALT_TAG_RE =
+  /<(\/)?([A-Za-z][\w.-]*)(?:\s(?:[^<>"'{}]|"[^"]*"|'[^']*'|\{[^{}]*\})*?)?(\/)?>/g
+
+/**
+ * Escape what would end an image or break MDX in alt text: brackets, braces and
+ * any `<` that does not start a self-closing tag, a placeholder or one half of
+ * a balanced tag pair (so `a<b`, an unclosed `<br>` or `<https://x.org>` are
+ * escaped while the RTL `<span dir="ltr">...</span>` passes). Inline code and
+ * the inside of kept tags are left alone.
+ */
+function escapeAltText(alt: string): string {
+  const keep: Array<[number, number]> = []
+  for (const m of alt.matchAll(INLINE_CODE_RE))
+    keep.push([m.index, m.index + m[0].length])
+  const masked = alt.replace(INLINE_CODE_RE, (s) => "x".repeat(s.length))
+  const open: Array<{ name: string; span: [number, number] }> = []
+  for (const m of masked.matchAll(ALT_TAG_RE)) {
+    const span: [number, number] = [m.index, m.index + m[0].length]
+    if (m[3] || m[2].startsWith("HTML-PLACEHOLDER-")) keep.push(span)
+    else if (!m[1]) open.push({ name: m[2], span })
+    else {
+      const i = open.map((o) => o.name).lastIndexOf(m[2])
+      if (i >= 0) {
+        keep.push(open[i].span, span)
+        open.length = i
+      }
+    }
+  }
+  keep.sort((a, b) => a[0] - b[0])
+  const escape = (text: string) =>
+    text.replace(/(?<!\\)((?:\\\\)*)([[\]{}<])/g, "$1\\$2")
+  let out = ""
+  let last = 0
+  for (const [start, end] of keep) {
+    if (start < last) continue
+    out += escape(alt.slice(last, start)) + alt.slice(start, end)
+    last = end
+  }
+  return out + escape(alt.slice(last))
+}
+
+/**
+ * `original` (one IMAGE_RE match) with its alt replaced by a translation, src
+ * and title kept byte-for-byte. Newlines are collapsed, unsafe characters
+ * escaped ({@link escapeAltText}) and a dangling trailing backslash dropped;
+ * an empty reply keeps the English alt.
+ */
+export function rebuildImage(original: string, translatedAlt: string): string {
+  const anchored = new RegExp(`^${IMAGE_RE.source}$`)
+  const m = anchored.exec(original)
+  if (!m || translatedAlt === m[1]) return original
+  const alt = escapeAltText(translatedAlt.replace(/\s*\n\s*/g, " ")).replace(
+    /(?<!\\)((?:\\\\)*)\\$/,
+    "$1"
+  )
+  const rebuilt = `![${alt.trim() ? alt : m[1]}](${m[2]})`
+  // A bracket hidden in a code span (or an odd backtick) defeats the escape.
+  return anchored.test(rebuilt) ? rebuilt : original
+}
+
+/**
+ * An alt that reads as English words, not a bare name or acronym: what the
+ * `img-alt-untranslated` warning and the alt backfill expect to see translated.
+ */
+export const isProseAlt = (alt: string) =>
+  /[A-Za-z]{3}/.test(alt) && alt.trim().split(/\s+/).length > 1
+
 /** Inline code spans outside fenced blocks, backticks included, in order. */
 export function inlineCodeSpans(text: string): string[] {
   FENCED_BLOCK_RE.lastIndex = 0

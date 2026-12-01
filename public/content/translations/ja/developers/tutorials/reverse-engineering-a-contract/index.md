@@ -20,7 +20,7 @@ _ブロックチェーン上に秘密はありません_。発生するすべて
 
 コントラクトのEtherscanにアクセスし、**Contract**タブをクリックして**Switch to Opcodes View**をクリックすると、オペコードを取得できます。1行に1つのオペコードが表示されます。
 
-![Opcode View from Etherscan](opcode-view.png)
+![Etherscanのオペコードビュー](opcode-view.png)
 
 ただし、ジャンプを理解するためには、各オペコードがコード内のどこにあるかを知る必要があります。そのための1つの方法は、Google Spreadsheetを開き、列Cにオペコードを貼り付けることです。[この準備済みのスプレッドシートのコピーを作成することで、以下の手順をスキップできます](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing)。
 
@@ -96,7 +96,7 @@ _ブロックチェーン上に秘密はありません_。発生するすべて
 
 そのトランザクションを見て「**Click to see More**」をクリックすると、入力データと呼ばれるコールデータが確かに空 (`0x`) であることがわかります。また、値が1.559 ETHであることにも注目してください。これは後で関連してきます。
 
-![The call data is empty](calldata-empty.png)
+![コールデータは空です](calldata-empty.png)
 
 次に、「**State**」タブをクリックし、リバースエンジニアリングしているコントラクト (0x2510...) を展開します。トランザクション中に`Storage[6]`が変更されたことがわかります。Hexを「**Number**」に変更すると、1,559,000,000,000,000,000になっていることがわかります。これはWeiで送金された値 (わかりやすくするためにカンマを追加しました) であり、次のコントラクトの値に対応しています。
 
@@ -599,7 +599,7 @@ calldataload(4)がStorage[4]未満の場合、次のコードになります。
 
 [コントラクトを見る](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f)と、それを作成したトランザクションも確認できます。
 
-![Click the create transaction](create-tx.png)
+![作成トランザクションをクリック](create-tx.png)
 
 そのトランザクションをクリックし、次に **状態** タブをクリックすると、パラメータの初期値を確認できます。具体的には、Storage[3] に [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761) が含まれていることがわかります。そのコントラクトには、不足している機能が含まれているはずです。調査中のコントラクトで使用したのと同じツールを使用して、その内容を理解することができます。
 
@@ -720,7 +720,7 @@ def unknown2e7ba6ef(uint256 _param1, uint256 _param2, uint256 _param3, array _pa
 
 関数の最後で、ログエントリが生成されていることがわかります。[生成されたログエントリを見て](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events)、`0xdbd5...` で始まるトピックでフィルタリングします。[そのようなエントリを生成したトランザクションの1つをクリックする](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274)と、確かに請求のように見えます。アカウントはリバースエンジニアリングしているコントラクトにメッセージを送信し、その見返りにETHを受け取りました。
 
-![A claim transaction](claim-tx.png)
+![請求トランザクション](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

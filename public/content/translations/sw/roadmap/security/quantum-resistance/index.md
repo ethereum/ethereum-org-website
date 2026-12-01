@@ -54,7 +54,7 @@ Sifa ya mkusanyiko inayofanya BLS iwe na ufanisi (kuunganisha mamia ya maelfu ya
 
 ### 2. Upatikanaji wa data: Vifungamanisho vya KZG {#data-availability-kzg}
 
-**Inachofanya**: Vifungamanisho vya polinomiali vya KZG vinahakikisha kuwa data (hasa data ya [blobu](/glossary/#blob) kutoka kwenye mikusanyiko) inapatikana kwenye mtandao bila kuhitaji kila nodi kupakua yote.
+**Inachofanya**: Vifungamanisho vya polinomiali vya KZG vinahakikisha kuwa data (hasa data ya [blobu](/glossary/#proto-danksharding) kutoka kwenye mikusanyiko) inapatikana kwenye mtandao bila kuhitaji kila nodi kupakua yote.
 
 **Kwa nini iko hatarini**: Vifungamanisho vya KZG vinategemea uoanishaji wa tao la duaradufu, muundo uleule wa kihisabati ambao kompyuta za kwanta zinaweza kushambulia.
 
@@ -80,7 +80,7 @@ Hii ni mbinu ya kiutendaji. Watumiaji na mikoba inayotaka ulinzi wa baada ya kwa
 
 ### 4. Uthibitisho wa ZK wa tabaka la programu {#zk-proofs}
 
-**Inachofanya**: Mifumo ya uthibitisho inatumika na mikusanyiko ya tabaka la 2 (l2) kuthibitisha ukokotoaji bila kuutekeleza upya, na, ambapo programu inatekeleza sifa ya sifuri-maarifa, kuthibitisha taarifa bila kufichua ingizo za siri zilizo nyuma yake.
+**Inachofanya**: Mifumo ya uthibitisho inatumika na mikusanyiko ya tabaka la 2 (L2) kuthibitisha ukokotoaji bila kuutekeleza upya, na, ambapo programu inatekeleza sifa ya sifuri-maarifa, kuthibitisha taarifa bila kufichua ingizo za siri zilizo nyuma yake.
 
 **Kwa nini iko hatarini**: Mifumo mingi maarufu ya uthibitisho wa ZK (SNARK zinazotumia uoanishaji wa tao la duaradufu) inategemea dhana zilizo hatarini kwa kwanta.
 

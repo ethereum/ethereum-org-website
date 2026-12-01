@@ -37,7 +37,7 @@ lang: zh
 3. 输入接收地址或用相机扫描二维码，这样你就不必手动输入地址。
 4. 点击钱包中的“发送”按钮（或类似措辞的替代选项）。
 
-![Send field for crypto address](./send.png)
+![加密货币地址的发送字段](./send.png)
 <br/>
 
 5. 许多资产（如 DAI 或 USDC）存在于多个网络上。在转账加密货币代币时，请确保接收方使用的是与你相同的网络，因为它们不可互换。
@@ -52,14 +52,14 @@ lang: zh
 2. 如果项目的登录页面只是对项目的静态描述，你应该能够点击菜单中的“打开应用”按钮，这将导航到实际的 Web 应用。
 3. 进入应用后，点击“连接”。
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![允许用户使用钱包连接到网站的按钮](./connect1.png)
 
 4. 从提供的选项列表中选择你的钱包。如果你看不到你的钱包，它可能隐藏在“WalletConnect”选项下。
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![从钱包列表中选择要连接的钱包](./connect2.png)
 
 5. 在你的钱包中确认签名请求以建立连接。**签名此消息不应要求花费任何 ETH**。
-6. 就是这样！开始使用该应用吧。你可以在我们的[去中心化应用 (dapp) 页面](/apps/#explore)上找到一些有趣的项目。
+6. 就是这样！开始使用该应用吧。你可以在我们的[去中心化应用 (dapp) 页面](/apps/)上找到一些有趣的项目。
    <br />
 
 <Alert variant="update">

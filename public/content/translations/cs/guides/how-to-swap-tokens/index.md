@@ -27,19 +27,19 @@ Zaujalo vás to? Zjistěte více o tom, co jsou [decentralizované finance (DeFi
 ## 2. Vyberte pár tokenů, které chcete swapovat {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Například ETH a DAI. Ujistěte se, že máte prostředky v jednom z těchto dvou tokenů.
-![Common interface for swapping](./swap1.png)
+![Běžné rozhraní pro swap](./swap1.png)
 
 ## 3. Zadejte množství tokenů, které chcete obchodovat, a klikněte na swap {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Burza automaticky vypočítá, kolik tokenů získáte.
 
-![Common interface for swapping](./swap2.png)
+![Běžné rozhraní pro swap](./swap2.png)
 
 ## 4. Potvrďte transakci {#4-confirm-the-transaction}
 
 Zkontrolujte podrobnosti transakce. Ověřte směnný kurz a případné další poplatky, abyste předešli nepříjemným překvapením.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Běžné rozhraní pro kontrolu transakce](./swap3.png)
 
 ## 5. Počkejte na zpracování transakce {#5-wait-for-the-transaction-to-be-processed}
 

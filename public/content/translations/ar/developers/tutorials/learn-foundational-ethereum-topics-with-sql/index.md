@@ -69,13 +69,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![لقطة شاشة لعرض مستكشف معاملات Etherscan](./etherscan_view.png)
 
 [صفحة عقد مؤسسة إيثيريوم على Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![لقطة شاشة للوحة معلومات استعلام Dune](./dune_view.png)
 
 يمكنك العثور على لوحة المعلومات [هنا](https://dune.com/paulapivat/Learn-Ethereum). انقر على الجدول لرؤية الاستعلام (انظر أيضًا أعلاه).
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 إليك مخرجات <span dir="ltr">SQL</span> على <span dir="ltr">Dune</span>:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![لقطة شاشة لقائمة معاملات إيثيريوم](./list_of_txn.png)
 
 إضافة هذه الكتلة الواحدة إلى السلسلة يغير حالة آلة إيثريوم الافتراضية ([EVM](/developers/docs/evm/)). يتم التحقق من العشرات، وأحيانًا المئات من المعاملات في وقت واحد. في هذه الحالة المحددة، تم تضمين <span dir="ltr">222</span> معاملة.
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 بالنسبة للكتلة <span dir="ltr">12396854</span>، من إجمالي <span dir="ltr">222</span> معاملة، تم التحقق بنجاح من <span dir="ltr">204</span> معاملة:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![لقطة شاشة لمعاملة إيثيريوم ناجحة](./successful_txn.png)
 
 تحدث طلبات المعاملات عشرات المرات في الثانية، ولكن تتم إضافة الكتل بشكل دوري فقط ([المصدر](/developers/docs/blocks/)). في ظل إثبات العمل (PoW)، كان يتم تعدين كتلة في المتوسط كل <span dir="ltr">13</span> إلى <span dir="ltr">15</span> ثانية، مع الكثير من التباين. منذ [الدمج](/roadmap/merge/) في سبتمبر <span dir="ltr">2022</span>، يقسم إثبات الحصة (PoS) الوقت إلى خانات مدتها <span dir="ltr">12</span> ثانية، ويمكن أن تحتوي كل خانة على كتلة واحدة على الأكثر.
 
@@ -176,11 +176,11 @@ WHERE block_number = 12396854 AND success = true
 
 المخطط البياني لكتل إيثيريوم المنتجة يوميًا (<span dir="ltr">2016</span> - <span dir="ltr">2021</span>) هو:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![مخطط بياني يوضح إنتاج كتل إيثيريوم اليومي](./daily_blocks.png)
 
 متوسط عدد الكتل المنتجة يوميًا خلال هذه الفترة الزمنية هو حوالي <span dir="ltr">5,874</span>:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![مخطط بياني يوضح إنتاج كتل إيثيريوم اليومي](./avg_daily_blocks.png)
 
 الاستعلامات هي:
 
@@ -224,7 +224,7 @@ GROUP BY 1
 
 إحدى الطرق لتصور حد الغاز للكتلة هي التفكير فيه على أنه **المعروض** من مساحة الكتلة المتاحة لتجميع المعاملات فيها. يمكن الاستعلام عن حد الغاز للكتلة وتصوره من عام <span dir="ltr">2016</span> إلى يومنا هذا:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![مخطط بياني يوضح متوسط حد الغاز في إيثيريوم بمرور الوقت](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 ثم هناك الغاز الفعلي المستخدم يوميًا للدفع مقابل الحوسبة التي تتم على سلسلة إيثيريوم (أي إرسال معاملة، استدعاء عقد ذكي، عملية سك رمز غير قابل للاستبدال (NFT)). هذا هو **الطلب** على مساحة كتلة إيثيريوم المتاحة:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![مخطط بياني يوضح الغاز المستخدم يوميًا في إيثيريوم](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ ORDER BY 1
 
 أخيرًا، قد نرغب في الاستعلام عن متوسط أسعار الغاز اليومية لسلسلة إيثيريوم، ومع ذلك، فإن القيام بذلك سيؤدي إلى وقت استعلام طويل بشكل خاص، لذلك سنقوم بتصفية استعلامنا إلى متوسط كمية الغاز المدفوعة لكل معاملة بواسطة مؤسسة إيثيريوم.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![مخطط بياني يوضح الاستخدام اليومي للغاز من قبل مؤسسة إيثيريوم](./ef_daily_gas.png)
 
 يمكننا أن نرى أسعار الغاز المدفوعة لجميع المعاملات التي تمت إلى عنوان مؤسسة إيثيريوم على مر السنين. إليك الاستعلام:
 

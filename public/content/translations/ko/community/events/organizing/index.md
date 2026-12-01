@@ -113,7 +113,7 @@ hideEditButton: true
 
 #### 이벤트 자금 조달의 대안적 형태 {#alternative-forms-of-funding-your-event}
 
-보조금(Grants)은 많은 주최자가 간과하는 또 다른 잠재적 자금 출처입니다. 이더리움 재단의 [생태계 지원 프로그램](https://esp.ethereum.foundation/)(ESP) 및 [기타 보조금 이니셔티브](https://ethereum.org/community/grants/#ethereum-grants)와 같은 프로그램은 커뮤니티 주도 이벤트를 지원하기 위해 존재합니다.
+보조금(Grants)은 많은 주최자가 간과하는 또 다른 잠재적 자금 출처입니다. 이더리움 재단의 [생태계 지원 프로그램](https://esp.ethereum.foundation/)(ESP) 및 [기타 보조금 이니셔티브](/community/grants/)와 같은 프로그램은 커뮤니티 주도 이벤트를 지원하기 위해 존재합니다.
 
 재정적 후원 외에도, 특히 식음료에 대한 현물 파트너십을 고려해 보세요. 지역 문화나 기술 커뮤니티와 결이 맞는 브랜드는 이벤트의 훌륭한 파트너가 될 수 있습니다. 커피 브랜드, 음료 회사 또는 동네 피자 가게라도 이벤트에서의 노출을 대가로 제품을 기꺼이 제공할 수 있습니다. 이러한 협력은 비용을 절감하는 동시에 참석자의 경험을 향상시키는 데 도움이 될 수 있습니다.
 
@@ -215,3 +215,5 @@ X.com은 소셜 미디어 홍보의 중추가 될 것입니다. 그곳에서 적
 - [ETH 커뮤니티 AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 아티클:
+
+

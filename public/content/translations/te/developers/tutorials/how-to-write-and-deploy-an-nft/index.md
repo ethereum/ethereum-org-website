@@ -29,7 +29,7 @@ NFTలు బ్లాక్‌చైన్‌ను ప్రజల దృష�
 
 1. నావిగేషన్ బార్‌లో "Select an app" ఎంచుకుని, "Create new app" క్లిక్ చేయడం ద్వారా మీ Alchemy డాష్‌బోర్డ్‌లోని "Create new app" పేజీకి వెళ్లండి
 
-![Create your app](./alchemy-create-new-app.png)
+![మీ యాప్‌ను సృష్టించండి](./alchemy-create-new-app.png)
 
 2. మీ యాప్‌కు పేరు పెట్టండి (మేము “My First NFT!” అని ఎంచుకున్నాము), చిన్న వివరణను అందించండి మరియు ఒక యూజ్ కేస్‌ను ఎంచుకోండి. తర్వాత, "Ethereum" కోసం వెతికి, నెట్‌వర్క్‌ను ఎంచుకోండి. అప్లికేషన్ డెవలప్‌మెంట్ కోసం సిఫార్సు చేయబడిన టెస్ట్‌నెట్ అయిన Sepoliaని మనం ఉపయోగిస్తాము ([ఎథీరియం నెట్‌వర్క్‌లు](/developers/docs/networks/#ethereum-testnets) చూడండి).
 
@@ -41,7 +41,7 @@ NFTలు బ్లాక్‌చైన్‌ను ప్రజల దృష�
 
 మీరు [ఇక్కడ](https://metamask.io/download) ఉచితంగా మెటామాస్క్ ఖాతాను డౌన్‌లోడ్ చేసి సృష్టించవచ్చు. మీరు ఖాతాను సృష్టిస్తున్నప్పుడు, లేదా మీకు ఇప్పటికే ఖాతా ఉంటే, నెట్‌వర్క్ ఎంపిక మెనుని ఉపయోగించి "Sepolia" టెస్ట్‌నెట్ నెట్‌వర్క్‌కి మారారని నిర్ధారించుకోండి (తద్వారా మనం నిజమైన డబ్బుతో వ్యవహరించము). మీకు Sepolia జాబితాలో కనిపించకపోతే, కుడి ఎగువ మూలలో ఉన్న మెనుని తెరిచి, "Networks" ఎంచుకుని, "Show test networks" ఆన్ చేయండి ([టెస్ట్‌నెట్‌లను చూడటానికి మెటామాస్క్ గైడ్](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) చూడండి).
 
-![Set Sepolia as your network](./metamask-sepolia.png)
+![Sepoliaను మీ నెట్‌వర్క్‌గా సెట్ చేయండి](./metamask-sepolia.png)
 
 ## దశ 4: ఫాసెట్ నుండి ఈథర్‌ను జోడించండి {#step-4-add-ether-from-a-faucet}
 
@@ -228,7 +228,7 @@ mkdir scripts
 
 - HTTP Alchemy API URLని పొందడానికి మరియు దానిని మీ క్లిప్‌బోర్డ్‌కి కాపీ చేయడానికి కింద చూడండి
 
-![Copy your Alchemy API URL](./copy-alchemy-api-url.mp4#842x480)
+![మీ Alchemy API URLని కాపీ చేయండి](./copy-alchemy-api-url.mp4#842x480)
 
 మీ `.env` ఇప్పుడు ఇలా కనిపించాలి:
 
@@ -360,11 +360,11 @@ Contract deployed to address: 0x4C5266cCc4b3F426965d2f51b6D910325a0E7650
 
 మనం [Sepolia Etherscan](https://sepolia.etherscan.io/)కి వెళ్లి మన కాంట్రాక్ట్ చిరునామా కోసం వెతికితే, అది విజయవంతంగా డిప్లాయ్ చేయబడిందని మనం చూడగలగాలి. మీకు అది వెంటనే కనిపించకపోతే, దానికి కొంత సమయం పట్టవచ్చు కాబట్టి దయచేసి కాసేపు వేచి ఉండండి. లావాదేవీ ఇలా కనిపిస్తుంది:
 
-![View your transaction address on Etherscan](./etherscan-sepoila-contract-creation.png)
+![Etherscanలో మీ లావాదేవీ చిరునామాను చూడండి](./etherscan-sepoila-contract-creation.png)
 
 From చిరునామా మీ మెటామాస్క్ ఖాతా చిరునామాతో సరిపోలాలి మరియు To చిరునామా “Contract Creation” అని చెబుతుంది. మనం లావాదేవీపై క్లిక్ చేస్తే, To ఫీల్డ్‌లో మన కాంట్రాక్ట్ చిరునామాను చూస్తాము:
 
-![View your contract address on Etherscan](./etherscan-sepolia-tx-details.png)
+![Etherscanలో మీ కాంట్రాక్ట్ చిరునామాను చూడండి](./etherscan-sepolia-tx-details.png)
 
 అద్భుతం! మీరు ఇప్పుడే మీ NFT స్మార్ట్ కాంట్రాక్ట్‌ను ఎథీరియం (టెస్ట్‌నెట్) చైన్‌కి డిప్లాయ్ చేశారు!
 

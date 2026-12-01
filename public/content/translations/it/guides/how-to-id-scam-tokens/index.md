@@ -73,17 +73,17 @@ La migliore pratica per evitare questo è controllare attentamente l'URL dei sit
 
 I token truffa in genere hanno pool di liquidità minuscole, se non inesistenti, perché i truffatori non vogliono rischiare asset reali. Ad esempio, la pool di Uniswap `ARB`/`ETH` detiene circa un milione di dollari ([vedi qui per il valore aggiornato](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) e l'acquisto o la vendita di una piccola quantità non cambierà il prezzo:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Acquisto di un token legittimo](./uniswap-real.png)
 
 Ma quando provi ad acquistare il token truffa `wARB`, anche un acquisto minuscolo cambierebbe il prezzo di oltre il 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Acquisto di un token truffa](./uniswap-scam.png)
 
 Questa è un'altra prova che ci dimostra che `wARB` probabilmente non è un token legittimo.
 
 3. **Cerca su Etherscan**. Molti token truffa sono già stati identificati e segnalati dalla community. Tali token sono [contrassegnati su Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Sebbene Etherscan non sia una fonte di verità autorevole (è nella natura delle reti decentralizzate che non possa esserci una fonte autorevole per la legittimità), i token che vengono identificati da Etherscan come truffe sono probabilmente delle truffe.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Token truffa su Etherscan](./etherscan-scam.png)
 
 ## Conclusione {#conclusion}
 

@@ -1,5 +1,12 @@
 # Czech (cs) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 54 md (294 alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps (structure, MDX compile, ICU, stray chars, glossary regress vs dev, URL parity) over all files.
+
+**Fixed (3 critical groups):** `prediction-markets` frontmatter `description` was the English string verbatim; `merkle-proofs-for-offline-data-integrity` had 7 headings regressed to English (dev had them translated: `Úvod`, `Jak to funguje?`, `Implementace`, `Vytvoření Merkleho kořene`, `Onchain kód`, `Merkleovy důkazy a rollupy se k sobě nehodí`, `Závěr`).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev). `zero-knowledge` (`s nulovým vědomím`) is not used in courses (`s nulovou znalostí` forms instead; glossary has both). `gasless-token` fence errors are an English-side verifier quirk, unchanged.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 9.0/10
 Scope: 17 tutorials, changed lines; sweeps over all 17 plus a prose read of uniswap-v2 and short-abi. 0 critical; no glossary-note leaks, abbreviation expansions or translated code found. Open: none notable.
 

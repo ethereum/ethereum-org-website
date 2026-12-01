@@ -195,20 +195,19 @@ Vì khoản đặt cọc có thể di chuyển vào và ra khỏi mạng lưới
 
 Bản nâng cấp Glamsterdam của Ethereum nhằm mục đích cải thiện trải nghiệm người dùng, tăng cường khả năng khám phá dữ liệu và xử lý kích thước thông điệp ngày càng tăng để ngăn chặn các lỗi đồng bộ hóa. Điều này giúp dễ dàng theo dõi những gì đang xảy ra trên chuỗi đồng thời ngăn chặn các trục trặc kỹ thuật khi mạng lưới mở rộng quy mô.
 
-### Giảm chi phí gas giao dịch nội tại {#reduce-intrinsic-transaction-gas-costs}
+### Gas giao dịch nội tại dựa trên tài nguyên {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Giảm phí cơ sở cho các giao dịch, làm giảm chi phí tổng thể của một khoản thanh toán ETH gốc đơn giản
-- Làm cho các khoản chuyển nhỏ hơn có giá cả phải chăng hơn, thúc đẩy khả năng tồn tại của Ethereum như một phương tiện trao đổi thường xuyên
+- Chia chi phí cơ bản cố định của mỗi giao dịch thành các khoản phí riêng biệt cho công việc mà giao dịch thực sự gây ra
+- Giữ nguyên mức phí chuyển ETH tiêu chuẩn giữa các tài khoản hiện có ở mức 21.000 gas
+- Yêu cầu một khoản chuyển tạo ra tài khoản mới phải trả phí cho tài khoản đó, nâng chi phí lên khoảng 204.600 gas
 
-Tất cả các giao dịch Ethereum ngày nay đều có một khoản phí gas cơ sở cố định, bất kể việc xử lý nó đơn giản hay phức tạp như thế nào. **Giảm gas giao dịch nội tại (hoặc EIP-2780)** đề xuất giảm phí cơ sở đó để làm cho một khoản chuyển ETH tiêu chuẩn giữa các tài khoản hiện có **rẻ hơn tới 71%**.
+Ngày nay, mọi giao dịch Ethereum đều trả cùng một mức chi phí cơ bản cố định là 21.000 gas, cho dù đó là một khoản thanh toán đơn giản hay tạo ra một tài khoản mới mà mọi nút phải lưu trữ vĩnh viễn. **Gas giao dịch nội tại dựa trên tài nguyên (hoặc EIP-2780)** chia nhỏ chi phí cố định đó thành các phần: xác minh chữ ký của người gửi và cập nhật tài khoản của họ, tương tác với người nhận và ghi lại số dư mới của người nhận. Đối với một khoản chuyển ETH đến một tài khoản hiện có, những chi phí này vẫn cộng lại thành 21.000 gas, vì vậy các khoản thanh toán hàng ngày có chi phí giống như trước đây.
 
-Việc giảm gas giao dịch nội tại hoạt động bằng cách chia nhỏ phí giao dịch để chỉ phản ánh công việc cơ bản, thiết yếu mà các máy tính chạy mạng lưới thực sự làm, như xác minh chữ ký số và cập nhật số dư. Vì một khoản thanh toán ETH cơ bản không thực thi mã phức tạp hoặc mang theo dữ liệu bổ sung, đề xuất này sẽ giảm phí của nó để phù hợp với dấu chân nhẹ nhàng của nó.
+Sự khác biệt nằm ở các khoản chuyển tạo ra một tài khoản mới. Việc gửi ETH đến một địa chỉ chưa từng chứa bất kỳ thứ gì sẽ thêm một bản ghi mới vĩnh viễn vào trạng thái của Ethereum. Theo EIP-2780, khoản chuyển đó cũng phải trả [phí tạo trạng thái](#state-creation-gas-cost-increase) được thiết lập bởi EIP-8037, hiện tại là 183.600 gas, nâng tổng số lên khoảng 204.600 gas, gấp khoảng mười lần so với một khoản chuyển tiêu chuẩn. Khoản phí này tuân theo chi phí trên mỗi byte trạng thái của EIP-8037, vì vậy nó có thể thay đổi nếu mức giá đó được cập nhật.
 
-Đề xuất này giới thiệu một ngoại lệ cho việc tạo các tài khoản hoàn toàn mới để giữ cho mức phí thấp hơn không làm quá tải trạng thái của mạng lưới. Nếu một khoản chuyển gửi ETH đến một địa chỉ trống, không tồn tại, mạng lưới phải tạo một bản ghi mới vĩnh viễn cho nó. Một khoản phụ phí gas được thêm vào cho việc tạo tài khoản đó để giúp trang trải gánh nặng lưu trữ dài hạn của nó.
-
-Cùng với nhau, EIP-2780 nhằm mục đích làm cho các khoản chuyển hàng ngày giữa các tài khoản hiện có trở nên phải chăng hơn đồng thời đảm bảo mạng lưới vẫn được bảo vệ khỏi sự phình to cơ sở dữ liệu bằng cách định giá chính xác sự tăng trưởng trạng thái thực sự.
+**Ý nghĩa của điều này đối với các ví và ứng dụng**: khoản phí tài khoản mới được áp dụng sau khi một giao dịch được chấp nhận, chứ không phải trong quá trình kiểm tra để quyết định xem nó có hợp lệ hay không. Một khoản chuyển đến một địa chỉ mới được gửi với quá ít gas vẫn được đưa vào một khối, nhưng không có ETH nào được di chuyển và người gửi sẽ mất phí. Các ví, sàn giao dịch và ứng dụng sử dụng giới hạn gas cố định chẳng hạn như 21.000, hoặc giả định rằng một khoản chuyển đã được khai thác luôn thành công, thay vào đó cần phải ước tính gas cho mỗi khoản chuyển.
 
 **Tài nguyên**: [Đặc tả kỹ thuật EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -292,11 +291,11 @@ Như với mọi bản nâng cấp mạng lưới, hãy đảm bảo cập nhậ
 
 Tính năng nổi bật là ePBS (EIP-7732), giúp tách biệt nhiệm vụ nặng nề là xác thực các giao dịch mạng lưới khỏi nhiệm vụ đạt được sự đồng thuận. Điều này mở rộng cửa sổ truyền tải dữ liệu từ 2 giây lên khoảng 9 giây, mở đường cho khả năng của Ethereum trong việc xử lý an toàn thông lượng giao dịch cao hơn nhiều và chứa nhiều blob dữ liệu hơn cho các mạng lưới lớp 2 (L2).
 
-### Glamsterdam có làm giảm phí trên Ethereum (lớp 1 (L1)) không? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
+### Glamsterdam có làm giảm phí trên Ethereum (lớp 1) không? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Có, Glamsterdam rất có thể sẽ giảm phí cho người dùng hàng ngày! Giảm gas giao dịch nội tại (hoặc EIP-2780) làm giảm phí cơ sở cho việc gửi ETH, làm cho ETH rẻ hơn nhiều để sử dụng cho các khoản thanh toán hàng ngày.
+Không trực tiếp. Theo [gas giao dịch nội tại dựa trên tài nguyên (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), một khoản chuyển ETH tiêu chuẩn giữa các tài khoản hiện có vẫn có chi phí là 21.000 gas. Các hành động tạo ra trạng thái mới, như gửi ETH đến một địa chỉ hoàn toàn mới, sẽ trở nên đắt đỏ hơn, bởi vì giờ đây chúng phải trả phí cho dữ liệu vĩnh viễn mà chúng thêm vào.
 
-Ngoài ra, vì tính bền vững lâu dài, Glamsterdam giới thiệu Danh sách truy cập cấp độ khối (BAL). Điều này cho phép xử lý song song và chuẩn bị cho lớp 1 (L1) xử lý an toàn các giới hạn gas tổng thể cao hơn trong tương lai, điều này có khả năng sẽ làm giảm chi phí gas cho mỗi giao dịch khi dung lượng tăng lên.
+Về lâu dài, Glamsterdam giới thiệu Danh sách truy cập cấp độ khối (BAL). Điều này cho phép xử lý song song và chuẩn bị cho L1 xử lý an toàn các giới hạn gas tổng thể cao hơn trong tương lai, điều này có khả năng sẽ làm giảm chi phí gas trên mỗi giao dịch khi công suất tăng lên.
 
 ### Sẽ có bất kỳ thay đổi nào đối với các hợp đồng thông minh hiện tại của tôi sau Glamsterdam không? {#will-my-smart-contracts-change}
 

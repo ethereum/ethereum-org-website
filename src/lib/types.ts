@@ -881,6 +881,11 @@ export type WalletData = {
    * Rendered by formatWalletFees; omitted when the wallet has no fee to surface.
    */
   fees?: WalletFee[]
+  /**
+   * Temporary warning on the wallet's modal and page, e.g. after a security
+   * incident. `key` lives in `page-wallets-find-wallet`; `url` adds "Learn more".
+   */
+  notice?: { key: string; url?: string }
 }
 
 export type Wallet = WalletData & {

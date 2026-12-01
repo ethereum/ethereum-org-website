@@ -73,17 +73,17 @@ Najlepszą praktyką, aby tego uniknąć, jest uważne sprawdzanie adresów URL 
 
 Fałszywe tokeny zazwyczaj mają znikome pule płynności, jeśli w ogóle je posiadają, ponieważ oszuści nie chcą ryzykować prawdziwych aktywów. Na przykład pula Uniswap `ARB`/`ETH` przechowuje około miliona dolarów ([zobacz tutaj aktualną wartość](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)), a kupno lub sprzedaż niewielkiej ilości nie zmieni ceny:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Kupowanie legalnego tokena](./uniswap-real.png)
 
 Ale kiedy spróbujesz kupić fałszywy token `wARB`, nawet najmniejszy zakup zmieniłby cenę o ponad 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Kupowanie fałszywego tokena](./uniswap-scam.png)
 
 To kolejny dowód, który pokazuje nam, że `wARB` najprawdopodobniej nie jest legalnym tokenem.
 
 3. **Sprawdź w Etherscan**. Wiele fałszywych tokenów zostało już zidentyfikowanych i zgłoszonych przez społeczność. Takie tokeny są [oznaczone w Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Chociaż Etherscan nie jest autorytatywnym źródłem prawdy (naturą zdecentralizowanych sieci jest to, że nie może istnieć autorytatywne źródło legalności), tokeny zidentyfikowane przez Etherscan jako oszustwa najprawdopodobniej nimi są.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Fałszywy token w Etherscan](./etherscan-scam.png)
 
 ## Podsumowanie {#conclusion}
 

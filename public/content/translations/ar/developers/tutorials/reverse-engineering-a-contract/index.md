@@ -20,7 +20,7 @@ _لا توجد أسرار على سلسلة الكتل_، كل ما يحدث ي�
 
 يمكنك الحصول على رموز التشغيل بالانتقال إلى <span dir="ltr">Etherscan</span> للعقد، والنقر على علامة التبويب **<span dir="ltr">Contract</span>** ثم **<span dir="ltr">Switch to Opcodes View</span>**. ستحصل على عرض يحتوي على رمز تشغيل واحد في كل سطر.
 
-![Opcode View from Etherscan](opcode-view.png)
+![عرض رمز التشغيل من Etherscan](opcode-view.png)
 
 ولكن لتتمكن من فهم القفزات، تحتاج إلى معرفة موقع كل رمز تشغيل في الكود. للقيام بذلك، إحدى الطرق هي فتح جدول بيانات <span dir="ltr">Google</span> ولصق رموز التشغيل في العمود <span dir="ltr">C</span>. [يمكنك تخطي الخطوات التالية عن طريق إنشاء نسخة من جدول البيانات المُعد مسبقًا هذا](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ _لا توجد أسرار على سلسلة الكتل_، كل ما يحدث ي�
 
 عندما [ننظر إلى عقد](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f)، يمكننا أيضًا رؤية المعاملة التي أنشأته.
 
-![Click the create transaction](create-tx.png)
+![انقر على معاملة الإنشاء](create-tx.png)
 
 إذا نقرنا على تلك المعاملة، ثم على علامة التبويب **الحالة**، يمكننا رؤية القيم الأولية للمعلمات. على وجه التحديد، يمكننا أن نرى أن <span dir="ltr">Storage[3]</span> يحتوي على [<span dir="ltr">0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761</span>](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). يجب أن يحتوي ذلك العقد على الوظيفة المفقودة. يمكننا فهمه باستخدام نفس الأدوات التي استخدمناها للعقد الذي نحقق فيه.
 
@@ -720,7 +720,7 @@ def unknown2e7ba6ef(uint256 _param1, uint256 _param2, uint256 _param3, array _pa
 
 في نهاية الدالة نرى أنه يتم إنشاء إدخال سجل. [انظر إلى إدخالات السجل التي تم إنشاؤها](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) وقم بالتصفية حسب الموضوع الذي يبدأ بـ `0xdbd5...`. إذا [نقرنا على إحدى المعاملات التي أنشأت مثل هذا الإدخال](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) نرى أنه يبدو بالفعل كمطالبة - أرسل الحساب رسالة إلى العقد الذي نقوم بهندسته عكسيًا، وفي المقابل حصل على <span dir="ltr">ETH</span>.
 
-![A claim transaction](claim-tx.png)
+![معاملة مطالبة](claim-tx.png)
 
 ### <span dir="ltr">1e7df9d3</span> {#1e7df9d3}
 

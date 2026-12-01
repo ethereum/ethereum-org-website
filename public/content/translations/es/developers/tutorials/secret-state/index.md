@@ -89,7 +89,7 @@ Para ejecutar el ejemplo del buscaminas:
 
    Si este paso es exitoso, verás la pantalla de `mprocs`, con los diferentes procesos a la izquierda y la salida de la consola para el proceso seleccionado actualmente a la derecha.
 
-   ![The mprocs screen](./mprocs.png)
+   ![La pantalla de mprocs](./mprocs.png)
 
    Si hay un problema con `mprocs`, puedes ejecutar los cuatro procesos manualmente, cada uno en su propia ventana de línea de comandos:
 

@@ -36,6 +36,7 @@
   "page-find-wallet-sell-for-fiat": "Sell for cash",
   "page-find-wallet-sell-for-fiat-desc": "Sell crypto to fiat directly in the wallet \n *Note: withdrawing crypto may be region specific",
   "page-find-wallet-network-support": "Network support",
+  "page-find-wallet-notice-keystone": "Keystone reported a security breach in October 2026. If you received a Keystone device after 20 October 2026, confirm with Keystone support that it's genuine before using it. Buy only directly from Keystone.",
   "page-find-wallet-multisig": "Multisig",
   "page-find-wallet-multisig-desc": "Wallets that require multiple signatures to authorize a transaction",
   "page-find-wallet-social-recovery": "Social recovery",

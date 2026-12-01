@@ -25,7 +25,7 @@ Mechanismus za důkazem prací (PoW) byl v tomto prostoru průlomový, protože 
 
 ### Bitcoin jako systém přechodu stavů {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Přechod stavu Etherea](./ethereum-state-transition.png)
 
 Z technického hlediska lze účetní knihu kryptoměny, jako je Bitcoin, považovat za systém přechodu stavů, kde existuje „stav“ skládající se ze stavu vlastnictví všech existujících bitcoinů a „funkce přechodu stavu“, která vezme stav a transakci a na výstupu vytvoří nový stav, který je výsledkem. Ve standardním bankovním systému je například stavem rozvaha, transakce je požadavek na přesun X $ od A k B a funkce přechodu stavu sníží hodnotu na účtu A o X $ a zvýší hodnotu na účtu B o X $. Pokud má účet A na prvním místě méně než X $, funkce přechodu stavu vrátí chybu. Lze tedy formálně definovat:
 
@@ -73,7 +73,7 @@ První polovina prvního kroku brání odesílatelům transakcí utrácet mince,
 
 ### Těžba {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Bloky Etherea](./ethereum-blocks.png)
 
 Pokud bychom měli přístup k důvěryhodné centralizované službě, implementace tohoto systému by byla triviální; mohl by být jednoduše naprogramován přesně tak, jak je popsáno, s využitím pevného disku centralizovaného serveru ke sledování stavu. S Bitcoinem se však snažíme vybudovat decentralizovaný měnový systém, takže budeme muset zkombinovat systém stavových transakcí se systémem konsensu, abychom zajistili, že se všichni shodnou na pořadí transakcí. Proces decentralizovaného konsensu Bitcoinu vyžaduje, aby se uzly v síti neustále pokoušely vytvářet balíčky transakcí zvané „bloky“. Síť má produkovat zhruba jeden blok každých deset minut, přičemž každý blok obsahuje časové razítko, nonce, odkaz na (tj. hash) předchozí blok a seznam všech transakcí, které proběhly od předchozího bloku. Postupem času to vytváří trvalý, neustále rostoucí „blockchain“, který se neustále aktualizuje, aby reprezentoval nejnovější stav účetní knihy Bitcoinu.
 
@@ -103,7 +103,7 @@ Jakmile proběhne krok (1), po několika minutách nějaký těžař zahrne tran
 
 ### Merkleovy stromy {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV v Bitcoinu](./spv-bitcoin.png)
 
 _Vlevo: k poskytnutí důkazu o platnosti větve stačí prezentovat pouze malý počet uzlů v Merkleově stromu._
 
@@ -186,7 +186,7 @@ Všimněte si, že povolený limit gasu přidělený transakcí nebo kontraktem 
 
 ### Funkce přechodu stavu Etherea {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Přechod stavu etheru](./ether-state-transition.png)
 
 Funkci přechodu stavu Etherea, `APPLY(S,TX) -> S'`, lze definovat následovně:
 
@@ -231,7 +231,7 @@ Formální model provádění kódu EVM je překvapivě jednoduchý. Zatímco vi
 
 ### Blockchain a těžba {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagram aplikace bloku Etherea](./ethereum-apply-block-diagram.png)
 
 Blockchain Etherea je v mnoha ohledech podobný blockchainu Bitcoinu, ačkoli má určité rozdíly. Hlavní rozdíl mezi Ethereem a Bitcoinem s ohledem na architekturu blockchainu spočívá v tom, že na rozdíl od Bitcoinu obsahují bloky Etherea kopii jak seznamu transakcí, tak nejnovějšího stavu. Kromě toho jsou v bloku uloženy také dvě další hodnoty, číslo bloku a obtížnost. Základní algoritmus pro validaci bloku v Ethereu je následující:
 
@@ -449,7 +449,7 @@ Model emise bude následující:
 
 #### Dlouhodobá míra růstu nabídky (v procentech) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflace Etherea](./ethereum-inflation.png)
 
 _Navzdory lineární emisi měny, stejně jako u sítě Bitcoin, míra růstu nabídky v průběhu času přesto klesá k nule._
 

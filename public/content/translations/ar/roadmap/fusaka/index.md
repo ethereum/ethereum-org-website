@@ -53,7 +53,7 @@ authors: ["Nixo", "ماريو هافيل"]
 
 عندما تمت إضافة كتل البيانات لأول مرة إلى الشبكة في ترقية دينكون، كان الهدف هو <span dir="ltr">3</span>. تمت زيادة ذلك إلى <span dir="ltr">6</span> في بيكترا، وبعد فوساكا، يمكن الآن زيادة ذلك بمعدل مستدام بشكل مستقل عن ترقيات الشبكة الرئيسية هذه.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![مخطط يوضح متوسط عدد كتل البيانات لكل كتلة وزيادة الأهداف مع الترقيات](./average-blob-count-per-block.webp)
 
 مصدر الرسم البياني: [كتل بيانات إيثيريوم - @hildobby، <span dir="ltr">Dune Analytics</span>](https://dune.com/hildobby/blobs)
 

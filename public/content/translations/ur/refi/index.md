@@ -20,7 +20,7 @@ summaryPoints:
 
 ری فائی کی بنیادوں میں سے ایک احیائی معاشیات کا تصور ہے جسے کیپٹل انسٹی ٹیوٹ کے جان فلرٹن (John Fullerton) نے متعارف کرایا تھا۔ انہوں نے [آٹھ باہم جڑے ہوئے اصول](https://capitalinstitute.org/8-principles-regenerative-economy/) پیش کیے جو نظاماتی صحت کی بنیاد ہیں:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![آٹھ باہم جڑے ہوئے اصول](refi-regenerative-economy-diagram.png)
 
 ری فائی پروجیکٹس [اسمارٹ کانٹریکٹس](/glossary/#smart-contract) اور [غیر مرکزی مالیات (DeFi)](/glossary/#defi) ایپلی کیشنز کا استعمال کرتے ہوئے ان اصولوں کو عملی جامہ پہناتے ہیں تاکہ احیائی طرز عمل کی حوصلہ افزائی کی جا سکے، مثلاً، تباہ شدہ ماحولیاتی نظام کی بحالی، اور موسمیاتی تبدیلی اور حیاتیاتی تنوع کے نقصان جیسے عالمی مسائل پر بڑے پیمانے پر تعاون کو آسان بنایا جا سکے۔
 

@@ -23,7 +23,7 @@ Aqui está a minha jornada, de animadora de memes de finanças descentralizadas 
 
 Tentando romper com o antigo sistema de Hollywood porque ele é péssimo. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Reel animado de cenas do trabalho em vídeo de pplpleasr](./pplpleasr-intro.mp4)
 
 Meu primeiro momento viral aconteceu quando fiz o [vídeo de anúncio do Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20) em 2021, que teve mais de 500.000 visualizações em 24 horas.
 
@@ -39,7 +39,7 @@ Não foi uma baleia. Foram 23 endereços de carteira que criaram uma DAO na hora
 
 Essa venda deu início a uma onda de formação de capital coletivo que ainda sentimos hoje. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Colagem de capturas de tela de manchetes da mídia cobrindo o lançamento e a compra da PleasrDAO](./pplpleasr-2.jpeg) 
 
 Foi um momento cultural que provou que a coordenação de capital coletivo no Ethereum não era apenas possível, mas poderosa. Isso ajudou a inspirar o protocolo Juicebox, a PartyDAO e muito mais.
 
@@ -49,7 +49,7 @@ Mais tarde naquele verão, fiz os NFTs que financiaram coletivamente o [Ethereum
 
 Ele arrecadou 1.036 ETH em 48 horas, financiado inteiramente pela comunidade do Ethereum. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Captura de tela do financiamento coletivo arrecadando ETH para Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 Isso me fez fazer uma pergunta maior: se o Ethereum pôde financiar um filme, por que não vários?
 
@@ -64,13 +64,13 @@ Nosso primeiro experimento foi uma série de anime chamada [White Rabbit](https:
 - Fizeram stake para votar nas decisões do enredo diretamente no player
 - Ganharam um ERC-20 (nosso token de atenção) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Demonstração do anime escolha sua própria aventura White Rabbit](./white-rabbit.mp4#800x400)
 
 O ERC-20 foi emitido em uma curva de ligação (bonding curve). Quanto mais cedo e mais engajado você estivesse, mais você ganhava. Os votos (como nomear a personagem principal Mirai) aconteceram via Snapshot. 
 
 A participação não foi apenas recompensada, ela ajudou a moldar a própria história.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Captura de tela de um voto onchain para detentores de tokens decidirem o nome do personagem principal na série de anime White Rabbit](./pplpleasr-5.jpeg) 
 
 Uma das partes das quais mais me orgulho: os créditos. Eles não eram estáticos, mas atualizados em tempo real.
 
@@ -80,7 +80,7 @@ Com base na contribuição, os fãs foram creditados como:
 - Produtor Associado
 - Assistente de Produção (para o último lugar, rs) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Captura de tela dos créditos do filme na série de anime White Rabbit](./pplpleasr-6.jpeg) 
 
 Cada produtor nos créditos é um ENS ou endereço de carteira. A ordem é atualizada ao vivo, como um livro-razão.
 
@@ -94,7 +94,7 @@ Estreamos White Rabbit no palco principal da Devcon 2024. Ele foi indicado a um 
 
 Não se trata de buscar fama, mas sim de que as histórias do Ethereum podem movimentar a cultura. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Imagem combinada mostrando uma foto da estreia de White Rabbit na Devcon e uma captura de tela de Mirai na capa da Vogue Taiwan](./pplpleasr-7.png) 
 
 Acabamos de lançar 5 pilotos originais de diferentes gêneros, cada um de um criador diferente. Financiados e coproduzidos por nós.
 
@@ -116,7 +116,7 @@ Se um número suficiente de nós contribuir com o preço de um café, podemos fi
 
 Juntos, podemos provar que esse sistema funciona, para que mais criadores e fãs queiram vir para a Web3. Não porque precisam, mas porque é melhor.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Imagem combinada mostrando duas cenas dos filmes da Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

@@ -1,5 +1,8 @@
 # Bengali (bn) -- Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
+Scope: 58 md (22 incremental, about 30 alt-only, 5 new 7702 guide) + 36 JSON incl. full `page-courses.json` (4668 keys, key set and ICU clean); sampled about 25 courses keys, 6 diffs, all 151 changed alts scripted. Fixed (critical): English `description:` left in prediction-markets (known-patterns #120); `রিকোয়ার` for "require" (transfers-and-approval:158) -> `বাধ্য করবে`; Bengali digits (`৩টি`, `৩৩০`, `১.০`, merkle code comment) -> Western on changed lines; `placeholder` string translated inside a gasless-token code fence restored to English. Open: `লেয়ার ২ (L2)` native digit is glossary-sourced (#122); `জেসন-আরপিসি` for JSON-RPC (glossary form); injected gloss `স্মার্ট অ্যাকাউন্ট (Smart accounts)` in courses `tokens-send-no-eth-fb-stuck`; `ইথেরিয়াম এ`/`ঠিকানা তে` split suffixes in courses `smart-contracts-what-takeaway-p1`; `অর্পণ` for delegation follows glossary; gasless-token fence 63 whitespace drift predates the PR.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.6/10
 Scope: 17 developer tutorials (incremental updates), changed lines only; read 5 diffs (ai-trading-agent, clear-signing, secret-state, token-integration-checklist, short-abi) plus scripted sweeps over all 17. No JSON.
 

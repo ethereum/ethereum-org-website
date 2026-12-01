@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### போலியான `_transfer` செயல்பாடு {#the-fake-transfer-function}
 
-உண்மையான பரிமாற்றங்கள் [உள் `_transfer` செயல்பாட்டைப்](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) பயன்படுத்தி நடப்பது நிலையானதாகும்.
+உண்மையான பரிமாற்றங்கள் [உள் `_transfer` செயல்பாட்டைப்](/developers/tutorials/erc20-annotated-code/#transfer) பயன்படுத்தி நடப்பது நிலையானதாகும்.
 
 `wARB` இல் இந்தச் செயல்பாடு கிட்டத்தட்ட முறையானதாகத் தெரிகிறது:
 
@@ -235,7 +235,7 @@ ERC-20 ஒப்பந்தங்கள் அனுமதித்தொகை
 
 #### `mount` செயல்பாடு {#the-mount-function}
 
-[தரநிலையில்](https://eips.ethereum.org/EIPS/eip-20) இது குறிப்பிடப்படவில்லை என்றாலும், பொதுவாகப் புதிய வில்லைகளை உருவாக்கும் செயல்பாடு [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) என்று அழைக்கப்படுகிறது.
+[தரநிலையில்](https://eips.ethereum.org/EIPS/eip-20) இது குறிப்பிடப்படவில்லை என்றாலும், பொதுவாகப் புதிய வில்லைகளை உருவாக்கும் செயல்பாடு [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) என்று அழைக்கப்படுகிறது.
 
 `wARB` ஆக்கியைப் பார்த்தால், நேர அச்சிடுதல் (time mint) செயல்பாடு சில காரணங்களுக்காக `mount` என மறுபெயரிடப்பட்டிருப்பதைக் காண்கிறோம், மேலும் செயல்திறனுக்காக முழுத் தொகைக்கும் ஒரு முறை அழைப்பதற்குப் பதிலாக, ஆரம்ப விநியோகத்தில் ஐந்தில் ஒரு பங்குடன் ஐந்து முறை அழைக்கப்படுகிறது.
 

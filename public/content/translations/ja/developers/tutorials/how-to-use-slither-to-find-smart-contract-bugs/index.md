@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: "スリザー"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## スリザーの使用方法 {#how-to-use-slither}
@@ -22,49 +22,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## インストール {#installation}
 
-スリザーにはPython 3.6以上が必要です。pipまたはDockerを使用してインストールできます。
+SlitherにはPython 3.10以降が必要です。[uv](https://github.com/astral-sh/uv)を使用するか、仮想環境内でpipを使用するか、Dockerを使用してインストールできます。
 
-pipを使用したスリザーのインストール:
+uvを使用したSlitherのインストール:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Dockerを使用したスリザーのインストール:
+仮想環境内でのpipを使用したSlitherのインストール:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_最後のコマンドは、現在のディレクトリにアクセスできるDocker内でeth-security-toolboxを実行します。ホストからファイルを変更し、Dockerからそのファイルに対してツールを実行できます。_
+プロジェクトがFoundryやHardhatなどの[サポートされているコンパイルフレームワーク](https://github.com/crytic/crytic-compile)を使用していない限り、SlitherにはSolidityコンパイラ（`solc`）が必要です。[solc-select](https://github.com/crytic/solc-select)を使用すると、コンパイラのバージョンをインストールして切り替えることができます。上記のpipインストールでは、仮想環境にこれが含まれています。uvを使用する場合は、`uv tool install solc-select`でインストールします。コントラクトが使用するバージョンを選択します。例:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+Dockerを使用したSlitherのインストール:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_最後のコマンドは、現在のディレクトリにアクセスできるDocker内で[eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox)を実行します。ホストからファイルを変更し、Dockerからファイルに対してツールを実行できます。_
 
 Docker内で以下を実行します:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+イメージには、いくつかの`solc`バージョンがプリインストールされています。`solc-select versions`を使用してそれらを一覧表示し、上記のように`solc-select install`と`solc-select use`を使用してバージョンを変更します。
 
 ### スクリプトの実行 {#running-a-script}
 
 Python 3でPythonスクリプトを実行するには:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### コマンドライン {#command-line}
 
-**コマンドラインとユーザー定義スクリプトの比較。** スリザーには、多くの一般的なバグを見つけるための事前定義された検出器のセットが付属しています。コマンドラインからスリザーを呼び出すと、すべての検出器が実行されるため、静的解析に関する詳細な知識は必要ありません。
+**コマンドラインとユーザー定義スクリプトの比較。** Slitherには、多くの一般的なバグを見つける事前定義された検出器のセットが付属しています。コマンドラインからSlitherを呼び出すと、すべての検出器が実行され、静的解析の詳細な知識は必要ありません。
 
-```bash
+```sh
 slither project_paths
 ```
 
-検出器に加えて、スリザーには[プリンター](https://github.com/crytic/slither#printers)と[ツール](https://github.com/crytic/slither#tools)によるコードレビュー機能があります。
-
-プライベート検出器やGitHub統合にアクセスするには、[crytic.io](https://github.com/crytic)を使用してください。
+検出器に加えて、Slitherには[プリンター](https://github.com/crytic/slither#printers)と[ツール](https://github.com/crytic/slither#tools)によるコードレビュー機能があります。
 
 ## 静的解析 {#static-analysis}
 
@@ -86,7 +100,7 @@ slither project_paths
 
 ASTは、コンパイラがコードを解析するたびに使用されます。これはおそらく、静的解析を実行できる最も基本的な構造です。
 
-簡単に言えば、ASTは構造化されたツリーであり、通常、各葉には変数または定数が含まれ、内部ノードはオペランドまたは制御フロー操作です。次のコードを考えてみましょう。
+簡単に言えば、ASTは構造化されたツリーであり、通常、各リーフには変数または定数が含まれ、内部ノードはオペランドまたは制御フロー操作です。次のコードを考えてみましょう。
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -97,13 +111,13 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-対応するASTは以下のようになります。
+対応するASTは次のようになります。
 
 ![AST](./ast.png)
 
-スリザーはsolcによってエクスポートされたASTを使用します。
+SlitherはsolcによってエクスポートされたASTを使用します。
 
-構築は簡単ですが、ASTはネストされた構造です。そのため、解析が最も簡単ではない場合があります。たとえば、式`a + b <= a`で使用される操作を特定するには、まず`<=`を解析し、次に`+`を解析する必要があります。一般的なアプローチは、ツリーを再帰的にナビゲートする、いわゆるビジターパターンを使用することです。スリザーには、[`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)に汎用ビジターが含まれています。
+構築は簡単ですが、ASTはネストされた構造です。そのため、解析が最も簡単ではない場合があります。たとえば、式`a + b <= a`で使用される操作を特定するには、最初に`<=`を解析し、次に`+`を解析する必要があります。一般的なアプローチは、ツリーを再帰的にナビゲートする、いわゆるビジターパターンを使用することです。Slitherには、[`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)に汎用ビジターが含まれています。
 
 次のコードは、`ExpressionVisitor`を使用して、式に加算が含まれているかどうかを検出します。
 
@@ -113,6 +127,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # expression を走査する super().__init__() の前に設定する必要があります
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expressionはテスト対象の式です
+visitor = HasAddition(expression) # expression はテスト対象の式です
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,17 +190,17 @@ variable_a = variable_b + 1;
 
 #### 不動点計算 {#fixed-point-computation-2}
 
-解析がCFGをナビゲートし、エッジをたどる場合、すでに訪問したノードに遭遇する可能性があります。たとえば、以下に示すようなループが存在する場合です。
+解析がCFGをナビゲートし、エッジをたどる場合、すでに訪問したノードに遭遇する可能性があります。たとえば、以下のようにループが提示されている場合です。
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-解析はいつ停止すべきかを知る必要があります。ここには2つの主な戦略があります。（1）各ノードを有限回反復する、（2）いわゆる_不動点（fixpoint）_を計算する。不動点とは基本的に、このノードを解析しても意味のある情報が得られないことを意味します。
+解析はいつ停止するかを知る必要があります。ここには2つの主な戦略があります。(1) 各ノードを有限回反復する、(2) いわゆる_不動点（fixpoint）_を計算する。不動点とは、基本的にこのノードを解析しても意味のある情報が得られないことを意味します。
 
-使用される不動点の例は、リエントランシー検出器で見ることができます。スリザーはノードを探索し、外部呼び出し、ストレージへの書き込みと読み取りを探します。不動点（[reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)）に達すると探索を停止し、さまざまなリエントランシーパターン（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）を通じて結果を解析し、リエントランシーが存在するかどうかを確認します。
+使用される不動点の例は、リエントランシー検出器で見つけることができます。Slitherはノードを探索し、外部呼び出し、ストレージへの書き込みと読み取りを探します。不動点（[reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)）に達すると、探索を停止し、結果を解析して、さまざまなリエントランシーパターン（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）を通じてリエントランシーが存在するかどうかを確認します。
 
 効率的な不動点計算を使用して解析を記述するには、解析がどのように情報を伝播するかをよく理解する必要があります。
 
@@ -205,30 +224,30 @@ slither = Slither('/path/to/project')
 
 ### コントラクトと関数の探索 {#exploring-contracts-and-functions}
 
-`Slither`オブジェクトには以下が含まれます:
+`Slither`オブジェクトには以下が含まれます。
 
 - `contracts (list(Contract)`: コントラクトのリスト
 - `contracts_derived (list(Contract)`: 他のコントラクトに継承されていないコントラクトのリスト（コントラクトのサブセット）
-- `get_contract_from_name (str)`: 名前からコントラクトを返す
+- `get_contract_from_name (str)`: その名前を持つコントラクトのリストを返します（最初のものを取得するには`[0]`を使用します）
 
-`Contract`オブジェクトには以下が含まれます:
+`Contract`オブジェクトには以下が含まれます。
 
 - `name (str)`: コントラクトの名前
 - `functions (list(Function))`: 関数のリスト
 - `modifiers (list(Modifier))`: 関数のリスト
 - `all_functions_called (list(Function/Modifier))`: コントラクトから到達可能なすべての内部関数のリスト
 - `inheritance (list(Contract))`: 継承されたコントラクトのリスト
-- `get_function_from_signature (str)`: 署名から関数を返す
-- `get_modifier_from_signature (str)`: 署名から修飾子を返す
-- `get_state_variable_from_name (str)`: 名前から状態変数を返す
+- `get_function_from_signature (str)`: 署名から関数を返します
+- `get_modifier_from_signature (str)`: 署名から修飾子を返します
+- `get_state_variable_from_name (str)`: 名前から状態変数を返します
 
-`Function`または`Modifier`オブジェクトには以下が含まれます:
+`Function`または`Modifier`オブジェクトには以下が含まれます。
 
 - `name (str)`: 関数の名前
 - `contract (contract)`: 関数が宣言されているコントラクト
 - `nodes (list(Node))`: 関数/修飾子のCFGを構成するノードのリスト
 - `entry_point (Node)`: CFGのエントリポイント
-- `variables_read (list(Variable))`: 読み取られた変数のリスト
-- `variables_written (list(Variable))`: 書き込まれた変数のリスト
-- `state_variables_read (list(StateVariable))`: 読み取られた状態変数のリスト（`variables_read`のサブセット）
-- `state_variables_written (list(StateVariable))`: 書き込まれた状態変数のリスト（`variables_written`のサブセット）
+- `variables_read (list(Variable))`: 読み取られる変数のリスト
+- `variables_written (list(Variable))`: 書き込まれる変数のリスト
+- `state_variables_read (list(StateVariable))`: 読み取られる状態変数のリスト（`variables_read`のサブセット）
+- `state_variables_written (list(StateVariable))`: 書き込まれる状態変数のリスト（`variables_written`のサブセット）

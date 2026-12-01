@@ -77,8 +77,8 @@ Baadhi ya mifuatano ina vichwa vya makala za nje. Kurasa zetu nyingi za nyaraka 
 
 Unaweza kupata baadhi ya mifano ya jinsi mifuatano hii inavyoonekana kwa watafsiri na jinsi ya kuitambua hapa chini (viungo vya makala vinaweza kupatikana zaidi chini ya kurasa hizi, katika sehemu ya 'Usomaji zaidi'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Vichwa vya makala katika sidebar.png](./article-titles-in-sidebar.png)
+![Vichwa vya makala katika kihariri.png](./article-titles-in-editor.png)
 
 ## Maonyo ya Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Ukiona onyo kama hili, tafadhali rudi nyuma na uangalie mara mbili tafsiri iliyo
 **Usipuuze kamwe maonyo haya, kwani kwa kawaida yanamaanisha kuwa kuna kitu kibaya, au kwamba tafsiri inakosa sehemu muhimu ya maandishi ya chanzo.**
 
 Mfano wa onyo la Crowdin unaposahau kuongeza lebo kwenye tafsiri yako:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Mfano wa onyo la Crowdin](./crowdin-warning-example.png)
 
 ## Kushughulikia lebo na vijisehemu vya msimbo {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Maudhui mengi ya chanzo yana lebo na vigeu, ambavyo vimeangaziwa kwa njano katik
 Ili kurahisisha kudhibiti lebo na kuzinakili moja kwa moja kutoka kwenye chanzo, tunapendekeza ubadilishe mipangilio yako katika kihariri cha Crowdin.
 
 1. Fungua mipangilio
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Jinsi ya kufungua mipangilio katika kihariri](./editor-settings.png)
 
 2. Tembeza chini hadi kwenye sehemu ya 'HTML tags displaying'
 
 3. Chagua 'Hide'
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Tafadhali chagua 'Hide'](./hide-tags.png)
 
 4. Bofya 'Save'
 
@@ -119,7 +119,7 @@ Hivi vinapaswa kufanana na chanzo na visibadilishwe au kutafsiriwa. Ikiwa utataf
 
 Njia bora ya kushughulikia viungo ni kuvinakili moja kwa moja kutoka kwenye chanzo, iwe kwa kuvibofya au kutumia kitufe cha 'Copy Source' (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Mfano wa kiungo.png](./example-of-link.png)
 
 Viungo pia huonekana katika maandishi ya chanzo kwa muundo wa lebo (yaani, `<0>` `</0>`). Ikiwa utaelekeza kipanya juu ya lebo, kihariri kitaonyesha maudhui yake kamili - wakati mwingine lebo hizi zitawakilisha viungo.
 
@@ -127,7 +127,7 @@ Ni muhimu sana kunakili viungo kutoka kwenye chanzo na usibadilishe mpangilio wa
 
 Ikiwa mpangilio wa lebo utabadilishwa, kiungo wanachowakilisha kitavunjika.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Mfano wa viungo ndani ya lebo.png](./example-of-links-inside-tags.png)
 
 **Lebo na vigeu**
 
@@ -143,7 +143,7 @@ Iliyogatuliwa - _Maandishi yanayoweza kutafsiriwa_
 
 `</strong>` - _Lebo ya kufunga_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Mfano wa lebo za 'strong'.png](./example-of-strong-tags.png)
 
 Vijisehemu vya msimbo vinapaswa kushughulikiwa kwa njia tofauti kidogo na lebo zingine, kwa kuwa vina msimbo ambao haupaswi kutafsiriwa.
 
@@ -155,13 +155,13 @@ nonce - _Maandishi yasiyoweza kutafsiriwa_
 
 `</code>` - _Lebo ya kufunga_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Mfano wa vijisehemu vya msimbo.png](./example-of-code-snippets.png)
 
 Maandishi ya chanzo pia yana lebo zilizofupishwa, ambazo zina nambari pekee, ikimaanisha kuwa kazi yake haionekani mara moja. Unaweza kuelekeza kipanya juu ya lebo hizi ili kuona hasa kazi zinazofanya.
 
 Katika mfano hapa chini, unaweza kuona kwamba kuelekeza kipanya juu ya lebo ya `<0>` kunaonyesha kuwa inawakilisha `<code>` na ina kijisehemu cha msimbo, kwa hivyo maudhui ndani ya lebo hizi hayapaswi kutafsiriwa.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Mfano wa lebo tatanishi.png](./example-of-ambiguous-tags.png)
 
 ## Maumbo mafupi dhidi ya kamili/vifupisho {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Maandishi ya kitufe yanaweza kutambuliwa kwa kutazama picha za skrini za muktadh
 
 Tafsiri za vitufe zinapaswa kuwa fupi iwezekanavyo, ili kuzuia kutolingana kwa uumbizaji. Zaidi ya hayo, tafsiri za vitufe zinapaswa kuwa za amri, yaani, kuwasilisha amri au ombi.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Jinsi ya kupata kitufe.png](./how-to-find-a-button.png)
 
 ## Kutafsiri kwa ujumuishaji {#translating-for-inclusivity}
 

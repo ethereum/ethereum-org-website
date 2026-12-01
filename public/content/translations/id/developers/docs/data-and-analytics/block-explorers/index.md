@@ -75,19 +75,19 @@ Penjelajah blok tidak hanya akan memberi Anda data tentang penggunaan Gas dalam 
 
 ### Transaksi {#transactions}
 
-Penjelajah blok telah menjadi tempat yang umum bagi orang-orang untuk melacak kemajuan transaksi mereka. Hal itu karena tingkat detail yang bisa Anda dapatkan memberikan kepastian ekstra. Data transaksi mencakup:
+Penjelajah blok telah menjadi tempat yang umum bagi orang-orang untuk melacak kemajuan transaksi mereka. Hal ini karena tingkat detail yang bisa Anda dapatkan memberikan kepastian ekstra. Data transaksi mencakup:
 
 **Data standar**
 
 - Hash transaksi - Hash yang dihasilkan saat transaksi dikirimkan
-- Status - Indikasi apakah transaksi tersebut tertunda, gagal, atau berhasil
-- Blok - Blok tempat transaksi tersebut disertakan
+- Status - Indikasi apakah transaksi tertunda, gagal, atau berhasil
+- Blok - Blok di mana transaksi telah disertakan
 - Stempel waktu - Waktu saat transaksi disertakan dalam blok yang diusulkan oleh validator
 - Dari - Alamat akun yang mengirimkan transaksi
 - Ke - Alamat penerima atau kontrak pintar yang berinteraksi dengan transaksi
 - Token yang ditransfer - Daftar token yang ditransfer sebagai bagian dari transaksi
 - Nilai - Total nilai ETH yang ditransfer
-- Biaya transaksi - Jumlah yang dibayarkan kepada validator untuk memproses transaksi (dihitung dari harga gas\*gas yang digunakan)
+- Biaya transaksi - Total biaya yang dibayarkan untuk transaksi (dihitung dari harga gas\*gas yang digunakan). Bagian biaya dasar dibakar, dan hanya biaya prioritas (tip) yang diberikan kepada validator
 
 **Data lanjutan**
 

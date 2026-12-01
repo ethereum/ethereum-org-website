@@ -19,7 +19,7 @@ To není vzdálený sen – děje se to už dnes na Ethereu. Zatímco tradiční
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo Ethereum na obrazovce počítače](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Podobně rychlá byla i reakce na tragédie, které se staly v Indii a na Ukraji
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Obrázek robota Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ S Ethereem může každý vidět, jak se peníze pohybují a jak jsou uplatňov�
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Obrázek chůze](./walking.png)
 
 </div>
 
