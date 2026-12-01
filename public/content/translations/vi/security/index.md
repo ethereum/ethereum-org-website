@@ -180,9 +180,41 @@ Một số điều cần nhớ:
 
 ### Lừa đảo airdrop {#airdrop-scams}
 
-Các trò lừa đảo airdrop liên quan đến một dự án lừa đảo airdrop một tài sản (NFT, token) vào ví của bạn và gửi bạn đến một trang web lừa đảo để yêu cầu nhận tài sản được airdrop. Bạn sẽ được nhắc đăng nhập bằng ví Ethereum của mình và "chấp thuận" một giao dịch khi cố gắng yêu cầu nhận. Giao dịch này xâm phạm tài khoản của bạn bằng cách gửi khóa công khai và khóa riêng tư của bạn cho kẻ lừa đảo. Một hình thức thay thế của trò lừa đảo này có thể yêu cầu bạn xác nhận một giao dịch gửi tiền vào tài khoản của kẻ lừa đảo.
+Các vụ lừa đảo airdrop liên quan đến một dự án lừa đảo thực hiện airdrop một tài sản (NFT, token) vào ví của bạn và hướng bạn đến một trang web lừa đảo để yêu cầu nhận tài sản được airdrop. Bạn sẽ được nhắc đăng nhập bằng ví Ethereum của mình và "chấp thuận" một giao dịch khi cố gắng yêu cầu nhận. Chữ ký đó không gửi khóa riêng tư của bạn đi bất cứ đâu, nhưng nó có thể trao cho kẻ lừa đảo quyền di chuyển tiền của bạn: một sự chấp thuận token, một "giấy phép" (permit) đã ký, hoặc một sự ủy quyền toàn bộ tài khoản của bạn (xem bên dưới). Một hình thức thay thế của trò lừa đảo này có thể yêu cầu bạn xác nhận một giao dịch chuyển tiền đến tài khoản của kẻ lừa đảo.
 
-[Thêm thông tin về lừa đảo airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+[Tìm hiểu thêm về lừa đảo airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Lừa đảo ủy quyền (EIP-7702) {#delegation-phishing}
+
+Kể từ [bản nâng cấp Pectra](/roadmap/pectra/), một tài khoản Ethereum có thể ủy quyền hành vi của nó cho một hợp đồng thông minh bằng cách sử dụng EIP-7702. Các ví sử dụng điều này cho các tính năng như gom lô và tài trợ Gas. Những kẻ lừa đảo cũng sử dụng nó. Một người đã có cụm từ khôi phục của bạn có thể ủy quyền tài khoản của bạn cho một hợp đồng lấy bất kỳ ETH nào được gửi đến nó. Một trang web giả mạo có thể cố gắng khiến bạn ký một sự ủy quyền cho hợp đồng của chính nó. Và khi một tài khoản thông minh được bật, một xác nhận duy nhất có thể gộp nhiều sự chấp thuận token cùng một lúc. Một hợp đồng ủy quyền độc hại sẽ chạy bất cứ khi nào tài khoản của bạn được gọi hoặc nhận ETH, vì vậy nó có thể di chuyển ETH, token và NFT của bạn.
+
+Một sự ủy quyền sẽ giữ nguyên hiệu lực cho đến khi bạn gỡ bỏ nó, và một số được ký để hoạt động trên mọi mạng lưới hỗ trợ EIP-7702.
+
+- Các ứng dụng không được phép yêu cầu bạn ký một sự ủy quyền, vì vậy một trang web yêu cầu điều này là một dấu hiệu cảnh báo
+- Nếu ví của bạn thông báo rằng một yêu cầu sẽ thay đổi mã của tài khoản của bạn, hãy dừng lại trừ khi chính bạn là người bắt đầu yêu cầu đó
+
+[Cách kiểm tra và gỡ bỏ sự ủy quyền EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Lừa đảo chữ ký (giấy phép) {#permit-phishing}
+
+Một số token cho phép bạn chấp thuận việc chi tiêu bằng một chữ ký thay vì một giao dịch. Điều này được gọi là "giấy phép" (permit) (ERC-2612), và nhiều ứng dụng sử dụng một hợp đồng dùng chung có tên là Permit2 để làm điều tương tự cho hầu hết mọi token. Bởi vì không có gì được gửi đến Chuỗi khối khi bạn ký, nó không tốn phí và có vẻ vô hại. Nhưng bất kỳ ai giữ chữ ký đó đều có thể gửi nó và thiết lập một hạn mức trên các token của bạn. Thời hạn của một giấy phép có thể được đặt xa đến mức nó không bao giờ thực sự hết hạn.
+
+- Hãy coi bất kỳ yêu cầu "ký để yêu cầu nhận", "ký để xác minh" hoặc "ký để đăng nhập" nào có nêu tên một token, một số lượng hoặc một người chi tiêu như một sự chấp thuận
+- Đọc những gì ví của bạn hiển thị trước khi ký, đặc biệt là địa chỉ người chi tiêu và số lượng
+- Thu hồi các sự chấp thuận token mà bạn không còn cần nữa, bao gồm cả các sự chấp thuận cho Permit2
+
+[Cách thu hồi quyền truy cập của hợp đồng thông minh vào quỹ tiền mã hóa của bạn](/guides/how-to-revoke-token-access/)
+
+### Đầu độc địa chỉ {#address-poisoning}
+
+Những kẻ lừa đảo tạo ra một địa chỉ bắt đầu và kết thúc bằng các ký tự giống hệt với một địa chỉ mà bạn đã từng gửi đến trước đây. Sau đó, chúng làm cho một khoản chuyển liên quan đến địa chỉ đó xuất hiện trong lịch sử của bạn, đôi khi trông giống như bạn đã gửi nó: một khoản chuyển có giá trị bằng không, một lượng "bụi" (dust) nhỏ hoặc một bản sao giả mạo của một token thật. Sau này, khi bạn sao chép một địa chỉ từ lịch sử của mình, bạn vô tình sao chép địa chỉ của chúng và gửi tiền của bạn cho chúng.
+
+- Không bao giờ sao chép một địa chỉ từ lịch sử giao dịch của bạn
+- Lưu các địa chỉ bạn thường sử dụng vào sổ địa chỉ trong ví của bạn
+- Kiểm tra toàn bộ địa chỉ, không chỉ một vài ký tự đầu và cuối
+- Gửi một số lượng thử nghiệm nhỏ trước cho bất kỳ khoản tiền lớn nào, xác nhận với người nhận rằng nó đã đến, sau đó dán lại địa chỉ từ sổ địa chỉ của bạn, không phải từ lịch sử của bạn
+
+[Tìm hiểu thêm về đầu độc địa chỉ](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -230,12 +262,13 @@ Việc ghi nhớ các mật khẩu mạnh, duy nhất cho mọi tài khoản b�
 
 ![Example of using a password manager](./passwordManager.png)
 
-#### Dùng thử trình quản lý mật khẩu: {#try-password-manager}
+#### Dùng thử một trình quản lý mật khẩu: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
-- Hoặc xem các [trình quản lý mật khẩu được đề xuất](https://www.privacytools.io/secure-password-manager) khác
+- [Proton Pass](https://proton.me/pass)
+- Hoặc xem qua các [trình quản lý mật khẩu được đề xuất](https://www.privacytools.io/secure-password-manager) khác
 
 ### Sử dụng Xác thực hai yếu tố {#two-factor-authentication}
 

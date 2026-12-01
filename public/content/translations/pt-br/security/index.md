@@ -180,9 +180,41 @@ Algumas coisas a lembrar:
 
 ### Golpes de airdrop {#airdrop-scams}
 
-Os golpes de airdrop envolvem um projeto fraudulento fazendo o airdrop de um ativo (NFT, token) em sua carteira e enviando você a um site fraudulento para reivindicar o ativo do airdrop. Você será solicitado a fazer login com sua carteira Ethereum e "aprovar" uma transação ao tentar reivindicar. Essa transação compromete sua conta enviando suas chaves públicas e privadas para o golpista. Uma forma alternativa desse golpe pode fazer com que você confirme uma transação que envia fundos para a conta do golpista.
+Os golpes de airdrop envolvem um projeto fraudulento que faz o airdrop de um ativo (NFT, token) na sua carteira e direciona você a um site fraudulento para reivindicar o ativo do airdrop. Você será solicitado a fazer login com sua carteira Ethereum e "aprovar" uma transação ao tentar reivindicar. Essa assinatura não envia sua chave privada para lugar nenhum, mas pode dar ao golpista permissão para movimentar seus fundos: uma aprovação de token, uma "permissão" (permit) assinada ou uma delegação de toda a sua conta (veja abaixo). Uma forma alternativa desse golpe pode fazer com que você confirme uma transação que envia fundos para a conta do golpista.
 
 [Mais sobre golpes de airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Phishing de delegação (EIP-7702) {#delegation-phishing}
+
+Desde a [atualização Pectra](/roadmap/pectra/), uma conta Ethereum pode delegar seu comportamento a um contrato inteligente usando a EIP-7702. As carteiras usam isso para recursos como processamento em lote e patrocínio de gás. Os golpistas também usam isso. Alguém que já tenha sua frase de recuperação pode delegar sua conta a um contrato que pega qualquer ETH enviado a ela. Um site falso pode tentar fazer com que você assine uma delegação para o próprio contrato dele. E com uma conta inteligente ativada, uma única confirmação pode agrupar várias aprovações de token de uma só vez. Um contrato delegado malicioso é executado sempre que sua conta é chamada ou recebe ETH, de modo que ele pode movimentar seus ETH, tokens e NFTs.
+
+Uma delegação permanece em vigor até que você a remova, e algumas são assinadas para funcionar em todas as redes que suportam a EIP-7702.
+
+- Os aplicativos não devem pedir que você assine uma delegação, portanto, um site pedindo uma é um sinal de alerta
+- Se a sua carteira disser que uma solicitação alterará o código da sua conta, pare, a menos que você mesmo a tenha iniciado
+
+[Como verificar e remover uma delegação EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Phishing de assinatura (permit) {#permit-phishing}
+
+Alguns tokens permitem que você aprove gastos com uma assinatura em vez de uma transação. Isso é chamado de "permit" (ERC-2612), e muitos aplicativos usam um contrato compartilhado chamado Permit2 para fazer o mesmo com quase qualquer token. Como nada é enviado para a blockchain quando você assina, não custa nada e parece inofensivo. Mas qualquer pessoa que possua essa assinatura pode enviá-la e definir uma permissão nos seus tokens. O prazo de um permit pode ser definido tão à frente que ele nunca expira de verdade.
+
+- Trate qualquer solicitação de "assinar para reivindicar", "assinar para verificar" ou "assinar para fazer login" que nomeie um token, um valor ou um gastador como uma aprovação
+- Leia o que sua carteira mostra antes de assinar, especialmente o endereço do gastador e o valor
+- Revogue as aprovações de token que você não precisa mais, incluindo aprovações para o Permit2
+
+[Como revogar o acesso de contratos inteligentes aos seus fundos cripto](/guides/how-to-revoke-token-access/)
+
+### Envenenamento de endereço {#address-poisoning}
+
+Os golpistas criam um endereço que começa e termina com os mesmos caracteres de um para o qual você já enviou antes. Em seguida, eles fazem com que uma transferência envolvendo esse endereço apareça no seu histórico, às vezes uma que parece que você a enviou: uma transferência de valor zero, uma quantia minúscula de "poeira" (dust) ou uma cópia falsa de um token real. Mais tarde, quando você copia um endereço do seu histórico, você copia o deles por engano e envia seus fundos para eles.
+
+- Nunca copie um endereço do seu histórico de transações
+- Salve os endereços que você usa com frequência no catálogo de endereços da sua carteira
+- Verifique o endereço inteiro, não apenas os primeiros e últimos caracteres
+- Envie uma pequena quantia de teste primeiro para qualquer valor grande, confirme com o destinatário que chegou e, em seguida, cole o endereço novamente do seu catálogo de endereços, não do seu histórico
+
+[Mais sobre envenenamento de endereço](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -235,6 +267,7 @@ Lembrar senhas fortes e exclusivas para cada conta que você possui não é o id
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Ou confira outros [gerenciadores de senhas recomendados](https://www.privacytools.io/secure-password-manager)
 
 ### Use a Autenticação de Dois Fatores {#two-factor-authentication}

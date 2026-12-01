@@ -282,10 +282,10 @@
       "englishHash": "ded20a67a116",
       "class": "gate",
       "reason": "[gate] public/content/translations/zh-tw/guides/how-to-check-and-remove-eip-7702-delegation/index.md: 1 check(s) failed -- structure internal-href: /glossary/#gas (en=1 tr=2)",
-      "attempts": 1,
+      "attempts": 2,
       "firstSeen": "2026-12-01T05:01:45.025Z",
-      "lastSeen": "2026-12-01T05:01:45.025Z",
-      "expiresAt": "2026-12-15T05:01:45.025Z"
+      "lastSeen": "2026-12-01T06:14:02.989Z",
+      "expiresAt": "2026-12-15T06:14:02.989Z"
     },
     {
       "file": "src/intl/en/page-courses.json",

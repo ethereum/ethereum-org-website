@@ -180,9 +180,41 @@ Quelques points à retenir :
 
 ### Arnaques aux airdrops {#airdrop-scams}
 
-Les arnaques aux airdrops impliquent un projet frauduleux qui effectue un airdrop d'un actif (NFT, jeton) dans votre portefeuille et vous envoie vers un site web frauduleux pour réclamer l'actif de l'airdrop. Vous serez invité à vous connecter avec votre portefeuille Ethereum et à « approuver » une transaction lors de votre tentative de réclamation. Cette transaction compromet votre compte en envoyant vos clés publiques et privées à l'arnaqueur. Une forme alternative de cette arnaque peut vous amener à confirmer une transaction qui envoie des fonds sur le compte de l'arnaqueur.
+Les arnaques aux airdrops impliquent un projet frauduleux qui effectue un airdrop d'un actif (NFT, jeton) dans votre portefeuille et vous envoie vers un site web frauduleux pour réclamer l'actif de l'airdrop. Il vous sera demandé de vous connecter avec votre portefeuille Ethereum et d'« approuver » une transaction lors de la tentative de réclamation. Cette signature n'envoie votre clé privée nulle part, mais elle peut donner à l'arnaqueur la permission de déplacer vos fonds : une approbation de jeton, un « permis » signé, ou une délégation de l'ensemble de votre compte (voir ci-dessous). Une forme alternative de cette arnaque peut vous amener à confirmer une transaction qui envoie des fonds sur le compte de l'arnaqueur.
 
 [En savoir plus sur les arnaques aux airdrops](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Hameçonnage par délégation (EIP-7702) {#delegation-phishing}
+
+Depuis la [mise à jour Pectra](/roadmap/pectra/), un compte Ethereum peut déléguer son comportement à un contrat intelligent en utilisant l'EIP-7702. Les portefeuilles l'utilisent pour des fonctionnalités telles que le traitement par lots et le parrainage de gaz. Les arnaqueurs l'utilisent aussi. Quelqu'un qui possède déjà votre phrase de récupération peut déléguer votre compte à un contrat qui prend tout ETH qui lui est envoyé. Un faux site peut essayer de vous faire signer une délégation vers son propre contrat. Et avec un compte intelligent activé, une seule confirmation peut regrouper plusieurs approbations de jetons à la fois. Un contrat délégué malveillant s'exécute chaque fois que votre compte est appelé ou reçoit des ETH, il peut donc déplacer vos ETH, jetons et NFT.
+
+Une délégation reste en place jusqu'à ce que vous la supprimiez, et certaines sont signées pour fonctionner sur chaque réseau qui prend en charge l'EIP-7702.
+
+- Les applications ne sont pas censées vous demander de signer une délégation, donc un site web qui en demande une est un signal d'alarme
+- Si votre portefeuille indique qu'une demande modifiera le code de votre compte, arrêtez-vous à moins que vous ne l'ayez initiée vous-même
+
+[Comment vérifier et supprimer une délégation EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Hameçonnage par signature (permis) {#permit-phishing}
+
+Certains jetons vous permettent d'approuver des dépenses avec une signature au lieu d'une transaction. C'est ce qu'on appelle un « permis » (ERC-2612), et de nombreuses applications utilisent un contrat partagé appelé Permit2 pour faire de même pour presque n'importe quel jeton. Parce que rien n'est envoyé à la chaîne de blocs lorsque vous signez, cela ne coûte rien et semble inoffensif. Mais quiconque détient cette signature peut la soumettre et définir une allocation sur vos jetons. La date limite d'un permis peut être fixée si loin dans le futur qu'il n'expire jamais vraiment.
+
+- Traitez toute demande de type « signer pour réclamer », « signer pour vérifier » ou « signer pour se connecter » qui nomme un jeton, un montant ou un dépensier comme une approbation
+- Lisez ce que votre portefeuille affiche avant de signer, en particulier l'adresse du dépensier et le montant
+- Révoquez les approbations de jetons dont vous n'avez plus besoin, y compris les approbations pour Permit2
+
+[Comment révoquer l'accès d'un contrat intelligent à vos fonds crypto](/guides/how-to-revoke-token-access/)
+
+### Empoisonnement d'adresse {#address-poisoning}
+
+Les arnaqueurs créent une adresse qui commence et se termine par les mêmes caractères qu'une adresse à laquelle vous avez déjà envoyé des fonds. Ensuite, ils font apparaître un transfert impliquant cette adresse dans votre historique, parfois un transfert qui donne l'impression que vous l'avez envoyé : un transfert de valeur nulle, un montant infime (« dust ») ou une fausse copie d'un vrai jeton. Plus tard, lorsque vous copiez une adresse de votre historique, vous copiez la leur par erreur et leur envoyez vos fonds.
+
+- Ne copiez jamais une adresse depuis l'historique de vos transactions
+- Enregistrez les adresses que vous utilisez souvent dans le carnet d'adresses de votre portefeuille
+- Vérifiez l'adresse entière, pas seulement les premiers et derniers caractères
+- Envoyez d'abord un petit montant de test pour tout montant important, confirmez avec le destinataire qu'il est arrivé, puis collez à nouveau l'adresse depuis votre carnet d'adresses, et non depuis votre historique
+
+[En savoir plus sur l'empoisonnement d'adresse](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -235,6 +267,7 @@ Se souvenir de mots de passe forts et uniques pour chaque compte que vous possé
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Ou consultez d'autres [gestionnaires de mots de passe recommandés](https://www.privacytools.io/secure-password-manager)
 
 ### Utilisez l'authentification à deux facteurs {#two-factor-authentication}
