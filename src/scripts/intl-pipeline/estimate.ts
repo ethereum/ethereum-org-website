@@ -6,6 +6,7 @@
  *   TARGET_PATH=src/intl/en/learn-quizzes.json pnpm intl:estimate
  *   TARGET_LANGUAGES=ar,de pnpm intl:estimate
  *   ESTIMATE_MODE=full pnpm intl:estimate              # cost of a forced full run
+ *   ESTIMATE_MODE=alt_backfill pnpm intl:estimate      # cost of an alt_backfill run
  *
  * Exits 1 if any file+locale would be refused by the per-file budget, so this
  * doubles as a regression check: a batching bug shows up as a projected-cost
@@ -25,6 +26,7 @@ import * as path from "path"
 import i18nConfig from "../../../i18n.config.json"
 
 import { getDestinationFromPath } from "./lib/github/commits"
+import { planAltBackfill } from "./lib/llm/alt-backfill"
 import {
   chunkProse,
   PROSE_SIZE_THRESHOLD,
@@ -77,11 +79,13 @@ const outputTokensPerSourceByte = (locale: string) =>
 
 // Output tokens of <SECTION id="..."> envelope per returned section
 const ENVELOPE_TOKENS_PER_SECTION = 18
+// Output tokens of "aN": "" per returned alt
+const ENVELOPE_TOKENS_PER_ALT = 6
 
 interface Row {
   file: string
   locale: string
-  mode: "incremental" | "full"
+  mode: "incremental" | "full" | "alt_backfill"
   /** LLM requests this plan would make */
   calls: number
   chunks: number
@@ -92,6 +96,8 @@ interface Row {
   verdict: "ok" | "REFUSED"
   /** Why a plan was refused, when it was */
   note?: string
+  /** Alts an alt_backfill call would send */
+  alts?: number
 }
 
 function walkForExt(dir: string, ext: string): string[] {
@@ -208,7 +214,11 @@ async function main() {
   const locales = config.allInternalCodes
   // MODE is taken by the estimator itself, so the run being estimated is chosen
   // with ESTIMATE_MODE (default: what a normal "auto" run would do).
-  const simulatedMode = process.env.ESTIMATE_MODE === "full" ? "full" : "auto"
+  const simulatedMode =
+    process.env.ESTIMATE_MODE === "full" ||
+    process.env.ESTIMATE_MODE === "alt_backfill"
+      ? process.env.ESTIMATE_MODE
+      : "auto"
 
   console.log(
     `[estimate] ${files.length} file(s) x ${locales.length} locale(s), estimating a "${simulatedMode}" run, no LLM calls`
@@ -235,6 +245,44 @@ async function main() {
 
         const hasLocale = fs.existsSync(localePath)
         const hasManifest = fs.existsSync(manifestPath)
+
+        if (simulatedMode === "alt_backfill") {
+          if (file.type !== "markdown" || !hasLocale || !hasManifest) return
+          const manifest = fs.readFileSync(manifestPath, "utf-8")
+          if (hasEnglishChanged(file.content, manifest, file.type)) return
+          const plan = await planAltBackfill({
+            english: file.content,
+            locale: fs.readFileSync(localePath, "utf-8"),
+            targetLanguage: locale,
+          })
+          if (!plan) return
+          const { candidates, prompt } = plan
+          const plannedBytes = Buffer.byteLength(prompt, "utf-8")
+          const inputTokens = Math.round(plannedBytes / bytesPerToken(locale))
+          const visibleTokens =
+            candidates.reduce((n, c) => n + Buffer.byteLength(c.alt), 0) *
+              outputTokensPerSourceByte(locale) +
+            candidates.length * ENVELOPE_TOKENS_PER_ALT
+          const outputTokens = Math.round(
+            visibleTokens + reasoningTokensFor(visibleTokens)
+          )
+          rows.push({
+            file: file.path,
+            locale,
+            mode: "alt_backfill",
+            calls: 1,
+            chunks: 1,
+            plannedBytes,
+            budgetBytes: null,
+            inputTokens,
+            costUsd:
+              (inputTokens / 1_000_000) * INPUT_RATE_USD_PER_1M +
+              (outputTokens / 1_000_000) * OUTPUT_RATE_USD_PER_1M,
+            verdict: plannedBytes > MAX_PROMPT_BYTES ? "REFUSED" : "ok",
+            alts: candidates.length,
+          })
+          return
+        }
 
         if (simulatedMode === "full" || !hasLocale || !hasManifest) {
           rows.push(planFull(file, locale))
@@ -388,8 +436,9 @@ async function main() {
     `${"TOTAL".padEnd(62)}${String(rows.length).padStart(8)}${fmt(rows.reduce((s, r) => s + r.plannedBytes, 0)).padStart(15)}${("$" + totalCost.toFixed(2)).padStart(10)}${(refused.length || "").toString().padStart(9)}`
   )
   const totalCalls = rows.reduce((s, r) => s + r.calls, 0)
+  const totalAlts = rows.reduce((s, r) => s + (r.alts ?? 0), 0)
   console.log(
-    `\n  ${fmt(rows.length)} file+locale plan(s), ${fmt(totalCalls)} LLM request(s), ${fmt(totalInput)} est. input tokens, ${fmt(Math.round(totalInput / Math.max(totalCalls, 1)))} per request`
+    `\n  ${fmt(rows.length)} file+locale plan(s), ${fmt(totalCalls)} LLM request(s), ${fmt(totalInput)} est. input tokens, ${fmt(Math.round(totalInput / Math.max(totalCalls, 1)))} per request${totalAlts ? `, ${fmt(totalAlts)} alt(s) to backfill` : ""}`
   )
   console.log(
     `  Rates: $${INPUT_RATE_USD_PER_1M}/1M input, $${OUTPUT_RATE_USD_PER_1M}/1M output. Token counts are byte-derived estimates; reasoning is modelled as ${REASONING_BASE_TOKENS} + ${REASONING_PER_OUTPUT_TOKEN} x visible output tokens per call.`
