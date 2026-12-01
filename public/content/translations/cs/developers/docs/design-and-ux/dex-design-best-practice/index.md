@@ -30,7 +30,7 @@ Uživatelské rozhraní (UI) obecně obsahuje tři prvky:
 2. Tlačítko
 3. Panel podrobností
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![Obecné UI DEX, zobrazující tři hlavní prvky](./1.png)
 
 
 ## Varianty {#variations}
@@ -49,13 +49,13 @@ Toto je pole, kde si reálně vybíráte, který token chcete swapovat. Komponen
 
 DEXy obvykle zobrazují další podrobnosti v jednom řádku nahoře a v jednom řádku dole, ačkoli to lze nakonfigurovat i jinak.
 
-![Input row, with a details row above and below](./2.png)
+![Vstupní řádek s řádkem podrobností nahoře a dole](./2.png)
 
 ## Varianty {#variations2}
 
 Zde jsou zobrazeny dvě varianty UI; jedna bez jakýchkoli ohraničení, což vytváří velmi otevřený design, a druhá, kde má vstupní řádek ohraničení, což na tento prvek strhává pozornost.
 
-![Two UI variations of the main form](./3.png)
+![Dvě varianty UI hlavního formuláře](./3.png)
 
 Tato základní struktura umožňuje v designu zobrazit **čtyři klíčové informace**: jednu v každém rohu. Pokud je k dispozici pouze jeden horní/spodní řádek, jsou zde pouze dvě místa.
 
@@ -78,7 +78,7 @@ Další podrobnosti lze zobrazit pod hlavním formulářem. Vzhledem k tomu, že
 - zachovat je co nejminimalističtější, nebo;
 - skrýt je v rozbalovacím panelu
 
-![Details shown in the corners of that main form](./4.png)
+![Podrobnosti zobrazené v rozích tohoto hlavního formuláře](./4.png)
 
 ## Další informace k zahrnutí {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Většina uživatelů stejně ponechá výchozí cenový skluz.
 
 Mnoho uživatelů (zejména těch, kteří swapují malé částky) se o tyto podrobnosti nebude zajímat; jednoduše zadají číslo a kliknou na swap.
 
-![Some details show the same thing](./5.png)
+![Některé podrobnosti ukazují to samé](./5.png)
 
 To, jaké přesně podrobnosti se zobrazí, bude záviset na vašem publiku a na tom, jaký dojem chcete, aby aplikace vyvolávala.
 
 Pokud do panelu podrobností zahrnete toleranci cenového skluzu, měli byste také umožnit její úpravu přímo odtud. Je to dobrý příklad „akcelerátoru“; šikovného UX triku, který může urychlit postup zkušených uživatelů, aniž by to ovlivnilo celkovou použitelnost aplikace.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Cenový skluz lze ovládat z panelu podrobností](./6.png)
 
 Je dobré pečlivě přemýšlet nejen o jedné konkrétní informaci na jedné obrazovce, ale o celém průchodu:
 Zadávání čísel v hlavním formuláři → Procházení podrobností → Kliknutí na obrazovku náhledu (pokud máte obrazovku náhledu). 
@@ -147,17 +147,17 @@ Přiložený Figma kit obsahuje prázdné, ohraničené a vyplněné komponenty.
 
 Podívejte se na níže uvedené příklady, abyste viděli různé způsoby, jak to všechno poskládat dohromady:
 
-![3 rows in a filled style](./7.png)
+![3 řádky ve vyplněném stylu](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 řádky v ohraničeném stylu](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 řádky v prázdném stylu](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 řádky v ohraničeném stylu s panelem podrobností](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 řádky se vstupním řádkem v ohraničeném stylu](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 řádky ve vyplněném stylu](./12.png)
 
 ## Ale na kterou stranu by měl token přijít? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Finanční konvence tradičně umisťuje symbol měny před číslo, např. $50,
 
 Běžnému uživateli – zejména někomu, kdo čte zleva doprava a shora dolů – pravděpodobně připadá token vpravo přirozenější.
 
-![A UI with tokens on the left](./13.png)
+![UI s tokeny vlevo](./13.png)
 
 Umístění tokenu vlevo a všech čísel vpravo vypadá příjemně symetricky, což je plus, ale toto rozložení má i další nevýhodu.
 
@@ -181,9 +181,9 @@ Nakonec existují plusy a minusy pro obě možnosti, ale je zajímavé, jak se z
 
 Nemějte samostatné tlačítko pro schválení. Také nemějte samostatné kliknutí pro schválení. Uživatel chce provést swap, takže na tlačítku jednoduše uveďte „swap“ a zahajte schvalování jako první krok. Modální okno může zobrazovat průběh pomocí krokování nebo jednoduchého upozornění „tx 1 ze 2 – schvalování“.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![UI se samostatnými tlačítky pro schválení a swap](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![UI s jedním tlačítkem s nápisem schválit](./15.png)
 
 ### Tlačítko jako kontextová nápověda {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Pokud je hlavní akce – SWAP – nedostupná kvůli chybě, důvod lze vysvět
 
 Tlačítko lze také **namapovat na akci**, kterou je třeba provést. Pokud například uživatel nemůže swapovat, protože je ve špatné síti, tlačítko by mělo říkat „přepnout na Ethereum“, a když na něj uživatel klikne, mělo by přepnout síť na Ethereum. To výrazně urychluje postup uživatele.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Klíčové akce spouštěné z hlavního CTA](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Chybová zpráva zobrazená v hlavním CTA](./17.png)
 
 ## Vytvořte si vlastní pomocí tohoto souboru Figma {#build-your-own-with-this-figma-file}
 

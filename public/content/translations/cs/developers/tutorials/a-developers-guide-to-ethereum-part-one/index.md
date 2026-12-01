@@ -45,7 +45,7 @@ Každý [blok](/developers/docs/blocks/) má odkaz na blok, který mu předcház
 
 <FeaturedText>Poznámka: Ethereum pravidelně využívá <a href="https://wikipedia.org/wiki/Hash_function">hashovací funkce</a> k vytváření hodnot s pevnou délkou („hashů“). Hashe hrají v Ethereu důležitou roli, ale prozatím si je můžete bez obav představit jako unikátní ID.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Diagram znázorňující blockchain včetně dat uvnitř každého bloku](./blockchain-diagram.png)
 
 _Blockchain je v podstatě spojový seznam; každý blok má odkaz na předchozí blok._
 
@@ -63,7 +63,7 @@ Vývojáři v Pythonu, kteří chtějí interagovat s Ethereem, pravděpodobně 
 
 [Klienty Etherea](/developers/docs/nodes-and-clients/) lze nakonfigurovat tak, aby byly dostupné přes [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP nebo Websockety, takže Web3.py bude muset tuto konfiguraci zrcadlit. Web3.py označuje tyto možnosti připojení jako **poskytovatele** (providers). Budete si muset vybrat jednoho ze tří poskytovatelů, abyste propojili instanci Web3.py s vaším uzlem.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Diagram znázorňující, jak Web3.py používá IPC k připojení vaší aplikace k uzlu Etherea](./web3py-and-nodes.png)
 
 _Nakonfigurujte uzel Etherea a Web3.py tak, aby komunikovaly přes stejný protokol, např. IPC v tomto diagramu._
 
@@ -166,7 +166,7 @@ Touto cestou se nevydáme, ale příklad kompletního pracovního postupu s pou�
 
 Ačkoli je to jeden ze „skutečných“ způsobů, jak to udělat, proces synchronizace trvá hodiny a je zbytečný, pokud chcete jen vývojové prostředí. Web3.py pro tento účel nabízí čtvrtého poskytovatele, **EthereumTesterProvider**. Tento testovací poskytovatel se připojuje k simulovanému uzlu Etherea s uvolněnými oprávněními a falešnou měnou na hraní.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Diagram znázorňující, jak EthereumTesterProvider propojuje vaši aplikaci Web3.py se simulovaným uzlem Etherea](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider se připojuje k simulovanému uzlu a je užitečný pro rychlá vývojová prostředí._
 

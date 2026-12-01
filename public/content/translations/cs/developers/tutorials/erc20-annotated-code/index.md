@@ -27,7 +27,7 @@ Tento průvodce pokrývá OpenZeppelin Contracts v3.3 (Solidity 0.6/0.7). Pokud 
 
 Účelem standardu, jako je ERC-20, je umožnit mnoho implementací tokenů, které jsou interoperabilní napříč aplikacemi, jako jsou peněženky a decentralizované burzy. Abychom toho dosáhli, vytvoříme [rozhraní](https://www.geeksforgeeks.org/solidity/solidity-basics-of-interface/). Jakýkoli kód, který potřebuje použít kontrakt tokenu, může použít stejné definice v rozhraní a být kompatibilní se všemi kontrakty tokenů, které jej používají, ať už jde o peněženku jako MetaMask, dapp jako etherscan.io, nebo jiný kontrakt, jako je fond likvidity.
 
-![Illustration of the ERC-20 interface](erc20_interface.png)
+![Ilustrace rozhraní ERC-20](erc20_interface.png)
 
 Pokud jste zkušený programátor, pravděpodobně si pamatujete, že jste podobné konstrukce viděli v [Javě](https://www.w3schools.com/java/java_interface.asp) nebo dokonce v [hlavičkových souborech C](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html).
 

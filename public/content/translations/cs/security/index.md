@@ -79,7 +79,7 @@ Je nemožné podvodníky zcela zastavit, ale můžeme snížit jejich efektivitu
 
 ### Phishing prostřednictvím reklam na Twitteru {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishingový odkaz na Twitteru](./twitterPhishingScam.png)
 
 Existuje metoda pro falšování funkce náhledu odkazů na Twitteru (známém také jako X), která může uživatele oklamat, aby si mysleli, že navštěvují legitimní webovou stránku. Tato technika zneužívá mechanismus Twitteru pro generování náhledů URL adres sdílených v tweetech a zobrazuje například _from ethereum.org_ (jak je ukázáno výše), i když jsou ve skutečnosti přesměrováni na škodlivou stránku.
 
@@ -97,7 +97,7 @@ Tyto podvody obvykle stanovují omezenou dobu, po kterou si lze nárokovat odmě
 
 Velmi známá verze tohoto podvodu se odehrála v červenci 2020, kdy byly hacknuty účty na Twitteru patřící prominentním celebritám a organizacím. Hacker na hacknutých účtech současně zveřejnil rozdávání Bitcoinů. Ačkoli si klamavých tweetů lidé rychle všimli a byly smazány, hackerům se i tak podařilo uniknout s 11 bitcoiny (což v září 2021 představovalo 500 000 dolarů).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Podvod na Twitteru](./appleTwitterScam.png)
 
 ### Rozdávání celebritami {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin je v tomto podvodu využíván nejčastěji, ale zneužíváno j
 
 **Rozdávání (giveaways) jsou vždy podvody. Pokud pošlete své prostředky na tyto účty, navždy o ně přijdete.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Podvod na YouTube](./youtubeScam.png)
 
 ### Podvody s falešnou podporou {#support-scams}
 
@@ -115,7 +115,7 @@ Kryptoměny jsou relativně mladou a nepochopenou technologií. Běžným podvod
 
 Velká část diskusí o Ethereu probíhá na Discordu. Podvodníci s falešnou podporou obvykle najdou svůj cíl tak, že hledají dotazy na podporu ve veřejných kanálech na Discordu a poté tazateli pošlou soukromou zprávu s nabídkou podpory. Budováním důvěry se vás podvodníci snaží přimět k tomu, abyste odhalili své soukromé klíče nebo poslali své prostředky do jejich peněženek.
 
-![A support scam on Discord](./discordScam.png)
+![Podvod s falešnou podporou na Discordu](./discordScam.png)
 
 Obecným pravidlem je, že personál s vámi nikdy nebude komunikovat prostřednictvím soukromých, neoficiálních kanálů. Několik jednoduchých věcí, které byste měli mít na paměti při jednání s podporou:
 
@@ -162,7 +162,7 @@ Tito podvodníci často nacházejí cíle pomocí falešných účtů na YouTube
 
 **Nedůvěřujte cizím lidem na internetu, že budou investovat vaším jménem. Přijdete o své krypto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Podvod s obchodním makléřem na YouTube](./brokerScam.png)
 
 ### Podvody s těžebními pooly {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Silné heslo, které bylo odhaleno při úniku dat, již není silným heslem. W
 
 Pamatovat si silná a jedinečná hesla pro každý váš účet není ideální. Správce hesel nabízí bezpečné, šifrované úložiště pro všechna vaše hesla, ke kterému máte přístup prostřednictvím jednoho silného hlavního hesla. Při registraci do nové služby také navrhují silná hesla, takže si nemusíte vytvářet vlastní. Mnoho správců hesel vám také sdělí, zda jste byli součástí úniku dat, což vám umožní změnit hesla před jakýmikoli škodlivými útoky.
 
-![Example of using a password manager](./passwordManager.png)
+![Příklad použití správce hesel](./passwordManager.png)
 
 #### Vyzkoušejte správce hesel: {#try-password-manager}
 

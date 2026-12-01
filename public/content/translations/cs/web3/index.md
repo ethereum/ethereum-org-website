@@ -22,13 +22,13 @@ V roce 1989 v ženevském CERNu Tim Berners-Lee pilně vyvíjel protokoly, ze kt
 
 První zrod Berners-Leeova výtvoru, dnes známého jako „Web 1.0“, proběhl zhruba v letech 1990 až 2004. Web 1.0 tvořily převážně statické webové stránky vlastněné společnostmi a interakce mezi uživateli se blížila nule – jednotlivci zřídkakdy vytvářeli obsah – což vedlo k tomu, že se stal známým jako web pouze pro čtení.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Architektura klient-server reprezentující Web 1.0](./web1.png)
 
 ### Web 2.0: Čtení a zápis (2004–současnost) {#web2}
 
 Období Web 2.0 začalo v roce 2004 s nástupem platforem sociálních médií. Místo webu pouze pro čtení se web vyvinul na web pro čtení i zápis. Místo toho, aby společnosti pouze poskytovaly obsah uživatelům, začaly také poskytovat platformy pro sdílení obsahu vytvářeného uživateli a zapojení do interakcí mezi uživateli. Jak se na internet připojovalo stále více lidí, hrstka předních společností začala ovládat neúměrné množství provozu a hodnoty generované na webu. Web 2.0 také zrodil model příjmů založený na reklamě. Ačkoli uživatelé mohli vytvářet obsah, nevlastnili jej a neměli prospěch z jeho monetizace.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Architektura klient-server reprezentující Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Období Web 2.0 začalo v roce 2004 s nástupem platforem sociálních médií. 
 
 Koncept „Web 3.0“ vytvořil spoluzakladatel [Etherea](/) Gavin Wood krátce po spuštění Etherea v roce 2014. Gavin zformuloval řešení problému, který pociťovalo mnoho raných osvojitelů kryptoměn: web vyžadoval příliš mnoho důvěry. To znamená, že většina webu, který lidé dnes znají a používají, spoléhá na důvěru v hrstku soukromých společností, že budou jednat v nejlepším zájmu veřejnosti.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Decentralizovaná architektura uzlů reprezentující Web3](./web3.png)
 
 ### Co je Web3? {#what-is-web3}
 
