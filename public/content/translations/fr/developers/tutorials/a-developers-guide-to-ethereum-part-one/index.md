@@ -45,7 +45,7 @@ Chaque [bloc](/developers/docs/blocks/) possède une référence au bloc qui le 
 
 <FeaturedText>Remarque : Ethereum utilise régulièrement des <a href="https://wikipedia.org/wiki/Hash_function">fonctions de hachage</a> pour produire des valeurs de taille fixe (« hashs »). Les hashs jouent un rôle important dans Ethereum, mais vous pouvez pour l'instant les considérer comme des identifiants uniques.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Un schéma représentant une chaîne de blocs incluant les données à l'intérieur de chaque bloc](./blockchain-diagram.png)
 
 _Une chaîne de blocs est essentiellement une liste chaînée ; chaque bloc possède une référence au bloc précédent._
 
@@ -63,7 +63,7 @@ Les développeurs Python qui souhaitent interagir avec Ethereum se tourneront pr
 
 Les [clients Ethereum](/developers/docs/nodes-and-clients/) peuvent être configurés pour être accessibles par [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP ou Websockets, Web3.py devra donc refléter cette configuration. Web3.py fait référence à ces options de connexion en tant que **fournisseurs** (providers). Vous devrez choisir l'un des trois fournisseurs pour lier l'instance Web3.py à votre nœud.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Un schéma montrant comment Web3.py utilise IPC pour connecter votre application à un nœud Ethereum](./web3py-and-nodes.png)
 
 _Configurez le nœud Ethereum et Web3.py pour qu'ils communiquent via le même protocole, par exemple, IPC dans ce diagramme._
 
@@ -166,7 +166,7 @@ Nous n'emprunterons pas cette voie, mais un exemple de flux de travail complet u
 
 Bien qu'il s'agisse d'une « vraie » façon de procéder, le processus de synchronisation prend des heures et n'est pas nécessaire si vous souhaitez simplement un environnement de développement. Web3.py expose un quatrième fournisseur à cet effet, l'**EthereumTesterProvider**. Ce fournisseur de test se connecte à un nœud Ethereum simulé avec des autorisations assouplies et de la fausse monnaie pour jouer.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Un schéma montrant l'EthereumTesterProvider reliant votre application Web3.py à un nœud Ethereum simulé](./ethereumtesterprovider.png)
 
 _L'EthereumTesterProvider se connecte à un nœud simulé et est pratique pour les environnements de développement rapides._
 

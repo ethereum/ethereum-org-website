@@ -53,7 +53,7 @@ Les forks de paramètres de blob uniquement peuvent être définis par les clien
 
 Lorsque les blobs ont été ajoutés pour la première fois au réseau lors de la mise à jour Dencun, la cible était de 3. Cela a été augmenté à 6 dans Pectra et, après Fusaka, cela peut maintenant être augmenté à un rythme soutenable indépendamment de ces mises à jour majeures du réseau.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Graphique montrant le nombre moyen de blobs par bloc et l'augmentation des cibles avec les mises à jour](./average-blob-count-per-block.webp)
 
 Source du graphique : [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
