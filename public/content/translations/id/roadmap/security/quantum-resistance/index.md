@@ -54,7 +54,7 @@ Sifat agregasi yang membuat BLS efisien (menggabungkan ratusan ribu tanda tangan
 
 ### 2. Ketersediaan data: Komitmen KZG {#data-availability-kzg}
 
-**Fungsinya**: Komitmen polinomial KZG memastikan bahwa data (terutama data [blob](/glossary/#blob) dari rollup) tersedia di jaringan tanpa mewajibkan setiap node untuk mengunduh semuanya.
+**Fungsinya**: Komitmen polinomial KZG memastikan bahwa data (terutama data [blob](/glossary/#proto-danksharding) dari rollup) tersedia di jaringan tanpa mewajibkan setiap node untuk mengunduh semuanya.
 
 **Mengapa ini rentan**: Komitmen KZG bergantung pada pemasangan kurva eliptik, struktur matematika yang sama yang dapat diserang oleh komputer kuantum.
 
@@ -80,7 +80,7 @@ Ini adalah pendekatan yang pragmatis. Pengguna dan dompet yang menginginkan perl
 
 ### 4. Bukti tanpa pengetahuan (ZKP) lapisan aplikasi {#zk-proofs}
 
-**Fungsinya**: Sistem bukti digunakan oleh rollup lapisan 2 (l2) untuk memverifikasi komputasi tanpa mengeksekusinya kembali, dan, di mana sebuah aplikasi mengimplementasikan properti zero-knowledge, untuk membuktikan pernyataan tanpa mengungkapkan input privat di baliknya.
+**Fungsinya**: Sistem bukti digunakan oleh rollup lapisan 2 (L2) untuk memverifikasi komputasi tanpa mengeksekusinya kembali, dan, di mana sebuah aplikasi mengimplementasikan properti zero-knowledge, untuk membuktikan pernyataan tanpa mengungkapkan input privat di baliknya.
 
 **Mengapa ini rentan**: Banyak sistem ZKP populer (SNARK yang menggunakan pemasangan kurva eliptik) bergantung pada asumsi yang rentan terhadap kuantum.
 

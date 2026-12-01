@@ -54,7 +54,7 @@ La proprietà di aggregazione che rende BLS efficiente (combinare centinaia di m
 
 ### 2. Disponibilità dei dati: commitment KZG {#data-availability-kzg}
 
-**Cosa fa**: I commitment polinomiali KZG garantiscono che i dati (in particolare i dati [blob](/glossary/#blob) dai rollup) siano disponibili sulla rete senza richiedere a ogni nodo di scaricarli tutti.
+**Cosa fa**: I commitment polinomiali KZG garantiscono che i dati (in particolare i dati [blob](/glossary/#proto-danksharding) dai rollup) siano disponibili sulla rete senza richiedere a ogni nodo di scaricarli tutti.
 
 **Perché è vulnerabile**: I commitment KZG si basano su accoppiamenti di curve ellittiche, la stessa struttura matematica che i computer quantistici possono attaccare.
 

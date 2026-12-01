@@ -53,7 +53,7 @@ Yalnızca blob parametreli çatallanmalar, gaz limiti gibi diğer yapılandırma
 
 Blob'lar Dencun güncellemesinde ağa ilk eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı ve Fusaka'dan sonra, artık bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Blok başına ortalama blob sayısını ve güncellemelerle artan hedefleri gösteren grafik](./average-blob-count-per-block.webp)
 
 Grafik kaynağı: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

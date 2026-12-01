@@ -15,7 +15,7 @@ Peningkatan Glamsterdam hanyalah satu langkah dalam tujuan pengembangan jangka p
 
 Peningkatan Glamsterdam [Ethereum](/) yang akan datang dirancang untuk membuka jalan bagi generasi penskalaan berikutnya. Glamsterdam dinamai dari kombinasi "Amsterdam" (peningkatan lapisan eksekusi, dinamai dari lokasi Devconnect sebelumnya) dan "Gloas" (peningkatan lapisan konsensus, dinamai dari sebuah bintang).
 
-Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan lapisan 1 (l1) dengan mengatur ulang bagaimana jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, secara fundamental memperbarui bagaimana Ethereum membuat dan memverifikasi blok.
+Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan lapisan 1 (L1) dengan mengatur ulang bagaimana jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, secara fundamental memperbarui bagaimana Ethereum membuat dan memverifikasi blok.
 
 Sementara Fusaka berfokus pada penyempurnaan mendasar, Glamsterdam memajukan tujuan "Skalakan L1" dan "Skalakan Blob" dengan mengabadikan pemisahan tugas di antara berbagai peserta jaringan, dan memperkenalkan cara yang lebih efisien untuk menangani data guna mempersiapkan [state](/glossary/#state) untuk paralelisasi laju pemrosesan tinggi.
 
@@ -45,14 +45,14 @@ Singkatnya, Glamsterdam akan memperkenalkan perubahan struktural untuk memastika
 
 ## Skalakan L1 & pemrosesan paralel {#scale-l1}
 
-Penskalaan lapisan 1 (l1) yang bermakna memerlukan peralihan dari asumsi kepercayaan di luar protokol dan kendala eksekusi serial. Glamsterdam mengatasi hal ini dengan mengabadikan pemisahan tugas pembangunan blok tertentu dan memperkenalkan struktur data baru yang memungkinkan jaringan bersiap untuk pemrosesan paralel.
+Penskalaan lapisan 1 (L1) yang bermakna memerlukan peralihan dari asumsi kepercayaan di luar protokol dan kendala eksekusi serial. Glamsterdam mengatasi hal ini dengan mengabadikan pemisahan tugas pembangunan blok tertentu dan memperkenalkan struktur data baru yang memungkinkan jaringan bersiap untuk pemrosesan paralel.
 
 ### Sorotan Utama: Pemisahan Pengusul-Pembangun yang Diabadikan (ePBS) {#epbs}
 
 <EipTag upgrade="glamsterdam" id={7732} />
 
 - Menghapus asumsi kepercayaan di luar protokol dan ketergantungan pada relai pihak ketiga
-- Mendukung penskalaan lapisan 1 (l1) dengan memungkinkan muatan yang jauh lebih besar melalui jendela penyebaran yang diperpanjang
+- Mendukung penskalaan lapisan 1 (L1) dengan memungkinkan muatan yang jauh lebih besar melalui jendela penyebaran yang diperpanjang
 - Memperkenalkan pembayaran pembangun tanpa kepercayaan secara langsung ke dalam protokol 
 - Mewajibkan pembaruan arsitektur untuk pool staking guna memungkinkan pemantauan tanpa kepercayaan, meskipun pengalaman pengguna staking secara keseluruhan ditingkatkan oleh proses pemilihan pembangun yang disempurnakan
 
@@ -70,7 +70,7 @@ Untuk mengatasi hambatan "jalur panas", ePBS juga memperkenalkan Komite Ketepata
 
 Memisahkan peran pengusul dan pembangun pada tingkat protokol memperluas jendela penyebaran (atau waktu yang tersedia untuk menyebarkan data ke seluruh jaringan) dari 2 detik menjadi sekitar 9 detik.
 
-Dengan mengganti middleware dan relai di luar protokol dengan mekanika di dalam protokol, ePBS mengurangi ketergantungan kepercayaan dan memungkinkan Ethereum untuk memproses jumlah data yang jauh lebih besar secara aman (seperti lebih banyak blob untuk [lapisan 2 (l2)](/glossary/#layer-2)) tanpa membebani jaringan.
+Dengan mengganti middleware dan relai di luar protokol dengan mekanika di dalam protokol, ePBS mengurangi ketergantungan kepercayaan dan memungkinkan Ethereum untuk memproses jumlah data yang jauh lebih besar secara aman (seperti lebih banyak blob untuk [lapisan 2 (L2)](/glossary/#layer-2)) tanpa membebani jaringan.
 
 **Sumber daya**: [Spesifikasi teknis EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)
 
@@ -195,20 +195,19 @@ Karena stake dapat bergerak masuk dan keluar dari jaringan lebih cepat, perubaha
 
 Peningkatan Glamsterdam Ethereum bertujuan untuk meningkatkan pengalaman pengguna, meningkatkan kemampuan penemuan data, dan menangani ukuran pesan yang meningkat untuk mencegah kegagalan sinkronisasi. Hal ini memudahkan untuk melacak apa yang terjadi onchain sambil mencegah gangguan teknis seiring dengan penskalaan jaringan.
 
-### Kurangi biaya gas transaksi intrinsik {#reduce-intrinsic-transaction-gas-costs}
+### Gas transaksi intrinsik berbasis sumber daya {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Menurunkan biaya dasar untuk transaksi, mengurangi biaya keseluruhan dari pembayaran ETH asli yang sederhana
-- Membuat transfer yang lebih kecil menjadi lebih terjangkau, meningkatkan kelayakan Ethereum sebagai alat tukar rutin
+- Membagi biaya dasar tetap dari setiap transaksi menjadi biaya terpisah untuk pekerjaan yang sebenarnya disebabkan oleh transaksi tersebut
+- Mempertahankan transfer ETH standar antara akun yang ada pada 21.000 gas
+- Membuat transfer yang membuat akun baru membayar untuk akun tersebut, menaikkan biayanya menjadi sekitar 204.600 gas
 
-Semua transaksi Ethereum memiliki biaya gas dasar tetap saat ini, terlepas dari seberapa sederhana atau kompleksnya untuk diproses. **Kurangi gas transaksi intrinsik (atau EIP-2780)** mengusulkan pengurangan biaya dasar tersebut untuk membuat transfer ETH standar antara akun yang ada hingga **71% lebih murah**.
+Saat ini setiap transaksi Ethereum membayar biaya dasar tetap yang sama sebesar 21.000 gas, baik itu pembayaran sederhana atau membuat akun baru yang harus disimpan oleh setiap node selamanya. **Gas transaksi intrinsik berbasis sumber daya (atau EIP-2780)** memecah biaya tetap tersebut menjadi bagian-bagiannya: memverifikasi tanda tangan pengirim dan memperbarui akun mereka, mengakses penerima, dan menulis saldo baru penerima. Untuk transfer ETH ke akun yang ada, ini masih berjumlah 21.000 gas, sehingga pembayaran sehari-hari biayanya sama seperti sebelumnya.
 
-Kurangi gas transaksi intrinsik bekerja dengan merinci biaya transaksi untuk hanya mencerminkan pekerjaan dasar dan esensial yang benar-benar dilakukan oleh komputer yang menjalankan jaringan, seperti memverifikasi tanda tangan digital dan memperbarui saldo. Karena pembayaran ETH dasar tidak mengeksekusi kode kompleks atau membawa data ekstra, proposal ini akan mengurangi biayanya agar sesuai dengan jejaknya yang ringan.
+Perbedaannya ada pada transfer yang membuat akun baru. Mengirim ETH ke alamat yang belum pernah menyimpan apa pun menambahkan catatan baru permanen ke state Ethereum. Di bawah EIP-2780, transfer tersebut juga membayar [biaya pembuatan state](#state-creation-gas-cost-increase) yang ditetapkan oleh EIP-8037, saat ini 183.600 gas, dengan total sekitar 204.600 gas, kira-kira sepuluh kali lipat dari transfer standar. Biaya tersebut mengikuti biaya per byte state EIP-8037, sehingga dapat berubah jika harga tersebut diperbarui.
 
-Proposal ini memperkenalkan pengecualian untuk membuat akun baru guna menjaga agar biaya yang lebih rendah tidak membebani state jaringan. Jika transfer mengirimkan ETH ke alamat kosong yang tidak ada, jaringan harus membuat catatan baru permanen untuknya. Biaya tambahan gas ditambahkan untuk pembuatan akun tersebut guna membantu menutupi beban penyimpanan jangka panjangnya.
-
-Secara bersama-sama, EIP-2780 bertujuan untuk membuat transfer sehari-hari antara akun yang ada menjadi lebih terjangkau sambil memastikan jaringan tetap terlindungi dari pembengkakan basis data dengan menetapkan harga pertumbuhan state yang sebenarnya secara akurat.
+**Apa artinya ini bagi dompet dan aplikasi**: biaya akun baru diterapkan setelah transaksi diterima, bukan dalam pemeriksaan yang memutuskan apakah itu valid. Transfer ke alamat baru yang dikirim dengan gas yang terlalu sedikit masih disertakan dalam blok, tetapi tidak ada ETH yang berpindah dan pengirim kehilangan biayanya. Dompet, bursa, dan aplikasi yang menggunakan batas gas tetap seperti 21.000, atau berasumsi bahwa transfer yang ditambang selalu berhasil, perlu memperkirakan gas untuk setiap transfer sebagai gantinya.
 
 **Sumber daya**: [Spesifikasi teknis EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -217,12 +216,12 @@ Secara bersama-sama, EIP-2780 bertujuan untuk membuat transfer sehari-hari antar
 <EipTag upgrade="glamsterdam" id={7997} />
 
 - Memberi pengembang cara asli untuk menyebarkan aplikasi dan dompet kontrak pintar ke alamat yang sama persis di berbagai rantai
-- Memungkinkan pengguna untuk memiliki alamat dompet pintar yang sama di beberapa jaringan lapisan 2 (l2), mengurangi beban kognitif, mengurangi kebingungan, dan mengurangi risiko kehilangan dana yang tidak disengaja
+- Memungkinkan pengguna untuk memiliki alamat dompet pintar yang sama di beberapa jaringan lapisan 2 (L2), mengurangi beban kognitif, mengurangi kebingungan, dan mengurangi risiko kehilangan dana yang tidak disengaja
 - Menggantikan solusi sementara yang saat ini digunakan pengembang untuk mencapai paritas ini, membuatnya lebih mudah dan lebih aman untuk membangun dompet dan aplikasi multi-rantai
 
 Jika pengguna memiliki dompet kontrak pintar saat ini dengan akun di beberapa rantai yang kompatibel dengan Mesin Virtual Ethereum (EVM), mereka sering kali berakhir dengan alamat yang sama sekali berbeda di jaringan yang berbeda. Hal ini tidak hanya membingungkan, tetapi dapat menyebabkan kehilangan dana yang tidak disengaja.
 
-**Prapenerapan Pabrik Deterministik (atau EIP-7997)** memberi pengembang cara bawaan asli untuk menyebarkan aplikasi terdesentralisasi dan dompet kontrak pintar mereka ke alamat yang sama persis di berbagai rantai EVM, termasuk Mainnet Ethereum, jaringan lapisan 2 (l2), dan banyak lagi. Jika diadopsi, hal ini akan memungkinkan pengguna untuk memiliki alamat yang sama persis di setiap rantai yang berpartisipasi, secara signifikan mengurangi beban kognitif dan potensi kesalahan pengguna.
+**Prapenerapan Pabrik Deterministik (atau EIP-7997)** memberi pengembang cara bawaan asli untuk menyebarkan aplikasi terdesentralisasi dan dompet kontrak pintar mereka ke alamat yang sama persis di berbagai rantai EVM, termasuk Mainnet Ethereum, jaringan lapisan 2 (L2), dan banyak lagi. Jika diadopsi, hal ini akan memungkinkan pengguna untuk memiliki alamat yang sama persis di setiap rantai yang berpartisipasi, secara signifikan mengurangi beban kognitif dan potensi kesalahan pengguna.
 
 Prapenerapan Pabrik Deterministik bekerja dengan menempatkan program pabrik khusus yang minimal secara permanen di lokasi yang identik (khususnya, alamat 0x12) di setiap rantai yang kompatibel dengan EVM yang berpartisipasi. Tujuannya adalah untuk menyediakan kontrak pabrik standar universal yang dapat diadopsi oleh jaringan apa pun yang kompatibel dengan EVM; selama rantai EVM berpartisipasi dan mengadopsi standar ini, pengembang akan dapat menggunakannya untuk menyebarkan kontrak pintar mereka ke alamat yang sama persis di jaringan tersebut.
 
@@ -290,13 +289,13 @@ Untuk memvalidasi penyiapan Anda sebelum Glamsterdam diaktifkan di Mainnet, Anda
 
 ### Peningkatan apa yang akan disertakan Glamsterdam untuk penskalaan L1? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
-Fitur utamanya adalah ePBS (EIP-7732), yang memisahkan tugas berat memvalidasi transaksi jaringan dari tugas mencapai konsensus. Hal ini memperluas jendela penyebaran data dari 2 detik menjadi sekitar 9 detik, membuka blokir kemampuan Ethereum untuk menangani laju pemrosesan transaksi yang jauh lebih tinggi secara aman dan mengakomodasi lebih banyak blob data untuk jaringan lapisan 2 (l2).
+Fitur utamanya adalah ePBS (EIP-7732), yang memisahkan tugas berat memvalidasi transaksi jaringan dari tugas mencapai konsensus. Hal ini memperluas jendela penyebaran data dari 2 detik menjadi sekitar 9 detik, membuka blokir kemampuan Ethereum untuk menangani laju pemrosesan transaksi yang jauh lebih tinggi secara aman dan mengakomodasi lebih banyak blob data untuk jaringan lapisan 2 (L2).
 
 ### Apakah Glamsterdam akan menurunkan biaya di Ethereum (lapisan 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Ya, Glamsterdam kemungkinan besar akan mengurangi biaya untuk pengguna sehari-hari! Kurangi gas transaksi intrinsik (atau EIP-2780) mengurangi biaya dasar untuk mengirim ETH, membuat ETH jauh lebih murah untuk digunakan pada pembayaran sehari-hari.
+Tidak secara langsung. Di bawah [gas transaksi intrinsik berbasis sumber daya (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), transfer ETH standar antara akun yang ada masih membutuhkan biaya 21.000 gas. Tindakan yang membuat state baru, seperti mengirim ETH ke alamat yang benar-benar baru, menjadi lebih mahal, karena sekarang mereka membayar untuk data permanen yang mereka tambahkan.
 
-Selain itu, untuk keberlanjutan jangka panjang, Glamsterdam memperkenalkan Daftar Akses Tingkat Blok (BAL). Hal ini memungkinkan pemrosesan paralel dan mempersiapkan lapisan 1 (l1) untuk menangani batas gas keseluruhan yang lebih tinggi secara aman di masa mendatang, yang kemungkinan akan mengurangi biaya gas per transaksi seiring dengan pertumbuhan kapasitas.
+Dalam jangka panjang, Glamsterdam memperkenalkan Daftar Akses Tingkat Blok (BAL). Hal ini memungkinkan pemrosesan paralel dan mempersiapkan L1 untuk menangani batas gas keseluruhan yang lebih tinggi secara aman di masa mendatang, yang kemungkinan akan mengurangi biaya gas per transaksi seiring dengan bertambahnya kapasitas.
 
 ### Apakah akan ada perubahan pada kontrak pintar saya yang ada pasca-Glamsterdam? {#will-my-smart-contracts-change}
 

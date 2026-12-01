@@ -29,7 +29,7 @@ incomplete: true
 
 ### 缩短开发周期 {#shorter-development-cycle}
 
-可组合性减少了开发者在创建 [dapp](/apps/#what-are-dapps) 时必须做的工作。[正如 Naval Ravikant 所说：](https://twitter.com/naval/status/1444366754650656770)“开源意味着每个问题只需解决一次。”
+可组合性减少了开发者在创建 [dapp](/what-are-apps/) 时必须做的工作。[正如 Naval Ravikant 所说：](https://twitter.com/naval/status/1444366754650656770)“开源意味着每个问题只需解决一次。”
 
 如果有一个智能合约解决了一个问题，其他开发者就可以重用它，这样他们就不必解决同样的问题。通过这种方式，开发者可以利用现有的软件库并添加额外的功能来创建新的 dapp。
 
@@ -62,10 +62,6 @@ incomplete: true
 ### 身份管理 {#identity-management}
 
 你无需构建自定义身份验证系统或依赖中心化提供商，而是可以集成去中心化身份 (DID) 工具来管理用户的身份验证。一个例子是 [SpruceID](https://www.spruceid.com/)，这是一个开源工具包，提供“使用以太坊登录”功能，让用户可以使用以太坊钱包验证身份。
-
-## 相关教程 {#related-tutorials}
-
-- [使用 create-eth-app 启动你的 dapp 前端开发](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– 概述如何使用 create-eth-app 开箱即用地创建带有流行智能合约的应用。_
 
 ## 延伸阅读 {#further-reading}
 

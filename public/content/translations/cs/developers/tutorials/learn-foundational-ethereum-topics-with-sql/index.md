@@ -69,13 +69,13 @@ To přinese stejné informace, jaké jsou uvedeny na stránce transakcí Ethersc
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Snímek obrazovky průzkumníka transakcí Etherscan](./etherscan_view.png)
 
 [Stránka kontraktu EF na Blockscoutu.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Snímek obrazovky řídicího panelu dotazů Dune](./dune_view.png)
 
 Nástěnku (dashboard) najdete [zde](https://dune.com/paulapivat/Learn-Ethereum). Kliknutím na tabulku zobrazíte dotaz (viz také výše).
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 Zde je výstup SQL na Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Snímek obrazovky seznamu transakcí Etherea](./list_of_txn.png)
 
 Přidání tohoto jediného bloku do řetězce změní stav virtuálního stroje Etherea ([EVM](/developers/docs/evm/)). Najednou jsou ověřeny desítky, někdy i stovky transakcí. V tomto konkrétním případě bylo zahrnuto 222 transakcí.
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 U bloku 12396854 bylo z celkových 222 transakcí úspěšně ověřeno 204:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Snímek obrazovky úspěšné transakce Etherea](./successful_txn.png)
 
 Požadavky na transakce se objevují desítkykrát za sekundu, ale bloky se přidávají pouze periodicky ([zdroj](/developers/docs/blocks/)). V rámci důkazu prací (PoW) byl blok vytěžen v průměru každých 13 až 15 sekund, s velkými odchylkami. Od [Merge](/roadmap/merge/) v září 2022 rozděluje důkaz podílem (PoS) čas na 12sekundové sloty a každý slot může mít maximálně jeden blok.
 
@@ -176,11 +176,11 @@ Dnes tedy může být maximálně 86400 / 12 = 7200 bloků za den. V praxi je ji
 
 Graf pro vyprodukované bloky Etherea za den (2016 - 2021) je:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Graf znázorňující denní produkci bloků Etherea](./daily_blocks.png)
 
 Průměrný počet denně vyprodukovaných bloků za toto časové období je ~5 874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Graf znázorňující denní produkci bloků Etherea](./avg_daily_blocks.png)
 
 Dotazy jsou:
 
@@ -224,7 +224,7 @@ Bloky mají omezenou velikost. Každý blok má limit plynu a od [EIP-1559](/dev
 
 Jedním ze způsobů, jak si představit limit plynu bloku, je uvažovat o něm jako o **nabídce** dostupného prostoru v bloku, do kterého lze dávkovat transakce. Limit plynu bloku lze dotazovat a vizualizovat od roku 2016 do současnosti:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Graf znázorňující průměrný limit plynu Etherea v čase](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 Pak je tu skutečný gas denně spotřebovaný na zaplacení výpočtů provedených na řetězci Etherea (tj. odeslání transakce, volání chytrého kontraktu, ražení nezaměnitelného tokenu (NFT)). To představuje **poptávku** po dostupném prostoru v blocích Etherea:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Graf znázorňující denní spotřebu gasu Etherea](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ Ceny gasu proto můžeme chápat jako funkci poptávky po prostoru v blocích Et
 
 Nakonec bychom mohli chtít dotazovat průměrné denní ceny gasu pro řetězec Etherea, nicméně to by vedlo k obzvláště dlouhé době dotazu, takže náš dotaz vyfiltrujeme na průměrné množství gasu zaplaceného za transakci Nadací Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Graf znázorňující denní spotřebu gasu Nadace Ethereum](./ef_daily_gas.png)
 
 Můžeme vidět ceny gasu zaplacené za všechny transakce provedené na adresu Nadace Ethereum v průběhu let. Zde je dotaz:
 

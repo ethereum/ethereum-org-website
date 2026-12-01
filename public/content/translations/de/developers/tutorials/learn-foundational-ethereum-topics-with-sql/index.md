@@ -69,13 +69,13 @@ Dies liefert dieselben Informationen, die auf der Transaktionsseite von Ethersca
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Screenshot der Etherscan-Transaktions-Explorer-Ansicht](./etherscan_view.png)
 
 [Die Vertragsseite der EF auf Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Screenshot eines Dune-Abfrage-Dashboards](./dune_view.png)
 
 Sie finden das Dashboard [hier](https://dune.com/paulapivat/Learn-Ethereum). Klicken Sie auf die Tabelle, um die Abfrage zu sehen (siehe auch oben).
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 Hier ist die SQL-Ausgabe auf Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Screenshot einer Liste von Ethereum-Transaktionen](./list_of_txn.png)
 
 Das Hinzufügen dieses einzelnen Blocks zur Chain ändert den Zustand der Virtuellen Ethereum-Maschine ([EVM](/developers/docs/evm/)). Dutzende, manchmal Hunderte von Transaktionen werden auf einmal verifiziert. In diesem speziellen Fall waren 222 Transaktionen enthalten.
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 Für Block 12396854 wurden von insgesamt 222 Transaktionen 204 erfolgreich verifiziert:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Screenshot einer erfolgreichen Ethereum-Transaktion](./successful_txn.png)
 
 Transaktionsanfragen treten dutzende Male pro Sekunde auf, aber Blöcke werden nur periodisch hinzugefügt ([Quelle](/developers/docs/blocks/)). Unter Proof-of-Work wurde im Durchschnitt alle 13 bis 15 Sekunden ein Block gemint, mit großer Variation. Seit [dem Merge](/roadmap/merge/) im September 2022 unterteilt Proof-of-Stake die Zeit in 12-Sekunden-Slots, und jeder Slot kann höchstens einen Block haben.
 
@@ -176,11 +176,11 @@ Heute kann es also höchstens 86400 / 12 = 7200 Blöcke pro Tag geben. In der Pr
 
 Das Diagramm für die pro Tag produzierten Ethereum-Blöcke (2016 - 2021) lautet:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Diagramm, das die tägliche Ethereum-Blockproduktion zeigt](./daily_blocks.png)
 
 Die durchschnittliche Anzahl der täglich produzierten Blöcke in diesem Zeitraum beträgt ~5.874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Diagramm, das die tägliche Ethereum-Blockproduktion zeigt](./avg_daily_blocks.png)
 
 Die Abfragen lauten:
 
@@ -224,7 +224,7 @@ Blöcke sind in ihrer Größe begrenzt. Jeder Block hat ein Gaslimit, und seit [
 
 Eine Möglichkeit, das Block-Gaslimit zu konzeptualisieren, besteht darin, es als das **Angebot** an verfügbarem Blockplatz zu betrachten, in dem Transaktionen gebündelt werden können. Das Block-Gaslimit kann von 2016 bis heute abgefragt und visualisiert werden:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Diagramm, das das durchschnittliche Ethereum-Gaslimit im Zeitverlauf zeigt](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 Dann gibt es das tatsächliche Gas, das täglich verwendet wird, um für Berechnungen auf der Ethereum-Chain zu bezahlen (z. B. das Senden einer Transaktion, das Aufrufen eines Smart Contracts, das Prägen eines Nicht-fungiblen Tokens (NFT)). Dies ist die **Nachfrage** nach verfügbarem Ethereum-Blockplatz:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Diagramm, das das täglich verbrauchte Ethereum-Gas zeigt](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ Daher können wir Gaspreise als eine Funktion der Nachfrage nach Ethereum-Blockp
 
 Schließlich möchten wir vielleicht die durchschnittlichen täglichen Gaspreise für die Ethereum-Chain abfragen. Dies würde jedoch zu einer besonders langen Abfragezeit führen, weshalb wir unsere Abfrage auf die durchschnittliche Gasmenge filtern, die pro Transaktion von der Ethereum Foundation bezahlt wird.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Diagramm, das den täglichen Gasverbrauch der Ethereum Foundation zeigt](./ef_daily_gas.png)
 
 Wir können die Gaspreise sehen, die im Laufe der Jahre für alle Transaktionen an die Adresse der Ethereum Foundation gezahlt wurden. Hier ist die Abfrage:
 

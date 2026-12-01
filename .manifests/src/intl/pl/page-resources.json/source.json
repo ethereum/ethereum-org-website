@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-resources.json",
-  "generatedAt": "2026-11-27T09:54:13.154Z",
-  "rootHash": "e8bf341c0179",
+  "generatedAt": "2026-12-01T04:25:27.323Z",
+  "rootHash": "98b99eb040cb",
   "tree": {
-    "contentHash": "995478615ee7",
-    "anchorHash": "50c7c3a9f4e8",
+    "contentHash": "1d9944f0d68e",
+    "anchorHash": "cb1d241d4cfa",
     "children": {
       "page-resources-network-title": {
         "contentHash": "1b32d67cd02d",
@@ -199,10 +199,6 @@
         "contentHash": "a55a2375c7db",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-roadmap-ethroadmap-description": {
-        "contentHash": "6d29d31d727d",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-roadmap-forkcast-description": {
         "contentHash": "ae00a7e4d849",
         "anchorHash": "e3b0c44298fc"
@@ -263,10 +259,6 @@
         "contentHash": "8ad1bc112fdd",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-network-resilience-neutralitywatch-description": {
-        "contentHash": "8cb24a4f542b",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-network-resilience-sunshine-description": {
         "contentHash": "9167f84c35a5",
         "anchorHash": "e3b0c44298fc"
@@ -319,10 +311,6 @@
         "contentHash": "e7fd629133a1",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-wallets-wallet-beat-description": {
-        "contentHash": "526d5c3e135a",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-wallets-bundlebear-description": {
         "contentHash": "dfbf926bedf1",
         "anchorHash": "e3b0c44298fc"
@@ -351,10 +339,6 @@
         "contentHash": "f2845b922706",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-resources-mempool-mempool-description": {
-        "contentHash": "a74751df3485",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-resources-mempool-mempoolpics-description": {
         "contentHash": "c84789d03fb3",
         "anchorHash": "e3b0c44298fc"
@@ -365,10 +349,6 @@
       },
       "page-resources-meta-description": {
         "contentHash": "f7b8e45ffd3e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-resources-hero-title": {
-        "contentHash": "e89b30aa1dc3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-resources-hero-header": {
@@ -461,7 +441,6 @@
       "page-resources-adoption-reserves-description",
       "page-resources-roadmap-title",
       "page-resources-roadmap-metric-label",
-      "page-resources-roadmap-ethroadmap-description",
       "page-resources-roadmap-forkcast-description",
       "page-resources-roadmap-eipsinsight-description",
       "page-resources-blobs-title",
@@ -477,7 +456,6 @@
       "page-resources-nodes-pectrified-description",
       "page-resources-nodes-validatorqueue-description",
       "page-resources-network-resilience-title",
-      "page-resources-network-resilience-neutralitywatch-description",
       "page-resources-network-resilience-sunshine-description",
       "page-resources-network-resilience-clientdiversity-description",
       "page-resources-network-resilience-supermajority-description",
@@ -491,7 +469,6 @@
       "page-resources-mev-mevboost-description",
       "page-resources-mev-mevwatch-description",
       "page-resources-wallets-title",
-      "page-resources-wallets-wallet-beat-description",
       "page-resources-wallets-bundlebear-description",
       "page-resources-wallets-jiffyscan-description",
       "page-resources-wallets-erc4337-description",
@@ -499,11 +476,9 @@
       "page-resources-zk-adoption-ethproofs-description",
       "page-resources-zk-adoption-l2beat-description",
       "page-resources-mempool-title",
-      "page-resources-mempool-mempool-description",
       "page-resources-mempool-mempoolpics-description",
       "page-resources-meta-title",
       "page-resources-meta-description",
-      "page-resources-hero-title",
       "page-resources-hero-header",
       "page-resources-hero-description",
       "page-resources-find-more",
@@ -516,5 +491,5 @@
       "page-resources-share-feedback"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

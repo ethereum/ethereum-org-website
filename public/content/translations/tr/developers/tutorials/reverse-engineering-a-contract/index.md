@@ -20,7 +20,7 @@ Bu makaleyi anlayabilmek için EVM'nin temellerini zaten biliyor olmalı ve EVM 
 
 Sözleşme için Etherscan'e gidip **Sözleşme** sekmesine ve ardından **İşlem Kodları Görünümüne Geç**'e tıklayarak işlem kodlarını alabilirsiniz. Her satırda bir işlem kodu olan bir görünüm elde edersiniz.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Etherscan'den İşlem Kodu Görünümü](opcode-view.png)
 
 Ancak atlamaları anlayabilmek için her bir işlem kodunun kodun neresinde bulunduğunu bilmeniz gerekir. Bunu yapmanın bir yolu, bir Google E-Tablosu açmak ve işlem kodlarını C sütununa yapıştırmaktır. [Önceden hazırlanmış bu e-tablonun bir kopyasını oluşturarak aşağıdaki adımları atlayabilirsiniz](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Ancak diğer tüm işlevlerin Storage[3]'teki sözleşme tarafından sağlandı�
 
 Bir [sözleşmeye baktığımızda](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) onu oluşturan işlemi de görebiliriz.
 
-![Click the create transaction](create-tx.png)
+![Oluşturma işlemine tıklayın](create-tx.png)
 
 Bu işleme ve ardından **Durum** sekmesine tıklarsak, parametrelerin başlangıç değerlerini görebiliriz. Özellikle, Storage[3]'ün [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761) içerdiğini görebiliriz. Bu sözleşme eksik işlevselliği içeriyor olmalıdır. İncelediğimiz sözleşme için kullandığımız aynı araçları kullanarak onu anlayabiliriz.
 
@@ -720,7 +720,7 @@ Yani sözleşmeler `_param2` adresine ETH göndermeye çalışıyor gibi görün
 
 İşlevin sonunda bir günlük girdisinin oluşturulduğunu görüyoruz. [Oluşturulan günlük girdilerine bakın](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) ve `0xdbd5...` ile başlayan konuyu filtreleyin. [Böyle bir girdi oluşturan işlemlerden birine tıklarsak](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), bunun gerçekten de bir talep gibi göründüğünü anlarız - hesap, tersine mühendislik yaptığımız sözleşmeye bir mesaj gönderdi ve karşılığında ETH aldı.
 
-![A claim transaction](claim-tx.png)
+![Bir talep işlemi](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

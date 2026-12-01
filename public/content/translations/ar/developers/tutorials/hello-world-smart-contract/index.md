@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  انتقل إلى صفحة "Create new app" (إنشاء تطبيق جديد) في لوحة تحكم Alchemy الخاصة بك عن طريق تحديد "Select an app" (تحديد تطبيق) في شريط التنقل والنقر على "Create new app"
 
-![Hello world create app](./hello-world-create-app.png)
+![إنشاء تطبيق Hello world](./hello-world-create-app.png)
 
 2. قم بتسمية تطبيقك "Hello World"، وقدم وصفًا قصيرًا، واختر حالة استخدام، على سبيل المثال، "Infra & Tooling". بعد ذلك، ابحث عن "Ethereum" وحدد الشبكة.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![عرض إنشاء تطبيق Hello world](./create-app-view-hello-world.png)
 
 3. انقر على "Next" (التالي) للمتابعة، ثم "Create app" (إنشاء تطبيق) وهذا كل شيء! يجب أن يظهر تطبيقك في القائمة المنسدلة لشريط التنقل، مع توفر مفتاح API للنسخ.
 

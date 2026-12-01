@@ -79,7 +79,7 @@ Mustahil untuk menghentikan penipu sepenuhnya, tetapi kita dapat membuat mereka 
 
 ### Phishing iklan Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing tautan Twitter](./twitterPhishingScam.png)
 
 Ada metode untuk memalsukan fitur pratinjau tautan Twitter (juga dikenal sebagai X) (unfurling) untuk berpotensi menipu pengguna agar berpikir bahwa mereka mengunjungi situs web yang sah. Teknik ini mengeksploitasi mekanisme Twitter untuk menghasilkan pratinjau URL yang dibagikan dalam tweet, dan menampilkan _dari ethereum.org_ misalnya (ditunjukkan di atas), padahal sebenarnya mereka dialihkan ke situs berbahaya.
 
@@ -97,7 +97,7 @@ Penipuan ini biasanya menetapkan waktu kesempatan yang terbatas untuk mengklaim 
 
 Versi tingkat tinggi dari hal ini terjadi pada Juli 2020, ketika akun Twitter selebritas dan organisasi terkemuka diretas. Peretas secara bersamaan memposting giveaway Bitcoin di akun yang diretas. Meskipun tweet yang menipu dengan cepat diketahui dan dihapus, para peretas masih berhasil lolos dengan 11 bitcoin (atau $500.000 pada September 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Penipuan di Twitter](./appleTwitterScam.png)
 
 ### Giveaway selebritas {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin paling sering digunakan dalam penipuan ini, tetapi banyak orang 
 
 **Giveaway selalu merupakan penipuan. Jika Anda mengirim dana Anda ke akun-akun ini, Anda akan kehilangannya selamanya.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Penipuan di YouTube](./youtubeScam.png)
 
 ### Penipuan dukungan {#support-scams}
 
@@ -115,7 +115,7 @@ Mata uang kripto adalah teknologi yang relatif muda dan sering disalahpahami. Pe
 
 Sebagian besar diskusi tentang Ethereum terjadi di Discord. Penipu dukungan umumnya akan menemukan target mereka dengan mencari pertanyaan dukungan di saluran discord publik dan kemudian mengirimkan pesan pribadi kepada penanya yang menawarkan dukungan. Dengan membangun kepercayaan, penipu dukungan mencoba menipu Anda agar mengungkapkan kunci privat Anda atau mengirim dana Anda ke dompet mereka.
 
-![A support scam on Discord](./discordScam.png)
+![Penipuan dukungan di Discord](./discordScam.png)
 
 Sebagai aturan umum, staf tidak akan pernah berkomunikasi dengan Anda melalui saluran pribadi yang tidak resmi. Beberapa hal sederhana yang perlu diingat saat berurusan dengan dukungan:
 
@@ -162,7 +162,7 @@ Para penipu ini sering menemukan target dengan menggunakan akun palsu di YouTube
 
 **Jangan memercayai orang asing di internet untuk berinvestasi atas nama Anda. Anda akan kehilangan kripto Anda.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Penipuan broker trading di YouTube](./brokerScam.png)
 
 ### Penipuan pool penambangan kripto {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Beberapa hal yang perlu diingat:
 
 ### Penipuan airdrop {#airdrop-scams}
 
-Penipuan airdrop melibatkan proyek penipuan yang melakukan airdrop aset (NFT, token) ke dompet Anda dan mengirim Anda ke situs web penipuan untuk mengklaim aset yang di-airdrop tersebut. Anda akan diminta untuk masuk dengan dompet Ethereum Anda dan "menyetujui" transaksi saat mencoba mengklaim. Transaksi ini membahayakan akun Anda dengan mengirimkan kunci publik dan privat Anda ke penipu. Bentuk alternatif dari penipuan ini mungkin meminta Anda mengonfirmasi transaksi yang mengirimkan dana ke akun penipu.
+Penipuan airdrop melibatkan proyek penipuan yang melakukan airdrop aset (NFT, token) ke dalam dompet Anda dan mengarahkan Anda ke situs web penipuan untuk mengklaim aset yang di-airdrop tersebut. Anda akan diminta untuk masuk dengan dompet Ethereum Anda dan "menyetujui" sebuah transaksi saat mencoba mengklaim. Tanda tangan tersebut tidak mengirimkan kunci privat Anda ke mana pun, tetapi dapat memberikan izin kepada penipu untuk memindahkan dana Anda: persetujuan token, "permit" yang ditandatangani, atau pendelegasian seluruh akun Anda (lihat di bawah). Bentuk alternatif dari penipuan ini mungkin meminta Anda mengonfirmasi transaksi yang mengirimkan dana ke akun penipu.
 
 [Lebih lanjut tentang penipuan airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Phishing pendelegasian (EIP-7702) {#delegation-phishing}
+
+Sejak [pembaruan Pectra](/roadmap/pectra/), sebuah akun Ethereum dapat mendelegasikan perilakunya ke kontrak pintar menggunakan EIP-7702. Dompet menggunakan ini untuk fitur seperti pemrosesan batch dan sponsor gas. Penipu juga menggunakannya. Seseorang yang sudah memiliki frasa pemulihan Anda dapat mendelegasikan akun Anda ke kontrak yang mengambil ETH apa pun yang dikirimkan kepadanya. Situs palsu mungkin mencoba membuat Anda menandatangani pendelegasian ke kontraknya sendiri. Dan dengan akun pintar yang diaktifkan, satu konfirmasi dapat menggabungkan beberapa persetujuan token sekaligus. Kontrak delegasi berbahaya berjalan setiap kali akun Anda dipanggil atau menerima ETH, sehingga dapat memindahkan ETH, token, dan NFT Anda.
+
+Pendelegasian tetap berlaku sampai Anda menghapusnya, dan beberapa ditandatangani untuk berfungsi di setiap jaringan yang mendukung EIP-7702.
+
+- Aplikasi seharusnya tidak meminta Anda untuk menandatangani pendelegasian, jadi situs web yang memintanya adalah tanda bahaya
+- Jika dompet Anda mengatakan bahwa sebuah permintaan akan mengubah kode akun Anda, berhentilah kecuali Anda sendiri yang memulainya
+
+[Cara memeriksa dan menghapus pendelegasian EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Phishing tanda tangan (permit) {#permit-phishing}
+
+Beberapa token memungkinkan Anda menyetujui pengeluaran dengan tanda tangan alih-alih transaksi. Ini disebut "permit" (ERC-2612), dan banyak aplikasi menggunakan kontrak bersama yang disebut Permit2 untuk melakukan hal yang sama pada hampir semua token. Karena tidak ada yang dikirim ke rantai blok saat Anda menandatangani, ini tidak memakan biaya dan terasa tidak berbahaya. Namun, siapa pun yang memegang tanda tangan tersebut dapat mengirimkannya dan menetapkan jatah pada token Anda. Tenggat waktu permit dapat ditetapkan sangat jauh di masa depan sehingga tidak pernah benar-benar kedaluwarsa.
+
+- Anggap setiap permintaan "tandatangani untuk mengklaim", "tandatangani untuk memverifikasi", atau "tandatangani untuk masuk" yang menyebutkan token, jumlah, atau pembelanja sebagai sebuah persetujuan
+- Baca apa yang ditampilkan dompet Anda sebelum menandatangani, terutama alamat pembelanja dan jumlahnya
+- Cabut persetujuan token yang tidak lagi Anda perlukan, termasuk persetujuan ke Permit2
+
+[Cara mencabut akses kontrak pintar ke dana kripto Anda](/guides/how-to-revoke-token-access/)
+
+### Peracunan alamat {#address-poisoning}
+
+Penipu membuat alamat yang dimulai dan diakhiri dengan karakter yang sama dengan alamat yang pernah Anda kirimi sebelumnya. Kemudian mereka membuat transfer yang melibatkan alamat tersebut muncul di riwayat Anda, terkadang transfer yang terlihat seperti Anda yang mengirimnya: transfer bernilai nol, jumlah "debu" yang sangat kecil, atau salinan palsu dari token asli. Nanti, saat Anda menyalin alamat dari riwayat Anda, Anda menyalin alamat mereka secara tidak sengaja dan mengirimkan dana Anda kepada mereka.
+
+- Jangan pernah menyalin alamat dari riwayat transaksi Anda
+- Simpan alamat yang sering Anda gunakan di buku alamat dompet Anda
+- Periksa seluruh alamat, bukan hanya beberapa karakter pertama dan terakhir
+- Kirim jumlah pengujian kecil terlebih dahulu untuk transaksi apa pun yang besar, konfirmasikan dengan penerima bahwa dana tersebut telah tiba, lalu tempelkan alamat itu lagi dari buku alamat Anda, bukan dari riwayat Anda
+
+[Lebih lanjut tentang peracunan alamat](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,13 +260,14 @@ Kata sandi kuat yang telah terungkap dalam pelanggaran data tidak lagi menjadi k
 
 Mengingat kata sandi yang kuat dan unik untuk setiap akun yang Anda miliki tidaklah ideal. Pengelola kata sandi menawarkan penyimpanan terenkripsi yang aman untuk semua kata sandi Anda yang dapat Anda akses melalui satu kata sandi utama yang kuat. Mereka juga menyarankan kata sandi yang kuat saat mendaftar untuk layanan baru, sehingga Anda tidak perlu membuatnya sendiri. Banyak pengelola kata sandi juga akan memberi tahu Anda jika Anda telah terlibat dalam pelanggaran data, memungkinkan Anda untuk mengubah kata sandi sebelum serangan berbahaya apa pun.
 
-![Example of using a password manager](./passwordManager.png)
+![Contoh penggunaan pengelola kata sandi](./passwordManager.png)
 
 #### Coba pengelola kata sandi: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Atau periksa [pengelola kata sandi yang direkomendasikan](https://www.privacytools.io/secure-password-manager) lainnya
 
 ### Gunakan Autentikasi Dua Faktor {#two-factor-authentication}

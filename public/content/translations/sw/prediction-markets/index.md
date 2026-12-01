@@ -13,6 +13,7 @@ buttons:
   - content: Gundua programu
     toId: find-a-prediction-market
     isSecondary: false
+description: "Masoko ya ubashiri ni nini? Jifunze jinsi masoko yanayotegemea Ethereum yanavyomruhusu mtu yeyote kufanya biashara kwa matokeo ya matukio ya ulimwengu halisi, na kwa nini uwezekano wake unaweza kuwa sahihi kiasi hicho."
 ---
 
 Masoko ya ubashiri huruhusu watu kununua na kuuza hisa kulingana na matokeo ya matukio ya baadaye. Bei ya hisa inaonyesha jinsi soko kwa ujumla linavyofikiri uwezekano wa matokeo hayo. Yalivutia hisia za wengi wakati wa uchaguzi wa Marekani wa 2024.

@@ -45,7 +45,7 @@ Setiap [blok](/developers/docs/blocks/) memiliki referensi ke blok yang mendahul
 
 <FeaturedText>Catatan: Ethereum secara teratur menggunakan <a href="https://wikipedia.org/wiki/Hash_function">fungsi hash</a> untuk menghasilkan nilai berukuran tetap ("hash"). Hash memainkan peran penting di Ethereum, tetapi untuk saat ini Anda dapat menganggapnya sebagai ID unik.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Diagram yang menggambarkan rantai blok termasuk data di dalam setiap blok](./blockchain-diagram.png)
 
 _Rantai blok pada dasarnya adalah daftar tertaut (linked list); setiap blok memiliki referensi ke blok sebelumnya._
 
@@ -63,7 +63,7 @@ Pengembang Python yang ingin berinteraksi dengan Ethereum kemungkinan besar akan
 
 [Klien Ethereum](/developers/docs/nodes-and-clients/) dapat dikonfigurasi agar dapat dijangkau oleh [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP, atau Websockets, sehingga Web3.py perlu mencerminkan konfigurasi ini. Web3.py menyebut opsi koneksi ini sebagai **penyedia (providers)**. Anda harus memilih salah satu dari tiga penyedia tersebut untuk menautkan instans Web3.py dengan node Anda.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Diagram yang menunjukkan bagaimana Web3.py menggunakan IPC untuk menghubungkan aplikasi Anda ke node Ethereum](./web3py-and-nodes.png)
 
 _Konfigurasikan node Ethereum dan Web3.py untuk berkomunikasi melalui protokol yang sama, mis., IPC dalam diagram ini._
 
@@ -166,7 +166,7 @@ Kita tidak akan menempuh jalur ini, tetapi contoh alur kerja lengkap menggunakan
 
 Meskipun ini adalah salah satu cara "nyata" untuk melakukannya, proses sinkronisasi memakan waktu berjam-jam dan tidak diperlukan jika Anda hanya menginginkan lingkungan pengembangan. Web3.py mengekspos penyedia keempat untuk tujuan ini, yaitu **EthereumTesterProvider**. Penyedia penguji ini menautkan ke node Ethereum yang disimulasikan dengan izin yang dilonggarkan dan mata uang palsu untuk dimainkan.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Diagram yang menunjukkan EthereumTesterProvider menghubungkan aplikasi Web3.py Anda ke node Ethereum yang disimulasikan](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider terhubung ke node yang disimulasikan dan berguna untuk lingkungan pengembangan yang cepat._
 

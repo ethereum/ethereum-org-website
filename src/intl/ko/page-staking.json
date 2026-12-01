@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "스테이킹 론치패드 방문하기",
   "comp-withdrawal-credentials-placeholder": "검증자 인덱스",
   "comp-withdrawal-credentials-verify": "{network}에서 확인하기",
-  "page-staking-withdrawals-when": "출시 완료!",
   "page-staking-image-alt": "스테이킹 론치패드의 코뿔소 마스코트 이미지입니다.",
   "page-staking-benefits-1-title": "보상 획득",
   "page-staking-benefits-1-description": "네트워크가 <a>합의</a>에 도달하도록 돕는 행동에 대해 보상이 주어집니다. 트랜잭션을 새로운 블록으로 적절히 일괄 처리하고 다른 검증자의 작업을 확인하는 소프트웨어를 실행하면 보상을 받게 됩니다. 이것이 체인을 안전하게 유지하는 방법이기 때문입니다.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "ETH 스테이킹 방법",
   "page-staking-toc-comparison-of-options": "스테이킹 옵션 비교",
   "page-staking-toc-further": "더 읽어보기",
-  "page-staking-dom-info-title": "이더리움 스테이킹",
   "page-staking-join-community": "스테이커 커뮤니티 참여하기",
   "page-staking-join-community-desc": "EthStaker는 누구나 이더리움 스테이킹에 대해 토론하고 배울 수 있는 커뮤니티입니다. 전 세계 수만 명의 회원들과 함께 조언과 지원을 얻고 스테이킹에 대한 모든 것을 이야기해 보세요.",
   "page-staking-meta-description": "이더리움 스테이킹 개요: 위험, 보상, 요구 사항 및 스테이킹을 할 수 있는 곳.",
   "page-staking-meta-title": "이더리움 스테이킹: 어떻게 작동하나요?",
-  "page-staking-withdrawals-important-notices": "중요 공지",
-  "page-staking-withdrawals-important-notices-desc": "인출은 아직 불가능합니다. 자세한 내용은 <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">이더2 머지 및 머지 이후 FAQ</a>를 읽어보세요.",
   "page-upgrades-merge-btn": "머지에 대해 더 알아보기",
-  "subscribe-to-ef-blog": "최신 프로토콜 공지에 대한 이메일 알림을 받으려면 <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF 블로그를 구독하세요</a>.",
   "page-staking-any-amount": "모든 금액",
   "page-staking-network-testnet": "{network} 테스트넷"
 }

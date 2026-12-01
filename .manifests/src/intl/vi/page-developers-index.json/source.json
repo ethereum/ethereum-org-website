@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-developers-index.json",
-  "generatedAt": "2026-11-25T09:06:19.734Z",
-  "rootHash": "4dea6ca6757c",
+  "generatedAt": "2026-12-01T04:22:49.297Z",
+  "rootHash": "4f28cc0daba5",
   "tree": {
-    "contentHash": "4699c2ab1387",
-    "anchorHash": "0ec2319d2d27",
+    "contentHash": "b05ff4cecbfa",
+    "anchorHash": "2956eaef1709",
     "children": {
       "page-developer-meta-title": {
         "contentHash": "dc4543bddb68",
@@ -75,10 +75,6 @@
       },
       "page-developers-ethskills-desc": {
         "contentHash": "e4621723e0fc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-ethskills-label": {
-        "contentHash": "621dbafe9e54",
         "anchorHash": "e3b0c44298fc"
       },
       "page-developers-ethskills-msg-1": {
@@ -257,10 +253,6 @@
         "contentHash": "95903fb7e824",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-developers-resources": {
-        "contentHash": "e89b30aa1dc3",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-developers-smart-contract-security-desc": {
         "contentHash": "e8f5ecc00eb4",
         "anchorHash": "e3b0c44298fc"
@@ -275,14 +267,6 @@
       },
       "page-developers-smart-contracts-link": {
         "contentHash": "c9239b20a918",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-solidity-docs": {
-        "contentHash": "98e0f3405f07",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-speedrunethereum-title": {
-        "contentHash": "e57e6adc9fc1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-developers-speedrunethereum-description": {
@@ -341,34 +325,6 @@
         "contentHash": "de29eb5878cf",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-developers-networking-layer": {
-        "contentHash": "d8c53a0e90b7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-networking-layer-link": {
-        "contentHash": "d8c53a0e90b7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-networking-layer-desc": {
-        "contentHash": "f81d8664c027",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-data-structures-and-encoding": {
-        "contentHash": "33d90e3eb884",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-data-structures-and-encoding-link": {
-        "contentHash": "33d90e3eb884",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-data-structures-and-encoding-desc": {
-        "contentHash": "8b944067a981",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "alt-eth-blocks": {
-        "contentHash": "6739ad501261",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-assets-doge": {
         "contentHash": "8ae668d814bb",
         "anchorHash": "e3b0c44298fc"
@@ -391,10 +347,6 @@
       },
       "page-developers-stack-exchange": {
         "contentHash": "9909a96e6dd5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-ask-ai": {
-        "contentHash": "ea9e45ac7083",
         "anchorHash": "e3b0c44298fc"
       },
       "page-developers-resources-title": {
@@ -651,7 +603,6 @@
       "page-developers-docs-introductions",
       "page-developers-ethskills-cta",
       "page-developers-ethskills-desc",
-      "page-developers-ethskills-label",
       "page-developers-ethskills-msg-1",
       "page-developers-ethskills-msg-2",
       "page-developers-ethskills-msg-3",
@@ -696,13 +647,10 @@
       "page-developers-quickstart-scaffold-docs",
       "page-developers-read-docs",
       "page-developers-start-quest",
-      "page-developers-resources",
       "page-developers-smart-contract-security-desc",
       "page-developers-smart-contract-security-link",
       "page-developers-smart-contracts-desc",
       "page-developers-smart-contracts-link",
-      "page-developers-solidity-docs",
-      "page-developers-speedrunethereum-title",
       "page-developers-speedrunethereum-description",
       "page-developers-speedrunethereum-link",
       "page-developers-stack",
@@ -717,20 +665,12 @@
       "page-developers-transactions-link",
       "page-developers-web3-desc",
       "page-developers-web3-link",
-      "page-developers-networking-layer",
-      "page-developers-networking-layer-link",
-      "page-developers-networking-layer-desc",
-      "page-developers-data-structures-and-encoding",
-      "page-developers-data-structures-and-encoding-link",
-      "page-developers-data-structures-and-encoding-desc",
-      "alt-eth-blocks",
       "page-assets-doge",
       "page-developers-build-section-desc",
       "page-developers-resources-section-title",
       "page-developers-get-help-title",
       "page-developers-get-help-desc",
       "page-developers-stack-exchange",
-      "page-developers-ask-ai",
       "page-developers-resources-title",
       "page-developers-resources-desc",
       "page-developers-tutorials-title",
@@ -791,5 +731,5 @@
       "page-developers-blog-view-all"
     ]
   },
-  "sourceCommitSha": "8d24885edc8472556ee52a1994415b6680634e20"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

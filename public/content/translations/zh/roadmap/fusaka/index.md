@@ -53,7 +53,7 @@ authors: ["Nixo", "Mario Havel"]
 
 在登昆升级中首次将斑点添加到网络时，目标是 3。在佩克特拉中增加到了 6，而在弗萨卡之后，现在可以独立于这些重大网络升级以可持续的速度增加。
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![图表显示每个区块的平均斑点数量以及随着升级而增加的目标](./average-blob-count-per-block.webp)
 
 图表来源：[Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

@@ -36,7 +36,7 @@ lang: ko
 
 하지만 달러를 구할 수 없을 때, 그들은 달러와 비슷한 것이라면 무엇이든 찾았습니다.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![이더리움 DAI 검색에서 아르헨티나가 1위 국가임을 보여주는 Google Search Trends 스크린샷](./santiago2.jpeg)
 
 _[출처](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ _[출처](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&
 
 저는 그 세계에 푹 빠져들었습니다. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire 코워킹 하우스 이미지](./santiago3.jpeg)
 
 _[카사 볼테르(Casa Voltaire) - 출처](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ _[카사 볼테르(Casa Voltaire) - 출처](https://www.lanacion.com.ar/la-nacio
 
 하지만 이들은 아르헨티나에서 태어나고 자란 수많은 프로젝트 중 일부에 불과합니다.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![아르헨티나 암호화폐 프로젝트 로고 콜라주](./santiago4.jpeg)
 
 그리고 프로젝트만이 아닙니다.
 
@@ -68,13 +68,13 @@ _[카사 볼테르(Casa Voltaire) - 출처](https://www.lanacion.com.ar/la-nacio
 
 우리는 암호화폐를 사용하기만 하는 것이 아니라, 직접 구축합니다.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![아르헨티나 암호화폐 프로젝트 목록](./santiago5.jpeg)
 
 전체 개발자 수 대비 비율로 볼 때, 아르헨티나의 활성 Web3 빌더 수가 미국보다 2.8배나 많다는 사실을 알고 계셨나요?
 
 게다가 이는 자신의 위치를 직접 보고한 사람들만 집계한 수치입니다.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![국가별 Web3 개발자 비율](./santiago6.jpeg)
 
 _출처: [일렉트릭 캐피탈 개발자 보고서(Electric Capital Developer Report)](https://www.developerreport.com/), [GitHub 혁신 그래프(Innovation Graph)](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ _출처: [일렉트릭 캐피탈 개발자 보고서(Electric Capital Developer 
 
 스마트 컨트랙트 언어이자 Vyper의 전신이 아르헨티나의 한 주택에서 진행된 감사를 바탕으로 유통이 중단되었다는 사실을 아는 사람은 거의 없습니다.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Serpent 언어에 대한 비탈릭 부테린의 트윗 스크린샷](./santiago7.jpeg)
 
 _[출처](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ _[출처](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-so
 
 (네, 아래 티셔츠에는 "Devcon BA 2020"이라고 적혀 있습니다)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020 티셔츠를 입은 아르헨티나 빌더들의 사진](./santiago9.jpeg)
 
 _[출처](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[출처](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7th
 
 이더리움이 탈중앙화에 대한 커밋먼트를 보여주기 때문일 뿐만 아니라, 우리가 어떤 사람들인지 전 세계에 보여줄 수 있기 때문입니다.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect 보도에서 본 부에노스아이레스의 항공 사진](./santiago10.jpeg)
 
 _[출처](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

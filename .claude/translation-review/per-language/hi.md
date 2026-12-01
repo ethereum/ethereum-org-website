@@ -1,5 +1,8 @@
 # Hindi (hi) -- Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 55 md (about 25 incremental or alt-only, 1 new 7702 guide) + 31 JSON (no page-courses; hi still pending); scripted sweeps over all changed lines. Fixed (critical): English `description:` in prediction-markets (#120, ETHGlossary `इथेरियम`); alt `एथेरियम फाउंडेशन` -> `इथेरियम फाउंडेशन`. Open: `जेसन-आरपीसी` in the 7702 guide (glossary-sanctioned, alias JSON-RPC exists); `एसेट` replaced `संपत्ति` in the security airdrop paragraph; gasless-token fence 63 whitespace drift predates the PR.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 9.0/10
 Scope: 17 developer tutorials (incremental updates), changed lines only; read 5 diffs in full (clear-signing, short-abi, erc20-with-safety-rails, secret-state, token-integration-checklist) plus scripted sweeps over all 17 (U+3002/U+2060/foreign script/native digits, `(ABBR)` against English, fence-vs-English, glossary-variant counts, leaked glossary notes). No JSON.
 

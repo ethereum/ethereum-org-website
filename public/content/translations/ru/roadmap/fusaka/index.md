@@ -53,7 +53,7 @@ authors: ["Nixo", "Марио Хавел"]
 
 Когда блобы были впервые добавлены в сеть в обновлении Dencun, целевое значение было 3. Оно было увеличено до 6 в Пектра, и после Фусака теперь может увеличиваться устойчивыми темпами независимо от этих крупных обновлений сети.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![График, показывающий среднее количество блобов на блок и увеличение целевых значений с обновлениями](./average-blob-count-per-block.webp)
 
 Источник графика: [Блобы Эфириума - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

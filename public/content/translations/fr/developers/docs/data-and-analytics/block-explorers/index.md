@@ -75,19 +75,19 @@ Non seulement les explorateurs de blocs vous donneront des données sur l'utilis
 
 ### Transactions {#transactions}
 
-Les explorateurs de blocs sont devenus un endroit courant pour suivre la progression de ses transactions. C'est parce que le niveau de détail que vous pouvez obtenir offre une certitude supplémentaire. Les données de transaction incluent :
+Les explorateurs de blocs sont devenus un outil courant permettant aux utilisateurs de suivre la progression de leurs transactions. En effet, le niveau de détail que vous pouvez y obtenir offre une certitude supplémentaire. Les données de transaction comprennent :
 
 **Données standards**
 
 - Hachage de transaction - Un hash généré lors de la soumission de la transaction
-- Statut - Une indication indiquant si la transaction est en attente, a échoué ou a réussi
+- Statut - Indique si la transaction est en attente, a échoué ou a réussi
 - Bloc - Le bloc dans lequel la transaction a été incluse
 - Horodatage - L'heure à laquelle une transaction a été incluse dans un bloc proposé par un validateur
-- De (From) - L'adresse du compte qui a soumis la transaction
-- À (To) - L'adresse du destinataire ou du contrat intelligent avec lequel la transaction interagit
-- Jetons transférés - Une liste de jetons qui ont été transférés dans le cadre de la transaction
+- De - L'adresse du compte qui a soumis la transaction
+- À - L'adresse du destinataire ou du contrat intelligent avec lequel la transaction interagit
+- Jetons transférés - Une liste des jetons qui ont été transférés dans le cadre de la transaction
 - Valeur - La valeur totale en ETH transférée
-- Frais de transaction - Le montant payé au validateur pour traiter la transaction (calculé par prix du gaz \* gaz utilisé)
+- Frais de transaction - Le total des frais payés pour la transaction (calculés par prix du gaz\*gaz utilisé). La partie des frais de base est brûlée, et seuls les frais de priorité vont au validateur
 
 **Données avancées**
 

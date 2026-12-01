@@ -20,7 +20,7 @@ Abyste tomuto článku porozuměli, měli byste již znát základy EVM a být a
 
 Operační kódy můžete získat tak, že přejdete na Etherscan daného kontraktu, kliknete na záložku **Contract** a poté na **Switch to Opcodes View**. Získáte zobrazení, kde je jeden operační kód na řádek.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Zobrazení operačních kódů z Etherscanu](opcode-view.png)
 
 Abyste však porozuměli skokům, musíte vědět, kde se v kódu každý operační kód nachází. Jedním ze způsobů, jak toho dosáhnout, je otevřít Tabulky Google a vložit operační kódy do sloupce C. [Následující kroky můžete přeskočit vytvořením kopie této již připravené tabulky](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Víme ale, že jakoukoli další funkcionalitu poskytuje kontrakt ve Storage[3].
 
 Když se [podíváme na kontrakt](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), můžeme také vidět transakci, která ho vytvořila.
 
-![Click the create transaction](create-tx.png)
+![Klikněte na transakci vytvoření](create-tx.png)
 
 Pokud na tuto transakci klikneme a poté přejdeme na záložku **Stav**, uvidíme počáteční hodnoty parametrů. Konkrétně můžeme vidět, že Storage[3] obsahuje [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Tento kontrakt musí obsahovat chybějící funkcionalitu. Můžeme ji pochopit pomocí stejných nástrojů, které jsme použili pro kontrakt, který zkoumáme.
 
@@ -720,7 +720,7 @@ Takže to vypadá, že se kontrakt pokouší odeslat ETH na `_param2`. Pokud to 
 
 Na konci funkce vidíme, že se generuje log. [Podívejte se na vygenerované logy](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) a filtrujte podle tématu, které začíná na `0xdbd5...`. Pokud [klikneme na jednu z transakcí, která takový log vygenerovala](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), uvidíme, že to skutečně vypadá jako nárok – účet odeslal zprávu kontraktu, u kterého provádíme reverzní inženýrství, a na oplátku získal ETH.
 
-![A claim transaction](claim-tx.png)
+![Transakce nároku](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

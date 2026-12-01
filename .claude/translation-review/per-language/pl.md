@@ -1,5 +1,12 @@
 # Polish (pl) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 55 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `ipfs-decentralized-ui` had 5 headings regressed to English (`Rozpoczęcie pracy lokalnie`, `Przesyłanie`, `Korzystanie z IPFS`, `Wady`, `Odkrywalność poprzez ENS`).
+
+**Open:** none notable; `page-courses.json` glossary coverage clean (flags were inflection false positives).
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
 Scope: 17 tutorials, changed lines; sweeps over all 17 plus a prose read of uniswap-v2, reverse-engineering and all-you-can-cache. 3 critical fixed: LLM glossary notes leaked into code comments in `erc20-with-safety-rails` lines 108, 180, 200 (restored from English/dev). Open: none notable.
 

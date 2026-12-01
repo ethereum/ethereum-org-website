@@ -1,5 +1,12 @@
 # French (fr) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `how-to-use-slither-to-find-smart-contract-bugs` had 5 headings regressed to English (`Exécuter un script`, `Ligne de commande`, `Arbres de syntaxe abstraite (AST)`, `Calcul de point fixe`, `Explorer les contrats et les fonctions`).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev). Slither tutorial still links `findbugs.sourceforge.net` where English moved to `spotbugs.github.io` (English drift, unchanged lines).
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 18 tutorials/pages (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
 

@@ -1,5 +1,12 @@
 # Vietnamese (vi) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 57 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `ai-trading-agent` code comment `Client` -> `Máy khách` (matches the next paragraph).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev).
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.7/10
 Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
 

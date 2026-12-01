@@ -53,7 +53,7 @@ authors: ["نکسو", "ماریو ہیول"]
 
 جب ڈینکون اپ گریڈ میں پہلی بار نیٹ ورک میں بلابز شامل کیے گئے تھے، تو ہدف 3 تھا۔ پیکٹرا میں اسے بڑھا کر 6 کر دیا گیا تھا اور، فوساکا کے بعد، اب اسے ان بڑے نیٹ ورک اپ گریڈز سے آزادانہ طور پر ایک پائیدار شرح پر بڑھایا جا سکتا ہے۔
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![فی بلاک اوسط بلاب کی تعداد اور اپ گریڈز کے ساتھ بڑھتے ہوئے اہداف کو ظاہر کرنے والا چارٹ](./average-blob-count-per-block.webp)
 
 گراف کا ماخذ: [ایتھیریم بلابز - @hildobby، Dune Analytics](https://dune.com/hildobby/blobs)
 

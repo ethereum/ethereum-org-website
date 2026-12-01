@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-use-cases.json",
-  "generatedAt": "2026-11-27T09:56:06.724Z",
-  "rootHash": "7eaf09c53a24",
+  "generatedAt": "2026-12-01T04:27:39.941Z",
+  "rootHash": "312ca2dc2563",
   "tree": {
-    "contentHash": "d1e457edf507",
-    "anchorHash": "9e6c84f1024f",
+    "contentHash": "c5bd9480be01",
+    "anchorHash": "c57e475b2bf3",
     "children": {
       "meta-title": {
         "contentHash": "cf96345bd8cd",
@@ -21,10 +21,6 @@
       },
       "hero-description": {
         "contentHash": "ac183b7d96e4",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-intro-heading": {
-        "contentHash": "fd900e040338",
         "anchorHash": "e3b0c44298fc"
       },
       "page-intro-before-link": {
@@ -57,10 +53,6 @@
       },
       "toc-science": {
         "contentHash": "fc27777fd7db",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "toc-emerging": {
-        "contentHash": "23e036ede60a",
         "anchorHash": "e3b0c44298fc"
       },
       "financial-tools-description": {
@@ -215,10 +207,6 @@
         "contentHash": "20c3012dbf3a",
         "anchorHash": "e3b0c44298fc"
       },
-      "emerging-description": {
-        "contentHash": "047e2a932dd5",
-        "anchorHash": "e3b0c44298fc"
-      },
       "ai-agents-title": {
         "contentHash": "3d9e43485a12",
         "anchorHash": "e3b0c44298fc"
@@ -241,18 +229,6 @@
       },
       "prediction-markets-cta": {
         "contentHash": "612c23827f86",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "restaking-title": {
-        "contentHash": "fee35e745a2c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "restaking-description": {
-        "contentHash": "90cf39052d1a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "restaking-cta": {
-        "contentHash": "2bdb6da34919",
         "anchorHash": "e3b0c44298fc"
       },
       "restaking-link": {
@@ -293,7 +269,6 @@
       "meta-description",
       "hero-header",
       "hero-description",
-      "page-intro-heading",
       "page-intro-before-link",
       "page-intro-ether-link",
       "page-intro-after-link",
@@ -302,7 +277,6 @@
       "toc-digital-ownership",
       "toc-organizations",
       "toc-science",
-      "toc-emerging",
       "financial-tools-description",
       "defi-title",
       "defi-description",
@@ -341,16 +315,12 @@
       "refi-description",
       "refi-cta",
       "novel-uses-title",
-      "emerging-description",
       "ai-agents-title",
       "ai-agents-description",
       "ai-agents-cta",
       "prediction-markets-title",
       "prediction-markets-description",
       "prediction-markets-cta",
-      "restaking-title",
-      "restaking-description",
-      "restaking-cta",
       "restaking-link",
       "institutions-title",
       "institutions-description",
@@ -361,5 +331,5 @@
       "ready-to-start-eth-cta"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

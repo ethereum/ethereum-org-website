@@ -7,16 +7,14 @@ skill: intermediate
 breadcrumb: "ERC-20 轉帳"
 lang: zh-tw
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-在上一篇教學中，我們學習了以太坊區塊鏈上 [Solidity 中 ERC-20 代幣的剖析](/developers/tutorials/understand-the-erc-20-token-smart-contract/)。在本文中，我們將了解如何使用 Solidity 語言透過智能合約與代幣進行互動。
+在先前的教學中，我們學習了以太坊區塊鏈上 [Solidity 中 ERC-20 代幣的剖析](/developers/tutorials/erc20-annotated-code/)。在本文中，我們將了解如何使用 Solidity 語言透過智能合約與代幣進行互動。
 
-針對這個智能合約，我們將建立一個真正的模擬去中心化交易所 (DEX)，使用者可以在其中用以太幣兌換我們新部署的 [ERC-20 代幣](/developers/docs/standards/tokens/erc-20/)。
+對於這個智能合約，我們將建立一個真正的測試用去中心化交易所，使用者可以在其中將以太幣兌換為我們新部署的 [ERC-20 代幣](/developers/docs/standards/tokens/erc-20/)。
 
-在本教學中，我們將以在上一篇教學中編寫的程式碼為基礎。我們的 DEX 將在其建構函式中實例化該合約的實例，並執行以下操作：
+在本教學中，我們將使用一個最小化的 ERC-20 實作作為基礎。我們的去中心化交易所 (DEX) 將在其建構函式中實例化該合約的實例，並執行以下操作：
 
 - 將代幣兌換為以太幣
 - 將以太幣兌換為代幣
@@ -24,7 +22,8 @@ address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 我們將透過加入簡單的 ERC20 程式碼庫來開始編寫去中心化交易所程式碼：
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -56,12 +55,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -128,16 +127,16 @@ contract DEX {
 
 現在我們有了 DEX，並且它擁有所有可用的代幣儲備。該合約有兩個函式：
 
-- `buy`：使用者可以發送以太幣並換取等值的代幣
+- `buy`：使用者可以發送以太幣並獲得代幣作為交換
 - `sell`：使用者可以決定發送代幣以換回以太幣
 
 ## 購買函式 {#the-buy-function}
 
-讓我們來編寫購買函式。我們首先需要檢查訊息中包含的以太幣數量，並驗證合約擁有足夠的代幣，且訊息中確實包含一些以太幣。如果合約擁有足夠的代幣，它會將相應數量的代幣發送給使用者，並觸發 `Bought` 事件。
+讓我們編寫 buy 函式。我們首先需要檢查訊息包含的以太幣數量，並驗證合約擁有足夠的代幣，且訊息中包含一些以太幣。如果合約擁有足夠的代幣，它會將相應數量的代幣發送給使用者，並觸發 `Bought` 事件。
 
-請注意，如果在發生錯誤的情況下呼叫 `require` 函式，發送的以太幣將直接被還原並退還給使用者。
+請注意，如果在發生錯誤的情況下呼叫 require 函式，發送的以太幣將直接被還原並退還給使用者。
 
-為了保持簡單，我們只以 1 個代幣兌換 1 Wei。
+為了保持簡單，我們將 1 個代幣基本單位兌換為 1 Wei。由於代幣與以太幣一樣有 18 位小數，因此發送 1 顆以太幣剛好可以購買 1 個代幣。
 
 ```solidity
 function buy() payable public {
@@ -145,68 +144,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
 在購買成功的情況下，我們應該會在交易中看到兩個事件：代幣的 `Transfer` 事件和 `Bought` 事件。
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![交易中的兩個事件：Transfer 和 Bought](./transfer-and-bought-events.png)
 
 ## 出售函式 {#the-sell-function}
 
-負責出售的函式首先會要求使用者事先呼叫 `approve` 函式來授權該數量。授權轉帳需要使用者呼叫由 DEX 實例化的 ERC20Basic 代幣。這可以透過首先呼叫 DEX 合約的 `token()` 函式來實現，以取得 DEX 部署名為 `token` 的 ERC20Basic 合約的地址。然後，我們在工作階段中建立該合約的實例並呼叫其 `approve` 函式。接著，我們就能夠呼叫 DEX 的 `sell` 函式，並將我們的代幣兌換回以太幣。例如，這在互動式 Brownie 工作階段中的樣子如下：
+負責出售的函式首先會要求使用者事先呼叫 approve 函式來授權該金額。授權轉帳需要使用者呼叫由 DEX 實例化的 ERC20Basic 代幣。這可以透過首先呼叫 DEX 合約的 `token()` 函式來取得 DEX 部署名為 `token` 的 ERC20Basic 合約的地址來實現。然後我們呼叫其 `approve` 函式。接著我們就能夠呼叫 DEX 的 `sell` 函式，並將我們的代幣兌換回以太幣。
 
-```python
-#### 在互動式 Brownie 控制台中的 Python...
+在 Remix 中，複製 `token()` 回傳的地址，在「Deploy & Run」面板的合約清單中選擇 `ERC20Basic`，將地址貼上到 **At Address** 中，然後從那裡呼叫 `approve`。在命令列中，你可以使用 [Foundry](https://getfoundry.sh/introduction/installation) 執行相同的操作：將本教學最後的完整程式碼儲存為新專案 (`forge init dex`) 中的 `src/DEX.sol`，然後在獨立的終端機中啟動本地開發鏈：
+
+```sh
+anvil
+```
+
+Anvil 會印出已注資的測試帳戶及其私鑰的清單。使用其中兩個帳戶來部署 DEX、購買代幣並授權 DEX 花費它們：
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
 
 # 部署 DEX
-dex = DEX.deploy({'from':account1})
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
+
+# 從上方的輸出複製 "Deployed to" 地址
+export DEX=<DEX contract address>
 
 # 呼叫 buy 函式以將以太幣兌換為代幣
-# 1e18 是以 Wei 為單位的 1 以太幣
-dex.buy({'from': account2, 1e18})
+# 1ether 是 10^18 Wei，因此這會購買 1 個完整的代幣
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
 
 # 取得 ERC20 代幣的部署地址
 # 這是在 DEX 合約建立期間部署的
-# dex.token() 會回傳代幣的部署地址
-token = ERC20Basic.at(dex.token())
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
 
-# 呼叫代幣的授權函式
-# 授權 dex 地址作為花費者
-# 以及允許它花費多少你的代幣
-token.approve(dex.address, 3e18, {'from':account2})
-
+# 呼叫代幣的 approve 函式
+# 授權 dex 地址作為 spender
+# 以及允許它花費你多少代幣
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
 ```
 
-然後，當呼叫出售函式時，我們將檢查從呼叫者地址到合約地址的轉帳是否成功，然後將以太幣發送回呼叫者地址。
+然後當呼叫 sell 函式時，我們將檢查從呼叫者地址到合約地址的轉帳是否成功，然後將以太幣發送回呼叫者地址。遵循[檢查-生效-互動模式 (checks-effects-interactions pattern)](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern)，以太幣會在所有檢查和狀態變更之後最後發送。我們使用低階的 `call` 發送它並檢查是否成功，因為 `transfer` 在最近版本的 Solidity 中已被棄用。
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
 ```
 
-如果一切正常，您應該會在交易中看到 2 個事件（一個 `Transfer` 和一個 `Sold`），並且您的代幣餘額和以太幣餘額已更新。
+使用 Foundry，兌換回來的過程如下所示：
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# 檢查第二個帳戶的餘額
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
+```
+
+如果一切正常，你應該會在交易中看到 2 個事件（一個 `Transfer` 和 `Sold`），並且你的代幣餘額和以太幣餘額已更新。
+
+![交易中的兩個事件：Transfer 和 Sold](./transfer-and-sold-events.png)
 
 <Divider />
 
-透過本教學，我們了解了如何檢查 ERC-20 代幣的餘額和授權額度，以及如何使用介面呼叫 ERC20 智能合約的 `Transfer` 和 `TransferFrom`。
+從本教學中，我們了解了如何檢查 ERC-20 代幣的餘額和授權額度，以及如何使用介面呼叫 ERC20 智能合約的 `Transfer` 和 `TransferFrom`。
 
-一旦您進行了交易，我們有一個 JavaScript 教學可以[等待並取得對您合約進行的交易詳細資訊](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/)，以及一個[教學來解碼由代幣轉帳或任何其他事件產生的事件](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/)（只要您有 ABI）。
+請注意，DEX 會檢查 `transfer` 和 `transferFrom` 回傳的 `bool`。在實際應用中，有些代幣並未完全遵循標準且不回傳任何內容；當你的合約必須與任意 ERC-20 代幣一起運作時，請使用包裝器，例如 OpenZeppelin 的 [SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20)。
+
+一旦你進行了交易，只要你有 ABI，就可以使用像 Viem 這樣的 JavaScript 函式庫來[等待交易被包含在區塊中](https://viem.sh/docs/actions/public/waitForTransactionReceipt)，並[解碼由代幣轉帳或任何其他事件產生的事件](https://viem.sh/docs/contract/parseEventLogs)。另請參閱[使用事件記錄智能合約中的資料](/developers/tutorials/logging-events-smart-contracts/)。
 
 以下是本教學的完整程式碼：
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -238,12 +263,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -298,7 +323,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -306,9 +331,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

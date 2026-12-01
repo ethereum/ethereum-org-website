@@ -7,16 +7,14 @@ skill: intermediate
 breadcrumb: "ERC-20の送金"
 lang: ja
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-前回のチュートリアルでは、イーサリアム・ブロックチェーン上での[SolidityによるERC-20トークンの構造](/developers/tutorials/understand-the-erc-20-token-smart-contract/)について学びました。この記事では、Solidity言語を使用して、スマート・コントラクトからトークンと対話する方法を見ていきます。
+前回のチュートリアルでは、イーサリアム・ブロックチェーン上の[SolidityにおけるERC-20トークンの構造](/developers/tutorials/erc20-annotated-code/)について学びました。この記事では、Solidity言語を使用して、スマート・コントラクトからトークンと対話する方法を見ていきます。
 
 このスマート・コントラクトでは、ユーザーがイーサを新しくデプロイされた[ERC-20トークン](/developers/docs/standards/tokens/erc-20/)と取引できる、実際のダミーの分散型取引所 (DEX) を作成します。
 
-このチュートリアルでは、前回のチュートリアルで記述したコードをベースとして使用します。私たちのDEXは、コンストラクタでコントラクトのインスタンスを生成し、以下の操作を実行します。
+このチュートリアルでは、最小限のERC-20実装をベースとして使用します。私たちのDEXは、コンストラクタでコントラクトのインスタンスを生成し、以下の操作を実行します。
 
 - トークンからイーサへの交換
 - イーサからトークンへの交換
@@ -24,7 +22,8 @@ address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 シンプルなERC20コードベースを追加して、分散型取引所のコードを書き始めましょう。
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -56,12 +55,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -101,7 +100,7 @@ contract ERC20Basic is IERC20 {
 
 ```
 
-新しいDEXスマート・コントラクトはERC-20をデプロイし、供給されたすべてのトークンを取得します。
+新しいDEXスマート・コントラクトはERC-20をデプロイし、すべての供給量を取得します。
 
 ```solidity
 contract DEX {
@@ -135,9 +134,9 @@ contract DEX {
 
 buy関数をコーディングしましょう。まず、メッセージに含まれるイーサの量を確認し、コントラクトが十分なトークンを所有していること、およびメッセージにイーサが含まれていることを検証する必要があります。コントラクトが十分なトークンを所有している場合、ユーザーにその数のトークンを送金し、`Bought`イベントを発行します。
 
-エラーが発生した場合にrequire関数を呼び出すと、送信されたイーサは直接リバートされ、ユーザーに返還されることに注意してください。
+エラーが発生した場合にリクワイア関数を呼び出すと、送信されたイーサは直接リバートされ、ユーザーに返還されることに注意してください。
 
-シンプルにするため、1トークンを1 Weiと交換します。
+シンプルにするため、1トークンの基本単位を1 Weiと交換します。トークンはイーサと同様に18桁の小数部を持つため、1イーサを送信すると正確に1トークンを購入できます。
 
 ```solidity
 function buy() payable public {
@@ -145,68 +144,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
 購入が成功した場合、トランザクション内に2つのイベントが表示されるはずです。トークンの`Transfer`イベントと`Bought`イベントです。
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![トランザクション内の2つのイベント: TransferとBought](./transfer-and-bought-events.png)
 
 ## sell関数 {#the-sell-function}
 
-売却を担当する関数では、まずユーザーが事前にapprove関数を呼び出して、その金額を承認している必要があります。送金を承認するには、DEXによってインスタンス化されたERC20Basicトークンをユーザーが呼び出す必要があります。これを実現するには、まずDEXコントラクトの`token()`関数を呼び出して、DEXが`token`というERC20Basicコントラクトをデプロイしたアドレスを取得します。次に、セッション内でそのコントラクトのインスタンスを作成し、その`approve`関数を呼び出します。その後、DEXの`sell`関数を呼び出して、トークンをイーサにスワップして戻すことができます。たとえば、対話型のBrownieセッションでは次のようになります。
+売却を担当する関数では、まずユーザーが事前にapprove関数を呼び出して金額を承認していることをリクワイアします。送金を承認するには、DEXによってインスタンス化されたERC20Basicトークンをユーザーが呼び出す必要があります。これを実現するには、まずDEXコントラクトの`token()`関数を呼び出して、DEXが`token`というERC20Basicコントラクトをデプロイしたアドレスを取得します。次に、その`approve`関数を呼び出します。その後、DEXの`sell`関数を呼び出して、トークンをイーサにスワップして戻すことができます。
 
-```python
-#### 対話型BrownieコンソールでのPython...
+Remixでは、`token()`が返すアドレスをコピーし、「Deploy & Run」パネルのコントラクトリストで`ERC20Basic`を選択し、**At Address**にアドレスを貼り付けて、そこから`approve`を呼び出します。コマンドラインから[Foundry](https://getfoundry.sh/introduction/installation)を使用して同じことを行うこともできます。このチュートリアルの最後にある完全なコードを新しいプロジェクト（`forge init dex`）の`src/DEX.sol`として保存し、別のターミナルでローカルの開発チェーンを開始します。
+
+```sh
+anvil
+```
+
+Anvilは、資金が供給されたテストアカウントとその秘密鍵のリストを出力します。そのうちの2つを使用してDEXをデプロイし、トークンを購入して、DEXがそれらを消費することを承認します。
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
 
 # DEXをデプロイする
-dex = DEX.deploy({'from':account1})
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
 
-# buy関数を呼び出してイーサをトークンにスワップする
-# 1e18はWei単位で表した1イーサである
-dex.buy({'from': account2, 1e18})
+# 上の出力から "Deployed to" アドレスをコピーする
+export DEX=<DEX contract address>
+
+# イーサをトークンとスワップするためにbuy関数を呼び出す
+# 1イーサは10^18 Weiなので、これで1つの完全なトークンを購入する
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
 
 # ERC20トークンのデプロイ先アドレスを取得する
 # DEXコントラクトの作成中にデプロイされた
-# dex.token()はトークンのデプロイ先アドレスを返す
-token = ERC20Basic.at(dex.token())
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
 
 # トークンのapprove関数を呼び出す
-# dexのアドレスをspenderとして承認する
-# そして、あなたのトークンのうちどれだけの消費を許可するか
-token.approve(dex.address, 3e18, {'from':account2})
-
+# dexアドレスをspenderとして承認する
+# そして、あなたのトークンをいくつ消費できるか
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
 ```
 
-そして、sell関数が呼び出されたとき、呼び出し元のアドレスからコントラクトのアドレスへの送金が成功したかどうかを確認し、イーサを呼び出し元のアドレスに送り返します。
+次に、sell関数が呼び出されたときに、呼び出し元のアドレスからコントラクトのアドレスへの送金が成功したかどうかを確認し、イーサを呼び出し元のアドレスに送り返します。イーサは、[Checks-Effects-Interactionsパターン](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern)に従い、すべてのチェックと状態の変更が行われた後、最後に送信されます。最近のバージョンのSolidityでは`transfer`が非推奨となっているため、低レベルの`call`を使用して送信し、成功したことを確認します。
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
 ```
 
-すべてが機能すれば、トランザクション内に2つのイベント（`Transfer`と`Sold`）が表示され、トークン残高とイーサ残高が更新されるはずです。
+Foundryを使用した場合、スワップして戻す操作は次のようになります。
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# 2番目のアカウントの残高を確認する
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
+```
+
+すべてが機能していれば、トランザクション内に2つのイベント（`Transfer`と`Sold`）が表示され、トークン残高とイーサ残高が更新されるはずです。
+
+![トランザクション内の2つのイベント: TransferとSold](./transfer-and-sold-events.png)
 
 <Divider />
 
-このチュートリアルでは、ERC-20トークンの残高とアローワンスを確認する方法、およびインターフェースを使用してERC20スマート・コントラクトの`Transfer`と`TransferFrom`を呼び出す方法を見てきました。
+このチュートリアルでは、ERC-20トークンの残高とアローワンスを確認する方法、およびインターフェースを使用してERC20スマート・コントラクトの`Transfer`と`TransferFrom`を呼び出す方法について説明しました。
 
-トランザクションを作成した後は、コントラクトに対して行われた[トランザクションを待機して詳細を取得する](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/)ためのJavaScriptチュートリアルや、ABIがある限り、[トークンの送金やその他のイベントによって生成されたイベントをデコードするためのチュートリアル](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/)があります。
+DEXは、`transfer`および`transferFrom`によって返される`bool`をチェックすることに注意してください。実際に使用されている一部のトークンは標準に正確に従っておらず、何も返しません。コントラクトが任意のERC-20トークンで機能する必要がある場合は、OpenZeppelinの[SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20)などのラッパーを使用してください。
 
-以下は、このチュートリアルの完全なコードです。
+トランザクションを作成したら、viemなどのJavaScriptライブラリを使用して、ABIがある限り、[トランザクションがブロックに含まれるのを待機](https://viem.sh/docs/actions/public/waitForTransactionReceipt)したり、トークンの送金やその他のイベントによって生成された[イベントをデコード](https://viem.sh/docs/contract/parseEventLogs)したりできます。[イベントを使用したスマート・コントラクトからのデータのログ記録](/developers/tutorials/logging-events-smart-contracts/)も参照してください。
+
+チュートリアルの完全なコードは以下のとおりです。
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -238,12 +263,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -298,7 +323,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -306,9 +331,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

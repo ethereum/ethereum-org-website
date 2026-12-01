@@ -15,7 +15,7 @@ Uboreshaji wa Glamsterdam ni hatua moja tu katika malengo ya maendeleo ya muda m
 
 Uboreshaji ujao wa Glamsterdam wa [Ethereum](/) umeundwa kusafisha njia kwa kizazi kijacho cha kuongeza uwezo. Glamsterdam imepewa jina kutokana na mchanganyiko wa "Amsterdam" (uboreshaji wa tabaka la utekelezaji, uliopewa jina la eneo la awali la Devconnect) na "Gloas" (uboreshaji wa tabaka la mwafaka, uliopewa jina la nyota).
 
-Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa tabaka la 1 (l1) kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
+Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa tabaka la 1 (L1) kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
 
 Wakati Fusaka ililenga katika maboresho ya kimsingi, Glamsterdam inaendeleza malengo ya "Kuongeza Uwezo wa L1" na "Kuongeza Uwezo wa Blobs" kwa kuweka kisheria utengano wa majukumu kati ya washiriki tofauti wa mtandao, na kuanzisha njia bora zaidi za kushughulikia data ili kuandaa [hali](/glossary/#state) kwa usambambishaji wa uwezo wa upitishaji wa juu.
 
@@ -45,14 +45,14 @@ Kwa ufupi, Glamsterdam itaanzisha mabadiliko ya kimuundo ili kuhakikisha kwamba 
 
 ## Kuongeza Uwezo wa L1 & uchakataji sambamba {#scale-l1}
 
-Uongezaji uwezo wa maana wa tabaka la 1 (l1) unahitaji kuondokana na dhana za uaminifu nje ya itifaki na vikwazo vya utekelezaji wa mfululizo. Glamsterdam inashughulikia hili kwa kuweka kisheria utengano wa majukumu fulani ya ujenzi wa kitalu na kuanzisha miundo mipya ya data inayoruhusu mtandao kujiandaa kwa uchakataji sambamba.
+Uongezaji uwezo wa maana wa tabaka la 1 (L1) unahitaji kuondokana na dhana za uaminifu nje ya itifaki na vikwazo vya utekelezaji wa mfululizo. Glamsterdam inashughulikia hili kwa kuweka kisheria utengano wa majukumu fulani ya ujenzi wa kitalu na kuanzisha miundo mipya ya data inayoruhusu mtandao kujiandaa kwa uchakataji sambamba.
 
 ### Kivutio Kikuu: Utengano wa Mpendekezaji na Mjengaji Uliowekwa Kisheria (ePBS) {#epbs}
 
 <EipTag upgrade="glamsterdam" id={7732} />
 
 - Huondoa dhana za uaminifu nje ya itifaki na utegemezi kwa wapitishaji wa wahusika wengine
-- Husaidia kuongeza uwezo wa tabaka la 1 (l1) kwa kuruhusu mizigo mikubwa zaidi kupitia madirisha yaliyopanuliwa ya uenezaji
+- Husaidia kuongeza uwezo wa tabaka la 1 (L1) kwa kuruhusu mizigo mikubwa zaidi kupitia madirisha yaliyopanuliwa ya uenezaji
 - Huanzisha malipo ya mjenzi bila hitaji la uaminifu moja kwa moja kwenye itifaki 
 - Inahitaji masasisho ya kisanifu kwa mabwawa ya uwekaji dhamana ili kuwezesha ufuatiliaji bila hitaji la uaminifu, ingawa uzoefu wa jumla wa mtumiaji wa uwekaji dhamana unaboreshwa na mchakato ulioboreshwa wa uteuzi wa mjenzi
 
@@ -70,7 +70,7 @@ Ili kushughulikia kikwazo cha "njia ya moto", ePBS pia inaanzisha Kamati ya Uwak
 
 Kutenganisha majukumu ya mpendekezaji na mjenzi katika kiwango cha itifaki hupanua dirisha la uenezaji (au muda unaopatikana wa kueneza data kwenye mtandao) kutoka sekunde 2 hadi takriban sekunde 9.
 
-Kwa kubadilisha programu za kati na wapitishaji wa nje ya itifaki na mbinu za ndani ya itifaki, ePBS inapunguza utegemezi wa uaminifu na inaruhusu Ethereum kuchakata kwa usalama kiasi kikubwa zaidi cha data (kama blobs zaidi kwa [tabaka la 2 (l2)](/glossary/#layer-2)) bila kuupa mtandao msongo.
+Kwa kubadilisha programu za kati na wapitishaji wa nje ya itifaki na mbinu za ndani ya itifaki, ePBS inapunguza utegemezi wa uaminifu na inaruhusu Ethereum kuchakata kwa usalama kiasi kikubwa zaidi cha data (kama blobs zaidi kwa [tabaka la 2 (L2)](/glossary/#layer-2)) bila kuupa mtandao msongo.
 
 **Rasilimali**: [Uainisho wa kiufundi wa EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)
 
@@ -195,20 +195,19 @@ Kwa sababu dhamana inaweza kuingia na kutoka kwenye mtandao haraka zaidi, mabadi
 
 Uboreshaji wa Glamsterdam wa Ethereum unalenga kuboresha uzoefu wa mtumiaji, kuongeza ugunduzi wa data, na kushughulikia ukubwa wa ujumbe unaoongezeka ili kuzuia kushindwa kwa usawazishaji. Hii inafanya iwe rahisi kufuatilia kile kinachotokea mnyororoni huku ikizuia matatizo ya kiufundi kadiri mtandao unavyoongeza uwezo.
 
-### Kupunguza gharama za gesi za muamala za asili {#reduce-intrinsic-transaction-gas-costs}
+### Gesi ya muamala ya asili inayotegemea rasilimali {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Hushusha ada ya msingi kwa miamala, ikipunguza gharama ya jumla ya malipo rahisi ya asili ya ETH
-- Hufanya hamisho ndogo kuwa nafuu zaidi, ikiongeza uwezekano wa Ethereum kama njia ya kawaida ya kubadilishana
+- Hugawanya gharama ya msingi isiyobadilika ya kila muamala katika malipo tofauti kwa kazi ambayo muamala husababisha haswa
+- Huweka hamisho la kawaida la ETH kati ya akaunti zilizopo kwa gesi 21,000
+- Hufanya hamisho linalounda akaunti mpya kulipia akaunti hiyo, na kuongeza gharama yake hadi takriban gesi 204,600
 
-Miamala yote ya Ethereum ina ada ya gesi ya msingi isiyobadilika leo, bila kujali ni rahisi au changamano kiasi gani kuchakata. **Kupunguza gesi ya muamala ya asili (au EIP-2780)** inapendekeza kupunguza ada hiyo ya msingi ili kufanya hamisho la kawaida la ETH kati ya akaunti zilizopo kuwa **nafuu kwa hadi 71%**.
+Leo kila muamala wa Ethereum hulipa gharama sawa ya msingi isiyobadilika ya gesi 21,000, iwe ni malipo rahisi au inaunda akaunti mpya ambayo kila nodi lazima ihifadhi milele. **Gesi ya muamala ya asili inayotegemea rasilimali (au EIP-2780)** hugawanya gharama hiyo isiyobadilika katika sehemu zake: kuthibitisha sahihi ya mtumaji na kusasisha akaunti yake, kugusa mpokeaji, na kuandika salio jipya la mpokeaji. Kwa hamisho la ETH kwa akaunti iliyopo hizi bado hujumlishwa hadi gesi 21,000, kwa hivyo malipo ya kila siku hugharimu sawa na hapo awali.
 
-Kupunguza gesi ya muamala ya asili hufanya kazi kwa kuvunja ada ya muamala ili kuakisi tu kazi ya msingi, muhimu ambayo kompyuta zinazoendesha mtandao hufanya kweli, kama vile kuthibitisha sahihi ya kidijitali na kusasisha salio. Kwa sababu malipo ya msingi ya ETH hayatekelezi msimbo changamano au kubeba data ya ziada, pendekezo hili lingepunguza ada yake ili kulingana na alama yake nyepesi.
+Tofauti iko katika hamisho zinazounda akaunti mpya. Kutuma ETH kwa anwani ambayo haijawahi kushikilia chochote huongeza rekodi mpya ya kudumu kwenye hali ya Ethereum. Chini ya EIP-2780, hamisho hilo pia hulipa [tozo la uundaji wa hali](#state-creation-gas-cost-increase) lililowekwa na EIP-8037, kwa sasa gesi 183,600, kwa jumla ya takriban gesi 204,600, takriban mara kumi ya hamisho la kawaida. Tozo hili hufuata gharama ya EIP-8037 kwa kila baiti ya hali, kwa hivyo inaweza kubadilika ikiwa bei hiyo itasasishwa.
 
-Pendekezo linaanzisha ubaguzi kwa kuunda akaunti mpya kabisa ili kuzuia ada za chini kuzidiwa hali ya mtandao. Ikiwa hamisho linatuma ETH kwa anwani tupu, isiyokuwepo, mtandao lazima uunde rekodi mpya ya kudumu kwa ajili yake. Malipo ya ziada ya gesi huongezwa kwa uundaji huo wa akaunti ili kusaidia kufidia mzigo wake wa uhifadhi wa muda mrefu.
-
-Pamoja, EIP-2780 inalenga kufanya hamisho za kila siku kati ya akaunti zilizopo kuwa nafuu zaidi huku ikihakikisha mtandao bado unalindwa dhidi ya uvimbe wa hifadhidata kwa kupanga bei kwa usahihi ukuaji wa kweli wa hali.
+**Hii inamaanisha nini kwa mikoba na programu**: tozo la akaunti mpya hutumika baada ya muamala kukubaliwa, sio katika ukaguzi unaoamua ikiwa ni halali. Hamisho kwa anwani mpya iliyotumwa na gesi kidogo sana bado hujumuishwa kwenye kitalu, lakini hakuna ETH inayosonga na mtumaji hupoteza ada. Mikoba, mabadilishano na programu zinazotumia kikomo cha gesi kisichobadilika kama vile 21,000, au kudhani kuwa hamisho lililochimbwa lilifanikiwa kila wakati, zinahitaji kukadiria gesi kwa kila hamisho badala yake.
 
 **Rasilimali**: [Uainisho wa kiufundi wa EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -217,12 +216,12 @@ Pamoja, EIP-2780 inalenga kufanya hamisho za kila siku kati ya akaunti zilizopo 
 <EipTag upgrade="glamsterdam" id={7997} />
 
 - Hupa wasanidi njia ya asili ya kusambaza programu na mikoba ya mkataba mahiri kwa anwani sawa kabisa kwenye minyororo mingi
-- Huruhusu watumiaji kuwa na anwani sawa ya mkoba mahiri kwenye mitandao mingi ya tabaka la 2 (l2), ikipunguza mzigo wa kiakili, kupunguza mkanganyiko, na kupunguza hatari ya upotezaji wa fedha kwa bahati mbaya
+- Huruhusu watumiaji kuwa na anwani sawa ya mkoba mahiri kwenye mitandao mingi ya tabaka la 2 (L2), ikipunguza mzigo wa kiakili, kupunguza mkanganyiko, na kupunguza hatari ya upotezaji wa fedha kwa bahati mbaya
 - Hubadilisha njia mbadala ambazo wasanidi wanatumia kwa sasa kufikia usawa huu, na kuifanya iwe rahisi na salama zaidi kujenga mikoba na programu za minyororo mingi
 
 Ikiwa mtumiaji ana mkoba wa mkataba mahiri leo wenye akaunti kwenye minyororo mingi inayoendana na Mashine Pepe ya Ethereum (EVM), mara nyingi huishia na anwani tofauti kabisa kwenye mitandao tofauti. Hii sio tu inachanganya, lakini inaweza kusababisha upotezaji wa fedha kwa bahati mbaya.
 
-**Usambazaji wa Mapema wa Kiwanda cha Kuamua (au EIP-7997)** hupa wasanidi njia ya asili, iliyojengwa ndani ya kusambaza programu zao zilizogatuliwa na mikoba ya mkataba mahiri kwa anwani sawa kabisa kwenye minyororo mingi ya EVM, ikijumuisha Mtandao Mkuu wa Ethereum, mitandao ya tabaka la 2 (l2), na zaidi. Ikiwa itapitishwa, itaruhusu mtumiaji kuwa na anwani sawa kabisa kwenye kila mnyororo unaoshiriki, ikipunguza kwa kiasi kikubwa mzigo wa kiakili na uwezekano wa kosa la mtumiaji.
+**Usambazaji wa Mapema wa Kiwanda cha Kuamua (au EIP-7997)** hupa wasanidi njia ya asili, iliyojengwa ndani ya kusambaza programu zao zilizogatuliwa na mikoba ya mkataba mahiri kwa anwani sawa kabisa kwenye minyororo mingi ya EVM, ikijumuisha Mtandao Mkuu wa Ethereum, mitandao ya tabaka la 2 (L2), na zaidi. Ikiwa itapitishwa, itaruhusu mtumiaji kuwa na anwani sawa kabisa kwenye kila mnyororo unaoshiriki, ikipunguza kwa kiasi kikubwa mzigo wa kiakili na uwezekano wa kosa la mtumiaji.
 
 Usambazaji wa Mapema wa Kiwanda cha Kuamua hufanya kazi kwa kuweka kwa kudumu programu ndogo, maalum ya kiwanda katika eneo linalofanana (haswa, anwani 0x12) kwenye kila mnyororo unaoshiriki unaoendana na EVM. Lengo lake ni kutoa mkataba wa kiwanda wa ulimwengu wote, wa kawaida ambao unaweza kupitishwa na mtandao wowote unaoendana na EVM; mradi mnyororo wa EVM unashiriki na kupitisha kiwango hiki, wasanidi wataweza kukitumia kusambaza mikataba yao mahiri kwa anwani sawa kabisa kwenye mtandao huo.
 
@@ -290,13 +289,13 @@ Ili kuthibitisha usanidi wako kabla ya Glamsterdam kuanzishwa kwenye Mtandao Mku
 
 ### Ni maboresho gani ambayo Glamsterdam itajumuisha kwa kuongeza uwezo wa L1? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
-Kipengele kikuu ni ePBS (EIP-7732), ambayo hutenganisha kazi nzito ya kuthibitisha miamala ya mtandao kutoka kwa kazi ya kufikia mwafaka. Hii hupanua dirisha la uenezaji wa data kutoka sekunde 2 hadi takriban sekunde 9, ikifungulia uwezo wa Ethereum kushughulikia kwa usalama uwezo wa upitishaji wa muamala wa juu zaidi na kuchukua blobs zaidi za data kwa mitandao ya tabaka la 2 (l2).
+Kipengele kikuu ni ePBS (EIP-7732), ambayo hutenganisha kazi nzito ya kuthibitisha miamala ya mtandao kutoka kwa kazi ya kufikia mwafaka. Hii hupanua dirisha la uenezaji wa data kutoka sekunde 2 hadi takriban sekunde 9, ikifungulia uwezo wa Ethereum kushughulikia kwa usalama uwezo wa upitishaji wa muamala wa juu zaidi na kuchukua blobs zaidi za data kwa mitandao ya tabaka la 2 (L2).
 
-### Je, Glamsterdam itashusha ada kwenye Ethereum (tabaka la 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
+### Je, Glamsterdam itapunguza ada kwenye Ethereum (tabaka la 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Ndiyo, Glamsterdam ina uwezekano mkubwa wa kupunguza ada kwa watumiaji wa kila siku! Kupunguza gesi ya muamala ya asili (au EIP-2780) hupunguza ada ya msingi ya kutuma ETH, na kufanya ETH kuwa nafuu zaidi kutumia kwa malipo ya kila siku.
+Sio moja kwa moja. Chini ya [gesi ya muamala ya asili inayotegemea rasilimali (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), hamisho la kawaida la ETH kati ya akaunti zilizopo bado hugharimu gesi 21,000. Vitendo vinavyounda hali mpya, kama vile kutuma ETH kwa anwani mpya kabisa, vinakuwa ghali zaidi, kwa sababu sasa vinalipia data ya kudumu vinayoongeza.
 
-Kwa kuongezea, kwa uendelevu wa muda mrefu, Glamsterdam inaanzisha Orodha za Ufikiaji za Kiwango cha Kitalu (BALs). Hii inawezesha uchakataji sambamba na kuandaa tabaka la 1 (l1) kushughulikia kwa usalama vikomo vya juu vya gesi vya jumla katika siku zijazo, ambayo ina uwezekano wa kupunguza gharama za gesi kwa kila muamala kadiri uwezo unavyokua.
+Kwa muda mrefu, Glamsterdam inaanzisha Orodha za Ufikiaji za Kiwango cha Kitalu (BALs). Hii huwezesha uchakataji sambamba na kuandaa L1 kushughulikia kwa usalama vikomo vya gesi vya jumla vya juu zaidi katika siku zijazo, ambayo huenda itapunguza gharama za gesi kwa kila muamala kadiri uwezo unavyokua.
 
 ### Je, kutakuwa na mabadiliko yoyote kwa mikataba yangu mahiri iliyopo baada ya Glamsterdam? {#will-my-smart-contracts-change}
 

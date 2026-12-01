@@ -50,7 +50,7 @@ Aplikasi didukung oleh kontrak pintar — potongan kode yang hidup di rantai blo
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustrasi pengembang Ethereum membangun blok](./developers-eth-blocks.png)
 
 </div>
 

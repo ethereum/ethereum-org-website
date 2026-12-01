@@ -14,11 +14,11 @@ published: 2024-07-15
 
 在大多数情况下，去中心化应用 (dapp) 使用服务器来分发软件，但所有实际的交互都发生在客户端（通常是 Web 浏览器）和区块链之间。
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Web 服务器、客户端和区块链之间的正常交互](./fig-1.svg)
 
 然而，在某些情况下，应用程序会受益于拥有一个独立运行的服务器组件。这样的服务器将能够通过发出交易来响应事件以及来自其他来源（如 API）的请求。
 
-![The interaction with the addition of a server](./fig-2.svg)
+![添加服务器后的交互](./fig-2.svg)
 
 这样的服务器可以完成几个可能的任务。
 

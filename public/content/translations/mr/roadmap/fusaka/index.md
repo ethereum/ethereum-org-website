@@ -53,7 +53,7 @@ authors: ["निक्सो", "मारिओ हॅवेल"]
 
 जेव्हा डेंकुन अपग्रेडमध्ये नेटवर्कमध्ये पहिल्यांदा ब्लॉब्स जोडले गेले, तेव्हा लक्ष्य 3 होते. ते पेक्ट्रामध्ये 6 पर्यंत वाढवले गेले आणि, फुसाकानंतर, आता ते या प्रमुख नेटवर्क अपग्रेड्सपासून स्वतंत्रपणे शाश्वत दराने वाढवले जाऊ शकते.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![प्रति ब्लॉक सरासरी ब्लॉब संख्या आणि अपग्रेड्ससह वाढणारी लक्ष्ये दर्शवणारा तक्ता](./average-blob-count-per-block.webp)
 
 आलेख स्रोत: [इथेरियम ब्लॉब्स - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

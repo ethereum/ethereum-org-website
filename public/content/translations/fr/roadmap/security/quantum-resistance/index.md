@@ -54,7 +54,7 @@ La propriété d'agrégation qui rend BLS efficace (combiner des centaines de mi
 
 ### 2. Disponibilité des données : engagements KZG {#data-availability-kzg}
 
-**Ce que cela fait** : Les engagements polynomiaux KZG garantissent que les données (en particulier les données de [blob](/glossary/#blob) provenant des rollup) sont disponibles sur le réseau sans obliger chaque nœud à les télécharger dans leur intégralité.
+**Ce que cela fait** : Les engagements polynomiaux KZG garantissent que les données (en particulier les données de [blob](/glossary/#proto-danksharding) provenant des rollup) sont disponibles sur le réseau sans obliger chaque nœud à les télécharger dans leur intégralité.
 
 **Pourquoi c'est vulnérable** : Les engagements KZG reposent sur des couplages de courbes elliptiques, la même structure mathématique que les ordinateurs quantiques peuvent attaquer.
 
@@ -80,7 +80,7 @@ C'est une approche pragmatique. Les utilisateurs et les portefeuilles qui souhai
 
 ### 4. Preuves à divulgation nulle de connaissance de la couche applicative {#zk-proofs}
 
-**Ce que cela fait** : Les systèmes de preuve sont utilisés par les rollup de couche 2 (l2) pour vérifier les calculs sans les réexécuter, et, lorsqu'une application implémente la propriété à divulgation nulle de connaissance, pour prouver des affirmations sans révéler les entrées privées sous-jacentes.
+**Ce que cela fait** : Les systèmes de preuve sont utilisés par les rollup de couche 2 (L2) pour vérifier les calculs sans les réexécuter, et, lorsqu'une application implémente la propriété à divulgation nulle de connaissance, pour prouver des affirmations sans révéler les entrées privées sous-jacentes.
 
 **Pourquoi c'est vulnérable** : De nombreux systèmes de preuve à divulgation nulle de connaissance populaires (les SNARK utilisant des couplages de courbes elliptiques) reposent sur des hypothèses vulnérables aux ordinateurs quantiques.
 

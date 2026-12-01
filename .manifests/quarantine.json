@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "file": "public/content/bridges/index.md",
-      "locale": "ur",
-      "englishHash": "441cdf7ebc66",
-      "class": "gate",
-      "reason": "[gate] public/content/translations/ur/bridges/index.md: 1 check(s) failed -- structure jsx-tags: Divider (en=6 tr=5)",
-      "attempts": 1,
-      "firstSeen": "2026-11-27T10:11:35.553Z",
-      "lastSeen": "2026-11-27T10:11:35.553Z",
-      "expiresAt": "2026-12-11T10:11:35.553Z"
-    },
-    {
       "file": "public/content/developers/docs/networking-layer/portal-network/index.md",
       "locale": "ja",
       "englishHash": "65bd66688cd5",
@@ -288,48 +277,48 @@
       "expiresAt": "2026-12-07T07:22:45.047Z"
     },
     {
-      "file": "public/content/developers/tutorials/short-abi/index.md",
+      "file": "public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md",
+      "locale": "zh-tw",
+      "englishHash": "ded20a67a116",
+      "class": "gate",
+      "reason": "[gate] public/content/translations/zh-tw/guides/how-to-check-and-remove-eip-7702-delegation/index.md: 1 check(s) failed -- structure internal-href: /glossary/#gas (en=1 tr=2)",
+      "attempts": 2,
+      "firstSeen": "2026-12-01T05:01:45.025Z",
+      "lastSeen": "2026-12-01T06:14:02.989Z",
+      "expiresAt": "2026-12-15T06:14:02.989Z"
+    },
+    {
+      "file": "src/intl/en/page-courses.json",
+      "locale": "hi",
+      "englishHash": "7c0a29bd048d",
+      "class": "gate",
+      "reason": "[gate] src/intl/hi/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-custody-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-calls-wrong: {count} appears 1x in en, 2x in tr",
+      "attempts": 1,
+      "firstSeen": "2026-12-01T02:32:03.236Z",
+      "lastSeen": "2026-12-01T02:32:03.236Z",
+      "expiresAt": "2026-12-15T02:32:03.236Z"
+    },
+    {
+      "file": "src/intl/en/page-courses.json",
       "locale": "it",
-      "englishHash": "dc63900371f0",
+      "englishHash": "7c0a29bd048d",
       "class": "gate",
-      "reason": "[gate] public/content/translations/it/developers/tutorials/short-abi/index.md: 4 check(s) failed -- structure code-fence-content: fence 3 (`solidity`) body differs from English; structure code-fence-content: fence 5 (`solidity`) body differs from English; structure code-fence-content: fence 6 (`soli",
+      "reason": "[gate] src/intl/it/page-courses.json: 1 check(s) failed -- structure json-placeholder: page-courses-widget-exit-fast-settled: en={amount} tr={}",
       "attempts": 1,
-      "firstSeen": "2026-11-28T07:45:46.529Z",
-      "lastSeen": "2026-11-28T07:45:46.529Z",
-      "expiresAt": "2026-12-12T07:45:46.529Z"
+      "firstSeen": "2026-12-01T02:30:36.513Z",
+      "lastSeen": "2026-12-01T02:30:36.513Z",
+      "expiresAt": "2026-12-15T02:30:36.513Z"
     },
     {
-      "file": "public/content/developers/tutorials/short-abi/index.md",
-      "locale": "ja",
-      "englishHash": "dc63900371f0",
+      "file": "src/intl/en/page-courses.json",
+      "locale": "ta",
+      "englishHash": "7c0a29bd048d",
       "class": "gate",
-      "reason": "[gate] public/content/translations/ja/developers/tutorials/short-abi/index.md: 5 check(s) failed -- structure code-fence-content: fence 3 (`solidity`) body differs from English; structure code-fence-content: fence 5 (`solidity`) body differs from English; structure code-fence-content: fence 6 (`soli",
+      "reason": "[gate] src/intl/ta/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-reward-sort-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-red-flag-sort-hint: {count} appears 1x in en, 2x in tr",
       "attempts": 1,
-      "firstSeen": "2026-11-28T07:45:18.901Z",
-      "lastSeen": "2026-11-28T07:45:18.901Z",
-      "expiresAt": "2026-12-12T07:45:18.901Z"
-    },
-    {
-      "file": "public/content/developers/tutorials/short-abi/index.md",
-      "locale": "ur",
-      "englishHash": "dc63900371f0",
-      "class": "gate",
-      "reason": "[gate] public/content/translations/ur/developers/tutorials/short-abi/index.md: 9 check(s) failed -- structure internal-href: /developers/docs/gas/#what-is-gas (en=1 tr=0); structure code-fence-content: fence 3 (`solidity`) body differs from English; structure code-fence-content: fence 5 (`solidity`)",
-      "attempts": 1,
-      "firstSeen": "2026-11-28T07:50:03.988Z",
-      "lastSeen": "2026-11-28T07:50:03.988Z",
-      "expiresAt": "2026-12-12T07:50:03.989Z"
-    },
-    {
-      "file": "public/content/roadmap/privacy/index.md",
-      "locale": "ar",
-      "englishHash": "b9948e9f8a37",
-      "class": "gate",
-      "reason": "[gate] public/content/translations/ar/roadmap/privacy/index.md: 2 check(s) failed -- structure nested-tag-in-attr:  title=\"كيف تتيح معاملات الإطار (<span dir=\"ltr\"; mdx Unexpected character `\"` (U+0022) in attribute name, expected an attribute name character such as letters, digits, `$`, or `_`; `=`",
-      "attempts": 1,
-      "firstSeen": "2026-11-27T14:26:54.352Z",
-      "lastSeen": "2026-11-27T14:26:54.352Z",
-      "expiresAt": "2026-12-11T14:26:54.352Z"
+      "firstSeen": "2026-12-01T03:54:00.802Z",
+      "lastSeen": "2026-12-01T03:54:00.802Z",
+      "expiresAt": "2026-12-15T03:54:00.802Z"
     }
   ]
 }

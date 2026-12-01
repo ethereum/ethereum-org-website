@@ -13,11 +13,11 @@ published: 2024-07-15
 
 In den meisten Fällen verwendet eine dezentrale App einen Server, um die Software zu verteilen, aber die gesamte eigentliche Interaktion findet zwischen dem Client (typischerweise dem Webbrowser) und der Blockchain statt.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Normale Interaktion zwischen Webserver, Client und Blockchain](./fig-1.svg)
 
 Es gibt jedoch einige Fälle, in denen eine Anwendung von einer unabhängig laufenden Serverkomponente profitieren würde. Ein solcher Server wäre in der Lage, auf Ereignisse und auf Anfragen aus anderen Quellen, wie z. B. einer API, durch das Ausgeben von Transaktionen zu reagieren.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Die Interaktion mit einem zusätzlichen Server](./fig-2.svg)
 
 Es gibt mehrere mögliche Aufgaben, die ein solcher Server erfüllen könnte.
 

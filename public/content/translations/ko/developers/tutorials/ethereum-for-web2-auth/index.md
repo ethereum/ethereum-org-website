@@ -31,7 +31,7 @@ SAML은 중앙화된 프로토콜입니다. 서비스 제공자(SP)는 신원 �
 
 예를 들어, SP는 기업에 여행 서비스를 제공하는 여행사일 수 있고, IdP는 회사의 내부 웹사이트일 수 있습니다. 직원이 출장을 예약해야 할 때, 여행사는 직원이 실제로 여행을 예약하기 전에 회사에서 인증을 받도록 보냅니다.
 
-![Step by step SAML process](./fig-01-saml.png)
+![단계별 SAML 프로세스](./fig-01-saml.png)
 
 이것이 브라우저, SP, IdP라는 세 주체가 접근 권한을 협상하는 방식입니다. SP는 브라우저를 사용하는 사용자에 대해 사전에 알 필요가 없으며, 단지 IdP를 신뢰하기만 하면 됩니다.
 
@@ -39,11 +39,11 @@ SAML은 중앙화된 프로토콜입니다. 서비스 제공자(SP)는 신원 �
 
 이더리움은 탈중앙화된 시스템입니다. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![이더리움 로그온](./fig-02-eth-logon.png)
 
 사용자는 개인 키(일반적으로 브라우저 확장 프로그램에 보관됨)를 가지고 있습니다. 개인 키에서 공개키를 도출할 수 있으며, 이를 통해 20바이트 주소를 얻을 수 있습니다. 사용자가 시스템에 로그인해야 할 때, 논스(일회용 값)가 포함된 메시지에 서명하도록 요청받습니다. 서버는 해당 주소에서 서명이 생성되었는지 확인할 수 있습니다.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![증명에서 추가 데이터 가져오기](./fig-03-eas-data.png)
 
 서명은 이더리움 주소만 확인합니다. 다른 사용자 속성을 얻으려면 일반적으로 [증명](https://attest.org/)을 사용합니다. 증명에는 일반적으로 다음 필드가 있습니다.
 
@@ -90,7 +90,7 @@ SAML은 중앙화된 프로토콜입니다. 서비스 제공자(SP)는 신원 �
 
 단계별로 일어나는 일은 다음과 같습니다.
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![이더리움 없는 일반 SAML 로그온](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ pnpm start
 
 변경 사항은 이전 다이어그램의 4\~5단계에 있습니다.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![이더리움 서명을 사용한 SAML](./fig-05-saml-w-signature.png)
 
 변경된 유일한 파일은 `idp.mts`입니다. 변경된 부분은 다음과 같습니다.
 
@@ -762,7 +762,7 @@ pnpm start
 
 ### 상세 설명 {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![이더리움 주소에서 이메일 가져오기](./fig-06-saml-sig-n-email.png)
 
 새로운 단계는 GraphQL 통신인 5.6단계와 5.7단계입니다.
 

@@ -8,7 +8,7 @@ Existem várias maneiras de armazenar informações diretamente na blockchain ou
 
 - Blobs da EIP-4844
 - Dados de chamada (calldata)
-- Offchain com mecanismos da camada 1 (l1)
+- Offchain com mecanismos da camada 1 (L1)
 - "Código" do contrato
 - Eventos
 - Armazenamento da EVM
@@ -31,7 +31,7 @@ Em geral, a segurança da informação consiste em três atributos:
 
 - _Disponibilidade_, a informação está disponível para qualquer entidade autorizada. Na blockchain, isso geralmente é alcançado tendo a informação disponível em cada [nó completo](https://ethereum.org/developers/docs/nodes-and-clients/#full-node).
 
-As diferentes soluções aqui têm todas uma excelente integridade, porque os hashes são publicados na camada 1 (l1). No entanto, elas têm diferentes garantias de disponibilidade.
+As diferentes soluções aqui têm todas uma excelente integridade, porque os hashes são publicados na camada 1 (L1). No entanto, elas têm diferentes garantias de disponibilidade.
 
 ## Pré-requisitos {#prerequisites}
 
@@ -63,7 +63,7 @@ Os dados de chamada referem-se aos bytes enviados como parte da transação. Ele
 
 Este é o método mais barato para colocar dados permanentemente na blockchain. O custo por byte é de 4 de gás de execução (se o byte for zero) ou 16 de gás (qualquer outro valor). Se os dados forem compactados, o que é uma prática padrão, então cada valor de byte é igualmente provável, de modo que o custo médio é de aproximadamente 15,95 de gás por byte.
 
-No momento da redação, os preços são 12 gwei/gás e 2300 $/ETH, o que significa que o custo é de aproximadamente 45 centavos por kilobyte. Como esse era o método mais barato antes da EIP-4844, este é o método que os rollups usavam para armazenar informações de transação, que precisam estar disponíveis para [desafios de falha](https://docs.optimism.io/stack/protocol/overview#fault-proofs), mas não precisam ser acessíveis diretamente onchain.
+No momento da redação, os preços são 12 gwei/gás e 2300 $/ETH, o que significa que o custo é de aproximadamente 45 centavos por kilobyte. Como esse era o método mais barato antes da EIP-4844, este é o método que os rollups usavam para armazenar informações de transação, que precisam estar disponíveis para [desafios de falha](https://docs.optimism.io/op-stack/fault-proofs/explainer), mas não precisam ser acessíveis diretamente onchain.
 
 Aqui estão os endereços para ver as transações publicadas por alguns rollups famosos.
 
@@ -73,7 +73,7 @@ Aqui estão os endereços para ver as transações publicadas por alguns rollups
 | [Arbitrum](https://arbitrum.io/)     | [`0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6`](https://eth.blockscout.com/address/0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6) |
 | [Base](https://base.org/)            | [`0xFF00000000000000000000000000000000008453`](https://eth.blockscout.com/address/0xFF00000000000000000000000000000000008453) |
 
-## Offchain com mecanismos da camada 1 (l1) {#offchain-with-l1-mechs}
+## Offchain com mecanismos da camada 1 (L1) {#offchain-with-l1-mechs}
 
 Dependendo de suas compensações de segurança, pode ser aceitável colocar as informações em outro lugar e usar um mecanismo que garanta que os dados estejam disponíveis quando necessário. Existem dois requisitos para que isso funcione:
 
@@ -112,7 +112,7 @@ Esta tabela resume as diferentes opções, suas vantagens e desvantagens.
 | --------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Blobs da EIP-4844              | Offchain            | Garantia do Ethereum por [\~18 dias](https://github.com/ethereum/consensus-specs/blob/master/specs/deneb/p2p-interface.md#configuration) | Apenas o hash está disponível                                           |                                                                         |
 | Dados de chamada                    | Offchain            | Garantia do Ethereum para sempre (parte da blockchain)                                                                                | Disponível apenas se gravado em um contrato e nessa transação |
-| Offchain com mecanismos da camada 1 (l1) | Offchain            | Garantia de "um verificador honesto" durante o período de desafio                                                                        | Apenas hash                                                        | Garantido pelo mecanismo de desafio, apenas durante o período de desafio |
+| Offchain com mecanismos da camada 1 (L1) | Offchain            | Garantia de "um verificador honesto" durante o período de desafio                                                                        | Apenas hash                                                        | Garantido pelo mecanismo de desafio, apenas durante o período de desafio |
 | Código do contrato               | Onchain ou offchain | Garantia do Ethereum para sempre (parte da blockchain)                                                                                | Sim                                                              | Gravado em um endereço "aleatório", não pode começar com `0xEF`                 |
 | Eventos                      | Onchain             | Garantia do Ethereum para sempre (parte da blockchain)                                                                                | Não                                                               |
 | Armazenamento                     | Onchain             | Garantia do Ethereum para sempre (parte da blockchain e do estado atual até ser substituído)                                        | Sim                                                              |

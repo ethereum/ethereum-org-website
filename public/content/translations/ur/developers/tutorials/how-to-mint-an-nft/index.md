@@ -85,7 +85,7 @@ node -p "JSON.stringify(require('./artifacts/contracts/MyNFT.sol/MyNFT.json').ab
 
 اب، اپنے کنٹریکٹ کے ساتھ تعامل کرنے کے لیے، ہمیں اپنے کوڈ میں اس کی ایک مثال بنانے کی ضرورت ہے۔ ایسا کرنے کے لیے ہمیں اپنے کنٹریکٹ کے پتہ کی ضرورت ہوگی، جسے ہمارے تعینات کرنے کے سکرپٹ نے حصہ 1 میں پرنٹ کیا تھا۔ آپ اسے [<span dir="ltr">Etherscan</span>](https://sepolia.etherscan.io/) یا [<span dir="ltr">Blockscout</span>](https://eth-sepolia.blockscout.com/) پر بھی اس پتہ کو تلاش کر کے پا سکتے ہیں جسے آپ نے کنٹریکٹ تعینات کرنے کے لیے استعمال کیا تھا۔
 
-![View your contract address on Etherscan](./view-contract-etherscan.png)
+![Etherscan پر اپنے کنٹریکٹ کا پتہ دیکھیں](./view-contract-etherscan.png)
 
 مندرجہ بالا مثال میں، ہمارے کنٹریکٹ کا پتہ <span dir="ltr">0x5a738a5c5fe46a1fd5ee7dd7e38f722e2aef7778</span> ہے۔
 
@@ -172,7 +172,7 @@ async function mintNFT(tokenURI) {
 
 > ایک الگ ونڈو میں `https://gateway.pinata.cloud/ipfs/<metadata-CID>` لوڈ کر کے دو بار چیک کریں کہ آپ نے جو <span dir="ltr">CID</span> کاپی کیا ہے وہ آپ کے **nft-metadata.json** سے لنک کرتا ہے۔ صفحہ نیچے دیے گئے سکرین شاٹ جیسا نظر آنا چاہیے:
 
-![Your page should display the json metadata](./metadataJSON.png)_آپ کے صفحے کو <span dir="ltr">json</span> میٹا ڈیٹا دکھانا چاہیے_
+![آپ کے صفحے کو json میٹا ڈیٹا دکھانا چاہیے](./metadataJSON.png)_آپ کے صفحے کو <span dir="ltr">json</span> میٹا ڈیٹا دکھانا چاہیے_
 
 مجموعی طور پر، آپ کا کوڈ کچھ اس طرح نظر آنا چاہیے:
 
@@ -218,7 +218,7 @@ Your NFT was minted in block <block number>
 
 اپنے ٹرانزیکشن کی تفصیلات دیکھنے کے لیے، [<span dir="ltr">Etherscan</span>](https://sepolia.etherscan.io/) یا [<span dir="ltr">Blockscout</span>](https://eth-sepolia.blockscout.com/) پر اس کا ہیش تلاش کریں۔
 
-![View your NFT transaction hash on Etherscan](./view-nft-etherscan.png)_<span dir="ltr">Etherscan</span> پر اپنا <span dir="ltr">NFT</span> ٹرانزیکشن ہیش دیکھیں_
+![Etherscan پر اپنا NFT ٹرانزیکشن ہیش دیکھیں](./view-nft-etherscan.png)_<span dir="ltr">Etherscan</span> پر اپنا <span dir="ltr">NFT</span> ٹرانزیکشن ہیش دیکھیں_
 
 اور بس! اب آپ نے ایتھیریم بلاک چین پر ایک <span dir="ltr">NFT</span> کے ساتھ تعینات اور ڈھلائی کر لی ہے <Emoji text=":money_mouth_face:" size={1} />
 

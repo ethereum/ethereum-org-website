@@ -54,7 +54,7 @@ Vlastnost agregace, díky které je BLS efektivní (spojení stovek tisíc podpi
 
 ### 2. Dostupnost dat: Závazky KZG {#data-availability-kzg}
 
-**Co to dělá**: Polynomiální závazky KZG zajišťují, že data (zejména data [blobů](/glossary/#blob) z rollupů) jsou v síti dostupná, aniž by každý uzel musel stahovat všechna.
+**Co to dělá**: Polynomiální závazky KZG zajišťují, že data (zejména data [blobů](/glossary/#proto-danksharding) z rollupů) jsou v síti dostupná, aniž by každý uzel musel stahovat všechna.
 
 **Proč je to zranitelné**: Závazky KZG spoléhají na párování eliptických křivek, stejnou matematickou strukturu, na kterou mohou kvantové počítače zaútočit.
 

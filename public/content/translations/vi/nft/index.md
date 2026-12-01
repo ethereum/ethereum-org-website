@@ -69,7 +69,7 @@ Hoặc xem xét một vé tham dự một sự kiện thể thao. Giống như *
 
 Trên ethereum.org, **NFT được sử dụng để chứng minh rằng mọi người đã đóng góp một cách có ý nghĩa** cho kho lưu trữ GitHub của chúng tôi (lập trình trang web, viết hoặc sửa đổi một bài viết...), dịch nội dung của chúng tôi hoặc tham dự các cuộc gọi cộng đồng của chúng tôi và chúng tôi thậm chí còn có tên miền NFT của riêng mình. Nếu bạn đóng góp cho ethereum.org, bạn có thể yêu cầu nhận một NFT [POAP](/glossary/#poap). Một số buổi gặp mặt tiền mã hóa đã sử dụng POAP làm vé. [Tìm hiểu thêm về việc đóng góp](/contributing/#poap). Bạn cũng có thể khám phá trang [đồ sưu tầm ethereum.org](/collectibles/) của chúng tôi để xem các NFT thành tựu của cộng đồng.
 
-![ethereum.org POAP](./poap.png)
+![POAP của ethereum.org](./poap.png)
 
 Trang web này cũng có một tên miền thay thế được hỗ trợ bởi NFT, **ethereum.eth**. Địa chỉ `.org` của chúng tôi được quản lý tập trung bởi một nhà cung cấp hệ thống phân giải tên miền (DNS), trong khi ethereum`.eth` được đăng ký trên Ethereum thông qua Dịch vụ Tên miền Ethereum (ENS). Và nó được sở hữu và quản lý bởi chúng tôi. [Kiểm tra bản ghi ENS của chúng tôi](https://app.ens.domains/name/ethereum.eth)
 

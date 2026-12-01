@@ -14,11 +14,11 @@ published: 2024-07-15
 
 대부분의 경우 탈중앙화 애플리케이션 (dapp)은 소프트웨어를 배포하기 위해 서버를 사용하지만, 실제 모든 상호작용은 클라이언트(일반적으로 웹 브라우저)와 블록체인 사이에서 발생합니다.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![웹 서버, 클라이언트, 블록체인 간의 일반적인 상호작용](./fig-1.svg)
 
 하지만 애플리케이션이 독립적으로 실행되는 서버 컴포넌트를 가질 때 이점을 얻는 경우도 있습니다. 이러한 서버는 이벤트를 비롯해 API와 같은 다른 소스에서 오는 요청에 트랜잭션을 발행하여 응답할 수 있습니다.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![서버가 추가된 상호작용](./fig-2.svg)
 
 이러한 서버가 수행할 수 있는 몇 가지 작업이 있습니다.
 
