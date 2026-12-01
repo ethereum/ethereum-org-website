@@ -62,7 +62,7 @@ cd /share
 
 L'image est fournie avec plusieurs versions de `solc` préinstallées. Utilisez `solc-select versions` pour les lister, et `solc-select install` et `solc-select use` comme indiqué ci-dessus pour changer de version.
 
-### Running a script {#running-a-script}
+### Exécuter un script {#running-a-script}
 
 Pour exécuter un script Python avec Python 3 :
 
@@ -70,7 +70,7 @@ Pour exécuter un script Python avec Python 3 :
 python3 script.py
 ```
 
-### Command line {#command-line}
+### Ligne de commande {#command-line}
 
 **Ligne de commande contre scripts définis par l'utilisateur.** Slither est fourni avec un ensemble de détecteurs prédéfinis qui trouvent de nombreux bugs courants. Appeler Slither depuis la ligne de commande exécutera tous les détecteurs, aucune connaissance détaillée de l'analyse statique n'est nécessaire :
 
@@ -96,7 +96,7 @@ Nous ne passerons pas en revue de manière exhaustive les techniques d'analyse s
 
 Contrairement à une analyse dynamique, qui raisonne sur un seul chemin d'exécution, l'analyse statique raisonne sur tous les chemins à la fois. Pour ce faire, elle s'appuie sur une représentation de code différente. Les deux plus courantes sont l'arbre de syntaxe abstraite (AST) et le graphe de flux de contrôle (CFG).
 
-### Abstract Syntax Trees (AST) {#abstract-syntax-trees-ast}
+### Arbres de syntaxe abstraite (AST) {#abstract-syntax-trees-ast}
 
 Les AST sont utilisés chaque fois que le compilateur analyse du code. C'est probablement la structure la plus basique sur laquelle une analyse statique peut être effectuée.
 
@@ -188,7 +188,7 @@ Slither est doté de capacités intégrées de [dépendance de données](https:/
 
 Un exemple d'utilisation de la dépendance de données peut être trouvé dans le [détecteur d'égalité stricte dangereuse](https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities). Ici, Slither recherchera une comparaison d'égalité stricte avec une valeur dangereuse ([incorrect_strict_equality.py#L86-L87](https://github.com/crytic/slither/blob/6d86220a53603476f9567c3358524ea4db07fb25/slither/detectors/statements/incorrect_strict_equality.py#L86-L87)), et informera l'utilisateur qu'il devrait utiliser `>=` ou `<=` plutôt que `==`, pour empêcher un attaquant de piéger le contrat. Entre autres, le détecteur considérera comme dangereuse la valeur de retour d'un appel à `balanceOf(address)` ([incorrect_strict_equality.py#L63-L64](https://github.com/crytic/slither/blob/6d86220a53603476f9567c3358524ea4db07fb25/slither/detectors/statements/incorrect_strict_equality.py#L63-L64)), et utilisera le moteur de dépendance de données pour suivre son utilisation.
 
-#### Fixed-point computation {#fixed-point-computation-2}
+#### Calcul de point fixe {#fixed-point-computation-2}
 
 Si votre analyse navigue à travers le CFG et suit les arêtes, vous êtes susceptible de voir des nœuds déjà visités. Par exemple, si une boucle est présentée comme indiqué ci-dessous :
 
@@ -222,7 +222,7 @@ slither = Slither('/path/to/project')
 
 ```
 
-### Exploring contracts and functions {#exploring-contracts-and-functions}
+### Explorer les contrats et les fonctions {#exploring-contracts-and-functions}
 
 Un objet `Slither` possède :
 

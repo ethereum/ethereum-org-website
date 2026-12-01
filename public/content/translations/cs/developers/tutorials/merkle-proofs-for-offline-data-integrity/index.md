@@ -9,7 +9,7 @@ lang: cs
 published: 2021-12-30
 ---
 
-## Introduction {#introduction}
+## Úvod {#introduction}
 
 Ideálně bychom chtěli ukládat vše do úložiště Etherea, které je uloženo na tisících počítačích a má extrémně vysokou dostupnost (data nelze cenzurovat) a integritu (data nelze neoprávněně upravovat), ale uložení 32bajtového slova obvykle stojí 20 000 gasu. Při ceně přes 600 gasu za bajt je to pro mnoho použití příliš drahé.
 
@@ -17,7 +17,7 @@ K vyřešení tohoto problému ekosystém Etherea vyvinul [mnoho alternativních
 
 V tomto článku se dozvíte, **jak** zajistit integritu dat bez ukládání dat na blockchain pomocí [Merkleových důkazů](https://en.wikipedia.org/wiki/Merkle_tree).
 
-## How does it work? {#how-does-it-work}
+## Jak to funguje? {#how-does-it-work}
 
 Teoreticky bychom mohli onchain uložit pouze hash dat a posílat všechna data v transakcích, které to vyžadují. To je však stále příliš drahé. Bajt dat v transakci stojí asi 16 gasu, neboli asi 16 000 gasu za kilobajt. Při zhruba 16 milionech gasu za megabajt je to pro mnoho použití stále příliš drahé, a to i bez dodatečných nákladů na hashování dat.
 
@@ -27,7 +27,7 @@ Teoreticky bychom mohli onchain uložit pouze hash dat a posílat všechna data 
 
 Kořenový hash je jedinou částí, kterou je třeba uložit onchain. K prokázání určité hodnoty poskytnete všechny hashe, které s ní musí být zkombinovány, abyste získali kořen. Například k prokázání `C` poskytnete `D`, `H(A-B)` a `H(E-H)`.
 
-## Implementation {#implementation}
+## Implementace {#implementation}
 
 [Ukázkový kód je k dispozici zde](https://github.com/qbzzt/merkle-proofs-for-offline-data-integrity). Všimněte si, že ukázkový repozitář používá starší sadu nástrojů (Hardhat 2, Waffle a ethers v5). Kód v tomto článku byl aktualizován pro [ethers v6](https://docs.ethers.org/v6/getting-started/), což je to, co dnes instaluje `npm install ethers`.
 
@@ -35,7 +35,7 @@ Kořenový hash je jedinou částí, kterou je třeba uložit onchain. K prokáz
 
 V tomto článku používáme pro offchain výpočty JavaScript. Většina decentralizovaných aplikací má svou offchain komponentu v JavaScriptu.
 
-#### Creating the Merkle root {#creating-the-merkle-root}
+#### Vytvoření Merkleho kořene {#creating-the-merkle-root}
 
 Nejprve musíme řetězci poskytnout Merkleho kořen.
 
@@ -176,7 +176,7 @@ Hashujeme `(v[0],v[1])`, `(v[2],v[3])` atd. Takže pro sudé hodnoty potřebujem
 } // getMerkleProof
 ```
 
-### Onchain code {#onchain-code}
+### Onchain kód {#onchain-code}
 
 Nakonec tu máme kód, který kontroluje důkaz. Onchain kód je napsán v [Solidity](https://docs.soliditylang.org/en/latest/). Optimalizace je zde mnohem důležitější, protože gas je relativně drahý.
 
@@ -238,13 +238,13 @@ Tato funkce generuje hash páru. Je to jen překlad JavaScriptového kódu pro `
 
 V matematickém zápisu vypadá ověření Merkleova důkazu takto: `H(proof_n, H(proof_n-1, H(proof_n-2, ... H(proof_1, H(proof_0, value))...)))`. Tento kód to implementuje.
 
-## Merkle proofs and rollups don't mix {#merkle-proofs-and-rollups}
+## Merkleovy důkazy a rollupy se k sobě nehodí {#merkle-proofs-and-rollups}
 
 Merkleovy důkazy nefungují dobře s [rollupy](/developers/docs/scaling/#rollups). Důvodem je, že rollupy zapisují všechna transakční data na L1, ale zpracovávají je na L2. Každá vrstva Merkleova důkazu přidává k transakčním datům 32bajtový hash. Pokud máme 1024 slov dat, Merkleův důkaz vyžaduje deset vrstev, tedy 320 bajtů. Hashe vypadají náhodně, takže komprese rollupů je sotva zmenší.
 
 Od spuštění [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) ([proto-danksharding](/roadmap/danksharding/)) v březnu 2024 zveřejňují rollupy svá transakční data na L1 v blobech, které mají svůj vlastní trh s poplatky a jsou mnohem levnější než data volání. I tak je zveřejňování dat na L1 obvykle hlavní částí nákladů na rollup transakci, zatímco zpracování a úložiště na L2 jsou levné. To znamená, že na rollupu je často levnější data jednoduše zapsat do úložiště L2 (za předpokladu, že je lze od začátku vypočítat onchain, spíše než je poskytovat v transakci), než posílat Merkleův důkaz s každou transakcí, která jej používá. Přesný kompromis závisí na aktuální ceně prostoru pro bloby a gasu na L2, kterou můžete porovnat na webech, jako je [ETHBEAT](https://ethbeat.org/layer2s/costs).
 
-## Conclusion {#conclusion}
+## Závěr {#conclusion}
 
 V reálném životě možná nikdy nebudete implementovat Merkleovy stromy sami. Existují dobře známé a auditované knihovny, které můžete použít, jako je kontrakt [`MerkleProof`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#MerkleProof) od OpenZeppelin a jeho doprovodná JavaScriptová knihovna [`@openzeppelin/merkle-tree`](https://github.com/OpenZeppelin/merkle-tree), a obecně řečeno je nejlepší neimplementovat kryptografická primitiva na vlastní pěst. Doufám ale, že nyní lépe rozumíte Merkleovým důkazům a dokážete se rozhodnout, kdy se je vyplatí použít.
 

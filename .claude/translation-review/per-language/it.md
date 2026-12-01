@@ -1,5 +1,12 @@
 # it Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 57 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `how-to-use-slither-to-find-smart-contract-bugs` had 6 headings regressed to English (`Installazione`, `Esecuzione di uno script`, `Riga di comando`, `Alberi di Sintassi Astratta (AST)`, `Calcolo a punto fisso`, `Esplorazione di contratti e funzioni`).
+
+**Open:** `roadmap/pectra/maxeb` lacks the first FAQ entry (`{#change-luck-or-rewards}`), also missing on dev. `ethereum-for-web2-auth` drops the English SAML link (`onelogin.com/learn/saml`) in unchanged lines.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
 Scope: 16 tutorials, changed lines; sweeps over all 16 plus a prose read of uniswap-v2 and reverse-engineering. 1 critical fixed: an LLM glossary note leaked into a code comment (`stealth-addr:390`, restored to `// https://vite.dev/config/`). Open: none notable.
 

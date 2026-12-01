@@ -318,6 +318,10 @@ zh: closing `**` after a full-width bracket before a CJK char, or opening `**` a
 
 Bare `API`/`ABI`/`MEV`/`NFT` expanded in link text and prose (de, es, cs, it, id, tr, bn, zh, te); #80 recurrence. ar verifying lost all 24 `span dir="ltr"` wrappers; compare wrapper counts against dev for RTL locales.
 
+### 110. Latin group: English frontmatter `description` copied verbatim, headings regressed to English on same anchor (CRITICAL -- confirmed PR #20029)
+
+`prediction-markets` frontmatter `description` landed as the English string in all 11 Latin-script locales (propagation placeholder). Headings in incremental updates came back English where dev had them translated (cs merkle-proofs x7, fr/it slither x5/x6, pl ipfs x5, pt-br erc-20 transfers x2); `verify-structure` does not flag it. Sweep: parse `{#id}` headings of the PR file vs dev and vs English, flag `tr == en && dev != en`; compare frontmatter `description`/`title`/`metaTitle` to English per key. A new file can also land in a different register than its siblings (es EIP-7702 guide in `usted` among `tú` guides): count formal/informal markers against sibling files. Translations missing a whole English block that already lacks it on dev (id/it/sw maxeb FAQ entry, sw ethereum-forks `{#pectra}`, cs/fr/vi events/organizing `{#resources}`) surface only as `heading-count` errors and need a pipeline re-run, not hand edits.
+
 ## Per-Language Notes
 
 ### All 24 languages -- page-stablecoins.json, Reviewed PR #18353 (stablecoins-2026-redesign)

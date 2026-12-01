@@ -559,7 +559,7 @@ Dưới đây là mã mới.
 ```python
 from openai import OpenAI
 
-open_ai = OpenAI()  # Client đọc biến môi trường OPENAI_API_KEY
+open_ai = OpenAI()  # Máy khách đọc biến môi trường OPENAI_API_KEY
 ```
 
 Nhập và khởi tạo API OpenAI. Máy khách cũng đọc `OPENAI_BASE_URL` nếu nó được thiết lập, vì vậy cùng một mã sẽ hoạt động với các điểm cuối tương thích với OpenAI khác.

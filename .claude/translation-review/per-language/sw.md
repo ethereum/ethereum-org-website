@@ -1,5 +1,12 @@
 # Swahili (sw) -- Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.5/10
+Scope: 57 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files, EIP-7702 guide read in full.
+
+**Fixed:** `prediction-markets` `description` English verbatim.
+
+**Open:** `ethereum-forks` lacks the `### Prague-Electra ("Pectra") {#pectra}` heading and `roadmap/pectra/maxeb` lacks the first FAQ entry (both also missing on dev). Alt `Kitufe cha kazi` for "function button" reads as "work button" (`kitendakazi` is the term for function).
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 7.9/10
 Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
 

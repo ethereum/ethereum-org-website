@@ -13,7 +13,7 @@ buttons:
   - content: Esplora le app
     toId: find-a-prediction-market
     isSecondary: false
-description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
+description: "Cosa sono i mercati predittivi? Scopri come i mercati basati su Ethereum permettono a chiunque di fare trading sull'esito di eventi del mondo reale e perché le loro quote possono essere così accurate."
 ---
 
 I mercati predittivi consentono alle persone di acquistare e vendere quote sull'esito di eventi futuri. Il prezzo di una quota indica quanto il mercato nel suo complesso ritenga probabile tale esito. Hanno attirato molta attenzione durante le elezioni statunitensi del 2024.

@@ -16,7 +16,7 @@ Napisałeś niesamowitą nową aplikację dapp. Stworzyłeś dla niej nawet [int
 
 Mógłbyś skorzystać z usługi hostingu innej firmy, aby wykonała całą pracę. Ten samouczek jest przeznaczony dla osób, które chcą zrobić wystarczająco dużo, aby zrozumieć, co robią, nawet jeśli wymaga to więcej pracy.
 
-## Getting started locally {#getting-started-locally}
+## Rozpoczęcie pracy lokalnie {#getting-started-locally}
 
 Istnieje wielu [zewnętrznych dostawców IPFS](https://docs.ipfs.tech/how-to/work-with-pinning-services/#use-a-third-party-pinning-service), ale najlepiej zacząć od uruchomienia IPFS lokalnie w celach testowych.
 
@@ -40,7 +40,7 @@ Istnieje wielu [zewnętrznych dostawców IPFS](https://docs.ipfs.tech/how-to/wor
 
 7. Połącz ścieżkę z kroku z linkiem z adresem bramy, aby znaleźć swój adres. Na przykład dla powyższego przykładu adres URL to `http://127.0.0.1:8080/ipfs/QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`. Otwórz ten adres URL w przeglądarce, aby zobaczyć swoją stronę.
 
-## Uploading {#uploading}
+## Przesyłanie {#uploading}
 
 Więc teraz możesz używać IPFS do serwowania plików lokalnie, co nie jest zbyt ekscytujące. Następnym krokiem jest udostępnienie ich światu, gdy jesteś offline.
 
@@ -60,19 +60,19 @@ Osobiście uważam, że [4EVERLAND](https://docs.4everland.org/storage/4ever-pin
 
 6. Darmowe konta mają ograniczoną przestrzeń dyskową i czas przypinania. Sprawdź [cennik 4EVERLAND](https://docs.4everland.org/get-started/billing-and-pricing), aby poznać aktualne warunki.
 
-## Using from IPFS {#using-from-ipfs}
+## Korzystanie z IPFS {#using-from-ipfs}
 
 W tym momencie masz link do scentralizowanej bramy, która serwuje Twoją treść IPFS. Krótko mówiąc, Twój interfejs użytkownika może być nieco bezpieczniejszy, ale nadal nie jest odporny na cenzurę. Aby uzyskać prawdziwą odporność na cenzurę, użytkownicy muszą korzystać z IPFS [bezpośrednio z przeglądarki](https://docs.ipfs.tech/install/ipfs-companion/#prerequisites).
 
 Gdy już to zainstalujesz (i IPFS Desktop będzie działać), możesz przejść do `/ipfs/<CID>` na dowolnej bramie (na przykład `http://127.0.0.1:8080/ipfs/<CID>`), a otrzymasz tę treść, serwowaną w zdecentralizowany sposób.
 
-## Drawbacks {#drawbacks}
+## Wady {#drawbacks}
 
 Nie można niezawodnie usuwać plików IPFS, więc dopóki modyfikujesz swój interfejs użytkownika, prawdopodobnie najlepiej jest pozostawić go scentralizowanym lub użyć [międzyplanetarnego systemu nazw (IPNS)](https://docs.ipfs.tech/concepts/ipns/#mutability-in-ipfs), systemu, który zapewnia zmienność na wierzchu IPFS. Oczywiście wszystko, co jest zmienne, może zostać ocenzurowane, w przypadku IPNS poprzez wywieranie nacisku na osobę posiadającą klucz prywatny, któremu on odpowiada.
 
 Dodatkowo niektóre pakiety mają problem z IPFS, więc jeśli Twoja strona internetowa jest bardzo skomplikowana, może to nie być dobre rozwiązanie. I oczywiście wszystko, co opiera się na integracji z serwerem, nie może zostać zdecentralizowane tylko poprzez umieszczenie strony klienta w IPFS.
 
-## Discoverability via ENS {#discoverability}
+## Odkrywalność poprzez ENS {#discoverability}
 
 Możesz ustawić [hash treści](https://docs.ens.domains/ensip/7) nazwy ENS (takiej jak vitalik.eth) na swój CID IPFS. Użytkownicy mogą wtedy dotrzeć do Twojej strony przez bramę obsługującą ENS, taką jak [eth.limo](https://eth.limo/) (na przykład `https://vitalik.eth.limo`), lub bezpośrednio w przeglądarkach, które rozwiązują nazwy ENS. Pamiętaj, że aktualizacja hasha treści to transakcja onchain, więc każda nowa wersja Twojego interfejsu użytkownika jej wymaga.
 

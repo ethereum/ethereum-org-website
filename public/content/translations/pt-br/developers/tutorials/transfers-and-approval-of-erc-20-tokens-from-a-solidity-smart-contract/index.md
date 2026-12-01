@@ -130,7 +130,7 @@ Então agora temos nossa DEX e ela tem toda a reserva de tokens disponível. O c
 - `buy`: O usuário pode enviar ether e obter tokens em troca
 - `sell`: O usuário pode decidir enviar tokens para receber ether de volta
 
-## The buy function {#the-buy-function}
+## A função de compra {#the-buy-function}
 
 Vamos codificar a função de compra. Primeiro, precisaremos verificar a quantidade de ether que a mensagem contém e verificar se os contratos possuem tokens suficientes e se a mensagem tem algum ether nela. Se o contrato possuir tokens suficientes, ele enviará o número de tokens ao usuário e emitirá o evento `Bought`.
 
@@ -153,7 +153,7 @@ No caso em que a compra for bem-sucedida, devemos ver dois eventos na transaçã
 
 ![Dois eventos na transação: Transfer e Bought](./transfer-and-bought-events.png)
 
-## The sell function {#the-sell-function}
+## A função de venda {#the-sell-function}
 
 A função responsável pela venda primeiro exigirá que o usuário tenha aprovado o valor chamando a função approve antecipadamente. Aprovar a transferência exige que o token ERC20Basic instanciado pela DEX seja chamado pelo usuário. Isso pode ser alcançado chamando primeiro a função `token()` do contrato da DEX para recuperar o endereço onde a DEX fez o deploy do contrato ERC20Basic chamado `token`. Em seguida, chamamos sua função `approve`. Depois, podemos chamar a função `sell` da DEX e trocar nossos tokens de volta por ether.
 

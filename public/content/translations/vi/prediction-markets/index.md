@@ -13,7 +13,7 @@ buttons:
   - content: Khám phá ứng dụng
     toId: find-a-prediction-market
     isSecondary: false
-description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
+description: "Thị trường dự đoán là gì? Tìm hiểu cách các thị trường dựa trên Ethereum cho phép bất kỳ ai giao dịch dựa trên kết quả của các sự kiện đời thực, và vì sao tỷ lệ cược của chúng có thể chính xác đến vậy."
 ---
 
 Các thị trường dự đoán cho phép mọi người mua và bán cổ phần dựa trên kết quả của các sự kiện trong tương lai. Giá của một cổ phần cho thấy thị trường nói chung đánh giá khả năng xảy ra kết quả đó như thế nào. Chúng đã thu hút sự chú ý rộng rãi trong cuộc bầu cử Hoa Kỳ năm 2024.
