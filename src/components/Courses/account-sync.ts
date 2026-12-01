@@ -466,7 +466,8 @@ export const useReleaseEndedSession = () => {
   const { status } = useAccount()
   useEffect(() => {
     if (status !== "signed-out") return
-    if (!readStoredProgress()?.account && !signedInHere()) return
+    if (!readStoredProgress()?.account && !signedInHere() && !readAccountHint())
+      return
     let live = true
     // The status can be a stale answer from before a sign-in in another tab:
     // only a fresh check releases anything
