@@ -79,7 +79,7 @@ Haiwezekani kuwazuia matapeli kabisa, lakini tunaweza kuwafanya wasiwe na ufanis
 
 ### Hadaa ya matangazo ya Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Hadaa ya kiungo cha Twitter](./twitterPhishingScam.png)
 
 Kuna mbinu ya kuhadaa kipengele cha onyesho la awali la kiungo cha Twitter (inayojulikana pia kama X) ili kuwadanganya watumiaji wafikirie kuwa wanatembelea tovuti halali. Mbinu hii inatumia utaratibu wa Twitter wa kuzalisha maonyesho ya awali ya URL zilizoshirikiwa kwenye tweets, na inaonyesha _kutoka ethereum.org_ kwa mfano (iliyoonyeshwa hapo juu), wakati kwa kweli wanaelekezwa kwenye tovuti hasidi.
 
@@ -97,7 +97,7 @@ Utapeli huu kwa kawaida huweka muda mfupi wa fursa ya kudai zawadi ili kuunda hi
 
 Toleo la hali ya juu la hili lilitokea Julai 2020, wakati akaunti za Twitter za watu mashuhuri na mashirika zilipodukuliwa. Mdukuzi huyo alichapisha kwa wakati mmoja utoaji wa zawadi wa Bitcoin kwenye akaunti zilizodukuliwa. Ingawa tweets za udanganyifu ziligunduliwa haraka na kufutwa, wadukuzi bado walifanikiwa kutoroka na bitcoin 11 (au $500,000 kufikia Septemba 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Utapeli kwenye Twitter](./appleTwitterScam.png)
 
 ### Utoaji wa zawadi wa watu mashuhuri {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin hutumiwa mara nyingi katika utapeli huu, lakini watu wengine wen
 
 **Utoaji wa zawadi daima ni utapeli. Ukituma pesa zako kwenye akaunti hizi, utazipoteza milele.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Utapeli kwenye YouTube](./youtubeScam.png)
 
 ### Utapeli wa usaidizi {#support-scams}
 
@@ -115,7 +115,7 @@ Sarafu-fiche ni teknolojia changa na isiyoeleweka vizuri. Utapeli wa kawaida una
 
 Mengi ya majadiliano kuhusu Ethereum hufanyika kwenye Discord. Matapeli wa usaidizi kwa kawaida watapata lengo lao kwa kutafuta maswali ya usaidizi katika chaneli za umma za discord na kisha kumtumia muulizaji ujumbe wa faragha wakitoa usaidizi. Kwa kujenga uaminifu, matapeli wa usaidizi hujaribu kukuhadaa ili ufichue funguo zako za siri au kutuma pesa zako kwenye mikoba yao.
 
-![A support scam on Discord](./discordScam.png)
+![Utapeli wa usaidizi kwenye Discord](./discordScam.png)
 
 Kama kanuni ya jumla, wafanyakazi hawatowahi kuwasiliana nawe kupitia chaneli za faragha, zisizo rasmi. Baadhi ya mambo rahisi ya kukumbuka unaposhughulika na usaidizi:
 
@@ -162,7 +162,7 @@ Walaghai hawa mara nyingi hupata walengwa kwa kutumia akaunti feki kwenye YouTub
 
 **Usiamini wageni wa mtandaoni kuwekeza kwa niaba yako. Utapoteza kripto yako.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Utapeli wa dalali wa biashara kwenye YouTube](./brokerScam.png)
 
 ### Utapeli wa mabwawa ya uchimbaji wa kripto {#mining-pool-scams}
 
@@ -260,7 +260,7 @@ Nywila imara ambayo imefichuliwa katika uvunjaji wa data si nywila imara tena. T
 
 Kukumbuka nywila imara, za kipekee kwa kila akaunti uliyo nayo si jambo zuri. Kidhibiti nywila kinatoa hifadhi salama, iliyosimbwa kwa njia fiche kwa nywila zako zote ambazo unaweza kuzifikia kupitia nywila moja kuu imara. Pia hupendekeza nywila imara unapojisajili kwa huduma mpya, kwa hivyo si lazima uunde yako mwenyewe. Vidhibiti nywila vingi pia vitakuambia ikiwa umehusika katika uvunjaji wa data, na kukuruhusu kubadilisha nywila kabla ya mashambulizi yoyote hasidi.
 
-![Example of using a password manager](./passwordManager.png)
+![Mfano wa kutumia kidhibiti nywila](./passwordManager.png)
 
 #### Jaribu kidhibiti nywila: {#try-password-manager}
 

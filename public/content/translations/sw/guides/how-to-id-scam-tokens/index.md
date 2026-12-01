@@ -73,17 +73,17 @@ Mbinu bora ya kuepuka hili ni kuangalia kwa makini URL ya tovuti unazotembelea, 
 
 Tokeni za utapeli kwa kawaida huwa na mabwawa madogo sana ya ukwasi, ikiwa yapo, kwa sababu matapeli hawataki kuhatarisha mali halisi. Kwa mfano, bwawa la Uniswap la `ARB`/`ETH` linashikilia takriban dola milioni moja ([tazama hapa kwa thamani ya sasa](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) na kununua au kuuza kiasi kidogo hakutabadilisha bei:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Kununua tokeni halali](./uniswap-real.png)
 
 Lakini unapojaribu kununua tokeni ya utapeli ya `wARB`, hata ununuzi mdogo sana ungebadilisha bei kwa zaidi ya 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Kununua tokeni ya utapeli](./uniswap-scam.png)
 
 Huu ni ushahidi mwingine unaotuonyesha kuwa `wARB` huenda isiwe tokeni halali.
 
 3. **Angalia katika Etherscan**. Tokeni nyingi za utapeli tayari zimetambuliwa na kuripotiwa na jamii. Tokeni kama hizo [zimewekewa alama katika Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Ingawa Etherscan sio chanzo chenye mamlaka cha ukweli (ni asili ya mitandao iliyogatuliwa kwamba hakuwezi kuwa na chanzo chenye mamlaka cha uhalali), tokeni zinazotambuliwa na Etherscan kama utapeli zina uwezekano mkubwa wa kuwa utapeli.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Tokeni ya utapeli katika Etherscan](./etherscan-scam.png)
 
 ## Hitimisho {#conclusion}
 

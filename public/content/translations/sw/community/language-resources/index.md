@@ -16,7 +16,7 @@ Je, unajua rasilimali ya kuelimisha katika lugha yako? [Fungua suala](https://gi
 
 Ethereum.org imetafsiriwa kiasili katika zaidi ya lugha 40 ambazo unaweza kuzipata kwa kutumia menyu yetu ya kuchagua lugha, inayopatikana juu ya kila ukurasa.
 
-![Language selector menu](./language-selector-menu.png)
+![Menyu ya kuchagua lugha](./language-selector-menu.png)
 
 Ikiwa unazungumza lugha mbili na unataka kutusaidia kufikia watu wengi zaidi, unaweza pia kushiriki katika [Programu ya Kutafsiri ya ethereum.org](/contributing/translation-program/) na kutusaidia kutafsiri tovuti.
 
