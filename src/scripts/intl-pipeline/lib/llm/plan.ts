@@ -20,7 +20,7 @@ import {
   type CodeBlock,
   extractCodeFencesOnly,
   extractComments,
-  liftInlineCode,
+  liftSectionProse,
 } from "./code-block-extractor"
 import { createFileBudget, type FileBudget } from "./cost-meter"
 import {
@@ -74,6 +74,8 @@ export interface IncrementalPlan {
   codeLoss: ((id: string, reply: string) => CodeLoss | null) | null
   /** Inline code spans lifted out of each TRANSLATE section, by tag index */
   inlineCode: Map<string, string[]>
+  /** Markdown images lifted out of each TRANSLATE section, by tag index; restored before inline code */
+  images: Map<string, string[]>
   /**
    * Prompt bytes for the separate code-comment call, 0 when the lifted fences
    * hold no comments. Rendered from the real prompt and counted in
@@ -146,13 +148,14 @@ export function planIncrementalBatches(
       .map((s) => [s.id, s.content || ""])
   )
   const inlineCode = new Map<string, string[]>()
+  const images = new Map<string, string[]>()
   if (fileType === "markdown") {
     for (const section of sectionList) {
       if (section.action !== "TRANSLATE") continue
-      const { prose, spans } = liftInlineCode(section.content || "")
-      if (spans.length === 0) continue
-      section.content = prose
-      inlineCode.set(section.id, spans)
+      const lifted = liftSectionProse(section.content || "")
+      if (lifted.spans.length) inlineCode.set(section.id, lifted.spans)
+      if (lifted.images.length) images.set(section.id, lifted.images)
+      section.content = lifted.prose
     }
   }
 
@@ -310,10 +313,16 @@ export function planIncrementalBatches(
         ? (id, reply) => {
             const sent = sentContent.get(id)
             if (sent === undefined) return null
-            return sectionCodeLoss(sent, reply, inlineCode.get(id))
+            return sectionCodeLoss(
+              sent,
+              reply,
+              inlineCode.get(id),
+              images.get(id)
+            )
           }
         : null,
     inlineCode,
+    images,
     commentPromptBytes,
   }
 }

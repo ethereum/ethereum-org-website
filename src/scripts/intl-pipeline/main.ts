@@ -27,7 +27,7 @@ import {
 import { getDestinationFromPath, SharedCommitter } from "./lib/github/commits"
 import {
   restoreCodeBlocksStrict,
-  restoreInlineCode,
+  restoreSectionProse,
 } from "./lib/llm/code-block-extractor"
 import {
   callReserveUsd,
@@ -351,6 +351,7 @@ async function buildGeminiTranslator(
     codeBlocks,
     codeLoss,
     inlineCode,
+    images,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -467,9 +468,10 @@ async function buildGeminiTranslator(
         ? allTranslations[sectionId]
         : undefined
       if (!translated) return englishFallback
-      const prose = restoreInlineCode(
+      const prose = restoreSectionProse(
         translated,
-        inlineCode.get(sectionId) ?? []
+        inlineCode.get(sectionId),
+        images.get(sectionId)
       )
       const blocks = codeBlocks.get(sectionId)
       if (!blocks || blocks.length === 0) return prose
