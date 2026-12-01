@@ -54,7 +54,7 @@ A propriedade de agregação que torna o BLS eficiente (combinando centenas de m
 
 ### 2. Disponibilidade de dados: compromissos KZG {#data-availability-kzg}
 
-**O que faz**: Os compromissos polinomiais KZG garantem que os dados (particularmente dados de [blob](/glossary/#blob) de rollups) estejam disponíveis na rede sem exigir que cada nó baixe tudo.
+**O que faz**: Os compromissos polinomiais KZG garantem que os dados (particularmente dados de [blob](/glossary/#proto-danksharding) de rollups) estejam disponíveis na rede sem exigir que cada nó baixe tudo.
 
 **Por que é vulnerável**: Os compromissos KZG dependem de emparelhamentos de curva elíptica, a mesma estrutura matemática que os computadores quânticos podem atacar.
 
@@ -80,7 +80,7 @@ Esta é uma abordagem pragmática. Usuários e carteiras que desejam proteção 
 
 ### 4. Provas ZK da camada de aplicação {#zk-proofs}
 
-**O que faz**: Sistemas de prova são usados por rollups de l2 para verificar computações sem reexecutá-las e, onde uma aplicação implementa a propriedade de conhecimento zero, para provar declarações sem revelar as entradas privadas por trás delas.
+**O que faz**: Sistemas de prova são usados por rollups de L2 para verificar computações sem reexecutá-las e, onde uma aplicação implementa a propriedade de conhecimento zero, para provar declarações sem revelar as entradas privadas por trás delas.
 
 **Por que é vulnerável**: Muitos sistemas populares de prova ZK (SNARKs usando emparelhamentos de curva elíptica) dependem de suposições vulneráveis a computadores quânticos.
 

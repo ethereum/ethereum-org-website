@@ -13,6 +13,7 @@ buttons:
   - content: Explorar aplicaciones
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Los mercados de predicción permiten a las personas comprar y vender participaciones sobre el resultado de eventos futuros. El precio de una participación muestra qué tan probable considera el mercado en su conjunto que sea ese resultado. Atrajeron mucha atención durante las elecciones de EE. UU. de 2024.

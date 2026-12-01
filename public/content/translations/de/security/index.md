@@ -180,9 +180,41 @@ Einige Dinge, die Sie sich merken sollten:
 
 ### Airdrop-Betrug {#airdrop-scams}
 
-Bei Airdrop-Betrügereien wirft ein betrügerisches Projekt einen Vermögenswert (NFT, Token) per Airdrop in Ihre Wallet ab und leitet Sie auf eine betrügerische Website weiter, um den per Airdrop abgeworfenen Vermögenswert zu beanspruchen. Sie werden aufgefordert, sich mit Ihrer Ethereum-Wallet anzumelden und eine Transaktion zu „genehmigen“, wenn Sie versuchen, den Anspruch geltend zu machen. Diese Transaktion kompromittiert Ihr Konto, indem sie Ihre öffentlichen und privaten Schlüssel an den Betrüger sendet. Eine alternative Form dieses Betrugs kann darin bestehen, dass Sie eine Transaktion bestätigen, die Gelder auf das Konto des Betrügers sendet.
+Bei Airdrop-Betrügereien sendet ein betrügerisches Projekt per Airdrop einen Vermögenswert (NFT, Token) an Ihre Wallet und leitet Sie auf eine betrügerische Website weiter, um den per Airdrop erhaltenen Vermögenswert zu beanspruchen. Sie werden beim Versuch, ihn zu beanspruchen, aufgefordert, sich mit Ihrer Ethereum-Wallet anzumelden und eine Transaktion zu „genehmigen“. Diese Signatur sendet Ihren privaten Schlüssel nirgendwohin, aber sie kann dem Betrüger die Erlaubnis erteilen, Ihre Gelder zu bewegen: eine Token-Genehmigung, ein signiertes „Permit“ oder eine Delegation Ihres gesamten Kontos (siehe unten). Eine alternative Form dieses Betrugs kann Sie dazu bringen, eine Transaktion zu bestätigen, die Gelder an das Konto des Betrügers sendet.
 
-[Mehr zu Airdrop-Betrügereien](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+[Mehr zu Airdrop-Betrug](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Delegations-Phishing (EIP-7702) {#delegation-phishing}
+
+Seit dem [Pectra-Upgrade](/roadmap/pectra/) kann ein Ethereum-Konto sein Verhalten mithilfe von EIP-7702 an einen Smart Contract delegieren. Wallets nutzen dies für Funktionen wie Bündelung und Gas-Sponsoring. Betrüger nutzen es ebenfalls. Jemand, der bereits Ihre Wiederherstellungsphrase hat, kann Ihr Konto an einen Vertrag delegieren, der alle an ihn gesendeten ETH an sich nimmt. Eine gefälschte Website könnte versuchen, Sie dazu zu bringen, eine Delegation an ihren eigenen Vertrag zu signieren. Und wenn ein Smart Account aktiviert ist, kann eine einzige Bestätigung mehrere Token-Genehmigungen auf einmal bündeln. Ein bösartiger delegierter Vertrag wird immer dann ausgeführt, wenn Ihr Konto aufgerufen wird oder ETH empfängt, sodass er Ihre ETH, Token und NFTs bewegen kann.
+
+Eine Delegation bleibt bestehen, bis Sie sie entfernen, und einige sind so signiert, dass sie in jedem Netzwerk funktionieren, das EIP-7702 unterstützt.
+
+- Apps sollten Sie nicht auffordern, eine Delegation zu signieren, daher ist eine Website, die danach fragt, ein Warnsignal.
+- Wenn Ihre Wallet meldet, dass eine Anfrage den Code Ihres Kontos ändern wird, brechen Sie ab, es sei denn, Sie haben dies selbst initiiert.
+
+[So überprüfen und entfernen Sie eine EIP-7702-Delegation](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Signatur-Phishing (Permit) {#permit-phishing}
+
+Einige Token ermöglichen es Ihnen, Ausgaben mit einer Signatur anstelle einer Transaktion zu genehmigen. Dies wird als „Permit“ (ERC-2612) bezeichnet, und viele Apps verwenden einen gemeinsamen Vertrag namens Permit2, um dasselbe für fast jeden Token zu tun. Da beim Signieren nichts an die Blockchain gesendet wird, kostet es nichts und fühlt sich harmlos an. Aber jeder, der diese Signatur besitzt, kann sie einreichen und einen Freigabebetrag für Ihre Token festlegen. Die Frist eines Permits kann so weit in die Zukunft gelegt werden, dass es nie wirklich abläuft.
+
+- Behandeln Sie jede Aufforderung zum „Signieren zum Beanspruchen“, „Signieren zum Verifizieren“ oder „Signieren zum Anmelden“, die einen Token, einen Betrag oder einen Ausgebenden nennt, als eine Genehmigung.
+- Lesen Sie, was Ihre Wallet anzeigt, bevor Sie signieren, insbesondere die Adresse des Ausgebenden und den Betrag.
+- Widerrufen Sie Token-Genehmigungen, die Sie nicht mehr benötigen, einschließlich Genehmigungen für Permit2.
+
+[So widerrufen Sie den Zugriff von Smart Contracts auf Ihre Krypto-Gelder](/guides/how-to-revoke-token-access/)
+
+### Address Poisoning {#address-poisoning}
+
+Betrüger erstellen eine Adresse, die mit denselben Zeichen beginnt und endet wie eine, an die Sie zuvor gesendet haben. Dann lassen sie einen Transfer mit dieser Adresse in Ihrem Verlauf erscheinen, manchmal einen, der so aussieht, als hätten Sie ihn gesendet: ein Transfer mit dem Wert null, ein winziger „Dust“-Betrag oder eine gefälschte Kopie eines echten Tokens. Wenn Sie später eine Adresse aus Ihrem Verlauf kopieren, kopieren Sie versehentlich deren Adresse und senden ihnen Ihre Gelder.
+
+- Kopieren Sie niemals eine Adresse aus Ihrem Transaktionsverlauf.
+- Speichern Sie die Adressen, die Sie häufig verwenden, im Adressbuch Ihrer Wallet.
+- Überprüfen Sie die gesamte Adresse, nicht nur die ersten und letzten paar Zeichen.
+- Senden Sie bei großen Beträgen zuerst einen kleinen Testbetrag, bestätigen Sie mit dem Empfänger, dass er angekommen ist, und fügen Sie dann die Adresse erneut aus Ihrem Adressbuch ein, nicht aus Ihrem Verlauf.
+
+[Mehr zu Address Poisoning](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -235,7 +267,8 @@ Sich sichere, eindeutige Passwörter für jedes Ihrer Konten zu merken, ist nich
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
-- Oder sehen Sie sich andere [empfohlene Passwort-Manager](https://www.privacytools.io/secure-password-manager) an
+- [Proton Pass](https://proton.me/pass)
+- Oder sehen Sie sich andere [empfohlene Passwort-Manager](https://www.privacytools.io/secure-password-manager) an.
 
 ### Verwenden Sie die Zwei-Faktor-Authentifizierung {#two-factor-authentication}
 

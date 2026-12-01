@@ -90,7 +90,7 @@ authors: ["نکسو"]
 
 <NetworkUpgradeSummary name="pectra" />
 
-پراگ-الیکٹرا ("پیکٹرا") اپ گریڈ میں ایتھیریم پروٹوکول میں کئی بہتریاں شامل ہیں جن کا مقصد تمام صارفین، لیئر ۲ (l2) نیٹ ورکس، اسٹیکرز اور نوڈ آپریٹرز کے لیے تجربے کو بہتر بنانا ہے۔
+پراگ-الیکٹرا ("پیکٹرا") اپ گریڈ میں ایتھیریم پروٹوکول میں کئی بہتریاں شامل ہیں جن کا مقصد تمام صارفین، لیئر ۲ (L2) نیٹ ورکس، اسٹیکرز اور نوڈ آپریٹرز کے لیے تجربے کو بہتر بنانا ہے۔
 
 کمپاؤنڈنگ توثیق کار اکاؤنٹس کے ساتھ اسٹیکنگ کو اپ گریڈ کیا گیا، اور عمل درآمد کے انخلا کے پتہ کا استعمال کرتے ہوئے اسٹیک کیے گئے فنڈز پر کنٹرول کو بہتر بنایا گیا۔ <span dir="ltr">EIP-7251</span> نے ایک توثیق کار کے لیے زیادہ سے زیادہ مؤثر بیلنس کو بڑھا کر <span dir="ltr">2048</span> کر دیا، جس سے اسٹیکرز کے لیے سرمائے کی کارکردگی میں بہتری آئی۔ <span dir="ltr">EIP-7002</span> نے ایک عمل درآمد اکاؤنٹ کو محفوظ طریقے سے توثیق کار کے افعال کو متحرک کرنے کے قابل بنایا، جس میں خروج، یا فنڈز کے کچھ حصوں کا انخلا شامل ہے، جس سے <span dir="ltr">ETH</span> اسٹیکرز کے تجربے میں بہتری آئی، جبکہ نوڈ آپریٹرز کے لیے جوابدہی کو مضبوط بنانے میں مدد ملی۔
 
@@ -142,7 +142,7 @@ authors: ["نکسو"]
 
 کینکون اپ گریڈ میں ایتھیریم کے _عمل درآمد_ میں بہتری کا ایک مجموعہ شامل ہے جس کا مقصد ڈینیب کے اتفاق رائے کے اپ گریڈز کے ساتھ مل کر اسکیل ایبلٹی کو بہتر بنانا ہے۔
 
-خاص طور پر اس میں <span dir="ltr">EIP-4844</span> شامل ہے، جسے **پروٹو-ڈینک شارڈنگ** کے نام سے جانا جاتا ہے، جو لیئر ۲ (l2) رول اپس کے لیے ڈیٹا اسٹوریج کی لاگت کو نمایاں طور پر کم کرتا ہے۔ یہ ڈیٹا "بلابز" متعارف کرانے کے ذریعے حاصل کیا گیا ہے جو رول اپس کو مین نیٹ پر مختصر وقت کے لیے ڈیٹا پوسٹ کرنے کے قابل بناتا ہے۔ اس کے نتیجے میں لیئر ۲ (l2) رول اپس کے صارفین کے لیے لین دین کی فیس نمایاں طور پر کم ہو جاتی ہے۔
+خاص طور پر اس میں <span dir="ltr">EIP-4844</span> شامل ہے، جسے **پروٹو-ڈینک شارڈنگ** کے نام سے جانا جاتا ہے، جو لیئر ۲ (L2) رول اپس کے لیے ڈیٹا اسٹوریج کی لاگت کو نمایاں طور پر کم کرتا ہے۔ یہ ڈیٹا "بلابز" متعارف کرانے کے ذریعے حاصل کیا گیا ہے جو رول اپس کو مین نیٹ پر مختصر وقت کے لیے ڈیٹا پوسٹ کرنے کے قابل بناتا ہے۔ اس کے نتیجے میں لیئر ۲ (L2) رول اپس کے صارفین کے لیے لین دین کی فیس نمایاں طور پر کم ہو جاتی ہے۔
 
 <ExpandableCard title="کینکون EIPs" contentPreview="اس اپ گریڈ میں شامل باضابطہ بہتریاں۔">
 
@@ -157,10 +157,10 @@ authors: ["نکسو"]
 
 </ExpandableCard>
 
-- [لیئر ۲ (l2) رول اپس](/layer-2/)
+- [لیئر ۲ (L2) رول اپس](/layer-2/)
 - [پروٹو-ڈینک شارڈنگ](/roadmap/scaling/#proto-danksharding)
 - [ڈینک شارڈنگ](/roadmap/danksharding/)
-- [کینکون اپ گریڈ کی تفصیلات پڑھیں](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [کینکون اپ گریڈ کی تفصیلات پڑھیں](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### ڈینیب کا خلاصہ {#deneb-summary}
 
@@ -209,7 +209,7 @@ authors: ["نکسو"]
 
 </ExpandableCard>
 
-- [شنگھائی اپ گریڈ کی تفصیلات پڑھیں](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [شنگھائی اپ گریڈ کی تفصیلات پڑھیں](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### کیپیلا کا خلاصہ {#capella-summary}
 
@@ -234,7 +234,7 @@ authors: ["نکسو"]
 
 پیرس اپ گریڈ اس وقت شروع ہوا جب ثبوتِ کار (PoW) بلاک چین نے <span dir="ltr">58750000000000000000000</span> کی [حتمی مجموعی دشواری](/glossary/#terminal-total-difficulty) کو عبور کیا۔ یہ <span dir="ltr">15th September 2022</span> کو بلاک <span dir="ltr">15537393</span> پر ہوا، جس نے اگلے بلاک پر پیرس اپ گریڈ کو متحرک کیا۔ پیرس [دی مرج](/roadmap/merge/) کی منتقلی تھی - اس کی اہم خصوصیت [ثبوتِ کار (PoW)](/developers/docs/consensus-mechanisms/pow) کان کنی کے الگورتھم اور اس سے منسلک اتفاق رائے کی منطق کو بند کرنا اور اس کی جگہ [حصہ داری کا ثبوت (PoS)](/developers/docs/consensus-mechanisms/pos) کو چالو کرنا تھا۔ پیرس بذات خود [عمل درآمد کے کلائنٹس](/developers/docs/nodes-and-clients/#execution-clients) کے لیے ایک اپ گریڈ تھا (جو اتفاق رائے کی تہہ پر بیلاٹرکس کے مساوی ہے) جس نے انہیں اپنے منسلک [اتفاق رائے کے کلائنٹس](/developers/docs/nodes-and-clients/#consensus-clients) سے ہدایات حاصل کرنے کے قابل بنایا۔ اس کے لیے اندرونی API طریقوں کے ایک نئے سیٹ کو فعال کرنے کی ضرورت تھی، جسے مجموعی طور پر [انجن API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) کے نام سے جانا جاتا ہے۔ یہ بلاشبہ [ہوم اسٹیڈ](#homestead) کے بعد ایتھیریم کی تاریخ کا سب سے اہم اپ گریڈ تھا!
 
-- [پیرس اپ گریڈ کی تفصیلات پڑھیں](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [پیرس اپ گریڈ کی تفصیلات پڑھیں](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="پیرس EIPs" contentPreview="اس اپ گریڈ میں شامل باضابطہ بہتریاں۔">
 
@@ -326,7 +326,7 @@ authors: ["نکسو"]
 
 #### خلاصہ {#london-summary}
 
-لندن اپ گریڈ نے [<span dir="ltr">EIP-1559</span>](https://eips.ethereum.org/EIPS/eip-1559) متعارف کرایا، جس نے لین دین کی فیس کے بازار میں اصلاحات کیں، اس کے ساتھ گیس ریفنڈز کو سنبھالنے کے طریقے اور [آئس ایج](/glossary/#ice-age) کے شیڈول میں تبدیلیاں کیں۔
+لندن اپ گریڈ نے [<span dir="ltr">EIP-1559</span>](https://eips.ethereum.org/EIPS/eip-1559) متعارف کرایا، جس نے لین دین کی فیس کے بازار میں اصلاحات کیں، اس کے ساتھ گیس ریفنڈز کو سنبھالنے کے طریقے اور [آئس ایج](/glossary/#difficulty-bomb) کے شیڈول میں تبدیلیاں کیں۔
 
 #### لندن اپ گریڈ / <span dir="ltr">EIP-1559</span> کیا تھا؟ {#eip-1559}
 
@@ -342,7 +342,7 @@ authors: ["نکسو"]
 
 یہ ویڈیو <span dir="ltr">EIP-1559</span> اور اس کے فوائد کی وضاحت کرتی ہے: [<span dir="ltr">EIP-1559</span> کی وضاحت](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [کیا آپ غیر مرکزی ایپلی کیشن (dapp) کے ڈویلپر ہیں؟ اپنی لائبریریوں اور ٹولز کو اپ گریڈ کرنا یقینی بنائیں۔](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [کیا آپ غیر مرکزی ایپلی کیشن (dapp) کے ڈویلپر ہیں؟ اپنی لائبریریوں اور ٹولز کو اپ گریڈ کرنا یقینی بنائیں۔](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [ایتھیریم فاؤنڈیشن کا اعلان پڑھیں](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders کی وضاحتی تحریر پڑھیں](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -451,7 +451,7 @@ authors: ["نکسو"]
 
 - [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine) میں کچھ مخصوص افعال کی [گیس](/glossary/#gas) کی لاگت کو بہتر بنایا گیا۔
 - ڈینائل آف سروس (denial-of-service) حملوں کے خلاف مزاحمت کو بہتر بنایا گیا۔
-- SNARKs اور STARKs پر مبنی [لیئر ۲ (l2) اسکیلنگ](/developers/docs/scaling/#layer-2-scaling) کے حل کو مزید کارآمد بنایا گیا۔
+- SNARKs اور STARKs پر مبنی [لیئر ۲ (L2) اسکیلنگ](/developers/docs/scaling/#layer-2-scaling) کے حل کو مزید کارآمد بنایا گیا۔
 - ایتھیریم اور Zcash کو ایک دوسرے کے ساتھ کام کرنے کے قابل بنایا گیا۔
 - کنٹریکٹس کو مزید تخلیقی فنکشنز متعارف کرانے کی اجازت دی گئی۔
 
@@ -464,7 +464,7 @@ authors: ["نکسو"]
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108"><span dir="ltr">EIP-1108</span></a> – <em>[گیس](/glossary/#gas) کی لاگت کو بہتر بنانے کے لیے سستا علمِ تشفیر۔</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344"><span dir="ltr">EIP-1344</span></a> – <em><code>CHAINID</code> [آپ کوڈ](/developers/docs/ethereum-stack/#ethereum-virtual-machine) شامل کر کے ایتھیریم کو ری پلے (replay) حملوں سے بچاتا ہے۔</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884"><span dir="ltr">EIP-1884</span></a> – <em>استعمال کی بنیاد پر آپ کوڈ گیس کی قیمتوں کو بہتر بناتا ہے۔</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028"><span dir="ltr">EIP-2028</span></a> – <em>بلاک میں مزید ڈیٹا کی اجازت دینے کے لیے کال ڈیٹا کی لاگت کو کم کرتا ہے – جو [لیئر ۲ (l2) اسکیلنگ](/developers/docs/scaling/#layer-2-scaling) کے لیے اچھا ہے۔</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028"><span dir="ltr">EIP-2028</span></a> – <em>بلاک میں مزید ڈیٹا کی اجازت دینے کے لیے کال ڈیٹا کی لاگت کو کم کرتا ہے – جو [لیئر ۲ (L2) اسکیلنگ](/developers/docs/scaling/#layer-2-scaling) کے لیے اچھا ہے۔</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200"><span dir="ltr">EIP-2200</span></a> – <em>آپ کوڈ گیس کی قیمت میں دیگر تبدیلیاں۔</em></li>
 </ul>
 

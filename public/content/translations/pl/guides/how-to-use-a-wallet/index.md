@@ -59,7 +59,7 @@ Twój adres będzie taki sam we wszystkich projektach Ethereum. Nie musisz rejes
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Potwierdź żądanie podpisu w swoim portfelu, aby nawiązać połączenie. **Podpisywanie tej wiadomości nie powinno wymagać wydawania żadnego ETH**.
-6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/#explore).
+6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

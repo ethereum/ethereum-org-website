@@ -13,6 +13,7 @@ buttons:
   - content: ॲप्स एक्सप्लोर करा
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 पूर्वानुमान बाजार (prediction markets) लोकांना भविष्यातील घटनांच्या परिणामांमध्ये शेअर्स खरेदी आणि विक्री करण्याची परवानगी देतात. शेअरची किंमत दर्शवते की संपूर्ण बाजाराला तो परिणाम किती शक्य वाटतो. 2024 च्या अमेरिकन निवडणुकांदरम्यान त्यांनी मोठ्या प्रमाणावर लक्ष वेधून घेतले.

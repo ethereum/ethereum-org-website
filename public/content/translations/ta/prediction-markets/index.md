@@ -13,6 +13,7 @@ buttons:
   - content: செயலிகளை ஆராய்க
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 கணிப்புச் சந்தைகள் (Prediction markets) எதிர்கால நிகழ்வுகளின் முடிவுகளில் பங்குகளை வாங்கவும் விற்கவும் மக்களை அனுமதிக்கின்றன. ஒரு பங்கின் விலை, அந்த முடிவு எவ்வளவு சாத்தியம் என்று ஒட்டுமொத்த சந்தையும் கருதுகிறது என்பதைக் காட்டுகிறது. 2024 அமெரிக்கத் தேர்தல்களின் போது இவை பரவலான கவனத்தை ஈர்த்தன.

@@ -53,9 +53,10 @@ lang: mr
 
 ## प्लगइन्स आणि एक्स्टेंशन्स {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code साठी इथेरियम Solidity भाषा
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code साठी इथेरियम Solidity लँग्वेज
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat टीमद्वारे Solidity आणि Hardhat सपोर्ट
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier वापरून कोड फॉरमॅटर
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Prettier वापरून कोड फॉरमॅटर
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc आणि Foundry द्वारे समर्थित फास्ट Solidity लँग्वेज सर्व्हर
 
 ## पुढील वाचन {#further-reading}
 

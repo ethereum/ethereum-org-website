@@ -80,5 +80,5 @@ Główny protokół Ethereum zajmuje się przede wszystkim dostępnością danyc
 - [Komitety dostępności danych.](https://medium.com/starkware/data-availability-e5564c416424)
 - [Komitety dostępności danych oparte na dowodzie stawki.](https://blog.matter-labs.io/zkporter-a-breakthrough-in-l2-scaling-ed5e48842fbf)
 - [Rozwiązania problemu możliwości odzyskiwania danych](https://notes.ethereum.org/@vbuterin/data_sharding_roadmap#Who-would-store-historical-data-under-sharding)
-- [Dostępność danych, czyli: jak rollupy przestały się martwiować i pokochały Ethereum](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Dostępność danych, czyli: jak rollupy przestały się martwiować i pokochały Ethereum](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [EIP-7623: Zwiększenie kosztu danych wywołania](https://web.archive.org/web/20250515194659/https://research.2077.xyz/eip-7623-increase-calldata-cost)

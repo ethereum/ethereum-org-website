@@ -18,7 +18,7 @@ Ethereum.org, her sayfanın üst kısmında bulunan dil seçici menümüzü kull
 
 ![Language selector menu](./language-selector-menu.png)
 
-İki dil biliyorsanız ve daha fazla kişiye ulaşmamıza yardımcı olmak istiyorsanız, [ethereum.org Çeviri Programı](/contributing/translation-program/#translation-program)'na katılabilir ve web sitesini çevirmemize yardımcı olabilirsiniz.
+İki dil biliyorsanız ve daha fazla kişiye ulaşmamıza yardımcı olmak istiyorsanız, [ethereum.org Çeviri Programı](/contributing/translation-program/)'na katılabilir ve web sitesini çevirmemize yardımcı olabilirsiniz.
 
 ## Topluluk kaynakları {#community}
 

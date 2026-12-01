@@ -13,6 +13,7 @@ buttons:
   - content: ایپس دریافت کریں
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 پیش گوئی کی مارکیٹیں لوگوں کو مستقبل کے ایونٹس کے نتائج میں شیئرز خریدنے اور بیچنے کی اجازت دیتی ہیں۔ کسی شیئر کی قیمت یہ ظاہر کرتی ہے کہ مجموعی طور پر مارکیٹ کے خیال میں اس نتیجے کا کتنا امکان ہے۔ انہوں نے 2024 کے امریکی انتخابات کے دوران وسیع توجہ حاصل کی۔

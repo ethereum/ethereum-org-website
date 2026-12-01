@@ -75,26 +75,26 @@ Eksploratory bloków nie tylko dostarczają danych o zużyciu gazu w transakcjac
 
 ### Transakcje {#transactions}
 
-Eksploratory bloków stały się powszechnym miejscem, w którym ludzie śledzą postęp swoich transakcji. Wynika to z faktu, że poziom szczegółowości, jaki można uzyskać, zapewnia dodatkową pewność. Dane transakcji obejmują:
+Eksploratory bloków stały się powszechnym miejscem, w którym ludzie śledzą postęp swoich transakcji. Dzieje się tak, ponieważ poziom szczegółowości, jaki można uzyskać, zapewnia dodatkową pewność. Dane transakcji obejmują:
 
 **Dane standardowe**
 
 - Hash transakcji – Hash generowany w momencie przesłania transakcji
-- Status – Wskazanie, czy transakcja jest oczekująca, zakończona niepowodzeniem, czy sukcesem
-- Blok – Blok, w którym transakcja została zawarta
-- Znacznik czasu – Czas, w którym transakcja została włączona do bloku zaproponowanego przez walidatora
-- Od (From) – Adres konta, które przesłało transakcję
-- Do (To) – Adres odbiorcy lub inteligentnego kontraktu, z którym transakcja wchodzi w interakcję
+- Status – Wskazanie, czy transakcja jest oczekująca, zakończona niepowodzeniem, czy zakończona sukcesem
+- Blok – Blok, w którym transakcja została uwzględniona
+- Znacznik czasu – Czas, w którym transakcja została uwzględniona w bloku zaproponowanym przez walidatora
+- Od – Adres konta, które przesłało transakcję
+- Do – Adres odbiorcy lub inteligentnego kontraktu, z którym transakcja wchodzi w interakcję
 - Przesłane tokeny – Lista tokenów, które zostały przesłane w ramach transakcji
 - Wartość – Całkowita przesyłana wartość ETH
-- Opłata transakcyjna – Kwota zapłacona walidatorowi za przetworzenie transakcji (obliczana jako cena gazu \* zużyty gaz)
+- Opłata transakcyjna – Całkowita opłata uiszczona za transakcję (obliczana jako cena gazu\*zużyty gaz). Część stanowiąca opłatę podstawową jest spalana, a tylko opłata priorytetowa trafia do walidatora
 
 **Dane zaawansowane**
 
-- Limit gazu – Maksymalna liczba jednostek gazu, jaką może zużyć ta transakcja
-- Zużyty gaz – Rzeczywista liczba jednostek gazu zużytych przez transakcję
+- Limit gazu – Maksymalna liczba jednostek gazu, które ta transakcja może zużyć
+- Zużyty gaz – Rzeczywista ilość jednostek gazu zużytych przez transakcję
 - Cena gazu – Cena ustalona za jednostkę gazu
-- Nonce – Numer transakcji dla adresu `from` (pamiętaj, że zaczyna się od 0, więc nonce wynoszące `100` byłoby w rzeczywistości 101. transakcją przesłaną przez to konto)
+- Nonce – Numer transakcji dla adresu `from` (pamiętaj, że zaczyna się od 0, więc nonce wynoszący `100` byłby w rzeczywistości 101. transakcją przesłaną przez to konto)
 - Dane wejściowe – Wszelkie dodatkowe informacje wymagane przez transakcję
 
 ### Konta {#accounts}

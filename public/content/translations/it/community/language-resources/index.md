@@ -18,7 +18,7 @@ Ethereum.org è tradotto nativamente in oltre 40 lingue che puoi trovare utilizz
 
 ![Language selector menu](./language-selector-menu.png)
 
-Se sei bilingue e vuoi aiutarci a raggiungere più persone, puoi anche partecipare al [Programma di traduzione di ethereum.org](/contributing/translation-program/#translation-program) e aiutarci a tradurre il sito web.
+Se sei bilingue e vuoi aiutarci a raggiungere più persone, puoi anche partecipare al [Programma di traduzione di ethereum.org](/contributing/translation-program/) e aiutarci a tradurre il sito web.
 
 ## Risorse della community {#community}
 
@@ -45,7 +45,7 @@ Se sei bilingue e vuoi aiutarci a raggiungere più persone, puoi anche partecipa
 
 **Risorse generali**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - contenuti gestiti dalla community, che coprono l'aggiornamento del livello di consenso, tutte le note delle riunioni dei core dev, i layer 2 (l2), ecc.
+- [Ethereum.cn](https://www.ethereum.cn/) - contenuti gestiti dalla community, che coprono l'aggiornamento del livello di consenso, tutte le note delle riunioni dei core dev, i layer 2 (L2), ecc.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - impara tutto, dalle basi agli argomenti avanzati su Ethereum
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - contenuti gestiti dalla community, che coprono le conoscenze relative a Ethereum, DeFi, NFT e Web3
 - [123ETH](https://123eth.org/) - un portale per l'ecosistema di Ethereum

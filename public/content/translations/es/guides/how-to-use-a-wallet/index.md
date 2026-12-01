@@ -59,7 +59,7 @@ Tu dirección será la misma en todos los proyectos de Ethereum. No necesitas re
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Confirma la solicitud de firma en tu billetera para establecer la conexión. **Firmar este mensaje no debería requerir gastar ningún ETH**.
-6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/#explore).
+6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

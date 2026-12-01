@@ -59,7 +59,7 @@ Il tuo indirizzo sarà lo stesso in tutti i progetti Ethereum. Non è necessario
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Conferma la richiesta di firma nel tuo portafoglio per stabilire la connessione. **La firma di questo messaggio non dovrebbe richiedere la spesa di alcun ETH**.
-6. Questo è tutto! Inizia a usare l'app. Puoi trovare alcuni progetti interessanti sulla nostra [pagina delle dapp](/apps/#explore).
+6. Questo è tutto! Inizia a usare l'app. Puoi trovare alcuni progetti interessanti sulla nostra [pagina delle dapp](/apps/).
    <br />
 
 <Alert variant="update">

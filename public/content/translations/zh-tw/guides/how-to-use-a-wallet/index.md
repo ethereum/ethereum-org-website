@@ -59,7 +59,7 @@ lang: zh-tw
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. 在你的錢包中確認簽章請求以建立連接。**簽署此訊息不應要求花費任何 ETH**。
-6. 就是這樣！開始使用應用程式吧。你可以在我們的[去中心化應用程式 (dapp) 頁面](/apps/#explore)上找到一些有趣的專案。
+6. 就是這樣！開始使用應用程式吧。你可以在我們的[去中心化應用程式 (dapp) 頁面](/apps/)上找到一些有趣的專案。
    <br />
 
 <Alert variant="update">

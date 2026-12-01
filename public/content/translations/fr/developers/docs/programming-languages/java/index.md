@@ -34,9 +34,9 @@ Apprenez à utiliser [Web3j](https://github.com/web3j/web3j) et Hyperledger Besu
 - [Aide-mémoire Web3j](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 Apprenez à utiliser [ethers-kt](https://github.com/Kr1ptal/ethers-kt), une bibliothèque Kotlin asynchrone et performante pour interagir avec les chaînes de blocs basées sur l'EVM. Ciblant les plateformes JVM et Android.
-- [Transfert de jetons ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [Échange UniswapV2 avec écoute des événements](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [Suivi de solde ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [Transfert de jetons ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [Échange UniswapV2 avec écoute des événements](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [Suivi de solde ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## Articles de niveau intermédiaire {#intermediate-articles}
 

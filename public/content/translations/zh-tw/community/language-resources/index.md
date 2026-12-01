@@ -18,7 +18,7 @@ Ethereum.org 已被原生翻譯成 40 多種語言，你可以使用位於每個
 
 ![Language selector menu](./language-selector-menu.png)
 
-如果你精通雙語並希望幫助我們接觸更多人，你也可以參與 [ethereum.org 翻譯計畫](/contributing/translation-program/#translation-program)，協助我們翻譯網站。
+如果你精通雙語並希望幫助我們接觸更多人，你也可以參與 [ethereum.org 翻譯計畫](/contributing/translation-program/)，協助我們翻譯網站。
 
 ## 社群資源 {#community}
 

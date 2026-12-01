@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone 是一款开源硬件钱包。它可以与梅塔马斯克和 Rabby 等软件钱包配合使用，以离线签名交易。",
   "wallet-railway-wallet-description": "Railway Wallet 是一款注重隐私的钱包，在以太坊和其他 EVM 链上集成了 Railgun 协议，用于隐私转账和隐私访问去中心化金融 (DeFi)。",
-  "wallet-ready-wallet-description": "Ready（前身为 Argent）是一款适用于 Starknet 的自托管智能账户钱包，可在移动设备和浏览器上使用。其移动应用使用守护者而非助记词来进行账户恢复。",
+  "wallet-ready-wallet-description": "Ready X（前身为 Ready Wallet 和 Argent X）是一款适用于 Starknet 的自托管智能账户钱包，可在移动端和浏览器中使用。该移动应用使用守护者进行账户恢复，而非助记词。",
   "wallet-coinbase-wallet-description": "Coinbase Wallet 是一款适用于 EVM 网络（包括二层网络）的自托管钱包，支持非同质化代币 (NFT)，提供浏览器扩展以及 iOS 和 Android 应用。",
   "wallet-frame-description": "Frame 是一款注重隐私的以太坊钱包，原生运行于 macOS、Windows 和 Linux。",
   "wallet-metamask-description": "梅塔马斯克是一款自托管钱包，提供浏览器扩展和移动应用，用于持有资产并连接到以太坊应用。",

@@ -59,7 +59,7 @@ Bạn có muốn gửi ETH sang một ví khác không?
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Xác nhận yêu cầu chữ ký trong ví của bạn để thiết lập kết nối. **Việc ký thông điệp này sẽ không yêu cầu chi tiêu bất kỳ ETH nào**.
-6. Vậy là xong! Bắt đầu sử dụng ứng dụng. Bạn có thể tìm thấy một số dự án thú vị trên [trang ứng dụng phi tập trung (dapp)](/apps/#explore) của chúng tôi.
+6. Vậy là xong! Bắt đầu sử dụng ứng dụng. Bạn có thể tìm thấy một số dự án thú vị trên [trang ứng dụng phi tập trung (dapp)](/apps/) của chúng tôi.
    <br />
 
 <Alert variant="update">

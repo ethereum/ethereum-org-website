@@ -13,6 +13,7 @@ buttons:
   - content: 앱 탐색하기
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 예측 시장에서는 사람들이 미래 이벤트의 결과에 대한 지분을 사고팔 수 있습니다. 지분의 가격은 시장 전체가 해당 결과가 일어날 가능성을 얼마나 높게 보는지 보여줍니다. 예측 시장은 2024년 미국 선거 기간 동안 큰 주목을 받았습니다.

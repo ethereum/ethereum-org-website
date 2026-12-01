@@ -18,7 +18,7 @@ Strona Ethereum.org jest natywnie przetłumaczona na ponad 40 języków, które 
 
 ![Language selector menu](./language-selector-menu.png)
 
-Jeśli jesteś osobą dwujęzyczną i chcesz pomóc nam dotrzeć do większej liczby osób, możesz również zaangażować się w [Program Tłumaczeń ethereum.org](/contributing/translation-program/#translation-program) i pomóc nam w tłumaczeniu strony.
+Jeśli jesteś osobą dwujęzyczną i chcesz pomóc nam dotrzeć do większej liczby osób, możesz również zaangażować się w [Program Tłumaczeń ethereum.org](/contributing/translation-program/) i pomóc nam w tłumaczeniu strony.
 
 ## Zasoby społeczności {#community}
 

@@ -100,14 +100,14 @@ _Tenga en cuenta que la explicación en el video usa el término "Capa 2" para r
 ## Lecturas adicionales {#further-reading}
 
 - [Una hoja de ruta de Ethereum centrada en rollups](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698) _Vitalik Buterin_
-- [Análisis actualizados sobre las soluciones de escalabilidad de capa 2 para Ethereum](https://www.l2beat.com/)
+- [Análisis actualizados sobre las soluciones de escalabilidad de capa 2 para Ethereum](https://ethbeat.org/)
 - [Evaluación de las soluciones de escalabilidad de capa 2 de Ethereum: un marco de comparación](https://medium.com/matter-labs/evaluating-ethereum-l2-scaling-solutions-a-comparison-framework-b6b2f410f955)
 - [Una guía incompleta sobre los rollups](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
 - [ZK-Rollups impulsados por Ethereum: los mejores del mundo](https://hackmd.io/@canti/rkUT0BD8K)
 - [Rollups optimistas frente a ZK Rollups](https://limechain.tech/blog/optimistic-rollups-vs-zk-rollups/)
 - [Por qué los rollups + fragmentos de datos son la única solución sostenible para una alta escalabilidad](https://polynya.medium.com/why-rollups-data-shards-are-the-only-sustainable-solution-for-high-scalability-c9aabd6fbb48)
 - [¿Qué tipo de capas 3 tienen sentido?](https://vitalik.eth.limo/general/2022/09/17/layer_3.html)
-- [Disponibilidad de datos o: cómo los rollups aprendieron a dejar de preocuparse y amar a Ethereum](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Disponibilidad de datos o: cómo los rollups aprendieron a dejar de preocuparse y amar a Ethereum](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [La guía práctica de los rollups de Ethereum](https://web.archive.org/web/20241108192208/https://research.2077.xyz/the-practical-guide-to-ethereum-rollups)
 
 _¿Conoce algún recurso de la comunidad que le haya ayudado? ¡Edite esta página y agréguelo!_

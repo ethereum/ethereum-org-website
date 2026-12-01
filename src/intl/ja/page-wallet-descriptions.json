@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystoneはオープンソースのハードウェア・ウォレットです。メタマスクやRabbyなどのソフトウェア・ウォレットと連携し、オフラインでトランザクションに署名します。",
   "wallet-railway-wallet-description": "Railway Walletは、イーサリアムやその他のEVMチェーン上のRailgunプロトコルを統合したプライバシー重視のウォレットであり、プライベートな送金や分散型金融 (DeFi) へのプライベートなアクセスを提供します。",
-  "wallet-ready-wallet-description": "Ready（旧Argent）は、スタークネット向けのセルフカストディアル型スマート・アカウント・ウォレットであり、モバイルおよびブラウザで利用できます。モバイルアプリでは、アカウント復元にシード・フレーズの代わりにガーディアンを使用します。",
+  "wallet-ready-wallet-description": "Ready X（旧Ready WalletおよびArgent X）は、モバイルおよびブラウザで利用できるStarknet向けのセルフカストディアル型スマート・アカウント・ウォレットです。モバイルアプリでは、シード・フレーズの代わりにガーディアンを使用してアカウントの復元を行います。",
   "wallet-coinbase-wallet-description": "コインベース・ウォレットは、レイヤー2 (L2) ネットワークを含むEVMネットワーク向けのセルフカストディアル型ウォレットです。非代替性トークン (NFT) をサポートしており、ブラウザ拡張機能、およびiOSとAndroidアプリとして利用できます。",
   "wallet-frame-description": "Frameは、macOS、Windows、Linux上でネイティブに動作する、プライバシー重視のイーサリアム・ウォレットです。",
   "wallet-metamask-description": "メタマスクは、ブラウザ拡張機能およびモバイルアプリとして利用できるセルフカストディアル型ウォレットであり、資産の保有やイーサリアム・アプリケーションへの接続に使用されます。",

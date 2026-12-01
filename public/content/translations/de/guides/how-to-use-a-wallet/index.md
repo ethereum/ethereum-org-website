@@ -59,7 +59,7 @@ Deine Adresse ist in allen Ethereum-Projekten dieselbe. Du musst dich bei keinem
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Bestätige die Signaturanfrage in deiner Wallet, um die Verbindung herzustellen. **Das Signieren dieser Nachricht sollte keine Ausgabe von ETH erfordern**.
-6. Das war's! Beginne mit der Nutzung der App. Du kannst einige interessante Projekte auf unserer [Dapps-Seite](/apps/#explore) finden.
+6. Das war's! Beginne mit der Nutzung der App. Du kannst einige interessante Projekte auf unserer [Dapps-Seite](/apps/) finden.
    <br />
 
 <Alert variant="update">

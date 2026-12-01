@@ -160,7 +160,7 @@ Kankun güncellemesi, Deneb mutabakat güncellemeleriyle birlikte Ethereum'un ö
 - [Katman 2 toplamaları](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Kankun güncellemesi spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Kankun güncellemesi spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Deneb özeti {#deneb-summary}
 
@@ -209,7 +209,7 @@ EIP-7514, doğrulayıcıların ağa katılabileceği "dalgalanma" oranını dön
 
 </ExpandableCard>
 
-- [Şanghay güncelleme spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Şanghay güncelleme spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella özeti {#capella-summary}
 
@@ -234,7 +234,7 @@ Güncelleme ayrıca, mevcut ödül ödemeleri veya tam çekim işlemleri için D
 
 Paris güncellemesi, İş Kanıtı (PoW) blokzincirinin 58750000000000000000000 değerindeki [terminal toplam zorluk](/glossary/#terminal-total-difficulty) seviyesini geçmesiyle tetiklendi. Bu durum 15 Eylül 2022'de 15537393 numaralı blokta gerçekleşti ve bir sonraki blokta Paris güncellemesini tetikledi. Paris, [Birleşme](/roadmap/merge/) geçişiydi; en önemli özelliği [İş Kanıtı (PoW)](/developers/docs/consensus-mechanisms/pow) madencilik algoritmasını ve ilgili mutabakat mantığını kapatıp yerine [Hisse Kanıtı (PoS)](/developers/docs/consensus-mechanisms/pos) sistemini devreye almasıydı. Paris'in kendisi, [yürütme istemcilerine](/developers/docs/nodes-and-clients/#execution-clients) yönelik (mutabakat katmanındaki Bellatrix'e eşdeğer) bir güncellemeydi ve bağlı oldukları [mutabakat istemcilerinden](/developers/docs/nodes-and-clients/#consensus-clients) talimat almalarını sağladı. Bu, topluca [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) olarak bilinen yeni bir dizi dahili API yönteminin etkinleştirilmesini gerektirdi. Bu, tartışmasız [Homestead](#homestead)'ten bu yana Ethereum tarihindeki en önemli güncellemeydi!
 
-- [Paris güncellemesi spesifikasyonunu okuyun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Paris güncellemesi spesifikasyonunu okuyun](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="Paris EIP'leri" contentPreview="Bu güncellemeye dahil edilen resmi iyileştirmeler.">
 
@@ -326,7 +326,7 @@ Altair, kesin bir yayınlanma zamanına sahip olan ilk büyük ağ güncellemesi
 
 #### Özet {#london-summary}
 
-London güncellemesi, işlem ücreti piyasasında reform yapan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'u, gaz iadelerinin nasıl ele alındığına dair değişiklikleri ve [Buz Devri](/glossary/#ice-age) programını tanıttı.
+London güncellemesi, işlem ücreti piyasasında reform yapan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'u, gaz iadelerinin nasıl ele alındığına dair değişiklikleri ve [Buz Devri](/glossary/#difficulty-bomb) programını tanıttı.
 
 #### London Güncellemesi / EIP-1559 neydi? {#eip-1559}
 
@@ -342,7 +342,7 @@ London Güncellemesinde [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)'un u
 
 Bu video EIP-1559'u ve getirdiği faydaları açıklamaktadır: [EIP-1559 Açıklaması](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Bir merkeziyetsiz uygulama (dapp) geliştiricisi misiniz? Kütüphanelerinizi ve araçlarınızı güncellediğinizden emin olun.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Bir merkeziyetsiz uygulama (dapp) geliştiricisi misiniz? Kütüphanelerinizi ve araçlarınızı güncellediğinizden emin olun.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Ethereum Vakfı duyurusunu okuyun](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders'ın açıklamasını okuyun](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

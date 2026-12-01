@@ -18,7 +18,7 @@ Ethereum.org का मूल रूप से 40 से अधिक भाष�
 
 ![Language selector menu](./language-selector-menu.png)
 
-यदि आप द्विभाषी हैं और अधिक लोगों तक पहुँचने में हमारी मदद करना चाहते हैं, तो आप [ethereum.org अनुवाद कार्यक्रम](/contributing/translation-program/#translation-program) से भी जुड़ सकते हैं और वेबसाइट का अनुवाद करने में हमारी मदद कर सकते हैं।
+यदि आप द्विभाषी हैं और अधिक लोगों तक पहुँचने में हमारी मदद करना चाहते हैं, तो आप [ethereum.org अनुवाद कार्यक्रम](/contributing/translation-program/) से भी जुड़ सकते हैं और वेबसाइट का अनुवाद करने में हमारी मदद कर सकते हैं।
 
 ## सामुदायिक संसाधन {#community}
 
@@ -45,7 +45,7 @@ Ethereum.org का मूल रूप से 40 से अधिक भाष�
 
 **सामान्य संसाधन**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें सर्वसम्मति परत अपग्रेड, सभी कोर देव मीटिंग नोट्स, लेयर 2 (l2), आदि शामिल हैं।
+- [Ethereum.cn](https://www.ethereum.cn/) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें सर्वसम्मति परत अपग्रेड, सभी कोर देव मीटिंग नोट्स, लेयर 2 (L2), आदि शामिल हैं।
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - बुनियादी बातों से लेकर उन्नत इथेरियम विषयों तक सब कुछ सीखें
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - समुदाय द्वारा अनुरक्षित सामग्री, जिसमें इथेरियम, DeFi, NFT, Web3 से संबंधित ज्ञान शामिल है
 - [123ETH](https://123eth.org/) - इथेरियम इकोसिस्टम का एक पोर्टल

@@ -18,7 +18,7 @@ Ethereum.org 已被原生翻译成 40 多种语言，你可以使用位于每个
 
 ![Language selector menu](./language-selector-menu.png)
 
-如果你精通双语并希望帮助我们触达更多人，你也可以参与 [ethereum.org 翻译计划](/contributing/translation-program/#translation-program)，帮助我们翻译网站。
+如果你精通双语并希望帮助我们触达更多人，你也可以参与 [ethereum.org 翻译计划](/contributing/translation-program/)，帮助我们翻译网站。
 
 ## 社区资源 {#community}
 
@@ -45,7 +45,7 @@ Ethereum.org 已被原生翻译成 40 多种语言，你可以使用位于每个
 
 **通用资源**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - 社区维护的内容，涵盖共识层升级、所有核心开发者会议记录、二层网络 (l2) 等。
+- [Ethereum.cn](https://www.ethereum.cn/) - 社区维护的内容，涵盖共识层升级、所有核心开发者会议记录、二层网络 (L2) 等。
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - 学习从基础到高级的以太坊主题
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - 社区维护的内容，涵盖以太坊、去中心化金融 (DeFi)、NFT、Web3 相关知识
 - [123ETH](https://123eth.org/) - 以太坊生态系统门户

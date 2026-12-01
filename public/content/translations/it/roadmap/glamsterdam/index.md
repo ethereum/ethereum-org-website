@@ -15,7 +15,7 @@ L'aggiornamento Glamsterdam è solo un singolo passo negli obiettivi di sviluppo
 
 L'imminente aggiornamento Glamsterdam di [Ethereum](/) è progettato per spianare la strada alla prossima generazione di scalabilità. Glamsterdam prende il nome dalla combinazione di "Amsterdam" (aggiornamento del livello di esecuzione, che prende il nome da una precedente sede di Devconnect) e "Gloas" (aggiornamento del livello di consenso, che prende il nome da una stella).
 
-A seguito dei progressi compiuti nell'aggiornamento [Fusaka](/roadmap/fusaka/), Glamsterdam si concentra sulla scalabilità del layer 1 (l1) riorganizzando il modo in cui la rete elabora le transazioni e gestisce il suo database in crescita, aggiornando fondamentalmente il modo in cui Ethereum crea e verifica i blocchi.
+A seguito dei progressi compiuti nell'aggiornamento [Fusaka](/roadmap/fusaka/), Glamsterdam si concentra sulla scalabilità del layer 1 (L1) riorganizzando il modo in cui la rete elabora le transazioni e gestisce il suo database in crescita, aggiornando fondamentalmente il modo in cui Ethereum crea e verifica i blocchi.
 
 Mentre Fusaka si è concentrato su perfezionamenti fondamentali, Glamsterdam porta avanti gli obiettivi "Scale L1" e "Scale Blobs" sancendo la separazione dei compiti tra i diversi partecipanti alla rete e introducendo modi più efficienti per gestire i dati per preparare lo [stato](/glossary/#state) per la parallelizzazione ad alta capacità transazionale.
 
@@ -43,16 +43,16 @@ L'aggiornamento Glamsterdam si concentra su tre obiettivi principali:
 
 In breve, Glamsterdam introdurrà cambiamenti strutturali per garantire che, man mano che la rete aumenta la capacità, rimanga sostenibile e le prestazioni restino elevate.
 
-## Scalare il layer 1 (l1) e l'elaborazione parallela {#scale-l1}
+## Scalare il layer 1 (L1) e l'elaborazione parallela {#scale-l1}
 
-Una scalabilità significativa del layer 1 (l1) richiede l'allontanamento dalle assunzioni di fiducia fuori dal protocollo e dai vincoli di esecuzione seriale. Glamsterdam affronta questo problema sancendo la separazione di determinati compiti di costruzione dei blocchi e introducendo nuove strutture di dati che consentono alla rete di prepararsi per l'elaborazione parallela.
+Una scalabilità significativa del layer 1 (L1) richiede l'allontanamento dalle assunzioni di fiducia fuori dal protocollo e dai vincoli di esecuzione seriale. Glamsterdam affronta questo problema sancendo la separazione di determinati compiti di costruzione dei blocchi e introducendo nuove strutture di dati che consentono alla rete di prepararsi per l'elaborazione parallela.
 
 ### In primo piano: Separazione proponente-costruttore sancita (ePBS) {#epbs}
 
 <EipTag upgrade="glamsterdam" id={7732} />
 
 - Rimuove le assunzioni di fiducia fuori dal protocollo e la dipendenza da relay di terze parti
-- Supporta la scalabilità del layer 1 (l1) consentendo payload molto più grandi attraverso finestre di propagazione estese
+- Supporta la scalabilità del layer 1 (L1) consentendo payload molto più grandi attraverso finestre di propagazione estese
 - Introduce pagamenti trustless per il costruttore direttamente nel protocollo 
 - Richiede aggiornamenti architetturali per le pool di staking per abilitare il monitoraggio trustless, sebbene l'esperienza utente complessiva dello staking sia migliorata da un processo di selezione del costruttore perfezionato
 
@@ -70,7 +70,7 @@ Per affrontare il collo di bottiglia del "percorso critico", l'ePBS introduce an
 
 Separare i ruoli di proponente e costruttore a livello di protocollo espande la finestra di propagazione (ovvero il tempo disponibile per diffondere i dati attraverso la rete) da 2 secondi a circa 9 secondi.
 
-Sostituendo middleware e relay fuori dal protocollo con meccaniche interne al protocollo, l'ePBS riduce le dipendenze di fiducia e consente a Ethereum di elaborare in sicurezza quantità molto maggiori di dati (come più blob per i [layer 2 (l2)](/glossary/#layer-2)) senza stressare la rete.
+Sostituendo middleware e relay fuori dal protocollo con meccaniche interne al protocollo, l'ePBS riduce le dipendenze di fiducia e consente a Ethereum di elaborare in sicurezza quantità molto maggiori di dati (come più blob per i [layer 2 (L2)](/glossary/#layer-2)) senza stressare la rete.
 
 **Risorse**: [Specifica tecnica dell'EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)
 
@@ -195,20 +195,19 @@ Poiché lo stake può entrare e uscire dalla rete più velocemente, la modifica 
 
 L'aggiornamento Glamsterdam di Ethereum mira a migliorare l'esperienza utente, potenziare la rilevabilità dei dati e gestire le crescenti dimensioni dei messaggi per prevenire errori di sincronizzazione. Ciò rende più facile tracciare ciò che accade onchain prevenendo al contempo intoppi tecnici man mano che la rete scala.
 
-### Ridurre i costi intrinseci del gas delle transazioni {#reduce-intrinsic-transaction-gas-costs}
+### Gas intrinseco della transazione basato sulle risorse {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Abbassa la commissione di base per le transazioni, riducendo il costo complessivo di un semplice pagamento nativo in ETH
-- Rende i trasferimenti più piccoli più convenienti, aumentando la fattibilità di Ethereum come mezzo di scambio di routine
+- Divide il costo base fisso di ogni transazione in addebiti separati per il lavoro che la transazione causa effettivamente
+- Mantiene un trasferimento standard di ETH tra account esistenti a 21.000 gas
+- Fa sì che un trasferimento che crea un nuovo account paghi per quell'account, aumentandone il costo a circa 204.600 gas
 
-Tutte le transazioni di Ethereum hanno oggi una commissione del gas di base fissa, indipendentemente da quanto sia semplice o complessa da elaborare. **Ridurre il gas intrinseco della transazione (o EIP-2780)** propone di ridurre tale commissione di base per rendere un trasferimento standard di ETH tra account esistenti fino al **71% più economico**.
+Oggi ogni transazione su Ethereum paga lo stesso costo base fisso di 21.000 gas, che si tratti di un semplice pagamento o della creazione di un nuovo account che ogni nodo deve archiviare per sempre. Il **gas intrinseco della transazione basato sulle risorse (o EIP-2780)** scompone questo costo fisso nelle sue parti: la verifica della firma del mittente e l'aggiornamento del suo account, l'interazione con il destinatario e la scrittura del nuovo saldo del destinatario. Per un trasferimento di ETH verso un account esistente, questi ammontano ancora a 21.000 gas, quindi i pagamenti quotidiani costano come prima.
 
-La riduzione del gas intrinseco della transazione funziona scomponendo la commissione di transazione per riflettere solo il lavoro di base ed essenziale che i computer che eseguono la rete svolgono effettivamente, come la verifica di una firma digitale e l'aggiornamento di un saldo. Poiché un pagamento di base in ETH non esegue codice complesso né trasporta dati extra, questa proposta ridurrebbe la sua commissione per adattarla alla sua impronta leggera.
+La differenza sta nei trasferimenti che creano un nuovo account. Inviare ETH a un indirizzo che non ha mai posseduto nulla aggiunge un nuovo record permanente allo stato di Ethereum. Con l'EIP-2780, quel trasferimento paga anche l'[addebito per la creazione dello stato](#state-creation-gas-cost-increase) stabilito dall'EIP-8037, attualmente di 183.600 gas, per un totale di circa 204.600 gas, all'incirca dieci volte un trasferimento standard. L'addebito segue il costo per byte di stato dell'EIP-8037, quindi può cambiare se tale prezzo viene aggiornato.
 
-La proposta introduce un'eccezione per la creazione di account nuovi di zecca per evitare che commissioni più basse travolgano lo stato della rete. Se un trasferimento invia ETH a un indirizzo vuoto e inesistente, la rete deve creare un nuovo record permanente per esso. Viene aggiunto un supplemento di gas per la creazione di quell'account per aiutare a coprire il suo onere di archiviazione a lungo termine.
-
-Insieme, l'EIP-2780 mira a rendere i trasferimenti quotidiani tra account esistenti più convenienti, garantendo al contempo che la rete sia ancora protetta dal gonfiamento del database prezzando accuratamente la vera crescita dello stato.
+**Cosa significa questo per portafogli e app**: l'addebito per il nuovo account viene applicato dopo che una transazione è stata accettata, non nel controllo che decide se è valida. Un trasferimento verso un nuovo indirizzo inviato con troppo poco gas viene comunque incluso in un blocco, ma nessun ETH si muove e il mittente perde la commissione. I portafogli, gli exchange e le app che utilizzano un limite di gas fisso come 21.000, o che presumono che un trasferimento minato abbia sempre successo, devono invece stimare il gas per ogni trasferimento.
 
 **Risorse**: [Specifica tecnica dell'EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -217,12 +216,12 @@ Insieme, l'EIP-2780 mira a rendere i trasferimenti quotidiani tra account esiste
 <EipTag upgrade="glamsterdam" id={7997} />
 
 - Offre agli sviluppatori un modo nativo per distribuire applicazioni e portafogli di smart contract esattamente allo stesso indirizzo su più catene
-- Consente agli utenti di avere lo stesso indirizzo del portafoglio intelligente su più reti layer 2 (l2), riducendo il carico cognitivo, riducendo la confusione e riducendo il rischio di perdita accidentale di fondi
+- Consente agli utenti di avere lo stesso indirizzo del portafoglio intelligente su più reti layer 2 (L2), riducendo il carico cognitivo, riducendo la confusione e riducendo il rischio di perdita accidentale di fondi
 - Sostituisce le soluzioni alternative che gli sviluppatori utilizzano attualmente per ottenere questa parità, rendendo più facile e sicuro creare portafogli e app multi-catena
 
 Se un utente ha oggi un portafoglio di smart contract con account su più catene compatibili con la Macchina Virtuale di Ethereum (EVM), spesso finisce per avere un indirizzo completamente diverso su reti diverse. Questo non è solo confuso, ma può portare alla perdita accidentale di fondi.
 
-La **predistribuzione deterministica della fabbrica (o EIP-7997)** offre agli sviluppatori un modo nativo e integrato per distribuire le loro applicazioni decentralizzate e i portafogli di smart contract esattamente allo stesso indirizzo su più catene EVM, tra cui la Mainnet di Ethereum, le reti layer 2 (l2) e altro ancora. Se adottata, consentirebbe all'utente di avere esattamente lo stesso indirizzo su ogni catena partecipante, riducendo significativamente il carico cognitivo e il potenziale di errore dell'utente.
+La **predistribuzione deterministica della fabbrica (o EIP-7997)** offre agli sviluppatori un modo nativo e integrato per distribuire le loro applicazioni decentralizzate e i portafogli di smart contract esattamente allo stesso indirizzo su più catene EVM, tra cui la Mainnet di Ethereum, le reti layer 2 (L2) e altro ancora. Se adottata, consentirebbe all'utente di avere esattamente lo stesso indirizzo su ogni catena partecipante, riducendo significativamente il carico cognitivo e il potenziale di errore dell'utente.
 
 La predistribuzione deterministica della fabbrica funziona posizionando permanentemente un programma di fabbrica minimo e specializzato in una posizione identica (nello specifico, l'indirizzo 0x12) su ogni catena compatibile con la EVM partecipante. Il suo obiettivo è fornire un contratto di fabbrica universale e standard che possa essere adottato da qualsiasi rete compatibile con la EVM; finché una catena EVM partecipa e adotta questo standard, gli sviluppatori saranno in grado di utilizzarlo per distribuire i loro smart contract esattamente allo stesso indirizzo su quella rete.
 
@@ -288,15 +287,15 @@ Come per ogni aggiornamento di rete, assicurati di aggiornare i tuoi client alle
 
 Per validare la tua configurazione prima che Glamsterdam venga attivato sulla Mainnet, puoi eseguire un validatore sulle testnet. Anche i fork delle testnet vengono annunciati nella mailing list e nel blog.
 
-### Quali miglioramenti includerà Glamsterdam per la scalabilità del layer 1 (l1)? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
+### Quali miglioramenti includerà Glamsterdam per la scalabilità del layer 1 (L1)? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
-La funzionalità principale è l'ePBS (EIP-7732), che separa il pesante compito di validare le transazioni di rete dal compito di raggiungere il consenso. Ciò espande la finestra di propagazione dei dati da 2 secondi a circa 9 secondi, sbloccando la capacità di Ethereum di gestire in sicurezza una capacità transazionale molto più elevata e accogliere più blob di dati per le reti layer 2 (l2).
+La funzionalità principale è l'ePBS (EIP-7732), che separa il pesante compito di validare le transazioni di rete dal compito di raggiungere il consenso. Ciò espande la finestra di propagazione dei dati da 2 secondi a circa 9 secondi, sbloccando la capacità di Ethereum di gestire in sicurezza una capacità transazionale molto più elevata e accogliere più blob di dati per le reti layer 2 (L2).
 
-### Glamsterdam abbasserà le commissioni su Ethereum (layer 1 (l1))? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
+### Glamsterdam abbasserà le commissioni su Ethereum (layer 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Sì, molto probabilmente Glamsterdam ridurrà le commissioni per gli utenti di tutti i giorni! Ridurre il gas intrinseco della transazione (o EIP-2780) riduce la commissione di base per l'invio di ETH, rendendo gli ETH molto più economici da utilizzare per i pagamenti quotidiani.
+Non direttamente. Con il [gas intrinseco della transazione basato sulle risorse (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), un trasferimento standard di ETH tra account esistenti costa ancora 21.000 gas. Le azioni che creano un nuovo stato, come l'invio di ETH a un indirizzo nuovo di zecca, diventano più costose, perché ora pagano per i dati permanenti che aggiungono.
 
-Inoltre, per la sostenibilità a lungo termine, Glamsterdam introduce le liste di accesso a livello di blocco (BAL). Ciò abilita l'elaborazione parallela e prepara il layer 1 (l1) a gestire in sicurezza limiti di gas complessivi più elevati in futuro, il che probabilmente ridurrà i costi del gas per transazione man mano che la capacità cresce.
+A lungo termine, Glamsterdam introduce le Block-Level Access Lists (BAL). Ciò consente l'elaborazione parallela e prepara l'L1 a gestire in sicurezza limiti di gas complessivi più elevati in futuro, il che probabilmente ridurrà i costi del gas per transazione man mano che la capacità cresce.
 
 ### Ci saranno modifiche ai miei smart contract esistenti dopo Glamsterdam? {#will-my-smart-contracts-change}
 

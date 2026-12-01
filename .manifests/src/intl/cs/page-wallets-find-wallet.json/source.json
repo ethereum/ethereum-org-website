@@ -1,22 +1,14 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-10-21T21:40:33.009Z",
-  "rootHash": "01c3d1a8f04e",
+  "generatedAt": "2026-12-01T04:28:07.293Z",
+  "rootHash": "57193dcac9ea",
   "tree": {
-    "contentHash": "537c5c2b9212",
-    "anchorHash": "47e907a44a47",
+    "contentHash": "072a7f7cc95a",
+    "anchorHash": "c4a12feb3223",
     "children": {
-      "page-find-wallet-clear": {
-        "contentHash": "7179ea0035fc",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-find-wallet-description": {
         "contentHash": "87fd5cc5aa8b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-last-updated": {
-        "contentHash": "382ac5f308f7",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-meta-description": {
@@ -207,6 +199,10 @@
         "contentHash": "50560547d0bc",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-find-wallet-notice-keystone": {
+        "contentHash": "9ab549c9489a",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-find-wallet-multisig": {
         "contentHash": "a8e7d238af5c",
         "anchorHash": "e3b0c44298fc"
@@ -261,34 +257,6 @@
       },
       "page-find-wallet-info-fees": {
         "contentHash": "6d80486cc33a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-iOS": {
-        "contentHash": "355f5e748485",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-android": {
-        "contentHash": "6d612a86bee4",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-linux": {
-        "contentHash": "4828e60247c1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-macOS": {
-        "contentHash": "aed6b7aa2a05",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-windows": {
-        "contentHash": "d598026a9cbc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-chromium": {
-        "contentHash": "443373ad0b9d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-firefox": {
-        "contentHash": "2f26233595d1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware": {
@@ -487,10 +455,6 @@
       },
       "page-find-wallet-crops-censorship-resistant-desc": {
         "contentHash": "f99725c9d4b3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-crops-private": {
-        "contentHash": "c63eb6720c6e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-crops-secure": {
@@ -855,9 +819,7 @@
       }
     },
     "childrenOrder": [
-      "page-find-wallet-clear",
       "page-find-wallet-description",
-      "page-find-wallet-last-updated",
       "page-find-wallet-meta-description",
       "page-find-wallet-meta-title",
       "page-find-wallet-meta-description-fallback",
@@ -894,6 +856,7 @@
       "page-find-wallet-sell-for-fiat",
       "page-find-wallet-sell-for-fiat-desc",
       "page-find-wallet-network-support",
+      "page-find-wallet-notice-keystone",
       "page-find-wallet-multisig",
       "page-find-wallet-multisig-desc",
       "page-find-wallet-social-recovery",
@@ -908,13 +871,6 @@
       "page-find-wallet-info-listing-reviewed-tooltip",
       "page-find-wallet-info-languages",
       "page-find-wallet-info-fees",
-      "page-find-wallet-iOS",
-      "page-find-wallet-android",
-      "page-find-wallet-linux",
-      "page-find-wallet-macOS",
-      "page-find-wallet-windows",
-      "page-find-wallet-chromium",
-      "page-find-wallet-firefox",
       "page-find-wallet-hardware",
       "page-find-wallet-new-to-crypto-title",
       "page-find-wallet-new-to-crypto-desc",
@@ -961,7 +917,6 @@
       "page-find-wallet-show-results",
       "page-find-wallet-crops-censorship-resistant",
       "page-find-wallet-crops-censorship-resistant-desc",
-      "page-find-wallet-crops-private",
       "page-find-wallet-crops-secure",
       "page-find-wallet-empty-results-title",
       "page-find-wallet-empty-results-desc",
@@ -1009,5 +964,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

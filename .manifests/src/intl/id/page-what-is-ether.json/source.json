@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-what-is-ether.json",
-  "generatedAt": "2026-11-27T09:55:53.407Z",
-  "rootHash": "58a5355df450",
+  "generatedAt": "2026-12-01T04:28:21.816Z",
+  "rootHash": "d7df88bee852",
   "tree": {
-    "contentHash": "fe9f3defc5cc",
-    "anchorHash": "2818d66b1f8a",
+    "contentHash": "ce4c60d2769e",
+    "anchorHash": "912726f01b52",
     "children": {
       "page-what-is-ether-meta-title": {
         "contentHash": "3e6e276fa4c1",
@@ -257,36 +257,6 @@
         "children": {
           "prose:0": {
             "contentHash": "af70f3691e6d",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-4": {
-        "contentHash": "38ef3f7ea187",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "6b5927aaf7ab",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-5": {
-        "contentHash": "2a99a33d5857",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "75e7df073974",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-6": {
-        "contentHash": "89cb2da5b6bd",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "33ec8d964ac1",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -683,9 +653,6 @@
       "page-what-is-ether-how-to-send-and-receive-eth-description-1",
       "page-what-is-ether-how-to-send-and-receive-eth-description-2",
       "page-what-is-ether-how-to-send-and-receive-eth-description-3",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-4",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-5",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-6",
       "page-what-is-ether-how-to-send-and-receive-eth-description-7",
       "page-what-is-ether-how-to-send-and-receive-eth-description-8",
       "page-what-is-ether-how-to-send-and-receive-eth-callout",
@@ -746,5 +713,5 @@
       "page-what-is-ether-gas-table-row-3-1"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

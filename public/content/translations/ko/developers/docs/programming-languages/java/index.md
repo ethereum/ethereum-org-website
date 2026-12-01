@@ -34,9 +34,9 @@ incomplete: true
 - [Web3j 치트 시트](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 EVM 기반 블록체인과 상호작용하기 위한 비동기식 고성능 Kotlin 라이브러리인 [ethers-kt](https://github.com/Kr1ptal/ethers-kt) 사용 방법을 알아보세요. JVM 및 Android 플랫폼을 대상으로 합니다.
-- [ERC-20 토큰 전송](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [이벤트 수신을 통한 UniswapV2 스왑](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [ETH / ERC-20 잔액 추적기](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [ERC-20 토큰 전송](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [이벤트 수신을 통한 UniswapV2 스왑](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [ETH / ERC-20 잔액 추적기](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## 중급 문서 {#intermediate-articles}
 

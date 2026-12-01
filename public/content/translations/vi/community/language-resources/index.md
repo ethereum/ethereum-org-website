@@ -18,7 +18,7 @@ Ethereum.org được dịch nguyên bản sang hơn 40 ngôn ngữ mà bạn c�
 
 ![Language selector menu](./language-selector-menu.png)
 
-Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp cận nhiều người hơn, bạn cũng có thể tham gia vào [Chương trình Dịch thuật ethereum.org](/contributing/translation-program/#translation-program) và giúp chúng tôi dịch trang web.
+Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp cận nhiều người hơn, bạn cũng có thể tham gia vào [Chương trình Dịch thuật ethereum.org](/contributing/translation-program/) và giúp chúng tôi dịch trang web.
 
 ## Tài nguyên cộng đồng {#community}
 
@@ -45,7 +45,7 @@ Nếu bạn thông thạo hai ngôn ngữ và muốn giúp chúng tôi tiếp c�
 
 **Tài nguyên chung**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - nội dung do cộng đồng duy trì, bao gồm bản nâng cấp lớp đồng thuận, tất cả các ghi chú cuộc họp của nhà phát triển cốt lõi, lớp 2 (l2), v.v.
+- [Ethereum.cn](https://www.ethereum.cn/) - nội dung do cộng đồng duy trì, bao gồm bản nâng cấp lớp đồng thuận, tất cả các ghi chú cuộc họp của nhà phát triển cốt lõi, lớp 2 (L2), v.v.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - tìm hiểu mọi thứ từ cơ bản đến các chủ đề nâng cao về Ethereum
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - nội dung do cộng đồng duy trì, bao gồm kiến thức liên quan đến Ethereum, DeFi, NFT, Web3
 - [123ETH](https://123eth.org/) - Cổng thông tin vào hệ sinh thái Ethereum

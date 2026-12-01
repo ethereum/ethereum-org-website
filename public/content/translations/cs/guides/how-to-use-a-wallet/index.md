@@ -59,7 +59,7 @@ Vaše adresa bude ve všech Ethereum projektů stejná. Nemusíte se registrovat
 ![Selecting from a list of wallets to connect with](./connect2.png)
 
 5. Potvrďte žádost o podpis ve své peněžence, abyste navázali spojení. **Podepisování této zprávy by nemělo vyžadovat utracení žádného ETH**.
-6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/#explore).
+6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

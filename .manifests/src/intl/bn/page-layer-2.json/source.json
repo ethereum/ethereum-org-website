@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-layer-2.json",
-  "generatedAt": "2026-06-29T23:50:19.027Z",
-  "rootHash": "452a7d6247be",
+  "generatedAt": "2026-12-01T04:25:22.300Z",
+  "rootHash": "ba0bcd912c5e",
   "tree": {
-    "contentHash": "744e857eb926",
-    "anchorHash": "8c59b1df1226",
+    "contentHash": "bff67ba1345b",
+    "anchorHash": "74af4b93d778",
     "children": {
       "page-layer-2-hero-title": {
         "contentHash": "620558ceadc1",
@@ -129,10 +129,6 @@
         "contentHash": "6cc8519b9158",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-layer-2-walking-alt": {
-        "contentHash": "1dabd5131fa6",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-layer-2-why-do-we-need-multiple-networks-1": {
         "contentHash": "86ae89ebbb9a",
         "anchorHash": "e3b0c44298fc"
@@ -217,10 +213,6 @@
         "contentHash": "fb253b47bcaa",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-layer-2-blast-description": {
-        "contentHash": "d19b950b9523",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-layer-2-zksync2-description": {
         "contentHash": "886a41312a07",
         "anchorHash": "e3b0c44298fc"
@@ -235,14 +227,6 @@
       },
       "page-layer-2-starknet-description": {
         "contentHash": "6d4d911359cc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-layer-2-mode-description": {
-        "contentHash": "8054bc84211a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-layer-2-taiko-description": {
-        "contentHash": "af7c568ca745",
         "anchorHash": "e3b0c44298fc"
       },
       "page-layer-2-unichain-description": {
@@ -286,7 +270,6 @@
       "page-layer-2-ready-to-start-description",
       "page-layer-2-ready-to-start-button",
       "page-layer-2-go",
-      "page-layer-2-walking-alt",
       "page-layer-2-why-do-we-need-multiple-networks-1",
       "page-layer-2-why-do-we-need-multiple-networks-2",
       "page-layer-2-faq-title",
@@ -308,17 +291,14 @@
       "page-layer-2-arbitrum-description",
       "page-layer-2-base-description",
       "page-layer-2-optimism-description",
-      "page-layer-2-blast-description",
       "page-layer-2-zksync2-description",
       "page-layer-2-linea-description",
       "page-layer-2-scroll-description",
       "page-layer-2-starknet-description",
-      "page-layer-2-mode-description",
-      "page-layer-2-taiko-description",
       "page-layer-2-unichain-description",
       "page-layer-2-ink-description",
       "page-layer-2-zircuit-description"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

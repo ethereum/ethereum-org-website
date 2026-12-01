@@ -13,6 +13,7 @@ buttons:
   - content: استكشاف التطبيقات
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 تتيح أسواق التوقعات للأشخاص شراء وبيع الأسهم بناءً على نتائج الأحداث المستقبلية. يوضح سعر السهم مدى احتمالية حدوث تلك النتيجة من وجهة نظر السوق ككل. وقد جذبت اهتمامًا واسعًا خلال الانتخابات الأمريكية لعام 2024.

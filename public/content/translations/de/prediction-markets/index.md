@@ -13,6 +13,7 @@ buttons:
   - content: Apps entdecken
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 Prognosemärkte ermöglichen es Menschen, Anteile am Ausgang zukünftiger Ereignisse zu kaufen und zu verkaufen. Der Preis eines Anteils zeigt, für wie wahrscheinlich der Markt als Ganzes dieses Ergebnis hält. Sie erregten während der US-Wahlen 2024 große Aufmerksamkeit.

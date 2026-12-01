@@ -13,6 +13,7 @@ buttons:
   - content: 探索应用
     toId: find-a-prediction-market
     isSecondary: false
+description: "What are prediction markets? Learn how Ethereum-based markets let anyone trade on the outcome of real-world events, and why their odds can be so accurate."
 ---
 
 预测市场让人们可以买卖未来事件结果的份额。份额的价格显示了整个市场认为该结果发生的可能性。它们在 2024 年美国大选期间引起了广泛关注。
