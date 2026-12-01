@@ -23,7 +23,7 @@ Yes. Ethereum has run continuously since 2015 without downtime. The improvements
 
 Most Ethereum blocks today are assembled through a division of labor: specialized builders construct the most valuable block they can, and the [validator](/glossary/#validator) whose turn it is proposes the best offer. This keeps professional block building from concentrating [stake](/glossary/#staking) among the largest operators, but since 2022 it has relied on off-protocol software the network cannot verify.
 
-**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is a headliner of the upcoming [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 6, 2026. Its activation on the Hoodi testnet was [postponed](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay) to investigate how EIP-8037 interacts with Mainnet smart contracts, and Mainnet is not yet scheduled.
+**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is a headliner of the upcoming [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 6, 2026. Its activation on Hoodi is now [scheduled for December 15, 2026 at 19:12 UTC](https://github.com/eth-clients/hoodi/pull/35). No Mainnet activation date has been set.
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">More on proposer-builder separation</ButtonLink>
 
@@ -31,11 +31,11 @@ Most Ethereum blocks today are assembled through a division of labor: specialize
 
 A censorship-resistant network means nobody can stop a valid transaction from reaching the chain. **Fork-choice enforced inclusion lists (FOCIL, or EIP-7805)** give many validators a say in what a block must include: they publish lists of pending transactions that the block builder is required to include. No single actor can quietly leave your transaction out.
 
-FOCIL is the consensus-layer headliner of Hegotá, the upgrade that follows Glamsterdam. No date has been set for Hegotá. It was deliberately scheduled after Glamsterdam so that ePBS and FOCIL never ship as one untested combination. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
+FOCIL is currently scheduled for Hegotá, the upgrade that follows Glamsterdam. Core developers [are revisiting its scope and inclusion](https://forkcast.org/calls/acdc/192/), and Hegotá has no activation date yet. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
 
 ## Faster finality {#faster-finality}
 
-For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would cost an attacker an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol that can finalize a block after a single round of voting. As of September 2026, the EF Protocol cluster's [current design direction](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) decouples finality from block production; this "decoupled consensus" is the leading headliner candidate for I\*, the fork after Hegotá. A candidate is not a scheduled upgrade: no finality change has been scheduled for any fork, and the November 2026 push to prioritize post-quantum security may change the order. Finality in seconds remains a long-range goal on the draft roadmap.
+For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would cost an attacker an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol that can finalize a block after a single round of voting. In September 2026, the EF Protocol cluster [described decoupled consensus](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) as a way to separate finality from block production. In November, [core developers shifted their focus](https://forkcast.org/calls/acdc/191/) to a post-quantum design. Its design and place in the upgrade sequence are still under discussion, and no finality change has been scheduled.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">More on faster finality research</ButtonLink>
 
@@ -57,7 +57,7 @@ Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure
 
 Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas have been identified as requiring post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
 
-The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and weekly interop devnets with more than 10 client teams.
+The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). [Work has begun](https://blog.ethereum.org/2026/11/23/pqai-0) on a first post-quantum consensus-layer devnet.
 
 A key part of the transition strategy is **EIP-8141**, which introduces native [account abstraction](/roadmap/account-abstraction/). This allows individual accounts to choose their own signature verification, meaning users could switch to quantum-safe signatures without waiting for a single protocol-wide migration. EIP-8141 is scheduled for inclusion in the Hegotá upgrade. The EF Protocol cluster is [aiming](https://blog.ethereum.org/2026/09/07/protocol-priorities) for Ethereum L1 to be quantum-resistant across execution, consensus and data by December 2029, a deadline it treats as non-negotiable at least until a reassessment in January 2027. A sooner target, December 2028, has since been [proposed](https://blog.ethereum.org/2026/11/23/pqai-0), but it has not been agreed. These are planning targets and may shift.
 
@@ -83,8 +83,8 @@ Delivered so far:
 
 In progress:
 
-- **Glamsterdam (live on Sepolia; Mainnet not yet scheduled)**: The headliners are ePBS (EIP-7732) and block-level access lists (EIP-7928). Gas repricing changes, including EIP-8037 and EIP-8038, are also scheduled. The Hoodi testnet upgrade was postponed to review EIP-8037.
-- **Hegotá (no date set)**: FOCIL (EIP-7805) is the consensus-layer headliner. EIP-8141 (native account abstraction) is scheduled for inclusion.
+- **Glamsterdam (live on Sepolia; Mainnet not yet scheduled)**: The headliners are ePBS (EIP-7732) and block-level access lists (EIP-7928). Gas repricing changes, including EIP-8037 and EIP-8038, are also scheduled. Hoodi activation is scheduled; see [Forkcast](https://forkcast.org/upgrade/glamsterdam) for current testnet and Mainnet status.
+- **Hegotá (no date set)**: FOCIL (EIP-7805) and frame transactions (EIP-8141) are currently scheduled for inclusion. FOCIL's scope and inclusion are still under discussion.
 - **Ongoing**: Efforts to simplify the [EVM](/developers/docs/evm/), harmonize client implementations, and phase out deprecated features continue across client teams. Work on [statelessness](/roadmap/statelessness/) (letting participants verify the chain without storing all of its data) is being redesigned around quantum-safe binary hash trees, which would replace the earlier [Verkle tree](/roadmap/verkle-trees/) design. The final approach is yet to be confirmed.
 
 ## Current progress {#current-progress}
@@ -92,8 +92,8 @@ In progress:
 As of November 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are live on the Sepolia testnet as part of Glamsterdam; Mainnet is not yet scheduled. FOCIL is scheduled for Hegotá.
-- **Finality**: Faster finality remains in research. Decoupled consensus is the leading headliner candidate for I\*, but no finality change is scheduled.
-- **Quantum resistance**: Weekly post-quantum interop devnets are running, and the EF Protocol cluster targets a quantum-resistant L1 by December 2029.
+- **Finality**: Researchers are exploring post-quantum decoupled consensus. No finality change has been scheduled.
+- **Quantum resistance**: Work has begun on a first post-quantum consensus-layer devnet. The EF Protocol cluster targets a quantum-resistant L1 by December 2029.
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.

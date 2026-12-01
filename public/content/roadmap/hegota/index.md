@@ -8,7 +8,7 @@ template: upgrade
 
 Hegotá is the [Ethereum](/) network upgrade expected to follow [Glamsterdam](/roadmap/glamsterdam/). It is named from the combination of "Bogotá" (execution layer upgrade, named after a previous Devcon location) and "Heze" (consensus layer upgrade, named after a star).
 
-Hegotá is in early planning. Its headliner has been chosen and a second change has since been scheduled, but the rest of the scope is still being decided, and no dates have been set.
+Fork-choice enforced inclusion lists (FOCIL) and frame transactions are [currently scheduled for inclusion](https://eips.ethereum.org/EIPS/eip-8081). The rest of the scope is still being decided, and no activation dates have been set.
 
 ## Headliner: FOCIL {#focil}
 
@@ -16,9 +16,9 @@ Hegotá is in early planning. Its headliner has been chosen and a second change 
 
 Fork-choice enforced inclusion lists (FOCIL, or EIP-7805) is about [censorship resistance](/roadmap/security/#censorship-resistance): making sure that a valid transaction gets into a block even if the people building blocks would rather leave it out.
 
-Today a single [validator](/glossary/#validator) builds each block and decides which transactions it contains. Anyone who can influence enough block builders can therefore delay a transaction, and a user has no way to force the issue other than waiting and hoping.
+Today a single [validator](/glossary/#validator) proposes each block, either building it locally or sourcing it from a specialized builder. This gives whoever builds the block discretion over which transactions it contains.
 
-FOCIL spreads that decision across many validators. A committee each proposes a list of transactions that ought to be included, and the rules of the protocol oblige the block builder to honour those lists. Censoring a transaction stops being something one party can do alone.
+FOCIL gives other validators a say. Each member of a selected committee publishes a list from their view of pending transactions. Attesting validators check that the block includes eligible transactions from the lists they received in time. Core developers are [revisiting FOCIL's scope and inclusion](https://forkcast.org/calls/acdc/192/), but its scheduled status has not changed.
 
 ## Frame transactions {#frame-transactions}
 
@@ -38,7 +38,7 @@ Not decided yet. FOCIL and frame transactions are the two changes scheduled so f
 
 Proposals currently considered for inclusion include EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8015, EIP-8077, EIP-8116, EIP-8131, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298, and EIP-8360. Being considered means client teams are evaluating a proposal, not that it will ship in Hegotá.
 
-EIP-8198 (Quick Slots) is still listed as considered in EIP-8081, but its authors at Ethlabs [withdrew it from Hegotá](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) in November 2026 to focus on post-quantum work ([EF blog](https://blog.ethereum.org/2026/11/23/pqai-0)). Core developers are also discussing whether to remove other features from Hegotá to free up engineering time for post-quantum security.
+After Ethlabs [withdrew Quick Slots (EIP-8198)](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) to focus on post-quantum work, core developers [recorded it as declined for Hegotá on November 12, 2026](https://forkcast.org/calls/acdc/191/). The draft meta EIP still lists it as considered. Core developers are also discussing whether to remove other features from Hegotá to free up engineering time for post-quantum security.
 
 ## Further reading {#further-reading}
 

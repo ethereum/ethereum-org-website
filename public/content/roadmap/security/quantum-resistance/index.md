@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Quantum computers will eventually threaten the cryptography Ethereum uses today
-  - The Ethereum Foundation has a dedicated post-quantum research team, and a structured "Lean Ethereum" roadmap targeting December 2029 for a quantum-resistant Ethereum L1
+  - The Ethereum Foundation has a dedicated post-quantum research team, and the EF Protocol cluster targets December 2029 for a quantum-resistant Ethereum L1
   - Your funds are safe today and wallet software will guide you through future migration
 ---
 
@@ -156,7 +156,7 @@ Assets on Ethereum are controlled by account signatures. Once your account is mi
 
 <ExpandableCard title="Is Ethereum behind other blockchains on this?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked is Ethereum behind?">
 
-No. Ethereum has one of the most structured post-quantum programs of any blockchain: a dedicated team, funded research, weekly devnets, and a published migration roadmap, treating quantum computing as a first-class design constraint. No blockchain has completed a full post-quantum transition yet. According to Ethereum Foundation estimates, Ethereum's quantum-vulnerable dormant fund exposure is approximately 0.1%, drastically lower than other major blockchain networks.
+No. Ethereum has one of the most structured post-quantum programs of any blockchain: a dedicated team, funded research, devnet testing, and a published migration roadmap, treating quantum computing as a first-class design constraint. No blockchain has completed a full post-quantum transition yet. According to Ethereum Foundation estimates, Ethereum's quantum-vulnerable dormant fund exposure is approximately 0.1%, drastically lower than other major blockchain networks.
 
 </ExpandableCard>
 
