@@ -23,7 +23,7 @@ Oto moja droga od animatorki memów o zdecentralizowanych finansach (DeFi) do zb
 
 Próba zrewolucjonizowania starego systemu Hollywood, ponieważ jest on do niczego. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Animowana rolka ujęć z prac wideo pplpleasr](./pplpleasr-intro.mp4)
 
 Mój pierwszy viralowy moment nadszedł, gdy w 2021 roku stworzyłam [wideo ogłaszające Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20), które zdobyło ponad 500 000 wyświetleń w 24 godziny.
 
@@ -39,7 +39,7 @@ To nie był wieloryb. Były to 23 adresy portfeli, które na poczekaniu założy
 
 Ta sprzedaż zapoczątkowała falę zbiorowego tworzenia kapitału, którą odczuwamy do dziś. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Kolaż zrzutów ekranu nagłówków medialnych opisujących uruchomienie i zakup PleasrDAO](./pplpleasr-2.jpeg) 
 
 Był to moment kulturowy, który udowodnił, że zbiorowa koordynacja kapitału na Ethereum jest nie tylko możliwa, ale i potężna. Pomogło to zainspirować protokół Juicebox, PartyDAO i inne.
 
@@ -49,7 +49,7 @@ Później tego samego lata stworzyłam NFT, które sfinansowały społecznościo
 
 Zebrano 1036 ETH w 48 godzin, w całości sfinansowane przez społeczność Ethereum. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Zrzut ekranu zbiórki crowdfundingowej zbierającej ETH na Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 To skłoniło mnie do zadania szerszego pytania: skoro Ethereum mogło sfinansować jeden film, dlaczego nie wiele?
 
@@ -64,13 +64,13 @@ Naszym pierwszym eksperymentem był serial anime o nazwie [White Rabbit](https:/
 - Stakowali, aby głosować nad decyzjami fabularnymi bezpośrednio w odtwarzaczu
 - Zdobywali ERC-20 (nasz token uwagi) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Wersja demonstracyjna anime White Rabbit w stylu wybierz własną przygodę](./white-rabbit.mp4#800x400)
 
 Token ERC-20 był emitowany na krzywej wiązania (bonding curve). Im wcześniej dołączyłeś i im bardziej byłeś zaangażowany, tym więcej zarabiałeś. Głosowania (takie jak wybór imienia głównej bohaterki, Mirai) odbywały się przez Snapshot. 
 
 Uczestnictwo nie tylko było nagradzane, ale pomagało kształtować samą historię.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Zrzut ekranu głosowania onchain dla posiadaczy tokenów, decydującego o imieniu głównego bohatera w serialu anime White Rabbit](./pplpleasr-5.jpeg) 
 
 Jedna z rzeczy, z których jestem najbardziej dumna: napisy końcowe. Nie były statyczne, ale aktualizowały się w czasie rzeczywistym.
 
@@ -80,7 +80,7 @@ W zależności od wkładu, fani byli wymieniani jako:
 - Współproducent
 - Asystent produkcji (za ostatnie miejsce, lol) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Zrzut ekranu napisów końcowych w serialu anime White Rabbit](./pplpleasr-6.jpeg) 
 
 Każdy producent w napisach końcowych to nazwa ENS lub adres portfela. Kolejność aktualizuje się na żywo, niczym w księdze rachunkowej.
 
@@ -94,7 +94,7 @@ Premiera White Rabbit odbyła się na głównej scenie podczas Devcon 2024. Zost
 
 Nie chodzi o pogoń za rozgłosem, ale o to, że historie z Ethereum mogą kształtować kulturę. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Połączony obraz przedstawiający zdjęcie z premiery White Rabbit na Devconie oraz zrzut ekranu Mirai na okładce Vogue Taiwan](./pplpleasr-7.png) 
 
 Właśnie wypuściliśmy 5 oryginalnych odcinków pilotażowych z różnych gatunków, każdy autorstwa innego twórcy. Sfinansowane i współprodukowane przez nas.
 
@@ -116,7 +116,7 @@ Jeśli wystarczająco wielu z nas dorzuci równowartość ceny kawy, możemy fin
 
 Razem możemy udowodnić, że ten system działa, dzięki czemu więcej twórców i fanów będzie chciało dołączyć do Web3. Nie dlatego, że muszą, ale dlatego, że jest to lepsze.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Połączony obraz przedstawiający dwa kadry z filmów Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 
