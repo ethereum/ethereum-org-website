@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/guides/index.md",
-  "generatedAt": "2026-06-08T09:57:56.437Z",
-  "rootHash": "c35a580d2421",
+  "generatedAt": "2026-12-01T05:01:38.264Z",
+  "rootHash": "bfab02838743",
   "tree": {
-    "contentHash": "d59fe5c210a5",
-    "anchorHash": "93ed96829a64",
+    "contentHash": "641eb5f1328a",
+    "anchorHash": "8b7564d83a65",
     "children": {
       "frontmatter:title": {
         "contentHash": "5a30239cdfc4",
@@ -63,15 +63,15 @@
         ]
       },
       "security-basics": {
-        "contentHash": "8dffa06b3a36",
-        "anchorHash": "f1bd7f0379d1",
+        "contentHash": "be23ce8fddc4",
+        "anchorHash": "374669232bf1",
         "labelHash": "33cbdc53c9a3",
         "children": {
           "_label": {
             "contentHash": "33cbdc53c9a3",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:2": {
+          "prose:3": {
             "contentHash": "c977dbe78522",
             "anchorHash": "e3b0c44298fc"
           },
@@ -79,7 +79,7 @@
             "contentHash": "d8d58a776ff6",
             "anchorHash": "e99a14df0c81"
           },
-          "prose:3": {
+          "prose:4": {
             "contentHash": "a674be8f4048",
             "anchorHash": "e3b0c44298fc"
           },
@@ -87,18 +87,28 @@
             "contentHash": "8ba6867e2274",
             "anchorHash": "1a15925e0cf0"
           },
-          "prose:4": {
-            "contentHash": "3a3af88a2818",
+          "prose:5": {
+            "contentHash": "8b554214453a",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:2": {
+            "contentHash": "e39854e7b5d6",
+            "anchorHash": "7306d5317252"
+          },
+          "prose:6": {
+            "contentHash": "97197f64354d",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:2",
-          "link:0",
           "prose:3",
+          "link:0",
+          "prose:4",
           "link:1",
-          "prose:4"
+          "prose:5",
+          "link:2",
+          "prose:6"
         ]
       },
       "using-ethereum": {
@@ -151,5 +161,5 @@
       "using-ethereum"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

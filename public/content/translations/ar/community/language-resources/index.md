@@ -18,7 +18,7 @@ lang: ar
 
 ![Language selector menu](./language-selector-menu.png)
 
-إذا كنت ثنائي اللغة وترغب في مساعدتنا في الوصول إلى المزيد من الأشخاص، يمكنك أيضًا المشاركة في [برنامج ترجمة <span dir="ltr">ethereum.org</span>](/contributing/translation-program/#translation-program) ومساعدتنا في ترجمة الموقع.
+إذا كنت ثنائي اللغة وترغب في مساعدتنا في الوصول إلى المزيد من الأشخاص، يمكنك أيضًا المشاركة في [برنامج ترجمة <span dir="ltr">ethereum.org</span>](/contributing/translation-program/) ومساعدتنا في ترجمة الموقع.
 
 ## موارد المجتمع {#community}
 
