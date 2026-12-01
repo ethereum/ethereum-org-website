@@ -53,7 +53,7 @@ I fork di soli parametri dei blob possono essere impostati dai client, in modo s
 
 Quando i blob sono stati aggiunti per la prima volta alla rete nell'aggiornamento Dencun, l'obiettivo era 3. Questo è stato aumentato a 6 in Pectra e, dopo Fusaka, ora può essere aumentato a un ritmo sostenibile indipendentemente da questi importanti aggiornamenti della rete.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Grafico che mostra il numero medio di blob per blocco e l'aumento degli obiettivi con gli aggiornamenti](./average-blob-count-per-block.webp)
 
 Fonte del grafico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
