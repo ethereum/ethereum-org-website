@@ -247,7 +247,7 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 **Fixed in this branch:**
 
-- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #120)
+- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #121)
 - `prediction-markets` frontmatter `description` was English; translated
 
 **Open / notes:**

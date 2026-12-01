@@ -252,7 +252,7 @@ Scope: 58 markdown files (110 locales' worth were alt-only backfills) and 36 JSO
 
 **Fixed in this branch:**
 
-- `deploying-your-first-smart-contract` headings reverted to English; restored (known-patterns #120)
+- `deploying-your-first-smart-contract` headings reverted to English; restored (known-patterns #121)
 - `prediction-markets` frontmatter `description` was English; translated
 - `ethereum-for-web2-auth`: 76 code fences had lost their language tag; restored from English
 
