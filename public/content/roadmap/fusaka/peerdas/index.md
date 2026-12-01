@@ -73,7 +73,7 @@ The network can theoretically process 8x more blobs, but blob increases are a ch
 
 To gradually raise the target number of blobs per block without overwhelming the network, Fusaka introduces **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)** forks. Unlike regular forks that need broad ecosystem coordination, agreement, and software updates, [BPOs (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) are pre-programmed upgrades that increase the maximum number of blobs over time without intervention.
 
-When Fusaka activated on December 3, 2025 and PeerDAS went live, the number of blobs stayed unchanged. Two BPO forks then raised it: BPO1 on December 9, 2025 (target 10, max 15) and BPO2 on January 7, 2026 (target 14, max 21). Developers monitor the network to make sure each increase isn't having adverse effects on the nodes running it. Further increases need new BPO forks, and none is scheduled at the time of writing.
+When Fusaka activated on December 3, 2025 and PeerDAS went live, the number of blobs stayed unchanged. Two BPO forks then raised it: BPO1 on December 9, 2025 (target 10, max 15) and BPO2 on January 7, 2026 (target 14, max 21). Developers monitor the network to make sure each increase isn't having adverse effects on the nodes running it. No further mainnet BPO forks are scheduled.
 
 ## Future directions {#future-directions}
 

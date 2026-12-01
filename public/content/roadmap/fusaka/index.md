@@ -29,7 +29,7 @@ The Fusaka upgrade is only a single step in Ethereum's long-term development goa
 
 This is the _headliner_ of the Fusaka fork, the main feature added in this upgrade. Layer 2s currently post their data to Ethereum in blobs, the ephemeral data type created specifically for layer 2s. Before Fusaka, every full node had to store every blob to ensure that the data exists. As blob throughput rises, having to download all of this data would become untenably resource-intensive.
 
-With [data availability sampling](https://notes.ethereum.org/@fradamt/das-fork-choice) , instead of having to store all of the blob data, each node is responsible for a subset of the blob data. Blobs are uniformly randomly distributed across nodes in the network with each full node holding only 1/8th of the data, therefore enabling theoretical scale up to 8x. To ensure availability of the data, any portion of the data can be reconstructed from any existing 50% of the whole with methods that drive down the probability of wrong or missing data to a cryptographically negligible level (~one in 10<sup>20</sup> to one in 10<sup>24</sup>).
+With [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), extended blob data is split into columns. Nodes store the columns they are assigned and sample additional columns from peers to check availability. Custody requirements vary by node, and any half of the columns is enough to reconstruct the full data.
 
 This keeps hardware and bandwidth requirements for nodes tenable while enabling blob scaling resulting in more scale with smaller fees for layer 2s.
 
@@ -224,7 +224,7 @@ Fusaka shipped with two planned BPO forks, both now live on Mainnet:
 - BPO1 (December 9, 2025): target 10, max 15
 - BPO2 (January 7, 2026): target 14, max 21
 
-No further BPO forks are scheduled. Any future increase will be announced in [Protocol announcements](https://blog.ethereum.org/category/protocol) and the release notes of your clients.
+No further mainnet BPO forks are scheduled. Any future increase will be announced in [Protocol announcements](https://blog.ethereum.org/category/protocol) and the release notes of your clients.
 
 ### Will this lower fees on Ethereum (layer 1) {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ This change doesn’t change how your validator client functions, however, it wi
 
 ### How does Fusaka affect bandwidth requirements for nodes and validators? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS makes a significant change in how nodes transmit blob data. All data is divided into pieces called columns across 128 subnets with nodes subscribing to only some of them. The amount of subnet columns that nodes have to custody depends on their configuration and number of validators connected. The actual bandwidth requirements will depend on the amount of blobs allowed in the network and type of the node. At the moment of Fusaka activation the blob target stays the same as before, but with PeerDAS, node operators can see a decrease in their disk usage of blobs and network traffic. As BPOs configure higher numbers of blobs in the network, the necessary bandwidth will increase with each BPO.
+PeerDAS changes how nodes receive blob data. Nodes subscribe to a subset of 128 column subnets, depending on their configuration and the validators they serve. Fusaka kept the blob target at 6 when PeerDAS went live. BPO1 and BPO2 later raised the target to 10 and 14 respectively, with a maximum of 21 blobs per block after BPO2. Actual bandwidth depends on blob usage, custody requirements, and whether the operator builds blocks locally.
 
-Nodes requirements are still within [recommended margins](https://eips.ethereum.org/EIPS/eip-7870) even after Fusaka BPOs.
+See the [hardware recommendations](https://eips.ethereum.org/EIPS/eip-7870) for guidance on provisioning a node.
 
 #### Full nodes {#full-nodes}
 
-Regular nodes without any validators will subscribe to only 4 subnets, providing custody for 1/8 of the original data. This means that with the same amount of blob data, the node bandwidth of downloading them would be smaller by a factor of eight (8). The disk usage and download bandwidth of blobs for a normal full node might decrease around 80%, to only few Mb.
+A full node without validators can verify blob availability without downloading every column. It can also choose to store more than the minimum.
 
 #### Solo stakers {#solo-stakers}
 
-If the node is used for a validator client, it has to custody more columns and therefore process more data. With a validator added, the node subscribes to at least 8 column subnets and therefore processes twice as much data as regular node but still less than before Fusaka. If the validator balance is above 287 ETH, more and more subnets will be subscribed to.
+A node serving validators has additional custody requirements. The amount of data it needs to store and receive depends on the total effective balance of its validators.
 
-For a solo staker, this means their disk usage and download bandwidth will decrease around 50%. However to build blocks locally and upload all blobs to the network, the more upload bandwidth is needed. Local builders need 2-3 times higher upload bandwidth than before at the time of Fusaka and with the BPO2 target of 14/21 blobs, the necessary upload bandwidth is around 5 times higher, at 100Mpbs.
+Operators who build blocks locally also need enough upload bandwidth to distribute the blobs in their blocks.
 
 #### Large validators {#large-validators}
 
-The number of subscribed subnets grows with more balance and validators added to the node. For example, around 800 ETH balance, the node custodies 25 columns and will need around 30% more download bandwidth than before. The necessary upload rises similar to regular nodes and at least 100Mbps is necessary.
+As the total effective balance served by a node grows, it must store more columns and needs more bandwidth and disk space.
 
-At 4096 ETH, 2 max balance validators, the node becomes 'supernode' which custodies all columns, therefore downloads and stores everything. These nodes actively heal the network by contributing missing data back but also requires much more bandwidth and storage. With the final blob target being 6 times higher than before, super nodes will have to store around 600GB extra blob data and have faster sustained download bandwidth at around 20Mbps.
+Nodes that store all columns can help peers recover missing data, but need more bandwidth and storage than nodes that store a subset.
 
-[Read more details on expected requirements.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Read the pre-launch bandwidth estimates.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### What EVM changes are implemented? {#what-evm-changes-are-implemented}
 

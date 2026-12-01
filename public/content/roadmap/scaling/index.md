@@ -23,7 +23,7 @@ With Proto-Danksharding, it is possible to add many blobs to Ethereum blocks. Th
 
 The second stage of expanding blob data is complicated because it requires new methods for checking rollup data is available on the network and relies on [validators](/glossary/#validator) separating their [block](/glossary/#block) building and block proposal responsibilities. It also requires a way to cryptographically prove that validators have verified small subsets of the blob data.
 
-This second step is known as ["Danksharding"](/roadmap/danksharding/). A first form of [data availability sampling (DAS)](/developers/docs/data-availability), which lets the network confirm that data is available by randomly sampling a few kilobytes at a time, went live as [PeerDAS](/roadmap/fusaka/peerdas/) in December 2025. [Separating block building and block proposal](/roadmap/pbs) is scheduled for the Glamsterdam upgrade.
+This second step is known as ["Danksharding"](/roadmap/danksharding/). A first form of [data availability sampling (DAS)](/developers/docs/data-availability), which lets the network confirm that data is available by randomly sampling a few kilobytes at a time, went live as [PeerDAS](/roadmap/fusaka/peerdas/) in December 2025. [Enshrined proposer-builder separation](/roadmap/pbs/) is scheduled for Glamsterdam. It brings into the protocol a separation that already exists outside it through MEV-Boost.
 
 <ButtonLink variant="outline" href="/roadmap/danksharding/">More on Danksharding</ButtonLink>
 

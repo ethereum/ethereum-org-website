@@ -53,13 +53,13 @@ Currently, smart contract wallets are challenging to implement as they rely on c
 
 ### EIP-4337: Account abstraction without protocol changes {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 enables native smart contract wallet support without modifying Ethereum's core protocol. It introduces `UserOperation` objects collected into transaction bundles by validators, simplifying wallet development. The EIP-4337 EntryPoint contract was deployed to Ethereum Mainnet on 1st March 2023.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) enables smart contract wallets without changing Ethereum's core protocol. Users submit `UserOperation` objects, which bundlers package into transactions for inclusion in a block. The ERC-4337 EntryPoint contract was first deployed to Ethereum Mainnet in March 2023.
 
 ## Current progress {#current-progress}
 
 [EIP-7702](/roadmap/pectra/7702/) went live with the Pectra upgrade on May 7, 2025, letting existing EOAs use smart contract code. EIP-4337 has been widely adopted; the [ERC-4337 adoption dashboard](https://www.bundlebear.com/erc4337-overview/all) tracks current usage.
 
-The next step is [frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction and how its gas is paid. Frame transactions are scheduled for the Hegotá upgrade, which has no date yet.
+The next step is [frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction and how its gas is paid. Frame transactions are currently scheduled for the Hegotá upgrade, which has no activation date yet.
 
 ## Further reading {#further-reading}
 
