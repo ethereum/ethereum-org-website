@@ -23,7 +23,7 @@ lang: ja
 
 古いハリウッドのシステムはひどいので、それを打ち破ろうとしています。 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasrのビデオ作品のショットのアニメーションリール](./pplpleasr-intro.mp4)
 
 私が最初にバズったのは、2021年に[ユニスワップ v3の発表動画](https://x.com/Uniswap/status/1374069664297406467?s=20)を制作した時で、24時間で50万回以上再生されました。
 
@@ -39,7 +39,7 @@ lang: ja
 
 その販売は、今日でも感じられる共同資本形成の波を引き起こしました。 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![PleasrDAOの立ち上げと購入を報じるメディアの見出しのスクリーンショットのコラージュ](./pplpleasr-2.jpeg) 
 
 それは、イーサリアム上での共同資本の調整が単に可能であるだけでなく、強力であることを証明した文化的な瞬間でした。これは、JuiceboxプロトコルやPartyDAOなどにインスピレーションを与えるきっかけとなりました。
 
@@ -49,7 +49,7 @@ lang: ja
 
 48時間で1,036 ETHを集め、その全額がイーサリアムコミュニティから資金提供されました。 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![イーサリアム：The Infinite GardenのためにETHを調達するクラウドファンドのスクリーンショット](./pplpleasr-3.jpeg) 
 
 これにより、私はさらに大きな疑問を抱くようになりました。イーサリアムが1つの映画に資金を提供できるなら、多くの映画にも提供できるのではないか？
 
@@ -64,13 +64,13 @@ lang: ja
 - プレイヤー内で直接プロットの決定に投票するためにステーク
 - ERC-20（私たちのアテンショントークン）を獲得 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![White Rabbitの選択式アドベンチャーアニメのデモ](./white-rabbit.mp4#800x400)
 
 このERC-20はボンディングカーブに基づいて発行されました。早くから参加し、より深く関与するほど、多くのトークンを獲得できました。（主人公をミライと名付けるなどの）投票はSnapshotを通じて行われました。 
 
 参加は単に報酬を得るだけでなく、物語そのものを形作るのに役立ちました。
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![White Rabbitアニメシリーズの主人公の名前をトークン保有者が決定するためのオンチェーン投票のスクリーンショット](./pplpleasr-5.jpeg) 
 
 私が最も誇りに思っていることの1つは、クレジットです。それは静的なものではなく、リアルタイムで更新されました。
 
@@ -80,7 +80,7 @@ lang: ja
 - アソシエイト・プロデューサー
 - プロダクション・アシスタント（最下位向け、笑） 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![White Rabbitアニメシリーズの映画クレジットのスクリーンショット](./pplpleasr-6.jpeg) 
 
 クレジットに記載されているすべてのプロデューサーは、ENSまたはウォレットアドレスです。その順序は台帳のようにリアルタイムで更新されます。
 
@@ -94,7 +94,7 @@ lang: ja
 
 これは影響力を追い求めることではなく、イーサリアムの物語が文化を動かすことができるという事実を示しています。 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![DevconでのWhite Rabbitプレミアの写真とVogue Taiwanの表紙を飾るMiraiのスクリーンショットを組み合わせた画像](./pplpleasr-7.png) 
 
 私たちは最近、異なるジャンルにわたる5つのオリジナルパイロット版を公開しました。それぞれ異なるクリエイターによるもので、私たちが資金提供し、共同制作しました。
 
@@ -116,7 +116,7 @@ lang: ja
 
 私たちは共にこのシステムが機能することを証明し、より多くのクリエイターやファンがWeb3に参加したいと思うようにすることができます。強制されるからではなく、その方が優れているからです。
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Shibuyaの映画の2つのスチール写真を示す合成画像](./pplpleasr-8.png) 
 
 <Divider />
 
