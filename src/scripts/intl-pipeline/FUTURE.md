@@ -18,12 +18,6 @@
 
 **Proposed solution:** Include the heading line in TRANSLATE content and validate that the response's `{#id}` matches, instead of routing the label around the model. Touches the prompt contract, `extractSections`, and `replaceSections`, so it needs its own change.
 
-### 1c. Backfill image alt text in existing translations
-
-**Problem:** Markdown image alt text is now translated, but only in sections the pipeline retranslates. Manifests are English-section hashes, so alt text in unchanged sections stays English (about 93% of comparable alts on dev, known-patterns #119), and `mode=full` must not be used on existing files (#104).
-
-**Proposed solution:** An `alt_backfill` mode: for each file+locale whose `source.json` matches current English, pair English and locale images by src and send only the alts the locale left identical to English, one small call per file+locale through `callGeminiRaw`, with the image's translated paragraph as context and the file's glossary. Apply with `rebuildImage`, gate with `structuralRegressions` (incremental, baseline = the locale), and write no manifests (English did not move). `estimate.ts` needs a matching branch rendering the same prompts. Projected at about $0.01 per call, roughly $0.50 per locale.
-
 ---
 
 ## Pipeline Features

@@ -31,6 +31,7 @@ import {
   fenceLanguage,
   IMAGE_RE,
   inlineCodeDrift,
+  isProseAlt,
   PLACEHOLDER_RESIDUE_RE,
   PROSE_FENCE_TAGS,
   proseLineMask,
@@ -348,8 +349,7 @@ export function verifyMarkdown(
     const en = enAlts.get(src)?.shift()
     if (en === undefined) continue
     if (en.trim() && !v.trim()) add("img-alt-empty", `image ${src}`)
-    if (v === en && /[A-Za-z]{3}/.test(v) && v.trim().split(/\s+/).length > 1)
-      add("img-alt-untranslated", `"${v}"`, "warn")
+    if (v === en && isProseAlt(v)) add("img-alt-untranslated", `"${v}"`, "warn")
   }
 
   // Headings left verbatim English (whole-block translation miss).
