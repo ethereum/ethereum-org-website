@@ -212,6 +212,7 @@ Scammers create an address that starts and ends with the same characters as one 
 - Never copy an address from your transaction history
 - Save the addresses you use often in your wallet's address book
 - Check the whole address, not just the first and last few characters
+- For automated payouts or scripts, validate full address formats and checksums programmatically using offline open-source tools (such as [multichain-memo-address-validator](https://www.npmjs.com/package/multichain-memo-address-validator))
 - Send a small test amount first for anything large, confirm with the recipient that it arrived, then paste the address again from your address book, not from your history
 
 [More on address poisoning](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
