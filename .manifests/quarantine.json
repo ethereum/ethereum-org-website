@@ -330,6 +330,28 @@
       "firstSeen": "2026-11-27T14:26:54.352Z",
       "lastSeen": "2026-11-27T14:26:54.352Z",
       "expiresAt": "2026-12-11T14:26:54.352Z"
+    },
+    {
+      "file": "src/intl/en/page-courses.json",
+      "locale": "hi",
+      "englishHash": "7c0a29bd048d",
+      "class": "gate",
+      "reason": "[gate] src/intl/hi/page-courses.json: 2 check(s) failed -- structure json-placeholder: page-courses-widget-custody-hint: {count} appears 1x in en, 2x in tr; structure json-placeholder: page-courses-widget-calls-wrong: {count} appears 1x in en, 2x in tr",
+      "attempts": 1,
+      "firstSeen": "2026-12-01T02:32:03.236Z",
+      "lastSeen": "2026-12-01T02:32:03.236Z",
+      "expiresAt": "2026-12-15T02:32:03.236Z"
+    },
+    {
+      "file": "src/intl/en/page-courses.json",
+      "locale": "it",
+      "englishHash": "7c0a29bd048d",
+      "class": "gate",
+      "reason": "[gate] src/intl/it/page-courses.json: 1 check(s) failed -- structure json-placeholder: page-courses-widget-exit-fast-settled: en={amount} tr={}",
+      "attempts": 1,
+      "firstSeen": "2026-12-01T02:30:36.513Z",
+      "lastSeen": "2026-12-01T02:30:36.513Z",
+      "expiresAt": "2026-12-15T02:30:36.513Z"
     }
   ]
 }
