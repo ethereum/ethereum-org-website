@@ -46,6 +46,15 @@ test("the real find-wallet fallback passes for czech", () => {
   expect(checks(en, cs)).toEqual([])
 })
 
+// Run 46553443032: Hindi agrees noun and verb, so it selects on {count} twice.
+test("a plural selector repeated for verb agreement passes", () => {
+  const en =
+    "{count, plural, one {# situation is} other {# situations are}} in the wrong group."
+  const hi =
+    "{count, plural, one {# स्थिति} other {# स्थितियाँ}} गलत समूह में {count, plural, one {है} other {हैं}}।"
+  expect(checks(en, hi)).toEqual([])
+})
+
 // --- still strict ----------------------------------------------------------
 
 test("a dropped placeholder fails", () => {
@@ -174,4 +183,19 @@ test("placeholder residue is still reported", () => {
   expect(checks("{a}", "{a} HTML-PLACEHOLDER-LINK-ab12")).toEqual([
     "placeholder-residue",
   ])
+})
+
+test("a plain use dropped beside a selector still fails", () => {
+  expect(
+    checks(
+      "{count} results. {count, plural, one {match} other {matches}}",
+      "{count, plural, one {zodpovídá} other {zodpovídají}}"
+    )
+  ).toContain("json-placeholder")
+})
+
+test("a selector becoming a plain placeholder passes (japanese)", () => {
+  expect(
+    checks("{count, plural, one {# item} other {# items}}", "{count}件")
+  ).toEqual([])
 })

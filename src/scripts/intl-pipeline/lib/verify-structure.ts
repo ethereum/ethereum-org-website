@@ -465,8 +465,10 @@ interface IcuShape {
   names: Set<string>
   /** Names used inside a plural/select branch, where counts are language-specific */
   inBranch: Set<string>
-  /** Occurrences per name, branch contents excluded */
+  /** Occurrences per name, branch contents and plural/select selectors excluded */
   flatCounts: Map<string, number>
+  /** Names used as a plural/select selector outside any branch */
+  selectors: Set<string>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
    * language-specific, but a branch that silently drops a placeholder is a
@@ -480,6 +482,7 @@ function icuShape(message: string): IcuShape | null {
     names: new Set(),
     inBranch: new Set(),
     flatCounts: new Map(),
+    selectors: new Set(),
     branchNames: new Map(),
   }
   let ast: MessageFormatElement[]
@@ -492,9 +495,10 @@ function icuShape(message: string): IcuShape | null {
     return null
   }
 
-  const record = (name: string, branch: boolean) => {
+  const record = (name: string, branch: boolean, selector = false) => {
     shape.names.add(name)
     if (branch) shape.inBranch.add(name)
+    else if (selector) shape.selectors.add(name)
     else shape.flatCounts.set(name, (shape.flatCounts.get(name) ?? 0) + 1)
   }
 
@@ -508,11 +512,14 @@ function icuShape(message: string): IcuShape | null {
       ) {
         record(node.value, branch)
       } else if (isPluralElement(node) || isSelectElement(node)) {
-        record(node.value, branch)
-        const perBranch = new Map<string, Set<string>>()
+        record(node.value, branch, true)
+        const perBranch =
+          shape.branchNames.get(node.value) ?? new Map<string, Set<string>>()
         for (const [branchName, option] of Object.entries(node.options)) {
           walk(option.value, true)
-          perBranch.set(branchName, namesIn(option.value))
+          const names = namesIn(option.value)
+          const seen = perBranch.get(branchName)
+          perBranch.set(branchName, seen ? new Set([...seen, ...names]) : names)
         }
         shape.branchNames.set(node.value, perBranch)
       } else if (isTagElement(node)) {
@@ -683,12 +690,16 @@ export function verifyJson(
           }
         }
 
-        for (const [name, count] of a.flatCounts) {
+        for (const name of a.names) {
           // A name a plural branch uses repeats once per CLDR category, which
           // is language-specific; only flat occurrences are comparable.
           if (a.inBranch.has(name) || b.inBranch.has(name)) continue
+          const count = a.flatCounts.get(name) ?? 0
           const got = b.flatCounts.get(name) ?? 0
-          if (got !== count)
+          // A selector may repeat for agreement (hi/ta select noun and verb on
+          // {count}) or become a plain {count} in a plural-less language (ja).
+          const selector = a.selectors.has(name) || b.selectors.has(name)
+          if (selector ? got < count : got !== count)
             add(
               "json-placeholder",
               `${k}: {${name}} appears ${count}x in en, ${got}x in tr`
