@@ -1,5 +1,10 @@
 # Telugu (te) Translation Review Findings
 
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental.
+Fixed (critical): zero-knowledge-proofs `‘true’`/`‘false’` left Latin -> `నిజం`/`తప్పు`; `స్టేట్‌మెంట్`/`కంటెంట్` x6 on changed lines -> dev `ప్రకటన`/`విషయాలు` (#126, #130); smart-contracts heading `## ఒక డిజిటల్ వెండింగ్ మెషిన్` restored (dropped `ఒక` although English unchanged, #121).
+Open: `మిమ్మల్ని లాక్ చేయగలరు` readout label is clipped.
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 

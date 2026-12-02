@@ -1356,3 +1356,7 @@ zh-tw `guides/how-to-check-and-remove-eip-7702-delegation` failed the gate three
 ### 129. Localized MDN link sends an incremental update to full translation (WARNING -- pipeline, confirmed PR #20043, ru ja ko zh fr)
 
 The model rewrote an English `developer.mozilla.org/en-US/...` link to the locale's MDN page, and the incremental structural check counted it as a dropped link plus a stale one, then retranslated the whole file, which regresses established terms (#104, #126). The check now compares MDN links regardless of locale segment. Review: a localized MDN link that resolves to the same article is fine; keep it.
+
+### 130. Incremental rewrite reverts established prose terms to English (CRITICAL -- confirmed PR #20052, hi bn te)
+
+zero-knowledge-proofs L143-163: the incremental retranslation of the changed paragraph returned `'true'`/`'false'`, bold list terms (`**Completeness**`, `**Soundness**`, `**Challenge**`, `**Response**`), `interactive`, `Challenge`/`Response` in running prose and the names Peggy/Victor/Jean-Jacques Quisquater in Latin (hi), where dev had `सही`/`गलत`, `पूर्णता (Completeness)`, `चुनौती`, `प्रतिक्रिया`, `इंटरैक्टिव`, `पैगी`/`विक्टर` (bn the same for true/false and the four bold terms; te `true`/`false`). This is the #121 family for non-heading text. te also swapped dev's `ప్రకటన` for `స్టేట్‌మెంట్`/`కంటెంట్` on changed lines (#126). Check: `grep -nE "[A-Za-z]{4,}" <changed paragraph>` against dev's same lines; restore the dev form.

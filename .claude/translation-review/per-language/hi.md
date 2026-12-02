@@ -1,5 +1,10 @@
 # Hindi (hi) -- Translation Review Findings
 
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (about 146 lines: vending machine, rollup cost, web eras, zk proof game), 3 page-courses keys, zero-knowledge-proofs + smart-contracts incremental. Scripted ICU/tag/arg/stray/native-digit sweeps over changed keys: clean.
+Fixed (critical): zero-knowledge-proofs L143-163 reverted to English (`true`/`false`, `**Completeness**`, `**Soundness**`, `**Challenge**`, `**Response**`, `interactive`, `Peggy`/`Victor`/`Jean-Jacques Quisquater`) -> dev forms (known-patterns #130).
+Open: `वेब1` Latin digit (glossary form); `कॉन्ट्रैक्ट खाता` is not used in the new keys (glossary quirk).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 
