@@ -382,12 +382,16 @@ function stripFences(text: string): string {
   return text.replace(/```[\s\S]*?```/g, "")
 }
 
+/** MDN serves one article per locale; any locale's copy is the same link. */
+const MDN_LOCALE_RE =
+  /^(https?:\/\/developer\.mozilla\.org\/)[a-z]{2}(?:-[A-Za-z]{2,4})?\//
+
 function hrefList(text: string): string[] {
   const body = stripFences(text)
   return [
     ...[...body.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]),
     ...[...body.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
-  ]
+  ].map((href) => href.replace(MDN_LOCALE_RE, "$1en-US/"))
 }
 
 /** Inline code spans outside fenced code and outside `skip` sections, counted. */
@@ -795,7 +799,13 @@ function route(
   // kind of drift it shows: an item reorder or removal arrives as inert or
   // structural drift, and applying those edits by hand would put English item
   // text into a translated list.
-  const translatableFmIds = [...dr.inertDrift, ...dr.structuralDrift]
+  // A field English added counts too: without a section to route it, a run
+  // with no other change built no translator and inserted the English value.
+  const translatableFmIds = [
+    ...dr.inertDrift,
+    ...dr.structuralDrift,
+    ...dr.added,
+  ]
     .map((e) => e.id)
     .filter((id) => isTranslatableFrontmatter(id))
 
@@ -1380,5 +1390,60 @@ export function pipeline(
   if (format === "json") {
     return pipelineJson(englishA, englishB, localeA, config, llm)
   }
-  return pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  return restoreUnchangedHeadings(
+    englishA,
+    englishB,
+    localeA,
+    pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  )
+}
+
+/** A heading line's text and trailing `{#id}`, or null without an id. */
+function splitHeading(line: string) {
+  const m = line.match(/^(#{1,6}\s+)(.*?)(\s*\{#([^}]+)\}\s*)$/)
+  return m ? { prefix: m[1], text: m[2].trim(), suffix: m[3], id: m[4] } : null
+}
+
+/** Heading text by trailing anchor id; ids that repeat are left out. */
+function headingTexts(text: string): Map<string, string> {
+  const lines = text.split("\n")
+  const out = new Map<string, string>()
+  const seen = new Set<string>()
+  for (const h of scanHeadings(text)) {
+    const parts = splitHeading(lines[h.lineIdx])
+    if (!parts) continue
+    if (seen.has(parts.id)) out.delete(parts.id)
+    else out.set(parts.id, parts.text)
+    seen.add(parts.id)
+  }
+  return out
+}
+
+/**
+ * A heading English left unchanged keeps the locale's wording. A retranslated
+ * section sometimes comes back with its heading in English, undoing a
+ * translation nothing asked to change (known-patterns #121).
+ */
+export function restoreUnchangedHeadings(
+  englishA: string,
+  englishB: string,
+  localeA: string,
+  merged: string
+): string {
+  const [enA, enB, locA] = [englishA, englishB, localeA].map(headingTexts)
+  // A locale heading that is itself English (an untranslated older wording)
+  // is no translation to protect
+  const englishWording = new Set([...enA.values(), ...enB.values()])
+  const lines = merged.split("\n")
+  for (const h of scanHeadings(merged)) {
+    const parts = splitHeading(lines[h.lineIdx])
+    if (!parts) continue
+    const english = enB.get(parts.id)
+    const before = locA.get(parts.id)
+    if (english === undefined || before === undefined) continue
+    if (enA.get(parts.id) !== english || englishWording.has(before)) continue
+    if (parts.text !== english) continue
+    lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
+  }
+  return lines.join("\n")
 }
