@@ -256,3 +256,11 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 - `recovery phrase` is `恢复短语` (matches 12 existing uses; glossary only has `助记词` for seed phrase)
 - `汇总` for rollup (glossary says leave `Rollup`) is the long-standing convention on the site; informational
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zk-proof-game used `暗语` for "secret phrase" while the existing zero-knowledge-proofs page says `咒语`; unified on `咒语` in the JSON
+- `rollup-cost-run`/`rollup-cost-step-idle` use `卷叠批次` for the verb "roll up" (matches existing `卷叠` uses); `冒充者的机会` for "Faker's chance" would read better as `概率` (informational)

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/zero-knowledge-proofs/index.md",
-  "generatedAt": "2026-11-27T10:01:31.721Z",
-  "rootHash": "0b7d10a5ca42",
+  "generatedAt": "2026-12-02T15:09:24.868Z",
+  "rootHash": "694664b3c3b8",
   "tree": {
-    "contentHash": "f58e2683dce3",
-    "anchorHash": "9408bb65c845",
+    "contentHash": "77a5139f4159",
+    "anchorHash": "283e76354662",
     "children": {
       "frontmatter:title": {
         "contentHash": "b27a6a2ef1a6",
@@ -576,8 +576,8 @@
         ]
       },
       "how-do-zero-knowledge-proofs-work": {
-        "contentHash": "78723b5298ac",
-        "anchorHash": "7e780439dbba",
+        "contentHash": "5bf3618a36b1",
+        "anchorHash": "383f9e7600ba",
         "labelHash": "8ea220041d30",
         "children": {
           "_label": {
@@ -593,7 +593,11 @@
             "anchorHash": "d219fc4c7c0b"
           },
           "prose:2": {
-            "contentHash": "e4c3ae017e69",
+            "contentHash": "08a3ce8db589",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:4": {
+            "contentHash": "e3b0c44298fc",
             "anchorHash": "e3b0c44298fc"
           },
           "non-interactive-zero-knowledge-proofs": {
@@ -705,6 +709,7 @@
           "prose:1",
           "link:0",
           "prose:2",
+          "component:4",
           "non-interactive-zero-knowledge-proofs",
           "types-of-zero-knowledge-proofs"
         ]
@@ -945,5 +950,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
 }

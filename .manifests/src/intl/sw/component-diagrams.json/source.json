@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/component-diagrams.json",
-  "generatedAt": "2026-11-27T06:20:47.340Z",
-  "rootHash": "f247ee9d36e6",
+  "generatedAt": "2026-12-02T15:07:08.808Z",
+  "rootHash": "b88844ea0710",
   "tree": {
-    "contentHash": "9a46f913e74c",
-    "anchorHash": "ab21de6413fd",
+    "contentHash": "5ac0db9f8378",
+    "anchorHash": "c7d51e7ecb25",
     "children": {
       "gas-tx-caption": {
         "contentHash": "f94d00c2e8b9",
@@ -16471,6 +16471,1528 @@
       "zk-rollup-withdrawal-blocked": {
         "contentHash": "18f2a0947f9d",
         "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-title": {
+        "contentHash": "2e7c1f13ddb2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-caption": {
+        "contentHash": "fc472efae16a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-description": {
+        "contentHash": "ee0508cddc15",
+        "anchorHash": "60939036c60c",
+        "children": {
+          "prose:8": {
+            "contentHash": "6471059826b7",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "cf2e7523c2fc"
+          },
+          "prose:9": {
+            "contentHash": "1afaafced3f9",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d297e5ce7f5c"
+          },
+          "prose:10": {
+            "contentHash": "ce8a40988df5",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d1c5d1a7ce92"
+          },
+          "prose:11": {
+            "contentHash": "280190632c67",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4f0446f558dd"
+          },
+          "prose:12": {
+            "contentHash": "b6c7cb9add1a",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:4": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "bd4f5d3725f0"
+          },
+          "prose:13": {
+            "contentHash": "968006de5653",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:5": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "113bdc2c6a66"
+          },
+          "prose:14": {
+            "contentHash": "8a44096d1f21",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:6": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "cf2e7523c2fc"
+          },
+          "prose:15": {
+            "contentHash": "f51a8716f289",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:7": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "c5b458e803de"
+          },
+          "prose:16": {
+            "contentHash": "c5ba62e92781",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:8",
+          "icu:0",
+          "prose:9",
+          "icu:1",
+          "prose:10",
+          "icu:2",
+          "prose:11",
+          "icu:3",
+          "prose:12",
+          "icu:4",
+          "prose:13",
+          "icu:5",
+          "prose:14",
+          "icu:6",
+          "prose:15",
+          "icu:7",
+          "prose:16"
+        ]
+      },
+      "vending-machine-run": {
+        "contentHash": "2bc85e14b6f0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-preset-enough": {
+        "contentHash": "9cd618d9546e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-preset-short": {
+        "contentHash": "eeb698263e24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-preset-sold-out": {
+        "contentHash": "1a27eedbc636",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-eth": {
+        "contentHash": "35bc85c259bd",
+        "anchorHash": "4f269fa8462c",
+        "children": {
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "ae74d4a6cb4a"
+          },
+          "prose:1": {
+            "contentHash": "f4a3760644d0",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "icu:0",
+          "prose:1"
+        ]
+      },
+      "vending-machine-undone": {
+        "contentHash": "bef3ecfdfb94",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-display": {
+        "contentHash": "b82c857b6707",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-buttons": {
+        "contentHash": "d452583a74d0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-slot": {
+        "contentHash": "8643062b2a5c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-stock": {
+        "contentHash": "31b97c27f41a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-tray": {
+        "contentHash": "3ba548ef4fa0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-label-rules": {
+        "contentHash": "4228aeb07c41",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-display": {
+        "contentHash": "45fa17cb4e42",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-buttons": {
+        "contentHash": "0730d23b5186",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-slot": {
+        "contentHash": "91bfddd2c7a8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-stock": {
+        "contentHash": "15a59ca361ec",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-tray": {
+        "contentHash": "50f0cfd7c930",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-definition-rules": {
+        "contentHash": "9150ed6fce2d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rules-title": {
+        "contentHash": "e43a631ef3f6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rule-paid": {
+        "contentHash": "bb64a1b3673b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rule-stock": {
+        "contentHash": "f76e7be940b6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rule-pass": {
+        "contentHash": "85a39ab345d6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rule-fail": {
+        "contentHash": "1ea442a134b2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-rule-skipped": {
+        "contentHash": "d16948e73a68",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-step-idle": {
+        "contentHash": "779b5e59560e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-step-choose": {
+        "contentHash": "f59ef765710e",
+        "anchorHash": "f74f943db261",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:3": {
+            "contentHash": "589bf2d6331d",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "cf2e7523c2fc"
+          },
+          "prose:4": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "vending-machine-step-pay": {
+        "contentHash": "6d2de65ad985",
+        "anchorHash": "479a437879d5",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:3": {
+            "contentHash": "9c7d50dac863",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d36ca3db27db"
+          },
+          "prose:4": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "vending-machine-step-check-pass": {
+        "contentHash": "6c046845d831",
+        "anchorHash": "f74f943db261",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:3": {
+            "contentHash": "a4551ac0a28b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "cf2e7523c2fc"
+          },
+          "prose:4": {
+            "contentHash": "d719fb2b8017",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "vending-machine-step-check-short": {
+        "contentHash": "36cc4096d3d4",
+        "anchorHash": "13d2b4d4204b",
+        "children": {
+          "prose:3": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:4": {
+            "contentHash": "1a5d9d41f284",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d36ca3db27db"
+          },
+          "prose:5": {
+            "contentHash": "cf273965a641",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "cf2e7523c2fc"
+          },
+          "prose:6": {
+            "contentHash": "105556d23a7f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "icu:0",
+          "prose:4",
+          "icu:1",
+          "prose:5",
+          "icu:2",
+          "prose:6"
+        ]
+      },
+      "vending-machine-step-check-sold-out": {
+        "contentHash": "a14b3d4b8688",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "0551d18e2c52",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "vending-machine-step-outcome-pass": {
+        "contentHash": "135dcc89baa3",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "748de5f6ee3a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "vending-machine-step-outcome-fail": {
+        "contentHash": "011ec4d7e6a3",
+        "anchorHash": "479a437879d5",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:3": {
+            "contentHash": "a69f440ee5b5",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d36ca3db27db"
+          },
+          "prose:4": {
+            "contentHash": "30e0210e0208",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "vending-machine-readout-label": {
+        "contentHash": "f4b0679ab25e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-readout-price": {
+        "contentHash": "93c91c851e7a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-readout-paid": {
+        "contentHash": "fb81b961af45",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-readout-released": {
+        "contentHash": "28fda303fe73",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-readout-stock": {
+        "contentHash": "3f179454f253",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-title": {
+        "contentHash": "6267a3e8d760",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-caption": {
+        "contentHash": "3cfb7d172707",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-description": {
+        "contentHash": "01e4ea934a8d",
+        "anchorHash": "abbb1e7c5a76",
+        "children": {
+          "prose:4": {
+            "contentHash": "f3921c551e2d",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "a1b779ff8226"
+          },
+          "prose:5": {
+            "contentHash": "bdbec9889539",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "d1c5d1a7ce92"
+          },
+          "prose:6": {
+            "contentHash": "753f266361fe",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4f0446f558dd"
+          },
+          "prose:7": {
+            "contentHash": "e2826957ec35",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "bd4f5d3725f0"
+          },
+          "prose:8": {
+            "contentHash": "4a46725be2f4",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:4",
+          "icu:0",
+          "prose:5",
+          "icu:1",
+          "prose:6",
+          "icu:2",
+          "prose:7",
+          "icu:3",
+          "prose:8"
+        ]
+      },
+      "rollup-cost-presets-label": {
+        "contentHash": "2152e2c58f3d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-run": {
+        "contentHash": "f10753fefc08",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-step-idle": {
+        "contentHash": "6439c67cc6e0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-step-gather": {
+        "contentHash": "e4f82cd3f827",
+        "anchorHash": "05f2f7f34bb2",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:3": {
+            "contentHash": "e7ac0786668e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "0766af0e01d5"
+          },
+          "prose:4": {
+            "contentHash": "0ae9151ae736",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "rollup-cost-step-post": {
+        "contentHash": "851b68942c9e",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "221bcaf79bcf",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "rollup-cost-step-split": {
+        "contentHash": "d5c376a59c82",
+        "anchorHash": "ede588c53427",
+        "children": {
+          "prose:4": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:5": {
+            "contentHash": "fd3c91578812",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "2740cd4cc134"
+          },
+          "prose:6": {
+            "contentHash": "7e2be9087c84",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4c5e57eb619e"
+          },
+          "prose:7": {
+            "contentHash": "414ac9d667b5",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "b26e9a793009"
+          },
+          "prose:8": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:4",
+          "icu:0",
+          "prose:5",
+          "icu:1",
+          "prose:6",
+          "icu:2",
+          "prose:7",
+          "icu:3",
+          "prose:8"
+        ]
+      },
+      "rollup-cost-label-batch": {
+        "contentHash": "63e0ad0640d9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-label-block": {
+        "contentHash": "021e6e0cdf64",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-label-share": {
+        "contentHash": "8e71f5747ed9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-label-execution": {
+        "contentHash": "22f629170431",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-definition-batch": {
+        "contentHash": "159d214089e0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-definition-block": {
+        "contentHash": "8dd3fa0c6efe",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-definition-share": {
+        "contentHash": "5d5bc95c3bdf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-definition-execution": {
+        "contentHash": "a7987f967d34",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-seat-note": {
+        "contentHash": "f0600d589296",
+        "anchorHash": "862d3b11e14d",
+        "children": {
+          "prose:1": {
+            "contentHash": "e349ac6e92b0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "9913b8ee4c2b"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "rollup-cost-readout-label": {
+        "contentHash": "89485f0697b7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-readout-count": {
+        "contentHash": "2152e2c58f3d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-readout-batch": {
+        "contentHash": "a3325d17246f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-readout-share": {
+        "contentHash": "0ba32937da15",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rollup-cost-readout-total": {
+        "contentHash": "69619ac916c1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vending-machine-readout-returned": {
+        "contentHash": "ade02c971fe4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-title": {
+        "contentHash": "364216321809",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-caption": {
+        "contentHash": "6fef844f7732",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-description": {
+        "contentHash": "17c69ca2875c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-presets-label": {
+        "contentHash": "6117539a9639",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-preset-web1": {
+        "contentHash": "fbb6f4c52c4e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-preset-web2": {
+        "contentHash": "d443df215b87",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-preset-web3": {
+        "contentHash": "1dccee4d2e1e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-run": {
+        "contentHash": "cc292338b053",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-server": {
+        "contentHash": "1643cf19b84e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-platform": {
+        "contentHash": "c78ffe195710",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-ads": {
+        "contentHash": "7a7e57ad2b34",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-network": {
+        "contentHash": "7ac362063b9f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-users": {
+        "contentHash": "7db20897053b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-label-accounts": {
+        "contentHash": "8a7c8b67fe8b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-server": {
+        "contentHash": "67b6dce92aa2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-platform": {
+        "contentHash": "af8148220897",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-ads": {
+        "contentHash": "a402ac324638",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-network": {
+        "contentHash": "fe50fd36be94",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-users": {
+        "contentHash": "e0aeeecc4280",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-definition-accounts": {
+        "contentHash": "73de2df3f33c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-step-idle": {
+        "contentHash": "e8fac4f59903",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-step-data-web1": {
+        "contentHash": "56751109f9b3",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "60e793032768",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-data-web2": {
+        "contentHash": "9daf9968b4f7",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "1608d0f1b271",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-data-web3": {
+        "contentHash": "c33bf138bca6",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "80033fc18980",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-access-web1": {
+        "contentHash": "7c5dab639cd6",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "ace0875e8fba",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-access-web2": {
+        "contentHash": "89037a217d57",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "57fba2ce6577",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-access-web3": {
+        "contentHash": "cee10cfe8db3",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "d6747839483e",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-money-web1": {
+        "contentHash": "a00d3252d380",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "41f6b4b5fc8a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-money-web2": {
+        "contentHash": "49c45cc1ffcf",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "f6ec46a9c746",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-step-money-web3": {
+        "contentHash": "e58a77b28f63",
+        "anchorHash": "604d9ec94d9f",
+        "children": {
+          "prose:1": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:2": {
+            "contentHash": "98a5b20aacee",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "web-eras-readout-label": {
+        "contentHash": "80569700b9b1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-readout-can": {
+        "contentHash": "bd5c4d03f407",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-readout-data": {
+        "contentHash": "5129aece8ef1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-readout-access": {
+        "contentHash": "50214f9d3fb7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-readout-money": {
+        "contentHash": "3de975a28857",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-can-web1": {
+        "contentHash": "3316348dbadf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-can-web2": {
+        "contentHash": "34600b3d179f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-can-web3": {
+        "contentHash": "02f9423a09c4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-data-web1": {
+        "contentHash": "5b49fb61de9d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-data-web2": {
+        "contentHash": "b298f7541ebf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-data-web3": {
+        "contentHash": "880eab261fee",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-access-web1": {
+        "contentHash": "5b49fb61de9d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-access-web2": {
+        "contentHash": "b298f7541ebf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-access-web3": {
+        "contentHash": "3a9c741376b6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-money-web1": {
+        "contentHash": "c255e8164b85",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-money-web2": {
+        "contentHash": "b298f7541ebf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "web-eras-answer-money-web3": {
+        "contentHash": "acbf32d75d8b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-title": {
+        "contentHash": "1686802e07a9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-caption": {
+        "contentHash": "68283c898934",
+        "anchorHash": "0e6cb744d047",
+        "children": {
+          "prose:3": {
+            "contentHash": "56a23b5e8747",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "7c5ba75c3397"
+          },
+          "prose:4": {
+            "contentHash": "fb932df4cb3e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "48ba04a65b69"
+          },
+          "prose:5": {
+            "contentHash": "6d49b71606af",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "a8d8b9a63950"
+          },
+          "prose:6": {
+            "contentHash": "3ef8bf9f5356",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "icu:0",
+          "prose:4",
+          "icu:1",
+          "prose:5",
+          "icu:2",
+          "prose:6"
+        ]
+      },
+      "zk-proof-game-description": {
+        "contentHash": "3a7d948fa57c",
+        "anchorHash": "ee75c67b9b28",
+        "children": {
+          "prose:8": {
+            "contentHash": "6334afdf8494",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "460c3a932116"
+          },
+          "prose:9": {
+            "contentHash": "5079a930ca82",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "75e5e9d68022"
+          },
+          "prose:10": {
+            "contentHash": "03e9d02149a8",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "7c5ba75c3397"
+          },
+          "prose:11": {
+            "contentHash": "b34dc8c282b3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "a8d8b9a63950"
+          },
+          "prose:12": {
+            "contentHash": "f39592393ef0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:4": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "48ba04a65b69"
+          },
+          "prose:13": {
+            "contentHash": "35a510cc46ab",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:5": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "1e6f3cd61a1c"
+          },
+          "prose:14": {
+            "contentHash": "f39592393ef0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:6": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "251820b3dd80"
+          },
+          "prose:15": {
+            "contentHash": "e288472aeb1a",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:7": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "48ba04a65b69"
+          },
+          "prose:16": {
+            "contentHash": "c061d02b1baf",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:8",
+          "icu:0",
+          "prose:9",
+          "icu:1",
+          "prose:10",
+          "icu:2",
+          "prose:11",
+          "icu:3",
+          "prose:12",
+          "icu:4",
+          "prose:13",
+          "icu:5",
+          "prose:14",
+          "icu:6",
+          "prose:15",
+          "icu:7",
+          "prose:16"
+        ]
+      },
+      "zk-proof-game-presets-label": {
+        "contentHash": "c954e01db553",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-preset-knows": {
+        "contentHash": "fb6c89a38807",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-preset-faking": {
+        "contentHash": "0051c5d056f4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-run": {
+        "contentHash": "f5978d92c3ca",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-step-idle": {
+        "contentHash": "5150331ac3a3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-step-pass-same": {
+        "contentHash": "9ebe3ce640b6",
+        "anchorHash": "0017ba58436a",
+        "children": {
+          "prose:3": {
+            "contentHash": "cd9558acfc38",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:4": {
+            "contentHash": "df206c437b64",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f694893a91df"
+          },
+          "prose:5": {
+            "contentHash": "39b580b89ec4",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6483297fca6d"
+          },
+          "prose:6": {
+            "contentHash": "78f20c2ee8d2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "icu:0",
+          "prose:4",
+          "icu:1",
+          "prose:5",
+          "icu:2",
+          "prose:6"
+        ]
+      },
+      "zk-proof-game-step-pass-door": {
+        "contentHash": "aa24c0d3c543",
+        "anchorHash": "fd7cc79e2a8d",
+        "children": {
+          "prose:4": {
+            "contentHash": "cd9558acfc38",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:5": {
+            "contentHash": "df206c437b64",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f694893a91df"
+          },
+          "prose:6": {
+            "contentHash": "81c26fc72df0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6483297fca6d"
+          },
+          "prose:7": {
+            "contentHash": "d39b8b75d1c2",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6483297fca6d"
+          },
+          "prose:8": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:4",
+          "icu:0",
+          "prose:5",
+          "icu:1",
+          "prose:6",
+          "icu:2",
+          "prose:7",
+          "icu:3",
+          "prose:8"
+        ]
+      },
+      "zk-proof-game-step-lucky": {
+        "contentHash": "22e1af99554f",
+        "anchorHash": "0017ba58436a",
+        "children": {
+          "prose:3": {
+            "contentHash": "cd9558acfc38",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:4": {
+            "contentHash": "81e67e96cf3e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f694893a91df"
+          },
+          "prose:5": {
+            "contentHash": "6a831279becd",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6483297fca6d"
+          },
+          "prose:6": {
+            "contentHash": "99cab39b8fd1",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "icu:0",
+          "prose:4",
+          "icu:1",
+          "prose:5",
+          "icu:2",
+          "prose:6"
+        ]
+      },
+      "zk-proof-game-step-caught": {
+        "contentHash": "4bacd6262898",
+        "anchorHash": "0017ba58436a",
+        "children": {
+          "prose:3": {
+            "contentHash": "cd9558acfc38",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f21a27f1f431"
+          },
+          "prose:4": {
+            "contentHash": "81e67e96cf3e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "f694893a91df"
+          },
+          "prose:5": {
+            "contentHash": "81c26fc72df0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6483297fca6d"
+          },
+          "prose:6": {
+            "contentHash": "856fc9e2c555",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "icu:0",
+          "prose:4",
+          "icu:1",
+          "prose:5",
+          "icu:2",
+          "prose:6"
+        ]
+      },
+      "zk-proof-game-shout": {
+        "contentHash": "b04d1529946e",
+        "anchorHash": "bc55c52f5533",
+        "children": {
+          "prose:1": {
+            "contentHash": "901c9132a80e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "704dc61b5dc7"
+          },
+          "prose:2": {
+            "contentHash": "bb7208bc9b5d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "zk-proof-game-side-a": {
+        "contentHash": "559aead08264",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-side-b": {
+        "contentHash": "df7e70e50215",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-verdict-caught": {
+        "contentHash": "8974ef0320d7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-verdict-convinced": {
+        "contentHash": "3477ff510320",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-label-prover": {
+        "contentHash": "6d0c262ed72e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-label-verifier": {
+        "contentHash": "c8d9dfa6f243",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-label-door": {
+        "contentHash": "fbf247e43d37",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-label-meter": {
+        "contentHash": "9a2a7463d0f9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-label-rounds": {
+        "contentHash": "e9af9cdec8eb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-definition-prover": {
+        "contentHash": "335b183a50ce",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-definition-verifier": {
+        "contentHash": "cc2ed120b2e9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-definition-door": {
+        "contentHash": "1f3c8a3a849f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-definition-meter": {
+        "contentHash": "e650062432e4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-definition-rounds": {
+        "contentHash": "b8e44705827d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-readout-label": {
+        "contentHash": "c03176d3396c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-readout-rounds": {
+        "contentHash": "52b79e50fbb9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-readout-chance": {
+        "contentHash": "f1742fd5648a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-readout-chance-value": {
+        "contentHash": "4b9f7d802648",
+        "anchorHash": "b638a22a378a",
+        "children": {
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "fc2636391422"
+          }
+        }
+      },
+      "zk-proof-game-readout-secret": {
+        "contentHash": "849684285ab1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-proof-game-readout-secret-value": {
+        "contentHash": "6300ef800bb8",
+        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [
@@ -17663,8 +19185,152 @@
       "zk-rollup-finality-final",
       "zk-rollup-finality-not-final",
       "zk-rollup-withdrawal-complete",
-      "zk-rollup-withdrawal-blocked"
+      "zk-rollup-withdrawal-blocked",
+      "vending-machine-title",
+      "vending-machine-caption",
+      "vending-machine-description",
+      "vending-machine-run",
+      "vending-machine-preset-enough",
+      "vending-machine-preset-short",
+      "vending-machine-preset-sold-out",
+      "vending-machine-eth",
+      "vending-machine-undone",
+      "vending-machine-label-display",
+      "vending-machine-label-buttons",
+      "vending-machine-label-slot",
+      "vending-machine-label-stock",
+      "vending-machine-label-tray",
+      "vending-machine-label-rules",
+      "vending-machine-definition-display",
+      "vending-machine-definition-buttons",
+      "vending-machine-definition-slot",
+      "vending-machine-definition-stock",
+      "vending-machine-definition-tray",
+      "vending-machine-definition-rules",
+      "vending-machine-rules-title",
+      "vending-machine-rule-paid",
+      "vending-machine-rule-stock",
+      "vending-machine-rule-pass",
+      "vending-machine-rule-fail",
+      "vending-machine-rule-skipped",
+      "vending-machine-step-idle",
+      "vending-machine-step-choose",
+      "vending-machine-step-pay",
+      "vending-machine-step-check-pass",
+      "vending-machine-step-check-short",
+      "vending-machine-step-check-sold-out",
+      "vending-machine-step-outcome-pass",
+      "vending-machine-step-outcome-fail",
+      "vending-machine-readout-label",
+      "vending-machine-readout-price",
+      "vending-machine-readout-paid",
+      "vending-machine-readout-released",
+      "vending-machine-readout-stock",
+      "rollup-cost-title",
+      "rollup-cost-caption",
+      "rollup-cost-description",
+      "rollup-cost-presets-label",
+      "rollup-cost-run",
+      "rollup-cost-step-idle",
+      "rollup-cost-step-gather",
+      "rollup-cost-step-post",
+      "rollup-cost-step-split",
+      "rollup-cost-label-batch",
+      "rollup-cost-label-block",
+      "rollup-cost-label-share",
+      "rollup-cost-label-execution",
+      "rollup-cost-definition-batch",
+      "rollup-cost-definition-block",
+      "rollup-cost-definition-share",
+      "rollup-cost-definition-execution",
+      "rollup-cost-seat-note",
+      "rollup-cost-readout-label",
+      "rollup-cost-readout-count",
+      "rollup-cost-readout-batch",
+      "rollup-cost-readout-share",
+      "rollup-cost-readout-total",
+      "vending-machine-readout-returned",
+      "web-eras-title",
+      "web-eras-caption",
+      "web-eras-description",
+      "web-eras-presets-label",
+      "web-eras-preset-web1",
+      "web-eras-preset-web2",
+      "web-eras-preset-web3",
+      "web-eras-run",
+      "web-eras-label-server",
+      "web-eras-label-platform",
+      "web-eras-label-ads",
+      "web-eras-label-network",
+      "web-eras-label-users",
+      "web-eras-label-accounts",
+      "web-eras-definition-server",
+      "web-eras-definition-platform",
+      "web-eras-definition-ads",
+      "web-eras-definition-network",
+      "web-eras-definition-users",
+      "web-eras-definition-accounts",
+      "web-eras-step-idle",
+      "web-eras-step-data-web1",
+      "web-eras-step-data-web2",
+      "web-eras-step-data-web3",
+      "web-eras-step-access-web1",
+      "web-eras-step-access-web2",
+      "web-eras-step-access-web3",
+      "web-eras-step-money-web1",
+      "web-eras-step-money-web2",
+      "web-eras-step-money-web3",
+      "web-eras-readout-label",
+      "web-eras-readout-can",
+      "web-eras-readout-data",
+      "web-eras-readout-access",
+      "web-eras-readout-money",
+      "web-eras-answer-can-web1",
+      "web-eras-answer-can-web2",
+      "web-eras-answer-can-web3",
+      "web-eras-answer-data-web1",
+      "web-eras-answer-data-web2",
+      "web-eras-answer-data-web3",
+      "web-eras-answer-access-web1",
+      "web-eras-answer-access-web2",
+      "web-eras-answer-access-web3",
+      "web-eras-answer-money-web1",
+      "web-eras-answer-money-web2",
+      "web-eras-answer-money-web3",
+      "zk-proof-game-title",
+      "zk-proof-game-caption",
+      "zk-proof-game-description",
+      "zk-proof-game-presets-label",
+      "zk-proof-game-preset-knows",
+      "zk-proof-game-preset-faking",
+      "zk-proof-game-run",
+      "zk-proof-game-step-idle",
+      "zk-proof-game-step-pass-same",
+      "zk-proof-game-step-pass-door",
+      "zk-proof-game-step-lucky",
+      "zk-proof-game-step-caught",
+      "zk-proof-game-shout",
+      "zk-proof-game-side-a",
+      "zk-proof-game-side-b",
+      "zk-proof-game-verdict-caught",
+      "zk-proof-game-verdict-convinced",
+      "zk-proof-game-label-prover",
+      "zk-proof-game-label-verifier",
+      "zk-proof-game-label-door",
+      "zk-proof-game-label-meter",
+      "zk-proof-game-label-rounds",
+      "zk-proof-game-definition-prover",
+      "zk-proof-game-definition-verifier",
+      "zk-proof-game-definition-door",
+      "zk-proof-game-definition-meter",
+      "zk-proof-game-definition-rounds",
+      "zk-proof-game-readout-label",
+      "zk-proof-game-readout-rounds",
+      "zk-proof-game-readout-chance",
+      "zk-proof-game-readout-chance-value",
+      "zk-proof-game-readout-secret",
+      "zk-proof-game-readout-secret-value"
     ]
   },
-  "sourceCommitSha": "52e159cec77de7eab707c0af3c0fc4aa874fa977"
+  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
 }

@@ -1,5 +1,12 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.0/10
+Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
+
+**Fixed (critical):** `zero-knowledge-proofs` ‘true’/‘false’ left as Latin `«true»`/`«false»` (3 sites; dev and ru use the translated forms) -> `«істину»`/`«хибність»`; `Кіскватера` -> `Кіскатера` (dev form, matches ru); `smart-contracts` vending list/paragraph `видає вам ваш товар` / `не видасть ваш товар` -> `видає вам товар` / `не видасть вам товар` (pronoun duplication, wrong dative). Diagram JSON `торговельний автомат` -> `торговий автомат` to match the markdown heading.
+
+**Open (warnings):** `page-courses` `upgrades-eips-intro-p1` and `gas-fees-intro-p1` drop one of the two English `<strong>` tags (unchanged lines, not in this PR's diff).
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
 Scope: 59 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, ICU valid). Sweeps clean. Alts, Latin brand names, `облікові дані для виведення`, `сигнальний ланцюг`, `рівень 2 (L2)` correct on changed lines.
 

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/smart-contracts/index.md",
-  "generatedAt": "2026-11-27T09:59:56.680Z",
-  "rootHash": "180c167fd903",
+  "generatedAt": "2026-12-02T15:09:38.647Z",
+  "rootHash": "b6fc1e07a0b5",
   "tree": {
-    "contentHash": "f86c4bd83056",
-    "anchorHash": "1f59def212db",
+    "contentHash": "d2f0e747af51",
+    "anchorHash": "353feeee99a0",
     "children": {
       "frontmatter:title": {
         "contentHash": "e1361e357c31",
@@ -97,8 +97,8 @@
         ]
       },
       "vending-machine": {
-        "contentHash": "7e11f2c7cd23",
-        "anchorHash": "4b9f7d802648",
+        "contentHash": "4608ebb07f2c",
+        "anchorHash": "f5818652a990",
         "labelHash": "2e7c1f13ddb2",
         "children": {
           "_label": {
@@ -108,11 +108,16 @@
           "prose:0": {
             "contentHash": "9dcbd0c10022",
             "anchorHash": "e3b0c44298fc"
+          },
+          "component:2": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:0"
+          "prose:0",
+          "component:2"
         ]
       },
       "automation": {
@@ -413,5 +418,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
 }

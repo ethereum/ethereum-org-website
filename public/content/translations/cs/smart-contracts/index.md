@@ -27,15 +27,17 @@ Tento hloupý příklad ilustruje problém s jakoukoli dohodou, která není „
 
 ## Digitální prodejní automat {#vending-machine}
 
-Jednoduchou metaforou pro chytrý kontrakt je prodejní automat, který funguje do jisté míry podobně jako chytrý kontrakt – specifické vstupy zaručují předem stanovené výstupy.
+Jednoduchou metaforou pro chytrý kontrakt je prodejní automat, který funguje do jisté míry podobně jako chytrý kontrakt – specifické vstupy zaručují předem určené výstupy.
 
 - Vyberete si produkt
 - Prodejní automat zobrazí cenu
 - Zaplatíte cenu
 - Prodejní automat ověří, že jste zaplatili správnou částku
-- Prodejní automat vám vydá vaši položku
+- Prodejní automat vám vydá vaše zboží
 
-Prodejní automat vydá požadovaný produkt až po splnění všech požadavků. Pokud si nevyberete produkt nebo nevložíte dostatek peněz, prodejní automat vám produkt nevydá.
+Prodejní automat vydá požadovaný produkt pouze po splnění všech požadavků. Pokud si nevyberete produkt nebo nevložíte dostatek peněz, prodejní automat vám produkt nevydá.
+
+<VendingMachineDiagram />
 
 ## Automatické provádění {#automation}
 
