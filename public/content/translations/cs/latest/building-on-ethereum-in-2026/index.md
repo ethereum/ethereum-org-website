@@ -1,6 +1,6 @@
 ---
 title: "Budování na Ethereu v roce 2026: co se změnilo"
-description: "Tři upgrady protokolu od roku 2023 změnily dvě věci, na kterých tvůrcům záleží: kolik stojí používání vrstvy 1 (l1) a co dokážou běžné peněženky. Praktický průvodce budováním na Ethereu v roce 2026."
+description: "Tři upgrady protokolu od roku 2023 změnily dvě věci, na kterých tvůrcům záleží: kolik stojí používání vrstvy 1 (L1) a co dokážou běžné peněženky. Praktický průvodce budováním na Ethereu v roce 2026."
 author: "Philip Krause"
 team: "EF Builder Growth"
 tags:
@@ -13,7 +13,7 @@ breadcrumb: "Budování na Ethereu v roce 2026"
 lang: cs
 ---
 
-Pokud se váš mentální model Etherea utvářel v letech 2021 až 2023, je již zastaralý. Tři upgrady protokolu od té doby – [Dencun](/roadmap/dencun/) v březnu 2024, [Pectra](/roadmap/pectra/) v květnu 2025 a [Fusaka](/roadmap/fusaka/) v prosinci 2025 – změnily dvě věci, na kterých tvůrcům záleží: kolik stojí používání vrstvy 1 (l1) a co dokážou běžné peněženky.
+Pokud se váš mentální model Etherea utvářel v letech 2021 až 2023, je již zastaralý. Tři upgrady protokolu od té doby – [Dencun](/roadmap/dencun/) v březnu 2024, [Pectra](/roadmap/pectra/) v květnu 2025 a [Fusaka](/roadmap/fusaka/) v prosinci 2025 – změnily dvě věci, na kterých tvůrcům záleží: kolik stojí používání vrstvy 1 (L1) a co dokážou běžné peněženky.
 
 ## Mainnet je opět levný {#mainnet-is-cheap-again}
 
@@ -31,7 +31,7 @@ Pokud chcete jednoduché pravidlo, použijte matematiku gasu místo starých pov
 | Swap | \~180,000 | **$0.21** |
 | Nasazení ERC-20 | \~1,200,000 | **$1.41** |
 
-Toto jsou příklady, nikoli záruky. Náklady se mění s cenou ETH, cenou gasu a složitostí kontraktu. Hodnoty Gwei mohou během běžného měsíce značně kolísat, zatímco cena v dolarech se téměř nemění, protože rollupy nyní zpracovávají asi 95 procent transakcí Etherea a vrstva 1 (l1) obvykle běží hluboko pod svým cílovým limitem bloku. Poplatky na Mainnetu jsou nyní natolik nízké, že mnoho aplikací může smysluplně běžet na Mainnetu.
+Toto jsou příklady, nikoli záruky. Náklady se mění s cenou ETH, cenou gasu a složitostí kontraktu. Hodnoty Gwei mohou během běžného měsíce značně kolísat, zatímco cena v dolarech se téměř nemění, protože rollupy nyní zpracovávají asi 95 procent transakcí Etherea a vrstva 1 (L1) obvykle běží hluboko pod svým cílovým limitem bloku. Poplatky na Mainnetu jsou nyní natolik nízké, že mnoho aplikací může smysluplně běžet na Mainnetu.
 
 ### Proč náklady klesly {#why-costs-fell}
 
@@ -39,9 +39,9 @@ Většinu práce odvedly tři upgrady.
 
 Dencun (březen 2024) představil EIP-4844 a poskytl rollupům jejich vlastní datový pruh prostřednictvím blobů s odděleným trhem poplatků. Rollupy přestaly soutěžit s běžným provozem provádění o stejný prostor v bloku.
 
-Pectra byla aktivována 7. května 2025. EIP-7691 zvýšil propustnost blobů z cílových 3 / maximálně 6 blobů na blok na cílových 6 / maximálně 9, což rozšířilo levný datový pruh, který rollupy používají, a stlačilo poplatky na vrstvě 2 (l2) níže.
+Pectra byla aktivována 7. května 2025. EIP-7691 zvýšil propustnost blobů z cílových 3 / maximálně 6 blobů na blok na cílových 6 / maximálně 9, což rozšířilo levný datový pruh, který rollupy používají, a stlačilo poplatky na vrstvě 2 (L2) níže.
 
-Fusaka byla aktivována 3. prosince 2025. Její hlavní změnou kapacity byl PeerDAS, který umožňuje validátorům vzorkovat data blobů místo stahování každého blobu v plném rozsahu, a právě toto vzorkování činí vyšší počty blobů bezpečnými na síťové vrstvě. Paralelně s tím komunita během roku 2025 zvýšila limit gasu na vrstvě 1 (l1) z 30M na 60M a EIP-7935 ve Fusace standardizoval 60M jako novou výchozí hodnotu. EIP-7825 omezuje jakoukoli jednotlivou transakci na \~16,78M gasu, čehož si většina aplikací nikdy nevšimne, ale velmi rozsáhlá nasazení a monolitické multicalls se nyní musí vejít do tohoto limitu. EIP-7951 také přidal nativní ověřování secp256r1 (P-256) na Mainnetu, díky čemuž je ověřování podpisů přístupových klíčů a WebAuthn v tocích účtů mnohem levnější.
+Fusaka byla aktivována 3. prosince 2025. Její hlavní změnou kapacity byl PeerDAS, který umožňuje validátorům vzorkovat data blobů místo stahování každého blobu v plném rozsahu, a právě toto vzorkování činí vyšší počty blobů bezpečnými na síťové vrstvě. Paralelně s tím komunita během roku 2025 zvýšila limit gasu na vrstvě 1 (L1) z 30M na 60M a EIP-7935 ve Fusace standardizoval 60M jako novou výchozí hodnotu. EIP-7825 omezuje jakoukoli jednotlivou transakci na \~16,78M gasu, čehož si většina aplikací nikdy nevšimne, ale velmi rozsáhlá nasazení a monolitické multicalls se nyní musí vejít do tohoto limitu. EIP-7951 také přidal nativní ověřování secp256r1 (P-256) na Mainnetu, díky čemuž je ověřování podpisů přístupových klíčů a WebAuthn v tocích účtů mnohem levnější.
 
 Čistým efektem je, že Mainnet už není cenově nastaven jako trvale přetížený řetězec.
 
@@ -57,35 +57,35 @@ Delegovaný kód představuje bezpečnostní hranici. Pokud peněženka nasměru
 
 ## Co to mění na způsobu budování {#what-this-changes-about-how-to-build}
 
-Výchozí otázka tvůrců dříve zněla: „Která vrstva 2 (l2) je dostatečně levná?“ Tato otázka má stále své odpovědi, ale už není jediná. Vzhledem k tomu, že poplatky na vrstvě 1 (l1) se při běžném zatížení pohybují v řádu centů za transakci a EIP-7702 umožňuje jakékoli peněžence nabídnout uživatelské prostředí chytrého účtu bez migrace adres, je užitečnějším výchozím bodem otázka, zda by aplikace měla běžet na Mainnetu, nebo zda konkrétní vrstva 2 (l2) poskytuje skutečnou výhodu v distribuci, likviditě nebo uživatelském prostředí, kterou vrstva 1 (l1) nabídnout nemůže.
+Výchozí otázka tvůrců dříve zněla: „Která vrstva 2 (L2) je dostatečně levná?“ Tato otázka má stále své odpovědi, ale už není jediná. Vzhledem k tomu, že poplatky na vrstvě 1 (L1) se při běžném zatížení pohybují v řádu centů za transakci a EIP-7702 umožňuje jakékoli peněžence nabídnout uživatelské prostředí chytrého účtu bez migrace adres, je užitečnějším výchozím bodem otázka, zda by aplikace měla běžet na Mainnetu, nebo zda konkrétní vrstva 2 (L2) poskytuje skutečnou výhodu v distribuci, likviditě nebo uživatelském prostředí, kterou vrstva 1 (L1) nabídnout nemůže.
 
 Mění se i předpoklady ohledně účtů. Nenavrhujte nové aplikace tak, jako by každý uživatelský účet byl obyčejný ECDSA EOA, který musí držet ETH, než bude moci udělat cokoli užitečného. Upřednostňujte rozhraní pro dávkování na úrovni peněženky, jako je ERC-5792 `wallet_sendCalls`, předpokládejte, že sponzorování gasu a klíče relace se stanou běžnými funkcemi peněženek, a přistupujte k přístupovým klíčům a procesům obnovy jako k součásti uživatelského prostředí účtu, nikoli jako k odděleným trikům pro onboarding.
 
 ## Co bude dál {#whats-next}
 
-Dalším pojmenovaným upgradem Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně umožňují bezpečně zvýšit limit gasu v bloku z dnešních 60 milionů na zhruba 200 milionů, což tvůrcům ponechá větší kapacitu na vrstvě 1 (l1). Aktivace se očekává ve druhé polovině roku 2026. Po Glamsterdamu má následovat [Hegotá](https://forkcast.org/upgrade/hegota/), jejíž hlavní funkcí byly zvoleny seznamy zahrnutí vynucené volbou forku (FOCIL).
+Další pojmenovaný upgrade Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně pokládají základy pro bezpečné zvýšení kapacity vrstvy 1. Glamsterdam je aktivní na síti Sepolia a [Nadace Ethereum oznámila](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule), že aktivace Hoodi proběhne 15. prosince 2026 v 19:12:24 UTC s limitem plynu bloku 200 milionů. Aktivace na Mainnetu a jeho limit plynu zatím nebyly oznámeny. Po Glamsterdamu má následovat [Hegotá](https://forkcast.org/upgrade/hegota/), přičemž jako jeho hlavní funkce byly vybrány seznamy zahrnutí vynucené volbou forku (FOCIL).
 
-Pro tvůrce jsou položkami, které stojí za to sledovat, větší kapacita vrstvy 1 (l1) (BALs), spolehlivější zahrnutí transakcí (FOCIL) a cesta k nativní abstrakci účtu. ePBS, další hlavní bod Glamsterdamu, je převážně infrastrukturní změna, která odstraňuje závislost na důvěře při zahrnování transakcí na vrstvě 1 (l1). Přímá změna na úrovni aplikací je malá.
+Pro tvůrce jsou položkami, které stojí za to sledovat, větší kapacita L1 (BALs), spolehlivější zahrnování transakcí (FOCIL) a cesta k nativní abstrakci účtu. ePBS, další hlavní bod Glamsterdamu, je převážně infrastrukturní změna, která odstraňuje závislost na důvěře při zahrnování transakcí na L1. Přímá změna na úrovni aplikací je malá.
 
-Cílem BALs je udržet vrstvu 1 (l1) levnou i při rostoucím používání. Jednoduše řečeno, blok by obsahoval mapu účtů a úložišť, kterých se dotýká. Klienti mohou tuto mapu použít k předběžnému načtení dat a paralelnímu provádění nezávislých transakcí, což činí zvýšení limitu gasu na vrstvě 1 (l1) bezpečnějším, aniž by se bloky staly příliš pomalými na ověření. Praktickým důsledkem pro tvůrce je, že se na Mainnet může vrátit více aktivity, aniž by se automaticky obnovil režim gasu z let 2021 až 2023.
+Cílem BALs je udržet L1 levnou i při rostoucím používání. Jednoduše řečeno, blok by obsahoval mapu účtů a úložiště, kterých se dotýká. Klienti mohou tuto mapu použít k předběžnému načtení dat a paralelnímu provádění nezávislých transakcí, díky čemuž je bezpečnější zvýšit limit plynu na L1, aniž by se ověřování bloků příliš zpomalilo. Praktickým důsledkem pro tvůrce je, že se na Mainnet může vrátit více aktivity, aniž by se automaticky obnovil režim poplatků za gas z let 2021 až 2023.
 
-FOCIL se týká dostávání platných transakcí do bloků i v případě, že by je jeden producent bloku raději vynechal. Dnes, pokud strana budující blok ignoruje transakci, má zbytek protokolu omezené možnosti, jak její zahrnutí vynutit. S EIP-7805 by několik validátorů v podstatě řeklo: „Viděli jsme tyto platné transakce čekat ve veřejném mempoolu.“ Další blok je pak musí zahrnout, jinak mohou validátoři odmítnout tento blok podpořit. Pro tvůrce je to důležité, když je spolehlivý přístup k vrstvě 1 (l1) součástí produktu, včetně nástrojů pro soukromí, regulovaných vstupních bran (onramps) nebo aplikací sloužících uživatelům, kteří mohou být filtrováni některými poskytovateli infrastruktury.
+FOCIL má za cíl dostat platné transakce do bloků i v případě, že by je jeden producent bloku raději vynechal. Dnes platí, že pokud strana vytvářející blok ignoruje transakci, zbytek protokolu má omezené možnosti, jak její zahrnutí vynutit. S EIP-7805 by několik validátorů v podstatě řeklo: „Viděli jsme tyto platné transakce čekat ve veřejném mempoolu.“ Další blok je pak musí zahrnout, jinak mohou validátoři odmítnout tento blok podpořit. Pro tvůrce je to důležité, pokud je spolehlivý přístup k L1 součástí produktu, včetně nástrojů pro soukromí, regulovaných vstupních bran (onramps) nebo aplikací sloužících uživatelům, kteří mohou být některými poskytovateli infrastruktury filtrováni.
 
-Pro tvůrce aplikací je v rámci Hegotá nejdůležitější sledovat abstrakci účtu. EIP-8141, Frame Transactions (Rámcové transakce), by přidal typ transakce, kde jsou validace, provádění a platba za gas rozděleny do rámců. V praxi to znamená, že chytrý účet by mohl sám ověřit transakci, definovat svá vlastní pravidla pro podpis, schválit, kdo platí gas, a provést jednu nebo více akcí bez závislosti na EntryPointu ERC-4337, bundlerech nebo relayerech provozovaných aplikací.
+Pro tvůrce aplikací je v rámci Hegotá nejdůležitější sledovat abstrakci účtu. EIP-8141, rámcové transakce (Frame Transactions), by přidal typ transakce, kde jsou ověření, provedení a platba za gas rozděleny do rámců. V praxi to znamená, že by chytrý účet mohl sám ověřit transakci, definovat svá vlastní pravidla pro podpis, schválit, kdo platí gas, a provést jednu nebo více akcí bez závislosti na ERC-4337 EntryPoint, bundlerech nebo relayerech provozovaných aplikací.
 
-To mění předpoklady o produktech. Sponzorování gasu se stává nativním vzorem účtu namísto infrastruktury, kterou si každá aplikace musí zařizovat zvlášť. Alternativní schémata podpisů se snáze podporují, včetně dnešních přístupových klíčů a cesty od ECDSA, pokud bude nutná postkvantová migrace. Pokud bude EIP-8141 nebo podobný návrh nativní abstrakce účtu přijat, model tvůrce se přesune od „EOA podepisuje transakci“ k „účet definuje, jak validuje, platí a provádí transakci“.
+To mění produktové předpoklady. Sponzorování gasu se stává nativním vzorem účtu namísto infrastruktury, kterou si každá aplikace musí zajišťovat zvlášť. Alternativní schémata podpisů se budou snáze podporovat, včetně dnešních přístupových klíčů a cesty pryč od ECDSA, pokud bude nutná postkvantová migrace. Pokud bude EIP-8141 nebo podobný návrh nativní abstrakce účtu přijat, model tvůrce se posune od „EOA podepíše transakci“ k „účet definuje, jak ověřuje, platí a provádí transakci“.
 
-To je směr, nikoli slib. EIP-8141 je ve fázi návrhu (Draft) a od května 2026 se pouze „zvažuje jeho zahrnutí“ do Hegotá, což znamená, že klientské týmy o něm diskutují, ale nezavázaly se k jeho dodání v tomto upgradu. Praktickou cestou pro budování uživatelského prostředí účtů v roce 2026 jsou stále toky peněženek EIP-7702 plus ERC-4337, ale tvůrci by měli navrhovat tak, jako by se programovatelné účty stávaly výchozím modelem účtu.
+To je směr, nikoli slib. EIP-8141 je ve fázi návrhu (Draft) a od května 2026 se pouze „zvažuje jeho zahrnutí“ do Hegotá, což znamená, že o něm týmy klientů diskutují, ale nezavázaly se k jeho dodání v tomto upgradu. Praktickou cestou pro budování uživatelského prostředí účtů v roce 2026 zůstávají toky peněženek EIP-7702 a ERC-4337, ale tvůrci by měli navrhovat aplikace tak, jako by se programovatelné účty stávaly výchozím modelem účtu.
 
 ## Co nyní budovat jinak {#what-to-build-differently-now}
 
-Začněte přehodnocením starých předpokladů o poplatcích. Pokud váš plán nasazení stále ve výchozím stavu považuje Ethereum Mainnet za prostředí s 10 až 30 Gwei, pravděpodobně směruje příliš mnoho práce pryč z vrstvy 1 (l1). Mainnet stojí za zvážení jako první, když vaše aplikace závisí na sdílené likviditě, skládatelnosti s existujícími protokoly, neutralitě nebo stavu s vysokou hodnotou, který by měl existovat tam, kde jsou bezpečnost a sociální konsensus Etherea nejsilnější.
+Začněte přehodnocením starých předpokladů o poplatcích. Pokud váš plán nasazení stále ve výchozím stavu považuje Ethereum Mainnet za prostředí s 10 až 30 Gwei, pravděpodobně směruje příliš mnoho práce pryč z vrstvy 1 (L1). Mainnet stojí za zvážení jako první, když vaše aplikace závisí na sdílené likviditě, skládatelnosti s existujícími protokoly, neutralitě nebo stavu s vysokou hodnotou, který by měl existovat tam, kde jsou bezpečnost a sociální konsensus Etherea nejsilnější.
 
-Používejte vrstvy 2 (l2) z důvodů, na kterých stále záleží, včetně distribuce, velmi vysokého objemu transakcí, ekosystémů specifických pro aplikace nebo nákladů na akci, které musí být co nejblíže nule. Pointou není „Mainnet pro všechno“. Pointou je, že „Mainnet je příliš drahý“ by už nemělo být prvním filtrem.
+Používejte vrstvy 2 (L2) z důvodů, na kterých stále záleží, včetně distribuce, velmi vysokého objemu transakcí, ekosystémů specifických pro aplikace nebo nákladů na akci, které musí být co nejblíže nule. Pointou není „Mainnet pro všechno“. Pointou je, že „Mainnet je příliš drahý“ by už nemělo být prvním filtrem.
 
 Co se týče účtů, budujte s ohledem na schopnosti peněženek namísto surových EOA. Váš frontend by měl být připraven na to, že dávková volání, sponzorovaný gas, klíče relace, přístupové klíče a procesy obnovy budou přicházet prostřednictvím peněženek. EIP-7702 a ERC-4337 jsou dnes praktickými nástroji. Nativní abstrakce účtu je směr, který je třeba sledovat dále.
 
-Přestaňte považovat Ethereum Mainnet za drahou vrstvu pro vypořádání, které se dotknete až na konci, a přestaňte považovat uživatelské účty za statické klíče ECDSA, které musí držet ETH, než mohou cokoli udělat. Ethereum v roce 2026 směřuje k levnějšímu provádění na vrstvě 1 (l1) a programovatelným účtům. Budujte pro tento svět.
+Přestaňte považovat Ethereum Mainnet za drahou vrstvu pro vypořádání, které se dotknete až na konci, a přestaňte považovat uživatelské účty za statické klíče ECDSA, které musí držet ETH, než mohou cokoli udělat. Ethereum v roce 2026 směřuje k levnějšímu provádění na vrstvě 1 (L1) a programovatelným účtům. Budujte pro tento svět.
 
 ## Další čtení {#further-reading}
 
