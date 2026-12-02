@@ -65,6 +65,7 @@ const SWIPE_MIN_PX = 48
 const chapterHash = (slug: string) => `history-${slug}`
 
 // "Chapter 2: 1980-1991" as a plain eyebrow: bold number, regular years.
+// `!`: CardContent forces `strong` to text-body.
 const ChapterEyebrow = ({
   children,
   className,
@@ -74,7 +75,7 @@ const ChapterEyebrow = ({
 }) => (
   <p
     className={cn(
-      "text-sm text-primary uppercase [&_strong]:font-bold",
+      "text-sm text-primary uppercase [&_strong]:font-bold [&_strong]:text-inherit!",
       className
     )}
   >
@@ -508,9 +509,7 @@ const HistoryChapters = ({
                       {chapter.title}
                     </h3>
                   </CardTitle>
-                  <CardParagraph className="hidden md:block">
-                    {chapter.hook}
-                  </CardParagraph>
+                  <CardParagraph>{chapter.hook}</CardParagraph>
                 </CardContent>
                 {/* Covers the card: the whole tile is the hit area. */}
                 <button
