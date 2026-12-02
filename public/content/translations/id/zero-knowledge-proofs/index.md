@@ -140,27 +140,29 @@ Namun dalam kasus di mana koordinator tetap jujur, MACI mewakili alat yang ampuh
 
 ## Bagaimana cara kerja bukti tanpa pengetahuan? {#how-do-zero-knowledge-proofs-work}
 
-Bukti tanpa pengetahuan memungkinkan Anda membuktikan kebenaran suatu pernyataan tanpa membagikan isi pernyataan atau mengungkapkan bagaimana Anda menemukan kebenaran tersebut. Untuk mewujudkannya, protokol zero-knowledge mengandalkan algoritma yang mengambil beberapa data sebagai input dan mengembalikan 'benar' atau 'salah' sebagai output.
+Bukti tanpa pengetahuan memungkinkan Anda untuk membuktikan kebenaran suatu pernyataan tanpa membagikan isi pernyataan tersebut atau mengungkapkan bagaimana Anda menemukan kebenaran tersebut. Untuk mewujudkannya, protokol zero-knowledge bergantung pada algoritma yang mengambil beberapa data sebagai input dan mengembalikan 'true' (benar) atau 'false' (salah) sebagai output.
 
 Protokol zero-knowledge harus memenuhi kriteria berikut:
 
-1. **Kelengkapan**: Jika input valid, protokol zero-knowledge selalu mengembalikan 'benar'. Oleh karena itu, jika pernyataan yang mendasarinya benar, dan pembukti serta pemverifikasi bertindak jujur, bukti tersebut dapat diterima.
+1. **Kelengkapan**: Jika input valid, protokol zero-knowledge selalu mengembalikan 'true'. Oleh karena itu, jika pernyataan yang mendasarinya benar, dan pembukti serta pemverifikasi bertindak jujur, bukti tersebut dapat diterima.
 
-2. **Kekokohan**: Jika input tidak valid, secara teoritis tidak mungkin untuk mengelabui protokol zero-knowledge agar mengembalikan 'benar'. Oleh karena itu, pembukti yang berbohong tidak dapat menipu pemverifikasi yang jujur agar percaya bahwa pernyataan yang tidak valid adalah valid (kecuali dengan margin probabilitas yang sangat kecil).
+2. **Keshahihan**: Jika input tidak valid, secara teoretis tidak mungkin untuk mengelabui protokol zero-knowledge agar mengembalikan 'true'. Oleh karena itu, pembukti yang berbohong tidak dapat menipu pemverifikasi yang jujur untuk memercayai bahwa pernyataan yang tidak valid adalah valid (kecuali dengan margin probabilitas yang sangat kecil).
 
-3. **Zero-knowledge**: Pemverifikasi tidak mempelajari apa pun tentang suatu pernyataan di luar validitas atau kepalsuannya (mereka memiliki “zero knowledge” atau tanpa pengetahuan tentang pernyataan tersebut). Persyaratan ini juga mencegah pemverifikasi untuk mendapatkan input asli (isi pernyataan) dari bukti tersebut.
+3. **Zero-knowledge**: Pemverifikasi tidak mempelajari apa pun tentang suatu pernyataan selain validitas atau ketidakvalidannya (mereka memiliki "zero knowledge" atau tanpa pengetahuan tentang pernyataan tersebut). Persyaratan ini juga mencegah pemverifikasi untuk memperoleh input asli (isi pernyataan) dari bukti tersebut.
 
-Dalam bentuk dasar, bukti tanpa pengetahuan terdiri dari tiga elemen: **Saksi**, **tantangan**, dan **respons**.
+Dalam bentuk dasarnya, bukti tanpa pengetahuan terdiri dari tiga elemen: **Saksi**, **tantangan**, dan **tanggapan**.
 
-- **Saksi**: Dengan bukti tanpa pengetahuan, pembukti ingin membuktikan pengetahuan tentang beberapa informasi tersembunyi. Informasi rahasia adalah “Saksi” untuk bukti tersebut, dan asumsi pengetahuan pembukti tentang Saksi menetapkan serangkaian pertanyaan yang hanya dapat dijawab oleh pihak yang memiliki pengetahuan tentang informasi tersebut. Dengan demikian, pembukti memulai proses pembuktian dengan memilih pertanyaan secara acak, menghitung jawabannya, dan mengirimkannya ke pemverifikasi.
+- **Saksi**: Dengan bukti tanpa pengetahuan, pembukti ingin membuktikan pengetahuan tentang beberapa informasi tersembunyi. Informasi rahasia tersebut adalah "Saksi" untuk bukti tersebut, dan asumsi pengetahuan pembukti tentang Saksi menetapkan serangkaian pertanyaan yang hanya dapat dijawab oleh pihak yang memiliki pengetahuan tentang informasi tersebut. Dengan demikian, pembukti memulai proses pembuktian dengan memilih pertanyaan secara acak, menghitung jawabannya, dan mengirimkannya ke pemverifikasi.
 
-- **Tantangan**: Pemverifikasi secara acak memilih pertanyaan lain dari kumpulan tersebut dan meminta pembukti untuk menjawabnya.
+- **Tantangan**: Pemverifikasi secara acak memilih pertanyaan lain dari rangkaian tersebut dan meminta pembukti untuk menjawabnya.
 
-- **Respons**: Pembukti menerima pertanyaan, menghitung jawabannya, dan mengembalikannya ke pemverifikasi. Respons pembukti memungkinkan pemverifikasi untuk memeriksa apakah pembukti benar-benar memiliki akses ke Saksi. Untuk memastikan pembukti tidak menebak secara membabi buta dan mendapatkan jawaban yang benar secara kebetulan, pemverifikasi memilih lebih banyak pertanyaan untuk diajukan. Dengan mengulangi interaksi ini berkali-kali, kemungkinan pembukti memalsukan pengetahuan tentang Saksi turun secara signifikan hingga pemverifikasi merasa puas.
+- **Tanggapan**: Pembukti menerima pertanyaan tersebut, menghitung jawabannya, dan mengembalikannya ke pemverifikasi. Tanggapan pembukti memungkinkan pemverifikasi untuk memeriksa apakah pembukti benar-benar memiliki akses ke Saksi. Untuk memastikan pembukti tidak menebak secara membabi buta dan mendapatkan jawaban yang benar secara kebetulan, pemverifikasi memilih lebih banyak pertanyaan untuk diajukan. Dengan mengulangi interaksi ini berkali-kali, kemungkinan pembukti memalsukan pengetahuan tentang Saksi turun secara signifikan hingga pemverifikasi merasa yakin.
 
-Hal di atas menjelaskan struktur 'bukti tanpa pengetahuan interaktif'. Protokol zero-knowledge awal menggunakan pembuktian interaktif, di mana memverifikasi validitas suatu pernyataan mewajibkan komunikasi bolak-balik antara pembukti dan pemverifikasi.
+Penjelasan di atas menggambarkan struktur 'bukti tanpa pengetahuan interaktif'. Protokol zero-knowledge awal menggunakan pembuktian interaktif, di mana memverifikasi validitas suatu pernyataan mewajibkan komunikasi bolak-balik antara pembukti dan pemverifikasi.
 
-Contoh bagus yang mengilustrasikan cara kerja bukti interaktif adalah [cerita gua Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) yang terkenal dari Jean-Jacques Quisquater. Dalam cerita tersebut, Peggy (pembukti) ingin membuktikan kepada Victor (pemverifikasi) bahwa dia mengetahui frasa rahasia untuk membuka pintu ajaib tanpa mengungkapkan frasa tersebut.
+Contoh bagus yang mengilustrasikan cara kerja bukti interaktif adalah [kisah gua Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) yang terkenal dari Jean-Jacques Quisquater. Dalam kisah tersebut, Peggy (pembukti) ingin membuktikan kepada Victor (pemverifikasi) bahwa dia mengetahui frasa rahasia untuk membuka pintu ajaib tanpa mengungkapkan frasa tersebut. Gua tersebut berbentuk cincin dengan pintu di bagian belakang. Peggy masuk dari salah satu sisi sementara Victor menunggu di luar, kemudian Victor memanggil dari sisi mana Peggy harus kembali. Jika Peggy mengetahui frasa tersebut, dia selalu dapat melakukannya; jika tidak, dia hanya memiliki peluang 50% di setiap putaran, sehingga setelah banyak putaran Victor menjadi yakin tanpa pernah mendengar frasa tersebut.
+
+<ZkProofGameDiagram />
 
 ### Bukti tanpa pengetahuan non-interaktif {#non-interactive-zero-knowledge-proofs}
 

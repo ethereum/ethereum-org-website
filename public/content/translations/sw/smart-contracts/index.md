@@ -25,9 +25,9 @@ Alice na Bob wanafanya mashindano ya baiskeli. Tuseme Alice anamwekea Bob dau la
 
 Mfano huu wa kijinga unaonyesha tatizo la makubaliano yoyote yasiyo mahiri. Hata kama masharti ya makubaliano yametimizwa (yaani, wewe ndiye mshindi wa mbio), bado lazima umwamini mtu mwingine kutimiza makubaliano (yaani, kulipa dau).
 
-## Mashine ya kuuza bidhaa ya kidijitali {#vending-machine}
+## Mashine ya kidijitali ya kuuza bidhaa {#vending-machine}
 
-Fumbo rahisi la mkataba mahiri ni mashine ya kuuza bidhaa (vending machine), ambayo inafanya kazi kwa kiasi fulani sawa na mkataba mahiri - pembejeo maalum zinahakikisha matokeo yaliyopangwa mapema.
+Mfano rahisi wa mkataba mahiri ni mashine ya kuuza bidhaa, ambayo inafanya kazi kwa namna inayofanana na mkataba mahiri - viingizo maalum vinahakikisha matokeo yaliyopangwa mapema.
 
 - Unachagua bidhaa
 - Mashine ya kuuza bidhaa inaonyesha bei
@@ -35,7 +35,9 @@ Fumbo rahisi la mkataba mahiri ni mashine ya kuuza bidhaa (vending machine), amb
 - Mashine ya kuuza bidhaa inathibitisha kuwa umelipa kiasi sahihi
 - Mashine ya kuuza bidhaa inakupa bidhaa yako
 
-Mashine ya kuuza bidhaa itatoa tu bidhaa unayotaka baada ya mahitaji yote kutimizwa. Ikiwa hutachagua bidhaa au kuweka pesa za kutosha, mashine ya kuuza bidhaa haitatoa bidhaa yako.
+Mashine ya kuuza bidhaa itatoa tu bidhaa unayotaka baada ya mahitaji yote kutimizwa. Usipochagua bidhaa au kuweka pesa za kutosha, mashine ya kuuza bidhaa haitatoa bidhaa yako.
+
+<VendingMachineDiagram />
 
 ## Utekelezaji wa kiotomatiki {#automation}
 
