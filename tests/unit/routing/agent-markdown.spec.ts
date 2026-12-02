@@ -2,8 +2,12 @@
 // Values come from the models the players use, so a string that gains a
 // param its model doesn't fill must fail here, not ship "{amount}" to agents.
 
+import fs from "fs"
+import path from "path"
+
 import { expect, test } from "@playwright/test"
 
+import { AGENT_TAG_TEXT } from "@/components/agent-tag-text"
 import { DIAGRAM_FIGURE_TEXT } from "@/components/Diagrams/figure-text"
 
 import en from "@/intl/en/component-diagrams.json"
@@ -252,4 +256,37 @@ test("a component tag with children or spread over lines fails", async () => {
   await expect(
     toAgentMarkdown("<Demo\nname='x'\n/>", { dir: "/", tags })
   ).rejects.toThrow(/stand alone/)
+})
+
+const readMessages = (locale: string) => (namespace: string) =>
+  JSON.parse(
+    fs.readFileSync(path.join("src/intl", locale, `${namespace}.json`), "utf8")
+  )
+const siteTags = (locale = "en") =>
+  componentAgentTags(
+    AGENT_TAG_TEXT,
+    createAgentText(locale, readMessages(locale))
+  )
+
+test("an upgrade summary lists its date, chain links, price and snapshot", async () => {
+  const out = await toAgentMarkdown('<NetworkUpgradeSummary name="pectra" />', {
+    dir: "/content/ethereum-forks/",
+    tags: siteTags(),
+  })
+  expect(out).toBe(
+    [
+      "- May 7, 2025, 10:05:11 AM UTC",
+      "- Block number: [22,431,084](https://eth.blockscout.com/block/22431084)",
+      "- Epoch number: [364,032](https://beaconcha.in/epoch/364032)",
+      "- Slot number: [11,649,024](https://beaconcha.in/slot/11649024)",
+      "- ETH price: $2,222.00",
+      "- [ethereum.org on waybackmachine](https://web.archive.org/web/20250414180015/https://ethereum.org/en/)",
+    ].join("\n")
+  )
+  await expect(
+    toAgentMarkdown('<NetworkUpgradeSummary name="nope" />', {
+      dir: "/content/",
+      tags: siteTags(),
+    })
+  ).rejects.toThrow(/no upgrade data/)
 })
