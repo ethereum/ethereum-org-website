@@ -17,7 +17,7 @@ import * as path from "path"
 
 import i18nConfig from "../../../i18n.config.json"
 
-import { GateError, runGates } from "./lib/gates"
+import { gateWithRerequest, runGates } from "./lib/gates"
 import {
   branchExists,
   createBranchFromSha,
@@ -505,29 +505,63 @@ async function sanitizeAndGate(opts: {
   baseline?: string
   baselineEnglish?: string
   mode: "incremental" | "full"
-}): Promise<string> {
-  let content = opts.content
-  const sanitized = await runSanitizer(
-    [{ path: opts.destPath, content }],
-    undefined,
-    new Map([[opts.file.path, opts.file.content]])
-  )
-  const fixed = sanitized.changedFiles?.find((f) => f.path === opts.destPath)
-  if (fixed) content = fixed.content
-
-  content = matchTrailingNewline(content, opts.file.content)
-
-  const gate = await runGates({
+  locale: string
+}): Promise<{ content: string; tokens: { input: number; output: number } }> {
+  return gateWithRerequest({
     destPath: opts.destPath,
     fileType: opts.file.type,
     english: opts.file.content,
-    output: content,
-    baseline: opts.baseline,
-    baselineEnglish: opts.baselineEnglish,
-    mode: opts.mode,
+    content: opts.content,
+    sanitize: async (text) => {
+      const sanitized = await runSanitizer(
+        [{ path: opts.destPath, content: text }],
+        undefined,
+        new Map([[opts.file.path, opts.file.content]])
+      )
+      const fixed = sanitized.changedFiles?.find(
+        (f) => f.path === opts.destPath
+      )
+      return matchTrailingNewline(fixed?.content ?? text, opts.file.content)
+    },
+    gate: (output) =>
+      runGates({
+        destPath: opts.destPath,
+        fileType: opts.file.type,
+        english: opts.file.content,
+        output,
+        baseline: opts.baseline,
+        baselineEnglish: opts.baselineEnglish,
+        mode: opts.mode,
+      }),
+    translate: isLlmAvailable()
+      ? async (json) => {
+          const glossaryTerms = await loadGlossary(
+            json,
+            "json",
+            opts.locale,
+            GLOSSARY_API_URL
+          )
+          const r = await translateFile({
+            filePath: opts.file.path,
+            fileContent: json,
+            fileType: "json",
+            targetLanguage: opts.locale,
+            glossaryTerms,
+            useNormalizer: false,
+          })
+          return { content: r.translatedContent, tokens: r.tokensUsed }
+        }
+      : null,
+    onRerequest: (keys) =>
+      log(
+        `[${opts.locale}] ${opts.file.path}: re-requesting ${keys.length} key(s) the gate rejected (${keys.join(", ")})`
+      ),
+    onRerequestError: (message) =>
+      log(
+        `[${opts.locale}] ${opts.file.path}: re-request failed (${message})`,
+        "warn"
+      ),
   })
-  if (!gate.ok) throw new GateError(opts.destPath, gate.failures)
-  return content
 }
 
 // ---------------------------------------------------------------------------
@@ -597,13 +631,15 @@ async function runFullTranslation(
     }
   }
 
-  finalContent = await sanitizeAndGate({
+  const gated = await sanitizeAndGate({
     destPath,
     content: finalContent,
     file,
     baseline: localeBaseline,
     mode: "full",
+    locale,
   })
+  finalContent = gated.content
 
   // Build the manifests BEFORE recording any blob. Manifest construction is
   // pure and can throw (parse/serialize); doing it first means a builder error
@@ -652,8 +688,8 @@ async function runFullTranslation(
   log(`[${locale}] ${destPath}: committed`)
   return {
     tokens: {
-      input: result.tokensUsed.input,
-      output: result.tokensUsed.output,
+      input: result.tokensUsed.input + gated.tokens.input,
+      output: result.tokensUsed.output + gated.tokens.output,
     },
   }
 }
@@ -802,14 +838,20 @@ async function runIncremental(
     }
   }
 
-  finalContent = await sanitizeAndGate({
+  const gated = await sanitizeAndGate({
     destPath,
     content: finalContent,
     file,
     baseline: localeContent,
     baselineEnglish: englishA,
     mode: "incremental",
+    locale,
   })
+  finalContent = gated.content
+  tokens = {
+    input: tokens.input + gated.tokens.input,
+    output: tokens.output + gated.tokens.output,
+  }
 
   // Build the source manifest before recording any blob (see runFullTranslation):
   // a builder throw must not leave content recorded without its manifest.
@@ -1083,6 +1125,11 @@ async function main() {
 
   for (const fp of expandedPaths) {
     validateTargetPath(fp)
+  }
+
+  for (const excluded of config.excludePaths) {
+    if (!expandedPaths.some((fp) => getExcludedReason(fp, [excluded])))
+      log(`exclude_path "${excluded}" matches no target file`, "warn")
   }
 
   const activeTargetPaths: string[] = []

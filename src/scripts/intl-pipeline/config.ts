@@ -223,10 +223,18 @@ export function normalizeTargetPath(
 // Returns the matching excluded fragment if the path is in the do-not-translate
 // list, or null otherwise. Unlike validateTargetPath, this is non-fatal: callers
 // should filter excluded paths out and continue with whatever remains.
-export function getExcludedReason(targetPath: string): string | null {
+export function getExcludedReason(
+  targetPath: string,
+  userExcludes = excludePaths
+): string | null {
   if (!targetPath) return null
   for (const excluded of DO_NOT_TRANSLATE_PATHS) {
     if (targetPath.includes(excluded)) return excluded
+  }
+  // `exclude_path` was parsed and logged but never consulted
+  for (const e of userExcludes) {
+    const p = normalizeTargetPath(e).replace(/\/+$/, "")
+    if (targetPath === p || targetPath.startsWith(`${p}/`)) return p
   }
   return null
 }
