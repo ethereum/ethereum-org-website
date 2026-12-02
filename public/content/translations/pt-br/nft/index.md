@@ -1,7 +1,7 @@
 ---
 title: "Tokens não fungíveis (NFT)"
 metaTitle: "O que são NFTs? | Benefícios e uso"
-description: "Uma visão geral dos NFTs no Ethereum"
+description: "O que são NFTs? Aprenda como os tokens não fungíveis comprovam a propriedade de arte digital, itens colecionáveis, ingressos e muito mais no Ethereum, e como se manter seguro ao usá-los."
 lang: pt-br
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Ou considere um ingresso para um evento esportivo. Assim como um **organizador d
 
 No ethereum.org, **os NFTs são usados para demonstrar que as pessoas contribuíram significativamente** para o nosso repositório no GitHub (programaram o site, escreveram ou modificaram um artigo...), traduziram nosso conteúdo ou participaram de nossas chamadas da comunidade, e nós até temos nosso próprio nome de domínio NFT. Se você contribuir para o ethereum.org, poderá reivindicar um NFT [POAP](/glossary/#poap). Alguns encontros cripto usaram POAPs como ingressos. [Mais sobre como contribuir](/contributing/#poap). Você também pode explorar nossa página de [colecionáveis do ethereum.org](/collectibles/) para ver os NFTs de conquistas da comunidade.
 
-![ethereum.org POAP](./poap.png)
+![POAP do ethereum.org](./poap.png)
 
 Este site também tem um nome de domínio alternativo alimentado por NFTs, **ethereum.eth**. Nosso endereço `.org` é gerenciado centralmente por um provedor de sistema de nomes de domínio (DNS), enquanto ethereum`.eth` é registrado no Ethereum por meio do Ethereum Name Service (ENS). E é de nossa propriedade e gerenciado por nós. [Verifique nosso registro ENS](https://app.ens.domains/name/ethereum.eth)
 

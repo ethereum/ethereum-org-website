@@ -763,7 +763,7 @@ Nuestro servidor es vulnerable a ataques de denegación de servicio. Este ataque
 
 Además, estamos fomentando un mal comportamiento del usuario. Esto es lo que le pedimos al usuario que firme:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Captura de pantalla con datos de llamada opacos](./fig-1-opaque-calldata.png)
 
 _Nosotros_ sabemos que esta es una transferencia ERC-20 legítima para el token, la cantidad y la dirección de destino que el usuario quiere transferir. Pero la mayoría de los usuarios no saben cómo interpretar los datos de llamada y no tienen idea de qué están firmando. Ese es un mal diseño, por dos razones:
 
@@ -772,11 +772,11 @@ _Nosotros_ sabemos que esta es una transferencia ERC-20 legítima para el token,
 
 La solución es tener funciones separadas en `UserProxy` para funciones de uso común, como la transferencia. Entonces los usuarios pueden firmar algo que entiendan.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Captura de pantalla con detalles de transferencia](./fig-2-transparent-signature.png)
 
 **Nota:** Aunque los usuarios pueden usar cualquier billetera que deseen, es muy recomendable que las aplicaciones que usan EIP-712 los animen a usar una billetera que [muestre todos los datos de la firma](https://rabby.io/). Algunas billeteras truncan la dirección, lo cual es inseguro. Un atacante puede crear una dirección que tenga los mismos caracteres iniciales y finales, pero que difiera en el medio.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Captura de pantalla con direcciones truncadas](./fig-3-truncated-addresses.png)
 
 ## Conclusión {#conclusion}
 

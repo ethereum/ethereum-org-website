@@ -1,7 +1,7 @@
 ---
 title: "Bằng chứng không kiến thức là gì?"
 metaTitle: "Bằng chứng không kiến thức"
-description: "Giới thiệu phi kỹ thuật về bằng chứng không kiến thức dành cho người mới bắt đầu."
+description: "Bằng chứng không kiến thức là gì? Bài giới thiệu dễ hiểu cho người mới bắt đầu về cách bằng chứng ZK xác minh một khẳng định mà không tiết lộ dữ liệu, và cách Ethereum sử dụng chúng."
 lang: vi
 ---
 
@@ -100,7 +100,7 @@ Chuỗi cần một cách để xác thực các giao dịch ngoài chuỗi mà 
 
 [Bản cuộn không tri thức](/developers/docs/scaling/zk-rollups) và [validium](/developers/docs/scaling/validium/) là hai giải pháp mở rộng quy mô ngoài chuỗi sử dụng bằng chứng tính hợp lệ để cung cấp khả năng mở rộng an toàn. Các giao thức này thực thi hàng ngàn giao dịch ngoài chuỗi và gửi bằng chứng để xác minh trên Ethereum. Những kết quả đó có thể được áp dụng ngay lập tức sau khi bằng chứng được xác minh, cho phép Ethereum xử lý nhiều giao dịch hơn mà không làm tăng tính toán trên lớp cơ sở.
 
-Vượt ra ngoài việc mở rộng quy mô lớp 2 (l2), bằng chứng không kiến thức cũng có thể tự xác minh việc thực thi khối Ethereum L1. [zkEVM cho xác minh L1](/roadmap/zkevm/) sẽ cho phép các trình xác thực xác minh các khối bằng cách kiểm tra một bằng chứng thay vì thực thi lại tất cả các giao dịch—cho phép giới hạn Gas cao hơn mà không làm tăng yêu cầu phần cứng của trình xác thực.
+Vượt ra ngoài việc mở rộng quy mô lớp 2 (L2), bằng chứng không kiến thức cũng có thể tự xác minh việc thực thi khối Ethereum L1. [zkEVM cho xác minh L1](/roadmap/zkevm/) sẽ cho phép các trình xác thực xác minh các khối bằng cách kiểm tra một bằng chứng thay vì thực thi lại tất cả các giao dịch—cho phép giới hạn Gas cao hơn mà không làm tăng yêu cầu phần cứng của trình xác thực.
 
 ### Giảm thiểu hối lộ và thông đồng trong bỏ phiếu trên chuỗi {#secure-blockchain-voting}
 
@@ -140,27 +140,29 @@ Nhưng trong những trường hợp điều phối viên vẫn trung thực, MA
 
 ## Bằng chứng không kiến thức hoạt động như thế nào? {#how-do-zero-knowledge-proofs-work}
 
-Bằng chứng không kiến thức cho phép bạn chứng minh tính đúng đắn của một tuyên bố mà không chia sẻ nội dung của tuyên bố hoặc tiết lộ cách bạn khám phá ra sự thật. Để làm được điều này, các giao thức không tri thức dựa vào các thuật toán lấy một số dữ liệu làm đầu vào và trả về 'đúng' hoặc 'sai' làm đầu ra.
+Một bằng chứng không kiến thức cho phép bạn chứng minh tính đúng đắn của một tuyên bố mà không cần chia sẻ nội dung của tuyên bố đó hoặc tiết lộ cách bạn phát hiện ra sự thật. Để làm được điều này, các giao thức không tri thức dựa vào các thuật toán lấy một số dữ liệu làm đầu vào và trả về 'đúng' hoặc 'sai' làm đầu ra.
 
-Một giao thức không tri thức phải thỏa mãn các tiêu chí sau:
+Một giao thức không tri thức phải đáp ứng các tiêu chí sau:
 
 1. **Tính trọn vẹn (Completeness)**: Nếu đầu vào hợp lệ, giao thức không tri thức luôn trả về 'đúng'. Do đó, nếu tuyên bố cơ bản là đúng, và trình chứng minh cùng trình xác minh hành động trung thực, bằng chứng có thể được chấp nhận.
 
-2. **Tính vững chắc (Soundness)**: Nếu đầu vào không hợp lệ, về mặt lý thuyết là không thể đánh lừa giao thức không tri thức để trả về 'đúng'. Do đó, một trình chứng minh nói dối không thể lừa một trình xác minh trung thực tin rằng một tuyên bố không hợp lệ là hợp lệ (ngoại trừ một xác suất rất nhỏ).
+2. **Tính vững chắc (Soundness)**: Nếu đầu vào không hợp lệ, về mặt lý thuyết, không thể đánh lừa giao thức không tri thức để trả về 'đúng'. Do đó, một trình chứng minh nói dối không thể lừa một trình xác minh trung thực tin rằng một tuyên bố không hợp lệ là hợp lệ (ngoại trừ một xác suất rất nhỏ).
 
 3. **Không tri thức (Zero-knowledge)**: Trình xác minh không biết gì về một tuyên bố ngoài tính hợp lệ hoặc sai trái của nó (họ có "không tri thức" về tuyên bố đó). Yêu cầu này cũng ngăn trình xác minh suy ra đầu vào ban đầu (nội dung của tuyên bố) từ bằng chứng.
 
 Ở dạng cơ bản, một bằng chứng không kiến thức được tạo thành từ ba yếu tố: **bằng chứng dữ liệu**, **thử thách** và **phản hồi**.
 
-- **Bằng chứng dữ liệu (Witness)**: Với một bằng chứng không kiến thức, trình chứng minh muốn chứng minh kiến thức về một số thông tin ẩn. Thông tin bí mật là "bằng chứng dữ liệu" cho bằng chứng, và kiến thức được giả định của trình chứng minh về bằng chứng dữ liệu thiết lập một tập hợp các câu hỏi chỉ có thể được trả lời bởi một bên có kiến thức về thông tin đó. Do đó, trình chứng minh bắt đầu quá trình chứng minh bằng cách chọn ngẫu nhiên một câu hỏi, tính toán câu trả lời và gửi nó cho trình xác minh.
+- **Bằng chứng dữ liệu (Witness)**: Với một bằng chứng không kiến thức, trình chứng minh muốn chứng minh kiến thức về một số thông tin ẩn. Thông tin bí mật là "bằng chứng dữ liệu" cho bằng chứng, và kiến thức giả định của trình chứng minh về bằng chứng dữ liệu thiết lập một tập hợp các câu hỏi chỉ có thể được trả lời bởi một bên có kiến thức về thông tin đó. Do đó, trình chứng minh bắt đầu quá trình chứng minh bằng cách chọn ngẫu nhiên một câu hỏi, tính toán câu trả lời và gửi nó cho trình xác minh.
 
-- **Thử thách (Challenge)**: Trình xác minh chọn ngẫu nhiên một câu hỏi khác từ tập hợp và yêu cầu trình chứng minh trả lời nó.
+- **Thử thách (Challenge)**: Trình xác minh chọn ngẫu nhiên một câu hỏi khác từ tập hợp và yêu cầu trình chứng minh trả lời.
 
-- **Phản hồi (Response)**: Trình chứng minh chấp nhận câu hỏi, tính toán câu trả lời và trả lại cho trình xác minh. Phản hồi của trình chứng minh cho phép trình xác minh kiểm tra xem người trước có thực sự có quyền truy cập vào bằng chứng dữ liệu hay không. Để đảm bảo trình chứng minh không đoán mò và nhận được câu trả lời đúng một cách tình cờ, trình xác minh chọn thêm các câu hỏi để hỏi. Bằng cách lặp lại tương tác này nhiều lần, khả năng trình chứng minh giả mạo kiến thức về bằng chứng dữ liệu giảm đáng kể cho đến khi trình xác minh hài lòng.
+- **Phản hồi (Response)**: Trình chứng minh chấp nhận câu hỏi, tính toán câu trả lời và trả lại cho trình xác minh. Phản hồi của trình chứng minh cho phép trình xác minh kiểm tra xem người trước đó có thực sự có quyền truy cập vào bằng chứng dữ liệu hay không. Để đảm bảo trình chứng minh không đoán mò và nhận được câu trả lời đúng một cách tình cờ, trình xác minh chọn thêm các câu hỏi để hỏi. Bằng cách lặp lại tương tác này nhiều lần, khả năng trình chứng minh giả mạo kiến thức về bằng chứng dữ liệu giảm đáng kể cho đến khi trình xác minh hài lòng.
 
-Phần trên mô tả cấu trúc của một 'bằng chứng không kiến thức tương tác'. Các giao thức không tri thức ban đầu sử dụng chứng minh tương tác, trong đó việc xác minh tính hợp lệ của một tuyên bố yêu cầu giao tiếp qua lại giữa các trình chứng minh và trình xác minh.
+Phần trên mô tả cấu trúc của một 'bằng chứng không kiến thức tương tác'. Các giao thức không tri thức ban đầu đã sử dụng việc chứng minh tương tác, trong đó việc xác minh tính hợp lệ của một tuyên bố yêu cầu giao tiếp qua lại giữa các trình chứng minh và trình xác minh.
 
-Một ví dụ điển hình minh họa cách thức hoạt động của các bằng chứng tương tác là [câu chuyện hang động Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) nổi tiếng của Jean-Jacques Quisquater. Trong câu chuyện, Peggy (trình chứng minh) muốn chứng minh cho Victor (trình xác minh) rằng cô ấy biết câu thần chú để mở một cánh cửa ma thuật mà không tiết lộ câu thần chú đó.
+Một ví dụ điển hình minh họa cách hoạt động của các bằng chứng tương tác là [câu chuyện hang động Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) nổi tiếng của Jean-Jacques Quisquater. Trong câu chuyện, Peggy (trình chứng minh) muốn chứng minh cho Victor (trình xác minh) rằng cô ấy biết câu thần chú bí mật để mở một cánh cửa ma thuật mà không tiết lộ câu thần chú đó. Hang động có hình vòng với cánh cửa ở phía sau. Peggy đi vào bằng một trong hai bên trong khi Victor đợi bên ngoài, sau đó Victor gọi to xem cô ấy nên quay lại từ bên nào. Nếu cô ấy biết câu thần chú, cô ấy luôn có thể làm được; nếu không, cô ấy chỉ có 50% cơ hội mỗi vòng, vì vậy sau nhiều vòng, Victor bị thuyết phục mà không bao giờ nghe thấy câu thần chú.
+
+<ZkProofGameDiagram />
 
 ### Bằng chứng không kiến thức không tương tác {#non-interactive-zero-knowledge-proofs}
 

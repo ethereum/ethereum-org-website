@@ -1,5 +1,48 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.6/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `임포트` (regression of the dev tree's `가져옵니다`, 51 vs 2 hits in tutorials) back to `가져오다` in 7 lines; particles after Latin code words (`useConnection`로 -> `useConnection`으로, `onClick`가 -> `onClick`이, `false`이 -> `false`가). Open: `프로바이더` for `공급자` (React Query provider), `불리언` for `부울`, `<strong>` in place of `**` on two bold labels.
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 17 md files (16 tutorials + community/grants), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read.
+
+Fixed (critical): second `<strong>EIP</strong>` restored in `upgrades-eips-intro-p1` (the translation had merged it into a parenthetical, so tag counts differed from English); `(PoW)`/`(PoS)`/`(L2)` added to long forms the English writes without them (11 courses lines, plus yellow-paper-evm x2 and uniswap-v2 x1); `Slither` as 슬리더 (token-integration-checklist x2), `Goerli` as 괴를리 (all-you-can-cache x4), `Holesky` as 홀스카이 (server-components), `Launchpad` as 런치패드 (run-node-raspberry-pi x3), `Keccak-256` as 케착-256 (yellow-paper-evm x2) all back to Latin.
+Open (warnings): second-person register is mixed across the courses file: 여러분 (223), 내/내가 (104), 귀하 (about 50, mostly trading-and-lending, nfts-exam, smart-contracts-exam, widgets) and 당신 (a few); pick one (여러분 dominates) in a native pass. `package.json와` should be `package.json과` (stealth-addr); Latin glosses on terms English leaves bare (`초안(Draft)`, `배치(batch)`, `단일 장애점(single point of failure)`); `{count, plural, other {#개의 설명이}} 잘못된 …` splits one clause around the plural block (renders correctly).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX).
+
+Fixed (critical): clipped word `**프로토콜 업그레이**` to `**프로토콜 업그레이드**` (roadmap/privacy L116); hangul client/brand names on changed lines restored to Latin (Nethermind, Besu, Erigon, Reth, Lodestar, Lighthouse, MetaMask, Optimism, Arbitrum One; `에리곤(Erigon)` hybrids collapsed; `고 이더리움 (geth)` to `Geth`/`Go Ethereum`); added long forms over bare English `L1`/`L2` (ethrex), `DeFi`, `dapp UX`, `DAO` removed.
+Open: English parentheticals added after terms (`쉴드 풀(shielded pool)`, `익명성 세트(anonymity set)`, `연산 코드(opcode)`); English typo `Dankrad Fiest` mirrored; `레이어 2 (L2)` where English says `layer 2` kept (glossary form).
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.8/10
+Scope: 71 md pages + 20 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~45 JSON keys, plus scripted sweeps.
+
+Fixed (critical): hybrid `한글(Latin)` tool/brand names in `page-developers-tools-descriptions.json` collapsed to Latin (Lighthouse, Lodestar, Nethermind, Nimbus, Prysm, MetaMask, Coinbase, Optimism, Uniswap, Aave, Chainlink; 17 values); expansions of bare `DeFi`/`API`/`L2` (5 values, particles re-checked); md: transliterated clients/tools on changed lines restored to Latin (archive-nodes, light-clients, javascript, secure-development-workflow, smart-contract-security-guidelines, dapps, security, social-networks; ~20 lines); `이더리움 가상 머신 (EVM)` over bare `EVM` in pectra/security; attestations particle `0`로 to `0`으로.
+Open: `레이어 2 (L2) 체인(L2)` doubled acronym in trillion-dollar-security; `fusaka-gas-item-2` present tense for English `Raised`; `비디오` over `동영상` (matches dev's dominant form); 100+ untouched dev lines still transliterate tool names.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 8.8/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: `레이어 1 (l1)` etc. uppercased in 19 values; `L2에서 트랜잭 실행됨` to `트랜잭션`; `일(day) 셀` to `하루 셀`. Open: `{x}을(를)` particle pairs throughout; `채권` for bond; `증명` for attest.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: `page-start-steps-wallet-title` `지갑 만들기` ('create') for 'Get a wallet'; the step links to choosing a wallet, `지갑 받기`/`지갑 선택하기` fits better.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.5/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: truncated non-word 컨트랙 x2 files, opcode 옵코드 to 연산 코드. Open: enter as 입력 (should be 진입), 컴파일 vs 컴파일링, 발신자 vs 송신자, doubled EVM acronym.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.6/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: placeholder rebinding in 6 sites across 4 JSON keys, truncated `commitment`, The Merge as meojji. Open: Engine API Latin/Hangul split, History network wording.
+
 > **PR:** #18418 (intl/pending-dev)
 > **Date:** 2026-06-16
 > **Quality Score:** 9.6/10
@@ -177,3 +220,49 @@ Scope: 6 repaired developer tutorials (hello-world, mint/view/write NFT series, 
 **Notes:**
 
 - `<strong>`/`<em>` instead of `**`/`*` is deliberate. Out of scope: transliterated author `엘란 할펀` in sending.
+
+## PR #19803 (intl/pending-dev) -- 2026-11-16 -- Score 9.4/10
+Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-client-local-eth-testnet, how-to-use-echidna-to-test-smart-contracts), changed lines only. creating-a-wagmi-ui-for-your-contract was quarantined at the gate in all 24 locales (known-patterns #97). Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- multi-client:244 closing sentence reversed ("we want to hear answers to questions") -> `...의견을 듣고 싶으며, 궁금한 점이 있으면 답변해 드리겠습니다.`
+
+**Open / notes:**
+
+- echidna: glossary noun `되돌리기` verbalized (`되돌리기됩니다`) at 4 sites; natural `되돌려집니다` -- native call (#96)
+- Particle allomorphs after inline code (`config.yaml`를 -> 을, etc.) at ~11 sites -- fluency
+- echidna author `트레일오브비츠` vs Latin in 3 of 5 ko tutorials -- informational
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 9.0/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- After the span restore line 34 reads `base fee`(기본 수수료)와 `priority fee`(우선순위 수수료, 팁).
+
+**Open / notes:**
+
+- `단어` for "term" (translation-program:23); gas:69/:75 fluency regressions vs dev.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (블롭, 머클 증명, 펙트라, 푸사카, 위임).
+
+**Fixed in this branch:**
+
+- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated
+
+**Open / notes:**
+
+- `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
+- `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- `zero-knowledge-proofs` incremental run re-translated unchanged paragraphs and drifted terms: `진술` became `명제` (mixed 6/5 in one file; dev had 11/0), `영지식` became `영지식성`, `비밀 문구` became `비밀 주문` (JSON diagram uses `비밀 문구`); restored dev terms

@@ -1,6 +1,6 @@
 ---
 title: Przewodniki po Ethereum
-description: Zbiór praktycznych przewodników wyjaśniających podstawy korzystania z Ethereum dla początkujących.
+description: "Zbiór praktycznych przewodników wyjaśniających podstawy korzystania z Ethereum dla początkujących."
 lang: pl
 ---
 
@@ -16,7 +16,9 @@ Chcesz rozpocząć swoją podróż z Ethereum? Nasze praktyczne przewodniki popr
 
 1. [Jak cofnąć dostęp inteligentnego kontraktu do Twoich środków krypto](/guides/how-to-revoke-token-access/) – Jeśli nagle zobaczysz w swoim portfelu transakcję, której nie zainicjowałeś, ten przewodnik nauczy Cię, jak zapobiec temu w przyszłości.
 
-2. [Jak rozpoznać fałszywe tokeny](/guides/how-to-id-scam-tokens/) – Czym są fałszywe tokeny? W jaki sposób sprawiają wrażenie legalnych i jak je zidentyfikować, aby się chronić i uniknąć oszustwa?
+2. [Jak rozpoznać fałszywe tokeny](/guides/how-to-id-scam-tokens/) – Czym są fałszywe tokeny? W jaki sposób sprawiają wrażenie wiarygodnych i jak je zidentyfikować, aby się chronić i uniknąć oszustwa?
+
+3. [Jak sprawdzić i usunąć delegowanie EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) – Jeśli Twoje konto zostało oddelegowane do inteligentnego kontraktu, ten przewodnik pokaże Ci, jak to wykryć i wyłączyć.
 
 ## Korzystanie z Ethereum {#using-ethereum}
 

@@ -4,10 +4,13 @@ import { useLocale, useTranslations } from "next-intl"
 
 import { Flex, Stack } from "@/components/ui/flex"
 
-import { dateTimeFormat, getValidDate } from "@/lib/utils/date"
+import { formatDateTime, getValidDate } from "@/lib/utils/date"
 import { numberFormat } from "@/lib/utils/numbers"
 
-import networkUpgradeSummaryData from "@/data/networkUpgradeSummaryData"
+import networkUpgradeSummaryData, {
+  UPGRADE_CHAIN_LINKS,
+  UPGRADE_DATE_FORMAT,
+} from "@/data/networkUpgradeSummaryData"
 
 import Emoji from "../Emoji"
 import InlineLink from "../ui/Link"
@@ -20,40 +23,13 @@ const NetworkUpgradeSummary = ({ name }: NetworkUpgradeSummaryProps) => {
   const locale = useLocale()
   const t = useTranslations("page-history")
 
-  const {
-    dateTimeAsString,
-    ethPriceInUSD,
-    waybackLink,
-    blockNumber,
-    epochNumber,
-    slotNumber,
-  } = networkUpgradeSummaryData[name]
+  const summary = networkUpgradeSummaryData[name]
+  const { dateTimeAsString, ethPriceInUSD, waybackLink } = summary
 
   const upgradeDate = getValidDate(dateTimeAsString)
   const formattedUTC = upgradeDate
-    ? dateTimeFormat(locale, {
-        timeZone: "UTC",
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-        second: "numeric",
-        timeZoneName: "short",
-      }).format(upgradeDate)
+    ? formatDateTime(locale, upgradeDate, UPGRADE_DATE_FORMAT)
     : null
-
-  const blockTypeTranslation = (translationKey, explorerUrl, number) => {
-    return (
-      <Flex className="whitespace-pre-wrap">
-        <Emoji className="me-2 text-sm" text=":bricks:" />
-        {t(translationKey)}:{" "}
-        <InlineLink href={`${explorerUrl}${number}`}>
-          {numberFormat(locale).format(number)}
-        </InlineLink>
-      </Flex>
-    )
-  }
 
   return (
     <Stack>
@@ -63,25 +39,20 @@ const NetworkUpgradeSummary = ({ name }: NetworkUpgradeSummaryProps) => {
           <p className="font-monospace">{formattedUTC}</p>
         </Flex>
       )}
-      {blockNumber &&
-        blockTypeTranslation(
-          "page-history-block-number",
-          "https://eth.blockscout.com/block/",
-          blockNumber
-        )}
-      {epochNumber &&
-        blockTypeTranslation(
-          "page-history-epoch-number",
-          "https://beaconcha.in/epoch/",
-          epochNumber
-        )}
-      {slotNumber &&
-        blockTypeTranslation(
-          "page-history-slot-number",
-          "https://beaconcha.in/slot/",
-          slotNumber
-        )}
-      {ethPriceInUSD && (
+      {UPGRADE_CHAIN_LINKS.map(({ field, key, explorer }) => {
+        const number = summary[field]
+        if (!number) return null
+        return (
+          <Flex key={field} className="whitespace-pre-wrap">
+            <Emoji className="me-2 text-sm" text=":bricks:" />
+            {t(key)}:{" "}
+            <InlineLink href={`${explorer}${number}`}>
+              {numberFormat(locale).format(number)}
+            </InlineLink>
+          </Flex>
+        )
+      })}
+      {!!ethPriceInUSD && (
         <Flex>
           <Emoji className="me-2 text-sm" text=":money_bag:" />
           {t("page-history-eth-price")}:{" "}
@@ -91,7 +62,7 @@ const NetworkUpgradeSummary = ({ name }: NetworkUpgradeSummaryProps) => {
           }).format(ethPriceInUSD)}
         </Flex>
       )}
-      {waybackLink && (
+      {!!waybackLink && (
         <Flex>
           <Emoji className="me-2 text-sm" text=":desktop_computer:" />
           <InlineLink href={waybackLink}>

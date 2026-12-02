@@ -1,5 +1,43 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `ガスコスト` (glossary and dev form for gas fee is `ガス代`) back to `ガス代` x3; `接続状態` back to `接続ステータス`; `` `return`ステートメント `` back to `` `return`文 ``. Open: breadcrumb `Wagmi` restored to the English `WAGMI`.
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.2/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 16 developer tutorials (incremental), changed lines only; every courses value checked by script for ICU names, tags and hrefs (0 mismatches), 100 courses keys and 5 tutorial diffs read.
+
+Fixed (critical): `(PoW)`/`(PoS)`/`(EOA)` added to long forms the English writes without them (6 courses values; the `(NFT)` case was already fixed by the coordinator); `(L2)` in uniswap-v2 and `(DoS)` in app-plasma; `Slither` transliterated to スリザー (token-integration-checklist x2); `Goerli` transliterated to ゴエリ (all-you-can-cache x4 lines) and `Holesky` to ホルスキー (server-components); `ケチャック・256` back to `Keccak-256` (yellow-paper-evm x2); three English headings/sentences left untranslated on changed lines (app-plasma `#abuses`, secret-state `#user-verify-zero-trust`).
+Open (warnings): courses mixes plain `する` list/option endings with です/ます prose (acceptable list style); `Pedersen` rendered ペダーセン・ハッシュ (person-derived primitive name, 5 lines in app-plasma); Latin glosses on terms English leaves bare (`Draft（草案）`, `ハル・フィニー（Hal Finney）`, `保留中（Pending）`); plural `=0` branches added to sort-hint keys that only render for count 1 or more (harmless).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 8.8/10
+Scope: 15 md pages (nodes-and-clients + subpages, frameworks, glossary, roadmap privacy/merge/statelessness/verkle, supply, data-structures, transactions, ethash), markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX or untranslated sentences).
+
+Fixed (critical): client/brand names transliterated on changed lines restored to Latin (Geth, Nethermind, Besu, Erigon, Reth, Lighthouse, Lodestar, Nimbus, Prysm, Teku, MetaMask, Discord, Optimism, Arbitrum, Polygon; ~45 lines, `Besu（ベス）` hybrids collapsed, `ゴー・イーサリアム（略称ゲス）` to `Go Ethereum（略称Geth）`); long forms over bare English `DeFi`, `MEV`, `DAO` removed; glossary forms `ブロック・プロポーザー`, `ブロック・ビルダー`, `バリデータ`, `フル・ノード` restored on 7 lines.
+Open: 100+ untouched dev lines still katakana client names; `dapp` keeps the dev `分散型アプリケーション (dapp)` form; `ブロックヘッダー` etc. fine; English typo `Dankrad Fiest` in verkle-trees is mirrored.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 8.9/10
+Scope: 70 md pages + 20 JSON namespaces (incremental updates), changed lines only; sampled 7 md diffs and ~45 JSON keys, plus scripted sweeps (acronym parentheticals, brand names, tags, placeholders, Latin leftovers).
+
+Fixed (critical): `glossary.json:p2p-trading-definition` carried an extra `<a href="/glossary/#smart-contract">` not in English (removed); transliterated tool/brand names on changed md lines restored to Latin (Lodestar, Nethermind, Erigon, Reth, Geth, Besu, Slither, Echidna, Chainlink, Uniswap, MetaMask, Coinbase; 15 lines); `page-developers-tools-descriptions.json` アーベ/コインベース/メタマスク to Aave/Coinbase/MetaMask (4 values); `分散型金融 (DeFi)` over bare English `DeFi` (1 value); `Lighthouse (ライトハウス)` hybrid collapsed in rust.
+Open: roadmap/security list items switched from full-width `：` to `: `; `ベス`/`ゲス` etc. still katakana in 100+ untouched lines (tree convention conflicts with #113); `ERC-4626 vs ERC-7540` heading left English; mixed `<strong>`/`**` in dencun.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: none needed. Open: `ギリ` (colloquial) for 'Just enough'; caption `...をファイナライズ済みになります` is ungrammatical (should end `にします`); `bond` rendered as `ステーク`.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.4/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: Blob to ブロブ x3 (regression of PR 19357 fix), Starknet to スタークネット. Open: transfer トランスファー vs 送金 split in erc-721, claim as 請求, at stake as ステーク, ファイナライズ済み used as verb, devnet.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.0/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: placeholder rebinding in 5 JSON keys (validator-keys, peer-das caption/subnets, verkle), consensus client, fork choice, equivocation. Open: BLS key pair wording, colon style, head vs sentou.
+
 > **PR:** #18418 (intl/pending-dev)
 > **Date:** 2026-06-16
 > **Quality Score:** 9.6/10
@@ -190,3 +228,51 @@ Scope: 6 repaired developer tutorials (hello-world, mint/view/write NFT series, 
 **Notes:**
 
 - Warnings: double を at write-deploy:12; ナンス/ノンス and ガス・リミット/ガスリミット differ between prose and code comments.
+
+## PR #19803 (intl/pending-dev) -- 2026-11-16 -- Score 9.6/10
+Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-client-local-eth-testnet, how-to-use-echidna-to-test-smart-contracts), changed lines only. creating-a-wagmi-ui-for-your-contract was quarantined at the gate in all 24 locales (known-patterns #97). Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- None needed
+
+**Open / notes:**
+
+- `ディスカバリー` for discovery is glossary-literal but stiff; `ローカル・テストネット` vs `ローカルのテストネット` -- informational
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.6/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+
+**Open / notes:**
+
+- "remain high indefinitely" rendered as "infinitely high" (gas:32); API over-expanded (#80).
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: 58 markdown files (110 locales' worth were alt-only backfills) and 36 JSON namespaces, changed lines only. Glossary lookups clean (ブロブ, マークル証明, ペクトラ, シード・フレーズ, 委任).
+
+**Fixed in this branch:**
+
+- `deploying-your-first-smart-contract` headings reverted to English; restored (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated
+- `ethereum-for-web2-auth`: 76 code fences had lost their language tag; restored from English
+
+**Open / notes:**
+
+- `ethereum-for-web2-auth` code fences are stale vs English (`config.spUrl` vs `spPort`, 73 `code-fence-content` errors once the tags are back, `/sp/login` href); pre-existing, refreshes on the next full translation
+- `コンピュータ` (merkle-proofs) vs `コンピューター` elsewhere; `委任の実際の仕組み` for "What a delegation actually is" shifts meaning slightly (informational)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.7/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zero-knowledge-proofs cave story said `秘密の言葉` while the zk-proof-game diagram says `秘密の合言葉` (12 uses); unified on `合言葉`
+
+**Open / notes:**
+
+- `web-eras-description` says the answers differ per era; English literally says "the same answers" (ambiguous source); ja reading is the intended one, left as is

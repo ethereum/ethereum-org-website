@@ -25,11 +25,11 @@ Une fois que vous avez créé un compte Alchemy, vous pouvez générer une clé 
 
 1.  Accédez à la page « Create new app » (Créer une nouvelle application) dans votre tableau de bord Alchemy en sélectionnant « Select an app » (Sélectionner une application) dans la barre de navigation et en cliquant sur « Create new app »
 
-![Hello world create app](./hello-world-create-app.png)
+![Création de l'application Hello world](./hello-world-create-app.png)
 
 2. Nommez votre application « Hello World », proposez une brève description et choisissez un cas d'utilisation, par exemple « Infra & Tooling ». Ensuite, recherchez « Ethereum » et sélectionnez le réseau.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Vue de création de l'application Hello world](./create-app-view-hello-world.png)
 
 3. Cliquez sur « Next » (Suivant) pour continuer, puis sur « Create app » (Créer l'application) et c'est tout ! Votre application devrait apparaître dans le menu déroulant de la barre de navigation, avec une clé API disponible à copier.
 
@@ -41,7 +41,7 @@ Vous pouvez télécharger MetaMask et créer un compte Ethereum gratuitement [ic
 
 Si vous ne voyez pas Sepolia dans la liste, ouvrez le menu dans le coin supérieur droit, sélectionnez « Networks » (Réseaux) et activez « Show test networks » (Afficher les réseaux de test) au bas de la liste des réseaux (voir le [guide de MetaMask pour afficher les réseaux de test](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)). Sélectionnez ensuite « Sepolia » dans le menu de sélection du réseau.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![Exemple MetaMask Sepolia](./metamask-sepolia-example.png)
 
 ## Étape 4 : Ajouter de l'ether à partir d'un faucet {#step-4}
 
@@ -200,7 +200,7 @@ Créez un fichier `.env` dans le répertoire racine de notre projet, et ajoutez-
 - Suivez [ces instructions](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) pour exporter votre clé privée
 - Voir ci-dessous pour obtenir l'URL de l'API HTTP Alchemy
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Obtenir la clé API Alchemy](./get-alchemy-api-key.png)
 
 Copiez l'URL de l'API Alchemy
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 Si nous allons sur [Etherscan Sepolia](https://sepolia.etherscan.io/) et recherchons l'adresse de notre contrat, nous devrions pouvoir voir qu'il a été déployé avec succès. La transaction ressemblera à ceci :
 
-![etherscan contract](./etherscan-contract.png)
+![Contrat Etherscan](./etherscan-contract.png)
 
 L'adresse `From` (De) doit correspondre à l'adresse de votre compte MetaMask et l'adresse `To` (À) indiquera « Contract Creation » (Création de contrat), mais si nous cliquons sur la transaction, nous verrons l'adresse de notre contrat dans le champ `To` :
 
-![etherscan transaction](./etherscan-transaction.png)
+![Transaction Etherscan](./etherscan-transaction.png)
 
 Félicitations ! Vous venez de déployer un contrat intelligent sur la chaîne Ethereum 🎉
 

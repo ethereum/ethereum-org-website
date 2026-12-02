@@ -37,7 +37,7 @@ Você gostaria de enviar ETH para outra carteira?
 3. Insira o endereço de recebimento ou escaneie um código QR com sua câmera para não precisar escrever o endereço manualmente.
 4. Clique no botão "Enviar" na sua carteira (ou em uma alternativa com palavras semelhantes).
 
-![Send field for crypto address](./send.png)
+![Campo de envio para endereço cripto](./send.png)
 <br/>
 
 5. Muitos ativos, como DAI ou USDC, existem em várias redes. Ao transferir tokens cripto, certifique-se de que o destinatário esteja usando a mesma rede que você, pois eles não são intercambiáveis.
@@ -52,14 +52,14 @@ Seu endereço será o mesmo em todos os projetos Ethereum. Você não precisa se
 2. Se a página inicial do projeto for apenas uma descrição estática do projeto, você deve conseguir clicar em um botão "Abrir o aplicativo" no menu, que o levará ao aplicativo da web real.
 3. Quando estiver no aplicativo, clique em "Conectar".
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Botão que permite ao usuário se conectar ao site com uma carteira](./connect1.png)
 
 4. Selecione sua carteira na lista de opções fornecida. Se você não conseguir ver sua carteira, ela pode estar oculta na opção "WalletConnect".
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Selecionando de uma lista de carteiras para se conectar](./connect2.png)
 
 5. Confirme a solicitação de assinatura na sua carteira para estabelecer a conexão. **Assinar esta mensagem não deve exigir o gasto de nenhum ETH**.
-6. É isso! Comece a usar o aplicativo. Você pode encontrar alguns projetos interessantes em nossa [página de aplicativos descentralizados (dapps)](/apps/#explore).
+6. É isso! Comece a usar o aplicativo. Você pode encontrar alguns projetos interessantes em nossa [página de aplicativos descentralizados (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

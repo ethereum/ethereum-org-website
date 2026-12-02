@@ -9,7 +9,7 @@ sidebarDepth: 3
 
 Seiring bertambahnya jumlah orang yang menggunakan [Ethereum](/), rantai blok telah mencapai batasan kapasitas tertentu. Hal ini telah meningkatkan biaya penggunaan jaringan, menciptakan kebutuhan akan "solusi penskalaan". Ada berbagai solusi yang sedang diteliti, diuji, dan diimplementasikan yang mengambil pendekatan berbeda untuk mencapai tujuan yang serupa.
 
-Tujuan utama dari skalabilitas adalah untuk meningkatkan kecepatan transaksi (finalitas yang lebih cepat) dan laju pemrosesan transaksi (jumlah transaksi per detik yang lebih tinggi) tanpa mengorbankan desentralisasi atau keamanan. Pada rantai blok Ethereum lapisan 1 (l1), permintaan yang tinggi menyebabkan transaksi menjadi lebih lambat dan [harga gas](/developers/docs/gas/) yang tidak masuk akal. Meningkatkan kapasitas jaringan dalam hal kecepatan dan laju pemrosesan adalah hal yang mendasar untuk adopsi massal dan bermakna dari Ethereum.
+Tujuan utama dari skalabilitas adalah untuk meningkatkan kecepatan transaksi (finalitas yang lebih cepat) dan laju pemrosesan transaksi (jumlah transaksi per detik yang lebih tinggi) tanpa mengorbankan desentralisasi atau keamanan. Pada rantai blok Ethereum lapisan 1 (L1), permintaan yang tinggi menyebabkan transaksi menjadi lebih lambat dan [harga gas](/developers/docs/gas/) yang tidak masuk akal. Meningkatkan kapasitas jaringan dalam hal kecepatan dan laju pemrosesan adalah hal yang mendasar untuk adopsi massal dan bermakna dari Ethereum.
 
 Meskipun kecepatan dan laju pemrosesan itu penting, sangat penting bahwa solusi penskalaan yang memungkinkan tujuan ini tetap terdesentralisasi dan aman. Menjaga hambatan masuk tetap rendah bagi operator node sangat penting dalam mencegah perkembangan menuju daya komputasi yang terpusat dan tidak aman.
 
@@ -21,7 +21,7 @@ Anda harus memiliki pemahaman yang baik tentang semua topik dasar. Mengimplement
 
 ## Penskalaan onchain {#onchain-scaling}
 
-Penskalaan onchain mewajibkan perubahan pada protokol Ethereum ([Mainnet](/glossary/#mainnet) lapisan 1). Untuk waktu yang lama, melakukan sharding pada rantai blok diharapkan dapat menskalakan Ethereum. Hal ini akan melibatkan pemisahan rantai blok menjadi bagian-bagian terpisah (shard) untuk diverifikasi oleh subset validator. Namun, penskalaan dengan rollup lapisan 2 (l2) telah mengambil alih sebagai teknik penskalaan utama. Hal ini didukung oleh penambahan bentuk data baru yang lebih murah yang dilampirkan pada blok Ethereum yang dirancang khusus untuk membuat rollup menjadi murah bagi pengguna.
+Penskalaan onchain mewajibkan perubahan pada protokol Ethereum ([Mainnet](/glossary/#mainnet) lapisan 1). Untuk waktu yang lama, melakukan sharding pada rantai blok diharapkan dapat menskalakan Ethereum. Hal ini akan melibatkan pemisahan rantai blok menjadi bagian-bagian terpisah (shard) untuk diverifikasi oleh subset validator. Namun, penskalaan dengan rollup lapisan 2 (L2) telah mengambil alih sebagai teknik penskalaan utama. Hal ini didukung oleh penambahan bentuk data baru yang lebih murah yang dilampirkan pada blok Ethereum yang dirancang khusus untuk membuat rollup menjadi murah bagi pengguna.
 
 ### Sharding {#sharding}
 
@@ -100,14 +100,14 @@ _Perhatikan bahwa penjelasan dalam video menggunakan istilah "Lapisan 2" untuk m
 ## Bacaan lebih lanjut {#further-reading}
 
 - [Peta jalan Ethereum yang berpusat pada rollup](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698) _Vitalik Buterin_
-- [Analitik terkini tentang solusi penskalaan Lapisan 2 untuk Ethereum](https://www.l2beat.com/)
+- [Analitik terkini tentang solusi penskalaan Lapisan 2 untuk Ethereum](https://ethbeat.org/)
 - [Mengevaluasi Solusi Penskalaan lapisan 2 Ethereum: Kerangka Kerja Perbandingan](https://medium.com/matter-labs/evaluating-ethereum-l2-scaling-solutions-a-comparison-framework-b6b2f410f955)
 - [Panduan Tidak Lengkap tentang Rollup](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
 - [ZK-Rollup yang Didukung Ethereum: Penakluk Dunia](https://hackmd.io/@canti/rkUT0BD8K)
 - [Optimistic Rollup vs ZK Rollup](https://limechain.tech/blog/optimistic-rollups-vs-zk-rollups/)
 - [Mengapa rollup + shard data adalah satu-satunya solusi berkelanjutan untuk skalabilitas tinggi](https://polynya.medium.com/why-rollups-data-shards-are-the-only-sustainable-solution-for-high-scalability-c9aabd6fbb48)
 - [Lapisan 3 seperti apa yang masuk akal?](https://vitalik.eth.limo/general/2022/09/17/layer_3.html)
-- [Ketersediaan Data Atau: Bagaimana Rollup Belajar Berhenti Khawatir dan Mencintai Ethereum](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Ketersediaan Data Atau: Bagaimana Rollup Belajar Berhenti Khawatir dan Mencintai Ethereum](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [Panduan Praktis untuk Rollup Ethereum](https://web.archive.org/web/20241108192208/https://research.2077.xyz/the-practical-guide-to-ethereum-rollups)
 
 _Tahu tentang sumber daya komunitas yang membantu Anda? Edit halaman ini dan tambahkan!_

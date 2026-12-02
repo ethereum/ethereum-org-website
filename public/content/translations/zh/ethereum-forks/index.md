@@ -90,7 +90,7 @@ authors: ["尼克索"]
 
 <NetworkUpgradeSummary name="pectra" />
 
-布拉格-Electra (“佩克特拉”) 升级包含了几项对以太坊协议的改进，旨在提升所有用户、二层网络 (l2)、质押者和节点运营商的体验。
+布拉格-Electra (“佩克特拉”) 升级包含了几项对以太坊协议的改进，旨在提升所有用户、二层网络 (L2)、质押者和节点运营商的体验。
 
 质押功能得到了升级，引入了复利验证者账户，并通过使用执行提款地址改善了对质押资金的控制。EIP-7251 将单个验证者的最大有效余额增加到 2048，从而提高了质押者的资金效率。EIP-7002 允许执行账户安全地触发验证者操作，包括退出或提取部分资金，这改善了 ETH 质押者的体验，同时有助于加强节点运营商的问责制。
 
@@ -142,7 +142,7 @@ authors: ["尼克索"]
 
 坎昆升级包含了一系列对以太坊_执行_的改进，旨在提高可扩展性，并与德内布 (Deneb) 共识升级协同进行。
 
-值得注意的是，这包括 EIP-4844，即 **Proto-Danksharding**，它显著降低了二层网络 (l2) 汇总的数据存储成本。这是通过引入数据“斑点”来实现的，它允许汇总在短时间内将数据发布到主网。这为二层网络 (l2) 汇总的用户带来了显著降低的交易费。
+值得注意的是，这包括 EIP-4844，即 **Proto-Danksharding**，它显著降低了二层网络 (L2) 汇总的数据存储成本。这是通过引入数据“斑点”来实现的，它允许汇总在短时间内将数据发布到主网。这为二层网络 (L2) 汇总的用户带来了显著降低的交易费。
 
 <ExpandableCard title="坎昆 EIP" contentPreview="此次升级中包含的官方改进。">
 
@@ -157,10 +157,10 @@ authors: ["尼克索"]
 
 </ExpandableCard>
 
-- [二层网络 (l2) 汇总](/layer-2/)
+- [二层网络 (L2) 汇总](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [丹克分片](/roadmap/danksharding/)
-- [阅读坎昆升级规范](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [阅读坎昆升级规范](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### 德内布摘要 {#deneb-summary}
 
@@ -209,7 +209,7 @@ EIP-7514 通过将验证者加入网络的“流转”率限制为每个时段�
 
 </ExpandableCard>
 
-- [阅读上海升级规范](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [阅读上海升级规范](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella 升级摘要 {#capella-summary}
 
@@ -234,7 +234,7 @@ Capella 升级是共识层（信标链）的第三次重大升级，并启用了
 
 巴黎升级是由工作量证明 (PoW) 区块链超过 58750000000000000000000 的[终端总难度](/glossary/#terminal-total-difficulty)触发的。这发生在 2022 年 9 月 15 日的第 15537393 个区块，并在下一个区块触发了巴黎升级。巴黎升级是[合并](/roadmap/merge/)过渡——其主要特点是关闭[PoW](/developers/docs/consensus-mechanisms/pow)挖矿算法及相关的共识逻辑，并转而开启[权益证明 (PoS)](/developers/docs/consensus-mechanisms/pos)。巴黎升级本身是对[执行客户端](/developers/docs/nodes-and-clients/#execution-clients)的升级（相当于共识层上的 Bellatrix 升级），使它们能够接收来自其连接的[共识客户端](/developers/docs/nodes-and-clients/#consensus-clients)的指令。这需要激活一组新的内部 API 方法，统称为[引擎 API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)。这可以说是自[霍姆斯特德](#homestead)以来以太坊历史上最重要的升级！
 
-- [阅读巴黎升级规范](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [阅读巴黎升级规范](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="巴黎 EIP" contentPreview="此次升级中包含的官方改进。">
 
@@ -326,7 +326,7 @@ Bellatrix 升级是[信标链](/roadmap/beacon-chain)的第二次计划升级，
 
 #### 摘要 {#london-summary}
 
-伦敦升级引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易费市场，并改变了 Gas 退款的处理方式以及[冰河时代](/glossary/#ice-age)的时间表。
+伦敦升级引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易费市场，并改变了 Gas 退款的处理方式以及[冰河时代](/glossary/#difficulty-bomb)的时间表。
 
 #### 什么是伦敦升级 / EIP-1559？ {#eip-1559}
 
@@ -342,7 +342,7 @@ Bellatrix 升级是[信标链](/roadmap/beacon-chain)的第二次计划升级，
 
 本视频解释了 EIP-1559 及其带来的好处：[EIP-1559 详解](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [您是去中心化应用 (dapp) 开发者吗？请务必升级您的库和工具。](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [您是去中心化应用 (dapp) 开发者吗？请务必升级您的库和工具。](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [阅读以太坊基金会公告](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [阅读 Ethereum Cat Herders 的解释文章](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -451,7 +451,7 @@ Bellatrix 升级是[信标链](/roadmap/beacon-chain)的第二次计划升级，
 
 - 优化了 [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine) 中某些操作的 [Gas](/glossary/#gas) 成本。
 - 提高了抵御拒绝服务攻击的能力。
-- 使基于 SNARKs 和 STARKs 的[二层网络 (l2) 扩容](/developers/docs/scaling/#layer-2-scaling)解决方案性能更高。
+- 使基于 SNARKs 和 STARKs 的[二层网络 (L2) 扩容](/developers/docs/scaling/#layer-2-scaling)解决方案性能更高。
 - 实现了以太坊和 Zcash 之间的互操作性。
 - 允许合约引入更具创意的功能。
 
@@ -464,7 +464,7 @@ Bellatrix 升级是[信标链](/roadmap/beacon-chain)的第二次计划升级，
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>更便宜的密码学操作以改善 [Gas](/glossary/#gas) 成本。</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em>通过添加 <code>CHAINID</code> [操作码](/developers/docs/ethereum-stack/#ethereum-virtual-machine)来保护以太坊免受重放攻击。</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>根据消耗量优化操作码的 Gas 价格。</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>降低调用数据的成本，以允许区块中包含更多数据——有利于[二层网络 (l2) 扩容](/developers/docs/scaling/#layer-2-scaling)。</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>降低调用数据的成本，以允许区块中包含更多数据——有利于[二层网络 (L2) 扩容](/developers/docs/scaling/#layer-2-scaling)。</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>其他操作码 Gas 价格的变更。</em></li>
 </ul>
 
@@ -513,7 +513,7 @@ Bellatrix 升级是[信标链](/roadmap/beacon-chain)的第二次计划升级，
 - 将区块[挖矿](/developers/docs/consensus-mechanisms/pow/mining/)奖励从 5 个 ETH 减少到 3 个 ETH。
 - 将[难度炸弹](/glossary/#difficulty-bomb)推迟了一年。
 - 增加了对其他合约进行不改变状态的调用的能力。
-- 添加了某些密码学方法以支持[二层网络 (l2) 扩容](/developers/docs/scaling/#layer-2-scaling)。
+- 添加了某些密码学方法以支持[二层网络 (L2) 扩容](/developers/docs/scaling/#layer-2-scaling)。
 
 [阅读以太坊基金会公告](https://blog.ethereum.org/2017/10/12/byzantium-hf-announcement)
 

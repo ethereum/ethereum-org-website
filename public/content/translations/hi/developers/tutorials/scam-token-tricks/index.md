@@ -88,7 +88,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### नकली `_transfer` फ़ंक्शन {#the-fake-transfer-function}
 
-वास्तविक ट्रांसफर को [एक आंतरिक `_transfer` फ़ंक्शन](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) का उपयोग करके करना मानक (standard) है।
+वास्तविक ट्रांसफर को [एक आंतरिक `_transfer` फ़ंक्शन](/developers/tutorials/erc20-annotated-code/#transfer) का उपयोग करके करना मानक (standard) है।
 
 `wARB` में यह फ़ंक्शन लगभग वैध दिखता है:
 
@@ -240,7 +240,7 @@ ERC-20 अनुबंधों में व्यय सीमा (allowances)
 
 #### `mount` फ़ंक्शन {#the-mount-function}
 
-हालाँकि यह [मानक](https://eips.ethereum.org/EIPS/eip-20) में निर्दिष्ट नहीं है, आम तौर पर नए टोकन बनाने वाले फ़ंक्शन को [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) कहा जाता है।
+हालाँकि यह [मानक](https://eips.ethereum.org/EIPS/eip-20) में निर्दिष्ट नहीं है, आम तौर पर नए टोकन बनाने वाले फ़ंक्शन को [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) कहा जाता है।
 
 यदि हम `wARB` कंस्ट्रक्टर में देखें, तो हम पाते हैं कि किसी कारण से टाइम मिंट फ़ंक्शन का नाम बदलकर `mount` कर दिया गया है, और दक्षता के लिए पूरी राशि के लिए एक बार कॉल करने के बजाय, इसे प्रारंभिक आपूर्ति के पाँचवें हिस्से के साथ पाँच बार कॉल किया गया है।
 

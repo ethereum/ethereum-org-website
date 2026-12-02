@@ -16,7 +16,14 @@
 
 import { escapeHeadingIds } from "../../../lib/md/escapeHeadingIds"
 
-import { type Finding, verifyJson, verifyMarkdown } from "./verify-structure"
+import { RunFuseExceededError } from "./llm/cost-meter"
+import {
+  fenceIdentities,
+  type Finding,
+  headingCount,
+  verifyJson,
+  verifyMarkdown,
+} from "./verify-structure"
 
 export interface GateInput {
   destPath: string
@@ -27,6 +34,8 @@ export interface GateInput {
   output: string
   /** The locale file being replaced; absent for a first translation */
   baseline?: string
+  /** The English `baseline` was translated from (its manifest's commit) */
+  baselineEnglish?: string
   mode: "incremental" | "full"
 }
 
@@ -49,26 +58,63 @@ const countBy = (fs: Finding[]) => {
  * Structural findings the output introduces. Incremental: a finding counts only
  * if the baseline did not already have it and the check's error count grew.
  * Full: every error counts.
+ *
+ * Fences and the heading count are judged against the baseline's own English
+ * (`baselineEnglish`) instead: against current English a fence that merely
+ * trails an English edit looks like an old defect, so stale code would pass,
+ * and English adding or deleting fences and sections renumbers a defect the
+ * locale already had without making it new. A fence whose code English has
+ * elsewhere is out of place, not wrong (subsections English reordered).
  */
 export function structuralRegressions(input: GateInput): string[] {
   const verify = input.fileType === "json" ? verifyJson : verifyMarkdown
-  const after = verify(input.english, input.output, input.destPath).filter(
-    (f) => f.severity === "error"
-  )
+  const errors = (english: string, output: string) =>
+    verify(english, output, input.destPath).filter(
+      (f) => f.severity === "error"
+    )
+  const after = errors(input.english, input.output)
   if (input.mode === "full" || input.baseline === undefined) {
     return after.map(identity)
   }
-  const before = verify(input.english, input.baseline, input.destPath).filter(
-    (f) => f.severity === "error"
-  )
+  const own = input.baselineEnglish ?? input.english
+
+  // Fences English-B has somewhere: right code, only out of place
+  const englishFences = new Set(fenceIdentities(input.english))
+  // Baseline fences no fence of its own English matches (tag and code)
+  const broken = new Map<string, number>()
+  for (const id of fenceIdentities(input.baseline))
+    broken.set(id, (broken.get(id) ?? 0) + 1)
+  for (const id of fenceIdentities(own))
+    if (broken.get(id)) broken.set(id, (broken.get(id) ?? 0) - 1)
+
+  // A locale short of (or over) its own English by n headings may stay so
+  const gap = (english: string, locale: string) =>
+    headingCount(english) - headingCount(locale)
+  const ownGap = gap(own, input.baseline)
+  const outGap = gap(input.english, input.output)
+  const knownGap =
+    Math.sign(outGap) === Math.sign(ownGap) &&
+    Math.abs(outGap) <= Math.abs(ownGap)
+
+  const positional = (f: Finding) => !f.key && f.check !== "heading-count"
+  const before = errors(input.english, input.baseline).filter(positional)
   const known = new Set(before.map(identity))
   const beforeCounts = countBy(before)
-  const afterCounts = countBy(after)
+  const afterCounts = countBy(after.filter(positional))
   return after
-    .filter((f) => !known.has(identity(f)))
-    .filter(
-      (f) => (afterCounts.get(f.check) ?? 0) > (beforeCounts.get(f.check) ?? 0)
-    )
+    .filter((f) => {
+      if (f.key) {
+        if (englishFences.has(f.key)) return false
+        const left = broken.get(f.key) ?? 0
+        if (left > 0) broken.set(f.key, left - 1)
+        return left === 0
+      }
+      if (f.check === "heading-count") return !knownGap
+      return (
+        !known.has(identity(f)) &&
+        (afterCounts.get(f.check) ?? 0) > (beforeCounts.get(f.check) ?? 0)
+      )
+    })
     .map(identity)
 }
 
@@ -193,6 +239,103 @@ export async function runGates(input: GateInput): Promise<GateResult> {
   }
 
   return { ok: failures.length === 0, failures }
+}
+
+/** JSON checks whose finding names one message and nothing outside it. */
+const PER_KEY_CHECKS =
+  "json-placeholder|json-plural-placeholder|json-plural-branch|json-icu-parse|json-tag|json-tag-unbalanced|placeholder-residue"
+const PER_KEY_RE = new RegExp(`^structure (?:${PER_KEY_CHECKS}): ([^\\s:]+)`)
+
+/**
+ * The JSON keys a failed gate names, when every failure is confined to one
+ * message: re-requesting those keys alone can pass the file, where failing it
+ * would discard the whole translation (run 46553443032 lost ~$7 to one key).
+ * Null when any failure is file-level.
+ */
+export function rerequestableKeys(failures: string[]): string[] | null {
+  const keys = new Set<string>()
+  for (const f of failures) {
+    const key = f.match(PER_KEY_RE)?.[1]
+    if (!key) return null
+    keys.add(key)
+  }
+  return keys.size ? [...keys] : null
+}
+
+/** The English messages for `keys`, as a JSON document; null when none exist. */
+export function englishSubset(english: string, keys: string[]): string | null {
+  const en = JSON.parse(english) as Record<string, unknown>
+  const found = keys.filter((k) => typeof en[k] === "string")
+  if (!found.length) return null
+  return JSON.stringify(
+    Object.fromEntries(found.map((k) => [k, en[k]])),
+    null,
+    2
+  )
+}
+
+/** `output` with each of `keys` that `fresh` translated replaced by it. */
+export function mergeKeys(
+  output: string,
+  fresh: string,
+  keys: string[]
+): string {
+  const merged = JSON.parse(output) as Record<string, unknown>
+  const values = JSON.parse(fresh) as Record<string, unknown>
+  for (const k of keys) if (typeof values[k] === "string") merged[k] = values[k]
+  return JSON.stringify(merged, null, 2)
+}
+
+type Tokens = { input: number; output: number }
+
+/**
+ * Sanitize and gate `content`; a JSON file the gate rejects only on per-key
+ * findings gets those keys translated again once and is gated again. Throws
+ * GateError with the gate's findings when the bytes must not be committed; a
+ * failed re-request reports those same findings, except a cost-guard abort.
+ */
+export async function gateWithRerequest(opts: {
+  destPath: string
+  fileType: "markdown" | "json"
+  english: string
+  content: string
+  sanitize: (text: string) => Promise<string>
+  gate: (text: string) => Promise<GateResult>
+  /** Translate a JSON document of English messages; null when no LLM is available */
+  translate:
+    | ((json: string) => Promise<{ content: string; tokens: Tokens }>)
+    | null
+  onRerequest?: (keys: string[]) => void
+  onRerequestError?: (message: string) => void
+}): Promise<{ content: string; tokens: Tokens }> {
+  const tokens = { input: 0, output: 0 }
+  let content = await opts.sanitize(opts.content)
+  let result = await opts.gate(content)
+  const keys =
+    !result.ok && opts.fileType === "json"
+      ? rerequestableKeys(result.failures)
+      : null
+  const subset = keys && englishSubset(opts.english, keys)
+  if (keys && subset && opts.translate) {
+    opts.onRerequest?.(keys)
+    const failures = result.failures
+    try {
+      const fresh = await opts.translate(subset)
+      tokens.input += fresh.tokens.input
+      tokens.output += fresh.tokens.output
+      content = await opts.sanitize(mergeKeys(content, fresh.content, keys))
+      result = await opts.gate(content)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      if (err instanceof RunFuseExceededError || /\[cost-guard\]/.test(message))
+        throw err
+      // Kept out of the error so the pair is classed by what the gate found
+      opts.onRerequestError?.(message)
+      throw new GateError(opts.destPath, failures)
+    }
+  }
+  if (!result.ok) throw new GateError(opts.destPath, result.failures)
+  return { content, tokens }
 }
 
 /** Error thrown by tasks when a gate fails; classified for quarantine. */

@@ -30,7 +30,7 @@ L'interfaccia utente (UI) contiene generalmente tre elementi:
 2. Pulsante
 3. Pannello dei dettagli
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![UI generica di un DEX, che mostra i tre elementi principali](./1.png)
 
 
 ## Variazioni {#variations}
@@ -49,13 +49,13 @@ Questo è il riquadro in cui scegli effettivamente quale token vuoi scambiare (s
 
 I DEX in genere mostrano dettagli aggiuntivi in una riga sopra e una riga sotto, sebbene questo possa essere configurato diversamente.
 
-![Input row, with a details row above and below](./2.png)
+![Riga di input, con una riga di dettagli sopra e sotto](./2.png)
 
 ## Variazioni {#variations2}
 
 Qui sono mostrate due variazioni dell'interfaccia utente; una senza alcun bordo, creando un design molto aperto, e una in cui la riga di input ha un bordo, creando un focus su quell'elemento.
 
-![Two UI variations of the main form](./3.png)
+![Due variazioni dell'interfaccia utente del modulo principale](./3.png)
 
 Questa struttura di base consente di mostrare **quattro informazioni chiave** nel design: una in ogni angolo. Se c'è solo una riga superiore/inferiore, allora ci sono solo due posti.
 
@@ -78,7 +78,7 @@ Dettagli extra possono essere mostrati sotto il modulo principale. Poiché quest
 - mantenerlo il più minimale possibile, oppure;
 - nasconderlo in un pannello a fisarmonica
 
-![Details shown in the corners of that main form](./4.png)
+![Dettagli mostrati negli angoli di quel modulo principale](./4.png)
 
 ## Informazioni extra da includere {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ L'"impatto sul prezzo" è spesso mostrato tra parentesi accanto all'equivalente 
 
 A molti utenti (specialmente quelli che effettuano lo swap di piccoli importi) non importerà di questi dettagli; inseriranno semplicemente un numero e premeranno swap.
 
-![Some details show the same thing](./5.png)
+![Alcuni dettagli mostrano la stessa cosa](./5.png)
 
 Esattamente quali dettagli vengono mostrati dipenderà dal tuo pubblico e dall'atmosfera che vuoi che l'app abbia.
 
 Se includi la tolleranza allo slittamento nel pannello dei dettagli, dovresti anche renderla modificabile direttamente da qui. Questo è un buon esempio di "acceleratore"; un trucco di UX pulito che può velocizzare i flussi degli utenti esperti, senza influire sull'usabilità generale dell'app.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Lo slittamento può essere controllato dal pannello dei dettagli](./6.png)
 
 È una buona idea pensare attentamente non solo a una singola informazione su una schermata, ma all'intero flusso:
 Inserimento dei numeri nel Modulo Principale → Scansione dei Dettagli → Clic sulla Schermata di Anteprima (se hai una schermata di anteprima). 
@@ -147,17 +147,17 @@ Il kit Figma incluso contiene componenti vuoti, contornati e riempiti.
 
 Dai un'occhiata agli esempi seguenti per vedere i diversi modi in cui puoi mettere tutto insieme:
 
-![3 rows in a filled style](./7.png)
+![3 righe in uno stile riempito](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 righe in uno stile contornato](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 righe in uno stile vuoto](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 righe in uno stile contornato, con un pannello dei dettagli](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 righe con la riga di input in uno stile contornato](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 righe in uno stile riempito](./12.png)
 
 ## Ma da che parte dovrebbe andare il token? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ La convenzione finanziaria tradizionalmente mette il simbolo della valuta prima 
 
 Per l'utente generico, specialmente per chi legge da sinistra a destra, dall'alto verso il basso, il token a destra probabilmente sembra più naturale.
 
-![A UI with tokens on the left](./13.png)
+![Un'interfaccia utente con i token a sinistra](./13.png)
 
 Mettere il token a sinistra e tutti i numeri a destra sembra piacevolmente simmetrico, il che è un vantaggio, ma c'è un altro svantaggio in questo layout.
 
@@ -181,9 +181,9 @@ In definitiva, ci sono pro e contro per entrambe le opzioni, ma è interessante 
 
 Non avere un pulsante separato per Approvare. Inoltre, non avere un clic separato per Approvare. L'utente vuole effettuare lo Swap, quindi scrivi semplicemente "swap" sul pulsante e avvia l'approvazione come primo passaggio. Un modale può mostrare i progressi con uno stepper o una semplice notifica "tx 1 di 2 - approvazione in corso".
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Un'interfaccia utente con pulsanti separati per approvare e per lo swap](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Un'interfaccia utente con un pulsante che dice approvare](./15.png)
 
 ### Pulsante come aiuto contestuale {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Se l'azione principale - SWAP - non è disponibile a causa di un errore, il moti
 
 Il pulsante può anche essere **mappato all'azione** che deve essere eseguita. Ad esempio, se l'utente non può effettuare lo swap perché si trova sulla rete sbagliata, il pulsante dovrebbe dire "passa a Ethereum" e, quando l'utente fa clic sul pulsante, dovrebbe cambiare la rete in Ethereum. Questo accelera notevolmente il flusso dell'utente.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Azioni chiave avviate dalla CTA principale](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Messaggio di errore mostrato all'interno della CTA principale](./17.png)
 
 ## Costruisci il tuo con questo file Figma {#build-your-own-with-this-figma-file}
 

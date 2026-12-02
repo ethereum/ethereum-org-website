@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Cách sử dụng Slither {#how-to-use-slither}
@@ -22,35 +22,51 @@ Mục đích của hướng dẫn này là chỉ ra cách sử dụng Slither đ
 
 ## Cài đặt {#installation}
 
-Slither yêu cầu Python >= 3.6. Nó có thể được cài đặt thông qua pip hoặc sử dụng Docker.
+Slither yêu cầu Python 3.10 trở lên. Nó có thể được cài đặt bằng [uv](https://github.com/astral-sh/uv), bằng pip bên trong một môi trường ảo, hoặc sử dụng Docker.
 
-Cài đặt Slither qua pip:
+Cài đặt Slither thông qua uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Cài đặt Slither qua Docker:
+Cài đặt Slither thông qua pip, bên trong một môi trường ảo:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_Lệnh cuối cùng chạy eth-security-toolbox trong một Docker có quyền truy cập vào thư mục hiện tại của bạn. Bạn có thể thay đổi các tệp từ máy chủ của mình và chạy các công cụ trên các tệp từ Docker_
+Trừ khi dự án của bạn sử dụng một [framework biên dịch được hỗ trợ](https://github.com/crytic/crytic-compile) như Foundry hoặc Hardhat, Slither cần trình biên dịch Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) cho phép bạn cài đặt và chuyển đổi giữa các phiên bản trình biên dịch. Lệnh cài đặt pip ở trên đã bao gồm nó trong môi trường ảo; với uv, hãy cài đặt nó bằng `uv tool install solc-select`. Chọn phiên bản mà các hợp đồng của bạn sử dụng, ví dụ:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+Cài đặt Slither thông qua Docker:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_Lệnh cuối cùng chạy [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) trong một Docker có quyền truy cập vào thư mục hiện tại của bạn. Bạn có thể thay đổi các tệp từ máy chủ của mình và chạy các công cụ trên các tệp từ Docker_
 
 Bên trong Docker, chạy:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Hình ảnh (image) đi kèm với một số phiên bản `solc` được cài đặt sẵn. Sử dụng `solc-select versions` để liệt kê chúng, và `solc-select install` cùng `solc-select use` như được hiển thị ở trên để thay đổi phiên bản.
 
 ### Chạy một tập lệnh {#running-a-script}
 
 Để chạy một tập lệnh Python với Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
@@ -58,13 +74,11 @@ python3 script.py
 
 **Dòng lệnh so với các tập lệnh do người dùng định nghĩa.** Slither đi kèm với một tập hợp các bộ phát hiện được xác định trước để tìm ra nhiều lỗi phổ biến. Việc gọi Slither từ dòng lệnh sẽ chạy tất cả các bộ phát hiện, không cần kiến thức chi tiết về phân tích tĩnh:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Ngoài các bộ phát hiện, Slither có khả năng đánh giá mã thông qua các [trình in (printers)](https://github.com/crytic/slither#printers) và [công cụ](https://github.com/crytic/slither#tools) của nó.
-
-Sử dụng [crytic.io](https://github.com/crytic) để có quyền truy cập vào các bộ phát hiện riêng tư và tích hợp GitHub.
+Ngoài các bộ phát hiện, Slither còn có khả năng đánh giá mã thông qua các [trình in (printers)](https://github.com/crytic/slither#printers) và [công cụ (tools)](https://github.com/crytic/slither#tools) của nó.
 
 ## Phân tích tĩnh {#static-analysis}
 
@@ -86,7 +100,7 @@ Trái ngược với phân tích động, vốn suy luận về một đường 
 
 AST được sử dụng mỗi khi trình biên dịch phân tích cú pháp mã. Nó có lẽ là cấu trúc cơ bản nhất mà trên đó phân tích tĩnh có thể được thực hiện.
 
-Tóm lại, AST là một cây có cấu trúc trong đó, thông thường, mỗi lá chứa một biến hoặc một hằng số và các nút bên trong là các toán hạng hoặc các phép toán luồng điều khiển. Hãy xem xét đoạn mã sau:
+Nói một cách ngắn gọn, AST là một cây có cấu trúc, trong đó thông thường, mỗi lá chứa một biến hoặc một hằng số và các nút bên trong là các toán hạng hoặc các phép toán luồng điều khiển. Hãy xem xét đoạn mã sau:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -113,6 +127,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # Phải được thiết lập trước super().__init__(), hàm sẽ duyệt qua biểu thức
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression là biểu thức cần được kiểm tra
+visitor = HasAddition(expression) # expression là biểu thức cần kiểm tra
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,17 +190,17 @@ Một ví dụ về việc sử dụng phụ thuộc dữ liệu có thể đư�
 
 #### Tính toán điểm cố định (Fixed-point computation) {#fixed-point-computation-2}
 
-Nếu phân tích của bạn điều hướng qua CFG và đi theo các cạnh, bạn có khả năng sẽ thấy các nút đã được truy cập. Ví dụ, nếu một vòng lặp được trình bày như hình dưới đây:
+Nếu phân tích của bạn điều hướng qua CFG và đi theo các cạnh, bạn có khả năng sẽ thấy các nút đã được truy cập. Ví dụ, nếu một vòng lặp được trình bày như dưới đây:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
 Phân tích của bạn sẽ cần biết khi nào nên dừng lại. Có hai chiến lược chính ở đây: (1) lặp lại trên mỗi nút một số lần hữu hạn, (2) tính toán một cái gọi là _điểm cố định (fixpoint)_. Một điểm cố định về cơ bản có nghĩa là việc phân tích nút này không cung cấp thêm bất kỳ thông tin có ý nghĩa nào.
 
-Một ví dụ về điểm cố định được sử dụng có thể được tìm thấy trong các bộ phát hiện tái xâm nhập: Slither khám phá các nút và tìm kiếm các lệnh gọi bên ngoài, ghi và đọc vào bộ nhớ. Khi nó đã đạt đến một điểm cố định ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), nó dừng việc khám phá và phân tích các kết quả để xem liệu có sự tái xâm nhập hay không, thông qua các mẫu tái xâm nhập khác nhau ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Một ví dụ về việc sử dụng điểm cố định có thể được tìm thấy trong các bộ phát hiện tái xâm nhập: Slither khám phá các nút và tìm kiếm các lệnh gọi bên ngoài, ghi và đọc vào bộ lưu trữ. Khi nó đã đạt đến một điểm cố định ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), nó sẽ dừng việc khám phá và phân tích các kết quả để xem liệu có sự tái xâm nhập hay không, thông qua các mẫu tái xâm nhập khác nhau ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
 Việc viết các phân tích sử dụng tính toán điểm cố định hiệu quả đòi hỏi sự hiểu biết tốt về cách phân tích truyền bá thông tin của nó.
 
@@ -209,7 +228,7 @@ Một đối tượng `Slither` có:
 
 - `contracts (list(Contract)`: danh sách các hợp đồng
 - `contracts_derived (list(Contract)`: danh sách các hợp đồng không được kế thừa bởi một hợp đồng khác (tập con của các hợp đồng)
-- `get_contract_from_name (str)`: Trả về một hợp đồng từ tên của nó
+- `get_contract_from_name (str)`: Trả về một danh sách các hợp đồng có tên đó (sử dụng `[0]` cho hợp đồng đầu tiên)
 
 Một đối tượng `Contract` có:
 
@@ -218,14 +237,14 @@ Một đối tượng `Contract` có:
 - `modifiers (list(Modifier))`: Danh sách các hàm
 - `all_functions_called (list(Function/Modifier))`: Danh sách tất cả các hàm nội bộ có thể truy cập được bởi hợp đồng
 - `inheritance (list(Contract))`: Danh sách các hợp đồng được kế thừa
-- `get_function_from_signature (str)`: Trả về một Hàm từ chữ ký của nó
+- `get_function_from_signature (str)`: Trả về một Hàm (Function) từ chữ ký của nó
 - `get_modifier_from_signature (str)`: Trả về một Modifier từ chữ ký của nó
 - `get_state_variable_from_name (str)`: Trả về một Biến trạng thái (StateVariable) từ tên của nó
 
 Một đối tượng `Function` hoặc `Modifier` có:
 
 - `name (str)`: Tên của hàm
-- `contract (contract)`: hợp đồng nơi hàm được khai báo
+- `contract (contract)`: Hợp đồng nơi hàm được khai báo
 - `nodes (list(Node))`: Danh sách các nút cấu thành CFG của hàm/modifier
 - `entry_point (Node)`: Điểm vào của CFG
 - `variables_read (list(Variable))`: Danh sách các biến được đọc

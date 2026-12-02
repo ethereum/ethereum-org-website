@@ -25,7 +25,7 @@ _작성된 지 수년이 지났지만, 아래의 원본 백서는 [이더리움]
 
 ### 상태 전환 시스템으로서의 비트코인 {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![이더리움 상태 전환](./ethereum-state-transition.png)
 
 기술적인 관점에서 볼 때, 비트코인과 같은 암호화폐의 원장은 상태 전환 시스템으로 생각할 수 있습니다. 여기에는 기존의 모든 비트코인의 소유권 현황으로 구성된 "상태"와, 상태 및 트랜잭션을 입력받아 그 결과로 새로운 상태를 출력하는 "상태 전환 함수"가 있습니다. 예를 들어 표준 은행 시스템에서 상태는 대차대조표이고, 트랜잭션은 A에서 B로 $X를 이동하라는 요청이며, 상태 전환 함수는 A의 계정에서 $X를 줄이고 B의 계정에서 $X를 늘립니다. 애초에 A의 계정에 $X 미만이 있는 경우 상태 전환 함수는 오류를 반환합니다. 따라서 다음과 같이 공식적으로 정의할 수 있습니다.
 
@@ -73,7 +73,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 채굴 {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![이더리움 블록](./ethereum-blocks.png)
 
 신뢰할 수 있는 중앙화된 서비스에 접근할 수 있다면 이 시스템을 구현하는 것은 아주 간단할 것입니다. 중앙화된 서버의 하드 드라이브를 사용하여 상태를 추적하면서 설명된 대로 정확하게 코딩하기만 하면 됩니다. 하지만 비트코인을 통해 우리는 탈중앙화된 통화 시스템을 구축하려고 하므로, 모든 사람이 트랜잭션 순서에 동의하도록 보장하기 위해 상태 전환 시스템과 합의 시스템을 결합해야 합니다. 비트코인의 탈중앙화된 합의 프로세스는 네트워크의 노드들이 "블록"이라는 트랜잭션 패키지를 지속적으로 생성하려고 시도할 것을 요구합니다. 네트워크는 대략 10분마다 하나의 블록을 생성하도록 설계되었으며, 각 블록에는 타임스탬프, 논스, 이전 블록에 대한 참조(즉, 해시) 및 이전 블록 이후 발생한 모든 트랜잭션 목록이 포함됩니다. 시간이 지남에 따라 이는 비트코인 원장의 최신 상태를 나타내기 위해 지속적으로 업데이트되는 영구적이고 계속 성장하는 "블록체인"을 생성합니다.
 
@@ -103,7 +103,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 머클 트리 {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![비트코인의 SPV](./spv-bitcoin.png)
 
 _왼쪽: 브랜치의 유효성을 증명하기 위해 머클 트리의 적은 수의 노드만 제시해도 충분합니다._
 
@@ -186,7 +186,7 @@ _오른쪽: 머클 트리의 어떤 부분을 변경하려는 시도는 결국 �
 
 ### 이더리움 상태 전환 함수 {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![이더 상태 전환](./ether-state-transition.png)
 
 이더리움 상태 전환 함수인 `APPLY(S,TX) -> S'`는 다음과 같이 정의할 수 있습니다:
 
@@ -231,7 +231,7 @@ EVM 코드의 공식적인 실행 모델은 놀라울 정도로 간단합니다.
 
 ### 블록체인과 채굴 {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![이더리움 블록 적용 다이어그램](./ethereum-apply-block-diagram.png)
 
 이더리움 블록체인은 여러 면에서 비트코인 블록체인과 유사하지만 몇 가지 차이점이 있습니다. 블록체인 아키텍처와 관련하여 이더리움과 비트코인의 주요 차이점은 비트코인과 달리 이더리움 블록에는 트랜잭션 목록과 가장 최근 상태의 사본이 모두 포함되어 있다는 것입니다. 그 외에도 블록 번호와 난이도라는 두 가지 다른 값도 블록에 저장됩니다. 이더리움의 기본 블록 검증 알고리즘은 다음과 같습니다:
 
@@ -449,7 +449,7 @@ C50: (run one step of a program and record the change in storage)
 
 #### 장기 공급 증가율(퍼센트) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![이더리움 인플레이션](./ethereum-inflation.png)
 
 _선형적인 통화 발행에도 불구하고, 비트코인과 마찬가지로 시간이 지남에 따라 공급 증가율은 결국 0에 수렴합니다._
 

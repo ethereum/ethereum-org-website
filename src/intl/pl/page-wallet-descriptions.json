@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone to portfel sprzętowy typu open-source. Łączy się z portfelami programowymi, takimi jak MetaMask i Rabby, w celu podpisywania transakcji offline.",
   "wallet-railway-wallet-description": "Railway Wallet to portfel skupiający się na prywatności, który integruje protokół Railgun na Ethereum i innych łańcuchach Maszyny Wirtualnej Ethereum (EVM), umożliwiając prywatne transfery i prywatny dostęp do zdecentralizowanych finansów (DeFi).",
-  "wallet-ready-wallet-description": "Ready, dawniej Argent, to niepowierniczy portfel typu inteligentne konto dla Starknet, dostępny na urządzeniach mobilnych i w przeglądarce. Aplikacja mobilna wykorzystuje strażników do odzyskiwania konta zamiast frazy odzyskiwania.",
+  "wallet-ready-wallet-description": "Ready X, dawniej Ready Wallet i Argent X, to niepowierniczy portfel typu inteligentne konto dla Starknet, dostępny na urządzeniach mobilnych i w przeglądarce. Aplikacja mobilna używa strażników do odzyskiwania konta zamiast frazy odzyskiwania.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet to niepowierniczy portfel dla sieci Maszyny Wirtualnej Ethereum (EVM), w tym sieci warstwy 2 (L2), z obsługą niewymiennych tokenów (NFT), dostępny jako rozszerzenie przeglądarki oraz aplikacje na iOS i Android.",
   "wallet-frame-description": "Frame to portfel Ethereum skupiający się na prywatności, który działa natywnie na systemach macOS, Windows i Linux.",
   "wallet-metamask-description": "MetaMask to niepowierniczy portfel dostępny jako rozszerzenie przeglądarki i aplikacja mobilna, używany do przechowywania aktywów i łączenia się z aplikacjami Ethereum.",

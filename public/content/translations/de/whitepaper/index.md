@@ -25,7 +25,7 @@ Der Mechanismus hinter Proof-of-Work war ein Durchbruch in diesem Bereich, da er
 
 ### Bitcoin als Zustandsübergangssystem {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Ethereum-Zustandsübergang](./ethereum-state-transition.png)
 
 Aus technischer Sicht kann das Ledger einer Kryptowährung wie Bitcoin als ein Zustandsübergangssystem betrachtet werden, bei dem es einen „Zustand“ gibt, der aus dem Eigentumsstatus aller existierenden Bitcoins besteht, und eine „Zustandsübergangsfunktion“, die einen Zustand und eine Transaktion aufnimmt und einen neuen Zustand als Ergebnis ausgibt. In einem Standard-Bankensystem ist der Zustand beispielsweise eine Bilanz, eine Transaktion ist eine Anfrage, $X von A nach B zu verschieben, und die Zustandsübergangsfunktion reduziert den Wert auf As Konto um $X und erhöht den Wert auf Bs Konto um $X. Wenn As Konto von vornherein weniger als $X aufweist, gibt die Zustandsübergangsfunktion einen Fehler zurück. Daher kann man formal definieren:
 
@@ -73,7 +73,7 @@ Die erste Hälfte des ersten Schritts verhindert, dass Transaktionssender Coins 
 
 ### Mining {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Ethereum-Blöcke](./ethereum-blocks.png)
 
 Wenn wir Zugang zu einem vertrauenswürdigen zentralisierten Dienst hätten, wäre dieses System trivial zu implementieren; es könnte einfach genau wie beschrieben programmiert werden, wobei die Festplatte eines zentralisierten Servers verwendet wird, um den Zustand nachzuverfolgen. Mit Bitcoin versuchen wir jedoch, ein dezentrales Währungssystem aufzubauen, daher müssen wir das Zustandstransaktionssystem mit einem Konsenssystem kombinieren, um sicherzustellen, dass sich alle über die Reihenfolge der Transaktionen einig sind. Der dezentrale Konsensprozess von Bitcoin erfordert, dass Knoten im Netzwerk kontinuierlich versuchen, Pakete von Transaktionen zu produzieren, die „Blöcke“ genannt werden. Das Netzwerk soll etwa alle zehn Minuten einen Block produzieren, wobei jeder Block einen Zeitstempel, eine Nonce, einen Verweis auf (d. h. den Hash von) den vorherigen Block und eine Liste aller Transaktionen enthält, die seit dem vorherigen Block stattgefunden haben. Im Laufe der Zeit entsteht so eine persistente, stetig wachsende „Blockchain“, die sich ständig aktualisiert, um den neuesten Zustand des Bitcoin-Ledgers darzustellen.
 
@@ -186,7 +186,7 @@ Beachten Sie, dass die durch eine Transaktion oder einen Vertrag zugewiesene Gas
 
 ### Ethereum-Zustandsübergangsfunktion {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Ether-Zustandsübergang](./ether-state-transition.png)
 
 Die Ethereum-Zustandsübergangsfunktion `APPLY(S,TX) -> S'` kann wie folgt definiert werden:
 
@@ -231,7 +231,7 @@ Das formale Ausführungsmodell von EVM-Code ist überraschend einfach. Während 
 
 ### Blockchain und Mining {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagramm zur Blockanwendung bei Ethereum](./ethereum-apply-block-diagram.png)
 
 Die Ethereum-Blockchain ist der Bitcoin-Blockchain in vielerlei Hinsicht ähnlich, weist jedoch einige Unterschiede auf. Der Hauptunterschied zwischen Ethereum und Bitcoin in Bezug auf die Blockchain-Architektur besteht darin, dass Ethereum-Blöcke im Gegensatz zu Bitcoin eine Kopie sowohl der Transaktionsliste als auch des aktuellsten Zustands enthalten. Abgesehen davon werden auch zwei weitere Werte, die Blocknummer und die Schwierigkeit, im Block gespeichert. Der grundlegende Algorithmus zur Blockvalidierung in Ethereum sieht wie folgt aus:
 
@@ -449,7 +449,7 @@ Das Emissionsmodell wird wie folgt aussehen:
 
 #### Langfristige Wachstumsrate des Angebots (Prozent) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Ethereum-Inflation](./ethereum-inflation.png)
 
 _Trotz der linearen Währungsemission tendiert die Wachstumsrate des Angebots im Laufe der Zeit, genau wie bei Bitcoin, dennoch gegen null._
 

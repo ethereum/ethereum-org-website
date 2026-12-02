@@ -22,13 +22,13 @@ Web3 hakkında konuşmadan önce, buraya nasıl geldiğimizi inceleyelim.
 
 Berners-Lee'nin eserinin şu anda 'Web 1.0' olarak bilinen ilk başlangıcı, kabaca 1990 ile 2004 yılları arasında gerçekleşti. Web 1.0, temel olarak şirketlerin sahip olduğu statik web sitelerinden oluşuyordu ve kullanıcılar arasında neredeyse sıfır etkileşim vardı (bireyler nadiren içerik üretiyordu), bu da onun salt okunur web olarak bilinmesine yol açtı.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Web 1.0'ı temsil eden istemci-sunucu mimarisi](./web1.png)
 
 ### Web 2.0: Okuma-Yazma (2004-günümüz) {#web2}
 
 Web 2.0 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkmasıyla başladı. Web, salt okunur olmak yerine okuma-yazma şeklinde evrimleşti. Şirketler kullanıcılara içerik sağlamak yerine, kullanıcı tarafından oluşturulan içeriği paylaşmak ve kullanıcıdan kullanıcıya etkileşimlerde bulunmak için platformlar da sağlamaya başladı. Daha fazla insan çevrim içi oldukça, bir avuç en büyük şirket, web üzerinde oluşturulan trafiğin ve değerin orantısız bir miktarını kontrol etmeye başladı. Web 2.0 ayrıca reklam odaklı gelir modelini de doğurdu. Kullanıcılar içerik oluşturabilse de, bu içeriğe sahip değillerdi veya bundan para kazanılmasından faydalanamıyorlardı.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Web 2.0'ı temsil eden istemci-sunucu mimarisi](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Web 2.0 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkması
 
 'Web 3.0' kavramı, 2014 yılında Ethereum'un piyasaya sürülmesinden kısa bir süre sonra [Ethereum](/) kurucu ortağı Gavin Wood tarafından ortaya atıldı. Gavin, kriptoyu ilk benimseyenlerin çoğunun hissettiği bir soruna yönelik bir çözümü kelimelere döktü: Web çok fazla güven gerektiriyordu. Yani, bugün insanların bildiği ve kullandığı Web'in çoğu, kamu yararına hareket etmeleri için bir avuç özel şirkete güvenmeye dayanıyor.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Web3'ü temsil eden merkeziyetsiz düğüm mimarisi](./web3.png)
 
 ### Web3 nedir? {#what-is-web3}
 

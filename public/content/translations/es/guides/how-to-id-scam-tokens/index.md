@@ -73,17 +73,17 @@ La mejor práctica para evitar esto es verificar cuidadosamente la URL de los si
 
 Los tokens fraudulentos suelen tener fondos de liquidez diminutos, si es que tienen alguno, porque los estafadores no quieren arriesgar activos reales. Por ejemplo, el fondo de liquidez de Uniswap de `ARB`/`ETH` contiene alrededor de un millón de dólares ([consulta aquí el valor actualizado](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) y comprar o vender una pequeña cantidad no va a cambiar el precio:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Comprar un token legítimo](./uniswap-real.png)
 
 Pero cuando intentas comprar el token fraudulento `wARB`, incluso una compra diminuta cambiaría el precio en más del 90 %:
 
-![Buying a scam token](./uniswap-scam.png)
+![Comprar un token fraudulento](./uniswap-scam.png)
 
 Esta es otra prueba que nos demuestra que es poco probable que `wARB` sea un token legítimo.
 
 3. **Busca en Etherscan**. Muchos tokens fraudulentos ya han sido identificados y reportados por la comunidad. Dichos tokens están [marcados en Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Si bien Etherscan no es una fuente de verdad autorizada (es la naturaleza de las redes descentralizadas que no pueda haber una fuente autorizada de legitimidad), es probable que los tokens identificados por Etherscan como estafas lo sean.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Token fraudulento en Etherscan](./etherscan-scam.png)
 
 ## Conclusión {#conclusion}
 

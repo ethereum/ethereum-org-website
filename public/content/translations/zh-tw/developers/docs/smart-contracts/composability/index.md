@@ -29,7 +29,7 @@ incomplete: true
 
 ### 縮短開發週期 {#shorter-development-cycle}
 
-可組合性減少了開發者在建立 [dapp](/apps/#what-are-dapps) 時必須做的工作。[正如 Naval Ravikant 所說：](https://twitter.com/naval/status/1444366754650656770)「開源意味著每個問題只需要被解決一次。」
+可組合性減少了開發者在建立 [dapp](/what-are-apps/) 時必須做的工作。[正如 Naval Ravikant 所說：](https://twitter.com/naval/status/1444366754650656770)「開源意味著每個問題只需要被解決一次。」
 
 如果有一個智能合約解決了一個問題，其他開發者就可以重複使用它，這樣他們就不必解決相同的問題。這樣一來，開發者就可以採用現有的軟體函式庫並添加額外的功能來建立新的 dapp。
 
@@ -62,10 +62,6 @@ incomplete: true
 ### 身分管理 {#identity-management}
 
 與其建立自訂的驗證系統或依賴中心化提供者，你可以整合去中心化身分 (DID) 工具來管理使用者的驗證。一個例子是 [SpruceID](https://www.spruceid.com/)，這是一個開源工具包，提供「使用以太坊登入 (Sign in with Ethereum)」功能，讓使用者可以使用以太坊錢包驗證身分。
-
-## 相關教學 {#related-tutorials}
-
-- [使用 create-eth-app 啟動你的 dapp 前端開發](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– 概述如何使用 create-eth-app 來建立開箱即用、包含熱門智能合約的應用程式。_
 
 ## 延伸閱讀 {#further-reading}
 

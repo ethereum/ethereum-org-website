@@ -50,7 +50,7 @@ summary: "ইথেরিয়ামের অ্যাপগুলো বিন�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![ইথেরিয়াম ডেভেলপারের ব্লক তৈরির চিত্র](./developers-eth-blocks.png)
 
 </div>
 

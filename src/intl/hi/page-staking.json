@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "स्टेकिंग लॉन्चपैड पर जाएँ",
   "comp-withdrawal-credentials-placeholder": "सत्यापक सूचकांक",
   "comp-withdrawal-credentials-verify": "{network} पर सत्यापित करें",
-  "page-staking-withdrawals-when": "जारी कर दिया गया!",
   "page-staking-image-alt": "स्टेकिंग लॉन्चपैड के लिए राइनो शुभंकर की छवि।",
   "page-staking-benefits-1-title": "पुरस्कार कमाएँ",
   "page-staking-benefits-1-description": "उन कार्यों के लिए पुरस्कार दिए जाते हैं जो नेटवर्क को <a>सर्वसम्मति</a> तक पहुँचने में मदद करते हैं। आपको ऐसे सॉफ़्टवेयर चलाने के लिए पुरस्कार मिलेंगे जो लेन-देन को नए ब्लॉकों में ठीक से बैच करते हैं और अन्य सत्यापकों के काम की जाँच करते हैं क्योंकि यही चेन को सुरक्षित रूप से चालू रखता है।",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "अपना ETH कैसे स्टेक करें",
   "page-staking-toc-comparison-of-options": "स्टेकिंग विकल्पों की तुलना",
   "page-staking-toc-further": "आगे पढ़ें",
-  "page-staking-dom-info-title": "इथेरियम के साथ स्टेकिंग",
   "page-staking-join-community": "स्टेकर समुदाय में शामिल हों",
   "page-staking-join-community-desc": "EthStaker इथेरियम पर स्टेकिंग के बारे में चर्चा करने और सीखने के लिए सभी के लिए एक समुदाय है। सलाह, समर्थन और स्टेकिंग से जुड़ी सभी बातों पर बात करने के लिए दुनिया भर के दसियों हज़ार सदस्यों से जुड़ें।",
   "page-staking-meta-description": "इथेरियम स्टेकिंग का अवलोकन: जोखिम, पुरस्कार, आवश्यकताएँ, और इसे कहाँ करना है।",
   "page-staking-meta-title": "इथेरियम स्टेकिंग: यह कैसे काम करता है?",
-  "page-staking-withdrawals-important-notices": "महत्वपूर्ण सूचनाएँ",
-  "page-staking-withdrawals-important-notices-desc": "निकासी अभी उपलब्ध नहीं है। अधिक जानकारी के लिए कृपया <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">ईटीएच2 मर्ज और मर्ज के बाद के FAQ</a> पढ़ें।",
   "page-upgrades-merge-btn": "द मर्ज के बारे में अधिक जानकारी",
-  "subscribe-to-ef-blog": "नवीनतम प्रोटोकॉल घोषणाओं के लिए ईमेल सूचनाएँ प्राप्त करने के लिए <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF ब्लॉग की सदस्यता लें</a>।",
   "page-staking-any-amount": "कोई भी राशि",
   "page-staking-network-testnet": "{network} टेस्टनेट"
 }

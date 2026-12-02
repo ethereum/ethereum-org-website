@@ -1,18 +1,18 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/glamsterdam/index.md",
-  "generatedAt": "2026-10-14T17:49:58.570Z",
-  "rootHash": "acc9df21014e",
+  "generatedAt": "2026-12-01T05:02:52.142Z",
+  "rootHash": "596e300bcae1",
   "tree": {
-    "contentHash": "d3f98cb8e125",
-    "anchorHash": "84eb10562e61",
+    "contentHash": "244e37171be3",
+    "anchorHash": "461379fac41c",
     "children": {
       "frontmatter:title": {
         "contentHash": "e2c1912b24c8",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "cd30d456d5ac",
+        "contentHash": "3dbd8bd178c1",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -660,8 +660,8 @@
         ]
       },
       "improve-user-developer-experience": {
-        "contentHash": "0d4ef4ba9424",
-        "anchorHash": "3f5b87ef0079",
+        "contentHash": "b7813f8e2aea",
+        "anchorHash": "4c5ed9029354",
         "labelHash": "5cd7d0f76ff1",
         "children": {
           "_label": {
@@ -673,12 +673,12 @@
             "anchorHash": "e3b0c44298fc"
           },
           "reduce-intrinsic-transaction-gas-costs": {
-            "contentHash": "37e5be61aeb1",
-            "anchorHash": "0f771487ebe2",
-            "labelHash": "e1960212927e",
+            "contentHash": "bfb756210359",
+            "anchorHash": "73d4fa81f545",
+            "labelHash": "19653f3b1e66",
             "children": {
               "_label": {
-                "contentHash": "e1960212927e",
+                "contentHash": "19653f3b1e66",
                 "anchorHash": "e3b0c44298fc"
               },
               "component:1": {
@@ -699,11 +699,19 @@
                   "attr:id"
                 ]
               },
-              "prose:1": {
-                "contentHash": "a0eb9fb00e56",
+              "prose:2": {
+                "contentHash": "4164c9607876",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
+                "contentHash": "6311dd01c4c0",
+                "anchorHash": "678ca524669c"
+              },
+              "prose:3": {
+                "contentHash": "53c64a99c844",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
                 "contentHash": "6e2b02b2ed70",
                 "anchorHash": "a14e7230fb77"
               }
@@ -711,8 +719,10 @@
             "childrenOrder": [
               "_label",
               "component:1",
-              "prose:1",
-              "link:0"
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1"
             ]
           },
           "deterministic-factory-predeploy": {
@@ -919,8 +929,8 @@
         ]
       },
       "faq": {
-        "contentHash": "113990932f70",
-        "anchorHash": "c98e0219901a",
+        "contentHash": "a384d4a9a224",
+        "anchorHash": "7b342014c0e6",
         "labelHash": "dbc468a14b60",
         "children": {
           "_label": {
@@ -1059,22 +1069,32 @@
             ]
           },
           "will-glamsterdam-lower-fees-on-ethereum-layer-1": {
-            "contentHash": "6001c584bcb2",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "a225af0b4878",
+            "anchorHash": "41a56d89686a",
             "labelHash": "3a742dc6bfe4",
             "children": {
               "_label": {
                 "contentHash": "3a742dc6bfe4",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "e6b970b9a57a",
+              "prose:1": {
+                "contentHash": "6b0f765a01c8",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "d0ee6e004ee6",
+                "anchorHash": "5abf32b901fd"
+              },
+              "prose:2": {
+                "contentHash": "dc1138f11c0f",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:1",
+              "link:0",
+              "prose:2"
             ]
           },
           "will-my-smart-contracts-change": {
@@ -1152,5 +1172,5 @@
       "faq"
     ]
   },
-  "sourceCommitSha": "a63429a9b154ac158fc9c25a876eb2008126c473"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

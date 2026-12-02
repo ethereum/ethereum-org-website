@@ -83,7 +83,7 @@ Ve gerçekten de, Etherscan'e bakarsak, dolandırıcının bu sözleşmeyi 19 Ma
 
 ### Sahte `_transfer` işlevi {#the-fake-transfer-function}
 
-Gerçek transferlerin [dahili bir `_transfer` işlevi](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) kullanılarak gerçekleşmesi standarttır.
+Gerçek transferlerin [dahili bir `_transfer` işlevi](/developers/tutorials/erc20-annotated-code/#transfer) kullanılarak gerçekleşmesi standarttır.
 
 `wARB` içinde bu işlev neredeyse meşru görünür:
 
@@ -235,7 +235,7 @@ Bu kod kalitesi sorunları, bu kodun bir dolandırıcılık olduğunu _kanıtlam
 
 #### `mount` işlevi {#the-mount-function}
 
-[Standartta](https://eips.ethereum.org/EIPS/eip-20) belirtilmemiş olsa da, genel olarak yeni token'lar oluşturan işleve [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) adı verilir.
+[Standartta](https://eips.ethereum.org/EIPS/eip-20) belirtilmemiş olsa da, genel olarak yeni token'lar oluşturan işleve [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) adı verilir.
 
 `wARB` kurucu işlevine bakarsak, basım işlevinin bir nedenden dolayı `mount` olarak yeniden adlandırıldığını ve verimlilik için tüm miktar için bir kez çağrılmak yerine, ilk arzın beşte biri ile beş kez çağrıldığını görürüz.
 

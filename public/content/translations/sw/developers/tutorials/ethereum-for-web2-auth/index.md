@@ -31,7 +31,7 @@ SAML ni itifaki iliyowekwa kati. Mtoa huduma (SP) anakubali tu madai (kama vile 
 
 Kwa mfano, SP inaweza kuwa wakala wa usafiri anayetoa huduma za usafiri kwa makampuni, na IdP inaweza kuwa tovuti ya ndani ya kampuni. Wakati wafanyakazi wanahitaji kukata tiketi za usafiri wa kibiashara, wakala wa usafiri huwatuma kwa uthibitishaji na kampuni kabla ya kuwaruhusu kukata tiketi za usafiri.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Mchakato wa SAML hatua kwa hatua](./fig-01-saml.png)
 
 Hii ndiyo njia ambayo vyombo vitatu, kivinjari, SP, na IdP, hujadiliana kwa ajili ya ufikiaji. SP haihitaji kujua chochote kuhusu mtumiaji anayetumia kivinjari mapema, inahitaji tu kuiamini IdP.
 
@@ -39,11 +39,11 @@ Hii ndiyo njia ambayo vyombo vitatu, kivinjari, SP, na IdP, hujadiliana kwa ajil
 
 Ethereum ni mfumo uliogatuliwa. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Kuingia kwenye Ethereum](./fig-02-eth-logon.png)
 
 Watumiaji wana ufunguo wa siri (kawaida huhifadhiwa kwenye kiendelezi cha kivinjari). Kutoka kwenye ufunguo wa siri unaweza kupata ufunguo wa umma, na kutoka hapo anwani ya baiti 20. Wakati watumiaji wanahitaji kuingia kwenye mfumo, wanaombwa kusaini ujumbe na nonsi (thamani ya matumizi mara moja). Seva inaweza kuthibitisha sahihi iliundwa na anwani hiyo.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Kupata data ya ziada kutoka kwa uthibitisho](./fig-03-eas-data.png)
 
 Sahihi inathibitisha tu anwani ya Ethereum. Ili kupata sifa zingine za mtumiaji, kwa kawaida unatumia [uthibitisho](https://attest.org/). Uthibitisho kwa kawaida una nyanja hizi:
 
@@ -90,7 +90,7 @@ Hatua ya kwanza ni kuwa na SAML SP na SAML IdP zinazowasiliana zenyewe kwa zenye
 
 Hivi ndivyo kinachotokea, hatua kwa hatua:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Kuingia kwa kawaida kwa SAML bila Ethereum](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ Kumbuka kwamba katika hatua hii hatujui jinsi ya kupata anwani ya barua pepe kut
 
 Mabadiliko yako katika hatua ya 4-5 katika mchoro uliopita.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![SAML yenye sahihi ya Ethereum](./fig-05-saml-w-signature.png)
 
 Faili pekee tulilobadilisha ni `idp.mts`. Hapa kuna sehemu zilizobadilishwa.
 
@@ -762,7 +762,7 @@ Vyovyote vile, baada ya kufanya hivi vinjari hadi [http://localhost:3000](http:/
 
 ### Maelezo ya kina {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Kutoka kwenye anwani ya Ethereum hadi barua pepe](./fig-06-saml-sig-n-email.png)
 
 Hatua mpya ni mawasiliano ya GraphQL, hatua ya 5.6 na 5.7.
 

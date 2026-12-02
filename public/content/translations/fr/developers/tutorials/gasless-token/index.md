@@ -763,7 +763,7 @@ Notre serveur est vulnérable aux attaques par déni de service. Cette attaque e
 
 De plus, nous encourageons un mauvais comportement de l'utilisateur. Voici ce que nous demandons à l'utilisateur de signer :
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Capture d'écran avec des données d'appel opaques](./fig-1-opaque-calldata.png)
 
 _Nous_ savons qu'il s'agit d'un transfert ERC-20 légitime pour le jeton, le montant et l'adresse de destination que l'utilisateur souhaite transférer. Mais la plupart des utilisateurs ne savent pas comment interpréter les données d'appel, et n'ont aucune idée de ce qu'ils signent. C'est une mauvaise conception, pour deux raisons :
 
@@ -772,11 +772,11 @@ _Nous_ savons qu'il s'agit d'un transfert ERC-20 légitime pour le jeton, le mon
 
 La solution est d'avoir des fonctions séparées dans `UserProxy` pour les fonctions couramment utilisées, telles que le transfert. Ensuite, les utilisateurs peuvent signer quelque chose qu'ils comprennent.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Capture d'écran avec les détails du transfert](./fig-2-transparent-signature.png)
 
 **Remarque :** Bien que les utilisateurs puissent utiliser le portefeuille de leur choix, il est fortement recommandé que les applications utilisant l'EIP-712 les encouragent à utiliser un portefeuille qui [affiche l'intégralité des données de signature](https://rabby.io/). Certains portefeuilles tronquent l'adresse, ce qui n'est pas sécurisé. Un attaquant peut créer une adresse qui a les mêmes caractères de début et de fin, mais qui diffère au milieu.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Capture d'écran avec des adresses tronquées](./fig-3-truncated-addresses.png)
 
 ## Conclusion {#conclusion}
 

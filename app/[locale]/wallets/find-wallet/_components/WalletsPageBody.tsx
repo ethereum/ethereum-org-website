@@ -89,7 +89,9 @@ const WalletsPageBody = async ({
     },
     personaCards: {
       legend: t("page-find-wallet-persona-legend"),
-      countAvailable: t.raw("page-find-wallet-persona-count-available"),
+      countAvailable: t("page-find-wallet-persona-count-available", {
+        count: "{count}",
+      }),
     },
     modal: {
       close: tCommon("close"),
@@ -102,8 +104,12 @@ const WalletsPageBody = async ({
       feesTooltip: t("page-find-wallet-fee-row-tooltip"),
       fullDetails: t("page-find-wallet-full-details"),
       visitWebsite: tItem("catalog-item-visit-website"),
+      learnMore: tCommon("learn-more"),
       links: {
-        link: tItem.raw("catalog-item-link-label"),
+        link: tItem("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
         sourceCode: tItem("catalog-item-source-code"),
       },
       crops: CROPS_PROPERTIES.map(({ key, labelKey, descKey }) => ({

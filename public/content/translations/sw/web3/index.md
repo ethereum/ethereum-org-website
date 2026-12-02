@@ -22,13 +22,13 @@ Mnamo 1989, huko CERN, Geneva, Tim Berners-Lee alikuwa na shughuli nyingi za kut
 
 Kuanzishwa kwa mara ya kwanza kwa ubunifu wa Berners-Lee, ambao sasa unajulikana kama 'Wavuti 1.0', kulitokea takriban kati ya 1990 hadi 2004. Wavuti 1.0 ilikuwa hasa tovuti tuli zilizomilikiwa na kampuni, na kulikuwa na mwingiliano karibu na sifuri kati ya watumiaji - watu binafsi mara chache walizalisha maudhui - na kusababisha ijulikane kama wavuti ya kusoma-tu.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Usanifu wa mteja-seva, unaowakilisha Web 1.0](./web1.png)
 
 ### Web 2.0: Kusoma-Kuandika (2004-sasa) {#web2}
 
 Kipindi cha Web 2.0 kilianza mwaka wa 2004 kwa kuibuka kwa majukwaa ya mitandao ya kijamii. Badala ya kusoma-tu, wavuti ilibadilika na kuwa ya kusoma-kuandika. Badala ya kampuni kutoa maudhui kwa watumiaji, zilianza pia kutoa majukwaa ya kushiriki maudhui yanayozalishwa na watumiaji na kushiriki katika mwingiliano kati ya mtumiaji na mtumiaji. Kadiri watu wengi walivyoingia mtandaoni, kampuni chache kuu zilianza kudhibiti kiasi kisicho na uwiano cha trafiki na thamani inayozalishwa kwenye wavuti. Web 2.0 pia ilizaa mtindo wa mapato unaoendeshwa na matangazo. Ingawa watumiaji wangeweza kuunda maudhui, hawakumiliki au kufaidika na uchumaji wake wa mapato.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Usanifu wa mteja-seva, unaowakilisha Web 2.0](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Kipindi cha Web 2.0 kilianza mwaka wa 2004 kwa kuibuka kwa majukwaa ya mitandao 
 
 Wazo la 'Wavuti 3.0' lilibuniwa na mwanzilishi mwenza wa [Ethereum](/) Gavin Wood muda mfupi baada ya Ethereum kuzinduliwa mnamo 2014. Gavin alielezea kwa maneno suluhisho la tatizo ambalo waasisi wengi wa mapema wa kripto walilihisi: Wavuti ilihitaji uaminifu mwingi sana. Yaani, sehemu kubwa ya Wavuti ambayo watu wanaifahamu na kuitumia leo inategemea kuamini kampuni chache za kibinafsi kutenda kwa maslahi bora ya umma.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Usanifu wa nodi iliyogatuliwa, unaowakilisha Web3](./web3.png)
 
 ### Web3 ni nini? {#what-is-web3}
 

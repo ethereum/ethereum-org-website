@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone è un portafoglio hardware open source. Si associa a portafogli software come MetaMask e Rabby per firmare le transazioni offline.",
   "wallet-railway-wallet-description": "Railway Wallet è un portafoglio incentrato sulla privacy che integra il protocollo Railgun su Ethereum e altre catene EVM, per trasferimenti privati e accesso privato alla finanza decentralizzata (DeFi).",
-  "wallet-ready-wallet-description": "Ready, precedentemente Argent, è un portafoglio smart account autocustodito per Starknet, disponibile su dispositivi mobili e nel browser. L'app mobile utilizza dei guardiani per il recupero dell'account invece di una frase seme.",
+  "wallet-ready-wallet-description": "Ready X, precedentemente Ready Wallet e Argent X, è un portafoglio smart account autocustodito per Starknet, disponibile su dispositivi mobili e nel browser. L'app mobile utilizza dei guardiani per il recupero dell'account invece di una frase seme.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet è un portafoglio autocustodito per reti EVM, incluse le reti layer 2, con supporto per i token non fungibili (NFT), disponibile come estensione del browser e come app per iOS e Android.",
   "wallet-frame-description": "Frame è un portafoglio Ethereum incentrato sulla privacy che viene eseguito nativamente su macOS, Windows e Linux.",
   "wallet-metamask-description": "MetaMask è un portafoglio autocustodito disponibile come estensione del browser e app mobile, utilizzato per detenere asset e connettersi alle applicazioni Ethereum.",

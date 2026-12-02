@@ -113,7 +113,7 @@ Jakmile využijete místní podporu, rozšiřte svůj dosah na globální hráč
 
 #### Alternativní formy financování vaší události {#alternative-forms-of-funding-your-event}
 
-Granty jsou dalším potenciálním zdrojem financování, který mnoho organizátorů přehlíží. Programy jako [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) od Nadace Ethereum a [další grantové iniciativy](https://ethereum.org/community/grants/#ethereum-grants) existují za účelem podpory událostí řízených komunitou.
+Granty jsou dalším potenciálním zdrojem financování, který mnoho organizátorů přehlíží. Programy jako [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) od Nadace Ethereum a [další grantové iniciativy](/community/grants/) existují za účelem podpory událostí řízených komunitou.
 
 Kromě finančního sponzorství zvažte i věcná partnerství, zejména pokud jde o jídlo a nápoje. Značky, které ladí s místní kulturou nebo technologickou komunitou, mohou být pro vaši událost skvělými partnery. Značky kávy, nápojové společnosti nebo dokonce místní pizzerie mohou být ochotny poskytnout produkty výměnou za zviditelnění na události. Tyto spolupráce mohou pomoci snížit náklady a zároveň zlepšit zážitek účastníků.
 
@@ -213,3 +213,5 @@ Twitter space:
 - [AMA ETH komunity](https://x.com/NapulETH/status/1905732699094151623)
 
 Články:
+
+

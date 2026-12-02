@@ -1,5 +1,46 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.0/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `<strong>必须</strong>` for English `_must_` back to `<em>必须</em>` (emphasis kind changed by the re-translation). Open: `Hook` -> `钩子` (both in the zh tree, 34 vs 13), `批准` -> `授权` for approve (tree has both), `wagmi`/`viem` lowercased (follows the English).
+
+## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.3/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read. Register is uniform (你 only, no 您).
+
+Fixed (critical): `<strong>tip</strong>` dropped in `gas-fees-intro-p1` (restored as `<strong>优先费</strong>，也称<strong>小费</strong>`); two U+200B inside `blockchains-exam-link-prompt`; `(L2)` added to `二层网络` in 32 courses values, `(PoW)`/`(PoS)` in 10, `(EOA)` in short-abi, `(L2)` in uniswap-v2.
+Open (warnings): `斑点` for blob matches the zh tree (dev) but reads oddly; `Rollup`/`汇总` mixed (汇总 as the noun in titles and prose, `Rollup` elsewhere; glossary says `Rollup`); lowercase `gas` in a few strings against glossary `Gas`; `<strong>` followed by a space in a few values (`<strong>提案作者</strong> 写下`); Latin glosses on terms English leaves bare (`兑换 (Swap)`, `复刻 (Fork)`, `草案 (Draft)`).
+
+## PR #19983 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 15 md pages, markdown only; changed lines only; sampled 8 md diffs plus scripted sweeps (no foreign script, U+2060, SPDX; emphasis flanking not re-checked beyond the changed lines read).
+
+Fixed (critical): transliterated names on changed lines restored to Latin with CJK spacing (Nethermind, Reth, Besu, Erigon, Lighthouse, Lodestar, Prysm, MetaMask; ~28 lines; `X (Latin)` hybrids collapsed; `Go以太坊 (Geth)` to `Geth`/`Go Ethereum`); `最大可提取价值 (MEV)` to `MEV` (2); `卡佩拉 (Capella)` to `Capella` (3, matches line 216); added `一层网络 (L1)` / `（二层网络 (L2)）` in ethrex reduced to bare `L1`/`L2`.
+Open: `Gas`/`gas` casing mixed; `斑点` for blob (glossary); 100+ untouched lines still transliterate client names (`尼姆巴斯`, `普莱斯姆`, `泰库`); English typo `Dankrad Fiest` not present in zh text.
+
+## PR #19979 (intl/pending-dev) -- 2026-11-27 -- Score 9.0/10
+Scope: 72 md pages + 19 JSON namespaces (incremental updates), changed lines only; sampled 6 md diffs and ~45 JSON keys, plus scripted sweeps (emphasis flanking clean, no U+3002/U+2060 issues).
+
+Fixed (critical): transliterated tool names on changed md lines restored to Latin with CJK spacing (Slither, Echidna, Uniswap, Reth, Erigon, Besu, Nethermind; 20 lines in archive-nodes, secure-development-workflow, smart-contract-security-guidelines, security, testing, dapps, rust); `以太坊虚拟机 (EVM)` over bare `EVM` (rust, security-guidelines); contributing `新译者的用户引导` (user onboarding) to `入门引导`.
+Open: `斑点` for blob follows ETHGlossary but reads as "spots" (glossary); `Reth`/`瑞斯` gloss hybrid kept in rust; `二层网络 (L2)` / bare `L2` mixed within pages (dev had `(l2)`); `您`/`你` mix in bug-bounty and secure-development-workflow; `gas 上限` lowercase.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.3/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical; full-width punctuation clean, no `**` flanking cases. Open: `gas 上限` lowercase beside `Gas` in `base-fee-label-limit`/`base-fee-description`; `node-clients-network-engine` is `Engine API` while its siblings use `引擎 API`.
+
+## PR #19946 (intl/pending-dev) -- 2026-11-26 -- Score 9.2/10
+Scope: new `component-account.json` (42 keys) and 19 new `page-start.json` keys.
+
+Fixed: none needed. Open: new account strings use `你`, new page-start strings use `您` (both already mixed on dev).
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: optimistic rollup to 乐观 Rollup x5, two CJK emphasis-flanking defects (strong tags), plus one in verifying. Open: lone 您 in pos, 先决 vs 前提条件, API over-expansion, leaked English glosses in portal-network, Blob vs 斑点.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.7/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: peer-das caption swap, shuangqian for equivocation, youxianfei. Open: di N bu vs buzhou N, plate three ways, custody tuoguan vs baoguan.
+
 > **PR:** #18418 (intl/pending-dev)
 > **Date:** 2026-06-16
 > **Quality Score:** 9.6/10
@@ -178,3 +219,48 @@ Scope: 6 repaired developer tutorials (hello-world, mint/view/write NFT series, 
 **Notes:**
 
 - Warning: `gas 限制` in code comments vs `gas 上限` in prose.
+
+## PR #19803 (intl/pending-dev) -- 2026-11-16 -- Score 9.4/10
+Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-client-local-eth-testnet, how-to-use-echidna-to-test-smart-contracts), changed lines only. creating-a-wagmi-ui-for-your-contract was quarantined at the gate in all 24 locales (known-patterns #97). Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- echidna:60 `_种子_` underscore emphasis between CJK renders literally -> `*种子*` (#89)
+- multi-client:97/161 minting sentence made the players the minters -> `以确认已为...每个玩家铸造了 1000 个代币`
+
+**Open / notes:**
+
+- echidna title dropped the Latin `(Echidna)` gloss; glossary-correct, but the tool name now appears nowhere in prose while users type `echidna` -- glossary follow-up
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 8.8/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+- Spaces added around restored spans, as dev had.
+
+**Open / notes:**
+
+- API re-expanded on L21.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 弗萨卡, 格拉姆斯特丹, 默克尔证明, 委托, 二层网络 (L2)).
+
+**Fixed in this branch:**
+
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
+
+**Open / notes:**
+
+- `recovery phrase` is `恢复短语` (matches 12 existing uses; glossary only has `助记词` for seed phrase)
+- `汇总` for rollup (glossary says leave `Rollup`) is the long-standing convention on the site; informational
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zk-proof-game used `暗语` for "secret phrase" while the existing zero-knowledge-proofs page says `咒语`; unified on `咒语` in the JSON
+- `rollup-cost-run`/`rollup-cost-step-idle` use `卷叠批次` for the verb "roll up" (matches existing `卷叠` uses); `冒充者的机会` for "Faker's chance" would read better as `概率` (informational)

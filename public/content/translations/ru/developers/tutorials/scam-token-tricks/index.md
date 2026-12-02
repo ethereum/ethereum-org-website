@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### Поддельная функция `_transfer` {#the-fake-transfer-function}
 
-Стандартной практикой является выполнение фактических переводов с использованием [внутренней функции `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Стандартной практикой является выполнение фактических переводов с использованием [внутренней функции `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 В `wARB` эта функция выглядит почти легитимной:
 
@@ -235,7 +235,7 @@ modifier auth() {
 
 #### Функция `mount` {#the-mount-function}
 
-Хотя это не указано в [стандарте](https://eips.ethereum.org/EIPS/eip-20), вообще говоря, функция, которая создает новые токены, называется [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Хотя это не указано в [стандарте](https://eips.ethereum.org/EIPS/eip-20), вообще говоря, функция, которая создает новые токены, называется [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Если мы посмотрим в конструктор `wARB`, то увидим, что функция чеканки по какой-то причине была переименована в `mount` и вызывается пять раз с пятой частью начального предложения, вместо одного раза для всей суммы ради эффективности.
 

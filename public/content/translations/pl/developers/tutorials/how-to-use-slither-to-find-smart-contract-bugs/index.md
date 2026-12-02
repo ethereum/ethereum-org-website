@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Jak używać narzędzia Slither {#how-to-use-slither}
@@ -22,49 +22,63 @@ Celem tego samouczka jest pokazanie, jak używać narzędzia Slither do automaty
 
 ## Instalacja {#installation}
 
-Slither wymaga języka Python w wersji >= 3.6. Można go zainstalować za pomocą pip lub używając narzędzia Docker.
+Slither wymaga języka Python w wersji 3.10 lub nowszej. Można go zainstalować za pomocą [uv](https://github.com/astral-sh/uv), za pomocą pip w środowisku wirtualnym lub używając narzędzia Docker.
 
-Instalacja Slither przez pip:
+Slither przez uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Instalacja Slither przez Docker:
+Slither przez pip, w środowisku wirtualnym:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_Ostatnie polecenie uruchamia eth-security-toolbox w kontenerze Docker, który ma dostęp do Twojego bieżącego katalogu. Możesz zmieniać pliki na swoim hoście i uruchamiać narzędzia na plikach z poziomu Dockera._
+O ile Twój projekt nie używa [obsługiwanego frameworka do kompilacji](https://github.com/crytic/crytic-compile), takiego jak Foundry lub Hardhat, Slither potrzebuje kompilatora języka Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) pozwala na instalację i przełączanie między wersjami kompilatora. Powyższa instalacja przez pip zawiera go w środowisku wirtualnym; w przypadku uv zainstaluj go za pomocą `uv tool install solc-select`. Wybierz wersję, której używają Twoje kontrakty, na przykład:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+Slither przez Docker:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_Ostatnie polecenie uruchamia [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) w kontenerze Docker, który ma dostęp do Twojego bieżącego katalogu. Możesz zmieniać pliki na swoim hoście i uruchamiać narzędzia na plikach z poziomu Dockera_
 
 Wewnątrz Dockera uruchom:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Obraz zawiera kilka preinstalowanych wersji `solc`. Użyj `solc-select versions`, aby je wylistować, oraz `solc-select install` i `solc-select use`, jak pokazano powyżej, aby zmienić wersje.
 
 ### Uruchamianie skryptu {#running-a-script}
 
 Aby uruchomić skrypt w języku Python za pomocą Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### Wiersz poleceń {#command-line}
 
-**Wiersz poleceń a skrypty zdefiniowane przez użytkownika.** Slither jest dostarczany z zestawem predefiniowanych detektorów, które znajdują wiele typowych błędów. Wywołanie narzędzia Slither z wiersza poleceń uruchomi wszystkie detektory, bez konieczności posiadania szczegółowej wiedzy na temat analizy statycznej:
+**Wiersz poleceń a skrypty zdefiniowane przez użytkownika.** Slither jest dostarczany z zestawem predefiniowanych detektorów, które znajdują wiele powszechnych błędów. Wywołanie narzędzia Slither z wiersza poleceń uruchomi wszystkie detektory, bez konieczności posiadania szczegółowej wiedzy na temat analizy statycznej:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Oprócz detektorów, Slither posiada możliwości przeglądu kodu dzięki swoim [modułom wypisywania (printers)](https://github.com/crytic/slither#printers) i [narzędziom](https://github.com/crytic/slither#tools).
-
-Użyj [crytic.io](https://github.com/crytic), aby uzyskać dostęp do prywatnych detektorów i integracji z GitHub.
+Oprócz detektorów, Slither posiada możliwości przeglądu kodu dzięki swoim [modułom wypisywania (printers)](https://github.com/crytic/slither#printers) oraz [narzędziom](https://github.com/crytic/slither#tools).
 
 ## Analiza statyczna {#static-analysis}
 
@@ -84,7 +98,7 @@ W przeciwieństwie do analizy dynamicznej, która wnioskuje o pojedynczej ście�
 
 ### Drzewa składni abstrakcyjnej (AST) {#abstract-syntax-trees-ast}
 
-AST są używane za każdym razem, gdy kompilator parsuje kod. Jest to prawdopodobnie najbardziej podstawowa struktura, na której można przeprowadzić analizę statyczną.
+Drzewa AST są używane za każdym razem, gdy kompilator parsuje kod. Jest to prawdopodobnie najbardziej podstawowa struktura, na której można przeprowadzić analizę statyczną.
 
 W skrócie, AST to ustrukturyzowane drzewo, w którym zazwyczaj każdy liść zawiera zmienną lub stałą, a węzły wewnętrzne to operandy lub operacje przepływu sterowania. Rozważmy następujący kod:
 
@@ -97,21 +111,26 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-Odpowiadające mu AST pokazano poniżej:
+Odpowiadające mu drzewo AST pokazano poniżej:
 
 ![AST](./ast.png)
 
-Slither używa AST wyeksportowanego przez solc.
+Slither używa drzewa AST eksportowanego przez solc.
 
-Choć proste w budowie, AST jest strukturą zagnieżdżoną. Czasami nie jest to najprostsze do analizy. Na przykład, aby zidentyfikować operacje użyte w wyrażeniu `a + b <= a`, musisz najpierw przeanalizować `<=`, a następnie `+`. Powszechnym podejściem jest użycie tak zwanego wzorca odwiedzającego (visitor pattern), który rekurencyjnie porusza się po drzewie. Slither zawiera ogólnego odwiedzającego w [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Choć proste w budowie, AST jest strukturą zagnieżdżoną. Czasami nie jest to najprostsze do analizy. Na przykład, aby zidentyfikować operacje użyte w wyrażeniu `a + b <= a`, musisz najpierw przeanalizować `<=`, a następnie `+`. Powszechnym podejściem jest użycie tak zwanego wzorca odwiedzającego (visitor pattern), który rekurencyjnie porusza się po drzewie. Slither zawiera generycznego odwiedzającego w [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
-Poniższy kod używa `ExpressionVisitor` do wykrycia, czy wyrażenie zawiera dodawanie:
+Poniższy kod używa `ExpressionVisitor`, aby wykryć, czy wyrażenie zawiera dodawanie:
 
 ```python
 from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Musi być ustawione przed super().__init__(), które odwiedza wyrażenie
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -174,14 +193,14 @@ Przykład użycia zależności danych można znaleźć w [detektorze niebezpiecz
 Jeśli Twoja analiza porusza się po CFG i podąża za krawędziami, prawdopodobnie napotkasz już odwiedzone węzły. Na przykład, jeśli pętla jest przedstawiona jak poniżej:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-Twoja analiza będzie musiała wiedzieć, kiedy się zatrzymać. Istnieją tutaj dwie główne strategie: (1) iteracja po każdym węźle skończoną liczbę razy, (2) obliczenie tak zwanego _punktu stałego_ (fixpoint). Punkt stały w zasadzie oznacza, że analiza tego węzła nie dostarcza już żadnych istotnych informacji.
+Twoja analiza będzie musiała wiedzieć, kiedy się zatrzymać. Istnieją tu dwie główne strategie: (1) iterowanie po każdym węźle skończoną liczbę razy, (2) obliczenie tak zwanego _punktu stałego_ (fixpoint). Punkt stały w zasadzie oznacza, że analiza tego węzła nie dostarcza już żadnych istotnych informacji.
 
-Przykład użycia punktu stałego można znaleźć w detektorach reentrancji: Slither bada węzły i szuka wywołań zewnętrznych, zapisów i odczytów z pamięci (storage). Gdy osiągnie punkt stały ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), zatrzymuje eksplorację i analizuje wyniki, aby sprawdzić, czy występuje reentrancja, poprzez różne wzorce reentrancji ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Przykład użycia punktu stałego można znaleźć w detektorach reentrancji: Slither eksploruje węzły i szuka wywołań zewnętrznych, zapisów i odczytów z pamięci (storage). Gdy osiągnie punkt stały ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), zatrzymuje eksplorację i analizuje wyniki, aby sprawdzić, czy występuje reentrancja, poprzez różne wzorce reentrancji ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
 Pisanie analiz wykorzystujących wydajne obliczanie punktu stałego wymaga dobrego zrozumienia, w jaki sposób analiza propaguje swoje informacje.
 
@@ -207,28 +226,28 @@ slither = Slither('/path/to/project')
 
 Obiekt `Slither` posiada:
 
-- `contracts (list(Contract)`: lista kontraktów
-- `contracts_derived (list(Contract)`: lista kontraktów, które nie są dziedziczone przez inny kontrakt (podzbiór kontraktów)
-- `get_contract_from_name (str)`: Zwraca kontrakt na podstawie jego nazwy
+- `contracts (list(Contract)`: listę kontraktów
+- `contracts_derived (list(Contract)`: listę kontraktów, które nie są dziedziczone przez żaden inny kontrakt (podzbiór kontraktów)
+- `get_contract_from_name (str)`: zwraca listę kontraktów o podanej nazwie (użyj `[0]` dla pierwszego z nich)
 
 Obiekt `Contract` posiada:
 
-- `name (str)`: Nazwa kontraktu
-- `functions (list(Function))`: Lista funkcji
-- `modifiers (list(Modifier))`: Lista funkcji
-- `all_functions_called (list(Function/Modifier))`: Lista wszystkich funkcji wewnętrznych osiągalnych przez kontrakt
-- `inheritance (list(Contract))`: Lista dziedziczonych kontraktów
-- `get_function_from_signature (str)`: Zwraca funkcję (Function) na podstawie jej sygnatury
-- `get_modifier_from_signature (str)`: Zwraca modyfikator (Modifier) na podstawie jego sygnatury
-- `get_state_variable_from_name (str)`: Zwraca zmienną stanu (StateVariable) na podstawie jej nazwy
+- `name (str)`: nazwę kontraktu
+- `functions (list(Function))`: listę funkcji
+- `modifiers (list(Modifier))`: listę funkcji
+- `all_functions_called (list(Function/Modifier))`: listę wszystkich funkcji wewnętrznych osiągalnych przez kontrakt
+- `inheritance (list(Contract))`: listę dziedziczonych kontraktów
+- `get_function_from_signature (str)`: zwraca funkcję na podstawie jej podpisu
+- `get_modifier_from_signature (str)`: zwraca modyfikator na podstawie jego podpisu
+- `get_state_variable_from_name (str)`: zwraca zmienną stanu na podstawie jej nazwy
 
 Obiekt `Function` lub `Modifier` posiada:
 
-- `name (str)`: Nazwa funkcji
-- `contract (contract)`: kontrakt, w którym zadeklarowana jest funkcja
-- `nodes (list(Node))`: Lista węzłów tworzących CFG funkcji/modyfikatora
-- `entry_point (Node)`: Punkt wejścia CFG
-- `variables_read (list(Variable))`: Lista odczytywanych zmiennych
-- `variables_written (list(Variable))`: Lista zapisywanych zmiennych
-- `state_variables_read (list(StateVariable))`: Lista odczytywanych zmiennych stanu (podzbiór `variables_read`)
-- `state_variables_written (list(StateVariable))`: Lista zapisywanych zmiennych stanu (podzbiór `variables_written`)
+- `name (str)`: nazwę funkcji
+- `contract (contract)`: kontrakt, w którym zadeklarowano funkcję
+- `nodes (list(Node))`: listę węzłów tworzących CFG funkcji/modyfikatora
+- `entry_point (Node)`: punkt wejścia do CFG
+- `variables_read (list(Variable))`: listę odczytywanych zmiennych
+- `variables_written (list(Variable))`: listę zapisywanych zmiennych
+- `state_variables_read (list(StateVariable))`: listę odczytywanych zmiennych stanu (podzbiór `variables_read`)
+- `state_variables_written (list(StateVariable))`: listę zapisywanych zmiennych stanu (podzbiór `variables_written`)

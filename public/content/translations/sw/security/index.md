@@ -1,6 +1,6 @@
 ---
 title: Usalama wa Ethereum na uzuiaji wa utapeli
-description: Kuwa salama kwenye Ethereum
+description: "Jinsi ya kusalia salama kwenye Ethereum: linda mkoba wako na kirai cha kurejesha, tambua utapeli wa kawaida wa kripto na hadaa, na ujue la kufanya ikiwa mambo yataenda vibaya."
 lang: sw
 ---
 
@@ -79,7 +79,7 @@ Haiwezekani kuwazuia matapeli kabisa, lakini tunaweza kuwafanya wasiwe na ufanis
 
 ### Hadaa ya matangazo ya Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Hadaa ya kiungo cha Twitter](./twitterPhishingScam.png)
 
 Kuna mbinu ya kuhadaa kipengele cha onyesho la awali la kiungo cha Twitter (inayojulikana pia kama X) ili kuwadanganya watumiaji wafikirie kuwa wanatembelea tovuti halali. Mbinu hii inatumia utaratibu wa Twitter wa kuzalisha maonyesho ya awali ya URL zilizoshirikiwa kwenye tweets, na inaonyesha _kutoka ethereum.org_ kwa mfano (iliyoonyeshwa hapo juu), wakati kwa kweli wanaelekezwa kwenye tovuti hasidi.
 
@@ -97,7 +97,7 @@ Utapeli huu kwa kawaida huweka muda mfupi wa fursa ya kudai zawadi ili kuunda hi
 
 Toleo la hali ya juu la hili lilitokea Julai 2020, wakati akaunti za Twitter za watu mashuhuri na mashirika zilipodukuliwa. Mdukuzi huyo alichapisha kwa wakati mmoja utoaji wa zawadi wa Bitcoin kwenye akaunti zilizodukuliwa. Ingawa tweets za udanganyifu ziligunduliwa haraka na kufutwa, wadukuzi bado walifanikiwa kutoroka na bitcoin 11 (au $500,000 kufikia Septemba 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Utapeli kwenye Twitter](./appleTwitterScam.png)
 
 ### Utoaji wa zawadi wa watu mashuhuri {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin hutumiwa mara nyingi katika utapeli huu, lakini watu wengine wen
 
 **Utoaji wa zawadi daima ni utapeli. Ukituma pesa zako kwenye akaunti hizi, utazipoteza milele.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Utapeli kwenye YouTube](./youtubeScam.png)
 
 ### Utapeli wa usaidizi {#support-scams}
 
@@ -115,7 +115,7 @@ Sarafu-fiche ni teknolojia changa na isiyoeleweka vizuri. Utapeli wa kawaida una
 
 Mengi ya majadiliano kuhusu Ethereum hufanyika kwenye Discord. Matapeli wa usaidizi kwa kawaida watapata lengo lao kwa kutafuta maswali ya usaidizi katika chaneli za umma za discord na kisha kumtumia muulizaji ujumbe wa faragha wakitoa usaidizi. Kwa kujenga uaminifu, matapeli wa usaidizi hujaribu kukuhadaa ili ufichue funguo zako za siri au kutuma pesa zako kwenye mikoba yao.
 
-![A support scam on Discord](./discordScam.png)
+![Utapeli wa usaidizi kwenye Discord](./discordScam.png)
 
 Kama kanuni ya jumla, wafanyakazi hawatowahi kuwasiliana nawe kupitia chaneli za faragha, zisizo rasmi. Baadhi ya mambo rahisi ya kukumbuka unaposhughulika na usaidizi:
 
@@ -162,7 +162,7 @@ Walaghai hawa mara nyingi hupata walengwa kwa kutumia akaunti feki kwenye YouTub
 
 **Usiamini wageni wa mtandaoni kuwekeza kwa niaba yako. Utapoteza kripto yako.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Utapeli wa dalali wa biashara kwenye YouTube](./brokerScam.png)
 
 ### Utapeli wa mabwawa ya uchimbaji wa kripto {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Baadhi ya mambo ya kukumbuka:
 
 ### Utapeli wa mgao wa bure {#airdrop-scams}
 
-Utapeli wa mgao wa bure unahusisha mradi wa utapeli kutoa mgao wa bure wa rasilimali (NFT, tokeni) kwenye mkoba wako na kukutuma kwenye tovuti ya utapeli ili kudai rasilimali hiyo ya mgao wa bure. Utaulizwa kuingia na mkoba wako wa Ethereum na "kuidhinisha" muamala unapojaribu kudai. Muamala huu unahatarisha akaunti yako kwa kutuma funguo zako za umma na za siri kwa tapeli. Aina mbadala ya utapeli huu inaweza kukufanya uthibitishe muamala unaotuma pesa kwenye akaunti ya tapeli.
+Utapeli wa mgao wa bure unahusisha mradi wa utapeli kutoa mgao wa bure wa rasilimali (NFT, tokeni) kwenye mkoba wako na kukutuma kwenye tovuti ya utapeli ili kudai rasilimali hiyo ya mgao wa bure. Utaombwa kuingia kwa kutumia mkoba wako wa Ethereum na "kuidhinisha" muamala unapojaribu kudai. Sahihi hiyo haitumi ufunguo wako wa siri popote, lakini inaweza kumpa tapeli ruhusa ya kuhamisha pesa zako: idhini ya tokeni, "kibali" kilichosainiwa, au ukaimishaji wa akaunti yako yote (tazama hapa chini). Aina mbadala ya utapeli huu inaweza kukufanya uthibitishe muamala unaotuma pesa kwenye akaunti ya tapeli.
 
 [Zaidi kuhusu utapeli wa mgao wa bure](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Hadaa ya ukaimishaji (EIP-7702) {#delegation-phishing}
+
+Tangu [sasisho la Pectra](/roadmap/pectra/), akaunti ya Ethereum inaweza kukaimisha tabia yake kwa mkataba mahiri kwa kutumia EIP-7702. Mikoba hutumia hii kwa vipengele kama vile ukusanyaji wa mafungu na ufadhili wa gesi. Matapeli pia huitumia. Mtu ambaye tayari ana kirai chako cha kurejesha anaweza kukaimisha akaunti yako kwa mkataba unaochukua ETH yoyote inayotumwa kwake. Tovuti feki inaweza kujaribu kukufanya usaini ukaimishaji kwa mkataba wake yenyewe. Na ukiwa umewasha akaunti janja, uthibitisho mmoja unaweza kukusanya idhini kadhaa za tokeni kwa wakati mmoja. Mkataba hasidi wa ukaimishaji hufanya kazi kila wakati akaunti yako inapoitwa au kupokea ETH, kwa hivyo inaweza kuhamisha ETH, tokeni na NFT zako.
+
+Ukaimishaji hubaki pale hadi utakapouondoa, na baadhi husainiwa ili kufanya kazi kwenye kila mtandao unaotumia EIP-7702.
+
+- Programu hazipaswi kukuuliza usaini ukaimishaji, kwa hivyo tovuti inayoomba moja ni dalili ya hatari
+- Ikiwa mkoba wako unasema ombi litabadilisha msimbo wa akaunti yako, simama isipokuwa kama ulilianzisha wewe mwenyewe
+
+[Jinsi ya kuangalia na kuondoa ukaimishaji wa EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Hadaa ya sahihi (kibali) {#permit-phishing}
+
+Baadhi ya tokeni hukuruhusu kuidhinisha matumizi kwa sahihi badala ya muamala. Hii inaitwa "kibali" (ERC-2612), na programu nyingi hutumia mkataba wa pamoja unaoitwa Permit2 kufanya vivyo hivyo kwa karibu tokeni yoyote. Kwa sababu hakuna kinachotumwa kwenye mnyororo wa vitalu unaposaini, haigharimu chochote na inaonekana haina madhara. Lakini mtu yeyote anayeshikilia sahihi hiyo anaweza kuiwasilisha na kuweka kibali kwenye tokeni zako. Makataa ya kibali yanaweza kuwekwa mbali sana kiasi kwamba hakiishi muda wake kamwe.
+
+- Chukulia ombi lolote la "saini ili kudai", "saini ili kuthibitisha" au "saini ili kuingia" linalotaja tokeni, kiasi au mtumiaji kama idhini
+- Soma kile ambacho mkoba wako unaonyesha kabla ya kusaini, hasa anwani ya mtumiaji na kiasi
+- Futa idhini za tokeni ambazo huhitaji tena, ikiwa ni pamoja na idhini kwa Permit2
+
+[Jinsi ya kufuta ufikiaji wa mkataba mahiri kwa pesa zako za kripto](/guides/how-to-revoke-token-access/)
+
+### Uwekaji sumu kwenye anwani {#address-poisoning}
+
+Matapeli huunda anwani inayoanza na kuishia na herufi sawa na ile uliyotuma hapo awali. Kisha wanafanya hamisho linalohusisha anwani hiyo kuonekana katika historia yako, wakati mwingine lile linaloonekana kama ulilituma: hamisho la thamani ya sifuri, kiasi kidogo sana cha "vumbi" au nakala feki ya tokeni halisi. Baadaye, unaponakili anwani kutoka kwenye historia yako, unanakili yao kimakosa na kuwatumia pesa zako.
+
+- Usinakili kamwe anwani kutoka kwenye historia yako ya miamala
+- Hifadhi anwani unazotumia mara kwa mara kwenye kitabu cha anwani cha mkoba wako
+- Angalia anwani nzima, si tu herufi chache za kwanza na za mwisho
+- Tuma kiasi kidogo cha majaribio kwanza kwa chochote kikubwa, thibitisha na mpokeaji kwamba kimefika, kisha ubandike anwani tena kutoka kwenye kitabu chako cha anwani, si kutoka kwenye historia yako
+
+[Zaidi kuhusu uwekaji sumu kwenye anwani](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,13 +260,14 @@ Nywila imara ambayo imefichuliwa katika uvunjaji wa data si nywila imara tena. T
 
 Kukumbuka nywila imara, za kipekee kwa kila akaunti uliyo nayo si jambo zuri. Kidhibiti nywila kinatoa hifadhi salama, iliyosimbwa kwa njia fiche kwa nywila zako zote ambazo unaweza kuzifikia kupitia nywila moja kuu imara. Pia hupendekeza nywila imara unapojisajili kwa huduma mpya, kwa hivyo si lazima uunde yako mwenyewe. Vidhibiti nywila vingi pia vitakuambia ikiwa umehusika katika uvunjaji wa data, na kukuruhusu kubadilisha nywila kabla ya mashambulizi yoyote hasidi.
 
-![Example of using a password manager](./passwordManager.png)
+![Mfano wa kutumia kidhibiti nywila](./passwordManager.png)
 
 #### Jaribu kidhibiti nywila: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Au angalia [vidhibiti nywila vingine vinavyopendekezwa](https://www.privacytools.io/secure-password-manager)
 
 ### Tumia Uthibitishaji wa Hatua Mbili {#two-factor-authentication}

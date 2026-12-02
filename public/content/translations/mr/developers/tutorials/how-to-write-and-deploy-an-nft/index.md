@@ -33,7 +33,7 @@ NFT मुळे ब्लॉकचेन लोकांच्या नजर�
 
 1. नॅव्हिगेशन बारमध्ये "Select an app" निवडून आणि "Create new app" वर क्लिक करून तुमच्या Alchemy डॅशबोर्डमधील "Create new app" पेजवर जा.
 
-![Create your app](./alchemy-create-new-app.png)
+![तुमचे ॲप तयार करा](./alchemy-create-new-app.png)
 
 2. तुमच्या ॲपला नाव द्या (आम्ही “My First NFT!” निवडले), एक लहान वर्णन द्या आणि युज केस निवडा. पुढे, "Ethereum" शोधा आणि नेटवर्क निवडा. आम्ही ॲप्लिकेशन डेव्हलपमेंटसाठी शिफारस केलेले टेस्टनेट, Sepolia वापरू ([इथेरियम नेटवर्क](/developers/docs/networks/#ethereum-testnets) पहा).
 
@@ -45,7 +45,7 @@ NFT मुळे ब्लॉकचेन लोकांच्या नजर�
 
 तुम्ही [येथे](https://metamask.io/download) मोफत मेटामास्क खाते डाउनलोड आणि तयार करू शकता. जेव्हा तुम्ही खाते तयार करत असाल, किंवा तुमच्याकडे आधीपासून खाते असेल, तेव्हा नेटवर्क निवड मेनू वापरून "Sepolia" टेस्टनेटवर स्विच करण्याचे सुनिश्चित करा (जेणेकरून आम्ही खऱ्या पैशांशी व्यवहार करत नाही). जर तुम्हाला Sepolia सूचीबद्ध दिसत नसेल, तर वरच्या उजव्या कोपऱ्यातील मेनू उघडा, "Networks" निवडा आणि "Show test networks" चालू करा ([टेस्टनेट पाहण्यासाठी मेटामास्कचे मार्गदर्शक](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) पहा).
 
-![Set Sepolia as your network](./metamask-sepolia.png)
+![Sepolia तुमचे नेटवर्क म्हणून सेट करा](./metamask-sepolia.png)
 
 ## पायरी 4: फॉसेटमधून इथर जोडा {#step-4-add-ether-from-a-faucet}
 
@@ -232,7 +232,7 @@ mkdir scripts
 
 - HTTP Alchemy API URL मिळवण्यासाठी खाली पहा आणि ती तुमच्या क्लिपबोर्डवर कॉपी करा
 
-![Copy your Alchemy API URL](./copy-alchemy-api-url.mp4#842x480)
+![तुमची Alchemy API URL कॉपी करा](./copy-alchemy-api-url.mp4#842x480)
 
 तुमची `.env` आता अशी दिसली पाहिजे:
 
@@ -364,11 +364,11 @@ Contract deployed to address: 0x4C5266cCc4b3F426965d2f51b6D910325a0E7650
 
 जर आपण [Sepolia Etherscan](https://sepolia.etherscan.io/) वर गेलो आणि आमचा कॉन्ट्रॅक्ट पत्ता शोधला तर आपल्याला दिसेल की ते यशस्वीरित्या प्रस्थापित झाले आहे. जर तुम्हाला ते लगेच दिसत नसेल, तर कृपया थोडा वेळ प्रतीक्षा करा कारण यास थोडा वेळ लागू शकतो. व्यवहार असा काहीसा दिसेल:
 
-![View your transaction address on Etherscan](./etherscan-sepoila-contract-creation.png)
+![Etherscan वर तुमचा व्यवहार पत्ता पहा](./etherscan-sepoila-contract-creation.png)
 
 From पत्ता तुमच्या मेटामास्क खाते पत्त्याशी जुळला पाहिजे आणि To पत्ता “Contract Creation” असे म्हणेल. जर आपण व्यवहारावर क्लिक केले, तर आपल्याला To फील्डमध्ये आमचा कॉन्ट्रॅक्ट पत्ता दिसेल:
 
-![View your contract address on Etherscan](./etherscan-sepolia-tx-details.png)
+![Etherscan वर तुमचा कॉन्ट्रॅक्ट पत्ता पहा](./etherscan-sepolia-tx-details.png)
 
 व्वा! तुम्ही नुकतेच तुमचे NFT स्मार्ट कॉन्ट्रॅक्ट इथेरियम (टेस्टनेट) चेनवर प्रस्थापित केले आहे!
 

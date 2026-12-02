@@ -55,7 +55,8 @@ lang: zh-tw
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - 適用於 Visual Studio Code 的以太坊 Solidity 語言
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - 由 Hardhat 團隊提供的 Solidity 與 Hardhat 支援
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - 使用 Prettier 的程式碼格式化工具
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - 使用 prettier 的程式碼格式化工具
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - 由 solc 與 Foundry 驅動的快速 Solidity 語言伺服器
 
 ## 延伸閱讀 {#further-reading}
 

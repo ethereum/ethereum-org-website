@@ -13,6 +13,7 @@ buttons:
   - content: Prozkoumat aplikace
     toId: find-a-prediction-market
     isSecondary: false
+description: "Co jsou predikční trhy? Zjistěte, jak trhy založené na Ethereu umožňují komukoli obchodovat s výsledky událostí z reálného světa a proč mohou být jejich kurzy tak přesné."
 ---
 
 Predikční trhy umožňují lidem kupovat a prodávat podíly na výsledku budoucích událostí. Cena podílu ukazuje, jak pravděpodobný se daný výsledek zdá trhu jako celku. Získaly si širokou pozornost během voleb v USA v roce 2024.

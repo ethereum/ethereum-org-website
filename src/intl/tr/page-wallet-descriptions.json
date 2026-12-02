@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone, açık kaynaklı bir donanım cüzdanıdır. İşlemleri çevrimdışı imzalamak için MetaMask ve Rabby gibi yazılım cüzdanlarıyla eşleşir.",
   "wallet-railway-wallet-description": "Railway Wallet, gizli transferler ve merkeziyetsiz finansa (DeFi) gizli erişim için Ethereum ve diğer Ethereum Sanal Makinesi (EVM) zincirlerindeki Railgun protokolünü entegre eden gizlilik odaklı bir cüzdandır.",
-  "wallet-ready-wallet-description": "Eski adıyla Argent olan Ready, Starknet için mobilde ve tarayıcıda kullanılabilen, gözetimsiz bir akıllı hesap cüzdanıdır. Mobil uygulama, hesap kurtarma için bir kurtarma ifadesi yerine koruyucuları kullanır.",
+  "wallet-ready-wallet-description": "Eski adıyla Ready Wallet ve Argent X olan Ready X, Starknet için mobilde ve tarayıcıda kullanılabilen gözetimsiz bir akıllı hesap cüzdanıdır. Mobil uygulama, hesap kurtarma için kurtarma ifadesi yerine koruyucular kullanır.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet, katman 2 (L2) ağları dahil olmak üzere Ethereum Sanal Makinesi (EVM) ağları için değiştirilemez token (NFT) desteğine sahip, tarayıcı uzantısı ile iOS ve Android uygulamaları olarak sunulan gözetimsiz bir cüzdandır.",
   "wallet-frame-description": "Frame; macOS, Windows ve Linux'ta yerel olarak çalışan gizlilik odaklı bir Ethereum cüzdanıdır.",
   "wallet-metamask-description": "MetaMask, varlıkları tutmak ve Ethereum uygulamalarına bağlanmak için kullanılan, tarayıcı uzantısı ve mobil uygulama olarak sunulan gözetimsiz bir cüzdandır.",
