@@ -88,6 +88,41 @@ jobs:
             - On any error, print the error and exit non-zero so the workflow
               fails and the team is notified.
 
+      - name: Redact prepare execution log
+        id: redact_prepare
+        if: always() && steps.skip_check.outputs.skip == 'false'
+        continue-on-error: true
+        env:
+          REDACT_1: ${{ secrets.RELEASE_BOT_TOKEN }}
+          REDACT_2: ${{ secrets.GITHUB_TOKEN }}
+          REDACT_3: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDACT_4: ${{ secrets.NETLIFY_TOKEN }}
+          REDACT_5: ${{ secrets.MATTERMOST_ALERTS_WEBHOOK_URL }}
+        run: |
+          f="$RUNNER_TEMP/claude-execution-output.json"
+          [[ -f "$f" ]] || exit 0
+          python3 - "$f" <<'PY'
+          import base64, os, sys
+          p = sys.argv[1]
+          s = open(p).read()
+          for k, v in os.environ.items():
+              if k.startswith("REDACT_") and v:
+                  b64 = base64.b64encode(f"x-access-token:{v}".encode()).decode()
+                  s = s.replace(b64, "***").replace(v, "***")
+          open(p, "w").write(s)
+          PY
+
+      - name: Upload prepare execution log
+        if: always() && steps.skip_check.outputs.skip == 'false' && steps.redact_prepare.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepare-release-execution-log
+          path: ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 30
+          if-no-files-found: ignore
+          overwrite: true
+
       - name: Capture PR number / URL / version
         if: steps.skip_check.outputs.skip == 'false'
         id: capture_pr
@@ -246,6 +281,41 @@ jobs:
               skill already forbids this; do not work around it.
             - The full summary goes in the PR comment (--post-comment). Do NOT
               write it anywhere else — Mattermost only gets a pass/fail line.
+
+      - name: Redact review execution log
+        id: redact_review
+        if: always() && steps.wait.outputs.outcome == 'success'
+        continue-on-error: true
+        env:
+          REDACT_1: ${{ secrets.RELEASE_BOT_TOKEN }}
+          REDACT_2: ${{ secrets.GITHUB_TOKEN }}
+          REDACT_3: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDACT_4: ${{ secrets.NETLIFY_TOKEN }}
+          REDACT_5: ${{ secrets.MATTERMOST_ALERTS_WEBHOOK_URL }}
+        run: |
+          f="$RUNNER_TEMP/claude-execution-output.json"
+          [[ -f "$f" ]] || exit 0
+          python3 - "$f" <<'PY'
+          import base64, os, sys
+          p = sys.argv[1]
+          s = open(p).read()
+          for k, v in os.environ.items():
+              if k.startswith("REDACT_") and v:
+                  b64 = base64.b64encode(f"x-access-token:{v}".encode()).decode()
+                  s = s.replace(b64, "***").replace(v, "***")
+          open(p, "w").write(s)
+          PY
+
+      - name: Upload review execution log
+        if: always() && steps.wait.outputs.outcome == 'success' && steps.redact_review.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-release-execution-log
+          path: ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 30
+          if-no-files-found: ignore
+          overwrite: true
 
       - name: Announce ready for human
         if: steps.wait.outputs.outcome == 'success'
