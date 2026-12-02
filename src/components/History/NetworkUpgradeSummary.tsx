@@ -52,7 +52,7 @@ const NetworkUpgradeSummary = ({ name }: NetworkUpgradeSummaryProps) => {
           </Flex>
         )
       })}
-      {ethPriceInUSD && (
+      {!!ethPriceInUSD && (
         <Flex>
           <Emoji className="me-2 text-sm" text=":money_bag:" />
           {t("page-history-eth-price")}:{" "}
@@ -62,7 +62,7 @@ const NetworkUpgradeSummary = ({ name }: NetworkUpgradeSummaryProps) => {
           }).format(ethPriceInUSD)}
         </Flex>
       )}
-      {waybackLink && (
+      {!!waybackLink && (
         <Flex>
           <Emoji className="me-2 text-sm" text=":desktop_computer:" />
           <InlineLink href={waybackLink}>

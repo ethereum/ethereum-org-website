@@ -118,10 +118,11 @@ const withdrawalsTabComparison: AgentTagWriter = (_, text) => {
 }
 
 // The card shows the first sentence of the description, like the component.
-const videoWatch: AgentTagWriter = async ({ slug }, text) => {
+const videoWatch: AgentTagWriter = async ({ slug, startTime }, text) => {
   const { frontmatter, content } = await getVideoData(slug, text.locale)
+  const start = Number(startTime) > 0 ? `&t=${Number(startTime)}` : ""
   return blocks([
-    `▶ [${frontmatter.title}](https://www.youtube.com/watch?v=${frontmatter.youtubeId})`,
+    `▶ [${frontmatter.title}](https://www.youtube.com/watch?v=${frontmatter.youtubeId}${start})`,
     frontmatter.description.split(/(?<=\.)\s/)[0],
     !!content.trim() &&
       `[${text.t("page-videos", "page-videos-watch-with-transcript")}](/videos/${slug}/)`,

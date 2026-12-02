@@ -122,6 +122,10 @@ test("an unknown tag, an unsupported form or a missing value fails", async () =>
   await expect(resolve('<GasTxDiagram preset="x" />')).rejects.toThrow(
     /stand alone/
   )
+  for (const fig of ["{x}", '""', "{1.5}", ""])
+    await expect(
+      resolve(`<GasTxDiagram fig${fig ? `=${fig}` : ""} />`)
+    ).rejects.toThrow(/stand alone/)
   await expect(resolve("See <GasTxDiagram /> here.")).rejects.toThrow(
     /stand alone/
   )
@@ -221,6 +225,12 @@ test("a component tag is written from its props", async () => {
   expect(out).toBe(
     "- Item\n  Upgrade altair | 74,240 | See [docs](/x/). | id,isShipped,name"
   )
+  expect(
+    await toAgentMarkdown('<Demo name="a" id={1} fig={3} />', {
+      dir: "/content/",
+      tags: componentAgentTags(writers, agentText("en")),
+    })
+  ).toMatch(/\| fig,id,name$/)
   const ur = await toAgentMarkdown('<Demo name="x" id={2} />', {
     dir: "/content/",
     tags: componentAgentTags(writers, agentText("ur")),
@@ -332,6 +342,9 @@ test("a video reads as its title, first sentence and transcript link", async () 
   expect(out).toMatch(
     /^▶ \[.+\]\(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+\)\n\n[^\n]+\.\n\n\[Watch with transcript\]\(\/videos\/defi-future-of-finance\/\)$/
   )
+  expect(
+    await write('<VideoWatch slug="defi-future-of-finance" startTime="263" />')
+  ).toMatch(/\?v=[\w-]+&t=263\)/)
   await expect(write('<VideoWatch slug="no-such-video" />')).rejects.toThrow()
 })
 

@@ -63,14 +63,20 @@ export const toAgentMarkdown = async (
 
     const match = line.match(TAG_LINE)
     const isDiagram = DIAGRAM.test(match?.[2] ?? "")
-    const { fig, ...props } = parseProps(match?.[3] ?? "")
-    if (!match || (isDiagram && Object.keys(props).length))
+    const props = parseProps(match?.[3] ?? "")
+    const { fig, ...extra } = props
+    if (
+      !match ||
+      (isDiagram &&
+        (Object.keys(extra).length ||
+          (fig !== undefined && !/^\d+$/.test(fig))))
+    )
       throw new Error(
-        `line ${i + 1}: a tag with agent text must stand alone on its line, self-closing, with string or {literal} props (a diagram takes only fig): ${line.trim()}`
+        `line ${i + 1}: a tag with agent text must stand alone on its line, self-closing, with string or {literal} props (a diagram takes only a numeric fig): ${line.trim()}`
       )
     const [, indent, name] = match
     if (isDiagram) n += 1
-    const number = Number(fig ?? n)
+    const number = isDiagram && fig ? Number(fig) : n
     const write = tags[name]
     if (!write)
       throw new Error(`line ${i + 1}: <${name} /> has no agent text entry`)
