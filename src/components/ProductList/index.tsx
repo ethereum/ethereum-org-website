@@ -14,6 +14,8 @@ import { Grid } from "@/components/ui/grid"
 
 import { cn } from "@/lib/utils/cn"
 
+import type { ProductListEntry } from "@/data/product-lists"
+
 export type ProductListContent = {
   title: string
   description: React.ReactNode | React.ReactNode[]
@@ -119,3 +121,26 @@ const ProductList = ({
 }
 
 export default ProductList
+
+type ProductListTranslator = {
+  (key: string, values?: Record<string, string>): string
+  rich: (
+    key: string,
+    values: Record<string, (chunks: React.ReactNode) => React.ReactNode>
+  ) => React.ReactNode
+}
+
+/** `ProductListContent` from shared entries (`@/data/product-lists`). */
+export const productListContent = (
+  t: ProductListTranslator,
+  entries: ProductListEntry[],
+  images: Record<string, ImageProps["src"]>,
+  rich: Record<string, (chunks: React.ReactNode) => React.ReactNode> = {}
+): ProductListContent[] =>
+  entries.map(({ id, description, href, cta, brand }) => ({
+    title: t(`${id}-title`),
+    description: description.map((key) => t.rich(key, rich)),
+    image: images[id],
+    href,
+    ctaLabel: brand ? t(cta, { brand: t(`${id}-brand`) }) : t(cta),
+  }))
