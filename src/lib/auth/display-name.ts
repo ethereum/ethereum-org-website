@@ -1,7 +1,7 @@
 /**
  * Display names: what a learner is called in the header and on their profile.
  * Shared by the browser (instant feedback) and the server (which enforces
- * them, plus a word filter: `server.ts`).
+ * them, plus a word filter: `name-filter.ts`).
  */
 
 export const DISPLAY_NAME_MIN = 2
