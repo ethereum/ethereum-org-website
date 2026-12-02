@@ -1,19 +1,7 @@
 "use client"
 
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react"
-import {
-  Check,
-  Coins,
-  HandHeart,
-  Hourglass,
-  Layers,
-  type LucideIcon,
-  Package,
-  Signpost,
-  Store,
-  TriangleAlert,
-  Users,
-} from "lucide-react"
+import { Check } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useLocale } from "next-intl"
 
@@ -40,7 +28,7 @@ import {
 } from "@/components/ui/dialog-modal"
 import { EdgeScrollContainer } from "@/components/ui/edge-scroll-container"
 import { Grid } from "@/components/ui/grid"
-import { Tag, type TagProps } from "@/components/ui/tag"
+import { LinkWithArrow } from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
 import { trackCustomEvent } from "@/lib/utils/matomo"
@@ -61,9 +49,6 @@ import { useLocalStorage } from "@/hooks/useLocalStorage"
 type HistoryChaptersProps = {
   chapters: HistoryChapter[]
   labels: HistoryLabels
-  /** Primary CTA under the grid; opens the first chapter. */
-  startLabel: string
-  startEvent: MatomoEventOptions
   readAllEvent: MatomoEventOptions
   /** Page anchors the closing chapter hands off to. */
   finalCtas: { label: string; href: string }[]
@@ -79,21 +64,28 @@ const SWIPE_MIN_PX = 48
 // results anchored there open the dialog.
 const chapterHash = (slug: string) => `history-${slug}`
 
-// Each beat of the story keeps one icon and color across every chapter.
-const BEATS: Record<
-  HistoryBeat,
-  { icon: LucideIcon; tag: NonNullable<TagProps["status"]> }
-> = {
-  setting: { icon: Hourglass, tag: "normal" },
-  vendors: { icon: Store, tag: "tag-red" },
-  commons: { icon: Users, tag: "tag-green" },
-  pay: { icon: Coins, tag: "tag-yellow" },
-  sold: { icon: Package, tag: "accent-c" },
-  handoff: { icon: Signpost, tag: "primary" },
-  pattern: { icon: Layers, tag: "accent-a" },
-  catch: { icon: TriangleAlert, tag: "tag-red" },
-  ask: { icon: HandHeart, tag: "tag-green" },
-}
+// "Chapter 2: 1980-1991" as a plain eyebrow: bold number, regular years.
+const ChapterEyebrow = ({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) => (
+  <p
+    className={cn(
+      "text-sm text-primary uppercase [&_strong]:font-bold",
+      className
+    )}
+  >
+    {children}
+  </p>
+)
+
+// The step's beat ("What was actually sold"): the question its headline answers.
+const BeatEyebrow = ({ children }: { children: ReactNode }) => (
+  <p className="text-sm font-bold text-body-medium uppercase">{children}</p>
+)
 
 /**
  * Six era cards that open one stepped dialog. Every string arrives resolved
@@ -103,8 +95,6 @@ const BEATS: Record<
 const HistoryChapters = ({
   chapters,
   labels,
-  startLabel,
-  startEvent,
   readAllEvent,
   finalCtas,
   citations,
@@ -324,15 +314,10 @@ const HistoryChapters = ({
 
   const renderStep = (s: HistoryStep, i: number, sizer: boolean) => {
     if (!active) return null
-    const { icon: BeatIcon, tag } = BEATS[s.id]
     const ledger = s.stat ? ledgerFor(s.id) : []
     const body = renderBody(s, tooltipHost, sizer)
     return (
       <>
-        <div aria-hidden className="flex flex-col items-start gap-4 md:hidden">
-          <Tag status="tag">{active.chapterLabel}</Tag>
-          <p className="text-2xl font-black">{active.title}</p>
-        </div>
         {/* The era banner opens each chapter, so a new chapter reads as one. */}
         {i === 0 && (
           <div className="relative aspect-[3/1] shrink-0 overflow-hidden rounded-base bg-background-highlight">
@@ -343,15 +328,28 @@ const HistoryChapters = ({
               sizes="(max-width: 768px) 100vw, 640px"
               className="object-cover"
             />
+            {/* The chapter is named once, on its banner; later steps carry
+                only their beat. */}
+            <ChapterEyebrow className="absolute start-3 bottom-3 rounded-full bg-primary-low-contrast px-3 py-1">
+              {active.chapterLabel}
+            </ChapterEyebrow>
           </div>
         )}
         <p className="sr-only">{s.positionLabel}</p>
-        <Tag status={tag} className="gap-1.5 self-start">
-          <BeatIcon aria-hidden className="size-3.5" />
-          {s.eyebrow}
-        </Tag>
-        <p className="text-h3 font-bold">{s.headline}</p>
+        <div className="flex flex-col gap-2">
+          <BeatEyebrow>{s.eyebrow}</BeatEyebrow>
+          <p className="text-h3 font-black">{s.headline}</p>
+        </div>
         {sizer ? body : <DialogDescription asChild>{body}</DialogDescription>}
+        {/* The closing step's secondary hand-offs read as part of its ask,
+            so the footer keeps the same Back + one action as every step. */}
+        {!nextChapter &&
+          i === active.steps.length - 1 &&
+          finalCtas.slice(1).map(({ label, href }) => (
+            <LinkWithArrow key={href} href={href} onClick={jumpTo(href)}>
+              {label}
+            </LinkWithArrow>
+          ))}
         {/* From chapter 2 on: in chapter 1 a single row repeats the step. */}
         {ledger.length > 1 && (
           <div className="flex flex-col gap-3 border-t pt-4">
@@ -430,35 +428,29 @@ const HistoryChapters = ({
               />
             </div>
           )}
-          <Tag status="tag" className="self-start">
-            {chapter.chapterLabel}
-          </Tag>
+          <ChapterEyebrow>{chapter.chapterLabel}</ChapterEyebrow>
           <h3
             id={crawler ? chapterHash(chapter.slug) : undefined}
-            className="text-h3"
+            className="text-h3 font-black"
           >
             {chapter.title}
           </h3>
         </div>
-        {chapter.steps.map((s) => {
-          const { icon: BeatIcon, tag } = BEATS[s.id]
-          return (
-            <section key={s.id} className="flex flex-col gap-3">
-              <Tag status={tag} className="gap-1.5 self-start">
-                <BeatIcon aria-hidden className="size-3.5" />
-                {s.eyebrow}
-              </Tag>
-              <h4 className="text-h5">{s.headline}</h4>
-              {renderBody(s, readAllTooltipHost, crawler)}
-              {s.stat && (
-                <p className="flex flex-col border-s-4 border-primary ps-4">
-                  <span className="font-bold">{s.stat.label}</span>
-                  <span className="text-body-medium">{s.stat.detail}</span>
-                </p>
-              )}
-            </section>
-          )
-        })}
+        {chapter.steps.map((s) => (
+          <section key={s.id} className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <BeatEyebrow>{s.eyebrow}</BeatEyebrow>
+              <h4 className="text-h5 font-black">{s.headline}</h4>
+            </div>
+            {renderBody(s, readAllTooltipHost, crawler)}
+            {s.stat && (
+              <p className="flex flex-col border-s-4 border-primary ps-4">
+                <span className="font-bold">{s.stat.label}</span>
+                <span className="text-body-medium">{s.stat.detail}</span>
+              </p>
+            )}
+          </section>
+        ))}
       </article>
     ))
 
@@ -510,66 +502,56 @@ const HistoryChapters = ({
                       )
                     )}
                   </CardBanner>
-                  <Tag status="tag" className="self-start">
-                    {chapter.chapterLabel}
-                  </Tag>
+                  <ChapterEyebrow>{chapter.chapterLabel}</ChapterEyebrow>
                   <CardTitle asChild>
-                    <h3>{chapter.title}</h3>
+                    <h3 id={`${chapterHash(chapter.slug)}-title`}>
+                      {chapter.title}
+                    </h3>
                   </CardTitle>
                   <CardParagraph className="hidden md:block">
                     {chapter.hook}
                   </CardParagraph>
-                  {/* Pinned to the bottom so the links line up across a row. */}
-                  <div className="mt-auto flex flex-col gap-4">
-                    {/* Stretched over the card: the whole tile is the hit area. */}
-                    <Button
-                      ref={(node) => {
-                        triggerRefs.current[chapter.slug] = node
-                      }}
-                      variant="link"
-                      aria-haspopup="dialog"
-                      customEventOptions={
-                        isPartial ? chapter.events.resume : chapter.events.open
-                      }
-                      onClick={() =>
-                        openChapter(chapter.slug, isPartial ? seen - 1 : 0)
-                      }
-                      className="w-fit after:absolute after:inset-0 after:content-['']"
-                    >
-                      {isRead
-                        ? labels.readAgain
-                        : isPartial
-                          ? labels.resume
-                          : labels.openChapter}
-                      <ChevronNext className="size-4" />
-                    </Button>
-                  </div>
                 </CardContent>
+                {/* Covers the card: the whole tile is the hit area. */}
+                <button
+                  ref={(node) => {
+                    triggerRefs.current[chapter.slug] = node
+                  }}
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-describedby={`${chapterHash(chapter.slug)}-title`}
+                  onClick={() => {
+                    trackCustomEvent(
+                      isPartial ? chapter.events.resume : chapter.events.open
+                    )
+                    openChapter(chapter.slug, isPartial ? seen - 1 : 0)
+                  }}
+                  className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span className="sr-only">
+                    {isRead
+                      ? labels.readAgain
+                      : isPartial
+                        ? labels.resume
+                        : labels.openChapter}
+                  </span>
+                </button>
               </Card>
             )
           })}
         </Grid>
       </EdgeScrollContainer>
 
-      <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
-        <Button
-          customEventOptions={startEvent}
-          onClick={() => openChapter(chapters[0].slug)}
-          className="w-full sm:w-auto"
-        >
-          {startLabel}
-          <ChevronNext className="size-5" />
-        </Button>
-        <Button
-          ref={readAllTriggerRef}
-          variant="link"
-          aria-haspopup="dialog"
-          customEventOptions={readAllEvent}
-          onClick={() => setReadAllOpen(true)}
-        >
-          {labels.readAll}
-        </Button>
-      </div>
+      <Button
+        ref={readAllTriggerRef}
+        variant="link"
+        aria-haspopup="dialog"
+        customEventOptions={readAllEvent}
+        onClick={() => setReadAllOpen(true)}
+        className="mx-auto"
+      >
+        {labels.readAll}
+      </Button>
 
       <Dialog
         open={!!active}
@@ -577,11 +559,12 @@ const HistoryChapters = ({
           if (!open) close()
         }}
         size="lg"
+        variant="simulator"
         fullscreenMobile
       >
         <DialogContent
           ref={contentRef}
-          className="flex flex-col gap-0 max-md:h-dvh md:max-h-[85dvh]"
+          className="flex flex-col gap-0 max-md:h-dvh md:max-h-[85dvh] md:max-w-3xl"
           onKeyDown={onKeyDown}
           // Focus the dialog itself, not its first button, so Enter reaches
           // the primary action instead of activating the close button.
@@ -598,54 +581,35 @@ const HistoryChapters = ({
         >
           {active && step && (
             <>
-              <DialogHeader className="mb-4 flex flex-col items-start gap-4 max-md:mb-2">
-                {/* Back sits up here, across from Close, so the footer holds
-                    one full-width action on mobile in any language. Hidden,
-                    not removed, on a first step so the header keeps its height. */}
-                <Button
-                  variant="ghost"
-                  onClick={goBack}
-                  className={cn(
-                    "-ms-1 min-h-8 gap-1 py-1 ps-1 pe-3 [&>svg]:size-5",
-                    stepIndex === 0 && "invisible"
-                  )}
+              {/* The card the reader just clicked named the chapter, so the
+                  title only labels the dialog; the bar shares Close's row. */}
+              <DialogHeader className="mb-6 flex items-center gap-4">
+                <DialogTitle className="sr-only">{active.title}</DialogTitle>
+                <div
+                  role="group"
+                  aria-label={labels.progress}
+                  className="flex flex-1"
                 >
-                  <ChevronPrev />
-                  {labels.back}
-                </Button>
-                {/* Below md these scroll with the step (copy in renderStep) so
-                    only Back/Close and the bar stay fixed; the title still
-                    names the dialog while hidden. */}
-                <div className="flex flex-col items-start gap-4 max-md:hidden">
-                  <Tag status="tag">{active.chapterLabel}</Tag>
-                  <DialogTitle>{active.title}</DialogTitle>
+                  {active.steps.map(({ id, goToLabel }, i) => (
+                    <Button
+                      key={id}
+                      variant="ghost"
+                      size="sm"
+                      aria-label={goToLabel}
+                      aria-current={i === stepIndex ? "step" : undefined}
+                      onClick={() => goTo(i)}
+                      className="min-h-0 flex-1 rounded-none px-0.5 py-2 max-md:pointer-events-none"
+                    >
+                      <span
+                        className={cn(
+                          "block h-1 w-full rounded-full",
+                          i <= stepIndex ? "bg-primary" : "bg-body-light"
+                        )}
+                      />
+                    </Button>
+                  ))}
                 </div>
               </DialogHeader>
-
-              <div
-                role="group"
-                aria-label={labels.progress}
-                className="mb-4 flex max-md:mb-6"
-              >
-                {active.steps.map(({ id, goToLabel }, i) => (
-                  <Button
-                    key={id}
-                    variant="ghost"
-                    size="sm"
-                    aria-label={goToLabel}
-                    aria-current={i === stepIndex ? "step" : undefined}
-                    onClick={() => goTo(i)}
-                    className="min-h-0 flex-1 rounded-none px-0.5 py-3 max-md:pointer-events-none max-md:py-0"
-                  >
-                    <span
-                      className={cn(
-                        "block h-1.5 w-full rounded-full max-md:h-1",
-                        i <= stepIndex ? "bg-primary" : "bg-body-light"
-                      )}
-                    />
-                  </Button>
-                ))}
-              </div>
 
               {/* Invisible copies of every step share one grid cell to size it
                   to the chapter's tallest step, so the dialog keeps one height;
@@ -684,15 +648,27 @@ const HistoryChapters = ({
                 </HistoryScrollBody>
               </div>
 
-              {/* Top padding matches the dialog's bottom padding. */}
-              <DialogFooter className="flex pt-6 md:pt-8">
+              {/* Stretched: a two-line action (next chapter, long locales)
+                  keeps Back the same height. */}
+              <DialogFooter className="flex items-stretch gap-3 pt-6">
+                {stepIndex > 0 && (
+                  <Button
+                    variant="outline"
+                    onClick={goBack}
+                    className="shrink-0 max-sm:px-3"
+                  >
+                    <ChevronPrev className="size-5" />
+                    {/* Arrow only below sm, so the action gets the width. */}
+                    <span className="max-sm:sr-only">{labels.back}</span>
+                  </Button>
+                )}
                 {/* One element for Next and Read next chapter, so focus
                     survives the swap on a chapter's last step. The closing
                     chapter ends on its hand-offs instead. */}
                 {footerAction ? (
                   <Button
                     onClick={footerAction}
-                    className="w-full text-start sm:ms-auto sm:w-auto"
+                    className="flex-1 justify-center text-start sm:ms-auto sm:flex-none"
                   >
                     {isLast && nextChapter ? (
                       <span className="flex flex-col">
@@ -705,7 +681,15 @@ const HistoryChapters = ({
                     <ChevronNext className="size-5 shrink-0" />
                   </Button>
                 ) : (
-                  renderCtas("w-full")
+                  finalCtas[0] && (
+                    <ButtonLink
+                      href={finalCtas[0].href}
+                      onClick={jumpTo(finalCtas[0].href)}
+                      className="flex-1 sm:ms-auto sm:flex-none"
+                    >
+                      {finalCtas[0].label}
+                    </ButtonLink>
+                  )
                 )}
               </DialogFooter>
             </>
@@ -724,7 +708,7 @@ const HistoryChapters = ({
       >
         <DialogContent
           aria-describedby={undefined}
-          className="flex flex-col max-md:h-dvh md:max-h-[85dvh]"
+          className="flex flex-col max-md:h-dvh md:max-h-[85dvh] md:max-w-3xl"
           onCloseAutoFocus={onDialogClosed(() =>
             readAllTriggerRef.current?.focus()
           )}

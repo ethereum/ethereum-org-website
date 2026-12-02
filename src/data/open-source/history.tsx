@@ -43,6 +43,7 @@ export type HistoryBeat =
 
 export interface HistoryStep {
   id: HistoryBeat
+  /** "What was actually sold" */
   eyebrow: string
   headline: string
   body: string
@@ -71,8 +72,6 @@ export interface HistoryChapter {
   years: string
   title: string
   hook: string
-  /** "6 steps" */
-  stepsCountLabel: string
   steps: HistoryStep[]
   events: {
     open: MatomoEventOptions
@@ -224,7 +223,6 @@ export const getHistoryChapters = (
       years: t(`${p}-years`),
       title: t(`${p}-title`),
       hook: t(`${p}-hook`),
-      stepsCountLabel: t(`${PREFIX}-steps-count`, { count: total }),
       steps,
       events: {
         open: track(`Open ${slug}`),

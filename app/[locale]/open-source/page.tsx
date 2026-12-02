@@ -929,8 +929,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <HistoryChapters
             chapters={historyChapters}
             labels={getHistoryLabels(t)}
-            startLabel={t("page-open-source-history-start")}
-            startEvent={track(sections.history.id, "Start from beginning")}
             readAllEvent={track(sections.history.id, "Read all chapters")}
             finalCtas={[
               {
