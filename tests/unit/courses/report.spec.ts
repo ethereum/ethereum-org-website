@@ -24,14 +24,16 @@ test.describe("reportEventName", () => {
     )
   })
 
-  test("drops a leading formula character", () => {
+  test("keeps a leading formula character from running", () => {
     expect(reportEventName({ ...where, note: " =HYPERLINK(1)" })).toBe(
-      "wallets/keys/where | HYPERLINK(1)"
+      "wallets/keys/where | '=HYPERLINK(1)"
     )
-    expect(reportEventName({ ...where, note: "-+@ - typo" })).toBe(
-      "wallets/keys/where | typo"
+    expect(reportEventName({ ...where, note: "-1 is right" })).toBe(
+      "wallets/keys/where | '-1 is right"
     )
-    expect(reportEventName({ ...where, note: "=" })).toBe("wallets/keys/where")
+    expect(reportEventName({ ...where, note: "a = b" })).toBe(
+      "wallets/keys/where | a = b"
+    )
   })
 
   test("caps the note", () => {

@@ -21,13 +21,14 @@ export interface ReportContext {
   answer?: string[]
 }
 
-/** The note as stored and tracked: one line, capped, and no leading
- * `=`, `+`, `-` or `@`, which spreadsheets run as a formula in a CSV export */
+/** The note as stored and tracked: one line, capped. A leading `=`, `+`,
+ * `-` or `@` gets a `'` first, so a spreadsheet opening a CSV export reads
+ * text, not a formula */
 export const cleanNote = (note: string) =>
   note
-    .replace(/\s+/g, " ")
-    .replace(/^[\s=+\-@]+/, "")
     .trim()
+    .replace(/\s+/g, " ")
+    .replace(/^[=+\-@]/, "'$&")
     .slice(0, NOTE_MAX)
 
 /** Matomo event name: where the report came from, then the learner's words */
