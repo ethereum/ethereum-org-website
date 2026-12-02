@@ -7,7 +7,11 @@ import { expect, test } from "@playwright/test"
 import { DIAGRAM_FIGURE_TEXT } from "@/components/Diagrams/figure-text"
 
 import en from "@/intl/en/component-diagrams.json"
-import { toAgentMarkdown } from "@/lib/md/agent-markdown"
+import {
+  componentAgentTags,
+  createAgentText,
+  toAgentMarkdown,
+} from "@/lib/md/agent-markdown"
 import {
   diagramAgentTags,
   diagramFigureText,
@@ -21,7 +25,7 @@ const resolve = (markdown: string) =>
     tags: diagramAgentTags(DIAGRAM_FIGURE_TEXT, text),
   })
 
-test("every diagram tag reads in full, with every value filled", () => {
+test("every diagram tag reads in full, with every value filled", async () => {
   for (const [tag, figure] of Object.entries(DIAGRAM_FIGURE_TEXT)) {
     const out = diagramFigureText(figure, 1, text)
     expect(out, tag).toMatch(/^\*\*Figure 1: .+\.\*\*\n\n.+\n\n.+/)
@@ -29,7 +33,7 @@ test("every diagram tag reads in full, with every value filled", () => {
   }
 })
 
-test("every preset's description reads in full", () => {
+test("every preset's description reads in full", async () => {
   for (const [tag, figure] of Object.entries(DIAGRAM_FIGURE_TEXT)) {
     for (const preset of "presets" in figure ? figure.presets : []) {
       const out = text.t(`${figure.prefix}-description`, preset.values(text))
@@ -39,20 +43,20 @@ test("every preset's description reads in full", () => {
   }
 })
 
-test("presets with different descriptions each get a labelled block", () => {
-  const out = resolve("<AsyncVaultDiagram />")
+test("presets with different descriptions each get a labelled block", async () => {
+  const out = await resolve("<AsyncVaultDiagram />")
   expect(out).toMatch(
     /\n\n\*\*Deposit:\*\* .+requestDeposit.+\n\n\*\*Redeem:\*\* .+requestRedeem/
   )
   expect(out.match(/\*\*Figure/g)).toHaveLength(1)
   // The block figure's description reads the same in both scenarios.
-  const block = resolve("<BlockStateDiagram />")
+  const block = await resolve("<BlockStateDiagram />")
   expect(block.split("\n\n")).toHaveLength(3)
   expect(block).not.toContain("All succeed")
 })
 
-test("figures are numbered in page order, and a written fig wins", () => {
-  const out = resolve(
+test("figures are numbered in page order, and a written fig wins", async () => {
+  const out = await resolve(
     ["<GasEvmDiagram />", "", "Text.", "", "<GasTxDiagram fig={5} />"].join(
       "\n"
     )
@@ -63,14 +67,14 @@ test("figures are numbered in page order, and a written fig wins", () => {
   expect(out).not.toContain("Diagram")
 })
 
-test("the description quotes the model's numbers", () => {
-  const out = resolve("<VaultInterfaceDiagram />")
+test("the description quotes the model's numbers", async () => {
+  const out = await resolve("<VaultInterfaceDiagram />")
   expect(out).toContain("holds 1,050 assets for 1,000 shares, 1.05 assets")
 })
 
-test("numbers follow the locale", () => {
+test("numbers follow the locale", async () => {
   const ur = diagramTextFromMessages("ur", en)
-  const out = toAgentMarkdown("<GasEvmDiagram fig={2} />", {
+  const out = await toAgentMarkdown("<GasEvmDiagram fig={2} />", {
     dir: "/content/translations/ur/developers/docs/gas/",
     tags: diagramAgentTags(DIAGRAM_FIGURE_TEXT, ur),
   })
@@ -78,8 +82,8 @@ test("numbers follow the locale", () => {
   expect(out).toContain("۲۱٬۰۰۰")
 })
 
-test("code, inline code and indentation are respected", () => {
-  const out = resolve(
+test("code, inline code and indentation are respected", async () => {
+  const out = await resolve(
     [
       "```jsx",
       "<GasTxDiagram />",
@@ -94,23 +98,30 @@ test("code, inline code and indentation are respected", () => {
   expect(out).toContain("  **Figure 1: Message call.**")
 })
 
-test("relative links point back at the source's directory", () => {
-  const out = resolve(
+test("relative links point back at the source's directory", async () => {
+  const out = await resolve(
     '![Schematic](./gas.png) [EVM](../evm/) <img src="./a.png" />'
   )
   expect(out).toBe(
     '![Schematic](/content/developers/docs/gas/gas.png) [EVM](/content/developers/docs/evm/) <img src="/content/developers/docs/gas/a.png" />'
   )
-  expect(resolve("[Docs](/developers/docs/)")).toBe("[Docs](/developers/docs/)")
+  expect(await resolve("[Docs](/developers/docs/)")).toBe(
+    "[Docs](/developers/docs/)"
+  )
 })
 
-test("an unknown tag, an unsupported form or a missing value fails", () => {
-  expect(() => resolve("<NewDiagram />")).toThrow(/no agent text entry/)
-  expect(() => resolve("<GasTxDiagram initialPreset='x' />")).toThrow(
+test("an unknown tag, an unsupported form or a missing value fails", async () => {
+  await expect(resolve("<NewDiagram />")).rejects.toThrow(/no agent text entry/)
+  await expect(resolve("<GasTxDiagram initialPreset='x' />")).rejects.toThrow(
     /stand alone/
   )
-  expect(() => resolve("See <GasTxDiagram /> here.")).toThrow(/stand alone/)
-  expect(() =>
+  await expect(resolve('<GasTxDiagram preset="x" />')).rejects.toThrow(
+    /stand alone/
+  )
+  await expect(resolve("See <GasTxDiagram /> here.")).rejects.toThrow(
+    /stand alone/
+  )
+  await expect(
     toAgentMarkdown("<GasEvmDiagram />", {
       dir: "/content/",
       tags: diagramAgentTags(
@@ -118,8 +129,8 @@ test("an unknown tag, an unsupported form or a missing value fails", () => {
         text
       ),
     })
-  ).toThrow(/intrinsic/)
-  expect(() =>
+  ).rejects.toThrow(/intrinsic/)
+  await expect(
     toAgentMarkdown("<AsyncVaultDiagram />", {
       dir: "/content/",
       tags: diagramAgentTags(
@@ -135,17 +146,17 @@ test("an unknown tag, an unsupported form or a missing value fails", () => {
         text
       ),
     })
-  ).toThrow(/step1|requestFn/)
+  ).rejects.toThrow(/step1|requestFn/)
 })
 
-test("a figure whose translation fails falls back to English, with a warning", () => {
+test("a figure whose translation fails falls back to English, with a warning", async () => {
   const de = diagramTextFromMessages("de", {
     ...en,
     "gas-evm-description": "Vorher {renamed} Gas.",
     "gas-tx-caption": "{broken, plural, one {x}",
   })
   const warned: string[] = []
-  const out = toAgentMarkdown(
+  const out = await toAgentMarkdown(
     [
       "<GasEvmDiagram />",
       "",
@@ -164,18 +175,81 @@ test("a figure whose translation fails falls back to English, with a warning", (
   expect(warned).toEqual(["GasEvmDiagram", "GasTxDiagram"])
   expect(out).toContain("intrinsic cost of 21,000 gas")
   expect(out).toContain("**Figure 3:")
-  expect(() =>
+  await expect(
     toAgentMarkdown("<GasEvmDiagram />", {
       dir: "/content/",
       tags: diagramAgentTags(DIAGRAM_FIGURE_TEXT, de),
     })
-  ).toThrow()
+  ).rejects.toThrow()
 })
 
-test("a caption can take its own values", () => {
-  const out = resolve("<ErasureCodingDiagram />")
+test("a caption can take its own values", async () => {
+  const out = await resolve("<ErasureCodingDiagram />")
   expect(out).toContain(
     "Real blobs do the same with 4,096 values extended to 8,192"
   )
   expect(out).toContain("one of the 4 data values")
+})
+
+const messages = {
+  demo: { "demo-title": "Upgrade {name}", "demo-link": "See <a>docs</a>." },
+}
+const agentText = (locale: string, extra: Record<string, string> = {}) =>
+  createAgentText(locale, (namespace) => ({
+    ...messages[namespace as keyof typeof messages],
+    ...extra,
+  }))
+const writers = {
+  Demo: (props: Record<string, string>, t: ReturnType<typeof agentText>) =>
+    [
+      t.t("demo", "demo-title", { name: props.name }),
+      t.number(Number(props.id)),
+      t.markup("demo", "demo-link", { a: (chunks) => `[${chunks}](/x/)` }),
+      Object.keys(props).sort().join(","),
+    ].join(" | "),
+}
+
+test("a component tag is written from its props", async () => {
+  const out = await toAgentMarkdown(
+    '- Item\n  <Demo name="altair" id={74240} isShipped />',
+    { dir: "/content/", tags: componentAgentTags(writers, agentText("en")) }
+  )
+  expect(out).toBe(
+    "- Item\n  Upgrade altair | 74,240 | See [docs](/x/). | id,isShipped,name"
+  )
+  const ur = await toAgentMarkdown('<Demo name="x" id={2} />', {
+    dir: "/content/",
+    tags: componentAgentTags(writers, agentText("ur")),
+  })
+  expect(ur).toContain("| ۲ |")
+})
+
+test("a component tag that fails in a locale falls back to English", async () => {
+  const warned: string[] = []
+  const broken = agentText("de", { "demo-title": "Upgrade {renamed}" })
+  const out = await toAgentMarkdown('<Demo name="altair" id={1} />', {
+    dir: "/content/",
+    tags: componentAgentTags(writers, broken, {
+      text: agentText("en"),
+      onFallback: (tag) => warned.push(tag),
+    }),
+  })
+  expect(warned).toEqual(["Demo"])
+  expect(out).toContain("Upgrade altair")
+  await expect(
+    toAgentMarkdown('<Demo name="altair" id={1} />', {
+      dir: "/content/",
+      tags: componentAgentTags(writers, broken),
+    })
+  ).rejects.toThrow(/line 1: <Demo \/>/)
+})
+
+test("a component tag with children or spread over lines fails", async () => {
+  const tags = componentAgentTags(writers, agentText("en"))
+  await expect(
+    toAgentMarkdown('<Demo name="x">\nText\n</Demo>', { dir: "/", tags })
+  ).rejects.toThrow(/stand alone/)
+  await expect(
+    toAgentMarkdown("<Demo\nname='x'\n/>", { dir: "/", tags })
+  ).rejects.toThrow(/stand alone/)
 })
