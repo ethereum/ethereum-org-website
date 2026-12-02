@@ -1340,3 +1340,11 @@ bn `লেয়ার ২ (L2)` and mr `स्तर २ (L2)` are reproduced f
 
 hi `{count, plural, one {# X} other {# Y}} गलत समूह में हैं।` puts the verb after the plural block, so count 1 reads `1 सिक्का ... हैं` (17 `*-sort-hint`/`*-hint-missed` keys). Put the verb inside each branch (`one {# X गलत समूह में है।} other {# Y गलत समूह में हैं।}`), as it and ta already do. Sweep: English keys with `one {... is}` / `other {... are}` and check the verb sits inside the target branches.
 
+
+### 126. Incremental run applies glossary forms to changed lines only, leaving the file mixed (CRITICAL -- confirmed PR #20043, hi mr te id)
+
+On an incremental update the changed lines carried the ETHGlossary form (hi `अनुबंध`/`लेन-देन`, mr `व्यवहार`/`घटना`, te `ఘటన`, id `kejadian`) while untouched lines and the frontmatter description kept the old form (hi `कॉन्ट्रैक्ट`, mr `ट्रान्झॅक्शन`/`इव्हेंट`, te `ఈవెంట్`, id `peristiwa`), so one page used both. Sweep: count each glossary term and its old form in the translated file after an incremental run, then unify to the glossary form (check grammatical gender in mr). A full re-translation has the opposite risk (#104): it can swap an established dev form for a synonym (ja `ガス代` -> `ガスコスト`, ko `가져옵니다` -> `임포트`, fr `salutation` -> `message d'accueil`); compare term counts against `origin/dev` before accepting it.
+
+### 127. Double-backtick code span in a heading (WARNING -- confirmed PR #20043, hi mr ta ru)
+
+`##### ``Timer`` घटक {#timer-component}`: the English has a single-backtick span. It still renders as code, but the byte differs from the source; collapse to single backticks.

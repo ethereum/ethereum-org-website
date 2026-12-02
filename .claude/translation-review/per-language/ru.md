@@ -1,5 +1,10 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.1/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): double-backtick headings ``` ``Timer`` ``` / ``` ``Greeter`` ``` back to single backticks (English has one; same artifact in hi, mr, ta); breadcrumb `Wagmi` back to the English `WAGMI`. Open: heading `Обзор файлов` became `Пошаговый разбор файлов`.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
 Scope: 57 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, none left English, ICU valid). Sweeps clean (one U+FF08 in `developers/docs/storage` is outside the PR diff). Alts, Latin brand names, `реквизиты для вывода`, `сигнальная цепочка`, `уровень 2 (L2)` all correct on changed lines.
 

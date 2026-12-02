@@ -1,5 +1,10 @@
 # Hindi (hi) -- Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): the incremental run switched changed lines to the glossary `अनुबंध` / `लेन-देन` but left 9 `कॉन्ट्रैक्ट` and 2 `लेनदेन` in untouched lines and frontmatter, so the file mixed both; all unified to `अनुबंध`, `स्मार्ट अनुबंध`, `लेन-देन`. Double-backtick headings ``` ``Timer`` ``` / ``` ``Greeter`` ``` back to single.
+
 ## PR #20037 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
 Scope: first full `page-courses.json` (1769 keys), scripted ICU/tag/placeholder/script/glossary sweeps over all keys plus about 250 keys read against English. Structure clean (0 ICU, tag, placeholder, apostrophe, U+3002/U+2060 or native-digit findings). Fixed: 17 plural hints put the verb outside the branches (`1 ... हैं`, known-patterns #125); `कॉन्ट्रैक्ट खाता` x2 -> `अनुबंध खाता`; `ईथेरियम` -> `इथेरियम`; widget `ब्रिज किया गया ETH` x6 -> glossary `सेतु` (#124); course cross-reference `ETH अप क्लोज़`/`पाठ्यक्रम` aligned to the title and `कोर्स`; `(L2)` dropped after the layer 2 course title; ungrammatical `सत्यापक के किसे चुनने` rewritten; Lovelace fact deduplicated.
 Open: `सेतु किया गया ETH` calque (about 15 sites, consistent); injected English glosses `(revoke)`, `(approve all)`, `(undo)`, `(final)`, `(slashed)`, `(friendship scam)`; `(PoW)`/`(PoS)` after spelled-out proof of work/stake (glossary form, kept); iOS UI labels `Share`/`Add to Home Screen` left Latin (matches mr).
