@@ -176,22 +176,22 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     {
       key: "open-source",
       icon: <OpenSourceStakingIcon />,
-      tint: "bg-tint-primary text-primary",
+      tint: "bg-primary/10 text-primary dark:bg-primary/20",
     },
     {
       key: "privacy",
       icon: <PrivacyIcon />,
-      tint: "bg-tint-accent-b text-accent-b",
+      tint: "bg-accent-b/10 text-accent-b dark:bg-accent-b/20",
     },
     {
       key: "censorship-resistance",
       icon: <BetterUserExperienceIcon />,
-      tint: "bg-tint-success text-success",
+      tint: "bg-success/10 text-success dark:bg-success/20",
     },
     {
       key: "security",
       icon: <ExtraSecurityIcon />,
-      tint: "bg-tint-accent-a text-accent-a",
+      tint: "bg-accent-a/10 text-accent-a dark:bg-accent-a/20",
     },
   ] as const
 
@@ -359,7 +359,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   >
                     <div
                       className={cn(
-                        "grid size-12 shrink-0 place-items-center rounded-2xl bg-background *:size-7",
+                        "grid size-12 shrink-0 place-items-center rounded-xl *:size-7",
                         tint
                       )}
                     >
@@ -399,9 +399,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 aria-hidden
               >
                 <Tag
-                  status="primary"
                   size="small"
-                  className="justify-self-start hover:shadow-none"
+                  className="justify-self-start bg-background text-body hover:shadow-none"
                 >
                   {t("page-begin-changed-col-then")}
                 </Tag>
@@ -426,9 +425,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                         </div>
                         <div className="flex flex-col items-start gap-1">
                           <Tag
-                            status="primary"
                             size="small"
-                            className="hover:shadow-none md:hidden"
+                            className="border-border bg-background text-body hover:shadow-none md:hidden"
                           >
                             {t("page-begin-changed-col-then")}
                           </Tag>
@@ -458,13 +456,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 )}
               </UnorderedList>
             </div>
-            <LinkWithArrow
-              href="/apps/"
-              className="mx-auto"
-              customEventOptions={track("changed", "Explore apps")}
-            >
-              {t("page-begin-changed-link")}
-            </LinkWithArrow>
           </Section>
 
           <Section id="misconceptions" scrollMargin="tabNav" data-flow="skip">
@@ -660,7 +651,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 <CardTitle asChild>
                   <h3>{t("page-begin-contribute-title")}</h3>
                 </CardTitle>
-                <CardParagraph size="sm">
+                <CardParagraph>
                   {t.rich("page-begin-contribute-description", {
                     strong: Strong,
                   })}
@@ -671,12 +662,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   </ButtonLink>
                   <ButtonLink href="/contributing/" variant="outline">
                     {t("page-begin-contribute-website")}
-                  </ButtonLink>
-                  <ButtonLink
-                    href="/contributing/translation-program/"
-                    variant="outline"
-                  >
-                    {t("page-begin-contribute-translate")}
                   </ButtonLink>
                 </div>
               </div>

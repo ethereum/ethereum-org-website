@@ -28,7 +28,6 @@
   "page-begin-changed-clients-note": "Go · Rust · Java · C# · Nim · TypeScript",
   "page-begin-changed-scaling-then": "Scaling meant more work for each node",
   "page-begin-changed-scaling-now": "<strong>Zero-knowledge proofs are being developed to verify transactions with less computing</strong>, helping Ethereum handle more activity.",
-  "page-begin-changed-link": "Explore apps on Ethereum",
   "page-begin-misconceptions-title": "Common misconceptions",
   "page-begin-misconceptions-nav": "Misconceptions",
   "page-begin-misconceptions-description": "A lot of what people believe about Ethereum was true a few years ago, or was never the whole story.",
@@ -110,6 +109,5 @@
   "page-begin-contribute-title": "Contribute today",
   "page-begin-contribute-description": "You don't have to wait to get involved. <strong>ethereum.org is open source too.</strong> It's built and translated by contributors around the world. You can fix a typo, improve a page or help translate it, starting tonight.",
   "page-begin-contribute-get-involved": "Get involved",
-  "page-begin-contribute-website": "Contribute to ethereum.org",
-  "page-begin-contribute-translate": "Translation Program"
+  "page-begin-contribute-website": "Contribute to ethereum.org"
 }
