@@ -24,7 +24,7 @@ sidebarDepth: 3
 
 ### इंस्टॉलेशन {#installation}
 
-1. एप्लिकेशन [Sepolia](https://sepolia.dev/) टेस्ट नेटवर्क का उपयोग करता है। यदि आवश्यक हो, तो [Sepolia टेस्ट ETH प्राप्त करें](/developers/docs/networks/#sepolia) और [अपने वॉलेट में Sepolia जोड़ें](https://chainlist.org/chain/11155111)।
+1. यह एप्लिकेशन [Sepolia](https://sepolia.dev/) टेस्ट नेटवर्क का उपयोग करता है। यदि आवश्यक हो, तो [Sepolia टेस्ट ETH प्राप्त करें](/developers/docs/networks/#sepolia) और [अपने वॉलेट में Sepolia जोड़ें](https://chainlist.org/chain/11155111)।
 
 2. GitHub रिपॉजिटरी को क्लोन करें और आवश्यक पैकेज इंस्टॉल करें।
 
@@ -34,7 +34,7 @@ sidebarDepth: 3
    npm install
    ```
 
-3. एप्लिकेशन मुफ्त एक्सेस पॉइंट का उपयोग करता है, जिनकी प्रदर्शन सीमाएँ होती हैं। यदि आप [नोड एज़ ए सर्विस (Node as a service)](/developers/docs/nodes-and-clients/nodes-as-a-service/) प्रदाता का उपयोग करना चाहते हैं, तो [`src/wagmi.ts`](#wagmi-ts) में URL बदलें।
+3. एप्लिकेशन मुफ़्त एक्सेस पॉइंट्स का उपयोग करता है, जिनकी परफॉरमेंस सीमाएँ होती हैं। यदि आप [सेवा के रूप में नोड (Node as a service)](/developers/docs/nodes-and-clients/nodes-as-a-service/) प्रदाता का उपयोग करना चाहते हैं, तो [`src/wagmi.ts`](#wagmi-ts) में URL बदलें।
 
 4. एप्लिकेशन शुरू करें।
 
@@ -42,9 +42,15 @@ sidebarDepth: 3
    npm run dev
    ```
 
-5. एप्लिकेशन द्वारा दिखाए गए URL पर ब्राउज़ करें। अधिकांश मामलों में, यह [http://localhost:5173/](http://localhost:5173/) होता है।
+5. एप्लिकेशन द्वारा दिखाए गए URL पर ब्राउज़ करें। ज़्यादातर मामलों में, यह [http://localhost:5173/](http://localhost:5173/) होता है।
 
-6. आप कॉन्ट्रैक्ट का सोर्स कोड, जो Hardhat के Greeter का एक संशोधित संस्करण है, [ब्लॉकचेन एक्सप्लोरर पर](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) देख सकते हैं।
+   रिपॉजिटरी का `package.json` प्रत्येक पैकेज के `latest` संस्करण के लिए पूछता है, इसलिए `npm install` जो भी वर्तमान है उसे प्राप्त करता है। इस ट्यूटोरियल का परीक्षण Wagmi 3.7.9, Viem 2.57.8, React 19.3.1, Vite 8.3.5, और TypeScript 7.0.2 के साथ किया गया था (Vite 8 के लिए Node.js 20.19 या 22.12 या बाद के संस्करण की आवश्यकता है)। इन संस्करणों के साथ `npm run dev` काम करता है, लेकिन `npm run build` (जो पहले `tsc` चलाता है) रिपॉजिटरी कोड में टाइप त्रुटियों की रिपोर्ट करता है। इस ट्यूटोरियल के कोड में पहले से ही सुधार शामिल हैं। उन्हें अपने क्लोन पर लागू करने के लिए:
+
+   - `src/App.tsx` में, `onClick={disconnect}` को `onClick={() => disconnect()}` में बदलें।
+   - `src/Greeter.tsx` में, [`Greeter.tsx` वॉकथ्रू](#greeter-tsx) में दिखाए गए बदलाव करें: `useAccount` को `useConnection` से बदलें, `abitype` से `AddressType` के बजाय `viem` से `Address` इंपोर्ट करें, ABI के बाद `as const` जोड़ें, और `greeterAddr`, `onLogs`, `greetingChange`, और `simulation.data!.request` में बदलाव लागू करें।
+   - `src/wagmi.ts` में, अप्रयुक्त `webSocket` और `fallback` इंपोर्ट हटा दें।
+
+6. आप अनुबंध का सोर्स कोड, जो Hardhat के Greeter का एक संशोधित संस्करण है, [एक ब्लॉकचेन एक्सप्लोरर पर](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) देख सकते हैं।
 
 ### फ़ाइल वॉकथ्रू {#file-walk-through}
 
@@ -148,7 +154,7 @@ import { useEffect } from 'react'
 import { Greeter } from './Greeter'
 ```
 
-हमें आवश्यक लाइब्रेरी, और साथ ही [`Greeter` घटक (component)](#greeter-tsx) को इंपोर्ट करें।
+हमें जिन लाइब्रेरीज़ की आवश्यकता है, साथ ही [`Greeter` घटक](#greeter-tsx) को इंपोर्ट करें।
 
 ```tsx
 const SEPOLIA_CHAIN_ID = 11155111
@@ -166,7 +172,7 @@ React घटक बनाने का यह मानक तरीका ह�
   const connection = useConnection()
 ```
 
-वर्तमान कनेक्शन से संबंधित जानकारी, जैसे पता (address) और `chainId` प्राप्त करने के लिए [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) का उपयोग करें।
+वर्तमान कनेक्शन से संबंधित जानकारी प्राप्त करने के लिए [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) का उपयोग करें, जैसे कि पता और `chainId`।
 
 परंपरा के अनुसार, React में `use...` कहलाने वाले फ़ंक्शन [हुक्स (hooks)](https://www.w3schools.com/react/react_hooks.asp) होते हैं। ये फ़ंक्शन केवल घटक को डेटा नहीं लौटाते हैं; वे यह भी सुनिश्चित करते हैं कि जब वह डेटा बदलता है तो इसे फिर से रेंडर किया जाए (घटक फ़ंक्शन को फिर से निष्पादित किया जाता है, और इसका आउटपुट HTML में पिछले वाले को बदल देता है)।
 
@@ -208,14 +214,14 @@ React हुक [`useEffect`](https://react.dev/reference/react/useEffect) आ�
   }, [connection.status, connection.chainId])
 ```
 
-हर बार जब कनेक्शन की स्थिति या कनेक्शन का chainId बदलता है, तो फ़ंक्शन को फिर से चलाएँ।
+हर बार जब कनेक्शन की स्थिति या कनेक्शन chainId बदलता है, तो फ़ंक्शन को फिर से चलाएँ।
 
 ```tsx
   return (
     <>
 ```
 
-React घटक के JSX को _अनिवार्य रूप से_ एक सिंगल HTML घटक लौटाना चाहिए। जब हमारे पास कई घटक होते हैं और उन सभी को रैप करने के लिए किसी कंटेनर की आवश्यकता नहीं होती है, तो हम उन्हें एक सिंगल घटक में संयोजित करने के लिए एक खाली घटक (`<> ... </>`) का उपयोग करते हैं।
+React घटक के JSX को _अनिवार्य रूप से_ एक एकल HTML घटक लौटाना चाहिए। जब हमारे पास कई घटक होते हैं और उन सभी को लपेटने के लिए किसी कंटेनर की आवश्यकता नहीं होती है, तो हम उन्हें एक ही घटक में संयोजित करने के लिए एक खाली घटक (`<> ... </>`) का उपयोग करते हैं।
 
 ```tsx
       <h2>Connection</h2>
@@ -225,17 +231,16 @@ React घटक के JSX को _अनिवार्य रूप से_ �
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-वर्तमान कनेक्शन के बारे में जानकारी प्रदान करें। JSX के भीतर, `{<expression>}` का अर्थ है एक्सप्रेशन का JavaScript के रूप में मूल्यांकन करना।
+वर्तमान कनेक्शन के बारे में जानकारी प्रदान करें। JSX के भीतर, `{<expression>}` का अर्थ है अभिव्यक्ति का JavaScript के रूप में मूल्यांकन करना।
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-सिंटैक्स `{<condition> && <value>}` का अर्थ है "यदि शर्त `true` है, तो मान का मूल्यांकन करें; यदि यह नहीं है, तो `false` का मूल्यांकन करें"।
+सिंटैक्स `{<condition> && <value>}` का अर्थ है "यदि शर्त `true` है, तो मान का मूल्यांकन करें; यदि ऐसा नहीं है, तो `false` का मूल्यांकन करें"।
 
 JSX के अंदर if स्टेटमेंट रखने का यह मानक तरीका है।
 
@@ -245,20 +250,19 @@ JSX के अंदर if स्टेटमेंट रखने का य�
           <hr />
 ```
 
-JSX, XML मानक का पालन करता है, जो HTML से अधिक सख्त है। यदि किसी टैग का कोई संबंधित एंड टैग (end tag) नहीं है, तो उसे समाप्त करने के लिए उसके अंत में एक स्लैश (`/`) _अवश्य_ होना चाहिए।
+JSX XML मानक का पालन करता है, जो HTML से अधिक सख्त है। यदि किसी टैग में संबंधित एंड टैग नहीं है, तो उसे समाप्त करने के लिए अंत में एक स्लैश (`/`) _होना ही चाहिए_।
 
-यहाँ हमारे पास ऐसे दो टैग हैं, `<Greeter />` (जिसमें वास्तव में वह HTML कोड होता है जो कॉन्ट्रैक्ट से बात करता है) और [क्षैतिज रेखा (horizontal line) के लिए `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)।
+यहाँ हमारे पास ऐसे दो टैग हैं, `<Greeter />` (जिसमें वास्तव में HTML कोड होता है जो अनुबंध से बात करता है) और [क्षैतिज रेखा के लिए `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)।
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-यदि उपयोगकर्ता इस बटन पर क्लिक करता है, तो `disconnect` फ़ंक्शन को कॉल करें।
+यदि उपयोगकर्ता इस बटन पर क्लिक करता है, तो `disconnect` फ़ंक्शन को कॉल करें। हम इसे एक एरो फ़ंक्शन में लपेटते हैं क्योंकि `onClick` अन्यथा क्लिक इवेंट को `disconnect` को इसके पैरामीटर के रूप में पास कर देगा।
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -279,7 +283,7 @@ JSX, XML मानक का पालन करता है, जो HTML स�
               key={connector.uid}
 ```
 
-JSX में "सिबलिंग (sibling)" टैग्स (वे टैग जो एक ही पैरेंट से आते हैं) के लिए अलग-अलग पहचानकर्ता (identifiers) होना आवश्यक है।
+JSX में "सिबलिंग" टैग्स (एक ही पैरेंट से निकलने वाले टैग्स) के लिए अलग-अलग आइडेंटिफ़ायर होना आवश्यक है।
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -295,18 +299,17 @@ JSX में "सिबलिंग (sibling)" टैग्स (वे टै�
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-अतिरिक्त जानकारी प्रदान करें। एक्सप्रेशन सिंटैक्स `<variable>?.<field>` JavaScript को बताता है कि यदि वेरिएबल परिभाषित है, तो उस फ़ील्ड का मूल्यांकन करें। यदि वेरिएबल परिभाषित नहीं है, तो यह एक्सप्रेशन `undefined` का मूल्यांकन करता है।
+अतिरिक्त जानकारी प्रदान करें। अभिव्यक्ति सिंटैक्स `<variable>?.<field>` JavaScript को बताता है कि यदि वेरिएबल परिभाषित है, तो उस फ़ील्ड का मूल्यांकन करें। यदि वेरिएबल परिभाषित नहीं है, तो यह अभिव्यक्ति `undefined` का मूल्यांकन करती है।
 
-एक्सप्रेशन `error.message`, जब कोई त्रुटि नहीं होती है, तो एक अपवाद (exception) उत्पन्न करेगा। `error?.message` का उपयोग करने से हमें इस समस्या से बचने में मदद मिलती है।
+अभिव्यक्ति `error.message`, जब कोई त्रुटि नहीं होती है, तो एक अपवाद (exception) उत्पन्न करेगी। `error?.message` का उपयोग करने से हमें इस समस्या से बचने में मदद मिलती है।
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-इस फ़ाइल में अधिकांश UI कार्यक्षमता शामिल है। इसमें वे परिभाषाएँ शामिल हैं जो सामान्य रूप से कई फ़ाइलों में होती हैं, लेकिन चूँकि यह एक ट्यूटोरियल है, इसलिए प्रोग्राम को प्रदर्शन या रखरखाव में आसानी के बजाय पहली बार समझने में आसान होने के लिए अनुकूलित किया गया है।
+इस फ़ाइल में अधिकांश UI कार्यक्षमता शामिल है। इसमें ऐसी परिभाषाएँ शामिल हैं जो सामान्य रूप से कई फ़ाइलों में होंगी, लेकिन चूँकि यह एक ट्यूटोरियल है, इसलिए प्रोग्राम को परफॉरमेंस या रखरखाव में आसानी के बजाय पहली बार समझने में आसान होने के लिए अनुकूलित किया गया है।
 
 ```tsx
 import {
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -325,10 +328,10 @@ import {  useChainId,
 हम इन लाइब्रेरी फ़ंक्शंस का उपयोग करते हैं। फिर से, उन्हें नीचे समझाया गया है जहाँ उनका उपयोग किया जाता है।
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[`abitype` लाइब्रेरी](https://abitype.dev/) हमें विभिन्न इथेरियम डेटा प्रकारों के लिए TypeScript परिभाषाएँ प्रदान करती है, जैसे कि [`AddressType`](https://abitype.dev/config#addresstype)।
+[Viem लाइब्रेरी](https://viem.sh/) हमें विभिन्न इथेरियम डेटा प्रकारों के लिए TypeScript परिभाषाएँ प्रदान करती है, जैसे कि [`Address`](https://viem.sh/docs/glossary/types#address)।
 
 ```tsx
 let greeterABI = [
@@ -338,18 +341,18 @@ let greeterABI = [
 ] as const   // greeterABI
 ```
 
-`Greeter` कॉन्ट्रैक्ट के लिए ABI।
-यदि आप एक ही समय में कॉन्ट्रैक्ट और UI विकसित कर रहे हैं, तो आप सामान्य रूप से उन्हें एक ही रिपॉजिटरी में रखेंगे और Solidity कंपाइलर द्वारा उत्पन्न ABI का उपयोग अपने एप्लिकेशन में एक फ़ाइल के रूप में करेंगे। हालाँकि, यहाँ यह आवश्यक नहीं है क्योंकि कॉन्ट्रैक्ट पहले से ही विकसित है और नहीं बदलेगा।
+`Greeter` अनुबंध के लिए ABI।
+यदि आप एक ही समय में अनुबंध और UI विकसित कर रहे हैं, तो आप सामान्य रूप से उन्हें एक ही रिपॉजिटरी में रखेंगे और Solidity कंपाइलर द्वारा उत्पन्न ABI का उपयोग अपने एप्लिकेशन में एक फ़ाइल के रूप में करेंगे। हालाँकि, यहाँ यह आवश्यक नहीं है क्योंकि अनुबंध पहले से ही विकसित है और इसमें कोई बदलाव नहीं होगा।
 
 हम TypeScript को यह बताने के लिए [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) का उपयोग करते हैं कि यह एक _वास्तविक_ स्थिरांक (constant) है। आम तौर पर, जब आप JavaScript में `const x = {"a": 1}` निर्दिष्ट करते हैं, तो आप `x` में मान बदल सकते हैं, आप बस इसे असाइन नहीं कर सकते।
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript दृढ़ता से टाइप (strongly typed) किया गया है। हम इस परिभाषा का उपयोग उस पते को निर्दिष्ट करने के लिए करते हैं जहाँ `Greeter` कॉन्ट्रैक्ट विभिन्न चेनों पर डिप्लॉय किया गया है। कुंजी एक संख्या (chainId) है, और मान एक `AddressType` (एक पता) है।
+TypeScript दृढ़ता से टाइप किया गया (strongly typed) है। हम इस परिभाषा का उपयोग उस पते को निर्दिष्ट करने के लिए करते हैं जहाँ `Greeter` अनुबंध विभिन्न चेन्स में डिप्लॉय किया गया है। कुंजी एक संख्या (chainId) है, और मान एक `Address` है।
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -358,7 +361,7 @@ const contractAddrs : AddressPerBlockchainType = {
 }
 ```
 
-[Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) पर कॉन्ट्रैक्ट का पता।
+[Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) पर अनुबंध का पता।
 
 ##### ``Timer`` घटक {#timer-component}
 
@@ -411,16 +414,16 @@ const Greeter = () => {
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-हम जिस चेन और खाते का उपयोग कर रहे हैं उसके बारे में जानकारी, [Wagmi](https://wagmi.sh/) के सौजन्य से। चूँकि यह एक हुक (`use...`) है, इसलिए जब भी यह जानकारी बदलती है तो घटक फिर से रेंडर हो जाता है।
+हम जिस चेन और खाते का उपयोग कर रहे हैं, उसके बारे में जानकारी, [Wagmi](https://wagmi.sh/) के सौजन्य से ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) और [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection))। चूँकि यह एक हुक (`use...`) है, इसलिए जब भी यह जानकारी बदलती है तो घटक फिर से रेंडर हो जाता है।
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Greeter कॉन्ट्रैक्ट का पता, जो `undefined` है यदि हमारे पास चेन की जानकारी नहीं है, या हम उस कॉन्ट्रैक्ट के बिना किसी चेन पर हैं।
+Greeter अनुबंध का पता, जो `undefined` है यदि हम उस अनुबंध के बिना किसी चेन पर हैं।
 
 ```tsx
   const readResults = useReadContract({
@@ -430,7 +433,7 @@ Greeter कॉन्ट्रैक्ट का पता, जो `undefined` �
   })
 ```
 
-[`useReadContract` हुक](https://wagmi.sh/react/api/hooks/useReadContract) [कॉन्ट्रैक्ट](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) के `greet` फ़ंक्शन को कॉल करता है।
+[`useReadContract` हुक](https://wagmi.sh/react/api/hooks/useReadContract) [अनुबंध](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) के `greet` फ़ंक्शन को कॉल करता है।
 
 ```tsx
   const [ currentGreeting, setCurrentGreeting ] = 
@@ -438,12 +441,12 @@ Greeter कॉन्ट्रैक्ट का पता, जो `undefined` �
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-React का [`useState` हुक](https://www.w3schools.com/react/react_usestate.asp) हमें एक स्थिति वेरिएबल निर्दिष्ट करने देता है, जिसका मान घटक के एक रेंडरिंग से दूसरे रेंडरिंग तक बना रहता है। प्रारंभिक मान पैरामीटर है, इस मामले में खाली स्ट्रिंग।
+React का [`useState` हुक](https://www.w3schools.com/react/react_usestate.asp) हमें एक स्थिति (state) वेरिएबल निर्दिष्ट करने देता है, जिसका मान घटक के एक रेंडरिंग से दूसरे रेंडरिंग तक बना रहता है। प्रारंभिक मान पैरामीटर है, इस मामले में खाली स्ट्रिंग।
 
 `useState` हुक दो मानों वाली एक सूची लौटाता है:
 
 1. स्थिति वेरिएबल का वर्तमान मान।
-2. आवश्यकता पड़ने पर स्थिति वेरिएबल को संशोधित करने के लिए एक फ़ंक्शन। चूँकि यह एक हुक है, हर बार जब इसे कॉल किया जाता है तो घटक फिर से रेंडर होता है।
+2. आवश्यकता पड़ने पर स्थिति वेरिएबल को संशोधित करने के लिए एक फ़ंक्शन। चूँकि यह एक हुक है, इसलिए हर बार इसे कॉल किए जाने पर घटक फिर से रेंडर होता है।
 
 इस मामले में, हम उस नए अभिवादन (greeting) के लिए एक स्थिति वेरिएबल का उपयोग कर रहे हैं जिसे उपयोगकर्ता सेट करना चाहता है।
 
@@ -451,14 +454,14 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-यदि कई उपयोगकर्ता एक ही समय में एक ही कॉन्ट्रैक्ट का उपयोग कर रहे हैं, तो वे एक-दूसरे के अभिवादन को ओवरराइट कर सकते हैं। यह उपयोगकर्ताओं को ऐसा लगेगा जैसे एप्लिकेशन खराब हो रहा है। यदि एप्लिकेशन दिखाता है कि अंतिम बार अभिवादन किसने सेट किया था, तो उपयोगकर्ता को पता चल जाएगा कि यह कोई और था और एप्लिकेशन सही ढंग से काम कर रहा है।
+यदि कई उपयोगकर्ता एक ही समय में एक ही अनुबंध का उपयोग कर रहे हैं, तो वे एक-दूसरे के अभिवादन को ओवरराइट कर सकते हैं। यह उपयोगकर्ताओं को ऐसा लगेगा जैसे एप्लिकेशन में खराबी आ रही है। यदि एप्लिकेशन दिखाता है कि अंतिम बार अभिवादन किसने सेट किया था, तो उपयोगकर्ता को पता चल जाएगा कि यह कोई और था और एप्लिकेशन सही ढंग से काम कर रहा है।
 
 ```tsx
   const [ status, setStatus ] = useState("")
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-उपयोगकर्ता यह देखना पसंद करते हैं कि उनके कार्यों का तत्काल प्रभाव हो। हालाँकि, ब्लॉकचेन पर ऐसा नहीं है। ये स्थिति वेरिएबल हमें कम से कम उपयोगकर्ताओं को कुछ प्रदर्शित करने देते हैं ताकि उन्हें पता चले कि उनकी कार्रवाई प्रगति पर है।
+उपयोगकर्ता यह देखना पसंद करते हैं कि उनके कार्यों का तत्काल प्रभाव पड़ता है। हालाँकि, ब्लॉकचेन पर ऐसा नहीं होता है। ये स्थिति वेरिएबल हमें कम से कम उपयोगकर्ताओं को कुछ प्रदर्शित करने देते हैं ताकि उन्हें पता चल सके कि उनका कार्य प्रगति पर है।
 
 ```tsx
   useEffect(() => {
@@ -469,7 +472,7 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
   }, [readResults.data])
 ```
 
-यदि ऊपर दिया गया `readResults` डेटा बदलता है और यह किसी गलत मान (उदाहरण के लिए, `undefined`) पर सेट नहीं है, तो वर्तमान अभिवादन को ब्लॉकचेन से पढ़े गए अभिवादन में अपडेट करें। साथ ही, स्थिति को अपडेट करें।
+यदि ऊपर `readResults` डेटा को बदलता है और यह किसी गलत मान (उदाहरण के लिए, `undefined`) पर सेट नहीं है, तो वर्तमान अभिवादन को ब्लॉकचेन से पढ़े गए अभिवादन में अपडेट करें। साथ ही, स्थिति को अपडेट करें।
 
 ```tsx
   useWatchContractEvent({
@@ -485,19 +488,21 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
     enabled: !!greeterAddr,
 ```
 
-`!!<value>` का अर्थ है कि यदि मान `false` है, या ऐसा मान है जिसका मूल्यांकन गलत (false) के रूप में होता है, जैसे कि `undefined`, `0`, या एक खाली स्ट्रिंग, तो समग्र रूप से अभिव्यक्ति `false` है। किसी भी अन्य मान के लिए, यह `true` है। यह मानों को बूलियन में बदलने का एक तरीका है, क्योंकि यदि कोई `greeterAddr` नहीं है, तो हम इवेंट्स को नहीं सुनना चाहते हैं।
+`!!<value>` का अर्थ है कि यदि मान `false` है, या कोई ऐसा मान है जिसका मूल्यांकन गलत के रूप में होता है, जैसे कि `undefined`, `0`, या एक खाली स्ट्रिंग, तो समग्र रूप से अभिव्यक्ति `false` है। किसी भी अन्य मान के लिए, यह `true` है। यह मानों को बूलियन में बदलने का एक तरीका है, क्योंकि यदि कोई `greeterAddr` नहीं है, तो हम इवेंट्स को नहीं सुनना चाहते हैं।
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
 जब हम लॉग देखते हैं (जो तब होता है जब हम एक नया इवेंट देखते हैं), तो इसका मतलब है कि अभिवादन को संशोधित किया गया है। उस स्थिति में, हम `currentGreeting` और `lastSetterAddress` को नए मानों में अपडेट कर सकते हैं। साथ ही, हम स्थिति प्रदर्शन को अपडेट करना चाहते हैं।
+
+चूँकि ABI को `as const` घोषित किया गया है, इसलिए Wagmi इवेंट फ़ील्ड के प्रकारों को जानता है। यह यह भी जानता है कि एक लॉग में उन्हें शामिल नहीं किया जा सकता है, इसलिए उनका प्रकार `string | undefined` है। `??` ऑपरेटर ([nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) `undefined` को एक खाली स्ट्रिंग से बदल देता है।
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
 2. अंतिम स्थिति अपडेट के समय (`statusTime`) को अभी (now) में अपडेट करें।
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-यह नए अभिवादन इनपुट फ़ील्ड में परिवर्तनों के लिए इवेंट हैंडलर है। हम `evt` पैरामीटर का प्रकार निर्दिष्ट कर सकते हैं, लेकिन TypeScript एक प्रकार वैकल्पिक (type optional) भाषा है। चूँकि इस फ़ंक्शन को केवल एक बार HTML इवेंट हैंडलर में कॉल किया जाता है, मुझे नहीं लगता कि यह आवश्यक है।
+यह नए अभिवादन इनपुट फ़ील्ड में बदलाव के लिए इवेंट हैंडलर है। `evt` पैरामीटर एक `<input>` तत्व से एक [परिवर्तन इवेंट](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) है। प्रोजेक्ट का `tsconfig.json` सख्त मोड (strict mode) को सक्षम करता है, इसलिए TypeScript के लिए हमें प्रकार निर्दिष्ट करने की आवश्यकता होती है।
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-कॉन्ट्रैक्ट में लिखने का फ़ंक्शन। यह [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts) के समान है, लेकिन बेहतर स्थिति अपडेट सक्षम करता है।
+[`useWriteContract` हुक](https://wagmi.sh/react/api/hooks/useWriteContract) से अनुबंध में लिखने का फ़ंक्शन। `writeContract` के विपरीत, `writeContractAsync` एक प्रॉमिस (promise) लौटाता है, इसलिए हम इसे `await` कर सकते हैं और लेन-देन भेजे जाने पर स्थिति को अपडेट कर सकते हैं। (Wagmi 3 में यही फ़ंक्शन `mutateAsync` के रूप में भी उपलब्ध है।)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -534,17 +539,17 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
   })
 ```
 
-क्लाइंट के दृष्टिकोण से ब्लॉकचेन लेनदेन सबमिट करने की यह प्रक्रिया है:
+क्लाइंट के दृष्टिकोण से ब्लॉकचेन लेन-देन सबमिट करने की प्रक्रिया यह है:
 
-1. [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas) का उपयोग करके ब्लॉकचेन में एक नोड को लेनदेन भेजें।
+1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas) का उपयोग करके ब्लॉकचेन में एक नोड को लेन-देन भेजें।
 2. नोड से प्रतिक्रिया की प्रतीक्षा करें।
-3. जब प्रतिक्रिया प्राप्त हो जाती है, तो उपयोगकर्ता को वॉलेट के माध्यम से लेनदेन पर हस्ताक्षर करने के लिए कहें। यह कदम नोड प्रतिक्रिया प्राप्त होने के बाद _होना ही चाहिए_ क्योंकि उपयोगकर्ता को हस्ताक्षर करने से पहले लेनदेन की गैस लागत दिखाई जाती है।
-4. उपयोगकर्ता द्वारा स्वीकृत करने की प्रतीक्षा करें।
-5. इस बार [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction) का उपयोग करके लेनदेन को फिर से भेजें।
+3. जब प्रतिक्रिया प्राप्त हो जाती है, तो उपयोगकर्ता को वॉलेट के माध्यम से लेन-देन पर हस्ताक्षर करने के लिए कहें। यह कदम नोड प्रतिक्रिया प्राप्त होने के बाद _होना ही चाहिए_ क्योंकि उपयोगकर्ता को हस्ताक्षर करने से पहले लेन-देन की गैस लागत दिखाई जाती है।
+4. उपयोगकर्ता द्वारा स्वीकृति देने की प्रतीक्षा करें।
+5. लेन-देन को फिर से भेजें, इस बार [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction) का उपयोग करके।
 
-चरण 2 में एक बोधगम्य (perceptible) समय लगने की संभावना है, जिसके दौरान उपयोगकर्ता सोच सकते हैं कि क्या उनका कमांड यूजर इंटरफेस द्वारा प्राप्त किया गया था और उन्हें अभी तक लेनदेन पर हस्ताक्षर करने के लिए क्यों नहीं कहा जा रहा है। यह एक खराब यूजर एक्सपीरियंस (UX) बनाता है।
+चरण 2 में एक बोधगम्य (perceptible) समय लगने की संभावना है, जिसके दौरान उपयोगकर्ताओं को आश्चर्य हो सकता है कि क्या उनका कमांड यूजर इंटरफेस द्वारा प्राप्त किया गया था और उन्हें अभी तक लेन-देन पर हस्ताक्षर करने के लिए क्यों नहीं कहा जा रहा है। यह एक खराब उपयोगकर्ता अनुभव (UX) बनाता है।
 
-एक समाधान यह है कि हर बार जब कोई पैरामीटर बदलता है तो `eth_estimateGas` भेजा जाए। फिर, जब उपयोगकर्ता वास्तव में लेनदेन भेजना चाहता है (इस मामले में **Update greeting** दबाकर), तो गैस लागत ज्ञात होती है, और उपयोगकर्ता तुरंत वॉलेट पृष्ठ देख सकता है।
+एक समाधान यह है कि हर बार जब कोई पैरामीटर बदलता है तो `eth_estimateGas` भेजें। फिर, जब उपयोगकर्ता वास्तव में लेन-देन भेजना चाहता है (इस मामले में **Update greeting** दबाकर), तो गैस लागत ज्ञात होती है, और उपयोगकर्ता तुरंत वॉलेट पृष्ठ देख सकता है।
 
 ```tsx
   return (
@@ -579,16 +584,16 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
       <br />
 ```
 
-यह इनपुट टेक्स्ट फ़ील्ड है जहाँ उपयोगकर्ता एक नया अभिवादन सेट कर सकता है। हर बार जब उपयोगकर्ता कोई कुंजी दबाता है, तो हम `greetingChange` को कॉल करते हैं, जो `setNewGreeting` को कॉल करता है। चूँकि `setNewGreeting`, `useState` से आता है, यह `Greeter` घटक को फिर से रेंडर करने का कारण बनता है। इसका मतलब है कि:
+यह इनपुट टेक्स्ट फ़ील्ड है जहाँ उपयोगकर्ता एक नया अभिवादन सेट कर सकता है। हर बार जब उपयोगकर्ता कोई कुंजी दबाता है, तो हम `greetingChange` को कॉल करते हैं, जो `setNewGreeting` को कॉल करता है। चूँकि `setNewGreeting` `useState` से आता है, यह `Greeter` घटक को फिर से रेंडर करने का कारण बनता है। इसका मतलब है कि:
 
 - हमें नए अभिवादन का मान रखने के लिए `value` निर्दिष्ट करने की आवश्यकता है, क्योंकि अन्यथा यह वापस डिफ़ॉल्ट, खाली स्ट्रिंग में बदल जाएगा।
-- हर बार `newGreeting` बदलने पर `simulation` भी अपडेट होता है, जिसका अर्थ है कि हमें सही अभिवादन के साथ एक सिमुलेशन मिलेगा। यह प्रासंगिक हो सकता है क्योंकि गैस लागत कॉल डेटा के आकार पर निर्भर करती है, जो स्ट्रिंग की लंबाई पर निर्भर करती है।
+- `simulation` को भी हर बार `newGreeting` बदलने पर अपडेट किया जाता है, जिसका अर्थ है कि हमें सही अभिवादन के साथ एक सिमुलेशन मिलेगा। यह प्रासंगिक हो सकता है क्योंकि गैस लागत कॉल डेटा के आकार पर निर्भर करती है, जो स्ट्रिंग की लंबाई पर निर्भर करती है।
 
 ```tsx
       <button disabled={!simulation.data}
 ```
 
-लेनदेन भेजने के लिए आवश्यक जानकारी प्राप्त होने के बाद ही बटन को सक्षम करें।
+लेन-देन भेजने के लिए आवश्यक जानकारी प्राप्त होने के बाद ही बटन को सक्षम करें।
 
 ```tsx
         onClick={async () => {
@@ -598,7 +603,7 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
 स्थिति अपडेट करें। इस बिंदु पर, उपयोगकर्ता को वॉलेट में पुष्टि करने की आवश्यकता है।
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
 
 ```
 
-`writeContractAsync` केवल लेनदेन वास्तव में भेजे जाने के बाद ही वापस आता है। यह हमें उपयोगकर्ता को यह दिखाने देता है कि लेनदेन को ब्लॉकचेन में शामिल होने के लिए कितने समय से प्रतीक्षा करनी पड़ रही है।
+बटन केवल तभी सक्षम होता है जब `simulation.data` मौजूद होता है, लेकिन TypeScript यह नहीं जान सकता। विस्मयादिबोधक चिह्न TypeScript को बताता है कि `simulation.data` यहाँ परिभाषित है।
+
+`writeContractAsync` लेन-देन वास्तव में भेजे जाने के बाद ही वापस आता है। यह हमें उपयोगकर्ता को यह दिखाने देता है कि लेन-देन को ब्लॉकचेन में शामिल होने के लिए कितने समय से प्रतीक्षा करनी पड़ रही है।
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -617,7 +624,7 @@ React का [`useState` हुक](https://www.w3schools.com/react/react_usesta
 }
 ```
 
-स्थिति दिखाएँ और इसे अपडेट हुए कितना समय हो गया है।
+स्थिति दिखाएँ और इसे अपडेट किए हुए कितना समय हो गया है।
 
 ```
 export {Greeter}
@@ -627,10 +634,10 @@ export {Greeter}
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-अंत में, Wagmi से संबंधित विभिन्न परिभाषाएँ `src/wagmi.ts` में हैं। मैं यहाँ सब कुछ नहीं समझाने जा रहा हूँ, क्योंकि इसमें से अधिकांश बॉयलरप्लेट है जिसे आपको बदलने की आवश्यकता नहीं होगी।
+अंत में, Wagmi से संबंधित विभिन्न परिभाषाएँ `src/wagmi.ts` में हैं। मैं यहाँ सब कुछ नहीं समझाने जा रहा हूँ, क्योंकि इसमें से अधिकांश बॉयलरप्लेट है जिसे आपको बदलने की आवश्यकता होने की संभावना नहीं है।
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -638,7 +645,7 @@ export const config = createConfig({
   chains: [sepolia],
 ```
 
-Wagmi कॉन्फ़िगरेशन में इस एप्लिकेशन द्वारा समर्थित चेन शामिल हैं। आप [उपलब्ध चेनों की सूची](https://wagmi.sh/core/api/chains) देख सकते हैं।
+Wagmi कॉन्फ़िगरेशन में इस एप्लिकेशन द्वारा समर्थित चेन्स शामिल हैं। आप [उपलब्ध चेन्स की सूची](https://wagmi.sh/core/api/chains) देख सकते हैं।
 
 ```ts
   connectors: [
@@ -667,13 +674,13 @@ Viem के साथ आने वाला डिफ़ॉल्ट HTTP ए�
 
 1.  `src/wagmi.ts` को संपादित करें
 
-    A. Viem से `defineChain` प्रकार को इंपोर्ट करें।
+    A. Viem से `defineChain` प्रकार इंपोर्ट करें।
 
           ```ts
           import { defineChain } from 'viem'
           ```
 
-    B. नेटवर्क परिभाषा जोड़ें। आपको वास्तव में Optimism Sepolia के लिए ऐसा करने की आवश्यकता नहीं है, [यह पहले से ही `viem` में है](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), लेकिन इस तरह आप सीखते हैं कि एक ऐसा ब्लॉकचेन कैसे जोड़ा जाए जो `viem` में नहीं है।
+    B. नेटवर्क परिभाषा जोड़ें। आपको वास्तव में Optimism Sepolia के लिए ऐसा करने की आवश्यकता नहीं है, [यह पहले से ही `viem` में है](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), लेकिन इस तरह आप सीखते हैं कि एक ब्लॉकचेन कैसे जोड़ा जाए जो `viem` में नहीं है।
 
           ```ts
           const optimismSepolia = defineChain({
@@ -712,7 +719,7 @@ Viem के साथ आने वाला डिफ़ॉल्ट HTTP ए�
           })
           ```
 
-2.  Sepolia पर स्वचालित स्विच को कमेंट आउट करने के लिए `src/App.tsx` को संपादित करें। एक उत्पादन (production) सिस्टम पर, आप शायद आपके द्वारा समर्थित प्रत्येक ब्लॉकचेन के लिंक के साथ बटन दिखाएँगे।
+2.  Sepolia पर स्वचालित स्विच को कमेंट आउट करने के लिए `src/App.tsx` को संपादित करें। एक प्रोडक्शन सिस्टम पर, आप शायद आपके द्वारा समर्थित प्रत्येक ब्लॉकचेन के लिंक के साथ बटन दिखाएंगे।
 
     ```ts
     /*
@@ -726,7 +733,7 @@ Viem के साथ आने वाला डिफ़ॉल्ट HTTP ए�
     */
     ```
 
-3.  यह सुनिश्चित करने के लिए `src/Greeter.tsx` को संपादित करें कि एप्लिकेशन नए नेटवर्क पर आपके कॉन्ट्रैक्ट्स का पता जानता है।
+3.  यह सुनिश्चित करने के लिए `src/Greeter.tsx` को संपादित करें कि एप्लिकेशन को नए नेटवर्क पर आपके अनुबंधों का पता मालूम है।
 
     ```ts
     const contractAddrs: AddressPerBlockchainType = {
@@ -734,15 +741,15 @@ Viem के साथ आने वाला डिफ़ॉल्ट HTTP ए�
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
 4.  अपने ब्राउज़र में।
 
-    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true) पर ब्राउज़ करें और चेन को अपने वॉलेट में जोड़ने के लिए तालिका के दाईं ओर स्थित बटनों में से किसी एक पर क्लिक करें।
+    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true) पर ब्राउज़ करें और अपने वॉलेट में चेन जोड़ने के लिए तालिका के दाईं ओर स्थित बटनों में से किसी एक पर क्लिक करें।
 
-    B. एप्लिकेशन में, ब्लॉकचेन को बदलने के लिए **Disconnect** करें और फिर से कनेक्ट करें। इसे संभालने के और भी अच्छे तरीके हैं, लेकिन उनके लिए एप्लिकेशन में बदलाव की आवश्यकता होगी।
+    B. एप्लिकेशन में, ब्लॉकचेन बदलने के लिए **Disconnect** करें और फिर से कनेक्ट करें। इसे संभालने के और भी अच्छे तरीके हैं, लेकिन उनके लिए एप्लिकेशन में बदलाव की आवश्यकता होगी।
 
 ## निष्कर्ष {#conclusion}
 
