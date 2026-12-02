@@ -1,11 +1,12 @@
 ---
 title: Pectra 7702
 metaTitle: Pectra EIP-7702 guidelines
-description: Dowiedz się więcej o 7702 w aktualizacji Pectra
+description: "Dowiedz się więcej o 7702 w aktualizacji Pectra"
 lang: pl
 ---
 
 ## Streszczenie {#abstract}
+
 EIP-7702 definiuje mechanizm dodawania kodu do EOA (zewnętrznie posiadanego konta). Ta propozycja pozwala EOA, starszym kontom Ethereum, na otrzymywanie krótkoterminowych ulepszeń funkcjonalności, zwiększając użyteczność aplikacji. Odbywa się to poprzez ustawienie wskaźnika do już wdrożonego kodu przy użyciu nowego typu transakcji: 4.
 
 Ten nowy typ transakcji wprowadza listę autoryzacji. Każda krotka autoryzacji na liście jest zdefiniowana jako
@@ -23,6 +24,7 @@ Delegowanie można zresetować, delegując na adres zerowy (null address).
 
 Klucz prywatny EOA zachowuje pełną kontrolę nad kontem po delegowaniu. Na przykład delegowanie do Safe nie sprawia, że konto staje się multisigiem, ponieważ nadal istnieje pojedynczy klucz, który może ominąć dowolną politykę podpisywania. W przyszłości programiści powinni projektować z założeniem, że każdy uczestnik systemu może być inteligentnym kontraktem. Dla programistów inteligentnych kontraktów nie jest już bezpieczne zakładanie, że `tx.origin` odnosi się do EOA.
 ## Najlepsze praktyki {#best-practices}
+
 **Abstrakcja konta**: Kontrakt delegowania powinien być zgodny z szerszymi standardami abstrakcji konta (AA) Ethereum, aby zmaksymalizować kompatybilność. W szczególności powinien być idealnie zgodny lub kompatybilny z ERC-4337.
 
 **Projekt niewymagający pozwoleń i odporny na cenzurę**: Ethereum ceni uczestnictwo niewymagające pozwoleń. Kontrakt delegowania NIE MOŻE na stałe kodować ani polegać na żadnym pojedynczym „zaufanym” przekaźniku (relayer) lub usłudze. Spowodowałoby to zablokowanie konta, jeśli przekaźnik przeszedłby w tryb offline. Funkcje takie jak wsadowanie (np. approve+transferFrom) mogą być używane przez samo EOA bez przekaźnika. Dla programistów aplikacji, którzy chcą korzystać z zaawansowanych funkcji umożliwianych przez EIP-7702 (abstrakcja gazu, wypłaty chroniące prywatność), potrzebny będzie przekaźnik. Chociaż istnieją różne architektury przekaźników, naszą rekomendacją jest użycie [bundlerów ERC-4337](https://www.erc4337.io/bundlers) wskazujących co najmniej [punkt wejścia (entry point) 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0), ponieważ:
@@ -75,34 +77,37 @@ Wady wzorca Proxy:
 
 Dla programistów inteligentnych kontraktów nie jest już bezpieczne zakładanie, że `tx.origin` odnosi się do EOA. Podobnie, używanie `msg.sender == tx.origin` jako zabezpieczenia przed atakami reentrancji nie jest już niezawodną strategią.
 
-W przyszłości programiści powinni projektować z założeniem, że każdy uczestnik systemu może być inteligentnym kontraktem. Alternatywnie mogliby zaimplementować jawną ochronę przed reentrancją, używając zabezpieczeń przed ponownym wejściem ze wzorcami modyfikatorów `nonReentrant`. Zalecamy stosowanie audytowanego modyfikatora, np. [Reentrancy Guard od OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mogą również użyć [zmiennej pamięci przejściowej (transient storage)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+W przyszłości programiści powinni projektować z założeniem, że każdy uczestnik systemu może być inteligentnym kontraktem. Alternatywnie mogą wdrożyć jawną ochronę przed reentrancją, używając zabezpieczeń przed ponownym wejściem ze wzorcami modyfikatora `nonReentrant`. Zalecamy stosowanie zbadanego (audytowanego) modyfikatora, np. [Reentrancy Guard od Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mogą również użyć [zmiennej pamięci ulotnej (transient storage)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Kwestie bezpieczeństwa inicjalizacji**
 
-Wdrażanie kontraktów delegowania EIP-7702 wprowadza specyficzne wyzwania związane z bezpieczeństwem, w szczególności dotyczące procesu inicjalizacji. Krytyczna podatność pojawia się, gdy funkcja inicjująca (`init`) jest atomowo powiązana z procesem delegowania. W takich przypadkach frontrunner mógłby przechwycić podpis delegowania i wykonać funkcję `init` ze zmienionymi parametrami, potencjalnie przejmując kontrolę nad kontem.
+Wdrażanie kontraktów delegowania EIP-7702 wprowadza specyficzne wyzwania związane z bezpieczeństwem, w szczególności dotyczące procesu inicjalizacji. Krytyczna luka pojawia się, gdy funkcja inicjalizacji (`init`) jest atomowo powiązana z procesem delegowania. W takich przypadkach frontrunner mógłby przechwycić podpis delegowania i wykonać funkcję `init` ze zmienionymi parametrami, potencjalnie przejmując kontrolę nad kontem.
 
-Ryzyko to jest szczególnie istotne przy próbie użycia istniejących implementacji inteligentnych kont (SCA) z EIP-7702 bez modyfikowania ich mechanizmów inicjalizacji.
+Ryzyko to jest szczególnie istotne przy próbie użycia istniejących implementacji kont inteligentnych kontraktów (SCA) z EIP-7702 bez modyfikowania ich mechanizmów inicjalizacji.
 
-**Rozwiązania łagodzące podatności inicjalizacji**
+**Rozwiązania łagodzące luki w inicjalizacji**
 
-- Zaimplementuj `initWithSig`  
+- Wdrożenie `initWithSig`  
   Zastąp standardową funkcję `init` funkcją `initWithSig`, która wymaga od użytkownika podpisania parametrów inicjalizacji. Takie podejście zapewnia, że inicjalizacja może być kontynuowana tylko za wyraźną zgodą użytkownika, co łagodzi ryzyko nieautoryzowanej inicjalizacji.
 
-- Wykorzystaj EntryPoint z ERC-4337  
-  Wymagaj, aby funkcja inicjująca była wywoływana wyłącznie z kontraktu EntryPoint ERC-4337. Ta metoda wykorzystuje ustandaryzowane ramy walidacji i wykonywania zapewniane przez ERC-4337, dodając dodatkową warstwę bezpieczeństwa do procesu inicjalizacji.  
+- Wykorzystanie EntryPoint z ERC-4337  
+  Wymagaj, aby funkcja inicjalizacji była wywoływana wyłącznie z kontraktu EntryPoint ERC-4337. Ta metoda wykorzystuje ustandaryzowane ramy walidacji i wykonywania zapewniane przez ERC-4337, dodając dodatkową warstwę bezpieczeństwa do procesu inicjalizacji.  
   _(Zobacz: [Dokumentacja Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
 Przyjmując te rozwiązania, programiści mogą zwiększyć bezpieczeństwo kontraktów delegowania EIP-7702, chroniąc przed potencjalnymi atakami typu frontrunning podczas fazy inicjalizacji.
 
-**Kolizje pamięci (Storage Collisions)** Delegowanie kodu nie czyści istniejącej pamięci. Podczas migracji z jednego kontraktu delegowania do drugiego, pozostają resztkowe dane z poprzedniego kontraktu. Jeśli nowy kontrakt wykorzystuje te same sloty pamięci, ale interpretuje je inaczej, może to spowodować niezamierzone zachowanie. Na przykład, jeśli początkowe delegowanie dotyczyło kontraktu, w którym slot pamięci reprezentuje `bool`, a kolejne delegowanie dotyczy kontraktu, w którym ten sam slot reprezentuje `uint`, niedopasowanie może prowadzić do nieprzewidywalnych rezultatów.
+**Kolizje w pamięci (Storage Collisions)** Delegowanie kodu nie czyści istniejącej pamięci. Podczas migracji z jednego kontraktu delegowania do drugiego, pozostają resztkowe dane z poprzedniego kontraktu. Jeśli nowy kontrakt wykorzystuje te same sloty pamięci, ale interpretuje je inaczej, może to spowodować niezamierzone zachowanie. Na przykład, jeśli początkowe delegowanie dotyczyło kontraktu, w którym slot pamięci reprezentuje `bool`, a kolejne delegowanie dotyczy kontraktu, w którym ten sam slot reprezentuje `uint`, to niedopasowanie może prowadzić do nieprzewidywalnych rezultatów.
 
-**Ryzyko phishingu** Wraz z wdrożeniem delegowania EIP-7702, aktywa na koncie użytkownika mogą być całkowicie kontrolowane przez inteligentne kontrakty. Jeśli użytkownik nieświadomie deleguje swoje konto do złośliwego kontraktu, atakujący może łatwo przejąć kontrolę i ukraść środki. Podczas używania `chain_id=0` delegowanie jest stosowane do wszystkich identyfikatorów łańcuchów (chain ids). Deleguj tylko do niezmiennego kontraktu (nigdy nie deleguj do proxy) i tylko do kontraktów, które zostały wdrożone przy użyciu CREATE2 (ze standardowym kodem inicjującym - bez kontraktów metamorficznych), aby wdrażający nie mógł wdrożyć czegoś innego pod tym samym adresem w innym miejscu. W przeciwnym razie Twoje delegowanie naraża Twoje konto na ryzyko na wszystkich innych łańcuchach EVM.
+**Ryzyko phishingu** Wraz z wdrożeniem delegowania EIP-7702, aktywa na koncie użytkownika mogą być całkowicie kontrolowane przez inteligentne kontrakty. Jeśli użytkownik nieświadomie oddeleguje swoje konto do złośliwego kontraktu, atakujący może łatwo przejąć kontrolę i ukraść środki. W przypadku użycia `chain_id=0` delegowanie jest stosowane do wszystkich identyfikatorów łańcuchów (chain ids). Deleguj tylko do niezmiennego kontraktu (nigdy nie deleguj do proxy) i tylko do kontraktów, które zostały wdrożone przy użyciu CREATE2 (ze standardowym initcode - bez kontraktów metamorficznych), aby wdrażający nie mógł wdrożyć czegoś innego pod tym samym adresem gdzie indziej. W przeciwnym razie Twoje delegowanie naraża Twoje konto na ryzyko na wszystkich innych łańcuchach EVM.
 
-Gdy użytkownicy wykonują delegowane podpisy, docelowy kontrakt otrzymujący delegowanie powinien być wyraźnie i widocznie wyświetlany, aby pomóc złagodzić ryzyko phishingu.
+Gdy użytkownicy wykonują delegowane podpisy, kontrakt docelowy otrzymujący delegowanie powinien być wyraźnie i widocznie wyświetlany, aby pomóc w ograniczeniu ryzyka phishingu.
 
-**Minimalna zaufana powierzchnia i bezpieczeństwo**: Oferując elastyczność, kontrakt delegowania powinien utrzymywać swoją podstawową logikę na minimalnym poziomie i umożliwiać jej audyt. Kontrakt jest w rzeczywistości rozszerzeniem EOA użytkownika, więc każda wada może być katastrofalna. Implementacje powinny postępować zgodnie z najlepszymi praktykami społeczności zajmującej się bezpieczeństwem inteligentnych kontraktów. Na przykład funkcje konstruktora lub inicjatora muszą być starannie zabezpieczone – jak podkreśla Alchemy, w przypadku korzystania ze wzorca proxy w ramach 7702, niezabezpieczony inicjator mógłby pozwolić atakującemu na przejęcie konta. Zespoły powinny dążyć do zachowania prostoty kodu onchain: kontrakt 7702 od Ambire ma tylko ~200 linii w Solidity, celowo minimalizując złożoność w celu zmniejszenia liczby błędów. Należy znaleźć równowagę między bogatą w funkcje logiką a prostotą, która ułatwia audyt.
+Jeśli konto zostało już oddelegowane do kontraktu, którego nie rozpoznajesz, przewodnik [Jak sprawdzić i usunąć delegowanie EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) pokazuje, jak znaleźć delegowanie i je wyczyścić.
+
+**Minimalna powierzchnia zaufania i bezpieczeństwo**: Oferując elastyczność, kontrakt delegowania powinien utrzymywać swoją główną logikę na minimalnym poziomie i umożliwiać jej audytowanie. Kontrakt jest w rzeczywistości rozszerzeniem EOA użytkownika, więc każda wada może być katastrofalna w skutkach. Implementacje powinny przestrzegać najlepszych praktyk społeczności zajmującej się bezpieczeństwem inteligentnych kontraktów. Na przykład funkcje konstruktora lub inicjalizatora muszą być starannie zabezpieczone – jak podkreśla Alchemy, w przypadku korzystania ze wzorca proxy w ramach EIP-7702, niezabezpieczony inicjalizator może pozwolić atakującemu na przejęcie konta. Zespoły powinny dążyć do zachowania prostoty kodu onchain: kontrakt EIP-7702 od Ambire ma tylko około 200 linii w Solidity, celowo minimalizując złożoność w celu zmniejszenia liczby błędów. Należy znaleźć równowagę między bogatą w funkcje logiką a prostotą, która ułatwia audytowanie.
 
 ### Znane implementacje {#known-implementations}
+
 Ze względu na naturę EIP-7702, zaleca się, aby portfele zachowały ostrożność podczas pomagania użytkownikom w delegowaniu do kontraktu strony trzeciej. Poniżej znajduje się zbiór znanych implementacji, które zostały poddane audytowi:
 
 | Adres kontraktu                            | Źródło                                                                                                                                     | Audyty                                                                                                                                                        |
@@ -130,10 +135,12 @@ Uwaga: niektóre aktywa mogą zostać automatycznie odrzucone przez kod delegowa
 Powiadom użytkownika, że dla EOA istnieje delegowanie, sprawdzając jego kod, i opcjonalnie zaoferuj usunięcie delegowania.
 
 #### Powszechne delegowanie {#common-delegation}
+
 Dostawca sprzętu umieszcza na białej liście znane kontrakty delegowania i implementuje ich obsługę w oprogramowaniu towarzyszącym. Zaleca się wybór kontraktu z pełną obsługą ERC-4337.
 
 Konta EOA delegowane do innego kontraktu będą traktowane jako standardowe EOA.
 #### Niestandardowe delegowanie {#custom-delegation}
+
 Dostawca sprzętu implementuje własny kontrakt delegowania i dodaje go do list oraz implementuje jego obsługę w oprogramowaniu towarzyszącym. Zaleca się zbudowanie kontraktu z pełną obsługą ERC-4337.
 
 Konta EOA delegowane do innego kontraktu będą traktowane jako standardowe EOA.
