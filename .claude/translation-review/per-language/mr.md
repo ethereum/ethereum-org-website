@@ -1,5 +1,10 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Markdown clean (dev also kept `true`/`false` Latin).
+Fixed (critical): zk-proof-game `faker` rendered `खोटी व्यक्ती` ("fake person") x11 and preset `खोटे करत आहे` -> `फसवणूक करणारी व्यक्ती` / `फसवणूक करत आहे`.
+Open: `स्तर १/२ (L1/L2)` native digits glossary-sourced (#122); diagram `गुप्त वाक्प्रचार` (idiom) vs page `गुप्त वाक्य`.
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.5/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 

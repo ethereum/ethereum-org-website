@@ -1,5 +1,15 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.2/10
+Scope: `component-diagrams.json` (vending machine, rollup cost, web eras, ZK door game), `page-courses.json` (6 lines), zero-knowledge-proofs and smart-contracts, changed lines only. verify-structure, ICU/placeholder/tag parity against en (all 146 new keys, full plural categories), isolate balance, stray-character sweeps and MDX compile clean. Glossary forms match (`مُثبِت`, `متحقق`, `شاهد`, `الكمال`/`السلامة` as dev, `تجميع`).
+
+**Fixed in this branch:** none needed.
+
+**Open (warnings):**
+
+- `الكود` (`vending-machine-definition-rules`) vs `رمز` for code elsewhere.
+- `L1`/`L2` expanded `طبقة 1 (L1)` in all rollup-cost values (glossary form, but heavy).
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
 Scope: `page-courses.json` (new, 4668 keys), 28 other JSON namespaces, 58 md pages (incl. new 7702 guide, grants, privacy, glamsterdam, security; many alt-only), changed lines only. Scripted: verify-structure (0 new errors; gasless-token/maxeb heading counts and composability `/dao/` are pre-existing), ICU parse and placeholder/tag parity against en, isolate balance, MDX compile of all 119 RTL md files, U+3002/U+2060/CJK/Cyrillic sweeps: clean. courses read as a sample of 13 keys plus glossary term counts (`مُدَقِّق`, `التخزين`, `تجميع`, `رول أب متفائل` all glossary forms).
 

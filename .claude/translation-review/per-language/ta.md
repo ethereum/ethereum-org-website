@@ -1,5 +1,9 @@
 # Tamil (ta) Translation Review Findings
 
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 9.0/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Glossary forms (`அடுக்கு`, `வில்லை`, `ரோலப்`, `வெப்3`, `திறன் ஒப்பந்தம்`) match the tree.
+Fixed: injected `(true)`/`(false)` glosses removed from zero-knowledge-proofs L143. Open: `(Jean-Jacques Quisquater)` gloss kept; `போலியானவர்` (faker) acceptable.
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 

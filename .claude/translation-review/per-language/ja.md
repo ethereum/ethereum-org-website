@@ -265,3 +265,14 @@ Scope: 58 markdown files (110 locales' worth were alt-only backfills) and 36 JSO
 
 - `ethereum-for-web2-auth` code fences are stale vs English (`config.spUrl` vs `spPort`, 73 `code-fence-content` errors once the tags are back, `/sp/login` href); pre-existing, refreshes on the next full translation
 - `コンピュータ` (merkle-proofs) vs `コンピューター` elsewhere; `委任の実際の仕組み` for "What a delegation actually is" shifts meaning slightly (informational)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.7/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zero-knowledge-proofs cave story said `秘密の言葉` while the zk-proof-game diagram says `秘密の合言葉` (12 uses); unified on `合言葉`
+
+**Open / notes:**
+
+- `web-eras-description` says the answers differ per era; English literally says "the same answers" (ambiguous source); ja reading is the intended one, left as is
