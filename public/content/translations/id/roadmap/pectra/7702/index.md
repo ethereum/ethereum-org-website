@@ -6,6 +6,7 @@ lang: id
 ---
 
 ## Abstrak {#abstract}
+
 EIP-7702 mendefinisikan mekanisme untuk menambahkan kode ke EOA. Proposal ini memungkinkan EOA, akun Ethereum lama, untuk menerima peningkatan fungsionalitas jangka pendek, sehingga meningkatkan kegunaan aplikasi. Hal ini dilakukan dengan menetapkan penunjuk ke kode yang sudah disebarkan menggunakan jenis transaksi baru: 4.
 
 Jenis transaksi baru ini memperkenalkan daftar otorisasi. Setiap tupel otorisasi dalam daftar didefinisikan sebagai
@@ -23,6 +24,7 @@ Pendelegasian dapat diatur ulang dengan mendelegasikan ke alamat nol (null addre
 
 Kunci privat EOA memegang kendali penuh atas akun setelah pendelegasian. Misalnya, mendelegasikan ke Safe tidak membuat akun tersebut menjadi multisig karena masih ada satu kunci yang dapat melewati kebijakan penandatanganan apa pun. Ke depannya, pengembang harus merancang dengan asumsi bahwa setiap peserta dalam sistem bisa jadi merupakan kontrak pintar. Bagi pengembang kontrak pintar, tidak lagi aman untuk berasumsi bahwa `tx.origin` merujuk pada EOA.
 ## Praktik terbaik {#best-practices}
+
 **Abstraksi Akun**: Kontrak pendelegasian harus selaras dengan standar abstraksi akun (AA) Ethereum yang lebih luas untuk memaksimalkan kompatibilitas. Secara khusus, idealnya harus mematuhi atau kompatibel dengan ERC-4337.
 
 **Desain Tanpa Izin dan Tahan Sensor**: Ethereum menghargai partisipasi tanpa izin. Kontrak pendelegasian TIDAK BOLEH melakukan hard-code atau bergantung pada satu relayer atau layanan "tepercaya" mana pun. Hal ini akan merusak akun jika relayer tersebut offline. Fitur seperti pemrosesan batch (misalnya, menyetujui+transferFrom) dapat digunakan oleh EOA itu sendiri tanpa relayer. Bagi pengembang aplikasi yang ingin menggunakan fitur lanjutan yang diaktifkan oleh EIP-7702 (Abstraksi Gas, Penarikan yang Menjaga Privasi), Anda akan memerlukan relayer. Meskipun ada berbagai arsitektur relayer, rekomendasi kami adalah menggunakan [pemaket ERC-4337](https://www.erc4337.io/bundlers) yang menunjuk setidaknya ke [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) karena:
@@ -71,38 +73,41 @@ Kekurangan Pola Proksi:
 - **Ketergantungan pada aktor eksternal**: Anda harus bergantung pada tim eksternal untuk tidak meningkatkan ke kontrak yang tidak aman.
 ## Pertimbangan Keamanan {#security-considerations}
 
-**Pelindung reentrasi**: Dengan diperkenalkannya pendelegasian EIP-7702, akun pengguna dapat beralih secara dinamis antara Akun Milik Eksternal (EOA) dan Kontrak Pintar (SC). Fleksibilitas ini memungkinkan akun untuk memulai transaksi sekaligus menjadi target panggilan. Akibatnya, skenario di mana sebuah akun memanggil dirinya sendiri dan melakukan panggilan eksternal akan memiliki `msg.sender` yang sama dengan `tx.origin`, yang merusak asumsi keamanan tertentu yang sebelumnya bergantung pada `tx.origin` yang selalu berupa EOA.
+**Pelindung reentrasi**: Dengan diperkenalkannya pendelegasian EIP-7702, akun pengguna dapat beralih secara dinamis antara akun milik eksternal (EOA) dan kontrak pintar (SC). Fleksibilitas ini memungkinkan akun untuk memulai transaksi sekaligus menjadi target panggilan. Akibatnya, skenario di mana sebuah akun memanggil dirinya sendiri dan melakukan panggilan eksternal akan memiliki `msg.sender` yang sama dengan `tx.origin`, yang merusak asumsi keamanan tertentu yang sebelumnya bergantung pada `tx.origin` yang selalu berupa EOA.
 
-Bagi pengembang kontrak pintar, tidak lagi aman untuk berasumsi bahwa `tx.origin` merujuk pada EOA. Demikian pula, menggunakan `msg.sender == tx.origin` sebagai perlindungan terhadap serangan reentransi bukan lagi strategi yang dapat diandalkan.
+Bagi pengembang kontrak pintar, tidak lagi aman untuk berasumsi bahwa `tx.origin` merujuk pada EOA. Demikian pula, menggunakan `msg.sender == tx.origin` sebagai pengaman terhadap serangan reentransi tidak lagi menjadi strategi yang dapat diandalkan.
 
-Ke depannya, pengembang harus merancang dengan asumsi bahwa setiap peserta dalam sistem bisa jadi merupakan kontrak pintar. Sebagai alternatif, mereka dapat mengimplementasikan perlindungan reentransi eksplisit menggunakan pelindung reentrasi dengan pola pengubah `nonReentrant`. Kami merekomendasikan untuk mengikuti pengubah yang telah diaudit, misalnya [Pelindung Reentrasi Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mereka juga dapat menggunakan [variabel penyimpanan sementara (transient storage)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+Ke depannya, pengembang harus merancang dengan asumsi bahwa setiap peserta dalam sistem bisa saja berupa kontrak pintar. Sebagai alternatif, mereka dapat mengimplementasikan perlindungan reentransi eksplisit menggunakan pelindung reentrasi dengan pola pengubah `nonReentrant`. Kami menyarankan untuk mengikuti pengubah yang telah diaudit, mis. [Reentrancy Guard Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mereka juga dapat menggunakan [variabel penyimpanan sementara (transient storage)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Pertimbangan Keamanan Inisialisasi**
 
-Mengimplementasikan kontrak pendelegasian EIP-7702 memperkenalkan tantangan keamanan tertentu, terutama mengenai proses inisialisasi. Kerentanan kritis muncul ketika fungsi inisialisasi (`init`) digabungkan secara atomik dengan proses pendelegasian. Dalam kasus seperti itu, seorang frontrunner dapat mencegat tanda tangan pendelegasian dan mengeksekusi fungsi `init` dengan parameter yang diubah, yang berpotensi mengambil alih kendali akun.
+Mengimplementasikan kontrak pendelegasian EIP-7702 menghadirkan tantangan keamanan khusus, terutama terkait proses inisialisasi. Kerentanan kritis muncul ketika fungsi inisialisasi (`init`) digabungkan secara atomik dengan proses pendelegasian. Dalam kasus seperti itu, seorang *frontrunner* dapat mencegat tanda tangan pendelegasian dan mengeksekusi fungsi `init` dengan parameter yang diubah, yang berpotensi mengambil alih kendali akun.
 
 Risiko ini sangat relevan ketika mencoba menggunakan implementasi Akun Kontrak Pintar (SCA) yang ada dengan EIP-7702 tanpa memodifikasi mekanisme inisialisasinya.
 
 **Solusi untuk Memitigasi Kerentanan Inisialisasi**
 
-- Implementasikan `initWithSig`  
-  Ganti fungsi `init` standar dengan fungsi `initWithSig` yang mewajibkan pengguna untuk menandatangani parameter inisialisasi. Pendekatan ini memastikan bahwa inisialisasi hanya dapat dilanjutkan dengan persetujuan eksplisit pengguna, sehingga memitigasi risiko inisialisasi yang tidak sah.
+- Mengimplementasikan `initWithSig`  
+  Ganti fungsi `init` standar dengan fungsi `initWithSig` yang mewajibkan pengguna untuk menandatangani parameter inisialisasi. Pendekatan ini memastikan bahwa inisialisasi hanya dapat dilanjutkan dengan persetujuan eksplisit dari pengguna, sehingga memitigasi risiko inisialisasi yang tidak sah.
 
-- Manfaatkan EntryPoint ERC-4337  
+- Memanfaatkan EntryPoint ERC-4337  
   Wajibkan agar fungsi inisialisasi dipanggil secara eksklusif dari kontrak EntryPoint ERC-4337. Metode ini memanfaatkan kerangka kerja validasi dan eksekusi standar yang disediakan oleh ERC-4337, menambahkan lapisan keamanan tambahan pada proses inisialisasi.  
   _(Lihat: [Dokumentasi Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Dengan mengadopsi solusi ini, pengembang dapat meningkatkan keamanan kontrak pendelegasian EIP-7702, melindungi dari potensi serangan frontrunning selama fase inisialisasi.
+Dengan mengadopsi solusi ini, pengembang dapat meningkatkan keamanan kontrak pendelegasian EIP-7702, melindungi dari potensi serangan *frontrunning* selama fase inisialisasi.
 
-**Tabrakan Penyimpanan (Storage Collisions)** Mendelegasikan kode tidak menghapus penyimpanan yang ada. Saat bermigrasi dari satu kontrak pendelegasian ke kontrak lainnya, sisa data dari kontrak sebelumnya tetap ada. Jika kontrak baru memanfaatkan slot penyimpanan yang sama tetapi menafsirkannya secara berbeda, hal itu dapat menyebabkan perilaku yang tidak diinginkan. Misalnya, jika pendelegasian awal adalah ke kontrak di mana slot penyimpanan mewakili `bool`, dan pendelegasian berikutnya adalah ke kontrak di mana slot yang sama mewakili `uint`, ketidakcocokan tersebut dapat menyebabkan hasil yang tidak dapat diprediksi.
+**Tabrakan Penyimpanan** Mendelegasikan kode tidak menghapus penyimpanan yang ada. Saat bermigrasi dari satu kontrak pendelegasian ke kontrak pendelegasian lainnya, sisa data dari kontrak sebelumnya akan tetap ada. Jika kontrak baru memanfaatkan slot penyimpanan yang sama tetapi menafsirkannya secara berbeda, hal ini dapat menyebabkan perilaku yang tidak diinginkan. Misalnya, jika pendelegasian awal adalah ke kontrak di mana slot penyimpanan mewakili `bool`, dan pendelegasian berikutnya adalah ke kontrak di mana slot yang sama mewakili `uint`, ketidakcocokan tersebut dapat mengarah pada hasil yang tidak dapat diprediksi.
 
-**Risiko Phishing** Dengan implementasi pendelegasian EIP-7702, aset di akun pengguna mungkin sepenuhnya dikendalikan oleh kontrak pintar. Jika pengguna tanpa sadar mendelegasikan akun mereka ke kontrak berbahaya, penyerang dapat dengan mudah mengambil alih kendali dan mencuri dana. Saat menggunakan `chain_id=0`, pendelegasian diterapkan ke semua id rantai. Hanya delegasikan ke kontrak yang tidak dapat diubah (jangan pernah mendelegasikan ke proksi), dan hanya ke kontrak yang disebarkan menggunakan CREATE2 (dengan initcode standar - bukan kontrak metamorfik) sehingga penyebar tidak dapat menyebarkan sesuatu yang berbeda ke alamat yang sama di tempat lain. Jika tidak, pendelegasian Anda menempatkan akun Anda pada risiko di semua rantai EVM lainnya.
+**Risiko Phishing** Dengan implementasi pendelegasian EIP-7702, aset di akun pengguna mungkin sepenuhnya dikendalikan oleh kontrak pintar. Jika pengguna tanpa sadar mendelegasikan akun mereka ke kontrak berbahaya, penyerang dapat dengan mudah mengambil alih kendali dan mencuri dana. Saat menggunakan `chain_id=0`, pendelegasian diterapkan ke semua ID rantai. Hanya delegasikan ke kontrak yang tidak dapat diubah (jangan pernah mendelegasikan ke proksi), dan hanya ke kontrak yang disebarkan menggunakan CREATE2 (dengan initcode standar - bukan kontrak metamorfik) sehingga penyebar tidak dapat menyebarkan sesuatu yang berbeda ke alamat yang sama di tempat lain. Jika tidak, pendelegasian Anda akan menempatkan akun Anda dalam risiko di semua rantai EVM lainnya.
 
-Saat pengguna melakukan tanda tangan yang didelegasikan, kontrak target yang menerima pendelegasian harus ditampilkan dengan jelas dan menonjol untuk membantu memitigasi risiko phishing.
+Saat pengguna melakukan penandatanganan yang didelegasikan, kontrak target yang menerima pendelegasian harus ditampilkan dengan jelas dan menonjol untuk membantu memitigasi risiko phishing.
 
-**Permukaan Tepercaya Minimal & Keamanan**: Meskipun menawarkan fleksibilitas, kontrak pendelegasian harus menjaga logika intinya tetap minimal dan dapat diaudit. Kontrak tersebut secara efektif merupakan perpanjangan dari EOA pengguna, sehingga kelemahan apa pun dapat berakibat fatal. Implementasi harus mengikuti praktik terbaik dari komunitas keamanan kontrak pintar. Misalnya, fungsi konstruktor atau inisialisasi harus diamankan dengan hati-hati – seperti yang disoroti oleh Alchemy, jika menggunakan pola proksi di bawah 7702, inisialisasi yang tidak terlindungi dapat membiarkan penyerang mengambil alih akun. Tim harus bertujuan untuk menjaga kode onchain tetap sederhana: Kontrak 7702 Ambire hanya sekitar 200 baris Solidity, dengan sengaja meminimalkan kompleksitas untuk mengurangi bug. Keseimbangan harus dicapai antara logika yang kaya fitur dan kesederhanaan yang memudahkan audit.
+Jika sebuah akun telah didelegasikan ke kontrak yang tidak Anda kenali, [Cara memeriksa dan menghapus pendelegasian EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) menunjukkan cara menemukan pendelegasian tersebut dan menghapusnya.
+
+**Permukaan Tepercaya Minimal & Keamanan**: Meskipun menawarkan fleksibilitas, kontrak pendelegasian harus menjaga logika intinya tetap minimal dan dapat diaudit. Kontrak tersebut secara efektif merupakan perpanjangan dari EOA pengguna, sehingga kelemahan apa pun dapat berakibat fatal. Implementasi harus mengikuti praktik terbaik dari komunitas keamanan kontrak pintar. Misalnya, fungsi konstruktor atau inisialisasi harus diamankan dengan hati-hati – seperti yang disoroti oleh Alchemy, jika menggunakan pola proksi di bawah EIP-7702, inisialisasi yang tidak terlindungi dapat membiarkan penyerang mengambil alih akun. Tim harus bertujuan untuk menjaga kode onchain tetap sederhana: kontrak EIP-7702 Ambire hanya sekitar 200 baris Solidity, yang sengaja meminimalkan kompleksitas untuk mengurangi bug. Keseimbangan harus dicapai antara logika yang kaya fitur dan kesederhanaan yang memudahkan audit.
 
 ### Implementasi yang diketahui {#known-implementations}
+
 Karena sifat EIP-7702, disarankan agar dompet berhati-hati saat membantu pengguna mendelegasikan ke kontrak pihak ketiga. Tercantum di bawah ini adalah kumpulan implementasi yang diketahui yang telah diaudit:
 
 | Alamat kontrak                             | Sumber                                                                                                                                     | Audit                                                                                                                                                         |
@@ -130,10 +135,12 @@ Catatan: beberapa aset dapat ditolak secara otomatis oleh kode pendelegasian, se
 Beri tahu pengguna bahwa pendelegasian sedang berlangsung untuk EOA dengan memeriksa kodenya, dan secara opsional tawarkan untuk menghapus pendelegasian tersebut.
 
 #### Pendelegasian umum {#common-delegation}
+
 Penyedia perangkat keras memasukkan kontrak pendelegasian yang diketahui ke daftar putih (whitelist) dan mengimplementasikan dukungannya di aplikasi pendamping perangkat lunak. Disarankan untuk memilih kontrak dengan dukungan ERC-4337 penuh.
 
 EOA yang didelegasikan ke kontrak yang berbeda akan ditangani sebagai EOA standar.
 #### Pendelegasian kustom {#custom-delegation}
+
 Penyedia perangkat keras mengimplementasikan kontrak pendelegasiannya sendiri dan menambahkannya ke daftar serta mengimplementasikan dukungannya di aplikasi pendamping perangkat lunak. Disarankan untuk membangun kontrak dengan dukungan ERC-4337 penuh.
 
 EOA yang didelegasikan ke kontrak yang berbeda akan ditangani sebagai EOA standar.

@@ -1,7 +1,7 @@
 ---
 title: Pectra 7702
 metaTitle: Pectra EIP-7702 guidelines
-description: Obtén más información sobre 7702 en la actualización Pectra
+description: "Obtén más información sobre 7702 en la actualización Pectra"
 lang: es
 ---
 
@@ -73,28 +73,28 @@ Desventajas del patrón proxy:
 - **Dependencia de actores externos**: Tienes que confiar en que un equipo externo no actualice a un contrato inseguro.
 ## Consideraciones de seguridad {#security-considerations}
 
-**Protección contra reentrada**: Con la introducción de la delegación del EIP-7702, la cuenta de un usuario puede cambiar dinámicamente entre una cuenta de propiedad externa (EOA) y un contrato inteligente (SC). Esta flexibilidad permite que la cuenta inicie transacciones y sea el objetivo de las llamadas. Como resultado, los escenarios en los que una cuenta se llama a sí misma y realiza llamadas externas tendrán `msg.sender` igual a `tx.origin`, lo que socava ciertas suposiciones de seguridad que anteriormente dependían de que `tx.origin` siempre fuera una EOA.
+**Protección contra reentrada**: Con la introducción de la delegación del EIP-7702, la cuenta de un usuario puede cambiar dinámicamente entre una cuenta de propiedad externa (EOA) y un contrato inteligente (SC). Esta flexibilidad permite que la cuenta inicie transacciones y sea el objetivo de llamadas. Como resultado, los escenarios en los que una cuenta se llama a sí misma y realiza llamadas externas tendrán `msg.sender` igual a `tx.origin`, lo que socava ciertas suposiciones de seguridad que anteriormente dependían de que `tx.origin` siempre fuera una EOA.
 
 Para los desarrolladores de contratos inteligentes, ya no es seguro asumir que `tx.origin` se refiere a una EOA. Del mismo modo, usar `msg.sender == tx.origin` como salvaguarda contra ataques de reentrada ya no es una estrategia confiable.
 
-En el futuro, los desarrolladores deben diseñar asumiendo que cualquier participante en el sistema podría ser un contrato inteligente. Alternativamente, podrían implementar una protección explícita contra reentrada utilizando protecciones contra reentrada con patrones de modificadores `nonReentrant`. Recomendamos seguir un modificador auditado, por ejemplo, la [protección contra reentrada de OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). También podrían usar una [variable de almacenamiento transitorio](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+En el futuro, los desarrolladores deben diseñar asumiendo que cualquier participante en el sistema podría ser un contrato inteligente. Alternativamente, podrían implementar una protección explícita contra reentrada utilizando protecciones contra reentrada con patrones de modificadores `nonReentrant`. Recomendamos seguir un modificador auditado, por ejemplo, el [Reentrancy Guard de Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). También podrían usar una [variable de almacenamiento transitorio](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Consideraciones de seguridad de inicialización**
 
-La implementación de contratos de delegación del EIP-7702 introduce desafíos de seguridad específicos, particularmente en lo que respecta al proceso de inicialización. Surge una vulnerabilidad crítica cuando la función de inicialización (`init`) se acopla atómicamente con el proceso de delegación. En tales casos, un atacante de tipo frontrunner podría interceptar la firma de delegación y ejecutar la función `init` con parámetros alterados, tomando potencialmente el control de la cuenta.
+La implementación de contratos de delegación del EIP-7702 introduce desafíos de seguridad específicos, particularmente en lo que respecta al proceso de inicialización. Surge una vulnerabilidad crítica cuando la función de inicialización (`init`) se acopla atómicamente con el proceso de delegación. En tales casos, un atacante que se adelante (frontrunner) podría interceptar la firma de delegación y ejecutar la función `init` con parámetros alterados, tomando potencialmente el control de la cuenta.
 
-Este riesgo es especialmente pertinente cuando se intenta utilizar implementaciones de cuentas de contratos inteligentes (SCA) existentes con el EIP-7702 sin modificar sus mecanismos de inicialización.
+Este riesgo es especialmente pertinente cuando se intenta utilizar implementaciones existentes de cuentas de contratos inteligentes (SCA) con el EIP-7702 sin modificar sus mecanismos de inicialización.
 
 **Soluciones para mitigar las vulnerabilidades de inicialización**
 
 - Implementar `initWithSig`  
-  Reemplaza la función estándar `init` con una función `initWithSig` que requiere que el usuario firme los parámetros de inicialización. Este enfoque garantiza que la inicialización solo pueda continuar con el consentimiento explícito del usuario, mitigando así los riesgos de inicialización no autorizada.
+  Reemplaza la función `init` estándar con una función `initWithSig` que requiera que el usuario firme los parámetros de inicialización. Este enfoque garantiza que la inicialización solo pueda continuar con el consentimiento explícito del usuario, mitigando así los riesgos de inicialización no autorizada.
 
 - Utilizar el EntryPoint de ERC-4337  
   Requiere que la función de inicialización se llame exclusivamente desde el contrato EntryPoint de ERC-4337. Este método aprovecha el marco de validación y ejecución estandarizado proporcionado por ERC-4337, agregando una capa adicional de seguridad al proceso de inicialización.  
-  _(Ver: [Documentación de Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
+  _(Consulta: [Documentación de Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Al adoptar estas soluciones, los desarrolladores pueden mejorar la seguridad de los contratos de delegación del EIP-7702, protegiéndose contra posibles ataques de frontrunning durante la fase de inicialización.
+Al adoptar estas soluciones, los desarrolladores pueden mejorar la seguridad de los contratos de delegación del EIP-7702, protegiéndose contra posibles ataques de adelantamiento (frontrunning) durante la fase de inicialización.
 
 **Colisiones de almacenamiento** Delegar código no borra el almacenamiento existente. Al migrar de un contrato de delegación a otro, los datos residuales del contrato anterior permanecen. Si el nuevo contrato utiliza los mismos slots de almacenamiento pero los interpreta de manera diferente, puede causar un comportamiento no deseado. Por ejemplo, si la delegación inicial fue a un contrato donde un slot de almacenamiento representa un `bool`, y la delegación posterior es a un contrato donde el mismo slot representa un `uint`, la falta de coincidencia puede conducir a resultados impredecibles.
 
@@ -102,7 +102,9 @@ Al adoptar estas soluciones, los desarrolladores pueden mejorar la seguridad de 
 
 Cuando los usuarios realizan firmas delegadas, el contrato de destino que recibe la delegación debe mostrarse de forma clara y destacada para ayudar a mitigar los riesgos de phishing.
 
-**Superficie de confianza mínima y seguridad**: Si bien ofrece flexibilidad, un contrato de delegación debe mantener su lógica central mínima y auditable. El contrato es efectivamente una extensión de la EOA del usuario, por lo que cualquier falla puede ser catastrófica. Las implementaciones deben seguir las mejores prácticas de la comunidad de seguridad de contratos inteligentes. Por ejemplo, las funciones de constructor o inicializador deben estar cuidadosamente aseguradas; como destacó Alchemy, si se usa un patrón proxy bajo 7702, un inicializador sin protección podría permitir que un atacante se apodere de la cuenta. Los equipos deben apuntar a mantener el código en cadena simple: el contrato 7702 de Ambire tiene solo ~200 líneas de Solidity, minimizando deliberadamente la complejidad para reducir errores. Se debe lograr un equilibrio entre una lógica rica en funciones y la simplicidad que facilita la auditoría.
+Si una cuenta ya ha sido delegada a un contrato que no reconoces, [Cómo verificar y eliminar una delegación del EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) muestra cómo encontrar la delegación y borrarla.
+
+**Superficie de confianza mínima y seguridad**: Si bien ofrece flexibilidad, un contrato de delegación debe mantener su lógica central mínima y auditable. El contrato es efectivamente una extensión de la EOA del usuario, por lo que cualquier falla puede ser catastrófica. Las implementaciones deben seguir las mejores prácticas de la comunidad de seguridad de contratos inteligentes. Por ejemplo, las funciones de constructor o inicializador deben asegurarse cuidadosamente: como destacó Alchemy, si se usa un patrón de proxy bajo el EIP-7702, un inicializador sin protección podría permitir que un atacante tome el control de la cuenta. Los equipos deben apuntar a mantener el código en cadena simple: el contrato del EIP-7702 de Ambire tiene solo ~200 líneas de Solidity, minimizando deliberadamente la complejidad para reducir los errores. Se debe lograr un equilibrio entre una lógica rica en funciones y la simplicidad que facilita la auditoría.
 
 ### Implementaciones conocidas {#known-implementations}
 

@@ -8,18 +8,20 @@ template: upgrade
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Uboreshaji wa Glamsterdam ni hatua moja tu katika malengo ya maendeleo ya muda mrefu ya Ethereum. Jifunze zaidi kuhusu [ramani ya njia ya itifaki](/roadmap/) na [maboresho yaliyopita](/ethereum-forks/).
+Uboreshaji wa Glamsterdam ni hatua moja tu katika malengo ya maendeleo ya muda mrefu ya Ethereum. Jifunze zaidi kuhusu [ramani ya njia ya itifaki](/roadmap/) na [maboresho ya awali](/ethereum-forks/).
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 Uboreshaji ujao wa Glamsterdam wa [Ethereum](/) umeundwa kusafisha njia kwa kizazi kijacho cha kuongeza uwezo. Glamsterdam imepewa jina kutokana na mchanganyiko wa "Amsterdam" (uboreshaji wa tabaka la utekelezaji, uliopewa jina la eneo la awali la Devconnect) na "Gloas" (uboreshaji wa tabaka la mwafaka, uliopewa jina la nyota).
 
-Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa tabaka la 1 (L1) kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
+Glamsterdam imekuwa hewani kwenye mtandao wa majaribio wa Sepolia tangu Oktoba 6, 2026. [Tangazo la Taasisi ya Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) linathibitisha uanzishaji wa Hoodi kwa **Desemba 15, 2026 saa 19:12:24 UTC** (kipindi cha 143,616). Kikomo cha gesi cha kitalu cha Hoodi kimepangwa kupanda hadi milioni 200 katika kipindi hicho hicho, kikilingana na Sepolia. **Uanzishaji wa Mtandao Mkuu bado haujapangwa.** Fuatilia [ratiba ya Glamsterdam kwenye Forkcast](https://forkcast.org/upgrade/glamsterdam) kwa maendeleo.
 
-Wakati Fusaka ililenga katika maboresho ya kimsingi, Glamsterdam inaendeleza malengo ya "Kuongeza Uwezo wa L1" na "Kuongeza Uwezo wa Blobs" kwa kuweka kisheria utengano wa majukumu kati ya washiriki tofauti wa mtandao, na kuanzisha njia bora zaidi za kushughulikia data ili kuandaa [hali](/glossary/#state) kwa usambambishaji wa uwezo wa upitishaji wa juu.
+Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa L1 kwa kupanga upya jinsi mtandao unavyochakata miamala na kudhibiti hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
 
-Maboresho haya yanahakikisha Ethereum inasalia kuwa ya haraka, nafuu, na iliyogatuliwa inaposhughulikia shughuli zaidi, huku ikiweka mahitaji ya maunzi yakiwa yanadhibitika kwa watu wanaoendesha [nodi](/glossary/#node) nyumbani.
+Wakati Fusaka ililenga katika uboreshaji wa kimsingi, Glamsterdam inaendeleza malengo ya "Kuongeza Uwezo wa L1" na "Kuongeza Uwezo wa Blobs" kwa kuweka kisheria utengano wa majukumu kati ya washiriki tofauti wa mtandao, na kuanzisha njia bora zaidi za kushughulikia data ili kuandaa [hali](/glossary/#state) kwa uchakataji sambamba wa uwezo wa upitishaji wa juu.
+
+Maboresho haya yanahakikisha Ethereum inasalia kuwa ya haraka, nafuu, na iliyogatuliwa inaposhughulikia shughuli zaidi, huku ikiweka mahitaji ya maunzi kuwa yanayodhibitika kwa watu wanaoendesha [nodi](/glossary/#node) nyumbani.
 
 <VideoWatch slug="ethereum-evolution-glamsterdam" />
 
@@ -28,20 +30,18 @@ Maboresho haya yanahakikisha Ethereum inasalia kuwa ya haraka, nafuu, na iliyoga
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Kumbuka: Makala haya yanaangazia uteuzi wa Mapendekezo ya Kuboresha Ethereum (EIPs) yaliyopangwa kujumuishwa katika Glamsterdam. Mapendekezo ya ziada yaliyopangwa yanayojaribiwa katika mitandao ya majaribio ya wasanidi (devnets) yanajumuisha EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246, na EIP-8282. Upeo umesitishwa lakini bado unaweza kubadilika kabla ya Mtandao Mkuu, kwani meta EIP inasalia katika rasimu. Kwa masasisho ya hivi punde ya hali, tazama [uboreshaji wa Glamsterdam kwenye Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-Ikiwa unataka kuongeza EIP ambayo inazingatiwa kwa Glamsterdam, lakini haijaongezwa kwenye ukurasa huu bado, [jifunze jinsi ya kuchangia kwenye ethereum.org hapa](/contributing/).
+Ukurasa huu unashughulikia mabadiliko yaliyochaguliwa ya Glamsterdam, ikijumuisha [ongezeko lililopangwa la ukubwa wa juu zaidi wa mkataba (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954). Kwa seti kamili ya mabadiliko yaliyopangwa na mapendekezo yanayounga mkono, tazama [meta EIP ya Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773) na [kifuatiliaji cha EIP cha Forkcast](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 Uboreshaji wa Glamsterdam unajikita katika malengo makuu matatu:
 
-- Kuharakisha uchakataji (usambambishaji): Kupanga upya jinsi mtandao unavyorekodi utegemezi wa data, ili uweze kuchakata miamala mingi kwa usalama kwa wakati mmoja badala ya mfuatano wa polepole, mmoja baada ya mwingine.
-- Kupanua uwezo: Kugawanya kazi nzito ya kuunda na kuthibitisha vitalu, kuupa mtandao muda zaidi wa kueneza kiasi kikubwa cha data bila kupunguza kasi.
-- Kuzuia uvimbe wa hifadhidata (uendelevu): Kurekebisha ada za mtandao ili kuakisi kwa usahihi gharama ya maunzi ya muda mrefu ya kuhifadhi data mpya, kufungulia ongezeko la kikomo cha gesi la siku zijazo huku ukizuia kushuka kwa utendaji wa maunzi.
+- Kuharakisha uchakataji (uchakataji sambamba): Kupanga upya jinsi mtandao unavyorekodi utegemezi wa data, ili uweze kuchakata kwa usalama miamala mingi kwa wakati mmoja badala ya mfululizo wa polepole, mmoja baada ya mwingine.
+- Kupanua uwezo: Kugawanya kazi nzito ya kuunda na kuthibitisha vitalu, kutoa mtandao muda zaidi wa kueneza kiasi kikubwa cha data bila kupunguza kasi.
+- Kuzuia uvimbe wa hifadhidata (uendelevu): Kurekebisha ada za mtandao ili kuonyesha kwa usahihi gharama ya maunzi ya muda mrefu ya kuhifadhi data mpya, kufungulia ongezeko la kikomo cha gesi la siku zijazo huku ukizuia kushuka kwa utendaji wa maunzi.
 
-Kwa ufupi, Glamsterdam itaanzisha mabadiliko ya kimuundo ili kuhakikisha kwamba kadiri mtandao unavyoongeza uwezo, unasalia kuwa endelevu na utendaji unakaa juu.
+Kwa ufupi, Glamsterdam itaanzisha mabadiliko ya kimuundo ili kuhakikisha kwamba kadiri mtandao unavyoongeza uwezo, unasalia kuwa endelevu na utendaji unabaki juu.
 
 ## Kuongeza Uwezo wa L1 & uchakataji sambamba {#scale-l1}
 
@@ -111,23 +111,21 @@ Kadiri mtandao wa Ethereum unavyokua kwa kasi, ni muhimu kuhakikisha kwamba ghar
 
 <EipTag upgrade="glamsterdam" id={8037} />
 
-- Huhakikisha kwamba ada za kuunda akaunti mpya au mikataba mahiri zinaakisi kwa usahihi mzigo wa muda mrefu zinaoweka kwenye hifadhidata ya Ethereum
-- Huweka **gharama isiyobadilika kwa kila baiti ya hali (CPSB)** ikilenga kiwango salama na kinachotabirika cha ukuaji cha 120 GiB/mwaka, ikihakikisha maunzi ya kawaida ya kimwili yanaweza kuendelea kuendesha mtandao
-- Hutenganisha uhasibu wa ada hizi maalum kwenye hifadhi mpya, ikiondoa vikomo vya zamani vya muamala na kuruhusu wasanidi kusambaza programu kubwa na changamano zaidi
+- Huhakikisha kwamba ada za kuunda akaunti mpya au mikataba mahiri zinaonyesha kwa usahihi mzigo wa muda mrefu zinaoweka kwenye hifadhidata ya Ethereum
+- Huweka **gharama isiyobadilika kwa kila baiti ya hali (CPSB)** kwa kutumia muundo unaolenga ukuaji wa hali wa GiB 120 kwa mwaka katika kikomo cha gesi cha kitalu cha milioni 150 na matumizi yanayotarajiwa
+- Hupima uundaji wa hali kando na utekelezaji ndani ya kikomo cha gesi cha muamala mmoja
 
-Kuongeza akaunti mpya, tokeni, na [mikataba mahiri](/glossary/#smart-contract) huunda data ya kudumu (inayojulikana kama "hali") ambayo kila kompyuta inayoendesha mtandao lazima ihifadhi kwa muda usiojulikana. Ada za sasa za kuongeza au kusoma data hii haziendani na si lazima ziakisi mzigo halisi wa muda mrefu wa uhifadhi zinaoweka kwenye maunzi ya mtandao.
+Kuongeza akaunti mpya, tokeni, na [mikataba mahiri](/glossary/#smart-contract) huunda data ya kudumu (inayojulikana kama "hali") ambayo kila kompyuta inayoendesha mtandao lazima ihifadhi kwa muda usiojulikana. Ada za sasa za kuongeza au kusoma data hii haziendani na hazionyeshi lazima mzigo halisi wa uhifadhi wa muda mrefu zinaoweka kwenye maunzi ya mtandao.
 
-Baadhi ya vitendo vinavyounda hali kwenye Ethereum, kama vile kuunda akaunti mpya au kusambaza mikataba mahiri mikubwa, vimekuwa vya gharama ya chini kiasi ikilinganishwa na nafasi ya kudumu ya uhifadhi vinayochukua kwenye nodi za mtandao, kwa mfano, usambazaji wa mkataba ni wa bei nafuu zaidi kwa kila baiti kuliko kuunda nafasi za uhifadhi.
+Baadhi ya vitendo vinavyounda hali kwenye Ethereum, kama vile kuunda akaunti mpya au kusambaza mikataba mahiri mikubwa, vimekuwa vya gharama ya chini kiasi ikilinganishwa na nafasi ya uhifadhi wa kudumu vinayochukua kwenye nodi za mtandao, kwa mfano, usambazaji wa mkataba ni wa bei nafuu zaidi kwa kila baiti kuliko kuunda nafasi za uhifadhi.
 
-Bila marekebisho, ukuaji wa hali ya Ethereum ungekuwa usio endelevu kadiri mtandao unavyoongeza uwezo kuelekea sakafu ya kikomo cha gesi cha 200M iliyowezeshwa na Glamsterdam (huku wasanidi kwa sasa wakijaribu katika kikomo cha gesi cha kitalu cha marejeleo cha 150M ili kupata upangaji bei sahihi wa hali).
+Kadiri Ethereum inavyoongeza kikomo cha gesi cha kitalu, uundaji wa hali wenye bei ya chini unaweza kusababisha hifadhidata kukua kwa kasi zaidi kuliko waendeshaji wa nodi wanavyoweza kuendana nayo.
 
-**Ongezeko la gharama ya gesi ya uundaji wa hali (au EIP-8037)** huoanisha gharama kwa kuziunganisha na ukubwa halisi wa data inayoundwa, ikisasisha ada ili zilingane na kiasi cha data ya kudumu ambayo operesheni inaunda au kufikia.
+**Ongezeko la gharama ya gesi ya uundaji wa hali (EIP-8037)** hufanya gharama ya kuunda data ya kudumu kuonyesha kwa ukaribu zaidi kiasi cha data ambacho operesheni inaongeza. Lengo la ukuaji lililoundwa sio kikomo cha uhifadhi au utabiri kwa kila kikomo cha gesi. Kikomo cha milioni 200 kilichotangazwa kwa Hoodi ni mpangilio wa mtandao wa majaribio, sio kiwango cha chini cha Mtandao Mkuu. Baada ya kukagua jinsi upangaji bei mpya unavyoathiri mikataba iliyopo, wasanidi wakuu waliamua kuendelea bila kubadilisha sheria za itifaki.
 
-EIP-8037 pia inaanzisha muundo wa hifadhi ili kusimamia gharama hizi kwa kutabirika zaidi; malipo ya gesi ya hali huchota kutoka kwa `state_gas_reservoir` kwanza, na msimbo wa operesheni wa `GAS` hurudisha tu `gas_left`, ikizuia fremu za utekelezaji kukokotoa vibaya gesi inayopatikana. Ili kusaidia hili, kazi muhimu za usuli hupewa kibali cha ziada cha mafuta ambacho huenda moja kwa moja kwenye hifadhi hii maalum, ikihakikisha operesheni muhimu za mtandao hazitashindwa kwa sababu tu kuhifadhi data ya kudumu kunahitaji rasilimali zaidi.
+Muamala bado una kikomo kimoja cha gesi. EIP-8037 inashughulikia utekelezaji na hali mpya kando: kuunda hali huchota kwanza kutoka kwa sehemu iliyotengwa ya gesi ya muamala, wakati utekelezaji una kikomo chake. Ongezeko la ukubwa wa juu zaidi wa mkataba linatokana na [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), sio kutoka kwa hifadhi ya gesi.
 
-Kabla ya EIP-8037, kazi ya kimahesabu (uchakataji amilifu) na uhifadhi wa data wa kudumu (kuhifadhi mkataba mahiri kwenye hifadhidata ya mtandao) zote zinashiriki kikomo sawa cha gesi. Muundo wa hifadhi hugawanya uhasibu: kikomo cha gesi kwa kazi halisi ya kimahesabu ya muamala (uchakataji) na kwa uhifadhi wa data wa muda mrefu (gesi ya hali). Kutenganisha hizi mbili husaidia kuzuia ukubwa kamili wa data ya programu kufikia kikomo cha gesi; mradi wasanidi wanatoa fedha za kutosha kujaza hifadhi kwa uhifadhi wa data, wanaweza kusambaza mikataba mahiri mikubwa na changamano zaidi.
-
-Kupanga bei ya uhifadhi wa data kwa usahihi na kutabirika zaidi kutasaidia Ethereum kuongeza kasi na uwezo wake kwa usalama bila kuvimbisha hifadhidata. Uendelevu huu utaruhusu waendeshaji wa nodi kuendelea kutumia maunzi ya bei nafuu (kiasi) kwa miaka ijayo, kuweka uwekaji dhamana wa nyumbani ukiendelea kupatikana ili kudumisha ugatuzi wa mtandao.
+Kupanga bei ya uhifadhi wa data kwa usahihi zaidi na kwa kutabirika kutasaidia Ethereum kuongeza kasi na uwezo wake kwa usalama bila kuvimbisha hifadhidata. Uendelevu huu utaruhusu waendeshaji wa nodi kuendelea kutumia maunzi (kiasi) ya bei nafuu kwa miaka ijayo, kuweka uwekaji dhamana wa nyumbani kufikika ili kudumisha ugatuzi wa mtandao.
 
 **Rasilimali**: [Uainisho wa kiufundi wa EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)
 
@@ -283,7 +281,7 @@ Ili kudumisha usawazishaji na mtandao wa Ethereum baada ya uboreshaji, waendesha
 
 ### Kama mweka dhamana, ninahitaji kufanya nini kwa uboreshaji wa Glamsterdam? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Kama ilivyo kwa kila uboreshaji wa mtandao, hakikisha kusasisha wateja wako kwa matoleo ya hivi punde yaliyowekwa alama ya usaidizi wa Glamsterdam. Fuata masasisho katika orodha ya barua pepe na [Matangazo ya Itifaki kwenye Blogu ya EF](https://blog.ethereum.org/category/protocol) ili kupata taarifa kuhusu matoleo.
+Ikiwa unaweka dhamana kwenye Hoodi, sasisha wateja wako wote wa utekelezaji na mwafaka kabla ya uanzishaji. Tumia [matoleo yanayoendana na Hoodi na mwongozo wa waendeshaji](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Tangazo hili la mtandao wa majaribio halihitaji hatua yoyote kutoka kwa waweka dhamana wa Mtandao Mkuu. Fuatilia [Matangazo ya Itifaki kwenye Blogu ya EF](https://blog.ethereum.org/category/protocol) kwa tangazo tofauti la Mtandao Mkuu.
 
 Ili kuthibitisha usanidi wako kabla ya Glamsterdam kuanzishwa kwenye Mtandao Mkuu, unaweza kuendesha mthibitishaji kwenye mitandao ya majaribio. Michepuo ya mtandao wa majaribio pia hutangazwa katika orodha ya barua pepe na blogu.
 
@@ -297,18 +295,20 @@ Sio moja kwa moja. Chini ya [gesi ya muamala ya asili inayotegemea rasilimali (E
 
 Kwa muda mrefu, Glamsterdam inaanzisha Orodha za Ufikiaji za Kiwango cha Kitalu (BALs). Hii huwezesha uchakataji sambamba na kuandaa L1 kushughulikia kwa usalama vikomo vya gesi vya jumla vya juu zaidi katika siku zijazo, ambayo huenda itapunguza gharama za gesi kwa kila muamala kadiri uwezo unavyokua.
 
-### Je, kutakuwa na mabadiliko yoyote kwa mikataba yangu mahiri iliyopo baada ya Glamsterdam? {#will-my-smart-contracts-change}
+### Je, kutakuwa na mabadiliko yoyote kwenye mikataba mahiri yangu iliyopo baada ya Glamsterdam? {#will-my-smart-contracts-change}
 
-Mikataba iliyopo itaendelea kufanya kazi kawaida baada ya Glamsterdam. Wasanidi wana uwezekano wa kupata zana kadhaa mpya na wanapaswa kukagua matumizi yao ya gesi:
+Glamsterdam inabadilisha gharama za gesi kwa baadhi ya operesheni. Mikataba na zana zinazotegemea posho za gesi zisizobadilika, vikomo vilivyowekwa kwenye msimbo, au mawazo kuhusu gesi iliyosalia zinaweza kuhitaji mabadiliko. Jaribu njia muhimu na ukadiriaji wa gesi kwenye Sepolia au kwenye Hoodi baada ya uanzishaji. [Mwongozo wa athari za upangaji bei mpya wa Glamsterdam](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) unaeleza nini cha kuangalia.
 
-- Kuongeza ukubwa wa juu wa mkataba (au EIP-7954) huruhusu wasanidi kusambaza programu kubwa zaidi, ikipandisha kikomo cha ukubwa wa juu wa mkataba kutoka takriban 24KiB hadi 64KiB.
-- Usambazaji wa mapema wa kiwanda cha kuamua (au EIP-7997) inaanzisha mkataba wa kiwanda wa ulimwengu wote, uliojengwa ndani. Inaruhusu wasanidi kusambaza programu zao na mikoba ya mkataba mahiri kwa anwani sawa kabisa kwenye minyororo yote inayoshiriki ya EVM.
-- Ikiwa programu yako inategemea ufuatiliaji changamano kupata hamisho za ETH, hamisho na uchomaji wa ETH hutoa logi (au EIP-7708) itakuruhusu kubadili kutumia logi kwa uhasibu rahisi na wa kutegemewa zaidi.
+Uboreshaji pia unajumuisha mabadiliko kwa wasanidi wa mkataba:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) inaongeza ukubwa wa juu zaidi wa msimbo wa mkataba uliosambazwa kutoka KiB 24 hadi KiB 64.
+- Usambazaji wa awali wa kiwanda unaotabirika (au EIP-7997) unaanzisha mkataba wa kiwanda wa ulimwengu wote, uliojengewa ndani. Inaruhusu wasanidi kusambaza programu zao na mikoba ya mkataba mahiri kwa anwani sawa kabisa kwenye minyororo yote ya EVM inayoshiriki.
+- Ikiwa programu yako inategemea ufuatiliaji changamano ili kupata mahamisho ya ETH, mahamisho na uchomaji wa ETH hutoa logi (au EIP-7708) itakuruhusu kubadili kutumia logi kwa uhasibu rahisi na wa kutegemewa zaidi.
 - Ongezeko la gharama ya gesi ya uundaji wa hali (au EIP-8037) na sasisho la gharama ya gesi ya ufikiaji wa hali (au EIP-8038) zinaanzisha miundo mipya ya uendelevu ambayo itabadilisha gharama fulani za usambazaji wa mkataba, kwani kuunda akaunti mpya au uhifadhi wa kudumu kutakuwa na ada mpya isiyobadilika iliyosanifiwa kulingana na ukubwa wa data iliyoundwa.
 
 ### Je, Glamsterdam itaathiri vipi uhifadhi wa nodi na mahitaji ya maunzi? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Mapendekezo ya Kuboresha Ethereum (EIPs) mengi yanayozingatiwa kwa Glamsterdam yanashughulikia kikomo cha utendaji cha ukuaji wa hali:
+Mabadiliko yaliyopangwa ya Glamsterdam yanashughulikia ukuaji wa hali na kurahisisha nodi kushughulikia vitalu vikubwa zaidi:
 
-- Ongezeko la gharama ya gesi ya uundaji wa hali (au EIP-8037) inaanzisha mfumo wa gharama isiyobadilika (CPSB) kulenga kiwango cha ukuaji wa hifadhidata ya hali cha 120 GiB/mwaka, ikihakikisha maunzi ya kawaida ya kimwili yanaweza kuendelea kuendesha mtandao kwa ufanisi.
-- eth/70 orodha za stakabadhi za kitalu kiasi (au EIP-7975) inaruhusu nodi kuomba stakabadhi za kitalu zenye kurasa, ambayo huvunja orodha za stakabadhi za kitalu zenye data nzito katika vipande vidogo ili kuzuia kuanguka na usawazishaji kadiri Ethereum inavyoongeza uwezo.
+- [EIP-8037](#state-creation-gas-cost-increase) inaongeza gharama ya kuongeza data ya kudumu. Upangaji bei wake umeundwa kwa ukuaji wa hali wa GiB 120 kwa mwaka katika kikomo cha gesi cha kitalu cha milioni 150 na matumizi yanayotarajiwa; ukuaji halisi unategemea kikomo cha gesi na shughuli za mtandao.
+- Orodha za stakabadhi za kitalu kiasi za eth/70 (au EIP-7975) huruhusu nodi kuomba stakabadhi za kitalu zilizogawanywa katika kurasa, ambazo huvunja orodha za stakabadhi za kitalu zenye data nyingi kuwa vipande vidogo ili kuzuia kuanguka na usawazishaji kadiri Ethereum inavyoongeza uwezo.

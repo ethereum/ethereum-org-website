@@ -8,18 +8,20 @@ template: upgrade
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Glamsterdam yükseltmesi, Ethereum'un uzun vadeli gelişim hedeflerinde yalnızca tek bir adımdır. [Protokol yol haritası](/roadmap/) ve [önceki yükseltmeler](/ethereum-forks/) hakkında daha fazla bilgi edinin.
+Glamsterdam yükseltmesi, Ethereum'un uzun vadeli geliştirme hedeflerinde yalnızca tek bir adımdır. [Protokol yol haritası](/roadmap/) ve [önceki yükseltmeler](/ethereum-forks/) hakkında daha fazla bilgi edinin.
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 [Ethereum'un](/) yaklaşan Glamsterdam yükseltmesi, yeni nesil ölçeklendirmenin yolunu açmak için tasarlanmıştır. Glamsterdam, "Amsterdam" (önceki bir Devconnect konumunun adını taşıyan yürütme katmanı yükseltmesi) ve "Gloas" (bir yıldızın adını taşıyan mutabakat katmanı yükseltmesi) kelimelerinin birleşiminden adını almıştır.
 
-[Fusaka](/roadmap/fusaka/) yükseltmesinde kaydedilen ilerlemenin ardından Glamsterdam, ağın işlemleri nasıl işlediğini ve büyüyen veritabanını nasıl yönettiğini yeniden düzenleyerek Katman 1'i (L1) ölçeklendirmeye odaklanır ve Ethereum'un blokları nasıl oluşturduğunu ve doğruladığını temelden günceller.
+Glamsterdam, 6 Ekim 2026'dan beri Sepolia test ağında yayındadır. [Ethereum Vakfı duyurusu](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation), Hoodi etkinleştirmesinin **15 Aralık 2026 saat 19:12:24 UTC'de** (143.616. dönem) gerçekleşeceğini doğrulamaktadır. Hoodi'nin blok gaz limitinin aynı dönemde Sepolia ile eşleşerek 200 milyona çıkması planlanmaktadır. **Ana Ağ etkinleştirmesi henüz planlanmamıştır.** İlerlemeyi görmek için [Forkcast'teki Glamsterdam zaman çizelgesini](https://forkcast.org/upgrade/glamsterdam) takip edin.
 
-Fusaka temel iyileştirmelere odaklanırken, Glamsterdam farklı ağ katılımcıları arasındaki görev ayrımını protokole dahil ederek ve [durumu](/glossary/#state) yüksek işlem kapasiteli paralelleştirmeye hazırlamak için verileri işlemenin daha verimli yollarını sunarak "Katman 1'i Ölçeklendirme" ve "Blobları Ölçeklendirme" hedeflerini ileriye taşır.
+[Fusaka](/roadmap/fusaka/) yükseltmesinde kaydedilen ilerlemenin ardından Glamsterdam, ağın işlemleri işleme ve büyüyen veritabanını yönetme şeklini yeniden düzenleyerek L1'i ölçeklendirmeye odaklanır ve Ethereum'un blokları oluşturma ve doğrulama şeklini temelden günceller.
 
-Bu iyileştirmeler, evde [düğüm](/glossary/#node) çalıştıran kişiler için donanım gereksinimlerini yönetilebilir tutarken, Ethereum'un daha fazla aktiviteyi idare ederken hızlı, uygun fiyatlı ve merkeziyetsiz kalmasını sağlar.
+Fusaka temel iyileştirmelere odaklanırken Glamsterdam, farklı ağ katılımcıları arasındaki görev ayrımını protokole dahil ederek ve [durumu](/glossary/#state) yüksek işlem kapasiteli paralelleştirmeye hazırlamak için verileri işlemenin daha verimli yollarını sunarak "L1'i Ölçeklendirme" ve "Blob'ları Ölçeklendirme" hedeflerini ileriye taşır.
+
+Bu iyileştirmeler, Ethereum'un daha fazla aktiviteyi idare ederken hızlı, uygun fiyatlı ve merkeziyetsiz kalmasını sağlarken, evde [düğüm](/glossary/#node) çalıştıran kişiler için donanım gereksinimlerini yönetilebilir tutar.
 
 <VideoWatch slug="ethereum-evolution-glamsterdam" />
 
@@ -28,20 +30,18 @@ Bu iyileştirmeler, evde [düğüm](/glossary/#node) çalıştıran kişiler iç
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Not: Bu makale, Glamsterdam'a dahil edilmesi planlanan seçili EIP'leri (Ethereum Geliştirme Önerileri) vurgulamaktadır. Geliştirici ağlarında (devnet) test edilen diğer planlanmış teklifler arasında EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246 ve EIP-8282 bulunmaktadır. Kapsam dondurulmuştur ancak meta EIP hala taslak aşamasında olduğundan Ana Ağ'dan (Mainnet) önce değişebilir. En son durum güncellemeleri için [Forkcast'teki Glamsterdam yükseltmesini](https://forkcast.org/upgrade/glamsterdam) görüntüleyin.
-
-Glamsterdam için değerlendirilen ancak henüz bu sayfaya eklenmemiş bir EIP eklemek istiyorsanız, [ethereum.org'a nasıl katkıda bulunacağınızı buradan öğrenin](/contributing/).
+Bu sayfa, planlanan [maksimum sözleşme boyutu artışı (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954) dahil olmak üzere seçili Glamsterdam değişikliklerini kapsar. Planlanan değişikliklerin ve destekleyici tekliflerin tam listesi için [Glamsterdam meta EIP'sine](https://eips.ethereum.org/EIPS/eip-7773) ve [Forkcast'in EIP izleyicisine](https://forkcast.org/upgrade/glamsterdam) bakın.
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 Glamsterdam yükseltmesi üç ana hedefe odaklanır:
 
-- İşlemleri hızlandırma (paralelleştirme): Ağın veri bağımlılıklarını kaydetme şeklini yeniden düzenleyerek, yavaş ve tek tek bir sıra yerine aynı anda birçok işlemi güvenli bir şekilde işleyebilmesini sağlamak.
+- İşlemi hızlandırma (paralelleştirme): Ağın veri bağımlılıklarını kaydetme şeklini yeniden düzenleyerek, yavaş ve tek tek bir sıra yerine aynı anda birçok işlemi güvenli bir şekilde işleyebilmesini sağlamak.
 - Kapasiteyi genişletme: Blok oluşturma ve doğrulamanın ağır yükünü bölerek, ağa yavaşlamadan daha büyük miktarda veriyi yayması için daha fazla zaman tanımak.
 - Veritabanı şişkinliğini önleme (sürdürülebilirlik): Ağ ücretlerini, yeni verileri depolamanın uzun vadeli donanım maliyetini doğru bir şekilde yansıtacak şekilde ayarlamak, donanım performansının düşmesini önlerken gelecekteki gaz limiti artışlarının önünü açmak.
 
-Kısacası Glamsterdam, ağ kapasitesini artırırken sürdürülebilir kalmasını ve performansın yüksek kalmasını sağlamak için yapısal değişiklikler getirecektir.
+Kısacası Glamsterdam, ağ kapasitesini artırırken sürdürülebilir kalmasını ve performansın yüksek kalmasını sağlamak için yapısal değişiklikler sunacaktır.
 
 ## Katman 1'i (L1) ölçeklendirme ve paralel işleme {#scale-l1}
 
@@ -112,22 +112,20 @@ Ethereum ağı daha hızlı büyüdükçe, onu kullanma maliyetinin Ethereum'u �
 <EipTag upgrade="glamsterdam" id={8037} />
 
 - Yeni hesaplar veya akıllı sözleşmeler oluşturma ücretlerinin, Ethereum'un veritabanına yükledikleri uzun vadeli yükü doğru bir şekilde yansıtmasını sağlar
-- Yılda 120 GiB'lik güvenli ve öngörülebilir bir büyüme oranını hedefleyen sabit bir **durum baytı başına maliyet (CPSB)** belirleyerek standart fiziksel donanımın ağı çalıştırmaya devam edebilmesini sağlar
-- Bu belirli ücretlerin muhasebesini yeni bir havuza ayırarak eski işlem sınırlarını kaldırır ve geliştiricilerin daha büyük, daha karmaşık uygulamalar dağıtmasına olanak tanır
+- 150 milyonluk bir blok gaz limitinde ve beklenen kullanımda yılda 120 GiB durum büyümesini hedefleyen bir model kullanarak sabit bir **durum baytı başına maliyet (CPSB)** belirler
+- Tek bir işlem gaz limiti içinde durum oluşturmayı yürütmeden ayrı olarak ölçer
 
 Yeni hesaplar, token'lar ve [akıllı sözleşmeler](/glossary/#smart-contract) eklemek, ağı çalıştıran her bilgisayarın süresiz olarak depolaması gereken kalıcı veriler ("durum" olarak bilinir) oluşturur. Bu verileri eklemek veya okumak için mevcut ücretler tutarsızdır ve ağın donanımına yükledikleri gerçek, uzun vadeli depolama yükünü tam olarak yansıtmaz.
 
 Ethereum'da durum oluşturan bazı eylemler, örneğin yeni hesaplar oluşturmak veya büyük akıllı sözleşmeler dağıtmak, ağın düğümlerinde kapladıkları kalıcı depolama alanına kıyasla nispeten düşük maliyetli olmuştur; örneğin, sözleşme dağıtımı bayt başına depolama yuvaları oluşturmaktan önemli ölçüde daha ucuzdur.
 
-Bir ayarlama yapılmazsa, ağ Glamsterdam tarafından sağlanan 200 milyon gaz limiti tabanına doğru ölçeklendikçe (geliştiriciler şu anda doğru durum fiyatlandırmasını elde etmek için 150 milyon referans blok gaz limitinde test yapıyor) Ethereum'un durum büyümesi sürdürülemez hale gelecektir.
+Ethereum blok gaz limitini artırdıkça, düşük fiyatlandırılmış durum oluşturma, veritabanının düğüm operatörlerinin ayak uyduramayacağı kadar hızlı büyümesine neden olabilir.
 
-**Durum oluşturma gaz maliyeti artışı (veya EIP-8037)**, maliyetleri oluşturulan verilerin gerçek boyutuna bağlayarak uyumlu hale getirir ve ücretleri bir işlemin oluşturduğu veya eriştiği kalıcı veri miktarıyla orantılı olacak şekilde günceller.
+**Durum oluşturma gaz maliyeti artışı (EIP-8037)**, kalıcı veri oluşturma maliyetinin bir işlemin ne kadar veri eklediğini daha yakından yansıtmasını sağlar. Modellenen büyüme hedefi bir depolama sınırı veya her gaz limiti için bir tahmin değildir. Hoodi için açıklanan 200 milyonluk limit bir test ağı ayarıdır, bir Ana Ağ minimumu değildir. Çekirdek geliştiriciler, yeniden fiyatlandırmanın mevcut sözleşmeleri nasıl etkilediğini inceledikten sonra protokol kurallarını değiştirmeden devam etmeye karar verdiler.
 
-EIP-8037 ayrıca bu maliyetleri daha öngörülebilir bir şekilde yönetmek için bir havuz modeli sunar; durum gazı ücretleri önce `state_gas_reservoir`'dan çekilir ve `GAS` işlem kodu yalnızca `gas_left` döndürerek yürütme çerçevelerinin mevcut gazı yanlış hesaplamasını önler. Bunu desteklemek için, temel arka plan görevlerine doğrudan bu özel rezerve giden ekstra bir yakıt izni verilir ve kritik ağ operasyonlarının yalnızca kalıcı verileri depolamak daha fazla kaynak gerektirdiği için başarısız olmaması sağlanır.
+Bir işlemin hala tek bir gaz limiti vardır. EIP-8037, yürütme ve yeni durumu ayrı ayrı hesaba katar: durum oluşturma, ilk olarak işlemin gazının ayrılmış bir kısmından çekilirken, yürütmenin kendi sınırı vardır. Maksimum sözleşme boyutundaki artış gaz rezervinden değil, [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954)'ten kaynaklanmaktadır.
 
-EIP-8037'den önce, hem hesaplama işi (aktif işleme) hem de kalıcı veri depolama (akıllı sözleşmeyi ağın veritabanına kaydetme) aynı gaz limitini paylaşıyordu. Havuz modeli muhasebeyi ikiye ayırır: işlemin gerçek hesaplama işi (işleme) için gaz limiti ve uzun vadeli veri depolama (durum gazı) için gaz limiti. Bu ikisini ayırmak, bir uygulamanın verilerinin devasa boyutunun gaz limitini doldurmasını önlemeye yardımcı olur; geliştiriciler veri depolama havuzunu doldurmak için yeterli fon sağladığı sürece, çok daha büyük ve daha karmaşık akıllı sözleşmeler dağıtabilirler.
-
-Veri depolamayı daha doğru ve öngörülebilir bir şekilde fiyatlandırmak, Ethereum'un veritabanını şişirmeden hızını ve kapasitesini güvenli bir şekilde artırmasına yardımcı olacaktır. Bu sürdürülebilirlik, düğüm operatörlerinin yıllar boyunca (nispeten) uygun fiyatlı donanımlar kullanmaya devam etmesine olanak tanıyacak ve ağın merkeziyetsizliğini korumak için evde staking'i erişilebilir tutacaktır.
+Veri depolamayı daha doğru ve öngörülebilir bir şekilde fiyatlandırmak, Ethereum'un veritabanını şişirmeden hızını ve kapasitesini güvenli bir şekilde artırmasına yardımcı olacaktır. Bu sürdürülebilirlik, düğüm operatörlerinin yıllarca (nispeten) uygun fiyatlı donanımlar kullanmaya devam etmesine olanak tanıyacak ve ağın merkeziyetsizliğini korumak için evde staking'i erişilebilir tutacaktır.
 
 **Kaynaklar**: [EIP-8037 teknik spesifikasyonu](https://eips.ethereum.org/EIPS/eip-8037)
 
@@ -283,9 +281,9 @@ Yükseltme sonrası Ethereum ağı ile eşzamanlamayı sürdürmek için düğü
 
 ### Bir staker olarak Glamsterdam yükseltmesi için ne yapmam gerekiyor? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Her ağ yükseltmesinde olduğu gibi, istemcilerinizi Glamsterdam desteğiyle işaretlenmiş en son sürümlere güncellediğinizden emin olun. Sürümler hakkında bilgi almak için posta listesindeki güncellemeleri ve [EF Blogundaki Protokol Duyurularını](https://blog.ethereum.org/category/protocol) takip edin.
+Hoodi'de stake ediyorsanız, etkinleştirmeden önce hem yürütme hem de mutabakat istemcilerinizi güncelleyin. [Hoodi uyumlu sürümleri ve operatör kılavuzunu](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases) kullanın. Bu test ağı duyurusu, Ana Ağ staker'larından herhangi bir eylem gerektirmez. Ayrı Ana Ağ duyurusu için [Ethereum Vakfı Blogundaki Protokol Duyurularını](https://blog.ethereum.org/category/protocol) takip edin.
 
-Glamsterdam Ana Ağ'da etkinleştirilmeden önce kurulumunuzu doğrulamak için test ağlarında bir doğrulayıcı çalıştırabilirsiniz. Test ağı çatallanmaları da posta listesinde ve blogda duyurulur.
+Glamsterdam Ana Ağ'da etkinleştirilmeden önce kurulumunuzu doğrulamak için test ağlarında bir doğrulayıcı çalıştırabilirsiniz. Test ağı çatallanmaları da e-posta listesinde ve blogda duyurulur.
 
 ### Glamsterdam, Katman 1 (L1) ölçeklendirmesi için hangi iyileştirmeleri içerecek? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
@@ -299,16 +297,18 @@ Daha uzun vadede Glamsterdam, Blok Düzeyinde Erişim Listeleri (BAL'ler) sunar.
 
 ### Glamsterdam sonrasında mevcut akıllı sözleşmelerimde herhangi bir değişiklik olacak mı? {#will-my-smart-contracts-change}
 
-Mevcut sözleşmeler Glamsterdam'dan sonra normal şekilde çalışmaya devam edecektir. Geliştiriciler muhtemelen birkaç yeni araç edinecek ve gaz kullanımlarını gözden geçirmelidir:
+Glamsterdam, bazı işlemler için gaz maliyetlerini değiştirir. Sabit gaz ödeneklerine, koda gömülü limitlere veya kalan gazla ilgili varsayımlara dayanan sözleşmeler ve araçlar değişiklik gerektirebilir. Etkinleştirmeden sonra Sepolia'da veya Hoodi'de kritik yolları ve gaz tahminini test edin. [Glamsterdam yeniden fiyatlandırma etki kılavuzu](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) nelerin kontrol edileceğini açıklar.
 
-- Maksimum sözleşme boyutunu artırma (veya EIP-7954), maksimum sözleşme boyutu sınırını kabaca 24KiB'den 64KiB'ye çıkararak geliştiricilerin daha büyük uygulamalar dağıtmasına olanak tanır.
+Yükseltme ayrıca sözleşme geliştiricileri için değişiklikler içerir:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), dağıtılan maksimum sözleşme kodu boyutunu 24 KiB'den 64 KiB'ye çıkarır.
 - Deterministik fabrika ön dağıtımı (veya EIP-7997), evrensel, yerleşik bir fabrika sözleşmesi sunar. Geliştiricilerin uygulamalarını ve akıllı sözleşme cüzdanlarını katılan tüm EVM zincirlerinde tam olarak aynı adrese dağıtmalarına olanak tanır.
 - Uygulamanız ETH transferlerini bulmak için karmaşık izlemeye dayanıyorsa, ETH transferleri ve yakımları bir günlük yayar (veya EIP-7708), daha basit ve güvenilir muhasebe için günlükleri kullanmaya geçmenize olanak tanır.
-- Durum oluşturma gaz maliyeti artışı (veya EIP-8037) ve durum erişimi gaz maliyeti güncellemesi (veya EIP-8038), yeni hesaplar veya kalıcı depolama oluşturmak, oluşturulan verilerin boyutuna bağlı olarak yeni bir standartlaştırılmış sabit ücrete sahip olacağından, belirli sözleşme dağıtım maliyetlerini değiştirecek yeni sürdürülebilirlik modelleri sunar.
+- Durum oluşturma gaz maliyeti artışı (veya EIP-8037) ve durum erişimi gaz maliyeti güncellemesi (veya EIP-8038), yeni hesaplar veya kalıcı depolama oluşturmak, oluşturulan verinin boyutuna bağlı olarak yeni bir standartlaştırılmış sabit ücrete sahip olacağından, belirli sözleşme dağıtım maliyetlerini değiştirecek yeni sürdürülebilirlik modelleri sunar.
 
 ### Glamsterdam düğüm depolama ve donanım gereksinimlerini nasıl etkileyecek? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Glamsterdam için değerlendirilen birden fazla EIP, durum büyümesinin performans uçurumunu ele almaktadır:
+Planlanan Glamsterdam değişiklikleri durum büyümesini ele alır ve düğümlerin daha büyük blokları idare etmesini kolaylaştırır:
 
-- Durum oluşturma gaz maliyeti artışı (veya EIP-8037), standart fiziksel donanımın ağı verimli bir şekilde çalıştırmaya devam edebilmesini sağlayarak yılda 120 GiB'lik bir durum veritabanı büyüme oranını hedeflemek için sabit maliyetli bir çerçeve (CPSB) sunar.
-- eth/70 kısmi blok makbuz listeleri (veya EIP-7975), düğümlerin sayfalandırılmış blok makbuzları talep etmesine olanak tanır; bu da Ethereum ölçeklendikçe çökmeleri ve eşzamanlama sorunlarını önlemek için veri ağırlıklı blok makbuz listelerini daha küçük parçalara böler.
+- [EIP-8037](#state-creation-gas-cost-increase), kalıcı veri ekleme maliyetini artırır. Fiyatlandırması, 150 milyonluk bir blok gaz limitinde ve beklenen kullanımda yılda 120 GiB durum büyümesi üzerinden modellenmiştir; gerçek büyüme gaz limitine ve ağ aktivitesine bağlıdır.
+- eth/70 kısmi blok makbuz listeleri (veya EIP-7975), düğümlerin sayfalandırılmış blok makbuzları talep etmesine olanak tanır; bu da Ethereum ölçeklendikçe çökmeleri ve eşzamanlamaları önlemek için veri ağırlıklı blok makbuz listelerini daha küçük parçalara böler.

@@ -1,11 +1,12 @@
 ---
 title: Pectra 7702
 metaTitle: Pectra EIP-7702 guidelines
-description: Tìm hiểu thêm về 7702 trong bản phát hành Pectra
+description: "Tìm hiểu thêm về 7702 trong bản phát hành Pectra"
 lang: vi
 ---
 
 ## Tóm tắt {#abstract}
+
 EIP-7702 định nghĩa một cơ chế để thêm mã vào một EOA. Đề xuất này cho phép các EOA, các tài khoản Ethereum kế thừa, nhận được các cải tiến chức năng ngắn hạn, làm tăng khả năng sử dụng của các ứng dụng. Điều này được thực hiện bằng cách thiết lập một con trỏ đến mã đã được triển khai bằng cách sử dụng một loại giao dịch mới: 4.
 
 Loại giao dịch mới này giới thiệu một danh sách ủy quyền. Mỗi bộ (tuple) ủy quyền trong danh sách được định nghĩa là
@@ -23,6 +24,7 @@ Một sự ủy quyền có thể được đặt lại bằng cách ủy quyề
 
 Khóa riêng tư của EOA vẫn giữ toàn quyền kiểm soát tài khoản sau sự ủy quyền. Ví dụ: việc ủy quyền cho một Safe không làm cho tài khoản trở thành đa chữ ký vì vẫn có một khóa duy nhất có thể bỏ qua bất kỳ chính sách ký nào. Trong tương lai, các nhà phát triển nên thiết kế với giả định rằng bất kỳ người tham gia nào trong hệ thống đều có thể là một hợp đồng thông minh. Đối với các nhà phát triển hợp đồng thông minh, không còn an toàn khi giả định rằng `tx.origin` đề cập đến một EOA.
 ## Các phương pháp hay nhất {#best-practices}
+
 **Trừu tượng hóa tài khoản**: Một hợp đồng ủy quyền nên phù hợp với các tiêu chuẩn trừu tượng hóa tài khoản (AA) rộng hơn của Ethereum để tối đa hóa khả năng tương thích. Cụ thể, lý tưởng nhất là nó nên tuân thủ hoặc tương thích với ERC-4337.
 
 **Thiết kế không cần cấp phép và chống kiểm duyệt**: Ethereum coi trọng sự tham gia không cần cấp phép. Một hợp đồng ủy quyền KHÔNG ĐƯỢC mã hóa cứng (hard-code) hoặc dựa vào bất kỳ một relayer (người chuyển tiếp) hoặc dịch vụ "đáng tin cậy" duy nhất nào. Điều này sẽ làm hỏng tài khoản nếu relayer ngoại tuyến. Các tính năng như gom lô (ví dụ: approve+transferFrom) có thể được chính EOA sử dụng mà không cần relayer. Đối với các nhà phát triển ứng dụng muốn sử dụng các tính năng nâng cao được kích hoạt bởi EIP-7702 (Trừu tượng hóa Gas, Rút tiền bảo vệ quyền riêng tư), bạn sẽ cần một relayer. Mặc dù có các kiến trúc relayer khác nhau, khuyến nghị của chúng tôi là sử dụng [các trình đóng gói ERC-4337](https://www.erc4337.io/bundlers) trỏ đến ít nhất [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) vì:
@@ -71,38 +73,41 @@ Nhược điểm của Mẫu Proxy:
 - **Sự phụ thuộc vào các tác nhân bên ngoài**: Bạn phải dựa vào một nhóm bên ngoài để không nâng cấp lên một hợp đồng không an toàn.
 ## Các cân nhắc về bảo mật {#security-considerations}
 
-**Cơ chế chống tái truy nhập**: Với sự ra đời của sự ủy quyền EIP-7702, tài khoản của người dùng có thể chuyển đổi linh hoạt giữa Tài khoản thuộc sở hữu bên ngoài (EOA) và Hợp đồng thông minh (SC). Sự linh hoạt này cho phép tài khoản vừa khởi tạo các giao dịch vừa là mục tiêu của các lệnh gọi. Do đó, các kịch bản trong đó một tài khoản tự gọi chính nó và thực hiện các lệnh gọi bên ngoài sẽ có `msg.sender` bằng với `tx.origin`, điều này làm suy yếu một số giả định bảo mật trước đây dựa trên việc `tx.origin` luôn là một EOA.
+**Cơ chế chống tái truy nhập**: Với sự ra đời của sự ủy quyền EIP-7702, tài khoản của người dùng có thể chuyển đổi linh hoạt giữa Tài khoản thuộc sở hữu bên ngoài (EOA) và Hợp đồng thông minh (SC). Sự linh hoạt này cho phép tài khoản vừa có thể khởi tạo các giao dịch vừa có thể là mục tiêu của các lệnh gọi. Do đó, các kịch bản trong đó một tài khoản tự gọi chính nó và thực hiện các lệnh gọi bên ngoài sẽ có `msg.sender` bằng với `tx.origin`, điều này làm suy yếu một số giả định bảo mật trước đây vốn dựa vào việc `tx.origin` luôn là một EOA.
 
 Đối với các nhà phát triển hợp đồng thông minh, không còn an toàn khi giả định rằng `tx.origin` đề cập đến một EOA. Tương tự như vậy, việc sử dụng `msg.sender == tx.origin` như một biện pháp bảo vệ chống lại các cuộc tấn công tái xâm nhập không còn là một chiến lược đáng tin cậy.
 
-Trong tương lai, các nhà phát triển nên thiết kế với giả định rằng bất kỳ người tham gia nào trong hệ thống đều có thể là một hợp đồng thông minh. Ngoài ra, họ có thể triển khai bảo vệ tái xâm nhập rõ ràng bằng cách sử dụng các cơ chế chống tái truy nhập với các mẫu modifier `nonReentrant`. Chúng tôi khuyên bạn nên làm theo một modifier đã được kiểm toán, ví dụ như [Cơ chế chống tái truy nhập của Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Họ cũng có thể sử dụng một [biến lưu trữ tạm thời (transient storage variable)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+Trong tương lai, các nhà phát triển nên thiết kế với giả định rằng bất kỳ người tham gia nào trong hệ thống đều có thể là một hợp đồng thông minh. Ngoài ra, họ có thể triển khai bảo vệ tái xâm nhập rõ ràng bằng cách sử dụng các cơ chế chống tái truy nhập với các mẫu modifier `nonReentrant`. Chúng tôi khuyên bạn nên làm theo một modifier đã được kiểm toán, ví dụ: [Reentrancy Guard của Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Họ cũng có thể sử dụng một [biến lưu trữ tạm thời](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Các cân nhắc về bảo mật khởi tạo**
 
-Việc triển khai các hợp đồng ủy quyền EIP-7702 đưa ra những thách thức bảo mật cụ thể, đặc biệt là liên quan đến quá trình khởi tạo. Một lỗ hổng nghiêm trọng phát sinh khi hàm khởi tạo (`init`) được ghép nối nguyên tử (atomically coupled) với quá trình ủy quyền. Trong những trường hợp như vậy, một kẻ chạy trước (frontrunner) có thể chặn chữ ký ủy quyền và thực thi hàm `init` với các tham số bị thay đổi, có khả năng chiếm quyền kiểm soát tài khoản.
+Việc triển khai các hợp đồng ủy quyền EIP-7702 đưa ra những thách thức bảo mật cụ thể, đặc biệt là liên quan đến quá trình khởi tạo. Một lỗ hổng nghiêm trọng phát sinh khi hàm khởi tạo (`init`) được liên kết nguyên tử (atomically coupled) với quá trình ủy quyền. Trong những trường hợp như vậy, một kẻ chạy trước (frontrunner) có thể chặn chữ ký ủy quyền và thực thi hàm `init` với các tham số bị thay đổi, có khả năng chiếm quyền kiểm soát tài khoản.
 
-Rủi ro này đặc biệt thích hợp khi cố gắng sử dụng các triển khai Tài khoản Hợp đồng Thông minh (SCA) hiện có với EIP-7702 mà không sửa đổi các cơ chế khởi tạo của chúng.
+Rủi ro này đặc biệt thích đáng khi cố gắng sử dụng các triển khai Tài khoản hợp đồng thông minh (SCA) hiện có với EIP-7702 mà không sửa đổi các cơ chế khởi tạo của chúng.
 
 **Các giải pháp để giảm thiểu lỗ hổng khởi tạo**
 
 - Triển khai `initWithSig`  
-  Thay thế hàm `init` tiêu chuẩn bằng một hàm `initWithSig` yêu cầu người dùng ký các tham số khởi tạo. Cách tiếp cận này đảm bảo rằng quá trình khởi tạo chỉ có thể tiến hành với sự đồng ý rõ ràng của người dùng, từ đó giảm thiểu các rủi ro khởi tạo trái phép.
+  Thay thế hàm `init` tiêu chuẩn bằng một hàm `initWithSig` yêu cầu người dùng ký các tham số khởi tạo. Cách tiếp cận này đảm bảo rằng việc khởi tạo chỉ có thể tiến hành khi có sự đồng ý rõ ràng của người dùng, từ đó giảm thiểu rủi ro khởi tạo trái phép.
 
 - Sử dụng EntryPoint của ERC-4337  
-  Yêu cầu hàm khởi tạo chỉ được gọi từ hợp đồng EntryPoint của ERC-4337. Phương pháp này tận dụng khuôn khổ xác thực và thực thi được tiêu chuẩn hóa do ERC-4337 cung cấp, bổ sung thêm một lớp bảo mật cho quá trình khởi tạo.  
-  _(Xem: [Tài liệu Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
+  Yêu cầu hàm khởi tạo phải được gọi độc quyền từ hợp đồng EntryPoint của ERC-4337. Phương pháp này tận dụng khuôn khổ thực thi và xác thực được tiêu chuẩn hóa do ERC-4337 cung cấp, bổ sung thêm một lớp bảo mật cho quá trình khởi tạo.  
+  _(Xem: [Tài liệu của Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
 Bằng cách áp dụng các giải pháp này, các nhà phát triển có thể tăng cường bảo mật cho các hợp đồng ủy quyền EIP-7702, bảo vệ chống lại các cuộc tấn công chạy trước (frontrunning) tiềm ẩn trong giai đoạn khởi tạo.
 
-**Xung đột lưu trữ** Việc ủy quyền mã không xóa bộ nhớ lưu trữ hiện có. Khi di chuyển từ một hợp đồng ủy quyền này sang một hợp đồng ủy quyền khác, dữ liệu còn sót lại từ hợp đồng trước đó vẫn được giữ nguyên. Nếu hợp đồng mới sử dụng cùng các khe (slot) lưu trữ nhưng diễn giải chúng theo cách khác, nó có thể gây ra hành vi không mong muốn. Ví dụ: nếu sự ủy quyền ban đầu là cho một hợp đồng trong đó một khe lưu trữ đại diện cho một `bool` và sự ủy quyền tiếp theo là cho một hợp đồng trong đó cùng một khe đó đại diện cho một `uint`, sự không khớp này có thể dẫn đến các kết quả không thể đoán trước.
+**Xung đột lưu trữ** Việc ủy quyền mã không xóa bộ nhớ hiện có. Khi di chuyển từ một hợp đồng ủy quyền này sang một hợp đồng ủy quyền khác, dữ liệu còn sót lại từ hợp đồng trước đó vẫn được giữ nguyên. Nếu hợp đồng mới sử dụng cùng các khe lưu trữ nhưng diễn giải chúng theo cách khác, điều này có thể gây ra hành vi ngoài ý muốn. Ví dụ: nếu sự ủy quyền ban đầu là cho một hợp đồng trong đó một khe lưu trữ đại diện cho một `bool` và sự ủy quyền tiếp theo là cho một hợp đồng trong đó cùng một khe đó đại diện cho một `uint`, sự không khớp này có thể dẫn đến các kết quả không thể đoán trước.
 
 **Rủi ro lừa đảo (Phishing)** Với việc triển khai sự ủy quyền EIP-7702, các tài sản trong tài khoản của người dùng có thể bị kiểm soát hoàn toàn bởi các hợp đồng thông minh. Nếu người dùng vô tình ủy quyền tài khoản của họ cho một hợp đồng độc hại, kẻ tấn công có thể dễ dàng giành quyền kiểm soát và đánh cắp tiền. Khi sử dụng `chain_id=0`, sự ủy quyền được áp dụng cho tất cả các ID chuỗi. Chỉ ủy quyền cho một hợp đồng bất biến (không bao giờ ủy quyền cho một proxy) và chỉ cho các hợp đồng đã được triển khai bằng CREATE2 (với initcode tiêu chuẩn - không có hợp đồng biến hình (metamorphic contracts)) để người triển khai không thể triển khai một thứ gì đó khác biệt vào cùng một địa chỉ ở nơi khác. Nếu không, sự ủy quyền của bạn sẽ đặt tài khoản của bạn vào rủi ro trên tất cả các chuỗi EVM khác.
 
 Khi người dùng thực hiện các chữ ký được ủy quyền, hợp đồng mục tiêu nhận sự ủy quyền phải được hiển thị rõ ràng và nổi bật để giúp giảm thiểu rủi ro lừa đảo.
 
-**Bề mặt tin cậy tối thiểu & Bảo mật**: Mặc dù mang lại sự linh hoạt, một hợp đồng ủy quyền nên giữ cho logic cốt lõi của nó ở mức tối thiểu và có thể kiểm toán được. Hợp đồng thực chất là một phần mở rộng của EOA của người dùng, vì vậy bất kỳ lỗ hổng nào cũng có thể gây ra hậu quả thảm khốc. Các triển khai nên tuân theo các phương pháp hay nhất từ cộng đồng bảo mật hợp đồng thông minh. Ví dụ: các hàm khởi tạo (constructor hoặc initializer) phải được bảo mật cẩn thận – như Alchemy đã nhấn mạnh, nếu sử dụng mẫu proxy theo 7702, một initializer không được bảo vệ có thể cho phép kẻ tấn công chiếm đoạt tài khoản. Các nhóm nên hướng tới việc giữ cho mã trên chuỗi đơn giản: hợp đồng 7702 của Ambire chỉ có khoảng 200 dòng mã Solidity, cố tình giảm thiểu độ phức tạp để giảm thiểu lỗi. Cần phải đạt được sự cân bằng giữa logic giàu tính năng và sự đơn giản giúp dễ dàng kiểm toán.
+Nếu một tài khoản đã được ủy quyền cho một hợp đồng mà bạn không nhận ra, [Cách kiểm tra và xóa sự ủy quyền EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) sẽ hướng dẫn cách tìm sự ủy quyền và xóa nó.
+
+**Bề mặt tin cậy tối thiểu & Bảo mật**: Mặc dù mang lại sự linh hoạt, một hợp đồng ủy quyền nên giữ cho logic cốt lõi của nó ở mức tối thiểu và có thể kiểm toán được. Hợp đồng thực chất là một phần mở rộng của EOA của người dùng, vì vậy bất kỳ lỗ hổng nào cũng có thể gây ra hậu quả thảm khốc. Các triển khai nên tuân theo các phương pháp hay nhất từ cộng đồng bảo mật hợp đồng thông minh. Ví dụ: các hàm khởi tạo (constructor hoặc initializer) phải được bảo mật cẩn thận – như Alchemy đã nhấn mạnh, nếu sử dụng mẫu proxy theo EIP-7702, một initializer không được bảo vệ có thể cho phép kẻ tấn công chiếm đoạt tài khoản. Các nhóm nên hướng tới việc giữ cho mã trên chuỗi đơn giản: hợp đồng EIP-7702 của Ambire chỉ có khoảng 200 dòng Solidity, cố tình giảm thiểu độ phức tạp để giảm thiểu lỗi. Cần phải đạt được sự cân bằng giữa logic giàu tính năng và sự đơn giản giúp dễ dàng kiểm toán.
 
 ### Các triển khai đã biết {#known-implementations}
+
 Do bản chất của EIP-7702, các ví được khuyến nghị nên thận trọng khi giúp người dùng ủy quyền cho một hợp đồng của bên thứ 3. Dưới đây là danh sách các triển khai đã biết đã được kiểm toán:
 
 | Địa chỉ hợp đồng                           | Nguồn                                                                                                                                      | Kiểm toán                                                                                                                                                     |
@@ -130,10 +135,12 @@ Lưu ý: một số tài sản có thể tự động bị từ chối bởi mã
 Thông báo cho người dùng rằng một sự ủy quyền đang được áp dụng cho EOA bằng cách kiểm tra mã của nó và tùy chọn đề nghị xóa sự ủy quyền.
 
 #### Sự ủy quyền phổ biến {#common-delegation}
+
 Nhà cung cấp phần cứng đưa vào danh sách trắng các hợp đồng ủy quyền đã biết và triển khai hỗ trợ cho chúng trong phần mềm đồng hành. Khuyến nghị nên chọn một hợp đồng có hỗ trợ đầy đủ ERC-4337.
 
 Các EOA được ủy quyền cho một hợp đồng khác sẽ được xử lý như các EOA tiêu chuẩn.
 #### Sự ủy quyền tùy chỉnh {#custom-delegation}
+
 Nhà cung cấp phần cứng triển khai hợp đồng ủy quyền của riêng mình và thêm nó vào danh sách, đồng thời triển khai hỗ trợ cho nó trong phần mềm đồng hành. Khuyến nghị nên xây dựng một hợp đồng có hỗ trợ đầy đủ ERC-4337.
 
 Các EOA được ủy quyền cho một hợp đồng khác sẽ được xử lý như các EOA tiêu chuẩn.
