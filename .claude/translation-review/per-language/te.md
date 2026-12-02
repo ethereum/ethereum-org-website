@@ -1,5 +1,10 @@
 # Telugu (te) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #132) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #132).
+Open: te building line 66, glam and 7702 changed paragraphs read cleanly; unchanged paragraphs restored to dev (13 in building).
+
 ## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
 Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental.
 Fixed (critical): zero-knowledge-proofs `‘true’`/`‘false’` left Latin -> `నిజం`/`తప్పు`; `స్టేట్‌మెంట్`/`కంటెంట్` x6 on changed lines -> dev `ప్రకటన`/`విషయాలు` (#126, #130); smart-contracts heading `## ఒక డిజిటల్ వెండింగ్ మెషిన్` restored (dropped `ఒక` although English unchanged, #121).

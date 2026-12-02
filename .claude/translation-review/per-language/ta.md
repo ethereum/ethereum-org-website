@@ -1,5 +1,10 @@
 # Tamil (ta) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.0/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #132) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #132).
+Open: ta 7702 restored to dev incl. injected glosses (`(constructor)`, `(frontrunner)`, `(modifier)`, `(slots)`); `கருத்தொருமிப்பு` for consensus client matches dev but differs from glossary `ஒருமித்த கருத்து`; `எத்தீரியம் அறக்கட்டளை` is the glossary form beside `எத்திரியம்`; `inline-code` warning for added backticks on `init` in 7702.
+
 ## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 9.0/10
 Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Glossary forms (`அடுக்கு`, `வில்லை`, `ரோலப்`, `வெப்3`, `திறன் ஒப்பந்தம்`) match the tree.
 Fixed: injected `(true)`/`(false)` glosses removed from zero-knowledge-proofs L143. Open: `(Jean-Jacques Quisquater)` gloss kept; `போலியானவர்` (faker) acceptable.
