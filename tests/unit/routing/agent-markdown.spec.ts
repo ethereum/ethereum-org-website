@@ -290,3 +290,36 @@ test("an upgrade summary lists its date, chain links, price and snapshot", async
     })
   ).rejects.toThrow(/no upgrade data/)
 })
+
+test("staking tags read in full on every staking page", async () => {
+  for (const page of ["solo", "saas", "pools"]) {
+    const out = await toAgentMarkdown(
+      [
+        `<StakingComparison page="${page}" />`,
+        `<StakingConsiderations page="${page}" />`,
+      ].join("\n\n"),
+      { dir: "/content/", tags: siteTags() }
+    )
+    expect(out, page).toMatch(/\[.+\]\(\/staking\/(solo|saas|pools)\/\)/)
+    expect(out, page).toMatch(/^- ✅ .+\n- ❌ .+/m)
+    expect(out, page).not.toMatch(/[{}]|<[a-z]|page-staking-/)
+  }
+  await expect(
+    toAgentMarkdown('<StakingComparison page="nope" />', {
+      dir: "/content/",
+      tags: siteTags(),
+    })
+  ).rejects.toThrow(/unknown staking page/)
+})
+
+test("the withdrawals comparison writes both tabs with their links", async () => {
+  const out = await toAgentMarkdown("<WithdrawalsTabComparison />", {
+    dir: "/content/staking/withdrawals/",
+    tags: siteTags(),
+  })
+  expect(out).toContain("**Current stakers**")
+  expect(out).toContain("[Beaconcha.in](https://beaconcha.in)")
+  expect(out).toContain("A `0x00` prefix")
+  expect(out).toContain("(https://launchpad.ethereum.org/)")
+  expect(out).not.toMatch(/[{}<]/)
+})
