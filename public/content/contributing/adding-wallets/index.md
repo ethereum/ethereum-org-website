@@ -18,6 +18,8 @@ Wallets are rapidly changing in Ethereum. We've tried to create a fair framework
 
 ### Criteria for inclusion: the must-haves {#the-must-haves}
 
+<!-- When you change these criteria, update the adding-wallets row in .github/workflows/shared/listing-research.md so the listing research bot checks the same rules. -->
+
 - **A security-tested product** - whether through audit, an internal security team, open sourced coded, or some other method, your wallet's security must be reliable. This reduces the risk to our users and shows us that you take security seriously.
 - **A wallet that has been “live” for over six months OR released by a group with a reputable track record** - this is another indication of security. Six months is a good time frame for critical bugs and exploitations to have been found. We ask six months to help filter out forks that are quickly abandoned as projects.
 - **Worked on by an active team** - this helps to ensure quality and that a user will get support for their queries.
