@@ -1,16 +1,4 @@
 {
   "version": 1,
-  "entries": [
-    {
-      "file": "public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md",
-      "locale": "zh-tw",
-      "englishHash": "ded20a67a116",
-      "class": "gate",
-      "reason": "[gate] public/content/translations/zh-tw/guides/how-to-check-and-remove-eip-7702-delegation/index.md: 1 check(s) failed -- structure internal-href: /glossary/#gas (en=1 tr=2)",
-      "attempts": 1,
-      "firstSeen": "2026-12-02T05:06:54.473Z",
-      "lastSeen": "2026-12-02T05:06:54.473Z",
-      "expiresAt": "2026-12-16T05:06:54.473Z"
-    }
-  ]
+  "entries": []
 }
