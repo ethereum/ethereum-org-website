@@ -21,9 +21,14 @@ export interface ReportContext {
   answer?: string[]
 }
 
-/** The note as stored and tracked: one line, capped */
+/** The note as stored and tracked: one line, capped, and no leading
+ * `=`, `+`, `-` or `@`, which spreadsheets run as a formula in a CSV export */
 export const cleanNote = (note: string) =>
-  note.trim().replace(/\s+/g, " ").slice(0, NOTE_MAX)
+  note
+    .replace(/\s+/g, " ")
+    .replace(/^[\s=+\-@]+/, "")
+    .trim()
+    .slice(0, NOTE_MAX)
 
 /** Matomo event name: where the report came from, then the learner's words */
 export const reportEventName = ({

@@ -24,6 +24,16 @@ test.describe("reportEventName", () => {
     )
   })
 
+  test("drops a leading formula character", () => {
+    expect(reportEventName({ ...where, note: " =HYPERLINK(1)" })).toBe(
+      "wallets/keys/where | HYPERLINK(1)"
+    )
+    expect(reportEventName({ ...where, note: "-+@ - typo" })).toBe(
+      "wallets/keys/where | typo"
+    )
+    expect(reportEventName({ ...where, note: "=" })).toBe("wallets/keys/where")
+  })
+
   test("caps the note", () => {
     const name = reportEventName({ ...where, note: "x".repeat(NOTE_MAX + 50) })
     expect(name).toBe(`wallets/keys/where | ${"x".repeat(NOTE_MAX)}`)
