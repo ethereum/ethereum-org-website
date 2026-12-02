@@ -102,12 +102,13 @@ jobs:
           f="$RUNNER_TEMP/claude-execution-output.json"
           [[ -f "$f" ]] || exit 0
           python3 - "$f" <<'PY'
-          import os, sys
+          import base64, os, sys
           p = sys.argv[1]
           s = open(p).read()
           for k, v in os.environ.items():
               if k.startswith("REDACT_") and v:
-                  s = s.replace(v, "***")
+                  b64 = base64.b64encode(f"x-access-token:{v}".encode()).decode()
+                  s = s.replace(b64, "***").replace(v, "***")
           open(p, "w").write(s)
           PY
 
@@ -295,12 +296,13 @@ jobs:
           f="$RUNNER_TEMP/claude-execution-output.json"
           [[ -f "$f" ]] || exit 0
           python3 - "$f" <<'PY'
-          import os, sys
+          import base64, os, sys
           p = sys.argv[1]
           s = open(p).read()
           for k, v in os.environ.items():
               if k.startswith("REDACT_") and v:
-                  s = s.replace(v, "***")
+                  b64 = base64.b64encode(f"x-access-token:{v}".encode()).decode()
+                  s = s.replace(b64, "***").replace(v, "***")
           open(p, "w").write(s)
           PY
 
