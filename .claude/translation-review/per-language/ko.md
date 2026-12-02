@@ -259,3 +259,10 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 - `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
 - `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- `zero-knowledge-proofs` incremental run re-translated unchanged paragraphs and drifted terms: `진술` became `명제` (mixed 6/5 in one file; dev had 11/0), `영지식` became `영지식성`, `비밀 문구` became `비밀 주문` (JSON diagram uses `비밀 문구`); restored dev terms
