@@ -160,7 +160,7 @@ V základní podobě se důkaz s nulovou znalostí skládá ze tří prvků: **s
 
 Výše uvedené popisuje strukturu „interaktivního důkazu s nulovou znalostí“. Rané protokoly s nulovým vědomím používaly interaktivní dokazování, kde ověření platnosti tvrzení vyžadovalo obousměrnou komunikaci mezi dokazovateli a ověřovateli.
 
-Dobrým příkladem, který ilustruje, jak fungují interaktivní důkazy, je slavný [příběh o jeskyni Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) od Jean-Jacquese Quisquatera. V tomto příběhu chce Peggy (dokazovatel) dokázat Victorovi (ověřovatel), že zná tajnou frázi k otevření magických dveří, aniž by tuto frázi prozradila. Jeskyně má tvar prstence s dveřmi vzadu. Peggy vejde jednou ze stran, zatímco Victor čeká venku, a poté Victor zavolá, ze které strany by se měla vrátit. Pokud zná frázi, může to udělat vždy; pokud ne, má v každém kole pouze 50% šanci, takže po mnoha kolech je Victor přesvědčen, aniž by frázi kdy slyšel.
+Dobrým příkladem, který ilustruje, jak fungují interaktivní důkazy, je slavný [příběh o jeskyni Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) od Jean-Jacquese Quisquatera. V tomto příběhu chce Peggy (dokazovatel) dokázat Victorovi (ověřovateli), že zná tajnou frázi k otevření magických dveří, aniž by tuto frázi prozradila. Jeskyně má tvar prstence s dveřmi vzadu. Peggy vejde jednou ze stran, zatímco Victor čeká venku, a poté Victor zavolá, ze které strany by se měla vrátit. Pokud zná frázi, může to udělat vždy; pokud ne, má v každém kole pouze 50% šanci, takže po mnoha kolech je Victor přesvědčen, aniž by frázi kdy slyšel.
 
 <ZkProofGameDiagram />
 

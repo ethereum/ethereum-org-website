@@ -146,7 +146,7 @@ Protokol zero-knowledge harus memenuhi kriteria berikut:
 
 1. **Kelengkapan**: Jika input valid, protokol zero-knowledge selalu mengembalikan 'true'. Oleh karena itu, jika pernyataan yang mendasarinya benar, dan pembukti serta pemverifikasi bertindak jujur, bukti tersebut dapat diterima.
 
-2. **Keshahihan**: Jika input tidak valid, secara teoretis tidak mungkin untuk mengelabui protokol zero-knowledge agar mengembalikan 'true'. Oleh karena itu, pembukti yang berbohong tidak dapat menipu pemverifikasi yang jujur untuk memercayai bahwa pernyataan yang tidak valid adalah valid (kecuali dengan margin probabilitas yang sangat kecil).
+2. **Kekokohan**: Jika input tidak valid, secara teoretis tidak mungkin untuk mengelabui protokol zero-knowledge agar mengembalikan 'true'. Oleh karena itu, pembukti yang berbohong tidak dapat menipu pemverifikasi yang jujur untuk memercayai bahwa pernyataan yang tidak valid adalah valid (kecuali dengan margin probabilitas yang sangat kecil).
 
 3. **Zero-knowledge**: Pemverifikasi tidak mempelajari apa pun tentang suatu pernyataan selain validitas atau ketidakvalidannya (mereka memiliki "zero knowledge" atau tanpa pengetahuan tentang pernyataan tersebut). Persyaratan ini juga mencegah pemverifikasi untuk memperoleh input asli (isi pernyataan) dari bukti tersebut.
 

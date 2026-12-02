@@ -146,9 +146,9 @@ Un protocole à divulgation nulle de connaissance doit satisfaire aux critères 
 
 1. **Complétude** : Si l'entrée est valide, le protocole à divulgation nulle de connaissance renvoie toujours « vrai ». Par conséquent, si l'affirmation sous-jacente est vraie et que le prouveur et le vérificateur agissent honnêtement, la preuve peut être acceptée.
 
-2. **Fiabilité** : Si l'entrée est invalide, il est théoriquement impossible de tromper le protocole à divulgation nulle de connaissance pour qu'il renvoie « vrai ». Par conséquent, un prouveur menteur ne peut pas tromper un vérificateur honnête en lui faisant croire qu'une affirmation invalide est valide (sauf avec une infime marge de probabilité).
+2. **Solidité** : Si l'entrée est invalide, il est théoriquement impossible de tromper le protocole à divulgation nulle de connaissance pour qu'il renvoie « vrai ». Par conséquent, un prouveur menteur ne peut pas tromper un vérificateur honnête en lui faisant croire qu'une affirmation invalide est valide (sauf avec une infime marge de probabilité).
 
-3. **Divulgation nulle de connaissance** : Le vérificateur n'apprend rien sur une affirmation au-delà de sa validité ou de sa fausseté (il a une « divulgation nulle de connaissance » de l'affirmation). Cette exigence empêche également le vérificateur de déduire l'entrée d'origine (le contenu de l'affirmation) à partir de la preuve.
+3. **Divulgation nulle de connaissance** : Le vérificateur n'apprend rien sur une affirmation au-delà de sa validité ou de sa fausseté (il a une « connaissance nulle » de l'affirmation). Cette exigence empêche également le vérificateur de déduire l'entrée d'origine (le contenu de l'affirmation) à partir de la preuve.
 
 Dans sa forme de base, une preuve à divulgation nulle de connaissance est composée de trois éléments : le **témoin**, le **défi** et la **réponse**.
 

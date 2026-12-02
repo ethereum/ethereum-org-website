@@ -146,7 +146,7 @@ Một giao thức không tri thức phải đáp ứng các tiêu chí sau:
 
 1. **Tính trọn vẹn (Completeness)**: Nếu đầu vào hợp lệ, giao thức không tri thức luôn trả về 'đúng'. Do đó, nếu tuyên bố cơ bản là đúng, và trình chứng minh cùng trình xác minh hành động trung thực, bằng chứng có thể được chấp nhận.
 
-2. **Tính đúng đắn (Soundness)**: Nếu đầu vào không hợp lệ, về mặt lý thuyết, không thể đánh lừa giao thức không tri thức để trả về 'đúng'. Do đó, một trình chứng minh nói dối không thể lừa một trình xác minh trung thực tin rằng một tuyên bố không hợp lệ là hợp lệ (ngoại trừ một xác suất rất nhỏ).
+2. **Tính vững chắc (Soundness)**: Nếu đầu vào không hợp lệ, về mặt lý thuyết, không thể đánh lừa giao thức không tri thức để trả về 'đúng'. Do đó, một trình chứng minh nói dối không thể lừa một trình xác minh trung thực tin rằng một tuyên bố không hợp lệ là hợp lệ (ngoại trừ một xác suất rất nhỏ).
 
 3. **Không tri thức (Zero-knowledge)**: Trình xác minh không biết gì về một tuyên bố ngoài tính hợp lệ hoặc sai trái của nó (họ có "không tri thức" về tuyên bố đó). Yêu cầu này cũng ngăn trình xác minh suy ra đầu vào ban đầu (nội dung của tuyên bố) từ bằng chứng.
 

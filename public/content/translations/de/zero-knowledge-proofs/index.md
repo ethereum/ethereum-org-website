@@ -146,7 +146,7 @@ Ein Zero-Knowledge-Protokoll muss die folgenden Kriterien erfüllen:
 
 1. **Vollständigkeit**: Wenn die Eingabe gültig ist, gibt das Zero-Knowledge-Protokoll immer „wahr“ zurück. Wenn also die zugrunde liegende Aussage wahr ist und der Beweiser und der Verifizierer ehrlich handeln, kann der Beweis akzeptiert werden.
 
-2. **Korrektheit**: Wenn die Eingabe ungültig ist, ist es theoretisch unmöglich, das Zero-Knowledge-Protokoll so zu täuschen, dass es „wahr“ zurückgibt. Daher kann ein lügender Beweiser einen ehrlichen Verifizierer nicht dazu bringen, zu glauben, dass eine ungültige Aussage gültig ist (außer mit einer winzigen Wahrscheinlichkeit).
+2. **Stichhaltigkeit**: Wenn die Eingabe ungültig ist, ist es theoretisch unmöglich, das Zero-Knowledge-Protokoll so zu täuschen, dass es „wahr“ zurückgibt. Daher kann ein lügender Beweiser einen ehrlichen Verifizierer nicht dazu bringen, zu glauben, dass eine ungültige Aussage gültig ist (außer mit einer winzigen Wahrscheinlichkeit).
 
 3. **Zero-Knowledge**: Der Verifizierer erfährt nichts über eine Aussage, außer ob sie gültig oder falsch ist (er hat „Zero-Knowledge“ bzw. null Wissen über die Aussage). Diese Anforderung verhindert auch, dass der Verifizierer die ursprüngliche Eingabe (den Inhalt der Aussage) aus dem Beweis ableitet.
 
