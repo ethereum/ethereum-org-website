@@ -1,5 +1,12 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 8.8/10
+Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
+
+**Fixed (critical):** `zero-knowledge-proofs` heading anchors had been rotated by one from `{#types-of-zero-knowledge-proofs}` on (pre-existing on dev, verify-structure heading-count en=20 tr=19): the `### Types of zero-knowledge proofs` heading was missing; restored it and re-aligned all 8 following ids. `Корректность` -> `Надежность` for soundness (the same file says `надежности` at the SNARK bullet). Diagram `web-eras-answer-data-web1` dative `владельцу сайта` -> `владелец сайта` (answer to "Хранит ваши данные", matches web2/web3 nominatives); vending caption `им не нужно управлять` -> `никому не нужно им управлять`.
+
+**Open (warnings):** `page-courses-path-exam-line` wraps the English `{count}` in an ICU plural (valid, not in this PR's diff).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.1/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
 
