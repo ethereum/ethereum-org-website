@@ -1,5 +1,17 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 8.9/10
+Scope: `component-diagrams.json` (vending machine, rollup cost, web eras, ZK door game), `page-courses.json` (6 lines), zero-knowledge-proofs and smart-contracts, changed lines only. verify-structure, ICU/placeholder/tag parity against en (all 146 new keys), isolate balance, U+3002/U+2060/CJK sweeps and MDX compile clean.
+
+**Fixed in this branch:**
+
+- zero-knowledge-proofs criteria list: the run renamed dev's `کامل ہونا (Completeness)` / `مضبوطی (Soundness)` / `صفر علم (Zero-knowledge)` to `تکمیلیت` / `پختگی` / `صفر علم` and dropped the English glosses; the same page (`'مضبوطی'`, L191) and the new diagram used other forms. Restored dev's forms with glosses and aligned the diagram (`مکملیت`/`پختگی` -> `کامل ہونا`/`مضبوطی`).
+- `کوئسکوٹر` -> dev's `کوئسکیٹر` (Quisquater).
+
+**Open (warnings):**
+
+- `لیئر ۱ (L1)` expansions throughout the rollup-cost diagram and mixed native/Western digits (`۱ میں سے`, `ویب۳` glossary form) in the same file.
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 
