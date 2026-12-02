@@ -24,7 +24,7 @@ sidebarDepth: 3
 
 ### انسٹالیشن {#installation}
 
-1. ایپلی کیشن Sepolia ٹیسٹ نیٹ ورک استعمال کرتی ہے۔ اگر ضروری ہو تو، [Sepolia ٹیسٹ ETH حاصل کریں](/developers/docs/networks/#sepolia) اور [اپنے والیٹ میں Sepolia شامل کریں](https://chainlist.org/chain/11155111)۔
+1. ایپلی کیشن [Sepolia](https://sepolia.dev/) ٹیسٹ نیٹ ورک استعمال کرتی ہے۔ اگر ضروری ہو تو، [Sepolia ٹیسٹ ETH حاصل کریں](/developers/docs/networks/#sepolia) اور [اپنے والیٹ میں Sepolia شامل کریں](https://chainlist.org/chain/11155111)۔
 
 2. GitHub ریپوزٹری کو کلون کریں اور ضروری پیکجز انسٹال کریں۔
 

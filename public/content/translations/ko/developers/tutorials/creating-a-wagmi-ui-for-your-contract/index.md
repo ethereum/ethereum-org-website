@@ -47,7 +47,7 @@ sidebarDepth: 3
    리포지토리의 `package.json`는 각 패키지의 `latest` 버전을 요청하므로, `npm install`는 현재 버전을 가져옵니다. 이 튜토리얼은 Wagmi 3.7.9, Viem 2.57.8, React 19.3.1, Vite 8.3.5, TypeScript 7.0.2(Vite 8은 Node.js 20.19 또는 22.12 이상 필요)에서 테스트되었습니다. 이 버전들에서는 `npm run dev`가 작동하지만, `npm run build`(`tsc`를 먼저 실행함)는 리포지토리 코드에서 타입 오류를 보고합니다. 이 튜토리얼의 코드에는 이미 수정 사항이 포함되어 있습니다. 클론한 코드에 이를 적용하려면 다음을 수행하세요.
 
    - `src/App.tsx`에서 `onClick={disconnect}`를 `onClick={() => disconnect()}`로 변경합니다.
-   - `src/Greeter.tsx`에서 [`Greeter.tsx` 살펴보기](#greeter-tsx)에 표시된 변경 사항을 적용합니다. `useAccount`를 `useConnection`로 교체하고, `abitype`의 `AddressType` 대신 `viem`에서 `Address`를 임포트하며, ABI 뒤에 `as const`를 추가하고, `greeterAddr`, `onLogs`, `greetingChange`, `simulation.data!.request`에 변경 사항을 적용합니다.
+   - `src/Greeter.tsx`에서 [`Greeter.tsx` 살펴보기](#greeter-tsx)에 표시된 변경 사항을 적용합니다. `useAccount`를 `useConnection`으로 교체하고, `abitype`의 `AddressType` 대신 `viem`에서 `Address`를 임포트하며, ABI 뒤에 `as const`를 추가하고, `greeterAddr`, `onLogs`, `greetingChange`, `simulation.data!.request`에 변경 사항을 적용합니다.
    - `src/wagmi.ts`에서 사용하지 않는 `webSocket` 및 `fallback` 임포트를 제거합니다.
 
 6. Hardhat의 Greeter를 수정한 버전인 컨트랙트 소스 코드는 [블록체인 탐색기에서](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) 확인할 수 있습니다.
@@ -56,7 +56,7 @@ sidebarDepth: 3
 
 #### `index.html` {#index-html}
 
-이 파일은 스크립트 파일을 임포트하는 이 줄을 제외하고는 표준 HTML 보일러플레이트입니다.
+이 파일은 스크립트 파일을 가져오는 이 줄을 제외하고는 표준 HTML 보일러플레이트입니다.
 
 ```html
 <script type="module" src="/src/main.tsx"></script>
@@ -66,7 +66,7 @@ sidebarDepth: 3
 
 파일 확장자는 이것이 [타입 검사](https://en.wikipedia.org/wiki/Type_system#Type_checking)를 지원하는 JavaScript의 확장인 [TypeScript](https://www.typescriptlang.org/)로 작성된 [React 컴포넌트](https://www.w3schools.com/react/react_components.asp)임을 나타냅니다. TypeScript는 JavaScript로 컴파일되므로 클라이언트 측에서 사용할 수 있습니다.
 
-이 파일은 주로 관심 있는 분들을 위해 설명합니다. 일반적으로 이 파일은 수정하지 않으며, [`src/App.tsx`](#app-tsx)와 이 파일이 임포트하는 파일들을 수정합니다.
+이 파일은 주로 관심 있는 분들을 위해 설명합니다. 일반적으로 이 파일은 수정하지 않으며, [`src/App.tsx`](#app-tsx)와 이 파일이 가져오는 파일들을 수정합니다.
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -75,19 +75,19 @@ import ReactDOM from 'react-dom/client'
 import { WagmiProvider } from 'wagmi'
 ```
 
-필요한 라이브러리 코드를 임포트합니다.
+필요한 라이브러리 코드를 가져옵니다.
 
 ```tsx
 import App from './App.tsx'
 ```
 
-애플리케이션을 구현하는 React 컴포넌트를 임포트합니다(아래 참조).
+애플리케이션을 구현하는 React 컴포넌트를 가져옵니다(아래 참조).
 
 ```tsx
 import { config } from './wagmi.ts'
 ```
 
-블록체인 구성을 포함하는 [Wagmi](https://wagmi.sh/) 구성을 임포트합니다.
+블록체인 구성을 포함하는 [Wagmi](https://wagmi.sh/) 구성을 가져옵니다.
 
 ```tsx
 const queryClient = new QueryClient()
@@ -154,7 +154,7 @@ import { useEffect } from 'react'
 import { Greeter } from './Greeter'
 ```
 
-필요한 라이브러리와 [`Greeter` 컴포넌트](#greeter-tsx)를 임포트합니다.
+필요한 라이브러리와 [`Greeter` 컴포넌트](#greeter-tsx)를 가져옵니다.
 
 ```tsx
 const SEPOLIA_CHAIN_ID = 11155111
@@ -262,7 +262,7 @@ JSX는 HTML보다 엄격한 XML 표준을 따릅니다. 태그에 해당하는 �
       )}
 ```
 
-사용자가 이 버튼을 클릭하면 `disconnect` 함수를 호출합니다. 화살표 함수로 감싸는 이유는, 그렇게 하지 않으면 `onClick`가 클릭 이벤트를 `disconnect`의 매개변수로 전달하기 때문입니다.
+사용자가 이 버튼을 클릭하면 `disconnect` 함수를 호출합니다. 화살표 함수로 감싸는 이유는, 그렇게 하지 않으면 `onClick`이 클릭 이벤트를 `disconnect`의 매개변수로 전달하기 때문입니다.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -488,7 +488,7 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
     enabled: !!greeterAddr,
 ```
 
-`!!<value>`는 값이 `false`이거나 `undefined`, `0`, 빈 문자열과 같이 거짓으로 평가되는 값인 경우 전체 표현식이 `false`이 됨을 의미합니다. 다른 모든 값에 대해서는 `true`입니다. 이는 값을 불리언으로 변환하는 방법인데, `greeterAddr`가 없으면 이벤트를 수신하고 싶지 않기 때문입니다.
+`!!<value>`는 값이 `false`이거나 `undefined`, `0`, 빈 문자열과 같이 거짓으로 평가되는 값인 경우 전체 표현식이 `false`가 됨을 의미합니다. 다른 모든 값에 대해서는 `true`입니다. 이는 값을 불리언으로 변환하는 방법인데, `greeterAddr`가 없으면 이벤트를 수신하고 싶지 않기 때문입니다.
 
 ```tsx
     onLogs: logs => {
@@ -674,7 +674,7 @@ Viem과 함께 제공되는 기본 HTTP 엔드포인트로 충분합니다. 다�
 
 1.  `src/wagmi.ts` 편집
 
-    A. Viem에서 `defineChain` 타입을 임포트합니다.
+    A. Viem에서 `defineChain` 타입을 가져옵니다.
 
           ```ts
           import { defineChain } from 'viem'

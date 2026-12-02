@@ -1,5 +1,10 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.6/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `임포트` (regression of the dev tree's `가져옵니다`, 51 vs 2 hits in tutorials) back to `가져오다` in 7 lines; particles after Latin code words (`useConnection`로 -> `useConnection`으로, `onClick`가 -> `onClick`이, `false`이 -> `false`가). Open: `프로바이더` for `공급자` (React Query provider), `불리언` for `부울`, `<strong>` in place of `**` on two bold labels.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 md files (16 tutorials + community/grants), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read.
 

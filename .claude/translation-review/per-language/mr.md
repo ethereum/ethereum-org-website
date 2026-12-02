@@ -1,5 +1,10 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.5/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `व्यवहार` (transaction) and `घटना` (event) while untouched lines and frontmatter kept `ट्रान्झॅक्शन` / `इव्हेंट`; unified to the glossary forms (with `ठेवला` agreement). Double-backtick headings back to single. Open: `कॉन्ट्रॅक्ट` kept throughout (glossary check pending), `hook` left English in a link label.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.3/10
 Scope: 56 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 4 diffs. Fixed (critical): English `description:` in prediction-markets (#120); Devanagari digits in alts (`३ रांगा`, `३३० मीटर`) -> Western. Open: `स्तर २ (L2)` is glossary-sourced (#122); `अधिकारप्रदान` (glossary) for delegation reads stiff in the courses; `Zoe`/`Kofi` names kept Latin in mr and transliterated in te; hello-world fence 8 lost its `sh` tag (code-fence-lang error, predates the PR; fix by pipeline re-run).
 

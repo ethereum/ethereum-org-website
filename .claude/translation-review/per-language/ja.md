@@ -1,5 +1,10 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `ガスコスト` (glossary and dev form for gas fee is `ガス代`) back to `ガス代` x3; `接続状態` back to `接続ステータス`; `` `return`ステートメント `` back to `` `return`文 ``. Open: breadcrumb `Wagmi` restored to the English `WAGMI`.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.2/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 16 developer tutorials (incremental), changed lines only; every courses value checked by script for ICU names, tags and hrefs (0 mismatches), 100 courses keys and 5 tutorial diffs read.
 

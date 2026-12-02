@@ -4,7 +4,7 @@ description: "Используя современные компоненты, т
 author: "Ори Померанц"
 tags: ["TypeScript", "React", "Vite", "Wagmi", "фронтенд"]
 skill: beginner
-breadcrumb: "Пользовательский интерфейс с Wagmi"
+breadcrumb: "Пользовательский интерфейс с WAGMI"
 published: 2023-11-01
 lang: ru
 sidebarDepth: 3
@@ -363,7 +363,7 @@ const contractAddrs : AddressPerBlockchainType = {
 
 Адрес контракта в сети [Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
 
-##### Компонент ``Timer`` {#timer-component}
+##### Компонент `Timer` {#timer-component}
 
 Компонент `Timer` показывает количество секунд, прошедших с заданного времени. Это важно для удобства использования. Когда пользователи что-то делают, они ожидают немедленной реакции. В блокчейнах это часто невозможно, потому что ничего не происходит до тех пор, пока транзакция не будет помещена в блок. Одно из решений — показать, сколько времени прошло с тех пор, как пользователь выполнил действие, чтобы он мог решить, является ли требуемое время разумным.
 
@@ -404,7 +404,7 @@ const Timer = ({ lastUpdate }: TimerProps) => {
 
 Вычисляем количество секунд с момента последнего обновления и возвращаем его.
 
-##### Компонент ``Greeter`` {#greeter-component}
+##### Компонент `Greeter` {#greeter-component}
 
 ```tsx
 const Greeter = () => {

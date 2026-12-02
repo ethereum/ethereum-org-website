@@ -221,7 +221,7 @@ React 钩子 [`useEffect`](https://react.dev/reference/react/useEffect) 允许�
     <>
 ```
 
-React 组件的 JSX <strong>必须</strong>返回单个 HTML 组件。当我们有多个组件并且不需要容器来包装它们时，我们使用一个空组件 (`<> ... </>`) 将它们组合成一个组件。
+React 组件的 JSX <em>必须</em>返回单个 HTML 组件。当我们有多个组件并且不需要容器来包装它们时，我们使用一个空组件 (`<> ... </>`) 将它们组合成一个组件。
 
 ```tsx
       <h2>Connection</h2>

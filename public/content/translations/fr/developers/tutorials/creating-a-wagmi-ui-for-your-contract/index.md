@@ -34,7 +34,7 @@ Il y a beaucoup de théorie derrière le fonctionnement des interfaces utilisate
    npm install
    ```
 
-3. L'application utilise des points d'accès gratuits, qui ont des limites de performance. Si vous souhaitez utiliser un fournisseur de [Nœud en tant que service](/developers/docs/nodes-and-clients/nodes-as-a-service/), remplacez les URL dans [`src/wagmi.ts`](#wagmi-ts).
+3. L'application utilise des points d'accès gratuits, qui ont des limites de performance. Si vous souhaitez utiliser un fournisseur de [nœud en tant que service](/developers/docs/nodes-and-clients/nodes-as-a-service/), remplacez les URL dans [`src/wagmi.ts`](#wagmi-ts).
 
 4. Démarrez l'application.
 
@@ -117,7 +117,7 @@ L'application va à l'intérieur [d'un composant `React.StrictMode`](https://rea
     <WagmiProvider config={config}>
 ```
 
-L'application est également à l'intérieur [d'un composant `WagmiProvider`](https://wagmi.sh/react/api/WagmiProvider). [La bibliothèque wagmi (que nous allons configurer)](https://wagmi.sh/) connecte les définitions d'interface utilisateur React avec [la bibliothèque viem](https://viem.sh/) pour écrire une application décentralisée Ethereum.
+L'application est également à l'intérieur [d'un composant `WagmiProvider`](https://wagmi.sh/react/api/WagmiProvider). [La bibliothèque wagmi (que nous allons créer)](https://wagmi.sh/) connecte les définitions d'interface utilisateur React avec [la bibliothèque viem](https://viem.sh/) pour écrire une application décentralisée Ethereum.
 
 ```tsx
       <QueryClientProvider client={queryClient}>
@@ -240,7 +240,7 @@ Fournissez des informations sur la connexion actuelle. Dans JSX, `{<expression>}
       {connection.status === 'connected' && (
 ```
 
-La syntaxe `{<condition> && <value>}` signifie "si la condition est `true`, évaluer à la valeur ; si ce n'est pas le cas, évaluer à `false`".
+La syntaxe `{<condition> && <value>}` signifie « si la condition est `true`, évaluer à la valeur ; si ce n'est pas le cas, évaluer à `false` ».
 
 C'est la manière standard de placer des instructions if à l'intérieur de JSX.
 
@@ -283,7 +283,7 @@ Dans `connectors`, nous avons une liste de connecteurs. Nous utilisons [`map`](h
               key={connector.uid}
 ```
 
-Dans JSX, il est nécessaire que les balises "frères" (balises qui descendent du même parent) aient des identifiants différents.
+Dans JSX, il est nécessaire que les balises « frères » (balises qui descendent du même parent) aient des identifiants différents.
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -448,13 +448,13 @@ Le hook `useState` renvoie une liste avec deux valeurs :
 1. La valeur actuelle de la variable d'état.
 2. Une fonction pour modifier la variable d'état en cas de besoin. Comme il s'agit d'un hook, chaque fois qu'il est appelé, le composant est rendu à nouveau.
 
-Dans ce cas, nous utilisons une variable d'état pour le nouveau message d'accueil que l'utilisateur souhaite définir.
+Dans ce cas, nous utilisons une variable d'état pour la nouvelle salutation que l'utilisateur souhaite définir.
 
 ```tsx
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Si plusieurs utilisateurs utilisent le même contrat en même temps, ils pourraient écraser les messages d'accueil des uns et des autres. Cela donnerait l'impression aux utilisateurs que l'application fonctionne mal. Si l'application affiche qui a défini le message d'accueil en dernier, l'utilisateur saura que c'était quelqu'un d'autre et que l'application fonctionne correctement.
+Si plusieurs utilisateurs utilisent le même contrat en même temps, ils pourraient écraser les salutations des uns et des autres. Cela donnerait l'impression aux utilisateurs que l'application fonctionne mal. Si l'application affiche qui a défini la salutation en dernier, l'utilisateur saura que c'était quelqu'un d'autre et que l'application fonctionne correctement.
 
 ```tsx
   const [ status, setStatus ] = useState("")
@@ -472,7 +472,7 @@ Les utilisateurs aiment voir que leurs actions ont un effet immédiat. Cependant
   }, [readResults.data])
 ```
 
-Si `readResults` ci-dessus modifie les données et qu'elle n'est pas définie sur une valeur fausse (comme `undefined`, par exemple), mettez à jour le message d'accueil actuel avec celui lu sur la chaîne de blocs. Mettez également à jour le statut.
+Si `readResults` ci-dessus modifie les données et qu'elle n'est pas définie sur une valeur fausse (comme `undefined`, par exemple), mettez à jour la salutation actuelle avec celle lue sur la chaîne de blocs. Mettez également à jour le statut.
 
 ```tsx
   useWatchContractEvent({
@@ -500,7 +500,7 @@ Si `readResults` ci-dessus modifie les données et qu'elle n'est pas définie su
   })
 ```
 
-Lorsque nous voyons des journaux (ce qui se produit lorsque nous voyons un nouvel événement), cela signifie que le message d'accueil a été modifié. Dans ce cas, nous pouvons mettre à jour `currentGreeting` et `lastSetterAddress` avec les nouvelles valeurs. De plus, nous voulons mettre à jour l'affichage du statut.
+Lorsque nous voyons des journaux (ce qui se produit lorsque nous voyons un nouvel événement), cela signifie que la salutation a été modifiée. Dans ce cas, nous pouvons mettre à jour `currentGreeting` et `lastSetterAddress` avec les nouvelles valeurs. De plus, nous voulons mettre à jour l'affichage du statut.
 
 Parce que l'ABI est déclarée `as const`, wagmi connaît les types des champs d'événement. Il sait également qu'un journal pourrait ne pas les inclure, donc leur type est `string | undefined`. L'opérateur `??` ([coalescence des nuls](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) remplace `undefined` par une chaîne vide.
 
@@ -521,7 +521,7 @@ Lorsque nous mettons à jour le statut, nous voulons faire deux choses :
     setNewGreeting(evt.target.value)
 ```
 
-C'est le gestionnaire d'événements pour les modifications apportées au champ de saisie du nouveau message d'accueil. Le paramètre `evt` est un [événement de changement](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) d'un élément `<input>`. Le `tsconfig.json` du projet active le mode strict, TypeScript nous oblige donc à spécifier le type.
+C'est le gestionnaire d'événements pour les modifications apportées au champ de saisie de la nouvelle salutation. Le paramètre `evt` est un [événement de changement](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) d'un élément `<input>`. Le `tsconfig.json` du projet active le mode strict, TypeScript nous oblige donc à spécifier le type.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
@@ -563,7 +563,7 @@ Maintenant, nous pouvons enfin créer le code HTML réel à renvoyer.
       {currentGreeting}
 ```
 
-Affichez le message d'accueil actuel.
+Affichez la salutation actuelle.
 
 ```tsx
       {lastSetterAddress && (
@@ -573,7 +573,7 @@ Affichez le message d'accueil actuel.
       )}
 ```
 
-Si nous savons qui a défini le message d'accueil en dernier, affichez cette information. `Greeter` ne garde pas trace de cette information, et nous ne voulons pas chercher dans le passé les événements `SetGreeting`, donc nous ne l'obtenons qu'une fois que le message d'accueil est modifié pendant que nous sommes en cours d'exécution.
+Si nous savons qui a défini la salutation en dernier, affichez cette information. `Greeter` ne garde pas trace de cette information, et nous ne voulons pas chercher dans le passé les événements `SetGreeting`, donc nous ne l'obtenons qu'une fois que la salutation est modifiée pendant que nous sommes en cours d'exécution.
 
 ```tsx
       <hr />      
@@ -584,10 +584,10 @@ Si nous savons qui a défini le message d'accueil en dernier, affichez cette inf
       <br />
 ```
 
-C'est le champ de texte de saisie où l'utilisateur peut définir un nouveau message d'accueil. Chaque fois que l'utilisateur appuie sur une touche, nous appelons `greetingChange`, qui appelle `setNewGreeting`. Puisque `setNewGreeting` provient de `useState`, cela provoque le rendu du composant `Greeter` à nouveau. Cela signifie que :
+C'est le champ de texte de saisie où l'utilisateur peut définir une nouvelle salutation. Chaque fois que l'utilisateur appuie sur une touche, nous appelons `greetingChange`, qui appelle `setNewGreeting`. Puisque `setNewGreeting` provient de `useState`, cela provoque le rendu du composant `Greeter` à nouveau. Cela signifie que :
 
-- Nous devons spécifier `value` pour conserver la valeur du nouveau message d'accueil, car sinon elle reviendrait à la valeur par défaut, la chaîne vide.
-- `simulation` est également mis à jour chaque fois que `newGreeting` change, ce qui signifie que nous obtiendrons une simulation avec le bon message d'accueil. Cela pourrait être pertinent car le coût en gaz dépend de la taille des données d'appel, qui dépend de la longueur de la chaîne.
+- Nous devons spécifier `value` pour conserver la valeur de la nouvelle salutation, car sinon elle reviendrait à la valeur par défaut, la chaîne vide.
+- `simulation` est également mis à jour chaque fois que `newGreeting` change, ce qui signifie que nous obtiendrons une simulation avec la bonne salutation. Cela pourrait être pertinent car le coût en gaz dépend de la taille des données d'appel, qui dépend de la longueur de la chaîne.
 
 ```tsx
       <button disabled={!simulation.data}

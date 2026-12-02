@@ -1,5 +1,10 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): `[Sepolia](https://sepolia.dev/)` link text had been dropped to plain `Sepolia` in install step 1 (dev already lacked it); restored from English.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
 Scope: `page-courses.json` (new, 4668 keys), 30 other JSON namespaces, 63 md pages (incl. new 7702 guide, short-abi, ai-trading-agent, downsizing, grants, security), changed lines only. Scripted sweeps and gates as for ar (verify-structure, ICU, tags, isolates, MDX compile of all md): clean apart from the items below.
 
