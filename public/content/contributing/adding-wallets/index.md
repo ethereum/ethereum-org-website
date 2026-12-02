@@ -71,6 +71,8 @@ As is the fluid nature of Ethereum, teams and products come and go and innovatio
 - ensure that all wallets and dapps listed still fulfill our criteria
 - verify there aren't products that have been suggested that meet more of our criteria than the ones currently listed
 
+Some wallet attributes, such as ERC-5792 support, are taken from [Walletbeat](https://github.com/walletbeat/walletbeat) where it rates the wallet. If one of these values is wrong, please submit a correction to Walletbeat; we periodically re-sync from it. Wallets that Walletbeat doesn't cover are updated through the regular 6-month resubmission.
+
 ethereum.org is maintained by the open source community & we rely on the community to help keep this up to date. If you notice any information about listed wallets that needs to be updated, please [open an issue](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) or [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 
 
