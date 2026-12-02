@@ -73,7 +73,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           title={
             <>
               {t("page-courses-hero-title")}{" "}
-              <sup className="static align-super text-base font-bold text-primary lowercase lg:text-xl">
+              <sup className="static align-super text-base font-bold text-primary uppercase lg:text-xl">
                 {tCommon("docsearch-ask-beta")}
               </sup>
             </>
