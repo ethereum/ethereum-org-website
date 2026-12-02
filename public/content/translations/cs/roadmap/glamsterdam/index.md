@@ -8,20 +8,20 @@ template: upgrade
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Upgrade Glamsterdam je pouze jedním krokem v dlouhodobých cílech vývoje Etherea. Zjistěte více o [plánu vývoje protokolu](/roadmap/) a [předchozích upgradech](/ethereum-forks/).
+Upgrade Glamsterdam je pouze jedním krokem v dlouhodobých cílech vývoje Etherea. Přečtěte si více o [plánu vývoje protokolu](/roadmap/) a [předchozích upgradech](/ethereum-forks/).
 </AlertDescription>
 </AlertContent>
 </Alert>
 
-Nadcházející upgrade [Etherea](/) Glamsterdam je navržen tak, aby uvolnil cestu pro další generaci škálování. Název Glamsterdam vznikl spojením slov „Amsterdam“ (upgrade exekuční vrstvy, pojmenovaný podle předchozího místa konání Devconnectu) a „Gloas“ (upgrade vrstvy konsensu, pojmenovaný podle hvězdy).
+Nadcházející upgrade Glamsterdam sítě [Ethereum](/) je navržen tak, aby uvolnil cestu pro další generaci škálování. Název Glamsterdam vznikl spojením slov „Amsterdam“ (upgrade exekuční vrstvy, pojmenovaný podle předchozího místa konání Devconnectu) a „Gloas“ (upgrade vrstvy konsensu, pojmenovaný podle hvězdy).
 
 Glamsterdam běží na testnetu Sepolia od 6. října 2026. [Oznámení Nadace Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) potvrzuje aktivaci na Hoodi na **15. prosince 2026 v 19:12:24 UTC** (epocha 143 616). Limit plynu bloku na Hoodi se má ve stejné epoše zvýšit na 200 milionů, čímž se vyrovná síti Sepolia. **Aktivace na Mainnetu zatím není naplánována.** Sledujte [časovou osu Glamsterdamu na Forkcastu](https://forkcast.org/upgrade/glamsterdam), kde najdete aktuální informace o postupu.
 
-V návaznosti na pokrok dosažený v upgradu [Fusaka](/roadmap/fusaka/) se Glamsterdam zaměřuje na škálování L1 reorganizací způsobu, jakým síť zpracovává transakce a spravuje svou rostoucí databázi, čímž zásadně aktualizuje způsob, jakým Ethereum vytváří a ověřuje bloky.
+V návaznosti na pokrok dosažený v upgradu [Fusaka](/roadmap/fusaka/) se Glamsterdam zaměřuje na škálování vrstvy 1 (L1) reorganizací způsobu, jakým síť zpracovává transakce a spravuje svou rostoucí databázi, čímž zásadně aktualizuje způsob, jakým Ethereum vytváří a ověřuje bloky.
 
-Zatímco Fusaka se zaměřila na základní vylepšení, Glamsterdam posouvá cíle „Škálování L1“ a „Škálování blobů“ tím, že zakotvuje rozdělení povinností mezi různé účastníky sítě a zavádí efektivnější způsoby nakládání s daty, aby připravil [stav](/glossary/#state) na paralelizaci s vysokou propustností.
+Zatímco Fusaka se zaměřila na základní vylepšení, Glamsterdam posouvá cíle „Škálování L1“ a „Škálování blobů“ tím, že zakotvuje rozdělení povinností mezi různé účastníky sítě a zavádí efektivnější způsoby nakládání s daty, aby připravil [stav](/glossary/#state) na vysokou propustnost a paralelizaci.
 
-Tato vylepšení zajišťují, že Ethereum zůstane rychlé, cenově dostupné a decentralizované i při zvládání větší aktivity, a zároveň udržují hardwarové požadavky zvládnutelné pro lidi, kteří provozují [uzly](/glossary/#node) doma.
+Tato vylepšení zajišťují, že Ethereum zůstane rychlé, cenově dostupné a decentralizované i při zvládání větší aktivity, a zároveň udrží hardwarové požadavky zvládnutelné pro lidi provozující [uzly](/glossary/#node) doma.
 
 <VideoWatch slug="ethereum-evolution-glamsterdam" />
 
@@ -35,13 +35,13 @@ Tato stránka pokrývá vybrané změny v rámci Glamsterdamu, včetně plánova
 </AlertContent>
 </Alert>
 
-Upgrade Glamsterdam se soustředí na tři hlavní cíle:
+Upgrade Glamsterdam se zaměřuje na tři hlavní cíle:
 
-- Zrychlení zpracování (paralelizace): Reorganizace způsobu, jakým síť zaznamenává datové závislosti, aby mohla bezpečně zpracovávat mnoho transakcí současně namísto pomalého sekvenčního zpracování jedné po druhé.
+- Zrychlení zpracování (paralelizace): Reorganizace způsobu, jakým síť zaznamenává datové závislosti, aby mohla bezpečně zpracovávat mnoho transakcí současně namísto pomalé sekvence jedné po druhé.
 - Rozšíření kapacity: Rozdělení náročné práce při vytváření a ověřování bloků, což síti poskytne více času na šíření většího množství dat bez zpomalení.
-- Prevence zahlcení databáze (udržitelnost): Úprava síťových poplatků tak, aby přesně odrážely dlouhodobé hardwarové náklady na ukládání nových dat, což odblokuje budoucí zvyšování limitu plynu a zároveň zabrání zhoršení výkonu hardwaru.
+- Prevence bobtnání databáze (udržitelnost): Úprava síťových poplatků tak, aby přesně odrážely dlouhodobé hardwarové náklady na ukládání nových dat, odblokování budoucího zvyšování limitu plynu a zároveň zabránění degradaci výkonu hardwaru.
 
-Stručně řečeno, Glamsterdam zavede strukturální změny, které zajistí, že s rostoucí kapacitou sítě zůstane síť udržitelná a její výkon zůstane vysoký.
+Stručně řečeno, Glamsterdam zavede strukturální změny, které zajistí, že s rostoucí kapacitou sítě zůstane udržitelná a její výkon zůstane vysoký.
 
 ## Škálování vrstvy 1 (L1) a paralelní zpracování {#scale-l1}
 
@@ -111,13 +111,13 @@ S tím, jak síť Ethereum roste rychleji, je důležité zajistit, aby náklady
 
 <EipTag upgrade="glamsterdam" id={8037} />
 
-- Zajišťuje, aby poplatky za vytváření nových účtů nebo chytrých kontraktů přesně odrážely dlouhodobou zátěž, kterou představují pro databázi Etherea.
+- Zajišťuje, že poplatky za vytvoření nových účtů nebo chytrých kontraktů přesně odrážejí dlouhodobou zátěž, kterou představují pro databázi Etherea
 - Stanovuje pevnou **cenu za bajt stavu (CPSB)** pomocí modelu, který cílí na růst stavu o 120 GiB ročně při limitu plynu bloku 150 milionů a očekávaném využití.
 - Měří vytváření stavu odděleně od exekuce v rámci jednoho limitu plynu transakce.
 
 Přidávání nových účtů, tokenů a [chytrých kontraktů](/glossary/#smart-contract) vytváří trvalá data (známá jako „stav“), která musí každý počítač provozující síť uchovávat donekonečna. Současné poplatky za přidávání nebo čtení těchto dat jsou nekonzistentní a nemusí nutně odrážet skutečnou dlouhodobou zátěž úložiště, kterou představují pro hardware sítě.
 
-Některé akce, které vytvářejí stav na Ethereu, jako je vytváření nových účtů nebo nasazování velkých chytrých kontraktů, byly relativně levné ve srovnání s trvalým úložným prostorem, který zabírají na uzlech sítě. Například nasazení kontraktu je na bajt výrazně levnější než vytváření úložných slotů.
+Některé akce, které vytvářejí stav na Ethereu, jako je vytváření nových účtů nebo nasazení velkých chytrých kontraktů, byly relativně levné ve srovnání s trvalým úložným prostorem, který zabírají na uzlech sítě, například nasazení kontraktu je na bajt výrazně levnější než vytváření úložných slotů.
 
 Vzhledem k tomu, že Ethereum zvyšuje limit plynu bloku, podhodnocené vytváření stavu by mohlo způsobit, že databáze poroste rychleji, než s čím dokážou provozovatelé uzlů držet krok.
 
@@ -125,7 +125,7 @@ Vzhledem k tomu, že Ethereum zvyšuje limit plynu bloku, podhodnocené vytvář
 
 Transakce má stále jeden limit plynu. EIP-8037 účtuje exekuci a nový stav odděleně: vytváření stavu čerpá nejprve z vyhrazené části gasu transakce, zatímco exekuce má svůj vlastní limit. Zvýšení maximální velikosti kontraktu vychází z [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), nikoli z rezervy gasu.
 
-Přesnější a předvídatelnější oceňování ukládání dat pomůže Ethereu bezpečně zvýšit jeho rychlost a kapacitu bez zahlcení databáze. Tato udržitelnost umožní provozovatelům uzlů nadále používat (relativně) cenově dostupný hardware po mnoho dalších let, čímž zůstane domácí staking přístupný pro zachování decentralizace sítě.
+Přesnější a předvídatelnější oceňování ukládání dat pomůže Ethereu bezpečně zvýšit jeho rychlost a kapacitu bez bobtnání databáze. Tato udržitelnost umožní provozovatelům uzlů nadále používat (relativně) cenově dostupný hardware po mnoho let, čímž udrží domácí staking přístupný pro zachování decentralizace sítě.
 
 **Zdroje**: [Technická specifikace EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)
 
@@ -283,7 +283,7 @@ Pro udržení synchronizace se sítí Ethereum po upgradu musí provozovatelé u
 
 Pokud provádíte staking na Hoodi, aktualizujte před aktivací své exekuční klienty i klienty konsensu. Použijte [verze kompatibilní s Hoodi a pokyny pro provozovatele](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Toto oznámení týkající se testnetu nevyžaduje žádnou akci od stakerů na Mainnetu. Sledujte [Oznámení o protokolu na blogu EF](https://blog.ethereum.org/category/protocol), kde najdete samostatné oznámení pro Mainnet.
 
-Chcete-li ověřit své nastavení před aktivací Glamsterdamu na Mainnetu, můžete spustit validátor na testnetech. Forky testnetů jsou také oznamovány v e-mailové konferenci a na blogu.
+Chcete-li ověřit své nastavení předtím, než bude Glamsterdam aktivován na Mainnetu, můžete spustit validátor na testnetech. Forky testnetů jsou také oznamovány v e-mailové konferenci a na blogu.
 
 ### Jaká vylepšení bude Glamsterdam zahrnovat pro škálování vrstvy 1 (L1)? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
@@ -302,13 +302,13 @@ Glamsterdam mění náklady na gas u některých operací. Kontrakty a nástroje
 Upgrade také zahrnuje změny pro vývojáře kontraktů:
 
 - [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) zvyšuje maximální velikost kódu nasazeného kontraktu z 24 KiB na 64 KiB.
-- Deterministické přednasazení továrny (neboli EIP-7997) zavádí univerzální, vestavěný tovární kontrakt. Umožňuje vývojářům nasadit jejich aplikace a peněženky s chytrými kontrakty na naprosto stejnou adresu napříč všemi zúčastněnými EVM řetězci.
-- Pokud vaše aplikace spoléhá na složité trasování k nalezení převodů ETH, převody a spalování ETH emitují log (neboli EIP-7708), což vám umožní přejít na používání logů pro jednodušší a spolehlivější účtování.
-- Zvýšení nákladů na gas za vytvoření stavu (neboli EIP-8037) a aktualizace nákladů na gas za přístup ke stavu (neboli EIP-8038) zavádějí nové modely udržitelnosti, které změní určité náklady na nasazení kontraktů, protože vytváření nových účtů nebo trvalého úložiště bude mít nový standardizovaný pevný poplatek založený na velikosti vytvořených dat.
+- Deterministické předběžné nasazení továrny (neboli EIP-7997) zavádí univerzální, vestavěný tovární kontrakt. Umožňuje vývojářům nasadit své aplikace a peněženky s chytrými kontrakty na přesně stejnou adresu napříč všemi zúčastněnými EVM řetězci.
+- Pokud vaše aplikace spoléhá na složité sledování při hledání převodů ETH, Převody a spalování ETH emitují log (neboli EIP-7708) vám umožní přejít na používání logů pro jednodušší a spolehlivější účtování.
+- Zvýšení nákladů na gas za vytvoření stavu (neboli EIP-8037) a aktualizace nákladů na gas za přístup ke stavu (neboli EIP-8038) zavádějí nové modely udržitelnosti, které změní určité náklady na nasazení kontraktu, protože vytváření nových účtů nebo trvalého úložiště bude mít nový standardizovaný pevný poplatek založený na velikosti vytvořených dat.
 
 ### Jak Glamsterdam ovlivní úložiště uzlů a hardwarové požadavky? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
 Plánované změny v Glamsterdamu řeší růst stavu a usnadňují uzlům zpracování větších bloků:
 
 - [EIP-8037](#state-creation-gas-cost-increase) zvyšuje náklady na přidávání trvalých dat. Jeho oceňování je modelováno na růst stavu o 120 GiB ročně při limitu plynu bloku 150 milionů a očekávaném využití; skutečný růst závisí na limitu plynu a aktivitě sítě.
-- Částečné seznamy stvrzenek bloků eth/70 (neboli EIP-7975) umožňují uzlům vyžadovat stránkované stvrzenky bloků, což rozděluje datově náročné seznamy stvrzenek bloků na menší části, aby se zabránilo pádům a problémům se synchronizací při škálování Etherea.
+- Částečné seznamy stvrzenek bloku eth/70 (neboli EIP-7975) umožňují uzlům požadovat stránkované stvrzenky bloku, což rozděluje datově náročné seznamy stvrzenek bloku na menší části, aby se zabránilo pádům a problémům se synchronizací při škálování Etherea.

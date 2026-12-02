@@ -13,9 +13,9 @@ template: upgrade
 </AlertContent>
 </Alert>
 
-تم تصميم ترقية غلامستردام القادمة لـ [إيثيريوم](/) لتمهيد الطريق للجيل القادم من التوسع. سُميت غلامستردام من مزيج من "أمستردام" (ترقية طبقة التنفيذ، سُميت على اسم موقع سابق لـ <span dir="ltr">Devconnect</span>) و"غلواس" (ترقية طبقة الإجماع، سُميت على اسم نجم).
+تم تصميم ترقية غلامستردام القادمة لـ [إيثيريوم](/) لتمهيد الطريق للجيل القادم من التوسع. سُميت غلامستردام من مزيج من <span dir="ltr">"Amsterdam"</span> (ترقية طبقة التنفيذ، سُميت على اسم موقع سابق لـ <span dir="ltr">Devconnect</span>) و<span dir="ltr">"Gloas"</span> (ترقية طبقة الإجماع، سُميت على اسم نجم).
 
-تم تفعيل غلامستردام على شبكة اختبار <span dir="ltr">Sepolia</span> منذ <span dir="ltr">October 6, 2026</span>. يؤكد [إعلان مؤسسة إيثيريوم](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) تفعيل <span dir="ltr">Hoodi</span> في **<span dir="ltr">December 15, 2026 at 19:12:24 UTC</span>** (الحقبة <span dir="ltr">143,616</span>). من المقرر أن يرتفع حد الغاز لكتلة <span dir="ltr">Hoodi</span> إلى <span dir="ltr">200</span> مليون في نفس الحقبة، ليطابق <span dir="ltr">Sepolia</span>. **لم تتم جدولة تفعيل الشبكة الرئيسية بعد.** تابع [الجدول الزمني لغلامستردام على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/glamsterdam) لمعرفة التقدم.
+تم تفعيل غلامستردام على شبكة اختبار <span dir="ltr">Sepolia</span> منذ <span dir="ltr">6</span> أكتوبر <span dir="ltr">2026</span>. يؤكد [إعلان مؤسسة إيثيريوم](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) تفعيل <span dir="ltr">Hoodi</span> في **<span dir="ltr">15</span> ديسمبر <span dir="ltr">2026</span> الساعة <span dir="ltr">19:12:24 UTC</span>** (الحقبة <span dir="ltr">143,616</span>). من المقرر أن يرتفع حد الغاز لكتلة <span dir="ltr">Hoodi</span> إلى <span dir="ltr">200</span> مليون في نفس الحقبة، ليطابق <span dir="ltr">Sepolia</span>. **لم تتم جدولة تفعيل الشبكة الرئيسية بعد.** تابع [الجدول الزمني لغلامستردام على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/glamsterdam) لمعرفة التقدم.
 
 بعد التقدم المحرز في ترقية [فوساكا](/roadmap/fusaka/)، تركز غلامستردام على توسيع نطاق <span dir="ltr">L1</span> من خلال إعادة تنظيم كيفية معالجة الشبكة للمعاملات وإدارة قاعدة بياناتها المتنامية، وتحديث كيفية إنشاء إيثيريوم للكتل والتحقق منها بشكل أساسي.
 

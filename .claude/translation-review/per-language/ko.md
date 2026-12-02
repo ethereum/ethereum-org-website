@@ -1,5 +1,10 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording; glossary `웹1`/`웹2`/`웹3` applied across web3 (dev mixed `Web3` and `웹 3.0`) with particles following the spoken number; `트위터`/`디스코드` to `Twitter`/`Discord`; lowercase `(l1)`/`(l2)` to `(L1)`/`(L2)`; `Hegotá` back to `헤고타`; `글램스테르담(Glamsterdam)` gloss removed; 7702 `Ambire의 7702` to `EIP-7702`. Open: dev keeps `온리팬스(OnlyFans)`, `콘텐츠 제작자` (PR switched to `크리에이터`).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.6/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
 

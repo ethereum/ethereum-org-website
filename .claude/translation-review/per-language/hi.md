@@ -2,7 +2,7 @@
 
 ## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
 Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
-Fixed (critical): `metaTitle` left English in web3 (known-patterns #132) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #132).
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
 Open: hi 7702 and glam unchanged paragraphs restored to dev; 7702 keeps dev's injected English glosses (`(dapp)`, `(whitelist)`, `(modifier)`), `एथेरियम फाउंडेशन` is the glossary form beside `इथेरियम`.
 
 ## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
