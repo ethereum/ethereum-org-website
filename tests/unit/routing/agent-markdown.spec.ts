@@ -323,3 +323,66 @@ test("the withdrawals comparison writes both tabs with their links", async () =>
   expect(out).toContain("(https://launchpad.ethereum.org/)")
   expect(out).not.toMatch(/[{}<]/)
 })
+
+const write = (markdown: string, locale = "en") =>
+  toAgentMarkdown(markdown, { dir: "/content/", tags: siteTags(locale) })
+
+test("a video reads as its title, first sentence and transcript link", async () => {
+  const out = await write('<VideoWatch slug="defi-future-of-finance" />')
+  expect(out).toMatch(
+    /^▶ \[.+\]\(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+\)\n\n[^\n]+\.\n\n\[Watch with transcript\]\(\/videos\/defi-future-of-finance\/\)$/
+  )
+  await expect(write('<VideoWatch slug="no-such-video" />')).rejects.toThrow()
+})
+
+test("an EIP tag reads as its status, or nothing", async () => {
+  expect(await write('<EipTag upgrade="glamsterdam" id={7732} />')).toMatch(
+    /^_.+ inclusion_$|^_Included_$/
+  )
+  expect(await write('<EipTag upgrade="glamsterdam" id={1} />')).toBe("")
+  await expect(write('<EipTag upgrade="nope" id={1} />')).rejects.toThrow(
+    /unknown upgrade/
+  )
+})
+
+test("product grids and lists read as linked items, in a stable order", async () => {
+  const grid = (
+    await write('<StakingProductsCardGrid category="pools" />')
+  ).split("\n")
+  expect(grid.length).toBeGreaterThan(1)
+  expect(grid.every((line) => /^- \[.+\]\(https?:\/\/.+\)$/.test(line))).toBe(
+    true
+  )
+  expect([...grid].sort((a, b) => a.localeCompare(b))).toEqual(grid)
+  for (const tag of [
+    '<AiAgentProductLists list="ai-agents" />',
+    '<AiAgentProductLists list="chat" />',
+    '<AiAgentProductLists list="dive-deeper" />',
+    "<PredictionMarketLists />",
+    "<RestakingList/>",
+  ]) {
+    const out = await write(tag)
+    expect(out, tag).toMatch(/^- \[.+\]\(https:\/\/.+\): .+/)
+    expect(out, tag).not.toMatch(/[{}]|<[a-z]|-title|-description/)
+  }
+  expect(await write('<AiAgentProductLists list="ai-agents" />')).toContain(
+    "**one million TikTok followers**"
+  )
+  await expect(
+    write('<StakingProductsCardGrid category="nope" />')
+  ).rejects.toThrow(/unknown staking category/)
+  await expect(write('<AiAgentProductLists list="nope" />')).rejects.toThrow(
+    /unknown list/
+  )
+})
+
+test("developer docs links read as the nested nav list", async () => {
+  const out = await write(
+    '<DeveloperDocsLinks headerId="foundational-topics" />'
+  )
+  expect(out).toContain(
+    "- [Intro to Ethereum](/developers/docs/intro-to-ethereum/) – _A quick overview of Ethereum_"
+  )
+  expect(out).toMatch(/^ {2}- \[.+\]\(\/developers\/docs\/.+\)$/m)
+  expect(out).not.toMatch(/docs-nav-/)
+})
