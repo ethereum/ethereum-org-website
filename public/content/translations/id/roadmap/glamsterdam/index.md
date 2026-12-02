@@ -15,11 +15,13 @@ Peningkatan Glamsterdam hanyalah satu langkah dalam tujuan pengembangan jangka p
 
 Peningkatan Glamsterdam [Ethereum](/) yang akan datang dirancang untuk membuka jalan bagi generasi penskalaan berikutnya. Glamsterdam dinamai dari kombinasi "Amsterdam" (peningkatan lapisan eksekusi, dinamai dari lokasi Devconnect sebelumnya) dan "Gloas" (peningkatan lapisan konsensus, dinamai dari sebuah bintang).
 
-Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan lapisan 1 (L1) dengan mengatur ulang bagaimana jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, secara fundamental memperbarui bagaimana Ethereum membuat dan memverifikasi blok.
+Glamsterdam telah aktif di testnet Sepolia sejak 6 Oktober 2026. [Pengumuman Yayasan Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) mengonfirmasi aktivasi Hoodi pada **15 Desember 2026 pukul 19:12:24 UTC** (Epok 143.616). Batas gas blok Hoodi dijadwalkan naik menjadi 200 juta pada Epok yang sama, menyamai Sepolia. **Aktivasi Mainnet belum dijadwalkan.** Ikuti [linimasa Glamsterdam di Forkcast](https://forkcast.org/upgrade/glamsterdam) untuk melihat perkembangannya.
 
-Sementara Fusaka berfokus pada penyempurnaan mendasar, Glamsterdam memajukan tujuan "Skalakan L1" dan "Skalakan Blob" dengan mengabadikan pemisahan tugas di antara berbagai peserta jaringan, dan memperkenalkan cara yang lebih efisien untuk menangani data guna mempersiapkan [state](/glossary/#state) untuk paralelisasi laju pemrosesan tinggi.
+Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan L1 dengan mengatur ulang cara jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, yang secara mendasar memperbarui cara Ethereum membuat dan memverifikasi blok.
 
-Peningkatan ini memastikan Ethereum tetap cepat, terjangkau, dan terdesentralisasi saat menangani lebih banyak aktivitas, sambil menjaga persyaratan perangkat keras tetap dapat dikelola bagi orang-orang yang menjalankan [node](/glossary/#node) di rumah.
+Sementara Fusaka berfokus pada penyempurnaan dasar, Glamsterdam memajukan tujuan "Skalakan L1" dan "Skalakan Blob" dengan mengabadikan pemisahan tugas di antara berbagai peserta jaringan, dan memperkenalkan cara yang lebih efisien untuk menangani data guna mempersiapkan [state](/glossary/#state) untuk paralelisasi laju pemrosesan tinggi.
+
+Peningkatan ini memastikan Ethereum tetap cepat, terjangkau, dan terdesentralisasi saat menangani lebih banyak aktivitas, sambil menjaga persyaratan perangkat keras tetap dapat dikelola oleh orang-orang yang menjalankan [node](/glossary/#node) di rumah.
 
 <VideoWatch slug="ethereum-evolution-glamsterdam" />
 
@@ -28,20 +30,18 @@ Peningkatan ini memastikan Ethereum tetap cepat, terjangkau, dan terdesentralisa
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Catatan: Artikel ini menyoroti pilihan EIP yang dijadwalkan untuk disertakan dalam Glamsterdam. Proposal terjadwal tambahan yang sedang diuji di devnet meliputi EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246, dan EIP-8282. Cakupan telah dibekukan tetapi masih dapat berubah sebelum Mainnet, karena meta EIP masih dalam bentuk draf. Untuk pembaruan status terbaru, lihat [peningkatan Glamsterdam di Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-Jika Anda ingin menambahkan EIP yang sedang dipertimbangkan untuk Glamsterdam, tetapi belum ditambahkan ke halaman ini, [pelajari cara berkontribusi ke ethereum.org di sini](/contributing/).
+Halaman ini mencakup perubahan Glamsterdam yang dipilih, termasuk jadwal [peningkatan ukuran kontrak maksimum (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954). Untuk rangkaian lengkap perubahan yang dijadwalkan dan proposal pendukung, lihat [meta EIP Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773) dan [pelacak EIP Forkcast](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 Peningkatan Glamsterdam berpusat pada tiga tujuan utama:
 
-- Mempercepat pemrosesan (paralelisasi): Mengatur ulang bagaimana jaringan mencatat dependensi data, sehingga dapat memproses banyak transaksi secara aman pada saat yang sama alih-alih dalam urutan satu per satu yang lambat.
+- Mempercepat pemrosesan (paralelisasi): Mengatur ulang cara jaringan mencatat dependensi data, sehingga dapat memproses banyak transaksi secara aman pada saat yang sama alih-alih dalam urutan satu per satu yang lambat.
 - Memperluas kapasitas: Membagi tugas berat dalam membuat dan memverifikasi blok, memberi jaringan lebih banyak waktu untuk menyebarkan jumlah data yang lebih besar tanpa melambat.
-- Mencegah pembengkakan basis data (keberlanjutan): Menyesuaikan biaya jaringan untuk secara akurat mencerminkan biaya perangkat keras jangka panjang dari penyimpanan data baru, membuka blokir peningkatan batas gas di masa mendatang sambil mencegah penurunan kinerja perangkat keras.
+- Mencegah pembengkakan basis data (keberlanjutan): Menyesuaikan biaya jaringan agar secara akurat mencerminkan biaya perangkat keras jangka panjang untuk menyimpan data baru, membuka blokir peningkatan batas gas di masa mendatang sambil mencegah penurunan kinerja perangkat keras.
 
-Singkatnya, Glamsterdam akan memperkenalkan perubahan struktural untuk memastikan bahwa seiring dengan peningkatan kapasitas jaringan, jaringan tersebut tetap berkelanjutan dan kinerjanya tetap tinggi.
+Singkatnya, Glamsterdam akan memperkenalkan perubahan struktural untuk memastikan bahwa seiring dengan peningkatan kapasitas jaringan, jaringan tetap berkelanjutan dan kinerjanya tetap tinggi.
 
 ## Skalakan L1 & pemrosesan paralel {#scale-l1}
 
@@ -111,21 +111,19 @@ Seiring dengan pertumbuhan jaringan Ethereum yang semakin cepat, penting untuk m
 
 <EipTag upgrade="glamsterdam" id={8037} />
 
-- Memastikan bahwa biaya untuk membuat akun baru atau kontrak pintar secara akurat mencerminkan beban jangka panjang yang mereka berikan pada basis data Ethereum
-- Menetapkan **biaya per bita state (CPSB)** tetap yang menargetkan tingkat pertumbuhan yang aman dan dapat diprediksi sebesar 120 GiB/tahun, memastikan perangkat keras fisik standar dapat terus menjalankan jaringan
-- Memisahkan akuntansi untuk biaya spesifik ini ke reservoir baru, menghapus batas transaksi lama dan memungkinkan pengembang untuk menyebarkan aplikasi yang lebih besar dan lebih kompleks
+- Memastikan bahwa biaya untuk membuat akun baru atau kontrak pintar secara akurat mencerminkan beban jangka panjang yang mereka tempatkan pada basis data Ethereum
+- Menetapkan **biaya per bita state (CPSB)** tetap menggunakan model yang menargetkan pertumbuhan state sebesar 120 GiB per tahun pada batas gas blok 150 juta dan penggunaan yang diharapkan
+- Mengukur pembuatan state secara terpisah dari eksekusi dalam satu batas gas transaksi
 
-Menambahkan akun, token, dan [kontrak pintar](/glossary/#smart-contract) baru menciptakan data permanen (dikenal sebagai "state") yang harus disimpan tanpa batas waktu oleh setiap komputer yang menjalankan jaringan. Biaya saat ini untuk menambahkan atau membaca data ini tidak konsisten dan belum tentu mencerminkan beban penyimpanan jangka panjang yang sebenarnya pada perangkat keras jaringan.
+Menambahkan akun, token, dan [kontrak pintar](/glossary/#smart-contract) baru menciptakan data permanen (dikenal sebagai "state") yang harus disimpan tanpa batas waktu oleh setiap komputer yang menjalankan jaringan. Biaya saat ini untuk menambahkan atau membaca data ini tidak konsisten dan belum tentu mencerminkan beban penyimpanan jangka panjang yang sebenarnya yang mereka tempatkan pada perangkat keras jaringan.
 
-Beberapa tindakan yang menciptakan state di Ethereum, seperti membuat akun baru atau menyebarkan kontrak pintar yang besar, memiliki biaya yang relatif rendah dibandingkan dengan ruang penyimpanan permanen yang mereka gunakan pada node jaringan, misalnya, penyebaran kontrak secara signifikan lebih murah per bita daripada membuat slot penyimpanan.
+Beberapa tindakan yang membuat state di Ethereum, seperti membuat akun baru atau menyebarkan kontrak pintar yang besar, memiliki biaya yang relatif rendah dibandingkan dengan ruang penyimpanan permanen yang mereka gunakan di node jaringan, misalnya, penyebaran kontrak secara signifikan lebih murah per bita daripada membuat slot penyimpanan.
 
-Tanpa penyesuaian, pertumbuhan state Ethereum akan menjadi tidak berkelanjutan seiring dengan penskalaan jaringan menuju batas dasar batas gas 200 juta yang dimungkinkan oleh Glamsterdam (dengan pengembang saat ini menguji pada batas gas blok referensi 150 juta untuk memperoleh penetapan harga state yang akurat).
+Saat Ethereum menaikkan batas gas blok, pembuatan state yang dihargai terlalu rendah dapat menyebabkan basis data tumbuh lebih cepat daripada yang dapat diimbangi oleh operator node.
 
-**Peningkatan biaya gas pembuatan state (atau EIP-8037)** menyelaraskan biaya dengan mengaitkannya pada ukuran sebenarnya dari data yang dibuat, memperbarui biaya sehingga proporsional dengan jumlah data permanen yang dibuat atau diakses oleh suatu operasi.
+**Peningkatan biaya gas pembuatan state (EIP-8037)** membuat biaya pembuatan data permanen lebih mencerminkan seberapa banyak data yang ditambahkan oleh suatu operasi. Target pertumbuhan yang dimodelkan bukanlah batas penyimpanan atau prediksi untuk setiap batas gas. Batas 200 juta yang diumumkan untuk Hoodi adalah pengaturan testnet, bukan minimum Mainnet. Setelah meninjau bagaimana penetapan harga ulang memengaruhi kontrak yang ada, pengembang inti memutuskan untuk melanjutkan tanpa mengubah aturan protokol.
 
-EIP-8037 juga memperkenalkan model reservoir untuk mengelola biaya ini agar lebih dapat diprediksi; biaya gas state ditarik dari `state_gas_reservoir` terlebih dahulu, dan opcode `GAS` hanya mengembalikan `gas_left`, mencegah bingkai eksekusi salah menghitung gas yang tersedia. Untuk mendukung hal ini, tugas latar belakang yang penting diberikan jatah bahan bakar ekstra yang langsung masuk ke cadangan khusus ini, memastikan operasi jaringan yang kritis tidak akan gagal hanya karena menyimpan data permanen memerlukan lebih banyak sumber daya.
-
-Sebelum EIP-8037, baik pekerjaan komputasi (pemrosesan aktif) maupun penyimpanan data permanen (menyimpan kontrak pintar ke basis data jaringan) berbagi batas gas yang sama. Model reservoir membagi akuntansi: batas gas untuk pekerjaan komputasi transaksi yang sebenarnya (pemrosesan) dan untuk penyimpanan data jangka panjang (gas state). Memisahkan keduanya membantu mencegah ukuran data aplikasi yang sangat besar membatasi batas gas; selama pengembang menyediakan dana yang cukup untuk mengisi reservoir untuk penyimpanan data, mereka dapat menyebarkan kontrak pintar yang jauh lebih besar dan lebih kompleks.
+Sebuah transaksi masih memiliki satu batas gas. EIP-8037 memperhitungkan eksekusi dan state baru secara terpisah: pembuatan state mengambil terlebih dahulu dari porsi gas transaksi yang dicadangkan, sementara eksekusi memiliki batasnya sendiri. Peningkatan ukuran kontrak maksimum berasal dari [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), bukan dari cadangan gas.
 
 Menetapkan harga penyimpanan data secara lebih akurat dan dapat diprediksi akan membantu Ethereum meningkatkan kecepatan dan kapasitasnya secara aman tanpa membengkakkan basis data. Keberlanjutan ini akan memungkinkan operator node untuk terus menggunakan perangkat keras yang (relatif) terjangkau selama bertahun-tahun yang akan datang, menjaga staking di rumah tetap dapat diakses untuk mempertahankan desentralisasi jaringan.
 
@@ -283,7 +281,7 @@ Untuk mempertahankan sinkronisasi dengan jaringan Ethereum pasca-peningkatan, op
 
 ### Sebagai staker, apa yang perlu saya lakukan untuk peningkatan Glamsterdam? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Seperti halnya setiap peningkatan jaringan, pastikan untuk memperbarui klien Anda ke versi terbaru yang ditandai dengan dukungan Glamsterdam. Ikuti pembaruan di milis dan [Pengumuman Protokol di Blog EF](https://blog.ethereum.org/category/protocol) untuk mendapatkan informasi tentang rilis.
+Jika Anda melakukan staking di Hoodi, perbarui klien eksekusi dan konsensus Anda sebelum aktivasi. Gunakan [rilis yang kompatibel dengan Hoodi dan panduan operator](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Pengumuman testnet ini tidak memerlukan tindakan apa pun dari staker Mainnet. Ikuti [Pengumuman Protokol di Blog EF](https://blog.ethereum.org/category/protocol) untuk pengumuman Mainnet yang terpisah.
 
 Untuk memvalidasi penyiapan Anda sebelum Glamsterdam diaktifkan di Mainnet, Anda dapat menjalankan validator di testnet. Percabangan testnet juga diumumkan di milis dan blog.
 
@@ -299,16 +297,18 @@ Dalam jangka panjang, Glamsterdam memperkenalkan Daftar Akses Tingkat Blok (BAL)
 
 ### Apakah akan ada perubahan pada kontrak pintar saya yang ada pasca-Glamsterdam? {#will-my-smart-contracts-change}
 
-Kontrak yang ada akan terus berfungsi normal setelah Glamsterdam. Pengembang kemungkinan akan mendapatkan beberapa alat baru dan harus meninjau penggunaan gas mereka:
+Glamsterdam mengubah biaya gas untuk beberapa operasi. Kontrak dan alat yang bergantung pada tunjangan gas tetap, batas yang di-hardcode, atau asumsi tentang sisa gas mungkin memerlukan perubahan. Uji jalur kritis dan estimasi gas di Sepolia atau di Hoodi setelah aktivasi. [Panduan dampak penetapan harga ulang Glamsterdam](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) menjelaskan apa saja yang perlu diperiksa.
 
-- Tingkatkan ukuran kontrak maksimum (atau EIP-7954) memungkinkan pengembang untuk menyebarkan aplikasi yang lebih besar, menaikkan batas ukuran kontrak maksimum dari sekitar 24KiB menjadi 64KiB.
-- Prapenerapan pabrik deterministik (atau EIP-7997) memperkenalkan kontrak pabrik bawaan yang universal. Hal ini memungkinkan pengembang untuk menyebarkan aplikasi dan dompet kontrak pintar mereka ke alamat yang sama persis di semua rantai EVM yang berpartisipasi.
-- Jika aplikasi Anda mengandalkan pelacakan kompleks untuk menemukan transfer ETH, transfer dan pembakaran ETH memancarkan log (atau EIP-7708) akan memungkinkan Anda untuk beralih menggunakan Log untuk akuntansi yang lebih sederhana dan andal.
+Peningkatan ini juga mencakup perubahan untuk pengembang kontrak:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) menaikkan ukuran kode kontrak yang disebarkan maksimum dari 24 KiB menjadi 64 KiB.
+- Prapenyebaran pabrik deterministik (atau EIP-7997) memperkenalkan kontrak pabrik bawaan yang universal. Ini memungkinkan pengembang untuk menyebarkan aplikasi dan dompet kontrak pintar mereka ke alamat yang sama persis di semua rantai EVM yang berpartisipasi.
+- Jika aplikasi Anda bergantung pada pelacakan kompleks untuk menemukan transfer ETH, transfer dan pembakaran ETH memancarkan Log (atau EIP-7708) akan memungkinkan Anda beralih menggunakan Log untuk akuntansi yang lebih sederhana dan andal.
 - Peningkatan biaya gas pembuatan state (atau EIP-8037) dan pembaruan biaya gas akses state (atau EIP-8038) memperkenalkan model keberlanjutan baru yang akan mengubah biaya penyebaran kontrak tertentu, karena membuat akun baru atau penyimpanan permanen akan memiliki biaya tetap standar baru berdasarkan ukuran data yang dibuat.
 
 ### Bagaimana Glamsterdam akan memengaruhi penyimpanan node dan persyaratan perangkat keras? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Beberapa EIP yang sedang dipertimbangkan untuk Glamsterdam mengatasi penurunan kinerja (cliff) dari pertumbuhan state:
+Perubahan Glamsterdam yang dijadwalkan mengatasi pertumbuhan state dan memudahkan node untuk menangani blok yang lebih besar:
 
-- Peningkatan biaya gas pembuatan state (atau EIP-8037) memperkenalkan kerangka kerja biaya tetap (CPSB) untuk menargetkan tingkat pertumbuhan basis data state sebesar 120 GiB/tahun, memastikan perangkat keras fisik standar dapat terus menjalankan jaringan secara efisien.
-- Daftar tanda terima blok parsial eth/70 (atau EIP-7975) memungkinkan node untuk meminta tanda terima blok yang dipaginasi, yang memecah daftar tanda terima blok yang padat data menjadi potongan-potongan yang lebih kecil untuk mencegah mogok dan sinkronisasi seiring dengan penskalaan Ethereum.
+- [EIP-8037](#state-creation-gas-cost-increase) menaikkan biaya penambahan data permanen. Penetapan harganya dimodelkan pada pertumbuhan state sebesar 120 GiB per tahun pada batas gas blok 150 juta dan penggunaan yang diharapkan; pertumbuhan aktual bergantung pada batas gas dan aktivitas jaringan.
+- Daftar tanda terima blok parsial eth/70 (atau EIP-7975) memungkinkan node untuk meminta tanda terima blok yang dipaginasi, yang memecah daftar tanda terima blok yang padat data menjadi potongan-potongan yang lebih kecil untuk mencegah kerusakan dan melakukan sinkronisasi saat Ethereum berskala.
