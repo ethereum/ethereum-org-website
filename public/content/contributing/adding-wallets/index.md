@@ -18,14 +18,12 @@ Wallets are rapidly changing in Ethereum. We've tried to create a fair framework
 
 ### Criteria for inclusion: the must-haves {#the-must-haves}
 
-<!-- When you change these criteria, update the adding-wallets row in .github/workflows/shared/listing-research.md so the listing research bot checks the same rules. -->
-
 - **A security-tested product** - whether through audit, an internal security team, open sourced coded, or some other method, your wallet's security must be reliable. This reduces the risk to our users and shows us that you take security seriously.
 - **A wallet that has been “live” for over six months OR released by a group with a reputable track record** - this is another indication of security. Six months is a good time frame for critical bugs and exploitations to have been found. We ask six months to help filter out forks that are quickly abandoned as projects.
 - **Worked on by an active team** - this helps to ensure quality and that a user will get support for their queries.
 - **Honest and accurate listing information** - it is expected that any suggested listings from projects come with honest and accurate information. Products that falsify listing information, such as declaring your product is “open source” when it is not, will be removed.
 - **Point of contact** - A point of contact for the wallet will greatly help us get accurate information when changes are made. This will keep updating ethereum.org manageable when gathering future information.
-- **Supports Ethereum's current fee market** - your wallet must support dynamic transaction fees for the account and transaction mechanisms it uses, and must not rely exclusively on legacy `gasPrice` transactions. This may be satisfied through EIP-1559 transactions, EIP-7702, or ERC-4337 account abstraction.
+- **Supports Ethereum's current fee market** - your wallet must support dynamic transaction fees for the account and transaction mechanisms it uses on Ethereum Mainnet, and must not rely exclusively on legacy `gasPrice` transactions. This may be satisfied through EIP-1559 transactions, EIP-7702, or ERC-4337 account abstraction.
 - **Good user experience** - While UX is subjective, if several core team members test the product and find it difficult to use, we reserve the right to reject the wallet and will instead provide useful suggestions to improve. This is done to protect our user base that is mostly comprised of beginners.
 - **Ethereum focused** - A wallet must provide a primary Ethereum-focused experience. This means Ethereum (or any L2) is set as the default network, ERC assets are properly supported, and features are aligned with the Ethereum ecosystem. Wallets that prioritize in the UI alternative layer 1s will not be listed. 
 
