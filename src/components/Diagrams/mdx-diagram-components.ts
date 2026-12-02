@@ -27,7 +27,10 @@ import VaultInterfaceDiagram, {
 } from "./TokenVault"
 import TxApplyDiagram from "./TxApply"
 import ValidatorKeysDiagram, { KeyDerivationDiagram } from "./ValidatorKeys"
+import VendingMachineDiagram from "./VendingMachine"
 import VerkleTreeDiagram from "./VerkleTree"
+import WebErasDiagram from "./WebEras"
+import ZkProofGameDiagram from "./ZkProofGame"
 
 /** Every interactive diagram, keyed by its markdown tag; spread into a layout's MDX components. */
 export const mdxDiagramComponents = {
@@ -59,7 +62,10 @@ export const mdxDiagramComponents = {
   VaultDepositDiagram,
   VaultInterfaceDiagram,
   VaultRequestDiagram,
+  VendingMachineDiagram,
   VerkleTreeDiagram,
+  WebErasDiagram,
+  ZkProofGameDiagram,
   ZkRollupDiagram,
   // Each tag also reads as text in the agent-facing markdown.
 } satisfies Record<keyof typeof DIAGRAM_FIGURE_TEXT, unknown>
