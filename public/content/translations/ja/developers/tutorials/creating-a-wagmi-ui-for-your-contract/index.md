@@ -1,15 +1,15 @@
 ---
 title: "コントラクトのユーザーインターフェースの構築"
-description: "TypeScript、React、Vite、Wagmiなどの最新のコンポーネントを使用して、モダンでありながら最小限のユーザーインターフェースについて説明します。また、ウォレットをユーザーインターフェースに接続する方法、スマートコントラクトを呼び出して情報を読み取る方法、スマートコントラクトにトランザクションを送信する方法、スマートコントラクトからのイベントを監視して変更を特定する方法を学びます。"
+description: "TypeScript、React、Vite、Wagmiなどのモダンなコンポーネントを使用して、モダンでありながら最小限のユーザーインターフェースについて説明し、ウォレットをユーザーインターフェースに接続する方法、スマートコントラクトを呼び出して情報を読み取る方法、スマートコントラクトにトランザクションを送信する方法、およびスマートコントラクトからのイベントを監視して変更を特定する方法を学びます。"
 author: "オリ・ポメランツ"
 tags:
-  - "typescript"
-  - "react"
-  - "vite"
-  - "wagmi"
-  - "フロントエンド"
+  - typescript
+  - react
+  - vite
+  - wagmi
+  - フロントエンド
 skill: beginner
-breadcrumb: "WAGMIを使用したUI"
+breadcrumb: "Wagmiを使用したUI"
 published: 2023-11-01
 lang: ja
 sidebarDepth: 3
@@ -17,15 +17,15 @@ sidebarDepth: 3
 
 イーサリアムエコシステムで必要な機能を見つけました。それを実装するためのスマートコントラクトを書き、おそらくオフチェーンで実行される関連コードも書いたことでしょう。これは素晴らしいことです！しかし残念ながら、ユーザーインターフェースがなければユーザーを獲得することはできません。そして、あなたが最後にウェブサイトを書いたのは、人々がダイヤルアップモデムを使用し、JavaScriptがまだ新しかった頃かもしれません。
 
-この記事はそんなあなたのためのものです。プログラミングの知識があり、JavaScriptやHTMLについても少しは知っているものの、ユーザーインターフェースのスキルが錆びついて時代遅れになっていることを前提としています。一緒にシンプルな最新のアプリケーションを見ていき、最近の開発手法を学びましょう。
+この記事はそんなあなたのためのものです。プログラミングの知識があり、JavaScriptやHTMLについても少しは知っているものの、ユーザーインターフェースのスキルが錆びついて時代遅れになっていることを前提としています。最近の開発がどのように行われているかを理解できるように、シンプルなモダンアプリケーションを一緒に見ていきましょう。
 
 ## なぜこれが重要なのか {#why-important}
 
-理論的には、ユーザーに[Etherscan](https://sepolia.etherscan.io/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA#readContract)や[Blockscout](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=read_write_contract)を使ってコントラクトとやり取りしてもらうことも可能です。これは経験豊富なイーサリアムユーザーにとっては素晴らしいことです。しかし、私たちは[さらに10億人の人々](https://blog.ethereum.org/2021/05/07/ethereum-for-the-next-billion)にサービスを提供しようとしています。優れたユーザーエクスペリエンスなしにはこれは実現しませんし、使いやすいユーザーインターフェースはその大きな部分を占めています。
+理論的には、ユーザーに[Etherscan](https://sepolia.etherscan.io/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA#readContract)や[Blockscout](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=read_write_contract)を使ってコントラクトとやり取りしてもらうことも可能です。これは経験豊富なイーサリアムユーザーにとっては素晴らしいことです。しかし、私たちは[さらに10億人の人々](https://blog.ethereum.org/2021/05/07/ethereum-for-the-next-billion)にサービスを提供しようとしています。優れたユーザーエクスペリエンスなしにこれを実現することはできず、使いやすいユーザーインターフェースはその大きな部分を占めています。
 
 ## Greeterアプリケーション {#greeter-app}
 
-最新のUIがどのように機能するかについては多くの理論があり、[それを説明している](https://wagmi.sh/core/getting-started)[優れたサイトがたくさんあります](https://react.dev/learn/thinking-in-react)。それらのサイトが行った素晴らしい仕事を繰り返す代わりに、あなたが実践から学ぶことを好むと仮定し、実際に触って遊べるアプリケーションから始めます。物事を成し遂げるためには依然として理論が必要であり、それについても触れていきます。ソースファイルを一つずつ見ていき、必要になった時点で議論を進めます。
+モダンなUIがどのように機能するかについては多くの理論があり、[それを説明している](https://wagmi.sh/core/getting-started)[優れたサイトがたくさんあります](https://react.dev/learn/thinking-in-react)。それらのサイトが行った素晴らしい仕事を繰り返す代わりに、あなたが実践を通じて学ぶことを好むと仮定し、実際に触って遊べるアプリケーションから始めます。物事を成し遂げるためには依然として理論が必要であり、それについても触れていきます。ソースファイルを一つずつ確認し、出てきたものについてその都度議論していきます。
 
 ### インストール {#installation}
 
@@ -49,6 +49,12 @@ sidebarDepth: 3
 
 5. アプリケーションに表示されたURLにブラウザでアクセスします。ほとんどの場合、それは[http://localhost:5173/](http://localhost:5173/)です。
 
+   リポジトリの`package.json`は各パッケージの`latest`バージョンを要求するため、`npm install`は最新のものを取得します。このチュートリアルは、Wagmi 3.7.9、Viem 2.57.8、React 19.3.1、Vite 8.3.5、およびTypeScript 7.0.2でテストされています（Vite 8にはNode.js 20.19または22.12以降が必要です）。これらのバージョンでは`npm run dev`は機能しますが、`npm run build`（最初に`tsc`を実行します）はリポジトリコードの型エラーを報告します。このチュートリアルのコードにはすでに修正が含まれています。クローンに適用するには、次のようにします。
+
+   - `src/App.tsx`で、`onClick={disconnect}`を`onClick={() => disconnect()}`に変更します。
+   - `src/Greeter.tsx`で、[`Greeter.tsx`のウォークスルー](#greeter-tsx)に示されている変更を行います。`useAccount`を`useConnection`に置き換え、`abitype`から`AddressType`をインポートする代わりに`viem`から`Address`をインポートし、ABIの後に`as const`を追加し、`greeterAddr`、`onLogs`、`greetingChange`、および`simulation.data!.request`に変更を適用します。
+   - `src/wagmi.ts`で、使用されていない`webSocket`と`fallback`のインポートを削除します。
+
 6. HardhatのGreeterを変更したコントラクトのソースコードは、[ブロックチェーンエクスプローラーで](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code)確認できます。
 
 ### ファイルのウォークスルー {#file-walk-through}
@@ -63,9 +69,9 @@ sidebarDepth: 3
 
 #### `src/main.tsx` {#main-tsx}
 
-ファイル拡張子は、これが[型チェック](https://en.wikipedia.org/wiki/Type_system#Type_checking)をサポートするJavaScriptの拡張言語である[TypeScript](https://www.typescriptlang.org/)で書かれた[Reactコンポーネント](https://www.w3schools.com/react/react_components.asp)であることを示しています。TypeScriptはJavaScriptにコンパイルされるため、クライアント側で使用できます。
+ファイル拡張子は、これが[型チェック](https://en.wikipedia.org/wiki/Type_system#Type_checking)をサポートするJavaScriptの拡張である[TypeScript](https://www.typescriptlang.org/)で書かれた[Reactコンポーネント](https://www.w3schools.com/react/react_components.asp)であることを示しています。TypeScriptはJavaScriptにコンパイルされるため、クライアント側で使用できます。
 
-このファイルは、興味がある方のために主に説明されています。通常、このファイルを変更することはなく、[`src/App.tsx`](#app-tsx)とそれがインポートするファイルを変更します。
+このファイルは、興味がある場合のために主に説明されています。通常、このファイルは変更せず、[`src/App.tsx`](#app-tsx)とそれがインポートするファイルを変更します。
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -92,7 +98,7 @@ import { config } from './wagmi.ts'
 const queryClient = new QueryClient()
 ```
 
-[React Queryの](https://tanstack.com/query/latest/docs/framework/react/overview)キャッシュマネージャーの新しいインスタンスを作成します。このオブジェクトには以下が保存されます：
+[React Queryの](https://tanstack.com/query/latest/docs/framework/react/overview)キャッシュマネージャーの新しいインスタンスを作成します。このオブジェクトには以下が保存されます。
 
 - キャッシュされたRPC呼び出し
 - コントラクトの読み取り
@@ -104,7 +110,7 @@ Wagmi v3は内部でReact Queryを使用しているため、キャッシュマ�
 ReactDOM.createRoot(document.getElementById('root')!).render(
 ```
 
-ルートのReactコンポーネントを作成します。`render`へのパラメーターは、HTMLとJavaScript/TypeScriptの両方を使用する拡張言語である[JSX](https://www.w3schools.com/react/react_jsx.asp)です。ここでの感嘆符は、TypeScriptコンポーネントに対して「`document.getElementById('root')`が`ReactDOM.createRoot`への有効なパラメーターになるかどうかはわからないかもしれないが、心配しないでほしい。私は開発者であり、有効なパラメーターになると伝えているのだから」と伝えています。
+ルートのReactコンポーネントを作成します。`render`へのパラメーターは、HTMLとJavaScript/TypeScriptの両方を使用する拡張言語である[JSX](https://www.w3schools.com/react/react_jsx.asp)です。ここでの感嘆符は、TypeScriptコンポーネントに対して「`document.getElementById('root')`が`ReactDOM.createRoot`への有効なパラメーターになるかどうかはわからないでしょうが、心配しないでください。私が開発者であり、有効なパラメーターになると伝えているのです」と伝えています。
 
 ```tsx
   <React.StrictMode>
@@ -128,7 +134,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <App />
 ```
 
-これで、実際にUIを実装するアプリケーションのコンポーネントを配置できます。コンポーネントの最後にある`/>`は、XML標準に従って、このコンポーネントの内部に定義がないことをReactに伝えます。
+これで、実際にUIを実装するアプリケーションのコンポーネントを持つことができます。コンポーネントの最後にある`/>`は、XML標準に従って、このコンポーネントの内部に定義がないことをReactに伝えます。
 
 ```tsx
       </QueryClientProvider>
@@ -137,7 +143,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 )
 ```
 
-もちろん、他のコンポーネントも閉じる必要があります。
+もちろん、他のコンポーネントを閉じる必要があります。
 
 #### `src/App.tsx` {#app-tsx}
 
@@ -165,7 +171,7 @@ SepoliaのチェーンIDです。
 function App() {
 ```
 
-これはReactコンポーネントを作成する標準的な方法です。レンダリングが必要になるたびに呼び出される関数を定義します。この関数には通常、TypeScriptまたはJavaScriptのコードが含まれ、その後にJSXコードを返す`return`文が続きます。
+これはReactコンポーネントを作成する標準的な方法です。レンダリングが必要になるたびに呼び出される関数を定義します。この関数には通常、TypeScriptまたはJavaScriptのコードが含まれ、その後にJSXコードを返す`return`ステートメントが続きます。
 
 ```tsx
   const connection = useConnection()
@@ -173,7 +179,7 @@ function App() {
 
 [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)を使用して、アドレスや`chainId`など、現在の接続に関連する情報を取得します。
 
-慣例として、Reactでは`use...`と呼ばれる関数は[フック](https://www.w3schools.com/react/react_hooks.asp)です。これらの関数は、コンポーネントにデータを返すだけでなく、そのデータが変更されたときにコンポーネントが再レンダリングされる（コンポーネント関数が再度実行され、その出力がHTML内の以前の出力を置き換える）ことを保証します。
+慣例として、Reactでは`use...`と呼ばれる関数は[フック](https://www.w3schools.com/react/react_hooks.asp)です。これらの関数はコンポーネントにデータを返すだけでなく、そのデータが変更されたときにコンポーネントが再レンダリングされる（コンポーネント関数が再度実行され、その出力がHTML内の前の出力を置き換える）ことを保証します。
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -213,7 +219,7 @@ Reactフックの[`useEffect`](https://react.dev/reference/react/useEffect)を�
   }, [connection.status, connection.chainId])
 ```
 
-接続ステータスまたは接続のchainIdのいずれかが変更されるたびに、関数を再実行します。
+接続状態または接続のchainIdのいずれかが変更されるたびに、関数を再実行します。
 
 ```tsx
   return (
@@ -230,8 +236,7 @@ ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返�
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
 現在の接続に関する情報を提供します。JSX内では、`{<expression>}`は式をJavaScriptとして評価することを意味します。
@@ -240,7 +245,7 @@ ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返�
       {connection.status === 'connected' && (
 ```
 
-`{<condition> && <value>}`という構文は、「条件が`true`の場合は値として評価し、そうでない場合は`false`として評価する」ことを意味します。
+構文`{<condition> && <value>}`は、「条件が`true`の場合は値として評価し、そうでない場合は`false`として評価する」ことを意味します。
 
 これは、JSX内にif文を記述する標準的な方法です。
 
@@ -250,20 +255,19 @@ ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返�
           <hr />
 ```
 
-JSXは、HTMLよりも厳密なXML標準に従います。タグに対応する終了タグがない場合は、終了させるために末尾にスラッシュ（`/`）を付ける_必要があります_。
+JSXはHTMLよりも厳密なXML標準に従います。タグに対応する終了タグがない場合は、終了させるために最後にスラッシュ（`/`）を付ける_必要があります_。
 
-ここには、そのようなタグが2つあります。`<Greeter />`（実際にコントラクトと通信するHTMLコードが含まれています）と、[水平線を表す`<hr />`](https://www.w3schools.com/tags/tag_hr.asp)です。
+ここにはそのようなタグが2つあります。`<Greeter />`（実際にコントラクトと通信するHTMLコードが含まれています）と、[水平線用の`<hr />`](https://www.w3schools.com/tags/tag_hr.asp)です。
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-ユーザーがこのボタンをクリックした場合は、`disconnect`関数を呼び出します。
+ユーザーがこのボタンをクリックした場合は、`disconnect`関数を呼び出します。これをアロー関数でラップしているのは、そうしないと`onClick`がクリックイベントをパラメーターとして`disconnect`に渡してしまうためです。
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -277,14 +281,14 @@ JSXは、HTMLよりも厳密なXML標準に従います。タグに対応する�
           {connectors.map((connector) => (
 ```
 
-`connectors`には、コネクタのリストがあります。[`map`](https://www.w3schools.com/jsref/jsref_map.asp)を使用して、これを表示するJSXボタンのリストに変換します。
+`connectors`にはコネクタのリストがあります。[`map`](https://www.w3schools.com/jsref/jsref_map.asp)を使用して、これを表示用のJSXボタンのリストに変換します。
 
 ```tsx
             <button
               key={connector.uid}
 ```
 
-JSXでは、「兄弟」タグ（同じ親から派生するタグ）が異なる識別子を持つ必要があります。
+JSXでは、「兄弟」タグ（同じ親から派生したタグ）が異なる識別子を持つ必要があります。
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -300,18 +304,17 @@ JSXでは、「兄弟」タグ（同じ親から派生するタグ）が異な�
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-追加情報を提供します。`<variable>?.<field>`という式の構文は、変数が定義されている場合はそのフィールドとして評価するようにJavaScriptに指示します。変数が定義されていない場合、この式は`undefined`として評価されます。
+追加情報を提供します。式構文`<variable>?.<field>`は、変数が定義されている場合はそのフィールドとして評価するようにJavaScriptに指示します。変数が定義されていない場合、この式は`undefined`として評価されます。
 
-`error.message`という式は、エラーがない場合に例外を発生させます。`error?.message`を使用すると、この問題を回避できます。
+式`error.message`は、エラーがない場合に例外を発生させます。`error?.message`を使用することで、この問題を回避できます。
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-このファイルには、UI機能の大部分が含まれています。通常は複数のファイルに分かれる定義が含まれていますが、これはチュートリアルであるため、プログラムはパフォーマンスやメンテナンスのしやすさよりも、初めて理解しやすいように最適化されています。
+このファイルには、UI機能の大部分が含まれています。通常は複数のファイルに分割される定義が含まれていますが、これはチュートリアルであるため、プログラムはパフォーマンスやメンテナンスのしやすさよりも、初めてでも理解しやすいように最適化されています。
 
 ```tsx
 import {
@@ -319,7 +322,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -330,10 +333,10 @@ import {  useChainId,
 これらのライブラリ関数を使用します。繰り返しになりますが、これらは使用される箇所で後述します。
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[`abitype`ライブラリ](https://abitype.dev/)は、[`AddressType`](https://abitype.dev/config#addresstype)など、さまざまなイーサリアムのデータ型のTypeScript定義を提供します。
+[Viemライブラリ](https://viem.sh/)は、[`Address`](https://viem.sh/docs/glossary/types#address)など、さまざまなイーサリアムのデータ型に対するTypeScriptの定義を提供します。
 
 ```tsx
 let greeterABI = [
@@ -350,11 +353,11 @@ let greeterABI = [
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScriptは静的型付け言語です。この定義を使用して、`Greeter`コントラクトが異なるチェーンにデプロイされているアドレスを指定します。キーは数値（chainId）であり、値は`AddressType`（アドレス）です。
+TypeScriptは静的型付け言語です。この定義を使用して、`Greeter`コントラクトが異なるチェーンにデプロイされているアドレスを指定します。キーは数値（chainId）で、値は`Address`です。
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -367,7 +370,7 @@ const contractAddrs : AddressPerBlockchainType = {
 
 ##### `Timer`コンポーネント {#timer-component}
 
-`Timer`コンポーネントは、指定された時間からの経過秒数を表示します。これはユーザビリティの観点から重要です。ユーザーが何かアクションを起こしたとき、即座の反応を期待します。ブロックチェーンでは、トランザクションがブロックに配置されるまで何も起こらないため、これは多くの場合不可能です。1つの解決策は、ユーザーがアクションを実行してからどれくらいの時間が経過したかを表示し、ユーザーが必要な時間が妥当かどうかを判断できるようにすることです。
+`Timer`コンポーネントは、指定された時間からの経過秒数を表示します。これはユーザビリティの観点から重要です。ユーザーは何かアクションを起こしたとき、即座の反応を期待します。ブロックチェーンでは、トランザクションがブロックに配置されるまで何も起こらないため、これは多くの場合不可能です。1つの解決策は、ユーザーがアクションを実行してからの経過時間を表示し、ユーザーが必要な時間が妥当かどうかを判断できるようにすることです。
 
 ```tsx
 type TimerProps = {
@@ -382,7 +385,7 @@ const Timer = ({ lastUpdate }: TimerProps) => {
   const [_, setNow] = useState(new Date())
 ```
 
-コンポーネントが正しく機能するためには、状態（コンポーネントに結び付けられた変数）を持ち、それを更新する必要があります。しかし、それを読み取る必要は決してないため、わざわざ変数にする必要はありません。
+コンポーネントが正しく機能するためには、状態（コンポーネントに結び付けられた変数）を持ち、それを更新する必要があります。しかし、それを読み取る必要はないため、わざわざ変数にする必要はありません。
 
 ```tsx
   useEffect(() => {
@@ -404,7 +407,7 @@ const Timer = ({ lastUpdate }: TimerProps) => {
 }
 ```
 
-最後の更新からの秒数を計算して返します。
+最後の更新からの経過秒数を計算して返します。
 
 ##### `Greeter`コンポーネント {#greeter-component}
 
@@ -416,16 +419,16 @@ const Greeter = () => {
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-[Wagmi](https://wagmi.sh/)が提供する、使用しているチェーンとアカウントに関する情報です。これはフック（`use...`）であるため、この情報が変更されるたびにコンポーネントが再レンダリングされます。
+[Wagmi](https://wagmi.sh/)（[`useChainId`](https://wagmi.sh/react/api/hooks/useChainId)および[`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)）によって提供される、使用しているチェーンとアカウントに関する情報です。これはフック（`use...`）であるため、この情報が変更されるたびにコンポーネントが再レンダリングされます。
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Greeterコントラクトのアドレスです。チェーン情報がない場合、またはそのコントラクトがないチェーンにいる場合は`undefined`になります。
+Greeterコントラクトのアドレスです。そのコントラクトがないチェーンにいる場合は`undefined`になります。
 
 ```tsx
   const readResults = useReadContract({
@@ -463,7 +466,7 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-ユーザーは自分のアクションが即座に効果を発揮することを見たいと思っています。しかし、ブロックチェーンではそうはいきません。これらの状態変数を使用すると、少なくともユーザーに何かを表示して、アクションが進行中であることを知らせることができます。
+ユーザーは自分のアクションが即座に効果を発揮することを確認したいと考えます。しかし、ブロックチェーン上ではそうはいきません。これらの状態変数を使用することで、少なくともユーザーに何かを表示し、アクションが進行中であることを知らせることができます。
 
 ```tsx
   useEffect(() => {
@@ -490,19 +493,21 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
     enabled: !!greeterAddr,
 ```
 
-`!!<value>`は、値が`false`であるか、`undefined`、`0`、空の文字列など、偽として評価される値である場合、式全体が`false`になることを意味します。その他の値の場合は`true`になります。これは値をブール値に変換する方法です。なぜなら、`greeterAddr`がない場合はイベントをリッスンしたくないからです。
+`!!<value>`は、値が`false`であるか、`undefined`、`0`、空の文字列など、偽として評価される値である場合、式全体が`false`になることを意味します。それ以外の値の場合は`true`になります。これは値をブール値に変換する方法です。なぜなら、`greeterAddr`がない場合はイベントをリッスンしたくないからです。
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-ログが表示された場合（新しいイベントが表示された場合に発生します）、挨拶が変更されたことを意味します。その場合、`currentGreeting`と`lastSetterAddress`を新しい値に更新できます。また、ステータス表示も更新したいと考えます。
+ログが表示された場合（新しいイベントが表示された場合に発生します）、それは挨拶が変更されたことを意味します。その場合、`currentGreeting`と`lastSetterAddress`を新しい値に更新できます。また、ステータス表示も更新したいと考えます。
+
+ABIが`as const`として宣言されているため、Wagmiはイベントフィールドの型を認識しています。また、ログにそれらが含まれていない可能性があることも認識しているため、それらの型は`string | undefined`になります。`??`演算子（[Null合体演算子](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)）は、`undefined`を空の文字列に置き換えます。
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -511,23 +516,23 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
   }
 ```
 
-ステータスを更新するときに、2つのことを行いたいと考えます。
+ステータスを更新する際には、次の2つのことを行います。
 
 1. ステータス文字列（`status`）を更新する
-2. 最後のステータス更新時刻（`statusTime`）を現在に更新する。
+2. 最後のステータス更新時刻（`statusTime`）を現在時刻に更新する
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-これは、新しい挨拶の入力フィールドの変更に対するイベントハンドラーです。`evt`パラメーターの型を指定することもできますが、TypeScriptは型の指定がオプションの言語です。この関数はHTMLイベントハンドラーで1回だけ呼び出されるため、必要ないと思います。
+これは、新しい挨拶の入力フィールドの変更に対するイベントハンドラーです。`evt`パラメーターは、`<input>`要素からの[変更イベント](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable)です。プロジェクトの`tsconfig.json`は厳格モードを有効にしているため、TypeScriptは型を指定することを要求します。
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-コントラクトに書き込むための関数です。[`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts)に似ていますが、より優れたステータス更新を可能にします。
+[`useWriteContract`フック](https://wagmi.sh/react/api/hooks/useWriteContract)からの、コントラクトに書き込むための関数です。`writeContract`とは異なり、`writeContractAsync`はプロミスを返すため、それを`await`して、トランザクションが送信されたときにステータスを更新できます。（Wagmi 3では、同じ関数が`mutateAsync`としても利用可能です。）
 
 ```tsx
   const simulation = useSimulateContract({
@@ -539,17 +544,17 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
   })
 ```
 
-クライアントの観点からブロックチェーンのトランザクションを送信するプロセスは次のとおりです。
+クライアントの視点から見た、ブロックチェーントランザクションを送信するプロセスは次のとおりです。
 
-1. [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas)を使用して、ブロックチェーン内のノードにトランザクションを送信します。
+1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas)を使用して、ブロックチェーン内のノードにトランザクションを送信します。
 2. ノードからの応答を待ちます。
-3. 応答を受信したら、ウォレットを通じてトランザクションに署名するようにユーザーに求めます。ユーザーは署名する前にトランザクションのガス代を提示されるため、このステップはノードの応答を受信した後に実行する_必要があります_。
-4. ユーザーの承認を待ちます。
-5. 今度は[`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction)を使用して、トランザクションを再度送信します。
+3. 応答を受信したら、ウォレットを通じてトランザクションに署名するようにユーザーに求めます。ユーザーは署名する前にトランザクションのガスコストを表示されるため、このステップはノードの応答を受信した後に実行する_必要があります_。
+4. ユーザーが承認するのを待ちます。
+5. 今度は[`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction)を使用して、トランザクションを再度送信します。
 
-ステップ2は知覚できるほどの時間がかかる可能性が高く、その間、ユーザーは自分のコマンドがユーザーインターフェースに受信されたかどうか、なぜまだトランザクションへの署名を求められないのか疑問に思うかもしれません。これは貧弱なユーザーエクスペリエンス（UX）を生み出します。
+ステップ2は知覚できるほどの時間がかかる可能性が高く、その間、ユーザーは自分のコマンドがユーザーインターフェースに受信されたのか、なぜまだトランザクションへの署名を求められないのかと疑問に思うかもしれません。これは貧弱なユーザーエクスペリエンス（UX）を生み出します。
 
-1つの解決策は、パラメーターが変更されるたびに`eth_estimateGas`を送信することです。そうすれば、ユーザーが実際にトランザクションを送信したいとき（この場合は**Update greeting**を押すことによって）、ガス代がわかっており、ユーザーはすぐにウォレットページを見ることができます。
+1つの解決策は、パラメーターが変更されるたびに`eth_estimateGas`を送信することです。そうすれば、ユーザーが実際にトランザクションを送信したいとき（この場合は**Update greeting**を押すことによって）、ガスコストはすでにわかっており、ユーザーはすぐにウォレットページを見ることができます。
 
 ```tsx
   return (
@@ -573,7 +578,7 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
       )}
 ```
 
-最後に挨拶を設定した人がわかっている場合は、その情報を表示します。`Greeter`はこの情報を追跡しておらず、`SetGreeting`イベントを遡って探したくないため、実行中に挨拶が変更された場合にのみ取得します。
+最後に挨拶を設定した人がわかっている場合は、その情報を表示します。`Greeter`はこの情報を追跡しておらず、`SetGreeting`イベントを遡って探したくはないため、実行中に挨拶が変更された場合にのみ取得します。
 
 ```tsx
       <hr />      
@@ -587,13 +592,13 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
 これは、ユーザーが新しい挨拶を設定できる入力テキストフィールドです。ユーザーがキーを押すたびに、`greetingChange`を呼び出し、それが`setNewGreeting`を呼び出します。`setNewGreeting`は`useState`から来ているため、`Greeter`コンポーネントが再レンダリングされます。これは次のことを意味します。
 
 - 新しい挨拶の値を保持するために`value`を指定する必要があります。そうしないと、デフォルトの空の文字列に戻ってしまうからです。
-- `simulation`も`newGreeting`が変更されるたびに更新されます。つまり、正しい挨拶でシミュレーションを取得できます。ガス代はコールデータのサイズに依存し、コールデータのサイズは文字列の長さに依存するため、これは関連する可能性があります。
+- `simulation`も`newGreeting`が変更されるたびに更新されます。つまり、正しい挨拶でシミュレーションを取得できるということです。ガスコストはコールデータのサイズに依存し、コールデータのサイズは文字列の長さに依存するため、これは関連性がある可能性があります。
 
 ```tsx
       <button disabled={!simulation.data}
 ```
 
-トランザクションを送信するために必要な情報が得られた場合にのみ、ボタンを有効にします。
+トランザクションを送信するために必要な情報が揃った場合にのみ、ボタンを有効にします。
 
 ```tsx
         onClick={async () => {
@@ -603,7 +608,7 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
 ステータスを更新します。この時点で、ユーザーはウォレットで確認する必要があります。
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -611,6 +616,8 @@ Reactの[`useState`フック](https://www.w3schools.com/react/react_usestate.asp
       </button>
 
 ```
+
+ボタンは`simulation.data`が存在する場合にのみ有効になりますが、TypeScriptはそれを知ることができません。感嘆符は、ここで`simulation.data`が定義されていることをTypeScriptに伝えます。
 
 `writeContractAsync`は、トランザクションが実際に送信された後にのみ戻ります。これにより、トランザクションがブロックチェーンに含まれるのをどれくらい待っているかをユーザーに示すことができます。
 
@@ -635,7 +642,7 @@ export {Greeter}
 最後に、Wagmiに関連するさまざまな定義が`src/wagmi.ts`にあります。そのほとんどは変更する必要のないボイラープレートであるため、ここではすべてを説明するつもりはありません。
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -701,7 +708,7 @@ Viemに付属しているデフォルトのHTTPエンドポイントで十分で
           })
           ```
 
-    C. `createConfig`呼び出しに新しいチェーンを追加します。
+    C. 新しいチェーンを`createConfig`呼び出しに追加します。
 
           ```ts
           export const config = createConfig({
@@ -717,7 +724,7 @@ Viemに付属しているデフォルトのHTTPエンドポイントで十分で
           })
           ```
 
-2.  `src/App.tsx`を編集して、Sepoliaへの自動切り替えをコメントアウトします。本番システムでは、おそらくサポートする各ブロックチェーンへのリンクを持つボタンを表示するでしょう。
+2.  `src/App.tsx`を編集して、Sepoliaへの自動切り替えをコメントアウトします。本番システムでは、おそらくサポートしている各ブロックチェーンへのリンクを持つボタンを表示するでしょう。
 
     ```ts
     /*
@@ -739,7 +746,7 @@ Viemに付属しているデフォルトのHTTPエンドポイントで十分で
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
@@ -747,11 +754,11 @@ Viemに付属しているデフォルトのHTTPエンドポイントで十分で
 
     A. [ChainList](https://chainlist.org/chain/11155420?testnets=true)にアクセスし、表の右側にあるボタンのいずれかをクリックして、チェーンをウォレットに追加します。
 
-    B. アプリケーションで、**Disconnect**（切断）してから再接続して、ブロックチェーンを変更します。これを処理するより良い方法はありますが、それにはアプリケーションの変更が必要になります。
+    B. アプリケーションで、**Disconnect**（切断）してから再接続し、ブロックチェーンを変更します。これを処理するより良い方法はありますが、それにはアプリケーションの変更が必要になります。
 
 ## まとめ {#conclusion}
 
-もちろん、あなたは`Greeter`のユーザーインターフェースを提供することにはあまり関心がないでしょう。あなた自身のコントラクトのためのユーザーインターフェースを作成したいはずです。独自のアプリケーションを作成するには、次の手順を実行します。
+もちろん、あなたは`Greeter`のユーザーインターフェースを提供することにはあまり関心がないでしょう。あなたは自分自身のコントラクトのためのユーザーインターフェースを作成したいはずです。独自のアプリケーションを作成するには、次の手順を実行します。
 
 1. Wagmiアプリケーションを作成するように指定します。
 
@@ -769,4 +776,4 @@ Viemに付属しているデフォルトのHTTPエンドポイントで十分で
 
 さあ、あなたのコントラクトを世界中で使えるようにしましょう。
 
-[私の他の作品はこちらをご覧ください](https://cryptodocguy.pro/)。
+[私の他の作品についてはこちらをご覧ください](https://cryptodocguy.pro/)。
