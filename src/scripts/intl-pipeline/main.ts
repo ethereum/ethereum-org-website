@@ -83,6 +83,7 @@ import {
 import {
   config,
   getExcludedReason,
+  getUserExcludedReason,
   GLOSSARY_API_URL,
   normalizeTargetPath,
   validateTargetPath,
@@ -1128,7 +1129,7 @@ async function main() {
   }
 
   for (const excluded of config.excludePaths) {
-    if (!expandedPaths.some((fp) => getExcludedReason(fp, [excluded])))
+    if (!expandedPaths.some((fp) => getUserExcludedReason(fp, [excluded])))
       log(`exclude_path "${excluded}" matches no target file`, "warn")
   }
 

@@ -15,7 +15,10 @@ import {
   getLlmSectionIds,
   pipeline,
 } from "@/scripts/intl-pipeline"
-import { getExcludedReason } from "@/scripts/intl-pipeline/config"
+import {
+  getExcludedReason,
+  getUserExcludedReason,
+} from "@/scripts/intl-pipeline/config"
 import { _testOnly } from "@/scripts/intl-pipeline/intl-sanitizer"
 import {
   englishSubset,
@@ -388,6 +391,14 @@ test.describe("gateWithRerequest", () => {
 })
 
 test.describe("exclude_path", () => {
+  test("built-in exclusions never count as a user exclude matching", () => {
+    expect(
+      getUserExcludedReason("public/content/cookie-policy/index.md", [
+        "developers/tutorialz",
+      ])
+    ).toBeNull()
+  })
+
   test("a trailing slash on a directory still excludes it", () => {
     expect(
       getExcludedReason("public/content/developers/tutorials/x/index.md", [

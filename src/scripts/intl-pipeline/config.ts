@@ -231,7 +231,14 @@ export function getExcludedReason(
   for (const excluded of DO_NOT_TRANSLATE_PATHS) {
     if (targetPath.includes(excluded)) return excluded
   }
-  // `exclude_path` was parsed and logged but never consulted
+  return getUserExcludedReason(targetPath, userExcludes)
+}
+
+/** The `exclude_path` entry covering `targetPath`, or null. */
+export function getUserExcludedReason(
+  targetPath: string,
+  userExcludes = excludePaths
+): string | null {
   for (const e of userExcludes) {
     const p = normalizeTargetPath(e).replace(/\/+$/, "")
     if (targetPath === p || targetPath.startsWith(`${p}/`)) return p
