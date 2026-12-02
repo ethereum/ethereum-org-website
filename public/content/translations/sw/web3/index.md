@@ -1,55 +1,55 @@
 ---
 title: Utangulizi wa Web3
-metaTitle: What is web3 and why is it important?
-description: "Utangulizi wa Web3—mabadiliko yanayofuata ya Wavuti wa Ulimwenguni Pote—na kwa nini ni muhimu."
+metaTitle: Web3 ni nini na kwa nini ni muhimu?
+description: "Utangulizi wa Web3—mabadiliko yanayofuata ya Wavuti ya Ulimwenguni Pote (World Wide Web)—na kwa nini ni muhimu."
 lang: sw
 ---
 
-Uwekaji kati umesaidia kuingiza mabilioni ya watu kwenye Wavuti wa Ulimwenguni Pote na kuunda miundombinu thabiti na imara ambayo inaishi. Wakati huo huo, mashirika machache yaliyowekwa kati yana nguvu kwenye sehemu kubwa za Wavuti wa Ulimwenguni Pote, yakiamua kwa upande mmoja nini kinapaswa na kisichopaswa kuruhusiwa.
+Uwekaji kati umesaidia kuingiza mabilioni ya watu kwenye Wavuti ya Ulimwenguni Pote (World Wide Web) na kuunda miundombinu thabiti na imara inayoitegemea. Wakati huo huo, mashirika machache yaliyowekwa kati yana udhibiti mkubwa wa sehemu kubwa za Wavuti ya Ulimwenguni Pote, yakiamua kwa upande mmoja kile kinachopaswa na kisichopaswa kuruhusiwa.
 
-Web3 ndilo jibu la mtanziko huu. Badala ya Wavuti kuhodhiwa na kampuni kubwa za teknolojia, Web3 inakumbatia ugatuzi na inajengwa, kuendeshwa, na kumilikiwa na watumiaji wake. Web3 inaweka nguvu mikononi mwa watu binafsi badala ya mashirika.
-Kabla ya kuzungumza kuhusu Web3, hebu tuchunguze jinsi tulivyofika hapa.
+Web3 ndilo jibu la utata huu. Badala ya Wavuti kuhodhiwa na kampuni kubwa za teknolojia, Web3 inakumbatia ugatuzi na inajengwa, kuendeshwa, na kumilikiwa na watumiaji wake. Web3 inaweka nguvu mikononi mwa watu binafsi badala ya mashirika.
+Kabla hatujazungumzia Web3, hebu tuchunguze jinsi tulivyofika hapa.
 
 <Divider />
 
-## Wavuti wa mapema {#early-internet}
+## Wavuti ya awali {#early-internet}
 
-Watu wengi hufikiria Wavuti kama nguzo inayoendelea ya maisha ya kisasa—iligunduliwa na imekuwepo tangu wakati huo. Hata hivyo, Wavuti ambao wengi wetu tunaujua leo ni tofauti kabisa na ulivyofikiriwa awali. Ili kuelewa hili vizuri zaidi, inasaidia kuvunja historia fupi ya Wavuti katika vipindi visivyo rasmi—Web1 na Web2.
+Watu wengi wanafikiria Wavuti kama nguzo inayoendelea ya maisha ya kisasa—iligunduliwa na imekuwepo tangu wakati huo. Hata hivyo, Wavuti ambayo wengi wetu tunaifahamu leo ni tofauti kabisa na ilivyofikiriwa awali. Ili kuelewa hili vizuri zaidi, inasaidia kugawanya historia fupi ya Wavuti katika vipindi visivyo rasmi—Web1 na Web2.
 
 ### Web1: Kusoma-Tu (1990-2004) {#web1}
 
-Mnamo 1989, huko CERN, Geneva, Tim Berners-Lee alikuwa na shughuli nyingi za kutengeneza itifaki ambazo zingekuwa Wavuti wa Ulimwenguni Pote. Wazo lake? Kuunda itifaki wazi, zilizogatuliwa ambazo ziliruhusu kushiriki habari kutoka mahali popote Duniani.
+Mnamo 1989, huko CERN, Geneva, Tim Berners-Lee alikuwa na shughuli nyingi za kutengeneza itifaki ambazo zingekuwa Wavuti ya Ulimwenguni Pote. Wazo lake? Kuunda itifaki wazi, zilizogatuliwa ambazo ziliruhusu ushiriki wa habari kutoka mahali popote Duniani.
 
-Kuanzishwa kwa kwanza kwa uumbaji wa Berners-Lee, ambao sasa unajulikana kama 'Web1', kulitokea takriban kati ya 1990 hadi 2004. Web1 ilikuwa hasa tovuti tuli zinazomilikiwa na kampuni, na kulikuwa na mwingiliano karibu na sifuri kati ya watumiaji - watu binafsi mara chache walizalisha maudhui - na kusababisha ijulikane kama wavuti wa kusoma-tu.
+Kuanzishwa kwa mara ya kwanza kwa ubunifu wa Berners-Lee, ambao sasa unajulikana kama 'Web1', kulitokea takriban kati ya 1990 hadi 2004. Web1 ilikuwa hasa tovuti tuli zilizomilikiwa na kampuni, na kulikuwa na mwingiliano karibu na sifuri kati ya watumiaji - watu binafsi mara chache walizalisha maudhui - na kusababisha ijulikane kama wavuti ya kusoma-tu.
 
 ### Web2: Kusoma-Kuandika (2004-sasa) {#web2}
 
-Kipindi cha Web2 kilianza mwaka wa 2004 na kuibuka kwa majukwaa ya mitandao ya kijamii. Badala ya kusoma-tu, wavuti ulibadilika na kuwa wa kusoma-kuandika. Badala ya kampuni kutoa maudhui kwa watumiaji, zilianza pia kutoa majukwaa ya kushiriki maudhui yanayozalishwa na watumiaji na kushiriki katika mwingiliano wa mtumiaji kwa mtumiaji. Kadiri watu wengi walivyoingia mtandaoni, kampuni chache za juu zilianza kudhibiti kiasi kisicho na uwiano cha trafiki na thamani inayozalishwa kwenye wavuti. Web2 pia ilizaa mtindo wa mapato unaoendeshwa na matangazo. Ingawa watumiaji wangeweza kuunda maudhui, hawakumiliki au kufaidika na uchumaji wake wa mapato.
+Kipindi cha Web2 kilianza mwaka wa 2004 kwa kuibuka kwa majukwaa ya mitandao ya kijamii. Badala ya kusoma-tu, wavuti ilibadilika na kuwa ya kusoma-kuandika. Badala ya kampuni kutoa maudhui kwa watumiaji, zilianza pia kutoa majukwaa ya kushiriki maudhui yanayozalishwa na watumiaji na kushiriki katika mwingiliano kati ya mtumiaji na mtumiaji. Kadiri watu wengi walivyoingia mtandaoni, kampuni chache kuu zilianza kudhibiti kiasi kisicho na uwiano cha trafiki na thamani inayozalishwa kwenye wavuti. Web2 pia ilizaa mtindo wa mapato unaoendeshwa na matangazo. Ingawa watumiaji wangeweza kuunda maudhui, hawakumiliki au kufaidika na uchumaji wake wa mapato.
 
 <Divider />
 
 ## Web3: Kusoma-Kuandika-Kumiliki {#web3}
 
-Dhana ya 'Web3' ilibuniwa na mwanzilishi mwenza wa [Ethereum](/) Gavin Wood muda mfupi baada ya Ethereum kuzinduliwa mwaka wa 2014. Gavin aliweka kwa maneno suluhisho la tatizo ambalo waasisi wengi wa mapema wa kripto walilihisi: Wavuti ulihitaji uaminifu mwingi sana. Yaani, sehemu kubwa ya Wavuti ambayo watu wanaijua na kuitumia leo inategemea kuamini kampuni chache za kibinafsi kutenda kwa maslahi bora ya umma.
+Wazo la 'Web3' lilibuniwa na mwanzilishi mwenza wa [Ethereum](/) Gavin Wood muda mfupi baada ya Ethereum kuzinduliwa mnamo 2014. Gavin alielezea kwa maneno suluhisho la tatizo ambalo waasisi wengi wa mapema wa kripto walilihisi: Wavuti ilihitaji uaminifu mwingi sana. Yaani, sehemu kubwa ya Wavuti ambayo watu wanaifahamu na kuitumia leo inategemea kuamini kampuni chache za kibinafsi kutenda kwa maslahi bora ya umma.
 
 <WebErasDiagram />
 
 ### Web3 ni nini? {#what-is-web3}
 
-Web3 imekuwa neno la jumla kwa maono ya intaneti mpya, bora zaidi. Kimsingi, Web3 inatumia minyororo ya vitalu, sarafu-fiche, na NFT kurudisha nguvu kwa watumiaji katika mfumo wa umiliki. [Chapisho la 2020 kwenye Twitter](https://twitter.com/himgajria/status/1266415636789334016) lilisema vyema zaidi: Web1 ilikuwa ya kusoma-tu, Web2 ni ya kusoma-kuandika, Web3 itakuwa ya kusoma-kuandika-kumiliki.
+Web3 imekuwa neno linalojumuisha yote kwa maono ya intaneti mpya na bora zaidi. Kimsingi, Web3 inatumia minyororo ya vitalu, sarafu-fiche, na NFT kurudisha nguvu kwa watumiaji katika mfumo wa umiliki. [Chapisho la 2020 kwenye Twitter](https://twitter.com/himgajria/status/1266415636789334016) lilisema vyema zaidi: Web1 ilikuwa ya kusoma-tu, Web2 ni ya kusoma-kuandika, Web3 itakuwa ya kusoma-kuandika-kumiliki.
 
-#### Mawazo ya msingi ya Web3 {#core-ideas}
+#### Mawazo makuu ya Web3 {#core-ideas}
 
 Ingawa ni changamoto kutoa ufafanuzi thabiti wa Web3 ni nini, kanuni chache za msingi zinaongoza uundaji wake.
 
 - **Web3 imegatuliwa:** badala ya sehemu kubwa za intaneti kudhibitiwa na kumilikiwa na mashirika yaliyowekwa kati, umiliki unasambazwa miongoni mwa wajenzi na watumiaji wake.
 - **Web3 ni bila ruhusa:** kila mtu ana ufikiaji sawa wa kushiriki katika Web3, na hakuna anayetengwa.
 - **Web3 ina malipo ya asili:** inatumia sarafu-fiche kwa matumizi na kutuma pesa mtandaoni badala ya kutegemea miundombinu iliyopitwa na wakati ya benki na wasindikaji wa malipo.
-- **Web3 ni bila hitaji la uaminifu:** inafanya kazi kwa kutumia motisha na mifumo ya kiuchumi badala ya kutegemea wahusika wengine wanaoaminika.
+- **Web3 ni bila hitaji la uaminifu:** inafanya kazi kwa kutumia vivutio na mifumo ya kiuchumi badala ya kutegemea wahusika wengine wanaoaminika.
 
 ### Kwa nini Web3 ni muhimu? {#why-is-web3-important}
 
-Ingawa vipengele bora vya Web3 havijatengwa na haviingii katika kategoria nadhifu, kwa urahisi tumejaribu kuvitenganisha ili kuvifanya viwe rahisi kueleweka.
+Ingawa vipengele bora vya Web3 havijatengwa na haviingii katika kategoria nadhifu, kwa urahisi tumejaribu kuvitenganisha ili kurahisisha kueleweka.
 
 #### Umiliki {#ownership}
 
@@ -71,17 +71,17 @@ Web3 inaruhusu umiliki wa moja kwa moja kupitia [ishara zisizoweza kuvunjika (NF
 
 Mienendo ya nguvu kati ya majukwaa na waundaji wa maudhui haina usawa mkubwa.
 
-OnlyFans ni tovuti ya maudhui ya watu wazima yanayozalishwa na watumiaji yenye zaidi ya waundaji wa maudhui milioni 1, ambao wengi wao hutumia jukwaa kama chanzo chao kikuu cha mapato. Mnamo Agosti 2021, OnlyFans ilitangaza mipango ya kupiga marufuku maudhui ya ngono waziwazi. Tangazo hilo lilizua hasira miongoni mwa waundaji kwenye jukwaa, ambao walihisi walikuwa wanaibiwa mapato kwenye jukwaa walilosaidia kuunda. Baada ya upinzani mkali, uamuzi huo ulibatilishwa haraka. Licha ya waundaji kushinda vita hivi, inaangazia tatizo kwa waundaji wa Web2: unapoteza sifa na wafuasi uliowakusanya ukiondoka kwenye jukwaa.
+OnlyFans ni tovuti ya maudhui ya watu wazima yanayozalishwa na watumiaji yenye zaidi ya waundaji maudhui milioni 1, ambao wengi wao hutumia jukwaa hili kama chanzo chao kikuu cha mapato. Mnamo Agosti 2021, OnlyFans ilitangaza mipango ya kupiga marufuku maudhui ya ngono waziwazi. Tangazo hilo lilizua hasira miongoni mwa waundaji kwenye jukwaa, ambao walihisi walikuwa wanaibiwa mapato kwenye jukwaa walilosaidia kuunda. Baada ya upinzani mkali, uamuzi huo ulibatilishwa haraka. Licha ya waundaji kushinda vita hivi, inaangazia tatizo kwa waundaji wa Web2: unapoteza sifa na wafuasi uliowakusanya ukiondoka kwenye jukwaa.
 
-Kwenye Web3, data yako inaishi kwenye mnyororo wa vitalu. Unapoamua kuondoka kwenye jukwaa, unaweza kuchukua sifa yako nawe, ukiiunganisha kwenye kiolesura kingine ambacho kinalingana wazi zaidi na maadili yako.
+Kwenye Web3, data yako inaishi kwenye mnyororo wa vitalu. Unapoamua kuondoka kwenye jukwaa, unaweza kuchukua sifa yako, na kuiunganisha kwenye kiolesura kingine ambacho kinalingana wazi zaidi na maadili yako.
 
 Web2 inahitaji waundaji wa maudhui kuamini majukwaa kutobadilisha sheria, lakini ukinzani wa udhibiti ni kipengele cha asili cha jukwaa la Web3.
 
-#### Mashirika yanayojitegemea na kugatuliwa (DAOs) {#daos}
+#### Mashirika yanayojitegemea yaliyogatuliwa (DAOs) {#daos}
 
-Pamoja na kumiliki data yako katika Web3, unaweza kumiliki jukwaa kama kikundi, ukitumia ishara ambazo hufanya kazi kama hisa katika kampuni. DAO zinakuruhusu kuratibu umiliki uliogatuliwa wa jukwaa na kufanya maamuzi kuhusu mustakabali wake.
+Pamoja na kumiliki data yako katika Web3, unaweza kumiliki jukwaa kama kikundi, ukitumia ishara ambazo hufanya kazi kama hisa katika kampuni. DAO hukuruhusu kuratibu umiliki uliogatuliwa wa jukwaa na kufanya maamuzi kuhusu mustakabali wake.
 
-DAO zinafafanuliwa kiufundi kama [mikataba mahiri](/glossary/#smart-contract) iliyokubaliwa ambayo hubinafsisha ufanyaji maamuzi uliogatuliwa juu ya kundi la rasilimali (ishara). Watumiaji walio na ishara hupiga kura kuhusu jinsi rasilimali zinavyotumika, na msimbo hutekeleza kiotomatiki matokeo ya kura.
+DAO hufafanuliwa kitaalamu kama [mikataba mahiri](/glossary/#smart-contract) iliyokubaliwa ambayo hubinafsisha ufanyaji maamuzi uliogatuliwa juu ya kundi la rasilimali (ishara). Watumiaji walio na ishara hupiga kura kuhusu jinsi rasilimali zinavyotumika, na msimbo hutekeleza kiotomatiki matokeo ya kura.
 
 Hata hivyo, watu hufafanua jumuiya nyingi za Web3 kama DAO. Jumuiya hizi zote zina viwango tofauti vya ugatuzi na uwekaji otomatiki kwa msimbo. Kwa sasa, tunachunguza DAO ni nini na jinsi zinavyoweza kubadilika katika siku zijazo.
 
@@ -110,31 +110,31 @@ Web3 inatumia ishara kama [ETH](/glossary/#ether) kutuma pesa moja kwa moja kwen
   Zaidi kuhusu ETH
 </ButtonLink>
 
-## Vikwazo vya Web3 {#web3-limitations}
+## Mapungufu ya Web3 {#web3-limitations}
 
-Licha ya faida nyingi za Web3 katika muundo wake wa sasa, bado kuna vikwazo vingi ambavyo mfumo wa ikolojia lazima ushughulikie ili ustawi.
+Licha ya faida nyingi za Web3 katika muundo wake wa sasa, bado kuna mapungufu mengi ambayo mfumo wa ikolojia lazima ushughulikie ili ustawi.
 
 ### Ufikiaji {#accessibility}
 
-Vipengele muhimu vya Web3, kama vile Kuingia na Ethereum, tayari vinapatikana kwa mtu yeyote kutumia bila gharama yoyote. Lakini, gharama ya kiasi ya miamala bado inazuia wengi. Web3 ina uwezekano mdogo wa kutumiwa katika mataifa yanayoendelea, yasiyo na utajiri mwingi kutokana na ada kubwa za miamala. Kwenye Ethereum, changamoto hizi zinatatuliwa kupitia [ramani ya njia](/roadmap/) na [suluhu za kuongeza ukubwa za tabaka la 2](/glossary/#layer-2). Teknolojia iko tayari, lakini tunahitaji viwango vya juu vya upitishaji kwenye tabaka la 2 ili kufanya Web3 ipatikane kwa kila mtu.
+Vipengele muhimu vya Web3, kama vile Kuingia na Ethereum, tayari vinapatikana kwa mtu yeyote kutumia bila gharama yoyote. Lakini, gharama ya kiasi ya miamala bado inazuia wengi. Web3 ina uwezekano mdogo wa kutumiwa katika mataifa yasiyo na utajiri, yanayoendelea kutokana na ada kubwa za miamala. Kwenye Ethereum, changamoto hizi zinatatuliwa kupitia [ramani ya njia](/roadmap/) na [suluhu za kuongeza viwango za tabaka la 2 (l2)](/glossary/#layer-2). Teknolojia iko tayari, lakini tunahitaji viwango vya juu vya upitishaji kwenye tabaka la 2 (l2) ili kufanya Web3 ipatikane kwa kila mtu.
 
 ### Uzoefu wa mtumiaji {#user-experience}
 
-Kizuizi cha kiufundi cha kuingia ili kutumia Web3 kwa sasa kiko juu sana. Watumiaji lazima waelewe masuala ya usalama, waelewe nyaraka ngumu za kiufundi, na wapitie violesura vya mtumiaji visivyoeleweka kwa urahisi. [Watoa huduma za mkoba](/wallets/find-wallet/), haswa, wanafanya kazi kutatua hili, lakini maendeleo zaidi yanahitajika kabla ya Web3 kupitishwa kwa wingi.
+Kizuizi cha kiufundi cha kuingia ili kutumia Web3 kwa sasa kiko juu sana. Watumiaji lazima waelewe masuala ya usalama, waelewe nyaraka changamano za kiufundi, na wapitie violesura vya watumiaji visivyoeleweka. [Watoa huduma za mkoba](/wallets/find-wallet/), hasa, wanafanya kazi kutatua hili, lakini maendeleo zaidi yanahitajika kabla ya Web3 kupitishwa kwa wingi.
 
 ### Elimu {#education}
 
-Web3 inaleta dhana mpya ambazo zinahitaji kujifunza miundo tofauti ya kiakili kuliko ile inayotumika katika Web2. Msukumo sawa wa elimu ulitokea wakati Web1 ilipokuwa ikipata umaarufu mwishoni mwa miaka ya 1990; watetezi wa wavuti wa ulimwenguni pote walitumia mbinu nyingi za kielimu kuelimisha umma kutoka kwa mafumbo rahisi (barabara kuu ya habari, vivinjari, kuvinjari wavuti) hadi [matangazo ya televisheni](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 si ngumu, lakini ni tofauti. Mipango ya kielimu inayofahamisha watumiaji wa Web2 kuhusu dhana hizi za Web3 ni muhimu kwa mafanikio yake.
+Web3 inaleta dhana mpya zinazohitaji kujifunza mifumo tofauti ya kifikra ikilinganishwa na ile inayotumika katika Web2. Kampeni sawa ya kuelimisha ilifanyika wakati Web1 ilipokuwa ikipata umaarufu mwishoni mwa miaka ya 1990; watetezi wa Wavuti ya Ulimwenguni Pote walitumia mbinu nyingi za kuelimisha umma kuanzia sitiari rahisi (barabara kuu ya habari, vivinjari, kuvinjari wavuti) hadi [matangazo ya televisheni](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 si ngumu, lakini ni tofauti. Mipango ya kuelimisha inayowajulisha watumiaji wa Web2 kuhusu dhana hizi za Web3 ni muhimu kwa mafanikio yake.
 
-Ethereum.org imechangia katika elimu ya Web3 kupitia [Programu yake ya Tafsiri](/contributing/translation-program/), ambayo ilifanya maudhui muhimu ya Ethereum yapatikane katika lugha nyingi.
+Ethereum.org imechangia katika elimu ya Web3 kupitia [Programu yake ya Kutafsiri](/contributing/translation-program/), ambayo ilifanya maudhui muhimu ya Ethereum yapatikane katika makumi ya lugha.
 
 ### Miundombinu iliyowekwa kati {#centralized-infrastructure}
 
-Mfumo wa ikolojia wa Web3 ni mchanga na unabadilika haraka. Kama matokeo, kwa sasa inategemea sana miundombinu iliyowekwa kati (GitHub, Twitter, Discord, n.k.). Kampuni nyingi za Web3 zinakimbilia kujaza mapengo haya, lakini kujenga miundombinu ya ubora wa juu, inayotegemewa inachukua muda.
+Mfumo wa ikolojia wa Web3 ni mchanga na unabadilika haraka. Kutokana na hili, kwa sasa unategemea hasa miundombinu iliyowekwa kati (GitHub, Twitter, Discord, n.k.). Kampuni nyingi za Web3 zinakimbilia kuziba mapengo haya, lakini kujenga miundombinu ya ubora wa juu na inayotegemewa huchukua muda.
 
 ## Mustakabali uliogatuliwa {#decentralized-future}
 
-Web3 ni mfumo wa ikolojia mchanga na unaobadilika. Gavin Wood alibuni neno hili mwaka wa 2014, lakini mengi ya mawazo haya yamekuwa kweli hivi karibuni. Katika mwaka uliopita pekee, kumekuwa na ongezeko kubwa la maslahi katika sarafu-fiche, maboresho ya suluhu za kuongeza ukubwa za tabaka la 2, majaribio makubwa na aina mpya za utawala, na mapinduzi katika utambulisho wa kidijitali.
+Web3 ni mfumo wa ikolojia mchanga na unaobadilika. Gavin Wood alibuni neno hili mnamo 2014, lakini mengi ya mawazo haya yamekuwa ukweli hivi karibuni. Katika mwaka uliopita pekee, kumekuwa na ongezeko kubwa la nia katika sarafu-fiche, maboresho ya suluhu za kuongeza viwango za tabaka la 2 (l2), majaribio makubwa ya aina mpya za utawala, na mapinduzi katika utambulisho wa kidijitali.
 
 Tuko mwanzoni tu mwa kuunda Wavuti bora na Web3, lakini tunapoendelea kuboresha miundombinu itakayoisaidia, mustakabali wa Wavuti unaonekana mzuri.
 

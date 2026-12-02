@@ -1,55 +1,55 @@
 ---
 title: "Einführung in Web3"
-metaTitle: What is web3 and why is it important?
+metaTitle: Was ist Web3 und warum ist es wichtig?
 description: "Eine Einführung in Web3 – die nächste Evolutionsstufe des World Wide Web – und warum es wichtig ist."
 lang: de
 ---
 
 Zentralisierung hat dazu beigetragen, Milliarden von Menschen in das World Wide Web zu bringen, und die stabile, robuste Infrastruktur geschaffen, auf der es existiert. Gleichzeitig hat eine Handvoll zentralisierter Instanzen eine Vormachtstellung über weite Teile des World Wide Web und entscheidet einseitig, was erlaubt sein soll und was nicht.
 
-Web3 ist die Antwort auf dieses Dilemma. Anstelle eines Webs, das von großen Technologieunternehmen monopolisiert wird, setzt Web3 auf Dezentralisierung und wird von seinen Nutzern aufgebaut, betrieben und besessen. Web3 legt die Macht in die Hände von Einzelpersonen statt von Unternehmen.
+Web3 ist die Antwort auf dieses Dilemma. Anstelle eines von großen Technologieunternehmen monopolisierten Webs setzt Web3 auf Dezentralisierung und wird von seinen Nutzern aufgebaut, betrieben und besessen. Web3 legt die Macht in die Hände von Einzelpersonen statt von Unternehmen.
 Bevor wir über Web3 sprechen, lassen Sie uns untersuchen, wie wir hierher gekommen sind.
 
 <Divider />
 
 ## Das frühe Web {#early-internet}
 
-Die meisten Menschen betrachten das Web als eine beständige Säule des modernen Lebens – es wurde erfunden und existiert seitdem einfach. Das Web, das die meisten von uns heute kennen, unterscheidet sich jedoch stark von dem, was ursprünglich erdacht wurde. Um dies besser zu verstehen, ist es hilfreich, die kurze Geschichte des Webs in grobe Zeitabschnitte zu unterteilen – Web1 und Web2.
+Die meisten Menschen betrachten das Web als eine beständige Säule des modernen Lebens – es wurde erfunden und existiert seitdem einfach. Das Web, das die meisten von uns heute kennen, unterscheidet sich jedoch stark von dem, was ursprünglich erdacht wurde. Um dies besser zu verstehen, ist es hilfreich, die kurze Geschichte des Webs in grobe Epochen zu unterteilen – Web1 und Web2.
 
 ### Web1: Read-Only (1990-2004) {#web1}
 
 Im Jahr 1989 war Tim Berners-Lee am CERN in Genf damit beschäftigt, die Protokolle zu entwickeln, die zum World Wide Web werden sollten. Seine Idee? Offene, dezentrale Protokolle zu schaffen, die den Informationsaustausch von jedem Ort der Erde aus ermöglichen.
 
-Die erste Phase von Berners-Lees Schöpfung, heute als „Web1“ bekannt, fand etwa zwischen 1990 und 2004 statt. Web1 bestand hauptsächlich aus statischen Websites, die Unternehmen gehörten, und es gab fast keine Interaktion zwischen den Nutzern – Einzelpersonen produzierten selten Inhalte –, was dazu führte, dass es als das Read-Only-Web (Nur-Lese-Web) bekannt wurde.
+Die erste Phase von Berners-Lees Schöpfung, heute als „Web1“ bekannt, fand grob zwischen 1990 und 2004 statt. Das Web1 bestand hauptsächlich aus statischen Websites, die Unternehmen gehörten, und es gab fast keine Interaktion zwischen den Nutzern – Einzelpersonen produzierten selten Inhalte –, was dazu führte, dass es als das Read-Only-Web (Nur-Lese-Web) bekannt wurde.
 
 ### Web2: Read-Write (2004-heute) {#web2}
 
-Die Web2-Ära begann 2004 mit dem Aufkommen von Social-Media-Plattformen. Anstatt nur lesbar zu sein, entwickelte sich das Web zu einem Read-Write-Web (Lese-Schreib-Web). Anstatt dass Unternehmen den Nutzern nur Inhalte zur Verfügung stellten, begannen sie auch, Plattformen bereitzustellen, um nutzergenerierte Inhalte zu teilen und Interaktionen zwischen Nutzern zu ermöglichen. Als immer mehr Menschen online gingen, begann eine Handvoll Top-Unternehmen, einen unverhältnismäßig großen Teil des Datenverkehrs und der im Web generierten Werte zu kontrollieren. Web2 brachte auch das werbefinanzierte Ertragsmodell hervor. Obwohl Nutzer Inhalte erstellen konnten, besaßen sie diese nicht und profitierten nicht von deren Monetarisierung.
+Die Ära des Web2 begann 2004 mit dem Aufkommen von Social-Media-Plattformen. Anstatt nur lesbar zu sein, entwickelte sich das Web zu einem Read-Write-Web (Lese-Schreib-Web). Anstatt dass Unternehmen den Nutzern nur Inhalte zur Verfügung stellten, begannen sie auch, Plattformen bereitzustellen, um nutzergenerierte Inhalte zu teilen und Interaktionen zwischen Nutzern zu ermöglichen. Als immer mehr Menschen online gingen, begann eine Handvoll Top-Unternehmen, einen unverhältnismäßig großen Teil des Datenverkehrs und der im Web generierten Werte zu kontrollieren. Das Web2 brachte auch das werbefinanzierte Ertragsmodell hervor. Nutzer konnten zwar Inhalte erstellen, aber sie besaßen diese nicht und profitierten nicht von deren Monetarisierung.
 
 <Divider />
 
 ## Web3: Read-Write-Own {#web3}
 
-Der Begriff „Web3“ wurde vom [Ethereum](/)-Mitbegründer Gavin Wood kurz nach dem Start von Ethereum im Jahr 2014 geprägt. Gavin formulierte eine Lösung für ein Problem, das viele frühe Krypto-Anwender spürten: Das Web erforderte zu viel Vertrauen. Das heißt, der Großteil des Webs, das die Menschen heute kennen und nutzen, beruht darauf, einer Handvoll privater Unternehmen zu vertrauen, dass sie im besten Interesse der Öffentlichkeit handeln.
+Die Prämisse von „Web3“ wurde vom [Ethereum](/)-Mitbegründer Gavin Wood kurz nach dem Start von Ethereum im Jahr 2014 geprägt. Gavin formulierte eine Lösung für ein Problem, das viele frühe Krypto-Anwender spürten: Das Web erforderte zu viel Vertrauen. Das heißt, der Großteil des Webs, das die Menschen heute kennen und nutzen, beruht darauf, einer Handvoll privater Unternehmen zu vertrauen, dass sie im besten Interesse der Öffentlichkeit handeln.
 
 <WebErasDiagram />
 
 ### Was ist Web3? {#what-is-web3}
 
-Web3 ist zu einem Sammelbegriff für die Vision eines neuen, besseren Internets geworden. Im Kern nutzt Web3 Blockchains, Kryptowährungen und NFTs, um den Nutzern die Macht in Form von Eigentum zurückzugeben. [Ein Twitter-Beitrag aus dem Jahr 2020](https://twitter.com/himgajria/status/1266415636789334016) brachte es auf den Punkt: Web1 war Read-Only, Web2 ist Read-Write, Web3 wird Read-Write-Own sein.
+Web3 ist zu einem Sammelbegriff für die Vision eines neuen, besseren Internets geworden. Im Kern nutzt Web3 Blockchains, Kryptowährungen und NFTs, um den Nutzern die Macht in Form von Eigentum zurückzugeben. [Ein Twitter-Beitrag aus dem Jahr 2020](https://twitter.com/himgajria/status/1266415636789334016) hat es am besten auf den Punkt gebracht: Web1 war Read-Only, Web2 ist Read-Write, Web3 wird Read-Write-Own sein.
 
 #### Kernideen von Web3 {#core-ideas}
 
 Obwohl es schwierig ist, eine starre Definition dessen zu geben, was Web3 ist, leiten einige Kernprinzipien seine Entstehung.
 
-- **Web3 ist dezentral:** Anstatt dass weite Teile des Internets von zentralisierten Instanzen kontrolliert und besessen werden, wird das Eigentum unter seinen Entwicklern und Nutzern aufgeteilt.
+- **Web3 ist dezentral:** Anstatt dass weite Teile des Internets von zentralisierten Instanzen kontrolliert und besessen werden, wird das Eigentum unter seinen Erbauern und Nutzern aufgeteilt.
 - **Web3 ist erlaubnisfrei:** Jeder hat den gleichen Zugang, um an Web3 teilzunehmen, und niemand wird ausgeschlossen.
-- **Web3 hat native Zahlungen:** Es verwendet Kryptowährung, um online Geld auszugeben und zu senden, anstatt sich auf die veraltete Infrastruktur von Banken und Zahlungsabwicklern zu verlassen.
+- **Web3 hat native Zahlungen:** Es verwendet Kryptowährungen zum Ausgeben und Senden von Geld im Internet, anstatt sich auf die veraltete Infrastruktur von Banken und Zahlungsabwicklern zu verlassen.
 - **Web3 ist vertrauenslos:** Es funktioniert mithilfe von Anreizen und wirtschaftlichen Mechanismen, anstatt sich auf vertrauenswürdige Dritte zu verlassen.
 
 ### Warum ist Web3 wichtig? {#why-is-web3-important}
 
-Obwohl die herausragenden Merkmale von Web3 nicht isoliert sind und nicht in saubere Kategorien passen, haben wir der Einfachheit halber versucht, sie zu trennen, um sie leichter verständlich zu machen.
+Obwohl die herausragenden Eigenschaften von Web3 nicht isoliert sind und nicht in saubere Kategorien passen, haben wir der Einfachheit halber versucht, sie zu trennen, um sie leichter verständlich zu machen.
 
 #### Eigentum {#ownership}
 
@@ -71,19 +71,19 @@ Web3 ermöglicht direktes Eigentum durch [Non-Fungible Tokens (NFTs)](/glossary/
 
 Die Machtdynamik zwischen Plattformen und Erstellern von Inhalten ist massiv unausgewogen.
 
-OnlyFans ist eine Website für nutzergenerierte Inhalte für Erwachsene mit über 1 Million Erstellern von Inhalten, von denen viele die Plattform als ihre Haupteinnahmequelle nutzen. Im August 2021 kündigte OnlyFans Pläne an, sexuell explizite Inhalte zu verbieten. Die Ankündigung löste Empörung unter den Erstellern auf der Plattform aus, die das Gefühl hatten, auf einer Plattform, die sie mit aufgebaut hatten, ihres Einkommens beraubt zu werden. Nach dem Aufschrei wurde die Entscheidung schnell rückgängig gemacht. Obwohl die Ersteller diesen Kampf gewonnen haben, verdeutlicht dies ein Problem für Web2-Ersteller: Sie verlieren den Ruf und die Anhängerschaft, die Sie aufgebaut haben, wenn Sie eine Plattform verlassen.
+OnlyFans ist eine Website für nutzergenerierte Inhalte für Erwachsene mit über 1 Million Content-Erstellern, von denen viele die Plattform als ihre Haupteinnahmequelle nutzen. Im August 2021 kündigte OnlyFans Pläne an, sexuell explizite Inhalte zu verbieten. Die Ankündigung löste Empörung unter den Erstellern auf der Plattform aus, die das Gefühl hatten, auf einer Plattform, die sie mit aufgebaut hatten, ihres Einkommens beraubt zu werden. Nach der heftigen Gegenreaktion wurde die Entscheidung schnell rückgängig gemacht. Obwohl die Ersteller diesen Kampf gewonnen haben, verdeutlicht dies ein Problem für Web2-Ersteller: Sie verlieren den Ruf und die Anhängerschaft, die Sie sich aufgebaut haben, wenn Sie eine Plattform verlassen.
 
-Im Web3 leben Ihre Daten auf der Blockchain. Wenn Sie sich entscheiden, eine Plattform zu verlassen, können Sie Ihren Ruf mitnehmen und ihn in eine andere Schnittstelle einbinden, die besser mit Ihren Werten übereinstimmt.
+Im Web3 leben Ihre Daten auf der Blockchain. Wenn Sie sich entscheiden, eine Plattform zu verlassen, können Sie Ihren Ruf mitnehmen und ihn in eine andere Schnittstelle integrieren, die besser mit Ihren Werten übereinstimmt.
 
-Web2 verlangt von Erstellern von Inhalten, darauf zu vertrauen, dass Plattformen die Regeln nicht ändern, aber Zensurresistenz ist eine native Eigenschaft einer Web3-Plattform.
+Web2 erfordert, dass Content-Ersteller darauf vertrauen, dass Plattformen die Regeln nicht ändern, aber Zensurresistenz ist eine native Eigenschaft einer Web3-Plattform.
 
 #### Dezentrale autonome Organisationen (DAOs) {#daos}
 
 Neben dem Besitz Ihrer Daten im Web3 können Sie die Plattform auch als Kollektiv besitzen, indem Sie Token verwenden, die wie Anteile an einem Unternehmen fungieren. DAOs ermöglichen es Ihnen, das dezentrale Eigentum an einer Plattform zu koordinieren und Entscheidungen über deren Zukunft zu treffen.
 
-DAOs sind technisch definiert als vereinbarte [Smart Contracts](/glossary/#smart-contract), die die dezentrale Entscheidungsfindung über einen Pool von Ressourcen (Token) automatisieren. Nutzer mit Token geben ihre Stimme darüber ab, wie Ressourcen ausgegeben werden, und der Code führt das Abstimmungsergebnis automatisch aus.
+DAOs werden technisch als vereinbarte [Smart Contracts](/glossary/#smart-contract) definiert, die die dezentrale Entscheidungsfindung über einen Ressourcenpool (Token) automatisieren. Nutzer mit Token geben ihre Stimme darüber ab, wie Ressourcen ausgegeben werden, und der Code führt das Abstimmungsergebnis automatisch aus.
 
-Viele Menschen definieren jedoch viele Web3-Communitys als DAOs. Diese Communitys weisen alle unterschiedliche Grade an Dezentralisierung und Automatisierung durch Code auf. Derzeit erforschen wir, was DAOs sind und wie sie sich in Zukunft entwickeln könnten.
+Allerdings bezeichnen die Menschen viele Web3-Communitys als DAOs. Diese Communitys weisen alle unterschiedliche Grade an Dezentralisierung und Automatisierung durch Code auf. Derzeit untersuchen wir, was DAOs sind und wie sie sich in Zukunft entwickeln könnten.
 
 <Alert variant="update">
 <AlertEmoji text=":eyes:"/>
@@ -116,7 +116,7 @@ Trotz der zahlreichen Vorteile von Web3 in seiner jetzigen Form gibt es noch vie
 
 ### Zugänglichkeit {#accessibility}
 
-Wichtige Web3-Funktionen, wie Sign-in with Ethereum, stehen bereits jedem kostenlos zur Verfügung. Aber die relativen Kosten von Transaktionen sind für viele immer noch unerschwinglich. Web3 wird in weniger wohlhabenden Entwicklungsländern aufgrund hoher Transaktionsgebühren seltener genutzt. Auf Ethereum werden diese Herausforderungen durch [die Roadmap](/roadmap/) und [Layer 2 (L2)-Skalierungslösungen](/glossary/#layer-2) gelöst. Die Technologie ist bereit, aber wir brauchen eine höhere Akzeptanz auf Layer 2 (L2), um Web3 für alle zugänglich zu machen.
+Wichtige Web3-Funktionen wie Sign-in with Ethereum stehen bereits jedem kostenlos zur Verfügung. Die relativen Kosten von Transaktionen sind jedoch für viele immer noch unerschwinglich. Web3 wird in weniger wohlhabenden Entwicklungsländern aufgrund hoher Transaktionsgebühren seltener genutzt. Auf Ethereum werden diese Herausforderungen durch [die Roadmap](/roadmap/) und [Layer 2 (L2)-Skalierungslösungen](/glossary/#layer-2) gelöst. Die Technologie ist bereit, aber wir benötigen eine höhere Akzeptanz auf Layer 2 (L2), um Web3 für alle zugänglich zu machen.
 
 ### Benutzererfahrung {#user-experience}
 
@@ -124,9 +124,9 @@ Die technische Einstiegshürde für die Nutzung von Web3 ist derzeit zu hoch. Nu
 
 ### Bildung {#education}
 
-Web3 führt neue Paradigmen ein, die das Erlernen anderer mentaler Modelle erfordern als die im Web2 verwendeten. Eine ähnliche Bildungsoffensive fand statt, als Web1 in den späten 1990er Jahren an Popularität gewann; Befürworter des World Wide Web nutzten eine Vielzahl von Aufklärungstechniken, um die Öffentlichkeit zu informieren, von einfachen Metaphern (die Datenautobahn, Browser, Surfen im Web) bis hin zu [Fernsehsendungen](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 ist nicht schwierig, aber es ist anders. Bildungsinitiativen, die Web2-Nutzer über diese Web3-Paradigmen informieren, sind für seinen Erfolg von entscheidender Bedeutung.
+Web3 führt neue Paradigmen ein, die das Erlernen anderer mentaler Modelle erfordern als jene, die im Web2 verwendet werden. Eine ähnliche Aufklärungskampagne fand statt, als das Web1 in den späten 1990er Jahren an Popularität gewann; Befürworter des World Wide Web nutzten eine Vielzahl von Vermittlungsmethoden, um die Öffentlichkeit aufzuklären, von einfachen Metaphern (die Datenautobahn, Browser, Surfen im Web) bis hin zu [Fernsehsendungen](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 ist nicht schwierig, aber es ist anders. Bildungsinitiativen, die Web2-Nutzer über diese Web3-Paradigmen informieren, sind für seinen Erfolg von entscheidender Bedeutung.
 
-Ethereum.org hat durch sein [Übersetzungsprogramm](/contributing/translation-program/) zur Web3-Bildung beigetragen, das wichtige Ethereum-Inhalte in Dutzenden von Sprachen verfügbar gemacht hat.
+Ethereum.org hat durch sein [Übersetzungsprogramm](/contributing/translation-program/) zur Web3-Bildung beigetragen, welches wichtige Ethereum-Inhalte in Dutzenden von Sprachen verfügbar gemacht hat.
 
 ### Zentralisierte Infrastruktur {#centralized-infrastructure}
 
@@ -134,7 +134,7 @@ Das Web3-Ökosystem ist jung und entwickelt sich schnell. Infolgedessen hängt e
 
 ## Eine dezentrale Zukunft {#decentralized-future}
 
-Web3 ist ein junges und sich entwickelndes Ökosystem. Gavin Wood prägte den Begriff im Jahr 2014, aber viele dieser Ideen sind erst vor Kurzem Realität geworden. Allein im letzten Jahr gab es einen beträchtlichen Anstieg des Interesses an Kryptowährung, Verbesserungen bei Layer 2 (L2)-Skalierungslösungen, massive Experimente mit neuen Formen der Governance und Revolutionen in der digitalen Identität.
+Web3 ist ein junges und sich entwickelndes Ökosystem. Gavin Wood prägte den Begriff im Jahr 2014, aber viele dieser Ideen sind erst vor kurzem Realität geworden. Allein im letzten Jahr gab es einen beträchtlichen Anstieg des Interesses an Kryptowährungen, Verbesserungen bei Layer 2 (L2)-Skalierungslösungen, massive Experimente mit neuen Formen der Governance und Revolutionen in der digitalen Identität.
 
 Wir stehen erst am Anfang der Schaffung eines besseren Webs mit Web3, aber während wir die Infrastruktur, die es unterstützen wird, weiter verbessern, sieht die Zukunft des Webs rosig aus.
 

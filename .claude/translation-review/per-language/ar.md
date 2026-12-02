@@ -1,5 +1,19 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 8.8/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026 and 7702 pages, changed lines only. verify-structure (only the pre-existing 7702 inline-code warnings), MDX compile, U+3002/U+2060/CJK/Cyrillic sweeps, numbers/dates/gas figures against English (Oct 6, Dec 15 19:12:24 UTC, epoch 143,616, 200M/150M, 120 GiB, 24 to 64 KiB) clean.
+
+**Fixed in this branch:**
+
+- web3 `metaTitle` left English (#132) -> `ما هو ويب 3 ولماذا هو مهم؟` (`ويب 3` is now the ETHGlossary form, English moved to lowercase `web3`).
+- English dates left in spans: glamsterdam:18 (`October 6, 2026`, `December 15, 2026 at 19:12:24 UTC`), building:66/78 and the older lines 16/22/40/42/44 -> Arabic months with LTR digit spans (#123).
+- glamsterdam:16 `"Amsterdam"`/`"Gloas"` transliterated (`أمستردام`/`غلواس`) where dev kept the Latin codenames -> Latin in LTR spans.
+
+**Open (warnings):**
+
+- glamsterdam `الكتل الثنائية للبيانات` vs glossary `كتل البيانات`; `المصمم` for "modeled growth target"; `تدقيقها` -> `التحقق منها` drift on an unchanged sentence; ePBS `المكرس` (building) vs `المدمج` (glamsterdam).
+- 7702: whole security section retranslated for one new link paragraph; result is cleaner than dev (Latin names, no added glosses) so kept, but `Safe`/`Alchemy`/`Ambire` lost their `dir="ltr"` spans.
+
 ## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.2/10
 Scope: `component-diagrams.json` (vending machine, rollup cost, web eras, ZK door game), `page-courses.json` (6 lines), zero-knowledge-proofs and smart-contracts, changed lines only. verify-structure, ICU/placeholder/tag parity against en (all 146 new keys, full plural categories), isolate balance, stray-character sweeps and MDX compile clean. Glossary forms match (`مُثبِت`, `متحقق`, `شاهد`, `الكمال`/`السلامة` as dev, `تجميع`).
 

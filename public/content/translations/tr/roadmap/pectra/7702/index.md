@@ -1,7 +1,7 @@
 ---
 title: Pectra 7702
 metaTitle: Pectra EIP-7702 guidelines
-description: "Pectra sürümündeki 7702 hakkında daha fazla bilgi edinin"
+description: Pectra sürümündeki 7702 hakkında daha fazla bilgi edinin
 lang: tr
 ---
 
@@ -73,38 +73,38 @@ Vekil (Proxy) Modelinin Dezavantajları:
 - **Dış aktörlere güvenme**: Güvenli olmayan bir sözleşmeye yükseltme yapmamaları için harici bir ekibe güvenmek zorundasınız.
 ## Güvenlik Hususları {#security-considerations}
 
-**Yeniden giriş koruması**: EIP-7702 yetki devrinin kullanıma sunulmasıyla, bir kullanıcının hesabı Harici sahipli hesap (EOA) ile Akıllı Sözleşme (SC) arasında dinamik olarak geçiş yapabilir. Bu esneklik, hesabın hem işlemleri başlatmasını hem de çağrıların hedefi olmasını sağlar. Sonuç olarak, bir hesabın kendini çağırdığı ve harici çağrılar yaptığı senaryolarda `msg.sender`, `tx.origin` değerine eşit olacaktır; bu da daha önce `tx.origin` değerinin her zaman bir EOA olmasına dayanan belirli güvenlik varsayımlarını zayıflatır.
+**Yeniden giriş koruması**: EIP-7702 yetki devrinin kullanıma sunulmasıyla, bir kullanıcının hesabı Harici Sahipli Hesap (EOA) ile Akıllı Sözleşme (SC) arasında dinamik olarak geçiş yapabilir. Bu esneklik, hesabın hem işlemleri başlatmasını hem de çağrıların hedefi olmasını sağlar. Sonuç olarak, bir hesabın kendini çağırdığı ve harici çağrılar yaptığı senaryolarda `msg.sender`, `tx.origin` değerine eşit olacaktır; bu da daha önce `tx.origin` değerinin her zaman bir EOA olmasına dayanan belirli güvenlik varsayımlarını zayıflatır.
 
-Akıllı sözleşme geliştiricileri için, `tx.origin` değerinin bir EOA'yı ifade ettiğini varsaymak artık güvenli değildir. Benzer şekilde, yeniden giriş saldırılarına karşı bir önlem olarak `msg.sender == tx.origin` kullanmak artık güvenilir bir strateji değildir.
+Akıllı sözleşme geliştiricileri için, `tx.origin` öğesinin bir EOA'yı ifade ettiğini varsaymak artık güvenli değildir. Benzer şekilde, yeniden giriş saldırılarına karşı bir önlem olarak `msg.sender == tx.origin` kullanmak artık güvenilir bir strateji değildir.
 
-Bundan böyle geliştiriciler, sistemdeki herhangi bir katılımcının bir akıllı sözleşme olabileceği varsayımıyla tasarım yapmalıdır. Alternatif olarak, `nonReentrant` değiştirici (modifier) kalıplarına sahip yeniden giriş korumaları kullanarak açık bir yeniden giriş koruması uygulayabilirler. Denetlenmiş bir değiştiriciyi, örneğin [Open Zeppelin'in Yeniden Giriş Koruması'nı (Reentrancy Guard)](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol) takip etmenizi öneririz. Ayrıca [geçici bir depolama değişkeni (transient storage variable)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html) de kullanabilirler.
+İleriye dönük olarak geliştiriciler, sistemdeki herhangi bir katılımcının bir akıllı sözleşme olabileceği varsayımıyla tasarım yapmalıdır. Alternatif olarak, `nonReentrant` değiştirici (modifier) modellerine sahip yeniden giriş korumaları kullanarak açık bir yeniden giriş koruması uygulayabilirler. Denetlenmiş bir değiştiriciyi, örneğin [Open Zeppelin'in Yeniden Giriş Korumasını (Reentrancy Guard)](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol) izlemenizi öneririz. Ayrıca bir [geçici durum değişkeni (transient storage variable)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html) de kullanabilirler.
 
 **Başlatma Güvenliği Hususları**
 
-EIP-7702 yetki devri sözleşmelerini uygulamak, özellikle başlatma süreciyle ilgili belirli güvenlik zorluklarını beraberinde getirir. Başlatma işlevi (`init`) yetki devri süreciyle atomik olarak birleştirildiğinde kritik bir güvenlik açığı ortaya çıkar. Bu tür durumlarda, bir frontrunner (önden koşan) yetki devri imzasını ele geçirebilir ve `init` işlevini değiştirilmiş parametrelerle yürüterek potansiyel olarak hesabın kontrolünü ele geçirebilir.
+EIP-7702 yetki devri sözleşmelerinin uygulanması, özellikle başlatma süreciyle ilgili belirli güvenlik zorlukları ortaya çıkarır. Başlatma işlevi (`init`) yetki devri süreciyle atomik olarak birleştirildiğinde kritik bir güvenlik açığı ortaya çıkar. Bu tür durumlarda, bir önden koşan (frontrunner) yetki devri imzasını ele geçirebilir ve `init` işlevini değiştirilmiş parametrelerle yürüterek potansiyel olarak hesabın kontrolünü ele geçirebilir.
 
 Bu risk, mevcut Akıllı Sözleşme Hesabı (SCA) uygulamalarını başlatma mekanizmalarını değiştirmeden EIP-7702 ile kullanmaya çalışırken özellikle geçerlidir.
 
 **Başlatma Güvenlik Açıklarını Azaltmaya Yönelik Çözümler**
 
 - `initWithSig` uygulayın  
-  Standart `init` işlevini, kullanıcının başlatma parametrelerini imzalamasını gerektiren bir `initWithSig` işleviyle değiştirin. Bu yaklaşım, başlatmanın yalnızca kullanıcının açık rızasıyla ilerleyebilmesini sağlar ve böylece yetkisiz başlatma risklerini azaltır.
+  Standart `init` işlevini, kullanıcının başlatma parametrelerini imzalamasını gerektiren bir `initWithSig` işleviyle değiştirin. Bu yaklaşım, başlatmanın yalnızca açık kullanıcı izniyle ilerleyebilmesini sağlar ve böylece yetkisiz başlatma risklerini azaltır.
 
 - ERC-4337'nin EntryPoint'ini kullanın  
   Başlatma işlevinin yalnızca ERC-4337 EntryPoint sözleşmesinden çağrılmasını gerektirin. Bu yöntem, ERC-4337 tarafından sağlanan standartlaştırılmış doğrulama ve yürütme çerçevesinden yararlanarak başlatma sürecine ek bir güvenlik katmanı ekler.  
   _(Bkz: [Safe Belgeleri](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Geliştiriciler bu çözümleri benimseyerek EIP-7702 yetki devri sözleşmelerinin güvenliğini artırabilir ve başlatma aşamasındaki olası frontrunning saldırılarına karşı koruma sağlayabilirler.
+Geliştiriciler bu çözümleri benimseyerek EIP-7702 yetki devri sözleşmelerinin güvenliğini artırabilir ve başlatma aşamasındaki olası önden koşma (frontrunning) saldırılarına karşı koruma sağlayabilir.
 
-**Depolama Çakışmaları** Kodun yetki devri mevcut depolamayı temizlemez. Bir yetki devri sözleşmesinden diğerine geçerken, önceki sözleşmeden kalan veriler kalır. Yeni sözleşme aynı depolama slotlarını kullanıyor ancak bunları farklı yorumluyorsa, bu durum istenmeyen davranışlara neden olabilir. Örneğin, ilk yetki devri bir depolama slotunun `bool` temsil ettiği bir sözleşmeye yapılmışsa ve sonraki yetki devri aynı slotun `uint` temsil ettiği bir sözleşmeye yapılmışsa, bu uyumsuzluk öngörülemeyen sonuçlara yol açabilir.
+**Depolama Çakışmaları** Kodun yetkisini devretmek mevcut depolamayı temizlemez. Bir yetki devri sözleşmesinden diğerine geçerken, önceki sözleşmeden kalan artık veriler kalır. Yeni sözleşme aynı depolama slotlarını kullanıyor ancak bunları farklı yorumluyorsa, bu istenmeyen davranışlara neden olabilir. Örneğin, ilk yetki devri bir depolama slotunun `bool` temsil ettiği bir sözleşmeye yapılmışsa ve sonraki yetki devri aynı slotun `uint` temsil ettiği bir sözleşmeye yapılmışsa, bu uyumsuzluk öngörülemeyen sonuçlara yol açabilir.
 
-**Kimlik avı riskleri** EIP-7702 yetki devrinin uygulanmasıyla, bir kullanıcının hesabındaki varlıklar tamamen akıllı sözleşmeler tarafından kontrol edilebilir. Bir kullanıcı hesabının yetkisini bilmeden kötü niyetli bir sözleşmeye devrederse, bir saldırgan kolayca kontrolü ele geçirebilir ve fonları çalabilir. `chain_id=0` kullanıldığında yetki devri tüm zincir kimliklerine (chain id) uygulanır. Yalnızca değişmez (immutable) bir sözleşmeye yetki devredin (asla bir vekil sözleşmeye (proxy) yetki devretmeyin) ve yalnızca CREATE2 kullanılarak (standart initcode ile - metamorfik sözleşmeler olmadan) dağıtılan sözleşmelere yetki devredin; böylece dağıtıcı başka bir yerde aynı adrese farklı bir şey dağıtamaz. Aksi takdirde yetki devriniz, hesabınızı diğer tüm EVM zincirlerinde riske atar.
+**Kimlik avı riskleri** EIP-7702 yetki devrinin uygulanmasıyla, bir kullanıcının hesabındaki varlıklar tamamen akıllı sözleşmeler tarafından kontrol edilebilir. Bir kullanıcı bilmeden hesabının yetkisini kötü niyetli bir sözleşmeye devrederse, bir saldırgan kolayca kontrolü ele geçirebilir ve fonları çalabilir. `chain_id=0` kullanıldığında yetki devri tüm zincir kimliklerine (chain id) uygulanır. Yalnızca değişmez bir sözleşmeye yetki devredin (asla bir vekile yetki devretmeyin) ve yalnızca CREATE2 kullanılarak dağıtılmış sözleşmelere (standart initcode ile - metamorfik sözleşmeler olmadan) yetki devredin, böylece dağıtıcı başka bir yerde aynı adrese farklı bir şey dağıtamaz. Aksi takdirde yetki devriniz, hesabınızı diğer tüm EVM zincirlerinde riske atar.
 
-Kullanıcılar yetki devredilmiş imzalar gerçekleştirdiğinde, kimlik avı risklerini azaltmaya yardımcı olmak için yetki devrini alan hedef sözleşme açık ve belirgin bir şekilde gösterilmelidir.
+Kullanıcılar yetki devredilmiş imzalar gerçekleştirdiğinde, kimlik avı risklerini azaltmaya yardımcı olmak için yetki devrini alan hedef sözleşme açık ve belirgin bir şekilde görüntülenmelidir.
 
 Bir hesabın yetkisi zaten tanımadığınız bir sözleşmeye devredilmişse, [Bir EIP-7702 yetki devri nasıl kontrol edilir ve kaldırılır](/guides/how-to-check-and-remove-eip-7702-delegation/) kılavuzu yetki devrini nasıl bulacağınızı ve temizleyeceğinizi gösterir.
 
-**Minimum Güvenilir Yüzey ve Güvenlik**: Bir yetki devri sözleşmesi esneklik sunarken, temel mantığını minimum düzeyde ve denetlenebilir tutmalıdır. Sözleşme fiilen kullanıcının EOA'sının bir uzantısıdır, bu nedenle herhangi bir kusur felaketle sonuçlanabilir. Uygulamalar, akıllı sözleşme güvenliği topluluğunun en iyi uygulamalarını takip etmelidir. Örneğin, kurucu (constructor) veya başlatıcı (initializer) işlevleri dikkatlice güvence altına alınmalıdır; Alchemy'nin vurguladığı gibi, EIP-7702 altında bir vekil (proxy) kalıbı kullanılıyorsa, korumasız bir başlatıcı bir saldırganın hesabı ele geçirmesine izin verebilir. Ekipler zincir içi kodu basit tutmayı hedeflemelidir: Ambire'ın EIP-7702 sözleşmesi yalnızca ~200 satır Solidity kodundan oluşur ve hataları azaltmak için karmaşıklığı kasıtlı olarak en aza indirir. Özellik açısından zengin mantık ile denetimi kolaylaştıran basitlik arasında bir denge kurulmalıdır.
+**Minimum Güvenilir Yüzey ve Güvenlik**: Bir yetki devri sözleşmesi esneklik sunarken, temel mantığını minimum düzeyde ve denetlenebilir tutmalıdır. Sözleşme fiilen kullanıcının EOA'sının bir uzantısıdır, bu nedenle herhangi bir kusur felaket olabilir. Uygulamalar, akıllı sözleşme güvenlik topluluğunun en iyi uygulamalarını izlemelidir. Örneğin, kurucu (constructor) veya başlatıcı (initializer) işlevleri dikkatlice güvence altına alınmalıdır; Alchemy tarafından vurgulandığı gibi, 7702 altında bir vekil modeli kullanılıyorsa, korumasız bir başlatıcı bir saldırganın hesabı ele geçirmesine izin verebilir. Ekipler zincir içi kodu basit tutmayı hedeflemelidir: Ambire'nin 7702 sözleşmesi yalnızca ~200 satır Solidity'dir ve hataları azaltmak için karmaşıklığı kasıtlı olarak en aza indirir. Özellik açısından zengin mantık ile denetimi kolaylaştıran basitlik arasında bir denge kurulmalıdır.
 
 ### Bilinen uygulamalar {#known-implementations}
 

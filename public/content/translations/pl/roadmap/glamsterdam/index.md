@@ -17,11 +17,11 @@ Nadchodząca aktualizacja Glamsterdam w sieci [Ethereum](/) ma na celu utorowani
 
 Glamsterdam działa w sieci testowej Sepolia od 6 października 2026 r. [Ogłoszenie Fundacji Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) potwierdza aktywację Hoodi na **15 grudnia 2026 r. o 19:12:24 UTC** (epoka 143 616). Limit gazu bloku Hoodi ma wzrosnąć do 200 milionów w tej samej epoce, dorównując sieci Sepolia. **Aktywacja w sieci głównej nie jest jeszcze zaplanowana.** Śledź [harmonogram Glamsterdam na Forkcast](https://forkcast.org/upgrade/glamsterdam), aby być na bieżąco.
 
-W ślad za postępami poczynionymi w aktualizacji [Fusaka](/roadmap/fusaka/), Glamsterdam skupia się na skalowaniu L1 poprzez reorganizację sposobu, w jaki sieć przetwarza transakcje i zarządza swoją rosnącą bazą danych, fundamentalnie aktualizując sposób, w jaki Ethereum tworzy i weryfikuje bloki.
+W ślad za postępami poczynionymi w aktualizacji [Fusaka](/roadmap/fusaka/), Glamsterdam skupia się na skalowaniu warstwy 1 (L1) poprzez reorganizację sposobu, w jaki sieć przetwarza transakcje i zarządza swoją rosnącą bazą danych, fundamentalnie aktualizując sposób, w jaki Ethereum tworzy i weryfikuje bloki.
 
-Podczas gdy Fusaka skupiała się na fundamentalnych udoskonaleniach, Glamsterdam posuwa naprzód cele „Skalowanie L1” i „Skalowanie blobów” poprzez włączenie do protokołu podziału obowiązków między różnymi uczestnikami sieci i wprowadzenie bardziej wydajnych sposobów obsługi danych, aby przygotować [stan](/glossary/#state) na równoległe przetwarzanie o wysokiej przepustowości.
+Podczas gdy Fusaka skupiała się na fundamentalnych ulepszeniach, Glamsterdam posuwa naprzód cele „Skalowania L1” i „Skalowania blobów” poprzez włączenie do protokołu podziału obowiązków między różnymi uczestnikami sieci oraz wprowadzenie bardziej wydajnych sposobów obsługi danych, aby przygotować [stan](/glossary/#state) na równoległość o wysokiej przepustowości.
 
-Te ulepszenia zapewniają, że Ethereum pozostanie szybkie, przystępne cenowo i zdecentralizowane w miarę obsługi większej aktywności, przy jednoczesnym utrzymaniu wymagań sprzętowych na rozsądnym poziomie dla osób uruchamiających [węzły](/glossary/#node) w domu.
+Te ulepszenia zapewniają, że Ethereum pozostanie szybkie, przystępne cenowo i zdecentralizowane w miarę obsługiwania większej aktywności, przy jednoczesnym utrzymaniu wymagań sprzętowych na rozsądnym poziomie dla osób uruchamiających [węzły](/glossary/#node) w domu.
 
 <VideoWatch slug="ethereum-evolution-glamsterdam" />
 
@@ -37,11 +37,11 @@ Ta strona opisuje wybrane zmiany w Glamsterdam, w tym zaplanowane [zwiększenie 
 
 Aktualizacja Glamsterdam koncentruje się na trzech głównych celach:
 
-- Przyspieszenie przetwarzania (zrównoleglenie): Reorganizacja sposobu, w jaki sieć rejestruje zależności danych, aby mogła bezpiecznie przetwarzać wiele transakcji w tym samym czasie, zamiast w powolnej sekwencji jedna po drugiej.
+- Przyspieszenie przetwarzania (równoległość): Reorganizacja sposobu, w jaki sieć rejestruje zależności danych, aby mogła bezpiecznie przetwarzać wiele transakcji w tym samym czasie, zamiast w powolnej sekwencji jedna po drugiej.
 - Zwiększenie pojemności: Podział ciężkiej pracy związanej z tworzeniem i weryfikacją bloków, co daje sieci więcej czasu na propagację większych ilości danych bez spowalniania.
-- Zapobieganie rozrostowi bazy danych (zrównoważony rozwój): Dostosowanie opłat sieciowych, aby dokładnie odzwierciedlały długoterminowy koszt sprzętowy przechowywania nowych danych, odblokowując przyszłe wzrosty limitu gazu przy jednoczesnym zapobieganiu spadkowi wydajności sprzętu.
+- Zapobieganie rozrostowi bazy danych (zrównoważony rozwój): Dostosowanie opłat sieciowych, aby dokładnie odzwierciedlały długoterminowe koszty sprzętowe przechowywania nowych danych, odblokowując przyszłe wzrosty limitu gazu przy jednoczesnym zapobieganiu spadkowi wydajności sprzętu.
 
-Krótko mówiąc, Glamsterdam wprowadzi zmiany strukturalne, aby zapewnić, że w miarę zwiększania pojemności sieci pozostanie ona zrównoważona, a jej wydajność utrzyma się na wysokim poziomie.
+Krótko mówiąc, Glamsterdam wprowadzi zmiany strukturalne, aby zapewnić, że w miarę zwiększania pojemności sieci, pozostanie ona zrównoważona, a wydajność utrzyma się na wysokim poziomie.
 
 ## Skalowanie L1 i przetwarzanie równoległe {#scale-l1}
 
@@ -111,13 +111,13 @@ W miarę jak sieć Ethereum staje się coraz szybsza, ważne jest, aby upewnić 
 
 <EipTag upgrade="glamsterdam" id={8037} />
 
-- Zapewnia, że opłaty za tworzenie nowych kont lub inteligentnych kontraktów dokładnie odzwierciedlają długoterminowe obciążenie, jakie nakładają one na bazę danych Ethereum.
+- Zapewnia, że opłaty za tworzenie nowych kont lub inteligentnych kontraktów dokładnie odzwierciedlają długoterminowe obciążenie, jakie nakładają one na bazę danych Ethereum
 - Ustala stały **koszt za bajt stanu (CPSB)** przy użyciu modelu, który zakłada wzrost stanu o 120 GiB rocznie przy limicie gazu bloku wynoszącym 150 milionów i oczekiwanym użyciu.
 - Mierzy tworzenie stanu oddzielnie od wykonania w ramach jednego limitu gazu transakcji.
 
-Dodawanie nowych kont, tokenów i [inteligentnych kontraktów](/glossary/#smart-contract) tworzy trwałe dane (znane jako „stan”), które każdy komputer obsługujący sieć musi przechowywać w nieskończoność. Obecne opłaty za dodawanie lub odczytywanie tych danych są niespójne i niekoniecznie odzwierciedlają rzeczywiste, długoterminowe obciążenie pamięci masowej, jakie nakładają one na sprzęt sieci.
+Dodawanie nowych kont, tokenów i [inteligentnych kontraktów](/glossary/#smart-contract) tworzy stałe dane (znane jako „stan”), które każdy komputer obsługujący sieć musi przechowywać w nieskończoność. Obecne opłaty za dodawanie lub odczytywanie tych danych są niespójne i niekoniecznie odzwierciedlają rzeczywiste, długoterminowe obciążenie pamięci masowej, jakie nakładają one na sprzęt sieciowy.
 
-Niektóre działania, które tworzą stan w Ethereum, takie jak tworzenie nowych kont lub wdrażanie dużych inteligentnych kontraktów, były stosunkowo tanie w porównaniu do stałej przestrzeni dyskowej, którą zajmują w węzłach sieci, na przykład wdrożenie kontraktu jest znacznie tańsze w przeliczeniu na bajt niż tworzenie slotów pamięci.
+Niektóre działania, które tworzą stan w Ethereum, takie jak tworzenie nowych kont lub wdrażanie dużych inteligentnych kontraktów, były stosunkowo tanie w porównaniu do stałej przestrzeni dyskowej, którą zajmują w węzłach sieci, na przykład wdrożenie kontraktu jest znacznie tańsze w przeliczeniu na bajt niż tworzenie slotów pamięci masowej.
 
 W miarę jak Ethereum podnosi limit gazu bloku, niedoszacowane tworzenie stanu może spowodować, że baza danych będzie rosła szybciej, niż operatorzy węzłów będą w stanie za nią nadążyć.
 
@@ -125,7 +125,7 @@ W miarę jak Ethereum podnosi limit gazu bloku, niedoszacowane tworzenie stanu m
 
 Transakcja nadal ma jeden limit gazu. EIP-8037 rozlicza wykonanie i nowy stan oddzielnie: tworzenie stanu czerpie najpierw z zarezerwowanej części gazu transakcji, podczas gdy wykonanie ma swój własny limit. Zwiększenie maksymalnego rozmiaru kontraktu wynika z [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), a nie z rezerwy gazu.
 
-Dokładniejsze i bardziej przewidywalne wycenianie przechowywania danych pomoże Ethereum bezpiecznie zwiększyć jego prędkość i pojemność bez rozrostu bazy danych. Ten zrównoważony rozwój pozwoli operatorom węzłów na dalsze korzystanie ze (stosunkowo) przystępnego cenowo sprzętu przez nadchodzące lata, utrzymując dostępność stakingu domowego w celu zachowania decentralizacji sieci.
+Dokładniejsze i bardziej przewidywalne wycenianie przechowywania danych pomoże Ethereum bezpiecznie zwiększyć swoją prędkość i pojemność bez rozrostu bazy danych. Ten zrównoważony rozwój pozwoli operatorom węzłów na dalsze korzystanie ze (stosunkowo) przystępnego cenowo sprzętu przez nadchodzące lata, utrzymując dostępność domowego stakingu w celu zachowania decentralizacji sieci.
 
 **Zasoby**: [Specyfikacja techniczna EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)
 
@@ -302,13 +302,13 @@ Glamsterdam zmienia koszty gazu dla niektórych operacji. Kontrakty i narzędzia
 Aktualizacja obejmuje również zmiany dla deweloperów kontraktów:
 
 - [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) zwiększa maksymalny rozmiar wdrożonego kodu kontraktu z 24 KiB do 64 KiB.
-- Deterministyczne wstępne wdrożenie fabryki (czyli EIP-7997) wprowadza uniwersalny, wbudowany kontrakt fabryki. Pozwala to deweloperom na wdrażanie swoich aplikacji i portfeli inteligentnych kontraktów pod dokładnie tym samym adresem we wszystkich uczestniczących łańcuchach EVM.
-- Jeśli Twoja aplikacja opiera się na złożonym śledzeniu w celu znalezienia transferów ETH, funkcja emitowania logu przez transfery i spalanie ETH (czyli EIP-7708) pozwoli Ci przejść na korzystanie z logów w celu prostszego i bardziej niezawodnego rozliczania.
-- Wzrost kosztu gazu za tworzenie stanu (czyli EIP-8037) i aktualizacja kosztu gazu za dostęp do stanu (czyli EIP-8038) wprowadzają nowe modele zrównoważonego rozwoju, które zmienią niektóre koszty wdrożenia kontraktu, ponieważ tworzenie nowych kont lub stałej pamięci masowej będzie miało nową, ustandaryzowaną stałą opłatę opartą na rozmiarze utworzonych danych.
+- Deterministyczne wstępne wdrożenie fabryki (czyli EIP-7997) wprowadza uniwersalny, wbudowany kontrakt fabryki. Pozwala on deweloperom na wdrażanie ich aplikacji i portfeli inteligentnych kontraktów pod dokładnie tym samym adresem we wszystkich uczestniczących łańcuchach EVM.
+- Jeśli Twoja aplikacja opiera się na złożonym śledzeniu w celu znalezienia transferów ETH, Transfery i spalanie ETH emitują log (czyli EIP-7708) pozwoli Ci przejść na korzystanie z logów w celu prostszego i bardziej niezawodnego rozliczania.
+- Wzrost kosztu gazu za tworzenie stanu (czyli EIP-8037) i aktualizacja kosztu gazu za dostęp do stanu (czyli EIP-8038) wprowadzają nowe modele zrównoważonego rozwoju, które zmienią niektóre koszty wdrożenia kontraktu, ponieważ tworzenie nowych kont lub stałej pamięci masowej będzie miało nową ustandaryzowaną stałą opłatę opartą na rozmiarze tworzonych danych.
 
 ### Jak Glamsterdam wpłynie na pamięć masową węzła i wymagania sprzętowe? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
 Zaplanowane zmiany w Glamsterdam rozwiązują problem wzrostu stanu i ułatwiają węzłom obsługę większych bloków:
 
 - [EIP-8037](#state-creation-gas-cost-increase) podnosi koszt dodawania trwałych danych. Jego wycena jest modelowana na podstawie wzrostu stanu o 120 GiB rocznie przy limicie gazu bloku wynoszącym 150 milionów i oczekiwanym użyciu; rzeczywisty wzrost zależy od limitu gazu i aktywności sieci.
-- Listy częściowych pokwitowań bloków eth/70 (czyli EIP-7975) pozwalają węzłom na żądanie stronicowanych pokwitowań bloków, co dzieli obciążone danymi listy pokwitowań bloków na mniejsze fragmenty, aby zapobiec awariom i problemom z synchronizacją w miarę skalowania Ethereum.
+- Częściowe listy pokwitowań bloku eth/70 (czyli EIP-7975) pozwalają węzłom na żądanie paginowanych pokwitowań bloku, co dzieli ciężkie pod względem danych listy pokwitowań bloku na mniejsze fragmenty, aby zapobiec awariom i problemom z synchronizacją w miarę skalowania Ethereum.

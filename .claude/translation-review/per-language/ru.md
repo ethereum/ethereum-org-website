@@ -1,5 +1,12 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.0/10 (pre-fix)
+Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
+
+**Fixed (critical):** whole-section re-translations restored to dev wording where English was unchanged (#104/#130/#126): `7702` security section (`внешним аккаунтом`, `Open Zeppelin`, `переменную временного хранилища`, `снижения`, `цепях EVM` all regressed; only the new guide link and the `EIP-7702` renames kept), `glamsterdam` (`Масштабирование Blobs` back to `блобов`, `фундаментальных`, bullet capitalization, `Он позволяет`), `building-on-ethereum-in-2026` (about 30 stylistic swaps and `Хегота` -> Latin `Hegotá`; rebuilt from dev with only the Hoodi paragraph new). `web3`: `metaTitle` was English (`What is web3 ...`); `Web3` left Latin on dev and in four PR lines, `Веб3`/`Веб1`/`Веб2` per ETHGlossary applied in all body lines; `Твиттер`/`Дискорд` kept (ru glossary; the PR reverted them to Latin); `ДАО` -> `DAO` (glossary); `(l2)` dropped where English has the bare long form; `уровня 1 (l1)`/`(L1)` -> bare `L1` where English is bare (#112). New text fixes: `фиксированные стипендии газа` (gas stipend) -> `фиксированный запас газа (gas stipend)`.
+
+**Open (warnings):** `7702` `title` still `Пектра 7702` (English is `Pectra EIP-7702`); heading-count en=10 tr=8 on `7702` is pre-existing on dev (Abstract and Best practices headings absent; needs a pipeline re-run); `Мейннет` vs `основная сеть` mix.
+
 ## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 8.8/10
 Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
 
