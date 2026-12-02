@@ -1,50 +1,50 @@
 ---
 title: Pengantar Web3
-metaTitle: What is web3 and why is it important?
+metaTitle: Apa itu Web3 dan mengapa ini penting?
 description: "Pengantar Web3—evolusi berikutnya dari World Wide Web—dan mengapa ini penting."
 lang: id
 ---
 
-Sentralisasi telah membantu mengikutsertakan miliaran orang ke World Wide Web dan menciptakan infrastruktur yang stabil dan kuat tempat ia hidup. Pada saat yang sama, segelintir entitas tersentralisasi memiliki cengkeraman kuat pada sebagian besar World Wide Web, secara sepihak memutuskan apa yang seharusnya dan tidak seharusnya diizinkan.
+Sentralisasi telah membantu membawa miliaran orang ke World Wide Web dan menciptakan infrastruktur yang stabil dan kuat tempat web itu hidup. Pada saat yang sama, segelintir entitas tersentralisasi memiliki cengkeraman kuat pada sebagian besar World Wide Web, secara sepihak memutuskan apa yang seharusnya dan tidak seharusnya diizinkan.
 
-Web3 adalah jawaban untuk dilema ini. Alih-alih Web yang dimonopoli oleh perusahaan teknologi besar, Web3 merangkul desentralisasi dan sedang dibangun, dioperasikan, dan dimiliki oleh para penggunanya. Web3 menempatkan kekuasaan di tangan individu, bukan korporasi.
-Sebelum kita berbicara tentang Web3, mari kita jelajahi bagaimana kita sampai di sini.
+Web3 adalah jawaban untuk dilema ini. Alih-alih Web yang dimonopoli oleh perusahaan teknologi besar, Web3 merangkul desentralisasi dan sedang dibangun, dioperasikan, serta dimiliki oleh para penggunanya. Web3 meletakkan kekuasaan di tangan individu, bukan korporasi.
+Sebelum kita berbicara tentang Web3, mari kita telusuri bagaimana kita bisa sampai di sini.
 
 <Divider />
 
 ## Web awal {#early-internet}
 
-Sebagian besar orang menganggap Web sebagai pilar kehidupan modern yang berkelanjutan—ia ditemukan dan telah ada sejak saat itu. Namun, Web yang sebagian besar dari kita kenal saat ini cukup berbeda dari yang dibayangkan pada awalnya. Untuk memahaminya dengan lebih baik, akan sangat membantu jika kita membagi sejarah singkat Web ke dalam periode-periode yang longgar—Web1 dan Web2.
+Sebagian besar orang menganggap Web sebagai pilar kehidupan modern yang berkelanjutan—diciptakan dan terus ada sejak saat itu. Namun, Web yang sebagian besar dari kita kenal saat ini cukup berbeda dari yang dibayangkan pada awalnya. Untuk memahaminya dengan lebih baik, ada baiknya membagi sejarah singkat Web ke dalam periode-periode yang longgar—Web1 dan Web2.
 
 ### Web1: Hanya-Baca (1990-2004) {#web1}
 
-Pada tahun 1989, di CERN, Jenewa, Tim Berners-Lee sibuk mengembangkan protokol yang akan menjadi World Wide Web. Idenya? Untuk menciptakan protokol terbuka dan terdesentralisasi yang memungkinkan berbagi informasi dari mana saja di Bumi.
+Pada tahun 1989, di CERN, Jenewa, Tim Berners-Lee sibuk mengembangkan protokol yang akan menjadi World Wide Web. Idenya? Untuk menciptakan protokol yang terbuka dan terdesentralisasi yang memungkinkan berbagi informasi dari mana saja di Bumi.
 
-Awal mula ciptaan Berners-Lee, yang sekarang dikenal sebagai 'Web1', terjadi kira-kira antara tahun 1990 hingga 2004. Web1 sebagian besar adalah situs web statis yang dimiliki oleh perusahaan, dan hampir tidak ada interaksi antar pengguna - individu jarang memproduksi konten - yang menyebabkannya dikenal sebagai web hanya-baca.
+Awal mula ciptaan Berners-Lee, yang kini dikenal sebagai 'Web1', terjadi kira-kira antara tahun 1990 hingga 2004. Web1 sebagian besar adalah situs web statis yang dimiliki oleh perusahaan, dan hampir tidak ada interaksi antar pengguna - individu jarang memproduksi konten - sehingga dikenal sebagai web hanya-baca.
 
 ### Web2: Baca-Tulis (2004-sekarang) {#web2}
 
-Periode Web2 dimulai pada tahun 2004 dengan munculnya platform media sosial. Alih-alih hanya-baca, web berevolusi menjadi baca-tulis. Alih-alih perusahaan menyediakan konten kepada pengguna, mereka juga mulai menyediakan platform untuk membagikan konten yang dibuat pengguna dan terlibat dalam interaksi antar pengguna. Seiring semakin banyaknya orang yang daring, segelintir perusahaan teratas mulai mengendalikan jumlah lalu lintas dan nilai yang dihasilkan di web secara tidak proporsional. Web2 juga melahirkan model pendapatan yang didorong oleh iklan. Meskipun pengguna dapat membuat konten, mereka tidak memilikinya atau mendapatkan keuntungan dari monetisasinya.
+Periode Web2 dimulai pada tahun 2004 dengan munculnya platform media sosial. Alih-alih hanya-baca, web berevolusi menjadi baca-tulis. Alih-alih perusahaan menyediakan konten kepada pengguna, mereka juga mulai menyediakan platform untuk berbagi konten yang dibuat pengguna dan terlibat dalam interaksi antar pengguna. Seiring semakin banyaknya orang yang daring, segelintir perusahaan teratas mulai mengendalikan jumlah lalu lintas dan nilai yang dihasilkan di web secara tidak proporsional. Web2 juga melahirkan model pendapatan yang didorong oleh iklan. Meskipun pengguna dapat membuat konten, mereka tidak memilikinya atau mendapatkan keuntungan dari monetisasinya.
 
 <Divider />
 
 ## Web3: Baca-Tulis-Miliki {#web3}
 
-Premis 'Web3' diciptakan oleh salah satu pendiri [Ethereum](/) Gavin Wood tak lama setelah Ethereum diluncurkan pada tahun 2014. Gavin mengungkapkan solusi untuk masalah yang dirasakan oleh banyak pengadopsi kripto awal: Web mewajibkan terlalu banyak kepercayaan. Artinya, sebagian besar Web yang orang kenal dan gunakan saat ini bergantung pada kepercayaan terhadap segelintir perusahaan swasta untuk bertindak demi kepentingan terbaik publik.
+Premis 'Web3' diciptakan oleh salah satu pendiri [Ethereum](/), Gavin Wood, tak lama setelah Ethereum diluncurkan pada tahun 2014. Gavin merumuskan solusi untuk masalah yang dirasakan oleh banyak pengadopsi awal kripto: Web membutuhkan terlalu banyak kepercayaan. Artinya, sebagian besar Web yang dikenal dan digunakan orang saat ini bergantung pada kepercayaan terhadap segelintir perusahaan swasta untuk bertindak demi kepentingan terbaik publik.
 
 <WebErasDiagram />
 
 ### Apa itu Web3? {#what-is-web3}
 
-Web3 telah menjadi istilah umum untuk visi internet baru yang lebih baik. Pada intinya, Web3 menggunakan rantai blok, mata uang kripto, dan NFT untuk mengembalikan kekuasaan kepada pengguna dalam bentuk kepemilikan. [Sebuah postingan tahun 2020 di Twitter](https://twitter.com/himgajria/status/1266415636789334016) mengatakannya dengan sangat baik: Web1 adalah hanya-baca, Web2 adalah baca-tulis, Web3 akan menjadi baca-tulis-miliki.
+Web3 telah menjadi istilah umum untuk visi internet baru yang lebih baik. Pada intinya, Web3 menggunakan rantai blok, mata uang kripto, dan NFT untuk mengembalikan kekuasaan kepada pengguna dalam bentuk kepemilikan. [Sebuah postingan tahun 2020 di Twitter](https://twitter.com/himgajria/status/1266415636789334016) menyatakannya dengan sangat baik: Web1 adalah hanya-baca, Web2 adalah baca-tulis, Web3 akan menjadi baca-tulis-miliki.
 
-#### Ide inti Web3 {#core-ideas}
+#### Gagasan inti Web3 {#core-ideas}
 
-Meskipun menantang untuk memberikan definisi yang kaku tentang apa itu Web3, beberapa prinsip inti memandu penciptaannya.
+Meskipun sulit untuk memberikan definisi kaku tentang apa itu Web3, beberapa prinsip inti memandu penciptaannya.
 
 - **Web3 terdesentralisasi:** alih-alih sebagian besar internet dikendalikan dan dimiliki oleh entitas tersentralisasi, kepemilikan didistribusikan di antara para pembangun dan penggunanya.
 - **Web3 tanpa izin:** setiap orang memiliki akses yang sama untuk berpartisipasi dalam Web3, dan tidak ada yang dikecualikan.
-- **Web3 memiliki pembayaran asli:** ia menggunakan mata uang kripto untuk membelanjakan dan mengirim uang secara daring alih-alih mengandalkan infrastruktur bank dan pemroses pembayaran yang sudah usang.
+- **Web3 memiliki pembayaran asli:** ia menggunakan mata uang kripto untuk membelanjakan dan mengirim uang secara daring alih-alih mengandalkan infrastruktur bank dan pemroses pembayaran yang sudah ketinggalan zaman.
 - **Web3 tanpa kepercayaan:** ia beroperasi menggunakan insentif dan mekanisme ekonomi alih-alih mengandalkan pihak ketiga tepercaya.
 
 ### Mengapa Web3 penting? {#why-is-web3-important}
@@ -81,9 +81,9 @@ Web2 mewajibkan pembuat konten untuk memercayai platform agar tidak mengubah atu
 
 Selain memiliki data Anda di Web3, Anda dapat memiliki platform sebagai sebuah kolektif, menggunakan token yang bertindak seperti saham di sebuah perusahaan. DAO memungkinkan Anda mengoordinasikan kepemilikan terdesentralisasi dari sebuah platform dan membuat keputusan tentang masa depannya.
 
-DAO didefinisikan secara teknis sebagai [kontrak pintar](/glossary/#smart-contract) yang disepakati yang mengotomatiskan pengambilan keputusan terdesentralisasi atas sekumpulan sumber daya (token). Pengguna dengan token memberikan suara tentang bagaimana sumber daya dihabiskan, dan kode secara otomatis menjalankan hasil pemungutan suara.
+DAO didefinisikan secara teknis sebagai [kontrak pintar](/glossary/#smart-contract) yang disepakati yang mengotomatiskan pengambilan keputusan terdesentralisasi atas sekumpulan sumber daya (token). Pengguna dengan token memberikan suara tentang bagaimana sumber daya dihabiskan, dan kode secara otomatis menjalankan hasil pemungutan suara tersebut.
 
-Namun, orang-orang mendefinisikan banyak komunitas Web3 sebagai DAO. Komunitas-komunitas ini semuanya memiliki tingkat desentralisasi dan otomatisasi oleh kode yang berbeda. Saat ini, kami sedang mengeksplorasi apa itu DAO dan bagaimana mereka mungkin berevolusi di masa depan.
+Namun, orang-orang mendefinisikan banyak komunitas Web3 sebagai DAO. Komunitas-komunitas ini semuanya memiliki tingkat desentralisasi dan otomatisasi oleh kode yang berbeda-beda. Saat ini, kami sedang mengeksplorasi apa itu DAO dan bagaimana mereka mungkin berevolusi di masa depan.
 
 <Alert variant="update">
 <AlertEmoji text=":eyes:"/>
@@ -116,17 +116,17 @@ Terlepas dari berbagai manfaat Web3 dalam bentuknya saat ini, masih ada banyak k
 
 ### Aksesibilitas {#accessibility}
 
-Fitur-fitur penting Web3, seperti Masuk dengan Ethereum, sudah tersedia untuk digunakan siapa saja tanpa biaya. Namun, biaya relatif transaksi masih sangat mahal bagi banyak orang. Web3 lebih kecil kemungkinannya untuk dimanfaatkan di negara-negara berkembang yang kurang makmur karena biaya transaksi yang tinggi. Di Ethereum, tantangan-tantangan ini sedang diselesaikan melalui [peta jalan](/roadmap/) dan [solusi penskalaan lapisan 2](/glossary/#layer-2). Teknologinya sudah siap, tetapi kita membutuhkan tingkat adopsi yang lebih tinggi pada lapisan 2 untuk membuat Web3 dapat diakses oleh semua orang.
+Fitur-fitur penting Web3, seperti Masuk dengan Ethereum, sudah tersedia untuk digunakan siapa saja tanpa biaya. Namun, biaya relatif transaksi masih sangat mahal bagi banyak orang. Web3 cenderung kurang dimanfaatkan di negara-negara berkembang yang kurang makmur karena biaya transaksi yang tinggi. Di Ethereum, tantangan-tantangan ini sedang diselesaikan melalui [peta jalan](/roadmap/) dan [solusi penskalaan lapisan 2 (l2)](/glossary/#layer-2). Teknologinya sudah siap, tetapi kita membutuhkan tingkat adopsi yang lebih tinggi pada lapisan 2 (l2) untuk membuat Web3 dapat diakses oleh semua orang.
 
 ### Pengalaman pengguna {#user-experience}
 
-Hambatan teknis untuk masuk menggunakan Web3 saat ini terlalu tinggi. Pengguna harus memahami masalah keamanan, memahami dokumentasi teknis yang kompleks, dan menavigasi antarmuka pengguna yang tidak intuitif. [Penyedia dompet](/wallets/find-wallet/), khususnya, sedang berupaya untuk menyelesaikan ini, tetapi lebih banyak kemajuan diperlukan sebelum Web3 diadopsi secara massal.
+Hambatan teknis untuk masuk menggunakan Web3 saat ini terlalu tinggi. Pengguna harus memahami masalah keamanan, mengerti dokumentasi teknis yang kompleks, dan menavigasi antarmuka pengguna yang tidak intuitif. [Penyedia dompet](/wallets/find-wallet/), khususnya, sedang berupaya untuk menyelesaikan ini, tetapi lebih banyak kemajuan diperlukan sebelum Web3 diadopsi secara massal.
 
 ### Edukasi {#education}
 
-Web3 memperkenalkan paradigma baru yang mewajibkan pembelajaran model mental yang berbeda dari yang digunakan di Web2. Dorongan edukasi serupa terjadi ketika Web1 mendapatkan popularitas di akhir tahun 1990-an; para pendukung world wide web menggunakan serangkaian teknik edukasi untuk mengedukasi publik mulai dari metafora sederhana (jalan raya informasi, peramban, berselancar di web) hingga [siaran televisi](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 tidaklah sulit, tetapi berbeda. Inisiatif edukasi yang menginformasikan pengguna Web2 tentang paradigma Web3 ini sangat penting untuk keberhasilannya.
+Web3 memperkenalkan paradigma baru yang mensyaratkan pembelajaran model mental yang berbeda dari yang digunakan di Web2. Dorongan edukasi serupa terjadi ketika Web1 mulai populer pada akhir 1990-an; para pendukung world wide web menggunakan serangkaian teknik edukasi untuk mendidik publik mulai dari metafora sederhana (jalan raya informasi, peramban, berselancar di web) hingga [siaran televisi](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 tidaklah sulit, tetapi berbeda. Inisiatif edukasi yang menginformasikan pengguna Web2 tentang paradigma Web3 ini sangat penting bagi keberhasilannya.
 
-Ethereum.org telah berkontribusi pada edukasi Web3 melalui [Program Terjemahan](/contributing/translation-program/)-nya, yang membuat konten penting Ethereum tersedia dalam puluhan bahasa.
+Ethereum.org telah berkontribusi pada edukasi Web3 melalui [Program Terjemahan](/contributing/translation-program/)-nya, yang membuat konten Ethereum yang penting tersedia dalam puluhan bahasa.
 
 ### Infrastruktur tersentralisasi {#centralized-infrastructure}
 
@@ -134,7 +134,7 @@ Ekosistem Web3 masih muda dan berkembang dengan cepat. Akibatnya, saat ini ia be
 
 ## Masa depan yang terdesentralisasi {#decentralized-future}
 
-Web3 adalah ekosistem yang masih muda dan terus berkembang. Gavin Wood menciptakan istilah tersebut pada tahun 2014, tetapi banyak dari ide-ide ini baru saja menjadi kenyataan. Pada tahun lalu saja, telah terjadi lonjakan minat yang cukup besar terhadap mata uang kripto, peningkatan pada solusi penskalaan lapisan 2, eksperimen besar-besaran dengan bentuk tata kelola baru, dan revolusi dalam identitas digital.
+Web3 adalah ekosistem yang masih muda dan terus berkembang. Gavin Wood menciptakan istilah tersebut pada tahun 2014, tetapi banyak dari gagasan ini baru saja menjadi kenyataan. Pada tahun lalu saja, telah terjadi lonjakan minat yang cukup besar terhadap mata uang kripto, peningkatan pada solusi penskalaan lapisan 2 (l2), eksperimen besar-besaran dengan bentuk tata kelola baru, dan revolusi dalam identitas digital.
 
 Kita baru berada di awal penciptaan Web yang lebih baik dengan Web3, tetapi seiring kita terus meningkatkan infrastruktur yang akan mendukungnya, masa depan Web terlihat cerah.
 

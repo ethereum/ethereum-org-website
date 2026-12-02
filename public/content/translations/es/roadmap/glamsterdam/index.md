@@ -13,13 +13,13 @@ La actualización Glamsterdam es solo un paso en los objetivos de desarrollo a l
 </AlertContent>
 </Alert>
 
-La próxima actualización Glamsterdam de [Ethereum](/) está diseñada para despejar el camino hacia la próxima generación de escalado. Glamsterdam recibe su nombre de la combinación de "Amsterdam" (actualización de la capa de ejecución, nombrada por una ubicación anterior de Devconnect) y "Gloas" (actualización de la capa de consenso, nombrada por una estrella).
+La próxima actualización Glamsterdam de [Ethereum](/) está diseñada para despejar el camino hacia la próxima generación de escalabilidad. Glamsterdam recibe su nombre de la combinación de "Amsterdam" (actualización de la capa de ejecución, nombrada por una ubicación anterior de Devconnect) y "Gloas" (actualización de la capa de consenso, nombrada por una estrella).
 
 Glamsterdam ha estado activa en la red de prueba Sepolia desde el 6 de octubre de 2026. El [anuncio de la Fundación Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirma la activación de Hoodi para el **15 de diciembre de 2026 a las 19:12:24 UTC** (época 143.616). Está programado que el límite de gas del bloque de Hoodi aumente a 200 millones en la misma época, igualando a Sepolia. **La activación en la Red principal aún no está programada.** Siga el [cronograma de Glamsterdam en Forkcast](https://forkcast.org/upgrade/glamsterdam) para conocer el progreso.
 
-Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la L1 reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
+Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la capa 1 (L1) reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
 
-Mientras que Fusaka se centró en refinamientos fundamentales, Glamsterdam avanza en los objetivos de "Escalar la L1" y "Escalar los blobs" al consagrar la separación de funciones entre los diferentes participantes de la red e introducir formas más eficientes de manejar los datos para preparar el [estado](/glossary/#state) para la paralelización de alta capacidad de procesamiento.
+Mientras que Fusaka se centró en refinamientos fundamentales, Glamsterdam avanza en los objetivos de "Escalar la L1" y "Escalar los blobs" al consagrar la separación de funciones entre los diferentes participantes de la red, e introducir formas más eficientes de manejar los datos para preparar el [estado](/glossary/#state) para la paralelización de alta capacidad de procesamiento.
 
 Estas mejoras garantizan que Ethereum siga siendo rápido, asequible y descentralizado a medida que maneja más actividad, al tiempo que mantiene los requisitos de hardware manejables para las personas que ejecutan [nodos](/glossary/#node) en casa.
 
@@ -37,9 +37,9 @@ Esta página cubre cambios seleccionados de Glamsterdam, incluido el [aumento pr
 
 La actualización Glamsterdam se centra en tres objetivos principales:
 
-- Acelerar el procesamiento (paralelización): reorganizar cómo la red registra las dependencias de datos, para que pueda procesar de forma segura muchas transacciones al mismo tiempo en lugar de en una secuencia lenta, una por una.
-- Ampliar la capacidad: dividir el trabajo pesado de crear y verificar bloques, dando a la red más tiempo para propagar mayores cantidades de datos sin ralentizarse.
-- Prevenir la sobrecarga de la base de datos (sostenibilidad): ajustar las tarifas de la red para reflejar con precisión el costo de hardware a largo plazo de almacenar nuevos datos, desbloqueando futuros aumentos del límite de gas mientras se previene la degradación del rendimiento del hardware.
+- Acelerar el procesamiento (paralelización): Reorganizar cómo la red registra las dependencias de datos, para que pueda procesar de forma segura muchas transacciones al mismo tiempo en lugar de en una secuencia lenta, una por una.
+- Ampliar la capacidad: Dividir el trabajo pesado de crear y verificar bloques, dando a la red más tiempo para propagar mayores cantidades de datos sin ralentizarse.
+- Prevenir la sobrecarga de la base de datos (sostenibilidad): Ajustar las tarifas de la red para reflejar con precisión el costo de hardware a largo plazo de almacenar nuevos datos, desbloqueando futuros aumentos del límite de gas mientras se previene la degradación del rendimiento del hardware.
 
 En resumen, Glamsterdam introducirá cambios estructurales para garantizar que a medida que la red aumente su capacidad, siga siendo sostenible y el rendimiento se mantenga alto.
 
@@ -111,7 +111,7 @@ A medida que la red Ethereum crece más rápido, es importante garantizar que el
 
 <EipTag upgrade="glamsterdam" id={8037} />
 
-- Garantiza que las tarifas para crear nuevas cuentas o contratos inteligentes reflejen con precisión la carga a largo plazo que imponen a la base de datos de Ethereum.
+- Garantiza que las tarifas para crear nuevas cuentas o contratos inteligentes reflejen con precisión la carga a largo plazo que imponen a la base de datos de Ethereum
 - Establece un **costo fijo por byte de estado (CPSB)** utilizando un modelo que apunta a 120 GiB de crecimiento del estado por año con un límite de gas del bloque de 150 millones y el uso esperado.
 - Mide la creación de estado por separado de la ejecución dentro de un único límite de gas de transacción.
 
@@ -125,7 +125,7 @@ El **Aumento del costo de gas de creación de estado (EIP-8037)** hace que el co
 
 Una transacción todavía tiene un límite de gas. La EIP-8037 contabiliza la ejecución y el nuevo estado por separado: la creación de estado se extrae primero de una porción reservada del gas de la transacción, mientras que la ejecución tiene su propio límite. El aumento en el tamaño máximo del contrato proviene de la [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), no de la reserva de gas.
 
-Fijar el precio del almacenamiento de datos de manera más precisa y predecible ayudará a Ethereum a aumentar de manera segura su velocidad y capacidad sin sobrecargar la base de datos. Esta sostenibilidad permitirá a los operadores de nodos continuar usando hardware (relativamente) asequible en los años venideros, manteniendo el staking en casa accesible para mantener la descentralización de la red.
+Fijar el precio del almacenamiento de datos de manera más precisa y predecible ayudará a Ethereum a aumentar de forma segura su velocidad y capacidad sin sobrecargar la base de datos. Esta sostenibilidad permitirá a los operadores de nodos continuar usando hardware (relativamente) asequible en los próximos años, manteniendo accesible el staking en casa para mantener la descentralización de la red.
 
 **Recursos**: [Especificación técnica de la EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)
 
@@ -283,7 +283,7 @@ Para mantener la sincronización con la red Ethereum después de la actualizaci�
 
 Si hace staking en Hoodi, actualice tanto sus clientes de ejecución como de consenso antes de la activación. Utilice las [versiones compatibles con Hoodi y la guía para operadores](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Este anuncio de la red de prueba no requiere ninguna acción por parte de los participantes de la Red principal. Siga los [Anuncios del protocolo en el blog de la EF](https://blog.ethereum.org/category/protocol) para el anuncio separado de la Red principal.
 
-Para validar su configuración antes de que Glamsterdam se active en la Red principal, puede ejecutar un validador en las redes de prueba. Las bifurcaciones de las redes de prueba también se anuncian en la lista de correo y en el blog.
+Para validar su configuración antes de que Glamsterdam se active en la Red principal, puede ejecutar un validador en redes de prueba. Las bifurcaciones de las redes de prueba también se anuncian en la lista de correo y en el blog.
 
 ### ¿Qué mejoras incluirá Glamsterdam para el escalado de la L1? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
@@ -303,7 +303,7 @@ La actualización también incluye cambios para los desarrolladores de contratos
 
 - La [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) aumenta el tamaño máximo del código del contrato desplegado de 24 KiB a 64 KiB.
 - El despliegue previo de fábrica determinista (o EIP-7997) introduce un contrato de fábrica universal e integrado. Permite a los desarrolladores desplegar sus aplicaciones y billeteras de contratos inteligentes en exactamente la misma dirección en todas las cadenas EVM participantes.
-- Si su aplicación depende de un rastreo complejo para encontrar transferencias de ETH, el registro que emiten las transferencias y quemas de ETH (o EIP-7708) le permitirá cambiar al uso de registros para una contabilidad más simple y confiable.
+- Si su aplicación depende de un rastreo complejo para encontrar transferencias de ETH, Las transferencias y quemas de ETH emiten un registro (o EIP-7708) le permitirá cambiar al uso de registros para una contabilidad más simple y confiable.
 - El aumento del costo de gas de creación de estado (o EIP-8037) y la actualización del costo de gas de acceso al estado (o EIP-8038) introducen nuevos modelos de sostenibilidad que cambiarán ciertos costos de despliegue de contratos, ya que la creación de nuevas cuentas o almacenamiento permanente tendrá una nueva tarifa fija estandarizada basada en el tamaño de los datos creados.
 
 ### ¿Cómo afectará Glamsterdam al almacenamiento de los nodos y a los requisitos de hardware? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
@@ -311,4 +311,4 @@ La actualización también incluye cambios para los desarrolladores de contratos
 Los cambios programados de Glamsterdam abordan el crecimiento del estado y facilitan que los nodos manejen bloques más grandes:
 
 - La [EIP-8037](#state-creation-gas-cost-increase) aumenta el costo de agregar datos permanentes. Su precio está modelado en 120 GiB de crecimiento del estado por año con un límite de gas del bloque de 150 millones y el uso esperado; el crecimiento real depende del límite de gas y la actividad de la red.
-- Las listas de recibos de bloques parciales eth/70 (o EIP-7975) permiten a los nodos solicitar recibos de bloques paginados, lo que divide las listas de recibos de bloques con gran cantidad de datos en fragmentos más pequeños para evitar bloqueos y problemas de sincronización a medida que Ethereum escala.
+- Las listas parciales de recibos de bloques eth/70 (o EIP-7975) permiten a los nodos solicitar recibos de bloques paginados, lo que divide las listas de recibos de bloques con gran cantidad de datos en fragmentos más pequeños para evitar bloqueos y problemas de sincronización a medida que Ethereum escala.

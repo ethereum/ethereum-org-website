@@ -1,7 +1,7 @@
 ---
 title: Pectra 7702
 metaTitle: Pectra EIP-7702 guidelines
-description: "Scopri di più su 7702 nella versione Pectra"
+description: Scopri di più su 7702 nella versione Pectra
 lang: it
 ---
 
@@ -69,38 +69,38 @@ Svantaggi del pattern proxy:
 - **Dipendenza da attori esterni**: Devi fare affidamento su un team esterno affinché non esegua l'aggiornamento a un contratto non sicuro.
 ## Considerazioni sulla sicurezza {#security-considerations}
 
-**Protezione da rientranza**: Con l'introduzione della delega dell'EIP-7702, l'account di un utente può passare dinamicamente da un account di proprietà esterna (EOA) a uno smart contract (SC). Questa flessibilità consente all'account sia di avviare transazioni che di essere il bersaglio di chiamate. Di conseguenza, gli scenari in cui un account chiama se stesso ed effettua chiamate esterne avranno `msg.sender` uguale a `tx.origin`, il che compromette alcune ipotesi di sicurezza che in precedenza si basavano sul fatto che `tx.origin` fosse sempre un EOA.
+**Protezione da rientranza**: Con l'introduzione della delega EIP-7702, l'account di un utente può passare dinamicamente da un Externally Owned Account (EOA) a uno Smart Contract (SC). Questa flessibilità consente all'account sia di avviare transazioni sia di essere il bersaglio di chiamate. Di conseguenza, gli scenari in cui un account chiama se stesso ed effettua chiamate esterne avranno `msg.sender` uguale a `tx.origin`, il che mina alcune ipotesi di sicurezza che in precedenza si basavano sul fatto che `tx.origin` fosse sempre un EOA.
 
 Per gli sviluppatori di smart contract, non è più sicuro presumere che `tx.origin` si riferisca a un EOA. Allo stesso modo, utilizzare `msg.sender == tx.origin` come salvaguardia contro gli attacchi di rientranza non è più una strategia affidabile.
 
-In futuro, gli sviluppatori dovrebbero progettare partendo dal presupposto che qualsiasi partecipante al sistema potrebbe essere uno smart contract. In alternativa, potrebbero implementare una protezione esplicita dalla rientranza utilizzando protezioni da rientranza con un pattern di modificatore `nonReentrant`. Consigliamo di seguire un modificatore verificato, ad es. la [protezione da rientranza di OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Potrebbero anche utilizzare una [variabile di archiviazione transitoria](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+D'ora in poi, gli sviluppatori dovrebbero progettare partendo dal presupposto che qualsiasi partecipante al sistema potrebbe essere uno smart contract. In alternativa, potrebbero implementare una protezione esplicita dalla rientranza utilizzando protezioni da rientranza con pattern di modificatori `nonReentrant`. Raccomandiamo di seguire un modificatore verificato, ad es. la [Reentrancy Guard di OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Potrebbero anche utilizzare una [variabile di archiviazione transitoria](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Considerazioni sulla sicurezza dell'inizializzazione**
 
-L'implementazione dei contratti di delega dell'EIP-7702 introduce sfide di sicurezza specifiche, in particolare per quanto riguarda il processo di inizializzazione. Una vulnerabilità critica si presenta quando la funzione di inizializzazione (`init`) è accoppiata atomicamente al processo di delega. In tali casi, un frontrunner potrebbe intercettare la firma della delega ed eseguire la funzione `init` con parametri alterati, assumendo potenzialmente il controllo dell'account.
+L'implementazione dei contratti di delega EIP-7702 introduce sfide di sicurezza specifiche, in particolare per quanto riguarda il processo di inizializzazione. Una vulnerabilità critica si presenta quando la funzione di inizializzazione (`init`) è accoppiata atomicamente al processo di delega. In tali casi, un frontrunner potrebbe intercettare la firma di delega ed eseguire la funzione `init` con parametri alterati, assumendo potenzialmente il controllo dell'account.
 
-Questo rischio è particolarmente pertinente quando si tenta di utilizzare le implementazioni esistenti di Smart Contract Account (SCA) con l'EIP-7702 senza modificarne i meccanismi di inizializzazione.
+Questo rischio è particolarmente pertinente quando si tenta di utilizzare implementazioni esistenti di Smart Contract Account (SCA) con l'EIP-7702 senza modificarne i meccanismi di inizializzazione.
 
 **Soluzioni per mitigare le vulnerabilità di inizializzazione**
 
 - Implementare `initWithSig`  
-  Sostituire la funzione standard `init` con una funzione `initWithSig` che richiede all'utente di firmare i parametri di inizializzazione. Questo approccio garantisce che l'inizializzazione possa procedere solo con il consenso esplicito dell'utente, mitigando così i rischi di inizializzazione non autorizzata.
+  Sostituisci la funzione standard `init` con una funzione `initWithSig` che richiede all'utente di firmare i parametri di inizializzazione. Questo approccio garantisce che l'inizializzazione possa procedere solo con il consenso esplicito dell'utente, mitigando così i rischi di inizializzazione non autorizzata.
 
 - Utilizzare l'EntryPoint dell'ERC-4337  
-  Richiedere che la funzione di inizializzazione venga chiamata esclusivamente dal contratto EntryPoint dell'ERC-4337. Questo metodo sfrutta il framework di convalida ed esecuzione standardizzato fornito dall'ERC-4337, aggiungendo un ulteriore livello di sicurezza al processo di inizializzazione.  
+  Richiedi che la funzione di inizializzazione sia chiamata esclusivamente dal contratto EntryPoint dell'ERC-4337. Questo metodo sfrutta il framework standardizzato di convalida ed esecuzione fornito dall'ERC-4337, aggiungendo un ulteriore livello di sicurezza al processo di inizializzazione.  
   _(Vedi: [Documentazione di Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Adottando queste soluzioni, gli sviluppatori possono migliorare la sicurezza dei contratti di delega dell'EIP-7702, salvaguardando da potenziali attacchi di frontrunning durante la fase di inizializzazione.
+Adottando queste soluzioni, gli sviluppatori possono migliorare la sicurezza dei contratti di delega EIP-7702, salvaguardandosi da potenziali attacchi di frontrunning durante la fase di inizializzazione.
 
 **Collisioni di archiviazione** La delega del codice non cancella l'archiviazione esistente. Quando si migra da un contratto di delega a un altro, i dati residui del contratto precedente rimangono. Se il nuovo contratto utilizza gli stessi slot di archiviazione ma li interpreta in modo diverso, può causare comportamenti imprevisti. Ad esempio, se la delega iniziale era a un contratto in cui uno slot di archiviazione rappresenta un `bool` e la delega successiva è a un contratto in cui lo stesso slot rappresenta un `uint`, la mancata corrispondenza può portare a risultati imprevedibili.
 
-**Rischi di phishing** Con l'implementazione della delega dell'EIP-7702, gli asset nell'account di un utente potrebbero essere interamente controllati da smart contract. Se un utente delega inconsapevolmente il proprio account a un contratto dannoso, un utente malintenzionato potrebbe facilmente ottenerne il controllo e rubare fondi. Quando si utilizza `chain_id=0` la delega viene applicata a tutti gli ID della catena. Delega solo a un contratto immutabile (non delegare mai a un proxy) e solo a contratti che sono stati distribuiti utilizzando CREATE2 (con initcode standard - nessun contratto metamorfico) in modo che il distributore non possa distribuire qualcosa di diverso allo stesso indirizzo altrove. Altrimenti la tua delega mette a rischio il tuo account su tutte le altre catene EVM.
+**Rischi di phishing** Con l'implementazione della delega EIP-7702, gli asset nell'account di un utente potrebbero essere interamente controllati da smart contract. Se un utente delega inconsapevolmente il proprio account a un contratto dannoso, un utente malintenzionato potrebbe facilmente assumerne il controllo e rubare i fondi. Quando si utilizza `chain_id=0` la delega viene applicata a tutti gli ID della catena. Delega solo a un contratto immutabile (non delegare mai a un proxy) e solo a contratti che sono stati distribuiti utilizzando CREATE2 (con initcode standard - nessun contratto metamorfico) in modo che il distributore non possa distribuire qualcosa di diverso allo stesso indirizzo altrove. Altrimenti la tua delega mette a rischio il tuo account su tutte le altre catene EVM.
 
 Quando gli utenti eseguono firme delegate, il contratto di destinazione che riceve la delega dovrebbe essere visualizzato in modo chiaro e ben visibile per aiutare a mitigare i rischi di phishing.
 
 Se un account è già stato delegato a un contratto che non riconosci, [Come controllare e rimuovere una delega dell'EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) mostra come trovare la delega e cancellarla.
 
-**Superficie fidata minima e sicurezza**: Pur offrendo flessibilità, un contratto di delega dovrebbe mantenere la sua logica di base minima e verificabile. Il contratto è di fatto un'estensione dell'EOA dell'utente, quindi qualsiasi difetto può essere catastrofico. Le implementazioni dovrebbero seguire le migliori pratiche della community di sicurezza degli smart contract. Ad esempio, le funzioni del costruttore o dell'inizializzatore devono essere accuratamente protette: come evidenziato da Alchemy, se si utilizza un pattern proxy con l'EIP-7702, un inizializzatore non protetto potrebbe consentire a un utente malintenzionato di assumere il controllo dell'account. I team dovrebbero mirare a mantenere semplice il codice onchain: il contratto dell'EIP-7702 di Ambire è di sole ~200 righe di Solidity, riducendo deliberatamente la complessità per diminuire i bug. È necessario trovare un equilibrio tra una logica ricca di funzionalità e la semplicità che facilita l'auditing.
+**Superficie fidata minima e sicurezza**: Pur offrendo flessibilità, un contratto di delega dovrebbe mantenere la sua logica di base minima e verificabile. Il contratto è di fatto un'estensione dell'EOA dell'utente, quindi qualsiasi difetto può essere catastrofico. Le implementazioni dovrebbero seguire le migliori pratiche della comunità di sicurezza degli smart contract. Ad esempio, le funzioni del costruttore o dell'inizializzatore devono essere accuratamente protette: come evidenziato da Alchemy, se si utilizza un pattern proxy con il 7702, un inizializzatore non protetto potrebbe consentire a un utente malintenzionato di assumere il controllo dell'account. I team dovrebbero mirare a mantenere semplice il codice onchain: il contratto 7702 di Ambire è di sole ~200 righe di Solidity, riducendo deliberatamente la complessità per diminuire i bug. È necessario trovare un equilibrio tra una logica ricca di funzionalità e la semplicità che facilita l'auditing.
 
 ### Implementazioni note
 
