@@ -1,6 +1,6 @@
 ---
 title: "مقدمة إلى ويب 3"
-metaTitle: "What is web3 and why is it important?"
+metaTitle: "ما هو ويب 3 ولماذا هو مهم؟"
 description: "مقدمة إلى ويب 3 — التطور التالي لشبكة الويب العالمية — ولماذا هو مهم."
 lang: ar
 ---
