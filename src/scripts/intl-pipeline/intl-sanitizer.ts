@@ -18,7 +18,7 @@ import {
   proseLineMask,
   replaceOutsideInlineCode,
 } from "./lib/shared-patterns"
-import { fenceBody } from "./lib/verify-structure"
+import { fenceBody, hrefs as gateHrefs } from "./lib/verify-structure"
 
 // franc-min is ESM-only; use dynamic import
 let francDetect: ((text: string) => string) | null = null
@@ -1566,6 +1566,105 @@ function restoreLinkTextCode(
     )
     .join("")
   return { content: restored, fixCount }
+}
+
+const INTERNAL_LINK_RE = /(?<!!)\[(?!!\[)([^\]\n]*)\]\((\/[^)\s]*)\)/g
+
+/**
+ * Internal markdown links in prose, with their offset in `text`. Fences,
+ * inline code, HTML comments and frontmatter only show link syntax.
+ */
+function internalLinks(text: string) {
+  const out: { href: string; label: string; start: number; end: number }[] = []
+  const fm = text.match(/^---\n[\s\S]*?\n---(?:\n|$)/)?.[0].length ?? 0
+  let offset = 0
+  text.split(FENCE_SPLIT_RE).forEach((part, i) => {
+    if (i % 2 === 0) {
+      const masked = [...part.matchAll(/`[^`\n]+`|<!--[\s\S]*?-->/g)].map(
+        (m) => [m.index ?? 0, (m.index ?? 0) + m[0].length]
+      )
+      for (const m of part.matchAll(INTERNAL_LINK_RE)) {
+        const at = m.index ?? 0
+        if (offset + at < fm) continue
+        if (masked.some(([s, e]) => s <= at && at < e)) continue
+        const start = offset + at
+        out.push({
+          href: m[2],
+          label: m[1],
+          start,
+          end: start + m[0].length,
+        })
+      }
+    }
+    offset += part.length
+  })
+  return out
+}
+
+/**
+ * Backstop for known-patterns #128: the model links a term English links once
+ * a second time (zh-tw `/glossary/#gas`), and the gate fails the file on the
+ * href count. Surplus copies become plain text. The copies kept are the ones
+ * that line up with English's sequence of internal links (longest common
+ * subsequence), so the added link goes, not the original.
+ */
+function unwrapSurplusInternalLinks(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const en = internalLinks(englishContent).map((l) => l.href)
+  const tr = internalLinks(content)
+  const count = (xs: string[]) => {
+    const m = new Map<string, number>()
+    for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1)
+    return m
+  }
+  const enCount = count(en)
+  // Never more than the gate itself counts over, which includes images and
+  // JSX `href`s these links leave out
+  const gateEn = count(gateHrefs(englishContent))
+  const gateTr = count(gateHrefs(content))
+  const surplus = new Map<string, number>()
+  for (const [href, n] of count(tr.map((l) => l.href))) {
+    const want = enCount.get(href) ?? 0
+    const over = Math.min(
+      n - want,
+      (gateTr.get(href) ?? 0) - (gateEn.get(href) ?? 0)
+    )
+    if (want > 0 && over > 0) surplus.set(href, over)
+  }
+  if (surplus.size === 0) return { content, fixCount: 0 }
+
+  // lcs[i][j]: common subsequence length of tr[i..] and en[j..]
+  const lcs = Array.from({ length: tr.length + 1 }, () =>
+    new Array<number>(en.length + 1).fill(0)
+  )
+  for (let i = tr.length - 1; i >= 0; i--)
+    for (let j = en.length - 1; j >= 0; j--)
+      lcs[i][j] =
+        tr[i].href === en[j]
+          ? lcs[i + 1][j + 1] + 1
+          : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+  const aligned = new Set<number>()
+  for (let i = 0, j = 0; i < tr.length && j < en.length; ) {
+    if (tr[i].href === en[j]) {
+      aligned.add(i)
+      i++
+      j++
+    } else if (lcs[i + 1][j] >= lcs[i][j + 1]) i++
+    else j++
+  }
+
+  const drop = tr.filter((l, i) => {
+    const left = surplus.get(l.href) ?? 0
+    if (left === 0 || aligned.has(i)) return false
+    surplus.set(l.href, left - 1)
+    return true
+  })
+  let out = content
+  for (const l of drop.reverse())
+    out = out.slice(0, l.start) + l.label + out.slice(l.end)
+  return { content: out, fixCount: drop.length }
 }
 
 /**
@@ -5438,6 +5537,10 @@ function processMarkdownFile(
       () => restoreLinkTextCode(content, englishMd),
       (n) => `Restored ${n} translated code span(s) in link text`
     )
+    applyFix(
+      () => unwrapSurplusInternalLinks(content, englishMd),
+      (n) => `Unwrapped ${n} internal link(s) English has fewer of`
+    )
 
     // Warn on code fence content drift (translated code blocks)
     const codeFenceWarnings = warnCodeFenceContentDrift(content, englishMd)
@@ -6277,6 +6380,7 @@ export const _testOnly = {
   fixCollapsedComponentLineBreaks,
   restoreDirectiveComments,
   restoreFenceCode,
+  unwrapSurplusInternalLinks,
   restoreLinkTextCode,
   // Warnings
   warnPunctuationOnlyHeadings,

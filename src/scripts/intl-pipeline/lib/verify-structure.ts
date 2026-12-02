@@ -179,7 +179,8 @@ export const fenceCode = (src: string) =>
 
 /** Headings outside fenced code. */
 export const headingCount = (src: string) => headings(src).length
-const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
+/** Internal link targets as the `internal-href` check counts them. */
+export const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
 const images = (src: string) =>
   [...src.matchAll(IMAGE_RE)].map((m) => ({ alt: m[1], src: m[2] }))
 const attrValues = (src: string, attr: string) =>
