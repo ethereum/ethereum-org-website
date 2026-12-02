@@ -88,6 +88,15 @@ jobs:
             - On any error, print the error and exit non-zero so the workflow
               fails and the team is notified.
 
+      - name: Upload prepare execution log
+        if: always() && steps.skip_check.outputs.skip == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepare-release-execution-log
+          path: ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Capture PR number / URL / version
         if: steps.skip_check.outputs.skip == 'false'
         id: capture_pr
@@ -246,6 +255,15 @@ jobs:
               skill already forbids this; do not work around it.
             - The full summary goes in the PR comment (--post-comment). Do NOT
               write it anywhere else — Mattermost only gets a pass/fail line.
+
+      - name: Upload review execution log
+        if: always() && steps.wait.outputs.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-release-execution-log
+          path: ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: Announce ready for human
         if: steps.wait.outputs.outcome == 'success'
