@@ -15,7 +15,7 @@ La actualización Glamsterdam es solo un paso en los objetivos de desarrollo a l
 
 La próxima actualización Glamsterdam de [Ethereum](/) está diseñada para despejar el camino hacia la próxima generación de escalabilidad. Glamsterdam recibe su nombre de la combinación de "Amsterdam" (actualización de la capa de ejecución, nombrada por una ubicación anterior de Devconnect) y "Gloas" (actualización de la capa de consenso, nombrada por una estrella).
 
-Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la capa 1 (l1) reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
+Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la capa 1 (L1) reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
 
 Mientras que Fusaka se centró en refinamientos fundamentales, Glamsterdam avanza en los objetivos de "Escalar la L1" y "Escalar los blobs" al consagrar la separación de funciones entre los diferentes participantes de la red, e introducir formas más eficientes de manejar los datos para preparar el [estado](/glossary/#state) para la paralelización de alta capacidad de procesamiento.
 
@@ -45,7 +45,7 @@ En resumen, Glamsterdam introducirá cambios estructurales para garantizar que a
 
 ## Escalar la L1 y procesamiento en paralelo {#scale-l1}
 
-El escalado significativo de la capa 1 (l1) requiere alejarse de los supuestos de confianza fuera del protocolo y de las restricciones de ejecución en serie. Glamsterdam aborda esto al consagrar la separación de ciertas funciones de construcción de bloques e introducir nuevas estructuras de datos que permiten a la red prepararse para el procesamiento en paralelo.
+El escalado significativo de la capa 1 (L1) requiere alejarse de los supuestos de confianza fuera del protocolo y de las restricciones de ejecución en serie. Glamsterdam aborda esto al consagrar la separación de ciertas funciones de construcción de bloques e introducir nuevas estructuras de datos que permiten a la red prepararse para el procesamiento en paralelo.
 
 ### Destacado: Separación proponente-constructor consagrada (ePBS) {#epbs}
 
@@ -195,20 +195,19 @@ Debido a que la participación puede entrar y salir de la red más rápido, el c
 
 La actualización Glamsterdam de Ethereum tiene como objetivo mejorar la experiencia del usuario, mejorar la capacidad de descubrimiento de datos y manejar el aumento del tamaño de los mensajes para evitar fallas de sincronización. Esto hace que sea más fácil rastrear lo que sucede en cadena mientras se previenen contratiempos técnicos a medida que la red escala.
 
-### Reducir los costos de gas intrínsecos de las transacciones {#reduce-intrinsic-transaction-gas-costs}
+### Gas de transacción intrínseco basado en recursos {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Reduce la tarifa base para las transacciones, disminuyendo el costo general de un pago simple en ETH nativo
-- Hace que las transferencias más pequeñas sean más asequibles, impulsando la viabilidad de Ethereum como un medio de intercambio rutinario
+- Divide el costo base fijo de cada transacción en cargos separados por el trabajo que la transacción realmente causa
+- Mantiene una transferencia estándar de ETH entre cuentas existentes en 21.000 gas
+- Hace que una transferencia que crea una nueva cuenta pague por esa cuenta, elevando su costo a unos 204.600 gas
 
-Todas las transacciones de Ethereum tienen hoy una tarifa de gas base fija, independientemente de cuán simple o complejo sea su procesamiento. **Reducir el gas intrínseco de las transacciones (o EIP-2780)** propone reducir esa tarifa base para hacer que una transferencia estándar de ETH entre cuentas existentes sea hasta un **71 % más barata**.
+Hoy en día, cada transacción de Ethereum paga el mismo costo base fijo de 21.000 gas, ya sea un pago simple o la creación de una nueva cuenta que cada nodo debe almacenar para siempre. El **Gas de transacción intrínseco basado en recursos (o EIP-2780)** desglosa ese costo fijo en sus partes: verificar la firma del remitente y actualizar su cuenta, acceder al destinatario y escribir el nuevo saldo del destinatario. Para una transferencia de ETH a una cuenta existente, estos siguen sumando 21.000 gas, por lo que los pagos diarios cuestan lo mismo que antes.
 
-Reducir el gas intrínseco de las transacciones funciona desglosando la tarifa de transacción para reflejar solo el trabajo básico y esencial que realmente hacen las computadoras que ejecutan la red, como verificar una firma digital y actualizar un saldo. Debido a que un pago básico de ETH no ejecuta código complejo ni transporta datos adicionales, esta propuesta reduciría su tarifa para que coincida con su huella ligera.
+La diferencia radica en las transferencias que crean una nueva cuenta. Enviar ETH a una dirección que nunca ha tenido nada agrega un nuevo registro permanente al estado de Ethereum. Bajo la EIP-2780, esa transferencia también paga el [cargo por creación de estado](#state-creation-gas-cost-increase) establecido por la EIP-8037, actualmente de 183.600 gas, para un total de aproximadamente 204.600 gas, casi diez veces más que una transferencia estándar. El cargo sigue el costo por byte de estado de la EIP-8037, por lo que puede cambiar si se actualiza ese precio.
 
-La propuesta introduce una excepción para la creación de cuentas completamente nuevas para evitar que las tarifas más bajas abrumen el estado de la red. Si una transferencia envía ETH a una dirección vacía e inexistente, la red debe crear un nuevo registro permanente para ella. Se agrega un recargo de gas por la creación de esa cuenta para ayudar a cubrir su carga de almacenamiento a largo plazo.
-
-En conjunto, la EIP-2780 tiene como objetivo hacer que las transferencias diarias entre cuentas existentes sean más asequibles, al tiempo que garantiza que la red siga protegida contra la sobrecarga de la base de datos al fijar con precisión el precio del verdadero crecimiento del estado.
+**Lo que esto significa para las billeteras y aplicaciones**: el cargo por cuenta nueva se aplica después de que se acepta una transacción, no en la comprobación que decide si es válida. Una transferencia a una nueva dirección enviada con muy poco gas aún se incluye en un bloque, pero no se mueve ningún ETH y el remitente pierde la tarifa. Las billeteras, los intercambios y las aplicaciones que utilizan un límite de gas fijo como 21.000, o que asumen que una transferencia minada siempre tuvo éxito, deben estimar el gas para cada transferencia en su lugar.
 
 **Recursos**: [Especificación técnica de la EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -217,12 +216,12 @@ En conjunto, la EIP-2780 tiene como objetivo hacer que las transferencias diaria
 <EipTag upgrade="glamsterdam" id={7997} />
 
 - Brinda a los desarrolladores una forma nativa de desplegar aplicaciones y billeteras de contratos inteligentes en exactamente la misma dirección en múltiples cadenas
-- Permite a los usuarios tener la misma dirección de billetera inteligente en múltiples redes de capa 2 (l2), reduciendo la carga cognitiva, la confusión y el riesgo de pérdida accidental de fondos
+- Permite a los usuarios tener la misma dirección de billetera inteligente en múltiples redes de capa 2 (L2), reduciendo la carga cognitiva, la confusión y el riesgo de pérdida accidental de fondos
 - Reemplaza las soluciones alternativas que los desarrolladores usan actualmente para lograr esta paridad, haciendo que sea más fácil y seguro construir billeteras y aplicaciones multicadena
 
 Si un usuario tiene hoy una billetera de contrato inteligente con cuentas en múltiples cadenas compatibles con la Máquina Virtual de Ethereum (EVM), a menudo termina con una dirección completamente diferente en diferentes redes. Esto no solo es confuso, sino que puede provocar la pérdida accidental de fondos.
 
-El **Despliegue previo de fábrica determinista (o EIP-7997)** brinda a los desarrolladores una forma nativa e integrada de desplegar sus aplicaciones descentralizadas y billeteras de contratos inteligentes en exactamente la misma dirección en múltiples cadenas EVM, incluida la red principal de Ethereum, redes de capa 2 (l2) y más. Si se adopta, permitiría al usuario tener exactamente la misma dirección en cada cadena participante, reduciendo significativamente la carga cognitiva y el potencial de error del usuario.
+El **Despliegue previo de fábrica determinista (o EIP-7997)** brinda a los desarrolladores una forma nativa e integrada de desplegar sus aplicaciones descentralizadas y billeteras de contratos inteligentes en exactamente la misma dirección en múltiples cadenas EVM, incluida la red principal de Ethereum, redes de capa 2 (L2) y más. Si se adopta, permitiría al usuario tener exactamente la misma dirección en cada cadena participante, reduciendo significativamente la carga cognitiva y el potencial de error del usuario.
 
 El Despliegue previo de fábrica determinista funciona colocando permanentemente un programa de fábrica mínimo y especializado en una ubicación idéntica (específicamente, la dirección 0x12) en cada cadena compatible con EVM participante. Su objetivo es proporcionar un contrato de fábrica universal y estándar que pueda ser adoptado por cualquier red compatible con EVM; siempre que una cadena EVM participe y adopte este estándar, los desarrolladores podrán usarlo para desplegar sus contratos inteligentes en exactamente la misma dirección en esa red.
 
@@ -294,9 +293,9 @@ La característica principal es ePBS (EIP-7732), que separa la pesada tarea de v
 
 ### ¿Glamsterdam reducirá las tarifas en Ethereum (capa 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-¡Sí, lo más probable es que Glamsterdam reduzca las tarifas para los usuarios cotidianos! Reducir el gas intrínseco de las transacciones (o EIP-2780) reduce la tarifa base para enviar ETH, haciendo que ETH sea mucho más barato de usar para los pagos diarios.
+No directamente. Bajo el [gas de transacción intrínseco basado en recursos (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), una transferencia estándar de ETH entre cuentas existentes sigue costando 21.000 gas. Las acciones que crean un nuevo estado, como enviar ETH a una dirección completamente nueva, se vuelven más caras, porque ahora pagan por los datos permanentes que agregan.
 
-Además, para la sostenibilidad a largo plazo, Glamsterdam introduce las Listas de acceso a nivel de bloque (BAL). Esto permite el procesamiento en paralelo y prepara la L1 para manejar de forma segura límites de gas generales más altos en el futuro, lo que probablemente reducirá los costos de gas por transacción a medida que crezca la capacidad.
+A más largo plazo, Glamsterdam introduce las Listas de acceso a nivel de bloque (BALs). Esto permite el procesamiento en paralelo y prepara a la L1 para manejar de manera segura límites de gas generales más altos en el futuro, lo que probablemente reducirá los costos de gas por transacción a medida que crezca la capacidad.
 
 ### ¿Habrá algún cambio en mis contratos inteligentes existentes después de Glamsterdam? {#will-my-smart-contracts-change}
 

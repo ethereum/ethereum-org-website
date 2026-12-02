@@ -27,19 +27,19 @@ lang: hi
 ## 2. उन टोकन की जोड़ी का चयन करें जिन्हें आप स्वैप करना चाहते हैं {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 उदाहरण के लिए, ETH और DAI। सुनिश्चित करें कि आपके पास दोनों में से किसी एक टोकन में फंड है।
-![Common interface for swapping](./swap1.png)
+![स्वैप करने के लिए सामान्य इंटरफ़ेस](./swap1.png)
 
 ## 3. उन टोकन की मात्रा दर्ज करें जिनका आप व्यापार करना चाहते हैं और स्वैप पर क्लिक करें {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 एक्सचेंज स्वचालित रूप से गणना करेगा कि आपको कितने टोकन मिलेंगे।
 
-![Common interface for swapping](./swap2.png)
+![स्वैप करने के लिए सामान्य इंटरफ़ेस](./swap2.png)
 
 ## 4. लेन-देन की पुष्टि करें {#4-confirm-the-transaction}
 
 लेन-देन के विवरण की समीक्षा करें। किसी भी अप्रिय आश्चर्य से बचने के लिए विनिमय दर और किसी भी अन्य शुल्क की जांच करें।
 
-![Common interface for reviewing the transaction](./swap3.png)
+![लेन-देन की समीक्षा करने के लिए सामान्य इंटरफ़ेस](./swap3.png)
 
 ## 5. लेन-देन के संसाधित होने की प्रतीक्षा करें {#5-wait-for-the-transaction-to-be-processed}
 

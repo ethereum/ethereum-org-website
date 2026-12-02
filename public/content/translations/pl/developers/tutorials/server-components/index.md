@@ -14,11 +14,11 @@ published: 2024-07-15
 
 W większości przypadków zdecentralizowana aplikacja (dapp) używa serwera do dystrybucji oprogramowania, ale cała rzeczywista interakcja odbywa się między klientem (zazwyczaj przeglądarką internetową) a blockchainem.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Normalna interakcja między serwerem WWW, klientem a blockchainem](./fig-1.svg)
 
 Istnieją jednak przypadki, w których aplikacja zyskałaby na posiadaniu niezależnie działającego komponentu serwerowego. Taki serwer byłby w stanie reagować na zdarzenia oraz na żądania pochodzące z innych źródeł, takich jak API, poprzez wysyłanie transakcji.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Interakcja z dodanym serwerem](./fig-2.svg)
 
 Istnieje kilka możliwych zadań, które taki serwer mógłby realizować.
 

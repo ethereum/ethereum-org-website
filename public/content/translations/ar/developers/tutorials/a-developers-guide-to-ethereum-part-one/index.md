@@ -45,7 +45,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>ملاحظة: يستخدم إيثيريوم بانتظام <a href="https://wikipedia.org/wiki/Hash_function">دوال التجزئة</a> لإنتاج قيم ذات حجم ثابت ("تجزئات"). تلعب التجزئات دورًا مهمًا في إيثيريوم، ولكن يمكنك التفكير فيها بأمان كمعرفات فريدة في الوقت الحالي.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![مخطط يوضح سلسلة الكتل بما في ذلك البيانات الموجودة داخل كل كتلة](./blockchain-diagram.png)
 
 _سلسلة الكتل هي في الأساس قائمة مرتبطة؛ كل كتلة لها إشارة إلى الكتلة السابقة._
 
@@ -63,7 +63,7 @@ _سلسلة الكتل هي في الأساس قائمة مرتبطة؛ كل ك�
 
 يمكن تكوين [عملاء إيثيريوم](/developers/docs/nodes-and-clients/) ليكونوا قابلين للوصول عن طريق [<span dir="ltr">IPC</span>](https://wikipedia.org/wiki/Inter-process_communication) أو <span dir="ltr">HTTP</span> أو <span dir="ltr">Websockets</span>، لذلك ستحتاج <span dir="ltr">Web3.py</span> إلى عكس هذا التكوين. تشير <span dir="ltr">Web3.py</span> إلى خيارات الاتصال هذه باسم **المزودين (providers)**. ستحتاج إلى اختيار أحد المزودين الثلاثة لربط مثيل <span dir="ltr">Web3.py</span> بعقدتك.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![مخطط يوضح كيف تستخدم Web3.py IPC لربط تطبيقك بعقدة إيثيريوم](./web3py-and-nodes.png)
 
 _قم بتكوين عقدة إيثيريوم و<span dir="ltr">Web3.py</span> للتواصل عبر نفس البروتوكول، على سبيل المثال، <span dir="ltr">IPC</span> في هذا المخطط._
 
@@ -166,7 +166,7 @@ Out[3]: Decimal('0.5')
 
 في حين أن هذه إحدى الطرق "الحقيقية" للقيام بذلك، فإن عملية المزامنة تستغرق ساعات وهي غير ضرورية إذا كنت تريد فقط بيئة تطوير. تكشف <span dir="ltr">Web3.py</span> عن مزود رابع لهذا الغرض، وهو **<span dir="ltr">EthereumTesterProvider</span>**. يرتبط مزود الاختبار هذا بعقدة إيثيريوم محاكاة بأذونات مريحة وعملة مزيفة للعب بها.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![مخطط يوضح EthereumTesterProvider يربط تطبيق Web3.py الخاص بك بعقدة إيثيريوم محاكاة](./ethereumtesterprovider.png)
 
 _يتصل <span dir="ltr">EthereumTesterProvider</span> بعقدة محاكاة وهو مفيد لبيئات التطوير السريعة._
 

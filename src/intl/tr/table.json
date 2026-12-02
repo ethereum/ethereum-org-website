@@ -1,10 +1,3 @@
 {
-  "table-active": "aktif",
-  "table-browser-engines": "Tarayıcı motorları",
-  "table-desktop-platforms": "Masaüstü platformları",
-  "table-filters": "Filtreler",
-  "table-mobile-platforms": "Mobil platformlar",
-  "table-reset-filters": "Sıfırla",
-  "table-showing": "Gösteriliyor",
-  "table-what-are-you-looking-for": "Ne arıyorsunuz?"
+  "table-filters": "Filtreler"
 }

@@ -1,5 +1,13 @@
 # Telugu (te) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `ఘటన` (event) while frontmatter and the event-handler line kept `ఈవెంట్`; unified to `ఘటన`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
+Scope: 58 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 3 diffs. Fixed (critical): English `description:` in prediction-markets (#120, glossary `ఎథీరియం`). Open: `మేము`/`మనం` exclusive-inclusive mix in mock-solidity (L34); `XP level` names (`Babbage`, `Lovelace`, `Shannon`) and fee values kept Latin in courses (intentional proper names); inline-code warning in ethereum-for-web2-auth lies on unchanged lines.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.4/10
 Scope: 16 developer tutorials (incremental updates), changed lines only; read 5 diffs (token-integration-checklist, all-you-can-cache, erc20-with-safety-rails, stealth-addr, plus sweeps over all) and scripted sweeps. No JSON.
 

@@ -75,26 +75,26 @@ Trình khám phá khối không chỉ cung cấp cho bạn dữ liệu về vi�
 
 ### Giao dịch {#transactions}
 
-Trình khám phá khối đã trở thành một nơi phổ biến để mọi người theo dõi tiến trình giao dịch của họ. Đó là bởi vì mức độ chi tiết mà bạn có thể nhận được mang lại sự chắc chắn hơn. Dữ liệu giao dịch bao gồm:
+Các trình khám phá khối đã trở thành một nơi phổ biến để mọi người theo dõi tiến trình giao dịch của họ. Đó là bởi vì mức độ chi tiết mà bạn có thể nhận được cung cấp thêm sự chắc chắn. Dữ liệu giao dịch bao gồm:
 
 **Dữ liệu tiêu chuẩn**
 
 - Mã băm giao dịch - Một mã băm được tạo ra khi giao dịch được gửi
-- Trạng thái - Dấu hiệu cho biết giao dịch đang chờ xử lý, thất bại hay thành công
+- Trạng thái - Một chỉ báo cho biết giao dịch đang chờ xử lý, thất bại hay thành công
 - Khối - Khối mà giao dịch đã được đưa vào
 - Dấu thời gian - Thời điểm mà một giao dịch được đưa vào một khối do một trình xác thực đề xuất
 - Từ - Địa chỉ của tài khoản đã gửi giao dịch
 - Đến - Địa chỉ của người nhận hoặc hợp đồng thông minh mà giao dịch tương tác
-- Token đã chuyển - Danh sách các token đã được chuyển như một phần của giao dịch
-- Giá trị - Tổng giá trị ETH đang được chuyển
-- Phí giao dịch - Số tiền trả cho trình xác thực để xử lý giao dịch (được tính bằng giá gas\*gas đã sử dụng)
+- Token được chuyển - Danh sách các token đã được chuyển như một phần của giao dịch
+- Giá trị - Tổng giá trị ETH được chuyển
+- Phí giao dịch - Tổng phí đã trả cho giao dịch (được tính bằng giá gas\*Gas đã sử dụng). Phần phí cơ sở bị đốt và chỉ có phí ưu tiên mới được chuyển cho trình xác thực
 
 **Dữ liệu nâng cao**
 
 - Giới hạn gas - Số lượng đơn vị Gas tối đa mà giao dịch này có thể tiêu thụ
 - Gas đã sử dụng - Số lượng đơn vị Gas thực tế mà giao dịch đã tiêu thụ
 - Giá gas - Giá được đặt cho mỗi đơn vị Gas
-- Nonce - Số thứ tự giao dịch cho địa chỉ `from` (hãy nhớ rằng số này bắt đầu từ 0 nên một nonce là `100` thực tế sẽ là giao dịch thứ 101 được gửi bởi tài khoản này)
+- Nonce - Số thứ tự giao dịch cho địa chỉ `from` (hãy nhớ rằng số này bắt đầu từ 0 nên một nonce bằng `100` thực tế sẽ là giao dịch thứ 101 được gửi bởi tài khoản này)
 - Dữ liệu đầu vào - Bất kỳ thông tin bổ sung nào mà giao dịch yêu cầu
 
 ### Tài khoản {#accounts}

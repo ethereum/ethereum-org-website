@@ -14,11 +14,11 @@ published: 2024-07-15
 
 在大多數情況下，去中心化應用程式 (dapp) 使用伺服器來散佈軟體，但所有實際的互動都發生在客戶端（通常是網頁瀏覽器）與區塊鏈之間。
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![網頁伺服器、客戶端與區塊鏈之間的一般互動](./fig-1.svg)
 
 然而，在某些情況下，應用程式會受益於擁有一個獨立運作的伺服器元件。這樣的伺服器將能夠透過發送交易來回應事件，以及來自其他來源（例如 API）的請求。
 
-![The interaction with the addition of a server](./fig-2.svg)
+![加入伺服器後的互動](./fig-2.svg)
 
 這樣的伺服器可以完成幾種可能的任務。
 

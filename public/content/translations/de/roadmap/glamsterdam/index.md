@@ -195,20 +195,19 @@ Da sich Stake schneller in das Netzwerk hinein und aus ihm heraus bewegen kann, 
 
 Das Glamsterdam-Upgrade von Ethereum zielt darauf ab, die Benutzererfahrung zu verbessern, die Auffindbarkeit von Daten zu erhöhen und steigende Nachrichtengrößen zu bewältigen, um Synchronisierungsfehler zu vermeiden. Dies macht es einfacher zu verfolgen, was Onchain passiert, und verhindert gleichzeitig technische Probleme, während das Netzwerk skaliert.
 
-### Reduzierung der intrinsischen Transaktionsgaskosten {#reduce-intrinsic-transaction-gas-costs}
+### Ressourcenbasiertes intrinsisches Transaktionsgas {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Senkt die Grundgebühr für Transaktionen und reduziert die Gesamtkosten einer einfachen nativen ETH-Zahlung
-- Macht kleinere Transfers erschwinglicher und stärkt Ethereums Nutzbarkeit als alltägliches Tauschmittel
+- Teilt die pauschalen Grundkosten jeder Transaktion in separate Gebühren für die Arbeit auf, die die Transaktion tatsächlich verursacht
+- Belässt einen Standard-ETH-Transfer zwischen bestehenden Konten bei 21.000 Gas
+- Lässt einen Transfer, der ein neues Konto erstellt, für dieses Konto bezahlen, was seine Kosten auf etwa 204.600 Gas erhöht
 
-Alle Ethereum-Transaktionen haben heute eine pauschale Basis-Gasgebühr, unabhängig davon, wie einfach oder komplex ihre Verarbeitung ist. Die **Reduzierung des intrinsischen Transaktionsgases (oder EIP-2780)** schlägt vor, diese Grundgebühr zu senken, um einen Standard-ETH-Transfer zwischen bestehenden Konten um bis zu **71 % günstiger** zu machen.
+Heute zahlt jede Ethereum-Transaktion die gleichen pauschalen Grundkosten von 21.000 Gas, unabhängig davon, ob es sich um eine einfache Zahlung handelt oder ein neues Konto erstellt wird, das jeder Knoten für immer speichern muss. **Ressourcenbasiertes intrinsisches Transaktionsgas (oder EIP-2780)** teilt diese Pauschalkosten in ihre Bestandteile auf: die Überprüfung der Signatur des Absenders und die Aktualisierung seines Kontos, das Berühren des Empfängers und das Schreiben des neuen Guthabens des Empfängers. Für einen ETH-Transfer auf ein bestehendes Konto summieren sich diese weiterhin auf 21.000 Gas, sodass alltägliche Zahlungen genauso viel kosten wie zuvor.
 
-Die Reduzierung des intrinsischen Transaktionsgases funktioniert, indem die Transaktionsgebühr so aufgeschlüsselt wird, dass sie nur die grundlegende, wesentliche Arbeit widerspiegelt, die die Computer, die das Netzwerk betreiben, tatsächlich ausführen, wie das Verifizieren einer digitalen Signatur und das Aktualisieren eines Saldos. Da eine einfache ETH-Zahlung keinen komplexen Code ausführt oder zusätzliche Daten enthält, würde dieser Vorschlag ihre Gebühr reduzieren, um ihrem geringen Ressourcenbedarf zu entsprechen.
+Der Unterschied liegt bei Transfers, die ein neues Konto erstellen. Das Senden von ETH an eine Adresse, die noch nie etwas gehalten hat, fügt dem Zustand von Ethereum einen permanenten neuen Datensatz hinzu. Unter EIP-2780 zahlt dieser Transfer auch die durch EIP-8037 festgelegte [Gebühr für die Zustandserstellung](#state-creation-gas-cost-increase), derzeit 183.600 Gas, was insgesamt etwa 204.600 Gas ergibt, also ungefähr das Zehnfache eines Standard-Transfers. Die Gebühr richtet sich nach den Kosten pro Zustands-Byte von EIP-8037, sodass sie sich ändern kann, wenn dieser Preis aktualisiert wird.
 
-Der Vorschlag führt eine Ausnahme für die Erstellung brandneuer Konten ein, um zu verhindern, dass niedrigere Gebühren den Zustand des Netzwerks überlasten. Wenn ein Transfer ETH an eine leere, nicht existierende Adresse sendet, muss das Netzwerk einen permanenten neuen Datensatz dafür erstellen. Für diese Kontoerstellung wird ein Gasaufschlag hinzugefügt, um die langfristige Speicherbelastung zu decken.
-
-Zusammen zielt EIP-2780 darauf ab, alltägliche Transfers zwischen bestehenden Konten erschwinglicher zu machen und gleichzeitig sicherzustellen, dass das Netzwerk weiterhin vor Datenbankaufblähung geschützt ist, indem das tatsächliche Zustandswachstum genau bepreist wird.
+**Was das für Wallets und Apps bedeutet**: Die Gebühr für ein neues Konto wird angewendet, nachdem eine Transaktion akzeptiert wurde, und nicht bei der Prüfung, die entscheidet, ob sie gültig ist. Ein Transfer an eine neue Adresse, der mit zu wenig Gas gesendet wird, wird dennoch in einen Block aufgenommen, aber es werden keine ETH bewegt und der Absender verliert die Gebühr. Wallets, Börsen und Apps, die ein festes Gaslimit wie 21.000 verwenden oder davon ausgehen, dass ein geminter Transfer immer erfolgreich war, müssen stattdessen das Gas für jeden Transfer schätzen.
 
 **Ressourcen**: [Technische Spezifikation zu EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -294,9 +293,9 @@ Das Hauptmerkmal ist ePBS (EIP-7732), das die schwere Aufgabe der Validierung vo
 
 ### Wird Glamsterdam die Gebühren auf Ethereum (Layer 1) senken? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Ja, Glamsterdam wird höchstwahrscheinlich die Gebühren für alltägliche Benutzer senken! Die Reduzierung des intrinsischen Transaktionsgases (oder EIP-2780) senkt die Grundgebühr für das Senden von ETH, wodurch die Nutzung von ETH für alltägliche Zahlungen viel günstiger wird.
+Nicht direkt. Unter [ressourcenbasiertem intrinsischem Transaktionsgas (EIP-2780)](#reduce-intrinsic-transaction-gas-costs) kostet ein Standard-ETH-Transfer zwischen bestehenden Konten weiterhin 21.000 Gas. Aktionen, die einen neuen Zustand erstellen, wie das Senden von ETH an eine brandneue Adresse, werden teurer, da sie nun für die permanenten Daten bezahlen, die sie hinzufügen.
 
-Darüber hinaus führt Glamsterdam für die langfristige Nachhaltigkeit Block-Level Access Lists (BALs) ein. Dies ermöglicht eine parallele Verarbeitung und bereitet L1 darauf vor, in Zukunft höhere Gesamt-Gaslimits sicher zu handhaben, was wahrscheinlich die Gaskosten pro Transaktion senken wird, wenn die Kapazität wächst.
+Langfristig führt Glamsterdam Block-Level Access Lists (BALs) ein. Dies ermöglicht eine parallele Verarbeitung und bereitet die L1 darauf vor, in Zukunft höhere allgemeine Gaslimits sicher zu handhaben, was bei wachsender Kapazität wahrscheinlich die Gaskosten pro Transaktion senken wird.
 
 ### Wird es nach Glamsterdam Änderungen an meinen bestehenden Smart Contracts geben? {#will-my-smart-contracts-change}
 

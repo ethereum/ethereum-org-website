@@ -29,7 +29,7 @@ published: 2021-04-22
 
 1. انتقل إلى صفحة "Create new app" (إنشاء تطبيق جديد) في لوحة تحكم Alchemy الخاصة بك عن طريق تحديد "Select an app" (تحديد تطبيق) في شريط التنقل والنقر على "Create new app"
 
-![Create your app](./alchemy-create-new-app.png)
+![إنشاء تطبيقك](./alchemy-create-new-app.png)
 
 2. قم بتسمية تطبيقك (اخترنا "My First NFT!")، وقدم وصفًا قصيرًا، واختر حالة استخدام. بعد ذلك، ابحث عن "Ethereum" وحدد الشبكة. سنستخدم Sepolia، وهي شبكة الاختبار الموصى بها لتطوير التطبيقات (انظر [شبكات إيثيريوم](/developers/docs/networks/#ethereum-testnets)).
 
@@ -41,7 +41,7 @@ published: 2021-04-22
 
 يمكنك تنزيل وإنشاء حساب ميتاماسك مجانًا [هنا](https://metamask.io/download). عند إنشاء حساب، أو إذا كان لديك حساب بالفعل، تأكد من التبديل إلى شبكة اختبار "Sepolia" باستخدام قائمة اختيار الشبكة (حتى لا نتعامل بأموال حقيقية). إذا لم ترَ Sepolia مدرجة، فافتح القائمة في الزاوية العلوية اليمنى، وحدد "Networks" (الشبكات)، وقم بتشغيل "Show test networks" (إظهار شبكات الاختبار) (انظر [دليل ميتاماسك لعرض شبكات الاختبار](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)).
 
-![Set Sepolia as your network](./metamask-sepolia.png)
+![تعيين Sepolia كشبكتك](./metamask-sepolia.png)
 
 ## الخطوة 4: إضافة إيثر من صنبور {#step-4-add-ether-from-a-faucet}
 
@@ -228,7 +228,7 @@ mkdir scripts
 
 - انظر أدناه للحصول على عنوان <span dir="ltr">URL</span> لواجهة برمجة تطبيقات Alchemy عبر <span dir="ltr">HTTP</span> وانسخه إلى الحافظة الخاصة بك
 
-![Copy your Alchemy API URL](./copy-alchemy-api-url.mp4#842x480)
+![نسخ عنوان URL لـ API الخاص بـ Alchemy](./copy-alchemy-api-url.mp4#842x480)
 
 يجب أن يبدو ملف `.env` الخاص بك الآن هكذا:
 
@@ -360,11 +360,11 @@ Contract deployed to address: 0x4C5266cCc4b3F426965d2f51b6D910325a0E7650
 
 إذا ذهبنا إلى [Etherscan لشبكة Sepolia](https://sepolia.etherscan.io/) وبحثنا عن عنوان عقدنا، فيجب أن نتمكن من رؤية أنه قد تم نشره بنجاح. إذا لم تتمكن من رؤيته على الفور، يرجى الانتظار لفترة حيث قد يستغرق الأمر بعض الوقت. ستبدو المعاملة كالتالي:
 
-![View your transaction address on Etherscan](./etherscan-sepoila-contract-creation.png)
+![عرض عنوان معاملتك على Etherscan](./etherscan-sepoila-contract-creation.png)
 
 يجب أن يتطابق عنوان "From" (من) مع عنوان حساب ميتاماسك الخاص بك وسيقول عنوان "To" (إلى) "Contract Creation" (إنشاء عقد). إذا نقرنا على المعاملة، فسنرى عنوان عقدنا في حقل "To":
 
-![View your contract address on Etherscan](./etherscan-sepolia-tx-details.png)
+![عرض عنوان عقدك على Etherscan](./etherscan-sepolia-tx-details.png)
 
 رائع! لقد قمت للتو بنشر العقد الذكي لـ <span dir="ltr">NFT</span> الخاص بك على سلسلة إيثيريوم (شبكة الاختبار)!
 

@@ -1,5 +1,17 @@
 # Hindi (hi) -- Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): the incremental run switched changed lines to the glossary `अनुबंध` / `लेन-देन` but left 9 `कॉन्ट्रैक्ट` and 2 `लेनदेन` in untouched lines and frontmatter, so the file mixed both; all unified to `अनुबंध`, `स्मार्ट अनुबंध`, `लेन-देन`. Double-backtick headings ``` ``Timer`` ``` / ``` ``Greeter`` ``` back to single.
+
+## PR #20037 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: first full `page-courses.json` (1769 keys), scripted ICU/tag/placeholder/script/glossary sweeps over all keys plus about 250 keys read against English. Structure clean (0 ICU, tag, placeholder, apostrophe, U+3002/U+2060 or native-digit findings). Fixed: 17 plural hints put the verb outside the branches (`1 ... हैं`, known-patterns #125); `कॉन्ट्रैक्ट खाता` x2 -> `अनुबंध खाता`; `ईथेरियम` -> `इथेरियम`; widget `ब्रिज किया गया ETH` x6 -> glossary `सेतु` (#124); course cross-reference `ETH अप क्लोज़`/`पाठ्यक्रम` aligned to the title and `कोर्स`; `(L2)` dropped after the layer 2 course title; ungrammatical `सत्यापक के किसे चुनने` rewritten; Lovelace fact deduplicated.
+Open: `सेतु किया गया ETH` calque (about 15 sites, consistent); injected English glosses `(revoke)`, `(approve all)`, `(undo)`, `(final)`, `(slashed)`, `(friendship scam)`; `(PoW)`/`(PoS)` after spelled-out proof of work/stake (glossary form, kept); iOS UI labels `Share`/`Add to Home Screen` left Latin (matches mr).
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 55 md (about 25 incremental or alt-only, 1 new 7702 guide) + 31 JSON (no page-courses; hi still pending); scripted sweeps over all changed lines. Fixed (critical): English `description:` in prediction-markets (#120, ETHGlossary `इथेरियम`); alt `एथेरियम फाउंडेशन` -> `इथेरियम फाउंडेशन`. Open: `जेसन-आरपीसी` in the 7702 guide (glossary-sanctioned, alias JSON-RPC exists); `एसेट` replaced `संपत्ति` in the security airdrop paragraph; gasless-token fence 63 whitespace drift predates the PR.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 9.0/10
 Scope: 17 developer tutorials (incremental updates), changed lines only; read 5 diffs in full (clear-signing, short-abi, erc20-with-safety-rails, secret-state, token-integration-checklist) plus scripted sweeps over all 17 (U+3002/U+2060/foreign script/native digits, `(ABBR)` against English, fence-vs-English, glossary-variant counts, leaked glossary notes). No JSON.
 

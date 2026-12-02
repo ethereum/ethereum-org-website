@@ -69,13 +69,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Скриншот оглядача транзакцій Etherscan](./etherscan_view.png)
 
 [Сторінка контракту EF на Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Скриншот дашборду запитів Dune](./dune_view.png)
 
 Ви можете знайти інформаційну панель [тут](https://dune.com/paulapivat/Learn-Ethereum). Натисніть на таблицю, щоб побачити запит (також див. вище).
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 Ось результат SQL у Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Скриншот списку транзакцій Етеріуму](./list_of_txn.png)
 
 Додавання цього єдиного блоку до ланцюга змінює стан Віртуальної машини Ethereum ([EVM](/developers/docs/evm/)). Десятки, а іноді й сотні транзакцій перевіряються одночасно. У цьому конкретному випадку було включено 222 транзакції.
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 Для блоку 12396854 із 222 загальних транзакцій 204 були успішно перевірені:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Скриншот успішної транзакції Етеріуму](./successful_txn.png)
 
 Запити на транзакції відбуваються десятки разів на секунду, але блоки додаються лише періодично ([джерело](/developers/docs/blocks/)). За умови доказу виконання роботи (PoW) блок добувався в середньому кожні 13–15 секунд із великими варіаціями. Після [Злиття](/roadmap/merge/) у вересні 2022 року доказ частки (PoS) ділить час на 12-секундні слоти, і кожен слот може мати щонайбільше один блок.
 
@@ -176,11 +176,11 @@ WHERE block_number = 12396854 AND success = true
 
 Графік кількості видобутих блоків Етеріуму за день (2016–2021 рр.):
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Графік щоденного видобутку блоків Етеріуму](./daily_blocks.png)
 
 Середня кількість блоків, що видобувалися щодня за цей період, становить ~5874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Графік щоденного видобутку блоків Етеріуму](./avg_daily_blocks.png)
 
 Запити:
 
@@ -224,7 +224,7 @@ GROUP BY 1
 
 Один зі способів концептуалізації ліміту газу в блоці — розглядати його як **пропозицію** доступного простору блоку, у якому можна групувати транзакції. Ліміт газу в блоці можна запитати та візуалізувати з 2016 року до сьогодні:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Графік зміни середнього ліміту газу Етеріуму з часом](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 Також є фактичний газ, який щодня використовується для оплати обчислень, що виконуються в ланцюзі Етеріуму (тобто надсилання транзакції, виклик смарт-контракту, карбування NFT). Це **попит** на доступний простір блоку Етеріуму:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Графік щоденного використання газу в Етеріумі](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ ORDER BY 1
 
 Нарешті, ми можемо захотіти зробити запит на середні щоденні ціни на газ для ланцюга Етеріуму, однак це призведе до надто тривалого часу виконання запиту, тому ми відфільтруємо наш запит до середньої кількості газу, сплаченої за транзакцію Фундацією Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Графік щоденного використання газу Фундацією Ethereum](./ef_daily_gas.png)
 
 Ми можемо побачити ціни на газ, сплачені за всі транзакції, здійснені на адресу Фундації Ethereum протягом багатьох років. Ось запит:
 

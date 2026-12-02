@@ -17,11 +17,11 @@ published: 2024-07-15
 
 Katika hali nyingi, programu tumizi iliyogatuliwa (dapp) hutumia seva kusambaza programu, lakini mwingiliano wote halisi hufanyika kati ya kiteja (kawaida, kivinjari cha wavuti) na mnyororo wa vitalu.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Mwingiliano wa kawaida kati ya seva ya wavuti, kiteja, na mnyororo wa vitalu](./fig-1.svg)
 
 Hata hivyo, kuna baadhi ya matukio ambapo programu itanufaika kwa kuwa na kipengele cha seva kinachofanya kazi kwa kujitegemea. Seva kama hiyo itaweza kujibu matukio, na maombi yanayotoka kwa vyanzo vingine, kama vile API, kwa kutoa miamala.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Mwingiliano pamoja na nyongeza ya seva](./fig-2.svg)
 
 Kuna kazi kadhaa zinazowezekana kwa seva kama hiyo kutimiza.
 

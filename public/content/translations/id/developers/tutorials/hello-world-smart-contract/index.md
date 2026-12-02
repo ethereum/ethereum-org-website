@@ -25,11 +25,11 @@ Setelah Anda membuat akun Alchemy, Anda dapat menghasilkan kunci API dengan memb
 
 1.  Arahkan ke halaman "Create new app" di Dasbor Alchemy Anda dengan memilih "Select an app" di bilah navigasi dan mengeklik "Create new app"
 
-![Hello world create app](./hello-world-create-app.png)
+![Buat aplikasi Hello world](./hello-world-create-app.png)
 
 2. Beri nama aplikasi Anda "Hello World", berikan deskripsi singkat, dan pilih kasus penggunaan, mis., "Infra & Tooling." Selanjutnya, cari "Ethereum" dan pilih jaringannya.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Tampilan buat aplikasi hello world](./create-app-view-hello-world.png)
 
 3. Klik "Next" untuk melanjutkan, lalu "Create app" dan selesai! Aplikasi Anda akan muncul di menu tarik-turun bilah navigasi, dengan Kunci API yang tersedia untuk disalin.
 

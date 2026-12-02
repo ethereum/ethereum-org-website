@@ -1,5 +1,12 @@
 # German (de) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 56 md (mostly alt-only or incremental) + 35 JSON (6 changed keys); scripted sweeps over all files, no `page-courses.json` for de in this PR.
+
+**Fixed:** `prediction-markets` frontmatter `description` was English verbatim.
+
+**Open:** the new EIP-7702 guide uses `Sie` (matches 4 of 5 sibling guides) while `guides/index` and `how-to-use-a-wallet` use `du`; pre-existing du/Sie split, not normalized.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 7.6/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 tutorials (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
 

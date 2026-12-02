@@ -85,6 +85,7 @@ NEVER run the sanitizer against an entire language. It processes thousands of fi
 | Deterministic-failure quarantine        | `src/scripts/intl-pipeline/lib/quarantine.ts`, `.manifests/quarantine.json`           |
 | Work planner (shared with estimate)     | `src/scripts/intl-pipeline/lib/llm/plan.ts`                                           |
 | Cost estimate, no LLM calls             | `pnpm intl:estimate` (`src/scripts/intl-pipeline/estimate.ts`)                        |
+| Alt backfill (`mode: alt_backfill`)     | `src/scripts/intl-pipeline/lib/llm/alt-backfill.ts`                                   |
 | Structural gate, standalone CLI         | `src/scripts/intl-pipeline/verify-structure.ts` (checks in `lib/verify-structure.ts`) |
 | One-off repairs (never run by a run)    | `migrate-manifests.ts`, `repair-anchors.ts` -- see "One-off repair scripts"           |
 | Prompt builder                          | `src/scripts/intl-pipeline/lib/llm/prompt-builder.ts`                                 |

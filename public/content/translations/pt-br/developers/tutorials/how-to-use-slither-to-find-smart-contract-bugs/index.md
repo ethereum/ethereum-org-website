@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Como usar o Slither {#how-to-use-slither}
@@ -22,35 +22,51 @@ O objetivo deste tutorial é mostrar como usar o Slither para encontrar bugs aut
 
 ## Instalação {#installation}
 
-O Slither requer Python >= 3.6. Ele pode ser instalado através do pip ou usando o Docker.
+O Slither requer o Python 3.10 ou posterior. Ele pode ser instalado com o [uv](https://github.com/astral-sh/uv), com o pip dentro de um ambiente virtual ou usando o Docker.
 
-Slither através do pip:
+Slither através do uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
+```
+
+Slither através do pip, dentro de um ambiente virtual:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
+```
+
+A menos que seu projeto use um [framework de compilação suportado](https://github.com/crytic/crytic-compile), como o Foundry ou o Hardhat, o Slither precisa do compilador Solidity (`solc`). O [solc-select](https://github.com/crytic/solc-select) permite que você instale e alterne entre as versões do compilador. A instalação do pip acima o inclui no ambiente virtual; com o uv, instale-o com `uv tool install solc-select`. Escolha a versão que seus contratos usam, por exemplo:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
 Slither através do Docker:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
 ```
 
-_O último comando executa o eth-security-toolbox em um Docker que tem acesso ao seu diretório atual. Você pode alterar os arquivos do seu host e executar as ferramentas nos arquivos a partir do Docker_
+_O último comando executa o [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) em um Docker que tem acesso ao seu diretório atual. Você pode alterar os arquivos do seu host e executar as ferramentas nos arquivos do Docker_
 
 Dentro do Docker, execute:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+A imagem vem com várias versões do `solc` pré-instaladas. Use `solc-select versions` para listá-las e `solc-select install` e `solc-select use` conforme mostrado acima para alterar as versões.
 
 ### Executando um script {#running-a-script}
 
-Para executar um script Python com Python 3:
+Para executar um script Python com o Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
@@ -58,13 +74,11 @@ python3 script.py
 
 **Linha de comando versus scripts definidos pelo usuário.** O Slither vem com um conjunto de detectores predefinidos que encontram muitos bugs comuns. Chamar o Slither a partir da linha de comando executará todos os detectores, sem a necessidade de conhecimento detalhado de análise estática:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Além dos detectores, o Slither possui recursos de revisão de código através de seus [printers](https://github.com/crytic/slither#printers) e [ferramentas](https://github.com/crytic/slither#tools).
-
-Use o [crytic.io](https://github.com/crytic) para obter acesso a detectores privados e integração com o GitHub.
+Além dos detectores, o Slither possui recursos de revisão de código por meio de seus [printers](https://github.com/crytic/slither#printers) e [tools](https://github.com/crytic/slither#tools).
 
 ## Análise estática {#static-analysis}
 
@@ -103,7 +117,7 @@ A AST correspondente é mostrada em:
 
 O Slither usa a AST exportada pelo solc.
 
-Embora simples de construir, a AST é uma estrutura aninhada. Às vezes, não é a mais direta de analisar. Por exemplo, para identificar as operações usadas pela expressão `a + b <= a`, você deve primeiro analisar `<=` e depois `+`. Uma abordagem comum é usar o chamado padrão visitor (visitante), que navega pela árvore recursivamente. O Slither contém um visitor genérico em [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Embora simples de construir, a AST é uma estrutura aninhada. Às vezes, essa não é a mais simples de analisar. Por exemplo, para identificar as operações usadas pela expressão `a + b <= a`, você deve primeiro analisar `<=` e depois `+`. Uma abordagem comum é usar o chamado padrão visitor (visitante), que navega pela árvore recursivamente. O Slither contém um visitor genérico em [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
 O código a seguir usa `ExpressionVisitor` para detectar se a expressão contém uma adição:
 
@@ -112,6 +126,11 @@ from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Deve ser definido antes de super().__init__(), que visita a expressão
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -171,17 +190,17 @@ Um exemplo de uso de dependência de dados pode ser encontrado no [detector de i
 
 #### Computação de ponto fixo {#fixed-point-computation-2}
 
-Se sua análise navegar pelo CFG e seguir as arestas, é provável que você veja nós já visitados. Por exemplo, se um loop for apresentado conforme mostrado abaixo:
+Se a sua análise navegar pelo CFG e seguir as arestas, é provável que você veja nós já visitados. Por exemplo, se um loop for apresentado conforme mostrado abaixo:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-Sua análise precisará saber quando parar. Existem duas estratégias principais aqui: (1) iterar em cada nó um número finito de vezes, (2) calcular o chamado _ponto fixo_ (fixpoint). Um ponto fixo significa basicamente que analisar este nó não fornece nenhuma informação significativa.
+Sua análise precisará saber quando parar. Existem duas estratégias principais aqui: (1) iterar em cada nó um número finito de vezes, (2) calcular o chamado _ponto fixo_ (fixpoint). Um ponto fixo significa basicamente que a análise deste nó não fornece nenhuma informação significativa.
 
-Um exemplo de ponto fixo usado pode ser encontrado nos detectores de reentrada: o Slither explora os nós e procura por chamadas externas, gravação e leitura no armazenamento. Uma vez que atinge um ponto fixo ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), ele interrompe a exploração e analisa os resultados para ver se uma reentrada está presente, através de diferentes padrões de reentrada ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Um exemplo de ponto fixo usado pode ser encontrado nos detectores de reentrada: o Slither explora os nós e procura por chamadas externas, gravação e leitura no armazenamento. Uma vez que atinge um ponto fixo ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), ele interrompe a exploração e analisa os resultados para ver se uma reentrada está presente, por meio de diferentes padrões de reentrada ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
 Escrever análises usando computação de ponto fixo eficiente requer um bom entendimento de como a análise propaga suas informações.
 
@@ -209,7 +228,7 @@ Um objeto `Slither` possui:
 
 - `contracts (list(Contract)`: lista de contratos
 - `contracts_derived (list(Contract)`: lista de contratos que não são herdados por outro contrato (subconjunto de contratos)
-- `get_contract_from_name (str)`: Retorna um contrato a partir do seu nome
+- `get_contract_from_name (str)`: Retorna uma lista dos contratos com esse nome (use `[0]` para o primeiro)
 
 Um objeto `Contract` possui:
 
@@ -225,7 +244,7 @@ Um objeto `Contract` possui:
 Um objeto `Function` ou `Modifier` possui:
 
 - `name (str)`: Nome da função
-- `contract (contract)`: o contrato onde a função é declarada
+- `contract (contract)`: O contrato onde a função é declarada
 - `nodes (list(Node))`: Lista dos nós que compõem o CFG da função/modificador
 - `entry_point (Node)`: Ponto de entrada do CFG
 - `variables_read (list(Variable))`: Lista de variáveis lidas

@@ -1,5 +1,10 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.0/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `<strong>必须</strong>` for English `_must_` back to `<em>必须</em>` (emphasis kind changed by the re-translation). Open: `Hook` -> `钩子` (both in the zh tree, 34 vs 13), `批准` -> `授权` for approve (tree has both), `wagmi`/`viem` lowercased (follows the English).
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.3/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read. Register is uniform (你 only, no 您).
 
@@ -239,3 +244,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - API re-expanded on L21.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 弗萨卡, 格拉姆斯特丹, 默克尔证明, 委托, 二层网络 (L2)).
+
+**Fixed in this branch:**
+
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
+
+**Open / notes:**
+
+- `recovery phrase` is `恢复短语` (matches 12 existing uses; glossary only has `助记词` for seed phrase)
+- `汇总` for rollup (glossary says leave `Rollup`) is the long-standing convention on the site; informational

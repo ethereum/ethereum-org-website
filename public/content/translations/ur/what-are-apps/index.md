@@ -50,7 +50,7 @@ summary: "ایتھیریم پر ایپس مفت، عالمی ہیں اور نج�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![ایتھیریم ڈیولپر کے بلاک بنانے کی عکاسی](./developers-eth-blocks.png)
 
 </div>
 

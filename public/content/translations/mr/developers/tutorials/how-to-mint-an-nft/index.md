@@ -85,7 +85,7 @@ json मधील डेटा बदलण्यास मोकळे व्�
 
 आता, आमच्या कॉन्ट्रॅक्टशी संवाद साधण्यासाठी, आम्हाला आमच्या कोडमध्ये त्याचे एक उदाहरण तयार करावे लागेल. असे करण्यासाठी आम्हाला आमच्या कॉन्ट्रॅक्ट पत्त्याची आवश्यकता असेल, जो आमच्या प्रस्थापित करण्याच्या स्क्रिप्टने भाग 1 मध्ये प्रिंट केला होता. तुम्ही कॉन्ट्रॅक्ट प्रस्थापित करण्यासाठी वापरलेला पत्ता शोधून तो [Etherscan](https://sepolia.etherscan.io/) किंवा [Blockscout](https://eth-sepolia.blockscout.com/) वर देखील शोधू शकता.
 
-![View your contract address on Etherscan](./view-contract-etherscan.png)
+![Etherscan वर तुमचा कॉन्ट्रॅक्ट पत्ता पहा](./view-contract-etherscan.png)
 
 वरील उदाहरणात, आमचा कॉन्ट्रॅक्ट पत्ता 0x5a738a5c5fe46a1fd5ee7dd7e38f722e2aef7778 आहे.
 
@@ -172,7 +172,7 @@ async function mintNFT(tokenURI) {
 
 > तुम्ही कॉपी केलेला CID तुमच्या **nft-metadata.json** शी लिंक करत असल्याची खात्री करण्यासाठी `https://gateway.pinata.cloud/ipfs/<metadata-CID>` एका वेगळ्या विंडोमध्ये लोड करून पुन्हा तपासा. पेज खालील स्क्रीनशॉटसारखे दिसले पाहिजे:
 
-![Your page should display the json metadata](./metadataJSON.png)_तुमचे पेज json मेटाडेटा प्रदर्शित केले पाहिजे_
+![तुमच्या पेजवर json मेटाडेटा प्रदर्शित झाला पाहिजे](./metadataJSON.png)_तुमचे पेज json मेटाडेटा प्रदर्शित केले पाहिजे_
 
 एकंदरीत, तुमचा कोड यासारखा दिसला पाहिजे:
 
@@ -218,7 +218,7 @@ Your NFT was minted in block <block number>
 
 तुमच्या व्यवहाराचे तपशील पाहण्यासाठी, त्याचा हॅश [Etherscan](https://sepolia.etherscan.io/) किंवा [Blockscout](https://eth-sepolia.blockscout.com/) वर शोधा.
 
-![View your NFT transaction hash on Etherscan](./view-nft-etherscan.png)_Etherscan वर तुमचा NFT व्यवहार हॅश पहा_
+![Etherscan वर तुमचा NFT व्यवहार हॅश पहा](./view-nft-etherscan.png)_Etherscan वर तुमचा NFT व्यवहार हॅश पहा_
 
 आणि एवढेच! तुम्ही आता इथेरियम ब्लॉकचेनवर NFT प्रस्थापित आणि मिंट केले आहे <Emoji text=":money_mouth_face:" size={1} />
 

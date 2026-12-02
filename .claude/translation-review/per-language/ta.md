@@ -1,5 +1,17 @@
 # Tamil (ta) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): double-backtick headings ``` ``Timer`` ``` back to single.
+
+## PR #20037 (intl/pending-dev) -- 2026-12-01 -- Score 8.3/10
+Scope: first full `page-courses.json` (1769 keys), scripted ICU/tag/placeholder/script/glossary sweeps over all keys (glossary forms `பணப்பை`, `வில்லை`, `தொகுதி`, `எரிவாயு`, `திறவுகோல்`, `சரிபார்ப்பான்` held), about 300 keys read against English. Fixed: `wrap`/`unwrap` rendered four ways (`ரேப்`/`மடி`/`பொதி`, `அன்ரேப்`/`அவிழ்`/`பிரி`) across the eth lessons, eth exam, smart-contracts and the widget buttons, now `பொதி செய்`/`பொதியப்பட்ட`/`பிரி` (glossary `பொதியப்பட்ட ஈதர்`, known-patterns #124, 32 keys); `ETH up close` course reference now the `eth-title` value; `NFT` key nested `(NFT)` inside the glossary term; `(ERC)` repeated after its own expansion.
+Open: `payment` rendered `கட்டணம்` (also fee), `பேமெண்ட்` (27) and `செலுத்துதல்` (51), so fee and payment collide in sending and smart-accounts keys (native call); `(PoW)`/`(PoS)` kept as the glossary form; `ஆப்ஸ்`/`செயலி` and `இணையதளம்`/`வலைத்தளம்` splits; `Sunset Fox` transliterated plus Latin gloss in prose but Latin in the widget; `custodial` as `பாதுகாவலர் (Custodial)`; `Course Mastery` as `பாடநெறி தேர்ச்சி` makes `தேர்ச்சியில் தேர்ச்சி பெறுங்கள்` repeat.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.2/10
+Scope: 58 md + 31 JSON (no page-courses; ta still pending); scripted sweeps, 6 diffs. Fixed (critical): English `description:` in prediction-markets (#120); `நெட்வொர்க்குகள்` -> glossary `பிணையங்கள்` (page-wallet-descriptions 3 keys, community/grants:27; the 2 other wallet keys are unchanged dev lines). Open: injected English glosses (`(private time)`, `(compilation framework)`, `(Abstract Syntax Trees - AST)`, `(content identifier - CID)`); `ஒப்பந்தம்` vs glossary `திறன் ஒப்பந்தம்`; `எத்திரியம்`/`எத்தேரியம்`/`எத்தீரியம்` drift; `நாங்கள்` in mock-solidity tutorial.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.5/10
 Scope: 17 developer tutorials (incremental updates), changed lines only; read 5 diffs (clear-signing, reverse-engineering-a-contract, secret-state, token-integration-checklist, short-abi) plus scripted sweeps. No JSON.
 

@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone je open-source hardwarová peněženka. Lze ji spárovat se softwarovými peněženkami, jako jsou MetaMask a Rabby, pro offline podepisování transakcí.",
   "wallet-railway-wallet-description": "Railway Wallet je peněženka zaměřená na soukromí, která integruje protokol Railgun na Ethereu a dalších EVM řetězcích pro soukromé převody a soukromý přístup k decentralizovaným financím (DeFi).",
-  "wallet-ready-wallet-description": "Ready, dříve Argent, je peněženka s chytrým účtem a vlastním držením pro Starknet, dostupná v mobilu a v prohlížeči. Mobilní aplikace používá k obnovení účtu místo seed fráze strážce (guardians).",
+  "wallet-ready-wallet-description": "Ready X, dříve Ready Wallet a Argent X, je peněženka s chytrým účtem a vlastním držením pro Starknet, dostupná na mobilních zařízeních a v prohlížeči. Mobilní aplikace používá k obnovení účtu strážce namísto seed fráze.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet je peněženka s vlastním držením pro sítě EVM, včetně sítí vrstvy 2, s podporou nezaměnitelných tokenů (NFT), dostupná jako rozšíření prohlížeče a jako aplikace pro iOS a Android.",
   "wallet-frame-description": "Frame je ethereová peněženka zaměřená na soukromí, která běží nativně na macOS, Windows a Linuxu.",
   "wallet-metamask-description": "MetaMask je peněženka s vlastním držením dostupná jako rozšíření prohlížeče a mobilní aplikace, která se používá k uchovávání aktiv a připojení k ethereovým aplikacím.",

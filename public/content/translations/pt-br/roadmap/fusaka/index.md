@@ -53,7 +53,7 @@ As bifurcações apenas de parâmetros de blob podem ser definidas pelos cliente
 
 Quando os blobs foram adicionados pela primeira vez à rede na atualização Dencun, a meta era 3. Isso foi aumentado para 6 na Pectra e, após a Fusaka, isso agora pode ser aumentado a uma taxa sustentável independentemente dessas grandes atualizações da rede.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Gráfico mostrando a contagem média de blobs por bloco e o aumento das metas com as atualizações](./average-blob-count-per-block.webp)
 
 Fonte do gráfico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

@@ -1,5 +1,12 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
+Scope: 59 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, ICU valid). Sweeps clean. Alts, Latin brand names, `облікові дані для виведення`, `сигнальний ланцюг`, `рівень 2 (L2)` correct on changed lines.
+
+**Fixed (2):** `prediction-markets/index.md` frontmatter `description` inserted in English by frontmatter propagation, translated; `how-to-check-and-remove-eip-7702-delegation:48` `ураженій мережі` (infected) -> `мережі, де є делегування`.
+
+**Open (warnings):** `ethereum-forks:97` `(EOA)` lost its `/glossary/#eoa` link (pre-existing, untouched line); unchanged lines carry `(l2)` lowercase (`how-to-use-a-bridge`, `web3`, `energy-consumption`); `gasless-token` heading-count (en=0) is a verify-structure quirk on an alt-only diff.
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.5/10
 Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
 

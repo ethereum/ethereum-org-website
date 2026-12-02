@@ -18,7 +18,7 @@ published: 2022-08-15
 Якщо ви хочете побачити повний вихідний код:
 
 1. Відкрийте [Remix IDE](https://remix.ethereum.org/).
-2. Натисніть іконку клонування з GitHub (![clone github icon](icon-clone.png)).
+2. Натисніть іконку клонування з GitHub (![іконка клонування з GitHub](icon-clone.png)).
 3. Склонуйте репозиторій GitHub `https://github.com/qbzzt/20220815-erc20-safety-rails`.
 4. Відкрийте **contracts > erc20-safety-rails.sol**.
 

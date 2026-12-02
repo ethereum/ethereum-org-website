@@ -15,9 +15,9 @@ La mise à jour Glamsterdam n'est qu'une étape dans les objectifs de développe
 
 La prochaine mise à jour Glamsterdam [d'Ethereum](/) est conçue pour ouvrir la voie à la prochaine génération de mise à l'échelle. Glamsterdam tire son nom de la combinaison de « Amsterdam » (mise à jour de la couche d'exécution, nommée d'après un précédent lieu de Devconnect) et de « Gloas » (mise à jour de la couche de consensus, nommée d'après une étoile).
 
-Suite aux progrès réalisés lors de la mise à jour [Fusaka](/roadmap/fusaka/), Glamsterdam se concentre sur la mise à l'échelle de la couche 1 (l1) en réorganisant la façon dont le réseau traite les transactions et gère sa base de données croissante, mettant fondamentalement à jour la façon dont Ethereum crée et vérifie les blocs.
+Suite aux progrès réalisés lors de la mise à jour [Fusaka](/roadmap/fusaka/), Glamsterdam se concentre sur la mise à l'échelle de la couche 1 (L1) en réorganisant la façon dont le réseau traite les transactions et gère sa base de données croissante, mettant fondamentalement à jour la façon dont Ethereum crée et vérifie les blocs.
 
-Alors que Fusaka se concentrait sur des améliorations fondamentales, Glamsterdam fait avancer les objectifs « Mettre à l'échelle la l1 » et « Mettre à l'échelle les blobs » en inscrivant la séparation des tâches entre les différents participants du réseau, et en introduisant des moyens plus efficaces de gérer les données pour préparer [l'état](/glossary/#state) à une parallélisation à haut débit.
+Alors que Fusaka se concentrait sur des améliorations fondamentales, Glamsterdam fait avancer les objectifs « Mettre à l'échelle la L1 » et « Mettre à l'échelle les blobs » en inscrivant la séparation des tâches entre les différents participants du réseau, et en introduisant des moyens plus efficaces de gérer les données pour préparer [l'état](/glossary/#state) à une parallélisation à haut débit.
 
 Ces améliorations garantissent qu'Ethereum reste rapide, abordable et décentralisé à mesure qu'il gère plus d'activité, tout en maintenant des exigences matérielles gérables pour les personnes exécutant des [nœuds](/glossary/#node) à domicile.
 
@@ -43,16 +43,16 @@ La mise à jour Glamsterdam se concentre sur trois objectifs principaux :
 
 En bref, Glamsterdam introduira des changements structurels pour garantir qu'à mesure que le réseau augmente sa capacité, il reste durable et que les performances restent élevées.
 
-## Mettre à l'échelle la l1 et traitement parallèle {#scale-l1}
+## Mettre à l'échelle la L1 et traitement parallèle {#scale-l1}
 
-Une mise à l'échelle significative de la couche 1 (l1) nécessite de s'éloigner des hypothèses de confiance hors protocole et des contraintes d'exécution en série. Glamsterdam résout ce problème en inscrivant la séparation de certaines tâches de construction de blocs et en introduisant de nouvelles structures de données qui permettent au réseau de se préparer au traitement parallèle.
+Une mise à l'échelle significative de la couche 1 (L1) nécessite de s'éloigner des hypothèses de confiance hors protocole et des contraintes d'exécution en série. Glamsterdam résout ce problème en inscrivant la séparation de certaines tâches de construction de blocs et en introduisant de nouvelles structures de données qui permettent au réseau de se préparer au traitement parallèle.
 
 ### Tête d'affiche : Séparation proposant-constructeur inscrite (ePBS) {#epbs}
 
 <EipTag upgrade="glamsterdam" id={7732} />
 
 - Supprime les hypothèses de confiance hors protocole et la dépendance aux relais tiers
-- Prend en charge la mise à l'échelle de la l1 en autorisant des charges utiles beaucoup plus importantes grâce à des fenêtres de propagation étendues
+- Prend en charge la mise à l'échelle de la L1 en autorisant des charges utiles beaucoup plus importantes grâce à des fenêtres de propagation étendues
 - Introduit des paiements de constructeur sans tiers de confiance directement dans le protocole 
 - Nécessite des mises à jour architecturales pour les pools de staking afin de permettre une surveillance sans tiers de confiance, bien que l'expérience utilisateur globale du staking soit améliorée par un processus de sélection de constructeur affiné
 
@@ -70,7 +70,7 @@ Pour résoudre le goulot d'étranglement du « chemin critique », l'ePBS introd
 
 La séparation des rôles de proposant et de constructeur au niveau du protocole étend la fenêtre de propagation (ou le temps disponible pour diffuser les données sur le réseau) de 2 secondes à environ 9 secondes.
 
-En remplaçant les intergiciels et les relais hors protocole par des mécanismes intégrés au protocole, l'ePBS réduit les dépendances de confiance et permet à Ethereum de traiter en toute sécurité des quantités de données beaucoup plus importantes (comme plus de blobs pour les [couches 2 (l2)](/glossary/#layer-2)) sans surcharger le réseau.
+En remplaçant les intergiciels et les relais hors protocole par des mécanismes intégrés au protocole, l'ePBS réduit les dépendances de confiance et permet à Ethereum de traiter en toute sécurité des quantités de données beaucoup plus importantes (comme plus de blobs pour les [couches 2 (L2)](/glossary/#layer-2)) sans surcharger le réseau.
 
 **Ressources** : [Spécification technique de l'EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)
 
@@ -195,20 +195,19 @@ Parce que la mise peut entrer et sortir du réseau plus rapidement, le changemen
 
 La mise à jour Glamsterdam d'Ethereum vise à améliorer l'expérience utilisateur, à renforcer la découvrabilité des données et à gérer l'augmentation de la taille des messages pour éviter les échecs de synchronisation. Cela facilite le suivi de ce qui se passe onchain tout en évitant les problèmes techniques à mesure que le réseau se met à l'échelle.
 
-### Réduire les coûts en gaz intrinsèques des transactions {#reduce-intrinsic-transaction-gas-costs}
+### Gaz de transaction intrinsèque basé sur les ressources {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Abaisse les frais de base pour les transactions, réduisant le coût global d'un simple paiement natif en ETH
-- Rend les petits transferts plus abordables, stimulant la viabilité d'Ethereum en tant que moyen d'échange courant
+- Divise le coût de base fixe de chaque transaction en frais distincts pour le travail que la transaction entraîne réellement
+- Maintient un transfert d'ETH standard entre des comptes existants à 21 000 gaz
+- Fait en sorte qu'un transfert qui crée un nouveau compte paie pour ce compte, augmentant son coût à environ 204 600 gaz
 
-Toutes les transactions Ethereum ont aujourd'hui des frais de gaz de base fixes, quelle que soit leur simplicité ou leur complexité de traitement. **Réduire le gaz intrinsèque des transactions (ou EIP-2780)** propose de réduire ces frais de base pour rendre un transfert standard d'ETH entre des comptes existants jusqu'à **71 % moins cher**.
+Aujourd'hui, chaque transaction Ethereum paie le même coût de base fixe de 21 000 gaz, qu'il s'agisse d'un simple paiement ou de la création d'un nouveau compte que chaque nœud doit stocker pour toujours. Le **gaz de transaction intrinsèque basé sur les ressources (ou EIP-2780)** décompose ce coût fixe en plusieurs parties : la vérification de la signature de l'expéditeur et la mise à jour de son compte, l'interaction avec le destinataire et l'écriture du nouveau solde du destinataire. Pour un transfert d'ETH vers un compte existant, ces éléments s'élèvent toujours à 21 000 gaz, de sorte que les paiements quotidiens coûtent le même prix qu'auparavant.
 
-La réduction du gaz intrinsèque des transactions fonctionne en décomposant les frais de transaction pour ne refléter que le travail de base et essentiel que les ordinateurs exécutant le réseau effectuent réellement, comme la vérification d'une signature numérique et la mise à jour d'un solde. Parce qu'un paiement de base en ETH n'exécute pas de code complexe ni ne transporte de données supplémentaires, cette proposition réduirait ses frais pour correspondre à son empreinte légère.
+La différence réside dans les transferts qui créent un nouveau compte. L'envoi d'ETH à une adresse qui n'a jamais rien contenu ajoute un nouvel enregistrement permanent à l'état d'Ethereum. Sous l'EIP-2780, ce transfert paie également les [frais de création d'état](#state-creation-gas-cost-increase) définis par l'EIP-8037, actuellement de 183 600 gaz, pour un total d'environ 204 600 gaz, soit environ dix fois un transfert standard. Les frais suivent le coût par octet d'état de l'EIP-8037, ils peuvent donc changer si ce prix est mis à jour.
 
-La proposition introduit une exception pour la création de tout nouveaux comptes afin d'éviter que des frais moins élevés ne submergent l'état du réseau. Si un transfert envoie des ETH à une adresse vide et inexistante, le réseau doit créer un nouvel enregistrement permanent pour celle-ci. Un supplément de gaz est ajouté pour cette création de compte afin d'aider à couvrir sa charge de stockage à long terme.
-
-Ensemble, l'EIP-2780 vise à rendre les transferts quotidiens entre les comptes existants plus abordables tout en garantissant que le réseau est toujours protégé contre l'engorgement de la base de données en tarifant avec précision la véritable croissance de l'état.
+**Ce que cela signifie pour les portefeuilles et les applications** : les frais de nouveau compte sont appliqués après l'acceptation d'une transaction, et non lors de la vérification qui décide de sa validité. Un transfert vers une nouvelle adresse envoyé avec trop peu de gaz est toujours inclus dans un bloc, mais aucun ETH n'est déplacé et l'expéditeur perd les frais. Les portefeuilles, les échanges et les applications qui utilisent une limite de gaz fixe telle que 21 000, ou qui supposent qu'un transfert miné a toujours réussi, doivent plutôt estimer le gaz pour chaque transfert.
 
 **Ressources** : [Spécification technique de l'EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -217,12 +216,12 @@ Ensemble, l'EIP-2780 vise à rendre les transferts quotidiens entre les comptes 
 <EipTag upgrade="glamsterdam" id={7997} />
 
 - Donne aux développeurs un moyen natif de déployer des applications et des portefeuilles de contrats intelligents à la même adresse exacte sur plusieurs chaînes
-- Permet aux utilisateurs d'avoir la même adresse de portefeuille intelligent sur plusieurs réseaux de couche 2 (l2), réduisant la charge cognitive, la confusion et le risque de perte accidentelle de fonds
+- Permet aux utilisateurs d'avoir la même adresse de portefeuille intelligent sur plusieurs réseaux de couche 2 (L2), réduisant la charge cognitive, la confusion et le risque de perte accidentelle de fonds
 - Remplace les solutions de contournement que les développeurs utilisent actuellement pour atteindre cette parité, rendant plus facile et plus sûr la création de portefeuilles et d'applications multi-chaînes
 
 Si un utilisateur possède aujourd'hui un portefeuille de contrat intelligent avec des comptes sur plusieurs chaînes compatibles avec la Machine Virtuelle Ethereum (EVM), il se retrouve souvent avec une adresse complètement différente sur différents réseaux. Ce n'est pas seulement déroutant, mais cela peut entraîner une perte accidentelle de fonds.
 
-**Le prédéploiement d'usine déterministe (ou EIP-7997)** donne aux développeurs un moyen natif et intégré de déployer leurs applications décentralisées et leurs portefeuilles de contrats intelligents à la même adresse exacte sur plusieurs chaînes EVM, y compris le réseau principal Ethereum, les réseaux de couche 2 (l2), et plus encore. S'il est adopté, il permettrait à l'utilisateur d'avoir exactement la même adresse sur chaque chaîne participante, réduisant considérablement la charge cognitive et le potentiel d'erreur de l'utilisateur.
+**Le prédéploiement d'usine déterministe (ou EIP-7997)** donne aux développeurs un moyen natif et intégré de déployer leurs applications décentralisées et leurs portefeuilles de contrats intelligents à la même adresse exacte sur plusieurs chaînes EVM, y compris le réseau principal Ethereum, les réseaux de couche 2 (L2), et plus encore. S'il est adopté, il permettrait à l'utilisateur d'avoir exactement la même adresse sur chaque chaîne participante, réduisant considérablement la charge cognitive et le potentiel d'erreur de l'utilisateur.
 
 Le prédéploiement d'usine déterministe fonctionne en plaçant de manière permanente un programme d'usine minimal et spécialisé à un emplacement identique (plus précisément, l'adresse 0x12) sur chaque chaîne compatible EVM participante. Son objectif est de fournir un contrat d'usine universel et standard qui peut être adopté par n'importe quel réseau compatible EVM ; tant qu'une chaîne EVM participe et adopte cette norme, les développeurs pourront l'utiliser pour déployer leurs contrats intelligents à la même adresse exacte sur ce réseau.
 
@@ -288,15 +287,15 @@ Comme pour chaque mise à jour du réseau, assurez-vous de mettre à jour vos cl
 
 Pour valider votre configuration avant que Glamsterdam ne soit activé sur le réseau principal, vous pouvez exécuter un validateur sur les réseaux de test. Les forks de réseau de test sont également annoncés dans la liste de diffusion et le blog.
 
-### Quelles améliorations Glamsterdam inclura-t-elle pour la mise à l'échelle de la l1 ? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
+### Quelles améliorations Glamsterdam inclura-t-elle pour la mise à l'échelle de la L1 ? {#what-improvements-will-glamsterdam-include-for-l1-scaling}
 
-La fonctionnalité phare est l'ePBS (EIP-7732), qui sépare la lourde tâche de validation des transactions du réseau de la tâche d'atteindre un consensus. Cela étend la fenêtre de propagation des données de 2 secondes à environ 9 secondes, débloquant la capacité d'Ethereum à gérer en toute sécurité un débit de transaction beaucoup plus élevé et à accueillir plus de blobs de données pour les réseaux de couche 2 (l2).
+La fonctionnalité phare est l'ePBS (EIP-7732), qui sépare la lourde tâche de validation des transactions du réseau de la tâche d'atteindre un consensus. Cela étend la fenêtre de propagation des données de 2 secondes à environ 9 secondes, débloquant la capacité d'Ethereum à gérer en toute sécurité un débit de transaction beaucoup plus élevé et à accueillir plus de blobs de données pour les réseaux de couche 2 (L2).
 
 ### Glamsterdam réduira-t-elle les frais sur Ethereum (couche 1) ? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Oui, Glamsterdam réduira très probablement les frais pour les utilisateurs quotidiens ! La réduction du gaz intrinsèque des transactions (ou EIP-2780) réduit les frais de base pour l'envoi d'ETH, rendant l'ETH beaucoup moins cher à utiliser pour les paiements quotidiens.
+Pas directement. Sous le [gaz de transaction intrinsèque basé sur les ressources (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), un transfert d'ETH standard entre des comptes existants coûte toujours 21 000 gaz. Les actions qui créent un nouvel état, comme l'envoi d'ETH à une toute nouvelle adresse, deviennent plus chères, car elles paient désormais pour les données permanentes qu'elles ajoutent.
 
-De plus, pour une durabilité à long terme, Glamsterdam introduit les listes d'accès au niveau du bloc (BAL). Cela permet le traitement parallèle et prépare la l1 à gérer en toute sécurité des limites de gaz globales plus élevées à l'avenir, ce qui réduira probablement les coûts en gaz par transaction à mesure que la capacité augmente.
+À plus long terme, Glamsterdam introduit les listes d'accès au niveau du bloc (BAL). Cela permet le traitement parallèle et prépare la L1 à gérer en toute sécurité des limites de gaz globales plus élevées à l'avenir, ce qui réduira probablement les coûts de gaz par transaction à mesure que la capacité augmentera.
 
 ### Y aura-t-il des changements à mes contrats intelligents existants après Glamsterdam ? {#will-my-smart-contracts-change}
 

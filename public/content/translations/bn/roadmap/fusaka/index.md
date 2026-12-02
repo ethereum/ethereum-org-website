@@ -53,7 +53,7 @@ authors: ["নিক্সো", "মারিও হ্যাভেল"]
 
 ডেনকুন আপগ্রেডে যখন প্রথম নেটওয়ার্কে ব্লব যুক্ত করা হয়েছিল, তখন লক্ষ্য ছিল 3। পেকট্রায় তা বাড়িয়ে 6 করা হয়েছিল এবং ফুসাকার পরে, এখন এই বড় নেটওয়ার্ক আপগ্রেডগুলো থেকে স্বাধীনভাবে একটি টেকসই হারে তা বাড়ানো যেতে পারে।
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![প্রতি ব্লকে গড় ব্লব সংখ্যা এবং আপগ্রেডের সাথে ক্রমবর্ধমান লক্ষ্যমাত্রা দেখানো চার্ট](./average-blob-count-per-block.webp)
 
 গ্রাফের উৎস: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

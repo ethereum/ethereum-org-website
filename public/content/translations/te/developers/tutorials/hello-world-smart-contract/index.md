@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  నావ్ బార్‌లో "Select an app" ఎంచుకుని, "Create new app" క్లిక్ చేయడం ద్వారా మీ Alchemy డాష్‌బోర్డ్‌లోని "Create new app" పేజీకి వెళ్లండి.
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world యాప్‌ను సృష్టించండి](./hello-world-create-app.png)
 
 2. మీ యాప్‌కు “Hello World” అని పేరు పెట్టండి, చిన్న వివరణను అందించండి మరియు ఒక యూజ్ కేస్‌ను ఎంచుకోండి, ఉదాహరణకు, "Infra & Tooling." తర్వాత, "Ethereum" కోసం వెతికి నెట్‌వర్క్‌ను ఎంచుకోండి.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world యాప్ సృష్టి వీక్షణ](./create-app-view-hello-world.png)
 
 3. కొనసాగడానికి "Next" క్లిక్ చేయండి, ఆపై “Create app” క్లిక్ చేయండి, అంతే! కాపీ చేయడానికి అందుబాటులో ఉన్న API కీతో మీ యాప్ నావ్ బార్ డ్రాప్‌డౌన్ మెనులో కనిపించాలి.
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 మీకు Sepolia జాబితాలో కనిపించకపోతే, కుడి ఎగువ మూలలో ఉన్న మెనుని తెరిచి, "Networks" ఎంచుకుని, నెట్‌వర్క్ జాబితా దిగువన "Show test networks" ఆన్ చేయండి ([టెస్ట్‌నెట్‌లను వీక్షించడానికి మెటామాస్క్ గైడ్](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) చూడండి). ఆపై నెట్‌వర్క్ ఎంపిక మెనులో "Sepolia" ఎంచుకోండి.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia ఉదాహరణ](./metamask-sepolia-example.png)
 
 ## దశ 4: ఫాసెట్ నుండి ఈథర్‌ను జోడించండి {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - మీ ప్రైవేట్ కీ ని ఎగుమతి చేయడానికి [ఈ సూచనలను](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) అనుసరించండి
 - HTTP Alchemy API URL ని పొందడానికి కింద చూడండి
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API కీని పొందండి](./get-alchemy-api-key.png)
 
 Alchemy API URL ని కాపీ చేయండి
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 మనం [Sepolia Etherscan](https://sepolia.etherscan.io/) కి వెళ్లి మన కాంట్రాక్ట్ చిరునామా కోసం వెతికితే, అది విజయవంతంగా డిప్లాయ్ చేయబడిందని మనం చూడగలగాలి. లావాదేవీ ఇలా కనిపిస్తుంది:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan కాంట్రాక్ట్](./etherscan-contract.png)
 
 `From` చిరునామా మీ మెటామాస్క్ ఖాతా చిరునామాతో సరిపోలాలి మరియు To చిరునామా “Contract Creation” అని చెబుతుంది కానీ మనం లావాదేవీలోకి క్లిక్ చేస్తే `To` ఫీల్డ్‌లో మన కాంట్రాక్ట్ చిరునామాను చూస్తాము:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan లావాదేవీ](./etherscan-transaction.png)
 
 అభినందనలు! మీరు ఇప్పుడే ఎథీరియం చైన్‌కు ఒక స్మార్ట్ కాంట్రాక్ట్‌ను డిప్లాయ్ చేసారు 🎉
 

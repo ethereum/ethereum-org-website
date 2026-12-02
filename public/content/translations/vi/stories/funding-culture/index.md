@@ -23,7 +23,7 @@ Dưới đây là hành trình của tôi từ một người làm hoạt hình 
 
 Cố gắng phá vỡ hệ thống Hollywood cũ kỹ vì nó quá tệ. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Cuộn phim hoạt hình tổng hợp các cảnh từ tác phẩm video của pplpleasr](./pplpleasr-intro.mp4)
 
 Khoảnh khắc lan truyền đầu tiên của tôi đến khi tôi thực hiện [video thông báo Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20) vào năm 2021, đạt hơn 500.000 lượt xem trong 24 giờ.
 
@@ -39,7 +39,7 @@ Nhưng điều làm nên lịch sử chính là người đã mua nó...
 
 Thương vụ đó đã khởi đầu cho một làn sóng hình thành vốn tập thể mà chúng ta vẫn cảm nhận được cho đến ngày nay. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Ảnh ghép các ảnh chụp màn hình tiêu đề truyền thông đưa tin về việc ra mắt và mua lại của PleasrDAO](./pplpleasr-2.jpeg) 
 
 Đó là một khoảnh khắc văn hóa chứng minh rằng việc điều phối vốn tập thể trên Ethereum không chỉ khả thi mà còn rất mạnh mẽ. Nó đã giúp truyền cảm hứng cho Giao thức Juicebox, PartyDAO và nhiều dự án khác.
 
@@ -49,7 +49,7 @@ Vào cuối mùa hè năm đó, tôi đã tạo ra các NFT để gọi vốn c�
 
 Dự án đã huy động được 1.036 ETH trong 48 giờ, được tài trợ hoàn toàn bởi cộng đồng Ethereum. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Ảnh chụp màn hình chiến dịch gọi vốn cộng đồng huy động ETH cho Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 Điều đó khiến tôi đặt ra một câu hỏi lớn hơn: Nếu Ethereum có thể tài trợ cho một bộ phim, tại sao không phải là nhiều bộ phim?
 
@@ -64,13 +64,13 @@ Thử nghiệm đầu tiên của chúng tôi là một loạt phim anime có t�
 - Đã đặt cọc để bỏ phiếu cho các quyết định cốt truyện trực tiếp trong trình phát
 - Kiếm được một ERC-20 (token sự chú ý của chúng tôi) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Bản demo anime tự chọn cuộc phiêu lưu của riêng bạn White Rabbit](./white-rabbit.mp4#800x400)
 
 ERC-20 được phát hành trên một đường cong liên kết (bonding curve). Bạn càng tham gia sớm và tích cực, bạn càng kiếm được nhiều. Các lượt bỏ phiếu (như việc đặt tên cho nhân vật chính là Mirai) đã diễn ra thông qua Snapshot. 
 
 Sự tham gia không chỉ được khen thưởng, nó còn giúp định hình chính câu chuyện.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Ảnh chụp màn hình cuộc bỏ phiếu trên chuỗi dành cho những người nắm giữ token để quyết định tên nhân vật chính trong loạt phim anime White Rabbit](./pplpleasr-5.jpeg) 
 
 Một trong những phần tôi tự hào nhất: phần danh đề (credits). Chúng không hề tĩnh mà được cập nhật theo thời gian thực.
 
@@ -80,7 +80,7 @@ Dựa trên mức độ đóng góp, người hâm mộ được ghi danh là:
 - Phó nhà sản xuất
 - Trợ lý sản xuất (dành cho vị trí cuối cùng, haha) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Ảnh chụp màn hình phần danh đề phim của loạt phim anime White Rabbit](./pplpleasr-6.jpeg) 
 
 Mỗi nhà sản xuất trong phần danh đề là một ENS hoặc Địa chỉ Ví. Thứ tự cập nhật trực tiếp, giống như một sổ cái.
 
@@ -94,7 +94,7 @@ Chúng tôi đã công chiếu White Rabbit trên sân khấu chính tại Devco
 
 Vấn đề không phải là chạy theo danh tiếng, mà là những câu chuyện trên Ethereum có thể thúc đẩy văn hóa. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Hình ảnh kết hợp hiển thị một bức ảnh từ buổi công chiếu White Rabbit tại Devcon và ảnh chụp màn hình của Mirai trên trang bìa Vogue Taiwan](./pplpleasr-7.png) 
 
 Chúng tôi vừa ra mắt 5 tập thử nghiệm (pilot) gốc thuộc nhiều thể loại khác nhau, mỗi tập do một nhà sáng tạo khác nhau thực hiện. Được tài trợ và đồng sản xuất bởi chúng tôi.
 
@@ -116,7 +116,7 @@ Nếu đủ số người trong chúng ta đóng góp bằng giá của một t�
 
 Cùng nhau, chúng ta có thể chứng minh hệ thống này hoạt động hiệu quả, để nhiều nhà sáng tạo và người hâm mộ muốn đến với Web3 hơn. Không phải vì họ bắt buộc phải làm vậy, mà vì nó tốt hơn.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Hình ảnh kết hợp hiển thị hai ảnh tĩnh từ các bộ phim của Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

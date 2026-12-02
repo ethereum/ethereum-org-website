@@ -50,7 +50,7 @@ Programu tumizi zinaendeshwa na mikataba mahiri — vipande vya msimbo vinavyois
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Kielelezo cha msanidi wa Ethereum akijenga kitalu](./developers-eth-blocks.png)
 
 </div>
 

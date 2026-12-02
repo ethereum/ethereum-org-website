@@ -1,5 +1,10 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.6/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `임포트` (regression of the dev tree's `가져옵니다`, 51 vs 2 hits in tutorials) back to `가져오다` in 7 lines; particles after Latin code words (`useConnection`로 -> `useConnection`으로, `onClick`가 -> `onClick`이, `false`이 -> `false`가). Open: `프로바이더` for `공급자` (React Query provider), `불리언` for `부울`, `<strong>` in place of `**` on two bold labels.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 md files (16 tutorials + community/grants), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read.
 
@@ -241,3 +246,16 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `단어` for "term" (translation-program:23); gas:69/:75 fluency regressions vs dev.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (블롭, 머클 증명, 펙트라, 푸사카, 위임).
+
+**Fixed in this branch:**
+
+- `guide-to-smart-contract-security-tools` three headings reverted to English; restored (known-patterns #121)
+- `prediction-markets` frontmatter `description` was English; translated
+
+**Open / notes:**
+
+- `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
+- `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)

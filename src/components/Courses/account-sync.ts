@@ -12,6 +12,7 @@ import {
   COURSE_ACCOUNT_KEY,
   COURSE_ACCOUNT_USER_KEY,
   COURSE_SYNC_PENDING_KEY,
+  COURSE_UNSAVED_KEY,
   flagProgress,
   isProgressOutdated,
   markProgressOutdated,
@@ -20,6 +21,7 @@ import {
 } from "./progress-storage"
 import type { CourseProgress } from "./useCourseProgress"
 
+import { authClient } from "@/lib/auth/client"
 import { lessonProgressKey } from "@/lib/courses/constants"
 import {
   EMPTY_PROGRESS,
@@ -127,6 +129,35 @@ export const clearPendingUpload = (id?: number) => {
     window.localStorage.removeItem(COURSE_SYNC_PENDING_KEY)
 }
 
+/** Progress set aside by account, from sessions that ended before it saved */
+type UnsavedProgress = Record<string, CourseProgress>
+
+const readUnsaved = (): UnsavedProgress => {
+  try {
+    return JSON.parse(window.localStorage.getItem(COURSE_UNSAVED_KEY) ?? "{}")
+  } catch {
+    return {}
+  }
+}
+
+const writeUnsaved = (unsaved: UnsavedProgress) => {
+  try {
+    if (Object.keys(unsaved).length)
+      window.localStorage.setItem(COURSE_UNSAVED_KEY, JSON.stringify(unsaved))
+    else window.localStorage.removeItem(COURSE_UNSAVED_KEY)
+  } catch {
+    // Storage full or blocked: it can't be kept
+  }
+}
+
+/** Sets aside progress its account never got, joining any already set aside for it */
+const keepUnsaved = (account: string, progress: CourseProgress) => {
+  const unsaved = readUnsaved()
+  const earlier = unsaved[account]
+  unsaved[account] = earlier ? mergeProgress(progress, earlier) : progress
+  writeUnsaved(unsaved)
+}
+
 const signedInHere = () => !!window.localStorage.getItem(COURSE_ACCOUNT_KEY)
 
 /** The account this page synced with; uploads only happen while it's set */
@@ -135,6 +166,8 @@ let syncedAt = 0
 let syncing: Promise<ServerProgress | null> | null = null
 let syncInFlight = false
 let pushing: Promise<boolean> | null = null
+/** Bumped on every release, so a sync still out from before can't restore it */
+let releases = 0
 let pushAgain = false
 
 const RETRY_MS = 2_000
@@ -319,9 +352,11 @@ const pull = async () => {
 }
 
 const merge = async () => {
+  const release = releases
   const { data, status } = await requestJson<ServerProgress>(
     "/api/courses/progress"
   )
+  if (release !== releases) return { data: null, owed: false }
   // Signed out (the session ended) or no accounts here: forget the hint
   if (status === 401 || status === 404) {
     syncedAccount = null
@@ -335,8 +370,14 @@ const merge = async () => {
   }
   const stored = readStoredProgress()
   // Another account's progress (its session ended here) isn't this one's
-  const local =
-    stored?.account && stored.account !== data.account ? null : stored
+  const own = stored?.account && stored.account !== data.account ? null : stored
+  // Set aside when this account's session ended before it saved: it joins
+  // again like progress from before signing in
+  const unsaved = readUnsaved()
+  const rejoining = unsaved[data.account]
+  const local: CourseProgress | null = rejoining
+    ? { ...mergeProgress(rejoining, own ?? EMPTY_PROGRESS), account: undefined }
+    : own
   // Joining the account (or saved before days were kept): every day of
   // its streak goes up, not only the ones it kept
   const days =
@@ -351,6 +392,10 @@ const merge = async () => {
     account: data.account,
   })
   window.localStorage.setItem(COURSE_ACCOUNT_KEY, "1")
+  if (rejoining) {
+    delete unsaved[data.account]
+    writeUnsaved(unsaved)
+  }
   syncedAccount = data.account
   syncedAt = Date.now()
   // Up only what the account lacks: progress joining it, days on their
@@ -389,25 +434,56 @@ export const queueProgressUpload = () => {
 }
 
 /**
- * Signing out: the progress here is the account's, so it leaves with it,
- * unless some of it never reached the account, which then stays here (still
- * the account's) until the next sign-in to it. Deleting the account keeps it
- * as this browser's own progress instead.
+ * Signing out: the progress here is the account's, so it leaves with it.
+ * Any of it that never reached the account is set aside, out of sight, until
+ * the next sign-in to it. Deleting the account keeps it as this browser's own
+ * progress instead. Progress that never joined the account stays as it is.
  */
 export const releaseAccountProgress = (keep: boolean) => {
   const progress = readStoredProgress()
-  const unsaved =
-    !!progress?.account && readPending()?.account === progress.account
+  const account = progress?.account
+  const unsaved = !!account && readPending()?.account === account
+  releases++
   syncedAccount = null
   syncedAt = 0
   syncing = null
   stopRetrying()
   clearAccountHint()
-  if (!keep && unsaved) return
   clearPendingUpload()
-  if (!keep || !progress) return writeLocal(null)
+  if (!progress || !account) return
   const { account: _, ...own } = progress
-  writeLocal(own)
+  if (keep) return writeLocal(own)
+  if (unsaved) keepUnsaved(account, progress)
+  writeLocal(null)
+}
+
+/**
+ * A session that ended without signing out here (it expired, or was signed
+ * out elsewhere) releases the account's progress just the same, so a
+ * signed-out page never shows it. Mounted once, in the courses layout.
+ */
+export const useReleaseEndedSession = () => {
+  const { status } = useAccount()
+  useEffect(() => {
+    if (status !== "signed-out") return
+    if (!readStoredProgress()?.account && !signedInHere() && !readAccountHint())
+      return
+    let live = true
+    // The status can be a stale answer from before a sign-in in another tab:
+    // only a fresh check releases anything
+    void authClient
+      .getSession()
+      .then(({ data, error }) => {
+        if (live && !data && (!error || error.status === 401))
+          releaseAccountProgress(false)
+      })
+      .catch(() => {
+        // Offline: the next check decides
+      })
+    return () => {
+      live = false
+    }
+  }, [status])
 }
 
 /** Account progress for a signed-in visitor, synced on first use */
@@ -516,8 +592,6 @@ export const useCourseAccount = () => {
         COURSE_ACCOUNT_USER_KEY,
         JSON.stringify({ id: user.id, name: user.name } satisfies AccountHint)
       )
-    // A session that ended drops the whole hint, so later loads don't show a stand-in chip
-    else if (status === "signed-out") clearAccountHint()
     else if (status === "unavailable")
       window.localStorage.removeItem(COURSE_ACCOUNT_USER_KEY)
   }, [status, user])

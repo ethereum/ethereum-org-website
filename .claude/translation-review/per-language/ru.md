@@ -1,5 +1,17 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.1/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): double-backtick headings ``` ``Timer`` ``` / ``` ``Greeter`` ``` back to single backticks (English has one; same artifact in hi, mr, ta); breadcrumb `Wagmi` back to the English `WAGMI`. Open: heading `Обзор файлов` became `Пошаговый разбор файлов`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
+Scope: 57 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, none left English, ICU valid). Sweeps clean (one U+FF08 in `developers/docs/storage` is outside the PR diff). Alts, Latin brand names, `реквизиты для вывода`, `сигнальная цепочка`, `уровень 2 (L2)` all correct on changed lines.
+
+**Fixed (1 critical):** `prediction-markets/index.md` frontmatter `description` was inserted in English by frontmatter propagation; translated.
+
+**Open (warnings):** unchanged lines still carry `(l2)`/`(l1)` lowercase (`how-to-use-a-bridge`, `web3`, `energy-consumption`); `gasless-token` fails `verify-structure` heading-count (en=0) on an alt-only diff, a checker quirk on a file with many fences.
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.5/10
 Scope: 15 markdown files (statelessness/privacy/merge/verkle, nodes-and-clients x3, frameworks, glossary, supply, transactions, data-structures x3, ethash), changed lines only; no JSON. Sweeps clean. 10 diffs read.
 

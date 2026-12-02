@@ -29,7 +29,7 @@ Gli smart contract di Ethereum sono come API pubbliche, quindi chiunque può int
 
 ### Ciclo di sviluppo più breve {#shorter-development-cycle}
 
-La componibilità riduce il lavoro che gli sviluppatori devono svolgere durante la creazione di [dapp](/apps/#what-are-dapps). [Come afferma Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Open source significa che ogni problema deve essere risolto una sola volta."
+La componibilità riduce il lavoro che gli sviluppatori devono svolgere durante la creazione di [dapp](/what-are-apps/). [Come afferma Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Open source significa che ogni problema deve essere risolto una sola volta."
 
 Se esiste uno smart contract che risolve un problema, altri sviluppatori possono riutilizzarlo, in modo da non dover risolvere lo stesso problema. In questo modo, gli sviluppatori possono prendere librerie software esistenti e aggiungere funzionalità extra per creare nuove dapp.
 
@@ -62,10 +62,6 @@ Costruire sistemi di governance su misura per una [DAO](/dao/) può essere costo
 ### Gestione dell'identità {#identity-management}
 
 Invece di creare un sistema di autenticazione personalizzato o fare affidamento su provider centralizzati, puoi integrare strumenti di identità decentralizzata (DID) per gestire l'autenticazione degli utenti. Un esempio è [SpruceID](https://www.spruceid.com/), un toolkit open source che offre una funzionalità "Sign in with Ethereum" che consente agli utenti di autenticare le identità con un portafoglio Ethereum.
-
-## Tutorial correlati {#related-tutorials}
-
-- [Avvia lo sviluppo del frontend della tua dapp con create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Una panoramica su come utilizzare create-eth-app per creare app con smart contract popolari pronti all'uso._
 
 ## Letture consigliate {#further-reading}
 

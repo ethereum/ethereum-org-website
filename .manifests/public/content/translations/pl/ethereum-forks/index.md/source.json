@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/ethereum-forks/index.md",
-  "generatedAt": "2026-06-30T00:50:11.824Z",
-  "rootHash": "0350650239df",
+  "generatedAt": "2026-12-01T04:58:38.332Z",
+  "rootHash": "410eef648370",
   "tree": {
     "contentHash": "e0c278f0f1c2",
-    "anchorHash": "fc27efdbf486",
+    "anchorHash": "b6d458504621",
     "children": {
       "2013": {
         "contentHash": "cc1266975854",
@@ -1840,7 +1840,7 @@
       },
       "2021": {
         "contentHash": "f6c7f260103a",
-        "anchorHash": "dd0c7373c71a",
+        "anchorHash": "79774979168d",
         "labelHash": "1bea20e1df19",
         "children": {
           "_label": {
@@ -2097,7 +2097,7 @@
           },
           "london": {
             "contentHash": "a5c5445205b2",
-            "anchorHash": "5b902bdf8739",
+            "anchorHash": "9f053bfec356",
             "labelHash": "ecc0e7dc084f",
             "children": {
               "_label": {
@@ -2116,7 +2116,7 @@
               },
               "london-summary": {
                 "contentHash": "5b76c318ad64",
-                "anchorHash": "9e5ab03b6e42",
+                "anchorHash": "affc731df4e9",
                 "labelHash": "8e76a94ac832",
                 "children": {
                   "_label": {
@@ -2137,7 +2137,7 @@
                   },
                   "link:1": {
                     "contentHash": "185904afd06f",
-                    "anchorHash": "7f4c14dfec07"
+                    "anchorHash": "026d21e75e16"
                   },
                   "prose:4": {
                     "contentHash": "3f7f8b4f9240",
@@ -2155,7 +2155,7 @@
               },
               "eip-1559": {
                 "contentHash": "e357d2d3158f",
-                "anchorHash": "52ff3d5c722b",
+                "anchorHash": "302df83d6ab8",
                 "labelHash": "fb873cd7988a",
                 "children": {
                   "_label": {
@@ -2240,7 +2240,7 @@
                   },
                   "link:9": {
                     "contentHash": "6d93931112bc",
-                    "anchorHash": "a047bb3ba582"
+                    "anchorHash": "8ac3ab358292"
                   },
                   "prose:22": {
                     "contentHash": "3973e022e932",
@@ -2532,7 +2532,7 @@
       },
       "2022": {
         "contentHash": "c16d2dab1067",
-        "anchorHash": "d76833a5d4b3",
+        "anchorHash": "029c473cfc3c",
         "labelHash": "b1ab1e892617",
         "children": {
           "_label": {
@@ -2541,7 +2541,7 @@
           },
           "paris": {
             "contentHash": "299f5819cc6f",
-            "anchorHash": "6917b9624798",
+            "anchorHash": "41d4cda14e84",
             "labelHash": "c1ae9330e807",
             "children": {
               "_label": {
@@ -2560,7 +2560,7 @@
               },
               "paris-summary": {
                 "contentHash": "0558abf4cfe1",
-                "anchorHash": "f4d8c2c0ee20",
+                "anchorHash": "f4a13356cfaf",
                 "labelHash": "8e76a94ac832",
                 "children": {
                   "_label": {
@@ -2637,7 +2637,7 @@
                   },
                   "link:8": {
                     "contentHash": "f8cfa7697e4b",
-                    "anchorHash": "7bb9b05b3682"
+                    "anchorHash": "6a812635a9f2"
                   },
                   "component:19": {
                     "contentHash": "58bfeae6728b",
@@ -2980,7 +2980,7 @@
       },
       "2023": {
         "contentHash": "c5f0e986cd36",
-        "anchorHash": "6403bfa23c13",
+        "anchorHash": "032e23f88dd2",
         "labelHash": "d398b29d3dbb",
         "children": {
           "_label": {
@@ -2989,7 +2989,7 @@
           },
           "shapella": {
             "contentHash": "fdbd29219e0e",
-            "anchorHash": "e24099129902",
+            "anchorHash": "fece5531201f",
             "labelHash": "3819f94913a5",
             "children": {
               "_label": {
@@ -3008,7 +3008,7 @@
               },
               "shanghai-summary": {
                 "contentHash": "9d51ea710177",
-                "anchorHash": "382b36a7b23d",
+                "anchorHash": "56038c468096",
                 "labelHash": "b13e65414d31",
                 "children": {
                   "_label": {
@@ -3107,7 +3107,7 @@
                   },
                   "link:0": {
                     "contentHash": "4662697214a2",
-                    "anchorHash": "1070b2388029"
+                    "anchorHash": "10e608f0edd0"
                   }
                 },
                 "childrenOrder": [
@@ -3173,7 +3173,7 @@
       },
       "2024": {
         "contentHash": "3799b7a37987",
-        "anchorHash": "a7ab1d315b25",
+        "anchorHash": "b8887bf95db6",
         "labelHash": "6557739a6728",
         "children": {
           "_label": {
@@ -3182,7 +3182,7 @@
           },
           "dencun": {
             "contentHash": "06deb7703764",
-            "anchorHash": "c2fd7ba2fe83",
+            "anchorHash": "3d58dc5ba982",
             "labelHash": "f4547958b47b",
             "children": {
               "_label": {
@@ -3201,7 +3201,7 @@
               },
               "cancun-summary": {
                 "contentHash": "52b01d62a852",
-                "anchorHash": "7ed1a5f9b15c",
+                "anchorHash": "7e9a25491fc9",
                 "labelHash": "0262e177dccd",
                 "children": {
                   "_label": {
@@ -3334,7 +3334,7 @@
                   },
                   "link:3": {
                     "contentHash": "3a04fe27ab8e",
-                    "anchorHash": "2393c5e99d48"
+                    "anchorHash": "4191ddf9d7f4"
                   }
                 },
                 "childrenOrder": [
@@ -4113,5 +4113,5 @@
       "2013"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

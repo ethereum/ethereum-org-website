@@ -27,19 +27,19 @@ Baadhi ya matabaka ya 2 (l2) maarufu ni:
 
 Hakikisha mkoba wako umeunganishwa kwenye Mtandao Mkuu wa Ethereum. Ikiwa haujaunganishwa, tovuti itakuuliza kiotomatiki ubadilishe mitandao.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Kiolesura cha kawaida cha kudaraja tokeni](./bridge1.png)
 
 ## 4. Taja kiasi na uhamishe fedha {#4-specify-the-amount-and-move-the-funds}
 
 Kagua kiasi ambacho utapata kama mrejesho kwenye mtandao wa tabaka la 2 (l2) na ada ili kuepuka mshangao usiofurahisha.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Kiolesura cha kawaida cha kudaraja tokeni](./bridge2.png)
 
 ## 5. Thibitisha muamala kwenye mkoba wako {#5-confirm-the-transaction-in-your-wallet}
 
 Utalazimika kulipa ada (inayoitwa [gesi](/glossary/#gas)) kwa mfumo wa ETH kwa ajili ya kuchakata muamala.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Kiolesura cha kawaida cha kudaraja tokeni](./bridge3.png)
 
 ## 6. Subiri fedha zako zihamishwe {#6-wait-for-your-funds-to-be-moved}
 

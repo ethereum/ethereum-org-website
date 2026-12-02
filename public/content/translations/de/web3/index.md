@@ -22,13 +22,13 @@ Im Jahr 1989 war Tim Berners-Lee am CERN in Genf damit beschäftigt, die Protoko
 
 Die erste Phase von Berners-Lees Schöpfung, heute als „Web 1.0“ bekannt, fand grob zwischen 1990 und 2004 statt. Das Web 1.0 bestand hauptsächlich aus statischen Websites, die Unternehmen gehörten, und es gab fast keine Interaktion zwischen den Nutzern – Einzelpersonen produzierten selten Inhalte –, was dazu führte, dass es als das Read-Only-Web (Nur-Lese-Web) bekannt wurde.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+![Client-Server-Architektur, die Web 1.0 repräsentiert](./web1.png)
 
 ### Web 2.0: Read-Write (2004-heute) {#web2}
 
 Die Ära des Web 2.0 begann 2004 mit dem Aufkommen von Social-Media-Plattformen. Anstatt nur lesbar zu sein, entwickelte sich das Web zu einem Read-Write-Web (Lese-Schreib-Web). Anstatt dass Unternehmen den Nutzern nur Inhalte zur Verfügung stellten, begannen sie auch, Plattformen bereitzustellen, um nutzergenerierte Inhalte zu teilen und Interaktionen zwischen Nutzern zu ermöglichen. Als immer mehr Menschen online gingen, begann eine Handvoll Top-Unternehmen, einen unverhältnismäßig großen Teil des Datenverkehrs und der im Web generierten Werte zu kontrollieren. Das Web 2.0 brachte auch das werbefinanzierte Ertragsmodell hervor. Nutzer konnten zwar Inhalte erstellen, aber sie besaßen diese nicht und profitierten nicht von deren Monetarisierung.
 
-![Client-server architecture, representing Web 2.0](./web2.png)
+![Client-Server-Architektur, die Web 2.0 repräsentiert](./web2.png)
 
 <Divider />
 
@@ -36,7 +36,7 @@ Die Ära des Web 2.0 begann 2004 mit dem Aufkommen von Social-Media-Plattformen.
 
 Die Prämisse von „Web 3.0“ wurde vom [Ethereum](/)-Mitbegründer Gavin Wood kurz nach dem Start von Ethereum im Jahr 2014 geprägt. Gavin formulierte eine Lösung für ein Problem, das viele frühe Krypto-Anwender spürten: Das Web erforderte zu viel Vertrauen. Das heißt, der Großteil des Webs, das die Menschen heute kennen und nutzen, beruht darauf, einer Handvoll privater Unternehmen zu vertrauen, dass sie im besten Interesse der Öffentlichkeit handeln.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+![Dezentrale Knotenarchitektur, die Web3 repräsentiert](./web3.png)
 
 ### Was ist Web3? {#what-is-web3}
 

@@ -77,8 +77,8 @@ Beberapa string berisi judul artikel eksternal. Sebagian besar halaman dokumenta
 
 Anda dapat menemukan beberapa contoh seperti apa tampilan string ini bagi penerjemah dan cara mengidentifikasinya di bawah ini (tautan ke artikel sebagian besar dapat ditemukan di bagian bawah halaman ini, di bagian 'Bacaan lebih lanjut'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Judul artikel di sidebar.png](./article-titles-in-sidebar.png)
+![Judul artikel di editor.png](./article-titles-in-editor.png)
 
 ## Peringatan Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Jika Anda melihat peringatan seperti ini, harap kembali dan periksa ulang terjem
 **Jangan pernah mengabaikan peringatan ini, karena biasanya berarti ada yang salah, atau terjemahan tersebut kehilangan bagian penting dari teks sumber.**
 
 Contoh peringatan Crowdin saat Anda lupa menambahkan tag ke terjemahan Anda:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Contoh peringatan Crowdin](./crowdin-warning-example.png)
 
 ## Menangani tag dan cuplikan kode {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Banyak konten sumber berisi tag dan variabel, yang disorot dengan warna kuning d
 Untuk mempermudah pengelolaan tag dan menyalinnya langsung dari sumber, kami menyarankan Anda untuk mengubah pengaturan di editor Crowdin.
 
 1. Buka pengaturan
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Cara membuka pengaturan di editor](./editor-settings.png)
 
 2. Gulir ke bawah ke bagian 'HTML tags displaying' (Penampilan tag HTML)
 
 3. Pilih 'Hide' (Sembunyikan)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Silakan pilih 'Hide'](./hide-tags.png)
 
 4. Klik 'Save' (Simpan)
 
@@ -119,7 +119,7 @@ Tautan ini harus identik dengan sumbernya dan tidak diubah atau diterjemahkan. J
 
 Cara terbaik untuk menangani tautan adalah dengan menyalinnya langsung dari sumber, baik dengan mengekliknya atau menggunakan tombol 'Copy Source' (Salin Sumber) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Contoh tautan.png](./example-of-link.png)
 
 Tautan juga muncul dalam teks sumber dalam bentuk tag (yaitu, `<0>` `</0>`). Jika Anda mengarahkan kursor ke tag, editor akan menampilkan konten lengkapnya - terkadang tag ini akan mewakili tautan.
 
@@ -127,7 +127,7 @@ Sangat penting untuk menyalin tautan dari sumber dan tidak mengubah urutannya.
 
 Jika urutan tag diubah, tautan yang diwakilinya akan rusak.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Contoh tautan di dalam tag.png](./example-of-links-inside-tags.png)
 
 **Tag dan variabel**
 
@@ -143,7 +143,7 @@ Terdesentralisasi - _Teks yang dapat diterjemahkan_
 
 `</strong>` - _Tag penutup_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Contoh tag 'strong'.png](./example-of-strong-tags.png)
 
 Cuplikan kode harus ditangani sedikit berbeda dari tag lainnya, karena berisi kode yang tidak boleh diterjemahkan.
 
@@ -155,13 +155,13 @@ nonce - _Teks yang tidak dapat diterjemahkan_
 
 `</code>` - _Tag penutup_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Contoh cuplikan kode.png](./example-of-code-snippets.png)
 
 Teks sumber juga berisi tag yang dipersingkat, yang hanya berisi angka, yang berarti fungsinya tidak langsung terlihat. Anda dapat mengarahkan kursor ke tag ini untuk melihat dengan tepat fungsi apa yang dilayaninya.
 
 Pada contoh di bawah ini, Anda dapat melihat bahwa mengarahkan kursor ke tag `<0>` menunjukkan bahwa tag tersebut mewakili `<code>` dan berisi cuplikan kode, oleh karena itu konten di dalam tag ini tidak boleh diterjemahkan.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Contoh tag ambigu.png](./example-of-ambiguous-tags.png)
 
 ## Bentuk singkat vs. bentuk lengkap/singkatan {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Teks tombol dapat diidentifikasi dengan melihat tangkapan layar konteks, yang te
 
 Terjemahan untuk tombol harus sesingkat mungkin, untuk mencegah ketidaksesuaian format. Selain itu, terjemahan tombol harus bersifat imperatif, yaitu menyajikan perintah atau permintaan.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Cara menemukan tombol.png](./how-to-find-a-button.png)
 
 ## Menerjemahkan untuk inklusivitas {#translating-for-inclusivity}
 

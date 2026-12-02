@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/events/organizing/index.md",
-  "generatedAt": "2026-06-29T23:52:27.769Z",
-  "rootHash": "97a1f6f3d8c1",
+  "generatedAt": "2026-12-01T04:29:32.489Z",
+  "rootHash": "b7b9bc0b593e",
   "tree": {
     "contentHash": "513cd5c4aa98",
-    "anchorHash": "8b70b92af240",
+    "anchorHash": "c813e5d370af",
     "children": {
       "frontmatter:title": {
         "contentHash": "ac2a4a3f001f",
@@ -122,7 +122,7 @@
       },
       "event": {
         "contentHash": "ff5d5b630d07",
-        "anchorHash": "6f469e919f07",
+        "anchorHash": "608ef9fcbe68",
         "labelHash": "4e1f49a9c8ae",
         "children": {
           "_label": {
@@ -226,7 +226,7 @@
           },
           "where-to-find-financial-support": {
             "contentHash": "0fa9162673bd",
-            "anchorHash": "bc5534c213aa",
+            "anchorHash": "a2f9ed042abc",
             "labelHash": "fdab87f5203a",
             "children": {
               "_label": {
@@ -277,7 +277,7 @@
               },
               "alternative-forms-of-funding-your-event": {
                 "contentHash": "0663616304a6",
-                "anchorHash": "f2c07a3dd6f0",
+                "anchorHash": "e877e57f2949",
                 "labelHash": "e9152bd96e12",
                 "children": {
                   "_label": {
@@ -298,7 +298,7 @@
                   },
                   "link:1": {
                     "contentHash": "7150b2f24765",
-                    "anchorHash": "6432c1d0d100"
+                    "anchorHash": "8e922c2c7f89"
                   },
                   "prose:4": {
                     "contentHash": "f834421dda84",
@@ -646,5 +646,5 @@
       "resources"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

@@ -124,35 +124,35 @@ sudo systemctl start grafana-server
 当 Grafana 运行时，应该可以通过 `localhost:3000` 访问它。
 使用你喜欢的浏览器访问此路径，然后使用默认凭据（用户：`admin`，密码：`admin`）登录。出现提示时，更改默认密码并保存。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 1)](./grafana1.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 1）](./grafana1.png)
 
 你将被重定向到 Grafana 主页。首先，设置你的源数据。打开菜单并选择 **Connections > Data sources**。本教程中的屏幕截图来自较旧版本的 Grafana，因此你的屏幕可能看起来有些不同。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 2)](./grafana2.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 2）](./grafana2.png)
 
 目前还没有创建任何数据源，点击“Add data source”来定义一个。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 3)](./grafana3.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 3）](./grafana3.png)
 
 对于此设置，选择“InfluxDB”并继续。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 4)](./grafana4.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 4）](./grafana4.png)
 
 如果你在同一台机器上运行这些工具，数据源配置非常简单。你需要设置 InfluxDB 地址和访问数据库的详细信息。请参考下图。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 5)](./grafana5.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 5）](./grafana5.png)
 
 如果一切完成且 InfluxDB 可访问，点击“Save and test”并等待确认弹出。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 6)](./grafana6.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 6）](./grafana6.png)
 
 Grafana 现在已设置为从 InfluxDB 读取数据。现在你需要创建一个仪表板来解释和显示它。仪表板属性编码在 JSON 文件中，任何人都可以创建并轻松导入。打开菜单并选择 **Dashboards**，然后点击 **New > Import**。
 
-![Grafana dashboard screenshot for Geth monitoring (panel 7)](./grafana7.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 7）](./grafana7.png)
 
 对于 Geth 监控仪表板，复制[此仪表板](https://grafana.com/grafana/dashboards/13877/)的 ID，并将其粘贴到 Grafana 的“Import”页面中。保存仪表板后，它应该看起来像这样：
 
-![Grafana dashboard screenshot for Geth monitoring (panel 8)](./grafana8.png)
+![用于 Geth 监控的 Grafana 仪表板屏幕截图（面板 8）](./grafana8.png)
 
 你可以修改你的仪表板。每个面板都可以编辑、移动、删除或添加。你可以更改配置。这完全取决于你！要了解有关仪表板工作原理的更多信息，请参阅 [Grafana 的文档](https://grafana.com/docs/grafana/latest/dashboards/)。
 你可能还对[警报](https://grafana.com/docs/grafana/latest/alerting/)感兴趣。这允许你在指标达到特定值时设置警报通知。支持各种通信渠道。

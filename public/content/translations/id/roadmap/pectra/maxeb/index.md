@@ -30,11 +30,11 @@ Saat Anda menjalankan validator, Anda memiliki sekumpulan kredensial penarikan. 
 
 1. Kredensial penarikan **Tipe 0**: Jika kredensial penarikan validator Anda dimulai dengan `0x00...`, Anda melakukan deposit sebelum percabangan keras Shapella dan belum menetapkan alamat penarikan.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Kredensial penarikan Tipe 0](./0x00-wd.png)
 
 2. Kredensial penarikan **Tipe 1**: Jika kredensial penarikan validator Anda dimulai dengan `0x01...`, Anda melakukan deposit setelah percabangan keras Shapella atau sudah mengonversi kredensial **Tipe 0** Anda menjadi kredensial **Tipe 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Kredensial penarikan Tipe 1](./0x01-wd.png)
 
 3. Kredensial penarikan **Tipe 2**: Tipe kredensial penarikan baru ini akan dimulai dengan `0x02...` dan akan diaktifkan setelah Pectra. Validator dengan kredensial penarikan **Tipe 2** terkadang disebut "**validator penggabungan (compounding validators)**"
 
@@ -80,7 +80,7 @@ Validator harus...
 - tidak berada dalam state keluar (atau mengalami pemotongan)
 - tidak memiliki penarikan yang dipicu secara manual yang tertunda (tidak berlaku untuk penyapuan/sweeps)
 
-![conversion illustration](./conversion.png)
+![Ilustrasi konversi](./conversion.png)
 
 ### Persyaratan untuk mengonsolidasikan {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Validator target harus
 - memiliki kredensial penarikan **Tipe 2**
 - tidak berada dalam state keluar.
 
-![consolidation illustration](./consolidation.png)
+![Ilustrasi konsolidasi](./consolidation.png)
 
 ### Permintaan konsolidasi {#the-consolidation-request}
 

@@ -45,7 +45,7 @@ Mỗi [khối](/developers/docs/blocks/) có một tham chiếu đến khối đ
 
 <FeaturedText>Lưu ý: Ethereum thường xuyên sử dụng <a href="https://wikipedia.org/wiki/Hash_function">các hàm băm</a> để tạo ra các giá trị có kích thước cố định (“mã băm”). Mã băm đóng vai trò quan trọng trong Ethereum, nhưng hiện tại bạn có thể coi chúng như các ID duy nhất.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Sơ đồ mô tả một Chuỗi khối bao gồm dữ liệu bên trong mỗi khối](./blockchain-diagram.png)
 
 _Chuỗi khối về cơ bản là một danh sách liên kết; mỗi khối có một tham chiếu đến khối trước đó._
 
@@ -63,7 +63,7 @@ Các nhà phát triển Python muốn tương tác với Ethereum có khả năn
 
 [Các máy khách Ethereum](/developers/docs/nodes-and-clients/) có thể được cấu hình để có thể truy cập bằng [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP hoặc Websockets, vì vậy Web3.py sẽ cần phản ánh cấu hình này. Web3.py gọi các tùy chọn kết nối này là **nhà cung cấp (providers)**. Bạn sẽ muốn chọn một trong ba nhà cung cấp để liên kết phiên bản Web3.py với nút của bạn.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Sơ đồ cho thấy cách Web3.py sử dụng IPC để kết nối ứng dụng của bạn với một nút Ethereum](./web3py-and-nodes.png)
 
 _Cấu hình nút Ethereum và Web3.py để giao tiếp qua cùng một giao thức, ví dụ: IPC trong sơ đồ này._
 
@@ -166,7 +166,7 @@ Chúng ta sẽ không đi theo con đường này, nhưng một ví dụ về qu
 
 Mặc dù đây là một cách “thực tế” để thực hiện, nhưng quá trình đồng bộ hóa mất hàng giờ và không cần thiết nếu bạn chỉ muốn một môi trường phát triển. Web3.py cung cấp nhà cung cấp thứ tư cho mục đích này, **EthereumTesterProvider**. Nhà cung cấp thử nghiệm này liên kết với một nút Ethereum mô phỏng với các quyền được nới lỏng và tiền giả để thử nghiệm.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Sơ đồ cho thấy EthereumTesterProvider liên kết ứng dụng Web3.py của bạn với một nút Ethereum mô phỏng](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider kết nối với một nút mô phỏng và rất tiện lợi cho các môi trường phát triển nhanh._
 

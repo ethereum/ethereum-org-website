@@ -88,7 +88,7 @@ E in effetti, se guardiamo su Etherscan vediamo che il truffatore ha utilizzato 
 
 ### La finta funzione `_transfer` {#the-fake-transfer-function}
 
-È standard che i trasferimenti effettivi avvengano utilizzando [una funzione interna `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+È standard che i trasferimenti effettivi avvengano utilizzando [una funzione interna `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 In `wARB` questa funzione sembra quasi legittima:
 
@@ -240,7 +240,7 @@ Questi problemi di qualità del codice non _dimostrano_ che questo codice sia un
 
 #### La funzione `mount` {#the-mount-function}
 
-Sebbene non sia specificato [nello standard](https://eips.ethereum.org/EIPS/eip-20), in generale la funzione che crea nuovi token è chiamata [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Sebbene non sia specificato [nello standard](https://eips.ethereum.org/EIPS/eip-20), in generale la funzione che crea nuovi token è chiamata [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Se guardiamo nel costruttore di `wARB`, vediamo che la funzione di conio è stata rinominata in `mount` per qualche motivo, e viene chiamata cinque volte con un quinto dell'offerta iniziale, invece di una volta per l'intero importo per efficienza.
 

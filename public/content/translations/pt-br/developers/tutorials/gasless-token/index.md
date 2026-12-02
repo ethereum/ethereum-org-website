@@ -763,7 +763,7 @@ Nosso servidor é vulnerável a ataques de negação de serviço. Esse ataque é
 
 Além disso, estamos incentivando o mau comportamento do usuário. Isto é o que pedimos ao usuário para assinar:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Captura de tela com dados de chamada opacos](./fig-1-opaque-calldata.png)
 
 _Nós_ sabemos que esta é uma transferência ERC-20 legítima para o token, valor e endereço de destino que o usuário deseja transferir. Mas a maioria dos usuários não sabe como interpretar dados de chamada e não tem ideia do que está assinando. Isso é um design ruim, por dois motivos:
 
@@ -772,11 +772,11 @@ _Nós_ sabemos que esta é uma transferência ERC-20 legítima para o token, val
 
 A solução é ter funções separadas no `UserProxy` para funções comumente usadas, como transferência. Assim, os usuários podem assinar algo que entendem.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Captura de tela com detalhes de transferência](./fig-2-transparent-signature.png)
 
 **Nota:** Embora os usuários possam usar qualquer carteira que desejarem, é altamente recomendável que as aplicações que usam o EIP-712 os incentivem a usar uma carteira que [mostre todos os dados da assinatura](https://rabby.io/). Algumas carteiras truncam o endereço, o que é inseguro. Um invasor pode criar um endereço que tenha os mesmos caracteres iniciais e finais, mas que seja diferente no meio.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Captura de tela com endereços truncados](./fig-3-truncated-addresses.png)
 
 ## Conclusão {#conclusion}
 
