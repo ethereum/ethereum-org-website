@@ -29,8 +29,8 @@ import { getMetadata } from "@/lib/utils/metadata"
 import consensusData from "@/data/consensus-bounty-hunters.json"
 import executionData from "@/data/execution-bounty-hunters.json"
 
-import Leaderboard from "./_components/bug-bounty-leaderboard"
 import BugBountyCards from "./_components/bug-bounty-cards"
+import Leaderboard from "./_components/bug-bounty-leaderboard"
 import BugBountyJsonLD from "./page-jsonld"
 
 import besu from "@/public/images/upgrades/besu.png"
