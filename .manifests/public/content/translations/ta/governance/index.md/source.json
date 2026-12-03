@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/governance/index.md",
   "generatedAt": "2026-11-27T10:02:26.053Z",
-  "rootHash": "9d8651fe3a39",
+  "rootHash": "56eed79dc548",
   "tree": {
-    "contentHash": "e311fb613c2a",
-    "anchorHash": "0f643f638610",
+    "contentHash": "9536e923dea0",
+    "anchorHash": "2de3bac8aae2",
     "children": {
       "frontmatter:title": {
         "contentHash": "a3b7f0f45f1d",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "02273b8773a2"
+        "contentHash": "02273b8773a2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "27f3004d43e1",

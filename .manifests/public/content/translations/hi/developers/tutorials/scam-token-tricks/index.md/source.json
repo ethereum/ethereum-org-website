@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/scam-token-tricks/index.md",
   "generatedAt": "2026-12-01T04:54:10.320Z",
-  "rootHash": "7d211fe786b8",
+  "rootHash": "f8c6e9da080a",
   "tree": {
-    "contentHash": "985af9d09ffd",
-    "anchorHash": "f13b4d2007c8",
+    "contentHash": "740523597e26",
+    "anchorHash": "bc507b806a4f",
     "children": {
       "frontmatter:title": {
         "contentHash": "bafabb4840a1",
@@ -57,8 +57,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "fb64eaec4e75"
+        "contentHash": "fb64eaec4e75",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

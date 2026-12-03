@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/nft/index.md",
   "generatedAt": "2026-11-27T10:01:42.696Z",
-  "rootHash": "fcd7cacf6f65",
+  "rootHash": "79afbf5f4b93",
   "tree": {
-    "contentHash": "7d50f4604c80",
-    "anchorHash": "b64ab4ac51da",
+    "contentHash": "319e9e9aa822",
+    "anchorHash": "3dfe43459aa6",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c07cc794a93",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a5a0fcfa2f7a"
+        "contentHash": "a5a0fcfa2f7a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "ea94f5cfa124",

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/desci-movement-juan-benet/index.md",
   "generatedAt": "2026-09-30T18:36:41.464Z",
-  "rootHash": "cbbd8c76fe1d",
+  "rootHash": "925ca2facd81",
   "tree": {
-    "contentHash": "dcc15291d2f1",
-    "anchorHash": "1b3bbdf79c52",
+    "contentHash": "2ddba240a920",
+    "anchorHash": "2756c587a2e3",
     "children": {
       "frontmatter:title": {
         "contentHash": "2198f7930723",
@@ -54,8 +54,8 @@
         "anchorHash": "c9c97df85768"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7e0cbbd71a43"
+        "contentHash": "7e0cbbd71a43",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "4a4408d27048",

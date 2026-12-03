@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/foundation/mandate/index.md",
   "generatedAt": "2026-06-08T09:40:28.921Z",
-  "rootHash": "9aa7934e0157",
+  "rootHash": "f41e0f246c2f",
   "tree": {
-    "contentHash": "e4961f79745d",
-    "anchorHash": "7ca1b3207927",
+    "contentHash": "21e0d827286b",
+    "anchorHash": "630693ef492d",
     "children": {
       "frontmatter:title": {
         "contentHash": "85e6a376b287",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2a1a0e74b6d8"
+        "contentHash": "2a1a0e74b6d8",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "70ed14e02177",

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/devconnect-argentina-2025-recap/index.md",
   "generatedAt": "2026-09-30T18:37:44.561Z",
-  "rootHash": "9982471dd9e0",
+  "rootHash": "c51b3b2ac861",
   "tree": {
-    "contentHash": "5d472d29d01d",
-    "anchorHash": "07653f6c8a03",
+    "contentHash": "742d87a594a0",
+    "anchorHash": "afca912564ed",
     "children": {
       "frontmatter:title": {
         "contentHash": "0e860eded993",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5533fbf86039"
+        "contentHash": "5533fbf86039",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "be933263b7c4",

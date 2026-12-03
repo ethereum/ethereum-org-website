@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/zero-knowledge-proofs/index.md",
   "generatedAt": "2026-12-02T15:08:53.060Z",
-  "rootHash": "694664b3c3b8",
+  "rootHash": "8f89db1d53f7",
   "tree": {
-    "contentHash": "77a5139f4159",
-    "anchorHash": "283e76354662",
+    "contentHash": "8ce41d587551",
+    "anchorHash": "38e14f41b823",
     "children": {
       "frontmatter:title": {
         "contentHash": "b27a6a2ef1a6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "ae5bb240b17e"
+        "contentHash": "ae5bb240b17e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "a86001854668",

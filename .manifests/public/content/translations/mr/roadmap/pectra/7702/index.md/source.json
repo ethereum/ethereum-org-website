@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/roadmap/pectra/7702/index.md",
   "generatedAt": "2026-12-02T23:08:50.082Z",
-  "rootHash": "8b8f202f79f4",
+  "rootHash": "d42cceb5d86e",
   "tree": {
-    "contentHash": "3fffc07bd165",
-    "anchorHash": "86f2538e8502",
+    "contentHash": "d763b16c4f1b",
+    "anchorHash": "4260cb8eade0",
     "children": {
       "frontmatter:title": {
         "contentHash": "9911e2dbaee6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0dbbceaf1d87"
+        "contentHash": "0dbbceaf1d87",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "1683f59f85e7",

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/merkle-proofs-for-offline-data-integrity/index.md",
   "generatedAt": "2026-12-01T04:52:17.457Z",
-  "rootHash": "48b9ae44f2e0",
+  "rootHash": "1874cbac6e12",
   "tree": {
-    "contentHash": "58c47993fff1",
-    "anchorHash": "02351518a06f",
+    "contentHash": "9632d94547c3",
+    "anchorHash": "29f85f8d938e",
     "children": {
       "frontmatter:title": {
         "contentHash": "7766c3092b92",
@@ -34,8 +34,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "aee742288697"
+        "contentHash": "aee742288697",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

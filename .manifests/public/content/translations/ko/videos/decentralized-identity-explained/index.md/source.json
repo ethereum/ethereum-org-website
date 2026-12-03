@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/decentralized-identity-explained/index.md",
   "generatedAt": "2026-09-30T18:35:34.326Z",
-  "rootHash": "22ab6c317385",
+  "rootHash": "8e00b43251d6",
   "tree": {
-    "contentHash": "191ccee1f431",
-    "anchorHash": "9f6fba94706a",
+    "contentHash": "a462b2c9920f",
+    "anchorHash": "6b4de807c2fe",
     "children": {
       "frontmatter:title": {
         "contentHash": "f202c5ae2081",
@@ -54,8 +54,8 @@
         "anchorHash": "6316b6c9e12b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5dd9213e6877"
+        "contentHash": "5dd9213e6877",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "507681f9ebf3",

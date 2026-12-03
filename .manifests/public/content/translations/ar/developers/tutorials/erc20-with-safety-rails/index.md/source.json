@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/erc20-with-safety-rails/index.md",
   "generatedAt": "2026-11-28T07:51:32.540Z",
-  "rootHash": "86d98b0744cd",
+  "rootHash": "b52b8e76122c",
   "tree": {
-    "contentHash": "8d0c80eeeee3",
-    "anchorHash": "94e6f5dbc36c",
+    "contentHash": "12ed2523d2f3",
+    "anchorHash": "c1339aa60355",
     "children": {
       "frontmatter:title": {
         "contentHash": "25e0de403ec3",
@@ -38,8 +38,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "65142c01f272"
+        "contentHash": "65142c01f272",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

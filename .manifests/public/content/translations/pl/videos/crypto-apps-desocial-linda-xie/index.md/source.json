@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/crypto-apps-desocial-linda-xie/index.md",
   "generatedAt": "2026-09-30T18:34:23.923Z",
-  "rootHash": "b350cfab498e",
+  "rootHash": "d93804708350",
   "tree": {
-    "contentHash": "ebc4c8916410",
-    "anchorHash": "afa7cd2abecf",
+    "contentHash": "bb2f0f03d4de",
+    "anchorHash": "78689c59d85d",
     "children": {
       "frontmatter:title": {
         "contentHash": "95a80573f34b",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f12930ca479f"
+        "contentHash": "f12930ca479f",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "956a1413dc92",

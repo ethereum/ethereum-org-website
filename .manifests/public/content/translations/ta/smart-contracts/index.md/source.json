@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/smart-contracts/index.md",
   "generatedAt": "2026-12-02T15:09:40.456Z",
-  "rootHash": "b6fc1e07a0b5",
+  "rootHash": "1a80fdc42748",
   "tree": {
-    "contentHash": "d2f0e747af51",
-    "anchorHash": "353feeee99a0",
+    "contentHash": "5e2b9891d8f2",
+    "anchorHash": "197ce6df5eea",
     "children": {
       "frontmatter:title": {
         "contentHash": "e1361e357c31",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2aab5d2bfaf4"
+        "contentHash": "2aab5d2bfaf4",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "f9b8ccfdc003",

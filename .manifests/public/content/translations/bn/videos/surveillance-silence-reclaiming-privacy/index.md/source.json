@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/surveillance-silence-reclaiming-privacy/index.md",
   "generatedAt": "2026-11-27T10:22:59.493Z",
-  "rootHash": "b19b6338d76d",
+  "rootHash": "062a1f2b4e2f",
   "tree": {
-    "contentHash": "71eb1309d4b2",
-    "anchorHash": "af1b7188f79c",
+    "contentHash": "5504785f9d08",
+    "anchorHash": "f91f9fdfef53",
     "children": {
       "frontmatter:title": {
         "contentHash": "7ac7f94c08cf",
@@ -54,8 +54,8 @@
         "anchorHash": "0038b8b17ecb"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "30e19540f0ca"
+        "contentHash": "30e19540f0ca",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "da94b9182473",
