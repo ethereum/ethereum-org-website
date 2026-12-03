@@ -23,7 +23,7 @@ import { getMetadata } from "@/lib/utils/metadata"
 
 import FooterCTA from "../events/_components/footer-cta"
 
-import WindowBox from "./_components/WindowBox"
+import WindowBox from "./_components/window-box"
 import { sections } from "./data"
 import PageJsonLD from "./page-jsonld"
 
