@@ -1,5 +1,15 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; drifted unchanged paragraphs restored to dev wording (web3 whole page, glamsterdam, 7702 security section) with `Web 1.0`/`Web 2.0`/`ウェブ・3.0` mapped to glossary `Web1`/`Web2`/`Web3`; `ツイッター`/`ディスコード` to `Twitter`/`Discord`; `BALs` to dev `BAL`; `リクワイア` to `要求`; 7702 `Ambireの7702` to `AmbireのEIP-7702`. Open: 7702 `title`/`description` still lack `EIP-` (English changed July 2026, manifest hashes equal, pipeline).
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `ガスコスト` (glossary and dev form for gas fee is `ガス代`) back to `ガス代` x3; `接続状態` back to `接続ステータス`; `` `return`ステートメント `` back to `` `return`文 ``. Open: breadcrumb `Wagmi` restored to the English `WAGMI`.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.2/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 16 developer tutorials (incremental), changed lines only; every courses value checked by script for ICU names, tags and hrefs (0 mismatches), 100 courses keys and 5 tutorial diffs read.
 
@@ -260,3 +270,14 @@ Scope: 58 markdown files (110 locales' worth were alt-only backfills) and 36 JSO
 
 - `ethereum-for-web2-auth` code fences are stale vs English (`config.spUrl` vs `spPort`, 73 `code-fence-content` errors once the tags are back, `/sp/login` href); pre-existing, refreshes on the next full translation
 - `コンピュータ` (merkle-proofs) vs `コンピューター` elsewhere; `委任の実際の仕組み` for "What a delegation actually is" shifts meaning slightly (informational)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.7/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zero-knowledge-proofs cave story said `秘密の言葉` while the zk-proof-game diagram says `秘密の合言葉` (12 uses); unified on `合言葉`
+
+**Open / notes:**
+
+- `web-eras-description` says the answers differ per era; English literally says "the same answers" (ambiguous source); ja reading is the intended one, left as is

@@ -1,5 +1,20 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: mr 7702 section label and glam paragraphs restored to dev; `स्तर १/२` and `सहमती क्लायंट` follow glossary/dev.
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Markdown clean (dev also kept `true`/`false` Latin).
+Fixed (critical): zk-proof-game `faker` rendered `खोटी व्यक्ती` ("fake person") x11 and preset `खोटे करत आहे` -> `फसवणूक करणारी व्यक्ती` / `फसवणूक करत आहे`.
+Open: `स्तर १/२ (L1/L2)` native digits glossary-sourced (#122); diagram `गुप्त वाक्प्रचार` (idiom) vs page `गुप्त वाक्य`.
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.5/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `व्यवहार` (transaction) and `घटना` (event) while untouched lines and frontmatter kept `ट्रान्झॅक्शन` / `इव्हेंट`; unified to the glossary forms (with `ठेवला` agreement). Double-backtick headings back to single. Open: `कॉन्ट्रॅक्ट` kept throughout (glossary check pending), `hook` left English in a link label.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.3/10
 Scope: 56 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 4 diffs. Fixed (critical): English `description:` in prediction-markets (#120); Devanagari digits in alts (`३ रांगा`, `३३० मीटर`) -> Western. Open: `स्तर २ (L2)` is glossary-sourced (#122); `अधिकारप्रदान` (glossary) for delegation reads stiff in the courses; `Zoe`/`Kofi` names kept Latin in mr and transliterated in te; hello-world fence 8 lost its `sh` tag (code-fence-lang error, predates the PR; fix by pipeline re-run).
 

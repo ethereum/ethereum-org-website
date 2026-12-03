@@ -1,5 +1,10 @@
 # Traditional Chinese (zh-tw) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording (web3, glamsterdam, 7702); `智慧合約` back to glossary `智能合約`; `非同質化代幣 (NFT)` over bare `NFT` removed; `富薩卡 (Fusaka)`/`格蘭斯特丹 (Glamsterdam)` Latin glosses removed; `<strong>` kept where bold sits against CJK punctuation; `BALs` to `BAL`; 7702 `Ambire 的 7702` to `EIP-7702`. Open: new text mixes `燃料` and `Gas` for gas (dev mixes both too); 7702 `title`/`description` lack `EIP-` (pipeline).
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.0/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 80 courses keys and 5 tutorial diffs read.
 

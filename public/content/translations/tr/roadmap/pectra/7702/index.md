@@ -102,6 +102,8 @@ Geliştiriciler bu çözümleri benimseyerek EIP-7702 yetki devri sözleşmeleri
 
 Kullanıcılar yetki devredilmiş imzalar gerçekleştirdiğinde, kimlik avı risklerini azaltmaya yardımcı olmak için yetki devrini alan hedef sözleşme açık ve belirgin bir şekilde görüntülenmelidir.
 
+Bir hesabın yetkisi zaten tanımadığınız bir sözleşmeye devredilmişse, [Bir EIP-7702 yetki devri nasıl kontrol edilir ve kaldırılır](/guides/how-to-check-and-remove-eip-7702-delegation/) kılavuzu yetki devrini nasıl bulacağınızı ve temizleyeceğinizi gösterir.
+
 **Minimum Güvenilir Yüzey ve Güvenlik**: Bir yetki devri sözleşmesi esneklik sunarken, temel mantığını minimum düzeyde ve denetlenebilir tutmalıdır. Sözleşme fiilen kullanıcının EOA'sının bir uzantısıdır, bu nedenle herhangi bir kusur felaket olabilir. Uygulamalar, akıllı sözleşme güvenlik topluluğunun en iyi uygulamalarını izlemelidir. Örneğin, kurucu (constructor) veya başlatıcı (initializer) işlevleri dikkatlice güvence altına alınmalıdır; Alchemy tarafından vurgulandığı gibi, 7702 altında bir vekil modeli kullanılıyorsa, korumasız bir başlatıcı bir saldırganın hesabı ele geçirmesine izin verebilir. Ekipler zincir içi kodu basit tutmayı hedeflemelidir: Ambire'nin 7702 sözleşmesi yalnızca ~200 satır Solidity'dir ve hataları azaltmak için karmaşıklığı kasıtlı olarak en aza indirir. Özellik açısından zengin mantık ile denetimi kolaylaştıran basitlik arasında bir denge kurulmalıdır.
 
 ### Bilinen uygulamalar {#known-implementations}

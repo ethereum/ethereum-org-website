@@ -14,29 +14,25 @@ Kabla hatujazungumzia Web3, hebu tuchunguze jinsi tulivyofika hapa.
 
 ## Wavuti ya awali {#early-internet}
 
-Watu wengi wanafikiria Wavuti kama nguzo inayoendelea ya maisha ya kisasa—iligunduliwa na imekuwepo tangu wakati huo. Hata hivyo, Wavuti ambayo wengi wetu tunaifahamu leo ni tofauti kabisa na ilivyofikiriwa awali. Ili kuelewa hili vizuri zaidi, inasaidia kugawanya historia fupi ya Wavuti katika vipindi visivyo rasmi—Wavuti 1.0 na Wavuti 2.0.
+Watu wengi wanafikiria Wavuti kama nguzo inayoendelea ya maisha ya kisasa—iligunduliwa na imekuwepo tangu wakati huo. Hata hivyo, Wavuti ambayo wengi wetu tunaifahamu leo ni tofauti kabisa na ilivyofikiriwa awali. Ili kuelewa hili vizuri zaidi, inasaidia kugawanya historia fupi ya Wavuti katika vipindi visivyo rasmi—Web1 na Web2.
 
-### Wavuti 1.0: Kusoma-Tu (1990-2004) {#web1}
+### Web1: Kusoma-Tu (1990-2004) {#web1}
 
 Mnamo 1989, huko CERN, Geneva, Tim Berners-Lee alikuwa na shughuli nyingi za kutengeneza itifaki ambazo zingekuwa Wavuti ya Ulimwenguni Pote. Wazo lake? Kuunda itifaki wazi, zilizogatuliwa ambazo ziliruhusu ushiriki wa habari kutoka mahali popote Duniani.
 
-Kuanzishwa kwa mara ya kwanza kwa ubunifu wa Berners-Lee, ambao sasa unajulikana kama 'Wavuti 1.0', kulitokea takriban kati ya 1990 hadi 2004. Wavuti 1.0 ilikuwa hasa tovuti tuli zilizomilikiwa na kampuni, na kulikuwa na mwingiliano karibu na sifuri kati ya watumiaji - watu binafsi mara chache walizalisha maudhui - na kusababisha ijulikane kama wavuti ya kusoma-tu.
+Kuanzishwa kwa mara ya kwanza kwa ubunifu wa Berners-Lee, ambao sasa unajulikana kama 'Web1', kulitokea takriban kati ya 1990 hadi 2004. Web1 ilikuwa hasa tovuti tuli zilizomilikiwa na kampuni, na kulikuwa na mwingiliano karibu na sifuri kati ya watumiaji - watu binafsi mara chache walizalisha maudhui - na kusababisha ijulikane kama wavuti ya kusoma-tu.
 
-![Usanifu wa mteja-seva, unaowakilisha Web 1.0](./web1.png)
+### Web2: Kusoma-Kuandika (2004-sasa) {#web2}
 
-### Web 2.0: Kusoma-Kuandika (2004-sasa) {#web2}
-
-Kipindi cha Web 2.0 kilianza mwaka wa 2004 kwa kuibuka kwa majukwaa ya mitandao ya kijamii. Badala ya kusoma-tu, wavuti ilibadilika na kuwa ya kusoma-kuandika. Badala ya kampuni kutoa maudhui kwa watumiaji, zilianza pia kutoa majukwaa ya kushiriki maudhui yanayozalishwa na watumiaji na kushiriki katika mwingiliano kati ya mtumiaji na mtumiaji. Kadiri watu wengi walivyoingia mtandaoni, kampuni chache kuu zilianza kudhibiti kiasi kisicho na uwiano cha trafiki na thamani inayozalishwa kwenye wavuti. Web 2.0 pia ilizaa mtindo wa mapato unaoendeshwa na matangazo. Ingawa watumiaji wangeweza kuunda maudhui, hawakumiliki au kufaidika na uchumaji wake wa mapato.
-
-![Usanifu wa mteja-seva, unaowakilisha Web 2.0](./web2.png)
+Kipindi cha Web2 kilianza mwaka wa 2004 kwa kuibuka kwa majukwaa ya mitandao ya kijamii. Badala ya kusoma-tu, wavuti ilibadilika na kuwa ya kusoma-kuandika. Badala ya kampuni kutoa maudhui kwa watumiaji, zilianza pia kutoa majukwaa ya kushiriki maudhui yanayozalishwa na watumiaji na kushiriki katika mwingiliano kati ya mtumiaji na mtumiaji. Kadiri watu wengi walivyoingia mtandaoni, kampuni chache kuu zilianza kudhibiti kiasi kisicho na uwiano cha trafiki na thamani inayozalishwa kwenye wavuti. Web2 pia ilizaa mtindo wa mapato unaoendeshwa na matangazo. Ingawa watumiaji wangeweza kuunda maudhui, hawakumiliki au kufaidika na uchumaji wake wa mapato.
 
 <Divider />
 
-## Wavuti 3.0: Kusoma-Kuandika-Kumiliki {#web3}
+## Web3: Kusoma-Kuandika-Kumiliki {#web3}
 
-Wazo la 'Wavuti 3.0' lilibuniwa na mwanzilishi mwenza wa [Ethereum](/) Gavin Wood muda mfupi baada ya Ethereum kuzinduliwa mnamo 2014. Gavin alielezea kwa maneno suluhisho la tatizo ambalo waasisi wengi wa mapema wa kripto walilihisi: Wavuti ilihitaji uaminifu mwingi sana. Yaani, sehemu kubwa ya Wavuti ambayo watu wanaifahamu na kuitumia leo inategemea kuamini kampuni chache za kibinafsi kutenda kwa maslahi bora ya umma.
+Wazo la 'Web3' lilibuniwa na mwanzilishi mwenza wa [Ethereum](/) Gavin Wood muda mfupi baada ya Ethereum kuzinduliwa mnamo 2014. Gavin alielezea kwa maneno suluhisho la tatizo ambalo waasisi wengi wa mapema wa kripto walilihisi: Wavuti ilihitaji uaminifu mwingi sana. Yaani, sehemu kubwa ya Wavuti ambayo watu wanaifahamu na kuitumia leo inategemea kuamini kampuni chache za kibinafsi kutenda kwa maslahi bora ya umma.
 
-![Usanifu wa nodi iliyogatuliwa, unaowakilisha Web3](./web3.png)
+<WebErasDiagram />
 
 ### Web3 ni nini? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3 inaruhusu umiliki wa moja kwa moja kupitia [ishara zisizoweza kuvunjika (NF
 
 Mienendo ya nguvu kati ya majukwaa na waundaji wa maudhui haina usawa mkubwa.
 
-OnlyFans ni tovuti ya maudhui ya watu wazima yanayozalishwa na watumiaji yenye zaidi ya waundaji maudhui milioni 1, ambao wengi wao hutumia jukwaa hili kama chanzo chao kikuu cha mapato. Mnamo Agosti 2021, OnlyFans ilitangaza mipango ya kupiga marufuku maudhui ya ngono waziwazi. Tangazo hilo lilizua hasira miongoni mwa waundaji kwenye jukwaa, ambao walihisi walikuwa wanaibiwa mapato kwenye jukwaa walilosaidia kuunda. Baada ya upinzani mkali, uamuzi huo ulibatilishwa haraka. Licha ya waundaji kushinda vita hivi, inaangazia tatizo kwa waundaji wa Web 2.0: unapoteza sifa na wafuasi uliowakusanya ukiondoka kwenye jukwaa.
+OnlyFans ni tovuti ya maudhui ya watu wazima yanayozalishwa na watumiaji yenye zaidi ya waundaji maudhui milioni 1, ambao wengi wao hutumia jukwaa hili kama chanzo chao kikuu cha mapato. Mnamo Agosti 2021, OnlyFans ilitangaza mipango ya kupiga marufuku maudhui ya ngono waziwazi. Tangazo hilo lilizua hasira miongoni mwa waundaji kwenye jukwaa, ambao walihisi walikuwa wanaibiwa mapato kwenye jukwaa walilosaidia kuunda. Baada ya upinzani mkali, uamuzi huo ulibatilishwa haraka. Licha ya waundaji kushinda vita hivi, inaangazia tatizo kwa waundaji wa Web2: unapoteza sifa na wafuasi uliowakusanya ukiondoka kwenye jukwaa.
 
 Kwenye Web3, data yako inaishi kwenye mnyororo wa vitalu. Unapoamua kuondoka kwenye jukwaa, unaweza kuchukua sifa yako, na kuiunganisha kwenye kiolesura kingine ambacho kinalingana wazi zaidi na maadili yako.
 
-Web 2.0 inahitaji waundaji wa maudhui kuamini majukwaa kutobadilisha sheria, lakini ukinzani wa udhibiti ni kipengele cha asili cha jukwaa la Web3.
+Web2 inahitaji waundaji wa maudhui kuamini majukwaa kutobadilisha sheria, lakini ukinzani wa udhibiti ni kipengele cha asili cha jukwaa la Web3.
 
 #### Mashirika yanayojitegemea yaliyogatuliwa (DAOs) {#daos}
 
@@ -128,7 +124,7 @@ Kizuizi cha kiufundi cha kuingia ili kutumia Web3 kwa sasa kiko juu sana. Watumi
 
 ### Elimu {#education}
 
-Web3 inaleta dhana mpya zinazohitaji kujifunza mifumo tofauti ya kifikra ikilinganishwa na ile inayotumika katika Web 2.0. Kampeni sawa ya kuelimisha ilifanyika wakati Web 1.0 ilipokuwa ikipata umaarufu mwishoni mwa miaka ya 1990; watetezi wa Wavuti ya Ulimwenguni Pote walitumia mbinu nyingi za kuelimisha umma kuanzia sitiari rahisi (barabara kuu ya habari, vivinjari, kuvinjari wavuti) hadi [matangazo ya televisheni](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 si ngumu, lakini ni tofauti. Mipango ya kuelimisha inayowajulisha watumiaji wa Web2 kuhusu dhana hizi za Web3 ni muhimu kwa mafanikio yake.
+Web3 inaleta dhana mpya zinazohitaji kujifunza mifumo tofauti ya kifikra ikilinganishwa na ile inayotumika katika Web2. Kampeni sawa ya kuelimisha ilifanyika wakati Web1 ilipokuwa ikipata umaarufu mwishoni mwa miaka ya 1990; watetezi wa Wavuti ya Ulimwenguni Pote walitumia mbinu nyingi za kuelimisha umma kuanzia sitiari rahisi (barabara kuu ya habari, vivinjari, kuvinjari wavuti) hadi [matangazo ya televisheni](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 si ngumu, lakini ni tofauti. Mipango ya kuelimisha inayowajulisha watumiaji wa Web2 kuhusu dhana hizi za Web3 ni muhimu kwa mafanikio yake.
 
 Ethereum.org imechangia katika elimu ya Web3 kupitia [Programu yake ya Kutafsiri](/contributing/translation-program/), ambayo ilifanya maudhui muhimu ya Ethereum yapatikane katika makumi ya lugha.
 

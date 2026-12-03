@@ -76,7 +76,7 @@ export const walletsCourse: Course = {
     {
       id: "addresses",
       icon: "at",
-      learnMore: "/security/ethereum/",
+      learnMore: "/security/scams/#address-poisoning",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2 },
         { id: "spot", type: "interactive", widget: "address-check" },
@@ -228,7 +228,7 @@ export const walletsCourse: Course = {
     },
     {
       id: "lookalike",
-      source: "/security/scams/",
+      source: "/security/scams/#address-poisoning",
       type: "choice",
       options: ["recent", "trusted", "ends"],
     },

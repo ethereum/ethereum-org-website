@@ -1,5 +1,15 @@
 # Bengali (bn) -- Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: bn glam/building/7702 reworded unchanged paragraphs (restored dev wording; `রিকোয়ার করুন` for require in 7702); `ওয়েব৩`/`লেয়ার ১` native digits are glossary-sourced (#122).
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental.
+Fixed (critical): zero-knowledge-proofs L143-163 `'true'`/`'false'`, `**Completeness**`, `**Soundness**`, `**Challenge**`, `**Response**` and `Response` in prose left English -> `সত্য`/`মিথ্যা`, `সম্পূর্ণতা (Completeness)`, `দৃঢ়তা (Soundness)`, `চ্যালেঞ্জ`, `প্রতিক্রিয়া` (#130); `**জিরো-নলেজ**` bold term restored to `শূন্য-জ্ঞান (Zero-knowledge)`; native `১` in `zk-proof-game-*` (7 keys) -> Western.
+Open: `লেয়ার ১/২ (L1/L2)` and `ওয়েব১/২/৩` native digits are glossary-sourced (#122, #53; tree prose is Latin `Web3` 457x); `লক্ষ্য করা বিজ্ঞাপন` (targeted ads) reads as "noticed ads".
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
 Scope: 58 md (22 incremental, about 30 alt-only, 5 new 7702 guide) + 36 JSON incl. full `page-courses.json` (4668 keys, key set and ICU clean); sampled about 25 courses keys, 6 diffs, all 151 changed alts scripted. Fixed (critical): English `description:` left in prediction-markets (known-patterns #120); `রিকোয়ার` for "require" (transfers-and-approval:158) -> `বাধ্য করবে`; Bengali digits (`৩টি`, `৩৩০`, `১.০`, merkle code comment) -> Western on changed lines; `placeholder` string translated inside a gasless-token code fence restored to English. Open: `লেয়ার ২ (L2)` native digit is glossary-sourced (#122); `জেসন-আরপিসি` for JSON-RPC (glossary form); injected gloss `স্মার্ট অ্যাকাউন্ট (Smart accounts)` in courses `tokens-send-no-eth-fb-stuck`; `ইথেরিয়াম এ`/`ঠিকানা তে` split suffixes in courses `smart-contracts-what-takeaway-p1`; `অর্পণ` for delegation follows glossary; gasless-token fence 63 whitespace drift predates the PR.
 

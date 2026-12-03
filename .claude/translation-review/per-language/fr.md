@@ -1,5 +1,10 @@
 # French (fr) Translation Review Findings
 
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `salutation` (this file's established term for greeting, 20 hits) replaced by `message d'accueil` in 9 lines, restored with gender agreement; `we are going to make it` drifted to `que nous allons configurer`, restored to `créer`; straight quotes `"..."` back to `« ... »` x2; link text `Nœud en tant que service` back to lowercase. Open: `Disconnect` instruction reworded to `cliquez sur`.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
 Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
 

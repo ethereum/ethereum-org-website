@@ -1,5 +1,15 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording (web3, glamsterdam, 7702, building `whats-next`); `格拉姆斯特丹 (Glamsterdam)` Latin gloss removed; `非同质化代币 (NFT)` over bare `NFT` removed; heading `接下来是什么` back to `下一步是什么`; lowercase `(l1)`/`(l2)` to `(L1)`/`(L2)`; 7702 `Ambire 的 7702` to `EIP-7702`. Open: 7702 `title`/`description` still lack `EIP-` (pipeline).
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.0/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `<strong>必须</strong>` for English `_must_` back to `<em>必须</em>` (emphasis kind changed by the re-translation). Open: `Hook` -> `钩子` (both in the zh tree, 34 vs 13), `批准` -> `授权` for approve (tree has both), `wagmi`/`viem` lowercased (follows the English).
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.3/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read. Register is uniform (你 only, no 您).
 
@@ -251,3 +261,11 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 - `recovery phrase` is `恢复短语` (matches 12 existing uses; glossary only has `助记词` for seed phrase)
 - `汇总` for rollup (glossary says leave `Rollup`) is the long-standing convention on the site; informational
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- zk-proof-game used `暗语` for "secret phrase" while the existing zero-knowledge-proofs page says `咒语`; unified on `咒语` in the JSON
+- `rollup-cost-run`/`rollup-cost-step-idle` use `卷叠批次` for the verb "roll up" (matches existing `卷叠` uses); `冒充者的机会` for "Faker's chance" would read better as `概率` (informational)

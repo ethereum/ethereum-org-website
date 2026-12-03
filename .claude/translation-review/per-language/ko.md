@@ -1,5 +1,15 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording; glossary `웹1`/`웹2`/`웹3` applied across web3 (dev mixed `Web3` and `웹 3.0`) with particles following the spoken number; `트위터`/`디스코드` to `Twitter`/`Discord`; lowercase `(l1)`/`(l2)` to `(L1)`/`(L2)`; `Hegotá` back to `헤고타`; `글램스테르담(Glamsterdam)` gloss removed; 7702 `Ambire의 7702` to `EIP-7702`. Open: dev keeps `온리팬스(OnlyFans)`, `콘텐츠 제작자` (PR switched to `크리에이터`).
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.6/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `임포트` (regression of the dev tree's `가져옵니다`, 51 vs 2 hits in tutorials) back to `가져오다` in 7 lines; particles after Latin code words (`useConnection`로 -> `useConnection`으로, `onClick`가 -> `onClick`이, `false`이 -> `false`가). Open: `프로바이더` for `공급자` (React Query provider), `불리언` for `부울`, `<strong>` in place of `**` on two bold labels.
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 8.8/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 md files (16 tutorials + community/grants), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 100 courses keys and 5 tutorial diffs read.
 
@@ -254,3 +264,10 @@ Scope: 57 markdown files plus alt backfills, 36 JSON namespaces, changed lines o
 
 - `recovery phrase` is `복구 구문` (matches 12 existing uses; glossary only has `시드 구문` for seed phrase)
 - `레이어 2(L2)` without a space in danksharding vs glossary `레이어 2 (L2)` (cosmetic)
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.5/10
+Scope: component-diagrams (new vending-machine, rollup-cost, web-eras, zk-proof-game), page-courses, smart-contracts, zero-knowledge-proofs. Placeholders, tags and plural branches clean; glossary clean.
+
+**Fixed in this branch:**
+
+- `zero-knowledge-proofs` incremental run re-translated unchanged paragraphs and drifted terms: `진술` became `명제` (mixed 6/5 in one file; dev had 11/0), `영지식` became `영지식성`, `비밀 문구` became `비밀 주문` (JSON diagram uses `비밀 문구`); restored dev terms

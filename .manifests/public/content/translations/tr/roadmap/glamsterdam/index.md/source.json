@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/glamsterdam/index.md",
-  "generatedAt": "2026-12-01T05:03:27.375Z",
-  "rootHash": "596e300bcae1",
+  "generatedAt": "2026-12-02T23:07:47.148Z",
+  "rootHash": "8ebe769c3322",
   "tree": {
-    "contentHash": "244e37171be3",
-    "anchorHash": "461379fac41c",
+    "contentHash": "f7a28ac3832d",
+    "anchorHash": "262991b97464",
     "children": {
       "frontmatter:title": {
         "contentHash": "e2c1912b24c8",
@@ -80,35 +80,51 @@
         "contentHash": "5f0845d8b16a",
         "anchorHash": "8a5edab28263"
       },
-      "prose:4": {
-        "contentHash": "f8e47f3b0fdd",
+      "prose:6": {
+        "contentHash": "4d40e7966a57",
         "anchorHash": "e3b0c44298fc"
       },
       "link:1": {
-        "contentHash": "8547dcd6bf46",
-        "anchorHash": "73127bba9213"
+        "contentHash": "c239cee4cc6f",
+        "anchorHash": "0bbf2688bd8c"
       },
-      "prose:5": {
-        "contentHash": "ff7b39415ff7",
+      "prose:7": {
+        "contentHash": "7be5919716d2",
         "anchorHash": "e3b0c44298fc"
       },
       "link:2": {
-        "contentHash": "4ba69735ca53",
-        "anchorHash": "591588a54a51"
+        "contentHash": "dff547f5161f",
+        "anchorHash": "8703aee78315"
       },
-      "prose:6": {
-        "contentHash": "2d3deb6a31d2",
+      "prose:8": {
+        "contentHash": "80651dbc2848",
         "anchorHash": "e3b0c44298fc"
       },
       "link:3": {
+        "contentHash": "8547dcd6bf46",
+        "anchorHash": "73127bba9213"
+      },
+      "prose:9": {
+        "contentHash": "ff7b39415ff7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:4": {
+        "contentHash": "4ba69735ca53",
+        "anchorHash": "591588a54a51"
+      },
+      "prose:10": {
+        "contentHash": "2d3deb6a31d2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:5": {
         "contentHash": "45978ecb2996",
         "anchorHash": "7738661d8492"
       },
-      "prose:7": {
+      "prose:11": {
         "contentHash": "e73fdebac5bd",
         "anchorHash": "e3b0c44298fc"
       },
-      "component:13": {
+      "component:17": {
         "contentHash": "4b9f7d802648",
         "anchorHash": "ed6d0da8a1a5",
         "children": {
@@ -119,8 +135,8 @@
         }
       },
       "improvements-in-glamsterdam": {
-        "contentHash": "94454f51f2f0",
-        "anchorHash": "89622158d50c",
+        "contentHash": "b7bb9f15e4c2",
+        "anchorHash": "df5f4bb048f3",
         "labelHash": "bdda2cd5d59b",
         "children": {
           "_label": {
@@ -128,48 +144,58 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:1": {
-            "contentHash": "34d358f7c513",
-            "anchorHash": "23cebcd0ac3d",
+            "contentHash": "a150ca9dd5dc",
+            "anchorHash": "fb7044f19a8a",
             "children": {
               "attr:variant": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "06271baf4953"
               },
               "component:0": {
-                "contentHash": "5ec3fb50f0f0",
-                "anchorHash": "1024db4ed843",
+                "contentHash": "79c5e4d6c317",
+                "anchorHash": "c3296b1be6ec",
                 "children": {
                   "component:0": {
-                    "contentHash": "040562854ae9",
-                    "anchorHash": "83625f34f396",
+                    "contentHash": "1f2117886201",
+                    "anchorHash": "ae25d950c729",
                     "children": {
-                      "prose:2": {
-                        "contentHash": "b5406978392f",
+                      "prose:3": {
+                        "contentHash": "6b5e0e30e478",
                         "anchorHash": "e3b0c44298fc"
                       },
                       "link:0": {
-                        "contentHash": "673d5f7a2003",
-                        "anchorHash": "8703aee78315"
+                        "contentHash": "78021be32b54",
+                        "anchorHash": "b94e432320cd"
                       },
-                      "prose:3": {
-                        "contentHash": "80da4c6d5c37",
+                      "prose:4": {
+                        "contentHash": "ae99fe5edab1",
                         "anchorHash": "e3b0c44298fc"
                       },
                       "link:1": {
-                        "contentHash": "dd605bfe9bd0",
-                        "anchorHash": "73847946c646"
+                        "contentHash": "7230d5972a70",
+                        "anchorHash": "fc63da91c844"
                       },
-                      "prose:4": {
+                      "prose:5": {
+                        "contentHash": "6201111b83a0",
+                        "anchorHash": "e3b0c44298fc"
+                      },
+                      "link:2": {
+                        "contentHash": "c6061d448912",
+                        "anchorHash": "8703aee78315"
+                      },
+                      "prose:6": {
                         "contentHash": "cdb4ee2aea69",
                         "anchorHash": "e3b0c44298fc"
                       }
                     },
                     "childrenOrder": [
-                      "prose:2",
-                      "link:0",
                       "prose:3",
+                      "link:0",
+                      "prose:4",
                       "link:1",
-                      "prose:4"
+                      "prose:5",
+                      "link:2",
+                      "prose:6"
                     ]
                   }
                 }
@@ -376,8 +402,8 @@
         ]
       },
       "network-sustainability": {
-        "contentHash": "e1223aa33df4",
-        "anchorHash": "a69caedd46e2",
+        "contentHash": "e2b63154b8d2",
+        "anchorHash": "1b4b56d87d28",
         "labelHash": "09e03c669b72",
         "children": {
           "_label": {
@@ -389,8 +415,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "state-creation-gas-cost-increase": {
-            "contentHash": "7846fb2b146c",
-            "anchorHash": "462a17f0b92f",
+            "contentHash": "7e6b1604973a",
+            "anchorHash": "c08949c3a6df",
             "labelHash": "ae2935e78ca6",
             "children": {
               "_label": {
@@ -415,43 +441,27 @@
                   "attr:id"
                 ]
               },
-              "prose:5": {
-                "contentHash": "ccc9040eec3e",
+              "prose:3": {
+                "contentHash": "62a1736e21cc",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
                 "contentHash": "81fbd2f198c9",
                 "anchorHash": "89d756280b47"
               },
-              "prose:6": {
-                "contentHash": "a4e3dbd7c6c7",
+              "prose:4": {
+                "contentHash": "4d4a88cf1233",
                 "anchorHash": "e3b0c44298fc"
               },
-              "inline-code:1": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "beb87d648d86"
+              "link:1": {
+                "contentHash": "0680ac11b2bb",
+                "anchorHash": "b94e432320cd"
               },
-              "prose:7": {
-                "contentHash": "c3282a352ec8",
+              "prose:5": {
+                "contentHash": "fdf54baa4166",
                 "anchorHash": "e3b0c44298fc"
               },
-              "inline-code:2": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "2c5df905f512"
-              },
-              "prose:8": {
-                "contentHash": "ccf4a81c1c4c",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "inline-code:3": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "0f95bd3adb62"
-              },
-              "prose:9": {
-                "contentHash": "0e4504964233",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "link:4": {
+              "link:2": {
                 "contentHash": "8c8bfd5c778f",
                 "anchorHash": "6af932acf0f9"
               }
@@ -459,16 +469,12 @@
             "childrenOrder": [
               "_label",
               "component:1",
-              "prose:5",
+              "prose:3",
               "link:0",
-              "prose:6",
-              "inline-code:1",
-              "prose:7",
-              "inline-code:2",
-              "prose:8",
-              "inline-code:3",
-              "prose:9",
-              "link:4"
+              "prose:4",
+              "link:1",
+              "prose:5",
+              "link:2"
             ]
           },
           "state-access-gas-cost-update": {
@@ -929,8 +935,8 @@
         ]
       },
       "faq": {
-        "contentHash": "a384d4a9a224",
-        "anchorHash": "7b342014c0e6",
+        "contentHash": "6fc7eed1fe4b",
+        "anchorHash": "c4256b772ef8",
         "labelHash": "dbc468a14b60",
         "children": {
           "_label": {
@@ -1021,32 +1027,42 @@
             ]
           },
           "as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade": {
-            "contentHash": "816af23cc73c",
-            "anchorHash": "b9c3651b3ea6",
+            "contentHash": "2a0d4ff3d8c7",
+            "anchorHash": "c9d8b8819742",
             "labelHash": "3a54202c8882",
             "children": {
               "_label": {
                 "contentHash": "3a54202c8882",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
-                "contentHash": "b919b0a3d6f8",
+              "prose:2": {
+                "contentHash": "32fe77d2fa46",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
+                "contentHash": "ae96600e3e6d",
+                "anchorHash": "b086718c4377"
+              },
+              "prose:3": {
+                "contentHash": "9cf3d42c47cd",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
                 "contentHash": "223f2cda188d",
                 "anchorHash": "83239f7f3dad"
               },
-              "prose:2": {
-                "contentHash": "7eca907e8f1a",
+              "prose:4": {
+                "contentHash": "606384cab055",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
+              "prose:2",
               "link:0",
-              "prose:2"
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           },
           "what-improvements-will-glamsterdam-include-for-l1-scaling": {
@@ -1098,41 +1114,71 @@
             ]
           },
           "will-my-smart-contracts-change": {
-            "contentHash": "cd21c822117b",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "df251762a907",
+            "anchorHash": "6614da1b7363",
             "labelHash": "8c77ff46233b",
             "children": {
               "_label": {
                 "contentHash": "8c77ff46233b",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "1c3344b699f3",
+              "prose:2": {
+                "contentHash": "f8ca7b819bfc",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "72220093ca2f",
+                "anchorHash": "fa2ae00bc9a2"
+              },
+              "prose:3": {
+                "contentHash": "c35664735b3f",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "0680ac11b2bb",
+                "anchorHash": "b94e432320cd"
+              },
+              "prose:4": {
+                "contentHash": "11cce4e36d20",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           },
           "how-will-glamsterdam-affect-node-storage-and-hardware-requirements": {
-            "contentHash": "44378250122d",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "509a7cb04f42",
+            "anchorHash": "c91ecfbfd862",
             "labelHash": "a0a209c6d7ad",
             "children": {
               "_label": {
                 "contentHash": "a0a209c6d7ad",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "39ea8a6c8ffe",
+              "prose:1": {
+                "contentHash": "f9f14c34ce92",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "08d0abff3a79",
+                "anchorHash": "678ca524669c"
+              },
+              "prose:2": {
+                "contentHash": "8ae2a0e3d989",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:1",
+              "link:0",
+              "prose:2"
             ]
           }
         },
@@ -1155,14 +1201,18 @@
       "frontmatter:template",
       "component:4",
       "link:0",
-      "prose:4",
-      "link:1",
-      "prose:5",
-      "link:2",
       "prose:6",
-      "link:3",
+      "link:1",
       "prose:7",
-      "component:13",
+      "link:2",
+      "prose:8",
+      "link:3",
+      "prose:9",
+      "link:4",
+      "prose:10",
+      "link:5",
+      "prose:11",
+      "component:17",
       "improvements-in-glamsterdam",
       "scale-l1",
       "network-sustainability",
@@ -1172,5 +1222,5 @@
       "faq"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
 }

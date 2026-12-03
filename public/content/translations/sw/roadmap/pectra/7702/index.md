@@ -102,6 +102,8 @@ Kwa kupitisha suluhu hizi, wasanidi programu wanaweza kuimarisha usalama wa mika
 
 Wakati watumiaji wanafanya sahihi zilizokaimishwa, mkataba lengwa unaopokea ukaimishaji unapaswa kuonyeshwa wazi na kwa uwazi ili kusaidia kupunguza hatari za kuhadaa.
 
+Ikiwa akaunti tayari imekaimishwa kwenye mkataba usioutambua, [Jinsi ya kuangalia na kuondoa ukaimishaji wa EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) inaonyesha jinsi ya kupata ukaimishaji na kuufuta.
+
 **Uso Mdogo Unaoaminika na Usalama**: Ingawa inatoa unyumbufu, mkataba wa ukaimishaji unapaswa kuweka mantiki yake ya msingi kuwa ndogo na inayoweza kukaguliwa. Mkataba huo kwa kweli ni ugani wa EOA ya mtumiaji, kwa hivyo dosari yoyote inaweza kuwa mbaya sana. Utekelezaji unapaswa kufuata mbinu bora kutoka kwa jamii ya usalama wa mkataba mahiri. Kwa mfano, vitendakazi vya konstrukta au kianzishaji lazima vilindwe kwa uangalifu – kama ilivyoangaziwa by Alchemy, ikiwa unatumia muundo wa uwakilishi chini ya 7702, kianzishaji kisicholindwa kinaweza kuruhusu mshambuliaji kuchukua akaunti. Timu zinapaswa kulenga kuweka msimbo mnyororoni kuwa rahisi: Mkataba wa 7702 wa Ambire ni mistari ~200 tu ya Solidity, ikipunguza ugumu kwa makusudi ili kupunguza hitilafu. Usawa lazima upatikane kati ya mantiki yenye vipengele vingi na urahisi unaorahisisha ukaguzi.
 
 ### Utekelezaji unaojulikana {#known-implementations}

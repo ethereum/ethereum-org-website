@@ -102,6 +102,8 @@ Al adoptar estas soluciones, los desarrolladores pueden mejorar la seguridad de 
 
 Cuando los usuarios realizan firmas delegadas, el contrato de destino que recibe la delegación debe mostrarse de forma clara y destacada para ayudar a mitigar los riesgos de phishing.
 
+Si una cuenta ya ha sido delegada a un contrato que no reconoce, [Cómo verificar y eliminar una delegación del EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) muestra cómo encontrar la delegación y borrarla.
+
 **Superficie de confianza mínima y seguridad**: Si bien ofrece flexibilidad, un contrato de delegación debe mantener su lógica central mínima y auditable. El contrato es efectivamente una extensión de la EOA del usuario, por lo que cualquier falla puede ser catastrófica. Las implementaciones deben seguir las mejores prácticas de la comunidad de seguridad de contratos inteligentes. Por ejemplo, las funciones de constructor o inicializador deben estar cuidadosamente aseguradas; como destacó Alchemy, si se usa un patrón proxy bajo 7702, un inicializador sin protección podría permitir que un atacante se apodere de la cuenta. Los equipos deben apuntar a mantener el código en cadena simple: el contrato 7702 de Ambire tiene solo ~200 líneas de Solidity, minimizando deliberadamente la complejidad para reducir errores. Se debe lograr un equilibrio entre una lógica rica en funciones y la simplicidad que facilita la auditoría.
 
 ### Implementaciones conocidas {#known-implementations}

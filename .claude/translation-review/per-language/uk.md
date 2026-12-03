@@ -1,5 +1,19 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.5/10 (pre-fix)
+Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
+
+**Fixed (critical):** whole-section re-translations restored to dev wording where English was unchanged (#104/#126/#130): `7702` security section, `glamsterdam` (heading declensions `Гламстердам` vs dev `Гламстердамі/-у`, `blob-об'єктів` -> `блобів`, `GiB`/`KiB` -> dev `ГіБ`/`КіБ`, `Фундація` kept), `building-on-ethereum-in-2026` (about 30 stylistic swaps; rebuilt from dev with only the Hoodi paragraph new). `web3`: `metaTitle` English (`What is web3 ...`); `Web3` Latin in four PR lines while the rest was `Веб3`, applied `Веб3`/`Веб1`/`Веб2` per ETHGlossary everywhere in the body; `(l1)`/`(L1)` long forms -> bare `L1` (#112). New text: `фіксовані стипендії газу` -> `фіксований запас газу (gas stipend)`; `Перекази ... генерують лог дозволить` ungrammatical bullet (EIP-7708) rewritten.
+
+**Open (warnings):** `7702` `title` still `Пектра 7702`; heading-count en=10 tr=8 on `7702` is pre-existing on dev; `Гегота`/`Hegotá` and `Головна мережа` as on dev.
+
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.0/10
+Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
+
+**Fixed (critical):** `zero-knowledge-proofs` ‘true’/‘false’ left as Latin `«true»`/`«false»` (3 sites; dev and ru use the translated forms) -> `«істину»`/`«хибність»`; `Кіскватера` -> `Кіскатера` (dev form, matches ru); `smart-contracts` vending list/paragraph `видає вам ваш товар` / `не видасть ваш товар` -> `видає вам товар` / `не видасть вам товар` (pronoun duplication, wrong dative). Diagram JSON `торговельний автомат` -> `торговий автомат` to match the markdown heading.
+
+**Open (warnings):** `page-courses` `upgrades-eips-intro-p1` and `gas-fees-intro-p1` drop one of the two English `<strong>` tags (unchanged lines, not in this PR's diff).
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
 Scope: 59 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, ICU valid). Sweeps clean. Alts, Latin brand names, `облікові дані для виведення`, `сигнальний ланцюг`, `рівень 2 (L2)` correct on changed lines.
 
