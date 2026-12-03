@@ -1,5 +1,8 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20071 (intl/pending-dev) -- 2026-12-03 -- Score 7.5/10 pre-fix (9.0/10 after)
+Scope: adding-wallets, data-and-analytics, page-wallets-find-wallet.json, learn-quizzes.json. Fixed (critical): drifted unchanged lines in adding-wallets restored to dev (known-patterns #136), only the fee-market bullet, Customize-gas bullet and Walletbeat paragraph kept. JSON and data-and-analytics clean.
+
 ## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
 Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
 
