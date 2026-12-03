@@ -100,6 +100,8 @@ Przyjmując te rozwiązania, programiści mogą zwiększyć bezpieczeństwo kont
 
 Gdy użytkownicy wykonują delegowane podpisy, docelowy kontrakt otrzymujący delegowanie powinien być wyraźnie i widocznie wyświetlany, aby pomóc złagodzić ryzyko phishingu.
 
+Jeśli konto zostało już oddelegowane do kontraktu, którego nie rozpoznajesz, przewodnik [Jak sprawdzić i usunąć delegowanie EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) pokazuje, jak znaleźć delegowanie i je wyczyścić.
+
 **Minimalna zaufana powierzchnia i bezpieczeństwo**: Oferując elastyczność, kontrakt delegowania powinien utrzymywać swoją podstawową logikę na minimalnym poziomie i umożliwiać jej audyt. Kontrakt jest w rzeczywistości rozszerzeniem EOA użytkownika, więc każda wada może być katastrofalna. Implementacje powinny postępować zgodnie z najlepszymi praktykami społeczności zajmującej się bezpieczeństwem inteligentnych kontraktów. Na przykład funkcje konstruktora lub inicjatora muszą być starannie zabezpieczone – jak podkreśla Alchemy, w przypadku korzystania ze wzorca proxy w ramach 7702, niezabezpieczony inicjator mógłby pozwolić atakującemu na przejęcie konta. Zespoły powinny dążyć do zachowania prostoty kodu onchain: kontrakt 7702 od Ambire ma tylko ~200 linii w Solidity, celowo minimalizując złożoność w celu zmniejszenia liczby błędów. Należy znaleźć równowagę między bogatą w funkcje logiką a prostotą, która ułatwia audyt.
 
 ### Znane implementacje {#known-implementations}

@@ -1,6 +1,6 @@
 ---
 title: "Membangun antarmuka pengguna untuk kontrak Anda"
-description: Menggunakan komponen modern seperti TypeScript, React, Vite, dan Wagmi, kita akan membahas antarmuka pengguna yang modern namun minimalis, dan mempelajari cara menghubungkan dompet ke antarmuka pengguna, memanggil kontrak pintar untuk membaca informasi, mengirim transaksi ke kontrak pintar, dan memantau peristiwa dari kontrak pintar untuk mengidentifikasi perubahan.
+description: Menggunakan komponen modern seperti TypeScript, React, Vite, dan Wagmi, kita akan membahas antarmuka pengguna yang modern namun minimalis, dan mempelajari cara menghubungkan dompet ke antarmuka pengguna, memanggil kontrak pintar untuk membaca informasi, mengirim transaksi ke kontrak pintar, dan memantau kejadian dari kontrak pintar untuk mengidentifikasi perubahan.
 author: Ori Pomerantz
 tags: ["TypeScript", "React", "Vite", "Wagmi", "frontend"]
 skill: beginner
@@ -42,9 +42,15 @@ Ada banyak teori di balik cara kerja antarmuka pengguna modern, dan [banyak situ
    npm run dev
    ```
 
-5. Buka URL yang ditampilkan oleh aplikasi. Dalam kebanyakan kasus, URL tersebut adalah [http://localhost:5173/](http://localhost:5173/).
+5. Telusuri URL yang ditampilkan oleh aplikasi. Dalam kebanyakan kasus, itu adalah [http://localhost:5173/](http://localhost:5173/).
 
-6. Anda dapat melihat kode sumber kontrak, versi modifikasi dari Greeter milik Hardhat, [di penjelajah rantai blok](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
+   `package.json` repositori meminta versi `latest` dari setiap paket, sehingga `npm install` mendapatkan apa pun yang terbaru. Tutorial ini diuji dengan Wagmi 3.7.9, Viem 2.57.8, React 19.3.1, Vite 8.3.5, dan TypeScript 7.0.2 (Vite 8 mewajibkan Node.js 20.19 atau 22.12 atau yang lebih baru). Dengan versi-versi ini `npm run dev` berfungsi, tetapi `npm run build` (yang menjalankan `tsc` terlebih dahulu) melaporkan kesalahan tipe dalam kode repositori. Kode dalam tutorial ini sudah menyertakan perbaikannya. Untuk menerapkannya pada klon Anda:
+
+   - Di `src/App.tsx`, ubah `onClick={disconnect}` menjadi `onClick={() => disconnect()}`.
+   - Di `src/Greeter.tsx`, buat perubahan yang ditunjukkan dalam [panduan `Greeter.tsx`](#greeter-tsx): ganti `useAccount` dengan `useConnection`, impor `Address` dari `viem` alih-alih `AddressType` dari `abitype`, tambahkan `as const` setelah ABI, dan terapkan perubahan pada `greeterAddr`, `onLogs`, `greetingChange`, dan `simulation.data!.request`.
+   - Di `src/wagmi.ts`, hapus impor `webSocket` dan `fallback` yang tidak digunakan.
+
+6. Anda dapat melihat kode sumber kontrak, versi modifikasi dari Greeter Hardhat, [di penjelajah rantai blok](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
 ### Panduan file {#file-walk-through}
 
@@ -168,7 +174,7 @@ Ini adalah cara standar untuk membuat komponen React: tentukan fungsi yang dipan
 
 Gunakan [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) untuk mendapatkan informasi yang terkait dengan koneksi saat ini, seperti alamat dan `chainId`.
 
-Berdasarkan konvensi, dalam React fungsi yang dipanggil `use...` adalah [hook](https://www.w3schools.com/react/react_hooks.asp). Fungsi-fungsi ini tidak hanya mengembalikan data ke komponen; mereka juga memastikan komponen tersebut dirender ulang (fungsi komponen dieksekusi lagi, dan outputnya menggantikan yang sebelumnya di HTML) ketika data tersebut berubah.
+Berdasarkan konvensi, dalam React fungsi yang dipanggil `use...` adalah [hook](https://www.w3schools.com/react/react_hooks.asp). Fungsi-fungsi ini tidak hanya mengembalikan data ke komponen; mereka juga memastikan komponen tersebut dirender ulang (fungsi komponen dieksekusi lagi, dan outputnya menggantikan yang sebelumnya dalam HTML) ketika data tersebut berubah.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -225,8 +231,7 @@ JSX dari komponen React _wajib_ mengembalikan satu komponen HTML. Ketika kita me
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
 Berikan informasi tentang koneksi saat ini. Di dalam JSX, `{<expression>}` berarti mengevaluasi ekspresi sebagai JavaScript.
@@ -250,15 +255,14 @@ JSX mengikuti standar XML, yang lebih ketat daripada HTML. Jika sebuah tag tidak
 Di sini kita memiliki dua tag semacam itu, `<Greeter />` (yang sebenarnya berisi kode HTML yang berbicara dengan kontrak) dan [`<hr />` untuk garis horizontal](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Jika pengguna mengklik tombol ini, panggil fungsi `disconnect`.
+Jika pengguna mengeklik tombol ini, panggil fungsi `disconnect`. Kita membungkusnya dalam fungsi panah karena `onClick` jika tidak akan meneruskan kejadian klik ke `disconnect` sebagai parameternya.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -279,7 +283,7 @@ Di `connectors` kita memiliki daftar konektor. Kita menggunakan [`map`](https://
               key={connector.uid}
 ```
 
-Dalam JSX, tag "saudara" (tag yang turun dari induk yang sama) perlu memiliki pengidentifikasi yang berbeda.
+Dalam JSX, tag "saudara" (tag yang diturunkan dari induk yang sama) wajib memiliki pengidentifikasi yang berbeda.
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -295,12 +299,11 @@ Tombol-tombol konektor.
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Berikan informasi tambahan. Sintaks ekspresi `<variable>?.<field>` memberi tahu JavaScript bahwa jika variabel ditentukan, evaluasi ke bidang tersebut. Jika variabel tidak ditentukan, maka ekspresi ini dievaluasi menjadi `undefined`.
+Berikan informasi tambahan. Sintaks ekspresi `<variable>?.<field>` memberi tahu JavaScript bahwa jika variabel ditentukan, evaluasi ke bidang tersebut. Jika variabel tidak ditentukan, maka ekspresi ini mengevaluasi ke `undefined`.
 
 Ekspresi `error.message`, ketika tidak ada kesalahan, akan memunculkan pengecualian. Menggunakan `error?.message` memungkinkan kita menghindari masalah ini.
 
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -322,13 +325,13 @@ import {  useChainId,
        } from 'wagmi'
 ```
 
-Kita menggunakan fungsi pustaka ini. Sekali lagi, fungsi-fungsi tersebut dijelaskan di bawah ini di mana mereka digunakan.
+Kita menggunakan fungsi-fungsi pustaka ini. Sekali lagi, fungsi-fungsi tersebut dijelaskan di bawah ini di mana mereka digunakan.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[Pustaka `abitype`](https://abitype.dev/) memberi kita definisi TypeScript untuk berbagai tipe data Ethereum, seperti [`AddressType`](https://abitype.dev/config#addresstype).
+[Pustaka Viem](https://viem.sh/) memberi kita definisi TypeScript untuk berbagai tipe data Ethereum, seperti [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -341,15 +344,15 @@ let greeterABI = [
 ABI untuk kontrak `Greeter`.
 Jika Anda mengembangkan kontrak dan UI pada saat yang sama, Anda biasanya akan meletakkannya di repositori yang sama dan menggunakan ABI yang dihasilkan oleh kompiler Solidity sebagai file dalam aplikasi Anda. Namun, ini tidak diperlukan di sini karena kontrak sudah dikembangkan dan tidak akan berubah.
 
-Kita menggunakan [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) untuk memberi tahu TypeScript bahwa ini adalah konstanta _nyata_. Biasanya, ketika Anda menentukan dalam JavaScript `const x = {"a": 1}`, Anda dapat mengubah nilai di `x`, Anda hanya tidak dapat menetapkannya.
+Kita menggunakan [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) untuk memberi tahu TypeScript bahwa ini adalah konstanta yang _sebenarnya_. Biasanya, ketika Anda menentukan dalam JavaScript `const x = {"a": 1}`, Anda dapat mengubah nilai dalam `x`, Anda hanya tidak dapat menetapkannya.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript diketik dengan kuat. Kita menggunakan definisi ini untuk menentukan alamat tempat kontrak `Greeter` disebarkan di berbagai rantai. Kuncinya adalah angka (chainId), dan nilainya adalah `AddressType` (sebuah alamat).
+TypeScript diketik dengan kuat. Kita menggunakan definisi ini untuk menentukan alamat tempat kontrak `Greeter` disebarkan di berbagai rantai. Kuncinya adalah angka (chainId), dan nilainya adalah `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,16 +414,16 @@ Akhirnya, kita dapat mendefinisikan komponen.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-Informasi tentang rantai dan akun yang kita gunakan, berkat [Wagmi](https://wagmi.sh/). Karena ini adalah hook (`use...`), komponen dirender ulang setiap kali informasi ini berubah.
+Informasi tentang rantai dan akun yang kita gunakan, berkat [Wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) dan [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Karena ini adalah hook (`use...`), komponen dirender ulang setiap kali informasi ini berubah.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Alamat kontrak Greeter, yang bernilai `undefined` jika kita tidak memiliki informasi rantai, atau kita berada di rantai tanpa kontrak tersebut.
+Alamat kontrak Greeter, yaitu `undefined` jika kita berada di rantai tanpa kontrak tersebut.
 
 ```tsx
   const readResults = useReadContract({
@@ -430,7 +433,7 @@ Alamat kontrak Greeter, yang bernilai `undefined` jika kita tidak memiliki infor
   })
 ```
 
-[Hook `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) memanggil fungsi `greet` dari [kontrak](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
+[Hook `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) memanggil fungsi `greet` dari [kontrak tersebut](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
 
 ```tsx
   const [ currentGreeting, setCurrentGreeting ] = 
@@ -438,11 +441,11 @@ Alamat kontrak Greeter, yang bernilai `undefined` jika kita tidak memiliki infor
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-[Hook `useState`](https://www.w3schools.com/react/react_usestate.asp) dari React memungkinkan kita menentukan variabel state, yang nilainya bertahan dari satu rendering komponen ke rendering lainnya. Nilai awalnya adalah parameter, dalam hal ini string kosong.
+[Hook `useState`](https://www.w3schools.com/react/react_usestate.asp) React memungkinkan kita menentukan variabel state, yang nilainya bertahan dari satu perenderan komponen ke perenderan lainnya. Nilai awalnya adalah parameter, dalam hal ini string kosong.
 
 Hook `useState` mengembalikan daftar dengan dua nilai:
 
-1. Nilai saat ini dari variabel state.
+1. Nilai variabel state saat ini.
 2. Fungsi untuk memodifikasi variabel state saat dibutuhkan. Karena ini adalah hook, setiap kali dipanggil, komponen akan dirender lagi.
 
 Dalam hal ini, kita menggunakan variabel state untuk sapaan baru yang ingin ditetapkan pengguna.
@@ -479,25 +482,27 @@ Jika `readResults` di atas mengubah data dan tidak diatur ke nilai salah (misaln
     chainId,
 ```
 
-Dengarkan peristiwa `SetGreeting`.
+Dengarkan kejadian `SetGreeting`.
 
 ```tsx
     enabled: !!greeterAddr,
 ```
 
-`!!<value>` berarti bahwa jika nilainya adalah `false`, atau nilai yang dievaluasi sebagai salah, seperti `undefined`, `0`, atau string kosong, ekspresi secara keseluruhan adalah `false`. Untuk nilai lainnya, itu adalah `true`. Ini adalah cara untuk mengonversi nilai menjadi boolean, karena jika tidak ada `greeterAddr`, kita tidak ingin mendengarkan peristiwa.
+`!!<value>` berarti bahwa jika nilainya adalah `false`, atau nilai yang dievaluasi sebagai salah, seperti `undefined`, `0`, atau string kosong, ekspresi secara keseluruhan adalah `false`. Untuk nilai lainnya, itu adalah `true`. Ini adalah cara untuk mengonversi nilai menjadi boolean, karena jika tidak ada `greeterAddr`, kita tidak ingin mendengarkan kejadian.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-Ketika kita melihat log (yang terjadi ketika kita melihat peristiwa baru), itu berarti sapaan telah dimodifikasi. Dalam hal itu, kita dapat memperbarui `currentGreeting` dan `lastSetterAddress` ke nilai baru. Selain itu, kita ingin memperbarui tampilan status.
+Ketika kita melihat Log (yang terjadi ketika kita melihat kejadian baru), itu berarti sapaan telah dimodifikasi. Dalam hal ini, kita dapat memperbarui `currentGreeting` dan `lastSetterAddress` ke nilai baru. Selain itu, kita ingin memperbarui tampilan status.
+
+Karena ABI dideklarasikan `as const`, Wagmi mengetahui tipe bidang kejadian. Wagmi juga mengetahui bahwa Log mungkin tidak menyertakannya, sehingga tipenya adalah `string | undefined`. Operator `??` ([penggabungan nullish](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) menggantikan `undefined` dengan string kosong.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ Ketika kita memperbarui status, kita ingin melakukan dua hal:
 2. Memperbarui waktu pembaruan status terakhir (`statusTime`) menjadi sekarang.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Ini adalah penangan peristiwa untuk perubahan pada bidang input sapaan baru. Kita dapat menentukan tipe parameter `evt`, tetapi TypeScript adalah bahasa dengan tipe opsional. Karena fungsi ini hanya dipanggil sekali, dalam penangan peristiwa HTML, saya rasa itu tidak perlu.
+Ini adalah penangan kejadian untuk perubahan pada bidang input sapaan baru. Parameter `evt` adalah [kejadian perubahan](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) dari elemen `<input>`. `tsconfig.json` proyek mengaktifkan mode ketat, sehingga TypeScript mewajibkan kita untuk menentukan tipenya.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-Fungsi untuk menulis ke kontrak. Ini mirip dengan [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts), tetapi memungkinkan pembaruan status yang lebih baik.
+Fungsi untuk menulis ke kontrak, dari [hook `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). Tidak seperti `writeContract`, `writeContractAsync` mengembalikan promise, sehingga kita dapat melakukan `await` padanya dan memperbarui status ketika transaksi dikirim. (Di Wagmi 3 fungsi yang sama juga tersedia sebagai `mutateAsync`.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,13 +541,13 @@ Fungsi untuk menulis ke kontrak. Ini mirip dengan [`writeContracts`](https://wag
 
 Ini adalah proses untuk mengirimkan transaksi rantai blok dari perspektif klien:
 
-1. Kirim transaksi ke node di rantai blok menggunakan [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
+1. Kirim transaksi ke node di rantai blok menggunakan [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
 2. Tunggu respons dari node.
 3. Ketika respons diterima, minta pengguna untuk menandatangani transaksi melalui dompet. Langkah ini _harus_ terjadi setelah respons node diterima karena pengguna diperlihatkan biaya gas transaksi sebelum menandatanganinya.
 4. Tunggu pengguna untuk menyetujui.
-5. Kirim transaksi lagi, kali ini menggunakan [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+5. Kirim transaksi lagi, kali ini menggunakan [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
-Langkah 2 kemungkinan akan memakan waktu yang cukup lama, di mana pengguna mungkin bertanya-tanya apakah perintah mereka diterima oleh antarmuka pengguna dan mengapa mereka belum diminta untuk menandatangani transaksi. Itu menciptakan pengalaman pengguna (UX) yang buruk.
+Langkah 2 kemungkinan akan memakan waktu yang cukup lama, di mana pengguna mungkin bertanya-tanya apakah perintah mereka diterima oleh antarmuka pengguna dan mengapa mereka belum diminta untuk menandatangani transaksi. Hal itu menciptakan pengalaman pengguna (UX) yang buruk.
 
 Salah satu solusinya adalah mengirimkan `eth_estimateGas` setiap kali parameter berubah. Kemudian, ketika pengguna benar-benar ingin mengirim transaksi (dalam hal ini dengan menekan **Update greeting**), biaya gas diketahui, dan pengguna dapat segera melihat halaman dompet.
 
@@ -568,7 +573,7 @@ Tampilkan sapaan saat ini.
       )}
 ```
 
-Jika kita tahu siapa yang terakhir menetapkan sapaan, tampilkan informasi tersebut. `Greeter` tidak melacak informasi ini, dan kita tidak ingin melihat kembali peristiwa `SetGreeting`, jadi kita hanya mendapatkannya setelah sapaan diubah saat kita sedang berjalan.
+Jika kita tahu siapa yang terakhir menetapkan sapaan, tampilkan informasi tersebut. `Greeter` tidak melacak informasi ini, dan kita tidak ingin melihat kembali kejadian `SetGreeting`, jadi kita hanya mendapatkannya setelah sapaan diubah saat kita sedang berjalan.
 
 ```tsx
       <hr />      
@@ -579,7 +584,7 @@ Jika kita tahu siapa yang terakhir menetapkan sapaan, tampilkan informasi terseb
       <br />
 ```
 
-Ini adalah bidang teks input tempat pengguna dapat menetapkan sapaan baru. Setiap kali pengguna menekan tombol, kita memanggil `greetingChange`, yang memanggil `setNewGreeting`. Karena `setNewGreeting` berasal dari `useState`, ini menyebabkan komponen `Greeter` dirender ulang. Ini berarti bahwa:
+Ini adalah bidang teks input tempat pengguna dapat menetapkan sapaan baru. Setiap kali pengguna menekan tombol, kita memanggil `greetingChange`, yang memanggil `setNewGreeting`. Karena `setNewGreeting` berasal dari `useState`, hal itu menyebabkan komponen `Greeter` dirender ulang. Ini berarti bahwa:
 
 - Kita perlu menentukan `value` untuk menyimpan nilai sapaan baru, karena jika tidak, nilainya akan kembali ke default, yaitu string kosong.
 - `simulation` juga diperbarui setiap kali `newGreeting` berubah, yang berarti kita akan mendapatkan simulasi dengan sapaan yang benar. Ini bisa relevan karena biaya gas bergantung pada ukuran data panggilan, yang bergantung pada panjang string.
@@ -598,7 +603,7 @@ Hanya aktifkan tombol setelah kita memiliki informasi yang kita butuhkan untuk m
 Perbarui status. Pada titik ini, pengguna perlu mengonfirmasi di dompet.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ Perbarui status. Pada titik ini, pengguna perlu mengonfirmasi di dompet.
 
 ```
 
-`writeContractAsync` hanya kembali setelah transaksi benar-benar dikirim. Ini memungkinkan kita menunjukkan kepada pengguna sudah berapa lama transaksi menunggu untuk dimasukkan ke dalam rantai blok.
+Tombol hanya diaktifkan ketika `simulation.data` ada, tetapi TypeScript tidak dapat mengetahuinya. Tanda seru memberi tahu TypeScript bahwa `simulation.data` didefinisikan di sini.
+
+`writeContractAsync` hanya kembali setelah transaksi benar-benar dikirim. Ini memungkinkan kita menunjukkan kepada pengguna berapa lama transaksi telah menunggu untuk disertakan dalam rantai blok.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -627,10 +634,10 @@ Ekspor komponen.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Terakhir, berbagai definisi terkait Wagmi ada di `src/wagmi.ts`. Saya tidak akan menjelaskan semuanya di sini, karena sebagian besar adalah boilerplate yang kemungkinan tidak perlu Anda ubah.
+Terakhir, berbagai definisi yang terkait dengan Wagmi ada di `src/wagmi.ts`. Saya tidak akan menjelaskan semuanya di sini, karena sebagian besar adalah boilerplate yang kemungkinan tidak perlu Anda ubah.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -712,7 +719,7 @@ Saat ini ada banyak [solusi penskalaan L2](https://ethereum.org/layer-2/), dan A
           })
           ```
 
-2.  Edit `src/App.tsx` untuk mengomentari peralihan otomatis ke Sepolia. Pada sistem produksi, Anda mungkin akan menampilkan tombol dengan tautan ke masing-masing rantai blok yang Anda dukung.
+2.  Edit `src/App.tsx` untuk mengomentari peralihan otomatis ke Sepolia. Pada sistem produksi, Anda mungkin akan menampilkan tombol dengan tautan ke setiap rantai blok yang Anda dukung.
 
     ```ts
     /*
@@ -734,15 +741,15 @@ Saat ini ada banyak [solusi penskalaan L2](https://ethereum.org/layer-2/), dan A
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
 4.  Di peramban Anda.
 
-    A. Buka [ChainList](https://chainlist.org/chain/11155420?testnets=true) dan klik salah satu tombol di sisi kanan tabel untuk menambahkan rantai ke dompet Anda.
+    A. Telusuri ke [ChainList](https://chainlist.org/chain/11155420?testnets=true) dan klik salah satu tombol di sisi kanan tabel untuk menambahkan rantai ke dompet Anda.
 
-    B. Di aplikasi, **Disconnect** (Putuskan koneksi) lalu sambungkan kembali untuk mengubah rantai blok. Ada cara yang lebih baik untuk menangani ini, tetapi itu akan memerlukan perubahan aplikasi.
+    B. Di aplikasi, **Disconnect** lalu sambungkan kembali untuk mengubah rantai blok. Ada cara yang lebih baik untuk menangani ini, tetapi itu akan memerlukan perubahan aplikasi.
 
 ## Kesimpulan {#conclusion}
 

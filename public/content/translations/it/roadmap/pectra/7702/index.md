@@ -98,6 +98,8 @@ Adottando queste soluzioni, gli sviluppatori possono migliorare la sicurezza dei
 
 Quando gli utenti eseguono firme delegate, il contratto di destinazione che riceve la delega dovrebbe essere visualizzato in modo chiaro e ben visibile per aiutare a mitigare i rischi di phishing.
 
+Se un account è già stato delegato a un contratto che non riconosci, [Come controllare e rimuovere una delega dell'EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) mostra come trovare la delega e cancellarla.
+
 **Superficie fidata minima e sicurezza**: Pur offrendo flessibilità, un contratto di delega dovrebbe mantenere la sua logica di base minima e verificabile. Il contratto è di fatto un'estensione dell'EOA dell'utente, quindi qualsiasi difetto può essere catastrofico. Le implementazioni dovrebbero seguire le migliori pratiche della comunità di sicurezza degli smart contract. Ad esempio, le funzioni del costruttore o dell'inizializzatore devono essere accuratamente protette: come evidenziato da Alchemy, se si utilizza un pattern proxy con il 7702, un inizializzatore non protetto potrebbe consentire a un utente malintenzionato di assumere il controllo dell'account. I team dovrebbero mirare a mantenere semplice il codice onchain: il contratto 7702 di Ambire è di sole ~200 righe di Solidity, riducendo deliberatamente la complessità per diminuire i bug. È necessario trovare un equilibrio tra una logica ricca di funzionalità e la semplicità che facilita l'auditing.
 
 ### Implementazioni note

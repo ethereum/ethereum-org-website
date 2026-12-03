@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-courses.json",
-  "generatedAt": "2026-12-01T04:18:10.609Z",
-  "rootHash": "7c0a29bd048d",
+  "generatedAt": "2026-12-02T15:07:55.997Z",
+  "rootHash": "8d1222434604",
   "tree": {
-    "contentHash": "06dd1ba38bc9",
+    "contentHash": "9bef117ff82d",
     "anchorHash": "2e7e14b1f887",
     "children": {
       "page-courses-meta-title": {
@@ -7456,7 +7456,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "scams-signatures-spot-explain": {
-        "contentHash": "88f52cb16dd8",
+        "contentHash": "5d85e3e4bf3f",
         "anchorHash": "e3b0c44298fc"
       },
       "scams-signatures-login-prompt": {
@@ -8504,7 +8504,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-courses-widget-sign-request-row-account-value": {
-        "contentHash": "201badaa20fe",
+        "contentHash": "b94e0c79c1fb",
         "anchorHash": "e3b0c44298fc"
       },
       "page-courses-widget-sign-request-row-account-note": {
@@ -19087,11 +19087,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "blockchains-hashing-intro-p2": {
-        "contentHash": "e24a88d156b4",
+        "contentHash": "1a8fe3a32130",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "22b2dda3f1d1",
+            "contentHash": "7581d1218276",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -27569,5 +27569,5 @@
       "page-courses-exam-topics"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
 }

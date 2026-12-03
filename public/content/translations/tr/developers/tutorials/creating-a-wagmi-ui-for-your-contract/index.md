@@ -24,7 +24,7 @@ Modern kullanıcı arayüzünün nasıl çalıştığının arkasında pek çok 
 
 ### Kurulum {#installation}
 
-1. Uygulama [Sepolia](https://sepolia.dev/) test ağını kullanır. Gerekirse, [Sepolia test ETH'si alın](/developers/docs/networks/#sepolia) ve [Sepolia'yı cüzdanınıza ekleyin](https://chainlist.org/chain/11155111).
+1. Uygulama [Sepolia](https://sepolia.dev/) test ağını kullanır. Gerekirse, [Sepolia test ETH'si alın](/developers/docs/networks/#sepolia) ve [Cüzdanınıza Sepolia'yı ekleyin](https://chainlist.org/chain/11155111).
 
 2. GitHub deposunu klonlayın ve gerekli paketleri kurun.
 
@@ -34,7 +34,7 @@ Modern kullanıcı arayüzünün nasıl çalıştığının arkasında pek çok 
    npm install
    ```
 
-3. Uygulama, performans sınırlamaları olan ücretsiz erişim noktalarını kullanır. Bir [Hizmet olarak düğüm (Node as a service)](/developers/docs/nodes-and-clients/nodes-as-a-service/) sağlayıcısı kullanmak istiyorsanız, [`src/wagmi.ts`](#wagmi-ts) içindeki URL'leri değiştirin.
+3. Uygulama, performans sınırlamaları olan ücretsiz erişim noktalarını kullanır. Bir [Hizmet olarak düğüm](/developers/docs/nodes-and-clients/nodes-as-a-service/) sağlayıcısı kullanmak istiyorsanız, [`src/wagmi.ts`](#wagmi-ts) içindeki URL'leri değiştirin.
 
 4. Uygulamayı başlatın.
 
@@ -44,7 +44,13 @@ Modern kullanıcı arayüzünün nasıl çalıştığının arkasında pek çok 
 
 5. Uygulama tarafından gösterilen URL'ye gidin. Çoğu durumda bu [http://localhost:5173/](http://localhost:5173/) adresidir.
 
-6. Hardhat'in Greeter'ının değiştirilmiş bir versiyonu olan sözleşme kaynak kodunu [bir blokzincir gezgininde](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) görebilirsiniz.
+   Deponun `package.json` dosyası her paketin `latest` sürümünü ister, bu nedenle `npm install` güncel olanı alır. Bu eğitim wagmi 3.7.9, viem 2.57.8, React 19.3.1, Vite 8.3.5 ve TypeScript 7.0.2 ile test edilmiştir (Vite 8, Node.js 20.19 veya 22.12 veya daha yenisini gerektirir). Bu sürümlerle `npm run dev` çalışır, ancak (önce `tsc` çalıştıran) `npm run build` depo kodunda tür hataları bildirir. Bu eğitimdeki kod zaten düzeltmeleri içerir. Bunları klonunuza uygulamak için:
+
+   - `src/App.tsx` içinde, `onClick={disconnect}` kısmını `onClick={() => disconnect()}` olarak değiştirin.
+   - `src/Greeter.tsx` içinde, [`Greeter.tsx` incelemesinde](#greeter-tsx) gösterilen değişiklikleri yapın: `useAccount` kısmını `useConnection` ile değiştirin, `abitype` içinden `AddressType` yerine `viem` içinden `Address` içe aktarın, ABI'den sonra `as const` ekleyin ve değişiklikleri `greeterAddr`, `onLogs`, `greetingChange` ve `simulation.data!.request` kısımlarına uygulayın.
+   - `src/wagmi.ts` içinde, kullanılmayan `webSocket` ve `fallback` içe aktarmalarını kaldırın.
+
+6. Hardhat'in Greeter'ının değiştirilmiş bir versiyonu olan Sözleşme kaynak kodunu [bir Blokzincir gezgininde](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) görebilirsiniz.
 
 ### Dosya incelemesi {#file-walk-through}
 
@@ -148,13 +154,13 @@ import { useEffect } from 'react'
 import { Greeter } from './Greeter'
 ```
 
-İhtiyacımız olan kütüphanelerin yanı sıra [`Greeter` bileşenini](#greeter-tsx) de içe aktarın.
+İhtiyacımız olan Kütüphaneleri ve [`Greeter` bileşenini](#greeter-tsx) içe aktarın.
 
 ```tsx
 const SEPOLIA_CHAIN_ID = 11155111
 ```
 
-Sepolia zincir kimliği.
+Sepolia Zincir kimliği.
 
 ```
 function App() {
@@ -166,9 +172,9 @@ Bu, bir React bileşeni oluşturmanın standart yoludur: işlenmesi gerektiğind
   const connection = useConnection()
 ```
 
-Mevcut bağlantıyla ilgili adres ve `chainId` gibi bilgileri almak için [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) kullanın.
+Adres ve `chainId` gibi mevcut bağlantıyla ilgili bilgileri almak için [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) kullanın.
 
-Geleneksel olarak, React'te `use...` olarak adlandırılan işlevler [hook'lardır](https://www.w3schools.com/react/react_hooks.asp). Bu işlevler yalnızca bileşene veri döndürmekle kalmaz; aynı zamanda bu veri değiştiğinde yeniden işlenmesini (bileşen işlevi tekrar yürütülür ve çıktısı HTML'deki öncekinin yerini alır) sağlarlar.
+Geleneksel olarak, React'te `use...` olarak adlandırılan işlevler [kancalardır (hooks)](https://www.w3schools.com/react/react_hooks.asp). Bu işlevler sadece bileşene veri döndürmekle kalmaz; aynı zamanda bu veri değiştiğinde bileşenin yeniden işlenmesini (bileşen işlevi tekrar yürütülür ve çıktısı HTML'deki öncekinin yerini alır) sağlarlar.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -180,19 +186,19 @@ Cüzdan bağlantısı hakkında bilgi almak için [`useConnect`](https://wagmi.s
   const { disconnect } = useDisconnect()
 ```
 
-[Bu hook](https://wagmi.sh/react/api/hooks/useDisconnect) bize cüzdan bağlantısını kesme işlevini verir.
+[Bu kanca](https://wagmi.sh/react/api/hooks/useDisconnect) bize Cüzdan bağlantısını kesme işlevini verir.
 
 ```tsx
   const { switchChain } = useSwitchChain()
 ```
 
-[Bu hook](https://wagmi.sh/react/api/hooks/useSwitchChain) zincirleri değiştirmemizi sağlar.
+[Bu kanca](https://wagmi.sh/react/api/hooks/useSwitchChain) Zincirleri değiştirmemizi sağlar.
 
 ```tsx
   useEffect(() => {
 ```
 
-React hook'u [`useEffect`](https://react.dev/reference/react/useEffect), harici bir sistemi senkronize etmek için bir değişkenin değeri her değiştiğinde bir işlev çalıştırmanıza olanak tanır.
+React kancası [`useEffect`](https://react.dev/reference/react/useEffect), harici bir sistemi senkronize etmek için bir değişkenin değeri her değiştiğinde bir işlev çalıştırmanıza olanak tanır.
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -202,20 +208,20 @@ React hook'u [`useEffect`](https://react.dev/reference/react/useEffect), harici 
     }
 ```
 
-Bağlıysak ancak Sepolia blokzincirine bağlı değilsek, Sepolia'ya geçin.
+Bağlıysak ancak Sepolia Blokzincirine bağlı değilsek, Sepolia'ya geçin.
 
 ```tsx
   }, [connection.status, connection.chainId])
 ```
 
-Bağlantı durumu veya bağlantının chainId'si her değiştiğinde işlevi yeniden çalıştırın.
+Bağlantı durumu veya bağlantı chainId'si her değiştiğinde işlevi yeniden çalıştırın.
 
 ```tsx
   return (
     <>
 ```
 
-Bir React bileşeninin JSX'i _mutlaka_ tek bir HTML bileşeni döndürmelidir. Birden fazla bileşenimiz olduğunda ve hepsini sarmak için bir kapsayıcıya ihtiyaç duymadığımızda, bunları tek bir bileşende birleştirmek için boş bir bileşen (`<> ... </>`) kullanırız.
+Bir React bileşeninin JSX'i tek bir HTML bileşeni döndürmek _zorundadır_. Birden fazla bileşenimiz olduğunda ve hepsini sarmak için bir kapsayıcıya ihtiyacımız olmadığında, bunları tek bir bileşende birleştirmek için boş bir bileşen (`<> ... </>`) kullanırız.
 
 ```tsx
       <h2>Connection</h2>
@@ -225,19 +231,18 @@ Bir React bileşeninin JSX'i _mutlaka_ tek bir HTML bileşeni döndürmelidir. B
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-Mevcut bağlantı hakkında bilgi sağlayın. JSX içinde `{<expression>}`, ifadenin JavaScript olarak değerlendirileceği anlamına gelir.
+Mevcut bağlantı hakkında bilgi sağlayın. JSX içinde `{<expression>}`, ifadeyi JavaScript olarak değerlendirmek anlamına gelir.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-`{<condition> && <value>}` sözdizimi, "koşul `true` ise değere göre değerlendir; değilse `false` olarak değerlendir" anlamına gelir.
+`{<condition> && <value>}` sözdizimi, "koşul `true` ise, değere göre değerlendir; değilse, `false` olarak değerlendir" anlamına gelir.
 
-Bu, JSX içine if ifadeleri koymanın standart yoludur.
+Bu, if ifadelerini JSX içine koymanın standart yoludur.
 
 ```tsx
         <div>
@@ -245,26 +250,25 @@ Bu, JSX içine if ifadeleri koymanın standart yoludur.
           <hr />
 ```
 
-JSX, HTML'den daha katı olan XML standardını izler. Bir etiketin karşılık gelen bir bitiş etiketi yoksa, sonlandırmak için sonunda _mutlaka_ bir eğik çizgi (`/`) olmalıdır.
+JSX, HTML'den daha katı olan XML standardını izler. Bir etiketin karşılık gelen bir bitiş etiketi yoksa, onu sonlandırmak için sonunda bir eğik çizgi (`/`) olmak _zorundadır_.
 
-Burada bu tür iki etiketimiz var: `<Greeter />` (aslında sözleşmeyle konuşan HTML kodunu içerir) ve [yatay bir çizgi için `<hr />`](https://www.w3schools.com/tags/tag_hr.asp).
+Burada bu tür iki etiketimiz var, `<Greeter />` (aslında Sözleşme ile konuşan HTML kodunu içerir) ve [yatay bir çizgi için `<hr />`](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Kullanıcı bu düğmeye tıklarsa, `disconnect` işlevini çağırın.
+Kullanıcı bu düğmeye tıklarsa, `disconnect` işlevini çağırın. Bunu bir ok işlevine (arrow function) sarıyoruz çünkü aksi takdirde `onClick`, tıklama olayını parametresi olarak `disconnect` işlevine iletirdi.
 
 ```tsx
       {connection.status !== 'connected' && (
 ```
 
-Eğer bağlı _değilsek_, cüzdana bağlanmak için gerekli seçenekleri gösterin.
+Eğer bağlı _değilsek_, Cüzdana bağlanmak için gerekli seçenekleri gösterin.
 
 ```tsx
         <div>
@@ -279,7 +283,7 @@ Eğer bağlı _değilsek_, cüzdana bağlanmak için gerekli seçenekleri göste
               key={connector.uid}
 ```
 
-JSX'te "kardeş" etiketlerin (aynı üst öğeden gelen etiketler) farklı tanımlayıcılara sahip olması gerekir.
+JSX'te "kardeş" etiketlerin (aynı ebeveynden gelen etiketler) farklı tanımlayıcılara sahip olması gerekir.
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -295,18 +299,17 @@ Bağlayıcı düğmeleri.
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Ek bilgi sağlayın. `<variable>?.<field>` ifade sözdizimi, JavaScript'e değişken tanımlanmışsa o alana göre değerlendirmesini söyler. Değişken tanımlanmamışsa, bu ifade `undefined` olarak değerlendirilir.
+Ek bilgi sağlayın. `<variable>?.<field>` ifade sözdizimi, JavaScript'e değişken tanımlanmışsa o alanı değerlendirmesini söyler. Değişken tanımlanmamışsa, bu ifade `undefined` olarak değerlendirilir.
 
-Hata olmadığında `error.message` ifadesi bir istisna (exception) oluşturur. `error?.message` kullanmak bu sorunu önlememizi sağlar.
+`error.message` ifadesi, hata olmadığında bir istisna (exception) oluşturur. `error?.message` kullanmak bu sorundan kaçınmamızı sağlar.
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-Bu dosya, kullanıcı arayüzü işlevselliğinin çoğunu içerir. Normalde birden fazla dosyada bulunacak tanımları içerir, ancak bu bir eğitim olduğu için program, performans veya bakım kolaylığından ziyade ilk seferde anlaşılması kolay olacak şekilde optimize edilmiştir.
+Bu dosya, kullanıcı arayüzü işlevselliğinin çoğunu içerir. Normalde birden fazla dosyada olacak tanımları içerir, ancak bu bir eğitim olduğu için program, performans veya bakım kolaylığından ziyade ilk seferde anlaşılması kolay olacak şekilde optimize edilmiştir.
 
 ```tsx
 import {
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -322,13 +325,13 @@ import {  useChainId,
        } from 'wagmi'
 ```
 
-Bu kütüphane işlevlerini kullanıyoruz. Yine, kullanıldıkları yerlerde aşağıda açıklanmışlardır.
+Bu Kütüphane işlevlerini kullanıyoruz. Yine, kullanıldıkları yerlerde aşağıda açıklanmıştır.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[`abitype` kütüphanesi](https://abitype.dev/), bize [`AddressType`](https://abitype.dev/config#addresstype) gibi çeşitli Ethereum veri türleri için TypeScript tanımları sağlar.
+[Viem Kütüphanesi](https://viem.sh/), bize [`Address`](https://viem.sh/docs/glossary/types#address) gibi çeşitli Ethereum veri türleri için TypeScript tanımları sağlar.
 
 ```tsx
 let greeterABI = [
@@ -338,18 +341,18 @@ let greeterABI = [
 ] as const   // greeterABI
 ```
 
-`Greeter` sözleşmesi için ABI.
-Sözleşmeleri ve kullanıcı arayüzünü aynı anda geliştiriyorsanız, normalde bunları aynı depoya koyar ve Solidity derleyicisi tarafından oluşturulan ABI'yi uygulamanızda bir dosya olarak kullanırsınız. Ancak, sözleşme zaten geliştirilmiş olduğu ve değişmeyeceği için burada buna gerek yoktur.
+`Greeter` Sözleşmesi için ABI.
+Sözleşmeleri ve kullanıcı arayüzünü aynı anda geliştiriyorsanız, normalde bunları aynı depoya koyar ve Solidity derleyicisi tarafından oluşturulan ABI'yi uygulamanızda bir dosya olarak kullanırsınız. Ancak, Sözleşme zaten geliştirilmiş olduğu ve değişmeyeceği için burada bu gerekli değildir.
 
-TypeScript'e bunun _gerçek_ bir sabit olduğunu söylemek için [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) kullanırız. Normalde, JavaScript'te `const x = {"a": 1}` belirttiğinizde, `x` içindeki değeri değiştirebilirsiniz, sadece ona atama yapamazsınız.
+TypeScript'e bunun _gerçek_ bir sabit olduğunu söylemek için [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) kullanıyoruz. Normalde, JavaScript'te `const x = {"a": 1}` belirttiğinizde, `x` içindeki değeri değiştirebilirsiniz, sadece ona atama yapamazsınız.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript güçlü bir şekilde türlendirilmiştir (strongly typed). `Greeter` sözleşmesinin farklı zincirlerde dağıtıldığı adresi belirtmek için bu tanımı kullanırız. Anahtar bir sayıdır (chainId) ve değer bir `AddressType`'dir (bir adres).
+TypeScript güçlü bir şekilde yazılmıştır (strongly typed). `Greeter` Sözleşmesinin farklı Zincirlerde dağıtıldığı Adresi belirtmek için bu tanımı kullanıyoruz. Anahtar bir sayıdır (chainId) ve değer bir `Address`'tir.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -358,7 +361,7 @@ const contractAddrs : AddressPerBlockchainType = {
 }
 ```
 
-[Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) üzerindeki sözleşmenin adresi.
+[Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) üzerindeki Sözleşmenin Adresi.
 
 ##### `Timer` bileşeni {#timer-component}
 
@@ -407,20 +410,20 @@ Son güncellemeden bu yana geçen saniye sayısını hesaplayın ve döndürün.
 const Greeter = () => {
 ```
 
-Son olarak, bileşeni tanımlamaya geçiyoruz.
+Son olarak, bileşeni tanımlamaya başlıyoruz.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-[Wagmi](https://wagmi.sh/) sayesinde kullandığımız zincir ve hesap hakkında bilgiler. Bu bir kanca (`use...`) olduğu için, bu bilgi her değiştiğinde bileşen yeniden işlenir.
+[Wagmi](https://wagmi.sh/) sayesinde kullandığımız Zincir ve Hesap hakkındaki bilgiler ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) ve [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Bu bir kanca (`use...`) olduğu için, bu bilgiler her değiştiğinde bileşen yeniden işlenir.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Zincir bilgimiz yoksa veya bu sözleşmenin olmadığı bir zincirdeysek `undefined` olan Greeter sözleşmesinin adresi.
+Greeter Sözleşmesinin Adresi, eğer o Sözleşmenin olmadığı bir Zincirdeysek `undefined` olur.
 
 ```tsx
   const readResults = useReadContract({
@@ -430,7 +433,7 @@ Zincir bilgimiz yoksa veya bu sözleşmenin olmadığı bir zincirdeysek `undefi
   })
 ```
 
-[`useReadContract` kancası](https://wagmi.sh/react/api/hooks/useReadContract), [sözleşmenin](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) `greet` işlevini çağırır.
+[`useReadContract` kancası](https://wagmi.sh/react/api/hooks/useReadContract), [Sözleşmenin](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract) `greet` işlevini çağırır.
 
 ```tsx
   const [ currentGreeting, setCurrentGreeting ] = 
@@ -451,14 +454,14 @@ Bu durumda, kullanıcının ayarlamak istediği yeni selamlama için bir durum d
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Birden fazla kullanıcı aynı sözleşmeyi aynı anda kullanıyorsa, birbirlerinin selamlamalarının üzerine yazabilirler. Bu, kullanıcılara uygulama arızalıymış gibi görünecektir. Uygulama selamlamayı en son kimin ayarladığını gösterirse, kullanıcı bunun başka biri olduğunu ve uygulamanın doğru çalıştığını bilecektir.
+Birden fazla kullanıcı aynı anda aynı Sözleşmeyi kullanıyorsa, birbirlerinin selamlamalarının üzerine yazabilirler. Bu, kullanıcılara uygulamanın arızalı olduğu izlenimini verebilir. Uygulama selamlamayı en son kimin ayarladığını gösterirse, kullanıcı bunun başka biri olduğunu ve uygulamanın doğru çalıştığını bilecektir.
 
 ```tsx
   const [ status, setStatus ] = useState("")
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-Kullanıcılar eylemlerinin anında bir etkiye sahip olduğunu görmeyi severler. Ancak, bir blokzincirde durum böyle değildir. Bu durum değişkenleri, en azından kullanıcılara bir şeyler göstermemizi sağlar, böylece eylemlerinin devam ettiğini bilirler.
+Kullanıcılar eylemlerinin anında bir etkiye sahip olduğunu görmek isterler. Ancak, bir Blokzincirde durum böyle değildir. Bu durum değişkenleri, kullanıcılara en azından bir şeyler göstermemizi sağlar, böylece eylemlerinin devam ettiğini bilirler.
 
 ```tsx
   useEffect(() => {
@@ -469,7 +472,7 @@ Kullanıcılar eylemlerinin anında bir etkiye sahip olduğunu görmeyi severler
   }, [readResults.data])
 ```
 
-Yukarıdaki `readResults` veriyi değiştirirse ve yanlış (false) bir değere (örneğin `undefined`) ayarlanmamışsa, mevcut selamlamayı blokzincirden okunanla güncelleyin. Ayrıca durumu da güncelleyin.
+Yukarıdaki `readResults` veriyi değiştirirse ve yanlış (false) bir değere (örneğin `undefined`) ayarlanmamışsa, mevcut selamlamayı Blokzincirden okunanla güncelleyin. Ayrıca durumu da güncelleyin.
 
 ```tsx
   useWatchContractEvent({
@@ -485,19 +488,21 @@ Yukarıdaki `readResults` veriyi değiştirirse ve yanlış (false) bir değere 
     enabled: !!greeterAddr,
 ```
 
-`!!<value>`, değer `false` ise veya `undefined`, `0` veya boş bir dize gibi yanlış (false) olarak değerlendirilen bir değerse, ifadenin genel olarak `false` olduğu anlamına gelir. Diğer herhangi bir değer için `true` olur. Bu, değerleri boolean'lara dönüştürmenin bir yoludur, çünkü `greeterAddr` yoksa olayları dinlemek istemeyiz.
+`!!<value>`, değer `false` ise veya `undefined`, `0` veya boş bir dize gibi yanlış (false) olarak değerlendirilen bir değerse, ifadenin genel olarak `false` olduğu anlamına gelir. Diğer herhangi bir değer için `true` olur. Değerleri boolean'lara dönüştürmenin bir yoludur, çünkü `greeterAddr` yoksa olayları dinlemek istemeyiz.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-Günlükleri (log) gördüğümüzde (ki bu yeni bir olay gördüğümüzde olur), bu selamlamanın değiştirildiği anlamına gelir. Bu durumda, `currentGreeting` ve `lastSetterAddress` değerlerini yeni değerlerle güncelleyebiliriz. Ayrıca, durum ekranını da güncellemek istiyoruz.
+Günlükleri gördüğümüzde (ki bu yeni bir olay gördüğümüzde olur), bu selamlamanın değiştirildiği anlamına gelir. Bu durumda, `currentGreeting` ve `lastSetterAddress` değerlerini yeni değerlerle güncelleyebiliriz. Ayrıca, durum ekranını da güncellemek istiyoruz.
+
+ABI `as const` olarak bildirildiği için, wagmi olay alanlarının türlerini bilir. Ayrıca bir Günlüğün bunları içermeyebileceğini de bilir, bu nedenle türleri `string | undefined` olur. `??` operatörü ([nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)), `undefined` değerini boş bir dizeyle değiştirir.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -509,20 +514,20 @@ Günlükleri (log) gördüğümüzde (ki bu yeni bir olay gördüğümüzde olur
 Durumu güncellediğimizde iki şey yapmak istiyoruz:
 
 1. Durum dizesini güncellemek (`status`)
-2. Son durum güncelleme zamanını (`statusTime`) şimdi olarak güncellemek.
+2. Son durum güncelleme zamanını (`statusTime`) şimdiye güncellemek.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Bu, yeni selamlama giriş alanındaki değişiklikler için olay işleyicisidir (event handler). `evt` parametresinin türünü belirtebilirdik, ancak TypeScript türü isteğe bağlı bir dildir. Bu işlev yalnızca bir kez, bir HTML olay işleyicisinde çağrıldığı için bunun gerekli olduğunu düşünmüyorum.
+Bu, yeni selamlama giriş alanındaki değişiklikler için olay işleyicisidir. `evt` parametresi, bir `<input>` öğesinden gelen bir [değişiklik olayıdır](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable). Projenin `tsconfig.json` dosyası katı modu (strict mode) etkinleştirir, bu nedenle TypeScript türü belirtmemizi gerektirir.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-Bir sözleşmeye yazma işlevi. [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts) ile benzerdir, ancak daha iyi durum güncellemeleri sağlar.
+[`useWriteContract` kancasından](https://wagmi.sh/react/api/hooks/useWriteContract) bir Sözleşmeye yazma işlevi. `writeContract`'dan farklı olarak, `writeContractAsync` bir söz (promise) döndürür, böylece onu `await` yapabilir ve işlem gönderildiğinde durumu güncelleyebiliriz. (Wagmi 3'te aynı işlev `mutateAsync` olarak da mevcuttur.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -534,23 +539,23 @@ Bir sözleşmeye yazma işlevi. [`writeContracts`](https://wagmi.sh/core/api/act
   })
 ```
 
-İstemci perspektifinden bir blokzincir işlemi gönderme süreci şöyledir:
+İstemci perspektifinden bir Blokzincir işlemi gönderme süreci şöyledir:
 
-1. [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas) kullanarak işlemi blokzincirdeki bir düğüme gönderin.
+1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas) kullanarak işlemi Blokzincirdeki bir Düğüme gönderin.
 2. Düğümden bir yanıt bekleyin.
-3. Yanıt alındığında, kullanıcıdan işlemi cüzdan aracılığıyla imzalamasını isteyin. Bu adım, düğüm yanıtı alındıktan sonra gerçekleşmek _zorundadır_ çünkü kullanıcıya imzalamadan önce işlemin gaz maliyeti gösterilir.
+3. Yanıt alındığında, kullanıcıdan işlemi Cüzdan aracılığıyla imzalamasını isteyin. Bu adım, Düğüm yanıtı alındıktan sonra gerçekleşmek _zorundadır_ çünkü kullanıcıya imzalamadan önce işlemin Gaz maliyeti gösterilir.
 4. Kullanıcının onaylamasını bekleyin.
-5. İşlemi bu kez [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction) kullanarak tekrar gönderin.
+5. İşlemi bu kez [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction) kullanarak tekrar gönderin.
 
-Adım 2'nin algılanabilir bir zaman alması muhtemeldir, bu süre zarfında kullanıcılar komutlarının kullanıcı arayüzü tarafından alınıp alınmadığını ve neden henüz işlemi imzalamalarının istenmediğini merak edebilirler. Bu, zayıf bir kullanıcı deneyimi (UX) yaratır.
+2. adımın algılanabilir bir zaman alması muhtemeldir, bu süre zarfında kullanıcılar komutlarının kullanıcı arayüzü tarafından alınıp alınmadığını ve neden henüz işlemi imzalamalarının istenmediğini merak edebilirler. Bu, kötü bir kullanıcı deneyimi (UX) yaratır.
 
-Çözümlerden biri, bir parametre her değiştiğinde `eth_estimateGas` göndermektir. Ardından, kullanıcı işlemi gerçekten göndermek istediğinde (bu durumda **Update greeting** düğmesine basarak), gaz maliyeti bilinir ve kullanıcı cüzdan sayfasını hemen görebilir.
+Çözümlerden biri, bir parametre her değiştiğinde `eth_estimateGas` göndermektir. Ardından, kullanıcı işlemi gerçekten göndermek istediğinde (bu durumda **Update greeting** düğmesine basarak), Gaz maliyeti bilinir ve kullanıcı Cüzdan sayfasını hemen görebilir.
 
 ```tsx
   return (
 ```
 
-Artık nihayet döndürülecek asıl HTML'i oluşturabiliriz.
+Şimdi nihayet döndürülecek gerçek HTML'yi oluşturabiliriz.
 
 ```tsx
     <>
@@ -568,7 +573,7 @@ Mevcut selamlamayı gösterin.
       )}
 ```
 
-Selamlamayı en son kimin ayarladığını biliyorsak, bu bilgiyi görüntüleyin. `Greeter` bu bilginin kaydını tutmaz ve `SetGreeting` olayları için geriye dönüp bakmak istemiyoruz, bu yüzden bunu yalnızca biz çalışırken selamlama değiştirildiğinde alırız.
+Selamlamayı en son kimin ayarladığını biliyorsak, bu bilgiyi görüntüleyin. `Greeter` bu bilgiyi takip etmez ve `SetGreeting` olayları için geriye bakmak istemiyoruz, bu nedenle bunu yalnızca biz çalışırken selamlama değiştirildiğinde alırız.
 
 ```tsx
       <hr />      
@@ -579,10 +584,10 @@ Selamlamayı en son kimin ayarladığını biliyorsak, bu bilgiyi görüntüleyi
       <br />
 ```
 
-Bu, kullanıcının yeni bir selamlama ayarlayabileceği giriş metni alanıdır. Kullanıcı her tuşa bastığında, `setNewGreeting` öğesini çağıran `greetingChange` öğesini çağırırız. `setNewGreeting`, `useState` öğesinden geldiği için `Greeter` bileşeninin yeniden işlenmesine neden olur. Bu şu anlama gelir:
+Bu, kullanıcının yeni bir selamlama ayarlayabileceği giriş metni alanıdır. Kullanıcı bir tuşa her bastığında, `setNewGreeting` işlevini çağıran `greetingChange` işlevini çağırırız. `setNewGreeting`, `useState`'den geldiği için `Greeter` bileşeninin yeniden işlenmesine neden olur. Bu şu anlama gelir:
 
 - Yeni selamlamanın değerini korumak için `value` belirtmemiz gerekir, aksi takdirde varsayılan olan boş dizeye geri döner.
-- `simulation` ayrıca `newGreeting` her değiştiğinde güncellenir, bu da doğru selamlama ile bir simülasyon alacağımız anlamına gelir. Bu önemli olabilir çünkü gaz maliyeti, dizenin uzunluğuna bağlı olan çağrı verisinin boyutuna bağlıdır.
+- `simulation` ayrıca `newGreeting` her değiştiğinde güncellenir, bu da doğru selamlama ile bir simülasyon alacağımız anlamına gelir. Bu önemli olabilir çünkü Gaz maliyeti, dizenin uzunluğuna bağlı olan çağrı verisinin boyutuna bağlıdır.
 
 ```tsx
       <button disabled={!simulation.data}
@@ -595,10 +600,10 @@ Düğmeyi yalnızca işlemi göndermek için ihtiyacımız olan bilgiye sahip ol
           updateStatus("Please confirm in wallet...")
 ```
 
-Durumu güncelleyin. Bu noktada, kullanıcının cüzdanda onaylaması gerekir.
+Durumu güncelleyin. Bu noktada, kullanıcının Cüzdanda onaylaması gerekir.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ Durumu güncelleyin. Bu noktada, kullanıcının cüzdanda onaylaması gerekir.
 
 ```
 
-`writeContractAsync` yalnızca işlem gerçekten gönderildikten sonra döner. Bu, kullanıcıya işlemin blokzincire dahil edilmek üzere ne kadar süredir beklediğini göstermemizi sağlar.
+Düğme yalnızca `simulation.data` mevcut olduğunda etkinleştirilir, ancak TypeScript bunu bilemez. Ünlem işareti TypeScript'e `simulation.data`'in burada tanımlandığını söyler.
+
+`writeContractAsync` yalnızca işlem gerçekten gönderildikten sonra döner. Bu, kullanıcıya işlemin Blokzincire dahil edilmek üzere ne kadar süredir beklediğini göstermemizi sağlar.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -627,10 +634,10 @@ Bileşeni dışa aktarın.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Son olarak, wagmi ile ilgili çeşitli tanımlar `src/wagmi.ts` içindedir. Burada her şeyi açıklamayacağım, çünkü bunların çoğu değiştirmeniz gerekmeyecek şablon kodlardır.
+Son olarak, wagmi ile ilgili çeşitli tanımlar `src/wagmi.ts` içindedir. Burada her şeyi açıklamayacağım, çünkü çoğu değiştirmeniz gerekmeyecek standart (boilerplate) kodlardır.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -638,7 +645,7 @@ export const config = createConfig({
   chains: [sepolia],
 ```
 
-Wagmi yapılandırması, bu uygulama tarafından desteklenen zincirleri içerir. [Mevcut zincirlerin listesini](https://wagmi.sh/core/api/chains) görebilirsiniz.
+Wagmi yapılandırması, bu uygulama tarafından desteklenen Zincirleri içerir. [Mevcut Zincirlerin listesini](https://wagmi.sh/core/api/chains) görebilirsiniz.
 
 ```ts
   connectors: [
@@ -646,7 +653,7 @@ Wagmi yapılandırması, bu uygulama tarafından desteklenen zincirleri içerir.
   ],
 ```
 
-[Bu bağlayıcı](https://wagmi.sh/core/api/connectors/injected), tarayıcıda yüklü bir cüzdanla konuşmamızı sağlar.
+[Bu bağlayıcı](https://wagmi.sh/core/api/connectors/injected), tarayıcıda yüklü bir Cüzdan ile konuşmamızı sağlar.
 
 ```ts
   transports: {
@@ -661,9 +668,9 @@ Viem ile birlikte gelen varsayılan HTTP uç noktası yeterince iyidir. Farklı 
 })
 ```
 
-## Başka bir blokzincir ekleme {#add-blockchain}
+## Başka bir Blokzincir ekleme {#add-blockchain}
 
-Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-2/) var ve viem'in henüz desteklemediği bazılarını desteklemek isteyebilirsiniz. Bunu yapmak için `src/wagmi.ts` dosyasını değiştirirsiniz. Bu talimatlar [Optimism Sepolia'nın](https://chainlist.org/chain/11155420) nasıl ekleneceğini açıklar.
+Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-2/) var ve viem'in henüz desteklemediği bazılarını desteklemek isteyebilirsiniz. Bunu yapmak için `src/wagmi.ts` dosyasını değiştirirsiniz. Bu talimatlar [Optimism Sepolia](https://chainlist.org/chain/11155420)'nın nasıl ekleneceğini açıklamaktadır.
 
 1.  `src/wagmi.ts` dosyasını düzenleyin
 
@@ -673,7 +680,7 @@ Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-
           import { defineChain } from 'viem'
           ```
 
-    B. Ağ tanımını ekleyin. Optimism Sepolia için bunu yapmanıza aslında gerek yoktur, [zaten `viem` içindedir](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), ancak bu şekilde `viem` içinde olmayan bir blokzinciri nasıl ekleyeceğinizi öğrenirsiniz.
+    B. Ağ tanımını ekleyin. Optimism Sepolia için bunu yapmanıza gerçekten gerek yok, [zaten `viem` içinde var](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), ancak bu şekilde `viem` içinde olmayan bir Blokzinciri nasıl ekleyeceğinizi öğrenirsiniz.
 
           ```ts
           const optimismSepolia = defineChain({
@@ -696,7 +703,7 @@ Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-
           })
           ```
 
-    C. Yeni zinciri `createConfig` çağrısına ekleyin.
+    C. Yeni Zinciri `createConfig` çağrısına ekleyin.
 
           ```ts
           export const config = createConfig({
@@ -712,7 +719,7 @@ Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-
           })
           ```
 
-2.  Sepolia'ya otomatik geçişi yorum satırı yapmak için `src/App.tsx` dosyasını düzenleyin. Bir üretim sisteminde, muhtemelen desteklediğiniz blokzincirlerin her birine bağlantılar içeren düğmeler gösterirsiniz.
+2.  Sepolia'ya otomatik geçişi yorum satırı yapmak için `src/App.tsx` dosyasını düzenleyin. Bir üretim sisteminde, muhtemelen desteklediğiniz Blokzincirlerin her birine bağlantılar içeren düğmeler gösterirsiniz.
 
     ```ts
     /*
@@ -726,7 +733,7 @@ Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-
     */
     ```
 
-3.  Uygulamanın yeni ağdaki sözleşmelerinizin adresini bildiğinden emin olmak için `src/Greeter.tsx` dosyasını düzenleyin.
+3.  Uygulamanın yeni ağdaki Sözleşmelerinizin Adresini bildiğinden emin olmak için `src/Greeter.tsx` dosyasını düzenleyin.
 
     ```ts
     const contractAddrs: AddressPerBlockchainType = {
@@ -734,15 +741,15 @@ Bugünlerde pek çok [L2 ölçeklendirme çözümü](https://ethereum.org/layer-
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
 4.  Tarayıcınızda.
 
-    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true)'e gidin ve zinciri cüzdanınıza eklemek için tablonun sağ tarafındaki düğmelerden birine tıklayın.
+    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true)'e gidin ve Zinciri Cüzdanınıza eklemek için tablonun sağ tarafındaki düğmelerden birine tıklayın.
 
-    B. Uygulamada, blokzinciri değiştirmek için **Disconnect** (Bağlantıyı Kes) seçeneğine tıklayın ve ardından yeniden bağlanın. Bunu halletmenin daha güzel yolları vardır, ancak bunlar uygulama değişiklikleri gerektirir.
+    B. Uygulamada, Blokzinciri değiştirmek için **Disconnect** (Bağlantıyı Kes) seçeneğine tıklayın ve ardından yeniden bağlanın. Bunu halletmenin daha güzel yolları vardır, ancak bunlar uygulama değişiklikleri gerektirir.
 
 ## Sonuç {#conclusion}
 

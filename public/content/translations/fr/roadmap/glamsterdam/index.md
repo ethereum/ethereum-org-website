@@ -15,6 +15,8 @@ La mise à jour Glamsterdam n'est qu'une étape dans les objectifs de développe
 
 La prochaine mise à jour Glamsterdam [d'Ethereum](/) est conçue pour ouvrir la voie à la prochaine génération de mise à l'échelle. Glamsterdam tire son nom de la combinaison de « Amsterdam » (mise à jour de la couche d'exécution, nommée d'après un précédent lieu de Devconnect) et de « Gloas » (mise à jour de la couche de consensus, nommée d'après une étoile).
 
+Glamsterdam est en ligne sur le réseau de test Sepolia depuis le 6 octobre 2026. L'[annonce de la Fondation Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirme l'activation de Hoodi pour le **15 décembre 2026 à 19:12:24 UTC** (époque 143 616). La limite de gaz de bloc de Hoodi devrait passer à 200 millions à la même époque, correspondant à Sepolia. **L'activation sur le Réseau principal n'est pas encore programmée.** Suivez la [chronologie de Glamsterdam sur Forkcast](https://forkcast.org/upgrade/glamsterdam) pour suivre les progrès.
+
 Suite aux progrès réalisés lors de la mise à jour [Fusaka](/roadmap/fusaka/), Glamsterdam se concentre sur la mise à l'échelle de la couche 1 (L1) en réorganisant la façon dont le réseau traite les transactions et gère sa base de données croissante, mettant fondamentalement à jour la façon dont Ethereum crée et vérifie les blocs.
 
 Alors que Fusaka se concentrait sur des améliorations fondamentales, Glamsterdam fait avancer les objectifs « Mettre à l'échelle la L1 » et « Mettre à l'échelle les blobs » en inscrivant la séparation des tâches entre les différents participants du réseau, et en introduisant des moyens plus efficaces de gérer les données pour préparer [l'état](/glossary/#state) à une parallélisation à haut débit.
@@ -28,9 +30,7 @@ Ces améliorations garantissent qu'Ethereum reste rapide, abordable et décentra
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Remarque : Cet article met en évidence une sélection d'EIP prévues pour être incluses dans Glamsterdam. D'autres propositions prévues en cours de test sur les réseaux de test (devnets) incluent EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246 et EIP-8282. La portée est gelée mais peut encore changer avant le réseau principal, car la méta-EIP reste à l'état de brouillon. Pour les dernières mises à jour de statut, consultez la [mise à jour Glamsterdam sur Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-Si vous souhaitez ajouter une EIP qui est envisagée pour Glamsterdam, mais qui n'a pas encore été ajoutée à cette page, [découvrez comment contribuer à ethereum.org ici](/contributing/).
+Cette page couvre une sélection de changements de Glamsterdam, y compris l'[augmentation prévue de la taille maximale des contrats (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954). Pour l'ensemble complet des changements prévus et des propositions de soutien, consultez la [méta EIP de Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773) et le [suivi des EIP de Forkcast](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -112,20 +112,18 @@ L'échange de liste d'accès au bloc (eth/71 ou EIP-8159) est le compagnon rése
 <EipTag upgrade="glamsterdam" id={8037} />
 
 - Garantit que les frais de création de nouveaux comptes ou de contrats intelligents reflètent avec précision la charge à long terme qu'ils imposent à la base de données d'Ethereum
-- Définit un **coût fixe par octet d'état (CPSB)** ciblant un taux de croissance sûr et prévisible de 120 Gio/an, garantissant que le matériel physique standard peut continuer à faire fonctionner le réseau
-- Sépare la comptabilité de ces frais spécifiques dans un nouveau réservoir, supprimant les anciennes limites de transaction et permettant aux développeurs de déployer des applications plus vastes et plus complexes
+- Établit un **coût par octet d'état (CPSB)** fixe à l'aide d'un modèle qui cible 120 Gio de croissance d'état par an à une limite de gaz de bloc de 150 millions et une utilisation attendue
+- Mesure la création d'état séparément de l'exécution dans une seule limite de gaz de transaction
 
 L'ajout de nouveaux comptes, jetons et [contrats intelligents](/glossary/#smart-contract) crée des données permanentes (connues sous le nom d'« état ») que chaque ordinateur exécutant le réseau doit stocker indéfiniment. Les frais actuels pour ajouter ou lire ces données sont incohérents et ne reflètent pas nécessairement la charge de stockage réelle à long terme qu'ils imposent au matériel du réseau.
 
 Certaines actions qui créent un état sur Ethereum, comme la création de nouveaux comptes ou le déploiement de grands contrats intelligents, ont été relativement peu coûteuses par rapport à l'espace de stockage permanent qu'elles occupent sur les nœuds du réseau, par exemple, le déploiement de contrat est nettement moins cher par octet que la création d'emplacements de stockage.
 
-Sans ajustement, la croissance de l'état d'Ethereum deviendrait insoutenable à mesure que le réseau évolue vers le plancher de limite de gaz de 200M permis par Glamsterdam (les développeurs testant actuellement à une limite de gaz de bloc de référence de 150M pour dériver une tarification précise de l'état).
+À mesure qu'Ethereum augmente la limite de gaz de bloc, une création d'état sous-évaluée pourrait faire croître la base de données plus rapidement que les opérateurs de nœuds ne peuvent suivre.
 
-**L'augmentation du coût en gaz de la création d'état (ou EIP-8037)** harmonise les coûts en les liant à la taille réelle des données créées, mettant à jour les frais afin qu'ils soient proportionnels à la quantité de données permanentes qu'une opération crée ou auxquelles elle accède.
+**L'augmentation du coût en gaz de la création d'état (EIP-8037)** fait en sorte que le coût de création de données permanentes reflète plus fidèlement la quantité de données ajoutée par une opération. L'objectif de croissance modélisé n'est pas un plafond de stockage ou une prédiction pour chaque limite de gaz. La limite de 200 millions annoncée pour Hoodi est un paramètre de réseau de test, pas un minimum du Réseau principal. Après avoir examiné comment la réévaluation affecte les contrats existants, les développeurs principaux ont décidé de procéder sans modifier les règles du protocole.
 
-L'EIP-8037 introduit également un modèle de réservoir pour gérer ces coûts de manière plus prévisible ; les frais de gaz d'état puisent d'abord dans le `state_gas_reservoir`, et le code d'opération `GAS` ne renvoie que le `gas_left`, empêchant les cadres d'exécution de mal calculer le gaz disponible. Pour soutenir cela, les tâches de fond essentielles reçoivent une allocation de carburant supplémentaire qui va directement dans cette réserve dédiée, garantissant que les opérations critiques du réseau n'échoueront pas simplement parce que le stockage de données permanentes nécessite plus de ressources.
-
-Avant l'EIP-8037, le travail de calcul (le traitement actif) et le stockage de données permanentes (l'enregistrement du contrat intelligent dans la base de données du réseau) partageaient la même limite de gaz. Le modèle de réservoir sépare la comptabilité : la limite de gaz pour le travail de calcul réel de la transaction (traitement) et pour le stockage de données à long terme (gaz d'état). La séparation des deux aide à empêcher que la taille même des données d'une application ne plafonne la limite de gaz ; tant que les développeurs fournissent suffisamment de fonds pour remplir le réservoir de stockage de données, ils peuvent déployer des contrats intelligents beaucoup plus vastes et plus complexes.
+Une transaction a toujours une seule limite de gaz. L'EIP-8037 comptabilise l'exécution et le nouvel état séparément : la création d'état puise d'abord dans une partie réservée du gaz de la transaction, tandis que l'exécution a son propre plafond. L'augmentation de la taille maximale des contrats provient de l'[EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), et non de la réserve de gaz.
 
 Tarifer le stockage de données de manière plus précise et prévisible aidera Ethereum à augmenter en toute sécurité sa vitesse et sa capacité sans engorger la base de données. Cette durabilité permettra aux opérateurs de nœuds de continuer à utiliser du matériel (relativement) abordable pour les années à venir, gardant le staking à domicile accessible pour maintenir la décentralisation du réseau.
 
@@ -283,7 +281,7 @@ Pour maintenir la synchronisation avec le réseau Ethereum après la mise à jou
 
 ### En tant que staker, que dois-je faire pour la mise à jour Glamsterdam ? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Comme pour chaque mise à jour du réseau, assurez-vous de mettre à jour vos clients vers les dernières versions marquées avec la prise en charge de Glamsterdam. Suivez les mises à jour dans la liste de diffusion et les [annonces de protocole sur le blog de l'EF](https://blog.ethereum.org/category/protocol) pour être informé des versions.
+Si vous faites du staking sur Hoodi, mettez à jour vos clients d'exécution et de consensus avant l'activation. Utilisez les [versions compatibles avec Hoodi et les conseils aux opérateurs](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Cette annonce concernant le réseau de test ne nécessite aucune action de la part des stakers du Réseau principal. Suivez les [annonces de protocole sur le blog de la Fondation Ethereum](https://blog.ethereum.org/category/protocol) pour l'annonce distincte concernant le Réseau principal.
 
 Pour valider votre configuration avant que Glamsterdam ne soit activé sur le réseau principal, vous pouvez exécuter un validateur sur les réseaux de test. Les forks de réseau de test sont également annoncés dans la liste de diffusion et le blog.
 
@@ -299,16 +297,18 @@ Pas directement. Sous le [gaz de transaction intrinsèque basé sur les ressourc
 
 ### Y aura-t-il des changements à mes contrats intelligents existants après Glamsterdam ? {#will-my-smart-contracts-change}
 
-Les contrats existants continueront de fonctionner normalement après Glamsterdam. Les développeurs obtiendront probablement plusieurs nouveaux outils et devraient revoir leur utilisation du gaz :
+Glamsterdam modifie les coûts en gaz pour certaines opérations. Les contrats et les outils qui s'appuient sur des allocations de gaz fixes, des limites codées en dur ou des hypothèses sur le gaz restant peuvent nécessiter des modifications. Testez les chemins critiques et l'estimation du gaz sur Sepolia ou sur Hoodi après l'activation. Le [guide d'impact de la réévaluation de Glamsterdam](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) explique ce qu'il faut vérifier.
 
-- L'augmentation de la taille maximale du contrat (ou EIP-7954) permet aux développeurs de déployer des applications plus volumineuses, faisant passer la limite de taille maximale du contrat d'environ 24 Kio à 64 Kio.
+La mise à jour comprend également des changements pour les développeurs de contrats :
+
+- L'[EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) augmente la taille maximale du code de contrat déployé de 24 Kio à 64 Kio.
 - Le prédéploiement d'usine déterministe (ou EIP-7997) introduit un contrat d'usine universel et intégré. Il permet aux développeurs de déployer leurs applications et leurs portefeuilles de contrats intelligents à la même adresse exacte sur toutes les chaînes EVM participantes.
 - Si votre application s'appuie sur un traçage complexe pour trouver les transferts d'ETH, les transferts et destructions d'ETH émettent un journal (ou EIP-7708) vous permettra de passer à l'utilisation de journaux pour une comptabilité plus simple et plus fiable.
 - L'augmentation du coût en gaz de la création d'état (ou EIP-8037) et la mise à jour du coût en gaz de l'accès à l'état (ou EIP-8038) introduisent de nouveaux modèles de durabilité qui modifieront certains coûts de déploiement de contrat, car la création de nouveaux comptes ou d'un stockage permanent aura de nouveaux frais fixes standardisés basés sur la taille des données créées.
 
 ### Comment Glamsterdam affectera-t-elle le stockage des nœuds et les exigences matérielles ? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Plusieurs EIP envisagées pour Glamsterdam s'attaquent au gouffre de performance de la croissance de l'état :
+Les changements prévus de Glamsterdam traitent de la croissance de l'état et facilitent la gestion de blocs plus volumineux par les nœuds :
 
-- L'augmentation du coût en gaz de la création d'état (ou EIP-8037) introduit un cadre à coût fixe (CPSB) pour cibler un taux de croissance de la base de données d'état de 120 Gio/an, garantissant que le matériel physique standard peut continuer à faire fonctionner le réseau efficacement.
+- L'[EIP-8037](#state-creation-gas-cost-increase) augmente le coût d'ajout de données permanentes. Sa tarification est modélisée sur 120 Gio de croissance d'état par an à une limite de gaz de bloc de 150 millions et une utilisation attendue ; la croissance réelle dépend de la limite de gaz et de l'activité du réseau.
 - Les listes partielles de reçus de bloc eth/70 (ou EIP-7975) permettent aux nœuds de demander des reçus de bloc paginés, ce qui divise les listes de reçus de bloc lourdes en données en morceaux plus petits pour éviter les plantages et les problèmes de synchronisation à mesure qu'Ethereum se met à l'échelle.

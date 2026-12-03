@@ -15,6 +15,8 @@ Bản nâng cấp Glamsterdam chỉ là một bước duy nhất trong các mụ
 
 Bản nâng cấp Glamsterdam sắp tới của [Ethereum](/) được thiết kế để dọn đường cho thế hệ mở rộng quy mô tiếp theo. Glamsterdam được đặt tên từ sự kết hợp giữa "Amsterdam" (bản nâng cấp lớp thực thi, được đặt theo tên một địa điểm tổ chức Devconnect trước đây) và "Gloas" (bản nâng cấp lớp đồng thuận, được đặt theo tên một ngôi sao).
 
+Glamsterdam đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026. [Thông báo của Tổ chức Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) xác nhận sự kích hoạt Hoodi vào **ngày 15 tháng 12 năm 2026 lúc 19:12:24 UTC** (kỷ nguyên 143.616). Giới hạn gas khối của Hoodi dự kiến sẽ tăng lên 200 triệu tại cùng kỷ nguyên, khớp với Sepolia. **Sự kích hoạt Mạng chính vẫn chưa được lên lịch.** Theo dõi [dòng thời gian của Glamsterdam trên Forkcast](https://forkcast.org/upgrade/glamsterdam) để biết tiến độ.
+
 Tiếp nối tiến bộ đạt được trong bản nâng cấp [Fusaka](/roadmap/fusaka/), Glamsterdam tập trung vào việc mở rộng quy mô lớp 1 (L1) bằng cách tổ chức lại cách mạng lưới xử lý các giao dịch và quản lý cơ sở dữ liệu đang phát triển của nó, cập nhật cơ bản cách Ethereum tạo và xác thực các khối.
 
 Trong khi Fusaka tập trung vào các tinh chỉnh nền tảng, Glamsterdam thúc đẩy các mục tiêu "Mở rộng quy mô lớp 1 (L1)" và "Mở rộng quy mô Blob" bằng cách đưa vào giao thức sự phân chia nhiệm vụ giữa các thành viên tham gia mạng lưới khác nhau, và giới thiệu các cách hiệu quả hơn để xử lý dữ liệu nhằm chuẩn bị [trạng thái](/glossary/#state) cho việc song song hóa thông lượng cao.
@@ -28,9 +30,7 @@ Những cải tiến này đảm bảo Ethereum vẫn nhanh chóng, giá cả ph
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Lưu ý: Bài viết này nêu bật một số Đề xuất Cải tiến Ethereum (EIP) được lên lịch đưa vào Glamsterdam. Các đề xuất bổ sung đã được lên lịch đang được thử nghiệm trên devnet bao gồm EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246 và EIP-8282. Phạm vi đã được chốt nhưng vẫn có thể thay đổi trước khi lên mạng chính, vì meta EIP vẫn đang ở dạng bản nháp. Để biết các cập nhật trạng thái mới nhất, hãy xem [bản nâng cấp Glamsterdam trên Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-Nếu bạn muốn thêm một EIP đang được xem xét cho Glamsterdam nhưng chưa được thêm vào trang này, [hãy tìm hiểu cách đóng góp cho ethereum.org tại đây](/contributing/).
+Trang này đề cập đến các thay đổi được chọn lọc của Glamsterdam, bao gồm [việc tăng kích thước hợp đồng tối đa (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954) theo lịch trình. Để xem toàn bộ các thay đổi theo lịch trình và các đề xuất hỗ trợ, hãy xem [EIP meta của Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773) và [trình theo dõi EIP của Forkcast](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -112,20 +112,18 @@ Khi mạng lưới Ethereum phát triển nhanh hơn, điều quan trọng là p
 <EipTag upgrade="glamsterdam" id={8037} />
 
 - Đảm bảo rằng phí để tạo tài khoản mới hoặc hợp đồng thông minh phản ánh chính xác gánh nặng dài hạn mà chúng đặt lên cơ sở dữ liệu của Ethereum
-- Đặt một **chi phí cố định cho mỗi byte trạng thái (CPSB)** nhắm mục tiêu tốc độ tăng trưởng an toàn và có thể dự đoán được là 120 GiB/năm, đảm bảo phần cứng vật lý tiêu chuẩn có thể tiếp tục chạy mạng lưới
-- Tách biệt việc hạch toán cho các khoản phí cụ thể này sang một kho chứa mới, loại bỏ các giới hạn giao dịch cũ và cho phép các nhà phát triển triển khai các ứng dụng lớn hơn, phức tạp hơn
+- Đặt một **chi phí cố định trên mỗi byte trạng thái (CPSB)** sử dụng một mô hình nhắm mục tiêu tăng trưởng trạng thái 120 GiB mỗi năm ở giới hạn gas khối 150 triệu và mức sử dụng dự kiến
+- Đo lường việc tạo trạng thái tách biệt với việc thực thi trong một giới hạn gas giao dịch duy nhất
 
 Việc thêm tài khoản, token và [hợp đồng thông minh](/glossary/#smart-contract) mới tạo ra dữ liệu vĩnh viễn (được gọi là "trạng thái") mà mọi máy tính chạy mạng lưới phải lưu trữ vô thời hạn. Các khoản phí hiện tại để thêm hoặc đọc dữ liệu này không nhất quán và không nhất thiết phản ánh gánh nặng lưu trữ thực tế, dài hạn mà chúng đặt lên phần cứng của mạng lưới.
 
 Một số hành động tạo trạng thái trên Ethereum, như tạo tài khoản mới hoặc triển khai các hợp đồng thông minh lớn, có chi phí tương đối thấp so với không gian lưu trữ vĩnh viễn mà chúng chiếm trên các nút của mạng lưới, ví dụ: việc triển khai hợp đồng rẻ hơn đáng kể trên mỗi byte so với việc tạo các khe lưu trữ.
 
-Nếu không có sự điều chỉnh, sự tăng trưởng trạng thái của Ethereum sẽ trở nên không bền vững khi mạng lưới mở rộng quy mô hướng tới mức sàn giới hạn gas 200 triệu được kích hoạt bởi Glamsterdam (với các nhà phát triển hiện đang thử nghiệm ở giới hạn gas khối tham chiếu 150 triệu để đưa ra mức giá trạng thái chính xác).
+Khi Ethereum tăng giới hạn gas khối, việc tạo trạng thái bị định giá thấp có thể khiến cơ sở dữ liệu phát triển nhanh hơn mức mà các nhà điều hành nút có thể theo kịp.
 
-**Tăng chi phí gas tạo trạng thái (hoặc EIP-8037)** hài hòa các chi phí bằng cách gắn chúng với kích thước thực tế của dữ liệu đang được tạo, cập nhật các khoản phí để chúng tỷ lệ thuận với lượng dữ liệu vĩnh viễn mà một hoạt động tạo ra hoặc truy cập.
+**Tăng chi phí gas tạo trạng thái (EIP-8037)** làm cho chi phí tạo dữ liệu vĩnh viễn phản ánh chặt chẽ hơn lượng dữ liệu mà một hoạt động thêm vào. Mục tiêu tăng trưởng được mô hình hóa không phải là giới hạn lưu trữ hay dự đoán cho mọi giới hạn gas. Giới hạn 200 triệu được thông báo cho Hoodi là một cài đặt mạng thử nghiệm, không phải là mức tối thiểu của Mạng chính. Sau khi xem xét cách việc định giá lại ảnh hưởng đến các hợp đồng hiện có, các nhà phát triển cốt lõi đã quyết định tiến hành mà không thay đổi các quy tắc giao thức.
 
-EIP-8037 cũng giới thiệu một mô hình kho chứa để quản lý các chi phí này một cách dễ dự đoán hơn; các khoản phí gas trạng thái sẽ được rút từ `state_gas_reservoir` trước tiên, và mã lệnh `GAS` chỉ trả về `gas_left`, ngăn chặn các khung thực thi tính toán sai lượng gas có sẵn. Để hỗ trợ điều này, các tác vụ nền thiết yếu được cấp thêm một hạn mức nhiên liệu đi thẳng vào kho dự trữ chuyên dụng này, đảm bảo các hoạt động mạng lưới quan trọng sẽ không thất bại chỉ vì việc lưu trữ dữ liệu vĩnh viễn đòi hỏi nhiều tài nguyên hơn.
-
-Trước EIP-8037, cả công việc tính toán (xử lý tích cực) và lưu trữ dữ liệu vĩnh viễn (lưu hợp đồng thông minh vào cơ sở dữ liệu của mạng lưới) đều chia sẻ cùng một giới hạn gas. Mô hình kho chứa phân chia việc hạch toán: giới hạn gas cho công việc tính toán thực tế của giao dịch (xử lý) và cho việc lưu trữ dữ liệu dài hạn (gas trạng thái). Việc tách biệt hai yếu tố này giúp ngăn chặn kích thước khổng lồ của dữ liệu ứng dụng làm cạn kiệt giới hạn gas; miễn là các nhà phát triển cung cấp đủ tiền để lấp đầy kho chứa cho việc lưu trữ dữ liệu, họ có thể triển khai các hợp đồng thông minh lớn hơn và phức tạp hơn nhiều.
+Một giao dịch vẫn có một giới hạn gas. EIP-8037 tính toán việc thực thi và trạng thái mới một cách riêng biệt: việc tạo trạng thái trước tiên sẽ rút từ một phần gas dự trữ của giao dịch, trong khi việc thực thi có giới hạn riêng của nó. Việc tăng kích thước hợp đồng tối đa đến từ [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), không phải từ khoản dự trữ gas.
 
 Việc định giá lưu trữ dữ liệu chính xác và dễ dự đoán hơn sẽ giúp Ethereum tăng tốc độ và dung lượng một cách an toàn mà không làm phình to cơ sở dữ liệu. Tính bền vững này sẽ cho phép các nhà điều hành nút tiếp tục sử dụng phần cứng (tương đối) phải chăng trong nhiều năm tới, giữ cho việc đặt cọc tại nhà có thể tiếp cận được nhằm duy trì sự phi tập trung của mạng lưới.
 
@@ -283,7 +281,7 @@ Tất cả các máy khách Ethereum chính sẽ phát hành các phiên bản h
 
 ### Là một người đặt cọc, tôi cần làm gì cho bản nâng cấp Glamsterdam? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Như với mọi bản nâng cấp mạng lưới, hãy đảm bảo cập nhật máy khách của bạn lên các phiên bản mới nhất được đánh dấu có hỗ trợ Glamsterdam. Theo dõi các bản cập nhật trong danh sách gửi thư và [Thông báo Giao thức trên Blog EF](https://blog.ethereum.org/category/protocol) để được thông báo về các bản phát hành.
+Nếu bạn đặt cọc trên Hoodi, hãy cập nhật cả máy khách thực thi và máy khách đồng thuận của bạn trước sự kích hoạt. Sử dụng [các bản phát hành tương thích với Hoodi và hướng dẫn dành cho nhà điều hành](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Thông báo mạng thử nghiệm này không yêu cầu hành động nào từ những người đặt cọc trên Mạng chính. Theo dõi [Các thông báo giao thức trên Blog của EF](https://blog.ethereum.org/category/protocol) để biết thông báo riêng biệt về Mạng chính.
 
 Để xác thực thiết lập của bạn trước khi Glamsterdam được kích hoạt trên Mạng chính, bạn có thể chạy một trình xác thực trên các mạng thử nghiệm. Các phân nhánh mạng thử nghiệm cũng được thông báo trong danh sách gửi thư và blog.
 
@@ -299,16 +297,18 @@ Về lâu dài, Glamsterdam giới thiệu Danh sách truy cập cấp độ kh�
 
 ### Sẽ có bất kỳ thay đổi nào đối với các hợp đồng thông minh hiện tại của tôi sau Glamsterdam không? {#will-my-smart-contracts-change}
 
-Các hợp đồng hiện tại sẽ tiếp tục hoạt động bình thường sau Glamsterdam. Các nhà phát triển có thể sẽ nhận được một số công cụ mới và nên xem xét việc sử dụng gas của họ:
+Glamsterdam thay đổi chi phí gas cho một số hoạt động. Các hợp đồng và công cụ dựa trên các khoản trợ cấp gas cố định, các giới hạn được mã hóa cứng hoặc các giả định về lượng gas còn lại có thể cần thay đổi. Hãy kiểm tra các đường dẫn quan trọng và ước tính gas trên Sepolia hoặc trên Hoodi sau sự kích hoạt. [Hướng dẫn về tác động của việc định giá lại Glamsterdam](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) giải thích những gì cần kiểm tra.
 
-- Tăng kích thước hợp đồng tối đa (hoặc EIP-7954) cho phép các nhà phát triển triển khai các ứng dụng lớn hơn, nâng giới hạn kích thước hợp đồng tối đa từ khoảng 24KiB lên 64KiB.
+Bản nâng cấp cũng bao gồm các thay đổi dành cho các nhà phát triển hợp đồng:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) tăng kích thước mã hợp đồng được triển khai tối đa từ 24 KiB lên 64 KiB.
 - Triển khai trước nhà máy xác định (hoặc EIP-7997) giới thiệu một hợp đồng nhà máy phổ quát, được tích hợp sẵn. Nó cho phép các nhà phát triển triển khai các ứng dụng và ví hợp đồng thông minh của họ đến cùng một địa chỉ chính xác trên tất cả các chuỗi EVM tham gia.
 - Nếu ứng dụng của bạn dựa vào việc theo dõi phức tạp để tìm các khoản chuyển ETH, Các khoản chuyển và đốt ETH phát ra một nhật ký (hoặc EIP-7708) sẽ cho phép bạn chuyển sang sử dụng nhật ký để hạch toán đơn giản và đáng tin cậy hơn.
 - Tăng chi phí gas tạo trạng thái (hoặc EIP-8037) và cập nhật chi phí gas truy cập trạng thái (hoặc EIP-8038) giới thiệu các mô hình bền vững mới sẽ thay đổi một số chi phí triển khai hợp đồng nhất định, vì việc tạo tài khoản mới hoặc lưu trữ vĩnh viễn sẽ có một khoản phí cố định được tiêu chuẩn hóa mới dựa trên kích thước của dữ liệu được tạo.
 
 ### Glamsterdam sẽ ảnh hưởng như thế nào đến yêu cầu lưu trữ và phần cứng của nút? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Nhiều EIP đang được xem xét cho Glamsterdam giải quyết vấn đề suy giảm hiệu suất của sự tăng trưởng trạng thái:
+Các thay đổi theo lịch trình của Glamsterdam giải quyết sự tăng trưởng trạng thái và giúp các nút xử lý các khối lớn hơn dễ dàng hơn:
 
-- Tăng chi phí gas tạo trạng thái (hoặc EIP-8037) giới thiệu một khuôn khổ chi phí cố định (CPSB) để nhắm mục tiêu tốc độ tăng trưởng cơ sở dữ liệu trạng thái là 120 GiB/năm, đảm bảo phần cứng vật lý tiêu chuẩn có thể tiếp tục chạy mạng lưới một cách hiệu quả.
+- [EIP-8037](#state-creation-gas-cost-increase) tăng chi phí thêm dữ liệu vĩnh viễn. Việc định giá của nó được mô hình hóa dựa trên mức tăng trưởng trạng thái 120 GiB mỗi năm ở giới hạn gas khối 150 triệu và mức sử dụng dự kiến; sự tăng trưởng thực tế phụ thuộc vào giới hạn gas và hoạt động của mạng lưới.
 - Danh sách biên lai khối một phần eth/70 (hoặc EIP-7975) cho phép các nút yêu cầu các biên lai khối được phân trang, giúp chia nhỏ các danh sách biên lai khối chứa nhiều dữ liệu thành các phần nhỏ hơn để ngăn chặn sự cố và đồng bộ hóa khi Ethereum mở rộng quy mô.

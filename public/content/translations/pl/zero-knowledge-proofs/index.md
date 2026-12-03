@@ -140,27 +140,29 @@ Jednak w przypadkach, gdy koordynator pozostaje uczciwy, MACI stanowi potężne 
 
 ## Jak działają dowody z wiedzą zerową? {#how-do-zero-knowledge-proofs-work}
 
-Dowód z wiedzą zerową pozwala udowodnić prawdziwość twierdzenia bez udostępniania jego treści lub ujawniania, w jaki sposób odkryłeś prawdę. Aby to było możliwe, protokoły z wiedzą zerową opierają się na algorytmach, które przyjmują pewne dane jako wejście i zwracają „prawda” lub „fałsz” jako wyjście.
+Dowód z wiedzą zerową pozwala udowodnić prawdziwość stwierdzenia bez udostępniania jego treści ani ujawniania, w jaki sposób odkryto prawdę. Aby to umożliwić, protokoły z wiedzą zerową opierają się na algorytmach, które przyjmują pewne dane jako wejście i zwracają „prawda” lub „fałsz” jako wyjście.
 
 Protokół z wiedzą zerową musi spełniać następujące kryteria:
 
-1. **Kompletność**: Jeśli dane wejściowe są prawidłowe, protokół z wiedzą zerową zawsze zwraca „prawda”. W związku z tym, jeśli podstawowe twierdzenie jest prawdziwe, a prover i weryfikator działają uczciwie, dowód może zostać zaakceptowany.
+1. **Kompletność**: Jeśli dane wejściowe są prawidłowe, protokół z wiedzą zerową zawsze zwraca „prawda”. Stąd, jeśli podstawowe stwierdzenie jest prawdziwe, a prover i weryfikator działają uczciwie, dowód może zostać zaakceptowany.
 
-2. **Solidność**: Jeśli dane wejściowe są nieprawidłowe, teoretycznie niemożliwe jest oszukanie protokołu z wiedzą zerową, aby zwrócił „prawda”. W związku z tym kłamiący prover nie może oszukać uczciwego weryfikatora, aby uwierzył, że nieprawidłowe twierdzenie jest ważne (z wyjątkiem niewielkiego marginesu prawdopodobieństwa).
+2. **Poprawność**: Jeśli dane wejściowe są nieprawidłowe, teoretycznie niemożliwe jest oszukanie protokołu z wiedzą zerową, aby zwrócił „prawda”. Stąd kłamiący prover nie może oszukać uczciwego weryfikatora, aby uwierzył, że nieprawidłowe stwierdzenie jest prawidłowe (z wyjątkiem znikomego marginesu prawdopodobieństwa).
 
-3. **Wiedza zerowa**: Weryfikator nie dowiaduje się niczego o twierdzeniu poza jego prawdziwością lub fałszywością (ma „zerową wiedzę” o twierdzeniu). Wymóg ten zapobiega również wyprowadzeniu przez weryfikatora oryginalnych danych wejściowych (treści twierdzenia) z dowodu.
+3. **Wiedza zerowa**: Weryfikator nie dowiaduje się niczego o stwierdzeniu poza jego prawdziwością lub fałszywością (ma „zerową wiedzę” na temat stwierdzenia). Wymóg ten zapobiega również wyprowadzeniu przez weryfikatora oryginalnych danych wejściowych (treści stwierdzenia) z dowodu.
 
 W podstawowej formie dowód z wiedzą zerową składa się z trzech elementów: **świadka**, **wyzwania** i **odpowiedzi**.
 
-- **Świadek**: Za pomocą dowodu z wiedzą zerową prover chce udowodnić znajomość pewnych ukrytych informacji. Tajna informacja jest „świadkiem” dowodu, a zakładana wiedza provera o świadku ustanawia zestaw pytań, na które może odpowiedzieć tylko strona znająca tę informację. W ten sposób prover rozpoczyna proces dowodzenia od losowego wybrania pytania, obliczenia odpowiedzi i wysłania jej do weryfikatora.
+- **Świadek**: Za pomocą dowodu z wiedzą zerową prover chce udowodnić znajomość pewnych ukrytych informacji. Tajna informacja jest „świadkiem” dowodu, a zakładana wiedza provera o świadku ustanawia zestaw pytań, na które może odpowiedzieć tylko strona znająca tę informację. W ten sposób prover rozpoczyna proces dowodzenia, losowo wybierając pytanie, obliczając odpowiedź i wysyłając ją do weryfikatora.
 
 - **Wyzwanie**: Weryfikator losowo wybiera inne pytanie z zestawu i prosi provera o odpowiedź.
 
-- **Odpowiedź**: Prover akceptuje pytanie, oblicza odpowiedź i zwraca ją weryfikatorowi. Odpowiedź provera pozwala weryfikatorowi sprawdzić, czy ten pierwszy naprawdę ma dostęp do świadka. Aby upewnić się, że prover nie zgaduje w ciemno i nie uzyskuje poprawnych odpowiedzi przez przypadek, weryfikator wybiera więcej pytań do zadania. Powtarzając tę interakcję wiele razy, możliwość sfałszowania przez provera wiedzy o świadku znacznie spada, dopóki weryfikator nie będzie usatysfakcjonowany.
+- **Odpowiedź**: Prover przyjmuje pytanie, oblicza odpowiedź i zwraca ją weryfikatorowi. Odpowiedź provera pozwala weryfikatorowi sprawdzić, czy prover naprawdę ma dostęp do świadka. Aby upewnić się, że prover nie zgaduje na ślepo i nie uzyskuje poprawnych odpowiedzi przez przypadek, weryfikator wybiera więcej pytań do zadania. Poprzez wielokrotne powtarzanie tej interakcji, prawdopodobieństwo sfałszowania przez provera wiedzy o świadku znacznie spada, aż weryfikator będzie usatysfakcjonowany.
 
-Powyższe opisuje strukturę „interaktywnego dowodu z wiedzą zerową”. Wczesne protokoły z wiedzą zerową wykorzystywały interaktywne dowodzenie, w którym weryfikacja ważności twierdzenia wymagała komunikacji w obie strony między proverami a weryfikatorami.
+Powyższy opis przedstawia strukturę „interaktywnego dowodu z wiedzą zerową”. Wczesne protokoły z wiedzą zerową wykorzystywały interaktywne dowodzenie, w którym weryfikacja prawdziwości stwierdzenia wymagała dwustronnej komunikacji między proverami a weryfikatorami.
 
-Dobrym przykładem ilustrującym działanie interaktywnych dowodów jest słynna [historia o jaskini Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) autorstwa Jean-Jacquesa Quisquatera. W tej historii Peggy (prover) chce udowodnić Victorowi (weryfikatorowi), że zna tajną frazę do otwarcia magicznych drzwi bez ujawniania tej frazy.
+Dobrym przykładem ilustrującym działanie dowodów interaktywnych jest słynna [historia o jaskini Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) autorstwa Jean-Jacquesa Quisquatera. W tej historii Peggy (prover) chce udowodnić Victorowi (weryfikatorowi), że zna tajne hasło do otwarcia magicznych drzwi, nie ujawniając go. Jaskinia ma kształt pierścienia z drzwiami na samym końcu. Peggy wchodzi z jednej lub drugiej strony, podczas gdy Victor czeka na zewnątrz, a następnie Victor woła, z której strony powinna wrócić. Jeśli zna hasło, zawsze może to zrobić; jeśli nie, ma tylko 50% szans w każdej rundzie, więc po wielu rundach Victor jest przekonany, nigdy nie słysząc hasła.
+
+<ZkProofGameDiagram />
 
 ### Nieinteraktywne dowody z wiedzą zerową {#non-interactive-zero-knowledge-proofs}
 

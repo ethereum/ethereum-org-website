@@ -1,5 +1,38 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 8.2/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026 and 7702 pages, changed lines only. verify-structure, MDX compile and character sweeps clean; numbers/dates/gas figures match English.
+
+**Fixed in this branch:**
+
+- web3 `metaTitle` left English (#132) -> `ویب۳ کیا ہے اور یہ کیوں اہم ہے؟` (`ویب۳` is the ETHGlossary form); DAO heading `غیر مرکزی` -> dev's `لامركزی`.
+- English dates/units left in spans: glamsterdam `October 6, 2026`, `December 15, 2026 at 19:12:24 UTC`, `200 million` x2, `150 million` x2; building 16/22/40/42/44/66/78 -> Urdu months and `ملین` (#123).
+- glamsterdam drift on unchanged sentences restored to dev: `Amsterdam`/`Gloas`/`Scale L1`/`Scale Blobs` LTR spans, `متوازی کاری`, `پھیلاؤ`/`پھیلائے`, `سستے ہارڈویئر` (the new `سستی ہارڈویئر` had the wrong gender), `مقاصد`.
+- building: ePBS `وضع کردہ` ("coined") -> `شامل شدہ`, matching the glamsterdam page.
+- 7702: the run retranslated the security section for one new link paragraph and regressed dev (`حفاظتی` for `سیکیورٹی` in 5 places, `Open Zeppelin's Reentrancy Guard` English link text, `ویری ایبل`, added `(frontrunner)`/`(Storage Collisions)`/`(Phishing)`/`(deployer)` glosses). Restored the file from dev and inserted only the new paragraph.
+
+**Open (warnings):**
+
+- web3 mixes native digits in `ویب۳` with Western digits in dates and `1 ملین`; building `لیئر ۱ (L1)` expansions remain on unchanged lines; `سٹوریج`/`اسٹوریج` split tree-wide (81 vs 63 files).
+- web3 `سرفنگ دی ویب` for "surfing the web"; `اسمارٹ کانٹریکٹس` link text on an unchanged line.
+
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 8.9/10
+Scope: `component-diagrams.json` (vending machine, rollup cost, web eras, ZK door game), `page-courses.json` (6 lines), zero-knowledge-proofs and smart-contracts, changed lines only. verify-structure, ICU/placeholder/tag parity against en (all 146 new keys), isolate balance, U+3002/U+2060/CJK sweeps and MDX compile clean.
+
+**Fixed in this branch:**
+
+- zero-knowledge-proofs criteria list: the run renamed dev's `کامل ہونا (Completeness)` / `مضبوطی (Soundness)` / `صفر علم (Zero-knowledge)` to `تکمیلیت` / `پختگی` / `صفر علم` and dropped the English glosses; the same page (`'مضبوطی'`, L191) and the new diagram used other forms. Restored dev's forms with glosses and aligned the diagram (`مکملیت`/`پختگی` -> `کامل ہونا`/`مضبوطی`).
+- `کوئسکوٹر` -> dev's `کوئسکیٹر` (Quisquater).
+
+**Open (warnings):**
+
+- `لیئر ۱ (L1)` expansions throughout the rollup-cost diagram and mixed native/Western digits (`۱ میں سے`, `ویب۳` glossary form) in the same file.
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): `[Sepolia](https://sepolia.dev/)` link text had been dropped to plain `Sepolia` in install step 1 (dev already lacked it); restored from English.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
 Scope: `page-courses.json` (new, 4668 keys), 30 other JSON namespaces, 63 md pages (incl. new 7702 guide, short-abi, ai-trading-agent, downsizing, grants, security), changed lines only. Scripted sweeps and gates as for ar (verify-structure, ICU, tags, isolates, MDX compile of all md): clean apart from the items below.
 

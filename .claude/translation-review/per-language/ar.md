@@ -1,5 +1,29 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 8.8/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026 and 7702 pages, changed lines only. verify-structure (only the pre-existing 7702 inline-code warnings), MDX compile, U+3002/U+2060/CJK/Cyrillic sweeps, numbers/dates/gas figures against English (Oct 6, Dec 15 19:12:24 UTC, epoch 143,616, 200M/150M, 120 GiB, 24 to 64 KiB) clean.
+
+**Fixed in this branch:**
+
+- web3 `metaTitle` left English (#132) -> `ما هو ويب 3 ولماذا هو مهم؟` (`ويب 3` is now the ETHGlossary form, English moved to lowercase `web3`).
+- English dates left in spans: glamsterdam:18 (`October 6, 2026`, `December 15, 2026 at 19:12:24 UTC`), building:66/78 and the older lines 16/22/40/42/44 -> Arabic months with LTR digit spans (#123).
+- glamsterdam:16 `"Amsterdam"`/`"Gloas"` transliterated (`أمستردام`/`غلواس`) where dev kept the Latin codenames -> Latin in LTR spans.
+
+**Open (warnings):**
+
+- glamsterdam `الكتل الثنائية للبيانات` vs glossary `كتل البيانات`; `المصمم` for "modeled growth target"; `تدقيقها` -> `التحقق منها` drift on an unchanged sentence; ePBS `المكرس` (building) vs `المدمج` (glamsterdam).
+- 7702: whole security section retranslated for one new link paragraph; result is cleaner than dev (Latin names, no added glosses) so kept, but `Safe`/`Alchemy`/`Ambire` lost their `dir="ltr"` spans.
+
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.2/10
+Scope: `component-diagrams.json` (vending machine, rollup cost, web eras, ZK door game), `page-courses.json` (6 lines), zero-knowledge-proofs and smart-contracts, changed lines only. verify-structure, ICU/placeholder/tag parity against en (all 146 new keys, full plural categories), isolate balance, stray-character sweeps and MDX compile clean. Glossary forms match (`مُثبِت`, `متحقق`, `شاهد`, `الكمال`/`السلامة` as dev, `تجميع`).
+
+**Fixed in this branch:** none needed.
+
+**Open (warnings):**
+
+- `الكود` (`vending-machine-definition-rules`) vs `رمز` for code elsewhere.
+- `L1`/`L2` expanded `طبقة 1 (L1)` in all rollup-cost values (glossary form, but heavy).
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
 Scope: `page-courses.json` (new, 4668 keys), 28 other JSON namespaces, 58 md pages (incl. new 7702 guide, grants, privacy, glamsterdam, security; many alt-only), changed lines only. Scripted: verify-structure (0 new errors; gasless-token/maxeb heading counts and composability `/dao/` are pre-existing), ICU parse and placeholder/tag parity against en, isolate balance, MDX compile of all 119 RTL md files, U+3002/U+2060/CJK/Cyrillic sweeps: clean. courses read as a sample of 13 keys plus glossary term counts (`مُدَقِّق`, `التخزين`, `تجميع`, `رول أب متفائل` all glossary forms).
 

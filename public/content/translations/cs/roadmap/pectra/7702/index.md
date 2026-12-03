@@ -100,6 +100,8 @@ Přijetím těchto řešení mohou vývojáři zvýšit bezpečnost kontraktů d
 
 Když uživatelé provádějí delegované podpisy, cílový kontrakt přijímající delegaci by měl být jasně a nápadně zobrazen, aby se pomohlo zmírnit rizika phishingu.
 
+Pokud byl účet již delegován na kontrakt, který nepoznáváte, průvodce [Jak zkontrolovat a odstranit delegaci EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) ukazuje, jak delegaci najít a zrušit.
+
 **Minimální důvěryhodný povrch a bezpečnost**: Ačkoli kontrakt delegace nabízí flexibilitu, měl by udržovat svou základní logiku minimální a auditovatelnou. Kontrakt je v podstatě rozšířením EOA uživatele, takže jakákoli chyba může být katastrofální. Implementace by měly dodržovat osvědčené postupy komunity pro bezpečnost chytrých kontraktů. Například funkce konstruktoru nebo inicializátoru musí být pečlivě zabezpečeny – jak zdůrazňuje Alchemy, pokud se v rámci 7702 používá návrhový vzor proxy, nechráněný inicializátor by mohl útočníkovi umožnit převzít kontrolu nad účtem. Týmy by se měly snažit udržovat onchain kód jednoduchý: kontrakt 7702 od Ambire má pouze ~200 řádků v Solidity, čímž záměrně minimalizuje složitost, aby se snížil počet chyb. Je třeba najít rovnováhu mezi logikou bohatou na funkce a jednoduchostí, která usnadňuje auditování.
 
 ### Známé implementace {#known-implementations}
