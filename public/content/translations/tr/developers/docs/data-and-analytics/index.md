@@ -32,7 +32,7 @@ The Graph ile geliştiriciler şunlardan faydalanabilir:
 - GraphQL sorguları: Endekslenmiş verileri sorgulamak için güçlü bir GraphQL arayüzü sağlayarak veri alımını son derece basit hale getirir
 - Özelleştirme: Blokzincir verilerini dönüştürmek ve depolamak için kendi mantığınızı tanımlayın ve The Graph Ağı'nda diğer geliştiriciler tarafından yayınlanan alt grafikleri yeniden kullanın
 
-The Graph ayrıca, [Firehose](https://firehose.streamingfast.io/)'dan tam Blokları aktaran ve bunları paralel Rust modülleriyle endeksleyen [Substreams](https://docs.substreams.dev/)'i de destekler. Barındırılan uç noktalar [StreamingFast](https://streamingfast.io/) ve [Pinax](https://pinax.network/) üzerinden mevcuttur.
+The Graph ayrıca, [Firehose](https://firehose.streamingfast.io/)'dan tam blokları aktaran ve bunları paralel Rust modülleriyle endeksleyen [Substreams](https://docs.substreams.dev/)'i de destekler. Barındırılan uç noktalar [StreamingFast](https://streamingfast.io/) ve [Pinax](https://pinax.network/) üzerinden mevcuttur.
 
 5 dakika içinde bir alt grafik oluşturmak, dağıtmak ve sorgulamak için bu [hızlı başlangıç](https://thegraph.com/docs/en/quick-start/) kılavuzunu izleyin.
 

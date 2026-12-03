@@ -22,37 +22,37 @@ Dompet berubah dengan cepat di Ethereum. Kami telah mencoba membuat kerangka ker
 - **Dompet yang telah "aktif" selama lebih dari enam bulan ATAU dirilis oleh grup dengan rekam jejak yang bereputasi baik** - ini adalah indikasi keamanan lainnya. Enam bulan adalah jangka waktu yang baik untuk menemukan bug kritis dan eksploitasi. Kami meminta enam bulan untuk membantu menyaring fork yang dengan cepat ditinggalkan sebagai proyek.
 - **Dikerjakan oleh tim yang aktif** - ini membantu memastikan kualitas dan bahwa pengguna akan mendapatkan dukungan untuk pertanyaan mereka.
 - **Informasi pendaftaran yang jujur dan akurat** - diharapkan bahwa setiap pendaftaran yang disarankan dari proyek dilengkapi dengan informasi yang jujur dan akurat. Produk yang memalsukan informasi pendaftaran, seperti menyatakan produk Anda "sumber terbuka" padahal tidak, akan dihapus.
-- **Narahubung** - Narahubung untuk dompet akan sangat membantu kami mendapatkan informasi yang akurat saat ada perubahan. Hal ini akan membuat pembaruan ethereum.org tetap dapat dikelola saat mengumpulkan informasi di masa mendatang.
+- **Narahubung** - Narahubung untuk dompet akan sangat membantu kami mendapatkan informasi yang akurat saat perubahan dilakukan. Hal ini akan membuat pembaruan ethereum.org dapat dikelola saat mengumpulkan informasi di masa mendatang.
 - **Mendukung pasar biaya Ethereum saat ini** - dompet Anda harus mendukung biaya transaksi dinamis untuk akun dan mekanisme transaksi yang digunakannya di Mainnet Ethereum, dan tidak boleh hanya bergantung pada transaksi `gasPrice` lama. Hal ini dapat dipenuhi melalui transaksi EIP-1559, EIP-7702, atau abstraksi akun ERC-4337.
 - **Pengalaman pengguna yang baik** - Meskipun UX bersifat subjektif, jika beberapa anggota tim inti menguji produk dan merasa sulit digunakan, kami berhak menolak dompet tersebut dan sebagai gantinya akan memberikan saran yang berguna untuk perbaikan. Hal ini dilakukan untuk melindungi basis pengguna kami yang sebagian besar terdiri dari pemula.
-- **Berfokus pada Ethereum** - Dompet harus memberikan pengalaman utama yang berfokus pada Ethereum. Ini berarti Ethereum (atau L2 mana pun) ditetapkan sebagai jaringan default, aset ERC didukung dengan baik, dan fitur-fiturnya selaras dengan ekosistem Ethereum. Dompet yang memprioritaskan lapisan 1 alternatif di UI tidak akan didaftarkan.
+- **Berfokus pada Ethereum** - Dompet harus memberikan pengalaman utama yang berfokus pada Ethereum. Ini berarti Ethereum (atau lapisan 2 (l2) mana pun) ditetapkan sebagai jaringan default, aset ERC didukung dengan baik, dan fitur-fiturnya selaras dengan ekosistem Ethereum. Dompet yang memprioritaskan lapisan 1 alternatif di UI tidak akan didaftarkan. 
 
 ### Penghapusan produk {#product-removals}
 
 - **Informasi yang diperbarui** - Penyedia dompet bertanggung jawab untuk mengirimkan kembali informasi dompet mereka setiap 6 bulan untuk memastikan validitas dan relevansi informasi yang diberikan (bahkan jika tidak ada perubahan pada produk mereka). Jika tim produk gagal melakukannya, ethereum.org dapat menghapus proyek tersebut dari halaman. 
 
-### Kriteria lainnya: yang sebaiknya dimiliki {#the-nice-to-haves}
+### Kriteria lainnya: yang bagus untuk dimiliki {#the-nice-to-haves}
 
-- **Dapat diakses secara global** - dompet Anda tidak memiliki batasan geografis atau persyaratan KYC yang mengecualikan orang tertentu untuk mengakses layanan Anda.
+- **Dapat diakses secara global** - dompet Anda tidak memiliki batasan geografis atau persyaratan KYC yang mengecualikan orang-orang tertentu untuk mengakses layanan Anda.
 - **Tersedia dalam berbagai bahasa** - dompet Anda diterjemahkan ke dalam berbagai bahasa yang memungkinkan pengguna di seluruh dunia untuk mengaksesnya.
 - **Sumber terbuka** - seluruh basis kode proyek Anda (bukan hanya modul) harus dapat diakses dan Anda harus menerima PR dari komunitas yang lebih luas.
 - **Non-kustodial** - pengguna mengontrol dana mereka. Jika produk Anda menghilang, pengguna masih dapat mengakses dan memindahkan dana mereka.
 - **Dukungan dompet perangkat keras** - pengguna dapat menghubungkan dompet perangkat keras mereka untuk menandatangani transaksi.
-- **WalletConnect** - pengguna dapat terhubung ke dapp menggunakan WalletConnect.
+- **WalletConnect** - pengguna dapat terhubung ke aplikasi terdesentralisasi (dapp) menggunakan WalletConnect.
 - **Mengimpor titik akhir RPC Ethereum** - pengguna dapat mengimpor data RPC node, yang memungkinkan mereka terhubung ke node pilihan mereka, atau jaringan lain yang kompatibel dengan EVM.
-- **NFT** - pengguna dapat melihat dan berinteraksi dengan NFT mereka di dompet.
+- **NFT** - pengguna dapat melihat dan berinteraksi dengan NFT mereka di dalam dompet.
 - **Terhubung ke aplikasi Ethereum** - pengguna dapat terhubung ke dan menggunakan aplikasi Ethereum.
-- **Staking** - pengguna dapat melakukan staking langsung melalui dompet.
+- **Staking** - pengguna dapat melakukan stake secara langsung melalui dompet.
 - **Tukar** - pengguna dapat menukar token melalui dompet.
 - **Jaringan multirantai** - dompet Anda mendukung pengguna untuk mengakses beberapa jaringan rantai blok secara default.
-- **Jaringan lapisan 2** - dompet Anda mendukung pengguna untuk mengakses jaringan lapisan 2 secara default.
+- **Jaringan lapisan 2** - dompet Anda mendukung pengguna untuk mengakses jaringan lapisan 2 (l2) secara default.
 - **Menyesuaikan biaya gas** - dompet Anda memungkinkan pengguna untuk menyesuaikan biaya atau prioritas transaksi mereka.
 - **Dukungan ENS** - dompet Anda memungkinkan pengguna untuk mengirim transaksi ke nama ENS.
-- **Dukungan ERC-20** - dompet Anda memungkinkan pengguna untuk mengimpor kontrak token ERC-20, atau secara otomatis meminta dan menampilkan token ERC-20.
+- **Dukungan ERC-20** - dompet Anda memungkinkan pengguna untuk mengimpor kontrak token ERC-20, atau secara otomatis menanyakan dan menampilkan token ERC-20.
 - **Beli kripto** - dompet Anda mendukung pengguna untuk membeli dan melakukan orientasi ke kripto secara langsung.
 - **Jual ke fiat** - dompet Anda mendukung pengguna untuk menjual dan menarik ke fiat secara langsung ke kartu atau rekening bank.
-- **Multisig** - dompet Anda mendukung beberapa tanda tangan untuk menandatangani transaksi.
-- **Pemulihan sosial** - dompet Anda mendukung wali dan pengguna dapat memulihkan dompet mereka jika mereka kehilangan frasa benih menggunakan wali ini.
+- **Multisig** - dompet Anda mendukung banyak tanda tangan untuk menandatangani sebuah transaksi.
+- **Pemulihan sosial** - dompet Anda mendukung wali dan pengguna dapat memulihkan dompet mereka jika mereka kehilangan frasa benih mereka menggunakan wali ini.
 - **Tim dukungan khusus** - dompet Anda memiliki tim dukungan khusus tempat pengguna dapat bertanya saat mengalami masalah.
 - **Sumber daya pendidikan/dokumentasi** - produk Anda harus memiliki pengalaman orientasi yang dirancang dengan baik untuk membantu dan mendidik pengguna. Atau bukti konten panduan seperti artikel atau video.
 
@@ -74,6 +74,7 @@ Karena sifat Ethereum yang dinamis, tim dan produk datang dan pergi serta inovas
 Beberapa atribut dompet, seperti dukungan ERC-5792, diambil dari [Walletbeat](https://github.com/walletbeat/walletbeat) yang menilai dompet tersebut. Jika salah satu nilai ini salah, silakan kirimkan koreksi ke Walletbeat; kami menyinkronkan ulang secara berkala dari sana. Dompet yang tidak dicakup oleh Walletbeat diperbarui melalui pengiriman ulang rutin 6 bulan.
 
 ethereum.org dipelihara oleh komunitas sumber terbuka & kami mengandalkan komunitas untuk membantu menjaganya tetap mutakhir. Jika Anda melihat ada informasi tentang dompet yang terdaftar yang perlu diperbarui, silakan [buka isu](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) atau [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
+
 
 ## Ketentuan penggunaan {#terms-of-use}
 
