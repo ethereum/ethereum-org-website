@@ -1542,6 +1542,29 @@ function ratiosAgree(english: string[][], locale: string[][]): boolean {
   return ratios.every((r) => r >= median / 2 && r <= median * 2)
 }
 
+function bigrams(text: string): Map<string, number> {
+  const t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
+  const out = new Map<string, number>()
+  for (let i = 0; i + 1 < t.length; i++) {
+    const g = t.slice(i, i + 2)
+    out.set(g, (out.get(g) ?? 0) + 1)
+  }
+  return out
+}
+
+/** Dice coefficient over character bigrams; script-agnostic, so CJK works too. */
+function similarity(a: string, b: string): number {
+  const [x, y] = [bigrams(a), bigrams(b)]
+  let shared = 0
+  let total = 0
+  for (const [g, n] of x) {
+    shared += Math.min(n, y.get(g) ?? 0)
+    total += n
+  }
+  for (const n of y.values()) total += n
+  return total ? (2 * shared) / total : 1
+}
+
 /** Index pairs of equal items in a longest common subsequence. */
 function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
   const dp = Array.from({ length: a.length + 1 }, () =>
@@ -1598,12 +1621,19 @@ export function restoreUnchangedBlocks(
     const [a, b, loc, cur] = [0, 1, 2, 3].map((k) => blocksOf(k, id))
     if (!a || !b || !loc || !cur) continue
     if (!sameShapes(a, loc) || !sameShapes(b, cur)) continue
-    if (!ratiosAgree(a, loc)) continue
+    if (!ratiosAgree(a, loc) || !ratiosAgree(b, cur)) continue
     const curRanges = blockRanges(out, range[0], range[1])
     const key = (block: string[]) => block.join("\n")
     for (const [i, j] of lcsPairs(a.map(key), b.map(key))) {
       if (key(loc[i]) === key(a[i])) continue
       if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
+      if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
+      // Both translate the same English into one language: a drifted rewording
+      // keeps the length and most bigrams (real pairs: 0.72-1.5x, 0.43+), a
+      // misplaced block doesn't
+      const [was, now] = [key(loc[i]), key(cur[j])]
+      const ratio = was.length / Math.max(now.length, 1)
+      if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
       const [s, e] = curRanges[j]
       out.splice(s, e - s, ...loc[i])
     }

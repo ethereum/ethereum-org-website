@@ -251,8 +251,8 @@ export function englishFrontmatter(input: GateInput): string[] {
     const value = en[key]
     return (
       typeof value === "string" &&
-      // A name (`EVM`, `Pectra`, `Justin Drake`) rightly stays as it is
-      /(?<!\p{L})\p{Ll}{4,}(?!\p{L})/u.test(value) &&
+      // A one-word name (`EVM`, `Pectra`) rightly stays as it is
+      /\p{L}\S*\s+\S*\p{L}/u.test(value.trim()) &&
       out[key] === value &&
       typeof base[key] === "string" &&
       base[key] !== value &&

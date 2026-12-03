@@ -28,7 +28,7 @@ test.describe("paragraphs English left unchanged", () => {
     "## Beweise {#proofs}\n\nEine Aussage ist korrekt.\n\nDie Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
   // The model reworded the whole section, not just the changed paragraph
   const merged =
-    "## Beweise {#proofs}\n\nEine Behauptung ist stichhaltig.\n\nDie erweiterte Höhlengeschichte.\n\n- lückenlos\n- stichhaltig\n"
+    "## Beweise {#proofs}\n\nEine Aussage ist stichhaltig.\n\nDie erweiterte Höhlengeschichte.\n\n- vollständig\n- stichhaltig\n"
 
   test("keep the locale's wording", () => {
     expect(restoreUnchangedBlocks(enA, enB, locA, merged)).toBe(
@@ -39,7 +39,7 @@ test.describe("paragraphs English left unchanged", () => {
   test("map past a paragraph English inserted", () => {
     const enB2 = enA.replace("The cave story.", "New.\n\nThe cave story.")
     const merged2 =
-      "## Beweise {#proofs}\n\nEine Behauptung ist stichhaltig.\n\nNeu.\n\nDie Geschichte der Höhle.\n\n- lückenlos\n- stichhaltig\n"
+      "## Beweise {#proofs}\n\nEine Aussage ist stichhaltig.\n\nNeu.\n\nDie Höhlengeschichten.\n\n- vollständig\n- stichhaltig\n"
     expect(restoreUnchangedBlocks(enA, enB2, locA, merged2)).toBe(
       "## Beweise {#proofs}\n\nEine Aussage ist korrekt.\n\nNeu.\n\nDie Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
     )
@@ -63,7 +63,7 @@ test.describe("paragraphs English left unchanged", () => {
       "A statement is sound."
     )
     expect(restoreUnchangedBlocks(enA, enB, partly, merged)).toContain(
-      "Eine Behauptung ist stichhaltig."
+      "Eine Aussage ist stichhaltig."
     )
   })
 
@@ -77,7 +77,7 @@ test.describe("paragraphs English left unchanged", () => {
     const a = `## Code {#code}\n\nIntro.\n\n${fence}\n\nOutro.\n`
     const b = a.replace("Outro.", "Outro, new.")
     const loc = `## Code {#code}\n\nEinleitung.\n\n${fence}\n\nSchluss.\n`
-    const m = `## Code {#code}\n\nVorwort.\n\n${fence}\n\nNeuer Schluss.\n`
+    const m = `## Code {#code}\n\nEinleitungen.\n\n${fence}\n\nNeuer Schluss.\n`
     expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(
       `## Code {#code}\n\nEinleitung.\n\n${fence}\n\nNeuer Schluss.\n`
     )
@@ -99,7 +99,7 @@ test.describe("paragraphs English left unchanged", () => {
     const loc =
       "---\ntitle: T\n---\n\nEinleitung eins.\n\nEinleitung zwei.\n\n## S {#s}\n\nX.\n"
     const m =
-      "---\ntitle: T\n---\n\nErste Einleitung.\n\nEinleitung zwei, neu.\n\n## S {#s}\n\nX.\n"
+      "---\ntitle: T\n---\n\nEinleitung Nummer eins.\n\nEinleitung zwei, neu.\n\n## S {#s}\n\nX.\n"
     expect(restoreUnchangedBlocks(a, b, loc, m)).toContain(
       "Einleitung eins.\n\nEinleitung zwei, neu."
     )
@@ -116,6 +116,19 @@ test.describe("paragraphs English left unchanged", () => {
     const loc = `## S {#s}\n\n${[l(1), `${l(2)} ${l(3)}`, l(4), l(5), l(6)].join("\n\n")}\n`
     const m = `## S {#s}\n\n${["M1.", "M2.", "M3.", "M4 M5.", "M6."].join("\n\n")}\n`
     expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+
+  test("a merge whose blocks are misplaced keeps the fresh translation", () => {
+    const a = "## S {#s}\n\nAlpha one.\n\nBeta two.\n\nGamma three.\n"
+    const b = a.replace("Beta two.", "Beta two CHANGED with new facts.")
+    const loc = "## S {#s}\n\nAlpha eins.\n\nBeta zwei.\n\nGamma drei.\n"
+    // Joined the first two blocks and split the third: same shapes as English
+    const joined =
+      "## S {#s}\n\nAlpha eins. Beta zwei GEAENDERT mit neuen Fakten.\n\nGamma\n\ndrei.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, joined)).toBe(joined)
+    const swapped =
+      "## S {#s}\n\nBeta zwei GEAENDERT.\n\nAlpha eins (neu).\n\nGamma drei.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, swapped)).toBe(swapped)
   })
 
   test("a block whose links differ from English is not restored", () => {
@@ -187,6 +200,21 @@ test.describe("rendered frontmatter keys", () => {
         mode: "incremental",
       })
     ).toEqual([])
+  })
+
+  test("the gate checks a Title Case value too", () => {
+    const meta = (v: string) => `---\nmetaTitle: ${v}\n---\n${body}`
+    expect(
+      englishFrontmatter({
+        destPath: "x.md",
+        fileType: "markdown",
+        english: meta("Payments on Ethereum"),
+        output: meta("Payments on Ethereum"),
+        baseline: meta("Zahlungen auf Ethereum"),
+        baselineEnglish: meta("Payments with Ethereum"),
+        mode: "incremental",
+      })
+    ).toEqual(["frontmatter-english: metaTitle"])
   })
 
   test("the gate allows a value the locale already kept in English", () => {

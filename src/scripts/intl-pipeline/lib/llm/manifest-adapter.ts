@@ -150,12 +150,27 @@ export function hasEnglishChanged(
   return hasChanges(newTree, storedManifest)
 }
 
-const gitShow = (sha: string, file: string) =>
-  execFileSync("git", ["show", `${sha}:${file}`], {
-    encoding: "utf-8",
-    maxBuffer: 1 << 28,
-    stdio: ["ignore", "pipe", "ignore"],
-  })
+const shown = new Map<string, string>()
+
+// Memoized: the 24 locales of one file read the same English
+function gitShow(sha: string, file: string): string {
+  const ref = `${sha}:${file}`
+  let text = shown.get(ref)
+  if (text === undefined) {
+    text = execFileSync("git", ["show", ref], {
+      encoding: "utf-8",
+      maxBuffer: 1 << 28,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+    shown.set(ref, text)
+  }
+  return text
+}
+
+type FoundEnglish = { content: string; sha: string; recovered: boolean }
+
+// The 24 locales of one file usually share the same missing commit
+const historyMatches = new Map<string, FoundEnglish | null>()
 
 /**
  * The English a stored source manifest was built from. A `sourceCommitSha` the
@@ -163,11 +178,6 @@ const gitShow = (sha: string, file: string) =>
  * falls back to the file's own history, matched by rootHash; without the match
  * the caller retranslates the file in full, which regresses established terms.
  */
-type FoundEnglish = { content: string; sha: string; recovered: boolean }
-
-// The 24 locales of one file usually share the same missing commit
-const historyMatches = new Map<string, FoundEnglish | null>()
-
 export function englishForManifest(
   storedManifestJson: string,
   file: string,
@@ -216,14 +226,14 @@ function findByRootHash(
     return null
   }
   for (const commit of history) {
-    let content: string
+    // A revision that doesn't parse (conflict markers, broken JSON) is skipped
     try {
-      content = gitShow(commit, file)
+      const content = gitShow(commit, file)
+      if (JSON.parse(build(content, file)).rootHash === rootHash)
+        return { content, sha: commit, recovered: true }
     } catch {
       continue
     }
-    if (JSON.parse(build(content, file)).rootHash === rootHash)
-      return { content, sha: commit, recovered: true }
   }
   return null
 }
