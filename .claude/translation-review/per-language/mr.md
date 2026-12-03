@@ -1,5 +1,10 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: mr 7702 section label and glam paragraphs restored to dev; `स्तर १/२` and `सहमती क्लायंट` follow glossary/dev.
+
 ## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
 Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Markdown clean (dev also kept `true`/`false` Latin).
 Fixed (critical): zk-proof-game `faker` rendered `खोटी व्यक्ती` ("fake person") x11 and preset `खोटे करत आहे` -> `फसवणूक करणारी व्यक्ती` / `फसवणूक करत आहे`.

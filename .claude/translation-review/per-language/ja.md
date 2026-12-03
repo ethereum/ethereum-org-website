@@ -1,5 +1,10 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; drifted unchanged paragraphs restored to dev wording (web3 whole page, glamsterdam, 7702 security section) with `Web 1.0`/`Web 2.0`/`ウェブ・3.0` mapped to glossary `Web1`/`Web2`/`Web3`; `ツイッター`/`ディスコード` to `Twitter`/`Discord`; `BALs` to dev `BAL`; `リクワイア` to `要求`; 7702 `Ambireの7702` to `AmbireのEIP-7702`. Open: 7702 `title`/`description` still lack `EIP-` (English changed July 2026, manifest hashes equal, pipeline).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
 

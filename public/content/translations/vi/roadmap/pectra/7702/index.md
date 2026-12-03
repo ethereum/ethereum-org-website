@@ -100,6 +100,8 @@ Bằng cách áp dụng các giải pháp này, các nhà phát triển có th�
 
 Khi người dùng thực hiện các chữ ký được ủy quyền, hợp đồng mục tiêu nhận sự ủy quyền phải được hiển thị rõ ràng và nổi bật để giúp giảm thiểu rủi ro lừa đảo.
 
+Nếu một tài khoản đã được ủy quyền cho một hợp đồng mà bạn không nhận ra, [Cách kiểm tra và xóa sự ủy quyền EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) sẽ hướng dẫn cách tìm sự ủy quyền và xóa nó.
+
 **Bề mặt tin cậy tối thiểu & Bảo mật**: Mặc dù mang lại sự linh hoạt, một hợp đồng ủy quyền nên giữ cho logic cốt lõi của nó ở mức tối thiểu và có thể kiểm toán được. Hợp đồng thực chất là một phần mở rộng của EOA của người dùng, vì vậy bất kỳ lỗ hổng nào cũng có thể gây ra hậu quả thảm khốc. Các triển khai nên tuân theo các phương pháp hay nhất từ cộng đồng bảo mật hợp đồng thông minh. Ví dụ: các hàm khởi tạo (constructor hoặc initializer) phải được bảo mật cẩn thận – như Alchemy đã nhấn mạnh, nếu sử dụng mẫu proxy theo 7702, một initializer không được bảo vệ có thể cho phép kẻ tấn công chiếm đoạt tài khoản. Các nhóm nên hướng tới việc giữ cho mã trên chuỗi đơn giản: hợp đồng 7702 của Ambire chỉ có khoảng 200 dòng mã Solidity, cố tình giảm thiểu độ phức tạp để giảm thiểu lỗi. Cần phải đạt được sự cân bằng giữa logic giàu tính năng và sự đơn giản giúp dễ dàng kiểm toán.
 
 ### Các triển khai đã biết {#known-implementations}

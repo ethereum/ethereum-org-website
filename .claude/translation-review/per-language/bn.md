@@ -1,5 +1,10 @@
 # Bengali (bn) -- Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: bn glam/building/7702 reworded unchanged paragraphs (restored dev wording; `রিকোয়ার করুন` for require in 7702); `ওয়েব৩`/`লেয়ার ১` native digits are glossary-sourced (#122).
+
 ## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
 Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental.
 Fixed (critical): zero-knowledge-proofs L143-163 `'true'`/`'false'`, `**Completeness**`, `**Soundness**`, `**Challenge**`, `**Response**` and `Response` in prose left English -> `সত্য`/`মিথ্যা`, `সম্পূর্ণতা (Completeness)`, `দৃঢ়তা (Soundness)`, `চ্যালেঞ্জ`, `প্রতিক্রিয়া` (#130); `**জিরো-নলেজ**` bold term restored to `শূন্য-জ্ঞান (Zero-knowledge)`; native `১` in `zk-proof-game-*` (7 keys) -> Western.

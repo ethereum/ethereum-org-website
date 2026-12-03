@@ -1,5 +1,10 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording (web3, glamsterdam, 7702, building `whats-next`); `格拉姆斯特丹 (Glamsterdam)` Latin gloss removed; `非同质化代币 (NFT)` over bare `NFT` removed; heading `接下来是什么` back to `下一步是什么`; lowercase `(l1)`/`(l2)` to `(L1)`/`(L2)`; 7702 `Ambire 的 7702` to `EIP-7702`. Open: 7702 `title`/`description` still lack `EIP-` (pipeline).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.0/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
 

@@ -14,29 +14,25 @@ Trước khi nói về Web3, hãy cùng tìm hiểu xem làm thế nào chúng t
 
 ## Web thời kỳ đầu {#early-internet}
 
-Hầu hết mọi người coi Web như một trụ cột xuyên suốt của cuộc sống hiện đại—nó được phát minh và cứ thế tồn tại cho đến nay. Tuy nhiên, môi trường Web mà hầu hết chúng ta biết ngày nay khá khác biệt so với những gì được hình dung ban đầu. Để hiểu rõ hơn về điều này, sẽ rất hữu ích nếu chúng ta chia lịch sử ngắn ngủi của Web thành các giai đoạn tương đối—Web 1.0 và Web 2.0.
+Hầu hết mọi người coi Web như một trụ cột xuyên suốt của cuộc sống hiện đại—nó được phát minh và cứ thế tồn tại cho đến nay. Tuy nhiên, môi trường Web mà hầu hết chúng ta biết ngày nay khá khác biệt so với những gì được hình dung ban đầu. Để hiểu rõ hơn về điều này, sẽ rất hữu ích nếu chúng ta chia lịch sử ngắn ngủi của Web thành các giai đoạn tương đối—Web1 và Web2.
 
-### Web 1.0: Chỉ đọc (1990-2004) {#web1}
+### Web1: Chỉ đọc (1990-2004) {#web1}
 
 Năm 1989, tại CERN, Geneva, Tim Berners-Lee đang bận rộn phát triển các giao thức mà sau này sẽ trở thành World Wide Web. Ý tưởng của ông là gì? Tạo ra các giao thức mở, phi tập trung cho phép chia sẻ thông tin từ bất kỳ đâu trên Trái đất.
 
-Sự khởi đầu đầu tiên cho sáng tạo của Berners-Lee, nay được gọi là 'Web 1.0', diễn ra trong khoảng từ năm 1990 đến 2004. Web 1.0 chủ yếu là các trang web tĩnh thuộc sở hữu của các công ty và gần như không có sự tương tác nào giữa những người dùng - các cá nhân hiếm khi tạo ra nội dung - dẫn đến việc nó được biết đến như là web chỉ đọc.
+Sự khởi đầu đầu tiên cho sáng tạo của Berners-Lee, nay được gọi là 'Web1', diễn ra trong khoảng từ năm 1990 đến 2004. Web1 chủ yếu là các trang web tĩnh thuộc sở hữu của các công ty và gần như không có sự tương tác nào giữa những người dùng - các cá nhân hiếm khi tạo ra nội dung - dẫn đến việc nó được biết đến như là web chỉ đọc.
 
-![Kiến trúc máy khách-máy chủ, đại diện cho Web 1.0](./web1.png)
+### Web2: Đọc-Ghi (2004-nay) {#web2}
 
-### Web 2.0: Đọc-Ghi (2004-nay) {#web2}
-
-Giai đoạn Web 2.0 bắt đầu vào năm 2004 với sự xuất hiện của các nền tảng mạng xã hội. Thay vì chỉ đọc, web đã tiến hóa thành đọc-ghi. Thay vì các công ty cung cấp nội dung cho người dùng, họ cũng bắt đầu cung cấp các nền tảng để chia sẻ nội dung do người dùng tạo ra và tham gia vào các tương tác giữa người dùng với nhau. Khi có nhiều người trực tuyến hơn, một số ít các công ty hàng đầu bắt đầu kiểm soát một lượng lớn không cân xứng lưu lượng truy cập và giá trị được tạo ra trên web. Web 2.0 cũng khai sinh ra mô hình doanh thu dựa trên quảng cáo. Mặc dù người dùng có thể tạo nội dung, nhưng họ không sở hữu nó hoặc không được hưởng lợi từ việc kiếm tiền từ nó.
-
-![Kiến trúc máy khách-máy chủ, đại diện cho Web 2.0](./web2.png)
+Giai đoạn Web2 bắt đầu vào năm 2004 với sự xuất hiện của các nền tảng mạng xã hội. Thay vì chỉ đọc, web đã tiến hóa thành đọc-ghi. Thay vì các công ty cung cấp nội dung cho người dùng, họ cũng bắt đầu cung cấp các nền tảng để chia sẻ nội dung do người dùng tạo ra và tham gia vào các tương tác giữa người dùng với nhau. Khi có nhiều người trực tuyến hơn, một số ít các công ty hàng đầu bắt đầu kiểm soát một lượng lớn không cân xứng lưu lượng truy cập và giá trị được tạo ra trên web. Web2 cũng khai sinh ra mô hình doanh thu dựa trên quảng cáo. Mặc dù người dùng có thể tạo nội dung, nhưng họ không sở hữu nó hoặc không được hưởng lợi từ việc kiếm tiền từ nó.
 
 <Divider />
 
-## Web 3.0: Đọc-Ghi-Sở hữu {#web3}
+## Web3: Đọc-Ghi-Sở hữu {#web3}
 
-Tiền đề của 'Web 3.0' được đưa ra bởi nhà đồng sáng lập [Ethereum](/) Gavin Wood ngay sau khi Ethereum ra mắt vào năm 2014. Gavin đã diễn đạt thành lời một giải pháp cho vấn đề mà nhiều người dùng tiền mã hóa đời đầu cảm nhận được: Web yêu cầu quá nhiều sự tin tưởng. Nghĩa là, hầu hết môi trường Web mà mọi người biết và sử dụng ngày nay đều dựa vào việc tin tưởng một số ít các công ty tư nhân sẽ hành động vì lợi ích tốt nhất của công chúng.
+Tiền đề của 'Web3' được đưa ra bởi nhà đồng sáng lập [Ethereum](/) Gavin Wood ngay sau khi Ethereum ra mắt vào năm 2014. Gavin đã diễn đạt thành lời một giải pháp cho vấn đề mà nhiều người dùng tiền mã hóa đời đầu cảm nhận được: Web yêu cầu quá nhiều sự tin tưởng. Nghĩa là, hầu hết môi trường Web mà mọi người biết và sử dụng ngày nay đều dựa vào việc tin tưởng một số ít các công ty tư nhân sẽ hành động vì lợi ích tốt nhất của công chúng.
 
-![Kiến trúc nút phi tập trung, đại diện cho Web3](./web3.png)
+<WebErasDiagram />
 
 ### Web3 là gì? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3 cho phép quyền sở hữu trực tiếp thông qua [token không thể t
 
 Động lực quyền lực giữa các nền tảng và những người sáng tạo nội dung là vô cùng mất cân bằng.
 
-OnlyFans là một trang web nội dung người lớn do người dùng tạo ra với hơn 1 triệu người sáng tạo nội dung, nhiều người trong số đó sử dụng nền tảng này làm nguồn thu nhập chính của họ. Vào tháng 8 năm 2021, OnlyFans đã công bố kế hoạch cấm nội dung khiêu dâm. Thông báo này đã làm dấy lên sự phẫn nộ giữa những người sáng tạo trên nền tảng, những người cảm thấy họ đang bị cướp đi thu nhập trên một nền tảng mà họ đã góp phần tạo ra. Sau phản ứng dữ dội, quyết định này đã nhanh chóng bị đảo ngược. Mặc dù những người sáng tạo đã giành chiến thắng trong trận chiến này, nhưng nó làm nổi bật một vấn đề đối với những người sáng tạo Web 2.0: bạn sẽ mất đi danh tiếng và lượng người theo dõi mà bạn đã tích lũy được nếu bạn rời khỏi một nền tảng.
+OnlyFans là một trang web nội dung người lớn do người dùng tạo ra với hơn 1 triệu người sáng tạo nội dung, nhiều người trong số đó sử dụng nền tảng này làm nguồn thu nhập chính của họ. Vào tháng 8 năm 2021, OnlyFans đã công bố kế hoạch cấm nội dung khiêu dâm. Thông báo này đã làm dấy lên sự phẫn nộ giữa những người sáng tạo trên nền tảng, những người cảm thấy họ đang bị cướp đi thu nhập trên một nền tảng mà họ đã góp phần tạo ra. Sau phản ứng dữ dội, quyết định này đã nhanh chóng bị đảo ngược. Mặc dù những người sáng tạo đã giành chiến thắng trong trận chiến này, nhưng nó làm nổi bật một vấn đề đối với những người sáng tạo Web2: bạn sẽ mất đi danh tiếng và lượng người theo dõi mà bạn đã tích lũy được nếu bạn rời khỏi một nền tảng.
 
 Trên Web3, dữ liệu của bạn nằm trên chuỗi khối. Khi bạn quyết định rời khỏi một nền tảng, bạn có thể mang theo danh tiếng của mình, cắm nó vào một giao diện khác phù hợp hơn với các giá trị của bạn.
 
-Web 2.0 yêu cầu những người sáng tạo nội dung phải tin tưởng rằng các nền tảng sẽ không thay đổi các quy tắc, nhưng khả năng chống kiểm duyệt là một tính năng gốc của nền tảng Web3.
+Web2 yêu cầu những người sáng tạo nội dung phải tin tưởng rằng các nền tảng sẽ không thay đổi các quy tắc, nhưng khả năng chống kiểm duyệt là một tính năng gốc của nền tảng Web3.
 
 #### Tổ chức tự trị phi tập trung (DAO) {#daos}
 
@@ -128,7 +124,7 @@ Rào cản kỹ thuật để gia nhập vào việc sử dụng Web3 hiện t�
 
 ### Giáo dục {#education}
 
-Web3 giới thiệu các mô hình mới yêu cầu học các mô hình tư duy khác so với những mô hình được sử dụng trong Web 2.0. Một nỗ lực giáo dục tương tự đã diễn ra khi Web 1.0 trở nên phổ biến vào cuối những năm 1990; những người ủng hộ World Wide Web đã sử dụng hàng loạt các kỹ thuật giáo dục để giáo dục công chúng từ những phép ẩn dụ đơn giản (xa lộ thông tin, trình duyệt, lướt web) cho đến [các chương trình phát sóng trên truyền hình](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 không khó, nhưng nó khác biệt. Các sáng kiến giáo dục nhằm cung cấp thông tin cho người dùng Web2 về các mô hình Web3 này là rất quan trọng đối với sự thành công của nó.
+Web3 giới thiệu các mô hình mới yêu cầu học các mô hình tư duy khác so với những mô hình được sử dụng trong Web2. Một nỗ lực giáo dục tương tự đã diễn ra khi Web1 trở nên phổ biến vào cuối những năm 1990; những người ủng hộ World Wide Web đã sử dụng hàng loạt các kỹ thuật giáo dục để giáo dục công chúng từ những phép ẩn dụ đơn giản (xa lộ thông tin, trình duyệt, lướt web) cho đến [các chương trình phát sóng trên truyền hình](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 không khó, nhưng nó khác biệt. Các sáng kiến giáo dục nhằm cung cấp thông tin cho người dùng Web2 về các mô hình Web3 này là rất quan trọng đối với sự thành công của nó.
 
 Ethereum.org đã đóng góp vào việc giáo dục Web3 thông qua [Chương trình Dịch thuật](/contributing/translation-program/) của mình, giúp cung cấp các nội dung quan trọng về Ethereum bằng hàng chục ngôn ngữ.
 
