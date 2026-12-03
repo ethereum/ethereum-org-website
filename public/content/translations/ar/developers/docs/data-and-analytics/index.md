@@ -32,6 +32,8 @@ lang: ar
 - استعلامات GraphQL: توفر واجهة GraphQL قوية للاستعلام عن البيانات المفهرسة، مما يجعل استرداد البيانات بسيطًا للغاية
 - التخصيص: حدد المنطق الخاص بك لتحويل وتخزين بيانات سلسلة الكتل، وأعد استخدام الرسوم البيانية الفرعية التي نشرها مطورون آخرون على شبكة The Graph
 
+يدعم The Graph أيضًا [Substreams](https://docs.substreams.dev/)، والذي يبث كتلًا كاملة من [Firehose](https://firehose.streamingfast.io/) ويفهرسها باستخدام وحدات Rust المتوازية. تتوفر نقاط النهاية المستضافة من [StreamingFast](https://streamingfast.io/) و [Pinax](https://pinax.network/).
+
 اتبع دليل [البدء السريع](https://thegraph.com/docs/en/quick-start/) هذا لإنشاء ونشر والاستعلام عن رسم بياني فرعي في غضون 5 دقائق.
 
 ## تنوع العملاء {#client-diversity}
