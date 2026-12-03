@@ -1,4 +1,5 @@
 import {
+  type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   useEffect,
@@ -213,6 +214,19 @@ export const useNavMenu = () => {
       const sinceHoverOpen = Date.now() - hoverOpenedAt.current
       if (value === key && sinceHoverOpen < HOVER_CLICK_GRACE_MS)
         event.preventDefault()
+    },
+    // Radix moves along the bar on Up/Down; Down opens a closed section instead
+    // (Radix enters an open one), and Up stays put
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return
+      if (event.key === "ArrowUp") event.preventDefault()
+      if (event.key === "ArrowDown" && value !== key) {
+        event.preventDefault()
+        clearTimeout(openTimer.current)
+        hoverOpenedAt.current = 0
+        setSection(key)
+      }
     },
   })
 

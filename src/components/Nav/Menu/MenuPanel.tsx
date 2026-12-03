@@ -187,10 +187,11 @@ const hopColumn = (
   return links.sort((a, b) => distance(a) - distance(b))[0]
 }
 
-/** With the cards side by side above the columns, Up/Down link the hub card and the first column */
-const stepPastCards = (panel: HTMLElement, current: Element, down: boolean) => {
+/** With the cards side by side above the columns, Down skips from the hub card to the first column */
+const stepPastCards = (panel: HTMLElement, current: Element) => {
   const [hub, featured] = panel.querySelectorAll(`a${COLUMN_SELECTOR}`)
   if (
+    current !== hub ||
     !featured ||
     !overlapsVertically(
       hub.getBoundingClientRect(),
@@ -198,25 +199,49 @@ const stepPastCards = (panel: HTMLElement, current: Element, down: boolean) => {
     )
   )
     return null
-  const firstLink = panel.querySelector(`${COLUMN_SELECTOR} a`)
-  if (down && current === hub) return firstLink
-  if (!down && current === firstLink) return hub
-  return null
+  return panel.querySelector(`${COLUMN_SELECTOR} a`)
+}
+
+const overlapX = (a: DOMRect, b: DOMRect) =>
+  Math.min(a.right, b.right) - Math.max(a.left, b.left)
+
+/**
+ * Up from the top link of a column: the link straight above it, or the open section's
+ * trigger from the top row. Radix keeps the panel open while focus stays in the menu.
+ */
+const stepUp = (panel: HTMLElement, current: Element, column: Element) => {
+  if (column !== current && column.querySelector("a") !== current) return null
+  const box = current.getBoundingClientRect()
+  const [above] = [...panel.querySelectorAll("a")]
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(({ rect }) => rect.bottom <= box.top + 1 && overlapX(rect, box) > 0)
+    .sort(
+      (a, b) =>
+        b.rect.bottom - a.rect.bottom ||
+        overlapX(b.rect, box) - overlapX(a.rect, box)
+    )
+  if (above) return above.el
+  const triggerId = panel
+    .closest("[aria-labelledby]")
+    ?.getAttribute("aria-labelledby")
+  return triggerId ? document.getElementById(triggerId) : null
 }
 
 const handleArrowKeys = (event: KeyboardEvent<HTMLDivElement>) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   const panel = event.currentTarget
   const current = document.activeElement
-  if (!current) return
+  const column = current?.closest(COLUMN_SELECTOR)
+  if (!current || !column) return
 
   let target: Element | null | undefined
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    const column = current.closest(COLUMN_SELECTOR)
-    if (!column) return
     target = hopColumn(panel, current, column, event.key === "ArrowRight")
   } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-    target = stepPastCards(panel, current, event.key === "ArrowDown")
+    target =
+      event.key === "ArrowUp"
+        ? stepUp(panel, current, column)
+        : stepPastCards(panel, current)
     if (!target) return
   } else return
 
