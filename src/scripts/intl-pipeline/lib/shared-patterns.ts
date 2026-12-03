@@ -324,6 +324,9 @@ export const TRANSLATABLE_ATTRIBUTES = [
   "location",
   // Frontmatter-only fields. Rendered to readers, so the LLM translates them;
   // `topic` and other taxonomy slugs stay inert.
+  "metaTitle",
+  "breadcrumb",
+  "summary",
   "summaryPoints",
   "tags",
 ] as const

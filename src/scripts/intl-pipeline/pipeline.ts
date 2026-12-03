@@ -1390,11 +1390,12 @@ export function pipeline(
   if (format === "json") {
     return pipelineJson(englishA, englishB, localeA, config, llm)
   }
-  return restoreUnchangedHeadings(
+  const merged = pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  return restoreUnchangedBlocks(
     englishA,
     englishB,
     localeA,
-    pipelineMarkdown(englishA, englishB, localeA, config, llm)
+    restoreUnchangedHeadings(englishA, englishB, localeA, merged)
   )
 }
 
@@ -1446,4 +1447,166 @@ export function restoreUnchangedHeadings(
     lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
   }
   return lines.join("\n")
+}
+
+/** Body line ranges (heading excluded) by section id; ids that repeat are left out. */
+function sectionBodies(text: string): Map<string, [number, number]> {
+  const lines = text.split("\n")
+  const out = new Map<string, [number, number]>()
+  const seen = new Set<string>()
+  let startLine = 0
+  if (lines[0]?.trim() === "---") {
+    const close = lines.findIndex((l, i) => i > 0 && l.trim() === "---")
+    startLine = close === -1 ? 0 : close + 1
+  }
+  const headings = scanHeadings(text).filter(
+    (h) => h.lineIdx >= startLine && startsSection(lines[h.lineIdx])
+  )
+  out.set(PREAMBLE_ID, [startLine, headings[0]?.lineIdx ?? lines.length])
+  headings.forEach((h, i) => {
+    if (!h.id) return
+    if (seen.has(h.id)) out.delete(h.id)
+    else
+      out.set(h.id, [h.lineIdx + 1, headings[i + 1]?.lineIdx ?? lines.length])
+    seen.add(h.id)
+  })
+  return out
+}
+
+/** Blank-line-separated blocks of `lines[start, end)` as line ranges, fence-aware. */
+function blockRanges(
+  lines: string[],
+  start: number,
+  end: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  let open = -1
+  let inFence = false
+  for (let i = start; i < end; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) inFence = !inFence
+    if (!inFence && lines[i].trim() === "") {
+      if (open !== -1) out.push([open, i])
+      open = -1
+    } else if (open === -1) open = i
+  }
+  if (open !== -1) out.push([open, end])
+  return out
+}
+
+const LIST_ITEM_RE = /^\s*([-*+]|\d+[.)])\s/
+
+/** Kind, line count and list-item count: what a faithful translation keeps. */
+function blockShape(block: string[]): string {
+  const first = block[0].trimStart()
+  const kind = /^(```|~~~)/.test(first)
+    ? "fence"
+    : /^#{1,6}\s/.test(first)
+      ? "heading"
+      : LIST_ITEM_RE.test(first)
+        ? "list"
+        : first.startsWith(">")
+          ? "quote"
+          : first.startsWith("|")
+            ? "table"
+            : first.startsWith("<")
+              ? `tag${first.match(/^<\/?([\w.]*)/)?.[1] ?? ""}`
+              : first.startsWith("![")
+                ? "image"
+                : "text"
+  const items = block.filter((l) => LIST_ITEM_RE.test(l)).length
+  return `${kind}:${block.length}:${items}`
+}
+
+/** Link targets and code spans: what a translation of a block carries over verbatim. */
+function blockFingerprint(block: string[]): string {
+  const text = block.join("\n")
+  const urls = [...text.matchAll(/\]\(([^)\s]+)|href="([^"]+)"/g)].map(
+    (m) => m[1] ?? m[2]
+  )
+  const code = text.match(/`[^`\n]+`/g) ?? []
+  return [...urls, ...code].join("\0")
+}
+
+/**
+ * Locale-to-English length ratios of a section's longer prose blocks agree
+ * within 2x when the blocks really pair up; a paragraph merged in one place and
+ * split in another keeps every shape but breaks the ratio.
+ */
+function ratiosAgree(english: string[][], locale: string[][]): boolean {
+  const ratios = english
+    .map((b, i) => [b.join("\n").length, locale[i].join("\n").length])
+    .filter(([en]) => en >= 60)
+    .map(([en, loc]) => loc / en)
+  if (ratios.length < 2) return true
+  const median = [...ratios].sort((x, y) => x - y)[ratios.length >> 1]
+  return ratios.every((r) => r >= median / 2 && r <= median * 2)
+}
+
+/** Index pairs of equal items in a longest common subsequence. */
+function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
+  const dp = Array.from({ length: a.length + 1 }, () =>
+    new Array<number>(b.length + 1).fill(0)
+  )
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] =
+        a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1])
+  const pairs: Array<[number, number]> = []
+  let i = 0
+  let j = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      pairs.push([i, j])
+      i++
+      j++
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++
+    else j++
+  }
+  return pairs
+}
+
+/**
+ * A paragraph English left byte-identical keeps the locale's wording. The model
+ * retranslates a changed section whole, so its unchanged paragraphs drift from
+ * the locale's established terms (known-patterns #130-#135). Blocks map by
+ * position, so a section is touched only when the locale mirrors English-A
+ * block for block and the merge mirrors English-B.
+ */
+export function restoreUnchangedBlocks(
+  englishA: string,
+  englishB: string,
+  localeA: string,
+  merged: string
+): string {
+  const texts = [englishA, englishB, localeA, merged].map((t) => t.split("\n"))
+  const out = texts[3]
+  const bodies = texts.map((t) => sectionBodies(t.join("\n")))
+  const blocksOf = (k: number, id: string) => {
+    const range = bodies[k].get(id)
+    if (!range) return null
+    return blockRanges(texts[k], range[0], range[1]).map(([s, e]) =>
+      texts[k].slice(s, e)
+    )
+  }
+  const sameShapes = (x: string[][], y: string[][]) =>
+    x.length === y.length &&
+    x.every((b, i) => blockShape(b) === blockShape(y[i]))
+
+  for (const [id, range] of bodies[3]) {
+    const [a, b, loc, cur] = [0, 1, 2, 3].map((k) => blocksOf(k, id))
+    if (!a || !b || !loc || !cur) continue
+    if (!sameShapes(a, loc) || !sameShapes(b, cur)) continue
+    if (!ratiosAgree(a, loc)) continue
+    const curRanges = blockRanges(out, range[0], range[1])
+    const key = (block: string[]) => block.join("\n")
+    for (const [i, j] of lcsPairs(a.map(key), b.map(key))) {
+      if (key(loc[i]) === key(a[i])) continue
+      if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
+      const [s, e] = curRanges[j]
+      out.splice(s, e - s, ...loc[i])
+    }
+  }
+  return out.join("\n")
 }

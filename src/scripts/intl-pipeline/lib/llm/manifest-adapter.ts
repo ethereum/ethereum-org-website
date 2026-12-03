@@ -8,6 +8,8 @@
  * - Per-locale translation manifest for Gemini output data
  */
 
+import { execFileSync } from "child_process"
+
 import {
   type ContentTreeConfig,
   deserialize,
@@ -146,6 +148,84 @@ export function hasEnglishChanged(
           ETHEREUM_ORG_JSON_CONFIG
         )
   return hasChanges(newTree, storedManifest)
+}
+
+const gitShow = (sha: string, file: string) =>
+  execFileSync("git", ["show", `${sha}:${file}`], {
+    encoding: "utf-8",
+    maxBuffer: 1 << 28,
+    stdio: ["ignore", "pipe", "ignore"],
+  })
+
+/**
+ * The English a stored source manifest was built from. A `sourceCommitSha` the
+ * checkout cannot resolve (stamped on a branch later squash-merged, PR #20051)
+ * falls back to the file's own history, matched by rootHash; without the match
+ * the caller retranslates the file in full, which regresses established terms.
+ */
+type FoundEnglish = { content: string; sha: string; recovered: boolean }
+
+// The 24 locales of one file usually share the same missing commit
+const historyMatches = new Map<string, FoundEnglish | null>()
+
+export function englishForManifest(
+  storedManifestJson: string,
+  file: string,
+  format: "markdown" | "json",
+  maxCommits = 100
+): FoundEnglish | null {
+  const { sourceCommitSha: sha, rootHash } = JSON.parse(storedManifestJson) as {
+    sourceCommitSha?: string
+    rootHash?: string
+  }
+  if (sha && /^[0-9a-f]{40}$/i.test(sha)) {
+    try {
+      return { content: gitShow(sha, file), sha, recovered: false }
+    } catch {
+      // unresolvable: look the content up by hash below
+    }
+  }
+  if (!rootHash) return null
+  const cacheKey = `${file}\0${rootHash}\0${maxCommits}`
+  if (!historyMatches.has(cacheKey))
+    historyMatches.set(
+      cacheKey,
+      findByRootHash(file, format, rootHash, maxCommits)
+    )
+  return historyMatches.get(cacheKey) ?? null
+}
+
+function findByRootHash(
+  file: string,
+  format: "markdown" | "json",
+  rootHash: string,
+  maxCommits: number
+): FoundEnglish | null {
+  const build =
+    format === "markdown" ? buildMarkdownManifest : buildJsonManifest
+  let history: string[]
+  try {
+    history = execFileSync(
+      "git",
+      ["log", "--format=%H", "-n", String(maxCommits), "HEAD", "--", file],
+      { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
+    )
+      .split("\n")
+      .filter(Boolean)
+  } catch {
+    return null
+  }
+  for (const commit of history) {
+    let content: string
+    try {
+      content = gitShow(commit, file)
+    } catch {
+      continue
+    }
+    if (JSON.parse(build(content, file)).rootHash === rootHash)
+      return { content, sha: commit, recovered: true }
+  }
+  return null
 }
 
 /**

@@ -14,9 +14,12 @@
  * translations start from nothing, so they get the absolute bar.
  */
 
+import matter from "gray-matter"
+
 import { escapeHeadingIds } from "../../../lib/md/escapeHeadingIds"
 
 import { RunFuseExceededError } from "./llm/cost-meter"
+import { TRANSLATABLE_ATTRIBUTES } from "./shared-patterns"
 import {
   fenceIdentities,
   type Finding,
@@ -225,10 +228,44 @@ export async function mdxCompileError(
   }
 }
 
+function frontmatterData(markdown: string): Record<string, unknown> {
+  try {
+    return matter(markdown).data
+  } catch {
+    return {}
+  }
+}
+
+/**
+ * Translatable frontmatter strings an incremental run shipped in English where
+ * the locale had a translation (known-patterns #120, #132).
+ */
+export function englishFrontmatter(input: GateInput): string[] {
+  if (input.fileType !== "markdown" || input.mode !== "incremental") return []
+  if (input.baseline === undefined) return []
+  const [en, out, base] = [input.english, input.output, input.baseline].map(
+    frontmatterData
+  )
+  const baseEn = frontmatterData(input.baselineEnglish ?? input.english)
+  return TRANSLATABLE_ATTRIBUTES.filter((key) => {
+    const value = en[key]
+    return (
+      typeof value === "string" &&
+      // A name (`EVM`, `Pectra`, `Justin Drake`) rightly stays as it is
+      /(?<!\p{L})\p{Ll}{4,}(?!\p{L})/u.test(value) &&
+      out[key] === value &&
+      typeof base[key] === "string" &&
+      base[key] !== value &&
+      base[key] !== baseEn[key]
+    )
+  }).map((key) => `frontmatter-english: ${key}`)
+}
+
 export async function runGates(input: GateInput): Promise<GateResult> {
   const failures: string[] = []
 
   for (const f of structuralRegressions(input)) failures.push(`structure ${f}`)
+  for (const f of englishFrontmatter(input)) failures.push(`structure ${f}`)
 
   if (input.fileType === "markdown") {
     const err = await mdxCompileError(input.output)

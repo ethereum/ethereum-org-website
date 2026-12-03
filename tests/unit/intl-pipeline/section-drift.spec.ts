@@ -1,0 +1,234 @@
+/**
+ * Defects from the 2026-12-02 runs (PRs #20051, #20052, #20060): unchanged
+ * paragraphs reworded when their section was retranslated, rendered
+ * frontmatter keys (`metaTitle`, `breadcrumb`) shipped in English, and a
+ * manifest commit CI could not resolve forcing a full retranslation.
+ */
+
+import { execFileSync } from "child_process"
+
+import { expect, test } from "@playwright/test"
+
+// Side-effect import: config.ts throws on a missing GITHUB_API_TOKEN at import time.
+import "./env-shim"
+
+import { getLlmSectionIds, pipeline } from "@/scripts/intl-pipeline"
+import { englishFrontmatter } from "@/scripts/intl-pipeline/lib/gates"
+import {
+  buildMarkdownManifest,
+  englishForManifest,
+} from "@/scripts/intl-pipeline/lib/llm/manifest-adapter"
+import { restoreUnchangedBlocks } from "@/scripts/intl-pipeline/pipeline"
+
+test.describe("paragraphs English left unchanged", () => {
+  const enA =
+    "## Proofs {#proofs}\n\nA statement is sound.\n\nThe cave story.\n\n- complete\n- sound\n"
+  const enB = enA.replace("The cave story.", "The cave story, extended.")
+  const locA =
+    "## Beweise {#proofs}\n\nEine Aussage ist korrekt.\n\nDie Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
+  // The model reworded the whole section, not just the changed paragraph
+  const merged =
+    "## Beweise {#proofs}\n\nEine Behauptung ist stichhaltig.\n\nDie erweiterte Höhlengeschichte.\n\n- lückenlos\n- stichhaltig\n"
+
+  test("keep the locale's wording", () => {
+    expect(restoreUnchangedBlocks(enA, enB, locA, merged)).toBe(
+      "## Beweise {#proofs}\n\nEine Aussage ist korrekt.\n\nDie erweiterte Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
+    )
+  })
+
+  test("map past a paragraph English inserted", () => {
+    const enB2 = enA.replace("The cave story.", "New.\n\nThe cave story.")
+    const merged2 =
+      "## Beweise {#proofs}\n\nEine Behauptung ist stichhaltig.\n\nNeu.\n\nDie Geschichte der Höhle.\n\n- lückenlos\n- stichhaltig\n"
+    expect(restoreUnchangedBlocks(enA, enB2, locA, merged2)).toBe(
+      "## Beweise {#proofs}\n\nEine Aussage ist korrekt.\n\nNeu.\n\nDie Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
+    )
+  })
+
+  test("leave a section alone when the locale's blocks don't mirror English", () => {
+    const joined =
+      "## Beweise {#proofs}\n\nEine Aussage ist korrekt. Die Höhlengeschichte.\n\n- vollständig\n- korrekt\n"
+    expect(restoreUnchangedBlocks(enA, enB, joined, merged)).toBe(merged)
+  })
+
+  test("leave a section alone when the merge's blocks don't mirror English", () => {
+    const short =
+      "## Beweise {#proofs}\n\nEine Behauptung ist stichhaltig.\n\n- lückenlos\n- stichhaltig\n"
+    expect(restoreUnchangedBlocks(enA, enB, locA, short)).toBe(short)
+  })
+
+  test("prefer the fresh translation over a locale block still in English", () => {
+    const partly = locA.replace(
+      "Eine Aussage ist korrekt.",
+      "A statement is sound."
+    )
+    expect(restoreUnchangedBlocks(enA, enB, partly, merged)).toContain(
+      "Eine Behauptung ist stichhaltig."
+    )
+  })
+
+  test("a list whose item count differs is not swapped", () => {
+    const locMore = locA.replace("- korrekt\n", "- korrekt\n- extra\n")
+    expect(restoreUnchangedBlocks(enA, enB, locMore, merged)).toBe(merged)
+  })
+
+  test("blank lines inside a fence don't split blocks", () => {
+    const fence = "```js\nconst a = 1\n\nconst b = 2\n```"
+    const a = `## Code {#code}\n\nIntro.\n\n${fence}\n\nOutro.\n`
+    const b = a.replace("Outro.", "Outro, new.")
+    const loc = `## Code {#code}\n\nEinleitung.\n\n${fence}\n\nSchluss.\n`
+    const m = `## Code {#code}\n\nVorwort.\n\n${fence}\n\nNeuer Schluss.\n`
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(
+      `## Code {#code}\n\nEinleitung.\n\n${fence}\n\nNeuer Schluss.\n`
+    )
+  })
+
+  test("pipeline restores them after a section retranslation", () => {
+    const out = pipeline(enA, enB, locA, "markdown", (id) =>
+      id === "proofs" ? merged.split("\n").slice(2).join("\n") : ""
+    )
+    expect(out).toContain("Eine Aussage ist korrekt.")
+    expect(out).toContain("Die erweiterte Höhlengeschichte.")
+    expect(out).toContain("- vollständig\n- korrekt")
+  })
+
+  test("the preamble is covered too", () => {
+    const a =
+      "---\ntitle: T\n---\n\nIntro one.\n\nIntro two.\n\n## S {#s}\n\nX.\n"
+    const b = a.replace("Intro two.", "Intro two, new.")
+    const loc =
+      "---\ntitle: T\n---\n\nEinleitung eins.\n\nEinleitung zwei.\n\n## S {#s}\n\nX.\n"
+    const m =
+      "---\ntitle: T\n---\n\nErste Einleitung.\n\nEinleitung zwei, neu.\n\n## S {#s}\n\nX.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toContain(
+      "Einleitung eins.\n\nEinleitung zwei, neu."
+    )
+  })
+
+  test("a merge and a split in one section keep the fresh translation", () => {
+    const p = (n: number) =>
+      `English paragraph number ${n}, long enough to count as real prose here.`
+    const a = `## S {#s}\n\n${[p(1), p(2), p(3), `${p(4)} ${p(5)}`, p(6)].join("\n\n")}\n`
+    const b = a.replace(p(3), "Changed paragraph three.")
+    const l = (n: number) =>
+      `Deutscher Absatz Nummer ${n}, lang genug, um hier als echter Text zu gelten.`
+    // Paragraphs 2+3 merged, 4+5 split: shapes still match English A
+    const loc = `## S {#s}\n\n${[l(1), `${l(2)} ${l(3)}`, l(4), l(5), l(6)].join("\n\n")}\n`
+    const m = `## S {#s}\n\n${["M1.", "M2.", "M3.", "M4 M5.", "M6."].join("\n\n")}\n`
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+
+  test("a block whose links differ from English is not restored", () => {
+    const a = "## S {#s}\n\nSee [docs](/a/).\n\nOld.\n"
+    const b = a.replace("Old.", "New.")
+    const loc = "## S {#s}\n\nSiehe [Doku](/b/).\n\nAlt.\n"
+    const m = "## S {#s}\n\nSiehe die [Doku](/a/).\n\nNeu.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+
+  test("a whitespace-only English edit is not undone", () => {
+    const a = "## S {#s}\n\nLine one  \nline two\n\nOld.\n"
+    const b = "## S {#s}\n\nLine one\nline two\n\nNew.\n"
+    const loc = "## S {#s}\n\nZeile eins  \nZeile zwei\n\nAlt.\n"
+    const m = "## S {#s}\n\nZeile eins\nZeile zwei\n\nNeu.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+})
+
+test.describe("rendered frontmatter keys", () => {
+  const body = "\n## Section {#sec}\n\nBody.\n"
+  const fm = (metaTitle: string, breadcrumb: string) =>
+    `---\ntitle: "Web3"\nmetaTitle: "${metaTitle}"\nbreadcrumb: "${breadcrumb}"\n---\n${body}`
+  const enA = fm("Web3 and the internet", "Web3")
+  const enB = fm("web3 and the internet", "web3")
+  const locA = fm("Web3 und das Internet", "Web3 (de)")
+
+  test("an edited metaTitle or breadcrumb goes to the model", () => {
+    expect(getLlmSectionIds(enA, enB, "markdown").sort()).toEqual([
+      "frontmatter:breadcrumb",
+      "frontmatter:metaTitle",
+    ])
+  })
+
+  test("and is written translated", () => {
+    const out = pipeline(enA, enB, locA, "markdown", (id, text) =>
+      id === "frontmatter:metaTitle" ? "web3 und das Internet" : text
+    )
+    expect(out).toContain('metaTitle: "web3 und das Internet"')
+  })
+
+  const gate = (output: string, baseline = locA) =>
+    englishFrontmatter({
+      destPath: "x.md",
+      fileType: "markdown",
+      english: enB,
+      output,
+      baseline,
+      baselineEnglish: enA,
+      mode: "incremental",
+    })
+
+  test("the gate fails English where the locale had a translation", () => {
+    expect(gate(fm("web3 and the internet", "web3 (de)"))).toEqual([
+      "frontmatter-english: metaTitle",
+    ])
+  })
+
+  test("the gate allows a name, which rightly stays as it is", () => {
+    const name = (title: string) => `---\ntitle: "${title}"\n---\n${body}`
+    expect(
+      englishFrontmatter({
+        destPath: "x.md",
+        fileType: "markdown",
+        english: name("EVM"),
+        output: name("EVM"),
+        baseline: name("Máquina Virtual de Ethereum"),
+        baselineEnglish: name("Ethereum Virtual Machine"),
+        mode: "incremental",
+      })
+    ).toEqual([])
+  })
+
+  test("the gate allows a value the locale already kept in English", () => {
+    expect(gate(enB, fm("Web3 and the internet", "Web3"))).toEqual([])
+  })
+})
+
+test.describe("englishForManifest", () => {
+  const file = "public/content/web3/index.md"
+  const head = execFileSync("git", ["show", `HEAD:${file}`], {
+    encoding: "utf-8",
+  })
+
+  test("reads the manifest's own commit", () => {
+    const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf-8",
+    }).trim()
+    const found = englishForManifest(
+      buildMarkdownManifest(head, file, sha),
+      file,
+      "markdown"
+    )
+    expect(found).toMatchObject({ content: head, sha, recovered: false })
+  })
+
+  test("finds an unresolvable commit's English by rootHash", () => {
+    const found = englishForManifest(
+      buildMarkdownManifest(head, file, "f".repeat(40)),
+      file,
+      "markdown"
+    )
+    expect(found?.recovered).toBe(true)
+    expect(found?.content).toBe(head)
+  })
+
+  test("returns null when nothing in history matches", () => {
+    const manifest = JSON.parse(
+      buildMarkdownManifest(head, file, "f".repeat(40))
+    )
+    manifest.rootHash = "0".repeat(64)
+    expect(
+      englishForManifest(JSON.stringify(manifest), file, "markdown", 5)
+    ).toBeNull()
+  })
+})
