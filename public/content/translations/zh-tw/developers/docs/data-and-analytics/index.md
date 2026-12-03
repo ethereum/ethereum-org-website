@@ -32,6 +32,8 @@ lang: zh-tw
 - GraphQL 查詢：提供強大的 GraphQL 介面來查詢索引資料，使資料檢索變得非常簡單
 - 自訂：定義您自己轉換和儲存區塊鏈資料的邏輯，並重複使用其他開發人員在 The Graph 網路上發布的子圖
 
+The Graph 也支援 [Substreams](https://docs.substreams.dev/)，它能從 [Firehose](https://firehose.streamingfast.io/) 串流完整的區塊，並使用平行的 Rust 模組對其進行索引。[StreamingFast](https://streamingfast.io/) 和 [Pinax](https://pinax.network/) 提供了託管端點。
+
 遵循此[快速入門](https://thegraph.com/docs/en/quick-start/)指南，在 5 分鐘內建立、部署和查詢子圖。
 
 ## 客戶端多樣性 {#client-diversity}
