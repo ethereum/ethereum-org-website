@@ -32,6 +32,8 @@ Pamoja na The Graph, wasanidi wanaweza kufaidika na:
 - Maswali ya GraphQL: Hutoa kiolesura chenye nguvu cha GraphQL cha kuuliza data iliyofaharisiwa, na kufanya urejeshaji wa data kuwa rahisi sana
 - Ubinafsishaji: Fafanua mantiki yako mwenyewe ya kubadilisha na kuhifadhi data ya mnyororo wa vitalu, na utumie tena grafu ndogo zilizochapishwa na wasanidi wengine kwenye Mtandao wa The Graph
 
+The Graph pia inasaidia [Substreams](https://docs.substreams.dev/), ambayo hutiririsha vitalu kamili kutoka [Firehose](https://firehose.streamingfast.io/) na kuvifaharisi kwa kutumia moduli sambamba za Rust. Vituo vya mwisho vilivyopangishwa vinapatikana kutoka [StreamingFast](https://streamingfast.io/) na [Pinax](https://pinax.network/).
+
 Fuata mwongozo huu wa [kuanza haraka](https://thegraph.com/docs/en/quick-start/) ili kuunda, kusambaza, na kuuliza grafu ndogo ndani ya dakika 5.
 
 ## Anuwai ya wateja {#client-diversity}

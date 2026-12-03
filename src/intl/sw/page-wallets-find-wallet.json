@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Inadumishwa kikamilifu, na usaidizi unapatikana kwa watumiaji.",
   "page-find-wallet-methodology-criterion-honest-info": "Hutoa maelezo ya uorodheshaji ya kweli na sahihi. Bidhaa zinazogushi maelezo huondolewa.",
   "page-find-wallet-methodology-criterion-contact": "Ina mtu maalum wa kuwasiliana naye ili tuweze kuthibitisha maelezo yanapobadilika.",
-  "page-find-wallet-methodology-criterion-eip1559": "Inaauni miamala ya EIP-1559 (aina ya 2) kwenye Mtandao Mkuu wa Ethereum.",
+  "page-find-wallet-methodology-criterion-eip1559": "Inaauni soko la sasa la ada la Ethereum kwenye Mtandao Mkuu (EIP-1559, EIP-7702 au ERC-4337), sio tu miamala ya kizamani ya bei ya gesi.",
   "page-find-wallet-methodology-criterion-ux": "Inatoa matumizi yanayoweza kukaguliwa. Ikiwa timu yetu itaona bidhaa ni ngumu kutumia, tunaweza kuomba maboresho kabla ya kuiorodhesha.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "Inaangazia Ethereum, huku Ethereum au Tabaka la 2 (L2) ikiwekwa kama mtandao chaguomsingi.",
   "page-find-wallet-methodology-verification": "Uorodheshaji si wa kudumu. Watoa huduma za mikoba wanatakiwa kuwasilisha upya maelezo kila baada ya miezi sita. Ikiwa timu haitajibu, tunaondoa mkoba. Hii huweka saraka kuwa sahihi kadiri bidhaa zinavyobadilika.",

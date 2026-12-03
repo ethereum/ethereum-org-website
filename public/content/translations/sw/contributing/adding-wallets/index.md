@@ -18,14 +18,14 @@ Mikoba inabadilika kwa kasi katika Ethereum. Tumejaribu kuunda mfumo wa haki wa 
 
 ### Vigezo vya kujumuishwa: mambo ya lazima {#the-must-haves}
 
-- **Bidhaa iliyojaribiwa kiusalama** - iwe kupitia ukaguzi, timu ya usalama ya ndani, msimbo wa chanzo wazi, au mbinu nyingine, usalama wa mkoba wako lazima uwe wa kutegemewa. Hii inapunguza hatari kwa watumiaji wetu na inatuonyesha kuwa unachukulia usalama kwa uzito.
-- **Mkoba ambao umekuwa "hewani" kwa zaidi ya miezi sita AU kutolewa na kikundi chenye rekodi nzuri** - hii ni dalili nyingine ya usalama. Miezi sita ni muda mzuri wa hitilafu muhimu na unyonyaji kupatikana. Tunaomba miezi sita ili kusaidia kuchuja miradi iliyonakiliwa (forks) ambayo hutelekezwa haraka.
-- **Inafanyiwa kazi na timu inayoendelea** - hii inasaidia kuhakikisha ubora na kwamba mtumiaji atapata usaidizi kwa maswali yao.
-- **Taarifa za uorodheshaji za kweli na sahihi** - inatarajiwa kwamba mapendekezo yoyote ya uorodheshaji kutoka kwa miradi yanakuja na taarifa za kweli na sahihi. Bidhaa zinazodanganya taarifa za uorodheshaji, kama vile kutangaza bidhaa yako ni "chanzo wazi" wakati sio, zitaondolewa.
+- **Bidhaa iliyojaribiwa kiusalama** - iwe kupitia ukaguzi, timu ya ndani ya usalama, msimbo wa chanzo wazi, au mbinu nyingine, usalama wa mkoba wako lazima uwe wa kutegemewa. Hii inapunguza hatari kwa watumiaji wetu na inatuonyesha kuwa unachukulia usalama kwa uzito.
+- **Mkoba ambao umekuwa ukifanya kazi kwa zaidi ya miezi sita AU kutolewa na kikundi chenye rekodi nzuri** - hii ni dalili nyingine ya usalama. Miezi sita ni muda mzuri kwa hitilafu muhimu na udhaifu kugunduliwa. Tunaomba miezi sita ili kusaidia kuchuja miradi iliyogawanywa ambayo huachwa haraka.
+- **Inafanyiwa kazi na timu tendaji** - hii inasaidia kuhakikisha ubora na kwamba mtumiaji atapata usaidizi kwa maswali yake.
+- **Taarifa za uorodheshaji za kweli na sahihi** - inatarajiwa kwamba mapendekezo yoyote ya uorodheshaji kutoka kwenye miradi yaje na taarifa za kweli na sahihi. Bidhaa zinazodanganya taarifa za uorodheshaji, kama vile kutangaza bidhaa yako ni ya "chanzo wazi" wakati sio, zitaondolewa.
 - **Mtu wa kuwasiliana naye** - Mtu wa kuwasiliana naye kwa ajili ya mkoba atatusaidia sana kupata taarifa sahihi mabadiliko yanapofanywa. Hii itafanya usasishaji wa ethereum.org uweze kudhibitiwa wakati wa kukusanya taarifa za baadaye.
-- **Miamala ya EIP-1559 (aina ya 2)** - mkoba wako lazima uwezeshe miamala ya EIP-1559 (aina ya 2) kwa miamala kwenye Mtandao Mkuu wa Ethereum.
-- **Uzoefu mzuri wa mtumiaji** - Ingawa uzoefu wa mtumiaji (UX) unategemea mtazamo, ikiwa wanachama kadhaa wa timu kuu watajaribu bidhaa na kuona ni ngumu kutumia, tunahifadhi haki ya kukataa mkoba na badala yake tutatoa mapendekezo muhimu ya kuboresha. Hili linafanywa ili kulinda watumiaji wetu ambao wengi wao ni wanaoanza.
-- **Inayolenga Ethereum** - Mkoba lazima utoe uzoefu wa kimsingi unaolenga Ethereum. Hii inamaanisha Ethereum (au tabaka la 2 (l2) lolote) imewekwa kama mtandao chaguomsingi, rasilimali za ERC zinawezeshwa ipasavyo, na vipengele vinalingana na mfumo wa ikolojia wa Ethereum. Mikoba inayotanguliza matabaka ya 1 mbadala kwenye kiolesura cha mtumiaji (UI) haitaorodheshwa. 
+- **Inasaidia soko la sasa la ada la Ethereum** - mkoba wako lazima usaidie ada za miamala zinazobadilika kwa akaunti na mifumo ya miamala inayoitumia kwenye Mtandao Mkuu wa Ethereum, na lazima isitegemee pekee miamala ya kizamani ya `gasPrice`. Hili linaweza kutimizwa kupitia miamala ya EIP-1559, EIP-7702, au udhanifu wa akaunti wa ERC-4337.
+- **Uzoefu mzuri wa mtumiaji** - Ingawa uzoefu wa mtumiaji (UX) unategemea mtazamo wa mtu, ikiwa wanachama kadhaa wa timu kuu watajaribu bidhaa na kuona ni ngumu kutumia, tunahifadhi haki ya kukataa mkoba na badala yake tutatoa mapendekezo muhimu ya kuboresha. Hili linafanywa ili kulinda watumiaji wetu ambao wengi wao ni wanaoanza.
+- **Inayolenga Ethereum** - Mkoba lazima utoe uzoefu wa kimsingi unaolenga Ethereum. Hii inamaanisha Ethereum (au L2 yoyote) imewekwa kama mtandao chaguomsingi, rasilimali za ERC zinasaidiwa ipasavyo, na vipengele vinalingana na mfumo wa ikolojia wa Ethereum. Mikoba inayopeana kipaumbele tabaka la 1 mbadala kwenye kiolesura cha mtumiaji (UI) haitaorodheshwa.
 
 ### Uondoaji wa bidhaa {#product-removals}
 
@@ -33,26 +33,26 @@ Mikoba inabadilika kwa kasi katika Ethereum. Tumejaribu kuunda mfumo wa haki wa 
 
 ### Vigezo vingine: mambo mazuri kuwa nayo {#the-nice-to-haves}
 
-- **Inapatikana ulimwenguni kote** - mkoba wako hauna vikwazo vya kijiografia au mahitaji ya KYC ambayo yanatenga baadhi ya watu kupata huduma yako.
+- **Inapatikana ulimwenguni kote** - mkoba wako hauna vikwazo vya kijiografia au mahitaji ya KYC ambayo yanatenga baadhi ya watu kufikia huduma yako.
 - **Inapatikana katika lugha nyingi** - mkoba wako umetafsiriwa katika lugha nyingi kuruhusu watumiaji kote ulimwenguni kuufikia.
 - **Chanzo wazi** - msimbo wa mradi wako wote (sio tu moduli) unapaswa kufikiwa na unapaswa kukubali maombi ya kuvuta (PRs) kutoka kwa jamii pana.
 - **Isiyo ya udhamini** - watumiaji wanadhibiti fedha zao. Ikiwa bidhaa yako itatoweka, watumiaji bado wanaweza kufikia na kuhamisha fedha zao.
-- **Uwezeshaji wa mkoba wa maunzi** - watumiaji wanaweza kuunganisha mkoba wa maunzi wao ili kutia saini miamala.
-- **WalletConnect** - watumiaji wanaweza kuunganisha kwenye programu tumizi zilizogatuliwa (dapps) wakitumia WalletConnect.
-- **Kuingiza vituo vya mwisho vya RPC vya Ethereum** - watumiaji wanaweza kuingiza data ya RPC ya nodi, kuwaruhusu kuunganisha kwenye nodi wanayoichagua, au mitandao mingine inayoendana na EVM.
-- **NFTs** - watumiaji wanaweza kutazama na kuingiliana na NFT zao kwenye mkoba.
+- **Usaidizi wa mkoba wa maunzi** - watumiaji wanaweza kuunganisha mkoba wao wa maunzi ili kutia saini miamala.
+- **WalletConnect** - watumiaji wanaweza kuunganisha kwenye dapps wakitumia WalletConnect.
+- **Kuleta vituo vya mwisho vya RPC vya Ethereum** - watumiaji wanaweza kuleta data ya RPC ya nodi, kuwaruhusu kuunganisha kwenye nodi wanayoichagua, au mitandao mingine inayoendana na EVM.
+- **NFTs** - watumiaji wanaweza kutazama na kuingiliana na NFTs zao kwenye mkoba.
 - **Kuunganisha kwenye programu za Ethereum** - watumiaji wanaweza kuunganisha na kutumia programu za Ethereum.
 - **Uwekaji dhamana** - watumiaji wanaweza kuweka dhamana moja kwa moja kupitia mkoba.
-- **Mabadilishano** - watumiaji wanaweza kubadilisha tokeni kupitia mkoba.
-- **Mitandao ya minyororo mingi** - mkoba wako unawawezesha watumiaji kufikia mitandao mingi ya mnyororo wa vitalu kwa chaguomsingi.
-- **Mitandao ya tabaka la 2 (l2)** - mkoba wako unawawezesha watumiaji kufikia mitandao ya tabaka la 2 (l2) kwa chaguomsingi.
-- **Kubinafsisha ada za gesi** - mkoba wako unaruhusu watumiaji kubinafsisha ada zao za gesi za muamala (ada ya msingi, ada ya kipaumbele, ada ya juu zaidi).
-- **Uwezeshaji wa ENS** - mkoba wako unaruhusu watumiaji kutuma miamala kwa majina ya ENS.
-- **Uwezeshaji wa ERC-20** - mkoba wako unaruhusu watumiaji kuingiza mikataba ya tokeni za ERC-20, au kuuliza na kuonyesha tokeni za ERC-20 kiotomatiki.
-- **Kununua kripto** - mkoba wako unawawezesha watumiaji kununua moja kwa moja na uingizaji kwenye kripto.
-- **Kuuza kwa fiat** - mkoba wako unawawezesha watumiaji kuuza na kutoa kwa fiat moja kwa moja kwenye kadi au akaunti ya benki.
-- **Saini-nyingi** - mkoba wako unawezesha saini nyingi ili kutia saini muamala.
-- **Urejeshaji wa kijamii** - mkoba wako unawezesha walezi na mtumiaji anaweza kurejesha mkoba wao ikiwa watapoteza kirai cha mbegu chao wakitumia walezi hawa.
+- **Mabadilishano** - watumiaji wanaweza kubadilishana tokeni kupitia mkoba.
+- **Mitandao ya minyororo mingi** - mkoba wako unasaidia watumiaji kufikia mitandao mingi ya mnyororo wa vitalu kwa chaguomsingi.
+- **Mitandao ya tabaka la 2** - mkoba wako unasaidia watumiaji kufikia mitandao ya tabaka la 2 kwa chaguomsingi.
+- **Kubinafsisha ada za gesi** - mkoba wako unaruhusu watumiaji kurekebisha ada zao za miamala au kipaumbele.
+- **Usaidizi wa ENS** - mkoba wako unaruhusu watumiaji kutuma miamala kwenye majina ya ENS.
+- **Usaidizi wa ERC-20** - mkoba wako unaruhusu watumiaji kuleta mikataba ya tokeni za ERC-20, au kuuliza na kuonyesha tokeni za ERC-20 kiotomatiki.
+- **Kununua kripto** - mkoba wako unasaidia watumiaji kununua moja kwa moja na uingizaji kwenye kripto.
+- **Kuuza kwa fiat** - mkoba wako unasaidia watumiaji kuuza na kutoa kwa fiat moja kwa moja kwenye kadi au akaunti ya benki.
+- **Saini-nyingi** - mkoba wako unasaidia saini nyingi ili kutia saini muamala.
+- **Urejeshaji wa kijamii** - mkoba wako unasaidia walezi na mtumiaji anaweza kurejesha mkoba wake ikiwa atapoteza kirai chake cha mbegu akitumia walezi hawa.
 - **Timu maalum ya usaidizi** - mkoba wako una timu maalum ya usaidizi ambapo watumiaji wanaweza kwenda wanapokumbana na matatizo.
 - **Rasilimali za elimu/nyaraka** - bidhaa yako inapaswa kuwa na uzoefu wa uingizaji ulioundwa vizuri ili kusaidia na kuelimisha watumiaji. Au ushahidi wa maudhui ya jinsi ya kufanya kama vile makala au video.
 
@@ -71,8 +71,9 @@ Kama ilivyo asili ya kubadilika ya Ethereum, timu na bidhaa huja na kuondoka na 
 - kuhakikisha kwamba mikoba yote na programu tumizi zilizogatuliwa (dapps) zilizoorodheshwa bado zinatimiza vigezo vyetu
 - kuthibitisha hakuna bidhaa ambazo zimependekezwa ambazo zinakidhi vigezo vyetu zaidi kuliko zile zilizoorodheshwa kwa sasa
 
-ethereum.org inadumishwa na jamii ya chanzo wazi na tunategemea jamii kusaidia kusasisha haya. Ikiwa utagundua taarifa yoyote kuhusu mikoba iliyoorodheshwa inayohitaji kusasishwa, tafadhali [fungua suala](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) au [ombi la kuvuta (pull request)](https://github.com/ethereum/ethereum-org-website/pulls)!
+Baadhi ya sifa za mkoba, kama vile usaidizi wa ERC-5792, zinachukuliwa kutoka [Walletbeat](https://github.com/walletbeat/walletbeat) ambapo inakadiria mkoba. Ikiwa mojawapo ya thamani hizi si sahihi, tafadhali wasilisha masahihisho kwa Walletbeat; sisi hufanya usawazishaji upya mara kwa mara kutoka kwayo. Mikoba ambayo Walletbeat haijumuishi inasasishwa kupitia uwasilishaji upya wa kawaida wa miezi 6.
 
+ethereum.org inadumishwa na jamii ya chanzo wazi na tunategemea jamii kusaidia kusasisha haya. Ikiwa utagundua taarifa yoyote kuhusu mikoba iliyoorodheshwa inayohitaji kusasishwa, tafadhali [fungua suala](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) au [ombi la kuvuta (pull request)](https://github.com/ethereum/ethereum-org-website/pulls)!
 
 ## Masharti ya matumizi {#terms-of-use}
 
