@@ -32,6 +32,8 @@ Dzięki The Graph deweloperzy mogą korzystać z:
 - Zapytań GraphQL: Zapewnia potężny interfejs GraphQL do odpytywania zindeksowanych danych, co sprawia, że pobieranie danych jest niezwykle proste
 - Dostosowywania: Zdefiniuj własną logikę przekształcania i przechowywania danych z blockchaina oraz ponownie wykorzystuj podgrafy opublikowane przez innych deweloperów w sieci The Graph
 
+The Graph obsługuje również [Substreams](https://docs.substreams.dev/), które przesyłają strumieniowo pełne bloki z [Firehose](https://firehose.streamingfast.io/) i indeksują je za pomocą równoległych modułów Rust. Hostowane punkty końcowe udostępniają [StreamingFast](https://streamingfast.io/) i [Pinax](https://pinax.network/).
+
 Postępuj zgodnie z tym [przewodnikiem szybkiego startu](https://thegraph.com/docs/en/quick-start/), aby utworzyć, wdrożyć i odpytać podgraf w ciągu 5 minut.
 
 ## Różnorodność klientów {#client-diversity}
