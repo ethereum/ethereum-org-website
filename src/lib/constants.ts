@@ -227,3 +227,11 @@ export const LINE_CLAMP_CLASS_MAPPING = {
   3: "line-clamp-3",
   4: "line-clamp-4",
 } as const
+
+/** `WhitepaperBridge`'s "what's changed" items, as `component-whitepaper` keys. */
+export const WHITEPAPER_EVOLUTION_KEYS = [
+  "evolution-pos",
+  "evolution-l2",
+  "evolution-usecases",
+  "evolution-standards",
+]

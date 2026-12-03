@@ -399,3 +399,54 @@ test("developer docs links read as the nested nav list", async () => {
   expect(out).toMatch(/^ {2}- \[.+\]\(\/developers\/docs\/.+\)$/m)
   expect(out).not.toMatch(/docs-nav-/)
 })
+
+test("the solo staking widgets read as their copy and links", async () => {
+  const steps = (await write("<StakingHowSoloWorks />")).split("\n")
+  expect(steps).toHaveLength(6)
+  expect(steps[0]).toMatch(/^1\. .*\[.+\]\(\/run-a-node\/\)/)
+  expect(await write("<StakingGuides />")).toMatch(
+    /^- \[.+\]\(https:\/\/.+\): .+/
+  )
+  const launchpad = await write("<StakingLaunchpadWidget />")
+  expect(launchpad).toContain("(https://launchpad.ethereum.org)")
+  expect(launchpad).toContain("(#node-and-client-tools)")
+  expect(
+    await write('<StakingCommunityCallout className="my-16" />')
+  ).toContain("- [Discord](https://discord.gg/ethstaker)")
+  expect(await write("<ProductDisclaimer />")).toMatch(/^> ⚠️ .*\*\*.+\*\*/)
+  for (const tag of [
+    "<StakingHowSoloWorks />",
+    "<StakingGuides />",
+    "<StakingLaunchpadWidget />",
+  ])
+    expect(await write(tag), tag).not.toMatch(/[{}]|<[a-z]|page-staking-/)
+})
+
+test("a tweet reads as a link to the post, and a bad id fails", async () => {
+  expect(await write('<TweetEmbed id="1374069664297406467" />')).toBe(
+    "[Twitter](https://x.com/i/status/1374069664297406467)"
+  )
+  await expect(write('<TweetEmbed id="x/1" />')).rejects.toThrow(
+    /invalid tweet id/
+  )
+})
+
+test("the whitepaper bridge and app stories read as their copy", async () => {
+  const bridge = await write("<WhitepaperBridge />")
+  expect(bridge).toContain("**2014**")
+  expect(bridge.match(/^- /gm)).toHaveLength(6)
+  const stories = await write("<WhatAreAppsStories />")
+  expect(stories.match(/^> -- \*\*.+\*\*, .+$/gm)).toHaveLength(3)
+  expect(stories.split("\n").every((line) => /^(>( .*)?)?$/.test(line))).toBe(
+    true
+  )
+})
+
+test("quizzes and widgets write nothing", async () => {
+  for (const tag of [
+    '<QuizWidget quizKey="defi" />',
+    "<TranslationChartImage />",
+    "<MatomoOptOut />",
+  ])
+    expect(await write(tag), tag).toBe("")
+})

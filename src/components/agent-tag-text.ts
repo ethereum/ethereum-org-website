@@ -5,6 +5,7 @@ import { parse } from "yaml"
 import type { AgentTagWriter, AgentText, StakingPage } from "@/lib/types"
 
 import { formatDateTime, getValidDate } from "@/lib/utils/date"
+import { storyText } from "@/lib/utils/stories"
 import { getVideoData } from "@/lib/utils/videos"
 
 import networkUpgradeSummaryData, {
@@ -13,12 +14,22 @@ import networkUpgradeSummaryData, {
 } from "@/data/networkUpgradeSummaryData"
 import { type ProductListEntry, productLists } from "@/data/product-lists"
 import {
+  STAKING_COMMUNITY_LINKS,
   stakingComparisons,
   stakingComparisonTargets,
   stakingConsiderations,
+  stakingGuides,
+  stakingHowSoloWorks,
 } from "@/data/staking"
 import stakingProducts from "@/data/staking-products.json"
+import tenYearStories, { whatAreAppsStories } from "@/data/tenYearStories"
 import { EIP_STATUS_LABELS, upgrades } from "@/data/upgrades"
+
+import {
+  CANONICAL_STAKING_TESTNET,
+  DEFAULT_LOCALE,
+  WHITEPAPER_EVOLUTION_KEYS,
+} from "@/lib/constants"
 
 const list = (items: (string | 0 | false | null | undefined)[]) =>
   items
@@ -196,6 +207,118 @@ const developerDocsLinks: AgentTagWriter = ({ headerId }, text) => {
     .join("\n")
 }
 
+const strong = (chunks: string) => `**${chunks}**`
+
+const stakingCommunityCallout: AgentTagWriter = (_, text) => {
+  const t = staking(text)
+  return blocks([
+    `**${t("page-staking-join-community")}**`,
+    t("page-staking-join-community-desc"),
+    list([
+      `[${text.t("common", "rollup-component-website")}](${STAKING_COMMUNITY_LINKS.website})`,
+      `[Discord](${STAKING_COMMUNITY_LINKS.discord})`,
+      `[Reddit](${STAKING_COMMUNITY_LINKS.reddit})`,
+    ]),
+  ])
+}
+
+const stakingGuidesText: AgentTagWriter = (_, text) => {
+  const t = staking(text)
+  return list(
+    stakingGuides.map(
+      ({ title, link, description }) =>
+        `[${t(title)}](${link}): ${t(description)}`
+    )
+  )
+}
+
+const stakingHowSoloWorksText: AgentTagWriter = (_, text) =>
+  stakingHowSoloWorks
+    .map(
+      (key, i) =>
+        `${i + 1}. ${text.markup("page-staking", key, { a: link("/run-a-node/") })}`
+    )
+    .join("\n")
+
+const stakingLaunchpadWidget: AgentTagWriter = (_, text) => {
+  const t = (key: string, values?: Record<string, string>) =>
+    text.t("page-staking", key, values)
+  const start = (network: string, href: string) =>
+    `[${t("page-staking-launchpad-widget-start", { network })}](${href})`
+  return blocks([
+    text.markup("page-staking", "page-staking-launchpad-widget-p1", {
+      network: CANONICAL_STAKING_TESTNET,
+      strong,
+      link: link("/developers/docs/nodes-and-clients/client-diversity/"),
+    }),
+    t("page-staking-launchpad-widget-p2"),
+    list([
+      start(
+        t("page-staking-network-testnet", {
+          network: CANONICAL_STAKING_TESTNET,
+        }),
+        `https://${CANONICAL_STAKING_TESTNET.toLowerCase()}.launchpad.ethereum.org`
+      ),
+      start(
+        t("page-staking-launchpad-widget-mainnet-label"),
+        "https://launchpad.ethereum.org"
+      ),
+    ]),
+    t("page-staking-launchpad-widget-p3"),
+    `[${t("page-staking-launchpad-widget-link")}](#node-and-client-tools)`,
+  ])
+}
+
+const productDisclaimer: AgentTagWriter = (_, text) =>
+  `> ⚠️ ${text.markup("common", "product-disclaimer", { strong })}`
+
+const tweetEmbed: AgentTagWriter = ({ id }) => {
+  if (!/^\d+$/.test(id ?? "")) throw new Error(`invalid tweet id "${id}"`)
+  return `[Twitter](https://x.com/i/status/${id})`
+}
+
+const whitepaperBridge: AgentTagWriter = (_, text) => {
+  const t = (key: string) => text.t("component-whitepaper", key)
+  return blocks([
+    `**${t("heading")}**`,
+    text.markup("component-whitepaper", "description", { strong }),
+    list([
+      `[${t("cta-learn")}](/learn/)`,
+      `[${t("cta-download-pdf")}](/content/whitepaper/whitepaper-pdf/Ethereum_Whitepaper_-_Buterin_2014.pdf)`,
+    ]),
+    `**${t("whats-changed")}**`,
+    list(WHITEPAPER_EVOLUTION_KEYS.map(t)),
+  ])
+}
+
+// Each card's text and byline: the handle when it has a profile, else country.
+const whatAreAppsStoriesText: AgentTagWriter = (_, text) => {
+  const file = `src/intl/${text.locale}/community-stories.json`
+  const own: Record<string, string> =
+    text.locale !== DEFAULT_LOCALE && fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, "utf8"))
+      : {}
+  return blocks(
+    whatAreAppsStories.map(({ storyKey, twitter }) => {
+      const story = tenYearStories.find((s) => s.storyKey === storyKey)
+      if (!story) throw new Error(`no story "${storyKey}"`)
+      const body = storyText(story, text.locale, {
+        t: (key) => text.t("community-stories", key),
+        hasTranslation: (key) => key in own,
+      })
+      const byline = twitter
+        ? `[@${twitter.split("/").pop()}](${twitter})`
+        : story.country
+      return [...body.split("\n"), "", `-- **${story.name}**, ${byline}`]
+        .map((line) => (line ? `> ${line}` : ">"))
+        .join("\n")
+    })
+  )
+}
+
+// Quizzes test the page's own content and the rest are widgets: no text.
+const nothing: AgentTagWriter = () => ""
+
 /**
  * Markdown component tags as text, for the agent-facing markdown
  * (`src/scripts/agent-markdown.ts`); diagrams are in `Diagrams/figure-text.ts`.
@@ -213,4 +336,15 @@ export const AGENT_TAG_TEXT: Record<string, AgentTagWriter> = {
   AiAgentProductLists: productList("component-ai-agent-products", "list"),
   PredictionMarketLists: productList("component-prediction-market-products"),
   RestakingList: productList("component-restaking-products"),
+  StakingCommunityCallout: stakingCommunityCallout,
+  StakingGuides: stakingGuidesText,
+  StakingHowSoloWorks: stakingHowSoloWorksText,
+  StakingLaunchpadWidget: stakingLaunchpadWidget,
+  ProductDisclaimer: productDisclaimer,
+  TweetEmbed: tweetEmbed,
+  WhitepaperBridge: whitepaperBridge,
+  WhatAreAppsStories: whatAreAppsStoriesText,
+  QuizWidget: nothing,
+  TranslationChartImage: nothing,
+  MatomoOptOut: nothing,
 }
