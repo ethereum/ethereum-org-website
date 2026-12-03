@@ -50,9 +50,9 @@ import { createPageTracking } from "@/lib/utils/pageTracking"
 import PageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
-import heroImg from "@/public/images/doge-computer.png"
-import securityWhyImg from "@/public/images/roadmap/roadmap-security.png"
-import walletImg from "@/public/images/wallet.png"
+import engravingBackupImg from "@/public/images/security/person-engraving-steel-seed-backup-with-cat.png"
+import heroImg from "@/public/images/security/person-plugging-security-key-into-laptop-with-dog.png"
+import guardingDiamondImg from "@/public/images/security/team-guarding-eth-diamond-with-key-and-magnifier.png"
 
 const SUMMARY_ID = "summary"
 
@@ -513,13 +513,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             href="/security/ethereum/"
             title={t("page-security-online-pathway-ethereum-title")}
             description={t("page-security-online-pathway-ethereum-description")}
-            banner={<Image src={walletImg} alt="" sizes="160px" />}
+            banner={<Image src={engravingBackupImg} alt="" sizes="160px" />}
           />
           <PathwayCard
             href="/security/"
             title={t("page-security-online-pathway-why-title")}
             description={t("page-security-online-pathway-why-description")}
-            banner={<Image src={securityWhyImg} alt="" sizes="160px" />}
+            banner={<Image src={guardingDiamondImg} alt="" sizes="160px" />}
           />
         </Section>
       </ContentLayout>

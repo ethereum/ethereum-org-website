@@ -31,9 +31,9 @@ import { createPageTracking } from "@/lib/utils/pageTracking"
 import PageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
-import dogeComputerImg from "@/public/images/doge-computer.png"
-import heroImg from "@/public/images/robot-help-bar.png"
-import walletImg from "@/public/images/wallet.png"
+import heroImg from "@/public/images/security/friends-inspecting-coin-baited-hook.png"
+import engravingBackupImg from "@/public/images/security/person-engraving-steel-seed-backup-with-cat.png"
+import securityKeyLaptopImg from "@/public/images/security/person-plugging-security-key-into-laptop-with-dog.png"
 
 const SUMMARY_ID = "summary"
 const EVENT_CATEGORY = "_security-scams"
@@ -524,13 +524,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             href="/security/ethereum/"
             title={t("page-security-scams-pathway-ethereum-title")}
             description={t("page-security-scams-pathway-ethereum-description")}
-            banner={<Image src={walletImg} alt="" sizes="160px" />}
+            banner={<Image src={engravingBackupImg} alt="" sizes="160px" />}
           />
           <PathwayCard
             href="/security/online/"
             title={t("page-security-scams-pathway-online-title")}
             description={t("page-security-scams-pathway-online-description")}
-            banner={<Image src={dogeComputerImg} alt="" sizes="160px" />}
+            banner={<Image src={securityKeyLaptopImg} alt="" sizes="160px" />}
           />
         </Section>
 

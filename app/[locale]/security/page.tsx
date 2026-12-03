@@ -64,10 +64,10 @@ import {
   getTotalEthStakedData,
   getTotalValueSecuredData,
 } from "@/lib/data"
-import dogeComputerImg from "@/public/images/doge-computer.png"
-import heroImg from "@/public/images/roadmap/roadmap-security.png"
-import robotHelpBarImg from "@/public/images/robot-help-bar.png"
-import walletImg from "@/public/images/wallet.png"
+import baitedHookImg from "@/public/images/security/friends-inspecting-coin-baited-hook.png"
+import engravingBackupImg from "@/public/images/security/person-engraving-steel-seed-backup-with-cat.png"
+import securityKeyLaptopImg from "@/public/images/security/person-plugging-security-key-into-laptop-with-dog.png"
+import heroImg from "@/public/images/security/team-guarding-eth-diamond-with-key-and-magnifier.png"
 
 const SUMMARY_ID = "summary"
 
@@ -568,19 +568,19 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             title={t("page-security-pathway-ethereum-title")}
             description={t("page-security-pathway-ethereum-description")}
             badge={{ label: t("page-security-pathway-ethereum-badge") }}
-            banner={<Image src={walletImg} alt="" sizes="160px" />}
+            banner={<Image src={engravingBackupImg} alt="" sizes="160px" />}
           />
           <PathwayCard
             href="/security/scams/"
             title={t("page-security-pathway-scams-title")}
             description={t("page-security-pathway-scams-description")}
-            banner={<Image src={robotHelpBarImg} alt="" sizes="160px" />}
+            banner={<Image src={baitedHookImg} alt="" sizes="160px" />}
           />
           <PathwayCard
             href="/security/online/"
             title={t("page-security-pathway-online-title")}
             description={t("page-security-pathway-online-description")}
-            banner={<Image src={dogeComputerImg} alt="" sizes="160px" />}
+            banner={<Image src={securityKeyLaptopImg} alt="" sizes="160px" />}
           />
         </Section>
       </ContentLayout>
