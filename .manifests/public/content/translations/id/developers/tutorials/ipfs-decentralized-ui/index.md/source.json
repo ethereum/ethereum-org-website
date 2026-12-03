@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/ipfs-decentralized-ui/index.md",
   "generatedAt": "2026-12-01T04:49:09.542Z",
-  "rootHash": "51611385faef",
+  "rootHash": "64c50c670145",
   "tree": {
-    "contentHash": "f0fc6eb6b7cb",
-    "anchorHash": "ec1a845f6ac1",
+    "contentHash": "f2aae8650ebd",
+    "anchorHash": "999fddd80b31",
     "children": {
       "frontmatter:title": {
         "contentHash": "aaa591cec2e8",
@@ -47,8 +47,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c2a73580689f"
+        "contentHash": "c2a73580689f",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/smart-contract-security-guidelines/index.md",
   "generatedAt": "2026-11-27T10:18:44.947Z",
-  "rootHash": "93405b788cb4",
+  "rootHash": "ba63d14db350",
   "tree": {
-    "contentHash": "b8ab376aece9",
-    "anchorHash": "68cd63291941",
+    "contentHash": "a29a07133c25",
+    "anchorHash": "a465532eeda8",
     "children": {
       "frontmatter:title": {
         "contentHash": "1ca096049f10",
@@ -47,8 +47,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a27afad27487"
+        "contentHash": "a27afad27487",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

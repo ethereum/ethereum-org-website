@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/eip-1271-smart-contract-signatures/index.md",
   "generatedAt": "2026-12-01T04:37:18.127Z",
-  "rootHash": "47ab4c4dab74",
+  "rootHash": "369049abc520",
   "tree": {
-    "contentHash": "03744308f0f0",
-    "anchorHash": "cd61c70d997e",
+    "contentHash": "3ca15d420990",
+    "anchorHash": "2043d8bcb264",
     "children": {
       "frontmatter:title": {
         "contentHash": "153f1ec85a6e",
@@ -56,8 +56,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "94b038409698"
+        "contentHash": "94b038409698",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

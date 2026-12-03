@@ -19,7 +19,6 @@
  * free.
  */
 
-import { execFileSync } from "child_process"
 import * as fs from "fs"
 import * as path from "path"
 
@@ -33,7 +32,10 @@ import {
 } from "./lib/llm/code-block-extractor"
 import { reasoningTokensFor, resetMeter } from "./lib/llm/cost-meter"
 import { chunkJson } from "./lib/llm/json-batcher"
-import { hasEnglishChanged } from "./lib/llm/manifest-adapter"
+import {
+  englishForManifest,
+  hasEnglishChanged,
+} from "./lib/llm/manifest-adapter"
 import { isIrreducibleChunk, planIncrementalBatches } from "./lib/llm/plan"
 import { loadGlossary } from "./lib/llm/prompt-builder"
 import {
@@ -294,19 +296,24 @@ async function main() {
           return
         }
 
-        // Old English from the manifest's commit -- same lookup the pipeline does.
-        let englishA: string
-        try {
-          const sha = JSON.parse(sourceManifestJson).sourceCommitSha
-          if (!/^[0-9a-f]{40}$/i.test(sha || "")) throw new Error("bad sha")
-          englishA = execFileSync("git", ["show", `${sha}:${file.path}`], {
-            encoding: "utf-8",
-            maxBuffer: 1 << 28,
-          })
-        } catch {
+        // Old English from the manifest -- same lookup the pipeline does.
+        const found = englishForManifest(
+          sourceManifestJson,
+          file.path,
+          file.type
+        )
+        if (!found) {
+          console.log(
+            `[estimate] ${locale} ${file.path}: manifest commit and rootHash unresolvable, priced as FULL`
+          )
           rows.push(planFull(file, locale))
           return
         }
+        if (found.recovered)
+          console.log(
+            `[estimate] ${locale} ${file.path}: sourceCommitSha unresolvable, old English found by rootHash at ${found.sha}`
+          )
+        const englishA = found.content
         // CRLF English is translated in full (see runIncremental)
         if (englishA.includes("\r\n") || file.content.includes("\r\n")) {
           rows.push(planFull(file, locale))

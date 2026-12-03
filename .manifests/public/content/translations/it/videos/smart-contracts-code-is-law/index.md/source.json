@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/smart-contracts-code-is-law/index.md",
   "generatedAt": "2026-09-30T19:16:59.798Z",
-  "rootHash": "890fb7b22c50",
+  "rootHash": "a1f7d39d6750",
   "tree": {
-    "contentHash": "aee762f4f07b",
-    "anchorHash": "d956e2829cd5",
+    "contentHash": "014a81926e33",
+    "anchorHash": "f37b8d083895",
     "children": {
       "frontmatter:title": {
         "contentHash": "21b041364f67",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7b1f6bccca57"
+        "contentHash": "7b1f6bccca57",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "67d9118387fd",

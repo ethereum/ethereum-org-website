@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/guides/how-to-use-a-wallet/index.md",
   "generatedAt": "2026-12-01T05:01:11.226Z",
-  "rootHash": "a19e2ffd1891",
+  "rootHash": "1e983b43f192",
   "tree": {
-    "contentHash": "0c0e8edf71ad",
-    "anchorHash": "62a03e92dc76",
+    "contentHash": "ac3d6c9aed77",
+    "anchorHash": "d3bc9e0f7a44",
     "children": {
       "frontmatter:title": {
         "contentHash": "2b58bdf9f156",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "be35cf45646e"
+        "contentHash": "be35cf45646e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "dd3f1590caa4",

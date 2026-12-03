@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/decentralized-social-media/index.md",
   "generatedAt": "2026-09-30T18:36:36.261Z",
-  "rootHash": "455a89ae62a3",
+  "rootHash": "684ffcc5ea02",
   "tree": {
-    "contentHash": "fcb746fbe5b4",
-    "anchorHash": "e68e21f012b0",
+    "contentHash": "c2df20b1ea96",
+    "anchorHash": "40aae2b801c5",
     "children": {
       "frontmatter:title": {
         "contentHash": "f4bea644b315",
@@ -54,8 +54,8 @@
         "anchorHash": "f6b10e7f3354"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "463ab15a22b0"
+        "contentHash": "463ab15a22b0",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "f755af41141f",

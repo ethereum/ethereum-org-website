@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/proposer-builder-separation/index.md",
   "generatedAt": "2026-09-30T19:15:47.691Z",
-  "rootHash": "25d7c8eb8120",
+  "rootHash": "09e4aa272ea2",
   "tree": {
-    "contentHash": "0613b2fc4c05",
-    "anchorHash": "1196b53f774a",
+    "contentHash": "2eb0222959f0",
+    "anchorHash": "4a1d1df6a914",
     "children": {
       "frontmatter:title": {
         "contentHash": "925d65ec7e47",
@@ -54,8 +54,8 @@
         "anchorHash": "7361fff8c7dc"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "d269e351779f"
+        "contentHash": "d269e351779f",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "80d3ee1242d2",

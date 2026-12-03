@@ -56,6 +56,7 @@ import {
   buildJsonManifest,
   buildLocaleTranslationManifest,
   buildMarkdownManifest,
+  englishForManifest,
   extractPlaceholderData,
   hasEnglishChanged,
   parseEnglishJson,
@@ -709,20 +710,17 @@ async function runIncremental(
   baseBranchSha: string,
   committedFiles: Array<{ path: string; content: string }>
 ): Promise<TaskResult> {
-  const manifest = JSON.parse(sourceManifestJson)
   let englishA: string
-
   try {
-    if (!manifest.sourceCommitSha)
-      throw new Error("no sourceCommitSha in manifest")
-    if (!/^[0-9a-f]{40}$/i.test(manifest.sourceCommitSha))
-      throw new Error(`invalid SHA: ${manifest.sourceCommitSha}`)
     validateTargetPath(file.path)
-    englishA = execFileSync(
-      "git",
-      ["show", `${manifest.sourceCommitSha}:${file.path}`],
-      { encoding: "utf-8" }
-    )
+    const found = englishForManifest(sourceManifestJson, file.path, file.type)
+    if (!found)
+      throw new Error("manifest commit and rootHash both unresolvable")
+    if (found.recovered)
+      log(
+        `[${locale}] ${file.path}: sourceCommitSha unresolvable, old English found by rootHash at ${found.sha}`
+      )
+    englishA = found.content
   } catch (err) {
     log(
       `[${locale}] ${file.path}: cannot retrieve old English (${err instanceof Error ? err.message : String(err)}), falling back to full translation`
