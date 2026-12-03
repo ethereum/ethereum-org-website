@@ -314,3 +314,43 @@ export const stakingComparisonTargets: Record<
     eventName: "clicked pooled staking",
   },
 }
+
+/** `StakingGuides` cards, as `page-staking` keys. */
+export const stakingGuides = [
+  {
+    title: "page-staking-guide-title-coincashew-ethereum",
+    link: "https://www.coincashew.com/coins/overview-eth/guide-or-how-to-setup-a-validator-on-eth2-mainnet",
+    description: "page-staking-guide-description-linux",
+  },
+  {
+    title: "page-staking-guide-title-somer-esat",
+    link: "https://github.com/SomerEsat/ethereum-staking-guide",
+    description: "page-staking-guide-description-linux",
+  },
+  {
+    title: "page-staking-guide-title-rocket-pool",
+    link: "https://docs.rocketpool.net/guides/node/responsibilities",
+    description: "page-staking-guide-description-mac-linux",
+  },
+  {
+    title: "page-staking-guide-title-stakewise",
+    link: "https://docs.stakewise.io/docs/guides/staking#solo-staking-with-stakewise",
+    description: "page-staking-guide-description-mac-linux-windows",
+  },
+  {
+    title: "page-staking-guide-title-lido-csm",
+    link: "https://docs.lido.fi/run-on-lido/csm/",
+    description: "page-staking-guide-description-linux",
+  },
+]
+
+/** `StakingHowSoloWorks` steps, as `page-staking` keys. */
+export const stakingHowSoloWorks = [1, 2, 3, 4, 5, 6].map(
+  (n) => `page-staking-how-solo-works-item-${n}`
+)
+
+export const STAKING_COMMUNITY_LINKS = {
+  website: "https://ethstaker.cc",
+  discord: "https://discord.gg/ethstaker",
+  reddit: "https://reddit.com/r/ethstaker",
+}
