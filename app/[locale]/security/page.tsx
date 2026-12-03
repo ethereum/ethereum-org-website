@@ -4,7 +4,6 @@ import {
   CircleCheck,
   Coins,
   Layers,
-  Lightbulb,
   Network,
   Server,
   ShieldCheck,
@@ -29,6 +28,7 @@ import {
   AlertIcon,
   AlertTitle,
 } from "@/components/ui/alert"
+import Blockquote from "@/components/ui/blockquote"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import {
   Card,
@@ -328,30 +328,23 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <p>
             {t.rich("page-security-keys-description-3", { strong: Strong })}
           </p>
-          <Alert variant="warning">
-            <AlertIcon size="lg" className="[&>svg]:text-body!">
-              <Lightbulb />
-            </AlertIcon>
-            <AlertContent>
-              <AlertDescription>
-                <p className="text-pretty">
-                  &ldquo;{t("page-security-mandate-quote-1")}
-                </p>
-                <p className="text-pretty">
-                  {t("page-security-mandate-quote-2")}&rdquo;
-                </p>
-                <p className="italic">
-                  &mdash;{" "}
-                  <Link
-                    href="/foundation/mandate/#iv-technical-pillar"
-                    customEventOptions={track(sections.keys.id, "Mandate")}
-                  >
-                    {t("page-security-mandate-source")}
-                  </Link>
-                </p>
-              </AlertDescription>
-            </AlertContent>
-          </Alert>
+          <Blockquote cite="https://ethereum.org/foundation/mandate/#iv-technical-pillar">
+            <p className="text-pretty">
+              &ldquo;{t("page-security-mandate-quote-1")}
+            </p>
+            <p className="text-pretty">
+              {t("page-security-mandate-quote-2")}&rdquo;
+            </p>
+            <p className="italic">
+              &mdash;{" "}
+              <Link
+                href="/foundation/mandate/#iv-technical-pillar"
+                customEventOptions={track(sections.keys.id, "Mandate")}
+              >
+                {t("page-security-mandate-source")}
+              </Link>
+            </p>
+          </Blockquote>
         </Section>
 
         <Section id={sections.verify.id}>
@@ -467,7 +460,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                     </div>
                     <CardTitle asChild>
                       <h3>
-                        <span className="text-body-medium">
+                        <span className="text-body">
                           {numberFormat(locale).format(i + 1)}.
                         </span>{" "}
                         {title}
