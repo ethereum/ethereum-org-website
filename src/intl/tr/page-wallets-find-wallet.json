@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Kullanıcılar için destek mevcut olacak şekilde aktif olarak sürdürülmelidir.",
   "page-find-wallet-methodology-criterion-honest-info": "Dürüst, doğru listeleme bilgileri sağlamalıdır. Ayrıntıları tahrif eden ürünler kaldırılır.",
   "page-find-wallet-methodology-criterion-contact": "Bilgiler değiştiğinde doğrulayabilmemiz için belirli bir iletişim noktasına sahip olmalıdır.",
-  "page-find-wallet-methodology-criterion-eip1559": "Ethereum Ana Ağı üzerinde EIP-1559 (tip 2) işlemlerini desteklemelidir.",
+  "page-find-wallet-methodology-criterion-eip1559": "Sadece eski gas fiyatı işlemlerini değil, Ethereum'un Ana Ağ üzerindeki mevcut ücret piyasasını (EIP-1559, EIP-7702 veya ERC-4337) desteklemelidir.",
   "page-find-wallet-methodology-criterion-ux": "İncelenebilir bir kullanıcı deneyimi sunmalıdır. Ekibimiz bir ürünü kullanmayı zor bulursa, listelemeden önce iyileştirmeler talep edebiliriz.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "Ethereum odaklı olmalı, varsayılan ağ olarak Ethereum veya bir Katman 2 ayarlanmış olmalıdır.",
   "page-find-wallet-methodology-verification": "Listelemeler statik değildir. Cüzdan sağlayıcılarının her altı ayda bir bilgileri yeniden göndermesi gerekir. Bir ekip yanıt vermezse cüzdanı kaldırırız. Bu, ürünler geliştikçe dizinin doğru kalmasını sağlar.",

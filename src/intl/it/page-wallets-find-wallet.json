@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Mantenuto attivamente, con supporto disponibile per gli utenti.",
   "page-find-wallet-methodology-criterion-honest-info": "Fornisce informazioni di inserimento oneste e accurate. I prodotti che falsificano i dettagli vengono rimossi.",
   "page-find-wallet-methodology-criterion-contact": "Ha un punto di contatto designato in modo da poter verificare le informazioni quando cambiano.",
-  "page-find-wallet-methodology-criterion-eip1559": "Supporta le transazioni EIP-1559 (tipo 2) sulla Mainnet di Ethereum.",
+  "page-find-wallet-methodology-criterion-eip1559": "Supporta l'attuale mercato delle commissioni di Ethereum sulla Mainnet (EIP-1559, EIP-7702 o ERC-4337), non solo le transazioni legacy con prezzo del gas.",
   "page-find-wallet-methodology-criterion-ux": "Offre un'esperienza utente verificabile. Se il nostro team ritiene che un prodotto sia difficile da usare, potremmo richiedere miglioramenti prima di elencarlo.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "È incentrato su Ethereum, con Ethereum o un layer 2 impostato come rete predefinita.",
   "page-find-wallet-methodology-verification": "Gli elenchi non sono statici. Ai fornitori di portafogli è richiesto di inviare nuovamente le informazioni ogni sei mesi. Se un team non risponde, rimuoviamo il portafoglio. Questo mantiene la directory accurata man mano che i prodotti si evolvono.",

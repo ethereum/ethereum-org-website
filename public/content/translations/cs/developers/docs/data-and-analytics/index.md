@@ -32,6 +32,8 @@ S The Graph mohou vývojáři těžit z:
 - GraphQL dotazů: Poskytuje výkonné rozhraní GraphQL pro dotazování na indexovaná data, díky čemuž je získávání dat velmi jednoduché.
 - Přizpůsobení: Definujte si vlastní logiku pro transformaci a ukládání blockchainových dat a znovu využijte podgrafy publikované jinými vývojáři v síti The Graph.
 
+The Graph také podporuje [Substreams](https://docs.substreams.dev/), které streamují celé bloky z [Firehose](https://firehose.streamingfast.io/) a indexují je pomocí paralelních modulů v Rustu. Hostované koncové body jsou k dispozici od [StreamingFast](https://streamingfast.io/) a [Pinax](https://pinax.network/).
+
 Postupujte podle tohoto [průvodce pro rychlý start](https://thegraph.com/docs/en/quick-start/) a vytvořte, nasaďte a dotazujte se na podgraf během 5 minut.
 
 ## Klientská diverzita {#client-diversity}

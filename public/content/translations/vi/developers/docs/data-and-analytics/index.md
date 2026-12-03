@@ -32,6 +32,8 @@ Với The Graph, các nhà phát triển có thể hưởng lợi từ:
 - Truy vấn GraphQL: Cung cấp giao diện GraphQL mạnh mẽ để truy vấn dữ liệu được lập chỉ số, giúp việc truy xuất dữ liệu trở nên cực kỳ đơn giản
 - Tùy chỉnh: Xác định logic của riêng bạn để chuyển đổi và lưu trữ dữ liệu chuỗi khối, đồng thời tái sử dụng các đồ thị con do các nhà phát triển khác xuất bản trên Mạng lưới The Graph
 
+The Graph cũng hỗ trợ [Substreams](https://docs.substreams.dev/), giúp truyền phát các khối đầy đủ từ [Firehose](https://firehose.streamingfast.io/) và lập chỉ số chúng bằng các mô-đun Rust song song. Các điểm cuối được lưu trữ có sẵn từ [StreamingFast](https://streamingfast.io/) và [Pinax](https://pinax.network/).
+
 Làm theo hướng dẫn [bắt đầu nhanh](https://thegraph.com/docs/en/quick-start/) này để tạo, triển khai và truy vấn một đồ thị con trong vòng 5 phút.
 
 ## Sự đa dạng máy khách {#client-diversity}

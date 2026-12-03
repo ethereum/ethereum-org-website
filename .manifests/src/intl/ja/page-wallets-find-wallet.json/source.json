@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-12-01T04:28:15.219Z",
-  "rootHash": "57193dcac9ea",
+  "generatedAt": "2026-12-03T23:06:13.975Z",
+  "rootHash": "7daf235dfb2a",
   "tree": {
-    "contentHash": "072a7f7cc95a",
+    "contentHash": "c776ca0b4bfe",
     "anchorHash": "c4a12feb3223",
     "children": {
       "page-find-wallet-description": {
@@ -530,7 +530,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-eip1559": {
-        "contentHash": "6c62c791cbe1",
+        "contentHash": "7a38980f417a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-ux": {
@@ -964,5 +964,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "8919aac5a331df624df7e2b8a660a8828b0ce09e"
 }
