@@ -67,6 +67,17 @@ test.describe("paragraphs English left unchanged", () => {
     )
   })
 
+  test("a locale block left in an older English wording is not restored", () => {
+    const a =
+      "## S {#s}\n\nValidators propose and attest to blocks on the network.\n\nOld.\n"
+    const b = a.replace("Old.", "New.")
+    const loc =
+      "## S {#s}\n\nValidators propose and vote on blocks on the network.\n\nAlt.\n"
+    const m =
+      "## S {#s}\n\nValidatoren schlagen Blöcke im Netzwerk vor und bestätigen sie.\n\nNeu.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+
   test("a list whose item count differs is not swapped", () => {
     const locMore = locA.replace("- korrekt\n", "- korrekt\n- extra\n")
     expect(restoreUnchangedBlocks(enA, enB, locMore, merged)).toBe(merged)

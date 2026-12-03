@@ -1625,7 +1625,12 @@ export function restoreUnchangedBlocks(
     const curRanges = blockRanges(out, range[0], range[1])
     const key = (block: string[]) => block.join("\n")
     for (const [i, j] of lcsPairs(a.map(key), b.map(key))) {
-      if (key(loc[i]) === key(a[i])) continue
+      // A locale block still in English, even an older wording, keeps the fresh translation
+      if (
+        similarity(key(loc[i]), key(a[i])) >
+        similarity(key(loc[i]), key(cur[j]))
+      )
+        continue
       if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
       if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
       // Both translate the same English into one language: a drifted rewording
