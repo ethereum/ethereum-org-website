@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/learn-quizzes.json",
-  "generatedAt": "2026-12-01T04:20:10.218Z",
-  "rootHash": "11f13ecf821b",
+  "generatedAt": "2026-12-03T23:06:36.773Z",
+  "rootHash": "ea2a30c562aa",
   "tree": {
-    "contentHash": "0588adcd9559",
-    "anchorHash": "19157a02cbb2",
+    "contentHash": "4bb6e282cbad",
+    "anchorHash": "e7524882a56c",
     "children": {
       "add-quiz": {
         "contentHash": "acb537ff65b3",
@@ -86,6 +86,10 @@
         "contentHash": "f3fe2a9133ff",
         "anchorHash": "e3b0c44298fc"
       },
+      "popular": {
+        "contentHash": "76327dec9ae3",
+        "anchorHash": "e3b0c44298fc"
+      },
       "questions": {
         "contentHash": "9a72221a2747",
         "anchorHash": "e3b0c44298fc"
@@ -124,6 +128,10 @@
       },
       "test-your-knowledge": {
         "contentHash": "ecaee30f2b5d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "times-taken": {
+        "contentHash": "3c7d0ed29963",
         "anchorHash": "e3b0c44298fc"
       },
       "try-again": {
@@ -5347,6 +5355,7 @@
       "page-assets-merge",
       "page-privacy",
       "passed",
+      "popular",
       "questions",
       "questions-answered",
       "quizzes-subtitle",
@@ -5357,6 +5366,7 @@
       "start",
       "submit-answer",
       "test-your-knowledge",
+      "times-taken",
       "try-again",
       "want-more-quizzes",
       "your-results",
@@ -6660,5 +6670,5 @@
       "proof-of-stake-6-d-explanation"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "8919aac5a331df624df7e2b8a660a8828b0ce09e"
 }
