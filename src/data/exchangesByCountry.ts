@@ -1,6 +1,6 @@
 // ⚠️ IMPORTANT: When modifying exchange data below, update this date to the current timestamp.
 // This replaced a dynamic `git log` call — there is no automated mechanism to keep it in sync.
-export const exchangesByCountryLastUpdated = "2026-11-24T00:00:00.000Z"
+export const exchangesByCountryLastUpdated = "2026-12-03T00:00:00.000Z"
 
 const exchangesByCountry = {
   // Afghanistan
@@ -2658,19 +2658,6 @@ const exchangesByCountry = {
     "bybit",
     "matrixport",
     "localcoinswap",
-  ],
-  // North Korea
-  KP: [
-    "moonpay",
-    "kraken",
-    "itezcom",
-    "mtpelerin",
-    "okx",
-    "kucoin",
-    "huobiglobal",
-    "gateio",
-    "bybit",
-    "matrixport",
   ],
   // Northern Mariana Islands (USA)
   MP: [
