@@ -32,9 +32,9 @@ With The Graph, developers can benefit from:
 - GraphQL queries: Provides a powerful GraphQL interface for querying indexed data, making data retrieval super simple
 - Customization: Define your own logic for transforming & storing blockchain data, and reuse subgraphs published by other developers on The Graph Network
 
-Follow this [quick-start](https://thegraph.com/docs/en/quick-start/) guide to create, deploy, and query a subgraph within 5 minutes.
+The Graph also supports [Substreams](https://docs.substreams.dev/), which streams full blocks from [Firehose](https://firehose.streamingfast.io/) and indexes them with parallel Rust modules. Hosted endpoints are available from [StreamingFast](https://streamingfast.io/) and [Pinax](https://pinax.network/).
 
-[Pinax](https://pinax.network/) operates hosted [Firehose](https://firehose.streamingfast.io/) and [Substreams](https://docs.substreams.dev/) endpoints alongside [StreamingFast](https://streamingfast.io/).
+Follow this [quick-start](https://thegraph.com/docs/en/quick-start/) guide to create, deploy, and query a subgraph within 5 minutes.
 
 ## Client diversity {#client-diversity}
 
