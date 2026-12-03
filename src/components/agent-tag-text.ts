@@ -252,6 +252,7 @@ const stakingLaunchpadWidget: AgentTagWriter = (_, text) => {
       link: link("/developers/docs/nodes-and-clients/client-diversity/"),
     }),
     t("page-staking-launchpad-widget-p2"),
+    `${t("page-staking-launchpad-widget-span")}:`,
     list([
       start(
         t("page-staking-network-testnet", {
@@ -280,6 +281,7 @@ const tweetEmbed: AgentTagWriter = ({ id }) => {
 const whitepaperBridge: AgentTagWriter = (_, text) => {
   const t = (key: string) => text.t("component-whitepaper", key)
   return blocks([
+    `_${t("before-you-read")}_`,
     `**${t("heading")}**`,
     text.markup("component-whitepaper", "description", { strong }),
     list([
