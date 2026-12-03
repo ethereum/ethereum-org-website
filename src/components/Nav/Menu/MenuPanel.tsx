@@ -149,23 +149,22 @@ const nestedCardClasses = "rounded-lg [--card-pad:--spacing(3)]"
 
 const COLUMN_SELECTOR = "[data-nav-column]"
 
-/**
- * Left/Right hop to the neighbouring column, landing on the link nearest the current row.
- * Works from on-screen positions, so it follows RTL and the stacked layouts.
- */
-const hopColumn = (event: KeyboardEvent<HTMLDivElement>) => {
-  const toRight = event.key === "ArrowRight"
-  if (!toRight && event.key !== "ArrowLeft") return
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-  const current = document.activeElement
-  const column = current?.closest(COLUMN_SELECTOR)
-  if (!current || !column) return
-  // Radix treats Left/Right as previous/next link; it skips a prevented event
-  event.preventDefault()
+const overlapsVertically = (a: DOMRect, b: DOMRect) =>
+  a.top < b.bottom && a.bottom > b.top
 
+/**
+ * Left/Right hop to the neighbouring column in the same row, landing on the link nearest
+ * the current one. Works from on-screen positions, so it follows RTL and the stacked layout.
+ */
+const hopColumn = (
+  panel: HTMLElement,
+  current: Element,
+  column: Element,
+  toRight: boolean
+) => {
   const from = column.getBoundingClientRect()
   const row = current.getBoundingClientRect()
-  const beside = [...event.currentTarget.querySelectorAll(COLUMN_SELECTOR)]
+  const beside = [...panel.querySelectorAll(COLUMN_SELECTOR)]
     .map((el) => {
       const box = el.getBoundingClientRect()
       return {
@@ -174,10 +173,8 @@ const hopColumn = (event: KeyboardEvent<HTMLDivElement>) => {
         gap: toRight ? box.left - from.right : from.left - box.right,
       }
     })
-    .filter(({ gap }) => gap >= -1)
-  const level = beside.filter(
-    ({ box }) => box.top < row.bottom && box.bottom > row.top
-  )
+    .filter(({ gap, box }) => gap >= -1 && overlapsVertically(box, from))
+  const level = beside.filter(({ box }) => overlapsVertically(box, row))
   const pool = level.length ? level : beside
   const nearest = Math.min(...pool.map(({ gap }) => gap))
   const links = pool
@@ -187,7 +184,44 @@ const hopColumn = (event: KeyboardEvent<HTMLDivElement>) => {
     )
   const distance = (link: Element) =>
     Math.abs(link.getBoundingClientRect().top - row.top)
-  const target = links.sort((a, b) => distance(a) - distance(b))[0]
+  return links.sort((a, b) => distance(a) - distance(b))[0]
+}
+
+/** With the cards side by side above the columns, Up/Down link the hub card and the first column */
+const stepPastCards = (panel: HTMLElement, current: Element, down: boolean) => {
+  const [hub, featured] = panel.querySelectorAll(`a${COLUMN_SELECTOR}`)
+  if (
+    !featured ||
+    !overlapsVertically(
+      hub.getBoundingClientRect(),
+      featured.getBoundingClientRect()
+    )
+  )
+    return null
+  const firstLink = panel.querySelector(`${COLUMN_SELECTOR} a`)
+  if (down && current === hub) return firstLink
+  if (!down && current === firstLink) return hub
+  return null
+}
+
+const handleArrowKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  const panel = event.currentTarget
+  const current = document.activeElement
+  if (!current) return
+
+  let target: Element | null | undefined
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    const column = current.closest(COLUMN_SELECTOR)
+    if (!column) return
+    target = hopColumn(panel, current, column, event.key === "ArrowRight")
+  } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    target = stepPastCards(panel, current, event.key === "ArrowDown")
+    if (!target) return
+  } else return
+
+  // Radix treats arrow keys as previous/next link; it skips a prevented event
+  event.preventDefault()
   if (target instanceof HTMLElement) target.focus()
 }
 
@@ -229,7 +263,7 @@ const MenuPanel = ({
 
   return (
     <div
-      onKeyDownCapture={hopColumn}
+      onKeyDownCapture={handleArrowKeys}
       className="flex gap-6 p-4 max-xl:flex-col xl:gap-8"
     >
       <div className="grid shrink-0 auto-rows-min gap-3 max-xl:grid-cols-2 xl:w-64">
