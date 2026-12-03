@@ -175,7 +175,7 @@ const historyMatches = new Map<string, FoundEnglish | null>()
 /**
  * The English a stored source manifest was built from. A `sourceCommitSha` the
  * checkout cannot resolve (stamped on a branch later squash-merged, PR #20051)
- * falls back to the file's own history, matched by rootHash; without the match
+ * falls back to the file's own history, matched by its content tree; without the match
  * the caller retranslates the file in full, which regresses established terms.
  */
 export function englishForManifest(
@@ -184,9 +184,9 @@ export function englishForManifest(
   format: "markdown" | "json",
   maxCommits = 100
 ): FoundEnglish | null {
-  const { sourceCommitSha: sha, rootHash } = JSON.parse(storedManifestJson) as {
+  const { sourceCommitSha: sha, tree } = JSON.parse(storedManifestJson) as {
     sourceCommitSha?: string
-    rootHash?: string
+    tree?: unknown
   }
   if (sha && /^[0-9a-f]{40}$/i.test(sha)) {
     try {
@@ -195,24 +195,46 @@ export function englishForManifest(
       // unresolvable: look the content up by hash below
     }
   }
-  if (!rootHash) return null
-  const cacheKey = `${file}\0${rootHash}\0${maxCommits}`
+  if (!tree) return null
+  const stored = JSON.stringify(tree)
+  const cacheKey = `${file}\0${stored}\0${maxCommits}`
   if (!historyMatches.has(cacheKey))
-    historyMatches.set(
-      cacheKey,
-      findByRootHash(file, format, rootHash, maxCommits)
-    )
+    historyMatches.set(cacheKey, findByTree(file, format, stored, maxCommits))
   return historyMatches.get(cacheKey) ?? null
 }
 
-function findByRootHash(
+/**
+ * Attribute sets a stored manifest may have been hashed under, newest first:
+ * `metaTitle`, `breadcrumb` and `summary` became translatable in PR #20064.
+ */
+const HASHING_ATTRIBUTE_SETS: string[][] = [
+  [...TRANSLATABLE_ATTRIBUTES],
+  TRANSLATABLE_ATTRIBUTES.filter(
+    (a) => !["metaTitle", "breadcrumb", "summary"].includes(a)
+  ),
+]
+
+function serializedTree(
+  content: string,
+  format: "markdown" | "json",
+  translatableAttributes: string[]
+): string {
+  const config = { ...ETHEREUM_ORG_CONFIG, translatableAttributes }
+  const tree =
+    format === "markdown"
+      ? parseMarkdown(content, config)
+      : parseJson(content, config, ETHEREUM_ORG_JSON_CONFIG)
+  return JSON.stringify(serialize(tree).tree)
+}
+
+// The whole tree, not rootHash: the root leaves heading wording out, so
+// revisions differing only in headings share one (roadmap/pectra/7702).
+function findByTree(
   file: string,
   format: "markdown" | "json",
-  rootHash: string,
+  stored: string,
   maxCommits: number
 ): FoundEnglish | null {
-  const build =
-    format === "markdown" ? buildMarkdownManifest : buildJsonManifest
   let history: string[]
   try {
     history = execFileSync(
@@ -229,8 +251,9 @@ function findByRootHash(
     // A revision that doesn't parse (conflict markers, broken JSON) is skipped
     try {
       const content = gitShow(commit, file)
-      if (JSON.parse(build(content, file)).rootHash === rootHash)
-        return { content, sha: commit, recovered: true }
+      for (const attributes of HASHING_ATTRIBUTE_SETS)
+        if (serializedTree(content, format, attributes) === stored)
+          return { content, sha: commit, recovered: true }
     } catch {
       continue
     }

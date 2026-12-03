@@ -7,6 +7,7 @@
 
 import { execFileSync } from "child_process"
 
+import { parseMarkdown, serialize } from "intl-content-tree"
 import { expect, test } from "@playwright/test"
 
 // Side-effect import: config.ts throws on a missing GITHUB_API_TOKEN at import time.
@@ -18,6 +19,7 @@ import {
   buildMarkdownManifest,
   englishForManifest,
 } from "@/scripts/intl-pipeline/lib/llm/manifest-adapter"
+import { TRANSLATABLE_ATTRIBUTES } from "@/scripts/intl-pipeline/lib/shared-patterns"
 import { restoreUnchangedBlocks } from "@/scripts/intl-pipeline/pipeline"
 
 test.describe("paragraphs English left unchanged", () => {
@@ -142,6 +144,23 @@ test.describe("paragraphs English left unchanged", () => {
     expect(restoreUnchangedBlocks(a, b, loc, swapped)).toBe(swapped)
   })
 
+  test("near-identical paragraphs the model swapped keep the update", () => {
+    const main = (n: number) =>
+      `On mainnet, a validator can stake at most ${n} ETH under the current rules of the protocol.`
+    const test_ = (n: number) =>
+      `On the testnet, a validator can stake at most ${n} ETH under the current rules of the protocol.`
+    const de = (net: string, n: number) =>
+      `Im ${net} kann ein Validator nach den aktuellen Regeln des Protokolls höchstens ${n} ETH einsetzen.`
+    const a = `## S {#s}\n\n${main(32)}\n\n${test_(64)}\n`
+    const b = `## S {#s}\n\n${main(32)}\n\n${test_(96)}\n`
+    const loc = `## S {#s}\n\n${de("Mainnet", 32)}\n\n${de("Testnet", 64)}\n`
+    // The model put the updated testnet paragraph first
+    const m = `## S {#s}\n\n${de("Testnet", 96)}\n\n${de("Mainnet", 32)}\n`
+    const out = restoreUnchangedBlocks(a, b, loc, m)
+    expect(out).toContain("96 ETH")
+    expect(out.split(de("Mainnet", 32)).length - 1).toBe(1)
+  })
+
   test("a block whose links differ from English is not restored", () => {
     const a = "## S {#s}\n\nSee [docs](/a/).\n\nOld.\n"
     const b = a.replace("Old.", "New.")
@@ -261,13 +280,37 @@ test.describe("englishForManifest", () => {
     expect(found?.content).toBe(head)
   })
 
-  test("returns null when nothing in history matches", () => {
+  test("a matching rootHash is not enough: the whole tree must match", () => {
+    // roadmap/pectra/7702 has revisions that differ only in a heading's
+    // wording or anchor and share a rootHash
     const manifest = JSON.parse(
       buildMarkdownManifest(head, file, "f".repeat(40))
     )
-    manifest.rootHash = "0".repeat(64)
+    const [first] = Object.values(manifest.tree.children) as Array<{
+      labelHash?: string
+      anchorHash: string
+    }>
+    first.anchorHash = "0".repeat(12)
     expect(
       englishForManifest(JSON.stringify(manifest), file, "markdown", 5)
     ).toBeNull()
+  })
+
+  test("a manifest hashed before metaTitle became translatable is found", () => {
+    const legacy = TRANSLATABLE_ATTRIBUTES.filter(
+      (a) => !["metaTitle", "breadcrumb", "summary"].includes(a)
+    )
+    const tree = parseMarkdown(head, {
+      depth: "element",
+      translatableAttributes: legacy,
+    })
+    const manifest = {
+      ...serialize(tree, file),
+      sourceCommitSha: "f".repeat(40),
+    }
+    expect(head).toContain("metaTitle:")
+    const found = englishForManifest(JSON.stringify(manifest), file, "markdown")
+    expect(found?.recovered).toBe(true)
+    expect(found?.content).toBe(head)
   })
 })

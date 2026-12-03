@@ -1565,6 +1565,30 @@ function similarity(a: string, b: string): number {
   return total ? (2 * shared) / total : 1
 }
 
+// Zero code points of the native digit sets our locales use
+const DIGIT_ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xc66, 0xff10]
+
+/** Standalone numbers in order, native digits read as ASCII; `L2`, `web3` are names. */
+function numbers(text: string): string {
+  const ascii = text.replace(/\p{Nd}/gu, (d) => {
+    const cp = d.codePointAt(0) ?? 0
+    const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
+    return zero === undefined ? d : String(cp - zero)
+  })
+  return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
+}
+
+/** Index of the candidate most similar to `text`; ties go to the first. */
+function closest(text: string, candidates: string[]): number {
+  let best = -1
+  let bestScore = -1
+  candidates.forEach((c, k) => {
+    const score = similarity(text, c)
+    if (score > bestScore) [best, bestScore] = [k, score]
+  })
+  return best
+}
+
 /** Index pairs of equal items in a longest common subsequence. */
 function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
   const dp = Array.from({ length: a.length + 1 }, () =>
@@ -1639,6 +1663,13 @@ export function restoreUnchangedBlocks(
       const [was, now] = [key(loc[i]), key(cur[j])]
       const ratio = was.length / Math.max(now.length, 1)
       if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
+      // Same English, same language: the numbers carry over unchanged. A
+      // neighbour English updated (64 -> 96 ETH) the model put here does not.
+      if (numbers(was) !== numbers(now)) continue
+      // Unambiguous only: each is the other's closest block. Near-identical
+      // paragraphs the model swapped would otherwise trade places.
+      if (closest(now, loc.map(key)) !== i || closest(was, cur.map(key)) !== j)
+        continue
       const [s, e] = curRanges[j]
       out.splice(s, e - s, ...loc[i])
     }
