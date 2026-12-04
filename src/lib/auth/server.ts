@@ -456,9 +456,15 @@ const createAuth = () =>
         generateName: passkeyDisplayName,
         // The plugin's hook runs after the one above on passkey sign-ins,
         // with nothing left to move unless that failed: then it tries again
-        // before the plugin deletes the guest
-        onLinkAccount: ({ anonymousUser, newUser }) =>
-          adoptGuestProgress(anonymousUser.user.id, newUser.user.id),
+        // before the plugin deletes the guest. A failure never fails the
+        // sign-in; the browser's own copy still joins, unverified
+        onLinkAccount: async ({ anonymousUser, newUser, ctx }) => {
+          try {
+            await adoptGuestProgress(anonymousUser.user.id, newUser.user.id)
+          } catch (error) {
+            ctx.context.logger.error("Couldn't adopt guest progress", error)
+          }
+        },
       }),
     ],
   })
