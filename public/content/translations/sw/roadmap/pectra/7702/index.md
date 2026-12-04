@@ -1,13 +1,13 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Jifunze zaidi kuhusu 7702 katika toleo la Pectra
+title: Pectra EIP-7702
+metaTitle: Miongozo ya Pectra EIP-7702
+description: Jifunze zaidi kuhusu EIP-7702 katika toleo la Pectra
 lang: sw
 ---
 
 ## Muhtasari {#abstract}
 
-EIP-7702 inafafanua utaratibu wa kuongeza msimbo kwenye EOA. Pendekezo hili linaruhusu EOA, akaunti za zamani za Ethereum, kupokea maboresho ya utendaji wa muda mfupi, na kuongeza utumikaji wa programu. Hili linafanywa kwa kuweka kielekezi kwenye msimbo ambao tayari umesambazwa kwa kutumia aina mpya ya muamala: 4.
+EIP-7702 inafafanua utaratibu wa kuongeza msimbo kwenye EOA. Pendekezo hili linaruhusu akaunti zinazomilikiwa nje (EOA), akaunti za zamani za Ethereum, kupokea maboresho ya utendaji ya muda mfupi, na kuongeza utumikaji wa programu. Hili linafanywa kwa kuweka kielekezi kwenye msimbo uliosambazwa tayari kwa kutumia aina mpya ya muamala: 4.
 
 Aina hii mpya ya muamala inaleta orodha ya uidhinishaji. Kila tuple ya uidhinishaji katika orodha inafafanuliwa kama
 
@@ -23,11 +23,12 @@ Aina hii mpya ya muamala inaleta orodha ya uidhinishaji. Kila tuple ya uidhinish
 Ukaimishaji unaweza kuwekwa upya kwa kukaimisha kwenye anwani tupu.
 
 Ufunguo wa siri wa EOA unabaki na udhibiti kamili wa akaunti baada ya ukaimishaji. Kwa mfano kukaimisha kwenye Safe hakufanyi akaunti kuwa saini-nyingi kwa sababu bado kuna ufunguo mmoja unaoweza kukwepa sera yoyote ya kusaini. Kusonga mbele, wasanidi programu wanapaswa kubuni kwa dhana kwamba mshiriki yeyote katika mfumo anaweza kuwa mkataba mahiri. Kwa wasanidi wa mkataba mahiri, si salama tena kudhani kwamba `tx.origin` inarejelea EOA.
+
 ## Mbinu bora {#best-practices}
 
 **Udhanifu wa Akaunti**: Mkataba wa ukaimishaji unapaswa kuendana na viwango vipana vya udhanifu wa akaunti (AA) vya Ethereum ili kuongeza utangamano. Hasa, inapaswa kuwa inatii au inayoendana na ERC-4337.
 
-**Muundo Bila Ruhusa na Unaostahimili Udhibiti**: Ethereum inathamini ushiriki bila ruhusa. Mkataba wa ukaimishaji LAZIMA USIWEKE msimbo mgumu au kutegemea mpeleka-taarifa au huduma yoyote "inayoaminika" pekee. Hii itaharibu akaunti ikiwa mpeleka-taarifa atatoka mtandaoni. Vipengele kama vile ukusanyaji wa mafungu (k.m., idhinisha+transferFrom) vinaweza kutumiwa na EOA yenyewe bila mpeleka-taarifa. Kwa wasanidi wa programu wanaotaka kutumia vipengele vya hali ya juu vinavyowezeshwa na EIP-7702 (Udhanifu wa Gesi, Utoaji Unaohifadhi Faragha) utahitaji mpeleka-taarifa. Ingawa kuna usanifu tofauti wa wapeleka-taarifa, pendekezo letu ni kutumia [vifungashaji vya ERC-4337](https://www.erc4337.io/bundlers) vinavyoelekeza angalau kwenye [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) kwa sababu:
+**Muundo Bila Ruhusa na Unaostahimili Udhibiti**: Ethereum inathamini ushiriki bila ruhusa. Mkataba wa ukaimishaji HAUPASWI kuweka msimbo mgumu (hard-code) au kutegemea mpeleka-taarifa (relayer) au huduma yoyote moja "inayoaminika". Hili litaharibu akaunti ikiwa mpeleka-taarifa atatoka mtandaoni. Vipengele kama vile ukusanyaji wa mafungu (k.m., idhinisha+transferFrom) vinaweza kutumiwa na EOA yenyewe bila mpeleka-taarifa. Kwa wasanidi programu wanaotaka kutumia vipengele vya hali ya juu vinavyowezeshwa na EIP-7702 (Ufupishaji wa Gesi, Utoaji wa Pesa Unaolinda Faragha) utahitaji mpeleka-taarifa. Ingawa kuna miundo tofauti ya wapeleka-taarifa, pendekezo letu ni kutumia [vifungashaji vya ERC-4337](https://www.erc4337.io/bundlers) vinavyoelekeza angalau kwenye [sehemu ya kuingilia 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) kwa sababu:
 
 - Vinatoa miingiliano sanifu ya kupeleka taarifa
 - Vinajumuisha mifumo ya ndani ya mlipiaji
@@ -39,7 +40,7 @@ Kwa maneno mengine, mtu yeyote anapaswa kuwa na uwezo wa kufanya kama mfadhili/m
 
 **Ujumuishaji wa programu tumizi zilizogatuliwa (dapps) kupitia Miingiliano ya Mkoba**:
 
-Kwa kuwa mikoba itaidhinisha mikataba maalum ya ukaimishaji kwa EIP-7702, dapps hazipaswi kutarajia kuomba uidhinishaji wa EIP-7702 moja kwa moja. Badala yake, ujumuishaji unapaswa kutokea kupitia miingiliano sanifu ya mkoba:
+Kwa kuwa mikoba itaidhinisha mikataba maalum ya ukaimishaji kwa ajili ya EIP-7702, dapp hazipaswi kutarajia kuomba moja kwa moja uidhinishaji wa EIP-7702. Badala yake, ujumuishaji unapaswa kufanyika kupitia miingiliano sanifu ya mikoba:
 
 - **ERC-5792 (`wallet_sendCalls`)**: Inawezesha dapps kuomba mikoba kutekeleza miito iliyokusanywa, kuwezesha utendaji kama vile ukusanyaji wa mafungu ya miamala na udhanifu wa gesi.
 
@@ -47,7 +48,7 @@ Kwa kuwa mikoba itaidhinisha mikataba maalum ya ukaimishaji kwa EIP-7702, dapps 
 
 Kwa kutumia miingiliano hii, dapps zinaweza kufikia utendaji wa akaunti janja unaotolewa na EIP-7702 bila kusimamia ukaimishaji moja kwa moja, kuhakikisha utangamano na usalama katika utekelezaji tofauti wa mkoba.
 
-> Kumbuka: Hakuna mbinu sanifu kwa dapps kuomba sahihi za uidhinishaji za EIP-7702 moja kwa moja. Dapps lazima zitegemee miingiliano maalum ya mkoba kama ERC-6900 ili kunufaika na vipengele vya EIP-7702.
+> Kumbuka: Hakuna mbinu sanifu kwa dapp kuomba sahihi za uidhinishaji za EIP-7702 moja kwa moja. Dapp lazima zitegemee miingiliano maalum ya mikoba kama vile ERC-6900 ili kunufaika na vipengele vya EIP-7702.
 
 Kwa taarifa zaidi:
 
@@ -71,56 +72,58 @@ Kwa mfano, [SafeEIP7702Proxy](https://docs.safe.global/advanced/eip-7702/7702-sa
 Hasara za Muundo wa Uwakilishi:
 
 - **Kutegemea wahusika wa nje**: Inabidi utegemee timu ya nje kutoboresha kwenye mkataba usio salama.
+
 ## Mambo ya Kuzingatia KiUsalama {#security-considerations}
 
-**Kizuizi cha uingiaji wa kurudia**: Kwa kuanzishwa kwa ukaimishaji wa EIP-7702, akaunti ya mtumiaji inaweza kubadilika kwa nguvu kati ya Akaunti Inayomilikiwa na Nje (EOA) na Mkataba Mahiri (SC). Unyumbufu huu unawezesha akaunti kuanzisha miamala na kuwa lengo la miito. Kama matokeo, matukio ambapo akaunti inajiita yenyewe na kufanya miito ya nje itakuwa na `msg.sender` sawa na `tx.origin`, ambayo inadhoofisha dhana fulani za usalama ambazo hapo awali zilitegemea `tx.origin` kuwa EOA kila wakati.
+**Kizuizi cha uingiaji wa kurudia**: Kwa kuanzishwa kwa ukaimishaji wa EIP-7702, akaunti ya mtumiaji inaweza kubadilika kwa urahisi kati ya Akaunti Inayomilikiwa Nje (EOA) na Mkataba Mahiri (SC). Unyumbufu huu huwezesha akaunti kuanzisha miamala na pia kuwa lengo la miito. Kutokana na hili, matukio ambapo akaunti inajiita yenyewe na kufanya miito ya nje yatakuwa na `msg.sender` sawa na `tx.origin`, jambo ambalo hudhoofisha dhana fulani za usalama ambazo hapo awali zilitegemea `tx.origin` kuwa EOA kila wakati.
 
-Kwa wasanidi wa mkataba mahiri, si salama tena kudhani kwamba `tx.origin` inarejelea EOA. Vile vile, kutumia `msg.sender == tx.origin` kama kinga dhidi ya mashambulizi ya uingiaji upya si mkakati wa kutegemewa tena.
+Kwa wasanidi wa mikataba mahiri, si salama tena kudhani kwamba `tx.origin` inarejelea EOA. Vile vile, kutumia `msg.sender == tx.origin` kama kinga dhidi ya mashambulizi ya uingiaji upya si mkakati wa kutegemewa tena.
 
-Kusonga mbele, wasanidi programu wanapaswa kubuni kwa dhana kwamba mshiriki yeyote katika mfumo anaweza kuwa mkataba mahiri. Vinginevyo wanaweza kutekeleza ulinzi wa wazi wa uingiaji upya kwa kutumia vizuizi vya uingiaji wa kurudia na miundo ya kirekebishaji cha `nonReentrant`. Tunapendekeza kufuata kirekebishaji kilichokaguliwa k.m [Kizuizi cha Uingiaji wa Kurudia cha Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Wanaweza pia kutumia [kigezo cha hifadhi cha mpito](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+Kuanzia sasa, wasanidi wanapaswa kubuni kwa dhana kwamba mshiriki yeyote katika mfumo anaweza kuwa mkataba mahiri. Vinginevyo wanaweza kutekeleza ulinzi wa wazi wa uingiaji upya kwa kutumia vizuizi vya uingiaji wa kurudia na ruwaza za kirekebishaji cha `nonReentrant`. Tunapendekeza kufuata kirekebishaji kilichokaguliwa k.m. [Kizuizi cha Uingiaji wa Kurudia cha Open Zeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Wanaweza pia kutumia [kigezo cha hifadhi ya muda](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
-**Mambo ya Kuzingatia KiUsalama ya Kuanzisha**
+**Mazingatio ya Usalama wa Uanzishaji**
 
-Kutekeleza mikataba ya ukaimishaji ya EIP-7702 kunaleta changamoto maalum za usalama, hasa kuhusu mchakato wa kuanzisha. Udhaifu mkubwa unatokea wakati kitendakazi cha kuanzisha (`init`) kinapounganishwa kiatomiki na mchakato wa ukaimishaji. Katika hali kama hizo, mkimbiaji wa mbele anaweza kunasa sahihi ya ukaimishaji na kutekeleza kitendakazi cha `init` na vigezo vilivyobadilishwa, na uwezekano wa kuchukua udhibiti wa akaunti.
+Kutekeleza mikataba ya ukaimishaji ya EIP-7702 kunaleta changamoto maalum za usalama, hasa kuhusu mchakato wa uanzishaji. Udhaifu mkubwa hutokea wakati utendakazi wa uanzishaji (`init`) unapounganishwa kiatomiki na mchakato wa ukaimishaji. Katika hali kama hizo, mshambuliaji wa mbele (frontrunner) anaweza kunasa sahihi ya ukaimishaji na kutekeleza utendakazi wa `init` na vigezo vilivyobadilishwa, na hivyo kuweza kuchukua udhibiti wa akaunti.
 
-Hatari hii inafaa hasa unapojaribu kutumia utekelezaji uliopo wa Akaunti ya Mkataba Mahiri (SCA) na EIP-7702 bila kurekebisha taratibu zao za kuanzisha.
+Hatari hii inahusika hasa unapojaribu kutumia utekelezaji uliopo wa Akaunti ya Mkataba Mahiri (SCA) na EIP-7702 bila kurekebisha taratibu zao za uanzishaji.
 
-**Suluhu za Kupunguza Udhaifu wa Kuanzisha**
+**Suluhu za Kupunguza Udhaifu wa Uanzishaji**
 
 - Tekeleza `initWithSig`  
-  Badilisha kitendakazi cha kawaida cha `init` na kitendakazi cha `initWithSig` ambacho kinahitaji mtumiaji kusaini vigezo vya kuanzisha. Mbinu hii inahakikisha kwamba uanzishaji unaweza tu kuendelea kwa idhini ya wazi ya mtumiaji, na hivyo kupunguza hatari za uanzishaji usioidhinishwa.
+  Badilisha utendakazi wa kawaida wa `init` na utendakazi wa `initWithSig` unaohitaji mtumiaji kusaini vigezo vya uanzishaji. Mbinu hii inahakikisha kwamba uanzishaji unaweza tu kuendelea kwa idhini ya wazi ya mtumiaji, na hivyo kupunguza hatari za uanzishaji usioidhinishwa.
 
 - Tumia EntryPoint ya ERC-4337  
-  Hitaji kwamba kitendakazi cha kuanzisha kiitwe pekee kutoka kwenye mkataba wa EntryPoint wa ERC-4337. Mbinu hii inatumia mfumo sanifu wa uthibitishaji na utekelezaji uliotolewa na ERC-4337, na kuongeza safu ya ziada ya usalama kwenye mchakato wa kuanzisha.  
+  Hitaji kwamba utendakazi wa uanzishaji uitwe pekee kutoka kwenye mkataba wa EntryPoint wa ERC-4337. Mbinu hii inatumia mfumo sanifu wa uthibitishaji na utekelezaji uliotolewa na ERC-4337, na kuongeza safu ya ziada ya usalama kwenye mchakato wa uanzishaji.  
   _(Tazama: [Nyaraka za Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Kwa kupitisha suluhu hizi, wasanidi programu wanaweza kuimarisha usalama wa mikataba ya ukaimishaji ya EIP-7702, kulinda dhidi ya mashambulizi yanayowezekana ya kukimbia mbele wakati wa awamu ya kuanzisha.
+Kwa kutumia suluhu hizi, wasanidi wanaweza kuimarisha usalama wa mikataba ya ukaimishaji ya EIP-7702, na kulinda dhidi ya mashambulizi yanayoweza kutokea ya mbele (frontrunning) wakati wa awamu ya uanzishaji.
 
-**Migongano ya Hifadhi** Kukaimisha msimbo hakufuti hifadhi iliyopo. Wakati wa kuhamia kutoka mkataba mmoja wa ukaimishaji hadi mwingine, data iliyobaki kutoka kwenye mkataba uliopita inabaki. Ikiwa mkataba mpya unatumia sloti zilezile za hifadhi lakini unazitafsiri tofauti, inaweza kusababisha tabia isiyokusudiwa. Kwa mfano, ikiwa ukaimishaji wa awali ulikuwa kwenye mkataba ambapo sloti ya hifadhi inawakilisha `bool`, na ukaimishaji unaofuata ni kwenye mkataba ambapo sloti hiyohiyo inawakilisha `uint`, kutolingana kunaweza kusababisha matokeo yasiyotabirika.
+**Migongano ya Hifadhi** Kukaimisha msimbo hakufuti hifadhi iliyopo. Wakati wa kuhamia kutoka mkataba mmoja wa ukaimishaji hadi mwingine, data iliyosalia kutoka kwenye mkataba uliopita inabaki. Ikiwa mkataba mpya unatumia sloti zilezile za hifadhi lakini unazitafsiri tofauti, inaweza kusababisha tabia isiyokusudiwa. Kwa mfano, ikiwa ukaimishaji wa awali ulikuwa kwenye mkataba ambapo sloti ya hifadhi inawakilisha `bool`, na ukaimishaji unaofuata ni kwenye mkataba ambapo sloti hiyohiyo inawakilisha `uint`, kutolingana huko kunaweza kusababisha matokeo yasiyotabirika.
 
-**Hatari za kuhadaa (Phishing)** Kwa utekelezaji wa ukaimishaji wa EIP-7702, mali katika akaunti ya mtumiaji zinaweza kudhibitiwa kabisa na mikataba mahiri. Ikiwa mtumiaji atakaimisha akaunti yake bila kujua kwenye mkataba mbaya, mshambuliaji anaweza kupata udhibiti kwa urahisi na kuiba fedha. Unapotumia `chain_id=0` ukaimishaji unatumika kwa vitambulisho vyote vya mnyororo. Kaimisha tu kwenye mkataba isiyobadilika (usijaribu kukaimisha kwenye uwakilishi), na tu kwenye mikataba iliyosambazwa kwa kutumia CREATE2 (na msimbo wa kuanzisha wa kawaida - hakuna mikataba ya kubadilika) ili msambazaji asiweze kusambaza kitu tofauti kwenye anwani hiyohiyo mahali pengine. Vinginevyo ukaimishaji wako unaweka akaunti yako hatarini kwenye minyororo mingine yote ya EVM.
+**Hatari za hadaa (Phishing)** Kwa utekelezaji wa ukaimishaji wa EIP-7702, mali katika akaunti ya mtumiaji zinaweza kudhibitiwa kikamilifu na mikataba mahiri. Ikiwa mtumiaji atakaimisha akaunti yake kwa mkataba mbaya bila kujua, mshambuliaji anaweza kupata udhibiti kwa urahisi na kuiba pesa. Unapotumia `chain_id=0` ukaimishaji unatumika kwa vitambulisho vyote vya mnyororo. Kaimisha tu kwenye mkataba usiobadilika (usijaribu kamwe kukaimisha kwenye proksi), na tu kwenye mikataba iliyosambazwa kwa kutumia CREATE2 (yenye initcode ya kawaida - hakuna mikataba inayobadilika umbo) ili msambazaji asiweze kusambaza kitu tofauti kwenye anwani hiyohiyo mahali pengine. Vinginevyo ukaimishaji wako unaweka akaunti yako hatarini kwenye minyororo mingine yote ya EVM.
 
-Wakati watumiaji wanafanya sahihi zilizokaimishwa, mkataba lengwa unaopokea ukaimishaji unapaswa kuonyeshwa wazi na kwa uwazi ili kusaidia kupunguza hatari za kuhadaa.
+Wakati watumiaji wanatekeleza sahihi zilizokaimishwa, mkataba lengwa unaopokea ukaimishaji unapaswa kuonyeshwa wazi na kwa uwazi ili kusaidia kupunguza hatari za hadaa.
 
 Ikiwa akaunti tayari imekaimishwa kwenye mkataba usioutambua, [Jinsi ya kuangalia na kuondoa ukaimishaji wa EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) inaonyesha jinsi ya kupata ukaimishaji na kuufuta.
 
-**Uso Mdogo Unaoaminika na Usalama**: Ingawa inatoa unyumbufu, mkataba wa ukaimishaji unapaswa kuweka mantiki yake ya msingi kuwa ndogo na inayoweza kukaguliwa. Mkataba huo kwa kweli ni ugani wa EOA ya mtumiaji, kwa hivyo dosari yoyote inaweza kuwa mbaya sana. Utekelezaji unapaswa kufuata mbinu bora kutoka kwa jamii ya usalama wa mkataba mahiri. Kwa mfano, vitendakazi vya konstrukta au kianzishaji lazima vilindwe kwa uangalifu – kama ilivyoangaziwa by Alchemy, ikiwa unatumia muundo wa uwakilishi chini ya 7702, kianzishaji kisicholindwa kinaweza kuruhusu mshambuliaji kuchukua akaunti. Timu zinapaswa kulenga kuweka msimbo mnyororoni kuwa rahisi: Mkataba wa 7702 wa Ambire ni mistari ~200 tu ya Solidity, ikipunguza ugumu kwa makusudi ili kupunguza hitilafu. Usawa lazima upatikane kati ya mantiki yenye vipengele vingi na urahisi unaorahisisha ukaguzi.
+**Eneo Ndogo Linaloaminika na Usalama**: Ingawa unatoa unyumbufu, mkataba wa ukaimishaji unapaswa kuweka mantiki yake ya msingi kuwa ndogo na inayoweza kukaguliwa. Mkataba huo kimsingi ni kiendelezi cha EOA ya mtumiaji, kwa hivyo dosari yoyote inaweza kuwa janga. Utekelezaji unapaswa kufuata mbinu bora kutoka kwa jamii ya usalama wa mikataba mahiri. Kwa mfano, utendakazi wa konstrukta au kianzishaji lazima ulindwe kwa uangalifu – kama ilivyoangaziwa na Alchemy, ikiwa unatumia ruwaza ya proksi chini ya EIP-7702, kianzishaji kisicholindwa kinaweza kuruhusu mshambuliaji kuchukua akaunti. Timu zinapaswa kulenga kuweka msimbo wa mnyororoni kuwa rahisi: Mkataba wa EIP-7702 wa Ambire una mistari ~200 pekee ya Solidity, ukipunguza utata kimakusudi ili kupunguza hitilafu. Usawa lazima upatikane kati ya mantiki yenye vipengele vingi na urahisi unaorahisisha ukaguzi.
 
 ### Utekelezaji unaojulikana {#known-implementations}
 
-Kutokana na asili ya EIP-7702, inashauriwa mikoba itumie tahadhari wakati wa kusaidia watumiaji kukaimisha kwenye mkataba wa mtu wa tatu. Imeorodheshwa hapa chini ni mkusanyiko wa utekelezaji unaojulikana ambao umekaguliwa:
+Kutokana na asili ya EIP-7702, inapendekezwa mikoba itumie tahadhari wakati wa kusaidia watumiaji kukaimisha kwenye mkataba wa mhusika wa tatu. Hapa chini kuna mkusanyiko wa utekelezaji unaojulikana ambao umekaguliwa:
 
-| Anwani ya mkataba                           | Chanzo                                                                                                                                     | Ukaguzi                                                                                                                                                        |
+| Anwani ya mkataba                          | Chanzo                                                                                                                                     | Kaguzi                                                                                                                                                        |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0x000000009B1D0aF20D8C6d0A44e162d11F9b8f00 | [Uniswap/calibur](https://github.com/Uniswap/calibur)                                                                                      | [ukaguzi](https://github.com/Uniswap/calibur/tree/main/audits)                                                                                                 |
-| 0x69007702764179f14F51cdce752f4f775d74E139 | [alchemyplatform/modular-account](https://github.com/alchemyplatform/modular-account)                                                      | [ukaguzi](https://github.com/alchemyplatform/modular-account/tree/develop/audits)                                                                              |
-| 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d | [AmbireTech/ambire-common](https://github.com/AmbireTech/ambire-common/blob/feature/eip-7702/contracts/AmbireAccount7702.sol)              | [ukaguzi](https://github.com/AmbireTech/ambire-common/tree/feature/eip-7702/audits)                                                                            |
-| 0x63c0c19a282a1b52b07dd5a65b58948a07dae32b | [MetaMask/delegation-framework](https://github.com/MetaMask/delegation-framework)                                                          | [ukaguzi](https://github.com/MetaMask/delegation-framework/tree/main/audits)                                                                                   |
-| 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Timu ya AA ya Taasisi ya Ethereum](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol) | [ukaguzi](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
-| 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [ukaguzi](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
+| 0x000000009B1D0aF20D8C6d0A44e162d11F9b8f00 | [Uniswap/calibur](https://github.com/Uniswap/calibur)                                                                                      | [kaguzi](https://github.com/Uniswap/calibur/tree/main/audits)                                                                                                 |
+| 0x69007702764179f14F51cdce752f4f775d74E139 | [alchemyplatform/modular-account](https://github.com/alchemyplatform/modular-account)                                                      | [kaguzi](https://github.com/alchemyplatform/modular-account/tree/develop/audits)                                                                              |
+| 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d | [AmbireTech/ambire-common](https://github.com/AmbireTech/ambire-common/blob/feature/eip-7702/contracts/AmbireAccount7702.sol)              | [kaguzi](https://github.com/AmbireTech/ambire-common/tree/feature/eip-7702/audits)                                                                            |
+| 0x63c0c19a282a1b52b07dd5a65b58948a07dae32b | [MetaMask/delegation-framework](https://github.com/MetaMask/delegation-framework)                                                          | [kaguzi](https://github.com/MetaMask/delegation-framework/tree/main/audits)                                                                                   |
+| 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Timu ya AA ya Taasisi ya Ethereum](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol) | [kaguzi](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
+| 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [kaguzi](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
+
 ## Miongozo ya mkoba wa maunzi {#hardware-wallet-guidelines}
 
-Mikoba ya maunzi haipaswi kufichua ukaimishaji wa kiholela. Mwafaka katika nafasi ya mkoba wa maunzi ni kutumia orodha ya mikataba inayoaminika ya wakaimishaji. Tunapendekeza kuruhusu utekelezaji unaojulikana ulioorodheshwa hapo juu na kuzingatia mingine kulingana na kila kesi. Kwa kuwa kukaimisha EOA yako kwenye mkataba kunatoa udhibiti wa mali zote, mikoba ya maunzi inapaswa kuwa waangalifu na jinsi wanavyotekeleza 7702.
+Mikoba ya maunzi haipaswi kufichua ukaimishaji holela. Mwafaka katika nafasi ya mikoba ya maunzi ni kutumia orodha ya mikataba inayoaminika ya wakaimishaji. Tunapendekeza kuruhusu utekelezaji unaojulikana ulioorodheshwa hapo juu na kuzingatia mingine kulingana na kila kisa. Kwa kuwa kukaimisha EOA yako kwenye mkataba kunatoa udhibiti wa mali zote, mikoba ya maunzi inapaswa kuwa waangalifu na jinsi wanavyotekeleza EIP-7702.
 
 ### Matukio ya ujumuishaji kwa programu shirikishi {#integration-scenarios-for-companion-apps}
 
@@ -136,11 +139,12 @@ Mjulishe mtumiaji kwamba ukaimishaji upo kwa EOA kwa kuangalia msimbo wake, na k
 
 #### Ukaimishaji wa kawaida {#common-delegation}
 
-Mtoa huduma wa maunzi anaidhinisha mikataba inayojulikana ya ukaimishaji na kutekeleza usaidizi wake katika programu shirikishi. Inashauriwa kuchagua mkataba wenye usaidizi kamili wa ERC-4337.
+Mtoa huduma wa maunzi huidhinisha mikataba inayojulikana ya ukaimishaji na kutekeleza usaidizi wake katika programu shirikishi. Inapendekezwa kuchagua mkataba wenye usaidizi kamili wa ERC-4337.
 
 EOA zilizokaimishwa kwa mwingine tofauti zitashughulikiwa kama EOA za kawaida.
+
 #### Ukaimishaji maalum {#custom-delegation}
 
-Mtoa huduma wa maunzi anatekeleza mkataba wake wa ukaimishaji na kuuongeza kwenye orodha anatekeleza usaidizi wake katika programu shirikishi. Inashauriwa kujenga mkataba wenye usaidizi kamili wa ERC-4337.
+Mtoa huduma wa maunzi hutekeleza mkataba wake wa ukaimishaji na kuuongeza kwenye orodha na kutekeleza usaidizi wake katika programu shirikishi. Inapendekezwa kujenga mkataba wenye usaidizi kamili wa ERC-4337.
 
 EOA zilizokaimishwa kwa mwingine tofauti zitashughulikiwa kama EOA za kawaida.
