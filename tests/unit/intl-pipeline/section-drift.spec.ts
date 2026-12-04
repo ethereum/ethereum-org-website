@@ -263,6 +263,14 @@ test.describe("units English left unchanged", () => {
     expect(liftUnchangedBlocks(b, a, l).kept).toEqual([])
   })
 
+  test("a translated paragraph sharing a long URL with English is still kept", () => {
+    const url = "https://github.com/alchemyplatform/modular-account"
+    const a = `**Avoiding Vendor Lock-In**: a good implementation is vendor-neutral, like the [Modular Account](${url}).\n\nOld.`
+    const b = a.replace("Old.", "New.")
+    const l = `**Vermeidung von Vendor-Lock-in**: eine gute Implementierung ist anbieterneutral, wie der [Modular Account](${url}).\n\nAlt.`
+    expect(liftUnchangedBlocks(b, a, l).kept).toHaveLength(1)
+  })
+
   test("the planner sends markers, not the unchanged English", () => {
     const md = (body: string) =>
       `---\ntitle: T\nlang: de\n---\n\n## Proofs {#proofs}\n\n${body}\n`
