@@ -1,1 +1,427 @@
-[]
+[
+  {
+    "series": "ethchiangmai",
+    "title": "ETHChiangmai 2026",
+    "link": "https://ethchiangmai.com/",
+    "startDate": "2026-11-11",
+    "endDate": "2027-01-03",
+    "city": "Chiang Mai",
+    "country": "TH",
+    "evidence": [
+      {
+        "url": "https://t.me/ethchiangmai",
+        "quote": "NEW DATE announced, from Nov 11 2026 to Jan 3 2027, 2 months Ethereum & Web3 Season in Chiangmai",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethchiangmai.com/",
+        "quote": "Chiang Mai, Thailand",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "title": "Agentic Markets",
+    "link": "https://ethglobal.com/events/agenticmarkets",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-10",
+    "online": true,
+    "type": "hackathon",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"Agentic Markets\",\"slug\":\"agenticmarkets\",\"type\":\"hackathon\",\"medium\":\"virtual\",\"startTime\":\"2026-12-03T05:00:00.000Z\",\"endTime\":\"2026-12-10T05:00:00.000Z\"",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "title": "ETH CALI, A FRONTIER CITY",
+    "link": "https://luma.com/soi886zk",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-29",
+    "city": "Cali",
+    "country": "CO",
+    "type": "popup",
+    "evidence": [
+      {
+        "url": "https://luma.com/soi886zk",
+        "quote": "A week-long pop-up city (Dec 25–29) for Colombia’s technological frontier.",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://luma.com/soi886zk",
+        "quote": "\"startDate\":\"2026-12-25T00:30:00.000-05:00\",\"endDate\":\"2026-12-29T20:00:00.000-05:00\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://luma.com/soi886zk",
+        "quote": "\"city\":\"Cali\",\"region\":\"Valle del Cauca\",\"country\":\"Colombia\"",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "title": "ETHChiangmai & Longevity Hackathon 2026",
+    "link": "https://chiangmai.devfolio.co/overview",
+    "startDate": "2026-12-26",
+    "endDate": "2026-12-27",
+    "city": "Chiang Mai",
+    "country": "TH",
+    "type": "hackathon",
+    "evidence": [
+      {
+        "url": "https://ethchiangmai.com/media/2026/hackathon",
+        "quote": "ETHChiangmai & Longevity Hackathon 2026: Privacy and Localism",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethchiangmai.com/media/2026/hackathon",
+        "quote": "Dec 26–27 · 4Seas Nimman, Chiang Mai",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethchiangmai.com/",
+        "quote": "Dec 26 – 27, 2026",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "columbia-cryptoeconomics-workshop",
+    "title": "Columbia CryptoEconomics (CCE) Workshop 2027",
+    "link": "https://www.eventbrite.com/e/columbia-cryptoeconomics-cce-workshop-tickets-2004587022747",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-07",
+    "city": "New York",
+    "country": "US",
+    "evidence": [
+      {
+        "url": "https://www.eventbrite.com/e/columbia-cryptoeconomics-cce-workshop-tickets-2004587022747",
+        "quote": "Columbia CryptoEconomics (CCE) Workshop",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://www.eventbrite.com/e/columbia-cryptoeconomics-cce-workshop-tickets-2004587022747",
+        "quote": "Wednesday, January 6-Thursday, January 7, 2027",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://www.eventbrite.com/e/columbia-cryptoeconomics-cce-workshop-tickets-2004587022747",
+        "quote": "New York, NY 10027",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethgeneva",
+    "title": "ETHGeneva 2027",
+    "link": "https://ethgeneva.com/",
+    "startDate": "2027-03",
+    "endDate": "2027-03",
+    "city": "Geneva",
+    "country": "CH",
+    "evidence": [
+      {
+        "url": "https://ethgeneva.com/",
+        "quote": "ETHGeneva 2027",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethgeneva.com/",
+        "quote": "March 2027",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethgeneva.com/",
+        "quote": "ETHGeneva brings builders into that setting to test how connectivity, compute and spectrum can be measured, paid for and put to use.",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethgeneva.com/",
+        "quote": "Why Geneva",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethdenver",
+    "title": "ETHDenver 10",
+    "link": "https://ethdenver.com/",
+    "startDate": "2027-03-24",
+    "endDate": "2027-03-25",
+    "city": "Denver",
+    "country": "US",
+    "evidence": [
+      {
+        "url": "https://ethdenver.com/",
+        "quote": "ETHDenver 10, the original blockchain festival, returns to Denver on March 24 and 25, 2027.",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethcc",
+    "title": "EthCC[10]",
+    "link": "https://ethcc.io/",
+    "startDate": "2027-04-12",
+    "endDate": "2027-04-15",
+    "city": "Cannes",
+    "country": "FR",
+    "evidence": [
+      {
+        "url": "https://ethcc.io/",
+        "quote": "EthCC[10] — April 12 to April 15, 2027",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethcc.io/",
+        "quote": "EthCC[10] is taking place at the Palais des Festivals et des Congrès in Cannes, France.",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethglobal-cannes",
+    "title": "ETHGlobal Cannes 2027",
+    "link": "https://ethglobal.com/events/cannes2027",
+    "startDate": "2027-04-14",
+    "endDate": "2027-04-16",
+    "city": "Cannes",
+    "country": "FR",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"ETHGlobal Cannes 2027\",\"slug\":\"cannes2027\",\"type\":\"hackathon\",\"medium\":\"physical\",\"startTime\":\"2027-04-14T10:36:00.000Z\",\"endTime\":\"2027-04-16T10:36:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":7317,\"name\":\"Cannes\",\"country\":{\"id\":78,\"name\":\"France\"},\"countryCode\":\"FR\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "pragma-cannes",
+    "title": "Pragma Cannes 2027",
+    "link": "https://ethglobal.com/events/pragma-cannes2027",
+    "startDate": "2027-04-15",
+    "endDate": "2027-04-15",
+    "city": "Cannes",
+    "country": "FR",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"Pragma Cannes 2027\",\"slug\":\"pragma-cannes2027\",\"type\":\"summit\",\"medium\":\"physical\",\"startTime\":\"2027-04-15T09:36:00.000Z\",\"endTime\":\"2027-04-15T09:36:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":7317,\"name\":\"Cannes\",\"country\":{\"id\":78,\"name\":\"France\"},\"countryCode\":\"FR\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethcluj",
+    "title": "ETHCluj 2027",
+    "link": "https://luma.com/ETHCluj-2027",
+    "startDate": "2027-05-12",
+    "endDate": "2027-05-13",
+    "city": "Cluj-Napoca",
+    "country": "RO",
+    "evidence": [
+      {
+        "url": "https://luma.com/ETHCluj-2027",
+        "quote": "ETHCluj “Ethereum for Everyone” Conference 2027 takes place on 12–13 May 2027 in Cluj-Napoca, Romania",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethprague",
+    "title": "ETHPrague Hackathon",
+    "link": "https://ethprague.com/",
+    "startDate": "2027-05-28",
+    "endDate": "2027-05-30",
+    "city": "Prague",
+    "country": "CZ",
+    "type": "hackathon",
+    "evidence": [
+      {
+        "url": "https://ethprague.com/",
+        "quote": "ETHPrague Hackathon, 28–30 May 2027, Prague.",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethconf",
+    "title": "ETHConf 2027",
+    "link": "https://ethconf.com/",
+    "startDate": "2027-06-14",
+    "endDate": "2027-06-16",
+    "city": "New York City",
+    "country": "US",
+    "evidence": [
+      {
+        "url": "https://ethconf.com/schedule",
+        "quote": "June 14-16, 2027 · Javits Center, NYC",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "ETHConf 2027\nNew York City, United States",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethglobal-new-york",
+    "title": "ETHGlobal New York 2027",
+    "link": "https://ethglobal.com/events/newyork2027",
+    "startDate": "2027-06-14",
+    "endDate": "2027-06-16",
+    "city": "New York City",
+    "country": "US",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"ETHGlobal New York 2027\",\"slug\":\"newyork2027\",\"type\":\"hackathon\",\"medium\":\"physical\",\"startTime\":\"2027-06-14T11:07:00.000Z\",\"endTime\":\"2027-06-16T11:07:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":22416,\"name\":\"New York City\",\"country\":{\"id\":239,\"name\":\"United States\"},\"countryCode\":\"US\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethglobal-tokyo",
+    "title": "ETHGlobal Tokyo 2027",
+    "link": "https://ethglobal.com/events/tokyo2027",
+    "startDate": "2027-08-23",
+    "endDate": "2027-08-25",
+    "city": "Tokyo",
+    "country": "JP",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"ETHGlobal Tokyo 2027\",\"slug\":\"tokyo2027\",\"type\":\"hackathon\",\"medium\":\"physical\",\"startTime\":\"2027-08-23T10:19:00.000Z\",\"endTime\":\"2027-08-25T10:19:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":12664,\"name\":\"Tokyo\",\"country\":{\"id\":114,\"name\":\"Japan\"},\"countryCode\":\"JP\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "pragma-tokyo",
+    "title": "Pragma Tokyo 2027",
+    "link": "https://ethglobal.com/events/pragma-tokyo2027",
+    "startDate": "2027-08-24",
+    "endDate": "2027-08-24",
+    "city": "Tokyo",
+    "country": "JP",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"Pragma Tokyo 2027\",\"slug\":\"pragma-tokyo2027\",\"type\":\"summit\",\"medium\":\"physical\",\"startTime\":\"2027-08-24T09:40:00.000Z\",\"endTime\":\"2027-08-24T09:40:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":12664,\"name\":\"Tokyo\",\"country\":{\"id\":114,\"name\":\"Japan\"},\"countryCode\":\"JP\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethtokyo",
+    "title": "ETHTokyo 2027",
+    "link": "https://ethtokyo.org/",
+    "startDate": "2027-08-25",
+    "endDate": "2027-08-29",
+    "city": "Tokyo",
+    "country": "JP",
+    "evidence": [
+      {
+        "url": "https://ethtokyo.org/",
+        "quote": "Next edition: August 25–29, 2027",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethtokyo.org/",
+        "quote": "📍 Japan",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethtokyo.org/",
+        "quote": "Traveling to Tokyo",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "devcon",
+    "title": "Devcon IX",
+    "link": "https://devcon.org/lisbon/",
+    "startDate": "2027-10-12",
+    "endDate": "2027-10-14",
+    "city": "Lisbon",
+    "country": "PT",
+    "evidence": [
+      {
+        "url": "https://devcon.org/lisbon/",
+        "quote": "Devcon IX, Lisbon, Portugal: 12–14 October 2027 at CCL – Lisbon Congress Centre.",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "ethglobal-lisbon",
+    "title": "ETHGlobal Lisbon 2027",
+    "link": "https://ethglobal.com/events/lisbon2027",
+    "startDate": "2027-10-14",
+    "endDate": "2027-10-16",
+    "city": "Lisbon",
+    "country": "PT",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"ETHGlobal Lisbon 2027\",\"slug\":\"lisbon2027\",\"type\":\"hackathon\",\"medium\":\"physical\",\"startTime\":\"2027-10-14T10:24:00.000Z\",\"endTime\":\"2027-10-16T10:24:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":17153,\"name\":\"Lisbon\",\"country\":{\"id\":180,\"name\":\"Portugal\"},\"countryCode\":\"PT\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "series": "pragma-lisbon",
+    "title": "Pragma Lisbon 2027",
+    "link": "https://ethglobal.com/events/pragma-lisbon2027",
+    "startDate": "2027-10-15",
+    "endDate": "2027-10-15",
+    "city": "Lisbon",
+    "country": "PT",
+    "evidence": [
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"name\":\"Pragma Lisbon 2027\",\"slug\":\"pragma-lisbon2027\",\"type\":\"summit\",\"medium\":\"physical\",\"startTime\":\"2027-10-15T00:00:00.000Z\",\"endTime\":\"2027-10-15T00:00:00.000Z\"",
+        "checked": "2026-12-03"
+      },
+      {
+        "url": "https://ethglobal.vercel.app/events",
+        "quote": "\"city\":{\"id\":17153,\"name\":\"Lisbon\",\"country\":{\"id\":180,\"name\":\"Portugal\"},\"countryCode\":\"PT\"}",
+        "checked": "2026-12-03"
+      }
+    ]
+  }
+]
