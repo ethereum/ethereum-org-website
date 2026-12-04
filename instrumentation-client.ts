@@ -16,8 +16,11 @@ Node.prototype.insertBefore = function <T extends Node>(
   node: T,
   child: Node | null
 ) {
-  if (child && child.parentNode !== this) return node
-  return insertBefore.call(this, node, child) as T
+  return insertBefore.call(
+    this,
+    node,
+    child && child.parentNode !== this ? null : child
+  ) as T
 }
 
 /**
