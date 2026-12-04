@@ -1,11 +1,12 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: En savoir plus sur 7702 dans la mise à jour Pectra
+title: Pectra EIP-7702
+metaTitle: Lignes directrices de l'EIP-7702 de Pectra
+description: "En savoir plus sur l'EIP-7702 dans la mise à jour Pectra"
 lang: fr
 ---
 
 ## Résumé {#abstract}
+
 L'EIP-7702 définit un mécanisme pour ajouter du code à un EOA. Cette proposition permet aux EOA, les comptes Ethereum historiques, de recevoir des améliorations de fonctionnalités à court terme, augmentant ainsi la convivialité des applications. Cela se fait en définissant un pointeur vers du code déjà déployé à l'aide d'un nouveau type de transaction : 4.
 
 Ce nouveau type de transaction introduit une liste d'autorisations. Chaque tuple d'autorisation dans la liste est défini comme suit :
@@ -22,14 +23,16 @@ Ce nouveau type de transaction introduit une liste d'autorisations. Chaque tuple
 Une délégation peut être réinitialisée en déléguant à l'adresse nulle.
 
 La clé privée de l'EOA conserve le contrôle total sur le compte après la délégation. Par exemple, déléguer à un Safe ne fait pas du compte un multisig car il y a toujours une seule clé qui peut contourner toute politique de signature. À l'avenir, les développeurs devraient concevoir en partant du principe que tout participant au système pourrait être un contrat intelligent. Pour les développeurs de contrats intelligents, il n'est plus sûr de supposer que `tx.origin` fait référence à un EOA.
+
 ## Bonnes pratiques {#best-practices}
+
 **Abstraction de compte** : Un contrat de délégation devrait s'aligner sur les normes plus larges d'abstraction de compte (AA) d'Ethereum pour maximiser la compatibilité. En particulier, il devrait idéalement être conforme ou compatible avec l'ERC-4337.
 
 **Conception sans permission et résistante à la censure** : Ethereum valorise la participation sans permission. Un contrat de délégation NE DOIT PAS coder en dur ou s'appuyer sur un seul relayeur ou service « de confiance ». Cela bloquerait le compte si le relayeur se déconnectait. Des fonctionnalités telles que le traitement par lots (par exemple, approve+transferFrom) peuvent être utilisées par l'EOA lui-même sans relayeur. Pour les développeurs d'applications qui souhaitent utiliser les fonctionnalités avancées permises par l'EIP-7702 (abstraction du gaz, retraits préservant la confidentialité), vous aurez besoin d'un relayeur. Bien qu'il existe différentes architectures de relayeurs, notre recommandation est d'utiliser des [assembleurs ERC-4337](https://www.erc4337.io/bundlers) pointant au moins vers le [point d'entrée 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) car :
 
 - Ils fournissent des interfaces standardisées pour le relais
 - Incluent des systèmes de paymaster intégrés
-- Assurent une compatibilité ascendante
+- Assurent la compatibilité ascendante
 - Peuvent prendre en charge la résistance à la censure via une [mempool publique](https://notes.ethereum.org/@yoav/unified-erc-4337-mempool)
 - Peuvent exiger que la fonction d'initialisation ne soit appelée que depuis [EntryPoint](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0)
 
@@ -37,7 +40,7 @@ En d'autres termes, n'importe qui devrait pouvoir agir en tant que sponsor/relay
 
 **Intégration des dapps via les interfaces de portefeuille** :
 
-Étant donné que les portefeuilles mettront sur liste blanche des contrats de délégation spécifiques pour l'EIP-7702, les applications décentralisées (dapps) ne devraient pas s'attendre à demander directement des autorisations EIP-7702. Au lieu de cela, l'intégration devrait se faire via des interfaces de portefeuille standardisées :
+Étant donné que les portefeuilles mettront sur liste blanche des contrats de délégation spécifiques pour l'EIP-7702, les dapps ne doivent pas s'attendre à demander directement des autorisations EIP-7702. Au lieu de cela, l'intégration doit se faire via des interfaces de portefeuille standardisées :
 
 - **ERC-5792 (`wallet_sendCalls`)** : Permet aux dapps de demander aux portefeuilles d'exécuter des appels groupés, facilitant des fonctionnalités telles que le traitement par lots des transactions et l'abstraction du gaz.
 
@@ -45,12 +48,12 @@ En d'autres termes, n'importe qui devrait pouvoir agir en tant que sponsor/relay
 
 En utilisant ces interfaces, les dapps peuvent accéder aux fonctionnalités de compte intelligent fournies par l'EIP-7702 sans gérer directement les délégations, garantissant ainsi la compatibilité et la sécurité entre les différentes implémentations de portefeuilles.
 
-> Remarque : Il n'existe pas de méthode standardisée pour que les dapps demandent directement des signatures d'autorisation EIP-7702. Les dapps doivent s'appuyer sur des interfaces de portefeuille spécifiques comme l'ERC-6900 pour tirer parti des fonctionnalités de l'EIP-7702.
+> Remarque : Il n'existe pas de méthode standardisée permettant aux dapps de demander directement des signatures d'autorisation EIP-7702. Les dapps doivent s'appuyer sur des interfaces de portefeuille spécifiques comme l'ERC-6900 pour tirer parti des fonctionnalités de l'EIP-7702.
 
 Pour plus d'informations :
 
-- [Spécification de l'ERC-5792](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-5792.md)
-- [Spécification de l'ERC-6900](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6900.md)
+- [Spécification ERC-5792](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-5792.md)
+- [Spécification ERC-6900](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6900.md)
 
 **Éviter la dépendance vis-à-vis d'un fournisseur** : Dans la lignée de ce qui précède, une bonne implémentation est neutre vis-à-vis des fournisseurs et interopérable. Cela signifie souvent adhérer aux normes émergentes pour les comptes intelligents. Par exemple, le [Modular Account d'Alchemy](https://github.com/alchemyplatform/modular-account) utilise la norme ERC-6900 pour les comptes intelligents modulaires et est conçu avec une « utilisation interopérable sans permission » à l'esprit.
 
@@ -69,19 +72,20 @@ Par exemple, le [SafeEIP7702Proxy](https://docs.safe.global/advanced/eip-7702/77
 Inconvénients du modèle Proxy :
 
 - **Dépendance à l'égard d'acteurs externes** : Vous devez compter sur une équipe externe pour ne pas effectuer de mise à niveau vers un contrat non sécurisé.
+
 ## Considérations de sécurité {#security-considerations}
 
-**Protection contre la réentrance** : Avec l'introduction de la délégation EIP-7702, le compte d'un utilisateur peut basculer dynamiquement entre un compte détenu par un tiers (EOA) et un contrat intelligent (SC). Cette flexibilité permet au compte à la fois d'initier des transactions et d'être la cible d'appels. Par conséquent, les scénarios où un compte s'appelle lui-même et effectue des appels externes auront `msg.sender` égal à `tx.origin`, ce qui compromet certaines hypothèses de sécurité qui reposaient auparavant sur le fait que `tx.origin` était toujours un EOA.
+**Protection contre la réentrance** : Avec l'introduction de la délégation EIP-7702, le compte d'un utilisateur peut basculer dynamiquement entre un compte détenu en externe (EOA) et un contrat intelligent (SC). Cette flexibilité permet au compte à la fois d'initier des transactions et d'être la cible d'appels. Par conséquent, les scénarios où un compte s'appelle lui-même et effectue des appels externes auront `msg.sender` égal à `tx.origin`, ce qui compromet certaines hypothèses de sécurité qui reposaient auparavant sur le fait que `tx.origin` était toujours un EOA.
 
-Pour les développeurs de contrats intelligents, il n'est plus sûr de supposer que `tx.origin` fait référence à un EOA. De même, l'utilisation de `msg.sender == tx.origin` comme mesure de protection contre les attaques de réentrance n'est plus une stratégie fiable.
+Pour les développeurs de contrats intelligents, il n'est plus sûr de supposer que `tx.origin` fait référence à un EOA. De même, l'utilisation de `msg.sender == tx.origin` comme protection contre les attaques de réentrance n'est plus une stratégie fiable.
 
 À l'avenir, les développeurs devraient concevoir en partant du principe que tout participant au système pourrait être un contrat intelligent. Alternativement, ils pourraient implémenter une protection explicite contre la réentrance en utilisant des protections contre la réentrance avec des modèles de modificateurs `nonReentrant`. Nous recommandons de suivre un modificateur audité, par exemple la [protection contre la réentrance d'OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Ils pourraient également utiliser une [variable de stockage transitoire](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
 **Considérations de sécurité liées à l'initialisation**
 
-L'implémentation de contrats de délégation EIP-7702 introduit des défis de sécurité spécifiques, en particulier concernant le processus d'initialisation. Une vulnérabilité critique survient lorsque la fonction d'initialisation (`init`) est couplée de manière atomique au processus de délégation. Dans de tels cas, un attaquant par anticipation (frontrunner) pourrait intercepter la signature de délégation et exécuter la fonction `init` avec des paramètres modifiés, prenant potentiellement le contrôle du compte.
+L'implémentation de contrats de délégation EIP-7702 introduit des défis de sécurité spécifiques, en particulier concernant le processus d'initialisation. Une vulnérabilité critique survient lorsque la fonction d'initialisation (`init`) est couplée de manière atomique au processus de délégation. Dans de tels cas, un frontrunner pourrait intercepter la signature de délégation et exécuter la fonction `init` avec des paramètres modifiés, prenant potentiellement le contrôle du compte.
 
-Ce risque est particulièrement pertinent lorsque l'on tente d'utiliser des implémentations existantes de comptes intelligents (SCA) avec l'EIP-7702 sans modifier leurs mécanismes d'initialisation.
+Ce risque est particulièrement pertinent lorsque l'on tente d'utiliser des implémentations existantes de comptes de contrats intelligents (SCA) avec l'EIP-7702 sans modifier leurs mécanismes d'initialisation.
 
 **Solutions pour atténuer les vulnérabilités d'initialisation**
 
@@ -92,19 +96,20 @@ Ce risque est particulièrement pertinent lorsque l'on tente d'utiliser des impl
   Exigez que la fonction d'initialisation soit appelée exclusivement depuis le contrat EntryPoint de l'ERC-4337. Cette méthode tire parti du cadre de validation et d'exécution standardisé fourni par l'ERC-4337, ajoutant une couche de sécurité supplémentaire au processus d'initialisation.  
   _(Voir : [Documentation Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-En adoptant ces solutions, les développeurs peuvent améliorer la sécurité des contrats de délégation EIP-7702, en se prémunissant contre les attaques potentielles par anticipation (frontrunning) pendant la phase d'initialisation.
+En adoptant ces solutions, les développeurs peuvent renforcer la sécurité des contrats de délégation EIP-7702, en se prémunissant contre les attaques potentielles de frontrunning pendant la phase d'initialisation.
 
-**Collisions de stockage** : Déléguer du code n'efface pas le stockage existant. Lors de la migration d'un contrat de délégation à un autre, les données résiduelles du contrat précédent demeurent. Si le nouveau contrat utilise les mêmes créneaux de stockage mais les interprète différemment, cela peut provoquer un comportement inattendu. Par exemple, si la délégation initiale était vers un contrat où un créneau de stockage représente un `bool`, et que la délégation suivante est vers un contrat où le même créneau représente un `uint`, l'incompatibilité peut conduire à des résultats imprévisibles.
+**Collisions de stockage** La délégation de code n'efface pas le stockage existant. Lors de la migration d'un contrat de délégation à un autre, les données résiduelles du contrat précédent demeurent. Si le nouveau contrat utilise les mêmes créneaux de stockage mais les interprète différemment, cela peut provoquer un comportement inattendu. Par exemple, si la délégation initiale concernait un contrat où un créneau de stockage représente un `bool`, et que la délégation suivante concerne un contrat où le même créneau représente un `uint`, l'incompatibilité peut conduire à des résultats imprévisibles.
 
-**Risques d'hameçonnage** : Avec l'implémentation de la délégation EIP-7702, les actifs du compte d'un utilisateur peuvent être entièrement contrôlés par des contrats intelligents. Si un utilisateur délègue sans le savoir son compte à un contrat malveillant, un attaquant pourrait facilement en prendre le contrôle et voler des fonds. Lors de l'utilisation de `chain_id=0`, la délégation est appliquée à tous les identifiants de chaîne (chain ids). Ne déléguez qu'à un contrat immuable (ne déléguez jamais à un proxy), et uniquement à des contrats qui ont été déployés en utilisant CREATE2 (avec un initcode standard - pas de contrats métamorphiques) afin que le déployeur ne puisse pas déployer quelque chose de différent à la même adresse ailleurs. Sinon, votre délégation met votre compte en danger sur toutes les autres chaînes EVM.
+**Risques d'hameçonnage** Avec l'implémentation de la délégation EIP-7702, les actifs du compte d'un utilisateur peuvent être entièrement contrôlés par des contrats intelligents. Si un utilisateur délègue sans le savoir son compte à un contrat malveillant, un attaquant pourrait facilement en prendre le contrôle et voler des fonds. Lors de l'utilisation de `chain_id=0`, la délégation est appliquée à tous les identifiants de chaîne. Ne déléguez qu'à un contrat immuable (ne déléguez jamais à un proxy), et uniquement à des contrats qui ont été déployés à l'aide de CREATE2 (avec un initcode standard - pas de contrats métamorphiques) afin que le déployeur ne puisse pas déployer quelque chose de différent à la même adresse ailleurs. Sinon, votre délégation met votre compte en danger sur toutes les autres chaînes EVM.
 
 Lorsque les utilisateurs effectuent des signatures déléguées, le contrat cible recevant la délégation doit être affiché de manière claire et bien visible pour aider à atténuer les risques d'hameçonnage.
 
 Si un compte a déjà été délégué à un contrat que vous ne reconnaissez pas, [Comment vérifier et supprimer une délégation EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) montre comment trouver la délégation et l'effacer.
 
-**Surface de confiance minimale et sécurité** : Tout en offrant de la flexibilité, un contrat de délégation devrait garder sa logique de base minimale et auditable. Le contrat est effectivement une extension de l'EOA de l'utilisateur, donc toute faille peut être catastrophique. Les implémentations devraient suivre les bonnes pratiques de la communauté de sécurité des contrats intelligents. Par exemple, les fonctions de constructeur ou d'initialisation doivent être soigneusement sécurisées – comme souligné par Alchemy, si l'on utilise un modèle proxy sous 7702, un initialiseur non protégé pourrait permettre à un attaquant de prendre le contrôle du compte. Les équipes devraient s'efforcer de garder le code onchain simple : le contrat 7702 d'Ambire ne fait qu'environ 200 lignes de Solidity, minimisant délibérément la complexité pour réduire les bugs. Un équilibre doit être trouvé entre une logique riche en fonctionnalités et la simplicité qui facilite l'audit.
+**Surface de confiance minimale et sécurité** : Tout en offrant de la flexibilité, un contrat de délégation doit garder sa logique de base minimale et auditable. Le contrat est effectivement une extension de l'EOA de l'utilisateur, donc toute faille peut être catastrophique. Les implémentations doivent suivre les meilleures pratiques de la communauté de sécurité des contrats intelligents. Par exemple, les fonctions de constructeur ou d'initialisation doivent être soigneusement sécurisées – comme le souligne Alchemy, si l'on utilise un modèle de proxy sous l'EIP-7702, un initialiseur non protégé pourrait permettre à un attaquant de prendre le contrôle du compte. Les équipes devraient s'efforcer de garder le code onchain simple : le contrat EIP-7702 d'Ambire ne compte qu'environ 200 lignes de Solidity, minimisant délibérément la complexité pour réduire les bugs. Un équilibre doit être trouvé entre une logique riche en fonctionnalités et la simplicité qui facilite l'audit.
 
 ### Implémentations connues {#known-implementations}
+
 En raison de la nature de l'EIP-7702, il est recommandé aux portefeuilles de faire preuve de prudence lorsqu'ils aident les utilisateurs à déléguer à un contrat tiers. Vous trouverez ci-dessous une collection d'implémentations connues qui ont été auditées :
 
 | Adresse du contrat                         | Source                                                                                                                                     | Audits                                                                                                                                                        |
@@ -113,11 +118,12 @@ En raison de la nature de l'EIP-7702, il est recommandé aux portefeuilles de fa
 | 0x69007702764179f14F51cdce752f4f775d74E139 | [alchemyplatform/modular-account](https://github.com/alchemyplatform/modular-account)                                                      | [audits](https://github.com/alchemyplatform/modular-account/tree/develop/audits)                                                                              |
 | 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d | [AmbireTech/ambire-common](https://github.com/AmbireTech/ambire-common/blob/feature/eip-7702/contracts/AmbireAccount7702.sol)              | [audits](https://github.com/AmbireTech/ambire-common/tree/feature/eip-7702/audits)                                                                            |
 | 0x63c0c19a282a1b52b07dd5a65b58948a07dae32b | [MetaMask/delegation-framework](https://github.com/MetaMask/delegation-framework)                                                          | [audits](https://github.com/MetaMask/delegation-framework/tree/main/audits)                                                                                   |
-| 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Équipe AA de la Fondation Ethereum](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol) | [audits](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
+| 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Ethereum Foundation AA team](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol) | [audits](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [audits](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
+
 ## Lignes directrices pour les portefeuilles matériels {#hardware-wallet-guidelines}
 
-Les portefeuilles matériels ne devraient pas exposer de délégation arbitraire. Le consensus dans l'espace des portefeuilles matériels est d'utiliser une liste de contrats de délégation de confiance. Nous suggérons d'autoriser les implémentations connues énumérées ci-dessus et d'en considérer d'autres au cas par cas. Étant donné que la délégation de votre EOA à un contrat donne le contrôle sur tous les actifs, les portefeuilles matériels doivent être prudents dans la façon dont ils implémentent 7702.
+Les portefeuilles matériels ne devraient pas exposer de délégation arbitraire. Le consensus dans l'espace des portefeuilles matériels est d'utiliser une liste de contrats de délégation de confiance. Nous suggérons d'autoriser les implémentations connues énumérées ci-dessus et d'en considérer d'autres au cas par cas. Étant donné que la délégation de votre EOA à un contrat donne le contrôle sur tous les actifs, les portefeuilles matériels doivent être prudents dans la façon dont ils implémentent l'EIP-7702.
 
 ### Scénarios d'intégration pour les applications compagnons {#integration-scenarios-for-companion-apps}
 
@@ -132,10 +138,13 @@ Remarque : certains actifs pourraient être automatiquement rejetés par le code
 Informer l'utilisateur qu'une délégation est en place pour l'EOA en vérifiant son code, et proposer éventuellement de supprimer la délégation.
 
 #### Délégation commune {#common-delegation}
-Le fournisseur de matériel met sur liste blanche les contrats de délégation connus et implémente leur prise en charge dans l'application logicielle compagnon. Il est recommandé de choisir un contrat avec une prise en charge complète de l'ERC-4337.
+
+Le fournisseur de matériel met sur liste blanche les contrats de délégation connus et implémente leur prise en charge dans le logiciel compagnon. Il est recommandé de choisir un contrat avec une prise en charge complète de l'ERC-4337.
 
 Les EOA délégués à un contrat différent seront traités comme des EOA standards.
+
 #### Délégation personnalisée {#custom-delegation}
-Le fournisseur de matériel implémente son propre contrat de délégation, l'ajoute aux listes et implémente sa prise en charge dans l'application logicielle compagnon. Il est recommandé de créer un contrat avec une prise en charge complète de l'ERC-4337.
+
+Le fournisseur de matériel implémente son propre contrat de délégation et l'ajoute aux listes, puis implémente sa prise en charge dans le logiciel compagnon. Il est recommandé de créer un contrat avec une prise en charge complète de l'ERC-4337.
 
 Les EOA délégués à un contrat différent seront traités comme des EOA standards.
