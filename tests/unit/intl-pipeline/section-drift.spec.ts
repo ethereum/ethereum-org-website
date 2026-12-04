@@ -77,7 +77,7 @@ test.describe("units English left unchanged", () => {
     ).toBeNull()
     expect(() =>
       restoreKeptBlocks(bad.markersOnly, { kept: ["a", "b"], sent: prose }, "x")
-    ).toThrow(/do not match the section sent/)
+    ).toThrow(/does not match the section sent/)
   })
 
   test("a reply dropping prose next to a code marker, or merging kept paragraphs, is rejected", () => {
@@ -118,6 +118,46 @@ test.describe("units English left unchanged", () => {
       keptMarkerLoss(
         "<!-- KEEP_BLOCK_0 -->\n\nNew.",
         "<!-- KEEP_BLOCK_00 -->\n\nNeu."
+      )
+    ).not.toBeNull()
+  })
+
+  test("a reply that drops a list item, changes bullets or uses a case-changed marker is rejected", () => {
+    const sent = "<!-- KEEP_BLOCK_0 -->\n- Second item.\n- Third item."
+    expect(
+      keptMarkerLoss(sent, "<!-- KEEP_BLOCK_0 -->\n- Zweiter Punkt.")
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\n* Zweiter Punkt.\n* Dritter Punkt."
+      )
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\n- Zweiter Punkt.\n- Dritter Punkt. <!-- keep_block_0 -->"
+      )
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss("Title", "Titel <!-- Keep_Block_0 -->")
+    ).not.toBeNull()
+  })
+
+  test("harmless variation passes: an echoed heading, blank lines by a fence or between items, spacing", () => {
+    const sent =
+      "<!-- KEEP_BLOCK_0 -->\n\nChanged paragraph.\n<!-- CODE_BLOCK_0 -->\n\n- First item.\n- Second item."
+    const ok = [
+      "## Beispiele {#examples}\n\n<!-- KEEP_BLOCK_0 -->\n\nGeänderter Absatz.\n<!-- CODE_BLOCK_0 -->\n\n- Erster Punkt.\n- Zweiter Punkt.",
+      "<!-- KEEP_BLOCK_0 -->\n\nGeänderter Absatz.\n\n<!-- CODE_BLOCK_0 -->\n\n- Erster Punkt.\n\n- Zweiter Punkt.\n",
+      "<!-- KEEP_BLOCK_0 -->\n\n\nGeänderter Absatz.\n<!-- CODE_BLOCK_0 -->\n\n-   Erster Punkt.\n-   Zweiter Punkt.",
+    ]
+    for (const reply of ok) expect(keptMarkerLoss(sent, reply)).toBeNull()
+    // Two paragraphs merged into one is still caught
+    expect(
+      keptMarkerLoss(
+        "<!-- KEEP_BLOCK_0 -->\n\nOne.\n\nTwo.",
+        "<!-- KEEP_BLOCK_0 -->\n\nEins. Zwei."
       )
     ).not.toBeNull()
   })

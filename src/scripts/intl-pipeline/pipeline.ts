@@ -1743,38 +1743,54 @@ const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(0|[1-9]\d*) -->\s*$/
 const CODE_LINE_RE = /^\s*<!-- CODE_BLOCK_(0|[1-9]\d*) -->\s*$/
 
 /**
- * One token per blank-line block: its kept and code markers in order, with any
- * other text as `t`. Two replies with equal skeletons have every marker in
- * place, the same paragraphs between them and the same paragraph breaks.
+ * The shape of a section as tokens: kept and code markers, list items by
+ * bullet, other text, and paragraph breaks. Breaks that change nothing
+ * structural (around a fence marker, between sibling items) are dropped, and
+ * a heading the model echoed on top is ignored (`assembleSection` strips it).
  */
 function keepSkeleton(text: string): string {
   const lines = text.split("\n")
-  return blockRanges(lines, 0, lines.length)
-    .map(([s, e]) =>
-      lines
-        .slice(s, e)
-        .map((l) => {
-          const keep = l.match(KEEP_LINE_RE)
-          if (keep) return `K${keep[1]}`
-          const code = l.match(CODE_LINE_RE)
-          return code ? `C${code[1]}` : "t"
-        })
-        .join(" ")
-        .replace(/t( t)+/g, "t")
-    )
-    .join(" | ")
+  while (lines.length && !lines[0].trim()) lines.shift()
+  if (lines.length && /^#{1,6}\s/.test(lines[0])) lines.shift()
+  const tokens: string[] = []
+  for (const line of lines) {
+    const keep = line.match(KEEP_LINE_RE)
+    const code = line.match(CODE_LINE_RE)
+    const item = line.match(/^\s*([-*+]|\d+[.)])\s/)
+    const token = !line.trim()
+      ? "|"
+      : keep
+        ? `K${keep[1]}`
+        : code
+          ? `C${code[1]}`
+          : item
+            ? `i${/\d/.test(item[1]) ? "1" : item[1]}`
+            : "t"
+    const last = tokens[tokens.length - 1]
+    if ((token === "|" || token === "t") && last === token) continue
+    tokens.push(token)
+  }
+  return tokens
+    .filter((t, k) => {
+      if (t !== "|") return true
+      const [prev, next] = [tokens[k - 1], tokens[k + 1]]
+      if (prev === undefined || next === undefined) return false
+      if (prev.startsWith("C") || next.startsWith("C")) return false
+      return !(prev.startsWith("i") && next.startsWith("i"))
+    })
+    .join(" ")
 }
 
 /**
  * Why a reply cannot be assembled from the section as sent, or null. Shared
  * by the re-send check and the restore, on the reply as returned (placeholders
- * unexpanded): the same blocks, kept and code markers in the same places, and
- * no other KEEP_BLOCK text, so a dropped, merged or moved paragraph is re-sent.
+ * unexpanded): kept and code markers in the same places, the same list items
+ * and paragraph breaks, and no other KEEP_BLOCK text in any spelling.
  */
 export function keptMarkerLoss(sent: string, reply: string): string | null {
   const stray = reply
     .split("\n")
-    .find((l) => l.includes("KEEP_BLOCK") && !KEEP_LINE_RE.test(l))
+    .find((l) => /keep_block/i.test(l) && !KEEP_LINE_RE.test(l))
   if (stray !== undefined)
     return `kept-paragraph marker not alone on its line: ${stray.trim().slice(0, 80)}`
   if (!sent.includes("KEEP_BLOCK"))
@@ -1783,7 +1799,7 @@ export function keptMarkerLoss(sent: string, reply: string): string | null {
       : null
   const [want, got] = [keepSkeleton(sent), keepSkeleton(reply)]
   if (want === got) return null
-  return `reply blocks [${got.slice(0, 120)}] do not match the section sent [${want.slice(0, 120)}]`
+  return `reply shape [${got.slice(0, 120)}] does not match the section sent [${want.slice(0, 120)}]`
 }
 
 /**

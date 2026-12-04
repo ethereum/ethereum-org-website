@@ -310,8 +310,9 @@ export function sectionCodeLoss(
   const translated = restoreSectionProse(reply, spans, images)
   const lostImages = imageLoss(sent, reply, translated, images)
   const { missing, extra } = inlineCodeDrift(sent, translated)
+  // Counted on the reply as returned: an inline code span may show a marker literally
   const markers = [...new Set(sent.match(BLOCK_MARKER_RE) ?? [])].filter(
-    (m) => translated.split(m).length !== 2
+    (m) => reply.split(m).length !== 2
   )
   const residue = translated.match(PLACEHOLDER_RESIDUE_RE) ?? []
   const residueCount = Math.max(
