@@ -1,5 +1,12 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20071 (intl/pending-dev, run 47223568657) -- 2026-12-03 -- Score 7.5/10 (pre-fix)
+Scope: adding-wallets, data-and-analytics, `page-wallets-find-wallet.json` (1 key), `learn-quizzes.json` (2 keys), diffed against dev. First run with the paragraph restore (#20064).
+
+**Fixed (critical):** the restore did not hold on `adding-wallets`: about 22 paragraphs whose English was unchanged drifted from dev (heading `включення` -> `додавання`, `надійною` -> `хорошою репутацією`, `Спеціалізована` -> `Спеціальна`, `(dapp)`/`(PR)` expansions dropped, `(l2)` -> `(L2)` flips, rephrased nice-to-haves). File rebuilt from dev with only the fee-market bullet, `Налаштування комісій за газ` bullet and the new Walletbeat paragraph applied. `облікового запису` -> glossary `акаунта`; `Головній мережі` -> lowercase `головній мережі` in the fee-market key.
+
+**Open (warnings):** none new.
+
 ## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.5/10 (pre-fix)
 Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
 

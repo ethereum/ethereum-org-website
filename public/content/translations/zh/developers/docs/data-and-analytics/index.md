@@ -32,6 +32,8 @@ lang: zh
 - GraphQL 查询：提供强大的 GraphQL 接口来查询索引数据，使数据检索变得极其简单
 - 定制化：定义你自己的逻辑来转换和存储区块链数据，并重用其他开发者在 The Graph 网络上发布的子图
 
+The Graph 还支持 [Substreams](https://docs.substreams.dev/)，它从 [Firehose](https://firehose.streamingfast.io/) 流式传输完整区块，并使用并行的 Rust 模块对它们进行索引。[StreamingFast](https://streamingfast.io/) 和 [Pinax](https://pinax.network/) 提供了托管端点。
+
 按照此[快速入门](https://thegraph.com/docs/en/quick-start/)指南，在 5 分钟内创建、部署和查询子图。
 
 ## 客户端多样性 {#client-diversity}
