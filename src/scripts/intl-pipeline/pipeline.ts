@@ -1666,7 +1666,14 @@ function keepable(english: string[], locale: string[]): boolean {
   // An indented block is a list continuation or indented code, never standalone
   if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
   const [en, loc] = [unitKey(english), unitKey(locale)]
-  if (loc === en || similarity(loc, en) >= 0.7) return false
+  // Still English? Judged on the words: a long shared URL or code span would
+  // make a translated list of links look untranslated
+  const words = (t: string) =>
+    t
+      .replace(/`[^`\n]*`/g, " ")
+      .replace(/\]\([^)]*\)/g, "]")
+      .replace(/https?:\/\/\S+/g, " ")
+  if (loc === en || similarity(words(loc), words(en)) >= 0.7) return false
   return (
     blockFingerprint(locale) === blockFingerprint(english) &&
     numbers(loc) === numbers(en)
