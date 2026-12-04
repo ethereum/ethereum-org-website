@@ -40,5 +40,9 @@
   "account-name-link": "Bir ad, bir bağlantı veya e-posta adresi gibi görünemez.",
   "account-name-reserved": "Bu ad ethereum.org veya ekibiyle karıştırılabilir. Başka bir tane deneyin.",
   "account-name-language": "Bu ad izin vermediğimiz bir kelime içeriyor. Başka bir tane deneyin.",
+  "account-name-step-title": "Bir görünen ad seçin",
+  "account-name-step-description": "Profilinizde bu şekilde görünürsünüz. Başlangıç için bir tane seçtik: bunu kullanın, yenisini isteyin veya kendi adınızı yazın. Profilinizden istediğiniz zaman değiştirebilirsiniz.",
+  "account-name-shuffle": "Başka bir ad öner",
+  "account-name-step-continue": "Devam et",
   "account-name-edit": "Görünen adı düzenle"
 }

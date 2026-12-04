@@ -40,5 +40,9 @@
   "account-name-link": "Nama tidak boleh terlihat seperti tautan atau alamat email.",
   "account-name-reserved": "Nama tersebut bisa disalahartikan sebagai ethereum.org atau timnya. Coba yang lain.",
   "account-name-language": "Nama tersebut menyertakan kata yang tidak kami izinkan. Coba yang lain.",
+  "account-name-step-title": "Pilih nama tampilan",
+  "account-name-step-description": "Ini adalah nama yang akan ditampilkan di profil Anda. Kami telah memilih satu untuk memulai: simpan, acak untuk mencari yang lain, atau ketik nama Anda sendiri. Anda dapat mengubahnya kapan saja di profil Anda.",
+  "account-name-shuffle": "Sarankan nama lain",
+  "account-name-step-continue": "Lanjutkan",
   "account-name-edit": "Edit nama tampilan"
 }

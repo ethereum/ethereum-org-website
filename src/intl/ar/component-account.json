@@ -40,5 +40,9 @@
   "account-name-link": "لا يمكن أن يبدو الاسم كرابط أو عنوان بريد إلكتروني.",
   "account-name-reserved": "يمكن أن يُفهم هذا الاسم على أنه يمثل ⁦ethereum.org⁩ أو فريقه. جرب اسمًا آخر.",
   "account-name-language": "يتضمن هذا الاسم كلمة لا نسمح بها. جرب اسمًا آخر.",
+  "account-name-step-title": "اختر اسم عرض",
+  "account-name-step-description": "هكذا تظهر في ملفك الشخصي. لقد اخترنا اسمًا للبدء: احتفظ به، أو بدّله لاسم آخر، أو اكتب اسمك الخاص. يمكنك تغييره في أي وقت من ملفك الشخصي.",
+  "account-name-shuffle": "اقتراح اسم آخر",
+  "account-name-step-continue": "متابعة",
   "account-name-edit": "تعديل اسم العرض"
 }

@@ -40,5 +40,9 @@
   "account-name-link": "이름은 링크나 이메일 주소 형식일 수 없습니다.",
   "account-name-reserved": "해당 이름은 ethereum.org 또는 그 팀으로 오인될 수 있습니다. 다른 이름을 시도해 주세요.",
   "account-name-language": "해당 이름에는 허용되지 않는 단어가 포함되어 있습니다. 다른 이름을 시도해 주세요.",
+  "account-name-step-title": "표시 이름 선택",
+  "account-name-step-description": "프로필에 표시되는 이름입니다. 시작하기 위해 임의의 이름을 하나 선택해 두었습니다. 그대로 사용하거나, 다른 이름을 추천받거나, 직접 입력해 보세요. 프로필에서 언제든지 변경할 수 있습니다.",
+  "account-name-shuffle": "다른 이름 추천받기",
+  "account-name-step-continue": "계속하기",
   "account-name-edit": "표시 이름 수정"
 }

@@ -40,5 +40,9 @@
   "account-name-link": "Jina haliwezi kuonekana kama kiungo au anwani ya barua pepe.",
   "account-name-reserved": "Jina hilo linaweza kuonekana kama ethereum.org au timu yake. Jaribu lingine.",
   "account-name-language": "Jina hilo linajumuisha neno ambalo haturuhusu. Jaribu lingine.",
+  "account-name-step-title": "Chagua jina la kuonyesha",
+  "account-name-step-description": "Hivi ndivyo unavyoonekana kwenye wasifu wako. Tumechagua moja ili kuanza: libakishe, changanya ili kupata lingine au andika lako mwenyewe. Unaweza kulibadilisha wakati wowote kwenye wasifu wako.",
+  "account-name-shuffle": "Pendekeza jina lingine",
+  "account-name-step-continue": "Endelea",
   "account-name-edit": "Hariri jina la kuonyesha"
 }
