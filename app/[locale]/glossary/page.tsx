@@ -4,12 +4,13 @@ import type { Lang, PageParams, ToCItem } from "@/lib/types"
 
 import ContentFeedback from "@/components/ContentFeedback"
 import FileContributors from "@/components/FileContributors"
-import GlossaryDefinition from "@/components/Glossary/GlossaryDefinition"
 import { PageHero } from "@/components/Hero"
+import IdAnchor from "@/components/IdAnchor"
 import MainArticle from "@/components/MainArticle"
 import PageActions from "@/components/PageActions"
 import TableOfContents from "@/components/TableOfContents"
-import { Flex } from "@/components/ui/flex"
+import Translation from "@/components/Translation"
+import { Flex, Stack } from "@/components/ui/flex"
 import InlineLink from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
 
@@ -25,6 +26,9 @@ import { getMetadata, withMarkdownAlternate } from "@/lib/utils/metadata"
 import { DEFAULT_GLOSSARY_NS, EDIT_CONTENT_URL } from "@/lib/constants"
 
 import GlossaryPageJsonLD from "./page-jsonld"
+
+// Definitions embed their own hrefs; plain links, since a tooltip inside the glossary is redundant
+const DEFINITION_LINKS = { a: InlineLink }
 
 const GLOSSARY_SOURCE = `src/intl/en/${DEFAULT_GLOSSARY_NS}.json`
 
@@ -82,8 +86,27 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               <Section key={id} id={id}>
                 <h2>{label}</h2>
                 <div>
-                  {entries.map((entry) => (
-                    <GlossaryDefinition key={entry.id} term={entry.id} />
+                  {entries.map(({ id: termId, term }) => (
+                    <Stack
+                      key={termId}
+                      className="mb-8 items-stretch gap-4 text-start"
+                    >
+                      <h3
+                        id={termId}
+                        data-group
+                        className="group relative scroll-mt-28"
+                      >
+                        <IdAnchor id={termId} />
+                        {term}
+                      </h3>
+                      <div className="inline-block">
+                        <Translation
+                          id={`${termId}-definition`}
+                          ns={DEFAULT_GLOSSARY_NS}
+                          transform={DEFINITION_LINKS}
+                        />
+                      </div>
+                    </Stack>
                   ))}
                 </div>
               </Section>
