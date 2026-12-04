@@ -24,15 +24,15 @@ Os desenvolvedores podem então processar e transformar esses dados para dar aos
 
 ## The Graph {#the-graph}
 
-O [The Graph](https://thegraph.com/) é um protocolo de indexação que fornece uma maneira fácil de consultar dados da blockchain por meio de APIs abertas conhecidas como subgrafos.
+[The Graph](https://thegraph.com/) é um protocolo de indexação que fornece uma maneira fácil de consultar dados da blockchain por meio de APIs abertas conhecidas como subgrafos.
 
 Com o The Graph, os desenvolvedores podem se beneficiar de:
 
 - Indexação descentralizada: permite indexar dados da blockchain por meio de vários indexadores, eliminando assim qualquer ponto único de falha
 - Consultas GraphQL: fornece uma interface GraphQL poderosa para consultar dados indexados, tornando a recuperação de dados super simples
-- Personalização: defina sua própria lógica para transformar e armazenar dados da blockchain e reutilize subgrafos publicados por outros desenvolvedores na rede The Graph
+- Personalização: defina sua própria lógica para transformar e armazenar dados da blockchain e reutilize subgrafos publicados por outros desenvolvedores na The Graph Network
 
-O The Graph também oferece suporte ao [Substreams](https://docs.substreams.dev/), que transmite blocos completos do [Firehose](https://firehose.streamingfast.io/) e os indexa com módulos Rust paralelos. Endpoints hospedados estão disponíveis no [StreamingFast](https://streamingfast.io/) e [Pinax](https://pinax.network/).
+O The Graph também suporta [Substreams](https://docs.substreams.dev/), que transmite blocos completos do [Firehose](https://firehose.streamingfast.io/) e os indexa com módulos Rust paralelos. Endpoints hospedados estão disponíveis na [StreamingFast](https://streamingfast.io/) e na [Pinax](https://pinax.network/).
 
 Siga este guia de [início rápido](https://thegraph.com/docs/en/quick-start/) para criar, implantar e consultar um subgrafo em 5 minutos.
 
@@ -66,6 +66,12 @@ Para começar, visite a [documentação](https://docs.codex.io), experimente o [
 A [Mobula](https://mobula.io/) é uma API de dados cripto de alto desempenho que fornece dados de mercado históricos e em tempo real, metadados de tokens, portfólios de carteiras e análises onchain em mais de 90 blockchains. Os desenvolvedores podem acessar endpoints REST e GraphQL para preços de tokens, capitalizações de mercado, volumes de negociação, dados de liquidez e saldos de carteiras multicadeia sem executar sua própria infraestrutura. A Mobula oferece planos gratuitos (100 mil solicitações/mês) e pagos para aplicativos de produção.
 
 Para começar, visite a [documentação](https://docs.mobula.io), explore a [referência da API](https://docs.mobula.io/reference/) ou inscreva-se no [painel](https://mobula.io/).
+## Mobula {#mobula}
+
+A [Mobula](https://mobula.io/) é uma API de dados cripto de alto desempenho que fornece dados de mercado históricos e em tempo real, metadados de tokens, portfólios de carteiras e análises onchain em mais de 90 blockchains. Os desenvolvedores podem acessar endpoints REST e GraphQL para preços de tokens, capitalizações de mercado, volumes de negociação, dados de liquidez e saldos de carteiras multicadeia sem executar sua própria infraestrutura. A Mobula oferece planos gratuitos (100 mil solicitações/mês) e pagos para aplicativos de produção.
+
+Para começar, visite a [documentação](https://docs.mobula.io), explore a [referência da API](https://docs.mobula.io/reference/) ou inscreva-se no [painel](https://mobula.io/).
+
 ## EVM Query Language {#evm-query-language}
 
 A EVM Query Language (EQL) é uma linguagem semelhante a SQL projetada para consultar cadeias EVM (Ethereum Virtual Machine). O objetivo final da EQL é suportar consultas relacionais complexas em cidadãos de primeira classe da cadeia EVM (blocos, contas e transações), ao mesmo tempo em que fornece aos desenvolvedores e pesquisadores uma sintaxe ergonômica para uso diário. Com a EQL, os desenvolvedores podem buscar dados da blockchain usando uma sintaxe familiar semelhante a SQL e eliminar a necessidade de código boilerplate complexo. A EQL suporta solicitações de dados de blockchain padrão (por exemplo, recuperar o nonce e o saldo de uma conta no Ethereum ou buscar o tamanho e o carimbo de data/hora do bloco atual) e está continuamente adicionando suporte para solicitações e conjuntos de recursos mais complexos.
@@ -74,6 +80,12 @@ A EVM Query Language (EQL) é uma linguagem semelhante a SQL projetada para cons
 O [Envio](https://envio.dev/) é um framework de indexação que transforma eventos onchain em uma API GraphQL consultável. Ele suporta o Ethereum e qualquer cadeia compatível com a EVM. Os desenvolvedores escrevem manipuladores de eventos em TypeScript, JavaScript ou ReScript para fornecer dados históricos e em tempo real, com suporte a reorg, indexação multicadeia e hospedagem gerenciada na Envio Cloud ou auto-hospedagem.
 
 Para começar, siga o [guia de início rápido do HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) para criar, implantar e consultar um indexador.
+## Envio {#envio}
+
+O [Envio](https://envio.dev/) é um framework de indexação que transforma eventos onchain em uma API GraphQL consultável. Ele suporta o Ethereum e qualquer cadeia compatível com a EVM. Os desenvolvedores escrevem manipuladores de eventos em TypeScript, JavaScript ou ReScript para fornecer dados históricos e em tempo real, com suporte a reorg, indexação multicadeia e hospedagem gerenciada na Envio Cloud ou auto-hospedagem.
+
+Para começar, siga o [guia de início rápido do HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) para criar, implantar e consultar um indexador.
+
 ## Leitura adicional {#further-reading}
 
 - [Explorando dados cripto I: arquiteturas de fluxo de dados](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
