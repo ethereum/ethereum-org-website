@@ -1620,6 +1620,44 @@ function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
 
 const unitKey = (unit: string[]) => unit.join("\n")
 
+const FENCE_LINE_RE = /^\s*(```|~~~)/
+const MARKER_RE = /^\s*(?:[-*+]|\d+[.)])\s+/
+
+/** A restored list item takes the merge's marker and indent, so `*` among `-` doesn't split the list. */
+function withMarker(unit: string[], freshFirst: string): string[] {
+  const fresh = freshFirst.match(MARKER_RE)?.[0]
+  const old = unit[0].match(MARKER_RE)?.[0]
+  if (!fresh || !old || fresh === old) return unit
+  return [fresh + unit[0].slice(old.length), ...unit.slice(1)]
+}
+
+/** A unit's words, without link targets, tags or code: URLs would make unrelated paragraphs look alike. */
+const proseWords = (unit: string[]) =>
+  unitKey(unit)
+    .replace(/`[^`\n]*`/g, " ")
+    .replace(/^\s*\[[^\]]+\]:.*$/gm, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .toLowerCase()
+    .match(/[\p{L}\p{N}]+/gu) ?? []
+
+/** Near-twin English paragraphs share nearly every word (`on mainnet` / `on testnet`). */
+function nearTwins(x: string[], y: string[]): boolean {
+  if (x.length < 3 || y.length < 3) return false
+  const counts = new Map<string, number>()
+  for (const w of x) counts.set(w, (counts.get(w) ?? 0) + 1)
+  let shared = 0
+  for (const w of y) {
+    const n = counts.get(w) ?? 0
+    if (n > 0) {
+      shared++
+      counts.set(w, n - 1)
+    }
+  }
+  return (2 * shared) / (x.length + y.length) >= 0.8
+}
+
 /**
  * Put back each locale unit (block or list item) whose English is unchanged,
  * where the pairing is unambiguous. Every unit spliced keeps its line count.
@@ -1631,9 +1669,32 @@ function restoreUnits(
   loc: string[][],
   cur: string[][],
   curRanges: Array<[number, number]>,
-  pairs: Array<[number, number]>
+  pairs: Array<[number, number]>,
+  changed: string[][]
 ): void {
+  const changedWords = changed.map((c) => ({
+    words: proseWords(c),
+    fingerprint: blockFingerprint(c),
+  }))
   for (const [i, j] of pairs) {
+    // In code, a line the merge kept as English is code: the locale must match
+    // it, or a stale call the merge corrected would come back
+    if (
+      b[j].some((l) => FENCE_LINE_RE.test(l)) &&
+      cur[j].some((l, k) => l === b[j][k] && loc[i][k] !== l)
+    )
+      continue
+    // A model can swap near-twin paragraphs (`on mainnet` / `on testnet`) and
+    // no check on the translations can tell; keep the fresh output for those.
+    // Twins that differ in links or code are caught by the fingerprint check.
+    const words = proseWords(b[j])
+    const fingerprint = blockFingerprint(b[j])
+    if (
+      changedWords.some(
+        (c) => c.fingerprint === fingerprint && nearTwins(words, c.words)
+      )
+    )
+      continue
     // A locale unit still in English, even an older wording, keeps the fresh translation
     if (
       similarity(unitKey(loc[i]), unitKey(a[i])) >
@@ -1659,7 +1720,7 @@ function restoreUnits(
     )
       continue
     const [s, e] = curRanges[j]
-    out.splice(s, e - s, ...loc[i])
+    out.splice(s, e - s, ...withMarker(loc[i], cur[j][0]))
   }
 }
 
@@ -1732,28 +1793,35 @@ export function restoreUnchangedBlocks(
     if (!ratiosAgree(a, loc) || !ratiosAgree(b, cur)) continue
     const curRanges = blockRanges(out, range[0], range[1])
     const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
-    restoreUnits(out, a, b, loc, cur, curRanges, pairs)
-    // A list with one changed item is a changed block: restore its other items
-    for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
-      if (!LIST_ITEM_RE.test(a[i][0])) continue
-      if (!LIST_ITEM_RE.test(b[j][0])) continue
+    const pairedB = new Set(pairs.map(([, j]) => j))
+    // A list with one changed item is a changed block: its other items are restored too
+    const lists = gapPairs(pairs, a.length, b.length).flatMap(([i, j]) => {
+      if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) return []
       const units = [a[i], b[j], loc[i], cur[j]].map(listItems)
       if (!sameShapes(units[0], units[2]) || !sameShapes(units[1], units[3]))
-        continue
+        return []
       const start = curRanges[j][0]
-      const itemRanges = listItemRanges(cur[j]).map(
-        ([s, e]): [number, number] => [start + s, start + e]
-      )
+      const ranges = listItemRanges(cur[j]).map(([s, e]): [number, number] => [
+        start + s,
+        start + e,
+      ])
+      const itemPairs = lcsPairs(units[0].map(unitKey), units[1].map(unitKey))
+      return [{ j, units, ranges, itemPairs }]
+    })
+    // Every English unit that changed in the section, blocks and list items alike
+    // A split list is represented by its changed items, not as a whole
+    const splitB = new Set(lists.map(({ j }) => j))
+    const changed = [
+      ...b.filter((_, k) => !pairedB.has(k) && !splitB.has(k)),
+      ...lists.flatMap(({ units: [, ib], itemPairs }) => {
+        const paired = new Set(itemPairs.map(([, j]) => j))
+        return ib.filter((_, k) => !paired.has(k))
+      }),
+    ]
+    restoreUnits(out, a, b, loc, cur, curRanges, pairs, changed)
+    for (const { units, ranges, itemPairs } of lists) {
       const [ia, ib, iloc, icur] = units
-      restoreUnits(
-        out,
-        ia,
-        ib,
-        iloc,
-        icur,
-        itemRanges,
-        lcsPairs(ia.map(unitKey), ib.map(unitKey))
-      )
+      restoreUnits(out, ia, ib, iloc, icur, ranges, itemPairs, changed)
     }
   }
   return out.join("\n")
