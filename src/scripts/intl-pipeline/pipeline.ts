@@ -1493,6 +1493,10 @@ function blockRanges(
   return out
 }
 
+// Inline HTML opening a paragraph (the RTL sanitizer's `<span dir="ltr">5</span>`) is still text
+const INLINE_TAG_RE =
+  /^<(?:span|a|b|i|em|strong|code|bdi|bdo|abbr|sub|sup|kbd|mark|small)\b/
+
 const LIST_ITEM_RE = /^\s*([-*+]|\d+[.)])\s/
 
 /** Kind, line count and list-item count: what a faithful translation keeps. */
@@ -1508,7 +1512,7 @@ function blockShape(block: string[]): string {
           ? "quote"
           : first.startsWith("|")
             ? "table"
-            : first.startsWith("<")
+            : first.startsWith("<") && !INLINE_TAG_RE.test(first)
               ? `tag${first.match(/^<\/?([\w.]*)/)?.[1] ?? ""}`
               : first.startsWith("![")
                 ? "image"
@@ -1614,6 +1618,86 @@ function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
   return pairs
 }
 
+const unitKey = (unit: string[]) => unit.join("\n")
+
+/**
+ * Put back each locale unit (block or list item) whose English is unchanged,
+ * where the pairing is unambiguous. Every unit spliced keeps its line count.
+ */
+function restoreUnits(
+  out: string[],
+  a: string[][],
+  b: string[][],
+  loc: string[][],
+  cur: string[][],
+  curRanges: Array<[number, number]>,
+  pairs: Array<[number, number]>
+): void {
+  for (const [i, j] of pairs) {
+    // A locale unit still in English, even an older wording, keeps the fresh translation
+    if (
+      similarity(unitKey(loc[i]), unitKey(a[i])) >
+      similarity(unitKey(loc[i]), unitKey(cur[j]))
+    )
+      continue
+    if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
+    if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
+    // Both translate the same English into one language: a drifted rewording
+    // keeps the length and most bigrams (real pairs: 0.72-1.5x, 0.43+), a
+    // misplaced unit doesn't
+    const [was, now] = [unitKey(loc[i]), unitKey(cur[j])]
+    const ratio = was.length / Math.max(now.length, 1)
+    if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
+    // Same English, same language: the numbers carry over unchanged. A
+    // neighbour English updated (64 -> 96 ETH) the model put here does not.
+    if (numbers(was) !== numbers(now)) continue
+    // Unambiguous only: each is the other's closest unit. Near-identical
+    // paragraphs the model swapped would otherwise trade places.
+    if (
+      closest(now, loc.map(unitKey)) !== i ||
+      closest(was, cur.map(unitKey)) !== j
+    )
+      continue
+    const [s, e] = curRanges[j]
+    out.splice(s, e - s, ...loc[i])
+  }
+}
+
+/** Unpaired units between LCS anchors, paired by position when both gaps are the same size. */
+function gapPairs(
+  pairs: Array<[number, number]>,
+  aLen: number,
+  bLen: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  const anchors: Array<[number, number]> = [[-1, -1], ...pairs, [aLen, bLen]]
+  for (let k = 1; k < anchors.length; k++) {
+    const [pi, pj] = anchors[k - 1]
+    const [ni, nj] = anchors[k]
+    if (ni - pi !== nj - pj) continue
+    for (let d = 1; pi + d < ni; d++) out.push([pi + d, pj + d])
+  }
+  return out
+}
+
+/** Line ranges of a list block's top-level items, continuation lines included. */
+function listItemRanges(block: string[]): Array<[number, number]> {
+  const indent = (line: string) => line.match(/^\s*/)?.[0].length ?? 0
+  const top = indent(block[0])
+  const starts = block
+    .map((line, i) =>
+      LIST_ITEM_RE.test(line) && indent(line) === top ? i : -1
+    )
+    .filter((i) => i !== -1)
+  return starts.map((s, k): [number, number] => [
+    s,
+    starts[k + 1] ?? block.length,
+  ])
+}
+
+const listItems = (block: string[]) =>
+  listItemRanges(block).map(([s, e]) => block.slice(s, e))
+
 /**
  * A paragraph English left byte-identical keeps the locale's wording. The model
  * retranslates a changed section whole, so its unchanged paragraphs drift from
@@ -1647,31 +1731,29 @@ export function restoreUnchangedBlocks(
     if (!sameShapes(a, loc) || !sameShapes(b, cur)) continue
     if (!ratiosAgree(a, loc) || !ratiosAgree(b, cur)) continue
     const curRanges = blockRanges(out, range[0], range[1])
-    const key = (block: string[]) => block.join("\n")
-    for (const [i, j] of lcsPairs(a.map(key), b.map(key))) {
-      // A locale block still in English, even an older wording, keeps the fresh translation
-      if (
-        similarity(key(loc[i]), key(a[i])) >
-        similarity(key(loc[i]), key(cur[j]))
+    const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+    restoreUnits(out, a, b, loc, cur, curRanges, pairs)
+    // A list with one changed item is a changed block: restore its other items
+    for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+      if (!LIST_ITEM_RE.test(a[i][0])) continue
+      if (!LIST_ITEM_RE.test(b[j][0])) continue
+      const units = [a[i], b[j], loc[i], cur[j]].map(listItems)
+      if (!sameShapes(units[0], units[2]) || !sameShapes(units[1], units[3]))
+        continue
+      const start = curRanges[j][0]
+      const itemRanges = listItemRanges(cur[j]).map(
+        ([s, e]): [number, number] => [start + s, start + e]
       )
-        continue
-      if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
-      if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
-      // Both translate the same English into one language: a drifted rewording
-      // keeps the length and most bigrams (real pairs: 0.72-1.5x, 0.43+), a
-      // misplaced block doesn't
-      const [was, now] = [key(loc[i]), key(cur[j])]
-      const ratio = was.length / Math.max(now.length, 1)
-      if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
-      // Same English, same language: the numbers carry over unchanged. A
-      // neighbour English updated (64 -> 96 ETH) the model put here does not.
-      if (numbers(was) !== numbers(now)) continue
-      // Unambiguous only: each is the other's closest block. Near-identical
-      // paragraphs the model swapped would otherwise trade places.
-      if (closest(now, loc.map(key)) !== i || closest(was, cur.map(key)) !== j)
-        continue
-      const [s, e] = curRanges[j]
-      out.splice(s, e - s, ...loc[i])
+      const [ia, ib, iloc, icur] = units
+      restoreUnits(
+        out,
+        ia,
+        ib,
+        iloc,
+        icur,
+        itemRanges,
+        lcsPairs(ia.map(unitKey), ib.map(unitKey))
+      )
     }
   }
   return out.join("\n")
