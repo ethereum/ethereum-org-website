@@ -17,7 +17,7 @@ import * as path from "path"
 
 import i18nConfig from "../../../i18n.config.json"
 
-import { gateWithRerequest, runGates } from "./lib/gates"
+import { gateWithRerequest, runGates, seedErrors } from "./lib/gates"
 import {
   branchExists,
   createBranchFromSha,
@@ -54,12 +54,10 @@ import {
 } from "./lib/llm/jsx-attribute-translator"
 import {
   buildJsonManifest,
-  buildLocaleTranslationManifest,
   buildMarkdownManifest,
   englishForManifest,
-  extractPlaceholderData,
   hasEnglishChanged,
-  parseEnglishJson,
+  seedManifests,
 } from "./lib/llm/manifest-adapter"
 import { openRouterKeyStatus } from "./lib/llm/openrouter"
 import { planIncrementalBatches } from "./lib/llm/plan"
@@ -87,6 +85,7 @@ import {
   getUserExcludedReason,
   GLOSSARY_API_URL,
   normalizeTargetPath,
+  routePair,
   validateTargetPath,
 } from "./config"
 import {
@@ -647,43 +646,28 @@ async function runFullTranslation(
   // pure and can throw (parse/serialize); doing it first means a builder error
   // aborts the task without leaving content recorded sans its manifest -- the
   // same content-without-manifest desync the ref-race fix already closed.
-  const sourceManifest =
-    file.type === "markdown"
-      ? buildMarkdownManifest(file.content, file.path, baseBranchSha)
-      : buildJsonManifest(file.content, file.path, baseBranchSha)
-  const smDest = getManifestPath(destPath, "source")
-
-  const placeholderData =
-    result.placeholderOrder && result.placeholderMap
-      ? {
-          placeholderOrder: result.placeholderOrder,
-          placeholderMap: result.placeholderMap,
-        }
-      : file.type === "json"
-        ? extractPlaceholderData(parseEnglishJson(file.content))
-        : null
-
-  let translationManifest: string | null = null
-  let tmDest: string | null = null
-  if (placeholderData) {
-    const parsed = JSON.parse(sourceManifest)
-    translationManifest = buildLocaleTranslationManifest({
+  const { source: sourceManifest, translation: translationManifest } =
+    seedManifests(
+      file.content,
+      file.path,
+      file.type,
       locale,
-      englishManifestHash: parsed.rootHash,
-      placeholderOrder: placeholderData.placeholderOrder,
-      placeholderMap: placeholderData.placeholderMap,
-      sections: {
-        _all: { translatedAt: new Date().toISOString(), status: "success" },
-      },
-    })
-    tmDest = getManifestPath(destPath, "translation")
-  }
+      baseBranchSha,
+      result.placeholderOrder && result.placeholderMap
+        ? {
+            placeholderOrder: result.placeholderOrder,
+            placeholderMap: result.placeholderMap,
+          }
+        : null
+    )
+  const smDest = getManifestPath(destPath, "source")
+  const tmDest = getManifestPath(destPath, "translation")
 
   // Record content and its manifest(s) together, manifests last.
   await committer.commitFile(destPath, finalContent, locale)
   committedFiles.push({ path: destPath, content: finalContent })
   await committer.commitFile(smDest, sourceManifest, locale)
-  if (translationManifest && tmDest) {
+  if (translationManifest) {
     await committer.commitFile(tmDest, translationManifest, locale)
   }
 
@@ -922,6 +906,9 @@ async function main() {
 
   if (config.mode === "alt_backfill" && config.stampOnly) {
     throw new Error("MODE=alt_backfill writes no manifests; unset STAMP_ONLY.")
+  }
+  if (config.mode === "full" && config.stampOnly) {
+    throw new Error("MODE=full translates every pair; unset STAMP_ONLY.")
   }
 
   // Blank TARGET_PATH means "translate everything": seed with the JSON and
@@ -1293,7 +1280,67 @@ async function main() {
         continue
       }
 
-      if (config.mode === "full" || !hasLocale || !hasManifest) {
+      const route = routePair({
+        mode: config.mode,
+        stampOnly: config.stampOnly,
+        hasLocale,
+        hasManifest,
+      })
+
+      if (route === "skip") {
+        log(`[${locale}] ${file.path}: stamp only, no locale file to stamp`)
+        results.push({
+          file: file.path,
+          locale,
+          status: "skip",
+          detail: "stamp only: no locale file",
+        })
+        continue
+      }
+
+      // A locale file with no manifest that was translated elsewhere (copy
+      // migrated from another file): record it as current, never retranslate it
+      if (route === "seed") {
+        log(
+          `[${locale}] ${file.path}: no manifest, seeding from the existing translation`
+        )
+        const localeContent = fs.readFileSync(localePath, "utf-8")
+        submitWithContext(locale, file, async () => {
+          // Stamping an incomplete file current would strand its gaps for good
+          const errors = seedErrors(
+            file.type,
+            file.content,
+            localeContent,
+            destPath
+          )
+          if (errors.length > 0)
+            throw new Error(
+              `[${locale}] ${file.path}: not seeded, the locale file fails ${errors.length} structure check(s): ${errors.slice(0, 5).join("; ")}`
+            )
+          const seeded = seedManifests(
+            file.content,
+            file.path,
+            file.type,
+            locale,
+            baseBranchSha
+          )
+          await committer.commitFile(
+            getManifestPath(destPath, "source"),
+            seeded.source,
+            locale
+          )
+          if (seeded.translation)
+            await committer.commitFile(
+              getManifestPath(destPath, "translation"),
+              seeded.translation,
+              locale
+            )
+          hasCommits = true
+        })
+        continue
+      }
+
+      if (route === "full") {
         const reason =
           config.mode === "full"
             ? "forced full"

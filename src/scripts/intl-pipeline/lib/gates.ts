@@ -261,6 +261,19 @@ export function englishFrontmatter(input: GateInput): string[] {
   }).map((key) => `frontmatter-english: ${key}`)
 }
 
+/** Structure errors that keep a locale file from being seeded as current. */
+export function seedErrors(
+  fileType: "markdown" | "json",
+  english: string,
+  locale: string,
+  destPath: string
+): string[] {
+  const verify = fileType === "json" ? verifyJson : verifyMarkdown
+  return verify(english, locale, destPath)
+    .filter((f) => f.severity === "error")
+    .map((f) => `${f.check}: ${f.detail}`)
+}
+
 export async function runGates(input: GateInput): Promise<GateResult> {
   const failures: string[] = []
 
