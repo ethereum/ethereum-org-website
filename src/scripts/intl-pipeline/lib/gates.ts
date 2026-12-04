@@ -269,9 +269,38 @@ export function seedErrors(
   destPath: string
 ): string[] {
   const verify = fileType === "json" ? verifyJson : verifyMarkdown
-  return verify(english, locale, destPath)
+  const errors = verify(english, locale, destPath)
     .filter((f) => f.severity === "error")
     .map((f) => `${f.check}: ${f.detail}`)
+  if (fileType === "json" && errors.length === 0) {
+    const untranslated = untranslatedShare(english, locale)
+    if (untranslated !== null) errors.push(untranslated)
+  }
+  return errors
+}
+
+/**
+ * A JSON file still mostly in English: half or more of its multi-word string
+ * values equal the English. A few equal values (names) are normal.
+ */
+function untranslatedShare(english: string, locale: string): string | null {
+  const leaves = (value: unknown, out: Map<string, string>, path = "") => {
+    if (typeof value === "string") out.set(path, value)
+    else if (value && typeof value === "object")
+      for (const [k, v] of Object.entries(value))
+        leaves(v, out, path ? `${path}.${k}` : k)
+    return out
+  }
+  const [en, loc] = [english, locale].map((t) =>
+    leaves(JSON.parse(t), new Map())
+  )
+  const prose = [...en].filter(([, v]) => /\p{L}\S*\s+\S*\p{L}/u.test(v))
+  const same = prose.filter(([k, v]) => loc.get(k) === v)
+  if (prose.length === 0 || same.length * 2 < prose.length) return null
+  return `untranslated: ${same.length} of ${prose.length} multi-word values equal the English (${same
+    .slice(0, 3)
+    .map(([k]) => k)
+    .join(", ")})`
 }
 
 export async function runGates(input: GateInput): Promise<GateResult> {

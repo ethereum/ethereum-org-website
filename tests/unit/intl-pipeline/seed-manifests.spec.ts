@@ -112,6 +112,24 @@ test.describe("seedErrors", () => {
     expect(seedErrors("json", english, de, "src/intl/de/x.json")).toEqual([])
   })
 
+  test("a locale file still mostly in English is refused, a name or two is not", () => {
+    const en = JSON.stringify({
+      a: "What is a glossary entry",
+      b: "Search the glossary terms",
+      c: "Ethereum Foundation",
+    })
+    const copied = en
+    expect(seedErrors("json", en, copied, "src/intl/de/x.json").join()).toMatch(
+      /untranslated/
+    )
+    const translated = JSON.stringify({
+      a: "Was ist ein Glossareintrag",
+      b: "Durchsuche die Glossarbegriffe",
+      c: "Ethereum Foundation",
+    })
+    expect(seedErrors("json", en, translated, "src/intl/de/x.json")).toEqual([])
+  })
+
   test("a locale file missing a key is refused", () => {
     const de = JSON.stringify({ a: "Glossar" })
     expect(

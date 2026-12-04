@@ -1486,6 +1486,18 @@ async function main() {
     // Clean up temp branch -- its work is now on pending
     await deleteBranch(tempBranch)
   } else {
+    // A stamp run that found no locale file to seed did nothing the operator
+    // asked for; ending green would invite lifting the exclusion too early
+    const unseeded = results.filter(
+      (r) => r.status === "skip" && r.detail === "stamp only: no locale file"
+    )
+    if (config.stampOnly && unseeded.length > 0)
+      throw new Error(
+        `stamp only: no locale file for ${unseeded.length} named pair(s) (${unseeded
+          .slice(0, 10)
+          .map((r) => `${r.locale} ${r.file}`)
+          .join(", ")}); nothing was seeded.`
+      )
     log(`No changes to merge`)
     // Nothing landed on the temp branch -- clean it up
     await deleteBranch(tempBranch)
