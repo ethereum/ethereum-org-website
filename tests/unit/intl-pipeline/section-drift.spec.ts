@@ -161,6 +161,63 @@ test.describe("paragraphs English left unchanged", () => {
     expect(out.split(de("Mainnet", 32)).length - 1).toBe(1)
   })
 
+  test("unchanged items of a list with one changed item keep the locale's wording", () => {
+    const a =
+      "## S {#s}\n\n- **Live**: the wallet is live and used by real people today.\n- **Fees**: the wallet supports EIP-1559 transactions.\n- **Team**: an active team maintains the wallet.\n"
+    const b = a.replace(
+      "supports EIP-1559 transactions.",
+      "lets users set fee market fields on Mainnet."
+    )
+    const loc =
+      "## S {#s}\n\n- **Live**: Die Wallet ist live und wird heute von echten Menschen genutzt.\n- **Gebühren**: Die Wallet unterstützt EIP-1559-Transaktionen.\n- **Team**: Ein aktives Team pflegt die Wallet.\n"
+    const m =
+      "## S {#s}\n\n- **Live**: Die Wallet ist live und wird heute von realen Menschen genutzt.\n- **Gebühren**: Die Wallet lässt Nutzer Gebührenmarkt-Felder im Mainnet setzen.\n- **Team**: Ein aktives Team betreut die Wallet.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(
+      "## S {#s}\n\n- **Live**: Die Wallet ist live und wird heute von echten Menschen genutzt.\n- **Gebühren**: Die Wallet lässt Nutzer Gebührenmarkt-Felder im Mainnet setzen.\n- **Team**: Ein aktives Team pflegt die Wallet.\n"
+    )
+  })
+
+  test("a list item English added maps past it", () => {
+    const a =
+      "## S {#s}\n\n- First item that is long enough to compare.\n- Third item that is long enough to compare.\n"
+    const b = a.replace(
+      "- Third",
+      "- Second item English added in this change.\n- Third"
+    )
+    const loc =
+      "## S {#s}\n\n- Erster Punkt, lang genug zum Vergleichen.\n- Dritter Punkt, lang genug zum Vergleichen.\n"
+    const m =
+      "## S {#s}\n\n- Erster Eintrag, lang genug zum Vergleichen.\n- Zweiter Punkt, den Englisch hinzufügte.\n- Dritter Eintrag, lang genug zum Vergleichen.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(
+      "## S {#s}\n\n- Erster Punkt, lang genug zum Vergleichen.\n- Zweiter Punkt, den Englisch hinzufügte.\n- Dritter Punkt, lang genug zum Vergleichen.\n"
+    )
+  })
+
+  test("a list whose locale items don't mirror English is left alone", () => {
+    // Same block shape (3 lines, 3 items), but English nests the second item
+    const a =
+      "## S {#s}\n\n- Alpha item that is long enough to carry most of the text in this list.\n  - Beta.\n- Gamma item long enough here.\n"
+    const b = a.replace("Gamma item", "Gamma item changed")
+    const loc =
+      "## S {#s}\n\n- Alpha Punkt, lang genug, um den meisten Text dieser Liste zu tragen.\n- Beta.\n- Gamma Punkt lang genug hier.\n"
+    const m =
+      "## S {#s}\n\n- Alpha Eintrag, lang genug, um den meisten Text dieser Liste zu tragen.\n  - Beta.\n- Gamma geänderter Punkt hier.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(m)
+  })
+
+  test("a paragraph opening with an RTL number span still counts as text", () => {
+    const a =
+      "## S {#s}\n\nFollow this guide in 5 minutes to get started.\n\nOld.\n"
+    const b = a.replace("Old.", "New.")
+    const loc =
+      '## S {#s}\n\n<span dir="ltr">5</span> منٹ میں شروع کرنے کے لیے اس گائیڈ پر عمل کریں۔\n\nپرانا۔\n'
+    const m =
+      '## S {#s}\n\n<span dir="ltr">5</span> منٹ میں آغاز کے لیے اس گائیڈ پر عمل کریں۔\n\nنیا۔\n'
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toContain(
+      "منٹ میں شروع کرنے کے لیے"
+    )
+  })
+
   test("a block whose links differ from English is not restored", () => {
     const a = "## S {#s}\n\nSee [docs](/a/).\n\nOld.\n"
     const b = a.replace("Old.", "New.")
