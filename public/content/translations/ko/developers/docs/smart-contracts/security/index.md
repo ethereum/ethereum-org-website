@@ -35,6 +35,7 @@ Ownable 패턴에서는 컨트랙트 생성 과정에서 특정 주소가 컨트
 역할 기반 접근 제어에서는 민감한 함수에 대한 접근 권한이 신뢰할 수 있는 참여자 그룹 간에 분산됩니다. 예를 들어, 한 계정은 토큰 발행을 담당하고 다른 계정은 업그레이드를 수행하거나 컨트랙트를 일시 중지할 수 있습니다. 이런 방식으로 접근 제어를 탈중앙화하면 단일 장애점을 제거하고 사용자의 신뢰 가정을 줄일 수 있습니다.
 
 ##### 다중 서명 지갑 사용
+
 안전한 접근 제어를 구현하는 또 다른 방법은 컨트랙트 관리에 [다중 서명 계정](/developers/docs/smart-contracts/#multisig)을 사용하는 것입니다. 일반적인 EOA와 달리 다중 서명 계정은 여러 주체가 소유하며 트랜잭션을 실행하려면 최소한의 계정(예: 5개 중 3개)의 서명이 필요합니다.
 
 접근 제어에 다중서명을 사용하면 대상 컨트랙트에 대한 작업에 여러 당사자의 동의가 필요하므로 추가적인 보안 계층이 도입됩니다. 이는 Ownable 패턴을 사용해야 하는 경우 특히 유용한데, 공격자나 악의적인 내부자가 악의적인 목적으로 민감한 컨트랙트 함수를 조작하는 것을 더 어렵게 만들기 때문입니다.
@@ -73,11 +74,11 @@ contract VendingMachine {
 
 [이더리움 가상 머신(EVM)](/developers/docs/evm/)에서 실행되는 코드의 불변성으로 인해 스마트 컨트랙트는 개발 단계에서 더 높은 수준의 품질 평가가 요구됩니다. 컨트랙트를 광범위하게 테스트하고 예상치 못한 결과가 있는지 관찰하면 보안이 크게 향상되고 장기적으로 사용자를 보호할 수 있습니다.
 
-일반적인 방법은 컨트랙트가 사용자로부터 받을 것으로 예상되는 모의 데이터를 사용하여 작은 단위 테스트를 작성하는 것입니다. [단위 테스트](/developers/docs/smart-contracts/testing/#unit-testing)는 특정 함수의 기능을 테스트하고 스마트 컨트랙트가 예상대로 작동하는지 확인하는 데 유용합니다.
+일반적인 방법은 컨트랙트가 사용자로부터 받을 것으로 예상되는 모의 데이터를 사용하여 작은 단위 테스트를 작성하는 것입니다. [단위 테스트](/developers/docs/smart-contracts/testing/#unit-testing-for-smart-contracts)는 특정 함수의 기능을 테스트하고 스마트 컨트랙트가 예상대로 작동하는지 확인하는 데 유용합니다.
 
 안타깝게도 단위 테스트만 단독으로 사용할 경우 스마트 컨트랙트 보안을 향상시키는 데는 최소한의 효과만 있습니다. 단위 테스트는 모의 데이터에 대해 함수가 제대로 실행됨을 증명할 수 있지만, 작성된 테스트만큼만 효과적입니다. 이로 인해 스마트 컨트랙트의 안전성을 깨뜨릴 수 있는 놓친 엣지 케이스(edge cases)와 취약점을 발견하기 어렵습니다.
 
-더 나은 접근 방식은 단위 테스트를 [정적 및 동적 분석](/developers/docs/smart-contracts/testing/#static-dynamic-analysis)을 사용하여 수행되는 속성 기반 테스트(property-based testing)와 결합하는 것입니다. 정적 분석은 도달 가능한 프로그램 상태와 실행 경로를 분석하기 위해 [제어 흐름 그래프(control flow graphs)](https://en.wikipedia.org/wiki/Control-flow_graph) 및 [추상 구문 트리(abstract syntax trees)](https://deepsource.io/glossary/ast/)와 같은 저수준 표현에 의존합니다. 한편, [스마트 컨트랙 퍼징(fuzzing)](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)과 같은 동적 분석 기술은 무작위 입력 값으로 컨트랙트 코드를 실행하여 보안 속성을 위반하는 작업을 감지합니다.
+더 나은 접근 방식은 단위 테스트를 [정적 및 동적 분석](/developers/docs/smart-contracts/testing/#property-based-testing-for-smart-contracts)을 사용하여 수행되는 속성 기반 테스트(property-based testing)와 결합하는 것입니다. 정적 분석은 도달 가능한 프로그램 상태와 실행 경로를 분석하기 위해 [제어 흐름 그래프(control flow graphs)](https://en.wikipedia.org/wiki/Control-flow_graph) 및 [추상 구문 트리(abstract syntax trees)](https://deepsource.io/glossary/ast/)와 같은 저수준 표현에 의존합니다. 한편, [스마트 컨트랙 퍼징(fuzzing)](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)과 같은 동적 분석 기술은 무작위 입력 값으로 컨트랙트 코드를 실행하여 보안 속성을 위반하는 작업을 감지합니다.
 
 [정형 검증](/developers/docs/smart-contracts/formal-verification)은 스마트 컨트랙트의 보안 속성을 검증하는 또 다른 기술입니다. 일반적인 테스트와 달리 정형 검증은 스마트 컨트랙트에 오류가 없음을 결정적으로 증명할 수 있습니다. 이는 원하는 보안 속성을 포착하는 정형 명세(formal specification)를 생성하고 컨트랙트의 정형 모델이 이 명세를 준수함을 증명함으로써 달성됩니다.
 
@@ -98,7 +99,7 @@ contract VendingMachine {
 
 버그 바운티 프로그램을 설정하는 것은 외부 코드 검토를 구현하는 또 다른 접근 방식입니다. 버그 바운티는 애플리케이션에서 취약점을 발견한 개인(주로 화이트햇 해커)에게 주어지는 재정적 보상입니다.
 
-적절하게 사용될 경우, 버그 바운티는 해커 커뮤니티 구성원들이 코드의 치명적인 결함을 검사하도록 동기를 부여합니다. 실제 사례로는 공격자가 이더리움에서 실행되는 [레이어 2 (l2)](/layer-2/) 프로토콜인 [옵티미즘](https://www.optimism.io/)에서 무제한의 이더를 생성할 수 있었던 "무한 돈 버그(infinite money bug)"가 있습니다. 다행히도 한 화이트햇 해커가 [이 결함을 발견](https://www.saurik.com/optimism.html)하여 팀에 알렸고, [그 과정에서 큰 보상금을 받았습니다](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/).
+적절하게 사용될 경우, 버그 바운티는 해커 커뮤니티 구성원들이 코드의 치명적인 결함을 검사하도록 동기를 부여합니다. 실제 사례로는 공격자가 이더리움에서 실행되는 [레이어 2 (L2)](/layer-2/) 프로토콜인 [Optimism](https://www.optimism.io/)에서 무제한의 이더를 생성할 수 있었던 "무한 돈 버그(infinite money bug)"가 있습니다. 다행히도 한 화이트햇 해커가 [이 결함을 발견](https://www.saurik.com/optimism.html)하여 팀에 알렸고, [그 과정에서 큰 보상금을 받았습니다](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/).
 
 유용한 전략은 버그 바운티 프로그램의 보상금을 위험에 처한 자금의 양에 비례하여 설정하는 것입니다. "[스케일링 버그 바운티(scaling bug bounty)](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)"라고 불리는 이 접근 방식은 개인이 취약점을 악용하는 대신 책임감 있게 공개하도록 재정적 인센티브를 제공합니다.
 
@@ -306,6 +307,7 @@ contract Victim {
 요약하자면, 함수 실행이 완료될 때까지 호출자의 잔액이 0으로 설정되지 않기 때문에 후속 호출이 성공하고 호출자가 잔액을 여러 번 인출할 수 있게 됩니다. 이러한 종류의 공격은 [2016년 DAO 해킹](https://www.coindesk.com/learn/understanding-the-dao-attack)에서 발생했던 것처럼 스마트 컨트랙트의 자금을 고갈시키는 데 사용될 수 있습니다. [재진입 익스플로잇의 공개 목록](https://github.com/pcaversaccio/reentrancy-attacks)에서 볼 수 있듯이 재진입 공격은 오늘날에도 여전히 스마트 컨트랙트의 중요한 문제입니다.
 
 ##### 재진입 공격을 방지하는 방법
+
 재진입을 처리하는 한 가지 접근 방식은 [확인-효과-상호작용(checks-effects-interactions) 패턴](https://docs.soliditylang.org/en/develop/security-considerations.html#use-the-checks-effects-interactions-pattern)을 따르는 것입니다. 이 패턴은 실행을 진행하기 전에 필요한 확인을 수행하는 코드가 먼저 오고, 그 다음 컨트랙트 상태를 조작하는 코드가 오며, 다른 컨트랙트나 EOA와 상호작용하는 코드가 마지막에 오도록 함수의 실행 순서를 지정합니다.
 
 확인-효과-상호작용 패턴은 아래에 표시된 `Victim` 컨트랙트의 수정된 버전에 사용됩니다.
@@ -430,7 +432,8 @@ contract Attack {
 ```
 
 ##### 정수 언더플로 및 오버플로를 방지하는 방법
-버전 0.8.0부터 Solidity 컴파일러는 정수 언더플로 및 오버플로를 초래하는 코드를 거부합니다. 그러나 더 낮은 컴파일러 버전으로 컴파일링된 컨트랙트는 산술 연산이 포함된 함수에 대해 확인을 수행하거나 언더플로/오버플로를 확인하는 라이브러리(예: [SafeMath](https://docs.openzeppelin.com/contracts/2.x/api/math))를 사용해야 합니다.
+
+버전 0.8.0부터 Solidity 컴파일러는 정수 언더플로 및 오버플로를 초래하는 코드를 거부합니다. 그러나 더 낮은 컴파일러 버전으로 컴파일링된 컨트랙트는 산술 연산이 포함된 함수에 대해 확인을 수행하거나 언더플로/오버플로를 확인하는 라이브러리(예: [SafeMath](https://docs.openzeppelin.com/contracts/3.x/api/math))를 사용해야 합니다.
 
 #### 오라클 조작 {#oracle-manipulation}
 
@@ -445,6 +448,7 @@ DEX 가격은 주로 차익 거래자들이 시장의 패리티(parity)를 회�
 예를 들어, 공격자는 대출 컨트랙트와 상호작용하기 직전에 플래시 론을 받아 자산의 현물 가격을 인위적으로 펌핑할 수 있습니다. DEX에 자산 가격을 쿼리하면 (공격자의 대규모 "매수 주문"이 자산에 대한 수요를 왜곡하기 때문에) 정상보다 높은 값이 반환되어 공격자가 원래보다 더 많은 금액을 빌릴 수 있게 됩니다. 이러한 "플래시 론 공격"은 DeFi 애플리케이션 간의 가격 오라클 의존성을 악용하는 데 사용되어 프로토콜에 수백만 달러의 자금 손실을 입혔습니다.
 
 ##### 오라클 조작을 방지하는 방법
+
 [오라클 조작을 피하기 위한](https://www.cyfrin.io/blog/price-oracle-manipultion-attacks-with-examples) 최소한의 요구 사항은 단일 장애점을 피하기 위해 여러 출처에서 정보를 쿼리하는 탈중앙화된 오라클 네트워크를 사용하는 것입니다. 대부분의 경우 탈중앙화된 오라클에는 오라클 노드가 올바른 정보를 보고하도록 장려하는 암호경제학적 인센티브가 내장되어 있어 중앙화된 오라클보다 더 안전합니다.
 
 자산 가격에 대해 온체인 오라클을 쿼리할 계획이라면 시간 가중 평균 가격(TWAP) 메커니즘을 구현하는 오라클을 사용하는 것을 고려해 보세요. [TWAP 오라클](https://docs.uniswap.org/contracts/v2/concepts/core-concepts/oracles)은 (수정 가능한) 두 개의 다른 시점에서 자산 가격을 쿼리하고 얻은 평균을 기반으로 현물 가격을 계산합니다. 더 긴 기간을 선택하면 최근에 실행된 대규모 주문이 자산 가격에 영향을 미칠 수 없으므로 가격 조작으로부터 프로토콜을 보호할 수 있습니다.
@@ -457,9 +461,9 @@ DEX 가격은 주로 차익 거래자들이 시장의 패리티(parity)를 회�
 
 - **[정형 검증 도구](/developers/docs/smart-contracts/formal-verification/#formal-verification-tools)** - _스마트 컨트랙트의 기능적 정확성을 검증하고 불변성을 확인하기 위한 도구입니다._
 
-- **[스마트 컨트랙트 감사 서비스](/developers/docs/smart-contracts/testing/#smart-contract-auditing-services)** - _이더리움 개발 프로젝트에 스마트 컨트랙트 감사 서비스를 제공하는 조직 목록입니다._
+- **[스마트 컨트랙트 감사 서비스](#smart-contract-auditing-services)** - _이더리움 개발 프로젝트에 스마트 컨트랙트 감사 서비스를 제공하는 조직 목록입니다._
 
-- **[버그 바운티 플랫폼](/developers/docs/smart-contracts/testing/#bug-bounty-platforms)** - _버그 바운티를 조율하고 스마트 컨트랙트의 심각한 취약점을 책임감 있게 공개한 것에 대해 보상하는 플랫폼입니다._
+- **[버그 바운티 플랫폼](#bug-bounty-platforms)** - _버그 바운티를 조율하고 스마트 컨트랙트의 심각한 취약점을 책임감 있게 공개한 것에 대해 보상하는 플랫폼입니다._
 
 - **[Fork Checker](https://forkchecker.hashex.org/)** - _포크된 컨트랙트와 관련된 모든 사용 가능한 정보를 확인할 수 있는 무료 온라인 도구입니다._
 
@@ -557,14 +561,12 @@ DEX 가격은 주로 차익 거래자들이 시장의 패리티(parity)를 회�
 
 ### 스마트 컨트랙트 보안 튜토리얼 {#tutorials-on-smart-contract-security}
 
-- [안전한 스마트 컨트랙트를 작성하는 방법](/developers/tutorials/secure-development-workflow/)
+- [안전한 스마트 컨트랙트 작성 방법](/developers/tutorials/secure-development-workflow/)
 
 - [슬리더를 사용하여 스마트 컨트랙트 버그를 찾는 방법](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 
-- [맨티코어를 사용하여 스마트 컨트랙트 버그를 찾는 방법](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
-
 - [스마트 컨트랙트 보안 가이드라인](/developers/tutorials/smart-contract-security-guidelines/)
 
-- [토큰 컨트랙트를 임의의 토큰과 안전하게 통합하는 방법](/developers/tutorials/token-integration-checklist/)
+- [임의의 토큰과 토큰 컨트랙트를 안전하게 통합하는 방법](/developers/tutorials/token-integration-checklist/)
 
 - [Cyfrin Updraft - 스마트 컨트랙트 보안 및 감사 전체 과정](https://updraft.cyfrin.io/courses/security)

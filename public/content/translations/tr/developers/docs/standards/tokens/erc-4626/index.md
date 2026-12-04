@@ -4,7 +4,7 @@ description: "Getiri sağlayan kasalar için bir standart."
 lang: tr
 ---
 
-## Giriş
+## Giriş {#introduction}
 
 ERC-4626, getiri sağlayan kasaların teknik parametrelerini optimize etmek ve birleştirmek için kullanılan bir standarttır. Tek bir dayanak ERC-20 Tokeninin paylarını temsil eden tokenleştirilmiş getiri sağlayan kasalar için standart bir API sağlar. ERC-4626 ayrıca, ERC-20 kullanan tokenleştirilmiş kasalar için isteğe bağlı bir uzantının ana hatlarını çizer ve Token yatırma, çekme ve bakiyeleri okuma gibi temel işlevler sunar.
 
@@ -53,7 +53,7 @@ Bu işlev, muhasebe, para yatırma ve çekim işlemleri için kasa için kullan�
 function totalAssets() public view returns (uint256)
 ```
 
-Bu işlev, kasa tarafından tutulan dayanak varlıkların toplam miktarını döndürür.
+Bu işlev, kasanın başka bir yerde değerlendirdiği varlıklar dahil olmak üzere ve tüm ücretler düşüldükten sonra, kasa tarafından yönetilen toplam dayanak varlık miktarını döndürür.
 
 #### convertToShares {#convertoshares}
 
@@ -141,7 +141,7 @@ Bu işlev, kullanıcıların mevcut blokta çekim işlemlerinin etkilerini simü
 function withdraw(uint256 assets, address receiver, address owner) public returns (uint256 shares)
 ```
 
-Bu işlev, `owner` adresinden `shares` yakar ve kasadan `receiver` adresine tam olarak `assets` token gönderir.
+Bu işlev, `owner` adresinden `shares` yakar ve kasadan `receiver` adresine tam olarak `assets` Token gönderir.
 
 #### maxRedeem {#maxredeem}
 
@@ -185,7 +185,7 @@ function balanceOf(address owner) public view returns (uint256)
 
 ### Arayüz haritası {#mapoftheinterface}
 
-![Map of the ERC-4626 interface](./map-of-erc-4626.png)
+<VaultInterfaceDiagram />
 
 ### Olaylar {#events}
 

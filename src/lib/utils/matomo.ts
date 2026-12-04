@@ -23,35 +23,41 @@ export const clearMatomoOptOutCache = () => {
   cachedOptOut = null
 }
 
+/** False when events would be dropped: dev builds, Do Not Track, or opt-out */
+export const isTrackingEnabled = (): boolean =>
+  IS_PROD && navigator.doNotTrack !== "1" && !isOptedOut()
+
 const scheduleIdleCallback =
-  typeof requestIdleCallback === "function"
-    ? requestIdleCallback
+  typeof window !== "undefined" &&
+  typeof window.requestIdleCallback === "function"
+    ? (cb: () => void) => window.requestIdleCallback(cb)
     : (cb: () => void) => setTimeout(cb, 0)
 
 // Use only for user-initiated actions (clicks, submits, swipes). Passive
 // visibility/scroll tracking inflates `nb_actions` and breaks bounce-rate
 // comparability with pages that don't auto-fire events.
-export const trackCustomEvent = ({
-  eventCategory,
-  eventAction,
-  eventName,
-  eventValue,
-}: MatomoEventOptions): void => {
-  if (!IS_PROD) return
-
-  // Respect Do Not Track header
-  if (navigator.doNotTrack === "1") return
-
-  if (isOptedOut()) return
+export const trackCustomEvent = (
+  { eventCategory, eventAction, eventName, eventValue }: MatomoEventOptions,
+  // Queue synchronously. `alwaysUseSendBeacon` keeps a request alive across a navigation,
+  // but only one the tracker has already issued -- an idle callback does not run once the
+  // browser starts unloading, so an event on a link that navigates this tab is lost
+  // without this.
+  { immediate = false }: { immediate?: boolean } = {}
+): void => {
+  // Respects the Do Not Track header and the site opt-out
+  if (!isTrackingEnabled()) return
 
   // Capture URL synchronously — client-side navigations can change
   // window.location before the idle callback fires
   const currentUrl = window.location.href.split(/[?#]/)[0]
 
-  scheduleIdleCallback(() => {
+  const send = () => {
     push([`setCustomUrl`, currentUrl])
     push([`trackEvent`, eventCategory, eventAction, eventName, eventValue])
-  })
+  }
+
+  if (immediate) send()
+  else scheduleIdleCallback(send)
 }
 
 // Dimension 1 is the A/B variant; 2 must exist in Matomo with visit scope.

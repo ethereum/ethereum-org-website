@@ -4,7 +4,7 @@ description: "Ein Standard für renditebringende Tresore."
 lang: de
 ---
 
-## Einführung
+## Einführung {#introduction}
 
 ERC-4626 ist ein Standard zur Optimierung und Vereinheitlichung der technischen Parameter von renditebringenden Tresoren. Er bietet eine Standard-API für tokenisierte renditebringende Tresore, die Anteile an einem einzigen zugrunde liegenden ERC-20-Token repräsentieren. ERC-4626 skizziert außerdem eine optionale Erweiterung für tokenisierte Tresore, die ERC-20 nutzen, und bietet grundlegende Funktionen für die Einzahlung, Abhebung von Token und das Auslesen von Kontoständen.
 
@@ -53,7 +53,7 @@ Diese Funktion gibt die Adresse des zugrunde liegenden Tokens zurück, der für 
 function totalAssets() public view returns (uint256)
 ```
 
-Diese Funktion gibt den Gesamtbetrag der zugrunde liegenden Vermögenswerte zurück, die vom Tresor gehalten werden.
+Diese Funktion gibt den Gesamtbetrag der zugrunde liegenden Vermögenswerte zurück, die vom Tresor verwaltet werden, einschließlich derer, die er anderweitig eingesetzt hat, und nach Abzug etwaiger Gebühren.
 
 #### convertToShares {#convertoshares}
 
@@ -185,7 +185,7 @@ Gibt die Gesamtmenge an Tresor-Anteilen zurück, die der `owner` derzeit besitzt
 
 ### Übersicht der Schnittstelle {#mapoftheinterface}
 
-![Map of the ERC-4626 interface](./map-of-erc-4626.png)
+<VaultInterfaceDiagram />
 
 ### Ereignisse {#events}
 

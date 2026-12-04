@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-staking.json",
-  "generatedAt": "2026-08-19T23:04:09.772Z",
-  "rootHash": "d092bb36f0ca",
+  "generatedAt": "2026-12-01T04:26:32.265Z",
+  "rootHash": "d3b32613e67b",
   "tree": {
-    "contentHash": "c18b7468e19a",
-    "anchorHash": "55170f63140b",
+    "contentHash": "3e89cedde570",
+    "anchorHash": "2973e9da53e7",
     "children": {
       "comp-withdrawal-comparison-current-title": {
         "contentHash": "defd0a79e6f8",
@@ -99,10 +99,6 @@
           "prose:1",
           "icu:0"
         ]
-      },
-      "page-staking-withdrawals-when": {
-        "contentHash": "26ecbf4452f0",
-        "anchorHash": "e3b0c44298fc"
       },
       "page-staking-image-alt": {
         "contentHash": "97147e9859e6",
@@ -1257,10 +1253,6 @@
         "contentHash": "4082f515b2f4",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-staking-dom-info-title": {
-        "contentHash": "90fda4b2daa6",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-staking-join-community": {
         "contentHash": "bd809bf0015a",
         "anchorHash": "e3b0c44298fc"
@@ -1277,54 +1269,9 @@
         "contentHash": "d3f3fd19ffe9",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-staking-withdrawals-important-notices": {
-        "contentHash": "e49d84cc75e8",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-staking-withdrawals-important-notices-desc": {
-        "contentHash": "b872052c228b",
-        "anchorHash": "6a54041958d7",
-        "children": {
-          "prose:1": {
-            "contentHash": "f9150ac22faa",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "html-tag:0": {
-            "contentHash": "13f07b7bc547",
-            "anchorHash": "60d1a40eaf98"
-          },
-          "prose:2": {
-            "contentHash": "0895e3ea3d20",
-            "anchorHash": "e3b0c44298fc"
-          }
-        },
-        "childrenOrder": [
-          "prose:1",
-          "html-tag:0",
-          "prose:2"
-        ]
-      },
       "page-upgrades-merge-btn": {
         "contentHash": "45d5bc5b7135",
         "anchorHash": "e3b0c44298fc"
-      },
-      "subscribe-to-ef-blog": {
-        "contentHash": "714b6e10f02f",
-        "anchorHash": "d122ecf66343",
-        "children": {
-          "html-tag:0": {
-            "contentHash": "1eedcbae84fd",
-            "anchorHash": "6c7846f0337f"
-          },
-          "prose:1": {
-            "contentHash": "dd79fd7dd2c8",
-            "anchorHash": "e3b0c44298fc"
-          }
-        },
-        "childrenOrder": [
-          "html-tag:0",
-          "prose:1"
-        ]
       },
       "page-staking-any-amount": {
         "contentHash": "2f897a0163c3",
@@ -1361,7 +1308,6 @@
       "comp-withdrawal-comparison-new-link",
       "comp-withdrawal-credentials-placeholder",
       "comp-withdrawal-credentials-verify",
-      "page-staking-withdrawals-when",
       "page-staking-image-alt",
       "page-staking-benefits-1-title",
       "page-staking-benefits-1-description",
@@ -1618,18 +1564,14 @@
       "page-staking-toc-how-to-stake-your-eth",
       "page-staking-toc-comparison-of-options",
       "page-staking-toc-further",
-      "page-staking-dom-info-title",
       "page-staking-join-community",
       "page-staking-join-community-desc",
       "page-staking-meta-description",
       "page-staking-meta-title",
-      "page-staking-withdrawals-important-notices",
-      "page-staking-withdrawals-important-notices-desc",
       "page-upgrades-merge-btn",
-      "subscribe-to-ef-blog",
       "page-staking-any-amount",
       "page-staking-network-testnet"
     ]
   },
-  "sourceCommitSha": "2641eb7bbb8dcc9aad93a92fe6aaaf7639e40152"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

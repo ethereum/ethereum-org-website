@@ -53,9 +53,10 @@ IDE nyingi zilizoimarika zimeunda programu-jalizi ili kuboresha uzoefu wa uendel
 
 ## Programu-jalizi na viendelezi {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Lugha ya Ethereum Solidity kwa ajili ya Visual Studio Code
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Lugha ya Solidity ya Ethereum kwa ajili ya Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Usaidizi wa Solidity na Hardhat kutoka kwa timu ya Hardhat
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Kiumbizo cha msimbo kinachotumia prettier
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Kipangilia msimbo kinachotumia prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Seva ya lugha ya Solidity yenye kasi inayoendeshwa na solc na Foundry
 
 ## Usomaji zaidi {#further-reading}
 

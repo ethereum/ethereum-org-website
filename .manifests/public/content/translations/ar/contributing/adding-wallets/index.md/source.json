@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/contributing/adding-wallets/index.md",
-  "generatedAt": "2026-06-08T08:11:03.666Z",
-  "rootHash": "df65fc6c9354",
+  "generatedAt": "2026-12-03T23:05:03.580Z",
+  "rootHash": "a3b280941ecb",
   "tree": {
-    "contentHash": "48db5570cdeb",
-    "anchorHash": "ab8ab653a3d3",
+    "contentHash": "e7894a0c1dc8",
+    "anchorHash": "6e4f2d9ac308",
     "children": {
       "frontmatter:title": {
         "contentHash": "a322e6ac8a28",
@@ -32,8 +32,8 @@
         "anchorHash": "e3b0c44298fc"
       },
       "the-decision-framework": {
-        "contentHash": "62cf0f249674",
-        "anchorHash": "caf829f4a6f5",
+        "contentHash": "9a3d17559e60",
+        "anchorHash": "a2b73e8eab9c",
         "labelHash": "09f808a5016b",
         "children": {
           "_label": {
@@ -41,22 +41,32 @@
             "anchorHash": "e3b0c44298fc"
           },
           "the-must-haves": {
-            "contentHash": "8c7d55006f66",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "cba011837bfe",
+            "anchorHash": "410f8d90f39a",
             "labelHash": "c0101a929d45",
             "children": {
               "_label": {
                 "contentHash": "c0101a929d45",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "a9216725da47",
+              "prose:1": {
+                "contentHash": "7f8ea6996909",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:0": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "31326c6496b0"
+              },
+              "prose:2": {
+                "contentHash": "2597577bdd8b",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:1",
+              "inline-code:0",
+              "prose:2"
             ]
           },
           "product-removals": {
@@ -79,7 +89,7 @@
             ]
           },
           "the-nice-to-haves": {
-            "contentHash": "b2d60cc300a8",
+            "contentHash": "e26c03b7a355",
             "anchorHash": "4b9f7d802648",
             "labelHash": "6e3d366cc4b4",
             "children": {
@@ -88,7 +98,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:0": {
-                "contentHash": "6dd9cf12baee",
+                "contentHash": "e82d3449fe0d",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -106,7 +116,7 @@
         ]
       },
       "adding-a-wallet": {
-        "contentHash": "a78baa78374a",
+        "contentHash": "eca1561fbbb0",
         "anchorHash": "98299143b686",
         "labelHash": "c7d62f4162e0",
         "children": {
@@ -115,7 +125,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:0": {
-            "contentHash": "9ca0388ac653",
+            "contentHash": "15d670991c78",
             "anchorHash": "e3b0c44298fc"
           },
           "component:2": {
@@ -144,42 +154,52 @@
         ]
       },
       "maintenance": {
-        "contentHash": "8554c7c8b058",
-        "anchorHash": "b61e667f3083",
+        "contentHash": "6b56799ab69d",
+        "anchorHash": "10a20fbcffd0",
         "labelHash": "17ccfa5b681e",
         "children": {
           "_label": {
             "contentHash": "17ccfa5b681e",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:2": {
-            "contentHash": "33250d9dfc72",
+          "prose:3": {
+            "contentHash": "0e4261a1f322",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "9c7b4f2d5fd4",
-            "anchorHash": "1741a83f7dd0"
+            "contentHash": "4b970c8748c4",
+            "anchorHash": "60b49bad0aea"
           },
-          "prose:3": {
-            "contentHash": "7175517a370b",
+          "prose:4": {
+            "contentHash": "32fddee43ba7",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
+            "contentHash": "9c7b4f2d5fd4",
+            "anchorHash": "1741a83f7dd0"
+          },
+          "prose:5": {
+            "contentHash": "7175517a370b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:2": {
             "contentHash": "763fae517f52",
             "anchorHash": "8b50843a77f2"
           },
-          "prose:4": {
+          "prose:6": {
             "contentHash": "bb7208bc9b5d",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:2",
-          "link:0",
           "prose:3",
+          "link:0",
+          "prose:4",
           "link:1",
-          "prose:4"
+          "prose:5",
+          "link:2",
+          "prose:6"
         ]
       },
       "terms-of-use": {
@@ -225,5 +245,5 @@
       "terms-of-use"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "8919aac5a331df624df7e2b8a660a8828b0ce09e"
 }

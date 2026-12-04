@@ -1,6 +1,6 @@
 ---
-title: Akıllı sözleşmelerle etkileşim kurma
-description: Ethereum'da halihazırda dağıtılmış olan akıllı sözleşmelerden nasıl veri okunacağını ve onlara nasıl veri yazılacağını öğrenin.
+title: "Akıllı sözleşmelerle etkileşim kurma"
+description: "Ethereum'da halihazırda dağıtılmış olan akıllı sözleşmelerden nasıl veri okunacağını ve onlara nasıl veri yazılacağını öğrenin."
 lang: tr
 ---
 
@@ -82,7 +82,7 @@ Geliştiriciler genellikle bir web uygulamasından, arka uçtan veya betikten s�
 
 - **[ethers.js](https://docs.ethers.org/)** - Sunucu tarafı betikleri ve botlar için Node.js'de de çalışır
 - **[web3.py](https://web3py.readthedocs.io/)** - Ethereum etkileşimi için Python kütüphanesi
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Geth ekibinden resmi Go kütüphanesi
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Geth ekibinden resmi Go kütüphanesi
 
 ### Örnek: Viem ile bir token bakiyesini okuma {#example-viem}
 
@@ -171,16 +171,15 @@ Bir merkeziyetsiz uygulamada (dapp), kullanıcının cüzdanı (MetaMask, Rainbo
 
 ## İlgili eğitimler {#related-tutorials}
 
-- [JavaScript'ten bir akıllı sözleşmeyi çağırma](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [web3.js ve Alchemy kullanarak işlem gönderme](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
-- [Cüzdanınızda NFT'nizi nasıl görüntüleyebilirsiniz](/developers/tutorials/how-to-view-nft-in-metamask/)
+- [NFT'nizi cüzdanınızda nasıl görüntüleyebilirsiniz](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## Daha fazla bilgi {#further-reading}
 
-- [Viem belgeleri: Sözleşmelere okuma ve yazma](https://viem.sh/docs/contract/readContract)
+- [Viem belgeleri: Sözleşmelerden okuma ve sözleşmelere yazma](https://viem.sh/docs/contract/readContract)
 - [ethers.js belgeleri: Sözleşmeler](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI spesifikasyonu](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABI nedir? - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [Akıllı sözleşme ABI'leri nasıl çalışır? - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## İlgili konular {#related-topics}
 

@@ -1,19 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/guides/how-to-use-a-wallet/index.md",
-  "generatedAt": "2026-06-30T00:51:01.929Z",
-  "rootHash": "6472e979e4f6",
+  "generatedAt": "2026-12-01T05:01:05.797Z",
+  "rootHash": "1e983b43f192",
   "tree": {
-    "contentHash": "0c0e8edf71ad",
-    "anchorHash": "41df80ecf2d3",
+    "contentHash": "ac3d6c9aed77",
+    "anchorHash": "d3bc9e0f7a44",
     "children": {
       "frontmatter:title": {
         "contentHash": "2b58bdf9f156",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "be35cf45646e"
+        "contentHash": "be35cf45646e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "dd3f1590caa4",
@@ -109,7 +109,7 @@
       },
       "connecting-to-projects": {
         "contentHash": "9afa678bda86",
-        "anchorHash": "184e459422e0",
+        "anchorHash": "d5813b1ee599",
         "labelHash": "efd3be6ddfae",
         "children": {
           "_label": {
@@ -138,7 +138,7 @@
           },
           "link:2": {
             "contentHash": "46de0975e258",
-            "anchorHash": "6c7d348a0523"
+            "anchorHash": "a795708e2f70"
           },
           "prose:6": {
             "contentHash": "cdb4ee2aea69",
@@ -354,5 +354,5 @@
       "frequently-asked-questions"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

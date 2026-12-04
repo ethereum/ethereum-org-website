@@ -1,6 +1,6 @@
 ---
 title: Data na uchanganuzi
-description: Jinsi ya kupata uchanganuzi na data mnyororoni kwa matumizi katika programu tumizi zilizogatuliwa (dapps) zako
+description: "Jinsi ya kupata data mnyororoni kwa ajili ya dapp yako: wafaharisishaji, grafu ndogo, vichunguzi vya vitalu, majukwaa ya uchanganuzi ya SQL na API za kuuliza na kuchanganua data ya Ethereum."
 lang: sw
 ---
 
@@ -32,6 +32,8 @@ Pamoja na The Graph, wasanidi wanaweza kufaidika na:
 - Maswali ya GraphQL: Hutoa kiolesura chenye nguvu cha GraphQL cha kuuliza data iliyofaharisiwa, na kufanya urejeshaji wa data kuwa rahisi sana
 - Ubinafsishaji: Fafanua mantiki yako mwenyewe ya kubadilisha na kuhifadhi data ya mnyororo wa vitalu, na utumie tena grafu ndogo zilizochapishwa na wasanidi wengine kwenye Mtandao wa The Graph
 
+The Graph pia inasaidia [Substreams](https://docs.substreams.dev/), ambayo hutiririsha vitalu kamili kutoka [Firehose](https://firehose.streamingfast.io/) na kuvifaharisi kwa kutumia moduli sambamba za Rust. Vituo vya mwisho vilivyopangishwa vinapatikana kutoka [StreamingFast](https://streamingfast.io/) na [Pinax](https://pinax.network/).
+
 Fuata mwongozo huu wa [kuanza haraka](https://thegraph.com/docs/en/quick-start/) ili kuunda, kusambaza, na kuuliza grafu ndogo ndani ya dakika 5.
 
 ## Anuwai ya wateja {#client-diversity}
@@ -61,7 +63,7 @@ Ili kuanza, tembelea [mwongozo wa kuanza haraka wa Ethereum](https://academy.sub
 Ili kuanza, tembelea [nyaraka](https://docs.codex.io), jaribu [Kichunguzi](https://docs.codex.io/explore), au jisajili kwenye [dashibodi](https://dashboard.codex.io/signup).
 
 
-## Mobula
+## Mobula {#mobula}
 
 [Mobula](https://mobula.io/) ni API ya data ya kripto yenye utendaji wa juu inayotoa data ya soko ya wakati halisi na ya kihistoria, data fafanuzi ya tokeni, potifolio za mikoba, na uchanganuzi mnyororoni kwenye minyororo ya vitalu 90+. Wasanidi wanaweza kufikia vituo vya mwisho vya REST na GraphQL kwa bei za tokeni, mitaji ya soko, viwango vya biashara, data ya ukwasi, na salio la mikoba ya minyororo mingi bila kuendesha miundombinu yao wenyewe. Mobula inatoa mipango ya bure (maombi 100K/kwa mwezi) na ya kulipia kwa programu tumizi za uzalishaji.
 
@@ -71,7 +73,7 @@ Ili kuanza, tembelea [nyaraka](https://docs.mobula.io), chunguza [rejeleo la API
 Lugha ya Kuuliza ya EVM (EQL) ni lugha inayofanana na SQL iliyoundwa kuuliza minyororo ya EVM (Mashine Pepe ya Ethereum). Lengo kuu la EQL ni kusaidia maswali changamano ya uhusiano kwenye raia wa daraja la kwanza wa mnyororo wa EVM (vitalu, akaunti, na miamala) huku ikiwapa wasanidi na watafiti sintaksia rahisi kwa matumizi ya kila siku. Pamoja na EQL, wasanidi wanaweza kuchukua data ya mnyororo wa vitalu kwa kutumia sintaksia inayofahamika kama ya SQL na kuondoa hitaji la msimbo changamano wa boilerplate. EQL inasaidia maombi ya kawaida ya data ya mnyororo wa vitalu (k.m., kurejesha nonsi na salio la akaunti kwenye Ethereum au kuchukua ukubwa wa kitalu cha sasa na muhuri wa muda) na inaendelea kuongeza usaidizi kwa maombi na seti za vipengele changamano zaidi.
 
 
-## Envio
+## Envio {#envio}
 
 [Envio](https://envio.dev/) ni mfumo wa kufaharisi unaogeuza matukio mnyororoni kuwa API ya GraphQL inayoweza kuulizwa. Inasaidia Ethereum na mnyororo wowote unaoendana na EVM. Wasanidi huandika vidhibiti vya matukio katika TypeScript, JavaScript, au ReScript ili kutoa data ya wakati halisi na ya kihistoria, pamoja na usaidizi wa upangaji upya, ufaharisishaji wa minyororo mingi, na upangishaji unaosimamiwa kwenye Envio Cloud au kujipangisha.
 
@@ -80,7 +82,7 @@ Ili kuanza, fuata [mwongozo wa kuanza haraka wa HyperIndex](https://docs.envio.d
 
 - [Kuchunguza Data ya Kripto I: Usanifu wa Mtiririko wa Data](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Muhtasari wa Mtandao wa Graph](https://thegraph.com/docs/en/about/)
-- [Uwanja wa Kuuliza wa Graph](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Kichunguzi cha Graph](https://thegraph.com/explorer)
 - [Mifano ya msimbo wa API kwenye EtherScan](https://etherscan.io/apis#contracts)
 - [Nyaraka za API kwenye Blockscout](https://docs.blockscout.com/devs/apis)
 - [Kichunguzi cha Mnyororo wa Beacon cha Beaconcha.in](https://beaconcha.in)

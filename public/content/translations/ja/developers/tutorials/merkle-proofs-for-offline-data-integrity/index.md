@@ -12,27 +12,25 @@ published: 2021-12-30
 
 ## はじめに {#introduction}
 
-理想的には、すべてをイーサリアムのストレージに保存したいところです。イーサリアムのストレージは数千台のコンピューターに分散して保存されており、極めて高い可用性（データは検閲されない）と完全性（データは不正に変更されない）を備えていますが、32バイトのワードを保存するには通常20,000ガスかかります。この記事を書いている時点では、そのコストは6.60ドルに相当します。1バイトあたり21セントでは、多くの用途にとって高すぎます。
+理想的には、すべてをイーサリアムのストレージに保存したいところです。イーサリアムのストレージは何千台ものコンピュータに分散して保存されており、極めて高い可用性（データは検閲されない）と完全性（データは不正に変更されない）を備えていますが、32バイトのワードを保存するには通常20,000ガスかかります。1バイトあたり600ガス以上かかるため、多くの用途では高価すぎます。
 
-この問題を解決するために、イーサリアムのエコシステムは[分散型でデータを保存する多くの代替方法](/developers/docs/storage/)を開発しました。通常、これらには可用性と価格のトレードオフが伴います。しかし、完全性は通常保証されています。
+この問題を解決するために、イーサリアムのエコシステムは[分散型でデータを保存する多くの代替方法](/developers/docs/storage/)を開発しました。通常、これらは可用性と価格のトレードオフを伴います。しかし、完全性は通常保証されています。
 
-この記事では、[マークル証明](https://computersciencewiki.org/index.php/Merkle_proof)を使用して、データをブロックチェーンに保存せずにデータの完全性を確保する**方法**について学びます。
+この記事では、[マークル証明](https://en.wikipedia.org/wiki/Merkle_tree)を使用して、データをブロックチェーンに保存せずにデータの完全性を確保する**方法**を学びます。
 
 ## どのように機能するのか？ {#how-does-it-work}
 
-理論的には、データのハッシュをオンチェーンに保存し、それを必要とするトランザクションですべてのデータを送信するだけで済みます。しかし、これでもまだ高すぎます。トランザクションへの1バイトのデータには約16ガスかかり、現在約0.5セント、つまり1キロバイトあたり約5ドルです。1メガバイトあたり5000ドルでは、データをハッシュ化する追加コストがなくても、多くの用途にとってまだ高すぎます。
+理論的には、データのハッシュをオンチェーンに保存し、それを必要とするトランザクションですべてのデータを送信するだけで済みます。しかし、これでもまだ高価すぎます。トランザクションへの1バイトのデータには約16ガス、つまり1キロバイトあたり約16,000ガスかかります。1メガバイトあたり約1,600万ガスとなるため、データをハッシュ化する追加コストがなくても、多くの用途では依然として高価すぎます。
 
-解決策は、データの異なるサブセットを繰り返しハッシュ化することです。そうすれば、送信する必要のないデータについてはハッシュを送信するだけで済みます。これは、各ノードがその下のノードのハッシュであるツリーデータ構造、マークル・ツリーを使用して行います。
+解決策は、データの異なるサブセットを繰り返しハッシュ化することです。これにより、送信する必要のないデータについてはハッシュを送信するだけで済みます。これには、各ノードがその下のノードのハッシュであるツリーデータ構造、マークル・ツリーを使用します。
 
-![Merkle Tree](tree.png)
+<MerkleProofDiagram />
 
 ルートハッシュは、オンチェーンに保存する必要がある唯一の部分です。特定の値を証明するには、ルートを取得するためにその値と組み合わせる必要があるすべてのハッシュを提供します。たとえば、`C`を証明するには、`D`、`H(A-B)`、および`H(E-H)`を提供します。
 
-![Proof of the value of C](proof-c.png)
-
 ## 実装 {#implementation}
 
-[サンプルコードはこちらで提供されています](https://github.com/qbzzt/merkle-proofs-for-offline-data-integrity)。
+[サンプルコードはこちらで提供されています](https://github.com/qbzzt/merkle-proofs-for-offline-data-integrity)。サンプルリポジトリは古いツールチェーン（Hardhat 2、Waffle、ethers v5）を使用していることに注意してください。この記事のコードは、現在`npm install ethers`でインストールされる[ethers v6](https://docs.ethers.org/v6/getting-started/)向けに更新されています。
 
 ### オフチェーンコード {#offchain-code}
 
@@ -46,12 +44,12 @@ published: 2021-12-30
 const ethers = require("ethers")
 ```
 
-[ethersパッケージのハッシュ関数を使用します](https://docs.ethers.io/v5/api/utils/hashing/#utils-keccak256)。
+[ethersパッケージのハッシュ関数を使用します](https://docs.ethers.org/v6/api/crypto/#keccak256)。
 
 ```javascript
 // 整合性を検証する必要がある生データ。最初の2バイトは
-// ユーザー識別子であり、最後の2バイトはユーザーが
-// 現在所有しているトークンの量です。
+// ユーザー識別子であり、最後の2バイトは
+// ユーザーが現在所有しているトークンの量である。
 const dataArray = [
   0x0bad0010, 0x60a70020, 0xbeef0030, 0xdead0040, 0xca110050, 0x0e660060,
   0xface0070, 0xbad00080, 0x060d0091,
@@ -69,25 +67,25 @@ const hashArray = dataArray
 
 ```javascript
 // ハッシュ関数が期待する文字列と、
-// 他のすべての場所で使用するBigIntとの間で変換します。
+// 他のすべての場所で使用するBigIntとの間で変換する。
 const hash = (x) =>
-  BigInt(ethers.utils.keccak256("0x" + x.toString(16).padStart(64, 0)))
+  BigInt(ethers.keccak256("0x" + x.toString(16).padStart(64, 0)))
 ```
 
-ethersのハッシュ関数は、`0x60A7`のような16進数を含むJavaScriptの文字列を受け取ることを想定しており、同じ構造の別の文字列を返します。しかし、残りのコードでは`BigInt`を使用する方が簡単なので、16進数の文字列に変換してから元に戻します。
+ethersのハッシュ関数は、`0x60A7`のような16進数を含むJavaScript文字列を受け取ることを想定しており、同じ構造の別の文字列で応答します。しかし、残りのコードでは`BigInt`を使用する方が簡単なので、16進数文字列に変換してから元に戻します。
 
 ```javascript
-// ペアの対称ハッシュ。順序が逆になっても問題ありません。
+// 順序が逆になっても気にしないようにするための、ペアの対称ハッシュ。
 const pairHash = (a, b) => hash(hash(a) ^ hash(b))
 ```
 
-この関数は対称です（aとbの[XOR](https://en.wikipedia.org/wiki/Exclusive_or)のハッシュ）。これは、マークル証明をチェックする際に、証明からの値を計算された値の前に置くか後に置くかを気にする必要がないことを意味します。マークル証明のチェックはオンチェーンで行われるため、そこでの処理は少ないほど良いです。
+この関数は対称的です（aとbの[排他的論理和（xor）](https://en.wikipedia.org/wiki/Exclusive_or)のハッシュ）。これは、マークル証明をチェックする際に、証明からの値を計算された値の前に置くか後に置くかを気にする必要がないことを意味します。マークル証明のチェックはオンチェーンで行われるため、そこでの処理は少ないほど良いです。
 
 警告：
 暗号技術は見た目よりも難しいものです。
-この記事の初期バージョンでは、ハッシュ関数は`hash(a^b)`でした。
+この記事の初期バージョンでは、ハッシュ関数`hash(a^b)`を使用していました。
 これは**悪い**アイデアでした。なぜなら、`a`と`b`の正当な値を知っていれば、`b' = a^b^a'`を使用して任意の`a'`の値を証明できるからです。
-この関数を使用すると、`hash(a') ^ hash(b')`が既知の値（ルートに向かう次のブランチ）と等しくなるように`b'`を計算する必要があり、これははるかに困難です。
+この関数では、`hash(a') ^ hash(b')`が既知の値（ルートに向かう途中の次のブランチ）と等しくなるように`b'`を計算する必要がありますが、これははるかに困難です。
 
 ```javascript
 // 特定のブランチが空であり、
@@ -95,16 +93,19 @@ const pairHash = (a, b) => hash(hash(a) ^ hash(b))
 const empty = 0n
 ```
 
-値の数が2の整数乗でない場合は、空のブランチを処理する必要があります。このプログラムでは、プレースホルダーとしてゼロを配置することでこれを行います。
+値の数が2の整数乗でない場合は、空のブランチを処理する必要があります。このプログラムでは、プレースホルダーとしてゼロを配置することでこれを行っています。
 
-![Merkle tree with branches missing](merkle-empty-hash.png)
+![ブランチが欠落しているマークル・ツリー](merkle-empty-hash.png)
 
 ```javascript
-// ハッシュ配列のツリーの1つ上のレベルを計算します。これは、
-// 各ペアのハッシュを順番に取得することで行います
+// ハッシュ配列のツリーを1レベル上に計算する。これは、
+// 順番に各ペアのハッシュを取ることで行う
 const oneLevelUp = (inputArray) => {
   var result = []
-  var inp = [...inputArray] // 入力の上書きを避けるため // 必要に応じて空の値を追加します（すべての葉が // ペアになっている必要があります）
+  var inp = [...inputArray] // 入力の上書きを避けるため
+
+  // 必要に応じて空の値を追加する（すべてのリーフが
+  // ペアになっている必要があるため）
 
   if (inp.length % 2 === 1) inp.push(empty)
 
@@ -115,13 +116,21 @@ const oneLevelUp = (inputArray) => {
 } // oneLevelUp
 ```
 
-この関数は、現在のレイヤーの値のペアをハッシュ化することで、マークル・ツリーを1レベル「登り」ます。これは最も効率的な実装ではないことに注意してください。入力のコピーを避け、ループ内の適切な場所で`hashEmpty`を追加するだけでもよかったのですが、このコードは可読性のために最適化されています。
+この関数は、現在のレイヤーの値のペアをハッシュ化することで、マークル・ツリーを1レベル「登り」ます。これは最も効率的な実装ではないことに注意してください。入力をコピーするのを避け、ループ内の適切な場所で`empty`を追加するだけで済んだかもしれませんが、このコードは可読性のために最適化されています。
 
 ```javascript
 const getMerkleRoot = (inputArray) => {
   var result
 
-  result = [...inputArray] // 値が1つ（つまり // ルート）になるまでツリーを登ります。 // // レイヤーのエントリ数が奇数の場合、 // oneLevelUpのコードは空の値を追加します。したがって、たとえば // 10個の葉がある場合、2番目のレイヤーには5つのブランチ、3番目には3つの // ブランチ、4番目には2つのブランチがあり、ルートは5番目になります
+  result = [...inputArray]
+
+  // 値が1つになるまでツリーを登る。それが
+  // ルートである。
+  //
+  // レイヤーのエントリ数が奇数の場合、
+  // oneLevelUpのコードは空の値を追加する。したがって、たとえば
+  // 10個のリーフがある場合、第2レイヤーには5つのブランチ、
+  // 第3レイヤーには3つのブランチ、第4レイヤーには2つのブランチがあり、ルートは第5レイヤーになる
 
   while (result.length > 1) result = oneLevelUp(result)
 
@@ -140,109 +149,106 @@ const getMerkleRoot = (inputArray) => {
 // 値で構成されます。対称ハッシュ関数を使用するため、
 // 証明を検証するためにアイテムの場所は必要なく、作成するためだけに必要です
 const getMerkleProof = (inputArray, n) => {
-    var result = [], currentLayer = [...inputArray], currentN = n
+    var result = [], currentLayer = [...inputArray], currentN = n
 
-    // 一番上に到達するまで
-    while (currentLayer.length > 1) {
-        // 奇数長のレイヤーはありません
-        if (currentLayer.length % 2)
-            currentLayer.push(empty)
+    // 一番上に到達するまで
+    while (currentLayer.length > 1) {
+        // 奇数長のレイヤーはありません
+        if (currentLayer.length % 2)
+            currentLayer.push(empty)
 
-        result.push(currentN % 2
-               // currentNが奇数の場合、その前の値と一緒に証明に追加します
-            ? currentLayer[currentN-1]
-               // 偶数の場合、その後の値を追加します
-            : currentLayer[currentN+1])
+        result.push(currentN % 2
+               // currentNが奇数の場合、その前の値と一緒に証明に追加します
+            ? currentLayer[currentN-1]
+               // 偶数の場合、その後の値を追加します
+            : currentLayer[currentN+1])
 
 ```
 
 `(v[0],v[1])`、`(v[2],v[3])`などをハッシュ化します。したがって、偶数の値には次の値が必要であり、奇数の値には前の値が必要です。
 
 ```javascript
-        // 次の上のレイヤーに移動します
-        currentN = Math.floor(currentN/2)
-        currentLayer = oneLevelUp(currentLayer)
-    }   // while currentLayer.length > 1
+        // 次の上のレイヤーに移動します
+        currentN = Math.floor(currentN/2)
+        currentLayer = oneLevelUp(currentLayer)
+    } // while currentLayer.length > 1
 
-    return result
-}   // getMerkleProof
+    return result
+} // getMerkleProof
 ```
 
 ### オンチェーンコード {#onchain-code}
 
-最後に、証明をチェックするコードがあります。オンチェーンのコードは[Solidity](https://docs.soliditylang.org/en/v0.8.11/)で書かれています。ガスは比較的高価であるため、ここでは最適化がはるかに重要です。
+最後に、証明をチェックするコードがあります。オンチェーンコードは[Solidity](https://docs.soliditylang.org/en/latest/)で書かれています。ガスは比較的高価であるため、ここでは最適化がはるかに重要です。
 
 ```solidity
 //SPDX-License-Identifier: Public Domain
 pragma solidity ^0.8.0;
-
-import "hardhat/console.sol";
 ```
 
-これは[Hardhat開発環境](https://hardhat.org/)を使用して書きました。これにより、開発中に[Solidityからのコンソール出力](https://hardhat.org/docs/cookbook/debug-logs)を得ることができます。
+私はこれを[Hardhat開発環境](https://hardhat.org/)を使用して書きました。これにより、開発中に[Solidityからのコンソール出力](https://hardhat.org/docs/cookbook/debug-logs)を得ることができます。コントラクト自体はHardhatに依存していないため、任意のSolidityツールチェーンでコンパイルできます。
 
 ```solidity
-
 contract MerkleProof {
-    uint merkleRoot;
+    uint merkleRoot;
 
-    function getRoot() public view returns (uint) {
-      return merkleRoot;
-    }
+    function getRoot() public view returns (uint) {
+      return merkleRoot;
+    }
 
-    // 非常に安全ではありません。本番コードでは、
-    // この関数へのアクセスは厳密に制限される必要があり、おそらく
-    // オーナーに制限されます
-    function setRoot(uint _merkleRoot) external {
-      merkleRoot = _merkleRoot;
-    }   // setRoot
+    // 非常に安全ではない。本番環境のコードでは、
+    // この関数へのアクセスは厳密に制限されなければならず、おそらく
+    // オーナーに限定されるべきである
+    function setRoot(uint _merkleRoot) external {
+      merkleRoot = _merkleRoot;
+    }   // setRoot
 ```
 
-マークル・ルートのsetおよびget関数です。本番システムで誰でもマークル・ルートを更新できるようにするのは、_極めて悪いアイデア_です。ここではサンプルコードをシンプルにするために行っています。**データの完全性が実際に重要となるシステムでは行わないでください**。
+マークル・ルートのset関数とget関数です。本番システムで誰でもマークル・ルートを更新できるようにするのは_極めて悪いアイデア_です。ここではサンプルコードの簡略化のために行っています。**データの完全性が実際に重要なシステムでは行わないでください**。
 
 ```solidity
-    function hash(uint _a) internal pure returns(uint) {
-      return uint(keccak256(abi.encode(_a)));
-    }
+    function hash(uint _a) internal pure returns(uint) {
+      return uint(keccak256(abi.encode(_a)));
+    }
 
-    function pairHash(uint _a, uint _b) internal pure returns(uint) {
-      return hash(hash(_a) ^ hash(_b));
-    }
+    function pairHash(uint _a, uint _b) internal pure returns(uint) {
+      return hash(hash(_a) ^ hash(_b));
+    }
 ```
 
 この関数はペアハッシュを生成します。これは、`hash`と`pairHash`のJavaScriptコードをSolidityに翻訳しただけのものです。
 
-**注：** これも可読性のための最適化のケースです。[関数定義](https://www.tutorialspoint.com/solidity/solidity_cryptographic_functions.htm)に基づくと、データを[`bytes32`](https://docs.soliditylang.org/en/v0.5.3/types.html#fixed-size-byte-arrays)値として保存し、変換を避けることができるかもしれません。
+**注：** これも可読性のための最適化の例です。[関数定義](https://docs.soliditylang.org/en/latest/units-and-global-variables.html#mathematical-and-cryptographic-functions)に基づくと、データを[`bytes32`](https://docs.soliditylang.org/en/latest/types.html#fixed-size-byte-arrays)値として保存し、変換を避けることができるかもしれません。
 
 ```solidity
-    // マークル証明を検証する
-    function verifyProof(uint _value, uint[] calldata _proof)
-        public view returns (bool) {
-      uint temp = _value;
-      uint i;
+    // マークル証明を検証する
+    function verifyProof(uint _value, uint[] calldata _proof)
+        public view returns (bool) {
+      uint temp = _value;
+      uint i;
 
-      for(i=0; i<_proof.length; i++) {
-        temp = pairHash(temp, _proof[i]);
-      }
+      for(i=0; i<_proof.length; i++) {
+        temp = pairHash(temp, _proof[i]);
+      }
 
-      return temp == merkleRoot;
-    }
+      return temp == merkleRoot;
+    }
 
-}  // MarkleProof
+}  // MarkleProof
 ```
 
 数学的表記では、マークル証明の検証は次のようになります：`H(proof_n, H(proof_n-1, H(proof_n-2, ... H(proof_1, H(proof_0, value))...)))`。このコードはそれを実装しています。
 
 ## マークル証明とロールアップの相性 {#merkle-proofs-and-rollups}
 
-マークル証明は[ロールアップ](/developers/docs/scaling/#rollups)とは相性が良くありません。その理由は、ロールアップはすべてのトランザクションデータをレイヤー1 (L1) に書き込みますが、処理はレイヤー2 (L2) で行うためです。トランザクションと一緒にマークル証明を送信するコストは、1レイヤーあたり平均638ガスです（現在、コールデータの1バイトはゼロでなければ16ガス、ゼロであれば4ガスかかります）。1024ワードのデータがある場合、マークル証明には10レイヤー、つまり合計6380ガスが必要です。
+マークル証明は[ロールアップ](/developers/docs/scaling/#rollups)とは相性が良くありません。その理由は、ロールアップはすべてのトランザクションデータをL1に書き込みますが、処理はL2で行うためです。マークル証明の各レイヤーは、トランザクションデータに32バイトのハッシュを追加します。1024ワードのデータがある場合、マークル証明には10レイヤー、つまり320バイトが必要です。ハッシュはランダムに見えるため、ロールアップの圧縮ではほとんど縮小されません。
 
-たとえば[オプティミズム](https://public-grafana.optimism.io/d/9hkhMxn7z/public-dashboard?orgId=1&refresh=5m)を見ると、L1ガスの書き込みには約100 Gweiかかり、L2ガスには0.001 Gweiかかります（これは通常価格であり、混雑時には上昇する可能性があります）。したがって、1つのL1ガスのコストで、L2の処理に10万ガスを費やすことができます。ストレージを上書きしないと仮定すると、これは1つのL1ガスの価格でL2のストレージに約5ワードを書き込めることを意味します。1つのマークル証明について、1024ワード全体をストレージに書き込むことができ（トランザクションで提供されるのではなく、最初からオンチェーンで計算できると仮定して）、それでもガスの大部分が残ります。
+2024年3月に[EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)（[プロト・ダンクシャーディング](/roadmap/danksharding/)）が稼働して以来、ロールアップはトランザクションデータをブロブとしてL1に投稿します。ブロブには独自の料金市場があり、コールデータよりもはるかに安価です。それでも、L1へのデータの投稿は通常、ロールアップトランザクションのコストの主要部分を占めますが、L2の処理とストレージは安価です。これは、ロールアップでは、それを使用するすべてのトランザクションでマークル証明を送信するよりも、単にデータをL2ストレージに書き込む方が安価であることが多いことを意味します（トランザクションで提供されるのではなく、最初からオンチェーンで計算できると仮定した場合）。正確なトレードオフは、ブロブスペースとL2ガスの現在の価格に依存します。これらは[ETHBEAT](https://ethbeat.org/layer2s/costs)などのサイトで比較できます。
 
 ## 結論 {#conclusion}
 
-現実には、マークル・ツリーを自分で実装することは決してないかもしれません。使用できるよく知られた監査済みのライブラリがあり、一般的に言って、暗号技術のプリミティブを自分で実装しないのが最善です。しかし、これでマークル証明についてより深く理解し、いつ使用する価値があるかを判断できるようになることを願っています。
+実際のところ、マークル・ツリーを自分で実装することは決してないかもしれません。OpenZeppelinの[`MerkleProof`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#MerkleProof)コントラクトやそのコンパニオンJavaScriptライブラリ[`@openzeppelin/merkle-tree`](https://github.com/OpenZeppelin/merkle-tree)など、よく知られ監査済みのライブラリを使用できます。一般的に言って、暗号プリミティブを自分で実装しないのが最善です。しかし、これでマークル証明をよりよく理解し、いつ使用する価値があるかを判断できるようになれば幸いです。
 
-マークル証明は_完全性_を保持しますが、_可用性_は保持しないことに注意してください。データストレージがアクセスを許可しないと決定し、アクセスするためのマークル・ツリーを構築することもできない場合、他の誰もあなたの資産を奪うことができないと知っていても、それは小さな慰めにすぎません。したがって、マークル・ツリーはIPFSなどの何らかの分散型ストレージと一緒に使用するのが最適です。
+マークル証明は_完全性_を保持しますが、_可用性_は保持しないことに注意してください。データストレージがアクセスを拒否し、アクセスするためのマークル・ツリーを構築することもできない場合、他の誰もあなたの資産を奪うことができないと知っていても、何の慰めにもなりません。したがって、マークル・ツリーはIPFSなどの何らかの分散型ストレージと一緒に使用するのが最適です。
 
 [私の他の作品はこちらをご覧ください](https://cryptodocguy.pro/)。

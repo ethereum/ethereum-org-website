@@ -33,6 +33,9 @@
  *   |   +-- title attr  (leaf, hashed -- translatable)
  *   |   +-- className   (inert -- verified against English)
  *   |   +-- children    (leaf, hashed -- translatable)
+ *   +-- Image (wrapper; self-closing when alt is empty)
+ *   |   +-- src + title (inert)
+ *   |   +-- alt text    (leaf, hashed -- translatable)
  *   +-- Link (wrapper)
  *       +-- href        (inert -- verified against English)
  *       +-- link text   (leaf, hashed -- translatable)
@@ -43,7 +46,10 @@ import { createHash } from "crypto"
 import {
   ATTRIBUTE_RE,
   FENCED_BLOCK_RE,
+  fenceLanguage,
+  IMAGE_RE,
   isTranslatableValue,
+  PROSE_FENCE_TAGS,
   TRANSLATABLE_ATTRIBUTES,
   type TranslatableAttribute,
 } from "../shared-patterns"
@@ -230,6 +236,14 @@ function imageTag(hash: string): string {
   return `<HTML-PLACEHOLDER-IMAGE-${hash} />`
 }
 
+function imageOpenTag(hash: string): string {
+  return `<HTML-PLACEHOLDER-IMAGE-${hash}>`
+}
+
+function imageCloseTag(hash: string): string {
+  return `</HTML-PLACEHOLDER-IMAGE-${hash}>`
+}
+
 function htmlTagOpenTag(hash: string, selfClosing = false): string {
   return selfClosing
     ? `<HTML-PLACEHOLDER-HTMLTAG-${hash} />`
@@ -252,9 +266,6 @@ function linkCloseTag(hash: string): string {
 // Pass 1: Fenced code blocks
 // ---------------------------------------------------------------------------
 
-/** Language tags that indicate prose content, not executable code */
-const PROSE_FENCE_TAGS = new Set(["md", "markdown", "mdx", "text", "txt", ""])
-
 function extractCodeFences(
   markdown: string,
   tree: ContentNode[],
@@ -268,7 +279,7 @@ function extractCodeFences(
       const codeContent = groups[3] ?? ""
 
       const hash = shortHash(fullMatch)
-      const language = langTag.toLowerCase().split(/\s+/)[0] || ""
+      const language = fenceLanguage(langTag)
 
       // Markdown/text fences contain prose, not code.
       // Treat the body as translatable content (like component children).
@@ -563,11 +574,9 @@ function extractHtmlTags(
 
         extractions.set(`HTMLTAG:${hash}`, fullMatch)
 
-        // Wrapper style: text stays visible for Gemini, tags become placeholders
-        if (children.trim()) {
-          return `${open}${children}${close}`
-        }
-        return open
+        // Wrapper style: text stays visible for Gemini, tags become placeholders.
+        // Always emit the close token: reconstruction needs the pair.
+        return `${open}${children}${close}`
       }
     )
   } // end while loop for nested tags
@@ -647,11 +656,10 @@ function extractInlineCode(
 // ---------------------------------------------------------------------------
 
 /**
- * Matches markdown images: ![alt text](path "optional title")
- * Alt text is translatable; path and title are inert.
+ * Images with alt text become wrappers, so the model translates the alt in
+ * context while src and title stay out of its reach. An empty alt has
+ * nothing to translate and stays a self-closing placeholder.
  */
-const IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/g
-
 function extractImages(
   markdown: string,
   tree: ContentNode[],
@@ -661,31 +669,40 @@ function extractImages(
     IMAGE_RE,
     (fullMatch: string, altText: string, pathAndTitle: string) => {
       const hash = shortHash(fullMatch)
-      const placeholder = imageTag(hash)
 
-      const children: ContentNode[] = []
-
-      // Alt text is a translatable leaf
-      if (altText.trim()) {
-        children.push({
-          type: "image-alt",
-          translatable: true,
-          content: altText,
-          hash: leafHash(altText),
+      if (!altText.trim()) {
+        const placeholder = imageTag(hash)
+        tree.push({
+          type: "image",
+          translatable: false,
+          content: fullMatch,
+          placeholder,
+          children: [],
+          meta: { path: pathAndTitle },
         })
+        extractions.set(placeholder, fullMatch)
+        return placeholder
       }
 
+      const open = imageOpenTag(hash)
+      const close = imageCloseTag(hash)
       tree.push({
         type: "image",
         translatable: false,
         content: fullMatch,
-        placeholder,
-        children,
+        placeholder: `${open}...${close}`,
+        children: [
+          {
+            type: "image-alt",
+            translatable: true,
+            content: altText,
+            hash: leafHash(altText),
+          },
+        ],
         meta: { path: pathAndTitle },
       })
-
-      extractions.set(placeholder, fullMatch)
-      return placeholder
+      extractions.set(`IMAGE:${hash}`, fullMatch)
+      return `${open}${altText}${close}`
     }
   )
 }
@@ -783,16 +800,16 @@ function normalizeWhitespace(markdown: string): string {
 /**
  * Strip all HTML-PLACEHOLDER tags from text before hashing.
  *
- * Block placeholders (CODEBLOCK, CODE, COMPONENT, IMAGE) are removed
- * entirely. Wrapper placeholders (LINK) have their tags removed but
- * inner text preserved.
+ * Block placeholders (CODEBLOCK, CODE, COMPONENT, alt-less IMAGE) are
+ * removed entirely. Wrapper placeholders (LINK, IMAGE) have their tags
+ * removed but inner text preserved.
  *
  * This ensures the prose hash depends ONLY on translatable text,
  * not on the content-addressed hashes embedded in placeholder tags.
  */
 const BLOCK_PLACEHOLDER_RE = /<HTML-PLACEHOLDER-(?:CODE|IMAGE)-[a-f0-9]+ \/>/g
 const WRAPPER_TAG_RE =
-  /<\/?HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|HTMLTAG|COMPONENT)-[a-f0-9]+(?:\s\/)?>/g
+  /<\/?HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|IMAGE|HTMLTAG|COMPONENT)-[a-f0-9]+(?:\s\/)?>/g
 
 function stripPlaceholderTags(text: string): string {
   return text.replace(BLOCK_PLACEHOLDER_RE, "").replace(WRAPPER_TAG_RE, "")
@@ -810,7 +827,7 @@ function stripPlaceholderTags(text: string): string {
  *   2. JSX components (PascalCase) -> placeholders (translatable attrs as leaves)
  *   3. Embedded HTML tags (lowercase) -> wrapper placeholders (attrs as inert)
  *   4. Inline code -> placeholders
- *   5. Images -> placeholders (alt text extracted as leaf)
+ *   5. Images -> wrapper placeholders (alt stays, src in metadata)
  *   6. Links -> wrapper placeholders (text stays, URL in metadata)
  *   7. Heading anchor IDs -> stripped
  *   8. Whitespace -> normalized

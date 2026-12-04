@@ -1,6 +1,6 @@
 ---
 title: Dane i analityka
-description: "Jak uzyskać analitykę i dane onchain do wykorzystania w twoich zdecentralizowanych aplikacjach (dapp)"
+description: "Jak uzyskać dane onchain dla dappa: indeksatory, podgrafy, eksploratory bloków, platformy analityczne SQL i API do odpytywania i analizowania danych Ethereum."
 lang: pl
 ---
 
@@ -32,6 +32,8 @@ Dzięki The Graph deweloperzy mogą korzystać z:
 - Zapytań GraphQL: Zapewnia potężny interfejs GraphQL do odpytywania zindeksowanych danych, co sprawia, że pobieranie danych jest niezwykle proste
 - Dostosowywania: Zdefiniuj własną logikę przekształcania i przechowywania danych z blockchaina oraz ponownie wykorzystuj podgrafy opublikowane przez innych deweloperów w sieci The Graph
 
+The Graph obsługuje również [Substreams](https://docs.substreams.dev/), które przesyłają strumieniowo pełne bloki z [Firehose](https://firehose.streamingfast.io/) i indeksują je za pomocą równoległych modułów Rust. Hostowane punkty końcowe udostępniają [StreamingFast](https://streamingfast.io/) i [Pinax](https://pinax.network/).
+
 Postępuj zgodnie z tym [przewodnikiem szybkiego startu](https://thegraph.com/docs/en/quick-start/), aby utworzyć, wdrożyć i odpytać podgraf w ciągu 5 minut.
 
 ## Różnorodność klientów {#client-diversity}
@@ -61,7 +63,7 @@ Aby rozpocząć, odwiedź [przewodnik szybkiego startu dla Ethereum](https://aca
 Aby rozpocząć, odwiedź [dokumentację](https://docs.codex.io), wypróbuj [Eksplorator](https://docs.codex.io/explore) lub zarejestruj się w [panelu nawigacyjnym](https://dashboard.codex.io/signup).
 
 
-## Mobula
+## Mobula {#mobula}
 
 [Mobula](https://mobula.io/) to wysokowydajne API danych krypto, dostarczające w czasie rzeczywistym i historyczne dane rynkowe, metadane tokenów, zawartość portfeli oraz analitykę onchain w ponad 90 blockchainach. Deweloperzy mogą uzyskać dostęp do punktów końcowych REST i GraphQL dla cen tokenów, kapitalizacji rynkowych, wolumenów obrotu, danych o płynności i sald portfeli w wielu łańcuchach bez konieczności uruchamiania własnej infrastruktury. Mobula oferuje zarówno darmowe (100 tys. żądań/miesiąc), jak i płatne plany dla aplikacji produkcyjnych.
 
@@ -71,7 +73,7 @@ Aby rozpocząć, odwiedź [dokumentację](https://docs.mobula.io), zapoznaj się
 EVM Query Language (EQL) to język podobny do SQL, zaprojektowany do odpytywania łańcuchów EVM (Ethereum Virtual Machine). Ostatecznym celem EQL jest obsługa złożonych zapytań relacyjnych na obywatelach pierwszej kategorii łańcucha EVM (blokach, kontach i transakcjach), zapewniając jednocześnie deweloperom i badaczom ergonomiczną składnię do codziennego użytku. Dzięki EQL deweloperzy mogą pobierać dane z blockchaina przy użyciu znanej składni podobnej do SQL i wyeliminować potrzebę stosowania złożonego, powtarzalnego kodu. EQL obsługuje standardowe żądania danych z blockchaina (np. pobieranie nonce i salda konta w Ethereum lub pobieranie bieżącego rozmiaru bloku i znacznika czasu) i stale dodaje obsługę bardziej złożonych żądań i zestawów funkcji.
 
 
-## Envio
+## Envio {#envio}
 
 [Envio](https://envio.dev/) to framework indeksujący, który przekształca zdarzenia onchain w API GraphQL z możliwością odpytywania. Obsługuje Ethereum i każdy łańcuch kompatybilny z EVM. Deweloperzy piszą procedury obsługi zdarzeń w języku TypeScript, JavaScript lub ReScript, aby serwować dane w czasie rzeczywistym i historyczne, z obsługą reorganizacji łańcucha, indeksowaniem w wielu łańcuchach oraz zarządzanym hostingiem w Envio Cloud lub samodzielnym hostingiem.
 
@@ -80,7 +82,7 @@ Aby rozpocząć, postępuj zgodnie z [przewodnikiem szybkiego startu HyperIndex]
 
 - [Eksploracja danych krypto I: Architektury przepływu danych](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Przegląd sieci Graph](https://thegraph.com/docs/en/about/)
-- [Środowisko testowe zapytań Graph](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Eksplorator Graph](https://thegraph.com/explorer)
 - [Przykłady kodu API w Etherscan](https://etherscan.io/apis#contracts)
 - [Dokumentacja API w Blockscout](https://docs.blockscout.com/devs/apis)
 - [Eksplorator Beacon Chain Beaconcha.in](https://beaconcha.in)

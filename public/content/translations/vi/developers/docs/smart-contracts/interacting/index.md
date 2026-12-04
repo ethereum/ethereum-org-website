@@ -1,6 +1,6 @@
 ---
-title: Tương tác với hợp đồng thông minh
-description: Tìm hiểu cách đọc và ghi vào các hợp đồng thông minh đã được triển khai trên Ethereum.
+title: "Tương tác với hợp đồng thông minh"
+description: "Tìm hiểu cách đọc và ghi vào các hợp đồng thông minh đã được triển khai trên Ethereum."
 lang: vi
 ---
 
@@ -82,7 +82,7 @@ Các nhà phát triển thường sử dụng một Thư viện JavaScript/TypeS
 
 - **[ethers.js](https://docs.ethers.org/)** - Cũng hoạt động trong Node.js cho các tập lệnh phía máy chủ và bot
 - **[Web3.py](https://web3py.readthedocs.io/)** - Thư viện Python để tương tác với Ethereum
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Thư viện Go chính thức từ đội ngũ Geth
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Thư viện Go chính thức từ đội ngũ Geth
 
 ### Ví dụ: đọc số dư token bằng Viem {#example-viem}
 
@@ -169,9 +169,8 @@ Trong một ứng dụng phi tập trung (dapp), ví của người dùng (như 
 
 [Các thư viện ví và công cụ kết nối](/developers/docs/apis/javascript/) trừu tượng hóa điều này để bạn có thể tập trung vào việc xây dựng logic ứng dụng của mình.
 
-## Các hướng dẫn liên quan {#related-tutorials}
+## Hướng dẫn liên quan {#related-tutorials}
 
-- [Gọi một hợp đồng thông minh từ JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [Gửi giao dịch bằng Web3.js và Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [Cách xem NFT trong ví của bạn](/developers/tutorials/how-to-view-nft-in-metamask/)
 
@@ -180,7 +179,7 @@ Trong một ứng dụng phi tập trung (dapp), ví của người dùng (như 
 - [Tài liệu Viem: Đọc và ghi vào hợp đồng](https://viem.sh/docs/contract/readContract)
 - [Tài liệu ethers.js: Hợp đồng](https://docs.ethers.org/v6/api/contract/)
 - [Đặc tả ABI của Solidity](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABI là gì? - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [ABI của hợp đồng thông minh hoạt động như thế nào? - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## Các chủ đề liên quan {#related-topics}
 

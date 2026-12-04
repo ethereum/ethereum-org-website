@@ -8,7 +8,7 @@ The per-file pipeline is a deterministic pure function from English changes to a
 - **english-B**: current English content on disk
 - **locale-A**: existing translation on disk, corresponding to english-A
 - **source manifest** (`.manifests/{destPath}/source.json`): Merkle tree of english-A's content, including `sourceCommitSha`
-- **translation manifest** (`.manifests/{destPath}/translation.json`): Merkle tree mirroring the English tree structure but with per-section locale hashes + structural element mapping
+- **translation manifest** (`.manifests/{destPath}/translation.json`): the `englishManifestHash` it was translated against, the placeholder order/values Gemini returned, and per-section status (no locale hashes)
 
 ## Output
 
@@ -35,10 +35,12 @@ Key rule: a section with `translatableDrift` goes ENTIRELY to llm-required. The 
 
 Section-depth deduplication: `diff()` propagates hash changes up the tree, so an h3 change flags h2 and h1 ancestors as `translatableDrift`. Routing must pick only the **deepest** (leaf) section per change. A parent section flagged only because a child changed must NOT be re-translated.
 
-Frontmatter fields are classified independently per field:
+Frontmatter fields are classified independently per field, by `TRANSLATABLE_ATTRIBUTES` (`lib/shared-patterns.ts`, the single list the manifest and the router share):
 
-- `description`, `title`, `alt`, `summaryPoints`, `tags` → translatable
-- `image`, `lang`, `template`, `published` → inert
+- `description`, `title`, `alt`, `summaryPoints`, `tags` → translatable; routed to the LLM as `frontmatter:<key>` pseudo-sections (a sequence travels as one item per line)
+- everything else (`image`, `lang`, `template`, `published`, `topic`, `breadcrumb`, ...) → inert; propagated deterministically
+
+Prose before the first heading has no anchor of its own; its root-level element changes collapse into the `_preamble` pseudo-section.
 
 ## Phase 3: Deterministic Propagation
 
@@ -59,7 +61,7 @@ Inert replacement is precise, not naive find/replace:
 
 JSON: walk the parsed object to the target key, apply targeted replacement within the value string (hrefs, ICU variables, HTML attributes), `JSON.stringify` with 2-space indent.
 
-Frontmatter (markdown): YAML scope. For inert fields, replace the value portion only, preserving key and YAML formatting.
+Frontmatter (markdown): every edit goes through the `yaml` Document API (`lib/llm/frontmatter.ts`), mutating nodes in place so quoting, block vs flow sequences, and comments survive. Sequence items are matched by old value before index, so a locale list that drifted out of step with English is not edited at the wrong position. Item additions and removals and whole-field additions and removals are applied here too. If the locale's frontmatter is not valid YAML, it is left untouched.
 
 ## Phase 4: LLM Translation
 
@@ -70,11 +72,23 @@ For each llm-required section:
 3. Send to Gemini with instructions: translate only this section, preserve markdown/components/links/code, do NOT translate code bodies / URLs / heading IDs
 4. Receive translated section
 
+Code fences never reach the model on either path. The full path replaces each with an opaque `<HTML-PLACEHOLDER-CODEBLOCK-* />` and restores the English fence verbatim (`content-normalizer.ts`); the incremental path lifts them out per section into `IncrementalPlan.codeBlocks` and restores them into the model's reply (`extractCodeFencesOnly` / `restoreCodeBlocksStrict`). The single exception is a **prose-tagged** fence -- ` ```text `, `txt`, `md`, `markdown`, `mdx`, listed in `PROSE_FENCE_TAGS` in `lib/shared-patterns.ts` -- whose body IS translated. An untagged fence counts as code: it used to count as prose, which is how German words landed inside a reproduced `clef` console transcript. If a fence holds prose that should be translated, tag it ` ```text ` in the English source; nothing else makes it translatable. A reply that dropped or duplicated a `<!-- CODE_BLOCK_n -->` placeholder is re-sent with a note (up to 3 attempts, keeping the reply that lost the least); only when every reply lost one does the task fail (classified `parse`, so it quarantines on the second strike) rather than commit a file with the fence missing. Inline code is lifted the same way on the incremental path (`liftInlineCode`, numbered `<HTML-PLACEHOLDER-CODE-n />` tags) and checked by `sectionCodeLoss`; lost inline code alone never fails a file (known-patterns #110).
+
+Markdown image alt text is translated on both paths; the src and title never reach the model. The full path wraps the alt (`<HTML-PLACEHOLDER-IMAGE-hash>alt</...>`, like a link), the incremental path lifts each image after inline code into a numbered wrapper and restores it before inline code (`liftSectionProse` / `restoreSectionProse`, `IncrementalPlan.images`). Inside a prose fence (```` ```md ````) the paths differ, as they do for inline code: the full path wraps the alt, the incremental path sends the image raw. Both rebuild through `rebuildImage` (`lib/shared-patterns.ts`): src and title byte-for-byte from English, newlines collapsed, unescaped brackets, braces and any `<` that does not start a balanced tag pair, a self-closing tag or a placeholder escaped (backslash runs counted; so `a<b`, an unclosed `<br>` or `<https://x.org>` become literal text while the RTL `<span dir="ltr">...</span>` passes; inline code and the inside of kept tags are untouched), a dangling trailing backslash dropped, an emptied alt falls back to English. Images are paired by src, not position, when the gate checks alts. An image with an empty alt stays a self-closing `<HTML-PLACEHOLDER-IMAGE-* />`. An incremental reply whose images differ from English by src (dropped, repeated or invented; a raw `![alt](src)` with the right src and an alt counts as kept) or that empties an alt English gives is re-sent and ranks with a lost fence marker. The gate fails such a loss in a full translation, and in an incremental one unless the locale it replaces already had the same finding; in that case a loss every retry kept ships with only the retry warning; `verify-structure` fails a changed src or title (`img-src`) and an alt English has but the translation emptied (`img-alt-empty`). HTML `<img alt>` is not covered, nor is an alt with unescaped nested brackets, which neither path nor the gate parses (known instance: `![The change in Storage[6]](storage6.png)` in `developers/tutorials/reverse-engineering-a-contract/index.md`). Alt text in sections whose English never moves stays as it is (known-patterns #119) until a `mode: alt_backfill` run, described below.
+
+### Alt backfill (`mode: alt_backfill`)
+
+A separate mode, not a phase of the per-file pipeline (`lib/llm/alt-backfill.ts`). For each markdown file+locale whose `source.json` matches current English, it pairs English and locale images by src (in order per src, outside frontmatter, fences, HTML comments and inline code; CRLF files are matched on an LF view and edited in place) and collects the alts the locale left byte-identical to English that read as words (`isProseAlt`, the predicate behind the `img-alt-untranslated` warning: three letters and more than one word, so bare names and acronyms stay). One `callGeminiRaw` call per pair (`label: "alt-backfill"`, so the run fuse applies) sends those alts, inline code lifted to numbered tags, each with up to 400 characters of the translated paragraph around its image (the paragraph before it when the image stands alone) and the glossary terms the alts use (`buildAltPrompt`, reusing `IMAGE_ALT_RULE`). Replies are applied through `rebuildImage` with src and title taken from the locale file; a reply that lost or invented inline code or kept a placeholder is dropped. The result goes through `runGates` in incremental mode with the locale as baseline; a prompt over `MAX_PROMPT_BYTES` (refused before the call, as `estimate.ts` marks it), an unparsable reply, a reply that applied nothing while missing, emptying or breaking an alt, or a gate failure throws (with at least one alt applied the pair ships and its detail names the missing ones, e.g. "9/10 alts (1 missing)"; those stay English for the next run); when the gate fails with several alts applied, each is gated on its own and the ones that pass ship if the gate then passes. A throw leaves the file unchanged and lists the pair as failed in the results table and PR body (never quarantined); a run with failures and no file or manifest written aborts. A reply that keeps every alt in English (names such as "ethereum.org POAP") is a skip, and the next run sends those alts again. The sanitizer does not run: it works on whole files and would rewrite text outside the alts, and its alt-relevant fixes (RTL spans, brand forms) are either already in the locale file or covered by the prompt; `rebuildImage` and the MDX gate keep a bad alt from shipping. No manifest is written, and the mode neither reads nor writes the quarantine (`modeTracksQuarantine` / `failureClass` in `lib/quarantine.ts`). `ESTIMATE_MODE=alt_backfill` (workflow `mode: estimate_alt_backfill`) calls the same `planAltBackfill` main.ts sends from and prices its prompts.
+
+Comments inside those fences are still translated, on both paths, in a small call of their own (`buildCommentPrompt`; `translateFenceComments` for incremental, Step 9 of `translateNormalizedMarkdown` for full). Without it, retranslating a section would silently revert its comments to English. The call is non-fatal -- an English comment is a blemish, a failed task costs the whole file -- and the planner renders the real prompt into `commentPromptBytes` so the projection covers it. Tool directives (`// SPDX-License-Identifier: MIT`, `solhint-disable`, `eslint-disable`, `@ts-ignore`, `#!`, `# noqa`; `DIRECTIVE_COMMENT_RE` in `lib/shared-patterns.ts`) are not comments to `extractComments`, so no path sends them and `code-fence-content` compares them as code; the sanitizer's `restoreDirectiveComments` restores any that still come back translated. The comment prompt tells the model to keep identifiers, call expressions (`address(0)`), URLs and file names verbatim and to add no glosses; the sanitizer's `restoreFenceCode` puts back code lines that drifted from the English fence and the English text of a comment that gained a pasted glossary note (known-patterns 116-118).
+
+Glossary entries reach every prompt through `relevantGlossary`, which rewrites two kinds: a "long form (ABBR)" entry whose prompt text (frontmatter text values included; paths, URLs and JSON keys excluded) has only the abbreviation is shown as `"ABBR" -> "ABBR"`, and a software, company or tool name (ETHGlossary `termRole` brand-or-project, programming-language or os-platform, from `/style-guide`) whose glossary form is not the English name is shown mapped to itself. Only those two kinds of line carry the "(English form, Latin script; inflect only if the language requires)" suffix; ordinary identity entries (pl `token`, `blockchain`) stay unmarked so they still decline. Only an abbreviation-like trailing parenthetical (short, letters or digits, a capital or `dapp`) splits off, and those of 4 characters or fewer match whole words only. A directive anywhere in a block comment keeps the whole block English. Names containing Ethereum, Ether or Bitcoin and the zh/zh-tw official brand names in `OFFICIAL_NATIVE_NAMES` keep their glossary forms. ETHGlossary notes stay out of the translation value (`FileGlossary.notes`): the full and incremental prompts show a note on its own "Usage note" line under its term, and the comment and JSX-attribute prompts never show one (known-patterns 116).
+
 JSX components in the normalized path are replaced with `<HTML-PLACEHOLDER-COMPONENT-* />` placeholders BEFORE the prompt is built. Translatable attribute values are extracted as separate leaves and handled by Phase 4b. Non-normalized path (JSON files) preserves component tags raw with a "preserve exactly" prompt rule.
 
 New sections: send english-B section content, get fresh translation.
 
-Frontmatter translatable fields: extract new value, send with locale-A context, get translated value.
+Frontmatter translatable fields: the field's text is a `frontmatter:<key>` TRANSLATE section (sequences as one item per line); the model must return the same number of lines as English has items, or the field is rewritten from English so its shape matches. Without an LLM, English stands in, never a silent skip.
 
 ## Phase 4b: JSX Attribute Translation Pass
 
@@ -108,6 +122,10 @@ Splices LLM-translated sections (Phase 4) into the deterministically-updated loc
 
 **Post-assembly invariants** (`findStructuralRegressions`, markdown only): the merged output is compared to english-B on heading count, `{#anchor}` set and href multiset, minus the same comparison for english-A vs locale-A so pre-existing drift isn't counted. Any regression this run introduced discards the merge and falls that file back to `runFullTranslation`. This is what makes `auto` safe as the default; `mode=full` is the fallback, not the routine choice.
 
+## Phase 5b: Sanitize and gate
+
+The task sanitizes its own output (`runSanitizer` on the single file) and then runs the pre-commit gates (`lib/gates.ts`): `verify-structure` error checks, an MDX compile with the site's parser setup, nested JSON key parity. Incremental output must introduce no new structural errors relative to the locale it replaces; full output must be clean. A failing gate throws `GateError`, the task fails, nothing below runs, and the pair is quarantined on its second strike (`references/recovery.md`).
+
 ## Phase 6: Manifest Update
 
 1. Serialize english-B tree as the new source manifest
@@ -125,4 +143,3 @@ Surfaced in `tests/specs/PIPELINE-SPEC.md`; load that doc when you hit one:
 - Duplicate inert values within one section (same URL twice, only one changed): match-by-value is ambiguous. Surrounding paragraph context may be a tiebreaker.
 - Code fence insertion point for added structural fences — needs implementation-level definition relative to other elements.
 - Partial-failure strategy is currently all-or-nothing on manifest stamping. Wasteful on retry; may revisit for per-section stamping later.
-

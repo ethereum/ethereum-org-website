@@ -1,6 +1,6 @@
 ---
-title: 丹克分片
-description: 了解 Proto-Danksharding 和丹克分片（Danksharding）——这两个用于扩展以太坊的连续升级。
+title: "丹克分片"
+description: "了解 Proto-Danksharding 和丹克分片（Danksharding）——这两个用于扩展以太坊的连续升级。"
 lang: zh
 template: roadmap
 summaryPoints:
@@ -10,11 +10,11 @@ summaryPoints:
   - 随后，完整的丹克分片将把验证数据斑点的责任分散到节点子集中，进一步将以太坊扩展到每秒超过 100,000 笔交易。
 ---
 
-**丹克分片（Danksharding）**是[以太坊](/)成为真正可扩展的区块链的方式，但要实现这一目标需要进行几次协议升级。**Proto-Danksharding** 是此过程中的一个中间步骤。两者的目标都是让用户在二层网络 (l2) 上的交易尽可能便宜，并应将以太坊扩展到每秒超过 100,000 笔交易。
+<strong>丹克分片（Danksharding）</strong>是[以太坊](/)成为真正可扩展的区块链的方式，但要实现这一目标需要进行几次协议升级。**Proto-Danksharding** 是此过程中的一个中间步骤。两者的目标都是让用户在二层网络 (L2) 上的交易尽可能便宜，并应将以太坊扩展到每秒超过 100,000 笔交易。
 
 ## 什么是 Proto-Danksharding？ {#what-is-protodanksharding}
 
-Proto-Danksharding，也称为 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)，是[汇总](/layer-2/#rollups)向区块添加更便宜数据的一种方式。这个名字来源于提出该想法的两位研究人员：Protolambda 和 Dankrad Feist。过去，由于汇总将其交易发布在 `CALLDATA` 中，它们在降低用户交易成本方面受到了限制。
+Proto-Danksharding，也称为 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)，是[汇总](/layer-2/learn/#how-does-layer-2-work)向区块添加更便宜数据的一种方式。这个名字来源于提出该想法的两位研究人员：Protolambda 和 Dankrad Feist。过去，由于汇总将其交易发布在 `CALLDATA` 中，它们在降低用户交易成本方面受到了限制。
 
 这种方式非常昂贵，因为它由所有以太坊节点处理并永远存在于链上，尽管汇总只需要这些数据很短的时间。Proto-Danksharding 引入了可以发送并附加到区块的数据斑点。这些斑点中的数据无法被以太坊虚拟机（EVM）访问，并在固定时间段后自动删除（在撰写本文时设置为 4096 个时段，约 18 天）。这意味着汇总可以以更低的成本发送其数据，并将节省的成本以更便宜的交易形式传递给最终用户。
 
@@ -36,7 +36,7 @@ Proto-Danksharding，也称为 [EIP-4844](https://eips.ethereum.org/EIPS/eip-484
 
 ### 什么是 KZG？ {#what-is-kzg}
 
-KZG 代表 Kate-Zaverucha-Goldberg——这是一种将数据斑点缩减为小型[密码学“承诺”](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html)方案的三位[原作者](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11)的名字。必须验证汇总提交的数据斑点，以确保汇总没有不当行为。这涉及证明者重新执行斑点中的交易，以检查承诺是否有效。这在概念上与执行客户端使用默克尔证明（Merkle proofs）检查一层网络 (l1) 上以太坊交易有效性的方式相同。KZG 是一种将多项式方程拟合到数据的替代证明。承诺在一些秘密数据点上评估多项式。证明者将在数据上拟合相同的多项式，并在相同的值上对其进行评估，检查结果是否相同。这是一种验证数据的方法，它与一些汇总以及最终以太坊协议的其他部分所使用的零知识技术兼容。
+KZG 代表 Kate-Zaverucha-Goldberg——这是一种将数据斑点缩减为小型[密码学“承诺”](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html)方案的三位[原作者](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11)的名字。必须验证汇总提交的数据斑点，以确保汇总没有不当行为。这涉及证明者重新执行斑点中的交易，以检查承诺是否有效。这在概念上与执行客户端使用默克尔证明（Merkle proofs）检查一层网络 (L1) 上以太坊交易有效性的方式相同。KZG 是一种将多项式方程拟合到数据的替代证明。承诺在一些秘密数据点上评估多项式。证明者将在数据上拟合相同的多项式，并在相同的值上对其进行评估，检查结果是否相同。这是一种验证数据的方法，它与一些汇总以及最终以太坊协议的其他部分所使用的零知识技术兼容。
 
 ### 什么是 KZG 仪式？ {#what-is-a-kzg-ceremony}
 

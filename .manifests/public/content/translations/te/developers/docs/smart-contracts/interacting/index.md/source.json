@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/smart-contracts/interacting/index.md",
-  "generatedAt": "2026-07-22T23:25:10.633Z",
-  "rootHash": "071420150073",
+  "generatedAt": "2026-11-27T10:09:56.030Z",
+  "rootHash": "ef64040d4e81",
   "tree": {
-    "contentHash": "a0b85d16a9e2",
-    "anchorHash": "37684efe829d",
+    "contentHash": "76e2258ff42b",
+    "anchorHash": "f2826bdfca14",
     "children": {
       "frontmatter:title": {
         "contentHash": "22a72cebcec0",
@@ -217,7 +217,7 @@
       },
       "tools-and-libraries": {
         "contentHash": "77995bc6896a",
-        "anchorHash": "b2474a215add",
+        "anchorHash": "768a422d7a2f",
         "labelHash": "c4670b75b635",
         "children": {
           "_label": {
@@ -279,7 +279,7 @@
           },
           "backend-libraries": {
             "contentHash": "8f9c9322260e",
-            "anchorHash": "85870d8bc21d",
+            "anchorHash": "1acb669a3d42",
             "labelHash": "6da3e2711b65",
             "children": {
               "_label": {
@@ -308,7 +308,7 @@
               },
               "link:2": {
                 "contentHash": "780ae282ce05",
-                "anchorHash": "7e7237e68846"
+                "anchorHash": "7b6b5b491af2"
               },
               "prose:6": {
                 "contentHash": "66cb71f74c7e",
@@ -482,52 +482,42 @@
         ]
       },
       "related-tutorials": {
-        "contentHash": "3f50e5ee014f",
-        "anchorHash": "743e1cf3aa5b",
+        "contentHash": "2a15cbdb9280",
+        "anchorHash": "861ddad3db6a",
         "labelHash": "7f2933b822cc",
         "children": {
           "_label": {
             "contentHash": "7f2933b822cc",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:3": {
+          "prose:2": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "613479e69683",
-            "anchorHash": "d511688e127f"
+            "contentHash": "3e84954e382a",
+            "anchorHash": "a04fc4065212"
           },
-          "prose:4": {
+          "prose:3": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
-            "contentHash": "3e84954e382a",
-            "anchorHash": "a04fc4065212"
-          },
-          "prose:5": {
-            "contentHash": "3973e022e932",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:2": {
             "contentHash": "9ef1c873dc70",
             "anchorHash": "3766989e5161"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:3",
+          "prose:2",
           "link:0",
-          "prose:4",
-          "link:1",
-          "prose:5",
-          "link:2"
+          "prose:3",
+          "link:1"
         ]
       },
       "further-reading": {
-        "contentHash": "b3ffeb5b8b65",
-        "anchorHash": "485cceb06d4f",
+        "contentHash": "c521bf20de0b",
+        "anchorHash": "d55d7ac48992",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -563,8 +553,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "link:3": {
-            "contentHash": "83008e1f6015",
-            "anchorHash": "469aafba0077"
+            "contentHash": "b6ceb630da2b",
+            "anchorHash": "ae272039cc28"
           }
         },
         "childrenOrder": [
@@ -651,5 +641,5 @@
       "related-topics"
     ]
   },
-  "sourceCommitSha": "5b981c8a5bf1439902c9c764add8642d7f283824"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

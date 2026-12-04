@@ -50,7 +50,7 @@ Spotřeba energie Etherea je velmi nízká, ale nebylo tomu tak vždy. Ethereum 
 
 Od samého začátku Ethereum plánovalo implementovat mechanismus konsensu založený na důkazu podílem, ale učinit tak bez obětování bezpečnosti a decentralizace si vyžádalo roky soustředěného výzkumu a vývoje. Proto byl k nastartování sítě použit mechanismus důkazu prací. Důkaz prací vyžaduje, aby těžaři používali svůj výpočetní hardware k výpočtu hodnoty, přičemž v tomto procesu spotřebovávají energii.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Porovnání spotřeby energie Etherea před a po Merge pomocí Eiffelovy věže (vysoké 330 metrů) vlevo, která symbolizuje vysokou spotřebu energie před Merge, a malé 4 cm vysoké figurky Lego vpravo, která představuje dramatické snížení spotřeby energie po Merge.](energy_consumption_pre_post_merge.png)
 
 CCRI odhaduje, že Merge snížil anualizovanou spotřebu elektřiny Etherea o více než **99,988 %**. Podobně se uhlíková stopa Etherea snížila o přibližně **99,992 %** (z 11 016 000 na 870 tun CO2e). Abychom to uvedli do perspektivy, snížení emisí je jako přechod z výšky Eiffelovy věže na malou plastovou figurku, jak je znázorněno na obrázku výše. V důsledku toho se drasticky snížily ekologické náklady na zabezpečení sítě. Zároveň se má za to, že se bezpečnost sítě zlepšila.
 

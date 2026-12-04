@@ -4,7 +4,7 @@ description: "उत्पन्न देणाऱ्या तिजोऱ्�
 lang: mr
 ---
 
-## परिचय
+## परिचय {#introduction}
 
 ERC-4626 हे उत्पन्न देणाऱ्या तिजोऱ्यांचे (yield-bearing vaults) तांत्रिक मापदंड ऑप्टिमाइझ आणि एकत्रित करण्यासाठी एक मानक आहे. हे टोकनाइज्ड उत्पन्न देणाऱ्या तिजोऱ्यांसाठी एक मानक API प्रदान करते जे एकाच अंतर्निहित ERC-20 टोकनचे शेअर्स दर्शवतात. ERC-4626 हे ERC-20 चा वापर करणाऱ्या टोकनाइज्ड तिजोऱ्यांसाठी एक पर्यायी विस्तार देखील रेखाटते, जे टोकन्स जमा करणे, रक्कम काढणे आणि शिल्लक वाचण्यासाठी मूलभूत कार्यक्षमता प्रदान करते.
 
@@ -53,7 +53,7 @@ function asset() public view returns (address assetTokenAddress)
 function totalAssets() public view returns (uint256)
 ```
 
-हे फंक्शन तिजोरीत असलेल्या अंतर्निहित मालमत्तेची एकूण रक्कम परत करते.
+हे फंक्शन तिजोरीद्वारे व्यवस्थापित केलेल्या अंतर्निहित मालमत्तेची एकूण रक्कम परत करते, ज्यामध्ये तिजोरीने इतरत्र कामाला लावलेल्या कोणत्याही मालमत्तेचा समावेश असतो आणि ती कोणत्याही शुल्कानंतरची असते.
 
 #### convertToShares {#convertoshares}
 
@@ -141,7 +141,7 @@ function previewWithdraw(uint256 assets) public view returns (uint256 shares)
 function withdraw(uint256 assets, address receiver, address owner) public returns (uint256 shares)
 ```
 
-हे फंक्शन `owner` मधून `shares` बर्न करते आणि तिजोरीतून `receiver` ला अचूक `assets` टोकन पाठवते.
+हे फंक्शन `owner` मधून `shares` बर्न करते आणि तिजोरीतून `receiver` ला अचूक `assets` टोकन्स पाठवते.
 
 #### maxRedeem {#maxredeem}
 
@@ -185,7 +185,7 @@ function balanceOf(address owner) public view returns (uint256)
 
 ### इंटरफेसचा नकाशा {#mapoftheinterface}
 
-![Map of the ERC-4626 interface](./map-of-erc-4626.png)
+<VaultInterfaceDiagram />
 
 ### घटना {#events}
 

@@ -1,6 +1,6 @@
 ---
-title: スマート・コントラクトとのやり取り
-description: イーサリアム上にすでにデプロイされているスマート・コントラクトからデータを読み取ったり、データを書き込んだりする方法を学びます。
+title: "スマート・コントラクトとのやり取り"
+description: "イーサリアム上にすでにデプロイされているスマート・コントラクトからデータを読み取ったり、データを書き込んだりする方法を学びます。"
 lang: ja
 ---
 
@@ -82,7 +82,7 @@ ABIはコントラクトの取扱説明書と考えてください。これが�
 
 - **[ethers.js](https://docs.ethers.org/)** - サーバーサイドスクリプトやボット向けにNode.jsでも動作します。
 - **[Web3.py](https://web3py.readthedocs.io/)** - イーサリアムとやり取りするためのPythonライブラリ
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Gethチームによる公式のGoライブラリ
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Gethチームによる公式のGoライブラリ
 
 ### 例：Viemを使用したトークン残高の読み取り {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## 関連チュートリアル {#related-tutorials}
 
-- [JavaScriptからスマート・コントラクトを呼び出す](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [Web3.jsとAlchemyを使用したトランザクションの送信](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [ウォレットでNFTを表示する方法](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## 参考文献 {#further-reading}
 
-- [Viemドキュメント：コントラクトへの読み取りと書き込み](https://viem.sh/docs/contract/readContract)
+- [Viemドキュメント：コントラクトの読み取りと書き込み](https://viem.sh/docs/contract/readContract)
 - [ethers.jsドキュメント：コントラクト](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI仕様](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABIとは何か？ - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [スマート・コントラクトのABIはどのように機能するのか？ - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## 関連トピック {#related-topics}
 

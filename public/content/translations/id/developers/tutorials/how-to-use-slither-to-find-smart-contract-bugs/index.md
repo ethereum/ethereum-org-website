@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Cara menggunakan Slither {#how-to-use-slither}
@@ -22,49 +22,63 @@ Tujuan dari tutorial ini adalah untuk menunjukkan cara menggunakan Slither untuk
 
 ## Instalasi {#installation}
 
-Slither membutuhkan Python >= 3.6. Ini dapat diinstal melalui pip atau menggunakan Docker.
+Slither memerlukan Python 3.10 atau yang lebih baru. Ini dapat diinstal dengan [uv](https://github.com/astral-sh/uv), dengan pip di dalam lingkungan virtual, atau menggunakan Docker.
 
-Slither melalui pip:
+Slither melalui uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
+```
+
+Slither melalui pip, di dalam lingkungan virtual:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
+```
+
+Kecuali proyek Anda menggunakan [kerangka kerja kompilasi yang didukung](https://github.com/crytic/crytic-compile) seperti Foundry atau Hardhat, Slither memerlukan kompiler Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) memungkinkan Anda menginstal dan beralih di antara versi kompiler. Instalasi pip di atas menyertakannya di dalam lingkungan virtual; dengan uv, instal menggunakan `uv tool install solc-select`. Pilih versi yang digunakan kontrak Anda, misalnya:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
 Slither melalui Docker:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
 ```
 
-_Perintah terakhir menjalankan eth-security-toolbox di dalam Docker yang memiliki akses ke direktori Anda saat ini. Anda dapat mengubah file dari host Anda, dan menjalankan alat pada file dari Docker_
+_Perintah terakhir menjalankan [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) di dalam Docker yang memiliki akses ke direktori Anda saat ini. Anda dapat mengubah file dari host Anda, dan menjalankan alat pada file dari Docker_
 
 Di dalam Docker, jalankan:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Citra ini dilengkapi dengan beberapa versi `solc` yang sudah diinstal sebelumnya. Gunakan `solc-select versions` untuk mencantumkannya, dan `solc-select install` serta `solc-select use` seperti yang ditunjukkan di atas untuk mengubah versi.
 
 ### Menjalankan skrip {#running-a-script}
 
 Untuk menjalankan skrip Python dengan Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### Baris perintah {#command-line}
 
-**Baris perintah versus skrip yang ditentukan pengguna.** Slither dilengkapi dengan serangkaian detektor bawaan yang menemukan banyak bug umum. Memanggil Slither dari baris perintah akan menjalankan semua detektor, tidak diperlukan pengetahuan mendetail tentang analisis statis:
+**Baris perintah versus skrip yang ditentukan pengguna.** Slither dilengkapi dengan serangkaian detektor yang telah ditentukan sebelumnya yang menemukan banyak bug umum. Memanggil Slither dari baris perintah akan menjalankan semua detektor, tidak diperlukan pengetahuan mendetail tentang analisis statis:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Selain detektor, Slither memiliki kemampuan tinjauan kode melalui [printer](https://github.com/crytic/slither#printers) dan [alat](https://github.com/crytic/slither#tools)-nya.
-
-Gunakan [crytic.io](https://github.com/crytic) untuk mendapatkan akses ke detektor privat dan integrasi GitHub.
+Selain detektor, Slither memiliki kemampuan tinjauan kode melalui [printer](https://github.com/crytic/slither#printers) dan [alat](https://github.com/crytic/slither#tools) miliknya.
 
 ## Analisis statis {#static-analysis}
 
@@ -86,7 +100,7 @@ Berbeda dengan analisis dinamis, yang menalar tentang satu jalur eksekusi, anali
 
 AST digunakan setiap kali kompiler mengurai kode. Ini mungkin merupakan struktur paling dasar di mana analisis statis dapat dilakukan.
 
-Singkatnya, AST adalah pohon terstruktur di mana, biasanya, setiap daun berisi variabel atau konstanta dan node internal adalah operan atau operasi aliran kontrol. Pertimbangkan kode berikut:
+Singkatnya, AST adalah pohon terstruktur di mana, biasanya, setiap daun (leaf) berisi variabel atau konstanta dan node internal adalah operan atau operasi aliran kontrol. Pertimbangkan kode berikut:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -103,7 +117,7 @@ AST yang sesuai ditunjukkan pada:
 
 Slither menggunakan AST yang diekspor oleh solc.
 
-Meskipun mudah dibangun, AST adalah struktur bersarang. Terkadang, ini bukan yang paling mudah untuk dianalisis. Misalnya, untuk mengidentifikasi operasi yang digunakan oleh ekspresi `a + b <= a`, Anda harus terlebih dahulu menganalisis `<=` dan kemudian `+`. Pendekatan umum adalah menggunakan apa yang disebut pola pengunjung (visitor pattern), yang menavigasi melalui pohon secara rekursif. Slither berisi pengunjung generik di [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Meskipun mudah dibangun, AST adalah struktur bersarang. Terkadang, ini bukan hal yang paling mudah untuk dianalisis. Misalnya, untuk mengidentifikasi operasi yang digunakan oleh ekspresi `a + b <= a`, Anda harus terlebih dahulu menganalisis `<=` dan kemudian `+`. Pendekatan umum adalah menggunakan apa yang disebut pola pengunjung (visitor pattern), yang menavigasi melalui pohon secara rekursif. Slither berisi pengunjung generik di [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
 Kode berikut menggunakan `ExpressionVisitor` untuk mendeteksi apakah ekspresi tersebut berisi penambahan:
 
@@ -112,6 +126,11 @@ from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Harus diatur sebelum super().__init__(), yang mengunjungi ekspresi tersebut
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -171,19 +190,19 @@ Contoh penggunaan ketergantungan data dapat ditemukan di [detektor kesetaraan ke
 
 #### Komputasi titik tetap (Fixed-point) {#fixed-point-computation-2}
 
-Jika analisis Anda menavigasi melalui CFG dan mengikuti tepinya, Anda kemungkinan akan melihat node yang sudah dikunjungi. Misalnya, jika sebuah loop disajikan seperti yang ditunjukkan di bawah ini:
+Jika analisis Anda menavigasi melalui CFG dan mengikuti tepi (edges), Anda kemungkinan akan melihat node yang sudah dikunjungi. Misalnya, jika sebuah loop disajikan seperti yang ditunjukkan di bawah ini:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
 Analisis Anda perlu mengetahui kapan harus berhenti. Ada dua strategi utama di sini: (1) mengulangi setiap node dalam jumlah yang terbatas, (2) menghitung apa yang disebut _fixpoint_. Fixpoint pada dasarnya berarti bahwa menganalisis node ini tidak memberikan informasi yang berarti.
 
-Contoh penggunaan fixpoint dapat ditemukan di detektor reentransi: Slither mengeksplorasi node, dan mencari panggilan eksternal, menulis dan membaca ke penyimpanan. Setelah mencapai fixpoint ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), ia menghentikan eksplorasi, dan menganalisis hasil untuk melihat apakah ada reentransi, melalui pola reentransi yang berbeda ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Contoh penggunaan fixpoint dapat ditemukan di detektor reentransi: Slither mengeksplorasi node, dan mencari panggilan eksternal, penulisan, dan pembacaan ke penyimpanan. Setelah mencapai fixpoint ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), ia menghentikan eksplorasi, dan menganalisis hasil untuk melihat apakah ada reentransi, melalui pola reentransi yang berbeda ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
-Menulis analisis menggunakan komputasi titik tetap yang efisien membutuhkan pemahaman yang baik tentang bagaimana analisis menyebarkan informasinya.
+Menulis analisis menggunakan komputasi fixed-point yang efisien memerlukan pemahaman yang baik tentang bagaimana analisis menyebarkan informasinya.
 
 ### Representasi perantara {#intermediate-representation}
 
@@ -209,7 +228,7 @@ Objek `Slither` memiliki:
 
 - `contracts (list(Contract)`: daftar kontrak
 - `contracts_derived (list(Contract)`: daftar kontrak yang tidak diwarisi oleh kontrak lain (subset dari kontrak)
-- `get_contract_from_name (str)`: Mengembalikan kontrak dari namanya
+- `get_contract_from_name (str)`: Mengembalikan daftar kontrak dengan nama tersebut (gunakan `[0]` untuk yang pertama)
 
 Objek `Contract` memiliki:
 
@@ -220,15 +239,15 @@ Objek `Contract` memiliki:
 - `inheritance (list(Contract))`: Daftar kontrak yang diwariskan
 - `get_function_from_signature (str)`: Mengembalikan Fungsi dari tanda tangannya
 - `get_modifier_from_signature (str)`: Mengembalikan Pengubah (Modifier) dari tanda tangannya
-- `get_state_variable_from_name (str)`: Mengembalikan StateVariable dari namanya
+- `get_state_variable_from_name (str)`: Mengembalikan Variabel State dari namanya
 
 Objek `Function` atau `Modifier` memiliki:
 
 - `name (str)`: Nama fungsi
-- `contract (contract)`: kontrak tempat fungsi dideklarasikan
+- `contract (contract)`: Kontrak tempat fungsi dideklarasikan
 - `nodes (list(Node))`: Daftar node yang menyusun CFG dari fungsi/pengubah
 - `entry_point (Node)`: Titik masuk CFG
 - `variables_read (list(Variable))`: Daftar variabel yang dibaca
 - `variables_written (list(Variable))`: Daftar variabel yang ditulis
-- `state_variables_read (list(StateVariable))`: Daftar variabel state yang dibaca (subset dari variables`read)
-- `state_variables_written (list(StateVariable))`: Daftar variabel state yang ditulis (subset dari variables`written)
+- `state_variables_read (list(StateVariable))`: Daftar variabel state yang dibaca (subset dari `variables_read`)
+- `state_variables_written (list(StateVariable))`: Daftar variabel state yang ditulis (subset dari `variables_written`)

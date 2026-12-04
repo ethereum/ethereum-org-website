@@ -15,20 +15,21 @@ The rule is NOT "never edit locales." It IS "don't hand-propagate English update
 
 - **Allowed:** Fixing a translation error when the English side hasn't moved (review-time corrections, sanitizer follow-ups). The manifest's English-to-locale map stays valid.
 - **Not allowed:** Editing a locale to reflect a new English value (URL change, attribute change, restructured paragraph). The manifest map becomes wrong.
-- **If English-to-locale sync is genuinely urgent** (build-breaking structural change with no pending PR open): make the English edit, then trigger `intl-pipeline.yml` with `stamp_only: true` to refresh manifests without translation. Safe only when no `intl/pending-{base}` branch exists for that base.
+- **If English-to-locale sync is genuinely urgent**: run the pipeline on just that file (`target_path`). `stamp_only: true` is not a sync: it rewrites `source.json` from current English for pairs whose English changed and touches no locale file, so any locale you didn't fix by hand stays stale while its manifest claims it is current. Use it only after hand-fixing every affected locale, with no `intl/pending-{base}` branch open; procedure in `references/non-english-edits.md`.
 
 **Deletions go through English too.** To remove a string — including an orphaned key code no longer references — delete it from the English source only; the pipeline propagates the removal on its next run. Hand-deleting the locale copies is hand-propagation.
 
 ## Top Rules
 
-1. **ETHGlossary is canonical for term translations.** Brand names, people's names, programming languages, OS/platform names, concept terms — all live in ETHGlossary. Don't maintain parallel term banks. The pipeline queries the API via `GLOSSARY_API_URL` (default in `src/scripts/intl-pipeline/config.ts`).
+1. **ETHGlossary is canonical for term translations.** Brand names, people's names, programming languages, OS/platform names, concept terms — all live in ETHGlossary. Don't maintain parallel term banks. The pipeline queries the API via `GLOSSARY_API_URL` (default in `src/scripts/intl-pipeline/config.ts`). One policy override: software, company and tool names whose glossary form is not the English name reach the prompt as keep-Latin, except a short list of official Chinese brand names (`references/ethglossary.md`).
 2. **One translation PR at a time per base branch.** The pipeline commits to `intl/pending-{base}` (e.g., `intl/pending-dev`). Subsequent runs merge `{base}` into pending first, then translate the delta. Parallel translation PRs against the same base will conflict.
 3. **The pipeline only targets `dev` in production.** Hot fixes to `staging` / `master` go out English-only and catch up via prepare-release. Don't translate against `staging` / `master` unless you have a specific reason and use a custom `target_branch`.
 4. **Manifests are inseparable from their locale file.** Each translated file has two manifests, centralized under `.manifests/{destPath}/`: `source.json` and `translation.json`. Delete one, you must regenerate both — easiest via the pipeline in `full` mode for that file+locale. Never hand-edit a manifest.
 5. **The sanitizer runs post-translation, not pre.** Its job is to fix Gemini-introduced artifacts (BiDi mistakes, code-fence drift, brand-name mistranslations). It receives translation outputs, never English source.
 6. **Don't add transliteration data here.** All term/brand/person transliteration policy lives in ETHGlossary's `docs/translation-policy.md` and per-language entries. The intl-pipeline consumes; it does not author.
 7. **Sanitizer fixes must split on code blocks first.** Every text transformation in `intl-sanitizer.ts` MUST start with the code-block split pattern. Modifying code-fence contents breaks Solidity / Python / TypeScript examples in tutorials.
-8. **Pipeline failures are not always pipeline bugs.** A "translation looks wrong" report may be: bad Gemini output (file upstream), missing ETHGlossary term (add there), correct per language-group policy (read translation-policy.md), or an actual pipeline bug. Triage before patching.
+8. **An untagged code fence is code.** Fence bodies never reach the model; only a prose-tagged fence (```` ```text ````, `txt`, `md`, `markdown`, `mdx` -- `PROSE_FENCE_TAGS` in `lib/shared-patterns.ts`) is translatable. To make a fence's prose translatable, tag it ```` ```text ```` in the English source. `code-fence-content` fails any other fence whose body drifts from English, comments excepted.
+9. **Pipeline failures are not always pipeline bugs.** A "translation looks wrong" report may be: bad Gemini output (file upstream), missing ETHGlossary term (add there), correct per language-group policy (read translation-policy.md), or an actual pipeline bug. Triage before patching.
 
 ## Highest-Value Gotchas
 
@@ -52,6 +53,8 @@ The pipeline creates `intl/pending-{base}` on first run, commits translations to
 
 Do NOT rebase, squash, or force-push `intl/pending-{base}`. The pipeline depends on its history.
 
+Before dispatching a run over many files, dry-run it: check out `{base}` with `intl/pending-{base}` merged in (what the run itself starts from) and run `pnpm intl:identity-sweep --pairs`. It merges every pair whose English moved with the model replaced by the planner's own section bodies, then runs the sanitizer and gates, so a failure it lists fails on the real run whatever the model returns. It also lists the pairs that will fall back to full translation, the expensive part of a run, with the reason.
+
 ### SOV-language inline element reordering
 
 For Korean, Urdu, and other SOV (subject-object-verb) languages, inline elements (links, inline code, JSX components) often appear in REVERSE order vs. English. The pipeline's inert-propagation pass matches elements by **value**, not by position. Any logic that assumes positional order will silently corrupt those languages.
@@ -60,36 +63,45 @@ For Korean, Urdu, and other SOV (subject-object-verb) languages, inline elements
 
 JSX attribute values are NOT translated in the main Phase 4 LLM call. Phase 4b is a dedicated pass with an allow-list of translatable attribute names (`title`, `description`, `alt`, `label`, `aria-label`, `placeholder`, etc.) defined in `src/scripts/intl-pipeline/lib/shared-patterns.ts`. Touching attribute translation means touching that pass, not Phase 4.
 
+### The sanitizer runs inside each task, before the gates
+
+Since the gates landed, `runSanitizer` is called per task on that task's own output (`sanitizeAndGate` in `main.ts`), then the gates judge the sanitized bytes, then content and manifest are recorded together. There is no post-squash sanitize commit any more; a sanitizer change is exercised on the next run's tasks, not on a branch sweep.
+
 ### Sanitizer test scope is per-file, never per-language sweep
 
 NEVER run the sanitizer against an entire language. It processes thousands of files and hangs for 30+ minutes. There is no per-file env var — the only env-based scoping is per-language via `TARGET_LANGUAGES` (e.g. `TARGET_LANGUAGES=ja`), which still sweeps that whole language. Scope to specific files programmatically by calling the exported `runSanitizer(filesWithContent)` from `intl-sanitizer.ts` with just the affected file(s). The slash command `/fix-sanitizer-bug` enforces this; if you script around it, preserve the constraint.
 
 ## Quick "Where Do I Look?" Cheatsheet
 
-| I need...                              | Path                                                               |
-| -------------------------------------- | ------------------------------------------------------------------ |
-| Pipeline entry                         | `src/scripts/intl-pipeline/main.ts`                                |
-| Sanitizer                              | `src/scripts/intl-pipeline/intl-sanitizer.ts`                      |
-| Gemini adapter                         | `src/scripts/intl-pipeline/lib/llm/gemini.ts`                      |
-| OpenRouter transport                   | `src/scripts/intl-pipeline/lib/llm/openrouter.ts`                  |
-| Adapter registry / provider selection  | `src/scripts/intl-pipeline/lib/llm/adapters.ts`, `constants.ts`    |
-| Spend bounds (budget + run fuse)       | `src/scripts/intl-pipeline/lib/llm/cost-meter.ts`                  |
-| Work planner (shared with estimate)    | `src/scripts/intl-pipeline/lib/llm/plan.ts`                        |
-| Cost estimate, no LLM calls            | `pnpm intl:estimate` (`src/scripts/intl-pipeline/estimate.ts`)     |
-| Prompt builder                         | `src/scripts/intl-pipeline/lib/llm/prompt-builder.ts`              |
-| Content normalizer                     | `src/scripts/intl-pipeline/lib/llm/content-normalizer.ts`          |
-| Shared patterns (JSX attrs allow-list) | `src/scripts/intl-pipeline/lib/shared-patterns.ts`                 |
-| Glossary config                        | `src/scripts/intl-pipeline/config.ts`                              |
-| Workflow file                          | `.github/workflows/intl-pipeline.yml`                              |
-| Per-file pipeline spec (canonical)     | `tests/specs/PIPELINE-SPEC.md`                                     |
-| Concurrency / chunking spec            | `tests/specs/CONCURRENCY-SPEC.md`                                  |
-| Test fixture mutation table            | `tests/specs/SPEC.md`                                              |
-| Sanitizer test suite                   | `tests/unit/intl-pipeline/sanitizer/`                              |
-| Pipeline test suite                    | `tests/unit/intl-pipeline/`                                        |
-| Future-work backlog                    | `src/scripts/intl-pipeline/FUTURE.md`                              |
-| Language config (canonical list)       | `i18n.config.json`                                                 |
-| ETHGlossary repo                       | https://github.com/wackerow/ethglossary                            |
-| ETHGlossary API root                   | https://ethglossary.visual-20-hoists.workers.dev                   |
+| I need...                               | Path                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------- |
+| Pipeline entry                          | `src/scripts/intl-pipeline/main.ts`                                                   |
+| Sanitizer                               | `src/scripts/intl-pipeline/intl-sanitizer.ts`                                         |
+| Gemini adapter                          | `src/scripts/intl-pipeline/lib/llm/gemini.ts`                                         |
+| OpenRouter transport                    | `src/scripts/intl-pipeline/lib/llm/openrouter.ts`                                     |
+| Adapter registry / provider selection   | `src/scripts/intl-pipeline/lib/llm/adapters.ts`, `constants.ts`                       |
+| Spend bounds (budget + run fuse)        | `src/scripts/intl-pipeline/lib/llm/cost-meter.ts`                                     |
+| Pre-commit gates (structure, MDX, JSON) | `src/scripts/intl-pipeline/lib/gates.ts`                                              |
+| Deterministic-failure quarantine        | `src/scripts/intl-pipeline/lib/quarantine.ts`, `.manifests/quarantine.json`           |
+| Work planner (shared with estimate)     | `src/scripts/intl-pipeline/lib/llm/plan.ts`                                           |
+| Cost estimate, no LLM calls             | `pnpm intl:estimate` (`src/scripts/intl-pipeline/estimate.ts`)                        |
+| Alt backfill (`mode: alt_backfill`)     | `src/scripts/intl-pipeline/lib/llm/alt-backfill.ts`                                   |
+| Structural gate, standalone CLI         | `src/scripts/intl-pipeline/verify-structure.ts` (checks in `lib/verify-structure.ts`) |
+| One-off repairs (never run by a run)    | `migrate-manifests.ts`, `repair-anchors.ts` -- see "One-off repair scripts"           |
+| Prompt builder                          | `src/scripts/intl-pipeline/lib/llm/prompt-builder.ts`                                 |
+| Content normalizer                      | `src/scripts/intl-pipeline/lib/llm/content-normalizer.ts`                             |
+| Shared patterns (JSX attrs allow-list)  | `src/scripts/intl-pipeline/lib/shared-patterns.ts`                                    |
+| Glossary config                         | `src/scripts/intl-pipeline/config.ts`                                                 |
+| Workflow file                           | `.github/workflows/intl-pipeline.yml`                                                 |
+| Per-file pipeline spec (canonical)      | `tests/specs/PIPELINE-SPEC.md`                                                        |
+| Concurrency / chunking spec             | `tests/specs/CONCURRENCY-SPEC.md`                                                     |
+| Test fixture mutation table             | `tests/specs/SPEC.md`                                                                 |
+| Sanitizer test suite                    | `tests/unit/intl-pipeline/sanitizer/`                                                 |
+| Pipeline test suite                     | `tests/unit/intl-pipeline/`                                                           |
+| Future-work backlog                     | `src/scripts/intl-pipeline/FUTURE.md`                                                 |
+| Language config (canonical list)        | `i18n.config.json`                                                                    |
+| ETHGlossary repo                        | https://github.com/ethereum/ethglossary                                               |
+| ETHGlossary API root                    | https://glossary.ethereum.org                                                         |
 
 ## When to Load Each Reference
 
@@ -117,6 +129,8 @@ Before opening a PR that touches the pipeline:
 
 - [ ] Sanitizer test suite passes (`npx playwright test --project=unit tests/unit/intl-pipeline/sanitizer/`)
 - [ ] Pipeline test suite passes (`npx playwright test --project=unit tests/unit/intl-pipeline/`)
+- [ ] `pnpm intl:identity-sweep` reports 0 failing pages (normalizer, reconstruction, sanitizer or gate changes: English through the pipeline with an echo model must pass every gate)
+- [ ] `pnpm intl:identity-sweep --pairs` reports 0 failing pairs (incremental merge, routing or gate changes; run with `intl/pending-dev` merged in)
 - [ ] No hand-edits to `public/content/translations/` or `src/intl/{non-en}/` files
 - [ ] No manual changes to manifest files under `.manifests/`
 - [ ] If renaming workflow / config paths, all doc references updated (search for old names)

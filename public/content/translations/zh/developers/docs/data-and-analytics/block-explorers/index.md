@@ -21,12 +21,13 @@ sidebarDepth: 3
 
 ## 服务 {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - 保护隐私的以太坊浏览器。也可用于排序和过滤（内存池）数据。提供西班牙语、法语、意大利语、荷兰语、葡萄牙语、俄语、中文和波斯语版本
+- [Blockchair](https://blockchair.com/ethereum) - 注重隐私的以太坊浏览器。也可用于排序和过滤（内存池）数据。支持西班牙语、法语、意大利语、荷兰语、葡萄牙语、俄语、中文和波斯语
 - [Chainlens](https://www.chainlens.com/)
 - [DexGuru 区块浏览器](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
-- [Etherscan](https://etherscan.io/) - 也提供中文、韩文、俄文和日文版本
-- [Ethplorer](https://ethplorer.io/) - 一个专注于代币的区块浏览器。也提供中文、西班牙文、法文、土耳其文、俄文、韩文和越南文版本
+- [Etherscan](https://etherscan.io/) - 也支持中文、韩文、俄文和日文
+- [Ethplorer](https://ethplorer.io/) - 专注于代币的区块浏览器。也支持中文、西班牙文、法文、土耳其文、俄文、韩文和越南文
+- [Ethscanner](https://ethscanner.io/) - 由 Routescan 提供。向 Verifier Alliance 的开放数据集贡献已验证的合约，并显示跨链交易
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,26 +75,26 @@ sidebarDepth: 3
 
 ### 交易 {#transactions}
 
-区块浏览器已成为人们跟踪其交易进度的常用场所。这是因为你可以获得的详细程度提供了额外的确定性。交易数据包括：
+区块浏览器已成为人们跟踪其交易进度的常用工具。这是因为你可以获得的详细程度提供了额外的确定性。交易数据包括：
 
 **标准数据**
 
 - 交易哈希 - 提交交易时生成的哈希
-- 状态 - 指示交易是待处理、失败还是成功
+- 状态 - 指示交易是处于待处理、失败还是成功状态
 - 区块 - 包含该交易的区块
 - 时间戳 - 交易被包含在验证者提议的区块中的时间
-- 发送方 (From) - 提交交易的账户地址
-- 接收方 (To) - 交易与之交互的接收者或智能合约的地址
-- 转移的代币 - 作为交易一部分转移的代币列表
+- 发送方 - 提交交易的账户地址
+- 接收方 - 交易与之交互的接收方或智能合约的地址
+- 转移的代币 - 作为交易的一部分被转移的代币列表
 - 价值 - 正在转移的 ETH 总价值
-- 交易费 - 支付给验证者以处理交易的金额（通过 Gas 价格\*已用 Gas 计算）
+- 交易费 - 为交易支付的总费用（通过 Gas 价格\*已用 Gas 计算）。基础费用部分被销毁，只有优先费归验证者所有
 
 **高级数据**
 
-- gas 上限 - 此交易可以消耗的最大 gas 单位数
-- 已用 Gas - 交易实际消耗的 gas 单位数
-- Gas 价格 - 每个 gas 单位设置的价格
-- 随机数 - `from` 地址的交易编号（请记住，这是从 0 开始的，因此随机数为 `100` 实际上将是该账户提交的第 101 笔交易）
+- gas 上限 - 此交易可以消耗的最大 Gas 单位数
+- 已用 Gas - 交易实际消耗的 Gas 单位数
+- Gas 价格 - 每个 Gas 单位设定的价格
+- 随机数 - `from` 地址的交易编号（请记住，这是从 0 开始的，因此随机数为 `100` 实际上是该账户提交的第 101 笔交易）
 - 输入数据 - 交易所需的任何额外信息
 
 ### 账户 {#accounts}

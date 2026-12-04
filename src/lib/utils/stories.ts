@@ -29,6 +29,30 @@ const parseDate = (date: string, locale = DEFAULT_LOCALE): string => {
 }
 
 /**
+ * A story's text in `locale`. Prefers the author's verbatim words when the
+ * viewer reads the original language, or (for English submissions) when this
+ * locale has no translation yet -- the verbatim text beats a drift-prone
+ * English intl value. Non-English originals keep `t` as a readable English
+ * fallback.
+ */
+export const storyText = (
+  {
+    storyKey,
+    storyOriginal,
+    originalLocale,
+  }: Pick<StoryData, "storyKey" | "storyOriginal" | "originalLocale">,
+  locale: string,
+  {
+    t,
+    hasTranslation,
+  }: { t: (key: string) => string; hasTranslation: (key: string) => boolean }
+) =>
+  originalLocale === locale ||
+  (originalLocale === DEFAULT_LOCALE && !hasTranslation(storyKey))
+    ? storyOriginal
+    : t(storyKey)
+
+/**
  * Resolve raw story data for rendering: story copy localized via the
  * "community-stories" namespace (English fallback), dates formatted for the
  * locale, and junk spreadsheet fields (region) dropped.
@@ -56,17 +80,13 @@ const resolveStories = async (
       country,
       twitter,
     }) => {
-      // Prefer the author's verbatim words when the viewer reads the original
-      // language, or (for English submissions) when this locale has no
-      // translation yet -- the verbatim text beats a drift-prone English intl
-      // value. Non-English originals keep t() as a readable English fallback.
-      const useOriginal =
-        originalLocale === locale ||
-        (originalLocale === DEFAULT_LOCALE && !hasTranslation(storyKey))
       return {
         storyKey,
         name,
-        story: useOriginal ? storyOriginal : t(storyKey),
+        story: storyText({ storyKey, storyOriginal, originalLocale }, locale, {
+          t,
+          hasTranslation,
+        }),
         storyOriginal: storyOriginal || null,
         twitter: twitter || null,
         country: country || null,

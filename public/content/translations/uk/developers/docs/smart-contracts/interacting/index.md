@@ -1,6 +1,6 @@
 ---
-title: Взаємодія зі смарт-контрактами
-description: Дізнайтеся, як зчитувати та записувати дані у смарт-контракти, які вже розгорнуті в Етеріумі.
+title: "Взаємодія зі смарт-контрактами"
+description: "Дізнайтеся, як зчитувати та записувати дані у смарт-контракти, які вже розгорнуті в Етеріумі."
 lang: uk
 ---
 
@@ -82,7 +82,7 @@ ABI — це JSON-документ, який описує:
 
 - **[Ethers.js](https://docs.ethers.org/)** — також працює в Node.js для серверних скриптів і ботів
 - **[Web3.py](https://web3py.readthedocs.io/)** — бібліотека Python для взаємодії з Етеріумом
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** — офіційна бібліотека Go від команди Geth
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** — офіційна бібліотека Go від команди Geth
 
 ### Приклад: зчитування балансу токенів за допомогою Viem {#example-viem}
 
@@ -171,7 +171,6 @@ const result = await client.simulateContract({
 
 ## Пов'язані посібники {#related-tutorials}
 
-- [Виклик смарт-контракту з JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [Надсилання транзакцій за допомогою Web3.js та Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [Як переглянути свій NFT у гаманці](/developers/tutorials/how-to-view-nft-in-metamask/)
 
@@ -180,7 +179,7 @@ const result = await client.simulateContract({
 - [Документація Viem: Зчитування та запис у контракти](https://viem.sh/docs/contract/readContract)
 - [Документація Ethers.js: Контракти](https://docs.ethers.org/v6/api/contract/)
 - [Специфікація ABI Solidity](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [Що таке ABI? — Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [Як працюють ABI смарт-контрактів? — Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## Пов'язані теми {#related-topics}
 

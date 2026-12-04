@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/data-availability/index.md",
-  "generatedAt": "2026-06-17T21:47:09.266Z",
-  "rootHash": "39838dd08448",
+  "generatedAt": "2026-12-01T04:32:16.760Z",
+  "rootHash": "78f31f2619c6",
   "tree": {
     "contentHash": "59cc927c78d2",
-    "anchorHash": "d30a1c8a87d0",
+    "anchorHash": "8b5a30a4036f",
     "children": {
       "frontmatter:title": {
         "contentHash": "188a992e372f",
@@ -382,7 +382,7 @@
       },
       "further-reading": {
         "contentHash": "a75466af5285",
-        "anchorHash": "9f55ddf0b7c7",
+        "anchorHash": "8430a1ea1941",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -459,7 +459,7 @@
           },
           "link:8": {
             "contentHash": "5187fc0ca27d",
-            "anchorHash": "88ca2eed33b3"
+            "anchorHash": "05eea4bf1596"
           },
           "prose:19": {
             "contentHash": "3973e022e932",
@@ -511,5 +511,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "f26be930391cbd4b6e0fa6c38957c436ace60c17"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

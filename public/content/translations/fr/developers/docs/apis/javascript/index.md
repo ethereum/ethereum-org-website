@@ -237,7 +237,7 @@ ethers.utils.formatEther(balance)
 - [Fonctions utilitaires de Web3.js](https://docs.web3js.org/api/web3-utils)
 - [Fonctions utilitaires d'Ethers](https://docs.ethers.org/v6/api/utils/)
 
-## Bibliothèques disponibles
+## Bibliothèques disponibles {#available-libraries}
 
 **Web3.js -** **_API JavaScript pour Ethereum._**
 
@@ -300,9 +300,7 @@ _Vous connaissez une ressource communautaire qui vous a aidé ? Modifiez cette p
 
 ## Tutoriels connexes {#related-tutorials}
 
-- [Configurer Web3.js pour utiliser la chaîne de blocs Ethereum en JavaScript](/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/) _– Instructions pour configurer Web3.js dans votre projet._
-- [Appeler un contrat intelligent depuis JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/) _– En utilisant le jeton DAI, découvrez comment appeler une fonction de contrat à l'aide de JavaScript._
-- [Envoyer des transactions à l'aide de Web3 et Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Guide étape par étape pour envoyer des transactions depuis le backend._
+- [Envoyer des transactions à l'aide de web3 et Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/) _– Guide étape par étape pour envoyer des transactions depuis le backend._
 
 ## Tutoriels : API JavaScript et WebSockets sur Ethereum {#tutorials}
 

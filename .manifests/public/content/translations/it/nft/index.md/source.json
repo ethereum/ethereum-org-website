@@ -1,22 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/nft/index.md",
-  "generatedAt": "2026-06-30T00:51:12.004Z",
-  "rootHash": "3c3745aa57f9",
+  "generatedAt": "2026-11-27T10:01:37.876Z",
+  "rootHash": "79afbf5f4b93",
   "tree": {
-    "contentHash": "59d0281ccb9c",
-    "anchorHash": "6b219b58b897",
+    "contentHash": "319e9e9aa822",
+    "anchorHash": "3dfe43459aa6",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c07cc794a93",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a5a0fcfa2f7a"
+        "contentHash": "a5a0fcfa2f7a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "0c2d4fd90cdb",
+        "contentHash": "ea94f5cfa124",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -40,8 +40,27 @@
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:summaryPoints": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "9a7ca326f550",
+        "anchorHash": "918e1f78a588",
+        "children": {
+          "0": {
+            "contentHash": "d2af29146b1d",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "5a659524dedf",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "2cfd1dff8cc5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2"
+        ]
       },
       "what-are-nfts": {
         "contentHash": "78c42a33a8b2",
@@ -579,5 +598,5 @@
       "other-resources"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

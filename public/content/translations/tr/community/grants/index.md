@@ -1,6 +1,7 @@
 ---
-title: "Ethereum Vakfı ve topluluk hibe programları"
-description: "Ethereum ekosistemindeki hibe programlarının bir listesi."
+title: Ethereum hibeleri
+metaTitle: "Ethereum Vakfı ve topluluk hibe programları"
+description: "Ethereum ekosistemi genelindeki hibe programlarının bir listesi."
 lang: tr
 ---
 
@@ -8,59 +9,38 @@ Aşağıda listelenen programlar, [Ethereum](/) ekosisteminin başarısını ve 
 
 Bu liste topluluğumuz tarafından derlenmiştir. Eksik veya yanlış bir şey varsa, lütfen bu sayfayı düzenleyin!
 
-<Alert variant="update" className="mt-8">
+<Alert variant="update">
 <Emoji text="🎗️" />
-<div>Kurucular, işinizi hızlandırmak için yardıma mı ihtiyacınız var? [Kurucu Destek sayfasına gidin](/founders/)</div>
+<div>Kurucular, işinizi hızlandırmak için yardıma mı ihtiyacınız var? [Kurucu Destek sayfasına gidin](/organizations/founders/)</div>
 </Alert>
 
 ## Geniş Ethereum ekosistemi {#broad-ethereum-ecosystem}
 
 Bu programlar, geniş bir proje yelpazesine hibeler sunarak geniş Ethereum ekosistemini destekler. Bunlar arasında ölçeklenebilirlik, topluluk oluşturma, güvenlik, gizlilik ve daha fazlası için çözümler bulunur. Bu hibeler herhangi bir Ethereum platformuna özgü değildir ve emin değilseniz başlamak için iyi bir yerdir.
 
-- [EF Ekosistem Destek Programı](https://esp.ethereum.foundation) - _Evrensel araçlar, altyapı, araştırma ve kamusal mallara özel olarak odaklanarak Ethereum'a fayda sağlayan açık kaynaklı projeleri finanse eder_
+- [EF Ekosistem Destek Programı](https://esp.ethereum.foundation) - _Evrensel araçlar, altyapı, araştırma ve kamu mallarına özel olarak odaklanarak Ethereum'a fayda sağlayan açık kaynaklı projeleri fonlar_
 - [ESP Hibe Gezgini](https://esp.ethereum.foundation/funded-projects) - _Ekosistem Destek Programı tarafından desteklenen 1.000'den fazla projenin aranabilir dizini_
-- [Akademik Hibeler](https://esp.ethereum.foundation/academic-grants) - _Ethereum ile ilgili akademik çalışmaları destekleyen hibeler_
+- [Akademik Hibeler](https://esp.ethereum.foundation/academic-grants) - _Ethereum ile ilgili akademik araştırmalar için periyodik hibe turları ve doktora bursları_
 
+## Ekosistem programları {#ecosystem-programs}
 
-## Hibe listesi toplayıcıları ve platformları {#grant-list-aggregators}
+Bu programlar, kendi ekosistemleri içinde geliştirme yapan ekipleri desteklemek için belirli protokoller ve ağlar tarafından yürütülür:
 
-Bu kaynaklar, Ethereum ekosistemindeki çeşitli hibe fırsatlarını derleyip düzenleyerek projenizin ihtiyaçlarına uygun fonlama fırsatlarını keşfetmeyi kolaylaştırır. Belirli fonlama ihtiyaçlarınıza göre en alakalı kaynakları bulmaya başlamanıza yardımcı olmak için bunları kişilere göre düzenledik.
+- [Arbitrum Vakfı programları](https://arbitrum.foundation/grants) - _Arbitrum üzerinde geliştirme yapan ekipler için denetim sübvansiyonları, Gaz sponsorluğu ve altyapı kredileri_
+- [Uniswap Vakfı Hibeleri](https://www.uniswapfoundation.org/build) - _DeFi geliştiricileri için Unichain ve Uniswap v4 hibeleri ve desteği_
 
-### Tüm hibe arayanlar için: Kapsamlı dizinler {#comprehensive-directories}
+## Kamu malları ve etki {#public-goods-and-impact}
 
-Bu genel platformlar, tüm Web3 alanındaki hibelerin geniş bir kapsamını sunar ve fon arayan herkes için faydalı başlangıç noktalarıdır:
+Bu programlar, daha geniş topluluğa, kamu mallarına ve etki girişimlerine fayda sağlayan projeleri fonlamaya odaklanır. Bunlar arasında hibe sağlayıcıların yanı sıra [karesel fonlama](/defi/#quadratic-funding) dahil olmak üzere zincir içi fon tahsis mekanizmalarını kullanan bağış platformları bulunur:
 
-- [Karma Fonlama Haritası](https://gap.karmahq.xyz/funding-map) - Haftalık olarak güncellenen tüm Web3 hibe programlarının dizini
-- [Etherscan Hibe Dizini](https://etherscan.io/directory/Others/Grant) - Ethereum blok gezgini üzerindeki hibelerin derlenmiş listesi
+- [Octant](https://octant.app/home) - _Ortak fayda ile bireysel finansal güçlenmeyi dengeleyen kamu malları fonlama ekosistemi_
+- [Giveth](https://giveth.io/) - _Kamu malları projeleri için karesel fonlama turları yürüten kripto bağış platformu_
 
-### Geliştiriciler ve inşa edenler için {#for-developers-and-builders}
+## Hibe listesi toplayıcıları {#grant-list-aggregators}
 
-- [Hibe Programları Görüntüleyicisi](https://airtable.com/shr86elKgWTSCP4AY) - _Hibe programlarının halka açık Airtable veritabanı_
-- [Web3 Hibeleri Elektronik Tablosu](https://docs.google.com/spreadsheets/d/1c8koZCI-GLnD8MG-eFcXPOBCNu1v8-aXIfwAAvc7AMc/edit#gid=0) - _Web3 hibe fırsatlarının Google elektronik tablosu_
-- [Arbitrum Hibeleri](https://arbitrum.foundation/grants) — Arbitrum DAO ve [Arbitrum Vakfı](https://arbitrum.foundation/)
+Bu dizinler, Ethereum ve daha geniş Web3 alanındaki hibe fırsatlarını derleyerek projenizin ihtiyaçlarına uygun fonları bulmayı kolaylaştırır:
 
-### Merkeziyetsiz finans (DeFi) projeleri ve finansal uygulamalar için {#for-defi-projects}
-
-- [AlphaGrowth Hibeleri](https://alphagrowth.io/crypto-web3-grants-list) - _Kripto ve Web3 hibelerinin kapsamlı listesi_
-- [Uniswap Vakfı Hibeleri](https://www.uniswapfoundation.org/build) - _Unichain ve Uniswap v4 hibeleri ile DeFi geliştiricileri için destek_
-
-### DAO katılımcıları ve yönetişim yenilikçileri için {#for-dao-contributors}
-
-Topluluk odaklı projeler ve yönetişim deneyleri için kaynaklar:
-
-- [DAO Hibeleri](https://docs.google.com/spreadsheets/d/1XHc-p_MHNRdjacc8uOEjtPoWL86olP4GyxAJOFO0zxY/edit#gid=0) - _Hibe sunan organizasyonların Google elektronik tablosu_
-- [MetaGov Veritabanı](https://docs.google.com/spreadsheets/d/1e5g-dlWWsK2DZoZGBgfxyfGNSddLk-V7sLEgfPjEhbA/edit#gid=780420708) - _Kapsamlı Web3 hibeleri haritası_
-
-### Kamusal mallar ve etki {#public-goods-and-impact}
-
-Bu programlar, daha geniş topluluğa, kamusal mallara ve etki girişimlerine fayda sağlayan projeleri finanse etmeye odaklanır. Bunlar arasında hibe sağlayıcıların yanı sıra [karesel fonlama](/defi/#quadratic-funding) dahil olmak üzere zincir içi fon tahsis mekanizmalarını kullanan bağış platformları da yer alır:
-
-- [Gitcoin](https://www.gitcoin.co/program) - _Gitcoin Hibeleri, Ethereum ekosistemindeki açık kaynaklı projeleri ve kamusal malları finanse etmek için çoklu sermaye tahsis mekanizmalarını kullanır_
-- [Octant](https://octant.app/home) - _Ortak fayda ile bireysel finansal güçlenmeyi dengeleyen kamusal mallar fonlama ekosistemi_
-- [Giveth](https://giveth.io/) - _İyilik amaçlı projelere sıfır ek ücretle doğrudan bağış yapılmasını sağlayan kripto bağış platformu_
-- [Artizen](https://artizen.fund/) - _Yaratıcıların sanat, bilim, teknoloji ve kültürün sınırlarında yeni projeler için eşleştirme fonu bulmalarına yardımcı olur_
-- [Quadratic Accelerator](https://qacc.giveth.io/) - _Kamu yararına olan projeleri desteklemek için karesel fonlama kullanan girişim hızlandırıcı programı_
-
+- [Karma Fonlama Haritası](https://www.karmahq.org/funding-map) - _Güncel son başvuru tarihleri ve fonlama miktarlarıyla Web3 hibe programları dizini_
 
 ## Ethereum'da Çalışın {#work-in-ethereum}
 

@@ -1,17 +1,16 @@
 "use client"
 
 import { useCallback, useMemo } from "react"
-import { RotateCcw } from "lucide-react"
 
+import CatalogCheckboxGroup from "@/components/FilterableCatalog/CatalogCheckboxGroup"
 import type {
   CatalogFilterState,
+  CatalogSelectOption,
   CatalogSetFilter,
 } from "@/components/FilterableCatalog/types"
 import { asArray, toggleId } from "@/components/FilterableCatalog/utils"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
-
-import WalletFilterGroup, { type WalletFilterOption } from "./WalletFilterGroup"
 
 // Also read by WalletsCatalog's filterFn.
 export const DEVICES_KEY = "devices"
@@ -20,7 +19,7 @@ export const PURCHASES_KEY = "purchases"
 export const LANGUAGE_KEY = "language"
 export const ADVANCED_KEY = "advanced"
 
-const ALL_FILTER_KEYS = [
+export const ALL_FILTER_KEYS = [
   DEVICES_KEY,
   NETWORKS_KEY,
   PURCHASES_KEY,
@@ -36,6 +35,9 @@ const trackFilterToggle = (action: string, name: string) =>
     eventName: name,
   })
 
+export const trackFiltersReset = () =>
+  trackFilterToggle("Reset button", "reset_click")
+
 type WalletFiltersLabels = {
   device: string
   buySell: string
@@ -48,11 +50,11 @@ type WalletFiltersProps = {
   locale: string
   state: CatalogFilterState
   setFilter: CatalogSetFilter
-  deviceOptions: WalletFilterOption[]
-  purchaseOptions: WalletFilterOption[]
-  networkOptions: WalletFilterOption[]
-  languageOptions: WalletFilterOption[]
-  advancedOptions: WalletFilterOption[]
+  deviceOptions: CatalogSelectOption[]
+  purchaseOptions: CatalogSelectOption[]
+  networkOptions: CatalogSelectOption[]
+  languageOptions: CatalogSelectOption[]
+  advancedOptions: CatalogSelectOption[]
   labels: WalletFiltersLabels
 }
 
@@ -159,7 +161,7 @@ export default function WalletFilters({
 
   return (
     <div>
-      <WalletFilterGroup
+      <CatalogCheckboxGroup
         locale={locale}
         label={labels.device}
         defaultOpen
@@ -168,7 +170,7 @@ export default function WalletFilters({
         onToggle={onToggleDevice}
       />
 
-      <WalletFilterGroup
+      <CatalogCheckboxGroup
         locale={locale}
         label={labels.buySell}
         defaultOpen
@@ -177,7 +179,7 @@ export default function WalletFilters({
         onToggle={onTogglePurchase}
       />
 
-      <WalletFilterGroup
+      <CatalogCheckboxGroup
         locale={locale}
         label={labels.network}
         defaultOpen
@@ -187,7 +189,7 @@ export default function WalletFilters({
         onToggle={onToggleNetwork}
       />
 
-      <WalletFilterGroup
+      <CatalogCheckboxGroup
         locale={locale}
         label={labels.language}
         scrollable
@@ -196,7 +198,7 @@ export default function WalletFilters({
         onToggle={onToggleLanguage}
       />
 
-      <WalletFilterGroup
+      <CatalogCheckboxGroup
         locale={locale}
         label={labels.advanced}
         scrollable
@@ -204,46 +206,6 @@ export default function WalletFilters({
         selectedIds={selectedAdvanced}
         onToggle={onToggleAdvanced}
       />
-    </div>
-  )
-}
-
-/** Rendered via FilterableCatalog's `renderSidebarHeader` slot. */
-export function WalletFiltersHeader({
-  state,
-  setFilter,
-  labels,
-}: {
-  state: CatalogFilterState
-  setFilter: CatalogSetFilter
-  labels: { filters: string; reset: string }
-}) {
-  const activeCount = ALL_FILTER_KEYS.reduce(
-    (total, key) => total + asArray(state[key]).length,
-    0
-  )
-
-  const reset = useCallback(() => {
-    for (const key of ALL_FILTER_KEYS) {
-      setFilter(key, undefined, { scroll: false })
-    }
-    trackFilterToggle("Reset button", "reset_click")
-  }, [setFilter])
-
-  return (
-    <div className="flex items-center justify-between px-1">
-      <p className="text-sm font-bold">
-        {labels.filters} ({activeCount})
-      </p>
-      <button
-        type="button"
-        onClick={reset}
-        disabled={activeCount === 0}
-        className="flex items-center gap-1.5 text-sm text-primary transition-opacity hover:underline disabled:pointer-events-none disabled:opacity-40"
-      >
-        <RotateCcw className="size-4" />
-        {labels.reset}
-      </button>
     </div>
   )
 }

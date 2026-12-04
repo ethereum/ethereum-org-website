@@ -1,6 +1,6 @@
 ---
 title: Zeitachse aller Ethereum-Forks (2014 bis heute)
-description: Eine Geschichte der Ethereum-Blockchain einschließlich wichtiger Meilensteine, Veröffentlichungen und Forks.
+description: "Eine Geschichte der Ethereum-Blockchain einschließlich wichtiger Meilensteine, Veröffentlichungen und Forks."
 lang: de
 sidebarDepth: 1
 authors: ["Nixo"]
@@ -86,7 +86,8 @@ Suchen Sie nach zukünftigen Protokoll-Upgrades? [Erfahren Sie mehr über ansteh
 
 [Mehr zu Fusaka](/roadmap/fusaka/)
 
-### Prague-Electra („Pectra“)
+### Prague-Electra („Pectra“) {#pectra}
+
 <NetworkUpgradeSummary name="pectra" />
 
 Das Prague-Electra-Upgrade („Pectra“) umfasste mehrere Verbesserungen am Ethereum-Protokoll, die darauf abzielten, die Erfahrung für alle Nutzer, Layer-2-Netzwerke, Staker und Knotenbetreiber zu verbessern.
@@ -159,7 +160,7 @@ Dazu gehört insbesondere EIP-4844, bekannt als **Proto-Danksharding**, was die 
 - [Layer-2-Rollups](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Lesen Sie die Spezifikation des Cancun-Upgrades](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Lesen Sie die Spezifikation des Cancun-Upgrades](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Deneb-Zusammenfassung {#deneb-summary}
 
@@ -208,7 +209,7 @@ Das Shanghai-Upgrade brachte Staking-Abhebungen auf die Ausführungsschicht. Zus
 
 </ExpandableCard>
 
-- [Lesen Sie die Spezifikation des Shanghai-Upgrades](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Lesen Sie die Spezifikation des Shanghai-Upgrades](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella-Zusammenfassung {#capella-summary}
 
@@ -233,7 +234,7 @@ Das Upgrade bot zudem eine automatische Konten-Sweeping-Funktion, die kontinuier
 
 Das Paris-Upgrade wurde dadurch ausgelöst, dass die Proof-of-Work-Blockchain eine [terminale Gesamtschwierigkeit](/glossary/#terminal-total-difficulty) von 58750000000000000000000 überschritt. Dies geschah bei Block 15537393 am 15. September 2022 und löste das Paris-Upgrade im darauffolgenden Block aus. Paris war der Übergang durch [den Merge](/roadmap/merge/) – sein Hauptmerkmal war die Abschaltung des [Proof-of-Work](/developers/docs/consensus-mechanisms/pow)-Mining-Algorithmus und der zugehörigen Konsenslogik sowie stattdessen die Aktivierung von [Proof-of-Stake](/developers/docs/consensus-mechanisms/pos). Paris selbst war ein Upgrade für die [Ausführungs-Clients](/developers/docs/nodes-and-clients/#execution-clients) (äquivalent zu Bellatrix auf der Konsensschicht), das es ihnen ermöglichte, Anweisungen von ihren verbundenen [Konsens-Clients](/developers/docs/nodes-and-clients/#consensus-clients) entgegenzunehmen. Dies erforderte die Aktivierung einer neuen Reihe interner API-Methoden, die kollektiv als [Engine-API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) bekannt sind. Dies war wohl das bedeutendste Upgrade in der Geschichte von Ethereum seit [Homestead](#homestead)!
 
-- [Lesen Sie die Spezifikation des Paris-Upgrades](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Lesen Sie die Spezifikation des Paris-Upgrades](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="Paris-EIPs" contentPreview="Offizielle Verbesserungen, die in diesem Upgrade enthalten sind.">
 
@@ -325,7 +326,7 @@ Altair war das erste große Netzwerk-Upgrade, das eine genaue Rollout-Zeit hatte
 
 #### Zusammenfassung {#london-summary}
 
-Das London-Upgrade führte [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) ein, welches den Transaktionsgebührenmarkt reformierte, zusammen mit Änderungen daran, wie Gas-Rückerstattungen gehandhabt werden, und dem Zeitplan der [Ice Age](/glossary/#ice-age).
+Das London-Upgrade führte [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) ein, welches den Transaktionsgebührenmarkt reformierte, zusammen mit Änderungen daran, wie Gas-Rückerstattungen gehandhabt werden, und dem Zeitplan der [Ice Age](/glossary/#difficulty-bomb).
 
 #### Was war das London-Upgrade / EIP-1559? {#eip-1559}
 
@@ -341,7 +342,7 @@ Die Implementierung von [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) im L
 
 Dieses Video erklärt EIP-1559 und die Vorteile, die es bringt: [EIP-1559 erklärt](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Sind Sie ein Entwickler von dezentralen Anwendungen (Dapps)? Stellen Sie sicher, dass Sie Ihre Bibliotheken und Tools aktualisieren.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Sind Sie ein Entwickler von dezentralen Anwendungen (Dapps)? Stellen Sie sicher, dass Sie Ihre Bibliotheken und Tools aktualisieren.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Lesen Sie die Ankündigung der Ethereum Foundation](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Lesen Sie die Erklärung der Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

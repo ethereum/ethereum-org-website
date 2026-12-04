@@ -23,7 +23,7 @@ I portafogli cambiano rapidamente su Ethereum. Abbiamo cercato di creare un quad
 - **Sviluppato da un team attivo**: questo aiuta a garantire la qualità e che un utente riceverà supporto per le proprie richieste.
 - **Informazioni di inserimento oneste e accurate**: ci si aspetta che qualsiasi inserimento suggerito dai progetti sia accompagnato da informazioni oneste e accurate. I prodotti che falsificano le informazioni di inserimento, come dichiarare che il prodotto è "open source" quando non lo è, verranno rimossi.
 - **Punto di contatto**: un punto di contatto per il portafoglio ci aiuterà notevolmente a ottenere informazioni accurate quando vengono apportate modifiche. Questo manterrà gestibile l'aggiornamento di ethereum.org durante la raccolta di informazioni future.
-- **Transazioni EIP-1559 (tipo 2)**: il tuo portafoglio deve supportare le transazioni EIP-1559 (tipo 2) per le transazioni sulla Mainnet di Ethereum.
+- **Supporta l'attuale mercato delle commissioni di Ethereum**: il tuo portafoglio deve supportare le commissioni di transazione dinamiche per l'account e i meccanismi di transazione che utilizza sulla Mainnet di Ethereum e non deve basarsi esclusivamente sulle transazioni `gasPrice` legacy. Questo requisito può essere soddisfatto tramite transazioni EIP-1559, EIP-7702 o l'astrazione dell'account ERC-4337.
 - **Buona esperienza utente**: sebbene l'UX sia soggettiva, se diversi membri del team principale testano il prodotto e lo trovano difficile da usare, ci riserviamo il diritto di rifiutare il portafoglio e forniremo invece suggerimenti utili per migliorarlo. Questo viene fatto per proteggere la nostra base di utenti, che è composta principalmente da principianti.
 - **Incentrato su Ethereum**: un portafoglio deve fornire un'esperienza incentrata principalmente su Ethereum. Ciò significa che Ethereum (o qualsiasi layer 2 (l2)) è impostato come rete predefinita, gli asset ERC sono adeguatamente supportati e le funzionalità sono allineate con l'ecosistema di Ethereum. I portafogli che danno priorità nell'interfaccia utente a layer 1 alternativi non verranno elencati. 
 
@@ -46,7 +46,7 @@ I portafogli cambiano rapidamente su Ethereum. Abbiamo cercato di creare un quad
 - **Swap**: gli utenti sono in grado di effettuare swap di token tramite il portafoglio.
 - **Reti multichain**: il tuo portafoglio supporta l'accesso degli utenti a più reti blockchain per impostazione predefinita.
 - **Reti layer 2**: il tuo portafoglio supporta l'accesso degli utenti alle reti layer 2 (l2) per impostazione predefinita.
-- **Personalizzazione delle commissioni del gas**: il tuo portafoglio consente agli utenti di personalizzare le commissioni del gas delle transazioni (commissione di base, commissione di priorità, commissione massima).
+- **Personalizzazione delle commissioni del gas**: il tuo portafoglio consente agli utenti di regolare le commissioni di transazione o la priorità.
 - **Supporto ENS**: il tuo portafoglio consente agli utenti di inviare transazioni a nomi ENS.
 - **Supporto ERC-20**: il tuo portafoglio consente agli utenti di importare contratti di token ERC-20, oppure interroga e visualizza automaticamente i token ERC-20.
 - **Acquisto di cripto**: il tuo portafoglio supporta gli utenti nell'acquisto diretto e nell'inserimento nel mondo delle cripto.
@@ -58,7 +58,7 @@ I portafogli cambiano rapidamente su Ethereum. Abbiamo cercato di creare un quad
 
 ## Aggiungere un portafoglio {#adding-a-wallet}
 
-Se vuoi aggiungere un portafoglio su ethereum.org, crea una issue su GitHub.
+Se desideri aggiungere un portafoglio su ethereum.org, crea una issue su GitHub. La descrizione del portafoglio che fornisci nella issue viene mostrata nella pagina del portafoglio, quindi limitati a una o due frasi oggettive.
 
 <ButtonLink href="https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml">
   Crea una issue
@@ -70,6 +70,8 @@ Data la natura fluida di Ethereum, team e prodotti vanno e vengono e l'innovazio
 
 - assicurarci che tutti i portafogli e le dapp elencati soddisfino ancora i nostri criteri
 - verificare che non ci siano prodotti suggeriti che soddisfano i nostri criteri più di quelli attualmente elencati
+
+Alcuni attributi del portafoglio, come il supporto ERC-5792, sono presi da [Walletbeat](https://github.com/walletbeat/walletbeat) dove valuta il portafoglio. Se uno di questi valori è errato, invia una correzione a Walletbeat; ci sincronizziamo periodicamente da esso. I portafogli che Walletbeat non copre vengono aggiornati tramite la normale ripresentazione semestrale.
 
 ethereum.org è mantenuto dalla comunità open source e ci affidiamo alla comunità per aiutarci a mantenerlo aggiornato. Se noti informazioni sui portafogli elencati che devono essere aggiornate, per favore [apri una issue](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) o una [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

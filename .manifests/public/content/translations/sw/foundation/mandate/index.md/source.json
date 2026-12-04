@@ -1,19 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/foundation/mandate/index.md",
   "generatedAt": "2026-06-08T09:39:52.630Z",
-  "rootHash": "b905d5da8dec",
+  "rootHash": "f41e0f246c2f",
   "tree": {
-    "contentHash": "0698991acb9d",
-    "anchorHash": "70213d26583b",
+    "contentHash": "21e0d827286b",
+    "anchorHash": "630693ef492d",
     "children": {
       "frontmatter:title": {
         "contentHash": "85e6a376b287",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2a1a0e74b6d8"
+        "contentHash": "2a1a0e74b6d8",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "70ed14e02177",
@@ -32,8 +32,14 @@
         "anchorHash": "dbd3a49d0d90"
       },
       "frontmatter:authors": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e85c862b9afb"
+        "contentHash": "4b9f7d802648",
+        "anchorHash": "91b9c17952cc",
+        "children": {
+          "0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "b1cc2e711844"
+          }
+        }
       },
       "prose:2": {
         "contentHash": "c66ab1416635",

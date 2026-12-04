@@ -29,9 +29,9 @@ Kuna nadharia nyingi nyuma ya jinsi UI ya kisasa inavyofanya kazi, na [tovuti ny
 
 ### Usakinishaji {#installation}
 
-1. Programu inatumia mtandao wa majaribio wa [Sepolia](https://sepolia.dev/). Ikiwa ni lazima, [pata ETH ya majaribio ya Sepolia](/developers/docs/networks/#sepolia) na [uongeze Sepolia kwenye mkoba wako](https://chainlist.org/chain/11155111).
+1. Programu inatumia mtandao wa majaribio wa [Sepolia](https://sepolia.dev/). Ikiwa ni lazima, [pata ETH ya majaribio ya Sepolia](/developers/docs/networks/#sepolia) na [ongeza Sepolia kwenye mkoba wako](https://chainlist.org/chain/11155111).
 
-2. Nakili hazina ya GitHub na usakinishe vifurushi vinavyohitajika.
+2. Clone repository ya GitHub na usakinishe packages zinazohitajika.
 
    ```sh
    git clone https://github.com/qbzzt/260301-modern-ui-web3.git
@@ -49,7 +49,13 @@ Kuna nadharia nyingi nyuma ya jinsi UI ya kisasa inavyofanya kazi, na [tovuti ny
 
 5. Vinjari kwenye URL inayoonyeshwa na programu. Katika hali nyingi, hiyo ni [http://localhost:5173/](http://localhost:5173/).
 
-6. Unaweza kuona kodi ya chanzo ya mkataba, toleo lililobadilishwa la Greeter ya Hardhat, [kwenye kichunguzi cha mnyororo wa vitalu](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
+   `package.json` ya repository inauliza toleo la `latest` la kila package, kwa hivyo `npm install` inapata chochote kilicho cha sasa. Mafunzo haya yalijaribiwa na wagmi 3.7.9, viem 2.57.8, React 19.3.1, Vite 8.3.5, na TypeScript 7.0.2 (Vite 8 inahitaji Node.js 20.19 au 22.12 au matoleo mapya zaidi). Kwa matoleo haya `npm run dev` inafanya kazi, lakini `npm run build` (ambayo inaendesha `tsc` kwanza) inaripoti type errors katika kodi ya repository. Kodi katika mafunzo haya tayari inajumuisha marekebisho. Ili kuyatumia kwenye clone yako:
+
+   - Katika `src/App.tsx`, badilisha `onClick={disconnect}` kuwa `onClick={() => disconnect()}`.
+   - Katika `src/Greeter.tsx`, fanya mabadiliko yaliyoonyeshwa katika [walk through ya `Greeter.tsx`](#greeter-tsx): badilisha `useAccount` na `useConnection`, ingiza `Address` kutoka `viem` badala ya `AddressType` kutoka `abitype`, ongeza `as const` baada ya ABI, na utumie mabadiliko kwenye `greeterAddr`, `onLogs`, `greetingChange`, na `simulation.data!.request`.
+   - Katika `src/wagmi.ts`, ondoa uingizaji wa `webSocket` na `fallback` ambao hautumiki.
+
+6. Unaweza kuona kodi ya chanzo ya mkataba, toleo lililobadilishwa la Greeter ya Hardhat, [kwenye explorer ya mnyororo wa vitalu](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
 ### Kupitia faili {#file-walk-through}
 
@@ -165,7 +171,7 @@ Kitambulisho cha mnyororo wa Sepolia.
 function App() {
 ```
 
-Hii ndiyo njia ya kawaida ya kuunda kijenzi cha React: fafanua chaguo la kukokotoa ambalo linaitwa wakati wowote linapohitaji kutolewa. Chaguo hili la kukokotoa kwa kawaida lina kodi ya TypeScript au JavaScript, ikifuatiwa na taarifa ya `return` inayorudisha kodi ya JSX.
+Hii ni njia ya kawaida ya kuunda kijenzi cha React: fafanua chaguo la kukokotoa ambalo linaitwa wakati wowote linapohitaji kutolewa. Chaguo hili la kukokotoa kwa kawaida lina kodi ya TypeScript au JavaScript, ikifuatiwa na statement ya `return` inayorudisha kodi ya JSX.
 
 ```tsx
   const connection = useConnection()
@@ -173,7 +179,7 @@ Hii ndiyo njia ya kawaida ya kuunda kijenzi cha React: fafanua chaguo la kukokot
 
 Tumia [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) kupata taarifa zinazohusiana na muunganisho wa sasa, kama vile anwani na `chainId`.
 
-Kwa kawaida, katika React chaguo za kukokotoa zinazoitwa `use...` ni [ndoano (hooks)](https://www.w3schools.com/react/react_hooks.asp). Chaguo hizi za kukokotoa hazirudishi tu data kwenye kijenzi; pia zinahakikisha inatolewa tena (chaguo la kukokotoa la kijenzi linatekelezwa tena, na pato lake linachukua nafasi ya lile la awali katika HTML) wakati data hiyo inabadilika.
+Kwa kawaida, katika React chaguo za kukokotoa zinazoitwa `use...` ni [hooks](https://www.w3schools.com/react/react_hooks.asp). Chaguo hizi za kukokotoa hazirudishi tu data kwenye kijenzi; pia zinahakikisha kinatolewa tena (chaguo la kukokotoa la kijenzi linatekelezwa tena, na matokeo yake yanachukua nafasi ya yale ya awali katika HTML) wakati data hiyo inabadilika.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -185,19 +191,19 @@ Tumia [`useConnect`](https://wagmi.sh/react/api/hooks/useConnect) kupata taarifa
   const { disconnect } = useDisconnect()
 ```
 
-[Ndoano hii](https://wagmi.sh/react/api/hooks/useDisconnect) inatupa chaguo la kukokotoa la kukata muunganisho kutoka kwenye mkoba.
+[Hook hii](https://wagmi.sh/react/api/hooks/useDisconnect) inatupa chaguo la kukokotoa la kukata muunganisho kutoka kwenye mkoba.
 
 ```tsx
   const { switchChain } = useSwitchChain()
 ```
 
-[Ndoano hii](https://wagmi.sh/react/api/hooks/useSwitchChain) inaturuhusu kubadili minyororo.
+[Hook hii](https://wagmi.sh/react/api/hooks/useSwitchChain) inaturuhusu kubadilisha minyororo.
 
 ```tsx
   useEffect(() => {
 ```
 
-Ndoano ya React [`useEffect`](https://react.dev/reference/react/useEffect) inakuruhusu kuendesha chaguo la kukokotoa wakati wowote thamani ya kigezo inabadilika ili kusawazisha mfumo wa nje.
+Hook ya React [`useEffect`](https://react.dev/reference/react/useEffect) inakuruhusu kuendesha chaguo la kukokotoa wakati wowote thamani ya kigezo inabadilika ili kusawazisha mfumo wa nje.
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -207,7 +213,7 @@ Ndoano ya React [`useEffect`](https://react.dev/reference/react/useEffect) inaku
     }
 ```
 
-Ikiwa tumeunganishwa, lakini si kwenye mnyororo wa vitalu wa Sepolia, badili kwenda Sepolia.
+Ikiwa tumeunganishwa, lakini si kwenye mnyororo wa vitalu wa Sepolia, badilisha kwenda Sepolia.
 
 ```tsx
   }, [connection.status, connection.chainId])
@@ -220,7 +226,7 @@ Endesha tena chaguo la kukokotoa kila wakati hali ya muunganisho au chainId ya m
     <>
 ```
 
-JSX ya kijenzi cha React _lazima_ irudishe kijenzi kimoja cha HTML. Tunapokuwa na vijenzi vingi na hatuhitaji kontena la kuvifunga vyote, tunatumia kijenzi kitupu (`<> ... </>`) kuviunganisha kuwa kijenzi kimoja.
+JSX ya kijenzi cha React _lazima_ irudishe kijenzi kimoja cha HTML. Tunapokuwa na vijenzi vingi na hatuhitaji container la kuvifunga vyote, tunatumia kijenzi kitupu (`<> ... </>`) kuviunganisha kuwa kijenzi kimoja.
 
 ```tsx
       <h2>Connection</h2>
@@ -230,19 +236,18 @@ JSX ya kijenzi cha React _lazima_ irudishe kijenzi kimoja cha HTML. Tunapokuwa n
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-Toa taarifa kuhusu muunganisho wa sasa. Ndani ya JSX, `{<expression>}` inamaanisha kutathmini usemi kama JavaScript.
+Toa taarifa kuhusu muunganisho wa sasa. Ndani ya JSX, `{<expression>}` inamaanisha ku-evaluate expression kama JavaScript.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-Sintaksia `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`".
+Sintaksia `{<condition> && <value>}` inamaanisha "ikiwa sharti ni `true`, evaluate kwa thamani; ikiwa sivyo, evaluate kwa `false`".
 
-Hii ndiyo njia ya kawaida ya kuweka taarifa za if ndani ya JSX.
+Hii ni njia ya kawaida ya kuweka if statements ndani ya JSX.
 
 ```tsx
         <div>
@@ -250,20 +255,19 @@ Hii ndiyo njia ya kawaida ya kuweka taarifa za if ndani ya JSX.
           <hr />
 ```
 
-JSX inafuata kiwango cha XML, ambacho ni kikali zaidi kuliko HTML. Ikiwa lebo haina lebo ya mwisho inayolingana, _lazima_ iwe na mkwaju (`/`) mwishoni ili kuikomesha.
+JSX inafuata kiwango cha XML, ambacho ni kikali zaidi kuliko HTML. Ikiwa tag haina tag ya mwisho inayolingana, _lazima_ iwe na mkwaju (`/`) mwishoni ili kuikomesha.
 
-Hapa tuna lebo mbili kama hizo, `<Greeter />` (ambayo kwa kweli ina kodi ya HTML inayozungumza na mkataba) na [`<hr />` kwa ajili ya mstari wa mlalo](https://www.w3schools.com/tags/tag_hr.asp).
+Hapa tuna tag mbili kama hizo, `<Greeter />` (ambayo kwa kweli ina kodi ya HTML inayozungumza na mkataba) na [`<hr />` kwa mstari wa mlalo](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Ikiwa mtumiaji atabofya kitufe hiki, ita chaguo la kukokotoa la `disconnect`.
+Ikiwa mtumiaji atabofya kitufe hiki, ita chaguo la kukokotoa la `disconnect`. Tunalifunga katika arrow function kwa sababu `onClick` vinginevyo ingepitisha tukio la kubofya kwa `disconnect` kama kigezo chake.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -277,14 +281,14 @@ Ikiwa _hatujaunganishwa_, onyesha chaguo zinazohitajika ili kuunganisha kwenye m
           {connectors.map((connector) => (
 ```
 
-Katika `connectors` tuna orodha ya viunganishi. Tunatumia [`map`](https://www.w3schools.com/jsref/jsref_map.asp) kuigeuza kuwa orodha ya vitufe vya JSX vya kuonyesha.
+Katika `connectors` tuna orodha ya connectors. Tunatumia [`map`](https://www.w3schools.com/jsref/jsref_map.asp) kuigeuza kuwa orodha ya vitufe vya JSX vya kuonyesha.
 
 ```tsx
             <button
               key={connector.uid}
 ```
 
-Katika JSX ni lazima kwa lebo "ndugu" (lebo zinazotoka kwa mzazi mmoja) kuwa na vitambulisho tofauti.
+Katika JSX ni muhimu kwa tag "sibling" (tag zinazotoka kwa parent mmoja) kuwa na identifiers tofauti.
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -295,23 +299,22 @@ Katika JSX ni lazima kwa lebo "ndugu" (lebo zinazotoka kwa mzazi mmoja) kuwa na 
           ))}
 ```
 
-Vitufe vya kiunganishi.
+Vitufe vya connector.
 
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Toa taarifa za ziada. Sintaksia ya usemi `<variable>?.<field>` inaiambia JavaScript kwamba ikiwa kigezo kimefafanuliwa, tathmini kwenye uwanja huo. Ikiwa kigezo hakijafafanuliwa, basi usemi huu unatathminiwa kuwa `undefined`.
+Toa taarifa za ziada. Sintaksia ya expression `<variable>?.<field>` inaiambia JavaScript kwamba ikiwa kigezo kimefafanuliwa, evaluate kwa field hiyo. Ikiwa kigezo hakijafafanuliwa, basi expression hii ina-evaluate kwa `undefined`.
 
-Usemi `error.message`, wakati hakuna hitilafu, ungeibua ubaguzi. Kutumia `error?.message` kunaturuhusu kuepuka suala hilo.
+Expression `error.message`, wakati hakuna kosa, ingeibua exception. Kutumia `error?.message` kunaturuhusu kuepuka suala hili.
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-Faili hili lina utendaji mwingi wa UI. Linajumuisha ufafanuzi ambao kwa kawaida ungekuwa katika faili nyingi, lakini kwa kuwa huu ni mafunzo, programu imeboreshwa ili iwe rahisi kueleweka mara ya kwanza, badala ya utendaji au urahisi wa matengenezo.
+Faili hili lina kazi nyingi za UI. Linajumuisha ufafanuzi ambao kwa kawaida ungekuwa katika faili nyingi, lakini kwa kuwa haya ni mafunzo, programu imeboreshwa ili iwe rahisi kueleweka mara ya kwanza, badala ya utendaji au urahisi wa matengenezo.
 
 ```tsx
 import {
@@ -319,7 +322,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -330,10 +333,10 @@ import {  useChainId,
 Tunatumia chaguo hizi za kukokotoa za maktaba. Tena, zinaelezwa hapa chini zinapotumika.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[Maktaba ya `abitype`](https://abitype.dev/) inatupa ufafanuzi wa TypeScript kwa aina mbalimbali za data za Ethereum, kama vile [`AddressType`](https://abitype.dev/config#addresstype).
+[Maktaba ya viem](https://viem.sh/) inatupa ufafanuzi wa TypeScript kwa data types mbalimbali za Ethereum, kama vile [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -343,18 +346,18 @@ let greeterABI = [
 ] as const   // greeterABI
 ```
 
-ABI kwa ajili ya mkataba wa `Greeter`.
-Ikiwa unaunda mikataba na UI kwa wakati mmoja, kwa kawaida ungeziweka katika hazina moja na kutumia ABI inayozalishwa na kikusanyaji cha Solidity kama faili katika programu yako. Hata hivyo, hii si lazima hapa kwa sababu mkataba tayari umeundwa na hautabadilika.
+ABI ya mkataba wa `Greeter`.
+Ikiwa unatengeneza mikataba na UI kwa wakati mmoja, kwa kawaida ungeziweka katika repository moja na kutumia ABI iliyozalishwa na compiler ya Solidity kama faili katika programu yako. Hata hivyo, hii si lazima hapa kwa sababu mkataba tayari umetengenezwa na hautabadilika.
 
-Tunatumia [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) kuiambia TypeScript kwamba hii ni konstanti _halisi_. Kwa kawaida, unapobainisha katika JavaScript `const x = {"a": 1}`, unaweza kubadilisha thamani katika `x`, huwezi tu kuikabidhi.
+Tunatumia [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) kuiambia TypeScript kwamba hii ni constant _halisi_. Kwa kawaida, unapobainisha katika JavaScript `const x = {"a": 1}`, unaweza kubadilisha thamani katika `x`, huwezi tu ku-assign kwake.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript ina aina kali. Tunatumia ufafanuzi huu kubainisha anwani ambapo mkataba wa `Greeter` umesambazwa kwenye minyororo tofauti. Ufunguo ni nambari (chainId), na thamani ni `AddressType` (anwani).
+TypeScript ni strongly typed. Tunatumia ufafanuzi huu kubainisha anwani ambapo mkataba wa `Greeter` umekuwa deployed kwenye minyororo tofauti. Ufunguo ni nambari (chainId), na thamani ni `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -416,16 +419,16 @@ Hatimaye, tunapata kufafanua kijenzi.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-Taarifa kuhusu mnyororo na akaunti tunayotumia, kwa hisani ya [wagmi](https://wagmi.sh/). Kwa sababu hii ni ndoano (`use...`), kijenzi kinatolewa tena wakati wowote taarifa hii inabadilika.
+Taarifa kuhusu mnyororo na akaunti tunayotumia, kwa hisani ya [wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) na [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Kwa sababu hii ni hook (`use...`), kijenzi kinatolewa tena wakati wowote taarifa hii inabadilika.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Anwani ya mkataba wa Greeter, ambayo ni `undefined` ikiwa hatuna taarifa za mnyororo, au tuko kwenye mnyororo usio na mkataba huo.
+Anwani ya mkataba wa Greeter, ambayo ni `undefined` ikiwa tuko kwenye mnyororo usio na mkataba huo.
 
 ```tsx
   const readResults = useReadContract({
@@ -435,7 +438,7 @@ Anwani ya mkataba wa Greeter, ambayo ni `undefined` ikiwa hatuna taarifa za mnyo
   })
 ```
 
-[Ndoano ya `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) inaita chaguo la kukokotoa la `greet` la [mkataba](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
+[Hook ya `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) inaita chaguo la kukokotoa la `greet` la [mkataba](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
 
 ```tsx
   const [ currentGreeting, setCurrentGreeting ] = 
@@ -443,20 +446,20 @@ Anwani ya mkataba wa Greeter, ambayo ni `undefined` ikiwa hatuna taarifa za mnyo
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-Ndoano ya React ya [`useState`](https://www.w3schools.com/react/react_usestate.asp) inaturuhusu kubainisha kigezo cha hali, ambacho thamani yake inadumu kutoka utoaji mmoja wa kijenzi hadi mwingine. Thamani ya awali ni kigezo, katika kesi hii mfuatano mtupu.
+[Hook ya `useState`](https://www.w3schools.com/react/react_usestate.asp) ya React inaturuhusu kubainisha kigezo cha hali, ambacho thamani yake inadumu kutoka utoaji mmoja wa kijenzi hadi mwingine. Thamani ya awali ni kigezo, katika kesi hii string tupu.
 
-Ndoano ya `useState` inarudisha orodha yenye thamani mbili:
+Hook ya `useState` inarudisha orodha yenye thamani mbili:
 
 1. Thamani ya sasa ya kigezo cha hali.
-2. Chaguo la kukokotoa la kurekebisha kigezo cha hali inapohitajika. Kwa kuwa hii ni ndoano, kila wakati inapoitwa kijenzi kinatolewa tena.
+2. Chaguo la kukokotoa la kurekebisha kigezo cha hali inapohitajika. Kwa kuwa hii ni hook, kila wakati inapoitwa kijenzi kinatolewa tena.
 
-Katika kesi hii, tunatumia kigezo cha hali kwa ajili ya salamu mpya ambayo mtumiaji anataka kuweka.
+Katika kesi hii, tunatumia kigezo cha hali kwa salamu mpya ambayo mtumiaji anataka kuweka.
 
 ```tsx
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Ikiwa watumiaji wengi wanatumia mkataba mmoja kwa wakati mmoja, wanaweza kufuta salamu za kila mmoja. Hii ingeonekana kwa watumiaji kana kwamba programu haifanyi kazi vizuri. Ikiwa programu inaonyesha ni nani aliyeweka salamu mwisho, mtumiaji atajua alikuwa mtu mwingine na kwamba programu inafanya kazi kwa usahihi.
+Ikiwa watumiaji wengi wanatumia mkataba mmoja kwa wakati mmoja, wanaweza ku-overwrite salamu za kila mmoja. Hii ingeonekana kwa watumiaji kana kwamba programu haifanyi kazi vizuri. Ikiwa programu inaonyesha ni nani aliyeweka salamu mwisho, mtumiaji atajua ni mtu mwingine na kwamba programu inafanya kazi kwa usahihi.
 
 ```tsx
   const [ status, setStatus ] = useState("")
@@ -474,7 +477,7 @@ Watumiaji wanapenda kuona kwamba vitendo vyao vina athari ya haraka. Hata hivyo,
   }, [readResults.data])
 ```
 
-Ikiwa `readResults` hapo juu inabadilisha data na haijawekwa kwa thamani ya uongo (kwa mfano, `undefined`), sasisha salamu ya sasa kwa ile iliyosomwa kutoka kwenye mnyororo wa vitalu. Pia, sasisha hali.
+Ikiwa `readResults` hapo juu inabadilisha data na haijawekwa kwa false value (`undefined`, kwa mfano), sasisha salamu ya sasa kwa ile iliyosomwa kutoka kwenye mnyororo wa vitalu. Pia, sasisha hali.
 
 ```tsx
   useWatchContractEvent({
@@ -490,19 +493,21 @@ Sikiliza matukio ya `SetGreeting`.
     enabled: !!greeterAddr,
 ```
 
-`!!<value>` inamaanisha kwamba ikiwa thamani ni `false`, au thamani inayotathminiwa kama uongo, kama vile `undefined`, `0`, au mfuatano mtupu, usemi kwa ujumla ni `false`. Kwa thamani nyingine yoyote, ni `true`. Ni njia ya kubadilisha thamani kuwa boolean, kwa sababu ikiwa hakuna `greeterAddr`, hatutaki kusikiliza matukio.
+`!!<value>` inamaanisha kwamba ikiwa thamani ni `false`, au thamani inayo-evaluate kama uongo, kama vile `undefined`, `0`, au string tupu, expression kwa ujumla ni `false`. Kwa thamani nyingine yoyote, ni `true`. Ni njia ya kubadilisha thamani kuwa boolean, kwa sababu ikiwa hakuna `greeterAddr`, hatutaki kusikiliza matukio.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-Tunapoona kumbukumbu (ambayo hutokea tunapoona tukio jipya), inamaanisha kwamba salamu imebadilishwa. Katika kesi hiyo, tunaweza kusasisha `currentGreeting` na `lastSetterAddress` kwa thamani mpya. Pia, tunataka kusasisha onyesho la hali.
+Tunapoona logi (ambayo hutokea tunapoona tukio jipya), inamaanisha kwamba salamu imebadilishwa. Katika kesi hiyo, tunaweza kusasisha `currentGreeting` na `lastSetterAddress` kwa thamani mpya. Pia, tunataka kusasisha onyesho la hali.
+
+Kwa sababu ABI imetangazwa `as const`, wagmi inajua aina za fields za tukio. Pia inajua kwamba logi inaweza isizijumuishe, kwa hivyo aina yao ni `string | undefined`. Opereta ya `??` ([nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) inabadilisha `undefined` na string tupu.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -513,21 +518,21 @@ Tunapoona kumbukumbu (ambayo hutokea tunapoona tukio jipya), inamaanisha kwamba 
 
 Tunaposasisha hali tunataka kufanya mambo mawili:
 
-1. Sasisha mfuatano wa hali (`status`)
+1. Sasisha string ya hali (`status`)
 2. Sasisha wakati wa sasisho la mwisho la hali (`statusTime`) kuwa sasa.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Hiki ni kidhibiti cha tukio kwa mabadiliko kwenye uwanja mpya wa kuingiza salamu. Tungeweza kubainisha aina ya kigezo cha `evt`, lakini TypeScript ni lugha ya hiari ya aina. Kwa kuwa chaguo hili la kukokotoa linaitwa mara moja tu, katika kidhibiti cha tukio cha HTML, sidhani kama ni lazima.
+Hiki ni event handler kwa mabadiliko kwenye sehemu ya input text ya salamu mpya. Kigezo cha `evt` ni [change event](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) kutoka kwa kipengele cha `<input>`. `tsconfig.json` ya mradi inawezesha strict mode, kwa hivyo TypeScript inatuhitaji kubainisha aina.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-Chaguo la kukokotoa la kuandika kwenye mkataba. Inafanana na [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts), lakini inawezesha masasisho bora ya hali.
+Chaguo la kukokotoa la kuandika kwenye mkataba, kutoka [hook ya `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). Tofauti na `writeContract`, `writeContractAsync` inarudisha promise, kwa hivyo tunaweza kui-`await` na kusasisha hali wakati muamala unatumwa. (Katika wagmi 3 chaguo lile lile la kukokotoa linapatikana pia kama `mutateAsync`.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -539,15 +544,15 @@ Chaguo la kukokotoa la kuandika kwenye mkataba. Inafanana na [`writeContracts`](
   })
 ```
 
-Huu ndio mchakato wa kuwasilisha muamala wa mnyororo wa vitalu kutoka kwa mtazamo wa mteja:
+Huu ni mchakato wa kuwasilisha muamala wa mnyororo wa vitalu kutoka kwa mtazamo wa client:
 
-1. Tuma muamala kwenye nodi katika mnyororo wa vitalu ukitumia [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
-2. Subiri majibu kutoka kwenye nodi.
-3. Majibu yanapopokelewa, muombe mtumiaji atie saini muamala kupitia mkoba. Hatua hii _lazima_ ifanyike baada ya majibu ya nodi kupokelewa kwa sababu mtumiaji anaonyeshwa gharama ya gesi ya muamala kabla ya kuutia saini.
+1. Tuma muamala kwenye nodi katika mnyororo wa vitalu ukitumia [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
+2. Subiri jibu kutoka kwenye nodi.
+3. Jibu linapopokelewa, muulize mtumiaji kusaini muamala kupitia mkoba. Hatua hii _lazima_ ifanyike baada ya jibu la nodi kupokelewa kwa sababu mtumiaji anaonyeshwa gharama ya gesi ya muamala kabla ya kuusaini.
 4. Subiri mtumiaji aidhinishe.
-5. Tuma muamala tena, wakati huu ukitumia [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+5. Tuma muamala tena, wakati huu ukitumia [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
-Hatua ya 2 ina uwezekano wa kuchukua muda unaoonekana, ambapo watumiaji wanaweza kujiuliza ikiwa amri yao ilipokelewa na kiolesura cha mtumiaji na kwa nini hawajaombwa kutia saini muamala bado. Hiyo inaunda uzoefu mbaya wa mtumiaji (UX).
+Hatua ya 2 ina uwezekano wa kuchukua muda unaoonekana, ambapo watumiaji wanaweza kujiuliza ikiwa amri yao ilipokelewa na kiolesura cha mtumiaji na kwa nini hawaulizwi kusaini muamala bado. Hiyo inaunda user experience (UX) mbaya.
 
 Suluhisho moja ni kutuma `eth_estimateGas` kila wakati kigezo kinapobadilika. Kisha, wakati mtumiaji anataka kutuma muamala (katika kesi hii kwa kubonyeza **Sasisha salamu**), gharama ya gesi inajulikana, na mtumiaji anaweza kuona ukurasa wa mkoba mara moja.
 
@@ -573,7 +578,7 @@ Onyesha salamu ya sasa.
       )}
 ```
 
-Ikiwa tunajua ni nani aliyeweka salamu mwisho, onyesha taarifa hiyo. `Greeter` haifuatilii taarifa hii, na hatutaki kuangalia nyuma kwa matukio ya `SetGreeting`, kwa hivyo tunaipata tu mara tu salamu inapobadilishwa wakati tunaendesha.
+Ikiwa tunajua ni nani aliyeweka salamu mwisho, onyesha taarifa hiyo. `Greeter` haifuatilii taarifa hii, na hatutaki kuangalia nyuma kwa matukio ya `SetGreeting`, kwa hivyo tunaipata tu mara salamu inapobadilishwa wakati tunaendesha.
 
 ```tsx
       <hr />      
@@ -584,10 +589,10 @@ Ikiwa tunajua ni nani aliyeweka salamu mwisho, onyesha taarifa hiyo. `Greeter` h
       <br />
 ```
 
-Huu ni uwanja wa maandishi wa kuingiza ambapo mtumiaji anaweza kuweka salamu mpya. Kila wakati mtumiaji anapobonyeza kitufe, tunaita `greetingChange`, ambayo inaita `setNewGreeting`. Kwa kuwa `setNewGreeting` inatoka kwa `useState`, inasababisha kijenzi cha `Greeter` kutolewa tena. Hii inamaanisha kwamba:
+Hii ni sehemu ya input text ambapo mtumiaji anaweza kuweka salamu mpya. Kila wakati mtumiaji anapobonyeza kitufe, tunaita `greetingChange`, ambayo inaita `setNewGreeting`. Kwa kuwa `setNewGreeting` inatoka kwa `useState`, inasababisha kijenzi cha `Greeter` kutolewa tena. Hii inamaanisha kwamba:
 
-- Tunahitaji kubainisha `value` ili kuweka thamani ya salamu mpya, kwa sababu vinginevyo ingerudi kwenye chaguo-msingi, mfuatano mtupu.
-- `simulation` pia inasasishwa kila wakati `newGreeting` inabadilika, ambayo inamaanisha kwamba tutapata uigaji na salamu sahihi. Hii inaweza kuwa muhimu kwa sababu gharama ya gesi inategemea ukubwa wa data ya wito, ambayo inategemea urefu wa mfuatano.
+- Tunahitaji kubainisha `value` ili kuweka thamani ya salamu mpya, kwa sababu vinginevyo ingerudi kwenye default, string tupu.
+- `simulation` pia inasasishwa kila wakati `newGreeting` inabadilika, ambayo inamaanisha kwamba tutapata simulation na salamu sahihi. Hii inaweza kuwa muhimu kwa sababu gharama ya gesi inategemea saizi ya data za mwito, ambayo inategemea urefu wa string.
 
 ```tsx
       <button disabled={!simulation.data}
@@ -603,7 +608,7 @@ Wezesha kitufe tu mara tu tunapokuwa na taarifa tunayohitaji kutuma muamala.
 Sasisha hali. Katika hatua hii, mtumiaji anahitaji kuthibitisha kwenye mkoba.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -612,7 +617,9 @@ Sasisha hali. Katika hatua hii, mtumiaji anahitaji kuthibitisha kwenye mkoba.
 
 ```
 
-`writeContractAsync` inarudi tu baada ya muamala kutumwa kwa kweli. Hii inaturuhusu kumuonyesha mtumiaji muda ambao muamala umekuwa ukisubiri kujumuishwa kwenye mnyororo wa vitalu.
+Kitufe kinawezeshwa tu wakati `simulation.data` ipo, lakini TypeScript haiwezi kujua hilo. Alama ya mshangao inaiambia TypeScript kwamba `simulation.data` imefafanuliwa hapa.
+
+`writeContractAsync` inarudi tu baada ya muamala kutumwa kwa kweli. Hii inaturuhusu kumwonyesha mtumiaji muda ambao muamala umekuwa ukisubiri kujumuishwa kwenye mnyororo wa vitalu.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -622,20 +629,20 @@ Sasisha hali. Katika hatua hii, mtumiaji anahitaji kuthibitisha kwenye mkoba.
 }
 ```
 
-Onyesha hali na muda ambao umepita tangu isasishwe.
+Onyesha hali na muda ambao umepita tangu iliposasishwa.
 
 ```
 export {Greeter}
 ```
 
-Hamisha kijenzi.
+Export kijenzi.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Hatimaye, ufafanuzi mbalimbali unaohusiana na wagmi uko katika `src/wagmi.ts`. Sitaelezea kila kitu hapa, kwa sababu mengi yake ni kiolezo ambacho huenda hutahitaji kubadilisha.
+Hatimaye, ufafanuzi mbalimbali unaohusiana na wagmi uko katika `src/wagmi.ts`. Sitaelezea kila kitu hapa, kwa sababu mengi yake ni boilerplate ambayo huenda hutahitaji kubadilisha.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -643,7 +650,7 @@ export const config = createConfig({
   chains: [sepolia],
 ```
 
-Usanidi wa wagmi unajumuisha minyororo inayoungwa mkono na programu hii. Unaweza kuona [orodha ya minyororo inayopatikana](https://wagmi.sh/core/api/chains).
+Configuration ya wagmi inajumuisha minyororo inayoungwa mkono na programu hii. Unaweza kuona [orodha ya minyororo inayopatikana](https://wagmi.sh/core/api/chains).
 
 ```ts
   connectors: [
@@ -651,14 +658,14 @@ Usanidi wa wagmi unajumuisha minyororo inayoungwa mkono na programu hii. Unaweza
   ],
 ```
 
-[Kiunganishi hiki](https://wagmi.sh/core/api/connectors/injected) kinaturuhusu kuzungumza na mkoba uliosakinishwa kwenye kivinjari.
+[Connector hii](https://wagmi.sh/core/api/connectors/injected) inaturuhusu kuzungumza na mkoba uliosakinishwa kwenye kivinjari.
 
 ```ts
   transports: {
     [sepolia.id]: http()
 ```
 
-Mwisho wa HTTP wa chaguo-msingi unaokuja na Viem ni mzuri vya kutosha. Ikiwa tunataka URL tofauti, tunaweza kutumia `http("https:// hostname ")` au `webSocket("wss:// hostname ")`.
+HTTP endpoint ya default inayokuja na Viem inatosha. Ikiwa tunataka URL tofauti, tunaweza kutumia `http("https:// hostname ")` au `webSocket("wss:// hostname ")`.
 
 ```ts
   },
@@ -668,7 +675,7 @@ Mwisho wa HTTP wa chaguo-msingi unaokuja na Viem ni mzuri vya kutosha. Ikiwa tun
 
 ## Kuongeza mnyororo mwingine wa vitalu {#add-blockchain}
 
-Siku hizi kuna [suluhu nyingi za kuongeza ukubwa za L2](https://ethereum.org/layer-2/), na unaweza kutaka kuunga mkono baadhi ambazo viem haiungi mkono bado. Ili kufanya hivyo, unarekebisha `src/wagmi.ts`. Maagizo haya yanaelezea jinsi ya kuongeza [Optimism Sepolia](https://chainlist.org/chain/11155420).
+Siku hizi kuna [scaling solutions nyingi za L2](https://ethereum.org/layer-2/), na unaweza kutaka kuunga mkono baadhi ambazo viem haiungi mkono bado. Ili kufanya hivyo, unarekebisha `src/wagmi.ts`. Maagizo haya yanaelezea jinsi ya kuongeza [Optimism Sepolia](https://chainlist.org/chain/11155420).
 
 1.  Hariri `src/wagmi.ts`
 
@@ -678,7 +685,7 @@ Siku hizi kuna [suluhu nyingi za kuongeza ukubwa za L2](https://ethereum.org/lay
           import { defineChain } from 'viem'
           ```
 
-    B. Ongeza ufafanuzi wa mtandao. Huhitaji kufanya hivi kwa Optimism Sepolia, [tayari iko katika `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), lakini kwa njia hii unajifunza jinsi ya kuongeza mnyororo wa vitalu ambao hauko katika `viem`.
+    B. Ongeza network definition. Huhitaji kufanya hivi kwa Optimism Sepolia, [tayari iko katika `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), lakini kwa njia hii unajifunza jinsi ya kuongeza mnyororo wa vitalu ambao hauko katika `viem`.
 
           ```ts
           const optimismSepolia = defineChain({
@@ -701,7 +708,7 @@ Siku hizi kuna [suluhu nyingi za kuongeza ukubwa za L2](https://ethereum.org/lay
           })
           ```
 
-    C. Ongeza mnyororo mpya kwenye wito wa `createConfig`.
+    C. Ongeza mnyororo mpya kwenye mwito wa `createConfig`.
 
           ```ts
           export const config = createConfig({
@@ -717,7 +724,7 @@ Siku hizi kuna [suluhu nyingi za kuongeza ukubwa za L2](https://ethereum.org/lay
           })
           ```
 
-2.  Hariri `src/App.tsx` ili kutoa maoni kuhusu ubadilishaji wa kiotomatiki kwenda Sepolia. Kwenye mfumo wa uzalishaji, labda ungeonyesha vitufe vilivyo na viungo kwa kila mnyororo wa vitalu unaounga mkono.
+2.  Hariri `src/App.tsx` ili ku-comment out automatic switch kwenda Sepolia. Kwenye production system, labda ungeonyesha vitufe vyenye viungo kwa kila mnyororo wa vitalu unaounga mkono.
 
     ```ts
     /*
@@ -739,15 +746,15 @@ Siku hizi kuna [suluhu nyingi za kuongeza ukubwa za L2](https://ethereum.org/lay
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
-4.  Kwenye kivinjari chako.
+4.  Katika kivinjari chako.
 
-    A. Vinjari kwenye [ChainList](https://chainlist.org/chain/11155420?testnets=true) na ubofye mojawapo ya vitufe upande wa kulia wa jedwali ili kuongeza mnyororo kwenye mkoba wako.
+    A. Vinjari kwenye [ChainList](https://chainlist.org/chain/11155420?testnets=true) na ubofye moja ya vitufe upande wa kulia wa jedwali ili kuongeza mnyororo kwenye mkoba wako.
 
-    B. Katika programu, **Kata muunganisho** na kisha uunganishe tena ili kubadilisha mnyororo wa vitalu. Kuna njia nzuri zaidi za kushughulikia hili, lakini zingehitaji mabadiliko ya programu.
+    B. Katika programu, **Disconnect** na kisha uunganishe tena ili kubadilisha mnyororo wa vitalu. Kuna njia nzuri zaidi za kushughulikia hili, lakini zingehitaji mabadiliko ya programu.
 
 ## Hitimisho {#conclusion}
 

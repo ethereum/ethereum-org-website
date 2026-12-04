@@ -1,6 +1,6 @@
 ---
 title: Come fare lo swap di token
-description: Una guida su come fare lo swap di token su Ethereum.
+description: "Una guida passo passo per fare lo swap di token su Ethereum: connetti il tuo portafoglio a un exchange decentralizzato, controlla le commissioni e lo slittamento, e conferma lo scambio."
 lang: it
 ---
 
@@ -27,19 +27,19 @@ Interessante? Scopri di più su cos'è la [finanza decentralizzata (DeFi)](/defi
 ## 2. Seleziona la coppia di token di cui desideri fare lo swap {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Ad esempio, ETH e DAI. Assicurati di avere fondi in uno dei due token.
-![Common interface for swapping](./swap1.png)
+![Interfaccia comune per lo swap](./swap1.png)
 
 ## 3. Inserisci la quantità di token che vuoi scambiare e clicca su swap {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 L'exchange calcolerà automaticamente quanti token otterrai.
 
-![Common interface for swapping](./swap2.png)
+![Interfaccia comune per lo swap](./swap2.png)
 
 ## 4. Conferma la transazione {#4-confirm-the-transaction}
 
 Rivedi i dettagli della transazione. Controlla il tasso di cambio e qualsiasi altra commissione per evitare brutte sorprese.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Interfaccia comune per rivedere la transazione](./swap3.png)
 
 ## 5. Attendi che la transazione venga elaborata {#5-wait-for-the-transaction-to-be-processed}
 

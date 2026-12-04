@@ -35,6 +35,7 @@ lang: zh
 在基于角色的访问控制中，对敏感函数的访问权限分布在一组受信任的参与者之间。例如，一个账户可能负责铸造代币，而另一个账户执行升级或暂停合约。以这种方式去中心化访问控制消除了单点故障，并减少了用户的信任假设。
 
 ##### 使用多重签名钱包
+
 实现安全访问控制的另一种方法是使用[多重签名账户](/developers/docs/smart-contracts/#multisig)来管理合约。与常规 EOA 不同，多重签名账户由多个实体拥有，并且需要最少数量的账户（例如 5 个中的 3 个）的签名才能执行交易。
 
 使用多重签名进行访问控制引入了额外的安全层，因为对目标合约的操作需要多方的同意。如果必须使用 Ownable 模式，这尤其有用，因为它使攻击者或恶意内部人员更难出于恶意目的操纵敏感的合约函数。
@@ -73,11 +74,11 @@ contract VendingMachine {
 
 在[以太坊虚拟机](/developers/docs/evm/)中运行的代码的不可变性意味着智能合约在开发阶段需要更高水平的质量评估。广泛测试你的合约并观察其是否有任何意外结果，将在很大程度上提高安全性，并从长远来看保护你的用户。
 
-通常的方法是使用合约预期从用户那里接收的模拟数据编写小型单元测试。[单元测试](/developers/docs/smart-contracts/testing/#unit-testing)非常适合测试某些函数的功能并确保智能合约按预期工作。
+通常的方法是使用合约预期从用户那里接收的模拟数据编写小型单元测试。[单元测试](/developers/docs/smart-contracts/testing/#unit-testing-for-smart-contracts)非常适合测试某些函数的功能并确保智能合约按预期工作。
 
 不幸的是，如果单独使用，单元测试在提高智能合约安全性方面效果甚微。单元测试可能证明函数对于模拟数据执行正确，但单元测试的有效性仅取决于编写的测试。这使得很难检测到可能破坏智能合约安全性的遗漏边缘情况和漏洞。
 
-更好的方法是将单元测试与使用[静态和动态分析](/developers/docs/smart-contracts/testing/#static-dynamic-analysis)执行的基于属性的测试相结合。静态分析依赖于底层表示，例如[控制流图](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象语法树](https://deepsource.io/glossary/ast/)，来分析可达的程序状态和执行路径。同时，动态分析技术（例如[智能合约模糊测试](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用随机输入值执行合约代码，以检测违反安全属性的操作。
+更好的方法是将单元测试与使用[静态和动态分析](/developers/docs/smart-contracts/testing/#property-based-testing-for-smart-contracts)执行的基于属性的测试相结合。静态分析依赖于底层表示，例如[控制流图](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象语法树](https://deepsource.io/glossary/ast/)，来分析可达的程序状态和执行路径。同时，动态分析技术（例如[智能合约模糊测试](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用随机输入值执行合约代码，以检测违反安全属性的操作。
 
 [形式化验证](/developers/docs/smart-contracts/formal-verification)是另一种验证智能合约中安全属性的技术。与常规测试不同，形式化验证可以最终证明智能合约中不存在错误。这是通过创建一个捕获所需安全属性的形式化规范，并证明合约的形式化模型遵守该规范来实现的。
 
@@ -98,7 +99,7 @@ contract VendingMachine {
 
 建立漏洞赏金计划是实施外部代码审查的另一种方法。漏洞赏金是给予发现应用程序漏洞的个人（通常是白帽黑客）的财务奖励。
 
-如果使用得当，漏洞赏金会激励黑客社区的成员检查你的代码是否存在严重缺陷。一个真实的例子是“无限金钱漏洞”，该漏洞本可以让攻击者在 [Optimism](https://www.optimism.io/)（一个在以太坊上运行的[二层网络 (l2)](/layer-2/) 协议）上创建无限数量的以太币。幸运的是，一位白帽黑客[发现了这个缺陷](https://www.saurik.com/optimism.html)并通知了团队，[在此过程中获得了巨额奖金](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/)。
+如果使用得当，漏洞赏金会激励黑客社区的成员检查你的代码是否存在严重缺陷。一个真实的例子是“无限金钱漏洞”，该漏洞本可以让攻击者在 [Optimism](https://www.optimism.io/)（一个在以太坊上运行的[二层网络 (L2)](/layer-2/) 协议）上创建无限数量的以太币。幸运的是，一位白帽黑客[发现了这个缺陷](https://www.saurik.com/optimism.html)并通知了团队，[在此过程中获得了巨额奖金](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/)。
 
 一个有用的策略是根据面临风险的资金数额按比例设置漏洞赏金计划的奖金。这种被称为“[可扩展漏洞赏金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)”的方法为个人提供了财务激励，鼓励他们负责任地披露漏洞而不是利用它们。
 
@@ -306,6 +307,7 @@ contract Victim {
 总结来说，因为调用者的余额直到函数执行完成才被设置为 0，所以后续的调用将会成功，并允许调用者多次提取其余额。这种攻击可用于耗尽智能合约的资金，就像在 [2016 年 DAO 黑客攻击](https://www.coindesk.com/learn/understanding-the-dao-attack)中发生的那样。正如[重入漏洞利用的公开列表](https://github.com/pcaversaccio/reentrancy-attacks)所示，重入攻击在今天仍然是智能合约的一个关键问题。
 
 ##### 如何防止重入攻击
+
 处理重入的一种方法是遵循[检查-效果-交互模式](https://docs.soliditylang.org/en/develop/security-considerations.html#use-the-checks-effects-interactions-pattern)。这种模式对函数的执行进行排序，使得在继续执行之前执行必要检查的代码排在第一位，其次是操作合约状态的代码，最后是与其他合约或 EOA 交互的代码。
 
 检查-效果-交互模式用于下面显示的 `Victim` 合约的修订版中：
@@ -432,7 +434,8 @@ contract Attack {
 ```
 
 ##### 如何防止整数下溢和溢出
-从 0.8.0 版本开始，Solidity 编译器拒绝导致整数下溢和溢出的代码。但是，使用较低编译器版本编译的合约应该对涉及算术运算的函数执行检查，或者使用检查下溢/溢出的库（例如 [SafeMath](https://docs.openzeppelin.com/contracts/2.x/api/math)）。
+
+从 0.8.0 版本开始，Solidity 编译器拒绝导致整数下溢和溢出的代码。但是，使用较低编译器版本编译的合约应该对涉及算术运算的函数执行检查，或者使用检查下溢/溢出的库（例如 [SafeMath](https://docs.openzeppelin.com/contracts/3.x/api/math)）。
 
 #### 预言机操纵 {#oracle-manipulation}
 
@@ -447,6 +450,7 @@ DEX 价格通常是准确的，这在很大程度上归功于套利者恢复了�
 例如，攻击者可以在与你的借贷合约交互之前通过获取闪电贷来人为地抬高资产的现货价格。向 DEX 查询资产价格将返回高于正常值的值（由于攻击者的大量“买单”扭曲了对该资产的需求），从而允许他们借入比应有金额更多的资金。这种“闪电贷攻击”已被用于利用 DeFi 应用程序对价格预言机的依赖，导致协议损失数百万资金。
 
 ##### 如何防止预言机操纵
+
 [避免预言机操纵](https://www.cyfrin.io/blog/price-oracle-manipultion-attacks-with-examples)的最低要求是使用去中心化的预言机网络，该网络从多个来源查询信息以避免单点故障。在大多数情况下，去中心化预言机具有内置的加密经济激励措施，以鼓励预言机节点报告正确的信息，从而使它们比中心化预言机更安全。
 
 如果你计划向链上预言机查询资产价格，请考虑使用实现时间加权平均价格 (TWAP) 机制的预言机。[TWAP 预言机](https://docs.uniswap.org/contracts/v2/concepts/core-concepts/oracles)在两个不同的时间点（你可以修改）查询资产的价格，并根据获得的平均值计算现货价格。选择更长的时间段可以保护你的协议免受价格操纵，因为最近执行的大额订单无法影响资产价格。
@@ -459,9 +463,9 @@ DEX 价格通常是准确的，这在很大程度上归功于套利者恢复了�
 
 - **[形式化验证工具](/developers/docs/smart-contracts/formal-verification/#formal-verification-tools)** - _用于验证智能合约功能正确性并检查不变量的工具。_
 
-- **[智能合约审计服务](/developers/docs/smart-contracts/testing/#smart-contract-auditing-services)** - _为以太坊开发项目提供智能合约审计服务的组织列表。_
+- **[智能合约审计服务](#smart-contract-auditing-services)** - _为以太坊开发项目提供智能合约审计服务的组织列表。_
 
-- **[漏洞赏金平台](/developers/docs/smart-contracts/testing/#bug-bounty-platforms)** - _用于协调漏洞赏金并奖励负责任地披露智能合约中严重漏洞的平台。_
+- **[漏洞赏金平台](#bug-bounty-platforms)** - _用于协调漏洞赏金并奖励负责任地披露智能合约中严重漏洞的平台。_
 
 - **[Fork Checker](https://forkchecker.hashex.org/)** - _一个免费的在线工具，用于检查有关分叉合约的所有可用信息。_
 
@@ -561,9 +565,7 @@ DEX 价格通常是准确的，这在很大程度上归功于套利者恢复了�
 
 - [如何编写安全的智能合约](/developers/tutorials/secure-development-workflow/)
 
-- [如何使用斯莱瑟查找智能合约漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
-
-- [如何使用曼蒂科尔查找智能合约漏洞](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
+- [如何使用 Slither 寻找智能合约漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 
 - [智能合约安全指南](/developers/tutorials/smart-contract-security-guidelines/)
 

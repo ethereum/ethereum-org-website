@@ -9,7 +9,7 @@ O guia de estilo de tradução do ethereum.org contém algumas das diretrizes, i
 
 Este documento serve como um guia geral e não é específico para nenhum idioma.
 
-Se você tiver alguma dúvida, sugestão ou feedback, sinta-se à vontade para entrar em contato conosco pelo e-mail translations@ethereum.org, enviar uma mensagem para @ethdotorg no Crowdin ou [entrar no nosso Discord](https://discord.gg/ethereum-org), onde você pode nos enviar uma mensagem no canal #translations ou entrar em contato com qualquer um dos membros da equipe.
+Se você tiver alguma dúvida, sugestão ou feedback, sinta-se à vontade para entrar em contato conosco pelo e-mail translations@ethereum.org, enviar uma mensagem para @ethdotorg no Crowdin ou [entrar no nosso Discord](/discord/), onde você pode nos enviar uma mensagem no canal #translations ou entrar em contato com qualquer um dos membros da equipe.
 
 ## Usando o Crowdin {#using-crowdin}
 
@@ -77,8 +77,8 @@ Algumas strings contêm títulos de artigos externos. A maioria das nossas pági
 
 Você pode encontrar alguns exemplos de como essas strings se parecem para os tradutores e como identificá-las abaixo (os links para os artigos podem ser encontrados principalmente na parte inferior dessas páginas, na seção 'Leitura adicional'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Títulos de artigos na barra lateral.png](./article-titles-in-sidebar.png)
+![Títulos de artigos no editor.png](./article-titles-in-editor.png)
 
 ## Avisos do Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Se você vir um aviso como este, volte e verifique novamente a tradução sugeri
 **Nunca ignore esses avisos, pois eles geralmente significam que algo está errado ou que falta uma parte fundamental do texto de origem na tradução.**
 
 Um exemplo de um aviso do Crowdin quando você esquece de adicionar uma tag à sua tradução:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Exemplo de um aviso do Crowdin](./crowdin-warning-example.png)
 
 ## Lidando com tags e trechos de código {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Grande parte do conteúdo de origem contém tags e variáveis, que são destacad
 Para facilitar o gerenciamento de tags e copiá-las diretamente da origem, recomendamos alterar suas configurações no editor do Crowdin.
 
 1. Abra as configurações
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Como abrir as configurações no editor](./editor-settings.png)
 
 2. Role para baixo até a seção 'HTML tags displaying' (Exibição de tags HTML)
 
 3. Selecione 'Hide' (Ocultar)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Por favor, selecione 'Hide'](./hide-tags.png)
 
 4. Clique em 'Save' (Salvar)
 
@@ -119,7 +119,7 @@ Eles devem ser idênticos à origem e não devem ser alterados ou traduzidos. Se
 
 A melhor maneira de lidar com links é copiá-los diretamente da origem, clicando neles ou usando o botão 'Copy Source' (Copiar origem) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Exemplo de link.png](./example-of-link.png)
 
 Os links também aparecem no texto de origem na forma de tags (ou seja, `<0>` `</0>`). Se você passar o mouse sobre a tag, o editor mostrará seu conteúdo completo - às vezes, essas tags representarão links.
 
@@ -127,7 +127,7 @@ Os links também aparecem no texto de origem na forma de tags (ou seja, `<0>` `<
 
 Se a ordem das tags for alterada, o link que elas representam será quebrado.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Exemplo de links dentro de tags.png](./example-of-links-inside-tags.png)
 
 **Tags e variáveis**
 
@@ -143,7 +143,7 @@ Descentralizado - _Texto traduzível_
 
 `</strong>` - _Tag de fechamento_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Exemplo de tags 'strong'.png](./example-of-strong-tags.png)
 
 Os trechos de código devem ser abordados de forma um pouco diferente das outras tags, pois contêm código que não deve ser traduzido.
 
@@ -155,13 +155,13 @@ nonce - _Texto não traduzível_
 
 `</code>` - _Tag de fechamento_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Exemplo de trechos de código.png](./example-of-code-snippets.png)
 
 O texto de origem também contém tags encurtadas, que contêm apenas números, o que significa que sua função não é imediatamente óbvia. Você pode passar o mouse sobre essas tags para ver exatamente qual função elas desempenham.
 
 No exemplo abaixo, você pode ver que passar o mouse sobre a tag `<0>` mostra que ela representa `<code>` e contém um trecho de código, portanto, o conteúdo dentro dessas tags não deve ser traduzido.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Exemplo de tags ambíguas.png](./example-of-ambiguous-tags.png)
 
 ## Formas curtas vs. completas/abreviações {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ O texto do botão pode ser identificado visualizando as capturas de tela de cont
 
 As traduções para botões devem ser as mais curtas possíveis, para evitar incompatibilidades de formatação. Além disso, as traduções de botões devem ser imperativas, ou seja, apresentar um comando ou solicitação.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Como encontrar um botão.png](./how-to-find-a-button.png)
 
 ## Traduzindo para a inclusão {#translating-for-inclusivity}
 

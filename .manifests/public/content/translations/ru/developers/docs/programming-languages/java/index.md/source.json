@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/programming-languages/java/index.md",
-  "generatedAt": "2026-06-19T18:49:54.584Z",
-  "rootHash": "8c2d8149c246",
+  "generatedAt": "2026-12-01T04:32:43.475Z",
+  "rootHash": "edb7cc691477",
   "tree": {
     "contentHash": "49d597d2b809",
-    "anchorHash": "fbce47465573",
+    "anchorHash": "6f852296a4be",
     "children": {
       "frontmatter:title": {
         "contentHash": "f9ab7ab2c95e",
@@ -103,7 +103,7 @@
       },
       "working-with-ethereum-clients": {
         "contentHash": "0418dd740943",
-        "anchorHash": "7ac4892bd1bc",
+        "anchorHash": "02e0f4e2f6bd",
         "labelHash": "a15cd2854203",
         "children": {
           "_label": {
@@ -196,7 +196,7 @@
           },
           "link:10": {
             "contentHash": "6f85e0c825d0",
-            "anchorHash": "ef02219cc317"
+            "anchorHash": "46b185c4487a"
           },
           "prose:24": {
             "contentHash": "3973e022e932",
@@ -204,7 +204,7 @@
           },
           "link:11": {
             "contentHash": "7b364c02ee4b",
-            "anchorHash": "920eb7bdda9d"
+            "anchorHash": "602e691fd87f"
           },
           "prose:25": {
             "contentHash": "3973e022e932",
@@ -212,7 +212,7 @@
           },
           "link:12": {
             "contentHash": "2f9e0996fa7d",
-            "anchorHash": "ea1d85614b80"
+            "anchorHash": "85b015e86939"
           }
         },
         "childrenOrder": [
@@ -426,5 +426,5 @@
       "java-community-contributors"
     ]
   },
-  "sourceCommitSha": "f81744420359dc1f7c24ec7290b16ff6591fd2e0"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

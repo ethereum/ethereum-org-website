@@ -1,5 +1,36 @@
 import type { NetworkUpgradeData } from "@/lib/types"
 
+/** The upgrade's moment, shown in UTC. */
+export const UPGRADE_DATE_FORMAT: Intl.DateTimeFormatOptions = {
+  timeZone: "UTC",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  second: "numeric",
+  timeZoneName: "short",
+}
+
+/** Block, epoch and slot rows: the `page-history` label key and explorer link. */
+export const UPGRADE_CHAIN_LINKS = [
+  {
+    field: "blockNumber",
+    key: "page-history-block-number",
+    explorer: "https://eth.blockscout.com/block/",
+  },
+  {
+    field: "epochNumber",
+    key: "page-history-epoch-number",
+    explorer: "https://beaconcha.in/epoch/",
+  },
+  {
+    field: "slotNumber",
+    key: "page-history-slot-number",
+    explorer: "https://beaconcha.in/slot/",
+  },
+] as const
+
 const networkUpgradeSummaryData: NetworkUpgradeData = {
   fusaka: {
     dateTimeAsString: "2025-12-03T21:49:11.000Z",

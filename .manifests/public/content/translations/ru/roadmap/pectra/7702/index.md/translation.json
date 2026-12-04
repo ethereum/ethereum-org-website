@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "locale": "ru",
-  "translatedAt": "2026-06-08T10:30:36.377Z",
-  "englishManifestHash": "223d09081b9f",
+  "translatedAt": "2026-12-04T05:52:54.386Z",
+  "englishManifestHash": "d42cceb5d86e",
   "placeholderOrder": [
     "CODEBLOCK-73f27b",
     "CODE-c5f58d",
-    "LINK-60423a",
+    "LINK-1c58fa",
     "LINK-5f8b9c",
     "LINK-33699a",
     "LINK-0e708a",
@@ -33,6 +33,7 @@
     "CODE-b760f4",
     "CODE-c3f202",
     "CODE-281395",
+    "LINK-29958e",
     "LINK-da24e5",
     "LINK-f3ae1b",
     "LINK-6c0804",
@@ -111,7 +112,7 @@
         "content": "chain_id=0"
       }
     },
-    "LINK-60423a": {
+    "LINK-1c58fa": {
       "type": "link",
       "values": {
         "url": "https://www.erc4337.io/bundlers"
@@ -181,6 +182,12 @@
       "type": "link",
       "values": {
         "url": "https://docs.safe.global/advanced/eip-7702/7702-safe"
+      }
+    },
+    "LINK-29958e": {
+      "type": "link",
+      "values": {
+        "url": "/guides/how-to-check-and-remove-eip-7702-delegation/"
       }
     },
     "LINK-da24e5": {
@@ -258,7 +265,7 @@
   },
   "sections": {
     "_all": {
-      "translatedAt": "2026-06-08T10:30:36.377Z",
+      "translatedAt": "2026-12-04T05:52:54.386Z",
       "status": "success"
     }
   }

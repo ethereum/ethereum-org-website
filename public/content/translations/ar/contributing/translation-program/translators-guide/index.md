@@ -9,7 +9,7 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 
 تُعد هذه الوثيقة دليلاً عامًا وليست مخصصة لأي لغة بعينها.
 
-إذا كانت لديك أي أسئلة أو اقتراحات أو ملاحظات، فلا تتردد في التواصل معنا على <span dir="ltr">translations@ethereum.org</span>، أو إرسال رسالة إلى <span dir="ltr">@ethdotorg</span> على Crowdin، أو [الانضمام إلى ديسكورد الخاص بنا](https://discord.gg/ethereum-org)، حيث يمكنك مراسلتنا في قناة <span dir="ltr">#translations</span> أو التواصل مع أي من أعضاء الفريق.
+إذا كانت لديك أي أسئلة أو اقتراحات أو ملاحظات، فلا تتردد في التواصل معنا على <span dir="ltr">translations@ethereum.org</span>، أو إرسال رسالة إلى <span dir="ltr">@ethdotorg</span> على Crowdin، أو [الانضمام إلى ديسكورد الخاص بنا](/discord/)، حيث يمكنك مراسلتنا في قناة <span dir="ltr">#translations</span> أو التواصل مع أي من أعضاء الفريق.
 
 ## استخدام Crowdin {#using-crowdin}
 
@@ -77,8 +77,8 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 
 يمكنك العثور على بعض الأمثلة لما تبدو عليه هذه النصوص للمترجمين وكيفية التعرف عليها أدناه (يمكن العثور على روابط المقالات في الغالب في أسفل هذه الصفحات، في قسم 'قراءة المزيد'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![عناوين المقالات في الشريط الجانبي.png](./article-titles-in-sidebar.png)
+![عناوين المقالات في المحرر.png](./article-titles-in-editor.png)
 
 ## تحذيرات Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 **لا تتجاهل هذه التحذيرات أبدًا، لأنها تعني عادةً أن هناك خطأ ما، أو أن الترجمة تفتقر إلى جزء رئيسي من النص المصدر.**
 
 مثال على تحذير Crowdin عندما تنسى إضافة علامة إلى ترجمتك:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![مثال على تحذير Crowdin](./crowdin-warning-example.png)
 
 ## التعامل مع العلامات ومقتطفات التعليمات البرمجية {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 لتسهيل إدارة العلامات ونسخها مباشرة من المصدر، نوصي بتغيير إعداداتك في محرر Crowdin.
 
 1. افتح الإعدادات
-   ![How to open settings in the editor](./editor-settings.png)
+   ![كيفية فتح الإعدادات في المحرر](./editor-settings.png)
 
 2. قم بالتمرير لأسفل إلى قسم 'عرض علامات HTML' (<span dir="ltr">HTML tags displaying</span>)
 
 3. حدد 'إخفاء' (<span dir="ltr">Hide</span>)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![يرجى تحديد 'إخفاء'](./hide-tags.png)
 
 4. انقر على 'حفظ' (<span dir="ltr">Save</span>)
 
@@ -119,7 +119,7 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 
 أفضل طريقة للتعامل مع الروابط هي نسخها مباشرة من المصدر، إما بالنقر عليها أو باستخدام زر 'نسخ المصدر' (<span dir="ltr">Copy Source</span>) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![مثال على رابط.png](./example-of-link.png)
 
 تظهر الروابط أيضًا في النص المصدر في شكل علامات (أي `<0>` `</0>`). إذا قمت بتمرير الماوس فوق العلامة، فسيعرض المحرر محتواها بالكامل - في بعض الأحيان ستمثل هذه العلامات روابط.
 
@@ -127,7 +127,7 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 
 إذا تم تغيير ترتيب العلامات، فسيتم كسر الرابط الذي تمثله.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![مثال على روابط داخل علامات.png](./example-of-links-inside-tags.png)
 
 **العلامات والمتغيرات**
 
@@ -143,7 +143,7 @@ description: "إرشادات ونصائح لمترجمي ⁦ethereum.org⁩"
 
 `</strong>` - _علامة إغلاق_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![مثال على علامات 'strong'.png](./example-of-strong-tags.png)
 
 يجب التعامل مع مقتطفات التعليمات البرمجية بشكل مختلف قليلاً عن العلامات الأخرى، لأنها تحتوي على تعليمات برمجية لا ينبغي ترجمتها.
 
@@ -155,13 +155,13 @@ nonce - _نص غير قابل للترجمة_
 
 `</code>` - _علامة إغلاق_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![مثال على مقتطفات برمجية.png](./example-of-code-snippets.png)
 
 يحتوي النص المصدر أيضًا على علامات مختصرة، والتي تحتوي فقط على أرقام، مما يعني أن وظيفتها ليست واضحة على الفور. يمكنك تمرير الماوس فوق هذه العلامات لمعرفة الوظيفة التي تخدمها بالضبط.
 
 في المثال أدناه، يمكنك أن ترى أن تمرير الماوس فوق العلامة `<0>` يوضح أنها تمثل `<code>` وتحتوي على مقتطف تعليمات برمجية، وبالتالي لا ينبغي ترجمة المحتوى الموجود داخل هذه العلامات.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![مثال على علامات غامضة.png](./example-of-ambiguous-tags.png)
 
 ## الصيغ القصيرة مقابل الصيغ الكاملة/الاختصارات {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ nonce - _نص غير قابل للترجمة_
 
 يجب أن تكون ترجمات الأزرار قصيرة قدر الإمكان، لمنع عدم تطابق التنسيق. بالإضافة إلى ذلك، يجب أن تكون ترجمات الأزرار بصيغة الأمر، أي تقديم أمر أو طلب.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![كيفية العثور على زر.png](./how-to-find-a-button.png)
 
 ## الترجمة من أجل الشمولية {#translating-for-inclusivity}
 

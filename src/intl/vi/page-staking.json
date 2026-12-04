@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Truy cập Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Chỉ số trình xác thực",
   "comp-withdrawal-credentials-verify": "Xác minh trên {network}",
-  "page-staking-withdrawals-when": "Đã ra mắt!",
   "page-staking-image-alt": "Hình ảnh linh vật Tê giác cho staking launchpad.",
   "page-staking-benefits-1-title": "Kiếm phần thưởng",
   "page-staking-benefits-1-description": "Phần thưởng được trao cho các hành động giúp mạng lưới đạt được <a>đồng thuận</a>. Bạn sẽ nhận được phần thưởng khi chạy phần mềm phân lô các giao dịch một cách chính xác vào các khối mới và kiểm tra công việc của các trình xác thực khác vì đó là điều giúp chuỗi hoạt động an toàn.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Cách đặt cọc ETH của bạn",
   "page-staking-toc-comparison-of-options": "So sánh các tùy chọn đặt cọc",
   "page-staking-toc-further": "Đọc thêm",
-  "page-staking-dom-info-title": "Đặt cọc với Ethereum",
   "page-staking-join-community": "Tham gia cộng đồng người đặt cọc",
   "page-staking-join-community-desc": "EthStaker là một cộng đồng để mọi người thảo luận và tìm hiểu về việc đặt cọc trên Ethereum. Tham gia cùng hàng chục nghìn thành viên từ khắp nơi trên thế giới để nhận lời khuyên, hỗ trợ và trò chuyện về mọi thứ liên quan đến việc đặt cọc.",
   "page-staking-meta-description": "Tổng quan về việc đặt cọc Ethereum: rủi ro, phần thưởng, yêu cầu và nơi thực hiện.",
   "page-staking-meta-title": "Đặt cọc Ethereum: Nó hoạt động như thế nào?",
-  "page-staking-withdrawals-important-notices": "Thông báo quan trọng",
-  "page-staking-withdrawals-important-notices-desc": "Việc rút tiền hiện chưa khả dụng. Vui lòng đọc <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Câu hỏi thường gặp về The Merge Eth2 và sau The Merge</a> để biết thêm thông tin.",
   "page-upgrades-merge-btn": "Tìm hiểu thêm về The Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Đăng ký Blog EF</a> để nhận thông báo qua email về các thông báo giao thức mới nhất.",
   "page-staking-any-amount": "Bất kỳ số lượng nào",
   "page-staking-network-testnet": "mạng thử nghiệm {network}"
 }

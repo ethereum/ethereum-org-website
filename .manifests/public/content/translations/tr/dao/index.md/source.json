@@ -1,22 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/dao/index.md",
-  "generatedAt": "2026-06-29T23:55:49.453Z",
-  "rootHash": "45a899f17813",
+  "generatedAt": "2026-11-27T10:03:07.273Z",
+  "rootHash": "8cb9f9bb26cf",
   "tree": {
-    "contentHash": "591aaddbbb70",
-    "anchorHash": "cdd781825736",
+    "contentHash": "2327c4fcad5d",
+    "anchorHash": "70b5343b5094",
     "children": {
       "frontmatter:title": {
         "contentHash": "a4b49ad8bfca",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "cb462b836707"
+        "contentHash": "cb462b836707",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "fa12a2303047",
+        "contentHash": "44436cc3eee6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -40,8 +40,27 @@
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:summaryPoints": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "ff43ba83572f",
+        "anchorHash": "918e1f78a588",
+        "children": {
+          "0": {
+            "contentHash": "f8de8d50e6c6",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "ee08a7d764d7",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "5637e922505c",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2"
+        ]
       },
       "what-are-daos": {
         "contentHash": "ccf71fa4314a",
@@ -958,5 +977,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

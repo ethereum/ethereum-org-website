@@ -1,31 +1,50 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/latest/building-on-ethereum-in-2026/index.md",
-  "generatedAt": "2026-06-03T06:59:22.853Z",
-  "rootHash": "483e69529ebb",
+  "generatedAt": "2026-12-02T23:11:01.707Z",
+  "rootHash": "07c653e0f62f",
   "tree": {
-    "contentHash": "1dcf551c3115",
-    "anchorHash": "322cd04fe6d0",
+    "contentHash": "0d1272de6c6d",
+    "anchorHash": "04e0df0300a1",
     "children": {
       "frontmatter:title": {
-        "contentHash": "78c30c0b8f71",
+        "contentHash": "32e25300411b",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "d2afcfe8bac3",
+        "contentHash": "8e968a8c3bcf",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:author": {
         "contentHash": "e3b0c44298fc",
-        "anchorHash": "320fc488a16e"
+        "anchorHash": "fc7c73a89b18"
       },
       "frontmatter:team": {
         "contentHash": "e3b0c44298fc",
-        "anchorHash": "d0b40ef7405d"
+        "anchorHash": "9e847484a658"
       },
       "frontmatter:tags": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "358c83b897ba",
+        "anchorHash": "918e1f78a588",
+        "children": {
+          "0": {
+            "contentHash": "3dfd705f6349",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "1": {
+            "contentHash": "1859ef770ef0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "2": {
+            "contentHash": "5b7f82e5486d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "0",
+          "1",
+          "2"
+        ]
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
@@ -36,8 +55,8 @@
         "anchorHash": "d04b0e60b713"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "dffd871a1f2f"
+        "contentHash": "dffd871a1f2f",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",
@@ -199,32 +218,42 @@
         ]
       },
       "whats-next": {
-        "contentHash": "fa429daeded1",
-        "anchorHash": "05e1f0bba5b3",
+        "contentHash": "f97179336df8",
+        "anchorHash": "313054470516",
         "labelHash": "8cfb34cea155",
         "children": {
           "_label": {
             "contentHash": "8cfb34cea155",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:1": {
-            "contentHash": "37b6195757cc",
+          "prose:2": {
+            "contentHash": "f893709013ae",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
+            "contentHash": "71e362a11627",
+            "anchorHash": "cb9501741aff"
+          },
+          "prose:3": {
+            "contentHash": "8c7aaeda5c03",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:1": {
             "contentHash": "72bdb517afef",
             "anchorHash": "54e7ad503c0f"
           },
-          "prose:2": {
+          "prose:4": {
             "contentHash": "81403b0b9d6f",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:1",
+          "prose:2",
           "link:0",
-          "prose:2"
+          "prose:3",
+          "link:1",
+          "prose:4"
         ]
       },
       "what-to-build-differently-now": {
@@ -416,5 +445,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3d9ccec5aac63a907c96f18f2699f8c05f31816d"
+  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
 }

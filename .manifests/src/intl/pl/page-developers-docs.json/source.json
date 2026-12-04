@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-developers-docs.json",
-  "generatedAt": "2026-07-22T22:34:59.700Z",
-  "rootHash": "df9ae61c1fb6",
+  "generatedAt": "2026-12-01T04:22:46.306Z",
+  "rootHash": "0196963c75f6",
   "tree": {
-    "contentHash": "e7305f8ceb29",
-    "anchorHash": "bb976a3dd643",
+    "contentHash": "5fb339d452bb",
+    "anchorHash": "630346a9ebc3",
     "children": {
       "docs-nav-accounts": {
         "contentHash": "8a7c8b67fe8b",
@@ -171,16 +171,8 @@
         "contentHash": "e30636222dc3",
         "anchorHash": "e3b0c44298fc"
       },
-      "docs-nav-erc-777": {
-        "contentHash": "f3d162f0225a",
-        "anchorHash": "e3b0c44298fc"
-      },
       "docs-nav-erc-1155": {
         "contentHash": "96233e154782",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "docs-nav-erc-4626": {
-        "contentHash": "f4750de27efe",
         "anchorHash": "e3b0c44298fc"
       },
       "docs-nav-ethereum-client-apis": {
@@ -607,22 +599,6 @@
         "contentHash": "c01a15e11cdb",
         "anchorHash": "e3b0c44298fc"
       },
-      "layer-2-arbitrum-note": {
-        "contentHash": "7a4f8275a704",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "layer-2-boba-note": {
-        "contentHash": "3e4ed5fce7c7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "layer-2-metis-note": {
-        "contentHash": "d5413a379574",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "layer-2-optimism-note": {
-        "contentHash": "34c469663829",
-        "anchorHash": "e3b0c44298fc"
-      },
       "banner-page-incomplete": {
         "contentHash": "b122b7056047",
         "anchorHash": "e3b0c44298fc"
@@ -678,9 +654,7 @@
       "docs-nav-elixir",
       "docs-nav-erc-20",
       "docs-nav-erc-721",
-      "docs-nav-erc-777",
       "docs-nav-erc-1155",
-      "docs-nav-erc-4626",
       "docs-nav-ethereum-client-apis",
       "docs-nav-ethereum-client-apis-description",
       "docs-nav-ethereum-stack",
@@ -787,14 +761,10 @@
       "page-calltocontribute-link-2",
       "page-calltocontribute-span",
       "page-calltocontribute-title",
-      "layer-2-arbitrum-note",
-      "layer-2-boba-note",
-      "layer-2-metis-note",
-      "layer-2-optimism-note",
       "banner-page-incomplete",
       "next",
       "previous"
     ]
   },
-  "sourceCommitSha": "5b981c8a5bf1439902c9c764add8642d7f283824"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

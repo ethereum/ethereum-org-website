@@ -7,7 +7,7 @@ Patterns that aren't in the SKILL.md's inline gotchas section but come up when y
 Gemini's output token limit is ~65K. Per-section calls keep this manageable. Bulk calls (rare in current pipeline; JSON batching exists) can hit it.
 
 - Markdown is translated section-by-section in Phase 4 — output budget is per-section, not per-file
-- JSON files use chunked translation via `src/scripts/intl-pipeline/lib/llm/json-batcher.ts` — chunks are size-limited (64KB by default), preferring more smaller calls over fewer larger ones
+- JSON files use chunked translation via `src/scripts/intl-pipeline/lib/llm/json-batcher.ts` — chunks are size-limited (`MAX_CHUNK_BYTES`, 32KB, in `constants.ts`), preferring more smaller calls over fewer larger ones
 - If a section's output is truncated, the manifest does NOT stamp (Phase 6 only stamps on success). Next run retries.
 
 ## `intl-content-tree` is a separate npm package
@@ -18,7 +18,7 @@ If a `ChangeSet` or `DiffResult` looks wrong, the bug may be in the package, not
 
 - The mutation appears in the package's own test fixtures
 - The output of `parseMarkdown`/`parseJson` on the affected content
-- Whether your change is a known limitation (e.g., image alt text is currently NOT classified as translatable — known gap)
+- Whether your change is a known limitation (e.g., HTML `<img alt>` is not translated; markdown image alt is, but only in sections the pipeline retranslates -- known-patterns #119; `mode: alt_backfill` catches up the rest)
 
 ## HTML entity handling in JSX attribute pass
 
@@ -31,7 +31,7 @@ Known past failures: Gemini leaving raw `"` inside `title="..."` attributes, bre
 - `public/content/translations/{lang}/path/to/file.md` mirrors `public/content/path/to/file.md`
 - `src/intl/{lang}/page-foo.json` mirrors `src/intl/en/page-foo.json`
 
-Don't deviate. Renaming a content file means renaming six files per locale (file + 2 manifests, times English source). The pipeline doesn't track renames cleanly across languages; if you need to rename, consider running `stamp_only` after.
+Don't deviate. Renaming a content file means renaming six files per locale (file + 2 manifests, times English source). The pipeline doesn't track renames across languages: move each locale file and its `.manifests/` directory together, or the pair at the new path is fully re-translated.
 
 ## 24 vs 25 language confusion
 
@@ -76,3 +76,10 @@ There is no `TARGET_FILES` env var — the sanitizer only reads `TARGET_LANGUAGE
 
 ETHGlossary entries have `id` (slug, e.g., `"vitalik-buterin"`) and `term` (display form, e.g., `"Vitalik Buterin"`). Per-term lookups use the ID; the API also matches aliases intelligently. When searching, prefer the slug ID; for display, use the term.
 
+## Output length floor is script-aware
+
+`validateTranslatedMarkdown` rejects output below a fraction of the English character count as truncated. That fraction is not one number: CJK renders the same content in far fewer characters, so `zh`, `zh-tw`, `ja` and `ko` get a 0.2 floor and everything else 0.3 (`LENGTH_FLOOR_*` in `output-validation.ts`). Measured across `public/content`, whole-file translated/English ratios are median 0.49 / min 0.34 for zh and zh-tw, 0.64 / 0.47 for ja and ko, and >=0.76 for every other locale; chunk-level ratios run lower than whole-file ones.
+
+The flat 0.3 floor that predated this is what kept `whitepaper/index.md` zh + zh-tw failing every scheduled run from 2026-07-30 to 2026-08-20 — a correct 0.245-ratio chunk read as truncation, three retries burned, no manifest stamped, and the next run repeated the entire 90KB file. If you see `Suspiciously short` for a locale that legitimately compresses, check the floor before blaming the model. Keep in mind this floor is the only truncation check in the run path: `verify-structure.ts` exists but is a standalone CLI, not wired into `main.ts`.
+
+The call site must pass `targetLanguage` — omitting it silently falls back to the 0.3 default.

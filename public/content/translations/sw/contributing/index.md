@@ -5,45 +5,46 @@ description: Jifunze kuhusu njia tofauti unazoweza kuchangia kwenye ethereum.org
 lang: sw
 ---
 
-Ethereum.org ni mradi unaoendeshwa kwa programu huria wenye wachangiaji **12 000+** wanaosaidia kutafsiri, kuandika, kusanifu na kudumisha tovuti.
+Ethereum.org ni mradi unaoendeshwa kwa programu huria wenye wachangiaji **12,000+** wanaosaidia kutafsiri, kuandika, kusanifu na kudumisha tovuti.
 
-Sisi ni jamii inayokaribisha ambayo itakusaidia kukua na kuelimika katika mfumo wa ikolojia wa [Ethereum](/) huku pia ukichangia kwa maana na kupata uzoefu unaofaa kwa vitendo!
+Sisi ni jamii inayokaribisha ambayo itakusaidia kukua na kuelimika katika mfumo wa ikolojia wa [Ethereum](/) huku pia ukichangia kwa maana na kupata uzoefu unaofaa wa vitendo!
 
 ## Njia za kuchangia {#ways-to-contribute}
 
 **Tafsiri**
-- [Ripoti hitilafu ya tafsiri](https://github.com/ethereum/ethereum-org-website/issues/new/choose) – [Programu ya Tafsiri](/contributing/translation-program/) inafungwa na haifanyi tena uingizaji wa watafsiri wapya
+- [Ripoti kosa la tafsiri](https://github.com/ethereum/ethereum-org-website/issues/new/choose) – [Programu ya Tafsiri](/contributing/translation-program/) inafungwa na haifanyi tena uingizaji wa watafsiri wapya
 
 **Uendelezaji**
-- [Fanyia kazi suala lililo wazi](https://github.com/ethereum/ethereum-org-website/issues) – Kazi tuliyotambua ambayo inahitaji kufanywa
+- [Fanyia kazi suala lililo wazi](https://github.com/ethereum/ethereum-org-website/issues) – Kazi tuliyotambua inayohitaji kufanywa
 
 **Usanifu**
 - [Saidia kusanifu tovuti](/contributing/design/) – Wasanifu wa viwango vyote wanaweza kuchangia ili kuboresha tovuti
 
 **Maudhui**
 - [Unda/hariri maudhui](/contributing/#how-to-update-content) – Pendekeza kurasa mpya au fanya marekebisho kwa yale yaliyopo tayari
-- [Andika makala ya mjenzi](/contributing/adding-articles/) - Changia makala kwa ajili ya sehemu ya [Hivi Karibuni](/latest/)
+- [Andika makala ya mjenzi](/contributing/adding-articles/) - Changia makala kwa ajili ya sehemu ya [Hivi Punde](/latest/)
 - [Ongeza rasilimali za jamii](/contributing/content-resources/) – Ongeza makala au rasilimali muhimu kwenye ukurasa husika
 - [Pendekeza ripoti](/contributing/adding-reports/) - Pendekeza ripoti ya utafiti kwa ajili ya ukurasa wa [Ripoti](/reports/)
-- [Shiriki hadithi yako](/contributing/adding-community-stories/) - Wasilisha hadithi kuhusu uzoefu wako binafsi na teknolojia za programu huria na patakatifu, jinsi mfumo wa ikolojia wa Ethereum umeathiri maisha yako, au jinsi wewe na jamii yako mnavyotumia Ethereum
+- [Shiriki hadithi yako](/contributing/adding-community-stories/) - Wasilisha hadithi kuhusu uzoefu wako binafsi na teknolojia za programu huria na hifadhi, jinsi mfumo wa ikolojia wa Ethereum umeathiri maisha yako, au jinsi wewe na jamii yako mnavyotumia Ethereum
 - [Maswali](/contributing/quizzes/) – Ongeza, sasisha, na ufute benki za maswali kwa ajili ya ukurasa husika
 - [Pendekeza rasilimali ya usanifu](/contributing/design/adding-design-resources/) – Ongeza, sasisha, na ufute rasilimali muhimu za usanifu
 - [Pendekeza video](/contributing/adding-videos/) – Pendekeza video ya kuelimisha kwa ajili ya matunzio ya video
+- [Ongeza neno la faharasa](/contributing/adding-glossary-terms/) – Ongeza au sasisha neno katika [faharasa ya Ethereum](/glossary/)
 
 **Mawazo ya vipengele**
 - [Omba kipengele](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=Type%3A+Feature&template=feature_request.yaml&title=) – Tujulishe kuhusu mawazo yoyote uliyo nayo kwa ajili ya kipengele kipya au usanifu
 
 **Orodha za bidhaa**
-- [Ongeza ubadilishaji](/contributing/adding-exchanges/) – Ongeza ubadilishaji kwenye [kitafuta ubadilishaji](/get-eth/#country-picker) chetu
-- [Ongeza bidhaa](/contributing/adding-products/) – Ongeza programu tumizi iliyogatuliwa (dapp) au mkoba kwenye ukurasa husika
-- [Ongeza zana za msanidi](/contributing/adding-developer-tools/) – Ongeza zana ya msanidi kwenye ukurasa husika
-- [Ongeza tabaka la 2 (l2)](/contributing/adding-layer-2s/) – Ongeza tabaka la 2 (l2) kwenye ukurasa husika
+- [Ongeza soko la kubadilisha fedha](/contributing/adding-exchanges/) – Ongeza soko la kubadilisha fedha kwenye [kitafuta soko letu la kubadilisha fedha](/get-eth/#country-picker)
+- [Ongeza bidhaa](/contributing/adding-products/) – Ongeza dapp au mkoba kwenye ukurasa husika
+- [Ongeza zana za wasanidi](/contributing/adding-developer-tools/) – Ongeza zana ya msanidi kwenye ukurasa husika
+- [Ongeza tabaka la 2](/contributing/adding-layer-2s/) – Ongeza tabaka la 2 kwenye ukurasa husika
 - [Ongeza bidhaa au huduma ya uwekaji dhamana](/contributing/adding-staking-products/) – Ongeza mradi unaosaidia kuwezesha uwekaji dhamana wa kujitegemea, uwekaji dhamana wa pamoja, au kuweka hisa kama huduma
 - [Ongeza mkoba](/contributing/adding-wallets/) – Ongeza mkoba kwa ajili ya [ukurasa wa kutafuta mikoba](/wallets/find-wallet/)
-- [Pendekeza mradi kwa ajili ya ukurasa wetu wa sayansi iliyogatuliwa (desci)](/contributing/adding-desci-projects/) – Ongeza mradi uliojengwa kwenye Ethereum ambao unachangia katika sayansi iliyogatuliwa (desci)
+- [Pendekeza mradi kwa ajili ya ukurasa wetu wa DeSci](/contributing/adding-desci-projects/) – Ongeza mradi uliojengwa kwenye Ethereum unaochangia katika sayansi iliyogatuliwa
 - [Ongeza rasilimali](/contributing/adding-resources/) – Ongeza rasilimali muhimu kwenye ukurasa wowote husika
 
-Una maswali yoyote? 🤔 Jiunge na [seva yetu ya Discord](https://discord.gg/ethereum-org)
+Una maswali yoyote? 🤔 Jiunge na [seva yetu ya Discord](/discord/)
 
 ## Kazi nzuri za kwanza ili kuanza kuchangia {#good-first-tasks-to-start-contributing}
 
@@ -55,14 +56,14 @@ Hizi ni baadhi ya kazi za sasa ambazo unaweza kutusaidia kutatua na kuwajibika n
 
 ## Jinsi ya kufanya kazi kwenye ethereum.org {#how-to-update-content}
 
-Kwa ajili ya kuchangia (kuongeza au kuhariri maudhui au vielelezo kwenye tovuti, kurekebisha hitilafu, kufanyia kazi kazi zilizo wazi) utahitaji akaunti ya [GitHub](https://github.com/).
+Ili kuchangia (kuongeza au kuhariri maudhui au vielelezo kwenye tovuti, kurekebisha hitilafu, kufanyia kazi kazi zilizo wazi) utahitaji akaunti ya [GitHub](https://github.com/).
 
 Masasisho yote yanafanywa kupitia mchakato wa PR wa GitHub. Hii inamaanisha unaunda nakala ya ndani ya tovuti, unafanya mabadiliko yako na kuomba kuunganisha mabadiliko yako. Ikiwa hujawahi kufanya hivi hapo awali, fuata maagizo yaliyo chini ya [hazina yetu ya GitHub](https://github.com/ethereum/ethereum-org-website).
 
 Huhitaji ruhusa ili kufanyia kazi chochote, lakini daima ni vyema kutujulisha kile unachopanga kufanya. Unaweza kufanya hivi kwa:
 
 - Kutoa maoni kwenye suala au PR katika [GitHub](https://github.com/ethereum/ethereum-org-website)
-- Kutuma ujumbe kwenye [seva yetu ya Discord](https://discord.gg/ethereum-org)
+- Kutuma ujumbe kwenye [seva yetu ya Discord](/discord/)
 
 Kabla ya kuchangia, hakikisha unafahamu:
 
@@ -77,11 +78,11 @@ Maamuzi kuhusu PR za kibinafsi, mabadiliko ya usanifu na masasisho makubwa yanaf
 
 - [website@ethereum.org](mailto:website@ethereum.org)
 - [@ethdotorg](https://twitter.com/ethdotorg)
-- [Seva ya Discord](https://discord.gg/ethereum-org)
+- [Seva ya Discord](/discord/)
 
-### Ujumbe kuhusu wizi wa maandishi {#plagiarism}
+### Ujumbe kuhusu wizi wa kazi za wengine {#plagiarism}
 
-Tumia tu kazi yako asili au maudhui ambayo una ruhusa ya kutumia unapochangia maudhui au kazi yoyote kwenye ethereum.org. Miradi mingi ndani ya mfumo wa ikolojia wa Ethereum hutumia leseni za programu huria zinazoruhusu ushiriki wa habari bila malipo. Hata hivyo, ikiwa huwezi kupata habari hii, usijaribu kuiongeza kwenye ethereum.org. Maombi yoyote ya kuvuta (pull requests) yatakayoonekana kama wizi wa maandishi yatakataliwa.
+Tumia tu kazi yako asili au maudhui ambayo una ruhusa ya kutumia unapochangia maudhui au kazi yoyote kwenye ethereum.org. Miradi mingi ndani ya mfumo wa ikolojia wa Ethereum hutumia leseni za programu huria zinazoruhusu ushiriki wa habari bila malipo. Hata hivyo, ikiwa huwezi kupata habari hii, usijaribu kuiongeza kwenye ethereum.org. Maombi yoyote ya kuvuta (pull requests) yanayoonekana kama wizi wa kazi za wengine yatakataliwa.
 
 ## Mgeni kwenye programu huria? {#new-to-open-source}
 
@@ -95,24 +96,14 @@ Ikiwa mchango wako utaunganishwa kwenye ethereum.org, utakuwa na nafasi ya kudai
 
 ### Jinsi ya kudai {#how-to-claim}
 
-1. Jiunge na [seva yetu ya Discord](https://discord.gg/ethereum-org).
+1. Jiunge na [seva yetu ya Discord](/discord/).
 2. Bandika kiungo cha mchango wako katika chaneli ya `#🥇 | proof-of-contribution`.
 3. Subiri mwanachama wa timu yetu akutumie kiungo cha OAT yako.
 4. Dai OAT yako!
 
-Unapaswa kutumia tu mikoba ya uhifadhi binafsi kudai OAT. Usitumie akaunti za ubadilishaji au akaunti zingine ambazo huna funguo za faragha, kwani hizi hazitakuruhusu kufikia na kudhibiti OAT zako.
+Unapaswa kutumia tu mikoba ya uhifadhi binafsi kudai OAT. Usitumie akaunti za soko la kubadilisha fedha au akaunti nyingine ambazo humiliki funguo zake za siri, kwani hizi hazitakuruhusu kufikia na kudhibiti OAT zako.
 
-## Dai GitPOAP yako {#claim-gitpoap}
-
-GitPOAP pia itatambua kiotomatiki mchango wako uliounganishwa na kukuruhusu kufua POAP tofauti ya kipekee ya wachangiaji kwenye jukwaa lao lenyewe!
-
-
-### Jinsi ya kudai {#how-to-claim-2}
-
-1. Tembelea [GitPOAP](https://www.gitpoap.io).
-2. Unganisha na mkoba wako au hata na barua pepe yako kupitia chaguo la kuingia.
-3. Tafuta jina lako la mtumiaji la GitHub, anwani ya ETH, majina ya ENS au GitPOAP yoyote ili kuangalia kama unastahiki.
-4. Ikiwa akaunti yako ya GitHub inastahiki, basi utaweza kufua GitPOAP!
+<LinkWithArrow href="/collectibles/">Tazama vipengee vyako vya kukusanywa vya ethereum.org</LinkWithArrow>
 
 ## Wachangiaji {#contributors}
 

@@ -1,6 +1,6 @@
 ---
-title: Взаимодействие со смарт-контрактами
-description: Узнайте, как читать данные из смарт-контрактов и записывать их в смарт-контракты, которые уже развернуты в Эфириуме.
+title: "Взаимодействие со смарт-контрактами"
+description: "Узнайте, как читать данные из смарт-контрактов и записывать их в смарт-контракты, которые уже развернуты в Эфириуме."
 lang: ru
 ---
 
@@ -82,7 +82,7 @@ ABI — это JSON-документ, который описывает:
 
 - **[ethers.js](https://docs.ethers.org/)** — также работает в Node.js для серверных скриптов и ботов
 - **[Web3.py](https://web3py.readthedocs.io/)** — библиотека Python для взаимодействия с Эфириумом
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** — официальная библиотека Go от команды Geth
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** — официальная библиотека Go от команды Geth
 
 ### Пример: чтение баланса токена с помощью Viem {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## Связанные руководства {#related-tutorials}
 
-- [Вызов смарт-контракта из JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/)
-- [Отправка транзакций с использованием web3.js и Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
+- [Отправка транзакций с использованием Web3.js и Alchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [Как просмотреть свой NFT в кошельке](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## Дополнительная литература {#further-reading}
 
-- [Документация Viem: Чтение и запись в контракты](https://viem.sh/docs/contract/readContract)
-- [Документация ethers.js: Контракты](https://docs.ethers.org/v6/api/contract/)
+- [Документация Viem: чтение и запись в контракты](https://viem.sh/docs/contract/readContract)
+- [Документация ethers.js: контракты](https://docs.ethers.org/v6/api/contract/)
 - [Спецификация ABI Solidity](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [Что такое ABI? — Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [Как работают ABI смарт-контрактов? — Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## Связанные темы {#related-topics}
 

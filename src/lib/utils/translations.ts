@@ -20,19 +20,32 @@ export const EXACT_PATH_NAMESPACE_MAP: Record<string, string> = {
     "page-contributing-translation-program-acknowledgements",
   "/contributing/translation-program/contributors/":
     "page-contributing-translation-program-contributors",
-  "/enterprise/": "page-enterprise",
   "/ethereum-history-founder-and-ownership/":
     "page-ethereum-history-founder-and-ownership",
   "/ethereum-vs-bitcoin/": "page-ethereum-vs-bitcoin",
-  "/founders/": "page-founders",
   "/get-eth/": "page-get-eth",
   "/bug-bounty/": "page-bug-bounty",
+  "/open-access/": "page-open-access",
   "/open-source/": "page-open-source",
+  "/organizations/": "page-organizations",
+  "/organizations/enterprise/": "page-organizations-enterprise",
+  "/organizations/enterprise/enterprise-l2s/":
+    "page-organizations-enterprise-l2s",
+  "/organizations/enterprise/onchain-finance/":
+    "page-organizations-enterprise-onchain-finance",
+  "/organizations/enterprise/privacy/": "page-organizations-enterprise-privacy",
+  "/organizations/enterprise/tokenization/":
+    "page-organizations-enterprise-tokenization",
+  "/organizations/founders/": "page-founders",
+  "/organizations/public-sector/": "page-organizations-public-sector",
+  "/organizations/small-business/": "page-organizations-small-business",
   "/privacy/": "page-privacy",
   "/privacy/ethereum/": "page-privacy-ethereum",
+  "/privacy/online/": "page-privacy-online",
   "/quizzes/": "learn-quizzes",
   "/reports/": "page-reports",
   "/reports/trillion-dollar-security/": "page-trillion-dollar-security",
+  "/use-cases/": "page-use-cases",
   "/wallets/find-wallet/": "page-wallets-find-wallet",
   "/wallets/": "page-wallets",
   "/what-is-ether/": "page-what-is-ether",
@@ -40,6 +53,7 @@ export const EXACT_PATH_NAMESPACE_MAP: Record<string, string> = {
 }
 
 export const PREFIX_PATH_NAMESPACE_MAP: Array<[string, string]> = [
+  ["/courses/", "page-courses"],
   ["/staking/deposit-contract/", "page-staking-deposit-contract"],
   ["/staking/", "page-staking"],
   ["/layer-2/networks/", "page-layer-2-networks"],
@@ -57,7 +71,6 @@ export const PREFIX_PATH_NAMESPACE_MAP: Array<[string, string]> = [
   ["/community/", "page-community"],
   ["/apps/", "page-apps"],
   ["/energy-consumption/", "page-energy-consumption"],
-  ["/eth/", "page-eth"],
   ["/ethereum-forks/", "page-history"],
   ["/resources/", "page-resources"],
   ["/stablecoins/", "page-stablecoins"],
@@ -76,27 +89,30 @@ export const PREFIX_PATH_NAMESPACE_MAP: Array<[string, string]> = [
 
 const EXACT_PATH_ADDITIONAL_NAMESPACES: Record<string, string[]> = {
   "/": ["page-10-year-anniversary", "page-app-descriptions"],
+  // Client-side StablecoinsTable from /stablecoins/
+  "/organizations/enterprise/tokenization/": ["page-stablecoins"],
   "/community/": ["component-story-card"],
   "/developers/": ["component-swiper"],
   "/roadmap/": ["component-swiper"],
-  "/start/": ["component-swiper"],
   "/wallets/": ["component-wallet-simulator"],
   "/what-are-apps/": ["component-story-card"],
 }
 
 const PREFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
+  ["/courses/", ["component-account"]],
   ["/developers/docs/scaling/", ["page-layer-2"]],
   ["/developers/tools/", ["page-developers-tools-descriptions"]],
   ["/gas/", ["page-gas", "page-community"]],
-  ["/layer-2/networks/", ["table"]],
   ["/energy-consumption/", ["page-about"]],
-  ["/glossary/", ["glossary"]],
   [
     "/10years/",
     ["page-10-year-anniversary", "component-swiper", "component-story-card"],
   ],
   ["/stories/", ["component-story-card"]],
-  ["/apps/", ["page-app-descriptions", "component-swiper"]],
+  [
+    "/apps/",
+    ["page-app-descriptions", "component-swiper", "component-catalog-item"],
+  ],
 ]
 
 const SUFFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
@@ -112,7 +128,6 @@ const GLOSSARY_TOOLTIP_PREFIXES: string[] = [
   "/staking/",
   "/run-a-node/",
   "/what-is-ethereum/",
-  "/eth/",
   "/wallets/",
   "/gas/",
   "/roadmap/",

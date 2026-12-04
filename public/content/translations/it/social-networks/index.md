@@ -1,6 +1,6 @@
 ---
 title: Social network decentralizzati
-description: Una panoramica sui social network decentralizzati su Ethereum
+description: "Cosa sono i social network decentralizzati? Scopri come le app social basate su Ethereum ti permettono di possedere la tua identità, i tuoi contenuti e il tuo pubblico invece di una piattaforma."
 lang: it
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Gli utenti utilizzano il token [ERC-20](/glossary/#erc-20) nativo della piattafo
 
 ### Farcaster {#farcaster}
 
-[Farcaster](https://farcaster.xyz/) è un social network "sufficientemente decentralizzato" simile a X e Reddit che consente agli utenti di condividere e scoprire "cast". È costruito sulla rete L2 Optimism per mantenere le transazioni relativamente economiche.
+[Farcaster](https://farcaster.xyz/) è un social network "sufficientemente decentralizzato" simile a X e Reddit che consente agli utenti di condividere e scoprire "cast". È costruito sulla rete layer 2 (L2) Optimism per mantenere le transazioni relativamente economiche.
 
 ## Usa i social network decentralizzati {#use-decentralized-social-networks}
 

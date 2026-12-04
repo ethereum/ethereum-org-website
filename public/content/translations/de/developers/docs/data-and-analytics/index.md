@@ -1,6 +1,6 @@
 ---
 title: Daten und Analysen
-description: "Wie man Onchain-Analysen und -Daten für die Verwendung in eigenen Dapps erhält"
+description: "So erhalten Sie Onchain-Daten für Ihre Dapp: Indexer, Subgraphen, Block-Explorer, SQL-Analyseplattformen und APIs zur Abfrage und Analyse von Ethereum-Daten."
 lang: de
 ---
 
@@ -32,6 +32,8 @@ Mit The Graph können Entwickler von Folgendem profitieren:
 - GraphQL-Abfragen: Bietet eine leistungsstarke GraphQL-Schnittstelle zur Abfrage indexierter Daten, was den Datenabruf extrem einfach macht.
 - Anpassbarkeit: Definieren Sie Ihre eigene Logik zur Transformation und Speicherung von Blockchain-Daten und verwenden Sie Subgraphen wieder, die von anderen Entwicklern im The Graph-Netzwerk veröffentlicht wurden.
 
+The Graph unterstützt auch [Substreams](https://docs.substreams.dev/), das vollständige Blöcke von [Firehose](https://firehose.streamingfast.io/) streamt und sie mit parallelen Rust-Modulen indexiert. Gehostete Endpunkte sind von [StreamingFast](https://streamingfast.io/) und [Pinax](https://pinax.network/) verfügbar.
+
 Folgen Sie dieser [Schnellstartanleitung](https://thegraph.com/docs/en/quick-start/), um innerhalb von 5 Minuten einen Subgraph zu erstellen, bereitzustellen und abzufragen.
 
 ## Client-Diversität {#client-diversity}
@@ -61,7 +63,7 @@ Um zu beginnen, besuchen Sie die [Ethereum-Schnellstartanleitung](https://academ
 Um loszulegen, besuchen Sie die [Dokumentation](https://docs.codex.io), probieren Sie den [Explorer](https://docs.codex.io/explore) aus oder melden Sie sich im [Dashboard](https://dashboard.codex.io/signup) an.
 
 
-## Mobula
+## Mobula {#mobula}
 
 [Mobula](https://mobula.io/) ist eine hochleistungsfähige Krypto-Daten-API, die Echtzeit- und historische Marktdaten, Token-Metadaten, Wallet-Portfolios und Onchain-Analysen über mehr als 90 Blockchains hinweg bereitstellt. Entwickler können auf REST- und GraphQL-Endpunkte für Token-Preise, Marktkapitalisierungen, Handelsvolumina, Liquiditätsdaten und Multi-Chain-Wallet-Guthaben zugreifen, ohne eine eigene Infrastruktur betreiben zu müssen. Mobula bietet sowohl kostenlose (100.000 Anfragen/Monat) als auch kostenpflichtige Pläne für Produktionsanwendungen.
 
@@ -71,7 +73,7 @@ Um loszulegen, besuchen Sie die [Dokumentation](https://docs.mobula.io), erkunde
 Die EVM Query Language (EQL) ist eine SQL-ähnliche Sprache, die für die Abfrage von EVM-Chains (Ethereum Virtual Machine) entwickelt wurde. Das ultimative Ziel von EQL ist es, komplexe relationale Abfragen auf First-Class-Citizens der EVM-Chain (Blöcke, Konten und Transaktionen) zu unterstützen und Entwicklern sowie Forschern gleichzeitig eine ergonomische Syntax für den täglichen Gebrauch zu bieten. Mit EQL können Entwickler Blockchain-Daten mit einer vertrauten SQL-ähnlichen Syntax abrufen und den Bedarf an komplexem Boilerplate-Code eliminieren. EQL unterstützt standardmäßige Blockchain-Datenanfragen (z. B. das Abrufen der Nonce und des Guthabens eines Kontos auf Ethereum oder das Abrufen der aktuellen Blockgröße und des Zeitstempels) und fügt kontinuierlich Unterstützung für komplexere Anfragen und Funktionsumfänge hinzu.
 
 
-## Envio
+## Envio {#envio}
 
 [Envio](https://envio.dev/) ist ein Indexierungs-Framework, das Onchain-Ereignisse in eine abfragbare GraphQL-API verwandelt. Es unterstützt Ethereum und jede EVM-kompatible Chain. Entwickler schreiben Ereignis-Handler in TypeScript, JavaScript oder ReScript, um Echtzeit- und historische Daten bereitzustellen, mit Reorg-Unterstützung, Multi-Chain-Indexierung und verwaltetem Hosting in der Envio Cloud oder als Self-Hosting.
 
@@ -80,7 +82,7 @@ Um loszulegen, folgen Sie der [HyperIndex-Schnellstartanleitung](https://docs.en
 
 - [Erkundung von Krypto-Daten I: Datenflussarchitekturen](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Übersicht über das Graph-Netzwerk](https://thegraph.com/docs/en/about/)
-- [Graph Query Playground](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Graph Explorer](https://thegraph.com/explorer)
 - [API-Codebeispiele auf Etherscan](https://etherscan.io/apis#contracts)
 - [API-Dokumentation auf Blockscout](https://docs.blockscout.com/devs/apis)
 - [Beaconcha.in Beacon Chain-Explorer](https://beaconcha.in)

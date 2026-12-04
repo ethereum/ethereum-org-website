@@ -8,6 +8,8 @@
  * - Per-locale translation manifest for Gemini output data
  */
 
+import { execFileSync } from "child_process"
+
 import {
   type ContentTreeConfig,
   deserialize,
@@ -27,26 +29,19 @@ import {
   walk,
 } from "intl-content-tree"
 
+import { TRANSLATABLE_ATTRIBUTES } from "../shared-patterns"
+
 // ---------------------------------------------------------------------------
 // Ethereum.org config
 // ---------------------------------------------------------------------------
 
-/** Attributes whose values need translation on this site */
+/**
+ * Same list the pipeline routes with: a field the manifest hashes as inert but
+ * the pipeline treats as translatable (or vice versa) would misclassify drift.
+ */
 const ETHEREUM_ORG_CONFIG: Partial<ContentTreeConfig> = {
   depth: "element",
-  translatableAttributes: [
-    "title",
-    "description",
-    "alt",
-    "label",
-    "aria-label",
-    "placeholder",
-    "ctaLabel",
-    "name",
-    "caption",
-    "contentPreview",
-    "location",
-  ],
+  translatableAttributes: [...TRANSLATABLE_ATTRIBUTES],
 }
 
 /**
@@ -153,6 +148,117 @@ export function hasEnglishChanged(
           ETHEREUM_ORG_JSON_CONFIG
         )
   return hasChanges(newTree, storedManifest)
+}
+
+const shown = new Map<string, string>()
+
+// Memoized: the 24 locales of one file read the same English
+function gitShow(sha: string, file: string): string {
+  const ref = `${sha}:${file}`
+  let text = shown.get(ref)
+  if (text === undefined) {
+    text = execFileSync("git", ["show", ref], {
+      encoding: "utf-8",
+      maxBuffer: 1 << 28,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+    shown.set(ref, text)
+  }
+  return text
+}
+
+type FoundEnglish = { content: string; sha: string; recovered: boolean }
+
+// The 24 locales of one file usually share the same missing commit
+const historyMatches = new Map<string, FoundEnglish | null>()
+
+/**
+ * The English a stored source manifest was built from. A `sourceCommitSha` the
+ * checkout cannot resolve (stamped on a branch later squash-merged, PR #20051)
+ * falls back to the file's own history, matched by its content tree; without the match
+ * the caller retranslates the file in full, which regresses established terms.
+ */
+export function englishForManifest(
+  storedManifestJson: string,
+  file: string,
+  format: "markdown" | "json",
+  maxCommits = 100
+): FoundEnglish | null {
+  const { sourceCommitSha: sha, tree } = JSON.parse(storedManifestJson) as {
+    sourceCommitSha?: string
+    tree?: unknown
+  }
+  if (sha && /^[0-9a-f]{40}$/i.test(sha)) {
+    try {
+      return { content: gitShow(sha, file), sha, recovered: false }
+    } catch {
+      // unresolvable: look the content up by hash below
+    }
+  }
+  if (!tree) return null
+  const stored = JSON.stringify(tree)
+  const cacheKey = `${file}\0${stored}\0${maxCommits}`
+  if (!historyMatches.has(cacheKey))
+    historyMatches.set(cacheKey, findByTree(file, format, stored, maxCommits))
+  return historyMatches.get(cacheKey) ?? null
+}
+
+/**
+ * Attribute sets a stored manifest may have been hashed under, newest first:
+ * `metaTitle`, `breadcrumb` and `summary` became translatable in PR #20064.
+ */
+const HASHING_ATTRIBUTE_SETS: string[][] = [
+  [...TRANSLATABLE_ATTRIBUTES],
+  TRANSLATABLE_ATTRIBUTES.filter(
+    (a) => !["metaTitle", "breadcrumb", "summary"].includes(a)
+  ),
+]
+
+function serializedTree(
+  content: string,
+  format: "markdown" | "json",
+  translatableAttributes: string[]
+): string {
+  const config = { ...ETHEREUM_ORG_CONFIG, translatableAttributes }
+  const tree =
+    format === "markdown"
+      ? parseMarkdown(content, config)
+      : parseJson(content, config, ETHEREUM_ORG_JSON_CONFIG)
+  return JSON.stringify(serialize(tree).tree)
+}
+
+// The whole tree, not rootHash: the root leaves heading wording out, so
+// revisions differing only in headings share one (roadmap/pectra/7702).
+function findByTree(
+  file: string,
+  format: "markdown" | "json",
+  stored: string,
+  maxCommits: number
+): FoundEnglish | null {
+  let history: string[]
+  try {
+    history = execFileSync(
+      "git",
+      ["log", "--format=%H", "-n", String(maxCommits), "HEAD", "--", file],
+      { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
+    )
+      .split("\n")
+      .filter(Boolean)
+  } catch {
+    return null
+  }
+  for (const commit of history) {
+    // A revision that doesn't parse (conflict markers, broken JSON) is skipped
+    try {
+      const content = gitShow(commit, file)
+      for (const attributes of HASHING_ATTRIBUTE_SETS)
+        if (serializedTree(content, format, attributes) === stored)
+          return { content, sha: commit, recovered: true }
+    } catch {
+      continue
+    }
+  }
+  return null
 }
 
 /**
@@ -294,3 +400,43 @@ export function extractPlaceholderData(tree: TreeNode): {
 // Re-export types consumers need
 export type { DiffEntry, DiffResult, TreeManifest, TreeNode, ValidationResult }
 export { MANIFEST_VERSION }
+
+/**
+ * The manifests a translated locale file is recorded with, from current
+ * English: a full run's, or a seed's for copy translated outside the pipeline.
+ */
+export function seedManifests(
+  englishContent: string,
+  sourceFile: string,
+  format: "markdown" | "json",
+  locale: string,
+  sourceCommitSha: string,
+  placeholders?: {
+    placeholderOrder: string[]
+    placeholderMap: Record<
+      string,
+      { type: string; values: Record<string, string> }
+    >
+  } | null
+): { source: string; translation: string | null } {
+  const source =
+    format === "markdown"
+      ? buildMarkdownManifest(englishContent, sourceFile, sourceCommitSha)
+      : buildJsonManifest(englishContent, sourceFile, sourceCommitSha)
+  const data =
+    placeholders ??
+    (format === "json"
+      ? extractPlaceholderData(parseEnglishJson(englishContent))
+      : null)
+  if (!data) return { source, translation: null }
+  const translation = buildLocaleTranslationManifest({
+    locale,
+    englishManifestHash: JSON.parse(source).rootHash,
+    placeholderOrder: data.placeholderOrder,
+    placeholderMap: data.placeholderMap,
+    sections: {
+      _all: { translatedAt: new Date().toISOString(), status: "success" },
+    },
+  })
+  return { source, translation }
+}

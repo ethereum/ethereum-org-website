@@ -1,6 +1,6 @@
 ---
 title: "डेटा आणि ॲनालिटिक्स"
-description: "तुमच्या विकेंद्रित ॲप्लिकेशन्स (dapps) मध्ये वापरण्यासाठी ऑनचेन ॲनालिटिक्स आणि डेटा कसा मिळवायचा"
+description: "तुमच्या dapp साठी ऑनचेन डेटा कसा मिळवायचा: इथेरियम डेटाची क्वेरी आणि विश्लेषण करण्यासाठी इंडेक्सर्स, सबग्राफ्स, ब्लॉक एक्सप्लोरर्स, SQL ॲनालिटिक्स प्लॅटफॉर्म्स आणि APIs."
 lang: mr
 ---
 
@@ -32,6 +32,8 @@ The Graph सह, डेव्हलपर्सना खालील फाय
 - GraphQL क्वेरीज: इंडेक्स केलेल्या डेटाची क्वेरी करण्यासाठी एक शक्तिशाली GraphQL इंटरफेस प्रदान करते, ज्यामुळे डेटा पुनर्प्राप्ती अत्यंत सोपी होते
 - कस्टमायझेशन: ब्लॉकचेन डेटा रूपांतरित आणि संचयित करण्यासाठी तुमचे स्वतःचे लॉजिक परिभाषित करा आणि The Graph नेटवर्कवर इतर डेव्हलपर्सनी प्रकाशित केलेले सबग्राफ पुन्हा वापरा
 
+The Graph [Substreams](https://docs.substreams.dev/) ला देखील सपोर्ट करते, जे [Firehose](https://firehose.streamingfast.io/) वरून संपूर्ण ब्लॉक्स स्ट्रीम करते आणि समांतर Rust मॉड्यूल्ससह त्यांना इंडेक्स करते. होस्ट केलेले एंडपॉइंट्स [StreamingFast](https://streamingfast.io/) आणि [Pinax](https://pinax.network/) वरून उपलब्ध आहेत.
+
 5 मिनिटांत सबग्राफ तयार करण्यासाठी, प्रस्थापित करण्यासाठी आणि क्वेरी करण्यासाठी या [क्विक-स्टार्ट](https://thegraph.com/docs/en/quick-start/) मार्गदर्शकाचे अनुसरण करा.
 
 ## क्लायंट विविधता {#client-diversity}
@@ -60,28 +62,32 @@ The Graph सह, डेव्हलपर्सना खालील फाय
 
 सुरुवात करण्यासाठी, [डॉक्युमेंटेशनला](https://docs.codex.io) भेट द्या, [एक्सप्लोरर](https://docs.codex.io/explore) वापरून पहा किंवा [डॅशबोर्डवर](https://dashboard.codex.io/signup) साइन अप करा.
 
+## Mobula {#mobula}
 
 [Mobula](https://mobula.io/) हा एक उच्च-कार्यक्षमता असलेला क्रिप्टो डेटा API आहे जो 90+ ब्लॉकचेन्सवरील रिअल-टाइम आणि ऐतिहासिक मार्केट डेटा, टोकन मेटाडेटा, वॉलेट पोर्टफोलिओ आणि ऑनचेन ॲनालिटिक्स प्रदान करतो. डेव्हलपर्स स्वतःचे इन्फ्रास्ट्रक्चर न चालवता टोकनच्या किमती, मार्केट कॅप्स, ट्रेडिंग व्हॉल्यूम, तरलता डेटा आणि मल्टी-चेन वॉलेट बॅलन्ससाठी REST आणि GraphQL एंडपॉइंट्स ॲक्सेस करू शकतात. Mobula प्रोडक्शन ॲप्लिकेशन्ससाठी मोफत (100K विनंत्या/महिना) आणि सशुल्क प्लॅन्स दोन्ही ऑफर करते.
 
 सुरुवात करण्यासाठी, [डॉक्युमेंटेशनला](https://docs.mobula.io) भेट द्या, [API संदर्भ](https://docs.mobula.io/reference/) एक्सप्लोर करा किंवा [डॅशबोर्डवर](https://mobula.io/) साइन अप करा.
+
 ## EVM Query Language {#evm-query-language}
 
 EVM Query Language (EQL) ही EVM (इथेरियम व्हर्च्युअल मशीन) चेन्सची क्वेरी करण्यासाठी डिझाइन केलेली SQL-सारखी भाषा आहे. EQL चे अंतिम ध्येय EVM चेनच्या प्रथम-श्रेणी नागरिकांवर (ब्लॉक्स, खाती आणि व्यवहार) जटिल रिलेशनल क्वेरीजना समर्थन देणे आहे, तसेच डेव्हलपर्स आणि संशोधकांना दैनंदिन वापरासाठी एक एर्गोनॉमिक सिंटॅक्स प्रदान करणे आहे. EQL सह, डेव्हलपर्स परिचित SQL-सारख्या सिंटॅक्सचा वापर करून ब्लॉकचेन डेटा मिळवू शकतात आणि जटिल बॉयलरप्लेट कोडची आवश्यकता दूर करू शकतात. EQL मानक ब्लॉकचेन डेटा विनंत्यांना समर्थन देते (उदा., इथेरियमवर खात्याचा नॉन्स आणि बॅलन्स पुनर्प्राप्त करणे किंवा वर्तमान ब्लॉक आकार आणि टाइमस्टॅम्प मिळवणे) आणि अधिक जटिल विनंत्या आणि वैशिष्ट्यांसाठी सतत समर्थन जोडत आहे.
 
+## Envio {#envio}
 
 [Envio](https://envio.dev/) हे एक इंडेक्सिंग फ्रेमवर्क आहे जे ऑनचेन घटनांना क्वेरी करण्यायोग्य GraphQL API मध्ये रूपांतरित करते. हे इथेरियम आणि कोणत्याही EVM-सुसंगत चेनला समर्थन देते. डेव्हलपर्स रिअल-टाइम आणि ऐतिहासिक डेटा देण्यासाठी TypeScript, JavaScript किंवा ReScript मध्ये घटना हँडलर्स लिहितात, ज्यामध्ये रि-ऑर्ग समर्थन, मल्टीचेन इंडेक्सिंग आणि Envio Cloud वरील व्यवस्थापित होस्टिंग किंवा सेल्फ-होस्टिंगचा समावेश आहे.
 
 सुरुवात करण्यासाठी, इंडेक्सर तयार करण्यासाठी, प्रस्थापित करण्यासाठी आणि क्वेरी करण्यासाठी [HyperIndex क्विकस्टार्टचे](https://docs.envio.dev/docs/HyperIndex/quickstart) अनुसरण करा.
+
 ## पुढील वाचन {#further-reading}
 
 - [क्रिप्टो डेटा एक्सप्लोर करणे I: डेटा फ्लो आर्किटेक्चर्स](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Graph नेटवर्क विहंगावलोकन](https://thegraph.com/docs/en/about/)
-- [Graph क्वेरी प्लेग्राउंड](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Graph एक्सप्लोरर](https://thegraph.com/explorer)
 - [Etherscan वरील API कोड उदाहरणे](https://etherscan.io/apis#contracts)
 - [Blockscout वरील API डॉक्युमेंटेशन](https://docs.blockscout.com/devs/apis)
 - [Beaconcha.in बीकन साखळी एक्सप्लोरर](https://beaconcha.in)
 - [Dune बेसिक्स](https://docs.dune.com/#dune-basics)
-- [SubQuery इथेरियम क्विक स्टार्ट मार्गदर्शक](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
+- [SubQuery इथेरियम क्विक स्टार्ट गाईड](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
 - [SQD नेटवर्क विहंगावलोकन](https://docs.sqd.dev/)
 - [EVM Query Language](https://web.archive.org/web/20250719151453/https://www.eql.sh/blog/alpha-release-notes)
 

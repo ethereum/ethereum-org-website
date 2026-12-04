@@ -1,19 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/roadmap/pectra/maxeb/index.md",
   "generatedAt": "2026-07-23T00:25:04.933Z",
-  "rootHash": "eea7ecccd980",
+  "rootHash": "baf9d8779ef9",
   "tree": {
-    "contentHash": "4b77fcbeb541",
-    "anchorHash": "2dcee93d33d7",
+    "contentHash": "51375f2a1c04",
+    "anchorHash": "59286fc49c55",
     "children": {
       "frontmatter:title": {
         "contentHash": "f584dbcca6ac",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2ab07434cece"
+        "contentHash": "2ab07434cece",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "e01c0b56b435",
@@ -24,8 +24,14 @@
         "anchorHash": "dbd3a49d0d90"
       },
       "frontmatter:authors": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "b7d87b50e08a"
+        "contentHash": "4b9f7d802648",
+        "anchorHash": "57972848fea8",
+        "children": {
+          "0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "e979deb28b2f"
+          }
+        }
       },
       "prose:0": {
         "contentHash": "35e480df8ff6",

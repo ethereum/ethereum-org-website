@@ -6,7 +6,6 @@ import OneInchWalletImage from "@/public/images/wallets/1inch.png"
 import AlphaWalletImage from "@/public/images/wallets/alpha.png"
 import AmbireImage from "@/public/images/wallets/ambire.png"
 import BitgetImage from "@/public/images/wallets/bitget.png"
-import BlockWalletImage from "@/public/images/wallets/blockwallet.png"
 import BraavosImage from "@/public/images/wallets/braavos_wallet.png"
 import BridgeWalletImage from "@/public/images/wallets/bridge.png"
 import BurnerImage from "@/public/images/wallets/burner.png"
@@ -30,7 +29,6 @@ import InfinexImage from "@/public/images/wallets/infinexwallet.png"
 import IoFinnetImage from "@/public/images/wallets/iofinnet.png"
 import KeystoneImage from "@/public/images/wallets/keystone.png"
 import LedgerImage from "@/public/images/wallets/ledger.png"
-import LoopringImage from "@/public/images/wallets/loopring.png"
 import MetaMaskImage from "@/public/images/wallets/metamask.png"
 import MewImage from "@/public/images/wallets/mew.png"
 import NuFiImage from "@/public/images/wallets/nufi.png"
@@ -56,6 +54,8 @@ import ZerionImage from "@/public/images/wallets/zerion.png"
  * the optional `supported_chains` array.
  */
 
+// Each wallet also needs `wallet-{slug}-description` in src/intl/en/page-wallet-descriptions.json,
+// copied from the "Wallet description" field of its listing issue.
 export const walletsData: WalletData[] = [
   {
     last_updated: "2024-10-30",
@@ -65,6 +65,10 @@ export const walletsData: WalletData[] = [
     twBackgroundColor: "bg-[#FFFFFF]",
     twGradiantBrandColor: "from-[#ffffff]",
     url: "https://keyst.one/",
+    notice: {
+      key: "page-find-wallet-notice-keystone",
+      url: "https://x.com/KeystoneWallet/status/2114719318722404578",
+    },
     active_development_team: true,
     languages_supported: ["en", "zh", "es", "ko", "ja", "de"],
     twitter: "https://x.com/KeystoneWallet",
@@ -104,55 +108,6 @@ export const walletsData: WalletData[] = [
     social_recovery: false,
     onboard_documentation: "https://support.keyst.one/",
     documentation: "https://guide.keyst.one/",
-    supported_chains: ["Ethereum Mainnet"],
-  },
-  {
-    last_updated: "2024-10-30",
-    name: "Loopring wallet",
-    fees: [{ type: "swap", percent: 0.3 }],
-    image: LoopringImage,
-    twBackgroundColor: "bg-[#446EFF]",
-    twGradiantBrandColor: "from-[#446EFF]",
-    url: "https://wallet.loopring.io/",
-    active_development_team: true,
-    languages_supported: ["en", "zh", "tr", "pt", "fr", "es"],
-    twitter: "https://x.com/loopringorg",
-    discord: "http://discord.gg/KkYccYp",
-    reddit: "",
-    telegram: "",
-    ios: true,
-    android: true,
-    linux: false,
-    windows: false,
-    macOS: false,
-    firefox: false,
-    chromium: false,
-    hardware: false,
-    open_source: false,
-    repo_url: "",
-    non_custodial: true,
-    security_audit: [
-      "https://github.com/solidified-platform/audits/blob/master/Audit%20Report%20-%20Loopring%20Hebao%20Wallet%20%5B21.05.2020%5D.pdf",
-      "https://github.com/Loopring/protocols/blob/master/packages/hebao_v1/audit_report_solidified_response.md",
-      "https://github.com/Loopring/protocols/tree/release_loopring_3.6.3/packages/loopring_v3/security_audit",
-    ],
-    scam_protection: true,
-    hardware_support: false,
-    rpc_importing: false,
-    nft_support: true,
-    connect_to_dapps: true,
-    staking: false,
-    swaps: true,
-    layer_2: true,
-    gas_fee_customization: true,
-    ens_support: true,
-    erc_20_support: true,
-    buy_crypto: true,
-    withdraw_crypto: true,
-    multisig: false,
-    social_recovery: true,
-    onboard_documentation: "https://docs-wallet.loopring.io/",
-    documentation: "",
     supported_chains: ["Ethereum Mainnet"],
   },
   {
@@ -203,13 +158,14 @@ export const walletsData: WalletData[] = [
     privacy: true,
   },
   {
-    last_updated: "2025-07-15",
-    name: "Ready Wallet",
+    last_updated: "2025-09-29",
+    name: "Ready X",
+    slug: "ready-wallet",
     fees: [{ type: "swap", percent: 0.5 }],
     image: ReadyImage,
     twBackgroundColor: "bg-[#FFFFFF]",
     twGradiantBrandColor: "from-[#ffffff]",
-    url: "https://www.ready.co/",
+    url: "https://www.ready.co/ready-x",
     active_development_team: true,
     languages_supported: ["en"],
     twitter: "https://x.com/ready_co",
@@ -251,7 +207,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Starknet"],
   },
   {
-    last_updated: "2022-11-15",
+    last_updated: "2024-02-23",
     name: "Coinbase Wallet",
     fees: [{ type: "swap", percent: 1 }],
     image: CoinbaseImage,
@@ -364,7 +320,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-03-17",
+    last_updated: "2026-05-05",
     name: "MetaMask",
     fees: [
       { type: "swap-bridge", percent: 0.875 },
@@ -452,6 +408,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://support.metamask.io",
     documentation: "https://docs.metamask.io/",
     supported_chains: [
@@ -469,7 +426,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-11-06",
+    last_updated: "2024-11-21",
     name: "Safe",
     fees: [
       { type: "swap", percent: [0.05, 0.7] },
@@ -496,7 +453,7 @@ export const walletsData: WalletData[] = [
     open_source: true,
     repo_url: "https://github.com/5afe",
     non_custodial: true,
-    security_audit: ["https://gnosis-safe.io/security/"],
+    security_audit: ["https://docs.safefoundation.org/security/audits"],
     scam_protection: false,
     hardware_support: true,
     rpc_importing: false,
@@ -513,6 +470,7 @@ export const walletsData: WalletData[] = [
     multisig: true,
     social_recovery: true,
     eip_4337_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://docs.safe.global/",
     documentation: "https://docs.safe.global/",
     supported_chains: [
@@ -610,7 +568,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-12-04",
+    last_updated: "2025-12-05",
     name: "Ambire",
     fees: [{ type: "swap-bridge", percent: 0.5 }],
     image: AmbireImage,
@@ -651,6 +609,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_4337_support: true,
+    erc_5792_support: true,
     onboard_documentation:
       "https://help.ambire.com/hc/en-us/categories/4404980091538-Ambire-Wallet",
     documentation: "",
@@ -666,7 +625,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-08-31",
+    last_updated: "2024-09-04",
     name: "imToken",
     fees: [
       {
@@ -740,7 +699,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-12-04",
+    last_updated: "2025-12-04",
     name: "io.finnet MPC wallet for Business",
     fees: [{ type: "free-tier-plans", usd: 399.99 }],
     image: IoFinnetImage,
@@ -789,7 +748,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet", "Arbitrum One", "OP Mainnet"],
   },
   {
-    last_updated: "2024-08-30",
+    last_updated: "2025-12-04",
     name: "1inch Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: OneInchWalletImage,
@@ -857,7 +816,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-10-30",
+    last_updated: "2026-02-25",
     name: "FoxWallet",
     fees: [{ type: "swap", percent: 0 }],
     image: FoxWalletImage,
@@ -924,7 +883,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-01-12",
+    last_updated: "2026-01-13",
     name: "PillarX",
     fees: [{ type: "swap", percent: 1 }],
     image: PillarXImage,
@@ -978,7 +937,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-03-19",
+    last_updated: "2025-03-27",
     name: "MEW wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: MewImage,
@@ -1030,7 +989,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-01-25",
+    last_updated: "2025-10-17",
     name: "Unstoppable wallet",
     fees: [{ type: "swap", percent: 0 }],
     image: UnstoppableWalletImage,
@@ -1123,7 +1082,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2024-07-24",
+    last_updated: "2024-08-27",
     name: "Bridge wallet",
     fees: [
       { type: "swap", percent: 0.5 },
@@ -1178,7 +1137,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-11-06",
+    last_updated: "2026-07-13",
     name: "TokenPocket",
     fees: [
       { type: "swap", text: "undisclosed", qualifier: "tpt-holder-discounts" },
@@ -1259,7 +1218,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2022-06-30",
+    last_updated: "2023-09-21",
     name: "Rainbow",
     fees: [{ type: "swap", percent: 0.85 }],
     image: RainbowImage,
@@ -1401,7 +1360,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-10-23",
+    last_updated: "2024-11-21",
     name: "Ledger",
     fees: [
       { type: "device", usd: [79, 399] },
@@ -1467,7 +1426,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2022-08-19",
+    last_updated: "2025-09-08",
     name: "Exodus",
     fees: [{ type: "swap", percent: 0.5, from: true }],
     image: ExodusImage,
@@ -1477,7 +1436,7 @@ export const walletsData: WalletData[] = [
     active_development_team: true,
     languages_supported: ["en"],
     twitter: "https://x.com/exodus_io",
-    discord: "http://discord.gg/exodus",
+    discord: "https://discord.gg/exodus",
     reddit: "https://www.reddit.com/r/ExodusWallet",
     telegram: "",
     ios: true,
@@ -1524,7 +1483,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-07-24",
+    last_updated: "2024-07-25",
     name: "Rabby Wallet",
     fees: [{ type: "swap", percent: 0.25 }],
     image: RabbyWalletImage,
@@ -1569,6 +1528,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: false,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "",
     documentation: "",
     supported_chains: [
@@ -1584,7 +1544,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-09-26",
+    last_updated: "2024-10-20",
     name: "Zerion Wallet",
     fees: [
       { type: "swap-bridge", percent: 0.67, qualifier: "lower-with-premium" },
@@ -1643,8 +1603,8 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: false,
     multisig: false,
     social_recovery: false,
-    onboard_documentation:
-      "https://help.zerion.io/en/collections/5525626-zerion-wallet",
+    erc_5792_support: false,
+    onboard_documentation: "https://help.zerion.io/",
     documentation: "https://help.zerion.io/en/",
     supported_chains: [
       "Ethereum Mainnet",
@@ -1660,7 +1620,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-09-26",
+    last_updated: "2024-11-21",
     name: "Enkrypt",
     fees: [{ type: "swap", text: "variable" }],
     image: EnkryptImage,
@@ -1713,7 +1673,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2022-10-31",
+    last_updated: "2022-11-01",
     name: "GridPlus Lattice1",
     fees: [{ type: "device", usd: 397 }],
     image: GridPlusImage,
@@ -1759,8 +1719,8 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet", "Arbitrum One", "OP Mainnet"],
   },
   {
-    last_updated: "2024-11-20",
-    name: "Bitget wallet",
+    last_updated: "2024-11-21",
+    name: "Bitget Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: BitgetImage,
     twBackgroundColor: "bg-[#00F0FF]",
@@ -1784,7 +1744,7 @@ export const walletsData: WalletData[] = [
     twitter: "https://x.com/BitgetWallet",
     discord: "https://discord.gg/bitget-wallet",
     reddit: "",
-    telegram: "http://t.me/Bitget_Wallet_Announcement",
+    telegram: "https://t.me/Bitget_Wallet_Announcement",
     ios: true,
     android: true,
     linux: false,
@@ -1814,6 +1774,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: false,
     onboard_documentation: "https://study.bitkeep.com/en/",
     documentation: "https://docs.bitkeep.com/en/docs/guide/",
     supported_chains: [
@@ -1826,63 +1787,6 @@ export const walletsData: WalletData[] = [
       "Blast",
       "Starknet",
       "Mode",
-    ],
-  },
-  {
-    last_updated: "2024-10-31",
-    name: "BlockWallet",
-    fees: [{ type: "swap-bridge", percent: 0.5 }],
-    image: BlockWalletImage,
-    twBackgroundColor: "bg-[#52C200]",
-    twGradiantBrandColor: "from-[#08090A]",
-    url: "https://blockwallet.io",
-    active_development_team: true,
-    languages_supported: ["en"],
-    twitter: "https://x.com/GetBlockWallet",
-    discord: "https://discord.gg/blockwallet",
-    reddit: "",
-    telegram: "https://t.me/blockwallet",
-    ios: false,
-    android: false,
-    linux: false,
-    windows: false,
-    macOS: false,
-    firefox: true,
-    chromium: true,
-    hardware: false,
-    open_source: true,
-    repo_url: "https://github.com/block-wallet/extension",
-    non_custodial: true,
-    security_audit: [
-      "https://github.com/block-wallet/block-wallet/blob/a0a2396f0f0a3c17629e87c7fether-0eb539dacb3f/audits/%5BKALOS%5D%20BlockWallet%20Audit%20Report%20v1.1.pdf",
-      "https://github.com/block-wallet/block-wallet/blob/main/audits/Least%20Authority%201.pdf",
-      "https://github.com/block-wallet/block-wallet/blob/main/audits/BLW-01-report.v3.pdf",
-      "https://blockwallet.io/security-audits.html",
-    ],
-    scam_protection: true,
-    hardware_support: true,
-    rpc_importing: true,
-    nft_support: false,
-    connect_to_dapps: true,
-    staking: false,
-    swaps: true,
-    multichain: true,
-    layer_2: true,
-    gas_fee_customization: true,
-    ens_support: true,
-    erc_20_support: true,
-    buy_crypto: true,
-    withdraw_crypto: false,
-    multisig: false,
-    social_recovery: false,
-    onboard_documentation: "https://blockwallet.io/docs",
-    documentation: "https://github.com/block-wallet/extension",
-    supported_chains: [
-      "Ethereum Mainnet",
-      "Arbitrum One",
-      "OP Mainnet",
-      "Scroll",
-      "zkSync Mainnet",
     ],
   },
   {
@@ -1959,7 +1863,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2023-04-21",
+    last_updated: "2024-04-18",
     name: "Taho",
     fees: [{ type: "swap", percent: 0.5 }],
     image: TahoImage,
@@ -1969,7 +1873,7 @@ export const walletsData: WalletData[] = [
     active_development_team: true,
     languages_supported: ["en"],
     twitter: "https://x.com/taho_xyz",
-    discord: "http://chat.taho.xyz",
+    discord: "https://chat.taho.xyz",
     reddit: "",
     telegram: "",
     ios: false,
@@ -2010,7 +1914,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2024-10-30",
+    last_updated: "2024-12-11",
     name: "Phantom",
     fees: [{ type: "swap", percent: 0.85 }],
     image: PhantomImage,
@@ -2078,12 +1982,13 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: true,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "https://phantom.com/learn",
     documentation: "https://docs.phantom.com/",
     supported_chains: ["Ethereum Mainnet", "Base"],
   },
   {
-    last_updated: "2023-11-02",
+    last_updated: "2026-08-07",
     name: "Trust Wallet",
     fees: [{ type: "buy", text: "set-by-provider" }],
     image: TrustWalletImage,
@@ -2158,7 +2063,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-10-20",
+    last_updated: "2026-06-16",
     name: "ShapeShift",
     fees: [
       {
@@ -2230,7 +2135,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2026-07-08",
+    last_updated: "2026-08-07",
     name: "Gem Wallet",
     fees: [
       { type: "swap", percent: 0 },
@@ -2308,6 +2213,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: true,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "https://docs.gemwallet.com/",
     documentation: "https://docs.gemwallet.com/",
     supported_chains: [
@@ -2322,7 +2228,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2024-08-24",
+    last_updated: "2024-11-21",
     name: "Cypherock X1",
     fees: [{ type: "device", usd: [99, 179] }],
     image: CypherockX1Image,
@@ -2438,7 +2344,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2024-10-31",
+    last_updated: "2025-05-16",
     name: "Clear Wallet",
     image: ClearWallet,
     twBackgroundColor: "bg-[#0500FF]",
@@ -2530,7 +2436,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Starknet"],
   },
   {
-    last_updated: "2024-11-03",
+    last_updated: "2026-05-05",
     name: "Coin98 Super Wallet",
     fees: [
       {
@@ -2605,7 +2511,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-05-19",
+    last_updated: "2026-07-13",
     name: "Burner",
     fees: [
       { type: "device", usd: 19, qualifier: "per-card" },
@@ -2655,7 +2561,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Ethereum Mainnet", "Base"],
   },
   {
-    last_updated: "2025-09-09",
+    last_updated: "2025-09-13",
     name: "Edge Wallet",
     fees: [{ type: "swap", percent: [0.5, 2] }],
     image: EdgeImage,
@@ -2707,7 +2613,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-02-05",
+    last_updated: "2025-09-14",
     name: "NuFi",
     fees: [{ type: "swap", percent: 0.75 }],
     image: NuFiImage,
@@ -2748,6 +2654,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://support.nu.fi/",
     documentation: "https://support.nu.fi/",
     supported_chains: [
@@ -2760,7 +2667,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-09-24",
+    last_updated: "2025-09-27",
     name: "Clave",
     fees: [{ type: "swap", percent: 0.5 }],
     image: ClaveWallet,
@@ -2805,7 +2712,7 @@ export const walletsData: WalletData[] = [
     supported_chains: ["Arbitrum One", "Base"],
   },
   {
-    last_updated: "2025-02-12",
+    last_updated: "2025-12-02",
     name: "Uniswap Wallet",
     fees: [{ type: "swap", percent: 0 }],
     image: UniswapWalletImage,
@@ -2851,6 +2758,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: false,
     onboard_documentation:
       "https://support.uniswap.org/hc/en-us/categories/11301970439565-Uniswap-Wallet",
     documentation: "https://docs.uniswap.org/",
@@ -2869,7 +2777,7 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-12-17",
+    last_updated: "2026-05-05",
     name: "imKey Pro Hardware Wallet",
     fees: [
       { type: "device", usd: 110 },
@@ -2938,7 +2846,7 @@ export const walletsData: WalletData[] = [
   },
   {
     // https://github.com/ethereum/ethereum-org-website/issues/17586
-    last_updated: "2026-02-17",
+    last_updated: "2026-02-23",
     name: "Infinex Wallet & Crypto Superapp",
     fees: [{ type: "swap-bridge", percent: [0.03, 0.3] }],
     image: InfinexImage,

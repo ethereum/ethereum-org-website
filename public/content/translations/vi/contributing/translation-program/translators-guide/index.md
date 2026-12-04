@@ -9,7 +9,7 @@ Hướng dẫn văn phong dịch thuật ethereum.org chứa một số nguyên 
 
 Tài liệu này đóng vai trò là hướng dẫn chung và không dành riêng cho bất kỳ ngôn ngữ nào.
 
-Nếu bạn có bất kỳ câu hỏi, đề xuất hoặc phản hồi nào, vui lòng liên hệ với chúng tôi tại translations@ethereum.org, gửi thông điệp cho @ethdotorg trên Crowdin, hoặc [tham gia Discord của chúng tôi](https://discord.gg/ethereum-org), nơi bạn có thể gửi thông điệp cho chúng tôi trong kênh #translations hoặc liên hệ với bất kỳ thành viên nào trong nhóm.
+Nếu bạn có bất kỳ câu hỏi, đề xuất hoặc phản hồi nào, vui lòng liên hệ với chúng tôi tại translations@ethereum.org, gửi thông điệp cho @ethdotorg trên Crowdin, hoặc [tham gia Discord của chúng tôi](/discord/), nơi bạn có thể gửi thông điệp cho chúng tôi trong kênh #translations hoặc liên hệ với bất kỳ thành viên nào trong nhóm.
 
 ## Sử dụng Crowdin {#using-crowdin}
 
@@ -77,8 +77,8 @@ Một số chuỗi chứa tiêu đề của các bài viết bên ngoài. Hầu 
 
 Bạn có thể tìm thấy một số ví dụ về hình thức của các chuỗi này đối với người dịch và cách xác định chúng bên dưới (các liên kết đến bài viết chủ yếu có thể được tìm thấy ở cuối các trang này, trong phần 'Đọc thêm'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Tiêu đề bài viết trong thanh bên.png](./article-titles-in-sidebar.png)
+![Tiêu đề bài viết trong trình chỉnh sửa.png](./article-titles-in-editor.png)
 
 ## Cảnh báo của Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Nếu bạn thấy cảnh báo như thế này, vui lòng quay lại và kiểm 
 **Không bao giờ bỏ qua những cảnh báo này, vì chúng thường có nghĩa là có điều gì đó không ổn, hoặc bản dịch đang thiếu một phần chính của văn bản gốc.**
 
 Một ví dụ về cảnh báo của Crowdin khi bạn quên thêm thẻ vào bản dịch của mình:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Ví dụ về cảnh báo của Crowdin](./crowdin-warning-example.png)
 
 ## Xử lý các thẻ và đoạn mã {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Rất nhiều nội dung gốc chứa các thẻ và biến, được tô sáng 
 Để giúp việc quản lý các thẻ và sao chép chúng trực tiếp từ bản gốc dễ dàng hơn, chúng tôi khuyên bạn nên thay đổi cài đặt của mình trong trình chỉnh sửa Crowdin.
 
 1. Mở cài đặt
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Cách mở cài đặt trong trình chỉnh sửa](./editor-settings.png)
 
 2. Cuộn xuống phần 'HTML tags displaying' (Hiển thị thẻ HTML)
 
 3. Chọn 'Hide' (Ẩn)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Vui lòng chọn 'Hide'](./hide-tags.png)
 
 4. Nhấp vào 'Save' (Lưu)
 
@@ -119,7 +119,7 @@ Chúng phải giống hệt với bản gốc và không được thay đổi ho
 
 Cách tốt nhất để xử lý các liên kết là sao chép chúng trực tiếp từ bản gốc, bằng cách nhấp vào chúng hoặc sử dụng nút 'Copy Source' (Sao chép bản gốc) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Ví dụ về liên kết.png](./example-of-link.png)
 
 Các liên kết cũng xuất hiện trong văn bản gốc dưới dạng các thẻ (tức là `<0>` `</0>`). Nếu bạn di chuột qua thẻ, trình chỉnh sửa sẽ hiển thị toàn bộ nội dung của nó - đôi khi các thẻ này sẽ đại diện cho các liên kết.
 
@@ -127,7 +127,7 @@ Các liên kết cũng xuất hiện trong văn bản gốc dưới dạng các 
 
 Nếu thứ tự của các thẻ bị thay đổi, liên kết mà chúng đại diện sẽ bị hỏng.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Ví dụ về liên kết bên trong thẻ.png](./example-of-links-inside-tags.png)
 
 **Thẻ và biến**
 
@@ -143,7 +143,7 @@ Phi tập trung - _Văn bản có thể dịch_
 
 `</strong>` - _Thẻ đóng_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Ví dụ về thẻ 'strong'.png](./example-of-strong-tags.png)
 
 Các đoạn mã nên được tiếp cận hơi khác so với các thẻ khác, vì chúng chứa mã không nên dịch.
 
@@ -155,13 +155,13 @@ nonce - _Văn bản không thể dịch_
 
 `</code>` - _Thẻ đóng_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Ví dụ về đoạn mã.png](./example-of-code-snippets.png)
 
 Văn bản gốc cũng chứa các thẻ rút gọn, chỉ chứa các con số, nghĩa là chức năng của chúng không rõ ràng ngay lập tức. Bạn có thể di chuột qua các thẻ này để xem chính xác chúng phục vụ chức năng gì.
 
 Trong ví dụ bên dưới, bạn có thể thấy rằng việc di chuột qua thẻ `<0>` cho thấy nó đại diện cho `<code>` và chứa một đoạn mã, do đó nội dung bên trong các thẻ này không nên được dịch.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Ví dụ về thẻ không rõ ràng.png](./example-of-ambiguous-tags.png)
 
 ## Dạng viết tắt so với dạng đầy đủ/từ viết tắt {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Văn bản của nút có thể được xác định bằng cách xem các ản
 
 Bản dịch cho các nút nên càng ngắn càng tốt, để tránh sự không khớp về định dạng. Ngoài ra, bản dịch của nút nên mang tính mệnh lệnh, tức là thể hiện một lệnh hoặc yêu cầu.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Cách tìm một nút.png](./how-to-find-a-button.png)
 
 ## Dịch thuật hướng đến sự hòa nhập {#translating-for-inclusivity}
 

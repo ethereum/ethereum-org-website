@@ -9,7 +9,7 @@ ethereum.org çeviri stil rehberi, web sitesini yerelleştirmemize yardımcı ol
 
 Bu belge genel bir rehber niteliğindedir ve belirli bir dile özgü değildir.
 
-Herhangi bir sorunuz, öneriniz veya geri bildiriminiz varsa, translations@ethereum.org adresinden bize ulaşmaktan, Crowdin'de @ethdotorg'a bir mesaj göndermekten veya #translations kanalında bize mesaj gönderebileceğiniz ya da ekip üyelerinden herhangi birine ulaşabileceğiniz [Discord'umuza katılmaktan](https://discord.gg/ethereum-org) çekinmeyin.
+Herhangi bir sorunuz, öneriniz veya geri bildiriminiz varsa, translations@ethereum.org adresinden bize ulaşmaktan, Crowdin'de @ethdotorg'a bir mesaj göndermekten veya #translations kanalında bize mesaj gönderebileceğiniz ya da ekip üyelerinden herhangi birine ulaşabileceğiniz [Discord'umuza katılmaktan](/discord/) çekinmeyin.
 
 ## Crowdin Kullanımı {#using-crowdin}
 
@@ -77,8 +77,8 @@ Bazı dizeler harici makalelerin başlıklarını içerir. Geliştirici belgeler
 
 Bu dizelerin çevirmenler için nasıl göründüğüne ve bunların nasıl belirleneceğine dair bazı örnekleri aşağıda bulabilirsiniz (makalelere bağlantılar çoğunlukla bu sayfaların en altında, 'Daha fazla okuma' bölümünde bulunabilir):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Kenar çubuğundaki makale başlıkları.png](./article-titles-in-sidebar.png)
+![Düzenleyicideki makale başlıkları.png](./article-titles-in-editor.png)
 
 ## Crowdin uyarıları {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Böyle bir uyarı görürseniz, lütfen geri dönün ve önerilen çeviriyi iki 
 **Genellikle bir şeylerin yanlış olduğu veya çeviride kaynak metnin önemli bir parçasının eksik olduğu anlamına geldikleri için bu uyarıları asla göz ardı etmeyin.**
 
 Çevirinize bir etiket eklemeyi unuttuğunuzda ortaya çıkan bir Crowdin uyarısı örneği:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Bir Crowdin uyarısı örneği](./crowdin-warning-example.png)
 
 ## Etiketler ve kod parçacıklarıyla başa çıkmak {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Kaynak içeriğin büyük bir kısmı, Crowdin düzenleyicisinde sarı renkle vu
 Etiketleri yönetmeyi ve doğrudan kaynaktan kopyalamayı kolaylaştırmak için Crowdin düzenleyicisindeki ayarlarınızı değiştirmenizi öneririz.
 
 1. Ayarları açın
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Düzenleyicide ayarlar nasıl açılır](./editor-settings.png)
 
 2. 'HTML tags displaying' (HTML etiketlerinin görüntülenmesi) bölümüne aşağı kaydırın
 
 3. 'Hide' (Gizle) seçeneğini seçin
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Lütfen 'Hide' seçeneğini seçin](./hide-tags.png)
 
 4. 'Save' (Kaydet) butonuna tıklayın
 
@@ -119,7 +119,7 @@ Bunlar kaynakla aynı olmalı ve değiştirilmemeli veya çevrilmemelidir. Bir b
 
 Bağlantıları işlemenin en iyi yolu, üzerlerine tıklayarak veya 'Copy Source' (Kaynağı Kopyala) düğmesini (`Alt+C`) kullanarak onları doğrudan kaynaktan kopyalamaktır.
 
-![Example of link.png](./example-of-link.png)
+![Bağlantı örneği.png](./example-of-link.png)
 
 Bağlantılar ayrıca kaynak metinde etiketler şeklinde de görünür (ör. `<0>` `</0>`). Etiketin üzerine gelirseniz, düzenleyici tam içeriğini gösterecektir - bazen bu etiketler bağlantıları temsil eder.
 
@@ -127,7 +127,7 @@ Bağlantıları kaynaktan kopyalamak ve sıralarını değiştirmemek çok önem
 
 Etiketlerin sırası değiştirilirse, temsil ettikleri bağlantı bozulacaktır.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Etiketler içindeki bağlantı örneği.png](./example-of-links-inside-tags.png)
 
 **Etiketler ve değişkenler**
 
@@ -143,7 +143,7 @@ Merkeziyetsiz - _Çevrilebilir metin_
 
 `</strong>` - _Kapanış etiketi_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+!['strong' etiketleri örneği.png](./example-of-strong-tags.png)
 
 Çevrilmemesi gereken kodlar içerdiklerinden, kod parçacıklarına diğer etiketlerden biraz daha farklı yaklaşılmalıdır.
 
@@ -155,13 +155,13 @@ nonce - _Çevrilemeyen metin_
 
 `</code>` - _Kapanış etiketi_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Kod parçacıkları örneği.png](./example-of-code-snippets.png)
 
 Kaynak metin ayrıca yalnızca sayılar içeren kısaltılmış etiketler de içerir, bu da işlevlerinin hemen belli olmadığı anlamına gelir. Tam olarak hangi işleve hizmet ettiklerini görmek için bu etiketlerin üzerine gelebilirsiniz.
 
 Aşağıdaki örnekte, `<0>` etiketinin üzerine gelindiğinde bunun `<code>` etiketini temsil ettiğini ve bir kod parçacığı içerdiğini görebilirsiniz, bu nedenle bu etiketlerin içindeki içerik çevrilmemelidir.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Belirsiz etiketler örneği.png](./example-of-ambiguous-tags.png)
 
 ## Kısa ve tam formlar/kısaltmalar {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Buton metni, çoğu dizeyle bağlantılı bağlam ekran görüntüleri görünt�
 
 Biçimlendirme uyuşmazlıklarını önlemek için buton çevirileri mümkün olduğunca kısa olmalıdır. Ek olarak, buton çevirileri emir kipinde olmalıdır, yani bir komut veya istek sunmalıdır.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Bir buton nasıl bulunur.png](./how-to-find-a-button.png)
 
 ## Kapsayıcılık için çeviri {#translating-for-inclusivity}
 

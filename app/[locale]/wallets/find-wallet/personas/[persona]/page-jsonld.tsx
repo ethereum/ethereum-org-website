@@ -5,6 +5,7 @@ import PageJsonLD from "@/components/PageJsonLD"
 import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 import type { CatalogWallet } from "@/lib/utils/walletData"
 
+import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
 import { WALLET_APPLICATION_CATEGORY } from "@/lib/jsonld/software"
@@ -13,8 +14,8 @@ type Persona = {
   id: string
   titleKey: string
   descKey: string
-  heroTitleKey: string
-  heroDescKey: string
+  metaTitleKey: string
+  metaDescKey: string
 }
 
 export default async function PersonaPageJsonLD({
@@ -35,8 +36,8 @@ export default async function PersonaPageJsonLD({
     locale,
     `/wallets/find-wallet/personas/${persona.id}/`
   )
-  // Hero title matches the page <title>/H1; short titleKey stays the crumb leaf.
-  const name = t(persona.heroTitleKey)
+  // Matches the page <title>; short titleKey stays the crumb leaf.
+  const name = t(persona.metaTitleKey)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -46,7 +47,7 @@ export default async function PersonaPageJsonLD({
         "@type": "CollectionPage",
         "@id": url,
         name,
-        description: t(persona.heroDescKey),
+        description: t(persona.metaDescKey),
         image: normalizeUrlForJsonLd(
           undefined,
           "/images/wallets/wallet-hero.png"
@@ -55,29 +56,11 @@ export default async function PersonaPageJsonLD({
         inLanguage: locale,
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
-        breadcrumb: {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: normalizeUrlForJsonLd(locale, "/"),
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: t("page-find-wallet-title"),
-              item: normalizeUrlForJsonLd(locale, "/wallets/find-wallet/"),
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: t(persona.titleKey),
-              item: url,
-            },
-          ],
-        },
+        breadcrumb: await getBreadcrumbListJsonLd(
+          locale,
+          `/wallets/find-wallet/personas/${persona.id}`,
+          t(persona.titleKey)
+        ),
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#wallet-list` },
@@ -88,6 +71,8 @@ export default async function PersonaPageJsonLD({
         name,
         description: t(persona.descKey),
         numberOfItems: wallets.length,
+        // Wallets are shuffled within locale groups, so positions are not a ranking.
+        itemListOrder: "https://schema.org/ItemListUnordered",
         itemListElement: wallets.map((wallet, index) => {
           const detailUrl = normalizeUrlForJsonLd(
             locale,

@@ -1,6 +1,6 @@
 ---
-title: Segurança no Ethereum e prevenção de golpes
-description: Mantendo-se seguro no Ethereum
+title: "Segurança no Ethereum e prevenção de golpes"
+description: "Como se manter seguro no Ethereum: proteja sua carteira e frase de recuperação, identifique golpes cripto comuns e phishing, e saiba o que fazer se algo der errado."
 lang: pt-br
 ---
 
@@ -79,7 +79,7 @@ Muitas carteiras Ethereum oferecem proteção de limites para proteger contra o 
 
 ### Phishing de anúncios no Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Phishing de link no Twitter](./twitterPhishingScam.png)
 
 Existe um método para falsificar o recurso de visualização de links do Twitter (também conhecido como X) para potencialmente enganar os usuários, fazendo-os pensar que estão visitando um site legítimo. Essa técnica explora o mecanismo do Twitter para gerar visualizações de URLs compartilhados em tweets e mostra _from ethereum.org_ por exemplo (mostrado acima), quando na verdade eles estão sendo redirecionados para um site malicioso.
 
@@ -97,7 +97,7 @@ Esses golpes geralmente estipulam um tempo limitado de oportunidade para reivind
 
 Uma versão de grande repercussão disso ocorreu em julho de 2020, quando as contas do Twitter de celebridades e organizações proeminentes foram hackeadas. O hacker postou simultaneamente uma distribuição gratuita de Bitcoin nas contas hackeadas. Embora os tweets enganosos tenham sido rapidamente notados e excluídos, os hackers ainda conseguiram escapar com 11 bitcoins (ou US$ 500.000 em setembro de 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Um golpe no Twitter](./appleTwitterScam.png)
 
 ### Distribuição gratuita de celebridades {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin é usado com mais frequência neste golpe, mas muitas outras pes
 
 **Distribuições gratuitas são sempre golpes. Se você enviar seus fundos para essas contas, você os perderá para sempre.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Um golpe no YouTube](./youtubeScam.png)
 
 ### Golpes de suporte {#support-scams}
 
@@ -115,7 +115,7 @@ A criptomoeda é uma tecnologia relativamente jovem e mal compreendida. Um golpe
 
 Grande parte da discussão sobre o Ethereum acontece no Discord. Os golpistas de suporte geralmente encontram seu alvo pesquisando perguntas de suporte em canais públicos do Discord e, em seguida, enviando ao inquiridor uma mensagem privada oferecendo suporte. Ao construir confiança, os golpistas de suporte tentam enganá-lo para que revele suas chaves privadas ou envie seus fundos para as carteiras deles.
 
-![A support scam on Discord](./discordScam.png)
+![Um golpe de suporte no Discord](./discordScam.png)
 
 Como regra geral, a equipe nunca se comunicará com você por meio de canais privados e não oficiais. Algumas coisas simples a ter em mente ao lidar com o suporte:
 
@@ -162,7 +162,7 @@ Esses fraudadores geralmente encontram alvos usando contas falsas no YouTube par
 
 **Não confie em estranhos da internet para investir em seu nome. Você perderá sua cripto.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Um golpe de corretor de negociação no YouTube](./brokerScam.png)
 
 ### Golpes de pools de mineração de cripto {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Algumas coisas a lembrar:
 
 ### Golpes de airdrop {#airdrop-scams}
 
-Os golpes de airdrop envolvem um projeto fraudulento fazendo o airdrop de um ativo (NFT, token) em sua carteira e enviando você a um site fraudulento para reivindicar o ativo do airdrop. Você será solicitado a fazer login com sua carteira Ethereum e "aprovar" uma transação ao tentar reivindicar. Essa transação compromete sua conta enviando suas chaves públicas e privadas para o golpista. Uma forma alternativa desse golpe pode fazer com que você confirme uma transação que envia fundos para a conta do golpista.
+Os golpes de airdrop envolvem um projeto fraudulento que faz o airdrop de um ativo (NFT, token) na sua carteira e direciona você a um site fraudulento para reivindicar o ativo do airdrop. Você será solicitado a fazer login com sua carteira Ethereum e "aprovar" uma transação ao tentar reivindicar. Essa assinatura não envia sua chave privada para lugar nenhum, mas pode dar ao golpista permissão para movimentar seus fundos: uma aprovação de token, uma "permissão" (permit) assinada ou uma delegação de toda a sua conta (veja abaixo). Uma forma alternativa desse golpe pode fazer com que você confirme uma transação que envia fundos para a conta do golpista.
 
 [Mais sobre golpes de airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Phishing de delegação (EIP-7702) {#delegation-phishing}
+
+Desde a [atualização Pectra](/roadmap/pectra/), uma conta Ethereum pode delegar seu comportamento a um contrato inteligente usando a EIP-7702. As carteiras usam isso para recursos como processamento em lote e patrocínio de gás. Os golpistas também usam isso. Alguém que já tenha sua frase de recuperação pode delegar sua conta a um contrato que pega qualquer ETH enviado a ela. Um site falso pode tentar fazer com que você assine uma delegação para o próprio contrato dele. E com uma conta inteligente ativada, uma única confirmação pode agrupar várias aprovações de token de uma só vez. Um contrato delegado malicioso é executado sempre que sua conta é chamada ou recebe ETH, de modo que ele pode movimentar seus ETH, tokens e NFTs.
+
+Uma delegação permanece em vigor até que você a remova, e algumas são assinadas para funcionar em todas as redes que suportam a EIP-7702.
+
+- Os aplicativos não devem pedir que você assine uma delegação, portanto, um site pedindo uma é um sinal de alerta
+- Se a sua carteira disser que uma solicitação alterará o código da sua conta, pare, a menos que você mesmo a tenha iniciado
+
+[Como verificar e remover uma delegação EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Phishing de assinatura (permit) {#permit-phishing}
+
+Alguns tokens permitem que você aprove gastos com uma assinatura em vez de uma transação. Isso é chamado de "permit" (ERC-2612), e muitos aplicativos usam um contrato compartilhado chamado Permit2 para fazer o mesmo com quase qualquer token. Como nada é enviado para a blockchain quando você assina, não custa nada e parece inofensivo. Mas qualquer pessoa que possua essa assinatura pode enviá-la e definir uma permissão nos seus tokens. O prazo de um permit pode ser definido tão à frente que ele nunca expira de verdade.
+
+- Trate qualquer solicitação de "assinar para reivindicar", "assinar para verificar" ou "assinar para fazer login" que nomeie um token, um valor ou um gastador como uma aprovação
+- Leia o que sua carteira mostra antes de assinar, especialmente o endereço do gastador e o valor
+- Revogue as aprovações de token que você não precisa mais, incluindo aprovações para o Permit2
+
+[Como revogar o acesso de contratos inteligentes aos seus fundos cripto](/guides/how-to-revoke-token-access/)
+
+### Envenenamento de endereço {#address-poisoning}
+
+Os golpistas criam um endereço que começa e termina com os mesmos caracteres de um para o qual você já enviou antes. Em seguida, eles fazem com que uma transferência envolvendo esse endereço apareça no seu histórico, às vezes uma que parece que você a enviou: uma transferência de valor zero, uma quantia minúscula de "poeira" (dust) ou uma cópia falsa de um token real. Mais tarde, quando você copia um endereço do seu histórico, você copia o deles por engano e envia seus fundos para eles.
+
+- Nunca copie um endereço do seu histórico de transações
+- Salve os endereços que você usa com frequência no catálogo de endereços da sua carteira
+- Verifique o endereço inteiro, não apenas os primeiros e últimos caracteres
+- Envie uma pequena quantia de teste primeiro para qualquer valor grande, confirme com o destinatário que chegou e, em seguida, cole o endereço novamente do seu catálogo de endereços, não do seu histórico
+
+[Mais sobre envenenamento de endereço](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,13 +260,14 @@ Uma senha forte que foi revelada em uma violação de dados não é mais uma sen
 
 Lembrar senhas fortes e exclusivas para cada conta que você possui não é o ideal. Um gerenciador de senhas oferece um armazenamento seguro e criptografado para todas as suas senhas, que você pode acessar por meio de uma senha mestra forte. Eles também sugerem senhas fortes ao se inscrever em um novo serviço, para que você não precise criar a sua própria. Muitos gerenciadores de senhas também informarão se você esteve envolvido em uma violação de dados, permitindo que você altere as senhas antes de quaisquer ataques maliciosos.
 
-![Example of using a password manager](./passwordManager.png)
+![Exemplo de uso de um gerenciador de senhas](./passwordManager.png)
 
 #### Experimente um gerenciador de senhas: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Ou confira outros [gerenciadores de senhas recomendados](https://www.privacytools.io/secure-password-manager)
 
 ### Use a Autenticação de Dois Fatores {#two-factor-authentication}

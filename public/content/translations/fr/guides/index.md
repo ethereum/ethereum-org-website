@@ -1,6 +1,6 @@
 ---
 title: Guides Ethereum
-description: Une collection de guides pratiques expliquant les bases de l'utilisation d'Ethereum pour les débutants.
+description: "Une collection de guides pratiques expliquant les bases de l'utilisation d'Ethereum pour les débutants."
 lang: fr
 ---
 
@@ -17,6 +17,8 @@ Voulez-vous commencer votre aventure sur Ethereum ? Nos guides pratiques vous ac
 1. [Comment révoquer l'accès d'un contrat intelligent à vos fonds crypto](/guides/how-to-revoke-token-access/) - Si vous voyez soudainement une transaction dans votre portefeuille que vous n'avez pas initiée, ce guide vous apprendra comment éviter que cela ne se reproduise.
 
 2. [Comment identifier les jetons frauduleux](/guides/how-to-id-scam-tokens/) - Que sont les jetons frauduleux ? Comment se font-ils passer pour légitimes, et comment les identifier pour vous protéger et éviter de vous faire arnaquer ?
+
+3. [Comment vérifier et supprimer une délégation EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) - Si votre compte a été délégué à un contrat intelligent, ce guide vous montre comment le repérer et le désactiver.
 
 ## Utiliser Ethereum {#using-ethereum}
 

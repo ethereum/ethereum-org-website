@@ -21,12 +21,13 @@ Unapaswa kuelewa dhana za msingi za Ethereum ili uweze kuelewa data ambayo kichu
 
 ## Huduma {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - Kichunguzi cha faragha cha Ethereum. Pia kwa kupanga na kuchuja data ya (mempool). Inapatikana kwa Kihispania, Kifaransa, Kiitaliano, Kiholanzi, Kireno, Kirusi, Kichina, na Kifarsi
+- [Blockchair](https://blockchair.com/ethereum) - Kichunguzi cha faragha cha Ethereum. Pia kwa ajili ya kupanga na kuchuja data ya (mempool). Inapatikana kwa Kihispania, Kifaransa, Kiitaliano, Kiholanzi, Kireno, Kirusi, Kichina, na Kifarsi
 - [Chainlens](https://www.chainlens.com/)
 - [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Pia inapatikana kwa Kichina, Kikorea, Kirusi, na Kijapani
 - [Ethplorer](https://ethplorer.io/) - Kichunguzi cha bloku kinacholenga tokeni. Pia inapatikana kwa Kichina, Kihispania, Kifaransa, Kituruki, Kirusi, Kikorea na Kivietinamu
+- [Ethscanner](https://ethscanner.io/) - Imeundwa na Routescan. Huchangia mikataba iliyothibitishwa kwenye seti ya data wazi ya Verifier Alliance na kuonyesha miamala ya mtambuko-mnyororo
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,26 +75,26 @@ Sio tu kwamba vichunguzi vya bloku vitakupa data kuhusu matumizi ya Gesi katika 
 
 ### Miamala {#transactions}
 
-Vichunguzi vya bloku vimekuwa mahali pa kawaida kwa watu kufuatilia maendeleo ya miamala yao. Hiyo ni kwa sababu kiwango cha maelezo unayoweza kupata hutoa uhakika wa ziada. Data ya muamala inajumuisha:
+Vichunguzi vya bloku vimekuwa mahali pa kawaida kwa watu kufuatilia maendeleo ya miamala yao. Hiyo ni kwa sababu kiwango cha maelezo unachoweza kupata hutoa uhakika wa ziada. Data ya muamala inajumuisha:
 
 **Data ya kawaida**
 
-- Heshi ya muamala - Heshi inayozalishwa wakati muamala unawasilishwa
-- Hali - Kiashiria cha iwapo muamala unasubiri, umeshindwa au umefaulu
+- Heshi ya muamala - Heshi inayozalishwa wakati muamala unapowasilishwa
+- Hali - Kiashiria cha ikiwa muamala unasubiri, umeshindwa au umefaulu
 - Kitalu - Kitalu ambacho muamala umejumuishwa
 - Muhuri wa muda - Muda ambao muamala ulijumuishwa kwenye kitalu kilichopendekezwa na mthibitishaji
 - Kutoka - Anwani ya akaunti iliyowasilisha muamala
 - Kwenda - Anwani ya mpokeaji au mkataba mahiri ambao muamala unaingiliana nao
 - Tokeni zilizohamishwa - Orodha ya tokeni zilizohamishwa kama sehemu ya muamala
 - Thamani - Jumla ya thamani ya ETH inayohamishwa
-- Ada ya muamala - Kiasi kinacholipwa kwa mthibitishaji ili kuchakata muamala (hukokotolewa kwa bei ya gesi\*gesi iliyotumika)
+- Ada ya muamala - Jumla ya ada iliyolipwa kwa ajili ya muamala (hukokotolewa kwa bei ya gesi\*gesi iliyotumika). Sehemu ya ada ya msingi huchomwa, na ada ya kipaumbele pekee ndiyo huenda kwa mthibitishaji
 
 **Data ya hali ya juu**
 
 - Kikomo cha gesi - Idadi ya juu zaidi ya uniti za gesi ambazo muamala huu unaweza kutumia
 - Gesi iliyotumika - Kiasi halisi cha uniti za gesi ambazo muamala ulitumia
 - Bei ya gesi - Bei iliyowekwa kwa kila uniti ya gesi
-- Nonsi - Nambari ya muamala kwa anwani ya `from` (kumbuka hii inaanzia 0 hivyo nonsi ya `100` kwa kweli itakuwa muamala wa 101 uliowasilishwa na akaunti hii)
+- Nonsi - Nambari ya muamala kwa anwani ya `from` (kumbuka hii huanza na 0 hivyo nonsi ya `100` kwa kweli itakuwa muamala wa 101 uliowasilishwa na akaunti hii)
 - Data ya ingizo - Taarifa yoyote ya ziada inayohitajika na muamala
 
 ### Akaunti {#accounts}

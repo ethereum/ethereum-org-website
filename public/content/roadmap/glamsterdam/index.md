@@ -1,6 +1,6 @@
 ---
 title: Glamsterdam
-description: Learn about the Glamsterdam protocol upgrade
+description: "Glamsterdam is Ethereum's next upgrade after Fusaka. Learn how it plans to scale layer 1 with parallel processing, ePBS and fairer state pricing."
 lang: en
 template: upgrade
 ---
@@ -15,6 +15,8 @@ The Glamsterdam upgrade is only a single step in Ethereum's long-term developmen
 
 [Ethereum's](/) upcoming Glamsterdam upgrade is designed to clear the path for the next generation of scaling. Glamsterdam is named from the combination of "Amsterdam" (execution layer upgrade, named after a previous Devconnect location) and "Gloas" (consensus layer upgrade, named after a star).
 
+Glamsterdam has been live on the Sepolia testnet since October 6, 2026. The [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirms Hoodi activation for **December 15, 2026 at 19:12:24 UTC** (epoch 143,616). Hoodi's block gas limit is scheduled to rise to 200 million at the same epoch, matching Sepolia. **Mainnet activation is not yet scheduled.** Follow the [Glamsterdam timeline on Forkcast](https://forkcast.org/upgrade/glamsterdam) for progress.
+
 Following the progress made in the [Fusaka](/roadmap/fusaka/) upgrade, Glamsterdam focuses on scaling the L1 by reorganizing how the network processes transactions and manages its growing database, fundamentally updating how Ethereum creates and verifies blocks.
 
 While Fusaka focused on foundational refinements, Glamsterdam advances the "Scale L1" and "Scale Blobs" objectives by enshrining the separation of duties between different network participants, and introducing more efficient ways to handle data to prepare the [state](/glossary/#state) for high-throughput parallelization.
@@ -28,9 +30,7 @@ These improvements ensure Ethereum remains fast, affordable, and decentralized a
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Note: This article highlights a selection of EIPs scheduled for inclusion in Glamsterdam. Additional scheduled proposals being tested in devnets include EIP-7610, EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, EIP-8246, and EIP-8282. Scope is frozen but can still change before mainnet, as the meta EIP remains in draft. For the latest status updates, view the [Glamsterdam upgrade on Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-If you want to add an EIP that's under consideration for Glamsterdam, but hasn't been added to this page yet, [learn how to contribute to ethereum.org here](/contributing/).
+This page covers selected Glamsterdam changes, including the scheduled [increase to maximum contract size (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954). For the full set of scheduled changes and supporting proposals, see the [Glamsterdam meta EIP](https://eips.ethereum.org/EIPS/eip-7773) and [Forkcast's EIP tracker](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -112,20 +112,18 @@ As the Ethereum network grows faster, it's important to ensure that the cost of 
 <EipTag upgrade="glamsterdam" id={8037} />
 
 - Ensures that the fees to create new accounts or smart contracts accurately reflect the long-term burden they place on Ethereum's database
-- Sets a fixed **cost per state byte (CPSB)** targeting a safe and predictable growth rate of 120 GiB/year, ensuring standard physical hardware can continue running the network
-- Separates the accounting for these specific fees to a new reservoir, removing old transaction limits and allowing developers to deploy larger, more complex applications
+- Sets a fixed **cost per state byte (CPSB)** using a model that targets 120 GiB of state growth per year at a 150 million block gas limit and expected usage
+- Meters state creation separately from execution within a single transaction gas limit
 
 Adding new accounts, tokens, and [smart contracts](/glossary/#smart-contract) creates permanent data (known as "state") that every computer running the network must store indefinitely. The current fees to add or read this data are inconsistent and don't necessarily reflect the actual, long-term storage burden they place on the network's hardware.
 
 Some actions that create state on Ethereum, like creating new accounts or deploying large smart contracts, have been relatively low-cost compared to the permanent storage space they take up on the network's nodes, for example, contract deployment is significantly cheaper per byte than creating storage slots.
 
-Without adjustment, Ethereum's state growth would become unsustainable as the network scales toward the 200M gas limit floor enabled by Glamsterdam (with developers currently testing at a 150M reference block gas limit to derive accurate state pricing).
+As Ethereum raises the block gas limit, underpriced state creation could cause the database to grow faster than node operators can keep up with.
 
-**State creation gas cost increase (or EIP-8037)** harmonizes costs by tying them to the actual size of the data being created, updating the fees so they are proportional to the amount of permanent data an operation creates or accesses.
+**State creation gas cost increase (EIP-8037)** makes the cost of creating permanent data more closely reflect how much data an operation adds. The modeled growth target is not a storage cap or a prediction for every gas limit. The 200 million limit announced for Hoodi is a testnet setting, not a mainnet minimum. After reviewing how the repricing affects existing contracts, core developers decided to proceed without changing the protocol rules.
 
-EIP-8037 also introduces a reservoir model to manage these costs more predictably; state gas charges draw from the `state_gas_reservoir` first, and the `GAS` opcode only returns `gas_left`, preventing execution frames from miscalculating available gas. To support this, essential background tasks are given an extra fuel allowance that goes straight into this dedicated reserve, ensuring critical network operations won't fail simply because storing permanent data requires more resources.
-
-Before EIP-8037, both the computational work (the active processing) and the permanent data storage (saving the smart contract to the network's database) share the same gas limit. The reservoir model splits accounting: the gas limit for the actual computational work of the transaction (processing) and for long-term data storage (state gas). Separating the two helps prevent the sheer size of an application's data from capping out the gas limit; as long as developers provide enough funds to fill the reservoir for data storage, they can deploy much larger and more complex smart contracts.
+A transaction still has one gas limit. EIP-8037 accounts for execution and new state separately: creating state draws first from a reserved portion of the transaction's gas, while execution has its own cap. The increase in maximum contract size comes from [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), not from the gas reserve.
 
 Pricing data storage more accurately and predictably will help Ethereum safely increase its speed and capacity without bloating the database. This sustainability will allow node operators to continue using (relatively) affordable hardware for years to come, keeping home staking accessible to maintain the network's decentralization.
 
@@ -195,20 +193,19 @@ Because stake can move in and out of the network faster, the change roughly halv
 
 Ethereum's Glamsterdam upgrade aims to improve the user experience, enhance data discoverability, and handle rising message sizes to prevent sync failures. This makes it easier to track what's happening onchain while preventing technical hiccups as the network scales.
 
-### Reduce intrinsic transaction gas costs {#reduce-intrinsic-transaction-gas-costs}
+### Resource-based intrinsic transaction gas {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Lowers the base fee for transactions, reducing the overall cost of a simple native ETH payment
-- Makes smaller transfers more affordable, boosting Ethereum's viability as a routine medium of exchange
+- Splits the flat base cost of every transaction into separate charges for the work the transaction actually causes
+- Keeps a standard ETH transfer between existing accounts at 21,000 gas
+- Makes a transfer that creates a new account pay for that account, raising its cost to about 204,600 gas
 
-All Ethereum transactions have a flat base gas fee today, regardless of how simple or complex it is to process. **Reduce intrinsic transaction gas (or EIP-2780)** proposes reducing that base fee to make a standard ETH transfer between existing accounts up to **71% cheaper**.
+Today every Ethereum transaction pays the same flat base cost of 21,000 gas, whether it is a simple payment or creates a new account that every node must store forever. **Resource-based intrinsic transaction gas (or EIP-2780)** breaks that flat cost into its parts: verifying the sender's signature and updating their account, touching the recipient, and writing the recipient's new balance. For an ETH transfer to an existing account these still add up to 21,000 gas, so everyday payments cost the same as before.
 
-Reduce intrinsic transaction gas works by breaking down the transaction fee to reflect only the basic, essential work the computers running the network actually do, like verifying a digital signature and updating a balance. Because a basic ETH payment doesn't execute complex code or carry extra data, this proposal would reduce its fee to match its lightweight footprint.
+The difference is in transfers that create a new account. Sending ETH to an address that has never held anything adds a permanent new record to Ethereum's state. Under EIP-2780, that transfer also pays the [state creation charge](#state-creation-gas-cost-increase) set by EIP-8037, currently 183,600 gas, for a total of about 204,600 gas, roughly ten times a standard transfer. The charge follows EIP-8037's cost per state byte, so it can change if that price is updated.
 
-The proposal introduces an exception for creating brand-new accounts to keep lower fees from overwhelming the network's state. If a transfer sends ETH to an empty, non-existent address, the network must create a permanent new record for it. A gas surcharge is added for that account creation to help cover its long-term storage burden.
-
-Together, the EIP-2780 aims to make everyday transfers between existing accounts more affordable while ensuring the network is still protected against database bloat by accurately pricing true state growth.
+**What this means for wallets and apps**: the new-account charge is applied after a transaction is accepted, not in the check that decides whether it is valid. A transfer to a new address sent with too little gas is still included in a block, but no ETH moves and the sender loses the fee. Wallets, exchanges and apps that use a fixed gas limit such as 21,000, or assume that a mined transfer always succeeded, need to estimate gas for each transfer instead.
 
 **Resources**: [EIP-2780 technical specification](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -284,7 +281,7 @@ To maintain synchronization with the Ethereum network post-upgrade, node operato
 
 ### As a staker, what do I need to do for the Glamsterdam upgrade? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-As with every network upgrade, make sure to update your clients to latest versions marked with Glamsterdam support. Follow updates in the mailing list and [Protocol Announcements on the EF Blog](https://blog.ethereum.org/category/protocol) to get informed about releases.
+If you stake on Hoodi, update both your execution and consensus clients before activation. Use the [Hoodi-compatible releases and operator guidance](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). This testnet announcement requires no action from mainnet stakers. Follow [Protocol Announcements on the EF Blog](https://blog.ethereum.org/category/protocol) for the separate mainnet announcement.
 
 To validate your setup before Glamsterdam gets activated on Mainnet, you can run a validator on testnets. Testnet forks are also announced in the mailing list and blog.
 
@@ -294,22 +291,24 @@ The headline feature is ePBS (EIP-7732), which separates the heavy task of valid
 
 ### Will Glamsterdam lower fees on Ethereum (layer 1)? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Yes, Glamsterdam will most likely reduce fees for everyday users! Reduce intrinsic transaction gas (or EIP-2780) reduces the base fee for sending ETH, making ETH much cheaper to use for everyday payments.
+Not directly. Under [resource-based intrinsic transaction gas (EIP-2780)](#reduce-intrinsic-transaction-gas-costs), a standard ETH transfer between existing accounts still costs 21,000 gas. Actions that create new state, like sending ETH to a brand-new address, become more expensive, because they now pay for the permanent data they add.
 
-In addition, for long-term sustainability, Glamsterdam introduces Block-Level Access Lists (BALs). This enables parallel processing and prepares the L1 to safely handle higher overall gas limits in the future, which will likely reduce per-transaction gas costs as capacity grows.
+Over the longer term, Glamsterdam introduces Block-Level Access Lists (BALs). This enables parallel processing and prepares the L1 to safely handle higher overall gas limits in the future, which will likely reduce per-transaction gas costs as capacity grows.
 
 ### Will there be any changes to my existing smart contracts post-Glamsterdam? {#will-my-smart-contracts-change}
 
-Existing contracts will continue to function normally after Glamsterdam. Developers will likely get several new tools and should review their gas usage:
+Glamsterdam changes gas costs for some operations. Contracts and tools that rely on fixed gas stipends, hardcoded limits, or assumptions about remaining gas may need changes. Test critical paths and gas estimation on Sepolia or on Hoodi after activation. The [Glamsterdam repricing impact guide](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) explains what to check.
 
-- Increase maximum contract size (or EIP-7954) allows developers to deploy larger applications, raising the maximum contract size limit from roughly 24KiB to 64KiB.
+The upgrade also includes changes for contract developers:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) raises the maximum deployed contract code size from 24 KiB to 64 KiB.
 - Deterministic factory predeploy (or EIP-7997) introduces a universal, built-in factory contract. It allows developers to deploy their applications and smart contract wallets to the exact same address across all participating EVM chains.
 - If your app relies on complex tracing to find ETH transfers, ETH transfers and burns emit a log (or EIP-7708) will allow you to switch to using logs for more simple and reliable accounting.
 - State creation gas cost increase (or EIP-8037) and state-access gas cost update (or EIP-8038) introduce new sustainability models that will change certain contract deployment costs, as creating new accounts or permanent storage will have a new standardized fixed fee based on the size of the data created.
 
 ### How will Glamsterdam affect node storage and hardware requirements? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Multiple EIPs under consideration for Glamsterdam address the performance cliff of state growth:
+Scheduled Glamsterdam changes address state growth and make it easier for nodes to handle larger blocks:
 
-- State creation gas cost increase (or EIP-8037) introduces a fixed-cost framework (CPSB) to target a state database growth rate of 120 GiB/year, ensuring standard physical hardware can continue running the network efficiently.
+- [EIP-8037](#state-creation-gas-cost-increase) raises the cost of adding permanent data. Its pricing is modeled on 120 GiB of state growth per year at a 150 million block gas limit and expected usage; actual growth depends on the gas limit and network activity.
 - eth/70 partial block receipt lists (or EIP-7975) allows nodes to request paginated block receipts, which breaks data-heavy block receipt lists into smaller chunks to prevent crashes and syncs as Ethereum scales.

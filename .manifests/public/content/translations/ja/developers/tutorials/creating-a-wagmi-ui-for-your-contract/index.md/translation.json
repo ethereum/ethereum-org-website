@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "locale": "ja",
-  "translatedAt": "2026-06-16T23:56:42.956Z",
-  "englishManifestHash": "ccf0b144bcf5",
+  "translatedAt": "2026-12-02T05:09:19.239Z",
+  "englishManifestHash": "ae002dcf990a",
   "placeholderOrder": [
     "LINK-6351b0",
     "LINK-b9d02b",
@@ -18,6 +18,32 @@
     "CODE-0ccd00",
     "CODEBLOCK-6dc9c4",
     "LINK-12f54e",
+    "CODE-7ae45a",
+    "CODE-5e1e2b",
+    "CODE-3a2dc0",
+    "CODE-21f167",
+    "CODE-16c0e4",
+    "CODE-5efcd7",
+    "CODE-26ad4b",
+    "CODE-7b8a17",
+    "CODE-180019",
+    "CODE-9ed30a",
+    "LINK-25bc3c",
+    "CODE-3386f5",
+    "CODE-ec92be",
+    "CODE-bb6d29",
+    "CODE-dae370",
+    "CODE-31e65b",
+    "CODE-54dd31",
+    "CODE-56ef8f",
+    "CODE-adf33a",
+    "CODE-d3ddcf",
+    "CODE-a51c57",
+    "CODE-d44da7",
+    "CODE-e6b875",
+    "CODE-0ccd00",
+    "CODE-c4d322",
+    "CODE-5c7ee2",
     "LINK-22c46a",
     "CODE-0eb547",
     "CODEBLOCK-0b278b",
@@ -80,14 +106,17 @@
     "CODEBLOCK-9ade59",
     "CODE-6e3326",
     "CODEBLOCK-fe097c",
-    "CODE-076609",
-    "CODE-65924b",
+    "CODE-fe6426",
+    "CODE-b5bea4",
+    "CODE-fcbcf1",
     "CODEBLOCK-d92416",
     "CODE-8a5eda",
     "CODE-1c4d48",
     "LINK-f9882b",
     "CODE-8a977f",
-    "CODEBLOCK-dcdd3f",
+    "CODEBLOCK-2350cb",
+    "CODE-4f935a",
+    "CODE-b6a7f3",
     "CODE-4f935a",
     "CODEBLOCK-f226b0",
     "CODEBLOCK-8763ca",
@@ -102,21 +131,20 @@
     "CODE-91a8a5",
     "CODE-6a26d2",
     "CODE-9ed30a",
-    "CODEBLOCK-4a4f75",
-    "CODEBLOCK-38b17e",
-    "LINK-ed4abb",
-    "CODE-dae370",
-    "LINK-3e4234",
-    "CODE-31e65b",
+    "CODEBLOCK-d4e69d",
+    "CODEBLOCK-469568",
+    "LINK-0797f1",
+    "LINK-9e04ec",
+    "CODE-56ef8f",
     "CODEBLOCK-89adc4",
     "CODE-3f798d",
     "LINK-06554f",
     "CODE-adf33a",
     "CODE-bfe8b9",
     "CODE-2d7116",
-    "CODEBLOCK-8f0840",
+    "CODEBLOCK-682ddb",
     "CODE-3f798d",
-    "CODE-31e65b",
+    "CODE-56ef8f",
     "CODEBLOCK-593280",
     "LINK-35f38c",
     "CODE-cdeec2",
@@ -135,10 +163,14 @@
     "CODEBLOCK-6045c0",
     "CODE-3f798d",
     "CODEBLOCK-9883f4",
-    "CODEBLOCK-ecce08",
+    "CODEBLOCK-b8e41e",
     "LINK-06a2d6",
+    "LINK-e2f0f2",
+    "CODE-0ae92d",
+    "LINK-7b888b",
+    "CODE-bb6d29",
     "CODE-c1df55",
-    "CODEBLOCK-c31062",
+    "CODEBLOCK-730961",
     "CODE-eb045d",
     "CODEBLOCK-640e78",
     "LINK-2fd06b",
@@ -164,21 +196,33 @@
     "CODE-fcbcf1",
     "CODE-b5bea4",
     "CODE-d3ddcf",
-    "CODEBLOCK-156740",
+    "CODEBLOCK-f51e4b",
     "CODE-c21dec",
     "CODE-47e5f1",
+    "CODE-adf33a",
+    "CODE-742bc7",
+    "CODE-e270ae",
+    "LINK-e00568",
+    "CODE-eb045d",
     "CODEBLOCK-c1aef2",
     "CODE-073c16",
     "CODE-39ba19",
-    "CODEBLOCK-8c9994",
+    "CODEBLOCK-a6679c",
     "CODE-b04f00",
+    "CODE-a1af7e",
+    "LINK-19c2b8",
+    "CODE-b55cdb",
     "CODEBLOCK-d8f91f",
-    "LINK-e8c556",
-    "CODE-92d101",
+    "LINK-f964a6",
+    "CODE-47fcdf",
+    "CODE-fbad93",
+    "CODE-df4656",
+    "CODE-1aefe4",
+    "CODE-efbb08",
     "CODEBLOCK-0dda16",
-    "LINK-8e8e82",
+    "LINK-1bf8f6",
     "CODE-45b8e9",
-    "LINK-0faf32",
+    "LINK-83f21e",
     "CODE-4731fa",
     "CODE-45b8e9",
     "CODEBLOCK-7c0f1f",
@@ -197,13 +241,15 @@
     "CODE-0855fc",
     "CODEBLOCK-41c7cf",
     "CODEBLOCK-15c40e",
-    "CODEBLOCK-c6d59c",
+    "CODEBLOCK-d5e510",
+    "CODE-783002",
+    "CODE-783002",
     "CODE-df4656",
     "CODEBLOCK-e55a3b",
     "CODEBLOCK-6643fd",
     "CODE-0ccd00",
     "CODE-0ccd00",
-    "CODEBLOCK-9cf72a",
+    "CODEBLOCK-db5353",
     "LINK-b084ef",
     "CODEBLOCK-a95821",
     "LINK-6c1966",
@@ -226,7 +272,7 @@
     "CODE-26ad4b",
     "CODEBLOCK-4764aa",
     "CODE-9ed30a",
-    "CODEBLOCK-e9cc28",
+    "CODEBLOCK-b9a913",
     "LINK-3675f0",
     "CODE-3f798d",
     "CODEBLOCK-ab1414",
@@ -342,7 +388,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-dcdd3f": {
+    "CODEBLOCK-2350cb": {
       "type": "code-fence",
       "values": {}
     },
@@ -366,11 +412,11 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-4a4f75": {
+    "CODEBLOCK-d4e69d": {
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-38b17e": {
+    "CODEBLOCK-469568": {
       "type": "code-fence",
       "values": {}
     },
@@ -378,7 +424,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-8f0840": {
+    "CODEBLOCK-682ddb": {
       "type": "code-fence",
       "values": {}
     },
@@ -406,11 +452,11 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-ecce08": {
+    "CODEBLOCK-b8e41e": {
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-c31062": {
+    "CODEBLOCK-730961": {
       "type": "code-fence",
       "values": {}
     },
@@ -442,7 +488,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-156740": {
+    "CODEBLOCK-f51e4b": {
       "type": "code-fence",
       "values": {}
     },
@@ -450,7 +496,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-8c9994": {
+    "CODEBLOCK-a6679c": {
       "type": "code-fence",
       "values": {}
     },
@@ -486,7 +532,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-c6d59c": {
+    "CODEBLOCK-d5e510": {
       "type": "code-fence",
       "values": {}
     },
@@ -498,7 +544,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-9cf72a": {
+    "CODEBLOCK-db5353": {
       "type": "code-fence",
       "values": {}
     },
@@ -530,7 +576,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-e9cc28": {
+    "CODEBLOCK-b9a913": {
       "type": "code-fence",
       "values": {}
     },
@@ -550,6 +596,150 @@
         "content": "src/wagmi.ts"
       }
     },
+    "CODE-7ae45a": {
+      "type": "inline-code",
+      "values": {
+        "content": "package.json"
+      }
+    },
+    "CODE-5e1e2b": {
+      "type": "inline-code",
+      "values": {
+        "content": "latest"
+      }
+    },
+    "CODE-3a2dc0": {
+      "type": "inline-code",
+      "values": {
+        "content": "npm install"
+      }
+    },
+    "CODE-21f167": {
+      "type": "inline-code",
+      "values": {
+        "content": "npm run dev"
+      }
+    },
+    "CODE-16c0e4": {
+      "type": "inline-code",
+      "values": {
+        "content": "npm run build"
+      }
+    },
+    "CODE-5efcd7": {
+      "type": "inline-code",
+      "values": {
+        "content": "tsc"
+      }
+    },
+    "CODE-26ad4b": {
+      "type": "inline-code",
+      "values": {
+        "content": "src/App.tsx"
+      }
+    },
+    "CODE-7b8a17": {
+      "type": "inline-code",
+      "values": {
+        "content": "onClick={disconnect}"
+      }
+    },
+    "CODE-180019": {
+      "type": "inline-code",
+      "values": {
+        "content": "onClick={() => disconnect()}"
+      }
+    },
+    "CODE-9ed30a": {
+      "type": "inline-code",
+      "values": {
+        "content": "src/Greeter.tsx"
+      }
+    },
+    "CODE-3386f5": {
+      "type": "inline-code",
+      "values": {
+        "content": "Greeter.tsx"
+      }
+    },
+    "CODE-ec92be": {
+      "type": "inline-code",
+      "values": {
+        "content": "useAccount"
+      }
+    },
+    "CODE-bb6d29": {
+      "type": "inline-code",
+      "values": {
+        "content": "useConnection"
+      }
+    },
+    "CODE-56ef8f": {
+      "type": "inline-code",
+      "values": {
+        "content": "Address"
+      }
+    },
+    "CODE-54dd31": {
+      "type": "inline-code",
+      "values": {
+        "content": "viem"
+      }
+    },
+    "CODE-31e65b": {
+      "type": "inline-code",
+      "values": {
+        "content": "AddressType"
+      }
+    },
+    "CODE-dae370": {
+      "type": "inline-code",
+      "values": {
+        "content": "abitype"
+      }
+    },
+    "CODE-adf33a": {
+      "type": "inline-code",
+      "values": {
+        "content": "as const"
+      }
+    },
+    "CODE-d3ddcf": {
+      "type": "inline-code",
+      "values": {
+        "content": "greeterAddr"
+      }
+    },
+    "CODE-a51c57": {
+      "type": "inline-code",
+      "values": {
+        "content": "onLogs"
+      }
+    },
+    "CODE-d44da7": {
+      "type": "inline-code",
+      "values": {
+        "content": "greetingChange"
+      }
+    },
+    "CODE-e6b875": {
+      "type": "inline-code",
+      "values": {
+        "content": "simulation.data!.request"
+      }
+    },
+    "CODE-c4d322": {
+      "type": "inline-code",
+      "values": {
+        "content": "webSocket"
+      }
+    },
+    "CODE-5c7ee2": {
+      "type": "inline-code",
+      "values": {
+        "content": "fallback"
+      }
+    },
     "CODE-0eb547": {
       "type": "inline-code",
       "values": {
@@ -560,12 +750,6 @@
       "type": "inline-code",
       "values": {
         "content": "src/main.tsx"
-      }
-    },
-    "CODE-26ad4b": {
-      "type": "inline-code",
-      "values": {
-        "content": "src/App.tsx"
       }
     },
     "CODE-887270": {
@@ -616,12 +800,6 @@
         "content": "return"
       }
     },
-    "CODE-bb6d29": {
-      "type": "inline-code",
-      "values": {
-        "content": "useConnection"
-      }
-    },
     "CODE-be6206": {
       "type": "inline-code",
       "values": {
@@ -658,16 +836,22 @@
         "content": "{<expression>}"
       }
     },
-    "CODE-076609": {
+    "CODE-fe6426": {
       "type": "inline-code",
       "values": {
-        "content": "{<condition> && <value>} means \"if the condition is "
+        "content": "{<condition> && <value>}"
       }
     },
-    "CODE-65924b": {
+    "CODE-b5bea4": {
       "type": "inline-code",
       "values": {
-        "content": ", evaluate to the value; if it isn't, evaluate to "
+        "content": "true"
+      }
+    },
+    "CODE-fcbcf1": {
+      "type": "inline-code",
+      "values": {
+        "content": "false"
       }
     },
     "CODE-8a5eda": {
@@ -692,6 +876,12 @@
       "type": "inline-code",
       "values": {
         "content": "disconnect"
+      }
+    },
+    "CODE-b6a7f3": {
+      "type": "inline-code",
+      "values": {
+        "content": "onClick"
       }
     },
     "CODE-9064fa": {
@@ -730,30 +920,6 @@
         "content": "error?.message"
       }
     },
-    "CODE-9ed30a": {
-      "type": "inline-code",
-      "values": {
-        "content": "src/Greeter.tsx"
-      }
-    },
-    "CODE-dae370": {
-      "type": "inline-code",
-      "values": {
-        "content": "abitype"
-      }
-    },
-    "CODE-31e65b": {
-      "type": "inline-code",
-      "values": {
-        "content": "AddressType"
-      }
-    },
-    "CODE-adf33a": {
-      "type": "inline-code",
-      "values": {
-        "content": "as const"
-      }
-    },
     "CODE-bfe8b9": {
       "type": "inline-code",
       "values": {
@@ -788,6 +954,12 @@
       "type": "inline-code",
       "values": {
         "content": "setNow"
+      }
+    },
+    "CODE-0ae92d": {
+      "type": "inline-code",
+      "values": {
+        "content": "useChainId"
       }
     },
     "CODE-bb06ba": {
@@ -826,28 +998,10 @@
         "content": "!!<value>"
       }
     },
-    "CODE-fcbcf1": {
-      "type": "inline-code",
-      "values": {
-        "content": "false"
-      }
-    },
     "CODE-5feceb": {
       "type": "inline-code",
       "values": {
         "content": "0"
-      }
-    },
-    "CODE-b5bea4": {
-      "type": "inline-code",
-      "values": {
-        "content": "true"
-      }
-    },
-    "CODE-d3ddcf": {
-      "type": "inline-code",
-      "values": {
-        "content": "greeterAddr"
       }
     },
     "CODE-c21dec": {
@@ -860,6 +1014,18 @@
       "type": "inline-code",
       "values": {
         "content": "lastSetterAddress"
+      }
+    },
+    "CODE-742bc7": {
+      "type": "inline-code",
+      "values": {
+        "content": "string | undefined"
+      }
+    },
+    "CODE-e270ae": {
+      "type": "inline-code",
+      "values": {
+        "content": "??"
       }
     },
     "CODE-073c16": {
@@ -880,10 +1046,46 @@
         "content": "evt"
       }
     },
-    "CODE-92d101": {
+    "CODE-a1af7e": {
       "type": "inline-code",
       "values": {
-        "content": "writeContracts"
+        "content": "<input>"
+      }
+    },
+    "CODE-b55cdb": {
+      "type": "inline-code",
+      "values": {
+        "content": "tsconfig.json"
+      }
+    },
+    "CODE-47fcdf": {
+      "type": "inline-code",
+      "values": {
+        "content": "useWriteContract"
+      }
+    },
+    "CODE-fbad93": {
+      "type": "inline-code",
+      "values": {
+        "content": "writeContract"
+      }
+    },
+    "CODE-df4656": {
+      "type": "inline-code",
+      "values": {
+        "content": "writeContractAsync"
+      }
+    },
+    "CODE-1aefe4": {
+      "type": "inline-code",
+      "values": {
+        "content": "await"
+      }
+    },
+    "CODE-efbb08": {
+      "type": "inline-code",
+      "values": {
+        "content": "mutateAsync"
       }
     },
     "CODE-45b8e9": {
@@ -896,12 +1098,6 @@
       "type": "inline-code",
       "values": {
         "content": "eth_sendRawTransaction"
-      }
-    },
-    "CODE-d44da7": {
-      "type": "inline-code",
-      "values": {
-        "content": "greetingChange"
       }
     },
     "CODE-7164d3": {
@@ -928,10 +1124,10 @@
         "content": "newGreeting"
       }
     },
-    "CODE-df4656": {
+    "CODE-783002": {
       "type": "inline-code",
       "values": {
-        "content": "writeContractAsync"
+        "content": "simulation.data"
       }
     },
     "CODE-fd83d6": {
@@ -950,12 +1146,6 @@
       "type": "inline-code",
       "values": {
         "content": "defineChain"
-      }
-    },
-    "CODE-54dd31": {
-      "type": "inline-code",
-      "values": {
-        "content": "viem"
       }
     },
     "CODE-321c8f": {
@@ -1034,6 +1224,12 @@
       "type": "link",
       "values": {
         "url": "http://localhost:5173/"
+      }
+    },
+    "LINK-25bc3c": {
+      "type": "link",
+      "values": {
+        "url": "#greeter-tsx"
       }
     },
     "LINK-22c46a": {
@@ -1162,16 +1358,16 @@
         "url": "https://www.w3schools.com/jsref/jsref_map.asp"
       }
     },
-    "LINK-ed4abb": {
+    "LINK-0797f1": {
       "type": "link",
       "values": {
-        "url": "https://abitype.dev/"
+        "url": "https://viem.sh/"
       }
     },
-    "LINK-3e4234": {
+    "LINK-9e04ec": {
       "type": "link",
       "values": {
-        "url": "https://abitype.dev/config#addresstype"
+        "url": "https://viem.sh/docs/glossary/types#address"
       }
     },
     "LINK-06554f": {
@@ -1192,6 +1388,12 @@
         "url": "https://www.w3schools.com/jsref/met_win_setinterval.asp"
       }
     },
+    "LINK-e2f0f2": {
+      "type": "link",
+      "values": {
+        "url": "https://wagmi.sh/react/api/hooks/useChainId"
+      }
+    },
     "LINK-2fd06b": {
       "type": "link",
       "values": {
@@ -1210,22 +1412,34 @@
         "url": "https://www.w3schools.com/react/react_usestate.asp"
       }
     },
-    "LINK-e8c556": {
+    "LINK-e00568": {
       "type": "link",
       "values": {
-        "url": "https://wagmi.sh/core/api/actions/writeContracts#writecontracts"
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
       }
     },
-    "LINK-8e8e82": {
+    "LINK-19c2b8": {
       "type": "link",
       "values": {
-        "url": "https://docs.alchemy.com/reference/eth-estimategas"
+        "url": "https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable"
       }
     },
-    "LINK-0faf32": {
+    "LINK-f964a6": {
       "type": "link",
       "values": {
-        "url": "https://docs.alchemy.com/reference/eth-sendrawtransaction"
+        "url": "https://wagmi.sh/react/api/hooks/useWriteContract"
+      }
+    },
+    "LINK-1bf8f6": {
+      "type": "link",
+      "values": {
+        "url": "/developers/docs/apis/json-rpc/#eth-estimategas"
+      }
+    },
+    "LINK-83f21e": {
+      "type": "link",
+      "values": {
+        "url": "/developers/docs/apis/json-rpc/#eth-sendrawtransaction"
       }
     },
     "LINK-b084ef": {
@@ -1273,7 +1487,7 @@
   },
   "sections": {
     "_all": {
-      "translatedAt": "2026-06-16T23:56:42.956Z",
+      "translatedAt": "2026-12-02T05:09:19.239Z",
       "status": "success"
     }
   }

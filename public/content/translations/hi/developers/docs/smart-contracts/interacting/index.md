@@ -1,6 +1,6 @@
 ---
-title: स्मार्ट कॉन्ट्रैक्ट के साथ इंटरैक्ट करना
-description: जानें कि इथेरियम पर पहले से तैनात स्मार्ट कॉन्ट्रैक्ट से कैसे पढ़ें और उनमें कैसे लिखें।
+title: "स्मार्ट कॉन्ट्रैक्ट के साथ इंटरैक्ट करना"
+description: "जानें कि इथेरियम पर पहले से तैनात स्मार्ट कॉन्ट्रैक्ट से कैसे पढ़ें और उनमें कैसे लिखें।"
 lang: hi
 ---
 
@@ -82,7 +82,7 @@ ABI को कॉन्ट्रैक्ट के निर्देश मै
 
 - **[Ethers.js](https://docs.ethers.org/)** - सर्वर-साइड स्क्रिप्ट और बॉट के लिए Node.js में भी काम करता है
 - **[Web3.py](https://web3py.readthedocs.io/)** - इथेरियम इंटरैक्शन के लिए Python लाइब्रेरी
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Geth टीम की ओर से आधिकारिक Go लाइब्रेरी
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Geth टीम की ओर से आधिकारिक Go लाइब्रेरी
 
 ### उदाहरण: Viem के साथ टोकन बैलेंस पढ़ना {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## संबंधित ट्यूटोरियल {#related-tutorials}
 
-- [JavaScript से स्मार्ट कॉन्ट्रैक्ट को कॉल करना](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [Web3.js और Alchemy का उपयोग करके लेन-देन भेजना](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [अपने वॉलेट में अपना NFT कैसे देखें](/developers/tutorials/how-to-view-nft-in-metamask/)
 
-## आगे की पढ़ाई {#further-reading}
+## आगे पढ़ें {#further-reading}
 
 - [Viem दस्तावेज़: कॉन्ट्रैक्ट को पढ़ना और लिखना](https://viem.sh/docs/contract/readContract)
 - [Ethers.js दस्तावेज़: कॉन्ट्रैक्ट](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI विनिर्देश](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABI क्या है? - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [स्मार्ट अनुबंध ABI कैसे काम करते हैं? - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## संबंधित विषय {#related-topics}
 

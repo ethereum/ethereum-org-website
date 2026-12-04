@@ -1,19 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/contributing/quizzes/index.md",
   "generatedAt": "2026-06-08T08:25:14.462Z",
-  "rootHash": "dca6b3fe2448",
+  "rootHash": "bef128e1d182",
   "tree": {
-    "contentHash": "d54a6e93097f",
-    "anchorHash": "b8ae48d11058",
+    "contentHash": "4dd1138ed447",
+    "anchorHash": "533dc084644f",
     "children": {
       "frontmatter:title": {
         "contentHash": "f1e638bae6e8",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c19aafeb4206"
+        "contentHash": "c19aafeb4206",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "ae57e58170b5",

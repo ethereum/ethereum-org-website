@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-latest.json",
-  "generatedAt": "2026-06-29T23:50:17.231Z",
-  "rootHash": "8682fc90b956",
+  "generatedAt": "2026-12-01T04:25:21.317Z",
+  "rootHash": "aab961f39e3d",
   "tree": {
-    "contentHash": "8e299781c8dd",
-    "anchorHash": "d425b1963c30",
+    "contentHash": "6163c7412641",
+    "anchorHash": "f5dbc1a0624e",
     "children": {
       "page-latest-meta-description": {
         "contentHash": "c46a58bb481e",
@@ -17,14 +17,6 @@
       },
       "page-latest-subtitle": {
         "contentHash": "6a32cff732b7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-latest-no-posts": {
-        "contentHash": "0232d1746fc0",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-latest-read-more": {
-        "contentHash": "83b794145c0c",
         "anchorHash": "e3b0c44298fc"
       },
       "page-latest-minute-read": {
@@ -44,10 +36,6 @@
           "icu:0",
           "prose:1"
         ]
-      },
-      "page-latest-team-attribution": {
-        "contentHash": "9e847484a658",
-        "anchorHash": "e3b0c44298fc"
       },
       "page-latest-cta-submit-resource": {
         "contentHash": "48146469d2af",
@@ -125,10 +113,7 @@
       "page-latest-meta-description",
       "page-latest-title",
       "page-latest-subtitle",
-      "page-latest-no-posts",
-      "page-latest-read-more",
       "page-latest-minute-read",
-      "page-latest-team-attribution",
       "page-latest-cta-submit-resource",
       "page-latest-cta-propose-article",
       "page-latest-highlights-heading",
@@ -144,5 +129,5 @@
       "page-latest-suggest-description"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

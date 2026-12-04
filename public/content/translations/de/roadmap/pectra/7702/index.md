@@ -1,11 +1,11 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Erfahre mehr über 7702 im Pectra-Release
+title: Pectra EIP-7702
+metaTitle: Pectra EIP-7702-Richtlinien
+description: "Erfahre mehr über EIP-7702 im Pectra-Release"
 lang: de
 ---
 
-## Zusammenfassung
+## Zusammenfassung {#abstract}
 
 EIP-7702 definiert einen Mechanismus, um einem EOA Code hinzuzufügen. Dieser Vorschlag ermöglicht es EOAs, den alten Ethereum-Konten, kurzfristige Funktionsverbesserungen zu erhalten, was die Benutzerfreundlichkeit von Anwendungen erhöht. Dies geschieht durch das Setzen eines Zeigers auf bereits bereitgestellten Code mithilfe eines neuen Transaktionstyps: 4.
 
@@ -23,7 +23,7 @@ Dieser neue Transaktionstyp führt eine Autorisierungsliste ein. Jedes Autorisie
 Eine Delegation kann zurückgesetzt werden, indem an die Null-Adresse delegiert wird.
 
 Der private Schlüssel des EOA behält nach der Delegation die volle Kontrolle über das Konto. Zum Beispiel macht das Delegieren an einen Safe das Konto nicht zu einer Multisig, da es immer noch einen einzigen Schlüssel gibt, der jede Signaturrichtlinie umgehen kann. Zukünftig sollten Entwickler unter der Annahme entwerfen, dass jeder Teilnehmer im System ein Smart Contract sein könnte. Für Smart Contract-Entwickler ist es nicht mehr sicher anzunehmen, dass sich `tx.origin` auf ein EOA bezieht.
-## Best Practices
+## Best Practices {#best-practices}
 
 **Kontoabstraktion**: Ein Delegationsvertrag sollte sich an Ethereums breiteren Standards zur Kontoabstraktion (AA) orientieren, um die Kompatibilität zu maximieren. Insbesondere sollte er idealerweise ERC-4337-konform oder -kompatibel sein.
 
@@ -102,9 +102,11 @@ Durch die Übernahme dieser Lösungen können Entwickler die Sicherheit von EIP-
 
 Wenn Benutzer delegierte Signaturen durchführen, sollte der Zielvertrag, der die Delegation erhält, klar und deutlich angezeigt werden, um Phishing-Risiken zu mindern.
 
-**Minimale vertrauenswürdige Angriffsfläche & Sicherheit**: Obwohl ein Delegationsvertrag Flexibilität bietet, sollte er seine Kernlogik minimal und überprüfbar halten. Der Vertrag ist faktisch eine Erweiterung des EOA des Benutzers, sodass jeder Fehler katastrophal sein kann. Implementierungen sollten den Best Practices der Smart Contract-Sicherheitscommunity folgen. Zum Beispiel müssen Konstruktor- oder Initialisierungsfunktionen sorgfältig abgesichert werden – wie von Alchemy hervorgehoben, könnte bei Verwendung eines Proxy-Musters unter 7702 ein ungeschützter Initialisierer einem Angreifer ermöglichen, das Konto zu übernehmen. Teams sollten darauf abzielen, den Onchain-Code einfach zu halten: Der 7702-Vertrag von Ambire umfasst nur etwa 200 Zeilen Solidity, wodurch die Komplexität bewusst minimiert wird, um Fehler zu reduzieren. Es muss ein Gleichgewicht zwischen funktionsreicher Logik und der Einfachheit, die Audits erleichtert, gefunden werden.
+Wenn ein Konto bereits an einen Vertrag delegiert wurde, den du nicht erkennst, zeigt [Wie man eine EIP-7702-Delegation überprüft und entfernt](/guides/how-to-check-and-remove-eip-7702-delegation/), wie man die Delegation findet und löscht.
 
-### Bekannte Implementierungen
+**Minimale vertrauenswürdige Angriffsfläche & Sicherheit**: Obwohl ein Delegationsvertrag Flexibilität bietet, sollte er seine Kernlogik minimal und überprüfbar halten. Der Vertrag ist faktisch eine Erweiterung des EOA des Benutzers, sodass jeder Fehler katastrophal sein kann. Implementierungen sollten den Best Practices der Smart Contract-Sicherheitscommunity folgen. Zum Beispiel müssen Konstruktor- oder Initialisierungsfunktionen sorgfältig abgesichert werden – wie von Alchemy hervorgehoben, könnte bei Verwendung eines Proxy-Musters unter EIP-7702 ein ungeschützter Initialisierer einem Angreifer ermöglichen, das Konto zu übernehmen. Teams sollten darauf abzielen, den Onchain-Code einfach zu halten: Der EIP-7702-Vertrag von Ambire umfasst nur etwa 200 Zeilen Solidity, wodurch die Komplexität bewusst minimiert wird, um Fehler zu reduzieren. Es muss ein Gleichgewicht zwischen funktionsreicher Logik und der Einfachheit, die Audits erleichtert, gefunden werden.
+
+### Bekannte Implementierungen {#known-implementations}
 
 Aufgrund der Natur von EIP-7702 wird empfohlen, dass Wallets Vorsicht walten lassen, wenn sie Benutzern helfen, an einen Vertrag eines Drittanbieters zu delegieren. Nachfolgend ist eine Sammlung bekannter Implementierungen aufgeführt, die geprüft wurden:
 
@@ -118,7 +120,7 @@ Aufgrund der Natur von EIP-7702 wird empfohlen, dass Wallets Vorsicht walten las
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [Audits](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## Hardware-Wallet-Richtlinien {#hardware-wallet-guidelines}
 
-Hardware-Wallets sollten keine willkürliche Delegation zulassen. Der Konsens im Bereich der Hardware-Wallets besteht darin, eine Liste vertrauenswürdiger Delegator-Verträge zu verwenden. Wir schlagen vor, die oben aufgeführten bekannten Implementierungen zuzulassen und andere von Fall zu Fall zu prüfen. Da das Delegieren deines EOA an einen Vertrag die Kontrolle über alle Vermögenswerte übergibt, sollten Hardware-Wallets bei der Art und Weise, wie sie 7702 implementieren, vorsichtig sein.
+Hardware-Wallets sollten keine willkürliche Delegation zulassen. Der Konsens im Bereich der Hardware-Wallets besteht darin, eine Liste vertrauenswürdiger Delegator-Verträge zu verwenden. Wir schlagen vor, die oben aufgeführten bekannten Implementierungen zuzulassen und andere von Fall zu Fall zu prüfen. Da das Delegieren deines EOA an einen Vertrag die Kontrolle über alle Vermögenswerte übergibt, sollten Hardware-Wallets bei der Art und Weise, wie sie EIP-7702 implementieren, vorsichtig sein.
 
 ### Integrationsszenarien für Begleit-Apps {#integration-scenarios-for-companion-apps}
 
@@ -132,12 +134,12 @@ Hinweis: Einige Vermögenswerte könnten vom Delegationscode automatisch abgeleh
 
 Benachrichtige den Benutzer, dass eine Delegation für das EOA vorliegt, indem dessen Code überprüft wird, und biete optional an, die Delegation zu entfernen.
 
-#### Allgemeine Delegation
+#### Allgemeine Delegation {#common-delegation}
 
 Der Hardware-Anbieter setzt bekannte Delegationsverträge auf eine Whitelist und implementiert deren Unterstützung in der Begleitsoftware. Es wird empfohlen, einen Vertrag mit vollständiger ERC-4337-Unterstützung zu wählen.
 
 EOAs, die an einen anderen delegiert sind, werden als Standard-EOAs behandelt.
-#### Benutzerdefinierte Delegation
+#### Benutzerdefinierte Delegation {#custom-delegation}
 
 Der Hardware-Anbieter implementiert seinen eigenen Delegationsvertrag, fügt ihn der Liste hinzu und implementiert dessen Unterstützung in der Begleitsoftware. Es wird empfohlen, einen Vertrag mit vollständiger ERC-4337-Unterstützung zu erstellen.
 

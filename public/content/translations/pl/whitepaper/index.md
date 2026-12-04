@@ -25,7 +25,7 @@ Mechanizm stojący za dowodem pracy (PoW) był przełomem w tej przestrzeni, pon
 
 ### Bitcoin jako system przejścia stanów {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Przejście stanu Ethereum](./ethereum-state-transition.png)
 
 Z technicznego punktu widzenia księgę kryptowaluty takiej jak Bitcoin można uważać za system przejścia stanów, w którym istnieje „stan” składający się ze statusu własności wszystkich istniejących bitcoinów oraz „funkcja przejścia stanu”, która przyjmuje stan i transakcję, a jako wynik zwraca nowy stan. W standardowym systemie bankowym na przykład stanem jest bilans, transakcja to żądanie przeniesienia X dolarów od A do B, a funkcja przejścia stanu zmniejsza wartość na koncie A o X dolarów i zwiększa wartość na koncie B o X dolarów. Jeśli konto A ma na początku mniej niż X dolarów, funkcja przejścia stanu zwraca błąd. Stąd można formalnie zdefiniować:
 
@@ -73,7 +73,7 @@ Pierwsza połowa pierwszego kroku zapobiega wydawaniu przez nadawców transakcji
 
 ### Kopanie {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Bloki Ethereum](./ethereum-blocks.png)
 
 Gdybyśmy mieli dostęp do godnej zaufania scentralizowanej usługi, system ten byłby banalny w implementacji; można by go po prostu zakodować dokładnie tak, jak opisano, używając dysku twardego scentralizowanego serwera do śledzenia stanu. Jednak w przypadku Bitcoina próbujemy zbudować zdecentralizowany system walutowy, więc będziemy musieli połączyć system transakcji stanu z systemem konsensusu, aby upewnić się, że wszyscy zgadzają się co do kolejności transakcji. Zdecentralizowany proces konsensusu Bitcoina wymaga, aby węzły w sieci nieustannie próbowały tworzyć pakiety transakcji zwane „blokami”. Sieć ma za zadanie produkować mniej więcej jeden blok co dziesięć minut, przy czym każdy blok zawiera znacznik czasu, nonce, odniesienie do (tj. hash) poprzedniego bloku oraz listę wszystkich transakcji, które miały miejsce od czasu poprzedniego bloku. Z biegiem czasu tworzy to trwały, stale rosnący „blockchain”, który jest nieustannie aktualizowany, aby reprezentować najnowszy stan księgi Bitcoina.
 
@@ -103,7 +103,7 @@ Gdy krok (1) zostanie wykonany, po kilku minutach jakiś górnik włączy transa
 
 ### Drzewa Merklego {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV w Bitcoinie](./spv-bitcoin.png)
 
 _Po lewej: wystarczy przedstawić tylko niewielką liczbę węzłów w drzewie Merklego, aby dostarczyć dowód ważności gałęzi._
 
@@ -186,7 +186,7 @@ Należy zauważyć, że limit gazu przypisany przez transakcję lub kontrakt dot
 
 ### Funkcja przejścia stanu Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Przejście stanu etheru](./ether-state-transition.png)
 
 Funkcję przejścia stanu Ethereum, `APPLY(S,TX) -> S'`, można zdefiniować w następujący sposób:
 
@@ -231,7 +231,7 @@ Formalny model wykonywania kodu EVM jest zaskakująco prosty. Podczas gdy maszyn
 
 ### Blockchain i kopanie {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagram zastosowania bloku Ethereum](./ethereum-apply-block-diagram.png)
 
 Blockchain Ethereum jest pod wieloma względami podobny do blockchaina Bitcoin, chociaż ma pewne różnice. Główną różnicą między Ethereum a Bitcoinem w odniesieniu do architektury blockchaina jest to, że w przeciwieństwie do Bitcoina, bloki Ethereum zawierają kopię zarówno listy transakcji, jak i najnowszego stanu. Poza tym w bloku przechowywane są również dwie inne wartości: numer bloku i trudność. Podstawowy algorytm walidacji bloku w Ethereum jest następujący:
 
@@ -448,7 +448,7 @@ Model emisji będzie następujący:
 
 #### Długoterminowa stopa wzrostu podaży (procent) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflacja Ethereum](./ethereum-inflation.png)
 
 _Pomimo liniowej emisji waluty, podobnie jak w przypadku sieci Bitcoin, z biegiem czasu stopa wzrostu podaży dąży jednak do zera._
 

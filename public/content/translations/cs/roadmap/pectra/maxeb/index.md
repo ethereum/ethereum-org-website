@@ -30,11 +30,11 @@ Když provozujete validátor, máte sadu pověření k výběru. Ty lze nalézt 
 
 1. Pověření k výběru **typu 0**: Pokud pověření k výběru vašeho validátoru začínají na `0x00...`, vložili jste prostředky před hard forkem Shapella a ještě nemáte nastavenou adresu pro výběr.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Pověření k výběru typu 0](./0x00-wd.png)
 
 2. Pověření k výběru **typu 1**: Pokud pověření k výběru vašeho validátoru začínají na `0x01...`, vložili jste prostředky po hard forku Shapella nebo jste již svá pověření **typu 0** převedli na pověření **typu 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Pověření k výběru typu 1](./0x01-wd.png)
 
 3. Pověření k výběru **typu 2**: Tento nový typ pověření k výběru bude začínat na `0x02...` a bude povolen po aktualizaci Pectra. Validátoři s pověřením k výběru **typu 2** se někdy nazývají „**úročící validátoři (compounding validators)**“
 
@@ -80,7 +80,7 @@ Validátor musí...
 - nebýt ve stavu výstupu (nebo penalizován)
 - nemít čekající ručně spuštěné výběry (neplatí pro automatické přesuny - sweeps)
 
-![conversion illustration](./conversion.png)
+![Ilustrace převodu](./conversion.png)
 
 ### Požadavky pro konsolidaci {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Cílový validátor musí
 - mít pověření k výběru **typu 2**
 - nebýt ve stavu výstupu.
 
-![consolidation illustration](./consolidation.png)
+![Ilustrace konsolidace](./consolidation.png)
 
 ### Požadavek na konsolidaci {#the-consolidation-request}
 
@@ -143,7 +143,7 @@ Ke správě konsolidací je k dispozici několik nástrojů. Oficiálním nástr
 
 ## Často kladené dotazy (FAQ) {#faq}
 
-### Změní zapojení mé štěstí na návrhy nebo odměny?
+### Změní zapojení mé štěstí na návrhy nebo odměny? {#change-luck-or-rewards}
 
 Ne. Zapojení nesnižuje vaši šanci na návrh – vaše povinnosti a výběr pro návrh zůstávají stejné. Například pokud máte dva validátory s 32 ETH oproti jednomu validátoru s 64 ETH, budete mít stejnou celkovou šanci, že budete vybráni k návrhu bloku a získáte odměny.
 ### Změní zapojení mé riziko penalizace? {#change-slashing-risk}

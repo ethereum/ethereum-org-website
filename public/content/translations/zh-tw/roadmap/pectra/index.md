@@ -1,7 +1,7 @@
 ---
 title: "佩克特拉"
 metaTitle: "Prague-Electra (佩克特拉)"
-description: "了解佩克特拉 (Pectra) 協定升級"
+description: "佩克特拉已於 2025 年 5 月 7 日上線。了解這次以太坊升級帶來了哪些改變，包含 EIP-7702 智能帳戶以及 2048 ETH 的驗證者餘額上限。"
 lang: zh-tw
 template: upgrade
 authors:
@@ -45,9 +45,9 @@ authors:
 
 ### 資料塊吞吐量增加 {#7691}
 
-資料塊為 L2 提供了[資料可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)。它們是在[上一次網路升級](/roadmap/dencun/)中引入的。 
+資料塊為 L2 提供[資料可用性](/developers/docs/data-availability/#data-availability-and-layer-2-rollups)。它們是在[上一次網路升級](/roadmap/dencun/)中引入的。
 
-目前，網路的目標是每個區塊平均 3 個資料塊，最多 6 個資料塊。透過 [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691)，平均資料塊數量將增加到 6 個，每個區塊最多 9 個，從而增加了以太坊匯總的容量。這個 EIP 有助於在 [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) 實現更高的資料塊數量之前作為過渡。
+在佩克特拉之前，網路的目標是每個區塊平均 3 個資料塊，上限為 6 個。[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) 將目標提高到 6 個，每個區塊的上限提高到 9 個，從而增加了以太坊匯總的容量。它作為過渡方案，直到在[富薩卡](/roadmap/fusaka/)中發布的 [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) 允許更高的資料塊數量為止。
 
 ### 增加呼叫資料成本 {#7623}
 
@@ -77,9 +77,9 @@ authors:
 
 ### 從狀態提供歷史區塊雜湊 {#2935}
 
-EVM 目前提供 `BLOCKHASH` 操作碼，使合約開發者能夠直接在執行層中擷取區塊的雜湊。然而，這僅限於最近的 256 個區塊，未來可能會對無狀態客戶端造成問題。
+EVM 目前提供 `BLOCKHASH` 操作碼，讓合約開發者能夠直接在執行層中擷取區塊的雜湊。然而，這僅限於最近的 256 個區塊，未來可能會對無狀態客戶端造成問題。
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) 建立了一個新的系統合約，可以將最近的 8192 個區塊雜湊作為儲存槽提供。這有助於協定適應未來的無狀態執行，並在採用 Verkle 樹時變得更有效率。然而，除此之外，匯總可以立即從中受益，因為它們可以直接以更長的歷史視窗查詢該合約。
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) 建立了一個新的系統合約，可以將最近 8192 個區塊雜湊作為儲存槽提供。這有助於協定適應未來的無狀態執行。然而，除此之外，匯總可以立即從中受益，因為它們可以直接以更長的歷史視窗查詢該合約。
 
 ### 將委員會索引移出證明 {#7549}
 

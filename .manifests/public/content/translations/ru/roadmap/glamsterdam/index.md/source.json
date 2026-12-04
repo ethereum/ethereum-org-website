@@ -1,18 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/roadmap/glamsterdam/index.md",
-  "generatedAt": "2026-08-07T06:16:30.146Z",
-  "rootHash": "8e22d219cc7f",
+  "generatedAt": "2026-12-02T23:07:33.611Z",
+  "rootHash": "8ebe769c3322",
   "tree": {
-    "contentHash": "26faac4ec17e",
-    "anchorHash": "33f4d2cf9592",
+    "contentHash": "f7a28ac3832d",
+    "anchorHash": "262991b97464",
     "children": {
       "frontmatter:title": {
         "contentHash": "e2c1912b24c8",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "cd30d456d5ac",
+        "contentHash": "3dbd8bd178c1",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -24,28 +24,18 @@
         "anchorHash": "7fef9479c8bc"
       },
       "component:4": {
-        "contentHash": "beeb09e1fe63",
-        "anchorHash": "061a2212602c",
+        "contentHash": "1a1cc0e13c4c",
+        "anchorHash": "f3451d4448cb",
         "children": {
           "attr:variant": {
             "contentHash": "e3b0c44298fc",
             "anchorHash": "2937013f2181"
           },
           "component:0": {
-            "contentHash": "67e079b29f74",
-            "anchorHash": "f6100d9f0659",
+            "contentHash": "be66ddc12d45",
+            "anchorHash": "094caeab9e7f",
             "children": {
               "component:0": {
-                "contentHash": "0b89a1488217",
-                "anchorHash": "4b9f7d802648",
-                "children": {
-                  "prose:0": {
-                    "contentHash": "bd02547cfc69",
-                    "anchorHash": "e3b0c44298fc"
-                  }
-                }
-              },
-              "component:1": {
                 "contentHash": "4ecdc49493a6",
                 "anchorHash": "e322422f644f",
                 "children": {
@@ -78,11 +68,7 @@
                   "prose:4"
                 ]
               }
-            },
-            "childrenOrder": [
-              "component:0",
-              "component:1"
-            ]
+            }
           }
         },
         "childrenOrder": [
@@ -94,35 +80,51 @@
         "contentHash": "5f0845d8b16a",
         "anchorHash": "8a5edab28263"
       },
-      "prose:4": {
-        "contentHash": "f8e47f3b0fdd",
+      "prose:6": {
+        "contentHash": "4d40e7966a57",
         "anchorHash": "e3b0c44298fc"
       },
       "link:1": {
-        "contentHash": "8547dcd6bf46",
-        "anchorHash": "73127bba9213"
+        "contentHash": "c239cee4cc6f",
+        "anchorHash": "0bbf2688bd8c"
       },
-      "prose:5": {
-        "contentHash": "ff7b39415ff7",
+      "prose:7": {
+        "contentHash": "7be5919716d2",
         "anchorHash": "e3b0c44298fc"
       },
       "link:2": {
-        "contentHash": "4ba69735ca53",
-        "anchorHash": "591588a54a51"
+        "contentHash": "dff547f5161f",
+        "anchorHash": "8703aee78315"
       },
-      "prose:6": {
-        "contentHash": "2d3deb6a31d2",
+      "prose:8": {
+        "contentHash": "80651dbc2848",
         "anchorHash": "e3b0c44298fc"
       },
       "link:3": {
+        "contentHash": "8547dcd6bf46",
+        "anchorHash": "73127bba9213"
+      },
+      "prose:9": {
+        "contentHash": "ff7b39415ff7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:4": {
+        "contentHash": "4ba69735ca53",
+        "anchorHash": "591588a54a51"
+      },
+      "prose:10": {
+        "contentHash": "2d3deb6a31d2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:5": {
         "contentHash": "45978ecb2996",
         "anchorHash": "7738661d8492"
       },
-      "prose:7": {
+      "prose:11": {
         "contentHash": "e73fdebac5bd",
         "anchorHash": "e3b0c44298fc"
       },
-      "component:13": {
+      "component:17": {
         "contentHash": "4b9f7d802648",
         "anchorHash": "ed6d0da8a1a5",
         "children": {
@@ -133,8 +135,8 @@
         }
       },
       "improvements-in-glamsterdam": {
-        "contentHash": "eacd3972119f",
-        "anchorHash": "89622158d50c",
+        "contentHash": "b7bb9f15e4c2",
+        "anchorHash": "df5f4bb048f3",
         "labelHash": "bdda2cd5d59b",
         "children": {
           "_label": {
@@ -142,48 +144,58 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:1": {
-            "contentHash": "6c08879e71eb",
-            "anchorHash": "23cebcd0ac3d",
+            "contentHash": "a150ca9dd5dc",
+            "anchorHash": "fb7044f19a8a",
             "children": {
               "attr:variant": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "06271baf4953"
               },
               "component:0": {
-                "contentHash": "34a6fc48e50a",
-                "anchorHash": "1024db4ed843",
+                "contentHash": "79c5e4d6c317",
+                "anchorHash": "c3296b1be6ec",
                 "children": {
                   "component:0": {
-                    "contentHash": "3e3b6c6bd174",
-                    "anchorHash": "83625f34f396",
+                    "contentHash": "1f2117886201",
+                    "anchorHash": "ae25d950c729",
                     "children": {
-                      "prose:2": {
-                        "contentHash": "ee5350489b99",
+                      "prose:3": {
+                        "contentHash": "6b5e0e30e478",
                         "anchorHash": "e3b0c44298fc"
                       },
                       "link:0": {
-                        "contentHash": "673d5f7a2003",
-                        "anchorHash": "8703aee78315"
+                        "contentHash": "78021be32b54",
+                        "anchorHash": "b94e432320cd"
                       },
-                      "prose:3": {
-                        "contentHash": "80da4c6d5c37",
+                      "prose:4": {
+                        "contentHash": "ae99fe5edab1",
                         "anchorHash": "e3b0c44298fc"
                       },
                       "link:1": {
-                        "contentHash": "dd605bfe9bd0",
-                        "anchorHash": "73847946c646"
+                        "contentHash": "7230d5972a70",
+                        "anchorHash": "fc63da91c844"
                       },
-                      "prose:4": {
+                      "prose:5": {
+                        "contentHash": "6201111b83a0",
+                        "anchorHash": "e3b0c44298fc"
+                      },
+                      "link:2": {
+                        "contentHash": "c6061d448912",
+                        "anchorHash": "8703aee78315"
+                      },
+                      "prose:6": {
                         "contentHash": "cdb4ee2aea69",
                         "anchorHash": "e3b0c44298fc"
                       }
                     },
                     "childrenOrder": [
-                      "prose:2",
-                      "link:0",
                       "prose:3",
+                      "link:0",
+                      "prose:4",
                       "link:1",
-                      "prose:4"
+                      "prose:5",
+                      "link:2",
+                      "prose:6"
                     ]
                   }
                 }
@@ -206,8 +218,8 @@
         ]
       },
       "scale-l1": {
-        "contentHash": "cefa1cf87acd",
-        "anchorHash": "47d32578bd51",
+        "contentHash": "4e2182c8c326",
+        "anchorHash": "8e808ca0acfc",
         "labelHash": "b5fa01762b66",
         "children": {
           "_label": {
@@ -219,13 +231,31 @@
             "anchorHash": "e3b0c44298fc"
           },
           "epbs": {
-            "contentHash": "c2626dd69f7d",
-            "anchorHash": "17a7ab3f3b1e",
-            "labelHash": "20004736d6ac",
+            "contentHash": "989d3ca53d7f",
+            "anchorHash": "4f8c2c0c17c4",
+            "labelHash": "5847881fc61e",
             "children": {
               "_label": {
-                "contentHash": "20004736d6ac",
+                "contentHash": "5847881fc61e",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "3fbc74eedf3a",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "61f4a24677e0"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:1": {
                 "contentHash": "980f6c78625b",
@@ -239,7 +269,7 @@
                 "contentHash": "12db235acd9f",
                 "anchorHash": "e3b0c44298fc"
               },
-              "component:4": {
+              "component:5": {
                 "contentHash": "4b9f7d802648",
                 "anchorHash": "b743fd2a4468",
                 "children": {
@@ -260,10 +290,11 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:1",
               "link:0",
               "prose:2",
-              "component:4",
+              "component:5",
               "prose:2",
               "link:0",
               "prose:3",
@@ -271,26 +302,62 @@
             ]
           },
           "bals": {
-            "contentHash": "3911a693d78c",
-            "anchorHash": "33e9d52d20f1",
-            "labelHash": "995c05044411",
+            "contentHash": "3b2cec657693",
+            "anchorHash": "5dc336983e8a",
+            "labelHash": "f6b88ecd5b6c",
             "children": {
               "_label": {
-                "contentHash": "995c05044411",
+                "contentHash": "f6b88ecd5b6c",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "0e51efa62feb",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "9e3185c10091"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:0": {
                 "contentHash": "39156c300676",
                 "anchorHash": "e3b0c44298fc"
               },
               "bale": {
-                "contentHash": "0fea7cf11ba3",
-                "anchorHash": "7d454ffc57bb",
+                "contentHash": "2a12aa081e20",
+                "anchorHash": "f52e093a0804",
                 "labelHash": "a8a67bc4a8f5",
                 "children": {
                   "_label": {
                     "contentHash": "a8a67bc4a8f5",
                     "anchorHash": "e3b0c44298fc"
+                  },
+                  "component:1": {
+                    "contentHash": "f5818652a990",
+                    "anchorHash": "fd5ce5e8f73f",
+                    "children": {
+                      "attr:upgrade": {
+                        "contentHash": "e3b0c44298fc",
+                        "anchorHash": "ddab2add1fa1"
+                      },
+                      "attr:id": {
+                        "contentHash": "e3b0c44298fc",
+                        "anchorHash": "5cb58b248a74"
+                      }
+                    },
+                    "childrenOrder": [
+                      "attr:upgrade",
+                      "attr:id"
+                    ]
                   },
                   "prose:2": {
                     "contentHash": "793032680270",
@@ -311,6 +378,7 @@
                 },
                 "childrenOrder": [
                   "_label",
+                  "component:1",
                   "prose:2",
                   "link:0",
                   "prose:3",
@@ -320,6 +388,7 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:0",
               "bale"
             ]
@@ -333,8 +402,8 @@
         ]
       },
       "network-sustainability": {
-        "contentHash": "24fb048697fd",
-        "anchorHash": "f87ff1aa3d5b",
+        "contentHash": "e2b63154b8d2",
+        "anchorHash": "1b4b56d87d28",
         "labelHash": "09e03c669b72",
         "children": {
           "_label": {
@@ -346,77 +415,94 @@
             "anchorHash": "e3b0c44298fc"
           },
           "state-creation-gas-cost-increase": {
-            "contentHash": "ebe01a21f75a",
-            "anchorHash": "e011e75ae06a",
+            "contentHash": "7e6b1604973a",
+            "anchorHash": "c08949c3a6df",
             "labelHash": "ae2935e78ca6",
             "children": {
               "_label": {
                 "contentHash": "ae2935e78ca6",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:5": {
-                "contentHash": "ccc9040eec3e",
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "b4545e09a3d4",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "d0d1ec183968"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
+              },
+              "prose:3": {
+                "contentHash": "62a1736e21cc",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
                 "contentHash": "81fbd2f198c9",
                 "anchorHash": "89d756280b47"
               },
-              "prose:6": {
-                "contentHash": "a4e3dbd7c6c7",
+              "prose:4": {
+                "contentHash": "4d4a88cf1233",
                 "anchorHash": "e3b0c44298fc"
               },
-              "inline-code:1": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "beb87d648d86"
+              "link:1": {
+                "contentHash": "0680ac11b2bb",
+                "anchorHash": "b94e432320cd"
               },
-              "prose:7": {
-                "contentHash": "c3282a352ec8",
+              "prose:5": {
+                "contentHash": "fdf54baa4166",
                 "anchorHash": "e3b0c44298fc"
               },
-              "inline-code:2": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "2c5df905f512"
-              },
-              "prose:8": {
-                "contentHash": "ccf4a81c1c4c",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "inline-code:3": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "0f95bd3adb62"
-              },
-              "prose:9": {
-                "contentHash": "0e4504964233",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "link:4": {
+              "link:2": {
                 "contentHash": "8c8bfd5c778f",
                 "anchorHash": "6af932acf0f9"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:5",
+              "component:1",
+              "prose:3",
               "link:0",
-              "prose:6",
-              "inline-code:1",
-              "prose:7",
-              "inline-code:2",
-              "prose:8",
-              "inline-code:3",
-              "prose:9",
-              "link:4"
+              "prose:4",
+              "link:1",
+              "prose:5",
+              "link:2"
             ]
           },
           "state-access-gas-cost-update": {
-            "contentHash": "0e39e0895724",
-            "anchorHash": "60db81edc3c2",
+            "contentHash": "d98957b0bcea",
+            "anchorHash": "fa2296ae44d8",
             "labelHash": "d7b5c8eda413",
             "children": {
               "_label": {
                 "contentHash": "d7b5c8eda413",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "69040c2c49a0",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "7a0fc5c7060a"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:3": {
                 "contentHash": "683ee2839c28",
@@ -445,6 +531,7 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:3",
               "inline-code:0",
               "prose:4",
@@ -462,8 +549,8 @@
         ]
       },
       "network-resilience": {
-        "contentHash": "17ecec6a732f",
-        "anchorHash": "6da7f08e2abe",
+        "contentHash": "244d62a230ad",
+        "anchorHash": "67f11464331b",
         "labelHash": "8ad1bc112fdd",
         "children": {
           "_label": {
@@ -475,13 +562,31 @@
             "anchorHash": "e3b0c44298fc"
           },
           "exclude-slashed-validators": {
-            "contentHash": "427393fff9ca",
-            "anchorHash": "b876bf021c09",
+            "contentHash": "85cf35c9eb49",
+            "anchorHash": "77aff009f850",
             "labelHash": "e0d1949d7473",
             "children": {
               "_label": {
                 "contentHash": "e0d1949d7473",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "7b21ec069068",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "577f11e5831c"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:1": {
                 "contentHash": "5e8f9028f82d",
@@ -494,18 +599,37 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:1",
               "link:0"
             ]
           },
           "increase-exit-and-consolidation-churn": {
-            "contentHash": "e106efd1dce3",
-            "anchorHash": "0a481c62eba5",
+            "contentHash": "88b1f2414c0b",
+            "anchorHash": "85f160d38f60",
             "labelHash": "91fda19dbac1",
             "children": {
               "_label": {
                 "contentHash": "91fda19dbac1",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "4a8040c73fc9",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "a1913ec75b7a"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:2": {
                 "contentHash": "3f58e7953a6b",
@@ -526,6 +650,7 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:2",
               "link:0",
               "prose:3",
@@ -541,8 +666,8 @@
         ]
       },
       "improve-user-developer-experience": {
-        "contentHash": "a23323208bb1",
-        "anchorHash": "f77d96ec7f8d",
+        "contentHash": "b7813f8e2aea",
+        "anchorHash": "4c5ed9029354",
         "labelHash": "5cd7d0f76ff1",
         "children": {
           "_label": {
@@ -554,37 +679,84 @@
             "anchorHash": "e3b0c44298fc"
           },
           "reduce-intrinsic-transaction-gas-costs": {
-            "contentHash": "ed11f71abd9a",
-            "anchorHash": "8d4302a2fcd9",
-            "labelHash": "e1960212927e",
+            "contentHash": "bfb756210359",
+            "anchorHash": "73d4fa81f545",
+            "labelHash": "19653f3b1e66",
             "children": {
               "_label": {
-                "contentHash": "e1960212927e",
+                "contentHash": "19653f3b1e66",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
-                "contentHash": "a0eb9fb00e56",
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "b8610ba283e3",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ae5ca0b50c33"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
+              },
+              "prose:2": {
+                "contentHash": "4164c9607876",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
+                "contentHash": "6311dd01c4c0",
+                "anchorHash": "678ca524669c"
+              },
+              "prose:3": {
+                "contentHash": "53c64a99c844",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
                 "contentHash": "6e2b02b2ed70",
                 "anchorHash": "a14e7230fb77"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
-              "link:0"
+              "component:1",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1"
             ]
           },
           "deterministic-factory-predeploy": {
-            "contentHash": "2b3cd2d41bc2",
-            "anchorHash": "9e07458f749f",
+            "contentHash": "457bb7aa478d",
+            "anchorHash": "4ced915aa029",
             "labelHash": "ad9eaaf890b8",
             "children": {
               "_label": {
                 "contentHash": "ad9eaaf890b8",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "2d6cb1bdc31c",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "5636ef939535"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:1": {
                 "contentHash": "f8599f6e7b24",
@@ -597,18 +769,37 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:1",
               "link:0"
             ]
           },
           "eth-transfers-and-burns-emit-a-log": {
-            "contentHash": "d24a73fca0ec",
-            "anchorHash": "52124ee8dafd",
+            "contentHash": "030a3e9908e0",
+            "anchorHash": "8cb2901a3101",
             "labelHash": "6e908c9ed571",
             "children": {
               "_label": {
                 "contentHash": "6e908c9ed571",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "f13d8172aa78",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "7c5fab57f8c1"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:1": {
                 "contentHash": "ea3046d4f989",
@@ -621,18 +812,37 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:1",
               "link:0"
             ]
           },
           "eth-70-partial-block-receipt-lists": {
-            "contentHash": "d86ff572e75e",
-            "anchorHash": "5caa63405bdf",
+            "contentHash": "c9b00724c5ce",
+            "anchorHash": "c7d045c08586",
             "labelHash": "4aa1724a11dd",
             "children": {
               "_label": {
                 "contentHash": "4aa1724a11dd",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:1": {
+                "contentHash": "f5818652a990",
+                "anchorHash": "db3778b69425",
+                "children": {
+                  "attr:upgrade": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "ddab2add1fa1"
+                  },
+                  "attr:id": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "6c210f0cac73"
+                  }
+                },
+                "childrenOrder": [
+                  "attr:upgrade",
+                  "attr:id"
+                ]
               },
               "prose:1": {
                 "contentHash": "47c5b3d41eea",
@@ -645,6 +855,7 @@
             },
             "childrenOrder": [
               "_label",
+              "component:1",
               "prose:1",
               "link:0"
             ]
@@ -724,8 +935,8 @@
         ]
       },
       "faq": {
-        "contentHash": "113990932f70",
-        "anchorHash": "c98e0219901a",
+        "contentHash": "6fc7eed1fe4b",
+        "anchorHash": "c4256b772ef8",
         "labelHash": "dbc468a14b60",
         "children": {
           "_label": {
@@ -816,32 +1027,42 @@
             ]
           },
           "as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade": {
-            "contentHash": "816af23cc73c",
-            "anchorHash": "b9c3651b3ea6",
+            "contentHash": "2a0d4ff3d8c7",
+            "anchorHash": "c9d8b8819742",
             "labelHash": "3a54202c8882",
             "children": {
               "_label": {
                 "contentHash": "3a54202c8882",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
-                "contentHash": "b919b0a3d6f8",
+              "prose:2": {
+                "contentHash": "32fe77d2fa46",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
+                "contentHash": "ae96600e3e6d",
+                "anchorHash": "b086718c4377"
+              },
+              "prose:3": {
+                "contentHash": "9cf3d42c47cd",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
                 "contentHash": "223f2cda188d",
                 "anchorHash": "83239f7f3dad"
               },
-              "prose:2": {
-                "contentHash": "7eca907e8f1a",
+              "prose:4": {
+                "contentHash": "606384cab055",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
+              "prose:2",
               "link:0",
-              "prose:2"
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           },
           "what-improvements-will-glamsterdam-include-for-l1-scaling": {
@@ -864,60 +1085,100 @@
             ]
           },
           "will-glamsterdam-lower-fees-on-ethereum-layer-1": {
-            "contentHash": "6001c584bcb2",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "a225af0b4878",
+            "anchorHash": "41a56d89686a",
             "labelHash": "3a742dc6bfe4",
             "children": {
               "_label": {
                 "contentHash": "3a742dc6bfe4",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "e6b970b9a57a",
+              "prose:1": {
+                "contentHash": "6b0f765a01c8",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "d0ee6e004ee6",
+                "anchorHash": "5abf32b901fd"
+              },
+              "prose:2": {
+                "contentHash": "dc1138f11c0f",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:1",
+              "link:0",
+              "prose:2"
             ]
           },
           "will-my-smart-contracts-change": {
-            "contentHash": "cd21c822117b",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "df251762a907",
+            "anchorHash": "6614da1b7363",
             "labelHash": "8c77ff46233b",
             "children": {
               "_label": {
                 "contentHash": "8c77ff46233b",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "1c3344b699f3",
+              "prose:2": {
+                "contentHash": "f8ca7b819bfc",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "72220093ca2f",
+                "anchorHash": "fa2ae00bc9a2"
+              },
+              "prose:3": {
+                "contentHash": "c35664735b3f",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "0680ac11b2bb",
+                "anchorHash": "b94e432320cd"
+              },
+              "prose:4": {
+                "contentHash": "11cce4e36d20",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           },
           "how-will-glamsterdam-affect-node-storage-and-hardware-requirements": {
-            "contentHash": "44378250122d",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "509a7cb04f42",
+            "anchorHash": "c91ecfbfd862",
             "labelHash": "a0a209c6d7ad",
             "children": {
               "_label": {
                 "contentHash": "a0a209c6d7ad",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "39ea8a6c8ffe",
+              "prose:1": {
+                "contentHash": "f9f14c34ce92",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "08d0abff3a79",
+                "anchorHash": "678ca524669c"
+              },
+              "prose:2": {
+                "contentHash": "8ae2a0e3d989",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:1",
+              "link:0",
+              "prose:2"
             ]
           }
         },
@@ -940,14 +1201,18 @@
       "frontmatter:template",
       "component:4",
       "link:0",
-      "prose:4",
-      "link:1",
-      "prose:5",
-      "link:2",
       "prose:6",
-      "link:3",
+      "link:1",
       "prose:7",
-      "component:13",
+      "link:2",
+      "prose:8",
+      "link:3",
+      "prose:9",
+      "link:4",
+      "prose:10",
+      "link:5",
+      "prose:11",
+      "component:17",
       "improvements-in-glamsterdam",
       "scale-l1",
       "network-sustainability",
@@ -957,5 +1222,5 @@
       "faq"
     ]
   },
-  "sourceCommitSha": "3c76f545357f4d2d02a6f906d4b647d531be7088"
+  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
 }

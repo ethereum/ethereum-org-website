@@ -30,11 +30,11 @@ Quando você executa um validador, você tem um conjunto de credenciais de saque
 
 1. **Credenciais de saque do Tipo 0**: Se as credenciais de saque do seu validador começarem com `0x00...`, você depositou antes da bifurcação rígida Shapella e ainda não tem um endereço de saque configurado.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Credencial de saque do Tipo 0](./0x00-wd.png)
 
 2. **Credenciais de saque do Tipo 1**: Se as credenciais de saque do seu validador começarem com `0x01...`, você depositou após a bifurcação rígida Shapella ou já converteu suas credenciais do **Tipo 0** para credenciais do **Tipo 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Credencial de saque do Tipo 1](./0x01-wd.png)
 
 3. **Credenciais de saque do Tipo 2**: Este novo tipo de credencial de saque começará com `0x02...` e será ativado após a Pectra. Validadores com credenciais de saque do **Tipo 2** às vezes são chamados de "**validadores de composição**"
 
@@ -80,7 +80,7 @@ O validador deve...
 - não estar em um estado de saída (ou ter sofrido penalização)
 - não ter saques acionados manualmente pendentes (não se aplica a varreduras automáticas)
 
-![conversion illustration](./conversion.png)
+![Ilustração de conversão](./conversion.png)
 
 ### Requisitos para consolidação {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ O validador de destino deve
 - ter credenciais de saque do **Tipo 2**
 - não estar em um estado de saída.
 
-![consolidation illustration](./consolidation.png)
+![Ilustração de consolidação](./consolidation.png)
 
 ### A solicitação de consolidação {#the-consolidation-request}
 
@@ -143,7 +143,7 @@ Existem várias ferramentas disponíveis para gerenciar consolidações. A ferra
 
 ## FAQ {#faq}
 
-### Aderir altera minha sorte nas propostas ou recompensas?
+### Aderir altera minha sorte nas propostas ou recompensas? {#change-luck-or-rewards}
 Não. Aderir não diminui sua chance de propor - seus deveres e a seleção de propostas permanecem os mesmos. Por exemplo, se você tem dois validadores de 32 ETH versus um validador de 64 ETH, você terá as mesmas chances totais de ser selecionado para propor um bloco e ganhar recompensas.
 ### Aderir altera meu risco de penalização? {#change-slashing-risk}
 

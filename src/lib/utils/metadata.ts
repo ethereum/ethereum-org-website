@@ -10,6 +10,7 @@ import {
 
 import { getTranslatedLocales } from "../i18n/translationRegistry"
 
+import { categoryForSlug, pageRankForSlug } from "./searchRanking"
 import { getFullUrl, toLanguageTag } from "./url"
 
 import { routing } from "@/i18n/routing"
@@ -27,26 +28,6 @@ const imageForSlug = [
 ] as const
 
 /**
- * Ranking hints consumed by the search crawler, mirroring the rules in the Algolia
- * DocSearch `recordExtractor` so relevance survives the move to Typesense. The
- * self-hosted scraper copies any `docsearch:*` meta tag onto every record it extracts.
- */
-const isTutorialSlug = (slug: string[]) =>
-  slug[0] === "developers" && slug[1] === "tutorials" && slug.length > 2
-
-// Matches Algolia's `pathname.split("/").length === 4`, which is one slug segment.
-// The homepage (no segments) therefore scores 5, as it does today -- kept for parity.
-const pageRankForSlug = (slug: string[]): number =>
-  isTutorialSlug(slug) ? 1 : slug.length === 1 ? 10 : 5
-
-const categoryForSlug = (slug: string[]): string => {
-  if (slug[0] === "developers" && slug[1] === "docs") return "docs"
-  if (isTutorialSlug(slug)) return "tutorials"
-  if (slug[0] === "developers") return "devs"
-  return "other"
-}
-
-/**
  * Get the default OG image for a page based on the slug
  * @param slug - the slug of the page
  * @returns relative path of image
@@ -59,6 +40,19 @@ export const getOgImage = (slug: string[]): string => {
     }
   }
   return result
+}
+
+const MAX_DESCRIPTION_CHARS = 160
+
+export const truncateDescription = (text: string) => {
+  const trimmed = text.trim()
+  if (trimmed.length <= MAX_DESCRIPTION_CHARS) return trimmed
+  const cut = trimmed.slice(0, MAX_DESCRIPTION_CHARS)
+  // Drop a partial last word, unless it's the only one (CJK).
+  const lastSpace = /\s/.test(trimmed[MAX_DESCRIPTION_CHARS])
+    ? -1
+    : cut.lastIndexOf(" ")
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd()}...`
 }
 
 export const getMetadata = async ({
@@ -83,7 +77,7 @@ export const getMetadata = async ({
   translatedLocales?: string[]
 }): Promise<Metadata> => {
   const slugString = slug.join("/")
-  const t = await getTranslations("common")
+  const t = await getTranslations({ locale, namespace: "common" })
 
   const description = descriptionProp || t("site-description")
 

@@ -30,11 +30,11 @@ Kiedy uruchamiasz walidator, posiadasz zestaw danych uwierzytelniających wypła
 
 1. Dane uwierzytelniające wypłaty **Typu 0**: Jeśli dane uwierzytelniające wypłaty Twojego walidatora zaczynają się od `0x00...`, dokonałeś depozytu przed twardym rozwidleniem Shapella i nie masz jeszcze ustawionego adresu wypłaty.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Dane uwierzytelniające wypłaty Typu 0](./0x00-wd.png)
 
 2. Dane uwierzytelniające wypłaty **Typu 1**: Jeśli dane uwierzytelniające wypłaty Twojego walidatora zaczynają się od `0x01...`, dokonałeś depozytu po twardym rozwidleniu Shapella lub już przekonwertowałeś swoje dane uwierzytelniające **Typu 0** na **Typ 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Dane uwierzytelniające wypłaty Typu 1](./0x01-wd.png)
 
 3. Dane uwierzytelniające wypłaty **Typu 2**: Ten nowy typ danych uwierzytelniających wypłaty będzie zaczynał się od `0x02...` i zostanie włączony po aktualizacji Pectra. Walidatory z danymi uwierzytelniającymi wypłaty **Typu 2** są czasami nazywane „**walidatorami kapitalizującymi**”
 
@@ -80,7 +80,7 @@ Walidator musi...
 - nie być w stanie wyjścia (ani po cięciu)
 - nie mieć oczekujących, ręcznie wyzwalanych wypłat (nie dotyczy to automatycznych transferów, tzw. sweeps)
 
-![conversion illustration](./conversion.png)
+![Ilustracja konwersji](./conversion.png)
 
 ### Wymagania dotyczące konsolidacji {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Walidator docelowy musi
 - posiadać dane uwierzytelniające wypłaty **Typu 2**
 - nie być w stanie wyjścia.
 
-![consolidation illustration](./consolidation.png)
+![Ilustracja konsolidacji](./consolidation.png)
 
 ### Żądanie konsolidacji {#the-consolidation-request}
 
@@ -143,7 +143,7 @@ Dostępnych jest kilka narzędzi do zarządzania konsolidacjami. Oficjalnym narz
 
 ## Często zadawane pytania (FAQ) {#faq}
 
-### Czy dołączenie zmienia moje szczęście do propozycji lub nagrody?
+### Czy dołączenie zmienia moje szczęście do propozycji lub nagrody? {#change-luck-or-rewards}
 Nie. Dołączenie nie zmniejsza Twoich szans na propozycję – Twoje obowiązki i wybór do propozycji pozostają takie same. Na przykład, jeśli masz dwa walidatory po 32 ETH w porównaniu do jednego walidatora z 64 ETH, będziesz miał takie same łączne szanse na to, że zostaniesz wybrany do zaproponowania bloku i zdobycia nagród.
 ### Czy dołączenie zmienia moje ryzyko cięcia? {#change-slashing-risk}
 

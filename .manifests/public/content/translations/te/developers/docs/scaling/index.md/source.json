@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/developers/docs/scaling/index.md",
-  "generatedAt": "2026-06-17T22:33:19.371Z",
-  "rootHash": "3f0df6710b33",
+  "generatedAt": "2026-12-01T04:32:47.168Z",
+  "rootHash": "879c3e3c7a8d",
   "tree": {
     "contentHash": "75fa6cccc1f3",
-    "anchorHash": "bd6b3a253833",
+    "anchorHash": "ecbdbd9a27b4",
     "children": {
       "frontmatter:title": {
         "contentHash": "f1766cc4ec8d",
@@ -541,7 +541,7 @@
       },
       "further-reading": {
         "contentHash": "be6a844282d8",
-        "anchorHash": "772a3d06b1c3",
+        "anchorHash": "d9597ce6838f",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -562,7 +562,7 @@
           },
           "link:1": {
             "contentHash": "0c779dc4bd7a",
-            "anchorHash": "c430e3d06016"
+            "anchorHash": "4daf9cd63e61"
           },
           "prose:12": {
             "contentHash": "3973e022e932",
@@ -618,7 +618,7 @@
           },
           "link:8": {
             "contentHash": "5187fc0ca27d",
-            "anchorHash": "88ca2eed33b3"
+            "anchorHash": "05eea4bf1596"
           },
           "prose:19": {
             "contentHash": "3973e022e932",
@@ -713,5 +713,5 @@
       "tutorials"
     ]
   },
-  "sourceCommitSha": "f26be930391cbd4b6e0fa6c38957c436ace60c17"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

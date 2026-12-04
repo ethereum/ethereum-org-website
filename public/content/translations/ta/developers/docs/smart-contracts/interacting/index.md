@@ -1,6 +1,6 @@
 ---
-title: திறன் ஒப்பந்தங்களுடன் தொடர்புகொள்ளுதல்
-description: எத்திரியத்தில் ஏற்கனவே நிலைநிறுத்தப்பட்டுள்ள திறன் ஒப்பந்தங்களில் இருந்து தரவைப் படிப்பது மற்றும் எழுதுவது எப்படி என்பதை அறிக.
+title: "திறன் ஒப்பந்தங்களுடன் தொடர்புகொள்ளுதல்"
+description: "எத்திரியத்தில் ஏற்கனவே நிலைநிறுத்தப்பட்டுள்ள திறன் ஒப்பந்தங்களில் இருந்து தரவைப் படிப்பது மற்றும் எழுதுவது எப்படி என்பதை அறிக."
 lang: ta
 ---
 
@@ -82,7 +82,7 @@ ABI-ஐ ஒப்பந்தத்தின் அறிவுறுத்த�
 
 - **[ethers.js](https://docs.ethers.org/)** - சேவையகப் பக்க ஸ்கிரிப்டுகள் மற்றும் பாட்களுக்கு Node.js-இலும் வேலை செய்கிறது
 - **[Web3.py](https://web3py.readthedocs.io/)** - எத்திரியம் தொடர்புகளுக்கான Python நிரலகம்
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Geth குழுவிடமிருந்து அதிகாரப்பூர்வ Go நிரலகம்
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Geth குழுவிடமிருந்து அதிகாரப்பூர்வ Go நிரலகம்
 
 ### எடுத்துக்காட்டு: Viem மூலம் வில்லை இருப்பைப் படித்தல் {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## தொடர்புடைய பயிற்சிகள் {#related-tutorials}
 
-- [JavaScript-இலிருந்து ஒரு திறன் ஒப்பந்தத்தை அழைத்தல்](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [Web3.js மற்றும் Alchemy-ஐப் பயன்படுத்திப் பரிவர்த்தனைகளை அனுப்புதல்](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
-- [உங்கள் பணப்பையில் உங்கள் NFT-ஐ எவ்வாறு பார்ப்பது](/developers/tutorials/how-to-view-nft-in-metamask/)
+- [உங்கள் பணப்பையில் உங்கள் NFT-ஐ எப்படிப் பார்ப்பது](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## மேலும் படிக்க {#further-reading}
 
-- [Viem ஆவணங்கள்: ஒப்பந்தங்களில் படித்தல் மற்றும் எழுதுதல்](https://viem.sh/docs/contract/readContract)
+- [Viem ஆவணங்கள்: ஒப்பந்தங்களைப் படித்தல் மற்றும் எழுதுதல்](https://viem.sh/docs/contract/readContract)
 - [ethers.js ஆவணங்கள்: ஒப்பந்தங்கள்](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI விவரக்குறிப்பு](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABI என்றால் என்ன? - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [திறன் ஒப்பந்த ABI-கள் எப்படி வேலை செய்கின்றன? - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## தொடர்புடைய தலைப்புகள் {#related-topics}
 

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/community/get-involved/index.md",
   "generatedAt": "2026-07-28T21:54:16.343Z",
   "rootHash": "98319c15ef07",
@@ -931,5 +931,5 @@
       "decentralized-autonomous-organizations-daos"
     ]
   },
-  "sourceCommitSha": "f99d74bf2ad4ecaa64f42bc984735fecc8fe83af"
+  "sourceCommitSha": "bff6b26a8b30b949a9a730f3427af6918af7bb68"
 }

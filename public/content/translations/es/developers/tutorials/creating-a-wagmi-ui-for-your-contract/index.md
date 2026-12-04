@@ -24,7 +24,7 @@ Hay mucha teoría detrás de cómo funciona la interfaz de usuario moderna, y [m
 
 ### Instalación {#installation}
 
-1. La aplicación usa la red de prueba [Sepolia](https://sepolia.dev/). Si es necesario, [obtén ETH de prueba de Sepolia](/developers/docs/networks/#sepolia) y [agrega Sepolia a tu billetera](https://chainlist.org/chain/11155111).
+1. La aplicación utiliza la red de pruebas [Sepolia](https://sepolia.dev/). Si es necesario, [obtén ETH de prueba de Sepolia](/developers/docs/networks/#sepolia) y [agrega Sepolia a tu billetera](https://chainlist.org/chain/11155111).
 
 2. Clona el repositorio de GitHub e instala los paquetes necesarios.
 
@@ -42,9 +42,15 @@ Hay mucha teoría detrás de cómo funciona la interfaz de usuario moderna, y [m
    npm run dev
    ```
 
-5. Navega a la URL mostrada por la aplicación. En la mayoría de los casos, es [http://localhost:5173/](http://localhost:5173/).
+5. Navega a la URL que muestra la aplicación. En la mayoría de los casos, es [http://localhost:5173/](http://localhost:5173/).
 
-6. Puedes ver el código fuente del contrato, una versión modificada del Greeter de Hardhat, [en un explorador de cadena de bloques](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
+   El `package.json` del repositorio solicita la versión `latest` de cada paquete, por lo que `npm install` obtiene la versión actual. Este tutorial se probó con Wagmi 3.7.9, Viem 2.57.8, React 19.3.1, Vite 8.3.5 y TypeScript 7.0.2 (Vite 8 requiere Node.js 20.19 o 22.12 o posterior). Con estas versiones `npm run dev` funciona, pero `npm run build` (que ejecuta `tsc` primero) informa errores de tipo en el código del repositorio. El código de este tutorial ya incluye las correcciones. Para aplicarlas a tu clon:
+
+   - En `src/App.tsx`, cambia `onClick={disconnect}` a `onClick={() => disconnect()}`.
+   - En `src/Greeter.tsx`, realiza los cambios que se muestran en [el recorrido de `Greeter.tsx`](#greeter-tsx): reemplaza `useAccount` con `useConnection`, importa `Address` de `viem` en lugar de `AddressType` de `abitype`, agrega `as const` después del ABI y aplica los cambios a `greeterAddr`, `onLogs`, `greetingChange` y `simulation.data!.request`.
+   - En `src/wagmi.ts`, elimina las importaciones no utilizadas de `webSocket` y `fallback`.
+
+6. Puedes ver el código fuente del contrato, una versión modificada del Greeter de Hardhat, [en un explorador de cadenas de bloques](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
 ### Recorrido por los archivos {#file-walk-through}
 
@@ -154,13 +160,13 @@ Importa las bibliotecas que necesitamos, así como [el componente `Greeter`](#gr
 const SEPOLIA_CHAIN_ID = 11155111
 ```
 
-El ID de la cadena Sepolia.
+El ID de la cadena de Sepolia.
 
 ```
 function App() {
 ```
 
-Esta es la forma estándar de crear un componente de React: definir una función que se llama cada vez que necesita ser renderizada. Esta función normalmente contiene código TypeScript o JavaScript, seguido de una declaración `return` que devuelve el código JSX.
+Esta es la forma estándar de crear un componente de React: definir una función que se llama cada vez que necesita ser renderizada. Esta función generalmente contiene código TypeScript o JavaScript, seguido de una declaración `return` que devuelve el código JSX.
 
 ```tsx
   const connection = useConnection()
@@ -168,7 +174,7 @@ Esta es la forma estándar de crear un componente de React: definir una función
 
 Usa [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) para obtener información relacionada con la conexión actual, como la dirección y el `chainId`.
 
-Por convención, en React las funciones llamadas `use...` son [hooks](https://www.w3schools.com/react/react_hooks.asp). Estas funciones no solo devuelven datos al componente; también aseguran que se vuelva a renderizar (la función del componente se ejecuta de nuevo, y su salida reemplaza a la anterior en el HTML) cuando esos datos cambian.
+Por convención, en React las funciones llamadas `use...` son [hooks](https://www.w3schools.com/react/react_hooks.asp). Estas funciones no solo devuelven datos al componente; también aseguran que se vuelva a renderizar (la función del componente se ejecuta nuevamente y su salida reemplaza a la anterior en el HTML) cuando esos datos cambian.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -192,7 +198,7 @@ Usa [`useConnect`](https://wagmi.sh/react/api/hooks/useConnect) para obtener inf
   useEffect(() => {
 ```
 
-El hook de React [`useEffect`](https://react.dev/reference/react/useEffect) te permite ejecutar una función cada vez que el valor de una variable cambia para sincronizar un sistema externo.
+El hook de React [`useEffect`](https://react.dev/reference/react/useEffect) te permite ejecutar una función cada vez que cambia el valor de una variable para sincronizar un sistema externo.
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -202,7 +208,7 @@ El hook de React [`useEffect`](https://react.dev/reference/react/useEffect) te p
     }
 ```
 
-Si estamos conectados, pero no a la cadena de bloques Sepolia, cambia a Sepolia.
+Si estamos conectados, pero no a la cadena de bloques de Sepolia, cambia a Sepolia.
 
 ```tsx
   }, [connection.status, connection.chainId])
@@ -225,8 +231,7 @@ El JSX de un componente de React _debe_ devolver un solo componente HTML. Cuando
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
 Proporciona información sobre la conexión actual. Dentro de JSX, `{<expression>}` significa evaluar la expresión como JavaScript.
@@ -235,7 +240,7 @@ Proporciona información sobre la conexión actual. Dentro de JSX, `{<expression
       {connection.status === 'connected' && (
 ```
 
-La sintaxis `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`".
+La sintaxis `{<condition> && <value>}` significa "si la condición es `true`, evalúa al valor; si no lo es, evalúa a `false`".
 
 Esta es la forma estándar de poner declaraciones if dentro de JSX.
 
@@ -250,15 +255,14 @@ JSX sigue el estándar XML, que es más estricto que HTML. Si una etiqueta no ti
 Aquí tenemos dos de esas etiquetas, `<Greeter />` (que en realidad contiene el código HTML que se comunica con el contrato) y [`<hr />` para una línea horizontal](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Si el usuario hace clic en este botón, llama a la función `disconnect`.
+Si el usuario hace clic en este botón, llama a la función `disconnect`. La envolvemos en una función de flecha porque de lo contrario `onClick` pasaría el evento de clic a `disconnect` como su parámetro.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -295,18 +299,17 @@ Los botones del conector.
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Proporciona información adicional. La sintaxis de la expresión `<variable>?.<field>` le dice a JavaScript que si la variable está definida, evalúe ese campo. Si la variable no está definida, entonces esta expresión se evalúa como `undefined`.
+Proporciona información adicional. La sintaxis de expresión `<variable>?.<field>` le dice a JavaScript que si la variable está definida, evalúe a ese campo. Si la variable no está definida, entonces esta expresión evalúa a `undefined`.
 
-La expresión `error.message`, cuando no hay error, generaría una excepción. El uso de `error?.message` nos permite evitar este problema.
+La expresión `error.message`, cuando no hay error, generaría una excepción. Usar `error?.message` nos permite evitar este problema.
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-Este archivo contiene la mayor parte de la funcionalidad de la interfaz de usuario. Incluye definiciones que normalmente estarían en varios archivos, pero como se trata de un tutorial, el programa está optimizado para ser fácil de entender la primera vez, en lugar de para el rendimiento o la facilidad de mantenimiento.
+Este archivo contiene la mayor parte de la funcionalidad de la interfaz de usuario. Incluye definiciones que normalmente estarían en varios archivos, pero como se trata de un tutorial, el programa está optimizado para que sea fácil de entender la primera vez, en lugar de para el rendimiento o la facilidad de mantenimiento.
 
 ```tsx
 import {
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -325,10 +328,10 @@ import {  useChainId,
 Usamos estas funciones de la biblioteca. Nuevamente, se explican a continuación donde se usan.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[La biblioteca `abitype`](https://abitype.dev/) nos proporciona definiciones de TypeScript para varios tipos de datos de Ethereum, como [`AddressType`](https://abitype.dev/config#addresstype).
+[La biblioteca Viem](https://viem.sh/) nos proporciona definiciones de TypeScript para varios tipos de datos de Ethereum, como [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -345,11 +348,11 @@ Usamos [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/t
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript está fuertemente tipado. Usamos esta definición para especificar la dirección donde se implementa el contrato `Greeter` en diferentes cadenas. La clave es un número (el chainId), y el valor es un `AddressType` (una dirección).
+TypeScript está fuertemente tipado. Usamos esta definición para especificar la dirección donde se implementa el contrato `Greeter` en diferentes cadenas. La clave es un número (el chainId) y el valor es una `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,16 +414,16 @@ Finalmente, llegamos a definir el componente.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-Información sobre la cadena y la cuenta que estamos usando, cortesía de [Wagmi](https://wagmi.sh/). Debido a que este es un hook (`use...`), el componente se vuelve a renderizar cada vez que esta información cambia.
+Información sobre la cadena y la cuenta que estamos usando, cortesía de [Wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) y [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Debido a que este es un hook (`use...`), el componente se vuelve a renderizar cada vez que cambia esta información.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-La dirección del contrato Greeter, que es `undefined` si no tenemos información de la cadena, o si estamos en una cadena sin ese contrato.
+La dirección del contrato Greeter, que es `undefined` si estamos en una cadena sin ese contrato.
 
 ```tsx
   const readResults = useReadContract({
@@ -430,7 +433,7 @@ La dirección del contrato Greeter, que es `undefined` si no tenemos informació
   })
 ```
 
-[El hook `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) llama a la función `greet` del [contrato](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
+[El hook `useReadContract`](https://wagmi.sh/react/api/hooks/useReadContract) llama a la función `greet` de [el contrato](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract).
 
 ```tsx
   const [ currentGreeting, setCurrentGreeting ] = 
@@ -438,12 +441,12 @@ La dirección del contrato Greeter, que es `undefined` si no tenemos informació
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-El [hook `useState`](https://www.w3schools.com/react/react_usestate.asp) de React nos permite especificar una variable de estado, cuyo valor persiste de una renderización del componente a otra. El valor inicial es el parámetro, en este caso la cadena vacía.
+El [hook `useState`](https://www.w3schools.com/react/react_usestate.asp) de React nos permite especificar una variable de estado, cuyo valor persiste de un renderizado del componente a otro. El valor inicial es el parámetro, en este caso la cadena vacía.
 
 El hook `useState` devuelve una lista con dos valores:
 
 1. El valor actual de la variable de estado.
-2. Una función para modificar la variable de estado cuando sea necesario. Como este es un hook, cada vez que se llama, el componente se renderiza de nuevo.
+2. Una función para modificar la variable de estado cuando sea necesario. Como este es un hook, cada vez que se llama, el componente se renderiza nuevamente.
 
 En este caso, estamos usando una variable de estado para el nuevo saludo que el usuario quiere establecer.
 
@@ -451,7 +454,7 @@ En este caso, estamos usando una variable de estado para el nuevo saludo que el 
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Si varios usuarios están usando el mismo contrato al mismo tiempo, podrían sobrescribir los saludos de los demás. Esto les parecería a los usuarios como si la aplicación estuviera funcionando mal. Si la aplicación muestra quién estableció el saludo por última vez, el usuario sabrá que fue otra persona y que la aplicación está funcionando correctamente.
+Si varios usuarios están usando el mismo contrato al mismo tiempo, podrían sobrescribir los saludos de los demás. Esto les parecería a los usuarios como si la aplicación estuviera funcionando mal. Si la aplicación muestra quién estableció el saludo por última vez, el usuario sabrá que fue otra persona y que la aplicación funciona correctamente.
 
 ```tsx
   const [ status, setStatus ] = useState("")
@@ -469,7 +472,7 @@ A los usuarios les gusta ver que sus acciones tienen un efecto inmediato. Sin em
   }, [readResults.data])
 ```
 
-Si `readResults` anterior cambia los datos y no se establece en un valor falso (`undefined`, por ejemplo), actualiza el saludo actual al leído de la cadena de bloques. Además, actualiza el estado.
+Si `readResults` anterior cambia los datos y no se establece en un valor falso (por ejemplo, `undefined`), actualiza el saludo actual al leído de la cadena de bloques. Además, actualiza el estado.
 
 ```tsx
   useWatchContractEvent({
@@ -489,15 +492,17 @@ Escucha los eventos `SetGreeting`.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
 Cuando vemos registros (lo que sucede cuando vemos un nuevo evento), significa que el saludo ha sido modificado. En ese caso, podemos actualizar `currentGreeting` y `lastSetterAddress` a los nuevos valores. Además, queremos actualizar la visualización del estado.
+
+Debido a que el ABI se declara `as const`, Wagmi conoce los tipos de los campos del evento. También sabe que un registro podría no incluirlos, por lo que su tipo es `string | undefined`. El operador `??` ([fusión nula](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) reemplaza `undefined` con una cadena vacía.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -509,20 +514,20 @@ Cuando vemos registros (lo que sucede cuando vemos un nuevo evento), significa q
 Cuando actualizamos el estado queremos hacer dos cosas:
 
 1. Actualizar la cadena de estado (`status`)
-2. Actualizar la hora de la última actualización de estado (`statusTime`) a la hora actual.
+2. Actualizar la hora de la última actualización de estado (`statusTime`) a ahora.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Este es el controlador de eventos para los cambios en el nuevo campo de entrada de saludo. Podríamos especificar el tipo del parámetro `evt`, pero TypeScript es un lenguaje de tipado opcional. Como esta función se llama solo una vez, en un controlador de eventos HTML, no creo que sea necesario.
+Este es el controlador de eventos para los cambios en el campo de entrada del nuevo saludo. El parámetro `evt` es un [evento de cambio](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) de un elemento `<input>`. El `tsconfig.json` del proyecto habilita el modo estricto, por lo que TypeScript requiere que especifiquemos el tipo.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-La función para escribir en un contrato. Es similar a [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts), pero permite mejores actualizaciones de estado.
+La función para escribir en un contrato, desde [el hook `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). A diferencia de `writeContract`, `writeContractAsync` devuelve una promesa, por lo que podemos usar `await` y actualizar el estado cuando se envía la transacción. (En Wagmi 3, la misma función también está disponible como `mutateAsync`).
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,15 +541,15 @@ La función para escribir en un contrato. Es similar a [`writeContracts`](https:
 
 Este es el proceso para enviar una transacción de cadena de bloques desde la perspectiva del cliente:
 
-1. Enviar la transacción a un nodo en la cadena de bloques usando [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
+1. Enviar la transacción a un nodo en la cadena de bloques usando [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
 2. Esperar una respuesta del nodo.
 3. Cuando se recibe la respuesta, pedir al usuario que firme la transacción a través de la billetera. Este paso _tiene_ que ocurrir después de que se reciba la respuesta del nodo porque al usuario se le muestra el costo de gas de la transacción antes de firmarla.
 4. Esperar a que el usuario apruebe.
-5. Enviar la transacción de nuevo, esta vez usando [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+5. Enviar la transacción nuevamente, esta vez usando [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
 Es probable que el paso 2 tome una cantidad de tiempo perceptible, durante el cual los usuarios pueden preguntarse si su comando fue recibido por la interfaz de usuario y por qué aún no se les pide que firmen la transacción. Eso crea una mala experiencia de usuario (UX).
 
-Una solución es enviar `eth_estimateGas` cada vez que cambia un parámetro. Luego, cuando el usuario realmente quiere enviar la transacción (en este caso presionando **Update greeting**), se conoce el costo del gas y el usuario puede ver la página de la billetera de inmediato.
+Una solución es enviar `eth_estimateGas` cada vez que cambia un parámetro. Luego, cuando el usuario realmente quiere enviar la transacción (en este caso presionando **Update greeting**), se conoce el costo de gas y el usuario puede ver la página de la billetera de inmediato.
 
 ```tsx
   return (
@@ -582,7 +587,7 @@ Si sabemos quién estableció el saludo por última vez, muestra esa informació
 Este es el campo de texto de entrada donde el usuario puede establecer un nuevo saludo. Cada vez que el usuario presiona una tecla, llamamos a `greetingChange`, que llama a `setNewGreeting`. Dado que `setNewGreeting` proviene de `useState`, hace que el componente `Greeter` se vuelva a renderizar. Esto significa que:
 
 - Necesitamos especificar `value` para mantener el valor del nuevo saludo, porque de lo contrario volvería al valor predeterminado, la cadena vacía.
-- `simulation` también se actualiza cada vez que cambia `newGreeting`, lo que significa que obtendremos una simulación con el saludo correcto. Esto podría ser relevante porque el costo del gas depende del tamaño de los datos de la llamada, que depende de la longitud de la cadena.
+- `simulation` también se actualiza cada vez que cambia `newGreeting`, lo que significa que obtendremos una simulación con el saludo correcto. Esto podría ser relevante porque el costo de gas depende del tamaño de los datos de llamada, que depende de la longitud de la cadena.
 
 ```tsx
       <button disabled={!simulation.data}
@@ -598,7 +603,7 @@ Solo habilita el botón una vez que tengamos la información que necesitamos par
 Actualiza el estado. En este punto, el usuario debe confirmar en la billetera.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -606,6 +611,8 @@ Actualiza el estado. En este punto, el usuario debe confirmar en la billetera.
       </button>
 
 ```
+
+El botón solo está habilitado cuando existe `simulation.data`, pero TypeScript no puede saberlo. El signo de exclamación le dice a TypeScript que `simulation.data` está definido aquí.
 
 `writeContractAsync` solo regresa después de que la transacción se envía realmente. Esto nos permite mostrar al usuario cuánto tiempo ha estado esperando la transacción para ser incluida en la cadena de bloques.
 
@@ -627,10 +634,10 @@ Exporta el componente.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Finalmente, varias definiciones relacionadas con Wagmi están en `src/wagmi.ts`. No voy a explicar todo aquí, porque la mayor parte es código repetitivo que es poco probable que necesites cambiar.
+Finalmente, varias definiciones relacionadas con Wagmi se encuentran en `src/wagmi.ts`. No voy a explicar todo aquí, porque la mayor parte es código repetitivo que es poco probable que necesites cambiar.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -646,7 +653,7 @@ La configuración de Wagmi incluye las cadenas compatibles con esta aplicación.
   ],
 ```
 
-[Este conector](https://wagmi.sh/core/api/connectors/injected) nos permite hablar con una billetera instalada en el navegador.
+[Este conector](https://wagmi.sh/core/api/connectors/injected) nos permite comunicarnos con una billetera instalada en el navegador.
 
 ```ts
   transports: {
@@ -663,7 +670,7 @@ El punto de conexión HTTP predeterminado que viene con Viem es lo suficientemen
 
 ## Agregar otra cadena de bloques {#add-blockchain}
 
-En estos días hay muchas [soluciones de escalado de capa 2 (L2)](https://ethereum.org/layer-2/), y es posible que desees admitir algunas que Viem aún no admite. Para hacerlo, modificas `src/wagmi.ts`. Estas instrucciones explican cómo agregar [Optimism Sepolia](https://chainlist.org/chain/11155420).
+En la actualidad hay muchas [soluciones de escalado de L2](https://ethereum.org/layer-2/), y es posible que desees admitir algunas que Viem aún no admite. Para hacerlo, modificas `src/wagmi.ts`. Estas instrucciones explican cómo agregar [Optimism Sepolia](https://chainlist.org/chain/11155420).
 
 1.  Edita `src/wagmi.ts`
 
@@ -734,7 +741,7 @@ En estos días hay muchas [soluciones de escalado de capa 2 (L2)](https://ethere
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
@@ -742,7 +749,7 @@ En estos días hay muchas [soluciones de escalado de capa 2 (L2)](https://ethere
 
     A. Navega a [ChainList](https://chainlist.org/chain/11155420?testnets=true) y haz clic en uno de los botones en el lado derecho de la tabla para agregar la cadena a tu billetera.
 
-    B. En la aplicación, haz clic en **Disconnect** (Desconectar) y luego vuelve a conectarte para cambiar la cadena de bloques. Hay formas más agradables de manejar esto, pero requerirían cambios en la aplicación.
+    B. En la aplicación, haz clic en **Disconnect** y luego vuelve a conectarte para cambiar la cadena de bloques. Hay formas más agradables de manejar esto, pero requerirían cambios en la aplicación.
 
 ## Conclusión {#conclusion}
 

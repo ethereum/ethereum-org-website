@@ -9,7 +9,7 @@ ethereum.orgの翻訳スタイルガイドには、ウェブサイトのロー�
 
 このドキュメントは一般的なガイドとして機能し、特定の言語に限定されるものではありません。
 
-質問、提案、フィードバックがある場合は、translations@ethereum.org までお気軽にお問い合わせいただくか、Crowdinで @ethdotorg にメッセージを送信するか、[ディスコードに参加](https://discord.gg/ethereum-org)して #translations チャンネルでメッセージを送信するか、チームメンバーのいずれかにご連絡ください。
+質問、提案、フィードバックがある場合は、translations@ethereum.org までお気軽にお問い合わせいただくか、Crowdinで @ethdotorg にメッセージを送信するか、[ディスコードに参加](/discord/)して #translations チャンネルでメッセージを送信するか、チームメンバーのいずれかにご連絡ください。
 
 ## Crowdinの使用 {#using-crowdin}
 
@@ -77,8 +77,8 @@ Ethereum.orgは、ラテン文字以外の表記体系（または文字）を�
 
 これらの文字列が翻訳者にどのように表示されるか、およびそれらを識別する方法の例を以下に示します（記事へのリンクは、主にこれらのページの下部にある「参考文献」セクションにあります）。
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![サイドバーの記事タイトル.png](./article-titles-in-sidebar.png)
+![エディターの記事タイトル.png](./article-titles-in-editor.png)
 
 ## Crowdinの警告 {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Crowdinには、翻訳者が間違いを犯しそうになったときに警告�
 **これらの警告は通常、何かが間違っているか、翻訳に原文の重要な部分が欠けていることを意味するため、絶対に無視しないでください。**
 
 翻訳にタグを追加するのを忘れた場合のCrowdinの警告の例：
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Crowdinの警告の例](./crowdin-warning-example.png)
 
 ## タグとコードスニペットの扱い {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Crowdinには、翻訳者が間違いを犯しそうになったときに警告�
 タグの管理を容易にし、原文から直接コピーできるようにするために、Crowdinエディタの設定を変更することをお勧めします。
 
 1. 設定を開く
-   ![How to open settings in the editor](./editor-settings.png)
+   ![エディターで設定を開く方法](./editor-settings.png)
 
 2. 「HTML tags displaying」セクションまでスクロールする
 
 3. 「Hide」を選択する
-   ![Please select 'Hide'](./hide-tags.png)
+   ![「Hide」を選択してください](./hide-tags.png)
 
 4. 「Save」をクリックする
 
@@ -119,7 +119,7 @@ ethereum.orgや他のウェブサイトのページへの完全なリンクに�
 
 リンクを処理する最良の方法は、リンクをクリックするか、「Copy Source」ボタン（`Alt+C`）を使用して、原文から直接コピーすることです。
 
-![Example of link.png](./example-of-link.png)
+![リンクの例.png](./example-of-link.png)
 
 リンクは、タグの形式（例：`<0>` `</0>`）で原文に表示されることもあります。タグの上にカーソルを合わせると、エディタにその完全なコンテンツが表示されます。これらのタグがリンクを表す場合があります。
 
@@ -127,7 +127,7 @@ ethereum.orgや他のウェブサイトのページへの完全なリンクに�
 
 タグの順序が変更されると、それらが表すリンクは壊れてしまいます。
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![タグ内のリンクの例.png](./example-of-links-inside-tags.png)
 
 **タグと変数**
 
@@ -143,7 +143,7 @@ ethereum.orgや他のウェブサイトのページへの完全なリンクに�
 
 `</strong>` - _終了タグ_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![「strong」タグの例.png](./example-of-strong-tags.png)
 
 コードスニペットには翻訳すべきでないコードが含まれているため、他のタグとは少し異なるアプローチを取る必要があります。
 
@@ -155,13 +155,13 @@ nonce - _翻訳不可のテキスト_
 
 `</code>` - _終了タグ_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![コードスニペットの例.png](./example-of-code-snippets.png)
 
 原文には、数字のみを含む短縮されたタグも含まれており、その機能がすぐにはわからないことを意味します。これらのタグの上にカーソルを合わせると、それらが果たす正確な機能を確認できます。
 
 以下の例では、`<0>` タグの上にカーソルを合わせると、それが `<code>` を表し、コードスニペットが含まれていることがわかります。したがって、これらのタグ内のコンテンツは翻訳しないでください。
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![曖昧なタグの例.png](./example-of-ambiguous-tags.png)
 
 ## 短縮形と完全形/略語 {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ dappsの翻訳方法の例：
 
 フォーマットの不一致を防ぐため、ボタンの翻訳はできるだけ短くする必要があります。さらに、ボタンの翻訳は命令形、つまりコマンドや要求を提示するものである必要があります。
 
-![How to find a button.png](./how-to-find-a-button.png)
+![ボタンの見つけ方.png](./how-to-find-a-button.png)
 
 ## 包摂性のための翻訳 {#translating-for-inclusivity}
 

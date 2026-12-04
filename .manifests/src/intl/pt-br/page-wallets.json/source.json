@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-wallets.json",
-  "generatedAt": "2026-07-08T20:24:16.538Z",
-  "rootHash": "ffae765c20f4",
+  "generatedAt": "2026-12-01T04:28:19.526Z",
+  "rootHash": "a39016678b9f",
   "tree": {
-    "contentHash": "56c64deaf003",
-    "anchorHash": "60f16093cc56",
+    "contentHash": "4df3639a3336",
+    "anchorHash": "edf6b293fd9c",
     "children": {
       "page-wallets-accounts-addresses": {
         "contentHash": "45d710500e0f",
@@ -24,10 +24,6 @@
             "anchorHash": "e3b0c44298fc"
           }
         }
-      },
-      "page-wallets-alt": {
-        "contentHash": "ac6f4d6cf6cb",
-        "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-ethereum-account": {
         "contentHash": "a287fa9c382d",
@@ -88,10 +84,6 @@
         "contentHash": "783cae2246cd",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-wallets-desc-2-link": {
-        "contentHash": "cccdfc63c129",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-wallets-desc-3": {
         "contentHash": "c20d7484792b",
         "anchorHash": "e3b0c44298fc"
@@ -143,15 +135,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-find-wallet-link": {
-        "contentHash": "dec67e871e24",
+        "contentHash": "8aa57e279241",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-get-some": {
         "contentHash": "8f1c0203866c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-wallets-get-some-alt": {
-        "contentHash": "4f5e34e3fb11",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-get-some-btn": {
@@ -183,11 +171,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-meta-description": {
-        "contentHash": "62aea234bb76",
+        "contentHash": "88f1e6f26876",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-meta-title": {
-        "contentHash": "bb18cb32a6e9",
+        "contentHash": "43131b117479",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-mobile": {
@@ -247,7 +235,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-slogan": {
-        "contentHash": "6dcb7ff39623",
+        "contentHash": "9ea7f6da74f2",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-stay-safe": {
@@ -265,7 +253,7 @@
         }
       },
       "page-wallets-subtitle": {
-        "contentHash": "41397474e013",
+        "contentHash": "2a2841ba88b6",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-take-responsibility": {
@@ -298,10 +286,6 @@
       },
       "page-wallets-try-dapps": {
         "contentHash": "b4aa2d53eb4f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-wallets-try-dapps-alt": {
-        "contentHash": "d3e24e55afbf",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-try-dapps-desc": {
@@ -369,14 +353,12 @@
       "page-wallets-accounts-addresses",
       "page-wallets-accounts-addresses-desc",
       "page-wallets-accounts-ethereum-addresses",
-      "page-wallets-alt",
       "page-wallets-ethereum-account",
       "page-wallets-blog",
       "page-wallets-bookmarking",
       "page-wallets-bookmarking-desc",
       "page-wallets-cd",
       "page-wallets-desc-2",
-      "page-wallets-desc-2-link",
       "page-wallets-desc-3",
       "page-wallets-desc-4",
       "page-wallets-description",
@@ -385,7 +367,6 @@
       "page-wallets-explore",
       "page-wallets-find-wallet-link",
       "page-wallets-get-some",
-      "page-wallets-get-some-alt",
       "page-wallets-get-some-btn",
       "page-wallets-get-some-desc",
       "page-wallets-how-to-use-wallet",
@@ -416,7 +397,6 @@
       "page-wallets-triple-check",
       "page-wallets-triple-check-desc",
       "page-wallets-try-dapps",
-      "page-wallets-try-dapps-alt",
       "page-wallets-try-dapps-desc",
       "page-wallets-types",
       "page-wallets-types-desc",
@@ -431,5 +411,5 @@
       "additional-reading-how-to-use-a-wallet"
     ]
   },
-  "sourceCommitSha": "a77613a9678f5a4deeebf95cfc1299103aeaf03a"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

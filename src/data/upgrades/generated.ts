@@ -29,7 +29,7 @@ export const generated = {
       },
     ],
     eips: [],
-    sourceUrl: "https://forkcast.org/upgrade/the-merge",
+    sourceUrl: null,
   },
   shapella: {
     slug: "shapella",
@@ -55,7 +55,7 @@ export const generated = {
       },
     ],
     eips: [],
-    sourceUrl: "https://forkcast.org/upgrade/shapella",
+    sourceUrl: null,
   },
   dencun: {
     slug: "dencun",
@@ -88,7 +88,7 @@ export const generated = {
         decidedAt: null,
       },
     ],
-    sourceUrl: "https://forkcast.org/upgrade/dencun",
+    sourceUrl: null,
   },
   pectra: {
     slug: "pectra",
@@ -329,10 +329,7 @@ export const generated = {
     name: "Glamsterdam",
     status: "upcoming",
     mainnetTarget: {
-      when: {
-        year: 2026,
-        quarter: 4,
-      },
+      when: null,
       confirmed: false,
     },
     milestones: [
@@ -424,6 +421,26 @@ export const generated = {
           month: 8,
           day: 13,
         },
+        status: "complete",
+      },
+      {
+        kind: "devnet",
+        version: 9,
+        when: {
+          year: 2026,
+          month: 9,
+          day: 1,
+        },
+        status: "complete",
+      },
+      {
+        kind: "devnet",
+        version: 11,
+        when: {
+          year: 2026,
+          month: 9,
+          day: 9,
+        },
         status: "live",
       },
       {
@@ -441,33 +458,34 @@ export const generated = {
         network: "Sepolia",
         when: {
           year: 2026,
-          month: 9,
-          day: 28,
+          month: 10,
+          day: 6,
         },
-        status: "anticipated",
+        status: "complete",
       },
       {
         kind: "testnet",
         network: "Hoodi",
         when: {
           year: 2026,
-          month: 10,
-          day: 26,
+          month: 12,
+          day: 15,
         },
-        status: "anticipated",
-      },
-      {
-        kind: "mainnet",
-        when: {
-          year: 2026,
-          quarter: 4,
-        },
-        status: "projected",
+        status: "confirmed",
       },
     ],
     eips: [
       {
         id: 2780,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: null,
+          date: "2026-08-04",
+        },
+      },
+      {
+        id: 7495,
         status: "scheduled",
         networking: false,
         decidedAt: {
@@ -515,6 +533,15 @@ export const generated = {
         decidedAt: {
           call: "acde/236",
           date: "2026-05-07",
+        },
+      },
+      {
+        id: 7916,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: null,
+          date: "2026-08-04",
         },
       },
       {
@@ -694,6 +721,51 @@ export const generated = {
     ],
     eips: [
       {
+        id: 3298,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 4758,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 5920,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 7668,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 7709,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
         id: 7805,
         status: "scheduled",
         networking: false,
@@ -703,12 +775,183 @@ export const generated = {
         },
       },
       {
+        id: 7906,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 7979,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8015,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8077,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 8116,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 8131,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
         id: 8141,
         status: "scheduled",
         networking: false,
         decidedAt: {
           call: "acde/244",
           date: "2026-08-27",
+        },
+      },
+      {
+        id: 8148,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8151,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 8163,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8250,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8253,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8272,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8279,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/246",
+          date: "2026-09-24",
+        },
+      },
+      {
+        id: 8298,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 8334,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8360,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acde/247",
+          date: "2026-10-08",
+        },
+      },
+      {
+        id: 8365,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acdc/188",
+          date: "2026-10-01",
+        },
+      },
+      {
+        id: 8383,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8411,
+        status: "considered",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
         },
       },
     ],

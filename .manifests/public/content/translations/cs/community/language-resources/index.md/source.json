@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "public/content/community/language-resources/index.md",
-  "generatedAt": "2026-06-29T23:52:28.088Z",
-  "rootHash": "5985c5be40d1",
+  "generatedAt": "2026-12-01T04:30:40.103Z",
+  "rootHash": "d0fcd3a9e754",
   "tree": {
     "contentHash": "500c98fad613",
-    "anchorHash": "2535ccfb4ec3",
+    "anchorHash": "7d4eafa57307",
     "children": {
       "frontmatter:title": {
         "contentHash": "66fda5f624aa",
@@ -33,7 +33,7 @@
       },
       "ethereum-org": {
         "contentHash": "a4a45f4a57bd",
-        "anchorHash": "5a1f3315a87d",
+        "anchorHash": "8690bd29ce7a",
         "labelHash": "bb432b51e49f",
         "children": {
           "_label": {
@@ -54,7 +54,7 @@
           },
           "link:1": {
             "contentHash": "cb26ab69290a",
-            "anchorHash": "b8253077e845"
+            "anchorHash": "0e85b8b4d243"
           },
           "prose:4": {
             "contentHash": "f76df8a022dd",
@@ -1081,5 +1081,5 @@
       "community"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

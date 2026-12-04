@@ -9,7 +9,7 @@ ethereum.org 번역 스타일 가이드는 웹사이트 현지화에 도움이 �
 
 이 문서는 일반적인 가이드 역할을 하며 특정 언어에 국한되지 않습니다.
 
-질문, 제안 또는 피드백이 있는 경우 언제든지 translations@ethereum.org로 문의하거나, Crowdin에서 @ethdotorg로 메시지를 보내거나, [디스코드에 참여](https://discord.gg/ethereum-org)하여 #translations 채널에서 메시지를 남기거나 팀원에게 연락해 주세요.
+질문, 제안 또는 피드백이 있는 경우 언제든지 translations@ethereum.org로 문의하거나, Crowdin에서 @ethdotorg로 메시지를 보내거나, [디스코드에 참여](/discord/)하여 #translations 채널에서 메시지를 남기거나 팀원에게 연락해 주세요.
 
 ## Crowdin 사용하기 {#using-crowdin}
 
@@ -77,8 +77,8 @@ Crowdin에 새 페이지를 업로드할 때 번역가가 절대 번역해서는
 
 번역가에게 이러한 문자열이 어떻게 보이고 어떻게 식별하는지에 대한 몇 가지 예시는 아래에서 확인할 수 있습니다(문서 링크는 주로 이러한 페이지 하단의 '추가 읽을거리' 섹션에서 찾을 수 있습니다).
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![사이드바의 문서 제목.png](./article-titles-in-sidebar.png)
+![에디터의 문서 제목.png](./article-titles-in-editor.png)
 
 ## Crowdin 경고 {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Crowdin에는 번역가가 실수하려고 할 때 경고하는 기능이 내장
 **이러한 경고는 대개 무언가 잘못되었거나 번역에 원문의 핵심 부분이 누락되었음을 의미하므로 절대 무시하지 마세요.**
 
 번역에 태그를 추가하는 것을 잊었을 때 나타나는 Crowdin 경고의 예:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Crowdin 경고 예시](./crowdin-warning-example.png)
 
 ## 태그 및 코드 스니펫 다루기 {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Crowdin에는 번역가가 실수하려고 할 때 경고하는 기능이 내장
 태그를 더 쉽게 관리하고 원문에서 직접 복사하려면 Crowdin 편집기에서 설정을 변경하는 것을 권장합니다.
 
 1. 설정 열기
-   ![How to open settings in the editor](./editor-settings.png)
+   ![에디터에서 설정을 여는 방법](./editor-settings.png)
 
 2. 'HTML tags displaying(HTML 태그 표시)' 섹션으로 스크롤 내리기
 
 3. 'Hide(숨기기)' 선택
-   ![Please select 'Hide'](./hide-tags.png)
+   !['Hide'를 선택하세요](./hide-tags.png)
 
 4. 'Save(저장)' 클릭
 
@@ -119,7 +119,7 @@ ethereum.org 또는 다른 웹사이트의 페이지에 대한 전체 링크를 
 
 링크를 처리하는 가장 좋은 방법은 링크를 클릭하거나 'Copy Source(원문 복사)' 버튼(`Alt+C`)을 사용하여 원문에서 직접 복사하는 것입니다.
 
-![Example of link.png](./example-of-link.png)
+![링크 예시.png](./example-of-link.png)
 
 링크는 원문에서 태그 형태(예: `<0>` `</0>`)로도 나타납니다. 태그 위로 마우스를 가져가면 편집기에 전체 콘텐츠가 표시되며, 때로는 이러한 태그가 링크를 나타냅니다.
 
@@ -127,7 +127,7 @@ ethereum.org 또는 다른 웹사이트의 페이지에 대한 전체 링크를 
 
 태그의 순서가 변경되면 해당 태그가 나타내는 링크가 끊어집니다.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![태그 안의 링크 예시.png](./example-of-links-inside-tags.png)
 
 **태그 및 변수**
 
@@ -143,7 +143,7 @@ ethereum.org 또는 다른 웹사이트의 페이지에 대한 전체 링크를 
 
 `</strong>` - _닫는 태그_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+!['strong' 태그 예시.png](./example-of-strong-tags.png)
 
 코드 스니펫은 번역해서는 안 되는 코드를 포함하고 있으므로 다른 태그와 약간 다르게 접근해야 합니다.
 
@@ -155,13 +155,13 @@ nonce - _번역할 수 없는 텍스트_
 
 `</code>` - _닫는 태그_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![코드 스니펫 예시.png](./example-of-code-snippets.png)
 
 원문에는 숫자만 포함된 축약된 태그도 포함되어 있어 그 기능이 즉각적으로 명확하지 않을 수 있습니다. 이러한 태그 위로 마우스를 가져가면 정확히 어떤 기능을 하는지 확인할 수 있습니다.
 
 아래 예시에서 `<0>` 태그 위로 마우스를 가져가면 `<code>`를 나타내고 코드 스니펫을 포함하고 있음을 알 수 있으므로, 이 태그 안의 콘텐츠는 번역해서는 안 됩니다.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![모호한 태그 예시.png](./example-of-ambiguous-tags.png)
 
 ## 축약형 대 전체 형태/약어 {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ dapps 번역 방법의 예시:
 
 서식 불일치를 방지하려면 버튼 번역은 가능한 한 짧아야 합니다. 또한 버튼 번역은 명령형이어야 합니다(즉, 명령이나 요청을 제시해야 함).
 
-![How to find a button.png](./how-to-find-a-button.png)
+![버튼을 찾는 방법.png](./how-to-find-a-button.png)
 
 ## 포용성을 위한 번역 {#translating-for-inclusivity}
 

@@ -1,6 +1,6 @@
 ---
-title: Thêm ví
-description: Chính sách chúng tôi sử dụng khi thêm ví vào ethereum.org
+title: "Thêm ví"
+description: "Chính sách chúng tôi sử dụng khi thêm ví vào ethereum.org"
 lang: vi
 ---
 
@@ -23,7 +23,7 @@ Các ví đang thay đổi nhanh chóng trên Ethereum. Chúng tôi đã cố g�
 - **Được phát triển bởi một đội ngũ tích cực** - điều này giúp đảm bảo chất lượng và người dùng sẽ nhận được hỗ trợ cho các thắc mắc của họ.
 - **Thông tin niêm yết trung thực và chính xác** - các đề xuất niêm yết từ các dự án được kỳ vọng sẽ đi kèm với thông tin trung thực và chính xác. Các sản phẩm làm sai lệch thông tin niêm yết, chẳng hạn như tuyên bố sản phẩm của bạn là "mã nguồn mở" trong khi thực tế không phải vậy, sẽ bị xóa.
 - **Đầu mối liên hệ** - Một đầu mối liên hệ cho ví sẽ giúp chúng tôi rất nhiều trong việc có được thông tin chính xác khi có thay đổi. Điều này sẽ giúp việc cập nhật ethereum.org dễ quản lý hơn khi thu thập thông tin trong tương lai.
-- **Giao dịch EIP-1559 (loại 2)** - ví của bạn phải hỗ trợ các giao dịch EIP-1559 (loại 2) cho các giao dịch trên Mạng chính Ethereum.
+- **Hỗ trợ thị trường phí hiện tại của Ethereum** - ví của bạn phải hỗ trợ phí giao dịch động cho tài khoản và các cơ chế giao dịch mà nó sử dụng trên Mạng chính Ethereum, và không được chỉ dựa vào các giao dịch `gasPrice` cũ. Điều này có thể được đáp ứng thông qua các giao dịch EIP-1559, EIP-7702 hoặc trừu tượng hóa tài khoản ERC-4337.
 - **Trải nghiệm người dùng tốt** - Mặc dù UX mang tính chủ quan, nhưng nếu một số thành viên cốt lõi của đội ngũ kiểm tra sản phẩm và thấy khó sử dụng, chúng tôi có quyền từ chối ví và thay vào đó sẽ cung cấp các đề xuất hữu ích để cải thiện. Điều này được thực hiện để bảo vệ cơ sở người dùng của chúng tôi, những người chủ yếu là người mới bắt đầu.
 - **Tập trung vào Ethereum** - Một ví phải cung cấp trải nghiệm chủ yếu tập trung vào Ethereum. Điều này có nghĩa là Ethereum (hoặc bất kỳ lớp 2 (l2) nào) được đặt làm mạng lưới mặc định, các tài sản ERC được hỗ trợ đúng cách và các tính năng phù hợp với hệ sinh thái Ethereum. Các ví ưu tiên các lớp 1 thay thế trong giao diện người dùng sẽ không được niêm yết. 
 
@@ -46,7 +46,7 @@ Các ví đang thay đổi nhanh chóng trên Ethereum. Chúng tôi đã cố g�
 - **Hoán đổi** - người dùng có thể hoán đổi token thông qua ví.
 - **Mạng lưới đa chuỗi** - ví của bạn hỗ trợ người dùng truy cập nhiều mạng lưới Chuỗi khối theo mặc định.
 - **Mạng lưới lớp 2 (l2)** - ví của bạn hỗ trợ người dùng truy cập các mạng lưới lớp 2 (l2) theo mặc định.
-- **Tùy chỉnh phí Gas** - ví của bạn cho phép người dùng tùy chỉnh phí Gas giao dịch của họ (phí cơ sở, phí ưu tiên, phí tối đa).
+- **Tùy chỉnh phí Gas** - ví của bạn cho phép người dùng điều chỉnh phí giao dịch hoặc mức độ ưu tiên của họ.
 - **Hỗ trợ ENS** - ví của bạn cho phép người dùng gửi giao dịch đến các tên ENS.
 - **Hỗ trợ ERC-20** - ví của bạn cho phép người dùng nhập các hợp đồng token ERC-20 hoặc tự động truy vấn và hiển thị các token ERC-20.
 - **Mua tiền mã hóa** - ví của bạn hỗ trợ người dùng trực tiếp mua và tiếp nhận người dùng với tiền mã hóa.
@@ -58,7 +58,7 @@ Các ví đang thay đổi nhanh chóng trên Ethereum. Chúng tôi đã cố g�
 
 ## Thêm ví {#adding-a-wallet}
 
-Nếu bạn muốn thêm một ví vào ethereum.org, hãy tạo một issue trên GitHub.
+Nếu bạn muốn thêm một ví vào ethereum.org, hãy tạo một issue trên GitHub. Mô tả ví mà bạn cung cấp trong issue sẽ được hiển thị trên trang của ví, vì vậy hãy chỉ viết một hoặc hai câu mô tả thực tế.
 
 <ButtonLink href="https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml">
   Tạo một issue
@@ -70,6 +70,8 @@ Với bản chất luôn thay đổi của Ethereum, các đội ngũ và sản 
 
 - đảm bảo rằng tất cả các ví và ứng dụng phi tập trung (dapp) được niêm yết vẫn đáp ứng các tiêu chí của chúng tôi
 - xác minh xem có sản phẩm nào được đề xuất đáp ứng nhiều tiêu chí của chúng tôi hơn những sản phẩm hiện đang được niêm yết hay không
+
+Một số thuộc tính của ví, chẳng hạn như hỗ trợ ERC-5792, được lấy từ [Walletbeat](https://github.com/walletbeat/walletbeat) nơi đánh giá ví. Nếu một trong những giá trị này bị sai, vui lòng gửi bản sửa lỗi cho Walletbeat; chúng tôi định kỳ đồng bộ hóa lại từ đó. Các ví mà Walletbeat không bao gồm sẽ được cập nhật thông qua việc gửi lại thông tin định kỳ 6 tháng một lần.
 
 ethereum.org được bảo trì bởi cộng đồng mã nguồn mở & chúng tôi dựa vào cộng đồng để giúp cập nhật thông tin này. Nếu bạn nhận thấy bất kỳ thông tin nào về các ví được niêm yết cần được cập nhật, vui lòng [mở một issue](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) hoặc [tạo pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

@@ -1,6 +1,6 @@
 ---
 title: "Datos y análisis"
-description: "Cómo obtener análisis y datos en cadena para usarlos en sus aplicaciones descentralizadas (dapps)"
+description: "Cómo obtener datos en cadena para su dapp: indexadores, subgrafos, exploradores de bloques, plataformas de análisis SQL y API para consultar y analizar datos de Ethereum."
 lang: es
 ---
 
@@ -32,6 +32,8 @@ Con The Graph, los desarrolladores pueden beneficiarse de:
 - Consultas GraphQL: proporciona una potente interfaz GraphQL para consultar datos indexados, lo que hace que la recuperación de datos sea muy sencilla
 - Personalización: defina su propia lógica para transformar y almacenar datos de la cadena de bloques, y reutilice subgrafos publicados por otros desarrolladores en la red The Graph
 
+The Graph también es compatible con [Substreams](https://docs.substreams.dev/), que transmite bloques completos desde [Firehose](https://firehose.streamingfast.io/) y los indexa con módulos paralelos de Rust. Los puntos de conexión alojados están disponibles en [StreamingFast](https://streamingfast.io/) y [Pinax](https://pinax.network/).
+
 Siga esta guía de [inicio rápido](https://thegraph.com/docs/en/quick-start/) para crear, desplegar y consultar un subgrafo en 5 minutos.
 
 ## Diversidad de clientes {#client-diversity}
@@ -61,7 +63,7 @@ Para comenzar, visite la [guía de inicio rápido de Ethereum](https://academy.s
 Para comenzar, visite la [documentación](https://docs.codex.io), pruebe el [Explorador](https://docs.codex.io/explore) o regístrese en el [panel de control](https://dashboard.codex.io/signup).
 
 
-## Mobula
+## Mobula {#mobula}
 
 [Mobula](https://mobula.io/) es una API de datos cripto de alto rendimiento que proporciona datos de mercado históricos y en tiempo real, metadatos de tokens, portafolios de billeteras y análisis en cadena en más de 90 cadenas de bloques. Los desarrolladores pueden acceder a puntos de conexión REST y GraphQL para obtener precios de tokens, capitalizaciones de mercado, volúmenes de negociación, datos de liquidez y saldos de billeteras multicadena sin tener que ejecutar su propia infraestructura. Mobula ofrece planes gratuitos (100 000 solicitudes/mes) y de pago para aplicaciones en producción.
 
@@ -71,21 +73,21 @@ Para comenzar, visite la [documentación](https://docs.mobula.io), explore la [r
 EVM Query Language (EQL) es un lenguaje similar a SQL diseñado para consultar cadenas de la EVM (Máquina Virtual de Ethereum). El objetivo final de EQL es admitir consultas relacionales complejas sobre los ciudadanos de primera clase de la cadena EVM (bloques, cuentas y transacciones) al tiempo que proporciona a los desarrolladores e investigadores una sintaxis ergonómica para el uso diario. Con EQL, los desarrolladores pueden obtener datos de la cadena de bloques utilizando una sintaxis familiar similar a SQL y eliminar la necesidad de código repetitivo complejo. EQL admite solicitudes de datos estándar de la cadena de bloques (por ejemplo, recuperar el nonce y el saldo de una cuenta en Ethereum o recuperar el tamaño y la marca de tiempo del bloque actual) y agrega continuamente soporte para solicitudes y conjuntos de características más complejos.
 
 
-## Envio
+## Envio {#envio}
 
 [Envio](https://envio.dev/) es un marco de indexación que convierte los eventos en cadena en una API GraphQL consultable. Es compatible con Ethereum y cualquier cadena compatible con la EVM. Los desarrolladores escriben manejadores de eventos en TypeScript, JavaScript o ReScript para servir datos históricos y en tiempo real, con soporte para reorganizaciones, indexación multicadena y alojamiento administrado en Envio Cloud o alojamiento propio.
 
 Para comenzar, siga la [guía de inicio rápido de HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) para crear, desplegar y consultar un indexador.
 ## Lecturas adicionales {#further-reading}
 
-- [Explorando datos cripto I: Arquitecturas de flujo de datos](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
-- [Descripción general de Graph Network](https://thegraph.com/docs/en/about/)
-- [Entorno de pruebas de consultas de Graph](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Exploración de datos cripto I: arquitecturas de flujo de datos](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
+- [Descripción general de la red The Graph](https://thegraph.com/docs/en/about/)
+- [Explorador de The Graph](https://thegraph.com/explorer)
 - [Ejemplos de código de API en Etherscan](https://etherscan.io/apis#contracts)
 - [Documentación de la API en Blockscout](https://docs.blockscout.com/devs/apis)
 - [Explorador de la cadena de balizas Beaconcha.in](https://beaconcha.in)
 - [Conceptos básicos de Dune](https://docs.dune.com/#dune-basics)
-- [Guía de inicio rápido de Ethereum en SubQuery](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
+- [Guía de inicio rápido de Ethereum de SubQuery](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
 - [Descripción general de la red SQD](https://docs.sqd.dev/)
 - [Lenguaje de consulta de EVM](https://web.archive.org/web/20250719151453/https://www.eql.sh/blog/alpha-release-notes)
 

@@ -1,7 +1,7 @@
 ---
 title: Uthibitisho wa maarifa-sifuri ni nini?
 metaTitle: Uthibitisho wa maarifa-sifuri
-description: Utangulizi usio wa kiufundi wa uthibitisho wa maarifa-sifuri kwa wanaoanza.
+description: Uthibitisho wa maarifa-sifuri ni nini? Utangulizi rafiki kwa wanaoanza kuhusu jinsi uthibitisho wa ZK unavyohalalisha dai bila kufichua data, na jinsi Ethereum inavyoutumia.
 lang: sw
 ---
 
@@ -140,27 +140,29 @@ Lakini katika hali ambapo mratibu anabaki mwaminifu, MACI inawakilisha zana yeny
 
 ## Je, uthibitisho wa maarifa-sifuri unafanyaje kazi? {#how-do-zero-knowledge-proofs-work}
 
-Uthibitisho wa maarifa-sifuri unakuruhusu kuthibitisha ukweli wa taarifa bila kushiriki yaliyomo kwenye taarifa au kufichua jinsi ulivyogundua ukweli. Ili kufanya hili liwezekane, itifaki za sifuri-maarifa zinategemea algoriti zinazochukua baadhi ya data kama ingizo na kurudisha 'kweli' au 'si kweli' kama towe.
+Uthibitisho wa maarifa-sifuri unakuruhusu kuthibitisha ukweli wa taarifa bila kushiriki yaliyomo kwenye taarifa hiyo au kufichua jinsi ulivyogundua ukweli huo. Ili kufanya hili liwezekane, itifaki za sifuri-maarifa hutegemea algoriti zinazochukua baadhi ya data kama ingizo na kurudisha 'kweli' au 'si kweli' kama towe.
 
 Itifaki ya sifuri-maarifa lazima ikidhi vigezo vifuatavyo:
 
-1. **Ukamilifu**: Ikiwa ingizo ni halali, itifaki ya sifuri-maarifa daima hurudisha 'kweli'. Kwa hivyo, ikiwa taarifa ya msingi ni ya kweli, na mthibitishaji na mhakiki wanatenda kwa uaminifu, uthibitisho unaweza kukubaliwa.
+1. **Ukamilifu**: Ikiwa ingizo ni halali, itifaki ya sifuri-maarifa daima hurudisha 'kweli'. Hivyo, ikiwa taarifa ya msingi ni ya kweli, na mthibitishaji na mhakiki wanatenda kwa uaminifu, uthibitisho unaweza kukubaliwa.
 
-2. **Uthabiti**: Ikiwa ingizo ni batili, kinadharia haiwezekani kudanganya itifaki ya sifuri-maarifa kurudisha 'kweli'. Kwa hivyo, mthibitishaji anayedanganya hawezi kumhadaa mhakiki mwaminifu kuamini taarifa batili ni halali (isipokuwa kwa uwezekano mdogo sana).
+2. **Uthabiti**: Ikiwa ingizo si halali, kinadharia haiwezekani kuidanganya itifaki ya sifuri-maarifa irudishe 'kweli'. Hivyo, mthibitishaji anayedanganya hawezi kumlaghai mhakiki mwaminifu kuamini kuwa taarifa batili ni halali (isipokuwa kwa uwezekano mdogo sana).
 
-3. **Sifuri-maarifa**: Mhakiki hajifunzi chochote kuhusu taarifa zaidi ya uhalali au ubatili wake (wana "sifuri-maarifa" ya taarifa). Sharti hili pia linamzuia mhakiki kupata ingizo asili (yaliyomo kwenye taarifa) kutoka kwa uthibitisho.
+3. **Sifuri-maarifa**: Mhakiki hajifunzi chochote kuhusu taarifa zaidi ya uhalali au ubatili wake (wana "sifuri-maarifa" ya taarifa hiyo). Sharti hili pia linamzuia mhakiki kupata ingizo la asili (yaliyomo kwenye taarifa) kutoka kwenye uthibitisho.
 
 Katika muundo wa kimsingi, uthibitisho wa maarifa-sifuri unaundwa na vipengele vitatu: **Shahidi**, **changamoto**, na **majibu**.
 
-- **Shahidi**: Kwa uthibitisho wa maarifa-sifuri, mthibitishaji anataka kuthibitisha maarifa ya baadhi ya taarifa zilizofichwa. Taarifa ya siri ni "Shahidi" kwa uthibitisho, na maarifa yanayodhaniwa ya mthibitishaji ya Shahidi huanzisha seti ya maswali ambayo yanaweza kujibiwa tu by upande wenye maarifa ya taarifa hiyo. Hivyo, mthibitishaji huanza mchakato wa kuthibitisha kwa kuchagua swali kwa unasibu, kukokotoa jibu, na kulituma kwa mhakiki.
+- **Shahidi**: Kwa uthibitisho wa maarifa-sifuri, mthibitishaji anataka kuthibitisha maarifa ya baadhi ya taarifa zilizofichwa. Taarifa ya siri ndiyo "Shahidi" wa uthibitisho, na maarifa yanayodhaniwa ya mthibitishaji kuhusu Shahidi huanzisha seti ya maswali ambayo yanaweza kujibiwa tu na upande wenye maarifa ya taarifa hiyo. Hivyo, mthibitishaji huanza mchakato wa kuthibitisha kwa kuchagua swali bila mpangilio maalum, kukokotoa jibu, na kulituma kwa mhakiki.
 
-- **Changamoto**: Mhakiki huchagua swali lingine kwa unasibu kutoka kwenye seti na kumwomba mthibitishaji alijibu.
+- **Changamoto**: Mhakiki huchagua swali lingine bila mpangilio maalum kutoka kwenye seti na kumwomba mthibitishaji alijibu.
 
-- **Majibu**: Mthibitishaji anakubali swali, anakokotoa jibu, na kulirudisha kwa mhakiki. Majibu ya mthibitishaji yanamruhusu mhakiki kuangalia ikiwa wa kwanza kweli ana ufikiaji wa Shahidi. Ili kuhakikisha mthibitishaji hakisii tu na kupata majibu sahihi kwa bahati, mhakiki huchagua maswali zaidi ya kuuliza. Kwa kurudia mwingiliano huu mara nyingi, uwezekano wa mthibitishaji kudanganya maarifa ya Shahidi unashuka sana hadi mhakiki aridhike.
+- **Majibu**: Mthibitishaji anakubali swali, anakokotoa jibu, na kulirudisha kwa mhakiki. Majibu ya mthibitishaji yanamruhusu mhakiki kuangalia ikiwa mthibitishaji kweli ana ufikiaji wa Shahidi. Ili kuhakikisha mthibitishaji hakisii tu na kupata majibu sahihi kwa bahati, mhakiki huchagua maswali zaidi ya kuuliza. Kwa kurudia mwingiliano huu mara nyingi, uwezekano wa mthibitishaji kudanganya maarifa ya Shahidi unashuka kwa kiasi kikubwa hadi mhakiki aridhike.
 
-Maelezo hapo juu yanaelezea muundo wa 'uthibitisho wa maarifa-sifuri mwingiliano'. Itifaki za mapema za sifuri-maarifa zilitumia uthibitishaji mwingiliano, ambapo kuhakiki uhalali wa taarifa kulihitaji mawasiliano ya kwenda na kurudi kati ya wathibitishaji na wahakiki.
+Maelezo hapo juu yanafafanua muundo wa 'uthibitisho wa maarifa-sifuri mwingiliano'. Itifaki za mapema za sifuri-maarifa zilitumia uthibitishaji mwingiliano, ambapo kuhakiki uhalali wa taarifa kulihitaji mawasiliano ya kwenda na kurudi kati ya wathibitishaji na wahakiki.
 
-Mfano mzuri unaoonyesha jinsi uthibitisho mwingiliano unavyofanya kazi ni [hadithi maarufu ya pango la Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) ya Jean-Jacques Quisquater. Katika hadithi hiyo, Peggy (mthibitishaji) anataka kumthibitishia Victor (mhakiki) kwamba anajua neno la siri la kufungua mlango wa uchawi bila kufichua neno hilo.
+Mfano mzuri unaoonyesha jinsi uthibitisho mwingiliano unavyofanya kazi ni [hadithi ya pango la Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) maarufu ya Jean-Jacques Quisquater. Katika hadithi hiyo, Peggy (mthibitishaji) anataka kumthibitishia Victor (mhakiki) kwamba anajua neno la siri la kufungua mlango wa uchawi bila kufichua neno hilo. Pango hilo ni duara lenye mlango kwa nyuma. Peggy anaingia kwa upande wowote huku Victor akisubiri nje, kisha Victor anaita upande gani anapaswa kurudi nao. Ikiwa anajua neno hilo, anaweza kufanya hivyo kila wakati; ikiwa hajui, ana nafasi ya 50% tu kila mzunguko, kwa hivyo baada ya mizunguko mingi Victor anashawishika bila hata kusikia neno hilo.
+
+<ZkProofGameDiagram />
 
 ### Uthibitisho wa maarifa-sifuri usio mwingiliano {#non-interactive-zero-knowledge-proofs}
 

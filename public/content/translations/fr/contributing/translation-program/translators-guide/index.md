@@ -9,7 +9,7 @@ Le guide de style de traduction d'ethereum.org contient certaines des directives
 
 Ce document sert de guide général et n'est spécifique à aucune langue.
 
-Si vous avez des questions, des suggestions ou des commentaires, n'hésitez pas à nous contacter à translations@ethereum.org, à envoyer un message à @ethdotorg sur Crowdin, ou à [rejoindre notre Discord](https://discord.gg/ethereum-org), où vous pouvez nous envoyer un message dans le canal #translations ou contacter l'un des membres de l'équipe.
+Si vous avez des questions, des suggestions ou des commentaires, n'hésitez pas à nous contacter à translations@ethereum.org, à envoyer un message à @ethdotorg sur Crowdin, ou à [rejoindre notre Discord](/discord/), où vous pouvez nous envoyer un message dans le canal #translations ou contacter l'un des membres de l'équipe.
 
 ## Utiliser Crowdin {#using-crowdin}
 
@@ -77,8 +77,8 @@ Certaines chaînes contiennent des titres d'articles externes. La plupart de nos
 
 Vous trouverez ci-dessous quelques exemples de ce à quoi ressemblent ces chaînes pour les traducteurs et comment les identifier (les liens vers les articles se trouvent principalement au bas de ces pages, dans la section « Complément d'information ») :
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Titres d'articles dans la barre latérale.png](./article-titles-in-sidebar.png)
+![Titres d'articles dans l'éditeur.png](./article-titles-in-editor.png)
 
 ## Avertissements Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Si vous voyez un avertissement de ce type, veuillez revenir en arrière et revé
 **N'ignorez jamais ces avertissements, car ils signifient généralement que quelque chose ne va pas, ou qu'il manque une partie clé du texte source à la traduction.**
 
 Un exemple d'avertissement Crowdin lorsque vous oubliez d'ajouter une balise à votre traduction :
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Exemple d'avertissement Crowdin](./crowdin-warning-example.png)
 
 ## Gérer les balises et les extraits de code {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Une grande partie du contenu source contient des balises et des variables, qui s
 Pour faciliter la gestion des balises et les copier directement depuis la source, nous vous recommandons de modifier vos paramètres dans l'éditeur Crowdin.
 
 1. Ouvrez les paramètres
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Comment ouvrir les paramètres dans l'éditeur](./editor-settings.png)
 
 2. Faites défiler jusqu'à la section « Affichage des balises HTML » (HTML tags displaying)
 
 3. Sélectionnez « Masquer » (Hide)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Veuillez sélectionner « Masquer »](./hide-tags.png)
 
 4. Cliquez sur « Enregistrer » (Save)
 
@@ -119,7 +119,7 @@ Ceux-ci doivent être identiques à la source et ne pas être modifiés ou tradu
 
 La meilleure façon de gérer les liens est de les copier directement depuis la source, soit en cliquant dessus, soit en utilisant le bouton « Copier la source » (Copy Source) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Exemple de lien.png](./example-of-link.png)
 
 Les liens apparaissent également dans le texte source sous forme de balises (c'est-à-dire `<0>` `</0>`). Si vous passez la souris sur la balise, l'éditeur affichera son contenu complet - parfois ces balises représenteront des liens.
 
@@ -127,7 +127,7 @@ Il est très important de copier les liens depuis la source et de ne pas modifie
 
 Si l'ordre des balises est modifié, le lien qu'elles représentent sera rompu.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Exemple de liens à l'intérieur de balises.png](./example-of-links-inside-tags.png)
 
 **Balises et variables**
 
@@ -143,7 +143,7 @@ Décentralisé - _Texte traduisible_
 
 `</strong>` - _Balise de fermeture_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Exemple de balises 'strong'.png](./example-of-strong-tags.png)
 
 Les extraits de code doivent être abordés de manière légèrement différente des autres balises, car ils contiennent du code qui ne doit pas être traduit.
 
@@ -155,13 +155,13 @@ nonce - _Texte non traduisible_
 
 `</code>` - _Balise de fermeture_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Exemple d'extraits de code.png](./example-of-code-snippets.png)
 
 Le texte source contient également des balises raccourcies, qui ne contiennent que des chiffres, ce qui signifie que leur fonction n'est pas immédiatement évidente. Vous pouvez passer la souris sur ces balises pour voir exactement quelle fonction elles remplissent.
 
 Dans l'exemple ci-dessous, vous pouvez voir que le survol de la balise `<0>` montre qu'elle représente `<code>` et contient un extrait de code, par conséquent le contenu à l'intérieur de ces balises ne doit pas être traduit.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Exemple de balises ambiguës.png](./example-of-ambiguous-tags.png)
 
 ## Formes courtes vs formes complètes/abréviations {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Le texte des boutons peut être identifié en affichant les captures d'écran de
 
 Les traductions des boutons doivent être aussi courtes que possible, afin d'éviter les problèmes de formatage. De plus, les traductions des boutons doivent être à l'impératif, c'est-à-dire présenter une commande ou une demande.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Comment trouver un bouton.png](./how-to-find-a-button.png)
 
 ## Traduire pour l'inclusivité {#translating-for-inclusivity}
 

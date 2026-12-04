@@ -9,7 +9,7 @@ Der ethereum.org Übersetzungs-Styleguide enthält einige der wichtigsten Richtl
 
 Dieses Dokument dient als allgemeiner Leitfaden und ist nicht auf eine bestimmte Sprache beschränkt.
 
-Wenn Sie Fragen, Vorschläge oder Feedback haben, können Sie uns gerne unter translations@ethereum.org kontaktieren, eine Nachricht an @ethdotorg auf Crowdin senden oder [unserem Discord beitreten](https://discord.gg/ethereum-org), wo Sie uns im Kanal #translations eine Nachricht schreiben oder sich an jedes der Teammitglieder wenden können.
+Wenn Sie Fragen, Vorschläge oder Feedback haben, können Sie uns gerne unter translations@ethereum.org kontaktieren, eine Nachricht an @ethdotorg auf Crowdin senden oder [unserem Discord beitreten](/discord/), wo Sie uns im Kanal #translations eine Nachricht schreiben oder sich an jedes der Teammitglieder wenden können.
 
 ## Nutzung von Crowdin {#using-crowdin}
 
@@ -77,8 +77,8 @@ Einige Zeichenfolgen enthalten Titel externer Artikel. Die meisten unserer Seite
 
 Nachfolgend finden Sie einige Beispiele dafür, wie diese Zeichenfolgen für Übersetzer aussehen und wie Sie sie identifizieren können (Links zu Artikeln finden Sie meistens am Ende dieser Seiten im Abschnitt „Weiterführende Literatur“):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Artikeltitel in sidebar.png](./article-titles-in-sidebar.png)
+![Artikeltitel in editor.png](./article-titles-in-editor.png)
 
 ## Crowdin-Warnungen {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Wenn Sie eine solche Warnung sehen, gehen Sie bitte zurück und überprüfen Sie
 **Ignorieren Sie diese Warnungen niemals, da sie normalerweise bedeuten, dass etwas nicht stimmt oder dass in der Übersetzung ein wichtiger Teil des Ausgangstextes fehlt.**
 
 Ein Beispiel für eine Crowdin-Warnung, wenn Sie vergessen, Ihrer Übersetzung ein Tag hinzuzufügen:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Beispiel für eine Crowdin-Warnung](./crowdin-warning-example.png)
 
 ## Umgang mit Tags und Code-Snippets {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Ein Großteil des Ausgangsinhalts enthält Tags und Variablen, die im Crowdin-Ed
 Um die Verwaltung von Tags zu erleichtern und sie direkt aus dem Ausgangstext zu kopieren, empfehlen wir, Ihre Einstellungen im Crowdin-Editor zu ändern.
 
 1. Einstellungen öffnen
-   ![How to open settings in the editor](./editor-settings.png)
+   ![So öffnen Sie die Einstellungen im Editor](./editor-settings.png)
 
 2. Scrollen Sie nach unten zum Abschnitt 'HTML tags displaying' (HTML-Tags anzeigen)
 
 3. Wählen Sie 'Hide' (Ausblenden)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Bitte wählen Sie 'Hide'](./hide-tags.png)
 
 4. Klicken Sie auf 'Save' (Speichern)
 
@@ -119,7 +119,7 @@ Diese sollten mit dem Ausgangstext identisch sein und nicht geändert oder über
 
 Der beste Weg, mit Links umzugehen, besteht darin, sie direkt aus dem Ausgangstext zu kopieren, entweder durch Anklicken oder über die Schaltfläche 'Copy Source' (Ausgangstext kopieren) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Beispiel für link.png](./example-of-link.png)
 
 Links erscheinen im Ausgangstext auch in Form von Tags (d. h. `<0>` `</0>`). Wenn Sie mit der Maus über das Tag fahren, zeigt der Editor seinen vollständigen Inhalt an – manchmal stellen diese Tags Links dar.
 
@@ -127,7 +127,7 @@ Es ist sehr wichtig, die Links aus dem Ausgangstext zu kopieren und ihre Reihenf
 
 Wenn die Reihenfolge der Tags geändert wird, ist der Link, den sie darstellen, fehlerhaft.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Beispiel für Links in Tags.png](./example-of-links-inside-tags.png)
 
 **Tags und Variablen**
 
@@ -143,7 +143,7 @@ Dezentral - _Übersetzbarer Text_
 
 `</strong>` - _Schließendes Tag_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Beispiel für 'strong'-Tags.png](./example-of-strong-tags.png)
 
 Code-Snippets sollten etwas anders behandelt werden als die anderen Tags, da sie Code enthalten, der nicht übersetzt werden sollte.
 
@@ -155,13 +155,13 @@ nonce - _Nicht übersetzbarer Text_
 
 `</code>` - _Schließendes Tag_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Beispiel für Code-Snippets.png](./example-of-code-snippets.png)
 
 Der Ausgangstext enthält auch verkürzte Tags, die nur Zahlen enthalten, was bedeutet, dass ihre Funktion nicht sofort ersichtlich ist. Sie können mit der Maus über diese Tags fahren, um genau zu sehen, welche Funktion sie erfüllen.
 
 Im folgenden Beispiel können Sie sehen, dass das Überfahren des Tags `<0>` mit der Maus zeigt, dass es `<code>` darstellt und ein Code-Snippet enthält. Daher sollte der Inhalt innerhalb dieser Tags nicht übersetzt werden.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Beispiel für mehrdeutige Tags.png](./example-of-ambiguous-tags.png)
 
 ## Kurz- vs. Vollformen/Abkürzungen {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Schaltflächentext kann identifiziert werden, indem man sich die Kontext-Screens
 
 Die Übersetzungen für Schaltflächen sollten so kurz wie möglich sein, um Formatierungsfehler zu vermeiden. Darüber hinaus sollten Schaltflächenübersetzungen im Imperativ stehen, d. h. einen Befehl oder eine Aufforderung darstellen.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![So finden Sie eine Schaltfläche.png](./how-to-find-a-button.png)
 
 ## Inklusive Übersetzung {#translating-for-inclusivity}
 

@@ -4,7 +4,7 @@ description: "Standard pro trezory nesoucí výnos."
 lang: cs
 ---
 
-## Úvod
+## Úvod {#introduction}
 
 ERC-4626 je standard pro optimalizaci a sjednocení technických parametrů výnosových trezorů. Poskytuje standardní API pro tokenizované výnosové trezory, které představují podíly jediného podkladového ERC-20 tokenu. ERC-4626 také nastiňuje volitelné rozšíření pro tokenizované trezory využívající ERC-20, které nabízí základní funkce pro vkládání, výběr tokenů a čtení zůstatků.
 
@@ -53,7 +53,7 @@ Tato funkce vrací adresu podkladového tokenu používaného pro trezor k účt
 function totalAssets() public view returns (uint256)
 ```
 
-Tato funkce vrací celkové množství podkladových aktiv držených trezorem.
+Tato funkce vrací celkové množství podkladových aktiv spravovaných trezorem, včetně těch, která byla využita jinde, a po odečtení jakýchkoli poplatků.
 
 #### convertToShares {#convertoshares}
 
@@ -185,7 +185,7 @@ Vrací celkové množství podílů trezoru, které `owner` aktuálně má.
 
 ### Mapa rozhraní {#mapoftheinterface}
 
-![Map of the ERC-4626 interface](./map-of-erc-4626.png)
+<VaultInterfaceDiagram />
 
 ### Události {#events}
 

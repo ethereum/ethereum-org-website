@@ -1,12 +1,12 @@
 ---
-title: 스마트 컨트랙트와 상호작용하기
-description: 이더리움에 이미 배포된 스마트 컨트랙트에서 데이터를 읽고 쓰는 방법을 알아보세요.
+title: "스마트 컨트랙트와 상호작용하기"
+description: "이더리움에 이미 배포된 스마트 컨트랙트에서 데이터를 읽고 쓰는 방법을 알아보세요."
 lang: ko
 ---
 
 항상 직접 스마트 컨트랙트를 작성하고 배포해야 하는 것은 아닙니다. 개발자로서 대부분의 경우 다른 사람들이 이더리움 네트워크에 이미 배포한 스마트 컨트랙트와 상호작용하게 될 것입니다.
 
-이 페이지에서는 스마트 컨트랙트와 상호작용하는 두 가지 기본 방법인 데이터 **읽기**와 데이터 **쓰기**, 그리고 이 두 가지를 수행하는 데 필요한 도구에 대해 다룹니다.
+이 페이지에서는 스마트 컨트랙트와 상호작용하는 두 가지 기본 방법인 데이터 <strong>읽기</strong>와 데이터 **쓰기**, 그리고 이 두 가지를 수행하는 데 필요한 도구에 대해 다룹니다.
 
 ## 전제 조건 {#prerequisites}
 
@@ -52,7 +52,7 @@ lang: ko
 
 ## 컨트랙트 ABI 이해하기 {#understanding-contract-abis}
 
-스마트 컨트랙트와 상호작용하려면 애플리케이션이 컨트랙트가 *무엇을* 할 수 있는지 알아야 합니다. 이때 **애플리케이션 바이너리 인터페이스(ABI)**가 필요합니다.
+스마트 컨트랙트와 상호작용하려면 애플리케이션이 컨트랙트가 *무엇을* 할 수 있는지 알아야 합니다. 이때 <strong>애플리케이션 바이너리 인터페이스(ABI)</strong>가 필요합니다.
 
 ABI는 다음을 설명하는 JSON 문서입니다.
 
@@ -82,7 +82,7 @@ ABI를 컨트랙트의 사용 설명서라고 생각하세요. ABI가 없으면 
 
 - **[ethers.js](https://docs.ethers.org/)** - 서버 측 스크립트 및 봇을 위해 Node.js에서도 작동합니다.
 - **[Web3.py](https://web3py.readthedocs.io/)** - 이더리움 상호작용을 위한 Python 라이브러리
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - Geth 팀의 공식 Go 라이브러리
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - Geth 팀의 공식 Go 라이브러리
 
 ### 예시: Viem으로 토큰 잔액 읽기 {#example-viem}
 
@@ -131,7 +131,7 @@ console.log(`Transferred! TX: ${tx.hash}`)
 
 ## 이벤트 및 로그 {#events-and-logs}
 
-스마트 컨트랙트는 무언가 발생했음을 알리기 위해 **이벤트**를 발생시킬 수 있습니다. 애플리케이션은 이러한 이벤트를 수신하여 실시간으로 반응할 수 있습니다.
+스마트 컨트랙트는 무언가 발생했음을 알리기 위해 <strong>이벤트</strong>를 발생시킬 수 있습니다. 애플리케이션은 이러한 이벤트를 수신하여 실시간으로 반응할 수 있습니다.
 
 ```ts
 import { createPublicClient, http, parseAbiItem } from 'viem'
@@ -148,7 +148,7 @@ const unwatch = client.watchEvent({
 
 ## 트랜잭션 시뮬레이션 {#simulating}
 
-트랜잭션을 보내기 전에 가스를 소비하지 않고도 트랜잭션이 성공할지 확인하고 반환 값을 보기 위해 **시뮬레이션**할 수 있습니다. 이는 오류를 조기에 발견하고 결과를 미리 보는 데 유용합니다.
+트랜잭션을 보내기 전에 가스를 소비하지 않고도 트랜잭션이 성공할지 확인하고 반환 값을 보기 위해 <strong>시뮬레이션</strong>할 수 있습니다. 이는 오류를 조기에 발견하고 결과를 미리 보는 데 유용합니다.
 
 대부분의 클라이언트 라이브러리는 `eth_call`를 통해 이를 지원합니다.
 
@@ -171,8 +171,7 @@ const result = await client.simulateContract({
 
 ## 관련 튜토리얼 {#related-tutorials}
 
-- [JavaScript에서 스마트 컨트랙트 호출하기](/developers/tutorials/calling-a-smart-contract-from-javascript/)
-- [Web3.js 및 Alchemy를 사용하여 트랜잭션 보내기](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
+- [Web3.js와 Alchemy를 사용하여 트랜잭션 보내기](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [지갑에서 NFT를 보는 방법](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## 더 읽을거리 {#further-reading}
@@ -180,7 +179,7 @@ const result = await client.simulateContract({
 - [Viem 문서: 컨트랙트 읽기 및 쓰기](https://viem.sh/docs/contract/readContract)
 - [ethers.js 문서: 컨트랙트](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI 사양](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ABI란 무엇인가? - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [스마트 컨트랙트 ABI는 어떻게 작동하나요? - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## 관련 주제 {#related-topics}
 

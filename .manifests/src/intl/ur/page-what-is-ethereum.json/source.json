@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/page-what-is-ethereum.json",
-  "generatedAt": "2026-08-07T06:09:31.681Z",
-  "rootHash": "6efda30fb370",
+  "generatedAt": "2026-12-01T04:28:25.399Z",
+  "rootHash": "27b95ceac00f",
   "tree": {
-    "contentHash": "915c26a29019",
-    "anchorHash": "d1e634682c8d",
+    "contentHash": "73bd94bf56a5",
+    "anchorHash": "951c63682110",
     "children": {
       "page-what-is-ethereum-meta-title": {
         "contentHash": "8b4e0ea6aef8",
@@ -97,10 +97,6 @@
           }
         }
       },
-      "page-what-is-ethereum-network-title": {
-        "contentHash": "f914ad8e59c3",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-what-is-ethereum-network-intro-1": {
         "contentHash": "66a36d69f53a",
         "anchorHash": "4b9f7d802648",
@@ -189,10 +185,6 @@
         "contentHash": "2c2069ffee7d",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-what-is-ethereum-ether-title": {
-        "contentHash": "2b9001f74ff5",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-what-is-ethereum-ether-intro-1": {
         "contentHash": "ad421ed3732b",
         "anchorHash": "e3b0c44298fc"
@@ -243,10 +235,6 @@
       },
       "page-what-is-ethereum-ether-learn-more": {
         "contentHash": "5277c6ca9ad3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-how-title": {
-        "contentHash": "c206d40477a9",
         "anchorHash": "e3b0c44298fc"
       },
       "page-what-is-ethereum-how-intro-1": {
@@ -353,10 +341,6 @@
       },
       "page-what-is-ethereum-how-learn-more-2": {
         "contentHash": "3a2dea974225",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-what-title": {
-        "contentHash": "9caf299d8bcd",
         "anchorHash": "e3b0c44298fc"
       },
       "page-what-is-ethereum-what-intro-1": {
@@ -511,14 +495,6 @@
         "contentHash": "875deca2d4c7",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-what-is-ethereum-what-learn-more": {
-        "contentHash": "29561f8dca75",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-start-title": {
-        "contentHash": "b805258781a1",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-what-is-ethereum-start-intro-1": {
         "contentHash": "ca86b9b052f1",
         "anchorHash": "e3b0c44298fc"
@@ -533,10 +509,6 @@
       },
       "page-what-is-ethereum-start-individuals-desc-1": {
         "contentHash": "0f8723a542f1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-start-individuals-desc-2": {
-        "contentHash": "e5e26f374b81",
         "anchorHash": "e3b0c44298fc"
       },
       "page-what-is-ethereum-start-individuals-desc-3": {
@@ -661,10 +633,6 @@
         "contentHash": "29e4c1aa4a3c",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-what-is-ethereum-bitcoin-title": {
-        "contentHash": "604f130bd3dd",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-what-is-ethereum-bitcoin-intro-1": {
         "contentHash": "929a433548ab",
         "anchorHash": "e3b0c44298fc"
@@ -731,10 +699,6 @@
       },
       "page-what-is-ethereum-bitcoin-learn-more": {
         "contentHash": "8a2df64a5f9e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-when-who-title": {
-        "contentHash": "ba3a6e767b22",
         "anchorHash": "e3b0c44298fc"
       },
       "page-what-is-ethereum-when-who-intro-1": {
@@ -875,10 +839,6 @@
         "contentHash": "3dc274110b10",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-what-is-ethereum-roadmap-title": {
-        "contentHash": "d6a015ced0ac",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-what-is-ethereum-roadmap-intro-1": {
         "contentHash": "54fad8f3540c",
         "anchorHash": "e3b0c44298fc"
@@ -982,34 +942,6 @@
       "page-what-is-ethereum-toc-roadmap": {
         "contentHash": "d6a015ced0ac",
         "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-networks-alt": {
-        "contentHash": "b8a36d44d23c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-ether-alt": {
-        "contentHash": "46332c3c12e8",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-how-alt": {
-        "contentHash": "6f5d34690183",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-contributing-alt": {
-        "contentHash": "84639bc96e6c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-what-alt": {
-        "contentHash": "18338f2ecd4b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-start-alt": {
-        "contentHash": "01594e1865dc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-what-is-ethereum-banner-when-who-alt": {
-        "contentHash": "08bd7301e87f",
-        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [
@@ -1025,7 +957,6 @@
       "page-what-is-ethereum-ethereum-intro-5",
       "page-what-is-ethereum-ethereum-intro-6",
       "page-what-is-ethereum-ethereum-intro-7",
-      "page-what-is-ethereum-network-title",
       "page-what-is-ethereum-network-intro-1",
       "page-what-is-ethereum-network-intro-2",
       "page-what-is-ethereum-network-intro-3",
@@ -1042,7 +973,6 @@
       "page-what-is-ethereum-network-layer2-desc-1",
       "page-what-is-ethereum-network-layer2-desc-2",
       "page-what-is-ethereum-network-learn-more",
-      "page-what-is-ethereum-ether-title",
       "page-what-is-ethereum-ether-intro-1",
       "page-what-is-ethereum-ether-intro-2",
       "page-what-is-ethereum-ether-intro-3",
@@ -1050,7 +980,6 @@
       "page-what-is-ethereum-ether-intro-5",
       "page-what-is-ethereum-ether-intro-6",
       "page-what-is-ethereum-ether-learn-more",
-      "page-what-is-ethereum-how-title",
       "page-what-is-ethereum-how-intro-1",
       "page-what-is-ethereum-how-intro-2",
       "page-what-is-ethereum-how-intro-3",
@@ -1073,7 +1002,6 @@
       "page-what-is-ethereum-how-outro-2",
       "page-what-is-ethereum-how-learn-more-1",
       "page-what-is-ethereum-how-learn-more-2",
-      "page-what-is-ethereum-what-title",
       "page-what-is-ethereum-what-intro-1",
       "page-what-is-ethereum-what-intro-2",
       "page-what-is-ethereum-what-intro-3",
@@ -1097,13 +1025,10 @@
       "page-what-is-ethereum-what-governments-benefit-3",
       "page-what-is-ethereum-what-governments-example-1",
       "page-what-is-ethereum-what-governments-example-2",
-      "page-what-is-ethereum-what-learn-more",
-      "page-what-is-ethereum-start-title",
       "page-what-is-ethereum-start-intro-1",
       "page-what-is-ethereum-start-intro-2",
       "page-what-is-ethereum-start-individuals-title",
       "page-what-is-ethereum-start-individuals-desc-1",
-      "page-what-is-ethereum-start-individuals-desc-2",
       "page-what-is-ethereum-start-individuals-desc-3",
       "page-what-is-ethereum-start-individuals-step-1",
       "page-what-is-ethereum-start-individuals-step-2",
@@ -1127,7 +1052,6 @@
       "page-what-is-ethereum-start-business-benefit-3",
       "page-what-is-ethereum-start-business-example",
       "page-what-is-ethereum-start-business-cta",
-      "page-what-is-ethereum-bitcoin-title",
       "page-what-is-ethereum-bitcoin-intro-1",
       "page-what-is-ethereum-bitcoin-intro-2",
       "page-what-is-ethereum-bitcoin-comparison-1-title",
@@ -1142,7 +1066,6 @@
       "page-what-is-ethereum-bitcoin-comparison-4-desc-2",
       "page-what-is-ethereum-bitcoin-comparison-4-desc-3",
       "page-what-is-ethereum-bitcoin-learn-more",
-      "page-what-is-ethereum-when-who-title",
       "page-what-is-ethereum-when-who-intro-1",
       "page-what-is-ethereum-when-who-intro-2",
       "page-what-is-ethereum-when-who-intro-3",
@@ -1167,7 +1090,6 @@
       "page-what-is-ethereum-when-who-governance-3",
       "page-what-is-ethereum-when-who-governance-4",
       "page-what-is-ethereum-when-who-learn-more",
-      "page-what-is-ethereum-roadmap-title",
       "page-what-is-ethereum-roadmap-intro-1",
       "page-what-is-ethereum-roadmap-intro-2",
       "page-what-is-ethereum-roadmap-intro-3",
@@ -1190,15 +1112,8 @@
       "page-what-is-ethereum-toc-start",
       "page-what-is-ethereum-toc-bitcoin",
       "page-what-is-ethereum-toc-when-who",
-      "page-what-is-ethereum-toc-roadmap",
-      "page-what-is-ethereum-banner-networks-alt",
-      "page-what-is-ethereum-banner-ether-alt",
-      "page-what-is-ethereum-banner-how-alt",
-      "page-what-is-ethereum-banner-contributing-alt",
-      "page-what-is-ethereum-banner-what-alt",
-      "page-what-is-ethereum-banner-start-alt",
-      "page-what-is-ethereum-banner-when-who-alt"
+      "page-what-is-ethereum-toc-roadmap"
     ]
   },
-  "sourceCommitSha": "3c76f545357f4d2d02a6f906d4b647d531be7088"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

@@ -21,12 +21,13 @@ Anda harus memahami konsep dasar Ethereum sehingga Anda dapat memahami data yang
 
 ## Layanan {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - Penjelajah Ethereum privat. Juga untuk menyortir dan memfilter data (mempool). Tersedia dalam bahasa Spanyol, Prancis, Italia, Belanda, Portugis, Rusia, Mandarin, dan Farsi
+- [Blockchair](https://blockchair.com/ethereum) - Penjelajah Ethereum privat. Juga untuk menyortir dan memfilter data (mempool). Tersedia dalam bahasa Spanyol, Prancis, Italia, Belanda, Portugis, Rusia, Mandarin, dan Persia
 - [Chainlens](https://www.chainlens.com/)
-- [Penjelajah Blok DexGuru](https://ethereum.dex.guru/)
+- [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Juga tersedia dalam bahasa Mandarin, Korea, Rusia, dan Jepang
 - [Ethplorer](https://ethplorer.io/) - Penjelajah blok dengan fokus pada token. Juga tersedia dalam bahasa Mandarin, Spanyol, Prancis, Turki, Rusia, Korea, dan Vietnam
+- [Ethscanner](https://ethscanner.io/) - Oleh Routescan. Menyumbangkan kontrak yang telah diverifikasi ke set data terbuka Verifier Alliance dan menampilkan transaksi lintas rantai
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,19 +75,19 @@ Penjelajah blok tidak hanya akan memberi Anda data tentang penggunaan Gas dalam 
 
 ### Transaksi {#transactions}
 
-Penjelajah blok telah menjadi tempat yang umum bagi orang-orang untuk melacak kemajuan transaksi mereka. Hal itu karena tingkat detail yang bisa Anda dapatkan memberikan kepastian ekstra. Data transaksi mencakup:
+Penjelajah blok telah menjadi tempat yang umum bagi orang-orang untuk melacak kemajuan transaksi mereka. Hal ini karena tingkat detail yang bisa Anda dapatkan memberikan kepastian ekstra. Data transaksi mencakup:
 
 **Data standar**
 
 - Hash transaksi - Hash yang dihasilkan saat transaksi dikirimkan
-- Status - Indikasi apakah transaksi tersebut tertunda, gagal, atau berhasil
-- Blok - Blok tempat transaksi tersebut disertakan
+- Status - Indikasi apakah transaksi tertunda, gagal, atau berhasil
+- Blok - Blok di mana transaksi telah disertakan
 - Stempel waktu - Waktu saat transaksi disertakan dalam blok yang diusulkan oleh validator
 - Dari - Alamat akun yang mengirimkan transaksi
 - Ke - Alamat penerima atau kontrak pintar yang berinteraksi dengan transaksi
 - Token yang ditransfer - Daftar token yang ditransfer sebagai bagian dari transaksi
 - Nilai - Total nilai ETH yang ditransfer
-- Biaya transaksi - Jumlah yang dibayarkan kepada validator untuk memproses transaksi (dihitung dari harga gas\*gas yang digunakan)
+- Biaya transaksi - Total biaya yang dibayarkan untuk transaksi (dihitung dari harga gas\*gas yang digunakan). Bagian biaya dasar dibakar, dan hanya biaya prioritas (tip) yang diberikan kepada validator
 
 **Data lanjutan**
 

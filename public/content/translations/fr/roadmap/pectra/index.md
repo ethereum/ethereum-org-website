@@ -1,7 +1,7 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: "Découvrez la mise à jour du protocole Pectra"
+description: "Pectra a été activée le 7 mai 2025. Découvrez ce que cette mise à jour d'Ethereum a changé, y compris les comptes intelligents de l'EIP-7702 et un solde maximum de validateur de 2048 ETH."
 lang: fr
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -45,7 +45,7 @@ Lisez une analyse détaillée sur le MaxEB [ici](/roadmap/pectra/maxeb/)
 
 Les blobs fournissent la [disponibilité des données](/developers/docs/data-availability/#data-availability-and-layer-2-rollups) pour les L2. Ils ont été introduits lors de [la précédente mise à jour du réseau](/roadmap/dencun/). 
 
-Actuellement, le réseau cible une moyenne de 3 blobs par bloc avec un maximum de 6 blobs. Avec l'[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691), le nombre moyen de blobs sera augmenté à 6, avec un maximum de 9 par bloc, ce qui entraînera une capacité accrue pour les rollups Ethereum. Cet EIP aide à faire le pont jusqu'à ce que [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) permette un nombre de blobs encore plus élevé.
+Avant Pectra, le réseau visait une moyenne de 3 blobs par bloc avec un maximum de 6. L'[EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) a fait passer la cible à 6 et le maximum à 9 par bloc, augmentant ainsi la capacité pour les rollup d'Ethereum. Cela a assuré la transition jusqu'à [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), qui a été déployé dans [Fusaka](/roadmap/fusaka/) et permet un nombre de blobs encore plus élevé.
 
 ### Augmentation du coût des données d'appel (calldata) {#7623}
 
@@ -77,7 +77,7 @@ Le nouveau précompilé ajoute la capacité pour chaque développeur d'effectuer
 
 L'EVM fournit actuellement le code d'opération `BLOCKHASH` qui permet aux développeurs de contrats de récupérer le hash d'un bloc directement dans la couche d'exécution. Cependant, cela est limité uniquement aux 256 derniers blocs et pourrait devenir problématique pour les clients sans état à l'avenir.
 
-L'[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) crée un nouveau contrat système qui peut fournir les 8192 derniers hashs de blocs en tant qu'emplacements de stockage. Cela aide à pérenniser le protocole pour une exécution sans état et devient plus efficace lorsque les arbres de Verkle sont adoptés. Cependant, en dehors de cela, les rollups peuvent en bénéficier immédiatement, car ils peuvent interroger le contrat directement avec une fenêtre historique plus longue.
+L'[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) crée un nouveau contrat système qui peut fournir les 8192 derniers hashs de blocs sous forme d'emplacements de stockage. Cela aide à pérenniser le protocole pour une exécution sans état. Cependant, au-delà de cela, les rollups peuvent en bénéficier immédiatement, car ils peuvent interroger le contrat directement avec une fenêtre historique plus longue.
 
 ### Déplacer l'indice du comité en dehors de l'attestation {#7549}
 

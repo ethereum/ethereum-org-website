@@ -1,6 +1,6 @@
 ---
-title: Přidávání peněženek
-description: Zásady, kterými se řídíme při přidávání peněženky na ethereum.org
+title: "Přidávání peněženek"
+description: "Zásady, kterými se řídíme při přidávání peněženky na ethereum.org"
 lang: cs
 ---
 
@@ -23,7 +23,7 @@ Peněženky se v Ethereu rychle mění. Snažili jsme se vytvořit spravedlivý 
 - **Pracuje na ní aktivní tým** – to pomáhá zajistit kvalitu a to, že uživatel získá podporu pro své dotazy.
 - **Pravdivé a přesné informace o zařazení** – očekává se, že jakékoli navrhované zařazení od projektů bude obsahovat pravdivé a přesné informace. Produkty, které falšují informace o zařazení, například prohlašují, že je váš produkt „open source“, i když tomu tak není, budou odstraněny.
 - **Kontaktní osoba** – kontaktní osoba pro peněženku nám velmi pomůže získat přesné informace při provádění změn. Díky tomu bude aktualizace ethereum.org při shromažďování budoucích informací zvládnutelná.
-- **Transakce EIP-1559 (typ 2)** – vaše peněženka musí podporovat transakce EIP-1559 (typ 2) pro transakce na síti Mainnet Etherea.
+- **Podporuje současný trh s poplatky na Ethereu** – vaše peněženka musí podporovat dynamické transakční poplatky pro účet a transakční mechanismy, které používá na Ethereum Mainnetu, a nesmí se spoléhat výhradně na starší transakce `gasPrice`. To může být splněno prostřednictvím transakcí EIP-1559, EIP-7702 nebo abstrakce účtu ERC-4337.
 - **Dobrá uživatelská zkušenost** – ačkoli je UX subjektivní, pokud několik členů hlavního týmu produkt otestuje a zjistí, že se obtížně používá, vyhrazujeme si právo peněženku odmítnout a místo toho poskytneme užitečné návrhy na zlepšení. Děláme to proto, abychom chránili naši uživatelskou základnu, která se skládá převážně ze začátečníků.
 - **Zaměření na Ethereum** – peněženka musí poskytovat primární zkušenost zaměřenou na Ethereum. To znamená, že Ethereum (nebo jakákoli vrstva 2 (l2)) je nastaveno jako výchozí síť, aktiva ERC jsou řádně podporována a funkce jsou v souladu s ekosystémem Etherea. Peněženky, které v uživatelském rozhraní upřednostňují alternativní vrstvy 1, nebudou zařazeny. 
 
@@ -46,7 +46,7 @@ Peněženky se v Ethereu rychle mění. Snažili jsme se vytvořit spravedlivý 
 - **Swapy** – uživatelé mohou swapovat tokeny prostřednictvím peněženky.
 - **Víceřetězcové sítě** – vaše peněženka ve výchozím nastavení podporuje přístup uživatelů k více blockchainovým sítím.
 - **Sítě vrstvy 2 (l2)** – vaše peněženka ve výchozím nastavení podporuje přístup uživatelů k sítím vrstvy 2 (l2).
-- **Přizpůsobení poplatků za gas** – vaše peněženka umožňuje uživatelům přizpůsobit si poplatky za gas u transakcí (základní poplatek, prioritní poplatek, maximální poplatek).
+- **Přizpůsobení poplatků za gas** – vaše peněženka umožňuje uživatelům upravit transakční poplatky nebo prioritu.
 - **Podpora ENS** – vaše peněženka umožňuje uživatelům odesílat transakce na jména ENS.
 - **Podpora ERC-20** – vaše peněženka umožňuje uživatelům importovat kontrakty tokenů ERC-20 nebo automaticky dotazuje a zobrazuje tokeny ERC-20.
 - **Nákup krypta** – vaše peněženka podporuje uživatele v přímém nákupu a onboardingu do krypta.
@@ -58,7 +58,7 @@ Peněženky se v Ethereu rychle mění. Snažili jsme se vytvořit spravedlivý 
 
 ## Přidání peněženky {#adding-a-wallet}
 
-Pokud chcete přidat peněženku na ethereum.org, vytvořte issue na GitHubu.
+Pokud chcete přidat peněženku na ethereum.org, vytvořte issue na GitHubu. Popis peněženky, který v issue uvedete, se zobrazí na stránce peněženky, proto jej omezte na jednu nebo dvě věcné věty.
 
 <ButtonLink href="https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml">
   Vytvořit issue
@@ -70,6 +70,8 @@ Vzhledem k proměnlivé povaze Etherea týmy a produkty přicházejí a odcháze
 
 - zajistili, že všechny uvedené peněženky a decentralizované aplikace (dapp) stále splňují naše kritéria
 - ověřili, že neexistují navržené produkty, které by splňovaly více našich kritérií než ty, které jsou aktuálně uvedeny
+
+Některé atributy peněženky, jako je podpora ERC-5792, jsou převzaty z [Walletbeat](https://github.com/walletbeat/walletbeat), kde je peněženka hodnocena. Pokud je některá z těchto hodnot nesprávná, odešlete prosím opravu do Walletbeat; pravidelně z něj provádíme opětovnou synchronizaci. Peněženky, které Walletbeat nepokrývá, jsou aktualizovány prostřednictvím pravidelného 6měsíčního opětovného odeslání.
 
 ethereum.org spravuje open source komunita a spoléháme na ni, že nám pomůže udržovat tyto informace aktuální. Pokud si všimnete jakýchkoli informací o uvedených peněženkách, které je třeba aktualizovat, prosím [otevřete issue](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) nebo [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

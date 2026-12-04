@@ -90,7 +90,7 @@ authors: ["निक्सो"]
 
 <NetworkUpgradeSummary name="pectra" />
 
-प्राग-इलेक्ट्रा ("पेक्ट्रा") अपग्रेड में इथेरियम प्रोटोकॉल में कई सुधार शामिल थे जिनका उद्देश्य सभी उपयोगकर्ताओं, लेयर 2 (l2) नेटवर्क, स्टेकर्स और नोड ऑपरेटरों के लिए अनुभव को बढ़ाना था।
+प्राग-इलेक्ट्रा ("पेक्ट्रा") अपग्रेड में इथेरियम प्रोटोकॉल में कई सुधार शामिल थे जिनका उद्देश्य सभी उपयोगकर्ताओं, लेयर 2 (L2) नेटवर्क, स्टेकर्स और नोड ऑपरेटरों के लिए अनुभव को बढ़ाना था।
 
 स्टेकिंग को कंपाउंडिंग सत्यापक खातों के साथ एक अपग्रेड मिला, और निष्पादन निकासी पते का उपयोग करके स्टेक किए गए फंड पर नियंत्रण में सुधार हुआ। EIP-7251 ने एक सत्यापक के लिए अधिकतम प्रभावी शेष को बढ़ाकर 2048 कर दिया, जिससे स्टेकर्स के लिए पूंजी दक्षता में सुधार हुआ। EIP-7002 ने एक निष्पादन खाते को सुरक्षित रूप से सत्यापक क्रियाओं को ट्रिगर करने में सक्षम बनाया, जिसमें निकास करना, या फंड के कुछ हिस्सों की निकासी करना शामिल है, जिससे ETH स्टेकर्स के लिए अनुभव में सुधार हुआ, जबकि नोड ऑपरेटरों के लिए जवाबदेही को मजबूत करने में मदद मिली।
 
@@ -142,7 +142,7 @@ authors: ["निक्सो"]
 
 कानकुन अपग्रेड में इथेरियम के _निष्पादन_ में सुधारों का एक सेट शामिल है जिसका उद्देश्य डेनेब सर्वसम्मति अपग्रेड के साथ-साथ स्केलेबिलिटी में सुधार करना है।
 
-विशेष रूप से इसमें EIP-4844 शामिल है, जिसे **प्रोटो-डैंकशार्डिंग** के रूप में जाना जाता है, जो लेयर 2 (l2) रोलअप्स के लिए डेटा स्टोरेज की लागत को काफी कम कर देता है। यह डेटा "ब्लॉब" की शुरुआत के माध्यम से प्राप्त किया जाता है जो रोलअप्स को थोड़े समय के लिए मेननेट पर डेटा पोस्ट करने में सक्षम बनाता है। इसके परिणामस्वरूप लेयर 2 रोलअप्स के उपयोगकर्ताओं के लिए लेन-देन शुल्क काफी कम हो जाता है।
+विशेष रूप से इसमें EIP-4844 शामिल है, जिसे **प्रोटो-डैंकशार्डिंग** के रूप में जाना जाता है, जो लेयर 2 (L2) रोलअप्स के लिए डेटा स्टोरेज की लागत को काफी कम कर देता है। यह डेटा "ब्लॉब" की शुरुआत के माध्यम से प्राप्त किया जाता है जो रोलअप्स को थोड़े समय के लिए मेननेट पर डेटा पोस्ट करने में सक्षम बनाता है। इसके परिणामस्वरूप लेयर 2 रोलअप्स के उपयोगकर्ताओं के लिए लेन-देन शुल्क काफी कम हो जाता है।
 
 <ExpandableCard title="कानकुन EIPs" contentPreview="इस अपग्रेड में शामिल आधिकारिक सुधार।">
 
@@ -160,7 +160,7 @@ authors: ["निक्सो"]
 - [लेयर 2 रोलअप्स](/layer-2/)
 - [प्रोटो-डैंकशार्डिंग](/roadmap/scaling/#proto-danksharding)
 - [डैन्कशार्डिंग](/roadmap/danksharding/)
-- [कानकुन अपग्रेड विनिर्देश पढ़ें](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [कानकुन अपग्रेड विनिर्देश पढ़ें](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### डेनेब सारांश {#deneb-summary}
 
@@ -209,7 +209,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 
 </ExpandableCard>
 
-- [शंघाई अपग्रेड विनिर्देश पढ़ें](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [शंघाई अपग्रेड विनिर्देश पढ़ें](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### कैपेला सारांश {#capella-summary}
 
@@ -234,7 +234,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 
 पेरिस अपग्रेड तब ट्रिगर हुआ जब प्रूफ-ऑफ-वर्क (PoW) ब्लॉकचेन ने 58750000000000000000000 की [टर्मिनल कुल कठिनाई](/glossary/#terminal-total-difficulty) को पार कर लिया। यह 15 सितंबर 2022 को ब्लॉक 15537393 पर हुआ, जिससे अगले ब्लॉक में पेरिस अपग्रेड ट्रिगर हो गया। पेरिस [द मर्ज](/roadmap/merge/) ट्रांज़िशन था - इसकी प्रमुख विशेषता [प्रूफ-ऑफ-वर्क](/developers/docs/consensus-mechanisms/pow) खनन एल्गोरिदम और संबंधित सर्वसम्मति लॉजिक को बंद करना और इसके बजाय [प्रूफ-ऑफ़-स्टेक (PoS)](/developers/docs/consensus-mechanisms/pos) को चालू करना था। पेरिस अपने आप में [निष्पादन क्लाइंट](/developers/docs/nodes-and-clients/#execution-clients) (सर्वसम्मति परत पर बेलाट्रिक्स के समकक्ष) के लिए एक अपग्रेड था जिसने उन्हें अपने कनेक्टेड [सर्वसम्मति क्लाइंट](/developers/docs/nodes-and-clients/#consensus-clients) से निर्देश लेने में सक्षम बनाया। इसके लिए आंतरिक API विधियों के एक नए सेट को सक्रिय करने की आवश्यकता थी, जिसे सामूहिक रूप से [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md) के रूप में जाना जाता है। यह यकीनन [होमस्टेड](#homestead) के बाद से इथेरियम के इतिहास में सबसे महत्वपूर्ण अपग्रेड था!
 
-- [पेरिस अपग्रेड विनिर्देश पढ़ें](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [पेरिस अपग्रेड विनिर्देश पढ़ें](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="पेरिस EIPs" contentPreview="इस अपग्रेड में शामिल आधिकारिक सुधार।">
 
@@ -326,7 +326,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 
 #### सारांश {#london-summary}
 
-लंदन (London) अपग्रेड ने [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) पेश किया, जिसने लेन-देन शुल्क बाज़ार में सुधार किया, साथ ही गैस रिफंड को संभालने के तरीके और [आइस एज (Ice Age)](/glossary/#ice-age) शेड्यूल में बदलाव किए।
+लंदन (London) अपग्रेड ने [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) पेश किया, जिसने लेन-देन शुल्क बाज़ार में सुधार किया, साथ ही गैस रिफंड को संभालने के तरीके और [आइस एज (Ice Age)](/glossary/#difficulty-bomb) शेड्यूल में बदलाव किए।
 
 #### लंदन अपग्रेड / EIP-1559 क्या था? {#eip-1559}
 
@@ -342,7 +342,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 
 यह वीडियो EIP-1559 और इसके द्वारा लाए जाने वाले लाभों की व्याख्या करता है: [EIP-1559 की व्याख्या](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [क्या आप एक विकेंद्रीकृत एप्लिकेशन (dapp) डेवलपर हैं? अपनी लाइब्रेरी और टूलिंग को अपग्रेड करना सुनिश्चित करें।](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [क्या आप एक विकेंद्रीकृत एप्लिकेशन (dapp) डेवलपर हैं? अपनी लाइब्रेरी और टूलिंग को अपग्रेड करना सुनिश्चित करें।](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [एथेरियम फाउंडेशन की घोषणा पढ़ें](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herders का व्याख्याता (explainer) पढ़ें](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -451,7 +451,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 
 - [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine) में कुछ क्रियाओं की [गैस](/glossary/#gas) लागत को अनुकूलित किया।
 - डिनायल-ऑफ़-सर्विस (denial-of-service) हमलों के प्रति लचीलेपन में सुधार किया।
-- SNARKs और STARKs पर आधारित [लेयर 2 (l2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) समाधानों को अधिक प्रदर्शनकारी बनाया।
+- SNARKs और STARKs पर आधारित [लेयर 2 (L2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) समाधानों को अधिक प्रदर्शनकारी बनाया।
 - इथेरियम और Zcash को एक साथ काम करने (interoperate) में सक्षम बनाया।
 - कॉन्ट्रैक्ट को अधिक रचनात्मक फ़ंक्शन पेश करने की अनुमति दी।
 
@@ -464,7 +464,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>[गैस](/glossary/#gas) लागत में सुधार के लिए सस्ती क्रिप्टोग्राफी।</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em><code>CHAINID</code> [ऑपकोड](/developers/docs/ethereum-stack/#ethereum-virtual-machine) जोड़कर इथेरियम को रीप्ले हमलों से बचाता है।</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>खपत के आधार पर ऑपकोड गैस मूल्य को अनुकूलित करता है।</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>ब्लॉक में अधिक डेटा की अनुमति देने के लिए कॉल डेटा की लागत को कम करता है – [लेयर 2 (l2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) के लिए अच्छा है।</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>ब्लॉक में अधिक डेटा की अनुमति देने के लिए कॉल डेटा की लागत को कम करता है – [लेयर 2 (L2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) के लिए अच्छा है।</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>अन्य ऑपकोड गैस मूल्य परिवर्तन।</em></li>
 </ul>
 
@@ -513,7 +513,7 @@ EIP-7514 नेटवर्क में शामिल होने वाल�
 - ब्लॉक [खनन](/developers/docs/consensus-mechanisms/pow/mining/) इनाम को 5 से घटाकर 3 ETH कर दिया गया।
 - [कठिनाई बम](/glossary/#difficulty-bomb) को एक साल के लिए टाल दिया गया।
 - अन्य कॉन्ट्रैक्ट्स में गैर-स्थिति-परिवर्तनकारी (non-state-changing) कॉल करने की क्षमता जोड़ी गई।
-- [लेयर 2 (l2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) की अनुमति देने के लिए कुछ क्रिप्टोग्राफी विधियों को जोड़ा गया।
+- [लेयर 2 (L2) स्केलिंग](/developers/docs/scaling/#layer-2-scaling) की अनुमति देने के लिए कुछ क्रिप्टोग्राफी विधियों को जोड़ा गया।
 
 [एथेरियम फाउंडेशन की घोषणा पढ़ें](https://blog.ethereum.org/2017/10/12/byzantium-hf-announcement)
 

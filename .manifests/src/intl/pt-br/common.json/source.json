@@ -1,14 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-08-20T21:59:51.386Z",
-  "rootHash": "909c4935d2f7",
+  "generatedAt": "2026-12-01T04:20:05.574Z",
+  "rootHash": "8ca6eccf2b93",
   "tree": {
-    "contentHash": "eb30db297423",
-    "anchorHash": "85546ce2e107",
+    "contentHash": "610a34c520a7",
+    "anchorHash": "782baa9b46a8",
     "children": {
-      "about-ethereum-org": {
-        "contentHash": "9aafb3686977",
+      "7702": {
+        "contentHash": "caa43aab9927",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "10years": {
+        "contentHash": "7994d666af55",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "about": {
+        "contentHash": "4efca0d10c5f",
         "anchorHash": "e3b0c44298fc"
       },
       "about-us": {
@@ -24,59 +32,63 @@
         "anchorHash": "e3b0c44298fc"
       },
       "adding-community-stories": {
-        "contentHash": "53c41324fc82",
+        "contentHash": "8da277f75ebe",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-desci-projects": {
-        "contentHash": "92d45401c7e5",
+        "contentHash": "23dea4993da3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "adding-design-resources": {
+        "contentHash": "8c7f9b6fe5ba",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-developer-tools": {
-        "contentHash": "29af1093250c",
+        "contentHash": "cf177ba9bc34",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-exchanges": {
-        "contentHash": "466b53f9bd45",
+        "contentHash": "1374aad8d5da",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-glossary-terms": {
-        "contentHash": "1bae78a1c7db",
+        "contentHash": "9a5324274e59",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-layer-2s": {
-        "contentHash": "6d923239d710",
+        "contentHash": "144fa3038d58",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-articles": {
-        "contentHash": "329a25cac231",
+        "contentHash": "dadd44a3827b",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-products": {
-        "contentHash": "2b0088c852a3",
+        "contentHash": "d681d3104389",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-reports": {
-        "contentHash": "8ece37aa3045",
+        "contentHash": "19f25349849a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "adding-resources": {
+        "contentHash": "19197797bcf9",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-staking-products": {
-        "contentHash": "164d7d039b56",
+        "contentHash": "d5c33e27b525",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "adding-videos": {
+        "contentHash": "7d8109c2dcca",
         "anchorHash": "e3b0c44298fc"
       },
       "adding-wallets": {
-        "contentHash": "fd215ca4b497",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "agent-tooling": {
-        "contentHash": "6157ff96ba11",
+        "contentHash": "a322e6ac8a28",
         "anchorHash": "e3b0c44298fc"
       },
       "ai-agents": {
         "contentHash": "3d9e43485a12",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "app-integration": {
-        "contentHash": "cfdddb5e9661",
         "anchorHash": "e3b0c44298fc"
       },
       "apps": {
@@ -91,8 +103,68 @@
         "contentHash": "7c8ae7cbc0a0",
         "anchorHash": "e3b0c44298fc"
       },
+      "assets": {
+        "contentHash": "adffff7250b2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "back-to-developers": {
+        "contentHash": "6244d7f59179",
+        "anchorHash": "e3b0c44298fc"
+      },
       "beacon-chain": {
         "contentHash": "1c677c008e2c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-2025-leaderboard": {
+        "contentHash": "0d75a01af010",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-adding-content-resources": {
+        "contentHash": "e75329bf0790",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-adding-quizzes": {
+        "contentHash": "2efd203a4ca6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-all-apps": {
+        "contentHash": "01bed311e7d0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-delegated-staking": {
+        "contentHash": "fbbaa20b9c06",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-eip": {
+        "contentHash": "bf5e3323624b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-history": {
+        "contentHash": "0e7696009337",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-home-staking": {
+        "contentHash": "326821cf0e4a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-resources": {
+        "contentHash": "e89b30aa1dc3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-rwa": {
+        "contentHash": "f0483813f945",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-security-challenges-overview": {
+        "contentHash": "2e66138faef2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-what-is-ether": {
+        "contentHash": "34cf0a0dc30d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-what-is-layer-2": {
+        "contentHash": "4c4b2e9e2566",
         "anchorHash": "e3b0c44298fc"
       },
       "bridges": {
@@ -107,20 +179,20 @@
         "contentHash": "bdd254b65baa",
         "anchorHash": "e3b0c44298fc"
       },
-      "build-menu": {
-        "contentHash": "67bae0edaaa5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "business": {
-        "contentHash": "76f68a75f01e",
-        "anchorHash": "e3b0c44298fc"
-      },
       "clear": {
         "contentHash": "83b12c2216ef",
         "anchorHash": "e3b0c44298fc"
       },
       "close": {
         "contentHash": "7d9eb7acb13e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "code-of-conduct": {
+        "contentHash": "04b9f0eb98cc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "collectibles": {
+        "contentHash": "185d8ef0ae5e",
         "anchorHash": "e3b0c44298fc"
       },
       "community": {
@@ -144,15 +216,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "content-resources": {
-        "contentHash": "deab638494f2",
+        "contentHash": "3794395217de",
         "anchorHash": "e3b0c44298fc"
       },
       "content-standardization": {
         "contentHash": "f1854793f823",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "contract-tooling": {
-        "contentHash": "6d26d8c2fc81",
         "anchorHash": "e3b0c44298fc"
       },
       "contributing": {
@@ -238,6 +306,10 @@
         "contentHash": "d5c7c6294c3d",
         "anchorHash": "e3b0c44298fc"
       },
+      "dao": {
+        "contentHash": "e08346b9b2fa",
+        "anchorHash": "e3b0c44298fc"
+      },
       "dao-page": {
         "contentHash": "3b8a14b99fc4",
         "anchorHash": "e3b0c44298fc"
@@ -262,20 +334,24 @@
         "contentHash": "a71bc8e61322",
         "anchorHash": "e3b0c44298fc"
       },
-      "decentralized-science": {
-        "contentHash": "59a8a56953f8",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "decentralized-social-networks": {
-        "contentHash": "4f2cedac6570",
+      "defi": {
+        "contentHash": "3871f97fc9a1",
         "anchorHash": "e3b0c44298fc"
       },
       "defi-page": {
         "contentHash": "ba1a84f8388c",
         "anchorHash": "e3b0c44298fc"
       },
+      "dencun": {
+        "contentHash": "94c27cae4154",
+        "anchorHash": "e3b0c44298fc"
+      },
       "deposit-contract": {
         "contentHash": "10449017f4dd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "desci": {
+        "contentHash": "7fba3cd12ff9",
         "anchorHash": "e3b0c44298fc"
       },
       "description": {
@@ -287,7 +363,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "design-principles": {
-        "contentHash": "213f16fc34b2",
+        "contentHash": "748e464b2b49",
         "anchorHash": "e3b0c44298fc"
       },
       "devcon": {
@@ -302,12 +378,185 @@
         "contentHash": "7af023c43013",
         "anchorHash": "e3b0c44298fc"
       },
+      "docsearch-ask-ai": {
+        "contentHash": "ea9e45ac7083",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-answer": {
+        "contentHash": "174e1137f550",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-beta": {
+        "contentHash": "703390318bd5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-dismiss": {
+        "contentHash": "48845bff334a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-busy": {
+        "contentHash": "50a3bf959d51",
+        "anchorHash": "36ac9a17923c",
+        "children": {
+          "prose:1": {
+            "contentHash": "c6d5879fffe5",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "9d4a43b9a2da"
+          },
+          "prose:2": {
+            "contentHash": "5d992667f707",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "docsearch-ask-disclaimer": {
+        "contentHash": "a6efd545c6bb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-error": {
+        "contentHash": "920ceb6e63f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-error-address": {
+        "contentHash": "bfa895ca1c48",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-error-empty": {
+        "contentHash": "28ef9afe12c3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-error-truncated": {
+        "contentHash": "7df645eee9f0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-english-only": {
+        "contentHash": "e97905b9f3d7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-explorer": {
+        "contentHash": "529e4563cca1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-feedback-no": {
+        "contentHash": "3c4ebf31165b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-feedback-prompt": {
+        "contentHash": "20e8125f609f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-feedback-thanks": {
+        "contentHash": "d7ba98aba443",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-feedback-yes": {
+        "contentHash": "63c432db3ebb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-followup-get-eth": {
+        "contentHash": "2a9cb134ca76",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-followup-layer-2": {
+        "contentHash": "1c4b91a5419c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-followup-staking": {
+        "contentHash": "7c1fe3ce5921",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-followup-wallets": {
+        "contentHash": "01ca5edeaa2f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-placeholder": {
+        "contentHash": "74bf5749860b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-sources": {
+        "contentHash": "caf85b0888d7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-thinking": {
+        "contentHash": "11810d7baccb",
+        "anchorHash": "e3b0c44298fc"
+      },
       "docsearch-error-help": {
         "contentHash": "a90ebaa3e738",
         "anchorHash": "e3b0c44298fc"
       },
       "docsearch-error-title": {
         "contentHash": "d8819ac88d31",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-explorer-address": {
+        "contentHash": "b1c70851e9c3",
+        "anchorHash": "2db31dd0b2a3",
+        "children": {
+          "prose:1": {
+            "contentHash": "e0d529a45371",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6d7774f100a1"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "docsearch-explorer-contract": {
+        "contentHash": "ee01624ca56e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-explorer-hash": {
+        "contentHash": "0eb9a9ca9548",
+        "anchorHash": "2db31dd0b2a3",
+        "children": {
+          "prose:1": {
+            "contentHash": "ed29327c2b4c",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6d7774f100a1"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "docsearch-explorer-name": {
+        "contentHash": "2ff6f02d2b7d",
+        "anchorHash": "2db31dd0b2a3",
+        "children": {
+          "prose:1": {
+            "contentHash": "3464b32db149",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "6d7774f100a1"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "docsearch-explorer-transaction": {
+        "contentHash": "eec26ddd9a40",
         "anchorHash": "e3b0c44298fc"
       },
       "docsearch-no-results-missing": {
@@ -374,12 +623,12 @@
         "contentHash": "b86d11af7918",
         "anchorHash": "e3b0c44298fc"
       },
-      "edit-page": {
-        "contentHash": "5d2c6743b87c",
+      "dvt": {
+        "contentHash": "3e5b486ca3a4",
         "anchorHash": "e3b0c44298fc"
       },
-      "education-standards": {
-        "contentHash": "7fbf171be369",
+      "edit-page": {
+        "contentHash": "5d2c6743b87c",
         "anchorHash": "e3b0c44298fc"
       },
       "ef-blog": {
@@ -398,12 +647,164 @@
         "contentHash": "3fbe5ed156f1",
         "anchorHash": "e3b0c44298fc"
       },
-      "use-cases": {
-        "contentHash": "ff27a991e855",
+      "ethereum-forks": {
+        "contentHash": "47e47978caa7",
         "anchorHash": "e3b0c44298fc"
       },
-      "enterprise-mainnet": {
-        "contentHash": "a594331c65a1",
+      "faq": {
+        "contentHash": "dbc468a14b60",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "foundation": {
+        "contentHash": "b1cc2e711844",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "fusaka": {
+        "contentHash": "8547dcd6bf46",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "gaming": {
+        "contentHash": "0fadfa228814",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "glamsterdam": {
+        "contentHash": "e2c1912b24c8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "glossary": {
+        "contentHash": "4c4e436f9a45",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "governance": {
+        "contentHash": "86f8a694159b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "hegota": {
+        "contentHash": "72bdb517afef",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "how-to-id-scam-tokens": {
+        "contentHash": "893f5f758f3a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "issuance": {
+        "contentHash": "d67fe7000252",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "leaderboard": {
+        "contentHash": "31b471215872",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mandate": {
+        "contentHash": "d9232514542a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "maxeb": {
+        "contentHash": "f584dbcca6ac",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "misconceptions": {
+        "contentHash": "d3e410d6fc39",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "networks": {
+        "contentHash": "ab2c47c3c77f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nft": {
+        "contentHash": "d185ae0e6c3b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "organizing": {
+        "contentHash": "964841a84edb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "payments": {
+        "contentHash": "632e1c583941",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pectra": {
+        "contentHash": "e84deb0fe6a2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "peerdas": {
+        "contentHash": "87618f74444a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "playbook": {
+        "contentHash": "5d341f19c808",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "refi": {
+        "contentHash": "ad45f9a48481",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "restaking": {
+        "contentHash": "fee35e745a2c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "scams": {
+        "contentHash": "562accc0c7cd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "social-networks": {
+        "contentHash": "e9b357787b6e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "start": {
+        "contentHash": "61e8d44ad423",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "supply": {
+        "contentHash": "bf428d3ff5c6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "translatathon": {
+        "contentHash": "4c70f758bbfb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "translators-guide": {
+        "contentHash": "e50ceaf1b837",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "enterprise-l2s": {
+        "contentHash": "130c6c57714e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-organizations-enterprise-home-label": {
+        "contentHash": "8bd337bb70ee",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-organizations-overview-description": {
+        "contentHash": "05aab33818c3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-organizations-privacy-label": {
+        "contentHash": "fb70a35100dc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "onchain-finance": {
+        "contentHash": "b08b732c9464",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "organizations": {
+        "contentHash": "2730183d6b77",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "public-sector": {
+        "contentHash": "0a599fcd9f24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "small-business": {
+        "contentHash": "6d912447f7e0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tokenization": {
+        "contentHash": "efa97c915ed6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "use-cases": {
+        "contentHash": "ff27a991e855",
         "anchorHash": "e3b0c44298fc"
       },
       "error-page-title": {
@@ -481,10 +882,6 @@
         "contentHash": "d38a5ffb2ed6",
         "anchorHash": "e3b0c44298fc"
       },
-      "ethereum-logo": {
-        "contentHash": "d243bac02fcd",
-        "anchorHash": "e3b0c44298fc"
-      },
       "ethereum-online": {
         "contentHash": "639f07268b31",
         "anchorHash": "e3b0c44298fc"
@@ -495,10 +892,6 @@
       },
       "ethereum-security": {
         "contentHash": "d9e12940a383",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "ethereum-privacy": {
-        "contentHash": "d452cb414fe3",
         "anchorHash": "e3b0c44298fc"
       },
       "ethereum-vs-bitcoin": {
@@ -520,6 +913,24 @@
       "evm": {
         "contentHash": "6676f17ddccb",
         "anchorHash": "e3b0c44298fc"
+      },
+      "expand-group": {
+        "contentHash": "a239bf45ed60",
+        "anchorHash": "4aaadcb3ab77",
+        "children": {
+          "prose:1": {
+            "contentHash": "07548c2c6511",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "1f0b60b0b03a"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
       },
       "feedback-card-prompt-article": {
         "contentHash": "1faa5076774f",
@@ -551,7 +962,7 @@
       },
       "feedback-widget-thank-you-subtitle-ext": {
         "contentHash": "4916546f2dde",
-        "anchorHash": "499de7b4e55f",
+        "anchorHash": "b11049d4502f",
         "children": {
           "prose:1": {
             "contentHash": "96f25d0af4e8",
@@ -559,7 +970,7 @@
           },
           "html-tag:0": {
             "contentHash": "053bc65874ad",
-            "anchorHash": "36f38461c003"
+            "anchorHash": "a2e696488cae"
           },
           "prose:2": {
             "contentHash": "cdb4ee2aea69",
@@ -640,6 +1051,10 @@
         "contentHash": "3a78695388b3",
         "anchorHash": "e3b0c44298fc"
       },
+      "how-to-check-and-remove-eip-7702-delegation": {
+        "contentHash": "e39854e7b5d6",
+        "anchorHash": "e3b0c44298fc"
+      },
       "how-to-create-an-ethereum-account": {
         "contentHash": "f434d7dbb52e",
         "anchorHash": "e3b0c44298fc"
@@ -666,6 +1081,10 @@
       },
       "jobs": {
         "contentHash": "2f17a0f8d518",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "keyboard-shortcuts": {
+        "contentHash": "e9bef0b0f3c2",
         "anchorHash": "e3b0c44298fc"
       },
       "language-am": {
@@ -965,11 +1384,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "learn-hub": {
-        "contentHash": "f5613d144d75",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "learn-menu": {
-        "contentHash": "b809ef263313",
+        "contentHash": "22ea313b228a",
         "anchorHash": "e3b0c44298fc"
       },
       "learn-more": {
@@ -1020,24 +1435,8 @@
         "contentHash": "d47d7cb0e4f8",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-about-description": {
-        "contentHash": "6672284d705e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-brand-assets-description": {
-        "contentHash": "685473ab3029",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-brand-assets-label": {
         "contentHash": "5491b0ff70a2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-bridges-description": {
-        "contentHash": "6b127defe740",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-bug-bounty-description": {
-        "contentHash": "0e557ab01091",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-bug-bounty-label": {
@@ -1045,7 +1444,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "nav-builder-tools-description": {
-        "contentHash": "e030e6dbfca4",
+        "contentHash": "831e20bcc49b",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-builder-tools-label": {
@@ -1060,124 +1459,44 @@
         "contentHash": "c41281b4f0d0",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-business-description": {
-        "contentHash": "c73e5ed60878",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-code-of-conduct": {
         "contentHash": "04b9f0eb98cc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-collectibles-description": {
-        "contentHash": "3b2a42b171cf",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-collectibles-label": {
         "contentHash": "a60860fc878b",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-connect-description": {
-        "contentHash": "9c52b9c3aee7",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-connect-label": {
         "contentHash": "1a2303ede074",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-context-description": {
-        "contentHash": "fbeaf135f2f7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-context-label": {
-        "contentHash": "a6e600a10fed",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-contribute-description": {
-        "contentHash": "c9955abd5c87",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-contribute-label": {
         "contentHash": "b359f96d24e1",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-data-analytics-description": {
-        "contentHash": "e31b053f2489",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-data-analytics-label": {
-        "contentHash": "788981c69e4a",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-developers-docs": {
         "contentHash": "6c8afc83ed34",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-development-description": {
-        "contentHash": "5f7f5ff17bf3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-development-label": {
-        "contentHash": "21b6a798321a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-devcon-description": {
-        "contentHash": "b8e7f01bc5f8",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-devcon-label": {
         "contentHash": "fb7c67ccf472",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-docs-description": {
-        "contentHash": "871d9e284f27",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-docs-design-description": {
-        "contentHash": "10151ddb053c",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-docs-design-label": {
         "contentHash": "bbc8a7896777",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-docs-foundation-description": {
-        "contentHash": "249217e21901",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-docs-foundation-label": {
         "contentHash": "eb1455dc121a",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-docs-overview-description": {
-        "contentHash": "3078dd50f83c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-docs-stack-description": {
-        "contentHash": "f8408ab99ca6",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-docs-stack-label": {
         "contentHash": "be1ff85b5120",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-eip-description": {
-        "contentHash": "f790e26ed2af",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-eip-label": {
-        "contentHash": "3f136dc1fc54",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-energy-consumption-description": {
-        "contentHash": "72a6f727867d",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-energy-consumption-label": {
         "contentHash": "f794597f5b8f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-ercs-description": {
-        "contentHash": "4fec529c326b",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-ercs-label": {
@@ -1188,14 +1507,6 @@
         "contentHash": "ca083d1eb76e",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-ethereum-explained-label": {
-        "contentHash": "604754d63c8e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-ethereum-foundation-description": {
-        "contentHash": "d4e36fd72ccd",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-ethereum-foundation-label": {
         "contentHash": "b1cc2e711844",
         "anchorHash": "e3b0c44298fc"
@@ -1204,92 +1515,24 @@
         "contentHash": "52281e65571f",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-ethereum-vs-bitcoin-description": {
-        "contentHash": "ddb0a1d3b90b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-ethereum-wallets-description": {
-        "contentHash": "29fcc5fd52e6",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-events-calendar-description": {
         "contentHash": "15803ba13e11",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-events-calendar-label": {
-        "contentHash": "3ac6ecc4b6ea",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-explore-apps-description": {
-        "contentHash": "8a0470c6f29e",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-explore-apps-label": {
         "contentHash": "e0ab0ec18559",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-explore-networks-description": {
-        "contentHash": "15f664d1e753",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-explore-networks-label": {
-        "contentHash": "41744416458a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-find-l2-description": {
-        "contentHash": "129c6419e93f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-find-l2-label": {
-        "contentHash": "ebdde26356f0",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-find-wallet-description": {
-        "contentHash": "e4350c966433",
+        "contentHash": "778e155fb235",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-find-wallet-label": {
         "contentHash": "aecbd96c0c74",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-founders-description": {
-        "contentHash": "e52cbd9df009",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-gas-fees-description": {
-        "contentHash": "bf3cd83e9bac",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-gas-fees-label": {
-        "contentHash": "d85b58b6125d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-get-eth-description": {
-        "contentHash": "650b432fc551",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-get-involved-description": {
-        "contentHash": "47c697f0337f",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-get-involved-label": {
         "contentHash": "2cba40c2541b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-governance-description": {
-        "contentHash": "f49ba0d357e0",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-governance-label": {
-        "contentHash": "86f8a694159b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-grants-description": {
-        "contentHash": "13349f22a05a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-history-founders-description": {
-        "contentHash": "2208c8ce7743",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-history-founders-label": {
@@ -1300,124 +1543,44 @@
         "contentHash": "dbfaaf2d91bd",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-how-ethereum-works-description": {
-        "contentHash": "e239447af3dc",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-how-ethereum-works-label": {
         "contentHash": "060d957bd9bc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-institution-enterprise-description": {
-        "contentHash": "d9b55ed8a085",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-institution-enterprise-label": {
-        "contentHash": "6af0ecdff330",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-iptf-description": {
-        "contentHash": "1769c92fe619",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-iptf-label": {
-        "contentHash": "ea0c7dd5b0a9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-join-ethereum-org-description": {
-        "contentHash": "98da0ce938bb",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-join-ethereum-org-label": {
         "contentHash": "b837ba642ea2",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-l2-networks-description": {
-        "contentHash": "20fb06948d5c",
+      "nav-courses-description": {
+        "contentHash": "fa42ab94cb2f",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-l2-networks-label": {
-        "contentHash": "0524acd8a386",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-learn-by-coding-description": {
-        "contentHash": "ae1a7f0b6f72",
+      "nav-courses-label": {
+        "contentHash": "0b387a6fe5ae",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-learn-by-coding-label": {
         "contentHash": "4930a3e61aee",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-learn-ethereum-development-description": {
-        "contentHash": "9573ce84e07e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-start-building-description": {
-        "contentHash": "d978b9572d52",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-networks-explore-networks-label": {
         "contentHash": "41744416458a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-networks-learn-label": {
-        "contentHash": "0b146b4b48ae",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-networks-learn-description": {
-        "contentHash": "b91e9dc30d04",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-online-communities-description": {
-        "contentHash": "cf37477601f9",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-online-communities-label": {
         "contentHash": "639f07268b31",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-open-research-description": {
-        "contentHash": "33ecaaae7624",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-open-research-label": {
         "contentHash": "75d5a399c09c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-overview-description": {
-        "contentHash": "bf39b3fac82c",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-overview-label": {
         "contentHash": "d4b1ea5708dd",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-participate-overview-description": {
-        "contentHash": "462397498b88",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-payments-description": {
-        "contentHash": "aab9db8847e2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-prediction-markets-description": {
-        "contentHash": "6e3fe3fddddb",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-primary": {
         "contentHash": "efe10c80ec8a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-quizzes-description": {
-        "contentHash": "2195e0f523eb",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-quizzes-label": {
-        "contentHash": "2a2499f1f86d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-reports-description": {
-        "contentHash": "5699ba1aec1f",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-reports-label": {
@@ -1452,20 +1615,8 @@
         "contentHash": "0d19c1ec05fd",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-roadmap-overview-description": {
-        "contentHash": "edbc8cbbe264",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-roadmap-pbs": {
         "contentHash": "f04af9b1aa1c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-roadmap-privacy-description": {
-        "contentHash": "05c5c80f0538",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-roadmap-privacy-label": {
-        "contentHash": "54a57c3147c4",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-roadmap-quantum-resistance": {
@@ -1474,10 +1625,6 @@
       },
       "nav-roadmap-scaling": {
         "contentHash": "f1766cc4ec8d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-roadmap-scaling-description": {
-        "contentHash": "c73449344a6b",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-roadmap-scaling-label": {
@@ -1490,10 +1637,6 @@
       },
       "nav-roadmap-security": {
         "contentHash": "b775475bebc4",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-roadmap-security-description": {
-        "contentHash": "a0be0297f174",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-roadmap-security-label": {
@@ -1512,10 +1655,6 @@
         "contentHash": "7e9c787bf519",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-roadmap-ux-description": {
-        "contentHash": "502622363bde",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-roadmap-ux-label": {
         "contentHash": "7e9c787bf519",
         "anchorHash": "e3b0c44298fc"
@@ -1528,196 +1667,140 @@
         "contentHash": "84685178c6df",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-run-a-node-description": {
-        "contentHash": "9af22b44ab3a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-see-all-guides-description": {
-        "contentHash": "fb95a703e652",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-see-all-guides-label": {
-        "contentHash": "0cbcaf276b43",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-see-all-use-cases-description": {
-        "contentHash": "e0342a631290",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-see-all-use-cases-label": {
-        "contentHash": "f559b8cf7694",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-security-description": {
-        "contentHash": "cc0b3cd29676",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-privacy-description": {
-        "contentHash": "7c86cc8e2dc5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-smart-contracts-description": {
-        "contentHash": "fef992812fa9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-stablecoins-description": {
-        "contentHash": "71b46dbed3c9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-nodes-description": {
-        "contentHash": "bead6669057f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-nodes-label": {
-        "contentHash": "4f8f6c1c9cfc",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-start-with-ethereum-description": {
         "contentHash": "2381ef218823",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-start-with-ethereum-label": {
-        "contentHash": "b854457ebe46",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staying-safe-description": {
-        "contentHash": "411596f264dd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staying-safe-label": {
-        "contentHash": "7eebee314856",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-stake-description": {
-        "contentHash": "395d76497810",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-pool-description": {
-        "contentHash": "c1d3a610c8e8",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-staking-pool-label": {
         "contentHash": "f72b4371e7b0",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-staking-saas-description": {
-        "contentHash": "56fec9711935",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-saas-label": {
-        "contentHash": "6561796cd0de",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-solo-description": {
-        "contentHash": "e24075b4651e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-support-description": {
-        "contentHash": "0b566ec45a9f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-staking-solo-label": {
-        "contentHash": "3663ec0493cc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "nav-stories-description": {
-        "contentHash": "2b07e765a86d",
-        "anchorHash": "e3b0c44298fc"
-      },
       "nav-stories-label": {
         "contentHash": "e2718f208216",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-start-with-crypto-title": {
-        "contentHash": "2adc964c0847",
+      "nav-back": {
+        "contentHash": "76900f1bfd16",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-start-with-crypto-description": {
-        "contentHash": "c2c579b7f852",
+      "nav-basics-label": {
+        "contentHash": "8fdd2ee8475e",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-translation-program-description": {
-        "contentHash": "88017b3ca923",
+      "nav-community-description": {
+        "contentHash": "c5639cdadf20",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-tutorials-description": {
-        "contentHash": "fcd3522b4555",
+      "nav-conferences-meetups-label": {
+        "contentHash": "fec84ddfc035",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-use-cases-description": {
-        "contentHash": "639ac4aa8e2e",
+      "nav-docs-erc-20-label": {
+        "contentHash": "3e9b8d74d6bc",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-use-cases-label": {
-        "contentHash": "ff27a991e855",
+      "nav-docs-json-rpc-label": {
+        "contentHash": "376771824ebe",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-technical-history-description": {
-        "contentHash": "0a0db6b61efa",
+      "nav-docs-pos-label": {
+        "contentHash": "c7a6db281618",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-technical-history-label": {
-        "contentHash": "e5b70d8cb2f1",
+      "nav-docs-smart-contracts-label": {
+        "contentHash": "c2697174c023",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-trillion-dollar-security-description": {
-        "contentHash": "851c4bb49e5f",
+      "nav-docs-standards-label": {
+        "contentHash": "b9a136292f40",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-trillion-dollar-security-label": {
-        "contentHash": "5e7e0f90e03e",
+      "nav-dvt-label": {
+        "contentHash": "98bcec1ce939",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-values-description": {
-        "contentHash": "38fde2913087",
+      "nav-enterprise-use-cases-label": {
+        "contentHash": "df04395f9ead",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-values-label": {
-        "contentHash": "b3bb96be5919",
+      "nav-essentials-label": {
+        "contentHash": "98d94f75c7b4",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-videos-description": {
-        "contentHash": "b55ac8af4448",
+      "nav-ether-label": {
+        "contentHash": "35ca1814c05c",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-videos-label": {
-        "contentHash": "c9a9639463c2",
+      "nav-ethereum-apps-label": {
+        "contentHash": "1b07d4230bf1",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-what-is-ether-description": {
-        "contentHash": "8a664ca3921a",
+      "nav-ethereum-network-label": {
+        "contentHash": "8973850f652f",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-what-is-ethereum-description": {
-        "contentHash": "8763634b4307",
+      "nav-eyebrow-calendar": {
+        "contentHash": "d5d0a30b517e",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-what-is-ethereum-network-description": {
-        "contentHash": "2ce520ae6df7",
+      "nav-eyebrow-most-popular": {
+        "contentHash": "ad2ea9485094",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-what-is-web3-description": {
-        "contentHash": "ebc479b8955e",
+      "nav-eyebrow-new": {
+        "contentHash": "18fdd549b2ed",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-what-is-web3-label": {
-        "contentHash": "43c82fb496b4",
+      "nav-eyebrow-next-upgrade": {
+        "contentHash": "5d4c955c4abf",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-where-to-start-description": {
-        "contentHash": "1c51fc229cdb",
+      "nav-get-a-wallet-label": {
+        "contentHash": "c96d704b5c33",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-where-to-start-label": {
-        "contentHash": "a08cf344721d",
+      "nav-glamsterdam-description": {
+        "contentHash": "2315e38a1155",
         "anchorHash": "e3b0c44298fc"
       },
-      "nav-whitepaper-description": {
-        "contentHash": "2753fe349ea5",
+      "nav-hegota-description": {
+        "contentHash": "b352ae9bd7ab",
         "anchorHash": "e3b0c44298fc"
       },
-      "network-infrastructure": {
-        "contentHash": "ff99932523e7",
+      "nav-library-label": {
+        "contentHash": "dc20b3d5d2cd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-network-fees-label": {
+        "contentHash": "598ce3ccc02e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-organizations-audiences-label": {
+        "contentHash": "3a50d9a17ea7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-popular-docs-label": {
+        "contentHash": "f352310abb18",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-roadmap-goals-label": {
+        "contentHash": "116cd3982a9b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-roadmap-privacy-goal-label": {
+        "contentHash": "070d39f7bc9e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-rwa-label": {
+        "contentHash": "af4413b56eb5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-upgrades-label": {
+        "contentHash": "e02a5941602a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nav-web3-label": {
+        "contentHash": "1dccee4d2e1e",
         "anchorHash": "e3b0c44298fc"
       },
       "nft-page": {
@@ -1744,8 +1827,16 @@
         "contentHash": "ed077f3d8125",
         "anchorHash": "e3b0c44298fc"
       },
+      "open-access": {
+        "contentHash": "4099a2c228b1",
+        "anchorHash": "e3b0c44298fc"
+      },
       "open-source": {
         "contentHash": "67a0d2e0dab4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "online": {
+        "contentHash": "0d21bd52022c",
         "anchorHash": "e3b0c44298fc"
       },
       "page-actions": {
@@ -1764,22 +1855,12 @@
         "contentHash": "f9a3728f484a",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-languages-want-more-header": {
-        "contentHash": "64e76d18f94f",
+      "page-languages-no-results-header": {
+        "contentHash": "3b5fbf6711d3",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-languages-want-more-paragraph": {
-        "contentHash": "84083a8122df",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "d9299c2797bc",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-last-updated": {
-        "contentHash": "381e0362f381",
+      "page-languages-no-results-description": {
+        "contentHash": "1da8ac6cbcd5",
         "anchorHash": "e3b0c44298fc"
       },
       "page-not-found": {
@@ -1792,10 +1873,6 @@
       },
       "participate": {
         "contentHash": "38301e6935f3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "participate-menu": {
-        "contentHash": "0ff5d9fb49b4",
         "anchorHash": "e3b0c44298fc"
       },
       "payments-page": {
@@ -1812,6 +1889,10 @@
       },
       "prediction-markets": {
         "contentHash": "3b50eae8b6b6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "privacy": {
+        "contentHash": "54a57c3147c4",
         "anchorHash": "e3b0c44298fc"
       },
       "privacy-policy": {
@@ -1840,20 +1921,20 @@
         "contentHash": "ddd82e1196de",
         "anchorHash": "e3b0c44298fc"
       },
+      "courses": {
+        "contentHash": "aaad9d92e6b4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "references": {
+        "contentHash": "69824d3b0e70",
+        "anchorHash": "e3b0c44298fc"
+      },
       "refresh": {
         "contentHash": "b873c33c1c43",
         "anchorHash": "e3b0c44298fc"
       },
-      "regenerative-finance": {
-        "contentHash": "b721844aa315",
-        "anchorHash": "e3b0c44298fc"
-      },
       "research": {
         "contentHash": "979d6300fd98",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "research-menu": {
-        "contentHash": "b5985ec8963a",
         "anchorHash": "e3b0c44298fc"
       },
       "resources": {
@@ -1916,6 +1997,78 @@
         "contentHash": "c5d0453e23e4",
         "anchorHash": "e3b0c44298fc"
       },
+      "shortcut-close-dialog": {
+        "contentHash": "b956204c048c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-course-check-navigate": {
+        "contentHash": "606a6f78bfa1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-course-continue": {
+        "contentHash": "1baa187d4e7c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-course-pick-answer": {
+        "contentHash": "8ca302cda057",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-group-courses": {
+        "contentHash": "aaad9d92e6b4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-group-display": {
+        "contentHash": "34e108c0896d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-group-general": {
+        "contentHash": "c910d474dcd7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-group-navigation": {
+        "contentHash": "3db65f8c2a7d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-group-search": {
+        "contentHash": "49c266baaaa7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-nav-sections": {
+        "contentHash": "5c116068720d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-open-language-picker": {
+        "contentHash": "e9e5157f06f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-open-search": {
+        "contentHash": "50ce48b9c623",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-or": {
+        "contentHash": "7175517a370b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-search-focus-input": {
+        "contentHash": "819e30300dcc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-search-navigate": {
+        "contentHash": "3dc301a4fb9c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-search-select": {
+        "contentHash": "7e4bc474a333",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-show-shortcuts": {
+        "contentHash": "3d0ced5dc621",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shortcut-toggle-theme": {
+        "contentHash": "b16821e584a1",
+        "anchorHash": "e3b0c44298fc"
+      },
       "show-all": {
         "contentHash": "2150d8df37e4",
         "anchorHash": "e3b0c44298fc"
@@ -1926,6 +2079,10 @@
       },
       "show-less": {
         "contentHash": "94ea9b1d33a0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sign-in-with-ethereum": {
+        "contentHash": "3a7181e1083b",
         "anchorHash": "e3b0c44298fc"
       },
       "single-slot-finality": {
@@ -1976,10 +2133,6 @@
         "contentHash": "be91940b79f4",
         "anchorHash": "e3b0c44298fc"
       },
-      "terms-and-conditions": {
-        "contentHash": "173f5f9f26b4",
-        "anchorHash": "e3b0c44298fc"
-      },
       "terms-of-use": {
         "contentHash": "8c45a486e4b1",
         "anchorHash": "e3b0c44298fc"
@@ -2005,7 +2158,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "translation-program": {
-        "contentHash": "87730412fde5",
+        "contentHash": "3169d4c8c227",
         "anchorHash": "e3b0c44298fc"
       },
       "translator": {
@@ -2040,12 +2193,12 @@
         "contentHash": "c36d819e7bc6",
         "anchorHash": "e3b0c44298fc"
       },
-      "use-menu": {
-        "contentHash": "677cb74a3146",
-        "anchorHash": "e3b0c44298fc"
-      },
       "user-experience": {
         "contentHash": "c1729f0791a5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "values": {
+        "contentHash": "53b09e104f60",
         "anchorHash": "e3b0c44298fc"
       },
       "verkle-trees": {
@@ -2065,7 +2218,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "web3": {
-        "contentHash": "43c82fb496b4",
+        "contentHash": "f5d8be05c68e",
         "anchorHash": "e3b0c44298fc"
       },
       "website-last-updated": {
@@ -2086,6 +2239,10 @@
       },
       "what-is-the-ethereum-network": {
         "contentHash": "f914ad8e59c3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "whitepaper": {
+        "contentHash": "fd9e98b6847e",
         "anchorHash": "e3b0c44298fc"
       },
       "withdrawals": {
@@ -2127,15 +2284,22 @@
       "region-sint-eustatius-netherlands": {
         "contentHash": "a01f3e34b65a",
         "anchorHash": "e3b0c44298fc"
+      },
+      "zkevm": {
+        "contentHash": "84685178c6df",
+        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [
-      "about-ethereum-org",
+      "7702",
+      "10years",
+      "about",
       "about-us",
       "account-abstraction",
       "acknowledgements",
       "adding-community-stories",
       "adding-desci-projects",
+      "adding-design-resources",
       "adding-developer-tools",
       "adding-exchanges",
       "adding-glossary-terms",
@@ -2143,22 +2307,37 @@
       "adding-articles",
       "adding-products",
       "adding-reports",
+      "adding-resources",
       "adding-staking-products",
+      "adding-videos",
       "adding-wallets",
-      "agent-tooling",
       "ai-agents",
-      "app-integration",
       "apps",
       "aria-toggle-menu-button",
       "aria-toggle-search-button",
+      "assets",
+      "back-to-developers",
       "beacon-chain",
+      "breadcrumb-2025-leaderboard",
+      "breadcrumb-adding-content-resources",
+      "breadcrumb-adding-quizzes",
+      "breadcrumb-all-apps",
+      "breadcrumb-delegated-staking",
+      "breadcrumb-eip",
+      "breadcrumb-history",
+      "breadcrumb-home-staking",
+      "breadcrumb-resources",
+      "breadcrumb-rwa",
+      "breadcrumb-security-challenges-overview",
+      "breadcrumb-what-is-ether",
+      "breadcrumb-what-is-layer-2",
       "bridges",
       "bug-bounty",
       "build",
-      "build-menu",
-      "business",
       "clear",
       "close",
+      "code-of-conduct",
+      "collectibles",
       "community",
       "community-hub",
       "conferences",
@@ -2166,7 +2345,6 @@
       "contact",
       "content-resources",
       "content-standardization",
-      "contract-tooling",
       "contributing",
       "contributors",
       "contributors-thanks",
@@ -2183,24 +2361,54 @@
       "copy-page-claude-title",
       "copy-page-claude-description",
       "danksharding",
+      "dao",
       "dao-page",
       "dark-mode",
       "dark-mode-aria-label",
       "data-provided-by",
       "application-explorer",
       "decentralized-identity",
-      "decentralized-science",
-      "decentralized-social-networks",
+      "defi",
       "defi-page",
+      "dencun",
       "deposit-contract",
+      "desci",
       "description",
       "design",
       "design-principles",
       "devcon",
       "developers",
       "docs",
+      "docsearch-ask-ai",
+      "docsearch-ask-answer",
+      "docsearch-ask-beta",
+      "docsearch-ask-dismiss",
+      "docsearch-ask-busy",
+      "docsearch-ask-disclaimer",
+      "docsearch-ask-error",
+      "docsearch-ask-error-address",
+      "docsearch-ask-error-empty",
+      "docsearch-ask-error-truncated",
+      "docsearch-ask-english-only",
+      "docsearch-ask-explorer",
+      "docsearch-ask-feedback-no",
+      "docsearch-ask-feedback-prompt",
+      "docsearch-ask-feedback-thanks",
+      "docsearch-ask-feedback-yes",
+      "docsearch-ask-followup-get-eth",
+      "docsearch-ask-followup-layer-2",
+      "docsearch-ask-followup-staking",
+      "docsearch-ask-followup-wallets",
+      "docsearch-ask-placeholder",
+      "docsearch-ask-sources",
+      "docsearch-ask-thinking",
       "docsearch-error-help",
       "docsearch-error-title",
+      "docsearch-explorer-address",
+      "docsearch-explorer-contract",
+      "docsearch-explorer-hash",
+      "docsearch-explorer-name",
+      "docsearch-explorer-transaction",
       "docsearch-no-results-missing",
       "docsearch-no-results-missing-link",
       "docsearch-no-results-suggested-query",
@@ -2217,14 +2425,52 @@
       "docsearch-to-select",
       "documentation",
       "down",
+      "dvt",
       "edit-page",
-      "education-standards",
       "ef-blog",
       "eips",
       "energy-consumption",
       "enterprise",
+      "ethereum-forks",
+      "faq",
+      "foundation",
+      "fusaka",
+      "gaming",
+      "glamsterdam",
+      "glossary",
+      "governance",
+      "hegota",
+      "how-to-id-scam-tokens",
+      "issuance",
+      "leaderboard",
+      "mandate",
+      "maxeb",
+      "misconceptions",
+      "networks",
+      "nft",
+      "organizing",
+      "payments",
+      "pectra",
+      "peerdas",
+      "playbook",
+      "refi",
+      "restaking",
+      "scams",
+      "social-networks",
+      "start",
+      "supply",
+      "translatathon",
+      "translators-guide",
+      "enterprise-l2s",
+      "nav-organizations-enterprise-home-label",
+      "nav-organizations-overview-description",
+      "nav-organizations-privacy-label",
+      "onchain-finance",
+      "organizations",
+      "public-sector",
+      "small-business",
+      "tokenization",
       "use-cases",
-      "enterprise-mainnet",
       "error-page-title",
       "error-page-description",
       "error-page-home-link",
@@ -2239,16 +2485,15 @@
       "ethereum-glossary",
       "ethereum-governance",
       "ethereum-history-founder-and-ownership",
-      "ethereum-logo",
       "ethereum-online",
       "ethereum-roadmap",
       "ethereum-security",
-      "ethereum-privacy",
       "ethereum-vs-bitcoin",
       "ethereum-wallets",
       "ethereum-whitepaper",
       "events",
       "evm",
+      "expand-group",
       "feedback-card-prompt-article",
       "feedback-card-prompt-page",
       "feedback-card-prompt-tutorial",
@@ -2274,6 +2519,7 @@
       "grants",
       "guides",
       "home",
+      "how-to-check-and-remove-eip-7702-delegation",
       "how-to-create-an-ethereum-account",
       "how-to-revoke-token-access",
       "how-to-swap-tokens",
@@ -2281,6 +2527,7 @@
       "how-to-use-a-wallet",
       "image",
       "jobs",
+      "keyboard-shortcuts",
       "language-am",
       "language-be",
       "language-ar",
@@ -2356,7 +2603,6 @@
       "learn",
       "learn-ethereum-development",
       "learn-hub",
-      "learn-menu",
       "learn-more",
       "less",
       "light-mode",
@@ -2369,106 +2615,43 @@
       "menu",
       "merge",
       "more",
-      "nav-about-description",
-      "nav-brand-assets-description",
       "nav-brand-assets-label",
-      "nav-bridges-description",
-      "nav-bug-bounty-description",
       "nav-bug-bounty-label",
       "nav-builder-tools-description",
       "nav-builder-tools-label",
       "nav-builders-home-description",
       "nav-builders-home-label",
-      "nav-business-description",
       "nav-code-of-conduct",
-      "nav-collectibles-description",
       "nav-collectibles-label",
-      "nav-connect-description",
       "nav-connect-label",
-      "nav-context-description",
-      "nav-context-label",
-      "nav-contribute-description",
       "nav-contribute-label",
-      "nav-data-analytics-description",
-      "nav-data-analytics-label",
       "nav-developers-docs",
-      "nav-development-description",
-      "nav-development-label",
-      "nav-devcon-description",
       "nav-devcon-label",
-      "nav-docs-description",
-      "nav-docs-design-description",
       "nav-docs-design-label",
-      "nav-docs-foundation-description",
       "nav-docs-foundation-label",
-      "nav-docs-overview-description",
-      "nav-docs-stack-description",
       "nav-docs-stack-label",
-      "nav-eip-description",
-      "nav-eip-label",
-      "nav-energy-consumption-description",
       "nav-energy-consumption-label",
-      "nav-ercs-description",
       "nav-ercs-label",
       "nav-ethereum-explained-description",
-      "nav-ethereum-explained-label",
-      "nav-ethereum-foundation-description",
       "nav-ethereum-foundation-label",
       "nav-ethereum-networks",
-      "nav-ethereum-vs-bitcoin-description",
-      "nav-ethereum-wallets-description",
       "nav-events-calendar-description",
-      "nav-events-calendar-label",
-      "nav-explore-apps-description",
       "nav-explore-apps-label",
-      "nav-explore-networks-description",
-      "nav-explore-networks-label",
-      "nav-find-l2-description",
-      "nav-find-l2-label",
       "nav-find-wallet-description",
       "nav-find-wallet-label",
-      "nav-founders-description",
-      "nav-gas-fees-description",
-      "nav-gas-fees-label",
-      "nav-get-eth-description",
-      "nav-get-involved-description",
       "nav-get-involved-label",
-      "nav-governance-description",
-      "nav-governance-label",
-      "nav-grants-description",
-      "nav-history-founders-description",
       "nav-history-founders-label",
       "nav-history-label",
-      "nav-how-ethereum-works-description",
       "nav-how-ethereum-works-label",
-      "nav-institution-enterprise-description",
-      "nav-institution-enterprise-label",
-      "nav-iptf-description",
-      "nav-iptf-label",
-      "nav-join-ethereum-org-description",
       "nav-join-ethereum-org-label",
-      "nav-l2-networks-description",
-      "nav-l2-networks-label",
-      "nav-learn-by-coding-description",
+      "nav-courses-description",
+      "nav-courses-label",
       "nav-learn-by-coding-label",
-      "nav-learn-ethereum-development-description",
-      "nav-start-building-description",
       "nav-networks-explore-networks-label",
-      "nav-networks-learn-label",
-      "nav-networks-learn-description",
-      "nav-online-communities-description",
       "nav-online-communities-label",
-      "nav-open-research-description",
       "nav-open-research-label",
-      "nav-overview-description",
       "nav-overview-label",
-      "nav-participate-overview-description",
-      "nav-payments-description",
-      "nav-prediction-markets-description",
       "nav-primary",
-      "nav-quizzes-description",
-      "nav-quizzes-label",
-      "nav-reports-description",
       "nav-reports-label",
       "nav-roadmap-account-abstraction",
       "nav-roadmap-danksharding",
@@ -2477,104 +2660,85 @@
       "nav-roadmap-label",
       "nav-roadmap-options",
       "nav-roadmap-options-alt",
-      "nav-roadmap-overview-description",
       "nav-roadmap-pbs",
-      "nav-roadmap-privacy-description",
-      "nav-roadmap-privacy-label",
       "nav-roadmap-quantum-resistance",
       "nav-roadmap-scaling",
-      "nav-roadmap-scaling-description",
       "nav-roadmap-scaling-label",
       "nav-roadmap-secret-leader-election",
       "nav-roadmap-security",
-      "nav-roadmap-security-description",
       "nav-roadmap-security-label",
       "nav-roadmap-single-slot-finality",
       "nav-roadmap-statelessness",
       "nav-roadmap-user-experience",
-      "nav-roadmap-ux-description",
       "nav-roadmap-ux-label",
       "nav-roadmap-verkle-trees",
       "nav-roadmap-zkevm",
-      "nav-run-a-node-description",
-      "nav-see-all-guides-description",
-      "nav-see-all-guides-label",
-      "nav-see-all-use-cases-description",
-      "nav-see-all-use-cases-label",
-      "nav-security-description",
-      "nav-privacy-description",
-      "nav-smart-contracts-description",
-      "nav-stablecoins-description",
-      "nav-staking-nodes-description",
-      "nav-staking-nodes-label",
       "nav-start-with-ethereum-description",
-      "nav-start-with-ethereum-label",
-      "nav-staying-safe-description",
-      "nav-staying-safe-label",
-      "nav-stake-description",
-      "nav-staking-pool-description",
       "nav-staking-pool-label",
-      "nav-staking-saas-description",
-      "nav-staking-saas-label",
-      "nav-staking-solo-description",
-      "nav-support-description",
-      "nav-staking-solo-label",
-      "nav-stories-description",
       "nav-stories-label",
-      "nav-start-with-crypto-title",
-      "nav-start-with-crypto-description",
-      "nav-translation-program-description",
-      "nav-tutorials-description",
-      "nav-use-cases-description",
-      "nav-use-cases-label",
-      "nav-technical-history-description",
-      "nav-technical-history-label",
-      "nav-trillion-dollar-security-description",
-      "nav-trillion-dollar-security-label",
-      "nav-values-description",
-      "nav-values-label",
-      "nav-videos-description",
-      "nav-videos-label",
-      "nav-what-is-ether-description",
-      "nav-what-is-ethereum-description",
-      "nav-what-is-ethereum-network-description",
-      "nav-what-is-web3-description",
-      "nav-what-is-web3-label",
-      "nav-where-to-start-description",
-      "nav-where-to-start-label",
-      "nav-whitepaper-description",
-      "network-infrastructure",
+      "nav-back",
+      "nav-basics-label",
+      "nav-community-description",
+      "nav-conferences-meetups-label",
+      "nav-docs-erc-20-label",
+      "nav-docs-json-rpc-label",
+      "nav-docs-pos-label",
+      "nav-docs-smart-contracts-label",
+      "nav-docs-standards-label",
+      "nav-dvt-label",
+      "nav-enterprise-use-cases-label",
+      "nav-essentials-label",
+      "nav-ether-label",
+      "nav-ethereum-apps-label",
+      "nav-ethereum-network-label",
+      "nav-eyebrow-calendar",
+      "nav-eyebrow-most-popular",
+      "nav-eyebrow-new",
+      "nav-eyebrow-next-upgrade",
+      "nav-get-a-wallet-label",
+      "nav-glamsterdam-description",
+      "nav-hegota-description",
+      "nav-library-label",
+      "nav-network-fees-label",
+      "nav-organizations-audiences-label",
+      "nav-popular-docs-label",
+      "nav-roadmap-goals-label",
+      "nav-roadmap-privacy-goal-label",
+      "nav-rwa-label",
+      "nav-upgrades-label",
+      "nav-web3-label",
       "nft-page",
       "nfts",
       "no",
       "on-this-page",
       "onchain-gaming",
       "open",
+      "open-access",
       "open-source",
+      "online",
       "page-actions",
       "page-languages-filter-label",
       "page-languages-filter-placeholder",
       "page-languages-learn-more",
-      "page-languages-want-more-header",
-      "page-languages-want-more-paragraph",
-      "page-last-updated",
+      "page-languages-no-results-header",
+      "page-languages-no-results-description",
       "page-not-found",
       "page-not-found-description",
       "participate",
-      "participate-menu",
       "payments-page",
       "pbs",
       "pools",
       "prediction-markets",
+      "privacy",
       "privacy-policy",
       "product-disclaimer",
       "quantum-resistance",
       "quizzes",
       "quizzes-title",
+      "courses",
+      "references",
       "refresh",
-      "regenerative-finance",
       "research",
-      "research-menu",
       "resources",
       "return-home",
       "roadmap",
@@ -2590,9 +2754,28 @@
       "security-testing",
       "see-contributors",
       "start-building",
+      "shortcut-close-dialog",
+      "shortcut-course-check-navigate",
+      "shortcut-course-continue",
+      "shortcut-course-pick-answer",
+      "shortcut-group-courses",
+      "shortcut-group-display",
+      "shortcut-group-general",
+      "shortcut-group-navigation",
+      "shortcut-group-search",
+      "shortcut-nav-sections",
+      "shortcut-open-language-picker",
+      "shortcut-open-search",
+      "shortcut-or",
+      "shortcut-search-focus-input",
+      "shortcut-search-navigate",
+      "shortcut-search-select",
+      "shortcut-show-shortcuts",
+      "shortcut-toggle-theme",
       "show-all",
       "show-more",
       "show-less",
+      "sign-in-with-ethereum",
       "single-slot-finality",
       "site-description",
       "skip-to-main-content",
@@ -2605,7 +2788,6 @@
       "stories",
       "style-guide",
       "support",
-      "terms-and-conditions",
       "terms-of-use",
       "tools",
       "transactions",
@@ -2621,8 +2803,8 @@
       "tutorials",
       "up",
       "use",
-      "use-menu",
       "user-experience",
+      "values",
       "verkle-trees",
       "videos",
       "wallets",
@@ -2633,6 +2815,7 @@
       "what-is-ether",
       "what-is-ethereum",
       "what-is-the-ethereum-network",
+      "whitepaper",
       "withdrawals",
       "wrapped-eth",
       "yes",
@@ -2642,8 +2825,9 @@
       "region-wake-island-usa",
       "region-bonaire-netherlands",
       "region-saba-netherlands",
-      "region-sint-eustatius-netherlands"
+      "region-sint-eustatius-netherlands",
+      "zkevm"
     ]
   },
-  "sourceCommitSha": "1988a451065e8d91e60a09d73935256ab102a52c"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

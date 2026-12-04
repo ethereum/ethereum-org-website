@@ -1,6 +1,6 @@
 ---
 title: "Zdecentralizowane sieci społecznościowe"
-description: "Przegląd zdecentralizowanych sieci społecznościowych na Ethereum"
+description: "Czym są zdecentralizowane sieci społecznościowe? Dowiedz się, jak aplikacje społecznościowe oparte na Ethereum pozwalają Ci zachować własność nad swoją tożsamością, treściami i odbiorcami, zamiast oddawać ją platformie."
 lang: pl
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Użytkownicy używają natywnego tokena [ERC-20](/glossary/#erc-20) platformy, $
 
 ### Farcaster {#farcaster}
 
-[Farcaster](https://farcaster.xyz/) to „wystarczająco zdecentralizowana” sieć społecznościowa podobna do X i Reddit, która pozwala użytkownikom udostępniać i odkrywać „casty”. Jest zbudowana na sieci warstwy 2 (L2) Optimism, aby utrzymać stosunkowo niskie koszty transakcji.
+[Farcaster](https://farcaster.xyz/) to „wystarczająco zdecentralizowana” sieć społecznościowa podobna do X i Reddita, która pozwala użytkownikom udostępniać i odkrywać „casty”. Została zbudowana na sieci L2 Optimism, aby transakcje były stosunkowo tanie.
 
 ## Korzystaj ze zdecentralizowanych sieci społecznościowych {#use-decentralized-social-networks}
 
