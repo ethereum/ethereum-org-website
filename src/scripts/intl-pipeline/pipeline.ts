@@ -1620,6 +1620,17 @@ function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
 
 const unitKey = (unit: string[]) => unit.join("\n")
 
+const FENCE_LINE_RE = /^\s*(```|~~~)/
+const MARKER_RE = /^\s*(?:[-*+]|\d+[.)])\s+/
+
+/** A restored list item takes the merge's marker and indent, so `*` among `-` doesn't split the list. */
+function withMarker(unit: string[], freshFirst: string): string[] {
+  const fresh = freshFirst.match(MARKER_RE)?.[0]
+  const old = unit[0].match(MARKER_RE)?.[0]
+  if (!fresh || !old || fresh === old) return unit
+  return [fresh + unit[0].slice(old.length), ...unit.slice(1)]
+}
+
 /** A unit's words, without link targets, tags or code: URLs would make unrelated paragraphs look alike. */
 const proseWords = (unit: string[]) =>
   unitKey(unit)
@@ -1666,6 +1677,13 @@ function restoreUnits(
     fingerprint: blockFingerprint(c),
   }))
   for (const [i, j] of pairs) {
+    // In code, a line the merge kept as English is code: the locale must match
+    // it, or a stale call the merge corrected would come back
+    if (
+      b[j].some((l) => FENCE_LINE_RE.test(l)) &&
+      cur[j].some((l, k) => l === b[j][k] && loc[i][k] !== l)
+    )
+      continue
     // A model can swap near-twin paragraphs (`on mainnet` / `on testnet`) and
     // no check on the translations can tell; keep the fresh output for those.
     // Twins that differ in links or code are caught by the fingerprint check.
@@ -1702,7 +1720,7 @@ function restoreUnits(
     )
       continue
     const [s, e] = curRanges[j]
-    out.splice(s, e - s, ...loc[i])
+    out.splice(s, e - s, ...withMarker(loc[i], cur[j][0]))
   }
 }
 

@@ -285,6 +285,32 @@ test.describe("paragraphs English left unchanged", () => {
     )
   })
 
+  test("a fence the merge corrected is not put back stale", () => {
+    const fence = (call: string) =>
+      `\`\`\`js\nprovider.${call}(event, callback)\n\`\`\``
+    const a = `## S {#s}\n\nRemove the listener like this:\n\n${fence("removeListener")}\n\nOld note.\n`
+    const b = a.replace("Old note.", "New note.")
+    const loc = `## S {#s}\n\nEntferne den Listener so:\n\n${fence("addListener")}\n\nAlte Notiz.\n`
+    const m = `## S {#s}\n\nEntferne den Listener so:\n\n${fence("removeListener")}\n\nNeue Notiz.\n`
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toContain("removeListener")
+  })
+
+  test("a restored list item takes the merge's list marker", () => {
+    const a =
+      "## S {#s}\n\n- **Live**: the wallet is live and used by real people today.\n- **Fees**: the wallet supports EIP-1559 transactions.\n- **Team**: an active team maintains the wallet.\n"
+    const b = a.replace(
+      "supports EIP-1559 transactions.",
+      "lets users set fee market fields on Mainnet."
+    )
+    const loc =
+      "## S {#s}\n\n* **Live**: Die Wallet ist live und wird heute von echten Menschen genutzt.\n* **Gebühren**: Die Wallet unterstützt EIP-1559-Transaktionen.\n* **Team**: Ein aktives Team pflegt die Wallet.\n"
+    const m =
+      "## S {#s}\n\n- **Live**: Die Wallet ist live und wird heute von realen Menschen genutzt.\n- **Gebühren**: Die Wallet lässt Nutzer Gebührenmarkt-Felder im Mainnet setzen.\n- **Team**: Ein aktives Team betreut die Wallet.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toBe(
+      "## S {#s}\n\n- **Live**: Die Wallet ist live und wird heute von echten Menschen genutzt.\n- **Gebühren**: Die Wallet lässt Nutzer Gebührenmarkt-Felder im Mainnet setzen.\n- **Team**: Ein aktives Team pflegt die Wallet.\n"
+    )
+  })
+
   test("an unrelated paragraph beside a changed one is still restored", () => {
     const a =
       "## S {#s}\n\nValidators propose blocks and attest to the blocks of others.\n\nThe deposit contract holds the staked ether on mainnet.\n"
