@@ -108,6 +108,7 @@ import {
   findStructuralRegressions,
   getLlmSectionIds,
   pipeline,
+  restoreKeptBlocks,
 } from "./pipeline"
 
 // ---------------------------------------------------------------------------
@@ -305,7 +306,8 @@ async function buildGeminiTranslator(
   fileType: "markdown" | "json",
   filePath: string,
   locale: string,
-  sectionIds: string[]
+  sectionIds: string[],
+  englishAContent: string
 ): Promise<{
   translator: LlmTranslator
   tokens: { input: number; output: number }
@@ -342,6 +344,7 @@ async function buildGeminiTranslator(
     localeContent,
     sectionIds,
     glossaryTerms,
+    englishAContent,
   })
 
   if (!planned) {
@@ -361,6 +364,7 @@ async function buildGeminiTranslator(
     codeLoss,
     inlineCode,
     images,
+    keptBlocks,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -482,13 +486,13 @@ async function buildGeminiTranslator(
         inlineCode.get(sectionId),
         images.get(sectionId)
       )
+      const label = `${filePath} (${locale}) section "${sectionId}"`
       const blocks = codeBlocks.get(sectionId)
-      if (!blocks || blocks.length === 0) return prose
-      return restoreCodeBlocksStrict(
-        prose,
-        blocks,
-        `${filePath} (${locale}) section "${sectionId}"`
-      )
+      const withCode =
+        blocks && blocks.length > 0
+          ? restoreCodeBlocksStrict(prose, blocks, label)
+          : prose
+      return restoreKeptBlocks(withCode, keptBlocks.get(sectionId) ?? [], label)
     },
     tokens: { input: totalInput, output: totalOutput },
   }
@@ -767,7 +771,8 @@ async function runIncremental(
       file.type,
       file.path,
       locale,
-      llmSectionIds
+      llmSectionIds,
+      englishA
     )
     translator = geminiResult.translator
     tokens = geminiResult.tokens
