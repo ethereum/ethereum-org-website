@@ -6,6 +6,9 @@ on:
       - master
     paths:
       - "src/data-layer/**"
+      # Bundled into the image-mirroring task
+      - "src/data/community-meetups.json"
+      - "src/data/events/**"
       - "trigger.config.ts"
       - "package.json"
 

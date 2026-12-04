@@ -21,7 +21,7 @@ import TabNav from "@/components/ui/TabNav"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
-import { formatDateRange } from "@/lib/utils/date"
+import { formatEventDate } from "@/lib/utils/date"
 
 import { TAG_STATUS_MAPPING } from "../utils"
 
@@ -152,7 +152,7 @@ export default function ContinentTabs({
               >
                 {/* Date */}
                 <div className="max-lg:-mb-2">
-                  {formatDateRange(event.startTime, event.endTime, locale)}
+                  {formatEventDate(event, locale)}
                 </div>
 
                 {/* Logo + Title + Location */}

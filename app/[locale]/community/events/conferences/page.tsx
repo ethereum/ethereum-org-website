@@ -13,12 +13,12 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocaleYear } from "@/lib/utils/date"
+import { mapEventTranslations } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 
 import ContinentTabs from "../_components/continent-tabs"
 import EventCard from "../_components/event-card"
 import OrganizerCTA from "../_components/organizer-cta"
-import { mapEventTranslations } from "../utils"
 
 import PageJsonLD from "./page-jsonld"
 
