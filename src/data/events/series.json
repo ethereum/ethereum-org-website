@@ -224,7 +224,7 @@
     "link": "https://ethereumzuri.ch/",
     "type": "conference",
     "country": "CH",
-    "aliases": ["Ethereum Zurich", "ETHZurich"]
+    "aliases": ["Ethereum Zurich"]
   },
   {
     "id": "ethfloripa",
@@ -245,7 +245,7 @@
   {
     "id": "ethglobal-cannes",
     "name": "ETHGlobal Cannes",
-    "link": "https://ethglobal.com/events/cannes2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "FR",
     "aliases": ["ETH Global Cannes"]
@@ -253,7 +253,7 @@
   {
     "id": "ethglobal-lisbon",
     "name": "ETHGlobal Lisbon",
-    "link": "https://ethglobal.com/events/lisbon2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "PT",
     "aliases": ["ETH Global Lisbon"]
@@ -261,7 +261,7 @@
   {
     "id": "ethglobal-london",
     "name": "ETHGlobal London",
-    "link": "https://ethglobal.com/events/london2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "GB",
     "aliases": ["ETHGlobal London Hackathon", "ETHLondonUK"]
@@ -269,7 +269,7 @@
   {
     "id": "ethglobal-new-york",
     "name": "ETHGlobal New York",
-    "link": "https://ethglobal.com/events/newyork2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "US",
     "aliases": ["ETH Global NYC", "ETHNewYork"]
@@ -277,7 +277,7 @@
   {
     "id": "ethglobal-paris",
     "name": "ETHGlobal Paris",
-    "link": "https://ethglobal.com/events/paris2023",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "FR",
     "aliases": ["ETHParis"]
@@ -285,7 +285,7 @@
   {
     "id": "ethglobal-san-francisco",
     "name": "ETHGlobal San Francisco",
-    "link": "https://ethglobal.com/events/sanfrancisco2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "US",
     "aliases": ["ETHSanFrancisco", "ETHGlobal SF"]
@@ -293,7 +293,7 @@
   {
     "id": "ethglobal-singapore",
     "name": "ETHGlobal Singapore",
-    "link": "https://ethglobal.com/events/singapore2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "SG",
     "aliases": ["ETHSingapore"]
@@ -301,7 +301,7 @@
   {
     "id": "ethglobal-tokyo",
     "name": "ETHGlobal Tokyo",
-    "link": "https://ethglobal.com/events/tokyo2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "JP",
     "aliases": ["ETH Global Tokyo"]
@@ -309,7 +309,7 @@
   {
     "id": "ethglobal-waterloo",
     "name": "ETHGlobal Waterloo",
-    "link": "https://ethglobal.com/events/waterloo2023",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "country": "CA",
     "aliases": ["ETHWaterloo"]
@@ -372,7 +372,7 @@
   {
     "id": "ethonline",
     "name": "ETHOnline",
-    "link": "https://ethglobal.com/events/ethonline2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "aliases": ["ETH Online", "ETHGlobal ETHOnline"]
   },
@@ -483,14 +483,14 @@
   {
     "id": "hackfs",
     "name": "HackFS",
-    "link": "https://ethglobal.com/events/hackfs2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "aliases": ["Hack FS", "ETHGlobal HackFS"]
   },
   {
     "id": "hackmoney",
     "name": "HackMoney",
-    "link": "https://ethglobal.com/events/hackmoney2026",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "aliases": ["Hack Money", "ETHGlobal HackMoney"]
   },
@@ -505,7 +505,7 @@
   {
     "id": "pragma-cannes",
     "name": "Pragma Cannes",
-    "link": "https://ethglobal.com/events/pragma-cannes2027",
+    "link": "https://ethglobal.com/events",
     "type": "conference",
     "country": "FR",
     "aliases": ["ETHGlobal Pragma Cannes"]
@@ -513,7 +513,7 @@
   {
     "id": "pragma-denver",
     "name": "Pragma Denver",
-    "link": "https://ethglobal.com/events/pragma-denver2025",
+    "link": "https://ethglobal.com/events",
     "type": "conference",
     "country": "US",
     "aliases": ["ETHGlobal Pragma Denver"]
@@ -521,7 +521,7 @@
   {
     "id": "pragma-lisbon",
     "name": "Pragma Lisbon",
-    "link": "https://ethglobal.com/events/pragma-lisbon2027",
+    "link": "https://ethglobal.com/events",
     "type": "conference",
     "country": "PT",
     "aliases": ["ETHGlobal Pragma Lisbon"]
@@ -529,7 +529,7 @@
   {
     "id": "pragma-tokyo",
     "name": "Pragma Tokyo",
-    "link": "https://ethglobal.com/events/pragma-tokyo2027",
+    "link": "https://ethglobal.com/events",
     "type": "conference",
     "country": "JP",
     "aliases": ["ETHGlobal Pragma Tokyo"]
@@ -545,14 +545,14 @@
   {
     "id": "scaling-ethereum",
     "name": "Scaling Ethereum",
-    "link": "https://ethglobal.com/events/scaling2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "aliases": ["ETHGlobal Scaling Ethereum"]
   },
   {
     "id": "superhack",
     "name": "Superhack",
-    "link": "https://ethglobal.com/events/superhack2024",
+    "link": "https://ethglobal.com/events",
     "type": "hackathon",
     "aliases": ["Super Hack", "ETHGlobal Superhack"]
   },

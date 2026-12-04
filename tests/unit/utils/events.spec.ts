@@ -267,6 +267,44 @@ test.describe("mergeEvents", () => {
     ).toEqual(["ETH北京"])
   })
 
+  test("series names match whole words only", () => {
+    const devcon: EventSeries[] = [
+      {
+        id: "devcon",
+        name: "Devcon",
+        link: "https://devcon.org/",
+        type: "conference",
+      },
+    ]
+    const devconIX = edition({
+      series: "devcon",
+      title: "Devcon IX",
+      link: "https://devcon.org/lisbon/",
+      country: "PT",
+      city: "Lisbon",
+      startDate: "2027-10-12",
+      endDate: "2027-10-14",
+    })
+    const feed = [
+      feedEvent({
+        title: "Devconnect 2027",
+        link: "https://devconnect.org/",
+        startTime: "2027-11-17T00:00:00+00:00",
+        endTime: "2027-11-22T00:00:00+00:00",
+      }),
+      feedEvent({
+        title: "Devcon 9",
+        link: "https://lu.ma/devcon9",
+        startTime: "2027-10-01T00:00:00+00:00",
+        endTime: "2027-10-03T00:00:00+00:00",
+      }),
+    ]
+    const titles = mergeEvents(feed, [devconIX], devcon, {}, NOW).map(
+      (e) => e.title
+    )
+    expect(titles).toEqual(["Devcon IX", "Devconnect 2027"])
+  })
+
   test("drops feed events with unrenderable dates", () => {
     const feed = [feedEvent({ endTime: "invalid" })]
     expect(mergeEvents(feed, [], [], {}, NOW)).toHaveLength(0)

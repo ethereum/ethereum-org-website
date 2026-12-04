@@ -16,7 +16,7 @@ Images are `https` URLs. The `fetch-meetup-images` task mirrors them to S3 after
 
 ## Merging with the feed
 
-A feed event and a curated edition are the same event when their dates overlap and they share a site (same host, and the same page unless one links the site root), a normalized title, or a series name or alias that the feed title starts with (same type only, so side events stay separate). A feed event with stale dates is paired by series name or identical URL within the same year and type, but only when neither side has another candidate. Curated values win field by field; the feed fills fields the edition leaves empty (usually images and social links), and keeps its "City, Country" when the edition gives only a country. `status: "cancelled"` or `"hidden"` removes the edition and its feed match.
+A feed event and a curated edition are the same event when their dates overlap and they share a site (same host, and the same page unless one links the site root), a normalized title, or a series name or alias the feed title starts with as whole words (same type only, so side events stay separate). A feed event with stale dates is paired by series name or identical URL within the same year and type, but only when neither side has another candidate. Curated values win field by field; the feed fills fields the edition leaves empty (usually images and social links), and keeps its "City, Country" when the edition gives only a country. `status: "cancelled"` or `"hidden"` removes the edition and its feed match.
 
 ## Validation
 
