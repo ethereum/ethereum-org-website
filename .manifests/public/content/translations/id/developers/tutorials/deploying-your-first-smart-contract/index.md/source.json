@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/deploying-your-first-smart-contract/index.md",
   "generatedAt": "2026-12-01T04:33:45.734Z",
-  "rootHash": "8819706b8efc",
+  "rootHash": "90a7121e776d",
   "tree": {
-    "contentHash": "e2f391d32f26",
-    "anchorHash": "8e37c2736a08",
+    "contentHash": "ca855fff6d46",
+    "anchorHash": "7a99ec2f76ad",
     "children": {
       "frontmatter:title": {
         "contentHash": "297498d17581",
@@ -52,8 +52,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0d8f2ca508b8"
+        "contentHash": "0d8f2ca508b8",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

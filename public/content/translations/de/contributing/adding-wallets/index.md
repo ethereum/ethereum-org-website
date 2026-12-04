@@ -23,7 +23,7 @@ Wallets verändern sich in Ethereum rasant. Wir haben versucht, einen fairen Rah
 - **Von einem aktiven Team betreut** – dies hilft, die Qualität sicherzustellen und dass ein Benutzer Unterstützung bei seinen Anfragen erhält.
 - **Ehrliche und genaue Informationen für die Auflistung** – es wird erwartet, dass alle vorgeschlagenen Auflistungen von Projekten mit ehrlichen und genauen Informationen versehen sind. Produkte, die Informationen fälschen, wie z. B. die Angabe, dass dein Produkt „Open Source“ ist, wenn dies nicht der Fall ist, werden entfernt.
 - **Ansprechpartner** – Ein Ansprechpartner für die Wallet wird uns sehr helfen, genaue Informationen zu erhalten, wenn Änderungen vorgenommen werden. Dies hält die Aktualisierung von ethereum.org bei der zukünftigen Informationsbeschaffung überschaubar.
-- **EIP-1559 (Typ 2) Transaktionen** – deine Wallet muss EIP-1559 (Typ 2) Transaktionen für Transaktionen im Mainnet von Ethereum unterstützen.
+- **Unterstützt den aktuellen Gebührenmarkt von Ethereum** – deine Wallet muss dynamische Transaktionsgebühren für die Konto- und Transaktionsmechanismen unterstützen, die sie im Ethereum Mainnet verwendet, und darf sich nicht ausschließlich auf veraltete `gasPrice`-Transaktionen verlassen. Dies kann durch EIP-1559-Transaktionen, EIP-7702 oder ERC-4337-Kontoabstraktion erfüllt werden.
 - **Gute Benutzererfahrung** – Obwohl UX subjektiv ist, behalten wir uns das Recht vor, die Wallet abzulehnen, wenn mehrere Kernteammitglieder das Produkt testen und es als schwierig zu bedienen empfinden. Stattdessen werden wir nützliche Verbesserungsvorschläge machen. Dies geschieht zum Schutz unserer Benutzerbasis, die hauptsächlich aus Anfängern besteht.
 - **Fokus auf Ethereum** – Eine Wallet muss in erster Linie eine auf Ethereum ausgerichtete Erfahrung bieten. Das bedeutet, dass Ethereum (oder ein beliebiges Layer 2 (L2)) als Standard-Netzwerk festgelegt ist, ERC-Assets ordnungsgemäß unterstützt werden und die Funktionen auf das Ethereum-Ökosystem abgestimmt sind. Wallets, die in der Benutzeroberfläche alternative Layer 1 priorisieren, werden nicht aufgelistet. 
 
@@ -46,7 +46,7 @@ Wallets verändern sich in Ethereum rasant. Wir haben versucht, einen fairen Rah
 - **Tausch** – Benutzer können Token über die Wallet tauschen.
 - **Multichain-Netzwerke** – deine Wallet unterstützt standardmäßig den Zugriff der Benutzer auf mehrere Blockchain-Netzwerke.
 - **Layer-2-Netzwerke** – deine Wallet unterstützt standardmäßig den Zugriff der Benutzer auf Layer-2-Netzwerke.
-- **Anpassbare Gasgebühren** – deine Wallet ermöglicht es Benutzern, ihre Gasgebühren für Transaktionen anzupassen (Grundgebühr, Prioritätsgebühr, Maximalgebühr).
+- **Anpassbare Gasgebühren** – deine Wallet ermöglicht es Benutzern, ihre Transaktionsgebühren oder Priorität anzupassen.
 - **ENS-Unterstützung** – deine Wallet ermöglicht es Benutzern, Transaktionen an ENS-Namen zu senden.
 - **ERC-20-Unterstützung** – deine Wallet ermöglicht es Benutzern, ERC-20-Token-Verträge zu importieren, oder fragt ERC-20-Token automatisch ab und zeigt sie an.
 - **Krypto kaufen** – deine Wallet unterstützt Benutzer beim direkten Kauf und Onboarding in Krypto.
@@ -70,6 +70,8 @@ Aufgrund der dynamischen Natur von Ethereum kommen und gehen Teams und Produkte,
 
 - sicherzustellen, dass alle aufgelisteten Wallets und Dapps weiterhin unsere Kriterien erfüllen
 - zu überprüfen, ob keine Produkte vorgeschlagen wurden, die mehr unserer Kriterien erfüllen als die derzeit aufgelisteten
+
+Einige Wallet-Attribute, wie z. B. die Unterstützung von ERC-5792, werden von [Walletbeat](https://github.com/walletbeat/walletbeat) übernommen, wo die Wallet bewertet wird. Wenn einer dieser Werte falsch ist, reiche bitte eine Korrektur bei Walletbeat ein; wir synchronisieren unsere Daten regelmäßig damit. Wallets, die von Walletbeat nicht abgedeckt werden, werden durch die reguläre 6-monatige Wiedereinreichung aktualisiert.
 
 ethereum.org wird von der Open-Source-Community gepflegt und wir verlassen uns auf die Community, um dies auf dem neuesten Stand zu halten. Wenn dir Informationen zu aufgelisteten Wallets auffallen, die aktualisiert werden müssen, [erstelle bitte ein Issue](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) oder einen [Pull Request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/monitoring-geth-with-influxdb-and-grafana/index.md",
   "generatedAt": "2026-11-28T07:26:43.259Z",
-  "rootHash": "6e1b4b93c1fd",
+  "rootHash": "2ab5d20d9e46",
   "tree": {
-    "contentHash": "99c3687f43b8",
-    "anchorHash": "5f5514f5ba11",
+    "contentHash": "dc0255fd9cf3",
+    "anchorHash": "12021182b6cb",
     "children": {
       "frontmatter:title": {
         "contentHash": "eefa03ddfa88",
@@ -42,8 +42,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2d5191117d3d"
+        "contentHash": "2d5191117d3d",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

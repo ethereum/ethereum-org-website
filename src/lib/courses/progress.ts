@@ -4,7 +4,7 @@
  * browser and the server so both merge the same way.
  */
 
-import { XP_EXAM_PASS, XP_LESSON } from "./rules"
+import { lessonXp, XP_EXAM_PASS } from "./rules"
 import {
   type AccountStreak,
   mergeStreakDays,
@@ -109,8 +109,8 @@ export const mergeProgress = <T extends ProgressState>(
   }
 
   let xp = high.xp
-  for (const key of Object.keys(low.lessons))
-    if (!high.lessons[key]) xp += XP_LESSON
+  for (const [key, { accuracy }] of Object.entries(low.lessons))
+    if (!high.lessons[key]) xp += lessonXp(true, accuracy)
   for (const [courseId, { passedAt }] of Object.entries(low.exams ?? {}))
     if (passedAt && !high.exams?.[courseId]?.passedAt) xp += XP_EXAM_PASS
 

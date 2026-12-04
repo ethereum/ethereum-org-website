@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Mantenida activamente, con soporte disponible para los usuarios.",
   "page-find-wallet-methodology-criterion-honest-info": "Proporciona información de listado honesta y precisa. Los productos que falsifican detalles son eliminados.",
   "page-find-wallet-methodology-criterion-contact": "Tiene un punto de contacto designado para que podamos verificar la información cuando cambie.",
-  "page-find-wallet-methodology-criterion-eip1559": "Admite transacciones EIP-1559 (tipo 2) en la red principal de Ethereum.",
+  "page-find-wallet-methodology-criterion-eip1559": "Admite el mercado de tarifas actual de Ethereum en la Red principal (EIP-1559, EIP-7702 o ERC-4337), no solo las transacciones heredadas de precio del gas.",
   "page-find-wallet-methodology-criterion-ux": "Ofrece una experiencia de usuario revisable. Si nuestro equipo encuentra que un producto es difícil de usar, podemos solicitar mejoras antes de listarlo.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "Está enfocada en Ethereum, con Ethereum o una capa 2 configurada como la red predeterminada.",
   "page-find-wallet-methodology-verification": "Los listados no son estáticos. Se requiere que los proveedores de billeteras vuelvan a enviar la información cada seis meses. Si un equipo no responde, eliminamos la billetera. Esto mantiene el directorio preciso a medida que los productos evolucionan.",

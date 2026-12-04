@@ -32,6 +32,8 @@ Dengan The Graph, pengembang dapat memperoleh manfaat dari:
 - Kueri GraphQL: Menyediakan antarmuka GraphQL yang kuat untuk meminta data yang diindeks, membuat pengambilan data menjadi sangat sederhana
 - Kustomisasi: Tentukan logika Anda sendiri untuk mengubah & menyimpan data rantai blok, dan gunakan kembali subgraf yang diterbitkan oleh pengembang lain di Jaringan The Graph
 
+The Graph juga mendukung [Substreams](https://docs.substreams.dev/), yang mengalirkan blok penuh dari [Firehose](https://firehose.streamingfast.io/) dan mengindeksnya dengan modul Rust paralel. Titik akhir yang di-host tersedia dari [StreamingFast](https://streamingfast.io/) dan [Pinax](https://pinax.network/).
+
 Ikuti panduan [mulai cepat](https://thegraph.com/docs/en/quick-start/) ini untuk membuat, menyebarkan, dan meminta subgraf dalam waktu 5 menit.
 
 ## Keragaman klien {#client-diversity}

@@ -1390,11 +1390,12 @@ export function pipeline(
   if (format === "json") {
     return pipelineJson(englishA, englishB, localeA, config, llm)
   }
-  return restoreUnchangedHeadings(
+  const merged = pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  return restoreUnchangedBlocks(
     englishA,
     englishB,
     localeA,
-    pipelineMarkdown(englishA, englishB, localeA, config, llm)
+    restoreUnchangedHeadings(englishA, englishB, localeA, merged)
   )
 }
 
@@ -1446,4 +1447,314 @@ export function restoreUnchangedHeadings(
     lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
   }
   return lines.join("\n")
+}
+
+/** Body line ranges (heading excluded) by section id; ids that repeat are left out. */
+function sectionBodies(text: string): Map<string, [number, number]> {
+  const lines = text.split("\n")
+  const out = new Map<string, [number, number]>()
+  const seen = new Set<string>()
+  let startLine = 0
+  if (lines[0]?.trim() === "---") {
+    const close = lines.findIndex((l, i) => i > 0 && l.trim() === "---")
+    startLine = close === -1 ? 0 : close + 1
+  }
+  const headings = scanHeadings(text).filter(
+    (h) => h.lineIdx >= startLine && startsSection(lines[h.lineIdx])
+  )
+  out.set(PREAMBLE_ID, [startLine, headings[0]?.lineIdx ?? lines.length])
+  headings.forEach((h, i) => {
+    if (!h.id) return
+    if (seen.has(h.id)) out.delete(h.id)
+    else
+      out.set(h.id, [h.lineIdx + 1, headings[i + 1]?.lineIdx ?? lines.length])
+    seen.add(h.id)
+  })
+  return out
+}
+
+/** Blank-line-separated blocks of `lines[start, end)` as line ranges, fence-aware. */
+function blockRanges(
+  lines: string[],
+  start: number,
+  end: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  let open = -1
+  let inFence = false
+  for (let i = start; i < end; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) inFence = !inFence
+    if (!inFence && lines[i].trim() === "") {
+      if (open !== -1) out.push([open, i])
+      open = -1
+    } else if (open === -1) open = i
+  }
+  if (open !== -1) out.push([open, end])
+  return out
+}
+
+// Inline HTML opening a paragraph (the RTL sanitizer's `<span dir="ltr">5</span>`) is still text
+const INLINE_TAG_RE =
+  /^<(?:span|a|b|i|em|strong|code|bdi|bdo|abbr|sub|sup|kbd|mark|small)\b/
+
+const LIST_ITEM_RE = /^\s*([-*+]|\d+[.)])\s/
+
+/** Kind, line count and list-item count: what a faithful translation keeps. */
+function blockShape(block: string[]): string {
+  const first = block[0].trimStart()
+  const kind = /^(```|~~~)/.test(first)
+    ? "fence"
+    : /^#{1,6}\s/.test(first)
+      ? "heading"
+      : LIST_ITEM_RE.test(first)
+        ? "list"
+        : first.startsWith(">")
+          ? "quote"
+          : first.startsWith("|")
+            ? "table"
+            : first.startsWith("<") && !INLINE_TAG_RE.test(first)
+              ? `tag${first.match(/^<\/?([\w.]*)/)?.[1] ?? ""}`
+              : first.startsWith("![")
+                ? "image"
+                : "text"
+  const items = block.filter((l) => LIST_ITEM_RE.test(l)).length
+  return `${kind}:${block.length}:${items}`
+}
+
+/** Link targets and code spans: what a translation of a block carries over verbatim. */
+function blockFingerprint(block: string[]): string {
+  const text = block.join("\n")
+  const urls = [...text.matchAll(/\]\(([^)\s]+)|href="([^"]+)"/g)].map(
+    (m) => m[1] ?? m[2]
+  )
+  const code = text.match(/`[^`\n]+`/g) ?? []
+  return [...urls, ...code].join("\0")
+}
+
+/**
+ * Locale-to-English length ratios of a section's longer prose blocks agree
+ * within 2x when the blocks really pair up; a paragraph merged in one place and
+ * split in another keeps every shape but breaks the ratio.
+ */
+function ratiosAgree(english: string[][], locale: string[][]): boolean {
+  const ratios = english
+    .map((b, i) => [b.join("\n").length, locale[i].join("\n").length])
+    .filter(([en]) => en >= 60)
+    .map(([en, loc]) => loc / en)
+  if (ratios.length < 2) return true
+  const median = [...ratios].sort((x, y) => x - y)[ratios.length >> 1]
+  return ratios.every((r) => r >= median / 2 && r <= median * 2)
+}
+
+function bigrams(text: string): Map<string, number> {
+  const t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
+  const out = new Map<string, number>()
+  for (let i = 0; i + 1 < t.length; i++) {
+    const g = t.slice(i, i + 2)
+    out.set(g, (out.get(g) ?? 0) + 1)
+  }
+  return out
+}
+
+/** Dice coefficient over character bigrams; script-agnostic, so CJK works too. */
+function similarity(a: string, b: string): number {
+  const [x, y] = [bigrams(a), bigrams(b)]
+  let shared = 0
+  let total = 0
+  for (const [g, n] of x) {
+    shared += Math.min(n, y.get(g) ?? 0)
+    total += n
+  }
+  for (const n of y.values()) total += n
+  return total ? (2 * shared) / total : 1
+}
+
+// Zero code points of the native digit sets our locales use
+const DIGIT_ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xc66, 0xff10]
+
+/** Standalone numbers in order, native digits read as ASCII; `L2`, `web3` are names. */
+function numbers(text: string): string {
+  const ascii = text.replace(/\p{Nd}/gu, (d) => {
+    const cp = d.codePointAt(0) ?? 0
+    const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
+    return zero === undefined ? d : String(cp - zero)
+  })
+  return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
+}
+
+/** Index of the candidate most similar to `text`; ties go to the first. */
+function closest(text: string, candidates: string[]): number {
+  let best = -1
+  let bestScore = -1
+  candidates.forEach((c, k) => {
+    const score = similarity(text, c)
+    if (score > bestScore) [best, bestScore] = [k, score]
+  })
+  return best
+}
+
+/** Index pairs of equal items in a longest common subsequence. */
+function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
+  const dp = Array.from({ length: a.length + 1 }, () =>
+    new Array<number>(b.length + 1).fill(0)
+  )
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] =
+        a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1])
+  const pairs: Array<[number, number]> = []
+  let i = 0
+  let j = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      pairs.push([i, j])
+      i++
+      j++
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++
+    else j++
+  }
+  return pairs
+}
+
+const unitKey = (unit: string[]) => unit.join("\n")
+
+/**
+ * Put back each locale unit (block or list item) whose English is unchanged,
+ * where the pairing is unambiguous. Every unit spliced keeps its line count.
+ */
+function restoreUnits(
+  out: string[],
+  a: string[][],
+  b: string[][],
+  loc: string[][],
+  cur: string[][],
+  curRanges: Array<[number, number]>,
+  pairs: Array<[number, number]>
+): void {
+  for (const [i, j] of pairs) {
+    // A locale unit still in English, even an older wording, keeps the fresh translation
+    if (
+      similarity(unitKey(loc[i]), unitKey(a[i])) >
+      similarity(unitKey(loc[i]), unitKey(cur[j]))
+    )
+      continue
+    if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
+    if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
+    // Both translate the same English into one language: a drifted rewording
+    // keeps the length and most bigrams (real pairs: 0.72-1.5x, 0.43+), a
+    // misplaced unit doesn't
+    const [was, now] = [unitKey(loc[i]), unitKey(cur[j])]
+    const ratio = was.length / Math.max(now.length, 1)
+    if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
+    // Same English, same language: the numbers carry over unchanged. A
+    // neighbour English updated (64 -> 96 ETH) the model put here does not.
+    if (numbers(was) !== numbers(now)) continue
+    // Unambiguous only: each is the other's closest unit. Near-identical
+    // paragraphs the model swapped would otherwise trade places.
+    if (
+      closest(now, loc.map(unitKey)) !== i ||
+      closest(was, cur.map(unitKey)) !== j
+    )
+      continue
+    const [s, e] = curRanges[j]
+    out.splice(s, e - s, ...loc[i])
+  }
+}
+
+/** Unpaired units between LCS anchors, paired by position when both gaps are the same size. */
+function gapPairs(
+  pairs: Array<[number, number]>,
+  aLen: number,
+  bLen: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  const anchors: Array<[number, number]> = [[-1, -1], ...pairs, [aLen, bLen]]
+  for (let k = 1; k < anchors.length; k++) {
+    const [pi, pj] = anchors[k - 1]
+    const [ni, nj] = anchors[k]
+    if (ni - pi !== nj - pj) continue
+    for (let d = 1; pi + d < ni; d++) out.push([pi + d, pj + d])
+  }
+  return out
+}
+
+/** Line ranges of a list block's top-level items, continuation lines included. */
+function listItemRanges(block: string[]): Array<[number, number]> {
+  const indent = (line: string) => line.match(/^\s*/)?.[0].length ?? 0
+  const top = indent(block[0])
+  const starts = block
+    .map((line, i) =>
+      LIST_ITEM_RE.test(line) && indent(line) === top ? i : -1
+    )
+    .filter((i) => i !== -1)
+  return starts.map((s, k): [number, number] => [
+    s,
+    starts[k + 1] ?? block.length,
+  ])
+}
+
+const listItems = (block: string[]) =>
+  listItemRanges(block).map(([s, e]) => block.slice(s, e))
+
+/**
+ * A paragraph English left byte-identical keeps the locale's wording. The model
+ * retranslates a changed section whole, so its unchanged paragraphs drift from
+ * the locale's established terms (known-patterns #130-#135). Blocks map by
+ * position, so a section is touched only when the locale mirrors English-A
+ * block for block and the merge mirrors English-B.
+ */
+export function restoreUnchangedBlocks(
+  englishA: string,
+  englishB: string,
+  localeA: string,
+  merged: string
+): string {
+  const texts = [englishA, englishB, localeA, merged].map((t) => t.split("\n"))
+  const out = texts[3]
+  const bodies = texts.map((t) => sectionBodies(t.join("\n")))
+  const blocksOf = (k: number, id: string) => {
+    const range = bodies[k].get(id)
+    if (!range) return null
+    return blockRanges(texts[k], range[0], range[1]).map(([s, e]) =>
+      texts[k].slice(s, e)
+    )
+  }
+  const sameShapes = (x: string[][], y: string[][]) =>
+    x.length === y.length &&
+    x.every((b, i) => blockShape(b) === blockShape(y[i]))
+
+  for (const [id, range] of bodies[3]) {
+    const [a, b, loc, cur] = [0, 1, 2, 3].map((k) => blocksOf(k, id))
+    if (!a || !b || !loc || !cur) continue
+    if (!sameShapes(a, loc) || !sameShapes(b, cur)) continue
+    if (!ratiosAgree(a, loc) || !ratiosAgree(b, cur)) continue
+    const curRanges = blockRanges(out, range[0], range[1])
+    const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+    restoreUnits(out, a, b, loc, cur, curRanges, pairs)
+    // A list with one changed item is a changed block: restore its other items
+    for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+      if (!LIST_ITEM_RE.test(a[i][0])) continue
+      if (!LIST_ITEM_RE.test(b[j][0])) continue
+      const units = [a[i], b[j], loc[i], cur[j]].map(listItems)
+      if (!sameShapes(units[0], units[2]) || !sameShapes(units[1], units[3]))
+        continue
+      const start = curRanges[j][0]
+      const itemRanges = listItemRanges(cur[j]).map(
+        ([s, e]): [number, number] => [start + s, start + e]
+      )
+      const [ia, ib, iloc, icur] = units
+      restoreUnits(
+        out,
+        ia,
+        ib,
+        iloc,
+        icur,
+        itemRanges,
+        lcsPairs(ia.map(unitKey), ib.map(unitKey))
+      )
+    }
+  }
+  return out.join("\n")
 }

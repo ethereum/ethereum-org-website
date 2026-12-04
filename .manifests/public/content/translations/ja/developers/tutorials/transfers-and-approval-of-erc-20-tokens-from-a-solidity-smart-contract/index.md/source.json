@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract/index.md",
   "generatedAt": "2026-12-01T04:57:44.286Z",
-  "rootHash": "0d7113ffac54",
+  "rootHash": "2ddb3cd2cd2f",
   "tree": {
-    "contentHash": "dfdda2a93567",
-    "anchorHash": "7c9db5dfdf18",
+    "contentHash": "364fc3864a1c",
+    "anchorHash": "41353d12dd44",
     "children": {
       "frontmatter:title": {
         "contentHash": "a5afd7d95e57",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "41d82405b699"
+        "contentHash": "41d82405b699",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

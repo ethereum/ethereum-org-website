@@ -32,6 +32,8 @@ Com o The Graph, os desenvolvedores podem se beneficiar de:
 - Consultas GraphQL: fornece uma interface GraphQL poderosa para consultar dados indexados, tornando a recuperação de dados super simples
 - Personalização: defina sua própria lógica para transformar e armazenar dados da blockchain e reutilize subgrafos publicados por outros desenvolvedores na rede The Graph
 
+O The Graph também oferece suporte ao [Substreams](https://docs.substreams.dev/), que transmite blocos completos do [Firehose](https://firehose.streamingfast.io/) e os indexa com módulos Rust paralelos. Endpoints hospedados estão disponíveis no [StreamingFast](https://streamingfast.io/) e [Pinax](https://pinax.network/).
+
 Siga este guia de [início rápido](https://thegraph.com/docs/en/quick-start/) para criar, implantar e consultar um subgrafo em 5 minutos.
 
 ## Diversidade de clientes {#client-diversity}

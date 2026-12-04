@@ -44,7 +44,7 @@ Estas cuatro libertades son la base filosófica de todo el movimiento del softwa
 
 <InfoBanner title="Key concept" description="Free as in freedom, not free as in price">
 
-La palabra "free" (libre/gratis) en el software libre se refiere a la libertad, no al costo. El software privativo puede ser gratuito y el software libre puede venderse comercialmente. Consulte la [filosofía de GNU](https://www.gnu.org/philosophy/free-sw.html) para obtener una explicación detallada.
+La palabra "free" (libre) en el software libre se refiere a la libertad, no al costo. El software privativo puede ser gratuito y el software libre puede venderse comercialmente. Consulte la [filosofía de GNU](https://www.gnu.org/philosophy/free-sw.html) para obtener una explicación detallada.
 
 </InfoBanner>
 
@@ -52,7 +52,7 @@ La palabra "free" (libre/gratis) en el software libre se refiere a la libertad, 
 
 ### Licencias copyleft {#copyleft-licenses}
 
-Las licencias copyleft como `GPL-3.0` requieren que las obras derivadas utilicen la misma licencia. Esto garantiza que el software y todas las modificaciones sigan siendo libres. La `AGPL-3.0` extiende este requisito al software al que se accede a través de una red.
+Las licencias copyleft como `GPL-3.0` requieren que las obras derivadas usen la misma licencia. Esto asegura que el software y todas las modificaciones sigan siendo libres. La `AGPL-3.0` extiende este requisito al software al que se accede a través de una red.
 
 ```solidity
 // SPDX-License-Identifier: GPL-3.0
@@ -75,9 +75,9 @@ La ventaja clave del copyleft es que las mejoras deben compartirse con la comuni
 
 Use copyleft cuando:
 
-1. Desee asegurarse de que todas las obras derivadas sigan siendo de código abierto
-2. Esté construyendo una biblioteca o marco de trabajo (framework) que otros ampliarán
-3. Desee evitar bifurcaciones (forks) privativas de su trabajo
+1. Quiera asegurarse de que todas las obras derivadas sigan siendo de código abierto
+2. Esté construyendo una biblioteca o framework que otros ampliarán
+3. Quiera evitar forks privativos de su trabajo
 
 La desventaja es que algunas empresas evitan las dependencias con licencia copyleft debido a la naturaleza "viral" de la licencia.
 
@@ -131,13 +131,13 @@ Las organizaciones que utilizan software de código abierto deben rastrear sus d
 
 ### Escaneo de licencias {#license-scanning}
 
-El escaneo automatizado de licencias debe ser parte de cada canalización (pipeline) de CI/CD. Detecta licencias incompatibles antes de que ingresen a su árbol de dependencias.
+El escaneo automatizado de licencias debe ser parte de cada CI/CD pipeline. Detecta licencias incompatibles antes de que entren en su árbol de dependencias.
 
 ```bash
 # Ejecutar un escaneo de licencias en tu proyecto
 npx license-checker --production --json > licenses.json
 
-# Verificar si hay licencias copyleft en las dependencias de producción
+# Comprobar si hay licencias copyleft en las dependencias de producción
 npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
 ```
 

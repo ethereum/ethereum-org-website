@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/real-state-of-l2s-bartek-kiepuszewski/index.md",
   "generatedAt": "2026-09-30T19:15:52.839Z",
-  "rootHash": "e1a230705449",
+  "rootHash": "f530287e55c1",
   "tree": {
-    "contentHash": "7502ef4a46b8",
-    "anchorHash": "5511b1fafe7c",
+    "contentHash": "7385d56d2171",
+    "anchorHash": "4e90b870674a",
     "children": {
       "frontmatter:title": {
         "contentHash": "4cb8e720a021",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "d7ce3e8d57ff"
+        "contentHash": "d7ce3e8d57ff",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "ca69a0bd2f15",

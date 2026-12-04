@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/community/support/scams/index.md",
   "generatedAt": "2026-06-29T23:52:56.030Z",
-  "rootHash": "7e194e5fa3fd",
+  "rootHash": "0dd8be7760fb",
   "tree": {
-    "contentHash": "1febc5a4cef3",
-    "anchorHash": "d18048c5f628",
+    "contentHash": "62465652e3f7",
+    "anchorHash": "d48e06c4937c",
     "children": {
       "frontmatter:title": {
         "contentHash": "b4466d4c117c",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e97e3c2d0de2"
+        "contentHash": "e97e3c2d0de2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "cc916a1aa382",

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/contributing/translation-program/playbook/index.md",
   "generatedAt": "2026-06-08T08:40:49.222Z",
-  "rootHash": "4a72ebf3a62c",
+  "rootHash": "3beeba1bcddb",
   "tree": {
-    "contentHash": "17d216e21975",
-    "anchorHash": "7c7fc743a170",
+    "contentHash": "da092becc7e6",
+    "anchorHash": "1212fa6d900f",
     "children": {
       "frontmatter:title": {
         "contentHash": "d5c47f34c8a2",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "66fdb3fb5c87"
+        "contentHash": "66fdb3fb5c87",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

@@ -1,5 +1,12 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20071 (intl/pending-dev, run 47223568657) -- 2026-12-03 -- Score 7.5/10 (pre-fix)
+Scope: adding-wallets, data-and-analytics, `page-wallets-find-wallet.json` (1 key), `learn-quizzes.json` (2 keys), diffed against dev. First run with the paragraph restore (#20064).
+
+**Fixed (critical):** the restore did not hold on `adding-wallets`: about 20 paragraphs whose English was unchanged drifted from dev (`Поддерживается активной командой` -> `Разрабатывается`, `(PR (запросы на включение изменений))` and `(dapp)` expansions, `(l2)` -> `(L2)` case flips, `Ориентация на Эфириум`, nice-to-haves rephrased). File rebuilt from dev with only the fee-market bullet, `Настройка комиссий за газ` bullet and the new Walletbeat paragraph applied. `учетной записи` -> glossary `аккаунта`; `Мейннет` in the fee-market key and bullet -> `основной сети`.
+
+**Open (warnings):** `data-and-analytics` heading-count en=14 tr=12 is pre-existing on dev.
+
 ## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.0/10 (pre-fix)
 Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
 

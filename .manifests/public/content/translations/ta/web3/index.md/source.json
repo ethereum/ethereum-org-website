@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/web3/index.md",
   "generatedAt": "2026-12-02T23:06:07.889Z",
-  "rootHash": "85c02a95e6ef",
+  "rootHash": "a50d59d6c7de",
   "tree": {
-    "contentHash": "d2afb32a1b0f",
-    "anchorHash": "ccbf9ebd20a8",
+    "contentHash": "ec7a5912bc4d",
+    "anchorHash": "fe9abe572222",
     "children": {
       "frontmatter:title": {
         "contentHash": "fecca491ba51",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "00a226083b60"
+        "contentHash": "00a226083b60",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "e504b1d9c096",

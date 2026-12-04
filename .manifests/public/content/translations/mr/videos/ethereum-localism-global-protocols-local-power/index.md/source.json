@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-localism-global-protocols-local-power/index.md",
   "generatedAt": "2026-09-30T18:39:59.202Z",
-  "rootHash": "f30c95942e53",
+  "rootHash": "fc350dfa40d8",
   "tree": {
-    "contentHash": "a43fe34008f8",
-    "anchorHash": "443da239e3d6",
+    "contentHash": "69751c51847a",
+    "anchorHash": "3bbee96f3b7f",
     "children": {
       "frontmatter:title": {
         "contentHash": "b3083b62c65d",
@@ -54,8 +54,8 @@
         "anchorHash": "0038b8b17ecb"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "97aca0193d6d"
+        "contentHash": "97aca0193d6d",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "38c54786f051",

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-staking-withdrawals/index.md",
   "generatedAt": "2026-09-30T18:40:01.673Z",
-  "rootHash": "5f9de27256fd",
+  "rootHash": "9042264ba7ec",
   "tree": {
-    "contentHash": "bec284f015a6",
-    "anchorHash": "6a32431e6078",
+    "contentHash": "4f2c942f3509",
+    "anchorHash": "7d1e3dc198be",
     "children": {
       "frontmatter:title": {
         "contentHash": "b80dadf6e016",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "953c39159e4c"
+        "contentHash": "953c39159e4c",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "0dd0373bfa55",
