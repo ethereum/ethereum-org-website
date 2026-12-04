@@ -9,12 +9,14 @@ import CatalogItemLinkButtons, {
 } from "@/components/CatalogItem/LinkButtons"
 import ChainImages, { getRenderableChains } from "@/components/ChainImages"
 import { CheckCircle } from "@/components/icons/CheckCircle"
+import { MinusCircle } from "@/components/icons/MinusCircle"
 import { XCircle } from "@/components/icons/XCircle"
 import { LinkWithArrow } from "@/components/ui/Link"
 
 import type { CatalogWalletCard } from "@/lib/utils/walletData"
 
 import { getDeviceLabels, type WalletDeviceId } from "@/data/wallets/devices"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 
 import WalletLanguages from "./WalletLanguages"
 import WalletNotice from "./WalletNotice"
@@ -26,6 +28,7 @@ export type WalletModalLabels = {
   close: string
   yes: string
   no: string
+  sourceAvailable: string
   networkSupport: string
   device: string
   languages: string
@@ -47,11 +50,14 @@ const WalletDetailModal = ({
   wallet,
   labels,
   deviceLabels: deviceLabelMap,
+  selectedDevices,
   onClose,
 }: {
   wallet: CatalogWalletCard
   labels: WalletModalLabels
   deviceLabels: Record<WalletDeviceId, string>
+  /** The license row follows the device filter. */
+  selectedDevices: string[]
   onClose: () => void
 }) => {
   const deviceLabels = getDeviceLabels(wallet.devices, deviceLabelMap)
@@ -122,16 +128,30 @@ const WalletDetailModal = ({
           )}
 
           {labels.crops.map((feature) => {
-            const supported = (wallet.advancedFlags as string[]).includes(
-              feature.key
-            )
+            const grade =
+              feature.key === "open_source"
+                ? getLicenseGrade(
+                    wallet.license,
+                    wallet.devices,
+                    selectedDevices
+                  )
+                : undefined
+            const supported =
+              grade === undefined
+                ? (wallet.advancedFlags as string[]).includes(feature.key)
+                : grade === "open-source"
             return (
               <DetailRow
                 key={feature.key}
                 label={feature.label}
                 tooltip={feature.tooltip}
               >
-                {supported ? (
+                {grade === "source-available" ? (
+                  <span className="inline-flex items-center gap-1.5 font-bold text-body">
+                    <MinusCircle className="my-0 shrink-0" />
+                    {labels.sourceAvailable}
+                  </span>
+                ) : supported ? (
                   <span className="inline-flex items-center gap-1.5 font-bold text-success">
                     <CheckCircle className="my-0 shrink-0" />
                     {labels.yes}

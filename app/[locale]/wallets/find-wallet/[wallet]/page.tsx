@@ -9,6 +9,7 @@ import CatalogItemLayout, {
   RelatedCatalogItems,
 } from "@/components/CatalogItem"
 import { CheckCircle } from "@/components/icons/CheckCircle"
+import { MinusCircle } from "@/components/icons/MinusCircle"
 import { XCircle } from "@/components/icons/XCircle"
 import Tooltip from "@/components/Tooltip"
 
@@ -31,6 +32,7 @@ import {
   WALLET_FEATURE_GROUPS,
   type WalletFeature,
 } from "@/data/wallets/features"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 import { buildPersonaLabels } from "@/data/wallets/personas"
 
 import WalletCard from "../_components/WalletCard"
@@ -107,16 +109,25 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
   }
 
   const renderFeature = (feature: WalletFeature) => {
-    const supported = Boolean(wallet[feature.key])
+    const sourceAvailable =
+      feature.key === "open_source" &&
+      getLicenseGrade(wallet.license, wallet.devices) === "source-available"
+    const supported = sourceAvailable || Boolean(wallet[feature.key])
     return (
       <li key={feature.key} className="mb-2 flex flex-row gap-2">
-        {supported ? (
+        {sourceAvailable ? (
+          <MinusCircle className="shrink-0" />
+        ) : supported ? (
           <CheckCircle className="shrink-0" />
         ) : (
           <XCircle className="shrink-0" />
         )}
         <p className={supported ? "text-body" : "text-disabled"}>
-          {t(feature.labelKey)}
+          {t(
+            sourceAvailable
+              ? "page-find-wallet-source-available"
+              : feature.labelKey
+          )}
           <Tooltip
             nested
             content={<p className="text-body">{t(feature.descKey)}</p>}
