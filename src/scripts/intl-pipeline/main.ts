@@ -480,19 +480,27 @@ async function buildGeminiTranslator(
       const translated = Object.hasOwn(allTranslations, sectionId)
         ? allTranslations[sectionId]
         : undefined
-      if (!translated) return englishFallback
+      const label = `${filePath} (${locale}) section "${sectionId}"`
+      const keep = keptBlocks.get(sectionId)
+      // English stands in for a missing reply, which would also drop the
+      // locale's kept paragraphs: fail instead
+      if (!translated) {
+        if (keep)
+          throw new Error(
+            `${label}: no reply for a section with kept paragraphs`
+          )
+        return englishFallback
+      }
+      const withKept = restoreKeptBlocks(translated, keep, label)
       const prose = restoreSectionProse(
-        translated,
+        withKept,
         inlineCode.get(sectionId),
         images.get(sectionId)
       )
-      const label = `${filePath} (${locale}) section "${sectionId}"`
       const blocks = codeBlocks.get(sectionId)
-      const withCode =
-        blocks && blocks.length > 0
-          ? restoreCodeBlocksStrict(prose, blocks, label)
-          : prose
-      return restoreKeptBlocks(withCode, keptBlocks.get(sectionId), label)
+      return blocks && blocks.length > 0
+        ? restoreCodeBlocksStrict(prose, blocks, label)
+        : prose
     },
     tokens: { input: totalInput, output: totalOutput },
   }

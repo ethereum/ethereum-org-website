@@ -192,6 +192,12 @@ export function planIncrementalBatches(
     }
   }
 
+  // Markers are checked against the section exactly as it goes out
+  for (const section of sectionList) {
+    const keep = keptBlocks.get(section.id)
+    if (keep) keep.sent = section.content || ""
+  }
+
   const translateSections = sectionList.filter((s) => s.action === "TRANSLATE")
   if (translateSections.length === 0) return null
 
@@ -352,8 +358,7 @@ export function planIncrementalBatches(
               inlineCode.get(id),
               images.get(id)
             )
-            const keep = keptBlocks.get(id)
-            const kept = keep ? keptMarkerLoss(keep.sent, reply) : null
+            const kept = keptMarkerLoss(keptBlocks.get(id)?.sent ?? "", reply)
             if (!kept) return code
             return {
               markers: (code?.markers ?? 0) + 1,

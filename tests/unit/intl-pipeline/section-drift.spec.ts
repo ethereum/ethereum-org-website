@@ -77,7 +77,71 @@ test.describe("units English left unchanged", () => {
     ).toBeNull()
     expect(() =>
       restoreKeptBlocks(bad.markersOnly, { kept: ["a", "b"], sent: prose }, "x")
-    ).toThrow(/came back empty/)
+    ).toThrow(/do not match the section sent/)
+  })
+
+  test("a reply dropping prose next to a code marker, or merging kept paragraphs, is rejected", () => {
+    const sent =
+      "<!-- KEEP_BLOCK_0 -->\n\nChanged paragraph.\n\n<!-- CODE_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->"
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\n\n<!-- CODE_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->"
+      )
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\nGeänderter Absatz.\n<!-- CODE_BLOCK_0 -->\n<!-- KEEP_BLOCK_1 -->"
+      )
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\n\n<!-- CODE_BLOCK_0 -->\n\nGeänderter Absatz.\n\n<!-- KEEP_BLOCK_1 -->"
+      )
+    ).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        sent,
+        "<!-- KEEP_BLOCK_0 -->\n\nGeänderter Absatz.\n\n<!-- CODE_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->"
+      )
+    ).toBeNull()
+  })
+
+  test("a marker in a section with nothing kept, or a marker alias, is rejected", () => {
+    expect(
+      keptMarkerLoss("Title", "Neuer Titel <!-- KEEP_BLOCK_0 -->")
+    ).not.toBeNull()
+    expect(keptMarkerLoss("Title", "<!-- KEEP_BLOCK_0 -->")).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        "<!-- KEEP_BLOCK_0 -->\n\nNew.",
+        "<!-- KEEP_BLOCK_00 -->\n\nNeu."
+      )
+    ).not.toBeNull()
+  })
+
+  test("kept text is restored before placeholders expand", () => {
+    const sent = "<!-- KEEP_BLOCK_0 -->\n\n<!-- CODE_BLOCK_0 -->"
+    expect(
+      restoreKeptBlocks(
+        "<!-- KEEP_BLOCK_0 -->\n\n<!-- CODE_BLOCK_0 -->",
+        { kept: ["Alter Absatz."], sent },
+        "x"
+      )
+    ).toBe("Alter Absatz.\n\n<!-- CODE_BLOCK_0 -->")
+  })
+
+  test("a loose list continuation or an untagged fence is sent, not kept", () => {
+    const a = "-   First item\n\n    Note under it\n\n-   Second item"
+    const b = a.replace("First item", "First item, edited")
+    const l = "* Erster Eintrag\n\n  Hinweis dazu\n\n* Zweiter Eintrag"
+    expect(liftUnchangedBlocks(b, a, l).kept).toEqual([])
+    const fa = "```\nSuccessful transfer\n```\n\nOld note here."
+    const fb = fa.replace("Old note here.", "New note here.")
+    const fl = "```\nÜberweisung erfolgreich\n```\n\nAlte Notiz hier."
+    expect(liftUnchangedBlocks(fb, fa, fl).kept).toEqual([])
   })
 
   test("a multi-line list item under another marker is sent, not kept", () => {

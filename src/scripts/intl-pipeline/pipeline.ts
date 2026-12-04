@@ -32,7 +32,12 @@ import {
   serializeFrontmatter,
   setFrontmatterFieldText,
 } from "./lib/llm/frontmatter"
-import { INLINE_CODE_RE, TRANSLATABLE_ATTRIBUTES } from "./lib/shared-patterns"
+import {
+  fenceLanguage,
+  INLINE_CODE_RE,
+  PROSE_FENCE_TAGS,
+  TRANSLATABLE_ATTRIBUTES,
+} from "./lib/shared-patterns"
 import { fenceCode } from "./lib/verify-structure"
 
 /** Pseudo-section id for prose between the frontmatter and the first heading */
@@ -1646,12 +1651,20 @@ const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
  * unchanged, when it can stand in for it: a translation (not English still),
  * carrying the same links, code spans and numbers, and no fence.
  */
-// Fences holding prose are translated as text; any other fence is code
-const PROSE_FENCE_RE = /^\s*(?:```|~~~)\s*(?:md|markdown|mdx|text|txt)?\s*$/
+/** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */
+const proseFence = (line: string) =>
+  PROSE_FENCE_TAGS.has(fenceLanguage(line.replace(/^\s*(?:```|~~~)/, "")))
 
 function keepable(english: string[], locale: string[]): boolean {
-  const fences = [...english, ...locale].filter((l) => FENCE_LINE_RE.test(l))
-  if (fences.some((l) => !PROSE_FENCE_RE.test(l))) return false
+  // Openers only: a closing fence is bare, its opener decides
+  const openers = (unit: string[]) => {
+    let open = false
+    return unit.filter((l) => FENCE_LINE_RE.test(l) && (open = !open))
+  }
+  if ([...openers(english), ...openers(locale)].some((l) => !proseFence(l)))
+    return false
+  // An indented block is a list continuation or indented code, never standalone
+  if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
   const [en, loc] = [unitKey(english), unitKey(locale)]
   if (loc === en || similarity(loc, en) >= 0.7) return false
   return (
@@ -1683,8 +1696,11 @@ export function liftUnchangedBlocks(
   }
   const replaced = new Map<number, string[]>()
   const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+  const sameMarker = (x: string, y: string) =>
+    x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
   for (const [i, j] of pairs)
-    if (keepable(a[i], loc[i])) replaced.set(j, [keep(loc[i])])
+    if (keepable(a[i], loc[i]) && sameMarker(loc[i][0], b[j][0]))
+      replaced.set(j, [keep(loc[i])])
   // A list with one changed item is a changed block: keep its other items
   for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
     if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
@@ -1698,8 +1714,7 @@ export function liftUnchangedBlocks(
       if (
         keepable(ia[x], iloc[x]) &&
         // Rebasing a multi-line item onto another marker would break its nesting
-        (iloc[x].length === 1 ||
-          iloc[x][0].match(MARKER_RE)?.[0] === ib[y][0].match(MARKER_RE)?.[0])
+        (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
       )
         keptItems.set(
           y,
@@ -1724,54 +1739,66 @@ export function liftUnchangedBlocks(
   return { prose: lines.join("\n"), kept }
 }
 
-const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(\d+) -->\s*$/
+const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(0|[1-9]\d*) -->\s*$/
+const CODE_LINE_RE = /^\s*<!-- CODE_BLOCK_(0|[1-9]\d*) -->\s*$/
 
-/** Marker order, and which stretches before, between and after markers hold text. */
-function keepSkeleton(text: string): { order: number[]; filled: boolean[] } {
-  const order: number[] = []
-  const filled = [false]
-  for (const line of text.split("\n")) {
-    const m = line.match(KEEP_LINE_RE)
-    if (m) {
-      order.push(Number(m[1]))
-      filled.push(false)
-    } else if (line.trim()) filled[filled.length - 1] = true
-  }
-  return { order, filled }
+/**
+ * One token per blank-line block: its kept and code markers in order, with any
+ * other text as `t`. Two replies with equal skeletons have every marker in
+ * place, the same paragraphs between them and the same paragraph breaks.
+ */
+function keepSkeleton(text: string): string {
+  const lines = text.split("\n")
+  return blockRanges(lines, 0, lines.length)
+    .map(([s, e]) =>
+      lines
+        .slice(s, e)
+        .map((l) => {
+          const keep = l.match(KEEP_LINE_RE)
+          if (keep) return `K${keep[1]}`
+          const code = l.match(CODE_LINE_RE)
+          return code ? `C${code[1]}` : "t"
+        })
+        .join(" ")
+        .replace(/t( t)+/g, "t")
+    )
+    .join(" | ")
 }
 
 /**
- * Why a reply cannot be assembled from the section that was sent, or null.
- * Shared by the re-send check and the restore: every marker exactly as sent,
- * alone on its line, in the same order, and text wherever text was sent, so a
- * reply that drops or reorders the changed paragraphs is re-sent, not shipped.
+ * Why a reply cannot be assembled from the section as sent, or null. Shared
+ * by the re-send check and the restore, on the reply as returned (placeholders
+ * unexpanded): the same blocks, kept and code markers in the same places, and
+ * no other KEEP_BLOCK text, so a dropped, merged or moved paragraph is re-sent.
  */
 export function keptMarkerLoss(sent: string, reply: string): string | null {
-  const strays = reply
+  const stray = reply
     .split("\n")
-    .filter((l) => l.includes("KEEP_BLOCK") && !KEEP_LINE_RE.test(l))
-  if (strays.length > 0)
-    return `kept-paragraph marker not alone on its line: ${strays[0].trim().slice(0, 80)}`
+    .find((l) => l.includes("KEEP_BLOCK") && !KEEP_LINE_RE.test(l))
+  if (stray !== undefined)
+    return `kept-paragraph marker not alone on its line: ${stray.trim().slice(0, 80)}`
+  if (!sent.includes("KEEP_BLOCK"))
+    return reply.includes("KEEP_BLOCK")
+      ? "kept-paragraph marker in a section with nothing kept"
+      : null
   const [want, got] = [keepSkeleton(sent), keepSkeleton(reply)]
-  if (want.order.join(",") !== got.order.join(","))
-    return `kept-paragraph markers ${got.order.join(",") || "none"} returned, ${want.order.join(",")} sent`
-  const empty = want.filled.findIndex((f, k) => f !== got.filled[k])
-  if (empty !== -1)
-    return want.filled[empty]
-      ? "a changed paragraph between kept-paragraph markers came back empty"
-      : "text added where only kept-paragraph markers were sent"
-  return null
+  if (want === got) return null
+  return `reply blocks [${got.slice(0, 120)}] do not match the section sent [${want.slice(0, 120)}]`
 }
 
-/** Put the locale's kept units back into a reply; throws when `keptMarkerLoss` objects. */
+/**
+ * Put the locale's kept units back into a reply as returned, before inline
+ * code, images and fences are expanded, so restored text is never rescanned
+ * for markers. Throws when `keptMarkerLoss` objects.
+ */
 export function restoreKeptBlocks(
   reply: string,
   keep: { kept: string[]; sent: string } | undefined,
   label: string
 ): string {
-  if (!keep || keep.kept.length === 0) return reply
-  const loss = keptMarkerLoss(keep.sent, reply)
+  const loss = keptMarkerLoss(keep?.sent ?? "", reply)
   if (loss) throw new Error(`${label}: ${loss}`)
+  if (!keep) return reply
   return reply
     .split("\n")
     .map((line) => {
