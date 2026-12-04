@@ -1646,15 +1646,15 @@ const sameShapes = (x: string[][], y: string[][]) =>
 export const KEEP_MARKER_RE = /<!-- KEEP_BLOCK_(\d+) -->/g
 const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
 
+/** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */
+const proseFence = (line: string) =>
+  PROSE_FENCE_TAGS.has(fenceLanguage(line.replace(/^\s*(?:```|~~~)/, "")))
+
 /**
  * The locale's text for an English unit (block or list item) English left
  * unchanged, when it can stand in for it: a translation (not English still),
  * carrying the same links, code spans and numbers, and no fence.
  */
-/** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */
-const proseFence = (line: string) =>
-  PROSE_FENCE_TAGS.has(fenceLanguage(line.replace(/^\s*(?:```|~~~)/, "")))
-
 function keepable(english: string[], locale: string[]): boolean {
   // Openers only: a closing fence is bare, its opener decides
   const openers = (unit: string[]) => {
@@ -1803,9 +1803,9 @@ export function keptMarkerLoss(sent: string, reply: string): string | null {
 }
 
 /**
- * Put the locale's kept units back into a reply as returned, before inline
- * code, images and fences are expanded, so restored text is never rescanned
- * for markers. Throws when `keptMarkerLoss` objects.
+ * Put the locale's kept units back into a reply as returned, validated before
+ * inline code, images and fences expand (those then run over the restored
+ * text too, which holds no placeholders). Throws when `keptMarkerLoss` objects.
  */
 export function restoreKeptBlocks(
   reply: string,

@@ -367,6 +367,7 @@ function codeInstruction(complaint: string): string {
     "YOUR PREVIOUS RESPONSE LOST CODE.",
     complaint,
     "Send every translated section again. Keep every <HTML-PLACEHOLDER-CODE-n /> tag, every <HTML-PLACEHOLDER-IMAGE-n> tag pair and every <!-- CODE_BLOCK_n --> line exactly once, unchanged, and copy any `backticked` span byte for byte: never translate, drop, merge or repeat code.",
+    "Keep every <!-- KEEP_BLOCK_n --> line exactly once, alone on its own line, in the same place, and keep the section's paragraph breaks and list items exactly as sent: one translated paragraph or item for each one in the English.",
   ].join("\n")
 }
 

@@ -441,7 +441,10 @@ async function buildGeminiTranslator(
       )
     if (complaint)
       log(
-        `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
+        complaint.includes("kept-paragraph") ||
+          complaint.includes("section sent")
+          ? `  batch ${index + 1}/${plan.length} still breaks its kept paragraphs; the section will fail at restore: ${complaint}`
+          : `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
         "warn"
       )
     Object.assign(allTranslations, translations)
