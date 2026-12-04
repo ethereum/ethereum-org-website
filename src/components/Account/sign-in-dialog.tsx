@@ -15,7 +15,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog-modal"
 
-import { CHALLENGE_HEADER, isCancelled, solveAccountChallenge } from "./api"
+import {
+  CHALLENGE_HEADER,
+  isCancelled,
+  settleSession,
+  solveAccountChallenge,
+} from "./api"
 import { useAccount } from "./use-account"
 
 import { authClient } from "@/lib/auth/client"
@@ -68,6 +73,7 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     setBusy(true)
     setError(null)
     try {
+      await settleSession()
       const result = await action()
       if (result?.error) onFailed()
       else await finish()

@@ -20,7 +20,8 @@ let wasSignedIn = false
  * database (the auth API answers 404), so callers hide account UI entirely.
  * `ended`: signed out after being signed in on this page (the session
  * expired, was revoked, or was signed out in another tab), so callers can
- * say so instead of showing a first visit's sign-in offer.
+ * say so instead of showing a first visit's sign-in offer. A guest account
+ * (`guest`, made to verify lessons) is signed out everywhere else.
  */
 export const useAccount = () => {
   const { data, isPending, error, refetch } = authClient.useSession()
@@ -33,7 +34,7 @@ export const useAccount = () => {
           error.status === 404 || !settled
           ? "unavailable"
           : settled
-      : data
+      : data && !data.user.isAnonymous
         ? "signed-in"
         : "signed-out"
   if (live !== "loading") {
@@ -42,7 +43,13 @@ export const useAccount = () => {
   }
   if (live === "signed-in") wasSignedIn = true
   const status = live === "loading" && settled ? settled : live
-  const user = live === "loading" ? settledUser : (data?.user ?? null)
+  const user =
+    live === "loading"
+      ? settledUser
+      : live === "signed-in"
+        ? (data?.user ?? null)
+        : null
   const ended = wasSignedIn && status === "signed-out"
-  return { status, user, ended, refetch } as const
+  const guest = live === "signed-out" && !!data?.user.isAnonymous
+  return { status, user, ended, guest, refetch } as const
 }
