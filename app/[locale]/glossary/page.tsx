@@ -20,7 +20,7 @@ import {
   GLOSSARY_SOURCE_LINKS,
   groupGlossary,
 } from "@/lib/utils/glossary"
-import { getMetadata } from "@/lib/utils/metadata"
+import { getMetadata, withMarkdownAlternate } from "@/lib/utils/metadata"
 
 import { DEFAULT_GLOSSARY_NS, EDIT_CONTENT_URL } from "@/lib/constants"
 
@@ -143,12 +143,14 @@ export async function generateMetadata(props: {
   const t = await getTranslations({ locale, namespace: "page-glossary" })
   const tCommon = await getTranslations({ locale, namespace: "common" })
 
-  return await getMetadata({
+  const metadata = await getMetadata({
     locale,
     slug: ["glossary"],
     title: tCommon("ethereum-glossary"),
     description: t("page-glossary-description"),
   })
+
+  return withMarkdownAlternate(metadata)
 }
 
 export default Page
