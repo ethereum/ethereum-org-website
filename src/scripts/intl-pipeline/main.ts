@@ -492,7 +492,7 @@ async function buildGeminiTranslator(
         blocks && blocks.length > 0
           ? restoreCodeBlocksStrict(prose, blocks, label)
           : prose
-      return restoreKeptBlocks(withCode, keptBlocks.get(sectionId) ?? [], label)
+      return restoreKeptBlocks(withCode, keptBlocks.get(sectionId), label)
     },
     tokens: { input: totalInput, output: totalOutput },
   }

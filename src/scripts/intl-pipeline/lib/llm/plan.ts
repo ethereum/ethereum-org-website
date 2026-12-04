@@ -15,7 +15,7 @@ import {
   MAX_PLANNED_PROMPT_BYTES,
   MIN_CONTENT_BUDGET_BYTES,
 } from "../../constants"
-import { liftUnchangedBlocks } from "../../pipeline"
+import { keptMarkerLoss, liftUnchangedBlocks } from "../../pipeline"
 
 import {
   type CodeBlock,
@@ -78,8 +78,8 @@ export interface IncrementalPlan {
   inlineCode: Map<string, string[]>
   /** Markdown images lifted out of each TRANSLATE section, by tag index; restored before inline code */
   images: Map<string, string[]>
-  /** The locale's text for units English left unchanged, by KEEP_BLOCK index */
-  keptBlocks: Map<string, string[]>
+  /** The locale's text for units English left unchanged (by KEEP_BLOCK index), and the section as sent */
+  keptBlocks: Map<string, { kept: string[]; sent: string }>
   /**
    * Prompt bytes for the separate code-comment call, 0 when the lifted fences
    * hold no comments. Rendered from the real prompt and counted in
@@ -133,7 +133,7 @@ export function planIncrementalBatches(
 
   // Units English left unchanged never reach the model: the locale keeps its
   // wording for them, by marker (see liftUnchangedBlocks).
-  const keptBlocks = new Map<string, string[]>()
+  const keptBlocks = new Map<string, { kept: string[]; sent: string }>()
   if (fileType === "markdown" && englishAContent !== undefined) {
     const before = new Map(extract(englishAContent).map((s) => [s.id, s.body]))
     const current = new Map(extract(localeContent).map((s) => [s.id, s.body]))
@@ -153,7 +153,7 @@ export function planIncrementalBatches(
       )
       if (kept.length === 0) continue
       section.content = prose
-      keptBlocks.set(section.id, kept)
+      keptBlocks.set(section.id, { kept, sent: prose })
     }
   }
 
@@ -346,12 +346,20 @@ export function planIncrementalBatches(
         ? (id, reply) => {
             const sent = sentContent.get(id)
             if (sent === undefined) return null
-            return sectionCodeLoss(
+            const code = sectionCodeLoss(
               sent,
               reply,
               inlineCode.get(id),
               images.get(id)
             )
+            const keep = keptBlocks.get(id)
+            const kept = keep ? keptMarkerLoss(keep.sent, reply) : null
+            if (!kept) return code
+            return {
+              markers: (code?.markers ?? 0) + 1,
+              spans: code?.spans ?? 0,
+              detail: [code?.detail, kept].filter(Boolean).join(", "),
+            }
           }
         : null,
     inlineCode,

@@ -22,6 +22,7 @@ import {
 import { planIncrementalBatches } from "@/scripts/intl-pipeline/lib/llm/plan"
 import { TRANSLATABLE_ATTRIBUTES } from "@/scripts/intl-pipeline/lib/shared-patterns"
 import {
+  keptMarkerLoss,
   liftUnchangedBlocks,
   restoreKeptBlocks,
 } from "@/scripts/intl-pipeline/pipeline"
@@ -44,34 +45,68 @@ test.describe("units English left unchanged", () => {
     ])
   })
 
-  test("are put back by marker, whatever the model did around them", () => {
-    const { kept } = liftUnchangedBlocks(enB, enA, loc)
+  test("are put back by marker", () => {
+    const { prose, kept } = liftUnchangedBlocks(enB, enA, loc)
     const reply =
       "<!-- KEEP_BLOCK_0 -->\n\nDie erweiterte Höhlengeschichte.\n\n<!-- KEEP_BLOCK_1 -->"
-    expect(restoreKeptBlocks(reply, kept, "x")).toBe(
+    expect(restoreKeptBlocks(reply, { kept, sent: prose }, "x")).toBe(
       "Eine Aussage ist korrekt, wenn sie gilt.\n\nDie erweiterte Höhlengeschichte.\n\n- vollständige Beweise\n- korrekte Beweise"
     )
   })
 
-  test("a reply that drops, repeats or inlines a marker fails", () => {
-    const { kept } = liftUnchangedBlocks(enB, enA, loc)
-    expect(() =>
-      restoreKeptBlocks("<!-- KEEP_BLOCK_0 -->\n\nNeu.", kept, "x")
-    ).toThrow(/KEEP_BLOCK_1x0/)
-    expect(() =>
-      restoreKeptBlocks(
-        "<!-- KEEP_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->",
-        kept,
-        "x"
+  test("a reply that drops, repeats, reorders or inlines a marker, or empties a change, is rejected", () => {
+    const { prose } = liftUnchangedBlocks(enB, enA, loc)
+    const bad = {
+      dropped: "<!-- KEEP_BLOCK_0 -->\n\nNeu.",
+      repeated:
+        "<!-- KEEP_BLOCK_0 -->\n\nNeu.\n\n<!-- KEEP_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->",
+      swapped: "<!-- KEEP_BLOCK_1 -->\n\nNeu.\n\n<!-- KEEP_BLOCK_0 -->",
+      inlined: "<!-- KEEP_BLOCK_0 --> Neu.\n\n<!-- KEEP_BLOCK_1 -->",
+      markersOnly: "<!-- KEEP_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->",
+      stray:
+        "<!-- KEEP_BLOCK_0 -->\n\nNeu.\n\n<!-- KEEP_BLOCK_00 -->\n\n<!-- KEEP_BLOCK_1 -->",
+      added: "Extra.\n\n<!-- KEEP_BLOCK_0 -->\n\nNeu.\n\n<!-- KEEP_BLOCK_1 -->",
+    }
+    for (const reply of Object.values(bad))
+      expect(keptMarkerLoss(prose, reply)).not.toBeNull()
+    expect(
+      keptMarkerLoss(
+        prose,
+        "<!-- KEEP_BLOCK_0 -->\n\nNeu.\n\n<!-- KEEP_BLOCK_1 -->"
       )
-    ).toThrow(/KEEP_BLOCK_0x2/)
+    ).toBeNull()
     expect(() =>
-      restoreKeptBlocks(
-        "Neu. <!-- KEEP_BLOCK_0 -->\n\n<!-- KEEP_BLOCK_1 -->",
-        kept,
-        "x"
-      )
-    ).toThrow(/merged into a line/)
+      restoreKeptBlocks(bad.markersOnly, { kept: ["a", "b"], sent: prose }, "x")
+    ).toThrow(/came back empty/)
+  })
+
+  test("a multi-line list item under another marker is sent, not kept", () => {
+    const a =
+      "-   Deposits are enabled for all accounts today.\n    - Use your account.\n-   Withdrawals are disabled for now."
+    const b = a.replace("disabled for now", "enabled from today")
+    const l =
+      "* Einzahlungen sind heute für alle Konten aktiviert.\n  * Verwenden Sie Ihr Konto.\n* Auszahlungen sind vorerst deaktiviert."
+    expect(liftUnchangedBlocks(b, a, l).kept).toEqual([])
+  })
+
+  test("a list holding a fence is not split into items", () => {
+    const a =
+      "- Read the following settings.\n```yaml\n- legacy-mode\n- automatic\n```\n- Then save them in the panel."
+    const b = a.replace("automatic", "manual")
+    const l =
+      "- Lies die folgenden Einstellungen.\n```yaml\n- altes-verfahren\n- automatisch\n```\n- Speichere sie dann im Panel."
+    expect(liftUnchangedBlocks(b, a, l).kept).toEqual([])
+  })
+
+  test("an unchanged prose fence is kept", () => {
+    const a =
+      "```text\nConfirm your wallet address before sending.\n```\n\nOld note here."
+    const b = a.replace("Old note here.", "New note here.")
+    const l =
+      "```text\nBestätigen Sie die Adresse Ihrer Wallet vor dem Senden.\n```\n\nAlte Notiz hier."
+    expect(liftUnchangedBlocks(b, a, l).kept).toEqual([
+      "```text\nBestätigen Sie die Adresse Ihrer Wallet vor dem Senden.\n```",
+    ])
   })
 
   test("near-twin paragraphs can't trade places: the update is translated, the twin kept", () => {
@@ -142,7 +177,7 @@ test.describe("units English left unchanged", () => {
     expect(prompt).toContain("<!-- KEEP_BLOCK_0 -->")
     expect(prompt).toContain("The cave story, extended.")
     expect(prompt).not.toContain("A statement is sound when it holds.")
-    expect(plan?.keptBlocks.get("proofs")).toHaveLength(2)
+    expect(plan?.keptBlocks.get("proofs")?.kept).toHaveLength(2)
   })
 })
 

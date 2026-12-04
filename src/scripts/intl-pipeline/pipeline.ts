@@ -1646,8 +1646,12 @@ const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
  * unchanged, when it can stand in for it: a translation (not English still),
  * carrying the same links, code spans and numbers, and no fence.
  */
+// Fences holding prose are translated as text; any other fence is code
+const PROSE_FENCE_RE = /^\s*(?:```|~~~)\s*(?:md|markdown|mdx|text|txt)?\s*$/
+
 function keepable(english: string[], locale: string[]): boolean {
-  if ([...english, ...locale].some((l) => FENCE_LINE_RE.test(l))) return false
+  const fences = [...english, ...locale].filter((l) => FENCE_LINE_RE.test(l))
+  if (fences.some((l) => !PROSE_FENCE_RE.test(l))) return false
   const [en, loc] = [unitKey(english), unitKey(locale)]
   if (loc === en || similarity(loc, en) >= 0.7) return false
   return (
@@ -1684,11 +1688,19 @@ export function liftUnchangedBlocks(
   // A list with one changed item is a changed block: keep its other items
   for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
     if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
+    // A fence inside the list would hide items from the splitter
+    if ([a[i], b[j], loc[i]].some((u) => u.some((l) => FENCE_LINE_RE.test(l))))
+      continue
     const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
     if (!sameShapes(ia, iloc)) continue
     const keptItems = new Map<number, string>()
     for (const [x, y] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
-      if (keepable(ia[x], iloc[x]))
+      if (
+        keepable(ia[x], iloc[x]) &&
+        // Rebasing a multi-line item onto another marker would break its nesting
+        (iloc[x].length === 1 ||
+          iloc[x][0].match(MARKER_RE)?.[0] === ib[y][0].match(MARKER_RE)?.[0])
+      )
         keptItems.set(
           y,
           keep(withMarker(iloc[x], ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
@@ -1712,32 +1724,59 @@ export function liftUnchangedBlocks(
   return { prose: lines.join("\n"), kept }
 }
 
+const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(\d+) -->\s*$/
+
+/** Marker order, and which stretches before, between and after markers hold text. */
+function keepSkeleton(text: string): { order: number[]; filled: boolean[] } {
+  const order: number[] = []
+  const filled = [false]
+  for (const line of text.split("\n")) {
+    const m = line.match(KEEP_LINE_RE)
+    if (m) {
+      order.push(Number(m[1]))
+      filled.push(false)
+    } else if (line.trim()) filled[filled.length - 1] = true
+  }
+  return { order, filled }
+}
+
 /**
- * Put the locale's kept units back into a reply. Each marker must appear
- * exactly once on a line of its own; anything else means the model dropped,
- * repeated or merged a paragraph, so the task fails rather than lose it.
+ * Why a reply cannot be assembled from the section that was sent, or null.
+ * Shared by the re-send check and the restore: every marker exactly as sent,
+ * alone on its line, in the same order, and text wherever text was sent, so a
+ * reply that drops or reorders the changed paragraphs is re-sent, not shipped.
  */
+export function keptMarkerLoss(sent: string, reply: string): string | null {
+  const strays = reply
+    .split("\n")
+    .filter((l) => l.includes("KEEP_BLOCK") && !KEEP_LINE_RE.test(l))
+  if (strays.length > 0)
+    return `kept-paragraph marker not alone on its line: ${strays[0].trim().slice(0, 80)}`
+  const [want, got] = [keepSkeleton(sent), keepSkeleton(reply)]
+  if (want.order.join(",") !== got.order.join(","))
+    return `kept-paragraph markers ${got.order.join(",") || "none"} returned, ${want.order.join(",")} sent`
+  const empty = want.filled.findIndex((f, k) => f !== got.filled[k])
+  if (empty !== -1)
+    return want.filled[empty]
+      ? "a changed paragraph between kept-paragraph markers came back empty"
+      : "text added where only kept-paragraph markers were sent"
+  return null
+}
+
+/** Put the locale's kept units back into a reply; throws when `keptMarkerLoss` objects. */
 export function restoreKeptBlocks(
   reply: string,
-  kept: string[],
+  keep: { kept: string[]; sent: string } | undefined,
   label: string
 ): string {
-  if (kept.length === 0) return reply
-  const wrong = kept
-    .map((_, n) => ({ n, seen: reply.split(keepMarker(n)).length - 1 }))
-    .filter(({ seen }) => seen !== 1)
-  if (wrong.length > 0)
-    throw new Error(
-      `${label}: ${wrong.length} kept paragraph marker(s) not returned exactly once (${wrong.map(({ n, seen }) => `KEEP_BLOCK_${n}x${seen}`).join(", ")}) of ${kept.length}`
-    )
-  const restored = reply
+  if (!keep || keep.kept.length === 0) return reply
+  const loss = keptMarkerLoss(keep.sent, reply)
+  if (loss) throw new Error(`${label}: ${loss}`)
+  return reply
     .split("\n")
     .map((line) => {
-      const m = line.match(/^\s*<!-- KEEP_BLOCK_(\d+) -->\s*$/)
-      return m ? kept[Number(m[1])] : line
+      const m = line.match(KEEP_LINE_RE)
+      return m ? keep.kept[Number(m[1])] : line
     })
     .join("\n")
-  if (restored.match(KEEP_MARKER_RE))
-    throw new Error(`${label}: a kept paragraph marker was merged into a line`)
-  return restored
 }
