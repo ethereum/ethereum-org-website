@@ -128,7 +128,7 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
             nested
             content={<p className="text-body">{t(feature.descKey)}</p>}
           >
-            <Info className="ms-1 inline size-[0.875em] translate-y-0.5" />
+            <Info className="ms-1.5 inline size-[0.875em] translate-y-[0.0625em]" />
           </Tooltip>
           {sourceAvailable && (
             <p className="text-sm text-body-medium">
