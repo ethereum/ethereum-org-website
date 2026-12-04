@@ -218,6 +218,76 @@ test.describe("paragraphs English left unchanged", () => {
     )
   })
 
+  test("near-twin paragraphs the model swapped keep a numberless update", () => {
+    const en = (net: string, state: string) =>
+      `Account recovery is ${state} by default on ${net}, so users should check their wallet settings first.`
+    const a = `## S {#s}\n\n${en("mainnet", "enabled")}\n\n${en("testnet", "enabled")}\n`
+    const b = `## S {#s}\n\n${en("mainnet", "enabled")}\n\n${en("testnet", "disabled")}\n`
+    const locMain =
+      "Die Kontowiederherstellung ist im Mainnet standardmäßig aktiviert, daher sollten Nutzer zuerst ihre Wallet-Einstellungen prüfen."
+    // An older wording of the testnet paragraph
+    const locTest =
+      "Im Testnet ist die Wiederherstellung von Konten von Haus aus eingeschaltet; prüfen Sie vorab die Einstellungen."
+    const loc = `## S {#s}\n\n${locMain}\n\n${locTest}\n`
+    // Swapped: the testnet update copies the mainnet wording, the mainnet one drifts
+    const newTest =
+      "Die Kontowiederherstellung ist im Testnet standardmäßig deaktiviert, daher sollten Nutzer zuerst ihre Wallet-Einstellungen prüfen."
+    const newMain =
+      "Im Mainnet ist die Wiederherstellung von Konten standardmäßig eingeschaltet; Nutzer sollten zuerst die Wallet-Einstellungen prüfen."
+    const m = `## S {#s}\n\n${newTest}\n\n${newMain}\n`
+    const out = restoreUnchangedBlocks(a, b, loc, m)
+    expect(out).toContain("deaktiviert")
+  })
+
+  test("near-twin list items the model swapped keep the update", () => {
+    const a =
+      "## S {#s}\n\n- Account recovery is enabled by default on mainnet for every wallet.\n- Account recovery is enabled by default on testnet for every wallet.\n- Wallets list their supported networks.\n"
+    const b = a.replace(
+      "enabled by default on testnet",
+      "disabled by default on testnet"
+    )
+    const loc =
+      "## S {#s}\n\n- Die Kontowiederherstellung ist im Mainnet für jede Wallet standardmäßig aktiviert.\n- Im Testnet ist die Wiederherstellung von Konten bei allen Wallets von Haus aus eingeschaltet.\n- Wallets nennen ihre unterstützten Netzwerke.\n"
+    const m =
+      "## S {#s}\n\n- Die Kontowiederherstellung ist im Testnet für jede Wallet standardmäßig deaktiviert.\n- Im Mainnet ist die Wiederherstellung von Konten bei allen Wallets standardmäßig eingeschaltet.\n- Wallets führen ihre unterstützten Netzwerke auf.\n"
+    const out = restoreUnchangedBlocks(a, b, loc, m)
+    expect(out).toContain("deaktiviert")
+    // The dissimilar item is still restored
+    expect(out).toContain("Wallets nennen ihre unterstützten Netzwerke.")
+  })
+
+  test("a paragraph twin of a changed list item keeps the fresh translation", () => {
+    const a =
+      "## S {#s}\n\nAccount recovery is enabled by default on mainnet for every wallet.\n\n- Account recovery is enabled by default on testnet for every wallet.\n- Wallets list their supported networks.\n"
+    const b = a.replace(
+      "enabled by default on testnet",
+      "disabled by default on testnet"
+    )
+    const loc =
+      "## S {#s}\n\nDie Kontowiederherstellung ist im Mainnet für jede Wallet standardmäßig aktiviert.\n\n- Im Testnet ist die Wiederherstellung von Konten bei allen Wallets eingeschaltet.\n- Wallets nennen ihre unterstützten Netzwerke.\n"
+    const m =
+      "## S {#s}\n\nDie Kontowiederherstellung ist im Mainnet für jede Wallet standardmäßig eingeschaltet.\n\n- Im Testnet ist die Wiederherstellung von Konten bei allen Wallets deaktiviert.\n- Wallets führen ihre unterstützten Netzwerke auf.\n"
+    const out = restoreUnchangedBlocks(a, b, loc, m)
+    expect(out).toContain("standardmäßig eingeschaltet.")
+    expect(out).toContain("Wallets nennen ihre unterstützten Netzwerke.")
+  })
+
+  test("an unrelated paragraph beside a changed one is still restored", () => {
+    const a =
+      "## S {#s}\n\nValidators propose blocks and attest to the blocks of others.\n\nThe deposit contract holds the staked ether on mainnet.\n"
+    const b = a.replace(
+      "holds the staked ether",
+      "records every deposit of staked ether"
+    )
+    const loc =
+      "## S {#s}\n\nValidatoren schlagen Blöcke vor und bestätigen die Blöcke anderer.\n\nDer Einzahlungsvertrag verwahrt das gestakte Ether im Mainnet.\n"
+    const m =
+      "## S {#s}\n\nValidatoren schlagen Blöcke vor und attestieren die Blöcke anderer.\n\nDer Einzahlungsvertrag erfasst jede Einzahlung von gestaktem Ether im Mainnet.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toContain(
+      "bestätigen die Blöcke anderer."
+    )
+  })
+
   test("a block whose links differ from English is not restored", () => {
     const a = "## S {#s}\n\nSee [docs](/a/).\n\nOld.\n"
     const b = a.replace("Old.", "New.")
