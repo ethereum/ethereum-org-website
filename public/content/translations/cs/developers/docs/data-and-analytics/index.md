@@ -26,13 +26,13 @@ Vývojáři pak mohou tato data zpracovávat a transformovat, aby svým uživate
 
 [The Graph](https://thegraph.com/) je indexovací protokol, který poskytuje snadný způsob dotazování na blockchainová data prostřednictvím otevřených API známých jako podgrafy.
 
-S The Graph mohou vývojáři těžit z:
+S The Graph mohou vývojáři těžit z následujícího:
 
-- Decentralizovaného indexování: Umožňuje indexovat blockchainová data prostřednictvím více indexerů, čímž se eliminuje jakýkoli jediný bod selhání.
-- GraphQL dotazů: Poskytuje výkonné rozhraní GraphQL pro dotazování na indexovaná data, díky čemuž je získávání dat velmi jednoduché.
-- Přizpůsobení: Definujte si vlastní logiku pro transformaci a ukládání blockchainových dat a znovu využijte podgrafy publikované jinými vývojáři v síti The Graph.
+- Decentralizované indexování: Umožňuje indexovat blockchainová data prostřednictvím více indexerů, čímž se eliminuje jakýkoli jediný bod selhání
+- GraphQL dotazy: Poskytuje výkonné rozhraní GraphQL pro dotazování na indexovaná data, díky čemuž je získávání dat velmi jednoduché
+- Přizpůsobení: Definujte si vlastní logiku pro transformaci a ukládání blockchainových dat a znovu použijte podgrafy publikované jinými vývojáři v síti The Graph
 
-The Graph také podporuje [Substreams](https://docs.substreams.dev/), které streamují celé bloky z [Firehose](https://firehose.streamingfast.io/) a indexují je pomocí paralelních modulů v Rustu. Hostované koncové body jsou k dispozici od [StreamingFast](https://streamingfast.io/) a [Pinax](https://pinax.network/).
+The Graph také podporuje [Substreams](https://docs.substreams.dev/), které streamují celé bloky z [Firehose](https://firehose.streamingfast.io/) a indexují je pomocí paralelních modulů v jazyce Rust. Hostované koncové body jsou k dispozici od [StreamingFast](https://streamingfast.io/) a [Pinax](https://pinax.network/).
 
 Postupujte podle tohoto [průvodce pro rychlý start](https://thegraph.com/docs/en/quick-start/) a vytvořte, nasaďte a dotazujte se na podgraf během 5 minut.
 
@@ -66,6 +66,12 @@ Chcete-li začít, navštivte [dokumentaci](https://docs.codex.io), vyzkoušejte
 [Mobula](https://mobula.io/) je vysoce výkonné krypto datové API poskytující tržní data v reálném čase i historická data, metadata tokenů, portfolia peněženek a onchain analytiku napříč více než 90 blockchainy. Vývojáři mají přístup k REST a GraphQL koncovým bodům pro ceny tokenů, tržní kapitalizace, objemy obchodů, data o likviditě a zůstatky peněženek napříč více řetězci, aniž by museli provozovat vlastní infrastrukturu. Mobula nabízí jak bezplatné (100 tisíc požadavků/měsíc), tak placené plány pro produkční aplikace.
 
 Chcete-li začít, navštivte [dokumentaci](https://docs.mobula.io), prozkoumejte [referenční příručku API](https://docs.mobula.io/reference/) nebo se zaregistrujte na [řídicím panelu](https://mobula.io/).
+## Mobula {#mobula}
+
+[Mobula](https://mobula.io/) je vysoce výkonné krypto datové API poskytující tržní data v reálném čase i historická data, metadata tokenů, portfolia peněženek a onchain analytiku napříč více než 90 blockchainy. Vývojáři mají přístup k REST a GraphQL koncovým bodům pro ceny tokenů, tržní kapitalizace, objemy obchodů, data o likviditě a zůstatky peněženek napříč více řetězci, aniž by museli provozovat vlastní infrastrukturu. Mobula nabízí jak bezplatné (100 tisíc požadavků/měsíc), tak placené plány pro produkční aplikace.
+
+Chcete-li začít, navštivte [dokumentaci](https://docs.mobula.io), prozkoumejte [referenční příručku API](https://docs.mobula.io/reference/) nebo se zaregistrujte na [řídicím panelu](https://mobula.io/).
+
 ## EVM Query Language {#evm-query-language}
 
 EVM Query Language (EQL) je jazyk podobný SQL navržený pro dotazování na řetězce EVM (Ethereum Virtual Machine). Konečným cílem EQL je podporovat složité relační dotazy na prvotřídní entity EVM řetězce (bloky, účty a transakce) a zároveň poskytnout vývojářům a výzkumníkům ergonomickou syntaxi pro každodenní použití. S EQL mohou vývojáři načítat blockchainová data pomocí známé syntaxe podobné SQL a eliminovat potřebu složitého standardního (boilerplate) kódu. EQL podporuje standardní požadavky na blockchainová data (např. získání nonce a zůstatku účtu na Ethereu nebo načtení aktuální velikosti bloku a časového razítka) a neustále přidává podporu pro složitější požadavky a sady funkcí.
@@ -74,11 +80,17 @@ EVM Query Language (EQL) je jazyk podobný SQL navržený pro dotazování na ř
 [Envio](https://envio.dev/) je indexovací framework, který mění onchain události na dotazovatelné GraphQL API. Podporuje Ethereum a jakýkoli řetězec kompatibilní s EVM. Vývojáři píší obslužné rutiny událostí v TypeScriptu, JavaScriptu nebo ReScriptu, aby poskytovali data v reálném čase i historická data, s podporou reorganizací, víceřetězcovým indexováním a spravovaným hostingem na Envio Cloud nebo vlastním hostingem.
 
 Chcete-li začít, postupujte podle [průvodce pro rychlý start HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) a vytvořte, nasaďte a dotazujte se na indexer.
+## Envio {#envio}
+
+[Envio](https://envio.dev/) je indexovací framework, který mění onchain události na dotazovatelné GraphQL API. Podporuje Ethereum a jakýkoli řetězec kompatibilní s EVM. Vývojáři píší obslužné rutiny událostí v TypeScriptu, JavaScriptu nebo ReScriptu, aby poskytovali data v reálném čase i historická data, s podporou reorganizací, víceřetězcovým indexováním a spravovaným hostingem na Envio Cloud nebo vlastním hostingem.
+
+Chcete-li začít, postupujte podle [průvodce pro rychlý start HyperIndex](https://docs.envio.dev/docs/HyperIndex/quickstart) a vytvořte, nasaďte a dotazujte se na indexer.
+
 ## Další čtení {#further-reading}
 
 - [Zkoumání krypto dat I: Architektury toku dat](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
-- [Přehled sítě Graph](https://thegraph.com/docs/en/about/)
-- [Graph Explorer](https://thegraph.com/explorer)
+- [Přehled sítě The Graph](https://thegraph.com/docs/en/about/)
+- [Průzkumník The Graph](https://thegraph.com/explorer)
 - [Příklady kódu API na Etherscanu](https://etherscan.io/apis#contracts)
 - [Dokumentace API na Blockscoutu](https://docs.blockscout.com/devs/apis)
 - [Průzkumník Beacon chainu Beaconcha.in](https://beaconcha.in)
