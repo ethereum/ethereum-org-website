@@ -152,7 +152,7 @@ const WalletDetailModal = ({
                   ? CheckCircle
                   : XCircle
               return (
-                <li key={feature.key} className="flex items-start gap-2.5">
+                <li key={feature.key} className="mb-0 flex items-start gap-2.5">
                   <Icon className="my-0.5 shrink-0" aria-hidden />
                   <div>
                     <span
