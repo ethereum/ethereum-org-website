@@ -5,7 +5,8 @@
     "link": "https://crecimiento.build/blog/aleph-pop-up-city",
     "type": "popup",
     "country": "AR",
-    "aliases": ["Aleph Crecimiento"]
+    "aliases": ["Aleph Crecimiento"],
+    "logoImage": "https://crecimiento.build/icon.png?icon.31twjm-vw10x7.png"
   },
   {
     "id": "columbia-cryptoeconomics-workshop",
@@ -21,28 +22,32 @@
     "link": "https://dappcon.io/",
     "type": "conference",
     "country": "DE",
-    "aliases": ["Dapp Con"]
+    "aliases": ["Dapp Con"],
+    "logoImage": "https://framerusercontent.com/images/7ZDSfn3xuRIaDGxtbnyrHSLcSdo.png"
   },
   {
     "id": "devcon",
     "name": "Devcon",
     "link": "https://devcon.org/",
     "type": "conference",
-    "aliases": ["Ethereum Devcon"]
+    "aliases": ["Ethereum Devcon"],
+    "logoImage": "https://devcon.org/favicon.svg"
   },
   {
     "id": "devconnect",
     "name": "Devconnect",
     "link": "https://devconnect.org/",
     "type": "conference",
-    "aliases": ["Ethereum Devconnect"]
+    "aliases": ["Ethereum Devconnect"],
+    "logoImage": "https://devconnect.org/android-icon-192x192.png"
   },
   {
     "id": "edge-city",
     "name": "Edge City",
     "link": "https://www.edgecity.live/",
     "type": "popup",
-    "aliases": ["EdgeCity"]
+    "aliases": ["EdgeCity"],
+    "logoImage": "https://cdn.prod.website-files.com/65b2cb5abdecf7cd7747e170/65d5ef0bc440702bf264c788_webclip.png"
   },
   {
     "id": "edge-esmeralda",
@@ -50,7 +55,8 @@
     "link": "https://www.edgeesmeralda.com/",
     "type": "popup",
     "country": "US",
-    "aliases": ["EdgeEsmeralda"]
+    "aliases": ["EdgeEsmeralda"],
+    "logoImage": "https://cdn.prod.website-files.com/65b2cb5abdecf7cd7747e170/65d5ef0bc440702bf264c788_webclip.png"
   },
   {
     "id": "eth-cinco-de-mayo",
@@ -58,7 +64,8 @@
     "link": "https://ethcdm.com/",
     "type": "popup",
     "country": "MX",
-    "aliases": ["ETHCincoDeMayo", "ETH CDM"]
+    "aliases": ["ETHCincoDeMayo", "ETH CDM"],
+    "logoImage": "https://ethcdm.com/android-chrome-512x512.png"
   },
   {
     "id": "eth-seoul",
@@ -66,7 +73,8 @@
     "link": "https://www.ethseoul.org/",
     "type": "conference",
     "country": "KR",
-    "aliases": ["ETHSeoul"]
+    "aliases": ["ETHSeoul"],
+    "logoImage": "https://www.ethseoul.org/apple-icon-114x114.png"
   },
   {
     "id": "ethaccra",
@@ -74,7 +82,8 @@
     "link": "https://ethaccra.xyz/",
     "type": "hackathon",
     "country": "GH",
-    "aliases": ["ETH Accra"]
+    "aliases": ["ETH Accra"],
+    "logoImage": "https://ethaccra.xyz/assets/svgs/2025/ETHAccra-PrimaryIcon.svg"
   },
   {
     "id": "ethbarcelona",
@@ -82,7 +91,8 @@
     "link": "https://ethbarcelona.com/",
     "type": "conference",
     "country": "ES",
-    "aliases": ["ETH Barcelona"]
+    "aliases": ["ETH Barcelona"],
+    "logoImage": "https://ethbarcelona.com/webflow-local/cdn.prod.website-files.com/6423bd30348f0d8c79baea0a/6426b9be02569d9483c8949b_eth-bcn-webclip.png"
   },
   {
     "id": "ethbelgrade",
@@ -90,7 +100,8 @@
     "link": "https://ethbelgrade.rs/",
     "type": "conference",
     "country": "RS",
-    "aliases": ["ETHBelgrade"]
+    "aliases": ["ETHBelgrade"],
+    "logoImage": "https://ethbelgrade.rs/logo.svg"
   },
   {
     "id": "ethberlin",
@@ -98,7 +109,8 @@
     "link": "https://ethberlin.org/",
     "type": "hackathon",
     "country": "DE",
-    "aliases": ["ETH Berlin"]
+    "aliases": ["ETH Berlin"],
+    "logoImage": "https://ethberlin.org/src/assets/icons/android-chrome-192x192.png?v=d49cf8e0928082a766c984d9ed2ec98e"
   },
   {
     "id": "ethbratislava",
@@ -114,7 +126,8 @@
     "link": "https://github.com/ethbrno",
     "type": "hackathon",
     "country": "CZ",
-    "aliases": ["ETH Brno"]
+    "aliases": ["ETH Brno"],
+    "logoImage": "https://avatars.githubusercontent.com/u/114036614?v=4"
   },
   {
     "id": "ethbucharest",
@@ -122,7 +135,8 @@
     "link": "https://ethbucharest.ro/",
     "type": "conference",
     "country": "RO",
-    "aliases": ["ETHBucharest"]
+    "aliases": ["ETHBucharest"],
+    "logoImage": "https://ethbucharest.ro/images/favicons/android-icon-192x192.png"
   },
   {
     "id": "ethcapetown",
@@ -130,7 +144,8 @@
     "link": "https://www.ethcapetown.com/",
     "type": "hackathon",
     "country": "ZA",
-    "aliases": ["ETH Cape Town"]
+    "aliases": ["ETH Cape Town"],
+    "logoImage": "https://www.ethcapetown.com/images/Logo.png"
   },
   {
     "id": "ethcc",
@@ -138,7 +153,8 @@
     "link": "https://ethcc.io/",
     "type": "conference",
     "country": "FR",
-    "aliases": ["Ethereum Community Conference"]
+    "aliases": ["Ethereum Community Conference"],
+    "logoImage": "https://ethcc.io/favicon/icon-512x512.png"
   },
   {
     "id": "ethchiangmai",
@@ -154,7 +170,8 @@
     "link": "https://www.ethcluj.org/",
     "type": "conference",
     "country": "RO",
-    "aliases": ["ETH Cluj", "ETHCluj Conference"]
+    "aliases": ["ETH Cluj", "ETHCluj Conference"],
+    "logoImage": "https://www.ethcluj.org/favicon.png"
   },
   {
     "id": "ethconf",
@@ -162,7 +179,8 @@
     "link": "https://ethconf.com/",
     "type": "conference",
     "country": "US",
-    "aliases": ["ETH Conf"]
+    "aliases": ["ETH Conf"],
+    "logoImage": "https://ethconf.com/icons/favicon.svg"
   },
   {
     "id": "ethdam",
@@ -170,7 +188,8 @@
     "link": "https://www.ethdam.com/",
     "type": "conference",
     "country": "NL",
-    "aliases": ["ETH Dam"]
+    "aliases": ["ETH Dam"],
+    "logoImage": "https://static.wixstatic.com/media/9830df_ed7577bbe715443ba36179918ee4892c%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/9830df_ed7577bbe715443ba36179918ee4892c%7Emv2.png"
   },
   {
     "id": "ethdenver",
@@ -178,7 +197,8 @@
     "link": "https://ethdenver.com/",
     "type": "conference",
     "country": "US",
-    "aliases": ["ETH Denver"]
+    "aliases": ["ETH Denver"],
+    "logoImage": "https://ethdenver.com/assets/apple-touch-icon.png"
   },
   {
     "id": "ethdublin",
@@ -194,7 +214,8 @@
     "link": "https://ethereumargentina.org/",
     "type": "conference",
     "country": "AR",
-    "aliases": ["ETHArgentina", "ETH Argentina"]
+    "aliases": ["ETHArgentina", "ETH Argentina"],
+    "logoImage": "https://ethereumargentina.org/wp-content/uploads/2024/07/Isotipo2024.png"
   },
   {
     "id": "ethereum-cypherpunk-congress",
@@ -208,7 +229,8 @@
     "name": "Ethereum Institutional Forum",
     "link": "https://ethereuminstitutional.org/events",
     "type": "conference",
-    "aliases": ["ETH Institutional Forum"]
+    "aliases": ["ETH Institutional Forum"],
+    "logoImage": "https://ethereuminstitutional.org/forum/icons/main.svg"
   },
   {
     "id": "ethereum-mexico",
@@ -216,7 +238,8 @@
     "link": "https://ethmexico.org/",
     "type": "conference",
     "country": "MX",
-    "aliases": ["Ethereum Mexico", "Ethereum México Conference"]
+    "aliases": ["Ethereum Mexico", "Ethereum México Conference"],
+    "logoImage": "https://ethmexico.org/EthMXIcon_ColorFull.png"
   },
   {
     "id": "ethereum-zurich",
@@ -224,7 +247,8 @@
     "link": "https://ethereumzuri.ch/",
     "type": "conference",
     "country": "CH",
-    "aliases": ["Ethereum Zurich"]
+    "aliases": ["Ethereum Zurich"],
+    "logoImage": "https://ethereumzuri.ch/logo-primary-dark.png?v=2026-03-25c"
   },
   {
     "id": "ethfloripa",
@@ -232,7 +256,8 @@
     "link": "https://www.ethfloripa.com/",
     "type": "popup",
     "country": "BR",
-    "aliases": ["ETHFloripa"]
+    "aliases": ["ETHFloripa"],
+    "logoImage": "https://www.ethfloripa.com/android-chrome-512x512.png"
   },
   {
     "id": "ethgeneva",
@@ -240,7 +265,8 @@
     "link": "https://ethgeneva.com/",
     "type": "conference",
     "country": "CH",
-    "aliases": ["ETH Geneva"]
+    "aliases": ["ETH Geneva"],
+    "logoImage": "https://ethgeneva.com/favicon.svg?v=3"
   },
   {
     "id": "ethglobal-cannes",
@@ -320,7 +346,8 @@
     "link": "https://ethindia.co/",
     "type": "hackathon",
     "country": "IN",
-    "aliases": ["ETH India"]
+    "aliases": ["ETH India"],
+    "logoImage": "https://ethindia.co/assets/favicon/favicon.svg?v=1"
   },
   {
     "id": "ethkl",
@@ -328,7 +355,8 @@
     "link": "https://www.ethkl.org/",
     "type": "conference",
     "country": "MY",
-    "aliases": ["ETH Kuala Lumpur"]
+    "aliases": ["ETH Kuala Lumpur"],
+    "logoImage": "https://www.ethkl.org/ethkl-logo.png"
   },
   {
     "id": "ethlatam",
@@ -343,7 +371,8 @@
     "link": "https://hackathon.ethlima.org/en/",
     "type": "hackathon",
     "country": "PE",
-    "aliases": ["ETH Lima Hackathon"]
+    "aliases": ["ETH Lima Hackathon"],
+    "logoImage": "https://hackathon.ethlima.org/assets/favicon.png"
   },
   {
     "id": "ethlisbon",
@@ -351,7 +380,8 @@
     "link": "https://ethlisbon.devpost.com/",
     "type": "hackathon",
     "country": "PT",
-    "aliases": ["ETH Lisbon"]
+    "aliases": ["ETH Lisbon"],
+    "logoImage": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/001/680/057/datas/large.png"
   },
   {
     "id": "ethmilan",
@@ -359,7 +389,8 @@
     "link": "https://www.ethmilan.xyz/",
     "type": "conference",
     "country": "IT",
-    "aliases": ["ETH Milan"]
+    "aliases": ["ETH Milan"],
+    "logoImage": "https://cdn.prod.website-files.com/695ce91fcef97712a7e7ffd9/69847422794f1432f7290587_web-app-manifest-512x512.png"
   },
   {
     "id": "ethmumbai",
@@ -367,7 +398,8 @@
     "link": "https://www.ethmumbai.in/",
     "type": "hackathon",
     "country": "IN",
-    "aliases": ["ETH Mumbai"]
+    "aliases": ["ETH Mumbai"],
+    "logoImage": "https://www.ethmumbai.in/favicon.png"
   },
   {
     "id": "ethonline",
@@ -382,7 +414,8 @@
     "link": "https://taikai.network/en/home-dao/hackathons/ethoxford/overview",
     "type": "hackathon",
     "country": "GB",
-    "aliases": ["ETHOxford"]
+    "aliases": ["ETHOxford"],
+    "logoImage": "https://taikai.azureedge.net/UFT_1Ak58ywRmeoZc9vSIjEk-phXSyJ9gRYWkvufHhw/rs:fit:350:0:0/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3RhaWthaS1zdG9yYWdlL2ltYWdlcy85ZWE3NTU4MC1iMGMwLTExZWUtOWE5Zi0zYjVlM2I1YzU2MDlmYXZpY29uLTAxLmpwZw"
   },
   {
     "id": "ethprague",
@@ -390,7 +423,8 @@
     "link": "https://ethprague.com/",
     "type": "conference",
     "country": "CZ",
-    "aliases": ["ETH Prague", "ETHPrague Hackathon"]
+    "aliases": ["ETH Prague", "ETHPrague Hackathon"],
+    "logoImage": "https://ethprague.com/favicon-diamond.svg"
   },
   {
     "id": "ethres",
@@ -422,7 +456,8 @@
     "link": "https://www.ethsamba.org/",
     "type": "hackathon",
     "country": "BR",
-    "aliases": ["ETH Samba"]
+    "aliases": ["ETH Samba"],
+    "logoImage": "https://www.ethsamba.org/assets/images/favicon.svg"
   },
   {
     "id": "ethshanghai",
@@ -438,7 +473,8 @@
     "link": "https://www.ethsofia.com/",
     "type": "conference",
     "country": "BG",
-    "aliases": ["ETH Sofia"]
+    "aliases": ["ETH Sofia"],
+    "logoImage": "https://www.ethsofia.com/_assets/framerusercontent.com/images/n1DuXyYlXsPrc0CuWNog4g4RDM.png"
   },
   {
     "id": "ethsydney",
@@ -446,7 +482,8 @@
     "link": "https://www.ethsydney.net/",
     "type": "hackathon",
     "country": "AU",
-    "aliases": ["ETH Sydney Hackathon"]
+    "aliases": ["ETH Sydney Hackathon"],
+    "logoImage": "https://www.ethsydney.net/logo.png"
   },
   {
     "id": "ethtaipei",
@@ -470,7 +507,8 @@
     "link": "https://www.eth-vietnam.com/",
     "type": "conference",
     "country": "VN",
-    "aliases": ["ETH Vietnam"]
+    "aliases": ["ETH Vietnam"],
+    "logoImage": "https://images.squarespace-cdn.com/content/v1/629856e64f44db3799f8e3f6/0e5aa5c5-7215-4a3b-b070-f4a37e37a119/favicon.ico?format=100w"
   },
   {
     "id": "ethwarsaw",
@@ -478,7 +516,8 @@
     "link": "https://ethwarsaw.dev/",
     "type": "conference",
     "country": "PL",
-    "aliases": ["ETH Warsaw"]
+    "aliases": ["ETH Warsaw"],
+    "logoImage": "https://www.ethwarsaw.dev/favicon-ethwarsaw.png"
   },
   {
     "id": "hackfs",
@@ -500,7 +539,8 @@
     "link": "https://www.napuleth.org/",
     "type": "conference",
     "country": "IT",
-    "aliases": ["Napul ETH"]
+    "aliases": ["Napul ETH"],
+    "logoImage": "https://www.napuleth.org/favicon.svg"
   },
   {
     "id": "pragma-cannes",
@@ -540,7 +580,8 @@
     "link": "https://protocol.berlin/",
     "type": "conference",
     "country": "DE",
-    "aliases": ["ProtocolBerg"]
+    "aliases": ["ProtocolBerg"],
+    "logoImage": "https://protocol.berlin/icons/icon-512x512.png?v=2cd6e72472e91fd8dc06cb59eb651ffc"
   },
   {
     "id": "scaling-ethereum",
@@ -561,13 +602,15 @@
     "name": "The Mu",
     "link": "https://themu.xyz/",
     "type": "popup",
-    "aliases": ["Mu Village"]
+    "aliases": ["Mu Village"],
+    "logoImage": "https://framerusercontent.com/images/fQb5a5xeQvYxZIVv3R04BL0kKA.png"
   },
   {
     "id": "zuzalu",
     "name": "Zuzalu",
     "link": "https://www.zuzalu.city/",
     "type": "popup",
-    "aliases": ["Zu Zalu"]
+    "aliases": ["Zu Zalu"],
+    "logoImage": "https://www.zuzalu.city/logo.webp"
   }
 ]

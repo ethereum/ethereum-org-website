@@ -27,6 +27,7 @@
     "endDate": "2026-12-10",
     "online": true,
     "type": "hackathon",
+    "logoImage": "https://cdn.ethglobal.com/events/agenticmarkets/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -43,6 +44,7 @@
     "city": "Cali",
     "country": "CO",
     "type": "popup",
+    "logoImage": "https://images.lumacdn.com/event-covers/sb/d39e95a9-4581-4366-9a04-87770bd7e418.png",
     "evidence": [
       {
         "url": "https://luma.com/soi886zk",
@@ -189,6 +191,7 @@
     "endDate": "2027-04-16",
     "city": "Cannes",
     "country": "FR",
+    "logoImage": "https://cdn.ethglobal.com/events/cannes2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -210,6 +213,7 @@
     "endDate": "2027-04-15",
     "city": "Cannes",
     "country": "FR",
+    "logoImage": "https://cdn.ethglobal.com/events/pragma-cannes2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -285,6 +289,7 @@
     "endDate": "2027-06-16",
     "city": "New York City",
     "country": "US",
+    "logoImage": "https://cdn.ethglobal.com/events/newyork2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -306,6 +311,7 @@
     "endDate": "2027-08-25",
     "city": "Tokyo",
     "country": "JP",
+    "logoImage": "https://cdn.ethglobal.com/events/tokyo2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -327,6 +333,7 @@
     "endDate": "2027-08-24",
     "city": "Tokyo",
     "country": "JP",
+    "logoImage": "https://cdn.ethglobal.com/events/pragma-tokyo2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -390,6 +397,7 @@
     "endDate": "2027-10-16",
     "city": "Lisbon",
     "country": "PT",
+    "logoImage": "https://cdn.ethglobal.com/events/lisbon2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",
@@ -411,6 +419,7 @@
     "endDate": "2027-10-15",
     "city": "Lisbon",
     "country": "PT",
+    "logoImage": "https://cdn.ethglobal.com/events/pragma-lisbon2027/square-logo/default.png",
     "evidence": [
       {
         "url": "https://ethglobal.vercel.app/events",

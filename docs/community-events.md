@@ -12,7 +12,7 @@ Meetup groups (no dates) live separately in `src/data/community-meetups.json`.
 - `series.json`: recurring events (`EventSeries` in `src/lib/types.ts`), one entry per event that recurs in one place (`ethglobal-new-york`, not `ethglobal`) with a stable kebab-case `id`, official `link`, `type`, and ISO 3166-1 alpha-2 `country` (omit for series that move between countries). `aliases` lists the titles the feed uses for the series.
 - `editions.json`: dated events (`CuratedEvent`). `startDate` and `endDate` (both required; equal for a one-day event) are `YYYY-MM-DD`, or `YYYY-MM` when only the month is announced (rendered as "March 2027" and left out of schema.org output). Every edition needs at least one `evidence` entry: the page that states its facts, a verbatim quote, and the date it was checked. Past editions stay in the file; ended events are filtered out at render time.
 
-Images are `https` URLs. The `fetch-meetup-images` task mirrors them to S3 after the release deploys; until then the feed image or a placeholder shows.
+`logoImage` is a square icon from the event's own site (apple-touch-icon, manifest icon or SVG favicon; ETHGlobal editions use `https://cdn.ethglobal.com/events/<slug>/square-logo/default.png`). An edition without one shows its series logo. Skip hosting-platform icons (Luma, Devfolio, GitHub), `.ico` files, and white-on-transparent marks, which vanish on the light tile. Images are `https` URLs. The `fetch-meetup-images` task mirrors them to S3 after the release deploys; until then the feed image or a placeholder shows.
 
 ## Merging with the feed
 
