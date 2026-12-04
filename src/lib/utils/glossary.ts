@@ -338,11 +338,13 @@ export const glossaryToMarkdown = ({
       description,
       ...body,
       `## ${footer["page-glossary-sources-title"]}`,
-      `_${footer["page-glossary-sources"].replace(
-        /<(book|authors)>(.*?)<\/\1>/g,
-        (_, tag: keyof typeof GLOSSARY_SOURCE_LINKS, text: string) =>
-          `[${text}](${GLOSSARY_SOURCE_LINKS[tag]})`
-      )}_`,
+      `_${footer["page-glossary-sources"]
+        .replaceAll("''", "'")
+        .replace(
+          /<(book|authors)>(.*?)<\/\1>/g,
+          (_, tag: keyof typeof GLOSSARY_SOURCE_LINKS, text: string) =>
+            `[${text}](${GLOSSARY_SOURCE_LINKS[tag]})`
+        )}_`,
       `## ${footer["page-glossary-contribute-title"]}`,
       footer["page-glossary-contribute-description"],
       `[${footer["page-glossary-contribute-link"]}](${GLOSSARY_CONTRIBUTE_HREF})`,
