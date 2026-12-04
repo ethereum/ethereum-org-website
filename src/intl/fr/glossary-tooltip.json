@@ -199,7 +199,7 @@
   "holographic-consensus-definition": "Fait référence à la façon dont une décision de grand groupe est prise en laissant un groupe plus restreint de personnes représentatives voter. Ensuite, tous les autres acceptent de s'y conformer, tant qu'ils ont confiance que le petit groupe a fait du bon travail.",
   "homestead-term": "Homestead",
   "homestead-definition": "La deuxième phase de développement d'Ethereum, lancée en mars 2016 au bloc 1 150 000.",
-  "ide-term": "Environnement de développement intégré (EDI)",
+  "ide-term": "Environnement de développement intégré (IDE)",
   "ide-definition": "Une interface utilisateur qui combine généralement un éditeur de code, un compilateur, un environnement d'exécution et un débogueur. <a href=\"/developers/docs/ides/\">Plus d'informations sur les environnements de développement intégrés</a>.",
   "immutable-deployed-code-problem-term": "Problème du code déployé immuable",
   "immutable-deployed-code-problem-definition": "Une fois le code d'un contrat déployé, il ne peut plus être modifié. Cela rend difficile la correction de bogues ou l'ajout de fonctionnalités comme le fait le développement de logiciels standard. <a href=\"/developers/docs/smart-contracts/deploying/\">Plus d'informations sur le déploiement de contrats intelligents</a>.",

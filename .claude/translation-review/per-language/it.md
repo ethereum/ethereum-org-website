@@ -1,5 +1,16 @@
 # it Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `finney` lowercase; `Slasher` vs glossary.json; `issuance` `whistle-blowing` gloss.
+
 ## PR #20037 (intl/pending-dev) -- 2026-12-01 -- Score 9.1/10
 Scope: first full `page-courses.json` (1769 keys), scripted ICU/tag/placeholder/apostrophe (all `''<` doubled)/glossary sweeps over all keys, about 250 keys read against English. tu register and glossary forms (`portafoglio`, `commissione prioritaria`, `ponte`, `layer 2`, `definitività`) consistent. Fixed: widget `Unwrap {value} WETH` was `Scarta` (discard) and `Wrap` was `Avvolgi`, now `Fai il wrap di`/`Fai l'unwrap di` as in the prose (#124); `(L2)` dropped after the layer 2 course name; `Domande risposte` -> `Domande a cui hai risposto`.
 Open: `(PoW)`/`(PoS)` after the spelled-out terms (glossary form, kept); `upgrades-eips-intro-p1` merges the second bold `EIP` into the first (tag count differs from English, renders fine); `Pensa a cosa succede dopo di essi` stiff; `Padronanza del corso` for Course Mastery is a legitimate calque but differs from fr `Maîtrise`.

@@ -1,5 +1,16 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.4/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Keccak-256`, `Ethash`, `Casper FFG`, `LMD-GHOST`, `Geth` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142). `kdf-term` regained `(KDF)`; dropped `(EVM)`/`(IDE)` from link text.
+
+**Open (warnings):**
+
+- `mint` and `issuance` both `발행`; `desci-term` keeps the glossary.json long form `탈중앙화 과학 (DeSci)`.
+
 ## PR #20071 (intl/pending-dev) -- 2026-12-03 -- Score 7.5/10 pre-fix (9.0/10 after)
 Scope: adding-wallets, data-and-analytics, page-wallets-find-wallet.json, learn-quizzes.json. Fixed (critical): drifted unchanged lines in adding-wallets restored to dev (known-patterns #136), only the fee-market bullet, Customize-gas bullet and Walletbeat paragraph kept. JSON and data-and-analytics clean.
 
