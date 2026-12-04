@@ -272,6 +272,19 @@ test.describe("paragraphs English left unchanged", () => {
     expect(out).toContain("Wallets nennen ihre unterstützten Netzwerke.")
   })
 
+  test("a long item of a list with one short changed item is still restored", () => {
+    const a =
+      "## S {#s}\n\n- The wallet must be maintained by an active team that ships regular releases and answers user reports.\n- It is open source.\n"
+    const b = a.replace("It is open source.", "It is fully open source.")
+    const loc =
+      "## S {#s}\n\n- Die Wallet muss von einem aktiven Team gepflegt werden, das regelmäßig Versionen veröffentlicht und Nutzermeldungen beantwortet.\n- Sie ist quelloffen.\n"
+    const m =
+      "## S {#s}\n\n- Die Wallet muss von einem aktiven Team betreut werden, das regelmäßig Releases veröffentlicht und auf Nutzermeldungen antwortet.\n- Sie ist vollständig quelloffen.\n"
+    expect(restoreUnchangedBlocks(a, b, loc, m)).toContain(
+      "gepflegt werden, das regelmäßig Versionen veröffentlicht und Nutzermeldungen beantwortet."
+    )
+  })
+
   test("an unrelated paragraph beside a changed one is still restored", () => {
     const a =
       "## S {#s}\n\nValidators propose blocks and attest to the blocks of others.\n\nThe deposit contract holds the staked ether on mainnet.\n"

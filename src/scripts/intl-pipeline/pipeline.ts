@@ -1788,11 +1788,13 @@ export function restoreUnchangedBlocks(
         start + e,
       ])
       const itemPairs = lcsPairs(units[0].map(unitKey), units[1].map(unitKey))
-      return [{ units, ranges, itemPairs }]
+      return [{ j, units, ranges, itemPairs }]
     })
     // Every English unit that changed in the section, blocks and list items alike
+    // A split list is represented by its changed items, not as a whole
+    const splitB = new Set(lists.map(({ j }) => j))
     const changed = [
-      ...b.filter((_, k) => !pairedB.has(k)),
+      ...b.filter((_, k) => !pairedB.has(k) && !splitB.has(k)),
       ...lists.flatMap(({ units: [, ib], itemPairs }) => {
         const paired = new Set(itemPairs.map(([, j]) => j))
         return ib.filter((_, k) => !paired.has(k))
