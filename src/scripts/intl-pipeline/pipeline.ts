@@ -32,7 +32,12 @@ import {
   serializeFrontmatter,
   setFrontmatterFieldText,
 } from "./lib/llm/frontmatter"
-import { INLINE_CODE_RE, TRANSLATABLE_ATTRIBUTES } from "./lib/shared-patterns"
+import {
+  fenceLanguage,
+  INLINE_CODE_RE,
+  PROSE_FENCE_TAGS,
+  TRANSLATABLE_ATTRIBUTES,
+} from "./lib/shared-patterns"
 import { fenceCode } from "./lib/verify-structure"
 
 /** Pseudo-section id for prose between the frontmatter and the first heading */
@@ -1390,12 +1395,11 @@ export function pipeline(
   if (format === "json") {
     return pipelineJson(englishA, englishB, localeA, config, llm)
   }
-  const merged = pipelineMarkdown(englishA, englishB, localeA, config, llm)
-  return restoreUnchangedBlocks(
+  return restoreUnchangedHeadings(
     englishA,
     englishB,
     localeA,
-    restoreUnchangedHeadings(englishA, englishB, localeA, merged)
+    pipelineMarkdown(englishA, englishB, localeA, config, llm)
   )
 }
 
@@ -1447,30 +1451,6 @@ export function restoreUnchangedHeadings(
     lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
   }
   return lines.join("\n")
-}
-
-/** Body line ranges (heading excluded) by section id; ids that repeat are left out. */
-function sectionBodies(text: string): Map<string, [number, number]> {
-  const lines = text.split("\n")
-  const out = new Map<string, [number, number]>()
-  const seen = new Set<string>()
-  let startLine = 0
-  if (lines[0]?.trim() === "---") {
-    const close = lines.findIndex((l, i) => i > 0 && l.trim() === "---")
-    startLine = close === -1 ? 0 : close + 1
-  }
-  const headings = scanHeadings(text).filter(
-    (h) => h.lineIdx >= startLine && startsSection(lines[h.lineIdx])
-  )
-  out.set(PREAMBLE_ID, [startLine, headings[0]?.lineIdx ?? lines.length])
-  headings.forEach((h, i) => {
-    if (!h.id) return
-    if (seen.has(h.id)) out.delete(h.id)
-    else
-      out.set(h.id, [h.lineIdx + 1, headings[i + 1]?.lineIdx ?? lines.length])
-    seen.add(h.id)
-  })
-  return out
 }
 
 /** Blank-line-separated blocks of `lines[start, end)` as line ranges, fence-aware. */
@@ -1582,17 +1562,6 @@ function numbers(text: string): string {
   return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
 }
 
-/** Index of the candidate most similar to `text`; ties go to the first. */
-function closest(text: string, candidates: string[]): number {
-  let best = -1
-  let bestScore = -1
-  candidates.forEach((c, k) => {
-    const score = similarity(text, c)
-    if (score > bestScore) [best, bestScore] = [k, score]
-  })
-  return best
-}
-
 /** Index pairs of equal items in a longest common subsequence. */
 function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
   const dp = Array.from({ length: a.length + 1 }, () =>
@@ -1631,99 +1600,6 @@ function withMarker(unit: string[], freshFirst: string): string[] {
   return [fresh + unit[0].slice(old.length), ...unit.slice(1)]
 }
 
-/** A unit's words, without link targets, tags or code: URLs would make unrelated paragraphs look alike. */
-const proseWords = (unit: string[]) =>
-  unitKey(unit)
-    .replace(/`[^`\n]*`/g, " ")
-    .replace(/^\s*\[[^\]]+\]:.*$/gm, " ")
-    .replace(/\]\([^)]*\)/g, "]")
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/<[^>]*>/g, " ")
-    .toLowerCase()
-    .match(/[\p{L}\p{N}]+/gu) ?? []
-
-/** Near-twin English paragraphs share nearly every word (`on mainnet` / `on testnet`). */
-function nearTwins(x: string[], y: string[]): boolean {
-  if (x.length < 3 || y.length < 3) return false
-  const counts = new Map<string, number>()
-  for (const w of x) counts.set(w, (counts.get(w) ?? 0) + 1)
-  let shared = 0
-  for (const w of y) {
-    const n = counts.get(w) ?? 0
-    if (n > 0) {
-      shared++
-      counts.set(w, n - 1)
-    }
-  }
-  return (2 * shared) / (x.length + y.length) >= 0.8
-}
-
-/**
- * Put back each locale unit (block or list item) whose English is unchanged,
- * where the pairing is unambiguous. Every unit spliced keeps its line count.
- */
-function restoreUnits(
-  out: string[],
-  a: string[][],
-  b: string[][],
-  loc: string[][],
-  cur: string[][],
-  curRanges: Array<[number, number]>,
-  pairs: Array<[number, number]>,
-  changed: string[][]
-): void {
-  const changedWords = changed.map((c) => ({
-    words: proseWords(c),
-    fingerprint: blockFingerprint(c),
-  }))
-  for (const [i, j] of pairs) {
-    // In code, a line the merge kept as English is code: the locale must match
-    // it, or a stale call the merge corrected would come back
-    if (
-      b[j].some((l) => FENCE_LINE_RE.test(l)) &&
-      cur[j].some((l, k) => l === b[j][k] && loc[i][k] !== l)
-    )
-      continue
-    // A model can swap near-twin paragraphs (`on mainnet` / `on testnet`) and
-    // no check on the translations can tell; keep the fresh output for those.
-    // Twins that differ in links or code are caught by the fingerprint check.
-    const words = proseWords(b[j])
-    const fingerprint = blockFingerprint(b[j])
-    if (
-      changedWords.some(
-        (c) => c.fingerprint === fingerprint && nearTwins(words, c.words)
-      )
-    )
-      continue
-    // A locale unit still in English, even an older wording, keeps the fresh translation
-    if (
-      similarity(unitKey(loc[i]), unitKey(a[i])) >
-      similarity(unitKey(loc[i]), unitKey(cur[j]))
-    )
-      continue
-    if (blockFingerprint(loc[i]) !== blockFingerprint(a[i])) continue
-    if (blockFingerprint(cur[j]) !== blockFingerprint(b[j])) continue
-    // Both translate the same English into one language: a drifted rewording
-    // keeps the length and most bigrams (real pairs: 0.72-1.5x, 0.43+), a
-    // misplaced unit doesn't
-    const [was, now] = [unitKey(loc[i]), unitKey(cur[j])]
-    const ratio = was.length / Math.max(now.length, 1)
-    if (ratio < 0.6 || ratio > 1.67 || similarity(was, now) < 0.35) continue
-    // Same English, same language: the numbers carry over unchanged. A
-    // neighbour English updated (64 -> 96 ETH) the model put here does not.
-    if (numbers(was) !== numbers(now)) continue
-    // Unambiguous only: each is the other's closest unit. Near-identical
-    // paragraphs the model swapped would otherwise trade places.
-    if (
-      closest(now, loc.map(unitKey)) !== i ||
-      closest(was, cur.map(unitKey)) !== j
-    )
-      continue
-    const [s, e] = curRanges[j]
-    out.splice(s, e - s, ...withMarker(loc[i], cur[j][0]))
-  }
-}
-
 /** Unpaired units between LCS anchors, paired by position when both gaps are the same size. */
 function gapPairs(
   pairs: Array<[number, number]>,
@@ -1759,70 +1635,191 @@ function listItemRanges(block: string[]): Array<[number, number]> {
 const listItems = (block: string[]) =>
   listItemRanges(block).map(([s, e]) => block.slice(s, e))
 
-/**
- * A paragraph English left byte-identical keeps the locale's wording. The model
- * retranslates a changed section whole, so its unchanged paragraphs drift from
- * the locale's established terms (known-patterns #130-#135). Blocks map by
- * position, so a section is touched only when the locale mirrors English-A
- * block for block and the merge mirrors English-B.
- */
-export function restoreUnchangedBlocks(
-  englishA: string,
-  englishB: string,
-  localeA: string,
-  merged: string
-): string {
-  const texts = [englishA, englishB, localeA, merged].map((t) => t.split("\n"))
-  const out = texts[3]
-  const bodies = texts.map((t) => sectionBodies(t.join("\n")))
-  const blocksOf = (k: number, id: string) => {
-    const range = bodies[k].get(id)
-    if (!range) return null
-    return blockRanges(texts[k], range[0], range[1]).map(([s, e]) =>
-      texts[k].slice(s, e)
-    )
-  }
-  const sameShapes = (x: string[][], y: string[][]) =>
-    x.length === y.length &&
-    x.every((b, i) => blockShape(b) === blockShape(y[i]))
+const blocksOf = (text: string): string[][] => {
+  const lines = text.split("\n")
+  return blockRanges(lines, 0, lines.length).map(([s, e]) => lines.slice(s, e))
+}
 
-  for (const [id, range] of bodies[3]) {
-    const [a, b, loc, cur] = [0, 1, 2, 3].map((k) => blocksOf(k, id))
-    if (!a || !b || !loc || !cur) continue
-    if (!sameShapes(a, loc) || !sameShapes(b, cur)) continue
-    if (!ratiosAgree(a, loc) || !ratiosAgree(b, cur)) continue
-    const curRanges = blockRanges(out, range[0], range[1])
-    const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
-    const pairedB = new Set(pairs.map(([, j]) => j))
-    // A list with one changed item is a changed block: its other items are restored too
-    const lists = gapPairs(pairs, a.length, b.length).flatMap(([i, j]) => {
-      if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) return []
-      const units = [a[i], b[j], loc[i], cur[j]].map(listItems)
-      if (!sameShapes(units[0], units[2]) || !sameShapes(units[1], units[3]))
-        return []
-      const start = curRanges[j][0]
-      const ranges = listItemRanges(cur[j]).map(([s, e]): [number, number] => [
-        start + s,
-        start + e,
-      ])
-      const itemPairs = lcsPairs(units[0].map(unitKey), units[1].map(unitKey))
-      return [{ j, units, ranges, itemPairs }]
-    })
-    // Every English unit that changed in the section, blocks and list items alike
-    // A split list is represented by its changed items, not as a whole
-    const splitB = new Set(lists.map(({ j }) => j))
-    const changed = [
-      ...b.filter((_, k) => !pairedB.has(k) && !splitB.has(k)),
-      ...lists.flatMap(({ units: [, ib], itemPairs }) => {
-        const paired = new Set(itemPairs.map(([, j]) => j))
-        return ib.filter((_, k) => !paired.has(k))
-      }),
-    ]
-    restoreUnits(out, a, b, loc, cur, curRanges, pairs, changed)
-    for (const { units, ranges, itemPairs } of lists) {
-      const [ia, ib, iloc, icur] = units
-      restoreUnits(out, ia, ib, iloc, icur, ranges, itemPairs, changed)
-    }
+const sameShapes = (x: string[][], y: string[][]) =>
+  x.length === y.length && x.every((b, i) => blockShape(b) === blockShape(y[i]))
+
+export const KEEP_MARKER_RE = /<!-- KEEP_BLOCK_(\d+) -->/g
+const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
+
+/** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */
+const proseFence = (line: string) =>
+  PROSE_FENCE_TAGS.has(fenceLanguage(line.replace(/^\s*(?:```|~~~)/, "")))
+
+/**
+ * The locale's text for an English unit (block or list item) English left
+ * unchanged, when it can stand in for it: a translation (not English still),
+ * carrying the same links, code spans and numbers, and no fence.
+ */
+function keepable(english: string[], locale: string[]): boolean {
+  // Openers only: a closing fence is bare, its opener decides
+  const openers = (unit: string[]) => {
+    let open = false
+    return unit.filter((l) => FENCE_LINE_RE.test(l) && (open = !open))
   }
-  return out.join("\n")
+  if ([...openers(english), ...openers(locale)].some((l) => !proseFence(l)))
+    return false
+  // An indented block is a list continuation or indented code, never standalone
+  if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
+  const [en, loc] = [unitKey(english), unitKey(locale)]
+  if (loc === en || similarity(loc, en) >= 0.7) return false
+  return (
+    blockFingerprint(locale) === blockFingerprint(english) &&
+    numbers(loc) === numbers(en)
+  )
+}
+
+/**
+ * Before a changed section goes to the model, swap each block or list item
+ * English left byte-identical for a marker, and keep the locale's text for it
+ * (known-patterns #130-#138). The model translates only what changed and keeps
+ * the markers; `restoreKeptBlocks` puts the locale's text back by marker, so
+ * no unit is ever paired by guesswork. A section is left whole unless the
+ * locale mirrors old English block for block.
+ */
+export function liftUnchangedBlocks(
+  english: string,
+  englishA: string,
+  locale: string
+): { prose: string; kept: string[] } {
+  const [b, a, loc] = [english, englishA, locale].map(blocksOf)
+  if (!sameShapes(a, loc) || !ratiosAgree(a, loc))
+    return { prose: english, kept: [] }
+  const kept: string[] = []
+  const keep = (lines: string[], indent = "") => {
+    kept.push(unitKey(lines))
+    return `${indent}${keepMarker(kept.length - 1)}`
+  }
+  const replaced = new Map<number, string[]>()
+  const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+  const sameMarker = (x: string, y: string) =>
+    x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
+  for (const [i, j] of pairs)
+    if (keepable(a[i], loc[i]) && sameMarker(loc[i][0], b[j][0]))
+      replaced.set(j, [keep(loc[i])])
+  // A list with one changed item is a changed block: keep its other items
+  for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+    if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
+    // A fence inside the list would hide items from the splitter
+    if ([a[i], b[j], loc[i]].some((u) => u.some((l) => FENCE_LINE_RE.test(l))))
+      continue
+    const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
+    if (!sameShapes(ia, iloc)) continue
+    const keptItems = new Map<number, string>()
+    for (const [x, y] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+      if (
+        keepable(ia[x], iloc[x]) &&
+        // Rebasing a multi-line item onto another marker would break its nesting
+        (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
+      )
+        keptItems.set(
+          y,
+          keep(withMarker(iloc[x], ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
+        )
+    if (keptItems.size > 0)
+      replaced.set(
+        j,
+        ib.flatMap((item, y) => {
+          const marker = keptItems.get(y)
+          return marker === undefined ? item : [marker]
+        })
+      )
+  }
+  if (replaced.size === 0) return { prose: english, kept: [] }
+  const lines = english.split("\n")
+  const ranges = blockRanges(lines, 0, lines.length)
+  for (let j = ranges.length - 1; j >= 0; j--) {
+    const lift = replaced.get(j)
+    if (lift) lines.splice(ranges[j][0], ranges[j][1] - ranges[j][0], ...lift)
+  }
+  return { prose: lines.join("\n"), kept }
+}
+
+const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(0|[1-9]\d*) -->\s*$/
+const CODE_LINE_RE = /^\s*<!-- CODE_BLOCK_(0|[1-9]\d*) -->\s*$/
+
+/**
+ * The shape of a section as tokens: kept and code markers, list items by
+ * bullet, other text, and paragraph breaks. Breaks that change nothing
+ * structural (around a fence marker, between sibling items) are dropped, and
+ * a heading the model echoed on top is ignored (`assembleSection` strips it).
+ */
+function keepSkeleton(text: string): string {
+  const lines = text.split("\n")
+  while (lines.length && !lines[0].trim()) lines.shift()
+  if (lines.length && /^#{1,6}\s/.test(lines[0])) lines.shift()
+  const tokens: string[] = []
+  for (const line of lines) {
+    const keep = line.match(KEEP_LINE_RE)
+    const code = line.match(CODE_LINE_RE)
+    const item = line.match(/^\s*([-*+]|\d+[.)])\s/)
+    const token = !line.trim()
+      ? "|"
+      : keep
+        ? `K${keep[1]}`
+        : code
+          ? `C${code[1]}`
+          : item
+            ? `i${/\d/.test(item[1]) ? "1" : item[1]}`
+            : "t"
+    const last = tokens[tokens.length - 1]
+    if ((token === "|" || token === "t") && last === token) continue
+    tokens.push(token)
+  }
+  return tokens
+    .filter((t, k) => {
+      if (t !== "|") return true
+      const [prev, next] = [tokens[k - 1], tokens[k + 1]]
+      if (prev === undefined || next === undefined) return false
+      if (prev.startsWith("C") || next.startsWith("C")) return false
+      return !(prev.startsWith("i") && next.startsWith("i"))
+    })
+    .join(" ")
+}
+
+/**
+ * Why a reply cannot be assembled from the section as sent, or null. Shared
+ * by the re-send check and the restore, on the reply as returned (placeholders
+ * unexpanded): kept and code markers in the same places, the same list items
+ * and paragraph breaks, and no other KEEP_BLOCK text in any spelling.
+ */
+export function keptMarkerLoss(sent: string, reply: string): string | null {
+  const stray = reply
+    .split("\n")
+    .find((l) => /keep_block/i.test(l) && !KEEP_LINE_RE.test(l))
+  if (stray !== undefined)
+    return `kept-paragraph marker not alone on its line: ${stray.trim().slice(0, 80)}`
+  if (!sent.includes("KEEP_BLOCK"))
+    return reply.includes("KEEP_BLOCK")
+      ? "kept-paragraph marker in a section with nothing kept"
+      : null
+  const [want, got] = [keepSkeleton(sent), keepSkeleton(reply)]
+  if (want === got) return null
+  return `reply shape [${got.slice(0, 120)}] does not match the section sent [${want.slice(0, 120)}]`
+}
+
+/**
+ * Put the locale's kept units back into a reply as returned, validated before
+ * inline code, images and fences expand (those then run over the restored
+ * text too, which holds no placeholders). Throws when `keptMarkerLoss` objects.
+ */
+export function restoreKeptBlocks(
+  reply: string,
+  keep: { kept: string[]; sent: string } | undefined,
+  label: string
+): string {
+  const loss = keptMarkerLoss(keep?.sent ?? "", reply)
+  if (loss) throw new Error(`${label}: ${loss}`)
+  if (!keep) return reply
+  return reply
+    .split("\n")
+    .map((line) => {
+      const m = line.match(KEEP_LINE_RE)
+      return m ? keep.kept[Number(m[1])] : line
+    })
+    .join("\n")
 }

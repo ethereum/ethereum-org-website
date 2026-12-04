@@ -15,6 +15,7 @@ import {
   MAX_PLANNED_PROMPT_BYTES,
   MIN_CONTENT_BUDGET_BYTES,
 } from "../../constants"
+import { keptMarkerLoss, liftUnchangedBlocks } from "../../pipeline"
 
 import {
   type CodeBlock,
@@ -23,6 +24,7 @@ import {
   liftSectionProse,
 } from "./code-block-extractor"
 import { createFileBudget, type FileBudget } from "./cost-meter"
+import { FRONTMATTER_PREFIX } from "./frontmatter"
 import {
   batchSections,
   buildIncrementalPrompt,
@@ -76,6 +78,8 @@ export interface IncrementalPlan {
   inlineCode: Map<string, string[]>
   /** Markdown images lifted out of each TRANSLATE section, by tag index; restored before inline code */
   images: Map<string, string[]>
+  /** The locale's text for units English left unchanged (by KEEP_BLOCK index), and the section as sent */
+  keptBlocks: Map<string, { kept: string[]; sent: string }>
   /**
    * Prompt bytes for the separate code-comment call, 0 when the lifted fences
    * hold no comments. Rendered from the real prompt and counted in
@@ -93,6 +97,8 @@ export interface PlanOptions {
   localeContent: string
   /** Section IDs drift detection says need the LLM */
   sectionIds: string[]
+  /** English the locale was translated from; unchanged units are kept by marker */
+  englishAContent?: string
   glossaryTerms: Map<string, string>
 }
 
@@ -112,6 +118,7 @@ export function planIncrementalBatches(
     localeContent,
     sectionIds,
     glossaryTerms,
+    englishAContent,
   } = options
 
   if (sectionIds.length === 0) return null
@@ -123,6 +130,32 @@ export function planIncrementalBatches(
     sectionIds,
     fileType
   )
+
+  // Units English left unchanged never reach the model: the locale keeps its
+  // wording for them, by marker (see liftUnchangedBlocks).
+  const keptBlocks = new Map<string, { kept: string[]; sent: string }>()
+  if (fileType === "markdown" && englishAContent !== undefined) {
+    const before = new Map(extract(englishAContent).map((s) => [s.id, s.body]))
+    const current = new Map(extract(localeContent).map((s) => [s.id, s.body]))
+    for (const section of sectionList) {
+      if (section.action !== "TRANSLATE" || section.headingText === undefined)
+        continue
+      if (section.id.startsWith(FRONTMATTER_PREFIX)) continue
+      const [englishA, locale] = [
+        before.get(section.id),
+        current.get(section.id),
+      ]
+      if (englishA === undefined || locale === undefined) continue
+      const { prose, kept } = liftUnchangedBlocks(
+        section.content || "",
+        englishA,
+        locale
+      )
+      if (kept.length === 0) continue
+      section.content = prose
+      keptBlocks.set(section.id, { kept, sent: prose })
+    }
+  }
 
   // Lift code fences out before anything measures or sends a section. The
   // incremental path used to send section bodies completely raw, so a
@@ -157,6 +190,12 @@ export function planIncrementalBatches(
       if (lifted.images.length) images.set(section.id, lifted.images)
       section.content = lifted.prose
     }
+  }
+
+  // Markers are checked against the section exactly as it goes out
+  for (const section of sectionList) {
+    const keep = keptBlocks.get(section.id)
+    if (keep) keep.sent = section.content || ""
   }
 
   const translateSections = sectionList.filter((s) => s.action === "TRANSLATE")
@@ -313,16 +352,24 @@ export function planIncrementalBatches(
         ? (id, reply) => {
             const sent = sentContent.get(id)
             if (sent === undefined) return null
-            return sectionCodeLoss(
+            const code = sectionCodeLoss(
               sent,
               reply,
               inlineCode.get(id),
               images.get(id)
             )
+            const kept = keptMarkerLoss(keptBlocks.get(id)?.sent ?? "", reply)
+            if (!kept) return code
+            return {
+              markers: (code?.markers ?? 0) + 1,
+              spans: code?.spans ?? 0,
+              detail: [code?.detail, kept].filter(Boolean).join(", "),
+            }
           }
         : null,
     inlineCode,
     images,
+    keptBlocks,
     commentPromptBytes,
   }
 }

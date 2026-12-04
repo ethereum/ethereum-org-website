@@ -107,6 +107,7 @@ import {
   findStructuralRegressions,
   getLlmSectionIds,
   pipeline,
+  restoreKeptBlocks,
 } from "./pipeline"
 
 // ---------------------------------------------------------------------------
@@ -304,7 +305,8 @@ async function buildGeminiTranslator(
   fileType: "markdown" | "json",
   filePath: string,
   locale: string,
-  sectionIds: string[]
+  sectionIds: string[],
+  englishAContent: string
 ): Promise<{
   translator: LlmTranslator
   tokens: { input: number; output: number }
@@ -341,6 +343,7 @@ async function buildGeminiTranslator(
     localeContent,
     sectionIds,
     glossaryTerms,
+    englishAContent,
   })
 
   if (!planned) {
@@ -360,6 +363,7 @@ async function buildGeminiTranslator(
     codeLoss,
     inlineCode,
     images,
+    keptBlocks,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -436,7 +440,10 @@ async function buildGeminiTranslator(
       )
     if (complaint)
       log(
-        `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
+        complaint.includes("kept-paragraph") ||
+          complaint.includes("section sent")
+          ? `  batch ${index + 1}/${plan.length} still breaks its kept paragraphs; the section will fail at restore: ${complaint}`
+          : `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
         "warn"
       )
     Object.assign(allTranslations, translations)
@@ -475,19 +482,27 @@ async function buildGeminiTranslator(
       const translated = Object.hasOwn(allTranslations, sectionId)
         ? allTranslations[sectionId]
         : undefined
-      if (!translated) return englishFallback
+      const label = `${filePath} (${locale}) section "${sectionId}"`
+      const keep = keptBlocks.get(sectionId)
+      // English stands in for a missing reply, which would also drop the
+      // locale's kept paragraphs: fail instead
+      if (!translated) {
+        if (keep)
+          throw new Error(
+            `${label}: no reply for a section with kept paragraphs`
+          )
+        return englishFallback
+      }
+      const withKept = restoreKeptBlocks(translated, keep, label)
       const prose = restoreSectionProse(
-        translated,
+        withKept,
         inlineCode.get(sectionId),
         images.get(sectionId)
       )
       const blocks = codeBlocks.get(sectionId)
-      if (!blocks || blocks.length === 0) return prose
-      return restoreCodeBlocksStrict(
-        prose,
-        blocks,
-        `${filePath} (${locale}) section "${sectionId}"`
-      )
+      return blocks && blocks.length > 0
+        ? restoreCodeBlocksStrict(prose, blocks, label)
+        : prose
     },
     tokens: { input: totalInput, output: totalOutput },
   }
@@ -751,7 +766,8 @@ async function runIncremental(
       file.type,
       file.path,
       locale,
-      llmSectionIds
+      llmSectionIds,
+      englishA
     )
     translator = geminiResult.translator
     tokens = geminiResult.tokens
