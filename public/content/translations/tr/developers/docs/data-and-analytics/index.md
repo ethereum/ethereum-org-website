@@ -24,15 +24,15 @@ Geliştiriciler daha sonra bu verileri işleyip dönüştürerek kullanıcılar�
 
 ## The Graph {#the-graph}
 
-[The Graph](https://thegraph.com/), alt grafikler olarak bilinen açık API'ler aracılığıyla Blokzincir verilerini sorgulamanın kolay bir yolunu sağlayan bir endeksleme Protokolüdür.
+[The Graph](https://thegraph.com/), alt grafikler olarak bilinen açık API'ler aracılığıyla blokzincir verilerini sorgulamanın kolay bir yolunu sağlayan bir endeksleme protokolüdür.
 
-The Graph ile geliştiriciler şunlardan yararlanabilir:
+The Graph ile geliştiriciler şunlardan faydalanabilir:
 
 - Merkeziyetsiz endeksleme: Blokzincir verilerinin birden fazla endeksleyici aracılığıyla endekslenmesini sağlar, böylece tek bir hata noktasını ortadan kaldırır
 - GraphQL sorguları: Endekslenmiş verileri sorgulamak için güçlü bir GraphQL arayüzü sağlayarak veri alımını son derece basit hale getirir
 - Özelleştirme: Blokzincir verilerini dönüştürmek ve depolamak için kendi mantığınızı tanımlayın ve The Graph Ağı'nda diğer geliştiriciler tarafından yayınlanan alt grafikleri yeniden kullanın
 
-The Graph ayrıca, [Firehose](https://firehose.streamingfast.io/)'dan tam Blokları aktaran ve bunları paralel Rust modülleriyle endeksleyen [Substreams](https://docs.substreams.dev/)'i de destekler. Barındırılan uç noktalar [StreamingFast](https://streamingfast.io/) ve [Pinax](https://pinax.network/) üzerinden mevcuttur.
+The Graph ayrıca, [Firehose](https://firehose.streamingfast.io/)'dan tam blokları aktaran ve bunları paralel Rust modülleriyle endeksleyen [Substreams](https://docs.substreams.dev/)'i de destekler. Barındırılan uç noktalar [StreamingFast](https://streamingfast.io/) ve [Pinax](https://pinax.network/) üzerinden mevcuttur.
 
 5 dakika içinde bir alt grafik oluşturmak, dağıtmak ve sorgulamak için bu [hızlı başlangıç](https://thegraph.com/docs/en/quick-start/) kılavuzunu izleyin.
 
@@ -62,13 +62,9 @@ Başlamak için, [SubQuery'nin yönetilen hizmetinde](https://managedservice.sub
 
 Başlamak için [belgeleri](https://docs.codex.io) ziyaret edin, [Gezgini](https://docs.codex.io/explore) deneyin veya [panoya](https://dashboard.codex.io/signup) kaydolun.
 
-
-[Mobula](https://mobula.io/), 90'dan fazla blokzincirde gerçek zamanlı ve geçmiş piyasa verileri, Token meta verileri, Cüzdan portföyleri ve zincir içi analitikler sağlayan yüksek performanslı bir kripto veri API'sidir. Geliştiriciler, kendi altyapılarını çalıştırmadan Token fiyatları, piyasa değerleri, işlem hacimleri, Likidite verileri ve çok zincirli Cüzdan bakiyeleri için REST ve GraphQL uç noktalarına erişebilirler. Mobula, üretim uygulamaları için hem ücretsiz (ayda 100 bin istek) hem de ücretli planlar sunar.
-
-Başlamak için [belgeleri](https://docs.mobula.io) ziyaret edin, [API referansını](https://docs.mobula.io/reference/) keşfedin veya [panoya](https://mobula.io/) kaydolun.
 ## Mobula {#mobula}
 
-[Mobula](https://mobula.io/), 90'dan fazla Blokzincirde gerçek zamanlı ve geçmiş piyasa verileri, Token meta verileri, Cüzdan portföyleri ve zincir içi analitikler sağlayan yüksek performanslı bir kripto veri API'sidir. Geliştiriciler, kendi altyapılarını çalıştırmadan Token fiyatları, piyasa değerleri, işlem hacimleri, Likidite verileri ve çok zincirli Cüzdan bakiyeleri için REST ve GraphQL uç noktalarına erişebilirler. Mobula, üretim uygulamaları için hem ücretsiz (ayda 100 bin istek) hem de ücretli planlar sunar.
+[Mobula](https://mobula.io/), 90'dan fazla blokzincirde gerçek zamanlı ve geçmiş piyasa verileri, Token meta verileri, Cüzdan portföyleri ve zincir içi analitikler sağlayan yüksek performanslı bir kripto veri API'sidir. Geliştiriciler, kendi altyapılarını çalıştırmadan Token fiyatları, piyasa değerleri, işlem hacimleri, Likidite verileri ve çok zincirli Cüzdan bakiyeleri için REST ve GraphQL uç noktalarına erişebilirler. Mobula, üretim uygulamaları için hem ücretsiz (ayda 100 bin istek) hem de ücretli planlar sunar.
 
 Başlamak için [belgeleri](https://docs.mobula.io) ziyaret edin, [API referansını](https://docs.mobula.io/reference/) keşfedin veya [panoya](https://mobula.io/) kaydolun.
 
@@ -76,10 +72,6 @@ Başlamak için [belgeleri](https://docs.mobula.io) ziyaret edin, [API referans�
 
 EVM Sorgu Dili (EQL), EVM (Ethereum Sanal Makinesi) zincirlerini sorgulamak için tasarlanmış SQL benzeri bir dildir. EQL'nin nihai amacı, geliştiricilere ve araştırmacılara günlük kullanım için ergonomik bir sözdizimi sağlarken EVM zincirinin birinci sınıf vatandaşları (bloklar, hesaplar ve işlemler) üzerinde karmaşık ilişkisel sorguları desteklemektir. EQL ile geliştiriciler, tanıdık SQL benzeri sözdizimini kullanarak blokzincir verilerini getirebilir ve karmaşık ortak kod (boilerplate) ihtiyacını ortadan kaldırabilir. EQL, standart blokzincir veri isteklerini (örneğin, Ethereum'da bir Hesabın nonce'unu ve bakiyesini almak veya mevcut Blok boyutunu ve zaman damgasını getirmek) destekler ve daha karmaşık istekler ile özellik setleri için sürekli olarak destek eklemektedir.
 
-
-[Envio](https://envio.dev/), zincir içi olayları sorgulanabilir bir GraphQL API'sine dönüştüren bir endeksleme çerçevesidir. Ethereum'u ve EVM uyumlu herhangi bir Zinciri destekler. Geliştiriciler; yeniden düzenleme desteği, çok zincirli endeksleme ve Envio Cloud üzerinde yönetilen barındırma veya kendi kendine barındırma seçenekleriyle gerçek zamanlı ve geçmiş verileri sunmak için TypeScript, JavaScript veya ReScript dillerinde olay işleyicileri yazarlar.
-
-Başlamak için, bir endeksleyici oluşturmak, dağıtmak ve sorgulamak üzere [HyperIndex hızlı başlangıç kılavuzunu](https://docs.envio.dev/docs/HyperIndex/quickstart) izleyin.
 ## Envio {#envio}
 
 [Envio](https://envio.dev/), zincir içi olayları sorgulanabilir bir GraphQL API'sine dönüştüren bir endeksleme çerçevesidir. Ethereum'u ve EVM uyumlu herhangi bir Zinciri destekler. Geliştiriciler; yeniden düzenleme desteği, çok zincirli endeksleme ve Envio Cloud üzerinde yönetilen barındırma veya kendi kendine barındırma seçenekleriyle gerçek zamanlı ve geçmiş verileri sunmak için TypeScript, JavaScript veya ReScript dillerinde olay işleyicileri yazarlar.

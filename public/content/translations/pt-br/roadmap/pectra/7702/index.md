@@ -1,13 +1,12 @@
 ---
 title: Pectra EIP-7702
-metaTitle: Diretrizes da EIP-7702 na Pectra
-description: "Saiba mais sobre a EIP-7702 na atualização Pectra"
+metaTitle: Diretrizes do EIP-7702 na Pectra
+description: Saiba mais sobre o EIP-7702 na atualização Pectra
 lang: pt-br
 ---
 
 ## Resumo {#abstract}
-
-A EIP-7702 define um mecanismo para adicionar código a uma EOA. Esta proposta permite que as EOAs, as contas legadas do Ethereum, recebam melhorias de funcionalidade de curto prazo, aumentando a usabilidade dos aplicativos. Isso é feito definindo um ponteiro para um código já implantado usando um novo tipo de transação: 4.
+O EIP-7702 define um mecanismo para adicionar código a uma EOA. Esta proposta permite que as EOAs, as contas legadas do Ethereum, recebam melhorias de funcionalidade de curto prazo, aumentando a usabilidade dos aplicativos. Isso é feito definindo um ponteiro para um código já implantado usando um novo tipo de transação: 4.
 
 Este novo tipo de transação introduz uma lista de autorização. Cada tupla de autorização na lista é definida como
 
@@ -23,12 +22,10 @@ Este novo tipo de transação introduz uma lista de autorização. Cada tupla de
 Uma delegação pode ser redefinida delegando para o endereço nulo.
 
 A chave privada da EOA mantém controle total sobre a conta após a delegação. Por exemplo, delegar para um Safe não torna a conta uma multisig porque ainda há uma única chave que pode contornar qualquer política de assinatura. Daqui para frente, os desenvolvedores devem projetar com a suposição de que qualquer participante do sistema pode ser um contrato inteligente. Para desenvolvedores de contratos inteligentes, não é mais seguro presumir que `tx.origin` se refere a uma EOA.
-
 ## Melhores práticas {#best-practices}
-
 **Abstração de conta**: Um contrato de delegação deve se alinhar aos padrões mais amplos de abstração de conta (AA) do Ethereum para maximizar a compatibilidade. Em particular, o ideal é que seja compatível ou esteja em conformidade com o ERC-4337.
 
-**Design não permissionado e resistente à censura**: O Ethereum valoriza a participação não permissionada. Um contrato de delegação NÃO DEVE codificar rigidamente ou depender de um único retransmissor ou serviço "confiável". Isso inutilizaria a conta se o retransmissor ficasse offline. Recursos como processamento em lote (por exemplo, approve+transferFrom) podem ser usados pela própria EOA sem um retransmissor. Para desenvolvedores de aplicativos que desejam usar recursos avançados habilitados pela EIP-7702 (Abstração de Gás, Saques com Preservação de Privacidade), você precisará de um retransmissor. Embora existam diferentes arquiteturas de retransmissores, nossa recomendação é usar [empacotadores ERC-4337](https://www.erc4337.io/bundlers) apontando pelo menos para o [ponto de entrada 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) porque:
+**Design não permissionado e resistente à censura**: O Ethereum valoriza a participação não permissionada. Um contrato de delegação NÃO DEVE codificar rigidamente (hard-code) ou depender de um único retransmissor (relayer) ou serviço "confiável". Isso inutilizaria a conta se o retransmissor ficasse offline. Recursos como processamento em lote (por exemplo, approve+transferFrom) podem ser usados pela própria EOA sem um retransmissor. Para desenvolvedores de aplicativos que desejam usar recursos avançados habilitados pelo EIP-7702 (Abstração de Gás, Saques com Preservação de Privacidade), você precisará de um retransmissor. Embora existam diferentes arquiteturas de retransmissores, nossa recomendação é usar [empacotadores ERC-4337](https://www.erc4337.io/bundlers) apontando pelo menos para o [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) porque:
 
 - Eles fornecem interfaces padronizadas para retransmissão
 - Incluem sistemas de pagador integrados
@@ -40,7 +37,7 @@ Em outras palavras, qualquer pessoa deve ser capaz de atuar como patrocinador/re
 
 **Integração de aplicativos descentralizados (dapps) via interfaces de carteira**:
 
-Dado que as carteiras colocarão em uma lista de permissões contratos de delegação específicos para a EIP-7702, os dapps não devem esperar solicitar diretamente autorizações da EIP-7702. Em vez disso, a integração deve ocorrer por meio de interfaces de carteira padronizadas:
+Dado que as carteiras colocarão em uma lista de permissões (whitelist) contratos de delegação específicos para o EIP-7702, os dapps não devem esperar solicitar diretamente autorizações do EIP-7702. Em vez disso, a integração deve ocorrer por meio de interfaces de carteira padronizadas:
 
 - **ERC-5792 (`wallet_sendCalls`)**: Permite que os dapps solicitem às carteiras a execução de chamadas em lote, facilitando funcionalidades como processamento em lote de transações e abstração de gás.
 
@@ -48,12 +45,12 @@ Dado que as carteiras colocarão em uma lista de permissões contratos de delega
 
 Ao utilizar essas interfaces, os dapps podem acessar as funcionalidades de conta inteligente fornecidas pelo EIP-7702 sem gerenciar diretamente as delegações, garantindo compatibilidade e segurança em diferentes implementações de carteira.
 
-> Nota: Não há um método padronizado para os dapps solicitarem assinaturas de autorização da EIP-7702 diretamente. Os dapps devem depender de interfaces de carteira específicas, como a ERC-6900, para aproveitar os recursos da EIP-7702.
+> Nota: Não há um método padronizado para os dapps solicitarem assinaturas de autorização do EIP-7702 diretamente. Os dapps devem contar com interfaces de carteira específicas, como o ERC-6900, para aproveitar os recursos do EIP-7702.
 
 Para mais informações:
 
-- [Especificação da ERC-5792](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-5792.md)
-- [Especificação da ERC-6900](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6900.md)
+- [Especificação do ERC-5792](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-5792.md)
+- [Especificação do ERC-6900](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6900.md)
 
 **Evitando a dependência de fornecedor (Vendor Lock-In)**: Em linha com o que foi dito acima, uma boa implementação é neutra em relação ao fornecedor e interoperável. Isso geralmente significa aderir aos padrões emergentes para contas inteligentes. Por exemplo, a [Modular Account da Alchemy](https://github.com/alchemyplatform/modular-account) usa o padrão ERC-6900 para contas inteligentes modulares e foi projetada com o "uso interoperável não permissionado" em mente.
 
@@ -72,45 +69,43 @@ Por exemplo, o [SafeEIP7702Proxy](https://docs.safe.global/advanced/eip-7702/770
 Contras do padrão Proxy:
 
 - **Dependência de atores externos**: Você precisa confiar em uma equipe externa para não atualizar para um contrato inseguro.
-
 ## Considerações de segurança {#security-considerations}
 
-**Guarda de reentrância**: Com a introdução da delegação da EIP-7702, a conta de um usuário pode alternar dinamicamente entre uma conta de propriedade externa (EOA) e um contrato inteligente (SC). Essa flexibilidade permite que a conta inicie transações e seja o alvo de chamadas. Como resultado, cenários em que uma conta chama a si mesma e faz chamadas externas terão `msg.sender` igual a `tx.origin`, o que prejudica certas suposições de segurança que anteriormente dependiam de `tx.origin` ser sempre uma EOA.
+**Guarda de reentrância**: Com a introdução da delegação do EIP-7702, a conta de um usuário pode alternar dinamicamente entre uma Conta de Propriedade Externa (EOA) e um Contrato Inteligente (SC). Essa flexibilidade permite que a conta inicie transações e seja o alvo de chamadas. Como resultado, cenários em que uma conta chama a si mesma e faz chamadas externas terão `msg.sender` igual a `tx.origin`, o que prejudica certas suposições de segurança que antes dependiam de `tx.origin` ser sempre uma EOA.
 
 Para desenvolvedores de contratos inteligentes, não é mais seguro presumir que `tx.origin` se refere a uma EOA. Da mesma forma, usar `msg.sender == tx.origin` como uma salvaguarda contra ataques de reentrada não é mais uma estratégia confiável.
 
 Daqui para frente, os desenvolvedores devem projetar com a suposição de que qualquer participante do sistema pode ser um contrato inteligente. Alternativamente, eles poderiam implementar proteção explícita contra reentrada usando guardas de reentrância com padrões de modificador `nonReentrant`. Recomendamos seguir um modificador auditado, por exemplo, o [Reentrancy Guard da OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Eles também poderiam usar uma [variável de armazenamento transitório](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
-**Considerações de segurança de inicialização**
+**Considerações de segurança na inicialização**
 
-A implementação de contratos de delegação da EIP-7702 introduz desafios de segurança específicos, particularmente em relação ao processo de inicialização. Uma vulnerabilidade crítica surge quando a função de inicialização (`init`) é acoplada atomicamente ao processo de delegação. Nesses casos, um frontrunner poderia interceptar a assinatura de delegação e executar a função `init` com parâmetros alterados, potencialmente assumindo o controle da conta.
+A implementação de contratos de delegação do EIP-7702 introduz desafios de segurança específicos, particularmente em relação ao processo de inicialização. Uma vulnerabilidade crítica surge quando a função de inicialização (`init`) é acoplada atomicamente ao processo de delegação. Nesses casos, um frontrunner poderia interceptar a assinatura de delegação e executar a função `init` com parâmetros alterados, potencialmente assumindo o controle da conta.
 
-Esse risco é especialmente pertinente ao tentar usar implementações existentes de Conta de Contrato Inteligente (SCA) com a EIP-7702 sem modificar seus mecanismos de inicialização.
+Esse risco é especialmente pertinente ao tentar usar implementações existentes de Conta de Contrato Inteligente (SCA) com o EIP-7702 sem modificar seus mecanismos de inicialização.
 
 **Soluções para mitigar vulnerabilidades de inicialização**
 
 - Implementar `initWithSig`  
   Substitua a função `init` padrão por uma função `initWithSig` que exige que o usuário assine os parâmetros de inicialização. Essa abordagem garante que a inicialização só possa prosseguir com o consentimento explícito do usuário, mitigando assim os riscos de inicialização não autorizada.
 
-- Utilizar o EntryPoint da ERC-4337  
-  Exija que a função de inicialização seja chamada exclusivamente do contrato EntryPoint da ERC-4337. Esse método aproveita a estrutura padronizada de validação e execução fornecida pela ERC-4337, adicionando uma camada adicional de segurança ao processo de inicialização.  
-  _(Veja: [Documentação da Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
+- Utilizar o EntryPoint do ERC-4337  
+  Exija que a função de inicialização seja chamada exclusivamente do contrato EntryPoint do ERC-4337. Este método aproveita a estrutura padronizada de validação e execução fornecida pelo ERC-4337, adicionando uma camada adicional de segurança ao processo de inicialização.  
+  _(Veja: [Documentação do Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
-Ao adotar essas soluções, os desenvolvedores podem aprimorar a segurança dos contratos de delegação da EIP-7702, protegendo-se contra possíveis ataques de frontrunning durante a fase de inicialização.
+Ao adotar essas soluções, os desenvolvedores podem aprimorar a segurança dos contratos de delegação do EIP-7702, protegendo-se contra possíveis ataques de frontrunning durante a fase de inicialização.
 
-**Colisões de armazenamento** A delegação de código não limpa o armazenamento existente. Ao migrar de um contrato de delegação para outro, os dados residuais do contrato anterior permanecem. Se o novo contrato utilizar os mesmos slots de armazenamento, mas os interpretar de forma diferente, isso pode causar um comportamento não intencional. Por exemplo, se a delegação inicial foi para um contrato onde um slot de armazenamento representa um `bool`, e a delegação subsequente é para um contrato onde o mesmo slot representa um `uint`, a incompatibilidade pode levar a resultados imprevisíveis.
+**Colisões de armazenamento**: Delegar código não limpa o armazenamento existente. Ao migrar de um contrato de delegação para outro, os dados residuais do contrato anterior permanecem. Se o novo contrato utilizar os mesmos slots de armazenamento, mas os interpretar de forma diferente, isso pode causar um comportamento indesejado. Por exemplo, se a delegação inicial foi para um contrato onde um slot de armazenamento representa um `bool`, e a delegação subsequente é para um contrato onde o mesmo slot representa um `uint`, a incompatibilidade pode levar a resultados imprevisíveis.
 
-**Riscos de phishing** Com a implementação da delegação da EIP-7702, os ativos na conta de um usuário podem ser totalmente controlados por contratos inteligentes. Se um usuário delegar sua conta sem saber a um contrato malicioso, um invasor poderá facilmente obter o controle e roubar fundos. Ao usar `chain_id=0`, a delegação é aplicada a todos os IDs de cadeia. Delegue apenas a um contrato imutável (nunca delegue a um proxy) e apenas a contratos que foram implantados usando CREATE2 (com initcode padrão - sem contratos metamórficos) para que o implantador não possa implantar algo diferente no mesmo endereço em outro lugar. Caso contrário, sua delegação coloca sua conta em risco em todas as outras cadeias EVM.
+**Riscos de phishing**: Com a implementação da delegação do EIP-7702, os ativos na conta de um usuário podem ser totalmente controlados por contratos inteligentes. Se um usuário delegar sua conta sem saber para um contrato malicioso, um invasor poderá facilmente obter o controle e roubar fundos. Ao usar `chain_id=0`, a delegação é aplicada a todos os IDs de cadeia. Delegue apenas para um contrato imutável (nunca delegue para um proxy) e apenas para contratos que foram implantados usando CREATE2 (com initcode padrão - sem contratos metamórficos) para que o implantador não possa implantar algo diferente no mesmo endereço em outro lugar. Caso contrário, sua delegação coloca sua conta em risco em todas as outras cadeias EVM.
 
 Quando os usuários realizam assinaturas delegadas, o contrato de destino que recebe a delegação deve ser exibido de forma clara e proeminente para ajudar a mitigar os riscos de phishing.
 
-Se uma conta já foi delegada a um contrato que você não reconhece, [Como verificar e remover uma delegação da EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) mostra como encontrar a delegação e limpá-la.
+Se uma conta já foi delegada a um contrato que você não reconhece, [Como verificar e remover uma delegação do EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) mostra como encontrar a delegação e limpá-la.
 
-**Superfície de confiança mínima e segurança**: Embora ofereça flexibilidade, um contrato de delegação deve manter sua lógica principal mínima e auditável. O contrato é efetivamente uma extensão da EOA do usuário, portanto, qualquer falha pode ser catastrófica. As implementações devem seguir as melhores práticas da comunidade de segurança de contratos inteligentes. Por exemplo, as funções de construtor ou inicializador devem ser cuidadosamente protegidas – conforme destacado pela Alchemy, se usar um padrão de proxy sob a EIP-7702, um inicializador desprotegido pode permitir que um invasor assuma o controle da conta. As equipes devem ter como objetivo manter o código onchain simples: o contrato da EIP-7702 da Ambire tem apenas cerca de 200 linhas de Solidity, minimizando deliberadamente a complexidade para reduzir bugs. Deve-se encontrar um equilíbrio entre uma lógica rica em recursos e a simplicidade que facilita a auditoria.
+**Superfície de confiança mínima e segurança**: Embora ofereça flexibilidade, um contrato de delegação deve manter sua lógica principal mínima e auditável. O contrato é efetivamente uma extensão da EOA do usuário, portanto, qualquer falha pode ser catastrófica. As implementações devem seguir as melhores práticas da comunidade de segurança de contratos inteligentes. Por exemplo, as funções de construtor ou inicializador devem ser cuidadosamente protegidas – como destacado pela Alchemy, se usar um padrão de proxy sob o EIP-7702, um inicializador desprotegido pode permitir que um invasor assuma o controle da conta. As equipes devem ter como objetivo manter o código onchain simples: o contrato EIP-7702 da Ambire tem apenas cerca de 200 linhas de Solidity, minimizando deliberadamente a complexidade para reduzir bugs. Deve-se encontrar um equilíbrio entre uma lógica rica em recursos e a simplicidade que facilita a auditoria.
 
 ### Implementações conhecidas {#known-implementations}
-
-Devido à natureza da EIP-7702, recomenda-se que as carteiras tenham cautela ao ajudar os usuários a delegar a um contrato de terceiros. Listada abaixo está uma coleção de implementações conhecidas que foram auditadas:
+Devido à natureza do EIP-7702, recomenda-se que as carteiras tenham cautela ao ajudar os usuários a delegar para um contrato de terceiros. Listada abaixo está uma coleção de implementações conhecidas que foram auditadas:
 
 | Endereço do contrato                       | Fonte                                                                                                                                      | Auditorias                                                                                                                                                    |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -120,10 +115,9 @@ Devido à natureza da EIP-7702, recomenda-se que as carteiras tenham cautela ao 
 | 0x63c0c19a282a1b52b07dd5a65b58948a07dae32b | [MetaMask/delegation-framework](https://github.com/MetaMask/delegation-framework)                                                          | [auditorias](https://github.com/MetaMask/delegation-framework/tree/main/audits)                                                                               |
 | 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Equipe de AA da Fundação Ethereum](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol) | [auditorias](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [auditorias](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                         |
-
 ## Diretrizes para carteira de hardware {#hardware-wallet-guidelines}
 
-As carteiras de hardware não devem expor delegação arbitrária. O consenso no espaço de carteiras de hardware é usar uma lista de contratos de delegadores confiáveis. Sugerimos permitir as implementações conhecidas listadas acima e considerar outras caso a caso. Como delegar sua EOA a um contrato dá controle sobre todos os ativos, as carteiras de hardware devem ser cautelosas com a forma como implementam a EIP-7702.
+As carteiras de hardware não devem expor delegação arbitrária. O consenso no espaço de carteiras de hardware é usar uma lista de contratos de delegador confiáveis. Sugerimos permitir as implementações conhecidas listadas acima e considerar outras caso a caso. Como delegar sua EOA a um contrato dá controle sobre todos os ativos, as carteiras de hardware devem ser cautelosas com a forma como implementam o EIP-7702.
 
 ### Cenários de integração para aplicativos complementares {#integration-scenarios-for-companion-apps}
 
@@ -138,13 +132,10 @@ Nota: alguns ativos podem ser rejeitados automaticamente pelo código de delega�
 Notifique o usuário de que há uma delegação em vigor para a EOA verificando seu código e, opcionalmente, ofereça a remoção da delegação.
 
 #### Delegação comum {#common-delegation}
-
-O provedor de hardware coloca em uma lista de permissões contratos de delegação conhecidos e implementa seu suporte no aplicativo complementar. Recomenda-se escolher um contrato com suporte total à ERC-4337.
+O provedor de hardware coloca em uma lista de permissões (whitelist) contratos de delegação conhecidos e implementa seu suporte no software complementar. Recomenda-se escolher um contrato com suporte total ao ERC-4337.
 
 As EOAs delegadas a um contrato diferente serão tratadas como EOAs padrão.
-
 #### Delegação personalizada {#custom-delegation}
-
-O provedor de hardware implementa seu próprio contrato de delegação e o adiciona às listas, implementando seu suporte no aplicativo complementar. Recomenda-se construir um contrato com suporte total à ERC-4337.
+O provedor de hardware implementa seu próprio contrato de delegação e o adiciona às listas, implementando seu suporte no software complementar. Recomenda-se construir um contrato com suporte total ao ERC-4337.
 
 As EOAs delegadas a um contrato diferente serão tratadas como EOAs padrão.

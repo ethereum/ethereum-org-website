@@ -6,8 +6,7 @@ lang: cs
 ---
 
 ## Abstrakt {#abstract}
-
-EIP-7702 definuje mechanismus pro přidání kódu do EOA. Tento návrh umožňuje EOA, starším účtům Etherea, získat krátkodobá vylepšení funkčnosti, což zvyšuje použitelnost aplikací. To se provádí nastavením ukazatele na již nasazený kód pomocí nového typu transakce: 4.
+EIP-7702 definuje mechanismus pro přidání kódu k externě vlastněnému účtu (EOA). Tento návrh umožňuje EOA, starším účtům na Ethereu, získat krátkodobá vylepšení funkčnosti, což zvyšuje použitelnost aplikací. To se provádí nastavením ukazatele na již nasazený kód pomocí nového typu transakce: 4.
 
 Tento nový typ transakce zavádí seznam autorizací. Každá autorizační n-tice v seznamu je definována jako
 
@@ -23,12 +22,10 @@ Tento nový typ transakce zavádí seznam autorizací. Každá autorizační n-t
 Delegaci lze resetovat delegováním na nulovou adresu.
 
 Soukromý klíč EOA si po delegaci zachovává plnou kontrolu nad účtem. Například delegování na Safe neudělá z účtu multisig, protože stále existuje jediný klíč, který může obejít jakoukoli politiku podepisování. Do budoucna by vývojáři měli navrhovat s předpokladem, že jakýkoli účastník v systému může být chytrý kontrakt. Pro vývojáře chytrých kontraktů již není bezpečné předpokládat, že `tx.origin` odkazuje na EOA.
-
 ## Osvědčené postupy {#best-practices}
-
 **Abstrakce účtu**: Kontrakt delegace by měl být v souladu s širšími standardy abstrakce účtu (AA) na Ethereu, aby se maximalizovala kompatibilita. Konkrétně by měl být ideálně v souladu s ERC-4337 nebo s ním kompatibilní.
 
-**Návrh nevyžadující povolení a odolný vůči cenzuře**: Ethereum si cení účasti nevyžadující povolení. Kontrakt delegace NESMÍ mít pevně zakódovaného nebo spoléhat na žádného jediného „důvěryhodného“ relayera nebo službu. To by účet zablokovalo, pokud by se relayer odpojil. Funkce jako dávkování (např. approve+transferFrom) může používat samotný EOA bez relayera. Pro vývojáře aplikací, kteří chtějí využívat pokročilé funkce umožněné EIP-7702 (abstrakce gasu, výběry zachovávající soukromí), budete potřebovat relayera. Ačkoli existují různé architektury relayerů, doporučujeme používat [bundlery ERC-4337](https://www.erc4337.io/bundlers) směřující alespoň na [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0), protože:
+**Návrh nevyžadující povolení a odolný vůči cenzuře**: Ethereum si cení účasti nevyžadující povolení. Kontrakt delegace NESMÍ mít pevně zakódovaného nebo spoléhat na žádného jediného „důvěryhodného“ relayera (přeposílatele) nebo službu. To by účet znefunkčnilo, pokud by relayer přešel do režimu offline. Funkce jako dávkování (např. schválit+transferFrom) může používat samotný externě vlastněný účet (EOA) bez relayera. Pro vývojáře aplikací, kteří chtějí využívat pokročilé funkce umožněné EIP-7702 (abstrakce gasu, výběry zachovávající soukromí), budete potřebovat relayera. Ačkoli existují různé architektury relayerů, naším doporučením je používat [bundlery ERC-4337](https://www.erc4337.io/bundlers) směřující alespoň na [entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0), protože:
 
 - Poskytují standardizovaná rozhraní pro přeposílání
 - Zahrnují vestavěné systémy paymaster
@@ -40,7 +37,7 @@ Jinými slovy, kdokoli by měl být schopen jednat jako sponzor/relayer transakc
 
 **Integrace decentralizovaných aplikací (dapp) přes rozhraní peněženek**:
 
-Vzhledem k tomu, že peněženky budou pro EIP-7702 povolovat specifické kontrakty delegace, dapps by neměly očekávat, že budou přímo žádat o autorizace EIP-7702. Místo toho by integrace měla probíhat prostřednictvím standardizovaných rozhraní peněženek:
+Vzhledem k tomu, že peněženky budou pro EIP-7702 povolovat (whitelistovat) specifické kontrakty delegace, decentralizované aplikace (dapp) by neměly očekávat, že budou přímo žádat o autorizace EIP-7702. Místo toho by integrace měla probíhat prostřednictvím standardizovaných rozhraní peněženek:
 
 - **ERC-5792 (`wallet_sendCalls`)**: Umožňuje decentralizovaným aplikacím (dapp) žádat peněženky o provedení dávkových volání, což usnadňuje funkce jako dávkování transakcí a abstrakce gasu.
 
@@ -48,7 +45,7 @@ Vzhledem k tomu, že peněženky budou pro EIP-7702 povolovat specifické kontra
 
 Využitím těchto rozhraní mohou decentralizované aplikace (dapp) přistupovat k funkcím chytrých účtů poskytovaným EIP-7702 bez přímé správy delegací, což zajišťuje kompatibilitu a bezpečnost napříč různými implementacemi peněženek.
 
-> Poznámka: Neexistuje žádná standardizovaná metoda, jak by dapps mohly přímo žádat o podpisy autorizace EIP-7702. Dapps se musí spoléhat na specifická rozhraní peněženek, jako je ERC-6900, aby mohly využívat funkce EIP-7702.
+> Poznámka: Neexistuje žádná standardizovaná metoda pro decentralizované aplikace (dapp), jak přímo žádat o autorizační podpisy EIP-7702. Decentralizované aplikace (dapp) se musí spoléhat na specifická rozhraní peněženek, jako je ERC-6900, aby mohly využívat funkce EIP-7702.
 
 Pro více informací:
 
@@ -72,27 +69,26 @@ Například [SafeEIP7702Proxy](https://docs.safe.global/advanced/eip-7702/7702-s
 Nevýhody vzoru proxy:
 
 - **Spoléhání se na externí aktéry**: Musíte se spoléhat na externí tým, že neprovede upgrade na nebezpečný kontrakt.
-
 ## Bezpečnostní hlediska {#security-considerations}
 
-**Ochrana proti reentranci**: Se zavedením delegace EIP-7702 může uživatelský účet dynamicky přepínat mezi externě vlastněným účtem (EOA) a chytrým kontraktem (SC). Tato flexibilita umožňuje účtu jak iniciovat transakce, tak být cílem volání. V důsledku toho scénáře, kdy účet volá sám sebe a provádí externí volání, budou mít `msg.sender` rovno `tx.origin`, což podkopává určité bezpečnostní předpoklady, které dříve spoléhaly na to, že `tx.origin` je vždy EOA.
+**Ochrana proti reentranci**: Se zavedením delegace EIP-7702 může účet uživatele dynamicky přepínat mezi externě vlastněným účtem (EOA) a chytrým kontraktem (SC). Tato flexibilita umožňuje účtu jak iniciovat transakce, tak být cílem volání. V důsledku toho budou mít scénáře, kdy účet volá sám sebe a provádí externí volání, `msg.sender` rovno `tx.origin`, což podkopává určité bezpečnostní předpoklady, které dříve spoléhaly na to, že `tx.origin` je vždy EOA.
 
-Pro vývojáře chytrých kontraktů již není bezpečné předpokládat, že `tx.origin` odkazuje na EOA. Stejně tak použití `msg.sender == tx.origin` jako ochrany proti útokům reentrance již není spolehlivou strategií.
+Pro vývojáře chytrých kontraktů již není bezpečné předpokládat, že `tx.origin` odkazuje na EOA. Stejně tak použití `msg.sender == tx.origin` jako ochrany proti útokům typu reentrance již není spolehlivou strategií.
 
-Do budoucna by vývojáři měli navrhovat s předpokladem, že jakýkoli účastník v systému může být chytrý kontrakt. Alternativně by mohli implementovat explicitní ochranu proti reentranci pomocí ochran proti reentranci se vzory modifikátoru `nonReentrant`. Doporučujeme následovat auditovaný modifikátor, např. [Reentrancy Guard od OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mohli by také použít [proměnnou transientního úložiště](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
+Do budoucna by vývojáři měli navrhovat s předpokladem, že jakýkoli účastník v systému může být chytrý kontrakt. Alternativně by mohli implementovat explicitní ochranu proti reentranci pomocí ochran proti reentranci se vzory modifikátoru `nonReentrant`. Doporučujeme následovat auditovaný modifikátor, např. [Reentrancy Guard od OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/ReentrancyGuard.sol). Mohli by také použít [proměnnou v přechodném úložišti (transient storage)](https://docs.soliditylang.org/en/latest/internals/layout_in_storage.html).
 
-**Bezpečnostní aspekty inicializace**
+**Bezpečnostní hlediska inicializace**
 
-Implementace kontraktů delegace EIP-7702 přináší specifické bezpečnostní výzvy, zejména pokud jde o proces inicializace. Kritická zranitelnost vzniká, když je inicializační funkce (`init`) atomicky spojena s procesem delegace. V takových případech by mohl frontrunner zachytit podpis delegace a spustit funkci `init` se změněnými parametry, čímž by mohl potenciálně převzít kontrolu nad účtem.
+Implementace kontraktů delegace EIP-7702 přináší specifické bezpečnostní výzvy, zejména pokud jde o proces inicializace. Kritická zranitelnost vzniká, když je inicializační funkce (`init`) atomicky spojena s procesem delegace. V takových případech by mohl frontrunner zachytit podpis delegace a provést funkci `init` se změněnými parametry, čímž by potenciálně převzal kontrolu nad účtem.
 
-Toto riziko je obzvláště aktuální při pokusu o použití stávajících implementací účtů chytrých kontraktů (SCA) s EIP-7702 bez úpravy jejich inicializačních mechanismů.
+Toto riziko je obzvláště aktuální při pokusu o použití stávajících implementací chytrých účtů (SCA) s EIP-7702 bez úpravy jejich inicializačních mechanismů.
 
 **Řešení pro zmírnění zranitelností inicializace**
 
 - Implementujte `initWithSig`  
-  Nahraďte standardní funkci `init` funkcí `initWithSig`, která vyžaduje, aby uživatel podepsal inicializační parametry. Tento přístup zajišťuje, že inicializace může pokračovat pouze s výslovným souhlasem uživatele, čímž se zmírňují rizika neoprávněné inicializace.
+  Nahraďte standardní funkci `init` funkcí `initWithSig`, která vyžaduje, aby uživatel podepsal inicializační parametry. Tento přístup zajišťuje, že inicializace může pokračovat pouze s explicitním souhlasem uživatele, čímž se zmírňují rizika neoprávněné inicializace.
 
-- Využijte EntryPoint ERC-4337  
+- Využijte EntryPoint z ERC-4337  
   Vyžadujte, aby inicializační funkce byla volána výhradně z kontraktu EntryPoint ERC-4337. Tato metoda využívá standardizovaný rámec pro validaci a provádění poskytovaný ERC-4337, což přidává další vrstvu zabezpečení do procesu inicializace.  
   _(Viz: [Dokumentace Safe](https://docs.safe.global/advanced/eip-7702/7702-safe))_
 
@@ -100,17 +96,16 @@ Přijetím těchto řešení mohou vývojáři zvýšit bezpečnost kontraktů d
 
 **Kolize úložiště** Delegování kódu nevymaže stávající úložiště. Při migraci z jednoho kontraktu delegace na jiný zůstávají zbytková data z předchozího kontraktu. Pokud nový kontrakt využívá stejné sloty úložiště, ale interpretuje je odlišně, může to způsobit nezamýšlené chování. Například pokud byla počáteční delegace na kontrakt, kde slot úložiště představuje `bool`, a následná delegace je na kontrakt, kde stejný slot představuje `uint`, může tento nesoulad vést k nepředvídatelným výsledkům.
 
-**Rizika phishingu** S implementací delegace EIP-7702 mohou být aktiva na uživatelském účtu plně kontrolována chytrými kontrakty. Pokud uživatel nevědomky deleguje svůj účet na škodlivý kontrakt, útočník by mohl snadno získat kontrolu a ukrást prostředky. Při použití `chain_id=0` se delegace aplikuje na všechna ID řetězců. Delegujte pouze na neměnný kontrakt (nikdy nedelegujte na proxy) a pouze na kontrakty, které byly nasazeny pomocí CREATE2 (se standardním initcode – žádné metamorfní kontrakty), aby nasazující nemohl nasadit něco jiného na stejnou adresu jinde. V opačném případě vaše delegace vystavuje váš účet riziku na všech ostatních EVM řetězcích.
+**Rizika phishingu** S implementací delegace EIP-7702 mohou být aktiva na účtu uživatele plně kontrolována chytrými kontrakty. Pokud uživatel nevědomky deleguje svůj účet na škodlivý kontrakt, útočník by mohl snadno získat kontrolu a ukrást prostředky. Při použití `chain_id=0` se delegace aplikuje na všechna ID řetězců. Delegujte pouze na neměnný kontrakt (nikdy nedelegujte na proxy) a pouze na kontrakty, které byly nasazeny pomocí CREATE2 (se standardním initcode – žádné metamorfní kontrakty), aby nasazovatel nemohl nasadit něco jiného na stejnou adresu jinde. V opačném případě vaše delegace vystavuje váš účet riziku na všech ostatních EVM řetězcích.
 
 Když uživatelé provádějí delegované podpisy, cílový kontrakt přijímající delegaci by měl být jasně a nápadně zobrazen, aby se pomohlo zmírnit rizika phishingu.
 
-Pokud byl účet již delegován na kontrakt, který neznáte, průvodce [Jak zkontrolovat a odstranit delegaci EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) ukazuje, jak delegaci najít a vymazat.
+Pokud byl účet již delegován na kontrakt, který nepoznáváte, průvodce [Jak zkontrolovat a odstranit delegaci EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) ukazuje, jak delegaci najít a zrušit.
 
-**Minimální důvěryhodný povrch a bezpečnost**: Ačkoli kontrakt delegace nabízí flexibilitu, měl by udržovat svou základní logiku minimální a auditovatelnou. Kontrakt je v podstatě rozšířením uživatelova EOA, takže jakákoli chyba může být katastrofální. Implementace by měly dodržovat osvědčené postupy komunity pro bezpečnost chytrých kontraktů. Například funkce konstruktoru nebo inicializátoru musí být pečlivě zabezpečeny – jak zdůraznila Alchemy, pokud se v rámci EIP-7702 používá vzor proxy, nechráněný inicializátor by mohl útočníkovi umožnit převzít kontrolu nad účtem. Týmy by se měly snažit udržovat onchain kód jednoduchý: kontrakt EIP-7702 od Ambire má pouze ~200 řádků Solidity, čímž záměrně minimalizuje složitost, aby se snížil počet chyb. Je třeba najít rovnováhu mezi logikou bohatou na funkce a jednoduchostí, která usnadňuje auditování.
+**Minimální důvěryhodný povrch a bezpečnost**: Ačkoli kontrakt delegace nabízí flexibilitu, měl by udržovat svou základní logiku minimální a auditovatelnou. Kontrakt je v podstatě rozšířením EOA uživatele, takže jakákoli chyba může být katastrofální. Implementace by měly dodržovat osvědčené postupy komunity pro bezpečnost chytrých kontraktů. Například funkce konstruktoru nebo inicializátoru musí být pečlivě zabezpečeny – jak zdůrazňuje Alchemy, pokud se v rámci EIP-7702 používá návrhový vzor proxy, nechráněný inicializátor by mohl útočníkovi umožnit převzít kontrolu nad účtem. Týmy by se měly snažit udržovat onchain kód jednoduchý: kontrakt EIP-7702 od Ambire má pouze ~200 řádků v Solidity, čímž záměrně minimalizuje složitost, aby se snížil počet chyb. Je třeba najít rovnováhu mezi logikou bohatou na funkce a jednoduchostí, která usnadňuje auditování.
 
 ### Známé implementace {#known-implementations}
-
-Vzhledem k povaze EIP-7702 se doporučuje, aby peněženky postupovaly opatrně, když pomáhají uživatelům delegovat na kontrakt třetí strany. Níže je uvedena sbírka známých implementací, které byly auditovány:
+Vzhledem k povaze EIP-7702 se doporučuje, aby peněženky byly opatrné při pomoci uživatelům delegovat na kontrakt třetí strany. Níže je uveden seznam známých implementací, které byly auditovány:
 
 | Adresa kontraktu                           | Zdroj                                                                                                                                      | Audity                                                                                                                                                        |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -120,7 +115,6 @@ Vzhledem k povaze EIP-7702 se doporučuje, aby peněženky postupovaly opatrně,
 | 0x63c0c19a282a1b52b07dd5a65b58948a07dae32b | [MetaMask/delegation-framework](https://github.com/MetaMask/delegation-framework)                                                          | [audity](https://github.com/MetaMask/delegation-framework/tree/main/audits)                                                                                   |
 | 0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9 | [Tým AA Nadace Ethereum](https://github.com/eth-infinitism/account-abstraction/blob/develop/contracts/accounts/Simple7702Account.sol)      | [audity](https://github.com/eth-infinitism/account-abstraction/blob/develop/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf) |
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [audity](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
-
 ## Pokyny pro hardwarové peněženky {#hardware-wallet-guidelines}
 
 Hardwarové peněženky by neměly umožňovat libovolnou delegaci. Konsensus v oblasti hardwarových peněženek je používat seznam důvěryhodných kontraktů delegátorů. Doporučujeme povolit známé implementace uvedené výše a ostatní zvažovat případ od případu. Vzhledem k tomu, že delegování vašeho EOA na kontrakt dává kontrolu nad všemi aktivy, hardwarové peněženky by měly být opatrné ve způsobu, jakým implementují EIP-7702.
@@ -138,13 +132,10 @@ Poznámka: některá aktiva by mohla být kódem delegace automaticky odmítnuta
 Upozorněte uživatele, že pro EOA je zavedena delegace kontrolou jeho kódu, a volitelně nabídněte odstranění delegace.
 
 #### Běžná delegace {#common-delegation}
-
-Poskytovatel hardwaru zařadí známé kontrakty delegace na seznam povolených a implementuje jejich podporu v doprovodném softwaru. Doporučuje se vybrat kontrakt s plnou podporou ERC-4337.
+Poskytovatel hardwaru povolí (whitelistuje) známé kontrakty delegace a implementuje jejich podporu v doprovodném softwaru. Doporučuje se vybrat kontrakt s plnou podporou ERC-4337.
 
 Externě vlastněné účty (EOA) delegované na jiný kontrakt budou zpracovány jako standardní EOA.
-
 #### Vlastní delegace {#custom-delegation}
-
-Poskytovatel hardwaru implementuje svůj vlastní kontrakt delegace, přidá jej do seznamů a implementuje jeho podporu v doprovodném softwaru. Doporučuje se vytvořit kontrakt s plnou podporou ERC-4337.
+Poskytovatel hardwaru implementuje svůj vlastní kontrakt delegace a přidá jej do seznamů a implementuje jeho podporu v doprovodném softwaru. Doporučuje se vytvořit kontrakt s plnou podporou ERC-4337.
 
 Externě vlastněné účty (EOA) delegované na jiný kontrakt budou zpracovány jako standardní EOA.
