@@ -104,7 +104,12 @@ export const isEventOver = (
 }
 
 const normalizeTitle = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]/g, "")
+  title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
+
+const isSameTitle = (a: string, b: string) => {
+  const title = normalizeTitle(a)
+  return !!title && title === normalizeTitle(b)
+}
 
 function parseUrl(link: string) {
   try {
@@ -174,7 +179,7 @@ export function isExactMatch(
   return (
     rangesOverlap(feed, curated) &&
     (isSameUrl(feed.link, curated.link) ||
-      normalizeTitle(feed.title) === normalizeTitle(curated.title) ||
+      isSameTitle(feed.title, curated.title) ||
       (sameType(feed, curated) && isSameSiteRoot(feed.link, curated.link)) ||
       matchesSeries(feed, curated, series))
   )
@@ -304,7 +309,10 @@ export function mergeEvents(
   now: Date = new Date()
 ): EventItem[] {
   const seriesById = new Map(seriesList.map((s) => [s.id, s]))
-  const feedEvents = feed.map(withPlaceholderMonth)
+  // Blobs cached before the fetcher normalized null locations still hold them
+  const feedEvents = feed.map((event) =>
+    withPlaceholderMonth({ ...event, location: event.location ?? "" })
+  )
   // Ended editions stay in the data as history but never claim feed events
   const curated = editions
     .map((edition) => {

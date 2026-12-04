@@ -231,6 +231,42 @@ test.describe("mergeEvents", () => {
     expect(titles).toEqual(["ETHLisbon September"])
   })
 
+  test("tolerates null locations in feed data cached before the fix", () => {
+    const feed = [
+      feedEvent({
+        title: "EthCC[10]",
+        link: "https://ethcc.io/",
+        location: null as unknown as string,
+      }),
+    ]
+    const [merged] = mergeEvents(
+      feed,
+      [edition({ city: undefined })],
+      series,
+      {},
+      NOW
+    )
+    expect(merged.location).toBe("France")
+  })
+
+  test("titles in other scripts only match when they are equal", () => {
+    const feed = [
+      feedEvent({ title: "ETH北京", link: "https://bj.example/" }),
+      feedEvent({ title: "ETH上海", link: "https://sh.example/" }),
+    ]
+    const curated = edition({
+      series: undefined,
+      type: "conference",
+      title: "ETH上海",
+      link: "https://other.example/",
+      country: "CN",
+      status: "cancelled",
+    })
+    expect(
+      mergeEvents(feed, [curated], [], {}, NOW).map((e) => e.title)
+    ).toEqual(["ETH北京"])
+  })
+
   test("drops feed events with unrenderable dates", () => {
     const feed = [feedEvent({ endTime: "invalid" })]
     expect(mergeEvents(feed, [], [], {}, NOW)).toHaveLength(0)
