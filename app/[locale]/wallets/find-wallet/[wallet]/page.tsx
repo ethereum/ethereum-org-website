@@ -122,19 +122,20 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
         ) : (
           <XCircle className="shrink-0" />
         )}
-        <p className={supported ? "text-body" : "text-disabled"}>
-          {t(
-            sourceAvailable
-              ? "page-find-wallet-source-available"
-              : feature.labelKey
-          )}
+        <div className={supported ? "text-body" : "text-disabled"}>
+          {t(feature.labelKey)}
           <Tooltip
             nested
             content={<p className="text-body">{t(feature.descKey)}</p>}
           >
             <Info className="ms-1 inline size-[0.875em] translate-y-0.5" />
           </Tooltip>
-        </p>
+          {sourceAvailable && (
+            <p className="text-sm text-body-medium">
+              {t("page-find-wallet-source-available")}
+            </p>
+          )}
+        </div>
       </li>
     )
   }

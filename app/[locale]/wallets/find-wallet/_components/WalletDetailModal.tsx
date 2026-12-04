@@ -1,5 +1,7 @@
 "use client"
 
+import { Info } from "lucide-react"
+
 import type { ChainName } from "@/lib/types"
 
 import CatalogDetailModal from "@/components/CatalogDetailModal"
@@ -11,8 +13,10 @@ import ChainImages, { getRenderableChains } from "@/components/ChainImages"
 import { CheckCircle } from "@/components/icons/CheckCircle"
 import { MinusCircle } from "@/components/icons/MinusCircle"
 import { XCircle } from "@/components/icons/XCircle"
+import Tooltip from "@/components/Tooltip"
 import { LinkWithArrow } from "@/components/ui/Link"
 
+import { cn } from "@/lib/utils/cn"
 import type { CatalogWalletCard } from "@/lib/utils/walletData"
 
 import { getDeviceLabels, type WalletDeviceId } from "@/data/wallets/devices"
@@ -127,44 +131,59 @@ const WalletDetailModal = ({
             </DetailRow>
           )}
 
-          {labels.crops.map((feature) => {
-            const grade =
-              feature.key === "open_source"
-                ? getLicenseGrade(
-                    wallet.license,
-                    wallet.devices,
-                    selectedDevices
-                  )
-                : undefined
-            const supported =
-              grade === undefined
-                ? (wallet.advancedFlags as string[]).includes(feature.key)
-                : grade === "open-source"
-            return (
-              <DetailRow
-                key={feature.key}
-                label={feature.label}
-                tooltip={feature.tooltip}
-              >
-                {grade === "source-available" ? (
-                  <span className="inline-flex items-center gap-1.5 font-bold text-body">
-                    <MinusCircle className="my-0 shrink-0" />
-                    {labels.sourceAvailable}
-                  </span>
-                ) : supported ? (
-                  <span className="inline-flex items-center gap-1.5 font-bold text-success">
-                    <CheckCircle className="my-0 shrink-0" />
-                    {labels.yes}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 font-bold text-error">
-                    <XCircle className="my-0 shrink-0" />
-                    {labels.no}
-                  </span>
-                )}
-              </DetailRow>
-            )
-          })}
+          <ul className="m-0 grid list-none gap-x-6 gap-y-3 rounded-lg bg-background-highlight p-4 text-sm sm:grid-cols-2">
+            {labels.crops.map((feature) => {
+              const grade =
+                feature.key === "open_source"
+                  ? getLicenseGrade(
+                      wallet.license,
+                      wallet.devices,
+                      selectedDevices
+                    )
+                  : undefined
+              const partial = grade === "source-available"
+              const supported =
+                grade === undefined
+                  ? (wallet.advancedFlags as string[]).includes(feature.key)
+                  : grade === "open-source"
+              const Icon = partial
+                ? MinusCircle
+                : supported
+                  ? CheckCircle
+                  : XCircle
+              return (
+                <li key={feature.key} className="flex items-start gap-2.5">
+                  <Icon className="my-0.5 shrink-0" aria-hidden />
+                  <div>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5",
+                        supported || partial ? "text-body" : "text-body-medium"
+                      )}
+                    >
+                      {feature.label}
+                      {!partial && (
+                        <span className="sr-only">
+                          {supported ? labels.yes : labels.no}
+                        </span>
+                      )}
+                      <Tooltip
+                        nested
+                        content={<p className="text-body">{feature.tooltip}</p>}
+                      >
+                        <Info className="size-4 shrink-0 text-body-medium" />
+                      </Tooltip>
+                    </span>
+                    {partial && (
+                      <p className="text-xs text-body-medium">
+                        {labels.sourceAvailable}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
 
           <LinkWithArrow
             href={`/wallets/find-wallet/${wallet.slug}/`}
