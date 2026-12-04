@@ -28,13 +28,13 @@ const GlossaryDefinition = ({
 
   return (
     <Stack className="mb-8 items-stretch gap-4 text-start">
-      <h4
+      <h3
         className={term ? "group relative scroll-mt-28" : ""}
         {...(term ? { "data-group": true, id: term } : {})}
       >
         <IdAnchor id={term} />
         <Translation id={term + "-term"} ns={ns} transform={components} />
-      </h4>
+      </h3>
 
       <div className={cn("inline-block", textClasses)}>
         <Translation id={term + "-definition"} ns={ns} transform={components} />
