@@ -4,7 +4,7 @@ import { WALLET_DEVICE_IDS, type WalletDeviceId } from "./devices"
 
 /**
  * License values copied from Walletbeat's taxonomy (MIT,
- * https://github.com/walletbeat/walletbeat/blob/main/src/schema/features/transparency/license.ts),
+ * https://github.com/walletbeat/walletbeat/blob/master/src/schema/features/transparency/license.ts),
  * plus AGPL-3.0, which it doesn't list.
  */
 export const WALLET_LICENSES = {
