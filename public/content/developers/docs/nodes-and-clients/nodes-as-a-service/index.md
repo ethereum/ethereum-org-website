@@ -352,6 +352,18 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Pay-per-hour pricing
     - Direct support
 
+- [**Spectrum Nodes**](https://spectrumnodes.com/)
+  - [Docs](https://spectrumnodes.com/networks/ethereum-rpc)
+  - Features
+    - Ethereum Mainnet, Sepolia, and Hoodi
+    - HTTPS and WebSocket endpoints
+    - Archive data and debug and trace methods on Mainnet and Sepolia
+    - Beacon API endpoints on Mainnet and Sepolia
+    - Spectrum's Boosted Nodes, a caching and routing layer in front of Spectrum operated nodes
+    - Dedicated nodes
+    - Self operated Tier III data centers in Malta, the Netherlands, and Canada, plus a bare metal deployment in Singapore
+    - SOC 2 Type II attested
+
 - [**Tenderly**](https://tenderly.co/web3-gateway)
   - [Docs](https://docs.tenderly.co/web3-gateway/web3-gateway)
   - Features
