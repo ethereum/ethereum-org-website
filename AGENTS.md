@@ -64,3 +64,13 @@ Specs in `tests/unit/routing/` catch missed registration, namespace and tracing 
 
 - A/B tests (`docs/ab-testing.md`): variants match Matomo **by array index**, so the `variants` order and the `testKey` must match the Matomo experiment exactly. Only the default locale is tested.
 - Site search (`docs/site-search.md`, `typesense/README.md`): ranking hints reach the index as `docsearch:*` meta tags from `src/lib/utils/metadata.ts`, so a change only takes effect after deploy and re-crawl. Block-explorer results come from `src/data/networks/networks.ts`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
