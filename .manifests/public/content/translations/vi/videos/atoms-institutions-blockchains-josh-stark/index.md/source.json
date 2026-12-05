@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/atoms-institutions-blockchains-josh-stark/index.md",
   "generatedAt": "2026-09-30T18:34:16.771Z",
-  "rootHash": "4cd8325c8f1f",
+  "rootHash": "8df95a1c2594",
   "tree": {
-    "contentHash": "48c205cb18d7",
-    "anchorHash": "e2afb4e8c0d0",
+    "contentHash": "ba69aa7ab7d4",
+    "anchorHash": "3e8b6bd346a1",
     "children": {
       "frontmatter:title": {
         "contentHash": "eaf413198a03",
@@ -54,8 +54,8 @@
         "anchorHash": "58c45f156e35"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "d9f9b23fced7"
+        "contentHash": "d9f9b23fced7",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "ba380c610f26",

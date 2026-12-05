@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/interact-with-other-contracts-from-solidity/index.md",
   "generatedAt": "2026-11-27T10:34:58.969Z",
-  "rootHash": "16d5a18ca011",
+  "rootHash": "abef5e2543c8",
   "tree": {
-    "contentHash": "097465d265ad",
-    "anchorHash": "5ca0bfbc0ba7",
+    "contentHash": "6fa6235d4836",
+    "anchorHash": "c34504c7f99a",
     "children": {
       "frontmatter:title": {
         "contentHash": "8f3c76ee7afd",
@@ -57,8 +57,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5cd52248f6d3"
+        "contentHash": "5cd52248f6d3",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

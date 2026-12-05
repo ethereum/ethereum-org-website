@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "积极维护，并为用户提供支持。",
   "page-find-wallet-methodology-criterion-honest-info": "提供诚实、准确的列表信息。伪造细节的产品将被移除。",
   "page-find-wallet-methodology-criterion-contact": "有指定的联系人，以便我们在信息更改时进行验证。",
-  "page-find-wallet-methodology-criterion-eip1559": "支持以太坊主网上的 EIP-1559（类型 2）交易。",
+  "page-find-wallet-methodology-criterion-eip1559": "支持以太坊主网当前的费用市场（EIP-1559、EIP-7702 或 ERC-4337），而不仅仅是传统的 Gas 价格交易。",
   "page-find-wallet-methodology-criterion-ux": "提供可审查的用户体验。如果我们的团队发现某个产品难以使用，我们可能会在列出之前要求其进行改进。",
   "page-find-wallet-methodology-criterion-ethereum-focused": "以以太坊为中心，将以太坊或二层网络 (L2) 设为默认网络。",
   "page-find-wallet-methodology-verification": "列表不是静态的。钱包提供商需要每六个月重新提交一次信息。如果团队没有回应，我们将移除该钱包。这使得目录在产品发展过程中保持准确。",

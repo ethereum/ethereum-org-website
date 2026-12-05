@@ -14,9 +14,12 @@
  * translations start from nothing, so they get the absolute bar.
  */
 
+import matter from "gray-matter"
+
 import { escapeHeadingIds } from "../../../lib/md/escapeHeadingIds"
 
 import { RunFuseExceededError } from "./llm/cost-meter"
+import { TRANSLATABLE_ATTRIBUTES } from "./shared-patterns"
 import {
   fenceIdentities,
   type Finding,
@@ -225,10 +228,86 @@ export async function mdxCompileError(
   }
 }
 
+function frontmatterData(markdown: string): Record<string, unknown> {
+  try {
+    return matter(markdown).data
+  } catch {
+    return {}
+  }
+}
+
+/**
+ * Translatable frontmatter strings an incremental run shipped in English where
+ * the locale had a translation (known-patterns #120, #132).
+ */
+export function englishFrontmatter(input: GateInput): string[] {
+  if (input.fileType !== "markdown" || input.mode !== "incremental") return []
+  if (input.baseline === undefined) return []
+  const [en, out, base] = [input.english, input.output, input.baseline].map(
+    frontmatterData
+  )
+  const baseEn = frontmatterData(input.baselineEnglish ?? input.english)
+  return TRANSLATABLE_ATTRIBUTES.filter((key) => {
+    const value = en[key]
+    return (
+      typeof value === "string" &&
+      // A one-word name (`EVM`, `Pectra`) rightly stays as it is
+      /\p{L}\S*\s+\S*\p{L}/u.test(value.trim()) &&
+      out[key] === value &&
+      typeof base[key] === "string" &&
+      base[key] !== value &&
+      base[key] !== baseEn[key]
+    )
+  }).map((key) => `frontmatter-english: ${key}`)
+}
+
+/** Structure errors that keep a locale file from being seeded as current. */
+export function seedErrors(
+  fileType: "markdown" | "json",
+  english: string,
+  locale: string,
+  destPath: string
+): string[] {
+  const verify = fileType === "json" ? verifyJson : verifyMarkdown
+  const errors = verify(english, locale, destPath)
+    .filter((f) => f.severity === "error")
+    .map((f) => `${f.check}: ${f.detail}`)
+  if (fileType === "json" && errors.length === 0) {
+    const untranslated = untranslatedShare(english, locale)
+    if (untranslated !== null) errors.push(untranslated)
+  }
+  return errors
+}
+
+/**
+ * A JSON file still mostly in English: half or more of its multi-word string
+ * values equal the English. A few equal values (names) are normal.
+ */
+function untranslatedShare(english: string, locale: string): string | null {
+  const leaves = (value: unknown, out: Map<string, string>, path = "") => {
+    if (typeof value === "string") out.set(path, value)
+    else if (value && typeof value === "object")
+      for (const [k, v] of Object.entries(value))
+        leaves(v, out, path ? `${path}.${k}` : k)
+    return out
+  }
+  const [en, loc] = [english, locale].map((t) =>
+    leaves(JSON.parse(t), new Map())
+  )
+  const prose = [...en].filter(([, v]) => /\p{L}\S*\s+\S*\p{L}/u.test(v))
+  const same = prose.filter(([k, v]) => loc.get(k) === v)
+  if (prose.length === 0 || same.length * 2 < prose.length) return null
+  return `untranslated: ${same.length} of ${prose.length} multi-word values equal the English (${same
+    .slice(0, 3)
+    .map(([k]) => k)
+    .join(", ")})`
+}
+
 export async function runGates(input: GateInput): Promise<GateResult> {
   const failures: string[] = []
 
   for (const f of structuralRegressions(input)) failures.push(`structure ${f}`)
+  for (const f of englishFrontmatter(input)) failures.push(`structure ${f}`)
 
   if (input.fileType === "markdown") {
     const err = await mdxCompileError(input.output)

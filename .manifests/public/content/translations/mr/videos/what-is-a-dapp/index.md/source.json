@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/what-is-a-dapp/index.md",
   "generatedAt": "2026-09-30T19:18:08.794Z",
-  "rootHash": "3cef21987229",
+  "rootHash": "34da5712978e",
   "tree": {
-    "contentHash": "bdf79b09206e",
-    "anchorHash": "c268d9b4b034",
+    "contentHash": "c7d9b3ab0f3b",
+    "anchorHash": "f50823aa9a75",
     "children": {
       "frontmatter:title": {
         "contentHash": "625f39c4882f",
@@ -62,8 +62,8 @@
         "anchorHash": "630f02076427"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "8264ffa59a1b"
+        "contentHash": "8264ffa59a1b",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "6f319ec25088",

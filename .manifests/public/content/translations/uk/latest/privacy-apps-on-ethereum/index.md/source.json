@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/latest/privacy-apps-on-ethereum/index.md",
   "generatedAt": "2026-06-03T07:03:13.046Z",
-  "rootHash": "4ce59e26be55",
+  "rootHash": "ff0a201f2417",
   "tree": {
-    "contentHash": "e339ba3bb698",
-    "anchorHash": "bc69fdd726ca",
+    "contentHash": "e6a9511fea11",
+    "anchorHash": "cc3784f28875",
     "children": {
       "frontmatter:title": {
         "contentHash": "25602d1b9f5d",
@@ -50,8 +50,8 @@
         "anchorHash": "118da598f232"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "b8b4d55be06a"
+        "contentHash": "b8b4d55be06a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

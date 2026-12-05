@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/learn-foundational-ethereum-topics-with-sql/index.md",
   "generatedAt": "2026-11-25T10:01:38.031Z",
-  "rootHash": "81a940ef598d",
+  "rootHash": "1e26c623d3d1",
   "tree": {
-    "contentHash": "b8e5d5b8e092",
-    "anchorHash": "fef4f8ded845",
+    "contentHash": "2f44ef14ed5d",
+    "anchorHash": "c29644847387",
     "children": {
       "frontmatter:title": {
         "contentHash": "91091a00ed7a",
@@ -52,8 +52,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "fe7d959f0197"
+        "contentHash": "fe7d959f0197",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

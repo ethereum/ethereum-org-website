@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/blobspace-101-dencun/index.md",
   "generatedAt": "2026-09-30T18:34:18.671Z",
-  "rootHash": "244a96d557dd",
+  "rootHash": "3b5f7a47ef94",
   "tree": {
-    "contentHash": "324bb020de62",
-    "anchorHash": "876e5bcddee1",
+    "contentHash": "530480f4a461",
+    "anchorHash": "43d97b935718",
     "children": {
       "frontmatter:title": {
         "contentHash": "fa9c2e67dc75",
@@ -62,8 +62,8 @@
         "anchorHash": "0e9f99303017"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "9f247ae87fa2"
+        "contentHash": "9f247ae87fa2",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:2": {
         "contentHash": "e8c8d2d5c72a",

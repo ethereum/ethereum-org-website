@@ -40,5 +40,9 @@
   "account-name-link": "Jméno nemůže vypadat jako odkaz nebo e-mailová adresa.",
   "account-name-reserved": "Toto jméno by mohlo být zaměněno za ethereum.org nebo jeho tým. Zkuste jiné.",
   "account-name-language": "Toto jméno obsahuje slovo, které nepovolujeme. Zkuste jiné.",
+  "account-name-step-title": "Vyberte si zobrazované jméno",
+  "account-name-step-description": "Takto se budete na svém profilu zobrazovat. Pro začátek jsme jedno vybrali: nechte si ho, nechte si navrhnout jiné nebo napište vlastní. Na svém profilu si ho můžete kdykoli změnit.",
+  "account-name-shuffle": "Navrhnout jiné jméno",
+  "account-name-step-continue": "Pokračovat",
   "account-name-edit": "Upravit zobrazované jméno"
 }

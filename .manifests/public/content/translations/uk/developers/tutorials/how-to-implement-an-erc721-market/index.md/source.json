@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-implement-an-erc721-market/index.md",
   "generatedAt": "2026-12-01T04:43:59.449Z",
-  "rootHash": "fe57ad6bb458",
+  "rootHash": "968190eac6a8",
   "tree": {
-    "contentHash": "b159ea3d7b17",
-    "anchorHash": "2b0150544718",
+    "contentHash": "bdfd6eaef209",
+    "anchorHash": "f4ea7978f0f4",
     "children": {
       "frontmatter:title": {
         "contentHash": "86435d55b995",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "594fed4e3c85"
+        "contentHash": "594fed4e3c85",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

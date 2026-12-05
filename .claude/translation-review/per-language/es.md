@@ -1,5 +1,16 @@
 # Spanish (es) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- No critical issues.
+
+**Open (warnings):**
+
+- `Szabo` -> `szabo`; `Slasher`/`Frontier`/`Escrow` differ from glossary.json.
+
 ## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
 Scope: 57 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
 

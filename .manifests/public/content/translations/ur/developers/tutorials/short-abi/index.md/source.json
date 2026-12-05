@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/short-abi/index.md",
   "generatedAt": "2026-12-01T04:57:11.715Z",
-  "rootHash": "dc63900371f0",
+  "rootHash": "aad30a2e6cf4",
   "tree": {
-    "contentHash": "c9a0de294b95",
-    "anchorHash": "7102913f4873",
+    "contentHash": "585114c4af2e",
+    "anchorHash": "e95be4a953e8",
     "children": {
       "frontmatter:title": {
         "contentHash": "97143d10f8d3",
@@ -38,8 +38,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "cdaaea66f8c5"
+        "contentHash": "cdaaea66f8c5",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

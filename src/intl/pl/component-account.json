@@ -40,5 +40,9 @@
   "account-name-link": "Nazwa nie może wyglądać jak link ani adres e-mail.",
   "account-name-reserved": "Ta nazwa może być mylona z ethereum.org lub jego zespołem. Spróbuj innej.",
   "account-name-language": "Ta nazwa zawiera niedozwolone słowo. Spróbuj innej.",
+  "account-name-step-title": "Wybierz wyświetlaną nazwę",
+  "account-name-step-description": "Tak będziesz się wyświetlać w swoim profilu. Wybraliśmy jedną na początek: zachowaj ją, wylosuj inną lub wpisz własną. Możesz ją zmienić w dowolnym momencie w swoim profilu.",
+  "account-name-shuffle": "Zaproponuj inną nazwę",
+  "account-name-step-continue": "Kontynuuj",
   "account-name-edit": "Edytuj wyświetlaną nazwę"
 }

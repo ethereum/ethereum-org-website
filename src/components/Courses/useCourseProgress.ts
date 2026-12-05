@@ -22,6 +22,7 @@ import {
   PROGRESS_VERSION,
 } from "@/lib/courses/progress"
 import {
+  lessonXp,
   XP_EXAM_PASS,
   XP_LESSON,
   XP_PERFECT_BONUS,
@@ -151,7 +152,7 @@ export const useCourseProgress = () => {
     const previous = current.lessons[key]
     const perfect = accuracy === 1
     const bonus = !previous && perfect ? XP_PERFECT_BONUS : 0
-    const xp = previous ? XP_REPLAY : XP_LESSON + bonus
+    const xp = lessonXp(!previous, accuracy)
 
     return award(
       current,

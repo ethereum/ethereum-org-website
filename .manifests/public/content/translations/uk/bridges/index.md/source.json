@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/bridges/index.md",
   "generatedAt": "2026-11-27T10:11:22.506Z",
-  "rootHash": "441cdf7ebc66",
+  "rootHash": "786410ea13ad",
   "tree": {
-    "contentHash": "c9259e39ebef",
-    "anchorHash": "c25c14b9e9b3",
+    "contentHash": "55d332717478",
+    "anchorHash": "ecc1e8a4d208",
     "children": {
       "frontmatter:title": {
         "contentHash": "ed615810e7b2",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "932572708fce"
+        "contentHash": "932572708fce",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "e1828f25b861",
