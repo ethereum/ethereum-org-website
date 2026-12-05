@@ -106,7 +106,7 @@
   "page-open-source-history-c2-s2-headline": "Sadece nesne kodu.",
   "page-open-source-history-c2-s2-body": "1983'te IBM kaynak kodu göndermeyi durduruyor. 1984'te, bölünmesiyle Unix'i satma özgürlüğüne kavuşan AT&T, ticari bir kaynak lisansını 43.000 dolar olarak fiyatlandırıyor. Paket sözleşmeleri (shrink-wrap) ortaya çıkıyor: diskin sahibi sizsiniz, ancak şartlar sadece içindekileri lisansladığınızı söylüyor. Onu okumak, düzeltmek veya ödünç vermek yok.",
   "page-open-source-history-c2-s3-headline": "Kapatılamayan bir lisans.",
-  "page-open-source-history-c2-s3-body": "1983'te Richard Stallman GNU'yu ve 1985'te Özgür Yazılım Vakfı'nı duyuruyor. GPL (1989) telif hakkını tersine çeviriyor: kodu alın, değiştirin, paylaşın, ancak aynı özgürlükleri devredin. Ağustos 1991'de Finlandiyalı bir öğrenci olan Linus Torvalds, \"sadece bir hobi\" olarak ücretsiz bir işletim sistemi çekirdeğini duyuruyor. Linux.",
+  "page-open-source-history-c2-s3-body": "1983'te Richard Stallman GNU'yu ve 1985'te Free Software Foundation'ı duyuruyor. GPL (1989) telif hakkını tersine çeviriyor: kodu alın, değiştirin, paylaşın, ancak aynı özgürlükleri devredin. Ağustos 1991'de Finlandiyalı bir öğrenci olan Linus Torvalds, \"sadece bir hobi\" olarak ücretsiz bir işletim sistemi çekirdeğini duyuruyor. Linux.",
   "page-open-source-history-c2-s4-headline": "Kutuyu satın al, kopyaya sahip ol.",
   "page-open-source-history-c2-s4-body": "İlk defa, sıradan insanlar yazılım için bir kez ödeme yaptı ve onu elinde tuttu. Tek bir ödeme, bir disk, bir kılavuz ve sonsuza dek süren bir lisans. Yükseltmeler ekstra ücrete tabiydi, ancak kimse sahip olduğunuz sürümü elinizden alamazdı.",
   "page-open-source-history-c2-s4-stat-label": "Bir kez öde",
