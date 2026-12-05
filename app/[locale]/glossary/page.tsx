@@ -83,8 +83,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             />
 
             {groups.map(({ id, label, entries }) => (
-              <Section key={id} id={id}>
-                <h2>{label}</h2>
+              <Section key={id}>
+                <h2 id={id} data-group className="group relative scroll-mt-28">
+                  <IdAnchor id={id} />
+                  {label}
+                </h2>
                 <div>
                   {entries.map(({ id: termId, term }) => (
                     <Stack
@@ -112,8 +115,15 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               </Section>
             ))}
 
-            <Section id="sources">
-              <h2>{t("page-glossary-sources-title")}</h2>
+            <Section>
+              <h2
+                id="sources"
+                data-group
+                className="group relative scroll-mt-28"
+              >
+                <IdAnchor id="sources" />
+                {t("page-glossary-sources-title")}
+              </h2>
               <p>
                 <em>
                   {t.rich("page-glossary-sources", {
@@ -132,8 +142,15 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               </p>
             </Section>
 
-            <Section id="contribute-to-this-page">
-              <h2>{t("page-glossary-contribute-title")}</h2>
+            <Section>
+              <h2
+                id="contribute-to-this-page"
+                data-group
+                className="group relative scroll-mt-28"
+              >
+                <IdAnchor id="contribute-to-this-page" />
+                {t("page-glossary-contribute-title")}
+              </h2>
               <p>{t("page-glossary-contribute-description")}</p>
               <p>
                 <InlineLink href={GLOSSARY_CONTRIBUTE_HREF}>
