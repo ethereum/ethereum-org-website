@@ -5,6 +5,7 @@ import type { EventItem, FileContributor } from "@/lib/types"
 import PageJsonLD from "@/components/PageJsonLD"
 
 import { getLocaleYear } from "@/lib/utils/date"
+import { isSchemaEvent, toSchemaDate } from "@/lib/utils/events"
 import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
@@ -15,8 +16,8 @@ function toEventNode(event: EventItem) {
   return {
     "@type": "Event",
     name: event.title,
-    startDate: event.startTime,
-    ...(event.endTime && { endDate: event.endTime }),
+    startDate: toSchemaDate(event.startTime),
+    ...(event.endTime && { endDate: toSchemaDate(event.endTime) }),
     url: event.link,
     ...((event.bannerImage || event.logoImage) && {
       image: event.bannerImage || event.logoImage,
@@ -28,7 +29,10 @@ function toEventNode(event: EventItem) {
           name: event.location,
           address: {
             "@type": "PostalAddress",
-            addressLocality: event.location,
+            ...(event.city
+              ? { addressLocality: event.city }
+              : !event.country && { addressLocality: event.location }),
+            ...(event.country && { addressCountry: event.country }),
           },
         },
     eventAttendanceMode: event.isOnline
@@ -63,9 +67,7 @@ export default async function MeetupsJsonLD({
   // Events the feed sends with no location and no online flag are left out
   // too: a Place without a name is flagged by Search Console, and dropping
   // `location` altogether is a critical error rather than a warning.
-  const datedMeetups = meetups.filter(
-    (m) => m.startTime && (m.isOnline || m.location)
-  )
+  const datedMeetups = meetups.filter(isSchemaEvent)
 
   const jsonLd = {
     "@context": "https://schema.org",

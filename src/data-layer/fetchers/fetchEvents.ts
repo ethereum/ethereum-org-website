@@ -1,5 +1,6 @@
-import type { EventItem, EventType, GeodeApiEventItem } from "@/lib/types"
+import type { EventItem, GeodeApiEventItem } from "@/lib/types"
 
+import { getEventTypes, isEventOver } from "@/lib/utils/events"
 import {
   isOnlineLocation,
   parseLocationToContinent,
@@ -12,48 +13,17 @@ import { fetchRetry } from "./fetchRetry"
 
 export const FETCH_EVENTS_TASK_ID = "fetch-events"
 
-// Priority order for eventTypes
-export const EVENT_TYPE_PRIORITY: EventType[] = [
-  "conference",
-  "hackathon",
-  "meetup",
-  "popup",
-  "group",
-]
-
-// Map API tags to EventType values
-export const TAG_TO_TYPE: Record<string, EventType> = {
-  conference: "conference",
-  hackathon: "hackathon",
-  meetup: "meetup",
-  "popup village/city": "popup",
-  group: "group",
-}
-
-export function getEventTypes(tags: string[]): EventType[] {
-  const lowerTags = tags.map((t) => t.toLowerCase())
-  const types: EventType[] = []
-
-  for (const type of EVENT_TYPE_PRIORITY) {
-    const hasType = lowerTags.some((tag) => TAG_TO_TYPE[tag] === type)
-    if (hasType) {
-      types.push(type)
-    }
-  }
-
-  return types.length > 0 ? types : ["other"]
-}
-
 function transformEvent(event: GeodeApiEventItem): EventItem {
   return {
     ...event,
-    // The feed sends null for a missing image; "" is the sentinel the UI and
-    // the S3 upload path below already expect.
+    // The feed sends null for a missing image or location; "" is the sentinel
+    // the UI and the S3 upload path below already expect.
     logoImage: event.logoImage ?? "",
     bannerImage: event.bannerImage ?? "",
+    location: event.location ?? "",
     id: slugify(event.title),
     eventTypes: getEventTypes(event.tags),
-    isOnline: isOnlineLocation(event.location),
+    isOnline: isOnlineLocation(event.location ?? ""),
     continent: parseLocationToContinent(event.location),
   }
 }
@@ -95,17 +65,9 @@ export async function fetchEvents(): Promise<EventItem[]> {
 
     const data: GeodeApiEventItem[] = await response.json()
 
-    // Transform and filter future events
-    const now = new Date()
     const events = data
       .map(transformEvent)
-      .filter((event) => {
-        // Keep events that haven't ended yet
-        const endTime = event.endTime
-          ? new Date(event.endTime)
-          : new Date(event.startTime)
-        return endTime >= now
-      })
+      .filter((event) => !isEventOver(event))
       .sort(
         (a, b) =>
           new Date(a.startTime).getTime() - new Date(b.startTime).getTime()

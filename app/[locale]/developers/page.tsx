@@ -36,7 +36,8 @@ import { TerminalTypewriter } from "@/components/ui/terminal-typewriter"
 import { getBlogFallbackHero } from "@/lib/utils/blog"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
-import { formatDate, formatDateRange } from "@/lib/utils/date"
+import { formatDate, formatEventDate } from "@/lib/utils/date"
+import { getEventLocation } from "@/lib/utils/events"
 import { getBlogPostsData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
 import { screens } from "@/lib/utils/screen"
@@ -82,6 +83,7 @@ const DevelopersPage = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
   const t = await getTranslations("page-developers-index")
+  const tEvents = await getTranslations("page-community-events")
 
   // client messages for the swipers (the page has no root I18nProvider)
   const allMessages = await getMessages({ locale })
@@ -696,14 +698,10 @@ const DevelopersPage = async (props: { params: Promise<PageParams> }) => {
 
             <EdgeScrollContainer>
               {hackathons.map((event) => {
-                const {
-                  title,
-                  link,
-                  bannerImage,
-                  location,
-                  startTime,
-                  endTime,
-                } = event
+                const { title, link, bannerImage } = event
+                const location = event.isOnline
+                  ? tEvents("page-events-tag-online")
+                  : getEventLocation(event, locale)
 
                 return (
                   <EdgeScrollItem
@@ -745,7 +743,7 @@ const DevelopersPage = async (props: { params: Promise<PageParams> }) => {
                       <CardContent>
                         <CardTitle>{title}</CardTitle>
                         <CardParagraph variant="subtitle" size="sm">
-                          {formatDateRange(startTime, endTime, locale, {
+                          {formatEventDate(event, locale, {
                             year: "numeric",
                           })}
                         </CardParagraph>

@@ -33,6 +33,7 @@ import { Section, SectionContent } from "@/components/ui/section"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
+import { mapEventTranslations } from "@/lib/utils/events"
 import { getStoriesData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
 import { formatCompactNumber, numberFormat } from "@/lib/utils/numbers"
@@ -44,7 +45,6 @@ import { redditCommunities } from "@/data/community/reddit-communities"
 import CommunityStories from "../stories/_components/CommunityStories"
 
 import EventCard from "./events/_components/event-card"
-import { mapEventTranslations } from "./events/utils"
 import PageJsonLD from "./page-jsonld"
 
 import { getEventsData } from "@/lib/data"
