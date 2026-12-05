@@ -41,6 +41,7 @@ import IconJiffyScan from "@/public/images/resources/jiffyscan.png"
 import IconLuckyStaker from "@/public/images/resources/lucky-staker.png"
 import IconNftgo from "@/public/images/resources/nftgo.png"
 import IconNodewatch from "@/public/images/resources/nodewatch.png"
+import IconOpenForCrypto from "@/public/images/resources/open-for-crypto.png"
 import IconOtterscan from "@/public/images/resources/otterscan.png"
 import IconPandaOps from "@/public/images/resources/panda.png"
 import IconPectrified from "@/public/images/resources/pectrified.png"
@@ -345,6 +346,12 @@ export const getResources = async ({
           description: t("page-resources-adoption-reserves-description"),
           href: "https://www.strategicethreserve.xyz",
           imgSrc: IconReserves,
+        },
+        {
+          title: "Open for Crypto",
+          description: t("page-resources-adoption-openforcrypto-description"),
+          href: "https://openforcrypto.com/coins/ethereum",
+          imgSrc: IconOpenForCrypto,
         },
       ],
     },
