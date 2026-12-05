@@ -211,7 +211,7 @@ export const tradingAndLendingCourse: Course = {
     },
     {
       id: "secret",
-      source: "/security/#mining-pool-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["careful", "safe", "staking"],
     },
@@ -224,7 +224,7 @@ export const tradingAndLendingCourse: Course = {
     },
     {
       id: "undo",
-      source: "/security/#double-check-transactions",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["admin", "nothing", "back"],
     },

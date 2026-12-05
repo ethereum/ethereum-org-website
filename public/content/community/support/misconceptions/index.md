@@ -29,8 +29,8 @@ This means:
 
 This is why protecting your seed phrase is critical. It is the only way to access your wallet. If it is lost or stolen, there is no recovery option.
 
-<DocLink href="/security/">
-  Ethereum security and scam prevention
+<DocLink href="/security/ethereum/">
+  How to keep your crypto safe
 </DocLink>
 
 ## Can I still mine Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ That said, no one from Ethereum or ethereum.org will ever:
 
 If you need help, the real communities that can assist are listed on the [support page](/community/support/). These are volunteer-run, open communities—not official support channels.
 
-<DocLink href="/security/">
-  Ethereum security and scam prevention
+<DocLink href="/security/scams/">
+  How to spot crypto scams
 </DocLink>

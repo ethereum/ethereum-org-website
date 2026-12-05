@@ -113,7 +113,7 @@ test("LISTING matches listing pages and data files only", () => {
     "public/content/developers/docs/data-and-analytics/block-explorers/index.md",
     "public/content/staking/saas/index.md",
     "public/content/community/get-involved/index.md",
-    "public/content/security/index.md",
+    "app/[locale]/security/online/page.tsx",
     "src/data/wallets/wallet-data.ts",
     "src/data/networks/networks.ts",
     "src/data/staking-products.json",
