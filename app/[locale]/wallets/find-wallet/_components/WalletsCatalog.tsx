@@ -25,6 +25,7 @@ import { numberFormat } from "@/lib/utils/numbers"
 import type { CatalogWalletCard } from "@/lib/utils/walletData"
 
 import { WALLET_DEVICE_IDS, type WalletDeviceId } from "@/data/wallets/devices"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 import { WALLET_PERSONAS, type WalletPersonaId } from "@/data/wallets/personas"
 
 import WalletCard from "./WalletCard"
@@ -121,7 +122,12 @@ function filterWallet(
 
   const advanced = asArray(state[ADVANCED_KEY])
   if (
-    !advanced.every((flag) => (wallet.advancedFlags as string[]).includes(flag))
+    !advanced.every((flag) =>
+      flag === "open_source"
+        ? getLicenseGrade(wallet.license, wallet.devices, devices) ===
+          "open-source"
+        : (wallet.advancedFlags as string[]).includes(flag)
+    )
   ) {
     return false
   }
@@ -444,6 +450,7 @@ export default function WalletsCatalog({
           wallet={openWallet}
           labels={labels.modal}
           deviceLabels={labels.devices}
+          selectedDevices={asArray(selection[DEVICES_KEY])}
           onClose={closeWalletModal}
         />
       )}

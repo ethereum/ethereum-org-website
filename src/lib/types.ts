@@ -22,6 +22,8 @@ import chains from "@/data/chains"
 import type { Rollup } from "@/data/networks/networks"
 import allQuizData from "@/data/quizzes"
 import allQuestionData from "@/data/quizzes/questionBank"
+import type { WalletDeviceId } from "@/data/wallets/devices"
+import type { WalletLicense } from "@/data/wallets/licenses"
 
 import { screens } from "./utils/screen"
 
@@ -848,7 +850,14 @@ export type WalletData = {
   firefox: boolean
   chromium: boolean
   hardware: boolean
+  /** Derived from `license`: true only when every platform is open source. */
   open_source: boolean
+  /** One value, or a default plus the platforms whose license differs. */
+  license:
+    | WalletLicense
+    | ({ default: WalletLicense } & Partial<
+        Record<WalletDeviceId, WalletLicense>
+      >)
   repo_url: string
   non_custodial: boolean
   security_audit: string[]
