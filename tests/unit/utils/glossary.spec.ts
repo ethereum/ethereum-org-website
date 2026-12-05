@@ -64,6 +64,9 @@ test("sections follow each locale's dictionary letters", () => {
   const zh = labels("zh").filter((label) => label !== "#")
   expect(zh).toEqual([...zh].sort())
   expect(sectionOf("zh", "consensus")).toBe("G")
+  // 重入 is read chong, not ICU's default zhong
+  expect(sectionOf("zh", "re-entrancy-attack")).toBe("C")
+  expect(sectionOf("zh-tw", "re-entrancy-attack")).toBe("ㄔ")
   // A Tamil dead consonant (ஸ்) stays under its letter
   expect(sectionOf("ta", "slasher")).toBe("ஸ")
 })
@@ -75,5 +78,8 @@ test("definition HTML becomes markdown", () => {
     )
   ).toBe(
     "A [ether](/glossary/#ether) unit. 10^18 **wei**.\n\nNext\n\n- one\n- two"
+  )
+  expect(glossaryHtmlToMarkdown('<a href="#erc-20">ERC-20</a>')).toBe(
+    "[ERC-20](/glossary/#erc-20)"
   )
 })

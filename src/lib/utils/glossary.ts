@@ -14,12 +14,17 @@ type IndexSpec = {
   collation?: string
   /** The string a label's section starts at, when it isn't the label itself */
   boundary?: (label: string) => string
+  /** Term prefixes collation reads wrong, mapped to a same-sounding stand-in */
+  readings?: Record<string, string>
 }
 
 const LATIN = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
 
 // ICU collation tailorings mark where each pinyin or zhuyin letter starts
 const icuBoundary = (label: string) => `﷐${label}`
+
+// ICU sorts a Han character by its most common reading; 重入 (re-entrancy) is chong
+const HAN_READINGS = { 重入: "崇入" }
 
 // CLDR index exemplar characters (characters.json "index"), the letters each
 // locale's dictionaries are sectioned by. Latin-script lists also take A-Z.
@@ -100,13 +105,19 @@ const INDEX: Record<string, IndexSpec> = {
     scripts: ["Latin"],
     labels: "A Ă Â B C D Đ E Ê F G H I J K L M N O Ô Ơ P Q R S T U Ư V W X Y Z",
   },
-  zh: { scripts: ["Han"], labels: LATIN, boundary: icuBoundary },
+  zh: {
+    scripts: ["Han"],
+    labels: LATIN,
+    boundary: icuBoundary,
+    readings: HAN_READINGS,
+  },
   "zh-tw": {
     scripts: ["Han"],
     labels:
       "ㄅ ㄆ ㄇ ㄈ ㄉ ㄊ ㄋ ㄌ ㄍ ㄎ ㄏ ㄐ ㄑ ㄒ ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ ㄚ ㄛ ㄜ ㄝ ㄞ ㄟ ㄠ ㄡ ㄢ ㄣ ㄤ ㄥ ㄦ ㄧ ㄨ ㄩ",
     collation: "zh-TW-u-co-zhuyin",
     boundary: icuBoundary,
+    readings: HAN_READINGS,
   },
 }
 
@@ -227,7 +238,18 @@ export const groupGlossary = (
   }
 
   const sorted = entries
-    .map((entry) => ({ entry, text: sortText(entry.term) }))
+    .map((entry) => {
+      const text = sortText(entry.term)
+      const prefix = Object.keys(spec.readings ?? {}).find((p) =>
+        text.startsWith(p)
+      )
+      return {
+        entry,
+        text: prefix
+          ? spec.readings![prefix] + text.slice(prefix.length)
+          : text,
+      }
+    })
     .sort(
       (a, b) =>
         order.compare(a.text, b.text) || (a.entry.id < b.entry.id ? -1 : 1)
@@ -269,7 +291,9 @@ export const glossaryHtmlToMarkdown = (html: string) =>
         /<a\s[^>]*href=(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/g,
         (_, double?: string, single?: string, text = "") => {
           const href = double ?? single
-          return href ? `[${text}](${href})` : text
+          if (!href) return text
+          // The markdown copy has no term anchors, so in-page links go to the HTML page
+          return `[${text}](${href.startsWith("#") ? `/glossary/${href}` : href})`
         }
       )
       .replace(/<\/?(strong|b)>/g, "**")
@@ -323,7 +347,8 @@ export const glossaryToMarkdown = ({
   const yaml = (value: string) => JSON.stringify(value)
   const body = groups.map(
     ({ label, entries }) =>
-      `## ${label}\n\n` +
+      // A bare "#" would read as a closing sequence and empty the heading
+      `## ${label === "#" ? "\\#" : label}\n\n` +
       entries
         .map(
           ({ term, definition }) =>
