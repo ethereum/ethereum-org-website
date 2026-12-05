@@ -1,5 +1,16 @@
 # id Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- English glosses (`whistle-blowing`, `payable`); terms differ from glossary.json (`Percabangan` vs `Fork`).
+
 ## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
 Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
 

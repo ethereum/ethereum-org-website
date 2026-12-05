@@ -17,7 +17,7 @@ import {
 } from "../shared-patterns"
 
 import {
-  CODE_BLOCK_MARKER_RE,
+  BLOCK_MARKER_RE,
   imageLoss,
   inlineCodeTag,
   restoreSectionProse,
@@ -148,6 +148,7 @@ RULES:
 
 PLACEHOLDER RULES:
 HTML comment placeholders like \`<!-- CODE_BLOCK_0 -->\` are code block stand-ins managed by our pipeline. You MUST preserve them EXACTLY as-is -- same text, same position, same line. Do NOT remove, translate, modify, or replace them with code. They will be restored automatically after translation.
+A line holding only \`<!-- KEEP_BLOCK_0 -->\` stands for a paragraph or list item that is already translated and has not changed. Keep each one EXACTLY once, alone on its own line, in the same position relative to the text around it. Do not translate, merge, split, move or drop it.
 Self-closing placeholders (preserve exactly): <HTML-PLACEHOLDER-CODEBLOCK-****** />, <HTML-PLACEHOLDER-CODE-****** />, <HTML-PLACEHOLDER-IMAGE-****** />
 Wrapper placeholders (translate text between tags): <HTML-PLACEHOLDER-LINK-******>text</...>, <HTML-PLACEHOLDER-HTMLTAG-******>text</...>, <HTML-PLACEHOLDER-COMPONENT-******>text</...>
 <HTML-PLACEHOLDER-IMAGE-******>text</...> holds ${IMAGE_ALT_RULE}
@@ -309,8 +310,9 @@ export function sectionCodeLoss(
   const translated = restoreSectionProse(reply, spans, images)
   const lostImages = imageLoss(sent, reply, translated, images)
   const { missing, extra } = inlineCodeDrift(sent, translated)
-  const markers = [...new Set(sent.match(CODE_BLOCK_MARKER_RE) ?? [])].filter(
-    (m) => translated.split(m).length !== 2
+  // Counted on the reply as returned: an inline code span may show a marker literally
+  const markers = [...new Set(sent.match(BLOCK_MARKER_RE) ?? [])].filter(
+    (m) => reply.split(m).length !== 2
   )
   const residue = translated.match(PLACEHOLDER_RESIDUE_RE) ?? []
   const residueCount = Math.max(
@@ -365,6 +367,7 @@ function codeInstruction(complaint: string): string {
     "YOUR PREVIOUS RESPONSE LOST CODE.",
     complaint,
     "Send every translated section again. Keep every <HTML-PLACEHOLDER-CODE-n /> tag, every <HTML-PLACEHOLDER-IMAGE-n> tag pair and every <!-- CODE_BLOCK_n --> line exactly once, unchanged, and copy any `backticked` span byte for byte: never translate, drop, merge or repeat code.",
+    "Keep every <!-- KEEP_BLOCK_n --> line exactly once, alone on its own line, in the same place, and keep the section's paragraph breaks and list items exactly as sent: one translated paragraph or item for each one in the English.",
   ].join("\n")
 }
 

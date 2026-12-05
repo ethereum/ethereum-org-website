@@ -16,20 +16,11 @@ import type {
 } from "better-auth/types"
 import { and, eq, exists, inArray, lt, sql } from "drizzle-orm"
 import { createHmac, randomBytes } from "node:crypto"
-import {
-  englishDataset,
-  englishRecommendedTransformers,
-  RegExpMatcher,
-} from "obscenity"
 import { passkey } from "@better-auth/passkey"
 
 import { CHALLENGE_HEADER, redeemChallenge } from "./challenge"
-import {
-  type DisplayNameProblem,
-  displayNameProblem,
-  normalizeDisplayName,
-  passkeyDisplayName,
-} from "./display-name"
+import { generateDisplayName } from "./display-name"
+import { checkDisplayName } from "./name-filter"
 import { AUTH_DOMAIN, AUTH_HOST, AUTH_ORIGIN } from "./origin"
 import { verifyWalletSignature } from "./verify-wallet"
 import {
@@ -112,8 +103,6 @@ const sweepGuests = async (logger: {
     logger.error("Guest sweep failed", error)
   }
 }
-
-let profanity: RegExpMatcher | undefined
 
 /**
  * Per-address request buckets in Postgres, so the limit holds across
@@ -226,20 +215,6 @@ const sessionList = () =>
     },
   }) satisfies BetterAuthPlugin
 
-/** The display-name rules, plus a word filter (also with spaces taken out) */
-const checkDisplayName = (name: string): DisplayNameProblem | null => {
-  if (normalizeDisplayName(name) !== name) return "characters"
-  const problem = displayNameProblem(name)
-  if (problem) return problem
-  profanity ??= new RegExpMatcher({
-    ...englishDataset.build(),
-    ...englishRecommendedTransformers,
-  })
-  return profanity.hasMatch(name) || profanity.hasMatch(name.replace(/ /g, ""))
-    ? "language"
-    : null
-}
-
 /** Sign-ins that can create an account answer a proof-of-work challenge first */
 const requireChallenge = async (headers: Headers | undefined) => {
   if (!(await redeemChallenge(headers?.get(CHALLENGE_HEADER) ?? null)))
@@ -286,6 +261,15 @@ const createAuth = () =>
       deleteUser: { enabled: true },
     },
     databaseHooks: {
+      // Every new account starts with a generated name, which the sign-in
+      // dialog then offers to change; a wallet's address is never the default
+      user: {
+        create: {
+          before: async (user) => ({
+            data: { ...user, name: generateDisplayName() },
+          }),
+        },
+      },
       session: {
         create: {
           // Sessions don't need to know where or on what device someone is
@@ -440,7 +424,8 @@ const createAuth = () =>
             }
             const created = await ctx.context.internalAdapter.createUser(
               {
-                name: passkeyDisplayName(),
+                // Replaced by the `user.create` hook
+                name: PASSKEY_USER_NAME,
                 email: `${user.id}@passkey.placeholder.invalid`,
                 emailVerified: false,
               },
@@ -452,8 +437,8 @@ const createAuth = () =>
       }),
       walletLinking(),
       sessionList(),
+      // Guests get a generated name from the `user.create` hook too
       anonymous({
-        generateName: passkeyDisplayName,
         // The plugin's hook runs after the one above on passkey sign-ins,
         // with nothing left to move unless that failed: then it tries again
         // before the plugin deletes the guest. A failure never fails the

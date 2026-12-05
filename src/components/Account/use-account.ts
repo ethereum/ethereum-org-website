@@ -1,6 +1,15 @@
 "use client"
 
+import { useTranslations } from "next-intl"
+
 import { authClient } from "@/lib/auth/client"
+import {
+  DISPLAY_NAME_MAX,
+  DISPLAY_NAME_MIN,
+  type DisplayNameProblem,
+  displayNameProblem,
+  normalizeDisplayName,
+} from "@/lib/auth/display-name"
 
 export type AccountUser = NonNullable<
   ReturnType<typeof authClient.useSession>["data"]
@@ -52,4 +61,37 @@ export const useAccount = () => {
   const ended = wasSignedIn && status === "signed-out"
   const guest = live === "signed-out" && !!data?.user.isAnonymous
   return { status, user, ended, guest, refetch } as const
+}
+
+const NAME_PROBLEMS: DisplayNameProblem[] = [
+  "length",
+  "characters",
+  "link",
+  "reserved",
+  "language",
+]
+
+/**
+ * Saves a display name, checked here first and again on the server (which
+ * also filters words). Resolves to the refusal's wording, or null once saved
+ */
+export const useSaveDisplayName = () => {
+  const t = useTranslations("component-account")
+  const { refetch } = useAccount()
+  const limits = { min: DISPLAY_NAME_MIN, max: DISPLAY_NAME_MAX }
+
+  return async (draft: string): Promise<string | null> => {
+    const name = normalizeDisplayName(draft)
+    const problem = displayNameProblem(name)
+    if (problem) return t(`account-name-${problem}`, limits)
+    const result = await authClient.updateUser({ name })
+    if (result.error) {
+      const code = result.error.message as DisplayNameProblem
+      return NAME_PROBLEMS.includes(code)
+        ? t(`account-name-${code}`, limits)
+        : t("account-error")
+    }
+    refetch()
+    return null
+  }
 }

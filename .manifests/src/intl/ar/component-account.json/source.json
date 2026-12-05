@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/component-account.json",
-  "generatedAt": "2026-11-26T15:02:31.606Z",
-  "rootHash": "3b27ac9e7641",
+  "generatedAt": "2026-12-04T23:08:05.794Z",
+  "rootHash": "05afe808028d",
   "tree": {
-    "contentHash": "e2278338712d",
-    "anchorHash": "c66fdec2febf",
+    "contentHash": "81781872d831",
+    "anchorHash": "50101be77084",
     "children": {
       "account-continue-title": {
         "contentHash": "f2fe3e7a3a87",
@@ -214,6 +214,22 @@
         "contentHash": "c9d799a93423",
         "anchorHash": "e3b0c44298fc"
       },
+      "account-name-step-title": {
+        "contentHash": "352b3b746e7a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-step-description": {
+        "contentHash": "0bdb4b46e5e2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-shuffle": {
+        "contentHash": "d1550d9ebead",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-step-continue": {
+        "contentHash": "31fbef162594",
+        "anchorHash": "e3b0c44298fc"
+      },
       "account-name-edit": {
         "contentHash": "e6868d03ec2a",
         "anchorHash": "e3b0c44298fc"
@@ -261,8 +277,12 @@
       "account-name-link",
       "account-name-reserved",
       "account-name-language",
+      "account-name-step-title",
+      "account-name-step-description",
+      "account-name-shuffle",
+      "account-name-step-continue",
       "account-name-edit"
     ]
   },
-  "sourceCommitSha": "01d9bbb68daf967f8383bdea4591448682bbd542"
+  "sourceCommitSha": "af96cce8c19e7d6b82291cae9a0d9a10da37b356"
 }

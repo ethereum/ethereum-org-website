@@ -1,7 +1,7 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Obtén más información sobre 7702 en la actualización Pectra
+title: Pectra EIP-7702
+metaTitle: Pautas de Pectra EIP-7702
+description: "Obtén más información sobre EIP-7702 en la actualización Pectra"
 lang: es
 ---
 
@@ -104,7 +104,7 @@ Cuando los usuarios realizan firmas delegadas, el contrato de destino que recibe
 
 Si una cuenta ya ha sido delegada a un contrato que no reconoce, [Cómo verificar y eliminar una delegación del EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) muestra cómo encontrar la delegación y borrarla.
 
-**Superficie de confianza mínima y seguridad**: Si bien ofrece flexibilidad, un contrato de delegación debe mantener su lógica central mínima y auditable. El contrato es efectivamente una extensión de la EOA del usuario, por lo que cualquier falla puede ser catastrófica. Las implementaciones deben seguir las mejores prácticas de la comunidad de seguridad de contratos inteligentes. Por ejemplo, las funciones de constructor o inicializador deben estar cuidadosamente aseguradas; como destacó Alchemy, si se usa un patrón proxy bajo 7702, un inicializador sin protección podría permitir que un atacante se apodere de la cuenta. Los equipos deben apuntar a mantener el código en cadena simple: el contrato 7702 de Ambire tiene solo ~200 líneas de Solidity, minimizando deliberadamente la complejidad para reducir errores. Se debe lograr un equilibrio entre una lógica rica en funciones y la simplicidad que facilita la auditoría.
+**Superficie de confianza mínima y seguridad**: Si bien ofrece flexibilidad, un contrato de delegación debe mantener su lógica central mínima y auditable. El contrato es efectivamente una extensión de la EOA del usuario, por lo que cualquier falla puede ser catastrófica. Las implementaciones deben seguir las mejores prácticas de la comunidad de seguridad de contratos inteligentes. Por ejemplo, las funciones de constructor o inicializador deben estar cuidadosamente aseguradas; como destacó Alchemy, si se usa un patrón proxy bajo EIP-7702, un inicializador sin protección podría permitir que un atacante se apodere de la cuenta. Los equipos deben apuntar a mantener el código en cadena simple: el contrato EIP-7702 de Ambire tiene solo ~200 líneas de Solidity, minimizando deliberadamente la complejidad para reducir errores. Se debe lograr un equilibrio entre una lógica rica en funciones y la simplicidad que facilita la auditoría.
 
 ### Implementaciones conocidas {#known-implementations}
 
@@ -120,7 +120,7 @@ Debido a la naturaleza del EIP-7702, se recomienda que las billeteras tengan pre
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [auditorías](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                         |
 ## Directrices para billeteras de hardware {#hardware-wallet-guidelines}
 
-Las billeteras de hardware no deberían exponer la delegación arbitraria. El consenso en el espacio de las billeteras de hardware es utilizar una lista de contratos delegadores de confianza. Sugerimos permitir las implementaciones conocidas enumeradas anteriormente y considerar otras caso por caso. Dado que delegar tu EOA a un contrato otorga control sobre todos los activos, las billeteras de hardware deben ser cautelosas con la forma en que implementan el 7702.
+Las billeteras de hardware no deberían exponer la delegación arbitraria. El consenso en el espacio de las billeteras de hardware es utilizar una lista de contratos delegadores de confianza. Sugerimos permitir las implementaciones conocidas enumeradas anteriormente y considerar otras caso por caso. Dado que delegar tu EOA a un contrato otorga control sobre todos los activos, las billeteras de hardware deben ser cautelosas con la forma en que implementan el EIP-7702.
 
 ### Escenarios de integración para aplicaciones complementarias {#integration-scenarios-for-companion-apps}
 
