@@ -44,5 +44,6 @@
   "wallet-clave-description": "Clave is a self-custodial smart wallet that uses passkeys, unified balances and cross-chain intents, with built-in access to DeFi yield products.",
   "wallet-uniswap-wallet-description": "The Uniswap Wallet is a self-custodial wallet from Uniswap Labs for swapping, sending, bridging and exploring apps across Ethereum and other supported networks.",
   "wallet-imkey-pro-hardware-wallet-description": "imKey Pro is a hardware wallet from the imToken team for Bitcoin, Ethereum and more, with an EAL6+ secure chip. It works with imToken and Rabby.",
-  "wallet-infinex-wallet-crypto-superapp-description": "Infinex is a passkey-based crypto app, mainly for EVM networks, that combines swaps, bridging, earning and perpetuals. The seed phrase is kept in a trusted execution environment, and no KYC is required."
+  "wallet-infinex-wallet-crypto-superapp-description": "Infinex is a passkey-based crypto app, mainly for EVM networks, that combines swaps, bridging, earning and perpetuals. The seed phrase is kept in a trusted execution environment, and no KYC is required.",
+  "wallet-ownbit-description": "Ownbit is a self-custodial wallet for iOS and Android. It supports Ethereum and layer 2 networks, on-chain multisig, and offline signing with a second phone. A paid membership is required after the 7-day trial, starting at US$69 per year."
 }
