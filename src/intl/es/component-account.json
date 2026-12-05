@@ -40,5 +40,9 @@
   "account-name-link": "Un nombre no puede parecer un enlace o una dirección de correo electrónico.",
   "account-name-reserved": "Ese nombre podría hacerse pasar por ethereum.org o su equipo. Intenta con otro.",
   "account-name-language": "Ese nombre incluye una palabra que no permitimos. Intenta con otro.",
+  "account-name-step-title": "Elige un nombre para mostrar",
+  "account-name-step-description": "Así es como aparecerás en tu perfil. Hemos elegido uno para empezar: consérvalo, genera otro o escribe el tuyo. Puedes cambiarlo en cualquier momento en tu perfil.",
+  "account-name-shuffle": "Sugerir otro nombre",
+  "account-name-step-continue": "Continuar",
   "account-name-edit": "Editar nombre para mostrar"
 }

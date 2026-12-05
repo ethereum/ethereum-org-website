@@ -1,5 +1,16 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.2/10 (about 5/10 before the fix)
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- About 65 `*-term` values were English from `api-term` to `message-term` (#140): replaced with glossary.json forms (names kept Latin); `syncing-term` `ہم آہنگ کرنا` -> ETHGlossary `ہم آہنگی`; `Keccak-256` definition had `کیچاک-۲۵۶` (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `لیئر ۱`/`لیئر ۲` native digits in the layer 1/2 forms (#122).
+
 ## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 8.2/10
 Scope: web3, glamsterdam, building-on-ethereum-in-2026 and 7702 pages, changed lines only. verify-structure, MDX compile and character sweeps clean; numbers/dates/gas figures match English.
 
