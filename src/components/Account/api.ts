@@ -24,6 +24,43 @@ export const solveAccountChallenge = async () => {
   return btoa(JSON.stringify({ challenge, solution }))
 }
 
+let sessionRequest: Promise<boolean> | null = null
+
+/**
+ * A session to verify lessons with: the visitor's own, or else a guest
+ * account made now, which nothing on the page shows. False when neither works
+ */
+export const ensureSession = () =>
+  (sessionRequest ??= (async () => {
+    const { data } = await authClient.getSession()
+    if (data) return true
+    const { error } = await authClient.signIn.anonymous({
+      fetchOptions: {
+        headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
+      },
+    })
+    return !error
+  })()
+    .catch(() => false)
+    .finally(() => {
+      sessionRequest = null
+    }))
+
+/** Lets a guest account being made finish first, so a sign-in replaces it */
+export const settleSession = async () => {
+  await sessionRequest
+}
+
+/** Resetting progress also deletes a guest account's copy of it */
+export const forgetGuest = async () => {
+  try {
+    const { data } = await authClient.getSession()
+    if (data?.user.isAnonymous) await authClient.deleteAnonymousUser()
+  } catch {
+    // Offline: the guest goes with the sweep once its session ends
+  }
+}
+
 export interface ApiResult<T> {
   ok: boolean
   status: number
