@@ -87,7 +87,7 @@ const WalletDetailModal = ({
             <DetailRow label={labels.networkSupport}>
               <ChainImages
                 chains={chains}
-                className="flex-wrap justify-end gap-1"
+                className="flex-wrap gap-1 sm:justify-end"
                 nested
               />
             </DetailRow>
