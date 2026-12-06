@@ -1,9 +1,11 @@
 "use client"
 
+import { type ChangeEvent, useId, useState } from "react"
 import { ArrowUpRight, Info } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import Tooltip from "@/components/Tooltip"
+import Input from "@/components/ui/input"
 import InlineLink from "@/components/ui/Link"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -22,9 +24,19 @@ const EthPriceCard = ({
   const t = useTranslations("common")
   const { ethPrice, ethPercentChange24h } = useGasEthPrice()
 
+  const inputId = useId()
+  const [ethAmount, setEthAmount] = useState("1")
+
   const isLoading = ethPrice === 0
   const hasChange = typeof ethPercentChange24h === "number"
   const isNegativeChange = hasChange && ethPercentChange24h < 0
+
+  const handleEthAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target
+    if (/^\d*[.,]?\d{0,4}$/.test(value)) setEthAmount(value)
+  }
+
+  const convertedValue = (Number(ethAmount.replace(",", ".")) || 0) * ethPrice
 
   const tooltipContent = (
     <div>
@@ -89,6 +101,48 @@ const EthPriceCard = ({
           ({t("last-24-hrs")})
         </div>
       </Flex>
+
+      <div className="mt-2 w-full border-t pt-4">
+        <label
+          htmlFor={inputId}
+          className="mb-2 block text-center text-sm text-body-medium"
+        >
+          {t("eth-convert-to-usd")}
+        </label>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute start-2 top-1/2 -translate-y-1/2 text-xs text-body-medium"
+            >
+              ETH
+            </span>
+            <Input
+              id={inputId}
+              type="text"
+              inputMode="decimal"
+              value={ethAmount}
+              onChange={handleEthAmountChange}
+              placeholder="0.0000"
+              disabled={isLoading}
+              className="w-full ps-9 text-end"
+            />
+          </div>
+          <span aria-hidden="true" className="text-body-medium">
+            =
+          </span>
+          <output
+            htmlFor={inputId}
+            className="rounded border bg-background p-2 text-end text-sm font-medium break-all"
+          >
+            {isLoading ? (
+              <Skeleton className="h-5 w-full" />
+            ) : (
+              formatPriceUSD(convertedValue, locale)
+            )}
+          </output>
+        </div>
+      </div>
     </Flex>
   )
 }
