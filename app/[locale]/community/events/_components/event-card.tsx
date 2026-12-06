@@ -10,7 +10,7 @@ import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
-import { formatDate, formatDateRange } from "@/lib/utils/date"
+import { formatDate, formatEventDate } from "@/lib/utils/date"
 
 import { TAG_STATUS_MAPPING } from "../utils"
 
@@ -37,7 +37,7 @@ function EventCardGrid({
   const formattedDate = hasDate
     ? event.startTime === event.endTime
       ? formatDate(event.startTime, locale, { year: undefined })
-      : formatDateRange(event.startTime, event.endTime, locale)
+      : formatEventDate(event, locale)
     : null
 
   return (
@@ -138,7 +138,7 @@ function EventCardHighlight({
           <div className="space-y-1 *:[p]:text-sm *:[p]:text-body-medium">
             <h3>{event.title}</h3>
             <p>{event.location}</p>
-            <p>{formatDateRange(event.startTime, event.endTime, locale)}</p>
+            <p>{formatEventDate(event, locale)}</p>
           </div>
         </div>
       </LinkOverlay>

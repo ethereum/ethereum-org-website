@@ -10,12 +10,12 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocaleYear } from "@/lib/utils/date"
+import { mapEventTranslations } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 
 import OrganizerCTA from "../_components/organizer-cta"
 import { getMeetupGroups } from "../meetup-groups"
-import { mapEventTranslations } from "../utils"
 
 import FilterMeetups from "./_components/filter-meetups"
 import PageJsonLD from "./page-jsonld"

@@ -1,6 +1,8 @@
-import type { MeetupGroup } from "@/lib/types"
+import type { CuratedEvent, EventSeries, MeetupGroup } from "@/lib/types"
 
 import communityMeetups from "@/data/community-meetups.json"
+import curatedEditions from "@/data/events/editions.json"
+import curatedSeries from "@/data/events/series.json"
 
 import { uploadToS3 } from "../s3"
 import { get } from "../storage"
@@ -10,13 +12,19 @@ export const FETCH_MEETUP_IMAGES_TASK_ID = "fetch-meetup-images"
 const MEETUP_IMAGE_PREFIX = "community/meetups"
 
 /**
- * Mirror community-meetups.json images to S3 as a source URL -> S3 URL map,
- * so adding a meetup stays a plain JSON edit that needs no S3 credentials.
+ * Mirror community-meetups.json and curated event images to S3 as a source
+ * URL -> S3 URL map, so adding either stays a plain JSON edit that needs no
+ * S3 credentials.
  */
 export async function fetchMeetupImages(): Promise<Record<string, string>> {
+  const entries: { logoImage?: string; bannerImage?: string }[] = [
+    ...(communityMeetups as MeetupGroup[]),
+    ...(curatedSeries as EventSeries[]),
+    ...(curatedEditions as CuratedEvent[]),
+  ]
   const sources = [
     ...new Set(
-      (communityMeetups as MeetupGroup[])
+      entries
         .flatMap(({ logoImage, bannerImage }) => [logoImage, bannerImage])
         .filter((url): url is string => !!url && url.startsWith("https://"))
     ),

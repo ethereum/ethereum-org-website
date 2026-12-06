@@ -1,6 +1,12 @@
 import { cache } from "react"
 import { unstable_cache } from "next/cache"
 
+import type { CuratedEvent, EventSeries } from "@/lib/types"
+
+import { mergeEvents } from "@/lib/utils/events"
+
+import curatedEditions from "@/data/events/editions.json"
+import curatedSeries from "@/data/events/series.json"
 import * as dataLayer from "@/data-layer"
 
 import { BASE_TIME_UNIT } from "@/lib/constants"
@@ -182,10 +188,20 @@ export const getTotalEthStakedData = createCachedGetter(
   CACHE_REVALIDATE_DAY
 )
 
-export const getEventsData = createCachedGetter(
+const getFeedEventsData = createCachedGetter(
   dataLayer.getEventsData,
   ["events-data"],
   CACHE_REVALIDATE_DAY
+)
+
+// Curated events ship in the bundle: merging outside the cache shows them on deploy
+export const getEventsData = cache(async () =>
+  mergeEvents(
+    (await getFeedEventsData()) ?? [],
+    curatedEditions as CuratedEvent[],
+    curatedSeries as EventSeries[],
+    (await getMeetupImages()) ?? {}
+  )
 )
 
 export const getMeetupImages = createCachedGetter(

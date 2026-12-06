@@ -1,3 +1,5 @@
+import type { EventItem } from "@/lib/types"
+
 import type { PartialDate } from "@/data/upgrades/types"
 
 import { DEFAULT_LOCALE } from "../constants"
@@ -132,6 +134,21 @@ export const formatDateRange = (
       day: "numeric",
       ...options,
     }).formatRange(new Date(start), new Date(end || start))
+  )
+
+/** Renders an event's dates, as "March 2027" when only the month is known. */
+export const formatEventDate = (
+  event: Pick<EventItem, "startTime" | "endTime" | "datePrecision">,
+  locale: string = DEFAULT_LOCALE,
+  options?: Intl.DateTimeFormatOptions
+) =>
+  formatDateRange(
+    event.startTime,
+    event.endTime,
+    locale,
+    event.datePrecision === "month"
+      ? { month: "long", year: "numeric", day: undefined }
+      : options
   )
 
 export const getLocaleYear = (

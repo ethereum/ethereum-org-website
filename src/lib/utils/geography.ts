@@ -7,24 +7,38 @@ import { safeLocale } from "@/lib/utils/intl"
 // Continent → countries mapping for location parsing
 export const CONTINENT_COUNTRIES: Record<Continent, string[]> = {
   europe: [
+    "Albania",
+    "Armenia",
     "Austria",
     "Belgium",
+    "Bosnia and Herzegovina",
+    "Bulgaria",
     "Croatia",
+    "Cyprus",
     "Czechia",
     "Czech Republic",
     "Denmark",
     "England",
+    "Estonia",
     "Finland",
     "France",
     "Georgia",
     "Germany",
     "Greece",
     "Hungary",
+    "Iceland",
     "Ireland",
     "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Moldova",
     "Montenegro",
     "Netherlands",
     "The Netherlands",
+    "North Macedonia",
+    "Norway",
     "Poland",
     "Portugal",
     "Romania",
@@ -40,17 +54,25 @@ export const CONTINENT_COUNTRIES: Record<Continent, string[]> = {
     "United Kingdom",
   ],
   asia: [
+    "Bangladesh",
+    "Cambodia",
     "China",
     "Hong Kong",
     "Hong Kong SAR",
     "India",
     "Indonesia",
     "Japan",
+    "Kazakhstan",
     "Korea",
+    "Macao",
     "Malaysia",
+    "Mongolia",
+    "Nepal",
+    "Pakistan",
     "Philippines",
     "Singapore",
     "South Korea",
+    "Sri Lanka",
     "Taiwan",
     "Thailand",
     "Vietnam",
@@ -58,26 +80,54 @@ export const CONTINENT_COUNTRIES: Record<Continent, string[]> = {
   "north-america": [
     "Canada",
     "Costa Rica",
+    "Dominican Republic",
+    "El Salvador",
+    "Guatemala",
     "Honduras",
+    "Jamaica",
     "Mexico",
+    "Panama",
+    "Puerto Rico",
     "USA",
     "United States",
   ],
   "south-america": [
     "Argentina",
+    "Bolivia",
     "Brazil",
     "Chile",
     "Colombia",
     "Ecuador",
+    "Paraguay",
     "Peru",
+    "Uruguay",
     "Venezuela",
   ],
-  africa: ["Ethiopia", "Ghana", "Kenya", "Nigeria", "Rwanda", "South Africa"],
+  africa: [
+    "Cameroon",
+    "Egypt",
+    "Ethiopia",
+    "Ghana",
+    "Kenya",
+    "Morocco",
+    "Nigeria",
+    "Rwanda",
+    "Senegal",
+    "South Africa",
+    "Tanzania",
+    "Tunisia",
+    "Uganda",
+    "Zambia",
+    "Zimbabwe",
+  ],
   "middle-east": [
     "Bahrain",
     "Iran",
     "Israel",
+    "Jordan",
     "Kuwait",
+    "Lebanon",
+    "Oman",
     "Qatar",
     "Saudi Arabia",
     "UAE",
@@ -117,12 +167,17 @@ export function isOnlineLocation(location: string): boolean {
  * Parse a location string (e.g., "Berlin, Germany") to its continent.
  * Returns null for online events or unrecognized locations.
  */
-export function parseLocationToContinent(location: string): Continent | null {
+export function parseLocationToContinent(
+  location: string | null
+): Continent | null {
   if (!location || isOnlineLocation(location)) return null
   const parts = location.split(/,\s*/)
   const country = parts[parts.length - 1]?.trim()
   if (!country) return null
-  return COUNTRY_TO_CONTINENT[country] || null
+  return (
+    COUNTRY_TO_CONTINENT[country] ??
+    getContinentByCountryCode(getCountryCode(country))
+  )
 }
 
 /**
@@ -131,7 +186,27 @@ export function parseLocationToContinent(location: string): Continent | null {
  */
 const COUNTRY_NAME_ALIASES: Record<string, string> = {
   "Hong Kong SAR": "Hong Kong",
-  // Add more here as needed
+  England: "United Kingdom",
+  Korea: "South Korea",
+  UK: "United Kingdom",
+}
+
+/** ISO 3166-1 alpha-2 code for an English country name (informal forms accepted). */
+export function getCountryCode(country: string): string | undefined {
+  return countries.getAlpha2Code(COUNTRY_NAME_ALIASES[country] ?? country, "en")
+}
+
+const COUNTRY_CODE_TO_CONTINENT: Record<string, Continent> = Object.fromEntries(
+  Object.entries(COUNTRY_TO_CONTINENT).flatMap(([country, continent]) => {
+    const code = getCountryCode(country)
+    return code ? [[code, continent]] : []
+  })
+)
+
+export function getContinentByCountryCode(
+  code: string | undefined
+): Continent | null {
+  return (code && COUNTRY_CODE_TO_CONTINENT[code.toUpperCase()]) || null
 }
 
 // i18n-iso-countries is keyed by base language and ships no Traditional
@@ -172,8 +247,7 @@ function getRegionName(code: string, locale: string): string | undefined {
 export function getCountryTranslation(country: string, locale: string): string {
   if (!country) return country
 
-  const normalized = COUNTRY_NAME_ALIASES[country] ?? country
-  const code = countries.getAlpha2Code(normalized, "en")
+  const code = getCountryCode(country)
   if (!code) return country
 
   return getCountryNameByCode(code, locale) ?? country
