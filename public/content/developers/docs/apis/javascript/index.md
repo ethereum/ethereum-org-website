@@ -38,7 +38,7 @@ const provider = new ethers.BrowserProvider(window.ethereum)
 // The MetaMask plugin also allows signing transactions to
 // send ether and pay to change state within the blockchain.
 // For this, we need the account signer...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Web3js example**
@@ -123,7 +123,7 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Signing a transaction
@@ -135,16 +135,16 @@ walletMnemonic.signTransaction(tx)
 wallet = walletMnemonic.connect(provider)
 
 // Querying the network
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Sending ether
 wallet.sendTransaction(tx)
 ```
 
-[Read the full docs](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Read the full docs](https://docs.ethers.org/v6/api/wallet/)
 
 Once set up you'll be able to:
 
@@ -226,11 +226,11 @@ And in ethers it looks like this:
 ```js
 // Get the balance of an account (by address or ENS name)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // Often you will need to format the output for the user
 // which prefer to see values in ether (instead of wei)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
