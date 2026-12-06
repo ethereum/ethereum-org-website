@@ -104,7 +104,7 @@ Read more about translation management software:
 
 [Phrase on 7 things every translation management software should have](https://phrase.com/blog/posts/7-things-every-translation-management-software-should-have/)
 
-[MemoQ on what is a translation management system](https://www.memoq.com/tools/what-is-a-translation-management-system)
+[MemoQ on what is a translation management system](https://web.archive.org/web/20260716080648/https://www.memoq.com/tools/what-is-a-translation-management-system/)
 
 [Gengo’s list of 16 best translation management systems](https://gengo.com/translator-product-updates/16-best-translation-management-systems/)
 

@@ -696,7 +696,7 @@ As a tutorial this article needed a short game that is easy to understand, but t
 
 However, ZoKrates is no longer actively maintained. Its latest release, 0.8.8 (and the matching `zokrates-js` 1.1.9), is from November 2023, and the main branch has had no commits since April 2024. The code in this tutorial still works, but don't expect bug fixes or security updates. For a new project, consider a maintained language such as [Noir](https://noir-lang.org/), which is used in [this tutorial](/developers/tutorials/app-plasma/).
 
-For your application, with different requirements, you might prefer to use [Circom](https://docs.circom.io/getting-started/installation/) or [Cairo](https://www.cairo-lang.org/).
+For your application, with different requirements, you might prefer to use [Circom](https://github.com/iden3/circom/blob/master/mkdocs/docs/getting-started/installation.md) or [Cairo](https://www.cairo-lang.org/).
 
 ### When to compile Zokrates {#when-compile-zokrates}
 
