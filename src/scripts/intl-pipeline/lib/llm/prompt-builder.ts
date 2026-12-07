@@ -427,6 +427,10 @@ export function relevantGlossary(
   return relevant
 }
 
+/** For a re-request of single values, sent without the file around them */
+export const KEEP_NAMES_RULE =
+  "Proper names, brands, products, units, tickers and code identifiers stay exactly as in English; translate every other value."
+
 interface PromptOptions {
   filePath: string
   fileContent: string
@@ -438,6 +442,8 @@ interface PromptOptions {
   htmlExtracted?: boolean
   /** When true, content has been normalized with HTML-PLACEHOLDER tags */
   normalized?: boolean
+  /** A rule appended to the format rules for this call only */
+  extraRule?: string
 }
 
 /**
@@ -489,14 +495,17 @@ export function buildTranslationPrompt(options: PromptOptions): string {
     glossaryTerms,
     htmlExtracted,
     normalized,
+    extraRule,
   } = options
 
   const group = getLanguageGroup(targetLanguage)
   const siteNotes = getSiteSpecificNotes(group, fileType, targetLanguage)
   const glossarySection = formatGlossary(glossaryTerms, fileContent)
-  const formatRules = normalized
-    ? getNormalizedFormatRules(fileType, group, targetLanguage)
-    : getFormatRules(fileType, group, targetLanguage, htmlExtracted)
+  const formatRules =
+    (normalized
+      ? getNormalizedFormatRules(fileType, group, targetLanguage)
+      : getFormatRules(fileType, group, targetLanguage, htmlExtracted)) +
+    (extraRule ? `\n- ${extraRule}` : "")
   const sanitizerHints = getSanitizerHints()
 
   return `Translate this ${fileType} file from English to ${languageName} (${targetLanguage}).

@@ -1,6 +1,7 @@
 import * as fs from "fs"
 import * as path from "path"
 
+import { changedJsonKeys } from "./lib/gates"
 import {
   applyBlockComments,
   type BlockComment,
@@ -776,6 +777,186 @@ function fixLowercasedAcronyms(
     )
   }
   return { content: parts.join(""), fixCount }
+}
+
+/** What an abbreviation strip never touches: code, link targets, URLs, href/src values. */
+const ABBR_PROTECTED_RE = new RegExp(
+  [
+    CODE_SPLIT_RE.source,
+    String.raw`\]\([^)\s]*(?:\([^)\s]*\)[^)\s]*)*\)`,
+    String.raw`https?:\/\/[^\s<>"'\]]+`,
+    String.raw`\b(?:href|src)=(?:"[^"]*"|'[^']*')`,
+  ].join("|"),
+  "g"
+)
+// Groups: 1 space before, 2 token, 3 space after; bidi isolates count as space
+const ADDED_ABBR_RE =
+  /([ \t\u00A0\u3000\u2066-\u2069]*)[(\uFF08][\u2066-\u2069]*([A-Za-z0-9]{2,6})[\u2066-\u2069]*[)\uFF09]([ \t\u00A0\u3000\u2066-\u2069]*)/g
+const NO_SPACE_SCRIPT_RE =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\uFF00-\uFFEF]/u
+const ISOLATE_RE = /[\u2066-\u2069]/g
+// Added on purpose: `(EN)` marks a link to an English-only page
+const KEPT_ABBREVIATIONS = new Set(["EN"])
+
+/** Two or more capitals, or a capital and a digit: PoS, L1, EVM, ZK. */
+function isAbbreviationToken(token: string): boolean {
+  const upper = (token.match(/[A-Z]/g) ?? []).length
+  return upper >= 2 || (upper === 1 && /\d/.test(token))
+}
+
+/**
+ * Isolates around a removed parenthetical: an opener before it and a closer
+ * after it wrapped only the parenthetical and go with it; the rest stay.
+ */
+function survivingIsolates(lead: string, trail: string) {
+  const before = lead.match(ISOLATE_RE) ?? []
+  const after = trail.match(ISOLATE_RE) ?? []
+  // Pair the openers nearest the parenthetical with the closers right after it
+  while (before.length && before.at(-1) !== "\u2069" && after[0] === "\u2069") {
+    before.pop()
+    after.shift()
+  }
+  return {
+    before: before.join(""),
+    after: after.join(""),
+    space: trail.replace(ISOLATE_RE, ""),
+  }
+}
+
+/**
+ * Drop an `(ABBR)` the translation added where the English unit has neither
+ * `(ABBR)` nor the bare token: the model appends the glossary's abbreviation
+ * to a long form English spells out (known-patterns #112, #142). `context`
+ * is the translated unit `translated` belongs to, when it is only a part.
+ */
+function stripAddedAbbreviations(
+  translated: string,
+  english: string,
+  context = translated
+): { content: string; fixCount: number } {
+  let fixCount = 0
+  const tokenRe = (token: string, flags = "") =>
+    new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegex(token.replace(/s$/, ""))}s?(?![A-Za-z0-9])`,
+      flags
+    )
+  const englishText = english.replace(/\{#[^}]*\}/g, " ")
+  // Case-blind in prose only: `web3` covers `(Web3)`, a `/pos/` URL not `(PoS)`
+  const englishProse = englishText.replace(ABBR_PROTECTED_RE, " ")
+  const tokens = (text: string) =>
+    [...text.matchAll(ADDED_ABBR_RE)].map((m) => m[2])
+  // The locale introduced the abbreviation and goes on to use it bare
+  const usedBare = (token: string) =>
+    (context.match(tokenRe(token, "g")) ?? []).length >
+    tokens(context).filter((t) => t === token).length
+  const inEnglish = (token: string) =>
+    tokenRe(token).test(englishText) ||
+    tokenRe(token, "i").test(englishProse) ||
+    usedBare(token)
+  // An English `(USA)` the locale rendered as `(AS)`: its parenthetical is not added
+  const localized = tokens(englishText).some(
+    (t) => isAbbreviationToken(t) && !tokenRe(t, "i").test(context)
+  )
+  if (localized) return { content: translated, fixCount }
+  const strip = (prose: string, before: string, after: string) =>
+    prose.replace(
+      ADDED_ABBR_RE,
+      (
+        match: string,
+        lead: string,
+        token: string,
+        trail: string,
+        offset: number
+      ) => {
+        const prev = offset > 0 ? prose[offset - 1] : before
+        if (!prev || /[\s[(]/.test(prev)) return match
+        // Inside emphasis (`**(WETH)**`) removal would leave bare markers
+        if (!lead && /[*_]/.test(prev)) return match
+        if (!isAbbreviationToken(token) || KEPT_ABBREVIATIONS.has(token))
+          return match
+        if (inEnglish(token)) return match
+        fixCount++
+        const next = prose[offset + match.length] ?? after
+        const iso = survivingIsolates(lead, trail)
+        // CJK on both sides joins; next to Latin or digits one space stays
+        const joined =
+          NO_SPACE_SCRIPT_RE.test(prev) &&
+          (!next || NO_SPACE_SCRIPT_RE.test(next))
+        return iso.before + (joined ? "" : iso.space) + iso.after
+      }
+    )
+  let out = ""
+  let last = 0
+  for (const m of translated.matchAll(ABBR_PROTECTED_RE)) {
+    out += strip(translated.slice(last, m.index), out.slice(-1), m[0][0]) + m[0]
+    last = m.index + m[0].length
+  }
+  out += strip(translated.slice(last), out.slice(-1), "")
+  return { content: out, fixCount }
+}
+
+/**
+ * {@link stripAddedAbbreviations} per section: a heading's section is judged
+ * against the English section with the same `{#id}` (the whole English file
+ * when it has none), the text before the first heading against English's.
+ * With `baseline`, only prose lines the locale file did not already have are
+ * touched: kept, restored and untouched lines stay as committed.
+ */
+function stripAddedAbbreviationsMd(
+  translated: string,
+  english: string,
+  baseline?: string
+): { content: string; fixCount: number } {
+  const sections = (md: string) => {
+    const lines = md.split("\n")
+    const prose = proseLineMask(lines)
+    const out: { id: string; lines: string[]; prose: boolean[] }[] = [
+      { id: "", lines: [], prose: [] },
+    ]
+    lines.forEach((line, i) => {
+      const id = prose[i] && line.match(/^#{1,6}\s.*\{#([^}\s]+)\}\s*$/)?.[1]
+      if (id) out.push({ id, lines: [], prose: [] })
+      const cur = out[out.length - 1]
+      cur.lines.push(line)
+      cur.prose.push(prose[i])
+    })
+    return out.filter((s) => s.lines.length)
+  }
+  const englishById = new Map(
+    sections(english).map((s) => [s.id, s.lines.join("\n")])
+  )
+  // A link target or URL copied from English is no new text
+  const mask = (line: string) =>
+    line.replace(ABBR_PROTECTED_RE, "\u0000").replace(/\{#[^}]*\}/g, "\u0000")
+  const committed = new Map<string, number>()
+  for (const line of baseline?.split("\n").map(mask) ?? [])
+    committed.set(line, (committed.get(line) ?? 0) + 1)
+  let fixCount = 0
+  const content = sections(translated)
+    .map((s) => {
+      const en = englishById.get(s.id) ?? english
+      const text = s.lines.join("\n")
+      if (baseline === undefined) {
+        const r = stripAddedAbbreviations(text, en)
+        fixCount += r.fixCount
+        return r.content
+      }
+      return s.lines
+        .map((line, i) => {
+          const left = committed.get(mask(line)) ?? 0
+          if (left > 0) {
+            committed.set(mask(line), left - 1)
+            return line
+          }
+          if (!s.prose[i]) return line
+          const r = stripAddedAbbreviations(line, en, text)
+          fixCount += r.fixCount
+          return r.content
+        })
+        .join("\n")
+    })
+    .join("\n")
+  return { content, fixCount }
 }
 
 /**
@@ -5799,6 +5980,52 @@ function fixIcuApostropheBeforeSyntax(content: string): {
 function fixJsonLowercasedAcronyms(
   translatedJson: string,
   englishJson: string
+) {
+  return fixJsonValues(translatedJson, englishJson, fixLowercasedAcronyms)
+}
+
+/** stripAddedAbbreviations per value of `keys`, against the same key's English */
+function stripJsonAddedAbbreviations(
+  translatedJson: string,
+  englishJson: string,
+  keys?: string[]
+) {
+  return fixJsonValues(
+    translatedJson,
+    englishJson,
+    stripAddedAbbreviations,
+    keys && new Set(keys)
+  )
+}
+
+/**
+ * Drop added abbreviation parentheticals from what this run translated: in an
+ * incremental run only the JSON messages it translated
+ * ({@link changedJsonKeys}) and the markdown lines the locale file did not
+ * have, so committed text never changes; a full translation is all new.
+ */
+export function stripRunAbbreviations(opts: {
+  fileType: "markdown" | "json"
+  output: string
+  english: string
+  baseline?: string
+  baselineEnglish?: string
+}): { content: string; fixCount: number } {
+  if (opts.fileType === "markdown")
+    return stripAddedAbbreviationsMd(opts.output, opts.english, opts.baseline)
+  const keys = opts.baseline === undefined ? undefined : changedJsonKeys(opts)
+  return stripJsonAddedAbbreviations(opts.output, opts.english, keys)
+}
+
+/** Apply a per-unit fix to each string value against the same key's English */
+function fixJsonValues(
+  translatedJson: string,
+  englishJson: string,
+  fix: (
+    translated: string,
+    english: string
+  ) => { content: string; fixCount: number },
+  keys?: Set<string>
 ): { content: string; fixCount: number } {
   let trObj: Record<string, unknown>
   let enObj: Record<string, unknown>
@@ -5813,7 +6040,8 @@ function fixJsonLowercasedAcronyms(
   for (const [key, value] of Object.entries(trObj)) {
     const enVal = enObj[key]
     if (typeof value !== "string" || typeof enVal !== "string") continue
-    const result = fixLowercasedAcronyms(value, enVal)
+    if (keys && !keys.has(key)) continue
+    const result = fix(value, enVal)
     if (result.fixCount === 0) continue
     trObj[key] = result.content
     fixCount += result.fixCount
@@ -6349,6 +6577,9 @@ export const _testOnly = {
   fixTickerTranspositions,
   fixLowercasedAcronyms,
   fixJsonLowercasedAcronyms,
+  stripAddedAbbreviations,
+  stripAddedAbbreviationsMd,
+  stripJsonAddedAbbreviations,
   fixBrandCapitalization,
   fixMisplacedBacktickAroundJsxFragment,
   escapeMdxAngleBrackets,
