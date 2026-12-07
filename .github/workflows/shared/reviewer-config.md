@@ -56,6 +56,7 @@ pre-agent-steps:
       REPO: ${{ github.repository }}
     run: |
       set -euo pipefail
+      [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::Not a pull request number: $PR_NUMBER"; exit 1; }
       mkdir -p /tmp/gh-aw/agent
       gh pr view "$PR_NUMBER" --repo "$REPO" \
         --json number,title,body,author,isDraft,baseRefName,headRefName,headRefOid,mergeStateStatus,additions,deletions,changedFiles,labels \

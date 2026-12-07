@@ -79,6 +79,8 @@ test("reviewerFor sends each PR to one reviewer or none", () => {
   expect(reviewerFor(pr("fix/typo"), false)).toBe("team")
   expect(reviewerFor(pr("add-wallet", true), true)).toBe("listing")
   expect(reviewerFor(pr("add-wallet", true, true), false)).toBe("skip")
+  expect(reviewerFor(pr("add-wallet", true, true), true)).toBe("skip")
+  expect(reviewerFor(pr("Intl/pending-dev"), false)).toBe("skip")
   for (const head of [
     "dev",
     "staging",

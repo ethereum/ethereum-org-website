@@ -48,12 +48,13 @@ export function parseReview(bodies) {
 }
 
 // Same-repo branches no reviewer takes: releases, translation imports and automated syncs.
-const UNREVIEWED_HEADS = /^(staging|dev)$|^intl\/|^automated/
+const UNREVIEWED_HEADS = /^(staging|dev)$|^intl\/|^automated/i
 
 export function reviewerFor(p, isListing) {
   if (p.draft) return "skip"
   if (isListing) return "listing"
-  const sameRepo = p.head.repo?.full_name === p.base.repo.full_name
+  const sameRepo =
+    p.head.repo?.full_name.toLowerCase() === p.base.repo.full_name.toLowerCase()
   return sameRepo && UNREVIEWED_HEADS.test(p.head.ref) ? "skip" : "team"
 }
 
@@ -243,7 +244,6 @@ const lines = (...args) =>
     .split("\n")
     .filter(Boolean)
 
-// Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
 async function select(n) {
   const api = `repos/${process.env.REPO}/pulls/${n}`
   const p = JSON.parse(gh(api))
@@ -255,6 +255,7 @@ async function select(n) {
   )
 }
 
+// Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
 async function listingFor(item, pr) {
   const research = await import("./listing-research.mjs")
   let listing = null
