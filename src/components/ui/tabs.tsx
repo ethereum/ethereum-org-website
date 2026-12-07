@@ -1,9 +1,85 @@
+"use client"
+
 import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@/lib/utils/cn"
 
-const Tabs = TabsPrimitive.Root
+const hashTarget = () => {
+  try {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    return id ? document.getElementById(id) : null
+  } catch {
+    return null
+  }
+}
+
+/** Keeps the tab list in view when the target fits below it, else scrolls to the target */
+const scrollToTarget = (root: HTMLElement, target: HTMLElement) => {
+  const margin = parseFloat(getComputedStyle(root).scrollMarginTop) || 0
+  const fits =
+    target.getBoundingClientRect().bottom - root.getBoundingClientRect().top <=
+    window.innerHeight - margin
+  ;(fits ? root : target).scrollIntoView({ block: "start" })
+}
+
+// Inactive panels are display:none, so the browser can't scroll to a hash
+// target inside one; open its tab first.
+const Tabs = ({
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>) => {
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const pending = React.useRef<HTMLElement | null>(null)
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
+  const value = valueProp ?? uncontrolled
+
+  const setValue = React.useCallback(
+    (next: string) => {
+      if (valueProp === undefined) setUncontrolled(next)
+      onValueChange?.(next)
+    },
+    [valueProp, onValueChange]
+  )
+
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (root && pending.current) scrollToTarget(root, pending.current)
+    pending.current = null
+  }, [value])
+
+  React.useEffect(() => {
+    const reveal = () => {
+      const root = rootRef.current
+      const target = hashTarget()
+      if (!root || !target) return
+      const panel = target.closest<HTMLElement>('[role="tabpanel"]')
+      if (!panel || panel.closest('[data-slot="tabs"]') !== root) return
+      const panelValue = panel.dataset.value
+      if (panel.dataset.state === "inactive" && panelValue) {
+        pending.current = target
+        setValue(panelValue)
+      } else scrollToTarget(root, target)
+    }
+    reveal()
+    window.addEventListener("hashchange", reveal)
+    return () => window.removeEventListener("hashchange", reveal)
+  }, [setValue])
+
+  return (
+    <TabsPrimitive.Root
+      ref={rootRef}
+      data-slot="tabs"
+      value={value}
+      onValueChange={setValue}
+      className={cn("scroll-mt-32", className)}
+      {...props}
+    />
+  )
+}
 
 const TabsList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
@@ -48,6 +124,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     forceMount={forceMount}
+    data-value={props.value}
     className={cn(
       "mt-4 rounded-lg border p-6 ring-offset-background focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-1 focus-visible:outline-primary-hover",
       "data-[state=inactive]:hidden",
