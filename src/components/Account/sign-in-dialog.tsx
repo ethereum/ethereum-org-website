@@ -235,7 +235,10 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     setError(null)
     try {
       const result = await action()
-      if (result?.error) onFailed()
+      // A rate limit: retrying now only fails again
+      if (result?.error && (result.error as { status?: number }).status === 429)
+        setError(t("account-error-busy"))
+      else if (result?.error) onFailed()
       else await finish()
     } catch (caught) {
       if (!isCancelled(caught)) setError(t("account-error"))

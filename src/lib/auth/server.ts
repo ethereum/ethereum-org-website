@@ -132,11 +132,14 @@ const NEW_ACCOUNT_RULES = [
   { window: DAY_SECONDS, max: 100 },
 ]
 
-/** New accounts an hour across the whole site, from any address */
-const NEW_ACCOUNTS_PER_HOUR = 300
+/** New accounts an hour across the whole site: past the first, an error is
+ * logged; past the second (well beyond a few addresses), sign-ups pause */
+const NEW_ACCOUNTS_ALERT_PER_HOUR = 100
+const NEW_ACCOUNTS_PER_HOUR = 1000
+const SITE_KEY = "site|new-account"
 
-/** True when a bucket's current window is already at `max` (counts nothing) */
-const bucketFull = async (key: string, max: number) => {
+/** A bucket's count in its current window (counts nothing) */
+const bucketCount = async (key: string) => {
   const { authRateLimit } = schema
   const [bucket] = await getDb()
     .select({ count: authRateLimit.count })
@@ -147,15 +150,14 @@ const bucketFull = async (key: string, max: number) => {
         gt(authRateLimit.resetsAt, sql`now()`)
       )
     )
-  return !!bucket && bucket.count >= max
+  return bucket?.count ?? 0
 }
 
 /**
  * Refuses a new account over any limit; signing in to an existing account
- * never counts. Checked before a passkey is made (so a refusal leaves none
- * on the device) and again, counting, as the account is created. Only a
- * created account counts. The site-wide cap also covers requests without a
- * trusted address, which the per-address limits can't key
+ * never counts. Read before a passkey is made, so a refusal then leaves
+ * none on the device; counted as the account is created. The site-wide cap
+ * also covers requests without a trusted address
  */
 const limitNewAccounts = async (
   ctx: {
@@ -175,23 +177,25 @@ const limitNewAccounts = async (
         }))
       : []),
     {
-      key: "site|new-account",
+      key: SITE_KEY,
       rule: { window: 60 * 60, max: NEW_ACCOUNTS_PER_HOUR },
     },
   ]
   const refuse = (key: string) => {
-    if (key.startsWith("site|"))
+    if (key === SITE_KEY)
       ctx?.context.logger.error("New account cap reached; sign-ups paused")
     throw new APIError("TOO_MANY_REQUESTS", {
       message: "Too many new accounts, try again later",
     })
   }
   for (const { key, rule } of buckets)
-    if (await bucketFull(key, rule.max)) refuse(key)
+    if ((await bucketCount(key)) >= rule.max) refuse(key)
+  if (!count) return
   // Counting re-checks, so sign-ups arriving together can't pass the limit
-  if (count)
-    for (const { key, rule } of buckets)
-      if (!(await rateLimitStorage.consume(key, rule)).allowed) refuse(key)
+  for (const { key, rule } of buckets)
+    if (!(await rateLimitStorage.consume(key, rule)).allowed) refuse(key)
+  if ((await bucketCount(SITE_KEY)) === NEW_ACCOUNTS_ALERT_PER_HOUR)
+    ctx?.context.logger.error("Unusually many new accounts this hour")
 }
 
 /**
