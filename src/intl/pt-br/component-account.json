@@ -8,6 +8,7 @@
   "account-wallet-statement": "Entrar em ethereum.org. Esta assinatura não custa nada e não pode mover fundos.",
   "account-wallet-taken": "Esta carteira já está sendo usada por outra conta.",
   "account-error": "Algo deu errado. Tente novamente.",
+  "account-error-busy": "Muitas tentativas no momento. Por favor, tente novamente mais tarde.",
   "account-passkey-default-name": "Chave de acesso",
   "account-methods-title": "Formas de entrar",
   "account-methods-hint": "Adicione uma segunda chave de acesso ou uma carteira como backup, para que a perda de um dispositivo não resulte na perda da sua conta.",

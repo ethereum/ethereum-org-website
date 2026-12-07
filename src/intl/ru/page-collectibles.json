@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "Два участника общаются",
   "page-collectibles-contributor-progress-label": "Востребовано",
   "page-collectibles-current-year-title": "Текущий год",
+  "page-collectibles-design-badge-alt": "Значок за дизайн и пользовательское тестирование",
+  "page-collectibles-developer-badge-alt": "Значок разработчика",
   "page-collectibles-get-started": "Начать",
   "page-collectibles-hero-description": "Докажите, что вы работали над ethereum.org, ончейн.",
   "page-collectibles-hero-header": "Коллекционные предметы ethereum.org",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "Значок за 10 000 слов",
   "page-collectibles-translations-250": "Значок за 250 слов",
   "page-collectibles-translations-50000": "Значок за 50 000 слов",
+  "page-collectibles-translations-badge-alt": "Значок за переводы",
   "page-collectibles-translations-badge-desc": "На любой язык.",
   "page-collectibles-translations-desc": "Эти значки подтверждают прошлый вклад в Программу переводов ethereum.org, которая сворачивается и больше не проводит онбординг новых переводчиков.",
-  "page-collectibles-translations-title": "Переводы"
+  "page-collectibles-translations-title": "Переводы",
+  "page-collectibles-writing-badge-alt": "Значок автора"
 }

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Accedi a ethereum.org. Questa firma non costa nulla e non può spostare fondi.",
   "account-wallet-taken": "Questo portafoglio è già utilizzato da un altro account.",
   "account-error": "Qualcosa è andato storto. Riprova.",
+  "account-error-busy": "Troppi tentativi in questo momento. Riprova più tardi.",
   "account-passkey-default-name": "Passkey",
   "account-methods-title": "Metodi di accesso",
   "account-methods-hint": "Aggiungi una seconda passkey o un portafoglio come backup, così perdendo un dispositivo non perderai il tuo account.",

@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "Wachangiaji wawili wakizungumza",
   "page-collectibles-contributor-progress-label": "Imedaiwa",
   "page-collectibles-current-year-title": "Mwaka wa sasa",
+  "page-collectibles-design-badge-alt": "Beji ya usanifu na majaribio ya mtumiaji",
+  "page-collectibles-developer-badge-alt": "Beji ya msanidi",
   "page-collectibles-get-started": "Anza",
   "page-collectibles-hero-description": "Thibitisha kuwa ulifanya kazi kwenye ethereum.org, mnyororoni.",
   "page-collectibles-hero-header": "Vitu vya Kukusanywa vya Ethereum.org",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "Beji ya maneno 10,000",
   "page-collectibles-translations-250": "Beji ya maneno 250",
   "page-collectibles-translations-50000": "Beji ya maneno 50,000",
+  "page-collectibles-translations-badge-alt": "Beji ya tafsiri",
   "page-collectibles-translations-badge-desc": "Kwa lugha yoyote.",
   "page-collectibles-translations-desc": "Beji hizi zinatambua michango ya awali kwenye Mpango wa Kutafsiri wa ethereum.org, ambao unamalizika na haufanyi tena uingizaji wa watafsiri wapya.",
-  "page-collectibles-translations-title": "Tafsiri"
+  "page-collectibles-translations-title": "Tafsiri",
+  "page-collectibles-writing-badge-alt": "Beji ya mwandishi"
 }

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Inicia sesión en ethereum.org. Esta firma no cuesta nada y no puede mover fondos.",
   "account-wallet-taken": "Esta billetera ya está siendo utilizada por otra cuenta.",
   "account-error": "Algo salió mal. Por favor, inténtalo de nuevo.",
+  "account-error-busy": "Demasiados intentos en este momento. Por favor, inténtalo de nuevo más tarde.",
   "account-passkey-default-name": "Clave de acceso",
   "account-methods-title": "Formas de iniciar sesión",
   "account-methods-hint": "Añade una segunda clave de acceso o una billetera como respaldo, para que perder un dispositivo no signifique perder tu cuenta.",
