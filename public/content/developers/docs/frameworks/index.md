@@ -124,12 +124,12 @@ Before diving into frameworks, we recommend you first read through our introduct
 
 - [GitHub](https://github.com/catapulta-sh)
 
-**GoldRush (powered by Covalent) -** **_GoldRush offers the most comprehensive blockchain data API suite for developers, analysts, and enterprises. Whether you are building a DeFi dashboard, a wallet, a trading bot, an AI agent or a compliance platform, the data APIs provide fast, accurate, and developer-friendly access to the essential onchain data you need_**
+**GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains. Balances, transactions, decoded event logs and token prices over REST, real-time streams over WebSocket, and an MCP server for AI agents._**
 
 - [Website](https://goldrush.dev/)
 - [Documentation](https://goldrush.dev/docs/chains/ethereum)
 - [GitHub](https://github.com/covalenthq)
-- [Discord](https://www.covalenthq.com/discord/)
+- [Discord](https://discord.gg/8ZWgu2pWY4)
 
 **Wake -** **_All-in-one Python framework for contracts testing, fuzzing, deployment, vulnerability scanning and code navigation._**
 
