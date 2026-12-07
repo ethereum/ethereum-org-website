@@ -1,5 +1,4 @@
 // Listing research helpers for third-party listing requests, on PRs (pr-reviewer-listing.md) and issues (listing-research.md).
-//   match <pr>                  exit 0 if <pr> is an outside contributor's listing PR (needs GH_TOKEN, REPO)
 //   match-issue <n>             exit 0 if issue <n> is an outside contributor's listing request
 //   match-reply <n> <comment>   exit 0 if <comment> is the author answering an earlier listing check on <n>, under the follow-up cap
 //   prefetch <n> <dir>          save the issue or PR, its thread, the pages it links and domain-age evidence as plain text for the agent
@@ -231,7 +230,7 @@ async function pool(items, n, fn) {
   return out
 }
 
-function codeowners() {
+export function codeowners() {
   try {
     return [
       ...readFileSync(".github/CODEOWNERS", "utf8").matchAll(
@@ -243,21 +242,14 @@ function codeowners() {
   }
 }
 
-async function match(pr) {
-  const p = ghJson(`repos/${REPO}/pulls/${pr}`)
-  if (
-    p.draft ||
-    p.user.type === "Bot" ||
-    TEAM.includes(p.author_association) ||
-    codeowners().includes(p.user.login.toLowerCase()) ||
-    !TITLE.test(p.title)
-  )
-    process.exit(1)
-  const files = ghJson(`repos/${REPO}/pulls/${pr}/files?per_page=100`).map(
-    (f) => f.filename
-  )
-  process.exit(files.some((f) => LISTING.test(f)) ? 0 : 1)
-}
+// An outside contributor's PR that adds to a listing page. `files` is only called when the author and title fit.
+export const isListingPr = (p, owners, files) =>
+  !p.draft &&
+  p.user.type !== "Bot" &&
+  !TEAM.includes(p.author_association) &&
+  !owners.includes(p.user.login.toLowerCase()) &&
+  TITLE.test(p.title) &&
+  files().some((f) => LISTING.test(f))
 
 const isOutsider = (x, owners) =>
   x.user?.type !== "Bot" &&
@@ -1046,8 +1038,7 @@ export const latestRecord = (n) => latest(itemComments(n)).record
 
 async function main() {
   const [cmd, ...args] = process.argv.slice(2)
-  if (cmd === "match") await match(args[0])
-  else if (cmd === "match-issue") {
+  if (cmd === "match-issue") {
     const i = ghJson(`repos/${REPO}/issues/${args[0]}`)
     if (!isListingIssue(i, codeowners())) process.exit(1)
     const sites = productSites({}, i.body || "")
@@ -1086,7 +1077,7 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  // Exit 1 means "not a listing" for `match`; any crash exits 2 so callers can tell them apart.
+  // Exit 1 means "no match"; any crash exits 2 so callers can tell them apart.
   main().catch((e) => {
     console.error(e)
     process.exit(2)
