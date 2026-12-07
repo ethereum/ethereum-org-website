@@ -4,6 +4,36 @@ import { TagProps } from "@/components/ui/tag"
 
 import { getValidDate } from "@/lib/utils/date"
 import { safeShuffle } from "@/lib/utils/random"
+import { slugify } from "@/lib/utils/url"
+
+type AppSecurityNotice = {
+  textKey: string
+  href: string
+  unlisted?: boolean
+}
+
+const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
+  "tornado-cash": {
+    textKey: "page-apps-security-tornado-cash",
+    href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    unlisted: true,
+  },
+}
+
+export const getAppSecurityNotice = (slug: string) => appSecurityNotices[slug]
+
+export const isAppDiscoverable = (app: Pick<AppData, "name">) =>
+  !getAppSecurityNotice(slugify(app.name))?.unlisted
+
+export const getDiscoverableAppsData = (
+  appsData: Record<AppCategory, AppData[]>
+) =>
+  Object.fromEntries(
+    Object.entries(appsData).map(([category, apps]) => [
+      category,
+      apps.filter(isAppDiscoverable),
+    ])
+  ) as Record<AppCategory, AppData[]>
 
 // Get highlighted apps (apps with highlight=true)
 export const getHighlightedApps = (
