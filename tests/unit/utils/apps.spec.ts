@@ -18,7 +18,7 @@ test("Unrelated apps stay discoverable without a notice", () => {
 for (const name of ["RAILGUN"]) {
   test(`${name} stays discoverable with a scoped security notice`, () => {
     expect(isAppDiscoverable({ name })).toBe(true)
-    expect(getAppSecurityNotice(slugify(name))?.href).toBe(
+    expect(getAppSecurityNotice(slugify(name))?.links[0].href).toBe(
       "https://x.com/RAILGUN_Project/status/2129601273343402406"
     )
   })
