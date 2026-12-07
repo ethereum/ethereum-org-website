@@ -1037,6 +1037,11 @@ export type LatestHighlight = {
   source?: string
   /** Publication date (ISO `YYYY-MM-DD`), shown in the card footer. */
   date?: string
+  /**
+   * Last day (ISO `YYYY-MM-DD`, inclusive, UTC) the entry is shown. Setting it
+   * makes the highlight a pin: it also leads the homepage "Latest updates".
+   */
+  until?: string
 }
 
 /**

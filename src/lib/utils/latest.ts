@@ -111,9 +111,14 @@ const resolveHighlight = (
   }
 }
 
+const isLive = ({ until }: LatestHighlight) =>
+  !until || Date.now() <= new Date(`${until}T23:59:59Z`).getTime()
+
 export type LatestData = {
   /** Resolved editorial highlights for the feature slot above the grid. */
   highlights: LatestArticle[]
+  /** The highlights with an `until` date, also surfaced on the homepage. */
+  pins: LatestArticle[]
   /** Merged, newest-first stream for the /latest grid and homepage widget. */
   articles: LatestArticle[]
   /** Raw builder posts, returned so /latest can build its JSON-LD without re-reading markdown. */
@@ -146,9 +151,14 @@ export async function getLatestArticles(locale: string): Promise<LatestData> {
     ].map((article) => [article.href, article])
   )
 
-  const highlights = LATEST_HIGHLIGHTS.map((highlight) =>
-    resolveHighlight(highlight, byHref)
-  ).filter((article): article is LatestArticle => article !== null)
+  const resolved = LATEST_HIGHLIGHTS.filter(isLive).flatMap((highlight) => {
+    const article = resolveHighlight(highlight, byHref)
+    return article ? [{ article, isPin: Boolean(highlight.until) }] : []
+  })
+  const highlights = resolved.map(({ article }) => article)
+  const pins = resolved
+    .filter(({ isPin }) => isPin)
+    .map(({ article }) => article)
 
   const articles = mergeLatestArticles(
     blogPosts,
@@ -156,5 +166,5 @@ export async function getLatestArticles(locale: string): Promise<LatestData> {
     highlights.map((h) => h.href)
   )
 
-  return { highlights, articles, blogPosts }
+  return { highlights, pins, articles, blogPosts }
 }

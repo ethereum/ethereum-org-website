@@ -81,6 +81,7 @@ The sanctioned exceptions are cards that arrange the banner differently and **ba
 |---|---|
 | `base` (default) | Standard card on the default page background. Gives `bg-background-highlight` (grey). |
 | `nested` | When the Card sits inside a section that already has a non-default background. Gives `bg-background` (white in light, black in dark) so it visually pops out from the colored container. |
+| `pin` | Primary tint (`bg-primary-low-contrast`) for pinned editorial items, e.g. the homepage "Latest updates" pin bar. Keeps the outline-ring hover like `base`. |
 | `ghost` | No background -- a transparent, outlined-style container. `--banner-radius` is automatically widened so an edge-to-edge `CardBanner` matches the outer corner radius. As a **link** (`href`), a ghost card fills with `bg-background-highlight` on hover instead of showing an outline ring (see Interaction props). |
 | `header-bar` | "Top bar" appearance: only the `CardHeader` region gets the highlight background, the rest is bordered, and the header gets row layout (icon + text) with a bottom border. The variant bakes in all of this — just drop a `CardHeader` inside, no extra props. |
 

@@ -125,6 +125,15 @@ export const Variants: Story = {
 
       <div>
         <Label>
+          variant=&quot;pin&quot; (primary tint; marks pinned editorial items)
+        </Label>
+        <Card href="#" variant="pin">
+          <StandardBody />
+        </Card>
+      </div>
+
+      <div>
+        <Label>
           variant=&quot;header-bar&quot; (header layout baked in — just drop a
           CardHeader inside)
         </Label>

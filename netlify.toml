@@ -79,3 +79,6 @@
 
 [context.staging.environment]
   NEXT_PUBLIC_SITE_URL = "https://staging.ethereum.org"
+
+[context."design/latest-pins-proposals".environment]
+  NEXT_PUBLIC_BUILD_LOCALES = "en"

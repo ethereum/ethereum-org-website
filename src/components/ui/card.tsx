@@ -26,6 +26,7 @@ const cardVariants = cva(
       variant: {
         base: "bg-background-highlight",
         nested: "bg-background",
+        pin: "bg-primary-low-contrast",
         ghost: "[--banner-radius:--spacing(4)]",
         "header-bar": cn(
           "overflow-hidden *:data-[label=card-header]:bg-background-highlight border",
@@ -60,7 +61,7 @@ const cardVariants = cva(
       // ...every other link card keeps the primary outline ring.
       {
         interactive: true,
-        variant: ["base", "nested", "header-bar"],
+        variant: ["base", "nested", "pin", "header-bar"],
         class: "ring ring-transparent hover:ring-primary-hover",
       },
       // ...but a `border` link card keeps its border visible at rest (this must
@@ -68,7 +69,7 @@ const cardVariants = cva(
       {
         interactive: true,
         border: true,
-        variant: ["base", "nested", "header-bar"],
+        variant: ["base", "nested", "pin", "header-bar"],
         class: "ring-border",
       },
     ],
