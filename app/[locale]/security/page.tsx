@@ -329,12 +329,8 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             {t.rich("page-security-keys-description-3", { strong: Strong })}
           </p>
           <Blockquote cite="https://ethereum.org/foundation/mandate/#iv-technical-pillar">
-            <p className="text-pretty">
-              &ldquo;{t("page-security-mandate-quote-1")}
-            </p>
-            <p className="text-pretty">
-              {t("page-security-mandate-quote-2")}&rdquo;
-            </p>
+            <p className="text-pretty">{t("page-security-mandate-quote-1")}</p>
+            <p className="text-pretty">{t("page-security-mandate-quote-2")}</p>
             <p className="italic">
               &mdash;{" "}
               <Link

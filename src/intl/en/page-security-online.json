@@ -30,7 +30,7 @@
   "page-security-online-2fa-keys-title": "Security keys",
   "page-security-online-2fa-keys-description": "A small device you plug in or tap. The strongest option and, like passkeys, resistant to phishing. Popular choices include the open source <nitrokey>Nitrokey</nitrokey> and the long-established <yubikey>YubiKey</yubikey>. <strong>Always register at least two</strong> and keep the spare somewhere safe. With only one, losing it can lock you out of your accounts.",
   "page-security-online-2fa-apps-title": "Authenticator apps",
-  "page-security-online-2fa-apps-description": "Apps that show a new six-digit code every 30 seconds. They all use the same open standard, so when a website tells you to install a particular authenticator app, any of them will work. Choose one that lets you back up your codes, such as the open source <aegis>Aegis</aegis> for Android, <ente>Ente Auth</ente> for every device, or <twofas>2FAS</twofas>.",
+  "page-security-online-2fa-apps-description": "Apps that show a new six-digit code every 30 seconds. They all use the same open standard, so when a website tells you to install a particular authenticator app, any of them will usually work. Choose one that lets you back up your codes, such as the open source <aegis>Aegis</aegis> for Android, <ente>Ente Auth</ente> for every device, or <twofas>2FAS</twofas>.",
   "page-security-online-2fa-sms-title": "Text message codes",
   "page-security-online-2fa-sms-description": "Better than nothing, but codes sent by text message can be stolen through SIM swapping. Avoid them for important accounts.",
   "page-security-online-2fa-backup-title": "Save your backup codes",

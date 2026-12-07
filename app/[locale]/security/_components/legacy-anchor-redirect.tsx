@@ -19,7 +19,7 @@ const LEGACY_ANCHORS: Record<string, string> = {
     "/security/ethereum/#manage-approvals-permits-and-delegations",
   "common-scams": "/security/scams/",
   "ad-phishing": "/security/scams/#hacked-accounts",
-  giveaway: "/security/scams/#giveaways",
+  giveaway: "/security/scams/#celebrity-giveaways",
   "social-media-hacks": "/security/scams/#hacked-accounts",
   "celebrity-giveaway": "/security/scams/#celebrity-giveaways",
   "support-scams": "/security/scams/#fake-support",
