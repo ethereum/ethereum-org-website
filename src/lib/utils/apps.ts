@@ -25,6 +25,10 @@ const BN254_LINKS = {
 } satisfies Record<string, AppSecurityLink>
 
 const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
+  railgun: {
+    textKey: "page-apps-security-railgun",
+    href: "https://x.com/RAILGUN_Project/status/2129601273343402406",
+  },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],

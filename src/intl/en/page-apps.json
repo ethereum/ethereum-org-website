@@ -54,5 +54,6 @@
   "page-apps-security-title": "BN254 security notice",
   "page-apps-security-read-advisory": "Read the Ethereum Foundation advisory",
   "page-apps-security-tornado-cash": "The Ethereum Foundation advises Tornado Cash depositors to withdraw their funds calmly in the coming weeks. Never share your deposit note. Watch out for fake withdrawal or recovery services.",
+  "page-apps-security-railgun": "RAILGUN uses BN254, a cryptographic curve the Ethereum Foundation has warned should be treated as insecure. If you use RAILGUN, follow the project’s guidance.",
   "page-apps-detail-meta-title": "Ethereum Apps - {name}"
 }
