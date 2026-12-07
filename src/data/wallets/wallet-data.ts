@@ -1154,7 +1154,6 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     withdraw_crypto: true,
     multisig: true,
     social_recovery: false,
-    eip_4337_support: true,
     eip_7702_support: true,
     onboard_documentation: "https://help.tokenpocket.pro/en",
     documentation: "https://help.tokenpocket.pro/developer-en/",
