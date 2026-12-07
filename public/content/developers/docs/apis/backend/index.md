@@ -206,7 +206,7 @@ These libraries abstract away much of the complexity of interacting directly wit
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
-**GoldRush (formerly Covalent) -** **_Blockchain data APIs for Ethereum and 100+ chains._**
+**GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains._**
 
 - [goldrush.dev](https://goldrush.dev/)
 - [Documentation](https://goldrush.dev/docs/)
