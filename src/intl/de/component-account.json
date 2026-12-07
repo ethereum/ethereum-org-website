@@ -8,6 +8,7 @@
   "account-wallet-statement": "Melde dich bei ethereum.org an. Diese Signatur kostet nichts und kann keine Gelder bewegen.",
   "account-wallet-taken": "Diese Wallet wird bereits von einem anderen Konto verwendet.",
   "account-error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "account-error-busy": "Derzeit zu viele Versuche. Bitte versuche es später erneut.",
   "account-passkey-default-name": "Passkey",
   "account-methods-title": "Anmeldemethoden",
   "account-methods-hint": "Füge einen zweiten Passkey oder eine Wallet als Backup hinzu, damit der Verlust eines Geräts nicht zum Verlust deines Kontos führt.",
