@@ -14,29 +14,25 @@ Sebelum kita berbicara tentang Web3, mari kita telusuri bagaimana kita bisa samp
 
 ## Web awal {#early-internet}
 
-Sebagian besar orang menganggap Web sebagai pilar kehidupan modern yang berkelanjutan—diciptakan dan terus ada sejak saat itu. Namun, Web yang sebagian besar dari kita kenal saat ini cukup berbeda dari yang dibayangkan pada awalnya. Untuk memahaminya dengan lebih baik, ada baiknya membagi sejarah singkat Web ke dalam periode-periode yang longgar—Web 1.0 dan Web 2.0.
+Sebagian besar orang menganggap Web sebagai pilar kehidupan modern yang berkelanjutan—diciptakan dan terus ada sejak saat itu. Namun, Web yang sebagian besar dari kita kenal saat ini cukup berbeda dari yang dibayangkan pada awalnya. Untuk memahaminya dengan lebih baik, ada baiknya membagi sejarah singkat Web ke dalam periode-periode yang longgar—Web1 dan Web2.
 
-### Web 1.0: Hanya-Baca (1990-2004) {#web1}
+### Web1: Hanya-Baca (1990-2004) {#web1}
 
 Pada tahun 1989, di CERN, Jenewa, Tim Berners-Lee sibuk mengembangkan protokol yang akan menjadi World Wide Web. Idenya? Untuk menciptakan protokol yang terbuka dan terdesentralisasi yang memungkinkan berbagi informasi dari mana saja di Bumi.
 
-Awal mula ciptaan Berners-Lee, yang kini dikenal sebagai 'Web 1.0', terjadi kira-kira antara tahun 1990 hingga 2004. Web 1.0 sebagian besar adalah situs web statis yang dimiliki oleh perusahaan, dan hampir tidak ada interaksi antar pengguna - individu jarang memproduksi konten - sehingga dikenal sebagai web hanya-baca.
+Awal mula ciptaan Berners-Lee, yang kini dikenal sebagai 'Web1', terjadi kira-kira antara tahun 1990 hingga 2004. Web1 sebagian besar adalah situs web statis yang dimiliki oleh perusahaan, dan hampir tidak ada interaksi antar pengguna - individu jarang memproduksi konten - sehingga dikenal sebagai web hanya-baca.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+### Web2: Baca-Tulis (2004-sekarang) {#web2}
 
-### Web 2.0: Baca-Tulis (2004-sekarang) {#web2}
-
-Periode Web 2.0 dimulai pada tahun 2004 dengan munculnya platform media sosial. Alih-alih hanya-baca, web berevolusi menjadi baca-tulis. Alih-alih perusahaan menyediakan konten kepada pengguna, mereka juga mulai menyediakan platform untuk berbagi konten yang dibuat pengguna dan terlibat dalam interaksi antar pengguna. Seiring semakin banyaknya orang yang daring, segelintir perusahaan teratas mulai mengendalikan jumlah lalu lintas dan nilai yang dihasilkan di web secara tidak proporsional. Web 2.0 juga melahirkan model pendapatan yang didorong oleh iklan. Meskipun pengguna dapat membuat konten, mereka tidak memilikinya atau mendapatkan keuntungan dari monetisasinya.
-
-![Client-server architecture, representing Web 2.0](./web2.png)
+Periode Web2 dimulai pada tahun 2004 dengan munculnya platform media sosial. Alih-alih hanya-baca, web berevolusi menjadi baca-tulis. Alih-alih perusahaan menyediakan konten kepada pengguna, mereka juga mulai menyediakan platform untuk berbagi konten yang dibuat pengguna dan terlibat dalam interaksi antar pengguna. Seiring semakin banyaknya orang yang daring, segelintir perusahaan teratas mulai mengendalikan jumlah lalu lintas dan nilai yang dihasilkan di web secara tidak proporsional. Web2 juga melahirkan model pendapatan yang didorong oleh iklan. Meskipun pengguna dapat membuat konten, mereka tidak memilikinya atau mendapatkan keuntungan dari monetisasinya.
 
 <Divider />
 
-## Web 3.0: Baca-Tulis-Miliki {#web3}
+## Web3: Baca-Tulis-Miliki {#web3}
 
-Premis 'Web 3.0' diciptakan oleh salah satu pendiri [Ethereum](/), Gavin Wood, tak lama setelah Ethereum diluncurkan pada tahun 2014. Gavin merumuskan solusi untuk masalah yang dirasakan oleh banyak pengadopsi awal kripto: Web membutuhkan terlalu banyak kepercayaan. Artinya, sebagian besar Web yang dikenal dan digunakan orang saat ini bergantung pada kepercayaan terhadap segelintir perusahaan swasta untuk bertindak demi kepentingan terbaik publik.
+Premis 'Web3' diciptakan oleh salah satu pendiri [Ethereum](/), Gavin Wood, tak lama setelah Ethereum diluncurkan pada tahun 2014. Gavin merumuskan solusi untuk masalah yang dirasakan oleh banyak pengadopsi awal kripto: Web membutuhkan terlalu banyak kepercayaan. Artinya, sebagian besar Web yang dikenal dan digunakan orang saat ini bergantung pada kepercayaan terhadap segelintir perusahaan swasta untuk bertindak demi kepentingan terbaik publik.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+<WebErasDiagram />
 
 ### Apa itu Web3? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3 memungkinkan kepemilikan langsung melalui [non-fungible token (NFT)](/gloss
 
 Dinamika kekuasaan antara platform dan pembuat konten sangat tidak seimbang.
 
-OnlyFans adalah situs konten dewasa buatan pengguna dengan lebih dari 1 juta pembuat konten, yang banyak di antaranya menggunakan platform tersebut sebagai sumber pendapatan utama mereka. Pada bulan Agustus 2021, OnlyFans mengumumkan rencana untuk melarang konten seksual eksplisit. Pengumuman tersebut memicu kemarahan di antara para pembuat konten di platform tersebut, yang merasa mereka dirampok pendapatannya di platform yang mereka bantu ciptakan. Setelah mendapat reaksi keras, keputusan tersebut dengan cepat dibatalkan. Meskipun para pembuat konten memenangkan pertempuran ini, hal ini menyoroti masalah bagi pembuat konten Web 2.0: Anda kehilangan reputasi dan pengikut yang Anda kumpulkan jika Anda meninggalkan sebuah platform.
+OnlyFans adalah situs konten dewasa buatan pengguna dengan lebih dari 1 juta pembuat konten, yang banyak di antaranya menggunakan platform tersebut sebagai sumber pendapatan utama mereka. Pada bulan Agustus 2021, OnlyFans mengumumkan rencana untuk melarang konten seksual eksplisit. Pengumuman tersebut memicu kemarahan di antara para pembuat konten di platform tersebut, yang merasa mereka dirampok pendapatannya di platform yang mereka bantu ciptakan. Setelah mendapat reaksi keras, keputusan tersebut dengan cepat dibatalkan. Meskipun para pembuat konten memenangkan pertempuran ini, hal ini menyoroti masalah bagi pembuat konten Web2: Anda kehilangan reputasi dan pengikut yang Anda kumpulkan jika Anda meninggalkan sebuah platform.
 
 Di Web3, data Anda hidup di rantai blok. Ketika Anda memutuskan untuk meninggalkan sebuah platform, Anda dapat membawa reputasi Anda, menyambungkannya ke antarmuka lain yang lebih selaras dengan nilai-nilai Anda.
 
-Web 2.0 mewajibkan pembuat konten untuk memercayai platform agar tidak mengubah aturan, tetapi ketahanan terhadap sensor adalah fitur asli dari platform Web3.
+Web2 mewajibkan pembuat konten untuk memercayai platform agar tidak mengubah aturan, tetapi ketahanan terhadap sensor adalah fitur asli dari platform Web3.
 
 #### Organisasi otonom terdesentralisasi (DAO) {#daos}
 
@@ -128,7 +124,7 @@ Hambatan teknis untuk masuk menggunakan Web3 saat ini terlalu tinggi. Pengguna h
 
 ### Edukasi {#education}
 
-Web3 memperkenalkan paradigma baru yang mensyaratkan pembelajaran model mental yang berbeda dari yang digunakan di Web2.0. Dorongan edukasi serupa terjadi ketika Web1.0 mulai populer pada akhir 1990-an; para pendukung world wide web menggunakan serangkaian teknik edukasi untuk mendidik publik mulai dari metafora sederhana (jalan raya informasi, peramban, berselancar di web) hingga [siaran televisi](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 tidaklah sulit, tetapi berbeda. Inisiatif edukasi yang menginformasikan pengguna Web2 tentang paradigma Web3 ini sangat penting bagi keberhasilannya.
+Web3 memperkenalkan paradigma baru yang mensyaratkan pembelajaran model mental yang berbeda dari yang digunakan di Web2. Dorongan edukasi serupa terjadi ketika Web1 mulai populer pada akhir 1990-an; para pendukung world wide web menggunakan serangkaian teknik edukasi untuk mendidik publik mulai dari metafora sederhana (jalan raya informasi, peramban, berselancar di web) hingga [siaran televisi](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 tidaklah sulit, tetapi berbeda. Inisiatif edukasi yang menginformasikan pengguna Web2 tentang paradigma Web3 ini sangat penting bagi keberhasilannya.
 
 Ethereum.org telah berkontribusi pada edukasi Web3 melalui [Program Terjemahan](/contributing/translation-program/)-nya, yang membuat konten Ethereum yang penting tersedia dalam puluhan bahasa.
 

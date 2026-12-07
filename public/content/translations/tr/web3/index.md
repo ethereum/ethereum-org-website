@@ -14,29 +14,25 @@ Web3 hakkında konuşmadan önce, buraya nasıl geldiğimizi inceleyelim.
 
 ## Erken dönem Web {#early-internet}
 
-Çoğu insan Web'i modern yaşamın kesintisiz bir temel taşı olarak düşünür; icat edildi ve o zamandan beri varlığını sürdürüyor. Ancak bugün çoğumuzun bildiği Web, başlangıçta hayal edilenden oldukça farklıdır. Bunu daha iyi anlamak için, Web'in kısa tarihini Web 1.0 ve Web 2.0 gibi genel dönemlere ayırmak faydalı olacaktır.
+Çoğu insan Web'i modern yaşamın kesintisiz bir temel taşı olarak düşünür; icat edildi ve o zamandan beri varlığını sürdürüyor. Ancak bugün çoğumuzun bildiği Web, başlangıçta hayal edilenden oldukça farklıdır. Bunu daha iyi anlamak için, Web'in kısa tarihini Web1 ve Web2 gibi genel dönemlere ayırmak faydalı olacaktır.
 
-### Web 1.0: Salt Okunur (1990-2004) {#web1}
+### Web1: Salt Okunur (1990-2004) {#web1}
 
 1989'da Cenevre'deki CERN'de Tim Berners-Lee, World Wide Web olacak protokolleri geliştirmekle meşguldü. Fikri neydi? Dünyanın her yerinden bilgi paylaşımına olanak tanıyan açık, merkeziyetsiz protokoller oluşturmak.
 
-Berners-Lee'nin eserinin şu anda 'Web 1.0' olarak bilinen ilk başlangıcı, kabaca 1990 ile 2004 yılları arasında gerçekleşti. Web 1.0, temel olarak şirketlerin sahip olduğu statik web sitelerinden oluşuyordu ve kullanıcılar arasında neredeyse sıfır etkileşim vardı (bireyler nadiren içerik üretiyordu), bu da onun salt okunur web olarak bilinmesine yol açtı.
+Berners-Lee'nin eserinin şu anda 'Web1' olarak bilinen ilk başlangıcı, kabaca 1990 ile 2004 yılları arasında gerçekleşti. Web1, temel olarak şirketlerin sahip olduğu statik web sitelerinden oluşuyordu ve kullanıcılar arasında neredeyse sıfır etkileşim vardı (bireyler nadiren içerik üretiyordu), bu da onun salt okunur web olarak bilinmesine yol açtı.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+### Web2: Okuma-Yazma (2004-günümüz) {#web2}
 
-### Web 2.0: Okuma-Yazma (2004-günümüz) {#web2}
-
-Web 2.0 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkmasıyla başladı. Web, salt okunur olmak yerine okuma-yazma şeklinde evrimleşti. Şirketler kullanıcılara içerik sağlamak yerine, kullanıcı tarafından oluşturulan içeriği paylaşmak ve kullanıcıdan kullanıcıya etkileşimlerde bulunmak için platformlar da sağlamaya başladı. Daha fazla insan çevrim içi oldukça, bir avuç en büyük şirket, web üzerinde oluşturulan trafiğin ve değerin orantısız bir miktarını kontrol etmeye başladı. Web 2.0 ayrıca reklam odaklı gelir modelini de doğurdu. Kullanıcılar içerik oluşturabilse de, bu içeriğe sahip değillerdi veya bundan para kazanılmasından faydalanamıyorlardı.
-
-![Client-server architecture, representing Web 2.0](./web2.png)
+Web2 dönemi, 2004 yılında sosyal medya platformlarının ortaya çıkmasıyla başladı. Web, salt okunur olmak yerine okuma-yazma şeklinde evrimleşti. Şirketler kullanıcılara içerik sağlamak yerine, kullanıcı tarafından oluşturulan içeriği paylaşmak ve kullanıcıdan kullanıcıya etkileşimlerde bulunmak için platformlar da sağlamaya başladı. Daha fazla insan çevrim içi oldukça, bir avuç en büyük şirket, web üzerinde oluşturulan trafiğin ve değerin orantısız bir miktarını kontrol etmeye başladı. Web2 ayrıca reklam odaklı gelir modelini de doğurdu. Kullanıcılar içerik oluşturabilse de, bu içeriğe sahip değillerdi veya bundan para kazanılmasından faydalanamıyorlardı.
 
 <Divider />
 
-## Web 3.0: Okuma-Yazma-Sahiplik {#web3}
+## Web3: Okuma-Yazma-Sahiplik {#web3}
 
-'Web 3.0' kavramı, 2014 yılında Ethereum'un piyasaya sürülmesinden kısa bir süre sonra [Ethereum](/) kurucu ortağı Gavin Wood tarafından ortaya atıldı. Gavin, kriptoyu ilk benimseyenlerin çoğunun hissettiği bir soruna yönelik bir çözümü kelimelere döktü: Web çok fazla güven gerektiriyordu. Yani, bugün insanların bildiği ve kullandığı Web'in çoğu, kamu yararına hareket etmeleri için bir avuç özel şirkete güvenmeye dayanıyor.
+'Web3' kavramı, 2014 yılında Ethereum'un piyasaya sürülmesinden kısa bir süre sonra [Ethereum](/) kurucu ortağı Gavin Wood tarafından ortaya atıldı. Gavin, kriptoyu ilk benimseyenlerin çoğunun hissettiği bir soruna yönelik bir çözümü kelimelere döktü: Web çok fazla güven gerektiriyordu. Yani, bugün insanların bildiği ve kullandığı Web'in çoğu, kamu yararına hareket etmeleri için bir avuç özel şirkete güvenmeye dayanıyor.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+<WebErasDiagram />
 
 ### Web3 nedir? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3, [değiştirilemez tokenlar (NFT'ler)](/glossary/#nft) aracılığıyla do�
 
 Platformlar ve içerik oluşturucular arasındaki güç dinamiği büyük ölçüde dengesizdir.
 
-OnlyFans, birçoğu platformu birincil gelir kaynağı olarak kullanan 1 milyondan fazla içerik oluşturucuya sahip, kullanıcı tarafından oluşturulan bir yetişkin içerik sitesidir. Ağustos 2021'de OnlyFans, cinsel içerikli paylaşımları yasaklama planlarını duyurdu. Bu duyuru, yaratılmasına yardımcı oldukları bir platformda gelirlerinin ellerinden alındığını hisseden platformdaki içerik oluşturucular arasında öfkeye yol açtı. Tepkilerin ardından karar hızla geri alındı. İçerik oluşturucular bu savaşı kazanmış olsa da, bu durum Web 2.0 içerik oluşturucuları için bir sorunu vurguluyor: Bir platformdan ayrılırsanız, biriktirdiğiniz itibarı ve takipçi kitlesini kaybedersiniz.
+OnlyFans, birçoğu platformu birincil gelir kaynağı olarak kullanan 1 milyondan fazla içerik oluşturucuya sahip, kullanıcı tarafından oluşturulan bir yetişkin içerik sitesidir. Ağustos 2021'de OnlyFans, cinsel içerikli paylaşımları yasaklama planlarını duyurdu. Bu duyuru, yaratılmasına yardımcı oldukları bir platformda gelirlerinin ellerinden alındığını hisseden platformdaki içerik oluşturucular arasında öfkeye yol açtı. Tepkilerin ardından karar hızla geri alındı. İçerik oluşturucular bu savaşı kazanmış olsa da, bu durum Web2 içerik oluşturucuları için bir sorunu vurguluyor: Bir platformdan ayrılırsanız, biriktirdiğiniz itibarı ve takipçi kitlesini kaybedersiniz.
 
 Web3'te verileriniz Blokzincir üzerinde yaşar. Bir platformdan ayrılmaya karar verdiğinizde, itibarınızı yanınıza alabilir ve onu değerlerinizle daha net bir şekilde örtüşen başka bir arayüze bağlayabilirsiniz.
 
-Web 2.0, içerik oluşturucuların kuralları değiştirmeyecekleri konusunda platformlara güvenmelerini gerektirir, ancak sansür direnci bir Web3 platformunun yerel bir özelliğidir.
+Web2, içerik oluşturucuların kuralları değiştirmeyecekleri konusunda platformlara güvenmelerini gerektirir, ancak sansür direnci bir Web3 platformunun yerel bir özelliğidir.
 
 #### Merkeziyetsiz otonom organizasyonlar (DAO'lar) {#daos}
 
@@ -128,7 +124,7 @@ Web3'ü kullanmaya başlamanın önündeki teknik engel şu anda çok yüksektir
 
 ### Eğitim {#education}
 
-Web3, Web 2.0'da kullanılanlardan farklı zihinsel modellerin öğrenilmesini gerektiren yeni paradigmalar sunar. Benzer bir eğitim hamlesi, 1990'ların sonlarında Web 1.0 popülerlik kazanırken de yaşandı; World Wide Web savunucuları, halkı eğitmek için basit metaforlardan (bilgi otoyolu, tarayıcılar, web'de gezinmek) [televizyon yayınlarına](https://www.youtube.com/watch?v=SzQLI7BxfYI) kadar bir dizi eğitim tekniği kullandı. Web3 zor değildir, ancak farklıdır. Web2 kullanıcılarını bu Web3 paradigmaları hakkında bilgilendiren eğitim girişimleri, onun başarısı için hayati önem taşır.
+Web3, Web2'da kullanılanlardan farklı zihinsel modellerin öğrenilmesini gerektiren yeni paradigmalar sunar. Benzer bir eğitim hamlesi, 1990'ların sonlarında Web1 popülerlik kazanırken de yaşandı; World Wide Web savunucuları, halkı eğitmek için basit metaforlardan (bilgi otoyolu, tarayıcılar, web'de gezinmek) [televizyon yayınlarına](https://www.youtube.com/watch?v=SzQLI7BxfYI) kadar bir dizi eğitim tekniği kullandı. Web3 zor değildir, ancak farklıdır. Web2 kullanıcılarını bu Web3 paradigmaları hakkında bilgilendiren eğitim girişimleri, onun başarısı için hayati önem taşır.
 
 Ethereum.org, önemli Ethereum içeriğini düzinelerce dilde erişilebilir kılan [Çeviri Programı](/contributing/translation-program/) aracılığıyla Web3 eğitimine katkıda bulunmuştur.
 

@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: "斯莱瑟"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## 如何使用斯莱瑟 {#how-to-use-slither}
@@ -22,49 +22,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## 安装 {#installation}
 
-斯莱瑟需要 Python >= 3.6。可以通过 pip 或使用 Docker 进行安装。
+Slither 需要 Python 3.10 或更高版本。它可以通过 [uv](https://github.com/astral-sh/uv) 安装，在虚拟环境中使用 pip 安装，或者使用 Docker 安装。
 
-通过 pip 安装斯莱瑟：
+通过 uv 安装 Slither：
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-通过 Docker 安装斯莱瑟：
+在虚拟环境中通过 pip 安装 Slither：
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_最后一条命令在可以访问你当前目录的 Docker 中运行 eth-security-toolbox。你可以更改主机上的文件，并在 Docker 中对这些文件运行工具_
+除非你的项目使用[受支持的编译框架](https://github.com/crytic/crytic-compile)（如 Foundry 或 Hardhat），否则 Slither 需要 Solidity 编译器 (`solc`)。[solc-select](https://github.com/crytic/solc-select) 允许你安装并在编译器版本之间切换。上面的 pip 安装已将其包含在虚拟环境中；如果使用 uv，请使用 `uv tool install solc-select` 安装它。选择你的合约使用的版本，例如：
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+通过 Docker 安装 Slither：
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_最后一条命令在可以访问你当前目录的 Docker 中运行 [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox)。你可以从主机更改文件，并在 Docker 中对这些文件运行工具_
 
 在 Docker 内部，运行：
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+该镜像预装了几个 `solc` 版本。使用 `solc-select versions` 列出它们，并如上所示使用 `solc-select install` 和 `solc-select use` 更改版本。
 
 ### 运行脚本 {#running-a-script}
 
 要使用 Python 3 运行 Python 脚本：
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### 命令行 {#command-line}
 
-**命令行与用户定义脚本的对比。** 斯莱瑟附带了一组预定义的检测器，可以发现许多常见的漏洞。从命令行调用斯莱瑟将运行所有检测器，无需具备静态分析的详细知识：
+**命令行与用户定义的脚本。** Slither 附带了一组预定义的检测器，可以发现许多常见的漏洞。从命令行调用 Slither 将运行所有检测器，无需具备静态分析的详细知识：
 
-```bash
+```sh
 slither project_paths
 ```
 
-除了检测器之外，斯莱瑟还通过其[打印机 (printers)](https://github.com/crytic/slither#printers)和[工具](https://github.com/crytic/slither#tools)提供代码审查功能。
-
-使用 [crytic.io](https://github.com/crytic) 获取私有检测器和 GitHub 集成。
+除了检测器之外，Slither 还通过其[打印机 (printers)](https://github.com/crytic/slither#printers) 和[工具 (tools)](https://github.com/crytic/slither#tools) 具备代码审查功能。
 
 ## 静态分析 {#static-analysis}
 
@@ -84,7 +98,7 @@ slither project_paths
 
 ### 抽象语法树 (AST) {#abstract-syntax-trees-ast}
 
-每次编译器解析代码时都会使用 AST。它可能是执行静态分析最基础的结构。
+每次编译器解析代码时都会使用 AST。它可能是执行静态分析最基本的结构。
 
 简而言之，AST 是一棵结构化树，通常每个叶节点包含一个变量或常量，而内部节点是操作数或控制流操作。考虑以下代码：
 
@@ -101,9 +115,9 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 ![AST](./ast.png)
 
-斯莱瑟使用 solc 导出的 AST。
+Slither 使用 solc 导出的 AST。
 
-虽然构建简单，但 AST 是一种嵌套结构。有时，这并不是最直接的分析方式。例如，要识别表达式 `a + b <= a` 使用的操作，你必须首先分析 `<=`，然后分析 `+`。一种常见的方法是使用所谓的访问者模式 (visitor pattern)，它递归地遍历树。斯莱瑟在 [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) 中包含一个通用的访问者。
+虽然构建简单，但 AST 是一种嵌套结构。有时，这并不是最直接的分析方式。例如，要识别表达式 `a + b <= a` 使用的操作，你必须首先分析 `<=`，然后分析 `+`。一种常见的方法是使用所谓的访问者模式 (visitor pattern)，它递归地遍历树。Slither 在 [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) 中包含一个通用的访问者。
 
 以下代码使用 `ExpressionVisitor` 来检测表达式是否包含加法：
 
@@ -113,6 +127,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # 必须在 super().__init__() 之前设置，它会访问该表达式
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression 是待测试的表达式
+visitor = HasAddition(expression) # expression 是要测试的表达式
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,17 +190,17 @@ variable_a = variable_b + 1;
 
 #### 不动点计算 {#fixed-point-computation-2}
 
-如果你的分析遍历 CFG 并沿着边前进，你很可能会看到已经访问过的节点。例如，如果出现如下所示的循环：
+如果你的分析遍历 CFG 并沿着边进行，你很可能会看到已经访问过的节点。例如，如果出现如下所示的循环：
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-你的分析需要知道何时停止。这里有两种主要策略：（1）对每个节点迭代有限次数，（2）计算所谓的_不动点 (fixpoint)_。不动点基本上意味着分析该节点不再提供任何有意义的信息。
+你的分析将需要知道何时停止。这里有两种主要策略：(1) 对每个节点迭代有限次数，(2) 计算所谓的_不动点 (fixpoint)_。不动点基本上意味着分析该节点不会提供任何有意义的信息。
 
-使用不动点的一个示例可以在重入检测器中找到：斯莱瑟探索节点，并寻找外部调用、对存储的写入和读取。一旦达到不动点（[reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)），它就会停止探索，并通过不同的重入模式（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）分析结果以查看是否存在重入。
+使用不动点的一个示例可以在重入检测器中找到：Slither 探索节点，并寻找外部调用、对存储的写入和读取。一旦它达到不动点（[reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)），它就会停止探索，并通过不同的重入模式（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）分析结果以查看是否存在重入。
 
 使用高效的不动点计算编写分析需要充分理解分析是如何传播其信息的。
 
@@ -209,26 +228,26 @@ slither = Slither('/path/to/project')
 
 - `contracts (list(Contract)`：合约列表
 - `contracts_derived (list(Contract)`：未被其他合约继承的合约列表（合约的子集）
-- `get_contract_from_name (str)`：根据名称返回合约
+- `get_contract_from_name (str)`：返回具有该名称的合约列表（使用 `[0]` 获取第一个）
 
 `Contract` 对象具有：
 
 - `name (str)`：合约名称
 - `functions (list(Function))`：函数列表
 - `modifiers (list(Modifier))`：函数列表
-- `all_functions_called (list(Function/Modifier))`：合约可访问的所有内部函数列表
+- `all_functions_called (list(Function/Modifier))`：合约可访问的所有内部函数的列表
 - `inheritance (list(Contract))`：继承的合约列表
-- `get_function_from_signature (str)`：根据签名返回函数
-- `get_modifier_from_signature (str)`：根据签名返回修饰符
-- `get_state_variable_from_name (str)`：根据名称返回状态变量
+- `get_function_from_signature (str)`：根据其签名返回一个函数
+- `get_modifier_from_signature (str)`：根据其签名返回一个修饰符
+- `get_state_variable_from_name (str)`：根据其名称返回一个状态变量
 
 `Function` 或 `Modifier` 对象具有：
 
 - `name (str)`：函数名称
 - `contract (contract)`：声明该函数的合约
-- `nodes (list(Node))`：构成函数/修饰符 CFG 的节点列表
+- `nodes (list(Node))`：组成函数/修饰符 CFG 的节点列表
 - `entry_point (Node)`：CFG 的入口点
 - `variables_read (list(Variable))`：读取的变量列表
 - `variables_written (list(Variable))`：写入的变量列表
-- `state_variables_read (list(StateVariable))`：读取的状态变量列表（读取变量的子集）
-- `state_variables_written (list(StateVariable))`：写入的状态变量列表（写入变量的子集）
+- `state_variables_read (list(StateVariable))`：读取的状态变量列表（`variables_read` 的子集）
+- `state_variables_written (list(StateVariable))`：写入的状态变量列表（`variables_written` 的子集）

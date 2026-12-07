@@ -63,7 +63,7 @@ Les données d'appel désignent les octets envoyés dans le cadre de la transact
 
 C'est la méthode la moins chère pour inscrire définitivement des données sur la chaîne de blocs. Le coût par octet est de 4 gaz d'exécution (si l'octet est zéro) ou de 16 gaz (toute autre valeur). Si les données sont compressées, ce qui est une pratique courante, alors chaque valeur d'octet a la même probabilité d'apparaître, le coût moyen est donc d'environ 15,95 de gaz par octet.
 
-Au moment de la rédaction de cet article, les prix s'élèvent à 12 gwei/gaz et 2300 $/ETH, ce qui signifie que le coût est d'environ 45 centimes par kilo-octet. Étant donné que c'était la méthode la plus économique avant l'EIP-4844, c'est celle utilisée par les rollup pour stocker les informations de transaction, qui doivent être disponibles pour les [contestations de faille](https://docs.optimism.io/stack/protocol/overview#fault-proofs), mais n'ont pas besoin d'être accessibles directement onchain.
+Au moment de la rédaction de cet article, les prix s'élèvent à 12 gwei/gaz et 2300 $/ETH, ce qui signifie que le coût est d'environ 45 centimes par kilo-octet. Étant donné que c'était la méthode la plus économique avant l'EIP-4844, c'est celle utilisée par les rollup pour stocker les informations de transaction, qui doivent être disponibles pour les [contestations de faille](https://docs.optimism.io/op-stack/fault-proofs/explainer), mais n'ont pas besoin d'être accessibles directement onchain.
 
 Voici les adresses pour voir les transactions publiées par certains rollup célèbres.
 

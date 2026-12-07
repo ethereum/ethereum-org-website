@@ -5,6 +5,8 @@
  *   "full"  -- Translate entire files from scratch via LLM
  *   "auto"  -- Detect drift since last run; propagate inert changes by script,
  *              send only changed prose to LLM (default)
+ *   "alt_backfill" -- For pairs whose English has not moved, translate only the
+ *              image alts the locale left in English; no manifests written
  *
  * Environment variables: see config.ts
  */
@@ -15,7 +17,7 @@ import * as path from "path"
 
 import i18nConfig from "../../../i18n.config.json"
 
-import { GateError, runGates } from "./lib/gates"
+import { gateWithRerequest, runGates, seedErrors } from "./lib/gates"
 import {
   branchExists,
   createBranchFromSha,
@@ -25,7 +27,11 @@ import {
   mergeBranchInto,
 } from "./lib/github/branches"
 import { getDestinationFromPath, SharedCommitter } from "./lib/github/commits"
-import { restoreCodeBlocksStrict } from "./lib/llm/code-block-extractor"
+import { backfillAlts, findAltCandidates } from "./lib/llm/alt-backfill"
+import {
+  restoreCodeBlocksStrict,
+  restoreSectionProse,
+} from "./lib/llm/code-block-extractor"
 import {
   callReserveUsd,
   minimumFuseUsd,
@@ -48,15 +54,19 @@ import {
 } from "./lib/llm/jsx-attribute-translator"
 import {
   buildJsonManifest,
-  buildLocaleTranslationManifest,
   buildMarkdownManifest,
-  extractPlaceholderData,
+  englishForManifest,
   hasEnglishChanged,
-  parseEnglishJson,
+  seedManifests,
 } from "./lib/llm/manifest-adapter"
 import { openRouterKeyStatus } from "./lib/llm/openrouter"
 import { planIncrementalBatches } from "./lib/llm/plan"
-import { classifyFailure, Quarantine } from "./lib/quarantine"
+import { loadGlossary, loadTermRoles } from "./lib/llm/prompt-builder"
+import {
+  failureClass,
+  modeTracksQuarantine,
+  Quarantine,
+} from "./lib/quarantine"
 import { generateTempBranchName } from "./lib/utils/branch-naming"
 import type { TaskResult } from "./lib/utils/task-pool"
 import { createTaskPool } from "./lib/utils/task-pool"
@@ -72,8 +82,10 @@ import {
 import {
   config,
   getExcludedReason,
+  getUserExcludedReason,
   GLOSSARY_API_URL,
   normalizeTargetPath,
+  routePair,
   validateTargetPath,
 } from "./config"
 import {
@@ -95,6 +107,7 @@ import {
   findStructuralRegressions,
   getLlmSectionIds,
   pipeline,
+  restoreKeptBlocks,
 } from "./pipeline"
 
 // ---------------------------------------------------------------------------
@@ -135,60 +148,6 @@ function getManifestPath(
   type: "source" | "translation"
 ): string {
   return path.join(MANIFESTS_DIR, destPath, `${type}.json`)
-}
-
-/**
- * Fetch glossary terms from ETHGlossary API, filtered to terms
- * that appear in the source content for a given language.
- * Returns Map<english, translation> for prompt injection.
- * Includes term notes as parenthetical context when available.
- */
-async function loadGlossary(
-  fileContent: string,
-  locale: string
-): Promise<Map<string, string>> {
-  try {
-    const res = await fetch(`${GLOSSARY_API_URL}/filter`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: fileContent, language: locale }),
-    })
-    if (!res.ok) {
-      console.warn(
-        `[glossary] API returned ${res.status} for ${locale}, continuing without glossary`
-      )
-      return new Map()
-    }
-    const data = (await res.json()) as {
-      terms: Array<{
-        english: string
-        translation: string
-        note?: string
-      }>
-    }
-    // Sanitize all glossary fields to prevent prompt injection
-    // eslint-disable-next-line no-control-regex
-    const controlCharRe = new RegExp("[\\u0000-\\u001f]", "g")
-    const sanitize = (s: string, maxLen: number) =>
-      s.replace(controlCharRe, "").replace(/\n/g, " ").slice(0, maxLen)
-
-    const map = new Map<string, string>()
-    for (const term of data.terms) {
-      const safeEnglish = sanitize(term.english, 200)
-      const safeTranslation = sanitize(term.translation, 500)
-      const safeNote = term.note ? sanitize(term.note, 200) : ""
-      const value = safeNote
-        ? `${safeTranslation} (${safeNote})`
-        : safeTranslation
-      map.set(safeEnglish, value)
-    }
-    return map
-  } catch (err) {
-    console.warn(
-      `[glossary] Failed to fetch for ${locale}: ${err instanceof Error ? err.message : String(err)}`
-    )
-    return new Map()
-  }
 }
 
 /**
@@ -346,7 +305,8 @@ async function buildGeminiTranslator(
   fileType: "markdown" | "json",
   filePath: string,
   locale: string,
-  sectionIds: string[]
+  sectionIds: string[],
+  englishAContent: string
 ): Promise<{
   translator: LlmTranslator
   tokens: { input: number; output: number }
@@ -363,7 +323,12 @@ async function buildGeminiTranslator(
     ? (langEntry as { code: string; name: string }).name
     : locale
 
-  const glossaryTerms = await loadGlossary(englishContent, locale)
+  const glossaryTerms = await loadGlossary(
+    englishContent,
+    fileType,
+    locale,
+    GLOSSARY_API_URL
+  )
   if (config.verbose && glossaryTerms.size > 0) {
     log(`  Glossary: ${glossaryTerms.size} terms for ${locale}`)
   }
@@ -378,6 +343,7 @@ async function buildGeminiTranslator(
     localeContent,
     sectionIds,
     glossaryTerms,
+    englishAContent,
   })
 
   if (!planned) {
@@ -394,6 +360,10 @@ async function buildGeminiTranslator(
     projectedBytes,
     translateCount,
     codeBlocks,
+    codeLoss,
+    inlineCode,
+    images,
+    keptBlocks,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -451,21 +421,31 @@ async function buildGeminiTranslator(
     // So the batch is re-sent first: a malformed envelope is a sampling slip
     // that a fresh sample clears. The file budget is not charged for the
     // re-sends (see createFileBudget) -- the run fuse still meters them.
-    const { translations, tokens } = await translateBatchWithParseRetry(
-      batch,
-      (prompt) =>
-        callGeminiRaw(prompt, {
-          filePath,
-          targetLanguage: locale,
-          label: "incremental",
-          irreducible: batch.irreducible,
-        }),
-      (attempt, error) =>
-        log(
-          `  batch ${index + 1}/${plan.length} did not parse (attempt ${attempt}/${PARSE_ATTEMPTS}), re-sending: ${error.message.split("\n")[0]}`,
-          "warn"
-        )
-    )
+    const { translations, tokens, complaint } =
+      await translateBatchWithParseRetry(
+        batch,
+        (prompt) =>
+          callGeminiRaw(prompt, {
+            filePath,
+            targetLanguage: locale,
+            label: "incremental",
+            irreducible: batch.irreducible,
+          }),
+        (attempt, error) =>
+          log(
+            `  batch ${index + 1}/${plan.length} rejected (attempt ${attempt}/${PARSE_ATTEMPTS}), re-sending: ${error.message.split("\n")[0]}`,
+            "warn"
+          ),
+        codeLoss ?? undefined
+      )
+    if (complaint)
+      log(
+        complaint.includes("kept-paragraph") ||
+          complaint.includes("section sent")
+          ? `  batch ${index + 1}/${plan.length} still breaks its kept paragraphs; the section will fail at restore: ${complaint}`
+          : `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
+        "warn"
+      )
     Object.assign(allTranslations, translations)
     totalInput += tokens.input
     totalOutput += tokens.output
@@ -502,14 +482,27 @@ async function buildGeminiTranslator(
       const translated = Object.hasOwn(allTranslations, sectionId)
         ? allTranslations[sectionId]
         : undefined
-      if (!translated) return englishFallback
-      const blocks = codeBlocks.get(sectionId)
-      if (!blocks || blocks.length === 0) return translated
-      return restoreCodeBlocksStrict(
-        translated,
-        blocks,
-        `${filePath} (${locale}) section "${sectionId}"`
+      const label = `${filePath} (${locale}) section "${sectionId}"`
+      const keep = keptBlocks.get(sectionId)
+      // English stands in for a missing reply, which would also drop the
+      // locale's kept paragraphs: fail instead
+      if (!translated) {
+        if (keep)
+          throw new Error(
+            `${label}: no reply for a section with kept paragraphs`
+          )
+        return englishFallback
+      }
+      const withKept = restoreKeptBlocks(translated, keep, label)
+      const prose = restoreSectionProse(
+        withKept,
+        inlineCode.get(sectionId),
+        images.get(sectionId)
       )
+      const blocks = codeBlocks.get(sectionId)
+      return blocks && blocks.length > 0
+        ? restoreCodeBlocksStrict(prose, blocks, label)
+        : prose
     },
     tokens: { input: totalInput, output: totalOutput },
   }
@@ -526,29 +519,65 @@ async function sanitizeAndGate(opts: {
   content: string
   file: FileContext
   baseline?: string
+  baselineEnglish?: string
   mode: "incremental" | "full"
-}): Promise<string> {
-  let content = opts.content
-  const sanitized = await runSanitizer(
-    [{ path: opts.destPath, content }],
-    undefined,
-    new Map([[opts.file.path, opts.file.content]])
-  )
-  const fixed = sanitized.changedFiles?.find((f) => f.path === opts.destPath)
-  if (fixed) content = fixed.content
-
-  content = matchTrailingNewline(content, opts.file.content)
-
-  const gate = await runGates({
+  locale: string
+}): Promise<{ content: string; tokens: { input: number; output: number } }> {
+  return gateWithRerequest({
     destPath: opts.destPath,
     fileType: opts.file.type,
     english: opts.file.content,
-    output: content,
-    baseline: opts.baseline,
-    mode: opts.mode,
+    content: opts.content,
+    sanitize: async (text) => {
+      const sanitized = await runSanitizer(
+        [{ path: opts.destPath, content: text }],
+        undefined,
+        new Map([[opts.file.path, opts.file.content]])
+      )
+      const fixed = sanitized.changedFiles?.find(
+        (f) => f.path === opts.destPath
+      )
+      return matchTrailingNewline(fixed?.content ?? text, opts.file.content)
+    },
+    gate: (output) =>
+      runGates({
+        destPath: opts.destPath,
+        fileType: opts.file.type,
+        english: opts.file.content,
+        output,
+        baseline: opts.baseline,
+        baselineEnglish: opts.baselineEnglish,
+        mode: opts.mode,
+      }),
+    translate: isLlmAvailable()
+      ? async (json) => {
+          const glossaryTerms = await loadGlossary(
+            json,
+            "json",
+            opts.locale,
+            GLOSSARY_API_URL
+          )
+          const r = await translateFile({
+            filePath: opts.file.path,
+            fileContent: json,
+            fileType: "json",
+            targetLanguage: opts.locale,
+            glossaryTerms,
+            useNormalizer: false,
+          })
+          return { content: r.translatedContent, tokens: r.tokensUsed }
+        }
+      : null,
+    onRerequest: (keys) =>
+      log(
+        `[${opts.locale}] ${opts.file.path}: re-requesting ${keys.length} key(s) the gate rejected (${keys.join(", ")})`
+      ),
+    onRerequestError: (message) =>
+      log(
+        `[${opts.locale}] ${opts.file.path}: re-request failed (${message})`,
+        "warn"
+      ),
   })
-  if (!gate.ok) throw new GateError(opts.destPath, gate.failures)
-  return content
 }
 
 // ---------------------------------------------------------------------------
@@ -566,7 +595,12 @@ async function runFullTranslation(
 ): Promise<TaskResult> {
   log(`[${locale}] ${file.path}: full translation...`)
 
-  const glossaryTerms = await loadGlossary(file.content, locale)
+  const glossaryTerms = await loadGlossary(
+    file.content,
+    file.type,
+    locale,
+    GLOSSARY_API_URL
+  )
   if (config.verbose && glossaryTerms.size > 0) {
     log(`[${locale}] Glossary: ${glossaryTerms.size} terms`)
   }
@@ -613,63 +647,50 @@ async function runFullTranslation(
     }
   }
 
-  finalContent = await sanitizeAndGate({
+  const gated = await sanitizeAndGate({
     destPath,
     content: finalContent,
     file,
     baseline: localeBaseline,
     mode: "full",
+    locale,
   })
+  finalContent = gated.content
 
   // Build the manifests BEFORE recording any blob. Manifest construction is
   // pure and can throw (parse/serialize); doing it first means a builder error
   // aborts the task without leaving content recorded sans its manifest -- the
   // same content-without-manifest desync the ref-race fix already closed.
-  const sourceManifest =
-    file.type === "markdown"
-      ? buildMarkdownManifest(file.content, file.path, baseBranchSha)
-      : buildJsonManifest(file.content, file.path, baseBranchSha)
-  const smDest = getManifestPath(destPath, "source")
-
-  const placeholderData =
-    result.placeholderOrder && result.placeholderMap
-      ? {
-          placeholderOrder: result.placeholderOrder,
-          placeholderMap: result.placeholderMap,
-        }
-      : file.type === "json"
-        ? extractPlaceholderData(parseEnglishJson(file.content))
-        : null
-
-  let translationManifest: string | null = null
-  let tmDest: string | null = null
-  if (placeholderData) {
-    const parsed = JSON.parse(sourceManifest)
-    translationManifest = buildLocaleTranslationManifest({
+  const { source: sourceManifest, translation: translationManifest } =
+    seedManifests(
+      file.content,
+      file.path,
+      file.type,
       locale,
-      englishManifestHash: parsed.rootHash,
-      placeholderOrder: placeholderData.placeholderOrder,
-      placeholderMap: placeholderData.placeholderMap,
-      sections: {
-        _all: { translatedAt: new Date().toISOString(), status: "success" },
-      },
-    })
-    tmDest = getManifestPath(destPath, "translation")
-  }
+      baseBranchSha,
+      result.placeholderOrder && result.placeholderMap
+        ? {
+            placeholderOrder: result.placeholderOrder,
+            placeholderMap: result.placeholderMap,
+          }
+        : null
+    )
+  const smDest = getManifestPath(destPath, "source")
+  const tmDest = getManifestPath(destPath, "translation")
 
   // Record content and its manifest(s) together, manifests last.
   await committer.commitFile(destPath, finalContent, locale)
   committedFiles.push({ path: destPath, content: finalContent })
   await committer.commitFile(smDest, sourceManifest, locale)
-  if (translationManifest && tmDest) {
+  if (translationManifest) {
     await committer.commitFile(tmDest, translationManifest, locale)
   }
 
   log(`[${locale}] ${destPath}: committed`)
   return {
     tokens: {
-      input: result.tokensUsed.input,
-      output: result.tokensUsed.output,
+      input: result.tokensUsed.input + gated.tokens.input,
+      output: result.tokensUsed.output + gated.tokens.output,
     },
   }
 }
@@ -688,20 +709,17 @@ async function runIncremental(
   baseBranchSha: string,
   committedFiles: Array<{ path: string; content: string }>
 ): Promise<TaskResult> {
-  const manifest = JSON.parse(sourceManifestJson)
   let englishA: string
-
   try {
-    if (!manifest.sourceCommitSha)
-      throw new Error("no sourceCommitSha in manifest")
-    if (!/^[0-9a-f]{40}$/i.test(manifest.sourceCommitSha))
-      throw new Error(`invalid SHA: ${manifest.sourceCommitSha}`)
     validateTargetPath(file.path)
-    englishA = execFileSync(
-      "git",
-      ["show", `${manifest.sourceCommitSha}:${file.path}`],
-      { encoding: "utf-8" }
-    )
+    const found = englishForManifest(sourceManifestJson, file.path, file.type)
+    if (!found)
+      throw new Error("manifest commit and rootHash both unresolvable")
+    if (found.recovered)
+      log(
+        `[${locale}] ${file.path}: sourceCommitSha unresolvable, old English found by rootHash at ${found.sha}`
+      )
+    englishA = found.content
   } catch (err) {
     log(
       `[${locale}] ${file.path}: cannot retrieve old English (${err instanceof Error ? err.message : String(err)}), falling back to full translation`
@@ -719,6 +737,23 @@ async function runIncremental(
 
   const englishB = file.content
 
+  // The content tree finds no headings in CRLF text, so the merge would take the
+  // whole page for its preamble and write English over the translation.
+  if (englishA.includes("\r\n") || englishB.includes("\r\n")) {
+    log(
+      `[${locale}] ${file.path}: CRLF English, falling back to full translation`
+    )
+    return runFullTranslation(
+      file,
+      locale,
+      destPath,
+      committer,
+      baseBranchSha,
+      committedFiles,
+      localeContent
+    )
+  }
+
   const llmSectionIds = getLlmSectionIds(englishA, englishB, file.type)
   log(`[${locale}] ${file.path}: ${llmSectionIds.length} section(s) need LLM`)
 
@@ -731,7 +766,8 @@ async function runIncremental(
       file.type,
       file.path,
       locale,
-      llmSectionIds
+      llmSectionIds,
+      englishA
     )
     translator = geminiResult.translator
     tokens = geminiResult.tokens
@@ -774,7 +810,12 @@ async function runIncremental(
   if (file.type === "markdown") {
     const leaves = extractAttributeLeaves(file.content)
     if (leaves.length > 0) {
-      const glossaryTerms = await loadGlossary(file.content, locale)
+      const glossaryTerms = await loadGlossary(
+        file.content,
+        "markdown",
+        locale,
+        GLOSSARY_API_URL
+      )
       const attrResult = await translateJsxAttributes({
         leaves,
         localeContent: finalContent,
@@ -796,13 +837,20 @@ async function runIncremental(
     }
   }
 
-  finalContent = await sanitizeAndGate({
+  const gated = await sanitizeAndGate({
     destPath,
     content: finalContent,
     file,
     baseline: localeContent,
+    baselineEnglish: englishA,
     mode: "incremental",
+    locale,
   })
+  finalContent = gated.content
+  tokens = {
+    input: tokens.input + gated.tokens.input,
+    output: tokens.output + gated.tokens.output,
+  }
 
   // Build the source manifest before recording any blob (see runFullTranslation):
   // a builder throw must not leave content recorded without its manifest.
@@ -818,6 +866,38 @@ async function runIncremental(
 
   log(`[${locale}] ${destPath}: committed (incremental)`)
   return { tokens }
+}
+
+// ---------------------------------------------------------------------------
+// Alt backfill
+// ---------------------------------------------------------------------------
+
+async function runAltBackfill(
+  file: FileContext,
+  locale: string,
+  destPath: string,
+  localeContent: string,
+  committer: SharedCommitter,
+  committedFiles: Array<{ path: string; content: string }>
+): Promise<TaskResult & { skipped?: string }> {
+  const result = await backfillAlts({
+    destPath,
+    english: file.content,
+    locale: localeContent,
+    targetLanguage: locale,
+    call: (prompt) =>
+      callGeminiRaw(prompt, {
+        filePath: file.path,
+        targetLanguage: locale,
+        label: "alt-backfill",
+      }),
+  })
+  if (result.content === null)
+    return { tokens: result.tokens, skipped: result.detail }
+  await committer.commitFile(destPath, result.content, locale)
+  committedFiles.push({ path: destPath, content: result.content })
+  log(`[${locale}] ${destPath}: committed (${result.detail})`)
+  return { tokens: result.tokens }
 }
 
 // ---------------------------------------------------------------------------
@@ -838,6 +918,13 @@ async function main() {
         `Use "pnpm intl:estimate" locally, or dispatch intl-pipeline.yml with mode=estimate ` +
         `from a ref whose run step routes estimate mode. Refusing to translate.`
     )
+  }
+
+  if (config.mode === "alt_backfill" && config.stampOnly) {
+    throw new Error("MODE=alt_backfill writes no manifests; unset STAMP_ONLY.")
+  }
+  if (config.mode === "full" && config.stampOnly) {
+    throw new Error("MODE=full translates every pair; unset STAMP_ONLY.")
   }
 
   // Blank TARGET_PATH means "translate everything": seed with the JSON and
@@ -901,6 +988,10 @@ async function main() {
       `[WARN] Gemini direct: no provider-side spend ceiling exists on this key`
     )
   }
+
+  // Before any task: a failure inside one is recorded per file, not fatal
+  const termRoles = await loadTermRoles(GLOSSARY_API_URL)
+  log(`Glossary term roles: ${termRoles.size}`)
 
   // If the pending branch already exists (prior run against the same base),
   // use it as the baseline: merge current base into it first (fail-fast on
@@ -1038,6 +1129,11 @@ async function main() {
     validateTargetPath(fp)
   }
 
+  for (const excluded of config.excludePaths) {
+    if (!expandedPaths.some((fp) => getUserExcludedReason(fp, [excluded])))
+      log(`exclude_path "${excluded}" matches no target file`, "warn")
+  }
+
   const activeTargetPaths: string[] = []
   for (const fp of expandedPaths) {
     const excludedBy = getExcludedReason(fp)
@@ -1074,20 +1170,26 @@ async function main() {
 
   // Wraps pool.submit to attach file context to any thrown error -- the pool
   // only knows the locale; we want (locale, file, reason) for PR reporting.
+  const tracksQuarantine = modeTracksQuarantine(config.mode)
   const submitWithContext = (
     locale: string,
     file: FileContext,
-    fn: () => Promise<TaskResult | void>
+    fn: () => Promise<(TaskResult & { skipped?: string }) | void>
   ) => {
     pool.submit(locale, async () => {
       try {
         const out = await fn()
-        quarantine.clear(file.path, locale)
-        results.push({ file: file.path, locale, status: "pass", detail: "" })
+        if (tracksQuarantine) quarantine.clear(file.path, locale)
+        results.push({
+          file: file.path,
+          locale,
+          status: out?.skipped ? "skip" : "pass",
+          detail: out?.skipped ?? "",
+        })
         return out
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err)
-        const cls = classifyFailure(message)
+        const cls = failureClass(message, config.mode)
         let quarantined = false
         if (cls) {
           const { entry, active } = quarantine.record({
@@ -1138,7 +1240,7 @@ async function main() {
       // `mode: full` bypasses the list because a human asked for that pair.
       // `stamp_only` does not: stamping a pair that never translated cleanly
       // would declare a missing translation current and strand it.
-      if (config.mode !== "full") {
+      if (config.mode !== "full" && tracksQuarantine) {
         const held = quarantine.active(file.path, locale, englishHashOf(file))
         if (held) {
           log(
@@ -1162,7 +1264,99 @@ async function main() {
         }
       }
 
-      if (config.mode === "full" || !hasLocale || !hasManifest) {
+      if (config.mode === "alt_backfill") {
+        if (
+          file.type !== "markdown" ||
+          !hasLocale ||
+          !hasManifest ||
+          hasEnglishChanged(
+            file.content,
+            fs.readFileSync(smPath, "utf-8"),
+            file.type
+          )
+        )
+          continue
+        const localeContent = fs.readFileSync(localePath, "utf-8")
+        if (findAltCandidates(file.content, localeContent).length === 0)
+          continue
+        if (!isLlmAvailable()) {
+          console.warn(`[${locale}] Skipping: LLM API key not set`)
+          continue
+        }
+        submitWithContext(locale, file, () =>
+          runAltBackfill(
+            file,
+            locale,
+            destPath,
+            localeContent,
+            committer,
+            committedFiles
+          )
+        )
+        continue
+      }
+
+      const route = routePair({
+        mode: config.mode,
+        stampOnly: config.stampOnly,
+        hasLocale,
+        hasManifest,
+      })
+
+      if (route === "skip") {
+        log(`[${locale}] ${file.path}: stamp only, no locale file to stamp`)
+        results.push({
+          file: file.path,
+          locale,
+          status: "skip",
+          detail: "stamp only: no locale file",
+        })
+        continue
+      }
+
+      // A locale file with no manifest that was translated elsewhere (copy
+      // migrated from another file): record it as current, never retranslate it
+      if (route === "seed") {
+        log(
+          `[${locale}] ${file.path}: no manifest, seeding from the existing translation`
+        )
+        const localeContent = fs.readFileSync(localePath, "utf-8")
+        submitWithContext(locale, file, async () => {
+          // Stamping an incomplete file current would strand its gaps for good
+          const errors = seedErrors(
+            file.type,
+            file.content,
+            localeContent,
+            destPath
+          )
+          if (errors.length > 0)
+            throw new Error(
+              `[${locale}] ${file.path}: not seeded, the locale file fails ${errors.length} structure check(s): ${errors.slice(0, 5).join("; ")}`
+            )
+          const seeded = seedManifests(
+            file.content,
+            file.path,
+            file.type,
+            locale,
+            baseBranchSha
+          )
+          await committer.commitFile(
+            getManifestPath(destPath, "source"),
+            seeded.source,
+            locale
+          )
+          if (seeded.translation)
+            await committer.commitFile(
+              getManifestPath(destPath, "translation"),
+              seeded.translation,
+              locale
+            )
+          hasCommits = true
+        })
+        continue
+      }
+
+      if (route === "full") {
         const reason =
           config.mode === "full"
             ? "forced full"
@@ -1263,8 +1457,10 @@ async function main() {
       stampedManifests: hasCommits,
     })
   ) {
+    const skips = results.filter((r) => r.status === "skip").length
     throw new Error(
-      `Pipeline aborted: all ${failures.length} translation task(s) failed. Temp branch ${tempBranch} preserved.`
+      `Pipeline aborted: ${failures.length} task(s) failed and none produced a file or manifest` +
+        `${skips ? ` (${skips} skipped)` : ""}. Temp branch ${tempBranch} preserved.`
     )
   }
 
@@ -1306,6 +1502,18 @@ async function main() {
     // Clean up temp branch -- its work is now on pending
     await deleteBranch(tempBranch)
   } else {
+    // A stamp run that found no locale file to seed did nothing the operator
+    // asked for; ending green would invite lifting the exclusion too early
+    const unseeded = results.filter(
+      (r) => r.status === "skip" && r.detail === "stamp only: no locale file"
+    )
+    if (config.stampOnly && unseeded.length > 0)
+      throw new Error(
+        `stamp only: no locale file for ${unseeded.length} named pair(s) (${unseeded
+          .slice(0, 10)
+          .map((r) => `${r.locale} ${r.file}`)
+          .join(", ")}); nothing was seeded.`
+      )
     log(`No changes to merge`)
     // Nothing landed on the temp branch -- clean it up
     await deleteBranch(tempBranch)

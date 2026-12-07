@@ -31,7 +31,7 @@ SAML merkezi bir protokoldür. Bir hizmet sağlayıcı (SP), bir kimlik sağlay�
 
 Örneğin, SP şirketlere seyahat hizmetleri sunan bir seyahat acentesi olabilir ve IdP bir şirketin dahili web sitesi olabilir. Çalışanların iş seyahati rezervasyonu yapması gerektiğinde, seyahat acentesi onların gerçekten seyahat rezervasyonu yapmasına izin vermeden önce kimlik doğrulaması için onları şirkete gönderir.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Adım adım SAML süreci](./fig-01-saml.png)
 
 Tarayıcı, SP ve IdP olmak üzere üç varlığın erişim için pazarlık yapma şekli budur. SP'nin tarayıcıyı kullanan kullanıcı hakkında önceden hiçbir şey bilmesine gerek yoktur, yalnızca IdP'ye güvenmesi yeterlidir.
 
@@ -39,11 +39,11 @@ Tarayıcı, SP ve IdP olmak üzere üç varlığın erişim için pazarlık yapm
 
 Ethereum merkeziyetsiz bir sistemdir. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Ethereum oturum açma](./fig-02-eth-logon.png)
 
 Kullanıcıların bir özel anahtarı vardır (genellikle bir tarayıcı uzantısında tutulur). Özel anahtardan bir açık anahtar ve ondan da 20 baytlık bir adres türetebilirsiniz. Kullanıcıların bir sisteme giriş yapması gerektiğinde, bir nonce (tek kullanımlık bir değer) ile bir mesaj imzalamaları istenir. Sunucu, imzanın o adres tarafından oluşturulduğunu doğrulayabilir.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Onaylardan ek veri alma](./fig-03-eas-data.png)
 
 İmza yalnızca Ethereum adresini doğrular. Diğer kullanıcı özniteliklerini almak için genellikle [onayları](https://attest.org/) kullanırsınız. Bir onay genellikle şu alanlara sahiptir:
 
@@ -90,7 +90,7 @@ Ethereum'un merkeziyetsiz doğası gereği, herhangi bir kullanıcı onay yapabi
 
 Adım adım şu şekilde gerçekleşir:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Ethereum olmadan normal SAML oturum açma](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ Bu noktada Ethereum adresinden e-posta adresini nasıl alacağımızı bilmediğ
 
 Değişiklikler önceki diyagramdaki 4-5. adımlardadır.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![Ethereum imzası ile SAML](./fig-05-saml-w-signature.png)
 
 Değiştirdiğimiz tek dosya `idp.mts` dosyasıdır. İşte değiştirilen kısımlar.
 
@@ -762,7 +762,7 @@ Her iki durumda da, bunu yaptıktan sonra [http://localhost:3000](http://localho
 
 ### Ayrıntılı açıklama {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Ethereum adresinden e-postaya geçiş](./fig-06-saml-sig-n-email.png)
 
 Yeni adımlar GraphQL iletişimi olan 5.6 ve 5.7 adımlarıdır.
 

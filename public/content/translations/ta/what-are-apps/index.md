@@ -50,7 +50,7 @@ summary: "எத்திரியத்தில் உள்ள செயல�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![எத்திரியம் டெவலப்பர் தொகுதி உருவாக்கத்தின் விளக்கப்படம்](./developers-eth-blocks.png)
 
 </div>
 

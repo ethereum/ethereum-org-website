@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/nft/index.md",
-  "generatedAt": "2026-06-30T00:51:23.608Z",
-  "rootHash": "ec8705fba5ff",
+  "generatedAt": "2026-11-27T10:01:42.282Z",
+  "rootHash": "79afbf5f4b93",
   "tree": {
-    "contentHash": "d9e46c822ee6",
-    "anchorHash": "b64ab4ac51da",
+    "contentHash": "319e9e9aa822",
+    "anchorHash": "3dfe43459aa6",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c07cc794a93",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a5a0fcfa2f7a"
+        "contentHash": "a5a0fcfa2f7a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "0c2d4fd90cdb",
+        "contentHash": "ea94f5cfa124",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -598,5 +598,5 @@
       "other-resources"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

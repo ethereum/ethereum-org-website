@@ -63,7 +63,7 @@ Mění se i předpoklady ohledně účtů. Nenavrhujte nové aplikace tak, jako 
 
 ## Co bude dál {#whats-next}
 
-Dalším pojmenovaným upgradem Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně umožňují bezpečně zvýšit limit gasu v bloku z dnešních 60 milionů na zhruba 200 milionů, což tvůrcům ponechá větší kapacitu na vrstvě 1 (l1). Aktivace se očekává ve druhé polovině roku 2026. Po Glamsterdamu má následovat [Hegotá](https://forkcast.org/upgrade/hegota/), jejíž hlavní funkcí byly zvoleny seznamy zahrnutí vynucené volbou forku (FOCIL).
+Další pojmenovaný upgrade Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně pokládají základy pro bezpečné zvýšení kapacity vrstvy 1. Glamsterdam je aktivní na síti Sepolia a [Nadace Ethereum oznámila](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule), že aktivace Hoodi proběhne 15. prosince 2026 v 19:12:24 UTC s limitem plynu bloku 200 milionů. Aktivace na Mainnetu a jeho limit plynu zatím nebyly oznámeny. Po Glamsterdamu má následovat [Hegotá](https://forkcast.org/upgrade/hegota/), přičemž jako jeho hlavní funkce byly vybrány seznamy zahrnutí vynucené volbou forku (FOCIL).
 
 Pro tvůrce jsou položkami, které stojí za to sledovat, větší kapacita vrstvy 1 (l1) (BALs), spolehlivější zahrnutí transakcí (FOCIL) a cesta k nativní abstrakci účtu. ePBS, další hlavní bod Glamsterdamu, je převážně infrastrukturní změna, která odstraňuje závislost na důvěře při zahrnování transakcí na vrstvě 1 (l1). Přímá změna na úrovni aplikací je malá.
 

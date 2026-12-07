@@ -14,29 +14,25 @@ Antes de hablar sobre Web3, exploremos cómo llegamos hasta aquí.
 
 ## Los inicios de la Web {#early-internet}
 
-La mayoría de las personas piensan en la Web como un pilar continuo de la vida moderna: se inventó y simplemente ha existido desde entonces. Sin embargo, la Web que la mayoría de nosotros conocemos hoy en día es bastante diferente de lo que se imaginó originalmente. Para entender esto mejor, es útil dividir la corta historia de la Web en períodos generales: Web 1.0 y Web 2.0.
+La mayoría de las personas piensan en la Web como un pilar continuo de la vida moderna: se inventó y simplemente ha existido desde entonces. Sin embargo, la Web que la mayoría de nosotros conocemos hoy en día es bastante diferente de lo que se imaginó originalmente. Para entender esto mejor, es útil dividir la corta historia de la Web en períodos generales: Web1 y Web2.
 
-### Web 1.0: Solo lectura (1990-2004) {#web1}
+### Web1: Solo lectura (1990-2004) {#web1}
 
 En 1989, en el CERN, Ginebra, Tim Berners-Lee estaba ocupado desarrollando los protocolos que se convertirían en la World Wide Web. ¿Su idea? Crear protocolos abiertos y descentralizados que permitieran compartir información desde cualquier lugar de la Tierra.
 
-La primera concepción de la creación de Berners-Lee, ahora conocida como "Web 1.0", ocurrió aproximadamente entre 1990 y 2004. La Web 1.0 consistía principalmente en sitios web estáticos propiedad de empresas, y había casi cero interacción entre los usuarios (los individuos rara vez producían contenido), lo que llevó a que se la conociera como la web de solo lectura.
+La primera concepción de la creación de Berners-Lee, ahora conocida como "Web1", ocurrió aproximadamente entre 1990 y 2004. La Web1 consistía principalmente en sitios web estáticos propiedad de empresas, y había casi cero interacción entre los usuarios (los individuos rara vez producían contenido), lo que llevó a que se la conociera como la web de solo lectura.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+### Web2: Lectura y escritura (2004-actualidad) {#web2}
 
-### Web 2.0: Lectura y escritura (2004-actualidad) {#web2}
-
-El período de la Web 2.0 comenzó en 2004 con la aparición de las plataformas de redes sociales. En lugar de ser de solo lectura, la web evolucionó para ser de lectura y escritura. En lugar de que las empresas proporcionaran contenido a los usuarios, también comenzaron a proporcionar plataformas para compartir contenido generado por los usuarios y participar en interacciones entre usuarios. A medida que más personas se conectaban, un puñado de las principales empresas comenzó a controlar una cantidad desproporcionada del tráfico y el valor generado en la web. La Web 2.0 también dio a luz al modelo de ingresos impulsado por la publicidad. Si bien los usuarios podían crear contenido, no eran dueños de él ni se beneficiaban de su monetización.
-
-![Client-server architecture, representing Web 2.0](./web2.png)
+El período de la Web2 comenzó en 2004 con la aparición de las plataformas de redes sociales. En lugar de ser de solo lectura, la web evolucionó para ser de lectura y escritura. En lugar de que las empresas proporcionaran contenido a los usuarios, también comenzaron a proporcionar plataformas para compartir contenido generado por los usuarios y participar en interacciones entre usuarios. A medida que más personas se conectaban, un puñado de las principales empresas comenzó a controlar una cantidad desproporcionada del tráfico y el valor generado en la web. La Web2 también dio a luz al modelo de ingresos impulsado por la publicidad. Si bien los usuarios podían crear contenido, no eran dueños de él ni se beneficiaban de su monetización.
 
 <Divider />
 
-## Web 3.0: Lectura, escritura y propiedad {#web3}
+## Web3: Lectura, escritura y propiedad {#web3}
 
-La premisa de la "Web 3.0" fue acuñada por el cofundador de [Ethereum](/), Gavin Wood, poco después del lanzamiento de Ethereum en 2014. Gavin expresó con palabras una solución para un problema que muchos de los primeros en adoptar la tecnología cripto sentían: la Web requería demasiada confianza. Es decir, la mayor parte de la Web que las personas conocen y usan hoy en día se basa en confiar en que un puñado de empresas privadas actuarán en el mejor interés del público.
+La premisa de la "Web3" fue acuñada por el cofundador de [Ethereum](/), Gavin Wood, poco después del lanzamiento de Ethereum en 2014. Gavin expresó con palabras una solución para un problema que muchos de los primeros en adoptar la tecnología cripto sentían: la Web requería demasiada confianza. Es decir, la mayor parte de la Web que las personas conocen y usan hoy en día se basa en confiar en que un puñado de empresas privadas actuarán en el mejor interés del público.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+<WebErasDiagram />
 
 ### ¿Qué es Web3? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3 permite la propiedad directa a través de [tokens no fungibles (NFT)](/glos
 
 La dinámica de poder entre las plataformas y los creadores de contenido está enormemente desequilibrada.
 
-OnlyFans es un sitio de contenido para adultos generado por usuarios con más de 1 millón de creadores de contenido, muchos de los cuales utilizan la plataforma como su principal fuente de ingresos. En agosto de 2021, OnlyFans anunció planes para prohibir el contenido sexualmente explícito. El anuncio provocó indignación entre los creadores de la plataforma, quienes sintieron que les estaban robando sus ingresos en una plataforma que ayudaron a crear. Tras la reacción negativa, la decisión se revirtió rápidamente. A pesar de que los creadores ganaron esta batalla, esto resalta un problema para los creadores de la Web 2.0: pierde la reputación y los seguidores que acumuló si abandona una plataforma.
+OnlyFans es un sitio de contenido para adultos generado por usuarios con más de 1 millón de creadores de contenido, muchos de los cuales utilizan la plataforma como su principal fuente de ingresos. En agosto de 2021, OnlyFans anunció planes para prohibir el contenido sexualmente explícito. El anuncio provocó indignación entre los creadores de la plataforma, quienes sintieron que les estaban robando sus ingresos en una plataforma que ayudaron a crear. Tras la reacción negativa, la decisión se revirtió rápidamente. A pesar de que los creadores ganaron esta batalla, esto resalta un problema para los creadores de la Web2: pierde la reputación y los seguidores que acumuló si abandona una plataforma.
 
 En Web3, sus datos viven en la cadena de bloques. Cuando decide abandonar una plataforma, puede llevarse su reputación consigo, conectándola a otra interfaz que se alinee más claramente con sus valores.
 
-La Web 2.0 requiere que los creadores de contenido confíen en que las plataformas no cambiarán las reglas, pero la resistencia a la censura es una característica nativa de una plataforma Web3.
+La Web2 requiere que los creadores de contenido confíen en que las plataformas no cambiarán las reglas, pero la resistencia a la censura es una característica nativa de una plataforma Web3.
 
 #### Organizaciones autónomas descentralizadas (DAO) {#daos}
 
@@ -128,7 +124,7 @@ La barrera técnica de entrada para usar Web3 es actualmente demasiado alta. Los
 
 ### Educación {#education}
 
-Web3 introduce nuevos paradigmas que requieren aprender modelos mentales diferentes a los utilizados en la Web 2.0. Un impulso educativo similar ocurrió cuando la Web 1.0 estaba ganando popularidad a fines de la década de 1990; los defensores de la World Wide Web utilizaron una gran cantidad de técnicas educativas para educar al público, desde metáforas simples (la autopista de la información, los navegadores, navegar por la web) hasta [transmisiones de televisión](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 no es difícil, pero es diferente. Las iniciativas educativas que informan a los usuarios de Web2 sobre estos paradigmas de Web3 son vitales para su éxito.
+Web3 introduce nuevos paradigmas que requieren aprender modelos mentales diferentes a los utilizados en la Web2. Un impulso educativo similar ocurrió cuando la Web1 estaba ganando popularidad a fines de la década de 1990; los defensores de la World Wide Web utilizaron una gran cantidad de técnicas educativas para educar al público, desde metáforas simples (la autopista de la información, los navegadores, navegar por la web) hasta [transmisiones de televisión](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 no es difícil, pero es diferente. Las iniciativas educativas que informan a los usuarios de Web2 sobre estos paradigmas de Web3 son vitales para su éxito.
 
 Ethereum.org ha contribuido a la educación sobre Web3 a través de su [Programa de traducción](/contributing/translation-program/), que hizo que contenido importante de Ethereum estuviera disponible en docenas de idiomas.
 

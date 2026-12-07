@@ -1,6 +1,6 @@
 ---
-title: Bảo mật Ethereum và phòng chống lừa đảo
-description: Giữ an toàn trên Ethereum
+title: "Bảo mật Ethereum và phòng chống lừa đảo"
+description: "Cách giữ an toàn trên Ethereum: bảo vệ ví và cụm từ khôi phục của bạn, nhận biết các trò lừa đảo tiền mã hóa và tấn công giả mạo phổ biến, cũng như biết phải làm gì nếu có sự cố xảy ra."
 lang: vi
 ---
 
@@ -79,7 +79,7 @@ Không thể ngăn chặn hoàn toàn những kẻ lừa đảo, nhưng chúng t
 
 ### Lừa đảo qua quảng cáo trên Twitter {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Lừa đảo qua liên kết trên Twitter](./twitterPhishingScam.png)
 
 Có một phương pháp giả mạo tính năng xem trước liên kết của Twitter (còn được gọi là X) (unfurling) để có khả năng đánh lừa người dùng nghĩ rằng họ đang truy cập một trang web hợp pháp. Kỹ thuật này khai thác cơ chế của Twitter để tạo bản xem trước của các URL được chia sẻ trong các tweet và hiển thị _từ ethereum.org_ chẳng hạn (như hình trên), trong khi thực tế họ đang bị chuyển hướng đến một trang web độc hại.
 
@@ -97,7 +97,7 @@ Những trò lừa đảo này thường quy định một khoảng thời gian 
 
 Một phiên bản nổi tiếng của việc này đã xảy ra vào tháng 7 năm 2020, khi tài khoản Twitter của các tổ chức và người nổi tiếng bị tấn công. Tin tặc đã đồng thời đăng một chương trình tặng Bitcoin trên các tài khoản bị tấn công. Mặc dù các tweet lừa đảo đã nhanh chóng bị phát hiện và xóa, nhưng tin tặc vẫn tẩu thoát với 11 bitcoin (hoặc 500.000 đô la tính đến tháng 9 năm 2021).
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Một vụ lừa đảo trên Twitter](./appleTwitterScam.png)
 
 ### Tặng quà từ người nổi tiếng {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin được sử dụng thường xuyên nhất trong trò lừa đ
 
 **Các chương trình tặng quà luôn là lừa đảo. Nếu bạn gửi tiền của mình vào các tài khoản này, bạn sẽ mất chúng vĩnh viễn.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Một vụ lừa đảo trên YouTube](./youtubeScam.png)
 
 ### Lừa đảo hỗ trợ {#support-scams}
 
@@ -115,7 +115,7 @@ Tiền mã hóa là một công nghệ tương đối non trẻ và hay bị hi�
 
 Phần lớn các cuộc thảo luận về Ethereum diễn ra trên Discord. Những kẻ lừa đảo hỗ trợ thường sẽ tìm thấy mục tiêu của chúng bằng cách tìm kiếm các câu hỏi hỗ trợ trong các kênh discord công khai và sau đó gửi cho người hỏi một tin nhắn riêng tư đề nghị hỗ trợ. Bằng cách xây dựng lòng tin, những kẻ lừa đảo hỗ trợ cố gắng lừa bạn tiết lộ khóa riêng tư hoặc gửi tiền vào ví của chúng.
 
-![A support scam on Discord](./discordScam.png)
+![Một vụ lừa đảo hỗ trợ trên Discord](./discordScam.png)
 
 Theo nguyên tắc chung, nhân viên sẽ không bao giờ giao tiếp với bạn thông qua các kênh riêng tư, không chính thức. Một số điều đơn giản cần ghi nhớ khi giải quyết vấn đề hỗ trợ:
 
@@ -162,7 +162,7 @@ Những kẻ lừa đảo này thường tìm mục tiêu bằng cách sử dụ
 
 **Đừng tin tưởng những người lạ trên internet để đầu tư thay cho bạn. Bạn sẽ mất tiền mã hóa của mình.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Một vụ lừa đảo môi giới giao dịch trên YouTube](./brokerScam.png)
 
 ### Lừa đảo nhóm khai thác tiền mã hóa {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Một số điều cần nhớ:
 
 ### Lừa đảo airdrop {#airdrop-scams}
 
-Các trò lừa đảo airdrop liên quan đến một dự án lừa đảo airdrop một tài sản (NFT, token) vào ví của bạn và gửi bạn đến một trang web lừa đảo để yêu cầu nhận tài sản được airdrop. Bạn sẽ được nhắc đăng nhập bằng ví Ethereum của mình và "chấp thuận" một giao dịch khi cố gắng yêu cầu nhận. Giao dịch này xâm phạm tài khoản của bạn bằng cách gửi khóa công khai và khóa riêng tư của bạn cho kẻ lừa đảo. Một hình thức thay thế của trò lừa đảo này có thể yêu cầu bạn xác nhận một giao dịch gửi tiền vào tài khoản của kẻ lừa đảo.
+Các vụ lừa đảo airdrop liên quan đến một dự án lừa đảo thực hiện airdrop một tài sản (NFT, token) vào ví của bạn và hướng bạn đến một trang web lừa đảo để yêu cầu nhận tài sản được airdrop. Bạn sẽ được nhắc đăng nhập bằng ví Ethereum của mình và "chấp thuận" một giao dịch khi cố gắng yêu cầu nhận. Chữ ký đó không gửi khóa riêng tư của bạn đi bất cứ đâu, nhưng nó có thể trao cho kẻ lừa đảo quyền di chuyển tiền của bạn: một sự chấp thuận token, một "giấy phép" (permit) đã ký, hoặc một sự ủy quyền toàn bộ tài khoản của bạn (xem bên dưới). Một hình thức thay thế của trò lừa đảo này có thể yêu cầu bạn xác nhận một giao dịch chuyển tiền đến tài khoản của kẻ lừa đảo.
 
-[Thêm thông tin về lừa đảo airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+[Tìm hiểu thêm về lừa đảo airdrop](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Lừa đảo ủy quyền (EIP-7702) {#delegation-phishing}
+
+Kể từ [bản nâng cấp Pectra](/roadmap/pectra/), một tài khoản Ethereum có thể ủy quyền hành vi của nó cho một hợp đồng thông minh bằng cách sử dụng EIP-7702. Các ví sử dụng điều này cho các tính năng như gom lô và tài trợ Gas. Những kẻ lừa đảo cũng sử dụng nó. Một người đã có cụm từ khôi phục của bạn có thể ủy quyền tài khoản của bạn cho một hợp đồng lấy bất kỳ ETH nào được gửi đến nó. Một trang web giả mạo có thể cố gắng khiến bạn ký một sự ủy quyền cho hợp đồng của chính nó. Và khi một tài khoản thông minh được bật, một xác nhận duy nhất có thể gộp nhiều sự chấp thuận token cùng một lúc. Một hợp đồng ủy quyền độc hại sẽ chạy bất cứ khi nào tài khoản của bạn được gọi hoặc nhận ETH, vì vậy nó có thể di chuyển ETH, token và NFT của bạn.
+
+Một sự ủy quyền sẽ giữ nguyên hiệu lực cho đến khi bạn gỡ bỏ nó, và một số được ký để hoạt động trên mọi mạng lưới hỗ trợ EIP-7702.
+
+- Các ứng dụng không được phép yêu cầu bạn ký một sự ủy quyền, vì vậy một trang web yêu cầu điều này là một dấu hiệu cảnh báo
+- Nếu ví của bạn thông báo rằng một yêu cầu sẽ thay đổi mã của tài khoản của bạn, hãy dừng lại trừ khi chính bạn là người bắt đầu yêu cầu đó
+
+[Cách kiểm tra và gỡ bỏ sự ủy quyền EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Lừa đảo chữ ký (giấy phép) {#permit-phishing}
+
+Một số token cho phép bạn chấp thuận việc chi tiêu bằng một chữ ký thay vì một giao dịch. Điều này được gọi là "giấy phép" (permit) (ERC-2612), và nhiều ứng dụng sử dụng một hợp đồng dùng chung có tên là Permit2 để làm điều tương tự cho hầu hết mọi token. Bởi vì không có gì được gửi đến Chuỗi khối khi bạn ký, nó không tốn phí và có vẻ vô hại. Nhưng bất kỳ ai giữ chữ ký đó đều có thể gửi nó và thiết lập một hạn mức trên các token của bạn. Thời hạn của một giấy phép có thể được đặt xa đến mức nó không bao giờ thực sự hết hạn.
+
+- Hãy coi bất kỳ yêu cầu "ký để yêu cầu nhận", "ký để xác minh" hoặc "ký để đăng nhập" nào có nêu tên một token, một số lượng hoặc một người chi tiêu như một sự chấp thuận
+- Đọc những gì ví của bạn hiển thị trước khi ký, đặc biệt là địa chỉ người chi tiêu và số lượng
+- Thu hồi các sự chấp thuận token mà bạn không còn cần nữa, bao gồm cả các sự chấp thuận cho Permit2
+
+[Cách thu hồi quyền truy cập của hợp đồng thông minh vào quỹ tiền mã hóa của bạn](/guides/how-to-revoke-token-access/)
+
+### Đầu độc địa chỉ {#address-poisoning}
+
+Những kẻ lừa đảo tạo ra một địa chỉ bắt đầu và kết thúc bằng các ký tự giống hệt với một địa chỉ mà bạn đã từng gửi đến trước đây. Sau đó, chúng làm cho một khoản chuyển liên quan đến địa chỉ đó xuất hiện trong lịch sử của bạn, đôi khi trông giống như bạn đã gửi nó: một khoản chuyển có giá trị bằng không, một lượng "bụi" (dust) nhỏ hoặc một bản sao giả mạo của một token thật. Sau này, khi bạn sao chép một địa chỉ từ lịch sử của mình, bạn vô tình sao chép địa chỉ của chúng và gửi tiền của bạn cho chúng.
+
+- Không bao giờ sao chép một địa chỉ từ lịch sử giao dịch của bạn
+- Lưu các địa chỉ bạn thường sử dụng vào sổ địa chỉ trong ví của bạn
+- Kiểm tra toàn bộ địa chỉ, không chỉ một vài ký tự đầu và cuối
+- Gửi một số lượng thử nghiệm nhỏ trước cho bất kỳ khoản tiền lớn nào, xác nhận với người nhận rằng nó đã đến, sau đó dán lại địa chỉ từ sổ địa chỉ của bạn, không phải từ lịch sử của bạn
+
+[Tìm hiểu thêm về đầu độc địa chỉ](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,14 +260,15 @@ Một mật khẩu mạnh đã bị tiết lộ trong một vụ vi phạm dữ 
 
 Việc ghi nhớ các mật khẩu mạnh, duy nhất cho mọi tài khoản bạn có không phải là lý tưởng. Trình quản lý mật khẩu cung cấp một kho lưu trữ an toàn, được mã hóa cho tất cả các mật khẩu của bạn mà bạn có thể truy cập thông qua một mật khẩu chính mạnh. Chúng cũng đề xuất các mật khẩu mạnh khi đăng ký một dịch vụ mới, vì vậy bạn không cần phải tự tạo. Nhiều trình quản lý mật khẩu cũng sẽ cho bạn biết nếu bạn có liên quan đến một vụ vi phạm dữ liệu, cho phép bạn thay đổi mật khẩu trước bất kỳ cuộc tấn công độc hại nào.
 
-![Example of using a password manager](./passwordManager.png)
+![Ví dụ về việc sử dụng trình quản lý mật khẩu](./passwordManager.png)
 
-#### Dùng thử trình quản lý mật khẩu: {#try-password-manager}
+#### Dùng thử một trình quản lý mật khẩu: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
-- Hoặc xem các [trình quản lý mật khẩu được đề xuất](https://www.privacytools.io/secure-password-manager) khác
+- [Proton Pass](https://proton.me/pass)
+- Hoặc xem qua các [trình quản lý mật khẩu được đề xuất](https://www.privacytools.io/secure-password-manager) khác
 
 ### Sử dụng Xác thực hai yếu tố {#two-factor-authentication}
 

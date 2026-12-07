@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/glossary-tooltip.json",
-  "generatedAt": "2026-06-16T15:09:24.097Z",
-  "rootHash": "8b16ef409c16",
+  "generatedAt": "2026-12-04T23:11:46.471Z",
+  "rootHash": "f90605e16203",
   "tree": {
-    "contentHash": "a6159fac8a0e",
-    "anchorHash": "b7a8d3f17d5d",
+    "contentHash": "8af2b25e7456",
+    "anchorHash": "07d69637f0aa",
     "children": {
       "51%-attack-term": {
         "contentHash": "03ad01db08ac",
@@ -86,6 +86,14 @@
         "contentHash": "1fa1768e52e2",
         "anchorHash": "e3b0c44298fc"
       },
+      "api-term": {
+        "contentHash": "c53a7ac1351b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "api-definition": {
+        "contentHash": "c5dbefd0ef04",
+        "anchorHash": "e3b0c44298fc"
+      },
       "apr-term": {
         "contentHash": "4bc04668c1d3",
         "anchorHash": "e3b0c44298fc"
@@ -93,6 +101,41 @@
       "apr-definition": {
         "contentHash": "eec0cdfc6c7e",
         "anchorHash": "e3b0c44298fc"
+      },
+      "asic-term": {
+        "contentHash": "36e3041f1c69",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "asic-definition": {
+        "contentHash": "091a31cf0e3b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "assert-term": {
+        "contentHash": "25450689bdd4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "assert-definition": {
+        "contentHash": "ba9440281d1b",
+        "anchorHash": "7c6461591dbb",
+        "children": {
+          "prose:1": {
+            "contentHash": "310405ca2e21",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "9e92812394b1",
+            "anchorHash": "b5a5c7d24f84"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
       },
       "attestation-term": {
         "contentHash": "e52a82c98b3a",
@@ -121,6 +164,68 @@
           "prose:2"
         ]
       },
+      "base-fee-term": {
+        "contentHash": "6efacc6c89ed",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "base-fee-definition": {
+        "contentHash": "0ed55cbee83f",
+        "anchorHash": "af0baba68ded",
+        "children": {
+          "prose:1": {
+            "contentHash": "4bbdf3709750",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "fd51b9d294a6",
+            "anchorHash": "8de13ad31444"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "beacon-chain-term": {
+        "contentHash": "bacee7bc9ad2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "beacon-chain-definition": {
+        "contentHash": "16c6dfc7cb05",
+        "anchorHash": "01991c6ed199",
+        "children": {
+          "prose:1": {
+            "contentHash": "d98b67ffd5e1",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "29c4a5673080",
+            "anchorHash": "8896d2adc5e3"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "big-endian-term": {
+        "contentHash": "5b6ea6eeae27",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "big-endian-definition": {
+        "contentHash": "619553714bab",
+        "anchorHash": "e3b0c44298fc"
+      },
       "block-term": {
         "contentHash": "211d0bb8cf4f",
         "anchorHash": "e3b0c44298fc"
@@ -148,6 +253,78 @@
           "prose:2"
         ]
       },
+      "block-builder-term": {
+        "contentHash": "6b442d2ef57a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-builder-definition": {
+        "contentHash": "311d86aa9b13",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-explorer-term": {
+        "contentHash": "9dc2e7397ab5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-explorer-definition": {
+        "contentHash": "2c519396163d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-header-term": {
+        "contentHash": "476ef4a5362b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-header-definition": {
+        "contentHash": "eeb7cda2a0b0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-propagation-term": {
+        "contentHash": "b7fdc9e94df5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-propagation-definition": {
+        "contentHash": "bf89ab2874ec",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-proposer-term": {
+        "contentHash": "681cc13fc93d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-proposer-definition": {
+        "contentHash": "7cb67c49c2ef",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-reward-term": {
+        "contentHash": "dfbfb51ec269",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-reward-definition": {
+        "contentHash": "ed62c57f0fe1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-status-term": {
+        "contentHash": "3bb099d62335",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-status-definition": {
+        "contentHash": "02584b0bb5b4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-time-term": {
+        "contentHash": "f2528d968937",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-time-definition": {
+        "contentHash": "2ded9b301697",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-validation-term": {
+        "contentHash": "39cb377c9ec6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "block-validation-definition": {
+        "contentHash": "c22d45220ba1",
+        "anchorHash": "e3b0c44298fc"
+      },
       "blockchain-term": {
         "contentHash": "625da44e4eaf",
         "anchorHash": "e3b0c44298fc"
@@ -156,12 +333,103 @@
         "contentHash": "ce4ec3516709",
         "anchorHash": "e3b0c44298fc"
       },
+      "bootnode-term": {
+        "contentHash": "61fc1dceedff",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "bootnode-definition": {
+        "contentHash": "05036b660a85",
+        "anchorHash": "e3b0c44298fc"
+      },
       "bridge-term": {
         "contentHash": "3892e10346fd",
         "anchorHash": "e3b0c44298fc"
       },
       "bridge-definition": {
         "contentHash": "6be3cc88214f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "bytecode-term": {
+        "contentHash": "b4a646882bcb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "bytecode-definition": {
+        "contentHash": "ce0470cc44a5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "byzantium-fork-term": {
+        "contentHash": "931fb9a5c332",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "byzantium-fork-definition": {
+        "contentHash": "82b25c6d3d6f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "casper-ffg-term": {
+        "contentHash": "7feaab5985f0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "casper-ffg-definition": {
+        "contentHash": "ad4e124c9cd1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "cfi-term": {
+        "contentHash": "b2dfc7e0066c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "cfi-definition": {
+        "contentHash": "d5307f79b366",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "checkpoint-term": {
+        "contentHash": "ee325afd9b4e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "checkpoint-definition": {
+        "contentHash": "424567289c79",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "committee-term": {
+        "contentHash": "59f20d5e2087",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "committee-definition": {
+        "contentHash": "b5c32bb95fc4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "compiling-term": {
+        "contentHash": "d1de857cce09",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "compiling-definition": {
+        "contentHash": "b5530435a121",
+        "anchorHash": "861c9b8e199d",
+        "children": {
+          "prose:1": {
+            "contentHash": "aaba291bc37b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "b5125eb95b22",
+            "anchorHash": "666682f5f0dd"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "computational-infeasibility-term": {
+        "contentHash": "ac1b159a64d9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "computational-infeasibility-definition": {
+        "contentHash": "a2cfb9000ba7",
         "anchorHash": "e3b0c44298fc"
       },
       "consensus-term": {
@@ -246,6 +514,38 @@
           "prose:2"
         ]
       },
+      "consensus-rules-term": {
+        "contentHash": "e41450d115f0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "consensus-rules-definition": {
+        "contentHash": "9f82e01eba77",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "constantinople-fork-term": {
+        "contentHash": "ac3009931535",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "constantinople-fork-definition": {
+        "contentHash": "89a0cd5cdf2c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "contract-account-term": {
+        "contentHash": "3437eb765fd6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "contract-account-definition": {
+        "contentHash": "a522f11ad957",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "contract-creation-transaction-term": {
+        "contentHash": "10f268498f69",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "contract-creation-transaction-definition": {
+        "contentHash": "49a7abba5e5f",
+        "anchorHash": "e3b0c44298fc"
+      },
       "cryptoeconomics-term": {
         "contentHash": "47293bd36ef9",
         "anchorHash": "e3b0c44298fc"
@@ -260,6 +560,14 @@
       },
       "cryptography-definition": {
         "contentHash": "869bd4cb5d12",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "dag-term": {
+        "contentHash": "c2e154fbd396",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "dag-definition": {
+        "contentHash": "72d4ebf121fc",
         "anchorHash": "e3b0c44298fc"
       },
       "dao-term": {
@@ -324,6 +632,14 @@
         "contentHash": "5af70c7fb3b2",
         "anchorHash": "e3b0c44298fc"
       },
+      "decentralization-term": {
+        "contentHash": "e8492d3e2f90",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "decentralization-definition": {
+        "contentHash": "c3ebb77d94cf",
+        "anchorHash": "e3b0c44298fc"
+      },
       "defi-term": {
         "contentHash": "3871f97fc9a1",
         "anchorHash": "e3b0c44298fc"
@@ -346,12 +662,36 @@
           "html-tag:0"
         ]
       },
+      "deposit-contract-term": {
+        "contentHash": "10449017f4dd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "deposit-contract-definition": {
+        "contentHash": "e4601a7a8065",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "desci-term": {
+        "contentHash": "7fba3cd12ff9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "desci-definition": {
+        "contentHash": "906404f2a5e4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "dex-term": {
         "contentHash": "7331ab6b2da1",
         "anchorHash": "e3b0c44298fc"
       },
       "dex-definition": {
         "contentHash": "c5edb50b4a7f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "difficulty-term": {
+        "contentHash": "be44133ed57f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "difficulty-definition": {
+        "contentHash": "7c402dd1312d",
         "anchorHash": "e3b0c44298fc"
       },
       "difficulty-bomb-term": {
@@ -416,6 +756,46 @@
           "prose:9"
         ]
       },
+      "digital-signatures-term": {
+        "contentHash": "b1e3355cf6e9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "digital-signatures-definition": {
+        "contentHash": "fad2bbea2070",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "discovery-term": {
+        "contentHash": "80fc40213320",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "discovery-definition": {
+        "contentHash": "e1fd40d0f42e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "distributed-hash-table-term": {
+        "contentHash": "399fd9c3a37d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "distributed-hash-table-definition": {
+        "contentHash": "9cbf670bad25",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "doge-d-term": {
+        "contentHash": "d190dc4dd404",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "doge-d-definition": {
+        "contentHash": "89729eabf769",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "double-spend-term": {
+        "contentHash": "c8ba4afb4dd8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "double-spend-definition": {
+        "contentHash": "267ba8129f32",
+        "anchorHash": "e3b0c44298fc"
+      },
       "ecdsa-term": {
         "contentHash": "239c81d4d732",
         "anchorHash": "e3b0c44298fc"
@@ -453,6 +833,41 @@
           "prose:4"
         ]
       },
+      "eip-term": {
+        "contentHash": "2d9a55eaad68",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eip-definition": {
+        "contentHash": "d6cbf990e8ec",
+        "anchorHash": "f99bb9e41bd8",
+        "children": {
+          "prose:1": {
+            "contentHash": "7c90a7aba248",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "a0e272a5d2ed",
+            "anchorHash": "ad9af2461486"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "encryption-term": {
+        "contentHash": "82f4e719a19c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "encryption-definition": {
+        "contentHash": "1d4388103ea2",
+        "anchorHash": "e3b0c44298fc"
+      },
       "ens-term": {
         "contentHash": "76aaeb29b716",
         "anchorHash": "e3b0c44298fc"
@@ -461,13 +876,21 @@
         "contentHash": "0d9ae49c1b8c",
         "anchorHash": "e3b0c44298fc"
       },
+      "entropy-term": {
+        "contentHash": "bb846881f6a5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "entropy-definition": {
+        "contentHash": "4c3b302088b0",
+        "anchorHash": "e3b0c44298fc"
+      },
       "epoch-term": {
         "contentHash": "fff7a2d7d622",
         "anchorHash": "e3b0c44298fc"
       },
       "epoch-definition": {
         "contentHash": "3ef9e875a6d4",
-        "anchorHash": "69bfc3a632ba",
+        "anchorHash": "d0d6d00ea317",
         "children": {
           "prose:4": {
             "contentHash": "0a47a4b52060",
@@ -499,7 +922,7 @@
           },
           "html-tag:3": {
             "contentHash": "266101847105",
-            "anchorHash": "1d5360e3a7c5"
+            "anchorHash": "b49d9d6ec8ee"
           }
         },
         "childrenOrder": [
@@ -540,6 +963,14 @@
           "prose:2"
         ]
       },
+      "equivocation-term": {
+        "contentHash": "3ef27d082e1f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "equivocation-definition": {
+        "contentHash": "c0627d75aaa4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "erc-term": {
         "contentHash": "301afe59a8c8",
         "anchorHash": "e3b0c44298fc"
@@ -577,6 +1008,57 @@
       "erc-721-definition": {
         "contentHash": "5cf0eaeefcdb",
         "anchorHash": "e3b0c44298fc"
+      },
+      "escrow-term": {
+        "contentHash": "bd2227203962",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "escrow-definition": {
+        "contentHash": "1bfbaaa37b35",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth1-term": {
+        "contentHash": "537810d04898",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth1-definition": {
+        "contentHash": "b9dad3a23f9e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth2-term": {
+        "contentHash": "6e995a206b44",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth2-definition": {
+        "contentHash": "76c3e609e946",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "ethash-term": {
+        "contentHash": "cc606cfb1ec5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "ethash-definition": {
+        "contentHash": "72ee954ffe46",
+        "anchorHash": "5b980388ff78",
+        "children": {
+          "prose:1": {
+            "contentHash": "2c4050b0f07b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "522716e4fe07",
+            "anchorHash": "e73af96f86df"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
       },
       "ether-term": {
         "contentHash": "e24aae24e050",
@@ -647,6 +1129,41 @@
           "html-tag:2"
         ]
       },
+      "evm-term": {
+        "contentHash": "6676f17ddccb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "evm-definition": {
+        "contentHash": "860fcb7c131d",
+        "anchorHash": "2dafcc3f861a",
+        "children": {
+          "prose:1": {
+            "contentHash": "8aec1a8a2b1e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "8dd7152b0136",
+            "anchorHash": "8438891076c4"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "evm-assembly-language-term": {
+        "contentHash": "e25ba2485acb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "evm-assembly-language-definition": {
+        "contentHash": "2063d6ffca39",
+        "anchorHash": "e3b0c44298fc"
+      },
       "execution-client-term": {
         "contentHash": "4c204dcbc438",
         "anchorHash": "e3b0c44298fc"
@@ -701,6 +1218,22 @@
           "prose:2"
         ]
       },
+      "fallback-function-term": {
+        "contentHash": "db67eaaa31e5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "fallback-function-definition": {
+        "contentHash": "f6753f6ce7a0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "faucet-term": {
+        "contentHash": "e00246bf2593",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "faucet-definition": {
+        "contentHash": "235447e6dc68",
+        "anchorHash": "e3b0c44298fc"
+      },
       "finality-term": {
         "contentHash": "98606421f2e4",
         "anchorHash": "e3b0c44298fc"
@@ -709,12 +1242,28 @@
         "contentHash": "fafd97ce0c4b",
         "anchorHash": "e3b0c44298fc"
       },
+      "finney-term": {
+        "contentHash": "3b40ae7f1d94",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "finney-definition": {
+        "contentHash": "4c95cd94aa69",
+        "anchorHash": "e3b0c44298fc"
+      },
       "fork-term": {
         "contentHash": "8e5b1a73152c",
         "anchorHash": "e3b0c44298fc"
       },
       "fork-definition": {
         "contentHash": "1a677209c1e0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "fork-choice-algorithm-term": {
+        "contentHash": "12044863577c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "fork-choice-algorithm-definition": {
+        "contentHash": "8b01bdc1e4f4",
         "anchorHash": "e3b0c44298fc"
       },
       "fraud-proof-term": {
@@ -774,6 +1323,14 @@
           "prose:8"
         ]
       },
+      "frontier-term": {
+        "contentHash": "85db431492aa",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "frontier-definition": {
+        "contentHash": "f29b9fb04f9b",
+        "anchorHash": "e3b0c44298fc"
+      },
       "gas-term": {
         "contentHash": "e23a445d0fa7",
         "anchorHash": "e3b0c44298fc"
@@ -801,6 +1358,22 @@
           "prose:2"
         ]
       },
+      "gas-limit-term": {
+        "contentHash": "d049facb6e11",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "gas-limit-definition": {
+        "contentHash": "4a59b8098d73",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "gas-price-term": {
+        "contentHash": "e5fde5046ae9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "gas-price-definition": {
+        "contentHash": "9149a2c522e8",
+        "anchorHash": "e3b0c44298fc"
+      },
       "genesis-block-term": {
         "contentHash": "4e17811011ec",
         "anchorHash": "e3b0c44298fc"
@@ -827,6 +1400,14 @@
           "html-tag:0",
           "prose:2"
         ]
+      },
+      "geth-term": {
+        "contentHash": "623efaf6a378",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "geth-definition": {
+        "contentHash": "941eeb64f734",
+        "anchorHash": "e3b0c44298fc"
       },
       "gwei-term": {
         "contentHash": "bf5190b47398",
@@ -875,6 +1456,14 @@
           "prose:6"
         ]
       },
+      "hard-fork-term": {
+        "contentHash": "34f278f454f1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "hard-fork-definition": {
+        "contentHash": "c6480f959340",
+        "anchorHash": "e3b0c44298fc"
+      },
       "hash-term": {
         "contentHash": "a91069147f9b",
         "anchorHash": "e3b0c44298fc"
@@ -902,6 +1491,14 @@
           "prose:2"
         ]
       },
+      "hash-rate-term": {
+        "contentHash": "b0581407865e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "hash-rate-definition": {
+        "contentHash": "3cea5b07020c",
+        "anchorHash": "e3b0c44298fc"
+      },
       "holographic-consensus-term": {
         "contentHash": "0b0196ecd1cd",
         "anchorHash": "e3b0c44298fc"
@@ -909,6 +1506,68 @@
       "holographic-consensus-definition": {
         "contentHash": "0f6c77c127fc",
         "anchorHash": "e3b0c44298fc"
+      },
+      "homestead-term": {
+        "contentHash": "9af8efa378a9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "homestead-definition": {
+        "contentHash": "b4388111d0c7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "ide-term": {
+        "contentHash": "0825e02978b8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "ide-definition": {
+        "contentHash": "53409e4b33b0",
+        "anchorHash": "82d3057c503a",
+        "children": {
+          "prose:1": {
+            "contentHash": "41915d76fbc8",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "c8c54b70ad1c",
+            "anchorHash": "85b5fb0c4ec1"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "immutable-deployed-code-problem-term": {
+        "contentHash": "5e93507aaf9b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "immutable-deployed-code-problem-definition": {
+        "contentHash": "721eff5400a9",
+        "anchorHash": "08d87b5b4eac",
+        "children": {
+          "prose:1": {
+            "contentHash": "cc25119ef984",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "685d7ded66f2",
+            "anchorHash": "01389cc65860"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
       },
       "index-term": {
         "contentHash": "39c3be1198a2",
@@ -937,12 +1596,68 @@
           "prose:2"
         ]
       },
+      "internal-transaction-term": {
+        "contentHash": "a9d95ee9b588",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "internal-transaction-definition": {
+        "contentHash": "9fa4294f816a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "issuance-term": {
+        "contentHash": "d67fe7000252",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "issuance-definition": {
+        "contentHash": "156b2ae9a83a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "kdf-term": {
+        "contentHash": "ba6d2d0edc89",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "kdf-definition": {
+        "contentHash": "0674dd0f8562",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "keccak-256-term": {
+        "contentHash": "6179603d64c5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "keccak-256-definition": {
+        "contentHash": "d31eaaede511",
+        "anchorHash": "e3b0c44298fc"
+      },
       "key-term": {
         "contentHash": "99a52df3ff3d",
         "anchorHash": "e3b0c44298fc"
       },
       "key-definition": {
         "contentHash": "9aae4797575d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "keystore-term": {
+        "contentHash": "4c1e738a2157",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "keystore-definition": {
+        "contentHash": "a36271f7509a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "kyc-term": {
+        "contentHash": "45f1a44ce1de",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "kyc-definition": {
+        "contentHash": "e057b516ad73",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "layer-1-term": {
+        "contentHash": "ca900bb0437e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "layer-1-definition": {
+        "contentHash": "67323e56e2ff",
         "anchorHash": "e3b0c44298fc"
       },
       "layer-2-term": {
@@ -972,12 +1687,110 @@
           "prose:2"
         ]
       },
+      "library-term": {
+        "contentHash": "dc20b3d5d2cd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "library-definition": {
+        "contentHash": "95af88801da0",
+        "anchorHash": "ae050499c49a",
+        "children": {
+          "prose:1": {
+            "contentHash": "eecf80c93397",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "f01dc6b9ef24",
+            "anchorHash": "7cff97e2e745"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "light-client-term": {
+        "contentHash": "f5cd4f7b384d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "light-client-definition": {
+        "contentHash": "4a6cdf2df00c",
+        "anchorHash": "505ad4001d59",
+        "children": {
+          "prose:3": {
+            "contentHash": "407adfa5935b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "ef7797e13d3a",
+            "anchorHash": "db0d5f8fb432"
+          },
+          "prose:4": {
+            "contentHash": "66f590e9987e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:1": {
+            "contentHash": "81dc075c3d55",
+            "anchorHash": "4833503675b0"
+          },
+          "prose:5": {
+            "contentHash": "3fe3c2e6bfb6",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:2": {
+            "contentHash": "e8d44050873d",
+            "anchorHash": "08f23aa4d2b8"
+          },
+          "prose:6": {
+            "contentHash": "188a95ada28b",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:3",
+          "html-tag:0",
+          "prose:4",
+          "html-tag:1",
+          "prose:5",
+          "html-tag:2",
+          "prose:6"
+        ]
+      },
+      "liquid-staking-tokens-term": {
+        "contentHash": "0138286ac1a1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "liquid-staking-tokens-definition": {
+        "contentHash": "7c54b3a400a0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "liquidity-term": {
+        "contentHash": "04864c05049e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "liquidity-definition": {
+        "contentHash": "b20642e70da0",
+        "anchorHash": "e3b0c44298fc"
+      },
       "liquidity-tokens-term": {
         "contentHash": "ffbb2bdf1ffe",
         "anchorHash": "e3b0c44298fc"
       },
       "liquidity-tokens-definition": {
         "contentHash": "0f27171fb5df",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "lmd-ghost-term": {
+        "contentHash": "8d4d2d64992c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "lmd-ghost-definition": {
+        "contentHash": "67ed9160ce43",
         "anchorHash": "e3b0c44298fc"
       },
       "mainnet-term": {
@@ -1007,6 +1820,54 @@
           "prose:2"
         ]
       },
+      "max-fee-per-gas-term": {
+        "contentHash": "a9e7e646c2cc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "max-fee-per-gas-definition": {
+        "contentHash": "e7cdcd26df5e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mempool-term": {
+        "contentHash": "f2845b922706",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mempool-definition": {
+        "contentHash": "4ab7f87f10a3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "merkle-patricia-tree-term": {
+        "contentHash": "7d424f0bfd17",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "merkle-patricia-tree-definition": {
+        "contentHash": "4279b2c32969",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "merkle-root-term": {
+        "contentHash": "09b4b6987df5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "merkle-root-definition": {
+        "contentHash": "ad706cea5b00",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "message-term": {
+        "contentHash": "2f77668a9dfb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "message-definition": {
+        "contentHash": "e801e33c3799",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "message-call-term": {
+        "contentHash": "a0bc724d29b3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "message-call-definition": {
+        "contentHash": "dcf36a262118",
+        "anchorHash": "e3b0c44298fc"
+      },
       "mev-term": {
         "contentHash": "bd1f8c9dfcb8",
         "anchorHash": "e3b0c44298fc"
@@ -1015,12 +1876,71 @@
         "contentHash": "85e2cc41f614",
         "anchorHash": "e3b0c44298fc"
       },
+      "miner-term": {
+        "contentHash": "beb3a6e7a677",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "miner-definition": {
+        "contentHash": "9dc0341db136",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mining-term": {
+        "contentHash": "bf94ba9e2d86",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mining-definition": {
+        "contentHash": "fd4a5bf83688",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mint-term": {
+        "contentHash": "ced97cc4a377",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "mint-definition": {
+        "contentHash": "99f1dd1ea4c9",
+        "anchorHash": "e3b0c44298fc"
+      },
       "multisig-term": {
         "contentHash": "a8e7d238af5c",
         "anchorHash": "e3b0c44298fc"
       },
       "multisig-definition": {
         "contentHash": "0b89c410dac0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "network-term": {
+        "contentHash": "1744b96470b5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "network-definition": {
+        "contentHash": "8b240acb6d80",
+        "anchorHash": "73aafc4f54ea",
+        "children": {
+          "prose:1": {
+            "contentHash": "f7d8661ba06b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "2f052c326c68",
+            "anchorHash": "545b11379b95"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "network-hashrate-term": {
+        "contentHash": "32ee566e15c9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "network-hashrate-definition": {
+        "contentHash": "3c31b97e0e80",
         "anchorHash": "e3b0c44298fc"
       },
       "nft-term": {
@@ -1076,6 +1996,22 @@
           "html-tag:0",
           "prose:2"
         ]
+      },
+      "nonce-term": {
+        "contentHash": "e3697686b990",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "nonce-definition": {
+        "contentHash": "4e5eb56144be",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "offchain-term": {
+        "contentHash": "7179bc32abe6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "offchain-definition": {
+        "contentHash": "9a04232670f4",
+        "anchorHash": "e3b0c44298fc"
       },
       "ommer-term": {
         "contentHash": "1e74ac73f472",
@@ -1169,6 +2105,68 @@
           "prose:2"
         ]
       },
+      "oracle-term": {
+        "contentHash": "dc7620ebfc35",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "oracle-definition": {
+        "contentHash": "1f7e581ff1b3",
+        "anchorHash": "9ad59cf9d3de",
+        "children": {
+          "prose:1": {
+            "contentHash": "f64130d3c4e6",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "7ce5a290b628",
+            "anchorHash": "ae357384c5dd"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "p2p-trading-term": {
+        "contentHash": "bf9f62f75e17",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "p2p-trading-definition": {
+        "contentHash": "8d37d0197ebf",
+        "anchorHash": "26df2e303690",
+        "children": {
+          "prose:1": {
+            "contentHash": "f07568f48361",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "19b26c5f314f",
+            "anchorHash": "4bc0cdaa9742"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "peer-term": {
+        "contentHash": "f8e772465499",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "peer-definition": {
+        "contentHash": "412cf0e68d10",
+        "anchorHash": "e3b0c44298fc"
+      },
       "peer-to-peer-network-term": {
         "contentHash": "cf388a6aafdc",
         "anchorHash": "e3b0c44298fc"
@@ -1183,6 +2181,41 @@
       },
       "permissionless-definition": {
         "contentHash": "560179ef84f0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "plasma-term": {
+        "contentHash": "fad9c96b8764",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "plasma-definition": {
+        "contentHash": "e639929af7e8",
+        "anchorHash": "4e240fd2c20c",
+        "children": {
+          "prose:1": {
+            "contentHash": "cee7b28ea069",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "4561673b4e70",
+            "anchorHash": "97bc81f22a18"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "private-chain-term": {
+        "contentHash": "d8c2f7d114c2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "private-chain-definition": {
+        "contentHash": "0d1fde73be80",
         "anchorHash": "e3b0c44298fc"
       },
       "private-key-term": {
@@ -1252,6 +2285,14 @@
         "contentHash": "0755d2aa96bf",
         "anchorHash": "e3b0c44298fc"
       },
+      "proto-danksharding-term": {
+        "contentHash": "b79a668ee69a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "proto-danksharding-definition": {
+        "contentHash": "7186fa7c2525",
+        "anchorHash": "e3b0c44298fc"
+      },
       "public-goods-term": {
         "contentHash": "0d95d0a891c4",
         "anchorHash": "e3b0c44298fc"
@@ -1276,6 +2317,41 @@
         "contentHash": "7c8fc57639e5",
         "anchorHash": "e3b0c44298fc"
       },
+      "re-entrancy-attack-term": {
+        "contentHash": "f702174ed44b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "re-entrancy-attack-definition": {
+        "contentHash": "3e0841e8ac18",
+        "anchorHash": "b0b0bfecda96",
+        "children": {
+          "prose:1": {
+            "contentHash": "074944c4d412",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "3088b48d6fcd",
+            "anchorHash": "4646dfe55dfe"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "receipt-term": {
+        "contentHash": "dad5a9692313",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "receipt-definition": {
+        "contentHash": "13684132bee4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "recovery-phrase-term": {
         "contentHash": "b365b830137c",
         "anchorHash": "e3b0c44298fc"
@@ -1283,6 +2359,60 @@
       "recovery-phrase-definition": {
         "contentHash": "3f176269c1b7",
         "anchorHash": "e3b0c44298fc"
+      },
+      "reward-term": {
+        "contentHash": "55ac8cbae095",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "reward-definition": {
+        "contentHash": "3ed6a216a45d",
+        "anchorHash": "9b306a015fc3",
+        "children": {
+          "prose:1": {
+            "contentHash": "61db92755b0e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "44c4064f5439",
+            "anchorHash": "f9f220dac03e"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "rlp-term": {
+        "contentHash": "7adfe5856db8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "rlp-definition": {
+        "contentHash": "f5c6d6f2f6b4",
+        "anchorHash": "0024a467a14e",
+        "children": {
+          "prose:1": {
+            "contentHash": "83f6e49f15d8",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "4cb4b8da274a",
+            "anchorHash": "74828d7ec1de"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
       },
       "rollups-term": {
         "contentHash": "09ff9fac1a18",
@@ -1367,6 +2497,124 @@
         "contentHash": "fc7b1b6683f5",
         "anchorHash": "e3b0c44298fc"
       },
+      "serialization-term": {
+        "contentHash": "ae017bb2f2c8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "serialization-definition": {
+        "contentHash": "23fcf86e1a77",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sha-term": {
+        "contentHash": "6190ec5ceffc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sha-definition": {
+        "contentHash": "cc44d40d1c97",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shard-term": {
+        "contentHash": "9e24b457d85f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shard-definition": {
+        "contentHash": "07283478a198",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shielded-pool-term": {
+        "contentHash": "14770122ef58",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "shielded-pool-definition": {
+        "contentHash": "16efc34194a4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sidechain-term": {
+        "contentHash": "b8ddff9a59c3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sidechain-definition": {
+        "contentHash": "0d7f4c850cf2",
+        "anchorHash": "856d7aae3f48",
+        "children": {
+          "prose:1": {
+            "contentHash": "8ab76aaec501",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "1cada42eee2b",
+            "anchorHash": "aac83830db1e"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "signing-term": {
+        "contentHash": "4f75100c085a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "signing-definition": {
+        "contentHash": "39ef301cfff2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "singleton-term": {
+        "contentHash": "a15ece678377",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "singleton-definition": {
+        "contentHash": "dd987d3528aa",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slasher-term": {
+        "contentHash": "07a5006cb6a1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slasher-definition": {
+        "contentHash": "d9286d67beb3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slippage-term": {
+        "contentHash": "d601a6ac7498",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slippage-definition": {
+        "contentHash": "1db266a68c67",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slot-term": {
+        "contentHash": "79689782061d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "slot-definition": {
+        "contentHash": "9d8f8be16ea4",
+        "anchorHash": "b63343e0f6a8",
+        "children": {
+          "prose:1": {
+            "contentHash": "aafd89dee87f",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "266101847105",
+            "anchorHash": "b49d9d6ec8ee"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
       "smart-contract-term": {
         "contentHash": "f5674ec173cb",
         "anchorHash": "e3b0c44298fc"
@@ -1393,6 +2641,76 @@
           "html-tag:0",
           "prose:2"
         ]
+      },
+      "snark-term": {
+        "contentHash": "06531ba39fa4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "snark-definition": {
+        "contentHash": "3943eaaad351",
+        "anchorHash": "69d4e8fb6e76",
+        "children": {
+          "prose:1": {
+            "contentHash": "eb3c663ca2b3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "b48c9441859c",
+            "anchorHash": "d8021cbf908b"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "soft-fork-term": {
+        "contentHash": "070aa60463f3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "soft-fork-definition": {
+        "contentHash": "545eff3d73f8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "solidity-term": {
+        "contentHash": "7ead9d0680ad",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "solidity-definition": {
+        "contentHash": "c4eaa8b87618",
+        "anchorHash": "5cf27bb9573e",
+        "children": {
+          "prose:1": {
+            "contentHash": "5d2513ba7238",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "c6a54f4fd53d",
+            "anchorHash": "2d1181c06c2d"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "solidity-inline-assembly-term": {
+        "contentHash": "7431212b9a53",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "solidity-inline-assembly-definition": {
+        "contentHash": "5918f79356b9",
+        "anchorHash": "e3b0c44298fc"
       },
       "stablecoin-term": {
         "contentHash": "de78043d1b09",
@@ -1545,6 +2863,33 @@
           "prose:4"
         ]
       },
+      "stark-term": {
+        "contentHash": "eb862054cdd4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "stark-definition": {
+        "contentHash": "fe3e4352a019",
+        "anchorHash": "69d4e8fb6e76",
+        "children": {
+          "prose:1": {
+            "contentHash": "fbef4c4be266",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "b48c9441859c",
+            "anchorHash": "d8021cbf908b"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
       "state-term": {
         "contentHash": "a3b50c476732",
         "anchorHash": "e3b0c44298fc"
@@ -1553,12 +2898,79 @@
         "contentHash": "c4d7a7f3b04d",
         "anchorHash": "e3b0c44298fc"
       },
+      "state-channels-term": {
+        "contentHash": "b2a82f5c41a3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "state-channels-definition": {
+        "contentHash": "2fee32b4ea35",
+        "anchorHash": "b633bbd8e76d",
+        "children": {
+          "prose:1": {
+            "contentHash": "1cfcaff32b6a",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "480fa5420f9e",
+            "anchorHash": "2bc5d696c6f6"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "stealth-address-term": {
+        "contentHash": "cdd83c28e867",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "stealth-address-definition": {
+        "contentHash": "130d146b2be6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "supermajority-term": {
+        "contentHash": "71b84afbbab8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "supermajority-definition": {
+        "contentHash": "41e7c893f39e",
+        "anchorHash": "e3b0c44298fc"
+      },
       "sybil-attack-term": {
         "contentHash": "b4aa50b9707f",
         "anchorHash": "e3b0c44298fc"
       },
       "sybil-attack-definition": {
         "contentHash": "d2a603de83b0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sync-committee-term": {
+        "contentHash": "cd57c7c7baf9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "sync-committee-definition": {
+        "contentHash": "0bf711745a02",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "syncing-term": {
+        "contentHash": "5c8b9e1ce0a2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "syncing-definition": {
+        "contentHash": "b3ba86f444fa",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "szabo-term": {
+        "contentHash": "18665f7d5796",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "szabo-definition": {
+        "contentHash": "f7a5408890b8",
         "anchorHash": "e3b0c44298fc"
       },
       "terminal-total-difficulty-term": {
@@ -1576,6 +2988,57 @@
           "html-tag:0": {
             "contentHash": "769e0b8515e3",
             "anchorHash": "bc37315e1cad"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "testnet-term": {
+        "contentHash": "0493c829e490",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "testnet-definition": {
+        "contentHash": "6ee522c994f5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "token-term": {
+        "contentHash": "d2089be67295",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "token-definition": {
+        "contentHash": "490f46966761",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "token-factory-term": {
+        "contentHash": "02862416d3d5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "token-factory-definition": {
+        "contentHash": "9f4323ea95ad",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "transaction-term": {
+        "contentHash": "eec26ddd9a40",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "transaction-definition": {
+        "contentHash": "e6fac7e10236",
+        "anchorHash": "6c76810ba9d4",
+        "children": {
+          "prose:1": {
+            "contentHash": "d1b05c495d35",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "702dc99b9323",
+            "anchorHash": "5bdb0d7d0960"
           },
           "prose:2": {
             "contentHash": "cdb4ee2aea69",
@@ -1663,6 +3126,22 @@
         "contentHash": "8cc9eed69b1b",
         "anchorHash": "e3b0c44298fc"
       },
+      "trustlessness-term": {
+        "contentHash": "3e9654c95f82",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "trustlessness-definition": {
+        "contentHash": "177ec6592988",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "turing-complete-term": {
+        "contentHash": "b07e47303a3e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "turing-complete-definition": {
+        "contentHash": "d5674eca9fc5",
+        "anchorHash": "e3b0c44298fc"
+      },
       "validator-term": {
         "contentHash": "0b0a0967f8b9",
         "anchorHash": "e3b0c44298fc"
@@ -1720,6 +3199,14 @@
           "prose:8"
         ]
       },
+      "validator-lifecycle-term": {
+        "contentHash": "89140ece4735",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "validator-lifecycle-definition": {
+        "contentHash": "92eb297b7734",
+        "anchorHash": "e3b0c44298fc"
+      },
       "validity-proof-term": {
         "contentHash": "e233329a7072",
         "anchorHash": "e3b0c44298fc"
@@ -1775,6 +3262,60 @@
           "prose:7",
           "html-tag:3",
           "prose:8"
+        ]
+      },
+      "validium-term": {
+        "contentHash": "cc38c4d4fa24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "validium-definition": {
+        "contentHash": "4578fe1eecee",
+        "anchorHash": "1a50a7b00379",
+        "children": {
+          "prose:1": {
+            "contentHash": "f408a7caf1b6",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "0ddba1a9290b",
+            "anchorHash": "6ec04813697e"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "vyper-term": {
+        "contentHash": "f33ac7f36711",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "vyper-definition": {
+        "contentHash": "d5060faa0257",
+        "anchorHash": "9975c620d1c1",
+        "children": {
+          "prose:1": {
+            "contentHash": "ae36cb1227be",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "38a564c746bc",
+            "anchorHash": "b425b3af76ab"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
         ]
       },
       "wallet-term": {
@@ -1853,6 +3394,41 @@
           }
         }
       },
+      "wrapped-token-term": {
+        "contentHash": "400594d49ca0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "wrapped-token-definition": {
+        "contentHash": "c67b599212d6",
+        "anchorHash": "6fd707af1e87",
+        "children": {
+          "prose:1": {
+            "contentHash": "f65aeacbda63",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "bbba3b7bba26",
+            "anchorHash": "d50236154236"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "zero-address-term": {
+        "contentHash": "93f04de82405",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zero-address-definition": {
+        "contentHash": "a81a65ef0e0d",
+        "anchorHash": "e3b0c44298fc"
+      },
       "zk-proof-term": {
         "contentHash": "a50efca7d4a3",
         "anchorHash": "e3b0c44298fc"
@@ -1863,6 +3439,33 @@
         "children": {
           "prose:1": {
             "contentHash": "46f530bd195b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "b48c9441859c",
+            "anchorHash": "d8021cbf908b"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
+      },
+      "zk-rollup-term": {
+        "contentHash": "832ea09006e6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "zk-rollup-definition": {
+        "contentHash": "f9f30f9db015",
+        "anchorHash": "69d4e8fb6e76",
+        "children": {
+          "prose:1": {
+            "contentHash": "ad4ffcfb7c01",
             "anchorHash": "e3b0c44298fc"
           },
           "html-tag:0": {
@@ -1892,46 +3495,130 @@
       "address-definition",
       "anti-sybil-term",
       "anti-sybil-definition",
+      "api-term",
+      "api-definition",
       "apr-term",
       "apr-definition",
+      "asic-term",
+      "asic-definition",
+      "assert-term",
+      "assert-definition",
       "attestation-term",
       "attestation-definition",
+      "base-fee-term",
+      "base-fee-definition",
+      "beacon-chain-term",
+      "beacon-chain-definition",
+      "big-endian-term",
+      "big-endian-definition",
       "block-term",
       "block-definition",
+      "block-builder-term",
+      "block-builder-definition",
+      "block-explorer-term",
+      "block-explorer-definition",
+      "block-header-term",
+      "block-header-definition",
+      "block-propagation-term",
+      "block-propagation-definition",
+      "block-proposer-term",
+      "block-proposer-definition",
+      "block-reward-term",
+      "block-reward-definition",
+      "block-status-term",
+      "block-status-definition",
+      "block-time-term",
+      "block-time-definition",
+      "block-validation-term",
+      "block-validation-definition",
       "blockchain-term",
       "blockchain-definition",
+      "bootnode-term",
+      "bootnode-definition",
       "bridge-term",
       "bridge-definition",
+      "bytecode-term",
+      "bytecode-definition",
+      "byzantium-fork-term",
+      "byzantium-fork-definition",
+      "casper-ffg-term",
+      "casper-ffg-definition",
+      "cfi-term",
+      "cfi-definition",
+      "checkpoint-term",
+      "checkpoint-definition",
+      "committee-term",
+      "committee-definition",
+      "compiling-term",
+      "compiling-definition",
+      "computational-infeasibility-term",
+      "computational-infeasibility-definition",
       "consensus-term",
       "consensus-definition",
       "consensus-client-term",
       "consensus-client-definition",
       "consensus-layer-term",
       "consensus-layer-definition",
+      "consensus-rules-term",
+      "consensus-rules-definition",
+      "constantinople-fork-term",
+      "constantinople-fork-definition",
+      "contract-account-term",
+      "contract-account-definition",
+      "contract-creation-transaction-term",
+      "contract-creation-transaction-definition",
       "cryptoeconomics-term",
       "cryptoeconomics-definition",
       "cryptography-term",
       "cryptography-definition",
+      "dag-term",
+      "dag-definition",
       "dao-term",
       "dao-definition",
       "dapp-term",
       "dapp-definition",
       "data-availability-term",
       "data-availability-definition",
+      "decentralization-term",
+      "decentralization-definition",
       "defi-term",
       "defi-definition",
+      "deposit-contract-term",
+      "deposit-contract-definition",
+      "desci-term",
+      "desci-definition",
       "dex-term",
       "dex-definition",
+      "difficulty-term",
+      "difficulty-definition",
       "difficulty-bomb-term",
       "difficulty-bomb-definition",
+      "digital-signatures-term",
+      "digital-signatures-definition",
+      "discovery-term",
+      "discovery-definition",
+      "distributed-hash-table-term",
+      "distributed-hash-table-definition",
+      "doge-d-term",
+      "doge-d-definition",
+      "double-spend-term",
+      "double-spend-definition",
       "ecdsa-term",
       "ecdsa-definition",
+      "eip-term",
+      "eip-definition",
+      "encryption-term",
+      "encryption-definition",
       "ens-term",
       "ens-definition",
+      "entropy-term",
+      "entropy-definition",
       "epoch-term",
       "epoch-definition",
       "eoa-term",
       "eoa-definition",
+      "equivocation-term",
+      "equivocation-definition",
       "erc-term",
       "erc-definition",
       "erc-1155-term",
@@ -1940,58 +3627,156 @@
       "erc-20-definition",
       "erc-721-term",
       "erc-721-definition",
+      "escrow-term",
+      "escrow-definition",
+      "eth1-term",
+      "eth1-definition",
+      "eth2-term",
+      "eth2-definition",
+      "ethash-term",
+      "ethash-definition",
       "ether-term",
       "ether-definition",
       "events-term",
       "events-definition",
+      "evm-term",
+      "evm-definition",
+      "evm-assembly-language-term",
+      "evm-assembly-language-definition",
       "execution-client-term",
       "execution-client-definition",
       "execution-layer-term",
       "execution-layer-definition",
+      "fallback-function-term",
+      "fallback-function-definition",
+      "faucet-term",
+      "faucet-definition",
       "finality-term",
       "finality-definition",
+      "finney-term",
+      "finney-definition",
       "fork-term",
       "fork-definition",
+      "fork-choice-algorithm-term",
+      "fork-choice-algorithm-definition",
       "fraud-proof-term",
       "fraud-proof-definition",
+      "frontier-term",
+      "frontier-definition",
       "gas-term",
       "gas-definition",
+      "gas-limit-term",
+      "gas-limit-definition",
+      "gas-price-term",
+      "gas-price-definition",
       "genesis-block-term",
       "genesis-block-definition",
+      "geth-term",
+      "geth-definition",
       "gwei-term",
       "gwei-definition",
+      "hard-fork-term",
+      "hard-fork-definition",
       "hash-term",
       "hash-definition",
+      "hash-rate-term",
+      "hash-rate-definition",
       "holographic-consensus-term",
       "holographic-consensus-definition",
+      "homestead-term",
+      "homestead-definition",
+      "ide-term",
+      "ide-definition",
+      "immutable-deployed-code-problem-term",
+      "immutable-deployed-code-problem-definition",
       "index-term",
       "index-definition",
+      "internal-transaction-term",
+      "internal-transaction-definition",
+      "issuance-term",
+      "issuance-definition",
+      "kdf-term",
+      "kdf-definition",
+      "keccak-256-term",
+      "keccak-256-definition",
       "key-term",
       "key-definition",
+      "keystore-term",
+      "keystore-definition",
+      "kyc-term",
+      "kyc-definition",
+      "layer-1-term",
+      "layer-1-definition",
       "layer-2-term",
       "layer-2-definition",
+      "library-term",
+      "library-definition",
+      "light-client-term",
+      "light-client-definition",
+      "liquid-staking-tokens-term",
+      "liquid-staking-tokens-definition",
+      "liquidity-term",
+      "liquidity-definition",
       "liquidity-tokens-term",
       "liquidity-tokens-definition",
+      "lmd-ghost-term",
+      "lmd-ghost-definition",
       "mainnet-term",
       "mainnet-definition",
+      "max-fee-per-gas-term",
+      "max-fee-per-gas-definition",
+      "mempool-term",
+      "mempool-definition",
+      "merkle-patricia-tree-term",
+      "merkle-patricia-tree-definition",
+      "merkle-root-term",
+      "merkle-root-definition",
+      "message-term",
+      "message-definition",
+      "message-call-term",
+      "message-call-definition",
       "mev-term",
       "mev-definition",
+      "miner-term",
+      "miner-definition",
+      "mining-term",
+      "mining-definition",
+      "mint-term",
+      "mint-definition",
       "multisig-term",
       "multisig-definition",
+      "network-term",
+      "network-definition",
+      "network-hashrate-term",
+      "network-hashrate-definition",
       "nft-term",
       "nft-definition",
       "node-term",
       "node-definition",
+      "nonce-term",
+      "nonce-definition",
+      "offchain-term",
+      "offchain-definition",
       "ommer-term",
       "ommer-definition",
       "onchain-term",
       "onchain-definition",
       "optimistic-rollup-term",
       "optimistic-rollup-definition",
+      "oracle-term",
+      "oracle-definition",
+      "p2p-trading-term",
+      "p2p-trading-definition",
+      "peer-term",
+      "peer-definition",
       "peer-to-peer-network-term",
       "peer-to-peer-network-definition",
       "permissionless-term",
       "permissionless-definition",
+      "plasma-term",
+      "plasma-definition",
+      "private-chain-term",
+      "private-chain-definition",
       "private-key-term",
       "private-key-definition",
       "poap-term",
@@ -2000,42 +3785,112 @@
       "pos-definition",
       "pow-term",
       "pow-definition",
+      "proto-danksharding-term",
+      "proto-danksharding-definition",
       "public-goods-term",
       "public-goods-definition",
       "public-key-term",
       "public-key-definition",
       "quadratic-voting-term",
       "quadratic-voting-definition",
+      "re-entrancy-attack-term",
+      "re-entrancy-attack-definition",
+      "receipt-term",
+      "receipt-definition",
       "recovery-phrase-term",
       "recovery-phrase-definition",
+      "reward-term",
+      "reward-definition",
+      "rlp-term",
+      "rlp-definition",
       "rollups-term",
       "rollups-definition",
       "rpc-term",
       "rpc-definition",
       "sequencer-term",
       "sequencer-definition",
+      "serialization-term",
+      "serialization-definition",
+      "sha-term",
+      "sha-definition",
+      "shard-term",
+      "shard-definition",
+      "shielded-pool-term",
+      "shielded-pool-definition",
+      "sidechain-term",
+      "sidechain-definition",
+      "signing-term",
+      "signing-definition",
+      "singleton-term",
+      "singleton-definition",
+      "slasher-term",
+      "slasher-definition",
+      "slippage-term",
+      "slippage-definition",
+      "slot-term",
+      "slot-definition",
       "smart-contract-term",
       "smart-contract-definition",
+      "snark-term",
+      "snark-definition",
+      "soft-fork-term",
+      "soft-fork-definition",
+      "solidity-term",
+      "solidity-definition",
+      "solidity-inline-assembly-term",
+      "solidity-inline-assembly-definition",
       "stablecoin-term",
       "stablecoin-definition",
       "staking-term",
       "staking-definition",
       "staking-pool-term",
       "staking-pool-definition",
+      "stark-term",
+      "stark-definition",
       "state-term",
       "state-definition",
+      "state-channels-term",
+      "state-channels-definition",
+      "stealth-address-term",
+      "stealth-address-definition",
+      "supermajority-term",
+      "supermajority-definition",
       "sybil-attack-term",
       "sybil-attack-definition",
+      "sync-committee-term",
+      "sync-committee-definition",
+      "syncing-term",
+      "syncing-definition",
+      "szabo-term",
+      "szabo-definition",
       "terminal-total-difficulty-term",
       "terminal-total-difficulty-definition",
+      "testnet-term",
+      "testnet-definition",
+      "token-term",
+      "token-definition",
+      "token-factory-term",
+      "token-factory-definition",
+      "transaction-term",
+      "transaction-definition",
       "transaction-fee-term",
       "transaction-fee-definition",
       "trust-assumptions-term",
       "trust-assumptions-definition",
+      "trustlessness-term",
+      "trustlessness-definition",
+      "turing-complete-term",
+      "turing-complete-definition",
       "validator-term",
       "validator-definition",
+      "validator-lifecycle-term",
+      "validator-lifecycle-definition",
       "validity-proof-term",
       "validity-proof-definition",
+      "validium-term",
+      "validium-definition",
+      "vyper-term",
+      "vyper-definition",
       "wallet-term",
       "wallet-definition",
       "web2-term",
@@ -2044,9 +3899,15 @@
       "web3-definition",
       "wei-term",
       "wei-definition",
+      "wrapped-token-term",
+      "wrapped-token-definition",
+      "zero-address-term",
+      "zero-address-definition",
       "zk-proof-term",
-      "zk-proof-definition"
+      "zk-proof-definition",
+      "zk-rollup-term",
+      "zk-rollup-definition"
     ]
   },
-  "sourceCommitSha": "b4cc44352022b9220b8ea8c01a595ecb84789aeb"
+  "sourceCommitSha": "af96cce8c19e7d6b82291cae9a0d9a10da37b356"
 }

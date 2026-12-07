@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-mint-an-nft/index.md",
   "generatedAt": "2026-10-26T17:19:15.948Z",
-  "rootHash": "568b240d1510",
+  "rootHash": "1f2184b3f619",
   "tree": {
-    "contentHash": "b57eee15002f",
-    "anchorHash": "3212f6b2fe34",
+    "contentHash": "7555dc5494c4",
+    "anchorHash": "e8509101deb0",
     "children": {
       "frontmatter:title": {
         "contentHash": "3e7f957f7b3c",
@@ -52,8 +52,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "dc5e0eee90da"
+        "contentHash": "dc5e0eee90da",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

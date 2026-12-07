@@ -53,6 +53,9 @@ next-env.d.ts
 # route handler stays tracked -- mirrors /sitemap*.xml above)
 /robots.txt
 
+# Agent-facing markdown, written before each build (pnpm agent-md)
+/public/agent-md/
+
 # Local Netlify folder
 .netlify
 
@@ -83,3 +86,7 @@ storybook-static-pages
 
 # Claude Code worktrees
 .claude/worktrees/
+
+# Mastery check answer key in plain text: committed only encrypted, see
+# LEARNER_EXAM_KEY_SECRET in .env.example
+.learner-exam-key.json

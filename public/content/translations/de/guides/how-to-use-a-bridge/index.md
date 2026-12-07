@@ -27,19 +27,19 @@ Einige beliebte Layer 2 sind:
 
 Stellen Sie sicher, dass Ihre Wallet mit dem Ethereum Mainnet-Netzwerk verbunden ist. Wenn dies nicht der Fall ist, wird die Website Sie automatisch auffordern, das Netzwerk zu wechseln.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Gängige Benutzeroberfläche zum Überbrücken von Token](./bridge1.png)
 
 ## 4. Geben Sie den Betrag an und übertragen Sie das Guthaben {#4-specify-the-amount-and-move-the-funds}
 
 Überprüfen Sie den Betrag, den Sie im Gegenzug auf dem Layer-2-Netzwerk erhalten, sowie die Gebühren, um unangenehme Überraschungen zu vermeiden.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Gängige Benutzeroberfläche zum Überbrücken von Token](./bridge2.png)
 
 ## 5. Bestätigen Sie die Transaktion in Ihrer Wallet {#5-confirm-the-transaction-in-your-wallet}
 
 Sie müssen eine Gebühr (genannt [Gas](/glossary/#gas)) in Form von ETH für die Verarbeitung der Transaktion bezahlen.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Gängige Benutzeroberfläche zum Überbrücken von Token](./bridge3.png)
 
 ## 6. Warten Sie, bis Ihr Guthaben übertragen wurde {#6-wait-for-your-funds-to-be-moved}
 

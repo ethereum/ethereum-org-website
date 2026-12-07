@@ -1,7 +1,7 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: "Erfahre mehr über das Fusaka-Protokoll-Upgrade"
+description: "Fusaka ging am 3. Dezember 2025 live. Erfahre, was dieses Ethereum-Upgrade geändert hat, einschließlich PeerDAS, das Blobs für günstigere Layer 2 (L2)-Transaktionen skaliert."
 lang: de
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -53,7 +53,7 @@ Blob-Parameter-Only-Forks können von Clients festgelegt werden, ähnlich wie an
 
 Als Blobs im Dencun-Upgrade erstmals zum Netzwerk hinzugefügt wurden, lag das Ziel bei 3. Dies wurde in Pectra auf 6 erhöht und kann nach Fusaka nun unabhängig von diesen großen Netzwerk-Upgrades in einem nachhaltigen Tempo erhöht werden.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Diagramm, das die durchschnittliche Blob-Anzahl pro Block und die mit Upgrades steigenden Ziele zeigt](./average-blob-count-per-block.webp)
 
 Grafikquelle: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

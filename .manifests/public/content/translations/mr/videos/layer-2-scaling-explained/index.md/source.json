@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/layer-2-scaling-explained/index.md",
   "generatedAt": "2026-09-30T18:42:11.722Z",
-  "rootHash": "08910a22bccc",
+  "rootHash": "cfa6f3b77e59",
   "tree": {
-    "contentHash": "fea27ec485b5",
-    "anchorHash": "72c7c9e128ee",
+    "contentHash": "783a47a54c7a",
+    "anchorHash": "19f693f820e8",
     "children": {
       "frontmatter:title": {
         "contentHash": "97a7116ee2dd",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "9e3dab949520"
+        "contentHash": "9e3dab949520",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "237e81722940",

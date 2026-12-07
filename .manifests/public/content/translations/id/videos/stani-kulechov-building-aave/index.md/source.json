@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/stani-kulechov-building-aave/index.md",
   "generatedAt": "2026-09-30T19:18:01.644Z",
-  "rootHash": "3a8877feb23b",
+  "rootHash": "29ea313a5bd9",
   "tree": {
-    "contentHash": "230726c50d50",
-    "anchorHash": "d4db5db37ba9",
+    "contentHash": "dfacb3c0d02d",
+    "anchorHash": "d1ad01772197",
     "children": {
       "frontmatter:title": {
         "contentHash": "efbd290e1362",
@@ -62,8 +62,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "44894eb346cb"
+        "contentHash": "44894eb346cb",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "0e864c704aad",

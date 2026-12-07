@@ -29,7 +29,7 @@ Mikataba mahiri ya Ethereum ni kama API za umma, kwa hivyo mtu yeyote anaweza ku
 
 ### Mzunguko mfupi wa usanidi {#shorter-development-cycle}
 
-Utangamano hupunguza kazi ambayo wasanidi wanapaswa kufanya wakati wa kuunda [programu tumizi zilizogatuliwa (dapps)](/apps/#what-are-dapps). [Kama Naval Ravikant anavyosema:](https://twitter.com/naval/status/1444366754650656770) "Chanzo wazi kinamaanisha kila tatizo linapaswa kutatuliwa mara moja tu."
+Utangamano hupunguza kazi ambayo wasanidi wanapaswa kufanya wakati wa kuunda [programu tumizi zilizogatuliwa (dapps)](/what-are-apps/). [Kama Naval Ravikant anavyosema:](https://twitter.com/naval/status/1444366754650656770) "Chanzo wazi kinamaanisha kila tatizo linapaswa kutatuliwa mara moja tu."
 
 Ikiwa kuna mkataba mahiri unaotatua tatizo moja, wasanidi wengine wanaweza kuutumia tena, kwa hivyo hawahitaji kutatua tatizo lile lile. Kwa njia hii, wasanidi wanaweza kuchukua maktaba za programu zilizopo na kuongeza utendaji wa ziada ili kuunda dapps mpya.
 
@@ -62,10 +62,6 @@ Kujenga mifumo maalum ya utawala kwa ajili ya [DAO](/dao/) kunaweza kuwa ghali n
 ### Usimamizi wa utambulisho {#identity-management}
 
 Badala ya kujenga mfumo maalum wa uthibitishaji au kutegemea watoa huduma waliowekwa kati, unaweza kuunganisha zana za utambulisho uliogatuliwa (DID) ili kusimamia uthibitishaji kwa watumiaji. Mfano ni [SpruceID](https://www.spruceid.com/), zana ya chanzo wazi ambayo inatoa utendaji wa "Ingia na Ethereum" unaoruhusu watumiaji kuthibitisha utambulisho wao kwa kutumia mkoba wa Ethereum.
-
-## Mafunzo yanayohusiana {#related-tutorials}
-
-- [Anzisha usanidi wako wa mbele wa dapp ukitumia create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Muhtasari wa jinsi ya kutumia create-eth-app kuunda programu zilizo na mikataba mahiri maarufu kwa chaguomsingi._
 
 ## Usomaji zaidi {#further-reading}
 

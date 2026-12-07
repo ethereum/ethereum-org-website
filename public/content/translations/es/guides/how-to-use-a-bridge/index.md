@@ -27,19 +27,19 @@ Algunas capas 2 populares son:
 
 Asegúrate de que tu billetera esté conectada a la red principal de Ethereum. Si no lo está, el sitio web te pedirá automáticamente que cambies de red.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Interfaz común para transferir tokens mediante un puente](./bridge1.png)
 
 ## 4. Especifica la cantidad y mueve los fondos {#4-specify-the-amount-and-move-the-funds}
 
 Revisa la cantidad que obtendrás a cambio en la red de capa 2 y las tarifas para evitar sorpresas desagradables.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Interfaz común para transferir tokens mediante un puente](./bridge2.png)
 
 ## 5. Confirma la transacción en tu billetera {#5-confirm-the-transaction-in-your-wallet}
 
 Tendrás que pagar una tarifa (llamada [gas](/glossary/#gas)) en forma de ETH para procesar la transacción.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Interfaz común para transferir tokens mediante un puente](./bridge3.png)
 
 ## 6. Espera a que se muevan tus fondos {#6-wait-for-your-funds-to-be-moved}
 

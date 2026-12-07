@@ -54,7 +54,7 @@ Właściwość agregacji, która sprawia, że BLS jest wydajny (łączenie setek
 
 ### 2. Dostępność danych: Zobowiązania KZG {#data-availability-kzg}
 
-**Co to robi**: Zobowiązania wielomianowe KZG zapewniają, że dane (w szczególności dane [blobów](/glossary/#blob) z rollupów) są dostępne w sieci bez konieczności pobierania ich w całości przez każdy węzeł.
+**Co to robi**: Zobowiązania wielomianowe KZG zapewniają, że dane (w szczególności dane [blobów](/glossary/#proto-danksharding) z rollupów) są dostępne w sieci bez konieczności pobierania ich w całości przez każdy węzeł.
 
 **Dlaczego jest to podatne na ataki**: Zobowiązania KZG opierają się na parowaniach krzywych eliptycznych, tej samej strukturze matematycznej, którą mogą zaatakować komputery kwantowe.
 

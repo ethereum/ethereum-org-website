@@ -27,19 +27,19 @@ lang: ur
 
 یقینی بنائیں کہ آپ کا والیٹ ایتھیریم مین نیٹ نیٹ ورک سے جڑا ہوا ہے۔ اگر ایسا نہیں ہے، تو ویب سائٹ خود بخود آپ کو نیٹ ورکس تبدیل کرنے کا کہے گی۔
 
-![Common interface for bridging tokens](./bridge1.png)
+![ٹوکنز کو پل کرنے کے لیے عام انٹرفیس](./bridge1.png)
 
 ## 4. رقم بتائیں اور فنڈز منتقل کریں {#4-specify-the-amount-and-move-the-funds}
 
 ناخوشگوار حیرت سے بچنے کے لیے اس رقم کا جائزہ لیں جو آپ کو لیئر ۲ (<span dir="ltr">l2</span>) نیٹ ورک پر بدلے میں ملے گی اور فیس چیک کریں۔
 
-![Common interface for bridging tokens](./bridge2.png)
+![ٹوکنز کو پل کرنے کے لیے عام انٹرفیس](./bridge2.png)
 
 ## 5. اپنے والیٹ میں ٹرانزیکشن کی تصدیق کریں {#5-confirm-the-transaction-in-your-wallet}
 
 آپ کو ٹرانزیکشن پروسیس کرنے کے لیے <span dir="ltr">ETH</span> کی صورت میں ایک فیس (جسے [گیس](/glossary/#gas) کہا جاتا ہے) ادا کرنی ہوگی۔
 
-![Common interface for bridging tokens](./bridge3.png)
+![ٹوکنز کو پل کرنے کے لیے عام انٹرفیس](./bridge3.png)
 
 ## 6. اپنے فنڈز منتقل ہونے کا انتظار کریں {#6-wait-for-your-funds-to-be-moved}
 

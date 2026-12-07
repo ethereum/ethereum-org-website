@@ -1,5 +1,83 @@
 # German (de) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- No critical issues.
+
+**Open (warnings):**
+
+- `Szabo` -> `szabo` lowercase; `(proposed)` glosses; terms differ from glossary.json (`Byzantium-Fork` vs `Byzanz-Fork`).
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 56 md (mostly alt-only or incremental) + 35 JSON (6 changed keys); scripted sweeps over all files, no `page-courses.json` for de in this PR.
+
+**Fixed:** `prediction-markets` frontmatter `description` was English verbatim.
+
+**Open:** the new EIP-7702 guide uses `Sie` (matches 4 of 5 sibling guides) while `guides/index` and `how-to-use-a-wallet` use `du`; pre-existing du/Sie split, not normalized.
+
+## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 7.6/10
+Scope: `page-courses.json` (4,668 keys, first translation) + 17 tutorials (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
+
+**Fixed in this branch (8 critical):** LLM glossary-note annotations leaked into code comments: `secret-state` lines 450, 452, 480; `short-abi` 169, 170, 252, 253, 255, 273, 315; `token-integration-checklist` 36 (restored from English/dev). `short-abi:80` `(EOA)` added to a spelled-out English phrase. Courses: 14 values kept English decimals (`0.2`, `0.00042`, `0.0005`) while the rest of the file uses `0,2`; set to comma.
+
+**Open (native call needed):**
+
+- **du/Sie split inside `page-courses.json` (about 1,000 informal-only values vs about 610 formal-only).** By course: blockchains, scams, upgrades are all `Sie`; everyday, nfts, wallets, tokens, sending, rollups are `du`; smart-accounts, smart-contracts, gas, layer-2, trading-and-lending, eth mix both inside one course. The UI JSON elsewhere in de is `du`. Needs a pipeline re-run with a fixed register for the courses namespace (or a scripted `Sie` -> `du` pass), not hand edits.
+- `Seed-Phrase` (18) vs `Wiederherstellungsphrase` (54) for English "recovery phrase"; the intro defines `Seed-Phrase` in bold and the rest uses the other term. `Layer 2-Netzwerke` (63) vs glossary compound `Layer-2-Netzwerke`. `geslasht`. `ETH` gender (`dein ETH` / `deine ETH`).
+- Tutorials switch between `Sie` (prose) and `du` imperatives (code comments) inside one file (uniswap-v2, erc20-annotated); table cell `Aufrufdaten` next to `Memory`/`Storage`.
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX/solhint directives, anchors and link counts.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 9.1/10
+Scope: 15 markdown files, changed lines; 7 diffs read in full (nodes-and-clients, ethash, patricia-merkle-trie, ssz, frameworks, transactions, verkle-trees), sweeps over all 15.
+
+**Fixed in this branch (5 critical):** `what-is-ether/supply` full re-translation switched to informal `du` (4 sites: `Du kannst`, `was du ... musst`, `sieh dir`, `Tauche`/`erkunde`) where dev and the rest of the de tree use `Sie`; normalised to `Sie`. `roadmap/statelessness` `Dezentrale autonome Organisation (DAO)` -> `DAO` (English bare; dev had bare `DAO`).
+
+**Open:** `(PBS)` appended to `Proposer-Builder-Trennung` (3 sites, English has no `(PBS)`); transactions `Gas ist ein Bezug auf die Berechnung` (literal "a reference to"; dev had `Mass fuer`); Veramo `ueberpruefbare Anmeldeinformationen` vs glossary-style `Nachweise`; glossary page last line keeps `du` (`Erfahre mehr ...`, unchanged from dev).
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX and directive comments.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 9.0/10
+Scope: 91 changed files (71 markdown, 20 JSON incl. `page-developers-tools-descriptions.json` +~200 `tool-*` keys), changed lines only; all markdown diffs read, ~60 JSON keys sampled. Brand 10 | Technical 9 | Semantic 9 | Consistency 8.5 | Tone 8.5.
+
+**Fixed in this branch (4 critical):**
+
+- `roadmap/security/index.md:78` EOA `extern verwalteten Konten` -> `externen Konten` (ETHGlossary `Externes Konto (EOA)`; the pre-PR line matched)
+- `developers/tutorials/secure-development-workflow/index.md:39` `Python-Programmierschnittstelle (API)` -> `Python-API` (added expansion of a bare English API, #80/#112)
+- `page-developers-tools-descriptions.json` `tool-l2beat-description` `Layer 2-Netzwerken` -> `Layer-2-Netzwerken` (compound hyphenation)
+- `page-get-eth.json` `page-get-eth-p2p-trusted-desc` `Einigt euch ..., teile deine` (plural/singular imperative mix) -> `Einige dich mit der Person auf einen Preis, teile deine`
+
+**Open (native call needed):**
+
+- Meta `description` register: `dao`, `real-world-assets` (du) vs Sie bodies; `bridges`/`defi`/`desci`/`decentralized-identity` (Sie) fine. Pipeline wrote each description in a register picked independently of the body.
+- `tool-mev-boost-description` / `tool-mev-boost-relay-flashbots-description` add `(PBS)` where English has none; `tool-tenderly-cli-description` `Continuous-Integration-Job`; `contributing/index.md:44` `Layer 2 (L2)` (pre-existing form, English is bare `layer 2`).
+- `logging-events-smart-contracts:27` link text `Deinen ersten Smart Contract bereitstellen` (capital Deinen, not the Sie/du of the file's own link title).
+- `roadmap/scaling` new zkEVM paragraph `Beweiser` (glossary) vs `Prover` 10 lines above in the same file; `Tests auf Testnets` vs `Testnetz` elsewhere; `Schatzkammer-Operationen` (Fireblocks, corporate treasury sense; glossary form but DAO-sense).
+- Code comments in `smart-contracts/anatomy` flip from `Sie` to impersonal `man`/imperative `beachte` in one comment (`// beachte, dass ...`) inside a Sie document.
+
+**Notes:**
+
+- Tools descriptions: `Ersteller` for builders is glossary-conformant (ETHGlossary `builder`); keep despite the `Creator` collision from #18942.
+- Sweeps clean: U+3002, U+2060, ZWSP/BOM, foreign scripts, untranslated English sentences in changed lines.
+
+## PR #19962 (intl/pending-dev) -- 2026-11-26 -- Score 9.4/10
+Scope: `component-diagrams.json`, 257 changed keys (Merkle proof, optimistic rollup, base fee, Gasper finality, ZK-rollup diagrams), changed lines only.
+
+Fixed: none needed. Open: `Zustands-Wurzel` (optimistic) vs `Zustandswurzel` (zk) in the same file; the closed form is correct and dominant on dev.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.2/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+0 critical. Open: ABI/API/MEV over-expansion (#80), Offchain/offchain casing, Basis-Gasgebuehr vs Grundgebuehr, geburnt, tag Daten und Analytik vs Analysen.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 7.8/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: gas inline code, Attestierung, Prioritaetsgebuehr. Open: du/Sie split across the diagram namespace (needs one policy), head Spitze/Kopf/Head, Aufnahme vs Einbindung, hyphenation of compounds.
+
 ## PR #18942 (intl/pending-dev) -- 2026-08-05 -- Score 9.2/10
 Scope: accounts `CREATE2` + `page-app-descriptions`/`page-apps`/`page-developers-tools-descriptions`/`page-values`.
 
@@ -166,3 +244,27 @@ Scope: 6 repaired developer tutorials (hello-world, mint/view/write NFT series, 
 **Notes:**
 
 - Warnings: du-imperatives in new code comments inside Sie documents; viem/Viem casing differs between files.
+
+## PR #19803 (intl/pending-dev) -- 2026-11-16 -- Score 9.6/10
+Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-client-local-eth-testnet, how-to-use-echidna-to-test-smart-contracts), changed lines only. creating-a-wagmi-ui-for-your-contract was quarantined at the gate in all 24 locales (known-patterns #97). Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- None needed
+
+**Open / notes:**
+
+- echidna: glossary `rückgängig machen` for revert reads as overflows/contracts being "undone" (L340, L422; L415 unchanged); the glossary note allows `Revert` -- native call (known-patterns #96)
+- ABI/EVM spelled out where English leaves them bare (#80, prose -> warning)
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 9.0/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+
+**Open / notes:**
+
+- `tip` rendered with the glossary term would repeat the priority fee; left as is.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

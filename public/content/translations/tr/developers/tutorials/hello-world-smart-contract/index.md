@@ -30,11 +30,11 @@ Bir Alchemy hesabı oluşturduktan sonra, bir uygulama oluşturarak bir API anah
 
 1.  Gezinme çubuğunda "Select an app" (Bir uygulama seç) seçeneğini belirleyip "Create new app" (Yeni uygulama oluştur) düğmesine tıklayarak Alchemy Kontrol Panelinizdeki "Create new app" sayfasına gidin.
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world uygulaması oluşturma](./hello-world-create-app.png)
 
 2. Uygulamanıza "Hello World" adını verin, kısa bir açıklama sunun ve bir kullanım senaryosu seçin, örn. "Infra & Tooling". Ardından, "Ethereum"u arayın ve ağı seçin.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world uygulama oluşturma görünümü](./create-app-view-hello-world.png)
 
 3. İlerlemek için "Next" (İleri) düğmesine, ardından "Create app" (Uygulama oluştur) düğmesine tıklayın ve işte bu kadar! Uygulamanız, kopyalanmaya hazır bir API Anahtarı ile birlikte gezinme çubuğu açılır menüsünde görünmelidir.
 
@@ -46,7 +46,7 @@ MetaMask'ı indirebilir ve [buradan](https://metamask.io/download) ücretsiz ola
 
 Sepolia'nın listelendiğini görmüyorsanız, sağ üst köşedeki menüyü açın, "Networks" (Ağlar) seçeneğini belirleyin ve ağ listesinin altındaki "Show test networks" (Test ağlarını göster) seçeneğini açın ([MetaMask'ın test ağlarını görüntüleme rehberine](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) bakın). Ardından ağ seçim menüsünden "Sepolia"yı seçin.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia örneği](./metamask-sepolia-example.png)
 
 ## Adım 4: Bir musluktan ether ekleyin {#step-4}
 
@@ -205,7 +205,7 @@ Projemizin kök dizininde bir `.env` dosyası oluşturun ve MetaMask özel anaht
 - Özel anahtarınızı dışa aktarmak için [bu talimatları](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) izleyin
 - HTTP Alchemy API URL'sini almak için aşağıya bakın
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API anahtarını alma](./get-alchemy-api-key.png)
 
 Alchemy API URL'sini kopyalayın
 
@@ -338,11 +338,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 [Sepolia etherscan](https://sepolia.etherscan.io/)'e gidip sözleşme adresimizi aratırsak, başarıyla dağıtıldığını görebilmeliyiz. İşlem şuna benzer görünecektir:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan sözleşmesi](./etherscan-contract.png)
 
 `From` adresi MetaMask hesap adresinizle eşleşmelidir ve To adresi "Contract Creation" (Sözleşme Oluşturma) diyecektir, ancak işleme tıklarsak `To` alanında sözleşme adresimizi göreceğiz:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan işlemi](./etherscan-transaction.png)
 
 Tebrikler! Ethereum zincirine bir akıllı sözleşme dağıttınız 🎉
 

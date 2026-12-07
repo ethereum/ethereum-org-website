@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  नेव बार में "Select an app" चुनकर और "Create new app" पर क्लिक करके अपने Alchemy डैशबोर्ड में "Create new app" पेज पर जाएं
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world ऐप बनाएं](./hello-world-create-app.png)
 
 2. अपने ऐप को "Hello World" नाम दें, एक संक्षिप्त विवरण दें, और एक उपयोग का मामला चुनें, उदाहरण के लिए, "Infra & Tooling"। इसके बाद, "Ethereum" खोजें और नेटवर्क चुनें।
 
-![create app view hello world](./create-app-view-hello-world.png)
+![hello world ऐप व्यू बनाएं](./create-app-view-hello-world.png)
 
 3. आगे बढ़ने के लिए "Next" पर क्लिक करें, फिर "Create app" और बस हो गया! आपका ऐप नेव बार ड्रॉपडाउन मेनू में दिखाई देना चाहिए, जिसमें कॉपी करने के लिए एक API कुंजी उपलब्ध होगी।
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 यदि आपको Sepolia सूचीबद्ध नहीं दिखाई देता है, तो ऊपरी दाएं कोने में मेनू खोलें, "Networks" चुनें, और नेटवर्क सूची के निचले भाग में "Show test networks" को चालू करें ([टेस्टनेट देखने के लिए मेटामास्क की मार्गदर्शिका](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) देखें)। फिर नेटवर्क चयन मेनू में "Sepolia" चुनें।
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia उदाहरण](./metamask-sepolia-example.png)
 
 ## चरण 4: फॉसेट से ईथर जोड़ें {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - अपनी निजी कुंजी निर्यात करने के लिए [इन निर्देशों](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) का पालन करें
 - HTTP Alchemy API URL प्राप्त करने के लिए नीचे देखें
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API कुंजी प्राप्त करें](./get-alchemy-api-key.png)
 
 Alchemy API URL कॉपी करें
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 यदि हम [Sepolia Etherscan](https://sepolia.etherscan.io/) पर जाते हैं और अपने अनुबंध पते की खोज करते हैं तो हम यह देखने में सक्षम होंगे कि इसे सफलतापूर्वक तैनात किया गया है। लेन-देन कुछ इस तरह दिखेगा:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan अनुबंध](./etherscan-contract.png)
 
 `From` पता आपके मेटामास्क खाता पते से मेल खाना चाहिए और To पते में "Contract Creation" लिखा होगा, लेकिन यदि हम लेन-देन पर क्लिक करते हैं तो हम `To` फ़ील्ड में अपना अनुबंध पता देखेंगे:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan लेन-देन](./etherscan-transaction.png)
 
 बधाई हो! आपने अभी-अभी इथेरियम चेन पर एक स्मार्ट अनुबंध तैनात किया है 🎉
 

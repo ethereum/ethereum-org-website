@@ -36,7 +36,7 @@ Devconnect نومبر میں [ارجنٹائن آ رہا ہے](https://devconnec
 
 لیکن جب وہ انہیں حاصل نہیں کر سکے، تو انہوں نے ہر اس چیز کی تلاش کی جو ان سے ملتی جلتی ہو۔
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![گوگل سرچ ٹرینڈز کا اسکرین شاٹ جس میں ارجنٹائن کو ایتھیریم DAI کی تلاش کے لیے سرفہرست ملک کے طور پر دکھایا گیا ہے](./santiago2.jpeg)
 
 _[ماخذ](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)۔_
 
@@ -52,7 +52,7 @@ _[ماخذ](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-0
 
 میں اس کا قائل ہو گیا۔ 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire کو ورکنگ ہاؤس کی تصویر](./santiago3.jpeg)
 
 _[کاسا والٹیئر - ماخذ](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)۔_
 
@@ -60,7 +60,7 @@ _[کاسا والٹیئر - ماخذ](https://www.lanacion.com.ar/la-nacion-revi
 
 لیکن یہ ارجنٹائن میں پیدا ہونے اور پروان چڑھنے والے بہت سے پروجیکٹس میں سے صرف چند ایک تھے۔
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![ارجنٹائن کے کرپٹو پروجیکٹس کے لوگوز کا کولاج](./santiago4.jpeg)
 
 اور صرف پروجیکٹس ہی نہیں۔
 
@@ -68,13 +68,13 @@ _[کاسا والٹیئر - ماخذ](https://www.lanacion.com.ar/la-nacion-revi
 
 ہم صرف کرپٹو استعمال نہیں کرتے—ہم اسے بناتے ہیں۔
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![ارجنٹائن کے کرپٹو پروجیکٹس کی فہرست](./santiago5.jpeg)
 
 کیا آپ جانتے ہیں کہ جب کل ڈیولپرز کے تناسب سے دیکھا جائے تو ارجنٹائن میں امریکہ کے مقابلے میں <span dir="ltr">2.8x</span> زیادہ فعال Web3 بلڈرز ہیں؟
 
 اور یہ صرف وہ ہیں جو خود اپنی لوکیشن بتاتے ہیں۔
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![ملک کے لحاظ سے Web3 ڈیولپرز کی شرح](./santiago6.jpeg)
 
 _ماخذ: [Electric Capital Developer Report](https://www.developerreport.com/)، [GitHub Innovation Graph](https://innovationgraph.github.com/)۔_
 
@@ -84,7 +84,7 @@ _ماخذ: [Electric Capital Developer Report](https://www.developerreport.com/)
 
 بہت کم لوگ جانتے ہیں کہ ایک سمارٹ کنٹریکٹ زبان، جو Vyper کی پیشرو تھی، کو ارجنٹائن کے ایک گھر سے ہونے والے آڈٹ کی بنیاد پر گردش سے نکال لیا گیا تھا۔
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Serpent زبان کے بارے میں وٹالک بوٹرین کی ٹویٹ کا اسکرین شاٹ](./santiago7.jpeg)
 
 _[ماخذ](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)۔_
 
@@ -102,7 +102,7 @@ _[ماخذ](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-
 
 (ہاں، نیچے دی گئی ٹی شرٹس پر "Devcon BA 2020" لکھا ہے)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020 کی ٹی شرٹس پہنے ارجنٹائن کے بلڈرز کی تصویر](./santiago9.jpeg)
 
 _[ماخذ](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)۔_
 
@@ -110,7 +110,7 @@ _[ماخذ](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7
 
 نہ صرف اس لیے کہ یہ لامرکزیت کے تئیں ایتھیریم کی کمٹمنٹ کو ظاہر کرتا ہے، بلکہ اس لیے بھی کہ ہم دنیا کو دکھا سکتے ہیں کہ ہم کس چیز سے بنے ہیں۔
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect کوریج سے بیونس آئرس کا فضائی منظر](./santiago10.jpeg)
 
 _[ماخذ](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)۔_
 

@@ -1,7 +1,7 @@
 {
   "wallet-keystone-description": "Keystone là một ví phần cứng mã nguồn mở. Nó kết nối với các ví phần mềm như MetaMask và Rabby để ký các giao dịch ngoại tuyến.",
   "wallet-railway-wallet-description": "Railway Wallet là một ví tập trung vào quyền riêng tư, tích hợp giao thức Railgun trên Ethereum và các chuỗi EVM khác, dành cho các giao dịch chuyển tiền riêng tư và quyền truy cập riêng tư vào tài chính phi tập trung (DeFi).",
-  "wallet-ready-wallet-description": "Ready, trước đây là Argent, là một ví tài khoản thông minh tự lưu ký dành cho Starknet, có sẵn trên thiết bị di động và trình duyệt. Ứng dụng di động sử dụng người giám hộ để khôi phục tài khoản thay vì cụm từ hạt giống.",
+  "wallet-ready-wallet-description": "Ready X, trước đây là Ready Wallet và Argent X, là một ví tài khoản thông minh tự lưu ký dành cho Starknet, có sẵn trên thiết bị di động và trình duyệt. Ứng dụng di động sử dụng người giám hộ để khôi phục tài khoản thay vì cụm từ hạt giống.",
   "wallet-coinbase-wallet-description": "Coinbase Wallet là một ví tự lưu ký dành cho các mạng lưới EVM, bao gồm các mạng lưới lớp 2, có hỗ trợ token không thể thay thế (NFT), có sẵn dưới dạng tiện ích mở rộng trình duyệt và ứng dụng iOS cũng như Android.",
   "wallet-frame-description": "Frame là một ví Ethereum tập trung vào quyền riêng tư, chạy nguyên bản trên macOS, Windows và Linux.",
   "wallet-metamask-description": "MetaMask là một ví tự lưu ký có sẵn dưới dạng tiện ích mở rộng trình duyệt và ứng dụng di động, được sử dụng để lưu giữ tài sản và kết nối với các ứng dụng Ethereum.",

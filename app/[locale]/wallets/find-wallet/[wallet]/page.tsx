@@ -1,6 +1,6 @@
 import { Info } from "lucide-react"
 import { notFound } from "next/navigation"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { CatalogItem, ChainName, PageParams } from "@/lib/types"
 
@@ -13,7 +13,7 @@ import { XCircle } from "@/components/icons/XCircle"
 import Tooltip from "@/components/Tooltip"
 
 import { formatDate } from "@/lib/utils/date"
-import { getMetadata } from "@/lib/utils/metadata"
+import { getMetadata, truncateDescription } from "@/lib/utils/metadata"
 import {
   buildWalletMetaDescription,
   type CatalogWallet,
@@ -34,6 +34,7 @@ import {
 import { buildPersonaLabels } from "@/data/wallets/personas"
 
 import WalletCard from "../_components/WalletCard"
+import WalletNotice from "../_components/WalletNotice"
 
 import WalletDetailPageJsonLD from "./page-jsonld"
 
@@ -46,11 +47,11 @@ type WalletPageParams = PageParams & { wallet: string }
 /** Standalone wallet detail: the linkable, crawlable twin of the catalog modal. */
 const Page = async (props: { params: Promise<WalletPageParams> }) => {
   const { locale, wallet: walletSlug } = await props.params
-  setRequestLocale(locale)
 
-  const [t, tItem, walletDescriptions] = await Promise.all([
+  const [t, tItem, tCommon, walletDescriptions] = await Promise.all([
     getTranslations({ locale, namespace: "page-wallets-find-wallet" }),
     getTranslations({ locale, namespace: "component-catalog-item" }),
+    getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "page-wallet-descriptions" }),
   ])
 
@@ -132,6 +133,15 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
       <WalletDetailPageJsonLD locale={locale} wallet={wallet} />
       <CatalogItemLayout
         item={item}
+        notice={
+          wallet.notice && (
+            <WalletNotice
+              text={t(wallet.notice.key)}
+              url={wallet.notice.url}
+              learnMore={tCommon("learn-more")}
+            />
+          )
+        }
         related={
           relatedWallets.length > 0 && (
             <RelatedCatalogItems title={t("page-find-wallet-related-title")}>
@@ -177,7 +187,6 @@ export async function generateMetadata(props: {
   params: Promise<WalletPageParams>
 }) {
   const { locale, wallet: walletSlug } = await props.params
-  setRequestLocale(locale)
 
   const [t, walletDescriptions] = await Promise.all([
     getTranslations({ locale, namespace: "page-wallets-find-wallet" }),
@@ -196,7 +205,7 @@ export async function generateMetadata(props: {
     locale,
     slug: ["wallets", "find-wallet", walletSlug],
     title: wallet.name,
-    description: description.slice(0, 160),
+    description: truncateDescription(description),
     image: "/images/wallets/wallet-hero.png",
   })
 }

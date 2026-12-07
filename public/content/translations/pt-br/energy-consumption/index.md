@@ -50,7 +50,7 @@ O gasto de energia do Ethereum é muito baixo, mas nem sempre foi assim. O Ether
 
 Desde o início, o Ethereum planejou implementar um mecanismo de consenso baseado em Prova de Participação, mas fazer isso sem sacrificar a segurança e a descentralização levou anos de pesquisa e desenvolvimento focados. Portanto, um mecanismo de Prova de Trabalho foi usado para iniciar a rede. A Prova de Trabalho exige que os mineradores usem seu hardware de computação para calcular um valor, gastando energia no processo.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Comparando o consumo de energia do Ethereum antes e depois do The Merge, usando a Torre Eiffel (330 metros de altura) à esquerda para simbolizar o alto consumo de energia antes do The Merge, e um pequeno boneco de Lego de 4 cm de altura à direita para representar a redução drástica no uso de energia após o The Merge](energy_consumption_pre_post_merge.png)
 
 O CCRI estima que The Merge reduziu o consumo anualizado de eletricidade do Ethereum em mais de **99,988%**. Da mesma forma, a pegada de carbono do Ethereum diminuiu em aproximadamente **99,992%** (de 11.016.000 para 870 toneladas de CO2e). Para colocar isso em perspectiva, a redução nas emissões é como ir da altura da Torre Eiffel para um pequeno boneco de plástico, conforme ilustrado na figura acima. Como resultado, o custo ambiental de proteger a rede é drasticamente reduzido. Ao mesmo tempo, acredita-se que a segurança da rede tenha melhorado.
 

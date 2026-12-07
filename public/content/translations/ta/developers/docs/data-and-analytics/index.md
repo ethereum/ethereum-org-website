@@ -1,6 +1,6 @@
 ---
 title: "தரவு மற்றும் பகுப்பாய்வு"
-description: "உங்கள் பரவலாக்கப்பட்ட செயலிகளில் (dapps) பயன்படுத்துவதற்கான சங்கிலிசார் பகுப்பாய்வு மற்றும் தரவை எவ்வாறு பெறுவது"
+description: "உங்கள் பரவலாக்கப்பட்ட செயலிக்கான (dapp) சங்கிலிசார் தரவை எவ்வாறு பெறுவது: எத்திரியம் தரவை வினவுவதற்கும் பகுப்பாய்வு செய்வதற்கும் குறியீட்டாளர்கள், துணை வரைபடங்கள், தொகுதி உலாவிகள், SQL பகுப்பாய்வு தளங்கள் மற்றும் APIகள்."
 lang: ta
 ---
 
@@ -31,6 +31,8 @@ The Graph மூலம், டெவலப்பர்கள் பின்வ�
 - பரவலாக்கப்பட்ட குறியீட்டு முறை: பல குறியீட்டாளர்கள் மூலம் தொகுதிச்சங்கிலித் தரவைக் குறியிட அனுமதிக்கிறது, இதனால் ஒற்றைப் புள்ளி தோல்வி தவிர்க்கப்படுகிறது
 - GraphQL வினவல்கள்: குறியிடப்பட்ட தரவை வினவுவதற்கு சக்திவாய்ந்த GraphQL இடைமுகத்தை வழங்குகிறது, இது தரவு மீட்டெடுப்பை மிகவும் எளிதாக்குகிறது
 - தனிப்பயனாக்கம்: தொகுதிச்சங்கிலித் தரவை மாற்றுவதற்கும் சேமிப்பதற்கும் உங்கள் சொந்த தர்க்கத்தை வரையறுக்கலாம், மேலும் The Graph பிணையத்தில் பிற டெவலப்பர்களால் வெளியிடப்பட்ட துணை வரைபடங்களை மீண்டும் பயன்படுத்தலாம்
+
+The Graph [Substreams](https://docs.substreams.dev/) ஐயும் ஆதரிக்கிறது, இது [Firehose](https://firehose.streamingfast.io/) இலிருந்து முழுத் தொகுதிகளையும் ஸ்ட்ரீம் செய்கிறது மற்றும் இணையான Rust தொகுதிக்கூறுகளுடன் அவற்றைக் குறியீட்டமைக்கிறது. [StreamingFast](https://streamingfast.io/) மற்றும் [Pinax](https://pinax.network/) ஆகியவற்றிலிருந்து ஹோஸ்ட் செய்யப்பட்ட இறுதிப்புள்ளிகள் கிடைக்கின்றன.
 
 5 நிமிடங்களுக்குள் ஒரு துணை வரைபடத்தை உருவாக்க, நிலைநிறுத்த மற்றும் வினவ இந்த [விரைவு-தொடக்க](https://thegraph.com/docs/en/quick-start/) வழிகாட்டியைப் பின்பற்றவும்.
 
@@ -79,14 +81,14 @@ EVM வினவல் மொழி (EQL) என்பது EVM (எத்த�
 ## மேலும் படிக்க {#further-reading}
 
 - [கிரிப்டோ தரவை ஆராய்தல் I: தரவு ஓட்டக் கட்டமைப்புகள்](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
-- [Graph பிணையத்தின் மேலோட்டம்](https://thegraph.com/docs/en/about/)
-- [Graph வினவல் விளையாட்டு மைதானம் (Query Playground)](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
-- [EtherScan இல் API குறியீடு எடுத்துக்காட்டுகள்](https://etherscan.io/apis#contracts)
+- [Graph பிணைய மேலோட்டம்](https://thegraph.com/docs/en/about/)
+- [Graph உலாவி](https://thegraph.com/explorer)
+- [EtherScan இல் API குறியீட்டு எடுத்துக்காட்டுகள்](https://etherscan.io/apis#contracts)
 - [Blockscout இல் API ஆவணங்கள்](https://docs.blockscout.com/devs/apis)
 - [Beaconcha.in பீக்கன் சங்கிலி உலாவி](https://beaconcha.in)
 - [Dune அடிப்படைகள்](https://docs.dune.com/#dune-basics)
 - [SubQuery எத்திரியம் விரைவுத் தொடக்க வழிகாட்டி](https://academy.subquery.network/indexer/quickstart/quickstart_chains/ethereum-gravatar.html)
-- [SQD பிணையத்தின் மேலோட்டம்](https://docs.sqd.dev/)
+- [SQD பிணைய மேலோட்டம்](https://docs.sqd.dev/)
 - [EVM வினவல் மொழி](https://web.archive.org/web/20250719151453/https://www.eql.sh/blog/alpha-release-notes)
 
 ## பயிற்சிகள்: தரவு மற்றும் பகுப்பாய்வு / எத்திரியத்தில் SQL {#tutorials}

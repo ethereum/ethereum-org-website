@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/learn-nfts-and-defi/index.md",
   "generatedAt": "2026-09-30T18:42:13.843Z",
-  "rootHash": "5b1e0d9b2766",
+  "rootHash": "d6ed2e2fafe2",
   "tree": {
-    "contentHash": "0b88a131a01e",
-    "anchorHash": "b31119bd354f",
+    "contentHash": "bc69f34e032c",
+    "anchorHash": "3f29435c3962",
     "children": {
       "frontmatter:title": {
         "contentHash": "67da23849055",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c6b6b75311f0"
+        "contentHash": "c6b6b75311f0",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "8cceb05b632f",

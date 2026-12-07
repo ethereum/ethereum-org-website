@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/stories/digital-feudalism/index.md",
   "generatedAt": "2026-06-30T00:57:38.931Z",
-  "rootHash": "e48d6f6fddd4",
+  "rootHash": "442975939fc8",
   "tree": {
-    "contentHash": "68d802dbb8a1",
-    "anchorHash": "1d62d12f5400",
+    "contentHash": "87101929c593",
+    "anchorHash": "93c336b98db5",
     "children": {
       "frontmatter:title": {
         "contentHash": "e6271dacd02c",
@@ -55,8 +55,8 @@
         "anchorHash": "0e398cab67f3"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "12c8bbc3b703"
+        "contentHash": "12c8bbc3b703",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

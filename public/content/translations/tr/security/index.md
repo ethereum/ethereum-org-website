@@ -1,6 +1,6 @@
 ---
-title: Ethereum güvenliği ve dolandırıcılığı önleme
-description: Ethereum'da güvende kalmak
+title: "Ethereum güvenliği ve dolandırıcılığı önleme"
+description: "Ethereum'da nasıl güvende kalınır: cüzdanınızı ve kurtarma ifadenizi koruyun, yaygın kripto dolandırıcılıklarını ve kimlik avını fark edin ve bir şeyler ters giderse ne yapacağınızı bilin."
 lang: tr
 ---
 
@@ -79,7 +79,7 @@ Dolandırıcıları tamamen durdurmak imkansızdır, ancak en çok kullandıklar
 
 ### Twitter reklam kimlik avı {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Twitter bağlantısı kimlik avı](./twitterPhishingScam.png)
 
 Kullanıcıları potansiyel olarak meşru bir web sitesini ziyaret ettiklerini düşünmeleri için kandırmak amacıyla Twitter'ın (X olarak da bilinir) bağlantı önizleme özelliğini (açma) taklit etmeye yönelik bir yöntem vardır. Bu teknik, Twitter'ın tweetlerde paylaşılan URL'lerin önizlemelerini oluşturma mekanizmasını istismar eder ve örneğin (yukarıda gösterildiği gibi) _ethereum.org'dan_ gösterir, oysa aslında kötü niyetli bir siteye yönlendiriliyorlardır.
 
@@ -97,7 +97,7 @@ Bu dolandırıcılıklar genellikle sahte bir aciliyet hissi yaratmak için çek
 
 Bunun yüksek profilli bir versiyonu, Temmuz 2020'de önde gelen ünlülerin ve kuruluşların Twitter hesaplarının hacklenmesiyle meydana geldi. Bilgisayar korsanı, hacklenen hesaplarda eşzamanlı olarak bir Bitcoin çekilişi yayınladı. Aldatıcı tweetler hızla fark edilip silinmesine rağmen, bilgisayar korsanları yine de 11 bitcoin (veya Eylül 2021 itibarıyla 500.000 $) ile kaçmayı başardılar.
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Twitter'da bir dolandırıcılık](./appleTwitterScam.png)
 
 ### Ünlü çekilişi {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin bu dolandırıcılıkta en sık kullanılan kişidir, ancak krip
 
 **Çekilişler her zaman dolandırıcılıktır. Fonlarınızı bu hesaplara gönderirseniz, onları sonsuza dek kaybedersiniz.**
 
-![A scam on YouTube](./youtubeScam.png)
+![YouTube'da bir dolandırıcılık](./youtubeScam.png)
 
 ### Destek dolandırıcılıkları {#support-scams}
 
@@ -115,7 +115,7 @@ Kripto para nispeten genç ve yanlış anlaşılan bir teknolojidir. Bundan yara
 
 Ethereum hakkındaki tartışmaların çoğu Discord'da gerçekleşir. Destek dolandırıcıları genellikle herkese açık discord kanallarında destek soruları arayarak ve ardından soruyu soran kişiye destek sunan özel bir mesaj göndererek hedeflerini bulurlar. Güven inşa ederek, destek dolandırıcıları sizi özel anahtarlarınızı ifşa etmeniz veya fonlarınızı cüzdanlarına göndermeniz için kandırmaya çalışırlar.
 
-![A support scam on Discord](./discordScam.png)
+![Discord'da bir destek dolandırıcılığı](./discordScam.png)
 
 Genel bir kural olarak, personel sizinle asla özel, resmi olmayan kanallar aracılığıyla iletişim kurmaz. Destek ile ilgilenirken akılda tutulması gereken bazı basit şeyler:
 
@@ -162,7 +162,7 @@ Bu dolandırıcılar genellikle YouTube'da sahte hesaplar kullanarak 'komisyoncu
 
 **Sizin adınıza yatırım yapmaları için internetteki yabancılara güvenmeyin. Kriptonuzu kaybedersiniz.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![YouTube'da bir yatırım aracısı dolandırıcılığı](./brokerScam.png)
 
 ### Kripto madencilik havuzu dolandırıcılıkları {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Unutulmaması gereken bazı şeyler:
 
 ### Airdrop dolandırıcılıkları {#airdrop-scams}
 
-Airdrop dolandırıcılıkları, dolandırıcı bir projenin cüzdanınıza bir varlık (NFT, token) airdrop yapmasını ve airdrop yapılan varlığı talep etmeniz için sizi dolandırıcı bir web sitesine göndermesini içerir. Talep etmeye çalışırken Ethereum cüzdanınızla oturum açmanız ve bir işlemi "onaylamanız" istenecektir. Bu işlem, genel ve özel anahtarlarınızı dolandırıcıya göndererek hesabınızı tehlikeye atar. Bu dolandırıcılığın alternatif bir biçimi, dolandırıcının hesabına fon gönderen bir işlemi onaylamanızı sağlayabilir.
+Airdrop dolandırıcılıkları, dolandırıcı bir projenin cüzdanınıza bir varlık (NFT, token) airdrop yapmasını ve airdrop yapılan varlığı talep etmeniz için sizi dolandırıcı bir web sitesine yönlendirmesini içerir. Talep etmeye çalıştığınızda Ethereum cüzdanınızla giriş yapmanız ve bir işlemi "onaylamanız" istenecektir. Bu imza, özel anahtarınızı hiçbir yere göndermez, ancak dolandırıcıya fonlarınızı taşıma izni verebilir: bir token onayı, imzalı bir "izin" veya tüm hesabınızın yetki devri (aşağıya bakın). Bu dolandırıcılığın alternatif bir şekli, dolandırıcının hesabına fon gönderen bir işlemi onaylamanızı da içerebilir.
 
-[Airdrop dolandırıcılıkları hakkında daha fazla bilgi](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+[Airdrop dolandırıcılıkları hakkında daha fazlası](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Yetki devri oltalama saldırıları (EIP-7702) {#delegation-phishing}
+
+[Pectra yükseltmesinden](/roadmap/pectra/) bu yana, bir Ethereum hesabı EIP-7702 kullanarak davranışını bir akıllı sözleşmeye devredebilir. Cüzdanlar bunu toplu işleme ve gaz sponsorluğu gibi özellikler için kullanır. Dolandırıcılar da bunu kullanır. Kurtarma ifadenize zaten sahip olan biri, hesabınızın yetkisini, kendisine gönderilen tüm ETH'leri alan bir sözleşmeye devredebilir. Sahte bir site, kendi sözleşmesine bir yetki devri imzalamanızı sağlamaya çalışabilir. Ve bir akıllı hesap açıkken, tek bir onay aynı anda birkaç token onayını bir araya getirebilir. Kötü niyetli bir temsilci sözleşmesi, hesabınız her çağrıldığında veya ETH aldığında çalışır, böylece ETH'nizi, token'larınızı ve NFT'lerinizi taşıyabilir.
+
+Bir yetki devri siz onu kaldırana kadar yerinde kalır ve bazıları EIP-7702'yi destekleyen her ağda çalışacak şekilde imzalanır.
+
+- Uygulamaların sizden bir yetki devri imzalamanızı istememesi gerekir, bu nedenle bunu isteyen bir web sitesi tehlike işaretidir
+- Cüzdanınız bir isteğin hesabınızın kodunu değiştireceğini söylüyorsa, işlemi kendiniz başlatmadıysanız durun
+
+[Bir EIP-7702 yetki devri nasıl kontrol edilir ve kaldırılır](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### İmza (izin) oltalama saldırıları {#permit-phishing}
+
+Bazı token'lar, harcamayı bir işlem yerine bir imza ile onaylamanıza olanak tanır. Buna "izin" (ERC-2612) denir ve birçok uygulama neredeyse her token için aynısını yapmak üzere Permit2 adlı paylaşılan bir sözleşme kullanır. İmzaladığınızda blokzincire hiçbir şey gönderilmediği için hiçbir maliyeti yoktur ve zararsız hissettirir. Ancak bu imzayı elinde bulunduran herkes bunu sunabilir ve token'larınız üzerinde bir harcama izni belirleyebilir. Bir iznin son tarihi o kadar ileri bir tarihe ayarlanabilir ki aslında hiçbir zaman süresi dolmaz.
+
+- Bir token, bir miktar veya bir harcayıcı belirten herhangi bir "talep etmek için imzala", "doğrulamak için imzala" veya "giriş yapmak için imzala" isteğini bir onay olarak değerlendirin
+- İmzalamadan önce cüzdanınızın ne gösterdiğini, özellikle harcayıcı adresini ve miktarı okuyun
+- Permit2 onayları da dahil olmak üzere artık ihtiyacınız olmayan token onaylarını iptal edin
+
+[Kripto fonlarınıza akıllı sözleşme erişimi nasıl iptal edilir](/guides/how-to-revoke-token-access/)
+
+### Adres zehirlenmesi {#address-poisoning}
+
+Dolandırıcılar, daha önce gönderim yaptığınız bir adresle aynı karakterlerle başlayıp biten bir adres oluştururlar. Ardından, bu adresi içeren bir transferin geçmişinizde görünmesini sağlarlar, bazen bu sizin göndermişsiniz gibi görünür: sıfır değerli bir transfer, çok küçük bir "toz" miktarı veya gerçek bir token'ın sahte bir kopyası. Daha sonra, geçmişinizden bir adresi kopyaladığınızda, yanlışlıkla onlarınkini kopyalar ve fonlarınızı onlara gönderirsiniz.
+
+- İşlem geçmişinizden asla bir adres kopyalamayın
+- Sık kullandığınız adresleri cüzdanınızın adres defterine kaydedin
+- Sadece ilk ve son birkaç karakteri değil, adresin tamamını kontrol edin
+- Büyük miktarlar için önce küçük bir test miktarı gönderin, alıcıyla ulaştığını onaylayın, ardından adresi geçmişinizden değil, adres defterinizden tekrar yapıştırın
+
+[Adres zehirlenmesi hakkında daha fazlası](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,13 +260,14 @@ Bir veri ihlalinde ortaya çıkan güçlü bir şifre artık güçlü bir şifre
 
 Sahip olduğunuz her hesap için güçlü, benzersiz şifreleri hatırlamak ideal değildir. Bir şifre yöneticisi, tek bir güçlü ana şifre aracılığıyla erişebileceğiniz tüm şifreleriniz için güvenli, şifrelenmiş bir depo sunar. Ayrıca yeni bir hizmete kaydolurken güçlü şifreler önerirler, böylece kendi şifrenizi oluşturmak zorunda kalmazsınız. Birçok şifre yöneticisi, bir veri ihlaline karışıp karışmadığınızı da size bildirerek herhangi bir kötü niyetli saldırıdan önce şifreleri değiştirmenize olanak tanır.
 
-![Example of using a password manager](./passwordManager.png)
+![Bir şifre yöneticisi kullanma örneği](./passwordManager.png)
 
 #### Bir şifre yöneticisi deneyin: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
+- [Proton Pass](https://proton.me/pass)
 - Veya diğer [önerilen şifre yöneticilerine](https://www.privacytools.io/secure-password-manager) göz atın
 
 ### İki Faktörlü Kimlik Doğrulama Kullanın {#two-factor-authentication}

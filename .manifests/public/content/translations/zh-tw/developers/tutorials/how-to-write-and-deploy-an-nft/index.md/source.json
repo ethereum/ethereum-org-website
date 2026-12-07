@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-write-and-deploy-an-nft/index.md",
   "generatedAt": "2026-10-23T20:57:27.499Z",
-  "rootHash": "ff5662b3a618",
+  "rootHash": "b514511eb09d",
   "tree": {
-    "contentHash": "b6d2ab4ba4c6",
-    "anchorHash": "00f8e06f802b",
+    "contentHash": "002c17bea567",
+    "anchorHash": "8522330c6ea5",
     "children": {
       "frontmatter:title": {
         "contentHash": "c1c31fe6c863",
@@ -52,8 +52,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "1ddbba9c1441"
+        "contentHash": "1ddbba9c1441",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",
