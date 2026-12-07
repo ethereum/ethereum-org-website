@@ -13,7 +13,7 @@ import type {
   BetterAuthPlugin,
   BetterAuthRateLimitOptions,
 } from "better-auth/types"
-import { lt, sql } from "drizzle-orm"
+import { and, eq, gt, lt, sql } from "drizzle-orm"
 import { createHmac, randomBytes } from "node:crypto"
 import { passkey } from "@better-auth/passkey"
 
@@ -50,6 +50,11 @@ const FRESH_SESSION_PATHS = [
 
 const DAY_SECONDS = 24 * 60 * 60
 
+const bucketKey = (key: string) =>
+  createHmac("sha256", process.env.LEARNER_AUTH_SECRET ?? "")
+    .update(key)
+    .digest("hex")
+
 /**
  * Per-address request buckets in Postgres, so the limit holds across
  * serverless instances. Keys are HMACs, and a bucket is deleted once its
@@ -67,9 +72,7 @@ const rateLimitStorage: NonNullable<
     const [bucket] = await getDb()
       .insert(authRateLimit)
       .values({
-        key: createHmac("sha256", process.env.LEARNER_AUTH_SECRET ?? "")
-          .update(key)
-          .digest("hex"),
+        key: bucketKey(key),
         count: 1,
         resetsAt: sql`now() + make_interval(secs => ${window})`,
       })
@@ -121,6 +124,75 @@ export const withinRateLimit = async (
 /** Requests a minute from one address: roomy enough for a classroom behind
  * one school address, tight enough to stop a script */
 const SIGN_IN_PER_MINUTE = 120
+
+/** New accounts from one address, per hour and per day: a class signing up
+ * together fits, a script making accounts in a loop doesn't */
+const NEW_ACCOUNT_RULES = [
+  { window: 60 * 60, max: 40 },
+  { window: DAY_SECONDS, max: 100 },
+]
+
+/** New accounts an hour across the whole site, from any address */
+const NEW_ACCOUNTS_PER_HOUR = 300
+
+/** True when a bucket's current window is already at `max` (counts nothing) */
+const bucketFull = async (key: string, max: number) => {
+  const { authRateLimit } = schema
+  const [bucket] = await getDb()
+    .select({ count: authRateLimit.count })
+    .from(authRateLimit)
+    .where(
+      and(
+        eq(authRateLimit.key, bucketKey(key)),
+        gt(authRateLimit.resetsAt, sql`now()`)
+      )
+    )
+  return !!bucket && bucket.count >= max
+}
+
+/**
+ * Refuses a new account over any limit; signing in to an existing account
+ * never counts. Checked before a passkey is made (so a refusal leaves none
+ * on the device) and again, counting, as the account is created. Only a
+ * created account counts. The site-wide cap also covers requests without a
+ * trusted address, which the per-address limits can't key
+ */
+const limitNewAccounts = async (
+  ctx: {
+    request?: Request
+    headers?: Headers
+    context: { logger: { error: (message: string) => void } }
+  } | null,
+  { count }: { count: boolean }
+) => {
+  const from = ctx?.request ?? ctx?.headers
+  const ip = from ? getIP(from, IP_OPTIONS) : null
+  const buckets = [
+    ...(ip
+      ? NEW_ACCOUNT_RULES.map((rule) => ({
+          key: `${ip}|new-account|${rule.window}`,
+          rule,
+        }))
+      : []),
+    {
+      key: "site|new-account",
+      rule: { window: 60 * 60, max: NEW_ACCOUNTS_PER_HOUR },
+    },
+  ]
+  const refuse = (key: string) => {
+    if (key.startsWith("site|"))
+      ctx?.context.logger.error("New account cap reached; sign-ups paused")
+    throw new APIError("TOO_MANY_REQUESTS", {
+      message: "Too many new accounts, try again later",
+    })
+  }
+  for (const { key, rule } of buckets)
+    if (await bucketFull(key, rule.max)) refuse(key)
+  // Counting re-checks, so sign-ups arriving together can't pass the limit
+  if (count)
+    for (const { key, rule } of buckets)
+      if (!(await rateLimitStorage.consume(key, rule)).allowed) refuse(key)
+}
 
 /**
  * The account's sessions for its settings page, with dates only. Better
@@ -207,13 +279,14 @@ const createAuth = () =>
       deleteUser: { enabled: true },
     },
     databaseHooks: {
-      // Every new account starts with a generated name, which the sign-in
-      // dialog then offers to change; a wallet's address is never the default
+      // Every new account is rate limited, then starts with a generated name
+      // the sign-in dialog offers to change (never a wallet's address)
       user: {
         create: {
-          before: async (user) => ({
-            data: { ...user, name: generateDisplayName() },
-          }),
+          before: async (user, ctx) => {
+            await limitNewAccounts(ctx, { count: true })
+            return { data: { ...user, name: generateDisplayName() } }
+          },
         },
       },
       session: {
@@ -235,6 +308,8 @@ const createAuth = () =>
             throw APIError.from("FORBIDDEN", BASE_ERROR_CODES.SESSION_NOT_FRESH)
           if (!session && ctx.path === "/passkey/verify-registration")
             await requireChallenge(ctx.headers)
+          if (!session && ctx.path === "/passkey/generate-register-options")
+            await limitNewAccounts(ctx, { count: false })
         }
         if (ctx.path === "/siwe/verify") await requireChallenge(ctx.headers)
         // Signed in, a passkey sign-in confirms it's you: it can't switch to
