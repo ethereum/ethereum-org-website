@@ -22,9 +22,17 @@ const BN254_LINKS = {
     href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
     labelKey: "page-apps-security-read-advisory",
   },
+  railgun: {
+    href: "https://x.com/RAILGUN_Project/status/2129601273343402406",
+    labelKey: "page-apps-security-read-railgun",
+  },
 } satisfies Record<string, AppSecurityLink>
 
 const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
+  railgun: {
+    textKey: "page-apps-security-railgun",
+    links: [BN254_LINKS.railgun],
+  },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],
