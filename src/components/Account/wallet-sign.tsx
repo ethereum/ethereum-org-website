@@ -94,6 +94,7 @@ const Signer = ({
       const result = send ? await send(request) : await request()
       if (!result) onCancel?.()
       else if (result.status === 409) onError(t("account-wallet-taken"))
+      else if (result.status === 429) onError(t("account-error-busy"))
       else if (mode === "confirm" && [401, 403].includes(result.status))
         onError(t("account-confirm-failed"))
       else if (!result.ok) onError(t("account-error"))

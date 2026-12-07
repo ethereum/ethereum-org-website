@@ -13,7 +13,7 @@ import type {
   BetterAuthPlugin,
   BetterAuthRateLimitOptions,
 } from "better-auth/types"
-import { lt, sql } from "drizzle-orm"
+import { and, eq, gt, lt, sql } from "drizzle-orm"
 import { createHmac, randomBytes } from "node:crypto"
 import { passkey } from "@better-auth/passkey"
 
@@ -50,6 +50,41 @@ const FRESH_SESSION_PATHS = [
 
 const DAY_SECONDS = 24 * 60 * 60
 
+const bucketKey = (key: string) =>
+  createHmac("sha256", process.env.LEARNER_AUTH_SECRET ?? "")
+    .update(key)
+    .digest("hex")
+
+/** Counts one request in a bucket and returns the bucket after it, atomically */
+const countBucket = async (key: string, window: number) => {
+  const { authRateLimit } = schema
+  const expired = sql`${authRateLimit.resetsAt} <= now()`
+  const [bucket] = await getDb()
+    .insert(authRateLimit)
+    .values({
+      key: bucketKey(key),
+      count: 1,
+      resetsAt: sql`now() + make_interval(secs => ${window})`,
+    })
+    .onConflictDoUpdate({
+      target: authRateLimit.key,
+      set: {
+        count: sql`case when ${expired} then 1 else ${authRateLimit.count} + 1 end`,
+        resetsAt: sql`case when ${expired} then excluded.resets_at else ${authRateLimit.resetsAt} end`,
+      },
+    })
+    .returning({
+      count: authRateLimit.count,
+      resetsAt: authRateLimit.resetsAt,
+    })
+  // A window just began: sweep out every bucket whose window is over
+  if (bucket.count === 1)
+    await getDb()
+      .delete(authRateLimit)
+      .where(lt(authRateLimit.resetsAt, sql`now()`))
+  return bucket
+}
+
 /**
  * Per-address request buckets in Postgres, so the limit holds across
  * serverless instances. Keys are HMACs, and a bucket is deleted once its
@@ -62,33 +97,7 @@ const rateLimitStorage: NonNullable<
     // No trusted address (missing proxy header): don't pool everyone together
     if (key.startsWith("no-trusted-ip|"))
       return { allowed: true, retryAfter: null }
-    const { authRateLimit } = schema
-    const expired = sql`${authRateLimit.resetsAt} <= now()`
-    const [bucket] = await getDb()
-      .insert(authRateLimit)
-      .values({
-        key: createHmac("sha256", process.env.LEARNER_AUTH_SECRET ?? "")
-          .update(key)
-          .digest("hex"),
-        count: 1,
-        resetsAt: sql`now() + make_interval(secs => ${window})`,
-      })
-      .onConflictDoUpdate({
-        target: authRateLimit.key,
-        set: {
-          count: sql`case when ${expired} then 1 else ${authRateLimit.count} + 1 end`,
-          resetsAt: sql`case when ${expired} then excluded.resets_at else ${authRateLimit.resetsAt} end`,
-        },
-      })
-      .returning({
-        count: authRateLimit.count,
-        resetsAt: authRateLimit.resetsAt,
-      })
-    // A window just began: sweep out every bucket whose window is over
-    if (bucket.count === 1)
-      await getDb()
-        .delete(authRateLimit)
-        .where(lt(authRateLimit.resetsAt, sql`now()`))
+    const bucket = await countBucket(key, window)
     return bucket.count <= max
       ? { allowed: true, retryAfter: null }
       : {
@@ -121,6 +130,82 @@ export const withinRateLimit = async (
 /** Requests a minute from one address: roomy enough for a classroom behind
  * one school address, tight enough to stop a script */
 const SIGN_IN_PER_MINUTE = 120
+
+/** New accounts from one address, per hour and per day: a class signing up
+ * together fits, a script making accounts in a loop doesn't */
+const NEW_ACCOUNT_RULES = [
+  { window: 60 * 60, max: 40 },
+  { window: DAY_SECONDS, max: 100 },
+]
+
+/** New accounts an hour across the whole site: past the first, an error is
+ * logged; past the second (well beyond a few addresses), sign-ups pause */
+const NEW_ACCOUNTS_ALERT_PER_HOUR = 100
+const NEW_ACCOUNTS_PER_HOUR = 1000
+const SITE_KEY = "site|new-account"
+
+/** A bucket's count in its current window (counts nothing) */
+const bucketCount = async (key: string) => {
+  const { authRateLimit } = schema
+  const [bucket] = await getDb()
+    .select({ count: authRateLimit.count })
+    .from(authRateLimit)
+    .where(
+      and(
+        eq(authRateLimit.key, bucketKey(key)),
+        gt(authRateLimit.resetsAt, sql`now()`)
+      )
+    )
+  return bucket?.count ?? 0
+}
+
+/**
+ * Refuses a new account over any limit; signing in to an existing account
+ * never counts. Read before a passkey is made, so a refusal then leaves
+ * none on the device; counted as the account is created. The site-wide cap
+ * also covers requests without a trusted address
+ */
+const limitNewAccounts = async (
+  ctx: {
+    request?: Request
+    headers?: Headers
+    context: { logger: { error: (message: string) => void } }
+  } | null,
+  { count }: { count: boolean }
+) => {
+  const from = ctx?.request ?? ctx?.headers
+  const ip = from ? getIP(from, IP_OPTIONS) : null
+  const buckets = [
+    ...(ip
+      ? NEW_ACCOUNT_RULES.map((rule) => ({
+          key: `${ip}|new-account|${rule.window}`,
+          rule,
+        }))
+      : []),
+    {
+      key: SITE_KEY,
+      rule: { window: 60 * 60, max: NEW_ACCOUNTS_PER_HOUR },
+    },
+  ]
+  const refuse = (key: string) => {
+    if (key === SITE_KEY)
+      ctx?.context.logger.error("New account cap reached; sign-ups paused")
+    throw new APIError("TOO_MANY_REQUESTS", {
+      message: "Too many new accounts, try again later",
+    })
+  }
+  for (const { key, rule } of buckets)
+    if ((await bucketCount(key)) >= rule.max) refuse(key)
+  if (!count) return
+  // Counting re-checks, so sign-ups arriving together can't pass the limit;
+  // each count goes to one request, so the alert logs once an hour
+  for (const { key, rule } of buckets) {
+    const { count: total } = await countBucket(key, rule.window)
+    if (total > rule.max) refuse(key)
+    if (key === SITE_KEY && total === NEW_ACCOUNTS_ALERT_PER_HOUR)
+      ctx?.context.logger.error("Unusually many new accounts this hour")
+  }
+}
 
 /**
  * The account's sessions for its settings page, with dates only. Better
@@ -207,13 +292,14 @@ const createAuth = () =>
       deleteUser: { enabled: true },
     },
     databaseHooks: {
-      // Every new account starts with a generated name, which the sign-in
-      // dialog then offers to change; a wallet's address is never the default
+      // Every new account is rate limited, then starts with a generated name
+      // the sign-in dialog offers to change (never a wallet's address)
       user: {
         create: {
-          before: async (user) => ({
-            data: { ...user, name: generateDisplayName() },
-          }),
+          before: async (user, ctx) => {
+            await limitNewAccounts(ctx, { count: true })
+            return { data: { ...user, name: generateDisplayName() } }
+          },
         },
       },
       session: {
@@ -235,6 +321,8 @@ const createAuth = () =>
             throw APIError.from("FORBIDDEN", BASE_ERROR_CODES.SESSION_NOT_FRESH)
           if (!session && ctx.path === "/passkey/verify-registration")
             await requireChallenge(ctx.headers)
+          if (!session && ctx.path === "/passkey/generate-register-options")
+            await limitNewAccounts(ctx, { count: false })
         }
         if (ctx.path === "/siwe/verify") await requireChallenge(ctx.headers)
         // Signed in, a passkey sign-in confirms it's you: it can't switch to

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Sign in to ethereum.org. This signature costs nothing and can't move funds.",
   "account-wallet-taken": "This wallet is already used by another account.",
   "account-error": "Something went wrong. Please try again.",
+  "account-error-busy": "Too many attempts right now. Please try again later.",
   "account-passkey-default-name": "Passkey",
   "account-methods-title": "Ways to sign in",
   "account-methods-hint": "Add a second passkey or a wallet as a backup, so losing a device doesn't lose your account.",
