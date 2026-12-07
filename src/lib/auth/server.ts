@@ -55,6 +55,36 @@ const bucketKey = (key: string) =>
     .update(key)
     .digest("hex")
 
+/** Counts one request in a bucket and returns the bucket after it, atomically */
+const countBucket = async (key: string, window: number) => {
+  const { authRateLimit } = schema
+  const expired = sql`${authRateLimit.resetsAt} <= now()`
+  const [bucket] = await getDb()
+    .insert(authRateLimit)
+    .values({
+      key: bucketKey(key),
+      count: 1,
+      resetsAt: sql`now() + make_interval(secs => ${window})`,
+    })
+    .onConflictDoUpdate({
+      target: authRateLimit.key,
+      set: {
+        count: sql`case when ${expired} then 1 else ${authRateLimit.count} + 1 end`,
+        resetsAt: sql`case when ${expired} then excluded.resets_at else ${authRateLimit.resetsAt} end`,
+      },
+    })
+    .returning({
+      count: authRateLimit.count,
+      resetsAt: authRateLimit.resetsAt,
+    })
+  // A window just began: sweep out every bucket whose window is over
+  if (bucket.count === 1)
+    await getDb()
+      .delete(authRateLimit)
+      .where(lt(authRateLimit.resetsAt, sql`now()`))
+  return bucket
+}
+
 /**
  * Per-address request buckets in Postgres, so the limit holds across
  * serverless instances. Keys are HMACs, and a bucket is deleted once its
@@ -67,31 +97,7 @@ const rateLimitStorage: NonNullable<
     // No trusted address (missing proxy header): don't pool everyone together
     if (key.startsWith("no-trusted-ip|"))
       return { allowed: true, retryAfter: null }
-    const { authRateLimit } = schema
-    const expired = sql`${authRateLimit.resetsAt} <= now()`
-    const [bucket] = await getDb()
-      .insert(authRateLimit)
-      .values({
-        key: bucketKey(key),
-        count: 1,
-        resetsAt: sql`now() + make_interval(secs => ${window})`,
-      })
-      .onConflictDoUpdate({
-        target: authRateLimit.key,
-        set: {
-          count: sql`case when ${expired} then 1 else ${authRateLimit.count} + 1 end`,
-          resetsAt: sql`case when ${expired} then excluded.resets_at else ${authRateLimit.resetsAt} end`,
-        },
-      })
-      .returning({
-        count: authRateLimit.count,
-        resetsAt: authRateLimit.resetsAt,
-      })
-    // A window just began: sweep out every bucket whose window is over
-    if (bucket.count === 1)
-      await getDb()
-        .delete(authRateLimit)
-        .where(lt(authRateLimit.resetsAt, sql`now()`))
+    const bucket = await countBucket(key, window)
     return bucket.count <= max
       ? { allowed: true, retryAfter: null }
       : {
@@ -191,11 +197,14 @@ const limitNewAccounts = async (
   for (const { key, rule } of buckets)
     if ((await bucketCount(key)) >= rule.max) refuse(key)
   if (!count) return
-  // Counting re-checks, so sign-ups arriving together can't pass the limit
-  for (const { key, rule } of buckets)
-    if (!(await rateLimitStorage.consume(key, rule)).allowed) refuse(key)
-  if ((await bucketCount(SITE_KEY)) === NEW_ACCOUNTS_ALERT_PER_HOUR)
-    ctx?.context.logger.error("Unusually many new accounts this hour")
+  // Counting re-checks, so sign-ups arriving together can't pass the limit;
+  // each count goes to one request, so the alert logs once an hour
+  for (const { key, rule } of buckets) {
+    const { count: total } = await countBucket(key, rule.window)
+    if (total > rule.max) refuse(key)
+    if (key === SITE_KEY && total === NEW_ACCOUNTS_ALERT_PER_HOUR)
+      ctx?.context.logger.error("Unusually many new accounts this hour")
+  }
 }
 
 /**
