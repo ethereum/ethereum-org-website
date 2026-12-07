@@ -14,6 +14,7 @@ import {
   type ApiResult,
   CHALLENGE_HEADER,
   requestJson,
+  settleSession,
   solveAccountChallenge,
 } from "./api"
 
@@ -67,6 +68,7 @@ const Signer = ({
   const sign = async (from: `0x${string}`) => {
     onPending?.(true)
     try {
+      await settleSession()
       const nonce = await requestJson<{ nonce: string }>(
         "/api/auth/siwe/nonce",
         {}

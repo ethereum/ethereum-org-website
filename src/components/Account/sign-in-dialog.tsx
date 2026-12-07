@@ -22,7 +22,12 @@ import {
 } from "@/components/ui/dialog-modal"
 import Input from "@/components/ui/input"
 
-import { CHALLENGE_HEADER, isCancelled, solveAccountChallenge } from "./api"
+import {
+  CHALLENGE_HEADER,
+  isCancelled,
+  settleSession,
+  solveAccountChallenge,
+} from "./api"
 import { useAccount, useSaveDisplayName } from "./use-account"
 
 import { authClient } from "@/lib/auth/client"
@@ -208,7 +213,9 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     setHidden(false)
   }
 
-  const finish = async () => {
+  // `newAccount`: a guest's first passkey keeps the guest's older account
+  // row, so the timing below can't tell it's new
+  const finish = async (newAccount = false) => {
     refetch()
     await onSignedIn?.()
     close()
@@ -216,9 +223,10 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
       const { data } = await authClient.getSession()
       if (
         data &&
-        new Date(data.session.createdAt).getTime() -
-          new Date(data.user.createdAt).getTime() <
-          NEW_ACCOUNT_MS &&
+        (newAccount ||
+          new Date(data.session.createdAt).getTime() -
+            new Date(data.user.createdAt).getTime() <
+            NEW_ACCOUNT_MS) &&
         isGeneratedName(data.user.name)
       )
         setPendingName(data.user.name)
@@ -229,17 +237,19 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
 
   const run = async (
     action: () => Promise<{ error: unknown } | void>,
-    onFailed = () => setError(t("account-error"))
+    onFailed = () => setError(t("account-error")),
+    newAccount = false
   ) => {
     setBusy(true)
     setError(null)
     try {
+      await settleSession()
       const result = await action()
       // A rate limit: retrying now only fails again
       if (result?.error && (result.error as { status?: number }).status === 429)
         setError(t("account-error-busy"))
       else if (result?.error) onFailed()
-      else await finish()
+      else await finish(newAccount)
     } catch (caught) {
       if (!isCancelled(caught)) setError(t("account-error"))
     } finally {
@@ -254,14 +264,17 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     )
 
   const createWithPasskey = () =>
-    run(async () =>
-      authClient.passkey.addPasskey({
-        name: t("account-passkey-default-name"),
-        createSession: true,
-        fetchOptions: {
-          headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
-        },
-      })
+    run(
+      async () =>
+        authClient.passkey.addPasskey({
+          name: t("account-passkey-default-name"),
+          createSession: true,
+          fetchOptions: {
+            headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
+          },
+        }),
+      undefined,
+      true
     )
 
   return (
