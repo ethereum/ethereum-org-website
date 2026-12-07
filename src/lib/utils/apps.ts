@@ -45,6 +45,11 @@ const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
     textKey: "page-apps-security-privacy-pools",
     links: [BN254_LINKS.privacyPools],
   },
+  kohaku: {
+    textKey: "page-apps-security-kohaku",
+    href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    linkKey: "page-apps-security-read-advisory",
+  },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],
