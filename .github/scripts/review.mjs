@@ -1,0 +1,355 @@
+#!/usr/bin/env node
+// The first-pass review record: the hidden `ethorg-review` line on a PR's review comment, read by pr-gate.mjs and the Maintenance Desk.
+//   submit   validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
+// Env: REPO, GH_TOKEN, RUN_URL; EVENT_PR and EVENT_SHA when one PR triggered the run.
+import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
+import { pathToFileURL } from "node:url"
+
+export const BOT = "ethorg-agent[bot]"
+export const REVIEW_TITLE = "First-pass review"
+export const BOUNTY_FILES = [
+  "src/data/consensus-bounty-hunters.json",
+  "src/data/execution-bounty-hunters.json",
+]
+const PRODUCT_REVIEW = "needs product review 🕵️"
+const SEVERITIES = ["blocking", "should fix", "nit"]
+const CLAIM_STATUS = ["verified", "contradicted", "unverifiable"]
+const BASES = ["needed", "partly-done", "already-done"]
+const LANES = [
+  "code",
+  "tooling",
+  "data",
+  "content",
+  "listing",
+  "translation",
+  "deps",
+  "docs",
+]
+
+export const RECORD = /<!-- ethorg-(listing|review): (.*?) -->/
+
+export const recordLine = (kind, data) =>
+  `<!-- ethorg-${kind}: ${JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e")} -->`
+
+// The newest review record among comment bodies given oldest first.
+export function parseReview(bodies) {
+  for (const body of [...bodies].reverse()) {
+    const m = body?.match(RECORD)
+    if (m?.[1] !== "review") continue
+    try {
+      return JSON.parse(m[2])
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+// A PR's minimum risk from its changed paths, so PR text can't talk the reviewer below it.
+export function riskFloor(paths) {
+  const level = (f) =>
+    /^(netlify\.toml|next\.config\.[cm]?[jt]s|redirects\.config\.[cm]?js|proxy\.ts)$|^\.github\/workflows\//.test(
+      f
+    )
+      ? 3
+      : /^\.github\/|^(package\.json|pnpm-lock\.yaml)$/.test(f)
+        ? 2
+        : 0
+  let top = { f: "", r: 0 }
+  for (const f of paths) if (level(f) >= top.r) top = { f, r: level(f) }
+  return { floor: `R${top.r}`, floorReason: top.r > 0 ? top.f : "" }
+}
+
+const or = (v, d = "") => (v === null || v === undefined || v === false ? d : v)
+const text = (v) => (typeof v === "string" ? v : JSON.stringify(v ?? null))
+// Untrusted strings: cap length and defuse HTML comments so nothing can fake the data line.
+const clean = (v) =>
+  Array.from(text(v))
+    .slice(0, 500)
+    .join("")
+    .replaceAll("<!--", "&lt;!--")
+    .replaceAll("-->", "--&gt;")
+const trimmed = (s) =>
+  s
+    .split(",")
+    .map((x) => x.replace(/^\s+|\s+$/g, ""))
+    .filter(Boolean)
+const digits = (v) => text(v).replace(/[^0-9]/g, "")
+
+// item: one submit_review call. ctx: { commits: [sha], eventSha, run, floor: riskFloor() }. Throws on an invalid payload.
+export function buildReview(item, { commits, eventSha, run, floor }) {
+  const rawFindings = or(item.findings)
+  const parsed = rawFindings === "" ? [] : JSON.parse(rawFindings)
+  if (!Array.isArray(parsed)) throw new Error("findings is not an array")
+  const all = parsed
+    .map((f) => {
+      if (!SEVERITIES.includes(f?.severity))
+        throw new Error(`bad severity: ${f?.severity}`)
+      const line = text(f.line).match(/[0-9]+/)
+      return {
+        severity: f.severity,
+        file: clean(or(f.file)),
+        line: line ? Number(line[0]) : null,
+        title: clean(or(f.title)),
+        detail: clean(or(f.detail)),
+        fix: clean(or(f.fix)),
+      }
+    })
+    .sort(
+      (a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity)
+    )
+
+  // A malformed claim is dropped or downgraded rather than costing the whole review.
+  let claims = []
+  try {
+    claims = or(JSON.parse(item.claims), [])
+  } catch {
+    // keeps []
+  }
+  claims = (Array.isArray(claims) ? claims : [])
+    .filter((c) => c && typeof c === "object" && !Array.isArray(c))
+    .map((c) => ({
+      claim: clean(or(c.claim)),
+      status: CLAIM_STATUS.includes(c.status) ? c.status : "unverifiable",
+      evidence: clean(or(c.evidence)),
+    }))
+    .slice(0, 10)
+
+  if (!BASES.includes(item.base)) throw new Error(`bad base: ${item.base}`)
+  const lanes =
+    typeof item.lanes === "string" ? [...new Set(trimmed(item.lanes))] : []
+  if (!lanes.length || lanes.some((l) => !LANES.includes(l)))
+    throw new Error("bad lanes")
+  const raised = typeof item.risk !== "string" || floor.floor > item.risk
+  const count = (s) => all.filter((f) => f.severity === s).length
+  return {
+    v: 2,
+    pr: Number(digits(item.pr)),
+    sha:
+      typeof item.sha === "string" && commits.includes(item.sha)
+        ? item.sha
+        : eventSha || (commits.at(-1) ?? null),
+    lanes: lanes.sort(),
+    risk: raised ? floor.floor : item.risk,
+    reason: raised
+      ? `${floor.floor} floor for \`${floor.floorReason}\`; reviewer said ${text(item.risk)}: ${clean(item.reason)}`
+      : clean(item.reason),
+    goal: clean(or(item.goal)),
+    base: item.base,
+    claims,
+    summary: clean(item.summary),
+    findings: all.slice(0, 25),
+    counts: {
+      blocking: count("blocking"),
+      should_fix: count("should fix"),
+      nit: count("nit"),
+    },
+    unreviewed: trimmed(clean(or(item.unreviewed))),
+    run,
+  }
+}
+
+// The review comment for a record; `section` is the listing check, when there is one.
+export function renderComment(r, section = "") {
+  // Visible text gets @-mentions defused so injected text can't ping people or teams.
+  const say = (s) => s.replaceAll("@", "@\u200b")
+  const n = r.counts.blocking + r.counts.should_fix + r.counts.nit
+  const parts = [
+    `## 🔎 ${REVIEW_TITLE} — ${n === 0 ? "no findings" : n === 1 ? "1 finding" : `${n} findings`}`,
+    `**Goal:** ${say(r.goal)}`,
+    say(r.summary) +
+      ({
+        "already-done": " **The base branch already does this.**",
+        "partly-done": " **The base branch already does part of this.**",
+      }[r.base] ?? ""),
+  ]
+  if (r.findings.length)
+    parts.push(
+      r.findings
+        .map(
+          (x, i) =>
+            `${i + 1}. **${x.severity}** \`${x.file}${x.line === null ? "" : `:${x.line}`}\` — ${say(x.title)}` +
+            (x.detail ? `. ${say(x.detail)}` : "") +
+            (x.fix ? ` **Fix:** ${say(x.fix)}` : "")
+        )
+        .join("\n")
+    )
+  if (n > r.findings.length)
+    parts.push(`_${n - r.findings.length} more findings not shown._`)
+  if (section) parts.push(section)
+  if (r.claims.length) {
+    const tally = CLAIM_STATUS.map((s) => [
+      r.claims.filter((c) => c.status === s).length,
+      s,
+    ])
+      .filter(([k]) => k > 0)
+      .map(([k, s]) => `${k} ${s}`)
+      .join(", ")
+    const icon = { verified: "✅", contradicted: "❌", unverifiable: "❔" }
+    const list = r.claims
+      .map(
+        (c) =>
+          `- ${icon[c.status]} ${say(c.claim)}` +
+          (c.evidence ? ` — ${say(c.evidence)}` : "")
+      )
+      .join("\n")
+    parts.push(
+      `<details><summary>PR claims checked: ${tally}</summary>\n\n${list}\n\n</details>`
+    )
+  }
+  if (r.unreviewed.length)
+    parts.push(
+      `_Not reviewed: ${r.unreviewed.map((p) => `\`${p}\``).join(", ")}_`
+    )
+  parts.push(recordLine("review", r))
+  return parts.join("\n\n")
+}
+
+// ---------- GitHub I/O ----------
+const gh = (...args) =>
+  execFileSync("gh", ["api", ...args], {
+    encoding: "utf8",
+    maxBuffer: 64 << 20,
+  })
+const lines = (...args) =>
+  gh("--paginate", ...args)
+    .split("\n")
+    .filter(Boolean)
+
+// Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
+async function listingFor(item, pr) {
+  const research = await import("./listing-research.mjs")
+  let listing = null
+  if (
+    [item.product, item.criteria, item.facts].some(
+      (v) => text(or(v)).length > 2
+    )
+  )
+    try {
+      listing = await research.reviewListing(item)
+    } catch (e) {
+      console.error(e)
+      console.log(`::warning::PR #${pr}: listing research could not be checked`)
+    }
+  // The newest check on the PR, which may be a listing-research follow-up rather than this review.
+  let prev = null
+  try {
+    prev = research.latestRecord(pr)
+  } catch {
+    // keeps null
+  }
+  if (!listing) return { research, listing: prev }
+  // Blocker signals follow fresh research only, so a re-review without it can't undo a maintainer's dismissal.
+  try {
+    listing = research.signal(pr, true, structuredClone(listing), prev)
+  } catch (e) {
+    console.error(e)
+    console.log(`::warning::PR #${pr}: listing blocker signals failed`)
+  }
+  return { research, listing }
+}
+
+async function submitOne(item) {
+  const repo = process.env.REPO
+  const eventPr = process.env.EVENT_PR || ""
+  const pr = digits(item.pr)
+  if (!pr) throw new Error("Item without a PR number")
+  const api = `repos/${repo}/pulls/${pr}`
+  if (eventPr) {
+    if (pr !== eventPr) throw new Error(`PR #${pr} is not the triggering PR`)
+    if (gh(api, "--jq", ".state").trim() !== "open")
+      return console.log(`PR #${pr} closed before the review finished`)
+  } else if (
+    // The agent can write files, so sweeper scope is re-checked here rather than trusted from its workspace.
+    gh(
+      api,
+      "--jq",
+      '.state == "open" and (.draft | not) and .user.type != "Bot"'
+    ).trim() !== "true"
+  )
+    throw new Error(`PR #${pr} is not an open, non-draft, human-authored PR`)
+
+  let review
+  try {
+    review = buildReview(item, {
+      commits: lines(`${api}/commits?per_page=100`, "--jq", ".[].sha"),
+      eventSha: process.env.EVENT_SHA || "",
+      run: process.env.RUN_URL || "",
+      floor: riskFloor(
+        lines(`${api}/files?per_page=100`, "--jq", ".[].filename")
+      ),
+    })
+  } catch (e) {
+    throw new Error(`PR #${pr}: invalid review payload (${e.message})`)
+  }
+
+  const comments = `repos/${repo}/issues/${pr}/comments`
+  const existing = lines(
+    `${comments}?per_page=100`,
+    "--jq",
+    `.[] | select(.user.login == "${BOT}" and (.body | contains("${REVIEW_TITLE}"))) | .id`
+  ).at(-1)
+
+  const { research, listing } = await listingFor(item, pr)
+  let section = ""
+  if (listing) {
+    section = research.section(listing)
+    review.listing = listing
+    gh(
+      "-X",
+      "POST",
+      `repos/${repo}/issues/${pr}/labels`,
+      "-f",
+      `labels[]=${PRODUCT_REVIEW}`
+    )
+  }
+
+  let body = renderComment(review, section)
+  // GitHub rejects comments over 65,536 characters; the listing section is the part that can go.
+  if (Array.from(body).length > 65000 && section)
+    body = body.replace(
+      section,
+      () =>
+        "### 🧾 Listing check\n\n_Too long to show with this review's findings; the data is kept below._"
+    )
+  if (existing) {
+    gh("-X", "PATCH", `${comments}/${existing}`, "-f", `body=${body}`)
+    console.log(`Updated review comment on #${pr}`)
+  } else {
+    gh("-X", "POST", comments, "-f", `body=${body}`)
+    console.log(`Posted review comment on #${pr}`)
+  }
+}
+
+async function submit() {
+  const items = JSON.parse(
+    readFileSync(process.env.GH_AW_AGENT_OUTPUT, "utf8")
+  ).items.filter((i) => i.type === "submit_review")
+  if (!items.length) {
+    console.log("No submit_review calls")
+    process.exit(1)
+  }
+  // One bad item can't stop the rest.
+  for (const item of items)
+    try {
+      await submitOne(item)
+    } catch (e) {
+      console.log(`::error::${e.message}`)
+      process.exitCode = 1
+    }
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  if (process.argv[2] !== "submit") {
+    console.error("usage: review.mjs submit")
+    process.exit(2)
+  }
+  submit().catch((e) => {
+    console.error(e)
+    process.exit(2)
+  })
+}

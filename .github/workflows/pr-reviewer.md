@@ -15,7 +15,7 @@ on:
     - uses: actions/checkout@v6
       with:
         sparse-checkout: |
-          .github/scripts/listing-research.mjs
+          .github/scripts
           .github/CODEOWNERS
         sparse-checkout-cone-mode: false
         persist-credentials: false

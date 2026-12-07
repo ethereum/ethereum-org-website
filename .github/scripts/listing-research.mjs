@@ -3,19 +3,16 @@
 //   match-issue <n>             exit 0 if issue <n> is an outside contributor's listing request
 //   match-reply <n> <comment>   exit 0 if <comment> is the author answering an earlier listing check on <n>, under the follow-up cap
 //   prefetch <n> <dir>          save the issue or PR, its thread, the pages it links and domain-age evidence as plain text for the agent
-//   check < item.json           re-check a submit item's listing fields and quotes; print the verified listing JSON
-//   section < listing.json      print the "Listing check" section of the review comment
-//   latest <n>                  print the newest listing check on an issue or PR, or null
-//   signal <pr> < {record,prev} apply or clear the blocker signals on a PR; print the record with its blockers
 //   submit <n> < item.json      verify a submit_listing item, post the research or follow-up comment and apply its signals
 // Every fetched page is attacker-controlled: it is only ever saved or searched as text, never executed.
 import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 
+import { BOT, RECORD, recordLine } from "./review.mjs"
+
 const REPO = process.env.REPO || "ethereum/ethereum-org-website"
 const TEAM = ["OWNER", "MEMBER", "COLLABORATOR"]
-const BOT = "ethorg-agent[bot]"
 const LISTING_LABELS = ["product 🧰", "wallet 👛", "resource 📚"]
 const AWAITING = "awaiting changes"
 const PRODUCT_REVIEW = "needs product review 🕵️"
@@ -291,8 +288,6 @@ export const coveringPr = (issue, rel) =>
       x.number !== issue.number &&
       x.author === issue.user?.login
   )?.number
-
-const RECORD = /<!-- ethorg-(listing|review): (.*?) -->/
 
 // The bot's listing checks on an item, oldest first: a review's `listing` block or a standalone `ethorg-listing` line.
 export function records(comments) {
@@ -905,8 +900,7 @@ export function followupComment(r, prev, { author, followups }) {
     .join("\n\n")
 }
 
-export const dataLine = (r) =>
-  `<!-- ethorg-listing: ${JSON.stringify(r).replace(/</g, "\\u003c").replace(/>/g, "\\u003e")} -->`
+export const dataLine = (r) => recordLine("listing", r)
 
 const tryWrite = (...a) => {
   try {
@@ -940,7 +934,7 @@ export function issueLabel(record, prev, last) {
 }
 
 // Blockers are must-criteria verified as failing. PR signals change only when the blockers do, so a maintainer's dismissal or label removal sticks.
-function signal(n, isPr, record, prev, to, current = []) {
+export function signal(n, isPr, record, prev, to, current = []) {
   const b = blockers(record, prev)
   record.blocking = b
   const { added, cleared } = blockerChange(b, prev)
@@ -1033,9 +1027,25 @@ async function submit(n, item) {
   )
 }
 
+// The listing block of a PR review (review.mjs): the checked research plus where the product's sites lead.
+export async function reviewListing(item) {
+  const r = await check(item)
+  let body = ""
+  try {
+    body = ghJson(`repos/${REPO}/issues/${num(item.pr)}`).body || ""
+  } catch {
+    // Without the PR body, the sites come from the agent's citations alone.
+  }
+  r.domains = productSites(item, body)
+  r.siteAge = await pool(r.domains, 3, domainAge)
+  r.related = related(r.domains, num(item.pr))
+  return r
+}
+
+export const latestRecord = (n) => latest(itemComments(n)).record
+
 async function main() {
   const [cmd, ...args] = process.argv.slice(2)
-  const stdin = () => JSON.parse(readFileSync(0, "utf8"))
   if (cmd === "match") await match(args[0])
   else if (cmd === "match-issue") {
     const i = ghJson(`repos/${REPO}/issues/${args[0]}`)
@@ -1070,27 +1080,8 @@ async function main() {
         : 1
     )
   else if (cmd === "prefetch") await prefetch(args[0], args[1])
-  else if (cmd === "latest")
-    process.stdout.write(JSON.stringify(latest(itemComments(args[0])).record))
-  else if (cmd === "signal") {
-    const { record, prev } = stdin()
-    process.stdout.write(JSON.stringify(signal(args[0], true, record, prev)))
-  } else if (cmd === "submit") await submit(num(args[0]), stdin())
-  else if (cmd === "check") {
-    const item = JSON.parse(readFileSync(0, "utf8"))
-    const r = await check(item)
-    let body = ""
-    try {
-      body = ghJson(`repos/${REPO}/issues/${num(item.pr)}`).body || ""
-    } catch {
-      // Without the PR body, the sites come from the agent's citations alone.
-    }
-    r.domains = productSites(item, body)
-    r.siteAge = await pool(r.domains, 3, domainAge)
-    r.related = related(r.domains, num(item.pr))
-    process.stdout.write(JSON.stringify(r))
-  } else if (cmd === "section")
-    process.stdout.write(section(JSON.parse(readFileSync(0, "utf8"))))
+  else if (cmd === "submit")
+    await submit(num(args[0]), JSON.parse(readFileSync(0, "utf8")))
   else throw new Error(`unknown command: ${cmd}`)
 }
 
