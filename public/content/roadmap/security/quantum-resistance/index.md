@@ -148,6 +148,8 @@ In February 2026, Vitalik Buterin [published a roadmap](https://x.com/VitalikBut
 
 Validators will register their post-quantum keys ahead of time (EIP-8483, proposed for Hegotá), so a later upgrade can switch consensus over to them.
 
+**Still being decided**: Two consensus designs are being developed in parallel. One makes today's protocol, Gasper, post-quantum. That is likely the smaller change, but it may need more compromises. The other moves to a new "decoupled" consensus design, which many researchers favor as the long-term end state. Core developers dropped a decoupled design that kept BLS signatures in November 2026, and the choice between the two post-quantum paths is still open.
+
 <ExpandableCard title="Why can't Ethereum just replace BLS with a quantum-safe scheme?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked why cant ethereum just replace BLS?">
 
 The aggregation property that makes BLS efficient (combining hundreds of thousands of signatures into one) does not have an obvious quantum-safe equivalent. Post-quantum signatures are also much larger than BLS signatures. Simply swapping one for the other would make Ethereum's consensus layer significantly slower and more expensive. That is why the team is building leanVM, a tool that uses zero-knowledge proofs to aggregate quantum-safe signatures efficiently.
@@ -183,6 +185,53 @@ This is a pragmatic approach. Users and wallets that want post-quantum protectio
 **Why it is vulnerable**: Many popular ZK-proof systems (SNARKs using elliptic curve pairings) rely on quantum-vulnerable assumptions. One of these curves, BN254, is now considered unsafe even without a quantum computer. In December 2026 the Ethereum Foundation [advised](https://blog.ethereum.org/2026/12/06/bn254-security-warning) Tornado Cash users to calmly withdraw their funds, and rollups, bridges and apps that use BN254 proofs to review their defenses.
 
 **The approach**: STARKs, which rely on hash functions rather than elliptic curves, are already quantum-resistant and are used by several rollups. Natural ecosystem adoption of STARK-based systems is already providing post-quantum security at the application layer.
+
+### Why the new signatures are harder to handle {#signature-sizes}
+
+Post-quantum signatures are much larger than the ones Ethereum uses today, which is why aggregation and careful scheduling matter.
+
+| Signature | Used for | Size |
+|-----------|----------|------|
+| ECDSA (secp256k1) | Accounts today | 65 bytes |
+| BLS (BLS12-381) | Validators today | 96 bytes |
+| leanXMSS | Validators, post-quantum | 2,404 bytes |
+| leanSPHINCS | Accounts, post-quantum candidate | 7,740 bytes |
+
+leanXMSS keys are also stateful: a key must never sign from two machines at once, or it can be compromised. That changes how stakers handle backups and failover.
+
+## Who is affected {#who-is-affected}
+
+For most people, nothing changes today. Teams that build on or run Ethereum have work to do before the upgrades arrive. [pq.ethereum.org](https://pq.ethereum.org) keeps a checklist for each group.
+
+| Who | What changes | What to do now |
+|-----|--------------|----------------|
+| ETH holders and app users | Later, your wallet will offer to move your account to post-quantum signatures. | Nothing. Be wary of anything sold as making your account quantum-safe today. |
+| Wallet and multisig teams | Frame transactions let an account adopt a new signature scheme, but do not choose one or migrate anyone automatically. Hash-based keys are stateful, so restoring a seed is not the same as safely resuming signing. | Prototype account migration on frame transactions, and design recovery and backups for stateful keys. |
+| App and smart contract developers | Contracts that still accept an account's old ECDSA signature, such as token permits through `ecrecover`, keep a legacy path open. Larger signatures could raise gas costs. | List every place your contracts verify a signature, and don't assume an account is controlled by a single ECDSA key. |
+| Rollups, L2s and bridges | Blob commitments move from KZG to hash-based commitments. Sequencer and admin keys, bridges, cross-chain messaging and, for zk-rollups, the proof system all need upgrading. | Map every key that controls large amounts of value, and check which proofs and contracts rely on today's curves, including BN254. |
+| Tooling, library and infrastructure providers | Code built around ECDSA and BLS key and signature sizes needs rework. Signatures get much larger and verification gets heavier. | Find where your code assumes today's sizes and formats, and plan for aggregation and Keccak-256. |
+| Client developers | New signature, key registration and aggregation code, all formally specified and verified. | Implement against [EthLib](https://github.com/ethereum/EthLib) and the specification tests, and join the devnets. |
+| Staking pools and operators | Every validator registers a post-quantum key. Stateful keys change failover, because two machines signing with one key can compromise it. | Plan key generation, registration, rotation and failover for stateful keys. |
+| Solo stakers and home node operators | The same key change, and larger signatures that need watching for hardware and bandwidth. | Nothing yet. Follow EIP-8483 and EIP-8450 to see how key registration will work. |
+| DAOs, protocol admins, exchanges and custodians | Long-lived governance, upgrade and admin keys that control a lot of value are among the biggest risks. | List the keys that can upgrade, pause or move funds, plan how each one rotates, and ask your wallet and multisig providers about their plans. |
+
+## Proposals to follow {#proposals-to-follow}
+
+These Ethereum Improvement Proposals (EIPs) carry the post-quantum work. Status is as of December 2026. "Considered" and "Proposed" mean core developers are discussing them for an upgrade, not that they will ship. Live status is on [Forkcast](https://forkcast.org/pqai/).
+
+| EIP | What it does | Status |
+|-----|--------------|--------|
+| [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) | Frame transactions: accounts choose their own signature rules | Scheduled for Hegotá |
+| [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298) | Lets an existing account adopt new code, part of moving it off ECDSA | Considered for Hegotá |
+| [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) | Restricts `ecrecover` for accounts with code, closing the old-key path in contracts | Considered for Hegotá |
+| [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) | Validators register post-quantum key material | Proposed for Hegotá |
+| [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365) | Stops new validators using old BLS withdrawal credentials | Considered for Hegotá |
+| [EIP-8450](https://eips.ethereum.org/EIPS/eip-8450) | Post-quantum consensus key registry | Draft |
+| [EIP-8310](https://eips.ethereum.org/EIPS/eip-8310) | Keystore format for stateful post-quantum keys | Draft |
+| [EIP-8292](https://eips.ethereum.org/EIPS/eip-8292) | Post-quantum attestation aggregators | Draft |
+| [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) | Combining signatures and proofs in the mempool | Draft |
+| [EIP-8479](https://forkcast.org/eips/8479) | Post-quantum data sampling (PeerDAS) with hash-based commitments | Draft |
+| [EIP-8355](https://eips.ethereum.org/EIPS/eip-8355) | Precompiles for ML-DSA, a lattice-based signature | Declined for Hegotá |
 
 ## NIST standards {#nist-standards}
 
@@ -268,6 +317,10 @@ No. Ethereum has one of the most structured post-quantum programs of any blockch
 ## Further reading {#further-reading}
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_
+- [Post-quantum breakout calls and agendas](https://github.com/ethereum/pm) - _ethereum/pm_
+- [Hegotá upgrade tracker](https://forkcast.org/upgrade/hegota/) - _Forkcast_
+- [leanVM](https://github.com/leanEthereum/leanVM) and [leanEthereum repositories](https://github.com/leanEthereum) - _Lean Ethereum_
+- [EthLib: formal specification of Ethereum's primitives](https://github.com/ethereum/EthLib) - _Ethereum Foundation_
 - [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_
 - [PQAI #1: Keccak-256 for Ethereum's post-quantum, post-AI era](https://blog.ethereum.org/2026/11/24/pqai-1) - _Ethereum Foundation_
 - [A security warning about the BN254 curve](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _Ethereum Foundation_
