@@ -1,0 +1,767 @@
+<title>Repo Maintenance Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky header (progress + proposal switch + filters) over one working surface per proposal; detail drawer slides in from the right. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --sunk: #eef0f4; --line: #dde1e8; --fg: #1b2230; --muted: #5d6677; --faint: #8a93a3;
+  --accent: #2d5bd7; --accent-soft: #e4ebfb;
+  --ok: #1f8a4c; --ok-soft: #e1f3e8; --warn: #b26a00; --warn-soft: #fbefd9; --bad: #c2362f; --bad-soft: #f9e2e0;
+  --r0: #9aa3b2; --r1: #3f8fc9; --r2: #d48a12; --r3: #c2362f;
+  --t-bot: #7b8494; --t-team: #1f8a4c; --t-ef: #2d5bd7; --t-legit: #138a8a; --t-likely: #5aa9a9; --t-unclear: #b8860b; --t-promo: #d0661c; --t-farming: #c2362f;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --panel: #1a1e26; --sunk: #222731; --line: #2e3542; --fg: #e5e9f0; --muted: #a0a9b8; --faint: #707a8b;
+  --accent: #7d9ef5; --accent-soft: #233157;
+  --ok: #4cc283; --ok-soft: #173826; --warn: #e8a640; --warn-soft: #3a2c12; --bad: #f0706a; --bad-soft: #42201e;
+  --r0: #6f7889; --r1: #5aa8e0; --r2: #e8a640; --r3: #f0706a;
+  --t-bot: #8a93a3; --t-team: #4cc283; --t-ef: #7d9ef5; --t-legit: #3fbcbc; --t-likely: #7cc5c5; --t-unclear: #e0b44a; --t-promo: #f08a45; --t-farming: #f0706a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --panel: #1a1e26; --sunk: #222731; --line: #2e3542; --fg: #e5e9f0; --muted: #a0a9b8; --faint: #707a8b;
+  --accent: #7d9ef5; --accent-soft: #233157;
+  --ok: #4cc283; --ok-soft: #173826; --warn: #e8a640; --warn-soft: #3a2c12; --bad: #f0706a; --bad-soft: #42201e;
+  --r0: #6f7889; --r1: #5aa8e0; --r2: #e8a640; --r3: #f0706a;
+  --t-bot: #8a93a3; --t-team: #4cc283; --t-ef: #7d9ef5; --t-legit: #3fbcbc; --t-likely: #7cc5c5; --t-unclear: #e0b44a; --t-promo: #f08a45; --t-farming: #f0706a;
+  color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--sans); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel) }
+a { color: var(--accent) }
+button, select, input, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line) }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 12px }
+.brand { display: flex; flex-direction: column; min-width: 0 }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance }
+.brand small { color: var(--muted); font-size: 12px }
+.refresh { font-weight: 600 }
+.progress { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; min-width: 0; flex-wrap: wrap }
+.bar { flex: 1 1 160px; height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; display: flex; min-width: 120px }
+.bar i { display: block; height: 100% }
+.kpis { display: flex; gap: 16px; flex-wrap: wrap }
+.kpi { display: flex; flex-direction: column; line-height: 1.15 }
+.kpi b { font: 600 16px var(--mono) }
+.kpi span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em }
+.spark { display: block }
+.tabs { display: flex; gap: 4px; background: var(--sunk); padding: 3px; border-radius: 8px }
+.tabs button { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; font-weight: 600; color: var(--muted); text-align: left }
+.tabs button[aria-selected="true"] { background: var(--panel); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .12) }
+.tabs button small { display: block; font-weight: 400; font-size: 11px }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 8px 10px; align-items: center; border-top: 1px solid var(--line) }
+.fgroup { display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
+.fgroup > span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 2px }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 2px 9px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg) }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none }
+#q { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 8px; width: 220px; max-width: 100% }
+.clear { border: 0; background: none; color: var(--accent); font-size: 12px; padding: 2px 4px }
+.count { color: var(--muted); font-size: 12px; margin-left: auto }
+.chip.more { font-weight: 600 }
+.bulk { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px }
+.morebox { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 8px; border-top: 1px dashed var(--line) }
+.filters { padding-block: 6px 8px }
+
+main { padding-block: 16px 48px }
+.empty { padding: 48px 16px; text-align: center; color: var(--muted) }
+
+/* pills */
+.p { font: 600 11px var(--mono); padding: 1px 6px; border-radius: 4px; display: inline-block; white-space: nowrap }
+.P1 { background: var(--bad); color: var(--panel) } .P2 { background: var(--warn); color: var(--panel) } .P3 { background: var(--sunk); color: var(--fg) } .P4 { background: transparent; color: var(--faint); border: 1px solid var(--line) }
+.risk { font: 600 11px var(--mono); padding: 1px 5px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap }
+.risk.est { border-style: dashed }
+.trust { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap }
+.status { font-size: 12px; padding: 1px 7px; border-radius: 4px; white-space: nowrap; background: var(--sunk) }
+.st-good { background: var(--ok-soft); color: var(--ok) } .st-warn { background: var(--warn-soft); color: var(--warn) } .st-bad { background: var(--bad-soft); color: var(--bad) } .st-muted { color: var(--faint) }
+.ai { font: 12px var(--mono); white-space: nowrap }
+.ai .b { color: var(--bad) } .ai .s { color: var(--warn) } .ai .n { color: var(--faint) }
+.tri { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; color: var(--muted) }
+.tri.doing { border-color: var(--accent); color: var(--accent) } .tri.waiting { border-color: var(--warn); color: var(--warn) } .tri.done { background: var(--ok-soft); border-color: transparent; color: var(--ok) } .tri.close { background: var(--bad-soft); border-color: transparent; color: var(--bad) }
+.upd { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em }
+.lane { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; white-space: nowrap }
+.kind { font: 600 10px var(--mono); color: var(--faint) }
+
+/* proposal A: queue */
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px }
+table { border-collapse: collapse; width: 100%; min-width: 1080px }
+th { position: sticky; top: 0; background: var(--panel); text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap }
+th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit }
+th button[data-dir]::after { content: attr(data-dir); margin-left: 4px; color: var(--accent) }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+tr.row { cursor: pointer }
+tr.row:hover td { background: var(--sunk) }
+tr.row.sel td { background: var(--accent-soft) }
+.ttl { font-weight: 500; display: block; max-width: 420px }
+.sub { color: var(--muted); font-size: 12px; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px }
+.next { font-size: 12px; font-weight: 600; white-space: nowrap }
+
+/* proposal B: board */
+.matrix-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 16px; margin-bottom: 20px }
+.matrix { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px }
+.matrix table { min-width: 520px }
+.matrix th, .matrix td { border: 0; padding: 3px; text-align: center }
+.matrix th.rowh { text-align: left; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--fg) }
+.cell { width: 100%; min-height: 34px; border: 1px solid transparent; border-radius: 5px; font: 600 13px var(--mono) }
+.cell[aria-pressed="true"] { border-color: var(--fg) }
+.cell:disabled { cursor: default; color: var(--faint) }
+.legend { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px }
+.legend h3 { margin: 0; font-size: 13px; color: var(--fg) }
+.legend p { margin: 0 }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px }
+.col { background: var(--sunk); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.col h3 { margin: 0; padding: 2px 4px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px }
+.col h3 small { color: var(--muted); font-weight: 400 }
+.col p.hint { margin: -4px 4px 0; font-size: 11px; color: var(--muted) }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; text-align: left; width: 100% }
+.card.sel { border-color: var(--accent) }
+.card .row1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.card .t { font-weight: 500; font-size: 13px }
+
+/* proposal C: people */
+.people { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start }
+.plist { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
+.plist h3 { margin: 0; padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--sunk); display: flex; justify-content: space-between }
+.prow { display: flex; gap: 10px; align-items: center; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px 12px; text-align: left }
+.prow:hover { background: var(--sunk) } .prow.sel { background: var(--accent-soft) }
+.prow .nm { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.prow .meta { font-size: 11px; color: var(--muted) }
+.profile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.profile h2 { margin: 0; font-size: 18px }
+.signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px }
+.sig { border: 1px solid var(--line); border-radius: 6px; padding: 8px }
+.sig b { display: block; font: 600 16px var(--mono) }
+.sig span { font-size: 11px; color: var(--muted) }
+.sig.bad { border-color: var(--bad); } .sig.good { border-color: var(--ok) } .sig.warn { border-color: var(--warn) }
+.reasons { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px }
+.classify { display: flex; flex-wrap: wrap; gap: 6px }
+.classify button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center }
+.classify button[aria-pressed="true"] { border-color: var(--fg); font-weight: 600 }
+.items { display: flex; flex-direction: column; gap: 6px }
+
+/* drawer */
+#drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgb(0 0 0 / .12); z-index: 20; overflow-y: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 18px; display: flex; flex-direction: column; gap: 16px }
+#drawer h2 { margin: 0; font-size: 17px; text-wrap: balance }
+.dclose { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); border: 0; background: var(--sunk); border-radius: 6px; padding: 4px 10px }
+.sec { display: flex; flex-direction: column; gap: 6px }
+.sec > h4 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint) }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: 13px }
+.kv dt { color: var(--muted) } .kv dd { margin: 0; min-width: 0 }
+.finding { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; font-size: 13px }
+.finding.blocking { border-color: var(--bad) } .finding.should { border-color: var(--warn) }
+.finding code { font: 12px var(--mono); color: var(--muted); word-break: break-all }
+.finding p { margin: 2px 0 0; color: var(--muted) }
+.triage { display: flex; flex-wrap: wrap; gap: 6px }
+.triage button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; font-size: 13px }
+.triage button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg) }
+textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 8px; resize: vertical }
+.note { font-size: 12px; color: var(--muted) }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; font-size: 13px; text-decoration: none; color: var(--fg); display: inline-block }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--panel) }
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 6px; font-size: 13px; z-index: 30 }
+
+@media (max-width: 860px) {
+  .matrix-wrap, .people { grid-template-columns: minmax(0, 1fr) }
+  .count { margin-left: 0 }
+}
+@media (prefers-reduced-motion: no-preference) { #drawer { animation: slide .16s ease-out } @keyframes slide { from { transform: translateX(24px); opacity: .6 } } }
+</style>
+
+<header>
+  <div class="top wrap">
+    <div class="brand">
+      <h1>Repo Maintenance Desk</h1>
+      <small id="meta">ethereum/ethereum-org-website · loading snapshot…</small>
+    </div>
+    <div class="progress">
+      <div class="bar" id="pbar" title="Triage progress across all open items"></div>
+      <div class="kpis" id="kpis"></div>
+      <svg class="spark" id="spark" width="120" height="30" viewBox="0 0 120 30" aria-label="Open items over time"></svg>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Dashboard proposal">
+      <button role="tab" id="tab-queue" data-view="queue"><span>A · Queue</span><small>ranked triage table</small></button>
+      <button role="tab" id="tab-board" data-view="board"><span>B · Board</span><small>risk × trust → next action</small></button>
+      <button role="tab" id="tab-people" data-view="people"><span>C · People</span><small>contributor-first</small></button>
+    </div>
+  </div>
+  <div class="filters wrap" id="filters"></div>
+</header>
+<main class="wrap" id="main"><div class="empty">Loading the latest snapshot…</div></main>
+<aside id="drawer" hidden aria-label="Item details"></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const TRUST = {
+  team:    { label: "Team", color: "var(--t-team)", w: 3 },
+  ef:      { label: "EF member", color: "var(--t-ef)", w: 3 },
+  bot:     { label: "Bots & automation", color: "var(--t-bot)", w: 2 },
+  legit:   { label: "Legit", color: "var(--t-legit)", w: 2.5, contrib: true },
+  likely:  { label: "Likely legit", color: "var(--t-likely)", w: 1.5, contrib: true },
+  unclear: { label: "Unclear", color: "var(--t-unclear)", w: .5, contrib: true },
+  promo:   { label: "Self-promo", color: "var(--t-promo)", w: -1, contrib: true },
+  farming: { label: "Farming", color: "var(--t-farming)", w: -2, contrib: true },
+}
+const RISKS = ["R3", "R2", "R1", "R0"]
+const RISK_COLOR = { R0: "var(--r0)", R1: "var(--r1)", R2: "var(--r2)", R3: "var(--r3)" }
+const LANE_RISK = { code: 2, tooling: 2, data: 1, content: 1, translation: 1, deps: 1, docs: 0 }
+const TRIAGE = {
+  todo:    { label: "Not triaged" },
+  doing:   { label: "In review" },
+  waiting: { label: "Waiting on author" },
+  done:    { label: "Reviewed" },
+  close:   { label: "To close" },
+}
+const ACTIONS = {
+  merge:  { label: "Merge", hint: "Green, mergeable, nothing blocking" },
+  review: { label: "Review", hint: "Needs a maintainer read" },
+  triage: { label: "Triage issue", hint: "No team response yet" },
+  ping:   { label: "Ping author", hint: "Findings or conflicts on their side" },
+  verify: { label: "Verify & close", hint: "A merged PR references it; confirm it's done, then close" },
+  close:  { label: "Close", hint: "Self-promo, farming or AI says likely close" },
+  wait:   { label: "Wait", hint: "Drafts and items waiting on the author" },
+  backlog:{ label: "Team backlog", hint: "Issues the team opened; plan, don't triage" },
+}
+const AUTOMATION = new Set(["ethorg-agent", "ethorg-agent-code", "dependabot", "github-actions", "renovate", "crowdin-bot"])
+const LISTING = /^public\/content\/(?!translations\/)(.*\/)?(nodes-as-a-service|data-and-analytics|backend|block-explorers|frameworks|grants|get-involved|security|staking-products|wallets|bridges|dapps|tools)\/index\.md$|^src\/data\/(wallets|exchanges|apps|dapps|developer|community|layer-2|networks|externalTutorials)|^public\/images\/(wallets|exchanges|dapps|apps|developers|layer-2)/
+const DAY = 864e5
+
+const S = {
+  data: null, items: [], byId: new Map(),
+  triage: {}, authorsDb: {}, snapshots: [], reqs: {},
+  view: "queue", sel: null, person: null, filtersOpen: false,
+  f: { q: "", kind: new Set(), trust: new Set(), risk: new Set(), prio: new Set(), status: new Set(), lane: new Set(), tri: new Set(), ai: new Set(), mine: false, cell: null },
+  sort: { key: "score", dir: -1 },
+  db: null, user: null, me: null, names: {},
+}
+
+const $ = (s, el = document) => el.querySelector(s)
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const ago = (iso) => {
+  if (!iso) return "—"
+  const d = (Date.now() - Date.parse(iso)) / DAY
+  return d < 1 ? `${Math.max(1, Math.round(d * 24))}h` : d < 60 ? `${Math.round(d)}d` : d < 730 ? `${Math.round(d / 30)}mo` : `${(d / 365).toFixed(1)}y`
+}
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 2400) }
+
+// ---------- derivation ----------
+function investigate(login) {
+  const a = S.data.authors[login]
+  if (!a) return { cls: "unclear", reasons: ["No profile data in this snapshot"], a: null, listing: [] }
+  const age = (Date.now() - Date.parse(a.createdAt)) / DAY
+  const theirs = S.data.prs.filter((p) => p.author === login)
+  const listingPrs = theirs.filter((p) => { const n = p.files.filter((f) => LISTING.test(f)).length; return n && (n * 2 >= p.files.length || /\badd\b.*\b(to|listing)\b/i.test(p.title)) })
+  const listing = [...new Set(listingPrs.flatMap((p) => p.files.filter((f) => LISTING.test(f))))]
+  const reasons = []
+  let cls
+  if (a.trustedContributor || a.repoMerged >= 3) {
+    cls = "legit"; reasons.push(a.trustedContributor ? "In the ethereum-org-contributors team" : `${a.repoMerged} PRs merged in this repo`)
+  } else if (listingPrs.length && a.repoMerged === 0) {
+    cls = "promo"; reasons.push(`Edits listing pages with no prior merges: ${listing.slice(0, 2).map((f) => f.split("/").slice(-2).join("/")).join(", ")}`)
+    if (a.bio || a.company || a.website) reasons.push(`Profile names a product or company: ${[a.company, a.website, a.bio].filter(Boolean).join(" · ").slice(0, 90)}`)
+  } else if ((a.yearPrs ?? 0) >= 300 && a.followers < 30) {
+    cls = "farming"; reasons.push(`${a.yearPrs} PRs across GitHub in the last year with ${a.followers} followers`)
+  } else if (age < 120 && a.repoOpen + a.repoClosedUnmerged >= 3) {
+    cls = "farming"; reasons.push(`Account is ${Math.round(age)} days old with ${a.repoOpen + a.repoClosedUnmerged} PRs here and none merged`)
+  } else if (a.repoMerged >= 1 || (age > 730 && a.followers >= 10)) {
+    cls = "likely"; reasons.push(a.repoMerged ? `${a.repoMerged} PR merged here before` : `Established account (${ago(a.createdAt)}, ${a.followers} followers)`)
+  } else {
+    cls = "unclear"; reasons.push(age < 90 ? `New account, created ${Math.round(age)} days ago` : "Little public history to go on")
+  }
+  if (a.repoClosedUnmerged >= 2 && !a.repoMerged) reasons.push(`${a.repoClosedUnmerged} PRs here were closed without merging`)
+  return { cls, reasons, a, listing, age }
+}
+
+function trustOf(login, bot) {
+  if (bot || AUTOMATION.has(login)) return { tier: "bot", auto: true }
+  if (S.data.team.includes(login)) return { tier: "team", auto: true }
+  if (S.data.authors[login]?.ef) return { tier: "ef", auto: true }
+  const o = S.authorsDb[login]?.cls
+  const inv = investigate(login)
+  return { tier: o || inv.cls, auto: !o, guess: inv.cls }
+}
+
+function laneOfPath(f) {
+  if (/^public\/content\/translations\/|^src\/intl\/(?!en\/)/.test(f)) return "translation"
+  if (/^public\/content\/|^src\/intl\/en\//.test(f)) return "content"
+  if (/^src\/data\//.test(f)) return "data"
+  if (/(^|\/)(package\.json|pnpm-lock\.yaml)$/.test(f)) return "deps"
+  if (/^docs\/|README|CONTRIBUTING|\.md$/.test(f)) return "docs"
+  if (/^\.github\/|^src\/scripts\/|^\.|config\.(ts|js|mjs)$/.test(f)) return "tooling"
+  return "code"
+}
+
+function derivePr(p) {
+  const ai = p.ai
+  const lanes = ai?.lanes?.length ? ai.lanes : [...new Set(p.files.map(laneOfPath))]
+  let risk = ai?.risk || null, riskEst = false
+  if (!risk) { riskEst = true; risk = "R" + Math.max(0, ...lanes.map((l) => LANE_RISK[l] ?? 1)) }
+  const counts = ai?.counts || null
+  const lastCR = p.reviews.filter((r) => r.state === "CHANGES_REQUESTED").map((r) => r.at).sort().pop()
+  const pushedAfterCR = lastCR && p.lastCommitAt > lastCR
+  const pushedAfterAi = ai?.at && p.lastCommitAt > ai.at
+  const aiBlocked = (counts?.blocking > 0 || ai?.verdict === "needs-work") && !pushedAfterAi
+  let status
+  if (p.draft) status = ["Draft", "st-muted"]
+  else if (p.mergeable === "CONFLICTING") status = ["Conflicts", "st-bad"]
+  else if (p.ci === "FAILURE" || p.ci === "ERROR") status = ["CI failing", "st-bad"]
+  else if (p.reviewDecision === "CHANGES_REQUESTED") status = pushedAfterCR ? ["Updated after changes", "st-warn"] : ["Awaiting author", "st-muted"]
+  else if (aiBlocked) status = ["AI found blockers", "st-warn"]
+  else if (p.reviewDecision === "APPROVED") status = ["Approved", "st-good"]
+  else if (p.ci === "PENDING") status = ["CI running", ""]
+  else status = ["Ready for review", "st-good"]
+  return { lanes, risk, riskEst, counts, status: status[0], statusTone: status[1], pushedAfterCR, aiBlocked, aiStale: ai && !ai.legacy && ai.sha !== p.sha,
+    aiState: !ai ? "missing" : ai.legacy ? "legacy" : ai.sha !== p.sha ? "stale" : "typed" }
+}
+
+function deriveIssue(i) {
+  const lanes = []
+  const L = i.labels.join(" ").toLowerCase()
+  if (/bug/.test(L)) lanes.push("bug")
+  if (/feature|enhancement/.test(L)) lanes.push("feature")
+  if (/content/.test(L)) lanes.push("content")
+  if (/translation/.test(L)) lanes.push("translation")
+  if (/design/.test(L)) lanes.push("design")
+  if (!lanes.length) lanes.push("other")
+  const openPr = i.linkedPrs.some((x) => x.state === "OPEN")
+  const merged = i.linkedPrs.filter((x) => x.state === "MERGED")
+  let status
+  if (merged.length && !openPr) status = ["Linked PR merged", "st-good"]
+  else if (S.data.team.includes(i.author)) status = [i.assignees.length ? "Team · assigned" : "Team backlog", "st-muted"]
+  else if (!i.lastTeamTouch && i.labels.every((l) => /triage/i.test(l))) status = ["Needs triage", "st-warn"]
+  else if (!i.lastTeamTouch) status = ["No team reply", "st-warn"]
+  else if (openPr) status = ["Has open PR", "st-good"]
+  else if (Date.now() - Date.parse(i.updatedAt) > 90 * DAY) status = ["Stale", "st-muted"]
+  else if (i.assignees.length) status = ["Assigned", ""]
+  else status = ["Discussed", ""]
+  return { lanes, risk: null, riskEst: false, status: status[0], statusTone: status[1], openPr, merged }
+}
+
+function nextAction(x) {
+  const t = x.trust.tier
+  if (x.kind === "issue") {
+    if (t === "farming" || t === "promo") return "close"
+    if (x.status === "Linked PR merged") return "verify"
+    if (t === "team") return "backlog"
+    if (!x.lastTeamTouch) return "triage"
+    return x.openPr ? "review" : "wait"
+  }
+  if (x.draft) return "wait"
+  if (t === "promo" || t === "farming" || x.ai?.verdict === "likely-close") return "close"
+  if (x.status === "Awaiting author") return "wait"
+  if (x.status === "Conflicts" || x.status === "CI failing" || x.status === "AI found blockers") return "ping"
+  if ((x.reviewDecision === "APPROVED" || (t === "team" && x.risk <= "R1")) && x.ci === "SUCCESS" && x.mergeable === "MERGEABLE" && !x.counts?.blocking) return "merge"
+  return "review"
+}
+
+function score(x) {
+  const parts = []
+  const add = (label, v) => { if (v) parts.push([label, v]) }
+  add(`trust: ${TRUST[x.trust.tier].label}`, TRUST[x.trust.tier].w)
+  if (x.risk) add(`risk ${x.risk}${x.riskEst ? " (est.)" : ""}`, +x.risk[1] * (x.riskEst ? .75 : 1))
+  const waited = (Date.now() - Date.parse(x.lastTeamTouch || x.createdAt)) / DAY
+  add(`waiting ${Math.round(waited)}d on us`, Math.min(waited / 7, 4) * .5)
+  add("action", { merge: 2, verify: 1.5, review: .5, triage: 1, ping: -.5, close: 1, wait: -3, backlog: -4 }[x.action])
+  if (x.status === "Updated after changes") add("author pushed after changes requested", 1.5)
+  if (x.counts?.blocking) add(`${x.counts.blocking} blocking finding(s)`, .5)
+  const s = parts.reduce((a, [, v]) => a + v, 0)
+  return { s, parts, prio: s >= 6 ? "P1" : s >= 4 ? "P2" : s >= 2 ? "P3" : "P4" }
+}
+
+function build() {
+  const all = [...S.data.prs, ...S.data.issues].map((r) => {
+    const x = { ...r, id: `${r.kind}-${r.number}`, trust: trustOf(r.author, r.bot) }
+    if (x.trust.tier === "team") x.lastTeamTouch ||= x.createdAt
+    Object.assign(x, r.kind === "pr" ? derivePr(r) : deriveIssue(r))
+    x.action = nextAction(x)
+    Object.assign(x, (({ s, parts, prio }) => ({ score: s, parts, prio }))(score(x)))
+    return x
+  })
+  S.items = all
+  S.byId = new Map(all.map((x) => [x.id, x]))
+}
+
+const AI_STATES = { missing: "Not reviewed", stale: "New commits since", legacy: "Old format", typed: "Reviewed" }
+const reqPending = (x) => { const r = S.reqs[x.id]; return !!r && (!x.ai || Date.parse(x.ai.at) < Date.parse(r.at)) }
+const tri = (x) => S.triage[x.id]?.state || "todo"
+const triUpdated = (x) => { const t = S.triage[x.id]; return t && t.state !== "todo" && t.at && Date.parse(x.updatedAt) > Date.parse(t.at) + 6e4 }
+
+function filtered(skipCell) {
+  const f = S.f, q = f.q.trim().toLowerCase()
+  return S.items.filter((x) => {
+    if (f.kind.size && !f.kind.has(x.kind)) return false
+    if (f.trust.size && !f.trust.has(x.trust.tier)) return false
+    if (f.risk.size && !f.risk.has(x.risk || "none")) return false
+    if (f.prio.size && !f.prio.has(x.prio)) return false
+    if (f.status.size && !f.status.has(x.status)) return false
+    if (f.lane.size && !x.lanes.some((l) => f.lane.has(l))) return false
+    if (f.tri.size && !f.tri.has(tri(x))) return false
+    if (f.ai.size && !f.ai.has(x.aiState || "n/a")) return false
+    if (f.mine && S.triage[x.id]?.owner !== S.me?.id) return false
+    if (!skipCell && f.cell && (x.trust.tier !== f.cell[0] || (x.risk || "none") !== f.cell[1])) return false
+    if (q && !`${x.number} ${x.title} ${x.author} ${x.labels.join(" ")}`.toLowerCase().includes(q)) return false
+    return true
+  })
+}
+
+// ---------- shared bits ----------
+const trustHtml = (x) => `<span class="trust" title="${esc(x.trust.auto ? "Automatic classification" : "Set by a maintainer")}"><i class="dot" style="background:${TRUST[x.trust.tier].color}"></i>${esc(TRUST[x.trust.tier].label)}${x.trust.auto || !TRUST[x.trust.tier].contrib ? "" : " ✓"}</span>`
+const riskHtml = (x) => x.risk ? `<span class="risk${x.riskEst ? " est" : ""}" style="color:${RISK_COLOR[x.risk]}" title="${x.riskEst ? "Estimated from changed paths; no typed AI review yet" : esc(x.ai?.reason || "")}">${x.riskEst ? "~" : ""}${x.risk}</span>` : `<span class="note">—</span>`
+const aiHtml = (x) => {
+  if (x.kind === "issue") return `<span class="note">—</span>`
+  if (reqPending(x)) return `<span class="ai" style="color:var(--accent)" title="Requested with /review">requested ${ago(S.reqs[x.id].at)} ago</span>`
+  if (!x.ai) return `<span class="note">not reviewed</span>`
+  if (x.ai.legacy) return `<span class="ai" title="Pre-typed review: verdict only">${{ mergeable: "✓ mergeable", "needs-work": "✎ needs work", "likely-close": "✕ likely close" }[x.ai.verdict] || "reviewed"}</span>`
+  const c = x.counts
+  return `<span class="ai" title="blocking / should fix / nit${x.aiStale ? " · new commits since review" : ""}"><span class="b">${c.blocking}</span>·<span class="s">${c.should_fix}</span>·<span class="n">${c.nit}</span>${x.aiStale ? " ↻" : ""}</span>`
+}
+const triHtml = (x) => { const t = tri(x); return t === "todo" ? "" : `<span class="tri ${t}">${TRIAGE[t].label}</span>${triUpdated(x) ? ' <span class="upd">updated</span>' : ""}` }
+const lanesHtml = (x) => x.lanes.map((l) => `<span class="lane">${esc(l)}</span>`).join(" ")
+const prioHtml = (x) => `<span class="p ${x.prio}" title="${esc(x.parts.map(([k, v]) => `${v > 0 ? "+" : ""}${v.toFixed(1)} ${k}`).join("\n"))}">${x.prio}</span>`
+
+// ---------- filters ----------
+function renderFilters() {
+  const f = S.f
+  const base = filtered(true)
+  const cnt = (fn) => { const m = {}; for (const x of base) for (const k of [].concat(fn(x))) m[k] = (m[k] || 0) + 1; return m }
+  const group = (key, label, opts, counts) => `<div class="fgroup"><span>${label}</span>${opts.map(([v, l, color]) =>
+    `<button class="chip" data-f="${key}" data-v="${esc(v)}" aria-pressed="${f[key].has(v)}">${color ? `<i class="dot" style="background:${color}"></i>` : ""}${esc(l)} <span class="mono note">${counts[v] || 0}</span></button>`).join("")}</div>`
+  const statuses = [...new Set(S.items.map((x) => x.status))]
+  const lanes = [...new Set(S.items.flatMap((x) => x.lanes))].sort()
+  const more = ["trust", "risk", "status", "lane", "tri", "ai"]
+  const label = { trust: (v) => TRUST[v].label, risk: (v) => (v === "none" ? "risk n/a" : v), tri: (v) => TRIAGE[v].label, ai: (v) => AI_STATES[v] }
+  const activeMore = more.flatMap((k) => [...f[k]].map((v) => [k, v])).concat(f.mine ? [["mine", "1"]] : [])
+  $("#filters").innerHTML = `
+    <input id="q" type="search" placeholder="Search # title author label" value="${esc(f.q)}" aria-label="Search">
+    ${group("kind", "Kind", [["pr", "PRs"], ["issue", "Issues"]], cnt((x) => x.kind))}
+    ${group("prio", "Priority", ["P1", "P2", "P3", "P4"].map((p) => [p, p]), cnt((x) => x.prio))}
+    <button class="chip more" id="more" aria-expanded="${S.filtersOpen}">More filters${activeMore.length ? ` · ${activeMore.length}` : ""} ${S.filtersOpen ? "▴" : "▾"}</button>
+    ${S.filtersOpen ? "" : activeMore.map(([k, v]) => k === "mine" ? `<button class="chip" id="mine" aria-pressed="true">Claimed by me ✕</button>` : `<button class="chip" data-f="${k}" data-v="${esc(v)}" aria-pressed="true" title="Remove filter">${esc((label[k] || String)(v))} ✕</button>`).join("")}
+    ${activeMore.length || f.kind.size || f.prio.size || f.q ? '<button class="clear" id="clear">Clear</button>' : ""}
+    <span class="count mono">${filtered().length} of ${S.items.length}</span>
+    ${S.filtersOpen ? `<div class="morebox">
+      ${group("trust", "Trust", Object.entries(TRUST).map(([k, t]) => [k, t.label, t.color]), cnt((x) => x.trust.tier))}
+      ${group("risk", "Risk", [...RISKS.map((r) => [r, r, RISK_COLOR[r]]), ["none", "n/a"]], cnt((x) => x.risk || "none"))}
+      ${group("status", "Status", statuses.map((s) => [s, s]), cnt((x) => x.status))}
+      ${group("lane", "Type", lanes.map((l) => [l, l]), cnt((x) => x.lanes))}
+      ${group("tri", "Triage", Object.entries(TRIAGE).map(([k, t]) => [k, t.label]), cnt(tri))}
+      ${group("ai", "AI review", Object.entries(AI_STATES).map(([k, l]) => [k, l]), cnt((x) => x.aiState || "n/a"))}
+      ${S.me?.id ? `<div class="fgroup"><button class="chip" id="mine" aria-pressed="${f.mine}">Claimed by me</button></div>` : ""}
+    </div>` : ""}`
+}
+function onFilterClick(e) {
+  const b = e.target.closest("button")
+  if (!b) return
+  if (b.id === "clear") { for (const k of ["kind", "trust", "risk", "prio", "status", "lane", "tri", "ai"]) S.f[k].clear(); S.f.q = ""; S.f.mine = false; S.f.cell = null }
+  else if (b.id === "mine") S.f.mine = !S.f.mine
+  else if (b.id === "more") { S.filtersOpen = !S.filtersOpen; ls.set("mdesk.filtersOpen", S.filtersOpen); return render() }
+  else if (b.dataset.f) { const set = S.f[b.dataset.f]; set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v) }
+  else return
+  saveFilters(); render()
+}
+function saveFilters() {
+  const f = S.f
+  ls.set("mdesk.filters", { q: f.q, ...Object.fromEntries(["kind", "trust", "risk", "prio", "status", "lane", "tri", "ai"].map((k) => [k, [...f[k]]])), sort: S.sort })
+}
+function loadFilters() {
+  const v = ls.get("mdesk.filters"); if (!v) return
+  for (const k of ["kind", "trust", "risk", "prio", "status", "lane", "tri", "ai"]) S.f[k] = new Set(v[k] || [])
+  S.f.q = v.q || ""; if (v.sort) S.sort = v.sort
+}
+
+// ---------- header ----------
+function renderHeader() {
+  const total = S.items.length
+  const by = { todo: 0, doing: 0, waiting: 0, done: 0, close: 0 }
+  for (const x of S.items) by[tri(x)]++
+  const colors = { done: "var(--ok)", close: "var(--bad)", waiting: "var(--warn)", doing: "var(--accent)" }
+  $("#pbar").innerHTML = ["done", "close", "waiting", "doing"].map((k) => `<i style="width:${(by[k] / total) * 100}%;background:${colors[k]}" title="${TRIAGE[k].label}: ${by[k]}"></i>`).join("")
+  const week = Object.values(S.triage).filter((t) => t.state !== "todo" && Date.now() - Date.parse(t.at) < 7 * DAY).length
+  const p1 = S.items.filter((x) => x.prio === "P1" && tri(x) === "todo").length
+  const prs = S.items.filter((x) => x.kind === "pr").length
+  $("#kpis").innerHTML = [
+    [`${Math.round(((total - by.todo) / total) * 100)}%`, "triaged"],
+    [p1, "P1 untouched"],
+    [week, "triaged · 7d"],
+    [prs, "open PRs"],
+    [total - prs, "open issues"],
+  ].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")
+  const pts = [...S.snapshots].sort((a, b) => a.date.localeCompare(b.date)).slice(-20)
+  const svg = $("#spark")
+  if (pts.length < 2) { svg.innerHTML = `<text x="0" y="19" font-size="10" fill="var(--faint)">trend after 2nd refresh</text>`; return }
+  const vals = pts.map((p) => p.prs + p.issues), max = Math.max(...vals), min = Math.min(...vals)
+  const X = (i) => 2 + (i / (pts.length - 1)) * 116, Y = (v) => 26 - ((v - min) / (max - min || 1)) * 22
+  const d = vals.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")
+  svg.innerHTML = `<path d="${d}L118,30L2,30Z" fill="var(--accent-soft)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="${X(pts.length - 1)}" cy="${Y(vals.at(-1))}" r="2.5" fill="var(--accent)"/><title>Open PRs + issues: ${vals.join(" → ")}</title>`
+}
+
+// ---------- A: queue ----------
+const COLS = [
+  ["score", "Pri", (x) => x.score], ["number", "#", (x) => x.number], ["title", "Item", (x) => x.title.toLowerCase()],
+  ["trust", "Trust", (x) => TRUST[x.trust.tier].w], ["risk", "Risk", (x) => (x.risk ? +x.risk[1] : -1)],
+  ["ai", "AI review", (x) => (x.counts ? x.counts.blocking * 100 + x.counts.should_fix * 10 + x.counts.nit : x.ai ? 0.5 : -1)],
+  ["status", "Status", (x) => x.status], ["age", "Age", (x) => -Date.parse(x.createdAt)],
+  ["waited", "Waiting", (x) => -Date.parse(x.lastTeamTouch || x.createdAt)], ["action", "Next", (x) => x.action], ["tri", "Triage", (x) => tri(x)],
+]
+function renderQueue(list) {
+  const col = COLS.find((c) => c[0] === S.sort.key) || COLS[0]
+  list.sort((a, b) => { const A = col[2](a), B = col[2](b); return (A > B ? 1 : A < B ? -1 : b.score - a.score) * S.sort.dir })
+  return `<div class="tablewrap"><table><thead><tr>${COLS.map(([k, l]) => `<th><button data-sort="${k}" ${S.sort.key === k ? `data-dir="${S.sort.dir < 0 ? "↓" : "↑"}"` : ""}>${l}</button></th>`).join("")}</tr></thead><tbody>
+  ${list.map((x) => `<tr class="row${S.sel === x.id ? " sel" : ""}" data-id="${x.id}" tabindex="0">
+    <td>${prioHtml(x)}</td>
+    <td class="mono"><span class="kind">${x.kind === "pr" ? "PR" : "IS"}</span><br>${x.number}</td>
+    <td><span class="ttl">${esc(x.title)}</span><span class="sub">${lanesHtml(x)}${x.draft ? '<span class="lane">draft</span>' : ""}<span>${esc(x.author)}</span></span></td>
+    <td>${trustHtml(x)}</td><td>${riskHtml(x)}</td><td>${aiHtml(x)}</td>
+    <td><span class="status ${x.statusTone}">${esc(x.status)}</span></td>
+    <td class="mono">${ago(x.createdAt)}</td><td class="mono">${ago(x.lastTeamTouch || x.createdAt)}</td>
+    <td class="next">${ACTIONS[x.action].label}</td><td>${triHtml(x)}</td></tr>`).join("")}
+  </tbody></table></div>`
+}
+
+// ---------- B: board ----------
+function renderBoard(list) {
+  const base = filtered(true)
+  const tiers = Object.keys(TRUST), risks = [...RISKS, "none"]
+  const m = {}; for (const x of base) { const k = `${x.trust.tier}|${x.risk || "none"}`; m[k] = (m[k] || 0) + 1 }
+  const max = Math.max(1, ...Object.values(m))
+  const cell = (t, r) => {
+    const n = m[`${t}|${r}`] || 0, on = S.f.cell && S.f.cell[0] === t && S.f.cell[1] === r
+    const heat = n ? `color-mix(in srgb, ${r === "none" ? "var(--faint)" : RISK_COLOR[r]} ${15 + (n / max) * 55}%, var(--panel))` : "var(--sunk)"
+    return `<td><button class="cell" data-cell="${t}|${r}" aria-pressed="${on}" ${n ? "" : "disabled"} style="background:${heat}">${n || "·"}</button></td>`
+  }
+  const matrix = `<div class="matrix-wrap"><div class="matrix"><table><thead><tr><th></th>${risks.map((r) => `<th style="text-align:center;color:${RISK_COLOR[r] || "var(--muted)"}">${r === "none" ? "n/a" : r}</th>`).join("")}</tr></thead><tbody>
+    ${tiers.map((t) => `<tr><th class="rowh"><span class="trust"><i class="dot" style="background:${TRUST[t].color}"></i>${TRUST[t].label}</span></th>${risks.map((r) => cell(t, r)).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="legend"><h3>How to read it</h3><p>Rows are trust, columns are the AI reviewer's risk (dashed = estimated from paths). Click a cell to narrow the board below.</p>
+    <p><b>Top-left</b> (trusted × high risk) is where a careful read pays off. <b>Bottom rows</b> are close candidates: decide fast, in batches.</p>
+    <p>${S.f.cell ? `Showing <b>${TRUST[S.f.cell[0]].label} × ${S.f.cell[1]}</b>. <button class="clear" data-cell="">Show all</button>` : "No cell selected."}</p></div></div>`
+  const cols = ["merge", "verify", "review", "triage", "ping", "close", "wait", "backlog"]
+  return matrix + `<div class="board">${cols.map((a) => {
+    const xs = list.filter((x) => x.action === a).sort((p, q) => q.score - p.score)
+    return `<section class="col"><h3>${ACTIONS[a].label}<small class="mono">${xs.length}</small></h3><p class="hint">${ACTIONS[a].hint}</p>
+      ${xs.map((x) => `<button class="card${S.sel === x.id ? " sel" : ""}" data-id="${x.id}">
+        <span class="row1">${prioHtml(x)}<span class="kind">${x.kind === "pr" ? "PR" : "IS"} ${x.number}</span>${riskHtml(x)}${aiHtml(x)}</span>
+        <span class="t">${esc(x.title)}</span>
+        <span class="row1">${trustHtml(x)}<span class="note">${esc(x.author)} · ${ago(x.createdAt)}</span></span>
+        <span class="row1"><span class="status ${x.statusTone}">${esc(x.status)}</span>${triHtml(x)}</span></button>`).join("") || '<p class="note" style="margin:4px">Nothing here.</p>'}
+    </section>`
+  }).join("")}</div>`
+}
+
+// ---------- C: people ----------
+function renderPeople(list) {
+  const groups = {}
+  for (const x of list) (groups[x.author] ||= { login: x.author, trust: x.trust, items: [] }).items.push(x)
+  const people = Object.values(groups)
+  const order = ["unclear", "promo", "farming", "likely", "legit", "ef", "team", "bot"]
+  people.sort((a, b) => order.indexOf(a.trust.tier) - order.indexOf(b.trust.tier) || b.items.length - a.items.length)
+  if (!S.person || !groups[S.person]) S.person = people[0]?.login || null
+  const sections = order.filter((t) => people.some((p) => p.trust.tier === t))
+  const plist = `<div class="plist">${sections.map((t) => `<h3><span>${TRUST[t].label}</span><span class="mono">${people.filter((p) => p.trust.tier === t).length}</span></h3>
+    ${people.filter((p) => p.trust.tier === t).map((p) => {
+      const a = S.data.authors[p.login]
+      return `<button class="prow${S.person === p.login ? " sel" : ""}" data-person="${esc(p.login)}"><i class="dot" style="background:${TRUST[t].color}"></i><span class="nm">${esc(p.login)}</span>
+        <span class="meta mono">${a ? `${ago(a.createdAt)} · ${a.repoMerged}m` : ""} · ${p.items.length}</span>${p.trust.auto || !TRUST[t].contrib ? "" : '<span class="meta">✓</span>'}</button>`
+    }).join("")}`).join("") || '<div class="empty">No authors match.</div>'}</div>`
+  return `<div class="people">${plist}<div>${S.person ? profileHtml(groups[S.person]) : ""}</div></div>`
+}
+function profileHtml(p) {
+  const inv = investigate(p.login), a = inv.a, t = p.trust
+  const decided = S.authorsDb[p.login]
+  const sig = (v, l, tone = "") => `<div class="sig ${tone}"><b>${v ?? "—"}</b><span>${l}</span></div>`
+  const contrib = TRUST[t.tier].contrib
+  return `<div class="profile">
+    <div><h2><a href="https://github.com/${esc(p.login)}" target="_blank" rel="noopener">${esc(p.login)}</a></h2>
+      <div class="sub">${trustHtml({ trust: t })}${a?.bio ? `<span>${esc(a.bio.slice(0, 160))}</span>` : ""}${a?.website ? `<span>${esc(a.website)}</span>` : ""}${a?.company ? `<span>${esc(a.company)}</span>` : ""}</div></div>
+    ${a ? `<div class="signals">
+      ${sig(ago(a.createdAt), "account age", inv.age < 90 ? "bad" : inv.age < 365 ? "warn" : "good")}
+      ${sig(a.repoMerged, "merged here", a.repoMerged >= 3 ? "good" : "")}
+      ${sig(a.repoClosedUnmerged, "closed unmerged here", a.repoClosedUnmerged >= 2 ? "bad" : "")}
+      ${sig(a.repoOpen, "open PRs here", a.repoOpen >= 3 ? "warn" : "")}
+      ${sig(a.yearPrs, "PRs on GitHub · 12mo", a.yearPrs >= 300 ? "bad" : "")}
+      ${sig(a.ghMerged, "PRs merged anywhere")}
+      ${sig(a.followers, "followers")}
+      ${sig(a.repos, "own repos")}
+    </div>` : `<p class="note">${TRUST[t.tier].contrib ? "No profile in this snapshot." : "Known account: no investigation needed."}</p>`}
+    ${contrib ? `<div class="sec"><h4>Why it was classified ${TRUST[inv.cls].label}</h4><ul class="reasons">${inv.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      ${inv.listing.length ? `<p class="note">Listing files touched: <span class="mono">${inv.listing.map(esc).join(", ")}</span></p>` : ""}</div>
+    <div class="sec"><h4>Your call</h4><div class="classify">${["legit", "likely", "unclear", "promo", "farming"].map((k) => `<button data-classify="${k}" aria-pressed="${decided?.cls === k}"><i class="dot" style="background:${TRUST[k].color}"></i>${TRUST[k].label}</button>`).join("")}
+      ${decided ? `<button data-classify="">Reset to automatic</button>` : ""}</div>
+      ${decided ? `<p class="note">Set ${ago(decided.at)} ago${decided.by ? ` by ${esc(S.names[decided.by] || "a maintainer")}` : ""}.</p>` : `<p class="note">${S.db ? "Applies to every item by this author and is shared with the team." : "Sign in to save a classification."}</p>`}</div>` : ""}
+    <div class="sec"><h4>Open items · ${p.items.length}</h4><div class="items">${p.items.sort((x, y) => y.score - x.score).map((x) => `<button class="card${S.sel === x.id ? " sel" : ""}" data-id="${x.id}">
+      <span class="row1">${prioHtml(x)}<span class="kind">${x.kind === "pr" ? "PR" : "IS"} ${x.number}</span>${riskHtml(x)}${aiHtml(x)}<span class="status ${x.statusTone}">${esc(x.status)}</span>${triHtml(x)}</span>
+      <span class="t">${esc(x.title)}</span></button>`).join("")}</div></div>
+  </div>`
+}
+
+// ---------- drawer ----------
+function renderDrawer() {
+  const d = $("#drawer"), x = S.byId.get(S.sel)
+  if (!x) { d.hidden = true; return }
+  d.hidden = false
+  const t = S.triage[x.id] || {}
+  const ai = x.ai
+  const findings = ai?.findings?.length ? ai.findings.map((f) => `<div class="finding ${f.severity === "blocking" ? "blocking" : f.severity === "should fix" ? "should" : ""}">
+      <b>${esc(f.severity)}</b> · ${esc(f.title)}<br><code>${esc(f.file)}${f.line ? ":" + f.line : ""}</code>${f.detail ? `<p>${esc(f.detail)}</p>` : ""}${f.fix ? `<p><b>Fix:</b> ${esc(f.fix)}</p>` : ""}</div>`).join("") : ""
+  d.innerHTML = `<button class="dclose" id="dclose" aria-label="Close details">Close</button>
+    <div class="sec"><span class="kind">${x.kind === "pr" ? "PULL REQUEST" : "ISSUE"} #${x.number}</span><h2>${esc(x.title)}</h2>
+      <div class="sub">${prioHtml(x)}${riskHtml(x)}<span class="status ${x.statusTone}">${esc(x.status)}</span>${lanesHtml(x)}</div>
+      <div><a class="btn primary" href="${esc(x.url)}" target="_blank" rel="noopener">Open on GitHub</a> ${x.kind === "pr" ? `<a class="btn" href="${esc(x.url)}/files" target="_blank" rel="noopener">Files</a>` : ""}</div></div>
+    <div class="sec"><h4>Triage</h4>
+      <div class="triage">${Object.entries(TRIAGE).map(([k, v]) => `<button data-tri="${k}" aria-pressed="${(t.state || "todo") === k}">${v.label}</button>`).join("")}</div>
+      <div class="triage"><button data-claim="1" aria-pressed="${!!t.owner && t.owner === S.me?.id}">${t.owner ? (t.owner === S.me?.id ? "Claimed by you · release" : `Claimed by ${esc(S.names[t.owner] || "a maintainer")} · take over`) : "Claim"}</button></div>
+      <label class="note" for="tnote">Note for the team</label><textarea id="tnote" placeholder="What did you decide, or what is it waiting on?">${esc(t.note || "")}</textarea>
+      ${t.at ? `<p class="note">Last change ${ago(t.at)} ago${triUpdated(x) ? " · the item has new activity since then" : ""}.</p>` : ""}
+      ${S.db ? "" : '<p class="note">Read-only view: sign in to claude.ai to save triage.</p>'}</div>
+    <div class="sec"><h4>Why ${x.prio}</h4><dl class="kv">${x.parts.map(([k, v]) => `<dt class="mono">${v > 0 ? "+" : ""}${v.toFixed(1)}</dt><dd>${esc(k)}</dd>`).join("")}<dt class="mono">=${x.score.toFixed(1)}</dt><dd>next action: <b>${ACTIONS[x.action].label}</b></dd></dl></div>
+    ${x.kind === "pr" ? `<div class="sec"><h4>AI first-pass review</h4>${ai ? `
+      <p style="margin:0">${esc(ai.summary)}</p>
+      ${ai.reason ? `<p class="note">Risk ${esc(ai.risk)}: ${esc(ai.reason)}</p>` : ""}
+      ${ai.legacy ? `<p class="note">Older review format: verdict <b>${esc(ai.verdict || "unknown")}</b>, no typed risk or findings.</p>` : ""}
+      ${findings || (ai.legacy ? "" : '<p class="note">No findings.</p>')}
+      ${ai.unreviewed?.length ? `<p class="note">Not reviewed: <span class="mono">${ai.unreviewed.map(esc).join(", ")}</span></p>` : ""}
+      <p class="note">Reviewed ${ago(ai.at)} ago${x.aiStale ? " · <b>new commits since</b>" : ""}${ai.run ? ` · <a href="${esc(ai.run)}" target="_blank" rel="noopener">run</a>` : ""}</p>` : '<p class="note">The PR reviewer has not run on this PR.</p>'}
+      <div class="triage"><a class="btn primary" data-askreview="${x.id}" href="${esc(x.url)}#issuecomment-new" target="_blank" rel="noopener">${ai ? "Re-review" : "Review"}: comment /review</a><button class="btn" data-askcmd="${x.id}">Copy gh command</button></div>
+      <p class="note">${reqPending(x) ? `Requested ${ago(S.reqs[x.id].at)} ago${S.reqs[x.id].by ? ` by ${esc(S.names[S.reqs[x.id].by] || "a maintainer")}` : ""}; the review appears after the next dashboard refresh. ` : ""}Comment copies <span class="mono">/review</span> and opens the PR to paste it. The command runs the same review from a terminal: <span class="mono">${esc(reviewCmd(x.number))}</span>. Team members only; one Opus run each.</p></div>
+    <div class="sec"><h4>State</h4><dl class="kv">
+      <dt>Mergeable</dt><dd>${esc(x.mergeable)} · ${esc(x.mergeState)}</dd><dt>CI</dt><dd>${esc(x.ci || "no checks")}</dd>
+      <dt>Reviews</dt><dd>${esc(x.reviewDecision || "none")}${x.reviews.length ? " · " + x.reviews.slice(-3).map((r) => `${esc(r.by)} ${esc(r.state.toLowerCase().replace("_", " "))}`).join(", ") : ""}</dd>
+      <dt>Size</dt><dd class="mono">+${x.additions} −${x.deletions} · ${x.changedFiles} files</dd><dt>Base</dt><dd class="mono">${esc(x.base)}</dd>
+      <dt>Labels</dt><dd>${x.labels.map(esc).join(", ") || "—"}</dd></dl></div>`
+    : `<div class="sec"><h4>State</h4><dl class="kv"><dt>Labels</dt><dd>${x.labels.map(esc).join(", ") || "—"}</dd><dt>Assignees</dt><dd>${x.assignees.map(esc).join(", ") || "—"}</dd>
+      <dt>Comments</dt><dd class="mono">${x.comments}</dd><dt>Linked PRs</dt><dd>${x.linkedPrs.length ? "" : "—"}</dd></dl>
+      ${x.linkedPrs.map((p) => `<div class="finding ${p.state === "MERGED" ? "" : p.state === "OPEN" ? "should" : "blocking"}"><a href="${esc(p.url || `https://github.com/${S.data.repo}/pull/${p.number}`)}" target="_blank" rel="noopener">#${p.number}</a> · <b>${esc(p.state.toLowerCase())}</b>${p.mergedAt ? ` ${ago(p.mergedAt)} ago` : ""}${p.closes ? " · closing keyword" : " · mention only"}${p.title ? `<p>${esc(p.title)}</p>` : ""}</div>`).join("")}</div>`}
+    <div class="sec"><h4>Author</h4><div class="sub">${trustHtml(x)}<a href="https://github.com/${esc(x.author)}" target="_blank" rel="noopener">${esc(x.author)}</a></div>
+      ${TRUST[x.trust.tier].contrib ? `<ul class="reasons">${investigate(x.author).reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul><div><button class="btn" data-goperson="${esc(x.author)}">Investigate in People view</button></div>` : ""}</div>`
+}
+
+// ---------- db writes ----------
+async function writeTriage(id, patch) {
+  if (!S.db) return toast("Sign in to save triage")
+  const cur = S.triage[id] || {}
+  const next = { state: "todo", owner: null, note: "", ...cur, ...patch, at: new Date().toISOString(), by: S.me?.id || null }
+  S.triage[id] = next; render()
+  try { await S.db.doc(`triage/${id}`).set(next) } catch (e) { toast(e.code === "not_granted" ? "You can view but not edit this board" : "Could not save: " + (e.message || e.code)) }
+}
+async function writeAuthor(login, cls) {
+  if (!S.db) return toast("Sign in to save a classification")
+  try {
+    if (!cls) { delete S.authorsDb[login]; build(); render(); await S.db.doc(`authors/${login}`).delete() }
+    else { const v = { cls, by: S.me?.id || null, at: new Date().toISOString() }; S.authorsDb[login] = v; build(); render(); await S.db.doc(`authors/${login}`).set(v) }
+  } catch (e) { toast("Could not save: " + (e.message || e.code)) }
+}
+
+const reviewCmd = (n) => `gh workflow run backlog-sweeper.lock.yml -R ${S.data.repo} -f pr=${n}`
+const bulkReviewable = () => filtered().filter((x) => x.kind === "pr" && !x.draft && (x.aiState === "missing" || x.aiState === "stale") && !reqPending(x))
+function askReview(ids, text, msg) {
+  const fail = () => toast("Copy was blocked. Run: " + text.split("\n")[0])
+  try { navigator.clipboard.writeText(text).then(() => toast(msg), fail) } catch { fail() }
+  if (!S.db || !ids.length) return
+  const v = { at: new Date().toISOString(), by: S.me?.id || null }
+  for (const id of ids) { S.reqs[id] = v; S.db.doc(`reviewRequests/${id}`).set(v).catch(() => {}) }
+  render()
+}
+
+const ROUTINE_URL = "https://claude.ai/code/routines/trig_01B34Nt2iSJsVmXWHgd85y6Y"
+// Mirrors the refresh routine's cron, 36 */3 * * * (UTC).
+function nextRefresh() {
+  const t = new Date(); t.setUTCSeconds(0, 0)
+  do t.setUTCMinutes(t.getUTCMinutes() + 1); while (t.getUTCHours() % 3 || t.getUTCMinutes() !== 36)
+  return t
+}
+function setMeta() {
+  const at = Date.parse(S.data.generatedAt)
+  const asked = ls.get("mdesk.refreshAt"), pending = asked > at && Date.now() - asked < 15 * 6e4
+  const next = nextRefresh().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+  $("#meta").innerHTML = `${esc(S.data.repo)} · <span title="${esc(new Date(at).toLocaleString())}">data from ${ago(S.data.generatedAt)} ago</span> · next refresh ${next}`
+    + (S.isOwner ? ` · <a class="refresh" id="refresh" href="${ROUTINE_URL}" target="_blank" rel="noopener">${pending ? "Refresh running…" : "Refresh now"}</a>` : "")
+}
+
+// ---------- render + events ----------
+function render() {
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.view === S.view)
+  renderFilters(); renderHeader()
+  const list = filtered()
+  const main = $("#main")
+  if (!list.length && S.view !== "board") main.innerHTML = `<div class="empty">Nothing matches these filters. <button class="clear" id="clear2">Clear filters</button></div>`
+  else {
+    const bulk = bulkReviewable()
+    main.innerHTML = (bulk.length ? `<div class="bulk"><span><b class="mono">${bulk.length}</b> open PR${bulk.length === 1 ? "" : "s"} in this view ${bulk.length === 1 ? "has" : "have"} no current AI review (about $${(bulk.length * 0.6).toFixed(0)} in Opus runs).</span><button class="btn" id="bulkreview">Copy ${bulk.length === 1 ? "the review command" : `${bulk.length} review commands`}</button></div>` : "")
+      + (S.view === "queue" ? renderQueue(list) : S.view === "board" ? renderBoard(list) : renderPeople(list))
+  }
+  renderDrawer()
+  resolveNames()
+}
+async function resolveNames() {
+  if (!S.user) return
+  const ids = [...new Set([...Object.values(S.triage).flatMap((t) => [t.owner, t.by]), ...Object.values(S.authorsDb).map((a) => a.by), ...Object.values(S.reqs).map((r) => r.by)].filter((i) => i && !(i in S.names)))]
+  if (!ids.length) return
+  try { const ps = await S.user.profiles(ids); for (const id of ids) S.names[id] = ps[id]?.name || "Someone"; renderDrawer() } catch {}
+}
+function setView(v) { S.view = v; ls.set("mdesk.view", v); render() }
+
+document.addEventListener("click", (e) => {
+  const el = e.target
+  if (el.closest("#filters")) return onFilterClick(e)
+  const tab = el.closest(".tabs button"); if (tab) return setView(tab.dataset.view)
+  const sort = el.closest("[data-sort]")
+  if (sort) { const k = sort.dataset.sort; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : k === "title" || k === "action" ? 1 : -1 }; saveFilters(); return render() }
+  const c = el.closest("[data-cell]")
+  if (c) { const v = c.dataset.cell; S.f.cell = !v || (S.f.cell && S.f.cell.join("|") === v) ? null : v.split("|"); return render() }
+  const person = el.closest("[data-person]"); if (person) { S.person = person.dataset.person; return render() }
+  const go = el.closest("[data-goperson]"); if (go) { S.person = go.dataset.goperson; S.view = "people"; return render() }
+  const cls = el.closest("[data-classify]"); if (cls) return writeAuthor(S.person, cls.dataset.classify)
+  const ask = el.closest("[data-askreview]"); if (ask) { askReview([ask.dataset.askreview], "/review", "Copied /review: paste it as a comment on the PR"); return }
+  const cmd = el.closest("[data-askcmd]"); if (cmd) return askReview([cmd.dataset.askcmd], reviewCmd(S.byId.get(cmd.dataset.askcmd).number), "Copied the review command: run it in a terminal")
+  if (el.closest("#bulkreview")) { const xs = bulkReviewable(); return askReview(xs.map((x) => x.id), xs.map((x) => reviewCmd(x.number)).join("\n"), `Copied ${xs.length} review commands: run them in a terminal`) }
+  const tr = el.closest("[data-tri]"); if (tr) return writeTriage(S.sel, { state: tr.dataset.tri })
+  if (el.closest("[data-claim]")) { const t = S.triage[S.sel]; return writeTriage(S.sel, { owner: t?.owner === S.me?.id ? null : S.me?.id || null }) }
+  if (el.closest("#refresh")) { ls.set("mdesk.refreshAt", Date.now()); setMeta(); toast("Press Run now on the routine page; this page updates itself about 2 minutes later"); return }
+  if (el.closest("#dclose")) { S.sel = null; return render() }
+  if (el.closest("#clear2")) return onFilterClick({ target: { closest: () => ({ id: "clear" }) } })
+  const row = el.closest("[data-id]")
+  if (row && !el.closest("a")) { S.sel = S.sel === row.dataset.id ? null : row.dataset.id; render() }
+})
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && S.sel) { S.sel = null; render() }
+  if (e.key === "Enter" && e.target.matches("tr.row")) { S.sel = e.target.dataset.id; render() }
+})
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") { S.f.q = e.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { const pos = e.target.selectionStart; saveFilters(); render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos) }, 200) }
+})
+document.addEventListener("change", (e) => { if (e.target.id === "tnote") writeTriage(S.sel, { note: e.target.value }) })
+
+async function boot() {
+  loadFilters()
+  S.filtersOpen = !!ls.get("mdesk.filtersOpen")
+  const v = location.hash.slice(1) || ls.get("mdesk.view"); if (["queue", "board", "people"].includes(v)) S.view = v
+  try { S.data = await (await fetch("data.json")).json() }
+  catch { $("#main").innerHTML = '<div class="empty">The data snapshot did not load. Ask Claude to refresh the dashboard.</div>'; return }
+  setMeta(); setInterval(setMeta, 60000)
+  build(); render()
+  const claude = window.claude
+  if (!claude?.use) return
+  const [db, user] = await Promise.all([claude.use("db"), claude.use("user")])
+  S.user = user
+  if (user) { try { S.me = await user.me() } catch {} try { S.isOwner = await user.isOwner() } catch {} setMeta() }
+  if (!db) return
+  S.db = db
+  db.collection("triage").onSnapshot((snap) => { S.triage = Object.fromEntries(snap.docs.map((d) => [d.id, d.data()])); render() }, () => {})
+  db.collection("authors").onSnapshot((snap) => { S.authorsDb = Object.fromEntries(snap.docs.map((d) => [d.id, d.data()])); build(); render() }, () => {})
+  db.collection("reviewRequests").onSnapshot((snap) => { S.reqs = Object.fromEntries(snap.docs.map((d) => [d.id, d.data()])); render() }, () => {})
+  db.collection("snapshots").onSnapshot((snap) => { S.snapshots = snap.docs.map((d) => d.data()); renderHeader() }, () => {})
+  // Scheduled refreshes write the GitHub snapshot here; the bundled data.json is only the fallback.
+  db.collection("snapshot").onSnapshot((snap) => {
+    const d = Object.fromEntries(snap.docs.map((x) => [x.id, x.data()]))
+    if (!d.meta?.generatedAt || !d.prs || !d.issues || !d.authors || d.meta.generatedAt <= S.data.generatedAt) return
+    S.data = { ...d.meta, prs: d.prs.items, issues: d.issues.items, authors: d.authors.items }
+    setMeta(); build(); render()
+  }, () => {})
+}
+boot()
+</script>

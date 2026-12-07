@@ -101,6 +101,13 @@ export const LATEST_SOURCES: LatestSource[] = [
     linkReplace: { from: "https://vitalik.ca", to: "https://vitalik.eth.limo" },
   },
   {
+    name: "Ethlabs",
+    link: "https://ethlabs.org/writings/",
+    feed: "https://ethlabs.org/writings/feed.xml",
+    category: "Research",
+    icon: "/images/latest/sources/ethlabs.png",
+  },
+  {
     name: "Solidity",
     link: "https://soliditylang.org/blog/",
     feed: "https://soliditylang.org/feed.xml",

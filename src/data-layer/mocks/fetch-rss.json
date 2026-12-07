@@ -317,6 +317,41 @@
   ],
   [
     {
+      "pubDate": "Sun, 06 Dec 2026 17:26:15 GMT",
+      "title": "Ethereum Accounts Can Be PQAI Today",
+      "link": "https://ethlabs.org/writings/pqai-accounts-today.html",
+      "imgSrc": "",
+      "description": "Why Ethereum's execution layer can already host post-quantum, post-AI accounts today, and how the transition gets simpler from here",
+      "source": "Ethlabs",
+      "category": "Research",
+      "sourceUrl": "https://ethlabs.org/writings/",
+      "sourceFeedUrl": "https://ethlabs.org/writings/feed.xml"
+    },
+    {
+      "pubDate": "Mon, 30 Nov 2026 15:57:13 GMT",
+      "title": "Demystifying leanVM -- Part 1: Motivations",
+      "link": "https://ethlabs.org/writings/demystifying-leanvm-part-1.html",
+      "imgSrc": "",
+      "description": "Why Ethereum is building its own zkVM, leanVM, to aggregate post-quantum signatures at scale",
+      "source": "Ethlabs",
+      "category": "Research",
+      "sourceUrl": "https://ethlabs.org/writings/",
+      "sourceFeedUrl": "https://ethlabs.org/writings/feed.xml"
+    },
+    {
+      "pubDate": "Wed, 25 Nov 2026 20:26:50 GMT",
+      "title": "Ethlabs’ position on Glamsterdam",
+      "link": "https://ethlabs.org/writings/glamsterdam-position.html",
+      "imgSrc": "",
+      "description": "Why we recommend shipping Glamsterdam with EIP-8037 as is, and the lessons for future hard forks",
+      "source": "Ethlabs",
+      "category": "Research",
+      "sourceUrl": "https://ethlabs.org/writings/",
+      "sourceFeedUrl": "https://ethlabs.org/writings/feed.xml"
+    }
+  ],
+  [
+    {
       "pubDate": "Tue, 05 May 2026 00:00:00 GMT",
       "title": "Pattern Matching in Core Solidity",
       "link": "https://soliditylang.org///blog/2026/05/05/pattern-matching-in-core-solidity",

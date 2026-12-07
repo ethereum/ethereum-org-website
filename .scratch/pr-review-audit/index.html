@@ -1,0 +1,310 @@
+<title>PR Review Baseline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of panels, two-up on desktop; figures first, charts after, method last. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --fg: #14171c; --fg-2: #4f5663; --fg-3: #767e8b;
+  --line: #e0e4ea; --grid: #e9ecf1; --track: #eef0f4;
+  --team: #2a78d6; --ext: #eb6834; --bot: #1baf7a;
+  --seq-1: #86b6ef; --seq-2: #5598e7; --seq-3: #2a78d6; --seq-4: #1c5cab; --seq-5: #104281;
+  --n-1: #c9ced6; --n-2: #9aa2ae; --n-3: #646c79;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --surface: #191c22; --fg: #eceef2; --fg-2: #b6bcc6; --fg-3: #8a919d;
+    --line: #2b3039; --grid: #252a32; --track: #22262d;
+    --team: #3987e5; --ext: #d95926; --bot: #199e70;
+    --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #9ec5f4;
+    --n-1: #3a404a; --n-2: #6a7280; --n-3: #a0a7b3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #191c22; --fg: #eceef2; --fg-2: #b6bcc6; --fg-3: #8a919d;
+  --line: #2b3039; --grid: #252a32; --track: #22262d;
+  --team: #3987e5; --ext: #d95926; --bot: #199e70;
+  --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #9ec5f4;
+  --n-1: #3a404a; --n-2: #6a7280; --n-3: #a0a7b3;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+h1 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--fg-2); margin: 0; max-width: 68ch; }
+.sub code, .note code, td code { font-family: var(--mono); font-size: 0.92em; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.kpi b { font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--fg-2); font-size: 13.5px; }
+.kpi small { color: var(--fg-3); font-size: 12px; font-family: var(--mono); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel.wide { grid-column: 1 / -1; }
+h2 { font-size: 15px; font-weight: 600; margin: 0; text-wrap: balance; }
+.note { color: var(--fg-2); font-size: 13px; margin: 0; max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--fg-2); }
+.legend i, .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.bar { display: flex; gap: 2px; height: 20px; }
+.bar span { min-width: 2px; }
+.bar span:first-child { border-radius: 4px 0 0 4px; }
+.bar span:last-child { border-radius: 0 4px 4px 0; }
+.bar span:only-child { border-radius: 4px; }
+.lg { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; font-size: 13px; align-items: baseline; }
+.lg .v, .lg .p { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.lg .p { color: var(--fg-3); }
+.lg em { font-style: normal; color: var(--fg-3); }
+.rows { display: flex; flex-direction: column; gap: 12px; }
+.row { display: grid; grid-template-columns: 68px minmax(0, 1fr) 92px; gap: 4px 10px; align-items: center; font-size: 13px; }
+.row .hl { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; font-size: 12.5px; }
+.row .det { grid-column: 2 / -1; font-family: var(--mono); font-size: 11.5px; color: var(--fg-3); }
+.hb { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr) 52px; gap: 7px 10px; align-items: center; font-size: 13px; }
+.hb .t { background: var(--track); border-radius: 4px; height: 12px; }
+.hb .t span { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+.hb .v { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.hb .l.mono { font-family: var(--mono); font-size: 12.5px; }
+.plot { position: relative; height: 180px; margin-left: 26px; display: flex; align-items: flex-end; gap: 3px; }
+.plot .g { position: absolute; left: 0; right: 0; height: 1px; background: var(--grid); }
+.plot .g b { position: absolute; left: -26px; top: -8px; width: 20px; text-align: right; font: 400 10.5px var(--mono); color: var(--fg-3); }
+.col { position: relative; flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
+.col span { display: block; min-height: 1px; }
+.col span:last-child { border-radius: 4px 4px 0 0; }
+.xl { margin-left: 26px; display: flex; gap: 3px; font: 400 10.5px var(--mono); color: var(--fg-3); }
+.xl span { flex: 1; text-align: center; min-width: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 10px 6px 0; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--fg-3); font-size: 12px; }
+td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td:first-child { font-family: var(--sans); }
+tr:last-child td { border-bottom: 0; }
+th.grp { text-align: center; border-bottom: 0; padding-bottom: 0; color: var(--fg-2); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.figs div { display: flex; flex-direction: column; }
+.figs b { font-family: var(--mono); font-weight: 500; font-size: 20px; font-variant-numeric: tabular-nums; }
+.figs span { font-size: 12.5px; color: var(--fg-2); }
+.method { color: var(--fg-2); font-size: 13px; }
+.method h2 { color: var(--fg); margin-bottom: 6px; }
+.method ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; max-width: 80ch; }
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font: 400 12px var(--mono); padding: 5px 8px; border-radius: 4px; max-width: 260px; }
+[data-tip] { cursor: default; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>PR review baseline</h1>
+    <p class="sub"><code>ethereum/ethereum-org-website</code> · 600 pull requests opened Jul 29 – Nov 10, 2026 · snapshot taken Nov 11, 2026. Re-run the same queries later and compare against these numbers as AI review changes roll out.</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b>40</b><span>PRs opened per week</span><small>600 in 15 weeks</small></div>
+    <div class="kpi"><b>5.3 d</b><span>median wait for a first human reply on external PRs</span><small>p75 29 d · 56 never got one</small></div>
+    <div class="kpi"><b>8%</b><span>of merged team PRs received an inline review comment</span><small>25 of 312</small></div>
+    <div class="kpi"><b>23%</b><span>of recovery-agent PRs were merged</span><small>6 of 26 · median 64 h to merge</small></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel wide">
+      <h2>PRs opened per week, by author type</h2>
+      <div class="legend" id="wk-legend"></div>
+      <div class="plot" id="wk-plot"></div>
+      <div class="xl" id="wk-x"></div>
+      <p class="note">ISO weeks of 2026. Weeks 31 and 46 are partial (the window starts Jul 29 and ends Nov 10).</p>
+    </section>
+
+    <section class="panel">
+      <h2>Who opens PRs</h2>
+      <div class="bar" id="who-bar"></div>
+      <div class="lg" id="who-lg"></div>
+      <p class="note">A third of all PRs (196) come from forks, including every external one.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Mechanical PRs: 152 of 600 (25%)</h2>
+      <div class="hb" id="mech"></div>
+      <p class="note">These need a schema or CI check, not a reader. The other 448 need judgement: 309 team, 113 external, 26 recovery agent.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Deepest human review a merged PR received</h2>
+      <div class="legend" id="depth-legend"></div>
+      <div class="rows" id="depth"></div>
+      <p class="note">Right-hand figure is the share that got at least one inline comment. Team includes 67 merged leaderboard PRs.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Review decision at merge (427 merged PRs)</h2>
+      <div class="hb" id="appr"></div>
+      <p class="note">86% merged without a recorded approval, so approval is not what gates a merge today.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Waiting time, by author type</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th></th><th class="grp" colspan="3">First human reply</th><th class="grp" colspan="3">Open → merged</th></tr>
+            <tr><th></th><th>p50</th><th>p75</th><th>p90</th><th>p50</th><th>p75</th><th>p90</th></tr>
+          </thead>
+          <tbody id="wait"></tbody>
+        </table>
+      </div>
+      <p class="note">Reply times only count PRs that got a reply. 56 external PRs (48 open, 8 closed) and 104 team PRs never did.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Team PRs: median hours to merge, by diff size</h2>
+      <div class="hb" id="bysize"></div>
+      <p class="note">Lines added plus removed. Leaderboard PRs excluded.</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Diff size, by author type</h2>
+      <div class="legend" id="size-legend"></div>
+      <div class="rows" id="size"></div>
+      <p class="note">Right-hand figure is the share over 200 lines. Lines added plus removed.</p>
+    </section>
+
+    <section class="panel">
+      <h2>External PRs: where the 113 stand</h2>
+      <div class="bar" id="ext-bar"></div>
+      <div class="lg" id="ext-lg"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>What they touch</th><th>PRs</th><th>Merged</th><th>Open</th><th>Closed</th></tr></thead>
+          <tbody>
+            <tr><td>Markdown content only</td><td>56</td><td>23</td><td>26</td><td>7</td></tr>
+            <tr><td>Code or tooling</td><td>43</td><td>12</td><td>25</td><td>6</td></tr>
+            <tr><td>Data or UI strings</td><td>14</td><td>4</td><td>5</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">61 of 113 (54%) are content, data or string edits of 50 lines or fewer.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Recovery agent PRs</h2>
+      <div class="figs">
+        <div><b>26</b><span>opened by the agent</span></div>
+        <div><b>6 / 18 / 2</b><span>merged / closed / open</span></div>
+        <div><b>3 lines</b><span>median diff</span></div>
+        <div><b>21 h</b><span>median to first human touch</span></div>
+        <div><b>64 h</b><span>median open → merged</span></div>
+      </div>
+      <p class="note">Counting the 15 recovery-labelled PRs pushed by a person as well: 41 PRs, 10 merged (24%), 29 closed, 2 open. Most of the closed ones were Sentry-noise filters labelled abandoned.</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Where human reviewers leave inline comments (300 comments on 52 PRs)</h2>
+      <div class="hb" id="paths"></div>
+      <p class="note">Two reviewers wrote 68% of these comments. Recurring themes: ambiguous or AI-sounding copy, alt text on decorative images, hardcoded English, duplicated helpers and assets, single-function files, swallowed errors, over-heavy tests, verbose code comments.</p>
+    </section>
+  </div>
+
+  <section class="method">
+    <h2>How these numbers were produced</h2>
+    <ul>
+      <li>Source: GitHub GraphQL and REST, the 600 most recently created PRs as of Nov 11, 2026, all base branches.</li>
+      <li>Author type: bots by account type; team is author association MEMBER or COLLABORATOR; everyone else is external.</li>
+      <li>Human reply: the first review or comment by a non-bot user other than the PR author, among the first 15 reviews and 15 comments of each PR.</li>
+      <li>Inline comment: a review with at least one line comment from a non-bot user other than the author.</li>
+      <li>Area: classified from the first 40 changed file paths. Mechanical: team leaderboard JSON edits (77), deploy PRs (26), data-sync bots (25), all-contributors (19), dependabot (5).</li>
+      <li>Inline comment sample: the 300 most recent human review comments, Jul 22 – Nov 10, 2026.</li>
+    </ul>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = {
+  weeks: [[31,7,6,2],[32,38,2,4],[33,23,10,5],[34,26,6,4],[35,19,2,10],[36,23,4,26],[37,13,2,6],[38,19,6,5],
+          [39,17,8,7],[40,25,8,4],[41,37,8,3],[42,52,2,3],[43,45,20,15],[44,21,11,3],[45,3,1,3],[46,18,17,1]],
+  who: [["Team", 386, "team", "members and collaborators"], ["External", 113, "ext", "community contributors"], ["Bots", 101, "bot", "deploys, data sync, recovery agent"]],
+  mech: [["Leaderboard JSON", 77], ["Deploy PRs", 26], ["Data-sync bots", 25], ["All-contributors", 19], ["Dependabot", 5]],
+  depth: [["Team", [44, 243, 25]], ["External", [0, 33, 6]], ["Bots", [15, 60, 1]]],
+  appr: [["None recorded", 368], ["Approved", 43], ["Review required", 11], ["Changes requested", 5]],
+  wait: [["External", [127, 690, 1574], [19, 361, 1519]], ["Team", [29, 155, 349], [29, 164, 401]], ["Bots", [13, 70, 202], [2, 21, 194]]],
+  bysize: [["≤10 lines", 6, 47], ["11–50", 29, 50], ["51–200", 46, 36], ["201–1,000", 88, 43], [">1,000", 75, 69]],
+  size: [["External", [56, 28, 13, 11, 5]], ["Team", [135, 61, 49, 60, 81]]],
+  ext: [["Open, no human reply", 48, "ext"], ["Open, replied", 8, "n-1"], ["Merged", 39, "n-3"], ["Closed unmerged", 18, "n-2"]],
+  paths: [["src/intl", 86], ["app", 56], ["public/content", 34], ["src/data-layer", 26], ["src/components", 17],
+          ["src/data", 16], ["tests", 13], ["src/scripts", 12], ["src/lib", 12], ["other", 28]]
+};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const pct = (v, t) => Math.round(v / t * 100) + "%";
+const dur = h => h < 48 ? h + " h" : (h / 24).toFixed(h < 240 ? 1 : 0) + " d";
+const sw = c => `<i style="background:var(--${c})"></i>`;
+
+function stacked(barId, lgId, parts) {
+  const total = sum(parts.map(p => p[1]));
+  parts.forEach(([label, v, color, desc]) => {
+    const s = el("span"); s.style.cssText = `flex:${v};background:var(--${color})`;
+    s.dataset.tip = `${label}: ${v} (${pct(v, total)})`; $(barId).append(s);
+    $(lgId).append(el("span", "", sw(color) + label + (desc ? ` <em>· ${desc}</em>` : "")), el("span", "v", v), el("span", "p", pct(v, total)));
+  });
+}
+function hbars(id, items, color, mono, fmt) {
+  const max = Math.max(...items.map(i => i[1]));
+  items.forEach(([label, v, n]) => {
+    const t = el("div", "t"), s = el("span"); s.style.cssText = `width:${v / max * 100}%;background:var(--${color})`;
+    t.dataset.tip = `${label}: ${fmt ? fmt(v) : v}` + (n ? ` (n=${n})` : ""); t.append(s);
+    $(id).append(el("div", "l" + (mono ? " mono" : ""), label), t, el("div", "v", fmt ? fmt(v) : v));
+  });
+}
+function ordinalRows(id, legendId, rows, levels, headline) {
+  const steps = levels.length === 3 ? ["seq-1", "seq-3", "seq-5"] : ["seq-1", "seq-2", "seq-3", "seq-4", "seq-5"];
+  $(legendId).innerHTML = levels.map((l, i) => `<span>${sw(steps[i])}${l}</span>`).join("");
+  rows.forEach(([label, vals]) => {
+    const total = sum(vals), row = el("div", "row"), bar = el("div", "bar");
+    vals.forEach((v, i) => { if (!v) return; const s = el("span"); s.style.cssText = `flex:${v};background:var(--${steps[i]})`;
+      s.dataset.tip = `${label} · ${levels[i]}: ${v} (${pct(v, total)})`; bar.append(s); });
+    row.append(el("div", "", label), bar, el("div", "hl", headline(vals, total)),
+      el("div", "det", vals.map((v, i) => `${v} ${levels[i].toLowerCase()}`).join(" · ")));
+    $(id).append(row);
+  });
+}
+
+// weekly columns
+(() => {
+  const H = 180, max = 80, series = [["Team", "team"], ["External", "ext"], ["Bots", "bot"]];
+  $("wk-legend").innerHTML = series.map(([l, c]) => `<span>${sw(c)}${l}</span>`).join("");
+  [0, 20, 40, 60, 80].forEach(t => { const g = el("div", "g", `<b>${t}</b>`); g.style.bottom = (t / max * H) + "px"; $("wk-plot").append(g); });
+  D.weeks.forEach(([w, ...vals]) => {
+    const col = el("div", "col");
+    col.dataset.tip = `Week ${w}: ${sum(vals)} PRs · team ${vals[0]}, external ${vals[1]}, bots ${vals[2]}`;
+    vals.forEach((v, i) => { if (!v) return; const s = el("span"); s.style.cssText = `height:${v / max * H}px;background:var(--${series[i][1]})`; col.append(s); });
+    $("wk-plot").append(col);
+    $("wk-x").append(el("span", "", w + (w === 31 || w === 46 ? "*" : "")));
+  });
+})();
+
+stacked("who-bar", "who-lg", D.who);
+hbars("mech", D.mech, "n-2");
+ordinalRows("depth", "depth-legend", D.depth, ["No human touch", "Comment or review only", "Inline comment"], (v, t) => pct(v[2], t) + " inline");
+hbars("appr", D.appr, "n-2");
+D.wait.forEach(([label, a, b]) => $("wait").append(el("tr", "", `<td>${label}</td>` + [...a, ...b].map(h => `<td>${dur(h)}</td>`).join(""))));
+hbars("bysize", D.bysize, "team", false, v => v + " h");
+ordinalRows("size", "size-legend", D.size, ["≤10", "11–50", "51–200", "201–1,000", ">1,000"], (v, t) => pct(v[3] + v[4], t) + " >200");
+stacked("ext-bar", "ext-lg", D.ext);
+hbars("paths", D.paths, "n-2", true);
+
+const tip = $("tip");
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(e.clientX + 12, innerWidth - r.width - 8)) + "px";
+  tip.style.top = Math.max(8, e.clientY - r.height - 10) + "px";
+});
+document.addEventListener("pointerleave", () => { tip.hidden = true; });
+</script>

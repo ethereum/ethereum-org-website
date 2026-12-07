@@ -1,0 +1,786 @@
+Skip to main content
+Projects
+ethereum/ethereum.org
+Log in
+Sign up
+Project navigation
+Deploys
+Deploy details
+Deploy successful for ethereumorg
+docs(defi): add Kumocast to DeFi data resources
+
+Yesterday at 3:25 PM
+
+PR #19678: docs/defi-data-resource@aef4fc6
+
+Lighthouse scores
+Average scores for this deploy
+64
+Performance
+: 63.857142857142854
+97
+Accessibility
+: 96.14285714285714
+100
+Best Practices
+: 100
+99
+SEO
+: 98.42857142857143
+PWA
+: 60
+View detailed breakdown
+Deploy summary
+
+Built using the Next.js Runtime
+
+Netlify auto-detected Next.js and used the Next.js Runtime to build and deploy your project. Learn more about deploying with Next.js on Netlify
+
+1 plugin ran successfully
+
+Select for details.
+
+@netlify/plugin-lighthouse ran successfully
+
+Summary for path '/en/': Performance: 70, Accessibility: 90, Best Practices: 100, SEO: 100, PWA: 60
+Summary for path '/en/wallets/find-wallet/': Performance: 72, Accessibility: 93, Best Practices: 100, SEO: 97, PWA: 60
+Summary for path '/en/staking/': Performance: 59, Accessibility: 98, Best Practices: 100, SEO: 100, PWA: 60
+Summary for path '/en/whitepaper/': Performance: 65, Accessibility: 96, Best Practices: 100, SEO: 98, PWA: 60
+Summary for path '/en/nft/': Performance: 50, Accessibility: 98, Best Practices: 100, SEO: 100, PWA: 60
+Summary for path '/en/developers/docs/intro-to-ethereum/': Performance: 67, Accessibility: 100, Best Practices: 100, SEO: 98, PWA: 60
+Summary for path '/en/developers/tutorials/creating-a-wagmi-ui-for-your-contract/': Performance: 64, Accessibility: 98, Best Practices: 100, SEO: 96, PWA: 60
+
+Build time: 14m 21s. Total deploy time: 14m 21s
+
+Build started at 3:25:46 PM and ended at 3:40:07 PM. Learn more about build minutes
+
+Deploy log
+Maximize log
+Initializing
+Complete
+3:25:46 PM: build-image version: ea8920232ffbe23506ef69aa99aa2258559fbd91 (noble-new-builds)
+3:25:46 PM: buildbot version: be5763b2e7306ed44bfcb33f7e2d064beb3cfc86
+3:25:47 PM: Fetching cached dependencies
+3:25:47 PM: Starting to download cache of 1.2GB (Last modified: 2026-11-03 17:30:43 +0000 UTC)
+3:25:49 PM: Downloaded cache in 2.773s
+3:26:01 PM: Extracted cache in 11.562s
+3:26:01 PM: Fetched cache in 14.582s
+3:26:01 PM: Starting to prepare the repo for build
+3:26:02 PM: Preparing Git Reference pull/19678/head
+3:26:07 PM: Custom edge functions path detected. Proceeding with the specified path: 'netlify/edge-functions'
+3:26:07 PM: Custom build command detected. Proceeding with the specified command: 'pnpm build && rm -rf .next/cache'
+3:26:07 PM: Installing dependencies
+3:26:07 PM: mise by @jdx – installing 1 tool
+3:26:09 PM: mise ⇢ python@3.14.3  1.6s · already installed
+3:26:09 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 1.6s
+3:26:09 PM: mise ~/.config/mise/config.toml tools: python@3.14.3
+3:26:09 PM: mise by @jdx – installing 1 tool
+3:26:09 PM: mise ⇢ ruby@3.4.8  26ms · already installed
+3:26:09 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 27ms
+3:26:09 PM: mise ~/.config/mise/config.toml tools: ruby@3.4.8
+3:26:09 PM: mise by @jdx – installing 1 tool
+3:26:09 PM: mise ⇢ go@1.26.2  28ms · already installed
+3:26:09 PM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 29ms
+3:26:09 PM: mise ~/.config/mise/config.toml tools: go@1.26.2
+3:26:09 PM: Attempting Node.js version '22.23.4' from .nvmrc
+3:26:10 PM: Downloading and installing node v22.23.4...
+3:26:10 PM: Downloading https://nodejs.org/dist/v22.23.4/node-v22.23.4-linux-x64.tar.xz...
+3:26:10 PM: Computing checksum with sha256sum
+3:26:10 PM: Checksums matched!
+3:26:12 PM: Now using node v22.23.4 (npm v10.9.9)
+3:26:12 PM: Enabling Node.js Corepack
+3:26:13 PM: pnpm workspaces detected
+3:26:13 PM: Installing npm packages using pnpm version 10.12.4
+3:26:14 PM: Lockfile is up to date, resolution step is skipped
+3:26:14 PM: Progress: resolved 1, reused 0, downloaded 0, added 0
+3:26:14 PM: Packages: +1
+3:26:14 PM: +
+3:26:14 PM: Progress: resolved 1, reused 1, downloaded 0, added 1, done
+3:26:15 PM: . prepare$ husky
+3:26:15 PM: . prepare: Done
+3:26:15 PM: Done in 1.5s using pnpm v10.12.4
+3:26:15 PM: npm packages installed using pnpm
+3:26:15 PM: Successfully installed dependencies
+3:26:16 PM: Detected 1 framework(s)
+3:26:16 PM: "next" at version "16.4.1"
+3:26:16 PM: Starting build script
+3:26:16 PM: Section completed: initializing
+Building
+Complete
+3:26:17 PM: Netlify Build                                                 
+3:26:17 PM: ────────────────────────────────────────────────────────────────
+3:26:17 PM: ​
+3:26:17 PM: ❯ Version
+3:26:17 PM:   @netlify/build 37.7.3
+3:26:17 PM: ​
+3:26:17 PM: ❯ Flags
+3:26:17 PM:   accountId: 5cd5e55e59c4a7c0445ca85d
+3:26:17 PM:   baseRelDir: true
+3:26:17 PM:   buildId: 6aeb4e72bd161be845b7c905
+3:26:17 PM:   deployId: 6aeb4e72bd161be845b7c907
+3:26:17 PM: ​
+3:26:17 PM: ❯ Current directory
+3:26:17 PM:   /opt/build/repo
+3:26:17 PM: ​
+3:26:17 PM: ❯ Config file
+3:26:17 PM:   /opt/build/repo/netlify.toml
+3:26:17 PM: ​
+3:26:17 PM: ❯ Context
+3:26:17 PM:   deploy-preview
+3:26:18 PM: ​
+3:26:18 PM: ❯ Using Next.js Runtime - v5.16.4
+3:26:18 PM: ​
+3:26:18 PM: ❯ Loading plugins
+3:26:18 PM:    - @netlify/plugin-lighthouse@6.0.1 from netlify.toml
+3:26:18 PM: ​
+3:26:18 PM: ❯ Outdated plugins
+3:26:18 PM:    - @netlify/plugin-nextjs@5.16.4: latest version is 5.16.6
+3:26:18 PM:      To upgrade this plugin, please update its version in "package.json"
+3:26:19 PM: ​
+3:26:19 PM: @netlify/plugin-nextjs (onPreBuild event)                     
+3:26:19 PM: ────────────────────────────────────────────────────────────────
+3:26:19 PM: ​
+3:26:19 PM: No Next.js cache to restore
+3:26:19 PM: Setting up Next.js Skew Protection due to NETLIFY_NEXT_SKEW_PROTECTION=true environment variable.
+3:26:19 PM: ​
+3:26:19 PM: (@netlify/plugin-nextjs onPreBuild completed in 10ms)
+3:26:19 PM: ​
+3:26:19 PM: build.command from netlify.toml                               
+3:26:19 PM: ────────────────────────────────────────────────────────────────
+3:26:19 PM: ​
+3:26:19 PM: $ pnpm build && rm -rf .next/cache
+3:26:19 PM: > ethereum-org-website@11.34.1 build /opt/build/repo
+3:26:19 PM: > next build
+3:26:20 PM: ▲ Next.js 16.4.1 (Turbopack)
+3:26:20 PM: [@sentry/nextjs] Importing `withSentryConfig` from `@sentry/nextjs` is deprecated and will stop working in v11. Import it from `@sentry/nextjs/config` instead:
+3:26:20 PM:   import { withSentryConfig } from '@sentry/nextjs/config';
+3:26:20 PM: ✓ Running next.config.js took 283ms
+3:26:20 PM: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+3:26:20 PM: - Experiments (use with caution):
+3:26:20 PM:   · clientTraceMetadata
+3:26:20 PM:   · cpus: 4
+3:26:20 PM:   · staleTimes
+3:26:20 PM:   Creating an optimized production build ...
+3:27:02 PM: ✓ Compiled successfully in 42s
+3:27:02 PM:   Running next.config.js provided runAfterProductionCompile ...
+3:27:14 PM: ✓ Completed runAfterProductionCompile in 11.7s
+3:27:14 PM:   Running TypeScript ...
+3:27:36 PM:   Finished TypeScript in 22.0s ...
+3:27:36 PM:   Collecting page data using 4 workers ...
+3:27:38 PM:   Generating static pages using 4 workers (0/10317) ...
+3:28:38 PM:   Generating static pages using 4 workers (1641/10317)
+3:29:08 PM:   Generating static pages using 4 workers (2579/10317)
+3:30:08 PM:   Generating static pages using 4 workers (4273/10317)
+3:30:38 PM:   Generating static pages using 4 workers (5158/10317)
+3:31:38 PM:   Generating static pages using 4 workers (6530/10317)
+3:32:34 PM:   Generating static pages using 4 workers (7737/10317)
+3:32:46 PM: Codeblock children is not valid
+3:32:46 PM: Codeblock children is not valid
+3:32:46 PM: Codeblock children is not valid
+3:33:34 PM:   Generating static pages using 4 workers (9082/10317)
+3:33:37 PM: Codeblock children is not valid
+3:33:37 PM: Codeblock children is not valid
+3:33:37 PM: Codeblock children is not valid
+3:34:34 PM:   Generating static pages using 4 workers (9990/10317)
+3:34:55 PM: ✓ Generating static pages using 4 workers (10317/10317) in 7.3min
+3:34:55 PM: Turbopack build encountered 4 warnings:
+3:34:55 PM: ./src/lib/md/rehypeImg.ts:195:30
+3:34:55 PM: Warning: Dynamic filesystem access causes tracing of the whole project
+3:34:55 PM:   193 |
+3:34:55 PM:   194 |         // Replace slashes from windows paths with forward slashes
+3:34:55 PM: > 195 |         const originalPath = path.join(srcPath, src).replace(/\\/g, "/")
+3:34:55 PM:       |                              ^^^^^^^^^^^^^^^^^^^^^^^
+3:34:55 PM:   196 |         const translatedImgPath = getTranslatedImgPath(originalPath, locale)
+3:34:55 PM:   197 |         const imageIsTranslated = checkIfImageIsTranslated(translatedImgPath)
+3:34:55 PM:   198 |
+3:34:55 PM: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+3:34:55 PM: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+3:34:55 PM: This can slow down deployments or lead to failures when size limits are exceeded.
+3:34:55 PM: To resolve this, you can
+3:34:55 PM: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+3:34:55 PM: - only use them in development, or
+3:34:55 PM: - opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+3:34:55 PM: - remove them.
+3:34:55 PM: Import traces:
+3:34:55 PM:   Server Component:
+3:34:55 PM:     ./src/lib/md/rehypeImg.ts
+3:34:55 PM:     ./src/lib/md/compile.ts
+3:34:55 PM:     ./src/lib/md/metadata.ts
+3:34:55 PM:     ./app/[locale]/stories/[slug]/page.tsx
+3:34:55 PM:   App Route:
+3:34:55 PM:     ./src/lib/md/rehypeImg.ts
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./app/sitemaps/sitemap.ts
+3:34:55 PM:     ./app/sitemaps/sitemap--route-entry.js
+3:34:55 PM: ./src/lib/utils/staticPages.ts:19:8
+3:34:55 PM: Warning: Dynamic filesystem access causes tracing of the whole project
+3:34:55 PM:   17 |   basePath: string = ""
+3:34:55 PM:   18 | ): string[] {
+3:34:55 PM: > 19 |   if (!existsSync(dir)) {
+3:34:55 PM:      |        ^^^^^^^^^^^^^^^
+3:34:55 PM:   20 |     return []
+3:34:55 PM:   21 |   }
+3:34:55 PM:   22 |
+3:34:55 PM: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+3:34:55 PM: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+3:34:55 PM: This can slow down deployments or lead to failures when size limits are exceeded.
+3:34:55 PM: To resolve this, you can
+3:34:55 PM: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+3:34:55 PM: - only use them in development, or
+3:34:55 PM: - opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+3:34:55 PM: - remove them.
+3:34:55 PM: Import traces:
+3:34:55 PM:   App Route:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./app/sitemaps/sitemap.ts
+3:34:55 PM:     ./app/sitemaps/sitemap--route-entry.js
+3:34:55 PM:   Server Component:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./src/lib/utils/metadata.ts
+3:34:55 PM:     ./app/[locale]/what-is-ethereum/page.tsx
+3:34:55 PM: ./src/lib/utils/staticPages.ts:24:19
+3:34:55 PM: Warning: Dynamic filesystem access causes tracing of the whole project
+3:34:55 PM:   22 |
+3:34:55 PM:   23 |   const pages: string[] = []
+3:34:55 PM: > 24 |   const entries = readdirSync(dir, { withFileTypes: true })
+3:34:55 PM:      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3:34:55 PM:   25 |
+3:34:55 PM:   26 |   for (const entry of entries) {
+3:34:55 PM:   27 |     if (entry.isDirectory()) {
+3:34:55 PM: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+3:34:55 PM: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+3:34:55 PM: This can slow down deployments or lead to failures when size limits are exceeded.
+3:34:55 PM: To resolve this, you can
+3:34:55 PM: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+3:34:55 PM: - only use them in development, or
+3:34:55 PM: - opt out by adding an ignore comment to the highlighted call: fs.readdir(/*turbopackIgnore: true*/ ...), or
+3:34:55 PM: - remove them.
+3:34:55 PM: Import traces:
+3:34:55 PM:   App Route:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./app/sitemaps/sitemap.ts
+3:34:55 PM:     ./app/sitemaps/sitemap--route-entry.js
+3:34:55 PM:   Server Component:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./src/lib/utils/metadata.ts
+3:34:55 PM:     ./app/[locale]/what-is-ethereum/page.tsx
+3:34:55 PM: ./src/lib/utils/staticPages.ts:45:41
+3:34:55 PM: Warning: Dynamic filesystem access causes tracing of the whole project
+3:34:55 PM:   43 |       const isRouteGroup = entry.name.startsWith("(")
+3:34:55 PM:   44 |       const newBasePath = isRouteGroup ? basePath : `${basePath}/${entry.name}`
+3:34:55 PM: > 45 |       pages.push(...discoverStaticPages(join(dir, entry.name), newBasePath))
+3:34:55 PM:      |                                         ^^^^^^^^^^^^^^^^^^^^^
+3:34:55 PM:   46 |     } else if (entry.name === "page.tsx") {
+3:34:55 PM:   47 |       // Found a page - add the path
+3:34:55 PM:   48 |       pages.push(basePath || "/")
+3:34:55 PM: Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+3:34:55 PM: This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+3:34:55 PM: This can slow down deployments or lead to failures when size limits are exceeded.
+3:34:55 PM: To resolve this, you can
+3:34:55 PM: - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+3:34:55 PM: - only use them in development, or
+3:34:55 PM: - opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+3:34:55 PM: - remove them.
+3:34:55 PM: Import traces:
+3:34:55 PM:   App Route:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./app/sitemaps/sitemap.ts
+3:34:55 PM:     ./app/sitemaps/sitemap--route-entry.js
+3:34:55 PM:   Server Component:
+3:34:55 PM:     ./src/lib/utils/staticPages.ts
+3:34:55 PM:     ./src/lib/i18n/translationRegistry.ts
+3:34:55 PM:     ./src/lib/utils/metadata.ts
+3:34:55 PM:     ./app/[locale]/what-is-ethereum/page.tsx
+3:34:55 PM:   Finalizing page optimization ...
+3:35:23 PM: Route (app)                                                                            Revalidate  Expire
+3:35:23 PM: ┌ ○ /
+3:35:23 PM: ├ ○ /_not-found
+3:35:23 PM: ├   /[locale]
+3:35:23 PM: │ ├ ● /en                                                                                      1d      1y
+3:35:23 PM: │ ├ ● /ar                                                                                      1d      1y
+3:35:23 PM: │ ├ ● /bn                                                                                      1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/[...slug]
+3:35:23 PM: │ ├ ● /en/about
+3:35:23 PM: │ ├ ● /en/ai-agents
+3:35:23 PM: │ ├ ● /en/bridges
+3:35:23 PM: │ └ ● [+6597 more paths]
+3:35:23 PM: ├   /[locale]/10years
+3:35:23 PM: │ ├ ● /en/10years
+3:35:23 PM: │ ├ ● /ar/10years
+3:35:23 PM: │ ├ ● /bn/10years
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/ab-code/[code]
+3:35:23 PM: │ ├ ● /en/ab-code/eyJhbGciOiJIUzI1NiJ9~AA~W4yp2pDGq5I_7dXxWsOs-P02KRzVNNpmcXt0ZiLoC9A          1d      1y
+3:35:23 PM: │ └ ● /en/ab-code/eyJhbGciOiJIUzI1NiJ9~AQ~16WGKRc_hlR4zbvCy3vLWN0kHKcryFMSpBR9zM6NO6s          1d      1y
+3:35:23 PM: ├   /[locale]/apps
+3:35:23 PM: │ ├ ● /en/apps                                                                                 1d      1y
+3:35:23 PM: │ ├ ● /ar/apps                                                                                 1d      1y
+3:35:23 PM: │ ├ ● /bn/apps                                                                                 1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ● /[locale]/apps/[application]
+3:35:23 PM: ├   /[locale]/apps/categories/[catetgoryName]
+3:35:23 PM: │ ├ ● /en/apps/categories/defi                                                                 1d      1y
+3:35:23 PM: │ ├ ● /en/apps/categories/collectibles                                                         1d      1y
+3:35:23 PM: │ ├ ● /en/apps/categories/social                                                               1d      1y
+3:35:23 PM: │ └ ● [+197 more paths]
+3:35:23 PM: ├   /[locale]/assets
+3:35:23 PM: │ ├ ● /en/assets
+3:35:23 PM: │ ├ ● /ar/assets
+3:35:23 PM: │ ├ ● /bn/assets
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/bug-bounty
+3:35:23 PM: │ ├ ● /en/bug-bounty
+3:35:23 PM: │ ├ ● /ar/bug-bounty
+3:35:23 PM: │ ├ ● /bn/bug-bounty
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/collectibles
+3:35:23 PM: │ ├ ● /en/collectibles                                                                         1d      1y
+3:35:23 PM: │ ├ ● /ar/collectibles                                                                         1d      1y
+3:35:23 PM: │ ├ ● /bn/collectibles                                                                         1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/community
+3:35:23 PM: │ ├ ● /en/community                                                                            1d      1y
+3:35:23 PM: │ ├ ● /ar/community                                                                            1d      1y
+3:35:23 PM: │ ├ ● /bn/community                                                                            1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/community/events
+3:35:23 PM: │ ├ ● /en/community/events                                                                     1d      1y
+3:35:23 PM: │ ├ ● /ar/community/events                                                                     1d      1y
+3:35:23 PM: │ ├ ● /bn/community/events                                                                     1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/community/events/conferences
+3:35:23 PM: │ ├ ● /en/community/events/conferences                                                         1d      1y
+3:35:23 PM: │ ├ ● /ar/community/events/conferences                                                         1d      1y
+3:35:23 PM: │ ├ ● /bn/community/events/conferences                                                         1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/community/events/meetups
+3:35:23 PM: │ ├ ● /en/community/events/meetups                                                             1d      1y
+3:35:23 PM: │ ├ ● /ar/community/events/meetups                                                             1d      1y
+3:35:23 PM: │ ├ ● /bn/community/events/meetups                                                             1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ƒ /[locale]/community/events/search
+3:35:23 PM: ├   /[locale]/community/support
+3:35:23 PM: │ ├ ● /en/community/support
+3:35:23 PM: │ ├ ● /ar/community/support
+3:35:23 PM: │ ├ ● /bn/community/support
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/contributing/translation-program/acknowledgements
+3:35:23 PM: │ ├ ● /en/contributing/translation-program/acknowledgements
+3:35:23 PM: │ ├ ● /ar/contributing/translation-program/acknowledgements
+3:35:23 PM: │ ├ ● /bn/contributing/translation-program/acknowledgements
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/contributing/translation-program/contributors
+3:35:23 PM: │ ├ ● /en/contributing/translation-program/contributors
+3:35:23 PM: │ ├ ● /ar/contributing/translation-program/contributors
+3:35:23 PM: │ ├ ● /bn/contributing/translation-program/contributors
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/contributing/translation-program/translatathon/leaderboard
+3:35:23 PM: │ ├ ● /en/contributing/translation-program/translatathon/leaderboard
+3:35:23 PM: │ ├ ● /ar/contributing/translation-program/translatathon/leaderboard
+3:35:23 PM: │ ├ ● /bn/contributing/translation-program/translatathon/leaderboard
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/developers
+3:35:23 PM: │ ├ ● /en/developers                                                                           1d      1y
+3:35:23 PM: │ ├ ● /ar/developers                                                                           1d      1y
+3:35:23 PM: │ ├ ● /bn/developers                                                                           1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/developers/tools
+3:35:23 PM: │ ├ ● /en/developers/tools                                                                     1d      1y
+3:35:23 PM: │ ├ ● /ar/developers/tools                                                                     1d      1y
+3:35:23 PM: │ ├ ● /bn/developers/tools                                                                     1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ƒ /[locale]/developers/tools/(.)[tool]
+3:35:23 PM: ├ ● /[locale]/developers/tools/[tool]
+3:35:23 PM: ├   /[locale]/developers/tools/categories/[category]
+3:35:23 PM: │ ├ ● /en/developers/tools/categories/contract-tooling                                         1d      1y
+3:35:23 PM: │ ├ ● /en/developers/tools/categories/security-testing                                         1d      1y
+3:35:23 PM: │ ├ ● /en/developers/tools/categories/app-integration                                          1d      1y
+3:35:23 PM: │ └ ● [+147 more paths]
+3:35:23 PM: ├   /[locale]/developers/tutorials
+3:35:23 PM: │ ├ ● /en/developers/tutorials
+3:35:23 PM: │ ├ ● /ar/developers/tutorials
+3:35:23 PM: │ ├ ● /bn/developers/tutorials
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/ethereum-history-founder-and-ownership
+3:35:23 PM: │ ├ ● /en/ethereum-history-founder-and-ownership
+3:35:23 PM: │ ├ ● /ar/ethereum-history-founder-and-ownership
+3:35:23 PM: │ ├ ● /bn/ethereum-history-founder-and-ownership
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/ethereum-vs-bitcoin
+3:35:23 PM: │ ├ ● /en/ethereum-vs-bitcoin
+3:35:23 PM: │ ├ ● /ar/ethereum-vs-bitcoin
+3:35:23 PM: │ ├ ● /bn/ethereum-vs-bitcoin
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/gas
+3:35:23 PM: │ ├ ● /en/gas
+3:35:23 PM: │ ├ ● /ar/gas
+3:35:23 PM: │ ├ ● /bn/gas
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/get-eth
+3:35:23 PM: │ ├ ● /en/get-eth
+3:35:23 PM: │ ├ ● /ar/get-eth
+3:35:23 PM: │ ├ ● /bn/get-eth
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/latest
+3:35:23 PM: │ ├ ● /en/latest                                                                               1d      1y
+3:35:23 PM: │ ├ ● /ar/latest                                                                               1d      1y
+3:35:23 PM: │ ├ ● /bn/latest                                                                               1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ○ /[locale]/latest/feed
+3:35:23 PM: ├   /[locale]/layer-2
+3:35:23 PM: │ ├ ● /en/layer-2                                                                              1d      1y
+3:35:23 PM: │ ├ ● /ar/layer-2                                                                              1d      1y
+3:35:23 PM: │ ├ ● /bn/layer-2                                                                              1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/layer-2/learn
+3:35:23 PM: │ ├ ● /en/layer-2/learn
+3:35:23 PM: │ ├ ● /ar/layer-2/learn
+3:35:23 PM: │ ├ ● /bn/layer-2/learn
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/layer-2/networks
+3:35:23 PM: │ ├ ● /en/layer-2/networks                                                                     1d      1y
+3:35:23 PM: │ ├ ● /ar/layer-2/networks                                                                     1d      1y
+3:35:23 PM: │ ├ ● /bn/layer-2/networks                                                                     1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/learn
+3:35:23 PM: │ ├ ● /en/learn
+3:35:23 PM: │ ├ ● /ar/learn
+3:35:23 PM: │ ├ ● /bn/learn
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/open-access
+3:35:23 PM: │ ├ ● /en/open-access
+3:35:23 PM: │ ├ ● /ar/open-access
+3:35:23 PM: │ ├ ● /bn/open-access
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/open-source
+3:35:23 PM: │ ├ ● /en/open-source
+3:35:23 PM: │ ├ ● /ar/open-source
+3:35:23 PM: │ ├ ● /bn/open-source
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations
+3:35:23 PM: │ ├ ● /en/organizations
+3:35:23 PM: │ ├ ● /ar/organizations
+3:35:23 PM: │ ├ ● /bn/organizations
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/enterprise
+3:35:23 PM: │ ├ ● /en/organizations/enterprise                                                             1d      1y
+3:35:23 PM: │ ├ ● /ar/organizations/enterprise                                                             1d      1y
+3:35:23 PM: │ ├ ● /bn/organizations/enterprise                                                             1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/enterprise/enterprise-l2s
+3:35:23 PM: │ ├ ● /en/organizations/enterprise/enterprise-l2s                                              1d      1y
+3:35:23 PM: │ ├ ● /ar/organizations/enterprise/enterprise-l2s                                              1d      1y
+3:35:23 PM: │ ├ ● /bn/organizations/enterprise/enterprise-l2s                                              1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/enterprise/onchain-finance
+3:35:23 PM: │ ├ ● /en/organizations/enterprise/onchain-finance                                             1d      1y
+3:35:23 PM: │ ├ ● /ar/organizations/enterprise/onchain-finance                                             1d      1y
+3:35:23 PM: │ ├ ● /bn/organizations/enterprise/onchain-finance                                             1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/enterprise/privacy
+3:35:23 PM: │ ├ ● /en/organizations/enterprise/privacy                                                     1d      1y
+3:35:23 PM: │ ├ ● /ar/organizations/enterprise/privacy                                                     1d      1y
+3:35:23 PM: │ ├ ● /bn/organizations/enterprise/privacy                                                     1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/enterprise/tokenization
+3:35:23 PM: │ ├ ● /en/organizations/enterprise/tokenization                                                1d      1y
+3:35:23 PM: │ ├ ● /ar/organizations/enterprise/tokenization                                                1d      1y
+3:35:23 PM: │ ├ ● /bn/organizations/enterprise/tokenization                                                1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/founders
+3:35:23 PM: │ ├ ● /en/organizations/founders
+3:35:23 PM: │ ├ ● /ar/organizations/founders
+3:35:23 PM: │ ├ ● /bn/organizations/founders
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/public-sector
+3:35:23 PM: │ ├ ● /en/organizations/public-sector
+3:35:23 PM: │ ├ ● /ar/organizations/public-sector
+3:35:23 PM: │ ├ ● /bn/organizations/public-sector
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/organizations/small-business
+3:35:23 PM: │ ├ ● /en/organizations/small-business
+3:35:23 PM: │ ├ ● /ar/organizations/small-business
+3:35:23 PM: │ ├ ● /bn/organizations/small-business
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/privacy
+3:35:23 PM: │ ├ ● /en/privacy
+3:35:23 PM: │ ├ ● /ar/privacy
+3:35:23 PM: │ ├ ● /bn/privacy
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/privacy/ethereum
+3:35:23 PM: │ ├ ● /en/privacy/ethereum
+3:35:23 PM: │ ├ ● /ar/privacy/ethereum
+3:35:23 PM: │ ├ ● /bn/privacy/ethereum
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/privacy/online
+3:35:23 PM: │ ├ ● /en/privacy/online
+3:35:23 PM: │ ├ ● /ar/privacy/online
+3:35:23 PM: │ ├ ● /bn/privacy/online
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/quizzes
+3:35:23 PM: │ ├ ● /en/quizzes                                                                              1d      1y
+3:35:23 PM: │ ├ ● /ar/quizzes                                                                              1d      1y
+3:35:23 PM: │ ├ ● /bn/quizzes                                                                              1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/reports
+3:35:23 PM: │ ├ ● /en/reports
+3:35:23 PM: │ ├ ● /ar/reports
+3:35:23 PM: │ ├ ● /bn/reports
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/reports/trillion-dollar-security
+3:35:23 PM: │ ├ ● /en/reports/trillion-dollar-security
+3:35:23 PM: │ ├ ● /ar/reports/trillion-dollar-security
+3:35:23 PM: │ ├ ● /bn/reports/trillion-dollar-security
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/resources
+3:35:23 PM: │ ├ ● /en/resources                                                                            1d      1y
+3:35:23 PM: │ ├ ● /ar/resources                                                                            1d      1y
+3:35:23 PM: │ ├ ● /bn/resources                                                                            1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/roadmap
+3:35:23 PM: │ ├ ● /en/roadmap
+3:35:23 PM: │ ├ ● /ar/roadmap
+3:35:23 PM: │ ├ ● /bn/roadmap
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/run-a-node
+3:35:23 PM: │ ├ ● /en/run-a-node
+3:35:23 PM: │ ├ ● /ar/run-a-node
+3:35:23 PM: │ ├ ● /bn/run-a-node
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/stablecoins
+3:35:23 PM: │ ├ ● /en/stablecoins                                                                          1d      1y
+3:35:23 PM: │ ├ ● /ar/stablecoins                                                                          1d      1y
+3:35:23 PM: │ ├ ● /bn/stablecoins                                                                          1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/staking
+3:35:23 PM: │ ├ ● /en/staking                                                                              1d      1y
+3:35:23 PM: │ ├ ● /ar/staking                                                                              1d      1y
+3:35:23 PM: │ ├ ● /bn/staking                                                                              1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/staking/deposit-contract
+3:35:23 PM: │ ├ ● /en/staking/deposit-contract
+3:35:23 PM: │ ├ ● /ar/staking/deposit-contract
+3:35:23 PM: │ ├ ● /bn/staking/deposit-contract
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/start
+3:35:23 PM: │ ├ ● /en/start
+3:35:23 PM: │ ├ ● /ar/start
+3:35:23 PM: │ ├ ● /bn/start
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/stories
+3:35:23 PM: │ ├ ● /en/stories
+3:35:23 PM: │ ├ ● /ar/stories
+3:35:23 PM: │ ├ ● /bn/stories
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/stories/[slug]
+3:35:23 PM: │ ├ ● /en/stories/argentinian-builders
+3:35:23 PM: │ ├ ● /en/stories/digital-feudalism
+3:35:23 PM: │ ├ ● /en/stories/funding-culture
+3:35:23 PM: │ └ ● [+72 more paths]
+3:35:23 PM: ├   /[locale]/use-cases
+3:35:23 PM: │ ├ ● /en/use-cases
+3:35:23 PM: │ ├ ● /ar/use-cases
+3:35:23 PM: │ ├ ● /bn/use-cases
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/values
+3:35:23 PM: │ ├ ● /en/values
+3:35:23 PM: │ ├ ● /ar/values
+3:35:23 PM: │ ├ ● /bn/values
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/videos
+3:35:23 PM: │ ├ ● /en/videos
+3:35:23 PM: │ ├ ● /ar/videos
+3:35:23 PM: │ ├ ● /bn/videos
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/videos/[slug]
+3:35:23 PM: │ ├ ● /en/videos/ai-agents-interview-luna
+3:35:23 PM: │ ├ ● /en/videos/atoms-institutions-blockchains-josh-stark
+3:35:23 PM: │ ├ ● /en/videos/blobspace-101-dencun
+3:35:23 PM: │ └ ● [+1697 more paths]
+3:35:23 PM: ├   /[locale]/wallets
+3:35:23 PM: │ ├ ● /en/wallets
+3:35:23 PM: │ ├ ● /ar/wallets
+3:35:23 PM: │ ├ ● /bn/wallets
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/wallets/find-wallet
+3:35:23 PM: │ ├ ● /en/wallets/find-wallet
+3:35:23 PM: │ ├ ● /ar/wallets/find-wallet
+3:35:23 PM: │ ├ ● /bn/wallets/find-wallet
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ● /[locale]/wallets/find-wallet/[wallet]
+3:35:23 PM: ├   /[locale]/wallets/find-wallet/personas/[persona]
+3:35:23 PM: │ ├ ● /en/wallets/find-wallet/personas/new-to-crypto
+3:35:23 PM: │ ├ ● /en/wallets/find-wallet/personas/nfts
+3:35:23 PM: │ ├ ● /en/wallets/find-wallet/personas/hardware
+3:35:23 PM: │ └ ● [+122 more paths]
+3:35:23 PM: ├   /[locale]/what-is-ether
+3:35:23 PM: │ ├ ● /en/what-is-ether                                                                        1d      1y
+3:35:23 PM: │ ├ ● /ar/what-is-ether                                                                        1d      1y
+3:35:23 PM: │ ├ ● /bn/what-is-ether                                                                        1d      1y
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/what-is-ethereum
+3:35:23 PM: │ ├ ● /en/what-is-ethereum
+3:35:23 PM: │ ├ ● /ar/what-is-ethereum
+3:35:23 PM: │ ├ ● /bn/what-is-ethereum
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├   /[locale]/what-is-the-ethereum-network
+3:35:23 PM: │ ├ ● /en/what-is-the-ethereum-network
+3:35:23 PM: │ ├ ● /ar/what-is-the-ethereum-network
+3:35:23 PM: │ ├ ● /bn/what-is-the-ethereum-network
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: ├ ƒ /api/ask
+3:35:23 PM: ├ ○ /api/gas-eth-price                                                                         1h      1y
+3:35:23 PM: ├ ƒ /api/gfi-issues-webhook
+3:35:23 PM: ├ ƒ /api/revalidate
+3:35:23 PM: ├ ƒ /api/torch-webhook
+3:35:23 PM: ├ ○ /developers/docs/llms.txt
+3:35:23 PM: ├ ○ /llms.txt
+3:35:23 PM: ├ ○ /manifest.json
+3:35:23 PM: ├ ○ /robots.txt
+3:35:23 PM: ├ ○ /sitemap.xml
+3:35:23 PM: ├   /sitemaps/sitemap/[__metadata_id__]
+3:35:23 PM: │ ├ ● /sitemaps/sitemap/en.xml
+3:35:23 PM: │ ├ ● /sitemaps/sitemap/ar.xml
+3:35:23 PM: │ ├ ● /sitemaps/sitemap/bn.xml
+3:35:23 PM: │ └ ● [+22 more paths]
+3:35:23 PM: └ ○ /world-map.json
+3:35:23 PM: ƒ Proxy (Middleware)
+3:35:23 PM: ○  (Static)   prerendered as static content
+3:35:23 PM: ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+3:35:23 PM: ƒ  (Dynamic)  server-rendered on demand
+3:35:23 PM: ​
+3:35:23 PM: (build.command completed in 9m 4.3s)
+3:35:23 PM: No Next.js cache to save
+3:37:54 PM: ​
+3:37:54 PM: Functions bundling                                            
+3:37:54 PM: ────────────────────────────────────────────────────────────────
+3:37:54 PM: ​
+3:37:54 PM: Packaging Functions from .netlify/functions-internal directory:
+3:37:54 PM:  - ___netlify-server-handler/___netlify-server-handler.mjs
+3:37:54 PM: ​
+3:37:58 PM: ​
+3:37:58 PM: (Functions bundling completed in 3.6s)
+3:37:58 PM: ​
+3:37:58 PM: Edge Functions bundling                                       
+3:37:58 PM: ────────────────────────────────────────────────────────────────
+3:37:58 PM: ​
+3:37:58 PM: Packaging Edge Functions from .netlify/edge-functions directory:
+3:37:58 PM:  - ___netlify-edge-handler-node-middleware
+3:37:58 PM: ​
+3:37:58 PM: Packaging Edge Functions from netlify/edge-functions directory:
+3:37:58 PM:  - matomo-ai-tracker
+3:37:59 PM: ​
+3:37:59 PM: (Edge Functions bundling completed in 1.3s)
+3:38:15 PM: ​
+3:38:15 PM: Scanning for secrets in code and build output.                
+3:38:15 PM: ────────────────────────────────────────────────────────────────
+3:38:15 PM: ​
+3:38:15 PM: Secrets scanning complete. 33139 file(s) scanned. No secrets detected in build output or repo code!
+3:38:15 PM: ​
+3:38:15 PM: (Secrets scanning completed in 16.1s)
+3:39:52 PM: ​
+3:43:13 PM: (Netlify Build completed in 16m 55.9s)
+3:43:14 PM: Section completed: building
+3:43:44 PM: Finished processing build request in 17m57.027s
+Deploying
+Complete
+3:39:52 PM: Deploy site                                                   
+3:39:52 PM: ────────────────────────────────────────────────────────────────
+3:39:52 PM: ​
+3:39:52 PM: Starting to deploy site from '.next'
+3:39:53 PM: Calculating files to upload
+3:39:56 PM: 6 new file(s) to upload
+3:39:56 PM: 1 new function(s) to upload
+3:40:06 PM: Section completed: deploying
+3:40:09 PM: Finished waiting for live deploy in 2.067s
+3:40:09 PM: Site deploy was successfully initiated
+3:40:09 PM: ​
+3:40:09 PM: (Deploy site completed in 16.7s)
+3:40:19 PM: ​
+3:40:19 PM: @netlify/plugin-lighthouse (onSuccess event)                  
+3:40:19 PM: ────────────────────────────────────────────────────────────────
+3:40:19 PM: ​
+3:40:19 PM: Generating Lighthouse reports. This may take a minute…
+3:40:19 PM: Running Lighthouse on /en/ (1/7)
+3:40:36 PM: Lighthouse scores for /en/
+3:40:36 PM: - Performance: 70
+3:40:36 PM: - Accessibility: 90
+3:40:36 PM: - Best Practices: 100
+3:40:36 PM: - SEO: 100
+3:40:36 PM: - PWA: 60
+3:40:36 PM: Running Lighthouse on /en/wallets/find-wallet/ (2/7)
+3:41:23 PM: Lighthouse scores for /en/wallets/find-wallet/
+3:41:23 PM: - Performance: 72
+3:41:23 PM: - Accessibility: 93
+3:41:23 PM: - Best Practices: 100
+3:41:23 PM: - SEO: 97
+3:41:23 PM: - PWA: 60
+3:41:23 PM: Running Lighthouse on /en/staking/ (3/7)
+3:41:44 PM: Lighthouse scores for /en/staking/
+3:41:46 PM: - Performance: 59
+3:41:46 PM: - Accessibility: 98
+3:41:46 PM: - Best Practices: 100
+3:41:46 PM: - SEO: 100
+3:41:46 PM: - PWA: 60
+3:41:46 PM: Running Lighthouse on /en/whitepaper/ (4/7)
+3:42:06 PM: Lighthouse scores for /en/whitepaper/
+3:42:06 PM: - Performance: 65
+3:42:06 PM: - Accessibility: 96
+3:42:06 PM: - Best Practices: 100
+3:42:06 PM: - SEO: 98
+3:42:06 PM: - PWA: 60
+3:42:06 PM: Running Lighthouse on /en/nft/ (5/7)
+3:42:19 PM: Lighthouse scores for /en/nft/
+3:42:19 PM: - Performance: 50
+3:42:19 PM: - Accessibility: 98
+3:42:19 PM: - Best Practices: 100
+3:42:19 PM: - SEO: 100
+3:42:19 PM: - PWA: 60
+3:42:19 PM: Running Lighthouse on /en/developers/docs/intro-to-ethereum/ (6/7)
+3:42:31 PM: Lighthouse scores for /en/developers/docs/intro-to-ethereum/
+3:42:31 PM: - Performance: 67
+3:42:31 PM: - Accessibility: 100
+3:42:31 PM: - Best Practices: 100
+3:42:31 PM: - SEO: 98
+3:42:31 PM: - PWA: 60
+3:42:31 PM: Running Lighthouse on /en/developers/tutorials/creating-a-wagmi-ui-for-your-contract/ (7/7)
+3:43:11 PM: Lighthouse scores for /en/developers/tutorials/creating-a-wagmi-ui-for-your-contract/
+3:43:11 PM: - Performance: 64
+3:43:11 PM: - Accessibility: 98
+3:43:11 PM: - Best Practices: 100
+3:43:11 PM: - SEO: 96
+3:43:11 PM: - PWA: 60
+3:43:11 PM: ​
+3:43:11 PM: (@netlify/plugin-lighthouse onSuccess completed in 2m 51.8s)
+Cleanup
+Complete
+3:43:13 PM: Netlify Build Complete                                        
+3:43:13 PM: ────────────────────────────────────────────────────────────────
+3:43:13 PM: ​
+3:43:14 PM: Caching artifacts
+3:43:41 PM: Uploading cache of size 1.2GB
+3:43:43 PM: Section completed: cleanup
+Post-processing
+Complete
+3:40:07 PM: Starting post processing
+3:40:07 PM: Skipping form detection
+3:40:07 PM: Post processing - header rules
+3:40:07 PM: Post processing - redirect rules
+3:40:07 PM: Post processing done
+3:40:07 PM: Section completed: postprocessing
+3:40:09 PM: Site is live ✨
+Docs
+Pricing
+Support
+Blog
+Changelog
+Terms
+
+© 2026 Netlify

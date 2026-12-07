@@ -1,0 +1,619 @@
+Skip to main content
+Projects
+ethereum/ethereum.org
+Log in
+Sign up
+Project navigation
+Deploys
+Deploy details
+Deploy successful for ethereumorg
+perf(netlify): faster preview builds (locale subset, drop Lighthouse plugin)
+
+Today at 7:35 AM
+
+PR #19689: perf/faster-preview-builds@7496204
+
+Deploy summary
+
+Built using the Next.js Runtime
+
+Netlify auto-detected Next.js and used the Next.js Runtime to build and deploy your project. Learn more about deploying with Next.js on Netlify
+
+Build time: 4m 43s. Total deploy time: 4m 44s
+
+Build started at 7:35:57 AM and ended at 7:40:40 AM. Learn more about build minutes
+
+Deploy log
+Maximize log
+Initializing
+Complete
+7:35:57 AM: build-image version: ea8920232ffbe23506ef69aa99aa2258559fbd91 (noble-new-builds)
+7:35:57 AM: buildbot version: be5763b2e7306ed44bfcb33f7e2d064beb3cfc86
+7:35:57 AM: Fetching cached dependencies
+7:35:57 AM: Starting to download cache of 1.2GB (Last modified: 2026-11-04 06:55:19 +0000 UTC)
+7:35:59 AM: Downloaded cache in 2.461s
+7:36:11 AM: Extracted cache in 12.08s
+7:36:11 AM: Fetched cache in 14.714s
+7:36:11 AM: Starting to prepare the repo for build
+7:36:12 AM: Preparing Git Reference pull/19689/head
+7:36:17 AM: Custom edge functions path detected. Proceeding with the specified path: 'netlify/edge-functions'
+7:36:17 AM: Custom build command detected. Proceeding with the specified command: 'case "$HEAD" in staging|intl/*) ;; *) export NEXT_PUBLIC_BUILD_LOCALES=en,es,zh,ar,ja ;; esac; pnpm build && rm -rf .next/cache'
+7:36:17 AM: Installing dependencies
+7:36:17 AM: mise by @jdx – installing 1 tool
+7:36:18 AM: mise ⇢ python@3.14.3  841ms · already installed
+7:36:18 AM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 842ms
+7:36:18 AM: mise ~/.config/mise/config.toml tools: python@3.14.3
+7:36:18 AM: mise by @jdx – installing 1 tool
+7:36:18 AM: mise ⇢ ruby@3.4.8  29ms · already installed
+7:36:18 AM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 30ms
+7:36:18 AM: mise ~/.config/mise/config.toml tools: ruby@3.4.8
+7:36:18 AM: mise by @jdx – installing 1 tool
+7:36:19 AM: mise ⇢ go@1.26.2  24ms · already installed
+7:36:19 AM: mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 25ms
+7:36:19 AM: mise ~/.config/mise/config.toml tools: go@1.26.2
+7:36:19 AM: Attempting Node.js version '22.22.0' from .nvmrc
+7:36:19 AM: Downloading and installing node v22.22.0...
+7:36:19 AM: Downloading https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-x64.tar.xz...
+7:36:19 AM: Computing checksum with sha256sum
+7:36:19 AM: Checksums matched!
+7:36:22 AM: Now using node v22.22.0 (npm v10.9.4)
+7:36:22 AM: Enabling Node.js Corepack
+7:36:22 AM: pnpm workspaces detected
+7:36:23 AM: Installing npm packages using pnpm version 10.12.4
+7:36:23 AM: Lockfile is up to date, resolution step is skipped
+7:36:23 AM: Progress: resolved 1, reused 0, downloaded 0, added 0
+7:36:23 AM: Packages: +326 -99
+7:36:23 AM: +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------
+7:36:24 AM: Progress: resolved 326, reused 1, downloaded 118, added 65
+7:36:25 AM: Progress: resolved 326, reused 1, downloaded 317, added 218
+7:36:26 AM: Progress: resolved 326, reused 1, downloaded 319, added 324
+7:36:26 AM: Progress: resolved 326, reused 1, downloaded 321, added 326, done
+7:36:28 AM: .../sharp@0.34.5/node_modules/sharp install$ node install/check.js || npm run build
+7:36:28 AM: .../sharp@0.34.5/node_modules/sharp install: Done
+7:36:28 AM: dependencies:
+7:36:28 AM: - @babel/runtime 7.29.7
+7:36:28 AM: - @sentry/nextjs 10.75.2
+7:36:28 AM: + @sentry/nextjs 10.46.0
+7:36:28 AM: - d3-geo 3.1.1
+7:36:28 AM: - next 16.4.1
+7:36:28 AM: + next 16.2.11
+7:36:28 AM: - sharp 0.35.5
+7:36:28 AM: + sharp 0.34.5
+7:36:28 AM: - topojson-client 3.1.0
+7:36:28 AM: - world-atlas 2.0.2
+7:36:28 AM: devDependencies:
+7:36:28 AM: - @netlify/plugin-nextjs 5.16.4
+7:36:28 AM: + @netlify/plugin-nextjs 5.15.9
+7:36:28 AM: - @storybook/addon-docs 10.6.5
+7:36:28 AM: + @storybook/addon-docs 10.3.3
+7:36:28 AM: - @storybook/addon-links 10.6.5
+7:36:28 AM: + @storybook/addon-links 10.3.3
+7:36:28 AM: - @storybook/addon-themes 10.6.5
+7:36:28 AM: + @storybook/addon-themes 10.3.3
+7:36:28 AM: - @storybook/nextjs 10.6.5
+7:36:28 AM: + @storybook/nextjs 10.3.3
+7:36:28 AM: - @types/d3-geo 3.1.1
+7:36:28 AM: - @types/geojson 7946.0.16
+7:36:28 AM: - @types/topojson-client 3.1.5
+7:36:28 AM: - eslint-plugin-storybook 10.6.5
+7:36:28 AM: + eslint-plugin-storybook 10.3.3
+7:36:28 AM: - image-size 2.0.3
+7:36:28 AM: + image-size 1.2.1
+7:36:28 AM: - storybook 10.6.5
+7:36:28 AM: + storybook 10.3.3
+7:36:28 AM: ╭ Warning ─────────────────────────────────────────────────────────────────────╮
+7:36:28 AM: │                                                                              │
+7:36:28 AM: │   Ignored build scripts: @sentry/cli, @swc/core.                             │
+7:36:28 AM: │   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+7:36:28 AM: │   to run scripts.                                                            │
+7:36:28 AM: │                                                                              │
+7:36:28 AM: ╰──────────────────────────────────────────────────────────────────────────────╯
+7:36:28 AM: . prepare$ husky
+7:36:28 AM: . prepare: Done
+7:36:28 AM: Done in 5.2s using pnpm v10.12.4
+7:36:28 AM: npm packages installed using pnpm
+7:36:28 AM: Successfully installed dependencies
+7:36:29 AM: Detected 1 framework(s)
+7:36:29 AM: "next" at version "16.2.11"
+7:36:29 AM: Starting build script
+7:36:29 AM: Section completed: initializing
+Building
+Complete
+7:36:31 AM: Netlify Build                                                 
+7:36:31 AM: ────────────────────────────────────────────────────────────────
+7:36:31 AM: ​
+7:36:31 AM: ❯ Version
+7:36:31 AM:   @netlify/build 37.7.3
+7:36:31 AM: ​
+7:36:31 AM: ❯ Flags
+7:36:31 AM:   accountId: 5cd5e55e59c4a7c0445ca85d
+7:36:31 AM:   baseRelDir: true
+7:36:31 AM:   buildId: 6aec31dbd34da9d5f3aad86e
+7:36:31 AM:   deployId: 6aec31dbd34da9d5f3aad870
+7:36:31 AM: ​
+7:36:31 AM: ❯ Current directory
+7:36:31 AM:   /opt/build/repo
+7:36:31 AM: ​
+7:36:31 AM: ❯ Config file
+7:36:31 AM:   /opt/build/repo/netlify.toml
+7:36:31 AM: ​
+7:36:31 AM: ❯ Context
+7:36:31 AM:   deploy-preview
+7:36:31 AM: ​
+7:36:31 AM: ❯ Using Next.js Runtime - v5.15.9
+7:36:31 AM: ​
+7:36:31 AM: ❯ Outdated plugins
+7:36:31 AM:    - @netlify/plugin-nextjs@5.15.9: latest version is 5.16.6
+7:36:31 AM:      To upgrade this plugin, please update its version in "package.json"
+7:36:32 AM: ​
+7:36:32 AM: @netlify/plugin-nextjs (onPreBuild event)                     
+7:36:32 AM: ────────────────────────────────────────────────────────────────
+7:36:32 AM: ​
+7:36:32 AM: No Next.js cache to restore
+7:36:32 AM: Setting up Next.js Skew Protection due to NETLIFY_NEXT_SKEW_PROTECTION=true environment variable.
+7:36:32 AM: ​
+7:36:32 AM: (@netlify/plugin-nextjs onPreBuild completed in 10ms)
+7:36:32 AM: ​
+7:36:32 AM: build.command from netlify.toml                               
+7:36:32 AM: ────────────────────────────────────────────────────────────────
+7:36:32 AM: ​
+7:36:32 AM: $ case "$HEAD" in staging|intl/*) ;; *) export NEXT_PUBLIC_BUILD_LOCALES=en,es,zh,ar,ja ;; esac; pnpm build && rm -rf .next/cache
+7:36:32 AM: > ethereum-org-website@11.31.0 build /opt/build/repo
+7:36:32 AM: > next build
+7:36:33 AM: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+7:36:33 AM: ▲ Next.js 16.2.11 (Turbopack)
+7:36:33 AM: - Experiments (use with caution):
+7:36:33 AM:   · clientTraceMetadata
+7:36:33 AM:   · cpus: 4
+7:36:33 AM:   · staleTimes
+7:36:33 AM:   Creating an optimized production build ...
+7:37:07 AM: ✓ Compiled successfully in 33.5s
+7:37:07 AM:   Running next.config.js provided runAfterProductionCompile ...
+7:37:17 AM: ✓ Completed runAfterProductionCompile in 10.3s
+7:37:17 AM:   Running TypeScript ...
+7:37:40 AM:   Finished TypeScript in 22.9s ...
+7:37:40 AM:   Collecting page data using 4 workers ...
+7:37:41 AM:   Generating static pages using 4 workers (0/2134) ...
+7:37:59 AM:   Generating static pages using 4 workers (533/2134)
+7:38:10 AM: Codeblock children is not valid
+7:38:10 AM: Codeblock children is not valid
+7:38:10 AM: Codeblock children is not valid
+7:38:13 AM: Codeblock children is not valid
+7:38:13 AM: Codeblock children is not valid
+7:38:13 AM: Codeblock children is not valid
+7:38:15 AM:   Generating static pages using 4 workers (1066/2134)
+7:38:41 AM:   Generating static pages using 4 workers (1600/2134)
+7:38:50 AM: Codeblock children is not valid
+7:38:50 AM: Codeblock children is not valid
+7:38:50 AM: Codeblock children is not valid
+7:38:57 AM: Codeblock children is not valid
+7:38:57 AM: Codeblock children is not valid
+7:38:57 AM: Codeblock children is not valid
+7:39:10 AM: ✓ Generating static pages using 4 workers (2134/2134) in 89s
+7:39:10 AM:   Finalizing page optimization ...
+7:39:17 AM: Route (app)                                                               Revalidate  Expire
+7:39:17 AM: ┌ ○ /
+7:39:17 AM: ├ ○ /_not-found
+7:39:17 AM: ├ ● /[locale]                                                                     1d      1y
+7:39:17 AM: │ ├ /en                                                                           1d      1y
+7:39:17 AM: │ ├ /es                                                                           1d      1y
+7:39:17 AM: │ ├ /zh                                                                           1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/[...slug]
+7:39:17 AM: │ ├ /en/about
+7:39:17 AM: │ ├ /en/ai-agents
+7:39:17 AM: │ ├ /en/bridges
+7:39:17 AM: │ └ [+1377 more paths]
+7:39:17 AM: ├ ● /[locale]/10years
+7:39:17 AM: │ ├ /en/10years
+7:39:17 AM: │ ├ /es/10years
+7:39:17 AM: │ ├ /zh/10years
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/apps                                                                1d      1y
+7:39:17 AM: │ ├ /en/apps                                                                      1d      1y
+7:39:17 AM: │ ├ /es/apps                                                                      1d      1y
+7:39:17 AM: │ ├ /zh/apps                                                                      1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/apps/[application]
+7:39:17 AM: ├ ● /[locale]/apps/categories/[catetgoryName]                                     1d      1y
+7:39:17 AM: │ ├ /en/apps/categories/defi                                                      1d      1y
+7:39:17 AM: │ ├ /en/apps/categories/collectibles                                              1d      1y
+7:39:17 AM: │ ├ /en/apps/categories/social                                                    1d      1y
+7:39:17 AM: │ └ [+37 more paths]
+7:39:17 AM: ├ ● /[locale]/assets
+7:39:17 AM: │ ├ /en/assets
+7:39:17 AM: │ ├ /es/assets
+7:39:17 AM: │ ├ /zh/assets
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/bug-bounty
+7:39:17 AM: │ ├ /en/bug-bounty
+7:39:17 AM: │ ├ /es/bug-bounty
+7:39:17 AM: │ ├ /zh/bug-bounty
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/collectibles                                                        1d      1y
+7:39:17 AM: │ ├ /en/collectibles                                                              1d      1y
+7:39:17 AM: │ ├ /es/collectibles                                                              1d      1y
+7:39:17 AM: │ ├ /zh/collectibles                                                              1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/community                                                           1d      1y
+7:39:17 AM: │ ├ /en/community                                                                 1d      1y
+7:39:17 AM: │ ├ /es/community                                                                 1d      1y
+7:39:17 AM: │ ├ /zh/community                                                                 1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/community/events                                                    1d      1y
+7:39:17 AM: │ ├ /en/community/events                                                          1d      1y
+7:39:17 AM: │ ├ /es/community/events                                                          1d      1y
+7:39:17 AM: │ ├ /zh/community/events                                                          1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/community/events/conferences                                        1d      1y
+7:39:17 AM: │ ├ /en/community/events/conferences                                              1d      1y
+7:39:17 AM: │ ├ /es/community/events/conferences                                              1d      1y
+7:39:17 AM: │ ├ /zh/community/events/conferences                                              1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/community/events/meetups                                            1d      1y
+7:39:17 AM: │ ├ /en/community/events/meetups                                                  1d      1y
+7:39:17 AM: │ ├ /es/community/events/meetups                                                  1d      1y
+7:39:17 AM: │ ├ /zh/community/events/meetups                                                  1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ƒ /[locale]/community/events/search
+7:39:17 AM: ├ ● /[locale]/community/support
+7:39:17 AM: │ ├ /en/community/support
+7:39:17 AM: │ ├ /es/community/support
+7:39:17 AM: │ ├ /zh/community/support
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/contributing/translation-program/acknowledgements
+7:39:17 AM: │ ├ /en/contributing/translation-program/acknowledgements
+7:39:17 AM: │ ├ /es/contributing/translation-program/acknowledgements
+7:39:17 AM: │ ├ /zh/contributing/translation-program/acknowledgements
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/contributing/translation-program/contributors
+7:39:17 AM: │ ├ /en/contributing/translation-program/contributors
+7:39:17 AM: │ ├ /es/contributing/translation-program/contributors
+7:39:17 AM: │ ├ /zh/contributing/translation-program/contributors
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/contributing/translation-program/translatathon/leaderboard
+7:39:17 AM: │ ├ /en/contributing/translation-program/translatathon/leaderboard
+7:39:17 AM: │ ├ /es/contributing/translation-program/translatathon/leaderboard
+7:39:17 AM: │ ├ /zh/contributing/translation-program/translatathon/leaderboard
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/developers                                                          1d      1y
+7:39:17 AM: │ ├ /en/developers                                                                1d      1y
+7:39:17 AM: │ ├ /es/developers                                                                1d      1y
+7:39:17 AM: │ ├ /zh/developers                                                                1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/developers/tools                                                    1d      1y
+7:39:17 AM: │ ├ /en/developers/tools                                                          1d      1y
+7:39:17 AM: │ ├ /es/developers/tools                                                          1d      1y
+7:39:17 AM: │ ├ /zh/developers/tools                                                          1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ƒ /[locale]/developers/tools/(.)[tool]
+7:39:17 AM: ├ ● /[locale]/developers/tools/[tool]
+7:39:17 AM: ├ ● /[locale]/developers/tools/categories/[category]                              1d      1y
+7:39:17 AM: │ ├ /en/developers/tools/categories/contract-tooling                              1d      1y
+7:39:17 AM: │ ├ /en/developers/tools/categories/security-testing                              1d      1y
+7:39:17 AM: │ ├ /en/developers/tools/categories/app-integration                               1d      1y
+7:39:17 AM: │ └ [+27 more paths]
+7:39:17 AM: ├ ● /[locale]/developers/tutorials
+7:39:17 AM: │ ├ /en/developers/tutorials
+7:39:17 AM: │ ├ /es/developers/tutorials
+7:39:17 AM: │ ├ /zh/developers/tutorials
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/ethereum-history-founder-and-ownership
+7:39:17 AM: │ ├ /en/ethereum-history-founder-and-ownership
+7:39:17 AM: │ ├ /es/ethereum-history-founder-and-ownership
+7:39:17 AM: │ ├ /zh/ethereum-history-founder-and-ownership
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/ethereum-vs-bitcoin
+7:39:17 AM: │ ├ /en/ethereum-vs-bitcoin
+7:39:17 AM: │ ├ /es/ethereum-vs-bitcoin
+7:39:17 AM: │ ├ /zh/ethereum-vs-bitcoin
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/gas
+7:39:17 AM: │ ├ /en/gas
+7:39:17 AM: │ ├ /es/gas
+7:39:17 AM: │ ├ /zh/gas
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/get-eth
+7:39:17 AM: │ ├ /en/get-eth
+7:39:17 AM: │ ├ /es/get-eth
+7:39:17 AM: │ ├ /zh/get-eth
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/latest                                                              1d      1y
+7:39:17 AM: │ ├ /en/latest                                                                    1d      1y
+7:39:17 AM: │ ├ /es/latest                                                                    1d      1y
+7:39:17 AM: │ ├ /zh/latest                                                                    1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ○ /[locale]/latest/feed
+7:39:17 AM: ├ ● /[locale]/layer-2                                                             1d      1y
+7:39:17 AM: │ ├ /en/layer-2                                                                   1d      1y
+7:39:17 AM: │ ├ /es/layer-2                                                                   1d      1y
+7:39:17 AM: │ ├ /zh/layer-2                                                                   1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/layer-2/learn
+7:39:17 AM: │ ├ /en/layer-2/learn
+7:39:17 AM: │ ├ /es/layer-2/learn
+7:39:17 AM: │ ├ /zh/layer-2/learn
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/layer-2/networks                                                    1d      1y
+7:39:17 AM: │ ├ /en/layer-2/networks                                                          1d      1y
+7:39:17 AM: │ ├ /es/layer-2/networks                                                          1d      1y
+7:39:17 AM: │ ├ /zh/layer-2/networks                                                          1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/learn
+7:39:17 AM: │ ├ /en/learn
+7:39:17 AM: │ ├ /es/learn
+7:39:17 AM: │ ├ /zh/learn
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/open-access
+7:39:17 AM: │ ├ /en/open-access
+7:39:17 AM: │ ├ /es/open-access
+7:39:17 AM: │ ├ /zh/open-access
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/open-source
+7:39:17 AM: │ ├ /en/open-source
+7:39:17 AM: │ ├ /es/open-source
+7:39:17 AM: │ ├ /zh/open-source
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations
+7:39:17 AM: │ ├ /en/organizations
+7:39:17 AM: │ ├ /es/organizations
+7:39:17 AM: │ ├ /zh/organizations
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/enterprise                                            1d      1y
+7:39:17 AM: │ ├ /en/organizations/enterprise                                                  1d      1y
+7:39:17 AM: │ ├ /es/organizations/enterprise                                                  1d      1y
+7:39:17 AM: │ ├ /zh/organizations/enterprise                                                  1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/enterprise/enterprise-l2s                             1d      1y
+7:39:17 AM: │ ├ /en/organizations/enterprise/enterprise-l2s                                   1d      1y
+7:39:17 AM: │ ├ /es/organizations/enterprise/enterprise-l2s                                   1d      1y
+7:39:17 AM: │ ├ /zh/organizations/enterprise/enterprise-l2s                                   1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/enterprise/onchain-finance                            1d      1y
+7:39:17 AM: │ ├ /en/organizations/enterprise/onchain-finance                                  1d      1y
+7:39:17 AM: │ ├ /es/organizations/enterprise/onchain-finance                                  1d      1y
+7:39:17 AM: │ ├ /zh/organizations/enterprise/onchain-finance                                  1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/enterprise/privacy                                    1d      1y
+7:39:17 AM: │ ├ /en/organizations/enterprise/privacy                                          1d      1y
+7:39:17 AM: │ ├ /es/organizations/enterprise/privacy                                          1d      1y
+7:39:17 AM: │ ├ /zh/organizations/enterprise/privacy                                          1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/enterprise/tokenization                               1d      1y
+7:39:17 AM: │ ├ /en/organizations/enterprise/tokenization                                     1d      1y
+7:39:17 AM: │ ├ /es/organizations/enterprise/tokenization                                     1d      1y
+7:39:17 AM: │ ├ /zh/organizations/enterprise/tokenization                                     1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/founders
+7:39:17 AM: │ ├ /en/organizations/founders
+7:39:17 AM: │ ├ /es/organizations/founders
+7:39:17 AM: │ ├ /zh/organizations/founders
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/public-sector
+7:39:17 AM: │ ├ /en/organizations/public-sector
+7:39:17 AM: │ ├ /es/organizations/public-sector
+7:39:17 AM: │ ├ /zh/organizations/public-sector
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/organizations/small-business
+7:39:17 AM: │ ├ /en/organizations/small-business
+7:39:17 AM: │ ├ /es/organizations/small-business
+7:39:17 AM: │ ├ /zh/organizations/small-business
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/privacy
+7:39:17 AM: │ ├ /en/privacy
+7:39:17 AM: │ ├ /es/privacy
+7:39:17 AM: │ ├ /zh/privacy
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/privacy/ethereum
+7:39:17 AM: │ ├ /en/privacy/ethereum
+7:39:17 AM: │ ├ /es/privacy/ethereum
+7:39:17 AM: │ ├ /zh/privacy/ethereum
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/privacy/online
+7:39:17 AM: │ ├ /en/privacy/online
+7:39:17 AM: │ ├ /es/privacy/online
+7:39:17 AM: │ ├ /zh/privacy/online
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/quizzes                                                             1d      1y
+7:39:17 AM: │ ├ /en/quizzes                                                                   1d      1y
+7:39:17 AM: │ ├ /es/quizzes                                                                   1d      1y
+7:39:17 AM: │ ├ /zh/quizzes                                                                   1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/reports
+7:39:17 AM: │ ├ /en/reports
+7:39:17 AM: │ ├ /es/reports
+7:39:17 AM: │ ├ /zh/reports
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/reports/trillion-dollar-security
+7:39:17 AM: │ ├ /en/reports/trillion-dollar-security
+7:39:17 AM: │ ├ /es/reports/trillion-dollar-security
+7:39:17 AM: │ ├ /zh/reports/trillion-dollar-security
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/resources                                                           1d      1y
+7:39:17 AM: │ ├ /en/resources                                                                 1d      1y
+7:39:17 AM: │ ├ /es/resources                                                                 1d      1y
+7:39:17 AM: │ ├ /zh/resources                                                                 1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/roadmap
+7:39:17 AM: │ ├ /en/roadmap
+7:39:17 AM: │ ├ /es/roadmap
+7:39:17 AM: │ ├ /zh/roadmap
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/run-a-node
+7:39:17 AM: │ ├ /en/run-a-node
+7:39:17 AM: │ ├ /es/run-a-node
+7:39:17 AM: │ ├ /zh/run-a-node
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/stablecoins                                                         1d      1y
+7:39:17 AM: │ ├ /en/stablecoins                                                               1d      1y
+7:39:17 AM: │ ├ /es/stablecoins                                                               1d      1y
+7:39:17 AM: │ ├ /zh/stablecoins                                                               1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/staking                                                             1d      1y
+7:39:17 AM: │ ├ /en/staking                                                                   1d      1y
+7:39:17 AM: │ ├ /es/staking                                                                   1d      1y
+7:39:17 AM: │ ├ /zh/staking                                                                   1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/staking/deposit-contract
+7:39:17 AM: │ ├ /en/staking/deposit-contract
+7:39:17 AM: │ ├ /es/staking/deposit-contract
+7:39:17 AM: │ ├ /zh/staking/deposit-contract
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/start
+7:39:17 AM: │ ├ /en/start
+7:39:17 AM: │ ├ /es/start
+7:39:17 AM: │ ├ /zh/start
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/stories
+7:39:17 AM: │ ├ /en/stories
+7:39:17 AM: │ ├ /es/stories
+7:39:17 AM: │ ├ /zh/stories
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/stories/[slug]
+7:39:17 AM: │ ├ /en/stories/argentinian-builders
+7:39:17 AM: │ ├ /en/stories/digital-feudalism
+7:39:17 AM: │ ├ /en/stories/funding-culture
+7:39:17 AM: │ └ [+12 more paths]
+7:39:17 AM: ├ ● /[locale]/use-cases
+7:39:17 AM: │ ├ /en/use-cases
+7:39:17 AM: │ ├ /es/use-cases
+7:39:17 AM: │ ├ /zh/use-cases
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/values
+7:39:17 AM: │ ├ /en/values
+7:39:17 AM: │ ├ /es/values
+7:39:17 AM: │ ├ /zh/values
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/videos
+7:39:17 AM: │ ├ /en/videos
+7:39:17 AM: │ ├ /es/videos
+7:39:17 AM: │ ├ /zh/videos
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/videos/[slug]
+7:39:17 AM: │ ├ /en/videos/ai-agents-interview-luna
+7:39:17 AM: │ ├ /en/videos/atoms-institutions-blockchains-josh-stark
+7:39:17 AM: │ ├ /en/videos/blobspace-101-dencun
+7:39:17 AM: │ └ [+337 more paths]
+7:39:17 AM: ├ ● /[locale]/wallets
+7:39:17 AM: │ ├ /en/wallets
+7:39:17 AM: │ ├ /es/wallets
+7:39:17 AM: │ ├ /zh/wallets
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/wallets/find-wallet
+7:39:17 AM: │ ├ /en/wallets/find-wallet
+7:39:17 AM: │ ├ /es/wallets/find-wallet
+7:39:17 AM: │ ├ /zh/wallets/find-wallet
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/wallets/find-wallet/[wallet]
+7:39:17 AM: ├ ● /[locale]/wallets/find-wallet/personas/[persona]
+7:39:17 AM: │ ├ /en/wallets/find-wallet/personas/new-to-crypto
+7:39:17 AM: │ ├ /en/wallets/find-wallet/personas/developer
+7:39:17 AM: │ ├ /en/wallets/find-wallet/personas/finance
+7:39:17 AM: │ └ [+22 more paths]
+7:39:17 AM: ├ ● /[locale]/what-is-ether                                                       1d      1y
+7:39:17 AM: │ ├ /en/what-is-ether                                                             1d      1y
+7:39:17 AM: │ ├ /es/what-is-ether                                                             1d      1y
+7:39:17 AM: │ ├ /zh/what-is-ether                                                             1d      1y
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/what-is-ethereum
+7:39:17 AM: │ ├ /en/what-is-ethereum
+7:39:17 AM: │ ├ /es/what-is-ethereum
+7:39:17 AM: │ ├ /zh/what-is-ethereum
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ● /[locale]/what-is-the-ethereum-network
+7:39:17 AM: │ ├ /en/what-is-the-ethereum-network
+7:39:17 AM: │ ├ /es/what-is-the-ethereum-network
+7:39:17 AM: │ ├ /zh/what-is-the-ethereum-network
+7:39:17 AM: │ └ [+2 more paths]
+7:39:17 AM: ├ ƒ /api/ask
+7:39:17 AM: ├ ○ /api/gas-eth-price                                                            1h      1y
+7:39:17 AM: ├ ƒ /api/gfi-issues-webhook
+7:39:17 AM: ├ ƒ /api/revalidate
+7:39:17 AM: ├ ƒ /api/torch-webhook
+7:39:17 AM: ├ ○ /developers/docs/llms.txt
+7:39:17 AM: ├ ○ /llms.txt
+7:39:17 AM: ├ ○ /manifest.json
+7:39:17 AM: ├ ○ /robots.txt
+7:39:17 AM: ├ ○ /sitemap.xml
+7:39:17 AM: └ ● /sitemaps/sitemap/[__metadata_id__]
+7:39:17 AM:   ├ /sitemaps/sitemap/en.xml
+7:39:17 AM:   ├ /sitemaps/sitemap/es.xml
+7:39:17 AM:   ├ /sitemaps/sitemap/zh.xml
+7:39:17 AM:   └ [+2 more paths]
+7:39:17 AM: ƒ Proxy (Middleware)
+7:39:17 AM: ○  (Static)   prerendered as static content
+7:39:17 AM: ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+7:39:17 AM: ƒ  (Dynamic)  server-rendered on demand
+7:39:17 AM: ​
+7:39:17 AM: (build.command completed in 2m 45.5s)
+7:39:17 AM: No Next.js cache to save
+7:39:52 AM: ​
+7:39:52 AM: Functions bundling                                            
+7:39:52 AM: ────────────────────────────────────────────────────────────────
+7:39:52 AM: ​
+7:39:52 AM: Packaging Functions from .netlify/functions-internal directory:
+7:39:52 AM:  - ___netlify-server-handler/___netlify-server-handler.mjs
+7:39:52 AM: ​
+7:39:55 AM: ​
+7:39:55 AM: (Functions bundling completed in 3.3s)
+7:39:55 AM: ​
+7:39:55 AM: Edge Functions bundling                                       
+7:39:55 AM: ────────────────────────────────────────────────────────────────
+7:39:55 AM: ​
+7:39:55 AM: Packaging Edge Functions from .netlify/edge-functions directory:
+7:39:55 AM:  - ___netlify-edge-handler-node-middleware
+7:39:55 AM: ​
+7:39:55 AM: Packaging Edge Functions from netlify/edge-functions directory:
+7:39:55 AM:  - matomo-ai-tracker
+7:39:57 AM: ​
+7:39:57 AM: (Edge Functions bundling completed in 1.3s)
+7:40:06 AM: ​
+7:40:06 AM: Scanning for secrets in code and build output.                
+7:40:06 AM: ────────────────────────────────────────────────────────────────
+7:40:06 AM: ​
+7:40:06 AM: Secrets scanning complete. 33857 file(s) scanned. No secrets detected in build output or repo code!
+7:40:06 AM: ​
+7:40:06 AM: (Secrets scanning completed in 9.7s)
+7:40:28 AM: ​
+7:40:50 AM: (Netlify Build completed in 4m 19s)
+7:40:50 AM: Section completed: building
+7:41:13 AM: Finished processing build request in 5m15.892s
+Deploying
+Complete
+7:40:28 AM: Deploy site                                                   
+7:40:28 AM: ────────────────────────────────────────────────────────────────
+7:40:28 AM: ​
+7:40:28 AM: Starting to deploy site from '.next'
+7:40:29 AM: Calculating files to upload
+7:40:31 AM: 11 new file(s) to upload
+7:40:31 AM: 1 new function(s) to upload
+7:40:39 AM: Section completed: deploying
+7:40:41 AM: Finished waiting for live deploy in 2.05s
+7:40:41 AM: Site deploy was successfully initiated
+7:40:41 AM: ​
+7:40:41 AM: (Deploy site completed in 13.6s)
+Cleanup
+Complete
+7:40:50 AM: Netlify Build Complete                                        
+7:40:50 AM: ────────────────────────────────────────────────────────────────
+7:40:50 AM: ​
+7:40:50 AM: Caching artifacts
+7:41:10 AM: Uploading cache of size 1.3GB
+7:41:12 AM: Section completed: cleanup
+Post-processing
+Complete
+7:40:40 AM: Starting post processing
+7:40:40 AM: Skipping form detection
+7:40:40 AM: Post processing - header rules
+7:40:40 AM: Post processing - redirect rules
+7:40:40 AM: Post processing done
+7:40:40 AM: Section completed: postprocessing
+7:40:42 AM: Site is live ✨
+Docs
+Pricing
+Support
+Blog
+Changelog
+Terms
+
+© 2026 Netlify

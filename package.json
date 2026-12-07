@@ -124,6 +124,7 @@
   "devDependencies": {
     "@chromatic-com/playwright": "^0.13.1",
     "@chromatic-com/storybook": "5.1.1",
+    "@e2e-dev/web": "^0.15.2",
     "@formatjs/icu-messageformat-parser": "3.5.7",
     "@google/genai": "^1.46.0",
     "@netlify/plugin-nextjs": "^5.15.9",
@@ -145,6 +146,7 @@
     "@typescript-eslint/parser": "^7.18.0",
     "chromatic": "18.5.0",
     "dotenv": "^16.5.0",
+    "e2e": "^0.21.2",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.12",
     "eslint-config-prettier": "^9",
