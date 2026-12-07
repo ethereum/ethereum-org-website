@@ -534,12 +534,25 @@ async function Page(props: { params: Promise<PageParams> }) {
                       <div>
                         {/* Shared header row — one continuous divider across both columns on desktop */}
                         <div className="mb-3 hidden border-b border-border pb-2 sm:grid sm:grid-cols-2 sm:gap-x-6">
-                          <h4 className="text-success">{t("pros")}</h4>
-                          <h4 className="text-error">{t("cons")}</h4>
+                          <h4
+                            id={`${slugify(type.title, { unicode: true })}-pros-heading`}
+                            className="text-success"
+                          >
+                            {t("pros")}
+                          </h4>
+                          <h4
+                            id={`${slugify(type.title, { unicode: true })}-cons-heading`}
+                            className="text-error"
+                          >
+                            {t("cons")}
+                          </h4>
                         </div>
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                           <div>
-                            <h4 className="mb-3 border-b border-border pb-2 text-success sm:hidden">
+                            <h4
+                              id={`${slugify(type.title, { unicode: true })}-pros`}
+                              className="mb-3 border-b border-border pb-2 text-success sm:hidden"
+                            >
                               {t("pros")}
                             </h4>
                             <ul className="m-0 list-none space-y-3 ps-0">
@@ -552,7 +565,10 @@ async function Page(props: { params: Promise<PageParams> }) {
                             </ul>
                           </div>
                           <div>
-                            <h4 className="mb-3 border-b border-border pb-2 text-error sm:hidden">
+                            <h4
+                              id={`${slugify(type.title, { unicode: true })}-cons`}
+                              className="mb-3 border-b border-border pb-2 text-error sm:hidden"
+                            >
                               {t("cons")}
                             </h4>
                             <ul className="m-0 list-none space-y-3 ps-0">
