@@ -1,6 +1,6 @@
 name: Review queue
 
-# Starts a first-pass review for open PRs that never got one. Logs only while REVIEW_QUEUE_LIVE isn't "true".
+# Starts a first-pass review for open PRs that never got one.
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -32,5 +32,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          REVIEW_QUEUE_LIVE: ${{ vars.REVIEW_QUEUE_LIVE }}
         run: node .github/scripts/review.mjs queue

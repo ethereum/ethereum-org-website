@@ -348,10 +348,8 @@ test("submit posts a first review and edits the existing comment after that", ()
 test("submit refuses other PRs and bad payloads without stopping the rest", () => {
   expect(submit([call({ pr: "13" })], "")).toEqual({ status: 1, writes: [] })
   expect(submit([{ type: "noop" }], "").status).toBe(1)
-  expect(submit([call({ base: "maybe" }), call({ pr: "40" })], "", "")).toEqual(
-    {
-      status: 1,
-      writes: ["api -X POST repos/o/r/issues/40/comments -f"],
-    }
-  )
+  expect(submit([call({ base: "maybe" }), call()], "")).toEqual({
+    status: 1,
+    writes: ["api -X POST repos/o/r/issues/12/comments -f"],
+  })
 })

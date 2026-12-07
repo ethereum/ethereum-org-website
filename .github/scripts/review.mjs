@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // The first-pass review record: the hidden `ethorg-review` line on a PR's review comment, read by pr-gate.mjs and the Maintenance Desk.
 //   select <pr>   print which reviewer takes the PR: team (pr-reviewer.md), listing (pr-reviewer-listing.md) or skip
-//   queue         start the right reviewer for open PRs that have no first-pass review (only logs unless REVIEW_QUEUE_LIVE=true)
+//   queue         start the right reviewer for open PRs that have no first-pass review
 //   submit        validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
-// Env: REPO, GH_TOKEN; submit also RUN_URL, and EVENT_PR and EVENT_SHA when one PR triggered the run.
+// Env: REPO, GH_TOKEN; submit also EVENT_PR (the PR the run reviews), EVENT_SHA and RUN_URL.
 import { execFileSync } from "node:child_process"
 import { appendFileSync, readFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
@@ -303,11 +303,12 @@ const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
   }
 }`
 
+// A few per run, so the first runs after a pause don't start the whole backlog at once.
+const QUEUE_PER_RUN = 2
+
 async function queue() {
   const repo = process.env.REPO
   const [owner, name] = repo.split("/")
-  const live = process.env.REVIEW_QUEUE_LIVE === "true"
-  const limit = Number(process.env.REVIEW_QUEUE_LIMIT || 2)
   const prs = lines(
     "graphql",
     "-F",
@@ -335,22 +336,16 @@ async function queue() {
     if (process.env.GITHUB_STEP_SUMMARY)
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${line}\n`)
   }
-  log(
-    `${prs.length} open PRs, ${due.length} never reviewed${live ? "" : " (dry run: nothing is started)"}`
-  )
+  log(`${prs.length} open PRs, ${due.length} never reviewed`)
   let started = 0
   for (const n of due) {
-    if (started >= limit) break
+    if (started >= QUEUE_PER_RUN) break
     const kind = reviewerFor(...(await classify(repo, n)))
     if (kind === "skip") {
       log(`#${n}: no reviewer takes it`)
       continue
     }
     started++
-    if (!live) {
-      log(`#${n}: would start the ${kind} reviewer`)
-      continue
-    }
     gh(
       "-X",
       "POST",
@@ -398,23 +393,12 @@ async function listingFor(item, pr) {
 
 async function submitOne(item) {
   const repo = process.env.REPO
-  const eventPr = process.env.EVENT_PR || ""
   const pr = digits(item.pr)
-  if (!pr) throw new Error("Item without a PR number")
+  if (!pr || pr !== process.env.EVENT_PR)
+    throw new Error(`PR #${pr} is not the PR this run reviews`)
   const api = `repos/${repo}/pulls/${pr}`
-  if (eventPr) {
-    if (pr !== eventPr) throw new Error(`PR #${pr} is not the triggering PR`)
-    if (quiet(api, "--jq", ".state").trim() !== "open")
-      return console.log(`PR #${pr} closed before the review finished`)
-  } else if (
-    // The agent can write files, so sweeper scope is re-checked here rather than trusted from its workspace.
-    gh(
-      api,
-      "--jq",
-      '.state == "open" and (.draft | not) and .user.type != "Bot"'
-    ).trim() !== "true"
-  )
-    throw new Error(`PR #${pr} is not an open, non-draft, human-authored PR`)
+  if (quiet(api, "--jq", ".state").trim() !== "open")
+    return console.log(`PR #${pr} closed before the review finished`)
 
   let review
   try {
