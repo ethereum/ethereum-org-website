@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Before submitting this suggestion, be sure to read our [listing policy for dev tools](https://ethereum.org/contributing/adding-developer-tools/)
+
+        Suggesting a node service (RPC provider)? Use the [node service form](https://github.com/ethereum/ethereum-org-website/issues/new?template=suggest_node_service.yaml) instead.
   - type: markdown
     id: project_info
     attributes:

@@ -42,6 +42,7 @@ export const LISTING = new RegExp(
     "externalTutorials\\.json",
     "community-meetups\\.json",
     "community/reddit-communities\\.ts",
+    "node-services\\.ts",
   ].join("|")})|app/\\[locale\\]/resources/utils\\.tsx)$`
 )
 const MAX_LINKED = 10

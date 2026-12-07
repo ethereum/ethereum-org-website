@@ -117,6 +117,7 @@ test("LISTING matches listing pages and data files only", () => {
     "src/data/wallets/wallet-data.ts",
     "src/data/networks/networks.ts",
     "src/data/staking-products.json",
+    "src/data/node-services.ts",
   ])
     expect(LISTING.test(f), f).toBe(true)
   for (const f of [
