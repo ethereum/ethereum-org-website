@@ -6,16 +6,28 @@ import { getValidDate } from "@/lib/utils/date"
 import { safeShuffle } from "@/lib/utils/random"
 import { slugify } from "@/lib/utils/url"
 
+type AppSecurityLink = {
+  href: string
+  labelKey: string
+}
+
 type AppSecurityNotice = {
   textKey: string
-  href: string
+  links: [AppSecurityLink, ...AppSecurityLink[]]
   unlisted?: boolean
 }
+
+const BN254_LINKS = {
+  advisory: {
+    href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    labelKey: "page-apps-security-read-advisory",
+  },
+} satisfies Record<string, AppSecurityLink>
 
 const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
-    href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    links: [BN254_LINKS.advisory],
     unlisted: true,
   },
 }

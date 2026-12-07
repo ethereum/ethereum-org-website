@@ -4,7 +4,7 @@ import { getAppSecurityNotice, isAppDiscoverable } from "@/lib/utils/apps"
 
 test("Tornado Cash is hidden from discovery but still has an advisory", () => {
   expect(isAppDiscoverable({ name: "Tornado Cash" })).toBe(false)
-  expect(getAppSecurityNotice("tornado-cash")?.href).toBe(
+  expect(getAppSecurityNotice("tornado-cash")?.links[0].href).toBe(
     "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
   )
 })

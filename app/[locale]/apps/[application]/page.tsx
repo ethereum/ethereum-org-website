@@ -105,7 +105,6 @@ const Page = async (props: {
   )
   const reviewed = formatDate(app.lastUpdated, locale, { day: undefined })
   const notice = getAppSecurityNotice(application)
-  const noticeText = notice && t(notice.textKey)
   const description = describe(app)
 
   const item: CatalogItem = {
@@ -120,8 +119,8 @@ const Page = async (props: {
     description,
     primaryLink: notice?.unlisted
       ? {
-          href: notice.href,
-          label: t("page-apps-security-read-advisory"),
+          href: notice.links[0].href,
+          label: t(notice.links[0].labelKey),
         }
       : { href: app.url, label: tItem("catalog-item-visit-website") },
     socialLinks: notice?.unlisted
@@ -185,15 +184,13 @@ const Page = async (props: {
                 <AlertContent>
                   <AlertTitle>{t("page-apps-security-title")}</AlertTitle>
                   <AlertDescription>
-                    <p>
-                      {noticeText}{" "}
-                      <InlineLink href={notice.href}>
-                        {t(
-                          notice.unlisted
-                            ? "page-apps-security-read-advisory"
-                            : "page-apps-security-read-guidance"
-                        )}
-                      </InlineLink>
+                    <p>{t(notice.textKey)}</p>
+                    <p className="flex flex-wrap gap-x-4">
+                      {notice.links.map(({ href, labelKey }) => (
+                        <InlineLink key={href} href={href}>
+                          {t(labelKey)}
+                        </InlineLink>
+                      ))}
                     </p>
                   </AlertDescription>
                 </AlertContent>
