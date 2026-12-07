@@ -33,11 +33,12 @@ for (const name of ["Privacy Pools", "0xbow"]) {
   })
 }
 
-for (const name of ["Kohaku"]) {
-  test(`${name} stays discoverable with a scoped security notice`, () => {
-    expect(isAppDiscoverable({ name })).toBe(true)
-    expect(getAppSecurityNotice(slugify(name))?.href).toBe(
-      "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
-    )
-  })
-}
+test("Kohaku stays discoverable and links both affected projects", () => {
+  expect(isAppDiscoverable({ name: "Kohaku" })).toBe(true)
+  expect(getAppSecurityNotice("kohaku")?.links.map(({ href }) => href)).toEqual(
+    [
+      "https://x.com/RAILGUN_Project/status/2129601273343402406",
+      "https://x.com/0xprivacypools/status/2129629164882006054",
+    ]
+  )
+})
