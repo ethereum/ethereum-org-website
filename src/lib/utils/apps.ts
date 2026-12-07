@@ -45,6 +45,10 @@ const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
     textKey: "page-apps-security-privacy-pools",
     links: [BN254_LINKS.privacyPools],
   },
+  kohaku: {
+    textKey: "page-apps-security-kohaku",
+    links: [BN254_LINKS.railgun, BN254_LINKS.privacyPools],
+  },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],

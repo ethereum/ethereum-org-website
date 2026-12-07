@@ -925,6 +925,43 @@
       "lastUpdated": "",
       "ready": "true",
       "devconnect": "false"
+    },
+    {
+      "name": "Kohaku",
+      "url": "https://ethereum.github.io/kohaku/",
+      "description": "An open-source SDK for privacy-preserving wallets.",
+      "image": "",
+      "category": "Privacy",
+      "subCategory": [
+        "Shielded",
+        "Payments"
+      ],
+      "networks": [
+        "Ethereum Mainnet"
+      ],
+      "screenshots": [],
+      "bannerImage": "",
+      "platforms": [
+        "Browser"
+      ],
+      "twitter": "",
+      "github": "",
+      "discord": "",
+      "kpiUrl": "",
+      "sortingWeight": 0,
+      "discover": false,
+      "highlight": false,
+      "languages": [
+        "English"
+      ],
+      "parentCompany": "",
+      "parentCompanyURL": "",
+      "openSource": true,
+      "contractAddress": "",
+      "dateOfLaunch": "",
+      "lastUpdated": "",
+      "ready": "true",
+      "devconnect": "false"
     }
   ],
   "Collectibles": [

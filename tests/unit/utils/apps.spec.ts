@@ -32,3 +32,13 @@ for (const name of ["Privacy Pools", "0xbow"]) {
     )
   })
 }
+
+test("Kohaku stays discoverable and links both affected projects", () => {
+  expect(isAppDiscoverable({ name: "Kohaku" })).toBe(true)
+  expect(getAppSecurityNotice("kohaku")?.links.map(({ href }) => href)).toEqual(
+    [
+      "https://x.com/RAILGUN_Project/status/2129601273343402406",
+      "https://x.com/0xprivacypools/status/2129629164882006054",
+    ]
+  )
+})
