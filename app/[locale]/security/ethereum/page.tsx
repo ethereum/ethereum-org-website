@@ -450,7 +450,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             })}
           </p>
           <UnorderedList>
-            {[1, 2, 3].map((n) => (
+            {[1, 2, 3, 4].map((n) => (
               <ListItem key={n}>
                 {t.rich(`page-security-ethereum-approvals-list-${n}`, {
                   strong: Strong,
