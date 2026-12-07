@@ -8,6 +8,7 @@
   "account-wallet-statement": "ethereum.orgにサインインします。この署名には費用はかからず、資金が移動することもありません。",
   "account-wallet-taken": "このウォレットはすでに別のアカウントで使用されています。",
   "account-error": "問題が発生しました。もう一度お試しください。",
+  "account-error-busy": "現在、試行回数が多すぎます。後でもう一度お試しください。",
   "account-passkey-default-name": "パスキー",
   "account-methods-title": "サインイン方法",
   "account-methods-hint": "デバイスを紛失してもアカウントを失わないように、バックアップとして2つ目のパスキーまたはウォレットを追加してください。",
