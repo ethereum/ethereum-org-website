@@ -344,6 +344,7 @@ async function main() {
             localeContent: fs.readFileSync(localePath, "utf-8"),
             sectionIds,
             glossaryTerms,
+            englishAContent: englishA,
           })
         } catch (err) {
           // The planner refuses plans the pipeline would refuse (over budget,

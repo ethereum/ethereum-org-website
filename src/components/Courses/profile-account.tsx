@@ -13,7 +13,7 @@ import { Tag } from "@/components/ui/tag"
 import AccountSettings from "../Account/account-settings"
 import Avatar from "../Account/avatar"
 import SignInDialog from "../Account/sign-in-dialog"
-import { useAccount } from "../Account/use-account"
+import { useAccount, useSaveDisplayName } from "../Account/use-account"
 
 import {
   releaseAccountProgress,
@@ -21,23 +21,11 @@ import {
   useCourseAccount,
 } from "./account-sync"
 
-import { authClient } from "@/lib/auth/client"
 import {
   DISPLAY_NAME_MAX,
-  DISPLAY_NAME_MIN,
   displayName,
-  type DisplayNameProblem,
-  displayNameProblem,
   normalizeDisplayName,
 } from "@/lib/auth/display-name"
-
-const NAME_PROBLEMS: DisplayNameProblem[] = [
-  "length",
-  "characters",
-  "link",
-  "reserved",
-  "language",
-]
 
 /**
  * The learner's display name, with an edit button that swaps it for a field.
@@ -45,16 +33,14 @@ const NAME_PROBLEMS: DisplayNameProblem[] = [
  */
 const DisplayName = () => {
   const t = useTranslations("component-account")
-  const { user, refetch } = useAccount()
+  const { user } = useAccount()
+  const saveName = useSaveDisplayName()
   const id = useId()
   const editRef = useRef<HTMLButtonElement>(null)
   const current = user?.name ? displayName(user.name) : ""
   const [draft, setDraft] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const limits = { min: DISPLAY_NAME_MIN, max: DISPLAY_NAME_MAX }
-  const problemText = (problem: DisplayNameProblem) =>
-    t(`account-name-${problem}`, limits)
 
   const close = () => {
     setDraft(null)
@@ -66,21 +52,13 @@ const DisplayName = () => {
   const save = async (event: FormEvent) => {
     event.preventDefault()
     if (draft === null) return
-    const name = normalizeDisplayName(draft)
-    if (draft === current || name === current) return close()
-    const problem = displayNameProblem(name)
-    if (problem) return setError(problemText(problem))
+    if (draft === current || normalizeDisplayName(draft) === current)
+      return close()
     setBusy(true)
     setError(null)
-    const result = await authClient.updateUser({ name })
+    const refusal = await saveName(draft)
     setBusy(false)
-    if (result.error) {
-      const code = result.error.message as DisplayNameProblem
-      return setError(
-        NAME_PROBLEMS.includes(code) ? problemText(code) : t("account-error")
-      )
-    }
-    refetch()
+    if (refusal) return setError(refusal)
     close()
   }
 

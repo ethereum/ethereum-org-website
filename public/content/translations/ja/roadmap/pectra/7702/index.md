@@ -1,7 +1,7 @@
 ---
-title: ペクトラ 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: ペクトラ・リリースにおける7702の詳細を学ぶ
+title: "ペクトラ EIP-7702"
+metaTitle: "ペクトラ EIP-7702 ガイドライン"
+description: "ペクトラ・リリースにおけるEIP-7702の詳細を学ぶ"
 lang: ja
 ---
 
@@ -117,7 +117,7 @@ EIP-7702の性質上、ウォレットがユーザーによるサードパーテ
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [監査](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## ハードウェア・ウォレットのガイドライン {#hardware-wallet-guidelines}
 
-ハードウェア・ウォレットは任意の委任を公開すべきではありません。ハードウェア・ウォレット分野におけるコンセンサスは、信頼できるデリゲーター・コントラクトのリストを使用することです。上記にリストされている既知の実装を許可し、その他の実装についてはケースバイケースで検討することをお勧めします。EOAをコントラクトにデリゲートするとすべての資産の制御が渡されるため、ハードウェア・ウォレットは7702の実装方法に慎重になる必要があります。
+ハードウェア・ウォレットは任意の委任を公開すべきではありません。ハードウェア・ウォレット分野におけるコンセンサスは、信頼できるデリゲーター・コントラクトのリストを使用することです。上記にリストされている既知の実装を許可し、その他の実装についてはケースバイケースで検討することをお勧めします。EOAをコントラクトにデリゲートするとすべての資産の制御が渡されるため、ハードウェア・ウォレットはEIP-7702の実装方法に慎重になる必要があります。
 
 ### コンパニオン・アプリの統合シナリオ {#integration-scenarios-for-companion-apps}
 

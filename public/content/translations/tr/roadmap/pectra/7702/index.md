@@ -1,7 +1,7 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Pectra sürümündeki 7702 hakkında daha fazla bilgi edinin
+title: Pectra EIP-7702
+metaTitle: "Pectra EIP-7702 yönergeleri"
+description: "Pectra sürümündeki EIP-7702 hakkında daha fazla bilgi edinin"
 lang: tr
 ---
 
@@ -104,7 +104,7 @@ Kullanıcılar yetki devredilmiş imzalar gerçekleştirdiğinde, kimlik avı ri
 
 Bir hesabın yetkisi zaten tanımadığınız bir sözleşmeye devredilmişse, [Bir EIP-7702 yetki devri nasıl kontrol edilir ve kaldırılır](/guides/how-to-check-and-remove-eip-7702-delegation/) kılavuzu yetki devrini nasıl bulacağınızı ve temizleyeceğinizi gösterir.
 
-**Minimum Güvenilir Yüzey ve Güvenlik**: Bir yetki devri sözleşmesi esneklik sunarken, temel mantığını minimum düzeyde ve denetlenebilir tutmalıdır. Sözleşme fiilen kullanıcının EOA'sının bir uzantısıdır, bu nedenle herhangi bir kusur felaket olabilir. Uygulamalar, akıllı sözleşme güvenlik topluluğunun en iyi uygulamalarını izlemelidir. Örneğin, kurucu (constructor) veya başlatıcı (initializer) işlevleri dikkatlice güvence altına alınmalıdır; Alchemy tarafından vurgulandığı gibi, 7702 altında bir vekil modeli kullanılıyorsa, korumasız bir başlatıcı bir saldırganın hesabı ele geçirmesine izin verebilir. Ekipler zincir içi kodu basit tutmayı hedeflemelidir: Ambire'nin 7702 sözleşmesi yalnızca ~200 satır Solidity'dir ve hataları azaltmak için karmaşıklığı kasıtlı olarak en aza indirir. Özellik açısından zengin mantık ile denetimi kolaylaştıran basitlik arasında bir denge kurulmalıdır.
+**Minimum Güvenilir Yüzey ve Güvenlik**: Bir yetki devri sözleşmesi esneklik sunarken, temel mantığını minimum düzeyde ve denetlenebilir tutmalıdır. Sözleşme fiilen kullanıcının EOA'sının bir uzantısıdır, bu nedenle herhangi bir kusur felaket olabilir. Uygulamalar, akıllı sözleşme güvenlik topluluğunun en iyi uygulamalarını izlemelidir. Örneğin, kurucu (constructor) veya başlatıcı (initializer) işlevleri dikkatlice güvence altına alınmalıdır; Alchemy tarafından vurgulandığı gibi, EIP-7702 altında bir vekil modeli kullanılıyorsa, korumasız bir başlatıcı bir saldırganın hesabı ele geçirmesine izin verebilir. Ekipler zincir içi kodu basit tutmayı hedeflemelidir: Ambire'nin EIP-7702 sözleşmesi yalnızca ~200 satır Solidity'dir ve hataları azaltmak için karmaşıklığı kasıtlı olarak en aza indirir. Özellik açısından zengin mantık ile denetimi kolaylaştıran basitlik arasında bir denge kurulmalıdır.
 
 ### Bilinen uygulamalar {#known-implementations}
 
@@ -120,7 +120,7 @@ EIP-7702'nin doğası gereği, cüzdanların kullanıcıların 3. taraf bir söz
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [denetimler](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                         |
 ## Donanım cüzdanı yönergeleri {#hardware-wallet-guidelines}
 
-Donanım cüzdanları keyfi yetki devrini ifşa etmemelidir. Donanım cüzdanı alanındaki mutabakat, güvenilir yetki devreden sözleşmelerin bir listesini kullanmaktır. Yukarıda listelenen bilinen uygulamalara izin vermenizi ve diğerlerini duruma göre değerlendirmenizi öneririz. EOA'nızın yetkisini bir sözleşmeye devretmek tüm varlıklar üzerinde kontrol sağladığından, donanım cüzdanları 7702'yi uygulama biçimlerinde dikkatli olmalıdır.
+Donanım cüzdanları keyfi yetki devrini ifşa etmemelidir. Donanım cüzdanı alanındaki mutabakat, güvenilir yetki devreden sözleşmelerin bir listesini kullanmaktır. Yukarıda listelenen bilinen uygulamalara izin vermenizi ve diğerlerini duruma göre değerlendirmenizi öneririz. EOA'nızın yetkisini bir sözleşmeye devretmek tüm varlıklar üzerinde kontrol sağladığından, donanım cüzdanları EIP-7702'yi uygulama biçimlerinde dikkatli olmalıdır.
 
 ### Eşlik eden uygulamalar için entegrasyon senaryoları {#integration-scenarios-for-companion-apps}
 

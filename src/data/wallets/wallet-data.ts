@@ -22,7 +22,6 @@ import EdgeImage from "@/public/images/wallets/edge.png"
 import EnkryptImage from "@/public/images/wallets/enkrypt.png"
 import ExodusImage from "@/public/images/wallets/exodus.png"
 import FoxWalletImage from "@/public/images/wallets/foxwallet.png"
-import FrameImage from "@/public/images/wallets/frame.png"
 import GemWalletImage from "@/public/images/wallets/gemwallet.png"
 import GridPlusImage from "@/public/images/wallets/gridplus.png"
 import imKeyImage from "@/public/images/wallets/imkey.png"
@@ -269,56 +268,6 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       "Base",
       "Arbitrum One",
       "Blast",
-    ],
-  },
-  {
-    last_updated: "2025-01-25",
-    name: "Frame",
-    image: FrameImage,
-    twBackgroundColor: "bg-[#222021]",
-    twGradiantBrandColor: "from-[#222021]",
-    url: "https://frame.sh",
-    active_development_team: true,
-    languages_supported: ["en"],
-    twitter: "https://x.com/0xFrame",
-    discord: "https://discord.gg/rr4Yr3JkPq",
-    reddit: "",
-    telegram: "",
-    ios: false,
-    android: false,
-    linux: true,
-    windows: true,
-    macOS: true,
-    firefox: true,
-    chromium: true,
-    hardware: false,
-    license: "GPL-3.0",
-    repo_url: "https://github.com/floating/frame",
-    non_custodial: true,
-    security_audit: ["asked if these are available"],
-    scam_protection: false,
-    hardware_support: true,
-    rpc_importing: true,
-    nft_support: true,
-    connect_to_dapps: true,
-    staking: false,
-    swaps: false,
-    layer_2: true,
-    gas_fee_customization: true,
-    ens_support: true,
-    erc_20_support: true,
-    buy_crypto: false,
-    withdraw_crypto: false,
-    multisig: false,
-    social_recovery: false,
-    onboard_documentation:
-      "https://framelabs.notion.site/Getting-Started-Guide-775a95edec3244ce80e118ead8ea6516",
-    documentation: "",
-    supported_chains: [
-      "Ethereum Mainnet",
-      "Arbitrum One",
-      "Base",
-      "OP Mainnet",
     ],
   },
   {

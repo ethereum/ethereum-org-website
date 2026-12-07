@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Aktivně udržována, s dostupnou podporou pro uživatele.",
   "page-find-wallet-methodology-criterion-honest-info": "Poskytuje pravdivé a přesné informace pro zařazení. Produkty, které falšují podrobnosti, jsou odstraněny.",
   "page-find-wallet-methodology-criterion-contact": "Má určenou kontaktní osobu, abychom mohli ověřit informace při jejich změně.",
-  "page-find-wallet-methodology-criterion-eip1559": "Podporuje transakce EIP-1559 (typ 2) na síti Ethereum Mainnet.",
+  "page-find-wallet-methodology-criterion-eip1559": "Podporuje současný trh s poplatky Etherea na Mainnetu (EIP-1559, EIP-7702 nebo ERC-4337), nejen starší transakce s cenou plynu.",
   "page-find-wallet-methodology-criterion-ux": "Nabízí přezkoumatelnou uživatelskou zkušenost. Pokud náš tým shledá produkt obtížně použitelným, můžeme před jeho zařazením požadovat vylepšení.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "Je zaměřena na Ethereum, přičemž jako výchozí síť je nastaveno Ethereum nebo vrstva 2 (L2).",
   "page-find-wallet-methodology-verification": "Záznamy nejsou statické. Poskytovatelé peněženek musí každých šest měsíců znovu odeslat informace. Pokud tým neodpoví, peněženku odstraníme. Tím udržujeme adresář přesný i s vývojem produktů.",

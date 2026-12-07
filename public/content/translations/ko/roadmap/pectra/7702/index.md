@@ -1,7 +1,7 @@
 ---
-title: 펙트라 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: 펙트라 릴리스의 7702에 대해 자세히 알아보세요
+title: "펙트라 EIP-7702"
+metaTitle: "펙트라 EIP-7702 가이드라인"
+description: "펙트라 릴리스의 EIP-7702에 대해 자세히 알아보세요"
 lang: ko
 ---
 
@@ -117,7 +117,7 @@ EIP-7702의 특성상 지갑은 사용자가 제3자 컨트랙트에 위임하�
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [감사](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## 하드웨어 월렛 가이드라인 {#hardware-wallet-guidelines}
 
-하드웨어 월렛은 임의의 위임을 노출해서는 안 됩니다. 하드웨어 월렛 분야의 합의는 신뢰할 수 있는 위임자 컨트랙트 목록을 사용하는 것입니다. 위에 나열된 알려진 구현을 허용하고 다른 구현은 사례별로 고려할 것을 제안합니다. EOA를 컨트랙트에 위임하면 모든 자산에 대한 제어권이 부여되므로, 하드웨어 월렛은 7702를 구현하는 방식에 주의해야 합니다.
+하드웨어 월렛은 임의의 위임을 노출해서는 안 됩니다. 하드웨어 월렛 분야의 합의는 신뢰할 수 있는 위임자 컨트랙트 목록을 사용하는 것입니다. 위에 나열된 알려진 구현을 허용하고 다른 구현은 사례별로 고려할 것을 제안합니다. EOA를 컨트랙트에 위임하면 모든 자산에 대한 제어권이 부여되므로, 하드웨어 월렛은 EIP-7702를 구현하는 방식에 주의해야 합니다.
 
 ### 컴패니언 앱을 위한 통합 시나리오 {#integration-scenarios-for-companion-apps}
 

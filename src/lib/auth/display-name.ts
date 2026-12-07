@@ -1,7 +1,7 @@
 /**
  * Display names: what a learner is called in the header and on their profile.
  * Shared by the browser (instant feedback) and the server (which enforces
- * them, plus a word filter: `server.ts`).
+ * them, plus a word filter: `name-filter.ts`).
  */
 
 export const DISPLAY_NAME_MIN = 2
@@ -22,10 +22,58 @@ export const truncateAddress = (address: string) =>
 
 const ADDRESS = /^0x[0-9a-f]{40}$/i
 
-/** Default for an account started with a passkey: a random short tag */
-export const passkeyDisplayName = () => {
-  const hex = crypto.randomUUID().replaceAll("-", "")
-  return `${hex.slice(0, 6)}…${hex.slice(-4)}`
+// Generated names stay English in every locale. Brand names (Fox, Ledger,
+// Kraken, Unicorn...) are left out on purpose
+// prettier-ignore
+export const NAME_ADJECTIVES = [
+  "Atomic", "Bold", "Bonded", "Brave", "Breezy", "Bright", "Calm", "Candid",
+  "Cheerful", "Chill", "Clever", "Composable", "Cosmic", "Cozy", "Crafty",
+  "Curious", "Daring", "Eager", "Electric", "Epic", "Fearless", "Finalized",
+  "Fluent", "Frosty", "Gallant", "Gasless", "Gentle", "Glowing", "Golden",
+  "Grand", "Happy", "Hardy", "Hashed", "Honest", "Hopeful", "Humble",
+  "Immutable", "Jolly", "Keen", "Kind", "Lively", "Loyal", "Lucky", "Lunar",
+  "Mellow", "Merry", "Mighty", "Mindful", "Minted", "Modular", "Nimble",
+  "Noble", "Optimistic", "Patient", "Peppy", "Plucky", "Polite", "Proud",
+  "Quick", "Quiet", "Radiant", "Rapid", "Savvy", "Serene", "Sharp", "Shiny",
+  "Signed", "Sincere", "Snappy", "Solar", "Sovereign", "Sparkly", "Spry",
+  "Staked", "Steady", "Stellar", "Sunny", "Swift", "Thrifty", "Tidy",
+  "Trustless", "Trusty", "Upbeat", "Valiant", "Verified", "Vivid", "Wise",
+  "Witty", "Zealous", "Zesty", "Zippy",
+]
+
+// prettier-ignore
+export const NAME_NOUNS = [
+  "Attester", "Badger", "Beacon", "Beaver", "Block", "Bridge", "Builder",
+  "Byte", "Comet", "Contract", "Dolphin", "Dragon", "Epoch", "Explorer",
+  "Falcon", "Gecko", "Gnome", "Gwei", "Hedgehog", "Heron",
+  "Koala", "Lynx", "Mammoth", "Merkle", "Moth", "Narwhal", "Newt", "Node",
+  "Nomad", "Nonce", "Octopus", "Opcode", "Oracle", "Orca", "Otter", "Owl",
+  "Panda", "Penguin", "Phoenix", "Pilot", "Pioneer", "Proposer", "Prover",
+  "Puffin", "Quokka", "Ranger", "Raven", "Relayer", "Robin", "Robot", "Rollup",
+  "Scout", "Seal", "Sequencer", "Shard", "Signer", "Slot", "Sloth", "Sparrow",
+  "Squid", "Staker", "Tapir", "Tinkerer", "Token", "Toucan", "Turtle",
+  "Validator", "Vault", "Verifier", "Voyager", "Wallet", "Walrus", "Wei",
+  "Wizard", "Wombat", "Yak", "Zebra",
+]
+
+const randomIndex = (length: number) =>
+  crypto.getRandomValues(new Uint32Array(1))[0] % length
+
+/**
+ * A new account's starting name, e.g. "Curious Validator". Names needn't be
+ * unique: only their owner sees them, beside a per-account avatar
+ */
+export const generateDisplayName = () =>
+  `${NAME_ADJECTIVES[randomIndex(NAME_ADJECTIVES.length)]} ${NAME_NOUNS[randomIndex(NAME_NOUNS.length)]}`
+
+/** Still the name the account was given (no custom name chosen yet) */
+export const isGeneratedName = (name: string) => {
+  const [adjective, noun, ...rest] = name.split(" ")
+  return (
+    !rest.length &&
+    NAME_ADJECTIVES.includes(adjective) &&
+    NAME_NOUNS.includes(noun)
+  )
 }
 
 /** A stored name as shown: wallet-address names are truncated */

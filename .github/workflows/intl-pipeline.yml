@@ -30,7 +30,7 @@ on:
         default: "16"
         type: string
       stamp_only:
-        description: "Update manifests only, no translations"
+        description: "Update manifests only, no translations (also seeds manifests for locale files that have none)"
         required: false
         default: false
         type: boolean
