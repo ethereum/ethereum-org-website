@@ -207,11 +207,26 @@ export function renderComment(r, section = "") {
 }
 
 // ---------- GitHub I/O ----------
-const gh = (...args) =>
-  execFileSync("gh", ["api", ...args], {
-    encoding: "utf8",
-    maxBuffer: 64 << 20,
-  })
+// gh's own stderr goes to the log; the thrown message leaves the comment body out.
+const gh = (...args) => {
+  try {
+    return execFileSync("gh", ["api", ...args], {
+      encoding: "utf8",
+      maxBuffer: 64 << 20,
+      stdio: ["ignore", "pipe", "inherit"],
+    })
+  } catch {
+    const shown = args.filter((a) => !a.startsWith("body=")).join(" ")
+    throw new Error(`gh api ${shown} failed`)
+  }
+}
+const quiet = (...args) => {
+  try {
+    return gh(...args)
+  } catch {
+    return ""
+  }
+}
 const lines = (...args) =>
   gh("--paginate", ...args)
     .split("\n")
@@ -258,7 +273,7 @@ async function submitOne(item) {
   const api = `repos/${repo}/pulls/${pr}`
   if (eventPr) {
     if (pr !== eventPr) throw new Error(`PR #${pr} is not the triggering PR`)
-    if (gh(api, "--jq", ".state").trim() !== "open")
+    if (quiet(api, "--jq", ".state").trim() !== "open")
       return console.log(`PR #${pr} closed before the review finished`)
   } else if (
     // The agent can write files, so sweeper scope is re-checked here rather than trusted from its workspace.
@@ -314,7 +329,13 @@ async function submitOne(item) {
         "### 🧾 Listing check\n\n_Too long to show with this review's findings; the data is kept below._"
     )
   if (existing) {
-    gh("-X", "PATCH", `${comments}/${existing}`, "-f", `body=${body}`)
+    gh(
+      "-X",
+      "PATCH",
+      `repos/${repo}/issues/comments/${existing}`,
+      "-f",
+      `body=${body}`
+    )
     console.log(`Updated review comment on #${pr}`)
   } else {
     gh("-X", "POST", comments, "-f", `body=${body}`)
@@ -325,7 +346,7 @@ async function submitOne(item) {
 async function submit() {
   const items = JSON.parse(
     readFileSync(process.env.GH_AW_AGENT_OUTPUT, "utf8")
-  ).items.filter((i) => i.type === "submit_review")
+  ).items.filter((i) => i?.type === "submit_review")
   if (!items.length) {
     console.log("No submit_review calls")
     process.exit(1)
@@ -335,7 +356,7 @@ async function submit() {
     try {
       await submitOne(item)
     } catch (e) {
-      console.log(`::error::${e.message}`)
+      console.log(`::error::${e.message.replace(/\s+/g, " ")}`)
       process.exitCode = 1
     }
 }

@@ -1,3 +1,6 @@
+import { execFileSync } from "child_process"
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "fs"
+import { tmpdir } from "os"
 import path from "path"
 import { pathToFileURL } from "url"
 
@@ -189,4 +192,77 @@ test("renderComment shows the review and carries its record", () => {
   expect(body).toContain("_Not reviewed: `big.json`_")
   expect(parseReview([body])).toEqual(r)
   expect(renderComment(buildReview(item(), ctx()))).toContain("— no findings")
+})
+
+// Runs the real CLI against a fake `gh` that logs each call and answers the reads.
+function submit(items: object[], existingComment: string, eventPr = "12") {
+  const dir = mkdtempSync(path.join(tmpdir(), "review-"))
+  const calls = path.join(dir, "calls")
+  writeFileSync(calls, "")
+  writeFileSync(
+    path.join(dir, "gh"),
+    `#!/usr/bin/env bash
+for a in "$@"; do [[ "$a" == body=* ]] || printf '%s ' "$a"; done >> "${calls}"
+echo >> "${calls}"
+case "$*" in
+  *" -X "*) ;;
+  *"| .id"*) echo "${existingComment}" ;;
+  *"/commits"*) echo abc ;;
+  *".state =="*) echo true ;;
+  *"--jq .state"*) echo open ;;
+esac
+`
+  )
+  chmodSync(path.join(dir, "gh"), 0o755)
+  const output = path.join(dir, "output.json")
+  writeFileSync(output, JSON.stringify({ items }))
+  let status = 0
+  try {
+    execFileSync(
+      "node",
+      [path.resolve(__dirname, "../../.github/scripts/review.mjs"), "submit"],
+      {
+        stdio: "pipe",
+        env: {
+          ...process.env,
+          PATH: `${dir}:${process.env.PATH}`,
+          GH_AW_AGENT_OUTPUT: output,
+          REPO: "o/r",
+          EVENT_PR: eventPr,
+          EVENT_SHA: "abc",
+          RUN_URL: "run-url",
+        },
+      }
+    )
+  } catch (e) {
+    status = (e as { status: number }).status
+  }
+  const writes = readFileSync(calls, "utf8")
+    .split("\n")
+    .filter((l) => l.startsWith("api -X"))
+    .map((l) => l.trim())
+  return { status, writes }
+}
+const call = (over: object = {}) => ({ type: "submit_review", ...item(over) })
+
+test("submit posts a first review and edits the existing comment after that", () => {
+  expect(submit([call()], "")).toEqual({
+    status: 0,
+    writes: ["api -X POST repos/o/r/issues/12/comments -f"],
+  })
+  expect(submit([call()], "777")).toEqual({
+    status: 0,
+    writes: ["api -X PATCH repos/o/r/issues/comments/777 -f"],
+  })
+})
+
+test("submit refuses other PRs and bad payloads without stopping the rest", () => {
+  expect(submit([call({ pr: "13" })], "")).toEqual({ status: 1, writes: [] })
+  expect(submit([{ type: "noop" }], "").status).toBe(1)
+  expect(submit([call({ base: "maybe" }), call({ pr: "40" })], "", "")).toEqual(
+    {
+      status: 1,
+      writes: ["api -X POST repos/o/r/issues/40/comments -f"],
+    }
+  )
 })
