@@ -1,0 +1,36 @@
+name: Review queue
+
+# Starts a first-pass review for open PRs that never got one. Logs only while REVIEW_QUEUE_LIVE isn't "true".
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: review-queue
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .github/scripts
+            .github/CODEOWNERS
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Start reviews that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REVIEW_QUEUE_LIVE: ${{ vars.REVIEW_QUEUE_LIVE }}
+        run: node .github/scripts/review.mjs queue

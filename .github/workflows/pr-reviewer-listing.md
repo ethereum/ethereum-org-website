@@ -1,5 +1,6 @@
 ---
 name: PR Reviewer (listing)
+run-name: "PR Reviewer (listing) #${{ github.event.pull_request.number || inputs.pr }}"
 description: First-pass review of outside contributors' listing requests, with sourced research on the product
 on:
   pull_request_target:
@@ -39,7 +40,6 @@ on:
         [ "$kind" = listing ]
   skip-bots:
     - allcontributors[bot]
-    - github-actions[bot]
     - dependabot[bot]
 if: needs.pre_activation.outputs.select_result == 'success'
 concurrency:

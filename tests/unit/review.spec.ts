@@ -12,6 +12,7 @@ let parseReview: Mod["parseReview"],
   riskFloor: Mod["riskFloor"],
   buildReview: Mod["buildReview"],
   reviewerFor: Mod["reviewerFor"],
+  dueForReview: Mod["dueForReview"],
   renderComment: Mod["renderComment"]
 
 test.beforeAll(async () => {
@@ -22,6 +23,7 @@ test.beforeAll(async () => {
     buildReview,
     renderComment,
     reviewerFor,
+    dueForReview,
   } = await import(
     pathToFileURL(path.resolve(__dirname, "../../.github/scripts/review.mjs"))
       .href
@@ -91,8 +93,60 @@ test("reviewerFor sends each PR to one reviewer or none", () => {
   expect(reviewerFor(pr("dev", true), false)).toBe("team")
   expect(reviewerFor(pr("develop"), false)).toBe("team")
   expect(
+    reviewerFor(
+      {
+        ...pr("i18n/external-descriptions-1"),
+        user: { login: "github-actions[bot]" },
+      },
+      false
+    )
+  ).toBe("skip")
+  expect(
     reviewerFor({ ...pr("dev"), head: { ref: "dev", repo: null } }, false)
   ).toBe("team")
+})
+
+test("dueForReview picks never-reviewed human PRs, oldest first", () => {
+  const pr = (number: number, over: object = {}) => ({
+    number,
+    createdAt: `2026-12-0${number % 10}T00:00:00Z`,
+    isDraft: false,
+    author: { login: "dev", __typename: "User" },
+    files: { totalCount: 1, nodes: [{ path: "src/a.ts" }] },
+    early: { nodes: [] as { body: string; author: { login: string } }[] },
+    late: { nodes: [] as { body: string; author: { login: string } }[] },
+    ...over,
+  })
+  const reviewed = {
+    nodes: [
+      {
+        body: "## 🔎 First-pass review — no findings",
+        author: { login: "ethorg-agent" },
+      },
+    ],
+  }
+  const bounty = {
+    totalCount: 1,
+    nodes: [{ path: "src/data/consensus-bounty-hunters.json" }],
+  }
+  const prs = [
+    pr(13),
+    pr(11),
+    pr(12, { isDraft: true }),
+    pr(14, { author: { login: "renovate", __typename: "Bot" } }),
+    pr(15, { late: reviewed }),
+    pr(16, { early: reviewed }),
+    pr(17, { files: bounty }),
+    pr(18, { files: { ...bounty, totalCount: 3 } }),
+    pr(19),
+    pr(10, {
+      late: {
+        nodes: [{ body: "First-pass review", author: { login: "someone" } }],
+      },
+    }),
+  ]
+  expect(dueForReview(prs, new Set())).toEqual([10, 11, 13, 18, 19])
+  expect(dueForReview(prs, new Set([11, 19]))).toEqual([10, 13, 18])
 })
 
 test("riskFloor takes the most sensitive changed path", () => {

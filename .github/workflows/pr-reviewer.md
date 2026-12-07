@@ -1,5 +1,6 @@
 ---
 name: PR Reviewer (team)
+run-name: "PR Reviewer (team) #${{ github.event.pull_request.number || inputs.pr }}"
 description: Lane-aware, findings-only first-pass review of pull requests, including forks
 on:
   pull_request_target:
@@ -42,7 +43,6 @@ on:
         [ "$kind" = team ]
   skip-bots:
     - allcontributors[bot]
-    - github-actions[bot]
     - dependabot[bot]
 if: needs.pre_activation.outputs.select_result == 'success'
 concurrency:
