@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-open-source.json",
-  "generatedAt": "2026-08-20T22:04:53.405Z",
-  "rootHash": "5c5dc303aa07",
+  "generatedAt": "2026-12-05T15:09:15.352Z",
+  "rootHash": "c7df4e92762b",
   "tree": {
-    "contentHash": "1e5348ab837d",
-    "anchorHash": "cfd12c9824cf",
+    "contentHash": "f01c88a33b65",
+    "anchorHash": "2200cd67f011",
     "children": {
       "page-open-source-meta-title": {
         "contentHash": "70eb72081c62",
@@ -336,6 +336,604 @@
             "anchorHash": "e3b0c44298fc"
           }
         }
+      },
+      "page-open-source-history-title": {
+        "contentHash": "5362952a7f6c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-description-1": {
+        "contentHash": "8de76b4844fe",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-description-2": {
+        "contentHash": "0526f9809034",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-read-all": {
+        "contentHash": "d452c5255b5b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-chapter-label": {
+        "contentHash": "d4905bb21a1c",
+        "anchorHash": "250fc1aaf773",
+        "children": {
+          "prose:1": {
+            "contentHash": "95467925e98e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "c6e56b64dbde"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "page-open-source-history-step-position": {
+        "contentHash": "0685ad700e02",
+        "anchorHash": "66f46d799031",
+        "children": {
+          "prose:2": {
+            "contentHash": "8e6a6cca7aae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4c7c53dcad88"
+          },
+          "prose:3": {
+            "contentHash": "28391d3bc64e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "b26e9a793009"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1"
+        ]
+      },
+      "page-open-source-history-go-to-step": {
+        "contentHash": "0856ea2d88c0",
+        "anchorHash": "34d47f3befe7",
+        "children": {
+          "prose:1": {
+            "contentHash": "159e92cff29e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "ba58697be4db"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "page-open-source-history-progress-label": {
+        "contentHash": "24d47712e23f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-read": {
+        "contentHash": "e16d7ab07ae7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-open-chapter": {
+        "contentHash": "736175b5d4ab",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-resume": {
+        "contentHash": "b4c5939242ee",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-read-again": {
+        "contentHash": "d8cb92fa7b9e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-back": {
+        "contentHash": "76900f1bfd16",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-next": {
+        "contentHash": "1ff57a29d7c9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-next-chapter": {
+        "contentHash": "207b8f5091f5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-ledger-pay": {
+        "contentHash": "b7c5e71db67b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-ledger-sold": {
+        "contentHash": "10abad9fe30b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-source": {
+        "contentHash": "cdd44f87b145",
+        "anchorHash": "34d47f3befe7",
+        "children": {
+          "prose:1": {
+            "contentHash": "0e570ca6fabe",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "ba58697be4db"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "page-open-source-history-cta-switch": {
+        "contentHash": "dec0e30f6dd7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-cta-orgs": {
+        "contentHash": "040b74a85b8d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-setting": {
+        "contentHash": "0c47bb9021d4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-vendors": {
+        "contentHash": "c3d1dbdc1ad8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-commons": {
+        "contentHash": "a564230e1408",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-pay": {
+        "contentHash": "46e45b8e1efa",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-sold": {
+        "contentHash": "765abf24b0a3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-handoff": {
+        "contentHash": "ea4e9e8cf07c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-pattern": {
+        "contentHash": "d432876c625d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-catch": {
+        "contentHash": "46e625c2053d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-step-ask": {
+        "contentHash": "c3ae77d200b3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-years": {
+        "contentHash": "d697015dd4ea",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-title": {
+        "contentHash": "ac119bebb012",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-hook": {
+        "contentHash": "af8446d08d6d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s1-headline": {
+        "contentHash": "88193e822ddd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s1-body": {
+        "contentHash": "644f2f704390",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s2-headline": {
+        "contentHash": "7800b607a3c7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s2-body": {
+        "contentHash": "964aa674e490",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s3-headline": {
+        "contentHash": "67a5ee6b0fa4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s3-body": {
+        "contentHash": "dfc5f1e37496",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s4-headline": {
+        "contentHash": "4e370b5753f5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s4-body": {
+        "contentHash": "28f8ff777e46",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s4-stat-label": {
+        "contentHash": "de275ec09817",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s4-stat-detail": {
+        "contentHash": "48a19a03c1fe",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s5-headline": {
+        "contentHash": "48a22fa6a60f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s5-body": {
+        "contentHash": "ce3e2c54c7ab",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s5-stat-label": {
+        "contentHash": "7975300f01bc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s5-stat-detail": {
+        "contentHash": "c033562c2c14",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s6-headline": {
+        "contentHash": "c5a811a13356",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c1-s6-body": {
+        "contentHash": "55bf536c7bc8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-years": {
+        "contentHash": "ac98ee3884c3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-title": {
+        "contentHash": "6394c5f33442",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-hook": {
+        "contentHash": "96ba89f902c6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s1-headline": {
+        "contentHash": "a40fa3bfe286",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s1-body": {
+        "contentHash": "63f821abdeb0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s2-headline": {
+        "contentHash": "468723e6cfd4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s2-body": {
+        "contentHash": "96452cbe9f97",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s3-headline": {
+        "contentHash": "07422a7e785d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s3-body": {
+        "contentHash": "3388d70b6255",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s4-headline": {
+        "contentHash": "699b88664f9c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s4-body": {
+        "contentHash": "902a05aed907",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s4-stat-label": {
+        "contentHash": "5fef046c3b38",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s4-stat-detail": {
+        "contentHash": "6c06ac42fde5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s5-headline": {
+        "contentHash": "d9eb9b99ca6d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s5-body": {
+        "contentHash": "a9c9730f3003",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s5-stat-label": {
+        "contentHash": "c95a7105b666",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s5-stat-detail": {
+        "contentHash": "12efd5bf3f63",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s6-headline": {
+        "contentHash": "ca1df2d64554",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c2-s6-body": {
+        "contentHash": "a961d8551bc6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-years": {
+        "contentHash": "f2b96a189365",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-title": {
+        "contentHash": "ca522a5f1467",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-hook": {
+        "contentHash": "2308b0695a4f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s1-headline": {
+        "contentHash": "f06b0ecaf293",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s1-body": {
+        "contentHash": "f78d9751a893",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s2-headline": {
+        "contentHash": "ec3aacc2ecf9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s2-body": {
+        "contentHash": "4bf517d55cf2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s3-headline": {
+        "contentHash": "b2a1d4956203",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s3-body": {
+        "contentHash": "d610905d7326",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s4-headline": {
+        "contentHash": "8b6d18a4aeda",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s4-body": {
+        "contentHash": "602a23c25a04",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s4-stat-label": {
+        "contentHash": "684da16dc7dc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s4-stat-detail": {
+        "contentHash": "407c8342641f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s5-headline": {
+        "contentHash": "0213274a95f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s5-body": {
+        "contentHash": "8b0a569a97b6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s5-stat-label": {
+        "contentHash": "f1146476220c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s5-stat-detail": {
+        "contentHash": "4d6145a91798",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s6-headline": {
+        "contentHash": "435afab6acda",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c3-s6-body": {
+        "contentHash": "f46cddd5d7f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-years": {
+        "contentHash": "ccd5623a814c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-title": {
+        "contentHash": "559547df2534",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-hook": {
+        "contentHash": "8e54fdaf50cf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s1-headline": {
+        "contentHash": "25483c497c1b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s1-body": {
+        "contentHash": "77c2ebf3d504",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s2-headline": {
+        "contentHash": "defe9379831e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s2-body": {
+        "contentHash": "728a335f02c9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s3-headline": {
+        "contentHash": "58c6efd3e510",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s3-body": {
+        "contentHash": "ae566f40ca6e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s4-headline": {
+        "contentHash": "dd88818688da",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s4-body": {
+        "contentHash": "47259feea70f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s4-stat-label": {
+        "contentHash": "1edc82dcd7b9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s4-stat-detail": {
+        "contentHash": "b28b40c11183",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s5-headline": {
+        "contentHash": "ae7a62cb5de6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s5-body": {
+        "contentHash": "f345aa487531",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s5-stat-label": {
+        "contentHash": "ec5ba0abb717",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s5-stat-detail": {
+        "contentHash": "5c2273ceccbf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s6-headline": {
+        "contentHash": "35aae22ac26e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c4-s6-body": {
+        "contentHash": "9dc012b7dba5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-years": {
+        "contentHash": "5b882383e32a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-title": {
+        "contentHash": "a0771b8069c2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-hook": {
+        "contentHash": "5402498a4ab7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s1-headline": {
+        "contentHash": "91aabf0237cc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s1-body": {
+        "contentHash": "4a23141b1fc2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s2-headline": {
+        "contentHash": "0688d1a2ca31",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s2-body": {
+        "contentHash": "93b8933f33f3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s3-headline": {
+        "contentHash": "699fe5cd4a5f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s3-body": {
+        "contentHash": "90173a50e774",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s4-headline": {
+        "contentHash": "9d19efa06cb7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s4-body": {
+        "contentHash": "7acee575ae1e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s4-stat-label": {
+        "contentHash": "dd217116cef5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s4-stat-detail": {
+        "contentHash": "25e87d17b4a5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s5-headline": {
+        "contentHash": "4c8824f6be1d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s5-body": {
+        "contentHash": "962685579ee6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s5-stat-label": {
+        "contentHash": "08b041935798",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s5-stat-detail": {
+        "contentHash": "faac0f5af533",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s6-headline": {
+        "contentHash": "5729900965e2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c5-s6-body": {
+        "contentHash": "950f53352435",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-years": {
+        "contentHash": "720c2081aedb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-title": {
+        "contentHash": "e9cbec8ed1b4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-hook": {
+        "contentHash": "adef13d57495",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s1-headline": {
+        "contentHash": "d52ea5207ad6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s1-body": {
+        "contentHash": "a7d12830c199",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s2-headline": {
+        "contentHash": "8cde90f921ff",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s2-body": {
+        "contentHash": "e96da73122e3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s3-headline": {
+        "contentHash": "494ea3334bc4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-open-source-history-c6-s3-body": {
+        "contentHash": "e763e4db8b85",
+        "anchorHash": "e3b0c44298fc"
       },
       "page-open-source-switch-title": {
         "contentHash": "cd1040bad4b8",
@@ -1149,6 +1747,166 @@
           }
         }
       },
+      "page-open-source-reference-history-unbundling": {
+        "contentHash": "1db8b1473cfe",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c0fb683b39a5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-unix-price": {
+        "contentHash": "517bdeb8d465",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "3428517b37ba",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-gnu": {
+        "contentHash": "0a955a1f4e12",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c621313244f6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-osi": {
+        "contentHash": "58298657a8f7",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "f807fef998cb",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-dmca": {
+        "contentHash": "d9d0ca2fded5",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e80d6a043c08",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-agpl": {
+        "contentHash": "d9077c4b3553",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "715dfd344222",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-libreoffice": {
+        "contentHash": "c9848d12568d",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "85813926e65d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-opentofu": {
+        "contentHash": "15ed282974b0",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "f89d9c92f5c5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-elastic": {
+        "contentHash": "73888793ade7",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "fb5717a0670f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-redis": {
+        "contentHash": "60bf21793286",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8cda2ea3e86c",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-valkey": {
+        "contentHash": "5b25155ba652",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "5be6999d1f33",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-vmware": {
+        "contentHash": "b30467027bc6",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "78c0af3f4434",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-product": {
+        "contentHash": "366c4a317c2b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "1c175c005f7a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-value": {
+        "contentHash": "b8053f871b44",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "28c3a5d7c374",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-log4j": {
+        "contentHash": "794309ce0e58",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "1c8275962a06",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-open-source-reference-history-xz": {
+        "contentHash": "7805893d59b6",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c61e2ec73e10",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
       "page-open-source-reference-osi-definition": {
         "contentHash": "f788d790d0c8",
         "anchorHash": "4b9f7d802648",
@@ -1266,6 +2024,139 @@
       "page-open-source-speech-description",
       "page-open-source-fork-title",
       "page-open-source-fork-description",
+      "page-open-source-history-title",
+      "page-open-source-history-description-1",
+      "page-open-source-history-description-2",
+      "page-open-source-history-read-all",
+      "page-open-source-history-chapter-label",
+      "page-open-source-history-step-position",
+      "page-open-source-history-go-to-step",
+      "page-open-source-history-progress-label",
+      "page-open-source-history-read",
+      "page-open-source-history-open-chapter",
+      "page-open-source-history-resume",
+      "page-open-source-history-read-again",
+      "page-open-source-history-back",
+      "page-open-source-history-next",
+      "page-open-source-history-next-chapter",
+      "page-open-source-history-ledger-pay",
+      "page-open-source-history-ledger-sold",
+      "page-open-source-history-source",
+      "page-open-source-history-cta-switch",
+      "page-open-source-history-cta-orgs",
+      "page-open-source-history-step-setting",
+      "page-open-source-history-step-vendors",
+      "page-open-source-history-step-commons",
+      "page-open-source-history-step-pay",
+      "page-open-source-history-step-sold",
+      "page-open-source-history-step-handoff",
+      "page-open-source-history-step-pattern",
+      "page-open-source-history-step-catch",
+      "page-open-source-history-step-ask",
+      "page-open-source-history-c1-years",
+      "page-open-source-history-c1-title",
+      "page-open-source-history-c1-hook",
+      "page-open-source-history-c1-s1-headline",
+      "page-open-source-history-c1-s1-body",
+      "page-open-source-history-c1-s2-headline",
+      "page-open-source-history-c1-s2-body",
+      "page-open-source-history-c1-s3-headline",
+      "page-open-source-history-c1-s3-body",
+      "page-open-source-history-c1-s4-headline",
+      "page-open-source-history-c1-s4-body",
+      "page-open-source-history-c1-s4-stat-label",
+      "page-open-source-history-c1-s4-stat-detail",
+      "page-open-source-history-c1-s5-headline",
+      "page-open-source-history-c1-s5-body",
+      "page-open-source-history-c1-s5-stat-label",
+      "page-open-source-history-c1-s5-stat-detail",
+      "page-open-source-history-c1-s6-headline",
+      "page-open-source-history-c1-s6-body",
+      "page-open-source-history-c2-years",
+      "page-open-source-history-c2-title",
+      "page-open-source-history-c2-hook",
+      "page-open-source-history-c2-s1-headline",
+      "page-open-source-history-c2-s1-body",
+      "page-open-source-history-c2-s2-headline",
+      "page-open-source-history-c2-s2-body",
+      "page-open-source-history-c2-s3-headline",
+      "page-open-source-history-c2-s3-body",
+      "page-open-source-history-c2-s4-headline",
+      "page-open-source-history-c2-s4-body",
+      "page-open-source-history-c2-s4-stat-label",
+      "page-open-source-history-c2-s4-stat-detail",
+      "page-open-source-history-c2-s5-headline",
+      "page-open-source-history-c2-s5-body",
+      "page-open-source-history-c2-s5-stat-label",
+      "page-open-source-history-c2-s5-stat-detail",
+      "page-open-source-history-c2-s6-headline",
+      "page-open-source-history-c2-s6-body",
+      "page-open-source-history-c3-years",
+      "page-open-source-history-c3-title",
+      "page-open-source-history-c3-hook",
+      "page-open-source-history-c3-s1-headline",
+      "page-open-source-history-c3-s1-body",
+      "page-open-source-history-c3-s2-headline",
+      "page-open-source-history-c3-s2-body",
+      "page-open-source-history-c3-s3-headline",
+      "page-open-source-history-c3-s3-body",
+      "page-open-source-history-c3-s4-headline",
+      "page-open-source-history-c3-s4-body",
+      "page-open-source-history-c3-s4-stat-label",
+      "page-open-source-history-c3-s4-stat-detail",
+      "page-open-source-history-c3-s5-headline",
+      "page-open-source-history-c3-s5-body",
+      "page-open-source-history-c3-s5-stat-label",
+      "page-open-source-history-c3-s5-stat-detail",
+      "page-open-source-history-c3-s6-headline",
+      "page-open-source-history-c3-s6-body",
+      "page-open-source-history-c4-years",
+      "page-open-source-history-c4-title",
+      "page-open-source-history-c4-hook",
+      "page-open-source-history-c4-s1-headline",
+      "page-open-source-history-c4-s1-body",
+      "page-open-source-history-c4-s2-headline",
+      "page-open-source-history-c4-s2-body",
+      "page-open-source-history-c4-s3-headline",
+      "page-open-source-history-c4-s3-body",
+      "page-open-source-history-c4-s4-headline",
+      "page-open-source-history-c4-s4-body",
+      "page-open-source-history-c4-s4-stat-label",
+      "page-open-source-history-c4-s4-stat-detail",
+      "page-open-source-history-c4-s5-headline",
+      "page-open-source-history-c4-s5-body",
+      "page-open-source-history-c4-s5-stat-label",
+      "page-open-source-history-c4-s5-stat-detail",
+      "page-open-source-history-c4-s6-headline",
+      "page-open-source-history-c4-s6-body",
+      "page-open-source-history-c5-years",
+      "page-open-source-history-c5-title",
+      "page-open-source-history-c5-hook",
+      "page-open-source-history-c5-s1-headline",
+      "page-open-source-history-c5-s1-body",
+      "page-open-source-history-c5-s2-headline",
+      "page-open-source-history-c5-s2-body",
+      "page-open-source-history-c5-s3-headline",
+      "page-open-source-history-c5-s3-body",
+      "page-open-source-history-c5-s4-headline",
+      "page-open-source-history-c5-s4-body",
+      "page-open-source-history-c5-s4-stat-label",
+      "page-open-source-history-c5-s4-stat-detail",
+      "page-open-source-history-c5-s5-headline",
+      "page-open-source-history-c5-s5-body",
+      "page-open-source-history-c5-s5-stat-label",
+      "page-open-source-history-c5-s5-stat-detail",
+      "page-open-source-history-c5-s6-headline",
+      "page-open-source-history-c5-s6-body",
+      "page-open-source-history-c6-years",
+      "page-open-source-history-c6-title",
+      "page-open-source-history-c6-hook",
+      "page-open-source-history-c6-s1-headline",
+      "page-open-source-history-c6-s1-body",
+      "page-open-source-history-c6-s2-headline",
+      "page-open-source-history-c6-s2-body",
+      "page-open-source-history-c6-s3-headline",
+      "page-open-source-history-c6-s3-body",
       "page-open-source-switch-title",
       "page-open-source-switch-description-1",
       "page-open-source-switch-description-2",
@@ -1436,6 +2327,22 @@
       "page-open-source-reference-kindle",
       "page-open-source-reference-car-thing",
       "page-open-source-reference-gnu-definition",
+      "page-open-source-reference-history-unbundling",
+      "page-open-source-reference-history-unix-price",
+      "page-open-source-reference-history-gnu",
+      "page-open-source-reference-history-osi",
+      "page-open-source-reference-history-dmca",
+      "page-open-source-reference-history-agpl",
+      "page-open-source-reference-history-libreoffice",
+      "page-open-source-reference-history-opentofu",
+      "page-open-source-reference-history-elastic",
+      "page-open-source-reference-history-redis",
+      "page-open-source-reference-history-valkey",
+      "page-open-source-reference-history-vmware",
+      "page-open-source-reference-history-product",
+      "page-open-source-reference-history-value",
+      "page-open-source-reference-history-log4j",
+      "page-open-source-reference-history-xz",
       "page-open-source-reference-osi-definition",
       "page-open-source-resources-roads",
       "page-open-source-resources-alternatives-title",
@@ -1445,5 +2352,5 @@
       "page-open-source-resources-critique-lockin"
     ]
   },
-  "sourceCommitSha": "1988a451065e8d91e60a09d73935256ab102a52c"
+  "sourceCommitSha": "15d4939c0bac35437a4f2c6f7243e1ead443332f"
 }
