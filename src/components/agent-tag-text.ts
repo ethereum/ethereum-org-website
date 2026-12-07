@@ -12,6 +12,7 @@ import networkUpgradeSummaryData, {
   UPGRADE_CHAIN_LINKS,
   UPGRADE_DATE_FORMAT,
 } from "@/data/networkUpgradeSummaryData"
+import { nodeServiceTagKeys, sortedNodeServices } from "@/data/node-services"
 import { type ProductListEntry, productLists } from "@/data/product-lists"
 import {
   STAKING_COMMUNITY_LINKS,
@@ -318,6 +319,23 @@ const whatAreAppsStoriesText: AgentTagWriter = (_, text) => {
   )
 }
 
+const nodeServicesList: AgentTagWriter = (_, text) => {
+  const t = (key: string) => text.t("component-node-services", key)
+  const services = list(
+    sortedNodeServices.map((service) => {
+      const tags = [
+        t(`trust-${service.trustModel}`),
+        ...nodeServiceTagKeys(service).map(t),
+      ].join(", ")
+      return `[${service.name}](${service.href}): ${t(`${service.id}-description`)} (${tags})`
+    })
+  )
+  return blocks([
+    services,
+    `[${t("methodology-title")}](/contributing/adding-developer-tools/#node-services)`,
+  ])
+}
+
 // Quizzes test the page's own content and the rest are widgets: no text.
 const nothing: AgentTagWriter = () => ""
 
@@ -335,6 +353,7 @@ export const AGENT_TAG_TEXT: Record<string, AgentTagWriter> = {
   EipTag: eipTag,
   StakingProductsCardGrid: stakingProductsCardGrid,
   DeveloperDocsLinks: developerDocsLinks,
+  NodeServicesList: nodeServicesList,
   AiAgentProductLists: productList("component-ai-agent-products", "list"),
   PredictionMarketLists: productList("component-prediction-market-products"),
   RestakingList: productList("component-restaking-products"),

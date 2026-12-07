@@ -11,6 +11,8 @@ export const ns = [
   "common",
   "component-catalog-item",
   "component-diagrams",
+  "component-listing-methodology",
+  "component-node-services",
   "component-story-card",
   "component-swiper",
   "component-wallet-simulator",
