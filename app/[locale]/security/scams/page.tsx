@@ -190,6 +190,21 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             name: "Staking",
           },
         },
+        {
+          id: "ai-trading-bots",
+          title: t("page-security-scams-ai-bots-title"),
+          preview: t("page-security-scams-ai-bots-preview"),
+          body: [
+            t.rich("page-security-scams-ai-bots-description", {
+              strong: Strong,
+            }),
+          ],
+          link: {
+            href: "https://www.cftc.gov/PressRoom/PressReleases/8854-24",
+            label: t("page-security-scams-ai-bots-link"),
+            name: "CFTC AI scams advisory",
+          },
+        },
       ],
     },
     {
@@ -267,6 +282,21 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               strong: Strong,
             }),
           ],
+        },
+        {
+          id: "poisoned-ai-answers",
+          title: t("page-security-scams-ai-answers-title"),
+          preview: t("page-security-scams-ai-answers-preview"),
+          body: [
+            t.rich("page-security-scams-ai-answers-description", {
+              strong: Strong,
+            }),
+          ],
+          link: {
+            href: "https://www.netcraft.com/blog/large-language-models-are-falling-for-phishing-scams",
+            label: t("page-security-scams-ai-answers-link"),
+            name: "Netcraft AI phishing research",
+          },
         },
         {
           id: "fake-apps",
