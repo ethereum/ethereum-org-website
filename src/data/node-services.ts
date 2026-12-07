@@ -1,4 +1,4 @@
-import type { NodeService } from "@/lib/types"
+import type { NodeService, NodeServiceAccess } from "@/lib/types"
 
 /** Listing line from the adding-developer-tools node services criteria */
 export const NODE_SERVICES_MIN_CROPS = 7
@@ -149,8 +149,14 @@ const nodeServices: NodeService[] = [
 ]
 
 /** Message keys of the value tags a service earns, in display order */
+const ACCESS_TAG_KEYS: Record<NodeServiceAccess, string> = {
+  keyless: "tag-keyless",
+  "wallet-sign-in": "tag-wallet-sign-in",
+  x402: "tag-x402",
+}
+
 export const nodeServiceTagKeys = (service: NodeService) => [
-  ...service.access.map((access) => `tag-${access}`),
+  ...service.access.map((access) => ACCESS_TAG_KEYS[access]),
   ...(service.sourceHref ? ["tag-open-source"] : []),
   ...(service.features.includes("verified-responses")
     ? ["tag-verified-responses"]
