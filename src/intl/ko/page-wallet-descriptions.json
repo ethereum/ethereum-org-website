@@ -24,7 +24,7 @@
   "wallet-rabby-wallet-description": "래비(Rabby)는 서명하기 전에 각 트랜잭션이 어떤 작업을 수행할지 미리 보여주는 이더리움 및 이더리움 가상 머신 (EVM) 체인용 지갑입니다.",
   "wallet-zerion-wallet-description": "제리온(Zerion)은 토큰, 대체 불가능 토큰 (NFT), 스테이킹된 자산 및 탈중앙화 금융 (DeFi) 포지션을 한곳에서 보여주는 비수탁형 지갑입니다.",
   "wallet-enkrypt-description": "인크립트(Enkrypt)는 마이이더월렛(MyEtherWallet) 팀이 개발한 비수탁형 오픈소스 브라우저 확장 프로그램 지갑입니다. 이더리움 및 레이어 2 (L2) 네트워크를 기본적으로 지원할 뿐만 아니라 폴카닷, 비트코인 및 기타 체인도 지원합니다.",
-  "wallet-gridplus-lattice1-description": "Lattice1은 보안 엔클레이브, 터치스크린, 사람이 읽을 수 있는 컨트랙트 데이터를 갖춘 하드웨어 월렛으로, 서명하는 내용을 확인할 수 있습니다. MetaMask 및 기타 지갑과 연동하여 사용할 수 있습니다.",
+  "wallet-gridplus-lattice1-description": "래티스1(Lattice1)은 보안 엔클레이브, 터치스크린, 그리고 사람이 읽을 수 있는 컨트랙트 데이터를 갖춘 하드웨어 월렛으로, 서명하는 내용을 직접 확인할 수 있습니다. 메타마스크 및 기타 지갑과 연동하여 사용할 수 있습니다.",
   "wallet-bitget-wallet-description": "비트겟 월렛(Bitget Wallet)은 스왑, 스테이킹, 탈중앙화 애플리케이션 (dapp) 브라우저 및 대체 불가능 토큰 (NFT) 마켓플레이스를 갖춘 멀티체인 지갑입니다. 시드 구문, MPC 키리스 및 스마트 계정 지갑을 지원합니다.",
   "wallet-onekey-description": "원키(OneKey)는 오픈소스 지갑 앱과 하드웨어 월렛을 만듭니다.",
   "wallet-taho-description": "타호(Taho)는 탈중앙화 애플리케이션 (dapp)에 연결하기 위해 탈중앙화 자율 조직 (DAO)이 관리하는 커뮤니티 소유의 오픈소스 지갑입니다.",
