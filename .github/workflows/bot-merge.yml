@@ -25,8 +25,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           sparse-checkout: |
-            .github/scripts/pr-gate.mjs
-            .github/scripts/bounty-entry.sh
+            .github/scripts
             .github/CODEOWNERS
           sparse-checkout-cone-mode: false
           persist-credentials: false
