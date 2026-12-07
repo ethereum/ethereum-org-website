@@ -23,3 +23,12 @@ for (const name of ["RAILGUN"]) {
     )
   })
 }
+
+for (const name of ["Privacy Pools", "0xbow"]) {
+  test(`${name} stays discoverable with a scoped security notice`, () => {
+    expect(isAppDiscoverable({ name })).toBe(true)
+    expect(getAppSecurityNotice(slugify(name))?.href).toBe(
+      "https://x.com/0xprivacypools/status/2129629164882006054"
+    )
+  })
+}

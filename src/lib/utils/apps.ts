@@ -33,6 +33,14 @@ const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
     textKey: "page-apps-security-railgun",
     links: [BN254_LINKS.railgun],
   },
+  "privacy-pools": {
+    textKey: "page-apps-security-privacy-pools",
+    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+  },
+  "0xbow": {
+    textKey: "page-apps-security-privacy-pools",
+    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+  },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],
