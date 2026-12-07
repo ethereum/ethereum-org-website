@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The first-pass review record: the hidden `ethorg-review` line on a PR's review comment, read by pr-gate.mjs and the Maintenance Desk.
-//   submit   validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
-// Env: REPO, GH_TOKEN, RUN_URL; EVENT_PR and EVENT_SHA when one PR triggered the run.
+//   select <pr>   print which reviewer takes the PR: team (pr-reviewer.md), listing (pr-reviewer-listing.md) or skip
+//   submit        validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
+// Env: REPO, GH_TOKEN; submit also RUN_URL, and EVENT_PR and EVENT_SHA when one PR triggered the run.
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
@@ -44,6 +45,16 @@ export function parseReview(bodies) {
     }
   }
   return null
+}
+
+// Same-repo branches no reviewer takes: releases, translation imports and automated syncs.
+const UNREVIEWED_HEADS = /^(staging|dev)$|^intl\/|^automated/
+
+export function reviewerFor(p, isListing) {
+  if (p.draft) return "skip"
+  if (isListing) return "listing"
+  const sameRepo = p.head.repo?.full_name === p.base.repo.full_name
+  return sameRepo && UNREVIEWED_HEADS.test(p.head.ref) ? "skip" : "team"
 }
 
 // A PR's minimum risk from its changed paths, so PR text can't talk the reviewer below it.
@@ -233,6 +244,17 @@ const lines = (...args) =>
     .filter(Boolean)
 
 // Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
+async function select(n) {
+  const api = `repos/${process.env.REPO}/pulls/${n}`
+  const p = JSON.parse(gh(api))
+  const research = await import("./listing-research.mjs")
+  const files = () =>
+    gh(`${api}/files?per_page=100`, "--jq", ".[].filename").split("\n")
+  console.log(
+    reviewerFor(p, research.isListingPr(p, research.codeowners(), files))
+  )
+}
+
 async function listingFor(item, pr) {
   const research = await import("./listing-research.mjs")
   let listing = null
@@ -365,11 +387,12 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv[2] !== "submit") {
-    console.error("usage: review.mjs submit")
+  const [cmd, n] = process.argv.slice(2)
+  if (cmd !== "submit" && !(cmd === "select" && /^\d+$/.test(n ?? ""))) {
+    console.error("usage: review.mjs select <pr> | submit")
     process.exit(2)
   }
-  submit().catch((e) => {
+  ;(cmd === "select" ? select(n) : submit()).catch((e) => {
     console.error(e)
     process.exit(2)
   })

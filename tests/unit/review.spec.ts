@@ -11,14 +11,21 @@ let parseReview: Mod["parseReview"],
   recordLine: Mod["recordLine"],
   riskFloor: Mod["riskFloor"],
   buildReview: Mod["buildReview"],
+  reviewerFor: Mod["reviewerFor"],
   renderComment: Mod["renderComment"]
 
 test.beforeAll(async () => {
-  ;({ parseReview, recordLine, riskFloor, buildReview, renderComment } =
-    await import(
-      pathToFileURL(path.resolve(__dirname, "../../.github/scripts/review.mjs"))
-        .href
-    ))
+  ;({
+    parseReview,
+    recordLine,
+    riskFloor,
+    buildReview,
+    renderComment,
+    reviewerFor,
+  } = await import(
+    pathToFileURL(path.resolve(__dirname, "../../.github/scripts/review.mjs"))
+      .href
+  ))
 })
 
 const item = (over: object = {}) => ({
@@ -58,6 +65,32 @@ test("recordLine can't be closed early by its own data", () => {
   const line = recordLine("review", { goal: "a --> b <!-- c" })
   expect(line.match(/-->/g)).toHaveLength(1)
   expect(parseReview([line])?.goal).toBe("a --> b <!-- c")
+})
+
+test("reviewerFor sends each PR to one reviewer or none", () => {
+  const pr = (head: string, fork = false, draft = false) => ({
+    draft,
+    base: { repo: { full_name: "o/r" } },
+    head: {
+      ref: head,
+      repo: fork ? { full_name: "x/r" } : { full_name: "o/r" },
+    },
+  })
+  expect(reviewerFor(pr("fix/typo"), false)).toBe("team")
+  expect(reviewerFor(pr("add-wallet", true), true)).toBe("listing")
+  expect(reviewerFor(pr("add-wallet", true, true), false)).toBe("skip")
+  for (const head of [
+    "dev",
+    "staging",
+    "intl/pending-dev",
+    "automated-update-1",
+  ])
+    expect(reviewerFor(pr(head), false)).toBe("skip")
+  expect(reviewerFor(pr("dev", true), false)).toBe("team")
+  expect(reviewerFor(pr("develop"), false)).toBe("team")
+  expect(
+    reviewerFor({ ...pr("dev"), head: { ref: "dev", repo: null } }, false)
+  ).toBe("team")
 })
 
 test("riskFloor takes the most sensitive changed path", () => {
