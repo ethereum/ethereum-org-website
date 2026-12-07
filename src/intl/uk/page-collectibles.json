@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "Два контриб'ютори спілкуються",
   "page-collectibles-contributor-progress-label": "Затребувано",
   "page-collectibles-current-year-title": "Поточний рік",
+  "page-collectibles-design-badge-alt": "Значок за дизайн та користувацьке тестування",
+  "page-collectibles-developer-badge-alt": "Значок розробника",
   "page-collectibles-get-started": "Почати",
   "page-collectibles-hero-description": "Доведіть, що ви працювали над ethereum.org, ончейн.",
   "page-collectibles-hero-header": "Колекційні предмети Ethereum.org",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "Значок за 10 000 слів",
   "page-collectibles-translations-250": "Значок за 250 слів",
   "page-collectibles-translations-50000": "Значок за 50 000 слів",
+  "page-collectibles-translations-badge-alt": "Значок за переклади",
   "page-collectibles-translations-badge-desc": "Будь-якою мовою.",
   "page-collectibles-translations-desc": "Ці значки відзначають минулі внески до Програми перекладів ethereum.org, яка згортається і більше не проводить онбординг нових перекладачів.",
-  "page-collectibles-translations-title": "Переклади"
+  "page-collectibles-translations-title": "Переклади",
+  "page-collectibles-writing-badge-alt": "Значок автора"
 }
