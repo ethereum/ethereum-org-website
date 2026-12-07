@@ -11,7 +11,9 @@ summaryPoints:
   - Your funds are safe today and there is nothing you need to do yet
 ---
 
-**Is Ethereum quantum-resistant? Not yet, but it has a plan and a deadline.** No quantum computer today can break Ethereum's cryptography, and your funds are safe. Ethereum is replacing the elliptic-curve cryptography it uses today with hash-based cryptography, and in December 2026 the Ethereum Foundation [set a goal](https://x.com/ethereumfndn/status/2128199550837948711) of reaching post-quantum security **before the end of 2027**. It is a goal, not a confirmed upgrade date.
+**Is Ethereum quantum-resistant? Not yet, but it has a plan and a deadline.** No quantum computer today can break Ethereum's cryptography, and your funds are safe.
+
+Ethereum is replacing the elliptic-curve cryptography it uses today with hash-based cryptography, and in December 2026 the Ethereum Foundation [set a goal](https://x.com/ethereumfndn/status/2128199550837948711) of reaching post-quantum security **before the end of 2027**. It is a goal, not a confirmed upgrade date.
 
 This page lays out the plan, the timeline as it stands today, what is vulnerable and why, and what you need to do.
 
