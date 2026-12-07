@@ -6,16 +6,26 @@ image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
-  - No quantum computer can break Ethereum today, but Ethereum is not yet quantum-resistant
-  - The Ethereum Foundation's target is post-quantum security before the end of 2027, replacing elliptic curves with hash-based cryptography
-  - Your funds are safe today and there is nothing you need to do yet
+  - Your ETH is safe. No quantum computer can break Ethereum today
+  - There is nothing you need to do now. When a step is needed, your wallet will guide you
+  - Ethereum is upgrading its cryptography early, with a goal of finishing before the end of 2027
 ---
 
-**Is Ethereum quantum-resistant? Not yet, but it has a plan and a deadline.** No quantum computer today can break Ethereum's cryptography, and your funds are safe.
+**Your ETH is safe, and you don't need to do anything.** No quantum computer today can break Ethereum's cryptography.
 
-Ethereum is replacing the elliptic-curve cryptography it uses today with hash-based cryptography, and in December 2026 the Ethereum Foundation [set a goal](https://x.com/ethereumfndn/status/2128199550837948711) of reaching post-quantum security **before the end of 2027**. It is a goal, not a confirmed upgrade date.
+**Is Ethereum quantum-resistant?** Not yet, and it doesn't need to be today. Ethereum is changing its locks early: it is swapping the elliptic-curve cryptography it uses now for hash-based cryptography, while there is time to do it carefully. The Ethereum Foundation's [goal](https://x.com/ethereumfndn/status/2128199550837948711) is to finish **before the end of 2027**. It is a goal, not a confirmed upgrade date.
 
-This page lays out the plan, the timeline as it stands today, what is vulnerable and why, and what you need to do.
+## What do you need to do? {#what-users-need-to-do}
+
+**Right now: nothing.** Keep using your wallet as you normally do.
+
+**Watch out for scams.** Ignore anyone asking you to "migrate" or "register" your wallet keys today. No such step exists yet, and when one does, it will come through your wallet software.
+
+**Later**: Once post-quantum signatures are widely supported on Ethereum (expected after frame transactions arrive with the Hegotá upgrade), you will want to move your account to them. Your wallet will guide you through it, and everything in the account is protected along with it.
+
+If your account has never sent a transaction (meaning your public key has not been exposed onchain), it has an additional layer of protection. But all accounts should eventually migrate.
+
+The rest of this page explains the plan in detail, for anyone who wants it.
 
 ## The plan {#the-plan}
 
@@ -30,7 +40,7 @@ The hash-based parts use a single hash function, Keccak-256, which Ethereum alre
 
 ### What is decided, and what is still open {#decided-and-open}
 
-The direction is settled. What remains is partly engineering and partly design choices that have not been made yet.
+The big decisions are made. A few design questions are still open, and none of them changes what you need to do today.
 
 **Decided**
 
@@ -45,7 +55,7 @@ The direction is settled. What remains is partly engineering and partly design c
 - The signature scheme for accounts. Proposals center on leanSPHINCS, but the choice is not final.
 - Whether the network can carry the larger signatures and proofs at full scale. Devnets are testing this now.
 - What else stays in Hegotá, to be decided on 17 December 2026.
-- How to handle dormant wallets, and getting every wallet, app, custodian, rollup and bridge to move its users across.
+- How to handle dormant wallets (accounts whose owners may not know they need to move), and getting every wallet, app, custodian, rollup and bridge to move its users across.
 
 Whatever is decided, every piece has to be formally verified and tested across independent client teams before it ships.
 
@@ -115,8 +125,10 @@ This is not an imminent threat. But cryptographic transitions take years, and Et
 
 Until late 2026, the plan targeted about 2029. Two things brought it forward:
 
-- **AI is speeding up every threat at once.** AI models already find bugs in production software faster than people can review them, and are starting to improve on decades-old algorithms. That does not mean AI will break the maths behind cryptography, but it makes it much harder to say when any break could arrive. The effort is now called **PQAI**: post-quantum and post-AI.
-- **New cryptography research landed in weeks, not years.** In late November 2026, Anthropic published research on structured lattices, the maths behind the lattice-based NIST standards. It does not break those schemes in practice today, and Ethereum's plan is built on hash-based cryptography instead. On 6 December 2026, the Ethereum Foundation [warned that the BN254 curve](https://blog.ethereum.org/2026/12/06/bn254-security-warning), used by some zero-knowledge applications, should be treated as insecure even against ordinary computers. Ethereum L1 and ETH in ordinary wallets are not affected.
+- **AI is making the future harder to predict.** AI models already find bugs in production software faster than people can review them, and are starting to improve on decades-old algorithms. That does not mean AI will break the maths behind cryptography, but it makes it much harder to say when any break could arrive. The effort is now called **PQAI**: post-quantum and post-AI.
+- **Recent research is a reminder to stay conservative.** In late November 2026, Anthropic published research on structured lattices, the maths behind the lattice-based NIST standards. It does not break those schemes in practice today, and Ethereum's plan is built on hash-based cryptography instead. On 6 December 2026, the Ethereum Foundation [warned that the BN254 curve](https://blog.ethereum.org/2026/12/06/bn254-security-warning), used by some zero-knowledge applications, should be treated as insecure even against ordinary computers. Ethereum L1 and ETH in ordinary wallets are not affected.
+
+Moving early is a precaution, not a reaction to an attack on Ethereum. No one has shown an attack that works against Ethereum itself.
 
 "Post-AI" is a resilience goal, not a guarantee. It means resting on as few cryptographic assumptions as possible and hardening the code that runs the network. It does not mean any system is safe from every future capability.
 
@@ -196,18 +208,6 @@ The Ethereum Foundation formed a dedicated Post-Quantum Security team in January
 - **Open-source implementations**: leanXMSS, leanVM, leanSpec (Python), leanSig (Rust), and leanMultisig are all available under the [leanEthereum GitHub organization](https://github.com/leanEthereum).
 - **2nd Annual PQ Research Retreat**: Held in October 2026 in Cambridge, UK. [Recordings are public](https://pq.ethereum.org/cambridge).
 - **NIST Alignment**: Ethereum's signature work follows the hash-based family that NIST standardized as SLH-DSA (FIPS 205).
-
-## What do users need to do? {#what-users-need-to-do}
-
-**Right now: nothing.** Your funds are safe. No quantum computer today can threaten Ethereum's cryptography.
-
-**Watch out for scams.** Ignore anyone asking you to "migrate" or "register" your wallet keys today. No such step exists yet, and when one does, it will come through your wallet software.
-
-**In the future**: Once post-quantum signature schemes are widely supported on Ethereum (expected after frame transactions arrive with the Hegotá upgrade), you will want to migrate your account to quantum-safe signatures. Wallet software will guide you through this transition.
-
-If your account has never sent a transaction (meaning your public key has not been exposed onchain), it has an additional layer of protection. But all accounts should eventually migrate.
-
-The question of how to handle dormant wallets (accounts whose owners may not be aware of the need to migrate) is an open governance topic. The Ethereum community has not yet reached consensus on this.
 
 ## Frequently asked questions {#faq}
 
