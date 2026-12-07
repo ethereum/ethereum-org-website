@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "Hai người đóng góp đang trò chuyện",
   "page-collectibles-contributor-progress-label": "Đã yêu cầu nhận",
   "page-collectibles-current-year-title": "Năm hiện tại",
+  "page-collectibles-design-badge-alt": "Huy hiệu thiết kế và thử nghiệm người dùng",
+  "page-collectibles-developer-badge-alt": "Huy hiệu nhà phát triển",
   "page-collectibles-get-started": "Bắt đầu",
   "page-collectibles-hero-description": "Chứng minh rằng bạn đã làm việc trên ethereum.org, trên chuỗi.",
   "page-collectibles-hero-header": "Vật phẩm sưu tầm Ethereum.org",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "Huy hiệu 10.000 từ",
   "page-collectibles-translations-250": "Huy hiệu 250 từ",
   "page-collectibles-translations-50000": "Huy hiệu 50.000 từ",
+  "page-collectibles-translations-badge-alt": "Huy hiệu dịch thuật",
   "page-collectibles-translations-badge-desc": "Sang bất kỳ ngôn ngữ nào.",
   "page-collectibles-translations-desc": "Những huy hiệu này công nhận các đóng góp trước đây cho Chương trình Dịch thuật ethereum.org, chương trình này đang dần khép lại và không còn tiếp nhận người dùng mới làm dịch giả.",
-  "page-collectibles-translations-title": "Bản dịch"
+  "page-collectibles-translations-title": "Bản dịch",
+  "page-collectibles-writing-badge-alt": "Huy hiệu người viết"
 }
