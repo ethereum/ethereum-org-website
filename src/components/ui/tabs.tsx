@@ -51,6 +51,13 @@ const Tabs = ({
     pending.current = null
   }, [value])
 
+  // Latest setter via ref so the hash listener mounts once; re-running it on
+  // value changes would snap a controlled Tabs back to the hashed tab.
+  const setValueRef = React.useRef(setValue)
+  React.useEffect(() => {
+    setValueRef.current = setValue
+  }, [setValue])
+
   React.useEffect(() => {
     const reveal = () => {
       const root = rootRef.current
@@ -61,13 +68,13 @@ const Tabs = ({
       const panelValue = panel.dataset.value
       if (panel.dataset.state === "inactive" && panelValue) {
         pending.current = target
-        setValue(panelValue)
+        setValueRef.current(panelValue)
       } else scrollToTarget(root, target)
     }
     reveal()
     window.addEventListener("hashchange", reveal)
     return () => window.removeEventListener("hashchange", reveal)
-  }, [setValue])
+  }, [])
 
   return (
     <TabsPrimitive.Root
