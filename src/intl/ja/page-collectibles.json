@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "チャットしている2人のコントリビューター",
   "page-collectibles-contributor-progress-label": "請求済み",
   "page-collectibles-current-year-title": "今年",
+  "page-collectibles-design-badge-alt": "デザインおよびユーザーテストバッジ",
+  "page-collectibles-developer-badge-alt": "開発者バッジ",
   "page-collectibles-get-started": "始める",
   "page-collectibles-hero-description": "ethereum.orgに貢献したことをオンチェーンで証明しましょう。",
   "page-collectibles-hero-header": "Ethereum.org コレクティブル",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "10,000ワードバッジ",
   "page-collectibles-translations-250": "250ワードバッジ",
   "page-collectibles-translations-50000": "50,000ワードバッジ",
+  "page-collectibles-translations-badge-alt": "翻訳バッジ",
   "page-collectibles-translations-badge-desc": "任意の言語へ。",
   "page-collectibles-translations-desc": "これらのバッジは、ethereum.org翻訳プログラムへの過去の貢献を称えるものです。このプログラムは縮小しており、新しい翻訳者のオンボーディングは行っていません。",
-  "page-collectibles-translations-title": "翻訳"
+  "page-collectibles-translations-title": "翻訳",
+  "page-collectibles-writing-badge-alt": "ライターバッジ"
 }

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/component-account.json",
-  "generatedAt": "2026-12-04T23:08:32.785Z",
-  "rootHash": "05afe808028d",
+  "generatedAt": "2026-12-07T10:31:47.333Z",
+  "rootHash": "b83b23194f32",
   "tree": {
-    "contentHash": "81781872d831",
-    "anchorHash": "50101be77084",
+    "contentHash": "13f7813e7346",
+    "anchorHash": "f4d41ff5537b",
     "children": {
       "account-continue-title": {
         "contentHash": "f2fe3e7a3a87",
@@ -41,6 +41,10 @@
       },
       "account-error": {
         "contentHash": "3ccd9d6586ef",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-error-busy": {
+        "contentHash": "8ec61e616d7e",
         "anchorHash": "e3b0c44298fc"
       },
       "account-passkey-default-name": {
@@ -245,6 +249,7 @@
       "account-wallet-statement",
       "account-wallet-taken",
       "account-error",
+      "account-error-busy",
       "account-passkey-default-name",
       "account-methods-title",
       "account-methods-hint",
@@ -284,5 +289,5 @@
       "account-name-edit"
     ]
   },
-  "sourceCommitSha": "af96cce8c19e7d6b82291cae9a0d9a10da37b356"
+  "sourceCommitSha": "8aa90e6816f71e8f865968607e1e9696832ff1ae"
 }
