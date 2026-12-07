@@ -5,71 +5,39 @@ import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@/lib/utils/cn"
 
-const hashTarget = () => {
-  try {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    return id ? document.getElementById(id) : null
-  } catch {
-    return null
-  }
-}
-
-/** Keeps the tab list in view when the target fits below it, else scrolls to the target */
-const scrollToTarget = (root: HTMLElement, target: HTMLElement) => {
-  const margin = parseFloat(getComputedStyle(root).scrollMarginTop) || 0
-  const fits =
-    target.getBoundingClientRect().bottom - root.getBoundingClientRect().top <=
-    window.innerHeight - margin
-  ;(fits ? root : target).scrollIntoView({ block: "start" })
-}
-
-// Inactive panels are display:none, so the browser can't scroll to a hash
-// target inside one; open its tab first.
+// Inactive panels are display:none, so a URL hash inside one can't scroll;
+// open its tab, then scroll once it renders.
 const Tabs = ({
-  value: valueProp,
   defaultValue,
   onValueChange,
-  className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>) => {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const pending = React.useRef<HTMLElement | null>(null)
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
-  const value = valueProp ?? uncontrolled
-
-  const setValue = React.useCallback(
-    (next: string) => {
-      if (valueProp === undefined) setUncontrolled(next)
-      onValueChange?.(next)
-    },
-    [valueProp, onValueChange]
-  )
+  const [value, setValue] = React.useState(defaultValue)
 
   React.useEffect(() => {
-    const root = rootRef.current
-    if (root && pending.current) scrollToTarget(root, pending.current)
+    pending.current?.scrollIntoView()
     pending.current = null
   }, [value])
 
-  // Latest setter via ref so the hash listener mounts once; re-running it on
-  // value changes would snap a controlled Tabs back to the hashed tab.
-  const setValueRef = React.useRef(setValue)
-  React.useEffect(() => {
-    setValueRef.current = setValue
-  }, [setValue])
-
   React.useEffect(() => {
     const reveal = () => {
-      const root = rootRef.current
-      const target = hashTarget()
-      if (!root || !target) return
-      const panel = target.closest<HTMLElement>('[role="tabpanel"]')
-      if (!panel || panel.closest('[data-slot="tabs"]') !== root) return
-      const panelValue = panel.dataset.value
-      if (panel.dataset.state === "inactive" && panelValue) {
-        pending.current = target
-        setValueRef.current(panelValue)
-      } else scrollToTarget(root, target)
+      let target: HTMLElement | null = null
+      try {
+        target = document.getElementById(
+          decodeURIComponent(window.location.hash.slice(1))
+        )
+      } catch {
+        return
+      }
+      const panel = target?.closest<HTMLElement>(
+        '[role="tabpanel"][data-state="inactive"]'
+      )
+      if (!target || !panel?.dataset.value) return
+      if (!rootRef.current?.contains(panel)) return
+      pending.current = target
+      setValue(panel.dataset.value)
     }
     reveal()
     window.addEventListener("hashchange", reveal)
@@ -79,10 +47,11 @@ const Tabs = ({
   return (
     <TabsPrimitive.Root
       ref={rootRef}
-      data-slot="tabs"
       value={value}
-      onValueChange={setValue}
-      className={cn("scroll-mt-32", className)}
+      onValueChange={(next) => {
+        setValue(next)
+        onValueChange?.(next)
+      }}
       {...props}
     />
   )
