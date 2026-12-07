@@ -2,22 +2,7 @@
   "page-upgrades-merge-infographic-el": "حالة إيثيريوم: المعاملات، التطبيقات، العقود، الأرصدة",
   "page-upgrades-merge-infographic-alt-text": "رسم توضيحي يوضح كيف تندمج سلسلة المنارة في طبقة التنفيذ الخاصة بإيثيريوم أثناء الانتقال من إثبات العمل (⁦PoW⁩) إلى إثبات الحصة (⁦PoS⁩).",
   "page-upgrades-beacon-date": "تم الإطلاق!",
-  "page-upgrades-merge-date": "سبتمبر 2022",
-  "page-upgrades-shards-date": "⁦~2023⁩",
-  "page-upgrades-pbs": "ليس وشيكاً - متوقع في ⁦2024/25⁩",
-  "page-upgrades-post-merge-banner-tutorial-ood": "هذا البرنامج التعليمي قديم بعد الدمج وقد لا يعمل. يرجى تقديم طلب سحب (⁦PR⁩) إذا كنت ترغب في المساهمة.",
   "page-upgrades-upgrades-guide": "دليل ترقيات إيثيريوم",
   "page-upgrades-upgrades-docking": "الدمج",
-  "page-upgrades-shard-title": "التقسيم إلى شظايا",
-  "page-upgrades-upgrades-beacon-chain": "سلسلة المنارة",
-  "consensus-beaconscan-title": "beaconscan",
-  "consensus-beaconscan-in-title": "beaconcha.in",
-  "consensus-beaconcha-in-desc": "مستكشف سلسلة المنارة مفتوح المصدر",
-  "consensus-beaconscan-desc": "مستكشف سلسلة المنارة - ⁦Etherscan⁩ لطبقة الإجماع",
-  "consensus-become-staker": "كن مُخزّناً",
-  "consensus-become-staker-desc": "التخزين متاح الآن! إذا كنت ترغب في تخزين ⁦ETH⁩ الخاص بك للمساعدة في تأمين الشبكة، تأكد من إدراكك للمخاطر.",
-  "consensus-explore": "استكشف البيانات",
-  "consensus-run-beacon-chain": "تشغيل عميل إجماع",
-  "consensus-run-beacon-chain-desc": "تحتاج إيثيريوم إلى تشغيل أكبر عدد ممكن من العملاء. ساعد في هذه المنفعة العامة لإيثيريوم!",
-  "read-more": "اقرأ المزيد"
+  "page-upgrades-upgrades-beacon-chain": "سلسلة المنارة"
 }

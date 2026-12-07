@@ -53,7 +53,7 @@ Percabangan hanya parameter blob dapat diatur oleh klien, mirip dengan konfigura
 
 Ketika blob pertama kali ditambahkan ke jaringan dalam pembaruan Dencun, targetnya adalah 3. Itu ditingkatkan menjadi 6 di Pectra dan, setelah Fusaka, itu sekarang dapat ditingkatkan pada tingkat yang berkelanjutan secara independen dari pembaruan jaringan utama ini.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Grafik yang menunjukkan rata-rata jumlah blob per blok dan peningkatan target seiring dengan pembaruan](./average-blob-count-per-block.webp)
 
 Sumber grafik: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

@@ -15,6 +15,8 @@ Das Glamsterdam-Upgrade ist nur ein einzelner Schritt in den langfristigen Entwi
 
 [Ethereums](/) bevorstehendes Glamsterdam-Upgrade soll den Weg für die nächste Generation der Skalierung ebnen. Glamsterdam ist nach der Kombination aus „Amsterdam“ (Upgrade der Ausführungsschicht, benannt nach einem früheren Devconnect-Standort) und „Gloas“ (Upgrade der Konsensschicht, benannt nach einem Stern) benannt.
 
+Glamsterdam ist seit dem 6. Oktober 2026 auf dem Sepolia-Testnetz live. Die [Ankündigung der Ethereum Foundation](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) bestätigt die Hoodi-Aktivierung für den **15. Dezember 2026 um 19:12:24 UTC** (Epoche 143.616). Das Block-Gaslimit von Hoodi soll in derselben Epoche auf 200 Millionen steigen und damit Sepolia entsprechen. **Die Mainnet-Aktivierung ist noch nicht geplant.** Verfolge die [Glamsterdam-Zeitachse auf Forkcast](https://forkcast.org/upgrade/glamsterdam) für den Fortschritt.
+
 Aufbauend auf den Fortschritten des [Fusaka](/roadmap/fusaka/)-Upgrades konzentriert sich Glamsterdam auf die Skalierung von Layer 1 (L1), indem es die Art und Weise neu organisiert, wie das Netzwerk Transaktionen verarbeitet und seine wachsende Datenbank verwaltet. Dabei wird grundlegend aktualisiert, wie Ethereum Blöcke erstellt und verifiziert.
 
 Während sich Fusaka auf grundlegende Verfeinerungen konzentrierte, treibt Glamsterdam die Ziele „Scale L1“ und „Scale Blobs“ voran, indem es die Aufgabentrennung zwischen verschiedenen Netzwerkteilnehmern verankert und effizientere Methoden zur Datenverarbeitung einführt, um den [Zustand](/glossary/#state) auf eine Parallelisierung mit hohem Transaktionsdurchsatz vorzubereiten.
@@ -28,9 +30,7 @@ Diese Verbesserungen stellen sicher, dass Ethereum schnell, erschwinglich und de
 <Alert variant="info">
 <AlertContent>
 <AlertDescription>
-Hinweis: Dieser Artikel hebt eine Auswahl von Ethereum-Verbesserungsvorschlägen (EIPs) hervor, die für die Aufnahme in Glamsterdam vorgesehen sind. Weitere geplante Vorschläge, die in Devnets getestet werden, umfassen EIP-7688, EIP-7778, EIP-7843, EIP-7976, EIP-7981, EIP-8024, eth/72 (EIP-8070), EIP-8136, snap/2 (EIP-8189), EIP-8246 und EIP-8282. Der Umfang ist eingefroren, kann sich aber vor dem Mainnet noch ändern, da der Meta-EIP weiterhin ein Entwurf ist. Die neuesten Status-Updates findest du unter [Glamsterdam-Upgrade auf Forkcast](https://forkcast.org/upgrade/glamsterdam).
-
-Wenn du einen EIP hinzufügen möchtest, der für Glamsterdam in Betracht gezogen wird, aber noch nicht auf dieser Seite steht, [erfahre hier, wie du zu ethereum.org beitragen kannst](/contributing/).
+Diese Seite behandelt ausgewählte Glamsterdam-Änderungen, einschließlich der geplanten [Erhöhung der maximalen Vertragsgröße (EIP-7954)](https://eips.ethereum.org/EIPS/eip-7954). Die vollständige Liste der geplanten Änderungen und unterstützenden Vorschläge findest du im [Glamsterdam-Meta-EIP](https://eips.ethereum.org/EIPS/eip-7773) und im [EIP-Tracker von Forkcast](https://forkcast.org/upgrade/glamsterdam).
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -112,20 +112,18 @@ Da das Ethereum-Netzwerk schneller wächst, ist es wichtig sicherzustellen, dass
 <EipTag upgrade="glamsterdam" id={8037} />
 
 - Stellt sicher, dass die Gebühren für die Erstellung neuer Konten oder Smart Contracts die langfristige Belastung, die sie für die Ethereum-Datenbank darstellen, genau widerspiegeln
-- Legt feste **Kosten pro Zustands-Byte (CPSB)** fest, die auf eine sichere und vorhersehbare Wachstumsrate von 120 GiB/Jahr abzielen, um sicherzustellen, dass Standard-Hardware das Netzwerk weiterhin betreiben kann
-- Trennt die Abrechnung für diese spezifischen Gebühren in ein neues Reservoir, wodurch alte Transaktionslimits aufgehoben werden und Entwickler größere, komplexere Anwendungen bereitstellen können
+- Legt feste **Kosten pro Zustands-Byte (CPSB)** fest, basierend auf einem Modell, das auf 120 GiB Zustandswachstum pro Jahr bei einem Block-Gaslimit von 150 Millionen und erwarteter Nutzung abzielt
+- Misst die Zustandserstellung getrennt von der Ausführung innerhalb eines einzigen Transaktions-Gaslimits
 
 Das Hinzufügen neuer Konten, Token und [Smart Contracts](/glossary/#smart-contract) erzeugt permanente Daten (bekannt als „Zustand“), die jeder Computer, der das Netzwerk betreibt, auf unbestimmte Zeit speichern muss. Die aktuellen Gebühren für das Hinzufügen oder Lesen dieser Daten sind inkonsistent und spiegeln nicht unbedingt die tatsächliche, langfristige Speicherbelastung wider, die sie für die Hardware des Netzwerks darstellen.
 
 Einige Aktionen, die auf Ethereum Zustand erzeugen, wie das Erstellen neuer Konten oder die Bereitstellung großer Smart Contracts, waren im Vergleich zu dem permanenten Speicherplatz, den sie auf den Knoten des Netzwerks einnehmen, relativ kostengünstig. Beispielsweise ist die Bereitstellung von Verträgen pro Byte deutlich günstiger als das Erstellen von Speicher-Slots.
 
-Ohne Anpassung würde das Zustandswachstum von Ethereum unhaltbar werden, wenn das Netzwerk in Richtung der durch Glamsterdam ermöglichten Untergrenze von 200 Millionen Gaslimit skaliert (wobei Entwickler derzeit mit einem Referenz-Block-Gaslimit von 150 Millionen testen, um eine genaue Zustandsbepreisung abzuleiten).
+Da Ethereum das Block-Gaslimit erhöht, könnte eine zu günstig bepreiste Zustandserstellung dazu führen, dass die Datenbank schneller wächst, als Knotenbetreiber mithalten können.
 
-Die **Erhöhung der Gaskosten für die Zustandserstellung (oder EIP-8037)** harmonisiert die Kosten, indem sie an die tatsächliche Größe der erstellten Daten gebunden werden. Die Gebühren werden so aktualisiert, dass sie proportional zur Menge der permanenten Daten sind, die eine Operation erstellt oder auf die sie zugreift.
+Die **Erhöhung der Gaskosten für die Zustandserstellung (EIP-8037)** sorgt dafür, dass die Kosten für die Erstellung permanenter Daten genauer widerspiegeln, wie viele Daten eine Operation hinzufügt. Das modellierte Wachstumsziel ist keine Speicherobergrenze oder eine Vorhersage für jedes Gaslimit. Das für Hoodi angekündigte Limit von 200 Millionen ist eine Testnetz-Einstellung, kein Mainnet-Minimum. Nach der Überprüfung, wie sich die Neupreisung auf bestehende Verträge auswirkt, entschieden die Core-Entwickler, fortzufahren, ohne die Protokollregeln zu ändern.
 
-EIP-8037 führt außerdem ein Reservoir-Modell ein, um diese Kosten vorhersehbarer zu verwalten; Zustands-Gasgebühren werden zuerst aus dem `state_gas_reservoir` bezogen, und der Opcode `GAS` gibt nur `gas_left` zurück, was verhindert, dass Ausführungs-Frames das verfügbare Gas falsch berechnen. Um dies zu unterstützen, erhalten wesentliche Hintergrundaufgaben eine zusätzliche Treibstoffzuteilung, die direkt in diese dedizierte Reserve fließt. Dies stellt sicher, dass kritische Netzwerkoperationen nicht einfach deshalb fehlschlagen, weil die Speicherung permanenter Daten mehr Ressourcen erfordert.
-
-Vor EIP-8037 teilten sich sowohl die Rechenarbeit (die aktive Verarbeitung) als auch die permanente Datenspeicherung (das Speichern des Smart Contracts in der Datenbank des Netzwerks) dasselbe Gaslimit. Das Reservoir-Modell teilt die Abrechnung auf: das Gaslimit für die eigentliche Rechenarbeit der Transaktion (Verarbeitung) und für die langfristige Datenspeicherung (Zustands-Gas). Die Trennung der beiden hilft zu verhindern, dass die schiere Größe der Daten einer Anwendung das Gaslimit ausschöpft; solange Entwickler genügend Mittel bereitstellen, um das Reservoir für die Datenspeicherung zu füllen, können sie viel größere und komplexere Smart Contracts bereitstellen.
+Eine Transaktion hat weiterhin ein Gaslimit. EIP-8037 berechnet Ausführung und neuen Zustand separat: Die Zustandserstellung greift zuerst auf einen reservierten Teil des Gases der Transaktion zu, während die Ausführung ihre eigene Obergrenze hat. Die Erhöhung der maximalen Vertragsgröße stammt aus [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954), nicht aus der Gasreserve.
 
 Die genauere und vorhersehbarere Bepreisung der Datenspeicherung wird Ethereum helfen, seine Geschwindigkeit und Kapazität sicher zu erhöhen, ohne die Datenbank aufzublähen. Diese Nachhaltigkeit wird es Knotenbetreibern ermöglichen, auch in den kommenden Jahren (relativ) erschwingliche Hardware zu verwenden, wodurch Home-Staking zugänglich bleibt, um die Dezentralisierung des Netzwerks aufrechtzuerhalten.
 
@@ -195,20 +193,19 @@ Da sich Stake schneller in das Netzwerk hinein und aus ihm heraus bewegen kann, 
 
 Das Glamsterdam-Upgrade von Ethereum zielt darauf ab, die Benutzererfahrung zu verbessern, die Auffindbarkeit von Daten zu erhöhen und steigende Nachrichtengrößen zu bewältigen, um Synchronisierungsfehler zu vermeiden. Dies macht es einfacher zu verfolgen, was Onchain passiert, und verhindert gleichzeitig technische Probleme, während das Netzwerk skaliert.
 
-### Reduzierung der intrinsischen Transaktionsgaskosten {#reduce-intrinsic-transaction-gas-costs}
+### Ressourcenbasiertes intrinsisches Transaktionsgas {#reduce-intrinsic-transaction-gas-costs}
 
 <EipTag upgrade="glamsterdam" id={2780} />
 
-- Senkt die Grundgebühr für Transaktionen und reduziert die Gesamtkosten einer einfachen nativen ETH-Zahlung
-- Macht kleinere Transfers erschwinglicher und stärkt Ethereums Nutzbarkeit als alltägliches Tauschmittel
+- Teilt die pauschalen Grundkosten jeder Transaktion in separate Gebühren für die Arbeit auf, die die Transaktion tatsächlich verursacht
+- Belässt einen Standard-ETH-Transfer zwischen bestehenden Konten bei 21.000 Gas
+- Lässt einen Transfer, der ein neues Konto erstellt, für dieses Konto bezahlen, was seine Kosten auf etwa 204.600 Gas erhöht
 
-Alle Ethereum-Transaktionen haben heute eine pauschale Basis-Gasgebühr, unabhängig davon, wie einfach oder komplex ihre Verarbeitung ist. Die **Reduzierung des intrinsischen Transaktionsgases (oder EIP-2780)** schlägt vor, diese Grundgebühr zu senken, um einen Standard-ETH-Transfer zwischen bestehenden Konten um bis zu **71 % günstiger** zu machen.
+Heute zahlt jede Ethereum-Transaktion die gleichen pauschalen Grundkosten von 21.000 Gas, unabhängig davon, ob es sich um eine einfache Zahlung handelt oder ein neues Konto erstellt wird, das jeder Knoten für immer speichern muss. **Ressourcenbasiertes intrinsisches Transaktionsgas (oder EIP-2780)** teilt diese Pauschalkosten in ihre Bestandteile auf: die Überprüfung der Signatur des Absenders und die Aktualisierung seines Kontos, das Berühren des Empfängers und das Schreiben des neuen Guthabens des Empfängers. Für einen ETH-Transfer auf ein bestehendes Konto summieren sich diese weiterhin auf 21.000 Gas, sodass alltägliche Zahlungen genauso viel kosten wie zuvor.
 
-Die Reduzierung des intrinsischen Transaktionsgases funktioniert, indem die Transaktionsgebühr so aufgeschlüsselt wird, dass sie nur die grundlegende, wesentliche Arbeit widerspiegelt, die die Computer, die das Netzwerk betreiben, tatsächlich ausführen, wie das Verifizieren einer digitalen Signatur und das Aktualisieren eines Saldos. Da eine einfache ETH-Zahlung keinen komplexen Code ausführt oder zusätzliche Daten enthält, würde dieser Vorschlag ihre Gebühr reduzieren, um ihrem geringen Ressourcenbedarf zu entsprechen.
+Der Unterschied liegt bei Transfers, die ein neues Konto erstellen. Das Senden von ETH an eine Adresse, die noch nie etwas gehalten hat, fügt dem Zustand von Ethereum einen permanenten neuen Datensatz hinzu. Unter EIP-2780 zahlt dieser Transfer auch die durch EIP-8037 festgelegte [Gebühr für die Zustandserstellung](#state-creation-gas-cost-increase), derzeit 183.600 Gas, was insgesamt etwa 204.600 Gas ergibt, also ungefähr das Zehnfache eines Standard-Transfers. Die Gebühr richtet sich nach den Kosten pro Zustands-Byte von EIP-8037, sodass sie sich ändern kann, wenn dieser Preis aktualisiert wird.
 
-Der Vorschlag führt eine Ausnahme für die Erstellung brandneuer Konten ein, um zu verhindern, dass niedrigere Gebühren den Zustand des Netzwerks überlasten. Wenn ein Transfer ETH an eine leere, nicht existierende Adresse sendet, muss das Netzwerk einen permanenten neuen Datensatz dafür erstellen. Für diese Kontoerstellung wird ein Gasaufschlag hinzugefügt, um die langfristige Speicherbelastung zu decken.
-
-Zusammen zielt EIP-2780 darauf ab, alltägliche Transfers zwischen bestehenden Konten erschwinglicher zu machen und gleichzeitig sicherzustellen, dass das Netzwerk weiterhin vor Datenbankaufblähung geschützt ist, indem das tatsächliche Zustandswachstum genau bepreist wird.
+**Was das für Wallets und Apps bedeutet**: Die Gebühr für ein neues Konto wird angewendet, nachdem eine Transaktion akzeptiert wurde, und nicht bei der Prüfung, die entscheidet, ob sie gültig ist. Ein Transfer an eine neue Adresse, der mit zu wenig Gas gesendet wird, wird dennoch in einen Block aufgenommen, aber es werden keine ETH bewegt und der Absender verliert die Gebühr. Wallets, Börsen und Apps, die ein festes Gaslimit wie 21.000 verwenden oder davon ausgehen, dass ein geminter Transfer immer erfolgreich war, müssen stattdessen das Gas für jeden Transfer schätzen.
 
 **Ressourcen**: [Technische Spezifikation zu EIP-2780](https://eips.ethereum.org/EIPS/eip-2780)
 
@@ -284,7 +281,7 @@ Um die Synchronisierung mit dem Ethereum-Netzwerk nach dem Upgrade aufrechtzuerh
 
 ### Was muss ich als Staker für das Glamsterdam-Upgrade tun? {#as-a-staker-what-do-i-need-to-do-for-the-glamsterdam-upgrade}
 
-Wie bei jedem Netzwerk-Upgrade solltest du sicherstellen, dass du deine Clients auf die neuesten Versionen aktualisierst, die mit Glamsterdam-Unterstützung gekennzeichnet sind. Verfolge die Updates in der Mailingliste und den [Protokollankündigungen auf dem EF-Blog](https://blog.ethereum.org/category/protocol), um über Releases informiert zu werden.
+Wenn du auf Hoodi stakst, aktualisiere sowohl deine Ausführungs- als auch deine Konsens-Clients vor der Aktivierung. Verwende die [Hoodi-kompatiblen Versionen und den Leitfaden für Betreiber](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases). Diese Testnetz-Ankündigung erfordert keine Maßnahmen von Mainnet-Stakern. Verfolge die [Protokoll-Ankündigungen auf dem EF-Blog](https://blog.ethereum.org/category/protocol) für die separate Mainnet-Ankündigung.
 
 Um dein Setup zu validieren, bevor Glamsterdam im Mainnet aktiviert wird, kannst du einen Validator in Testnetzen ausführen. Testnetz-Forks werden ebenfalls in der Mailingliste und im Blog angekündigt.
 
@@ -294,22 +291,24 @@ Das Hauptmerkmal ist ePBS (EIP-7732), das die schwere Aufgabe der Validierung vo
 
 ### Wird Glamsterdam die Gebühren auf Ethereum (Layer 1) senken? {#will-glamsterdam-lower-fees-on-ethereum-layer-1}
 
-Ja, Glamsterdam wird höchstwahrscheinlich die Gebühren für alltägliche Benutzer senken! Die Reduzierung des intrinsischen Transaktionsgases (oder EIP-2780) senkt die Grundgebühr für das Senden von ETH, wodurch die Nutzung von ETH für alltägliche Zahlungen viel günstiger wird.
+Nicht direkt. Unter [ressourcenbasiertem intrinsischem Transaktionsgas (EIP-2780)](#reduce-intrinsic-transaction-gas-costs) kostet ein Standard-ETH-Transfer zwischen bestehenden Konten weiterhin 21.000 Gas. Aktionen, die einen neuen Zustand erstellen, wie das Senden von ETH an eine brandneue Adresse, werden teurer, da sie nun für die permanenten Daten bezahlen, die sie hinzufügen.
 
-Darüber hinaus führt Glamsterdam für die langfristige Nachhaltigkeit Block-Level Access Lists (BALs) ein. Dies ermöglicht eine parallele Verarbeitung und bereitet L1 darauf vor, in Zukunft höhere Gesamt-Gaslimits sicher zu handhaben, was wahrscheinlich die Gaskosten pro Transaktion senken wird, wenn die Kapazität wächst.
+Langfristig führt Glamsterdam Block-Level Access Lists (BALs) ein. Dies ermöglicht eine parallele Verarbeitung und bereitet die L1 darauf vor, in Zukunft höhere allgemeine Gaslimits sicher zu handhaben, was bei wachsender Kapazität wahrscheinlich die Gaskosten pro Transaktion senken wird.
 
 ### Wird es nach Glamsterdam Änderungen an meinen bestehenden Smart Contracts geben? {#will-my-smart-contracts-change}
 
-Bestehende Verträge werden nach Glamsterdam weiterhin normal funktionieren. Entwickler werden wahrscheinlich mehrere neue Tools erhalten und sollten ihren Gasverbrauch überprüfen:
+Glamsterdam ändert die Gaskosten für einige Operationen. Verträge und Tools, die sich auf feste Gaszuschüsse, fest codierte Limits oder Annahmen über verbleibendes Gas verlassen, benötigen möglicherweise Änderungen. Teste kritische Pfade und die Gasschätzung auf Sepolia oder auf Hoodi nach der Aktivierung. Der [Leitfaden zu den Auswirkungen der Glamsterdam-Neupreisung](https://blog.ethereum.org/2026/08/24/glamsterdam-repricing-testing#impact) erklärt, was zu überprüfen ist.
 
-- Die Erhöhung der maximalen Vertragsgröße (oder EIP-7954) ermöglicht es Entwicklern, größere Anwendungen bereitzustellen, indem das Limit für die maximale Vertragsgröße von etwa 24 KiB auf 64 KiB angehoben wird.
+Das Upgrade enthält auch Änderungen für Vertragsentwickler:
+
+- [EIP-7954](https://eips.ethereum.org/EIPS/eip-7954) erhöht die maximale bereitgestellte Vertrags-Codegröße von 24 KiB auf 64 KiB.
 - Die deterministische Factory-Vorabbereitstellung (oder EIP-7997) führt einen universellen, integrierten Factory-Vertrag ein. Er ermöglicht es Entwicklern, ihre Anwendungen und Smart-Contract-Wallets an genau derselben Adresse über alle teilnehmenden EVM-Chains hinweg bereitzustellen.
 - Wenn deine App auf komplexes Tracing angewiesen ist, um ETH-Transfers zu finden, wird dir die Tatsache, dass ETH-Transfers und -Burns ein Log ausgeben (oder EIP-7708), ermöglichen, für eine einfachere und zuverlässigere Abrechnung auf die Verwendung von Logs umzusteigen.
 - Die Erhöhung der Gaskosten für die Zustandserstellung (oder EIP-8037) und die Aktualisierung der Gaskosten für den Zustandszugriff (oder EIP-8038) führen neue Nachhaltigkeitsmodelle ein, die bestimmte Kosten für die Vertragsbereitstellung ändern werden, da die Erstellung neuer Konten oder permanenten Speichers eine neue standardisierte feste Gebühr basierend auf der Größe der erstellten Daten haben wird.
 
 ### Wie wird sich Glamsterdam auf die Speicher- und Hardwareanforderungen von Knoten auswirken? {#how-will-glamsterdam-affect-node-storage-and-hardware-requirements}
 
-Mehrere EIPs, die für Glamsterdam in Betracht gezogen werden, befassen sich mit dem Leistungseinbruch durch das Zustandswachstum:
+Die geplanten Glamsterdam-Änderungen adressieren das Zustandswachstum und erleichtern es Knoten, größere Blöcke zu verarbeiten:
 
-- Die Erhöhung der Gaskosten für die Zustandserstellung (oder EIP-8037) führt ein Festkosten-Framework (CPSB) ein, um eine Wachstumsrate der Zustandsdatenbank von 120 GiB/Jahr anzustreben, wodurch sichergestellt wird, dass Standard-Hardware das Netzwerk weiterhin effizient betreiben kann.
+- [EIP-8037](#state-creation-gas-cost-increase) erhöht die Kosten für das Hinzufügen permanenter Daten. Die Bepreisung basiert auf einem Modell von 120 GiB Zustandswachstum pro Jahr bei einem Block-Gaslimit von 150 Millionen und erwarteter Nutzung; das tatsächliche Wachstum hängt vom Gaslimit und der Netzwerkaktivität ab.
 - Die partiellen Block-Transaktionsbeleg-Listen von eth/70 (oder EIP-7975) ermöglichen es Knoten, paginierte Block-Transaktionsbelege anzufordern, was datenintensive Block-Transaktionsbeleg-Listen in kleinere Blöcke aufteilt, um Abstürze und Synchronisierungsprobleme zu verhindern, während Ethereum skaliert.

@@ -1,5 +1,49 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Ethash`, `Casper FFG` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `Дерево Меркла — Патриции` dash vs glossary.json hyphen; `Утверждение` vs glossary.json `assert`.
+
+## PR #20071 (intl/pending-dev, run 47223568657) -- 2026-12-03 -- Score 7.5/10 (pre-fix)
+Scope: adding-wallets, data-and-analytics, `page-wallets-find-wallet.json` (1 key), `learn-quizzes.json` (2 keys), diffed against dev. First run with the paragraph restore (#20064).
+
+**Fixed (critical):** the restore did not hold on `adding-wallets`: about 20 paragraphs whose English was unchanged drifted from dev (`Поддерживается активной командой` -> `Разрабатывается`, `(PR (запросы на включение изменений))` and `(dapp)` expansions, `(l2)` -> `(L2)` case flips, `Ориентация на Эфириум`, nice-to-haves rephrased). File rebuilt from dev with only the fee-market bullet, `Настройка комиссий за газ` bullet and the new Walletbeat paragraph applied. `учетной записи` -> glossary `аккаунта`; `Мейннет` in the fee-market key and bullet -> `основной сети`.
+
+**Open (warnings):** `data-and-analytics` heading-count en=14 tr=12 is pre-existing on dev.
+
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.0/10 (pre-fix)
+Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
+
+**Fixed (critical):** whole-section re-translations restored to dev wording where English was unchanged (#104/#130/#126): `7702` security section (`внешним аккаунтом`, `Open Zeppelin`, `переменную временного хранилища`, `снижения`, `цепях EVM` all regressed; only the new guide link and the `EIP-7702` renames kept), `glamsterdam` (`Масштабирование Blobs` back to `блобов`, `фундаментальных`, bullet capitalization, `Он позволяет`), `building-on-ethereum-in-2026` (about 30 stylistic swaps and `Хегота` -> Latin `Hegotá`; rebuilt from dev with only the Hoodi paragraph new). `web3`: `metaTitle` was English (`What is web3 ...`); `Web3` left Latin on dev and in four PR lines, `Веб3`/`Веб1`/`Веб2` per ETHGlossary applied in all body lines; `Твиттер`/`Дискорд` kept (ru glossary; the PR reverted them to Latin); `ДАО` -> `DAO` (glossary); `(l2)` dropped where English has the bare long form; `уровня 1 (l1)`/`(L1)` -> bare `L1` where English is bare (#112). New text fixes: `фиксированные стипендии газа` (gas stipend) -> `фиксированный запас газа (gas stipend)`.
+
+**Open (warnings):** `7702` `title` still `Пектра 7702` (English is `Pectra EIP-7702`); heading-count en=10 tr=8 on `7702` is pre-existing on dev (Abstract and Best practices headings absent; needs a pipeline re-run); `Мейннет` vs `основная сеть` mix.
+
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 8.8/10
+Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
+
+**Fixed (critical):** `zero-knowledge-proofs` heading anchors had been rotated by one from `{#types-of-zero-knowledge-proofs}` on (pre-existing on dev, verify-structure heading-count en=20 tr=19): the `### Types of zero-knowledge proofs` heading was missing; restored it and re-aligned all 8 following ids. `Корректность` -> `Надежность` for soundness (the same file says `надежности` at the SNARK bullet). Diagram `web-eras-answer-data-web1` dative `владельцу сайта` -> `владелец сайта` (answer to "Хранит ваши данные", matches web2/web3 nominatives); vending caption `им не нужно управлять` -> `никому не нужно им управлять`.
+
+**Open (warnings):** `page-courses-path-exam-line` wraps the English `{count}` in an ICU plural (valid, not in this PR's diff).
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 9.1/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): double-backtick headings ``` ``Timer`` ``` / ``` ``Greeter`` ``` back to single backticks (English has one; same artifact in hi, mr, ta); breadcrumb `Wagmi` back to the English `WAGMI`. Open: heading `Обзор файлов` became `Пошаговый разбор файлов`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
+Scope: 57 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, none left English, ICU valid). Sweeps clean (one U+FF08 in `developers/docs/storage` is outside the PR diff). Alts, Latin brand names, `реквизиты для вывода`, `сигнальная цепочка`, `уровень 2 (L2)` all correct on changed lines.
+
+**Fixed (1 critical):** `prediction-markets/index.md` frontmatter `description` was inserted in English by frontmatter propagation; translated.
+
+**Open (warnings):** unchanged lines still carry `(l2)`/`(l1)` lowercase (`how-to-use-a-bridge`, `web3`, `energy-consumption`); `gasless-token` fails `verify-structure` heading-count (en=0) on an alt-only diff, a checker quirk on a file with many fences.
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.5/10
 Scope: 15 markdown files (statelessness/privacy/merge/verkle, nodes-and-clients x3, frameworks, glossary, supply, transactions, data-structures x3, ethash), changed lines only; no JSON. Sweeps clean. 10 diffs read.
 

@@ -53,7 +53,7 @@ authors: ["Nixo", "Маріо Гавел"]
 
 Коли блоби були вперше додані до мережі під час оновлення Денкун, цільовим показником було 3. У Пектра цей показник було збільшено до 6, а після Фусака його можна буде збільшувати стабільними темпами незалежно від цих великих оновлень мережі.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Графік, що показує середню кількість блобів на блок та збільшення цільових показників з оновленнями](./average-blob-count-per-block.webp)
 
 Джерело графіка: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

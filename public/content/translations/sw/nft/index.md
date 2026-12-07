@@ -69,7 +69,7 @@ Au fikiria tiketi ya tukio la michezo. Kama vile **mratibu wa tukio anavyoweza k
 
 Kwenye ethereum.org, **NFT zinatumika kuonyesha kwamba watu wamechangia kwa maana** kwenye hazina yetu ya GitHub (kupanga tovuti, kuandika au kurekebisha makala...), kutafsiri maudhui yetu, au kuhudhuria simu zetu za jamii, na hata tuna jina letu la kikoa la NFT. Ikiwa unachangia kwenye ethereum.org, unaweza kudai NFT ya [POAP](/glossary/#poap). Baadhi ya mikutano ya kripto imetumia POAP kama tiketi. [Zaidi kuhusu kuchangia](/contributing/#poap). Pia unaweza kugundua ukurasa wetu wa [vitu vya kukusanywa vya ethereum.org](/collectibles/) ili kuona NFT za mafanikio ya jamii.
 
-![ethereum.org POAP](./poap.png)
+![POAP ya ethereum.org](./poap.png)
 
 Tovuti hii pia ina jina mbadala la kikoa linalowezeshwa na NFT, **ethereum.eth**. Anwani yetu ya `.org` inasimamiwa kuu na mtoa huduma wa mfumo wa majina ya vikoa (DNS), ilhali ethereum`.eth` imesajiliwa kwenye Ethereum kupitia Huduma ya Jina la Ethereum (ENS). Na inamilikiwa na kusimamiwa na sisi. [Angalia rekodi yetu ya ENS](https://app.ens.domains/name/ethereum.eth)
 

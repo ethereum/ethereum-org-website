@@ -53,9 +53,10 @@ lang: ja
 
 ## プラグインと拡張機能 {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code向けのイーサリアムSolidity言語サポート
-- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - HardhatチームによるSolidityおよびHardhatサポート
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Prettierを使用したコードフォーマッター
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code向けのイーサリアムSolidity言語
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - HardhatチームによるSolidityおよびHardhatのサポート
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettierを使用したコードフォーマッター
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solcおよびFoundryを利用した高速なSolidity言語サーバー
 
 ## 参考文献 {#further-reading}
 

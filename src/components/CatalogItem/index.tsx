@@ -31,7 +31,10 @@ export const CatalogItemLinks = async ({ item }: { item: CatalogItem }) => {
     <CatalogItemLinkButtons
       item={item}
       labels={{
-        link: t.raw("catalog-item-link-label"),
+        link: t("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
         sourceCode: t("catalog-item-source-code"),
       }}
     />

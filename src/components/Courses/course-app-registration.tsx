@@ -4,11 +4,13 @@ import { useEffect } from "react"
 
 import { IS_PROD } from "@/lib/utils/env"
 
+import { useReleaseEndedSession } from "./account-sync"
 import { listenForInstallPrompt } from "./install-prompt"
 
 /**
  * Service worker for offline lessons (skipped in dev so it can't cache HMR),
- * plus the install-prompt capture for `InstallAppNotice`
+ * the install-prompt capture for `InstallAppNotice`, and clearing an ended
+ * session's progress on every course page
  */
 const CourseAppRegistration = ({ scope }: { scope: string }) => {
   useEffect(() => {
@@ -20,6 +22,8 @@ const CourseAppRegistration = ({ scope }: { scope: string }) => {
 
   // Lives in the layout so a prompt fired on any course page reaches the hub notice
   useEffect(() => listenForInstallPrompt(), [])
+
+  useReleaseEndedSession()
 
   return null
 }

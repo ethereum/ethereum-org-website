@@ -463,6 +463,16 @@ export const generated = {
         },
         status: "complete",
       },
+      {
+        kind: "testnet",
+        network: "Hoodi",
+        when: {
+          year: 2026,
+          month: 12,
+          day: 15,
+        },
+        status: "confirmed",
+      },
     ],
     eips: [
       {

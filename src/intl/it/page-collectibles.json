@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "Badge per 5 PR unite",
   "page-collectibles-code-content-developer-desc": "Qualsiasi miglioramento unito al sito web.",
   "page-collectibles-code-content-developer-title": "Sviluppatore",
-  "page-collectibles-code-content-gitpoap-1pr": "Badge per PR unita",
-  "page-collectibles-code-content-gitpoap-desc": "Riscattabile automaticamente dopo che la tua PR è stata unita.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "Vai al nostro <a href=\"https://github.com/ethereum/ethereum-org-website\">repository GitHub</a>",
   "page-collectibles-code-content-instructions-2": "Scegli una issue su cui lavorare",
   "page-collectibles-code-content-instructions-3": "Esegui il commit di una correzione o di un miglioramento",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "Due collaboratori che chiacchierano",
   "page-collectibles-contributor-progress-label": "Riscattato",
   "page-collectibles-current-year-title": "Anno in corso",
+  "page-collectibles-design-badge-alt": "Badge per il design e i test utente",
+  "page-collectibles-developer-badge-alt": "Badge per sviluppatori",
   "page-collectibles-get-started": "Inizia",
   "page-collectibles-hero-description": "Dimostra di aver lavorato su ethereum.org, onchain.",
   "page-collectibles-hero-header": "Oggetti da collezione di Ethereum.org",
-  "page-collectibles-hero-title": "Badge",
   "page-collectibles-how-step1-desc": "al sito web",
   "page-collectibles-how-step1-title": "Contribuisci",
   "page-collectibles-how-step2-desc": "su Discord",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "Badge per 10.000 parole",
   "page-collectibles-translations-250": "Badge per 250 parole",
   "page-collectibles-translations-50000": "Badge per 50.000 parole",
+  "page-collectibles-translations-badge-alt": "Badge per le traduzioni",
   "page-collectibles-translations-badge-desc": "Verso qualsiasi lingua.",
   "page-collectibles-translations-desc": "Questi badge riconoscono i contributi passati al Programma di Traduzione di ethereum.org, che si sta concludendo e non prevede più l'inserimento di nuovi traduttori.",
-  "page-collectibles-translations-title": "Traduzioni"
+  "page-collectibles-translations-title": "Traduzioni",
+  "page-collectibles-writing-badge-alt": "Badge per scrittori"
 }

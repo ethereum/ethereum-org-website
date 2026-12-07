@@ -20,7 +20,7 @@ Para poder entender este artículo, ya deberías conocer los conceptos básicos 
 
 Puede obtener los códigos de operación yendo a Etherscan para el contrato, haciendo clic en la pestaña **Contract** y luego en **Switch to Opcodes View**. Obtendrá una vista que muestra un código de operación por línea.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Vista de código de operación de Etherscan](opcode-view.png)
 
 Sin embargo, para poder entender los saltos, necesita saber en qué parte del código se encuentra cada código de operación. Para hacerlo, una forma es abrir una hoja de cálculo de Google y pegar los códigos de operación en la columna C. [Puede omitir los siguientes pasos haciendo una copia de esta hoja de cálculo ya preparada](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Pero sabemos que cualquier otra funcionalidad es proporcionada por el contrato e
 
 Cuando [observamos un contrato](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) también podemos ver la transacción que lo creó.
 
-![Click the create transaction](create-tx.png)
+![Haga clic en la transacción de creación](create-tx.png)
 
 Si hacemos clic en esa transacción, y luego en la pestaña **Estado**, podemos ver los valores iniciales de los parámetros. Específicamente, podemos ver que Storage[3] contiene [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Ese contrato debe contener la funcionalidad que falta. Podemos entenderlo usando las mismas herramientas que usamos para el contrato que estamos investigando.
 
@@ -720,7 +720,7 @@ Por lo tanto, parece que el contrato intenta enviar ETH a `_param2`. Si puede ha
 
 Al final de la función vemos que se genera una entrada de registro. [Mire las entradas de registro generadas](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) y filtre por el tema que comienza con `0xdbd5...`. Si [hacemos clic en una de las transacciones que generó dicha entrada](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) vemos que, de hecho, parece un reclamo: la cuenta envió un mensaje al contrato al que le estamos haciendo ingeniería inversa y, a cambio, obtuvo ETH.
 
-![A claim transaction](claim-tx.png)
+![Una transacción de reclamo](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

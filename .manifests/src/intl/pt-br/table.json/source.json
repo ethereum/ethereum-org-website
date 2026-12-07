@@ -1,55 +1,17 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/table.json",
-  "generatedAt": "2026-05-25T10:47:12.565Z",
-  "rootHash": "7ee9605dba2f",
+  "generatedAt": "2026-12-01T04:29:27.250Z",
+  "rootHash": "a2651cdc53a1",
   "tree": {
-    "contentHash": "1a23e82b2664",
-    "anchorHash": "83153bb62b5d",
+    "contentHash": "536bf3c33f82",
+    "anchorHash": "4b9f7d802648",
     "children": {
-      "table-active": {
-        "contentHash": "96879611650f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "table-browser-engines": {
-        "contentHash": "afeebf7e9ecc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "table-desktop-platforms": {
-        "contentHash": "96da12053a6d",
-        "anchorHash": "e3b0c44298fc"
-      },
       "table-filters": {
         "contentHash": "546ebb8eb993",
         "anchorHash": "e3b0c44298fc"
-      },
-      "table-mobile-platforms": {
-        "contentHash": "43617fb733b3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "table-reset-filters": {
-        "contentHash": "daee7606b339",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "table-showing": {
-        "contentHash": "d604310a789a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "table-what-are-you-looking-for": {
-        "contentHash": "e3ad92be491a",
-        "anchorHash": "e3b0c44298fc"
       }
-    },
-    "childrenOrder": [
-      "table-active",
-      "table-browser-engines",
-      "table-desktop-platforms",
-      "table-filters",
-      "table-mobile-platforms",
-      "table-reset-filters",
-      "table-showing",
-      "table-what-are-you-looking-for"
-    ]
+    }
   },
-  "sourceCommitSha": "647106d896d17d983a5bec54d4f14ca23f4039cf"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

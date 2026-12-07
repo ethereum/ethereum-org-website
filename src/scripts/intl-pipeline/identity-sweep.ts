@@ -25,7 +25,6 @@
  * Exits non-zero when any page or pair fails a gate.
  */
 
-import { execFileSync } from "child_process"
 import fs from "fs"
 import path from "path"
 
@@ -123,12 +122,17 @@ async function main() {
   if (pairs) {
     const [
       { findStructuralRegressions, getLlmSectionIds, pipeline },
-      { hasEnglishChanged },
+      { englishForManifest, hasEnglishChanged },
       { getDestinationFromPath },
       { MANIFESTS_DIR },
       { config, getExcludedReason },
       { buildSectionList, extractJsonSections, extractSections },
-      { extractCodeFencesOnly, restoreCodeBlocksStrict },
+      {
+        extractCodeFencesOnly,
+        liftSectionProse,
+        restoreCodeBlocksStrict,
+        restoreSectionProse,
+      },
     ] = await Promise.all([
       import("./pipeline"),
       import("./lib/llm/manifest-adapter"),
@@ -149,27 +153,40 @@ async function main() {
       type: "markdown" | "json"
     ) => {
       const extract = type === "json" ? extractJsonSections : extractSections
-      const lifted = new Map<string, ReturnType<typeof extractCodeFencesOnly>>()
+      const lifted = new Map<
+        string,
+        ReturnType<typeof extractCodeFencesOnly> & {
+          spans: string[]
+          images: string[]
+        }
+      >()
       const ids = getLlmSectionIds(englishA, englishB, type)
       for (const s of buildSectionList(
         extract(englishB),
         extract(localeA),
         ids,
         type
-      ))
-        if (s.action === "TRANSLATE")
-          lifted.set(
-            s.id,
-            type === "json"
-              ? { prose: s.content || "", blocks: [] }
-              : extractCodeFencesOnly(s.content || "")
-          )
+      )) {
+        if (s.action !== "TRANSLATE") continue
+        if (type === "json") {
+          lifted.set(s.id, {
+            prose: s.content || "",
+            blocks: [],
+            spans: [],
+            images: [],
+          })
+          continue
+        }
+        const fenced = extractCodeFencesOnly(s.content || "")
+        lifted.set(s.id, { ...fenced, ...liftSectionProse(fenced.prose) })
+      }
       return (id: string, fallback: string) => {
         const l = lifted.get(id)
         if (!l?.prose) return fallback
+        const prose = restoreSectionProse(l.prose, l.spans, l.images)
         return l.blocks.length
-          ? restoreCodeBlocksStrict(l.prose, l.blocks, id)
-          : l.prose
+          ? restoreCodeBlocksStrict(prose, l.blocks, id)
+          : prose
       }
     }
 
@@ -179,27 +196,6 @@ async function main() {
     ].filter((p) => matches(p) && !getExcludedReason(p))
     if (!sources.length)
       throw new Error(`No English sources match ${filters.join(", ")}`)
-
-    const shown = new Map<string, string | null>()
-    const englishAt = (sha: string, rel: string) => {
-      const ref = `${sha}:${rel}`
-      if (!shown.has(ref)) {
-        let text: string | null = null
-        if (/^[0-9a-f]{40}$/i.test(sha)) {
-          try {
-            text = execFileSync("git", ["show", ref], {
-              encoding: "utf8",
-              stdio: ["ignore", "pipe", "ignore"],
-              maxBuffer: 64 * 1024 * 1024,
-            })
-          } catch {
-            text = null
-          }
-        }
-        shown.set(ref, text)
-      }
-      return shown.get(ref) ?? null
-    }
 
     let checked = 0
     let failed = 0
@@ -226,9 +222,10 @@ async function main() {
             pairs: (full.get(rel)?.pairs ?? 0) + 1,
             reason: full.get(rel)?.reason ?? reason,
           })
-        const englishA = englishAt(JSON.parse(manifest).sourceCommitSha, rel)
+        const englishA =
+          englishForManifest(manifest, rel, type)?.content ?? null
         if (englishA === null) {
-          toFull("no English at the manifest's commit")
+          toFull("no English for the manifest's commit or rootHash")
           continue
         }
         if (englishA.includes("\r\n") || englishB.includes("\r\n")) {
@@ -276,9 +273,11 @@ async function main() {
           baselineEnglish: englishA,
           mode: "incremental",
         })
-        if (!failures.length) continue
+        // The echo returns English for re-sent frontmatter too
+        const real = failures.filter((f) => !f.includes("frontmatter-english"))
+        if (!real.length) continue
         failed++
-        console.log(`${dest}\n  ${failures.join("\n  ")}`)
+        console.log(`${dest}\n  ${real.join("\n  ")}`)
       }
     }
 

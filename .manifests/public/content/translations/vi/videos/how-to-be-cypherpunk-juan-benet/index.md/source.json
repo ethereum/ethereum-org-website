@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/how-to-be-cypherpunk-juan-benet/index.md",
   "generatedAt": "2026-09-30T18:41:07.950Z",
-  "rootHash": "16358de9d8c1",
+  "rootHash": "552acb632c33",
   "tree": {
-    "contentHash": "e26eca8c2025",
-    "anchorHash": "fba49d504a0d",
+    "contentHash": "437e5b5cbe52",
+    "anchorHash": "b64e566d972e",
     "children": {
       "frontmatter:title": {
         "contentHash": "712e0dadbe47",
@@ -62,8 +62,8 @@
         "anchorHash": "75a4a556e1f3"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7473f43d2e0e"
+        "contentHash": "7473f43d2e0e",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "963afbd055cf",

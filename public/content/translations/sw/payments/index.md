@@ -19,7 +19,7 @@ Hii si ndoto ya mbali—inafanyika leo kwenye Ethereum. Ingawa taasisi za kifedh
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Nembo ya Ethereum kwenye skrini ya kompyuta](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Pia kulikuwa na nyakati sawa za mwitikio kwa majanga yaliyotokea India na Ukrain
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Picha ya Roboti ya Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Ukiwa na Ethereum, kila mtu anaweza kuona jinsi pesa inavyosonga na jinsi gharam
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![picha ya kutembea](./walking.png)
 
 </div>
 

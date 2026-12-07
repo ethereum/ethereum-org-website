@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/what-are-apps/index.md",
   "generatedAt": "2026-08-07T06:17:25.926Z",
-  "rootHash": "894cfd0debae",
+  "rootHash": "27e7851597a8",
   "tree": {
-    "contentHash": "3a8ec18852b3",
-    "anchorHash": "6ad1e51e5742",
+    "contentHash": "fde0055c64b7",
+    "anchorHash": "a520c6bf9377",
     "children": {
       "frontmatter:title": {
         "contentHash": "0d502367792d",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "317949d39e48"
+        "contentHash": "317949d39e48",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "9b7034f488dd",
@@ -44,8 +44,8 @@
         "anchorHash": "1adb32e2a85c"
       },
       "frontmatter:summary": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "9b7034f488dd"
+        "contentHash": "9b7034f488dd",
+        "anchorHash": "e3b0c44298fc"
       },
       "apps-with-superpowers": {
         "contentHash": "bb123dffa4ba",

@@ -1,5 +1,34 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.3/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Western digits on every new key; `Keccak-256`, `Ethash`, `Casper FFG` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142). `desci-term` bare `DeSci` (glossary.json).
+
+**Open (warnings):**
+
+- `(assert)`/`(consensus)`/`(read-only)` Latin glosses; `सहमती` and `एकमत` both used for consensus (dev does the same).
+
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: mr 7702 section label and glam paragraphs restored to dev; `स्तर १/२` and `सहमती क्लायंट` follow glossary/dev.
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental. Markdown clean (dev also kept `true`/`false` Latin).
+Fixed (critical): zk-proof-game `faker` rendered `खोटी व्यक्ती` ("fake person") x11 and preset `खोटे करत आहे` -> `फसवणूक करणारी व्यक्ती` / `फसवणूक करत आहे`.
+Open: `स्तर १/२ (L1/L2)` native digits glossary-sourced (#122); diagram `गुप्त वाक्प्रचार` (idiom) vs page `गुप्त वाक्य`.
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.5/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `व्यवहार` (transaction) and `घटना` (event) while untouched lines and frontmatter kept `ट्रान्झॅक्शन` / `इव्हेंट`; unified to the glossary forms (with `ठेवला` agreement). Double-backtick headings back to single. Open: `कॉन्ट्रॅक्ट` kept throughout (glossary check pending), `hook` left English in a link label.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.3/10
+Scope: 56 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 4 diffs. Fixed (critical): English `description:` in prediction-markets (#120); Devanagari digits in alts (`३ रांगा`, `३३० मीटर`) -> Western. Open: `स्तर २ (L2)` is glossary-sourced (#122); `अधिकारप्रदान` (glossary) for delegation reads stiff in the courses; `Zoe`/`Kofi` names kept Latin in mr and transliterated in te; hello-world fence 8 lost its `sh` tag (code-fence-lang error, predates the PR; fix by pipeline re-run).
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.6/10
 Scope: 17 developer tutorials plus community/grants (restructured page; headings and anchors match English), changed lines only; read 5 diffs (clear-signing, stealth-addr, token-integration-checklist, reverse-engineering-a-contract, grants) plus scripted sweeps. No JSON.
 

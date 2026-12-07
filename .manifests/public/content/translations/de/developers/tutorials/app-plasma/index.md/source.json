@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/app-plasma/index.md",
   "generatedAt": "2026-11-28T07:33:41.166Z",
-  "rootHash": "e8966182adf5",
+  "rootHash": "e70e19d76a81",
   "tree": {
-    "contentHash": "e38eb207121b",
-    "anchorHash": "4aa13a72d24c",
+    "contentHash": "b6a3ce5c12e4",
+    "anchorHash": "6b2465f98a81",
     "children": {
       "frontmatter:title": {
         "contentHash": "f66e67420f5c",
@@ -52,8 +52,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c7be8db5cb38"
+        "contentHash": "c7be8db5cb38",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

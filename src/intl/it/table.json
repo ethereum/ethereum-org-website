@@ -1,10 +1,3 @@
 {
-  "table-active": "attivo",
-  "table-browser-engines": "Motori del browser",
-  "table-desktop-platforms": "Piattaforme desktop",
-  "table-filters": "Filtri",
-  "table-mobile-platforms": "Piattaforme mobili",
-  "table-reset-filters": "Azzera",
-  "table-showing": "Mostrando",
-  "table-what-are-you-looking-for": "Cosa stai cercando?"
+  "table-filters": "Filtri"
 }

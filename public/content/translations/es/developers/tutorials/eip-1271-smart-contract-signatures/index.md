@@ -33,11 +33,11 @@ De la misma manera, ¡una firma digital no significa nada sin un mensaje asociad
 
 Para crear una firma digital para su uso en cadenas de bloques basadas en Ethereum, generalmente necesita una clave privada secreta que nadie más conoce. Esto es lo que hace que su firma sea suya (nadie más puede crear la misma firma sin conocer la clave secreta).
 
-Su cuenta de Ethereum (es decir, su cuenta de propiedad externa o EOA) tiene una clave privada asociada, y esta es la clave privada que se usa típicamente cuando un sitio web o aplicación descentralizada (dapp) le pide una firma (por ejemplo, para «Iniciar sesión con Ethereum»).
+Su cuenta de Ethereum (es decir, su cuenta de propiedad externa (EOA)) tiene una clave privada asociada, y esta es la clave privada que normalmente se usa cuando un sitio web o dapp le pide una firma (por ejemplo, para «Iniciar sesión con Ethereum»).
 
-Una aplicación puede [verificar una firma](https://www.alchemy.com/docs/how-to-verify-a-message-signature-on-ethereum) que usted cree utilizando una biblioteca de terceros como ethers.js [sin conocer su clave privada](https://en.wikipedia.org/wiki/Public-key_cryptography) y estar segura de que _usted_ fue quien creó la firma.
+Una aplicación puede [verificar una firma](https://viem.sh/docs/actions/public/verifyMessage) que usted crea usando una biblioteca como Viem o Ethers.js [sin conocer su clave privada](https://en.wikipedia.org/wiki/Public-key_cryptography) y estar segura de que _usted_ fue quien creó la firma.
 
-> De hecho, debido a que las firmas digitales de EOA utilizan criptografía de clave pública, ¡se pueden generar y verificar **fuera de la cadena**! Así es como funciona la votación de DAO sin gas: en lugar de enviar votos en cadena, las firmas digitales se pueden crear y verificar fuera de la cadena utilizando bibliotecas criptográficas.
+> De hecho, debido a que las firmas digitales de EOA utilizan criptografía de clave pública, ¡pueden generarse y verificarse **fuera de la cadena**! Así es como funciona el voto de DAO sin gas: en lugar de enviar votos en cadena, las firmas digitales se pueden crear y verificar fuera de la cadena utilizando bibliotecas criptográficas.
 
 Si bien las cuentas EOA tienen una clave privada, las cuentas de contratos inteligentes no tienen ningún tipo de clave privada o secreta (por lo que «Iniciar sesión con Ethereum», etc., no puede funcionar de forma nativa con cuentas de contratos inteligentes).
 
@@ -57,9 +57,9 @@ Si `isValidSignature` devuelve un resultado válido, es prácticamente el contra
 
 ### Interfaz {#interface}
 
-Aquí está la interfaz exacta en la especificación EIP-1271 (hablaremos sobre el parámetro `_hash` a continuación, pero por ahora, piense en él como el mensaje que se está verificando):
+Aquí está la interfaz exacta en la especificación de EIP-1271 (hablaremos sobre el parámetro `_hash` a continuación, pero por ahora, piense en él como el mensaje que se está verificando):
 
-```jsx
+```solidity
 pragma solidity ^0.5.0;
 
 contract ERC1271 {
@@ -85,30 +85,42 @@ contract ERC1271 {
 }
 ```
 
+Este fragmento de la especificación está dirigido a Solidity 0.5 y no compila con Solidity 0.8, que requiere que dicho contrato esté marcado como `abstract` y su función como `virtual`. Con un compilador actual, declárelo como una interfaz en su lugar:
+
+```solidity
+pragma solidity ^0.8.0;
+
+interface IERC1271 {
+    function isValidSignature(bytes32 hash, bytes memory signature) external view returns (bytes4 magicValue);
+}
+```
+
+OpenZeppelin Contracts incluye esta interfaz como [`IERC1271`](https://docs.openzeppelin.com/contracts/5.x/api/interfaces#IERC1271), y su biblioteca [`SignatureChecker`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#SignatureChecker) verifica una firma ya sea de una EOA o de un contrato EIP-1271.
+
 ## Ejemplo de implementación de EIP-1271: Safe {#example-eip-1271-implementation-safe}
 
 Los contratos pueden implementar `isValidSignature` de muchas maneras: la especificación simplemente no dice mucho sobre la implementación exacta.
 
 Un contrato notable que implementa EIP-1271 es Safe (anteriormente Gnosis Safe).
 
-En el código de Safe, `isValidSignature` [se implementa](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol) de modo que las firmas se puedan crear y verificar de [dos maneras](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
+En el código de Safe (enlazado aquí en la [versión v1.5.0](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)), `isValidSignature` [se implementa](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol) de modo que las firmas se puedan crear y verificar de [dos maneras](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
 
 1. Mensajes en cadena
-   1. Creación: un propietario de Safe crea una nueva transacción de Safe para «firmar» un mensaje, pasando el mensaje como datos en la transacción. Una vez que suficientes propietarios firman la transacción para alcanzar el umbral de la multifirma, la transacción se transmite y se ejecuta. En la transacción, hay una función de Safe llamada (`signMessage(bytes calldata _data)`) que agrega el mensaje a una lista de mensajes «aprobados».
-   2. Verificación: llame a `isValidSignature` en el contrato de Safe y pase el mensaje a verificar como el parámetro del mensaje y [un valor vacío para el parámetro de la firma](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol#L32) (es decir, `0x`). Safe verá que el parámetro de la firma está vacío y, en lugar de verificar criptográficamente la firma, sabrá que simplemente debe continuar y verificar si el mensaje está en la lista de mensajes «aprobados».
+   1. Creación: un propietario de Safe crea una nueva transacción de Safe para «firmar» un mensaje, pasando el mensaje como datos a la transacción. Una vez que suficientes propietarios firman la transacción para alcanzar el umbral de la multifirma, la transacción se transmite y se ejecuta. En la transacción, hay una función de Safe llamada ([`signMessage(bytes calldata _data)`](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/libraries/SignMessageLib.sol)) que agrega el mensaje a una lista de mensajes «aprobados».
+   2. Verificación: llame a `isValidSignature` en el contrato de Safe y pase el mensaje a verificar como el parámetro del mensaje y [un valor vacío para el parámetro de la firma](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol#L78-L79) (es decir, `0x`). Safe verá que el parámetro de la firma está vacío y, en lugar de verificar criptográficamente la firma, sabrá que simplemente debe continuar y verificar si el mensaje está en la lista de mensajes «aprobados».
 2. Mensajes fuera de la cadena:
    1. Creación: un propietario de Safe crea un mensaje fuera de la cadena, luego hace que otros propietarios de Safe firmen el mensaje individualmente hasta que haya suficientes firmas para superar el umbral de aprobación de la multifirma.
-   2. Verificación: llame a `isValidSignature`. En el parámetro del mensaje, pase el mensaje a verificar. En el parámetro de la firma, pase las firmas individuales de cada propietario de Safe concatenadas, una tras otra. Safe verificará que haya suficientes firmas para cumplir con el umbral **y** que cada firma sea válida. Si es así, devolverá un valor que indica la verificación exitosa de la firma.
+   2. Verificación: llame a `isValidSignature`. En el parámetro del mensaje, pase el mensaje a verificar. En el parámetro de la firma, pase las firmas individuales de cada propietario de Safe todas concatenadas, una tras otra. Safe verificará que haya suficientes firmas para alcanzar el umbral **y** que cada firma sea válida. Si es así, devolverá un valor que indica la verificación exitosa de la firma.
 
 ## ¿Qué es exactamente el parámetro `_hash`? ¿Por qué no pasar todo el mensaje? {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
 
-Es posible que haya notado que la función `isValidSignature` en la [interfaz EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) no recibe el mensaje en sí, sino un parámetro `_hash`. Lo que esto significa es que en lugar de pasar el mensaje completo de longitud arbitraria a `isValidSignature`, pasamos un hash de 32 bytes del mensaje (generalmente keccak256).
+Es posible que haya notado que la función `isValidSignature` en la [interfaz de EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) no recibe el mensaje en sí, sino un parámetro `_hash`. Lo que esto significa es que en lugar de pasar el mensaje completo de longitud arbitraria a `isValidSignature`, pasamos un hash de 32 bytes del mensaje (generalmente keccak256).
 
-Cada byte de datos de llamada (es decir, los datos de los parámetros de la función que se pasan a una función de contrato inteligente) [cuesta 16 de gas (4 de gas si es un byte cero)](https://eips.ethereum.org/EIPS/eip-2028), por lo que esto puede ahorrar mucho gas si un mensaje es largo.
+Cada byte de datos de llamada (es decir, los datos de los parámetros de la función que se pasan a una función de contrato inteligente) [cuesta 16 de gas (4 de gas si es un byte cero)](https://eips.ethereum.org/EIPS/eip-2028) (y desde la actualización Pectra, las transacciones con muchos datos pagan un [precio mínimo más alto](https://eips.ethereum.org/EIPS/eip-7623)), por lo que esto puede ahorrar mucho gas si un mensaje es largo.
 
 ### Especificaciones anteriores de EIP-1271 {#previous-eip-1271-specifications}
 
-Existen especificaciones de EIP-1271 en la práctica que tienen una función `isValidSignature` con un primer parámetro de tipo `bytes` (de longitud arbitraria, en lugar de un `bytes32` de longitud fija) y el nombre de parámetro `message`. Esta es una [versión anterior](https://github.com/safe-global/safe-contracts/issues/391#issuecomment-1075427206) del estándar EIP-1271.
+Existen especificaciones de EIP-1271 en la práctica que tienen una función `isValidSignature` con un primer parámetro de tipo `bytes` (de longitud arbitraria, en lugar de un `bytes32` de longitud fija) y el nombre de parámetro `message`. Esta es una [versión anterior](https://github.com/safe-fndn/safe-smart-account/issues/391#issuecomment-1075427206) del estándar EIP-1271.
 
 ## ¿Cómo debería implementarse EIP-1271 en mis propios contratos? {#how-should-eip-1271-be-implemented-in-my-own-contracts}
 

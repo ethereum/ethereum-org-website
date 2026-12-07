@@ -8,6 +8,7 @@
   "account-wallet-statement": "Connectez-vous à ethereum.org. Cette signature ne coûte rien et ne peut pas déplacer de fonds.",
   "account-wallet-taken": "Ce portefeuille est déjà utilisé par un autre compte.",
   "account-error": "Une erreur s'est produite. Veuillez réessayer.",
+  "account-error-busy": "Trop de tentatives pour le moment. Veuillez réessayer plus tard.",
   "account-passkey-default-name": "Clé d'accès",
   "account-methods-title": "Méthodes de connexion",
   "account-methods-hint": "Ajoutez une deuxième clé d'accès ou un portefeuille en guise de sauvegarde, afin que la perte d'un appareil n'entraîne pas la perte de votre compte.",
@@ -40,5 +41,9 @@
   "account-name-link": "Un nom ne peut pas ressembler à un lien ou à une adresse e-mail.",
   "account-name-reserved": "Ce nom pourrait passer pour ethereum.org ou son équipe. Essayez-en un autre.",
   "account-name-language": "Ce nom inclut un mot que nous n'autorisons pas. Essayez-en un autre.",
+  "account-name-step-title": "Choisissez un nom d'affichage",
+  "account-name-step-description": "C'est ainsi que vous apparaissez sur votre profil. Nous en avons choisi un pour commencer : gardez-le, générez-en un autre ou saisissez le vôtre. Vous pouvez le modifier à tout moment sur votre profil.",
+  "account-name-shuffle": "Suggérer un autre nom",
+  "account-name-step-continue": "Continuer",
   "account-name-edit": "Modifier le nom d'affichage"
 }

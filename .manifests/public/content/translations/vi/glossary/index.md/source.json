@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/glossary/index.md",
   "generatedAt": "2026-11-27T14:40:16.688Z",
-  "rootHash": "ced9f0208a06",
+  "rootHash": "46d75c93608c",
   "tree": {
-    "contentHash": "a8bbd0a07353",
-    "anchorHash": "b56e5212ce55",
+    "contentHash": "010bab216343",
+    "anchorHash": "06b5f96f79f0",
     "children": {
       "frontmatter:title": {
         "contentHash": "4c4e436f9a45",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e4d7a603b57a"
+        "contentHash": "e4d7a603b57a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "4be52c8bb7bd",

@@ -17,6 +17,7 @@ import {
   isDateElement,
   isNumberElement,
   isPluralElement,
+  isPoundElement,
   isSelectElement,
   isTagElement,
   isTimeElement,
@@ -28,7 +29,9 @@ import { extractComments } from "./llm/code-block-extractor"
 import {
   FENCED_BLOCK_RE,
   fenceLanguage,
+  IMAGE_RE,
   inlineCodeDrift,
+  isProseAlt,
   PLACEHOLDER_RESIDUE_RE,
   PROSE_FENCE_TAGS,
   proseLineMask,
@@ -176,8 +179,10 @@ export const fenceCode = (src: string) =>
 
 /** Headings outside fenced code. */
 export const headingCount = (src: string) => headings(src).length
-const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
-const altText = (src: string) => all(src, /!\[([^\]]*)\]/g)
+/** Internal link targets as the `internal-href` check counts them. */
+export const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
+const images = (src: string) =>
+  [...src.matchAll(IMAGE_RE)].map((m) => ({ alt: m[1], src: m[2] }))
 const attrValues = (src: string, attr: string) =>
   all(src, new RegExp(`<[A-Z][A-Za-z0-9]*[^>]*?\\s${attr}="([^"]*)"`, "g"))
 
@@ -324,20 +329,29 @@ export function verifyMarkdown(
     })
   }
 
-  // Image alt text is reader-visible; flag values left identical to English.
-  const ealt = altText(enSrc)
-  const talt = altText(trSrc)
-  if (ealt.length !== talt.length)
-    add("img-alt-count", `en=${ealt.length} tr=${talt.length}`)
-  else
-    talt.forEach((v, i) => {
-      if (
-        v === ealt[i] &&
-        /[A-Za-z]{3}/.test(v) &&
-        v.trim().split(/\s+/).length > 1
-      )
-        add("img-alt-untranslated", `"${v}"`, "warn")
-    })
+  // Images: same count, every src (and title) byte-identical, and an alt
+  // English gives is never emptied. Alt left identical to English only warns.
+  // Paired by src, in order per src: the model may reorder images in a sentence.
+  const eimg = images(enSrc)
+  const timg = images(trSrc)
+  // One finding per src: the incremental gate fails only findings the locale it
+  // replaces did not have, so a combined one would let an old mismatch hide a new.
+  for (const d of diffMultiset(
+    eimg.map((i) => i.src),
+    timg.map((i) => i.src)
+  ))
+    add("img-src", d)
+  if (eimg.length !== timg.length)
+    add("img-alt-count", `en=${eimg.length} tr=${timg.length}`)
+  const enAlts = new Map<string, string[]>()
+  for (const { alt, src } of eimg)
+    enAlts.set(src, [...(enAlts.get(src) ?? []), alt])
+  for (const { alt: v, src } of timg) {
+    const en = enAlts.get(src)?.shift()
+    if (en === undefined) continue
+    if (en.trim() && !v.trim()) add("img-alt-empty", `image ${src}`)
+    if (v === en && isProseAlt(v)) add("img-alt-untranslated", `"${v}"`, "warn")
+  }
 
   // Headings left verbatim English (whole-block translation miss).
   if (eh.length === th.length) {
@@ -453,8 +467,12 @@ interface IcuShape {
   names: Set<string>
   /** Names used inside a plural/select branch, where counts are language-specific */
   inBranch: Set<string>
-  /** Occurrences per name, branch contents excluded */
+  /** Occurrences per name, branch contents and plural/select selectors excluded */
   flatCounts: Map<string, number>
+  /** Selector uses per name outside any branch */
+  selectors: Map<string, number>
+  /** Of those, plurals rendering `#` in every branch that needs its number */
+  numberSelectors: Map<string, number>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
    * language-specific, but a branch that silently drops a placeholder is a
@@ -468,6 +486,8 @@ function icuShape(message: string): IcuShape | null {
     names: new Set(),
     inBranch: new Set(),
     flatCounts: new Map(),
+    selectors: new Map(),
+    numberSelectors: new Map(),
     branchNames: new Map(),
   }
   let ast: MessageFormatElement[]
@@ -480,9 +500,11 @@ function icuShape(message: string): IcuShape | null {
     return null
   }
 
-  const record = (name: string, branch: boolean) => {
+  const record = (name: string, branch: boolean, selector = false) => {
     shape.names.add(name)
     if (branch) shape.inBranch.add(name)
+    else if (selector)
+      shape.selectors.set(name, (shape.selectors.get(name) ?? 0) + 1)
     else shape.flatCounts.set(name, (shape.flatCounts.get(name) ?? 0) + 1)
   }
 
@@ -496,11 +518,25 @@ function icuShape(message: string): IcuShape | null {
       ) {
         record(node.value, branch)
       } else if (isPluralElement(node) || isSelectElement(node)) {
-        record(node.value, branch)
-        const perBranch = new Map<string, Set<string>>()
+        record(node.value, branch, true)
+        if (
+          !branch &&
+          isPluralElement(node) &&
+          Object.entries(node.options).every(
+            ([n, o]) => IDIOMATIC_WITHOUT_NUMBER.has(n) || hasPound(o.value)
+          )
+        )
+          shape.numberSelectors.set(
+            node.value,
+            (shape.numberSelectors.get(node.value) ?? 0) + 1
+          )
+        const perBranch =
+          shape.branchNames.get(node.value) ?? new Map<string, Set<string>>()
         for (const [branchName, option] of Object.entries(node.options)) {
           walk(option.value, true)
-          perBranch.set(branchName, namesIn(option.value))
+          const names = namesIn(option.value)
+          const seen = perBranch.get(branchName)
+          perBranch.set(branchName, seen ? new Set([...seen, ...names]) : names)
         }
         shape.branchNames.set(node.value, perBranch)
       } else if (isTagElement(node)) {
@@ -510,6 +546,12 @@ function icuShape(message: string): IcuShape | null {
   }
   walk(ast, false)
   return shape
+}
+
+function hasPound(nodes: MessageFormatElement[]): boolean {
+  return nodes.some(
+    (n) => isPoundElement(n) || (isTagElement(n) && hasPound(n.children))
+  )
 }
 
 /** Placeholder names directly reachable in a branch body. */
@@ -671,12 +713,22 @@ export function verifyJson(
           }
         }
 
-        for (const [name, count] of a.flatCounts) {
+        for (const name of a.names) {
           // A name a plural branch uses repeats once per CLDR category, which
           // is language-specific; only flat occurrences are comparable.
           if (a.inBranch.has(name) || b.inBranch.has(name)) continue
+          const count = a.flatCounts.get(name) ?? 0
           const got = b.flatCounts.get(name) ?? 0
-          if (got !== count)
+          // A selector may repeat for agreement (hi/ta select noun and verb on
+          // {count}) or become a plain {count} in a plural-less language (ja),
+          // so without a translated selector each English one needs a plain use.
+          // A plural rendering `#` where it needs the number shows it (pl/ru).
+          const enSel = a.selectors.get(name) ?? 0
+          const ok = b.selectors.has(name)
+            ? got + (b.numberSelectors.get(name) ?? 0) >= count &&
+              got <= count + enSel
+            : got >= count + Math.min(enSel, 1) && got <= count + enSel
+          if (!ok)
             add(
               "json-placeholder",
               `${k}: {${name}} appears ${count}x in en, ${got}x in tr`

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/roadmap/dencun/index.md",
   "generatedAt": "2026-11-27T10:18:21.514Z",
-  "rootHash": "0ec217c4c98c",
+  "rootHash": "2b278085151e",
   "tree": {
-    "contentHash": "7d16122ab18d",
-    "anchorHash": "051d19cd2546",
+    "contentHash": "e8f057d9ab89",
+    "anchorHash": "e94caabc7cf9",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c987ca90176",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c5d7cfc90460"
+        "contentHash": "c5d7cfc90460",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "0de5c796f307",

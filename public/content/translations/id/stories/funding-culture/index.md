@@ -23,7 +23,7 @@ Inilah perjalanan saya dari animator meme keuangan terdesentralisasi (DeFi) hing
 
 Mencoba mendisrupsi sistem lama Hollywood karena sistem tersebut sangat buruk. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Reel animasi dari cuplikan karya video pplpleasr](./pplpleasr-intro.mp4)
 
 Momen viral pertama saya terjadi ketika saya membuat [video pengumuman Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20) pada tahun 2021, yang mendapatkan lebih dari 500.000 penayangan dalam 24 jam.
 
@@ -39,7 +39,7 @@ Itu bukanlah seorang whale (investor besar). Melainkan 23 alamat dompet yang sec
 
 Penjualan tersebut memicu gelombang pembentukan modal kolektif yang masih kita rasakan hingga saat ini. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Kolase tangkapan layar dari berita utama media yang meliput peluncuran dan pembelian PleasrDAO](./pplpleasr-2.jpeg) 
 
 Itu adalah momen budaya yang membuktikan bahwa koordinasi modal kolektif di Ethereum bukan hanya mungkin dilakukan, tetapi juga sangat kuat. Hal ini membantu menginspirasi protokol Juicebox, PartyDAO, dan banyak lagi.
 
@@ -49,7 +49,7 @@ Pada musim panas tahun itu, saya membuat NFT yang menggalang dana untuk [Ethereu
 
 Proyek ini berhasil mengumpulkan 1.036 ETH dalam 48 jam, yang didanai sepenuhnya oleh komunitas Ethereum. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Tangkapan layar dari penggalangan dana yang mengumpulkan ETH untuk Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 Hal ini membuat saya mengajukan pertanyaan yang lebih besar: Jika Ethereum dapat mendanai satu film, mengapa tidak banyak film?
 
@@ -64,13 +64,13 @@ Eksperimen pertama kami adalah serial anime berjudul [White Rabbit](https://www.
 - Melakukan stake untuk memilih keputusan alur cerita secara langsung di dalam pemutar video
 - Mendapatkan ERC-20 (token perhatian kami) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Demo anime pilih-petualangan-Anda-sendiri White Rabbit](./white-rabbit.mp4#800x400)
 
 ERC-20 tersebut diterbitkan pada kurva ikatan (bonding curve). Semakin awal dan semakin aktif Anda terlibat, semakin banyak yang Anda hasilkan. Pemungutan suara (seperti memberi nama karakter utama Mirai) dilakukan melalui Snapshot. 
 
 Partisipasi tidak hanya diberi imbalan, tetapi juga membantu membentuk cerita itu sendiri.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Tangkapan layar dari pemungutan suara onchain bagi pemegang token untuk menentukan nama karakter utama dalam serial anime White Rabbit](./pplpleasr-5.jpeg) 
 
 Salah satu bagian yang paling saya banggakan: kredit film. Kredit tersebut tidak statis, melainkan diperbarui secara real-time.
 
@@ -80,7 +80,7 @@ Berdasarkan kontribusinya, penggemar diberi kredit sebagai:
 - Produser Asosiasi
 - Asisten Produksi (untuk peringkat terakhir, haha) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Tangkapan layar dari kredit film pada serial anime White Rabbit](./pplpleasr-6.jpeg) 
 
 Setiap produser dalam kredit adalah ENS atau alamat dompet. Urutannya diperbarui secara langsung, layaknya sebuah buku besar (ledger).
 
@@ -94,7 +94,7 @@ Kami menayangkan perdana White Rabbit di panggung utama Devcon 2024. Film ini di
 
 Ini bukan tentang mengejar popularitas, melainkan bahwa cerita-cerita Ethereum dapat menggerakkan budaya. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Gambar gabungan yang menunjukkan foto dari pemutaran perdana White Rabbit di Devcon dan tangkapan layar Mirai di sampul Vogue Taiwan](./pplpleasr-7.png) 
 
 Kami baru saja merilis 5 episode pilot orisinal di berbagai genre, masing-masing oleh kreator yang berbeda. Didanai dan diproduksi bersama oleh kami.
 
@@ -116,7 +116,7 @@ Jika cukup banyak dari kita yang berkontribusi seharga secangkir kopi, kita dapa
 
 Bersama-sama kita dapat membuktikan bahwa sistem ini berfungsi, sehingga lebih banyak kreator dan penggemar ingin datang ke Web3. Bukan karena mereka harus, tetapi karena ini lebih baik.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Gambar gabungan yang menunjukkan dua potongan gambar dari film Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

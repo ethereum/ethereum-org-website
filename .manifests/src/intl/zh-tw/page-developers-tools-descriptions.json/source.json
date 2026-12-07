@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-developers-tools-descriptions.json",
-  "generatedAt": "2026-11-27T06:30:29.011Z",
-  "rootHash": "bc38d0db07e7",
+  "generatedAt": "2026-12-01T04:24:20.867Z",
+  "rootHash": "0e091cd808d5",
   "tree": {
-    "contentHash": "783aabd242ad",
-    "anchorHash": "0bddde629ebf",
+    "contentHash": "769e5b43860d",
+    "anchorHash": "ce2ac1da432b",
     "children": {
       "tool-0x-description": {
         "contentHash": "252d71004992",
@@ -57,6 +57,10 @@
       },
       "tool-aderyn-description": {
         "contentHash": "6886d67485dd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-aeon-sc-audit-description": {
+        "contentHash": "84df5c2a19b7",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-agent-commerce-gateway-description": {
@@ -1818,6 +1822,7 @@
       "tool-across-toolkit-description",
       "tool-act-description",
       "tool-aderyn-description",
+      "tool-aeon-sc-audit-description",
       "tool-agent-commerce-gateway-description",
       "tool-agora-description",
       "tool-alchemy-aa-sdk-account-kit-description",
@@ -2256,5 +2261,5 @@
       "tool-zktls-tlsnotary-description"
     ]
   },
-  "sourceCommitSha": "52e159cec77de7eab707c0af3c0fc4aa874fa977"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

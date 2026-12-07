@@ -871,6 +871,7 @@ export type WalletData = {
   social_recovery: boolean
   eip_4337_support?: boolean
   eip_7702_support?: boolean
+  erc_5792_support?: boolean
   onboard_documentation: string
   documentation: string
   mpc?: boolean
@@ -1558,8 +1559,37 @@ export interface DiagramFigureText {
   presets?: { label: string; values: (text: DiagramText) => DiagramValues }[]
 }
 
+/** An MDX tag's props as written: `{...}` as its source, a bare prop as "true". */
+export type AgentTagProps = Record<string, string>
+
 /**
  * How an MDX tag reads in the agent-facing markdown, given its figure number
- * on the page (diagrams only). Throws when it can't be written.
+ * on the page (diagrams only) and its props. Throws when it can't be written.
  */
-export type AgentTagText = (fig: number) => string
+export type AgentTagText = (
+  fig: number,
+  props: AgentTagProps
+) => string | Promise<string>
+
+/** Messages and numbers in one locale, for agent text written outside React. */
+export interface AgentText {
+  locale: string
+  t: (
+    namespace: string,
+    key: string,
+    values?: Record<string, unknown>
+  ) => string
+  /** A rich message, each tag replaced by what its function returns. */
+  markup: (
+    namespace: string,
+    key: string,
+    values: Record<string, string | number | ((chunks: string) => string)>
+  ) => string
+  number: (value: number, options?: Intl.NumberFormatOptions) => string
+}
+
+/** How a component's markdown tag reads as text, from its props. */
+export type AgentTagWriter = (
+  props: AgentTagProps,
+  text: AgentText
+) => string | Promise<string>

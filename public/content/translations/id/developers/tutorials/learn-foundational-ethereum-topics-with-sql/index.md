@@ -65,13 +65,13 @@ Ini akan menghasilkan informasi yang sama seperti yang disediakan di halaman tra
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Tangkapan layar dari tampilan penjelajah transaksi Etherscan](./etherscan_view.png)
 
 [Halaman kontrak EF di Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Tangkapan layar dari dasbor kueri Dune](./dune_view.png)
 
 Anda dapat menemukan dasbor [di sini](https://dune.com/paulapivat/Learn-Ethereum). Klik pada tabel untuk melihat kueri (lihat juga di atas).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Berikut adalah keluaran SQL di Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Tangkapan layar dari daftar transaksi Ethereum](./list_of_txn.png)
 
 Blok tunggal ini yang ditambahkan ke rantai mengubah state dari Mesin Virtual Ethereum ([EVM](/developers/docs/evm/)). Terkadang puluhan, ratusan transaksi diverifikasi sekaligus. Dalam kasus khusus ini, 222 transaksi disertakan.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 Untuk blok 12396854, dari total 222 transaksi, 204 berhasil diverifikasi:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Tangkapan layar dari transaksi Ethereum yang berhasil](./successful_txn.png)
 
 Permintaan transaksi terjadi puluhan kali per detik, tetapi blok hanya ditambahkan secara berkala ([sumber](/developers/docs/blocks/)). Di bawah Bukti Kerja (PoW), sebuah blok ditambang rata-rata setiap 13 hingga 15 detik, dengan banyak variasi. Sejak [The Merge](/roadmap/merge/) pada bulan September 2022, Bukti Kepemilikan (PoS) membagi waktu menjadi slot 12 detik, dan setiap slot dapat memiliki paling banyak satu blok.
 
@@ -172,11 +172,11 @@ Jadi saat ini paling banyak bisa ada 86400 / 12 = 7200 blok per hari. Dalam prak
 
 Grafik untuk blok Ethereum yang diproduksi per hari (2016 - 2021) adalah:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Grafik yang menunjukkan produksi blok Ethereum harian](./daily_blocks.png)
 
 Jumlah rata-rata blok yang diproduksi setiap hari selama periode waktu ini adalah ~5.874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Grafik yang menunjukkan produksi blok Ethereum harian](./avg_daily_blocks.png)
 
 Kuerinya adalah:
 
@@ -220,7 +220,7 @@ Blok dibatasi ukurannya. Setiap blok memiliki batas gas, dan sejak [EIP-1559](/d
 
 Salah satu cara untuk mengonseptualisasikan batas gas blok adalah dengan menganggapnya sebagai **pasokan** ruang blok yang tersedia untuk mengelompokkan transaksi. Batas gas blok dapat dikueri dan divisualisasikan dari tahun 2016 hingga saat ini:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Grafik yang menunjukkan rata-rata batas gas Ethereum dari waktu ke waktu](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 Kemudian ada gas aktual yang digunakan setiap hari untuk membayar komputasi yang dilakukan di rantai Ethereum (misalnya, mengirim transaksi, memanggil kontrak pintar, pencetakan NFT). Ini adalah **permintaan** untuk ruang blok Ethereum yang tersedia:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Grafik yang menunjukkan gas Ethereum harian yang digunakan](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ Oleh karena itu kita dapat memahami harga gas sebagai fungsi dari permintaan unt
 
 Terakhir, kita mungkin ingin mengkueri harga gas harian rata-rata untuk rantai Ethereum, namun, melakukan hal itu akan menghasilkan waktu kueri yang sangat lama, jadi kita akan memfilter kueri kita ke jumlah rata-rata gas yang dibayarkan per transaksi oleh Yayasan Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Grafik yang menunjukkan penggunaan gas harian Yayasan Ethereum](./ef_daily_gas.png)
 
 Kita dapat melihat harga gas yang dibayarkan untuk semua transaksi yang dilakukan ke alamat Yayasan Ethereum selama bertahun-tahun. Berikut adalah kuerinya:
 

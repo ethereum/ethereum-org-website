@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/post-quantum-security-ethereum-roadmap/index.md",
   "generatedAt": "2026-04-29T05:59:57.716Z",
-  "rootHash": "9989768519dd",
+  "rootHash": "b9be0996adf5",
   "tree": {
-    "contentHash": "7ed1b51dc33b",
-    "anchorHash": "46cfeb26b934",
+    "contentHash": "6d8c1bad2919",
+    "anchorHash": "cf75d557663a",
     "children": {
       "frontmatter:title": {
         "contentHash": "d0bf90c57052",
@@ -54,8 +54,8 @@
         "anchorHash": "6f72c7925fad"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "4933a23552d0"
+        "contentHash": "4933a23552d0",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "92e654bcc412",

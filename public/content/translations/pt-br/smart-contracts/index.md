@@ -37,6 +37,8 @@ Uma metáfora simples para um contrato inteligente é uma máquina de venda auto
 
 A máquina de venda automática só dispensará o produto desejado depois que todos os requisitos forem atendidos. Se você não selecionar um produto ou não inserir dinheiro suficiente, a máquina de venda automática não entregará o seu produto.
 
+<VendingMachineDiagram />
+
 ## Execução automática {#automation}
 
 O principal benefício de um contrato inteligente é que ele executa deterministicamente um código inequívoco quando certas condições são atendidas. Não há necessidade de esperar que um humano interprete ou negocie o resultado. Isso remove a necessidade de intermediários de confiança.

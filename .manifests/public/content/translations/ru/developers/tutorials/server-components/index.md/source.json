@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/server-components/index.md",
   "generatedAt": "2026-11-28T07:23:19.944Z",
-  "rootHash": "1d220c4d9df8",
+  "rootHash": "298a46e8b06b",
   "tree": {
-    "contentHash": "654cb8c96344",
-    "anchorHash": "06f78037a870",
+    "contentHash": "129b57b125c5",
+    "anchorHash": "6dc3b8feff85",
     "children": {
       "frontmatter:title": {
         "contentHash": "56a48a830f91",
@@ -56,8 +56,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "4d0f3e3b3dae"
+        "contentHash": "4d0f3e3b3dae",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

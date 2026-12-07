@@ -20,7 +20,7 @@ summaryPoints:
 
 Однією з основ ReFi є концепція регенеративної економіки, започаткована Джоном Фуллертоном (John Fullerton) з Capital Institute. Він запропонував [вісім взаємопов'язаних принципів](https://capitalinstitute.org/8-principles-regenerative-economy/), які лежать в основі системного здоров'я:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Вісім взаємопов'язаних принципів](refi-regenerative-economy-diagram.png)
 
 Проєкти ReFi реалізують ці принципи за допомогою [смартконтрактів](/glossary/#smart-contract) та застосунків [децентралізованих фінансів (DeFi)](/glossary/#defi) для стимулювання регенеративної поведінки, наприклад, відновлення деградованих екосистем, і сприяння масштабній співпраці у вирішенні глобальних проблем, таких як зміна клімату та втрата біорізноманіття.
 

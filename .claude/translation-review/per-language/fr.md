@@ -1,5 +1,28 @@
 # French (fr) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.9/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `ide-term` `(EDI)` -> `(IDE)` (English and glossary.json form).
+
+**Open (warnings):**
+
+- `finney`/`szabo` lowercase; `Sanctionneur` vs glossary.json `Slasher`.
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (full re-translation), diffed against dev.
+
+Fixed (critical): `salutation` (this file's established term for greeting, 20 hits) replaced by `message d'accueil` in 9 lines, restored with gender agreement; `we are going to make it` drifted to `que nous allons configurer`, restored to `créer`; straight quotes `"..."` back to `« ... »` x2; link text `Nœud en tant que service` back to lowercase. Open: `Disconnect` instruction reworded to `cliquez sur`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `how-to-use-slither-to-find-smart-contract-bugs` had 5 headings regressed to English (`Exécuter un script`, `Ligne de commande`, `Arbres de syntaxe abstraite (AST)`, `Calcul de point fixe`, `Explorer les contrats et les fonctions`).
+
+**Open:** `events/organizing` lacks the `{#resources}` heading (also missing on dev). Slither tutorial still links `findbugs.sourceforge.net` where English moved to `spotbugs.github.io` (English drift, unchanged lines).
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 18 tutorials/pages (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
 

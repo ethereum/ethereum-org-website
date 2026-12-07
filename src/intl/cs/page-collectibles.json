@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "Odznak za 5 sloučených PR",
   "page-collectibles-code-content-developer-desc": "Jakékoli vylepšení sloučené do webu.",
   "page-collectibles-code-content-developer-title": "Vývojář",
-  "page-collectibles-code-content-gitpoap-1pr": "Odznak za sloučené PR",
-  "page-collectibles-code-content-gitpoap-desc": "Automaticky nárokovatelné po sloučení vašeho PR.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "Přejděte do našeho <a href=\"https://github.com/ethereum/ethereum-org-website\">repozitáře na GitHubu</a>",
   "page-collectibles-code-content-instructions-2": "Vyberte si problém, na kterém chcete pracovat",
   "page-collectibles-code-content-instructions-3": "Odešlete opravu nebo vylepšení",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "Dva přispěvatelé si povídají",
   "page-collectibles-contributor-progress-label": "Nárokováno",
   "page-collectibles-current-year-title": "Aktuální rok",
+  "page-collectibles-design-badge-alt": "Odznak za design a uživatelské testování",
+  "page-collectibles-developer-badge-alt": "Odznak vývojáře",
   "page-collectibles-get-started": "Začít",
   "page-collectibles-hero-description": "Dokažte, že jste pracovali na ethereum.org, onchain.",
   "page-collectibles-hero-header": "Sběratelské předměty Ethereum.org",
-  "page-collectibles-hero-title": "Odznaky",
   "page-collectibles-how-step1-desc": "na web",
   "page-collectibles-how-step1-title": "Přispějte",
   "page-collectibles-how-step2-desc": "na Discordu",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "Odznak za 10 000 slov",
   "page-collectibles-translations-250": "Odznak za 250 slov",
   "page-collectibles-translations-50000": "Odznak za 50 000 slov",
+  "page-collectibles-translations-badge-alt": "Odznak za překlady",
   "page-collectibles-translations-badge-desc": "Do jakéhokoli jazyka.",
   "page-collectibles-translations-desc": "Tyto odznaky oceňují minulé příspěvky do překladatelského programu ethereum.org, který se postupně ukončuje a již neprovádí onboarding nových překladatelů.",
-  "page-collectibles-translations-title": "Překlady"
+  "page-collectibles-translations-title": "Překlady",
+  "page-collectibles-writing-badge-alt": "Odznak autora"
 }

@@ -30,11 +30,11 @@ published: 2021-03-31
 
 1.  在導覽列中選擇「Select an app (選擇應用程式)」，然後點擊「Create new app (建立新應用程式)」，導覽至 Alchemy 儀表板中的「Create new app」頁面。
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world 建立應用程式](./hello-world-create-app.png)
 
 2. 將你的應用程式命名為「Hello World」，提供簡短描述，並選擇一個使用案例，例如「Infra & Tooling (基礎設施與工具)」。接著，搜尋「Ethereum」並選擇網路。
 
-![create app view hello world](./create-app-view-hello-world.png)
+![建立應用程式畫面 hello world](./create-app-view-hello-world.png)
 
 3. 點擊「Next (下一步)」繼續，然後點擊「Create app (建立應用程式)」，就完成了！你的應用程式應該會出現在導覽列的下拉式選單中，並提供可複製的 API 金鑰。
 
@@ -46,7 +46,7 @@ published: 2021-03-31
 
 如果你沒有看到 Sepolia 列出，請打開右上角的選單，選擇「Networks (網路)」，並在網路列表底部開啟「Show test networks (顯示測試網路)」（請參閱 [MetaMask 關於查看測試網的指南](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)）。然後在網路選擇選單中選擇「Sepolia」。
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia 範例](./metamask-sepolia-example.png)
 
 ## 第 4 步：從水龍頭添加以太幣 {#step-4}
 
@@ -205,7 +205,7 @@ contract HelloWorld {
 - 遵循[這些說明](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/)匯出你的私鑰
 - 請參閱下方以獲取 HTTP Alchemy API URL
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![取得 Alchemy API 金鑰](./get-alchemy-api-key.png)
 
 複製 Alchemy API URL
 
@@ -338,11 +338,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 如果我們前往 [Sepolia Etherscan](https://sepolia.etherscan.io/) 並搜尋我們的合約地址，我們應該能夠看到它已成功部署。交易看起來會像這樣：
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan 合約](./etherscan-contract.png)
 
 `From` 地址應該與你的 MetaMask 帳戶地址相符，而 To 地址會顯示「Contract Creation (合約建立)」，但如果我們點擊進入交易，我們會在 `To` 欄位中看到我們的合約地址：
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan 交易](./etherscan-transaction.png)
 
 恭喜！你剛剛將一個智能合約部署到了以太坊鏈上 🎉
 

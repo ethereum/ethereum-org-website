@@ -54,7 +54,7 @@ BLS'yi verimli kılan toplama özelliğinin (yüz binlerce imzayı tek bir imzad
 
 ### 2. Veri kullanılabilirliği: KZG taahhütleri {#data-availability-kzg}
 
-**Ne işe yarar**: KZG polinom taahhütleri, verilerin (özellikle toplamalardan gelen [blob](/glossary/#blob) verilerinin) her düğümün tamamını indirmesini gerektirmeden ağda kullanılabilir olmasını sağlar.
+**Ne işe yarar**: KZG polinom taahhütleri, verilerin (özellikle toplamalardan gelen [blob](/glossary/#proto-danksharding) verilerinin) her düğümün tamamını indirmesini gerektirmeden ağda kullanılabilir olmasını sağlar.
 
 **Neden savunmasızdır**: KZG taahhütleri, kuantum bilgisayarların saldırabileceği aynı matematiksel yapı olan eliptik eğri eşleşmelerine dayanır.
 

@@ -41,7 +41,9 @@ import {
   getKeyDerivationValues,
   getValidatorKeysValues,
 } from "./ValidatorKeys/model"
+import { getVendingMachineValues } from "./VendingMachine/model"
 import { getVerkleTreeValues } from "./VerkleTree/model"
+import { getZkProofGameValues } from "./ZkProofGame/model"
 
 /**
  * Every markdown diagram tag as text, for the agent-facing markdown
@@ -149,6 +151,15 @@ export const DIAGRAM_FIGURE_TEXT = {
       values: (text) => getAsyncVaultValues(text, "lifecycle", id),
     })),
   },
+  VendingMachineDiagram: {
+    prefix: "vending-machine",
+    values: getVendingMachineValues,
+  },
   VerkleTreeDiagram: { prefix: "verkle-tree", values: getVerkleTreeValues },
+  WebErasDiagram: { prefix: "web-eras", values: () => ({}) },
+  ZkProofGameDiagram: {
+    prefix: "zk-proof-game",
+    values: getZkProofGameValues,
+  },
   ZkRollupDiagram: { prefix: "zk-rollup", values: getZkRollupValues },
 } satisfies Record<string, DiagramFigureText>

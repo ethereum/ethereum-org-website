@@ -63,7 +63,7 @@ The account assumption changes too. Do not design new apps as if every user acco
 
 ## What is next {#whats-next}
 
-Ethereum's next named upgrade is Glamsterdam, with Block-level Access Lists (BALs) and enshrined proposer-builder separation (ePBS) as headline items. Together those make it safe to raise the block gas limit from 60 million today toward roughly 200 million, leaving more L1 capacity for builders to work with. Activation is expected in the second half of 2026. After Glamsterdam, [Hegotá](https://forkcast.org/upgrade/hegota/) is planned to follow, with Fork-choice enforced Inclusion Lists (FOCIL) selected as its headlining feature.
+Ethereum's next named upgrade is Glamsterdam, with Block-level Access Lists (BALs) and enshrined proposer-builder separation (ePBS) as headline items. Together they lay the groundwork for safely increasing layer 1 capacity. Glamsterdam is live on Sepolia, and the [Ethereum Foundation has announced](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) that Hoodi will activate on December 15, 2026 at 19:12:24 UTC with a 200 million block gas limit. Mainnet activation and its gas limit have not been announced. After Glamsterdam, [Hegotá](https://forkcast.org/upgrade/hegota/) is planned to follow, with Fork-choice enforced Inclusion Lists (FOCIL) selected as its headlining feature.
 
 For builders, the items worth tracking are more L1 capacity (BALs), more reliable transaction inclusion (FOCIL), and the path toward native account abstraction. ePBS, the other Glamsterdam headline, is mostly an infrastructure change that removes a trust dependency under L1 transaction inclusion. The direct app-level surface change is small.
 

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Ingia kwenye ethereum.org. Sahihi hii haigharimu chochote na haiwezi kuhamisha fedha.",
   "account-wallet-taken": "Mkoba huu tayari unatumiwa na akaunti nyingine.",
   "account-error": "Kuna kitu kimeenda kombo. Tafadhali jaribu tena.",
+  "account-error-busy": "Majaribio mengi mno kwa sasa. Tafadhali jaribu tena baadaye.",
   "account-passkey-default-name": "Kifunguo",
   "account-methods-title": "Njia za kuingia",
   "account-methods-hint": "Ongeza kifunguo cha pili au mkoba kama nakala mbadala, ili kupoteza kifaa kusipoteze akaunti yako.",
@@ -40,5 +41,9 @@
   "account-name-link": "Jina haliwezi kuonekana kama kiungo au anwani ya barua pepe.",
   "account-name-reserved": "Jina hilo linaweza kuonekana kama ethereum.org au timu yake. Jaribu lingine.",
   "account-name-language": "Jina hilo linajumuisha neno ambalo haturuhusu. Jaribu lingine.",
+  "account-name-step-title": "Chagua jina la kuonyesha",
+  "account-name-step-description": "Hivi ndivyo unavyoonekana kwenye wasifu wako. Tumechagua moja ili kuanza: libakishe, changanya ili kupata lingine au andika lako mwenyewe. Unaweza kulibadilisha wakati wowote kwenye wasifu wako.",
+  "account-name-shuffle": "Pendekeza jina lingine",
+  "account-name-step-continue": "Endelea",
   "account-name-edit": "Hariri jina la kuonyesha"
 }

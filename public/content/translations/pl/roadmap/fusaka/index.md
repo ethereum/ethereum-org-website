@@ -53,7 +53,7 @@ Rozwidlenia tylko dla parametrów blobów mogą być ustawiane przez klientów, 
 
 Kiedy bloby zostały po raz pierwszy dodane do sieci w aktualizacji Dencun, celem były 3. Liczba ta została zwiększona do 6 w Pectra, a po Fusaka może być teraz zwiększana w zrównoważonym tempie, niezależnie od tych głównych aktualizacji sieci.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Wykres przedstawiający średnią liczbę blobów na blok i rosnące cele wraz z aktualizacjami](./average-blob-count-per-block.webp)
 
 Źródło wykresu: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

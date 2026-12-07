@@ -86,12 +86,37 @@ export function assertStampScope(opts: {
   )
 }
 
+/**
+ * How a file+locale pair is handled before any English diff. A stamp run never
+ * calls the model: a locale file with no manifest is seeded (copy translated
+ * elsewhere), a missing locale file is skipped.
+ */
+export function routePair(opts: {
+  mode: string
+  stampOnly: boolean
+  hasLocale: boolean
+  hasManifest: boolean
+}): "seed" | "full" | "skip" | "incremental" {
+  if (opts.stampOnly) {
+    if (!opts.hasLocale) return "skip"
+    return opts.hasManifest ? "incremental" : "seed"
+  }
+  if (opts.mode === "full" || !opts.hasLocale || !opts.hasManifest)
+    return "full"
+  return "incremental"
+}
+
 assertStampScope({
   stampOnly,
   targetPaths,
   targetLanguages: targetLanguagesInput,
 })
-const mode = (process.env.MODE || "auto") as "auto" | "full" | "estimate"
+const MODES = ["auto", "full", "estimate", "alt_backfill"] as const
+const mode = (process.env.MODE || "auto") as (typeof MODES)[number]
+// An unknown mode would otherwise run as "auto" and translate
+if (!MODES.includes(mode)) {
+  throw new Error(`Unknown MODE "${mode}" (have: ${MODES.join(", ")})`)
+}
 const concurrency = parseInt(process.env.GEMINI_CONCURRENCY || "16", 10)
 
 // Parse GitHub repository from env (format: "owner/repo")
@@ -218,10 +243,25 @@ export function normalizeTargetPath(
 // Returns the matching excluded fragment if the path is in the do-not-translate
 // list, or null otherwise. Unlike validateTargetPath, this is non-fatal: callers
 // should filter excluded paths out and continue with whatever remains.
-export function getExcludedReason(targetPath: string): string | null {
+export function getExcludedReason(
+  targetPath: string,
+  userExcludes = excludePaths
+): string | null {
   if (!targetPath) return null
   for (const excluded of DO_NOT_TRANSLATE_PATHS) {
     if (targetPath.includes(excluded)) return excluded
+  }
+  return getUserExcludedReason(targetPath, userExcludes)
+}
+
+/** The `exclude_path` entry covering `targetPath`, or null. */
+export function getUserExcludedReason(
+  targetPath: string,
+  userExcludes = excludePaths
+): string | null {
+  for (const e of userExcludes) {
+    const p = normalizeTargetPath(e).replace(/\/+$/, "")
+    if (targetPath === p || targetPath.startsWith(`${p}/`)) return p
   }
   return null
 }

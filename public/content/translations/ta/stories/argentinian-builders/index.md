@@ -36,7 +36,7 @@ Devconnect நவம்பரில் [அர்ஜென்டினாவி�
 
 ஆனால் அவர்களுக்கு அது கிடைக்காதபோது, அதை ஒத்த எதையும் அவர்கள் தேடினார்கள்.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![எத்திரியம் DAI தேடல்களில் அர்ஜென்டினா முதலிடத்தில் உள்ளதைக் காட்டும் Google Search Trends ஸ்கிரீன்ஷாட்](./santiago2.jpeg)
 
 _[ஆதாரம்](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ _[ஆதாரம்](https://trends.google.com/trends/explore?date=2018-01-01%2
 
 நான் ஈர்க்கப்பட்டேன். 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire கோவொர்க்கிங் வீட்டின் படம்](./santiago3.jpeg)
 
 _[காசா வால்டேர் - ஆதாரம்](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ _[காசா வால்டேர் - ஆதாரம்](https://www.lanaci
 
 ஆனால் இவை அர்ஜென்டினாவில் பிறந்து வளர்ந்த பல திட்டங்களில் சில மட்டுமே.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![அர்ஜென்டினா கிரிப்டோ திட்டங்களின் லோகோக்களின் படத்தொகுப்பு](./santiago4.jpeg)
 
 மேலும் திட்டங்கள் மட்டுமல்ல.
 
@@ -68,13 +68,13 @@ _[காசா வால்டேர் - ஆதாரம்](https://www.lanaci
 
 நாங்கள் கிரிப்டோவைப் பயன்படுத்துவது மட்டுமல்ல—அதை உருவாக்குகிறோம்.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![அர்ஜென்டினா கிரிப்டோ திட்டங்களின் பட்டியல்](./santiago5.jpeg)
 
 மொத்த டெவலப்பர்களின் அடிப்படையில் ஒப்பிடும்போது, அமெரிக்காவை விட அர்ஜென்டினாவில் 2.8 மடங்கு அதிக செயலில் உள்ள Web3 உருவாக்குநர்கள் உள்ளனர் என்பது உங்களுக்குத் தெரியுமா?
 
 அதுவும் தங்கள் இருப்பிடத்தை தாங்களாகவே தெரிவிப்பவர்கள் மட்டுமே.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![நாடு வாரியாக Web3 டெவலப்பர்களின் விகிதம்](./santiago6.jpeg)
 
 _ஆதாரங்கள்: [எலக்ட்ரிக் கேபிடல் டெவலப்பர் அறிக்கை (Electric Capital Developer Report)](https://www.developerreport.com/), [GitHub புத்தாக்க வரைபடம் (GitHub Innovation Graph)](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ _ஆதாரங்கள்: [எலக்ட்ரிக் கேபிடல
 
 Vyper இன் முன்னோடியான ஒரு திறன் ஒப்பந்த மொழி, அர்ஜென்டினாவில் உள்ள ஒரு வீட்டிலிருந்து வந்த தணிக்கையின் அடிப்படையில் புழக்கத்திலிருந்து திரும்பப் பெறப்பட்டது என்பது சிலருக்கு மட்டுமே தெரியும்.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Serpent மொழி பற்றிய விட்டாலிக் புட்டெரின் ட்வீட்டின் ஸ்கிரீன்ஷாட்](./santiago7.jpeg)
 
 _[ஆதாரம்](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ _[ஆதாரம்](https://medium.com/@AugurProject/serpent-compiler-vulnerab
 
 (ஆம், கீழே உள்ள டி-ஷர்ட்டுகளில் “Devcon BA 2020” என்று எழுதப்பட்டுள்ளது)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020 டி-ஷர்ட்களை அணிந்திருக்கும் அர்ஜென்டினா பில்டர்களின் படம்](./santiago9.jpeg)
 
 _[ஆதாரம்](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[ஆதாரம்](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2
 
 இது பரவலாக்கத்திற்கான எத்திரியத்தின் உறுதிப்பாட்டைக் காட்டுகிறது என்பதற்காக மட்டுமல்லாமல், நாங்கள் எதனால் ஆனவர்கள் என்பதை உலகிற்குக் காட்ட முடியும் என்பதற்காகவும்தான்.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect கவரேஜிலிருந்து பியூனஸ் அயர்ஸின் வான்வழித் தோற்றம்](./santiago10.jpeg)
 
 _[ஆதாரம்](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

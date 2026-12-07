@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Visitar o Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Índice do validador",
   "comp-withdrawal-credentials-verify": "Verificar na {network}",
-  "page-staking-withdrawals-when": "Lançado!",
   "page-staking-image-alt": "Imagem do mascote Rinoceronte para o Staking Launchpad.",
   "page-staking-benefits-1-title": "Ganhe recompensas",
   "page-staking-benefits-1-description": "As recompensas são dadas por ações que ajudam a rede a alcançar o <a>consenso</a>. Você receberá recompensas por executar um software que agrupa transações adequadamente em novos blocos e verifica o trabalho de outros validadores, porque é isso que mantém a cadeia funcionando com segurança.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Como fazer stake dos seus ETH",
   "page-staking-toc-comparison-of-options": "Comparação de opções de staking",
   "page-staking-toc-further": "Leitura adicional",
-  "page-staking-dom-info-title": "Staking com Ethereum",
   "page-staking-join-community": "Junte-se à comunidade de stakers",
   "page-staking-join-community-desc": "EthStaker é uma comunidade para todos discutirem e aprenderem sobre staking no Ethereum. Junte-se a dezenas de milhares de membros de todo o mundo para obter conselhos, suporte e conversar sobre tudo relacionado a staking.",
   "page-staking-meta-description": "Uma visão geral do staking no Ethereum: os riscos, recompensas, requisitos e onde fazê-lo.",
   "page-staking-meta-title": "Staking no Ethereum: Como funciona?",
-  "page-staking-withdrawals-important-notices": "Avisos importantes",
-  "page-staking-withdrawals-important-notices-desc": "Os saques ainda não estão disponíveis. Leia o <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ do The Merge do Eth2 e pós-merge</a> para obter mais informações.",
   "page-upgrades-merge-btn": "Mais sobre o The Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Inscreva-se no Blog da EF</a> para receber notificações por e-mail sobre os últimos anúncios do protocolo.",
   "page-staking-any-amount": "Qualquer quantia",
   "page-staking-network-testnet": "Rede de teste {network}"
 }

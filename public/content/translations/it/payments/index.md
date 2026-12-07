@@ -19,7 +19,7 @@ Questo non è un sogno lontano: sta accadendo oggi su Ethereum. Sebbene le istit
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo di Ethereum sullo schermo del computer](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Ci sono stati tempi di risposta simili anche per le tragedie avvenute in India e
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Immagine del robot di Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Con Ethereum, tutti possono vedere come si muove il denaro e come vengono implem
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Immagine di una camminata](./walking.png)
 
 </div>
 

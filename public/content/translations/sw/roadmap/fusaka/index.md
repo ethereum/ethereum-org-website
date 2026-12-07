@@ -53,7 +53,7 @@ Michepuo ya kigezo cha blobu pekee inaweza kuwekwa na wateja, sawa na usanidi mw
 
 Wakati mablobu yalipoongezwa kwa mara ya kwanza kwenye mtandao katika sasisho la Dencun, lengo lilikuwa 3. Hiyo iliongezwa hadi 6 katika Pectra na, baada ya Fusaka, hiyo sasa inaweza kuongezwa kwa kiwango endelevu bila kutegemea masasisho haya makuu ya mtandao.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Chati inayoonyesha idadi ya wastani ya blobu kwa kila kitalu na malengo yanayoongezeka pamoja na masasisho](./average-blob-count-per-block.webp)
 
 Chanzo cha grafu: [Mablobu ya Ethereum - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

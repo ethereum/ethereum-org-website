@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/restaking-explained/index.md",
   "generatedAt": "2026-09-30T19:16:55.853Z",
-  "rootHash": "30b2c6c126a6",
+  "rootHash": "4a6e0f6aeb1a",
   "tree": {
-    "contentHash": "0cb97c5bdf8f",
-    "anchorHash": "22add6f2cc57",
+    "contentHash": "f35facfdc275",
+    "anchorHash": "2c9cb5b6900f",
     "children": {
       "frontmatter:title": {
         "contentHash": "5185b4d19595",
@@ -54,8 +54,8 @@
         "anchorHash": "7361fff8c7dc"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "fee35e745a2c"
+        "contentHash": "fee35e745a2c",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "7dc5c906fef2",

@@ -1,5 +1,44 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.9/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Ethash`, `Casper FFG` Latin (#141).
+
+**Open (warnings):**
+
+- `Pir`/`Peer` and other terms differ slightly from glossary.json.
+
+## PR #20071 (intl/pending-dev, run 47223568657) -- 2026-12-03 -- Score 7.5/10 (pre-fix)
+Scope: adding-wallets, data-and-analytics, `page-wallets-find-wallet.json` (1 key), `learn-quizzes.json` (2 keys), diffed against dev. First run with the paragraph restore (#20064).
+
+**Fixed (critical):** the restore did not hold on `adding-wallets`: about 22 paragraphs whose English was unchanged drifted from dev (heading `включення` -> `додавання`, `надійною` -> `хорошою репутацією`, `Спеціалізована` -> `Спеціальна`, `(dapp)`/`(PR)` expansions dropped, `(l2)` -> `(L2)` flips, rephrased nice-to-haves). File rebuilt from dev with only the fee-market bullet, `Налаштування комісій за газ` bullet and the new Walletbeat paragraph applied. `облікового запису` -> glossary `акаунта`; `Головній мережі` -> lowercase `головній мережі` in the fee-market key.
+
+**Open (warnings):** none new.
+
+## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.5/10 (pre-fix)
+Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
+
+**Fixed (critical):** whole-section re-translations restored to dev wording where English was unchanged (#104/#126/#130): `7702` security section, `glamsterdam` (heading declensions `Гламстердам` vs dev `Гламстердамі/-у`, `blob-об'єктів` -> `блобів`, `GiB`/`KiB` -> dev `ГіБ`/`КіБ`, `Фундація` kept), `building-on-ethereum-in-2026` (about 30 stylistic swaps; rebuilt from dev with only the Hoodi paragraph new). `web3`: `metaTitle` English (`What is web3 ...`); `Web3` Latin in four PR lines while the rest was `Веб3`, applied `Веб3`/`Веб1`/`Веб2` per ETHGlossary everywhere in the body; `(l1)`/`(L1)` long forms -> bare `L1` (#112). New text: `фіксовані стипендії газу` -> `фіксований запас газу (gas stipend)`; `Перекази ... генерують лог дозволить` ungrammatical bullet (EIP-7708) rewritten.
+
+**Open (warnings):** `7702` `title` still `Пектра 7702`; heading-count en=10 tr=8 on `7702` is pre-existing on dev; `Гегота`/`Hegotá` and `Головна мережа` as on dev.
+
+## PR #20052 (intl/pending-dev, run 46909966003) -- 2026-12-02 -- Score 9.0/10
+Scope: component-diagrams (1334 keys, none missing, ICU valid), page-courses (4 keys), zero-knowledge-proofs and smart-contracts (incremental, new diagram tags present).
+
+**Fixed (critical):** `zero-knowledge-proofs` ‘true’/‘false’ left as Latin `«true»`/`«false»` (3 sites; dev and ru use the translated forms) -> `«істину»`/`«хибність»`; `Кіскватера` -> `Кіскатера` (dev form, matches ru); `smart-contracts` vending list/paragraph `видає вам ваш товар` / `не видасть ваш товар` -> `видає вам товар` / `не видасть вам товар` (pronoun duplication, wrong dative). Diagram JSON `торговельний автомат` -> `торговий автомат` to match the markdown heading.
+
+**Open (warnings):** `page-courses` `upgrades-eips-intro-p1` and `gas-fees-intro-p1` drop one of the two English `<strong>` tags (unchanged lines, not in this PR's diff).
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9/10
+Scope: 59 markdown files (image-alt backfill plus incremental edits), 31 JSON namespaces incl. a full `page-courses.json` (4668 keys, none missing, ICU valid). Sweeps clean. Alts, Latin brand names, `облікові дані для виведення`, `сигнальний ланцюг`, `рівень 2 (L2)` correct on changed lines.
+
+**Fixed (2):** `prediction-markets/index.md` frontmatter `description` inserted in English by frontmatter propagation, translated; `how-to-check-and-remove-eip-7702-delegation:48` `ураженій мережі` (infected) -> `мережі, де є делегування`.
+
+**Open (warnings):** `ethereum-forks:97` `(EOA)` lost its `/glossary/#eoa` link (pre-existing, untouched line); unchanged lines carry `(l2)` lowercase (`how-to-use-a-bridge`, `web3`, `energy-consumption`); `gasless-token` heading-count (en=0) is a verify-structure quirk on an alt-only diff.
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.5/10
 Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 8 diffs read.
 

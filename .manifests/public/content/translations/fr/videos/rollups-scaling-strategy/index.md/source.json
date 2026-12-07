@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/rollups-scaling-strategy/index.md",
   "generatedAt": "2026-09-30T19:16:56.761Z",
-  "rootHash": "f8924d94f3ed",
+  "rootHash": "e1900fe31592",
   "tree": {
-    "contentHash": "0bdd651b2879",
-    "anchorHash": "0d1a4dd4b910",
+    "contentHash": "bd5d9332a7ba",
+    "anchorHash": "fe12113ab64c",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c0cfd975bea",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "09ff9fac1a18"
+        "contentHash": "09ff9fac1a18",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "e4b342c0b2da",

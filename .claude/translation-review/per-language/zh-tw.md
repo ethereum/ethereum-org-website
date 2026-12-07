@@ -1,5 +1,24 @@
 # Traditional Chinese (zh-tw) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.4/10 (about 5/10 before the fix)
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- About 65 `*-term` values were English from `api-term` to `liquid-staking-tokens-term` (#140): replaced with glossary.json/KB forms; Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `DeSci` bare while zh keeps `去中心化科学 (DeSci)`.
+
+## PR #20071 (intl/pending-dev) -- 2026-12-03 -- Score 7.5/10 pre-fix (9.0/10 after)
+Scope: adding-wallets, data-and-analytics, page-wallets-find-wallet.json, learn-quizzes.json. Fixed (critical): drifted unchanged lines in adding-wallets restored to dev (known-patterns #136), only the fee-market bullet, Customize-gas bullet and Walletbeat paragraph kept. JSON and data-and-analytics clean. Open: zh/zh-tw data-and-analytics still lack the Mobula and Envio sections (heading-count 12 vs 14, predates this PR).
+
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
+
+Fixed (critical): web3 `metaTitle` English fallback; unchanged paragraphs restored to dev wording (web3, glamsterdam, 7702); `智慧合約` back to glossary `智能合約`; `非同質化代幣 (NFT)` over bare `NFT` removed; `富薩卡 (Fusaka)`/`格蘭斯特丹 (Glamsterdam)` Latin glosses removed; `<strong>` kept where bold sits against CJK punctuation; `BALs` to `BAL`; 7702 `Ambire 的 7702` to `EIP-7702`. Open: new text mixes `燃料` and `Gas` for gas (dev mixes both too); 7702 `title`/`description` lack `EIP-` (pipeline).
+
 ## PR #19993 (intl/pending-dev) -- 2026-11-28 -- Score 9.0/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 15 developer tutorials (incremental), changed lines only; every courses value checked by script (ICU names, tags, hrefs), 80 courses keys and 5 tutorial diffs read.
 
@@ -251,3 +270,15 @@ Scope: gas page, translation-program page, page-developers-index.json (3 files),
 
 - `approve` rendered `授權` (authorize) -- `核准` fits the page; `滿區塊` vs dev `滿載區塊`.
 - `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)
+
+## PR #20029 (intl/pending-dev) -- 2026-12-01 -- Score 8.8/10
+Scope: 55 markdown files plus alt backfills, 36 JSON namespaces, changed lines only. Glossary lookups clean (佩克特拉, 默克爾證明, 委託, 助記詞, 智能帳戶).
+
+**Fixed in this branch:**
+
+- `how-to-mock-solidity-contracts-for-testing`: 13 lines used double-backtick code spans (``x``) where English has single; normalized (inline-code gate false positives)
+- `prediction-markets` frontmatter `description` was English; translated (known-patterns #120)
+
+**Open / notes:**
+
+- Double-backtick spans are a zh-tw-only habit (13 lines in one file, none in ja/ko/zh)

@@ -13,6 +13,7 @@ buttons:
   - content: Przeglądaj aplikacje
     toId: find-a-prediction-market
     isSecondary: false
+description: "Czym są rynki predykcyjne? Dowiedz się, jak rynki oparte na Ethereum pozwalają każdemu handlować wynikami wydarzeń ze świata rzeczywistego i dlaczego ich kursy mogą być tak trafne."
 ---
 
 Rynki predykcyjne pozwalają ludziom kupować i sprzedawać udziały w wynikach przyszłych zdarzeń. Cena udziału pokazuje, jak bardzo rynek jako całość uważa dany wynik za prawdopodobny. Przyciągnęły one szeroką uwagę podczas wyborów w USA w 2024 roku.

@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>नोट: इथेरियम निश्चित आकार के मान ("हैश") उत्पन्न करने के लिए <a href="https://wikipedia.org/wiki/Hash_function">हैश फ़ंक्शंस</a> का नियमित उपयोग करता है। हैश इथेरियम में एक महत्वपूर्ण भूमिका निभाते हैं, लेकिन अभी के लिए आप उन्हें सुरक्षित रूप से विशिष्ट आईडी मान सकते हैं।</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![प्रत्येक ब्लॉक के अंदर के डेटा सहित एक ब्लॉकचेन को दर्शाने वाला आरेख](./blockchain-diagram.png)
 
 _एक ब्लॉकचेन अनिवार्य रूप से एक लिंक्ड लिस्ट है; प्रत्येक ब्लॉक में पिछले ब्लॉक का संदर्भ होता है।_
 
@@ -61,7 +61,7 @@ Python डेवलपर्स जो इथेरियम के साथ �
 
 [इथेरियम क्लाइंट्स](/developers/docs/nodes-and-clients/) को [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP, या Websockets द्वारा पहुँच योग्य होने के लिए कॉन्फ़िगर किया जा सकता है, इसलिए Web3.py को इस कॉन्फ़िगरेशन को प्रतिबिंबित करने की आवश्यकता होगी। Web3.py इन कनेक्शन विकल्पों को **प्रदाता (providers)** के रूप में संदर्भित करता है। आप Web3.py इंस्टेंस को अपने नोड से जोड़ने के लिए तीन प्रदाताओं में से एक को चुनना चाहेंगे।
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![यह दर्शाने वाला आरेख कि कैसे Web3.py आपके एप्लिकेशन को इथेरियम नोड से जोड़ने के लिए IPC का उपयोग करता है](./web3py-and-nodes.png)
 
 _इथेरियम नोड और Web3.py को एक ही प्रोटोकॉल के माध्यम से संचार करने के लिए कॉन्फ़िगर करें, उदाहरण के लिए, इस आरेख में IPC।_
 
@@ -164,7 +164,7 @@ Web3 मॉड्यूल पर अन्य उपयोगिता वि�
 
 हालाँकि यह इसे करने का एक "वास्तविक" तरीका है, सिंकिंग प्रक्रिया में घंटों लगते हैं और यदि आप केवल एक विकास वातावरण चाहते हैं तो यह अनावश्यक है। Web3.py इस उद्देश्य के लिए एक चौथा प्रदाता, **EthereumTesterProvider** उजागर करता है। यह टेस्टर प्रदाता एक सिम्युलेटेड इथेरियम नोड से जुड़ता है जिसमें आरामदेह अनुमतियाँ और खेलने के लिए नकली मुद्रा होती है।
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![आपके Web3.py एप्लिकेशन को एक सिम्युलेटेड इथेरियम नोड से जोड़ने वाले EthereumTesterProvider को दर्शाने वाला आरेख](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider एक सिम्युलेटेड नोड से जुड़ता है और त्वरित विकास वातावरण के लिए उपयोगी है।_
 

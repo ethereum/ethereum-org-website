@@ -12,6 +12,7 @@
   "tool-across-toolkit-description": "Across toolkit은 Across를 통한 브릿징 및 인텐트 기반 전송을 위한 SDK입니다. 빌더는 애플리케이션 코드에서 견적을 가져오고, 입금을 제출하고, 체인 간에 자금을 이동하기 위해 이를 가져옵니다.",
   "tool-act-description": "Act는 EVM 프로그램의 모든 동작을 설명하기 위한 이더리움의 선언적 사양 언어 및 툴체인으로, SMT 솔버, 정리 증명기 또는 경제 분석 도구가 구체적인 구현에 대한 자동 정제 증명을 포함하여 바이트코드 수준의 정확성과 인센티브 호환성을 추론할 수 있도록 합니다.",
   "tool-aderyn-description": "Aderyn은 프로토콜 엔지니어와 보안 연구원이 Solidity 코드베이스에서 취약점을 찾을 수 있도록 설계된 Cyfrin의 오픈 소스 Rust 기반 Solidity 스마트 컨트랙트 정적 분석기입니다.",
+  "tool-aeon-sc-audit-description": "이더리움 및 EVM L2의 Solidity 리포지토리와 라이브 검증된 컨트랙트를 감사하는 에이전트 스킬로, Claude Code에서 실행하거나 오픈 소스 Aeon 프레임워크에서 일정에 따라 실행할 수 있습니다. 먼저 프로토콜 불변성을 모델링하고, Slither와 함께 각 불변성을 깨는 경로를 찾는 에이전트 기반 소스 검토를 실행하며, 모든 후보를 적대적으로 검증하고, Echidna 또는 Medusa 퍼징으로 위반 사항을 증명하려고 시도한 후, 심각도가 평가된 감사 보고서를 작성합니다.",
   "tool-agent-commerce-gateway-description": "Agent Commerce Gateway는 자체 호스팅되는 비수탁형 게이트웨이로, 기존 HTTP API를 AI 에이전트 앞에 배치하여 HTTP 또는 MCP를 통해 엔드포인트를 노출하고 x402 또는 실험적인 MPP 결제로 요금을 청구합니다. 유료 호출은 EIP-3009 transferWithAuthorization을 통해 Base와 같은 EVM 네트워크에서 USDC로 판매자 지갑에 직접 정산되므로, 빌더는 백엔드에 결제 코드를 추가하지 않고도 에이전트에게 요청당 요금을 청구할 수 있습니다.",
   "tool-agora-description": "Agora는 Optimism, ENS 및 Uniswap을 포함한 프로토콜에서 대리인 투표를 실행하는 데 사용하는 온체인 거버넌스 애플리케이션입니다. 빌더가 가져오는 라이브러리가 아니라 DAO가 배포하는 Next.js 애플리케이션입니다.",
   "tool-alchemy-aa-sdk-account-kit-description": "Account Kit으로 제공되는 Alchemy aa-sdk는 내장형 지갑과 가스 관리자를 갖춘 풀스택 스마트 지갑 SDK입니다. 애플리케이션 빌더는 별도의 지갑 앱 없이 사용자에게 계정과 스폰서 트랜잭션을 제공하기 위해 이를 사용합니다.",

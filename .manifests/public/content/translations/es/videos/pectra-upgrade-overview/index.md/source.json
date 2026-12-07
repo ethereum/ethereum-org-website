@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/pectra-upgrade-overview/index.md",
   "generatedAt": "2026-09-30T18:42:14.714Z",
-  "rootHash": "244cd2ed2fda",
+  "rootHash": "272cefa56ba7",
   "tree": {
-    "contentHash": "4b34f39ea80a",
-    "anchorHash": "3dd0d3ae3bf8",
+    "contentHash": "d0aa7d0bbb06",
+    "anchorHash": "d99f7b9bf12a",
     "children": {
       "frontmatter:title": {
         "contentHash": "5d1c5cfd1495",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "44eec1fef25a"
+        "contentHash": "44eec1fef25a",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "acbd1afeb800",

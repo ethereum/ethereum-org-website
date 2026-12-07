@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Slither nasıl kullanılır {#how-to-use-slither}
@@ -22,35 +22,51 @@ Bu eğitimin amacı, akıllı sözleşmelerdeki hataları otomatik olarak bulmak
 
 ## Kurulum {#installation}
 
-Slither, Python >= 3.6 gerektirir. pip aracılığıyla veya Docker kullanılarak kurulabilir.
+Slither, Python 3.10 veya daha yeni bir sürüm gerektirir. [uv](https://github.com/astral-sh/uv) ile, sanal bir ortam içinde pip ile veya Docker kullanılarak kurulabilir.
 
-pip aracılığıyla Slither:
+uv aracılığıyla Slither:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
+```
+
+Sanal bir ortam içinde pip aracılığıyla Slither:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
+```
+
+Projeniz Foundry veya Hardhat gibi [desteklenen bir derleme çerçevesi](https://github.com/crytic/crytic-compile) kullanmıyorsa, Slither'ın Solidity derleyicisine (`solc`) ihtiyacı vardır. [solc-select](https://github.com/crytic/solc-select), derleyici sürümlerini kurmanıza ve bunlar arasında geçiş yapmanıza olanak tanır. Yukarıdaki pip kurulumu bunu sanal ortama dahil eder; uv ile `uv tool install solc-select` kullanarak kurabilirsiniz. Sözleşmelerinizin kullandığı sürümü seçin, örneğin:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
 Docker aracılığıyla Slither:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
 ```
 
-_Son komut, eth-security-toolbox'ı mevcut dizininize erişimi olan bir Docker içinde çalıştırır. Dosyaları ana makinenizden değiştirebilir ve araçları Docker'daki dosyalar üzerinde çalıştırabilirsiniz_
+_Son komut, mevcut dizininize erişimi olan bir Docker içinde [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) çalıştırır. Dosyaları ana makinenizden değiştirebilir ve araçları Docker'daki dosyalar üzerinde çalıştırabilirsiniz._
 
 Docker içinde şunu çalıştırın:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+İmaj, önceden kurulmuş birkaç `solc` sürümüyle birlikte gelir. Bunları listelemek için `solc-select versions` kullanın ve sürümleri değiştirmek için yukarıda gösterildiği gibi `solc-select install` ve `solc-select use` kullanın.
 
 ### Bir betik çalıştırma {#running-a-script}
 
 Python 3 ile bir Python betiği çalıştırmak için:
 
-```bash
+```sh
 python3 script.py
 ```
 
@@ -58,13 +74,11 @@ python3 script.py
 
 **Komut satırı ve kullanıcı tanımlı betikler.** Slither, birçok yaygın hatayı bulan önceden tanımlanmış bir dizi dedektörle birlikte gelir. Slither'ı komut satırından çağırmak tüm dedektörleri çalıştıracaktır, statik analiz hakkında detaylı bilgiye gerek yoktur:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Dedektörlere ek olarak Slither, [yazıcıları (printers)](https://github.com/crytic/slither#printers) ve [araçları](https://github.com/crytic/slither#tools) aracılığıyla kod inceleme yeteneklerine sahiptir.
-
-Özel dedektörlere ve GitHub entegrasyonuna erişim sağlamak için [crytic.io](https://github.com/crytic) kullanın.
+Dedektörlere ek olarak Slither, [yazıcıları](https://github.com/crytic/slither#printers) ve [araçları](https://github.com/crytic/slither#tools) aracılığıyla kod inceleme yeteneklerine sahiptir.
 
 ## Statik analiz {#static-analysis}
 
@@ -103,7 +117,7 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 Slither, solc tarafından dışa aktarılan AST'yi kullanır.
 
-Oluşturulması basit olsa da AST iç içe geçmiş bir yapıdır. Bazen analiz edilmesi en kolay şey değildir. Örneğin, `a + b <= a` ifadesi tarafından kullanılan işlemleri tanımlamak için önce `<=` ve ardından `+` analiz edilmelidir. Yaygın bir yaklaşım, ağaçta özyinelemeli olarak gezinen ziyaretçi (visitor) desenini kullanmaktır. Slither, [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) içinde genel bir ziyaretçi içerir.
+Oluşturması basit olsa da AST iç içe geçmiş bir yapıdır. Bazen analiz edilmesi en kolay şey değildir. Örneğin, `a + b <= a` ifadesi tarafından kullanılan işlemleri belirlemek için önce `<=` ve ardından `+` analiz edilmelidir. Yaygın bir yaklaşım, ağaçta özyinelemeli olarak gezinen ziyaretçi (visitor) desenini kullanmaktır. Slither, [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) içinde genel bir ziyaretçi içerir.
 
 Aşağıdaki kod, ifadenin bir toplama işlemi içerip içermediğini tespit etmek için `ExpressionVisitor` kullanır:
 
@@ -113,6 +127,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # expression'ı ziyaret eden super().__init__()'den önce ayarlanmalıdır
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # ifade, test edilecek ifadedir
+visitor = HasAddition(expression) # expression, test edilecek ifadedir
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,17 +190,17 @@ Veri bağımlılığı kullanımına bir örnek [tehlikeli kesin eşitlik dedekt
 
 #### Sabit nokta hesaplaması {#fixed-point-computation-2}
 
-Analiziniz CFG'de geziniyor ve kenarları takip ediyorsa, daha önce ziyaret edilmiş düğümleri görmeniz muhtemeldir. Örneğin, aşağıda gösterildiği gibi bir döngü sunulursa:
+Analiziniz CFG'de geziniyor ve kenarları takip ediyorsa, muhtemelen daha önce ziyaret edilmiş düğümleri göreceksiniz. Örneğin, aşağıda gösterildiği gibi bir döngü sunulursa:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-Analizinizin ne zaman duracağını bilmesi gerekecektir. Burada iki ana strateji vardır: (1) her düğüm üzerinde sonlu sayıda yineleme yapmak, (2) _sabit nokta (fixpoint)_ adı verilen bir değeri hesaplamak. Sabit nokta temel olarak bu düğümü analiz etmenin anlamlı bir bilgi sağlamadığı anlamına gelir.
+Analizinizin ne zaman duracağını bilmesi gerekecektir. Burada iki ana strateji vardır: (1) her düğüm üzerinde sonlu sayıda yineleme yapmak, (2) _sabit nokta_ (fixpoint) adı verilen bir değeri hesaplamak. Sabit nokta temel olarak bu düğümü analiz etmenin anlamlı bir bilgi sağlamadığı anlamına gelir.
 
-Kullanılan sabit noktaya bir örnek yeniden giriş dedektörlerinde bulunabilir: Slither düğümleri keşfeder ve harici çağrıları, depolamaya yazma ve okuma işlemlerini arar. Bir sabit noktaya ulaştığında ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), keşfi durdurur ve farklı yeniden giriş desenleri ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) aracılığıyla bir yeniden giriş olup olmadığını görmek için sonuçları analiz eder.
+Kullanılan sabit noktaya bir örnek yeniden giriş dedektörlerinde bulunabilir: Slither düğümleri keşfeder ve harici çağrıları, depolamaya yazma ve okuma işlemlerini arar. Bir sabit noktaya ulaştığında ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), keşfi durdurur ve farklı yeniden giriş desenleri ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) aracılığıyla bir yeniden giriş olup olmadığını görmek için sonuçları analiz eder.
 
 Verimli sabit nokta hesaplaması kullanarak analizler yazmak, analizin bilgilerini nasıl yaydığının iyi anlaşılmasını gerektirir.
 
@@ -209,7 +228,7 @@ Bir `Slither` nesnesi şunlara sahiptir:
 
 - `contracts (list(Contract)`: sözleşmelerin listesi
 - `contracts_derived (list(Contract)`: başka bir sözleşme tarafından miras alınmayan sözleşmelerin listesi (sözleşmelerin alt kümesi)
-- `get_contract_from_name (str)`: Adından bir sözleşme döndürür
+- `get_contract_from_name (str)`: Bu ada sahip sözleşmelerin bir listesini döndürür (ilki için `[0]` kullanın)
 
 Bir `Contract` nesnesi şunlara sahiptir:
 
@@ -218,17 +237,17 @@ Bir `Contract` nesnesi şunlara sahiptir:
 - `modifiers (list(Modifier))`: İşlevlerin listesi
 - `all_functions_called (list(Function/Modifier))`: Sözleşme tarafından ulaşılabilen tüm dahili işlevlerin listesi
 - `inheritance (list(Contract))`: Miras alınan sözleşmelerin listesi
-- `get_function_from_signature (str)`: İmzasından bir İşlev (Function) döndürür
-- `get_modifier_from_signature (str)`: İmzasından bir Değiştirici (Modifier) döndürür
-- `get_state_variable_from_name (str)`: Adından bir Durum Değişkeni (StateVariable) döndürür
+- `get_function_from_signature (str)`: İmzasından bir İşlev döndürür
+- `get_modifier_from_signature (str)`: İmzasından bir Değiştirici döndürür
+- `get_state_variable_from_name (str)`: Adından bir Durum Değişkeni döndürür
 
 Bir `Function` veya `Modifier` nesnesi şunlara sahiptir:
 
 - `name (str)`: İşlevin adı
-- `contract (contract)`: işlevin bildirildiği sözleşme
+- `contract (contract)`: İşlevin bildirildiği sözleşme
 - `nodes (list(Node))`: İşlevin/değiştiricinin CFG'sini oluşturan düğümlerin listesi
 - `entry_point (Node)`: CFG'nin giriş noktası
 - `variables_read (list(Variable))`: Okunan değişkenlerin listesi
 - `variables_written (list(Variable))`: Yazılan değişkenlerin listesi
-- `state_variables_read (list(StateVariable))`: Okunan durum değişkenlerinin listesi (okunan değişkenlerin alt kümesi)
-- `state_variables_written (list(StateVariable))`: Yazılan durum değişkenlerinin listesi (yazılan değişkenlerin alt kümesi)
+- `state_variables_read (list(StateVariable))`: Okunan durum değişkenlerinin listesi (`variables_read` alt kümesi)
+- `state_variables_written (list(StateVariable))`: Yazılan durum değişkenlerinin listesi (`variables_written` alt kümesi)

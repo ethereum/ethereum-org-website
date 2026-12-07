@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/latest/building-on-ethereum-in-2026/index.md",
-  "generatedAt": "2026-06-03T06:58:24.524Z",
-  "rootHash": "faf287d2c5d1",
+  "generatedAt": "2026-12-02T23:10:12.083Z",
+  "rootHash": "07c653e0f62f",
   "tree": {
-    "contentHash": "810bfd603a8e",
-    "anchorHash": "f61306304fde",
+    "contentHash": "0d1272de6c6d",
+    "anchorHash": "04e0df0300a1",
     "children": {
       "frontmatter:title": {
         "contentHash": "32e25300411b",
@@ -55,8 +55,8 @@
         "anchorHash": "d04b0e60b713"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "dffd871a1f2f"
+        "contentHash": "dffd871a1f2f",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",
@@ -218,32 +218,42 @@
         ]
       },
       "whats-next": {
-        "contentHash": "fa429daeded1",
-        "anchorHash": "05e1f0bba5b3",
+        "contentHash": "f97179336df8",
+        "anchorHash": "313054470516",
         "labelHash": "8cfb34cea155",
         "children": {
           "_label": {
             "contentHash": "8cfb34cea155",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:1": {
-            "contentHash": "37b6195757cc",
+          "prose:2": {
+            "contentHash": "f893709013ae",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
+            "contentHash": "71e362a11627",
+            "anchorHash": "cb9501741aff"
+          },
+          "prose:3": {
+            "contentHash": "8c7aaeda5c03",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:1": {
             "contentHash": "72bdb517afef",
             "anchorHash": "54e7ad503c0f"
           },
-          "prose:2": {
+          "prose:4": {
             "contentHash": "81403b0b9d6f",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:1",
+          "prose:2",
           "link:0",
-          "prose:2"
+          "prose:3",
+          "link:1",
+          "prose:4"
         ]
       },
       "what-to-build-differently-now": {
@@ -435,5 +445,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3d9ccec5aac63a907c96f18f2699f8c05f31816d"
+  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
 }

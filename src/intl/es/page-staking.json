@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Visitar Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Índice de validador",
   "comp-withdrawal-credentials-verify": "Verificar en {network}",
-  "page-staking-withdrawals-when": "¡Implementado!",
   "page-staking-image-alt": "Imagen de la mascota rinoceronte para el Staking Launchpad.",
   "page-staking-benefits-1-title": "Gane recompensas",
   "page-staking-benefits-1-description": "Las recompensas se otorgan por acciones que ayudan a la red a alcanzar el <a>consenso</a>. Obtendrá recompensas por ejecutar software que agrupa correctamente las transacciones en nuevos bloques y verifica el trabajo de otros validadores, porque eso es lo que mantiene la cadena funcionando de forma segura.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Cómo hacer staking con tu ETH",
   "page-staking-toc-comparison-of-options": "Comparación de opciones de staking",
   "page-staking-toc-further": "Lecturas adicionales",
-  "page-staking-dom-info-title": "Staking con Ethereum",
   "page-staking-join-community": "Únete a la comunidad de stakers",
   "page-staking-join-community-desc": "EthStaker es una comunidad para que todos debatan y aprendan sobre el staking en Ethereum. Únete a decenas de miles de miembros de todo el mundo para obtener consejos, apoyo y hablar sobre todo lo relacionado con el staking.",
   "page-staking-meta-description": "Una descripción general del staking en Ethereum: los riesgos, las recompensas, los requisitos y dónde hacerlo.",
   "page-staking-meta-title": "Staking en Ethereum: ¿cómo funciona?",
-  "page-staking-withdrawals-important-notices": "Avisos importantes",
-  "page-staking-withdrawals-important-notices-desc": "Los retiros aún no están disponibles. Lee las <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Preguntas frecuentes sobre La Fusión de Eth2 y posteriores a la fusión</a> para obtener más información.",
   "page-upgrades-merge-btn": "Más sobre La Fusión",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Suscríbete al blog de la EF</a> para recibir notificaciones por correo electrónico sobre los últimos anuncios del protocolo.",
   "page-staking-any-amount": "Cualquier cantidad",
   "page-staking-network-testnet": "Red de prueba {network}"
 }

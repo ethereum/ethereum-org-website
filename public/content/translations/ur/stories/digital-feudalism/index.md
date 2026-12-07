@@ -29,7 +29,7 @@ lang: ur
 
 ان کی شرائط بدل جاتی ہیں۔ آپ کا کام غائب ہو جاتا ہے۔ 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![ایک ویڈیو گیم ایکسپلورر کردار ایک بند دروازے پر کھڑا ہے](./tarrance-image-1.png)
 
 گیمنگ سے زیادہ ڈیجیٹل جاگیرداری کہیں اور واضح نہیں ہے۔
 
@@ -37,13 +37,13 @@ lang: ur
 
 [<span dir="ltr">'Stop Killing Games'</span> تحریک](https://en.wikipedia.org/wiki/Stop_Killing_Games) اس لیے موجود ہے کیونکہ کھلاڑی اب تنگ آ چکے ہیں۔ 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![ویڈیو گیم کا سکرین شاٹ جس میں صارف کی رسائی منسوخ کر دی گئی ہے](./tarrance-2.png)
 
 یہ ایتھیریم کی مشہور ابتدائی کہانی کا حصہ ہے۔
 
 جب <span dir="ltr">Blizzard</span> نے وٹالک بوٹرین (ایتھیریم کے شریک بانی) کے <span dir="ltr">World of Warcraft</span> کردار کو کمزور (nerf) کیا، تو انہیں خطرے کا احساس ہوا: مرکزی کنٹرول کا مطلب ہے کہ آپ کی بنائی ہوئی ہر چیز کو کسی بھی وقت تباہ کیا جا سکتا ہے۔ 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![ایک ویڈیو گیم ایکسپلورر کردار رونز کو دیکھ رہا ہے](./tarrance-3.png) 
 
 یہاں تک کہ جب گیمز باقی رہتی ہیں، تب بھی آپ کی بنائی ہوئی ہر چیز خطرے میں ہوتی ہے۔
 
@@ -59,7 +59,7 @@ lang: ur
 
 انہوں نے آتش بازی کی اور الوداع کہا۔ یہ ایک ایسی دنیا کا جنازہ تھا جسے انہوں نے بنایا اور پیار کیا لیکن کبھی اس کے مالک نہیں تھے۔ 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies گیم بند ہونے کے ان-گیم ایونٹ کے دوران گیم کے منظر اور کمیونٹی کا سکرین شاٹ](./tarrance-4.png) 
 
 ## کیا ہوتا ہے جب کھلاڑی اپنی دنیاؤں کو کنٹرول کرتے ہیں {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ lang: ur
 
 حقوق کا ایک ڈیجیٹل اعلان۔
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![حقوق کے ڈیجیٹل اعلان کی عکاسی](./tarrance-5.png) 
 
 [آن چین](/gaming/) گیمنگ کی روح اوپن سورس کی روح ہے۔
 
@@ -77,13 +77,13 @@ lang: ur
 
 اب [<span dir="ltr">Dojo</span>](https://dojoengine.org/) جیسے آن چین انجن گیم سٹوڈیوز کو مرکزی سرورز پر گیمز بھیجنے کا متبادل پیش کرتے ہیں۔
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![ایک مہم کی تصویر کا سکرین شاٹ جس پر 'The unity runtime fee is dead' لکھا ہے](./tarrance-6.png) 
 
 رچرڈ گارفیلڈ نے <span dir="ltr">Hasbro</span> کا پہلا بلین ڈالر برانڈ، *<span dir="ltr">Magic: The Gathering</span>* بنایا۔ 
 
 اب وہ آن چین گیمز بنا رہے ہیں تاکہ کھلاڑی "ان گیمز کو اس وقت بھی کھیلتے رہیں جب ہم باضابطہ طور پر ان کی سپورٹ بند کر دیں۔"
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gathering کارڈز کے ڈیک کی تصویر](./tarrance-7.png) 
 
 اس کی شروعات [ڈوم ہوفمین کے](https://domhofmann.com/) [<span dir="ltr">Loot</span> پروجیکٹ](https://www.lootproject.com/) سے ہوئی۔
 
@@ -93,7 +93,7 @@ lang: ur
 - [<span dir="ltr">Cartridge</span>](https://cartridge.gg/) جیسے بلڈرز نے اسے حقیقت میں بدل دیا۔
 - [<span dir="ltr">Dojo</span>](https://dojoengine.org/) جیسے انجن دنیاؤں کو بائی ڈیفالٹ اوپن بناتے ہیں۔
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Loot NFT بیگ جس میں آٹھ آئٹمز درج ہیں: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 اگر آپ جاننا چاہتے ہیں کہ ڈیجیٹل جاگیرداری سے بچنا کیسا لگتا ہے، تو صرف میری بات پر یقین نہ کریں۔
 
@@ -101,7 +101,7 @@ lang: ur
 
 جس مستقبل کی میں بات کر رہا ہوں؟ وہ لائیو ہے۔
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Loot Survivor ویڈیو گیم کا سکرین شاٹ جس میں ایک نائٹ کو مونسٹر سے لڑتے ہوئے دکھایا گیا ہے](./tarrance-9.png) 
 
 ## کرپٹو کو غائب کرنا {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ lang: ur
 
 آگ لگنا ناگزیر تھا۔ مرکزیت ایک انتخاب تھا۔ 
 
-![Illustration of books burning](./tarrance-10.png) 
+![کتابیں جلانے کی عکاسی](./tarrance-10.png) 
 
 آن چین گیمز بنانا آپ کی دنیاؤں کے لیے ایک محفوظ تجوری بنانا نہیں ہے۔
 
@@ -157,7 +157,7 @@ lang: ur
 
 کاپی کیا گیا، وسعت دی گئی، دوبارہ بنایا گیا، محفوظ کیا گیا، نہ کہ کسی ایک دروازے کے پیچھے بند کیا گیا۔ 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![دنیا کے نقشے کی عکاسی جس میں چمکتے ہوئے نوڈز ممالک کے درمیان جڑے ہوئے ہیں](./tarrance-11.png) 
 
 جب کوڈ آن چین ہوتا ہے:
 
@@ -179,7 +179,7 @@ lang: ur
 
 یہ صرف بہتر گیمنگ نہیں ہے۔ یہ آزادی ہے۔ 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![ایک ویڈیو گیم ایکسپلورر کردار جو زمین کے سیاروں سے بھرے رات کے آسمان میں چمکتی ہوئی زمین کو دیکھ رہا ہے](./tarrance-12.png) 
 
 <Divider />
 

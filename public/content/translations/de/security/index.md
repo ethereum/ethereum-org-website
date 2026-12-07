@@ -79,7 +79,7 @@ Es ist unmöglich, Betrüger vollständig zu stoppen, aber wir können sie wenig
 
 ### Twitter-Anzeigen-Phishing {#ad-phishing}
 
-![Twitter link phishing](./twitterPhishingScam.png)
+![Twitter-Link-Phishing](./twitterPhishingScam.png)
 
 Es gibt eine Methode zur Manipulation der Link-Vorschau-Funktion (Unfurling) von Twitter (auch bekannt als X), um Benutzer potenziell in dem Glauben zu täuschen, sie würden eine legitime Website besuchen. Diese Technik nutzt den Mechanismus von Twitter zur Generierung von Vorschauen für in Tweets geteilte URLs aus und zeigt beispielsweise _von ethereum.org_ an (siehe oben), während sie in Wirklichkeit auf eine bösartige Website umgeleitet werden.
 
@@ -97,7 +97,7 @@ Diese Betrügereien geben in der Regel ein begrenztes Zeitfenster vor, um das Gi
 
 Eine aufsehenerregende Version davon ereignete sich im Juli 2020, als die Twitter-Konten prominenter Persönlichkeiten und Organisationen gehackt wurden. Der Hacker postete gleichzeitig ein Bitcoin-Giveaway auf den gehackten Konten. Obwohl die irreführenden Tweets schnell bemerkt und gelöscht wurden, gelang es den Hackern dennoch, mit 11 Bitcoin (oder 500.000 US-Dollar Stand September 2021) davonzukommen.
 
-![A scam on Twitter](./appleTwitterScam.png)
+![Ein Betrug auf Twitter](./appleTwitterScam.png)
 
 ### Promi-Giveaway {#celebrity-giveaway}
 
@@ -107,7 +107,7 @@ Vitalik Buterin wird bei diesem Betrug am häufigsten verwendet, aber auch viele
 
 **Giveaways sind immer Betrug. Wenn Sie Ihre Gelder an diese Konten senden, werden Sie sie für immer verlieren.**
 
-![A scam on YouTube](./youtubeScam.png)
+![Ein Betrug auf YouTube](./youtubeScam.png)
 
 ### Support-Betrug {#support-scams}
 
@@ -115,7 +115,7 @@ Kryptowährung ist eine relativ junge und missverstandene Technologie. Ein häuf
 
 Ein Großteil der Diskussionen über Ethereum findet auf Discord statt. Support-Betrüger finden ihr Ziel in der Regel, indem sie in öffentlichen Discord-Kanälen nach Support-Fragen suchen und dem Fragesteller dann eine private Nachricht senden, in der sie Unterstützung anbieten. Durch den Aufbau von Vertrauen versuchen Support-Betrüger, Sie dazu zu bringen, Ihre privaten Schlüssel preiszugeben oder Ihre Gelder an ihre Wallets zu senden.
 
-![A support scam on Discord](./discordScam.png)
+![Ein Support-Betrug auf Discord](./discordScam.png)
 
 Als allgemeine Regel gilt, dass Mitarbeiter niemals über private, inoffizielle Kanäle mit Ihnen kommunizieren werden. Einige einfache Dinge, die Sie im Umgang mit dem Support beachten sollten:
 
@@ -162,7 +162,7 @@ Diese Betrüger finden oft Ziele, indem sie gefälschte Konten auf YouTube verwe
 
 **Vertrauen Sie keinen Fremden im Internet, die in Ihrem Namen investieren wollen. Sie werden Ihre Krypto verlieren.**
 
-![A trading broker scam on YouTube](./brokerScam.png)
+![Ein Trading-Broker-Betrug auf YouTube](./brokerScam.png)
 
 ### Krypto-Mining-Pool-Betrug {#mining-pool-scams}
 
@@ -180,9 +180,41 @@ Einige Dinge, die Sie sich merken sollten:
 
 ### Airdrop-Betrug {#airdrop-scams}
 
-Bei Airdrop-Betrügereien wirft ein betrügerisches Projekt einen Vermögenswert (NFT, Token) per Airdrop in Ihre Wallet ab und leitet Sie auf eine betrügerische Website weiter, um den per Airdrop abgeworfenen Vermögenswert zu beanspruchen. Sie werden aufgefordert, sich mit Ihrer Ethereum-Wallet anzumelden und eine Transaktion zu „genehmigen“, wenn Sie versuchen, den Anspruch geltend zu machen. Diese Transaktion kompromittiert Ihr Konto, indem sie Ihre öffentlichen und privaten Schlüssel an den Betrüger sendet. Eine alternative Form dieses Betrugs kann darin bestehen, dass Sie eine Transaktion bestätigen, die Gelder auf das Konto des Betrügers sendet.
+Bei Airdrop-Betrügereien sendet ein betrügerisches Projekt per Airdrop einen Vermögenswert (NFT, Token) an Ihre Wallet und leitet Sie auf eine betrügerische Website weiter, um den per Airdrop erhaltenen Vermögenswert zu beanspruchen. Sie werden beim Versuch, ihn zu beanspruchen, aufgefordert, sich mit Ihrer Ethereum-Wallet anzumelden und eine Transaktion zu „genehmigen“. Diese Signatur sendet Ihren privaten Schlüssel nirgendwohin, aber sie kann dem Betrüger die Erlaubnis erteilen, Ihre Gelder zu bewegen: eine Token-Genehmigung, ein signiertes „Permit“ oder eine Delegation Ihres gesamten Kontos (siehe unten). Eine alternative Form dieses Betrugs kann Sie dazu bringen, eine Transaktion zu bestätigen, die Gelder an das Konto des Betrügers sendet.
 
-[Mehr zu Airdrop-Betrügereien](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+[Mehr zu Airdrop-Betrug](https://www.youtube.com/watch?v=LLL_nQp1lGk)
+
+### Delegations-Phishing (EIP-7702) {#delegation-phishing}
+
+Seit dem [Pectra-Upgrade](/roadmap/pectra/) kann ein Ethereum-Konto sein Verhalten mithilfe von EIP-7702 an einen Smart Contract delegieren. Wallets nutzen dies für Funktionen wie Bündelung und Gas-Sponsoring. Betrüger nutzen es ebenfalls. Jemand, der bereits Ihre Wiederherstellungsphrase hat, kann Ihr Konto an einen Vertrag delegieren, der alle an ihn gesendeten ETH an sich nimmt. Eine gefälschte Website könnte versuchen, Sie dazu zu bringen, eine Delegation an ihren eigenen Vertrag zu signieren. Und wenn ein Smart Account aktiviert ist, kann eine einzige Bestätigung mehrere Token-Genehmigungen auf einmal bündeln. Ein bösartiger delegierter Vertrag wird immer dann ausgeführt, wenn Ihr Konto aufgerufen wird oder ETH empfängt, sodass er Ihre ETH, Token und NFTs bewegen kann.
+
+Eine Delegation bleibt bestehen, bis Sie sie entfernen, und einige sind so signiert, dass sie in jedem Netzwerk funktionieren, das EIP-7702 unterstützt.
+
+- Apps sollten Sie nicht auffordern, eine Delegation zu signieren, daher ist eine Website, die danach fragt, ein Warnsignal.
+- Wenn Ihre Wallet meldet, dass eine Anfrage den Code Ihres Kontos ändern wird, brechen Sie ab, es sei denn, Sie haben dies selbst initiiert.
+
+[So überprüfen und entfernen Sie eine EIP-7702-Delegation](/guides/how-to-check-and-remove-eip-7702-delegation/)
+
+### Signatur-Phishing (Permit) {#permit-phishing}
+
+Einige Token ermöglichen es Ihnen, Ausgaben mit einer Signatur anstelle einer Transaktion zu genehmigen. Dies wird als „Permit“ (ERC-2612) bezeichnet, und viele Apps verwenden einen gemeinsamen Vertrag namens Permit2, um dasselbe für fast jeden Token zu tun. Da beim Signieren nichts an die Blockchain gesendet wird, kostet es nichts und fühlt sich harmlos an. Aber jeder, der diese Signatur besitzt, kann sie einreichen und einen Freigabebetrag für Ihre Token festlegen. Die Frist eines Permits kann so weit in die Zukunft gelegt werden, dass es nie wirklich abläuft.
+
+- Behandeln Sie jede Aufforderung zum „Signieren zum Beanspruchen“, „Signieren zum Verifizieren“ oder „Signieren zum Anmelden“, die einen Token, einen Betrag oder einen Ausgebenden nennt, als eine Genehmigung.
+- Lesen Sie, was Ihre Wallet anzeigt, bevor Sie signieren, insbesondere die Adresse des Ausgebenden und den Betrag.
+- Widerrufen Sie Token-Genehmigungen, die Sie nicht mehr benötigen, einschließlich Genehmigungen für Permit2.
+
+[So widerrufen Sie den Zugriff von Smart Contracts auf Ihre Krypto-Gelder](/guides/how-to-revoke-token-access/)
+
+### Address Poisoning {#address-poisoning}
+
+Betrüger erstellen eine Adresse, die mit denselben Zeichen beginnt und endet wie eine, an die Sie zuvor gesendet haben. Dann lassen sie einen Transfer mit dieser Adresse in Ihrem Verlauf erscheinen, manchmal einen, der so aussieht, als hätten Sie ihn gesendet: ein Transfer mit dem Wert null, ein winziger „Dust“-Betrag oder eine gefälschte Kopie eines echten Tokens. Wenn Sie später eine Adresse aus Ihrem Verlauf kopieren, kopieren Sie versehentlich deren Adresse und senden ihnen Ihre Gelder.
+
+- Kopieren Sie niemals eine Adresse aus Ihrem Transaktionsverlauf.
+- Speichern Sie die Adressen, die Sie häufig verwenden, im Adressbuch Ihrer Wallet.
+- Überprüfen Sie die gesamte Adresse, nicht nur die ersten und letzten paar Zeichen.
+- Senden Sie bei großen Beträgen zuerst einen kleinen Testbetrag, bestätigen Sie mit dem Empfänger, dass er angekommen ist, und fügen Sie dann die Adresse erneut aus Ihrem Adressbuch ein, nicht aus Ihrem Verlauf.
+
+[Mehr zu Address Poisoning](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)
 
 <Divider />
 
@@ -228,14 +260,15 @@ Ein sicheres Passwort, das bei einer Datenschutzverletzung offengelegt wurde, is
 
 Sich sichere, eindeutige Passwörter für jedes Ihrer Konten zu merken, ist nicht ideal. Ein Passwort-Manager bietet einen sicheren, verschlüsselten Speicher für alle Ihre Passwörter, auf den Sie über ein starkes Master-Passwort zugreifen können. Sie schlagen auch sichere Passwörter vor, wenn Sie sich für einen neuen Dienst anmelden, sodass Sie keine eigenen erstellen müssen. Viele Passwort-Manager teilen Ihnen auch mit, ob Sie in eine Datenschutzverletzung verwickelt waren, sodass Sie die Passwörter vor böswilligen Angriffen ändern können.
 
-![Example of using a password manager](./passwordManager.png)
+![Beispiel für die Verwendung eines Passwort-Managers](./passwordManager.png)
 
 #### Probieren Sie einen Passwort-Manager aus: {#try-password-manager}
 
 - [Bitwarden](https://bitwarden.com/)
 - [KeePass](https://keepass.info/)
 - [1Password](https://1password.com/)
-- Oder sehen Sie sich andere [empfohlene Passwort-Manager](https://www.privacytools.io/secure-password-manager) an
+- [Proton Pass](https://proton.me/pass)
+- Oder sehen Sie sich andere [empfohlene Passwort-Manager](https://www.privacytools.io/secure-password-manager) an.
 
 ### Verwenden Sie die Zwei-Faktor-Authentifizierung {#two-factor-authentication}
 

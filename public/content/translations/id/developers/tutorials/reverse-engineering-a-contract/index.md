@@ -20,7 +20,7 @@ Untuk dapat memahami artikel ini, Anda harus sudah mengetahui dasar-dasar EVM, d
 
 Anda bisa mendapatkan opcode dengan membuka Etherscan untuk kontrak tersebut, mengeklik tab **Contract** lalu **Switch to Opcodes View**. Anda akan mendapatkan tampilan satu opcode per baris.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Tampilan Opcode dari Etherscan](opcode-view.png)
 
 Namun, untuk dapat memahami lompatan, Anda perlu mengetahui di mana letak setiap opcode di dalam kode. Untuk melakukannya, salah satu caranya adalah dengan membuka Google Spreadsheet dan menempelkan opcode di kolom C. [Anda dapat melewati langkah-langkah berikut dengan membuat salinan dari spreadsheet yang sudah disiapkan ini](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -96,7 +96,7 @@ Jadi ketika tidak ada data panggilan, kita membaca nilai Storage[6]. Kita belum 
 
 Jika kita melihat transaksi tersebut dan mengeklik **Click to see More**, kita melihat bahwa data panggilan, yang disebut data input, memang kosong (`0x`). Perhatikan juga bahwa nilainya adalah 1,559 ETH, yang akan relevan nanti.
 
-![The call data is empty](calldata-empty.png)
+![Data panggilan kosong](calldata-empty.png)
 
 Selanjutnya, klik tab **State** dan perluas kontrak yang sedang kita rekayasa balik (0x2510...). Anda dapat melihat bahwa `Storage[6]` memang berubah selama transaksi, dan jika Anda mengubah Hex menjadi **Number**, Anda akan melihatnya menjadi 1.559.000.000.000.000.000, nilai yang ditransfer dalam Wei (saya menambahkan titik untuk kejelasan), yang sesuai dengan nilai kontrak berikutnya.
 
@@ -599,7 +599,7 @@ Namun kita tahu fungsionalitas lainnya disediakan oleh kontrak di Storage[3]. Mu
 
 Saat kita [melihat sebuah kontrak](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) kita juga dapat melihat transaksi yang membuatnya.
 
-![Click the create transaction](create-tx.png)
+![Klik transaksi pembuatan](create-tx.png)
 
 Jika kita mengeklik transaksi tersebut, lalu tab **State**, kita dapat melihat nilai awal dari parameter-parameter tersebut. Secara khusus, kita dapat melihat bahwa Storage[3] berisi [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Kontrak tersebut pasti berisi fungsionalitas yang hilang. Kita dapat memahaminya menggunakan alat yang sama seperti yang kita gunakan untuk kontrak yang sedang kita selidiki.
 
@@ -720,7 +720,7 @@ Jadi sepertinya kontrak mencoba mengirim ETH ke `_param2`. Jika berhasil, bagus.
 
 Di akhir fungsi, kita melihat entri Log sedang dibuat. [Lihat entri Log yang dibuat](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) dan saring pada topik yang dimulai dengan `0xdbd5...`. Jika kita [mengklik salah satu transaksi yang menghasilkan entri semacam itu](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) kita melihat bahwa itu memang terlihat seperti klaim - akun tersebut mengirim pesan ke kontrak yang sedang kita rekayasa balik, dan sebagai imbalannya mendapatkan ETH.
 
-![A claim transaction](claim-tx.png)
+![Transaksi klaim](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

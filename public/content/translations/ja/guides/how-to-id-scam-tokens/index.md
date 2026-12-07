@@ -73,17 +73,17 @@ contentPreview=''>
 
 詐欺師は実際の資産を危険にさらしたくないため、詐欺トークンには通常、流動性プールがあったとしてもごくわずかです。たとえば、`ARB`/`ETH`のユニスワッププールには約100万ドルが保持されており（[最新の価値はこちらを参照](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)）、少額の売買で価格が変わることはありません。
 
-![Buying a legitimate token](./uniswap-real.png)
+![正規のトークンの購入](./uniswap-real.png)
 
 しかし、詐欺トークンである`wARB`を購入しようとすると、ごくわずかな購入でも価格が90%以上変動します。
 
-![Buying a scam token](./uniswap-scam.png)
+![詐欺トークンの購入](./uniswap-scam.png)
 
 これは、`wARB`が正当なトークンである可能性が低いことを示すもう1つの証拠です。
 
 3. **Etherscanで確認する**: 多くの詐欺トークンはすでにコミュニティによって特定され、報告されています。そのようなトークンは[Etherscanでマークされています](https://info.etherscan.com/etherscan-token-reputation/)。Etherscanは信頼できる唯一の情報源ではありませんが（正当性に対する権威ある情報源が存在し得ないのが分散型ネットワークの性質です）、Etherscanによって詐欺として特定されたトークンは詐欺である可能性が高いです。
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan上の詐欺トークン](./etherscan-scam.png)
 
 ## 結論 {#conclusion}
 

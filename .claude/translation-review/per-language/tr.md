@@ -1,5 +1,23 @@
 # Turkish (tr) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142). `Katman 1 (L1)` -> `Katman 1`.
+
+**Open (warnings):**
+
+- `çatallanması` vs glossary.json `çatalı`; `Basım` for mint; bare `KYC` (ETHGlossary form).
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 55 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim.
+
+**Open:** none; none of the historical client/mainnet/EHT failure modes recur in the changed lines.
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.8/10
 Scope: 15 markdown files, changed lines only; no JSON. Sweeps clean. 9 diffs read.
 

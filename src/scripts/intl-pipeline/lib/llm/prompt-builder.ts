@@ -564,13 +564,51 @@ ${htmlRule}
 - Never translate the English word "or" when it appears as a substring inside a larger word, a URL, a domain, or an identifier (for example inside "tutorial", "uniform", "information", or the ".org" in "ethers.org"). Only translate "or" when it stands alone as a separate English word.`
 }
 
+/** How the model treats an IMAGE wrapper's contents; shared by the full and incremental prompts. */
+export const IMAGE_ALT_RULE =
+  "image alt text: translate it like a short caption, on one line. Keep any placeholder tags inside it; do not add markdown or brackets. Keep acronyms, brand names and Latin terms as the other rules say. Never leave it empty."
+
+/**
+ * Prompt for the alt backfill (`mode: alt_backfill`): alts an existing
+ * translation left in English, each with the translated text around its image.
+ * Reply: a JSON object, key -> translated alt.
+ */
+export function buildAltPrompt(options: {
+  alts: Array<{ alt: string; context: string }>
+  languageName: string
+  targetLanguage: string
+  glossaryTerms: Map<string, string>
+}): string {
+  const { alts, languageName, targetLanguage, glossaryTerms } = options
+  const payload: Record<string, { alt: string; context: string }> = {}
+  alts.forEach((a, i) => {
+    payload[`a${i}`] = a
+  })
+  const glossaryLines: string[] = []
+  relevantGlossary(glossaryTerms, alts.map((a) => a.alt).join("\n")).forEach(
+    (line, en) => glossaryLines.push(glossaryLine(en, line))
+  )
+  const glossaryHint = glossaryLines.length
+    ? `\nGlossary (use these translations where the term appears):\n${glossaryLines.join("\n")}`
+    : ""
+
+  return `Translate the "alt" value of each entry from English to ${languageName} (${targetLanguage}). Each is the alt text of an image on an ethereum.org page; "context" is the already translated text around that image, for terminology and tone only: never translate or return it.
+Return ONLY a JSON object mapping each key to its translated alt text, e.g. {"a0": "..."}. No explanations.
+- Each value is ${IMAGE_ALT_RULE}
+- Placeholder tags such as <HTML-PLACEHOLDER-CODE-0 /> stand for code: copy each one exactly once.
+- Keep software, product, protocol and company names (MetaMask, Uniswap, Geth) and acronyms (ETH, EVM, L2) as written in English; Ethereum, Ether, Bitcoin and people's names follow the glossary.${glossaryHint}
+
+${JSON.stringify(payload, null, 2)}`
+}
+
 /**
  * Format rules for content that has been pre-processed by the normalizer.
  *
  * The normalizer has already:
  * - Replaced code blocks with <HTML-PLACEHOLDER-CODEBLOCK-hash />
  * - Replaced inline code with <HTML-PLACEHOLDER-CODE-hash />
- * - Replaced images with <HTML-PLACEHOLDER-IMAGE-hash />
+ * - Wrapped image alt text: <HTML-PLACEHOLDER-IMAGE-hash>alt</HTML-PLACEHOLDER-IMAGE-hash>
+ *   (alt-less images: <HTML-PLACEHOLDER-IMAGE-hash />)
  * - Wrapped link text: <HTML-PLACEHOLDER-LINK-hash>text</HTML-PLACEHOLDER-LINK-hash>
  * - Wrapped HTML tag text: <HTML-PLACEHOLDER-HTMLTAG-hash>text</HTML-PLACEHOLDER-HTMLTAG-hash>
  * - Replaced JSX components with <HTML-PLACEHOLDER-COMPONENT-hash />
@@ -608,7 +646,7 @@ This content has been pre-processed. Non-translatable elements have been replace
 1. SELF-CLOSING placeholders -- preserve exactly, do not modify or translate:
    <HTML-PLACEHOLDER-CODEBLOCK-****** /> = code block (will be restored)
    <HTML-PLACEHOLDER-CODE-****** /> = inline code (will be restored)
-   <HTML-PLACEHOLDER-IMAGE-****** /> = image (will be restored)
+   <HTML-PLACEHOLDER-IMAGE-****** /> = image without alt text (will be restored)
    <HTML-PLACEHOLDER-COMPONENT-****** /> = childless JSX component (will be restored)
    <HTML-PLACEHOLDER-HTMLTAG-****** /> = self-closing HTML element (will be restored)
 
@@ -617,6 +655,7 @@ This content has been pre-processed. Non-translatable elements have been replace
    <HTML-PLACEHOLDER-LINK-******>translate this text</HTML-PLACEHOLDER-LINK-******>
    <HTML-PLACEHOLDER-HTMLTAG-******>translate this text</HTML-PLACEHOLDER-HTMLTAG-******>
    <HTML-PLACEHOLDER-COMPONENT-******>translate this text</HTML-PLACEHOLDER-COMPONENT-******>
+   <HTML-PLACEHOLDER-IMAGE-******>translate this text</HTML-PLACEHOLDER-IMAGE-******> = ${IMAGE_ALT_RULE}
    You MAY reorder wrapper placeholders within a sentence to match natural ${targetLanguage} word order.
    Do NOT split a wrapper pair or nest them differently.
 
