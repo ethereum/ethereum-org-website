@@ -26,6 +26,10 @@ const BN254_LINKS = {
     href: "https://x.com/RAILGUN_Project/status/2129601273343402406",
     labelKey: "page-apps-security-read-railgun",
   },
+  privacyPools: {
+    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+    labelKey: "page-apps-security-read-privacy-pools",
+  },
 } satisfies Record<string, AppSecurityLink>
 
 const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
@@ -35,11 +39,11 @@ const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
   },
   "privacy-pools": {
     textKey: "page-apps-security-privacy-pools",
-    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+    links: [BN254_LINKS.privacyPools],
   },
   "0xbow": {
     textKey: "page-apps-security-privacy-pools",
-    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+    links: [BN254_LINKS.privacyPools],
   },
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
