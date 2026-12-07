@@ -28,6 +28,27 @@ The upgrade changes three parts of Ethereum, and hardens all of them:
 
 The hash-based parts use a single hash function, Keccak-256, which Ethereum already relies on for addresses and state. Building on hashes adds no new security assumption to Ethereum.
 
+### What is decided, and what is still open {#decided-and-open}
+
+The direction is settled. What remains is partly engineering and partly design choices that have not been made yet.
+
+**Decided**
+
+- Hash-based cryptography replaces elliptic curves across consensus, accounts and data.
+- Keccak-256 is the recommended hash for all of it.
+- Validators will sign with leanXMSS, and leanVM will combine their signatures.
+- Frame transactions (EIP-8141), the route for accounts, are scheduled for the Hegotá upgrade.
+
+**Still open**
+
+- How to make consensus post-quantum: upgrade today's protocol (Gasper) or move to a new design.
+- The signature scheme for accounts. Proposals center on leanSPHINCS, but the choice is not final.
+- Whether the network can carry the larger signatures and proofs at full scale. Devnets are testing this now.
+- What else stays in Hegotá, to be decided on 17 December 2026.
+- How to handle dormant wallets, and getting every wallet, app, custodian, rollup and bridge to move its users across.
+
+Whatever is decided, every piece has to be formally verified and tested across independent client teams before it ships.
+
 ### What the 2027 target means {#what-the-target-means}
 
 The roadmap at [pq.ethereum.org](https://pq.ethereum.org) separates two outcomes:
@@ -81,6 +102,8 @@ Ethereum relies on several forms of [cryptography](/glossary/#cryptography) to k
 All of these rely on mathematical structures, such as Abelian groups, that are hard for classical computers but can be solved efficiently by a quantum computer using [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm).
 
 ### When will quantum computers threaten Ethereum? {#when-will-quantum-computers-threaten-ethereum}
+
+**Probably not before the end of this decade, but no one can say for sure.** The earliest serious estimates point to around 2030, and AI-driven research makes any date harder to call. That uncertainty is why Ethereum is moving now rather than waiting.
 
 In March 2026, Google Quantum AI published research estimating that breaking 256-bit elliptic curve cryptography (the type Ethereum uses for account signatures) could require roughly 1,200 logical qubits. Previous estimates put this number much higher. Google has set a 2029 internal deadline for migrating its own systems to post-quantum cryptography.
 
