@@ -82,7 +82,6 @@ const CatalogItemLinkButtons = ({
       {item.primaryLink && (
         <ButtonLink
           href={item.primaryLink.href}
-          hideArrow
           className="w-full sm:w-fit"
           customEventOptions={linkEvent(item, "visit")}
         >
