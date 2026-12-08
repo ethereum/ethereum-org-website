@@ -7,6 +7,9 @@ import type { PageParams } from "@/lib/types"
 
 import HomeHero from "@/components/Hero/HomeHero"
 import FeatureCards from "@/components/Homepage/FeatureCards"
+import FutureproofSection, {
+  FutureproofHeroLink,
+} from "@/components/Homepage/FutureproofSection"
 import GetStartedGrid from "@/components/Homepage/GetStartedGrid"
 import LatestUpdates from "@/components/Homepage/LatestUpdates"
 import SavingsCarousel from "@/components/Homepage/SavingsCarousel"
@@ -79,6 +82,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           <HomeHero
             eventCategory={eventCategory}
             ethereumNames={ethereumNames}
+            banner={<FutureproofHeroLink eventCategory={eventCategory} />}
           />
 
           <div className="my-24 w-full space-y-24 px-4 md:mx-6 lg:my-32 lg:space-y-32">
@@ -91,6 +95,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <SavingsCarousel className="py-12" eventCategory={eventCategory} />
 
             <TrustLogos className="py-12" eventCategory={eventCategory} />
+
+            <FutureproofSection
+              className="py-12"
+              eventCategory={eventCategory}
+            />
 
             <SimulatorSection
               className="py-12"

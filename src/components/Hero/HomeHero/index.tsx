@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { type ReactNode, Suspense } from "react"
 import dynamic from "next/dynamic"
 import { getImageProps, type StaticImageData } from "next/image"
 import { getTranslations } from "next-intl/server"
@@ -25,6 +25,7 @@ type HomeHeroProps = ClassNameProp & {
   alt?: string
   eventCategory?: string
   ethereumNames: string[]
+  banner?: ReactNode
 }
 
 const HomeHero = async ({
@@ -34,6 +35,7 @@ const HomeHero = async ({
   alt: altProp,
   eventCategory = "Homepage",
   ethereumNames,
+  banner,
 }: HomeHeroProps) => {
   const t = await getTranslations("page-index")
   const baseImage = image ?? heroBase
@@ -92,6 +94,7 @@ const HomeHero = async ({
 
       <div className="flex flex-col items-center px-4 py-12 text-center lg:py-16">
         <div className="flex w-full flex-col items-center gap-4">
+          {banner}
           <LanguageMorpher names={ethereumNames} />
 
           <div className="flex flex-col items-center gap-8">

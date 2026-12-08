@@ -104,5 +104,22 @@
   "page-index-get-started-enterprise-cta": "Explore enterprise",
   "page-index-simulator-cta": "Try more guides",
   "page-index-latest-updates-title": "Latest Ethereum updates",
-  "page-index-latest-updates-cta": "View more"
+  "page-index-latest-updates-cta": "View more",
+  "page-index-futureproof-tag": "PQAI: post-quantum and post-AI",
+  "page-index-futureproof-title": "Ethereum is safe from AI and quantum computers today",
+  "page-index-futureproof-description": "More than 10 client teams test post-quantum upgrades together every week, working in the open long before new threats arrive.",
+  "page-index-futureproof-today-label": "Today",
+  "page-index-futureproof-today-value": "Safe",
+  "page-index-futureproof-today-description": "No quantum computer known today can break Ethereum's signatures.",
+  "page-index-futureproof-target-label": "Target",
+  "page-index-futureproof-target-description": "An ambitious target, and an achievable one.",
+  "page-index-futureproof-track-record-label": "Done before",
+  "page-index-futureproof-track-record-value": "Zero downtime",
+  "page-index-futureproof-track-record-description": "The Merge changed Ethereum's engine mid-flight. This time, we'll change the locks.",
+  "page-index-futureproof-holder-title": "Holding ETH? There's nothing to do today.",
+  "page-index-futureproof-scam-warning": "Ignore anyone asking you to \"migrate\" or \"register\" your wallet keys.",
+  "page-index-futureproof-cta-primary": "Explore Mission PQAI",
+  "page-index-futureproof-cta-security": "Stay safe",
+  "page-index-futureproof-pill-tag": "Security",
+  "page-index-futureproof-pill": "Ethereum is safe from quantum computers today. See the plan."
 }

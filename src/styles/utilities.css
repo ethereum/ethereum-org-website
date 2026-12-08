@@ -283,3 +283,14 @@
       center / contain no-repeat;
   }
 }
+
+/* pq.ethereum.org dot-grid background */
+@utility bg-pq-dots {
+  background-color: --theme(--color-pq-bg);
+  background-image: radial-gradient(
+    circle,
+    --theme(--color-pq-dot) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}

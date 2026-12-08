@@ -220,6 +220,16 @@
   --color-diagram-line: hsla(var(--diagram-line));
   --color-diagram-line-strong: hsla(var(--diagram-line-strong));
 
+  /* Colors: pq.ethereum.org sub-brand; fixed (no light/dark switch) to match that site */
+  --color-pq-bg: #171717;
+  --color-pq-text: #e8e4dc;
+  --color-pq-text-secondary: #9a9590;
+  --color-pq-line: #302e2b;
+  --color-pq-dot: #232120;
+  --color-pq-accent: #d587ea;
+  --color-pq-accent-hover: #dd9fee;
+  --color-pq-on-accent: #41134c;
+
   /* Border radius */
   --radius-base: var(--radius-2xl);
 
