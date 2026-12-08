@@ -160,36 +160,50 @@ test("dueForReview picks never-reviewed human PRs, oldest first", () => {
   ).toEqual([10, 13, 18])
 })
 
-test("dueForReview re-reviews PRs once pushes since the review settle", () => {
+test("dueForReview re-reviews PRs with commits since the review", () => {
   const at = (min: number) =>
     new Date(Date.parse("2026-12-08T10:00:00Z") + min * 60e3).toISOString()
-  const pr = (sha: string, pushedMin = 0) => ({
+  const pr = (sha: string | null, committedMin = 0, reviewedMin = -30) => ({
     number: 1,
     createdAt: "2026-12-01T00:00:00Z",
     isDraft: false,
     author: { login: "dev", __typename: "User" },
     files: { totalCount: 1, nodes: [{ path: "src/a.ts" }] },
     headRefOid: "new",
-    commits: { nodes: [{ commit: { committedDate: at(pushedMin) } }] },
+    commits: { nodes: [{ commit: { committedDate: at(committedMin) } }] },
     early: { nodes: [] },
     late: {
       nodes: [
         {
-          body: `## 🔎 First-pass review — no findings\n<!-- ethorg-review: {"sha":"${sha}"} -->`,
+          body: `## 🔎 First-pass review — no findings\n<!-- ethorg-review: ${JSON.stringify({ sha })} -->`,
+          updatedAt: at(reviewedMin),
           author: { login: "ethorg-agent" },
         },
       ],
     },
   })
+  const run = (min: number, dispatched = true) => ({ at: at(min), dispatched })
   const now = Date.parse(at(20))
-  const due = (p: object, runs: string[] = []) =>
+  const due = (p: object, runs: object[] = []) =>
     dueForReview([p] as never, new Map([[1, runs]]), now).length === 1
   expect(due(pr("old"))).toBe(true)
   expect(due(pr("new"))).toBe(false)
+  expect(due(pr(null))).toBe(false)
+  // Still settling.
   expect(due(pr("old", 10))).toBe(false)
-  expect(due(pr("old"), [at(-60)])).toBe(true)
-  expect(due(pr("old"), [at(5)])).toBe(false)
-  expect(due(pr("old"), [at(-60), at(-50), at(-40), at(-30)])).toBe(false)
+  // A commit made before the last review but pushed after it.
+  expect(due(pr("old", -60), [run(-40)])).toBe(true)
+  // A run since the review is still going, or failed: retried tomorrow.
+  expect(due(pr("old"), [run(-40), run(5)])).toBe(false)
+  // Daily cap counts queue-started runs only.
+  const four = [-90, -80, -70, -60].map((m) => run(m))
+  expect(due(pr("old"), four)).toBe(false)
+  expect(
+    due(
+      pr("old"),
+      four.map((r) => ({ ...r, dispatched: false }))
+    )
+  ).toBe(true)
   const legacy = pr("old")
   legacy.late.nodes[0].body = "## 🔎 First-pass review — no findings"
   expect(due(legacy)).toBe(false)

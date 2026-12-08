@@ -64,12 +64,12 @@ export const REVIEWERS = {
   listing: "pr-reviewer-listing.lock.yml",
 }
 
-// Re-review once pushes have been quiet this long, and at most this often per PR a day.
+// Re-review once commits have been quiet this long, with at most this many queue-started runs per PR a day.
 const SETTLE_MS = 15 * 60e3
 const MAX_RUNS_A_DAY = 4
 
 // Open PRs (from the GraphQL query in `queue`) with no first-pass review, or with commits pushed since it, oldest first.
-// `runs` maps a PR number to the start times of its reviewer runs in the last day, so a review that keeps failing is retried daily, not every run.
+// `runs` maps a PR number to its reviewer runs in the last day ({ at, dispatched }), so a review that keeps failing is retried daily, not every run.
 export function dueForReview(prs, runs, now = Date.now()) {
   return prs
     .filter((p) => {
@@ -89,13 +89,17 @@ export function dueForReview(prs, runs, now = Date.now()) {
       )
       if (!reviews.length) return !tries.length
       const sha = parseReview(reviews.map((c) => c.body))?.sha
-      const pushed = Date.parse(p.commits.nodes[0]?.commit.committedDate)
+      const reviewedAt = Math.max(
+        ...reviews.map((c) => Date.parse(c.updatedAt))
+      )
+      // committedDate is when the commit was made, so a late push of an old commit skips the wait.
+      const committed = Date.parse(p.commits.nodes[0]?.commit.committedDate)
       return (
         !!sha &&
         sha !== p.headRefOid &&
-        now - pushed >= SETTLE_MS &&
-        tries.length < MAX_RUNS_A_DAY &&
-        tries.every((t) => Date.parse(t) < pushed)
+        now - committed >= SETTLE_MS &&
+        tries.filter((t) => t.dispatched).length < MAX_RUNS_A_DAY &&
+        tries.every((t) => Date.parse(t.at) < reviewedAt)
       )
     })
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
@@ -310,8 +314,8 @@ const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
         commits(last: 1) { nodes { commit { committedDate } } }
         author { login __typename }
         files(first: ${BOUNTY_FILES.length}) { totalCount nodes { path } }
-        early: comments(first: 100) { nodes { body author { login } } }
-        late: comments(last: 100) { nodes { body author { login } } }
+        early: comments(first: 100) { nodes { body updatedAt author { login } } }
+        late: comments(last: 100) { nodes { body updatedAt author { login } } }
       }
     }
   }
@@ -340,10 +344,11 @@ async function queue() {
     for (const l of lines(
       `repos/${repo}/actions/workflows/${file}/runs?per_page=100&created=>=${since}`,
       "--jq",
-      '.workflow_runs[] | select(.conclusion != "skipped" and (.display_title | test("#[0-9]+$"))) | [(.display_title | capture("#(?<n>[0-9]+)$").n), .created_at] | @tsv'
+      '.workflow_runs[] | select(.conclusion != "skipped" and (.display_title | test("#[0-9]+$"))) | [(.display_title | capture("#(?<n>[0-9]+)$").n), .created_at, .event] | @tsv'
     )) {
-      const [n, at] = l.split("\t")
-      runs.set(Number(n), [...(runs.get(Number(n)) ?? []), at])
+      const [n, at, event] = l.split("\t")
+      const run = { at, dispatched: event === "workflow_dispatch" }
+      runs.set(Number(n), [...(runs.get(Number(n)) ?? []), run])
     }
   const due = dueForReview(prs, runs)
   const log = (line) => {
