@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-app-descriptions.json",
-  "generatedAt": "2026-12-01T04:20:22.101Z",
-  "rootHash": "660c5ce1aec4",
+  "generatedAt": "2026-12-08T15:01:59.583Z",
+  "rootHash": "5b8e92432360",
   "tree": {
-    "contentHash": "3a57fb0da471",
+    "contentHash": "41de11f6fcac",
     "anchorHash": "6fc53b4a0e8d",
     "children": {
       "app-0xbow-description": {
@@ -684,10 +684,10 @@
         "anchorHash": "e3b0c44298fc"
       },
       "app-splits-description": {
-        "contentHash": "4e163e4ba24d",
+        "contentHash": "2a1d8cde5372",
         "anchorHash": "e3b0c44298fc"
       },
-      "app-splitsorg-description": {
+      "app-splits-protocol-description": {
         "contentHash": "70cfba903075",
         "anchorHash": "e3b0c44298fc"
       },
@@ -1031,7 +1031,7 @@
       "app-space-nation-description",
       "app-spark-description",
       "app-splits-description",
-      "app-splitsorg-description",
+      "app-splits-protocol-description",
       "app-staking-launchpad-description",
       "app-stargate-description",
       "app-status-description",
@@ -1076,5 +1076,5 @@
       "app-zupass-description"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "4b49209513cc9e8267b3c468282e4703ee112184"
 }
