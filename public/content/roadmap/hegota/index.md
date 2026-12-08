@@ -1,18 +1,20 @@
 ---
 title: Hegotá
 metaTitle: Heze-Bogotá (Hegotá)
-description: "Hegotá is the Ethereum upgrade planned after Glamsterdam. Learn about its headliner FOCIL for censorship resistance and frame transactions for accounts."
+description: "Hegotá is the Ethereum upgrade planned after Glamsterdam. Learn about frame transactions for accounts and the proposed FOCIL change for censorship resistance."
 lang: en
 template: upgrade
 ---
 
 Hegotá is the [Ethereum](/) network upgrade expected to follow [Glamsterdam](/roadmap/glamsterdam/). It is named from the combination of "Bogotá" (execution layer upgrade, named after a previous Devcon location) and "Heze" (consensus layer upgrade, named after a star).
 
-Hegotá is in early planning. Its headliner has been chosen and a second change has since been scheduled, but the rest of the scope is still being decided, and no dates have been set.
+Hegotá is in early planning. Frame transactions are scheduled for inclusion, but the full scope and activation dates have not been decided.
 
-## Headliner: FOCIL {#focil}
+## FOCIL {#focil}
 
 <EipTag upgrade="hegota" id={7805} />
+
+FOCIL is still [listed for Hegotá](https://eips.ethereum.org/EIPS/eip-8081#eips-scheduled-for-inclusion), but its inclusion is under review. Client teams are [prioritizing post-quantum changes in the next development network](https://github.com/ethereum/forkcast/blob/main/public/artifacts/acdt/2026-12-07_106/key_decisions.json). That testing plan does not decide what will ship on mainnet.
 
 Fork-choice enforced inclusion lists (FOCIL, or EIP-7805) is about [censorship resistance](/roadmap/security/#censorship-resistance): making sure that a valid transaction gets into a block even if the people building blocks would rather leave it out.
 
@@ -34,7 +36,7 @@ Because the account chooses its own rules, it can also choose a signature scheme
 
 ## What else is in Hegotá {#scope}
 
-Not decided yet. FOCIL and frame transactions are the two changes scheduled so far; dozens more have been proposed and none of them are settled. This page will stay short until the scope firms up — for the current state of the discussion, see the resources below.
+The full scope is not decided yet. See the resources below for the status of each proposal.
 
 Proposals currently considered for inclusion include EIP-3298, EIP-7668, EIP-7906, EIP-7979, EIP-8015, EIP-8131, EIP-8163, EIP-8198, EIP-8250, EIP-8253, EIP-8272, EIP-8279, and EIP-8365. Being considered means client teams are evaluating a proposal, not that it will ship in Hegotá.
 

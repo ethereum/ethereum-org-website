@@ -23,7 +23,7 @@ Yes. Ethereum has run continuously since 2015 without downtime. The improvements
 
 Most Ethereum blocks today are assembled through a division of labor: specialized builders construct the most valuable block they can, and the [validator](/glossary/#validator) whose turn it is proposes the best offer. This keeps professional block building from concentrating [stake](/glossary/#staking) among the largest operators, but since 2022 it has relied on off-protocol software the network cannot verify.
 
-**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is a headliner of the upcoming [Glamsterdam](/roadmap/glamsterdam/) upgrade, targeted for 2026. No Mainnet date has been set; client teams are testing it on devnets (temporary test networks).
+**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is part of the [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 6, 2026. Activation on the Hoodi testnet is [scheduled for December 15, 2026 at 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). No mainnet date has been announced.
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">More on proposer-builder separation</ButtonLink>
 
@@ -31,7 +31,7 @@ Most Ethereum blocks today are assembled through a division of labor: specialize
 
 A censorship-resistant network means nobody can stop a valid transaction from reaching the chain. **Fork-choice enforced inclusion lists (FOCIL, or EIP-7805)** give many validators a say in what a block must include: they publish lists of pending transactions that the block builder is required to include. No single actor can quietly leave your transaction out.
 
-FOCIL is the consensus-layer headliner of Hegotá, the upgrade that follows Glamsterdam and is targeted for 2027. It was deliberately scheduled after Glamsterdam so that ePBS and FOCIL never ship as one untested combination. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
+FOCIL is still listed for [Hegotá](/roadmap/hegota/#focil), the upgrade planned after Glamsterdam, but its inclusion is under review. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
 
 ## Faster finality {#faster-finality}
 
@@ -85,15 +85,15 @@ Delivered so far:
 
 In progress:
 
-- **Glamsterdam (targeted for 2026)**: The headliners are ePBS (EIP-7732) and block-level access lists (EIP-7928), with gas repricing also being considered.
-- **Hegotá (targeted for 2027)**: FOCIL (EIP-7805) is the consensus-layer headliner. Also scheduled for inclusion: EIP-8141 (native account abstraction).
+- **Glamsterdam (live on Sepolia)**: The upgrade includes ePBS (EIP-7732), block-level access lists (EIP-7928), and changes to gas pricing. Hoodi activation is scheduled; mainnet activation has not been announced.
+- **Hegotá (in planning)**: Frame transactions (EIP-8141) are scheduled for inclusion. FOCIL (EIP-7805) remains listed but is under review.
 - **Ongoing**: Efforts to simplify the [EVM](/developers/docs/evm/), harmonize client implementations, and phase out deprecated features continue across client teams. Work on [statelessness](/roadmap/statelessness/) (letting participants verify the chain without storing all of its data) is being redesigned around quantum-safe binary hash trees, which would replace the earlier [Verkle tree](/roadmap/verkle-trees/) design. The final approach is yet to be confirmed.
 
 ## Current progress {#current-progress}
 
-As of mid 2026:
+As of December 2026:
 
-- **Block building and censorship resistance**: ePBS and block-level access lists are running on Glamsterdam devnets. FOCIL is planned for Hegotá, targeted for 2027.
+- **Block building and censorship resistance**: ePBS and block-level access lists are live on Sepolia as part of Glamsterdam. FOCIL's inclusion in Hegotá remains under review.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
 - **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See the [post-quantum roadmap](/roadmap/security/quantum-resistance/#migration-milestones) for the latest goal.
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
