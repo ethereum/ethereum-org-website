@@ -11,9 +11,17 @@ summaryPoints:
   - Ethereum is upgrading its cryptography early, with a goal of finishing before the end of 2027
 ---
 
+<Alert variant="update">
+<AlertContent>
+<AlertDescription>
+
 **Your ETH is safe, and you don't need to do anything.** No quantum computer today can break Ethereum's cryptography.
 
 **Is Ethereum quantum-resistant?** Not yet, and it doesn't need to be today. Ethereum is changing its locks early: it is swapping the elliptic-curve cryptography it uses now for hash-based cryptography, while there is time to do it carefully. The Ethereum Foundation's [goal](https://x.com/ethereumfndn/status/2128199550837948711) is to finish **before the end of 2027**. It is a goal, not a confirmed upgrade date.
+
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ## What do you need to do? {#what-users-need-to-do}
 
