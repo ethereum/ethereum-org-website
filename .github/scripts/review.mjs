@@ -287,7 +287,6 @@ async function select(n) {
   console.log(reviewerFor(...(await classify(process.env.REPO, n))))
 }
 
-// Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
 const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequests(states: OPEN, first: 50, after: $endCursor) {
@@ -365,6 +364,7 @@ async function queue() {
   }
 }
 
+// Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
 async function listingFor(item, pr) {
   const research = await import("./listing-research.mjs")
   let listing = null
