@@ -548,7 +548,11 @@ async function sanitizeAndGate(opts: {
         GLOSSARY_API_URL
       )
       return new Set([
-        ...keptEnglishInLocale(process.cwd(), opts.locale),
+        ...keptEnglishInLocale(
+          process.cwd(),
+          opts.locale,
+          path.basename(opts.destPath)
+        ),
         ...keptEnglishInGlossary(glossary),
       ])
     },

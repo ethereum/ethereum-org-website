@@ -6,6 +6,7 @@
  */
 
 import * as fs from "fs"
+import * as os from "os"
 import * as path from "path"
 
 import { expect, test } from "@playwright/test"
@@ -877,6 +878,26 @@ test.describe("English the locale rightly keeps", () => {
         ])
       )
     ).toEqual(new Set(["hard fork"]))
+  })
+
+  test("the file being translated does not excuse its own English", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "kept-"))
+    for (const [dir, file, value] of [
+      ["en", "a.json", "Hard fork"],
+      ["xx", "a.json", "Hard fork"],
+      ["en", "b.json", "Lost batch term"],
+      ["xx", "b.json", "Lost batch term"],
+    ]) {
+      fs.mkdirSync(path.join(root, "src/intl", dir), { recursive: true })
+      fs.writeFileSync(
+        path.join(root, "src/intl", dir, file),
+        JSON.stringify({ k: value })
+      )
+    }
+    const kept = keptEnglishInLocale(root, "xx", "b.json")
+    expect(kept.has("hard fork")).toBe(true)
+    expect(kept.has("lost batch term")).toBe(false)
+    expect(keptEnglishInLocale(root, "xx").has("lost batch term")).toBe(true)
   })
 
   test("kept loanwords and file precedent are not re-requested", async () => {

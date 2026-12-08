@@ -462,27 +462,39 @@ export function untranslatedJsonKeys(opts: {
   }
 }
 
-const keptByLocale = new Map<string, Set<string>>()
+const keptByLocale = new Map<string, Map<string, Set<string>>>()
 
 /**
  * English texts (lowercased) a locale's committed JSON keeps unchanged under
  * some key: loanwords like `Hard fork` in it/cs. Read once per locale.
+ * `exclude` (a file name) leaves out the file being translated, so a lost
+ * batch already committed there does not excuse itself.
  */
-export function keptEnglishInLocale(root: string, locale: string): Set<string> {
+export function keptEnglishInLocale(
+  root: string,
+  locale: string,
+  exclude?: string
+): Set<string> {
   const cacheKey = `${root}\0${locale}`
-  const cached = keptByLocale.get(cacheKey)
-  if (cached) return cached
-  const kept = new Set<string>()
-  const dir = path.join(root, "src/intl", locale)
-  for (const file of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
-    const enPath = path.join(root, "src/intl/en", file)
-    if (!file.endsWith(".json") || !fs.existsSync(enPath)) continue
-    const en = flatStrings(fs.readFileSync(enPath, "utf8"))
-    const loc = flatStrings(fs.readFileSync(path.join(dir, file), "utf8"))
-    for (const [k, v] of Object.entries(en))
-      if (loc[k] === v) kept.add(v.toLowerCase())
+  let byFile = keptByLocale.get(cacheKey)
+  if (!byFile) {
+    byFile = new Map()
+    const dir = path.join(root, "src/intl", locale)
+    for (const file of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      const enPath = path.join(root, "src/intl/en", file)
+      if (!file.endsWith(".json") || !fs.existsSync(enPath)) continue
+      const en = flatStrings(fs.readFileSync(enPath, "utf8"))
+      const loc = flatStrings(fs.readFileSync(path.join(dir, file), "utf8"))
+      const kept = new Set<string>()
+      for (const [k, v] of Object.entries(en))
+        if (loc[k] === v) kept.add(v.toLowerCase())
+      byFile.set(file, kept)
+    }
+    keptByLocale.set(cacheKey, byFile)
   }
-  keptByLocale.set(cacheKey, kept)
+  const kept = new Set<string>()
+  for (const [file, values] of byFile)
+    if (file !== exclude) for (const v of values) kept.add(v)
   return kept
 }
 
