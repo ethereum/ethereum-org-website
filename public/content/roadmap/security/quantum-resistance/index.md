@@ -6,8 +6,8 @@ image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
-  - Quantum computers could one day break some of the cryptography that protects Ethereum today
-  - No quantum computer known today can do this, and you do not need to change your wallet now
+  - Your ETH is safe today. No quantum computer known today can break Ethereum's cryptography
+  - You do not need to change your wallet now. When a step is needed, your wallet will guide you
   - Ethereum is preparing early and aims to be ready for quantum-resistant security by the end of 2027
 ---
 
@@ -15,7 +15,7 @@ summaryPoints:
 <AlertContent>
 <AlertDescription>
 
-Quantum computers could eventually break some of the cryptography that protects Ethereum accounts and the network. No quantum computer known today can do this. **You do not need to move or change your wallet now.**
+**Your ETH is safe today, and you do not need to move or change your wallet now.** No quantum computer known today can break the cryptography that protects Ethereum. In the future, quantum computers could break some of it.
 
 Ethereum is preparing in advance, because upgrading a global network takes years. The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/2128199550837948711) to make Ethereum ready for quantum-resistant security by the end of 2027. The timeline is ambitious and may change.
 
