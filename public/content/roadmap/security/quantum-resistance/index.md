@@ -17,7 +17,7 @@ summaryPoints:
 
 **Your ETH is safe today, and you do not need to move or change your wallet now.** No quantum computer known today can break the cryptography that protects Ethereum. In the future, quantum computers could break some of it.
 
-Ethereum is preparing in advance, because upgrading a global network takes years. The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/2128199550837948711) to make Ethereum ready for quantum-resistant security by the end of 2027. The timeline is ambitious and may change.
+Ethereum is preparing well before quantum computers become a threat. The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/2128199550837948711) to make Ethereum ready for quantum-resistant security by the end of 2027. The timeline is ambitious and may change.
 
 </AlertDescription>
 </AlertContent>
@@ -29,7 +29,7 @@ Ethereum is preparing in advance, because upgrading a global network takes years
 
 Several important parts of Ethereum use cryptography that powerful quantum computers could eventually break. These include transaction signatures, validator signatures, and some systems used by scaling networks. Other methods, particularly those based on secure hash functions, are more resistant to known quantum attacks. Ethereum's plan is built on these hash-based methods.
 
-Preparation has to start years before an attack becomes practical. Every part of Ethereum that uses the older cryptography needs new code. That code has to be designed, tested and run by many independent teams. Wallets and apps then need to adopt it, and people need time to move their accounts.
+Preparation has to start well before an attack becomes practical. Every part of Ethereum that uses the older cryptography needs new code. That code has to be designed, tested and run by many independent teams. Wallets and apps then need to adopt it, and people need time to move their accounts.
 
 ### When could quantum computers become a threat? {#when-will-quantum-computers-threaten-ethereum}
 
