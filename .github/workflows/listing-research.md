@@ -67,6 +67,9 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
+# Research never needs PR code, and gh-aw would otherwise try a PR checkout on manual runs.
+checkout:
+  pull-request: false
 engine:
   id: claude
   model: claude-opus-5-5
