@@ -188,10 +188,10 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
   - [Docs](https://docs.fastnode.io/evm-networks/ethereum)
   - Features
     - Dedicated full and archive Ethereum nodes
-    - Mainnet, Sepolia and Holesky endpoints
+    - Mainnet and Sepolia endpoints
     - HTTPS and WebSocket (WSS) endpoints
     - Free 3-day trial on any node, no credit card required
-    - Flat monthly [pricing](https://docs.fastnode.io/advanced/services-pricing)
+    - Monthly per-node [pricing](https://docs.fastnode.io/advanced/services-pricing)
     - 100+ supported networks
 
 - [**GetBlock**](https://getblock.io/)
