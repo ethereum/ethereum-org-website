@@ -64,15 +64,16 @@ export const REVIEWERS = {
   listing: "pr-reviewer-listing.lock.yml",
 }
 
-// Re-review once commits have been quiet this long, with at most this many queue-started runs per PR a day.
+// Re-review once commits and author replies have been quiet this long, with at most this many queue-started runs per PR a day.
 const SETTLE_MS = 15 * 60e3
 const MAX_RUNS_A_DAY = 4
 
-// Open PRs (from the GraphQL query in `queue`) with no first-pass review, or with commits pushed since it, oldest first.
+// Open PRs (from the GraphQL query in `queue`) with no first-pass review, or with commits since it, or with an author reply since a listing review; oldest first.
 // `runs` maps a PR number to its reviewer runs in the last day ({ at, dispatched }), so a review that keeps failing is retried daily, not every run.
 export function dueForReview(prs, runs, now = Date.now()) {
   return prs
-    .filter((p) => {
+    .toSorted((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .flatMap((p) => {
       if (
         p.isDraft ||
         p.author?.__typename === "Bot" ||
@@ -80,30 +81,38 @@ export function dueForReview(prs, runs, now = Date.now()) {
           p.files.totalCount <= BOUNTY_FILES.length &&
           p.files.nodes.every((f) => BOUNTY_FILES.includes(f.path)))
       )
-        return false
+        return []
       const tries = runs.get(p.number) ?? []
-      const reviews = [...p.early.nodes, ...p.late.nodes].filter(
+      const comments = [...p.early.nodes, ...p.late.nodes]
+      const reviews = comments.filter(
         (c) =>
           c.author?.login === BOT.replace("[bot]", "") &&
           c.body.includes(REVIEW_TITLE)
       )
-      if (!reviews.length) return !tries.length
-      const sha = parseReview(reviews.map((c) => c.body))?.sha
+      if (!reviews.length) return tries.length ? [] : [p.number]
+      const record = parseReview(reviews.map((c) => c.body))
       const reviewedAt = Math.max(
         ...reviews.map((c) => Date.parse(c.updatedAt))
       )
       // committedDate is when the commit was made, so a late push of an old commit skips the wait.
       const committed = Date.parse(p.commits.nodes[0]?.commit.committedDate)
-      return (
-        !!sha &&
-        sha !== p.headRefOid &&
-        now - committed >= SETTLE_MS &&
-        tries.filter((t) => t.dispatched).length < MAX_RUNS_A_DAY &&
-        tries.every((t) => Date.parse(t.at) < reviewedAt)
+      const replies = comments
+        .filter(
+          (c) =>
+            record?.listing &&
+            c.author?.login === p.author?.login &&
+            Date.parse(c.createdAt) > reviewedAt
+        )
+        .map((c) => Date.parse(c.createdAt))
+      if (
+        !((record?.sha && record.sha !== p.headRefOid) || replies.length) ||
+        now - Math.max(committed, ...replies) < SETTLE_MS ||
+        tries.filter((t) => t.dispatched).length >= MAX_RUNS_A_DAY ||
+        tries.some((t) => Date.parse(t.at) >= reviewedAt)
       )
+        return []
+      return [p.number]
     })
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-    .map((p) => p.number)
 }
 
 // A PR's minimum risk from its changed paths, so PR text can't talk the reviewer below it.
@@ -314,8 +323,8 @@ const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
         commits(last: 1) { nodes { commit { committedDate } } }
         author { login __typename }
         files(first: ${BOUNTY_FILES.length}) { totalCount nodes { path } }
-        early: comments(first: 100) { nodes { body updatedAt author { login } } }
-        late: comments(last: 100) { nodes { body updatedAt author { login } } }
+        early: comments(first: 100) { nodes { body createdAt updatedAt author { login } } }
+        late: comments(last: 100) { nodes { body createdAt updatedAt author { login } } }
       }
     }
   }

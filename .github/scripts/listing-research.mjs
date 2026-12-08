@@ -319,6 +319,7 @@ export function latest(comments) {
 export function isListingReply(item, comment, comments) {
   if (
     item.state !== "open" ||
+    item.pull_request ||
     comment.user?.type === "Bot" ||
     comment.user?.login !== item.user?.login
   )
@@ -831,7 +832,7 @@ const mention = (login) =>
 const blockingList = (b) => b.map((x) => `- ${esc(x)}`).join("\n")
 
 // A first check: the full section, addressed to the author.
-export function researchComment(r, { author, isPr }) {
+export function researchComment(r, { author }) {
   const b = blockingOf(r)
   return [
     `${mention(author)} thanks for the suggestion. Here's what we could check against the listing policy so far.`,
@@ -839,7 +840,7 @@ export function researchComment(r, { author, isPr }) {
     b.length
       ? `**Blocking:** these contradict a required criterion and need to change before a maintainer can decide:\n${blockingList(b)}`
       : "",
-    `**What happens next:** a maintainer makes the listing decision. Reply here with answers or sources for the open points and this check will be updated.${isPr ? "" : " Please wait for a maintainer's go-ahead before opening a pull request."}`,
+    `**What happens next:** a maintainer makes the listing decision. Reply here with answers or sources for the open points and this check will be updated. Please wait for a maintainer's go-ahead before opening a pull request.`,
   ]
     .filter(Boolean)
     .join("\n\n")
@@ -969,7 +970,12 @@ async function submit(n, item) {
     console.error(`::error::#${n} is closed; nothing was posted`)
     process.exit(1)
   }
-  const isPr = !!i.pull_request
+  if (i.pull_request) {
+    console.error(
+      `::error::#${n} is a pull request; its reviewer checks the listing`
+    )
+    process.exit(1)
+  }
   const cs = itemComments(n)
   const prior = latest(cs)
   const replied =
@@ -977,24 +983,22 @@ async function submit(n, item) {
     (cs.some(
       (c) => c.user?.login === i.user.login && c.created_at > prior.posted
     ) ||
-      (!isPr && bodyEditedSince(n, i.user.login, prior.posted)))
+      bodyEditedSince(n, i.user.login, prior.posted))
   if (replied && prior.followups >= MAX_FOLLOWUPS)
     return console.log(`#${n} reached ${MAX_FOLLOWUPS} follow-ups`)
-  const r = await check({ ...item, pr: isPr ? n : "", issue: isPr ? "" : n })
+  const r = await check({ ...item, pr: "", issue: n })
   r.domains = productSites(item, i.body || "")
   r.siteAge = await pool(r.domains, 3, domainAge)
   r.related = related(r.domains, n)
   r.kind = replied ? "followup" : "research"
   r.blocking = blockers(r, prior.record)
-  const to = isPr
-    ? null
-    : issueLabel(
-        r,
-        prior.record,
-        replied && prior.followups + 1 >= MAX_FOLLOWUPS
-      )
-  if (!isPr) r.waiting = to ? to === AWAITING : !!prior.record?.waiting
-  const ctx = { author: i.user.login, isPr, followups: prior.followups }
+  const to = issueLabel(
+    r,
+    prior.record,
+    replied && prior.followups + 1 >= MAX_FOLLOWUPS
+  )
+  r.waiting = to ? to === AWAITING : !!prior.record?.waiting
+  const ctx = { author: i.user.login, followups: prior.followups }
   let text =
     r.kind === "followup"
       ? followupComment(r, prior.record, ctx)
@@ -1011,7 +1015,7 @@ async function submit(n, item) {
   console.log(`Posted listing ${r.kind} on #${n}`)
   signal(
     n,
-    isPr,
+    false,
     { ...r },
     prior.record,
     to,

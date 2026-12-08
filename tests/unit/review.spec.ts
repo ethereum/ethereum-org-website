@@ -160,10 +160,16 @@ test("dueForReview picks never-reviewed human PRs, oldest first", () => {
   ).toEqual([10, 13, 18])
 })
 
-test("dueForReview re-reviews PRs with commits since the review", () => {
+test("dueForReview re-reviews PRs with commits or listing replies since the review", () => {
   const at = (min: number) =>
     new Date(Date.parse("2026-12-08T10:00:00Z") + min * 60e3).toISOString()
-  const pr = (sha: string | null, committedMin = 0, reviewedMin = -30) => ({
+  const pr = (
+    sha: string | null,
+    committedMin = 0,
+    reviewedMin = -30,
+    listing: object | null = null,
+    replyMin: number | null = null
+  ) => ({
     number: 1,
     createdAt: "2026-12-01T00:00:00Z",
     isDraft: false,
@@ -175,10 +181,21 @@ test("dueForReview re-reviews PRs with commits since the review", () => {
     late: {
       nodes: [
         {
-          body: `## 🔎 First-pass review — no findings\n<!-- ethorg-review: ${JSON.stringify({ sha })} -->`,
+          body: `## 🔎 First-pass review — no findings\n<!-- ethorg-review: ${JSON.stringify({ sha, listing })} -->`,
+          createdAt: at(-120),
           updatedAt: at(reviewedMin),
           author: { login: "ethorg-agent" },
         },
+        ...(replyMin === null
+          ? []
+          : [
+              {
+                body: "here is the audit",
+                createdAt: at(replyMin),
+                updatedAt: at(replyMin),
+                author: { login: "dev" },
+              },
+            ]),
       ],
     },
   })
@@ -204,6 +221,11 @@ test("dueForReview re-reviews PRs with commits since the review", () => {
       four.map((r) => ({ ...r, dispatched: false }))
     )
   ).toBe(true)
+  // An author reply re-runs only a listing review, once quiet.
+  expect(due(pr("new", -60, -30, { criteria: [] }, -20))).toBe(true)
+  expect(due(pr("new", -60, -30, { criteria: [] }, 10))).toBe(false)
+  expect(due(pr("new", -60, -30, { criteria: [] }, -40))).toBe(false)
+  expect(due(pr("new", -60, -30, null, -20))).toBe(false)
   const legacy = pr("old")
   legacy.late.nodes[0].body = "## 🔎 First-pass review — no findings"
   expect(due(legacy)).toBe(false)

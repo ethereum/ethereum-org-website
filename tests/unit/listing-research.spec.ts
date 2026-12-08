@@ -285,6 +285,9 @@ test("isListingReply answers only the author, after a check, under the cap", () 
   const by = (login: string) => ({ user: { login, type: "User" } })
   expect(isListingReply(item, by("alice"), checked)).toBe(true)
   expect(isListingReply(item, by("bob"), checked)).toBe(false)
+  expect(
+    isListingReply({ ...item, pull_request: {} }, by("alice"), checked)
+  ).toBe(false)
   expect(isListingReply(item, by("alice"), [])).toBe(false)
   const capped = Array.from({ length: MAX_FOLLOWUPS }, (_, i) =>
     bot(dataLine({ ...rec({ A: "unknown" }), kind: "followup" }), i)
@@ -304,22 +307,14 @@ test("only failing must criteria block", () => {
 })
 
 test("research comment tags the author and asks issues to wait for a go-ahead", () => {
-  const issue = researchComment(rec({ Audited: "fail" }), {
-    author: "alice",
-    isPr: false,
-  })
+  const issue = researchComment(rec({ Audited: "fail" }), { author: "alice" })
   expect(issue.startsWith("@alice ")).toBe(true)
   expect(issue).toContain("**Blocking:**")
   expect(issue).toContain("go-ahead before opening a pull request")
-  const pr = researchComment(rec({ Audited: "pass" }), {
-    author: "alice",
-    isPr: true,
-  })
-  expect(pr).not.toContain("**Blocking:**")
-  expect(pr).not.toContain("go-ahead")
-  expect(researchComment(rec({}), { author: "a b", isPr: true })).toMatch(
-    /^Hi /
-  )
+  expect(
+    researchComment(rec({ Audited: "pass" }), { author: "alice" })
+  ).not.toContain("**Blocking:**")
+  expect(researchComment(rec({}), { author: "a b" })).toMatch(/^Hi /)
 })
 
 test("follow-up shows only what changed and hands off at the cap", () => {

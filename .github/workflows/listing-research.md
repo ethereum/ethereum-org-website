@@ -1,6 +1,6 @@
 ---
 name: Listing research
-description: Sourced research on outside contributors' listing requests in issues, and replies when the author answers a listing check on an issue or PR
+description: Sourced research on outside contributors' listing requests in issues, and follow-ups when the author answers the check
 on:
   issues:
     types: [opened, edited]
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       item:
-        description: "Issue or pull request number to research"
+        description: "Issue number to research"
         required: true
         type: string
   roles: all
@@ -40,7 +40,7 @@ on:
         LIVE: ${{ vars.LISTING_RESEARCH_LIVE }}
       run: |
         if [ "$EVENT" = workflow_dispatch ]; then
-          [ "$(gh api "repos/$REPO/issues/$ITEM" --jq .state)" = open ] || { echo "::error::#$ITEM is closed; nothing to research"; exit 1; }
+          [ "$(gh api "repos/$REPO/issues/$ITEM" --jq '.state + (.pull_request | if . then " pr" else "" end)')" = open ] || { echo "::error::#$ITEM is not an open issue; PRs are checked by their reviewer"; exit 1; }
           exit 0
         fi
         [ "$LIVE" = true ] || { echo "Set the LISTING_RESEARCH_LIVE variable to true to run on new issues and replies"; exit 1; }
@@ -67,9 +67,6 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
-# Replies come from read-only outside authors, and gh-aw refuses to check out a PR for them; the research never needs PR code.
-checkout:
-  pull-request: false
 engine:
   id: claude
   model: claude-opus-5-5
@@ -185,10 +182,9 @@ imports:
   - shared/listing-research.md
 ---
 
-Research listing request #${{ github.event.issue.number || inputs.item }} in ${{ github.repository }}, an issue or pull request from someone outside the team, following the "Listing research" instructions.
+Research listing request #${{ github.event.issue.number || inputs.item }} in ${{ github.repository }}, an issue from someone outside the team, following the "Listing research" instructions.
 
-- If `prior` is set in the saved `issue.json` or `pr.json`, a listing check was already posted and the author has replied since (the last entries of `thread`) or edited the issue body (`body`). Start from `prior.record`: re-check only what the reply or edit changes or adds, fetching any sources it gives, keep the rest as it was, and ask only what is still open.
-- On a pull request, don't review the code or the entry's wording; the PR review does that.
+- If `prior` is set in the saved `issue.json`, a listing check was already posted and the author has replied since (the last entries of `thread`) or edited the issue body (`body`). Start from `prior.record`: re-check only what the reply or edit changes or adds, fetching any sources it gives, keep the rest as it was, and ask only what is still open.
 - The shell only runs the read-only commands `git ls-files|log|show|grep`, `ls`, `cat`, `grep`, `head`, `tail` and `wc`, with pipes allowed. You start in the repo: never `cd`, and use absolute paths for the saved research. Run one command per call: `;`, `&&`, loops, variables, `echo`, `cd`, `git -C` and `$(...)` are denied. A denial means rewrite the command, not that the shell is unavailable.
 - The product's own pages are already saved in `pages/`; `web-fetch` reaches only the allowlisted independent sources.
 - Set `target_path` to the file the entry would go in (the policy's "Applies to" and `git ls-files`), or leave it empty if unsure.
