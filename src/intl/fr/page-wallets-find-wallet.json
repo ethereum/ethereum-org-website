@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "Être activement maintenu, avec une assistance disponible pour les utilisateurs.",
   "page-find-wallet-methodology-criterion-honest-info": "Fournir des informations de référencement honnêtes et précises. Les produits qui falsifient des détails sont retirés.",
   "page-find-wallet-methodology-criterion-contact": "Avoir un point de contact désigné afin que nous puissions vérifier les informations lorsqu'elles changent.",
-  "page-find-wallet-methodology-criterion-eip1559": "Prendre en charge les transactions EIP-1559 (type 2) sur le réseau principal Ethereum.",
+  "page-find-wallet-methodology-criterion-eip1559": "Prendre en charge le marché des frais actuel d'Ethereum sur le Réseau principal (EIP-1559, EIP-7702 ou ERC-4337), et pas seulement les anciennes transactions basées sur le prix du gaz.",
   "page-find-wallet-methodology-criterion-ux": "Offrir une expérience utilisateur évaluable. Si notre équipe trouve un produit difficile à utiliser, nous pouvons demander des améliorations avant de le lister.",
   "page-find-wallet-methodology-criterion-ethereum-focused": "Être axé sur Ethereum, avec Ethereum ou une couche 2 défini comme réseau par défaut.",
   "page-find-wallet-methodology-verification": "Les référencements ne sont pas statiques. Les fournisseurs de portefeuilles sont tenus de soumettre à nouveau leurs informations tous les six mois. Si une équipe ne répond pas, nous retirons le portefeuille. Cela permet de garder l'annuaire précis à mesure que les produits évoluent.",

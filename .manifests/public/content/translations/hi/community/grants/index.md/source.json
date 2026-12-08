@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/community/grants/index.md",
   "generatedAt": "2026-12-01T04:30:30.718Z",
-  "rootHash": "3cceec2aef3f",
+  "rootHash": "eb4ca0f78446",
   "tree": {
-    "contentHash": "b71c4a250b18",
-    "anchorHash": "2ab58c21a183",
+    "contentHash": "f98c2e17ba63",
+    "anchorHash": "aa1afeaf379f",
     "children": {
       "frontmatter:title": {
         "contentHash": "3a7bd1478abf",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c9b6c8123faa"
+        "contentHash": "c9b6c8123faa",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "e8896fdb7cd9",

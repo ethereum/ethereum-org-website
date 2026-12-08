@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-mock-solidity-contracts-for-testing/index.md",
   "generatedAt": "2026-12-01T04:46:13.556Z",
-  "rootHash": "f7e13c0896f9",
+  "rootHash": "c4f0e13142a9",
   "tree": {
-    "contentHash": "6cce4038f228",
-    "anchorHash": "7675f0bda40f",
+    "contentHash": "b4b1fd685c5f",
+    "anchorHash": "5ec9f9a41c18",
     "children": {
       "frontmatter:title": {
         "contentHash": "d7347c7196b2",
@@ -56,8 +56,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "30df732d739c"
+        "contentHash": "30df732d739c",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

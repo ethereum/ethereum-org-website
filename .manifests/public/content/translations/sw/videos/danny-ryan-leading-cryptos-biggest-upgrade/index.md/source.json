@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/danny-ryan-leading-cryptos-biggest-upgrade/index.md",
   "generatedAt": "2026-09-30T18:35:29.519Z",
-  "rootHash": "c59a5e999afd",
+  "rootHash": "0d601efa3618",
   "tree": {
-    "contentHash": "ef05baf62327",
-    "anchorHash": "ab7be969521f",
+    "contentHash": "97ce6635baea",
+    "anchorHash": "fcfde0eb564a",
     "children": {
       "frontmatter:title": {
         "contentHash": "e61ced3e7dfc",
@@ -67,8 +67,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "34d2ba7ee31a"
+        "contentHash": "34d2ba7ee31a",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "4681c4e7fd90",

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/community/events/organizing/index.md",
   "generatedAt": "2026-12-01T04:29:32.149Z",
-  "rootHash": "b7b9bc0b593e",
+  "rootHash": "bbb9ea05a5cb",
   "tree": {
-    "contentHash": "513cd5c4aa98",
-    "anchorHash": "c813e5d370af",
+    "contentHash": "b9bf78382f08",
+    "anchorHash": "48c49bb74296",
     "children": {
       "frontmatter:title": {
         "contentHash": "ac2a4a3f001f",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "8bc8587a2b69"
+        "contentHash": "8bc8587a2b69",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "ac2a4a3f001f",

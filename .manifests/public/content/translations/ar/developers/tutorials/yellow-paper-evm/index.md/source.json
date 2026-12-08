@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/yellow-paper-evm/index.md",
   "generatedAt": "2026-11-28T07:36:25.753Z",
-  "rootHash": "e35e7b5dccc3",
+  "rootHash": "c6bb8a0e7dc3",
   "tree": {
-    "contentHash": "41d4dbfde670",
-    "anchorHash": "83adc3f10a17",
+    "contentHash": "1c2aed32c8f6",
+    "anchorHash": "d23496395f3b",
     "children": {
       "frontmatter:title": {
         "contentHash": "0f93a34886f3",
@@ -34,8 +34,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7175ee5adee3"
+        "contentHash": "7175ee5adee3",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

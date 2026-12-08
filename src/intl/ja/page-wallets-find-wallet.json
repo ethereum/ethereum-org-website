@@ -115,7 +115,7 @@
   "page-find-wallet-methodology-criterion-maintenance": "積極的にメンテナンスされており、ユーザー向けのサポートが利用可能であること。",
   "page-find-wallet-methodology-criterion-honest-info": "誠実で正確な掲載情報を提供していること。詳細を偽るプロダクトは削除されます。",
   "page-find-wallet-methodology-criterion-contact": "情報が変更された際に確認できるよう、指定された連絡窓口があること。",
-  "page-find-wallet-methodology-criterion-eip1559": "イーサリアム・メインネットでEIP-1559 (タイプ2) のトランザクションをサポートしていること。",
+  "page-find-wallet-methodology-criterion-eip1559": "従来のガス価格トランザクションだけでなく、メインネットにおけるイーサリアムの現在の手数料市場（EIP-1559、EIP-7702、またはERC-4337）をサポートしていること。",
   "page-find-wallet-methodology-criterion-ux": "審査可能なユーザーエクスペリエンスを提供していること。チームがプロダクトを使いにくいと判断した場合、掲載前に改善を求めることがあります。",
   "page-find-wallet-methodology-criterion-ethereum-focused": "イーサリアムに焦点を当てており、イーサリアムまたはレイヤー2 (L2) がデフォルトのネットワークとして設定されていること。",
   "page-find-wallet-methodology-verification": "掲載情報は静的なものではありません。ウォレットのプロバイダーは、6ヶ月ごとに情報を再提出する必要があります。チームが応答しない場合、そのウォレットは削除されます。これにより、プロダクトの進化に合わせてディレクトリの正確性が保たれます。",

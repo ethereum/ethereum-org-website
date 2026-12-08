@@ -17,7 +17,7 @@ import * as path from "path"
 
 import i18nConfig from "../../../i18n.config.json"
 
-import { gateWithRerequest, runGates } from "./lib/gates"
+import { gateWithRerequest, runGates, seedErrors } from "./lib/gates"
 import {
   branchExists,
   createBranchFromSha,
@@ -54,11 +54,10 @@ import {
 } from "./lib/llm/jsx-attribute-translator"
 import {
   buildJsonManifest,
-  buildLocaleTranslationManifest,
   buildMarkdownManifest,
-  extractPlaceholderData,
+  englishForManifest,
   hasEnglishChanged,
-  parseEnglishJson,
+  seedManifests,
 } from "./lib/llm/manifest-adapter"
 import { openRouterKeyStatus } from "./lib/llm/openrouter"
 import { planIncrementalBatches } from "./lib/llm/plan"
@@ -86,6 +85,7 @@ import {
   getUserExcludedReason,
   GLOSSARY_API_URL,
   normalizeTargetPath,
+  routePair,
   validateTargetPath,
 } from "./config"
 import {
@@ -107,6 +107,7 @@ import {
   findStructuralRegressions,
   getLlmSectionIds,
   pipeline,
+  restoreKeptBlocks,
 } from "./pipeline"
 
 // ---------------------------------------------------------------------------
@@ -304,7 +305,8 @@ async function buildGeminiTranslator(
   fileType: "markdown" | "json",
   filePath: string,
   locale: string,
-  sectionIds: string[]
+  sectionIds: string[],
+  englishAContent: string
 ): Promise<{
   translator: LlmTranslator
   tokens: { input: number; output: number }
@@ -341,6 +343,7 @@ async function buildGeminiTranslator(
     localeContent,
     sectionIds,
     glossaryTerms,
+    englishAContent,
   })
 
   if (!planned) {
@@ -360,6 +363,7 @@ async function buildGeminiTranslator(
     codeLoss,
     inlineCode,
     images,
+    keptBlocks,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -436,7 +440,10 @@ async function buildGeminiTranslator(
       )
     if (complaint)
       log(
-        `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
+        complaint.includes("kept-paragraph") ||
+          complaint.includes("section sent")
+          ? `  batch ${index + 1}/${plan.length} still breaks its kept paragraphs; the section will fail at restore: ${complaint}`
+          : `  batch ${index + 1}/${plan.length} still loses code; shipping the closest reply for review: ${complaint}`,
         "warn"
       )
     Object.assign(allTranslations, translations)
@@ -475,19 +482,27 @@ async function buildGeminiTranslator(
       const translated = Object.hasOwn(allTranslations, sectionId)
         ? allTranslations[sectionId]
         : undefined
-      if (!translated) return englishFallback
+      const label = `${filePath} (${locale}) section "${sectionId}"`
+      const keep = keptBlocks.get(sectionId)
+      // English stands in for a missing reply, which would also drop the
+      // locale's kept paragraphs: fail instead
+      if (!translated) {
+        if (keep)
+          throw new Error(
+            `${label}: no reply for a section with kept paragraphs`
+          )
+        return englishFallback
+      }
+      const withKept = restoreKeptBlocks(translated, keep, label)
       const prose = restoreSectionProse(
-        translated,
+        withKept,
         inlineCode.get(sectionId),
         images.get(sectionId)
       )
       const blocks = codeBlocks.get(sectionId)
-      if (!blocks || blocks.length === 0) return prose
-      return restoreCodeBlocksStrict(
-        prose,
-        blocks,
-        `${filePath} (${locale}) section "${sectionId}"`
-      )
+      return blocks && blocks.length > 0
+        ? restoreCodeBlocksStrict(prose, blocks, label)
+        : prose
     },
     tokens: { input: totalInput, output: totalOutput },
   }
@@ -646,43 +661,28 @@ async function runFullTranslation(
   // pure and can throw (parse/serialize); doing it first means a builder error
   // aborts the task without leaving content recorded sans its manifest -- the
   // same content-without-manifest desync the ref-race fix already closed.
-  const sourceManifest =
-    file.type === "markdown"
-      ? buildMarkdownManifest(file.content, file.path, baseBranchSha)
-      : buildJsonManifest(file.content, file.path, baseBranchSha)
-  const smDest = getManifestPath(destPath, "source")
-
-  const placeholderData =
-    result.placeholderOrder && result.placeholderMap
-      ? {
-          placeholderOrder: result.placeholderOrder,
-          placeholderMap: result.placeholderMap,
-        }
-      : file.type === "json"
-        ? extractPlaceholderData(parseEnglishJson(file.content))
-        : null
-
-  let translationManifest: string | null = null
-  let tmDest: string | null = null
-  if (placeholderData) {
-    const parsed = JSON.parse(sourceManifest)
-    translationManifest = buildLocaleTranslationManifest({
+  const { source: sourceManifest, translation: translationManifest } =
+    seedManifests(
+      file.content,
+      file.path,
+      file.type,
       locale,
-      englishManifestHash: parsed.rootHash,
-      placeholderOrder: placeholderData.placeholderOrder,
-      placeholderMap: placeholderData.placeholderMap,
-      sections: {
-        _all: { translatedAt: new Date().toISOString(), status: "success" },
-      },
-    })
-    tmDest = getManifestPath(destPath, "translation")
-  }
+      baseBranchSha,
+      result.placeholderOrder && result.placeholderMap
+        ? {
+            placeholderOrder: result.placeholderOrder,
+            placeholderMap: result.placeholderMap,
+          }
+        : null
+    )
+  const smDest = getManifestPath(destPath, "source")
+  const tmDest = getManifestPath(destPath, "translation")
 
   // Record content and its manifest(s) together, manifests last.
   await committer.commitFile(destPath, finalContent, locale)
   committedFiles.push({ path: destPath, content: finalContent })
   await committer.commitFile(smDest, sourceManifest, locale)
-  if (translationManifest && tmDest) {
+  if (translationManifest) {
     await committer.commitFile(tmDest, translationManifest, locale)
   }
 
@@ -709,20 +709,17 @@ async function runIncremental(
   baseBranchSha: string,
   committedFiles: Array<{ path: string; content: string }>
 ): Promise<TaskResult> {
-  const manifest = JSON.parse(sourceManifestJson)
   let englishA: string
-
   try {
-    if (!manifest.sourceCommitSha)
-      throw new Error("no sourceCommitSha in manifest")
-    if (!/^[0-9a-f]{40}$/i.test(manifest.sourceCommitSha))
-      throw new Error(`invalid SHA: ${manifest.sourceCommitSha}`)
     validateTargetPath(file.path)
-    englishA = execFileSync(
-      "git",
-      ["show", `${manifest.sourceCommitSha}:${file.path}`],
-      { encoding: "utf-8" }
-    )
+    const found = englishForManifest(sourceManifestJson, file.path, file.type)
+    if (!found)
+      throw new Error("manifest commit and rootHash both unresolvable")
+    if (found.recovered)
+      log(
+        `[${locale}] ${file.path}: sourceCommitSha unresolvable, old English found by rootHash at ${found.sha}`
+      )
+    englishA = found.content
   } catch (err) {
     log(
       `[${locale}] ${file.path}: cannot retrieve old English (${err instanceof Error ? err.message : String(err)}), falling back to full translation`
@@ -769,7 +766,8 @@ async function runIncremental(
       file.type,
       file.path,
       locale,
-      llmSectionIds
+      llmSectionIds,
+      englishA
     )
     translator = geminiResult.translator
     tokens = geminiResult.tokens
@@ -924,6 +922,9 @@ async function main() {
 
   if (config.mode === "alt_backfill" && config.stampOnly) {
     throw new Error("MODE=alt_backfill writes no manifests; unset STAMP_ONLY.")
+  }
+  if (config.mode === "full" && config.stampOnly) {
+    throw new Error("MODE=full translates every pair; unset STAMP_ONLY.")
   }
 
   // Blank TARGET_PATH means "translate everything": seed with the JSON and
@@ -1295,7 +1296,67 @@ async function main() {
         continue
       }
 
-      if (config.mode === "full" || !hasLocale || !hasManifest) {
+      const route = routePair({
+        mode: config.mode,
+        stampOnly: config.stampOnly,
+        hasLocale,
+        hasManifest,
+      })
+
+      if (route === "skip") {
+        log(`[${locale}] ${file.path}: stamp only, no locale file to stamp`)
+        results.push({
+          file: file.path,
+          locale,
+          status: "skip",
+          detail: "stamp only: no locale file",
+        })
+        continue
+      }
+
+      // A locale file with no manifest that was translated elsewhere (copy
+      // migrated from another file): record it as current, never retranslate it
+      if (route === "seed") {
+        log(
+          `[${locale}] ${file.path}: no manifest, seeding from the existing translation`
+        )
+        const localeContent = fs.readFileSync(localePath, "utf-8")
+        submitWithContext(locale, file, async () => {
+          // Stamping an incomplete file current would strand its gaps for good
+          const errors = seedErrors(
+            file.type,
+            file.content,
+            localeContent,
+            destPath
+          )
+          if (errors.length > 0)
+            throw new Error(
+              `[${locale}] ${file.path}: not seeded, the locale file fails ${errors.length} structure check(s): ${errors.slice(0, 5).join("; ")}`
+            )
+          const seeded = seedManifests(
+            file.content,
+            file.path,
+            file.type,
+            locale,
+            baseBranchSha
+          )
+          await committer.commitFile(
+            getManifestPath(destPath, "source"),
+            seeded.source,
+            locale
+          )
+          if (seeded.translation)
+            await committer.commitFile(
+              getManifestPath(destPath, "translation"),
+              seeded.translation,
+              locale
+            )
+          hasCommits = true
+        })
+        continue
+      }
+
+      if (route === "full") {
         const reason =
           config.mode === "full"
             ? "forced full"
@@ -1441,6 +1502,18 @@ async function main() {
     // Clean up temp branch -- its work is now on pending
     await deleteBranch(tempBranch)
   } else {
+    // A stamp run that found no locale file to seed did nothing the operator
+    // asked for; ending green would invite lifting the exclusion too early
+    const unseeded = results.filter(
+      (r) => r.status === "skip" && r.detail === "stamp only: no locale file"
+    )
+    if (config.stampOnly && unseeded.length > 0)
+      throw new Error(
+        `stamp only: no locale file for ${unseeded.length} named pair(s) (${unseeded
+          .slice(0, 10)
+          .map((r) => `${r.locale} ${r.file}`)
+          .join(", ")}); nothing was seeded.`
+      )
     log(`No changes to merge`)
     // Nothing landed on the temp branch -- clean it up
     await deleteBranch(tempBranch)

@@ -1,19 +1,19 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/pectra/7702/index.md",
-  "generatedAt": "2026-12-02T23:09:36.715Z",
-  "rootHash": "8b8f202f79f4",
+  "generatedAt": "2026-12-04T05:52:12.839Z",
+  "rootHash": "d42cceb5d86e",
   "tree": {
-    "contentHash": "3fffc07bd165",
-    "anchorHash": "86f2538e8502",
+    "contentHash": "d763b16c4f1b",
+    "anchorHash": "4260cb8eade0",
     "children": {
       "frontmatter:title": {
         "contentHash": "9911e2dbaee6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0dbbceaf1d87"
+        "contentHash": "0dbbceaf1d87",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "1683f59f85e7",
@@ -646,5 +646,5 @@
       "hardware-wallet-guidelines"
     ]
   },
-  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
+  "sourceCommitSha": "003088abda046e0efd476b4f137c5903bd06d5d1"
 }

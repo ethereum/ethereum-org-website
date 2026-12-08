@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/blockchain-101-visual-demo/index.md",
   "generatedAt": "2026-09-30T18:34:19.540Z",
-  "rootHash": "fec888a5a312",
+  "rootHash": "5e30c8573f62",
   "tree": {
-    "contentHash": "cedaeb5eff79",
-    "anchorHash": "bb802256d1ba",
+    "contentHash": "15cab9b95bc7",
+    "anchorHash": "0fe38dd3f218",
     "children": {
       "frontmatter:title": {
         "contentHash": "6ae830d6910a",
@@ -54,8 +54,8 @@
         "anchorHash": "8f45a9eaa723"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "edada54b3e48"
+        "contentHash": "edada54b3e48",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "46535b263c0b",

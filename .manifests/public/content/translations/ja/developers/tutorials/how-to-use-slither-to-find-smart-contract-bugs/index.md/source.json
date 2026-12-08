@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/index.md",
   "generatedAt": "2026-12-01T04:47:16.695Z",
-  "rootHash": "34e2ce6a9ec6",
+  "rootHash": "a2cc0fd2b9bd",
   "tree": {
-    "contentHash": "41d5e56fd3cb",
-    "anchorHash": "3ff7acfa02c4",
+    "contentHash": "f02cef3ae4de",
+    "anchorHash": "274a67f7c11b",
     "children": {
       "frontmatter:title": {
         "contentHash": "ff7d77e592df",
@@ -56,8 +56,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "058a42f29cd2"
+        "contentHash": "058a42f29cd2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

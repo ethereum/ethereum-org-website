@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/next-10-years-of-ethereum/index.md",
   "generatedAt": "2026-04-28T23:50:55.878Z",
-  "rootHash": "2852402d3130",
+  "rootHash": "629b3cb71816",
   "tree": {
-    "contentHash": "daa7dc3202e4",
-    "anchorHash": "28700c17de16",
+    "contentHash": "61eb14f0ecc9",
+    "anchorHash": "bddc0591e64b",
     "children": {
       "frontmatter:title": {
         "contentHash": "58ae492b55ee",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "214546a355f8"
+        "contentHash": "214546a355f8",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "75d98e226dca",

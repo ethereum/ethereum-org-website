@@ -52,12 +52,12 @@
   "page-apps-info-listing-reviewed-tooltip": "When the details about this app on ethereum.org were last reviewed. It doesn’t show when the app itself last changed.",
   "page-apps-more-apps-like-this": "More apps like this",
   "page-apps-security-title": "BN254 security notice",
-  "page-apps-security-read-advisory": "Read the Ethereum Foundation advisory",
+  "page-apps-security-read-advisory": "Read the security advisory",
   "page-apps-security-read-railgun": "Read RAILGUN’s response",
   "page-apps-security-read-privacy-pools": "Read the Privacy Pools team’s response",
-  "page-apps-security-tornado-cash": "The Ethereum Foundation advises Tornado Cash depositors to withdraw their funds calmly in the coming weeks. Never share your deposit note. Watch out for fake withdrawal or recovery services.",
-  "page-apps-security-railgun": "RAILGUN uses BN254, a cryptographic curve the Ethereum Foundation has warned should be treated as insecure. If you use RAILGUN, follow any guidance the project provides.",
-  "page-apps-security-privacy-pools": "Privacy Pools by 0xbow uses BN254, a cryptographic curve the Ethereum Foundation has warned should be treated as insecure. Follow the Privacy Pools team’s guidance for the version you use.",
+  "page-apps-security-tornado-cash": "If you have funds deposited in Tornado Cash, plan to withdraw them in the coming weeks. There’s no need to rush. Never share your deposit note. Watch out for fake withdrawal or recovery services.",
+  "page-apps-security-railgun": "RAILGUN uses BN254, a cryptographic curve that should be treated as insecure. If you use RAILGUN, follow any guidance the project provides.",
+  "page-apps-security-privacy-pools": "Privacy Pools by 0xbow uses BN254, a cryptographic curve that should be treated as insecure. Follow the Privacy Pools team’s guidance for the version you use.",
   "page-apps-security-kohaku": "Some Kohaku integrations use RAILGUN or Privacy Pools, which rely on BN254. If you use a private transfer feature powered by either project, follow that project’s guidance. This warning does not apply to ordinary wallet balances.",
   "page-apps-detail-meta-title": "Ethereum Apps - {name}"
 }

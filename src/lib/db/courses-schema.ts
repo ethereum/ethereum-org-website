@@ -53,6 +53,8 @@ export const courseLessonCompletion = pgTable(
     verified: boolean("verified").notNull(),
     /** Best first-try accuracy, 0-1, as the browser reported it */
     accuracy: real("accuracy").notNull(),
+    /** Verified XP by `lessonXp`, from the first verified finish on; 0 while unverified */
+    xp: integer("xp").notNull().default(0),
     completedAt: timestamp("completed_at", { withTimezone: true }).notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.courseId, t.lessonId] })]

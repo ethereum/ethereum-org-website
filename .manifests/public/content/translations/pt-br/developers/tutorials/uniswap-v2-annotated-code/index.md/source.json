@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/uniswap-v2-annotated-code/index.md",
   "generatedAt": "2026-11-28T06:52:11.771Z",
-  "rootHash": "8a6328d1776d",
+  "rootHash": "57355b987713",
   "tree": {
-    "contentHash": "f784e3648881",
-    "anchorHash": "7bc2b07091fa",
+    "contentHash": "bd7a095bf8a8",
+    "anchorHash": "bc1e563c8e22",
     "children": {
       "frontmatter:title": {
         "contentHash": "87713332e69a",
@@ -42,8 +42,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "6ce1cf76ecdf"
+        "contentHash": "6ce1cf76ecdf",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

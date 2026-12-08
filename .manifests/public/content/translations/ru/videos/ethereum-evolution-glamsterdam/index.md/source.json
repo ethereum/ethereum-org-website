@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-evolution-glamsterdam/index.md",
   "generatedAt": "2026-09-30T18:38:53.564Z",
-  "rootHash": "83863034da81",
+  "rootHash": "d329f7f74d77",
   "tree": {
-    "contentHash": "f704211cbd68",
-    "anchorHash": "c9269db84107",
+    "contentHash": "0fc1e1c473e7",
+    "anchorHash": "41f887e66a67",
     "children": {
       "frontmatter:title": {
         "contentHash": "1355bcae6a01",
@@ -62,8 +62,8 @@
         "anchorHash": "d83a19125e14"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "02c2a63bd881"
+        "contentHash": "02c2a63bd881",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "e5ab6389c4db",

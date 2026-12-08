@@ -1,7 +1,7 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Zjistěte více o 7702 v aktualizaci Pectra
+title: Pectra EIP-7702
+metaTitle: Pokyny pro Pectra EIP-7702
+description: "Zjistěte více o EIP-7702 ve vydání Pectra"
 lang: cs
 ---
 
@@ -102,7 +102,7 @@ Když uživatelé provádějí delegované podpisy, cílový kontrakt přijímaj
 
 Pokud byl účet již delegován na kontrakt, který nepoznáváte, průvodce [Jak zkontrolovat a odstranit delegaci EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) ukazuje, jak delegaci najít a zrušit.
 
-**Minimální důvěryhodný povrch a bezpečnost**: Ačkoli kontrakt delegace nabízí flexibilitu, měl by udržovat svou základní logiku minimální a auditovatelnou. Kontrakt je v podstatě rozšířením EOA uživatele, takže jakákoli chyba může být katastrofální. Implementace by měly dodržovat osvědčené postupy komunity pro bezpečnost chytrých kontraktů. Například funkce konstruktoru nebo inicializátoru musí být pečlivě zabezpečeny – jak zdůrazňuje Alchemy, pokud se v rámci 7702 používá návrhový vzor proxy, nechráněný inicializátor by mohl útočníkovi umožnit převzít kontrolu nad účtem. Týmy by se měly snažit udržovat onchain kód jednoduchý: kontrakt 7702 od Ambire má pouze ~200 řádků v Solidity, čímž záměrně minimalizuje složitost, aby se snížil počet chyb. Je třeba najít rovnováhu mezi logikou bohatou na funkce a jednoduchostí, která usnadňuje auditování.
+**Minimální důvěryhodný povrch a bezpečnost**: Ačkoli kontrakt delegace nabízí flexibilitu, měl by udržovat svou základní logiku minimální a auditovatelnou. Kontrakt je v podstatě rozšířením EOA uživatele, takže jakákoli chyba může být katastrofální. Implementace by měly dodržovat osvědčené postupy komunity pro bezpečnost chytrých kontraktů. Například funkce konstruktoru nebo inicializátoru musí být pečlivě zabezpečeny – jak zdůrazňuje Alchemy, pokud se v rámci EIP-7702 používá návrhový vzor proxy, nechráněný inicializátor by mohl útočníkovi umožnit převzít kontrolu nad účtem. Týmy by se měly snažit udržovat onchain kód jednoduchý: kontrakt EIP-7702 od Ambire má pouze ~200 řádků v Solidity, čímž záměrně minimalizuje složitost, aby se snížil počet chyb. Je třeba najít rovnováhu mezi logikou bohatou na funkce a jednoduchostí, která usnadňuje auditování.
 
 ### Známé implementace {#known-implementations}
 Vzhledem k povaze EIP-7702 se doporučuje, aby peněženky byly opatrné při pomoci uživatelům delegovat na kontrakt třetí strany. Níže je uveden seznam známých implementací, které byly auditovány:
@@ -117,7 +117,7 @@ Vzhledem k povaze EIP-7702 se doporučuje, aby peněženky byly opatrné při po
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [audity](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## Pokyny pro hardwarové peněženky {#hardware-wallet-guidelines}
 
-Hardwarové peněženky by neměly umožňovat libovolnou delegaci. Konsensus v oblasti hardwarových peněženek je používat seznam důvěryhodných kontraktů delegátorů. Doporučujeme povolit známé implementace uvedené výše a ostatní zvažovat případ od případu. Vzhledem k tomu, že delegování vašeho EOA na kontrakt dává kontrolu nad všemi aktivy, hardwarové peněženky by měly být opatrné ve způsobu, jakým implementují 7702.
+Hardwarové peněženky by neměly umožňovat libovolnou delegaci. Konsensus v oblasti hardwarových peněženek je používat seznam důvěryhodných kontraktů delegátorů. Doporučujeme povolit známé implementace uvedené výše a ostatní zvažovat případ od případu. Vzhledem k tomu, že delegování vašeho EOA na kontrakt dává kontrolu nad všemi aktivy, hardwarové peněženky by měly být opatrné ve způsobu, jakým implementují EIP-7702.
 
 ### Scénáře integrace pro doprovodné aplikace {#integration-scenarios-for-companion-apps}
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/latest/building-on-ethereum-in-2026/index.md",
   "generatedAt": "2026-12-02T23:10:43.760Z",
-  "rootHash": "057aa0f496e3",
+  "rootHash": "07c653e0f62f",
   "tree": {
-    "contentHash": "8c0d9cbab849",
-    "anchorHash": "f55b5d39d38b",
+    "contentHash": "0d1272de6c6d",
+    "anchorHash": "04e0df0300a1",
     "children": {
       "frontmatter:title": {
         "contentHash": "32e25300411b",
@@ -55,8 +55,8 @@
         "anchorHash": "d04b0e60b713"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "dffd871a1f2f"
+        "contentHash": "dffd871a1f2f",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

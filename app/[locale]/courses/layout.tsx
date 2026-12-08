@@ -1,8 +1,11 @@
+import { pick } from "lodash"
 import type { Metadata } from "next"
-import { getTranslations } from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 
+import { NewAccountNameDialog } from "@/components/Account/sign-in-dialog"
 import CourseAppRegistration from "@/components/Courses/course-app-registration"
 import { HAS_PROGRESS_SCRIPT } from "@/components/Courses/progress-storage"
+import I18nProvider from "@/components/I18nProvider"
 
 import { courseAppManifestHref, courseAppScope } from "@/data/courses"
 
@@ -13,6 +16,7 @@ interface LayoutProps {
 
 const Layout = async ({ children, params }: LayoutProps) => {
   const { locale } = await params
+  const messages = pick(await getMessages({ locale }), ["component-account"])
   return (
     // Course tints need more colour to show over the dark background (see theme.ts)
     <div className="contents dark:[--course-soft-amount:30%] dark:[--course-softer-amount:15%]">
@@ -20,6 +24,9 @@ const Layout = async ({ children, params }: LayoutProps) => {
       <script dangerouslySetInnerHTML={{ __html: HAS_PROGRESS_SCRIPT }} />
       {children}
       <CourseAppRegistration scope={courseAppScope(locale)} />
+      <I18nProvider locale={locale} messages={messages}>
+        <NewAccountNameDialog />
+      </I18nProvider>
     </div>
   )
 }

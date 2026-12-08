@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/devcon-mumbai-coming-2026/index.md",
   "generatedAt": "2026-11-27T10:03:57.123Z",
-  "rootHash": "5e80957663ad",
+  "rootHash": "4b401c2efc4e",
   "tree": {
-    "contentHash": "df3daa3d8fdf",
-    "anchorHash": "643aaafd4fe1",
+    "contentHash": "dc6426cc80f6",
+    "anchorHash": "7a6ee5d2d5ff",
     "children": {
       "frontmatter:title": {
         "contentHash": "13ea2586a6d3",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "52edb2312afe"
+        "contentHash": "52edb2312afe",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "b277d20b9beb",

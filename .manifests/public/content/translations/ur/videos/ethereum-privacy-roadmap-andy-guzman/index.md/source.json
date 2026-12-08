@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-privacy-roadmap-andy-guzman/index.md",
   "generatedAt": "2026-07-29T05:54:00.787Z",
-  "rootHash": "134e96a5be58",
+  "rootHash": "b875d31d0a25",
   "tree": {
-    "contentHash": "44253323383a",
-    "anchorHash": "7069fac5b1d7",
+    "contentHash": "3c5889e6cbbb",
+    "anchorHash": "dd5a528c1995",
     "children": {
       "frontmatter:title": {
         "contentHash": "f8141813f04c",
@@ -62,8 +62,8 @@
         "anchorHash": "75a4a556e1f3"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "1be642127f4d"
+        "contentHash": "1be642127f4d",
+        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [

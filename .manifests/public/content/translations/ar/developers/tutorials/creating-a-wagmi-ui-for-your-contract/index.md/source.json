@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/creating-a-wagmi-ui-for-your-contract/index.md",
   "generatedAt": "2026-12-02T05:05:23.368Z",
-  "rootHash": "e8148306c475",
+  "rootHash": "ae002dcf990a",
   "tree": {
-    "contentHash": "f4bb7052458b",
-    "anchorHash": "3f2cdc0859c6",
+    "contentHash": "f4c1f4f900a3",
+    "anchorHash": "1de1737b0cdb",
     "children": {
       "frontmatter:title": {
         "contentHash": "cbe0c894b78e",
@@ -57,8 +57,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "fd1ab677e6e2"
+        "contentHash": "fd1ab677e6e2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

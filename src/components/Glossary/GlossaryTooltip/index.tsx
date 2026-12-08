@@ -1,6 +1,7 @@
 "use client"
 
 import React, { ReactNode } from "react"
+import { useTranslations } from "next-intl"
 
 import Tooltip, { type TooltipProps } from "@/components/Tooltip"
 import Translation from "@/components/Translation"
@@ -22,6 +23,11 @@ const GlossaryTooltip = ({
   ...props
 }: GlossaryTooltipProps) => {
   const pathname = usePathname()
+  const t = useTranslations("glossary-tooltip")
+
+  // A term without tooltip copy links to its glossary entry instead of showing raw keys
+  if (!t.has(`${termKey}-term`) || !t.has(`${termKey}-definition`))
+    return <InlineLink href={`/glossary/#${termKey}`}>{children}</InlineLink>
 
   return (
     <span className="inline-block">

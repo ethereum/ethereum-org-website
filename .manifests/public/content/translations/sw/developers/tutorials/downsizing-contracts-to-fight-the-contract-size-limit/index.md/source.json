@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/downsizing-contracts-to-fight-the-contract-size-limit/index.md",
   "generatedAt": "2026-12-01T04:35:53.292Z",
-  "rootHash": "33563a067efd",
+  "rootHash": "948097511d5a",
   "tree": {
-    "contentHash": "f449012004f9",
-    "anchorHash": "97fde11d63d7",
+    "contentHash": "d63b639bd566",
+    "anchorHash": "090b56aebd13",
     "children": {
       "frontmatter:title": {
         "contentHash": "ea5f72c019ee",
@@ -51,8 +51,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "22cf0729e002"
+        "contentHash": "22cf0729e002",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

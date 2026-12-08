@@ -25,7 +25,6 @@
  * Exits non-zero when any page or pair fails a gate.
  */
 
-import { execFileSync } from "child_process"
 import fs from "fs"
 import path from "path"
 
@@ -123,7 +122,7 @@ async function main() {
   if (pairs) {
     const [
       { findStructuralRegressions, getLlmSectionIds, pipeline },
-      { hasEnglishChanged },
+      { englishForManifest, hasEnglishChanged },
       { getDestinationFromPath },
       { MANIFESTS_DIR },
       { config, getExcludedReason },
@@ -198,27 +197,6 @@ async function main() {
     if (!sources.length)
       throw new Error(`No English sources match ${filters.join(", ")}`)
 
-    const shown = new Map<string, string | null>()
-    const englishAt = (sha: string, rel: string) => {
-      const ref = `${sha}:${rel}`
-      if (!shown.has(ref)) {
-        let text: string | null = null
-        if (/^[0-9a-f]{40}$/i.test(sha)) {
-          try {
-            text = execFileSync("git", ["show", ref], {
-              encoding: "utf8",
-              stdio: ["ignore", "pipe", "ignore"],
-              maxBuffer: 64 * 1024 * 1024,
-            })
-          } catch {
-            text = null
-          }
-        }
-        shown.set(ref, text)
-      }
-      return shown.get(ref) ?? null
-    }
-
     let checked = 0
     let failed = 0
     const full = new Map<string, { pairs: number; reason: string }>()
@@ -244,9 +222,10 @@ async function main() {
             pairs: (full.get(rel)?.pairs ?? 0) + 1,
             reason: full.get(rel)?.reason ?? reason,
           })
-        const englishA = englishAt(JSON.parse(manifest).sourceCommitSha, rel)
+        const englishA =
+          englishForManifest(manifest, rel, type)?.content ?? null
         if (englishA === null) {
-          toFull("no English at the manifest's commit")
+          toFull("no English for the manifest's commit or rootHash")
           continue
         }
         if (englishA.includes("\r\n") || englishB.includes("\r\n")) {
@@ -294,9 +273,11 @@ async function main() {
           baselineEnglish: englishA,
           mode: "incremental",
         })
-        if (!failures.length) continue
+        // The echo returns English for re-sent frontmatter too
+        const real = failures.filter((f) => !f.includes("frontmatter-english"))
+        if (!real.length) continue
         failed++
-        console.log(`${dest}\n  ${failures.join("\n  ")}`)
+        console.log(`${dest}\n  ${real.join("\n  ")}`)
       }
     }
 

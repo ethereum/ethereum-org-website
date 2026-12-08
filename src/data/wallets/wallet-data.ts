@@ -20,7 +20,6 @@ import EdgeImage from "@/public/images/wallets/edge.png"
 import EnkryptImage from "@/public/images/wallets/enkrypt.png"
 import ExodusImage from "@/public/images/wallets/exodus.png"
 import FoxWalletImage from "@/public/images/wallets/foxwallet.png"
-import FrameImage from "@/public/images/wallets/frame.png"
 import GemWalletImage from "@/public/images/wallets/gemwallet.png"
 import GridPlusImage from "@/public/images/wallets/gridplus.png"
 import imKeyImage from "@/public/images/wallets/imkey.png"
@@ -270,56 +269,6 @@ export const walletsData: WalletData[] = [
     ],
   },
   {
-    last_updated: "2025-01-25",
-    name: "Frame",
-    image: FrameImage,
-    twBackgroundColor: "bg-[#222021]",
-    twGradiantBrandColor: "from-[#222021]",
-    url: "https://frame.sh",
-    active_development_team: true,
-    languages_supported: ["en"],
-    twitter: "https://x.com/0xFrame",
-    discord: "https://discord.gg/rr4Yr3JkPq",
-    reddit: "",
-    telegram: "",
-    ios: false,
-    android: false,
-    linux: true,
-    windows: true,
-    macOS: true,
-    firefox: true,
-    chromium: true,
-    hardware: false,
-    open_source: true,
-    repo_url: "https://github.com/floating/frame",
-    non_custodial: true,
-    security_audit: ["asked if these are available"],
-    scam_protection: false,
-    hardware_support: true,
-    rpc_importing: true,
-    nft_support: true,
-    connect_to_dapps: true,
-    staking: false,
-    swaps: false,
-    layer_2: true,
-    gas_fee_customization: true,
-    ens_support: true,
-    erc_20_support: true,
-    buy_crypto: false,
-    withdraw_crypto: false,
-    multisig: false,
-    social_recovery: false,
-    onboard_documentation:
-      "https://framelabs.notion.site/Getting-Started-Guide-775a95edec3244ce80e118ead8ea6516",
-    documentation: "",
-    supported_chains: [
-      "Ethereum Mainnet",
-      "Arbitrum One",
-      "Base",
-      "OP Mainnet",
-    ],
-  },
-  {
     last_updated: "2026-05-05",
     name: "MetaMask",
     fees: [
@@ -408,6 +357,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://support.metamask.io",
     documentation: "https://docs.metamask.io/",
     supported_chains: [
@@ -469,6 +419,7 @@ export const walletsData: WalletData[] = [
     multisig: true,
     social_recovery: true,
     eip_4337_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://docs.safe.global/",
     documentation: "https://docs.safe.global/",
     supported_chains: [
@@ -607,6 +558,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_4337_support: true,
+    erc_5792_support: true,
     onboard_documentation:
       "https://help.ambire.com/hc/en-us/categories/4404980091538-Ambire-Wallet",
     documentation: "",
@@ -1525,6 +1477,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: false,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "",
     documentation: "",
     supported_chains: [
@@ -1599,6 +1552,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: false,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "https://help.zerion.io/",
     documentation: "https://help.zerion.io/en/",
     supported_chains: [
@@ -1769,6 +1723,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: false,
     onboard_documentation: "https://study.bitkeep.com/en/",
     documentation: "https://docs.bitkeep.com/en/docs/guide/",
     supported_chains: [
@@ -1976,6 +1931,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: true,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "https://phantom.com/learn",
     documentation: "https://docs.phantom.com/",
     supported_chains: ["Ethereum Mainnet", "Base"],
@@ -2206,6 +2162,7 @@ export const walletsData: WalletData[] = [
     withdraw_crypto: true,
     multisig: false,
     social_recovery: false,
+    erc_5792_support: false,
     onboard_documentation: "https://docs.gemwallet.com/",
     documentation: "https://docs.gemwallet.com/",
     supported_chains: [
@@ -2646,6 +2603,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: true,
     onboard_documentation: "https://support.nu.fi/",
     documentation: "https://support.nu.fi/",
     supported_chains: [
@@ -2749,6 +2707,7 @@ export const walletsData: WalletData[] = [
     multisig: false,
     social_recovery: false,
     eip_7702_support: true,
+    erc_5792_support: false,
     onboard_documentation:
       "https://support.uniswap.org/hc/en-us/categories/11301970439565-Uniswap-Wallet",
     documentation: "https://docs.uniswap.org/",

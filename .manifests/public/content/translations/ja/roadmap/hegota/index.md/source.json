@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/roadmap/hegota/index.md",
   "generatedAt": "2026-11-27T09:57:42.770Z",
-  "rootHash": "9cb8a9410a27",
+  "rootHash": "5a7be426484d",
   "tree": {
-    "contentHash": "9851a4ba6a16",
-    "anchorHash": "2cc7f5cfcc36",
+    "contentHash": "9bff779a7a4f",
+    "anchorHash": "b2dfb63622cf",
     "children": {
       "frontmatter:title": {
         "contentHash": "72bdb517afef",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "8bc27545cf4d"
+        "contentHash": "8bc27545cf4d",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "2b39197f9fa0",
