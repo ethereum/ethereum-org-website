@@ -29,7 +29,7 @@ Ethereum is preparing well before quantum computers become a threat. The Ethereu
 
 Several important parts of Ethereum use cryptography that powerful quantum computers could eventually break. These include transaction signatures, validator signatures, and some systems used by scaling networks. Other methods, particularly those based on secure hash functions, are more resistant to known quantum attacks. Ethereum's plan is built on these hash-based methods.
 
-Preparation has to start well before an attack becomes practical. Every part of Ethereum that uses the older cryptography needs new code. That code has to be designed, tested and run by many independent teams. Wallets and apps then need to adopt it, and people need time to move their accounts.
+Moving early means the work can be done carefully, without a rush. Several independent teams are already building and testing the new code. Once the network is ready, wallets and apps can adopt it, and people can switch their accounts well before an attack is possible.
 
 ### When could quantum computers become a threat? {#when-will-quantum-computers-threaten-ethereum}
 
