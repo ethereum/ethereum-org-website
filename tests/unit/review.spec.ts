@@ -113,6 +113,8 @@ test("dueForReview picks never-reviewed human PRs, oldest first", () => {
     isDraft: false,
     author: { login: "dev", __typename: "User" },
     files: { totalCount: 1, nodes: [{ path: "src/a.ts" }] },
+    headRefOid: "head",
+    commits: { nodes: [{ commit: { committedDate: "2026-12-08T10:00:00Z" } }] },
     early: { nodes: [] as { body: string; author: { login: string } }[] },
     late: { nodes: [] as { body: string; author: { login: string } }[] },
     ...over,
@@ -145,8 +147,52 @@ test("dueForReview picks never-reviewed human PRs, oldest first", () => {
       },
     }),
   ]
-  expect(dueForReview(prs, new Set())).toEqual([10, 11, 13, 18, 19])
-  expect(dueForReview(prs, new Set([11, 19]))).toEqual([10, 13, 18])
+  const none = new Map<number, string[]>()
+  expect(dueForReview(prs, none)).toEqual([10, 11, 13, 18, 19])
+  expect(
+    dueForReview(
+      prs,
+      new Map([
+        [11, ["x"]],
+        [19, ["x"]],
+      ])
+    )
+  ).toEqual([10, 13, 18])
+})
+
+test("dueForReview re-reviews PRs once pushes since the review settle", () => {
+  const at = (min: number) =>
+    new Date(Date.parse("2026-12-08T10:00:00Z") + min * 60e3).toISOString()
+  const pr = (sha: string, pushedMin = 0) => ({
+    number: 1,
+    createdAt: "2026-12-01T00:00:00Z",
+    isDraft: false,
+    author: { login: "dev", __typename: "User" },
+    files: { totalCount: 1, nodes: [{ path: "src/a.ts" }] },
+    headRefOid: "new",
+    commits: { nodes: [{ commit: { committedDate: at(pushedMin) } }] },
+    early: { nodes: [] },
+    late: {
+      nodes: [
+        {
+          body: `## 🔎 First-pass review — no findings\n<!-- ethorg-review: {"sha":"${sha}"} -->`,
+          author: { login: "ethorg-agent" },
+        },
+      ],
+    },
+  })
+  const now = Date.parse(at(20))
+  const due = (p: object, runs: string[] = []) =>
+    dueForReview([p] as never, new Map([[1, runs]]), now).length === 1
+  expect(due(pr("old"))).toBe(true)
+  expect(due(pr("new"))).toBe(false)
+  expect(due(pr("old", 10))).toBe(false)
+  expect(due(pr("old"), [at(-60)])).toBe(true)
+  expect(due(pr("old"), [at(5)])).toBe(false)
+  expect(due(pr("old"), [at(-60), at(-50), at(-40), at(-30)])).toBe(false)
+  const legacy = pr("old")
+  legacy.late.nodes[0].body = "## 🔎 First-pass review — no findings"
+  expect(due(legacy)).toBe(false)
 })
 
 test("riskFloor takes the most sensitive changed path", () => {
