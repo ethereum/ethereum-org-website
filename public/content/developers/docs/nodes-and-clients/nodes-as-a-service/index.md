@@ -184,6 +184,16 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - [Pricing calculator](https://drpc.org/pricing#calculator)
   - NodeCore: open-source stack for organizations wanting full control
 
+- [**Fastnode**](https://fastnode.io/)
+  - [Docs](https://docs.fastnode.io/evm-networks/ethereum)
+  - Features
+    - Dedicated full and archive Ethereum nodes
+    - Mainnet, Sepolia and Holesky endpoints
+    - HTTPS and WebSocket (WSS) endpoints
+    - Free 3-day trial on any node, no credit card required
+    - Flat monthly [pricing](https://docs.fastnode.io/advanced/services-pricing)
+    - 100+ supported networks
+
 - [**GetBlock**](https://getblock.io/)
   - [Docs](https://getblock.io/docs/get-started/authentication-with-api-key/)
   - Features
