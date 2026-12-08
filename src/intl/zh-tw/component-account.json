@@ -8,6 +8,7 @@
   "account-wallet-statement": "登入 ethereum.org。此簽章不需花費任何費用，也無法轉移資金。",
   "account-wallet-taken": "此錢包已被另一個帳戶使用。",
   "account-error": "發生錯誤。請再試一次。",
+  "account-error-busy": "目前嘗試次數過多。請稍後再試。",
   "account-passkey-default-name": "通行密鑰",
   "account-methods-title": "登入方式",
   "account-methods-hint": "新增第二個通行密鑰或錢包作為備份，這樣遺失裝置就不會遺失你的帳戶。",
