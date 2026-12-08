@@ -340,22 +340,28 @@ async function queue() {
   let started = 0
   for (const n of due) {
     if (started >= QUEUE_PER_RUN) break
-    const kind = reviewerFor(...(await classify(repo, n)))
-    if (kind === "skip") {
-      log(`#${n}: no reviewer takes it`)
-      continue
+    try {
+      const kind = reviewerFor(...(await classify(repo, n)))
+      if (kind === "skip") {
+        log(`#${n}: no reviewer takes it`)
+        continue
+      }
+      started++
+      gh(
+        "-X",
+        "POST",
+        `repos/${repo}/actions/workflows/${REVIEWERS[kind]}/dispatches`,
+        "-f",
+        `ref=${process.env.GITHUB_REF_NAME || "dev"}`,
+        "-f",
+        `inputs[pr]=${n}`
+      )
+      log(`#${n}: started the ${kind} reviewer`)
+    } catch (e) {
+      // One bad PR must not block the PRs behind it on every run.
+      log(`#${n}: ${e.message}`)
+      process.exitCode = 1
     }
-    started++
-    gh(
-      "-X",
-      "POST",
-      `repos/${repo}/actions/workflows/${REVIEWERS[kind]}/dispatches`,
-      "-f",
-      `ref=${process.env.GITHUB_REF_NAME || "dev"}`,
-      "-f",
-      `inputs[pr]=${n}`
-    )
-    log(`#${n}: started the ${kind} reviewer`)
   }
 }
 
