@@ -30,7 +30,7 @@ You should understand the basic concepts of Ethereum so you can make sense of th
 - [Ethscanner](https://ethscanner.io/) - By Routescan. Contributes verified contracts to the Verifier Alliance's open dataset and shows cross-chain transactions
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
-- [iChatGo](https://www.ichatgo.ai/en/explorer/eth) - Multi-chain explorer with Ethereum support
+- [iChatGo](https://www.ichatgo.ai/en/explorer/eth)
 - [OKLink](https://www.oklink.com/eth)
 
 ## Data {#data}
