@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // The first-pass review record: the hidden `ethorg-review` line on a PR's review comment, read by pr-gate.mjs and the Maintenance Desk.
 //   select <pr>   print which reviewer takes the PR: team (pr-reviewer.md), listing (pr-reviewer-listing.md) or skip
+//   queue         start the right reviewer for open PRs that have no first-pass review
 //   submit        validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
-// Env: REPO, GH_TOKEN; submit also RUN_URL, and EVENT_PR and EVENT_SHA when one PR triggered the run.
+// Env: REPO, GH_TOKEN; submit also EVENT_PR (the PR the run reviews), EVENT_SHA and RUN_URL.
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { appendFileSync, readFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 
 export const BOT = "ethorg-agent[bot]"
@@ -51,11 +52,40 @@ export function parseReview(bodies) {
 const UNREVIEWED_HEADS = /^(staging|dev)$|^intl\/|^automated/i
 
 export function reviewerFor(p, isListing) {
-  if (p.draft) return "skip"
+  if (p.draft || p.user?.login === "github-actions[bot]") return "skip"
   if (isListing) return "listing"
   const sameRepo =
     p.head.repo?.full_name.toLowerCase() === p.base.repo.full_name.toLowerCase()
   return sameRepo && UNREVIEWED_HEADS.test(p.head.ref) ? "skip" : "team"
+}
+
+export const REVIEWERS = {
+  team: "pr-reviewer.lock.yml",
+  listing: "pr-reviewer-listing.lock.yml",
+}
+
+// Open PRs (from the GraphQL query in `queue`) that have never had a first-pass review, oldest first.
+// `tried` holds PR numbers a reviewer already ran for in the last day, so a review that keeps failing is retried daily, not every run.
+export function dueForReview(prs, tried) {
+  return prs
+    .filter(
+      (p) =>
+        !p.isDraft &&
+        p.author?.__typename !== "Bot" &&
+        !tried.has(p.number) &&
+        !(
+          p.files.totalCount > 0 &&
+          p.files.totalCount <= BOUNTY_FILES.length &&
+          p.files.nodes.every((f) => BOUNTY_FILES.includes(f.path))
+        ) &&
+        ![...p.early.nodes, ...p.late.nodes].some(
+          (c) =>
+            c.author?.login === BOT.replace("[bot]", "") &&
+            c.body.includes(REVIEW_TITLE)
+        )
+    )
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .map((p) => p.number)
 }
 
 // A PR's minimum risk from its changed paths, so PR text can't talk the reviewer below it.
@@ -244,15 +274,94 @@ const lines = (...args) =>
     .split("\n")
     .filter(Boolean)
 
-async function select(n) {
-  const api = `repos/${process.env.REPO}/pulls/${n}`
+async function classify(repo, n) {
+  const api = `repos/${repo}/pulls/${n}`
   const p = JSON.parse(gh(api))
   const research = await import("./listing-research.mjs")
   const files = () =>
     gh(`${api}/files?per_page=100`, "--jq", ".[].filename").split("\n")
-  console.log(
-    reviewerFor(p, research.isListingPr(p, research.codeowners(), files))
+  return [p, research.isListingPr(p, research.codeowners(), files)]
+}
+
+async function select(n) {
+  console.log(reviewerFor(...(await classify(process.env.REPO, n))))
+}
+
+const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, first: 50, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number createdAt isDraft
+        author { login __typename }
+        files(first: ${BOUNTY_FILES.length}) { totalCount nodes { path } }
+        early: comments(first: 100) { nodes { body author { login } } }
+        late: comments(last: 100) { nodes { body author { login } } }
+      }
+    }
+  }
+}`
+
+// A few per run, so the first runs after a pause don't start the whole backlog at once.
+const QUEUE_PER_RUN = 2
+
+async function queue() {
+  const repo = process.env.REPO
+  const [owner, name] = repo.split("/")
+  const prs = lines(
+    "graphql",
+    "-F",
+    `owner=${owner}`,
+    "-F",
+    `name=${name}`,
+    "-f",
+    `query=${OPEN_PRS}`,
+    "--jq",
+    ".data.repository.pullRequests.nodes[]"
+  ).map((l) => JSON.parse(l))
+  const since = new Date(Date.now() - 864e5).toISOString()
+  const tried = new Set(
+    Object.values(REVIEWERS).flatMap((file) =>
+      lines(
+        `repos/${repo}/actions/workflows/${file}/runs?per_page=100&created=>=${since}`,
+        "--jq",
+        '.workflow_runs[] | select(.conclusion != "skipped") | .display_title | capture("#(?<n>[0-9]+)$").n'
+      ).map(Number)
+    )
   )
+  const due = dueForReview(prs, tried)
+  const log = (line) => {
+    console.log(line)
+    if (process.env.GITHUB_STEP_SUMMARY)
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${line}\n`)
+  }
+  log(`${prs.length} open PRs, ${due.length} never reviewed`)
+  let started = 0
+  for (const n of due) {
+    if (started >= QUEUE_PER_RUN) break
+    try {
+      const kind = reviewerFor(...(await classify(repo, n)))
+      if (kind === "skip") {
+        log(`#${n}: no reviewer takes it`)
+        continue
+      }
+      started++
+      gh(
+        "-X",
+        "POST",
+        `repos/${repo}/actions/workflows/${REVIEWERS[kind]}/dispatches`,
+        "-f",
+        `ref=${process.env.GITHUB_REF_NAME || "dev"}`,
+        "-f",
+        `inputs[pr]=${n}`
+      )
+      log(`#${n}: started the ${kind} reviewer`)
+    } catch (e) {
+      // One bad PR must not block the PRs behind it on every run.
+      log(`#${n}: ${e.message}`)
+      process.exitCode = 1
+    }
+  }
 }
 
 // Listing research is re-checked against its sources; without it, or if the check fails, the previous comment's is kept.
@@ -290,23 +399,12 @@ async function listingFor(item, pr) {
 
 async function submitOne(item) {
   const repo = process.env.REPO
-  const eventPr = process.env.EVENT_PR || ""
   const pr = digits(item.pr)
-  if (!pr) throw new Error("Item without a PR number")
+  if (!pr || pr !== process.env.EVENT_PR)
+    throw new Error(`PR #${pr} is not the PR this run reviews`)
   const api = `repos/${repo}/pulls/${pr}`
-  if (eventPr) {
-    if (pr !== eventPr) throw new Error(`PR #${pr} is not the triggering PR`)
-    if (quiet(api, "--jq", ".state").trim() !== "open")
-      return console.log(`PR #${pr} closed before the review finished`)
-  } else if (
-    // The agent can write files, so sweeper scope is re-checked here rather than trusted from its workspace.
-    gh(
-      api,
-      "--jq",
-      '.state == "open" and (.draft | not) and .user.type != "Bot"'
-    ).trim() !== "true"
-  )
-    throw new Error(`PR #${pr} is not an open, non-draft, human-authored PR`)
+  if (quiet(api, "--jq", ".state").trim() !== "open")
+    return console.log(`PR #${pr} closed before the review finished`)
 
   let review
   try {
@@ -389,11 +487,15 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const [cmd, n] = process.argv.slice(2)
-  if (cmd !== "submit" && !(cmd === "select" && /^\d+$/.test(n ?? ""))) {
-    console.error("usage: review.mjs select <pr> | submit")
+  const run =
+    cmd === "select" && /^\d+$/.test(n ?? "")
+      ? () => select(n)
+      : { submit, queue }[cmd]
+  if (!run) {
+    console.error("usage: review.mjs select <pr> | submit | queue")
     process.exit(2)
   }
-  ;(cmd === "select" ? select(n) : submit()).catch((e) => {
+  run().catch((e) => {
     console.error(e)
     process.exit(2)
   })

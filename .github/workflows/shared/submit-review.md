@@ -5,7 +5,7 @@ safe-outputs:
       description: "Submit the first-pass review of one pull request. Call exactly once per reviewed PR; the comment is rendered and posted from these fields."
       runs-on: ubuntu-latest
       if: needs.detection.result == 'success'
-      max: 5
+      max: 1
       permissions:
         contents: read
       inputs:
@@ -108,7 +108,7 @@ safe-outputs:
           env:
             GH_TOKEN: ${{ steps.app-token.outputs.token }}
             REPO: ${{ github.repository }}
-            EVENT_PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+            EVENT_PR: ${{ github.event.pull_request.number || inputs.pr }}
             EVENT_SHA: ${{ github.event.pull_request.head.sha }}
             RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           run: node .github/scripts/review.mjs submit
