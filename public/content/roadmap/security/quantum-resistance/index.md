@@ -108,7 +108,7 @@ The Ethereum Foundation formed a dedicated Post-Quantum Security team in January
 - **Poseidon Prize**: The [Poseidon1 collision prize](https://www.poseidon-initiative.info/) has a total bounty budget of $992,000 for partial collisions in the Poseidon1 hash function. The program has been paused since 1 August 2026.
 - **Open-source implementations**: leanXMSS, leanVM, leanSpec (Python), leanSig (Rust), and leanMultisig are all available under the [leanEthereum GitHub organization](https://github.com/leanEthereum).
 - **2nd Annual Post-Quantum Research Workshop**: Held from 10 to 12 October 2026 in Cambridge, UK. [Session recordings](https://pq.ethereum.org/cambridge/) are available.
-- **Post-quantum key registration**: [EIP-8483](https://github.com/ethereum/EIPs/pull/12609) (draft) would let validators commit to a future post-quantum key through their withdrawal address, before a quantum computer could forge BLS signatures. It was proposed for inclusion in the Hegotá upgrade in [November 2026](https://github.com/ethereum/pm/issues/2291).
+- **Post-quantum key registration**: [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) (draft) would let validators commit to a future post-quantum key through their withdrawal address, before a quantum computer could forge BLS signatures. It was proposed for inclusion in the Hegotá upgrade in [November 2026](https://github.com/ethereum/pm/issues/2291).
 - **NIST Alignment**: Ethereum's work builds upon the post-quantum cryptography standards finalized by NIST in August 2024 (such as ML-KEM, ML-DSA, and SLH-DSA).
 
 ### Migration milestones {#migration-milestones}
