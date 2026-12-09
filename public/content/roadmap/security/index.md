@@ -1,13 +1,13 @@
 ---
 title: A more secure Ethereum
-description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for the quantum era and decades of reliable operation.
+description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for quantum computers, advances in AI and decades of reliable operation.
 lang: en
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Near-term hardening upgrades like enshrined proposer-builder separation and inclusion lists are in active development
-  - Post-quantum preparation is underway years ahead of any credible quantum threat
+  - Researchers are preparing Ethereum's cryptography for quantum computers and advances in AI
   - Protocol simplification removes complexity and shrinks Ethereum's attack surface
 ---
 
@@ -23,7 +23,7 @@ Yes. Ethereum has run continuously since 2015 without downtime. The improvements
 
 Most Ethereum blocks today are assembled through a division of labor: specialized builders construct the most valuable block they can, and the [validator](/glossary/#validator) whose turn it is proposes the best offer. This keeps professional block building from concentrating [stake](/glossary/#staking) among the largest operators, but since 2022 it has relied on off-protocol software the network cannot verify.
 
-**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is a headliner of the upcoming [Glamsterdam](/roadmap/glamsterdam/) upgrade, targeted for 2026. No Mainnet date has been set; client teams are testing it on devnets (temporary test networks).
+**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is a headliner of the upcoming [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 2026. No Mainnet date has been set.
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">More on proposer-builder separation</ButtonLink>
 
@@ -31,7 +31,7 @@ Most Ethereum blocks today are assembled through a division of labor: specialize
 
 A censorship-resistant network means nobody can stop a valid transaction from reaching the chain. **Fork-choice enforced inclusion lists (FOCIL, or EIP-7805)** give many validators a say in what a block must include: they publish lists of pending transactions that the block builder is required to include. No single actor can quietly leave your transaction out.
 
-FOCIL is the consensus-layer headliner of Hegotá, the upgrade that follows Glamsterdam and is targeted for 2027. It was deliberately scheduled after Glamsterdam so that ePBS and FOCIL never ship as one untested combination. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
+FOCIL is the consensus-layer headliner of [Hegotá](/roadmap/hegota/), the upgrade that follows Glamsterdam. FOCIL is currently Hegotá's headliner, but the upgrade's scope is being reworked around post-quantum security, and whether FOCIL stays is due to be decided at an upcoming All Core Devs call. It was deliberately scheduled after Glamsterdam so that ePBS and FOCIL never ship as one untested combination. Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
 
 ## Faster finality {#faster-finality}
 
@@ -55,19 +55,25 @@ Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure
 
 **No quantum computer can break Ethereum's cryptography today.** The hardware required does not yet exist at scale. But recent research suggests the gap is closing faster than previously expected. In March 2026, Google Quantum AI published a paper estimating that breaking 256-bit elliptic curve cryptography (the type Ethereum uses for account signatures) could require roughly 1,200 logical qubits, about 20 times fewer than earlier estimates.
 
-Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas have been identified as requiring post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
+Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas need post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
 
-The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and weekly interop devnets with more than 10 client teams.
-
-A key part of the transition strategy is **EIP-8141**, which introduces native [account abstraction](/roadmap/account-abstraction/). This allows individual accounts to choose their own signature verification, meaning users could switch to quantum-safe signatures without waiting for a single protocol-wide migration. EIP-8141 is being considered for the Hegotá upgrade. Core post-quantum infrastructure milestones target completion by approximately 2029. These are planning targets and may shift.
+The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative, well-studied math available. Validators would switch to hash-based signatures (leanXMSS), aggregated by a minimal zkVM (leanVM) so the larger signatures stay efficient, and data availability would move to hash-based commitments. Accounts would use **frame transactions (EIP-8141)**, scheduled for the Hegotá upgrade, to adopt quantum-safe signatures without waiting for a single protocol-wide switch; which scheme they'll use is still being decided. Rollups choose their own proof systems, and several already use hash-based STARKs. Ethereum Foundation researchers are aiming for the first half of 2027, an ambitious target with a timeline review planned for January 2027. These are targets, not commitments, and they may shift. Progress is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org).
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-No. No quantum computer today can break Ethereum's cryptography. The work described on this page is early preparation for a threat that is still years away. When post-quantum wallets become available, wallet software will guide you through the migration. For now, there is nothing you need to do.
+No. No quantum computer today can break Ethereum's cryptography. When post-quantum wallets become available, wallet software will guide you through the migration. For now, there is nothing you need to do. Ignore anyone who asks you to "migrate" your wallet or send your ETH somewhere to upgrade it.
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">More on quantum resistance</ButtonLink>
+
+## AI resilience {#ai-resilience}
+
+AI models now find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. That puts pressure on both Ethereum's software and the math behind its cryptography. Unlike a quantum attack, a better algorithm would need no new kinds of hardware.
+
+**No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and post-AI security (PQAI) the top priority for its whole staff. The response is hardening: the same move to conservative, hash-based cryptography, formal verification of core components against their specifications, and many independent client teams, so that a bug in one doesn't take down the network.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
 
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 
@@ -83,17 +89,17 @@ Delivered so far:
 
 In progress:
 
-- **Glamsterdam (targeted for 2026)**: The headliners are ePBS (EIP-7732) and block-level access lists (EIP-7928), with gas repricing also being considered.
-- **Hegotá (targeted for 2027)**: FOCIL (EIP-7805) is the consensus-layer headliner. Being considered for inclusion: EIP-8141 (native account abstraction).
+- **Glamsterdam (live on Sepolia, Hoodi scheduled for December 15, no Mainnet date yet)**: The headliners are ePBS (EIP-7732) and block-level access lists (EIP-7928), along with gas repricing.
+- **Hegotá (in planning)**: Frame transactions (EIP-8141) are scheduled. FOCIL (EIP-7805) is currently the consensus-layer headliner, and the rest of the scope is being reworked around post-quantum security.
 - **Ongoing**: Efforts to simplify the [EVM](/developers/docs/evm/), harmonize client implementations, and phase out deprecated features continue across client teams. Work on [statelessness](/roadmap/statelessness/) (letting participants verify the chain without storing all of its data) is being redesigned around quantum-safe binary hash trees, which would replace the earlier [Verkle tree](/roadmap/verkle-trees/) design. The final approach is yet to be confirmed.
 
 ## Current progress {#current-progress}
 
-As of mid 2026:
+As of December 2026:
 
-- **Block building and censorship resistance**: ePBS and block-level access lists are running on Glamsterdam devnets. FOCIL is planned for Hegotá, targeted for 2027.
+- **Block building and censorship resistance**: ePBS and block-level access lists ship with Glamsterdam, which is live on the Sepolia testnet with no Mainnet date yet. FOCIL is currently the Hegotá headliner, and whether it stays in the reworked scope is due to be decided soon.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
-- **Quantum resistance**: Weekly post-quantum interop devnets are running, and core infrastructure milestones target approximately 2029.
+- **Quantum and AI resilience**: Devnets are prototyping quantum-safe validator signatures and user transactions. The Ethereum Foundation favors shipping Hegotá in the first quarter of 2027, and its researchers are aiming for the first half of 2027 overall.
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.
