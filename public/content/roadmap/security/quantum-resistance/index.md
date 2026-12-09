@@ -59,7 +59,7 @@ The changes will arrive step by step, through several network upgrades. Planned 
 
 **Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam.
 
-**Developers, stakers and infrastructure teams** can follow the technical work and its progress at [pq.ethereum.org](https://pq.ethereum.org).
+<Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research. Developers, stakers and infrastructure teams can follow the technical work there." ctaLabel="Visit pq.ethereum.org" href="https://pq.ethereum.org" />
 
 ## Common misconceptions {#misconceptions}
 
