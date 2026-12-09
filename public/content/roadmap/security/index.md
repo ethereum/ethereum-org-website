@@ -73,8 +73,6 @@ AI models now find bugs in production software faster than people can review the
 
 **No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and post-AI security (PQAI) the top priority for its whole staff. The response is hardening: the same move to conservative, hash-based cryptography, formal verification of core components against their specifications, and many independent client teams, so that a bug in one doesn't take down the network.
 
-<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
-
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 
 Complexity creates opportunities for bugs and vulnerabilities. Part of the roadmap focuses on **simplifying Ethereum and removing technical debt** so the protocol is easier to maintain, audit, and reason about. A simpler protocol also gives attackers less surface to probe.

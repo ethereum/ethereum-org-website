@@ -13,7 +13,7 @@ summaryPoints:
 
 Quantum computers will eventually be able to break the cryptographic methods that secure Ethereum and most other digital systems today. This page explains what that means, how the network is proactively developing improvements to mitigate this risk, and what you need to know.
 
-The same upgrades also prepare Ethereum for [advances in AI](/roadmap/security/ai-resilience/), which could speed up attacks on today's cryptography without new kinds of hardware. Together, the effort is known as **PQAI**: making Ethereum post-quantum and "post-AI".
+The same upgrades also prepare Ethereum for advances in AI, which could speed up attacks on today's cryptography without new kinds of hardware. Together, the effort is known as **PQAI**: making Ethereum post-quantum and "post-AI".
 
 ## Why post-quantum cryptography matters {#why-post-quantum-matters}
 
@@ -176,7 +176,6 @@ For signatures, the risk is forward-looking: once a powerful enough quantum comp
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_
 - [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_
 - [PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Foundation_
-- [Preparing Ethereum for advanced AI](/roadmap/security/ai-resilience/)
 - [Post-Quantum Cryptography Project](https://pse.dev/projects/post-quantum-cryptography) - _Privacy Stewards of Ethereum (PSE)_
 - [NIST Post-Quantum Cryptography standards](https://csrc.nist.gov/projects/post-quantum-cryptography) - _NIST_
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_
