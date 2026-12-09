@@ -8,7 +8,7 @@ import type { PageParams } from "@/lib/types"
 import HomeHero from "@/components/Hero/HomeHero"
 import FeatureCards from "@/components/Homepage/FeatureCards"
 import FutureproofSection, {
-  FutureproofHeroLink,
+  FutureproofBanner,
 } from "@/components/Homepage/FutureproofSection"
 import GetStartedGrid from "@/components/Homepage/GetStartedGrid"
 import LatestUpdates from "@/components/Homepage/LatestUpdates"
@@ -78,11 +78,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     <>
       <IndexPageJsonLD locale={locale} />
       <I18nProvider locale={locale} messages={messages}>
+        <FutureproofBanner eventCategory={eventCategory} />
         <MainArticle className="flex w-full flex-col items-center" dir={dir}>
           <HomeHero
             eventCategory={eventCategory}
             ethereumNames={ethereumNames}
-            banner={<FutureproofHeroLink eventCategory={eventCategory} />}
           />
 
           <div className="my-24 w-full space-y-24 px-4 md:mx-6 lg:my-32 lg:space-y-32">
