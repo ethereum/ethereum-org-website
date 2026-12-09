@@ -487,9 +487,8 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           </p>
           <p>
             {t.rich("page-security-future-description-2", {
-              // TODO: point at the PQAI site once it launches
               a: linkTo(
-                "https://blog.ethereum.org/2026/11/23/pqai-0",
+                "https://pq.ethereum.org/roadmap/",
                 sections.future.id,
                 "PQAI plan"
               ),
@@ -537,6 +536,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               customEventOptions={track(sections.future.id, "Quantum")}
             >
               {t("page-security-future-cta-quantum")}
+            </ButtonLink>
+            <ButtonLink
+              href="/roadmap/security/ai-resilience/"
+              variant="outline"
+              customEventOptions={track(sections.future.id, "AI")}
+            >
+              {t("page-security-future-cta-ai")}
             </ButtonLink>
           </div>
         </Section>
