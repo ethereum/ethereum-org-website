@@ -9,7 +9,7 @@ template: roadmap
 
 <Alert variant="update">
 <AlertContent>
-<AlertTitle size="lg">Your ETH is safe from quantum computers today, and you don't need to change your wallet now.</AlertTitle>
+<AlertTitle size="lg">Your ETH is safe today. You don't need to do anything.</AlertTitle>
 <AlertDescription>
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
