@@ -17,7 +17,13 @@ import * as path from "path"
 
 import i18nConfig from "../../../i18n.config.json"
 
-import { gateWithRerequest, runGates, seedErrors } from "./lib/gates"
+import {
+  gateWithRerequest,
+  keptEnglishInGlossary,
+  keptEnglishInLocale,
+  runGates,
+  seedErrors,
+} from "./lib/gates"
 import {
   branchExists,
   createBranchFromSha,
@@ -61,7 +67,11 @@ import {
 } from "./lib/llm/manifest-adapter"
 import { openRouterKeyStatus } from "./lib/llm/openrouter"
 import { planIncrementalBatches } from "./lib/llm/plan"
-import { loadGlossary, loadTermRoles } from "./lib/llm/prompt-builder"
+import {
+  KEEP_NAMES_RULE,
+  loadGlossary,
+  loadTermRoles,
+} from "./lib/llm/prompt-builder"
 import {
   failureClass,
   modeTracksQuarantine,
@@ -101,7 +111,7 @@ import {
   QUARANTINE_LANG,
   QUARANTINE_PATH,
 } from "./constants"
-import { runSanitizer } from "./intl-sanitizer"
+import { runSanitizer, stripRunAbbreviations } from "./intl-sanitizer"
 import type { LlmTranslator } from "./pipeline"
 import {
   findStructuralRegressions,
@@ -528,7 +538,35 @@ async function sanitizeAndGate(opts: {
     fileType: opts.file.type,
     english: opts.file.content,
     content: opts.content,
-    sanitize: async (text) => {
+    baseline: opts.baseline,
+    baselineEnglish: opts.baselineEnglish,
+    keptEnglish: async () => {
+      const glossary = await loadGlossary(
+        opts.file.content,
+        "json",
+        opts.locale,
+        GLOSSARY_API_URL
+      )
+      return new Set([
+        ...keptEnglishInLocale(
+          process.cwd(),
+          opts.locale,
+          path.basename(opts.destPath)
+        ),
+        ...keptEnglishInGlossary(glossary),
+      ])
+    },
+    sanitize: async (output) => {
+      // Before the sanitizer: lines it rewrites would read as this run's
+      const text = stripRunAbbreviations({
+        fileType: opts.file.type,
+        output,
+        english: opts.file.content,
+        ...(opts.mode === "incremental" && {
+          baseline: opts.baseline,
+          baselineEnglish: opts.baselineEnglish,
+        }),
+      }).content
       const sanitized = await runSanitizer(
         [{ path: opts.destPath, content: text }],
         undefined,
@@ -564,13 +602,14 @@ async function sanitizeAndGate(opts: {
             targetLanguage: opts.locale,
             glossaryTerms,
             useNormalizer: false,
+            extraRule: KEEP_NAMES_RULE,
           })
           return { content: r.translatedContent, tokens: r.tokensUsed }
         }
       : null,
     onRerequest: (keys) =>
       log(
-        `[${opts.locale}] ${opts.file.path}: re-requesting ${keys.length} key(s) the gate rejected (${keys.join(", ")})`
+        `[${opts.locale}] ${opts.file.path}: re-requesting ${keys.length} key(s) the gate rejected or left in English (${keys.join(", ")})`
       ),
     onRerequestError: (message) =>
       log(
