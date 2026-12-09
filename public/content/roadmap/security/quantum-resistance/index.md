@@ -60,6 +60,14 @@ The changes will arrive step by step, through several network upgrades. Planned 
 
 **Developers, stakers and infrastructure teams** can follow the technical work and its progress at [pq.ethereum.org](https://pq.ethereum.org).
 
+## Common misconceptions {#misconceptions}
+
+- **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
+- **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
+- **"Ethereum will be fully quantum-resistant at the end of 2027."** 2027 is the goal for network readiness. Wallets, apps and users will switch after that.
+- **"I need to buy a quantum-safe wallet or token."** There is nothing to buy or move today.
+- **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
+
 ## Frequently asked questions {#faq}
 
 <ExpandableCard title="What happens to inactive wallets?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
@@ -71,6 +79,18 @@ This is still an open question. Some accounts have not been used for years. Thei
 <ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
 Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available, but you don't need to do anything now.
+
+</ExpandableCard>
+
+<ExpandableCard title="How will I know when to switch?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
+
+Your wallet provider is expected to tell you once the new methods are available. You can also follow progress on [pq.ethereum.org](https://pq.ethereum.org). Be wary of unexpected messages that urge you to act quickly.
+
+</ExpandableCard>
+
+<ExpandableCard title="What about funds in DeFi apps, bridges or layer 2 networks?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+
+Switching your account protects what that account controls. Apps, bridges and layer 2 networks have their own security and will update it separately. Follow each project's own announcements for its plans.
 
 </ExpandableCard>
 
