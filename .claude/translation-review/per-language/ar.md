@@ -1,5 +1,16 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.6/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped added `(API)`, `(EVM)`, `(EIPs)`, `(DAO)`, `(L1)`/`(L2)` (#142); `Keccak-256` and `Ethash` restored to Latin (#141).
+
+**Open (warnings):**
+
+- Latin back-glosses (`Decentralized Science`, `Directed Acyclic Graph`, `nonce`, `little-endian`); pre-existing `wei-definition` carries an `<a>` English lacks (the one `verify-structure` error, on dev too).
+
 ## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 8.8/10
 Scope: web3, glamsterdam, building-on-ethereum-in-2026 and 7702 pages, changed lines only. verify-structure (only the pre-existing 7702 inline-code warnings), MDX compile, U+3002/U+2060/CJK/Cyrillic sweeps, numbers/dates/gas figures against English (Oct 6, Dec 15 19:12:24 UTC, epoch 143,616, 200M/150M, 120 GiB, 24 to 64 KiB) clean.
 

@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Quantum computers will eventually threaten the cryptography Ethereum uses today
-  - The Ethereum Foundation has a dedicated post-quantum research team, and a structured "Lean Ethereum" roadmap targeting 2029 for full post-quantum protection
+  - The Ethereum Foundation aims to help Ethereum reach post-quantum security before the end of 2027. This is a goal, not a confirmed upgrade date
   - Your funds are safe today and wallet software will guide you through future migration
 ---
 
@@ -74,7 +74,7 @@ Both approaches are still being researched for efficiency and practicality at Et
 
 **Important nuance**: Accounts that have only received ether and never sent a transaction have not exposed their public key. Only the address (a hash of the public key) is visible, which provides some additional protection.
 
-**The approach**: Rather than a single protocol-wide migration, Ethereum plans to use [account abstraction](/roadmap/account-abstraction/) (specifically EIP-8141, being considered for Hegotá in second half of 2026) to give users **signature agility**. Individual accounts could switch to a post-quantum signature scheme without waiting for the entire protocol to change.
+**The approach**: Rather than a single protocol-wide migration, Ethereum plans to use [account abstraction](/roadmap/account-abstraction/) (specifically EIP-8141, scheduled for inclusion in Hegotá, which is targeted for 2027) to give users **signature agility**. Individual accounts could switch to a post-quantum signature scheme without waiting for the entire protocol to change.
 
 This is a pragmatic approach. Users and wallets that want post-quantum protection early can adopt it voluntarily, while the broader migration happens over time.
 
@@ -112,22 +112,22 @@ The Ethereum Foundation formed a dedicated Post-Quantum Security team in January
 
 ### Migration milestones {#migration-milestones}
 
-The team has outlined a series of protocol upgrades to incrementally introduce post-quantum cryptography into Ethereum. These are planning milestones, not guaranteed commitments. Names and ordering may change.
+The [draft Ethereum L1 roadmap](https://strawmap.org/) sketches how Ethereum could introduce post-quantum cryptography over several upgrades. The milestones below illustrate one possible sequence. Their contents and order can change, and the table is not a confirmed fork schedule.
 
-| Milestone | What it introduces |
+| Illustrative milestone | Proposed work |
 |-----------|--------------------|
 | I* | PQ key registry. Validators can register post-quantum public keys alongside existing BLS keys. |
 | J* | PQ signature verification precompiles. Smart contracts and wallets can verify PQ signatures natively. |
 | L* | PQ attestations and real-time consensus-layer proofs via leanVM. Validators begin using PQ signatures for consensus. |
 | M* | Full PQ signature aggregation and PQ-safe blob commitments. |
 
-**Target**: The structured fork milestones target the completion of core post-quantum infrastructure by approximately 2029. Full execution-layer and ecosystem migration extends beyond that.
+**Goal**: On December 2, 2026, the Ethereum Foundation [said it aims to help Ethereum reach post-quantum security before the end of 2027](https://x.com/ethereumfndn/status/2128199550837948711), without compromising the network's existing security, liveness, or decentralization. That goal does not set a date for Hegotá, I*, or when wallets and applications finish migrating.
 
 ## What do users need to do? {#what-users-need-to-do}
 
 **Right now: nothing.** Your funds are safe. No quantum computer today can threaten Ethereum's cryptography.
 
-**In the future**: Once post-quantum signature schemes are widely supported on Ethereum (expected following the Hegotá hard fork and implementation of EIP-8141), you will want to migrate your account to quantum-safe signatures. Wallet software will guide you through this transition.
+**In the future**: [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), scheduled for Hegotá, would help wallets adopt quantum-safe signatures. The upgrade alone would not make accounts quantum-safe or set a date for wallet migrations. When your wallet supports this change, follow its migration guidance.
 
 If your account has never sent a transaction (meaning your public key has not been exposed onchain), it has an additional layer of protection. But all accounts should eventually migrate.
 

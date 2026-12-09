@@ -8,6 +8,7 @@
   "account-wallet-statement": "ethereum.orgにサインインします。この署名には費用はかからず、資金が移動することもありません。",
   "account-wallet-taken": "このウォレットはすでに別のアカウントで使用されています。",
   "account-error": "問題が発生しました。もう一度お試しください。",
+  "account-error-busy": "現在、試行回数が多すぎます。後でもう一度お試しください。",
   "account-passkey-default-name": "パスキー",
   "account-methods-title": "サインイン方法",
   "account-methods-hint": "デバイスを紛失してもアカウントを失わないように、バックアップとして2つ目のパスキーまたはウォレットを追加してください。",
@@ -40,5 +41,9 @@
   "account-name-link": "リンクやメールアドレスのような名前は使用できません。",
   "account-name-reserved": "その名前はethereum.orgまたはそのチームと誤認される可能性があります。別の名前をお試しください。",
   "account-name-language": "その名前には許可されていない単語が含まれています。別の名前をお試しください。",
+  "account-name-step-title": "表示名を選択",
+  "account-name-step-description": "プロフィールに表示される名前です。最初に1つ提案しています。そのまま使用するか、別の名前を提案させるか、自分で入力してください。プロフィールからいつでも変更できます。",
+  "account-name-shuffle": "別の名前を提案",
+  "account-name-step-continue": "続ける",
   "account-name-edit": "表示名を編集"
 }

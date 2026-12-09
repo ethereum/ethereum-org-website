@@ -9,6 +9,7 @@ let blockers: Mod["blockers"],
   dataLine: Mod["dataLine"],
   followupComment: Mod["followupComment"],
   isListingIssue: Mod["isListingIssue"],
+  isListingPr: Mod["isListingPr"],
   issueLabel: Mod["issueLabel"],
   isListingReply: Mod["isListingReply"],
   latest: Mod["latest"],
@@ -31,6 +32,7 @@ test.beforeAll(async () => {
     dataLine,
     followupComment,
     isListingIssue,
+    isListingPr,
     issueLabel,
     isListingReply,
     latest,
@@ -546,4 +548,31 @@ test("check drops malformed optional lists instead of failing", async () => {
   expect(r.criteria).toHaveLength(1)
   expect([r.facts, r.existing, r.askAuthor]).toEqual([[], [], []])
   expect(productSites(item)).toEqual([])
+})
+
+test("isListingPr takes outside contributors' additions to listing pages", () => {
+  const pr = (over: object = {}) => ({
+    draft: false,
+    title: "Add Acme wallet",
+    author_association: "CONTRIBUTOR",
+    user: { login: "Outsider", type: "User" },
+    ...over,
+  })
+  const listing = () => ["src/data/wallets/wallet-data.ts", "public/a.png"]
+  const never = () => {
+    throw new Error("files fetched for a PR that can't be a listing")
+  }
+  expect(isListingPr(pr(), [], listing)).toBe(true)
+  expect(isListingPr(pr(), [], () => ["src/components/Nav.tsx"])).toBe(false)
+  expect(isListingPr(pr({ draft: true }), [], never)).toBe(false)
+  expect(isListingPr(pr({ author_association: "MEMBER" }), [], never)).toBe(
+    false
+  )
+  expect(isListingPr(pr(), ["outsider"], never)).toBe(false)
+  expect(
+    isListingPr(pr({ user: { login: "x[bot]", type: "Bot" } }), [], never)
+  ).toBe(false)
+  expect(isListingPr(pr({ title: "Fix typo in wallets" }), [], never)).toBe(
+    false
+  )
 })

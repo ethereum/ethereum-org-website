@@ -84,6 +84,8 @@ gh workflow run intl-pipeline.yml \
 
 For each pair whose English differs from its `source.json`, this rewrites `source.json` from the current English and commits it. It reads no locale file, writes no locale content and leaves `translation.json` alone; pairs whose English didn't change are skipped. The stamp asserts the locale already matches the new English, so a locale you didn't fix is stranded: nothing is left to detect its drift, and later runs never translate the change.
 
+**Seeding a file with no manifest.** The same run seeds manifests for a named pair that has a locale file but no `source.json`: copy translated outside the pipeline, such as strings migrated from a markdown page into a new JSON namespace. It writes `source.json` (and, for JSON, `translation.json`) from current English, with no LLM call, after checking the locale file with verify-structure: a file with structure errors (missing keys, broken ICU) is refused and reported, not stamped. A named pair with no locale file is skipped, never translated, and `mode=full` with `stamp_only` is refused. Until the seed runs, exclude such files from translation runs (`exclude_path`), or the first run will translate them in full over the migrated copy.
+
 ## Detecting drift without running the pipeline
 
 To check whether a hand-edit would cause drift:
