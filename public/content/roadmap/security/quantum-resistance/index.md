@@ -9,9 +9,10 @@ template: roadmap
 
 <Alert variant="update">
 <AlertContent>
+<AlertTitle size="lg">Your ETH is safe from quantum computers today, and you don't need to change your wallet now.</AlertTitle>
 <AlertDescription>
 
-**Your ETH is safe from quantum computers today, and you don't need to change your wallet now.** No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
+No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
 The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/2128199550837948711) to have the network ready for quantum-resistant security by the end of 2027. Wallets, apps and users will move to the new methods after that.
 
