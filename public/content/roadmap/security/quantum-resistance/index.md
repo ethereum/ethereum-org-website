@@ -1,189 +1,116 @@
 ---
-title: Post-quantum cryptography on Ethereum
-description: How Ethereum is preparing for the post-quantum era, what is vulnerable, and what is being built to protect it.
+title: Preparing Ethereum for quantum computers
+description: What quantum computers could mean for Ethereum, how Ethereum is preparing with post-quantum security, when the changes will happen, and whether you need to do anything.
 lang: en
 image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
 template: roadmap
-summaryPoints:
-  - Quantum computers will eventually threaten the cryptography Ethereum uses today
-  - The Ethereum Foundation aims to help Ethereum reach post-quantum security before the end of 2027. This is a goal, not a confirmed upgrade date
-  - Your funds are safe today and wallet software will guide you through future migration
 ---
 
-Quantum computers will eventually be able to break the cryptographic methods that secure Ethereum and most other digital systems today. This page explains what that means, how the network is proactively developing improvements to mitigate this risk, and what you need to know.
+<Alert variant="update">
+<AlertContent>
+<AlertTitle size="lg">Your ETH is safe today. Most holders don't need to do anything yet.</AlertTitle>
+<AlertDescription>
 
-## Why post-quantum cryptography matters {#why-post-quantum-matters}
+No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-Ethereum relies on several forms of [cryptography](/glossary/#cryptography) to keep the network secure and protect user funds. The most important are:
+As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
 
-- **Elliptic curve digital signature algorithm (ECDSA)**: The cryptography used to sign transactions. Your Ethereum account's security depends on this.
-- **BLS signatures**: Used by [validators](/glossary/#validator) to reach [consensus](/glossary/#consensus) on the state of the network.
-- **KZG polynomial commitments**: Used for [data availability](/glossary/#data-availability) in Ethereum's scaling roadmap.
-- **ZK-proof systems**: Used by rollups and other applications to verify computations offchain.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
-All of these rely on mathematical structures, such as Abelian groups, that are hard for classical computers but can be solved efficiently by a quantum computer using [Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm).
+## Why does quantum resistance matter? {#why-quantum-resistance-matters}
 
-### When will quantum computers threaten Ethereum? {#when-will-quantum-computers-threaten-ethereum}
+Ethereum uses cryptography to prove who owns what. When you send a transaction, your wallet signs it with a secret key. Anyone can check the signature, but only the owner of the key can create it. [Validators](/glossary/#validator), the computers that secure Ethereum, sign their votes on new blocks in the same way.
 
-In March 2026, Google Quantum AI published research estimating that breaking 256-bit elliptic curve cryptography (the type Ethereum uses for account signatures) could require roughly 1,200 logical qubits. Previous estimates put this number much higher. Google has set a 2029 internal deadline for migrating its own systems to post-quantum cryptography.
+A powerful enough quantum computer could work out a secret key from public information and forge these signatures. Today's quantum computers are far too small and make too many errors to do this. No one knows when a capable machine will exist, but [research estimates of the machine needed to break today's signatures](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) keep getting smaller.
 
-Current quantum hardware is far from this scale, operating with a few thousand noisy physical qubits. Logical qubits (which correct for errors and perform reliable computation) require many physical qubits each. **The gap between current hardware and what is needed to break Ethereum's cryptography remains significant, but it is narrowing faster than many expected.** Notably, the U.S. National Institute of Standards and Technology (NIST) anticipates deprecating ECDSA by 2030 and disallowing it by 2035.
+Upgrading early is like changing the locks before anyone has a key that fits. It gives Ethereum time to design, test and roll out new security methods carefully, instead of rushing a change under pressure.
 
-This is not an imminent threat. But cryptographic transitions take years, and Ethereum's security model is designed to last centuries. Ethereum's response is the **Lean Ethereum** roadmap, a deliberate, multi-year mission to rebuild Ethereum around primitives that will survive any cryptographic threat.
+## How is Ethereum preparing? {#the-plan}
 
-## Four areas vulnerable to quantum attack {#four-vulnerable-areas}
+Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that quantum computers are not known to break. The work covers three areas.
 
-In February 2026, Vitalik Buterin [published a roadmap](https://x.com/VitalikButerin/status/2027075026378543132) identifying four distinct areas of Ethereum's cryptography that need post-quantum upgrades. Each has different challenges and different solution paths.
+### Protecting accounts {#protecting-accounts}
 
-### 1. Consensus-layer BLS signatures {#consensus-bls}
+A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
 
-**What it does**: Ethereum's [proof-of-stake](/glossary/#pos) protocol uses BLS signatures to aggregate votes from hundreds of thousands of validators. BLS allows many signatures to be combined into one, keeping the network efficient.
+### Protecting the network {#protecting-the-network}
 
-**Why it is vulnerable**: BLS signatures rely on elliptic curve pairings, which a quantum computer could break.
+Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check.
 
-**The approach**: The Lean Consensus roadmap includes developing two complementary tools:
-- **leanXMSS**: Ethereum will replace BLS signatures with leanXMSS, a hash-based signature scheme for validators. Hash-based signatures are considered quantum-safe because they rely only on the security of hash functions, which quantum computers weaken but do not break.
-- **leanVM**: A minimal zkVM (zero-knowledge virtual machine) for SNARK-based signature aggregation. Because hash-based signatures are significantly larger (roughly 3,000 bytes compared to 96 bytes for BLS), switching to leanXMSS would produce significantly more data per slot. To solve this, leanVM acts as an aggregation engine, compressing the data by 250x. This preserves the efficiency benefits of combining many signatures into one, even after switching to quantum-safe schemes.
+### Protecting scaling networks {#protecting-scaling-networks}
 
-<ExpandableCard title="Why can't Ethereum just replace BLS with a quantum-safe scheme?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked why cant ethereum just replace BLS?">
+[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
 
-The aggregation property that makes BLS efficient (combining hundreds of thousands of signatures into one) does not have an obvious quantum-safe equivalent. Post-quantum signatures are also much larger than BLS signatures. Simply swapping one for the other would make Ethereum's consensus layer significantly slower and more expensive. That is why the team is building leanVM, a tool that uses zero-knowledge proofs to aggregate quantum-safe signatures efficiently.
+## When will the changes happen? {#timeline}
 
-</ExpandableCard>
+The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-### 2. Data availability: KZG commitments {#data-availability-kzg}
+As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) sets out these steps:
 
-**What it does**: KZG polynomial commitments ensure that data (particularly [blob](/glossary/#proto-danksharding) data from rollups) is available on the network without requiring every node to download all of it.
+- **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
+- **January 2027**: A planned review of this timeline.
+- **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
+- **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
+- **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
 
-**Why it is vulnerable**: KZG commitments rely on elliptic curve pairings, the same mathematical structure that quantum computers can attack.
+None of these upgrades has a confirmed date yet. Check the roadmap for the latest.
 
-**Current mitigation**: KZG commitments use a "trusted setup" where many participants contributed randomness. As long as at least one participant was honest and discarded their secret, the setup is secure, even against quantum computers attempting to reverse-engineer it after the fact.
+## Do I need to do anything? {#what-users-need-to-do}
 
-**Long-term solution**: Replace KZG with a quantum-safe commitment scheme. The two leading candidates are:
-- **STARK-based commitments**: Rely on hash functions rather than elliptic curves. Already used in some ZK-rollups.
-- **Lattice-based commitments**: Rely on the hardness of lattice problems, which are believed to be quantum-resistant.
+**Most holders don't need to do anything today.** Keep using your wallet as usual. When the new methods are ready, wallet providers are expected to explain how to switch.
 
-Both approaches are still being researched for efficiency and practicality at Ethereum's scale.
+If you hold a significant amount of ETH, or hold keys for others, check the latest guidance below before changing your setup. Be careful with anything sold as making your account quantum-safe now.
 
-### 3. Account signatures: ECDSA {#eoa-signatures}
+**Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam. Ignore anyone asking you to "migrate" or "register" your wallet keys, or to send your ETH somewhere to upgrade it.
 
-**What it does**: Every standard Ethereum account (externally owned account, or [EOA](/glossary/#eoa)) uses ECDSA on the secp256k1 curve to sign transactions. This is what protects your funds.
+<Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research, with guides for holders, developers, stakers and infrastructure teams." ctaLabel="See what it means for you" href="https://pq.ethereum.org/for-you/" />
 
-**Why it is vulnerable**: For any account that has sent a transaction, the public key is exposed onchain. A quantum computer could derive the private key from this exposed public key data.
+## Common misconceptions {#misconceptions}
 
-**Important nuance**: Accounts that have only received ether and never sent a transaction have not exposed their public key. Only the address (a hash of the public key) is visible, which provides some additional protection.
-
-**The approach**: Rather than a single protocol-wide migration, Ethereum plans to use [account abstraction](/roadmap/account-abstraction/) (specifically EIP-8141, scheduled for inclusion in Hegotá, which is targeted for 2027) to give users **signature agility**. Individual accounts could switch to a post-quantum signature scheme without waiting for the entire protocol to change.
-
-This is a pragmatic approach. Users and wallets that want post-quantum protection early can adopt it voluntarily, while the broader migration happens over time.
-
-### 4. Application-layer ZK-proofs {#zk-proofs}
-
-**What it does**: Proof systems are used by L2 rollups to verify computations without re-executing them, and, where an application implements the zero-knowledge property, to prove statements without revealing the private inputs behind them.
-
-**Why it is vulnerable**: Many popular ZK-proof systems (SNARKs using elliptic curve pairings) rely on quantum-vulnerable assumptions.
-
-**The approach**: STARKs, which rely on hash functions rather than elliptic curves, are already quantum-resistant and are used by several rollups. Natural ecosystem adoption of STARK-based systems is already providing post-quantum security at the application layer.
-
-## NIST standards {#nist-standards}
-
-In August 2024, the U.S. National Institute of Standards and Technology (NIST) [finalized three post-quantum cryptography standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards). These matter because they give the entire technology industry, including Ethereum, a shared set of vetted algorithms to build on rather than each project inventing its own.
-
-| Standard | Name | Type | Use case |
-|----------|------|------|----------|
-| FIPS 203 | ML-KEM | Lattice-based | Key encapsulation (key exchange) |
-| FIPS 204 | ML-DSA (Dilithium) | Lattice-based | Digital signatures |
-| FIPS 205 | SLH-DSA (SPHINCS+) | Hash-based | Digital signatures |
-
-These standards provide a foundation for the broader industry's post-quantum transition. Ethereum's work builds on and extends these, with particular focus on the unique challenges of a decentralized network where efficiency and aggregation matter.
-
-## The Ethereum Foundation's approach {#ef-approach}
-
-The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026, led by Thomas Coratger. The team's work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org).
-
-### Current activity (as of April 2026) {#current-activity}
-
-- **Weekly interop devnets**: More than 10 client teams participate in regular post-quantum interoperability testing, including Lighthouse, Grandine, Zeam, Ream Labs, and PierTwo.
-- **Poseidon Prize**: A $1 million research prize targeting improvements in hash-based cryptographic primitives.
-- **Open-source implementations**: leanXMSS, leanVM, leanSpec (Python), leanSig (Rust), and leanMultisig are all available under the [leanEthereum GitHub organization](https://github.com/leanEthereum).
-- **2nd Annual PQ Research Retreat**: Planned for 9-Oct-2026 to 12-Oct-2026 in Cambridge, UK.
-- **NIST Alignment**: Ethereum's work builds upon the post-quantum cryptography standards finalized by NIST in August 2024 (such as ML-KEM, ML-DSA, and SLH-DSA).
-
-### Migration milestones {#migration-milestones}
-
-The [draft Ethereum L1 roadmap](https://strawmap.org/) sketches how Ethereum could introduce post-quantum cryptography over several upgrades. The milestones below illustrate one possible sequence. Their contents and order can change, and the table is not a confirmed fork schedule.
-
-| Illustrative milestone | Proposed work |
-|-----------|--------------------|
-| I* | PQ key registry. Validators can register post-quantum public keys alongside existing BLS keys. |
-| J* | PQ signature verification precompiles. Smart contracts and wallets can verify PQ signatures natively. |
-| L* | PQ attestations and real-time consensus-layer proofs via leanVM. Validators begin using PQ signatures for consensus. |
-| M* | Full PQ signature aggregation and PQ-safe blob commitments. |
-
-**Goal**: On December 2, 2026, the Ethereum Foundation [said it aims to help Ethereum reach post-quantum security before the end of 2027](https://x.com/ethereumfndn/status/2128199550837948711), without compromising the network's existing security, liveness, or decentralization. That goal does not set a date for Hegotá, I*, or when wallets and applications finish migrating.
-
-## What do users need to do? {#what-users-need-to-do}
-
-**Right now: nothing.** Your funds are safe. No quantum computer today can threaten Ethereum's cryptography.
-
-**In the future**: [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), scheduled for Hegotá, would help wallets adopt quantum-safe signatures. The upgrade alone would not make accounts quantum-safe or set a date for wallet migrations. When your wallet supports this change, follow its migration guidance.
-
-If your account has never sent a transaction (meaning your public key has not been exposed onchain), it has an additional layer of protection. But all accounts should eventually migrate.
-
-The question of how to handle dormant wallets (accounts whose owners may not be aware of the need to migrate) is an open governance topic. The Ethereum community has not yet reached consensus on this.
+- **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
+- **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
+- **"Ethereum will be fully quantum-resistant in the first half of 2027."** That is the current target for the network upgrades, not a fixed date. Wallets, apps and users will switch after that.
+- **"I need to buy a quantum-safe wallet or token."** There is nothing you need to buy. Be wary of anyone selling one.
+- **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
 
 ## Frequently asked questions {#faq}
 
-<ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="What happens to inactive wallets?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
 
-**No.** No quantum computer today can break Ethereum's cryptography. Current quantum hardware is far from the scale needed. The work described on this page is preparation for the future, not a response to an active threat.
-
-</ExpandableCard>
-
-<ExpandableCard title="When could quantum computers become a threat?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked when could quantum computers become a threat?">
-
-Estimates vary. Google's March 2026 research suggests the hardware needed to break 256-bit elliptic curve cryptography could arrive sometime around the end of this decade at the earliest, but significant engineering challenges remain. Most researchers consider a realistic threat to be several years away at minimum. The honest answer is that no one knows the exact timeline, which is precisely why preparing now is important.
+This is still an open question. Some accounts have not been used for years. Their owners may not know they need to switch, or may have lost access. The Ethereum community has not yet agreed how to handle them. If you have an inactive account you still control, you will be able to switch it once the new methods are available.
 
 </ExpandableCard>
 
-<ExpandableCard title="Will I need to do anything to protect my wallet?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked will I need to do anything?">
+<ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Eventually, yes. Once post-quantum signature schemes are available on Ethereum, users will want to migrate their accounts. Wallet software will likely handle this transition for you. For now, there is nothing you need to do. When action is needed, the Ethereum community and wallet developers will provide clear guidance and tools.
-
-</ExpandableCard>
-
-<ExpandableCard title="What about my tokens, NFTs, and DeFi positions?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about tokens NFTs DeFi?">
-
-Assets on Ethereum are controlled by account signatures. Once your account is migrated to a quantum-safe signature scheme, everything in that account is protected. You do not need to migrate each asset individually. Smart contracts that hold funds (like DeFi protocols) may need their own upgrades depending on what cryptographic primitives they use internally.
+Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available.
 
 </ExpandableCard>
 
-<ExpandableCard title="Is Ethereum behind other blockchains on this?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked is Ethereum behind?">
+<ExpandableCard title="How will I know when to switch?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
 
-No. Ethereum has one of the most structured post-quantum programs of any blockchain: a dedicated team, funded research, weekly devnets, and a published migration roadmap, treating quantum computing as a first-class design constraint. No blockchain has completed a full post-quantum transition yet. According to Ethereum Foundation estimates, Ethereum's quantum-vulnerable dormant fund exposure is approximately 0.1%, drastically lower than other major blockchain networks.
-
-</ExpandableCard>
-
-<ExpandableCard title="What is 'harvest now, decrypt later'?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what is harvest now decrypt later?">
-
-"Harvest now, decrypt later" is an attack where someone records encrypted data or exposed public keys today, then breaks the encryption later once a powerful enough quantum computer exists. For Ethereum, this is most relevant to accounts whose public keys are already exposed onchain (any account that has sent a transaction). This is one reason the community treats post-quantum migration as time-sensitive even though the quantum threat is not yet immediate.
+Your wallet provider is expected to tell you once the new methods are available. You can also [follow progress and the latest guidance on pq.ethereum.org](https://pq.ethereum.org/for-you/). Be wary of unexpected messages that urge you to act quickly.
 
 </ExpandableCard>
 
-## Further reading {#further-reading}
+<ExpandableCard title="Does EIP-7702 make my account quantum-safe?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked does EIP-7702 make my account quantum-safe?">
 
-- [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_
-- [Post-Quantum Cryptography Project](https://pse.dev/projects/post-quantum-cryptography) - _Privacy Stewards of Ethereum (PSE)_
-- [NIST Post-Quantum Cryptography standards](https://csrc.nist.gov/projects/post-quantum-cryptography) - _NIST_
-- [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_
-- [Quantum frontiers may be closer than they appear](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) - _Google_
-- [KZG and trusted setups](/roadmap/danksharding/#what-is-kzg)
-- [Lean Week Cambridge (2025) leanVM + PQ workshop resources](https://github.com/leanEthereum/pm/blob/main/workshops-and-interops/2025/lean-week-cambridge/index.md) - _Lean Ethereum_
-- [PQ Transaction Signatures ACD Breakout Calls](https://youtube.com/playlist?list=PLJqWcTqh_zKEOum3uR0odkH59fmGUYuZB) - _Ethereum Foundation_
-- [PQ Interop ACD Breakout Calls](https://youtube.com/playlist?list=PLJqWcTqh_zKF_Q9HNXBLW_AtktsjToTIu) - _Ethereum Foundation_
-- [Lean Ethereum & Post-Quantum Security YouTube Playlist](https://youtube.com/playlist?list=PLJqWcTqh_zKGGuO_q1dgYLsfUoX1sNhWM) - _Ethereum Foundation_
-- [Panel interview post-quantum resistance](https://youtu.be/5DRDjeMmOPw) - _Bankless Podcast_
-- [Account abstraction on Ethereum](/roadmap/account-abstraction/)
-- [strawmap.org](https://strawmap.org/) - _EF Architecture_
-- [Superpositioned: Analysis of the Quantum Computing Industry](https://www.superpositioned.co/) - _Saneel Sreeni_
+Not on its own. An EIP-7702 delegation adds smart contract code to your account, but your original key still controls it. A quantum-safe account needs a new signature type and a way to retire the old key.
+
+</ExpandableCard>
+
+<ExpandableCard title="What about funds in DeFi apps, bridges or layer 2 networks?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+
+Switching your account protects what that account controls. Apps, bridges and layer 2 networks have their own security and will update it separately. Follow each project's own announcements for its plans.
+
+</ExpandableCard>
+
+## Learn more {#further-reading}
+
+- [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: plans, progress and research on Ethereum's post-quantum work
+- [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_: live status of each planned upgrade and proposal
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: why the work is happening now
+- [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: estimates of the quantum computer needed to break today's signatures
