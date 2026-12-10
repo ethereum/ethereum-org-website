@@ -1,13 +1,13 @@
 ---
 title: A more secure Ethereum
-description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for the quantum era and decades of reliable operation.
+description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for quantum computers, advances in AI and decades of reliable operation.
 lang: en
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Near-term hardening upgrades like enshrined proposer-builder separation and inclusion lists are in active development
-  - Post-quantum preparation is underway years ahead of any credible quantum threat
+  - Researchers are preparing Ethereum's cryptography and software for quantum computers and advances in AI
   - Protocol simplification removes complexity and shrinks Ethereum's attack surface
 ---
 

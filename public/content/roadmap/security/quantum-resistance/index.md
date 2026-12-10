@@ -113,4 +113,5 @@ Switching your account protects what that account controls. Apps, bridges and la
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: plans, progress and research on Ethereum's post-quantum work
 - [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_: live status of each planned upgrade and proposal
 - [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: why the work is happening now
+- [Preparing Ethereum for advanced AI](/roadmap/security/ai-resilience/): how Ethereum is hardening its software and cryptography against advances in AI
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: estimates of the quantum computer needed to break today's signatures
