@@ -27,6 +27,7 @@ export default async function AppsAppJsonLD({
   contributors,
   name,
   description,
+  appDescription,
   sameAs,
   unlisted,
 }: {
@@ -35,6 +36,7 @@ export default async function AppsAppJsonLD({
   contributors: FileContributor[]
   name: string
   description: string
+  appDescription: string
   sameAs: string[]
   unlisted?: boolean
 }) {
@@ -75,7 +77,7 @@ export default async function AppsAppJsonLD({
               "@type": "WebApplication",
               "@id": `${url}#applications`,
               name: app.name,
-              description,
+              description: appDescription,
               url: app.url,
               image: app.image,
               applicationCategory:

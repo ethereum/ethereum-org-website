@@ -168,7 +168,8 @@ const Page = async (props: {
         app={app}
         contributors={contributors}
         name={t("page-apps-detail-meta-title", { name: app.name })}
-        description={description}
+        description={notice ? t(notice.textKey) : description}
+        appDescription={description}
         sameAs={item.socialLinks.map(({ href }) => href)}
         unlisted={notice?.unlisted}
       />
@@ -260,7 +261,7 @@ export async function generateMetadata(props: {
       locale,
       slug: ["apps", application],
       title: t("page-apps-detail-meta-title", { name: app.name }),
-      description: notice?.unlisted
+      description: notice
         ? t(notice.textKey)
         : getLocalizedDescription(
             appDescriptions,
