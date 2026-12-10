@@ -12,20 +12,31 @@ Las estafas con criptomonedas se dirigen a personas de todos los niveles de expe
 <AlertContent>
 <AlertDescription>
 
-**Nadie puede revertir las transacciones de la cadena de bloques.** Si alguien se comunica con usted afirmando que puede recuperar sus fondos a cambio de una tarifa, es casi seguro que se trate de una segunda estafa. Consulte las [estafas de recuperación](#scam-types) a continuación.
+**Nadie puede revertir las transacciones de la cadena de bloques.** Si alguien se comunica con usted afirmando que puede recuperar sus fondos a cambio de una tarifa, es casi seguro que se trate de una segunda estafa. Consulte las [estafas de recuperación](#recovery-scams) a continuación.
 
 </AlertDescription>
 </AlertContent>
 </Alert>
 
+## ¿Qué sucedió? {#what-happened}
+
+- [Envié cripto a un estafador o firmé algo que no debía](#secure-assets)
+- [Mi cuenta de intercambio fue hackeada o no puedo retirar mis fondos](#exchanges)
+- [Compré un token que no vale nada o que no puedo vender](#worthless-tokens)
+- [Compré ETH o tokens de una red de prueba](#testnet-tokens)
+- [Alguien me ofrece recuperar mis fondos](#recovery-scams)
+
 ## Asegure sus activos restantes {#secure-assets}
 
-Si interactuó con un estafador o sospecha que su billetera está comprometida, siga estos pasos de inmediato:
+Si interactuó con un estafador o sospecha que su billetera está comprometida, siga estos pasos de inmediato. Si su cuenta está vacía, no le envíe ETH para pagar tarifas: una cuenta comprometida puede estar configurada para llevarse al instante cualquier cosa que llegue.
 
-1. **Mueva los fondos restantes** a una nueva billetera segura a la que el estafador no tenga acceso
-2. **Revoque las aprobaciones de tokens.** Los estafadores a menudo lo engañan para que apruebe el gasto ilimitado de tokens. Revocar estos permisos evita que sigan vaciando su billetera
+1. **Mueva los fondos restantes** a una nueva billetera con una **nueva frase de recuperación**, creada en un dispositivo en el que confíe. Una nueva cuenta dentro de la misma billetera no es segura
+2. **Revoque las aprobaciones de tokens.** Los estafadores a menudo lo engañan para que apruebe un gasto ilimitado de tokens. Revocar estos permisos evita que sigan vaciando su billetera. Si su frase de recuperación o clave privada quedó expuesta, omita este paso: el estafador puede mover sus tokens directamente, así que dé esa cuenta por perdida
 3. **Cambie las contraseñas** de cualquier cuenta de intercambio que pueda estar vinculada
-4. **Habilite la autenticación de dos factores (2FA)** en todas las cuentas relacionadas con las cripto
+4. **Habilite la autenticación de dos factores (2FA)** en todas las cuentas relacionadas con cripto
+5. **Verifique si su cuenta está vinculada al código de otra persona.** Los estafadores pueden engañarlo para que firme una "delegación de cuenta" que les permite controlar su cuenta. [Verifique si hay alguna y elimínela](/guides/how-to-check-and-remove-eip-7702-delegation/) si no la configuró usted mismo. Al igual que revocar, esto solo ayuda si su frase de recuperación aún está segura
+
+Si le están vaciando los fondos en este momento, [SEAL 911](https://securityalliance.org/our-work/seal-911) lo conecta con investigadores de seguridad voluntarios que responden a hackeos activos. Contáctelos solo a través de su sitio web oficial, ya que los estafadores también se hacen pasar por ayudantes de recuperación.
 
 ### Cómo revocar las aprobaciones de tokens {#revoke-approvals}
 
@@ -41,6 +52,36 @@ Use estas herramientas para verificar y revocar aprobaciones:
   Guía paso a paso: Cómo revocar el acceso a los tokens
 </DocLink>
 
+## Si usa un intercambio centralizado {#exchanges}
+
+Los intercambios como Coinbase, Kraken o Binance guardan cripto en su nombre. A diferencia de una billetera que usted controla, a veces pueden congelar o recuperar fondos que aún están dentro de su plataforma, así que contáctelos rápidamente.
+
+- **Si su cuenta de intercambio fue hackeada,** comuníquese con el equipo de soporte del intercambio de inmediato, pero solo a través de su sitio web o aplicación oficial. Las cuentas de soporte falsas en las redes sociales y en los anuncios de búsqueda se dirigen a personas que se encuentran exactamente en esta situación. Luego, cambie su contraseña, vuelva a configurar la autenticación de dos factores y verifique si hay direcciones de retiro, claves API o dispositivos que no reconozca
+- **Si envió cripto desde un intercambio a un estafador,** el intercambio no puede revertir el retiro. Denúncielo al intercambio y a las autoridades policiales de todos modos. Si los fondos llegaron a otro intercambio, es posible que ese intercambio pueda congelarlos
+- **Si una "plataforma" no le permite retirar** a menos que primero pague una tarifa, impuesto o depósito, es una estafa. Deje de enviar dinero. Los intercambios reales deducen las tarifas de su saldo; nunca le piden que envíe más primero
+- **Si un intercambio cierra o congela los retiros,** recuperar el dinero generalmente pasa por un proceso legal oficial, como un reclamo de quiebra. Los estafadores envían correos electrónicos falsos de "reclame sus fondos" que muestran el nombre del intercambio pero provienen de una dirección diferente, así que verifique la dirección de correo electrónico completa del remitente, no solo el nombre, y solo siga los enlaces del sitio web oficial del intercambio o del administrador designado por el tribunal
+
+## Si compró un token que no vale nada {#worthless-tokens}
+
+Cualquiera puede crear un token, darle cualquier nombre y hacer que parezca valioso, incluida una copia de un token real. Si compró uno que se desplomó a cero, no se puede vender o resultó ser falso:
+
+- **No envíe más dinero** ni apruebe nada para "desbloquearlo" o venderlo. Los tokens creados para que solo el creador pueda venderlos son una trampa común
+- **Ignore los tokens que no esperaba.** Si uno llegó a su billetera, no visite los enlaces en su nombre ni intente venderlo
+- **Verifique la dirección del contrato** con la que aparece en el sitio web oficial del proyecto antes de volver a comprar algo
+- **Denuncie la dirección del contrato del token** en Chainabuse o Etherscan para advertir a otros
+
+Las pérdidas por un token que pierde valor generalmente no se pueden recuperar, y los creadores anónimos que abandonan un proyecto con el dinero de los inversores (un "rug pull" o tirón de alfombra) rara vez son atrapados.
+
+<DocLink href="/guides/how-to-id-scam-tokens/">
+  Cómo identificar tokens fraudulentos
+</DocLink>
+
+## Si compró ETH o tokens de una red de prueba {#testnet-tokens}
+
+Las redes de prueba son redes de práctica para desarrolladores. Su ETH y sus tokens, como Sepolia ETH, están destinados a ser gratuitos y **no tienen valor real**. Si alguien le vendió tokens de una red de prueba como si fueran reales, o le prometió convertirlos en ETH real, fue una estafa.
+
+Si su billetera muestra un saldo que no esperaba, verifique en qué red se encuentra. Los desarrolladores que necesitan ETH de una red de prueba pueden obtenerlo gratis en los [faucets](/developers/docs/networks/#sepolia).
+
 ## Denuncie direcciones y sitios web fraudulentos {#report}
 
 Denunciar ayuda a advertir a otros usuarios y puede ayudar en las investigaciones policiales. Documente todo: hashes de transacción, direcciones de billeteras, capturas de pantalla y cualquier comunicación con el estafador.
@@ -55,13 +96,13 @@ Denunciar ayuda a advertir a otros usuarios y puede ayudar en las investigacione
 
 - [PhishTank](https://phishtank.org/): envíe y verifique URL de phishing
 - [Navegación segura de Google](https://safebrowsing.google.com/safebrowsing/report_phish/): denuncie sitios de phishing a Google para que se bloqueen en Chrome y otros navegadores
-- [Netcraft](https://report.netcraft.com/report/mistake): denuncie sitios web maliciosos y fraudulentos
+- [Netcraft](https://report.netcraft.com/report): denuncie sitios web maliciosos y fraudulentos
 - Denuncie directamente en la plataforma de redes sociales donde ocurrió la estafa (Twitter/X, Discord y Telegram tienen funciones de denuncia)
 
 ### Denuncie a las autoridades policiales {#report-law-enforcement}
 
 - **Estados Unidos:** [Centro de Denuncias de Delitos en Internet del FBI (IC3)](https://www.ic3.gov/)
-- **Reino Unido:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **Reino Unido:** [Report Fraud](https://www.reportfraud.police.uk/) (Inglaterra, Gales e Irlanda del Norte; en Escocia, llame a Police Scotland al 101)
 - **Unión Europea:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Otros países:** presente una denuncia ante su policía local. El fraude con criptomonedas es un delito en la mayoría de las jurisdicciones
 
@@ -82,78 +123,18 @@ Debido a que Ethereum es descentralizado, ninguna autoridad central puede revert
 
 Denunciar sigue siendo valioso. Las denuncias ayudan a las autoridades policiales a rastrear redes de fraude organizado, y marcar direcciones en Chainabuse y Etherscan advierte a futuras víctimas potenciales.
 
-## Tipos de estafas a las que debe prestar atención {#scam-types}
+## Tenga cuidado con las estafas de recuperación {#recovery-scams}
 
-<ExpandableCard
-title="Estafas de sorteos y airdrops"
-contentPreview="Nadie regala ETH. Estas ofertas siempre son estafas."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
+Las estafas de recuperación se dirigen específicamente a personas que ya han perdido fondos. Los estafadores monitorean las redes sociales en busca de personas que hablan de haber sido estafadas, y luego se comunican haciéndose pasar por "investigadores de cadenas de bloques" o "expertos en recuperación de cripto".
 
-Los estafadores crean sorteos falsos prometiendo multiplicar sus ETH o darle tokens gratis. A menudo se hacen pasar por figuras conocidas como Vitalik Buterin. Si envía ETH a una dirección de "sorteo", no recibirá nada a cambio.
-
-**Recuerde:** Vitalik y otras figuras prominentes nunca le pedirán que les envíe ETH.
-
-[Más sobre estafas comunes](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Suplantación de identidad y soporte falso"
-contentPreview="Nadie de Ethereum o ethereum.org te contactará primero."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-Los estafadores se hacen pasar por miembros del equipo de Ethereum, moderadores o agentes de soporte en Discord, Telegram y redes sociales. Pueden enviarle mensajes directos ofreciendo ayuda o afirmando que hay un problema con su cuenta.
-
-**Recuerde:**
-
-- No existe un "equipo de soporte de Ethereum"
-- Los moderadores reales nunca le enviarán un mensaje directo primero
-- Nunca comparta su frase semilla o claves privadas con nadie, por ningún motivo
-- Nunca haga clic en enlaces enviados en mensajes no solicitados
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Estafas de recuperación"
-contentPreview="Después de ser estafado, ten cuidado con los falsos &quot;expertos en recuperación de cripto&quot;."
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
-
-Las estafas de recuperación se dirigen específicamente a personas que ya han perdido fondos. Los estafadores monitorean las redes sociales en busca de personas que hablan sobre haber sido estafadas, y luego se comunican haciéndose pasar por "investigadores de la cadena de bloques" o "expertos en recuperación de cripto".
-
-Prometen rastrear y recuperar sus cripto robadas a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen.
+Prometen rastrear y recuperar su cripto robada a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen.
 
 **Ningún servicio legítimo puede revertir las transacciones de la cadena de bloques.** Cualquiera que prometa esto está mintiendo. Esta es una de las estafas de seguimiento más comunes.
 
-</ExpandableCard>
+## Tipos de estafas a las que debe prestar atención {#scam-types}
 
-<ExpandableCard
-title="Sitios web de phishing y aplicaciones falsas"
-contentPreview="Los sitios fraudulentos imitan billeteras y exchanges reales para robar tus credenciales."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+Los estafadores reutilizan el mismo puñado de trucos, desde sorteos falsos e imitadores hasta trampas de firmas. Aprender a reconocerlos es la mejor manera de evitar ser un objetivo nuevamente.
 
-Los sitios de phishing se ven idénticos a las aplicaciones de billetera, intercambios o plataformas de finanzas descentralizadas (DeFi) reales. Lo engañan para que ingrese su frase semilla o conecte su billetera, y luego vacían sus fondos.
-
-**Protéjase:**
-
-- Siempre verifique la URL antes de conectar su billetera
-- Agregue a marcadores los sitios oficiales que usa regularmente
-- Nunca ingrese su frase semilla en ningún sitio web. Las aplicaciones legítimas nunca la piden
-- Use [PhishTank](https://phishtank.org/) para verificar URL sospechosas
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  Cómo identificar tokens fraudulentos
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Guía completa sobre seguridad en Ethereum y prevención de estafas
+<DocLink href="/security/scams/">
+  Cómo detectar estafas con criptomonedas
 </DocLink>
