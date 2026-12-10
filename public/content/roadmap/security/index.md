@@ -57,7 +57,9 @@ Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure
 
 Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas need post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
 
-The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative, well-studied math available. Validators would switch to hash-based signatures (leanXMSS), aggregated by a minimal zkVM (leanVM) so the larger signatures stay efficient, and data availability would move to hash-based commitments. Accounts would use **frame transactions (EIP-8141)**, scheduled for the Hegotá upgrade, to adopt quantum-safe signatures without waiting for a single protocol-wide switch; which scheme they'll use is still being decided. Rollups choose their own proof systems, and several already use hash-based STARKs. Ethereum Foundation researchers are aiming for the first half of 2027, an ambitious target with a timeline review planned for January 2027. These are targets, not commitments, and they may shift. Progress is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org).
+The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative, well-studied math available. Validators would switch to hash-based signatures (leanXMSS), aggregated by a minimal zkVM (leanVM) so the larger signatures stay efficient, and data availability would move to hash-based commitments. Accounts would use [frame transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), [scheduled for the Hegotá upgrade](https://eips.ethereum.org/EIPS/eip-8081), to adopt quantum-safe signatures without waiting for a single protocol-wide switch; which scheme they'll use is still being decided. Rollups choose their own proof systems, and several already use hash-based STARKs.
+
+On December 2, 2026, the Ethereum Foundation [set out its goal](https://x.com/ethereumfndn/status/2128199550837948711) of helping Ethereum reach post-quantum security before the end of 2027. Its researchers are aiming for the first half of 2027, an ambitious target with a timeline review planned for January 2027. These are goals, not confirmed upgrade dates, and they may shift. Progress is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org).
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -97,7 +99,7 @@ As of December 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists ship with Glamsterdam, which is live on the Sepolia testnet with no Mainnet date yet. FOCIL is currently the Hegotá headliner, and whether it stays in the reworked scope is due to be decided soon.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
-- **Quantum and AI resilience**: Devnets are prototyping quantum-safe validator signatures and user transactions. The Ethereum Foundation favors shipping Hegotá in the first quarter of 2027, and its researchers are aiming for the first half of 2027 overall.
+- **Quantum and AI resilience**: Devnets are prototyping quantum-safe validator signatures and user transactions. The Ethereum Foundation favors shipping Hegotá in the first quarter of 2027. Its goal is post-quantum security before the end of 2027, and its researchers are aiming for the first half of 2027.
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.

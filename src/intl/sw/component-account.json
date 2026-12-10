@@ -8,6 +8,7 @@
   "account-wallet-statement": "Ingia kwenye ethereum.org. Sahihi hii haigharimu chochote na haiwezi kuhamisha fedha.",
   "account-wallet-taken": "Mkoba huu tayari unatumiwa na akaunti nyingine.",
   "account-error": "Kuna kitu kimeenda kombo. Tafadhali jaribu tena.",
+  "account-error-busy": "Majaribio mengi mno kwa sasa. Tafadhali jaribu tena baadaye.",
   "account-passkey-default-name": "Kifunguo",
   "account-methods-title": "Njia za kuingia",
   "account-methods-hint": "Ongeza kifunguo cha pili au mkoba kama nakala mbadala, ili kupoteza kifaa kusipoteze akaunti yako.",

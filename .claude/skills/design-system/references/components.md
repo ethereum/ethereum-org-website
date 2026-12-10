@@ -476,7 +476,7 @@ Uses `tv` slots with React context. `"use client"` because of `useState(hasError
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 ```
 
-Pure Radix wrapper. Same stale-shadcn-token issue as `DropdownMenu`/`Select`.
+Radix wrapper, `"use client"`. Every panel ships in server HTML (`forceMount`, inactive ones `display:none`), and a URL hash pointing inside a closed panel opens that tab and scrolls to the target. Uncontrolled only (`defaultValue`). Same stale-shadcn-token issue as `DropdownMenu`/`Select`.
 
 ### `TabNav`
 
