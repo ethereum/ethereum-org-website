@@ -59,9 +59,11 @@ Transisi kriptografi membutuhkan waktu bertahun-tahun untuk direncanakan dan die
 
 Yayasan Ethereum membentuk **tim Keamanan Pascakuantum** khusus pada Januari 2026, dan pekerjaannya dilacak secara publik di [pq.ethereum.org](https://pq.ethereum.org). Pekerjaan aktif mencakup tanda tangan validator berbasis hash (leanXMSS) yang dipasangkan dengan zkVM minimal (leanVM) yang menggabungkan tanda tangan aman kuantum yang lebih besar secara efisien, dan devnet interop mingguan dengan lebih dari 10 tim klien.
 
-Bagian penting dari strategi transisi adalah **EIP-8141**, yang memperkenalkan [abstraksi akun](/roadmap/account-abstraction/) bawaan. Hal ini memungkinkan akun individu untuk memilih verifikasi tanda tangan mereka sendiri, yang berarti pengguna dapat beralih ke tanda tangan aman kuantum tanpa menunggu migrasi tunggal di seluruh protokol. EIP-8141 sedang dipertimbangkan untuk peningkatan Hegotá. Pencapaian infrastruktur pascakuantum inti menargetkan penyelesaian sekitar tahun 2029. Ini adalah target perencanaan dan dapat bergeser.
+[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [dijadwalkan untuk disertakan dalam Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ini akan memungkinkan akun memilih cara memverifikasi transaksi melalui [abstraksi akun](/roadmap/account-abstraction/) bawaan, memberikan dompet jalur untuk mengadopsi tanda tangan yang aman dari kuantum. Itu adalah satu langkah, bukan migrasi di seluruh jaringan.
 
-<ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+Pada 2 Desember 2026, Yayasan Ethereum [menetapkan tujuannya](https://x.com/ethereumfndn/status/2128199550837948711) untuk membantu Ethereum mencapai keamanan pascakuantum sebelum akhir tahun 2027. Ini adalah sebuah tujuan, bukan tanggal peningkatan yang dikonfirmasi.
+
+<ExpandableCard title="Dapatkah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Pekerjaan yang dijelaskan di halaman ini adalah persiapan awal untuk ancaman yang masih bertahun-tahun lagi. Ketika dompet pascakuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, tidak ada yang perlu Anda lakukan.
 
@@ -84,7 +86,7 @@ Telah dirilis sejauh ini:
 Sedang berlangsung:
 
 - **Glamsterdam (ditargetkan untuk 2026)**: Sorotan utamanya adalah ePBS (EIP-7732) dan daftar akses tingkat blok (EIP-7928), dengan penetapan ulang harga gas juga sedang dipertimbangkan.
-- **Hegotá (ditargetkan untuk 2027)**: FOCIL (EIP-7805) adalah sorotan utama lapisan konsensus. Sedang dipertimbangkan untuk disertakan: EIP-8141 (abstraksi akun bawaan).
+- **Hegotá (ditargetkan pada tahun 2027)**: FOCIL (EIP-7805) adalah sorotan utama lapisan konsensus. Juga dijadwalkan untuk disertakan: EIP-8141 (abstraksi akun bawaan).
 - **Sedang berjalan**: Upaya untuk menyederhanakan [EVM](/developers/docs/evm/), menyelaraskan implementasi klien, dan menghapus fitur yang tidak lagi digunakan terus berlanjut di seluruh tim klien. Pekerjaan pada [ketiadaan state](/roadmap/statelessness/) (memungkinkan peserta memverifikasi rantai tanpa menyimpan semua datanya) sedang didesain ulang di sekitar pohon hash biner yang aman dari kuantum, yang akan menggantikan desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya. Pendekatan akhir belum dikonfirmasi.
 
 ## Kemajuan saat ini {#current-progress}
@@ -93,7 +95,7 @@ Hingga pertengahan 2026:
 
 - **Pembangunan blok dan ketahanan terhadap penyensoran**: ePBS dan daftar akses tingkat blok berjalan di devnet Glamsterdam. FOCIL direncanakan untuk Hegotá, ditargetkan untuk 2027.
 - **Finalitas**: Minimmit dan pekerjaan konsensus Lean Ethereum yang lebih luas tetap dalam penelitian aktif tanpa penetapan percabangan apa pun.
-- **Ketahanan kuantum**: Devnet interop pascakuantum mingguan sedang berjalan, dan pencapaian infrastruktur inti menargetkan sekitar tahun 2029.
+- **Ketahanan kuantum**: Pekerjaan pada tanda tangan validator pascakuantum dan bukti konsensus terus berlanjut. Lihat [peta jalan pascakuantum](/roadmap/security/quantum-resistance/#migration-milestones) untuk tujuan terbaru.
 - **Penyederhanaan**: Pectra dan Fusaka telah dirilis; Glamsterdam dan Hegotá membawa putaran pembersihan berikutnya.
 
 Belum ada bagian dari pekerjaan ini yang selesai, dan semua garis waktu adalah perkiraan yang dapat bergeser.

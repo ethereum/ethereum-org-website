@@ -1,5 +1,5 @@
 ---
-title: Idées reçues courantes sur Ethereum
+title: "Idées reçues courantes sur Ethereum"
 description: Dissiper les malentendus les plus courants sur le fonctionnement d'Ethereum.
 lang: fr
 ---
@@ -29,8 +29,8 @@ Cela signifie que :
 
 C'est pourquoi la protection de votre phrase secrète est essentielle. C'est le seul moyen d'accéder à votre portefeuille. Si elle est perdue ou volée, il n'y a aucune option de récupération.
 
-<DocLink href="/security/">
-  Sécurité sur Ethereum et prévention des arnaques
+<DocLink href="/security/ethereum/">
+  Comment protéger votre crypto
 </DocLink>
 
 ## Puis-je encore miner de l'Ethereum ? {#no-mining}
@@ -66,6 +66,6 @@ Cela dit, personne d'Ethereum ou d'ethereum.org ne fera jamais l'une des choses 
 
 Si vous avez besoin d'aide, les véritables communautés qui peuvent vous assister sont répertoriées sur la [page de support](/community/support/). Il s'agit de communautés ouvertes et gérées par des bénévoles, et non de canaux de support officiels.
 
-<DocLink href="/security/">
-  Sécurité sur Ethereum et prévention des arnaques
+<DocLink href="/security/scams/">
+  Comment repérer les arnaques crypto
 </DocLink>

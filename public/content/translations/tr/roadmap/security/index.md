@@ -53,15 +53,17 @@ Daha önceki iki araştırma fikri olan view-merge ve [gizli lider seçimi](/roa
 
 Ethereum, ağı güvende tutmak ve kullanıcı fonlarını korumak için [kriptografi](/glossary/#cryptography) kullanır. Sonunda, bu kriptografik yöntemlerden bazıları, belirli matematiksel problemleri klasik makinelerden katlanarak daha hızlı çözebilen **kuantum bilgisayarlara karşı savunmasız** hale gelecektir.
 
-**Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz.** Gerekli donanım henüz yeterli ölçekte mevcut değildir. Ancak son araştırmalar, aradaki farkın daha önce beklenenden daha hızlı kapandığını göstermektedir. Mart 2026'da Google Quantum AI, 256 bitlik eliptik eğri kriptografisini (Ethereum'un hesap imzaları için kullandığı tür) kırmanın, önceki tahminlerden yaklaşık 20 kat daha az olan kabaca 1.200 mantıksal kübit gerektirebileceğini tahmin eden bir makale yayınladı.
+**Bugün hiçbir kuantum bilgisayarı Ethereum'un kriptografisini kıramaz.** Gerekli donanım henüz geniş ölçekte mevcut değildir. Ancak son araştırmalar, aradaki farkın daha önce beklenenden daha hızlı kapandığını gösteriyor. Mart 2026'da Google Quantum AI, 256 bit eliptik eğri kriptografisini (Ethereum'un hesap imzaları için kullandığı tür) kırmanın kabaca 1.200 mantıksal kübit gerektirebileceğini ve bunun önceki tahminlerden yaklaşık 20 kat daha az olduğunu öngören bir makale yayınladı.
 
 Kriptografik geçişleri güvenli bir şekilde planlamak ve yürütmek yıllar alır, bu nedenle hazırlıklar donanım var olmadan çok önce, şimdi yapılmaktadır. Kuantum sonrası güncellemeler gerektirdiği belirlenen dört alan şunlardır: doğrulayıcı mutabakat imzaları (BLS), veri kullanılabilirliği için kullanılan taahhüt şemaları (KZG), hesap imzaları (ECDSA) ve [toplamalar](/glossary/#rollups) tarafından kullanılan sıfır bilgi ispatı (ZK-proof) sistemleri.
 
 Ethereum Vakfı, Ocak 2026'da özel bir **Kuantum Sonrası Güvenlik ekibi** kurdu ve çalışmaları [pq.ethereum.org](https://pq.ethereum.org) adresinden herkese açık olarak takip edilmektedir. Aktif çalışmalar arasında, daha büyük kuantum güvenli imzaları verimli bir şekilde bir araya getiren minimal bir zkVM (leanVM) ile eşleştirilmiş hash tabanlı doğrulayıcı imzaları (leanXMSS) ve 10'dan fazla istemci ekibiyle haftalık birlikte çalışabilirlik devnet'leri yer almaktadır.
 
-Geçiş stratejisinin önemli bir parçası, yerel [hesap soyutlama](/roadmap/account-abstraction/) getiren **EIP-8141**'dir. Bu, bireysel hesapların kendi imza doğrulamalarını seçmelerine olanak tanır, yani kullanıcılar protokol çapında tek bir geçişi beklemeden kuantum güvenli imzalara geçebilirler. EIP-8141, Hegotá güncellemesi için değerlendirilmektedir. Temel kuantum sonrası altyapı kilometre taşlarının yaklaşık 2029 yılına kadar tamamlanması hedeflenmektedir. Bunlar planlama hedefleridir ve değişebilir.
+[Frame İşlemleri (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), [Hegotá'ya dahil edilmek üzere planlanmıştır](https://eips.ethereum.org/EIPS/eip-8081). Bunlar, hesapların yerel [hesap soyutlama](/roadmap/account-abstraction/) aracılığıyla işlemleri nasıl doğrulayacaklarını seçmelerine olanak tanıyarak cüzdanlara kuantum güvenli imzaları benimsemeleri için bir yol sunacaktır. Bu sadece bir adımdır, ağ çapında bir geçiş değildir.
 
-<ExpandableCard title="Kuantum bilgisayarlar bugün ETH'mi çalabilir mi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+2 Aralık 2026'da Ethereum Vakfı, 2027'nin sonundan önce Ethereum'un kuantum sonrası güvenliğe ulaşmasına yardımcı olma [hedefini belirledi](https://x.com/ethereumfndn/status/2128199550837948711). Bu bir hedeftir, onaylanmış bir güncelleme tarihi değildir.
+
+<ExpandableCard title="Kuantum bilgisayarları bugün ETH'mi çalabilir mi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Hayır. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Bu sayfada açıklanan çalışmalar, henüz yıllar uzakta olan bir tehdit için erken hazırlıklardır. Kuantum sonrası cüzdanlar kullanıma sunulduğunda, cüzdan yazılımı geçiş sürecinde size rehberlik edecektir. Şimdilik yapmanız gereken hiçbir şey yok.
 
@@ -84,7 +86,7 @@ Karmaşıklık, hatalar ve güvenlik açıkları için fırsatlar yaratır. Yol 
 Devam edenler:
 
 - **Glamsterdam (2026 için hedefleniyor)**: Öne çıkan özellikler ePBS (EIP-7732) ve blok düzeyinde erişim listeleridir (EIP-7928), ayrıca gazın yeniden fiyatlandırılması da değerlendirilmektedir.
-- **Hegotá (2027 için hedefleniyor)**: FOCIL (EIP-7805), mutabakat katmanında öne çıkan özelliktir. Dahil edilmesi düşünülenler: EIP-8141 (yerel hesap soyutlama).
+- **Hegotá (2027 için hedefleniyor)**: FOCIL (EIP-7805), mutabakat katmanının öne çıkan özelliğidir. Ayrıca dahil edilmesi planlananlar: EIP-8141 (yerel hesap soyutlama).
 - **Devam eden**: [EVM'yi](/developers/docs/evm/) basitleştirme, istemci uygulamalarını uyumlu hale getirme ve kullanımdan kaldırılan özellikleri aşamalı olarak sonlandırma çabaları istemci ekipleri genelinde devam etmektedir. [Durumsuzluk](/roadmap/statelessness/) (katılımcıların zinciri tüm verilerini depolamadan doğrulamasına izin verme) üzerindeki çalışmalar, önceki [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerini alacak olan kuantum güvenli ikili hash ağaçları etrafında yeniden tasarlanmaktadır. Nihai yaklaşım henüz onaylanmamıştır.
 
 ## Mevcut ilerleme {#current-progress}
@@ -93,7 +95,7 @@ Devam edenler:
 
 - **Blok oluşturma ve sansür direnci**: ePBS ve blok düzeyinde erişim listeleri Glamsterdam devnet'lerinde çalışmaktadır. FOCIL, 2027 için hedeflenen Hegotá için planlanmaktadır.
 - **Kesinlik**: Minimmit ve daha geniş kapsamlı Lean Ethereum mutabakat çalışmaları, henüz bir çatallanma ataması olmaksızın aktif araştırmada kalmaya devam etmektedir.
-- **Kuantum direnci**: Haftalık kuantum sonrası birlikte çalışabilirlik devnet'leri çalışmaktadır ve temel altyapı kilometre taşları yaklaşık 2029'u hedeflemektedir.
+- **Kuantum direnci**: Kuantum sonrası doğrulayıcı imzaları ve mutabakat ispatları üzerindeki çalışmalar devam etmektedir. En son hedef için [kuantum sonrası yol haritasına](/roadmap/security/quantum-resistance/#migration-milestones) bakın.
 - **Basitleştirme**: Pectra ve Fusaka yayınlandı; Glamsterdam ve Hegotá bir sonraki temizlik turunu taşıyor.
 
 Bu çalışmaların hiçbir kısmı tamamlanmamıştır ve tüm zaman çizelgeleri değişebilecek tahminlerdir.

@@ -1,5 +1,5 @@
 ---
-title: Equívocos comuns sobre o Ethereum
+title: "Equívocos comuns sobre o Ethereum"
 description: Esclarecendo os mal-entendidos mais comuns sobre como o Ethereum funciona.
 lang: pt-br
 ---
@@ -29,8 +29,8 @@ Isso significa que:
 
 É por isso que proteger sua frase semente é fundamental. É a única maneira de acessar sua carteira. Se for perdida ou roubada, não há opção de recuperação.
 
-<DocLink href="/security/">
-  Segurança do Ethereum e prevenção de golpes
+<DocLink href="/security/ethereum/">
+  Como manter sua cripto segura
 </DocLink>
 
 ## Ainda posso minerar Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Dito isso, ninguém do Ethereum ou do ethereum.org jamais:
 
 Se você precisar de ajuda, as comunidades reais que podem ajudar estão listadas na [página de suporte](/community/support/). Estas são comunidades abertas e administradas por voluntários — não são canais de suporte oficiais.
 
-<DocLink href="/security/">
-  Segurança do Ethereum e prevenção de golpes
+<DocLink href="/security/scams/">
+  Como identificar golpes de cripto
 </DocLink>

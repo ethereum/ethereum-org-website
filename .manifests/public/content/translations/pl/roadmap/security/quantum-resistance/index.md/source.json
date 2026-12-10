@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/quantum-resistance/index.md",
-  "generatedAt": "2026-12-01T05:03:30.588Z",
-  "rootHash": "c01703791df9",
+  "generatedAt": "2026-12-10T11:47:29.017Z",
+  "rootHash": "37c3c7a5026a",
   "tree": {
-    "contentHash": "282925e2cf76",
-    "anchorHash": "b0b0a9567469",
+    "contentHash": "66dfdb0b4b39",
+    "anchorHash": "e85306f9bc17",
     "children": {
       "frontmatter:title": {
         "contentHash": "4382c08d5852",
@@ -32,7 +32,7 @@
         "anchorHash": "3de1580490d2"
       },
       "frontmatter:summaryPoints": {
-        "contentHash": "c065eac90d3d",
+        "contentHash": "49a1fa2ee13c",
         "anchorHash": "918e1f78a588",
         "children": {
           "0": {
@@ -40,7 +40,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "1": {
-            "contentHash": "5ccc08d3bd27",
+            "contentHash": "ccdc3c656237",
             "anchorHash": "e3b0c44298fc"
           },
           "2": {
@@ -148,7 +148,7 @@
         ]
       },
       "four-vulnerable-areas": {
-        "contentHash": "a0abc7153f5a",
+        "contentHash": "63d67f3ceb23",
         "anchorHash": "036135caa2a4",
         "labelHash": "8c33c8dd9068",
         "children": {
@@ -256,7 +256,7 @@
             ]
           },
           "eoa-signatures": {
-            "contentHash": "6f85f46d167c",
+            "contentHash": "154b20e078e5",
             "anchorHash": "b0b0bea23b1e",
             "labelHash": "d204dba9bcc2",
             "children": {
@@ -281,7 +281,7 @@
                 "anchorHash": "fc7323d31c9f"
               },
               "prose:4": {
-                "contentHash": "e3adf1ae5ead",
+                "contentHash": "d7c2680a7358",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -355,8 +355,8 @@
         ]
       },
       "ef-approach": {
-        "contentHash": "a791f931b413",
-        "anchorHash": "36c4b19aba0b",
+        "contentHash": "ca3db4021dab",
+        "anchorHash": "270363fa7b22",
         "labelHash": "a53d51e1cdc1",
         "children": {
           "_label": {
@@ -405,22 +405,42 @@
             ]
           },
           "migration-milestones": {
-            "contentHash": "962302b3b7d4",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "c1cd9fdba300",
+            "anchorHash": "27c92e0fb808",
             "labelHash": "542f13d3b4d9",
             "children": {
               "_label": {
                 "contentHash": "542f13d3b4d9",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "2cd0ee58c374",
+              "prose:2": {
+                "contentHash": "b344d80e24a3",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "2f97162e7174",
+                "anchorHash": "0da9960e70bd"
+              },
+              "prose:3": {
+                "contentHash": "4196e2d0d853",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "9c1d3c2a96dc",
+                "anchorHash": "6a6f8f4ff3a5"
+              },
+              "prose:4": {
+                "contentHash": "4f9d777ee525",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           }
         },
@@ -434,22 +454,32 @@
         ]
       },
       "what-users-need-to-do": {
-        "contentHash": "ed30261c160f",
-        "anchorHash": "4b9f7d802648",
+        "contentHash": "8be9c4a9b9a8",
+        "anchorHash": "c5d6990cf86b",
         "labelHash": "e1be533400fc",
         "children": {
           "_label": {
             "contentHash": "e1be533400fc",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:0": {
-            "contentHash": "3da138a603c0",
+          "prose:1": {
+            "contentHash": "7c0f365dec46",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "8b96489823aa",
+            "anchorHash": "d633316f659e"
+          },
+          "prose:2": {
+            "contentHash": "27ce651deb72",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:0"
+          "prose:1",
+          "link:0",
+          "prose:2"
         ]
       },
       "faq": {
@@ -818,5 +848,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
 }

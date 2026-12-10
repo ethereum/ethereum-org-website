@@ -59,7 +59,9 @@ Les transitions cryptographiques prennent des années à être planifiées et ex
 
 La Fondation Ethereum a formé une **équipe dédiée à la sécurité post-quantique** en janvier 2026, et ses travaux sont suivis publiquement sur [pq.ethereum.org](https://pq.ethereum.org). Les travaux actifs incluent des signatures de validateur basées sur le hash (leanXMSS) associées à une zkVM minimale (leanVM) qui agrège efficacement les signatures plus volumineuses résistantes aux ordinateurs quantiques, ainsi que des devnets d'interopérabilité hebdomadaires avec plus de 10 équipes clientes.
 
-Un élément clé de la stratégie de transition est l'**EIP-8141**, qui introduit l'[abstraction de compte](/roadmap/account-abstraction/) native. Cela permet aux comptes individuels de choisir leur propre vérification de signature, ce qui signifie que les utilisateurs pourraient passer à des signatures résistantes aux ordinateurs quantiques sans attendre une migration unique à l'échelle du protocole. L'EIP-8141 est envisagée pour la mise à jour Hegotá. Les étapes clés de l'infrastructure post-quantique visent un achèvement vers 2029. Il s'agit d'objectifs de planification qui peuvent évoluer.
+[Les transactions Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sont [prévues pour être incluses dans Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elles permettraient aux comptes de choisir comment vérifier les transactions grâce à l'[abstraction de compte](/roadmap/account-abstraction/) native, offrant aux portefeuilles un moyen d'adopter des signatures post-quantiques. Il s'agit d'une étape, et non d'une migration à l'échelle du réseau.
+
+Le 2 décembre 2026, la Fondation Ethereum a [défini son objectif](https://x.com/ethereumfndn/status/2128199550837948711) d'aider Ethereum à atteindre la sécurité post-quantique avant la fin de 2027. Il s'agit d'un objectif, et non d'une date de mise à jour confirmée.
 
 <ExpandableCard title="Les ordinateurs quantiques peuvent-ils voler mes ETH aujourd'hui ?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ Livré jusqu'à présent :
 En cours :
 
 - **Glamsterdam (prévue pour 2026)** : Les têtes d'affiche sont l'ePBS (EIP-7732) et les listes d'accès au niveau du bloc (EIP-7928), une réévaluation du prix du gaz étant également envisagée.
-- **Hegotá (prévue pour 2027)** : FOCIL (EIP-7805) est la tête d'affiche de la couche de consensus. Envisagée pour inclusion : l'EIP-8141 (abstraction de compte native).
+- **Hegotá (prévue pour 2027)** : FOCIL (EIP-7805) est la nouveauté phare de la couche de consensus. Également prévue pour inclusion : l'EIP-8141 (abstraction de compte native).
 - **En cours** : Les efforts pour simplifier l'[EVM](/developers/docs/evm/), harmoniser les implémentations des clients et supprimer progressivement les fonctionnalités obsolètes se poursuivent au sein des équipes clientes. Les travaux sur l'[absence d'état](/roadmap/statelessness/) (permettant aux participants de vérifier la chaîne sans stocker toutes ses données) sont en cours de refonte autour d'arbres de hash binaires résistants aux ordinateurs quantiques, qui remplaceraient la conception antérieure de l'[arbre de Verkle](/roadmap/verkle-trees/). L'approche finale reste à confirmer.
 
 ## Progrès actuels {#current-progress}
@@ -93,7 +95,7 @@ En cours :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc fonctionnent sur les devnets de Glamsterdam. FOCIL est prévue pour Hegotá, ciblée pour 2027.
 - **Finalité** : Minimmit et les travaux plus larges sur le consensus Lean Ethereum restent en recherche active sans affectation de fork pour le moment.
-- **Résistance quantique** : Des devnets d'interopérabilité post-quantique hebdomadaires sont en cours d'exécution, et les étapes clés de l'infrastructure de base visent approximativement 2029.
+- **Résistance quantique** : Les travaux sur les signatures de validateur et les preuves de consensus post-quantiques se poursuivent. Consultez la [feuille de route post-quantique](/roadmap/security/quantum-resistance/#migration-milestones) pour connaître le dernier objectif en date.
 - **Simplification** : Pectra et Fusaka ont été déployées ; Glamsterdam et Hegotá apportent la prochaine série de nettoyages.
 
 Aucune partie de ce travail n'est terminée, et tous les délais sont des estimations qui peuvent évoluer.

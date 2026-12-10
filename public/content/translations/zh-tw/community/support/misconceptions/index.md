@@ -1,6 +1,6 @@
 ---
-title: 關於以太坊的常見誤解
-description: 釐清關於以太坊運作方式最常見的誤解。
+title: "關於以太坊的常見誤解"
+description: "釐清關於以太坊運作方式最常見的誤解。"
 lang: zh-tw
 ---
 
@@ -22,15 +22,15 @@ lang: zh-tw
 
 這意味著：
 
-- **沒有人可以恢復**你發送到錯誤地址的資金
-- **沒有人可以撤銷**已確認的交易
-- **沒有人可以凍結**你的錢包或阻止你的交易
+- <strong>沒有人可以恢復</strong>你發送到錯誤地址的資金
+- <strong>沒有人可以撤銷</strong>已確認的交易
+- <strong>沒有人可以凍結</strong>你的錢包或阻止你的交易
 - 如果你遺失了助記詞，**沒有人可以重設你的密碼**
 
 這就是為什麼保護你的助記詞至關重要。這是存取你錢包的唯一方式。如果它遺失或被盜，將沒有任何恢復選項。
 
-<DocLink href="/security/">
-  以太坊安全與防騙
+<DocLink href="/security/ethereum/">
+  如何保護您的加密貨幣安全
 </DocLink>
 
 ## 我還可以挖以太坊嗎？ {#no-mining}
@@ -66,6 +66,6 @@ lang: zh-tw
 
 如果你需要幫助，能夠提供協助的真實社群已列在[支援頁面](/community/support/)上。這些是由志工營運的開放社群——而非官方支援管道。
 
-<DocLink href="/security/">
-  以太坊安全與防騙
+<DocLink href="/security/scams/">
+  如何識別加密貨幣詐騙
 </DocLink>

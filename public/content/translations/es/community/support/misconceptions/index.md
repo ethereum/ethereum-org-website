@@ -1,6 +1,6 @@
 ---
-title: Conceptos erróneos comunes sobre Ethereum
-description: Aclarando los malentendidos más comunes sobre cómo funciona Ethereum.
+title: "Conceptos erróneos comunes sobre Ethereum"
+description: "Aclarando los malentendidos más comunes sobre cómo funciona Ethereum."
 lang: es
 ---
 
@@ -29,8 +29,8 @@ Esto significa que:
 
 Por eso es fundamental proteger tu frase semilla. Es la única forma de acceder a tu billetera. Si se pierde o es robada, no hay opción de recuperación.
 
-<DocLink href="/security/">
-  Seguridad en Ethereum y prevención de estafas
+<DocLink href="/security/ethereum/">
+  Cómo mantener tus cripto seguras
 </DocLink>
 
 ## ¿Todavía puedo minar Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Dicho esto, nadie de Ethereum ni de ethereum.org:
 
 Si necesitas ayuda, las comunidades reales que pueden asistirte están listadas en la [página de soporte](/community/support/). Estas son comunidades abiertas y administradas por voluntarios, no canales de soporte oficiales.
 
-<DocLink href="/security/">
-  Seguridad en Ethereum y prevención de estafas
+<DocLink href="/security/scams/">
+  Cómo detectar estafas cripto
 </DocLink>

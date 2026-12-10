@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-01T04:20:05.574Z",
-  "rootHash": "8ca6eccf2b93",
+  "generatedAt": "2026-12-10T11:42:03.822Z",
+  "rootHash": "fc116525ded9",
   "tree": {
-    "contentHash": "610a34c520a7",
-    "anchorHash": "782baa9b46a8",
+    "contentHash": "9e9e0b7e8d1c",
+    "anchorHash": "41577276f7f7",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -157,6 +157,10 @@
       },
       "breadcrumb-security-challenges-overview": {
         "contentHash": "2e66138faef2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-security-ethereum": {
+        "contentHash": "c1bec3464345",
         "anchorHash": "e3b0c44298fc"
       },
       "breadcrumb-what-is-ether": {
@@ -2329,6 +2333,7 @@
       "breadcrumb-resources",
       "breadcrumb-rwa",
       "breadcrumb-security-challenges-overview",
+      "breadcrumb-security-ethereum",
       "breadcrumb-what-is-ether",
       "breadcrumb-what-is-layer-2",
       "bridges",
@@ -2829,5 +2834,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
 }

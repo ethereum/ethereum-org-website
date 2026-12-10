@@ -29,8 +29,8 @@ Ini berarti:
 
 Inilah sebabnya mengapa melindungi frasa benih Anda sangat penting. Ini adalah satu-satunya cara untuk mengakses dompet Anda. Jika hilang atau dicuri, tidak ada opsi pemulihan.
 
-<DocLink href="/security/">
-  Keamanan Ethereum dan pencegahan penipuan
+<DocLink href="/security/ethereum/">
+  Cara menjaga keamanan kripto Anda
 </DocLink>
 
 ## Bisakah saya masih menambang Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Meskipun demikian, tidak seorang pun dari Ethereum atau ethereum.org yang akan p
 
 Jika Anda membutuhkan bantuan, komunitas nyata yang dapat membantu tercantum di [halaman dukungan](/community/support/). Ini adalah komunitas terbuka yang dijalankan oleh sukarelawan—bukan saluran dukungan resmi.
 
-<DocLink href="/security/">
-  Keamanan Ethereum dan pencegahan penipuan
+<DocLink href="/security/scams/">
+  Cara mengenali penipuan kripto
 </DocLink>

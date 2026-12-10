@@ -59,9 +59,11 @@ Las transiciones criptográficas tardan años en planificarse y ejecutarse de fo
 
 La Fundación Ethereum formó un **equipo de Seguridad Poscuántica** dedicado en enero de 2026, y su trabajo se rastrea públicamente en [pq.ethereum.org](https://pq.ethereum.org). El trabajo activo incluye firmas de validadores basadas en hash (leanXMSS) combinadas con una zkVM mínima (leanVM) que agrega las firmas más grandes seguras contra la computación cuántica de manera eficiente, y devnets de interoperabilidad semanales con más de 10 equipos de clientes.
 
-Una parte clave de la estrategia de transición es **EIP-8141**, que introduce la [abstracción de cuentas](/roadmap/account-abstraction/) nativa. Esto permite a las cuentas individuales elegir su propia verificación de firma, lo que significa que los usuarios podrían cambiar a firmas seguras contra la computación cuántica sin esperar una única migración en todo el protocolo. EIP-8141 se está considerando para la actualización Hegotá. Los hitos de la infraestructura poscuántica central apuntan a completarse aproximadamente para 2029. Estos son objetivos de planificación y pueden cambiar.
+Las [transacciones de marco (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) están [programadas para su inclusión en Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permitirían a las cuentas elegir cómo verificar las transacciones a través de la [abstracción de cuentas](/roadmap/account-abstraction/) nativa, dando a las billeteras un camino para adoptar firmas seguras contra ataques cuánticos. Ese es un paso, no una migración de toda la red.
 
-<ExpandableCard title="¿Pueden las computadoras cuánticas robar mi ETH hoy?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+El 2 de diciembre de 2026, la Fundación Ethereum [estableció su objetivo](https://x.com/ethereumfndn/status/2128199550837948711) de ayudar a Ethereum a alcanzar la seguridad poscuántica antes de finales de 2027. Este es un objetivo, no una fecha de actualización confirmada.
+
+<ExpandableCard title="¿Pueden las computadoras cuánticas robar mis ETH hoy?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 No. Ninguna computadora cuántica actual puede romper la criptografía de Ethereum. El trabajo descrito en esta página es una preparación temprana para una amenaza que aún está a años de distancia. Cuando las billeteras poscuánticas estén disponibles, el software de la billetera lo guiará a través de la migración. Por ahora, no hay nada que deba hacer.
 
@@ -84,7 +86,7 @@ Implementado hasta ahora:
 En progreso:
 
 - **Glamsterdam (prevista para 2026)**: Las características principales son ePBS (EIP-7732) y las listas de acceso a nivel de bloque (EIP-7928), y también se está considerando el reajuste de precios del gas.
-- **Hegotá (prevista para 2027)**: FOCIL (EIP-7805) es la característica principal de la capa de consenso. Se está considerando para su inclusión: EIP-8141 (abstracción de cuentas nativa).
+- **Hegotá (prevista para 2027)**: FOCIL (EIP-7805) es la característica principal de la capa de consenso. También programada para su inclusión: EIP-8141 (abstracción de cuentas nativa).
 - **En curso**: Los esfuerzos para simplificar la [EVM](/developers/docs/evm/), armonizar las implementaciones de clientes y eliminar gradualmente las características obsoletas continúan en todos los equipos de clientes. El trabajo sobre la [ausencia de estado](/roadmap/statelessness/) (que permite a los participantes verificar la cadena sin almacenar todos sus datos) se está rediseñando en torno a árboles hash binarios seguros contra la computación cuántica, que reemplazarían el diseño anterior del [árbol Verkle](/roadmap/verkle-trees/). El enfoque final aún no se ha confirmado.
 
 ## Progreso actual {#current-progress}
@@ -93,7 +95,7 @@ A mediados de 2026:
 
 - **Construcción de bloques y resistencia a la censura**: ePBS y las listas de acceso a nivel de bloque se están ejecutando en las devnets de Glamsterdam. FOCIL está planeado para Hegotá, previsto para 2027.
 - **Finalidad**: Minimmit y el trabajo más amplio de consenso de Lean Ethereum siguen en investigación activa sin asignación de bifurcación todavía.
-- **Resistencia cuántica**: Se están ejecutando devnets de interoperabilidad poscuántica semanales, y los hitos de la infraestructura central apuntan aproximadamente a 2029.
+- **Resistencia cuántica**: Continúa el trabajo en las firmas poscuánticas de validadores y las pruebas de consenso. Consulte la [hoja de ruta poscuántica](/roadmap/security/quantum-resistance/#migration-milestones) para conocer el objetivo más reciente.
 - **Simplificación**: Pectra y Fusaka se lanzaron; Glamsterdam y Hegotá llevan la siguiente ronda de limpiezas.
 
 Ninguna parte de este trabajo está terminada, y todos los plazos son estimaciones que pueden cambiar.

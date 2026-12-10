@@ -1,6 +1,6 @@
 ---
-title: Časté mylné představy o Ethereu
-description: Objasnění nejčastějších nedorozumění o tom, jak Ethereum funguje.
+title: "Časté mylné představy o Ethereu"
+description: "Objasnění nejčastějších nedorozumění o tom, jak Ethereum funguje."
 lang: cs
 ---
 
@@ -29,8 +29,8 @@ To znamená:
 
 Proto je ochrana vaší seed fráze kriticky důležitá. Je to jediný způsob, jak získat přístup k vaší peněžence. Pokud je ztracena nebo ukradena, neexistuje žádná možnost obnovy.
 
-<DocLink href="/security/">
-  Bezpečnost Etherea a prevence podvodů
+<DocLink href="/security/ethereum/">
+  Jak udržet své krypto v bezpečí
 </DocLink>
 
 ## Mohu stále těžit Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Přesto vás nikdo z Etherea ani z ethereum.org nikdy nebude:
 
 Pokud potřebujete pomoc, skutečné komunity, které vám mohou pomoci, jsou uvedeny na [stránce podpory](/community/support/). Jedná se o otevřené komunity vedené dobrovolníky – nikoli o oficiální kanály podpory.
 
-<DocLink href="/security/">
-  Bezpečnost Etherea a prevence podvodů
+<DocLink href="/security/scams/">
+  Jak rozpoznat krypto podvody
 </DocLink>

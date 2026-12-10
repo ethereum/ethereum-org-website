@@ -1,0 +1,689 @@
+{
+  "version": 2,
+  "sourceFile": "src/intl/en/page-security-ethereum.json",
+  "generatedAt": "2026-12-10T11:35:23.187Z",
+  "rootHash": "ab522d12f12b",
+  "tree": {
+    "contentHash": "9a1daf634e95",
+    "anchorHash": "b62ce1e55d91",
+    "children": {
+      "page-security-ethereum-meta-title": {
+        "contentHash": "c9aff0987a7b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-meta-description": {
+        "contentHash": "0dc8b99a00d0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-title": {
+        "contentHash": "c1c7da311275",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-hero-description": {
+        "contentHash": "ca2a10ab82b9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-hero-cta": {
+        "contentHash": "d98fb5c0b118",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-summary-title": {
+        "contentHash": "8e76a94ac832",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-summary-item-1": {
+        "contentHash": "ceec90fd0488",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "39f4329d98e3",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-summary-item-2": {
+        "contentHash": "8fae93815e7e",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "dab485b41795",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-summary-item-3": {
+        "contentHash": "28f0ff421760",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "9be70394e999",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-summary-item-4": {
+        "contentHash": "b783099a5b12",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "0cf4d7c726eb",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-intro-1": {
+        "contentHash": "8f6979c9baf9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-intro-2": {
+        "contentHash": "fc7f01710382",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-title": {
+        "contentHash": "43ff3d2084d6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-description": {
+        "contentHash": "9b7402392bfc",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "fb19ef0841b6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-phrase-never-share-title": {
+        "contentHash": "c7885f6e670d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-never-share-description": {
+        "contentHash": "2b53bd72a869",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-offline-title": {
+        "contentHash": "a4731aeef61d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-offline-description": {
+        "contentHash": "a1e0574d4815",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-store-title": {
+        "contentHash": "7366a73c1779",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-store-description": {
+        "contentHash": "82624b3d3326",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-restore-title": {
+        "contentHash": "24ba8be6140f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-restore-description": {
+        "contentHash": "cd53d0581d56",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-test-title": {
+        "contentHash": "d70d92b8e3c9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-test-description": {
+        "contentHash": "0650f3cfb363",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-plan-title": {
+        "contentHash": "66572c6ee0f4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-phrase-plan-description": {
+        "contentHash": "e7006b997243",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-hardware-title": {
+        "contentHash": "ead04c4270e4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-hardware-description-1": {
+        "contentHash": "5e073a7516bd",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "9db70249e569",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-description-2": {
+        "contentHash": "9cb270105cf4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-hardware-criteria-1": {
+        "contentHash": "57697e1d2370",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "39cf902ccf54",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-criteria-2": {
+        "contentHash": "b7444ec86bea",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "0b6399a47d01",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-criteria-3": {
+        "contentHash": "7d39b2a042f5",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e13891e1c3b5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-criteria-4": {
+        "contentHash": "f8d1408325af",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b41d820c1409",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-picks": {
+        "contentHash": "08065f48fa22",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "df292fb9aedc",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-hardware-compare": {
+        "contentHash": "f553bc28bd6d",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "1fb7853db75f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-beyond-title": {
+        "contentHash": "6332b7427ef8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-description": {
+        "contentHash": "f72681670c5f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-multisig-title": {
+        "contentHash": "ade75c03211d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-multisig-description": {
+        "contentHash": "1a61322d661a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-smart-accounts-title": {
+        "contentHash": "13d7887a935f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-smart-accounts-description": {
+        "contentHash": "c8b3484d6fb7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-passkeys-title": {
+        "contentHash": "aa736edb88b8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-passkeys-description": {
+        "contentHash": "2eb71969cd07",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-beyond-cta": {
+        "contentHash": "b0ce69904ec0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-title": {
+        "contentHash": "2492c75add4a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-description": {
+        "contentHash": "3f5cd0a0a83b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "2cedbbe6b3a9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-sign-address-title": {
+        "contentHash": "73d90f5c979e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-address-description": {
+        "contentHash": "413ee7d28792",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-test-title": {
+        "contentHash": "91cf486d1c22",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-test-description": {
+        "contentHash": "eced4b431561",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-preview-title": {
+        "contentHash": "c79c8bdd46cd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-preview-description": {
+        "contentHash": "9116fa60dc5f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-messages-title": {
+        "contentHash": "789c67543e64",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-messages-description": {
+        "contentHash": "f848516d5712",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-device-title": {
+        "contentHash": "68dfcdb88a23",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-device-description": {
+        "contentHash": "a62995ff9fb9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-slow-title": {
+        "contentHash": "a904382fc7ae",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-slow-description": {
+        "contentHash": "337af6b023b2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-case-title": {
+        "contentHash": "2240bbbc5cb0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-sign-case-description": {
+        "contentHash": "d4e822ce0407",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b59be04f89f6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-title": {
+        "contentHash": "a569dfd1da67",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-approvals-description": {
+        "contentHash": "a3926a84938c",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "9159c31dfd51",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-list-1": {
+        "contentHash": "2b5d58318fb0",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e1e757aaf922",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-list-2": {
+        "contentHash": "0c1fca895c47",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "a8df862206f1",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-list-3": {
+        "contentHash": "0975966cdd90",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8c04d8873b11",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-list-4": {
+        "contentHash": "8fdece47796b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "889969e9149c",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-tools": {
+        "contentHash": "2169c495fb9b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "91bf710bbe36",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-approvals-cta": {
+        "contentHash": "5c616b9abf4f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-website-title": {
+        "contentHash": "94733ddbf88c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-website-description": {
+        "contentHash": "06756637b619",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-website-list-1": {
+        "contentHash": "42b1abe246b2",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b78924442bef",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-website-list-2": {
+        "contentHash": "3cd9ed6f2218",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "0da3ae8b6d4d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-website-list-3": {
+        "contentHash": "4e4c4b7fdb49",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "1e87284cc5d5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-website-webcat": {
+        "contentHash": "a0464ddd45cc",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "711d9ba001b2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-networks-title": {
+        "contentHash": "4fe6ca1b4ee1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-l2-title": {
+        "contentHash": "0524acd8a386",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-l2-description": {
+        "contentHash": "2795afb27671",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-l2-cta": {
+        "contentHash": "f5957bce94ad",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-bridges-title": {
+        "contentHash": "d982f029f5c8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-bridges-description": {
+        "contentHash": "ccbf1199109f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-bridges-cta": {
+        "contentHash": "0d851e18442a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-staking-title": {
+        "contentHash": "5190ff487713",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-staking-description": {
+        "contentHash": "ded3bc8a283a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-networks-staking-cta": {
+        "contentHash": "69d6e676fc84",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-privacy-title": {
+        "contentHash": "7cae407329b5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-privacy-description-1": {
+        "contentHash": "dd01c93d0a45",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-privacy-description-2": {
+        "contentHash": "e56516cd39eb",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-privacy-cta": {
+        "contentHash": "a9c6a4d29040",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-next-title": {
+        "contentHash": "8b498051661a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-next-description-1": {
+        "contentHash": "5f6bcec01853",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-next-description-2": {
+        "contentHash": "80a8bc461dae",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "29fe558f0ef2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-further-reading-title": {
+        "contentHash": "4082f515b2f4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-reference-use-wallet": {
+        "contentHash": "a354b82790b9",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "d447fb876db6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-reference-revoke": {
+        "contentHash": "7c45ab96f857",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "948ff8ff3d6b",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-reference-scam-tokens": {
+        "contentHash": "83111f05781d",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "a97849cd4499",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-reference-physical-attacks": {
+        "contentHash": "1639f902071f",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "bceee063ec16",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-ethereum-pathway-why-title": {
+        "contentHash": "b22857effaa4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-pathway-why-description": {
+        "contentHash": "ef27a4f83fad",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-pathway-scams-title": {
+        "contentHash": "16877fe403f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-ethereum-pathway-scams-description": {
+        "contentHash": "eb6e68dc26ef",
+        "anchorHash": "e3b0c44298fc"
+      }
+    },
+    "childrenOrder": [
+      "page-security-ethereum-meta-title",
+      "page-security-ethereum-meta-description",
+      "page-security-ethereum-title",
+      "page-security-ethereum-hero-description",
+      "page-security-ethereum-hero-cta",
+      "page-security-ethereum-summary-title",
+      "page-security-ethereum-summary-item-1",
+      "page-security-ethereum-summary-item-2",
+      "page-security-ethereum-summary-item-3",
+      "page-security-ethereum-summary-item-4",
+      "page-security-ethereum-intro-1",
+      "page-security-ethereum-intro-2",
+      "page-security-ethereum-phrase-title",
+      "page-security-ethereum-phrase-description",
+      "page-security-ethereum-phrase-never-share-title",
+      "page-security-ethereum-phrase-never-share-description",
+      "page-security-ethereum-phrase-offline-title",
+      "page-security-ethereum-phrase-offline-description",
+      "page-security-ethereum-phrase-store-title",
+      "page-security-ethereum-phrase-store-description",
+      "page-security-ethereum-phrase-restore-title",
+      "page-security-ethereum-phrase-restore-description",
+      "page-security-ethereum-phrase-test-title",
+      "page-security-ethereum-phrase-test-description",
+      "page-security-ethereum-phrase-plan-title",
+      "page-security-ethereum-phrase-plan-description",
+      "page-security-ethereum-hardware-title",
+      "page-security-ethereum-hardware-description-1",
+      "page-security-ethereum-hardware-description-2",
+      "page-security-ethereum-hardware-criteria-1",
+      "page-security-ethereum-hardware-criteria-2",
+      "page-security-ethereum-hardware-criteria-3",
+      "page-security-ethereum-hardware-criteria-4",
+      "page-security-ethereum-hardware-picks",
+      "page-security-ethereum-hardware-compare",
+      "page-security-ethereum-beyond-title",
+      "page-security-ethereum-beyond-description",
+      "page-security-ethereum-beyond-multisig-title",
+      "page-security-ethereum-beyond-multisig-description",
+      "page-security-ethereum-beyond-smart-accounts-title",
+      "page-security-ethereum-beyond-smart-accounts-description",
+      "page-security-ethereum-beyond-passkeys-title",
+      "page-security-ethereum-beyond-passkeys-description",
+      "page-security-ethereum-beyond-cta",
+      "page-security-ethereum-sign-title",
+      "page-security-ethereum-sign-description",
+      "page-security-ethereum-sign-address-title",
+      "page-security-ethereum-sign-address-description",
+      "page-security-ethereum-sign-test-title",
+      "page-security-ethereum-sign-test-description",
+      "page-security-ethereum-sign-preview-title",
+      "page-security-ethereum-sign-preview-description",
+      "page-security-ethereum-sign-messages-title",
+      "page-security-ethereum-sign-messages-description",
+      "page-security-ethereum-sign-device-title",
+      "page-security-ethereum-sign-device-description",
+      "page-security-ethereum-sign-slow-title",
+      "page-security-ethereum-sign-slow-description",
+      "page-security-ethereum-sign-case-title",
+      "page-security-ethereum-sign-case-description",
+      "page-security-ethereum-approvals-title",
+      "page-security-ethereum-approvals-description",
+      "page-security-ethereum-approvals-list-1",
+      "page-security-ethereum-approvals-list-2",
+      "page-security-ethereum-approvals-list-3",
+      "page-security-ethereum-approvals-list-4",
+      "page-security-ethereum-approvals-tools",
+      "page-security-ethereum-approvals-cta",
+      "page-security-ethereum-website-title",
+      "page-security-ethereum-website-description",
+      "page-security-ethereum-website-list-1",
+      "page-security-ethereum-website-list-2",
+      "page-security-ethereum-website-list-3",
+      "page-security-ethereum-website-webcat",
+      "page-security-ethereum-networks-title",
+      "page-security-ethereum-networks-l2-title",
+      "page-security-ethereum-networks-l2-description",
+      "page-security-ethereum-networks-l2-cta",
+      "page-security-ethereum-networks-bridges-title",
+      "page-security-ethereum-networks-bridges-description",
+      "page-security-ethereum-networks-bridges-cta",
+      "page-security-ethereum-networks-staking-title",
+      "page-security-ethereum-networks-staking-description",
+      "page-security-ethereum-networks-staking-cta",
+      "page-security-ethereum-privacy-title",
+      "page-security-ethereum-privacy-description-1",
+      "page-security-ethereum-privacy-description-2",
+      "page-security-ethereum-privacy-cta",
+      "page-security-ethereum-next-title",
+      "page-security-ethereum-next-description-1",
+      "page-security-ethereum-next-description-2",
+      "page-security-ethereum-further-reading-title",
+      "page-security-ethereum-reference-use-wallet",
+      "page-security-ethereum-reference-revoke",
+      "page-security-ethereum-reference-scam-tokens",
+      "page-security-ethereum-reference-physical-attacks",
+      "page-security-ethereum-pathway-why-title",
+      "page-security-ethereum-pathway-why-description",
+      "page-security-ethereum-pathway-scams-title",
+      "page-security-ethereum-pathway-scams-description"
+    ]
+  },
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+}
