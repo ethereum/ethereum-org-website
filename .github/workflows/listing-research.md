@@ -21,7 +21,7 @@ on:
     - uses: actions/checkout@v6
       with:
         sparse-checkout: |
-          .github/scripts/listing-research.mjs
+          .github/scripts
           .github/CODEOWNERS
         sparse-checkout-cone-mode: false
         persist-credentials: false
@@ -148,7 +148,7 @@ safe-outputs:
           with:
             ref: ${{ github.sha }}
             sparse-checkout: |
-              .github/scripts/listing-research.mjs
+              .github/scripts
             sparse-checkout-cone-mode: false
             persist-credentials: false
         - name: Mint app token

@@ -369,7 +369,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                   </CardContent>
                 </Card>
 
-                <Card variant="nested" href="/security/">
+                <Card variant="nested" href="/security/ethereum/">
                   <CardContent>
                     <CardTitle>
                       {t("page-get-eth-wallet-instructions")}

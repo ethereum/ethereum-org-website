@@ -8,6 +8,7 @@
   "account-wallet-statement": "ethereum.org'a giriş yapın. Bu imza hiçbir ücrete tabi değildir ve fonları taşıyamaz.",
   "account-wallet-taken": "Bu cüzdan zaten başka bir hesap tarafından kullanılıyor.",
   "account-error": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+  "account-error-busy": "Şu anda çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin.",
   "account-passkey-default-name": "Geçiş anahtarı",
   "account-methods-title": "Giriş yapma yolları",
   "account-methods-hint": "Yedek olarak ikinci bir geçiş anahtarı veya bir cüzdan ekleyin, böylece bir cihazı kaybetmek hesabınızı kaybetmenize neden olmaz.",

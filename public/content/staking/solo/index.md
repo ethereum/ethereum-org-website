@@ -60,7 +60,7 @@ Since the Fusaka upgrade introduced PeerDAS, a staking node only needs to store 
 <ExpandableCard title="Secure key management" eventCategory="SoloStaking" eventName="clicked secure key management">
 Just like how private keys secure your Ethereum address, you will need to generate keys specifically for your validator. You must understand how to keep any seed phrases or private keys safe and secure.{' '}
 
-[Ethereum security and scam prevention](/security/)
+[Ethereum security and scam prevention](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Maintenance" eventCategory="SoloStaking" eventName="clicked maintenance">

@@ -9,12 +9,12 @@ template: roadmap
 
 <Alert variant="update">
 <AlertContent>
-<AlertTitle size="lg">Your ETH is safe today. You don't need to do anything.</AlertTitle>
+<AlertTitle size="lg">Your ETH is safe today. Most holders don't need to do anything yet.</AlertTitle>
 <AlertDescription>
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/2128199550837948711) to have the network ready for quantum-resistant security by the end of 2027. Wallets, apps and users will move to the new methods after that.
+As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
 
 </AlertDescription>
 </AlertContent>
@@ -24,7 +24,7 @@ The Ethereum Foundation [aims](https://x.com/ethereumfndn/status/212819955083794
 
 Ethereum uses cryptography to prove who owns what. When you send a transaction, your wallet signs it with a secret key. Anyone can check the signature, but only the owner of the key can create it. [Validators](/glossary/#validator), the computers that secure Ethereum, sign their votes on new blocks in the same way.
 
-A powerful enough quantum computer could work out a secret key from public information and forge these signatures. Today's quantum computers are far too small and make too many errors to do this. No one knows when a capable machine will exist, but [research estimates](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) of the size it would need keep getting smaller.
+A powerful enough quantum computer could work out a secret key from public information and forge these signatures. Today's quantum computers are far too small and make too many errors to do this. No one knows when a capable machine will exist, but [research estimates of the machine needed to break today's signatures](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) keep getting smaller.
 
 Upgrading early is like changing the locks before anyone has a key that fits. It gives Ethereum time to design, test and roll out new security methods carefully, instead of rushing a change under pressure.
 
@@ -48,25 +48,32 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
+As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) sets out these steps:
+
 - **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
-- **Next**: Upgrades add the new methods gradually. The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá](/roadmap/hegota/) upgrade.
-- **By the end of 2027**: The Ethereum Foundation's goal is for the network to be ready. That means validators use quantum-resistant signatures, and every account has a way to switch. The target is ambitious and may change.
+- **January 2027**: A planned review of this timeline.
+- **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
+- **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
+
+None of these upgrades has a confirmed date yet. Check the roadmap for the latest.
 
 ## Do I need to do anything? {#what-users-need-to-do}
 
-**No general wallet migration is needed today.** Keep using your wallet as usual and follow security advice from trusted sources. When the new methods are ready, wallet providers are expected to explain how to switch.
+**Most holders don't need to do anything today.** Keep using your wallet as usual. When the new methods are ready, wallet providers are expected to explain how to switch.
 
-**Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam.
+If you hold a significant amount of ETH, or hold keys for others, check the latest guidance below before changing your setup. Be careful with anything sold as making your account quantum-safe now.
 
-<Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research. Developers, stakers and infrastructure teams can follow the technical work there." ctaLabel="Visit pq.ethereum.org" href="https://pq.ethereum.org" />
+**Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam. Ignore anyone asking you to "migrate" or "register" your wallet keys, or to send your ETH somewhere to upgrade it.
+
+<Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research, with guides for holders, developers, stakers and infrastructure teams." ctaLabel="See what it means for you" href="https://pq.ethereum.org/for-you/" />
 
 ## Common misconceptions {#misconceptions}
 
 - **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
 - **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
-- **"Ethereum will be fully quantum-resistant at the end of 2027."** 2027 is the goal for network readiness. Wallets, apps and users will switch after that.
-- **"I need to buy a quantum-safe wallet or token."** There is nothing to buy or move today.
+- **"Ethereum will be fully quantum-resistant in the first half of 2027."** That is the current target for the network upgrades, not a fixed date. Wallets, apps and users will switch after that.
+- **"I need to buy a quantum-safe wallet or token."** There is nothing you need to buy. Be wary of anyone selling one.
 - **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
 
 ## Frequently asked questions {#faq}
@@ -79,13 +86,19 @@ This is still an open question. Some accounts have not been used for years. Thei
 
 <ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available, but you don't need to do anything now.
+Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available.
 
 </ExpandableCard>
 
 <ExpandableCard title="How will I know when to switch?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
 
-Your wallet provider is expected to tell you once the new methods are available. You can also follow progress on [pq.ethereum.org](https://pq.ethereum.org). Be wary of unexpected messages that urge you to act quickly.
+Your wallet provider is expected to tell you once the new methods are available. You can also [follow progress and the latest guidance on pq.ethereum.org](https://pq.ethereum.org/for-you/). Be wary of unexpected messages that urge you to act quickly.
+
+</ExpandableCard>
+
+<ExpandableCard title="Does EIP-7702 make my account quantum-safe?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked does EIP-7702 make my account quantum-safe?">
+
+Not on its own. An EIP-7702 delegation adds smart contract code to your account, but your original key still controls it. A quantum-safe account needs a new signature type and a way to retire the old key.
 
 </ExpandableCard>
 

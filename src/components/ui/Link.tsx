@@ -192,20 +192,29 @@ export const BaseLink = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 BaseLink.displayName = "BaseLink"
 
 export const LinkWithArrow = forwardRef<HTMLAnchorElement, LinkProps>(
-  ({ children, className, ...props }: LinkProps, ref) => (
-    <BaseLink
-      className={cn(
-        "group block w-fit no-underline visited:text-primary-visited",
-        className
-      )}
-      ref={ref}
-      {...props}
-    >
-      <span className="group-hover:underline">{children}</span>
-      &nbsp;
-      <ArrowNext className="mb-1 inline size-[1em]" />
-    </BaseLink>
-  )
+  ({ children, className, ...props }: LinkProps, ref) => {
+    // External links already end in BaseLink's external icon
+    const isExternal =
+      !!props.href && url.isExternal(props.href) && !url.isMailto(props.href)
+    return (
+      <BaseLink
+        className={cn(
+          "group block w-fit no-underline visited:text-primary-visited",
+          className
+        )}
+        ref={ref}
+        {...props}
+      >
+        <span className="group-hover:underline">{children}</span>
+        {!isExternal && (
+          <>
+            &nbsp;
+            <ArrowNext className="mb-1 inline size-[1em]" />
+          </>
+        )}
+      </BaseLink>
+    )
+  }
 )
 LinkWithArrow.displayName = "LinkWithArrow"
 

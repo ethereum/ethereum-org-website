@@ -8,6 +8,7 @@
   "account-wallet-statement": "Đăng nhập vào ethereum.org. Chữ ký này không tốn phí và không thể di chuyển tiền.",
   "account-wallet-taken": "Ví này đã được sử dụng bởi một tài khoản khác.",
   "account-error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+  "account-error-busy": "Quá nhiều lần thử lúc này. Vui lòng thử lại sau.",
   "account-passkey-default-name": "Mã khóa",
   "account-methods-title": "Các cách đăng nhập",
   "account-methods-hint": "Thêm mã khóa thứ hai hoặc ví làm phương án dự phòng, để khi mất thiết bị bạn không bị mất tài khoản.",
