@@ -64,7 +64,7 @@
   "page-security-ethereum-approvals-list-1": "<strong>トークンの承認：</strong>ウォレットで設定可能な場合は、支出制限を必要な分だけに設定し、使用しなくなった承認は削除してください。",
   "page-security-ethereum-approvals-list-2": "<strong>パーミット：</strong>広く使用されているPermit2コントラクト（1回の承認後）を含む一部のトークンやアプリは、オンチェーンの承認の代わりに署名されたメッセージを受け入れます。ガスはかからず無害に見えますが、トークンを消費するのと同じ権限を与え、場合によっては実質的な有効期限がありません。",
   "page-security-ethereum-approvals-list-3": "<strong>アカウントの委任：</strong>2025年のペクトラ・アップグレード以降、署名によって通常のアカウントでスマート・コントラクトのコードを実行できるようになりました（EIP-7702）。自分が有効にすることを選択した機能の一部として、ウォレット自体が提供する委任のみを受け入れてください。委任は削除するまで残るため、<a>使用するすべてのネットワークでアカウントを確認してください</a>。",
-  "page-security-ethereum-approvals-list-4": "<strong>AI・エージェント：</strong>AI・エージェントに取引や支払いを任せる場合は、必要な分だけを保持する別のアカウントを与え、ウォレットがサポートしている場合は支出制限を設けてください。ウェブページからメッセージに至るまで、エージェントが読み取るあらゆるものに、資金を送金させるよう騙す指示が隠されている可能性があります。",
+  "page-security-ethereum-approvals-list-4": "<strong>AIエージェント：</strong>AIエージェントに取引や支払いを任せる場合は、必要な分だけを保持する別のアカウントを与え、ウォレットがサポートしている場合は支出制限を設けてください。ウェブページからメッセージに至るまで、エージェントが読み取るあらゆるものに、資金を送金させるよう騙す指示が隠されている可能性があります。",
   "page-security-ethereum-approvals-tools": "<revoke>Revoke.cash</revoke>や<revokescout>Revokescout</revokescout>のようなツールは、有効な承認を表示し、それらを削除できるようにします。",
   "page-security-ethereum-approvals-cta": "トークンへのアクセスを取り消す方法",
   "page-security-ethereum-website-title": "リンクだけでなく、ウェブサイトを確認する",

@@ -53,7 +53,7 @@
   "page-security-layer-wallet-description": "あなたの鍵と、あなたが署名するものです。優れたウォレットは、トランザクションを承認する前に、それが何を行うかを明確に示してくれます。",
   "page-security-layer-wallet-cta": "暗号資産を安全に保つ",
   "page-security-layer-apps-title": "アプリ",
-  "page-security-layer-apps-description": "スマートコントラクトと、それにアクセスするために使用するウェブサイトです。監査、バグバウンティ、そして時間をかけてテストされたコードによってリスクは軽減されますが、リスクが全くないアプリは存在しません。",
+  "page-security-layer-apps-description": "スマート・コントラクトと、それにアクセスするために使用するウェブサイトです。監査、バグバウンティ、そして時間をかけてテストされたコードによってリスクは軽減されますが、リスクが全くないアプリは存在しません。",
   "page-security-layer-apps-cta": "偽アプリや署名の罠を見破る",
   "page-security-layer-network-title": "ネットワーク",
   "page-security-layer-network-description": "イーサリアムを実行するソフトウェアとコンピューター、そしてその上に構築されたレイヤー2ネットワークです。多くの独立したチームとノード運営者が、その回復力を維持しています。",
@@ -76,7 +76,7 @@
   "page-security-shared-description": "単一の組織がイーサリアムを運営しているわけではないため、単一の組織がそれを保護することもできません。ウォレットチーム、アプリ開発者、研究者、セキュリティグループのすべてが役割を担っています。",
   "page-security-shared-list-1ts": "<a>Trillion Dollar Security</a>：何十億人もの人々がオンチェーンで貯蓄を保管できるほどイーサリアムを安全にするために、2025年に立ち上げられたイーサリアム財団のイニシアチブです。ウォレット、アプリ、インフラストラクチャ、コアプロトコル全体にわたる進捗状況を追跡します。",
   "page-security-shared-list-wallets": "<strong>ウォレットチーム</strong>：すべてのトランザクションを承認する画面を構築し、明確な署名、トランザクションのプレビュー、既知の詐欺サイトに関する警告を追加します。<a>Walletbeat</a>のような独立した評価機関が、各ウォレットの保護性能を比較しています。",
-  "page-security-shared-list-apps": "<strong>アプリ開発者</strong>：稼働中のコントラクトの欠陥はすべてのユーザーの資金を危険にさらす可能性があるため、スマートコントラクトの監査を受け、バグバウンティを実施し、十分にテストされたコードに基づいて構築します。<a>開発者がスマートコントラクトを保護する方法について学ぶ</a>。",
+  "page-security-shared-list-apps": "<strong>アプリ開発者</strong>：稼働中のコントラクトの欠陥はすべてのユーザーの資金を危険にさらす可能性があるため、スマート・コントラクトの監査を受け、バグバウンティを実施し、十分にテストされたコードに基づいて構築します。<a>開発者がスマート・コントラクトを保護する方法について学ぶ</a>。",
   "page-security-shared-list-seal": "<a>Security Alliance (SEAL)</a>：SEAL 911緊急ホットラインなどを通じて、ハッキング発生時の対応を支援するセキュリティ研究者たちです。",
   "page-security-shared-list-bug-bounty": "<a>バグバウンティ</a>：イーサリアムのコアソフトウェアの弱点を責任を持って報告した人への報酬です。",
   "page-security-shared-list-nodes": "<a>ノード運営者</a>：独自のイーサリアムノードを運営するすべての人が、自らルールを確認し、ネットワークへの攻撃を困難にしています。",
@@ -88,5 +88,5 @@
   "page-security-pathway-scams-title": "暗号資産詐欺を見破る方法",
   "page-security-pathway-scams-description": "偽のプレゼント企画から署名の罠まで、最も一般的な詐欺に潜む危険信号について学びましょう。",
   "page-security-pathway-online-title": "オンラインで安全を保つ方法",
-  "page-security-pathway-online-description": "パスワードマネージャー、パスキー、二要素認証を使用して、アカウントとデバイスを保護しましょう。"
+  "page-security-pathway-online-description": "パスワードマネージャー、パスキー、2要素認証を使用して、アカウントとデバイスを保護しましょう。"
 }
