@@ -1,5 +1,12 @@
 # Ukrainian (uk) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
+
+**Fixed:** `(passkeys)` and `(Address poisoning)` glosses dropped (#147); `Eth2` to `ETH2`; `онлайн` to `в інтернеті`, `Як зберігати` to `Як зберегти`, `розіграшів` to `роздач` (#146); `scams.md` DocLink `Як розпізнати шахрайства з крипто` to the JSON title; drifted unchanged lines restored (`quantum-resistance` summary points 1 and 3 plus four table rows, `roadmap/security` 1, `scams` 5, `misconceptions` frontmatter quotes).
+
+**Open (warnings):** `Jameson Lopp` / `Troy Hunt` Latin while Vitalik is `Віталік Бутерін` (fine, follows the locale's usual rule); `Фішинг дозволів (Permit)` keeps an English gloss that English itself carries.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.9/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

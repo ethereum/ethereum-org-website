@@ -1,6 +1,6 @@
 ---
-title: "Những hiểu lầm phổ biến về Ethereum"
-description: "Làm rõ những hiểu lầm phổ biến nhất về cách thức hoạt động của Ethereum."
+title: Những hiểu lầm phổ biến về Ethereum
+description: Làm rõ những hiểu lầm phổ biến nhất về cách thức hoạt động của Ethereum.
 lang: vi
 ---
 

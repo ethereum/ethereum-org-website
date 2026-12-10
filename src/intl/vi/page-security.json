@@ -29,14 +29,14 @@
   "page-security-how-card-1-title": "Mọi người đều kiểm tra các quy tắc",
   "page-security-how-card-1-description": "Mỗi máy tính trong mạng lưới, được gọi là một nút, kiểm tra mọi giao dịch dựa trên cùng các quy tắc công khai. Một giao dịch vi phạm chúng sẽ bị từ chối, bất kể ai gửi nó.",
   "page-security-how-card-2-title": "Gian lận rất tốn kém",
-  "page-security-how-card-2-description": "Người xác thực khóa ETH của chính họ để thêm các khối mới. Nếu họ cố gắng gian lận, mạng lưới sẽ tiêu hủy một phần trong số đó. Việc hoàn tác một giao dịch sau khi mạng lưới đã chung cuộc nó sẽ khiến những kẻ tấn công tiêu tốn ít nhất một phần ba tổng số ETH đã đặt cọc.",
+  "page-security-how-card-2-description": "Người xác thực khóa ETH của chính họ để thêm các khối mới. Nếu họ cố gắng gian lận, mạng lưới sẽ tiêu hủy một phần trong số đó. Việc hoàn tác một giao dịch sau khi mạng lưới đã đạt chung cuộc cho nó sẽ khiến những kẻ tấn công tiêu tốn ít nhất một phần ba tổng số ETH đã đặt cọc.",
   "page-security-how-card-3-title": "Không có điểm lỗi duy nhất",
   "page-security-how-card-3-description": "Khoảng một chục nhóm độc lập xây dựng phần mềm Ethereum bằng các ngôn ngữ lập trình khác nhau. Một lỗi trong một phần mềm vẫn để các phần mềm khác tiếp tục hoạt động.",
   "page-security-metric-staked-description": "ETH được khóa bởi người xác thực để bảo vệ mạng lưới",
   "page-security-metric-staked-percentage-description": "tổng số ETH được đặt cọc",
   "page-security-metric-value-secured-description": "giá trị được bảo mật bởi Ethereum",
   "page-security-metric-value-eth": "{value} ETH",
-  "page-security-track-record": "Ethereum đã thêm các khối mới mà không bị gián đoạn kể từ khi ra mắt vào tháng 7 năm 2015. Điều đó không có nghĩa là nó hoàn hảo. Vào tháng 5 năm 2023, các lỗi trong một số phần mềm của nó đã làm mạng lưới ngừng chung cuộc các giao dịch trong một thời gian ngắn, lên đến khoảng một giờ. Các khối vẫn tiếp tục được tạo ra, không có khoản tiền nào bị mất và các bản sửa lỗi đã được phát hành trong vòng vài ngày. <strong>Bởi vì nhiều nhóm độc lập xây dựng phần mềm của Ethereum, một vấn đề ở một phần mềm không làm sập toàn bộ mạng lưới.</strong>",
+  "page-security-track-record": "Ethereum đã thêm các khối mới mà không bị gián đoạn kể từ khi ra mắt vào tháng 7 năm 2015. Điều đó không có nghĩa là nó hoàn hảo. Vào tháng 5 năm 2023, các lỗi trong một số phần mềm của nó đã khiến mạng lưới tạm ngừng đạt chung cuộc cho các giao dịch trong một thời gian ngắn, lên đến khoảng một giờ. Các khối vẫn tiếp tục được tạo ra, không có khoản tiền nào bị mất và các bản sửa lỗi đã được phát hành trong vòng vài ngày. <strong>Bởi vì nhiều nhóm độc lập xây dựng phần mềm của Ethereum, một vấn đề ở một phần mềm không làm sập toàn bộ mạng lưới.</strong>",
   "page-security-walkaway-title": "Bài kiểm tra rời đi",
   "page-security-walkaway-description-1": "Tổ chức Ethereum đã đặt ra một mục tiêu rõ ràng: Ethereum phải vượt qua <strong>bài kiểm tra rời đi</strong>. Nó phải tiếp tục hoạt động và tiếp tục cải thiện, ngay cả khi Tổ chức và các nhà phát triển cốt lõi hiện tại biến mất vào ngày mai. Nhiều nhóm phần mềm độc lập và hàng ngàn người chạy nút là cách để đạt được điều đó.",
   "page-security-walkaway-rules-title": "Các quy tắc không bị bẻ cong",
@@ -88,5 +88,5 @@
   "page-security-pathway-scams-title": "Cách phát hiện các trò lừa đảo tiền mã hóa",
   "page-security-pathway-scams-description": "Tìm hiểu các dấu hiệu cảnh báo đằng sau những trò lừa đảo phổ biến nhất, từ các chương trình tặng quà giả mạo đến bẫy chữ ký.",
   "page-security-pathway-online-title": "Cách giữ an toàn trực tuyến",
-  "page-security-pathway-online-description": "Khóa tài khoản và thiết bị của bạn bằng trình quản lý mật khẩu, mã khóa (passkey) và xác thực hai yếu tố."
+  "page-security-pathway-online-description": "Khóa tài khoản và thiết bị của bạn bằng trình quản lý mật khẩu, mã khóa và xác thực hai yếu tố."
 }

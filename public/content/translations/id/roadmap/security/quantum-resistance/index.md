@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - Komputer kuantum pada akhirnya akan mengancam kriptografi yang digunakan Ethereum saat ini
   - Yayasan Ethereum bertujuan untuk membantu Ethereum mencapai keamanan pasca-kuantum sebelum akhir tahun 2027. Ini adalah sebuah tujuan, bukan tanggal peningkatan yang dikonfirmasi
-  - Dana Anda aman saat ini dan perangkat lunak dompet akan memandu Anda melalui migrasi di masa mendatang
+  - Dana Anda aman saat ini dan perangkat lunak dompet akan memandu Anda melalui migrasi di masa depan
 ---
 
 Komputer kuantum pada akhirnya akan mampu menembus metode kriptografi yang mengamankan Ethereum dan sebagian besar sistem digital lainnya saat ini. Halaman ini menjelaskan apa artinya hal tersebut, bagaimana jaringan secara proaktif mengembangkan peningkatan untuk memitigasi risiko ini, dan apa yang perlu Anda ketahui.
@@ -119,7 +119,7 @@ Yayasan Ethereum membentuk tim Keamanan Pasca-Kuantum khusus pada bulan Januari 
 | I* | Registri kunci PQ. Validator dapat mendaftarkan kunci publik pasca-kuantum bersama dengan kunci BLS yang ada. |
 | J* | Prakompilasi verifikasi tanda tangan PQ. Kontrak pintar dan dompet dapat memverifikasi tanda tangan PQ secara native. |
 | L* | Atestasi PQ dan bukti lapisan konsensus waktu nyata melalui leanVM. Validator mulai menggunakan tanda tangan PQ untuk konsensus. |
-| M* | Agregasi tanda tangan PQ penuh dan komitmen blob aman-PQ. |
+| M* | Agregasi tanda tangan PQ penuh dan komitmen blob yang aman dari PQ. |
 
 **Tujuan**: Pada tanggal 2 Desember 2026, Yayasan Ethereum [menyatakan tujuannya untuk membantu Ethereum mencapai keamanan pasca-kuantum sebelum akhir tahun 2027](https://x.com/ethereumfndn/status/2128199550837948711), tanpa mengorbankan keamanan, keaktifan, atau desentralisasi jaringan yang ada. Tujuan tersebut tidak menetapkan tanggal untuk Hegotá, I*, atau kapan dompet dan aplikasi selesai bermigrasi.
 

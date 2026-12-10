@@ -125,16 +125,16 @@ Việc báo cáo vẫn có giá trị. Các báo cáo giúp cơ quan thực thi 
 
 ## Coi chừng các vụ lừa đảo thu hồi tài sản {#recovery-scams}
 
-Các vụ lừa đảo thu hồi tài sản đặc biệt nhắm vào những người đã bị mất tiền. Những kẻ lừa đảo theo dõi mạng xã hội để tìm những người nói về việc bị lừa đảo, sau đó tiếp cận và đóng giả làm "điều tra viên chuỗi khối" hoặc "chuyên gia thu hồi tiền mã hóa".
+Các vụ lừa đảo thu hồi tài sản đặc biệt nhắm vào những người đã bị mất tiền. Những kẻ lừa đảo theo dõi mạng xã hội để tìm những người đang nói về việc bị lừa đảo, sau đó tiếp cận và đóng giả làm "điều tra viên chuỗi khối" hoặc "chuyên gia thu hồi tiền mã hóa".
 
-Chúng hứa sẽ theo dõi và thu hồi số tiền mã hóa bị đánh cắp của bạn với một khoản phí trả trước. Sau khi bạn trả tiền, chúng sẽ biến mất.
+Chúng hứa hẹn sẽ theo dõi và thu hồi số tiền mã hóa bị đánh cắp của bạn với một khoản phí trả trước. Sau khi bạn trả tiền, chúng sẽ biến mất.
 
-**Không có dịch vụ hợp pháp nào có thể đảo ngược các giao dịch chuỗi khối.** Bất cứ ai hứa hẹn điều này đều đang nói dối. Đây là một trong những vụ lừa đảo tiếp nối phổ biến nhất.
+**Không có dịch vụ hợp pháp nào có thể đảo ngược các giao dịch chuỗi khối.** Bất kỳ ai hứa hẹn điều này đều đang nói dối. Đây là một trong những vụ lừa đảo tiếp nối phổ biến nhất.
 
-## Các loại lừa đảo cần chú ý {#scam-types}
+## Học cách nhận biết các trò lừa đảo khác {#scam-types}
 
 Những kẻ lừa đảo sử dụng lại cùng một vài mánh khóe, từ các chương trình tặng quà giả mạo và những kẻ mạo danh cho đến các bẫy chữ ký. Việc tìm hiểu chúng là cách tốt nhất để tránh bị nhắm mục tiêu một lần nữa.
 
 <DocLink href="/security/scams/">
-  Cách nhận biết các vụ lừa đảo tiền mã hóa
+  Cách nhận biết các trò lừa đảo tiền mã hóa
 </DocLink>

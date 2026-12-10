@@ -63,7 +63,7 @@ Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo 
 
 Mnamo Desemba 2, 2026, Taasisi ya Ethereum [iliweka lengo lake](https://x.com/ethereumfndn/status/2128199550837948711) la kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji.
 
-<ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Je, kompyuta za quantum zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Wakati mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamiaji. Kwa sasa, hakuna unachohitaji kufanya.
 

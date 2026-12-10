@@ -117,9 +117,9 @@ Tổ chức Ethereum đã thành lập một nhóm Bảo mật Hậu lượng t�
 | Cột mốc minh họa | Công việc đề xuất |
 |-----------|--------------------|
 | I* | Sổ đăng ký khóa PQ. Các trình xác thực có thể đăng ký khóa công khai hậu lượng tử cùng với các khóa BLS hiện có. |
-| J* | Các hợp đồng biên dịch sẵn để xác minh chữ ký PQ. Các hợp đồng thông minh và ví có thể xác minh chữ ký PQ nguyên bản. |
-| L* | Các chứng thực PQ và bằng chứng lớp đồng thuận theo thời gian thực thông qua leanVM. Các trình xác thực bắt đầu sử dụng chữ ký PQ cho đồng thuận. |
-| M* | Tổng hợp chữ ký PQ đầy đủ và các cam kết khối dữ liệu an toàn với PQ. |
+| J* | Các biên dịch trước (precompile) xác minh chữ ký PQ. Hợp đồng thông minh và ví có thể xác minh chữ ký PQ một cách tự nhiên. |
+| L* | Các chứng thực PQ và bằng chứng lớp đồng thuận theo thời gian thực thông qua leanVM. Các trình xác thực bắt đầu sử dụng chữ ký PQ cho sự đồng thuận. |
+| M* | Tổng hợp chữ ký PQ đầy đủ và các cam kết khối dữ liệu an toàn PQ. |
 
 **Mục tiêu**: Vào ngày 2 tháng 12 năm 2026, Tổ chức Ethereum [cho biết họ đặt mục tiêu giúp Ethereum đạt được bảo mật hậu lượng tử trước cuối năm 2027](https://x.com/ethereumfndn/status/2128199550837948711), mà không làm ảnh hưởng đến bảo mật, tính hoạt động hoặc sự phi tập trung hiện có của mạng lưới. Mục tiêu đó không ấn định ngày cho Hegotá, I*, hoặc khi nào các ví và ứng dụng hoàn tất việc di chuyển.
 
