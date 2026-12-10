@@ -54,7 +54,7 @@ _This bears repeating_: As a user or holder of ETH or any other digital asset on
 
 Despite swapping out proof-of-work, the entire history of Ethereum since genesis remained intact and unaltered by the transition to proof-of-stake. Any funds held in your wallet before The Merge are still accessible after The Merge. **No action is required to upgrade on your part.**
 
-[More on Ethereum security](/security/#eth2-token-scam)
+[More on Ethereum security](/security/scams/#fake-upgrades-and-migrations)
 
 ### Node operators and dapp developers {#node-operators-dapp-developers}
 

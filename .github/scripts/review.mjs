@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The first-pass review record: the hidden `ethorg-review` line on a PR's review comment, read by pr-gate.mjs and the Maintenance Desk.
 //   select <pr>   print which reviewer takes the PR: team (pr-reviewer.md), listing (pr-reviewer-listing.md) or skip
-//   queue         start the right reviewer for open PRs that have no first-pass review
+//   queue         start the right reviewer for open PRs with no first-pass review, or commits since it
 //   submit        validate the agent's submit_review calls in $GH_AW_AGENT_OUTPUT and post or update each PR's review comment
 // Env: REPO, GH_TOKEN; submit also EVENT_PR (the PR the run reviews), EVENT_SHA and RUN_URL.
 import { execFileSync } from "node:child_process"
@@ -64,26 +64,44 @@ export const REVIEWERS = {
   listing: "pr-reviewer-listing.lock.yml",
 }
 
-// Open PRs (from the GraphQL query in `queue`) that have never had a first-pass review, oldest first.
-// `tried` holds PR numbers a reviewer already ran for in the last day, so a review that keeps failing is retried daily, not every run.
-export function dueForReview(prs, tried) {
+// Re-review once commits have been quiet this long, with at most this many queue-started runs per PR a day.
+const SETTLE_MS = 15 * 60e3
+const MAX_RUNS_A_DAY = 4
+
+// Open PRs (from the GraphQL query in `queue`) with no first-pass review, or with commits pushed since it, oldest first.
+// `runs` maps a PR number to its reviewer runs in the last day ({ at, dispatched }), so a review that keeps failing is retried daily, not every run.
+export function dueForReview(prs, runs, now = Date.now()) {
   return prs
-    .filter(
-      (p) =>
-        !p.isDraft &&
-        p.author?.__typename !== "Bot" &&
-        !tried.has(p.number) &&
-        !(
-          p.files.totalCount > 0 &&
+    .filter((p) => {
+      if (
+        p.isDraft ||
+        p.author?.__typename === "Bot" ||
+        (p.files.totalCount > 0 &&
           p.files.totalCount <= BOUNTY_FILES.length &&
-          p.files.nodes.every((f) => BOUNTY_FILES.includes(f.path))
-        ) &&
-        ![...p.early.nodes, ...p.late.nodes].some(
-          (c) =>
-            c.author?.login === BOT.replace("[bot]", "") &&
-            c.body.includes(REVIEW_TITLE)
-        )
-    )
+          p.files.nodes.every((f) => BOUNTY_FILES.includes(f.path)))
+      )
+        return false
+      const tries = runs.get(p.number) ?? []
+      const reviews = [...p.early.nodes, ...p.late.nodes].filter(
+        (c) =>
+          c.author?.login === BOT.replace("[bot]", "") &&
+          c.body.includes(REVIEW_TITLE)
+      )
+      if (!reviews.length) return !tries.length
+      const sha = parseReview(reviews.map((c) => c.body))?.sha
+      const reviewedAt = Math.max(
+        ...reviews.map((c) => Date.parse(c.updatedAt))
+      )
+      // committedDate is when the commit was made, so a late push of an old commit skips the wait.
+      const committed = Date.parse(p.commits.nodes[0]?.commit.committedDate)
+      return (
+        !!sha &&
+        sha !== p.headRefOid &&
+        now - committed >= SETTLE_MS &&
+        tries.filter((t) => t.dispatched).length < MAX_RUNS_A_DAY &&
+        tries.every((t) => Date.parse(t.at) < reviewedAt)
+      )
+    })
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
     .map((p) => p.number)
 }
@@ -292,11 +310,12 @@ const OPEN_PRS = `query($owner: String!, $name: String!, $endCursor: String) {
     pullRequests(states: OPEN, first: 50, after: $endCursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number createdAt isDraft
+        number createdAt isDraft headRefOid
+        commits(last: 1) { nodes { commit { committedDate } } }
         author { login __typename }
         files(first: ${BOUNTY_FILES.length}) { totalCount nodes { path } }
-        early: comments(first: 100) { nodes { body author { login } } }
-        late: comments(last: 100) { nodes { body author { login } } }
+        early: comments(first: 100) { nodes { body updatedAt author { login } } }
+        late: comments(last: 100) { nodes { body updatedAt author { login } } }
       }
     }
   }
@@ -320,22 +339,24 @@ async function queue() {
     ".data.repository.pullRequests.nodes[]"
   ).map((l) => JSON.parse(l))
   const since = new Date(Date.now() - 864e5).toISOString()
-  const tried = new Set(
-    Object.values(REVIEWERS).flatMap((file) =>
-      lines(
-        `repos/${repo}/actions/workflows/${file}/runs?per_page=100&created=>=${since}`,
-        "--jq",
-        '.workflow_runs[] | select(.conclusion != "skipped") | .display_title | capture("#(?<n>[0-9]+)$").n'
-      ).map(Number)
-    )
-  )
-  const due = dueForReview(prs, tried)
+  const runs = new Map()
+  for (const file of Object.values(REVIEWERS))
+    for (const l of lines(
+      `repos/${repo}/actions/workflows/${file}/runs?per_page=100&created=>=${since}`,
+      "--jq",
+      '.workflow_runs[] | select(.conclusion != "skipped" and (.display_title | test("#[0-9]+$"))) | [(.display_title | capture("#(?<n>[0-9]+)$").n), .created_at, .event] | @tsv'
+    )) {
+      const [n, at, event] = l.split("\t")
+      const run = { at, dispatched: event === "workflow_dispatch" }
+      runs.set(Number(n), [...(runs.get(Number(n)) ?? []), run])
+    }
+  const due = dueForReview(prs, runs)
   const log = (line) => {
     console.log(line)
     if (process.env.GITHUB_STEP_SUMMARY)
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${line}\n`)
   }
-  log(`${prs.length} open PRs, ${due.length} never reviewed`)
+  log(`${prs.length} open PRs, ${due.length} due for a review`)
   let started = 0
   for (const n of due) {
     if (started >= QUEUE_PER_RUN) break

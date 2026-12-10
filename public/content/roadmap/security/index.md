@@ -1,13 +1,13 @@
 ---
 title: A more secure Ethereum
-description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for the quantum era and decades of reliable operation.
+description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for quantum computers, advances in AI and decades of reliable operation.
 lang: en
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Near-term hardening upgrades like enshrined proposer-builder separation and inclusion lists are in active development
-  - Post-quantum preparation is underway years ahead of any credible quantum threat
+  - Researchers are preparing Ethereum's cryptography and software for quantum computers and advances in AI
   - Protocol simplification removes complexity and shrinks Ethereum's attack surface
 ---
 
@@ -61,15 +61,23 @@ The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in Jan
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for inclusion in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
 
-On December 2, 2026, the Ethereum Foundation [set out its goal](https://x.com/ethereumfndn/status/2128199550837948711) of helping Ethereum reach post-quantum security before the end of 2027. This is a goal, not a confirmed upgrade date.
+As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) is the first half of 2027 for quantum-resistant transactions on Mainnet, with the validator side ready to follow. This is a target, not a confirmed upgrade date, and a timeline review is planned for January 2027.
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-No. No quantum computer today can break Ethereum's cryptography. The work described on this page is early preparation for a threat that is still years away. When post-quantum wallets become available, wallet software will guide you through the migration. For now, there is nothing you need to do.
+No. No quantum computer today can break Ethereum's cryptography. The work described on this page is early preparation for a threat that is still years away. When post-quantum wallets become available, wallet software will guide you through the migration. For now, most holders don't need to do anything. If you hold a significant amount of ETH or hold keys for others, [check the latest post-quantum guidance for what to do now](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">More on quantum resistance</ButtonLink>
+
+## AI resilience {#ai-resilience}
+
+AI models now find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. That puts pressure on both Ethereum's software and the math behind its cryptography. Unlike a quantum attack, a better algorithm would need no new kinds of hardware.
+
+**No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and AI security the top priority for its whole staff. The response is hardening: a move to conservative, hash-based cryptography, formal verification of core components, and many independent client teams, so that a bug in one doesn't take down the network.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
 
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ As of mid 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are running on Glamsterdam devnets. FOCIL is planned for Hegotá, targeted for 2027.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
-- **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See the [post-quantum roadmap](/roadmap/security/quantum-resistance/#migration-milestones) for the latest goal.
+- **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [when the post-quantum changes are expected to arrive](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.

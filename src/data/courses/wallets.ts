@@ -76,7 +76,7 @@ export const walletsCourse: Course = {
     {
       id: "addresses",
       icon: "at",
-      learnMore: "/security/#address-poisoning",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2 },
         { id: "spot", type: "interactive", widget: "address-check" },
@@ -209,7 +209,7 @@ export const walletsCourse: Course = {
     },
     {
       id: "website",
-      source: "/security/#protect-private-keys",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["type", "close", "part"],
     },
@@ -222,19 +222,19 @@ export const walletsCourse: Course = {
     },
     {
       id: "unreadable",
-      source: "/security/#double-check-transactions",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["reject", "sign", "padlock"],
     },
     {
       id: "lookalike",
-      source: "/security/#address-poisoning",
+      source: "/security/scams/",
       type: "choice",
       options: ["recent", "trusted", "ends"],
     },
     {
       id: "mistake",
-      source: "/security/",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["holder", "support", "bounce"],
     },
@@ -247,7 +247,7 @@ export const walletsCourse: Course = {
     },
     {
       id: "savings",
-      source: "/security/#use-hardware-wallet",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["phone", "split", "exchange"],
     },
