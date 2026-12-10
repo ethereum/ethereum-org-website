@@ -1,13 +1,13 @@
 ---
 title: A more secure Ethereum
-description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for the quantum era and decades of reliable operation.
+description: Ethereum's roadmap hardens block production and censorship resistance today while preparing the protocol for quantum computers, advances in AI and decades of reliable operation.
 lang: en
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Near-term hardening upgrades like enshrined proposer-builder separation and inclusion lists are in active development
-  - Post-quantum preparation is underway years ahead of any credible quantum threat
+  - Researchers are preparing Ethereum's cryptography and software for quantum computers and advances in AI
   - Protocol simplification removes complexity and shrinks Ethereum's attack surface
 ---
 
@@ -70,6 +70,14 @@ No. No quantum computer today can break Ethereum's cryptography. The work descri
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">More on quantum resistance</ButtonLink>
+
+## AI resilience {#ai-resilience}
+
+AI models now find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. That puts pressure on both Ethereum's software and the math behind its cryptography. Unlike a quantum attack, a better algorithm would need no new kinds of hardware.
+
+**No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and AI security the top priority for its whole staff. The response is hardening: a move to conservative, hash-based cryptography, formal verification of core components, and many independent client teams, so that a bug in one doesn't take down the network.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
 
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 

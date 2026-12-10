@@ -537,6 +537,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             >
               {t("page-security-future-cta-quantum")}
             </ButtonLink>
+            <ButtonLink
+              href="/roadmap/security/ai-resilience/"
+              variant="outline"
+              customEventOptions={track(sections.future.id, "AI")}
+            >
+              {t("page-security-future-cta-ai")}
+            </ButtonLink>
           </div>
         </Section>
 
