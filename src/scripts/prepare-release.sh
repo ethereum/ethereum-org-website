@@ -313,16 +313,18 @@ cmd_publish() {
   log_info "Publishing release v$VERSION..."
 
   if [[ "$DRY_RUN" == "true" ]]; then
-    log_dry "gh release edit $DRAFT_TAG --repo $REPO --tag v$VERSION --title v$VERSION --notes-file $BODY_FILE --draft=false --latest"
+    log_dry "gh release delete $DRAFT_TAG --repo $REPO --yes"
+    log_dry "gh release create v$VERSION --repo $REPO --verify-tag --title v$VERSION --notes-file $BODY_FILE --latest"
     log_info "✓ Would publish release v$VERSION"
     echo "https://github.com/$REPO/releases/tag/v$VERSION"
   else
-    gh release edit "$DRAFT_TAG" \
+    # Never publish the draft in place: an in-flight Release Drafter run would rewrite it back to a draft.
+    gh release delete "$DRAFT_TAG" --repo "$REPO" --yes
+    gh release create "v$VERSION" \
       --repo "$REPO" \
-      --tag "v$VERSION" \
+      --verify-tag \
       --title "v$VERSION" \
       --notes-file "$BODY_FILE" \
-      --draft=false \
       --latest
 
     log_info "✓ Release v$VERSION published"
