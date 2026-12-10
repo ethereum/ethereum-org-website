@@ -1,6 +1,6 @@
 ---
-title: Những hiểu lầm phổ biến về Ethereum
-description: Làm rõ những hiểu lầm phổ biến nhất về cách thức hoạt động của Ethereum.
+title: "Những hiểu lầm phổ biến về Ethereum"
+description: "Làm rõ những hiểu lầm phổ biến nhất về cách thức hoạt động của Ethereum."
 lang: vi
 ---
 
@@ -29,8 +29,8 @@ Không giống như ngân hàng, không có cơ quan trung ương nào trên Eth
 
 Đây là lý do tại sao việc bảo vệ cụm từ hạt giống của bạn là cực kỳ quan trọng. Đó là cách duy nhất để truy cập vào ví của bạn. Nếu nó bị mất hoặc bị đánh cắp, sẽ không có tùy chọn khôi phục nào.
 
-<DocLink href="/security/">
-  Bảo mật Ethereum và phòng chống lừa đảo
+<DocLink href="/security/ethereum/">
+  Cách giữ an toàn cho tiền mã hóa của bạn
 </DocLink>
 
 ## Tôi có thể tiếp tục khai thác Ethereum không? {#no-mining}
@@ -66,6 +66,6 @@ Mặc dù vậy, sẽ không có ai từ Ethereum hoặc ethereum.org:
 
 Nếu bạn cần trợ giúp, các cộng đồng thực sự có thể hỗ trợ được liệt kê trên [trang hỗ trợ](/community/support/). Đây là những cộng đồng mở, do tình nguyện viên điều hành—không phải là các kênh hỗ trợ chính thức.
 
-<DocLink href="/security/">
-  Bảo mật Ethereum và phòng chống lừa đảo
+<DocLink href="/security/scams/">
+  Cách nhận biết các trò lừa đảo tiền mã hóa
 </DocLink>

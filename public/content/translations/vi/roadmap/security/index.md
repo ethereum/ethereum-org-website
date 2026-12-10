@@ -53,15 +53,17 @@ Hai ý tưởng nghiên cứu trước đây, view-merge và [bầu chọn ngư�
 
 Ethereum sử dụng [mật mã học](/glossary/#cryptography) để giữ cho mạng lưới an toàn và bảo vệ tiền của người dùng. Cuối cùng, một số phương pháp mật mã này sẽ **dễ bị tổn thương trước các máy tính lượng tử**, vốn có thể giải quyết các vấn đề toán học cụ thể nhanh hơn theo cấp số nhân so với các máy tính cổ điển.
 
-**Ngày nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum.** Phần cứng cần thiết vẫn chưa tồn tại ở quy mô lớn. Nhưng nghiên cứu gần đây cho thấy khoảng cách này đang thu hẹp nhanh hơn dự kiến trước đây. Vào tháng 3 năm 2026, Google Quantum AI đã công bố một bài báo ước tính rằng việc phá vỡ mật mã học đường cong elliptic 256-bit (loại mà Ethereum sử dụng cho chữ ký tài khoản) có thể cần khoảng 1.200 qubit logic, ít hơn khoảng 20 lần so với các ước tính trước đó.
+**Hiện nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum.** Phần cứng cần thiết vẫn chưa tồn tại ở quy mô lớn. Nhưng nghiên cứu gần đây cho thấy khoảng cách này đang thu hẹp nhanh hơn dự kiến trước đây. Vào tháng 3 năm 2026, Google Quantum AI đã xuất bản một bài báo ước tính rằng việc phá vỡ mật mã học đường cong elliptic 256-bit (loại mà Ethereum sử dụng cho các chữ ký tài khoản) có thể cần khoảng 1.200 qubit logic, ít hơn khoảng 20 lần so với các ước tính trước đó.
 
 Các quá trình chuyển đổi mật mã mất nhiều năm để lập kế hoạch và thực hiện một cách an toàn, vì vậy việc chuẩn bị đang diễn ra ngay bây giờ, rất lâu trước khi phần cứng tồn tại. Bốn lĩnh vực đã được xác định là cần nâng cấp hậu lượng tử: chữ ký đồng thuận của trình xác thực (BLS), các lược đồ cam kết được sử dụng cho tính khả dụng của dữ liệu (KZG), chữ ký tài khoản (ECDSA) và các hệ thống Bằng chứng không kiến thức (ZK-proof) được sử dụng bởi các [bản cuộn](/glossary/#rollups).
 
-Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm chữ ký trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
+Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm các chữ ký của trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
 
-Một phần quan trọng của chiến lược chuyển đổi là **EIP-8141**, giới thiệu [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc. Điều này cho phép các tài khoản cá nhân chọn xác minh chữ ký của riêng họ, nghĩa là người dùng có thể chuyển sang các chữ ký an toàn lượng tử mà không cần chờ đợi một đợt di chuyển toàn giao thức duy nhất. EIP-8141 đang được xem xét cho bản nâng cấp Hegotá. Các cột mốc cơ sở hạ tầng hậu lượng tử cốt lõi nhắm mục tiêu hoàn thành vào khoảng năm 2029. Đây là các mục tiêu lập kế hoạch và có thể thay đổi.
+[Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) được [lên lịch đưa vào Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Chúng sẽ cho phép các tài khoản chọn cách xác minh giao dịch thông qua [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc, mang lại cho các ví một lộ trình để áp dụng các chữ ký an toàn lượng tử. Đó là một bước tiến, không phải là một cuộc di chuyển trên toàn mạng lưới.
 
-<ExpandableCard title="Máy tính lượng tử hiện nay có thể đánh cắp ETH của tôi không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+Vào ngày 2 tháng 12 năm 2026, Tổ chức Ethereum đã [đặt ra mục tiêu](https://x.com/ethereumfndn/status/2128199550837948711) giúp Ethereum đạt được bảo mật hậu lượng tử trước cuối năm 2027. Đây là một mục tiêu, không phải là ngày nâng cấp đã được xác nhận.
+
+<ExpandableCard title="Máy tính lượng tử có thể đánh cắp ETH của tôi ngay hôm nay không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Không. Ngày nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum. Công việc được mô tả trên trang này là sự chuẩn bị sớm cho một mối đe dọa vẫn còn cách xa nhiều năm. Khi các ví hậu lượng tử khả dụng, phần mềm ví sẽ hướng dẫn bạn thực hiện quá trình di chuyển. Hiện tại, bạn không cần phải làm gì cả.
 
@@ -79,12 +81,12 @@ Sự phức tạp tạo cơ hội cho các lỗi và lỗ hổng. Một phần c
 - **[Fusaka (Tháng 12 năm 2025)](/roadmap/fusaka/)**: Đã triển khai PeerDAS (EIP-7594), giúp phân phối khối lượng công việc về tính khả dụng của dữ liệu trên toàn mạng lưới. Đồng thời tăng các tham số khối dữ liệu, mở rộng thông lượng dữ liệu cho các bản cuộn.
 - **[Dencun (Tháng 3 năm 2024)](/roadmap/dencun/)**: Đã giới thiệu các giao dịch khối dữ liệu (EIP-4844) để có dữ liệu Rollup rẻ hơn và hạn chế `SELFDESTRUCT` (EIP-6780) nhằm loại bỏ một nguồn gây phức tạp tồn tại từ lâu.
 - **[Shapella (Tháng 4 năm 2023)](/staking/withdrawals/)**: Đã cho phép các trình xác thực rút ETH đã đặt cọc (EIP-4895), loại bỏ một hạn chế ban đầu của việc đặt cọc [Bằng chứng cổ phần (PoS)](/glossary/#pos).
-- **London (Tháng 8 năm 2021)**: Đã đại tu việc định giá Gas với EIP-1559, giới thiệu phí cơ sở và cơ chế đốt để có chi phí giao dịch dễ dự đoán hơn.
+- **London (Tháng 8 năm 2021)**: Đã đại tu việc định giá Gas với EIP-1559, giới thiệu một phí cơ sở và cơ chế đốt để có chi phí giao dịch dễ dự đoán hơn.
 
 Đang tiến hành:
 
 - **Glamsterdam (mục tiêu vào năm 2026)**: Các điểm nhấn là ePBS (EIP-7732) và danh sách truy cập cấp độ khối (EIP-7928), với việc định giá lại Gas cũng đang được xem xét.
-- **Hegotá (mục tiêu vào năm 2027)**: FOCIL (EIP-7805) là điểm nhấn ở lớp đồng thuận. Đang được xem xét để đưa vào: EIP-8141 (trừu tượng hóa tài khoản gốc).
+- **Hegotá (dự kiến vào năm 2027)**: FOCIL (EIP-7805) là điểm nhấn ở lớp đồng thuận. Cũng được lên lịch đưa vào: EIP-8141 (trừu tượng hóa tài khoản gốc).
 - **Đang diễn ra**: Những nỗ lực nhằm đơn giản hóa [EVM](/developers/docs/evm/), hài hòa các triển khai máy khách và loại bỏ dần các tính năng không dùng nữa vẫn tiếp tục trên các nhóm máy khách. Công việc về [tính phi trạng thái](/roadmap/statelessness/) (cho phép những người tham gia xác minh chuỗi mà không cần lưu trữ tất cả dữ liệu của nó) đang được thiết kế lại xoay quanh các cây mã băm nhị phân an toàn lượng tử, điều này sẽ thay thế thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó. Cách tiếp cận cuối cùng vẫn chưa được xác nhận.
 
 ## Tiến độ hiện tại {#current-progress}
@@ -93,7 +95,7 @@ Tính đến giữa năm 2026:
 
 - **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang chạy trên các devnet của Glamsterdam. FOCIL được lên kế hoạch cho Hegotá, dự kiến vào năm 2027.
 - **Tính chung cuộc**: Minimmit và công việc đồng thuận Lean Ethereum rộng lớn hơn vẫn đang được tích cực nghiên cứu và chưa được chỉ định phân nhánh.
-- **Khả năng kháng lượng tử**: Các devnet tương tác hậu lượng tử hàng tuần đang chạy và các cột mốc cơ sở hạ tầng cốt lõi nhắm mục tiêu vào khoảng năm 2029.
+- **Khả năng kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và các bằng chứng đồng thuận vẫn tiếp tục. Xem [lộ trình hậu lượng tử](/roadmap/security/quantum-resistance/#migration-milestones) để biết mục tiêu mới nhất.
 - **Đơn giản hóa**: Pectra và Fusaka đã được phát hành; Glamsterdam và Hegotá sẽ mang đến đợt dọn dẹp tiếp theo.
 
 Chưa có phần nào của công việc này hoàn tất và tất cả các mốc thời gian đều là ước tính có thể thay đổi.
