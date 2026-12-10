@@ -313,23 +313,27 @@ cmd_publish() {
   log_info "Publishing release v$VERSION..."
 
   if [[ "$DRY_RUN" == "true" ]]; then
-    log_dry "gh release delete $DRAFT_TAG --repo $REPO --yes"
     log_dry "gh release create v$VERSION --repo $REPO --verify-tag --title v$VERSION --notes-file $BODY_FILE --latest"
+    log_dry "gh api -X DELETE repos/$REPO/releases/<id of draft $DRAFT_TAG>"
     log_info "✓ Would publish release v$VERSION"
     echo "https://github.com/$REPO/releases/tag/v$VERSION"
   else
     # Never publish the draft in place: an in-flight Release Drafter run would rewrite it back to a draft.
-    case "$(gh release view "$DRAFT_TAG" --repo "$REPO" --json isDraft -q .isDraft 2>/dev/null || echo missing)" in
-      true) gh release delete "$DRAFT_TAG" --repo "$REPO" --yes ;;
-      missing) log_warn "Draft $DRAFT_TAG not found; creating v$VERSION anyway" ;;
-      *) log_error "$DRAFT_TAG is a published release, not a draft"; exit 1 ;;
-    esac
+    # Delete the draft by id: its tag can equal v$VERSION on a patch release.
+    local DRAFT_ID
+    DRAFT_ID=$(gh api "repos/$REPO/releases?per_page=30" \
+      --jq "[.[] | select(.draft and .tag_name == \"$DRAFT_TAG\")][0].id // empty")
     gh release create "v$VERSION" \
       --repo "$REPO" \
       --verify-tag \
       --title "v$VERSION" \
       --notes-file "$BODY_FILE" \
       --latest
+    if [[ -n "$DRAFT_ID" ]]; then
+      gh api -X DELETE "repos/$REPO/releases/$DRAFT_ID" >/dev/null
+    else
+      log_warn "Draft $DRAFT_TAG not found; nothing to delete"
+    fi
 
     log_info "✓ Release v$VERSION published"
     echo "https://github.com/$REPO/releases/tag/v$VERSION"
