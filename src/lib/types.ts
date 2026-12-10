@@ -1593,3 +1593,46 @@ export type AgentTagWriter = (
   props: AgentTagProps,
   text: AgentText
 ) => string | Promise<string>
+
+/** Node services list (`/developers/docs/nodes-and-clients/nodes-as-a-service/`) */
+export type CropsScore = 0 | 1 | 2 | 3
+
+export type NodeServiceTrustModel =
+  | "own-nodes"
+  | "router"
+  | "hybrid"
+  | "decentralized"
+
+export type NodeServiceAccess = "keyless" | "wallet-sign-in" | "x402"
+
+export type NodeServiceFeature =
+  | "archive"
+  | "trace"
+  | "websocket"
+  | "beacon"
+  | "verified-responses"
+
+export type NodeService = {
+  /** Prefixes the service's `-description` key in `component-node-services` */
+  id: string
+  name: string
+  href: string
+  docsHref: string
+  privacyHref: string
+  statusHref?: string
+  /** Serving-side source code; set only when open source scores 2 or more */
+  sourceHref?: string
+  trustModel: NodeServiceTrustModel
+  crops: {
+    censorshipResistance: CropsScore
+    openSource: CropsScore
+    privacy: CropsScore
+    security: CropsScore
+  }
+  access: NodeServiceAccess[]
+  /** Verified features only; an unverified feature is left out, not false */
+  features: NodeServiceFeature[]
+  testnets: ("Sepolia" | "Hoodi")[]
+  /** YYYY-MM-DD */
+  lastVerified: string
+}

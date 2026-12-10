@@ -4,6 +4,7 @@ import { ChildOnlyProp } from "@/lib/types"
 import type { DocsFrontmatter, MdPageContent } from "@/lib/interfaces"
 
 import CallToContribute from "@/components/CallToContribute"
+import NodeServicesList from "@/components/Content/node-services/NodeServicesList"
 import ContentFeedback from "@/components/ContentFeedback"
 import DeveloperDocsLinks from "@/components/DeveloperDocsLinks"
 import { mdxDiagramComponents } from "@/components/Diagrams/mdx-diagram-components"
@@ -38,6 +39,7 @@ export const docsComponents = {
   Divider,
   Emoji,
   GlossaryTooltip,
+  NodeServicesList,
   PieChart,
   YouTube,
 } as MDXRemoteProps["components"]

@@ -1,0 +1,131 @@
+name: Suggest a node service
+description: An Ethereum RPC or node provider for the nodes-as-a-service page
+title: "Node service: "
+labels: ["product 🧰"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The node services list is curated and kept short. Read the [node service criteria](https://ethereum.org/contributing/adding-developer-tools/#node-services) first. Every answer must link to a public page we can check. Please don't open a pull request; we add approved services ourselves.
+  - type: input
+    id: name
+    attributes:
+      label: Service name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+    validations:
+      required: true
+  - type: input
+    id: eth_docs
+    attributes:
+      label: Ethereum documentation URL
+      description: The page for Ethereum specifically, not a list of all chains
+    validations:
+      required: true
+  - type: input
+    id: live_since
+    attributes:
+      label: Publicly available since (YYYY-MM)
+    validations:
+      required: true
+  - type: dropdown
+    id: infra
+    attributes:
+      label: Who runs the nodes that answer requests?
+      options:
+        - We run our own nodes
+        - We route to other providers
+        - A decentralized network of independent operators
+        - A mix of our own nodes and other providers
+    validations:
+      required: true
+  - type: textarea
+    id: upstreams
+    attributes:
+      label: If you route to other providers, which ones?
+  - type: dropdown
+    id: access
+    attributes:
+      label: How can developers get access?
+      multiple: true
+      options:
+        - Keyless public endpoint
+        - Account with email
+        - Wallet sign-in, no email
+        - Pay per request with crypto, no account (e.g. x402)
+        - KYC required
+    validations:
+      required: true
+  - type: input
+    id: public_endpoint
+    attributes:
+      label: Keyless Ethereum Mainnet endpoint, if any
+  - type: textarea
+    id: open_source
+    attributes:
+      label: Open-source components
+      description: Repository links and licenses for any software that serves requests. Say what is not open source.
+    validations:
+      required: true
+  - type: input
+    id: privacy_policy
+    attributes:
+      label: Privacy policy URL
+    validations:
+      required: true
+  - type: textarea
+    id: logging
+    attributes:
+      label: What do you log about RPC requests, and for how long?
+      description: IP addresses, request contents, wallet addresses and retention period. Link the page that states it.
+    validations:
+      required: true
+  - type: textarea
+    id: filtering
+    attributes:
+      label: Do you filter, block or delay any transactions or addresses?
+      description: Link the terms of service section that covers this.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How can users verify your responses or reliability?
+      description: For example eth_getProof, light-client support, a public status page, incident history or audits
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Ethereum features
+      options:
+        - label: Archive data
+        - label: Trace and debug methods
+        - label: WebSocket
+        - label: Beacon API
+        - label: Sepolia
+        - label: Hoodi
+  - type: textarea
+    id: usage
+    attributes:
+      label: Independent evidence of use
+      description: Links to projects, docs or repos outside your own website that use the service on Ethereum
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Your affiliation with the service
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand the list is curated and kept short, and that a service that meets the requirements may still not be listed.
+          required: true

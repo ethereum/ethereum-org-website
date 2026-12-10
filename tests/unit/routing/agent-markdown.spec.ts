@@ -373,6 +373,7 @@ test("product grids and lists read as linked items, in a stable order", async ()
     '<AiAgentProductLists list="dive-deeper" />',
     "<PredictionMarketLists />",
     "<RestakingList/>",
+    "<NodeServicesList />",
   ]) {
     const out = await write(tag)
     expect(out, tag).toMatch(/^- \[.+\]\(https:\/\/.+\): .+/)
