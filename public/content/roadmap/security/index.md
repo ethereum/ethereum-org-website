@@ -71,6 +71,14 @@ No. No quantum computer today can break Ethereum's cryptography. The work descri
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">More on quantum resistance</ButtonLink>
 
+## AI resilience {#ai-resilience}
+
+AI models now find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. That puts pressure on both Ethereum's software and the math behind its cryptography. Unlike a quantum attack, a better algorithm would need no new kinds of hardware.
+
+**No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and AI security the top priority for its whole staff. The response is hardening: a move to conservative, hash-based cryptography, formal verification of core components, and many independent client teams, so that a bug in one doesn't take down the network.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
+
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 
 Complexity creates opportunities for bugs and vulnerabilities. Part of the roadmap focuses on **simplifying Ethereum and removing technical debt** so the protocol is easier to maintain, audit, and reason about. A simpler protocol also gives attackers less surface to probe.
