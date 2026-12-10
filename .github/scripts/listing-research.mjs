@@ -27,7 +27,6 @@ export const LISTING = new RegExp(
     "developers/docs/smart-contracts/security",
     "staking/(?:pools|saas|solo|dvt)",
     "community/(?:grants|online|get-involved)",
-    "security",
     "bridges",
     "desci",
   ].join("|")})/index\\.md|src/data/(?:${[
@@ -38,7 +37,9 @@ export const LISTING = new RegExp(
     "externalTutorials\\.json",
     "community-meetups\\.json",
     "community/reddit-communities\\.ts",
-  ].join("|")})|app/\\[locale\\]/resources/utils\\.tsx)$`
+  ].join(
+    "|"
+  )})|app/\\[locale\\]/resources/utils\\.tsx|app/\\[locale\\]/security/(?:ethereum|online)/page\\.tsx)$`
 )
 const MAX_LINKED = 10
 const MAX_PAGES = 15

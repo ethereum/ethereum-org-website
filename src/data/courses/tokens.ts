@@ -79,7 +79,7 @@ export const tokensCourse: Course = {
     {
       id: "free",
       icon: "gift",
-      learnMore: "/security/#airdrop-scams",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2, art: "mailbox" },
         { id: "spot", type: "interactive", widget: "token-lure" },
@@ -160,13 +160,13 @@ export const tokensCourse: Course = {
     },
     {
       id: "public",
-      source: "/security/#airdrop-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["leaked", "approved", "public"],
     },
     {
       id: "claim",
-      source: "/security/#airdrop-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["connect", "ignore", "visit"],
     },

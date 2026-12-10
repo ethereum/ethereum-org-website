@@ -104,7 +104,7 @@ export const everydayCourse: Course = {
     {
       id: "undo",
       icon: "shield",
-      learnMore: "/security/",
+      learnMore: "/security/ethereum/",
       steps: [
         { id: "picture", type: "concept", paragraphs: 1, art: "vault" },
         {
@@ -209,7 +209,7 @@ export const everydayCourse: Course = {
     },
     {
       id: "undo",
-      source: "/security/#double-check-transactions",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["bank", "nobody", "support"],
     },
@@ -222,7 +222,7 @@ export const everydayCourse: Course = {
     },
     {
       id: "support",
-      source: "/security/#support-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["send", "scam", "half"],
     },
