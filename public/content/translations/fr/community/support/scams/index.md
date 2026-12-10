@@ -12,20 +12,31 @@ Les arnaques aux cryptomonnaies ciblent des personnes de tous niveaux d'expérie
 <AlertContent>
 <AlertDescription>
 
-**Personne ne peut annuler les transactions sur la chaîne de blocs.** Si quelqu'un vous contacte en prétendant pouvoir récupérer vos fonds moyennant des frais, il s'agit presque certainement d'une deuxième arnaque. Voir les [arnaques à la récupération](#scam-types) ci-dessous.
+**Personne ne peut annuler les transactions sur la chaîne de blocs.** Si quelqu'un vous contacte en prétendant pouvoir récupérer vos fonds moyennant des frais, il s'agit presque certainement d'une deuxième arnaque. Voir les [arnaques à la récupération](#recovery-scams) ci-dessous.
 
 </AlertDescription>
 </AlertContent>
 </Alert>
 
-## Sécuriser vos actifs restants {#secure-assets}
+## Que s'est-il passé ? {#what-happened}
 
-Si vous avez interagi avec un arnaqueur ou si vous soupçonnez que votre portefeuille est compromis, prenez immédiatement ces mesures :
+- [J'ai envoyé de la crypto à un arnaqueur, ou j'ai signé quelque chose que je n'aurais pas dû](#secure-assets)
+- [Mon compte sur une plateforme d'échange a été piraté, ou je ne peux pas retirer mes fonds](#exchanges)
+- [J'ai acheté un jeton qui ne vaut rien ou que je ne peux pas vendre](#worthless-tokens)
+- [J'ai acheté des ETH ou des jetons de réseau de test](#testnet-tokens)
+- [Quelqu'un me propose de récupérer mes fonds](#recovery-scams)
 
-1. **Déplacez les fonds restants** vers un nouveau portefeuille sécurisé auquel l'arnaqueur n'a pas accès
-2. **Révoquez les approbations de jetons.** Les arnaqueurs vous incitent souvent à approuver des dépenses de jetons illimitées. La révocation de ces autorisations empêche que votre portefeuille ne soit davantage vidé
+## Sécurisez vos actifs restants {#secure-assets}
+
+Si vous avez interagi avec un arnaqueur ou si vous soupçonnez que votre portefeuille est compromis, prenez ces mesures immédiatement. Si votre compte est vide, n'y envoyez pas d'ETH pour payer des frais : un compte compromis peut être configuré pour s'emparer instantanément de tout ce qui y arrive.
+
+1. **Déplacez les fonds restants** vers un nouveau portefeuille avec une **nouvelle phrase de récupération**, créé sur un appareil en lequel vous avez confiance. Un nouveau compte dans le même portefeuille n'est pas sûr
+2. **Révoquez les approbations de jetons.** Les arnaqueurs vous incitent souvent à approuver des dépenses illimitées de jetons. La révocation de ces autorisations empêche que votre portefeuille ne se vide davantage. Si votre phrase de récupération ou votre clé privée a été exposée, ignorez cette étape : l'arnaqueur peut déplacer vos jetons directement, considérez donc ce compte comme perdu
 3. **Changez les mots de passe** de tous les comptes de plateformes d'échange qui pourraient y être liés
-4. **Activez l'authentification à deux facteurs (2FA)** sur tous les comptes liés aux cryptos
+4. **Activez l'authentification à deux facteurs (2FA)** sur tous les comptes liés à la crypto
+5. **Vérifiez si votre compte est lié au code de quelqu'un d'autre.** Les arnaqueurs peuvent vous inciter à signer une « délégation de compte » qui leur permet de contrôler votre compte. [Vérifiez s'il y en a une et supprimez-la](/guides/how-to-check-and-remove-eip-7702-delegation/) si vous ne l'avez pas configurée vous-même. Tout comme la révocation, cela n'est utile que si votre phrase de récupération est toujours en sécurité
+
+Si des fonds sont en train d'être siphonnés en ce moment même, [SEAL 911](https://securityalliance.org/our-work/seal-911) vous met en relation avec des chercheurs en sécurité bénévoles qui répondent aux piratages actifs. Ne les contactez que par le biais de leur site web officiel, car les arnaqueurs se font également passer pour des assistants à la récupération.
 
 ### Comment révoquer les approbations de jetons {#revoke-approvals}
 
@@ -41,6 +52,36 @@ Utilisez ces outils pour vérifier et révoquer les approbations :
   Guide étape par étape : Comment révoquer l'accès aux jetons
 </DocLink>
 
+## Si vous utilisez une plateforme d'échange centralisée {#exchanges}
+
+Les plateformes d'échange comme Coinbase, Kraken ou Binance détiennent de la crypto en votre nom. Contrairement à un portefeuille que vous contrôlez, elles peuvent parfois geler ou récupérer des fonds qui se trouvent encore sur leur plateforme, alors contactez-les rapidement.
+
+- **Si votre compte sur une plateforme d'échange a été piraté,** contactez immédiatement l'équipe d'assistance de la plateforme, mais uniquement via son site web ou son application officielle. De faux comptes d'assistance sur les réseaux sociaux et dans les annonces de recherche ciblent les personnes se trouvant exactement dans cette situation. Ensuite, changez votre mot de passe, configurez à nouveau l'authentification à deux facteurs et vérifiez s'il y a des adresses de retrait, des clés API ou des appareils que vous ne reconnaissez pas
+- **Si vous avez envoyé de la crypto depuis une plateforme d'échange à un arnaqueur,** la plateforme ne peut pas annuler le retrait. Signalez-le tout de même à la plateforme d'échange et aux forces de l'ordre. Si les fonds ont atterri sur une autre plateforme d'échange, cette dernière pourrait être en mesure de les geler
+- **Si une « plateforme » ne vous permet pas de retirer** à moins que vous ne payiez d'abord des frais, une taxe ou un dépôt, c'est une arnaque. Arrêtez d'envoyer de l'argent. Les vraies plateformes d'échange déduisent les frais de votre solde ; elles ne vous demandent jamais d'en envoyer davantage au préalable
+- **Si une plateforme d'échange ferme ou gèle les retraits,** la récupération de l'argent passe généralement par une procédure légale officielle, telle qu'une réclamation de faillite. Les arnaqueurs envoient de faux e-mails de type « réclamez vos fonds » qui affichent le nom de la plateforme d'échange mais proviennent d'une adresse différente, alors vérifiez l'adresse e-mail complète de l'expéditeur, pas seulement le nom, et ne suivez que les liens provenant du site web officiel de la plateforme d'échange ou de l'administrateur nommé par le tribunal
+
+## Si vous avez acheté un jeton qui ne vaut rien {#worthless-tokens}
+
+N'importe qui peut créer un jeton, lui donner n'importe quel nom et lui donner l'apparence d'avoir de la valeur, y compris une copie d'un vrai jeton. Si vous en avez acheté un qui s'est effondré à zéro, qui ne peut pas être vendu ou qui s'est avéré être un faux :
+
+- **N'envoyez pas plus d'argent** et n'approuvez rien pour le « débloquer » ou le vendre. Les jetons conçus de manière à ce que seul le créateur puisse les vendre sont un piège courant
+- **Ignorez les jetons que vous n'attendiez pas.** Si l'un d'eux est arrivé dans votre portefeuille, ne visitez pas les liens à son nom et n'essayez pas de le vendre
+- **Vérifiez l'adresse du contrat** par rapport à celle indiquée sur le site web officiel du projet avant d'acheter à nouveau quoi que ce soit
+- **Signalez l'adresse du contrat du jeton** sur Chainabuse ou Etherscan pour avertir les autres
+
+Les pertes dues à la perte de valeur d'un jeton ne peuvent généralement pas être récupérées, et les créateurs anonymes qui abandonnent un projet avec l'argent des investisseurs (un « rug pull ») sont rarement attrapés.
+
+<DocLink href="/guides/how-to-id-scam-tokens/">
+  Comment identifier les jetons frauduleux
+</DocLink>
+
+## Si vous avez acheté des ETH ou des jetons de réseau de test {#testnet-tokens}
+
+Les réseaux de test sont des réseaux d'entraînement pour les développeurs. Leurs ETH et leurs jetons, tels que les ETH Sepolia, sont censés être gratuits et n'ont **aucune valeur réelle**. Si quelqu'un vous a vendu des jetons de réseau de test comme s'ils étaient réels, ou a promis de les convertir en vrais ETH, c'était une arnaque.
+
+Si votre portefeuille affiche un solde auquel vous ne vous attendiez pas, vérifiez sur quel réseau il se trouve. Les développeurs qui ont besoin d'ETH de réseau de test peuvent en obtenir gratuitement via des [faucets](/developers/docs/networks/#sepolia).
+
 ## Signaler les adresses et sites web frauduleux {#report}
 
 Le signalement permet d'avertir d'autres utilisateurs et peut aider les enquêtes des forces de l'ordre. Documentez tout : hachages de transaction, adresses de portefeuille, captures d'écran et toute communication avec l'arnaqueur.
@@ -55,13 +96,13 @@ Le signalement permet d'avertir d'autres utilisateurs et peut aider les enquête
 
 - [PhishTank](https://phishtank.org/) : soumettez et vérifiez les URL d'hameçonnage
 - [Navigation sécurisée Google](https://safebrowsing.google.com/safebrowsing/report_phish/) : signalez les sites d'hameçonnage à Google afin qu'ils soient bloqués dans Chrome et d'autres navigateurs
-- [Netcraft](https://report.netcraft.com/report/mistake) : signalez les sites web malveillants et frauduleux
+- [Netcraft](https://report.netcraft.com/report) : signalez les sites web malveillants et frauduleux
 - Signalez directement sur la plateforme de réseau social où l'arnaque s'est produite (Twitter/X, Discord, Telegram ont tous des fonctionnalités de signalement)
 
 ### Signaler aux forces de l'ordre {#report-law-enforcement}
 
 - **États-Unis :** [FBI Internet Crime Complaint Center (IC3)](https://www.ic3.gov/)
-- **Royaume-Uni :** [Action Fraud](https://www.actionfraud.police.uk/)
+- **Royaume-Uni :** [Report Fraud](https://www.reportfraud.police.uk/) (Angleterre, Pays de Galles et Irlande du Nord ; en Écosse, appelez Police Scotland au 101)
 - **Union européenne :** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Autres pays :** déposez une plainte auprès de votre police locale. La fraude aux cryptomonnaies est un crime dans la plupart des juridictions
 
@@ -82,47 +123,7 @@ Parce qu'Ethereum est décentralisé, aucune autorité centrale ne peut annuler 
 
 Le signalement reste utile. Les signalements aident les forces de l'ordre à traquer les réseaux de fraude organisés, et le signalement des adresses sur Chainabuse et Etherscan avertit les futures victimes potentielles.
 
-## Types d'arnaques à surveiller {#scam-types}
-
-<ExpandableCard
-title="Arnaques aux cadeaux et airdrops"
-contentPreview="Personne ne donne d'ETH gratuitement. Ces offres sont toujours des arnaques."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
-
-Les arnaqueurs créent de faux cadeaux promettant de multiplier vos ETH ou de vous donner des jetons gratuits. Ils se font souvent passer pour des personnalités connues comme Vitalik Buterin. Si vous envoyez des ETH à une adresse de « cadeau », vous ne recevrez rien en retour.
-
-**N'oubliez pas :** Vitalik et d'autres personnalités de premier plan ne vous demanderont jamais de leur envoyer des ETH.
-
-[En savoir plus sur les arnaques courantes](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Usurpation d'identité et faux support"
-contentPreview="Personne d'Ethereum ou d'ethereum.org ne vous contactera jamais en premier."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-Les arnaqueurs se font passer pour des membres de l'équipe Ethereum, des modérateurs ou des agents d'assistance sur Discord, Telegram et les réseaux sociaux. Ils peuvent vous envoyer des messages directs vous proposant de l'aide ou prétendant qu'il y a un problème avec votre compte.
-
-**N'oubliez pas :**
-
-- Il n'y a pas d'« équipe d'assistance Ethereum »
-- Les vrais modérateurs ne vous enverront jamais de message privé en premier
-- Ne partagez jamais votre phrase secrète ou vos clés privées avec qui que ce soit, pour quelque raison que ce soit
-- Ne cliquez jamais sur les liens envoyés dans des messages non sollicités
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Arnaques à la récupération"
-contentPreview="Après avoir été victime d'une arnaque, méfiez-vous des faux « experts en récupération de crypto »."
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
+## Méfiez-vous des arnaques à la récupération {#recovery-scams}
 
 Les arnaques à la récupération ciblent spécifiquement les personnes qui ont déjà perdu des fonds. Les arnaqueurs surveillent les réseaux sociaux à la recherche de personnes parlant d'avoir été arnaquées, puis les contactent en se faisant passer pour des « enquêteurs de la chaîne de blocs » ou des « experts en récupération de crypto ».
 
@@ -130,30 +131,10 @@ Ils promettent de retracer et de récupérer votre crypto volée moyennant des f
 
 **Aucun service légitime ne peut annuler les transactions sur la chaîne de blocs.** Quiconque promet cela ment. C'est l'une des arnaques de suivi les plus courantes.
 
-</ExpandableCard>
+## Apprenez à repérer d'autres arnaques {#scam-types}
 
-<ExpandableCard
-title="Sites web d'hameçonnage et fausses applications"
-contentPreview="Les sites frauduleux imitent les vrais portefeuilles et plateformes d'échange pour voler vos identifiants."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+Les arnaqueurs réutilisent la même poignée d'astuces, des fausses distributions gratuites et usurpateurs d'identité aux pièges à signature. Les apprendre est le meilleur moyen d'éviter d'être à nouveau ciblé.
 
-Les sites d'hameçonnage semblent identiques aux vraies applications de portefeuille, aux plateformes d'échange ou aux plateformes de finance décentralisée (DeFi). Ils vous incitent à saisir votre phrase secrète ou à connecter votre portefeuille, puis vident vos fonds.
-
-**Protégez-vous :**
-
-- Vérifiez toujours l'URL avant de connecter votre portefeuille
-- Ajoutez aux favoris les sites officiels que vous utilisez régulièrement
-- Ne saisissez jamais votre phrase secrète sur un site web. Les applications légitimes ne la demandent jamais
-- Utilisez [PhishTank](https://phishtank.org/) pour vérifier les URL suspectes
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  Comment identifier les jetons frauduleux
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Guide complet sur la sécurité d'Ethereum et la prévention des arnaques
+<DocLink href="/security/scams/">
+  Comment repérer les arnaques aux cryptomonnaies
 </DocLink>
