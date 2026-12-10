@@ -59,9 +59,11 @@ Kryptografické přechody trvají roky, než se bezpečně naplánují a provedo
 
 Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou bezpečnost** a jeho práce je veřejně sledována na [pq.ethereum.org](https://pq.ethereum.org). Aktivní práce zahrnuje podpisy validátorů založené na hashi (leanXMSS) spárované s minimálním zkVM (leanVM), které efektivně agreguje větší kvantově bezpečné podpisy, a týdenní interop devnety s více než 10 klientskými týmy.
 
-Klíčovou součástí strategie přechodu je **EIP-8141**, který zavádí nativní [abstrakci účtu](/roadmap/account-abstraction/). To umožňuje jednotlivým účtům zvolit si vlastní ověřování podpisů, což znamená, že by uživatelé mohli přejít na kvantově bezpečné podpisy, aniž by museli čekat na jedinou migraci v rámci celého protokolu. O EIP-8141 se uvažuje pro upgrade Hegotá. Milníky hlavní postkvantové infrastruktury mají za cíl dokončení přibližně do roku 2029. Jedná se o plánované cíle, které se mohou změnit.
+[Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány k zahrnutí do upgradu Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
 
-<ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+Dne 2. prosince 2026 si Nadace Ethereum [stanovila cíl](https://x.com/ethereumfndn/status/2128199550837948711) pomoci Ethereu dosáhnout postkvantové bezpečnosti před koncem roku 2027. Jedná se o cíl, nikoli o potvrzené datum upgradu.
+
+<ExpandableCard title="Mohou mi dnes kvantové počítače ukrást mé ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je ještě roky vzdálená. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Prozatím nemusíte dělat vůbec nic.
 
@@ -84,7 +86,7 @@ Dosud realizováno:
 Probíhá:
 
 - **Glamsterdam (plánováno na rok 2026)**: Hlavními body jsou ePBS (EIP-7732) a seznamy přístupů na úrovni bloků (EIP-7928), přičemž se zvažuje také přecenění gasu.
-- **Hegotá (plánováno na rok 2027)**: FOCIL (EIP-7805) je hlavním bodem vrstvy konsensu. Zvažuje se zahrnutí: EIP-8141 (nativní abstrakce účtu).
+- **Hegotá (plánováno na rok 2027)**: FOCIL (EIP-7805) je hlavním bodem vrstvy konsensu. K zahrnutí je také naplánován: EIP-8141 (nativní abstrakce účtu).
 - **Průběžně**: Snahy o zjednodušení [EVM](/developers/docs/evm/), harmonizaci klientských implementací a postupné vyřazení zastaralých funkcí pokračují napříč klientskými týmy. Práce na [bezstavovosti](/roadmap/statelessness/) (umožňující účastníkům ověřovat řetězec bez ukládání všech jeho dat) se přepracovává s využitím kvantově bezpečných binárních hashovacích stromů, které by nahradily dřívější návrh [Verkle stromů](/roadmap/verkle-trees/). Konečný přístup zatím nebyl potvrzen.
 
 ## Současný pokrok {#current-progress}
@@ -93,7 +95,7 @@ K polovině roku 2026:
 
 - **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloků běží na devnetech Glamsterdamu. FOCIL je plánován pro Hegotá s cílem v roce 2027.
 - **Finalita**: Minimmit a širší práce na konsensu Lean Ethereum zůstávají v aktivním výzkumu, zatím bez přiřazení k forku.
-- **Kvantová odolnost**: Běží týdenní postkvantové interop devnety a milníky hlavní infrastruktury směřují přibližně k roku 2029.
+- **Kvantová odolnost**: Práce na postkvantových podpisech validátorů a důkazech konsensu pokračují. Nejnovější cíl najdete v [postkvantovém plánu vývoje](/roadmap/security/quantum-resistance/#migration-milestones).
 - **Zjednodušení**: Pectra a Fusaka byly nasazeny; Glamsterdam a Hegotá přinášejí další kolo úklidu.
 
 Žádná část této práce není dokončena a všechny časové osy jsou odhady, které se mohou změnit.
