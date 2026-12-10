@@ -7,7 +7,7 @@ alt: "Ramani ya njia ya Ethereum"
 template: roadmap
 summaryPoints:
   - Kompyuta za kwanta hatimaye zitatishia kriptografia ambayo Ethereum inatumia leo
-  - Taasisi ya Ethereum ina timu maalum ya utafiti wa baada ya kwanta, na ramani ya njia iliyopangwa ya "Lean Ethereum" inayolenga 2029 kwa ulinzi kamili wa baada ya kwanta
+  - Taasisi ya Ethereum inalenga kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji
   - Fedha zako ziko salama leo na programu ya mkoba itakuongoza kupitia uhamiaji wa siku zijazo
 ---
 
@@ -74,7 +74,7 @@ Mbinu zote mbili bado zinafanyiwa utafiti kwa ufanisi na utendaji katika kiwango
 
 **Tofauti muhimu**: Akaunti ambazo zimepokea Etha pekee na hazijawahi kutuma muamala hazijafichua ufunguo wao wa umma. Anwani pekee (heshi ya ufunguo wa umma) ndiyo inayoonekana, ambayo hutoa ulinzi wa ziada.
 
-**Mbinu**: Badala ya uhamiaji mmoja wa itifaki nzima, Ethereum inapanga kutumia [udhanifu wa akaunti](/roadmap/account-abstraction/) (haswa EIP-8141, inayozingatiwa kwa Hegotá katika nusu ya pili ya 2026) kuwapa watumiaji **wepesi wa sahihi**. Akaunti binafsi zinaweza kubadili kwenda kwenye mpango wa sahihi wa baada ya kwanta bila kusubiri itifaki nzima kubadilika.
+**Mbinu**: Badala ya uhamiaji mmoja wa itifaki nzima, Ethereum inapanga kutumia [udhanifu wa akaunti](/roadmap/account-abstraction/) (hasa EIP-8141, iliyopangwa kujumuishwa kwenye Hegotá, ambayo inalengwa kwa 2027) kuwapa watumiaji **wepesi wa sahihi**. Akaunti binafsi zinaweza kubadili kwenda kwenye mpango wa sahihi wa baada ya kwanta bila kusubiri itifaki nzima kubadilika.
 
 Hii ni mbinu ya kiutendaji. Watumiaji na mikoba inayotaka ulinzi wa baada ya kwanta mapema wanaweza kuikubali kwa hiari, huku uhamiaji mpana ukifanyika kadiri muda unavyopita.
 
@@ -112,22 +112,22 @@ Taasisi ya Ethereum iliunda timu maalum ya Usalama wa Baada ya Kwanta mnamo Janu
 
 ### Hatua muhimu za uhamiaji {#migration-milestones}
 
-Timu imeelezea mfululizo wa uboreshaji wa itifaki ili kuanzisha hatua kwa hatua kriptografia ya baada ya kwanta kwenye Ethereum. Hizi ni hatua muhimu za kupanga, sio ahadi zilizohakikishwa. Majina na mpangilio vinaweza kubadilika.
+[Rasimu ya ramani ya njia ya Ethereum L1](https://strawmap.org/) inachora jinsi Ethereum inavyoweza kuanzisha kriptografia ya baada ya kwanta kupitia maboresho kadhaa. Hatua muhimu hapa chini zinaonyesha mfuatano mmoja unaowezekana. Yaliyomo na mpangilio wake unaweza kubadilika, na jedwali hili si ratiba iliyothibitishwa ya mchepuo.
 
-| Hatua muhimu | Inachotambulisha |
+| Hatua muhimu ya kielelezo | Kazi iliyopendekezwa |
 |-----------|--------------------|
-| I* | Sajili ya ufunguo wa PQ. Wathibitishaji wanaweza kusajili funguo za umma za baada ya kwanta pamoja na funguo zilizopo za BLS. |
-| J* | Mikusanyiko ya awali ya uthibitishaji wa sahihi ya PQ. Mikataba mahiri na mikoba inaweza kuthibitisha sahihi za PQ kiasili. |
-| L* | Uthibitisho wa PQ na uthibitisho wa wakati halisi wa tabaka la mwafaka kupitia leanVM. Wathibitishaji wanaanza kutumia sahihi za PQ kwa mwafaka. |
-| M* | Mkusanyiko kamili wa sahihi ya PQ na vifungamanisho vya blobu vilivyo salama kwa PQ. |
+| I* | Sajili ya ufunguo wa PQ. Wathibitishaji wanaweza kusajili funguo za umma za baada ya kwanta pamoja na funguo za BLS zilizopo. |
+| J* | Mikusanyiko ya awali ya uthibitishaji wa sahihi wa PQ. Mikataba mahiri na mikoba inaweza kuthibitisha sahihi za PQ kiasili. |
+| L* | Uthibitisho wa PQ na uthibitisho wa wakati halisi wa tabaka la mwafaka kupitia leanVM. Wathibitishaji wanaanza kutumia sahihi za PQ kwa ajili ya mwafaka. |
+| M* | Ujumlishaji kamili wa sahihi wa PQ na vifungamanisho vya blobu vilivyo salama kwa PQ. |
 
-**Lengo**: Hatua muhimu za mchepuo zilizopangwa zinalenga kukamilika kwa miundombinu ya msingi ya baada ya kwanta ifikapo takriban 2029. Uhamiaji kamili wa tabaka la utekelezaji na mfumo wa ikolojia unaendelea zaidi ya hapo.
+**Lengo**: Mnamo Desemba 2, 2026, Taasisi ya Ethereum [ilisema inalenga kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027](https://x.com/ethereumfndn/status/2128199550837948711), bila kuhatarisha usalama, uhai, au ugatuzi uliopo wa mtandao. Lengo hilo halipangi tarehe ya Hegotá, I*, au wakati mikoba na programu zitakapomaliza kuhamia.
 
 ## Watumiaji wanahitaji kufanya nini? {#what-users-need-to-do}
 
 **Sasa hivi: hakuna.** Fedha zako ziko salama. Hakuna kompyuta ya kwanta leo inayoweza kutishia kriptografia ya Ethereum.
 
-**Katika siku zijazo**: Pindi mipango ya sahihi ya baada ya kwanta itakapoungwa mkono kwa upana kwenye Ethereum (inatarajiwa kufuatia mchepuo mgumu wa Hegotá na utekelezaji wa EIP-8141), utataka kuhamisha akaunti yako kwenye sahihi salama kwa kwanta. Programu ya mkoba itakuongoza kupitia mpito huu.
+**Katika siku zijazo**: [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), iliyopangwa kwa ajili ya Hegotá, itasaidia mikoba kupitisha sahihi zilizo salama kwa kwanta. Uboreshaji pekee hautafanya akaunti kuwa salama kwa kwanta au kupanga tarehe ya uhamiaji wa mikoba. Wakati mkoba wako utakapounga mkono mabadiliko haya, fuata mwongozo wake wa uhamiaji.
 
 Ikiwa akaunti yako haijawahi kutuma muamala (ikimaanisha ufunguo wako wa umma haujafichuliwa mnyororoni), ina tabaka la ziada la ulinzi. Lakini akaunti zote zinapaswa kuhamia hatimaye.
 

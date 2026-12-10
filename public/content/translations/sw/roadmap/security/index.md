@@ -59,9 +59,11 @@ Mabadiliko ya kriptografia huchukua miaka kupanga na kutekeleza kwa usalama, kwa
 
 Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo Januari 2026, na kazi yake inafuatiliwa hadharani kwenye [pq.ethereum.org](https://pq.ethereum.org). Kazi inayoendelea inajumuisha sahihi za mthibitishaji zinazotegemea heshi (leanXMSS) zilizooanishwa na zkVM ndogo (leanVM) ambayo inakusanya sahihi kubwa zaidi zilizo salama dhidi ya kwanta kwa ufanisi, na devnets za mwingiliano za kila wiki zenye zaidi ya timu 10 za wateja.
 
-Sehemu muhimu ya mkakati wa mpito ni **EIP-8141**, ambayo inaleta [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia. Hii inaruhusu akaunti binafsi kuchagua uthibitishaji wao wenyewe wa sahihi, ikimaanisha watumiaji wanaweza kubadili kwenda kwenye sahihi zilizo salama dhidi ya kwanta bila kusubiri uhamiaji mmoja wa itifaki nzima. EIP-8141 inafikiriwa kwa uboreshaji wa Hegotá. Hatua kuu za miundombinu ya baada ya kwanta zinalenga kukamilika ifikapo takriban 2029. Haya ni malengo ya mipango na yanaweza kubadilika.
+[Miamala ya Fremu (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [imepangiwa kujumuishwa kwenye Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ingeruhusu akaunti kuchagua jinsi ya kuthibitisha miamala kupitia [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia, na kuipa mikoba njia ya kutumia saini salama dhidi ya kwanta. Hiyo ni hatua moja, si uhamiaji wa mtandao mzima.
 
-<ExpandableCard title="Je, kompyuta za quantum zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+Mnamo Desemba 2, 2026, Taasisi ya Ethereum [iliweka lengo lake](https://x.com/ethereumfndn/status/2128199550837948711) la kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji.
+
+<ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Wakati mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamiaji. Kwa sasa, hakuna unachohitaji kufanya.
 
@@ -84,7 +86,7 @@ Iliyowasilishwa hadi sasa:
 Inayoendelea:
 
 - **Glamsterdam (inayolengwa kwa 2026)**: Vipengele vikuu ni ePBS (EIP-7732) na orodha za ufikiaji za kiwango cha kitalu (EIP-7928), huku upangaji upya wa bei ya gesi pia ukifikiriwa.
-- **Hegotá (inayolengwa kwa 2027)**: FOCIL (EIP-7805) ndicho kipengele kikuu cha tabaka la mwafaka. Kinachofikiriwa kujumuishwa: EIP-8141 (udhanifu wa akaunti asilia).
+- **Hegotá (inayolengwa kwa 2027)**: FOCIL (EIP-7805) ndicho kipengele kikuu cha tabaka la mwafaka. Pia imepangiwa kujumuishwa: EIP-8141 (udhanifu wa akaunti asilia).
 - **Inayoendelea**: Juhudi za kurahisisha [EVM](/developers/docs/evm/), kuoanisha utekelezaji wa wateja, na kuondoa hatua kwa hatua vipengele vilivyopitwa na wakati zinaendelea katika timu zote za wateja. Kazi kuhusu [ubilahali](/roadmap/statelessness/) (kuruhusu washiriki kuthibitisha mnyororo bila kuhifadhi data yake yote) inaundwa upya kulingana na miti ya heshi ya mfumo wa namba mbili iliyo salama dhidi ya kwanta, ambayo ingechukua nafasi ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/). Mbinu ya mwisho bado haijathibitishwa.
 
 ## Maendeleo ya sasa {#current-progress}
@@ -93,7 +95,7 @@ Kufikia katikati ya 2026:
 
 - **Ujenzi wa kitalu na upinzani wa udhibiti**: ePBS na orodha za ufikiaji za kiwango cha kitalu zinaendeshwa kwenye devnets za Glamsterdam. FOCIL imepangwa kwa Hegotá, inayolengwa kwa 2027.
 - **Ukamilifu**: Minimmit na kazi pana ya mwafaka ya Lean Ethereum zinasalia katika utafiti unaoendelea bila kupangiwa mchepuo bado.
-- **Upinzani wa kwanta**: Devnets za mwingiliano za baada ya kwanta za kila wiki zinaendeshwa, na hatua kuu za miundombinu zinalenga takriban 2029.
+- **Upinzani wa kwanta**: Kazi kuhusu saini za mthibitishaji za baada ya kwanta na uthibitisho wa mwafaka inaendelea. Tazama [ramani ya njia ya baada ya kwanta](/roadmap/security/quantum-resistance/#migration-milestones) kwa lengo la hivi punde.
 - **Urahisishaji**: Pectra na Fusaka zilitolewa; Glamsterdam na Hegotá zinabeba awamu inayofuata ya usafishaji.
 
 Hakuna sehemu ya kazi hii iliyokamilika, na ratiba zote ni makadirio ambayo yanaweza kubadilika.
