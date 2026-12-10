@@ -6,9 +6,9 @@ image: /images/roadmap/roadmap-future.png
 alt: "Hoja de ruta de Ethereum"
 template: roadmap
 summaryPoints:
-  - Las computadoras cuánticas eventualmente amenazarán la criptografía que Ethereum utiliza en la actualidad
+  - Las computadoras cuánticas eventualmente amenazarán la criptografía que Ethereum utiliza hoy en día
   - La Fundación Ethereum tiene como objetivo ayudar a que Ethereum alcance la seguridad poscuántica antes de finales de 2027. Este es un objetivo, no una fecha de actualización confirmada
-  - Tus fondos están seguros hoy y el software de la billetera te guiará a través de la migración futura
+  - Tus fondos están seguros hoy y el software de la billetera te guiará a través de la futura migración
 ---
 
 Las computadoras cuánticas eventualmente podrán romper los métodos criptográficos que aseguran Ethereum y la mayoría de los otros sistemas digitales en la actualidad. Esta página explica qué significa eso, cómo la red está desarrollando proactivamente mejoras para mitigar este riesgo y lo que necesitas saber.
@@ -119,7 +119,7 @@ El [borrador de la hoja de ruta de la L1 de Ethereum](https://strawmap.org/) esb
 | I* | Registro de claves PQ. Los validadores pueden registrar claves públicas poscuánticas junto con las claves BLS existentes. |
 | J* | Precompilaciones de verificación de firmas PQ. Los contratos inteligentes y las billeteras pueden verificar firmas PQ de forma nativa. |
 | L* | Atestaciones PQ y pruebas de la capa de consenso en tiempo real a través de leanVM. Los validadores comienzan a usar firmas PQ para el consenso. |
-| M* | Agregación completa de firmas PQ y compromisos de blob seguros contra ataques poscuánticos. |
+| M* | Agregación completa de firmas PQ y compromisos de blob seguros contra ataques PQ. |
 
 **Objetivo**: El 2 de diciembre de 2026, la Fundación Ethereum [dijo que tiene como objetivo ayudar a que Ethereum alcance la seguridad poscuántica antes de finales de 2027](https://x.com/ethereumfndn/status/2128199550837948711), sin comprometer la seguridad, la vitalidad o la descentralización existentes de la red. Ese objetivo no establece una fecha para Hegotá, I*, ni para cuándo las billeteras y aplicaciones terminarán de migrar.
 

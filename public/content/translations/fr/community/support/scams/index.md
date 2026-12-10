@@ -26,14 +26,14 @@ Les arnaques aux cryptomonnaies ciblent des personnes de tous niveaux d'expérie
 - [J'ai acheté des ETH ou des jetons de réseau de test](#testnet-tokens)
 - [Quelqu'un me propose de récupérer mes fonds](#recovery-scams)
 
-## Sécurisez vos actifs restants {#secure-assets}
+## Sécuriser vos actifs restants {#secure-assets}
 
 Si vous avez interagi avec un arnaqueur ou si vous soupçonnez que votre portefeuille est compromis, prenez ces mesures immédiatement. Si votre compte est vide, n'y envoyez pas d'ETH pour payer des frais : un compte compromis peut être configuré pour s'emparer instantanément de tout ce qui y arrive.
 
 1. **Déplacez les fonds restants** vers un nouveau portefeuille avec une **nouvelle phrase de récupération**, créé sur un appareil en lequel vous avez confiance. Un nouveau compte dans le même portefeuille n'est pas sûr
 2. **Révoquez les approbations de jetons.** Les arnaqueurs vous incitent souvent à approuver des dépenses illimitées de jetons. La révocation de ces autorisations empêche que votre portefeuille ne se vide davantage. Si votre phrase de récupération ou votre clé privée a été exposée, ignorez cette étape : l'arnaqueur peut déplacer vos jetons directement, considérez donc ce compte comme perdu
 3. **Changez les mots de passe** de tous les comptes de plateformes d'échange qui pourraient y être liés
-4. **Activez l'authentification à deux facteurs (2FA)** sur tous les comptes liés à la crypto
+4. **Activez l'authentification à deux facteurs (2FA)** sur tous les comptes liés aux cryptos
 5. **Vérifiez si votre compte est lié au code de quelqu'un d'autre.** Les arnaqueurs peuvent vous inciter à signer une « délégation de compte » qui leur permet de contrôler votre compte. [Vérifiez s'il y en a une et supprimez-la](/guides/how-to-check-and-remove-eip-7702-delegation/) si vous ne l'avez pas configurée vous-même. Tout comme la révocation, cela n'est utile que si votre phrase de récupération est toujours en sécurité
 
 Si des fonds sont en train d'être siphonnés en ce moment même, [SEAL 911](https://securityalliance.org/our-work/seal-911) vous met en relation avec des chercheurs en sécurité bénévoles qui répondent aux piratages actifs. Ne les contactez que par le biais de leur site web officiel, car les arnaqueurs se font également passer pour des assistants à la récupération.
@@ -136,5 +136,5 @@ Ils promettent de retracer et de récupérer votre crypto volée moyennant des f
 Les arnaqueurs réutilisent la même poignée d'astuces, des fausses distributions gratuites et usurpateurs d'identité aux pièges à signature. Les apprendre est le meilleur moyen d'éviter d'être à nouveau ciblé.
 
 <DocLink href="/security/scams/">
-  Comment repérer les arnaques aux cryptomonnaies
+  Comment repérer les arnaques crypto
 </DocLink>

@@ -1,6 +1,6 @@
 ---
-title: "Powszechne błędne przekonania na temat Ethereum"
-description: "Wyjaśnienie najczęstszych nieporozumień dotyczących działania Ethereum."
+title: Powszechne błędne przekonania na temat Ethereum
+description: Wyjaśnienie najczęstszych nieporozumień dotyczących działania Ethereum.
 lang: pl
 ---
 

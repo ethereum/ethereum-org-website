@@ -63,7 +63,7 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 Dne 2. prosince 2026 si Nadace Ethereum [stanovila cíl](https://x.com/ethereumfndn/status/2128199550837948711) pomoci Ethereu dosáhnout postkvantové bezpečnosti před koncem roku 2027. Jedná se o cíl, nikoli o potvrzené datum upgradu.
 
-<ExpandableCard title="Mohou mi dnes kvantové počítače ukrást mé ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je ještě roky vzdálená. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Prozatím nemusíte dělat vůbec nic.
 

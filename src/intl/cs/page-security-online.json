@@ -71,7 +71,7 @@
   "page-security-online-compromised-step-2": "Zkontrolujte e-mail a telefonní číslo pro obnovení, pravidla pro přeposílání a připojené aplikace.",
   "page-security-online-compromised-step-3": "Zapněte silnější dvoufázové ověření, ideálně přístupový klíč nebo bezpečnostní klíč.",
   "page-security-online-compromised-step-4": "Změňte heslo všude jinde, kde jste ho použili.",
-  "page-security-online-compromised-step-5": "Pokud se to týká krypta, vytvořte si novou peněženku s novou frází pro obnovení na zařízení, kterému důvěřujete, okamžitě tam přesuňte své zbývající prostředky a postupujte podle našich <a>kroků pro obnovu po podvodu</a>.",
+  "page-security-online-compromised-step-5": "Pokud se to týká krypta, vytvořte si novou peněženku s novou obnovovací frází na zařízení, kterému důvěřujete, okamžitě tam přesuňte své zbývající prostředky a postupujte podle našich <a>kroků pro obnovu po podvodu</a>.",
   "page-security-online-privacy-title": "Soukromí je bezpečnostní nástroj",
   "page-security-online-privacy-description": "Čím méně osobních údajů o vás je venku, tím těžší je se na vás zaměřit. Zprostředkovatelé dat prodávají telefonní čísla, adresy a e-mailové adresy, které usnadňují phishing a SIM swapy.",
   "page-security-online-privacy-cta": "Chraňte své soukromí online",
@@ -84,5 +84,5 @@
   "page-security-online-pathway-why-title": "Proč na bezpečnosti záleží",
   "page-security-online-pathway-why-description": "Jak je Ethereum zabezpečeno bez jediné řídící společnosti a kdo chrání každou vrstvu.",
   "page-security-online-pathway-ethereum-title": "Jak udržet své krypto v bezpečí",
-  "page-security-online-pathway-ethereum-description": "Chraňte svou frázi pro obnovení, vyberte si bezpečnou peněženku a zkontrolujte, co podepisujete, než to schválíte."
+  "page-security-online-pathway-ethereum-description": "Chraňte svou obnovovací frázi, vyberte si bezpečnou peněženku a zkontrolujte, co podepisujete, než to schválíte."
 }

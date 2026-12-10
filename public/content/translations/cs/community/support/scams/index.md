@@ -125,11 +125,11 @@ Nahlašování má přesto smysl. Hlášení pomáhají orgánům činným v tre
 
 ## Dávejte si pozor na podvody s obnovou prostředků {#recovery-scams}
 
-Podvody s obnovou prostředků se specificky zaměřují na lidi, kteří již o prostředky přišli. Podvodníci sledují sociální sítě a hledají lidi, kteří mluví o tom, že byli podvedeni, a poté je kontaktují a vydávají se za „vyšetřovatele blockchainu“ nebo „experty na obnovu krypta“.
+Podvody s obnovou prostředků se specificky zaměřují na lidi, kteří již o prostředky přišli. Podvodníci sledují sociální sítě a hledají lidi, kteří mluví o tom, že byli podvedeni, a poté je kontaktují a vydávají se za "vyšetřovatele blockchainu" nebo "experty na obnovu krypta".
 
-Slibují, že za poplatek předem vystopují a získají zpět vaše ukradené krypto. Poté, co zaplatíte, zmizí.
+Slibují, že za poplatek předem vystopují a získají zpět vaše ukradené krypto. Jakmile zaplatíte, zmizí.
 
-**Žádná legitimní služba nemůže zvrátit transakce na blockchainu.** Kdokoli, kdo to slibuje, lže. Jedná se o jeden z nejběžnějších následných podvodů.
+**Žádná legitimní služba nemůže zvrátit transakce na blockchainu.** Každý, kdo to slibuje, lže. Jedná se o jeden z nejběžnějších následných podvodů.
 
 ## Typy podvodů, na které si dát pozor {#scam-types}
 

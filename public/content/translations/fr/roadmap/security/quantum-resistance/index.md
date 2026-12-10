@@ -119,7 +119,7 @@ Le [projet de feuille de route L1 d'Ethereum](https://strawmap.org/) esquisse la
 | I* | Registre de clés PQ. Les validateurs peuvent enregistrer des clés publiques post-quantiques aux côtés des clés BLS existantes. |
 | J* | Précompilations de vérification de signature PQ. Les contrats intelligents et les portefeuilles peuvent vérifier les signatures PQ de manière native. |
 | L* | Attestations PQ et preuves de la couche de consensus en temps réel via leanVM. Les validateurs commencent à utiliser les signatures PQ pour le consensus. |
-| M* | Agrégation complète de signatures PQ et engagements de blob sécurisés PQ. |
+| M* | Agrégation complète des signatures PQ et engagements de blob sécurisés contre les attaques quantiques (PQ-safe). |
 
 **Objectif** : Le 2 décembre 2026, la Fondation Ethereum [a déclaré qu'elle visait à aider Ethereum à atteindre la sécurité post-quantique avant la fin de 2027](https://x.com/ethereumfndn/status/2128199550837948711), sans compromettre la sécurité, la vivacité ou la décentralisation existantes du réseau. Cet objectif ne fixe pas de date pour Hegotá, I*, ou pour la fin de la migration des portefeuilles et des applications.
 
@@ -127,7 +127,7 @@ Le [projet de feuille de route L1 d'Ethereum](https://strawmap.org/) esquisse la
 
 **Pour le moment : rien.** Vos fonds sont en sécurité. Aucun ordinateur quantique ne peut aujourd'hui menacer la cryptographie d'Ethereum.
 
-**À l'avenir** : Les [transactions de trame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), prévues pour Hegotá, aideraient les portefeuilles à adopter des signatures résistantes aux ordinateurs quantiques. La mise à niveau à elle seule ne rendrait pas les comptes résistants aux ordinateurs quantiques et ne fixerait pas de date pour les migrations de portefeuilles. Lorsque votre portefeuille prendra en charge ce changement, suivez ses instructions de migration.
+**À l'avenir** : Les [transactions Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), prévues pour Hegotá, aideraient les portefeuilles à adopter des signatures résistantes aux ordinateurs quantiques. La mise à niveau à elle seule ne rendrait pas les comptes résistants aux ordinateurs quantiques et ne fixerait pas de date pour les migrations de portefeuilles. Lorsque votre portefeuille prendra en charge ce changement, suivez ses instructions de migration.
 
 Si votre compte n'a jamais envoyé de transaction (ce qui signifie que votre clé publique n'a pas été exposée onchain), il bénéficie d'une couche de protection supplémentaire. Mais tous les comptes devront finir par migrer.
 

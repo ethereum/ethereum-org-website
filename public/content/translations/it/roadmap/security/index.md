@@ -59,7 +59,7 @@ Le transizioni crittografiche richiedono anni per essere pianificate ed eseguite
 
 La Fondazione Ethereum ha formato un **team dedicato alla sicurezza post-quantistica** a gennaio 2026 e il suo lavoro è tracciato pubblicamente su [pq.ethereum.org](https://pq.ethereum.org). Il lavoro attivo include firme dei validatori basate su hash (leanXMSS) abbinate a una zkVM minima (leanVM) che aggrega in modo efficiente le firme quantum-safe più grandi, e devnet di interoperabilità settimanali con più di 10 team di client.
 
-[Le Frame Transaction (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme quantum-safe. Questo è un passo, non una migrazione a livello di rete.
+[Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
 
 Il 2 dicembre 2026, la Fondazione Ethereum [ha stabilito il suo obiettivo](https://x.com/ethereumfndn/status/2128199550837948711) di aiutare Ethereum a raggiungere la sicurezza post-quantistica prima della fine del 2027. Questo è un obiettivo, non una data di aggiornamento confermata.
 

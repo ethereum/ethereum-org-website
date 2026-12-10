@@ -1,6 +1,6 @@
 ---
-title: "Časté mylné představy o Ethereu"
-description: "Objasnění nejčastějších nedorozumění o tom, jak Ethereum funguje."
+title: Časté mylné představy o Ethereu
+description: Objasnění nejčastějších nedorozumění o tom, jak Ethereum funguje.
 lang: cs
 ---
 

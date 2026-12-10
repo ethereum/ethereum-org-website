@@ -1,6 +1,6 @@
 ---
 title: Fraintendimenti comuni su Ethereum
-description: "Chiarire i malintesi più comuni su come funziona Ethereum."
+description: Chiarire i malintesi più comuni su come funziona Ethereum.
 lang: it
 ---
 

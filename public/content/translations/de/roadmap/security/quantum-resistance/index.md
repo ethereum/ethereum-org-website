@@ -116,10 +116,10 @@ Die [Entwurfs-Roadmap für Ethereum L1](https://strawmap.org/) skizziert, wie Et
 
 | Illustrativer Meilenstein | Vorgeschlagene Arbeit |
 |-----------|--------------------|
-| I* | PQ-Schlüssel-Registrierung. Validatoren können öffentliche Post-Quanten-Schlüssel neben bestehenden BLS-Schlüsseln registrieren. |
+| I* | PQ-Schlüsselregistrierung. Validatoren können Post-Quanten-öffentliche Schlüssel neben bestehenden BLS-Schlüsseln registrieren. |
 | J* | Precompiles zur PQ-Signaturverifizierung. Smart Contracts und Wallets können PQ-Signaturen nativ verifizieren. |
-| L* | PQ-Attestierungen und Echtzeit-Konsensschicht-Beweise über leanVM. Validatoren beginnen, PQ-Signaturen für den Konsens zu verwenden. |
-| M* | Vollständige PQ-Signatur-Aggregation und PQ-sichere Blob-Commitments. |
+| L* | PQ-Attestierungen und Echtzeit-Beweise der Konsensschicht über leanVM. Validatoren beginnen, PQ-Signaturen für den Konsens zu verwenden. |
+| M* | Vollständige PQ-Signaturaggregation und PQ-sichere Blob-Commitments. |
 
 **Ziel**: Am 2. Dezember 2026 [erklärte die Ethereum Foundation, dass sie das Ziel hat, Ethereum dabei zu helfen, vor Ende 2027 Post-Quanten-Sicherheit zu erreichen](https://x.com/ethereumfndn/status/2128199550837948711), ohne die bestehende Sicherheit, Liveness oder Dezentralisierung des Netzwerks zu beeinträchtigen. Dieses Ziel legt kein Datum für Hegotá, I* oder den Abschluss der Migration von Wallets und Anwendungen fest.
 

@@ -63,13 +63,13 @@ As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) est�
 
 Em 2 de dezembro de 2026, a Fundação Ethereum [estabeleceu sua meta](https://x.com/ethereumfndn/status/2128199550837948711) de ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027. Esta é uma meta, não uma data de atualização confirmada.
 
-<ExpandableCard title="Os computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. O trabalho descrito nesta página é uma preparação inicial para uma ameaça que ainda está a anos de distância. Quando as carteiras pós-quânticas estiverem disponíveis, o software da carteira o guiará pela migração. Por enquanto, não há nada que você precise fazer.
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre resistência quântica</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre a resistência quântica</ButtonLink>
 
 ## Protocolo mais simples e eficiente {#simpler-and-more-efficient-protocol}
 
@@ -86,7 +86,7 @@ Entregue até agora:
 Em andamento:
 
 - **Glamsterdam (prevista para 2026)**: Os destaques são o ePBS (EIP-7732) e as listas de acesso no nível do bloco (EIP-7928), com a reprecificação do gás também sendo considerada.
-- **Hegotá (prevista para 2027)**: FOCIL (EIP-7805) é o destaque da camada de consenso. Também programado para inclusão: EIP-8141 (abstração de conta nativa).
+- **Hegotá (prevista para 2027)**: O FOCIL (EIP-7805) é o destaque da camada de consenso. Também programado para inclusão: EIP-8141 (abstração de conta nativa).
 - **Contínuo**: Os esforços para simplificar a [EVM](/developers/docs/evm/), harmonizar as implementações de clientes e eliminar gradualmente os recursos obsoletos continuam nas equipes de clientes. O trabalho na [ausência de estado](/roadmap/statelessness/) (permitindo que os participantes verifiquem a cadeia sem armazenar todos os seus dados) está sendo redesenhado em torno de árvores de hash binárias seguras contra computadores quânticos, que substituiriam o design anterior da [árvore Verkle](/roadmap/verkle-trees/). A abordagem final ainda não foi confirmada.
 
 ## Progresso atual {#current-progress}

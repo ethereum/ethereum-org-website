@@ -1,5 +1,5 @@
 ---
-title: "Idées reçues courantes sur Ethereum"
+title: Idées reçues courantes sur Ethereum
 description: Dissiper les malentendus les plus courants sur le fonctionnement d'Ethereum.
 lang: fr
 ---

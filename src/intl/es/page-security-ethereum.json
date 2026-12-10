@@ -1,7 +1,7 @@
 {
-  "page-security-ethereum-meta-title": "Cómo mantener tus cripto seguras en Ethereum",
+  "page-security-ethereum-meta-title": "Cómo mantener tus cripto a salvo en Ethereum",
   "page-security-ethereum-meta-description": "Pasos prácticos para proteger tu frase de recuperación, elegir una billetera segura, verificar lo que firmas y gestionar las aprobaciones de tokens en Ethereum.",
-  "page-security-ethereum-title": "Cómo mantener tus cripto seguras",
+  "page-security-ethereum-title": "Cómo mantener tus cripto a salvo",
   "page-security-ethereum-hero-description": "Pasos prácticos para proteger tu frase de recuperación, elegir una billetera segura y verificar lo que estás firmando antes de aprobarlo.",
   "page-security-ethereum-hero-cta": "Comencemos",
   "page-security-ethereum-summary-title": "Resumen",
@@ -66,7 +66,7 @@
   "page-security-ethereum-approvals-list-3": "<strong>Delegaciones de cuenta:</strong> desde la actualización Pectra en 2025, una firma puede permitir que tu cuenta normal ejecute código de contrato inteligente (EIP-7702). Solo acepta las delegaciones que tu propia billetera ofrezca, como parte de una función que hayas decidido activar. Una delegación permanece hasta que la eliminas, así que <a>verifica tu cuenta en cada red que uses</a>.",
   "page-security-ethereum-approvals-list-4": "<strong>Agentes de IA:</strong> si dejas que un agente de IA opere o pague por ti, dale una cuenta separada que contenga solo lo que necesita, con límites de gasto si tu billetera los soporta. Cualquier cosa que el agente lea, desde una página web hasta un mensaje, puede ocultar instrucciones que lo engañen para enviar tus fondos a otro lado.",
   "page-security-ethereum-approvals-tools": "Herramientas como <revoke>Revoke.cash</revoke> y <revokescout>Revokescout</revokescout> muestran tus aprobaciones activas y te permiten eliminarlas.",
-  "page-security-ethereum-approvals-cta": "Cómo revocar el acceso a tokens",
+  "page-security-ethereum-approvals-cta": "Cómo revocar el acceso a los tokens",
   "page-security-ethereum-website-title": "Verifica el sitio web, no solo el enlace",
   "page-security-ethereum-website-description": "La mayoría de las personas usan aplicaciones de Ethereum a través de sitios web, y los sitios web pueden ser falsificados o hackeados.",
   "page-security-ethereum-website-list-1": "<strong>Usa marcadores.</strong> Abre las aplicaciones que usas desde tus marcadores, no desde resultados de búsqueda o anuncios, que los estafadores compran para hacerse pasar por aplicaciones reales.",
@@ -92,11 +92,11 @@
   "page-security-ethereum-next-description-2": "Ethereum también se está preparando para trasladar las cuentas a firmas seguras contra la computación cuántica, con el objetivo de estar listos para finales de 2027. Cuando llegue el momento, tu billetera te guiará a través del proceso. <strong>Nunca confíes en nadie que diga que debes enviar tus ETH a algún lugar para \"actualizarlos\".</strong>",
   "page-security-ethereum-further-reading-title": "Lecturas adicionales",
   "page-security-ethereum-reference-use-wallet": "<a>Cómo usar una billetera</a>",
-  "page-security-ethereum-reference-revoke": "<a>Cómo revocar el acceso a tokens</a>",
+  "page-security-ethereum-reference-revoke": "<a>Cómo revocar el acceso a los tokens</a>",
   "page-security-ethereum-reference-scam-tokens": "<a>Cómo identificar tokens fraudulentos</a>",
   "page-security-ethereum-reference-physical-attacks": "<a>Ataques físicos conocidos a poseedores de cripto</a> - Jameson Lopp",
   "page-security-ethereum-pathway-why-title": "Por qué importa la seguridad",
   "page-security-ethereum-pathway-why-description": "Cómo se asegura Ethereum sin una sola empresa a cargo, y quién protege cada capa.",
-  "page-security-ethereum-pathway-scams-title": "Cómo detectar estafas cripto",
-  "page-security-ethereum-pathway-scams-description": "Aprende las señales de alerta detrás de las estafas más comunes, desde sorteos falsos hasta trampas de firma."
+  "page-security-ethereum-pathway-scams-title": "Cómo detectar estafas de cripto",
+  "page-security-ethereum-pathway-scams-description": "Aprende las señales de alerta detrás de las estafas más comunes, desde sorteos falsos hasta trampas de firmas."
 }

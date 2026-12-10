@@ -32,7 +32,7 @@ Se você interagiu com um golpista ou suspeita que sua carteira esteja compromet
 
 1. **Mova os fundos restantes** para uma nova carteira com uma **nova frase de recuperação**, criada em um dispositivo em que você confia. Uma nova conta dentro da mesma carteira não é segura
 2. **Revogue as aprovações de token.** Os golpistas costumam enganar você para aprovar gastos ilimitados de tokens. Revogar essas permissões evita que sua carteira continue sendo esvaziada. Se sua frase de recuperação ou chave privada foi exposta, pule esta etapa: o golpista pode mover seus tokens diretamente, então trate essa conta como perdida
-3. **Altere as senhas** de quaisquer contas de corretoras que possam estar vinculadas
+3. **Altere as senhas** de quaisquer contas de corretoras (exchanges) que possam estar vinculadas
 4. **Ative a autenticação de dois fatores (2FA)** em todas as contas relacionadas a cripto
 5. **Verifique se sua conta está vinculada ao código de outra pessoa.** Os golpistas podem enganar você para assinar uma "delegação de conta" que permite que eles controlem sua conta. [Verifique se há alguma e remova-a](/guides/how-to-check-and-remove-eip-7702-delegation/) se você não a configurou. Assim como a revogação, isso só ajuda se sua frase de recuperação ainda estiver segura
 
@@ -127,14 +127,14 @@ Denunciar ainda é valioso. As denúncias ajudam as autoridades policiais a rast
 
 Os golpes de recuperação têm como alvo específico pessoas que já perderam fundos. Os golpistas monitoram as redes sociais em busca de pessoas falando sobre terem sido vítimas de golpes e, em seguida, entram em contato se passando por "investigadores de blockchain" ou "especialistas em recuperação de cripto".
 
-Eles prometem rastrear e recuperar sua cripto roubada por uma taxa inicial. Depois que você paga, eles desaparecem.
+Eles prometem rastrear e recuperar suas criptomoedas roubadas mediante uma taxa antecipada. Depois que você paga, eles desaparecem.
 
-**Nenhum serviço legítimo pode reverter transações na blockchain.** Qualquer pessoa que prometa isso está mentindo. Este é um dos golpes de acompanhamento mais comuns.
+**Nenhum serviço legítimo pode reverter transações na blockchain.** Qualquer pessoa que prometa isso está mentindo. Este é um dos golpes subsequentes mais comuns.
 
 ## Aprenda a identificar outros golpes {#scam-types}
 
 Os golpistas reutilizam os mesmos truques, desde falsos sorteios e imitadores até armadilhas de assinatura. Aprendê-los é a melhor maneira de evitar ser alvo novamente.
 
 <DocLink href="/security/scams/">
-  Como identificar golpes com cripto
+  Como identificar golpes de cripto
 </DocLink>

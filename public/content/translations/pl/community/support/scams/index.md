@@ -125,9 +125,9 @@ Zgłaszanie jest nadal cenne. Zgłoszenia pomagają organom ścigania śledzić 
 
 ## Uważaj na oszustwa na odzyskiwanie środków {#recovery-scams}
 
-Oszustwa na odzyskiwanie środków (recovery scams) są wymierzone w osoby, które już straciły swoje fundusze. Oszuści monitorują media społecznościowe w poszukiwaniu osób mówiących o tym, że zostały oszukane, a następnie kontaktują się z nimi, podając się za „śledczych blockchain” lub „ekspertów od odzyskiwania krypto”.
+Oszustwa na odzyskiwanie środków są wymierzone w osoby, które już straciły swoje fundusze. Oszuści monitorują media społecznościowe w poszukiwaniu osób mówiących o tym, że zostały oszukane, a następnie kontaktują się z nimi, podając się za „śledczych blockchain” lub „ekspertów od odzyskiwania krypto”.
 
-Obiecują wyśledzić i odzyskać skradzione krypto za opłatą pobieraną z góry. Po tym, jak zapłacisz, znikają.
+Obiecują wyśledzić i odzyskać Twoje skradzione krypto za opłatą z góry. Po zapłaceniu znikają.
 
 **Żadna legalna usługa nie może cofnąć transakcji na blockchainie.** Każdy, kto to obiecuje, kłamie. Jest to jedno z najczęstszych oszustw wtórnych.
 

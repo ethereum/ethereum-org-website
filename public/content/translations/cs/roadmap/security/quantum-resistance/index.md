@@ -116,7 +116,7 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný tým pro postkvantovou b
 
 | Ilustrativní milník | Navrhovaná práce |
 |-----------|--------------------|
-| I* | Registr PQ klíčů. Validátoři mohou registrovat postkvantové veřejné klíče vedle stávajících BLS klíčů. |
+| I* | Registr PQ klíčů. Validátoři mohou registrovat postkvantové veřejné klíče vedle stávajících klíčů BLS. |
 | J* | Prekompilace pro ověřování PQ podpisů. Chytré kontrakty a peněženky mohou nativně ověřovat PQ podpisy. |
 | L* | PQ atestace a důkazy na vrstvě konsensu v reálném čase prostřednictvím leanVM. Validátoři začínají používat PQ podpisy pro konsensus. |
 | M* | Plná agregace PQ podpisů a PQ bezpečné závazky blobů. |

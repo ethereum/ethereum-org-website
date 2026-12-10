@@ -76,7 +76,7 @@
   "page-security-scams-hidden-title": "Skryté přímo před očima",
   "page-security-scams-hidden-description": "Tyto podvody spoléhají na to, že věci vypadají téměř přesně tak, jak mají: adresa, webová stránka nebo aplikace.",
   "page-security-scams-poisoning-title": "Otrava adres (address poisoning)",
-  "page-security-scams-poisoning-preview": "Podobně vypadající adresa ve vaší historii čeká, až ji zkopíruujete.",
+  "page-security-scams-poisoning-preview": "Podobně vypadající adresa ve vaší historii čeká, až ji zkopírujete.",
   "page-security-scams-poisoning-description": "Podvodníci vytvářejí adresy, které začínají a končí stejnými znaky jako ta, kterou používáte, a poté zařídí, aby se převod zahrnující tuto adresu objevil ve vaší historii transakcí: převod s nulovou hodnotou, nepatrná částka „prachu“ (dust) nebo falešná kopie skutečného tokenu, někdy upravená tak, aby to vypadalo, že jste ji poslali vy. Až příště zkopírujete adresu ze své historie, možná vyberete tu jejich.",
   "page-security-scams-poisoning-description-2": "<strong>Nikdy nekopírujte adresu ze své historie transakcí.</strong> Uložte si adresy, které často používáte, do adresáře vaší peněženky, zkontrolujte každý znak a u větších částek nejprve pošlete malou testovací částku.",
   "page-security-scams-phishing-title": "Phishingové webové stránky a reklamy",
@@ -105,9 +105,9 @@
   "page-security-scams-supply-chain-description": "Útočníci někdy převezmou důvěryhodné softwarové balíčky, rozšíření prohlížečů nebo kód webových stránek a propašují do nich změny, které zamění krypto adresy nebo ukradnou klíče. Udržujte software, který instalujete, na minimu, udržujte jej aktualizovaný a potvrzujte podrobnosti o transakcích na obrazovce hardwarové peněženky, kterou tento druh malwaru nemůže změnit.",
   "page-security-scams-clipboard-title": "Únosci schránky (clipboard hijackers)",
   "page-security-scams-clipboard-preview": "Některý malware zamění adresu, kterou jste zkopírovali, za adresu podvodníka.",
-  "page-security-scams-clipboard-description": "Malware ve schránce čeká, až zkopíruujete krypto adresu, a poté ji tiše nahradí tou, kterou ovládá útočník. Po vložení vždy zkontrolujte adresu, zejména prostřední znaky, nejen začátek a konec.",
+  "page-security-scams-clipboard-description": "Malware ve schránce čeká, až zkopírujete krypto adresu, a poté ji tiše nahradí tou, kterou ovládá útočník. Po vložení vždy zkontrolujte adresu, zejména prostřední znaky, nejen začátek a konec.",
   "page-security-scams-upgrades-title": "Falešné aktualizace a migrace",
-  "page-security-scams-upgrades-description-1": "Před Merge v roce 2022, kdy Ethereum přešlo na důkaz podílem, podvodníci prodávali falešné tokeny „Eth2“ a říkali lidem, že musí „aktualizovat“ nebo „migrovat“ své ETH. Žádný token Eth2 neexistoval a nikdo nemusel nic dělat. ETH, které lidé drželi před Merge, je dnes stejné ETH.",
+  "page-security-scams-upgrades-description-1": "Před Merge v roce 2022, kdy Ethereum přešlo na důkaz podílem, podvodníci prodávali falešné tokeny „ETH2“ a říkali lidem, že musí „aktualizovat“ nebo „migrovat“ své ETH. Žádný token ETH2 neexistoval a nikdo nemusel nic dělat. ETH, které lidé drželi před Merge, je dnes stejné ETH.",
   "page-security-scams-upgrades-description-2": "Očekávejte stejný scénář při každé aktualizaci Etherea, včetně nadcházejícího přechodu na kvantově bezpečnou kryptografii. <strong>Žádná aktualizace po vás nikdy nebude vyžadovat, abyste někomu poslali ETH nebo zadali svou obnovovací frázi na webové stránce.</strong> Pokud vaše peněženka potřebuje aktualizaci, řekne vám to přímo v aplikaci.",
   "page-security-scams-scammed-title": "Už jste byli podvedeni?",
   "page-security-scams-scammed-description": "Jednejte rychle, abyste ochránili to, co zbylo: přesuňte zbývající prostředky do nové peněženky s novou obnovovací frází, vytvořené na zařízení, kterému důvěřujete, zrušte schválení tokenů a nahlaste, co se stalo. Naše stránka podpory vás provede každým krokem.",
@@ -121,5 +121,5 @@
   "page-security-scams-pathway-ethereum-title": "Jak udržet své krypto v bezpečí",
   "page-security-scams-pathway-ethereum-description": "Chraňte svou obnovovací frázi, vyberte si bezpečnou peněženku a zkontrolujte, co podepisujete, než to schválíte.",
   "page-security-scams-pathway-online-title": "Jak zůstat v bezpečí online",
-  "page-security-scams-pathway-online-description": "Zabezpečte své účty a zařízení pomocí správců hesel, přístupových klíčů (passkeys) a dvoufaktorového ověřování."
+  "page-security-scams-pathway-online-description": "Zabezpečte své účty a zařízení pomocí správců hesel, přístupových klíčů (passkeys) a dvoufázového ověřování."
 }

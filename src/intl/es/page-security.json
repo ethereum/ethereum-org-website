@@ -1,5 +1,5 @@
 {
-  "page-security-meta-title": "Por qué es importante la seguridad",
+  "page-security-meta-title": "Por qué importa la seguridad",
   "page-security-meta-description": "La propiedad digital solo importa cuando nadie puede quitártela. Aprende cómo se protege Ethereum sin que una sola empresa esté a cargo, quién protege cada capa y cómo protegerte a ti mismo.",
   "page-security-title": "Seguridad",
   "page-security-hero-description": "Tu dinero, identidad y cuentas solo son verdaderamente tuyos si nadie más puede quitártelos. Aprende cómo Ethereum mantiene a salvo lo que posees y los hábitos sencillos que te protegen.",
@@ -36,7 +36,7 @@
   "page-security-metric-staked-percentage-description": "de todos los ETH están en participación",
   "page-security-metric-value-secured-description": "en valor protegido por Ethereum",
   "page-security-metric-value-eth": "{value} ETH",
-  "page-security-track-record": "Ethereum ha agregado nuevos bloques sin interrupción desde su lanzamiento en julio de 2015. Eso no significa que haya sido impecable. En mayo de 2023, errores en algunos de sus programas detuvieron brevemente a la red de finalizar transacciones, por hasta aproximadamente una hora. Los bloques siguieron llegando, no se perdieron fondos y las correcciones se enviaron en cuestión de días. <strong>Debido a que muchos equipos independientes construyen el software de Ethereum, un problema en uno no derriba a toda la red.</strong>",
+  "page-security-track-record": "Ethereum ha agregado nuevos bloques sin interrupción desde su lanzamiento en julio de 2015. Eso no significa que haya sido impecable. En mayo de 2023, errores en algunos de sus programas impidieron brevemente que la red finalizara transacciones, durante hasta aproximadamente una hora. Los bloques siguieron llegando, no se perdieron fondos y las correcciones se enviaron en cuestión de días. <strong>Debido a que muchos equipos independientes construyen el software de Ethereum, un problema en uno no derriba a toda la red.</strong>",
   "page-security-walkaway-title": "La prueba de abandono",
   "page-security-walkaway-description-1": "La Fundación Ethereum ha establecido un objetivo claro: Ethereum debería pasar la <strong>prueba de abandono</strong>. Debería seguir funcionando y mejorando, incluso si la Fundación y los desarrolladores principales de hoy desaparecieran mañana. Muchos equipos de software independientes y miles de operadores de nodos son la forma en que lo logra.",
   "page-security-walkaway-rules-title": "Reglas que no ceden",

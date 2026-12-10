@@ -32,8 +32,8 @@ Wenn Sie mit einem Betrüger interagiert haben oder vermuten, dass Ihre Wallet k
 
 1. **Verschieben Sie verbleibende Gelder** auf eine neue Wallet mit einer **neuen Wiederherstellungsphrase**, die auf einem Gerät erstellt wurde, dem Sie vertrauen. Ein neues Konto innerhalb derselben Wallet ist nicht sicher.
 2. **Widerrufen Sie Token-Genehmigungen.** Betrüger verleiten Sie oft dazu, unbegrenzte Token-Ausgaben zu genehmigen. Das Widerrufen dieser Berechtigungen verhindert, dass Ihre Wallet weiter geleert wird. Wenn Ihre Wiederherstellungsphrase oder Ihr privater Schlüssel offengelegt wurde, überspringen Sie diesen Schritt: Der Betrüger kann Ihre Token direkt verschieben, betrachten Sie dieses Konto also als verloren.
-3. **Ändern Sie Passwörter** für alle Börsenkonten, die möglicherweise verknüpft sind.
-4. **Aktivieren Sie die Zwei-Faktor-Authentifizierung (2FA)** für alle Krypto-bezogenen Konten.
+3. **Ändern Sie die Passwörter** für alle Börsenkonten, die möglicherweise verknüpft sind
+4. **Aktivieren Sie die Zwei-Faktor-Authentifizierung (2FA)** für alle Krypto-bezogenen Konten
 5. **Überprüfen Sie, ob Ihr Konto mit dem Code einer anderen Person verknüpft ist.** Betrüger können Sie dazu verleiten, eine „Kontodelegation“ zu signieren, mit der sie Ihr Konto kontrollieren können. [Überprüfen Sie dies und entfernen Sie sie](/guides/how-to-check-and-remove-eip-7702-delegation/), wenn Sie sie nicht selbst eingerichtet haben. Wie beim Widerrufen hilft dies nur, wenn Ihre Wiederherstellungsphrase noch sicher ist.
 
 Wenn gerade Gelder abgezogen werden, verbindet Sie [SEAL 911](https://securityalliance.org/our-work/seal-911) mit ehrenamtlichen Sicherheitsforschern, die auf aktive Hacks reagieren. Kontaktieren Sie diese nur über ihre offizielle Website, da sich Betrüger auch als Wiederherstellungshelfer ausgeben.
@@ -99,7 +99,7 @@ Meldungen helfen, andere Benutzer zu warnen, und können strafrechtliche Ermittl
 - [Netcraft](https://report.netcraft.com/report): Melden Sie bösartige und betrügerische Websites
 - Melden Sie es direkt auf der Social-Media-Plattform, auf der der Betrug stattgefunden hat (Twitter/X, Discord und Telegram verfügen alle über Meldefunktionen)
 
-### Melden Sie es den Strafverfolgungsbehörden {#report-law-enforcement}
+### Erstatten Sie Anzeige bei den Strafverfolgungsbehörden {#report-law-enforcement}
 
 - **Vereinigte Staaten:** [FBI Internet Crime Complaint Center (IC3)](https://www.ic3.gov/)
 - **Vereinigtes Königreich:** [Report Fraud](https://www.reportfraud.police.uk/) (England, Wales und Nordirland; in Schottland rufen Sie Police Scotland unter 101 an)

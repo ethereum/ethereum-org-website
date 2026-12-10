@@ -73,7 +73,7 @@ Chiunque può creare un token, dargli un nome qualsiasi e farlo sembrare prezios
 Le perdite derivanti da un token che perde valore di solito non possono essere recuperate e i creatori anonimi che abbandonano un progetto con i soldi degli investitori (un "rug pull") vengono raramente catturati.
 
 <DocLink href="/guides/how-to-id-scam-tokens/">
-  Come identificare i token truffa
+  Come identificare i token truffaldini
 </DocLink>
 
 ## Se hai comprato ETH o token di testnet {#testnet-tokens}
@@ -125,16 +125,16 @@ Segnalare è comunque utile. Le segnalazioni aiutano le forze dell'ordine a rint
 
 ## Fai attenzione alle truffe di recupero {#recovery-scams}
 
-Le truffe di recupero prendono di mira specificamente le persone che hanno già perso fondi. I truffatori monitorano i social media alla ricerca di persone che parlano di essere state truffate, quindi le contattano fingendosi "investigatori della blockchain" o "esperti di recupero cripto".
+Le truffe di recupero prendono di mira specificamente le persone che hanno già perso dei fondi. I truffatori monitorano i social media in cerca di persone che parlano di essere state truffate, per poi contattarle spacciandosi per "investigatori della blockchain" o "esperti di recupero cripto".
 
 Promettono di rintracciare e recuperare le tue cripto rubate in cambio di una commissione anticipata. Dopo aver pagato, scompaiono.
 
-**Nessun servizio legittimo può annullare le transazioni sulla blockchain.** Chiunque lo prometta sta mentendo. Questa è una delle truffe successive più comuni.
+**Nessun servizio legittimo può annullare le transazioni sulla blockchain.** Chiunque prometta questo sta mentendo. Questa è una delle truffe successive più comuni.
 
 ## Impara a riconoscere altre truffe {#scam-types}
 
 I truffatori riutilizzano la stessa manciata di trucchi, dai falsi giveaway e gli imitatori alle trappole delle firme. Impararli è il modo migliore per evitare di essere presi di mira di nuovo.
 
 <DocLink href="/security/scams/">
-  Come riconoscere le truffe legate alle cripto
+  Come riconoscere le truffe cripto
 </DocLink>

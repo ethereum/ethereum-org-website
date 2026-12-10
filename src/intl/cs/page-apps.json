@@ -55,7 +55,7 @@
   "page-apps-security-read-advisory": "Přečtěte si bezpečnostní upozornění",
   "page-apps-security-read-railgun": "Přečtěte si vyjádření projektu RAILGUN",
   "page-apps-security-read-privacy-pools": "Přečtěte si vyjádření týmu Privacy Pools",
-  "page-apps-security-tornado-cash": "Pokud máte prostředky vložené v Tornado Cash, naplánujte si jejich výběr v nadcházejících týdnech. Není třeba spěchat. Nikdy nesdílejte svůj deposit note. Dávejte si pozor na falešné služby pro výběr nebo obnovu.",
+  "page-apps-security-tornado-cash": "Pokud máte prostředky vložené v Tornado Cash, naplánujte si jejich výběr v nadcházejících týdnech. Není třeba spěchat. Nikdy nesdílejte svou depozitní poznámku. Dávejte si pozor na falešné služby pro výběr nebo obnovu.",
   "page-apps-security-railgun": "RAILGUN používá BN254, kryptografickou křivku, se kterou by se mělo zacházet jako s nezabezpečenou. Pokud používáte RAILGUN, řiďte se pokyny, které projekt poskytuje.",
   "page-apps-security-privacy-pools": "Privacy Pools od 0xbow používá BN254, kryptografickou křivku, se kterou by se mělo zacházet jako s nezabezpečenou. Řiďte se pokyny týmu Privacy Pools pro verzi, kterou používáte.",
   "page-apps-security-kohaku": "Některé integrace Kohaku používají RAILGUN nebo Privacy Pools, které spoléhají na BN254. Pokud používáte funkci soukromého převodu poháněnou některým z těchto projektů, řiďte se pokyny daného projektu. Toto varování se nevztahuje na běžné zůstatky v peněžence.",

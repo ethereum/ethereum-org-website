@@ -110,16 +110,16 @@ La Fondazione Ethereum ha formato un team dedicato alla sicurezza post-quantisti
 - **2° Ritiro Annuale di Ricerca PQ**: Previsto dal 9 al 12 ottobre 2026 a Cambridge, Regno Unito.
 - **Allineamento NIST**: Il lavoro di Ethereum si basa sugli standard di crittografia post-quantistica finalizzati dal NIST ad agosto 2024 (come ML-KEM, ML-DSA e SLH-DSA).
 
-### Traguardi della migrazione {#migration-milestones}
+### Tappe fondamentali della migrazione {#migration-milestones}
 
-La [bozza della roadmap L1 di Ethereum](https://strawmap.org/) delinea come Ethereum potrebbe introdurre la crittografia post-quantistica nel corso di diversi aggiornamenti. I traguardi sottostanti illustrano una possibile sequenza. I loro contenuti e l'ordine possono cambiare, e la tabella non è un programma di fork confermato.
+La [bozza della roadmap L1 di Ethereum](https://strawmap.org/) delinea come Ethereum potrebbe introdurre la crittografia post-quantistica nel corso di diversi aggiornamenti. Le tappe fondamentali sottostanti illustrano una possibile sequenza. I loro contenuti e l'ordine possono cambiare, e la tabella non è un programma di fork confermato.
 
-| Traguardo illustrativo | Lavoro proposto |
+| Tappa fondamentale illustrativa | Lavoro proposto |
 |-----------|--------------------|
 | I* | Registro delle chiavi PQ. I validatori possono registrare chiavi pubbliche post-quantistiche insieme alle chiavi BLS esistenti. |
-| J* | Precompilazioni per la verifica delle firme PQ. I contratti intelligenti e i portafogli possono verificare le firme PQ nativamente. |
+| J* | Precompilati per la verifica delle firme PQ. I contratti intelligenti (smart contract) e i portafogli possono verificare le firme PQ in modo nativo. |
 | L* | Attestazioni PQ e prove del livello di consenso in tempo reale tramite leanVM. I validatori iniziano a utilizzare le firme PQ per il consenso. |
-| M* | Aggregazione completa delle firme PQ e commitment dei blob sicuri dal punto di vista quantistico. |
+| M* | Aggregazione completa delle firme PQ e commitment blob sicuri per PQ. |
 
 **Obiettivo**: Il 2 dicembre 2026, la Fondazione Ethereum [ha dichiarato che mira ad aiutare Ethereum a raggiungere la sicurezza post-quantistica prima della fine del 2027](https://x.com/ethereumfndn/status/2128199550837948711), senza compromettere la sicurezza, l'operatività o la decentralizzazione esistenti della rete. Tale obiettivo non fissa una data per Hegotá, I*, o per quando i portafogli e le applicazioni finiranno di migrare.
 

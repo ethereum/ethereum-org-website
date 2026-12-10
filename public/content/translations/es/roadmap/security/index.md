@@ -63,7 +63,7 @@ Las [transacciones de marco (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141)
 
 El 2 de diciembre de 2026, la Fundación Ethereum [estableció su objetivo](https://x.com/ethereumfndn/status/2128199550837948711) de ayudar a Ethereum a alcanzar la seguridad poscuántica antes de finales de 2027. Este es un objetivo, no una fecha de actualización confirmada.
 
-<ExpandableCard title="¿Pueden las computadoras cuánticas robar mis ETH hoy?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="¿Pueden las computadoras cuánticas robar mi ETH hoy?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 No. Ninguna computadora cuántica actual puede romper la criptografía de Ethereum. El trabajo descrito en esta página es una preparación temprana para una amenaza que aún está a años de distancia. Cuando las billeteras poscuánticas estén disponibles, el software de la billetera lo guiará a través de la migración. Por ahora, no hay nada que deba hacer.
 

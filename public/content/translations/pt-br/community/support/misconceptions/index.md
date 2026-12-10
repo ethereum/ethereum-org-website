@@ -1,5 +1,5 @@
 ---
-title: "Equívocos comuns sobre o Ethereum"
+title: Equívocos comuns sobre o Ethereum
 description: Esclarecendo os mal-entendidos mais comuns sobre como o Ethereum funciona.
 lang: pt-br
 ---

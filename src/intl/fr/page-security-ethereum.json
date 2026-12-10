@@ -1,7 +1,7 @@
 {
-  "page-security-ethereum-meta-title": "Comment garder votre crypto en sécurité sur Ethereum",
+  "page-security-ethereum-meta-title": "Comment garder vos cryptos en sécurité sur Ethereum",
   "page-security-ethereum-meta-description": "Étapes pratiques pour protéger votre phrase de récupération, choisir un portefeuille sécurisé, vérifier ce que vous signez et gérer les approbations de jetons sur Ethereum.",
-  "page-security-ethereum-title": "Comment garder votre crypto en sécurité",
+  "page-security-ethereum-title": "Comment garder vos cryptos en sécurité",
   "page-security-ethereum-hero-description": "Étapes pratiques pour protéger votre phrase de récupération, choisir un portefeuille sécurisé et vérifier ce que vous signez avant de l'approuver.",
   "page-security-ethereum-hero-cta": "Commençons",
   "page-security-ethereum-summary-title": "Résumé",
@@ -46,7 +46,7 @@
   "page-security-ethereum-sign-title": "Lisez avant de signer",
   "page-security-ethereum-sign-description": "Chaque transaction sur Ethereum est définitive. <strong>Une fois confirmée, personne ne peut l'annuler.</strong> Et de nombreux vols n'impliquent pas du tout de mot de passe volé : les victimes sont trompées pour approuver une transaction ou une signature qui cède leurs fonds.",
   "page-security-ethereum-sign-address-title": "Vérifiez chaque caractère",
-  "page-security-ethereum-sign-address-description": "Les escrocs créent des adresses similaires qui correspondent aux premiers et derniers caractères de celles que vous utilisez. Vérifiez l'adresse entière, ou utilisez des contacts enregistrés ou des noms ENS.",
+  "page-security-ethereum-sign-address-description": "Les arnaqueurs créent des adresses similaires qui correspondent aux premiers et derniers caractères de celles que vous utilisez. Vérifiez l'adresse entière, ou utilisez des contacts enregistrés ou des noms ENS.",
   "page-security-ethereum-sign-test-title": "Envoyez d'abord un test",
   "page-security-ethereum-sign-test-description": "Lors d'un envoi vers une nouvelle adresse, envoyez d'abord un petit montant et confirmez qu'il est arrivé avant d'envoyer le reste.",
   "page-security-ethereum-sign-preview-title": "Sachez ce que vous approuvez",
@@ -56,7 +56,7 @@
   "page-security-ethereum-sign-device-title": "Confirmez sur votre appareil",
   "page-security-ethereum-sign-device-description": "Si vous utilisez un portefeuille matériel, vérifiez les détails sur son écran, et pas seulement sur votre ordinateur, qui pourrait être compromis.",
   "page-security-ethereum-sign-slow-title": "Ralentissez",
-  "page-security-ethereum-sign-slow-description": "L'urgence est le meilleur outil d'un escroc. Une véritable opportunité sera toujours là dans dix minutes.",
+  "page-security-ethereum-sign-slow-description": "L'urgence est le meilleur outil d'un arnaqueur. Une véritable opportunité sera toujours là dans dix minutes.",
   "page-security-ethereum-sign-case-title": "Si vous ne pouvez pas le lire, ne le signez pas",
   "page-security-ethereum-sign-case-description": "En février 2025, des attaquants ont piraté un développeur d'un service de portefeuille utilisé par la plateforme d'échange crypto Bybit et ont modifié la page Web que le personnel de Bybit utilisait pour approuver les transactions. Le personnel a vu ce qui ressemblait à un transfert de routine et l'a approuvé sur des portefeuilles matériels qui ne pouvaient pas montrer ce que la transaction faisait réellement. Environ 1,5 milliard de dollars en crypto ont été volés en quelques minutes. Les portefeuilles adoptent désormais la <strong>signature en clair</strong>, qui transforme les données brutes de transaction en langage clair. Choisissez-en un qui la prend en charge.",
   "page-security-ethereum-approvals-title": "Gérez les approbations, les permis et les délégations",
@@ -69,7 +69,7 @@
   "page-security-ethereum-approvals-cta": "Comment révoquer l'accès aux jetons",
   "page-security-ethereum-website-title": "Vérifiez le site Web, pas seulement le lien",
   "page-security-ethereum-website-description": "La plupart des gens utilisent les applications Ethereum via des sites Web, et les sites Web peuvent être falsifiés ou piratés.",
-  "page-security-ethereum-website-list-1": "<strong>Utilisez des favoris.</strong> Ouvrez les applications que vous utilisez à partir de vos favoris, et non à partir des résultats de recherche ou des publicités, que les escrocs achètent pour se faire passer pour de vraies applications.",
+  "page-security-ethereum-website-list-1": "<strong>Utilisez des favoris.</strong> Ouvrez les applications que vous utilisez à partir de vos favoris, et non à partir des résultats de recherche ou des publicités, que les arnaqueurs achètent pour se faire passer pour de vraies applications.",
   "page-security-ethereum-website-list-2": "<strong>Méfiez-vous des liens dans les messages.</strong> Ne connectez jamais votre portefeuille à un site que vous avez atteint à partir d'un e-mail, d'un SMS, d'un message direct ou d'une réponse sur les réseaux sociaux.",
   "page-security-ethereum-website-list-3": "<strong>Remarquez quand quelque chose change.</strong> Même les vrais sites Web peuvent être compromis. Si une application en laquelle vous avez confiance demande soudainement des approbations inhabituelles, arrêtez-vous et vérifiez ses canaux officiels.",
   "page-security-ethereum-website-webcat": "De nouveaux outils tels que <webcat>WEBCAT</webcat>, un projet open source de la Freedom of the Press Foundation, sont en cours de création pour permettre aux navigateurs de vérifier qu'un site Web exécute le code publié par ses développeurs.",
@@ -97,6 +97,6 @@
   "page-security-ethereum-reference-physical-attacks": "<a>Attaques physiques connues contre les détenteurs de crypto</a> - Jameson Lopp",
   "page-security-ethereum-pathway-why-title": "Pourquoi la sécurité est importante",
   "page-security-ethereum-pathway-why-description": "Comment Ethereum est sécurisé sans qu'une seule entreprise ne soit aux commandes, et qui protège chaque couche.",
-  "page-security-ethereum-pathway-scams-title": "Comment repérer les escroqueries crypto",
-  "page-security-ethereum-pathway-scams-description": "Découvrez les signaux d'alarme derrière les escroqueries les plus courantes, des faux cadeaux aux pièges de signature."
+  "page-security-ethereum-pathway-scams-title": "Comment repérer les arnaques crypto",
+  "page-security-ethereum-pathway-scams-description": "Découvrez les signaux d'alarme derrière les arnaques les plus courantes, des faux cadeaux aux pièges de signature."
 }

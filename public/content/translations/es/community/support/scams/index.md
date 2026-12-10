@@ -33,7 +33,7 @@ Si interactuó con un estafador o sospecha que su billetera está comprometida, 
 1. **Mueva los fondos restantes** a una nueva billetera con una **nueva frase de recuperación**, creada en un dispositivo en el que confíe. Una nueva cuenta dentro de la misma billetera no es segura
 2. **Revoque las aprobaciones de tokens.** Los estafadores a menudo lo engañan para que apruebe un gasto ilimitado de tokens. Revocar estos permisos evita que sigan vaciando su billetera. Si su frase de recuperación o clave privada quedó expuesta, omita este paso: el estafador puede mover sus tokens directamente, así que dé esa cuenta por perdida
 3. **Cambie las contraseñas** de cualquier cuenta de intercambio que pueda estar vinculada
-4. **Habilite la autenticación de dos factores (2FA)** en todas las cuentas relacionadas con cripto
+4. **Habilite la autenticación de dos factores (2FA)** en todas las cuentas relacionadas con las cripto
 5. **Verifique si su cuenta está vinculada al código de otra persona.** Los estafadores pueden engañarlo para que firme una "delegación de cuenta" que les permite controlar su cuenta. [Verifique si hay alguna y elimínela](/guides/how-to-check-and-remove-eip-7702-delegation/) si no la configuró usted mismo. Al igual que revocar, esto solo ayuda si su frase de recuperación aún está segura
 
 Si le están vaciando los fondos en este momento, [SEAL 911](https://securityalliance.org/our-work/seal-911) lo conecta con investigadores de seguridad voluntarios que responden a hackeos activos. Contáctelos solo a través de su sitio web oficial, ya que los estafadores también se hacen pasar por ayudantes de recuperación.
@@ -125,9 +125,9 @@ Denunciar sigue siendo valioso. Las denuncias ayudan a las autoridades policiale
 
 ## Tenga cuidado con las estafas de recuperación {#recovery-scams}
 
-Las estafas de recuperación se dirigen específicamente a personas que ya han perdido fondos. Los estafadores monitorean las redes sociales en busca de personas que hablan de haber sido estafadas, y luego se comunican haciéndose pasar por "investigadores de cadenas de bloques" o "expertos en recuperación de cripto".
+Las estafas de recuperación se dirigen específicamente a personas que ya han perdido fondos. Los estafadores monitorean las redes sociales en busca de personas que hablan sobre haber sido estafadas, y luego se comunican haciéndose pasar por "investigadores de la cadena de bloques" o "expertos en recuperación de cripto".
 
-Prometen rastrear y recuperar su cripto robada a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen.
+Prometen rastrear y recuperar sus cripto robadas a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen.
 
 **Ningún servicio legítimo puede revertir las transacciones de la cadena de bloques.** Cualquiera que prometa esto está mintiendo. Esta es una de las estafas de seguimiento más comunes.
 
@@ -136,5 +136,5 @@ Prometen rastrear y recuperar su cripto robada a cambio de una tarifa por adelan
 Los estafadores reutilizan el mismo puñado de trucos, desde sorteos falsos e imitadores hasta trampas de firmas. Aprender a reconocerlos es la mejor manera de evitar ser un objetivo nuevamente.
 
 <DocLink href="/security/scams/">
-  Cómo detectar estafas con criptomonedas
+  Cómo detectar estafas de cripto
 </DocLink>

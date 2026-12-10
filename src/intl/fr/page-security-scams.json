@@ -107,7 +107,7 @@
   "page-security-scams-clipboard-preview": "Certains logiciels malveillants échangent l'adresse que vous avez copiée contre celle de l'arnaqueur.",
   "page-security-scams-clipboard-description": "Les logiciels malveillants de presse-papiers attendent que vous copiiez une adresse crypto, puis la remplacent silencieusement par une adresse contrôlée par l'attaquant. Vérifiez toujours l'adresse après l'avoir collée, en particulier les caractères du milieu, et pas seulement le début et la fin.",
   "page-security-scams-upgrades-title": "Fausses mises à jour et migrations",
-  "page-security-scams-upgrades-description-1": "Avant La Fusion en 2022, lorsqu'Ethereum est passé à la preuve d'enjeu, les arnaqueurs vendaient de faux jetons « Eth2 » et disaient aux gens qu'ils devaient « mettre à jour » ou « migrer » leurs ETH. Il n'y avait pas de jeton Eth2, et personne n'avait besoin de faire quoi que ce soit. Les ETH que les gens détenaient avant La Fusion sont les mêmes ETH aujourd'hui.",
+  "page-security-scams-upgrades-description-1": "Avant La Fusion en 2022, lorsqu'Ethereum est passé à la preuve d'enjeu, les arnaqueurs vendaient de faux jetons « ETH2 » et disaient aux gens qu'ils devaient « mettre à jour » ou « migrer » leurs ETH. Il n'y avait pas de jeton ETH2, et personne n'avait besoin de faire quoi que ce soit. Les ETH que les gens détenaient avant La Fusion sont les mêmes ETH aujourd'hui.",
   "page-security-scams-upgrades-description-2": "Attendez-vous au même scénario à chaque mise à jour d'Ethereum, y compris le passage à venir à la cryptographie résistante aux ordinateurs quantiques. <strong>Aucune mise à jour ne vous obligera jamais à envoyer des ETH à qui que ce soit ou à saisir votre phrase de récupération sur un site web.</strong> Si votre portefeuille a besoin d'être mis à jour, il vous le dira dans l'application.",
   "page-security-scams-scammed-title": "Vous avez déjà été arnaqué ?",
   "page-security-scams-scammed-description": "Agissez rapidement pour protéger ce qu'il reste : déplacez les fonds restants vers un nouveau portefeuille avec une nouvelle phrase de récupération, créé sur un appareil de confiance, révoquez les approbations de jetons et signalez ce qui s'est passé. Notre page d'assistance vous guide à chaque étape.",
@@ -118,7 +118,7 @@
   "page-security-scams-reference-revoke-cash": "<a>En savoir plus sur les approbations, les permis et la sécurité des portefeuilles</a> - Revoke.cash",
   "page-security-scams-reference-id-scam-tokens": "<a>Comment identifier les jetons frauduleux</a>",
   "page-security-scams-reference-revoke-guide": "<a>Comment révoquer l'accès aux jetons</a>",
-  "page-security-scams-pathway-ethereum-title": "Comment garder votre crypto en sécurité",
+  "page-security-scams-pathway-ethereum-title": "Comment garder vos cryptos en sécurité",
   "page-security-scams-pathway-ethereum-description": "Protégez votre phrase de récupération, choisissez un portefeuille sécurisé et vérifiez ce que vous signez avant de l'approuver.",
   "page-security-scams-pathway-online-title": "Comment rester en sécurité en ligne",
   "page-security-scams-pathway-online-description": "Verrouillez vos comptes et appareils avec des gestionnaires de mots de passe, des clés d'accès et une authentification à deux facteurs."

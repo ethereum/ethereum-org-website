@@ -117,8 +117,8 @@ O [rascunho do roteiro da L1 do Ethereum](https://strawmap.org/) esboça como o 
 | Marco ilustrativo | Trabalho proposto |
 |-----------|--------------------|
 | I* | Registro de chaves PQ. Os validadores podem registrar chaves públicas pós-quânticas junto com as chaves BLS existentes. |
-| J* | Pré-compilações de verificação de assinatura PQ. Contratos inteligentes e carteiras podem verificar assinaturas PQ nativamente. |
-| L* | Atestados PQ e provas da camada de consenso em tempo real via leanVM. Os validadores começam a usar assinaturas PQ para o consenso. |
+| J* | Pré-compilados de verificação de assinatura PQ. Contratos inteligentes e carteiras podem verificar assinaturas PQ nativamente. |
+| L* | Atestados PQ e provas da camada de consenso em tempo real via leanVM. Os validadores começam a usar assinaturas PQ para consenso. |
 | M* | Agregação completa de assinaturas PQ e compromissos de blob seguros contra PQ. |
 
 **Objetivo**: Em 2 de dezembro de 2026, a Fundação Ethereum [disse que tem como objetivo ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027](https://x.com/ethereumfndn/status/2128199550837948711), sem comprometer a segurança, a vivacidade ou a descentralização existentes da rede. Esse objetivo não define uma data para a Hegotá, I*, ou quando as carteiras e os aplicativos terminarão a migração.
@@ -127,7 +127,7 @@ O [rascunho do roteiro da L1 do Ethereum](https://strawmap.org/) esboça como o 
 
 **Neste momento: nada.** Seus fundos estão seguros. Nenhum computador quântico hoje pode ameaçar a criptografia do Ethereum.
 
-**No futuro**: As [Transações de Quadro (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), programadas para a Hegotá, ajudariam as carteiras a adotar assinaturas seguras contra computadores quânticos. A atualização por si só não tornaria as contas seguras contra computadores quânticos nem definiria uma data para as migrações de carteiras. Quando sua carteira suportar essa mudança, siga suas orientações de migração.
+**No futuro**: As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), programadas para a Hegotá, ajudariam as carteiras a adotar assinaturas seguras contra computadores quânticos. A atualização por si só não tornaria as contas seguras contra computadores quânticos nem definiria uma data para as migrações de carteiras. Quando sua carteira suportar essa mudança, siga suas orientações de migração.
 
 Se sua conta nunca enviou uma transação (o que significa que sua chave pública não foi exposta onchain), ela tem uma camada adicional de proteção. Mas todas as contas devem eventualmente migrar.
 

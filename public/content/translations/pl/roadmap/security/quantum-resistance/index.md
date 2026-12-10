@@ -6,9 +6,9 @@ image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
-  - Komputery kwantowe w końcu zagrożą kryptografii, z której Ethereum korzysta dzisiaj
+  - Komputery kwantowe w końcu zagrożą kryptografii, której Ethereum używa dzisiaj
   - Fundacja Ethereum ma na celu pomóc Ethereum osiągnąć bezpieczeństwo postkwantowe przed końcem 2027 roku. Jest to cel, a nie potwierdzona data aktualizacji
-  - Twoje środki są dziś bezpieczne, a oprogramowanie portfela przeprowadzi Cię przez przyszłą migrację
+  - Twoje środki są dziś bezpieczne, a oprogramowanie portfela poprowadzi Cię przez przyszłą migrację
 ---
 
 Komputery kwantowe w końcu będą w stanie złamać metody kryptograficzne, które dziś zabezpieczają Ethereum i większość innych systemów cyfrowych. Ta strona wyjaśnia, co to oznacza, jak sieć proaktywnie opracowuje ulepszenia w celu zminimalizowania tego ryzyka oraz co musisz wiedzieć.
@@ -119,7 +119,7 @@ Fundacja Ethereum utworzyła dedykowany zespół ds. bezpieczeństwa postkwantow
 | I* | Rejestr kluczy PQ. Walidatorzy mogą rejestrować postkwantowe klucze publiczne obok istniejących kluczy BLS. |
 | J* | Prekompilacje weryfikacji podpisów PQ. Inteligentne kontrakty i portfele mogą natywnie weryfikować podpisy PQ. |
 | L* | Atestacje PQ i dowody warstwy konsensusu w czasie rzeczywistym za pośrednictwem leanVM. Walidatorzy zaczynają używać podpisów PQ do konsensusu. |
-| M* | Pełna agregacja podpisów PQ i bezpieczne kwantowo zobowiązania blobów. |
+| M* | Pełna agregacja podpisów PQ i zobowiązania blobów bezpieczne dla PQ. |
 
 **Cel**: 2 grudnia 2026 r. Fundacja Ethereum [oświadczyła, że jej celem jest pomoc Ethereum w osiągnięciu bezpieczeństwa postkwantowego przed końcem 2027 r.](https://x.com/ethereumfndn/status/2128199550837948711), bez narażania na szwank istniejącego bezpieczeństwa, żywotności ani decentralizacji sieci. Cel ten nie wyznacza daty dla Hegotá, I*, ani momentu, w którym portfele i aplikacje zakończą migrację.
 
