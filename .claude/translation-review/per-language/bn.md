@@ -1,5 +1,9 @@
 # Bengali (bn) -- Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#147).
+Fixed (critical): `কি (keys)` x3 for `কী`; `এআই` x3 to Latin `AI`; Latin back-glosses `(red flags)` x2, `(alias)`; link text `faucets` to `ফসেট`; drifted unchanged lines restored to dev (scams 4, misconceptions frontmatter 2, security line 60, quantum 5); `bridge-tokens` `(L2)` back to `(l2)`. Open: `ইথ২`/`ETH2` both glossary-sourced (Latin used in new keys); `লেয়ার ২` native digit x4 in the new keys is glossary-sourced (#122); `(pig butchering)`, `(dust)`, `(clear signing)` glosses kept beside scam names.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.2/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

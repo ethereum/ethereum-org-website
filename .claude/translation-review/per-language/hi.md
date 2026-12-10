@@ -1,5 +1,9 @@
 # Hindi (hi) -- Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.4/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#147).
+Fixed (critical): `रिकवरी फ़्रेज़` x5 to `वाक्यांश` (wallets pages); `घोटाला`/`घोटालेबाज़` in `page-security-online` to the `स्कैम`/`स्कैमर` of the other three namespaces; `एआई` x3 to Latin `AI`; `टू-फ़ैक्टर` x4 to dev's `टू-फैक्टर`; `लेनदेन` x3 to `लेन-देन` in scams.md; link text `faucets` to `फॉसेट`; drifted unchanged lines restored to dev (scams 3, misconceptions frontmatter 2, security ExpandableCard title 1, quantum rows 3); `bridge-tokens` `(L2)` back to `(l2)`. Open: scam is `घोटाला` in scams.md and dev (147 on dev) but `स्कैम` in the new namespaces; `डिवाइस`/`उपकरण` both used; `Frame Transactions (EIP-8141)` link text Latin while bn/ta/te/mr transliterate.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.6/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 
