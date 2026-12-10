@@ -319,7 +319,11 @@ cmd_publish() {
     echo "https://github.com/$REPO/releases/tag/v$VERSION"
   else
     # Never publish the draft in place: an in-flight Release Drafter run would rewrite it back to a draft.
-    gh release delete "$DRAFT_TAG" --repo "$REPO" --yes
+    case "$(gh release view "$DRAFT_TAG" --repo "$REPO" --json isDraft -q .isDraft 2>/dev/null || echo missing)" in
+      true) gh release delete "$DRAFT_TAG" --repo "$REPO" --yes ;;
+      missing) log_warn "Draft $DRAFT_TAG not found; creating v$VERSION anyway" ;;
+      *) log_error "$DRAFT_TAG is a published release, not a draft"; exit 1 ;;
+    esac
     gh release create "v$VERSION" \
       --repo "$REPO" \
       --verify-tag \
