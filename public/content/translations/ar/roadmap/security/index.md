@@ -49,7 +49,7 @@ summaryPoints:
 
 <ButtonLink variant="outline" href="/staking/dvt/">المزيد عن تقنية المدقق الموزع</ButtonLink>
 
-## مقاومة الكم {#quantum-resistance}
+## المقاومة الكمية {#quantum-resistance}
 
 تستخدم إيثيريوم [علم التشفير](/glossary/#cryptography) للحفاظ على أمان الشبكة وحماية أموال المستخدمين. في النهاية، ستكون بعض طرق التشفير هذه **عرضة لأجهزة الكمبيوتر الكمية**، والتي يمكنها حل مشكلات رياضية محددة بشكل أسرع بكثير من الأجهزة الكلاسيكية.
 
@@ -63,13 +63,13 @@ summaryPoints:
 
 في 2 ديسمبر 2026، [حددت مؤسسة إيثيريوم هدفها](https://x.com/ethereumfndn/status/2128199550837948711) بمساعدة إيثيريوم في الوصول إلى أمان ما بعد الكم قبل نهاية عام 2027. هذا هدف، وليس تاريخ ترقية مؤكد.
 
-<ExpandableCard title="هل يمكن لأجهزة الكمبيوتر الكمية سرقة ⁦ETH⁩ الخاصة بي اليوم؟" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="هل تستطيع الحواسيب الكمومية سرقة ETH الخاص بي اليوم؟" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 لا. لا يوجد كمبيوتر كمي اليوم يمكنه كسر تشفير إيثيريوم. العمل الموصوف في هذه الصفحة هو استعداد مبكر لتهديد لا يزال على بعد سنوات. عندما تصبح محافظ ما بعد الكم متاحة، ستقوم برامج المحفظة بإرشادك خلال عملية الترحيل. في الوقت الحالي، لا يوجد شيء تحتاج إلى القيام به.
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">المزيد عن مقاومة الكم</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">المزيد عن المقاومة الكمية</ButtonLink>
 
 ## بروتوكول أبسط وأكثر كفاءة {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +95,7 @@ summaryPoints:
 
 - **بناء الكتل ومقاومة الرقابة**: تعمل <span dir="ltr">ePBS</span> وقوائم الوصول على مستوى الكتلة على شبكات تطوير غلامستردام. تم التخطيط لـ <span dir="ltr">FOCIL</span> لترقية <span dir="ltr">Hegotá</span>، المستهدفة لعام 2027.
 - **النهائية**: لا يزال <span dir="ltr">Minimmit</span> وعمل إجماع <span dir="ltr">Lean Ethereum</span> الأوسع في مرحلة البحث النشط دون تعيين تفرع حتى الآن.
-- **مقاومة الكم**: يستمر العمل على توقيعات المدققين وإثباتات الإجماع لما بعد الكم. راجع [خارطة طريق ما بعد الكم](/roadmap/security/quantum-resistance/#migration-milestones) لمعرفة أحدث هدف.
+- **المقاومة الكمية**: يستمر العمل على توقيعات المدققين وإثباتات الإجماع لما بعد الكم. راجع [خارطة طريق ما بعد الكم](/roadmap/security/quantum-resistance/#migration-milestones) لمعرفة أحدث هدف.
 - **التبسيط**: تم إطلاق بيكترا وفوساكا؛ وتحمل غلامستردام و <span dir="ltr">Hegotá</span> الجولة التالية من التحسينات.
 
 لم يكتمل أي جزء من هذا العمل، وجميع الجداول الزمنية هي تقديرات قد تتغير.

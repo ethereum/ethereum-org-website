@@ -3,7 +3,7 @@
 ## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.1/10
 Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
 
-**Fixed:** `şifre` to `parola` in 7 values, `Çevrim içi`/`çevrim dışı` to `çevrimiçi`/`çevrimdışı`, `oltalama` to `kimlik avı` (4 values, site 20 vs 8) (#146); `Eth2` to `ETH2`; `ağı saldırıya uğraması` and `ETH, token'larınızı` grammar; broker sentence modifier; `Token`/`Sözleşme` lowercased in 13 changed `scams.md` lines; `scams.md` heading (#149); drifted lines restored (`roadmap/security` 2, `quantum-resistance` 3, `scams` 3, `misconceptions` frontmatter quotes).
+**Fixed:** `şifre` to `parola` in 7 values, `Çevrim içi`/`çevrim dışı` to `çevrimiçi`/`çevrimdışı`, `oltalama` to `kimlik avı` (4 values, site 20 vs 8) (#147); `Eth2` to `ETH2`; `ağı saldırıya uğraması` and `ETH, token'larınızı` grammar; broker sentence modifier; `Token`/`Sözleşme` lowercased in 13 changed `scams.md` lines; `scams.md` heading (#150); drifted lines restored (`roadmap/security` 2, `quantum-resistance` 3, `scams` 3, `misconceptions` frontmatter quotes).
 
 **Open (warnings):** `Güvenlik İttifakı (SEAL)` translates the organization name (the other locales keep `Security Alliance (SEAL)`); `Trilyon Dolarlık Güvenlik` follows `page-trillion-dollar-security.json`; `scams-contact-title` is wordy; dev `scams.md` keeps `şifre` in unchanged lines.
 

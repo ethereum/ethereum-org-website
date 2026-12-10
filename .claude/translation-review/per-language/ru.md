@@ -3,7 +3,7 @@
 ## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.5/10
 Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
 
-**Fixed:** pathway titles (`Как обезопасить свою криптовалюту`, `в интернете`, `имеет значение`, `мошенничество с криптовалютой`) (#146); `(passkeys)` gloss dropped (#147); `Eth2` to `ETH2`; `"..."` to `«...»` in 12 `scams` values; `Втеревшись`; digits back to words (`один`, `два`, `шести`) in `online`; `scams.md` heading `Виды мошенничества, которых следует остерегаться` (#149); drifted unchanged lines restored (`quantum-resistance` summary point 3 and four table rows, `roadmap/security` 2, `scams` 4, `bridge-tokens`, `misconceptions` frontmatter quotes).
+**Fixed:** pathway titles (`Как обезопасить свою криптовалюту`, `в интернете`, `имеет значение`, `мошенничество с криптовалютой`) (#147); `(passkeys)` gloss dropped (#148); `Eth2` to `ETH2`; `"..."` to `«...»` in 12 `scams` values; `Втеревшись`; digits back to words (`один`, `два`, `шести`) in `online`; `scams.md` heading `Виды мошенничества, которых следует остерегаться` (#150); drifted unchanged lines restored (`quantum-resistance` summary point 3 and four table rows, `roadmap/security` 2, `scams` 4, `bridge-tokens`, `misconceptions` frontmatter quotes).
 
 **Open (warnings):** trailing periods added to bullets in `scams.md` (English has none); `востребовать` for `claim` (awkward but readable); `Джеймсон Лопп` transliterated in `ethereum-reference-physical-attacks` (uk/id/tr/sw/vi keep `Jameson Lopp`).
 

@@ -1,5 +1,21 @@
 # Arabic (ar) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.0/10
+Scope: new `page-security*.json` x4 (read in full), `common` 1 key, `page-apps` privacy/BN254 keys, `page-community-support`, `page-values`, and the md `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure (0), key/ICU/tag parity, U+3002/U+2060/CJK/Cyrillic/native-digit sweeps, MDX compile and an English-identical-value sweep clean. First run with #20129/#20119: no value left identical to English in the incremental JSON; the new namespaces carry one added gloss (`(Deepfake)`).
+
+**Fixed in this branch:**
+
+- English dates/currency in isolates: `July 2015`, `May 2023`, `November 2026`, `December 2, 2026`, `$1.5 مليار دولار` x2 (#123); `ETH2` token name x3 (`إيث 2`).
+- Password manager rendered `برنامج/برامج إدارة كلمات المرور` x8 in `page-security-online`; the other namespaces and the tree use `مدير كلمات المرور` -> unified.
+- `quantum-safe` as `آمنة كميًا`/`الآمنة كمومياً`/`المقاومة الكمومية` -> `مقاومة للحوسبة الكمومية` (glossary `مقاومة الحوسبة الكمومية`); `شبكات التدريب` -> `شبكات الاختبار`; `من المفترض` clause repaired; `(Deepfake)` removed; `الهدايا المزيفة` -> `الهدايا المجانية المزيفة` (giveaways); `لماذا يعتبر الأمان مهماً` -> `لماذا الأمان مهم` (matches the card and pathway strings).
+- `Surveillance Self-Defense`, `Security in a Box`, `Front Line Defenders`, `Privacy Guides` back to Latin (dev precedent).
+- Drift restored to dev: `scams` steps 3-4 and `مقدمة` (3 lines); `roadmap/security` heading/title/button/bold label (`المقاومة الكمية`, `هل تستطيع الحواسيب الكمومية...`); `quantum-resistance` bullets 1 and 3, the `ECDSA` heading, `J*`/`L*`/`M*` rows (the run had added `ما بعد الكم (PQ)` long forms), `بالكامل`; the `scams`/`misconceptions` DocLink text aligned to the JSON title.
+
+**Open (warnings):**
+
+- `الكود البرمجي` (page-security), `التعليمات البرمجية` (ethereum) and `كود` (scams) for "code"; `المدققين` for auditors (validator term) in `page-security` description-2; `حصة التخزين` for "staked" is clumsy; tanween style mixed (`مهماً` and `مهمًا`) across the four files.
+- `(pig butchering)` Latin back-gloss kept; `Coinbase`/`Binance`/`Telegram`/`Discord` still transliterated on unchanged `scams` lines 77, 100; unchanged `quantum-resistance` English month spans (`March 2026`, `February 2026`, `August 2024`, `January 2026`, `April 2026`) on dev lines.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.6/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

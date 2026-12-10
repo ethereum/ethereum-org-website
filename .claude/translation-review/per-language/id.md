@@ -3,9 +3,9 @@
 ## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
 Scope: four new `page-security*` namespaces (all values read), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
 
-**Fixed:** pathway titles unified (`Cara menjaga keamanan kripto Anda`, `Cara agar tetap aman saat online`, `giveaway palsu`); `Eth2` to `ETH2` (#150); `scams.md` heading `Jenis penipuan yang harus diwaspadai` to `Pelajari cara mengenali penipuan lainnya` (#149); drifted unchanged lines restored to dev (`quantum-resistance` 2, `scams` 2, `roadmap/security` 1, `bridge-tokens` `(l2)`).
+**Fixed:** pathway titles unified (`Cara menjaga keamanan kripto Anda`, `Cara agar tetap aman saat online`, `giveaway palsu`); `Eth2` to `ETH2` (#151); `scams.md` heading `Jenis penipuan yang harus diwaspadai` to `Pelajari cara mengenali penipuan lainnya` (#150); drifted unchanged lines restored to dev (`quantum-resistance` 2, `scams` 2, `roadmap/security` 1, `bridge-tokens` `(l2)`).
 
-**Open (warnings):** `bridge`/`Bridge` kept next to `jembatan` (#146 family, 4 values in `page-security-ethereum`/`online`); `Situs cetak` for `mint`; `Laporkan Penipuan` translates the UK service name.
+**Open (warnings):** `bridge`/`Bridge` kept next to `jembatan` (#147 family, 4 values in `page-security-ethereum`/`online`); `Situs cetak` for `mint`; `Laporkan Penipuan` translates the UK service name.
 
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.

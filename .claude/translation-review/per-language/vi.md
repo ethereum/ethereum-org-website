@@ -3,7 +3,7 @@
 ## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
 Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
 
-**Fixed:** `phishing` rendered `lừa đảo` (the `scam` word) in 6 values, now `phishing` (the site writes `lừa đảo phishing`) (#146); `(passkey)` gloss dropped from 2 values (#147); `Tự vệ trước sự giám sát` back to `Surveillance Self-Defense`; `đã chung cuộc nó` and `ngừng chung cuộc` (finality verb) reworded; `scams.md` heading `Các loại lừa đảo cần chú ý` (#149) and DocLink text aligned to `trò lừa đảo`; drifted lines restored (`roadmap/security` 4, `quantum-resistance` 3, `scams` 3, `misconceptions` frontmatter quotes).
+**Fixed:** `phishing` rendered `lừa đảo` (the `scam` word) in 6 values, now `phishing` (the site writes `lừa đảo phishing`) (#147); `(passkey)` gloss dropped from 2 values (#148); `Tự vệ trước sự giám sát` back to `Surveillance Self-Defense`; `đã chung cuộc nó` and `ngừng chung cuộc` (finality verb) reworded; `scams.md` heading `Các loại lừa đảo cần chú ý` (#150) and DocLink text aligned to `trò lừa đảo`; drifted lines restored (`roadmap/security` 4, `quantum-resistance` 3, `scams` 3, `misconceptions` frontmatter quotes).
 
 **Open (warnings):** `gian lận` used for `scams` in a few `online` values and `fraud` elsewhere; `Trình rút ruột ví` for `wallet drainers` is a calque (ETHGlossary has no entry).
 

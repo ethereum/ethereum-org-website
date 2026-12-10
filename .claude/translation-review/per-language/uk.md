@@ -3,7 +3,7 @@
 ## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
 Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
 
-**Fixed:** `(passkeys)` and `(Address poisoning)` glosses dropped (#147); `Eth2` to `ETH2`; `онлайн` to `в інтернеті`, `Як зберігати` to `Як зберегти`, `розіграшів` to `роздач` (#146); `scams.md` DocLink `Як розпізнати шахрайства з крипто` to the JSON title; drifted unchanged lines restored (`quantum-resistance` summary points 1 and 3 plus four table rows, `roadmap/security` 1, `scams` 5, `misconceptions` frontmatter quotes).
+**Fixed:** `(passkeys)` and `(Address poisoning)` glosses dropped (#148); `Eth2` to `ETH2`; `онлайн` to `в інтернеті`, `Як зберігати` to `Як зберегти`, `розіграшів` to `роздач` (#147); `scams.md` DocLink `Як розпізнати шахрайства з крипто` to the JSON title; drifted unchanged lines restored (`quantum-resistance` summary points 1 and 3 plus four table rows, `roadmap/security` 1, `scams` 5, `misconceptions` frontmatter quotes).
 
 **Open (warnings):** `Jameson Lopp` / `Troy Hunt` Latin while Vitalik is `Віталік Бутерін` (fine, follows the locale's usual rule); `Фішинг дозволів (Permit)` keeps an English gloss that English itself carries.
 
