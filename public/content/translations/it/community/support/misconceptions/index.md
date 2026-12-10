@@ -1,6 +1,6 @@
 ---
 title: Fraintendimenti comuni su Ethereum
-description: Chiarire i malintesi più comuni su come funziona Ethereum.
+description: "Chiarire i malintesi più comuni su come funziona Ethereum."
 lang: it
 ---
 
@@ -29,8 +29,8 @@ Questo significa che:
 
 Ecco perché proteggere la tua frase seme è fondamentale. È l'unico modo per accedere al tuo portafoglio. Se viene persa o rubata, non c'è alcuna opzione di recupero.
 
-<DocLink href="/security/">
-  Sicurezza di Ethereum e prevenzione delle truffe
+<DocLink href="/security/ethereum/">
+  Come mantenere al sicuro le tue cripto
 </DocLink>
 
 ## Posso ancora fare minaggio su Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Detto questo, nessuno di Ethereum o ethereum.org:
 
 Se hai bisogno di aiuto, le vere community che possono assisterti sono elencate nella [pagina di supporto](/community/support/). Si tratta di community aperte e gestite da volontari, non di canali di supporto ufficiali.
 
-<DocLink href="/security/">
-  Sicurezza di Ethereum e prevenzione delle truffe
+<DocLink href="/security/scams/">
+  Come riconoscere le truffe cripto
 </DocLink>

@@ -12,20 +12,31 @@ Le truffe legate alle criptovalute colpiscono persone di tutti i livelli di espe
 <AlertContent>
 <AlertDescription>
 
-**Nessuno può annullare le transazioni sulla blockchain.** Se qualcuno ti contatta sostenendo di poter recuperare i tuoi fondi a pagamento, si tratta quasi certamente di una seconda truffa. Vedi le [truffe di recupero](#scam-types) di seguito.
+**Nessuno può annullare le transazioni sulla blockchain.** Se qualcuno ti contatta sostenendo di poter recuperare i tuoi fondi a pagamento, si tratta quasi certamente di una seconda truffa. Vedi le [truffe di recupero](#recovery-scams) di seguito.
 
 </AlertDescription>
 </AlertContent>
 </Alert>
 
+## Cosa è successo? {#what-happened}
+
+- [Ho inviato cripto a un truffatore o ho firmato qualcosa che non avrei dovuto](#secure-assets)
+- [Il mio account dell'exchange è stato violato o non riesco a prelevare i miei fondi](#exchanges)
+- [Ho comprato un token senza valore o che non riesco a vendere](#worthless-tokens)
+- [Ho comprato ETH o token di testnet](#testnet-tokens)
+- [Qualcuno si offre di recuperare i miei fondi](#recovery-scams)
+
 ## Metti al sicuro i tuoi asset rimanenti {#secure-assets}
 
-Se hai interagito con un truffatore o sospetti che il tuo portafoglio sia compromesso, segui immediatamente questi passaggi:
+Se hai interagito con un truffatore o sospetti che il tuo portafoglio sia compromesso, segui immediatamente questi passaggi. Se il tuo account è vuoto, non inviargli ETH per pagare le commissioni: un account compromesso può essere configurato per prelevare istantaneamente qualsiasi cosa vi arrivi.
 
-1. **Sposta i fondi rimanenti** in un nuovo portafoglio sicuro a cui il truffatore non ha accesso
-2. **Revoca le approvazioni dei token.** I truffatori spesso ti ingannano facendoti approvare una spesa illimitata di token. Revocare queste autorizzazioni impedisce l'ulteriore svuotamento del tuo portafoglio
+1. **Sposta i fondi rimanenti** su un nuovo portafoglio con una **nuova frase di recupero**, creato su un dispositivo di cui ti fidi. Un nuovo account all'interno dello stesso portafoglio non è sicuro
+2. **Revoca le approvazioni dei token.** I truffatori spesso ti ingannano facendoti approvare una spesa illimitata di token. Revocare queste autorizzazioni impedisce l'ulteriore svuotamento del tuo portafoglio. Se la tua frase di recupero o la tua chiave privata sono state esposte, salta questo passaggio: il truffatore può spostare i tuoi token direttamente, quindi considera quell'account come perso
 3. **Cambia le password** di tutti gli account degli exchange che potrebbero essere collegati
 4. **Abilita l'autenticazione a due fattori (2FA)** su tutti gli account legati alle cripto
+5. **Controlla se il tuo account è collegato al codice di qualcun altro.** I truffatori possono ingannarti facendoti firmare una "delega dell'account" che consente loro di controllare il tuo account. [Controlla se ce n'è una e rimuovila](/guides/how-to-check-and-remove-eip-7702-delegation/) se non l'hai configurata tu stesso. Come per la revoca, questo aiuta solo se la tua frase di recupero è ancora al sicuro
+
+Se i fondi vengono svuotati in questo momento, [SEAL 911](https://securityalliance.org/our-work/seal-911) ti mette in contatto con ricercatori di sicurezza volontari che rispondono agli attacchi informatici in corso. Contattali solo tramite il loro sito web ufficiale, poiché anche i truffatori si fingono aiutanti per il recupero.
 
 ### Come revocare le approvazioni dei token {#revoke-approvals}
 
@@ -41,6 +52,36 @@ Usa questi strumenti per controllare e revocare le approvazioni:
   Guida passo passo: Come revocare l'accesso ai token
 </DocLink>
 
+## Se usi un exchange centralizzato {#exchanges}
+
+Gli exchange come Coinbase, Kraken o Binance detengono cripto per tuo conto. A differenza di un portafoglio che controlli, a volte possono congelare o recuperare i fondi che si trovano ancora all'interno della loro piattaforma, quindi contattali rapidamente.
+
+- **Se il tuo account dell'exchange è stato violato,** contatta immediatamente il team di supporto dell'exchange, ma solo tramite il suo sito web o la sua app ufficiale. I falsi account di supporto sui social media e negli annunci di ricerca prendono di mira le persone esattamente in questa situazione. Quindi cambia la tua password, configura di nuovo l'autenticazione a due fattori e controlla la presenza di indirizzi di prelievo, chiavi API o dispositivi che non riconosci
+- **Se hai inviato cripto da un exchange a un truffatore,** l'exchange non può annullare il prelievo. Segnalalo comunque all'exchange e alle forze dell'ordine. Se i fondi sono finiti su un altro exchange, quest'ultimo potrebbe essere in grado di congelarli
+- **Se una "piattaforma" non ti permette di prelevare** a meno che tu non paghi prima una commissione, una tassa o un deposito, è una truffa. Smetti di inviare denaro. I veri exchange detraggono le commissioni dal tuo saldo; non ti chiedono mai di inviare altro denaro prima
+- **Se un exchange chiude o congela i prelievi,** riavere i soldi di solito passa attraverso un processo legale ufficiale, come una richiesta di risarcimento per bancarotta. I truffatori inviano false e-mail di "riscatto dei tuoi fondi" che mostrano il nome dell'exchange ma provengono da un indirizzo diverso, quindi controlla l'indirizzo e-mail completo del mittente, non solo il nome, e segui solo i link dal sito web ufficiale dell'exchange o dall'amministratore nominato dal tribunale
+
+## Se hai comprato un token senza valore {#worthless-tokens}
+
+Chiunque può creare un token, dargli un nome qualsiasi e farlo sembrare prezioso, inclusa una copia di un token reale. Se ne hai comprato uno che è crollato a zero, non può essere venduto o si è rivelato falso:
+
+- **Non inviare altro denaro** o approvare nulla per "sbloccarlo" o venderlo. I token costruiti in modo che solo il creatore possa venderli sono una trappola comune
+- **Ignora i token che non ti aspettavi.** Se ne è arrivato uno nel tuo portafoglio, non visitare i link nel suo nome o cercare di venderlo
+- **Controlla l'indirizzo del contratto** confrontandolo con quello elencato sul sito web ufficiale del progetto prima di comprare di nuovo qualsiasi cosa
+- **Segnala l'indirizzo del contratto del token** su Chainabuse o Etherscan per avvisare gli altri
+
+Le perdite derivanti da un token che perde valore di solito non possono essere recuperate e i creatori anonimi che abbandonano un progetto con i soldi degli investitori (un "rug pull") vengono raramente catturati.
+
+<DocLink href="/guides/how-to-id-scam-tokens/">
+  Come identificare i token truffa
+</DocLink>
+
+## Se hai comprato ETH o token di testnet {#testnet-tokens}
+
+Le testnet sono reti di pratica per gli sviluppatori. I loro ETH e token, come i Sepolia ETH, sono pensati per essere gratuiti e non hanno **nessun valore reale**. Se qualcuno ti ha venduto token di testnet come se fossero reali, o ha promesso di convertirli in ETH reali, era una truffa.
+
+Se il tuo portafoglio mostra un saldo che non ti aspettavi, controlla su quale rete si trova. Gli sviluppatori che hanno bisogno di ETH di testnet possono ottenerli gratuitamente dai [faucet](/developers/docs/networks/#sepolia).
+
 ## Segnala indirizzi e siti web truffaldini {#report}
 
 Le segnalazioni aiutano ad avvisare gli altri utenti e possono assistere le indagini delle forze dell'ordine. Documenta tutto: hash delle transazioni, indirizzi del portafoglio, screenshot e qualsiasi comunicazione con il truffatore.
@@ -55,13 +96,13 @@ Le segnalazioni aiutano ad avvisare gli altri utenti e possono assistere le inda
 
 - [PhishTank](https://phishtank.org/): invia e verifica gli URL di phishing
 - [Google Safe Browsing](https://safebrowsing.google.com/safebrowsing/report_phish/): segnala i siti di phishing a Google in modo che vengano bloccati su Chrome e altri browser
-- [Netcraft](https://report.netcraft.com/report/mistake): segnala siti web malevoli e fraudolenti
+- [Netcraft](https://report.netcraft.com/report): segnala siti web malevoli e fraudolenti
 - Segnala direttamente sulla piattaforma social in cui è avvenuta la truffa (Twitter/X, Discord e Telegram hanno tutti funzioni di segnalazione)
 
 ### Segnala alle forze dell'ordine {#report-law-enforcement}
 
 - **Stati Uniti:** [FBI Internet Crime Complaint Center (IC3)](https://www.ic3.gov/)
-- **Regno Unito:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **Regno Unito:** [Report Fraud](https://www.reportfraud.police.uk/) (Inghilterra, Galles e Irlanda del Nord; in Scozia, chiama Police Scotland al 101)
 - **Unione Europea:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Altri paesi:** sporgi denuncia presso la polizia locale. Le frodi con criptovalute sono un reato nella maggior parte delle giurisdizioni
 
@@ -82,78 +123,18 @@ Poiché Ethereum è decentralizzato, nessuna autorità centrale può annullare l
 
 Segnalare è comunque utile. Le segnalazioni aiutano le forze dell'ordine a rintracciare le reti di frode organizzate e segnalare gli indirizzi su Chainabuse ed Etherscan avverte le future potenziali vittime.
 
-## Tipi di truffe a cui prestare attenzione {#scam-types}
+## Fai attenzione alle truffe di recupero {#recovery-scams}
 
-<ExpandableCard
-title="Truffe di giveaway e airdrop"
-contentPreview="Nessuno regala ETH. Queste offerte sono sempre truffe."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
-
-I truffatori creano finti giveaway promettendo di moltiplicare i tuoi ETH o di darti token gratuiti. Spesso si spacciano per figure note come Vitalik Buterin. Se invii ETH a un indirizzo di "giveaway", non riceverai nulla in cambio.
-
-**Ricorda:** Vitalik e altre figure di spicco non ti chiederanno mai di inviare loro degli ETH.
-
-[Maggiori informazioni sulle truffe comuni](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Furto d'identità e finta assistenza"
-contentPreview="Nessuno di Ethereum o ethereum.org ti contatterà mai per primo."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-I truffatori si spacciano per membri del team di Ethereum, moderatori o agenti di supporto su Discord, Telegram e sui social media. Potrebbero inviarti messaggi diretti offrendoti aiuto o sostenendo che c'è un problema con il tuo account.
-
-**Ricorda:**
-
-- Non esiste alcun "team di supporto di Ethereum"
-- I veri moderatori non ti invieranno mai un messaggio diretto per primi
-- Non condividere mai la tua frase seme o le tue chiavi private con nessuno, per nessun motivo
-- Non cliccare mai sui link inviati in messaggi non richiesti
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Truffe di recupero"
-contentPreview="Dopo aver subito una truffa, fai attenzione ai finti &quot;esperti di recupero cripto&quot;."
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
-
-Le truffe di recupero prendono di mira specificamente le persone che hanno già perso dei fondi. I truffatori monitorano i social media in cerca di persone che parlano di essere state truffate, per poi contattarle spacciandosi per "investigatori della blockchain" o "esperti di recupero cripto".
+Le truffe di recupero prendono di mira specificamente le persone che hanno già perso fondi. I truffatori monitorano i social media alla ricerca di persone che parlano di essere state truffate, quindi le contattano fingendosi "investigatori della blockchain" o "esperti di recupero cripto".
 
 Promettono di rintracciare e recuperare le tue cripto rubate in cambio di una commissione anticipata. Dopo aver pagato, scompaiono.
 
-**Nessun servizio legittimo può annullare le transazioni sulla blockchain.** Chiunque prometta questo sta mentendo. Questa è una delle truffe successive più comuni.
+**Nessun servizio legittimo può annullare le transazioni sulla blockchain.** Chiunque lo prometta sta mentendo. Questa è una delle truffe successive più comuni.
 
-</ExpandableCard>
+## Impara a riconoscere altre truffe {#scam-types}
 
-<ExpandableCard
-title="Siti web di phishing e app false"
-contentPreview="I siti truffa imitano i veri portafogli e gli exchange per rubare le tue credenziali."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+I truffatori riutilizzano la stessa manciata di trucchi, dai falsi giveaway e gli imitatori alle trappole delle firme. Impararli è il modo migliore per evitare di essere presi di mira di nuovo.
 
-I siti di phishing sembrano identici alle vere app di portafoglio, agli exchange o alle piattaforme di finanza decentralizzata (DeFi). Ti ingannano facendoti inserire la tua frase seme o connettere il tuo portafoglio, per poi svuotare i tuoi fondi.
-
-**Proteggiti:**
-
-- Verifica sempre l'URL prima di connettere il tuo portafoglio
-- Aggiungi ai preferiti i siti ufficiali che usi regolarmente
-- Non inserire mai la tua frase seme su nessun sito web. Le app legittime non la chiedono mai
-- Usa [PhishTank](https://phishtank.org/) per controllare gli URL sospetti
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  Come identificare i token truffaldini
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Guida completa alla sicurezza di Ethereum e alla prevenzione delle truffe
+<DocLink href="/security/scams/">
+  Come riconoscere le truffe legate alle cripto
 </DocLink>
