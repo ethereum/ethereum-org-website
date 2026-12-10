@@ -4,6 +4,72 @@ import { TagProps } from "@/components/ui/tag"
 
 import { getValidDate } from "@/lib/utils/date"
 import { safeShuffle } from "@/lib/utils/random"
+import { slugify } from "@/lib/utils/url"
+
+type AppSecurityLink = {
+  href: string
+  labelKey: string
+}
+
+type AppSecurityNotice = {
+  textKey: string
+  links: [AppSecurityLink, ...AppSecurityLink[]]
+  unlisted?: boolean
+}
+
+const BN254_LINKS = {
+  advisory: {
+    href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    labelKey: "page-apps-security-read-advisory",
+  },
+  railgun: {
+    href: "https://x.com/RAILGUN_Project/status/2129601273343402406",
+    labelKey: "page-apps-security-read-railgun",
+  },
+  privacyPools: {
+    href: "https://x.com/0xprivacypools/status/2129629164882006054",
+    labelKey: "page-apps-security-read-privacy-pools",
+  },
+} satisfies Record<string, AppSecurityLink>
+
+const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
+  railgun: {
+    textKey: "page-apps-security-railgun",
+    links: [BN254_LINKS.railgun],
+  },
+  "privacy-pools": {
+    textKey: "page-apps-security-privacy-pools",
+    links: [BN254_LINKS.privacyPools],
+  },
+  "0xbow": {
+    textKey: "page-apps-security-privacy-pools",
+    links: [BN254_LINKS.privacyPools],
+  },
+  kohaku: {
+    textKey: "page-apps-security-kohaku",
+    links: [BN254_LINKS.railgun, BN254_LINKS.privacyPools],
+  },
+  "tornado-cash": {
+    textKey: "page-apps-security-tornado-cash",
+    links: [BN254_LINKS.advisory],
+    unlisted: true,
+  },
+}
+
+export const getAppSecurityNotice = (slug: string) => appSecurityNotices[slug]
+
+export const isAppDiscoverable = (app: Pick<AppData, "name">) =>
+  !getAppSecurityNotice(slugify(app.name))?.unlisted
+
+export const getDiscoverableAppsData = (
+  appsData: Record<AppCategory, AppData[]>
+) =>
+  Object.fromEntries(
+    Object.entries(appsData).map(([category, apps]) => [
+      category,
+      apps.filter(isAppDiscoverable),
+    ])
+  ) as Record<AppCategory, AppData[]>
 
 // Get highlighted apps (apps with highlight=true)
 export const getHighlightedApps = (

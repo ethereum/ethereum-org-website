@@ -24,6 +24,7 @@ export const EXACT_PATH_NAMESPACE_MAP: Record<string, string> = {
     "page-ethereum-history-founder-and-ownership",
   "/ethereum-vs-bitcoin/": "page-ethereum-vs-bitcoin",
   "/get-eth/": "page-get-eth",
+  "/glossary/": "glossary",
   "/bug-bounty/": "page-bug-bounty",
   "/open-access/": "page-open-access",
   "/open-source/": "page-open-source",

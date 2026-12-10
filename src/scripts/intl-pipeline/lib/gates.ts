@@ -14,6 +14,9 @@
  * translations start from nothing, so they get the absolute bar.
  */
 
+import * as fs from "fs"
+import * as path from "path"
+
 import matter from "gray-matter"
 
 import { escapeHeadingIds } from "../../../lib/md/escapeHeadingIds"
@@ -341,6 +344,11 @@ export function rerequestableKeys(failures: string[]): string[] | null {
   return keys.size ? [...keys] : null
 }
 
+/** The JSON keys any per-key failure names. */
+function failureKeys(failures: string[]): Set<string> {
+  return new Set(failures.flatMap((f) => f.match(PER_KEY_RE)?.[1] ?? []))
+}
+
 /** The English messages for `keys`, as a JSON document; null when none exist. */
 export function englishSubset(english: string, keys: string[]): string | null {
   const en = JSON.parse(english) as Record<string, unknown>
@@ -365,19 +373,206 @@ export function mergeKeys(
   return JSON.stringify(merged, null, 2)
 }
 
+/**
+ * A new or changed JSON value still equal to its English fails the file once
+ * more than this share of such values (that should be translated) stayed
+ * English after the re-request, and at least `ENGLISH_VALUES_MIN` did.
+ */
+export const ENGLISH_VALUES_MAX_SHARE = 0.08
+export const ENGLISH_VALUES_MIN = 3
+
+/** Units that stay as written in every locale (`2 gwei`) */
+const UNIT_WORDS = new Set(["gwei", "wei", "ether", "eth"])
+
+/** Words of a JSON message outside ICU syntax, tags, URLs and inline code. */
+function messageWords(value: string): string[] {
+  const prose = value
+    .replace(/`[^`]*`/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\bhttps?:\/\/\S+|\b[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/g, " ")
+    .replace(/\{\s*[\w.-]+\s*\}/g, " ")
+    .replace(/\{\s*[\w.-]+\s*,\s*\w+\s*,/g, " ")
+    .replace(/(?:=\d+|[\w-]+)\s*\{/g, " ")
+  return (prose.match(/[\w.@]+/g) ?? [])
+    .map((w) => w.replace(/^\.+|\.+$/g, ""))
+    .filter((w) => !/^\d/.test(w) && !UNIT_WORDS.has(w.toLowerCase()))
+}
+
+/**
+ * A value whose English text needs translating: a lowercase word of 4+
+ * letters. Names, tickers, units and identifiers (`ETH`, `Gwei`, `blockHash`)
+ * have none, and may rightly stay English.
+ */
+export function shouldBeTranslated(value: string): boolean {
+  return messageWords(value).some((w) => /^[a-z]{4,}$/.test(w))
+}
+
+/**
+ * Looser test for the re-request: any word of 4+ letters, so a capitalized
+ * one-word term (`Liquidity`) is asked for again, though it can't fail a file.
+ */
+export function mayBeTranslated(value: string): boolean {
+  return messageWords(value).some((w) => /^[A-Z]?[a-z]{3,}$/.test(w))
+}
+
+function flatStrings(json: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  try {
+    for (const [k, v] of Object.entries(JSON.parse(json)))
+      if (typeof v === "string") out[k] = v
+  } catch {
+    // An unparseable document has no values to compare
+  }
+  return out
+}
+
+/**
+ * Keys of the messages this run translates: unchanged ones (English equal to
+ * `baselineEnglish`, and present in `baseline`) are the locale's, not this
+ * run's output. Without `baselineEnglish` every message is new.
+ */
+export function changedJsonKeys(opts: {
+  english: string
+  baseline?: string
+  baselineEnglish?: string
+}): string[] {
+  const en = flatStrings(opts.english)
+  const before = opts.baselineEnglish ? flatStrings(opts.baselineEnglish) : null
+  const baseline = opts.baseline ? flatStrings(opts.baseline) : {}
+  return Object.keys(en).filter(
+    (k) => !(before && before[k] === en[k] && k in baseline)
+  )
+}
+
+/** Of {@link changedJsonKeys}, those `output` left identical to English. */
+export function untranslatedJsonKeys(opts: {
+  english: string
+  output: string
+  baseline?: string
+  baselineEnglish?: string
+  test?: (value: string) => boolean
+}): { keys: string[]; candidates: number } {
+  const en = flatStrings(opts.english)
+  const out = flatStrings(opts.output)
+  const test = opts.test ?? shouldBeTranslated
+  const candidates = changedJsonKeys(opts).filter((k) => test(en[k]))
+  return {
+    keys: candidates.filter((k) => out[k] === en[k]),
+    candidates: candidates.length,
+  }
+}
+
+const keptByLocale = new Map<string, Map<string, Set<string>>>()
+
+/**
+ * English texts (lowercased) a locale's committed JSON keeps unchanged under
+ * some key: loanwords like `Hard fork` in it/cs. Read once per locale.
+ * `exclude` (a file name) leaves out the file being translated, so a lost
+ * batch already committed there does not excuse itself.
+ */
+export function keptEnglishInLocale(
+  root: string,
+  locale: string,
+  exclude?: string
+): Set<string> {
+  const cacheKey = `${root}\0${locale}`
+  let byFile = keptByLocale.get(cacheKey)
+  if (!byFile) {
+    byFile = new Map()
+    const dir = path.join(root, "src/intl", locale)
+    for (const file of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+      const enPath = path.join(root, "src/intl/en", file)
+      if (!file.endsWith(".json") || !fs.existsSync(enPath)) continue
+      const en = flatStrings(fs.readFileSync(enPath, "utf8"))
+      const loc = flatStrings(fs.readFileSync(path.join(dir, file), "utf8"))
+      const kept = new Set<string>()
+      for (const [k, v] of Object.entries(en))
+        if (loc[k] === v) kept.add(v.toLowerCase())
+      byFile.set(file, kept)
+    }
+    keptByLocale.set(cacheKey, byFile)
+  }
+  const kept = new Set<string>()
+  for (const [file, values] of byFile)
+    if (file !== exclude) for (const v of values) kept.add(v)
+  return kept
+}
+
+/** Glossary terms (lowercased) the locale writes exactly as in English. */
+export function keptEnglishInGlossary(
+  glossary: Map<string, string>
+): Set<string> {
+  return new Set(
+    [...glossary]
+      .filter(([term, form]) => term.toLowerCase() === form.toLowerCase())
+      .map(([term]) => term.toLowerCase())
+  )
+}
+
+interface EnglishCheck {
+  english: string
+  output: string
+  baseline?: string
+  baselineEnglish?: string
+  /** English texts (lowercased) the locale rightly keeps in English */
+  kept?: Set<string>
+}
+
+/**
+ * Values that may rightly stay English: kept so by the glossary or elsewhere
+ * in the locale (`kept`), or under another key of the file being replaced.
+ */
+function keptEnglish(opts: EnglishCheck): (value: string) => boolean {
+  const en = opts.baselineEnglish ? flatStrings(opts.baselineEnglish) : {}
+  const base = opts.baseline ? flatStrings(opts.baseline) : {}
+  const precedent = new Set(
+    Object.keys(en)
+      .filter((k) => base[k] === en[k])
+      .map((k) => en[k].toLowerCase())
+  )
+  return (value) => {
+    const v = value.toLowerCase()
+    return precedent.has(v) || !!opts.kept?.has(v)
+  }
+}
+
+/** The gate finding for too many new values left in English, or null. */
+export function englishValuesFailure(opts: EnglishCheck): string | null {
+  const kept = keptEnglish(opts)
+  const { keys, candidates } = untranslatedJsonKeys({
+    ...opts,
+    test: (value) => shouldBeTranslated(value) && !kept(value),
+  })
+  if (
+    keys.length < ENGLISH_VALUES_MIN ||
+    keys.length <= candidates * ENGLISH_VALUES_MAX_SHARE
+  )
+    return null
+  return `structure json-english: ${keys.length} of ${candidates} new values equal the English (${keys
+    .slice(0, 5)
+    .join(", ")})`
+}
+
 type Tokens = { input: number; output: number }
 
 /**
- * Sanitize and gate `content`; a JSON file the gate rejects only on per-key
- * findings gets those keys translated again once and is gated again. Throws
- * GateError with the gate's findings when the bytes must not be committed; a
- * failed re-request reports those same findings, except a cost-guard abort.
+ * Sanitize and gate `content`. A JSON file gets one re-request for the keys
+ * the gate rejects on per-key findings and the new or changed values left
+ * identical to English (a lost batch, known-patterns #140), and is gated
+ * again. Throws GateError with the gate's findings when the bytes must not be
+ * committed. A re-request that fails, or whose re-gate throws, leaves the
+ * pre-retry content and verdict; a cost-guard abort is rethrown.
  */
 export async function gateWithRerequest(opts: {
   destPath: string
   fileType: "markdown" | "json"
   english: string
   content: string
+  /** The locale file being replaced and the English it was translated from */
+  baseline?: string
+  baselineEnglish?: string
+  /** English texts (lowercased) the locale rightly keeps; asked for only when needed */
+  keptEnglish?: () => Promise<Set<string>>
   sanitize: (text: string) => Promise<string>
   gate: (text: string) => Promise<GateResult>
   /** Translate a JSON document of English messages; null when no LLM is available */
@@ -388,32 +583,74 @@ export async function gateWithRerequest(opts: {
   onRerequestError?: (message: string) => void
 }): Promise<{ content: string; tokens: Tokens }> {
   const tokens = { input: 0, output: 0 }
+  const json = opts.fileType === "json"
   let content = await opts.sanitize(opts.content)
   let result = await opts.gate(content)
-  const keys =
-    !result.ok && opts.fileType === "json"
-      ? rerequestableKeys(result.failures)
-      : null
-  const subset = keys && englishSubset(opts.english, keys)
-  if (keys && subset && opts.translate) {
+  const anyEnglish =
+    json &&
+    untranslatedJsonKeys({
+      english: opts.english,
+      output: content,
+      baseline: opts.baseline,
+      baselineEnglish: opts.baselineEnglish,
+      test: mayBeTranslated,
+    }).keys.length > 0
+  const kept =
+    anyEnglish && opts.keptEnglish ? await opts.keptEnglish() : undefined
+  const against = (output: string): EnglishCheck => ({
+    english: opts.english,
+    output,
+    baseline: opts.baseline,
+    baselineEnglish: opts.baselineEnglish,
+    kept,
+  })
+  const gateKeys = !result.ok && json ? rerequestableKeys(result.failures) : []
+  // A Title Case value is as often a name as a term: asked for again only
+  // when the file looks like a lost batch, not for a stray `Signal`
+  const lostBatch =
+    anyEnglish && englishValuesFailure(against(content)) !== null
+  const isKept = keptEnglish(against(content))
+  const loose = lostBatch ? mayBeTranslated : shouldBeTranslated
+  const englishKeys =
+    anyEnglish && gateKeys
+      ? untranslatedJsonKeys({
+          ...against(content),
+          test: (value) => loose(value) && !isKept(value),
+        }).keys.filter((k) => !gateKeys.includes(k))
+      : []
+  const keys = gateKeys ? [...gateKeys, ...englishKeys] : []
+  const subset = keys.length ? englishSubset(opts.english, keys) : null
+  if (subset && opts.translate) {
     opts.onRerequest?.(keys)
-    const failures = result.failures
     try {
       const fresh = await opts.translate(subset)
       tokens.input += fresh.tokens.input
       tokens.output += fresh.tokens.output
-      content = await opts.sanitize(mergeKeys(content, fresh.content, keys))
-      result = await opts.gate(content)
+      let next = await opts.sanitize(mergeKeys(content, fresh.content, keys))
+      let nextResult = await opts.gate(next)
+      // An English value the retry broke goes back: it never makes a file worse
+      const named = failureKeys(nextResult.failures)
+      const broken = englishKeys.filter((k) => named.has(k))
+      if (broken.length) {
+        next = await opts.sanitize(mergeKeys(next, content, broken))
+        nextResult = await opts.gate(next)
+      }
+      content = next
+      result = nextResult
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       if (err instanceof RunFuseExceededError || /\[cost-guard\]/.test(message))
         throw err
-      // Kept out of the error so the pair is classed by what the gate found
+      // The pre-retry bytes and verdict stand, so the pair is classed by those
       opts.onRerequestError?.(message)
-      throw new GateError(opts.destPath, failures)
     }
   }
-  if (!result.ok) throw new GateError(opts.destPath, result.failures)
+  const failures = [...result.failures]
+  const untranslated = json ? englishValuesFailure(against(content)) : null
+  if (untranslated) failures.push(untranslated)
+  if (!result.ok && failures.length === 0)
+    failures.push("gate failed without a finding")
+  if (failures.length) throw new GateError(opts.destPath, failures)
   return { content, tokens }
 }
 

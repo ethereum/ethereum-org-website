@@ -215,6 +215,8 @@ function getAllHistoricalPaths(pagePath: string): string[] {
     `src/pages/[locale]/${pagePath}/index.tsx`,
     `${APP_PAGES_PREFIX}${pagePath}/page.tsx`,
     `${APP_PAGES_PREFIX}${pagePath}/_components/${pagePath}.tsx`,
+    // A markdown page later rebuilt in React keeps its contributors
+    `public/content/${pagePath}/index.md`,
   ]
 
   // Add underscore-prefixed variants for each segment

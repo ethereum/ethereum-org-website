@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/nodes-and-clients/index.md",
-  "generatedAt": "2026-11-27T14:33:32.523Z",
-  "rootHash": "2f0d353491f5",
+  "generatedAt": "2026-12-07T23:02:17.779Z",
+  "rootHash": "4ad639fbb6be",
   "tree": {
-    "contentHash": "cd626b352d63",
-    "anchorHash": "544d8064a27e",
+    "contentHash": "107ff03db2b3",
+    "anchorHash": "177c20f5beff",
     "children": {
       "frontmatter:title": {
         "contentHash": "0e034426d05b",
@@ -449,8 +449,8 @@
         ]
       },
       "why-should-i-run-an-ethereum-node": {
-        "contentHash": "c1ff3e798401",
-        "anchorHash": "82621392d66a",
+        "contentHash": "168d51136016",
+        "anchorHash": "4b998a1dfa1a",
         "labelHash": "e9c1e878d64f",
         "children": {
           "_label": {
@@ -462,15 +462,15 @@
             "anchorHash": "e3b0c44298fc"
           },
           "benefits-to-you": {
-            "contentHash": "024d3a93b5d1",
-            "anchorHash": "4b04f8be70df",
+            "contentHash": "235e8fbc2d73",
+            "anchorHash": "40861f7dd2d7",
             "labelHash": "9f48c393ff01",
             "children": {
               "_label": {
                 "contentHash": "9f48c393ff01",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:5": {
+              "prose:4": {
                 "contentHash": "19b9dd9b4509",
                 "anchorHash": "e3b0c44298fc"
               },
@@ -478,61 +478,51 @@
                 "contentHash": "157c99e12c26",
                 "anchorHash": "1775b222a19f"
               },
-              "prose:6": {
-                "contentHash": "d03502c43d74",
+              "prose:5": {
+                "contentHash": "6201111b83a0",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:1": {
-                "contentHash": "d0b50e064a4f",
-                "anchorHash": "a21413f4d43b"
-              },
-              "prose:7": {
-                "contentHash": "4aa9bfd2f175",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "link:2": {
                 "contentHash": "0abecea375d8",
                 "anchorHash": "a16dbfe881c7"
               },
-              "prose:8": {
+              "prose:6": {
                 "contentHash": "d533b307bb8f",
                 "anchorHash": "e3b0c44298fc"
               },
-              "link:3": {
+              "link:2": {
                 "contentHash": "50238f8f739e",
                 "anchorHash": "191567028ad9"
               },
-              "prose:9": {
+              "prose:7": {
                 "contentHash": "19a263a4d3a0",
                 "anchorHash": "e3b0c44298fc"
               },
-              "link:4": {
+              "link:3": {
                 "contentHash": "3379bc591f1e",
                 "anchorHash": "5dd929c34d64"
               },
-              "prose:10": {
+              "prose:8": {
                 "contentHash": "305f69df00e9",
                 "anchorHash": "e3b0c44298fc"
               },
-              "component:12": {
+              "component:10": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:5",
+              "prose:4",
               "link:0",
-              "prose:6",
+              "prose:5",
               "link:1",
-              "prose:7",
+              "prose:6",
               "link:2",
-              "prose:8",
+              "prose:7",
               "link:3",
-              "prose:9",
-              "link:4",
-              "prose:10",
-              "component:12"
+              "prose:8",
+              "component:10"
             ]
           },
           "network-benefits": {
@@ -1681,5 +1671,5 @@
       "related-tutorials"
     ]
   },
-  "sourceCommitSha": "e1842064dd65585ac4ee544d57ed98f2215f78ff"
+  "sourceCommitSha": "123db8aaaebd2e9779991a66efc17ad17f59689f"
 }

@@ -511,6 +511,34 @@ export function findStructuralRegressions(
   for (const href of surplus(before.extraHrefs, after.extraHrefs)) {
     out.push({ kind: "href", detail: `stale ${href} left in locale` })
   }
+  // Blind spot of the old-English baseline: a link or code span new to English
+  // that the locale already had, left with more copies than English and the locale had
+  const hrefCounts = (text: string) => {
+    const counts = new Map<string, number>()
+    for (const href of hrefList(text))
+      counts.set(href, (counts.get(href) ?? 0) + 1)
+    return counts
+  }
+  const noSkip = new Set<string>()
+  for (const [kind, tally] of [
+    ["href", hrefCounts],
+    ["code-span", (text: string) => codeSpans(text, noSkip)],
+  ] as const) {
+    const [cEnA, cEnB, cLocA, cLocB] = [
+      englishA,
+      englishB,
+      localeA,
+      localeB,
+    ].map(tally)
+    for (const [item, n] of cLocB) {
+      const [enA, enB, locA] = [cEnA, cEnB, cLocA].map(
+        (counts) => counts.get(item) ?? 0
+      )
+      if (enA === 0 && enB > 0 && locA > 0 && n > enB && n > locA) {
+        out.push({ kind, detail: `${item} duplicated in locale` })
+      }
+    }
+  }
   for (const fence of surplus(before.missingFences, after.missingFences)) {
     out.push({
       kind: "code-fence",
@@ -1241,7 +1269,9 @@ function mergeMarkdown(
 
   // --- Phase 4 & 5: LLM Translation + Assembly ---
 
+  const headinglessPlaced = new Set<string>()
   for (const sectionId of llmSectionIds) {
+    if (headinglessPlaced.has(sectionId)) continue
     if (sectionId.startsWith(FRONTMATTER_PREFIX)) {
       if (!localeFm || !englishFm || !isWholeField(sectionId)) continue
       const key = frontmatterKey(sectionId)
@@ -1293,6 +1323,69 @@ function mergeMarkdown(
       // New section: no locale heading exists yet, so English-B's stands in when
       // the model returns body only.
       const section = assembleSection(enBSec.headingLine, translated, sectionId)
+      const run = [sectionId]
+      for (const id of enBOrder.slice(idx + 1)) {
+        if (!addedIds.has(id) || findSection(result, id)) break
+        run.push(id)
+      }
+      const bodies = run.map((id) => sectionBody(englishB, id) ?? "")
+      const cut = bodies.findIndex((body) => !body)
+      if (cut !== -1) run.length = bodies.length = cut
+      // A retranslated predecessor already holds English-B's content
+      const prevId = enBOrder[idx - 1]
+      const prev = prevSec
+        ? (llmSectionIds.has(prevId)
+            ? [englishB]
+            : [englishB, englishA]
+          ).flatMap((text) => sectionBody(text, prevId) ?? [])
+        : []
+      const match =
+        prevSec && run.length && prev.length
+          ? headinglessRun(
+              result.slice(
+                result.indexOf("\n", prevSec.start) + 1,
+                prevSec.end
+              ),
+              result.indexOf("\n", prevSec.start) + 1,
+              bodies,
+              prev,
+              sectionId
+            )
+          : null
+      // A new section ahead of the headingless ones goes in before them
+      if (match && match.first > 0) {
+        const o = match.offsets[0]
+        result =
+          result.slice(0, o).replace(/\n+$/, "\n\n") +
+          section +
+          "\n\n" +
+          result.slice(o)
+        continue
+      }
+      if (match) {
+        const ends = [...match.offsets.slice(1), at]
+        let rebuilt = result.slice(0, match.offsets[0]).replace(/\n+$/, "\n\n")
+        const headingOf = (id: string) => {
+          const sec = findSection(englishB, id)
+          if (!sec) return ""
+          const content = englishB.slice(sec.start, sec.end).trimEnd()
+          return assembleSection(
+            sec.headingLine,
+            llm ? llm(id, content) : content,
+            id
+          )
+        }
+        match.offsets.forEach((o, k) => {
+          const heading = k === 0 ? section : headingOf(run[k])
+          rebuilt +=
+            heading.split("\n")[0] +
+            "\n\n" +
+            result.slice(o, ends[k]).replace(/\n*$/, "\n\n")
+          headinglessPlaced.add(run[k])
+        })
+        result = rebuilt + result.slice(at)
+        continue
+      }
       result = result.slice(0, at) + section + "\n\n" + result.slice(at)
       continue
     }
@@ -1744,6 +1837,108 @@ export function liftUnchangedBlocks(
     if (lift) lines.splice(ranges[j][0], ranges[j][1] - ranges[j][0], ...lift)
   }
   return { prose: lines.join("\n"), kept }
+}
+
+/** A block's link targets and code spans, sorted: SOV locales reorder them. */
+const blockTokens = (block: string[]) =>
+  blockFingerprint(block).split("\0").filter(Boolean).sort().join("\0")
+
+const blockKind = (block: string[]) => blockShape(block).split(":")[0]
+
+function tokenCounts(blocks: string[][]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const b of blocks)
+    for (const t of blockFingerprint(b).split("\0").filter(Boolean))
+      counts.set(t, (counts.get(t) ?? 0) + 1)
+  return counts
+}
+
+/** Every English number is in the locale block, which may write more (`100K` as `100 000`). */
+function numbersKept(english: string[], locale: string[]): boolean {
+  const have = numbers(unitKey(locale)).split(" ")
+  return numbers(unitKey(english))
+    .split(" ")
+    .filter(Boolean)
+    .every((n) => {
+      const i = have.indexOf(n)
+      if (i !== -1) have.splice(i, 1)
+      return i !== -1
+    })
+}
+
+/** ratiosAgree needs two long blocks; a lone one still has to be of a translation's length. */
+function lengthInBand(english: string[], locale: string[]): boolean {
+  const en = unitKey(english).length
+  const ratio = unitKey(locale).length / en
+  return en < 60 || (ratio >= 0.2 && ratio <= 4)
+}
+
+const lineOffset = (lines: string[], line: number) =>
+  lines.slice(0, line).reduce((n, l) => n + l.length + 1, 0)
+
+/** Sections of `run` the locale carries headingless at the end of the section
+ * before (known-patterns #139): the first one's index and each one's offset. */
+function headinglessRun(
+  region: string,
+  offset: number,
+  run: string[],
+  prev: string[],
+  sectionId: string
+): { first: number; offsets: number[] } | null {
+  const lines = region.split("\n")
+  const ranges = blockRanges(lines, 0, lines.length)
+  const units = ranges.map(([a, z]) => lines.slice(a, z))
+  const english = run.map((body) => blocksOf(body.trim()))
+  const prevBlocks = prev.map(blocksOf)
+  // The predecessor keeps exactly the blocks English gives it, so none of its
+  // own paragraphs (split, added or token-free) is taken for an orphan
+  for (let s = 0; s < run.length; s++) {
+    for (let e = run.length - 1; e >= s; e--) {
+      const want = english.slice(s, e + 1)
+      const flat = want.flat()
+      const keep = units.length - flat.length
+      const own = prevBlocks.filter((p) => p.length === keep)
+      if (keep < 0 || own.length === 0) continue
+      // Only links or code pin where a section starts: a section without them, or
+      // a match opening on a block without them, is inserted whole instead
+      if (want.some((sec) => sec.every((b) => blockTokens(b) === ""))) continue
+      if (blockTokens(flat[0]) === "") continue
+      const [rest, tail] = [units.slice(0, keep), units.slice(keep)]
+      const matches = tail.every(
+        (b, i) =>
+          blockTokens(b) === blockTokens(flat[i]) &&
+          blockKind(b) === blockKind(flat[i]) &&
+          numbersKept(flat[i], b) &&
+          lengthInBand(flat[i], b)
+      )
+      if (!matches) continue
+      // What stays carries the predecessor's own links and code, and lengths scale alike
+      const restTokens = tokenCounts(rest)
+      const fits = own.some(
+        (p) =>
+          [...tokenCounts(p)].every(
+            ([t, n]) => (restTokens.get(t) ?? 0) >= n
+          ) && ratiosAgree([...p, ...flat], [...rest, ...tail])
+      )
+      if (!fits) continue
+      let k = keep
+      const offsets = want.map((section) => {
+        const at = offset + lineOffset(lines, ranges[k][0])
+        k += section.length
+        return at
+      })
+      return { first: s, offsets }
+    }
+  }
+  if (
+    english[0].every((b) => blockTokens(b) === "") &&
+    units.length > Math.min(...prevBlocks.map((p) => p.length))
+  ) {
+    console.warn(
+      `  Section "${sectionId}" is new in English and has no links or code to tell whether the locale already carries it without a heading; inserting it whole`
+    )
+  }
+  return null
 }
 
 const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(0|[1-9]\d*) -->\s*$/
