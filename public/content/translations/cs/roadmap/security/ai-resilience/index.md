@@ -67,7 +67,7 @@ Jednodušší protokol také dává útočníkům méně prostoru k manipulaci. 
 
 ### Mnoho nezávislých týmů {#independent-teams}
 
-Ethereum běží na [několika nezávisle vytvořených klientech](/developers/docs/nodes-and-clients/client-diversity/), takže chyba v jednom z nich neshodí celou síť. [Program odměn za nalezení chyb (bug bounty)](/bug-bounty/) odměňuje každého, kdo najde problém a zodpovědně ho nahlásí, a nástroje umělé inteligence mohou pomoci každému z těchto týmů nacházet a opravovat problémy rychleji.
+Ethereum běží na [několika nezávisle vytvořených klientech](/developers/docs/nodes-and-clients/client-diversity/), takže chyba v jednom z nich neshodí celou síť. [Program odměn za nalezení chyb](/bug-bounty/) odměňuje každého, kdo najde problém a zodpovědně ho nahlásí, a nástroje umělé inteligence mohou pomoci každému z těchto týmů nacházet a opravovat problémy rychleji.
 
 ## Co to znamená pro vás {#what-this-means-for-you}
 

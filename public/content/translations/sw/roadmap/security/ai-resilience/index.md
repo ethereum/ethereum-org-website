@@ -37,11 +37,11 @@ Kriptografia inategemea matatizo ya hisabati ambayo yanaaminika kuwa magumu sana
 
 Hiyo haimaanishi kuwa AI itavunja kriptografia ya Ethereum. Kama watafiti wa Taasisi ya Ethereum wanavyosema:
 
-> Hii haimaanishi mara moja kwamba AI inaweza au itavunja mawazo ya ugumu ambayo kriptografia yetu inategemea.
+> Hii haimaanishi mara moja kwamba AI inaweza au itavunja dhana za ugumu ambazo kriptografia yetu inategemea.
 
-Lakini inaongeza kutokuwa na uhakika kuhusu ni muda gani mawazo ya leo yatadumu. Tofauti na shambulio la kwanta, algoriti bora isingehitaji aina mpya za maunzi: ingeweza kufanya kazi kwenye kompyuta za leo zisizo za kwanta mara tu mtu anapoipata.
+Lakini inaongeza kutokuwa na uhakika kuhusu ni muda gani dhana za leo zitadumu. Tofauti na shambulio la kwanta, algoriti bora isingehitaji aina mpya za maunzi: ingeweza kufanya kazi kwenye kompyuta za leo zisizo za kwanta mara tu mtu anapoipata.
 
-Mawazo ya kriptografia pia yanaweza kudhoofika ghafla. Mnamo Desemba 2026, watafiti wa Taasisi ya Ethereum walionya kwamba BN254, tao la duaradufu linalotumiwa na baadhi ya programu za faragha na mifumo ya uthibitisho wa maarifa-sifuri, "sasa inapaswa kuchukuliwa kama isiyo salama, ikiwa ni pamoja na dhidi ya washambuliaji wa kawaida, wasio wa kwanta."&#x2060;<sup>[[2]](#further-reading)</sup> Onyo hilo halikusema jinsi udhaifu huo ulivyopatikana. Lilikuja siku chache baada ya mashirika ya usalama ya Marekani kusema kampuni za AI zilikuwa zimefichua uvumbuzi unaoathiri baadhi ya kriptografia inayotumika, huku zikitathmini hakuna tishio la haraka, lililoenea.&#x2060;<sup>[[3]](#further-reading)</sup> Ethereum yenyewe haiko hatarini, na ETH na tokeni katika mikoba ya kawaida hazihitaji hatua yoyote.
+Dhana za kriptografia pia zinaweza kudhoofika ghafla. Mnamo Desemba 2026, watafiti wa Taasisi ya Ethereum walionya kwamba BN254, tao la duaradufu linalotumiwa na baadhi ya programu za faragha na mifumo ya uthibitisho wa maarifa-sifuri, "sasa inapaswa kuchukuliwa kama isiyo salama, ikiwa ni pamoja na dhidi ya washambuliaji wa kawaida, wasio wa kwanta."&#x2060;<sup>[[2]](#further-reading)</sup> Onyo hilo halikusema jinsi udhaifu huo ulivyopatikana. Lilikuja siku chache baada ya mashirika ya usalama ya Marekani kusema kampuni za AI zilikuwa zimefichua uvumbuzi unaoathiri baadhi ya kriptografia inayotumika, huku zikitathmini hakuna tishio la haraka, lililoenea.&#x2060;<sup>[[3]](#further-reading)</sup> Ethereum yenyewe haiko hatarini, na ETH na tokeni katika mikoba ya kawaida hazihitaji hatua yoyote.
 
 ## Jinsi Ethereum inavyojibu {#how-ethereum-is-responding}
 
@@ -49,7 +49,7 @@ Jibu la Ethereum kwa AI si kipengele kimoja. Ni ahadi ya **kuimarisha**: kufanya
 
 ### Kriptografia ya kihafidhina {#conservative-cryptography}
 
-Taasisi ya Ethereum inatetea kuhamia kwenye **kriptografia inayotegemea heshi**, ambayo inategemea baadhi ya hisabati za kihafidhina na zilizosomwa vizuri zaidi zinazopatikana. Ethereum tayari inategemea usalama wa kazi za heshi, kwa hivyo hii haiongezi wazo jipya. Watafiti wa Taasisi ya Ethereum wanapendekeza Keccak-256, kazi ya heshi ambayo Ethereum imetumia tangu kuzinduliwa, kwa kazi hii yote, kwa sababu imestahimili miaka ya majaribio ya kuivunja na bado ina ukingo mpana wa usalama.&#x2060;<sup>[[4]](#further-reading)</sup>
+Taasisi ya Ethereum inatetea kuhamia kwenye **kriptografia inayotegemea heshi**, ambayo inategemea baadhi ya hisabati za kihafidhina na zilizosomwa vizuri zaidi zinazopatikana. Ethereum tayari inategemea usalama wa kazi za heshi, kwa hivyo hii haiongezi dhana mpya. Watafiti wa Taasisi ya Ethereum wanapendekeza Keccak-256, kazi ya heshi ambayo Ethereum imetumia tangu kuzinduliwa, kwa kazi hii yote, kwa sababu imestahimili miaka ya majaribio ya kuivunja na bado ina ukingo mpana wa usalama.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Hatua hiyo hiyo inalinda dhidi ya kompyuta za kwanta, ndiyo maana vitisho hivyo viwili vinashiriki mpango mmoja. Sahihi za mthibitishaji, akaunti za watumiaji na data ambayo [mikusanyiko](/glossary/#rollups) huchapisha zote zingebadilika, ingawa ni mpango gani wa sahihi ambao akaunti zitatumia bado unaamuliwa. [Jinsi Ethereum inavyojitayarisha kwa kompyuta za kwanta](/roadmap/security/quantum-resistance/#the-plan) inaeleza kila sehemu kwa undani zaidi.
 
@@ -61,7 +61,7 @@ Watafiti wa Ethereum wanataka vipengele vya msingi vipitie uthibitishaji rasmi. 
 
 ### Usalama kabla ya vipengele {#security-before-features}
 
-Taasisi ya Ethereum imeongeza maradufu ukubwa wa timu yake ya usalama wa itifaki, na imeondoa mojawapo ya mapendekezo yake yenyewe kutoka kwenye [sasisho la Hegotá](/roadmap/hegota/) ili kutoa muda wa uhandisi kwa ajili ya kuimarisha.&#x2060;<sup>[[1]](#further-reading)</sup> Mnamo Desemba 2026, ilifanya usalama wa baada ya kwanta na AI kuwa kipaumbele cha juu kwa kila mtu kwenye wafanyakazi wake, "hata kwa gharama ya maendeleo kwenye ramani nyingine za njia."&#x2060;<sup>[[7]](#further-reading)</sup>
+Taasisi ya Ethereum imeongeza maradufu ukubwa wa timu yake ya usalama wa itifaki, na imeondoa mojawapo ya mapendekezo yake yenyewe kutoka kwenye [uboreshaji wa Hegotá](/roadmap/hegota/) ili kutoa muda wa uhandisi kwa ajili ya kuimarisha.&#x2060;<sup>[[1]](#further-reading)</sup> Mnamo Desemba 2026, ilifanya usalama wa baada ya kwanta na AI kuwa kipaumbele cha juu kwa kila mtu kwenye wafanyakazi wake, "hata kwa gharama ya maendeleo kwenye ramani nyingine za njia."&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Itifaki rahisi pia inawapa washambuliaji mambo machache ya kufanyia kazi. [Kurahisisha Ethereum](/roadmap/security/#simpler-and-more-efficient-protocol) na kuondoa deni la kiufundi ni sehemu ya juhudi sawa.
 
@@ -71,7 +71,7 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 ## Hii inamaanisha nini kwako {#what-this-means-for-you}
 
-- **Ikiwa unashikilia ETH:** hakuna unachohitaji kufanya leo. Wakati sasisho linahitaji chochote kutoka kwako, mkoba wako utakuongoza kupitia hilo. **Hakuna sasisho litakalowahi kuhitaji utume ETH yako kwa mtu yeyote au kushiriki kirai chako cha kurejesha.** Tarajia walaghai kutumia vichwa vya habari kuhusu AI na kriptografia iliyovunjika ili kuunda hofu.
+- **Ikiwa unashikilia ETH:** hakuna unachohitaji kufanya leo. Wakati uboreshaji unahitaji chochote kutoka kwako, mkoba wako utakuongoza kupitia hilo. **Hakuna uboreshaji utakaowahi kuhitaji utume ETH yako kwa mtu yeyote au kushiriki kirai chako cha kurejesha.** Tarajia walaghai kutumia vichwa vya habari kuhusu AI na kriptografia iliyovunjika ili kuunda hofu.
 - **AI pia imebadilisha ulaghai.** Video za deepfake, sauti zilizonakiliwa na chatbots za AI zinazoelekeza kwenye tovuti feki zote zinatumika leo. [Jifunze jinsi ya kutambua ulaghai wa kripto](/security/scams/).
 - **Ikiwa unaruhusu mawakala wa AI kutumia mkoba wako:** wape akaunti tofauti iliyo na pesa wanazohitaji pekee, na uweke vikomo vya matumizi. [Jifunze jinsi ya kudhibiti idhini na wajumbe](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Ikiwa unajenga kwenye Ethereum:** chukulia kuwa washambuliaji wana zana za AI zinazoweza kusoma msimbo wako haraka kuliko binadamu yeyote. Tumia ukaguzi, mbinu rasmi na zawadi za hitilafu, na utumie zana zilezile za AI kutafuta matatizo kabla ya washambuliaji kufanya hivyo. Ikiwa programu yako, rollup au daraja inategemea uthibitisho wa BN254, chunguza upya ulinzi wake sasa.
@@ -81,8 +81,8 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 Ustahimilivu wa AI unashiriki ratiba yake na [kuhamia kwenye kriptografia salama kwa kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo, si ahadi, na yanaweza kubadilika.
 
 - **Januari 2027:** ukaguzi uliopangwa wa ratiba&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Robo ya kwanza ya 2027 (iliyopangwa):** Taasisi ya Ethereum inapendelea kusafirisha sasisho la Hegotá, ambalo lingeruhusu mikoba kuanza kutoa sahihi salama kwa kwanta&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Nusu ya kwanza ya 2027 (lengo):** miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku sasisho la wathibitishaji likiwa tayari kufuata&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Robo ya kwanza ya 2027 (iliyopangwa):** Taasisi ya Ethereum inapendelea kusafirisha uboreshaji wa Hegotá, ambao ungeruhusu mikoba kuanza kutoa sahihi salama kwa kwanta&#x2060;<sup>[[7]](#further-reading)</sup>
+- **Nusu ya kwanza ya 2027 (lengo):** miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku uboreshaji wa wathibitishaji ukiwa tayari kufuata&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Mwisho wa 2027 (lengo):** usalama wa baada ya kwanta, [kama Taasisi ya Ethereum ilivyoweka mnamo Desemba 2, 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Fuatilia habari za hivi punde kuhusu kazi ya usalama ya baada ya kwanta na AI ya Ethereum</LinkWithArrow>
@@ -101,9 +101,9 @@ Yote mawili yanaweza kudhoofisha hisabati ambayo sahihi za leo zinategemea, na k
 
 </ExpandableCard>
 
-<ExpandableCard title="Je, 'post-AI' inamaanisha Ethereum iko salama kutokana na AI yoyote ya baadaye?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
+<ExpandableCard title="Je, 'baada ya AI' inamaanisha Ethereum iko salama kutokana na AI yoyote ya baadaye?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
-Hapana. "Baada ya AI" ni lengo, si hakikisho. Watafiti wa Ethlabs nyuma ya mpango wa 2027 wanaielezea kama kriptografia ambayo inategemea mawazo machache iwezekanavyo, na programu ya mteja iliyoimarishwa dhidi ya miundo ya AI inayopata hitilafu kwa kiwango kikubwa.&#x2060;<sup>[[10]](#further-reading)</sup> Hakuna mfumo unaoweza kuthibitishwa kuwa salama dhidi ya kila uwezo wa siku zijazo. Lengo ni kufanya Ethereum kuwa ngumu kuvunja iwezekanavyo, na kuendelea kuiboresha.
+Hapana. "Baada ya AI" ni lengo, si hakikisho. Watafiti wa Ethlabs nyuma ya mpango wa 2027 wanaielezea kama kriptografia ambayo inategemea dhana chache iwezekanavyo, na programu ya mteja iliyoimarishwa dhidi ya miundo ya AI inayopata hitilafu kwa kiwango kikubwa.&#x2060;<sup>[[10]](#further-reading)</sup> Hakuna mfumo unaoweza kuthibitishwa kuwa salama dhidi ya kila uwezo wa siku zijazo. Lengo ni kufanya Ethereum kuwa ngumu kuvunja iwezekanavyo, na kuendelea kuiboresha.
 
 </ExpandableCard>
 

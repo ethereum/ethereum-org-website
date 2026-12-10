@@ -6,9 +6,9 @@ image: /images/roadmap/roadmap-security.png
 alt: Ethereum-Roadmap
 template: roadmap
 summaryPoints:
-  - KI-Tools finden Softwarefehler mittlerweile schneller, als Menschen sie überprüfen können, und sie helfen Angreifern wie Verteidigern gleichermaßen.
-  - Ethereums Antwort ist Härtung durch konservative Kryptographie, Formale Verifikation und viele unabhängige Teams.
-  - Deine ETH sind heute sicher und du musst nichts tun.
+  - KI-Tools finden Softwarefehler mittlerweile schneller, als Menschen sie überprüfen können, und sie helfen Angreifern wie Verteidigern gleichermaßen
+  - Ethereums Antwort ist Härtung durch konservative Kryptographie, formale Verifikation und viele unabhängige Teams
+  - Ihre ETH sind heute sicher und Sie müssen nichts tun
 ---
 
 In nur wenigen Jahren haben sich KI-Modelle davon entwickelt, kaum eine Codezeile beenden zu können, bis hin zum Finden echter Schwachstellen in einigen der am intensivsten überprüften Softwares der Welt. Für ein Netzwerk, das darauf ausgelegt ist, Werte über Jahrzehnte hinweg zu schützen, verändert das die Sicherheitslage. Diese Seite erklärt, was KI für Ethereum ändert, was nicht, und wie das Protokoll als Reaktion darauf gehärtet wird.
@@ -17,7 +17,7 @@ Die Ethereum Foundation bereitet sich gemeinsam auf fortschrittliche KI und [die
 
 <ExpandableCard title="Ist Ethereum heute durch KI gefährdet?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Keine öffentlich bekannte KI-Technik kann die Signaturen knacken, die Ethereum-Konten schützen, und du musst nichts tun. Das nähere Risiko liegt in der Software: KI macht es einfacher, Fehler im Code zu finden, weshalb die Teams, die Ethereums Clients und Apps entwickeln, ihren Code jetzt härten.
+Keine öffentlich bekannte KI-Technik kann die Signaturen knacken, die Ethereum-Konten schützen, und Sie müssen nichts tun. Das nähere Risiko liegt in der Software: KI macht es einfacher, Fehler im Code zu finden, weshalb die Teams, die Ethereums Clients und Apps entwickeln, ihren Code jetzt härten.
 
 </ExpandableCard>
 
@@ -57,7 +57,7 @@ Derselbe Schritt schützt vor Quantencomputern, weshalb sich die beiden Bedrohun
 
 Tests können zeigen, dass Code in den Fällen funktioniert, an die jemand beim Testen gedacht hat. **Formale Verifikation** geht weiter: Sie verwendet mathematische Beweise, um zu zeigen, dass sich Code genau so verhält, wie es seine Spezifikation besagt, was ganze Klassen von Fehlern auf einmal ausschließt. Das ist umso wichtiger, wenn Angreifer in Maschinengeschwindigkeit nach Fehlern suchen können.
 
-Ethereums Forscher wollen, dass Kernkomponenten formal verifiziert werden. EthLib ist ein Beispiel: eine Bibliothek von Ethereums Bausteinen, von Hashfunktionen und Signaturen bis hin zu Konsensregeln, mit maschinell geprüften Beweisen.&#x2060;<sup>[[5]](#further-reading)</sup> Die Ethereum Foundation unterstützt auch die Formale Verifikation von zkEVMs, den Systemen, die beweisen, dass Ethereum-Transaktionen korrekt ausgeführt wurden, zusammen mit den Beweissystemen, auf die sie sich stützen.&#x2060;<sup>[[6]](#further-reading)</sup>
+Ethereums Forscher wollen, dass Kernkomponenten formal verifiziert werden. EthLib ist ein Beispiel: eine Bibliothek von Ethereums Bausteinen, von Hashfunktionen und Signaturen bis hin zu Konsensregeln, mit maschinell geprüften Beweisen.&#x2060;<sup>[[5]](#further-reading)</sup> Die Ethereum Foundation unterstützt auch die formale Verifikation von zkEVMs, den Systemen, die beweisen, dass Ethereum-Transaktionen korrekt ausgeführt wurden, zusammen mit den Beweissystemen, auf die sie sich stützen.&#x2060;<sup>[[6]](#further-reading)</sup>
 
 ### Sicherheit vor Features {#security-before-features}
 
@@ -69,12 +69,12 @@ Ein einfacheres Protokoll bietet Angreifern auch weniger Angriffsfläche. [Ether
 
 Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs/nodes-and-clients/client-diversity/), sodass ein Fehler in einem nicht das gesamte Netzwerk lahmlegt. Das [Bug-Bounty-Programm](/bug-bounty/) belohnt jeden, der ein Problem findet und es verantwortungsvoll meldet, und KI-Tools können jedem dieser Teams helfen, Probleme schneller zu finden und zu beheben.
 
-## Was das für dich bedeutet {#what-this-means-for-you}
+## Was das für Sie bedeutet {#what-this-means-for-you}
 
-- **Wenn du ETH hältst:** musst du heute nichts tun. Wenn ein Upgrade etwas von dir erfordert, wird dich deine Wallet durch den Prozess führen. **Kein Upgrade wird jemals von dir verlangen, deine ETH an jemanden zu senden oder deine Wiederherstellungsphrase (Recovery Phrase) zu teilen.** Gehe davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
-- **KI hat auch Betrugsmaschen verändert.** Deepfake-Videos, geklonte Stimmen und KI-Chatbots, die auf gefälschte Websites verweisen, sind heute alle im Einsatz. [Erfahre, wie du Krypto-Betrug erkennst](/security/scams/).
-- **Wenn du KI-Agenten deine Wallet nutzen lässt:** gib ihnen ein separates Konto mit nur den Mitteln, die sie benötigen, und lege Ausgabelimits fest. [Erfahre, wie du Freigaben und Delegationen verwaltest](/security/ethereum/#manage-approvals-permits-and-delegations).
-- **Wenn du auf Ethereum entwickelst:** gehe davon aus, dass Angreifer KI-Tools haben, die deinen Code schneller lesen können als jeder Mensch. Nutze Audits, formale Methoden und Bug Bounties und verwende dieselben KI-Tools, um nach Problemen zu suchen, bevor Angreifer es tun. Wenn deine App, dein Rollup oder deine Brücke auf BN254-Beweisen beruht, überprüfe jetzt deren Schutzmaßnahmen.
+- **Wenn Sie ETH halten:** müssen Sie heute nichts tun. Wenn ein Upgrade etwas von Ihnen erfordert, wird Ihre Wallet Sie durch den Prozess führen. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
+- **KI hat auch Betrugsmaschen verändert.** Deepfake-Videos, geklonte Stimmen und KI-Chatbots, die auf gefälschte Websites verweisen, sind heute alle im Einsatz. [Erfahren Sie, wie Sie Krypto-Betrug erkennen](/security/scams/).
+- **Wenn Sie KI-Agenten Ihre Wallet nutzen lassen:** Geben Sie ihnen ein separates Konto mit nur den Mitteln, die sie benötigen, und legen Sie Ausgabelimits fest. [Erfahren Sie, wie Sie Freigaben und Delegationen verwalten](/security/ethereum/#manage-approvals-permits-and-delegations).
+- **Wenn Sie auf Ethereum entwickeln:** Gehen Sie davon aus, dass Angreifer KI-Tools haben, die Ihren Code schneller lesen können als jeder Mensch. Nutzen Sie Audits, formale Methoden und Bug Bounties und verwenden Sie dieselben KI-Tools, um nach Problemen zu suchen, bevor Angreifer es tun. Wenn Ihre App, Ihr Rollup oder Ihre Brücke auf BN254-Beweisen beruht, überprüfen Sie jetzt deren Schutzmaßnahmen.
 
 ## Zeitplan {#timeline}
 
@@ -97,7 +97,7 @@ Nicht, soweit es jemand nachgewiesen hat. Es ist keine KI-Technik öffentlich be
 
 <ExpandableCard title="Warum werden KI und Quantencomputing als ein Problem behandelt?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked why are AI and quantum treated as one problem?">
 
-Beides könnte die Mathematik schwächen, auf der die heutigen Signaturen beruhen, und der Ersatz der Kryptographie mit elliptischen Kurven durch Hash-basierte Kryptographie adressiert dies für beides. Sie als ein Programm zu behandeln, vermeidet zwei separate Migrationen. Die Softwareseite der KI-Bedrohung braucht ihre eigene Antwort: Härtung und Formale Verifikation. Einige Forscher sehen die beiden Ziele eher als getrennt denn als komplementär an und weisen darauf hin, dass das Umschreiben von Client-Software für neue Kryptographie neuen Code hinzufügt, der gesichert werden muss.&#x2060;<sup>[[9]](#further-reading)</sup>
+Beides könnte die Mathematik schwächen, auf der die heutigen Signaturen beruhen, und der Ersatz der Kryptographie mit elliptischen Kurven durch Hash-basierte Kryptographie adressiert dies für beides. Sie als ein Programm zu behandeln, vermeidet zwei separate Migrationen. Die Softwareseite der KI-Bedrohung braucht ihre eigene Antwort: Härtung und formale Verifikation. Einige Forscher sehen die beiden Ziele eher als getrennt denn als komplementär an und weisen darauf hin, dass das Umschreiben von Client-Software für neue Kryptographie neuen Code hinzufügt, der gesichert werden muss.&#x2060;<sup>[[9]](#further-reading)</sup>
 
 </ExpandableCard>
 

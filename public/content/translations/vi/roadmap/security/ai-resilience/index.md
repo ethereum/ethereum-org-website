@@ -74,7 +74,7 @@ Ethereum chạy trên [một số máy khách được xây dựng độc lập]
 - **Nếu bạn nắm giữ ETH:** bạn không cần phải làm gì hôm nay. Khi một bản nâng cấp cần bất cứ điều gì từ bạn, ví của bạn sẽ hướng dẫn bạn thực hiện. **Không có bản nâng cấp nào yêu cầu bạn gửi ETH của mình cho bất kỳ ai hoặc chia sẻ cụm từ khôi phục của bạn.** Hãy lường trước việc những kẻ lừa đảo sẽ sử dụng các tiêu đề về AI và mật mã học bị phá vỡ để tạo ra sự hoảng loạn.
 - **AI cũng đã làm thay đổi các trò lừa đảo.** Các video deepfake, giọng nói được nhân bản và các chatbot AI trỏ đến các trang web giả mạo đều đang được sử dụng hiện nay. [Tìm hiểu cách phát hiện các trò lừa đảo tiền mã hóa](/security/scams/).
 - **Nếu bạn để các tác nhân AI sử dụng ví của mình:** hãy cấp cho chúng một tài khoản riêng biệt chỉ với số tiền chúng cần và thiết lập giới hạn chi tiêu. [Tìm hiểu cách quản lý các phê duyệt và ủy quyền](/security/ethereum/#manage-approvals-permits-and-delegations).
-- **Nếu bạn xây dựng trên Ethereum:** hãy giả định rằng những kẻ tấn công có các công cụ AI có thể đọc mã của bạn nhanh hơn bất kỳ con người nào. Sử dụng các cuộc kiểm toán, các phương pháp hình thức và tiền thưởng tìm lỗi, đồng thời sử dụng chính các công cụ AI đó để tìm kiếm sự cố trước khi những kẻ tấn công làm điều đó. Nếu ứng dụng, Rollup hoặc cầu nối của bạn dựa vào các bằng chứng BN254, hãy kiểm tra lại các hệ thống phòng thủ của nó ngay bây giờ.
+- **Nếu bạn xây dựng trên Ethereum:** hãy giả định rằng những kẻ tấn công có các công cụ AI có thể đọc mã của bạn nhanh hơn bất kỳ con người nào. Sử dụng các cuộc kiểm toán, các phương pháp hình thức và tiền thưởng tìm lỗi, đồng thời sử dụng chính các công cụ AI đó để tìm kiếm sự cố trước khi những kẻ tấn công làm điều đó. Nếu ứng dụng, rollup hoặc cầu nối của bạn dựa vào các bằng chứng BN254, hãy kiểm tra lại các hệ thống phòng thủ của nó ngay bây giờ.
 
 ## Dòng thời gian {#timeline}
 
@@ -101,7 +101,7 @@ Cả hai đều có thể làm suy yếu toán học mà các chữ ký ngày na
 
 </ExpandableCard>
 
-<ExpandableCard title="'Post-AI' có nghĩa là Ethereum an toàn trước bất kỳ AI nào trong tương lai không?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
+<ExpandableCard title="'Hậu AI' có nghĩa là Ethereum an toàn trước bất kỳ AI nào trong tương lai không?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
 Không. "Hậu AI" là một mục tiêu, không phải là một sự đảm bảo. Các nhà nghiên cứu của Ethlabs đứng sau kế hoạch năm 2027 mô tả nó là mật mã học dựa trên càng ít giả định càng tốt, và phần mềm máy khách được củng cố chống lại các mô hình AI tìm kiếm lỗi trên quy mô lớn.&#x2060;<sup>[[10]](#further-reading)</sup> Không có hệ thống nào có thể được chứng nhận là an toàn trước mọi khả năng trong tương lai. Mục đích là làm cho Ethereum trở nên khó bị phá vỡ nhất có thể và tiếp tục cải thiện nó.
 

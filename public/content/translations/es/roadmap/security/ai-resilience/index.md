@@ -101,7 +101,7 @@ Ambas podrían debilitar las matemáticas en las que se basan las firmas actuale
 
 </ExpandableCard>
 
-<ExpandableCard title="¿Significa &quot;post-IA&quot; que Ethereum está a salvo de cualquier IA futura?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
+<ExpandableCard title="¿Significa &quot;pos-IA&quot; que Ethereum está a salvo de cualquier IA futura?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
 No. "Pos-IA" es un objetivo, no una garantía. Los investigadores de Ethlabs detrás del plan de 2027 lo describen como una criptografía que se basa en la menor cantidad de suposiciones posibles, y un software de cliente fortalecido contra modelos de IA que encuentran errores a escala.&#x2060;<sup>[[10]](#further-reading)</sup> Ningún sistema puede certificarse como seguro contra todas las capacidades futuras. El objetivo es hacer que Ethereum sea lo más difícil de romper posible y seguir mejorándolo.
 

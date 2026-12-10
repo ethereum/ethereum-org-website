@@ -49,7 +49,7 @@ AIに対するイーサリアムの答えは、単一の機能ではありませ
 
 ### 保守的な暗号技術 {#conservative-cryptography}
 
-イーサリアム財団は、利用可能な最も保守的でよく研究された数学のいくつかに依存する**ハッシュベースの暗号技術**への移行を提唱しています。イーサリアムはすでにハッシュ関数のセキュリティに依存しているため、これによって新たな仮定が追加されることはありません。イーサリアム財団の研究者は、このすべての作業において、イーサリアムがローンチ以来使用してきたハッシュ関数であるケチャック・256を推奨しています。なぜなら、それは長年にわたる解読の試みに耐えており、依然として広い安全マージンを持っているからです。&#x2060;<sup>[[4]](#further-reading)</sup>
+イーサリアム財団は、利用可能な最も保守的でよく研究された数学のいくつかに依存する**ハッシュベースの暗号技術**への移行を提唱しています。イーサリアムはすでにハッシュ関数のセキュリティに依存しているため、これによって新たな仮定が追加されることはありません。イーサリアム財団の研究者は、このすべての作業において、イーサリアムがローンチ以来使用してきたハッシュ関数であるKeccak-256を推奨しています。なぜなら、それは長年にわたる解読の試みに耐えており、依然として広い安全マージンを持っているからです。&#x2060;<sup>[[4]](#further-reading)</sup>
 
 同じ移行によって量子コンピュータからも保護されるため、これら2つの脅威は1つの計画を共有しています。バリデータの署名、ユーザーのアカウント、および[ロールアップ](/glossary/#rollups)が公開するデータはすべて切り替わりますが、アカウントがどの署名スキームを使用するかはまだ決定されていません。[イーサリアムが量子コンピュータにどのように備えているか](/roadmap/security/quantum-resistance/#the-plan)で、各部分について詳しく説明しています。
 
@@ -109,14 +109,14 @@ AIのレジリエンスは、[量子耐性暗号への移行](/roadmap/security/
 
 ## 参考文献 {#further-reading}
 
-1. [PQAI #0: ポスト量子、ポストAIの世界に向けたイーサリアムの準備](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_
-2. [BN254曲線に関するセキュリティ警告](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _Ethereum Foundation_
-3. [暗号技術およびサイバーセキュリティ能力の最近の進歩に関する共同声明](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA and ONCD_
-4. [PQAI #1: すべてを統べる1つのハッシュ: イーサリアムのポスト量子、ポストAI時代のためのケチャック・256](https://blog.ethereum.org/2026/11/24/pqai-1) - _Ethereum Foundation_
+1. [PQAI #0: ポスト量子、ポストAIの世界に向けたイーサリアムの準備](https://blog.ethereum.org/2026/11/23/pqai-0) - _イーサリアム財団_
+2. [BN254曲線に関するセキュリティ警告](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _イーサリアム財団_
+3. [暗号技術およびサイバーセキュリティ能力の最近の進歩に関する共同声明](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA、NSA、ONCD_
+4. [PQAI #1: すべてを統べる1つのハッシュ: イーサリアムのポスト量子、ポストAI時代のためのKeccak-256](https://blog.ethereum.org/2026/11/24/pqai-1) - _イーサリアム財団_
 5. [EthLib: 形式的検証されたイーサリアムのプリミティブ](https://github.com/ethereum/EthLib) - _GitHub_
-6. [検証済みzkEVMプロジェクト](https://verified-zkevm.org/) - _Ethereum Foundation_
-7. [PQAI #2: 暗号技術の戦争モード](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Foundation_
-8. [イーサリアムのポスト量子ロードマップ](https://pq.ethereum.org/roadmap/) - _Ethereum Foundation_
+6. [検証済みzkEVMプロジェクト](https://verified-zkevm.org/) - _イーサリアム財団_
+7. [PQAI #2: 暗号技術の戦争モード](https://blog.ethereum.org/2026/12/08/pqai-2) - _イーサリアム財団_
+8. [イーサリアムのポスト量子ロードマップ](https://pq.ethereum.org/roadmap/) - _イーサリアム財団_
 9. [pqai27に関する初期の考察](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [ポスト量子およびポストAIのタイムラインに関するEthlabsの見解](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

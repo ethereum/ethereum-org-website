@@ -41,7 +41,7 @@ Itu tidak berarti AI akan membobol kriptografi Ethereum. Seperti yang diungkapka
 
 Namun, hal ini menambah ketidakpastian tentang berapa lama asumsi saat ini akan bertahan. Tidak seperti serangan kuantum, algoritma yang lebih baik tidak akan membutuhkan jenis perangkat keras baru: algoritma tersebut dapat berjalan di komputer non-kuantum saat ini segera setelah seseorang menemukannya.
 
-Asumsi kriptografi juga dapat melemah secara tiba-tiba. Pada bulan Desember 2026, para peneliti Yayasan Ethereum memperingatkan bahwa BN254, sebuah kurva eliptik yang digunakan oleh beberapa aplikasi privasi dan sistem Bukti tanpa pengetahuan, "kini harus diperlakukan sebagai tidak aman, termasuk terhadap penyerang klasik non-kuantum."&#x2060;<sup>[[2]](#further-reading)</sup> Peringatan tersebut tidak menyebutkan bagaimana kelemahan itu ditemukan. Peringatan ini muncul beberapa hari setelah badan keamanan AS mengatakan bahwa perusahaan AI telah mengungkapkan penemuan yang memengaruhi beberapa kriptografi yang digunakan, sembari menilai tidak ada ancaman yang meluas dan mendesak.&#x2060;<sup>[[3]](#further-reading)</sup> Ethereum sendiri tidak berisiko, dan ETH serta token di dompet biasa tidak memerlukan tindakan apa pun.
+Asumsi kriptografi juga dapat melemah secara tiba-tiba. Pada bulan Desember 2026, para peneliti Yayasan Ethereum memperingatkan bahwa BN254, sebuah kurva eliptik yang digunakan oleh beberapa aplikasi privasi dan sistem bukti tanpa pengetahuan, "kini harus diperlakukan sebagai tidak aman, termasuk terhadap penyerang klasik non-kuantum."&#x2060;<sup>[[2]](#further-reading)</sup> Peringatan tersebut tidak menyebutkan bagaimana kelemahan itu ditemukan. Peringatan ini muncul beberapa hari setelah badan keamanan AS mengatakan bahwa perusahaan AI telah mengungkapkan penemuan yang memengaruhi beberapa kriptografi yang digunakan, sembari menilai tidak ada ancaman yang meluas dan mendesak.&#x2060;<sup>[[3]](#further-reading)</sup> Ethereum sendiri tidak berisiko, dan ETH serta token di dompet biasa tidak memerlukan tindakan apa pun.
 
 ## Bagaimana Ethereum merespons {#how-ethereum-is-responding}
 
@@ -57,11 +57,11 @@ Langkah yang sama melindungi dari komputer kuantum, itulah sebabnya kedua ancama
 
 Pengujian dapat menunjukkan bahwa kode berfungsi dalam kasus yang terpikirkan untuk diuji oleh seseorang. **Verifikasi formal** melangkah lebih jauh: ini menggunakan bukti matematis untuk menunjukkan bahwa kode berperilaku persis seperti yang dinyatakan dalam spesifikasinya, yang menyingkirkan seluruh kelas bug sekaligus. Hal itu menjadi lebih penting ketika penyerang dapat mencari bug dengan kecepatan mesin.
 
-Para peneliti Ethereum ingin komponen inti diverifikasi secara formal. EthLib adalah salah satu contohnya: sebuah Pustaka blok penyusun Ethereum, mulai dari fungsi hash dan tanda tangan hingga aturan konsensus, dengan bukti yang diperiksa oleh mesin.&#x2060;<sup>[[5]](#further-reading)</sup> Yayasan Ethereum juga mendukung verifikasi formal zkEVM, sistem yang membuktikan bahwa transaksi Ethereum dieksekusi dengan benar, bersama dengan sistem bukti yang menjadi sandarannya.&#x2060;<sup>[[6]](#further-reading)</sup>
+Para peneliti Ethereum ingin komponen inti diverifikasi secara formal. EthLib adalah salah satu contohnya: sebuah pustaka blok penyusun Ethereum, mulai dari fungsi hash dan tanda tangan hingga aturan konsensus, dengan bukti yang diperiksa oleh mesin.&#x2060;<sup>[[5]](#further-reading)</sup> Yayasan Ethereum juga mendukung verifikasi formal zkEVM, sistem yang membuktikan bahwa transaksi Ethereum dieksekusi dengan benar, bersama dengan sistem bukti yang menjadi sandarannya.&#x2060;<sup>[[6]](#further-reading)</sup>
 
 ### Keamanan sebelum fitur {#security-before-features}
 
-Yayasan Ethereum telah menggandakan ukuran tim keamanan protokolnya, dan telah menarik salah satu proposalnya sendiri dari [pemutakhiran Hegotá](/roadmap/hegota/) untuk meluangkan waktu rekayasa demi perkuatan.&#x2060;<sup>[[1]](#further-reading)</sup> Pada bulan Desember 2026, mereka menjadikan keamanan pasca-kuantum dan AI sebagai prioritas utama bagi semua stafnya, "bahkan dengan mengorbankan kemajuan pada peta jalan lainnya."&#x2060;<sup>[[7]](#further-reading)</sup>
+Yayasan Ethereum telah menggandakan ukuran tim keamanan protokolnya, dan telah menarik salah satu proposalnya sendiri dari [peningkatan Hegotá](/roadmap/hegota/) untuk meluangkan waktu rekayasa demi perkuatan.&#x2060;<sup>[[1]](#further-reading)</sup> Pada bulan Desember 2026, mereka menjadikan keamanan pasca-kuantum dan AI sebagai prioritas utama bagi semua stafnya, "bahkan dengan mengorbankan kemajuan pada peta jalan lainnya."&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Protokol yang lebih sederhana juga memberikan lebih sedikit celah bagi penyerang untuk beraksi. [Menyederhanakan Ethereum](/roadmap/security/#simpler-and-more-efficient-protocol) dan menghapus utang teknis adalah bagian dari upaya yang sama.
 
@@ -71,7 +71,7 @@ Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/develop
 
 ## Apa artinya ini bagi Anda {#what-this-means-for-you}
 
-- **Jika Anda memegang ETH:** tidak ada yang perlu Anda lakukan saat ini. Ketika sebuah pemutakhiran membutuhkan sesuatu dari Anda, dompet Anda akan memandu Anda melaluinya. **Tidak ada pemutakhiran yang akan pernah mewajibkan Anda untuk mengirim ETH Anda kepada siapa pun atau membagikan frasa pemulihan Anda.** Waspadalah terhadap penipu yang menggunakan berita utama tentang AI dan kriptografi yang rusak untuk menciptakan kepanikan.
+- **Jika Anda memegang ETH:** tidak ada yang perlu Anda lakukan saat ini. Ketika sebuah peningkatan membutuhkan sesuatu dari Anda, dompet Anda akan memandu Anda melaluinya. **Tidak ada peningkatan yang akan pernah mewajibkan Anda untuk mengirim ETH Anda kepada siapa pun atau membagikan frasa pemulihan Anda.** Waspadalah terhadap penipu yang menggunakan berita utama tentang AI dan kriptografi yang rusak untuk menciptakan kepanikan.
 - **AI juga telah mengubah penipuan.** Video deepfake, kloning suara, dan chatbot AI yang mengarahkan ke situs web palsu semuanya digunakan saat ini. [Pelajari cara mengenali penipuan kripto](/security/scams/).
 - **Jika Anda membiarkan agen AI menggunakan dompet Anda:** beri mereka akun terpisah yang hanya berisi dana yang mereka butuhkan, dan tetapkan batas pengeluaran. [Pelajari cara mengelola persetujuan dan delegasi](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Jika Anda membangun di Ethereum:** asumsikan penyerang memiliki alat AI yang dapat membaca kode Anda lebih cepat daripada manusia mana pun. Gunakan audit, metode formal, dan bug bounty, serta gunakan alat AI yang sama untuk mencari masalah sebelum penyerang melakukannya. Jika aplikasi, rollup, atau jembatan Anda bergantung pada bukti BN254, periksa kembali pertahanannya sekarang.
@@ -81,8 +81,8 @@ Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/develop
 Ketahanan AI berbagi linimasanya dengan [peralihan ke kriptografi aman-kuantum](/roadmap/security/quantum-resistance/#timeline). Ini adalah target, bukan komitmen, dan dapat berubah.
 
 - **Januari 2027:** tinjauan terencana terhadap linimasa&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Kuartal pertama 2027 (direncanakan):** Yayasan Ethereum mendukung peluncuran pemutakhiran Hegotá, yang akan memungkinkan dompet mulai menawarkan tanda tangan aman-kuantum&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Paruh pertama 2027 (target):** transaksi tahan-kuantum di Mainnet, dengan pemutakhiran untuk validator siap menyusul&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Kuartal pertama 2027 (direncanakan):** Yayasan Ethereum mendukung peluncuran peningkatan Hegotá, yang akan memungkinkan dompet mulai menawarkan tanda tangan aman-kuantum&#x2060;<sup>[[7]](#further-reading)</sup>
+- **Paruh pertama 2027 (target):** transaksi tahan-kuantum di Mainnet, dengan peningkatan untuk validator siap menyusul&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Akhir 2027 (tujuan):** keamanan pasca-kuantum, [seperti yang ditetapkan Yayasan Ethereum pada 2 Desember 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Ikuti perkembangan terbaru tentang pekerjaan keamanan pasca-kuantum dan AI Ethereum</LinkWithArrow>
@@ -101,7 +101,7 @@ Keduanya dapat melemahkan matematika yang menjadi sandaran tanda tangan saat ini
 
 </ExpandableCard>
 
-<ExpandableCard title="Apakah 'post-AI' berarti Ethereum aman dari AI apa pun di masa depan?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
+<ExpandableCard title="Apakah 'pasca-AI' berarti Ethereum aman dari AI apa pun di masa depan?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
 Tidak. "Pasca-AI" adalah sebuah tujuan, bukan jaminan. Para peneliti Ethlabs di balik rencana 2027 menggambarkannya sebagai kriptografi yang bersandar pada sesedikit mungkin asumsi, dan perangkat lunak klien yang diperkuat terhadap model AI yang menemukan bug dalam skala besar.&#x2060;<sup>[[10]](#further-reading)</sup> Tidak ada sistem yang dapat disertifikasi aman terhadap setiap kemampuan di masa depan. Tujuannya adalah membuat Ethereum sesulit mungkin untuk dibobol, dan untuk terus menyempurnakannya.
 

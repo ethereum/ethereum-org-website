@@ -97,7 +97,7 @@ Non per quanto sia stato dimostrato finora. Nessuna tecnica di IA è nota pubbli
 
 <ExpandableCard title="Perché l'IA e l'informatica quantistica sono trattate come un unico problema?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked why are AI and quantum treated as one problem?">
 
-Entrambi potrebbero indebolire la matematica su cui si basano le firme di oggi, e sostituire la crittografia a curva ellittica con la crittografia basata su hash risolve il problema per entrambi. Trattarli come un unico programma evita due migrazioni separate. Il lato software della minaccia dell'IA ha bisogno della sua risposta: rafforzamento e verifica formale. Alcuni ricercatori vedono i due obiettivi come separati piuttosto che complementari, e sottolineano che riscrivere il software client per la nuova crittografia aggiunge nuovo codice da proteggere.&#x2060;<sup>[[9]](#further-reading)</sup>
+Entrambe potrebbero indebolire la matematica su cui si basano le firme di oggi, e sostituire la crittografia a curva ellittica con la crittografia basata su hash risolve il problema per entrambe. Trattarle come un unico programma evita due migrazioni separate. Il lato software della minaccia dell'IA ha bisogno della sua risposta: rafforzamento e verifica formale. Alcuni ricercatori vedono i due obiettivi come separati piuttosto che complementari, e sottolineano che riscrivere il software client per la nuova crittografia aggiunge nuovo codice da proteggere.&#x2060;<sup>[[9]](#further-reading)</sup>
 
 </ExpandableCard>
 

@@ -13,7 +13,7 @@ summaryPoints:
 
 불과 몇 년 만에 AI 모델은 코드 한 줄을 겨우 완성하는 수준에서 세계에서 가장 엄격하게 검토되는 소프트웨어의 실제 취약점을 찾아내는 수준으로 발전했습니다. 수십 년 동안 가치를 보호하도록 구축된 네트워크의 경우, 이는 보안 환경을 변화시킵니다. 이 페이지에서는 AI가 이더리움에 어떤 변화를 가져오는지, 어떤 것은 변하지 않는지, 그리고 이에 대응하여 프로토콜이 어떻게 강화되고 있는지 설명합니다.
 
-이더리움 재단은 고급 AI와 [양자 컴퓨터의 위협](/roadmap/security/quantum-resistance/)에 함께 대비하고 있습니다. 동일한 작업의 상당 부분이 두 가지 모두를 해결하기 때문입니다. 목표는 "포스트 양자(post-quantum)" 및 "포스트 AI(post-AI)" 이더리움, 즉 두 가지가 모두 존재하는 세상에서도 안전하게 유지되도록 구축하는 것입니다.
+이더리움 재단은 고급 AI와 [양자 컴퓨터의 위협](/roadmap/security/quantum-resistance/)에 함께 대비하고 있습니다. 동일한 작업의 상당 부분이 두 가지 모두를 해결하기 때문입니다. 목표는 "포스트 양자" 및 "포스트 AI" 이더리움, 즉 두 가지가 모두 존재하는 세상에서도 안전하게 유지되도록 구축하는 것입니다.
 
 <ExpandableCard title="현재 이더리움은 AI의 위협을 받고 있나요?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
@@ -45,11 +45,11 @@ AI 모델은 이미 사람이 검토하는 것보다 더 빠르게 프로덕션 
 
 ## 이더리움의 대응 방법 {#how-ethereum-is-responding}
 
-AI에 대한 이더리움의 해답은 단일 기능이 아닙니다. 이는 <strong>강화(hardening)</strong>에 대한 헌신입니다. 훨씬 더 나은 도구를 가진 공격자라도 모든 계층을 뚫기 어렵게 만드는 것입니다.
+AI에 대한 이더리움의 해답은 단일 기능이 아닙니다. 이는 <strong>강화</strong>에 대한 헌신입니다. 훨씬 더 나은 도구를 가진 공격자라도 모든 계층을 뚫기 어렵게 만드는 것입니다.
 
 ### 보수적인 암호학 {#conservative-cryptography}
 
-이더리움 재단은 사용 가능한 가장 보수적이고 잘 연구된 수학에 의존하는 <strong>해시 기반 암호학(hash-based cryptography)</strong>으로의 전환을 지지하고 있습니다. 이더리움은 이미 해시 함수의 보안에 의존하고 있으므로, 이는 새로운 가정을 추가하지 않습니다. 이더리움 재단 연구원들은 이 모든 작업에 이더리움이 출시 이후 사용해 온 해시 함수인 케착-256을 권장합니다. 수년간의 해독 시도를 견뎌냈고 여전히 넓은 안전 여유를 가지고 있기 때문입니다.&#x2060;<sup>[[4]](#further-reading)</sup>
+이더리움 재단은 사용 가능한 가장 보수적이고 잘 연구된 수학에 의존하는 <strong>해시 기반 암호학</strong>으로의 전환을 지지하고 있습니다. 이더리움은 이미 해시 함수의 보안에 의존하고 있으므로, 이는 새로운 가정을 추가하지 않습니다. 이더리움 재단 연구원들은 이 모든 작업에 이더리움이 출시 이후 사용해 온 해시 함수인 Keccak-256을 권장합니다. 수년간의 해독 시도를 견뎌냈고 여전히 넓은 안전 여유를 가지고 있기 때문입니다.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 동일한 조치가 양자 컴퓨터로부터도 보호하므로, 두 가지 위협이 하나의 계획을 공유하는 것입니다. 검증자 서명, 사용자 계정, 그리고 [롤업](/glossary/#rollups)이 게시하는 데이터가 모두 전환될 것이지만, 계정이 어떤 서명 체계를 사용할지는 아직 결정 중입니다. [이더리움이 양자 컴퓨터에 대비하는 방법](/roadmap/security/quantum-resistance/#the-plan)에서 각 부분을 더 자세히 설명합니다.
 
@@ -112,7 +112,7 @@ AI 복원력은 [양자 내성 암호학으로의 전환](/roadmap/security/quan
 1. [PQAI #0: 포스트 양자, 포스트 AI 세계를 위한 이더리움 준비](https://blog.ethereum.org/2026/11/23/pqai-0) - _이더리움 재단_
 2. [BN254 곡선에 대한 보안 경고](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _이더리움 재단_
 3. [암호학 및 사이버 보안 기능의 최근 발전에 대한 공동 성명](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA 및 ONCD_
-4. [PQAI #1: 모든 것을 지배하는 하나의 해시: 이더리움의 포스트 양자, 포스트 AI 시대를 위한 케착-256](https://blog.ethereum.org/2026/11/24/pqai-1) - _이더리움 재단_
+4. [PQAI #1: 모든 것을 지배하는 하나의 해시: 이더리움의 포스트 양자, 포스트 AI 시대를 위한 Keccak-256](https://blog.ethereum.org/2026/11/24/pqai-1) - _이더리움 재단_
 5. [EthLib: 정형 검증된 이더리움 기본 요소](https://github.com/ethereum/EthLib) - _GitHub_
 6. [검증된 zkEVM 프로젝트](https://verified-zkevm.org/) - _이더리움 재단_
 7. [PQAI #2: 암호학적 전쟁 모드](https://blog.ethereum.org/2026/12/08/pqai-2) - _이더리움 재단_

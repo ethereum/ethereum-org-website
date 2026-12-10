@@ -101,8 +101,7 @@ Les deux pourraient affaiblir les mathématiques sur lesquelles reposent les sig
 
 </ExpandableCard>
 
-<ExpandableCard title="« post-IA >
- signifie-t-il qu'Ethereum est à l'abri de toute IA future ?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
+<ExpandableCard title="« post-IA » signifie-t-il qu'Ethereum est à l'abri de toute IA future ?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
 Non. « Post-IA » est un objectif, pas une garantie. Les chercheurs d'Ethlabs à l'origine du plan 2027 le décrivent comme une cryptographie qui repose sur le moins d'hypothèses possible, et des logiciels clients renforcés contre les modèles d'IA qui trouvent des bugs à grande échelle.&#x2060;<sup>[[10]](#further-reading)</sup> Aucun système ne peut être certifié sûr contre toutes les capacités futures. Le but est de rendre Ethereum aussi difficile à casser que possible, et de continuer à l'améliorer.
 

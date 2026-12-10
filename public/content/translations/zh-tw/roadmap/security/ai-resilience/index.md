@@ -17,7 +17,7 @@ summaryPoints:
 
 <ExpandableCard title="以太坊目前是否面臨 AI 的風險？" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-目前沒有任何公開已知的 AI 技術能夠破解保護以太坊帳戶的簽章，您不需要採取任何行動。較近期的風險在於軟體：AI 讓程式碼中的錯誤更容易被發現，這也是為什麼建立以太坊用戶端和應用程式的團隊現在正在強化他們的程式碼。
+目前沒有任何公開已知的 AI 技術能夠破解保護以太坊帳戶的簽章，您不需要採取任何行動。較近期的風險在於軟體：AI 讓程式碼中的錯誤更容易被發現，這也是為什麼建立以太坊客戶端和應用程式的團隊現在正在強化他們的程式碼。
 
 </ExpandableCard>
 
@@ -29,7 +29,7 @@ AI 以兩種不同的方式影響以太坊的安全性：它加快了尋找軟�
 
 AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審查的速度。以太坊基金會指出，這包括 Linux 核心中的數千個錯誤，而 Linux 核心是世界上受到最嚴格審查的程式碼庫之一。&#x2060;<sup>[[1]](#further-reading)</sup>
 
-在以太坊上建立的一切都是軟體：執行網路的用戶端、構成應用程式的[智能合約](/glossary/#smart-contract)，以及人們使用的錢包。幫助攻擊者發現缺陷的工具，同樣也能幫助防禦者。關鍵在於誰先發現，以及缺陷修復的速度有多快。
+在以太坊上建立的一切都是軟體：執行網路的客戶端、構成應用程式的[智能合約](/glossary/#smart-contract)，以及人們使用的錢包。幫助攻擊者發現缺陷的工具，同樣也能幫助防禦者。關鍵在於誰先發現，以及缺陷修復的速度有多快。
 
 ### 削弱密碼學背後的數學 {#weakening-the-math}
 
@@ -67,7 +67,7 @@ AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審�
 
 ### 許多獨立團隊 {#independent-teams}
 
-以太坊在[幾個獨立建立的用戶端](/developers/docs/nodes-and-clients/client-diversity/)上執行，因此其中一個出現錯誤不會導致整個網路癱瘓。[錯誤賞金計畫](/bug-bounty/)會獎勵任何發現問題並負責任地報告的人，而 AI 工具可以幫助這些團隊中的每一個更快地發現並修復問題。
+以太坊在[幾個獨立建立的客戶端](/developers/docs/nodes-and-clients/client-diversity/)上執行，因此其中一個出現錯誤不會導致整個網路癱瘓。[錯誤賞金計畫](/bug-bounty/)會獎勵任何發現問題並負責任地報告的人，而 AI 工具可以幫助這些團隊中的每一個更快地發現並修復問題。
 
 ## 這對您意味著什麼 {#what-this-means-for-you}
 
@@ -97,13 +97,13 @@ AI 韌性與[轉向抗量子密碼學](/roadmap/security/quantum-resistance/#tim
 
 <ExpandableCard title="為什麼 AI 和量子運算被視為同一個問題？" eventCategory="/roadmap/security/ai-resilience" eventName="clicked why are AI and quantum treated as one problem?">
 
-兩者都可能削弱當今簽章所依賴的數學，而用基於雜湊的密碼學取代橢圓曲線密碼學可以同時解決這兩個問題。將它們視為一個計畫可以避免兩次獨立的遷移。AI 威脅在軟體方面需要自己的應對方案：強化和形式化驗證。一些研究人員認為這兩個目標是獨立的而非互補的，並指出為新的密碼學重寫用戶端軟體會增加需要保護的新程式碼。&#x2060;<sup>[[9]](#further-reading)</sup>
+兩者都可能削弱當今簽章所依賴的數學，而用基於雜湊的密碼學取代橢圓曲線密碼學可以同時解決這兩個問題。將它們視為一個計畫可以避免兩次獨立的遷移。AI 威脅在軟體方面需要自己的應對方案：強化和形式化驗證。一些研究人員認為這兩個目標是獨立的而非互補的，並指出為新的密碼學重寫客戶端軟體會增加需要保護的新程式碼。&#x2060;<sup>[[9]](#further-reading)</sup>
 
 </ExpandableCard>
 
 <ExpandableCard title="「後 AI」是否代表以太坊能免受未來任何 AI 的威脅？" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
 
-不是。「後 AI」是一個目標，而不是保證。2027 年計畫背後的 Ethlabs 研究人員將其描述為建立在盡可能少的假設之上的密碼學，以及針對能大規模發現錯誤的 AI 模型進行強化的用戶端軟體。&#x2060;<sup>[[10]](#further-reading)</sup> 沒有任何系統可以被認證為能安全抵禦未來的所有能力。目標是讓以太坊盡可能難以被攻破，並持續改進它。
+不是。「後 AI」是一個目標，而不是保證。2027 年計畫背後的 Ethlabs 研究人員將其描述為建立在盡可能少的假設之上的密碼學，以及針對能大規模發現錯誤的 AI 模型進行強化的客戶端軟體。&#x2060;<sup>[[10]](#further-reading)</sup> 沒有任何系統可以被認證為能安全抵禦未來的所有能力。目標是讓以太坊盡可能難以被攻破，並持續改進它。
 
 </ExpandableCard>
 
