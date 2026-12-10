@@ -125,15 +125,15 @@ Pelaporan tetap berharga. Laporan membantu penegak hukum melacak sindikat penipu
 
 ## Waspadai penipuan pemulihan {#recovery-scams}
 
-Penipuan pemulihan secara khusus menargetkan orang-orang yang telah kehilangan dana. Penipu memantau media sosial untuk mencari orang-orang yang membicarakan tentang penipuan yang mereka alami, lalu menghubungi mereka dengan menyamar sebagai "penyelidik rantai blok" atau "pakar pemulihan kripto."
+Penipuan pemulihan secara khusus menargetkan orang-orang yang telah kehilangan dana. Penipu memantau media sosial untuk mencari orang-orang yang berbicara tentang penipuan, lalu menghubungi mereka dengan menyamar sebagai "penyelidik rantai blok" atau "pakar pemulihan kripto."
 
-Mereka berjanji untuk melacak dan memulihkan kripto Anda yang dicuri dengan biaya di muka. Setelah Anda membayar, mereka menghilang.
+Mereka berjanji untuk melacak dan memulihkan kripto Anda yang dicuri dengan imbalan biaya di muka. Setelah Anda membayar, mereka menghilang.
 
 **Tidak ada layanan sah yang dapat membatalkan transaksi rantai blok.** Siapa pun yang menjanjikan hal ini berbohong. Ini adalah salah satu penipuan lanjutan yang paling umum.
 
-## Jenis penipuan yang harus diwaspadai {#scam-types}
+## Pelajari cara mengenali penipuan lainnya {#scam-types}
 
-Penipu menggunakan kembali beberapa trik yang sama, mulai dari hadiah palsu dan peniru identitas hingga jebakan tanda tangan. Mempelajarinya adalah cara terbaik untuk menghindari menjadi target lagi.
+Penipu menggunakan kembali beberapa trik yang sama, mulai dari giveaway palsu dan peniru identitas hingga jebakan tanda tangan. Mempelajarinya adalah cara terbaik untuk menghindari menjadi target lagi.
 
 <DocLink href="/security/scams/">
   Cara mengenali penipuan kripto

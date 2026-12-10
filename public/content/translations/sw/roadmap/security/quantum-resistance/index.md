@@ -116,10 +116,10 @@ Taasisi ya Ethereum iliunda timu maalum ya Usalama wa Baada ya Kwanta mnamo Janu
 
 | Hatua muhimu ya kielelezo | Kazi iliyopendekezwa |
 |-----------|--------------------|
-| I* | Sajili ya ufunguo wa PQ. Wathibitishaji wanaweza kusajili funguo za umma za baada ya kwanta pamoja na funguo za BLS zilizopo. |
-| J* | Mikusanyiko ya awali ya uthibitishaji wa sahihi wa PQ. Mikataba mahiri na mikoba inaweza kuthibitisha sahihi za PQ kiasili. |
-| L* | Uthibitisho wa PQ na uthibitisho wa wakati halisi wa tabaka la mwafaka kupitia leanVM. Wathibitishaji wanaanza kutumia sahihi za PQ kwa ajili ya mwafaka. |
-| M* | Ujumlishaji kamili wa sahihi wa PQ na vifungamanisho vya blobu vilivyo salama kwa PQ. |
+| I* | Sajili ya ufunguo wa PQ. Wathibitishaji wanaweza kusajili funguo za umma za baada ya kwanta pamoja na funguo zilizopo za BLS. |
+| J* | Mikusanyiko ya awali ya uthibitishaji wa sahihi ya PQ. Mikataba mahiri na mikoba inaweza kuthibitisha sahihi za PQ kiasili. |
+| L* | Uthibitisho wa PQ na uthibitisho wa wakati halisi wa tabaka la mwafaka kupitia leanVM. Wathibitishaji wanaanza kutumia sahihi za PQ kwa mwafaka. |
+| M* | Mkusanyiko kamili wa sahihi ya PQ na vifungamanisho vya blobu vilivyo salama kwa PQ. |
 
 **Lengo**: Mnamo Desemba 2, 2026, Taasisi ya Ethereum [ilisema inalenga kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027](https://x.com/ethereumfndn/status/2128199550837948711), bila kuhatarisha usalama, uhai, au ugatuzi uliopo wa mtandao. Lengo hilo halipangi tarehe ya Hegotá, I*, au wakati mikoba na programu zitakapomaliza kuhamia.
 

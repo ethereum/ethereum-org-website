@@ -107,7 +107,7 @@
   "page-security-scams-clipboard-preview": "Beberapa malware menukar alamat yang Anda salin dengan alamat penipu.",
   "page-security-scams-clipboard-description": "Malware papan klip menunggu Anda menyalin alamat kripto, lalu secara diam-diam menggantinya dengan alamat yang dikendalikan penyerang. Selalu periksa alamat setelah Anda menempelkannya, terutama karakter tengahnya, bukan hanya awal dan akhirnya.",
   "page-security-scams-upgrades-title": "Peningkatan dan migrasi palsu",
-  "page-security-scams-upgrades-description-1": "Sebelum The Merge pada tahun 2022, ketika Ethereum beralih ke Bukti Kepemilikan, penipu menjual token \"Eth2\" palsu dan memberi tahu orang-orang bahwa mereka harus \"meningkatkan\" atau \"memigrasikan\" ETH mereka. Tidak ada token Eth2, dan tidak ada yang perlu melakukan apa pun. ETH yang dipegang orang sebelum The Merge adalah ETH yang sama saat ini.",
+  "page-security-scams-upgrades-description-1": "Sebelum The Merge pada tahun 2022, ketika Ethereum beralih ke Bukti Kepemilikan, penipu menjual token \"ETH2\" palsu dan memberi tahu orang-orang bahwa mereka harus \"meningkatkan\" atau \"memigrasikan\" ETH mereka. Tidak ada token ETH2, dan tidak ada yang perlu melakukan apa pun. ETH yang dipegang orang sebelum The Merge adalah ETH yang sama saat ini.",
   "page-security-scams-upgrades-description-2": "Harapkan taktik yang sama setiap kali Ethereum ditingkatkan, termasuk langkah mendatang menuju kriptografi tahan kuantum. <strong>Tidak ada peningkatan yang akan pernah mewajibkan Anda untuk mengirim ETH kepada siapa pun atau memasukkan frasa pemulihan Anda di situs web.</strong> Jika dompet Anda perlu diperbarui, dompet akan memberi tahu Anda di dalam aplikasi.",
   "page-security-scams-scammed-title": "Sudah tertipu?",
   "page-security-scams-scammed-description": "Bertindaklah cepat untuk melindungi apa yang tersisa: pindahkan sisa dana ke dompet baru dengan frasa pemulihan baru, yang dibuat di perangkat yang Anda percayai, cabut persetujuan token, dan laporkan apa yang terjadi. Halaman dukungan kami memandu Anda melalui setiap langkah.",
@@ -118,8 +118,8 @@
   "page-security-scams-reference-revoke-cash": "<a>Pelajari tentang persetujuan, izin, dan keamanan dompet</a> - Revoke.cash",
   "page-security-scams-reference-id-scam-tokens": "<a>Cara mengidentifikasi token penipuan</a>",
   "page-security-scams-reference-revoke-guide": "<a>Cara mencabut akses token</a>",
-  "page-security-scams-pathway-ethereum-title": "Cara menjaga kripto Anda tetap aman",
+  "page-security-scams-pathway-ethereum-title": "Cara menjaga keamanan kripto Anda",
   "page-security-scams-pathway-ethereum-description": "Lindungi frasa pemulihan Anda, pilih dompet yang aman, dan periksa apa yang Anda tandatangani sebelum Anda menyetujuinya.",
-  "page-security-scams-pathway-online-title": "Cara tetap aman saat daring",
+  "page-security-scams-pathway-online-title": "Cara agar tetap aman saat online",
   "page-security-scams-pathway-online-description": "Kunci akun dan perangkat Anda dengan pengelola kata sandi, kunci sandi, dan autentikasi dua faktor."
 }

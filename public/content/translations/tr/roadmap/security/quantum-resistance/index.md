@@ -116,10 +116,10 @@ Ethereum Vakfı, Ocak 2026'da Thomas Coratger liderliğinde özel bir Kuantum So
 
 | Örnek kilometre taşı | Önerilen çalışma |
 |-----------|--------------------|
-| I* | PQ anahtar kayıt defteri. Doğrulayıcılar, mevcut BLS anahtarlarının yanına kuantum sonrası açık anahtarları kaydedebilir. |
+| I* | PQ anahtar kaydı. Doğrulayıcılar, mevcut BLS anahtarlarının yanına kuantum sonrası açık anahtarları kaydedebilir. |
 | J* | PQ imza doğrulama ön derlemeleri. Akıllı sözleşmeler ve cüzdanlar PQ imzalarını yerel olarak doğrulayabilir. |
-| L* | leanVM aracılığıyla PQ onayları ve gerçek zamanlı mutabakat katmanı ispatları. Doğrulayıcılar mutabakat için PQ imzalarını kullanmaya başlar. |
-| M* | Tam PQ imza birleştirme ve PQ güvenli blob taahhütleri. |
+| L* | leanVM aracılığıyla PQ onaylamaları ve gerçek zamanlı mutabakat katmanı ispatları. Doğrulayıcılar mutabakat için PQ imzalarını kullanmaya başlar. |
+| M* | Tam PQ imza toplama ve PQ güvenli blob taahhütleri. |
 
 **Hedef**: 2 Aralık 2026'da Ethereum Vakfı, ağın mevcut güvenliğinden, canlılığından veya merkeziyetsizliğinden ödün vermeden [Ethereum'un 2027'nin sonundan önce kuantum sonrası güvenliğe ulaşmasına yardımcı olmayı amaçladığını söyledi](https://x.com/ethereumfndn/status/2128199550837948711). Bu hedef Hegotá, I* veya cüzdanların ve uygulamaların geçişi ne zaman bitireceği için bir tarih belirlemez.
 

@@ -30,11 +30,11 @@ Utapeli wa sarafu-fiche unalenga watu wa viwango vyote vya uzoefu, ikiwa ni pamo
 
 Ikiwa uliwasiliana na tapeli au unashuku mkoba wako umeingiliwa, chukua hatua hizi mara moja. Ikiwa akaunti yako haina kitu, usitume ETH kwake ili kulipa ada: akaunti iliyoingiliwa inaweza kuwekwa ili kuchukua chochote kinachofika papo hapo.
 
-1. **Hamisha fedha zilizosalia** kwenye mkoba mpya wenye **kifungu kipya cha maneno cha kurejesha**, ulioundwa kwenye kifaa unachokiamini. Akaunti mpya ndani ya mkoba huo huo si salama
-2. **Batilisha idhini za tokeni.** Matapeli mara nyingi hukuhadaa kuidhinisha matumizi ya tokeni bila kikomo. Kubatilisha ruhusa hizi huzuia mkoba wako kuendelea kumalizwa. Ikiwa kifungu chako cha maneno cha kurejesha au ufunguo wa siri ulifichuliwa, ruka hatua hii: tapeli anaweza kuhamisha tokeni zako moja kwa moja, kwa hivyo chukulia akaunti hiyo kama iliyopotea
-3. **Badilisha nywila** kwenye akaunti zozote za ubadilishaji ambazo zinaweza kuwa zimeunganishwa
+1. **Hamisha fedha zilizosalia** kwenye mkoba mpya wenye **kirai kipya cha kurejesha**, ulioundwa kwenye kifaa unachokiamini. Akaunti mpya ndani ya mkoba huo huo si salama
+2. **Batilisha idhini za tokeni.** Matapeli mara nyingi hukuhadaa kuidhinisha matumizi ya tokeni bila kikomo. Kubatilisha ruhusa hizi huzuia mkoba wako kuendelea kumalizwa. Ikiwa kirai chako cha kurejesha au ufunguo wa siri ulifichuliwa, ruka hatua hii: tapeli anaweza kuhamisha tokeni zako moja kwa moja, kwa hivyo chukulia akaunti hiyo kama iliyopotea
+3. **Badilisha nywila** kwenye akaunti zozote za ubadilishaji ambazo zinaweza kuunganishwa
 4. **Washa uthibitishaji wa hatua mbili (2FA)** kwenye akaunti zote zinazohusiana na kripto
-5. **Angalia ikiwa akaunti yako imeunganishwa na msimbo wa mtu mwingine.** Matapeli wanaweza kukuhadaa kusaini "ukaimishaji wa akaunti" unaowaruhusu kudhibiti akaunti yako. [Angalia kama ipo na uiondoe](/guides/how-to-check-and-remove-eip-7702-delegation/) ikiwa hukuiweka wewe mwenyewe. Kama ilivyo kwa kubatilisha, hii inasaidia tu ikiwa kifungu chako cha maneno cha kurejesha bado kiko salama
+5. **Angalia ikiwa akaunti yako imeunganishwa na msimbo wa mtu mwingine.** Matapeli wanaweza kukuhadaa kusaini "ukaimishaji wa akaunti" unaowaruhusu kudhibiti akaunti yako. [Angalia kama ipo na uiondoe](/guides/how-to-check-and-remove-eip-7702-delegation/) ikiwa hukuiweka wewe mwenyewe. Kama ilivyo kwa kubatilisha, hii inasaidia tu ikiwa kirai chako cha kurejesha bado kiko salama
 
 Ikiwa fedha zinamalizwa sasa hivi, [SEAL 911](https://securityalliance.org/our-work/seal-911) inakuunganisha na watafiti wa usalama wa kujitolea ambao hujibu udukuzi unaoendelea. Wafikie tu kupitia tovuti yao rasmi, kwani matapeli hujifanya kama wasaidizi wa urejeshaji pia.
 
@@ -125,13 +125,13 @@ Kuripoti bado ni muhimu. Ripoti husaidia vyombo vya sheria kufuatilia mitandao y
 
 ## Jihadhari na utapeli wa urejeshaji {#recovery-scams}
 
-Utapeli wa urejeshaji hulenga hasa watu ambao tayari wamepoteza fedha. Matapeli hufuatilia mitandao ya kijamii kwa watu wanaozungumza kuhusu kutapeliwa, kisha huwafikia wakijifanya kama "wachunguzi wa mnyororo wa vitalu" au "wataalamu wa urejeshaji wa kripto."
+Utapeli wa urejeshaji unalenga hasa watu ambao tayari wamepoteza fedha. Matapeli hufuatilia mitandao ya kijamii kwa watu wanaozungumza kuhusu kutapeliwa, kisha huwafikia wakijifanya kama "wachunguzi wa mnyororo wa vitalu" au "wataalamu wa kurejesha kripto."
 
-Wanaahidi kufuatilia na kurejesha kripto yako iliyoibiwa kwa ada ya awali. Baada ya kulipa, wanatoweka.
+Wanaahidi kufuatilia na kurejesha kripto yako iliyoibiwa kwa ada ya mapema. Baada ya kulipa, wanatoweka.
 
-**Hakuna huduma halali inayoweza kubatilisha miamala ya mnyororo wa vitalu.** Mtu yeyote anayeahidi hili anadanganya. Huu ni mmoja wa utapeli wa ufuatiliaji unaojulikana sana.
+**Hakuna huduma halali inayoweza kubatilisha miamala ya mnyororo wa vitalu.** Yeyote anayeahidi hili anadanganya. Huu ni mojawapo ya utapeli wa ufuatiliaji wa kawaida sana.
 
-## Aina za utapeli za kuangalia {#scam-types}
+## Jifunze kutambua utapeli mwingine {#scam-types}
 
 Matapeli hutumia tena mbinu zilezile chache, kuanzia zawadi feki na waigaji hadi mitego ya sahihi. Kujifunza kuzihusu ndiyo njia bora ya kuepuka kulengwa tena.
 

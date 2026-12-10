@@ -22,8 +22,8 @@ Kripto para dolandırıcılıkları, finans ve teknoloji profesyonelleri de dahi
 
 - [Bir dolandırıcıya kripto gönderdim veya imzalamamam gereken bir şeyi imzaladım](#secure-assets)
 - [Borsa hesabım hacklendi veya fonlarımı çekemiyorum](#exchanges)
-- [Değersiz veya satamadığım bir Token satın aldım](#worthless-tokens)
-- [Test ağı ETH'si veya Token'ları satın aldım](#testnet-tokens)
+- [Değersiz veya satamadığım bir token satın aldım](#worthless-tokens)
+- [Test ağı ETH'si veya token'ları satın aldım](#testnet-tokens)
 - [Birisi fonlarımı kurtarmayı teklif ediyor](#recovery-scams)
 
 ## Kalan varlıklarınızı güvence altına alın {#secure-assets}
@@ -31,7 +31,7 @@ Kripto para dolandırıcılıkları, finans ve teknoloji profesyonelleri de dahi
 Bir dolandırıcıyla etkileşime girdiyseniz veya cüzdanınızın ele geçirildiğinden şüpheleniyorsanız, derhal bu adımları atın. Hesabınız boşsa, işlem ücretlerini ödemek için ona ETH göndermeyin: ele geçirilmiş bir hesap, gelen her şeyi anında alacak şekilde ayarlanmış olabilir.
 
 1. **Kalan fonları**, güvendiğiniz bir cihazda oluşturulmuş, **yeni bir kurtarma ifadesine** sahip yeni bir cüzdana **taşıyın**. Aynı cüzdan içindeki yeni bir hesap güvenli değildir
-2. **Token onaylarını iptal edin.** Dolandırıcılar genellikle sizi sınırsız Token harcamasını onaylamanız için kandırır. Bu izinleri iptal etmek, cüzdanınızın daha fazla boşaltılmasını önler. Kurtarma ifadeniz veya özel anahtarınız açığa çıktıysa bu adımı atlayın: dolandırıcı Token'larınızı doğrudan taşıyabilir, bu nedenle o hesabı kaybedilmiş olarak kabul edin
+2. **token onaylarını iptal edin.** Dolandırıcılar genellikle sizi sınırsız token harcamasını onaylamanız için kandırır. Bu izinleri iptal etmek, cüzdanınızın daha fazla boşaltılmasını önler. Kurtarma ifadeniz veya özel anahtarınız açığa çıktıysa bu adımı atlayın: dolandırıcı token'larınızı doğrudan taşıyabilir, bu nedenle o hesabı kaybedilmiş olarak kabul edin
 3. Bağlantılı olabilecek tüm borsa hesaplarındaki **şifreleri değiştirin**
 4. Kripto ile ilgili tüm hesaplarda **iki faktörlü kimlik doğrulamayı (2FA) etkinleştirin**
 5. **Hesabınızın başkasının koduna bağlı olup olmadığını kontrol edin.** Dolandırıcılar, hesabınızı kontrol etmelerini sağlayan bir "hesap yetki devri" imzalamanız için sizi kandırabilir. Kendiniz ayarlamadıysanız [bunu kontrol edin ve kaldırın](/guides/how-to-check-and-remove-eip-7702-delegation/). İptal etme işleminde olduğu gibi, bu da yalnızca kurtarma ifadeniz hala güvendeyse işe yarar
@@ -61,24 +61,24 @@ Coinbase, Kraken veya Binance gibi borsalar kriptoyu sizin adınıza tutar. Kont
 - **Bir "platform"** önce bir ücret, vergi veya depozito ödemediğiniz sürece **çekim yapmanıza izin vermiyorsa**, bu bir dolandırıcılıktır. Para göndermeyi bırakın. Gerçek borsalar ücretleri bakiyenizden düşer; asla önce daha fazla göndermenizi istemezler
 - **Bir borsa kapanır veya çekim işlemlerini dondurursa,** parayı geri almak genellikle iflas talebi gibi resmi bir yasal süreçten geçer. Dolandırıcılar, borsanın adını gösteren ancak farklı bir adresten gelen sahte "fonlarınızı talep edin" e-postaları gönderir, bu nedenle sadece isme değil, gönderenin tam e-posta adresine bakın ve yalnızca borsanın resmi web sitesinden veya mahkeme tarafından atanan yöneticiden gelen bağlantıları takip edin
 
-## Değersiz bir Token satın aldıysanız {#worthless-tokens}
+## Değersiz bir token satın aldıysanız {#worthless-tokens}
 
-Herkes bir Token oluşturabilir, ona herhangi bir isim verebilir ve gerçek bir Token'ın kopyası da dahil olmak üzere onu değerli gösterebilir. Sıfıra düşen, satılamayan veya sahte olduğu ortaya çıkan bir tane satın aldıysanız:
+Herkes bir token oluşturabilir, ona herhangi bir isim verebilir ve gerçek bir token'ın kopyası da dahil olmak üzere onu değerli gösterebilir. Sıfıra düşen, satılamayan veya sahte olduğu ortaya çıkan bir tane satın aldıysanız:
 
-- Onu "kilidini açmak" veya satmak için **daha fazla para göndermeyin** veya hiçbir şeyi onaylamayın. Yalnızca yaratıcısının satabileceği şekilde oluşturulmuş Token'lar yaygın bir tuzaktır
-- **Beklemediğiniz Token'ları görmezden gelin.** Cüzdanınıza bir tane geldiyse, adındaki bağlantıları ziyaret etmeyin veya onu satmaya çalışmayın
-- Tekrar bir şey satın almadan önce **Sözleşme adresini** projenin resmi web sitesinde listelenen adresle **karşılaştırın**
-- Başkalarını uyarmak için **Token'ın Sözleşme adresini** Chainabuse veya Etherscan'de **bildirin**
+- Onu "kilidini açmak" veya satmak için **daha fazla para göndermeyin** veya hiçbir şeyi onaylamayın. Yalnızca yaratıcısının satabileceği şekilde oluşturulmuş token'lar yaygın bir tuzaktır
+- **Beklemediğiniz token'ları görmezden gelin.** Cüzdanınıza bir tane geldiyse, adındaki bağlantıları ziyaret etmeyin veya onu satmaya çalışmayın
+- Tekrar bir şey satın almadan önce **sözleşme adresini** projenin resmi web sitesinde listelenen adresle **karşılaştırın**
+- Başkalarını uyarmak için **token'ın sözleşme adresini** Chainabuse veya Etherscan'de **bildirin**
 
-Bir Token'ın değer kaybetmesinden kaynaklanan kayıplar genellikle kurtarılamaz ve yatırımcıların parasıyla bir projeyi terk eden anonim yaratıcılar ("rug pull") nadiren yakalanır.
+Bir token'ın değer kaybetmesinden kaynaklanan kayıplar genellikle kurtarılamaz ve yatırımcıların parasıyla bir projeyi terk eden anonim yaratıcılar ("rug pull") nadiren yakalanır.
 
 <DocLink href="/guides/how-to-id-scam-tokens/">
-  Dolandırıcı Token'lar nasıl tespit edilir
+  Dolandırıcı token'lar nasıl tespit edilir
 </DocLink>
 
-## Test ağı ETH'si veya Token'ları satın aldıysanız {#testnet-tokens}
+## Test ağı ETH'si veya token'ları satın aldıysanız {#testnet-tokens}
 
-Test ağları, geliştiriciler için pratik ağlarıdır. Sepolia ETH gibi ETH ve Token'larının ücretsiz olması amaçlanmıştır ve **hiçbir gerçek değeri yoktur**. Birisi size test ağı Token'larını gerçekmiş gibi sattıysa veya bunları gerçek ETH'ye dönüştürme sözü verdiyse, bu bir dolandırıcılıktı.
+Test ağları, geliştiriciler için pratik ağlarıdır. Sepolia ETH gibi ETH ve token'larının ücretsiz olması amaçlanmıştır ve **hiçbir gerçek değeri yoktur**. Birisi size test ağı token'larını gerçekmiş gibi sattıysa veya bunları gerçek ETH'ye dönüştürme sözü verdiyse, bu bir dolandırıcılıktı.
 
 Cüzdanınız beklemediğiniz bir bakiye gösteriyorsa, hangi ağda olduğunu kontrol edin. Test ağı ETH'sine ihtiyaç duyan geliştiriciler bunu [musluklardan (faucets)](/developers/docs/networks/#sepolia) ücretsiz olarak alabilirler.
 
@@ -125,11 +125,11 @@ Bildirimde bulunmak yine de değerlidir. Raporlar, kolluk kuvvetlerinin organize
 
 ## Kurtarma dolandırıcılıklarına dikkat edin {#recovery-scams}
 
-Kurtarma dolandırıcılıkları özellikle halihazırda fonlarını kaybetmiş kişileri hedefler. Dolandırıcılar, dolandırıldığından bahseden kişiler için sosyal medyayı izler, ardından "Blokzincir araştırmacıları" veya "kripto kurtarma uzmanları" kılığına girerek onlara ulaşırlar.
+Kurtarma dolandırıcılıkları özellikle halihazırda fonlarını kaybetmiş kişileri hedef alır. Dolandırıcılar, dolandırıldığından bahseden kişiler için sosyal medyayı izler, ardından "blokzincir araştırmacıları" veya "kripto kurtarma uzmanları" kılığına girerek onlara ulaşır.
 
-Önceden bir ücret karşılığında çalınan kriptonuzu izlemeyi ve kurtarmayı vaat ederler. Siz ödeme yaptıktan sonra ortadan kaybolurlar.
+Peşin bir ücret karşılığında çalınan kriptonuzu izlemeyi ve kurtarmayı vaat ederler. Siz ödeme yaptıktan sonra ortadan kaybolurlar.
 
-**Hiçbir meşru hizmet Blokzincir işlemlerini geri alamaz.** Bunu vaat eden herkes yalan söylüyordur. Bu, en yaygın devam dolandırıcılıklarından biridir.
+**Hiçbir meşru hizmet blokzincir işlemlerini geri alamaz.** Bunu vaat eden herkes yalan söylüyordur. Bu, en yaygın devam niteliğindeki dolandırıcılıklardan biridir.
 
 ## Dikkat edilmesi gereken dolandırıcılık türleri {#scam-types}
 

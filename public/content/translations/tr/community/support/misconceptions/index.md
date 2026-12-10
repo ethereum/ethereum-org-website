@@ -1,6 +1,6 @@
 ---
-title: "Ethereum hakkındaki yaygın yanılgılar"
-description: "Ethereum'un nasıl çalıştığına dair en yaygın yanlış anlaşılmaları açıklığa kavuşturmak."
+title: Ethereum hakkındaki yaygın yanılgılar
+description: Ethereum'un nasıl çalıştığına dair en yaygın yanlış anlaşılmaları açıklığa kavuşturmak.
 lang: tr
 ---
 

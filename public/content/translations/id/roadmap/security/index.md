@@ -63,7 +63,7 @@ Yayasan Ethereum membentuk **tim Keamanan Pascakuantum** khusus pada Januari 202
 
 Pada 2 Desember 2026, Yayasan Ethereum [menetapkan tujuannya](https://x.com/ethereumfndn/status/2128199550837948711) untuk membantu Ethereum mencapai keamanan pascakuantum sebelum akhir tahun 2027. Ini adalah sebuah tujuan, bukan tanggal peningkatan yang dikonfirmasi.
 
-<ExpandableCard title="Dapatkah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Pekerjaan yang dijelaskan di halaman ini adalah persiapan awal untuk ancaman yang masih bertahun-tahun lagi. Ketika dompet pascakuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, tidak ada yang perlu Anda lakukan.
 
