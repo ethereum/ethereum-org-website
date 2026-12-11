@@ -78,6 +78,12 @@ EVM Query Language (EQL) is an SQL-like language designed to query EVM (Ethereum
 
 To get started, follow the [HyperIndex quickstart](https://docs.envio.dev/docs/HyperIndex/quickstart) to create, deploy, and query an indexer.
 
+## CoinStats {#coinstats}
+
+[CoinStats API](https://coinstats.app/api/) is a REST API for crypto market and wallet data. It returns prices and market data aggregated from 200+ exchanges, wallet balances and transactions on 120+ blockchains including Ethereum, DeFi positions across 10,000+ protocols, and profit and loss (PnL) per wallet or position. CoinStats offers a free tier (20,000 credits per month) and paid plans.
+
+To get started, visit the [documentation](https://coinstats.app/api-docs).
+
 ## Further Reading {#further-reading}
 
 - [Exploring Crypto Data I: Data Flow Architectures](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
