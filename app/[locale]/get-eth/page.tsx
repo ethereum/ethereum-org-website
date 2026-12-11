@@ -164,15 +164,15 @@ export default async function Page(props: { params: Promise<PageParams> }) {
         variant="no-divider"
         breadcrumbs={{ slug: "get-eth" }}
         heroComponent={
-          <div className="relative grid size-full place-items-center">
+          <div className="grid size-full place-items-center">
             <Image
               src={ethCoins}
               alt=""
               preload
               sizes={`(max-width: ${screens.lg}) 100vw, 50vw`}
-              className="h-auto w-full object-contain max-lg:max-h-64 max-lg:w-auto"
+              className="col-start-1 row-start-1 h-auto w-full object-contain max-lg:max-h-64 max-lg:w-auto"
             />
-            <EthPriceCard className="absolute inset-x-0 top-1/2 mx-auto -translate-y-1/2" />
+            <EthPriceCard className="z-10 col-start-1 row-start-1" />
           </div>
         }
         title={t("page-get-eth-hero-title")}
