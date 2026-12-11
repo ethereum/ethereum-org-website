@@ -97,6 +97,7 @@ const WalletsPageBody = async ({
       close: tCommon("close"),
       yes: tCommon("yes"),
       no: tCommon("no"),
+      sourceAvailable: t("page-find-wallet-source-available"),
       networkSupport: t("page-find-wallet-network-support"),
       device: t("page-find-wallet-device"),
       languages: t("page-find-wallet-languages-supported"),

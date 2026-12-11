@@ -140,6 +140,7 @@ export type CatalogWalletCard = Pick<
   | "name"
   | "image"
   | "devices"
+  | "license"
   | "personas"
   | "advancedFlags"
   | "supportedLanguages"
@@ -168,6 +169,7 @@ export const toCatalogCard = (
   name: wallet.name,
   image: wallet.image,
   devices: wallet.devices,
+  license: wallet.license,
   personas: wallet.personas,
   advancedFlags: wallet.advancedFlags,
   supported_chains: wallet.supported_chains,

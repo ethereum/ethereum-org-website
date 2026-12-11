@@ -1,5 +1,7 @@
 import { WalletData } from "@/lib/types"
 
+import { getWalletDevices } from "@/data/wallets/devices"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 import { newToCrypto } from "@/data/wallets/new-to-crypto"
 
 import OneInchWalletImage from "@/public/images/wallets/1inch.png"
@@ -55,7 +57,7 @@ import ZerionImage from "@/public/images/wallets/zerion.png"
 
 // Each wallet also needs `wallet-{slug}-description` in src/intl/en/page-wallet-descriptions.json,
 // copied from the "Wallet description" field of its listing issue.
-export const walletsData: WalletData[] = [
+export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2024-10-30",
     name: "Keystone",
@@ -82,7 +84,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: true,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/KeystoneHQ",
     non_custodial: true,
     security_audit: [
@@ -131,7 +133,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "AGPL-3.0",
     repo_url: "https://github.com/Railway-Wallet/Railway-Wallet/",
     non_custodial: true,
     security_audit: [],
@@ -179,7 +181,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: [
@@ -239,7 +241,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: [],
@@ -337,7 +339,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY_SOURCE_AVAILABLE",
     repo_url: "https://github.com/MetaMask",
     non_custodial: true,
     security_audit: [],
@@ -399,7 +401,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/5afe",
     non_custodial: true,
     security_audit: ["https://docs.safefoundation.org/security/audits"],
@@ -483,7 +485,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/CoinSpace/CoinSpace",
     non_custodial: true,
     security_audit: [""],
@@ -538,7 +540,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/AmbireTech/extension",
     non_custodial: true,
     security_audit: ["https://github.com/ambireTech/wallet#audits"],
@@ -613,7 +615,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/consenlabs/",
     non_custodial: true,
     security_audit: ["https://cure53.de/pentest-report_imtoken.pdf"],
@@ -669,7 +671,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/IoFinnet",
     non_custodial: true,
     security_audit: [
@@ -732,7 +734,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/1inch",
     non_custodial: true,
     security_audit: [
@@ -801,7 +803,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/foxwallet",
     non_custodial: true,
     security_audit: ["https://www.certik.com/projects/fox-wallet"],
@@ -853,7 +855,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/pillarwallet/x",
     non_custodial: true,
     security_audit: [
@@ -907,7 +909,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/mewwallet",
     non_custodial: true,
     security_audit: ["none"],
@@ -959,7 +961,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/horizontalsystems/",
     non_custodial: true,
     security_audit: ["https://www.certik.com/projects/unstoppable.money"],
@@ -1006,7 +1008,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/alphawallet",
     non_custodial: true,
     security_audit: [""],
@@ -1055,7 +1057,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: [""],
@@ -1132,7 +1134,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: true,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: [""],
@@ -1201,7 +1203,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/rainbow-me/rainbow",
     non_custodial: true,
     security_audit: [""],
@@ -1259,7 +1261,10 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: true,
-    open_source: true,
+    license: {
+      default: "_PROPRIETARY_SOURCE_AVAILABLE",
+      hardware: "GPL-3.0",
+    },
     repo_url: "https://github.com/trezor",
     non_custodial: true,
     security_audit: ["https://github.com/orgs/trezor/discussions"],
@@ -1344,7 +1349,10 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: true,
-    open_source: false,
+    license: {
+      default: "MIT",
+      hardware: "_PROPRIETARY",
+    },
     repo_url: "https://github.com/LedgerHQ",
     non_custodial: true,
     security_audit: [""],
@@ -1396,7 +1404,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: [
@@ -1453,7 +1461,10 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: {
+      default: "MIT",
+      mobile: "_UNLICENSED_VISIBLE",
+    },
     repo_url: "https://github.com/RabbyHub/Rabby",
     non_custodial: true,
     security_audit: [
@@ -1532,7 +1543,10 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: {
+      default: "_PROPRIETARY",
+      browser: "GPL-3.0",
+    },
     repo_url: "https://github.com/zeriontech",
     non_custodial: true,
     security_audit: ["We've been audited by Cure53 and SecFault security"],
@@ -1590,7 +1604,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/enkryptcom/enKrypt",
     non_custodial: true,
     security_audit: ["none"],
@@ -1643,7 +1657,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: true,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/GridPlus",
     non_custodial: true,
     security_audit: ["none"],
@@ -1702,7 +1716,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/bitgetwallet",
     non_custodial: true,
     security_audit: ["audit team"],
@@ -1779,7 +1793,10 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: true,
-    open_source: true,
+    license: {
+      default: "_PROPRIETARY_SOURCE_AVAILABLE",
+      hardware: "GPL-3.0",
+    },
     repo_url: "https://github.com/onekeyhq",
     non_custodial: true,
     security_audit: ["none"],
@@ -1833,7 +1850,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/tahowallet/extension",
     non_custodial: true,
     security_audit: [
@@ -1911,7 +1928,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/phantom",
     non_custodial: true,
     security_audit: ["https://github.com/phantom/audit-reports"],
@@ -1975,7 +1992,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/trustwallet",
     non_custodial: true,
     security_audit: [
@@ -2051,7 +2068,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/shapeshift/",
     non_custodial: true,
     security_audit: [
@@ -2140,7 +2157,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/gemwalletcom/",
     non_custodial: true,
     security_audit: [
@@ -2198,7 +2215,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: true,
-    open_source: true,
+    license: "MIT-C",
     repo_url: "https://github.com/Cypherock/x1_wallet_firmware",
     non_custodial: true,
     security_audit: ["https://www.cypherock.com/keylabs"],
@@ -2269,7 +2286,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/cake-tech/cake_wallet",
     non_custodial: true,
     security_audit: [],
@@ -2313,7 +2330,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "MIT",
     repo_url: "https://github.com/andrei0x309/clear-wallet",
     non_custodial: true,
     security_audit: [],
@@ -2359,7 +2376,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/myBraavos/",
     non_custodial: true,
     security_audit: [
@@ -2426,7 +2443,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "",
     non_custodial: true,
     security_audit: ["Certik"],
@@ -2484,7 +2501,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: true,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/arx-research",
     non_custodial: true,
     security_audit: [],
@@ -2531,7 +2548,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: true,
+    license: "BSD-3-Clause",
     repo_url: "https://github.com/EdgeApp",
     non_custodial: true,
     security_audit: [],
@@ -2583,7 +2600,7 @@ export const walletsData: WalletData[] = [
     firefox: true,
     chromium: true,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/nufi-official",
     non_custodial: true,
     security_audit: [],
@@ -2637,7 +2654,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: false,
     hardware: false,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/getclave",
     non_custodial: true,
     security_audit: ["https://github.com/getclave/audits"],
@@ -2682,7 +2699,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: false,
-    open_source: true,
+    license: "GPL-3.0",
     repo_url: "https://github.com/Uniswap/interface",
     non_custodial: true,
     security_audit: [
@@ -2750,7 +2767,7 @@ export const walletsData: WalletData[] = [
     firefox: false,
     chromium: true,
     hardware: true,
-    open_source: true,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/consenlabs/imkey-core",
     non_custodial: true,
     security_audit: [
@@ -2840,7 +2857,7 @@ export const walletsData: WalletData[] = [
     swaps: true,
     hardware_support: true, // https://infinex.xyz/news/59-hardware-wallet-support-bulk-move
     ens_support: true,
-    open_source: false,
+    license: "_PROPRIETARY",
     repo_url: "https://github.com/infinex-xyz",
     non_custodial: true,
     security_audit: [
@@ -2856,13 +2873,15 @@ export const walletsData: WalletData[] = [
     erc_20_support: true, // auto, but scam assets are filtered (can be selectively disabled)
     gas_fee_customization: false,
   },
-] as const satisfies Omit<WalletData, "new_to_crypto">[]
+] as const satisfies Omit<WalletData, "new_to_crypto" | "open_source">[]
 
 export type WalletName = (typeof walletsData)[number]["name"]
 
 const allWalletData = walletsData.map((wallet) => ({
   ...wallet,
   new_to_crypto: newToCrypto.includes(wallet.name),
+  open_source:
+    getLicenseGrade(wallet.license, getWalletDevices(wallet)) === "open-source",
 })) as WalletData[]
 
 export default allWalletData
