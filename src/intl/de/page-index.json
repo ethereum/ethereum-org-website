@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Unternehmensbereich erkunden",
   "page-index-simulator-cta": "Weitere Leitfäden ausprobieren",
   "page-index-latest-updates-title": "Neueste Ethereum-Updates",
-  "page-index-latest-updates-cta": "Mehr anzeigen"
+  "page-index-latest-updates-cta": "Mehr anzeigen",
+  "page-index-futureproof-title": "Ethereum auf Quantencomputing und KI vorbereiten",
+  "page-index-futureproof-description": "Ethereum ist heute vor Quantencomputern und KI sicher. Es bereitet sich seit Jahren auf diesen Moment vor, und diese Arbeit wird nun beschleunigt. Forscher, Entwickler und Client-Teams aktualisieren die Kryptographie des Netzwerks, damit Ethereum sicher bleibt, ohne seine Grundwerte zu gefährden.",
+  "page-index-futureproof-today-label": "Heute",
+  "page-index-futureproof-today-value": "Sicher",
+  "page-index-futureproof-today-description": "Kein heute bekannter Quantencomputer kann die Signaturen von Ethereum knacken.",
+  "page-index-futureproof-target-label": "Ziel",
+  "page-index-futureproof-target-value": "H1 2027",
+  "page-index-futureproof-target-description": "Ein ehrgeiziges Ziel, und ein erreichbares.",
+  "page-index-futureproof-track-record-label": "Bereits bewiesen",
+  "page-index-futureproof-track-record-value": "Keine Ausfallzeit",
+  "page-index-futureproof-track-record-description": "Der Merge hat den Motor von Ethereum im laufenden Betrieb ausgetauscht. Dieses Mal tauschen wir die Schlösser aus.",
+  "page-index-futureproof-cta-primary": "Mission PQAI erkunden",
+  "page-index-futureproof-cta-security": "Sicher bleiben",
+  "page-index-futureproof-pill": "Ethereum bereitet sich auf Quantencomputing und KI vor. <strong>Plan ansehen</strong>"
 }
