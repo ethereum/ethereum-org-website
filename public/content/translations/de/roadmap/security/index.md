@@ -59,7 +59,9 @@ Kryptographische Übergänge erfordern Jahre, um sicher geplant und ausgeführt 
 
 Die Ethereum Foundation hat im Januar 2026 ein dediziertes **Post-Quantum-Sicherheitsteam** gebildet, und dessen Arbeit wird öffentlich unter [pq.ethereum.org](https://pq.ethereum.org) verfolgt. Die aktive Arbeit umfasst Hash-basierte Validator-Signaturen (leanXMSS) gepaart mit einer minimalen zkVM (leanVM), die die größeren quantensicheren Signaturen effizient aggregiert, sowie wöchentliche Interop-Devnets mit mehr als 10 Client-Teams.
 
-Ein wichtiger Teil der Übergangsstrategie ist **EIP-8141**, das native [Kontoabstraktion](/roadmap/account-abstraction/) einführt. Dies ermöglicht es einzelnen Konten, ihre eigene Signaturverifizierung zu wählen, was bedeutet, dass Benutzer zu quantensicheren Signaturen wechseln könnten, ohne auf eine einzige protokollweite Migration warten zu müssen. EIP-8141 wird für das Hegotá-Upgrade in Betracht gezogen. Die Meilensteine der Kern-Post-Quanten-Infrastruktur zielen auf eine Fertigstellung bis etwa 2029 ab. Dies sind Planungsziele und können sich verschieben.
+[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sind [für die Aufnahme in Hegotá vorgesehen](https://eips.ethereum.org/EIPS/eip-8081). Sie würden es Konten ermöglichen, durch native [Kontoabstraktion](/roadmap/account-abstraction/) zu wählen, wie Transaktionen verifiziert werden, was Wallets einen Weg eröffnet, quantensichere Signaturen zu übernehmen. Dies ist ein Schritt, keine netzwerkweite Migration.
+
+Am 2. Dezember 2026 hat die Ethereum Foundation [ihr Ziel formuliert](https://x.com/ethereumfndn/status/2128199550837948711), Ethereum dabei zu helfen, vor Ende 2027 Post-Quanten-Sicherheit zu erreichen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum.
 
 <ExpandableCard title="Können Quantencomputer heute meine ETH stehlen?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ Bisher ausgeliefert:
 In Arbeit:
 
 - **Glamsterdam (anvisiert für 2026)**: Die Hauptmerkmale sind ePBS (EIP-7732) und Zugriffslisten auf Blockebene (EIP-7928), wobei auch eine Gas-Preisanpassung in Betracht gezogen wird.
-- **Hegotá (anvisiert für 2027)**: FOCIL (EIP-7805) ist das Hauptmerkmal der Konsensschicht. Für die Aufnahme in Betracht gezogen: EIP-8141 (native Kontoabstraktion).
+- **Hegotá (anvisiert für 2027)**: FOCIL (EIP-7805) ist das Hauptmerkmal der Konsensschicht. Ebenfalls für die Aufnahme vorgesehen: EIP-8141 (native Kontoabstraktion).
 - **Fortlaufend**: Die Bemühungen zur Vereinfachung der [EVM](/developers/docs/evm/), zur Harmonisierung von Client-Implementierungen und zum Auslaufen veralteter Funktionen werden von den Client-Teams fortgesetzt. Die Arbeit an der [Zustandslosigkeit](/roadmap/statelessness/) (die es Teilnehmern ermöglicht, die Chain zu verifizieren, ohne all ihre Daten zu speichern) wird um quantensichere binäre Hash-Bäume herum neu gestaltet, welche das frühere [Verkle-Baum](/roadmap/verkle-trees/)-Design ersetzen würden. Der endgültige Ansatz muss noch bestätigt werden.
 
 ## Aktueller Fortschritt {#current-progress}
@@ -93,7 +95,7 @@ Stand Mitte 2026:
 
 - **Block-Building und Zensurresistenz**: ePBS und Zugriffslisten auf Blockebene laufen auf Glamsterdam-Devnets. FOCIL ist für Hegotá geplant, anvisiert für 2027.
 - **Endgültigkeit**: Minimmit und die breitere Lean-Ethereum-Konsensarbeit bleiben in aktiver Forschung, noch ohne Fork-Zuweisung.
-- **Quantenresistenz**: Wöchentliche Post-Quanten-Interop-Devnets laufen, und die Meilensteine der Kerninfrastruktur zielen auf etwa 2029 ab.
+- **Quantenresistenz**: Die Arbeit an Post-Quanten-Validator-Signaturen und Konsensbeweisen wird fortgesetzt. Siehe die [Post-Quanten-Roadmap](/roadmap/security/quantum-resistance/#migration-milestones) für das aktuelle Ziel.
 - **Vereinfachung**: Pectra und Fusaka wurden ausgeliefert; Glamsterdam und Hegotá bringen die nächste Runde von Bereinigungen.
 
 Kein Teil dieser Arbeit ist abgeschlossen, und alle Zeitpläne sind Schätzungen, die sich verschieben können.

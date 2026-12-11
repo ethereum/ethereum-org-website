@@ -1,5 +1,9 @@
 # Tamil (ta) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.4/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#152).
+Fixed (critical): `செயற்கை நுண்ணறிவு` x4 to Latin `AI` (28 values already `AI`); Latin back-glosses `(bug bounty)`, `(Bug bounties)`, `(walkaway test)`, `(fork)`; `Curve` x2 in `page-apps-security-*` to `வளைவு`; link text `faucets` to glossary `பாசெட்`; drifted unchanged lines restored to dev (scams 4, misconceptions frontmatter 2, security heading 1, quantum 4). Open: `எத்2` and `எத்தீரியம் அறக்கட்டளை` are glossary forms beside `எத்திரியம்`; `Frame Transactions` link text transliterated but `Hegotá-வில்` Latin; `mint` rendered `அச்சிடு` (glossary) in the drainer preview.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.0/10 (about 5/10 before the fix)
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

@@ -59,7 +59,9 @@ As transições criptográficas levam anos para serem planejadas e executadas co
 
 A Fundação Ethereum formou uma **equipe de Segurança Pós-Quântica** dedicada em janeiro de 2026, e seu trabalho é acompanhado publicamente em [pq.ethereum.org](https://pq.ethereum.org). O trabalho ativo inclui assinaturas de validador baseadas em hash (leanXMSS) combinadas com uma zkVM mínima (leanVM) que agrega as assinaturas maiores e seguras contra computadores quânticos de forma eficiente, e devnets de interoperabilidade semanais com mais de 10 equipes de clientes.
 
-Uma parte fundamental da estratégia de transição é a **EIP-8141**, que introduz a [abstração de conta](/roadmap/account-abstraction/) nativa. Isso permite que contas individuais escolham sua própria verificação de assinatura, o que significa que os usuários poderiam mudar para assinaturas seguras contra computadores quânticos sem esperar por uma única migração em todo o protocolo. A EIP-8141 está sendo considerada para a atualização Hegotá. Os marcos da infraestrutura pós-quântica principal visam a conclusão até aproximadamente 2029. Essas são metas de planejamento e podem mudar.
+As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) estão [programadas para inclusão na Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elas permitiriam que as contas escolhessem como verificar transações por meio da [abstração de conta](/roadmap/account-abstraction/) nativa, dando às carteiras um caminho para adotar assinaturas seguras contra computação quântica. Esse é um passo, não uma migração em toda a rede.
+
+Em 2 de dezembro de 2026, a Fundação Ethereum [estabeleceu sua meta](https://x.com/ethereumfndn/status/2128199550837948711) de ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027. Esta é uma meta, não uma data de atualização confirmada.
 
 <ExpandableCard title="Computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ Entregue até agora:
 Em andamento:
 
 - **Glamsterdam (prevista para 2026)**: Os destaques são o ePBS (EIP-7732) e as listas de acesso no nível do bloco (EIP-7928), com a reprecificação do gás também sendo considerada.
-- **Hegotá (prevista para 2027)**: O FOCIL (EIP-7805) é o destaque da camada de consenso. Sendo considerada para inclusão: EIP-8141 (abstração de conta nativa).
+- **Hegotá (prevista para 2027)**: O FOCIL (EIP-7805) é o destaque da camada de consenso. Também programado para inclusão: EIP-8141 (abstração de conta nativa).
 - **Contínuo**: Os esforços para simplificar a [EVM](/developers/docs/evm/), harmonizar as implementações de clientes e eliminar gradualmente os recursos obsoletos continuam nas equipes de clientes. O trabalho na [ausência de estado](/roadmap/statelessness/) (permitindo que os participantes verifiquem a cadeia sem armazenar todos os seus dados) está sendo redesenhado em torno de árvores de hash binárias seguras contra computadores quânticos, que substituiriam o design anterior da [árvore Verkle](/roadmap/verkle-trees/). A abordagem final ainda não foi confirmada.
 
 ## Progresso atual {#current-progress}
@@ -93,7 +95,7 @@ Em meados de 2026:
 
 - **Construção de blocos e resistência à censura**: O ePBS e as listas de acesso no nível do bloco estão sendo executados nas devnets da Glamsterdam. O FOCIL está planejado para a Hegotá, prevista para 2027.
 - **Finalidade**: O Minimmit e o trabalho mais amplo de consenso do Lean Ethereum permanecem em pesquisa ativa, sem atribuição de bifurcação ainda.
-- **Resistência quântica**: Devnets de interoperabilidade pós-quântica semanais estão em execução, e os marcos da infraestrutura principal visam aproximadamente 2029.
+- **Resistência quântica**: O trabalho em assinaturas de validador pós-quânticas e provas de consenso continua. Veja o [roteiro pós-quântico](/roadmap/security/quantum-resistance/#migration-milestones) para a meta mais recente.
 - **Simplificação**: Pectra e Fusaka foram lançadas; Glamsterdam e Hegotá trazem a próxima rodada de limpezas.
 
 Nenhuma parte deste trabalho está concluída, e todos os cronogramas são estimativas que podem mudar.

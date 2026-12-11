@@ -29,8 +29,8 @@ lang: zh
 
 这就是为什么保护你的助记词至关重要。这是访问你钱包的唯一方式。如果它丢失或被盗，没有任何恢复选项。
 
-<DocLink href="/security/">
-  以太坊安全与防骗
+<DocLink href="/security/ethereum/">
+  如何保障你的加密货币安全
 </DocLink>
 
 ## 我还能在以太坊上挖矿吗？ {#no-mining}
@@ -66,6 +66,6 @@ lang: zh
 
 如果你需要帮助，能够提供协助的真实社区已列在[支持页面](/community/support/)上。这些是由志愿者运营的开放社区——而非官方支持渠道。
 
-<DocLink href="/security/">
-  以太坊安全与防骗
+<DocLink href="/security/scams/">
+  如何识别加密货币骗局
 </DocLink>

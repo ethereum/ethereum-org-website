@@ -7,7 +7,7 @@ alt: "Ethereum-Roadmap"
 template: roadmap
 summaryPoints:
   - Quantencomputer werden letztendlich die Kryptographie bedrohen, die Ethereum heute verwendet
-  - Die Ethereum Foundation verfügt über ein dediziertes Post-Quanten-Forschungsteam und eine strukturierte „Lean Ethereum“-Roadmap, die bis 2029 einen vollständigen Post-Quanten-Schutz anstrebt
+  - Die Ethereum Foundation hat das Ziel, Ethereum dabei zu helfen, vor Ende 2027 Post-Quanten-Sicherheit zu erreichen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum
   - Ihre Gelder sind heute sicher und Wallet-Software wird Sie durch die zukünftige Migration führen
 ---
 
@@ -74,7 +74,7 @@ Beide Ansätze werden noch auf ihre Effizienz und Praktikabilität in der Größ
 
 **Wichtige Nuance**: Konten, die nur Ether empfangen und nie eine Transaktion gesendet haben, haben ihren öffentlichen Schlüssel nicht offengelegt. Nur die Adresse (ein Hash des öffentlichen Schlüssels) ist sichtbar, was einen gewissen zusätzlichen Schutz bietet.
 
-**Der Ansatz**: Anstelle einer einzigen protokollweiten Migration plant Ethereum die Nutzung der [Kontoabstraktion](/roadmap/account-abstraction/) (insbesondere EIP-8141, das für Hegotá in der zweiten Hälfte des Jahres 2026 in Betracht gezogen wird), um den Nutzern **Signatur-Agilität** zu bieten. Einzelne Konten könnten zu einem Post-Quanten-Signaturschema wechseln, ohne darauf warten zu müssen, dass sich das gesamte Protokoll ändert.
+**Der Ansatz**: Anstatt einer einzigen protokollweiten Migration plant Ethereum, die [Kontoabstraktion](/roadmap/account-abstraction/) (insbesondere EIP-8141, das für die Aufnahme in Hegotá geplant ist, welches für 2027 anvisiert wird) zu nutzen, um Nutzern **Signatur-Agilität** zu bieten. Einzelne Konten könnten zu einem Post-Quanten-Signaturschema wechseln, ohne darauf warten zu müssen, dass sich das gesamte Protokoll ändert.
 
 Dies ist ein pragmatischer Ansatz. Nutzer und Wallets, die frühzeitig einen Post-Quanten-Schutz wünschen, können diesen freiwillig übernehmen, während die breitere Migration im Laufe der Zeit stattfindet.
 
@@ -112,22 +112,22 @@ Die Ethereum Foundation hat im Januar 2026 ein dediziertes Post-Quantum-Security
 
 ### Migrationsmeilensteine {#migration-milestones}
 
-Das Team hat eine Reihe von Protokoll-Upgrades skizziert, um Post-Quanten-Kryptographie schrittweise in Ethereum einzuführen. Dies sind Planungsmeilensteine, keine garantierten Zusagen. Namen und Reihenfolge können sich ändern.
+Die [Entwurfs-Roadmap für Ethereum L1](https://strawmap.org/) skizziert, wie Ethereum Post-Quanten-Kryptographie über mehrere Upgrades hinweg einführen könnte. Die untenstehenden Meilensteine veranschaulichen eine mögliche Abfolge. Ihr Inhalt und ihre Reihenfolge können sich ändern, und die Tabelle ist kein bestätigter Fork-Zeitplan.
 
-| Meilenstein | Was er einführt |
+| Illustrativer Meilenstein | Vorgeschlagene Arbeit |
 |-----------|--------------------|
 | I* | PQ-Schlüsselregistrierung. Validatoren können Post-Quanten-öffentliche Schlüssel neben bestehenden BLS-Schlüsseln registrieren. |
 | J* | Precompiles zur PQ-Signaturverifizierung. Smart Contracts und Wallets können PQ-Signaturen nativ verifizieren. |
 | L* | PQ-Attestierungen und Echtzeit-Beweise der Konsensschicht über leanVM. Validatoren beginnen, PQ-Signaturen für den Konsens zu verwenden. |
 | M* | Vollständige PQ-Signaturaggregation und PQ-sichere Blob-Commitments. |
 
-**Ziel**: Die strukturierten Fork-Meilensteine zielen auf die Fertigstellung der zentralen Post-Quanten-Infrastruktur bis etwa 2029 ab. Die vollständige Migration der Ausführungsschicht und des Ökosystems erstreckt sich darüber hinaus.
+**Ziel**: Am 2. Dezember 2026 [erklärte die Ethereum Foundation, dass sie das Ziel hat, Ethereum dabei zu helfen, vor Ende 2027 Post-Quanten-Sicherheit zu erreichen](https://x.com/ethereumfndn/status/2128199550837948711), ohne die bestehende Sicherheit, Liveness oder Dezentralisierung des Netzwerks zu beeinträchtigen. Dieses Ziel legt kein Datum für Hegotá, I* oder den Abschluss der Migration von Wallets und Anwendungen fest.
 
 ## Was müssen Nutzer tun? {#what-users-need-to-do}
 
 **Im Moment: nichts.** Ihre Gelder sind sicher. Kein heutiger Quantencomputer kann die Kryptographie von Ethereum bedrohen.
 
-**In der Zukunft**: Sobald Post-Quanten-Signaturschemata auf Ethereum weithin unterstützt werden (erwartet nach dem Hegotá-Hard-Fork und der Implementierung von EIP-8141), werden Sie Ihr Konto auf quantensichere Signaturen migrieren wollen. Wallet-Software wird Sie durch diesen Übergang führen.
+**In der Zukunft**: [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), die für Hegotá geplant sind, würden Wallets dabei helfen, quantensichere Signaturen zu übernehmen. Das Upgrade allein würde Konten nicht quantensicher machen oder ein Datum für Wallet-Migrationen festlegen. Wenn Ihre Wallet diese Änderung unterstützt, folgen Sie deren Migrationsanleitung.
 
 Wenn Ihr Konto noch nie eine Transaktion gesendet hat (was bedeutet, dass Ihr öffentlicher Schlüssel nicht onchain offengelegt wurde), verfügt es über eine zusätzliche Schutzschicht. Aber alle Konten sollten letztendlich migrieren.
 

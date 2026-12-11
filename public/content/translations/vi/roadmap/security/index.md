@@ -59,7 +59,9 @@ Các quá trình chuyển đổi mật mã mất nhiều năm để lập kế h
 
 Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm chữ ký trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
 
-Một phần quan trọng của chiến lược chuyển đổi là **EIP-8141**, giới thiệu [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc. Điều này cho phép các tài khoản cá nhân chọn xác minh chữ ký của riêng họ, nghĩa là người dùng có thể chuyển sang các chữ ký an toàn lượng tử mà không cần chờ đợi một đợt di chuyển toàn giao thức duy nhất. EIP-8141 đang được xem xét cho bản nâng cấp Hegotá. Các cột mốc cơ sở hạ tầng hậu lượng tử cốt lõi nhắm mục tiêu hoàn thành vào khoảng năm 2029. Đây là các mục tiêu lập kế hoạch và có thể thay đổi.
+[Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) được [lên lịch đưa vào Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Chúng sẽ cho phép các tài khoản chọn cách xác minh giao dịch thông qua [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc, mang lại cho các ví một lộ trình để áp dụng các chữ ký an toàn lượng tử. Đó là một bước tiến, không phải là một cuộc di chuyển trên toàn mạng lưới.
+
+Vào ngày 2 tháng 12 năm 2026, Tổ chức Ethereum đã [đặt ra mục tiêu](https://x.com/ethereumfndn/status/2128199550837948711) giúp Ethereum đạt được bảo mật hậu lượng tử trước cuối năm 2027. Đây là một mục tiêu, không phải là ngày nâng cấp đã được xác nhận.
 
 <ExpandableCard title="Máy tính lượng tử hiện nay có thể đánh cắp ETH của tôi không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ Sự phức tạp tạo cơ hội cho các lỗi và lỗ hổng. Một phần c
 Đang tiến hành:
 
 - **Glamsterdam (mục tiêu vào năm 2026)**: Các điểm nhấn là ePBS (EIP-7732) và danh sách truy cập cấp độ khối (EIP-7928), với việc định giá lại Gas cũng đang được xem xét.
-- **Hegotá (mục tiêu vào năm 2027)**: FOCIL (EIP-7805) là điểm nhấn ở lớp đồng thuận. Đang được xem xét để đưa vào: EIP-8141 (trừu tượng hóa tài khoản gốc).
+- **Hegotá (dự kiến vào năm 2027)**: FOCIL (EIP-7805) là điểm nhấn ở lớp đồng thuận. Cũng được lên lịch đưa vào: EIP-8141 (trừu tượng hóa tài khoản gốc).
 - **Đang diễn ra**: Những nỗ lực nhằm đơn giản hóa [EVM](/developers/docs/evm/), hài hòa các triển khai máy khách và loại bỏ dần các tính năng không dùng nữa vẫn tiếp tục trên các nhóm máy khách. Công việc về [tính phi trạng thái](/roadmap/statelessness/) (cho phép những người tham gia xác minh chuỗi mà không cần lưu trữ tất cả dữ liệu của nó) đang được thiết kế lại xoay quanh các cây mã băm nhị phân an toàn lượng tử, điều này sẽ thay thế thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó. Cách tiếp cận cuối cùng vẫn chưa được xác nhận.
 
 ## Tiến độ hiện tại {#current-progress}
@@ -93,7 +95,7 @@ Tính đến giữa năm 2026:
 
 - **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang chạy trên các devnet của Glamsterdam. FOCIL được lên kế hoạch cho Hegotá, dự kiến vào năm 2027.
 - **Tính chung cuộc**: Minimmit và công việc đồng thuận Lean Ethereum rộng lớn hơn vẫn đang được tích cực nghiên cứu và chưa được chỉ định phân nhánh.
-- **Khả năng kháng lượng tử**: Các devnet tương tác hậu lượng tử hàng tuần đang chạy và các cột mốc cơ sở hạ tầng cốt lõi nhắm mục tiêu vào khoảng năm 2029.
+- **Khả năng kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và các bằng chứng đồng thuận vẫn tiếp tục. Xem [lộ trình hậu lượng tử](/roadmap/security/quantum-resistance/#migration-milestones) để biết mục tiêu mới nhất.
 - **Đơn giản hóa**: Pectra và Fusaka đã được phát hành; Glamsterdam và Hegotá sẽ mang đến đợt dọn dẹp tiếp theo.
 
 Chưa có phần nào của công việc này hoàn tất và tất cả các mốc thời gian đều là ước tính có thể thay đổi.

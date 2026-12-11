@@ -7,7 +7,7 @@ alt: "Peta jalan Ethereum"
 template: roadmap
 summaryPoints:
   - Komputer kuantum pada akhirnya akan mengancam kriptografi yang digunakan Ethereum saat ini
-  - Yayasan Ethereum memiliki tim riset pasca-kuantum khusus, dan peta jalan "Lean Ethereum" terstruktur yang menargetkan tahun 2029 untuk perlindungan pasca-kuantum penuh
+  - Yayasan Ethereum bertujuan untuk membantu Ethereum mencapai keamanan pasca-kuantum sebelum akhir tahun 2027. Ini adalah sebuah tujuan, bukan tanggal peningkatan yang dikonfirmasi
   - Dana Anda aman saat ini dan perangkat lunak dompet akan memandu Anda melalui migrasi di masa depan
 ---
 
@@ -74,7 +74,7 @@ Kedua pendekatan ini masih diteliti untuk efisiensi dan kepraktisannya pada skal
 
 **Nuansa penting**: Akun yang hanya pernah menerima Ether dan tidak pernah mengirim transaksi belum mengekspos kunci publik mereka. Hanya alamat (sebuah hash dari kunci publik) yang terlihat, yang memberikan perlindungan tambahan.
 
-**Pendekatannya**: Alih-alih migrasi tunggal di seluruh protokol, Ethereum berencana menggunakan [abstraksi akun](/roadmap/account-abstraction/) (khususnya EIP-8141, yang sedang dipertimbangkan untuk Hegotá pada paruh kedua tahun 2026) untuk memberikan **kelincahan tanda tangan** kepada pengguna. Akun individu dapat beralih ke skema tanda tangan pasca-kuantum tanpa menunggu seluruh protokol berubah.
+**Pendekatannya**: Daripada melakukan migrasi tunggal di seluruh protokol, Ethereum berencana untuk menggunakan [abstraksi akun](/roadmap/account-abstraction/) (khususnya EIP-8141, yang dijadwalkan untuk disertakan dalam Hegotá, yang ditargetkan pada tahun 2027) untuk memberikan **kelincahan tanda tangan** kepada pengguna. Akun individu dapat beralih ke skema tanda tangan pasca-kuantum tanpa menunggu seluruh protokol berubah.
 
 Ini adalah pendekatan yang pragmatis. Pengguna dan dompet yang menginginkan perlindungan pasca-kuantum lebih awal dapat mengadopsinya secara sukarela, sementara migrasi yang lebih luas terjadi seiring berjalannya waktu.
 
@@ -112,22 +112,22 @@ Yayasan Ethereum membentuk tim Keamanan Pasca-Kuantum khusus pada bulan Januari 
 
 ### Pencapaian migrasi {#migration-milestones}
 
-Tim telah menguraikan serangkaian peningkatan protokol untuk secara bertahap memperkenalkan kriptografi pasca-kuantum ke dalam Ethereum. Ini adalah pencapaian perencanaan, bukan komitmen yang dijamin. Nama dan urutan dapat berubah.
+[Draf peta jalan L1 Ethereum](https://strawmap.org/) menguraikan bagaimana Ethereum dapat memperkenalkan kriptografi pasca-kuantum melalui beberapa peningkatan. Pencapaian di bawah ini mengilustrasikan salah satu kemungkinan urutan. Konten dan urutannya dapat berubah, dan tabel ini bukanlah jadwal percabangan yang dikonfirmasi.
 
-| Pencapaian | Apa yang diperkenalkan |
+| Pencapaian ilustratif | Pekerjaan yang diusulkan |
 |-----------|--------------------|
 | I* | Registri kunci PQ. Validator dapat mendaftarkan kunci publik pasca-kuantum bersama dengan kunci BLS yang ada. |
 | J* | Prakompilasi verifikasi tanda tangan PQ. Kontrak pintar dan dompet dapat memverifikasi tanda tangan PQ secara native. |
 | L* | Atestasi PQ dan bukti lapisan konsensus waktu nyata melalui leanVM. Validator mulai menggunakan tanda tangan PQ untuk konsensus. |
 | M* | Agregasi tanda tangan PQ penuh dan komitmen blob yang aman dari PQ. |
 
-**Target**: Pencapaian percabangan terstruktur menargetkan penyelesaian infrastruktur inti pasca-kuantum pada sekitar tahun 2029. Migrasi lapisan eksekusi dan ekosistem secara penuh akan berlanjut setelah itu.
+**Tujuan**: Pada tanggal 2 Desember 2026, Yayasan Ethereum [menyatakan tujuannya untuk membantu Ethereum mencapai keamanan pasca-kuantum sebelum akhir tahun 2027](https://x.com/ethereumfndn/status/2128199550837948711), tanpa mengorbankan keamanan, keaktifan, atau desentralisasi jaringan yang ada. Tujuan tersebut tidak menetapkan tanggal untuk Hegotá, I*, atau kapan dompet dan aplikasi selesai bermigrasi.
 
 ## Apa yang perlu dilakukan pengguna? {#what-users-need-to-do}
 
 **Saat ini: tidak ada.** Dana Anda aman. Tidak ada komputer kuantum saat ini yang dapat mengancam kriptografi Ethereum.
 
-**Di masa depan**: Setelah skema tanda tangan pasca-kuantum didukung secara luas di Ethereum (diharapkan setelah percabangan keras Hegotá dan implementasi EIP-8141), Anda akan ingin memigrasikan akun Anda ke tanda tangan aman-kuantum. Perangkat lunak dompet akan memandu Anda melalui transisi ini.
+**Di masa mendatang**: [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), yang dijadwalkan untuk Hegotá, akan membantu dompet mengadopsi tanda tangan aman-kuantum. Peningkatan ini saja tidak akan membuat akun menjadi aman-kuantum atau menetapkan tanggal untuk migrasi dompet. Ketika dompet Anda mendukung perubahan ini, ikuti panduan migrasinya.
 
 Jika akun Anda tidak pernah mengirim transaksi (artinya kunci publik Anda belum terekspos onchain), akun tersebut memiliki lapisan perlindungan tambahan. Namun, semua akun pada akhirnya harus bermigrasi.
 

@@ -29,8 +29,8 @@ Das bedeutet:
 
 Deshalb ist der Schutz Ihrer Seed-Phrase von entscheidender Bedeutung. Sie ist der einzige Weg, um auf Ihre Wallet zuzugreifen. Wenn sie verloren geht oder gestohlen wird, gibt es keine Möglichkeit zur Wiederherstellung.
 
-<DocLink href="/security/">
-  Ethereum-Sicherheit und Betrugsprävention
+<DocLink href="/security/ethereum/">
+  Wie Sie Ihre Krypto sicher aufbewahren
 </DocLink>
 
 ## Kann ich noch Ethereum minen? {#no-mining}
@@ -66,6 +66,6 @@ Dennoch wird niemand von Ethereum oder ethereum.org jemals:
 
 Wenn Sie Hilfe benötigen, finden Sie die echten Communities, die Ihnen helfen können, auf der [Support-Seite](/community/support/). Dies sind ehrenamtlich geführte, offene Communities – keine offiziellen Support-Kanäle.
 
-<DocLink href="/security/">
-  Ethereum-Sicherheit und Betrugsprävention
+<DocLink href="/security/scams/">
+  Wie man Krypto-Betrug erkennt
 </DocLink>

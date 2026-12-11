@@ -1,5 +1,12 @@
 # German (de) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.5/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `page-security-ethereum.json` came back in `du` while the other namespaces, `scams.md` and `quantum-resistance` use `Sie` (68 values to `Sie`); titles unified (`Wie Sie Ihre Krypto sicher aufbewahren`, `Wie Sie online sicher bleiben`, `So widerrufen Sie`, `So erkennen Sie Betrugs-Token`); `Identitätsdiebstahl` for impersonation to `Identitätsbetrug`; `Smart Contract-Code`; `Recruiter`/`Personalvermittler` and `Mitarbeiter` for collaborators; straight quotes `"zur Sicherheit"`; `Ebene` vs `Schicht`; `Auf Datenlecks prüfen` to imperative; `ETH2`; drifted unchanged lines restored (`scams` 3, `quantum-resistance` rows `I*`/`L*`/`M*`, `misconceptions` frontmatter) (#153, #155).
+
+**Open (warnings):** `page-community-support` card `Wie man Krypto sicher aufbewahrt` is impersonal while that file is `du` and the hub card is `Sie`; `du` in UI JSON and `Sie` in markdown is the site-wide pattern; `Smart Contract` vs `Vertrag` for the Permit2 contract.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

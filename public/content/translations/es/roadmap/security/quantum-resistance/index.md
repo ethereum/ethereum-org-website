@@ -7,7 +7,7 @@ alt: "Hoja de ruta de Ethereum"
 template: roadmap
 summaryPoints:
   - Las computadoras cuánticas eventualmente amenazarán la criptografía que Ethereum utiliza hoy en día
-  - La Fundación Ethereum cuenta con un equipo dedicado a la investigación poscuántica y una hoja de ruta estructurada de "Lean Ethereum" que apunta a 2029 para una protección poscuántica completa
+  - La Fundación Ethereum tiene como objetivo ayudar a que Ethereum alcance la seguridad poscuántica antes de finales de 2027. Este es un objetivo, no una fecha de actualización confirmada
   - Tus fondos están seguros hoy y el software de la billetera te guiará a través de la futura migración
 ---
 
@@ -74,7 +74,7 @@ Ambos enfoques todavía se están investigando en cuanto a eficiencia y viabilid
 
 **Matiz importante**: Las cuentas que solo han recibido ether y nunca han enviado una transacción no han expuesto su clave pública. Solo la dirección (un hash de la clave pública) es visible, lo que proporciona cierta protección adicional.
 
-**El enfoque**: En lugar de una única migración en todo el protocolo, Ethereum planea utilizar la [abstracción de cuentas](/roadmap/account-abstraction/) (específicamente EIP-8141, que se está considerando para Hegotá en la segunda mitad de 2026) para dar a los usuarios **agilidad de firma**. Las cuentas individuales podrían cambiar a un esquema de firma poscuántica sin esperar a que cambie todo el protocolo.
+**El enfoque**: En lugar de una única migración en todo el protocolo, Ethereum planea utilizar la [abstracción de cuentas](/roadmap/account-abstraction/) (específicamente EIP-8141, programada para su inclusión en Hegotá, que está prevista para 2027) para brindar a los usuarios **agilidad de firmas**. Las cuentas individuales podrían cambiar a un esquema de firma poscuántica sin esperar a que cambie todo el protocolo.
 
 Este es un enfoque pragmático. Los usuarios y las billeteras que deseen protección poscuántica de manera temprana pueden adoptarla voluntariamente, mientras que la migración más amplia ocurre con el tiempo.
 
@@ -112,22 +112,22 @@ La Fundación Ethereum formó un equipo dedicado a la Seguridad Poscuántica en 
 
 ### Hitos de migración {#migration-milestones}
 
-El equipo ha esbozado una serie de actualizaciones del protocolo para introducir de manera incremental la criptografía poscuántica en Ethereum. Estos son hitos de planificación, no compromisos garantizados. Los nombres y el orden pueden cambiar.
+El [borrador de la hoja de ruta de la L1 de Ethereum](https://strawmap.org/) esboza cómo Ethereum podría introducir la criptografía poscuántica a lo largo de varias actualizaciones. Los hitos a continuación ilustran una posible secuencia. Su contenido y orden pueden cambiar, y la tabla no es un cronograma de bifurcación confirmado.
 
-| Hito | Qué introduce |
+| Hito ilustrativo | Trabajo propuesto |
 |-----------|--------------------|
 | I* | Registro de claves PQ. Los validadores pueden registrar claves públicas poscuánticas junto con las claves BLS existentes. |
 | J* | Precompilaciones de verificación de firmas PQ. Los contratos inteligentes y las billeteras pueden verificar firmas PQ de forma nativa. |
 | L* | Atestaciones PQ y pruebas de la capa de consenso en tiempo real a través de leanVM. Los validadores comienzan a usar firmas PQ para el consenso. |
 | M* | Agregación completa de firmas PQ y compromisos de blob seguros contra ataques PQ. |
 
-**Objetivo**: Los hitos estructurados de bifurcación apuntan a la finalización de la infraestructura poscuántica central para aproximadamente 2029. La migración completa de la capa de ejecución y del ecosistema se extiende más allá de eso.
+**Objetivo**: El 2 de diciembre de 2026, la Fundación Ethereum [dijo que tiene como objetivo ayudar a que Ethereum alcance la seguridad poscuántica antes de finales de 2027](https://x.com/ethereumfndn/status/2128199550837948711), sin comprometer la seguridad, la vitalidad o la descentralización existentes de la red. Ese objetivo no establece una fecha para Hegotá, I*, ni para cuándo las billeteras y aplicaciones terminarán de migrar.
 
 ## ¿Qué necesitan hacer los usuarios? {#what-users-need-to-do}
 
 **En este momento: nada.** Tus fondos están seguros. Ninguna computadora cuántica actual puede amenazar la criptografía de Ethereum.
 
-**En el futuro**: Una vez que los esquemas de firma poscuántica sean ampliamente compatibles en Ethereum (lo que se espera después de la bifurcación dura de Hegotá y la implementación de EIP-8141), querrás migrar tu cuenta a firmas seguras contra ataques cuánticos. El software de la billetera te guiará a través de esta transición.
+**En el futuro**: Las [transacciones de marco (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), programadas para Hegotá, ayudarían a las billeteras a adoptar firmas seguras contra ataques cuánticos. La actualización por sí sola no haría que las cuentas fueran seguras contra ataques cuánticos ni establecería una fecha para las migraciones de billeteras. Cuando tu billetera admita este cambio, sigue sus instrucciones de migración.
 
 Si tu cuenta nunca ha enviado una transacción (lo que significa que tu clave pública no ha sido expuesta en cadena), tiene una capa adicional de protección. Pero todas las cuentas eventualmente deberían migrar.
 

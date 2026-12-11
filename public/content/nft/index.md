@@ -97,7 +97,7 @@ Ethereum's security comes from [proof-of-stake](/glossary/#pos). The system is d
 
 Security issues relating to NFTs are most often related to phishing scams, smart contract vulnerabilities or user errors (such as inadvertently exposing private keys), making good wallet security critical for NFT owners.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   More on security
 </ButtonLink>
 

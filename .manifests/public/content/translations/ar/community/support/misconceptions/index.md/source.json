@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/support/misconceptions/index.md",
-  "generatedAt": "2026-06-08T07:31:39.443Z",
-  "rootHash": "1dd146c8f906",
+  "generatedAt": "2026-12-10T11:44:53.431Z",
+  "rootHash": "c7040acea2f9",
   "tree": {
-    "contentHash": "228ffc13c568",
-    "anchorHash": "7d33cf8ff783",
+    "contentHash": "4f796c6eda6c",
+    "anchorHash": "70eda3fd7c7a",
     "children": {
       "frontmatter:title": {
         "contentHash": "a178ce455d60",
@@ -78,8 +78,8 @@
         ]
       },
       "no-fund-access": {
-        "contentHash": "154904e03e2d",
-        "anchorHash": "56dd8647231e",
+        "contentHash": "7a6f9ad427da",
+        "anchorHash": "104fadaa8975",
         "labelHash": "a1db683c7bd7",
         "children": {
           "_label": {
@@ -91,15 +91,15 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:2": {
-            "contentHash": "26ec277631a1",
-            "anchorHash": "961a65c8b2b9",
+            "contentHash": "3537de34f7bb",
+            "anchorHash": "2cf673c20d23",
             "children": {
               "attr:href": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "a66cf66c9cba"
+                "anchorHash": "ff8160a91cd2"
               },
               "prose:0": {
-                "contentHash": "d9e12940a383",
+                "contentHash": "c1c7da311275",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -219,8 +219,8 @@
         ]
       },
       "no-support-team": {
-        "contentHash": "de6819a03f8d",
-        "anchorHash": "a240c843ed3a",
+        "contentHash": "c8df15d2fc40",
+        "anchorHash": "b603955a88b6",
         "labelHash": "136b62dd62c8",
         "children": {
           "_label": {
@@ -264,15 +264,15 @@
             "anchorHash": "e3b0c44298fc"
           },
           "component:10": {
-            "contentHash": "26ec277631a1",
-            "anchorHash": "961a65c8b2b9",
+            "contentHash": "6eabefb23688",
+            "anchorHash": "a527a31a1d82",
             "children": {
               "attr:href": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "a66cf66c9cba"
+                "anchorHash": "12a5475159ef"
               },
               "prose:0": {
-                "contentHash": "d9e12940a383",
+                "contentHash": "16877fe403f7",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -307,5 +307,5 @@
       "no-support-team"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
 }
