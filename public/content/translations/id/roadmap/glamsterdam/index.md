@@ -17,7 +17,7 @@ Peningkatan Glamsterdam [Ethereum](/) yang akan datang dirancang untuk membuka j
 
 Glamsterdam telah aktif di testnet Sepolia sejak 6 Oktober 2026. [Pengumuman Yayasan Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) mengonfirmasi aktivasi Hoodi pada **15 Desember 2026 pukul 19:12:24 UTC** (Epok 143.616). Batas gas blok Hoodi dijadwalkan naik menjadi 200 juta pada Epok yang sama, menyamai Sepolia. Pengembang inti telah **menetapkan aktivasi Mainnet sementara pada 26 Januari 2027**, jika peningkatan Hoodi berjalan lancar. Ikuti [linimasa Glamsterdam di Forkcast](https://forkcast.org/upgrade/glamsterdam) untuk mengetahui perkembangannya.
 
-Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan L1 dengan mengatur ulang cara jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, yang secara mendasar memperbarui cara Ethereum membuat dan memverifikasi blok.
+Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan lapisan 1 (L1) dengan mengatur ulang bagaimana jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, secara fundamental memperbarui bagaimana Ethereum membuat dan memverifikasi blok.
 
 Sementara Fusaka berfokus pada penyempurnaan mendasar, Glamsterdam memajukan tujuan "Skalakan L1" dan "Skalakan Blob" dengan mengabadikan pemisahan tugas di antara berbagai peserta jaringan, dan memperkenalkan cara yang lebih efisien untuk menangani data guna mempersiapkan [state](/glossary/#state) untuk paralelisasi laju pemrosesan tinggi.
 

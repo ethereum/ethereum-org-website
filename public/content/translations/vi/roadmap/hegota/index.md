@@ -28,7 +28,7 @@ Bởi vì tài khoản chọn các quy tắc của riêng mình, nó cũng có t
 
 - **Đăng ký khóa hậu lượng tử (EIP-8483)**: Cho phép các [trình xác thực](/glossary/#validator) và trình tạo block đăng ký một khóa công khai kháng lượng tử trước khi chuyển đổi sang các chữ ký hậu lượng tử trong tương lai. Việc đăng ký một khóa tự nó không kích hoạt bất cứ điều gì.
 - **Không có trình xác thực 0x00 mới (EIP-8365)**: Ngăn chặn việc tạo các trình xác thực mới với `0x00` [thông tin xác thực rút tiền](/staking/withdrawals/) ban đầu. Sau bản nâng cấp, một khoản tiền gửi nhằm tạo ra một trình xác thực sẽ không tạo ra trình xác thực nào, và các nhà phát triển cốt lõi [đã đồng ý rằng số ETH đó sẽ bị đốt](https://forkcast.org/calls/acdc/193/). Các trình xác thực `0x00` hiện tại vẫn tiếp tục hoạt động và vẫn có thể cập nhật thông tin xác thực của họ.
-- **Dọn dẹp Chuỗi Beacon (EIP-8015)**: Loại bỏ các trường tiền gửi cũ và `eth1data` khỏi Chuỗi Beacon không còn cần thiết nữa kể từ khi các khoản tiền gửi được chuyển vào Giao thức trong [Pectra](/roadmap/pectra/).
+- **Dọn dẹp Chuỗi Beacon (EIP-8015)**: Loại bỏ các trường tiền gửi cũ và `eth1data` khỏi Chuỗi Beacon không còn cần thiết nữa kể từ khi các khoản tiền gửi được chuyển vào giao thức trong [Pectra](/roadmap/pectra/).
 
 ## Còn gì khác trong Hegotá {#scope}
 
@@ -36,11 +36,11 @@ Phạm vi đầy đủ vẫn chưa được quyết định. Các nhà phát tri
 
 Các đề xuất hiện đang được xem xét để đưa vào bao gồm EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 và EIP-8360. Việc được xem xét có nghĩa là các nhóm client đang đánh giá một đề xuất, không có nghĩa là nó sẽ được phát hành trong Hegotá.
 
-## Tính năng chính: FOCIL {#focil}
+## FOCIL {#focil}
 
 Danh sách đưa vào bắt buộc theo lựa chọn phân nhánh (FOCIL, hoặc EIP-7805) đã được đề xuất làm tính năng nổi bật trên lớp đồng thuận của Hegotá. Các nhà phát triển cốt lõi [đã từ chối FOCIL cho Hegotá vào ngày 10 tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/) sau khi những người ủng hộ nó rút lại sự hỗ trợ, vì vậy nó không còn là một phần của bản nâng cấp này nữa.
 
-FOCIL liên quan đến [khả năng chống kiểm duyệt](/roadmap/security/#censorship-resistance): đảm bảo rằng một giao dịch hợp lệ được đưa vào một khối ngay cả khi những người tạo khối muốn loại bỏ nó. Nó sẽ phân tán quyết định đó cho nhiều trình xác thực. Một ủy ban sẽ đề xuất một danh sách các giao dịch cần được đưa vào, và các quy tắc của Giao thức sẽ bắt buộc trình tạo block phải tôn trọng các danh sách đó.
+FOCIL liên quan đến [khả năng chống kiểm duyệt](/roadmap/security/#censorship-resistance): đảm bảo rằng một giao dịch hợp lệ được đưa vào một khối ngay cả khi các trình tạo block muốn loại bỏ nó. Nó sẽ phân tán quyết định đó cho nhiều trình xác thực. Một ủy ban sẽ đề xuất một danh sách các giao dịch cần được đưa vào, và các quy tắc của giao thức sẽ bắt buộc trình tạo block phải tôn trọng các danh sách đó.
 
 ## Đọc thêm {#further-reading}
 

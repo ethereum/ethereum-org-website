@@ -17,7 +17,7 @@ Uboreshaji ujao wa Glamsterdam wa [Ethereum](/) umeundwa kusafisha njia kwa kiza
 
 Glamsterdam imekuwa hewani kwenye mtandao wa majaribio wa Sepolia tangu tarehe 6 Oktoba 2026. [Tangazo la Taasisi ya Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) linathibitisha uanzishaji wa Hoodi mnamo **Desemba 15, 2026 saa 19:12:24 UTC** (kipindi cha 143,616). Kikomo cha gesi cha kitalu cha Hoodi kimepangwa kupanda hadi milioni 200 katika kipindi hicho hicho, kulingana na Sepolia. Wasanidi wakuu **wamepanga kwa muda uanzishaji wa Mtandao Mkuu mnamo Januari 26, 2027**, ikiwa uboreshaji wa Hoodi utaenda vizuri. Fuatilia [ratiba ya Glamsterdam kwenye Forkcast](https://forkcast.org/upgrade/glamsterdam) kwa maendeleo.
 
-Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa L1 kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
+Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa tabaka la 1 (L1) kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
 
 Wakati Fusaka ililenga katika maboresho ya kimsingi, Glamsterdam inaendeleza malengo ya "Kuongeza Uwezo wa L1" na "Kuongeza Uwezo wa Blobs" kwa kuweka kisheria utengano wa majukumu kati ya washiriki tofauti wa mtandao, na kuanzisha njia bora zaidi za kushughulikia data ili kuandaa [hali](/glossary/#state) kwa usambambishaji wa uwezo wa upitishaji wa juu.
 
