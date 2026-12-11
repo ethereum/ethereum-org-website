@@ -1,14 +1,14 @@
 ---
 title: Ein sichereres Ethereum
-description: "Die Roadmap von Ethereum härtet heute die Blockproduktion und Zensurresistenz, während sie das Protokoll auf das Quantenzeitalter und Jahrzehnte zuverlässigen Betriebs vorbereitet."
+description: "Die Roadmap von Ethereum härtet heute die Blockproduktion und Zensurresistenz, während sie das Protokoll auf Quantencomputer, Fortschritte in der KI und Jahrzehnte zuverlässigen Betriebs vorbereitet."
 lang: de
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum-Roadmap"
 template: roadmap
 summaryPoints:
-  - Kurzfristige Härtungs-Upgrades wie die verankerte Proposer-Builder-Trennung (PBS) und Inklusionslisten befinden sich in aktiver Entwicklung
-  - Die Post-Quanten-Vorbereitung ist bereits Jahre vor einer ernstzunehmenden Quantenbedrohung im Gange
-  - Die Protokollvereinfachung beseitigt Komplexität und verkleinert die Angriffsfläche von Ethereum
+  - Kurzfristige Härtungs-Upgrades wie die verankerte Proposer-Builder-Trennung und Inklusionslisten befinden sich in aktiver Entwicklung
+  - Forscher bereiten die Kryptographie und Software von Ethereum auf Quantencomputer und Fortschritte in der KI vor
+  - Die Vereinfachung des Protokolls beseitigt Komplexität und verkleinert die Angriffsfläche von Ethereum
 ---
 
 Ethereum ist bereits eine sehr sichere, dezentrale [Smart Contract](/glossary/#smart-contract)-Plattform. Die Roadmap zielt darauf ab, dies für Jahrzehnte so beizubehalten, indem **das Netzwerk heute gehärtet wird, während es auf Bedrohungen vorbereitet wird, die möglicherweise erst in Jahren auftreten**. Kurzfristige Upgrades werden auf [forkcast.org](https://forkcast.org) verfolgt, und der längerfristige Roadmap-Entwurf ist unter [strawmap.org](https://strawmap.org) veröffentlicht.
@@ -61,15 +61,23 @@ Die Ethereum Foundation hat im Januar 2026 ein dediziertes **Post-Quantum-Sicher
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sind [für die Aufnahme in Hegotá vorgesehen](https://eips.ethereum.org/EIPS/eip-8081). Sie würden es Konten ermöglichen, durch native [Kontoabstraktion](/roadmap/account-abstraction/) zu wählen, wie Transaktionen verifiziert werden, was Wallets einen Weg eröffnet, quantensichere Signaturen zu übernehmen. Dies ist ein Schritt, keine netzwerkweite Migration.
 
-Am 2. Dezember 2026 hat die Ethereum Foundation [ihr Ziel formuliert](https://x.com/ethereumfndn/status/2128199550837948711), Ethereum dabei zu helfen, vor Ende 2027 Post-Quanten-Sicherheit zu erreichen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum.
+Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/roadmap/) die erste Hälfte des Jahres 2027 für quantenresistente Transaktionen im Mainnet, wobei die Validator-Seite bereit ist, zu folgen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum, und eine Überprüfung des Zeitplans ist für Januar 2027 geplant.
 
 <ExpandableCard title="Können Quantencomputer heute meine ETH stehlen?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Nein. Kein Quantencomputer kann heute die Kryptographie von Ethereum knacken. Die auf dieser Seite beschriebene Arbeit ist eine frühe Vorbereitung auf eine Bedrohung, die noch Jahre entfernt ist. Wenn Post-Quanten-Wallets verfügbar werden, wird Sie die Wallet-Software durch die Migration führen. Im Moment müssen Sie nichts tun.
+Nein. Kein heutiger Quantencomputer kann die Kryptographie von Ethereum knacken. Die auf dieser Seite beschriebene Arbeit ist eine frühe Vorbereitung auf eine Bedrohung, die noch Jahre entfernt ist. Wenn Post-Quanten-Wallets verfügbar werden, wird die Wallet-Software Sie durch die Migration führen. Vorerst müssen die meisten Inhaber nichts tun. Wenn Sie eine beträchtliche Menge an ETH halten oder Schlüssel für andere aufbewahren, [lesen Sie die neuesten Post-Quanten-Richtlinien, um zu erfahren, was jetzt zu tun ist](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mehr zur Quantenresistenz</ButtonLink>
+
+## KI-Resilienz {#ai-resilience}
+
+KI-Modelle finden mittlerweile Fehler in Produktionssoftware schneller, als Menschen sie überprüfen können, und sie beginnen, jahrzehntealte Algorithmen zu verbessern. Das setzt sowohl die Software von Ethereum als auch die Mathematik hinter seiner Kryptographie unter Druck. Im Gegensatz zu einem Quantenangriff würde ein besserer Algorithmus keine neuen Arten von Hardware benötigen.
+
+**Keine öffentlich bekannte KI-Technik kann heute die Signaturen von Ethereum knacken.** Aber die Ethereum Foundation behandelt KI nun als die dringendere der beiden Bedrohungen und machte im Dezember 2026 Post-Quanten- und KI-Sicherheit zur obersten Priorität für ihre gesamte Belegschaft. Die Antwort ist Härtung: ein Wechsel zu konservativer, Hash-basierter Kryptographie, Formale Verifikation von Kernkomponenten und viele unabhängige Client-Teams, sodass ein Fehler in einem das Netzwerk nicht lahmlegt.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Mehr zur KI-Resilienz</ButtonLink>
 
 ## Einfacheres und effizienteres Protokoll {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ Stand Mitte 2026:
 
 - **Block-Building und Zensurresistenz**: ePBS und Zugriffslisten auf Blockebene laufen auf Glamsterdam-Devnets. FOCIL ist für Hegotá geplant, anvisiert für 2027.
 - **Endgültigkeit**: Minimmit und die breitere Lean-Ethereum-Konsensarbeit bleiben in aktiver Forschung, noch ohne Fork-Zuweisung.
-- **Quantenresistenz**: Die Arbeit an Post-Quanten-Validator-Signaturen und Konsensbeweisen wird fortgesetzt. Siehe die [Post-Quanten-Roadmap](/roadmap/security/quantum-resistance/#migration-milestones) für das aktuelle Ziel.
+- **Quantenresistenz**: Die Arbeit an Post-Quanten-Validator-Signaturen und Konsens-Beweisen wird fortgesetzt. Sehen Sie, [wann die Post-Quanten-Änderungen voraussichtlich eintreffen werden](/roadmap/security/quantum-resistance/#timeline).
 - **Vereinfachung**: Pectra und Fusaka wurden ausgeliefert; Glamsterdam und Hegotá bringen die nächste Runde von Bereinigungen.
 
 Kein Teil dieser Arbeit ist abgeschlossen, und alle Zeitpläne sind Schätzungen, die sich verschieben können.

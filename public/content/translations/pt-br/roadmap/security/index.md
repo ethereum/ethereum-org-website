@@ -1,13 +1,13 @@
 ---
 title: Um Ethereum mais seguro
-description: "O roteiro do Ethereum fortalece a produção de blocos e a resistência à censura hoje, enquanto prepara o protocolo para a era quântica e décadas de operação confiável."
+description: "O roteiro do Ethereum fortalece a produção de blocos e a resistência à censura hoje, enquanto prepara o protocolo para computadores quânticos, avanços em IA e décadas de operação confiável."
 lang: pt-br
 image: /images/roadmap/roadmap-security.png
 alt: Roteiro do Ethereum
 template: roadmap
 summaryPoints:
-  - Atualizações de fortalecimento a curto prazo, como a separação propositor-construtor (PBS) consagrada e listas de inclusão, estão em desenvolvimento ativo
-  - A preparação pós-quântica está em andamento anos antes de qualquer ameaça quântica crível
+  - Atualizações de fortalecimento de curto prazo, como a separação propositor-construtor consagrada e listas de inclusão, estão em desenvolvimento ativo
+  - Pesquisadores estão preparando a criptografia e o software do Ethereum para computadores quânticos e avanços em IA
   - A simplificação do protocolo remove a complexidade e reduz a superfície de ataque do Ethereum
 ---
 
@@ -61,15 +61,23 @@ A Fundação Ethereum formou uma **equipe de Segurança Pós-Quântica** dedicad
 
 As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) estão [programadas para inclusão na Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elas permitiriam que as contas escolhessem como verificar transações por meio da [abstração de conta](/roadmap/account-abstraction/) nativa, dando às carteiras um caminho para adotar assinaturas seguras contra computação quântica. Esse é um passo, não uma migração em toda a rede.
 
-Em 2 de dezembro de 2026, a Fundação Ethereum [estabeleceu sua meta](https://x.com/ethereumfndn/status/2128199550837948711) de ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027. Esta é uma meta, não uma data de atualização confirmada.
+A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/roadmap/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet, com o lado do validador pronto para seguir. Esta é uma meta, não uma data de atualização confirmada, e uma revisão do cronograma está planejada para janeiro de 2027.
 
 <ExpandableCard title="Computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. O trabalho descrito nesta página é uma preparação inicial para uma ameaça que ainda está a anos de distância. Quando as carteiras pós-quânticas estiverem disponíveis, o software da carteira o guiará pela migração. Por enquanto, não há nada que você precise fazer.
+Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. O trabalho descrito nesta página é uma preparação inicial para uma ameaça que ainda está a anos de distância. Quando as carteiras pós-quânticas estiverem disponíveis, o software da carteira o guiará pela migração. Por enquanto, a maioria dos detentores não precisa fazer nada. Se você possui uma quantidade significativa de ETH ou guarda chaves para outras pessoas, [verifique as orientações pós-quânticas mais recentes sobre o que fazer agora](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre a resistência quântica</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre resistência quântica</ButtonLink>
+
+## Resiliência à IA {#ai-resilience}
+
+Os modelos de IA agora encontram bugs em softwares de produção mais rápido do que as pessoas podem revisá-los, e estão começando a melhorar algoritmos com décadas de existência. Isso coloca pressão tanto no software do Ethereum quanto na matemática por trás de sua criptografia. Ao contrário de um ataque quântico, um algoritmo melhor não precisaria de novos tipos de hardware.
+
+**Nenhuma técnica de IA conhecida publicamente pode quebrar as assinaturas do Ethereum hoje.** Mas a Fundação Ethereum agora trata a IA como a mais urgente das duas ameaças, e em dezembro de 2026 tornou a segurança pós-quântica e de IA a principal prioridade para toda a sua equipe. A resposta é o fortalecimento: uma mudança para uma criptografia conservadora baseada em hash, verificação formal de componentes principais e muitas equipes de clientes independentes, para que um bug em um não derrube a rede.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Mais sobre resiliência à IA</ButtonLink>
 
 ## Protocolo mais simples e eficiente {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ Em meados de 2026:
 
 - **Construção de blocos e resistência à censura**: O ePBS e as listas de acesso no nível do bloco estão sendo executados nas devnets da Glamsterdam. O FOCIL está planejado para a Hegotá, prevista para 2027.
 - **Finalidade**: O Minimmit e o trabalho mais amplo de consenso do Lean Ethereum permanecem em pesquisa ativa, sem atribuição de bifurcação ainda.
-- **Resistência quântica**: O trabalho em assinaturas de validador pós-quânticas e provas de consenso continua. Veja o [roteiro pós-quântico](/roadmap/security/quantum-resistance/#migration-milestones) para a meta mais recente.
+- **Resistência quântica**: O trabalho em assinaturas de validador pós-quânticas e provas de consenso continua. Veja [quando as mudanças pós-quânticas devem chegar](/roadmap/security/quantum-resistance/#timeline).
 - **Simplificação**: Pectra e Fusaka foram lançadas; Glamsterdam e Hegotá trazem a próxima rodada de limpezas.
 
 Nenhuma parte deste trabalho está concluída, e todos os cronogramas são estimativas que podem mudar.

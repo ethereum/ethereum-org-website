@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-10T11:41:47.644Z",
-  "rootHash": "fc116525ded9",
+  "generatedAt": "2026-12-11T02:08:21.999Z",
+  "rootHash": "81c0bd905577",
   "tree": {
-    "contentHash": "9e9e0b7e8d1c",
-    "anchorHash": "41577276f7f7",
+    "contentHash": "f61e04e72d81",
+    "anchorHash": "fcc9249effd3",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -89,6 +89,10 @@
       },
       "ai-agents": {
         "contentHash": "3d9e43485a12",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "ai-resilience": {
+        "contentHash": "2b1d135cd877",
         "anchorHash": "e3b0c44298fc"
       },
       "apps": {
@@ -1595,6 +1599,10 @@
         "contentHash": "2ebcf10050c2",
         "anchorHash": "e3b0c44298fc"
       },
+      "nav-roadmap-ai-resilience": {
+        "contentHash": "2b1d135cd877",
+        "anchorHash": "e3b0c44298fc"
+      },
       "nav-roadmap-danksharding": {
         "contentHash": "d5c7c6294c3d",
         "anchorHash": "e3b0c44298fc"
@@ -2316,6 +2324,7 @@
       "adding-videos",
       "adding-wallets",
       "ai-agents",
+      "ai-resilience",
       "apps",
       "aria-toggle-menu-button",
       "aria-toggle-search-button",
@@ -2659,6 +2668,7 @@
       "nav-primary",
       "nav-reports-label",
       "nav-roadmap-account-abstraction",
+      "nav-roadmap-ai-resilience",
       "nav-roadmap-danksharding",
       "nav-roadmap-description",
       "nav-roadmap-home",
@@ -2834,5 +2844,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+  "sourceCommitSha": "c71970da08a3e431b776a70d73ebe04d3468074b"
 }

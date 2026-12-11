@@ -1,189 +1,117 @@
 ---
-title: "以太坊上的後量子密碼學"
-description: "以太坊如何為後量子時代做準備、哪些部分容易受到攻擊，以及正在建立哪些保護措施。"
+title: "為以太坊應對量子電腦做好準備"
+description: "量子電腦對以太坊意味著什麼、以太坊如何透過後量子安全措施進行準備、這些變更何時會發生，以及您是否需要採取任何行動。"
 lang: zh-tw
 image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
 template: roadmap
-summaryPoints:
-  - 量子電腦最終將威脅以太坊目前使用的密碼學
-  - 以太坊基金會的目標是幫助以太坊在 2027 年底前達到後量子安全。這是一個目標，而非確認的升級日期
-  - 您的資金目前是安全的，錢包軟體將引導您完成未來的遷移
 ---
 
-量子電腦最終將能夠破解保護以太坊及當今大多數其他數位系統的密碼學方法。本頁面將解釋這意味著什麼、網路如何主動開發改進措施以減輕此風險，以及您需要了解的內容。
+<Alert variant="update">
+<AlertContent>
+<AlertTitle size="lg">您的 ETH 目前很安全。大多數持有者暫時不需要採取任何行動。</AlertTitle>
+<AlertDescription>
 
-## 為什麼後量子密碼學很重要 {#why-post-quantum-matters}
+目前沒有任何公開展示的量子電腦能夠破解以太坊的密碼學。未來更強大的機器可能有一天會破解其中一部分，因此以太坊正在提前做好充分準備。
 
-以太坊依賴多種形式的[密碼學](/glossary/#cryptography)來保持網路安全並保護使用者資金。最重要的包括：
+截至 2026 年 12 月，[以太坊後量子路線圖的目標](https://pq.ethereum.org/roadmap/)是在 2027 年上半年於主網實現抗量子交易。這是一個目標，而非固定日期。錢包、應用程式和使用者將在此之後轉移到新方法。
 
-- **橢圓曲線數位簽章演算法 (ECDSA)**：用於簽署交易的密碼學。您的以太坊帳戶安全取決於此。
-- **BLS 簽章**：由[驗證者](/glossary/#validator)用於對網路狀態達成[共識](/glossary/#consensus)。
-- **KZG 多項式承諾**：用於以太坊擴容路線圖中的[資料可用性](/glossary/#data-availability)。
-- **零知識證明 (ZK-proof) 系統**：由匯總 (rollups) 和其他應用程式用於驗證鏈下計算。
+</AlertDescription>
+</AlertContent>
+</Alert>
 
-所有這些都依賴於數學結構（例如阿貝爾群），這些結構對傳統電腦來說很難破解，但量子電腦可以使用[秀爾演算法 (Shor's algorithm)](https://en.wikipedia.org/wiki/Shor%27s_algorithm)高效地解決。
+## 為什麼抗量子性很重要？ {#why-quantum-resistance-matters}
 
-### 量子電腦何時會威脅以太坊？ {#when-will-quantum-computers-threaten-ethereum}
+以太坊使用密碼學來證明資產的歸屬。當您發送交易時，您的錢包會使用私密金鑰對其進行簽章。任何人都可以驗證該簽章，但只有金鑰的擁有者才能建立它。[驗證者](/glossary/#validator)（保護以太坊的電腦）也以相同的方式對新區塊的投票進行簽章。
 
-2026 年 3 月，Google Quantum AI 發布的研究估計，破解 256 位元橢圓曲線密碼學（以太坊用於帳戶簽章的類型）大約需要 1,200 個邏輯量子位元。之前的估計數字要高得多。Google 已將 2029 年設定為將其自身系統遷移至後量子密碼學的內部期限。
+足夠強大的量子電腦可以從公開資訊中推算出私密金鑰並偽造這些簽章。現今的量子電腦規模太小且錯誤率過高，無法做到這一點。沒有人知道何時會出現具備此能力的機器，但[破解現今簽章所需機器的研究估計值](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/)正不斷縮小。
 
-目前的量子硬體遠未達到這種規模，僅能以數千個含雜訊的物理量子位元運行。邏輯量子位元（用於糾正錯誤並執行可靠計算）每個都需要許多物理量子位元。**目前的硬體與破解以太坊密碼學所需的硬體之間仍存在巨大差距，但縮小的速度比許多人預期的要快。**值得注意的是，美國國家標準暨技術研究院 (NIST) 預計在 2030 年棄用 ECDSA，並在 2035 年禁用它。
+及早升級就像在有人拿到合適的鑰匙之前更換門鎖。這讓以太坊有時間仔細設計、測試並推出新的安全方法，而不是在壓力下倉促進行變更。
 
-這不是迫在眉睫的威脅。但密碼學的過渡需要數年時間，而以太坊的安全模型旨在持續數個世紀。以太坊的應對措施是**精簡以太坊 (Lean Ethereum)** 路線圖，這是一項經過深思熟慮的多年任務，旨在圍繞能夠抵禦任何密碼學威脅的原語來重建以太坊。
+## 以太坊如何準備？ {#the-plan}
 
-## 容易受到量子攻擊的四個領域 {#four-vulnerable-areas}
+以太坊計畫使用基於雜湊函數的方法來替換面臨風險的部分。這是以太坊已經在使用的一種密碼學，且目前已知量子電腦無法破解。這項工作涵蓋三個領域。
 
-2026 年 2 月，Vitalik Buterin [發布了一份路線圖](https://x.com/VitalikButerin/status/2027075026378543132)，指出了以太坊密碼學中需要進行後量子升級的四個不同領域。每個領域都有不同的挑戰和不同的解決路徑。
+### 保護帳戶 {#protecting-accounts}
 
-### 1. 共識層 BLS 簽章 {#consensus-bls}
+一項計畫中的升級將允許錢包新增新型簽章，包括抗量子簽章。其目標是讓您保留現有帳戶並切換其保護方式，而不是將每個代幣轉移到新地址。某些應用程式（例如 DeFi 協議和橋接器）可能也需要進行自身的安全更新。
 
-**它的作用**：以太坊的[權益證明 (PoS)](/glossary/#pos)協定使用 BLS 簽章來聚合來自數十萬個驗證者的投票。BLS 允許將許多簽章組合成一個，從而保持網路的高效。
+### 保護網路 {#protecting-the-network}
 
-**為什麼它很脆弱**：BLS 簽章依賴於橢圓曲線配對，而量子電腦可以破解它。
+驗證者將轉向使用抗量子簽章。這些簽章比現今的簽章大得多，而且驗證者需要不斷對投票進行簽章。為了保持網路順暢運行，研究人員正在開發一種方法，將許多簽章組合成一個任何人都可以驗證的小型證明。
 
-**解決方法**：精簡共識 (Lean Consensus) 路線圖包括開發兩個互補的工具：
-- **leanXMSS**：以太坊將用 leanXMSS（一種為驗證者設計的基於雜湊的簽章方案）取代 BLS 簽章。基於雜湊的簽章被認為是量子安全的，因為它們僅依賴於雜湊函數的安全性，量子電腦會削弱但不會破解雜湊函數。
-- **leanVM**：一個用於基於 SNARK 的簽章聚合的極簡 zkVM（零知識虛擬機）。因為基於雜湊的簽章要大得多（大約 3,000 位元組，而 BLS 為 96 位元組），切換到 leanXMSS 將在每個時槽產生多得多的資料。為了解決這個問題，leanVM 充當聚合引擎，將資料壓縮 250 倍。這保留了將許多簽章組合成一個的效率優勢，即使在切換到量子安全方案之後也是如此。
+### 保護擴容網路 {#protecting-scaling-networks}
 
-<ExpandableCard title="為什麼以太坊不能直接用量子安全方案取代 BLS？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked why cant ethereum just replace BLS?">
+[第二層](/layer-2/) 網路會將資料發佈到以太坊，以便任何人都可以進行驗證。以太坊用來驗證該資料的方法可能會被量子電腦破解，因此將會被替換。每個第二層網路也需要升級其自身系統，例如橋接器和管理員金鑰。
 
-使 BLS 高效的聚合特性（將數十萬個簽章組合成一個）並沒有明顯的量子安全等效方案。後量子簽章也比 BLS 簽章大得多。簡單地將一個替換為另一個會使以太坊的共識層變得明顯更慢且更昂貴。這就是為什麼團隊正在構建 leanVM，這是一個使用零知識證明來高效聚合量子安全簽章的工具。
+## 這些變更何時會發生？ {#timeline}
 
-</ExpandableCard>
+這些變更將透過幾次網路升級逐步到來。計畫中的升級在正式上線前仍可能發生變化。
 
-### 2. 資料可用性：KZG 承諾 {#data-availability-kzg}
+截至 2026 年 12 月，[以太坊後量子路線圖](https://pq.ethereum.org/roadmap/)列出了以下步驟：
 
-**它的作用**：KZG 多項式承諾確保資料（特別是來自匯總的[資料塊](/glossary/#proto-danksharding)資料）在網路上可用，而不需要每個節點下載所有資料。
+- **現在**：研究人員和幾個獨立團隊正在測試網路上建立並測試新方法。
+- **2027 年 1 月**：計畫對此時間表進行審查。
+- **2027 年第一季（計畫中）**：第一步是讓錢包採用新的簽章類型，預計在 [Hegotá 網路升級](/roadmap/hegota/)中進行。
+- **2027 年上半年（目標）**：在主網上實現抗量子交易，並準備隨後進行驗證者升級。
+- **在此之後**：錢包、應用程式和使用者轉移到新方法。這需要時間，且沒有固定日期。
 
-**為什麼它很脆弱**：KZG 承諾依賴於橢圓曲線配對，這正是量子電腦可以攻擊的數學結構。
-
-**目前的緩解措施**：KZG 承諾使用「可信設置」，其中許多參與者貢獻了隨機性。只要至少有一位參與者是誠實的並丟棄了他們的秘密，該設置就是安全的，即使面對試圖在事後對其進行逆向工程的量子電腦也是如此。
-
-**長期解決方案**：用量子安全的承諾方案取代 KZG。兩個主要的候選方案是：
-- **基於 STARK 的承諾**：依賴於雜湊函數而不是橢圓曲線。已在一些 ZK 匯總 (ZK-rollups) 中使用。
-- **基於晶格的承諾**：依賴於晶格問題的難度，這被認為是抗量子的。
-
-這兩種方法仍在針對以太坊規模的效率和實用性進行研究。
-
-### 3. 帳戶簽章：ECDSA {#eoa-signatures}
-
-**它的作用**：每個標準的以太坊帳戶（外部擁有帳戶，或 [EOA](/glossary/#eoa)）都使用 secp256k1 曲線上的 ECDSA 來簽署交易。這就是保護您資金的機制。
-
-**為什麼它很脆弱**：對於任何發送過交易的帳戶，其公鑰都會暴露在鏈上。量子電腦可以從這些暴露的公鑰資料中推導出私鑰。
-
-**重要的細微差別**：只接收過以太幣而從未發送過交易的帳戶尚未暴露其公鑰。只有地址（公鑰的雜湊）是可見的，這提供了一些額外的保護。
-
-**解決方法**：以太坊不打算進行單一的協定範圍遷移，而是計畫使用[帳戶抽象化](/roadmap/account-abstraction/)（特別是計畫包含在 Hegotá 升級中的 EIP-8141，目標為 2027 年）來賦予使用者**簽章敏捷性**。個別帳戶可以切換到後量子簽章方案，而無需等待整個協定改變。
-
-這是一種務實的方法。希望儘早獲得後量子保護的使用者和錢包可以自願採用它，而更廣泛的遷移則會隨著時間的推移而發生。
-
-### 4. 應用層零知識證明 (ZK-proofs) {#zk-proofs}
-
-**它的作用**：L2 匯總使用證明系統來驗證計算而無需重新執行，並且在應用程式實作零知識屬性時，可用於證明陳述而無需揭露背後的私密輸入。
-
-**為什麼它很脆弱**：許多流行的 ZK 證明系統（使用橢圓曲線配對的 SNARK）依賴於容易受到量子攻擊的假設。
-
-**解決方法**：STARK 依賴雜湊函數而非橢圓曲線，已經具備抗量子特性，並已被多個匯總採用。生態系統自然採用基於 STARK 的系統，已經在應用層提供了後量子安全性。
-
-## NIST 標準 {#nist-standards}
-
-2024 年 8 月，美國國家標準暨技術研究院 (NIST) [已定案了三項後量子密碼學標準](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)。這些標準很重要，因為它們為包括以太坊在內的整個科技產業提供了一套共享的、經過審查的演算法基礎，而不是讓每個專案都發明自己的演算法。
-
-| 標準 | 名稱 | 類型 | 使用案例 |
-|----------|------|------|----------|
-| FIPS 203 | ML-KEM | 基於晶格 | 金鑰封裝（金鑰交換） |
-| FIPS 204 | ML-DSA (Dilithium) | 基於晶格 | 數位簽章 |
-| FIPS 205 | SLH-DSA (SPHINCS+) | 基於雜湊 | 數位簽章 |
-
-這些標準為更廣泛產業的後量子過渡提供了基礎。以太坊的工作建立在這些標準之上並對其進行了擴展，特別關注去中心化網路中效率和聚合至關重要的獨特挑戰。
-
-## 以太坊基金會的方法 {#ef-approach}
-
-以太坊基金會於 2026 年 1 月成立了專門的後量子安全團隊，由 Thomas Coratger 領導。該團隊的工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公開追蹤。
-
-### 目前活動（截至 2026 年 4 月） {#current-activity}
-
-- **每週互操作性開發者網路 (devnets)**：超過 10 個客戶端團隊參與定期的後量子互操作性測試，包括萊特豪斯 (Lighthouse)、Grandine、Zeam、Ream Labs 和 PierTwo。
-- **波塞冬獎 (Poseidon Prize)**：一項 100 萬美元的研究獎金，旨在改進基於雜湊的密碼學原語。
-- **開源實作**：leanXMSS、leanVM、leanSpec (Python)、leanSig (Rust) 和 leanMultisig 均可在 [leanEthereum GitHub 組織](https://github.com/leanEthereum)下取得。
-- **第二屆年度後量子研究靜修會 (PQ Research Retreat)**：計劃於 2026 年 10 月 9 日至 10 月 12 日在英國劍橋舉行。
-- **與 NIST 保持一致**：以太坊的工作建立在 NIST 於 2024 年 8 月已定案的後量子密碼學標準（如 ML-KEM、ML-DSA 和 SLH-DSA）之上。
-
-### 遷移里程碑 {#migration-milestones}
-
-[以太坊 L1 路線圖草案](https://strawmap.org/)勾勒了以太坊如何在幾次升級中引入後量子密碼學。以下里程碑說明了一種可能的順序。其內容和順序可能會改變，且該表並非確認的分叉時間表。
-
-| 說明性里程碑 | 提案工作 |
-|-----------|--------------------|
-| I* | 後量子 (PQ) 金鑰註冊表。驗證者可以在現有 BLS 金鑰旁邊註冊後量子公鑰。 |
-| J* | 後量子簽章驗證預編譯。智能合約和錢包可以原生驗證後量子簽章。 |
-| L* | 透過 leanVM 進行後量子證明和即時共識層證明。驗證者開始使用後量子簽章達成共識。 |
-| M* | 完整的後量子簽章聚合和後量子安全的資料塊承諾。 |
-
-**目標**：2026 年 12 月 2 日，以太坊基金會[表示其目標是幫助以太坊在 2027 年底前達到後量子安全](https://x.com/ethereumfndn/status/2128199550837948711)，且不損害網路現有的安全性、活躍度或去中心化。該目標並未設定 Hegotá、I* 或錢包和應用程式完成遷移的日期。
+這些升級目前都還沒有確認的日期。請查看路線圖以獲取最新資訊。
 
 ## 使用者需要做什麼？ {#what-users-need-to-do}
 
-**現在：什麼都不用做。** 您的資金是安全的。當今沒有任何量子電腦可以威脅以太坊的密碼學。
+**大多數持有者目前不需要採取任何行動。** 請像往常一樣繼續使用您的錢包。當新方法準備就緒時，預計錢包供應商會說明如何進行切換。
 
-**未來**：計畫在 Hegotá 升級中包含的 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 將幫助錢包採用量子安全的簽章。單靠這次升級並不會讓帳戶變得量子安全，也不會設定錢包遷移的日期。當您的錢包支援此變更時，請遵循其遷移指南。
+如果您持有大量 ETH，或為他人保管金鑰，請在更改設定前查看下方的最新指南。請對任何聲稱現在就能讓您的帳戶具備量子安全性的產品保持警惕。
 
-如果您的帳戶從未發送過交易（這意味著您的公鑰尚未暴露在鏈上），它將擁有一層額外的保護。但所有帳戶最終都應該遷移。
+<strong>絕對不要將您的助記詞分享</strong>給任何聲稱能讓您的錢包具備量子安全性的人。那是詐騙。請忽略任何要求您「遷移」或「註冊」錢包金鑰，或要求您將 ETH 發送到某處進行升級的人。
 
-如何處理休眠錢包（其擁有者可能不知道需要遷移的帳戶）是一個開放的治理話題。以太坊社群尚未對此達成共識。
+<Card size="lg" title="關注以太坊的後量子工作" description="pq.ethereum.org 追蹤計畫、進度和研究，並為持有者、開發者、質押者和基礎設施團隊提供指南。" ctaLabel="了解這對您意味著什麼" href="https://pq.ethereum.org/for-you/" />
+
+## 常見誤解 {#misconceptions}
+
+- **「量子電腦已經可以竊取加密貨幣。」** 目前沒有任何公開展示的量子電腦能夠破解保護以太坊帳戶的簽章。
+- **「量子電腦將摧毀整個以太坊。」** 只有部分密碼學面臨風險。以太坊新方法所使用的雜湊函數目前已知無法被量子電腦破解。
+- **「以太坊將在 2027 年上半年完全具備抗量子性。」** 這是目前網路升級的目標，而非固定日期。錢包、應用程式和使用者將在此之後進行切換。
+- **「我需要購買量子安全的錢包或代幣。」** 您不需要購買任何東西。請對任何推銷此類產品的人保持警惕。
+- **「我必須將所有代幣轉移到新地址。」** 計畫是讓您保留現有帳戶並更改其保護方式。
 
 ## 常見問題 {#faq}
 
-<ExpandableCard title="量子電腦現在能竊取我的 ETH 嗎？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="不活躍的錢包會發生什麼事？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
 
-**不。** 當今沒有任何量子電腦可以破解以太坊的密碼學。目前的量子硬體遠未達到所需的規模。本頁面描述的工作是為未來做準備，而不是對活躍威脅的反應。
-
-</ExpandableCard>
-
-<ExpandableCard title="量子電腦何時會成為威脅？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked when could quantum computers become a threat?">
-
-估計各不相同。Google 2026 年 3 月的研究表明，破解 256 位元橢圓曲線密碼學所需的硬體最早可能在本十年末左右出現，但仍存在重大的工程挑戰。大多數研究人員認為，現實的威脅至少還有幾年的時間。誠實的答案是沒有人知道確切的時間表，這正是為什麼現在做準備很重要的原因。
+這仍然是一個懸而未決的問題。有些帳戶已經多年未使用。其擁有者可能不知道他們需要切換，或者可能已經失去存取權限。以太坊社群尚未就如何處理這些帳戶達成共識。如果您有一個仍受您控制的不活躍帳戶，一旦新方法可用，您將能夠對其進行切換。
 
 </ExpandableCard>
 
-<ExpandableCard title="我需要做些什麼來保護我的錢包嗎？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked will I need to do anything?">
+<ExpandableCard title="某些帳戶是否比其他帳戶面臨更大的風險？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-最終是的。一旦以太坊上提供了後量子簽章方案，使用者將需要遷移他們的帳戶。錢包軟體可能會為您處理此過渡。目前，您不需要做任何事情。當需要採取行動時，以太坊社群和錢包開發者將提供明確的指導和工具。
-
-</ExpandableCard>
-
-<ExpandableCard title="那我的代幣、NFT 和 DeFi 部位呢？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about tokens NFTs DeFi?">
-
-以太坊上的資產由帳戶簽章控制。一旦您的帳戶遷移到量子安全簽章方案，該帳戶中的所有內容都會受到保護。您不需要單獨遷移每項資產。持有資金的智能合約（如去中心化金融 (DeFi) 協定）可能需要根據其內部使用的密碼學原語進行自身的升級。
+是的，稍微大一點。當帳戶發送第一筆交易時，其公鑰就會在鏈上可見。未來的量子電腦將需要該公鑰來攻擊該帳戶。只接收過資金，且從未在鏈上發佈過簽章（例如代幣許可）的帳戶，只會顯示其地址，這提供了一些額外的保護。一旦新方法可用，所有帳戶仍應切換到新方法。
 
 </ExpandableCard>
 
-<ExpandableCard title="在這方面，以太坊落後於其他區塊鏈嗎？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked is Ethereum behind?">
+<ExpandableCard title="我如何知道何時該切換？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
 
-不是。以太坊擁有所有區塊鏈中最結構化的後量子計劃之一：專門的團隊、受資助的研究、每週的開發者網路以及已發布的遷移路線圖，將量子計算視為一等設計約束。目前還沒有任何區塊鏈完成全面的後量子過渡。根據以太坊基金會的估計，以太坊易受量子攻擊的休眠資金風險約為 0.1%，遠低於其他主要區塊鏈網路。
+一旦新方法可用，預計您的錢包供應商會通知您。您也可以[在 pq.ethereum.org 上關注進度和最新指南](https://pq.ethereum.org/for-you/)。請對敦促您迅速採取行動的意外訊息保持警惕。
 
 </ExpandableCard>
 
-<ExpandableCard title="什麼是「現在收集，日後解密」？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what is harvest now decrypt later?">
+<ExpandableCard title="EIP-7702 會讓我的帳戶具備量子安全性嗎？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked does EIP-7702 make my account quantum-safe?">
 
-「現在收集，以後解密 (Harvest now, decrypt later)」是一種攻擊方式，即有人現在記錄加密資料或暴露的公鑰，然後在未來存在足夠強大的量子電腦時破解加密。對於以太坊來說，這與公鑰已經暴露在鏈上的帳戶（任何發送過交易的帳戶）最為相關。這也是為什麼社群將後量子遷移視為具有時間敏感性的原因之一，即使量子威脅尚未迫在眉睫。
+單靠它本身是不行的。EIP-7702 委託會將智能合約程式碼新增到您的帳戶中，但您的原始金鑰仍然控制著它。量子安全的帳戶需要新的簽章類型以及停用舊金鑰的方法。
+
+</ExpandableCard>
+
+<ExpandableCard title="DeFi 應用程式、橋接器或第二層網路中的資金怎麼辦？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+
+切換您的帳戶可以保護該帳戶所控制的資產。應用程式、橋接器和第二層網路有其自身的安全性，並將分別進行更新。請關注每個專案自身關於其計畫的公告。
 
 </ExpandableCard>
 
 ## 進一步閱讀 {#further-reading}
 
-- [pq.ethereum.org](https://pq.ethereum.org) - _以太坊基金會_
-- [後量子密碼學專案](https://pse.dev/projects/post-quantum-cryptography) - _以太坊隱私守護者 (PSE)_
-- [NIST 後量子密碼學標準](https://csrc.nist.gov/projects/post-quantum-cryptography) - _NIST_
-- [透過負責任地揭露量子漏洞來保護加密貨幣](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_
-- [量子前沿可能比看起來更近](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) - _Google_
-- [KZG 與可信設置](/roadmap/danksharding/#what-is-kzg)
-- [劍橋精簡週 (2025) leanVM + PQ 工作坊資源](https://github.com/leanEthereum/pm/blob/main/workshops-and-interops/2025/lean-week-cambridge/index.md) - _精簡以太坊 (Lean Ethereum)_
-- [後量子交易簽章 ACD 分組會議](https://youtube.com/playlist?list=PLJqWcTqh_zKEOum3uR0odkH59fmGUYuZB) - _以太坊基金會_
-- [後量子互操作性 ACD 分組會議](https://youtube.com/playlist?list=PLJqWcTqh_zKF_Q9HNXBLW_AtktsjToTIu) - _以太坊基金會_
-- [精簡以太坊與後量子安全 YouTube 播放清單](https://youtube.com/playlist?list=PLJqWcTqh_zKGGuO_q1dgYLsfUoX1sNhWM) - _以太坊基金會_
-- [後量子抗性小組訪談](https://youtu.be/5DRDjeMmOPw) - _Bankless Podcast_
-- [以太坊上的帳戶抽象化](/roadmap/account-abstraction/)
-- [strawmap.org](https://strawmap.org/) - _以太坊基金會架構 (EF Architecture)_
-- [疊加態：量子計算產業分析](https://www.superpositioned.co/) - _Saneel Sreeni_
+- [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_：關於以太坊後量子工作的計畫、進度和研究
+- [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_：每項計畫升級和提案的即時狀態
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_：為什麼現在要進行這項工作
+- [為以太坊應對進階 AI 做好準備](/roadmap/security/ai-resilience/)：以太坊如何強化其軟體和密碼學以應對 AI 的進步
+- [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_：破解現今簽章所需量子電腦的估計值

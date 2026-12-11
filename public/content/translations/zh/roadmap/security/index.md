@@ -1,14 +1,14 @@
 ---
 title: "更安全的以太坊"
-description: "以太坊路线图在今天强化了区块生产和抗审查性，同时为协议进入量子时代和未来数十年的可靠运行做好准备。"
+description: "以太坊的路线图在今天强化了区块生产和抗审查性，同时为协议应对量子计算机、人工智能的进步以及未来几十年的可靠运行做好准备。"
 lang: zh
 image: /images/roadmap/roadmap-security.png
 alt: "以太坊路线图"
 template: roadmap
 summaryPoints:
   - 诸如协议内提议者-构建者分离和包含列表等近期强化升级正在积极开发中
-  - 后量子时代的准备工作正在进行中，远早于任何可信的量子威胁出现
-  - 协议简化消除了复杂性，并缩小了以太坊的攻击面
+  - 研究人员正在为以太坊的密码学和软件应对量子计算机和人工智能的进步做准备
+  - 协议简化消除了复杂性并缩小了以太坊的攻击面
 ---
 
 以太坊已经是一个非常安全、去中心化的[智能合约](/glossary/#smart-contract)平台。路线图旨在通过**在今天强化网络，同时为可能在数年后才会出现的威胁做好准备**，使其在未来几十年内保持这种状态。近期升级在 [forkcast.org](https://forkcast.org) 上进行跟踪，而更长远的路线图草案则发布在 [strawmap.org](https://strawmap.org) 上。
@@ -53,23 +53,31 @@ FOCIL 是 Hegotá 升级的共识层重头戏，该升级紧随格拉姆斯特�
 
 以太坊使用[密码学](/glossary/#cryptography)来保持网络安全并保护用户资金。最终，其中一些密码学方法将**容易受到量子计算机的攻击**，量子计算机解决特定数学问题的速度比经典机器快呈指数级。
 
-<strong>如今没有任何量子计算机能够破解以太坊的密码学。</strong>所需的硬件尚未大规模存在。但最近的研究表明，这一差距缩小的速度比之前预期的要快。2026 年 3 月，Google Quantum AI 发表了一篇论文，估计破解 256 位椭圆曲线密码学（以太坊用于账户签名的类型）可能需要大约 1,200 个逻辑量子比特，比早期的估计少了约 20 倍。
+**今天没有任何量子计算机能够破解以太坊的密码学。** 所需的硬件尚未大规模存在。但最近的研究表明，这一差距缩小的速度比之前预期的要快。2026 年 3 月，Google Quantum AI 发表了一篇论文，估计破解 256 位椭圆曲线密码学（以太坊用于账户签名的类型）可能需要大约 1,200 个逻辑量子比特，比早期的估计少约 20 倍。
 
 密码学过渡需要数年时间来安全地规划和执行，因此准备工作现在正在进行中，远在硬件出现之前。已确定有四个领域需要进行后量子升级：验证者共识签名 (BLS)、用于数据可用性的承诺方案 (KZG)、账户签名 (ECDSA) 以及[汇总](/glossary/#rollups)使用的零知识证明 (ZK-proof) 系统。
 
-以太坊基金会于 2026 年 1 月成立了一个专门的**后量子安全团队**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公开跟踪。活跃的工作包括基于哈希的验证者签名 (leanXMSS) 搭配一个最小化的 zkVM (leanVM)，以高效地聚合较大的量子安全签名，以及与 10 多个客户端团队每周进行的互操作性开发网测试。
+以太坊基金会于 2026 年 1 月成立了一个专门的**后量子安全团队 (Post-Quantum Security team)**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公开跟踪。活跃的工作包括基于哈希的验证者签名 (leanXMSS) 搭配一个最小化的 zkVM (leanVM)，以高效地聚合更大的量子安全签名，以及与 10 多个客户端团队进行的每周互操作开发网 (interop devnets)。
 
 [框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[计划包含在 Hegotá 升级中](https://eips.ethereum.org/EIPS/eip-8081)。它们将允许账户通过原生的[账户抽象](/roadmap/account-abstraction/)选择如何验证交易，从而为钱包采用量子安全签名提供途径。这只是一个步骤，而不是全网范围的迁移。
 
-2026 年 12 月 2 日，以太坊基金会[设定了其目标](https://x.com/ethereumfndn/status/2128199550837948711)，即帮助以太坊在 2027 年底前实现后量子安全。这是一个目标，而不是确认的升级日期。
+截至 2026 年 12 月，[以太坊后量子路线图中的目标](https://pq.ethereum.org/roadmap/) 是在 2027 年上半年在主网上实现抗量子交易，验证者端也准备好随后跟进。这是一个目标，而不是确认的升级日期，计划于 2027 年 1 月进行时间表审查。
 
-<ExpandableCard title="量子计算机今天能窃取我的 ETH 吗？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="今天量子计算机能偷走我的 ETH 吗？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-不能。如今没有任何量子计算机能够破解以太坊的密码学。本页描述的工作是为几年后才会出现的威胁所做的早期准备。当后量子钱包可用时，钱包软件将引导你完成迁移。目前，你不需要做任何事情。
+不能。今天没有任何量子计算机能够破解以太坊的密码学。本页描述的工作是对距离我们还有数年之久的威胁的早期准备。当后量子钱包可用时，钱包软件将引导你完成迁移。目前，大多数持有者不需要做任何事情。如果你持有大量 ETH 或为他人持有密钥，请[查看最新的后量子指南以了解现在该怎么做](https://pq.ethereum.org/for-you/)。
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">更多关于抗量子性的信息</ButtonLink>
+
+## AI 弹性 {#ai-resilience}
+
+现在，AI 模型在生产软件中发现错误的速度比人们审查它们的速度还要快，并且它们开始改进已有数十年历史的算法。这给以太坊的软件及其密码学背后的数学原理都带来了压力。与量子攻击不同，更好的算法不需要任何新型硬件。
+
+**今天没有任何公开已知的 AI 技术能够破解以太坊的签名。** 但以太坊基金会现在将 AI 视为这两个威胁中更紧迫的一个，并在 2026 年 12 月将后量子和 AI 安全作为其全体员工的首要任务。应对措施是强化：转向保守的、基于哈希的密码学，对核心组件进行形式化验证，以及组建许多独立的客户端团队，以便一个客户端中的错误不会导致整个网络瘫痪。
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">更多关于 AI 弹性的信息</ButtonLink>
 
 ## 更简单、更高效的协议 {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ FOCIL 是 Hegotá 升级的共识层重头戏，该升级紧随格拉姆斯特�
 
 - **区块构建与抗审查性**：ePBS 和区块级访问列表正在格拉姆斯特丹开发网上运行。FOCIL 计划用于 Hegotá，目标定于 2027 年。
 - **最终性**：Minimmit 和更广泛的精简以太坊 (Lean Ethereum) 共识工作仍在积极研究中，尚未分配到任何分叉。
-- **抗量子性**：关于后量子验证者签名和共识证明的工作仍在继续。有关最新目标，请参阅[后量子路线图](/roadmap/security/quantum-resistance/#migration-milestones)。
+- **抗量子性**：关于后量子验证者签名和共识证明的工作仍在继续。请参阅[预计后量子变更何时到来](/roadmap/security/quantum-resistance/#timeline)。
 - **简化**：佩克特拉和弗萨卡已发布；格拉姆斯特丹和 Hegotá 将进行下一轮清理。
 
 这项工作的任何部分都尚未完成，所有时间表都是可能会发生变化的估计值。
