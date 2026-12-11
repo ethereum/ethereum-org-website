@@ -87,7 +87,7 @@ const WalletDetailModal = ({
             <DetailRow label={labels.networkSupport}>
               <ChainImages
                 chains={chains}
-                className="flex-wrap justify-end gap-1"
+                className="flex-wrap gap-1 sm:justify-end"
                 nested
               />
             </DetailRow>
@@ -148,7 +148,7 @@ const WalletDetailModal = ({
 
           <LinkWithArrow
             href={`/wallets/find-wallet/${wallet.slug}/`}
-            className="mt-1 self-end text-sm"
+            className="mt-1 text-sm sm:self-end"
           >
             {labels.fullDetails}
           </LinkWithArrow>

@@ -101,7 +101,7 @@ const NetworkDetailModal = ({
         {fullDetailsHref && (
           <LinkWithArrow
             href={fullDetailsHref}
-            className="mt-1 self-end text-sm"
+            className="mt-1 text-sm sm:self-end"
           >
             {labels.fullDetails}
           </LinkWithArrow>
