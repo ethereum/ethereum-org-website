@@ -6,7 +6,7 @@ image: /images/roadmap/roadmap-security.png
 alt: Roteiro do Ethereum
 template: roadmap
 summaryPoints:
-  - Atualizações de fortalecimento de curto prazo, como a separação propositor-construtor consagrada e listas de inclusão, estão em desenvolvimento ativo
+  - Atualizações de fortalecimento a curto prazo, como a separação propositor-construtor (PBS) consagrada e listas de inclusão, estão em desenvolvimento ativo
   - Pesquisadores estão preparando a criptografia e o software do Ethereum para computadores quânticos e avanços em IA
   - A simplificação do protocolo remove a complexidade e reduz a superfície de ataque do Ethereum
 ---
@@ -69,7 +69,7 @@ Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. 
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre resistência quântica</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre a resistência quântica</ButtonLink>
 
 ## Resiliência à IA {#ai-resilience}
 

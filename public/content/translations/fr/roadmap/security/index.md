@@ -6,7 +6,7 @@ image: /images/roadmap/roadmap-security.png
 alt: "Feuille de route d'Ethereum"
 template: roadmap
 summaryPoints:
-  - Des mises à jour de renforcement à court terme, comme la séparation proposant-constructeur intégrée et les listes d'inclusion, sont en développement actif
+  - Des mises à jour de renforcement à court terme, telles que la séparation proposant-constructeur (PBS) intégrée et les listes d'inclusion, sont en développement actif
   - Les chercheurs préparent la cryptographie et les logiciels d'Ethereum pour les ordinateurs quantiques et les avancées de l'IA
   - La simplification du protocole élimine la complexité et réduit la surface d'attaque d'Ethereum
 ---
@@ -65,7 +65,7 @@ En date de décembre 2026, l'[objectif de la feuille de route post-quantique d'E
 
 <ExpandableCard title="Les ordinateurs quantiques peuvent-ils voler mes ETH aujourd'hui ?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Non. Aucun ordinateur quantique actuel ne peut briser la cryptographie d'Ethereum. Les travaux décrits sur cette page sont une préparation précoce à une menace qui est encore à des années de se concrétiser. Lorsque des portefeuilles post-quantiques seront disponibles, les logiciels de portefeuille vous guideront tout au long de la migration. Pour l'instant, la plupart des détenteurs n'ont rien à faire. Si vous détenez une quantité importante d'ETH ou si vous détenez des clés pour d'autres personnes, [consultez les dernières directives post-quantiques pour savoir quoi faire maintenant](https://pq.ethereum.org/for-you/).
+Non. Aucun ordinateur quantique ne peut aujourd'hui briser la cryptographie d'Ethereum. Les travaux décrits sur cette page sont une préparation précoce à une menace qui est encore à des années de se concrétiser. Lorsque des portefeuilles post-quantiques seront disponibles, les logiciels de portefeuille vous guideront tout au long de la migration. Pour l'instant, la plupart des détenteurs n'ont rien à faire. Si vous détenez une quantité importante d'ETH ou si vous détenez des clés pour d'autres personnes, [consultez les dernières directives post-quantiques pour savoir quoi faire maintenant](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -103,7 +103,7 @@ En cours :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc fonctionnent sur les devnets de Glamsterdam. FOCIL est prévue pour Hegotá, ciblée pour 2027.
 - **Finalité** : Minimmit et les travaux plus larges sur le consensus Lean Ethereum restent en recherche active sans affectation de fork pour le moment.
-- **Résistance quantique** : Les travaux sur les signatures de validateur post-quantiques et les preuves de consensus se poursuivent. Découvrez [quand les changements post-quantiques sont censés arriver](/roadmap/security/quantum-resistance/#timeline).
+- **Résistance quantique** : Les travaux sur les signatures de validateur et les preuves de consensus post-quantiques se poursuivent. Découvrez [quand les changements post-quantiques sont censés arriver](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification** : Pectra et Fusaka ont été déployées ; Glamsterdam et Hegotá apportent la prochaine série de nettoyages.
 
 Aucune partie de ce travail n'est terminée, et tous les délais sont des estimations qui peuvent évoluer.

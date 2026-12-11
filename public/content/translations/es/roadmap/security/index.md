@@ -71,13 +71,13 @@ No. Ninguna computadora cuántica actual puede romper la criptografía de Ethere
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Más sobre la resistencia cuántica</ButtonLink>
 
-## Resiliencia a la IA {#ai-resilience}
+## Resiliencia ante la IA {#ai-resilience}
 
 Los modelos de IA ahora encuentran errores en el software de producción más rápido de lo que las personas pueden revisarlos, y están comenzando a mejorar algoritmos de décadas de antigüedad. Eso ejerce presión tanto sobre el software de Ethereum como sobre las matemáticas detrás de su criptografía. A diferencia de un ataque cuántico, un algoritmo mejor no necesitaría nuevos tipos de hardware.
 
 **Ninguna técnica de IA conocida públicamente puede romper las firmas de Ethereum hoy en día.** Pero la Fundación Ethereum ahora trata a la IA como la más urgente de las dos amenazas, y en diciembre de 2026 convirtió la seguridad poscuántica y de IA en la principal prioridad para todo su personal. La respuesta es el refuerzo: un movimiento hacia una criptografía conservadora basada en hash, la verificación formal de los componentes principales y muchos equipos de clientes independientes, para que un error en uno no haga caer la red.
 
-<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Más sobre la resiliencia a la IA</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Más sobre la resiliencia ante la IA</ButtonLink>
 
 ## Protocolo más simple y eficiente {#simpler-and-more-efficient-protocol}
 

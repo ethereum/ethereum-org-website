@@ -1,14 +1,14 @@
 ---
 title: Ethereum salama zaidi
-description: Ramani ya njia ya Ethereum inaimarisha uzalishaji wa kitalu na ukinzani wa udhibiti leo huku ikitayarisha itifaki kwa ajili ya kompyuta za kwanta, maendeleo katika AI na miongo kadhaa ya utendakazi wa kutegemewa.
+description: Ramani ya njia ya Ethereum inaimarisha uzalishaji wa kitalu na upinzani wa udhibiti leo huku ikiandaa itifaki kwa kompyuta za kwanta, maendeleo katika AI na miongo ya utendakazi wa kutegemewa.
 lang: sw
 image: /images/roadmap/roadmap-security.png
 alt: "Ramani ya njia ya Ethereum"
 template: roadmap
 summaryPoints:
-  - Maboresho ya uimarishaji ya muda mfupi kama vile utengano wa mpendekezaji na mjengaji uliowekwa rasmi na orodha za ujumuishaji yanatengenezwa kikamilifu
+  - Maboresho ya uimarishaji ya muda mfupi kama vile utengano wa mpendekezaji na mjengaji (PBS) uliowekwa rasmi na orodha za ujumuishaji yanatengenezwa kikamilifu
   - Watafiti wanatayarisha kriptografia na programu ya Ethereum kwa ajili ya kompyuta za kwanta na maendeleo katika AI
-  - Urahisishaji wa itifaki huondoa utata na kupunguza eneo la kushambuliwa la Ethereum
+  - Urahisishaji wa itifaki huondoa utata na kupunguza eneo la ushambuliaji la Ethereum
 ---
 
 Ethereum tayari ni jukwaa salama sana, lililogatuliwa la [mkataba mahiri](/glossary/#smart-contract). Ramani ya njia inalenga kuiweka hivyo kwa miongo kadhaa kwa **kuimarisha mtandao leo huku ikijiandaa kwa vitisho ambavyo vinaweza kuonekana miaka kadhaa kuanzia sasa**. Maboresho ya muda mfupi yanafuatiliwa kwenye [forkcast.org](https://forkcast.org), na rasimu ya ramani ya njia ya muda mrefu imechapishwa kwenye [strawmap.org](https://strawmap.org).
@@ -49,7 +49,7 @@ Mawazo mawili ya awali ya utafiti, view-merge na [uchaguzi wa siri wa kiongozi](
 
 <ButtonLink variant="outline" href="/staking/dvt/">Zaidi kuhusu teknolojia ya kithibitishaji kilichosambazwa</ButtonLink>
 
-## Ustahimilivu wa kwanta {#quantum-resistance}
+## Upinzani wa kwanta {#quantum-resistance}
 
 Ethereum inatumia [kriptografia](/glossary/#cryptography) kuweka mtandao salama na kulinda fedha za watumiaji. Hatimaye, baadhi ya mbinu hizi za kriptografia zitakuwa **hatarini kwa kompyuta za kwanta**, ambazo zinaweza kutatua matatizo maalum ya hisabati kwa haraka sana kuliko mashine za kawaida.
 
@@ -65,11 +65,11 @@ Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereu
 
 <ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamishaji. Kwa sasa, wamiliki wengi hawahitaji kufanya chochote. Ikiwa unamiliki kiasi kikubwa cha ETH au unashikilia funguo za wengine, [angalia mwongozo wa hivi punde wa baada ya kwanta kwa kile cha kufanya sasa](https://pq.ethereum.org/for-you/).
+Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Wakati mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamiaji. Kwa sasa, wamiliki wengi hawahitaji kufanya chochote. Ikiwa unamiliki kiasi kikubwa cha ETH au unashikilia funguo za wengine, [angalia mwongozo wa hivi punde wa baada ya kwanta kwa kile cha kufanya sasa](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Zaidi kuhusu ustahimilivu wa kwanta</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Zaidi kuhusu upinzani wa kwanta</ButtonLink>
 
 ## Ustahimilivu wa AI {#ai-resilience}
 
@@ -103,7 +103,7 @@ Kufikia katikati ya 2026:
 
 - **Ujenzi wa kitalu na upinzani wa udhibiti**: ePBS na orodha za ufikiaji za kiwango cha kitalu zinaendeshwa kwenye devnets za Glamsterdam. FOCIL imepangwa kwa Hegotá, inayolengwa kwa 2027.
 - **Ukamilifu**: Minimmit na kazi pana ya mwafaka ya Lean Ethereum zinasalia katika utafiti unaoendelea bila kupangiwa mchepuo bado.
-- **Ustahimilivu wa kwanta**: Kazi kuhusu saini za mthibitishaji wa baada ya kwanta na uthibitisho wa mwafaka inaendelea. Angalia [wakati mabadiliko ya baada ya kwanta yanatarajiwa kuwasili](/roadmap/security/quantum-resistance/#timeline).
+- **Upinzani wa kwanta**: Kazi kuhusu saini za mthibitishaji za baada ya kwanta na uthibitisho wa mwafaka inaendelea. Angalia [wakati mabadiliko ya baada ya kwanta yanatarajiwa kuwasili](/roadmap/security/quantum-resistance/#timeline).
 - **Urahisishaji**: Pectra na Fusaka zilitolewa; Glamsterdam na Hegotá zinabeba awamu inayofuata ya usafishaji.
 
 Hakuna sehemu ya kazi hii iliyokamilika, na ratiba zote ni makadirio ambayo yanaweza kubadilika.

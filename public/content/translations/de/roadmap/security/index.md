@@ -6,9 +6,9 @@ image: /images/roadmap/roadmap-security.png
 alt: "Ethereum-Roadmap"
 template: roadmap
 summaryPoints:
-  - Kurzfristige Härtungs-Upgrades wie die verankerte Proposer-Builder-Trennung und Inklusionslisten befinden sich in aktiver Entwicklung
+  - Kurzfristige Härtungs-Upgrades wie die verankerte Proposer-Builder-Trennung (PBS) und Inklusionslisten befinden sich in aktiver Entwicklung
   - Forscher bereiten die Kryptographie und Software von Ethereum auf Quantencomputer und Fortschritte in der KI vor
-  - Die Vereinfachung des Protokolls beseitigt Komplexität und verkleinert die Angriffsfläche von Ethereum
+  - Die Protokollvereinfachung beseitigt Komplexität und verkleinert die Angriffsfläche von Ethereum
 ---
 
 Ethereum ist bereits eine sehr sichere, dezentrale [Smart Contract](/glossary/#smart-contract)-Plattform. Die Roadmap zielt darauf ab, dies für Jahrzehnte so beizubehalten, indem **das Netzwerk heute gehärtet wird, während es auf Bedrohungen vorbereitet wird, die möglicherweise erst in Jahren auftreten**. Kurzfristige Upgrades werden auf [forkcast.org](https://forkcast.org) verfolgt, und der längerfristige Roadmap-Entwurf ist unter [strawmap.org](https://strawmap.org) veröffentlicht.
@@ -65,7 +65,7 @@ Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.
 
 <ExpandableCard title="Können Quantencomputer heute meine ETH stehlen?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Nein. Kein heutiger Quantencomputer kann die Kryptographie von Ethereum knacken. Die auf dieser Seite beschriebene Arbeit ist eine frühe Vorbereitung auf eine Bedrohung, die noch Jahre entfernt ist. Wenn Post-Quanten-Wallets verfügbar werden, wird die Wallet-Software Sie durch die Migration führen. Vorerst müssen die meisten Inhaber nichts tun. Wenn Sie eine beträchtliche Menge an ETH halten oder Schlüssel für andere aufbewahren, [lesen Sie die neuesten Post-Quanten-Richtlinien, um zu erfahren, was jetzt zu tun ist](https://pq.ethereum.org/for-you/).
+Nein. Kein Quantencomputer kann heute die Kryptographie von Ethereum knacken. Die auf dieser Seite beschriebene Arbeit ist eine frühe Vorbereitung auf eine Bedrohung, die noch Jahre entfernt ist. Wenn Post-Quanten-Wallets verfügbar werden, wird Sie die Wallet-Software durch die Migration führen. Vorerst müssen die meisten Inhaber nichts tun. Wenn Sie eine beträchtliche Menge an ETH halten oder Schlüssel für andere aufbewahren, [lesen Sie die neuesten Post-Quanten-Richtlinien, um zu erfahren, was jetzt zu tun ist](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -75,7 +75,7 @@ Nein. Kein heutiger Quantencomputer kann die Kryptographie von Ethereum knacken.
 
 KI-Modelle finden mittlerweile Fehler in Produktionssoftware schneller, als Menschen sie überprüfen können, und sie beginnen, jahrzehntealte Algorithmen zu verbessern. Das setzt sowohl die Software von Ethereum als auch die Mathematik hinter seiner Kryptographie unter Druck. Im Gegensatz zu einem Quantenangriff würde ein besserer Algorithmus keine neuen Arten von Hardware benötigen.
 
-**Keine öffentlich bekannte KI-Technik kann heute die Signaturen von Ethereum knacken.** Aber die Ethereum Foundation behandelt KI nun als die dringendere der beiden Bedrohungen und machte im Dezember 2026 Post-Quanten- und KI-Sicherheit zur obersten Priorität für ihre gesamte Belegschaft. Die Antwort ist Härtung: ein Wechsel zu konservativer, Hash-basierter Kryptographie, Formale Verifikation von Kernkomponenten und viele unabhängige Client-Teams, sodass ein Fehler in einem das Netzwerk nicht lahmlegt.
+**Keine öffentlich bekannte KI-Technik kann heute die Signaturen von Ethereum knacken.** Aber die Ethereum Foundation behandelt KI nun als die dringendere der beiden Bedrohungen und machte im Dezember 2026 Post-Quanten- und KI-Sicherheit zur obersten Priorität für ihre gesamte Belegschaft. Die Antwort ist Härtung: ein Wechsel zu konservativer, Hash-basierter Kryptographie, formale Verifikation von Kernkomponenten und viele unabhängige Client-Teams, sodass ein Fehler in einem das Netzwerk nicht lahmlegt.
 
 <ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Mehr zur KI-Resilienz</ButtonLink>
 
@@ -103,7 +103,7 @@ Stand Mitte 2026:
 
 - **Block-Building und Zensurresistenz**: ePBS und Zugriffslisten auf Blockebene laufen auf Glamsterdam-Devnets. FOCIL ist für Hegotá geplant, anvisiert für 2027.
 - **Endgültigkeit**: Minimmit und die breitere Lean-Ethereum-Konsensarbeit bleiben in aktiver Forschung, noch ohne Fork-Zuweisung.
-- **Quantenresistenz**: Die Arbeit an Post-Quanten-Validator-Signaturen und Konsens-Beweisen wird fortgesetzt. Sehen Sie, [wann die Post-Quanten-Änderungen voraussichtlich eintreffen werden](/roadmap/security/quantum-resistance/#timeline).
+- **Quantenresistenz**: Die Arbeit an Post-Quanten-Validator-Signaturen und Konsensbeweisen wird fortgesetzt. Sehen Sie, [wann die Post-Quanten-Änderungen voraussichtlich eintreffen werden](/roadmap/security/quantum-resistance/#timeline).
 - **Vereinfachung**: Pectra und Fusaka wurden ausgeliefert; Glamsterdam und Hegotá bringen die nächste Runde von Bereinigungen.
 
 Kein Teil dieser Arbeit ist abgeschlossen, und alle Zeitpläne sind Schätzungen, die sich verschieben können.
