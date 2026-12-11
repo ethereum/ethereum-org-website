@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react"
+import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
 import { Alert } from "@/components/ui/alert"
@@ -7,6 +8,8 @@ import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { Section, SectionHeader } from "@/components/ui/section"
 
 import { cn } from "@/lib/utils/cn"
+
+import missionPatch from "@/public/images/homepage/mission-pqai-patch.webp"
 
 const PQ_SITE_URL = "https://pq.ethereum.org"
 
@@ -128,7 +131,7 @@ const PadlockIllustration = ({
   </svg>
 )
 
-// Top-of-page banner, built like the Devcon VIII banner it replaces in that slot
+// Full-width banner, built like the Devcon VIII banner, with the patch from pq.ethereum.org
 export const FutureproofBanner = async ({
   eventCategory = "Homepage",
 }: {
@@ -140,27 +143,32 @@ export const FutureproofBanner = async ({
     <LinkBox asChild>
       <Alert
         variant="banner"
-        // The icons are decoration: pointer-events-none keeps them from catching clicks meant for the
-        // link overlay once their hover nudge lifts them above it
-        className="gap-x-3 py-3 max-sm:px-4 md:gap-x-4 [&_svg]:pointer-events-none hover:[&_svg.lucide-arrow-down]:translate-y-0.5"
+        // The arrow is decoration: pointer-events-none keeps it from catching clicks meant for the
+        // link overlay once its hover nudge lifts it above it
+        className="gap-x-3 py-3 max-sm:px-4 md:gap-x-4 [&_img]:pointer-events-none [&_svg]:pointer-events-none hover:[&_svg.lucide-arrow-down]:translate-y-0.5"
       >
-        <PadlockIllustration
-          id="futureproof-banner-lock"
-          className="h-9 w-7 shrink-0 text-white"
-          surfaceClassName="fill-primary-action"
-          accentClassName="fill-white stroke-white"
+        <Image
+          src={missionPatch}
+          alt=""
+          width={48}
+          height={48}
+          className="size-10 shrink-0 md:size-12"
         />
         <LinkOverlay
           href="#futureproof"
           hideArrow
-          className="text-start text-sm font-bold no-underline md:text-md"
+          className="text-start text-sm font-normal no-underline md:text-md"
           customEventOptions={{
             eventCategory,
             eventAction: "banner_click",
             eventName: "futureproof/scroll",
           }}
         >
-          {t("page-index-futureproof-pill")}
+          {t.rich("page-index-futureproof-pill", {
+            strong: (chunks) => (
+              <strong className="text-inherit!">{chunks}</strong>
+            ),
+          })}
         </LinkOverlay>
         <ArrowDown
           aria-hidden="true"
@@ -257,13 +265,6 @@ const FutureproofSection = async ({
             </div>
           ))}
         </dl>
-
-        <p className="rounded-base bg-white/15 p-4 text-white/90">
-          <strong className="text-white">
-            {t("page-index-futureproof-holder-title")}
-          </strong>{" "}
-          {t("page-index-futureproof-scam-warning")}
-        </p>
 
         <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
           <ButtonLink
