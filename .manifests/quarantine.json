@@ -1,16 +1,4 @@
 {
   "version": 1,
-  "entries": [
-    {
-      "file": "public/content/roadmap/security/ai-resilience/index.md",
-      "locale": "zh",
-      "englishHash": "63924ed4a5a4",
-      "class": "gate",
-      "reason": "[gate] public/content/translations/zh/roadmap/security/ai-resilience/index.md: 1 check(s) failed -- mdx Unexpected character `\"` (U+0022) in attribute name, expected an attribute name character such as letters, digits, `$`, or `_`; `=` to initialize a value; whitespace before attributes; or the end ",
-      "attempts": 2,
-      "firstSeen": "2026-12-10T14:11:58.434Z",
-      "lastSeen": "2026-12-11T02:10:15.431Z",
-      "expiresAt": "2026-12-25T02:10:15.431Z"
-    }
-  ]
+  "entries": []
 }
