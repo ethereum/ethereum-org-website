@@ -49,15 +49,15 @@ Hai bản nâng cấp cấp độ giao thức cùng nhau giải quyết vấn đ
 
 Các giao dịch khung được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/) của Ethereum như một trong những tính năng nổi bật của nó, bản nâng cấp mạng lưới tiếp theo sau [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/) sắp tới. Cùng bản nâng cấp này cũng sẽ cho phép các tài khoản thông minh áp dụng [chữ ký an toàn lượng tử](/roadmap/security/quantum-resistance/) trước khi quá trình chuyển đổi mạng lưới hậu lượng tử hoàn tất.
 
-<ExpandableCard title="Làm thế nào các giao dịch khung (EIP-8141) kích hoạt quyền riêng tư?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
+<ExpandableCard title="Giao dịch khung (EIP-8141) hỗ trợ quyền riêng tư như thế nào?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
 Các giao dịch khung cho phép các tài khoản chọn phương pháp xác minh chữ ký của riêng chúng. Đối với quyền riêng tư, điều này có nghĩa là người dùng có thể áp dụng các lược đồ chữ ký bảo vệ quyền riêng tư mà không cần chờ đợi một cuộc di chuyển quy mô lớn trên toàn mạng lưới. Các giao dịch khung cũng cho phép trừu tượng hóa phí gas, cho phép các công cụ quyền riêng tư trang trải chi phí giao dịch mà không làm lộ địa chỉ người dùng trên chuỗi.
 
 </ExpandableCard>
 
-[**EIP-7805 (Danh sách Bao gồm Bắt buộc Lựa chọn Phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các nhà đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách bao gồm cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách bao gồm, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/) như một trong những tính năng nổi bật của nó.
+[**EIP-7805 (Danh sách đưa vào bắt buộc theo lựa chọn phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các bên đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách đưa vào cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách đưa vào, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL đã được đề xuất cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), nhưng các nhà phát triển cốt lõi [đã từ chối nó cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/).
 
-Các giao dịch khung mang lại cho người dùng sự linh hoạt để xây dựng các giao dịch bảo vệ quyền riêng tư với các lược đồ chữ ký tùy chỉnh, trong khi FOCIL đảm bảo các giao dịch đó không thể bị kiểm duyệt có chọn lọc một khi chúng đi vào mempool. Cùng nhau, chúng giải quyết hai điểm thất bại khác nhau: một cái cho phép định dạng của các giao dịch riêng tư, cái kia đảm bảo sự bao gồm của chúng. Không một tác nhân trung tâm nào có thể chặn một giao dịch chuyển hợp lệ và riêng tư.
+Giao dịch khung mang lại cho người dùng sự linh hoạt để xây dựng các giao dịch bảo vệ quyền riêng tư với các lược đồ chữ ký tùy chỉnh, trong khi FOCIL sẽ đảm bảo các giao dịch đó không thể bị kiểm duyệt có chọn lọc một khi chúng đi vào mempool. Cùng với nhau, chúng sẽ giải quyết hai điểm lỗi khác nhau: một cái cho phép định dạng của các giao dịch riêng tư, cái còn lại đảm bảo việc đưa chúng vào. Không một tác nhân tập trung nào có thể chặn một giao dịch chuyển riêng tư hợp lệ.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -65,7 +65,7 @@ Một điểm dễ bị tổn thương thứ hai đối với quyền riêng tư
 
 [**EIP-8250 (Nonce có khóa cho Giao dịch Khung)**](https://eips.ethereum.org/EIPS/eip-8250), hiện đang được xem xét cho Hegotá, giải quyết vấn đề này bằng cách cho phép một tài khoản duy nhất quản lý đồng thời nhiều chuỗi giao dịch song song. Người dùng có thể thực thi nhiều giao dịch riêng tư trên các bối cảnh khác nhau cùng một lúc, và những người quan sát không còn có thể tương quan một cách đáng tin cậy các hoạt động riêng biệt trở lại cùng một tài khoản gốc.
 
-### Thanh toán riêng tư và chuyển giao giá trị {#private-payments}
+### Thanh toán riêng tư và chuyển giá trị {#private-payments}
 
 Vượt ra ngoài việc định tuyến giao dịch và quản lý nonce, việc bảo vệ quá trình ghi yêu cầu che chắn danh tính và tài sản liên quan đến một giao dịch chuyển. Ngay cả khi người dùng truy vấn một cách riêng tư và phát sóng một giao dịch mà không bị kiểm duyệt, dữ liệu giao dịch được ghi lại trên chuỗi vẫn hiển thị công khai. Bất kỳ ai cũng có thể thấy ai đã gửi bao nhiêu cho ai, và các công ty phân tích chuỗi tổng hợp dữ liệu này thành các hồ sơ có thể tìm kiếm tồn tại vô thời hạn.
 
@@ -75,7 +75,7 @@ Về mặt lịch sử, các giải pháp quyền riêng tư ở cấp độ ứ
 
 Các phương pháp nghiên cứu khác đang được thúc đẩy cho quyền riêng tư của giao dịch bao gồm các bằng chứng cho phép người dùng chứng minh rằng số tiền giao dịch là hợp lệ mà không tiết lộ các giá trị thực tế (như bulletproofs và bằng chứng phạm vi). Nghiên cứu về **các giao dịch bảo mật** nhằm mục đích ẩn số tiền trong khi vẫn cho phép mạng lưới xác minh rằng không có giá trị nào được tạo ra hoặc bị phá hủy.
 
-Các giải pháp lớp thanh toán này được xây dựng dựa trên cơ sở hạ tầng được mô tả trước đó trong phần này. PIR bảo vệ giai đoạn chuẩn bị, các giao dịch khung và FOCIL đảm bảo các khoản thanh toán riêng tư đến được mempool mà không bị kiểm duyệt, và các zkVM cho phép mật mã học phức tạp cần thiết cho việc ẩn giá trị trong khi vẫn duy trì các đảm bảo bảo mật của mạng lưới.
+Các giải pháp lớp thanh toán này được xây dựng dựa trên cơ sở hạ tầng đã mô tả trước đó trong phần này. PIR bảo vệ giai đoạn chuẩn bị, các giao dịch khung và danh sách đưa vào như FOCIL sẽ giúp các khoản thanh toán riêng tư tiếp cận mempool mà không bị kiểm duyệt, và các zkVM cho phép mật mã học phức tạp cần thiết để ẩn giá trị trong khi vẫn duy trì các đảm bảo bảo mật của mạng lưới.
 
 ## Chứng minh riêng tư và bảo vệ danh tính {#private-proving}
 
@@ -113,11 +113,11 @@ Hướng phát triển quyền riêng tư trên Ethereum được định hình 
 
 Nghiên cứu và phát triển về quyền riêng tư trên Ethereum trải dài qua hàng chục nhóm trên toàn hệ sinh thái. Công việc đang tiến triển trên các bản nâng cấp giao thức, các giải pháp lớp truy cập, cơ sở hạ tầng danh tính và các công cụ nhận thức tuân thủ.
 
-**Nâng cấp giao thức**: EIP-8141 (Giao dịch Khung) và EIP-7805 (FOCIL) được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), bản nâng cấp mạng lưới tiếp theo sau [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm che chắn cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang trưởng thành xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh được mã hóa nhiều bên.
+**Nâng cấp giao thức**: EIP-8141 (Giao dịch khung) được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), bản nâng cấp mạng lưới tiếp theo sau [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) đã bị từ chối cho Hegotá vào tháng 12 năm 2026. EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm ẩn danh cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang dần hoàn thiện xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh mã hóa nhiều bên.
 
 **Lớp truy cập**: Nghiên cứu PIR đang tiến triển với các triển khai tích cực như [Raven](https://github.com/hisoka-io/raven) đang được thử nghiệm bởi các nhóm cơ sở hạ tầng. SDK ví Kohaku đang được phát triển như một tài liệu tham khảo mã nguồn mở cho các ví bảo vệ quyền riêng tư.
 
-**Chứng minh phía máy khách**: Các nhóm đang tích cực sử dụng kết quả thử nghiệm dựa trên điểm chuẩn để tối ưu hóa cách các bằng chứng không tri thức chạy trên các thiết bị tiêu chuẩn. Các dự án như Spartan-WHIR đang thúc đẩy các bằng chứng an toàn, kháng lượng tử có thể dễ dàng được xác minh trực tiếp trên mạng lưới Ethereum. Các sáng kiến nghiên cứu như leanVM cung cấp một zkVM nhẹ được thiết kế để gộp nhiều chữ ký mật mã học lại với nhau, thu nhỏ kích thước dữ liệu của các chữ ký an toàn lượng tử đi 250 lần để tiết kiệm không gian và giảm chi phí mạng lưới.
+**Chứng minh phía máy khách**: Các nhóm đang tích cực sử dụng kết quả kiểm tra dựa trên điểm chuẩn để tối ưu hóa cách các bằng chứng không tri thức chạy trên các thiết bị tiêu chuẩn. Các dự án như Spartan-WHIR đang thúc đẩy các bằng chứng an toàn, kháng lượng tử có thể dễ dàng được xác minh trực tiếp trên mạng lưới Ethereum. Các sáng kiến nghiên cứu như leanVM cung cấp một zkVM gọn nhẹ được thiết kế để gộp nhiều chữ ký mật mã học lại với nhau, thu nhỏ kích thước dữ liệu của các chữ ký an toàn lượng tử lên tới 250 lần để tiết kiệm không gian và giảm chi phí mạng lưới.
 
 **Danh tính và chứng minh**: Sáng kiến zkID đang tạo ra các lược đồ chứng minh được tối ưu hóa cho các thiết bị di động. MACI tiếp tục bảo mật các vòng tài trợ bậc hai và quản trị DAO, các công cụ như Freedom Tool của Rarimo đang đưa việc bỏ phiếu không tri thức vào các cuộc bầu cử trong thế giới thực, và nghiên cứu đang diễn ra tiếp tục đi sâu vào các tiêu chuẩn danh tính bảo vệ quyền riêng tư.
 

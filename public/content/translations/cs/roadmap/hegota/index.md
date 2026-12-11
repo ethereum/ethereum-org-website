@@ -1,24 +1,16 @@
 ---
 title: "Hegotá"
 metaTitle: "Heze-Bogotá (Hegotá)"
-description: "Hegotá je aktualizace Etherea plánovaná po Glamsterdamu. Zjistěte více o jejím hlavním bodu FOCIL pro odolnost vůči cenzuře a rámcových transakcích pro účty."
+description: "Hegotá je upgrade Etherea plánovaný po Glamsterdamu. Přečtěte si o rámcových transakcích, které umožňují účtům přijímat nové typy podpisů, a o dalších dosud naplánovaných změnách."
 lang: cs
 template: upgrade
 ---
 
 Hegotá je aktualizace sítě [Etherea](/), u které se očekává, že bude následovat po aktualizaci [Glamsterdam](/roadmap/glamsterdam/). Její název vznikl spojením slov „Bogotá“ (aktualizace exekuční vrstvy, pojmenovaná po předchozím místě konání konference Devcon) a „Heze“ (aktualizace vrstvy konsensu, pojmenovaná po hvězdě).
 
-Hegotá je v rané fázi plánování. Její hlavní bod byl již vybrán a od té doby byla naplánována druhá změna, ale o zbytku rozsahu se stále rozhoduje a nebyla stanovena žádná data.
+Hegotá je v rané fázi plánování. Dosud jsou naplánovány čtyři změny, v čele s rámcovými transakcemi, ale plný rozsah a data aktivace ještě nebyly stanoveny.
 
-## Hlavní bod: FOCIL {#focil}
-
-<EipTag upgrade="hegota" id={7805} />
-
-Seznamy pro zahrnutí vynucené volbou forku (FOCIL, neboli Návrh na vylepšení Etherea (EIP-7805)) se týkají [odolnosti vůči cenzuře](/roadmap/security/#censorship-resistance): zajišťují, že se platná transakce dostane do bloku, i když by ji lidé, kteří tvoří bloky, raději vynechali.
-
-Dnes každý blok vytváří jediný [validátor](/glossary/#validator) a rozhoduje o tom, jaké transakce bude obsahovat. Kdokoli, kdo dokáže ovlivnit dostatek tvůrců bloků, tak může zpozdit transakci a uživatel nemá jinou možnost, jak situaci řešit, než čekat a doufat.
-
-FOCIL toto rozhodnutí rozděluje mezi mnoho validátorů. Každý výbor navrhne seznam transakcí, které by měly být zahrnuty, a pravidla protokolu zavazují tvůrce bloku, aby tyto seznamy respektoval. Cenzurování transakce tak přestává být něčím, co může jedna strana provádět sama.
+V [aktualizaci z 8. prosince](https://blog.ethereum.org/2026/12/08/pqai-2) Nadace Ethereum uvedla, že upřednostňuje zacílení na první čtvrtletí roku 2027 pro Hegotá na Mainnetu, aby přinesla postkvantovou ochranu do exekuční vrstvy Etherea. Samostatný návrh na postkvantovou ochranu na vrstvě konsensu ve stejném čtvrtletí se stále vyvíjí. Jedná se o cíle, nikoli o potvrzená data aktivace.
 
 ## Rámcové transakce {#frame-transactions}
 
@@ -32,16 +24,29 @@ Rámcová transakce přesouvá tuto kontrolu do samotného účtu. Účet spouš
 
 Protože si účet volí svá vlastní pravidla, může si také zvolit schéma podpisu, které by kvantový počítač nedokázal prolomit. To z tohoto návrhu činí krok směrem ke [kvantové odolnosti](/roadmap/security/#quantum-resistance) a také k lepším peněženkám.
 
+## Další naplánované změny {#other-scheduled-changes}
+
+- **Registrace postkvantových klíčů (EIP-8483)**: Umožňuje [validátorům](/glossary/#validator) a tvůrcům bloků zaregistrovat kvantově odolný veřejný klíč před budoucím přechodem na postkvantové podpisy. Samotná registrace klíče nic neaktivuje.
+- **Žádné nové 0x00 validátory (EIP-8365)**: Zastavuje vytváření nových validátorů s původním `0x00` [pověřením k výběru](/staking/withdrawals/). Po upgradu vklad, který by jej vytvořil, validátor nevytvoří a hlavní vývojáři [se shodli, že jeho ETH bude spáleno](https://forkcast.org/calls/acdc/193/). Stávající `0x00` validátory nadále fungují a stále mohou aktualizovat svá pověření.
+- **Úklid Beacon chainu (EIP-8015)**: Odstraňuje stará pole vkladů a `eth1data` z Beacon chainu, která již nejsou potřeba od doby, kdy se vklady přesunuly do protokolu v upgradu [Pectra](/roadmap/pectra/).
+
 ## Co dalšího je v Hegotá {#scope}
 
-Zatím nebylo rozhodnuto. FOCIL a rámcové transakce jsou zatím jediné dvě naplánované změny; byly navrženy desítky dalších a žádná z nich není definitivně schválena. Tato stránka zůstane stručná, dokud se rozsah neustálí — pro aktuální stav diskuse se podívejte na zdroje níže.
+Plný rozsah ještě není stanoven. Hlavní vývojáři [mají za cíl jej dokončit v prosinci 2026](https://forkcast.org/calls/acde/250/). Stav každého návrhu najdete ve zdrojích níže.
 
-Mezi návrhy, o kterých se v současnosti uvažuje, že budou zahrnuty, patří EIP-3298, EIP-7668, EIP-7906, EIP-7979, EIP-8015, EIP-8131, EIP-8163, EIP-8198, EIP-8250, EIP-8253, EIP-8272, EIP-8279 a EIP-8365. To, že se o nich uvažuje, znamená, že klientské týmy návrh vyhodnocují, nikoli že bude v Hegotá nasazen.
+Mezi návrhy, o kterých se v současnosti uvažuje pro zahrnutí, patří EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 a EIP-8360. To, že se o návrhu uvažuje, znamená, že týmy klientů návrh vyhodnocují, nikoli že bude v Hegotá vydán.
+
+## FOCIL {#focil}
+
+Seznamy zahrnutí vynucené volbou forku (FOCIL, neboli EIP-7805) byly navrženy jako hlavní tahák vrstvy konsensu pro Hegotá. Hlavní vývojáři [odmítli FOCIL pro Hegotá 10. prosince 2026](https://forkcast.org/calls/acdc/193/) poté, co jeho zastánci stáhli svou podporu, takže již není součástí tohoto upgradu.
+
+FOCIL je o [odolnosti vůči cenzuře](/roadmap/security/#censorship-resistance): zajišťuje, že se platná transakce dostane do bloku, i když by ji lidé tvořící bloky raději vynechali. Toto rozhodnutí by se rozložilo mezi mnoho validátorů. Výbor by navrhl seznam transakcí, které by měly být zahrnuty, a pravidla protokolu by zavazovala tvůrce bloku tyto seznamy respektovat.
 
 ## Další čtení {#further-reading}
 
 - [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) — živý stav každého návrhu
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
-- [Technická specifikace EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Technická specifikace EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
+- [Technická specifikace EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
+- [Technická specifikace EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Plán vývoje Etherea](/roadmap/)

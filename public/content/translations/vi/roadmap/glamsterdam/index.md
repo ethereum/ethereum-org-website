@@ -15,11 +15,11 @@ Bản nâng cấp Glamsterdam chỉ là một bước duy nhất trong các mụ
 
 Bản nâng cấp Glamsterdam sắp tới của [Ethereum](/) được thiết kế để dọn đường cho thế hệ mở rộng quy mô tiếp theo. Glamsterdam được đặt tên từ sự kết hợp giữa "Amsterdam" (bản nâng cấp lớp thực thi, được đặt theo tên một địa điểm tổ chức Devconnect trước đây) và "Gloas" (bản nâng cấp lớp đồng thuận, được đặt theo tên một ngôi sao).
 
-Glamsterdam đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026. [Thông báo của Tổ chức Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) xác nhận sự kích hoạt Hoodi vào **ngày 15 tháng 12 năm 2026 lúc 19:12:24 UTC** (kỷ nguyên 143.616). Giới hạn gas khối của Hoodi dự kiến sẽ tăng lên 200 triệu tại cùng kỷ nguyên, khớp với Sepolia. **Sự kích hoạt Mạng chính vẫn chưa được lên lịch.** Theo dõi [dòng thời gian của Glamsterdam trên Forkcast](https://forkcast.org/upgrade/glamsterdam) để biết tiến độ.
+Glamsterdam đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026. [Thông báo của Tổ chức Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) xác nhận sự kích hoạt Hoodi vào **19:12:24 UTC ngày 15 tháng 12 năm 2026** (Kỷ nguyên 143.616). Giới hạn gas khối của Hoodi dự kiến sẽ tăng lên 200 triệu tại cùng Kỷ nguyên đó, tương đương với Sepolia. Các nhà phát triển cốt lõi đã **dự kiến sự kích hoạt Mạng chính vào ngày 26 tháng 1 năm 2027**, nếu bản nâng cấp Hoodi diễn ra suôn sẻ. Theo dõi [dòng thời gian của Glamsterdam trên Forkcast](https://forkcast.org/upgrade/glamsterdam) để biết tiến độ.
 
-Tiếp nối tiến bộ đạt được trong bản nâng cấp [Fusaka](/roadmap/fusaka/), Glamsterdam tập trung vào việc mở rộng quy mô lớp 1 (L1) bằng cách tổ chức lại cách mạng lưới xử lý các giao dịch và quản lý cơ sở dữ liệu đang phát triển của nó, cập nhật cơ bản cách Ethereum tạo và xác thực các khối.
+Tiếp nối những tiến bộ đạt được trong bản nâng cấp [Fusaka](/roadmap/fusaka/), Glamsterdam tập trung vào việc mở rộng quy mô L1 bằng cách tổ chức lại cách mạng lưới xử lý các giao dịch và quản lý cơ sở dữ liệu đang ngày càng phát triển của nó, cập nhật một cách cơ bản cách Ethereum tạo và xác minh các khối.
 
-Trong khi Fusaka tập trung vào các tinh chỉnh nền tảng, Glamsterdam thúc đẩy các mục tiêu "Mở rộng quy mô lớp 1 (L1)" và "Mở rộng quy mô Blob" bằng cách đưa vào giao thức sự phân chia nhiệm vụ giữa các thành viên tham gia mạng lưới khác nhau, và giới thiệu các cách hiệu quả hơn để xử lý dữ liệu nhằm chuẩn bị [trạng thái](/glossary/#state) cho việc song song hóa thông lượng cao.
+Trong khi Fusaka tập trung vào các tinh chỉnh nền tảng, Glamsterdam thúc đẩy các mục tiêu "Mở rộng quy mô L1" và "Mở rộng quy mô Blob" bằng cách đưa vào giao thức sự phân chia nhiệm vụ giữa các thành viên tham gia mạng lưới khác nhau, đồng thời giới thiệu các cách xử lý dữ liệu hiệu quả hơn để chuẩn bị [trạng thái](/glossary/#state) cho việc xử lý song song với thông lượng cao.
 
 Những cải tiến này đảm bảo Ethereum vẫn nhanh chóng, giá cả phải chăng và phi tập trung khi xử lý nhiều hoạt động hơn, đồng thời giữ cho các yêu cầu phần cứng ở mức có thể quản lý được đối với những người chạy [nút](/glossary/#node) tại nhà.
 
@@ -269,7 +269,7 @@ Thay đổi này sẽ ngăn chặn các lỗi đồng bộ hóa mạng lưới t
 - **Không cần hành động đối với ETH của bạn**: Không cần phải chuyển đổi hoặc nâng cấp ETH của bạn sau bản nâng cấp Glamsterdam. Số dư tài khoản của bạn sẽ giữ nguyên và ETH bạn hiện đang nắm giữ sẽ vẫn có thể truy cập được ở dạng hiện tại sau phân nhánh cứng.
 - **Cẩn thận với các trò lừa đảo!** <Emoji text="⚠️" /> **bất kỳ ai hướng dẫn bạn "nâng cấp" ETH của mình đều đang cố gắng lừa đảo bạn.** Bạn không cần phải làm gì liên quan đến bản nâng cấp này. Tài sản của bạn sẽ hoàn toàn không bị ảnh hưởng. Hãy nhớ rằng, luôn cập nhật thông tin là cách phòng vệ tốt nhất chống lại các trò lừa đảo.
 
-[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/)
+[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/scams/)
 
 ### Bản nâng cấp Glamsterdam có ảnh hưởng đến tất cả các nút và trình xác thực Ethereum không? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

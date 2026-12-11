@@ -15,11 +15,11 @@ Glamsterdam yükseltmesi, Ethereum'un uzun vadeli gelişim hedeflerinde yalnızc
 
 [Ethereum'un](/) yaklaşan Glamsterdam yükseltmesi, yeni nesil ölçeklendirmenin yolunu açmak için tasarlanmıştır. Glamsterdam, "Amsterdam" (önceki bir Devconnect konumunun adını taşıyan yürütme katmanı yükseltmesi) ve "Gloas" (bir yıldızın adını taşıyan mutabakat katmanı yükseltmesi) kelimelerinin birleşiminden adını almıştır.
 
-Glamsterdam, 6 Ekim 2026'dan beri Sepolia test ağında yayındadır. [Ethereum Vakfı duyurusu](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation), Hoodi etkinleştirmesinin **15 Aralık 2026 saat 19:12:24 UTC'de** (143.616. dönem) gerçekleşeceğini doğrulamaktadır. Hoodi'nin blok gaz limitinin aynı dönemde Sepolia ile eşleşerek 200 milyona çıkması planlanmaktadır. **Ana Ağ etkinleştirmesi henüz planlanmamıştır.** İlerlemeyi görmek için [Forkcast'teki Glamsterdam zaman çizelgesini](https://forkcast.org/upgrade/glamsterdam) takip edin.
+Glamsterdam, 6 Ekim 2026'dan beri Sepolia test ağında yayında. [Ethereum Vakfı duyurusu](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation), Hoodi etkinleştirmesinin **15 Aralık 2026 saat 19:12:24 UTC**'de (143.616. Dönem) gerçekleşeceğini doğruluyor. Hoodi'nin blok gaz limitinin aynı Dönemde Sepolia ile eşleşerek 200 milyona çıkması planlanıyor. Çekirdek geliştiriciler, Hoodi yükseltmesinin sorunsuz geçmesi halinde **Ana Ağ etkinleştirmesini geçici olarak 26 Ocak 2027 olarak belirledi**. İlerlemeyi takip etmek için [Forkcast'teki Glamsterdam zaman çizelgesini](https://forkcast.org/upgrade/glamsterdam) izleyin.
 
-[Fusaka](/roadmap/fusaka/) yükseltmesinde kaydedilen ilerlemenin ardından Glamsterdam, ağın işlemleri nasıl işlediğini ve büyüyen veritabanını nasıl yönettiğini yeniden düzenleyerek Katman 1'i (L1) ölçeklendirmeye odaklanır ve Ethereum'un blokları nasıl oluşturduğunu ve doğruladığını temelden günceller.
+[Fusaka](/roadmap/fusaka/) yükseltmesinde kaydedilen ilerlemenin ardından Glamsterdam, ağın işlemleri nasıl işlediğini ve büyüyen veritabanını nasıl yönettiğini yeniden düzenleyerek L1'i ölçeklendirmeye odaklanıyor ve Ethereum'un blokları nasıl oluşturduğunu ve doğruladığını temelden güncelliyor.
 
-Fusaka temel iyileştirmelere odaklanırken, Glamsterdam farklı ağ katılımcıları arasındaki görev ayrımını protokole dahil ederek ve [durumu](/glossary/#state) yüksek işlem kapasiteli paralelleştirmeye hazırlamak için verileri işlemenin daha verimli yollarını sunarak "Katman 1'i Ölçeklendirme" ve "Blobları Ölçeklendirme" hedeflerini ileriye taşır.
+Fusaka temel iyileştirmelere odaklanırken Glamsterdam, farklı ağ katılımcıları arasındaki görev ayrımını protokole dahil ederek ve [durumu](/glossary/#state) yüksek işlem kapasiteli paralelleştirmeye hazırlamak için verileri işlemenin daha verimli yollarını sunarak "L1'i Ölçeklendir" ve "Blob'ları Ölçeklendir" hedeflerini ileriye taşıyor.
 
 Bu iyileştirmeler, evde [düğüm](/glossary/#node) çalıştıran kişiler için donanım gereksinimlerini yönetilebilir tutarken, Ethereum'un daha fazla aktiviteyi idare ederken hızlı, uygun fiyatlı ve merkeziyetsiz kalmasını sağlar.
 
@@ -269,7 +269,7 @@ Bu değişiklik, yoğun aktivite dönemlerinde ağ eşzamanlama hatalarını ön
 - **ETH'niz İçin Hiçbir İşlem Gerekmez**: Glamsterdam yükseltmesinin ardından ETH'nizi dönüştürmenize veya yükseltmenize gerek yoktur. Hesap bakiyeleriniz aynı kalacak ve şu anda elinizde bulunan ETH, sert çatallanmadan sonra mevcut haliyle erişilebilir kalacaktır.
 - **Dolandırıcılıklara dikkat edin!** <Emoji text="⚠️" /> **size ETH'nizi "yükseltmenizi" söyleyen herkes sizi dolandırmaya çalışıyordur.** Bu yükseltmeyle ilgili yapmanız gereken hiçbir şey yoktur. Varlıklarınız tamamen etkilenmeden kalacaktır. Unutmayın, bilgili kalmak dolandırıcılıklara karşı en iyi savunmadır.
 
-[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazla bilgi](/security/)
+[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazla bilgi](/security/scams/)
 
 ### Glamsterdam yükseltmesi tüm Ethereum düğümlerini ve doğrulayıcılarını etkiler mi? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

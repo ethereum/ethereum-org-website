@@ -15,9 +15,9 @@ Peningkatan Glamsterdam hanyalah satu langkah dalam tujuan pengembangan jangka p
 
 Peningkatan Glamsterdam [Ethereum](/) yang akan datang dirancang untuk membuka jalan bagi generasi penskalaan berikutnya. Glamsterdam dinamai dari kombinasi "Amsterdam" (peningkatan lapisan eksekusi, dinamai dari lokasi Devconnect sebelumnya) dan "Gloas" (peningkatan lapisan konsensus, dinamai dari sebuah bintang).
 
-Glamsterdam telah aktif di testnet Sepolia sejak 6 Oktober 2026. [Pengumuman Yayasan Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) mengonfirmasi aktivasi Hoodi pada **15 Desember 2026 pukul 19:12:24 UTC** (Epok 143.616). Batas gas blok Hoodi dijadwalkan naik menjadi 200 juta pada Epok yang sama, menyamai Sepolia. **Aktivasi Mainnet belum dijadwalkan.** Ikuti [linimasa Glamsterdam di Forkcast](https://forkcast.org/upgrade/glamsterdam) untuk melihat perkembangannya.
+Glamsterdam telah aktif di testnet Sepolia sejak 6 Oktober 2026. [Pengumuman Yayasan Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) mengonfirmasi aktivasi Hoodi pada **15 Desember 2026 pukul 19:12:24 UTC** (Epok 143.616). Batas gas blok Hoodi dijadwalkan naik menjadi 200 juta pada Epok yang sama, menyamai Sepolia. Pengembang inti telah **menetapkan aktivasi Mainnet sementara pada 26 Januari 2027**, jika peningkatan Hoodi berjalan lancar. Ikuti [linimasa Glamsterdam di Forkcast](https://forkcast.org/upgrade/glamsterdam) untuk mengetahui perkembangannya.
 
-Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan lapisan 1 (L1) dengan mengatur ulang bagaimana jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, secara fundamental memperbarui bagaimana Ethereum membuat dan memverifikasi blok.
+Mengikuti kemajuan yang dicapai dalam peningkatan [Fusaka](/roadmap/fusaka/), Glamsterdam berfokus pada penskalaan L1 dengan mengatur ulang cara jaringan memproses transaksi dan mengelola basis datanya yang terus berkembang, yang secara mendasar memperbarui cara Ethereum membuat dan memverifikasi blok.
 
 Sementara Fusaka berfokus pada penyempurnaan mendasar, Glamsterdam memajukan tujuan "Skalakan L1" dan "Skalakan Blob" dengan mengabadikan pemisahan tugas di antara berbagai peserta jaringan, dan memperkenalkan cara yang lebih efisien untuk menangani data guna mempersiapkan [state](/glossary/#state) untuk paralelisasi laju pemrosesan tinggi.
 
@@ -269,7 +269,7 @@ Perubahan ini akan mencegah kegagalan sinkronisasi jaringan selama periode aktiv
 - **Tidak Ada Tindakan yang Diperlukan untuk ETH Anda**: Tidak perlu mengonversi atau meningkatkan ETH Anda setelah peningkatan Glamsterdam. Saldo akun Anda akan tetap sama, dan ETH yang Anda pegang saat ini akan tetap dapat diakses dalam bentuknya yang ada setelah percabangan keras.
 - **Waspadalah terhadap penipuan!** <Emoji text="⚠️" /> **siapa pun yang menginstruksikan Anda untuk "meningkatkan" ETH Anda sedang mencoba menipu Anda.** Tidak ada yang perlu Anda lakukan sehubungan dengan peningkatan ini. Aset Anda akan tetap sama sekali tidak terpengaruh. Ingat, tetap mendapat informasi adalah pertahanan terbaik terhadap penipuan.
 
-[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/)
+[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/scams/)
 
 ### Apakah peningkatan Glamsterdam memengaruhi semua node dan validator Ethereum? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 
