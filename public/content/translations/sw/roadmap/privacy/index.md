@@ -55,9 +55,9 @@ Miamala ya fremu inaruhusu akaunti kuchagua mbinu yao wenyewe ya kuthibitisha sa
 
 </ExpandableCard>
 
-[**EIP-7805 (Orodha za Ujumuishaji Zinazolazimishwa na Chaguo la Mchepuo, au FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) inatoa utaratibu wa utekelezaji kwa uandishi wa faragha. Wapendekezaji wa kitalu wanahitajika na sheria za mwafaka kujumuisha miamala kwenye vitalu vyao kutoka kwenye orodha za ujumuishaji za ndani zilizokusanywa, ambazo hukusanya miamala kutoka vyanzo mbalimbali. Ikiwa mjenga kizuizi atajaribu kudhibiti muamala ulioonekana kwenye orodha za ujumuishaji, nodi zinazothibitisha hukataa kitalu kilichopendekezwa kabisa. FOCIL imepangwa kwa ajili ya [boresho la Hegotá](https://forkcast.org/upgrade/hegota/) kama mojawapo ya vipengele vyake vikuu.
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, au FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) inatoa utaratibu wa utekelezaji kwa uandishi wa faragha. Wapendekezaji wa kitalu wanahitajika na sheria za mwafaka kujumuisha miamala kwenye vitalu vyao kutoka kwenye orodha za ujumuishaji za ndani zilizokusanywa, ambazo hukusanya miamala kutoka vyanzo mbalimbali. Ikiwa mjenga kizuizi atajaribu kudhibiti muamala ulioonekana kwenye orodha za ujumuishaji, nodi zinazothibitisha hukataa kitalu kilichopendekezwa kabisa. FOCIL ilipendekezwa kwa [sasisho la Hegotá](https://forkcast.org/upgrade/hegota/), lakini wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 2026](https://forkcast.org/calls/acdc/193/).
 
-Miamala ya fremu inawapa watumiaji unyumbufu wa kujenga miamala inayolinda faragha kwa kutumia mifumo maalum ya sahihi, huku FOCIL ikihakikisha miamala hiyo haiwezi kudhibitiwa kwa ubaguzi pindi inapoingia kwenye mempool. Kwa pamoja zinashughulikia pointi mbili tofauti za kufeli: moja inawezesha muundo wa miamala ya faragha, nyingine inahakikisha ujumuishaji wake. Hakuna mhusika mkuu anayeweza kuzuia hamisho halali la faragha.
+Miamala ya fremu inawapa watumiaji unyumbufu wa kujenga miamala inayohifadhi faragha kwa kutumia mifumo maalum ya sahihi, huku FOCIL ingehakikisha miamala hiyo haiwezi kudhibitiwa kwa kuchagua pindi inapoingia kwenye mempool. Pamoja zingeshughulikia pointi mbili tofauti za kutofaulu: moja inawezesha muundo wa miamala ya faragha, nyingine inahakikisha ujumuishaji wake. Hakuna mhusika mkuu anayeweza kuzuia hamisho halali la faragha.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Kihistoria, suluhu za faragha za kiwango cha programu zimevunja ukwasi na kutese
 
 Mbinu nyingine za utafiti zinazoendelezwa kwa ajili ya faragha ya muamala ni pamoja na uthibitisho unaoruhusu watumiaji kuonyesha kuwa kiasi cha muamala ni halali bila kufichua thamani halisi (kama vile bulletproofs na range proofs). Utafiti kuhusu **miamala ya siri** unalenga kuficha kiasi huku bado ukiruhusu mtandao kuthibitisha kuwa hakuna thamani inayoundwa au kuharibiwa.
 
-Suluhu hizi za tabaka la malipo zinajengwa kwenye miundombinu iliyoelezwa awali katika sehemu hii. PIR inalinda awamu ya maandalizi, miamala ya fremu na FOCIL zinahakikisha malipo ya faragha yanafika kwenye mempool bila udhibiti, na zkVMs zinawezesha kriptografia changamano inayohitajika kwa ajili ya kuficha thamani huku zikidumisha hakikisho la usalama wa mtandao.
+Suluhu hizi za tabaka la malipo zinajengwa kwenye miundombinu iliyoelezwa awali katika sehemu hii. PIR inalinda awamu ya maandalizi, miamala ya fremu na orodha za ujumuishaji kama vile FOCIL zingesaidia malipo ya faragha kufikia mempool bila udhibiti, na zkVMs zinawezesha kriptografia changamano inayohitajika kwa kuficha thamani huku zikidumisha hakikisho la usalama wa mtandao.
 
 ## Uthibitishaji wa faragha na ulinzi wa utambulisho {#private-proving}
 
@@ -113,7 +113,7 @@ Mwelekeo wa maendeleo ya faragha kwenye Ethereum unaundwa na upatanishi wa mfumo
 
 Utafiti na maendeleo kuhusu faragha kwenye Ethereum unahusisha makumi ya timu kote kwenye mfumo wa ikolojia. Kazi inaendelea kwenye maboresho ya itifaki, suluhu za tabaka la ufikiaji, miundombinu ya utambulisho, na zana zinazozingatia utiifu.
 
-**Maboresho ya itifaki**: EIP-8141 (Miamala ya Fremu) na EIP-7805 (FOCIL) zimepangwa kwa ajili ya [boresho la Hegotá](https://forkcast.org/upgrade/hegota/), boresho linalofuata la mtandao baada ya [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Nonsi Zenye Funguo) iko katika maendeleo endelevu, na EIP-8182 (Madimbwi Yaliyofichwa ya Kiwango cha Itifaki) ni pendekezo wazi. Sambamba na hilo, utafiti unakomaa kuhusu vichakataji wasaidizi vya FHE (FHE coprocessors) ili kuwezesha mikataba mahiri iliyosimbwa kwa njia fiche ya wahusika wengi.
+**Masasisho ya itifaki**: EIP-8141 (Miamala ya Fremu) imepangwa kwa [sasisho la Hegotá](https://forkcast.org/upgrade/hegota/), sasisho linalofuata la mtandao baada ya [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) ilikataliwa kwa Hegotá mnamo Desemba 2026. EIP-8250 (Nonsi Zenye Ufunguo) iko katika uendelezaji amilifu, na EIP-8182 (Mabwawa Yaliyolindwa ya Kiwango cha Itifaki) ni pendekezo wazi. Sambamba na hilo, utafiti unakomaa kuhusu vichakataji saidizi vya FHE ili kuwezesha mikataba mahiri iliyosimbwa kwa njia fiche ya wahusika wengi.
 
 **Tabaka la ufikiaji**: Utafiti wa PIR unaendelea na utekelezaji amilifu kama vile [Raven](https://github.com/hisoka-io/raven) unaojaribiwa na timu za miundombinu. SDK ya mkoba wa Kohaku iko chini ya maendeleo kama rejeleo la chanzo wazi kwa ajili ya mikoba inayolinda faragha.
 

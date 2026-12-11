@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-roadmap.json",
-  "generatedAt": "2026-11-27T09:51:28.396Z",
-  "rootHash": "c3c892cef31e",
+  "generatedAt": "2026-12-11T10:16:50.392Z",
+  "rootHash": "5e88075b58b8",
   "tree": {
-    "contentHash": "6b412db61954",
-    "anchorHash": "1af06331f09e",
+    "contentHash": "6e14df69ba09",
+    "anchorHash": "ebc1122ae14b",
     "children": {
       "page-roadmap-title": {
         "contentHash": "be50ffa0fc02",
@@ -593,22 +593,6 @@
         "contentHash": "491593e13b5c",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-roadmap-hegota-focil-title": {
-        "contentHash": "5edc5ce4c04c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-roadmap-hegota-focil-item-1": {
-        "contentHash": "e61abd879424",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-roadmap-hegota-focil-item-2": {
-        "contentHash": "1b7aa96108ae",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-roadmap-hegota-focil-item-3": {
-        "contentHash": "dfea44731eb4",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-roadmap-hegota-frame-title": {
         "contentHash": "a877c2d3d314",
         "anchorHash": "e3b0c44298fc"
@@ -623,6 +607,18 @@
       },
       "page-roadmap-hegota-frame-item-3": {
         "contentHash": "c2db5b237824",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-hegota-pq-keys-title": {
+        "contentHash": "26babd990764",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-hegota-pq-keys-item-1": {
+        "contentHash": "21ae6d8b50f8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-hegota-pq-keys-item-2": {
+        "contentHash": "e033d8f5ab36",
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-hegota-scope-note": {
@@ -912,14 +908,13 @@
       "page-roadmap-glamsterdam-bal-item-1",
       "page-roadmap-glamsterdam-bal-item-2",
       "page-roadmap-glamsterdam-bal-item-3",
-      "page-roadmap-hegota-focil-title",
-      "page-roadmap-hegota-focil-item-1",
-      "page-roadmap-hegota-focil-item-2",
-      "page-roadmap-hegota-focil-item-3",
       "page-roadmap-hegota-frame-title",
       "page-roadmap-hegota-frame-item-1",
       "page-roadmap-hegota-frame-item-2",
       "page-roadmap-hegota-frame-item-3",
+      "page-roadmap-hegota-pq-keys-title",
+      "page-roadmap-hegota-pq-keys-item-1",
+      "page-roadmap-hegota-pq-keys-item-2",
       "page-roadmap-hegota-scope-note",
       "page-roadmap-upgrade-status-heading",
       "page-roadmap-upgrade-status-phase-devnet",
@@ -944,5 +939,5 @@
       "page-roadmap-eip-status-considered"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
 }

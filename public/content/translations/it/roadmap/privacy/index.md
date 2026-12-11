@@ -55,9 +55,9 @@ Le transazioni frame consentono agli account di scegliere il proprio metodo di v
 
 </ExpandableCard>
 
-La [**EIP-7805 (Elenchi di inclusione applicati dalla scelta del fork, o FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) fornisce il meccanismo di applicazione per le scritture private. I proponenti dei blocchi sono tenuti dalle regole del consenso a includere nei loro blocchi le transazioni provenienti da elenchi di inclusione locali aggregati, che raccolgono transazioni da più fonti. Se un costruttore di blocchi tenta di censurare una transazione apparsa negli elenchi di inclusione, i nodi attestanti rifiutano interamente il blocco proposto. FOCIL è programmata per l'[aggiornamento Hegotá](https://forkcast.org/upgrade/hegota/) come una delle sue funzionalità principali.
+La [**EIP-7805 (Elenchi di inclusione applicati dalla scelta del fork, o FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) fornisce il meccanismo di applicazione per le scritture private. I proponenti dei blocchi sono tenuti dalle regole del consenso a includere nei loro blocchi le transazioni provenienti da elenchi di inclusione locali aggregati, che raccolgono transazioni da più fonti. Se un costruttore di blocchi tenta di censurare una transazione apparsa negli elenchi di inclusione, i nodi attestanti rifiutano interamente il blocco proposto. FOCIL è stata proposta per l'[aggiornamento Hegotá](https://forkcast.org/upgrade/hegota/), ma gli sviluppatori principali [l'hanno rifiutata per Hegotá a dicembre 2026](https://forkcast.org/calls/acdc/193/).
 
-Le transazioni frame offrono agli utenti la flessibilità di costruire transazioni che preservano la privacy con schemi di firma personalizzati, mentre FOCIL garantisce che tali transazioni non possano essere censurate selettivamente una volta entrate nella mempool. Insieme affrontano due diversi punti di vulnerabilità: uno abilita il formato delle transazioni private, l'altro ne garantisce l'inclusione. Nessun attore centrale può bloccare un trasferimento privato valido.
+Le transazioni frame offrono agli utenti la flessibilità di costruire transazioni che preservano la privacy con schemi di firma personalizzati, mentre FOCIL garantirebbe che tali transazioni non possano essere censurate selettivamente una volta entrate nella mempool. Insieme affronterebbero due diversi punti di vulnerabilità: uno abilita il formato delle transazioni private, l'altro ne garantisce l'inclusione. Nessun attore centrale può bloccare un trasferimento privato valido.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Storicamente, le soluzioni per la privacy a livello di app hanno frammentato la 
 
 Altri approcci di ricerca in fase di sviluppo per la privacy delle transazioni includono prove che consentono agli utenti di dimostrare che gli importi delle transazioni sono validi senza rivelare i valori effettivi (come le bulletproof e le range proof). La ricerca sulle **transazioni confidenziali** mira a nascondere gli importi pur consentendo alla rete di verificare che nessun valore venga creato o distrutto.
 
-Queste soluzioni a livello di pagamento si basano sull'infrastruttura descritta in precedenza in questa sezione. Il PIR protegge la fase di preparazione, le transazioni frame e FOCIL garantiscono che i pagamenti privati raggiungano la mempool senza censura, e le zkVM abilitano la complessa crittografia richiesta per nascondere il valore mantenendo al contempo le garanzie di sicurezza della rete.
+Queste soluzioni a livello di pagamento si basano sull'infrastruttura descritta in precedenza in questa sezione. Il PIR protegge la fase di preparazione, le transazioni frame e le liste di inclusione come FOCIL aiuterebbero i pagamenti privati a raggiungere la mempool senza censura, e le zkVM abilitano la complessa crittografia richiesta per nascondere il valore mantenendo al contempo le garanzie di sicurezza della rete.
 
 ## Dimostrazioni private e protezione dell'identità {#private-proving}
 
@@ -113,7 +113,7 @@ La direzione dello sviluppo della privacy su Ethereum è plasmata dall'allineame
 
 La ricerca e lo sviluppo sulla privacy su Ethereum coinvolgono decine di team in tutto l'ecosistema. I lavori stanno avanzando sugli aggiornamenti del protocollo, sulle soluzioni a livello di accesso, sull'infrastruttura di identità e sugli strumenti attenti alla conformità.
 
-**Aggiornamenti del protocollo**: la EIP-8141 (Transazioni Frame) e la EIP-7805 (FOCIL) sono programmate per l'[aggiornamento Hegotá](https://forkcast.org/upgrade/hegota/), il prossimo aggiornamento di rete dopo [Glamsterdam](/roadmap/glamsterdam/). La EIP-8250 (Nonce con chiave) è in fase di sviluppo attivo, e la EIP-8182 (Pool schermati a livello di protocollo) è una proposta aperta. Parallelamente, sta maturando la ricerca sui coprocessori FHE per abilitare smart contract cifrati multi-party.
+**Aggiornamenti del protocollo**: la EIP-8141 (Transazioni Frame) è programmata per l'[aggiornamento Hegotá](https://forkcast.org/upgrade/hegota/), il prossimo aggiornamento di rete dopo [Glamsterdam](/roadmap/glamsterdam/). La EIP-7805 (FOCIL) è stata rifiutata per Hegotá a dicembre 2026. La EIP-8250 (Nonce con chiave) è in fase di sviluppo attivo, e la EIP-8182 (Pool schermati a livello di protocollo) è una proposta aperta. Parallelamente, sta maturando la ricerca sui coprocessori FHE per abilitare smart contract cifrati multi-party.
 
 **Livello di accesso**: la ricerca sul PIR sta progredendo con implementazioni attive come [Raven](https://github.com/hisoka-io/raven) in fase di test da parte dei team infrastrutturali. L'SDK del portafoglio Kohaku è in fase di sviluppo come riferimento open-source per i portafogli che preservano la privacy.
 

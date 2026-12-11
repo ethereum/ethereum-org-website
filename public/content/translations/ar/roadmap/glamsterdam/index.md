@@ -15,7 +15,7 @@ template: upgrade
 
 تم تصميم ترقية غلامستردام القادمة لـ [إيثيريوم](/) لتمهيد الطريق للجيل القادم من التوسع. سُميت غلامستردام من مزيج من <span dir="ltr">"Amsterdam"</span> (ترقية طبقة التنفيذ، سُميت على اسم موقع سابق لـ <span dir="ltr">Devconnect</span>) و<span dir="ltr">"Gloas"</span> (ترقية طبقة الإجماع، سُميت على اسم نجم).
 
-تم تفعيل غلامستردام على شبكة اختبار <span dir="ltr">Sepolia</span> منذ <span dir="ltr">6</span> أكتوبر <span dir="ltr">2026</span>. يؤكد [إعلان مؤسسة إيثيريوم](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) تفعيل <span dir="ltr">Hoodi</span> في **<span dir="ltr">15</span> ديسمبر <span dir="ltr">2026</span> الساعة <span dir="ltr">19:12:24 UTC</span>** (الحقبة <span dir="ltr">143,616</span>). من المقرر أن يرتفع حد الغاز لكتلة <span dir="ltr">Hoodi</span> إلى <span dir="ltr">200</span> مليون في نفس الحقبة، ليطابق <span dir="ltr">Sepolia</span>. **لم تتم جدولة تفعيل الشبكة الرئيسية بعد.** تابع [الجدول الزمني لغلامستردام على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/glamsterdam) لمعرفة التقدم.
+تم تفعيل غلامستردام على شبكة اختبار <span dir="ltr">Sepolia</span> منذ <span dir="ltr">6</span> أكتوبر <span dir="ltr">2026</span>. يؤكد [إعلان مؤسسة إيثيريوم](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) تفعيل <span dir="ltr">Hoodi</span> في **<span dir="ltr">15</span> ديسمبر <span dir="ltr">2026</span> الساعة <span dir="ltr">19:12:24 UTC</span>** (الحقبة <span dir="ltr">143,616</span>). من المقرر أن يرتفع حد الغاز لكتلة <span dir="ltr">Hoodi</span> إلى <span dir="ltr">200</span> مليون في نفس الحقبة، ليطابق <span dir="ltr">Sepolia</span>. حدد المطورون الأساسيون **مبدئيًا تفعيل الشبكة الرئيسية في <span dir="ltr">26</span> يناير <span dir="ltr">2027</span>**، إذا سارت ترقية <span dir="ltr">Hoodi</span> بسلاسة. تابع [الجدول الزمني لغلامستردام على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/glamsterdam) لمعرفة التقدم.
 
 بعد التقدم المحرز في ترقية [فوساكا](/roadmap/fusaka/)، تركز غلامستردام على توسيع نطاق <span dir="ltr">L1</span> من خلال إعادة تنظيم كيفية معالجة الشبكة للمعاملات وإدارة قاعدة بياناتها المتنامية، وتحديث كيفية إنشاء إيثيريوم للكتل والتحقق منها بشكل أساسي.
 
@@ -269,7 +269,7 @@ template: upgrade
 - **لا يلزم اتخاذ أي إجراء بشأن ETH الخاصة بك**: ليست هناك حاجة لتحويل أو ترقية <span dir="ltr">ETH</span> الخاصة بك بعد ترقية غلامستردام. ستظل أرصدة حسابك كما هي، وستظل <span dir="ltr">ETH</span> التي تحتفظ بها حاليًا قابلة للوصول في شكلها الحالي بعد التفرع الصلب.
 - **احذر من عمليات الاحتيال!** <Emoji text="⚠️" /> **أي شخص يوجهك إلى "ترقية" ETH الخاصة بك يحاول الاحتيال عليك.** لا يوجد شيء تحتاج إلى القيام به فيما يتعلق بهذه الترقية. ستبقى أصولك غير متأثرة تمامًا. تذكر أن البقاء على اطلاع هو أفضل دفاع ضد عمليات الاحتيال.
 
-[المزيد حول التعرف على عمليات الاحتيال وتجنبها](/security/)
+[المزيد حول التعرف على عمليات الاحتيال وتجنبها](/security/scams/)
 
 ### هل تؤثر ترقية غلامستردام على جميع عقد ومُدَقِّقي إيثيريوم؟ {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

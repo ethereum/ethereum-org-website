@@ -15,7 +15,7 @@ template: upgrade
 
 [ایتھیریم](/) کا آنے والا گلیمسٹرڈیم اپ گریڈ اسکیلنگ کی اگلی نسل کے لیے راستہ صاف کرنے کے لیے ڈیزائن کیا گیا ہے۔ گلیمسٹرڈیم کا نام <span dir="ltr">"Amsterdam"</span> (عمل درآمد کی تہہ کا اپ گریڈ، جس کا نام پچھلے <span dir="ltr">Devconnect</span> مقام کے نام پر رکھا گیا ہے) اور <span dir="ltr">"Gloas"</span> (اتفاق رائے کی تہہ کا اپ گریڈ، جس کا نام ایک ستارے کے نام پر رکھا گیا ہے) کے امتزاج سے رکھا گیا ہے۔
 
-گلیمسٹرڈیم <span dir="ltr">Sepolia</span> آزمائشی نیٹ ورک پر <span dir="ltr">6</span> اکتوبر <span dir="ltr">2026</span> سے لائیو ہے۔ [ایتھیریم فاؤنڈیشن کا اعلان](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) <span dir="ltr">Hoodi</span> کی فعال سازی کی تصدیق **<span dir="ltr">15</span> دسمبر <span dir="ltr">2026</span> کو <span dir="ltr">19:12:24 UTC</span>** (دور <span dir="ltr">143,616</span>) کے لیے کرتا ہے۔ <span dir="ltr">Hoodi</span> کی بلاک گیس کی حد اسی دور میں بڑھ کر <span dir="ltr">200</span> ملین ہونے والی ہے، جو <span dir="ltr">Sepolia</span> سے میل کھاتی ہے۔ **مین نیٹ کی فعال سازی کا ابھی شیڈول نہیں بنایا گیا ہے۔** پیش رفت کے لیے [<span dir="ltr">Forkcast</span> پر گلیمسٹرڈیم ٹائم لائن](https://forkcast.org/upgrade/glamsterdam) کو فالو کریں۔
+گلیمسٹرڈیم <span dir="ltr">Sepolia</span> آزمائشی نیٹ ورک پر <span dir="ltr">6</span> اکتوبر <span dir="ltr">2026</span> سے لائیو ہے۔ [ایتھیریم فاؤنڈیشن کا اعلان](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) <span dir="ltr">Hoodi</span> کی فعال سازی کی تصدیق **<span dir="ltr">15</span> دسمبر <span dir="ltr">2026</span> کو <span dir="ltr">19:12:24 UTC</span>** (دور <span dir="ltr">143,616</span>) کے لیے کرتا ہے۔ <span dir="ltr">Hoodi</span> کی بلاک گیس کی حد اسی دور میں بڑھ کر <span dir="ltr">200</span> ملین ہونے والی ہے، جو <span dir="ltr">Sepolia</span> سے میل کھاتی ہے۔ اگر <span dir="ltr">Hoodi</span> اپ گریڈ آسانی سے ہو جاتا ہے، تو کور ڈیولپرز نے **عارضی طور پر مین نیٹ کی فعال سازی <span dir="ltr">26</span> جنوری <span dir="ltr">2027</span> کے لیے مقرر کی ہے**۔ پیش رفت کے لیے [<span dir="ltr">Forkcast</span> پر گلیمسٹرڈیم ٹائم لائن](https://forkcast.org/upgrade/glamsterdam) کو فالو کریں۔
 
 [فوساکا](/roadmap/fusaka/) اپ گریڈ میں ہونے والی پیش رفت کے بعد، گلیمسٹرڈیم نیٹ ورک کے ٹرانزیکشنز پر کارروائی کرنے اور اپنے بڑھتے ہوئے ڈیٹا بیس کو منظم کرنے کے طریقے کو دوبارہ ترتیب دے کر <span dir="ltr">L1</span> کو اسکیل کرنے پر توجہ مرکوز کرتا ہے، جو بنیادی طور پر اس بات کو اپ ڈیٹ کرتا ہے کہ ایتھیریم کس طرح بلاکس بناتا ہے اور ان کی توثیق کرتا ہے۔
 
@@ -269,7 +269,7 @@ template: upgrade
 - **آپ کے ETH کے لیے کسی کارروائی کی ضرورت نہیں**: گلیمسٹرڈیم اپ گریڈ کے بعد آپ کے <span dir="ltr">ETH</span> کو تبدیل یا اپ گریڈ کرنے کی کوئی ضرورت نہیں ہے۔ آپ کے اکاؤنٹ کے بیلنس وہی رہیں گے، اور جو <span dir="ltr">ETH</span> آپ کے پاس فی الحال ہے وہ ہارڈ فورک کے بعد اپنی موجودہ شکل میں قابل رسائی رہے گا۔
 - **اسکیمز سے ہوشیار رہیں!** <Emoji text="⚠️" /> **کوئی بھی جو آپ کو اپنا ETH "اپ گریڈ" کرنے کی ہدایت دے رہا ہے وہ آپ کو دھوکہ دینے کی کوشش کر رہا ہے۔** اس اپ گریڈ کے سلسلے میں آپ کو کچھ کرنے کی ضرورت نہیں ہے۔ آپ کے اثاثے مکمل طور پر غیر متاثر رہیں گے۔ یاد رکھیں، باخبر رہنا اسکیمز کے خلاف بہترین دفاع ہے۔
 
-[اسکیمز کو پہچاننے اور ان سے بچنے کے بارے میں مزید](/security/)
+[اسکیمز کو پہچاننے اور ان سے بچنے کے بارے میں مزید](/security/scams/)
 
 ### کیا گلیمسٹرڈیم اپ گریڈ تمام ایتھیریم نوڈز اور توثیق کاروں کو متاثر کرتا ہے؟ {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

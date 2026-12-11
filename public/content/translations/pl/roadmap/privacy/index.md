@@ -55,9 +55,9 @@ Transakcje ramowe pozwalają kontom na wybór własnej metody weryfikacji podpis
 
 </ExpandableCard>
 
-[**EIP-7805 (Listy włączeń wymuszane przez wybór rozwidlenia, czyli FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) zapewnia mechanizm egzekwowania prywatnych zapisów. Proponujący bloki są zobowiązani przez zasady konsensusu do włączania do swoich bloków transakcji ze zagregowanych lokalnych list włączeń, które zbierają transakcje z wielu źródeł. Jeśli budowniczy bloków spróbuje ocenzurować transakcję, która pojawiła się na listach włączeń, poświadczające węzły całkowicie odrzucą proponowany blok. FOCIL jest zaplanowany w aktualizacji [Hegotá](https://forkcast.org/upgrade/hegota/) jako jedna z jej głównych funkcji.
+[**EIP-7805 (Listy włączeń wymuszane przez wybór rozwidlenia, czyli FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) zapewnia mechanizm egzekwowania prywatnych zapisów. Proponujący bloki są zobowiązani przez zasady konsensusu do włączania do swoich bloków transakcji ze zagregowanych lokalnych list włączeń, które zbierają transakcje z wielu źródeł. Jeśli budowniczy bloków spróbuje ocenzurować transakcję, która pojawiła się na listach włączeń, poświadczające węzły całkowicie odrzucą proponowany blok. FOCIL został zaproponowany dla [aktualizacji Hegotá](https://forkcast.org/upgrade/hegota/), ale główni deweloperzy [odrzucili go dla Hegotá w grudniu 2026 r.](https://forkcast.org/calls/acdc/193/).
 
-Transakcje ramowe dają użytkownikom elastyczność w budowaniu transakcji chroniących prywatność za pomocą niestandardowych schematów podpisów, podczas gdy FOCIL zapewnia, że transakcje te nie mogą być selektywnie cenzurowane po wejściu do mempoola. Razem rozwiązują one dwa różne punkty awarii: jeden umożliwia format prywatnych transakcji, drugi gwarantuje ich włączenie. Żaden centralny podmiot nie może zablokować prawidłowego prywatnego transferu.
+Transakcje ramowe dają użytkownikom elastyczność w budowaniu transakcji chroniących prywatność za pomocą niestandardowych schematów podpisów, podczas gdy FOCIL zapewniłby, że te transakcje nie mogą być selektywnie cenzurowane po wejściu do mempoola. Razem rozwiązałyby one dwa różne punkty awarii: jeden umożliwia format prywatnych transakcji, drugi gwarantuje ich włączenie. Żaden centralny podmiot nie może zablokować prawidłowego prywatnego transferu.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Historycznie, rozwiązania prywatności na poziomie aplikacji rozbijały płynno
 
 Inne podejścia badawcze rozwijane w zakresie prywatności transakcji obejmują dowody, które pozwalają użytkownikom wykazać, że kwoty transakcji są prawidłowe bez ujawniania rzeczywistych wartości (takie jak bulletproofs i dowody zakresu). Badania nad **poufnymi transakcjami** mają na celu ukrycie kwot, jednocześnie pozwalając sieci na weryfikację, że żadna wartość nie została stworzona ani zniszczona.
 
-Te rozwiązania warstwy płatności opierają się na infrastrukturze opisanej wcześniej w tej sekcji. PIR chroni fazę przygotowawczą, transakcje ramowe i FOCIL zapewniają, że prywatne płatności docierają do mempoola bez cenzury, a zkVM umożliwiają złożoną kryptografię wymaganą do ukrywania wartości przy jednoczesnym zachowaniu gwarancji bezpieczeństwa sieci.
+Te rozwiązania warstwy płatności opierają się na infrastrukturze opisanej wcześniej w tej sekcji. PIR chroni fazę przygotowawczą, transakcje ramowe i listy włączeń, takie jak FOCIL, pomogłyby prywatnym płatnościom dotrzeć do mempoola bez cenzury, a zkVM umożliwiają złożoną kryptografię wymaganą do ukrywania wartości przy jednoczesnym zachowaniu gwarancji bezpieczeństwa sieci.
 
 ## Prywatne dowodzenie i ochrona tożsamości {#private-proving}
 
@@ -113,7 +113,7 @@ Kierunek rozwoju prywatności w Ethereum jest kształtowany przez porozumienie w
 
 Badania i rozwój w zakresie prywatności w Ethereum obejmują dziesiątki zespołów w całym ekosystemie. Prace postępują nad aktualizacjami protokołu, rozwiązaniami warstwy dostępu, infrastrukturą tożsamości i narzędziami uwzględniającymi zgodność z przepisami.
 
-**Aktualizacje protokołu**: EIP-8141 (Transakcje ramowe) i EIP-7805 (FOCIL) są zaplanowane w aktualizacji [Hegotá](https://forkcast.org/upgrade/hegota/), kolejnej aktualizacji sieci po [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Kluczowane nonce) jest w aktywnym rozwoju, a EIP-8182 (Osłonięte pule na poziomie protokołu) jest otwartą propozycją. Równolegle dojrzewają badania nad koprocesorami FHE, aby umożliwić wielostronne szyfrowane inteligentne kontrakty.
+**Aktualizacje protokołu**: EIP-8141 (Transakcje ramowe) jest zaplanowany dla [aktualizacji Hegotá](https://forkcast.org/upgrade/hegota/), kolejnej aktualizacji sieci po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) został odrzucony dla Hegotá w grudniu 2026 r. EIP-8250 (Kluczowane nonce) jest w aktywnym rozwoju, a EIP-8182 (Osłonięte pule na poziomie protokołu) to otwarta propozycja. Równolegle dojrzewają badania nad koprocesorami FHE, aby umożliwić wielostronne szyfrowane inteligentne kontrakty.
 
 **Warstwa dostępu**: Badania nad PIR postępują, a aktywne implementacje, takie jak [Raven](https://github.com/hisoka-io/raven), są testowane przez zespoły infrastrukturalne. Zestaw SDK portfela Kohaku jest w fazie rozwoju jako referencyjne rozwiązanie open-source dla portfeli chroniących prywatność.
 

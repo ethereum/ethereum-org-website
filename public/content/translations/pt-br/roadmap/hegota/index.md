@@ -1,24 +1,16 @@
 ---
 title: "Hegotá"
 metaTitle: "Heze-Bogotá (Hegotá)"
-description: "Hegotá é a atualização do Ethereum planejada após a Glamsterdam. Saiba mais sobre seu destaque principal FOCIL para resistência à censura e transações de quadro para contas."
+description: "Hegotá é a atualização do Ethereum planejada após a Glamsterdam. Saiba mais sobre as transações de quadro, que permitem que as contas adotem novos tipos de assinatura, e as outras mudanças programadas até o momento."
 lang: pt-br
 template: upgrade
 ---
 
 Hegotá é a atualização da rede [Ethereum](/) que deve seguir a [Glamsterdam](/roadmap/glamsterdam/). Seu nome vem da combinação de "Bogotá" (atualização da camada de execução, nomeada em homenagem a um local anterior da Devcon) e "Heze" (atualização da camada de consenso, nomeada em homenagem a uma estrela).
 
-A Hegotá está em fase inicial de planejamento. Seu destaque principal foi escolhido e uma segunda mudança já foi programada, mas o restante do escopo ainda está sendo decidido e nenhuma data foi definida.
+A Hegotá está em fase inicial de planejamento. Quatro mudanças estão programadas para inclusão até o momento, lideradas pelas transações de quadro, mas o escopo completo e as datas de ativação ainda não foram decididos.
 
-## Destaque principal: FOCIL {#focil}
-
-<EipTag upgrade="hegota" id={7805} />
-
-As listas de inclusão aplicadas por escolha de bifurcação (FOCIL, ou EIP-7805) tratam da [resistência à censura](/roadmap/security/#censorship-resistance): garantir que uma transação válida entre em um bloco, mesmo que as pessoas que constroem os blocos prefiram deixá-la de fora.
-
-Hoje, um único [validador](/glossary/#validator) constrói cada bloco e decide quais transações ele contém. Portanto, qualquer pessoa que consiga influenciar construtores de blocos suficientes pode atrasar uma transação, e um usuário não tem como forçar a situação a não ser esperar e torcer.
-
-A FOCIL distribui essa decisão entre muitos validadores. Um comitê propõe uma lista de transações que devem ser incluídas, e as regras do protocolo obrigam o construtor de blocos a honrar essas listas. Censurar uma transação deixa de ser algo que uma parte pode fazer sozinha.
+Em uma [atualização de 8 de dezembro](https://blog.ethereum.org/2026/12/08/pqai-2), a Fundação Ethereum disse que é a favor de focar no primeiro trimestre de 2027 para a Hegotá na Mainnet, para trazer proteções pós-quânticas para a camada de execução do Ethereum. Uma proposta separada para proteção pós-quântica na camada de consenso no mesmo trimestre ainda está sendo desenvolvida. Essas são metas, não datas de ativação confirmadas.
 
 ## Transações de quadro {#frame-transactions}
 
@@ -32,16 +24,29 @@ Uma transação de quadro move a verificação para a própria conta. A conta ex
 
 Como a conta escolhe suas próprias regras, ela também pode escolher um esquema de assinatura que um computador quântico não conseguiria quebrar. Isso torna este um passo em direção à [resistência quântica](/roadmap/security/#quantum-resistance), bem como a melhores carteiras.
 
+## Outras mudanças programadas {#other-scheduled-changes}
+
+- **Registro de chave pós-quântica (EIP-8483)**: Permite que [validadores](/glossary/#validator) e construtores de blocos registrem uma chave pública resistente a computadores quânticos antes de uma futura mudança para assinaturas pós-quânticas. O registro de uma chave não ativa nada por si só.
+- **Nenhum novo validador 0x00 (EIP-8365)**: Impede que novos validadores sejam criados com as [credenciais de saque](/staking/withdrawals/) `0x00` originais. Após a atualização, um depósito que criaria um não cria um validador, e os desenvolvedores principais [concordaram que seu ETH seria queimado](https://forkcast.org/calls/acdc/193/). Os validadores `0x00` existentes continuam funcionando e ainda podem atualizar suas credenciais.
+- **Limpeza da Beacon Chain (EIP-8015)**: Remove campos antigos de depósito e `eth1data` da Beacon Chain que não são mais necessários desde que os depósitos foram movidos para o protocolo na [Pectra](/roadmap/pectra/).
+
 ## O que mais há na Hegotá {#scope}
 
-Ainda não decidido. FOCIL e transações de quadro são as duas mudanças programadas até agora; dezenas de outras foram propostas e nenhuma delas está definida. Esta página permanecerá curta até que o escopo se consolide — para o estado atual da discussão, consulte os recursos abaixo.
+O escopo completo ainda não foi decidido. Os desenvolvedores principais [pretendem finalizá-lo em dezembro de 2026](https://forkcast.org/calls/acde/250/). Consulte os recursos abaixo para ver o status de cada proposta.
 
-As propostas atualmente consideradas para inclusão incluem EIP-3298, EIP-7668, EIP-7906, EIP-7979, EIP-8015, EIP-8131, EIP-8163, EIP-8198, EIP-8250, EIP-8253, EIP-8272, EIP-8279 e EIP-8365. Ser considerada significa que as equipes de clientes estão avaliando uma proposta, não que ela será lançada na Hegotá.
+As propostas atualmente consideradas para inclusão incluem EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 e EIP-8360. Ser considerada significa que as equipes de clientes estão avaliando uma proposta, não que ela será lançada na Hegotá.
+
+## FOCIL {#focil}
+
+As listas de inclusão aplicadas por escolha de bifurcação (FOCIL, ou EIP-7805) foram propostas como o destaque da camada de consenso da Hegotá. Os desenvolvedores principais [recusaram a FOCIL para a Hegotá em 10 de dezembro de 2026](https://forkcast.org/calls/acdc/193/) depois que seus defensores retiraram seu apoio, portanto, ela não faz mais parte desta atualização.
+
+A FOCIL trata da [resistência à censura](/roadmap/security/#censorship-resistance): garantir que uma transação válida entre em um bloco, mesmo que as pessoas que constroem os blocos prefiram deixá-la de fora. Ela distribuiria essa decisão entre muitos validadores. Cada membro de um comitê proporia uma lista de transações que deveriam ser incluídas, e as regras do protocolo obrigariam o construtor de blocos a honrar essas listas.
 
 ## Leitura adicional {#further-reading}
 
 - [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) — status ao vivo de cada proposta
 - [Meta EIP da Hegotá (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
-- [Especificação técnica da EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Especificação técnica da EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
+- [Especificação técnica da EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
+- [Especificação técnica da EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Roteiro do Ethereum](/roadmap/)

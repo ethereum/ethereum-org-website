@@ -23,7 +23,7 @@ Evet. Ethereum 2015'ten bu yana kesintisiz olarak çalışmaktadır. Bu sayfadak
 
 Bugün çoğu Ethereum bloğu bir işbölümü yoluyla bir araya getirilmektedir: uzmanlaşmış oluşturucular yapabilecekleri en değerli bloğu inşa eder ve sırası gelen [doğrulayıcı](/glossary/#validator) en iyi teklifi sunar. Bu, profesyonel blok oluşturmanın [stake](/glossary/#staking)'i en büyük operatörler arasında yoğunlaştırmasını engeller, ancak 2022'den bu yana ağın doğrulayamadığı protokol dışı yazılımlara dayanmaktadır.
 
-**Protokole dahil edilmiş teklifçi-oluşturucu ayrımı (ePBS veya EIP-7732)**, bu ayrımı protokole taşıyarak şu anda blokları oluşturucular ve doğrulayıcılar arasında aktaran üçüncü taraf aracılar olan aktarıcılara (relays) güvenme ihtiyacını ortadan kaldırır. ePBS, 2026 için hedeflenen yaklaşan [Glamsterdam](/roadmap/glamsterdam/) güncellemesinin öne çıkan özelliklerinden biridir. Henüz bir Ana Ağ tarihi belirlenmemiştir; istemci ekipleri bunu devnet'lerde (geçici test ağları) test etmektedir.
+**Protokole dahil edilmiş teklifçi-oluşturucu ayrımı (ePBS veya EIP-7732)**, bu ayrımı protokole taşıyarak, şu anda oluşturucular ve doğrulayıcılar arasında blokları ileten üçüncü taraf aracılar olan aktarıcılara güvenme ihtiyacını ortadan kaldırır. ePBS, 6 Ekim 2026'dan beri Sepolia test ağında yayında olan [Glamsterdam](/roadmap/glamsterdam/) güncellemesinin bir parçasıdır. Hoodi test ağında etkinleştirmenin [15 Aralık 2026 saat 19:12:24 UTC'de yapılması planlanmaktadır](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Çekirdek geliştiriciler, Hoodi güncellemesi sorunsuz geçerse [Ana Ağ için geçici olarak 26 Ocak 2027 tarihini belirlediler](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Teklifçi-oluşturucu ayrımı hakkında daha fazla bilgi</ButtonLink>
 
@@ -31,7 +31,7 @@ Bugün çoğu Ethereum bloğu bir işbölümü yoluyla bir araya getirilmektedir
 
 Sansüre dirençli bir ağ, hiç kimsenin geçerli bir işlemin zincire ulaşmasını engelleyemeyeceği anlamına gelir. **Çatallanma seçimi ile zorunlu kılınan dahil etme listeleri (FOCIL veya EIP-7805)**, birçok doğrulayıcıya bir bloğun neleri içermesi gerektiği konusunda söz hakkı verir: blok oluşturucunun dahil etmesi gereken bekleyen işlemlerin listelerini yayınlarlar. Hiçbir aktör tek başına işleminizi sessizce dışarıda bırakamaz.
 
-FOCIL, Glamsterdam'ı takip eden ve 2027 için hedeflenen Hegotá güncellemesinin mutabakat katmanındaki öne çıkan özelliğidir. ePBS ve FOCIL'in asla test edilmemiş tek bir kombinasyon olarak sunulmaması için kasıtlı olarak Glamsterdam'dan sonraya planlanmıştır. Bekleyen işlemlerin içeriklerini bir bloğa güvenli bir şekilde dahil edilene kadar gizleyecek olan şifrelenmiş mempool'lar (işlem havuzları) üzerine araştırmalar devam etmektedir.
+FOCIL, Glamsterdam'dan sonra planlanan güncelleme olan [Hegotá](/roadmap/hegota/#focil) için önerilmişti, ancak çekirdek geliştiriciler [10 Aralık 2026'da Hegotá için bunu reddetti](https://forkcast.org/calls/acdc/193/). Bekleyen işlemlerin içeriklerini bir bloğa güvenli bir şekilde dahil edilene kadar gizleyecek olan şifrelenmiş bellek havuzları üzerine araştırmalar devam etmektedir.
 
 ## Daha hızlı kesinlik {#faster-finality}
 
@@ -57,7 +57,7 @@ Ethereum, ağı güvende tutmak ve kullanıcı fonlarını korumak için [kripto
 
 Kriptografik geçişleri güvenli bir şekilde planlamak ve yürütmek yıllar alır, bu nedenle hazırlıklar donanım var olmadan çok önce, şimdi yapılmaktadır. Kuantum sonrası güncellemeler gerektirdiği belirlenen dört alan şunlardır: doğrulayıcı mutabakat imzaları (BLS), veri kullanılabilirliği için kullanılan taahhüt şemaları (KZG), hesap imzaları (ECDSA) ve [toplamalar](/glossary/#rollups) tarafından kullanılan sıfır bilgi ispatı (ZK-proof) sistemleri.
 
-Ethereum Vakfı, Ocak 2026'da özel bir **Kuantum Sonrası Güvenlik ekibi** kurdu ve çalışmaları [pq.ethereum.org](https://pq.ethereum.org) adresinden herkese açık olarak takip edilmektedir. Aktif çalışmalar arasında, daha büyük kuantum güvenli imzaları verimli bir şekilde bir araya getiren minimal bir zkVM (leanVM) ile eşleştirilmiş hash tabanlı doğrulayıcı imzaları (leanXMSS) ve 10'dan fazla istemci ekibiyle haftalık birlikte çalışabilirlik devnet'leri yer almaktadır.
+Ethereum Vakfı, Ocak 2026'da özel bir **Post-Kuantum Güvenlik ekibi** kurdu ve çalışmaları [pq.ethereum.org](https://pq.ethereum.org) adresinden herkese açık olarak takip edilmektedir. Aktif çalışmalar arasında, daha büyük kuantum güvenli imzaları verimli bir şekilde bir araya getiren minimal bir zkVM (leanVM) ile eşleştirilmiş hash tabanlı doğrulayıcı imzaları (leanXMSS) ve Aralık 2026 itibarıyla üç post-kuantum test ağı bulunmaktadır.
 
 [Frame İşlemleri (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), [Hegotá'ya dahil edilmek üzere planlanmıştır](https://eips.ethereum.org/EIPS/eip-8081). Bunlar, hesapların yerel [hesap soyutlama](/roadmap/account-abstraction/) aracılığıyla işlemleri nasıl doğrulayacaklarını seçmelerine olanak tanıyarak cüzdanlara kuantum güvenli imzaları benimsemeleri için bir yol sunacaktır. Bu sadece bir adımdır, ağ çapında bir geçiş değildir.
 
@@ -65,7 +65,7 @@ Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef
 
 <ExpandableCard title="Kuantum bilgisayarlar bugün ETH'mi çalabilir mi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Hayır. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Bu sayfada açıklanan çalışmalar, henüz yıllar uzakta olan bir tehdit için erken hazırlıklardır. Kuantum sonrası cüzdanlar kullanıma sunulduğunda, cüzdan yazılımı geçiş sürecinde size rehberlik edecektir. Şimdilik çoğu sahibin hiçbir şey yapmasına gerek yoktur. Önemli miktarda ETH tutuyorsanız veya başkaları için anahtar tutuyorsanız, [şimdi ne yapmanız gerektiğine dair en son kuantum sonrası rehberliği inceleyin](https://pq.ethereum.org/for-you/).
+Hayır. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Yeterli kapasiteye sahip bir makinenin ne zaman var olacağını kimse bilmiyor, bu nedenle Ethereum çok önceden hazırlanıyor. Post-kuantum cüzdanlar kullanıma sunulduğunda, cüzdan yazılımı geçiş sürecinde size rehberlik edecektir. Şimdilik çoğu sahibin hiçbir şey yapmasına gerek yoktur. Önemli miktarda ETH tutuyorsanız veya başkaları için anahtarlar tutuyorsanız, [şimdi ne yapmanız gerektiği konusunda en son post-kuantum rehberliğini inceleyin](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,15 +93,15 @@ Karmaşıklık, hatalar ve güvenlik açıkları için fırsatlar yaratır. Yol 
 
 Devam edenler:
 
-- **Glamsterdam (2026 için hedefleniyor)**: Öne çıkan özellikler ePBS (EIP-7732) ve blok düzeyinde erişim listeleridir (EIP-7928), ayrıca gazın yeniden fiyatlandırılması da değerlendirilmektedir.
-- **Hegotá (2027 için hedefleniyor)**: FOCIL (EIP-7805), mutabakat katmanının öne çıkan özelliğidir. Ayrıca dahil edilmesi planlananlar: EIP-8141 (yerel hesap soyutlama).
+- **Glamsterdam (Sepolia'da yayında)**: Güncelleme, ePBS (EIP-7732), blok düzeyinde erişim listeleri (EIP-7928) ve gaz fiyatlandırmasındaki değişiklikleri içerir. Hoodi etkinleştirmesinin 15 Aralık 2026'da yapılması planlanmaktadır ve Ana Ağ için geçici olarak 26 Ocak 2027 tarihi belirlenmiştir.
+- **Hegotá (planlama aşamasında)**: Çerçeve işlemleri (EIP-8141) ve doğrulayıcılar için post-kuantum anahtar kaydı (EIP-8483) dahil edilmesi planlanan değişiklikler arasındadır. FOCIL (EIP-7805), Aralık 2026'da Hegotá için reddedildi.
 - **Devam eden**: [EVM'yi](/developers/docs/evm/) basitleştirme, istemci uygulamalarını uyumlu hale getirme ve kullanımdan kaldırılan özellikleri aşamalı olarak sonlandırma çabaları istemci ekipleri genelinde devam etmektedir. [Durumsuzluk](/roadmap/statelessness/) (katılımcıların zinciri tüm verilerini depolamadan doğrulamasına izin verme) üzerindeki çalışmalar, önceki [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerini alacak olan kuantum güvenli ikili hash ağaçları etrafında yeniden tasarlanmaktadır. Nihai yaklaşım henüz onaylanmamıştır.
 
 ## Mevcut ilerleme {#current-progress}
 
-2026 ortası itibarıyla:
+Aralık 2026 itibarıyla:
 
-- **Blok oluşturma ve sansür direnci**: ePBS ve blok düzeyinde erişim listeleri Glamsterdam devnet'lerinde çalışmaktadır. FOCIL, 2027 için hedeflenen Hegotá için planlanmaktadır.
+- **Blok oluşturma ve sansür direnci**: ePBS ve blok düzeyinde erişim listeleri, Glamsterdam'ın bir parçası olarak Sepolia'da yayındadır. FOCIL, Aralık 2026'da Hegotá için reddedildi.
 - **Kesinlik**: Minimmit ve daha geniş kapsamlı Lean Ethereum mutabakat çalışmaları, henüz bir çatallanma ataması olmaksızın aktif araştırmada kalmaya devam etmektedir.
 - **Kuantum direnci**: Kuantum sonrası doğrulayıcı imzaları ve mutabakat ispatları üzerindeki çalışmalar devam etmektedir. [Kuantum sonrası değişikliklerin ne zaman gelmesinin beklendiğine](/roadmap/security/quantum-resistance/#timeline) göz atın.
 - **Basitleştirme**: Pectra ve Fusaka yayınlandı; Glamsterdam ve Hegotá bir sonraki temizlik turunu taşıyor.

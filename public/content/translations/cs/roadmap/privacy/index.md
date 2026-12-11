@@ -55,9 +55,9 @@ Rámcové transakce umožňují účtům zvolit si vlastní metodu ověřování
 
 </ExpandableCard>
 
-[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, neboli FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) poskytuje mechanismus vynucování pro soukromé zápisy. Navrhovatelé bloků jsou podle pravidel konsensu povinni zahrnout do svých bloků transakce z agregovaných lokálních seznamů pro zahrnutí, které shromažďují transakce z více zdrojů. Pokud se tvůrce bloku pokusí cenzurovat transakci, která se objevila na seznamech pro zahrnutí, atestující uzly navržený blok zcela odmítnou. FOCIL je naplánován pro [aktualizaci Hegotá](https://forkcast.org/upgrade/hegota/) jako jedna z jejích hlavních funkcí.
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, neboli FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) poskytuje mechanismus vynucování pro soukromé zápisy. Navrhovatelé bloků mají podle pravidel konsenzu povinnost zahrnout do svých bloků transakce z agregovaných lokálních seznamů pro zahrnutí, které shromažďují transakce z více zdrojů. Pokud se tvůrce bloku pokusí cenzurovat transakci, která se objevila na seznamech pro zahrnutí, potvrzující uzly navržený blok zcela odmítnou. FOCIL byl navržen pro [aktualizaci Hegotá](https://forkcast.org/upgrade/hegota/), ale hlavní vývojáři [jej pro Hegotá v prosinci 2026 zamítli](https://forkcast.org/calls/acdc/193/).
 
-Rámcové transakce dávají uživatelům flexibilitu vytvářet transakce chránící soukromí s vlastními schématy podpisů, zatímco FOCIL zajišťuje, že tyto transakce nemohou být selektivně cenzurovány, jakmile vstoupí do mempoolu. Společně řeší dva různé body selhání: jeden umožňuje formát soukromých transakcí, druhý zaručuje jejich zahrnutí. Žádný centrální aktér nemůže zablokovat platný soukromý převod.
+Rámcové transakce dávají uživatelům flexibilitu vytvářet transakce chránící soukromí s vlastními schématy podpisů, zatímco FOCIL by zajistil, že tyto transakce nebudou moci být selektivně cenzurovány, jakmile vstoupí do mempoolu. Společně by řešily dva různé body selhání: jeden umožňuje formát soukromých transakcí, druhý zaručuje jejich zahrnutí. Žádný centrální aktér nemůže zablokovat platný soukromý převod.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Historicky řešení soukromí na úrovni aplikací tříštila likviditu a trp�
 
 Další výzkumné přístupy, které se prosazují pro soukromí transakcí, zahrnují důkazy, které uživatelům umožňují prokázat, že částky transakcí jsou platné, aniž by odhalili skutečné hodnoty (jako jsou bulletproofs a range proofs). Výzkum **důvěrných transakcí** má za cíl skrýt částky a zároveň umožnit síti ověřit, že žádná hodnota není vytvořena ani zničena.
 
-Tato řešení na platební vrstvě staví na infrastruktuře popsané dříve v této části. PIR chrání fázi přípravy, rámcové transakce a FOCIL zajišťují, že se soukromé platby dostanou do mempoolu bez cenzury, a zkVM umožňují komplexní kryptografii potřebnou pro skrytí hodnoty při zachování záruk bezpečnosti sítě.
+Tato řešení na platební vrstvě staví na infrastruktuře popsané dříve v této sekci. PIR chrání přípravnou fázi, rámcové transakce a seznamy pro zahrnutí, jako je FOCIL, by pomohly soukromým platbám dostat se do mempoolu bez cenzury a zkVM umožňují složitou kryptografii potřebnou pro skrytí hodnoty při zachování bezpečnostních záruk sítě.
 
 ## Soukromé dokazování a ochrana identity {#private-proving}
 
@@ -113,7 +113,7 @@ Směřování vývoje soukromí na Ethereu je utvářeno shodou napříč celým
 
 Výzkum a vývoj v oblasti soukromí na Ethereu zahrnuje desítky týmů napříč ekosystémem. Práce postupují na aktualizacích protokolu, řešeních přístupové vrstvy, infrastruktuře identity a nástrojích zohledňujících dodržování předpisů.
 
-**Aktualizace protokolu**: EIP-8141 (Rámcové transakce) a EIP-7805 (FOCIL) jsou naplánovány pro [aktualizaci Hegotá](https://forkcast.org/upgrade/hegota/), další aktualizaci sítě po [Glamsterdamu](/roadmap/glamsterdam/). EIP-8250 (Klíčované nonce) je v aktivním vývoji a EIP-8182 (Chráněné fondy na úrovni protokolu) je otevřeným návrhem. Paralelně dozrává výzkum kolem koprocesorů FHE, které umožní vícestranné šifrované chytré kontrakty.
+**Aktualizace protokolu**: EIP-8141 (Rámcové transakce) je naplánován pro [aktualizaci Hegotá](https://forkcast.org/upgrade/hegota/), další aktualizaci sítě po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) byl pro Hegotá v prosinci 2026 zamítnut. EIP-8250 (Klíčované nonce) je v aktivním vývoji a EIP-8182 (Stíněné fondy na úrovni protokolu) je otevřený návrh. Paralelně s tím dozrává výzkum kolem koprocesorů FHE, které umožní šifrované chytré kontrakty pro více stran.
 
 **Přístupová vrstva**: Výzkum PIR postupuje s aktivními implementacemi, jako je [Raven](https://github.com/hisoka-io/raven), které testují infrastrukturní týmy. SDK peněženky Kohaku je ve vývoji jako open-source reference pro peněženky chránící soukromí.
 

@@ -55,9 +55,9 @@ Las transacciones de marco permiten a las cuentas elegir su propio método de ve
 
 </ExpandableCard>
 
-[**EIP-7805 (Listas de inclusión aplicadas por elección de bifurcación, o FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) proporciona el mecanismo de aplicación para las escrituras privadas. Las reglas de consenso exigen a los proponentes de bloques que incluyan transacciones en sus bloques a partir de listas de inclusión locales agregadas, que recopilan transacciones de múltiples fuentes. Si un constructor de bloques intenta censurar una transacción que apareció en las listas de inclusión, los nodos que atestiguan rechazan el bloque propuesto por completo. FOCIL está programado para la [actualización Hegotá](https://forkcast.org/upgrade/hegota/) como una de sus características principales.
+[**EIP-7805 (Listas de inclusión aplicadas por elección de bifurcación, o FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) proporciona el mecanismo de aplicación para las escrituras privadas. Las reglas de consenso exigen a los proponentes de bloques que incluyan transacciones en sus bloques a partir de listas de inclusión locales agregadas, que recopilan transacciones de múltiples fuentes. Si un constructor de bloques intenta censurar una transacción que apareció en las listas de inclusión, los nodos que atestiguan rechazan el bloque propuesto por completo. FOCIL se propuso para la [actualización Hegotá](https://forkcast.org/upgrade/hegota/), pero los desarrolladores principales [la rechazaron para Hegotá en diciembre de 2026](https://forkcast.org/calls/acdc/193/).
 
-Las transacciones de marco brindan a los usuarios la flexibilidad de construir transacciones que preservan la privacidad con esquemas de firma personalizados, mientras que FOCIL garantiza que esas transacciones no puedan ser censuradas selectivamente una vez que ingresan a la mempool. Juntos abordan dos puntos de falla diferentes: uno habilita el formato de las transacciones privadas, el otro garantiza su inclusión. Ningún actor central puede bloquear una transferencia privada válida.
+Las transacciones de marco brindan a los usuarios la flexibilidad de construir transacciones que preservan la privacidad con esquemas de firma personalizados, mientras que FOCIL garantizaría que esas transacciones no puedan ser censuradas selectivamente una vez que ingresan a la mempool. Juntos abordarían dos puntos de falla diferentes: uno habilita el formato de las transacciones privadas, el otro garantiza su inclusión. Ningún actor central puede bloquear una transferencia privada válida.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Históricamente, las soluciones de privacidad a nivel de aplicación han fractur
 
 Otros enfoques de investigación que se están promoviendo para la privacidad de las transacciones incluyen pruebas que permiten a los usuarios demostrar que los montos de las transacciones son válidos sin revelar los valores reales (como las pruebas de bala o bulletproofs y las pruebas de rango). La investigación sobre **transacciones confidenciales** tiene como objetivo ocultar los montos y, al mismo tiempo, permitir que la red verifique que no se crea ni se destruye ningún valor.
 
-Estas soluciones de la capa de pago se basan en la infraestructura descrita anteriormente en esta sección. PIR protege la fase de preparación, las transacciones de marco y FOCIL garantizan que los pagos privados lleguen a la mempool sin censura, y las zkVM permiten la criptografía compleja requerida para ocultar el valor mientras se mantienen las garantías de seguridad de la red.
+Estas soluciones de la capa de pago se basan en la infraestructura descrita anteriormente en esta sección. PIR protege la fase de preparación, las transacciones de marco y las listas de inclusión como FOCIL ayudarían a que los pagos privados lleguen a la mempool sin censura, y las zkVM permiten la criptografía compleja requerida para ocultar el valor mientras se mantienen las garantías de seguridad de la red.
 
 ## Pruebas privadas y protección de identidad {#private-proving}
 
@@ -113,7 +113,7 @@ La dirección del desarrollo de la privacidad en Ethereum está determinada por 
 
 La investigación y el desarrollo de la privacidad en Ethereum abarcan docenas de equipos en todo el ecosistema. Se está avanzando en las actualizaciones del protocolo, las soluciones de la capa de acceso, la infraestructura de identidad y las herramientas conscientes del cumplimiento.
 
-**Actualizaciones del protocolo**: EIP-8141 (Transacciones de marco) y EIP-7805 (FOCIL) están programadas para la [actualización Hegotá](https://forkcast.org/upgrade/hegota/), la próxima actualización de la red después de [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Nonces con clave) está en desarrollo activo, y EIP-8182 (Fondos ocultos a nivel de protocolo) es una propuesta abierta. En paralelo, la investigación está madurando en torno a los coprocesadores FHE para habilitar contratos inteligentes cifrados multipartitos.
+**Actualizaciones del protocolo**: EIP-8141 (Transacciones de marco) está programada para la [actualización Hegotá](https://forkcast.org/upgrade/hegota/), la próxima actualización de la red después de [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) fue rechazada para Hegotá en diciembre de 2026. EIP-8250 (Nonces con clave) está en desarrollo activo, y EIP-8182 (Fondos ocultos a nivel de protocolo) es una propuesta abierta. En paralelo, la investigación está madurando en torno a los coprocesadores FHE para habilitar contratos inteligentes cifrados multipartitos.
 
 **Capa de acceso**: La investigación de PIR está progresando con implementaciones activas como [Raven](https://github.com/hisoka-io/raven) que están siendo probadas por equipos de infraestructura. El SDK de la billetera Kohaku está en desarrollo como una referencia de código abierto para billeteras que preservan la privacidad.
 

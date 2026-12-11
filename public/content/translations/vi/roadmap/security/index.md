@@ -23,7 +23,7 @@ Ethereum vốn đã là một nền tảng [hợp đồng thông minh](/glossary
 
 Hầu hết các khối Ethereum ngày nay được lắp ráp thông qua sự phân công lao động: các trình tạo block chuyên biệt xây dựng khối có giá trị nhất mà họ có thể, và [trình xác thực](/glossary/#validator) đến lượt sẽ đề xuất ưu đãi tốt nhất. Điều này giúp việc xây dựng khối chuyên nghiệp không tập trung [đặt cọc](/glossary/#staking) vào các nhà điều hành lớn nhất, nhưng kể từ năm 2022, nó đã dựa vào phần mềm ngoài giao thức mà mạng lưới không thể xác minh.
 
-**Tách biệt người đề xuất và người xây dựng (PBS) được tích hợp sẵn (ePBS, hoặc EIP-7732)** đưa sự phân chia này vào giao thức, loại bỏ nhu cầu tin cậy các rơ-le (relay), những người trung gian bên thứ ba hiện đang chuyển các khối giữa các trình tạo block và trình xác thực. ePBS là điểm nhấn của bản nâng cấp [Glamsterdam](/roadmap/glamsterdam/) sắp tới, dự kiến vào năm 2026. Chưa có ngày cụ thể cho Mạng chính; các nhóm máy khách đang thử nghiệm nó trên các devnet (mạng thử nghiệm tạm thời).
+**Việc tách biệt người đề xuất và người xây dựng được tích hợp sẵn (ePBS, hoặc EIP-7732)** đưa sự phân chia này vào giao thức, loại bỏ nhu cầu tin cậy các rơ-le (relay), những người trung gian bên thứ ba hiện đang chuyển các khối giữa người xây dựng và trình xác thực. ePBS là một phần của bản nâng cấp [Glamsterdam](/roadmap/glamsterdam/), đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026. Sự kích hoạt trên mạng thử nghiệm Hoodi được [lên lịch vào ngày 15 tháng 12 năm 2026 lúc 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Các nhà phát triển cốt lõi đã [dự kiến ngày 26 tháng 1 năm 2027 cho Mạng chính](https://forkcast.org/upgrade/glamsterdam), nếu bản nâng cấp Hoodi diễn ra suôn sẻ.
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Tìm hiểu thêm về tách biệt người đề xuất và người xây dựng</ButtonLink>
 
@@ -31,7 +31,7 @@ Hầu hết các khối Ethereum ngày nay được lắp ráp thông qua sự p
 
 Một mạng lưới chống kiểm duyệt có nghĩa là không ai có thể ngăn cản một giao dịch hợp lệ tiếp cận chuỗi. **Danh sách bao gồm được thực thi theo lựa chọn phân nhánh (FOCIL, hoặc EIP-7805)** mang lại cho nhiều trình xác thực tiếng nói về những gì một khối phải bao gồm: họ xuất bản danh sách các giao dịch đang chờ xử lý mà trình tạo block được yêu cầu phải đưa vào. Không một tác nhân đơn lẻ nào có thể âm thầm loại bỏ giao dịch của bạn.
 
-FOCIL là điểm nhấn ở lớp đồng thuận của Hegotá, bản nâng cấp tiếp nối Glamsterdam và dự kiến vào năm 2027. Nó được cố tình lên lịch sau Glamsterdam để ePBS và FOCIL không bao giờ được phát hành dưới dạng một sự kết hợp chưa được thử nghiệm. Nghiên cứu về các mempool được mã hóa, giúp ẩn nội dung của các giao dịch đang chờ cho đến khi chúng được đưa vào một khối một cách an toàn, vẫn đang tiếp tục.
+FOCIL đã được đề xuất cho [Hegotá](/roadmap/hegota/#focil), bản nâng cấp được lên kế hoạch sau Glamsterdam, nhưng các nhà phát triển cốt lõi đã [từ chối nó cho Hegotá vào ngày 10 tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/). Nghiên cứu về các mempool được mã hóa, giúp ẩn nội dung của các giao dịch đang chờ cho đến khi chúng được đưa vào một khối một cách an toàn, vẫn đang tiếp tục.
 
 ## Tính chung cuộc nhanh hơn {#faster-finality}
 
@@ -57,7 +57,7 @@ Ethereum sử dụng [mật mã học](/glossary/#cryptography) để giữ cho 
 
 Các quá trình chuyển đổi mật mã mất nhiều năm để lập kế hoạch và thực hiện một cách an toàn, vì vậy việc chuẩn bị đang diễn ra ngay bây giờ, rất lâu trước khi phần cứng tồn tại. Bốn lĩnh vực đã được xác định là cần nâng cấp hậu lượng tử: chữ ký đồng thuận của trình xác thực (BLS), các lược đồ cam kết được sử dụng cho tính khả dụng của dữ liệu (KZG), chữ ký tài khoản (ECDSA) và các hệ thống Bằng chứng không kiến thức (ZK-proof) được sử dụng bởi các [bản cuộn](/glossary/#rollups).
 
-Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm chữ ký trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
+Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm các chữ ký của trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và tính đến tháng 12 năm 2026, có ba mạng thử nghiệm hậu lượng tử.
 
 [Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) được [lên lịch đưa vào Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Chúng sẽ cho phép các tài khoản chọn cách xác minh giao dịch thông qua [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc, mang lại cho các ví một lộ trình để áp dụng các chữ ký an toàn lượng tử. Đó là một bước tiến, không phải là một cuộc di chuyển trên toàn mạng lưới.
 
@@ -65,7 +65,7 @@ Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng 
 
 <ExpandableCard title="Máy tính lượng tử hiện nay có thể đánh cắp ETH của tôi không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Không. Ngày nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum. Công việc được mô tả trên trang này là sự chuẩn bị sớm cho một mối đe dọa vẫn còn cách xa nhiều năm. Khi các ví hậu lượng tử khả dụng, phần mềm ví sẽ hướng dẫn bạn thực hiện quá trình di chuyển. Hiện tại, hầu hết những người nắm giữ không cần phải làm gì cả. Nếu bạn nắm giữ một lượng lớn ETH hoặc giữ các khóa cho người khác, hãy [kiểm tra hướng dẫn hậu lượng tử mới nhất để biết những việc cần làm ngay bây giờ](https://pq.ethereum.org/for-you/).
+Không. Hiện nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum. Không ai biết khi nào một cỗ máy có khả năng như vậy sẽ tồn tại, vì vậy Ethereum đang chuẩn bị từ rất sớm. Khi các ví hậu lượng tử trở nên khả dụng, phần mềm ví sẽ hướng dẫn bạn quá trình di chuyển. Hiện tại, hầu hết những người nắm giữ không cần phải làm gì cả. Nếu bạn nắm giữ một lượng lớn ETH hoặc giữ khóa cho người khác, hãy [kiểm tra hướng dẫn hậu lượng tử mới nhất để biết những việc cần làm ngay bây giờ](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,15 +93,15 @@ Sự phức tạp tạo cơ hội cho các lỗi và lỗ hổng. Một phần c
 
 Đang tiến hành:
 
-- **Glamsterdam (mục tiêu vào năm 2026)**: Các điểm nhấn là ePBS (EIP-7732) và danh sách truy cập cấp độ khối (EIP-7928), với việc định giá lại Gas cũng đang được xem xét.
-- **Hegotá (dự kiến vào năm 2027)**: FOCIL (EIP-7805) là điểm nhấn ở lớp đồng thuận. Cũng được lên lịch đưa vào: EIP-8141 (trừu tượng hóa tài khoản gốc).
+- **Glamsterdam (đang hoạt động trên Sepolia)**: Bản nâng cấp bao gồm ePBS (EIP-7732), danh sách truy cập cấp độ khối (EIP-7928) và các thay đổi đối với việc định giá Gas. Sự kích hoạt Hoodi được lên lịch vào ngày 15 tháng 12 năm 2026 và Mạng chính được dự kiến vào ngày 26 tháng 1 năm 2027.
+- **Hegotá (đang lập kế hoạch)**: Các giao dịch khung (EIP-8141) và đăng ký khóa hậu lượng tử cho các trình xác thực (EIP-8483) nằm trong số những thay đổi được lên lịch để đưa vào. FOCIL (EIP-7805) đã bị từ chối cho Hegotá vào tháng 12 năm 2026.
 - **Đang diễn ra**: Những nỗ lực nhằm đơn giản hóa [EVM](/developers/docs/evm/), hài hòa các triển khai máy khách và loại bỏ dần các tính năng không dùng nữa vẫn tiếp tục trên các nhóm máy khách. Công việc về [tính phi trạng thái](/roadmap/statelessness/) (cho phép những người tham gia xác minh chuỗi mà không cần lưu trữ tất cả dữ liệu của nó) đang được thiết kế lại xoay quanh các cây mã băm nhị phân an toàn lượng tử, điều này sẽ thay thế thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó. Cách tiếp cận cuối cùng vẫn chưa được xác nhận.
 
 ## Tiến độ hiện tại {#current-progress}
 
-Tính đến giữa năm 2026:
+Tính đến tháng 12 năm 2026:
 
-- **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang chạy trên các devnet của Glamsterdam. FOCIL được lên kế hoạch cho Hegotá, dự kiến vào năm 2027.
+- **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang hoạt động trên Sepolia như một phần của Glamsterdam. FOCIL đã bị từ chối cho Hegotá vào tháng 12 năm 2026.
 - **Tính chung cuộc**: Minimmit và công việc đồng thuận Lean Ethereum rộng lớn hơn vẫn đang được tích cực nghiên cứu và chưa được chỉ định phân nhánh.
 - **Khả năng kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và các bằng chứng đồng thuận vẫn tiếp tục. Xem [thời điểm dự kiến các thay đổi hậu lượng tử sẽ đến](/roadmap/security/quantum-resistance/#timeline).
 - **Đơn giản hóa**: Pectra và Fusaka đã được phát hành; Glamsterdam và Hegotá sẽ mang đến đợt dọn dẹp tiếp theo.
