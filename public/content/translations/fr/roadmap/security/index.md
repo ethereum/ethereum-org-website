@@ -1,13 +1,13 @@
 ---
 title: "Un Ethereum plus sécurisé"
-description: "La feuille de route d'Ethereum renforce aujourd'hui la production de blocs et la résistance à la censure tout en préparant le protocole pour l'ère quantique et des décennies de fonctionnement fiable."
+description: "La feuille de route d'Ethereum renforce aujourd'hui la production de blocs et la résistance à la censure tout en préparant le protocole aux ordinateurs quantiques, aux avancées de l'IA et à des décennies de fonctionnement fiable."
 lang: fr
 image: /images/roadmap/roadmap-security.png
 alt: "Feuille de route d'Ethereum"
 template: roadmap
 summaryPoints:
-  - Des mises à jour de renforcement à court terme, telles que la séparation proposant-constructeur (PBS) intégrée et les listes d'inclusion, sont en développement actif
-  - La préparation post-quantique est en cours des années avant toute menace quantique crédible
+  - Des mises à jour de renforcement à court terme, comme la séparation proposant-constructeur intégrée et les listes d'inclusion, sont en développement actif
+  - Les chercheurs préparent la cryptographie et les logiciels d'Ethereum pour les ordinateurs quantiques et les avancées de l'IA
   - La simplification du protocole élimine la complexité et réduit la surface d'attaque d'Ethereum
 ---
 
@@ -61,15 +61,23 @@ La Fondation Ethereum a formé une **équipe dédiée à la sécurité post-quan
 
 [Les transactions Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sont [prévues pour être incluses dans Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elles permettraient aux comptes de choisir comment vérifier les transactions grâce à l'[abstraction de compte](/roadmap/account-abstraction/) native, offrant aux portefeuilles un moyen d'adopter des signatures post-quantiques. Il s'agit d'une étape, et non d'une migration à l'échelle du réseau.
 
-Le 2 décembre 2026, la Fondation Ethereum a [défini son objectif](https://x.com/ethereumfndn/status/2128199550837948711) d'aider Ethereum à atteindre la sécurité post-quantique avant la fin de 2027. Il s'agit d'un objectif, et non d'une date de mise à jour confirmée.
+En date de décembre 2026, l'[objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/roadmap/) est le premier semestre 2027 pour des transactions résistantes aux ordinateurs quantiques sur le Réseau principal, le côté validateur étant prêt à suivre. Il s'agit d'un objectif, et non d'une date de mise à jour confirmée, et une révision du calendrier est prévue pour janvier 2027.
 
 <ExpandableCard title="Les ordinateurs quantiques peuvent-ils voler mes ETH aujourd'hui ?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Non. Aucun ordinateur quantique ne peut aujourd'hui briser la cryptographie d'Ethereum. Les travaux décrits sur cette page sont une préparation précoce à une menace qui est encore à des années de se concrétiser. Lorsque des portefeuilles post-quantiques seront disponibles, les logiciels de portefeuille vous guideront tout au long de la migration. Pour l'instant, vous n'avez rien à faire.
+Non. Aucun ordinateur quantique actuel ne peut briser la cryptographie d'Ethereum. Les travaux décrits sur cette page sont une préparation précoce à une menace qui est encore à des années de se concrétiser. Lorsque des portefeuilles post-quantiques seront disponibles, les logiciels de portefeuille vous guideront tout au long de la migration. Pour l'instant, la plupart des détenteurs n'ont rien à faire. Si vous détenez une quantité importante d'ETH ou si vous détenez des clés pour d'autres personnes, [consultez les dernières directives post-quantiques pour savoir quoi faire maintenant](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">En savoir plus sur la résistance quantique</ButtonLink>
+
+## Résilience à l'IA {#ai-resilience}
+
+Les modèles d'IA trouvent désormais des bugs dans les logiciels en production plus rapidement que les humains ne peuvent les examiner, et ils commencent à améliorer des algorithmes vieux de plusieurs décennies. Cela met sous pression à la fois les logiciels d'Ethereum et les mathématiques qui sous-tendent sa cryptographie. Contrairement à une attaque quantique, un meilleur algorithme ne nécessiterait aucun nouveau type de matériel.
+
+**Aucune technique d'IA publiquement connue ne peut briser les signatures d'Ethereum aujourd'hui.** Mais la Fondation Ethereum considère désormais l'IA comme la plus urgente des deux menaces, et en décembre 2026, elle a fait de la sécurité post-quantique et de l'IA la priorité absolue pour l'ensemble de son personnel. La réponse est le renforcement : un passage à une cryptographie conservatrice basée sur les hashs, la vérification formelle des composants de base, et de nombreuses équipes clientes indépendantes, de sorte qu'un bug dans l'une d'elles ne fasse pas tomber le réseau.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">En savoir plus sur la résilience à l'IA</ButtonLink>
 
 ## Protocole plus simple et plus efficace {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ En cours :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc fonctionnent sur les devnets de Glamsterdam. FOCIL est prévue pour Hegotá, ciblée pour 2027.
 - **Finalité** : Minimmit et les travaux plus larges sur le consensus Lean Ethereum restent en recherche active sans affectation de fork pour le moment.
-- **Résistance quantique** : Les travaux sur les signatures de validateur et les preuves de consensus post-quantiques se poursuivent. Consultez la [feuille de route post-quantique](/roadmap/security/quantum-resistance/#migration-milestones) pour connaître le dernier objectif en date.
+- **Résistance quantique** : Les travaux sur les signatures de validateur post-quantiques et les preuves de consensus se poursuivent. Découvrez [quand les changements post-quantiques sont censés arriver](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification** : Pectra et Fusaka ont été déployées ; Glamsterdam et Hegotá apportent la prochaine série de nettoyages.
 
 Aucune partie de ce travail n'est terminée, et tous les délais sont des estimations qui peuvent évoluer.
