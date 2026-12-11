@@ -1,14 +1,14 @@
 ---
 title: Ethereum yang lebih aman
-description: Peta jalan Ethereum memperkuat produksi blok dan ketahanan sensor saat ini sambil mempersiapkan protokol untuk komputer kuantum, kemajuan AI, dan operasi yang andal selama puluhan tahun.
+description: Peta jalan Ethereum memperkuat produksi blok dan ketahanan terhadap penyensoran saat ini, sekaligus mempersiapkan protokol untuk komputer kuantum, kemajuan AI, dan operasi yang andal selama puluhan tahun.
 lang: id
 image: /images/roadmap/roadmap-security.png
 alt: Peta jalan Ethereum
 template: roadmap
 summaryPoints:
-  - Peningkatan penguatan jangka pendek seperti pemisahan pengusul-pembangun yang tertanam dan daftar inklusi sedang dalam pengembangan aktif
+  - Peningkatan penguatan jangka pendek seperti pemisahan pengusul-pembangun (PBS) yang tertanam dan daftar inklusi sedang dalam pengembangan aktif
   - Para peneliti sedang mempersiapkan kriptografi dan perangkat lunak Ethereum untuk komputer kuantum dan kemajuan AI
-  - Penyederhanaan protokol menghilangkan kompleksitas dan menyusutkan permukaan serangan Ethereum
+  - Penyederhanaan protokol menghilangkan kompleksitas dan memperkecil permukaan serangan Ethereum
 ---
 
 Ethereum sudah menjadi platform [kontrak pintar](/glossary/#smart-contract) yang sangat aman dan terdesentralisasi. Peta jalan ini bertujuan untuk mempertahankannya selama puluhan tahun dengan **memperkuat jaringan saat ini sambil bersiap menghadapi ancaman yang mungkin baru muncul bertahun-tahun dari sekarang**. Peningkatan jangka pendek dilacak di [forkcast.org](https://forkcast.org), dan draf peta jalan jangka panjang dipublikasikan di [strawmap.org](https://strawmap.org).
@@ -61,9 +61,9 @@ Yayasan Ethereum membentuk **tim Keamanan Pascakuantum** khusus pada Januari 202
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [dijadwalkan untuk disertakan dalam Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ini akan memungkinkan akun memilih cara memverifikasi transaksi melalui [abstraksi akun](/roadmap/account-abstraction/) bawaan, memberikan dompet jalur untuk mengadopsi tanda tangan yang aman dari kuantum. Itu adalah satu langkah, bukan migrasi di seluruh jaringan.
 
-Mulai Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator siap menyusul. Ini adalah target, bukan tanggal peningkatan yang dikonfirmasi, dan peninjauan linimasa direncanakan pada Januari 2027.
+Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator siap menyusul. Ini adalah target, bukan tanggal peningkatan yang dikonfirmasi, dan peninjauan linimasa direncanakan pada Januari 2027.
 
-<ExpandableCard title="Dapatkah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Pekerjaan yang dijelaskan di halaman ini adalah persiapan awal untuk ancaman yang masih bertahun-tahun lagi. Ketika dompet pascakuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, sebagian besar pemegang tidak perlu melakukan apa pun. Jika Anda memegang ETH dalam jumlah yang signifikan atau memegang kunci untuk orang lain, [periksa panduan pascakuantum terbaru untuk mengetahui apa yang harus dilakukan sekarang](https://pq.ethereum.org/for-you/).
 

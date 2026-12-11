@@ -49,27 +49,27 @@ Hai ý tưởng nghiên cứu trước đây, view-merge và [bầu chọn ngư�
 
 <ButtonLink variant="outline" href="/staking/dvt/">Tìm hiểu thêm về công nghệ trình xác thực phân tán</ButtonLink>
 
-## Kháng lượng tử {#quantum-resistance}
+## Khả năng kháng lượng tử {#quantum-resistance}
 
 Ethereum sử dụng [mật mã học](/glossary/#cryptography) để giữ cho mạng lưới an toàn và bảo vệ tiền của người dùng. Cuối cùng, một số phương pháp mật mã này sẽ **dễ bị tổn thương trước các máy tính lượng tử**, vốn có thể giải quyết các vấn đề toán học cụ thể nhanh hơn theo cấp số nhân so với các máy tính cổ điển.
 
-**Hiện nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum.** Phần cứng cần thiết vẫn chưa tồn tại ở quy mô lớn. Nhưng nghiên cứu gần đây cho thấy khoảng cách này đang thu hẹp nhanh hơn dự kiến trước đây. Vào tháng 3 năm 2026, Google Quantum AI đã xuất bản một bài báo ước tính rằng việc phá vỡ mật mã học đường cong elliptic 256-bit (loại mà Ethereum sử dụng cho các chữ ký tài khoản) có thể cần khoảng 1.200 qubit logic, ít hơn khoảng 20 lần so với các ước tính trước đó.
+**Ngày nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum.** Phần cứng cần thiết vẫn chưa tồn tại ở quy mô lớn. Nhưng nghiên cứu gần đây cho thấy khoảng cách này đang thu hẹp nhanh hơn dự kiến trước đây. Vào tháng 3 năm 2026, Google Quantum AI đã công bố một bài báo ước tính rằng việc phá vỡ mật mã học đường cong elliptic 256-bit (loại mà Ethereum sử dụng cho chữ ký tài khoản) có thể cần khoảng 1.200 qubit logic, ít hơn khoảng 20 lần so với các ước tính trước đó.
 
 Các quá trình chuyển đổi mật mã mất nhiều năm để lập kế hoạch và thực hiện một cách an toàn, vì vậy việc chuẩn bị đang diễn ra ngay bây giờ, rất lâu trước khi phần cứng tồn tại. Bốn lĩnh vực đã được xác định là cần nâng cấp hậu lượng tử: chữ ký đồng thuận của trình xác thực (BLS), các lược đồ cam kết được sử dụng cho tính khả dụng của dữ liệu (KZG), chữ ký tài khoản (ECDSA) và các hệ thống Bằng chứng không kiến thức (ZK-proof) được sử dụng bởi các [bản cuộn](/glossary/#rollups).
 
-Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm các chữ ký của trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
+Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng tử** chuyên trách vào tháng 1 năm 2026 và công việc của nhóm được theo dõi công khai tại [pq.ethereum.org](https://pq.ethereum.org). Công việc đang hoạt động bao gồm chữ ký trình xác thực dựa trên mã băm (leanXMSS) kết hợp với một zkVM tối giản (leanVM) giúp tổng hợp các chữ ký an toàn lượng tử lớn hơn một cách hiệu quả, và các devnet tương tác hàng tuần với hơn 10 nhóm máy khách.
 
 [Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) được [lên lịch đưa vào Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Chúng sẽ cho phép các tài khoản chọn cách xác minh giao dịch thông qua [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc, mang lại cho các ví một lộ trình để áp dụng các chữ ký an toàn lượng tử. Đó là một bước tiến, không phải là một cuộc di chuyển trên toàn mạng lưới.
 
 Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/roadmap/) là nửa đầu năm 2027 cho các giao dịch kháng lượng tử trên Mạng chính, với phía trình xác thực sẵn sàng theo sau. Đây là một mục tiêu, không phải là ngày nâng cấp đã được xác nhận, và một đợt đánh giá tiến độ được lên kế hoạch vào tháng 1 năm 2027.
 
-<ExpandableCard title="Máy tính lượng tử có thể đánh cắp ETH của tôi ngay hôm nay không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Máy tính lượng tử hiện nay có thể đánh cắp ETH của tôi không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Không. Hiện nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum. Công việc được mô tả trên trang này là sự chuẩn bị sớm cho một mối đe dọa vẫn còn cách xa nhiều năm. Khi các ví hậu lượng tử khả dụng, phần mềm ví sẽ hướng dẫn bạn thực hiện quá trình di chuyển. Hiện tại, hầu hết những người nắm giữ không cần phải làm gì cả. Nếu bạn nắm giữ một lượng lớn ETH hoặc giữ các khóa cho người khác, hãy [kiểm tra hướng dẫn hậu lượng tử mới nhất để biết những việc cần làm ngay bây giờ](https://pq.ethereum.org/for-you/).
+Không. Ngày nay không có máy tính lượng tử nào có thể phá vỡ mật mã học của Ethereum. Công việc được mô tả trên trang này là sự chuẩn bị sớm cho một mối đe dọa vẫn còn cách xa nhiều năm. Khi các ví hậu lượng tử khả dụng, phần mềm ví sẽ hướng dẫn bạn thực hiện quá trình di chuyển. Hiện tại, hầu hết những người nắm giữ không cần phải làm gì cả. Nếu bạn nắm giữ một lượng lớn ETH hoặc giữ các khóa cho người khác, hãy [kiểm tra hướng dẫn hậu lượng tử mới nhất để biết những việc cần làm ngay bây giờ](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Tìm hiểu thêm về kháng lượng tử</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Tìm hiểu thêm về khả năng kháng lượng tử</ButtonLink>
 
 ## Khả năng phục hồi trước AI {#ai-resilience}
 
@@ -103,7 +103,7 @@ Tính đến giữa năm 2026:
 
 - **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang chạy trên các devnet của Glamsterdam. FOCIL được lên kế hoạch cho Hegotá, dự kiến vào năm 2027.
 - **Tính chung cuộc**: Minimmit và công việc đồng thuận Lean Ethereum rộng lớn hơn vẫn đang được tích cực nghiên cứu và chưa được chỉ định phân nhánh.
-- **Kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và bằng chứng đồng thuận vẫn tiếp tục. Xem [thời điểm dự kiến các thay đổi hậu lượng tử sẽ đến](/roadmap/security/quantum-resistance/#timeline).
+- **Khả năng kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và các bằng chứng đồng thuận vẫn tiếp tục. Xem [thời điểm dự kiến các thay đổi hậu lượng tử sẽ đến](/roadmap/security/quantum-resistance/#timeline).
 - **Đơn giản hóa**: Pectra và Fusaka đã được phát hành; Glamsterdam và Hegotá sẽ mang đến đợt dọn dẹp tiếp theo.
 
 Chưa có phần nào của công việc này hoàn tất và tất cả các mốc thời gian đều là ước tính có thể thay đổi.

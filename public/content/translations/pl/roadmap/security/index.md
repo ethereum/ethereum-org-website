@@ -6,9 +6,9 @@ image: /images/roadmap/roadmap-security.png
 alt: Mapa drogowa Ethereum
 template: roadmap
 summaryPoints:
-  - Krótkoterminowe aktualizacje wzmacniające, takie jak wbudowana separacja proponującego i budującego oraz listy włączeń, są w fazie aktywnego rozwoju
+  - Krótkoterminowe aktualizacje wzmacniające, takie jak wbudowana separacja proponującego i budującego (PBS) oraz listy włączeń, są w fazie aktywnego rozwoju
   - Badacze przygotowują kryptografię i oprogramowanie Ethereum na komputery kwantowe oraz postępy w sztucznej inteligencji
-  - Upraszczanie protokołu usuwa złożoność i zmniejsza powierzchnię ataku na Ethereum
+  - Uproszczenie protokołu usuwa złożoność i zmniejsza powierzchnię ataku na Ethereum
 ---
 
 Ethereum jest już bardzo bezpieczną, zdecentralizowaną platformą [inteligentnych kontraktów](/glossary/#smart-contract). Mapa drogowa ma na celu utrzymanie tego stanu przez dziesięciolecia poprzez **wzmocnienie sieci już dziś, przy jednoczesnym przygotowaniu na zagrożenia, które mogą pojawić się dopiero za wiele lat**. Krótkoterminowe aktualizacje można śledzić na stronie [forkcast.org](https://forkcast.org), a długoterminowy projekt mapy drogowej jest publikowany na stronie [strawmap.org](https://strawmap.org).
@@ -53,7 +53,7 @@ Dwa wcześniejsze pomysły badawcze, view-merge i [tajny wybór lidera](/roadmap
 
 Ethereum wykorzystuje [kryptografię](/glossary/#cryptography), aby zapewnić bezpieczeństwo sieci i chronić środki użytkowników. Z czasem niektóre z tych metod kryptograficznych staną się **podatne na ataki komputerów kwantowych**, które potrafią rozwiązywać określone problemy matematyczne wykładniczo szybciej niż klasyczne maszyny.
 
-**Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum.** Wymagany do tego sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 roku Google Quantum AI opublikowało artykuł, w którym szacuje się, że złamanie 256-bitowej kryptografii krzywych eliptycznych (typu używanego przez Ethereum do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
+**Obecnie żaden komputer kwantowy nie jest w stanie złamać kryptografii Ethereum.** Wymagany do tego sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 roku Google Quantum AI opublikowało artykuł, w którym oszacowano, że złamanie 256-bitowej kryptografii opartej na krzywych eliptycznych (typu używanego przez Ethereum do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
 
 Przejścia kryptograficzne wymagają lat planowania i bezpiecznego wykonania, dlatego przygotowania trwają już teraz, na długo przed powstaniem odpowiedniego sprzętu. Zidentyfikowano cztery obszary wymagające aktualizacji postkwantowych: podpisy konsensusu walidatorów (BLS), schematy zobowiązań używane do dostępności danych (KZG), podpisy kont (ECDSA) oraz systemy dowodów z wiedzą zerową używane przez [rollupy](/glossary/#rollups).
 
@@ -63,9 +63,9 @@ Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwant
 
 Według stanu na grudzień 2026 roku, [celem na postkwantowej mapie drogowej Ethereum](https://pq.ethereum.org/roadmap/) jest pierwsza połowa 2027 roku dla transakcji odpornych na ataki kwantowe w Sieci głównej, a strona walidatorów ma być gotowa w następnej kolejności. Jest to cel, a nie potwierdzona data aktualizacji, a przegląd harmonogramu zaplanowano na styczeń 2027 roku.
 
-<ExpandableCard title="Czy komputery kwantowe mogą dziś ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Czy komputery kwantowe mogą dzisiaj ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Nie. Żaden współczesny komputer kwantowy nie jest w stanie złamać kryptografii Ethereum. Prace opisane na tej stronie to wczesne przygotowania na zagrożenie, które jest jeszcze odległe o lata. Kiedy dostępne staną się portfele postkwantowe, oprogramowanie portfela przeprowadzi Cię przez proces migracji. Na razie większość posiadaczy nie musi nic robić. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
+Nie. Obecnie żaden komputer kwantowy nie jest w stanie złamać kryptografii Ethereum. Prace opisane na tej stronie to wczesne przygotowania na zagrożenie, które jest jeszcze odległe o lata. Kiedy portfele postkwantowe staną się dostępne, oprogramowanie portfela przeprowadzi Cię przez proces migracji. Na razie większość posiadaczy nie musi nic robić. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 

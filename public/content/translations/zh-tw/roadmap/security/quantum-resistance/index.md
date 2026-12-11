@@ -22,9 +22,9 @@ template: roadmap
 
 ## 為什麼抗量子性很重要？ {#why-quantum-resistance-matters}
 
-以太坊使用密碼學來證明資產的歸屬。當您發送交易時，您的錢包會使用私密金鑰對其進行簽章。任何人都可以驗證該簽章，但只有金鑰的擁有者才能建立它。[驗證者](/glossary/#validator)（保護以太坊的電腦）也以相同的方式對新區塊的投票進行簽章。
+以太坊使用密碼學來證明資產的歸屬。當您發送交易時，您的錢包會使用私鑰對其進行簽章。任何人都可以驗證該簽章，但只有金鑰的擁有者才能建立它。[驗證者](/glossary/#validator)（保護以太坊的電腦）也以相同的方式對新區塊的投票進行簽章。
 
-足夠強大的量子電腦可以從公開資訊中推算出私密金鑰並偽造這些簽章。現今的量子電腦規模太小且錯誤率過高，無法做到這一點。沒有人知道何時會出現具備此能力的機器，但[破解現今簽章所需機器的研究估計值](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/)正不斷縮小。
+足夠強大的量子電腦可以從公開資訊中推算出私鑰並偽造這些簽章。現今的量子電腦規模太小且錯誤率過高，無法做到這一點。沒有人知道何時會出現具備此能力的機器，但[破解現今簽章所需機器的研究估計值](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/)正不斷縮小。
 
 及早升級就像在有人拿到合適的鑰匙之前更換門鎖。這讓以太坊有時間仔細設計、測試並推出新的安全方法，而不是在壓力下倉促進行變更。
 
@@ -34,7 +34,7 @@ template: roadmap
 
 ### 保護帳戶 {#protecting-accounts}
 
-一項計畫中的升級將允許錢包新增新型簽章，包括抗量子簽章。其目標是讓您保留現有帳戶並切換其保護方式，而不是將每個代幣轉移到新地址。某些應用程式（例如 DeFi 協議和橋接器）可能也需要進行自身的安全更新。
+一項計畫中的升級將允許錢包新增新型簽章，包括抗量子簽章。其目標是讓您保留現有帳戶並切換其保護方式，而不是將每個代幣轉移到新地址。某些應用程式（例如 DeFi 協議和跨鏈橋）可能也需要進行自身的安全更新。
 
 ### 保護網路 {#protecting-the-network}
 
@@ -42,7 +42,7 @@ template: roadmap
 
 ### 保護擴容網路 {#protecting-scaling-networks}
 
-[第二層](/layer-2/) 網路會將資料發佈到以太坊，以便任何人都可以進行驗證。以太坊用來驗證該資料的方法可能會被量子電腦破解，因此將會被替換。每個第二層網路也需要升級其自身系統，例如橋接器和管理員金鑰。
+[第二層](/layer-2/)網路會將資料發佈到以太坊，以便任何人都可以進行驗證。以太坊用來驗證該資料的方法可能會被量子電腦破解，因此將會被替換。每個第二層網路也需要升級其自身系統，例如跨鏈橋和管理員金鑰。
 
 ## 這些變更何時會發生？ {#timeline}
 
@@ -102,9 +102,9 @@ template: roadmap
 
 </ExpandableCard>
 
-<ExpandableCard title="DeFi 應用程式、橋接器或第二層網路中的資金怎麼辦？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+<ExpandableCard title="DeFi 應用程式、跨鏈橋或第二層網路中的資金怎麼辦？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切換您的帳戶可以保護該帳戶所控制的資產。應用程式、橋接器和第二層網路有其自身的安全性，並將分別進行更新。請關注每個專案自身關於其計畫的公告。
+切換您的帳戶可以保護該帳戶所控制的資產。應用程式、跨鏈橋和第二層網路有其自身的安全性，並將分別進行更新。請關注每個專案自身關於其計畫的公告。
 
 </ExpandableCard>
 

@@ -22,7 +22,7 @@ Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef
 
 ## Kuantum direnci neden önemlidir? {#why-quantum-resistance-matters}
 
-Ethereum, kimin neye sahip olduğunu kanıtlamak için kriptografi kullanır. Bir işlem gönderdiğinizde, cüzdanınız bunu gizli bir anahtarla imzalar. Herkes imzayı kontrol edebilir, ancak onu yalnızca anahtarın sahibi oluşturabilir. Ethereum'u güvence altına alan bilgisayarlar olan [Doğrulayıcılar](/glossary/#validator), yeni bloklardaki oylarını aynı şekilde imzalarlar.
+Ethereum, kimin neye sahip olduğunu kanıtlamak için kriptografi kullanır. Bir işlem gönderdiğinizde, cüzdanınız bunu gizli bir anahtarla imzalar. Herkes imzayı kontrol edebilir, ancak onu yalnızca anahtarın sahibi oluşturabilir. Ethereum'u güvence altına alan bilgisayarlar olan [doğrulayıcılar](/glossary/#validator), yeni bloklardaki oylarını aynı şekilde imzalarlar.
 
 Yeterince güçlü bir kuantum bilgisayar, halka açık bilgilerden gizli bir anahtarı çözebilir ve bu imzaları taklit edebilir. Günümüzün kuantum bilgisayarları bunu yapmak için çok küçük ve çok fazla hata yapıyor. Yetenekli bir makinenin ne zaman var olacağını kimse bilmiyor, ancak [bugünün imzalarını kırmak için gereken makineye dair araştırma tahminleri](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) giderek küçülüyor.
 
@@ -34,7 +34,7 @@ Ethereum, risk altındaki kısımları hash fonksiyonlarına dayalı yöntemlerl
 
 ### Hesapları korumak {#protecting-accounts}
 
-Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine izin verecektir. Amaç, her Token'ı yeni bir adrese taşımak yerine mevcut hesabınızı korumanız ve nasıl güvence altına alındığını değiştirmenizdir. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
+Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine izin verecektir. Amaç, her token'ı yeni bir adrese taşımak yerine mevcut hesabınızı korumanız ve nasıl güvence altına alındığını değiştirmenizdir. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
 
 ### Ağı korumak {#protecting-the-network}
 
@@ -52,7 +52,7 @@ Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritası](https://p
 
 - **Şimdi**: Araştırmacılar ve birkaç bağımsız ekip, test ağlarında yeni yöntemleri geliştiriyor ve test ediyor.
 - **Ocak 2027**: Bu zaman çizelgesinin planlanan bir incelemesi.
-- **2027'nin ilk çeyreği (planlanan)**: Cüzdanların yeni imza türlerini benimsemesine izin veren ilk adımın [Hegotá ağ yükseltmesi](/roadmap/hegota/) için planlanması.
+- **2027'nin ilk çeyreği (planlanan)**: Cüzdanların yeni imza türlerini benimsemesine izin veren ilk adım, [Hegotá ağ yükseltmesi](/roadmap/hegota/) için planlanıyor.
 - **2027'nin ilk yarısı (hedef)**: Ana Ağ üzerinde kuantum dirençli işlemler ve ardından doğrulayıcılar için yükseltmenin hazır olması.
 - **Bundan sonra**: Cüzdanlar, uygulamalar ve kullanıcılar yeni yöntemlere geçer. Bu zaman alacaktır ve kesin bir tarih yoktur.
 
@@ -73,8 +73,8 @@ Cüzdanınızı kuantum güvenli hale getirebileceğini söyleyen hiç kimseyle 
 - **"Kuantum bilgisayarlar zaten kripto çalabiliyor."** Halka açık olarak sergilenen hiçbir kuantum bilgisayar, Ethereum hesaplarını koruyan imzaları kıramaz.
 - **"Kuantum bilgisayarlar tüm Ethereum'u kıracak."** Kriptografisinin yalnızca bir kısmı risk altındadır. Ethereum'un yeni yöntemlerinin kullandığı hash fonksiyonlarının kuantum bilgisayarlar tarafından kırılabildiği bilinmemektedir.
 - **"Ethereum 2027'nin ilk yarısında tamamen kuantum dirençli olacak."** Bu, ağ yükseltmeleri için mevcut hedeftir, kesin bir tarih değildir. Cüzdanlar, uygulamalar ve kullanıcılar bundan sonra geçiş yapacaktır.
-- **"Kuantum güvenli bir cüzdan veya Token satın almam gerekiyor."** Satın almanız gereken hiçbir şey yok. Bunları satanlara karşı temkinli olun.
-- **"Tüm Token'larımı yeni bir adrese taşımam gerekecek."** Plan, hesabınızı korumanıza ve nasıl güvence altına alındığını değiştirmenize izin vermektir.
+- **"Kuantum güvenli bir cüzdan veya token satın almam gerekiyor."** Satın almanız gereken hiçbir şey yok. Bunları satanlara karşı temkinli olun.
+- **"Tüm token'larımı yeni bir adrese taşımam gerekecek."** Plan, hesabınızı korumanıza ve nasıl güvence altına alındığını değiştirmenize izin vermektir.
 
 ## Sıkça sorulan sorular {#faq}
 
@@ -86,7 +86,7 @@ Bu hala açık bir sorudur. Bazı hesaplar yıllardır kullanılmamaktadır. Sah
 
 <ExpandableCard title="Bazı hesaplar diğerlerinden daha mı fazla riske açık?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Evet, biraz. Bir hesap ilk işlemini gönderdiğinde, açık anahtarı zincir içi görünür hale gelir. Gelecekteki bir kuantum bilgisayarın hesaba saldırmak için bu açık anahtara ihtiyacı olacaktır. Yalnızca fon almış ve zincir içi yayınlanmış bir imzası (Token izni gibi) hiç olmamış hesaplar, yalnızca adreslerini gösterir ve bu da biraz ekstra koruma sağlar. Yine de tüm hesaplar, kullanıma sunulduğunda yeni yöntemlere geçmelidir.
+Evet, biraz. Bir hesap ilk işlemini gönderdiğinde, açık anahtarı zincir içi görünür hale gelir. Gelecekteki bir kuantum bilgisayarın hesaba saldırmak için bu açık anahtara ihtiyacı olacaktır. Yalnızca fon almış ve zincir içi yayınlanmış bir imzası (token izni gibi) hiç olmamış hesaplar, yalnızca adreslerini gösterir ve bu da biraz ekstra koruma sağlar. Yine de tüm hesaplar, kullanıma sunulduğunda yeni yöntemlere geçmelidir.
 
 </ExpandableCard>
 

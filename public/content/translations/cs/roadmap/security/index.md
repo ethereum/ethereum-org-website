@@ -6,7 +6,7 @@ image: /images/roadmap/roadmap-security.png
 alt: "Plán vývoje Etherea"
 template: roadmap
 summaryPoints:
-  - Krátkodobé aktualizace pro posílení bezpečnosti, jako je zakotvené oddělení navrhovatele a tvůrce a seznamy pro zahrnutí, jsou v aktivním vývoji
+  - Krátkodobá vylepšení zabezpečení, jako je zakotvené oddělení navrhovatele a tvůrce a seznamy pro zahrnutí, jsou v aktivním vývoji
   - Výzkumníci připravují kryptografii a software Etherea na kvantové počítače a pokroky v umělé inteligenci
   - Zjednodušení protokolu odstraňuje složitost a zmenšuje prostor pro útoky na Ethereum
 ---
@@ -63,9 +63,9 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/roadmap/) první polovina roku 2027 pro kvantově odolné transakce na Mainnetu, přičemž strana validátorů by měla být připravena následovat. Jedná se o cíl, nikoli o potvrzené datum upgradu, a revize časového plánu je naplánována na leden 2027.
 
-<ExpandableCard title="Mohou mi dnes kvantové počítače ukrást mé ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Ne. Žádný dnešní kvantový počítač nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je stále vzdálená několik let. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Většina držitelů zatím nemusí dělat nic. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
+Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je ještě roky vzdálená. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Většina držitelů zatím nemusí dělat nic. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 

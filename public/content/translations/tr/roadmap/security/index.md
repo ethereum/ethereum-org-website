@@ -1,6 +1,6 @@
 ---
 title: "Daha güvenli bir Ethereum"
-description: "Ethereum'un yol haritası, protokolü kuantum bilgisayarlara, yapay zeka alanındaki gelişmelere ve onlarca yıllık güvenilir operasyona hazırlarken, bugün blok üretimini ve sansür direncini güçlendiriyor."
+description: "Ethereum'un yol haritası, protokolü kuantum bilgisayarlara, yapay zeka alanındaki gelişmelere ve onlarca yıllık güvenilir operasyona hazırlarken bugün blok üretimini ve sansür direncini güçlendiriyor."
 lang: tr
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum yol haritası"
@@ -53,7 +53,7 @@ Daha önceki iki araştırma fikri olan view-merge ve [gizli lider seçimi](/roa
 
 Ethereum, ağı güvende tutmak ve kullanıcı fonlarını korumak için [kriptografi](/glossary/#cryptography) kullanır. Sonunda, bu kriptografik yöntemlerden bazıları, belirli matematiksel problemleri klasik makinelerden katlanarak daha hızlı çözebilen **kuantum bilgisayarlara karşı savunmasız** hale gelecektir.
 
-**Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz.** Gerekli donanım henüz geniş ölçekte mevcut değildir. Ancak son araştırmalar, aradaki farkın daha önce beklenenden daha hızlı kapandığını gösteriyor. Mart 2026'da Google Quantum AI, 256 bit eliptik eğri kriptografisini (Ethereum'un hesap imzaları için kullandığı tür) kırmanın kabaca 1.200 mantıksal kübit gerektirebileceğini ve bunun önceki tahminlerden yaklaşık 20 kat daha az olduğunu öngören bir makale yayınladı.
+**Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz.** Gerekli donanım henüz yeterli ölçekte mevcut değildir. Ancak son araştırmalar, aradaki farkın daha önce beklenenden daha hızlı kapandığını göstermektedir. Mart 2026'da Google Quantum AI, 256 bitlik eliptik eğri kriptografisini (Ethereum'un hesap imzaları için kullandığı tür) kırmanın, önceki tahminlerden yaklaşık 20 kat daha az olan kabaca 1.200 mantıksal kübit gerektirebileceğini tahmin eden bir makale yayınladı.
 
 Kriptografik geçişleri güvenli bir şekilde planlamak ve yürütmek yıllar alır, bu nedenle hazırlıklar donanım var olmadan çok önce, şimdi yapılmaktadır. Kuantum sonrası güncellemeler gerektirdiği belirlenen dört alan şunlardır: doğrulayıcı mutabakat imzaları (BLS), veri kullanılabilirliği için kullanılan taahhüt şemaları (KZG), hesap imzaları (ECDSA) ve [toplamalar](/glossary/#rollups) tarafından kullanılan sıfır bilgi ispatı (ZK-proof) sistemleri.
 
