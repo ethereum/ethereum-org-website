@@ -6,7 +6,7 @@ image: /images/roadmap/roadmap-security.png
 alt: Roadmap di Ethereum
 template: roadmap
 summaryPoints:
-  - Gli aggiornamenti di rafforzamento a breve termine, come la separazione proponente-costruttore integrata e le liste di inclusione, sono in fase di sviluppo attivo
+  - Gli aggiornamenti di rafforzamento a breve termine, come la separazione proponente-costruttore (PBS) integrata e le liste di inclusione, sono in fase di sviluppo attivo
   - I ricercatori stanno preparando la crittografia e il software di Ethereum per i computer quantistici e i progressi dell'IA
   - La semplificazione del protocollo rimuove la complessità e riduce la superficie di attacco di Ethereum
 ---
@@ -61,15 +61,15 @@ La Fondazione Ethereum ha formato un **team dedicato alla sicurezza post-quantis
 
 [Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
 
-A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/roadmap/) è la prima metà del 2027 per le transazioni resistenti ai quanti sulla Mainnet, con il lato dei validatori pronto a seguire. Questo è un obiettivo, non una data di aggiornamento confermata, e una revisione delle tempistiche è prevista per gennaio 2027.
+A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/roadmap/) è la prima metà del 2027 per le transazioni resistenti ai computer quantistici sulla Mainnet, con il lato dei validatori pronto a seguire. Questo è un obiettivo, non una data di aggiornamento confermata, e una revisione delle tempistiche è prevista per gennaio 2027.
 
 <ExpandableCard title="I computer quantistici possono rubare i miei ETH oggi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-No. Nessun computer quantistico oggi può violare la crittografia di Ethereum. Il lavoro descritto in questa pagina è una preparazione iniziale per una minaccia che è ancora lontana anni. Quando i portafogli post-quantistici diventeranno disponibili, il software del portafoglio ti guiderà attraverso la migrazione. Per ora, la maggior parte dei detentori non deve fare nulla. Se detieni una quantità significativa di ETH o detieni chiavi per altri, [controlla le ultime linee guida post-quantistiche su cosa fare ora](https://pq.ethereum.org/for-you/).
+No. Oggi nessun computer quantistico può violare la crittografia di Ethereum. Il lavoro descritto in questa pagina è una preparazione anticipata per una minaccia che è ancora lontana anni. Quando i portafogli post-quantistici diventeranno disponibili, il software del portafoglio ti guiderà attraverso la migrazione. Per ora, la maggior parte dei detentori non deve fare nulla. Se detieni una quantità significativa di ETH o detieni chiavi per altri, [controlla le ultime linee guida post-quantistiche su cosa fare ora](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Maggiori informazioni sulla resistenza ai quanti</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Maggiori informazioni sulla resistenza quantistica</ButtonLink>
 
 ## Resilienza all'IA {#ai-resilience}
 
@@ -103,7 +103,7 @@ A metà del 2026:
 
 - **Costruzione di blocchi e resistenza alla censura**: l'ePBS e le liste di accesso a livello di blocco sono in esecuzione sulle devnet di Glamsterdam. FOCIL è pianificato per Hegotá, previsto per il 2027.
 - **Definitività**: Minimmit e il più ampio lavoro sul consenso di Lean Ethereum rimangono in fase di ricerca attiva senza ancora alcuna assegnazione a un fork.
-- **Resistenza ai quanti**: continua il lavoro sulle firme dei validatori post-quantistici e sulle prove di consenso. Scopri [quando è previsto l'arrivo dei cambiamenti post-quantistici](/roadmap/security/quantum-resistance/#timeline).
+- **Resistenza quantistica**: Continua il lavoro sulle firme dei validatori e sulle prove di consenso post-quantistiche. Scopri [quando è previsto l'arrivo dei cambiamenti post-quantistici](/roadmap/security/quantum-resistance/#timeline).
 - **Semplificazione**: Pectra e Fusaka sono stati rilasciati; Glamsterdam ed Hegotá portano con sé il prossimo ciclo di pulizie.
 
 Nessuna parte di questo lavoro è terminata e tutte le tempistiche sono stime che potrebbero subire variazioni.
