@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Gundua biashara",
   "page-index-simulator-cta": "Jaribu miongozo zaidi",
   "page-index-latest-updates-title": "Masasisho ya hivi punde ya Ethereum",
-  "page-index-latest-updates-cta": "Tazama zaidi"
+  "page-index-latest-updates-cta": "Tazama zaidi",
+  "page-index-futureproof-title": "Kuandaa Ethereum kwa ukokotoaji wa kwanta na AI",
+  "page-index-futureproof-description": "Ethereum iko salama dhidi ya kompyuta za kwanta na AI leo. Imekuwa ikijiandaa kwa wakati huu kwa miaka kadhaa, na kazi hiyo sasa inaharakishwa. Watafiti, wasanidi programu na timu za wateja wanaboresha kriptografia ya mtandao, ili Ethereum ibaki salama bila kuathiri maadili yake ya msingi.",
+  "page-index-futureproof-today-label": "Leo",
+  "page-index-futureproof-today-value": "Salama",
+  "page-index-futureproof-today-description": "Hakuna kompyuta ya kwanta inayojulikana leo inayoweza kuvunja saini za Ethereum.",
+  "page-index-futureproof-target-label": "Lengo",
+  "page-index-futureproof-target-value": "H1 2027",
+  "page-index-futureproof-target-description": "Lengo kubwa, na linaloweza kufikiwa.",
+  "page-index-futureproof-track-record-label": "Imefanywa hapo awali",
+  "page-index-futureproof-track-record-value": "Bila kukatika",
+  "page-index-futureproof-track-record-description": "Unganisho lilibadilisha injini ya Ethereum katikati ya safari. Wakati huu, tutabadilisha kufuli.",
+  "page-index-futureproof-cta-primary": "Gundua Misheni ya PQAI",
+  "page-index-futureproof-cta-security": "Kaa salama",
+  "page-index-futureproof-pill": "Ethereum inajiandaa kwa ukokotoaji wa kwanta na AI. <strong>Tazama mpango</strong>"
 }

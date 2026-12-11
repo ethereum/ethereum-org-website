@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-12-03T23:06:21.292Z",
-  "rootHash": "7daf235dfb2a",
+  "generatedAt": "2026-12-11T23:02:21.137Z",
+  "rootHash": "8921fada8330",
   "tree": {
-    "contentHash": "c776ca0b4bfe",
-    "anchorHash": "c4a12feb3223",
+    "contentHash": "b0e81c09dcaf",
+    "anchorHash": "7d4f02c4ec1f",
     "children": {
       "page-find-wallet-description": {
         "contentHash": "87fd5cc5aa8b",
@@ -84,7 +84,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-open-source-desc": {
-        "contentHash": "3ba181ad2c45",
+        "contentHash": "b020b511e30f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-find-wallet-source-available": {
+        "contentHash": "b934df3582d3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-non-custodial": {
@@ -828,6 +832,7 @@
       "page-find-wallet-results-label",
       "page-find-wallet-open-source",
       "page-find-wallet-open-source-desc",
+      "page-find-wallet-source-available",
       "page-find-wallet-non-custodial",
       "page-find-wallet-non-custodial-desc",
       "page-find-wallet-hardware-wallet-support",
@@ -964,5 +969,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "8919aac5a331df624df7e2b8a660a8828b0ce09e"
+  "sourceCommitSha": "5caa986d5ae7462b9e026934b3efed8025851df1"
 }

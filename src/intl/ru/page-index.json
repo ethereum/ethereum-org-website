@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Изучить решения для бизнеса",
   "page-index-simulator-cta": "Попробовать больше руководств",
   "page-index-latest-updates-title": "Последние обновления Эфириума",
-  "page-index-latest-updates-cta": "Посмотреть больше"
+  "page-index-latest-updates-cta": "Посмотреть больше",
+  "page-index-futureproof-title": "Подготовка Эфириума к квантовым вычислениям и ИИ",
+  "page-index-futureproof-description": "Сегодня Эфириум защищен от квантовых компьютеров и ИИ. Он готовился к этому моменту годами, и сейчас эта работа ускоряется. Исследователи, разработчики и команды клиентов обновляют криптографию сети, чтобы Эфириум оставался в безопасности без ущерба для своих основных ценностей.",
+  "page-index-futureproof-today-label": "Сегодня",
+  "page-index-futureproof-today-value": "Защищен",
+  "page-index-futureproof-today-description": "Ни один известный на сегодня квантовый компьютер не может взломать подписи Эфириума.",
+  "page-index-futureproof-target-label": "Цель",
+  "page-index-futureproof-target-value": "1-е полугодие 2027 г.",
+  "page-index-futureproof-target-description": "Амбициозная, но достижимая цель.",
+  "page-index-futureproof-track-record-label": "Уже делали",
+  "page-index-futureproof-track-record-value": "Без простоев",
+  "page-index-futureproof-track-record-description": "Слияние изменило двигатель Эфириума прямо в полете. На этот раз мы поменяем замки.",
+  "page-index-futureproof-cta-primary": "Изучить миссию PQAI",
+  "page-index-futureproof-cta-security": "Оставайтесь в безопасности",
+  "page-index-futureproof-pill": "Эфириум готовится к квантовым вычислениям и ИИ. <strong>Посмотреть план</strong>"
 }

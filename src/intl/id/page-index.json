@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Jelajahi perusahaan",
   "page-index-simulator-cta": "Coba lebih banyak panduan",
   "page-index-latest-updates-title": "Pembaruan Ethereum terbaru",
-  "page-index-latest-updates-cta": "Lihat selengkapnya"
+  "page-index-latest-updates-cta": "Lihat selengkapnya",
+  "page-index-futureproof-title": "Mempersiapkan Ethereum untuk komputasi kuantum dan AI",
+  "page-index-futureproof-description": "Ethereum aman dari komputer kuantum dan AI saat ini. Ethereum telah mempersiapkan momen ini selama bertahun-tahun, dan pekerjaan tersebut kini semakin dipercepat. Para peneliti, pengembang, dan tim klien sedang meningkatkan kriptografi jaringan, sehingga Ethereum tetap aman tanpa mengorbankan nilai-nilai intinya.",
+  "page-index-futureproof-today-label": "Saat ini",
+  "page-index-futureproof-today-value": "Aman",
+  "page-index-futureproof-today-description": "Saat ini tidak ada komputer kuantum yang diketahui dapat membobol tanda tangan Ethereum.",
+  "page-index-futureproof-target-label": "Target",
+  "page-index-futureproof-target-value": "H1 2027",
+  "page-index-futureproof-target-description": "Target yang ambisius, namun dapat dicapai.",
+  "page-index-futureproof-track-record-label": "Pernah dilakukan sebelumnya",
+  "page-index-futureproof-track-record-value": "Nol waktu henti",
+  "page-index-futureproof-track-record-description": "The Merge mengubah mesin Ethereum saat sedang beroperasi. Kali ini, kami akan mengganti kuncinya.",
+  "page-index-futureproof-cta-primary": "Jelajahi Misi PQAI",
+  "page-index-futureproof-cta-security": "Tetap aman",
+  "page-index-futureproof-pill": "Ethereum sedang bersiap untuk komputasi kuantum dan AI. <strong>Lihat rencananya</strong>"
 }

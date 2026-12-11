@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "एंटरप्राइझ एक्सप्लोर करा",
   "page-index-simulator-cta": "अधिक मार्गदर्शक वापरून पहा",
   "page-index-latest-updates-title": "नवीनतम इथेरियम अपडेट्स",
-  "page-index-latest-updates-cta": "अधिक पहा"
+  "page-index-latest-updates-cta": "अधिक पहा",
+  "page-index-futureproof-title": "क्वांटम कम्प्युटिंग आणि AI साठी इथेरियमला तयार करणे",
+  "page-index-futureproof-description": "इथेरियम आज क्वांटम कम्प्युटर्स आणि AI पासून सुरक्षित आहे. ते या क्षणासाठी अनेक वर्षांपासून तयारी करत आहे, आणि त्या कामाला आता वेग आला आहे. संशोधक, डेव्हलपर्स आणि क्लायंट टीम्स नेटवर्कचे गूढलेखन अपग्रेड करत आहेत, जेणेकरून इथेरियम त्याच्या मूळ मूल्यांशी तडजोड न करता सुरक्षित राहील.",
+  "page-index-futureproof-today-label": "आज",
+  "page-index-futureproof-today-value": "सुरक्षित",
+  "page-index-futureproof-today-description": "आज ज्ञात असलेला कोणताही क्वांटम कम्प्युटर इथेरियमच्या स्वाक्षऱ्या तोडू शकत नाही.",
+  "page-index-futureproof-target-label": "लक्ष्य",
+  "page-index-futureproof-target-value": "H1 2027",
+  "page-index-futureproof-target-description": "एक महत्त्वाकांक्षी लक्ष्य, आणि साध्य करण्यायोग्य.",
+  "page-index-futureproof-track-record-label": "यापूर्वी केले आहे",
+  "page-index-futureproof-track-record-value": "शून्य डाउनटाइम",
+  "page-index-futureproof-track-record-description": "द मर्ज ने इथेरियमचे इंजिन चालू असतानाच बदलले. यावेळी, आम्ही कुलूप बदलणार आहोत.",
+  "page-index-futureproof-cta-primary": "मिशन PQAI एक्सप्लोर करा",
+  "page-index-futureproof-cta-security": "सुरक्षित राहा",
+  "page-index-futureproof-pill": "इथेरियम क्वांटम कम्प्युटिंग आणि AI साठी तयारी करत आहे. <strong>प्लॅन पहा</strong>"
 }

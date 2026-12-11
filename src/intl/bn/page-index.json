@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "এন্টারপ্রাইজ অন্বেষণ করুন",
   "page-index-simulator-cta": "আরও গাইড ব্যবহার করে দেখুন",
   "page-index-latest-updates-title": "ইথেরিয়ামের সর্বশেষ আপডেট",
-  "page-index-latest-updates-cta": "আরও দেখুন"
+  "page-index-latest-updates-cta": "আরও দেখুন",
+  "page-index-futureproof-title": "কোয়ান্টাম কম্পিউটিং এবং AI-এর জন্য ইথেরিয়ামকে প্রস্তুত করা",
+  "page-index-futureproof-description": "ইথেরিয়াম আজ কোয়ান্টাম কম্পিউটার এবং AI থেকে নিরাপদ। এটি বছরের পর বছর ধরে এই মুহূর্তের জন্য প্রস্তুতি নিচ্ছে এবং সেই কাজ এখন ত্বরান্বিত হচ্ছে। গবেষক, ডেভেলপার এবং ক্লায়েন্ট টিমগুলো নেটওয়ার্কের ক্রিপ্টোগ্রাফি আপগ্রেড করছে, যাতে ইথেরিয়াম এর মূল মূল্যবোধের সাথে আপস না করেই সুরক্ষিত থাকে।",
+  "page-index-futureproof-today-label": "আজ",
+  "page-index-futureproof-today-value": "নিরাপদ",
+  "page-index-futureproof-today-description": "বর্তমানে পরিচিত কোনো কোয়ান্টাম কম্পিউটার ইথেরিয়ামের সিগনেচার ভাঙতে পারে না।",
+  "page-index-futureproof-target-label": "লক্ষ্য",
+  "page-index-futureproof-target-value": "H1 2027",
+  "page-index-futureproof-target-description": "একটি উচ্চাভিলাষী লক্ষ্য এবং এটি অর্জনযোগ্য।",
+  "page-index-futureproof-track-record-label": "আগে করা হয়েছে",
+  "page-index-futureproof-track-record-value": "জিরো ডাউনটাইম",
+  "page-index-futureproof-track-record-description": "দ্য মার্জ চলন্ত অবস্থাতেই ইথেরিয়ামের ইঞ্জিন পরিবর্তন করেছিল। এবার, আমরা তালাগুলো পরিবর্তন করব।",
+  "page-index-futureproof-cta-primary": "Mission PQAI অন্বেষণ করুন",
+  "page-index-futureproof-cta-security": "নিরাপদে থাকুন",
+  "page-index-futureproof-pill": "ইথেরিয়াম কোয়ান্টাম কম্পিউটিং এবং AI-এর জন্য প্রস্তুতি নিচ্ছে। <strong>পরিকল্পনাটি দেখুন</strong>"
 }
