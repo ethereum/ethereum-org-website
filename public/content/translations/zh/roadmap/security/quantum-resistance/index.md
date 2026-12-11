@@ -34,7 +34,7 @@ template: roadmap
 
 ### 保护账户 {#protecting-accounts}
 
-一项计划中的升级将允许钱包添加新类型的签名，包括抗量子签名。其目标是让你保留现有账户并更改其保护方式，而不是将每个代币转移到新地址。一些应用程序（如 DeFi 协议和桥接）可能也需要进行自身的安全更新。
+一项计划中的升级将允许钱包添加新类型的签名，包括抗量子签名。其目标是让你保留现有账户并更改其保护方式，而不是将每个代币转移到新地址。一些应用程序（如 DeFi 协议和跨链桥）可能也需要进行自身的安全更新。
 
 ### 保护网络 {#protecting-the-network}
 
@@ -42,7 +42,7 @@ template: roadmap
 
 ### 保护扩容网络 {#protecting-scaling-networks}
 
-[二层网络](/layer-2/) 将数据发布到以太坊，以便任何人都可以验证。以太坊用于验证该数据的方法可能会被量子计算机破解，因此它将被替换。每个二层网络也需要升级其自身的系统，例如桥接和管理员密钥。
+[二层网络](/layer-2/)将数据发布到以太坊，以便任何人都可以验证。以太坊用于验证该数据的方法可能会被量子计算机破解，因此它将被替换。每个二层网络也需要升级其自身的系统，例如跨链桥和管理员密钥。
 
 ## 这些变化何时发生？ {#timeline}
 
@@ -102,9 +102,9 @@ template: roadmap
 
 </ExpandableCard>
 
-<ExpandableCard title="DeFi 应用程序、桥接或二层网络中的资金怎么办？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+<ExpandableCard title="DeFi 应用程序、跨链桥或二层网络中的资金怎么办？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切换你的账户可以保护该账户所控制的资产。应用程序、桥接和二层网络拥有自身的安全性，并将分别进行更新。请关注每个项目自己发布的计划公告。
+切换你的账户可以保护该账户所控制的资产。应用程序、跨链桥和二层网络拥有自身的安全性，并将分别进行更新。请关注每个项目自己发布的计划公告。
 
 </ExpandableCard>
 

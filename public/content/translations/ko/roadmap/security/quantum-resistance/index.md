@@ -34,7 +34,7 @@ template: roadmap
 
 ### 계정 보호 {#protecting-accounts}
 
-계획된 업그레이드를 통해 지갑은 양자 내성 서명을 포함한 새로운 유형의 서명을 추가할 수 있게 됩니다. 목표는 모든 토큰을 새로운 주소로 옮기는 대신, 기존 계정을 유지하면서 보안 방식을 전환하는 것입니다. DeFi 프로토콜이나 브리지와 같은 일부 앱들도 자체적인 보안 업데이트가 필요할 수 있습니다.
+계획된 업그레이드를 통해 지갑은 양자 내성 서명을 포함한 새로운 유형의 서명을 추가할 수 있게 됩니다. 목표는 모든 토큰을 새로운 주소로 옮기는 대신, 기존 계정을 유지하면서 보안 방식을 전환하는 것입니다. DeFi 프로토콜이나 브릿지와 같은 일부 앱들도 자체적인 보안 업데이트가 필요할 수 있습니다.
 
 ### 네트워크 보호 {#protecting-the-network}
 
@@ -42,7 +42,7 @@ template: roadmap
 
 ### 확장성 네트워크 보호 {#protecting-scaling-networks}
 
-[레이어 2](/layer-2/) 네트워크는 누구나 확인할 수 있도록 이더리움에 데이터를 게시합니다. 이더리움이 해당 데이터를 검증하는 데 사용하는 방식은 양자 컴퓨터에 의해 깨질 수 있으므로 대체될 것입니다. 각 레이어 2 네트워크도 브리지나 관리자 키와 같은 자체 시스템을 업그레이드해야 합니다.
+[레이어 2](/layer-2/) 네트워크는 누구나 확인할 수 있도록 이더리움에 데이터를 게시합니다. 이더리움이 해당 데이터를 검증하는 데 사용하는 방식은 양자 컴퓨터에 의해 깨질 수 있으므로 대체될 것입니다. 각 레이어 2 네트워크도 브릿지나 관리자 키와 같은 자체 시스템을 업그레이드해야 합니다.
 
 ## 변경 사항은 언제 적용되나요? {#timeline}
 
@@ -102,9 +102,9 @@ template: roadmap
 
 </ExpandableCard>
 
-<ExpandableCard title="DeFi 앱, 브리지 또는 레이어 2 네트워크의 자금은 어떻게 되나요?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+<ExpandableCard title="DeFi 앱, 브릿지 또는 레이어 2 네트워크의 자금은 어떻게 되나요?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-계정을 전환하면 해당 계정이 제어하는 자산이 보호됩니다. 앱, 브리지 및 레이어 2 네트워크는 자체 보안을 갖추고 있으며 별도로 업데이트될 것입니다. 각 프로젝트의 계획에 대한 자체 공지를 따르세요.
+계정을 전환하면 해당 계정이 제어하는 자산이 보호됩니다. 앱, 브릿지 및 레이어 2 네트워크는 자체 보안을 갖추고 있으며 별도로 업데이트될 것입니다. 각 프로젝트의 계획에 대한 자체 공지를 따르세요.
 
 </ExpandableCard>
 
