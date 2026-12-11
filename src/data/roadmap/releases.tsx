@@ -247,20 +247,19 @@ export const getReleasesData = (t: TranslationFunction): Release[] => [
     content: (
       <>
         <p>
-          <strong>{t("page-roadmap-hegota-focil-title")}</strong>
-        </p>
-        <ul>
-          <li>{t("page-roadmap-hegota-focil-item-1")}</li>
-          <li>{t("page-roadmap-hegota-focil-item-2")}</li>
-          <li>{t("page-roadmap-hegota-focil-item-3")}</li>
-        </ul>
-        <p>
           <strong>{t("page-roadmap-hegota-frame-title")}</strong>
         </p>
         <ul>
           <li>{t("page-roadmap-hegota-frame-item-1")}</li>
           <li>{t("page-roadmap-hegota-frame-item-2")}</li>
           <li>{t("page-roadmap-hegota-frame-item-3")}</li>
+        </ul>
+        <p>
+          <strong>{t("page-roadmap-hegota-pq-keys-title")}</strong>
+        </p>
+        <ul>
+          <li>{t("page-roadmap-hegota-pq-keys-item-1")}</li>
+          <li>{t("page-roadmap-hegota-pq-keys-item-2")}</li>
         </ul>
         {/* Hegotá is still `planning` upstream, so the slide must not read as a
             settled feature list the way a scheduled fork's does. */}
