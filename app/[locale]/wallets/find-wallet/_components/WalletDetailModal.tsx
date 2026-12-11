@@ -148,7 +148,7 @@ const WalletDetailModal = ({
 
           <LinkWithArrow
             href={`/wallets/find-wallet/${wallet.slug}/`}
-            className="mt-1 self-end text-sm"
+            className="mt-1 text-sm sm:self-end"
           >
             {labels.fullDetails}
           </LinkWithArrow>
