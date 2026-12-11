@@ -175,7 +175,7 @@ const WalletDetailModal = ({
                       </Tooltip>
                     </span>
                     {partial && (
-                      <p className="text-xs text-body-medium">
+                      <p className="text-sm text-body-medium">
                         {labels.sourceAvailable}
                       </p>
                     )}
