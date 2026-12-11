@@ -1,13 +1,13 @@
 ---
 title: "Daha güvenli bir Ethereum"
-description: "Ethereum'un yol haritası, protokolü kuantum çağına ve onlarca yıllık güvenilir operasyona hazırlarken bugün blok üretimini ve sansür direncini güçlendiriyor."
+description: "Ethereum'un yol haritası, protokolü kuantum bilgisayarlara, yapay zeka alanındaki gelişmelere ve onlarca yıllık güvenilir operasyona hazırlarken bugün blok üretimini ve sansür direncini güçlendiriyor."
 lang: tr
 image: /images/roadmap/roadmap-security.png
 alt: "Ethereum yol haritası"
 template: roadmap
 summaryPoints:
   - Protokole dahil edilmiş teklifçi-oluşturucu ayrımı ve dahil etme listeleri gibi yakın vadeli güçlendirme güncellemeleri aktif olarak geliştirilmektedir
-  - Kuantum sonrası hazırlıklar, herhangi bir inandırıcı kuantum tehdidinden yıllar önce devam etmektedir
+  - Araştırmacılar Ethereum'un kriptografisini ve yazılımını kuantum bilgisayarlara ve yapay zeka alanındaki gelişmelere hazırlıyor
   - Protokolün basitleştirilmesi karmaşıklığı ortadan kaldırır ve Ethereum'un saldırı yüzeyini daraltır
 ---
 
@@ -61,15 +61,23 @@ Ethereum Vakfı, Ocak 2026'da özel bir **Kuantum Sonrası Güvenlik ekibi** kur
 
 [Frame İşlemleri (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), [Hegotá'ya dahil edilmek üzere planlanmıştır](https://eips.ethereum.org/EIPS/eip-8081). Bunlar, hesapların yerel [hesap soyutlama](/roadmap/account-abstraction/) aracılığıyla işlemleri nasıl doğrulayacaklarını seçmelerine olanak tanıyarak cüzdanlara kuantum güvenli imzaları benimsemeleri için bir yol sunacaktır. Bu sadece bir adımdır, ağ çapında bir geçiş değildir.
 
-2 Aralık 2026'da Ethereum Vakfı, 2027'nin sonundan önce Ethereum'un kuantum sonrası güvenliğe ulaşmasına yardımcı olma [hedefini belirledi](https://x.com/ethereumfndn/status/2128199550837948711). Bu bir hedeftir, onaylanmış bir güncelleme tarihi değildir.
+Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef](https://pq.ethereum.org/roadmap/), Ana Ağ üzerindeki kuantum dirençli işlemler için 2027'nin ilk yarısıdır ve doğrulayıcı tarafı da bunu takip etmeye hazır olacaktır. Bu bir hedeftir, onaylanmış bir güncelleme tarihi değildir ve Ocak 2027'de bir zaman çizelgesi incelemesi planlanmaktadır.
 
 <ExpandableCard title="Kuantum bilgisayarlar bugün ETH'mi çalabilir mi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Hayır. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Bu sayfada açıklanan çalışmalar, henüz yıllar uzakta olan bir tehdit için erken hazırlıklardır. Kuantum sonrası cüzdanlar kullanıma sunulduğunda, cüzdan yazılımı geçiş sürecinde size rehberlik edecektir. Şimdilik yapmanız gereken hiçbir şey yok.
+Hayır. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Bu sayfada açıklanan çalışmalar, henüz yıllar uzakta olan bir tehdit için erken hazırlıklardır. Kuantum sonrası cüzdanlar kullanıma sunulduğunda, cüzdan yazılımı geçiş sürecinde size rehberlik edecektir. Şimdilik çoğu sahibin hiçbir şey yapmasına gerek yoktur. Önemli miktarda ETH tutuyorsanız veya başkaları için anahtar tutuyorsanız, [şimdi ne yapmanız gerektiğine dair en son kuantum sonrası rehberliği inceleyin](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Kuantum direnci hakkında daha fazla bilgi</ButtonLink>
+
+## Yapay zeka direnci {#ai-resilience}
+
+Yapay zeka modelleri artık üretim yazılımlarındaki hataları insanların inceleyebileceğinden daha hızlı buluyor ve onlarca yıllık algoritmaları geliştirmeye başlıyorlar. Bu durum hem Ethereum'un yazılımı hem de kriptografisinin arkasındaki matematik üzerinde baskı yaratıyor. Kuantum saldırısının aksine, daha iyi bir algoritma yeni tür donanımlara ihtiyaç duymaz.
+
+**Bugün halka açık olarak bilinen hiçbir yapay zeka tekniği Ethereum'un imzalarını kıramaz.** Ancak Ethereum Vakfı artık yapay zekayı iki tehditten daha acil olanı olarak ele alıyor ve Aralık 2026'da kuantum sonrası ve yapay zeka güvenliğini tüm personeli için en önemli öncelik haline getirdi. Buna verilen yanıt ise güçlendirmedir: muhafazakar, hash tabanlı kriptografiye geçiş, temel bileşenlerin biçimsel doğrulaması ve birindeki bir hatanın ağı çökertmemesi için birçok bağımsız istemci ekibi.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Yapay zeka direnci hakkında daha fazla bilgi</ButtonLink>
 
 ## Daha basit ve daha verimli protokol {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ Devam edenler:
 
 - **Blok oluşturma ve sansür direnci**: ePBS ve blok düzeyinde erişim listeleri Glamsterdam devnet'lerinde çalışmaktadır. FOCIL, 2027 için hedeflenen Hegotá için planlanmaktadır.
 - **Kesinlik**: Minimmit ve daha geniş kapsamlı Lean Ethereum mutabakat çalışmaları, henüz bir çatallanma ataması olmaksızın aktif araştırmada kalmaya devam etmektedir.
-- **Kuantum direnci**: Kuantum sonrası doğrulayıcı imzaları ve mutabakat ispatları üzerindeki çalışmalar devam etmektedir. En son hedef için [kuantum sonrası yol haritasına](/roadmap/security/quantum-resistance/#migration-milestones) bakın.
+- **Kuantum direnci**: Kuantum sonrası doğrulayıcı imzaları ve mutabakat ispatları üzerindeki çalışmalar devam etmektedir. [Kuantum sonrası değişikliklerin ne zaman gelmesinin beklendiğine](/roadmap/security/quantum-resistance/#timeline) göz atın.
 - **Basitleştirme**: Pectra ve Fusaka yayınlandı; Glamsterdam ve Hegotá bir sonraki temizlik turunu taşıyor.
 
 Bu çalışmaların hiçbir kısmı tamamlanmamıştır ve tüm zaman çizelgeleri değişebilecek tahminlerdir.

@@ -1,13 +1,13 @@
 ---
 title: "Bezpečnější Ethereum"
-description: "Plán vývoje Etherea dnes posiluje tvorbu bloků a odolnost vůči cenzuře, zatímco připravuje protokol na kvantovou éru a desetiletí spolehlivého provozu."
+description: "Plán vývoje Etherea dnes posiluje tvorbu bloků a odolnost vůči cenzuře, zatímco připravuje protokol na kvantové počítače, pokroky v umělé inteligenci a desetiletí spolehlivého provozu."
 lang: cs
 image: /images/roadmap/roadmap-security.png
 alt: "Plán vývoje Etherea"
 template: roadmap
 summaryPoints:
   - Krátkodobá vylepšení zabezpečení, jako je zakotvené oddělení navrhovatele a tvůrce a seznamy pro zahrnutí, jsou v aktivním vývoji
-  - Postkvantová příprava probíhá roky před jakoukoli reálnou kvantovou hrozbou
+  - Výzkumníci připravují kryptografii a software Etherea na kvantové počítače a pokroky v umělé inteligenci
   - Zjednodušení protokolu odstraňuje složitost a zmenšuje prostor pro útoky na Ethereum
 ---
 
@@ -61,15 +61,23 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 [Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány k zahrnutí do upgradu Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
 
-Dne 2. prosince 2026 si Nadace Ethereum [stanovila cíl](https://x.com/ethereumfndn/status/2128199550837948711) pomoci Ethereu dosáhnout postkvantové bezpečnosti před koncem roku 2027. Jedná se o cíl, nikoli o potvrzené datum upgradu.
+K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/roadmap/) první polovina roku 2027 pro kvantově odolné transakce na Mainnetu, přičemž strana validátorů by měla být připravena následovat. Jedná se o cíl, nikoli o potvrzené datum upgradu, a revize časového plánu je naplánována na leden 2027.
 
 <ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je ještě roky vzdálená. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Prozatím nemusíte dělat vůbec nic.
+Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Práce popsaná na této stránce je včasnou přípravou na hrozbu, která je ještě roky vzdálená. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Většina držitelů zatím nemusí dělat nic. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Více o kvantové odolnosti</ButtonLink>
+
+## Odolnost vůči umělé inteligenci {#ai-resilience}
+
+Modely umělé inteligence nyní nacházejí chyby v produkčním softwaru rychleji, než je lidé dokážou zkontrolovat, a začínají vylepšovat desítky let staré algoritmy. To vytváří tlak jak na software Etherea, tak na matematiku, která stojí za jeho kryptografií. Na rozdíl od kvantového útoku by lepší algoritmus nepotřeboval žádné nové druhy hardwaru.
+
+**Žádná veřejně známá technika umělé inteligence dnes nedokáže prolomit podpisy Etherea.** Nadace Ethereum však nyní považuje umělou inteligenci za naléhavější z obou hrozeb a v prosinci 2026 učinila z postkvantové bezpečnosti a bezpečnosti vůči umělé inteligenci nejvyšší prioritu pro všechny své zaměstnance. Reakcí je posilování bezpečnosti: přechod ke konzervativní kryptografii založené na hashi, formální verifikace klíčových komponent a mnoho nezávislých klientských týmů, aby chyba v jednom z nich nevyřadila z provozu celou síť.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Více o odolnosti vůči umělé inteligenci</ButtonLink>
 
 ## Jednodušší a efektivnější protokol {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ K polovině roku 2026:
 
 - **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloků běží na devnetech Glamsterdamu. FOCIL je plánován pro Hegotá s cílem v roce 2027.
 - **Finalita**: Minimmit a širší práce na konsensu Lean Ethereum zůstávají v aktivním výzkumu, zatím bez přiřazení k forku.
-- **Kvantová odolnost**: Práce na postkvantových podpisech validátorů a důkazech konsensu pokračují. Nejnovější cíl najdete v [postkvantovém plánu vývoje](/roadmap/security/quantum-resistance/#migration-milestones).
+- **Kvantová odolnost**: Práce na postkvantových podpisech validátorů a důkazech konsensu pokračují. Podívejte se, [kdy se očekává příchod postkvantových změn](/roadmap/security/quantum-resistance/#timeline).
 - **Zjednodušení**: Pectra a Fusaka byly nasazeny; Glamsterdam a Hegotá přinášejí další kolo úklidu.
 
 Žádná část této práce není dokončena a všechny časové osy jsou odhady, které se mohou změnit.
