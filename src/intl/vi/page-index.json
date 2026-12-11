@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Khám phá mảng doanh nghiệp",
   "page-index-simulator-cta": "Thử thêm các hướng dẫn",
   "page-index-latest-updates-title": "Các bản cập nhật Ethereum mới nhất",
-  "page-index-latest-updates-cta": "Xem thêm"
+  "page-index-latest-updates-cta": "Xem thêm",
+  "page-index-futureproof-title": "Chuẩn bị Ethereum cho điện toán lượng tử và AI",
+  "page-index-futureproof-description": "Hiện tại, Ethereum vẫn an toàn trước máy tính lượng tử và AI. Mạng lưới đã chuẩn bị cho thời khắc này từ nhiều năm nay, và công việc đó hiện đang được đẩy nhanh. Các nhà nghiên cứu, nhà phát triển và các nhóm client đang nâng cấp mật mã học của mạng lưới, để Ethereum luôn bảo mật mà không làm ảnh hưởng đến các giá trị cốt lõi của nó.",
+  "page-index-futureproof-today-label": "Hiện tại",
+  "page-index-futureproof-today-value": "An toàn",
+  "page-index-futureproof-today-description": "Không có máy tính lượng tử nào được biết đến hiện nay có thể phá vỡ các chữ ký của Ethereum.",
+  "page-index-futureproof-target-label": "Mục tiêu",
+  "page-index-futureproof-target-value": "Nửa đầu năm 2027",
+  "page-index-futureproof-target-description": "Một mục tiêu đầy tham vọng, nhưng hoàn toàn có thể đạt được.",
+  "page-index-futureproof-track-record-label": "Đã từng thực hiện",
+  "page-index-futureproof-track-record-value": "Không bị gián đoạn",
+  "page-index-futureproof-track-record-description": "The Merge đã thay đổi động cơ của Ethereum ngay khi đang vận hành. Lần này, chúng ta sẽ thay đổi các ổ khóa.",
+  "page-index-futureproof-cta-primary": "Khám phá Mission PQAI",
+  "page-index-futureproof-cta-security": "Giữ an toàn",
+  "page-index-futureproof-pill": "Ethereum đang chuẩn bị cho điện toán lượng tử và AI. <strong>Xem kế hoạch</strong>"
 }
