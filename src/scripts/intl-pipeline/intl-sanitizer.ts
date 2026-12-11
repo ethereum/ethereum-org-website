@@ -2595,10 +2595,10 @@ function fixBlockComponentLineBreaks(md: string): {
     // Fix inline opening tags: <Component>content → <Component>\ncontent
     // Match any non-newline character after the tag (including other tags)
     // Use (?![A-Za-z]) after component name to prevent "Alert" matching "AlertTitle"
-    // Attribute values may hold JSX (`icon={<Fish />}`), so `>` inside `{}`
+    // `>` inside `{}` (`icon={<Fish />}`) or a quoted value (`title="A > B"`)
     // does not end the tag; a self-closing tag has no content to split off.
     const inlineOpenRe = new RegExp(
-      `(<${component}(?![A-Za-z])(?:[^>{]|\\{[^}]*\\})*>)([^\\n])`,
+      `(<${component}(?![A-Za-z])(?:[^>{"]|"[^"\\n]*"|\\{[^}]*\\})*>)([^\\n])`,
       "g"
     )
     inCode = codeOffsets(content)
@@ -3172,6 +3172,78 @@ function fixAsciiGuillemets(content: string): {
 }
 
 /**
+ * Mixed damage (`dir="ltr”»`): a smart quote right before `»` closes an
+ * ASCII-opened value, unless a later `"` before the next tag could close it
+ * (ru `title="«Проект “X”» и «Мерж»" href="/x"`).
+ */
+function closesMixedQuote(s: string, i: number, quote: string): boolean {
+  if (quote !== '"' || s[i + 1] !== "\u00BB") return false
+  if (!/[\u201C-\u201F]/.test(s[i])) return false
+  const lineEnd = s.indexOf("\n", i)
+  const rest = s.slice(
+    i + 2,
+    lineEnd < 0 ? i + 502 : Math.min(lineEnd, i + 502)
+  )
+  const tagAt = rest.search(/<\/?[A-Za-z]/)
+  let scope = tagAt < 0 ? rest : rest.slice(0, tagAt)
+  // A multi-line tag goes on below; in a blockquote a `>` line is prose
+  const next = s.slice(lineEnd + 1, lineEnd + 200)
+  const inQuote = s[s.lastIndexOf("\n", i) + 1] === ">"
+  if (
+    tagAt < 0 &&
+    lineEnd >= 0 &&
+    i + 2 + rest.length === lineEnd &&
+    (TAG_CONTINUES_RE.test(next) || (!inQuote && TAG_END_LINE_RE.test(next)))
+  ) {
+    scope += " >"
+  }
+  for (let k = 0; k < scope.length; k++) {
+    if (scope[k] !== '"') continue
+    // A quote right after `name=` opens a value; a link title quote ends with `)`
+    if (/=\s*$/.test(scope.slice(Math.max(0, k - 20), k))) continue
+    VALUE_CLOSE_RE.lastIndex = k + 1
+    if (VALUE_CLOSE_RE.test(scope)) return false
+  }
+  return true
+}
+
+const TAG_CONTINUES_RE = /^[ \t]*(?:[A-Za-z_$][\w:.$-]*\s*=|\/>)/
+const TAG_END_LINE_RE = /^[ \t]*>[ \t]*(?:\n|$)/
+
+/**
+ * True when offset `end` of `s` is inside a quoted attribute value of a
+ * still-open tag. Looks back at most 500 chars to stay O(local).
+ */
+function insideQuotedTagValue(s: string, end: number): boolean {
+  const floor = Math.max(0, end - 500)
+  let start = end - 1
+  while (
+    start >= floor &&
+    !(s[start] === "<" && /[A-Za-z]/.test(s[start + 1] ?? ""))
+  ) {
+    start--
+  }
+  if (start < floor) return false
+  // A quote opens a value only after `=`; an unquoted `»` may be the tag's `>`
+  let quote = ""
+  let prev = ""
+  for (let i = start; i < end; i++) {
+    const c = s[i]
+    if (quote) {
+      if (c === quote || closesMixedQuote(s, i, quote)) {
+        quote = ""
+      }
+    } else if ((c === '"' || c === "'") && prev === "=") {
+      quote = c
+    } else if (c === ">" || c === "\u00BB") {
+      return false
+    }
+    if (!/\s/.test(c)) prev = c
+  }
+  return quote !== ""
+}
+
+/**
  * Fix Unicode guillemets (U+00AB, U+00BB) that replace < or > in HTML tags.
  *
  * Gemini/Crowdin sometimes substitutes the right guillemet for > when closing
@@ -3192,25 +3264,31 @@ function fixGuillemetsInHtmlTags(content: string): {
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue
 
-    // Process line by line for context
-    const lines = parts[i].split("\n")
+    // Process line by line for context; fixes keep lengths, so offsets into
+    // the original part locate a match for the multi-line tag check
+    const text = parts[i]
+    const lines = text.split("\n")
+    let lineStart = 0
     for (let j = 0; j < lines.length; j++) {
+      const lineOffset = lineStart
+      lineStart += lines[j].length + 1
       // Match complete tag-like patterns with guillemets replacing < or >
       // Pattern 1: «tagname attr="val"»  or «/tagname» (guillemets as < and >)
       // Must contain tag-like syntax: attributes (=, quotes) or be a closing tag (/)
       lines[j] = lines[j].replace(
         /\u00AB(\/?[a-zA-Z][\w]*(?:\s[^>\u00BB]*)?)[>\u00BB]/g,
-        (match, inner) => {
+        (match, inner, offset: number) => {
+          const asTag = () => {
+            if (insideQuotedTagValue(text, lineOffset + offset)) {
+              return match
+            }
+            fixCount++
+            return "<" + inner + ">"
+          }
           // Closing tag: «/span» -- always valid
-          if (inner.startsWith("/")) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (inner.startsWith("/")) return asTag()
           // Opening tag with attributes: «span dir="ltr"» -- has = or quotes
-          if (/[="']/.test(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (/[="']/.test(inner)) return asTag()
           // Simple tag: «br» «i» «b» -- only known HTML tag names
           // Whitelist prevents false positives on guillemet-quoted words
           // like «cat» «dog» «null» which are legitimate quotation marks
@@ -3240,19 +3318,26 @@ function fixGuillemetsInHtmlTags(content: string): {
             "sub",
             "sup",
           ])
-          if (KNOWN_SHORT_HTML_TAGS.has(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (KNOWN_SHORT_HTML_TAGS.has(inner)) return asTag()
           return match
         }
       )
 
       // Pattern 2: <tagname ...» (right guillemet as >, left < is correct)
-      lines[j] = lines[j].replace(/<([^<>]*)\u00BB/g, (_, inner) => {
-        fixCount++
-        return "<" + inner + ">"
-      })
+      // A guillemet inside a quoted value is a quotation mark (`title="« post-IA »"`)
+      lines[j] = lines[j].replace(
+        /<([^<>]*)\u00BB/g,
+        (match, inner, offset: number, line: string) => {
+          // The following lines tell a multi-line tag from prose
+          const ahead = text.slice(lineStart, lineStart + 600)
+          const at = offset + match.length - 1
+          if (insideQuotedTagValue(line + "\n" + ahead, at)) {
+            return match
+          }
+          fixCount++
+          return "<" + inner + ">"
+        }
+      )
     }
     parts[i] = lines.join("\n")
   }
@@ -5485,6 +5570,11 @@ function processMarkdownFile(
     (n) => `Fixed ${n} guillemet(s) replacing < or > in HTML tags`
   )
   applyFix(
+    () => fixSmartQuotesInJsxAttributes(content),
+    (n) =>
+      `Fixed smart quotes in ${n} JSX tag attribute(s) after guillemet repair`
+  )
+  applyFix(
     () => fixMissingComponentClosingTags(content),
     (n) => `Fixed ${n} missing component closing tag(s)`
   )
@@ -6499,8 +6589,8 @@ function stripLlmArtifactTokens(content: string): {
  * straight `"` inside `<Component attr="value" />` to typographic variants
  * (U+201C, U+201D, U+201E, U+201F), which breaks MDX compilation.
  *
- * Only touches quotes that appear inside `<Tag ...>` or `<Tag ... />` — smart
- * quotes in regular prose are left alone.
+ * Only the delimiters are converted: typographic quotes inside a value
+ * (zh `title="“后AI”是否……"`) are text and stay.
  */
 function fixSmartQuotesInJsxAttributes(content: string): {
   content: string
@@ -6510,22 +6600,104 @@ function fixSmartQuotesInJsxAttributes(content: string): {
 
   const parts = content.split(CODE_SPLIT_RE)
 
-  // Match JSX/HTML tags (self-closing or opening) that contain smart quotes
+  // Match JSX/HTML tags (self-closing or opening) without crossing another
+  // `<` outside `{}` or a blank line; only tags with a smart quote are touched
   const smartQuoteChars = /[\u201C\u201D\u201E\u201F]/
-  const tagPattern = /<[A-Za-z][^>]*[\u201C\u201D\u201E\u201F][^>]*\/?>/g
+  const tagPattern =
+    /<[A-Za-z](?:[^<>{\n]|\n(?!\n)|\{(?:[^{}]|\{[^{}]*\})*\})*>/g
 
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
     if (!smartQuoteChars.test(parts[i])) continue // Fast bail
 
     parts[i] = parts[i].replace(tagPattern, (tag) => {
-      const fixed = tag.replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+      if (!smartQuoteChars.test(tag)) return tag
+      const fixed = convertDelimiterSmartQuotes(tag)
       if (fixed !== tag) fixCount++
       return fixed
     })
   }
 
   return { content: parts.join(""), fixCount }
+}
+
+const ATTR_QUOTE_CHARS = '"\u201C\u201D\u201E\u201F'
+// A quote closes a value only where the tag can go on: its end, a spread `{`,
+// or further attributes up to `=` or the end. After a smart opener a `»`
+// standing in for `>` counts too; after `"` it is likely a quotation mark.
+const SMART_VALUE_END_RE = /\s*\u00BB/y
+const VALUE_CLOSE_RE =
+  /\s*(?:\/\s*)?>|\s*\{|\s*[A-Za-z_$][\w:.$-]*(?:\s+[A-Za-z_$][\w:.$-]*)*\s*=|(?:\s+[A-Za-z_$][\w:.$-]*)+\s*(?:\/\s*)?>/y
+// Within a matched tag its end also counts
+const VALUE_END_RE = new RegExp(`${VALUE_CLOSE_RE.source}|$`, "y")
+
+function endsValue(tag: string, j: number): boolean {
+  VALUE_END_RE.lastIndex = j + 1
+  return VALUE_END_RE.test(tag)
+}
+
+/**
+ * A `»` after the quote may stand in for `>`, but only when nothing later
+ * could close the value or start another attribute (ru `“«Проект “X”» это”`).
+ */
+function endsValueAtGuillemet(tag: string, j: number): boolean {
+  SMART_VALUE_END_RE.lastIndex = j + 1
+  if (!SMART_VALUE_END_RE.test(tag)) return false
+  if (/[A-Za-z_$][\w:.$-]*\s*=/.test(tag.slice(j + 1))) return false
+  for (let k = j + 1; k < tag.length; k++) {
+    if (ATTR_QUOTE_CHARS.includes(tag[k]) && endsValue(tag, k)) return false
+  }
+  return true
+}
+
+/** True when the quote at `j` directly follows `name=` (spaces allowed). */
+function opensValue(tag: string, j: number): boolean {
+  let k = j - 1
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  if (tag[k] !== "=") return false
+  k--
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  return k >= 0 && /[\w$:.-]/.test(tag[k])
+}
+
+/**
+ * Convert the smart-quote delimiters of each value: the opener right after
+ * `=` and the first quote that can close it (an ASCII opener may close smart).
+ */
+function convertDelimiterSmartQuotes(tag: string): string {
+  let out = ""
+  let pos = 0
+  const openRe = /=\s*["\u201C\u201D\u201E\u201F]/g
+  let m: RegExpExecArray | null
+  while ((m = openRe.exec(tag)) !== null) {
+    const open = m.index + m[0].length - 1
+    let close = -1
+    let innerSmart = 0
+    for (let j = open + 1; j < tag.length; j++) {
+      if (!ATTR_QUOTE_CHARS.includes(tag[j])) continue
+      const smart = tag[j] !== '"'
+      // An odd count leaves an inner pair open: this quote closes it, not the value
+      if (!smart || innerSmart % 2 === 0) {
+        if (endsValue(tag, j)) {
+          close = j
+          break
+        }
+        if (tag[open] !== '"' && endsValueAtGuillemet(tag, j)) {
+          close = j
+          break
+        }
+      }
+      if (smart) innerSmart++
+      // A non-closing quote after `name=` opens the next value: this one lost
+      // its closer, so leave the tag broken for the MDX gate, not merged
+      if (opensValue(tag, j)) break
+    }
+    // No closer for this opener means none for any later one either
+    if (close < 0) break
+    out += tag.slice(pos, open) + '"' + tag.slice(open + 1, close) + '"'
+    pos = openRe.lastIndex = close + 1
+  }
+  return out + tag.slice(pos)
 }
 
 /**
