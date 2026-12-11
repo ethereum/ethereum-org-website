@@ -5,6 +5,7 @@ import type { EventItem, FileContributor } from "@/lib/types"
 import PageJsonLD from "@/components/PageJsonLD"
 
 import { getLocaleYear } from "@/lib/utils/date"
+import { isSchemaEvent, toSchemaDate } from "@/lib/utils/events"
 import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
@@ -23,8 +24,8 @@ function toEventNode(event: EventItem) {
   return {
     "@type": eventTypeFor(event),
     name: event.title,
-    startDate: event.startTime,
-    ...(event.endTime && { endDate: event.endTime }),
+    startDate: toSchemaDate(event.startTime),
+    ...(event.endTime && { endDate: toSchemaDate(event.endTime) }),
     url: event.link,
     ...((event.bannerImage || event.logoImage) && {
       image: event.bannerImage || event.logoImage,
@@ -36,7 +37,10 @@ function toEventNode(event: EventItem) {
           name: event.location,
           address: {
             "@type": "PostalAddress",
-            addressLocality: event.location,
+            ...(event.city
+              ? { addressLocality: event.city }
+              : !event.country && { addressLocality: event.location }),
+            ...(event.country && { addressCountry: event.country }),
           },
         },
     eventAttendanceMode: event.isOnline
@@ -67,9 +71,7 @@ export default async function ConferencesJsonLD({
   }))
 
   // Same rule as meetups: a dated event with a location Google can name.
-  const datedConferences = conferences.filter(
-    (c) => c.startTime && (c.isOnline || c.location)
-  )
+  const datedConferences = conferences.filter(isSchemaEvent)
 
   const jsonLd = {
     "@context": "https://schema.org",

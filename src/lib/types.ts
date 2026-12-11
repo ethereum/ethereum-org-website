@@ -659,7 +659,8 @@ export interface GeodeApiEventItem {
   bannerImage: string | null
   startTime: string
   endTime: string | null
-  location: string
+  // Nullable: the feed sends null for events with no location.
+  location: string | null
   link: string
   tags: string[]
   highlight?: boolean
@@ -678,14 +679,65 @@ export type EventType =
   | "other"
 
 export interface EventItem extends GeodeApiEventItem {
-  // Narrowed from the raw feed: transformEvent normalizes a missing image to "".
+  // Narrowed from the raw feed: transformEvent normalizes a missing image or location to "".
   logoImage: string
   bannerImage: string
+  location: string
   id: string // slugified title
   eventTypes: EventType[]
   eventTypesLabels?: string[]
   isOnline: boolean
   continent: Continent | null
+  // ISO 3166-1 alpha-2; set for curated events so the location localizes from the code
+  country?: string
+  city?: string
+  // "month": only the month is announced; startTime/endTime span the whole month
+  datePrecision?: "month"
+}
+
+// Curated events (src/data/events/), maintained by the weekly events agent
+export interface EventSeries {
+  id: string // kebab-case, stable across editions
+  name: string
+  link: string // official site
+  type: EventType
+  country?: string // ISO 3166-1 alpha-2; omit for series that move between countries
+  // Titles the Geode feed uses for this series (case-insensitive prefixes, e.g. "EthCC")
+  aliases?: string[]
+  logoImage?: string
+  twitter?: string
+  farcaster?: string
+  discord?: string
+  telegram?: string
+}
+
+export interface EventEvidence {
+  url: string
+  quote: string // verbatim text on that page supporting the edition's facts
+  checked: string // YYYY-MM-DD
+}
+
+export interface CuratedEvent {
+  series?: string // EventSeries id
+  title: string
+  link: string
+  startDate: string // YYYY-MM-DD, or YYYY-MM when only the month is announced
+  endDate: string // same precision as startDate; equal to it for one-day events
+  city?: string
+  country?: string // ISO 3166-1 alpha-2; falls back to the series country
+  online?: boolean
+  type?: EventType // falls back to the series type
+  tags?: string[]
+  highlight?: boolean
+  // "cancelled" and "hidden" suppress the edition and any matching feed event
+  status?: "scheduled" | "cancelled" | "hidden"
+  logoImage?: string
+  bannerImage?: string
+  twitter?: string
+  farcaster?: string
+  discord?: string
+  telegram?: string
+  evidence: EventEvidence[]
 }
 
 export type Continent =
