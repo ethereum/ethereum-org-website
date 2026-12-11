@@ -110,8 +110,8 @@ template: roadmap
 
 ## आगे की पढ़ाई {#further-reading}
 
-- [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: इथेरियम के पोस्ट-क्वांटम कार्य पर योजनाएं, प्रगति और शोध
-- [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_: प्रत्येक नियोजित अपग्रेड और प्रस्ताव की लाइव स्थिति
-- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: यह काम अभी क्यों हो रहा है
+- [pq.ethereum.org](https://pq.ethereum.org) - _एथेरियम फाउंडेशन_: इथेरियम के पोस्ट-क्वांटम कार्य पर योजनाएं, प्रगति और शोध
+- [PQAI ट्रांज़िशन ट्रैकर](https://forkcast.org/pqai/) - _Forkcast_: प्रत्येक नियोजित अपग्रेड और प्रस्ताव की लाइव स्थिति
+- [PQAI #0: पोस्ट-क्वांटम, पोस्ट-AI दुनिया के लिए इथेरियम को तैयार करना](https://blog.ethereum.org/2026/11/23/pqai-0) - _एथेरियम फाउंडेशन_: यह काम अभी क्यों हो रहा है
 - [उन्नत AI के लिए इथेरियम को तैयार करना](/roadmap/security/ai-resilience/): इथेरियम AI में प्रगति के खिलाफ अपने सॉफ़्टवेयर और क्रिप्टोग्राफी को कैसे मजबूत कर रहा है
-- [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: आज के हस्ताक्षरों को तोड़ने के लिए आवश्यक क्वांटम कंप्यूटर का अनुमान
+- [क्वांटम कमजोरियों का जिम्मेदारी से खुलासा करके क्रिप्टोकरेंसी की सुरक्षा करना](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: आज के हस्ताक्षरों को तोड़ने के लिए आवश्यक क्वांटम कंप्यूटर का अनुमान
