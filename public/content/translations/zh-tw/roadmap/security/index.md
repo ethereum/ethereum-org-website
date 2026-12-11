@@ -1,13 +1,13 @@
 ---
 title: "更安全的以太坊"
-description: "以太坊的路線圖在今日強化了區塊生產與抗審查性，同時為量子時代及未來數十年的可靠運作做好協定準備。"
+description: "以太坊的路線圖在今日強化了區塊生產與抗審查性，同時為量子電腦、AI 的進步以及未來數十年的可靠運作做好協定上的準備。"
 lang: zh-tw
 image: /images/roadmap/roadmap-security.png
 alt: "以太坊路線圖"
 template: roadmap
 summaryPoints:
   - 諸如協議內建提案者與建構者分離及包含清單等近期強化升級正在積極開發中
-  - 後量子準備工作正在任何可信的量子威脅出現前數年進行中
+  - 研究人員正為量子電腦與 AI 的進步準備以太坊的密碼學與軟體
   - 協定簡化消除了複雜性並縮小了以太坊的攻擊面
 ---
 
@@ -61,15 +61,23 @@ FOCIL 是 Hegotá 升級在共識層的重頭戲，該升級接在格蘭斯特�
 
 [框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入 Hegotá 升級](https://eips.ethereum.org/EIPS/eip-8081)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
 
-2026 年 12 月 2 日，以太坊基金會[設定了目標](https://x.com/ethereumfndn/status/2128199550837948711)，旨在協助以太坊在 2027 年底前達到後量子安全。這是一個目標，而非確認的升級日期。
+截至 2026 年 12 月，[以太坊後量子路線圖的目標](https://pq.ethereum.org/roadmap/)是在 2027 年上半年於主網 (Mainnet) 實現抗量子交易，而驗證者端也準備好隨後跟進。這是一個目標，而非確認的升級日期，並計畫於 2027 年 1 月進行時間表審查。
 
 <ExpandableCard title="量子電腦今天能竊取我的 ETH 嗎？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-不。現今沒有任何量子電腦可以破解以太坊的密碼學。本頁面描述的工作是為幾年後才會出現的威脅所做的早期準備。當後量子錢包可用時，錢包軟體將引導您完成遷移。目前，您不需要做任何事情。
+不。現今沒有任何量子電腦可以破解以太坊的密碼學。本頁面描述的工作是為幾年後才會出現的威脅所做的早期準備。當後量子錢包可用時，錢包軟體將引導您完成遷移。目前，大多數持有者不需要做任何事情。如果您持有大量的 ETH 或為他人持有金鑰，請[查看最新的後量子指南以了解現在該做什麼](https://pq.ethereum.org/for-you/)。
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">更多關於抗量子性的資訊</ButtonLink>
+
+## AI 韌性 {#ai-resilience}
+
+AI 模型現在在正式環境軟體中發現錯誤的速度比人類審查的速度還要快，而且它們開始改進已有數十年歷史的演算法。這對以太坊的軟體及其密碼學背後的數學都帶來了壓力。與量子攻擊不同，更好的演算法不需要任何新型硬體。
+
+**現今沒有任何公開已知的 AI 技術能破解以太坊的簽署。** 但以太坊基金會現在將 AI 視為這兩個威脅中較為急迫的一個，並在 2026 年 12 月將後量子與 AI 安全列為全體員工的首要任務。應對措施是強化：轉向保守的、基於雜湊的密碼學，對核心元件進行形式化驗證，以及擁有多個獨立的客戶端團隊，這樣一個客戶端中的錯誤就不會導致整個網路癱瘓。
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">更多關於 AI 韌性的資訊</ButtonLink>
 
 ## 更簡單且更有效率的協定 {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ FOCIL 是 Hegotá 升級在共識層的重頭戲，該升級接在格蘭斯特�
 
 - **區塊建構與抗審查性**：ePBS 和區塊層級存取清單正在格蘭斯特丹開發網上運行。FOCIL 計畫用於 Hegotá，目標定於 2027 年。
 - **最終性**：Minimmit 和更廣泛的精簡以太坊共識工作仍在積極研究中，尚未分配分叉。
-- **抗量子性**：後量子驗證者簽署和共識證明的工作仍在繼續。請參閱[後量子路線圖](/roadmap/security/quantum-resistance/#migration-milestones)以了解最新目標。
+- **抗量子性**：關於後量子驗證者簽署與共識證明的工作仍在繼續。請參閱[預計後量子變更何時到來](/roadmap/security/quantum-resistance/#timeline)。
 - **簡化**：佩克特拉和富薩卡已發布；格蘭斯特丹和 Hegotá 將進行下一輪的清理工作。
 
 這項工作的任何部分都尚未完成，所有時間表都是估計值，可能會有所變動。

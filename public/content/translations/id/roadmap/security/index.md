@@ -1,13 +1,13 @@
 ---
 title: Ethereum yang lebih aman
-description: Peta jalan Ethereum memperkuat produksi blok dan ketahanan terhadap penyensoran saat ini, sekaligus mempersiapkan protokol untuk era kuantum dan operasi yang andal selama puluhan tahun.
+description: Peta jalan Ethereum memperkuat produksi blok dan ketahanan terhadap penyensoran saat ini, sekaligus mempersiapkan protokol untuk komputer kuantum, kemajuan AI, dan operasi yang andal selama puluhan tahun.
 lang: id
 image: /images/roadmap/roadmap-security.png
 alt: Peta jalan Ethereum
 template: roadmap
 summaryPoints:
   - Peningkatan penguatan jangka pendek seperti pemisahan pengusul-pembangun (PBS) yang tertanam dan daftar inklusi sedang dalam pengembangan aktif
-  - Persiapan pascakuantum sedang berlangsung bertahun-tahun sebelum adanya ancaman kuantum yang kredibel
+  - Para peneliti sedang mempersiapkan kriptografi dan perangkat lunak Ethereum untuk komputer kuantum dan kemajuan AI
   - Penyederhanaan protokol menghilangkan kompleksitas dan memperkecil permukaan serangan Ethereum
 ---
 
@@ -61,15 +61,23 @@ Yayasan Ethereum membentuk **tim Keamanan Pascakuantum** khusus pada Januari 202
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [dijadwalkan untuk disertakan dalam Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ini akan memungkinkan akun memilih cara memverifikasi transaksi melalui [abstraksi akun](/roadmap/account-abstraction/) bawaan, memberikan dompet jalur untuk mengadopsi tanda tangan yang aman dari kuantum. Itu adalah satu langkah, bukan migrasi di seluruh jaringan.
 
-Pada 2 Desember 2026, Yayasan Ethereum [menetapkan tujuannya](https://x.com/ethereumfndn/status/2128199550837948711) untuk membantu Ethereum mencapai keamanan pascakuantum sebelum akhir tahun 2027. Ini adalah sebuah tujuan, bukan tanggal peningkatan yang dikonfirmasi.
+Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator siap menyusul. Ini adalah target, bukan tanggal peningkatan yang dikonfirmasi, dan peninjauan linimasa direncanakan pada Januari 2027.
 
 <ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Pekerjaan yang dijelaskan di halaman ini adalah persiapan awal untuk ancaman yang masih bertahun-tahun lagi. Ketika dompet pascakuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, tidak ada yang perlu Anda lakukan.
+Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Pekerjaan yang dijelaskan di halaman ini adalah persiapan awal untuk ancaman yang masih bertahun-tahun lagi. Ketika dompet pascakuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, sebagian besar pemegang tidak perlu melakukan apa pun. Jika Anda memegang ETH dalam jumlah yang signifikan atau memegang kunci untuk orang lain, [periksa panduan pascakuantum terbaru untuk mengetahui apa yang harus dilakukan sekarang](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Lebih lanjut tentang ketahanan kuantum</ButtonLink>
+
+## Ketahanan AI {#ai-resilience}
+
+Model AI sekarang menemukan bug dalam perangkat lunak produksi lebih cepat daripada yang dapat ditinjau oleh manusia, dan mereka mulai meningkatkan algoritma yang telah berusia puluhan tahun. Hal itu memberi tekanan pada perangkat lunak Ethereum dan matematika di balik kriptografinya. Tidak seperti serangan kuantum, algoritma yang lebih baik tidak memerlukan jenis perangkat keras baru.
+
+**Tidak ada teknik AI yang diketahui publik yang dapat memecahkan tanda tangan Ethereum saat ini.** Namun Yayasan Ethereum sekarang memperlakukan AI sebagai ancaman yang lebih mendesak dari keduanya, dan pada Desember 2026 mereka menjadikan keamanan pascakuantum dan AI sebagai prioritas utama bagi seluruh stafnya. Responsnya adalah penguatan: beralih ke kriptografi berbasis hash yang konservatif, verifikasi formal komponen inti, dan banyak tim klien independen, sehingga bug pada satu klien tidak menumbangkan jaringan.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Lebih lanjut tentang ketahanan AI</ButtonLink>
 
 ## Protokol yang lebih sederhana dan lebih efisien {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ Hingga pertengahan 2026:
 
 - **Pembangunan blok dan ketahanan terhadap penyensoran**: ePBS dan daftar akses tingkat blok berjalan di devnet Glamsterdam. FOCIL direncanakan untuk Hegotá, ditargetkan untuk 2027.
 - **Finalitas**: Minimmit dan pekerjaan konsensus Lean Ethereum yang lebih luas tetap dalam penelitian aktif tanpa penetapan percabangan apa pun.
-- **Ketahanan kuantum**: Pekerjaan pada tanda tangan validator pascakuantum dan bukti konsensus terus berlanjut. Lihat [peta jalan pascakuantum](/roadmap/security/quantum-resistance/#migration-milestones) untuk tujuan terbaru.
+- **Ketahanan kuantum**: Pekerjaan pada tanda tangan validator pascakuantum dan bukti konsensus terus berlanjut. Lihat [kapan perubahan pascakuantum diharapkan tiba](/roadmap/security/quantum-resistance/#timeline).
 - **Penyederhanaan**: Pectra dan Fusaka telah dirilis; Glamsterdam dan Hegotá membawa putaran pembersihan berikutnya.
 
 Belum ada bagian dari pekerjaan ini yang selesai, dan semua garis waktu adalah perkiraan yang dapat bergeser.

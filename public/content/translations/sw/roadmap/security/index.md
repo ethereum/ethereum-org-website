@@ -1,13 +1,13 @@
 ---
 title: Ethereum salama zaidi
-description: Ramani ya njia ya Ethereum inaimarisha uzalishaji wa kitalu na upinzani wa udhibiti leo huku ikiandaa itifaki kwa enzi ya kwanta na miongo ya utendakazi wa kutegemewa.
+description: Ramani ya njia ya Ethereum inaimarisha uzalishaji wa kitalu na upinzani wa udhibiti leo huku ikiandaa itifaki kwa kompyuta za kwanta, maendeleo katika AI na miongo ya utendakazi wa kutegemewa.
 lang: sw
 image: /images/roadmap/roadmap-security.png
 alt: "Ramani ya njia ya Ethereum"
 template: roadmap
 summaryPoints:
   - Maboresho ya uimarishaji ya muda mfupi kama vile utengano wa mpendekezaji na mjengaji (PBS) uliowekwa rasmi na orodha za ujumuishaji yanatengenezwa kikamilifu
-  - Maandalizi ya baada ya kwanta yanaendelea miaka kadhaa kabla ya tishio lolote la kweli la kwanta
+  - Watafiti wanatayarisha kriptografia na programu ya Ethereum kwa ajili ya kompyuta za kwanta na maendeleo katika AI
   - Urahisishaji wa itifaki huondoa utata na kupunguza eneo la ushambuliaji la Ethereum
 ---
 
@@ -61,15 +61,23 @@ Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo 
 
 [Miamala ya Fremu (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [imepangiwa kujumuishwa kwenye Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ingeruhusu akaunti kuchagua jinsi ya kuthibitisha miamala kupitia [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia, na kuipa mikoba njia ya kutumia saini salama dhidi ya kwanta. Hiyo ni hatua moja, si uhamiaji wa mtandao mzima.
 
-Mnamo Desemba 2, 2026, Taasisi ya Ethereum [iliweka lengo lake](https://x.com/ethereumfndn/status/2128199550837948711) la kusaidia Ethereum kufikia usalama wa baada ya kwanta kabla ya mwisho wa 2027. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji.
+Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/roadmap/) ni nusu ya kwanza ya 2027 kwa miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku upande wa mthibitishaji ukiwa tayari kufuata. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji, na ukaguzi wa ratiba umepangwa kufanyika Januari 2027.
 
-<ExpandableCard title="Je, kompyuta za quantum zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Wakati mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamiaji. Kwa sasa, hakuna unachohitaji kufanya.
+Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Kazi iliyoelezwa kwenye ukurasa huu ni maandalizi ya mapema kwa tishio ambalo bado liko miaka kadhaa mbele. Wakati mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamiaji. Kwa sasa, wamiliki wengi hawahitaji kufanya chochote. Ikiwa unamiliki kiasi kikubwa cha ETH au unashikilia funguo za wengine, [angalia mwongozo wa hivi punde wa baada ya kwanta kwa kile cha kufanya sasa](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
 <ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Zaidi kuhusu upinzani wa kwanta</ButtonLink>
+
+## Ustahimilivu wa AI {#ai-resilience}
+
+Miundo ya AI sasa hupata hitilafu katika programu za uzalishaji haraka kuliko watu wanavyoweza kuzikagua, na inaanza kuboresha algoriti za miongo kadhaa. Hilo linaweka shinikizo kwenye programu ya Ethereum na hesabu iliyo nyuma ya kriptografia yake. Tofauti na shambulio la kwanta, algoriti bora haitahitaji aina mpya za maunzi.
+
+**Hakuna mbinu ya AI inayojulikana hadharani inayoweza kuvunja saini za Ethereum leo.** Lakini Taasisi ya Ethereum sasa inachukulia AI kama tishio la dharura zaidi kati ya hayo mawili, na mnamo Desemba 2026 ilifanya usalama wa baada ya kwanta na AI kuwa kipaumbele kikuu kwa wafanyakazi wake wote. Jibu ni uimarishaji: kuhamia kwenye kriptografia ya kihafidhina, inayotegemea heshi, uthibitishaji rasmi wa vijenzi vya msingi, na timu nyingi huru za wateja, ili hitilafu katika moja isiangushe mtandao.
+
+<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Zaidi kuhusu ustahimilivu wa AI</ButtonLink>
 
 ## Itifaki rahisi na yenye ufanisi zaidi {#simpler-and-more-efficient-protocol}
 
@@ -95,7 +103,7 @@ Kufikia katikati ya 2026:
 
 - **Ujenzi wa kitalu na upinzani wa udhibiti**: ePBS na orodha za ufikiaji za kiwango cha kitalu zinaendeshwa kwenye devnets za Glamsterdam. FOCIL imepangwa kwa Hegotá, inayolengwa kwa 2027.
 - **Ukamilifu**: Minimmit na kazi pana ya mwafaka ya Lean Ethereum zinasalia katika utafiti unaoendelea bila kupangiwa mchepuo bado.
-- **Upinzani wa kwanta**: Kazi kuhusu saini za mthibitishaji za baada ya kwanta na uthibitisho wa mwafaka inaendelea. Tazama [ramani ya njia ya baada ya kwanta](/roadmap/security/quantum-resistance/#migration-milestones) kwa lengo la hivi punde.
+- **Upinzani wa kwanta**: Kazi kuhusu saini za mthibitishaji za baada ya kwanta na uthibitisho wa mwafaka inaendelea. Angalia [wakati mabadiliko ya baada ya kwanta yanatarajiwa kuwasili](/roadmap/security/quantum-resistance/#timeline).
 - **Urahisishaji**: Pectra na Fusaka zilitolewa; Glamsterdam na Hegotá zinabeba awamu inayofuata ya usafishaji.
 
 Hakuna sehemu ya kazi hii iliyokamilika, na ratiba zote ni makadirio ambayo yanaweza kubadilika.
