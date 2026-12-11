@@ -17,6 +17,8 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import { safeLocale } from "@/lib/utils/intl"
+
 import {
   COLUMNS_PER_DRAWN,
   CUSTODY_REQUIREMENT,
@@ -103,7 +105,7 @@ export function ColumnSubnetsPlayer({
   }, [t, format])
 
   const list = useMemo(
-    () => new Intl.ListFormat(locale, { type: "conjunction" }),
+    () => new Intl.ListFormat(safeLocale(locale), { type: "conjunction" }),
     [locale]
   )
   const node = t(`peer-das-label-node-${nodeId}`)
