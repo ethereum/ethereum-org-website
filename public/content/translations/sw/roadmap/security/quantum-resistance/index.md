@@ -1,5 +1,5 @@
 ---
-title: Kuiandaa Ethereum kwa kompyuta za kwanta
+title: Kutayarisha Ethereum kwa kompyuta za kwanta
 description: Nini maana ya kompyuta za kwanta kwa Ethereum, jinsi Ethereum inavyojiandaa na usalama wa baada ya kwanta, mabadiliko yatatokea lini, na kama unahitaji kufanya chochote.
 lang: sw
 image: /images/roadmap/roadmap-future.png
@@ -20,7 +20,7 @@ Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereu
 </AlertContent>
 </Alert>
 
-## Kwa nini ustahimilivu wa kwanta ni muhimu? {#why-quantum-resistance-matters}
+## Kwa nini upinzani wa kwanta ni muhimu? {#why-quantum-resistance-matters}
 
 Ethereum hutumia kriptografia kuthibitisha nani anamiliki nini. Unapotuma muamala, mkoba wako huutia sahihi kwa ufunguo wa siri. Mtu yeyote anaweza kuangalia sahihi, lakini mmiliki wa ufunguo pekee ndiye anayeweza kuunda. [Wathibitishaji](/glossary/#validator), kompyuta zinazolinda Ethereum, hutia sahihi kura zao kwenye vitalu vipya kwa njia sawa.
 
@@ -113,5 +113,5 @@ Kubadilisha akaunti yako kunalinda kile ambacho akaunti hiyo inadhibiti. Program
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: mipango, maendeleo na utafiti kuhusu kazi ya baada ya kwanta ya Ethereum
 - [Kifuatiliaji cha mpito cha PQAI](https://forkcast.org/pqai/) - _Forkcast_: hali ya moja kwa moja ya kila usasishaji na pendekezo lililopangwa
 - [PQAI #0: Kuiandaa Ethereum kwa ulimwengu wa baada ya kwanta, baada ya AI](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: kwa nini kazi inafanyika sasa
-- [Kuiandaa Ethereum kwa AI ya hali ya juu](/roadmap/security/ai-resilience/): jinsi Ethereum inavyoimarisha programu na kriptografia yake dhidi ya maendeleo katika AI
+- [Kutayarisha Ethereum kwa AI ya hali ya juu](/roadmap/security/ai-resilience/): jinsi Ethereum inavyoimarisha programu na kriptografia yake dhidi ya maendeleo katika AI
 - [Kulinda sarafu-fiche kwa kufichua udhaifu wa kwanta kwa uwajibikaji](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: makadirio ya kompyuta ya kwanta inayohitajika kuvunja sahihi za leo
