@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Komputery kwantowe w końcu zagrożą kryptografii, której Ethereum używa dzisiaj
-  - Fundacja Ethereum ma dedykowany zespół badawczy ds. kryptografii postkwantowej oraz ustrukturyzowaną mapę drogową „Lean Ethereum”, której celem jest pełna ochrona postkwantowa do 2029 roku
+  - Fundacja Ethereum ma na celu pomóc Ethereum osiągnąć bezpieczeństwo postkwantowe przed końcem 2027 roku. Jest to cel, a nie potwierdzona data aktualizacji
   - Twoje środki są dziś bezpieczne, a oprogramowanie portfela poprowadzi Cię przez przyszłą migrację
 ---
 
@@ -74,7 +74,7 @@ Oba podejścia są nadal badane pod kątem wydajności i praktyczności w skali 
 
 **Ważny niuans**: Konta, które tylko otrzymywały ether i nigdy nie wysłały transakcji, nie ujawniły swojego klucza publicznego. Widoczny jest tylko adres (hash klucza publicznego), co zapewnia pewną dodatkową ochronę.
 
-**Podejście**: Zamiast pojedynczej migracji w całym protokole, Ethereum planuje użyć [abstrakcji konta](/roadmap/account-abstraction/) (w szczególności EIP-8141, rozważanego dla Hegotá w drugiej połowie 2026 r.), aby zapewnić użytkownikom **elastyczność podpisów**. Poszczególne konta mogłyby przejść na schemat podpisów postkwantowych bez czekania na zmianę całego protokołu.
+**Podejście**: Zamiast pojedynczej migracji w całym protokole, Ethereum planuje wykorzystać [abstrakcję konta](/roadmap/account-abstraction/) (w szczególności EIP-8141, zaplanowane do włączenia w aktualizacji Hegotá, która jest planowana na 2027 rok), aby zapewnić użytkownikom **elastyczność podpisów**. Poszczególne konta mogłyby przejść na schemat podpisów postkwantowych bez czekania na zmianę całego protokołu.
 
 Jest to pragmatyczne podejście. Użytkownicy i portfele, którzy chcą wcześnie uzyskać ochronę postkwantową, mogą ją dobrowolnie wdrożyć, podczas gdy szersza migracja będzie następować z czasem.
 
@@ -112,22 +112,22 @@ Fundacja Ethereum utworzyła dedykowany zespół ds. bezpieczeństwa postkwantow
 
 ### Kamienie milowe migracji {#migration-milestones}
 
-Zespół nakreślił serię aktualizacji protokołu w celu stopniowego wprowadzania kryptografii postkwantowej do Ethereum. Są to planowane kamienie milowe, a nie gwarantowane zobowiązania. Nazwy i kolejność mogą ulec zmianie.
+[Szkic mapy drogowej Ethereum L1](https://strawmap.org/) zarysowuje, w jaki sposób Ethereum mogłoby wprowadzić kryptografię postkwantową w ramach kilku aktualizacji. Poniższe kamienie milowe ilustrują jedną z możliwych sekwencji. Ich zawartość i kolejność mogą ulec zmianie, a tabela nie jest potwierdzonym harmonogramem rozwidleń.
 
-| Kamień milowy | Co wprowadza |
+| Przykładowy kamień milowy | Proponowane prace |
 |-----------|--------------------|
 | I* | Rejestr kluczy PQ. Walidatorzy mogą rejestrować postkwantowe klucze publiczne obok istniejących kluczy BLS. |
 | J* | Prekompilacje weryfikacji podpisów PQ. Inteligentne kontrakty i portfele mogą natywnie weryfikować podpisy PQ. |
 | L* | Atestacje PQ i dowody warstwy konsensusu w czasie rzeczywistym za pośrednictwem leanVM. Walidatorzy zaczynają używać podpisów PQ do konsensusu. |
 | M* | Pełna agregacja podpisów PQ i zobowiązania blobów bezpieczne dla PQ. |
 
-**Cel**: Ustrukturyzowane kamienie milowe rozwidleń (forków) mają na celu ukończenie podstawowej infrastruktury postkwantowej do około 2029 r. Pełna migracja warstwy wykonawczej i ekosystemu wykracza poza ten termin.
+**Cel**: 2 grudnia 2026 r. Fundacja Ethereum [oświadczyła, że jej celem jest pomoc Ethereum w osiągnięciu bezpieczeństwa postkwantowego przed końcem 2027 r.](https://x.com/ethereumfndn/status/2128199550837948711), bez narażania na szwank istniejącego bezpieczeństwa, żywotności ani decentralizacji sieci. Cel ten nie wyznacza daty dla Hegotá, I*, ani momentu, w którym portfele i aplikacje zakończą migrację.
 
 ## Co muszą zrobić użytkownicy? {#what-users-need-to-do}
 
 **W tej chwili: nic.** Twoje środki są bezpieczne. Żaden dzisiejszy komputer kwantowy nie może zagrozić kryptografii Ethereum.
 
-**W przyszłości**: Gdy schematy podpisów postkwantowych będą szeroko obsługiwane w Ethereum (co jest spodziewane po twardym rozwidleniu Hegotá i wdrożeniu EIP-8141), będziesz chciał zmigrować swoje konto do podpisów bezpiecznych kwantowo. Oprogramowanie portfela poprowadzi Cię przez to przejście.
+**W przyszłości**: [Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), zaplanowane dla aktualizacji Hegotá, pomogłyby portfelom w przyjęciu podpisów bezpiecznych kwantowo. Sama aktualizacja nie sprawiłaby, że konta stałyby się bezpieczne kwantowo, ani nie wyznaczyłaby daty migracji portfeli. Gdy Twój portfel będzie obsługiwał tę zmianę, postępuj zgodnie z jego wskazówkami dotyczącymi migracji.
 
 Jeśli Twoje konto nigdy nie wysłało transakcji (co oznacza, że Twój klucz publiczny nie został ujawniony onchain), ma ono dodatkową warstwę ochrony. Jednak wszystkie konta powinny ostatecznie zostać zmigrowane.
 

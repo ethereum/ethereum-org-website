@@ -59,7 +59,9 @@ FOCIL 是 Hegotá 升级的共识层重头戏，该升级紧随格拉姆斯特�
 
 以太坊基金会于 2026 年 1 月成立了一个专门的**后量子安全团队**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公开跟踪。活跃的工作包括基于哈希的验证者签名 (leanXMSS) 搭配一个最小化的 zkVM (leanVM)，以高效地聚合较大的量子安全签名，以及与 10 多个客户端团队每周进行的互操作性开发网测试。
 
-过渡策略的一个关键部分是 **EIP-8141**，它引入了原生的[账户抽象](/roadmap/account-abstraction/)。这允许各个账户选择自己的签名验证，这意味着用户可以切换到量子安全签名，而无需等待单一的、全协议范围的迁移。EIP-8141 正在被考虑纳入 Hegotá 升级。核心后量子基础设施里程碑目标定于 2029 年左右完成。这些是规划目标，可能会发生变化。
+[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[计划包含在 Hegotá 升级中](https://eips.ethereum.org/EIPS/eip-8081)。它们将允许账户通过原生的[账户抽象](/roadmap/account-abstraction/)选择如何验证交易，从而为钱包采用量子安全签名提供途径。这只是一个步骤，而不是全网范围的迁移。
+
+2026 年 12 月 2 日，以太坊基金会[设定了其目标](https://x.com/ethereumfndn/status/2128199550837948711)，即帮助以太坊在 2027 年底前实现后量子安全。这是一个目标，而不是确认的升级日期。
 
 <ExpandableCard title="量子计算机今天能窃取我的 ETH 吗？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ FOCIL 是 Hegotá 升级的共识层重头戏，该升级紧随格拉姆斯特�
 进行中：
 
 - **格拉姆斯特丹 (目标定于 2026 年)**：重头戏是 ePBS (EIP-7732) 和区块级访问列表 (EIP-7928)，同时也在考虑 Gas 重新定价。
-- **Hegotá (目标定于 2027 年)**：FOCIL (EIP-7805) 是共识层的重头戏。正在考虑纳入：EIP-8141（原生账户抽象）。
+- **Hegotá (目标定于 2027 年)**：FOCIL (EIP-7805) 是共识层的重头戏。还计划包含：EIP-8141（原生账户抽象）。
 - **持续进行**：各个客户端团队继续致力于简化 [EVM](/developers/docs/evm/)、协调客户端实现以及逐步淘汰已弃用的功能。关于[无状态](/roadmap/statelessness/)（让参与者在不存储所有数据的情况下验证链）的工作正在围绕量子安全的二叉哈希树进行重新设计，这将取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计。最终方案尚未确定。
 
 ## 当前进展 {#current-progress}
@@ -93,7 +95,7 @@ FOCIL 是 Hegotá 升级的共识层重头戏，该升级紧随格拉姆斯特�
 
 - **区块构建与抗审查性**：ePBS 和区块级访问列表正在格拉姆斯特丹开发网上运行。FOCIL 计划用于 Hegotá，目标定于 2027 年。
 - **最终性**：Minimmit 和更广泛的精简以太坊 (Lean Ethereum) 共识工作仍在积极研究中，尚未分配到任何分叉。
-- **抗量子性**：每周的后量子互操作性开发网正在运行，核心基础设施里程碑目标定于 2029 年左右。
+- **抗量子性**：关于后量子验证者签名和共识证明的工作仍在继续。有关最新目标，请参阅[后量子路线图](/roadmap/security/quantum-resistance/#migration-milestones)。
 - **简化**：佩克特拉和弗萨卡已发布；格拉姆斯特丹和 Hegotá 将进行下一轮清理。
 
 这项工作的任何部分都尚未完成，所有时间表都是可能会发生变化的估计值。

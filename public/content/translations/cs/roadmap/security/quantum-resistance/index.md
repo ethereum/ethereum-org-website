@@ -7,7 +7,7 @@ alt: "Plán vývoje Etherea"
 template: roadmap
 summaryPoints:
   - Kvantové počítače nakonec ohrozí kryptografii, kterou Ethereum dnes používá
-  - Nadace Ethereum má specializovaný postkvantový výzkumný tým a strukturovaný plán „Lean Ethereum“, jehož cílem je plná postkvantová ochrana do roku 2029
+  - Nadace Ethereum si klade za cíl pomoci Ethereu dosáhnout postkvantové bezpečnosti před koncem roku 2027. Jde o cíl, nikoli o potvrzené datum upgradu
   - Vaše prostředky jsou dnes v bezpečí a software peněženky vás provede budoucí migrací
 ---
 
@@ -74,7 +74,7 @@ Oba přístupy jsou stále zkoumány z hlediska efektivity a praktičnosti v mě
 
 **Důležitá nuance**: Účty, které pouze přijaly ether a nikdy neodeslaly transakci, neodhalily svůj veřejný klíč. Viditelná je pouze adresa (hash veřejného klíče), což poskytuje určitou dodatečnou ochranu.
 
-**Přístup**: Spíše než jedinou migraci v rámci celého protokolu plánuje Ethereum použít [abstrakci účtu](/roadmap/account-abstraction/) (konkrétně EIP-8141, o kterém se uvažuje pro Hegotá ve druhé polovině roku 2026), aby uživatelům poskytlo **agilitu podpisů**. Jednotlivé účty by mohly přejít na postkvantové schéma podpisů, aniž by musely čekat na změnu celého protokolu.
+**Přístup**: Namísto jediné migrace v rámci celého protokolu plánuje Ethereum využít [abstrakci účtu](/roadmap/account-abstraction/) (konkrétně EIP-8141, jehož zařazení je naplánováno do upgradu Hegotá, který je cílen na rok 2027), aby uživatelům poskytlo **agilitu podpisů**. Jednotlivé účty by mohly přejít na postkvantové schéma podpisů, aniž by musely čekat na změnu celého protokolu.
 
 Jedná se o pragmatický přístup. Uživatelé a peněženky, kteří chtějí postkvantovou ochranu dříve, ji mohou přijmout dobrovolně, zatímco širší migrace proběhne postupně.
 
@@ -112,22 +112,22 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný tým pro postkvantovou b
 
 ### Milníky migrace {#migration-milestones}
 
-Tým nastínil řadu upgradů protokolu, které mají do Etherea postupně zavést postkvantovou kryptografii. Jedná se o plánovací milníky, nikoli o zaručené závazky. Názvy a pořadí se mohou změnit.
+[Návrh plánu vývoje Etherea na L1](https://strawmap.org/) nastiňuje, jak by Ethereum mohlo zavést postkvantovou kryptografii v průběhu několika upgradů. Níže uvedené milníky ilustrují jednu z možných posloupností. Jejich obsah a pořadí se mohou změnit a tabulka nepředstavuje potvrzený harmonogram forků.
 
-| Milník | Co přináší |
+| Ilustrativní milník | Navrhovaná práce |
 |-----------|--------------------|
 | I* | Registr PQ klíčů. Validátoři mohou registrovat postkvantové veřejné klíče vedle stávajících klíčů BLS. |
 | J* | Prekompilace pro ověřování PQ podpisů. Chytré kontrakty a peněženky mohou nativně ověřovat PQ podpisy. |
 | L* | PQ atestace a důkazy na vrstvě konsensu v reálném čase prostřednictvím leanVM. Validátoři začínají používat PQ podpisy pro konsensus. |
 | M* | Plná agregace PQ podpisů a PQ bezpečné závazky blobů. |
 
-**Cíl**: Strukturované milníky forků cílí na dokončení základní postkvantové infrastruktury přibližně do roku 2029. Plná migrace prováděcí vrstvy a ekosystému přesahuje tento rámec.
+**Cíl**: Dne 2. prosince 2026 Nadace Ethereum [uvedla, že si klade za cíl pomoci Ethereu dosáhnout postkvantové bezpečnosti před koncem roku 2027](https://x.com/ethereumfndn/status/2128199550837948711), aniž by byla ohrožena stávající bezpečnost, živost nebo decentralizace sítě. Tento cíl nestanovuje datum pro Hegotá, I*, ani pro to, kdy peněženky a aplikace dokončí migraci.
 
 ## Co musí uživatelé udělat? {#what-users-need-to-do}
 
 **Právě teď: nic.** Vaše prostředky jsou v bezpečí. Žádný dnešní kvantový počítač nemůže ohrozit kryptografii Etherea.
 
-**V budoucnu**: Jakmile budou postkvantová schémata podpisů na Ethereu široce podporována (očekává se po hard forku Hegotá a implementaci EIP-8141), budete chtít migrovat svůj účet na kvantově bezpečné podpisy. Software peněženky vás tímto přechodem provede.
+**V budoucnu**: [Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), naplánované pro Hegotá, by pomohly peněženkám přijmout kvantově bezpečné podpisy. Samotný upgrade by neučinil účty kvantově bezpečnými ani by nestanovil datum pro migraci peněženek. Až vaše peněženka tuto změnu podpoří, postupujte podle jejích pokynů k migraci.
 
 Pokud váš účet nikdy neodeslal transakci (což znamená, že váš veřejný klíč nebyl odhalen onchain), má další vrstvu ochrany. Všechny účty by však měly nakonec migrovat.
 

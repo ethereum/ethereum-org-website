@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Kuantum bilgisayarlar eninde sonunda Ethereum'un bugün kullandığı kriptografiyi tehdit edecektir
-  - Ethereum Vakfı'nın özel bir kuantum sonrası araştırma ekibi ve tam kuantum sonrası koruma için 2029'u hedefleyen yapılandırılmış bir "Yalın Ethereum" (Lean Ethereum) yol haritası vardır
+  - Ethereum Vakfı, Ethereum'un 2027'nin sonundan önce kuantum sonrası güvenliğe ulaşmasına yardımcı olmayı amaçlamaktadır. Bu bir hedeftir, onaylanmış bir yükseltme tarihi değildir
   - Fonlarınız bugün güvendedir ve cüzdan yazılımları gelecekteki geçiş sürecinde size rehberlik edecektir
 ---
 
@@ -74,7 +74,7 @@ Her iki yaklaşım da Ethereum ölçeğinde verimlilik ve pratiklik açısından
 
 **Önemli nüans**: Yalnızca Ether almış ve hiç işlem göndermemiş hesaplar açık anahtarlarını ifşa etmemiştir. Yalnızca adres (açık anahtarın bir hash'i) görünürdür, bu da bir miktar ek koruma sağlar.
 
-**Yaklaşım**: Ethereum, tek bir protokol çapında geçiş yerine, kullanıcılara **imza çevikliği** sağlamak için [hesap soyutlama](/roadmap/account-abstraction/) (özellikle 2026'nın ikinci yarısında Hegotá için düşünülen EIP-8141) kullanmayı planlamaktadır. Bireysel hesaplar, tüm protokolün değişmesini beklemeden kuantum sonrası bir imza şemasına geçebilir.
+**Yaklaşım**: Ethereum, protokol çapında tek bir geçiş yerine, kullanıcılara **imza çevikliği** sağlamak için [hesap soyutlama](/roadmap/account-abstraction/) (özellikle 2027 için hedeflenen Hegotá'ya dahil edilmesi planlanan EIP-8141) kullanmayı planlamaktadır. Bireysel hesaplar, tüm protokolün değişmesini beklemeden kuantum sonrası bir imza şemasına geçebilir.
 
 Bu pragmatik bir yaklaşımdır. Kuantum sonrası korumayı erkenden isteyen kullanıcılar ve cüzdanlar bunu gönüllü olarak benimseyebilirken, daha geniş çaplı geçiş zaman içinde gerçekleşir.
 
@@ -112,22 +112,22 @@ Ethereum Vakfı, Ocak 2026'da Thomas Coratger liderliğinde özel bir Kuantum So
 
 ### Geçiş kilometre taşları {#migration-milestones}
 
-Ekip, kuantum sonrası kriptografiyi Ethereum'a kademeli olarak tanıtmak için bir dizi protokol yükseltmesinin ana hatlarını belirledi. Bunlar planlama kilometre taşlarıdır, garantili taahhütler değildir. İsimler ve sıralama değişebilir.
+[Taslak Ethereum L1 yol haritası](https://strawmap.org/), Ethereum'un kuantum sonrası kriptografiyi birkaç yükseltme üzerinden nasıl sunabileceğini taslak olarak göstermektedir. Aşağıdaki kilometre taşları olası bir dizilimi göstermektedir. İçerikleri ve sıraları değişebilir ve tablo onaylanmış bir çatallanma programı değildir.
 
-| Kilometre Taşı | Ne getiriyor |
+| Örnek kilometre taşı | Önerilen çalışma |
 |-----------|--------------------|
 | I* | PQ anahtar kaydı. Doğrulayıcılar, mevcut BLS anahtarlarının yanına kuantum sonrası açık anahtarları kaydedebilir. |
 | J* | PQ imza doğrulama ön derlemeleri. Akıllı sözleşmeler ve cüzdanlar PQ imzalarını yerel olarak doğrulayabilir. |
 | L* | leanVM aracılığıyla PQ onaylamaları ve gerçek zamanlı mutabakat katmanı ispatları. Doğrulayıcılar mutabakat için PQ imzalarını kullanmaya başlar. |
 | M* | Tam PQ imza toplama ve PQ güvenli blob taahhütleri. |
 
-**Hedef**: Yapılandırılmış çatallanma kilometre taşları, temel kuantum sonrası altyapının yaklaşık 2029 yılına kadar tamamlanmasını hedeflemektedir. Tam yürütme katmanı ve ekosistem geçişi bunun ötesine uzanır.
+**Hedef**: 2 Aralık 2026'da Ethereum Vakfı, ağın mevcut güvenliğinden, canlılığından veya merkeziyetsizliğinden ödün vermeden [Ethereum'un 2027'nin sonundan önce kuantum sonrası güvenliğe ulaşmasına yardımcı olmayı amaçladığını söyledi](https://x.com/ethereumfndn/status/2128199550837948711). Bu hedef Hegotá, I* veya cüzdanların ve uygulamaların geçişi ne zaman bitireceği için bir tarih belirlemez.
 
 ## Kullanıcıların ne yapması gerekiyor? {#what-users-need-to-do}
 
 **Şu anda: hiçbir şey.** Fonlarınız güvendedir. Bugün hiçbir kuantum bilgisayar Ethereum'un kriptografisini tehdit edemez.
 
-**Gelecekte**: Kuantum sonrası imza şemaları Ethereum'da yaygın olarak desteklendiğinde (Hegotá sert çatallanması ve EIP-8141'in uygulanmasının ardından beklenmektedir), hesabınızı kuantum güvenli imzalara geçirmek isteyeceksiniz. Cüzdan yazılımları bu geçişte size rehberlik edecektir.
+**Gelecekte**: Hegotá için planlanan [Çerçeve İşlemleri (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), cüzdanların kuantum güvenli imzaları benimsemesine yardımcı olacaktır. Yükseltme tek başına hesapları kuantum güvenli hale getirmez veya cüzdan geçişleri için bir tarih belirlemez. Cüzdanınız bu değişikliği desteklediğinde, geçiş rehberliğini izleyin.
 
 Hesabınız hiç işlem göndermediyse (yani açık anahtarınız zincir içi olarak ifşa edilmediyse), ek bir koruma katmanına sahiptir. Ancak tüm hesaplar eninde sonunda geçiş yapmalıdır.
 

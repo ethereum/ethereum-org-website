@@ -1,0 +1,635 @@
+{
+  "version": 2,
+  "sourceFile": "src/intl/en/page-security.json",
+  "generatedAt": "2026-12-10T11:33:33.937Z",
+  "rootHash": "590cd1f5462a",
+  "tree": {
+    "contentHash": "7d5a7d0992e1",
+    "anchorHash": "2cdb13360801",
+    "children": {
+      "page-security-meta-title": {
+        "contentHash": "b22857effaa4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-meta-description": {
+        "contentHash": "31d42391cc6d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-title": {
+        "contentHash": "8f6fb4eb7f42",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-hero-description": {
+        "contentHash": "a6e42fe4fa8e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-hero-cta": {
+        "contentHash": "d98fb5c0b118",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-summary-title": {
+        "contentHash": "8e76a94ac832",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-summary-item-1": {
+        "contentHash": "e9059e6fdd34",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "953e8f1c9936",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-summary-item-2": {
+        "contentHash": "2c2fc635af74",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "d515c578a416",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-summary-item-3": {
+        "contentHash": "26523f6ebd34",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c841c15c3755",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-summary-item-4": {
+        "contentHash": "8fa435471b1d",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "df00554d79ef",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-summary-item-5": {
+        "contentHash": "c150c1600815",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "0f85e5827c2f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-keys-title": {
+        "contentHash": "6aff8118c777",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-keys-description-1": {
+        "contentHash": "ebc4207c3cc1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-keys-description-2": {
+        "contentHash": "bc9a43518ba9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-keys-list-1": {
+        "contentHash": "552f971bbc50",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c171cefce9e0",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-keys-list-2": {
+        "contentHash": "ec7f77b86f98",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "d93c5ed653c5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-keys-list-3": {
+        "contentHash": "3340f7b8da2b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "f5493a8c0d19",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-keys-description-3": {
+        "contentHash": "d99dd0db63ca",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "a328a5e6cbeb",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-mandate-quote-1": {
+        "contentHash": "1e5cdbb7e882",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-mandate-quote-2": {
+        "contentHash": "07459fb2bf3b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-mandate-source": {
+        "contentHash": "2a1a0e74b6d8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-verify-title": {
+        "contentHash": "13f52db66467",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-verify-description-1": {
+        "contentHash": "43c8097fcd22",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "7f5d65a369b2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-verify-description-2": {
+        "contentHash": "0826d1a57ac1",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "18e9eb5b9523",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-verify-description-3": {
+        "contentHash": "b94730889ff1",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "dbd49858d6c6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-how-title": {
+        "contentHash": "1d0d4f040085",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-description": {
+        "contentHash": "f768b11b883b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-1-title": {
+        "contentHash": "b96bcbc1a19b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-1-description": {
+        "contentHash": "7e1ed2bab1cd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-2-title": {
+        "contentHash": "242bd978b2f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-2-description": {
+        "contentHash": "7bb443c51b13",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-3-title": {
+        "contentHash": "8947eee3c378",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-how-card-3-description": {
+        "contentHash": "43afe954cc52",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-metric-staked-description": {
+        "contentHash": "fbc90dc1fe8c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-metric-staked-percentage-description": {
+        "contentHash": "df36813218bc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-metric-value-secured-description": {
+        "contentHash": "31a2c8ffb151",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-metric-value-eth": {
+        "contentHash": "35bc85c259bd",
+        "anchorHash": "c1998519ea77",
+        "children": {
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "db9a5a9b5a4c"
+          },
+          "prose:1": {
+            "contentHash": "f4a3760644d0",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "icu:0",
+          "prose:1"
+        ]
+      },
+      "page-security-track-record": {
+        "contentHash": "171ed714650f",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "28979e511f3d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-walkaway-title": {
+        "contentHash": "3666d69443e3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-walkaway-description-1": {
+        "contentHash": "1f2b540da046",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "376d0ff4e542",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-walkaway-rules-title": {
+        "contentHash": "d940c21c3731",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-walkaway-rules-description-1": {
+        "contentHash": "c11c90b4f873",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "569a0b9d8789",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-walkaway-rules-description-2": {
+        "contentHash": "5c7d797045d3",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "56208d0813b5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-walkaway-users-title": {
+        "contentHash": "c65a311c6cf7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-walkaway-users-description": {
+        "contentHash": "19cf9c085475",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layers-title": {
+        "contentHash": "89859d85bae8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layers-description": {
+        "contentHash": "c1e99cc40de9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-you-title": {
+        "contentHash": "08b041935798",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-you-description": {
+        "contentHash": "68a4f0d1aa02",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-you-cta": {
+        "contentHash": "270ac51fde92",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-wallet-title": {
+        "contentHash": "340562167ae3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-wallet-description": {
+        "contentHash": "9b1388f58a7a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-wallet-cta": {
+        "contentHash": "c1bec3464345",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-apps-title": {
+        "contentHash": "89dd748442c1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-apps-description": {
+        "contentHash": "a94e5b10c153",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-apps-cta": {
+        "contentHash": "27483d233fe2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-network-title": {
+        "contentHash": "1b32d67cd02d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-network-description": {
+        "contentHash": "a9d246cfb374",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-network-cta": {
+        "contentHash": "37a70eebd3a9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-protocol-title": {
+        "contentHash": "29c6a294fcea",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-protocol-description": {
+        "contentHash": "ad45fe722e63",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layer-protocol-cta": {
+        "contentHash": "c69fe8b6700b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-layers-remember-description": {
+        "contentHash": "cd5ec6d08608",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "53d4bc7390d6",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-future-title": {
+        "contentHash": "8567d00e78f6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-description-1": {
+        "contentHash": "b999134bbbf8",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b35b5028781e",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-future-description-2": {
+        "contentHash": "f86cb155e605",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "04c4f858b8e4",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-future-description-3": {
+        "contentHash": "7953a5384e09",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-nothing-title": {
+        "contentHash": "929c12f531bd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-nothing-description": {
+        "contentHash": "ffb2e5ac0535",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-scam-title": {
+        "contentHash": "b8c40b9c98fd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-scam-description": {
+        "contentHash": "cf4c93bedc23",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "d20576d93de8",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-future-cta": {
+        "contentHash": "c6cccbd565f2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-future-cta-quantum": {
+        "contentHash": "793b555df4b4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-shared-title": {
+        "contentHash": "a06d270d45d0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-shared-description": {
+        "contentHash": "16bdedac2693",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-shared-list-1ts": {
+        "contentHash": "b88ae439a693",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "673d88379030",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-shared-list-wallets": {
+        "contentHash": "32311b27f76c",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "4d81a04c18f9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-shared-list-apps": {
+        "contentHash": "e1200157f4f9",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "26dafcb207a2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-shared-list-seal": {
+        "contentHash": "a3d38d97d6a3",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "cf424a71f25a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-shared-list-bug-bounty": {
+        "contentHash": "5472919dee2c",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "ed4ab548398a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-shared-list-nodes": {
+        "contentHash": "1ae70776c54a",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "5c5159c11807",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-getting-started-title": {
+        "contentHash": "831d0f72d242",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-getting-started-description": {
+        "contentHash": "2e72a93d0ba6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-ethereum-title": {
+        "contentHash": "c1c7da311275",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-ethereum-description": {
+        "contentHash": "f5bef57dd256",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-ethereum-badge": {
+        "contentHash": "2adc964c0847",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-scams-title": {
+        "contentHash": "16877fe403f7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-scams-description": {
+        "contentHash": "eb6e68dc26ef",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-online-title": {
+        "contentHash": "f74d117dccb1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-pathway-online-description": {
+        "contentHash": "3759a4ee5dd6",
+        "anchorHash": "e3b0c44298fc"
+      }
+    },
+    "childrenOrder": [
+      "page-security-meta-title",
+      "page-security-meta-description",
+      "page-security-title",
+      "page-security-hero-description",
+      "page-security-hero-cta",
+      "page-security-summary-title",
+      "page-security-summary-item-1",
+      "page-security-summary-item-2",
+      "page-security-summary-item-3",
+      "page-security-summary-item-4",
+      "page-security-summary-item-5",
+      "page-security-keys-title",
+      "page-security-keys-description-1",
+      "page-security-keys-description-2",
+      "page-security-keys-list-1",
+      "page-security-keys-list-2",
+      "page-security-keys-list-3",
+      "page-security-keys-description-3",
+      "page-security-mandate-quote-1",
+      "page-security-mandate-quote-2",
+      "page-security-mandate-source",
+      "page-security-verify-title",
+      "page-security-verify-description-1",
+      "page-security-verify-description-2",
+      "page-security-verify-description-3",
+      "page-security-how-title",
+      "page-security-how-description",
+      "page-security-how-card-1-title",
+      "page-security-how-card-1-description",
+      "page-security-how-card-2-title",
+      "page-security-how-card-2-description",
+      "page-security-how-card-3-title",
+      "page-security-how-card-3-description",
+      "page-security-metric-staked-description",
+      "page-security-metric-staked-percentage-description",
+      "page-security-metric-value-secured-description",
+      "page-security-metric-value-eth",
+      "page-security-track-record",
+      "page-security-walkaway-title",
+      "page-security-walkaway-description-1",
+      "page-security-walkaway-rules-title",
+      "page-security-walkaway-rules-description-1",
+      "page-security-walkaway-rules-description-2",
+      "page-security-walkaway-users-title",
+      "page-security-walkaway-users-description",
+      "page-security-layers-title",
+      "page-security-layers-description",
+      "page-security-layer-you-title",
+      "page-security-layer-you-description",
+      "page-security-layer-you-cta",
+      "page-security-layer-wallet-title",
+      "page-security-layer-wallet-description",
+      "page-security-layer-wallet-cta",
+      "page-security-layer-apps-title",
+      "page-security-layer-apps-description",
+      "page-security-layer-apps-cta",
+      "page-security-layer-network-title",
+      "page-security-layer-network-description",
+      "page-security-layer-network-cta",
+      "page-security-layer-protocol-title",
+      "page-security-layer-protocol-description",
+      "page-security-layer-protocol-cta",
+      "page-security-layers-remember-description",
+      "page-security-future-title",
+      "page-security-future-description-1",
+      "page-security-future-description-2",
+      "page-security-future-description-3",
+      "page-security-future-nothing-title",
+      "page-security-future-nothing-description",
+      "page-security-future-scam-title",
+      "page-security-future-scam-description",
+      "page-security-future-cta",
+      "page-security-future-cta-quantum",
+      "page-security-shared-title",
+      "page-security-shared-description",
+      "page-security-shared-list-1ts",
+      "page-security-shared-list-wallets",
+      "page-security-shared-list-apps",
+      "page-security-shared-list-seal",
+      "page-security-shared-list-bug-bounty",
+      "page-security-shared-list-nodes",
+      "page-security-getting-started-title",
+      "page-security-getting-started-description",
+      "page-security-pathway-ethereum-title",
+      "page-security-pathway-ethereum-description",
+      "page-security-pathway-ethereum-badge",
+      "page-security-pathway-scams-title",
+      "page-security-pathway-scams-description",
+      "page-security-pathway-online-title",
+      "page-security-pathway-online-description"
+    ]
+  },
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+}

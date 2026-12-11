@@ -59,7 +59,9 @@ Le transizioni crittografiche richiedono anni per essere pianificate ed eseguite
 
 La Fondazione Ethereum ha formato un **team dedicato alla sicurezza post-quantistica** a gennaio 2026 e il suo lavoro è tracciato pubblicamente su [pq.ethereum.org](https://pq.ethereum.org). Il lavoro attivo include firme dei validatori basate su hash (leanXMSS) abbinate a una zkVM minima (leanVM) che aggrega in modo efficiente le firme quantum-safe più grandi, e devnet di interoperabilità settimanali con più di 10 team di client.
 
-Una parte fondamentale della strategia di transizione è l'**EIP-8141**, che introduce l'[astrazione dell'account](/roadmap/account-abstraction/) nativa. Questo consente ai singoli account di scegliere la propria verifica della firma, il che significa che gli utenti potrebbero passare a firme quantum-safe senza aspettare una singola migrazione a livello di protocollo. L'EIP-8141 è in fase di valutazione per l'aggiornamento Hegotá. Il completamento delle tappe fondamentali dell'infrastruttura post-quantistica è previsto all'incirca per il 2029. Si tratta di obiettivi di pianificazione e potrebbero subire variazioni.
+[Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
+
+Il 2 dicembre 2026, la Fondazione Ethereum [ha stabilito il suo obiettivo](https://x.com/ethereumfndn/status/2128199550837948711) di aiutare Ethereum a raggiungere la sicurezza post-quantistica prima della fine del 2027. Questo è un obiettivo, non una data di aggiornamento confermata.
 
 <ExpandableCard title="I computer quantistici possono rubare i miei ETH oggi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -84,7 +86,7 @@ Rilasciati finora:
 In corso:
 
 - **Glamsterdam (previsto per il 2026)**: i punti salienti sono l'ePBS (EIP-7732) e le liste di accesso a livello di blocco (EIP-7928), con la revisione dei prezzi del gas anch'essa in fase di valutazione.
-- **Hegotá (previsto per il 2027)**: FOCIL (EIP-7805) è il punto saliente del livello di consenso. In fase di valutazione per l'inclusione: EIP-8141 (astrazione dell'account nativa).
+- **Hegotá (previsto per il 2027)**: FOCIL (EIP-7805) è l'elemento di spicco del livello di consenso. È inoltre programmata l'inclusione di: EIP-8141 (astrazione dell'account nativa).
 - **In corso**: gli sforzi per semplificare la [EVM](/developers/docs/evm/), armonizzare le implementazioni dei client ed eliminare gradualmente le funzionalità deprecate continuano in tutti i team dei client. Il lavoro sull'[assenza di stato](/roadmap/statelessness/) (che consente ai partecipanti di verificare la catena senza memorizzare tutti i suoi dati) è in fase di riprogettazione attorno ad alberi di hash binari quantum-safe, che sostituirebbero il precedente design dell'[albero di Verkle](/roadmap/verkle-trees/). L'approccio finale deve ancora essere confermato.
 
 ## Progressi attuali {#current-progress}
@@ -93,7 +95,7 @@ A metà del 2026:
 
 - **Costruzione di blocchi e resistenza alla censura**: l'ePBS e le liste di accesso a livello di blocco sono in esecuzione sulle devnet di Glamsterdam. FOCIL è pianificato per Hegotá, previsto per il 2027.
 - **Definitività**: Minimmit e il più ampio lavoro sul consenso di Lean Ethereum rimangono in fase di ricerca attiva senza ancora alcuna assegnazione a un fork.
-- **Resistenza quantistica**: sono in esecuzione devnet di interoperabilità post-quantistica settimanali e le tappe fondamentali dell'infrastruttura principale puntano all'incirca al 2029.
+- **Resistenza quantistica**: Continua il lavoro sulle firme dei validatori e sulle prove di consenso post-quantistiche. Consulta la [roadmap post-quantistica](/roadmap/security/quantum-resistance/#migration-milestones) per l'obiettivo più recente.
 - **Semplificazione**: Pectra e Fusaka sono stati rilasciati; Glamsterdam ed Hegotá portano con sé il prossimo ciclo di pulizie.
 
 Nessuna parte di questo lavoro è terminata e tutte le tempistiche sono stime che potrebbero subire variazioni.

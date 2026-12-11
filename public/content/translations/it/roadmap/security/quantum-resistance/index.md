@@ -7,7 +7,7 @@ alt: "Roadmap di Ethereum"
 template: roadmap
 summaryPoints:
   - I computer quantistici prima o poi minacceranno la crittografia che Ethereum utilizza oggi
-  - La Fondazione Ethereum ha un team di ricerca post-quantistica dedicato e una roadmap strutturata "Lean Ethereum" che punta al 2029 per una protezione post-quantistica completa
+  - La Fondazione Ethereum mira ad aiutare Ethereum a raggiungere la sicurezza post-quantistica prima della fine del 2027. Questo è un obiettivo, non una data di aggiornamento confermata
   - I tuoi fondi sono al sicuro oggi e il software del portafoglio ti guiderà attraverso la migrazione futura
 ---
 
@@ -74,7 +74,7 @@ Entrambi gli approcci sono ancora in fase di ricerca per quanto riguarda l'effic
 
 **Sfumatura importante**: Gli account che hanno solo ricevuto ether e non hanno mai inviato una transazione non hanno esposto la loro chiave pubblica. È visibile solo l'indirizzo (un hash della chiave pubblica), il che fornisce una protezione aggiuntiva.
 
-**L'approccio**: Piuttosto che una singola migrazione a livello di protocollo, Ethereum prevede di utilizzare l'[astrazione dell'account](/roadmap/account-abstraction/) (nello specifico l'EIP-8141, in fase di valutazione per Hegotá nella seconda metà del 2026) per offrire agli utenti l'**agilità della firma**. I singoli account potrebbero passare a uno schema di firma post-quantistico senza aspettare che l'intero protocollo cambi.
+**L'approccio**: Piuttosto che una singola migrazione a livello di protocollo, Ethereum prevede di utilizzare l'[astrazione dell'account](/roadmap/account-abstraction/) (nello specifico l'EIP-8141, programmato per l'inclusione in Hegotá, previsto per il 2027) per offrire agli utenti l'**agilità della firma**. I singoli account potrebbero passare a uno schema di firma post-quantistica senza aspettare che l'intero protocollo cambi.
 
 Questo è un approccio pragmatico. Gli utenti e i portafogli che desiderano una protezione post-quantistica in anticipo possono adottarla volontariamente, mentre la migrazione più ampia avviene nel tempo.
 
@@ -112,22 +112,22 @@ La Fondazione Ethereum ha formato un team dedicato alla sicurezza post-quantisti
 
 ### Tappe fondamentali della migrazione {#migration-milestones}
 
-Il team ha delineato una serie di aggiornamenti del protocollo per introdurre in modo incrementale la crittografia post-quantistica in Ethereum. Queste sono tappe di pianificazione, non impegni garantiti. I nomi e l'ordine potrebbero cambiare.
+La [bozza della roadmap L1 di Ethereum](https://strawmap.org/) delinea come Ethereum potrebbe introdurre la crittografia post-quantistica nel corso di diversi aggiornamenti. Le tappe fondamentali sottostanti illustrano una possibile sequenza. I loro contenuti e l'ordine possono cambiare, e la tabella non è un programma di fork confermato.
 
-| Tappa fondamentale | Cosa introduce |
+| Tappa fondamentale illustrativa | Lavoro proposto |
 |-----------|--------------------|
 | I* | Registro delle chiavi PQ. I validatori possono registrare chiavi pubbliche post-quantistiche insieme alle chiavi BLS esistenti. |
 | J* | Precompilati per la verifica delle firme PQ. I contratti intelligenti (smart contract) e i portafogli possono verificare le firme PQ in modo nativo. |
 | L* | Attestazioni PQ e prove del livello di consenso in tempo reale tramite leanVM. I validatori iniziano a utilizzare le firme PQ per il consenso. |
 | M* | Aggregazione completa delle firme PQ e commitment blob sicuri per PQ. |
 
-**Obiettivo**: Le tappe strutturate degli hard fork mirano al completamento dell'infrastruttura post-quantistica di base entro circa il 2029. La migrazione completa del livello di esecuzione e dell'ecosistema si estende oltre tale data.
+**Obiettivo**: Il 2 dicembre 2026, la Fondazione Ethereum [ha dichiarato che mira ad aiutare Ethereum a raggiungere la sicurezza post-quantistica prima della fine del 2027](https://x.com/ethereumfndn/status/2128199550837948711), senza compromettere la sicurezza, l'operatività o la decentralizzazione esistenti della rete. Tale obiettivo non fissa una data per Hegotá, I*, o per quando i portafogli e le applicazioni finiranno di migrare.
 
 ## Cosa devono fare gli utenti? {#what-users-need-to-do}
 
 **Al momento: nulla.** I tuoi fondi sono al sicuro. Nessun computer quantistico oggi può minacciare la crittografia di Ethereum.
 
-**In futuro**: Una volta che gli schemi di firma post-quantistica saranno ampiamente supportati su Ethereum (previsto in seguito all'hard fork Hegotá e all'implementazione dell'EIP-8141), vorrai migrare il tuo account verso firme sicure dal punto di vista quantistico. Il software del portafoglio ti guiderà attraverso questa transizione.
+**In futuro**: Le [Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), programmate per Hegotá, aiuterebbero i portafogli ad adottare firme sicure dal punto di vista quantistico. L'aggiornamento da solo non renderebbe gli account sicuri dal punto di vista quantistico né fisserebbe una data per le migrazioni dei portafogli. Quando il tuo portafoglio supporterà questa modifica, segui le sue indicazioni per la migrazione.
 
 Se il tuo account non ha mai inviato una transazione (il che significa che la tua chiave pubblica non è stata esposta onchain), ha un ulteriore livello di protezione. Ma tutti gli account dovrebbero prima o poi migrare.
 

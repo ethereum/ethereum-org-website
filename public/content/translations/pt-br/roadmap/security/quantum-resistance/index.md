@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Os computadores quânticos eventualmente ameaçarão a criptografia que o Ethereum usa hoje
-  - A Fundação Ethereum tem uma equipe dedicada de pesquisa pós-quântica e um roteiro estruturado "Lean Ethereum" visando 2029 para proteção pós-quântica total
+  - A Fundação Ethereum tem como objetivo ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027. Este é um objetivo, não uma data de atualização confirmada
   - Seus fundos estão seguros hoje e o software da carteira o guiará na migração futura
 ---
 
@@ -74,7 +74,7 @@ Ambas as abordagens ainda estão sendo pesquisadas quanto à eficiência e prati
 
 **Nuance importante**: Contas que apenas receberam ether e nunca enviaram uma transação não expuseram sua chave pública. Apenas o endereço (um hash da chave pública) é visível, o que fornece alguma proteção adicional.
 
-**A abordagem**: Em vez de uma única migração em todo o protocolo, o Ethereum planeja usar a [abstração de conta](/roadmap/account-abstraction/) (especificamente a EIP-8141, sendo considerada para a Hegotá no segundo semestre de 2026) para dar aos usuários **agilidade de assinatura**. Contas individuais poderiam mudar para um esquema de assinatura pós-quântica sem esperar que todo o protocolo mude.
+**A abordagem**: Em vez de uma única migração em todo o protocolo, o Ethereum planeja usar a [abstração de conta](/roadmap/account-abstraction/) (especificamente a EIP-8141, programada para inclusão na Hegotá, que está prevista para 2027) para dar aos usuários **agilidade de assinatura**. Contas individuais poderiam mudar para um esquema de assinatura pós-quântica sem esperar que todo o protocolo mude.
 
 Esta é uma abordagem pragmática. Usuários e carteiras que desejam proteção pós-quântica antecipadamente podem adotá-la voluntariamente, enquanto a migração mais ampla acontece ao longo do tempo.
 
@@ -112,22 +112,22 @@ A Fundação Ethereum formou uma equipe dedicada de Segurança Pós-Quântica em
 
 ### Marcos de migração {#migration-milestones}
 
-A equipe delineou uma série de atualizações de protocolo para introduzir incrementalmente a criptografia pós-quântica no Ethereum. Estes são marcos de planejamento, não compromissos garantidos. Nomes e ordenação podem mudar.
+O [rascunho do roteiro da L1 do Ethereum](https://strawmap.org/) esboça como o Ethereum poderia introduzir a criptografia pós-quântica ao longo de várias atualizações. Os marcos abaixo ilustram uma sequência possível. Seus conteúdos e ordem podem mudar, e a tabela não é um cronograma de bifurcação confirmado.
 
-| Marco | O que introduz |
+| Marco ilustrativo | Trabalho proposto |
 |-----------|--------------------|
 | I* | Registro de chaves PQ. Os validadores podem registrar chaves públicas pós-quânticas junto com as chaves BLS existentes. |
 | J* | Pré-compilados de verificação de assinatura PQ. Contratos inteligentes e carteiras podem verificar assinaturas PQ nativamente. |
 | L* | Atestados PQ e provas da camada de consenso em tempo real via leanVM. Os validadores começam a usar assinaturas PQ para consenso. |
 | M* | Agregação completa de assinaturas PQ e compromissos de blob seguros contra PQ. |
 
-**Meta**: Os marcos estruturados de bifurcação visam a conclusão da infraestrutura pós-quântica principal até aproximadamente 2029. A migração completa da camada de execução e do ecossistema se estende além disso.
+**Objetivo**: Em 2 de dezembro de 2026, a Fundação Ethereum [disse que tem como objetivo ajudar o Ethereum a alcançar a segurança pós-quântica antes do final de 2027](https://x.com/ethereumfndn/status/2128199550837948711), sem comprometer a segurança, a vivacidade ou a descentralização existentes da rede. Esse objetivo não define uma data para a Hegotá, I*, ou quando as carteiras e os aplicativos terminarão a migração.
 
 ## O que os usuários precisam fazer? {#what-users-need-to-do}
 
 **Neste momento: nada.** Seus fundos estão seguros. Nenhum computador quântico hoje pode ameaçar a criptografia do Ethereum.
 
-**No futuro**: Assim que os esquemas de assinatura pós-quântica forem amplamente suportados no Ethereum (esperado após a bifurcação rígida Hegotá e a implementação da EIP-8141), você vai querer migrar sua conta para assinaturas seguras contra computadores quânticos. O software da carteira o guiará por essa transição.
+**No futuro**: As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), programadas para a Hegotá, ajudariam as carteiras a adotar assinaturas seguras contra computadores quânticos. A atualização por si só não tornaria as contas seguras contra computadores quânticos nem definiria uma data para as migrações de carteiras. Quando sua carteira suportar essa mudança, siga suas orientações de migração.
 
 Se sua conta nunca enviou uma transação (o que significa que sua chave pública não foi exposta onchain), ela tem uma camada adicional de proteção. Mas todas as contas devem eventualmente migrar.
 

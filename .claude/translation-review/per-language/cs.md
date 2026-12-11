@@ -1,5 +1,12 @@
 # Czech (cs) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.5/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `fráze pro obnovení` to `obnovovací fráze` (5 values, dev and the ethereum namespace use `obnovovací`); `dvoufaktorového` and `dvoufázové` split settled on dev's `dvoufázové` (hub, `scams` pathway); `zkopíruujete` typo (2 values); `deposit note` left English in `page-apps` to `depozitní poznámku`; `síť část z nich zničí` to `část jejich ETH`; drifted unchanged lines restored (`roadmap/security` ExpandableCard title, `quantum-resistance` table row `I*`, `scams` 3 paragraphs, `misconceptions` frontmatter quotes, `bridge-tokens` `(l2)`) (#153, #155).
+
+**Open (warnings):** `dvoufázové` vs `dvoufaktorové` is split site-wide on dev (14+ vs 6 uses); `(drainers)`, `(permit)`, `(giveaways)`, `(passkeys)` glosses on headings; `Rámcové transakce` for Frame Transactions.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.5/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

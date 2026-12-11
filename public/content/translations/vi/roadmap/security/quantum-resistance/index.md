@@ -7,7 +7,7 @@ alt: "Ethereum roadmap"
 template: roadmap
 summaryPoints:
   - Máy tính lượng tử cuối cùng sẽ đe dọa mật mã học mà Ethereum sử dụng ngày nay
-  - Tổ chức Ethereum có một nhóm nghiên cứu hậu lượng tử chuyên trách và một lộ trình "Lean Ethereum" có cấu trúc nhắm mục tiêu đến năm 2029 để bảo vệ hậu lượng tử toàn diện
+  - Tổ chức Ethereum đặt mục tiêu giúp Ethereum đạt được bảo mật hậu lượng tử trước cuối năm 2027. Đây là một mục tiêu, không phải là ngày nâng cấp đã được xác nhận
   - Tiền của bạn hiện tại vẫn an toàn và phần mềm ví sẽ hướng dẫn bạn qua quá trình di chuyển trong tương lai
 ---
 
@@ -74,7 +74,7 @@ Cả hai cách tiếp cận vẫn đang được nghiên cứu về tính hiệu
 
 **Sắc thái quan trọng**: Các tài khoản chỉ nhận ether và chưa bao giờ gửi giao dịch thì chưa làm lộ khóa công khai của họ. Chỉ có địa chỉ (một mã băm của khóa công khai) là có thể nhìn thấy, điều này cung cấp thêm một số lớp bảo vệ.
 
-**Cách tiếp cận**: Thay vì một đợt di chuyển duy nhất trên toàn giao thức, Ethereum có kế hoạch sử dụng [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) (cụ thể là EIP-8141, đang được xem xét cho Hegotá vào nửa cuối năm 2026) để cung cấp cho người dùng **sự linh hoạt về chữ ký**. Các tài khoản cá nhân có thể chuyển sang sơ đồ chữ ký hậu lượng tử mà không cần đợi toàn bộ giao thức thay đổi.
+**Cách tiếp cận**: Thay vì một đợt di chuyển duy nhất trên toàn giao thức, Ethereum có kế hoạch sử dụng [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) (cụ thể là EIP-8141, dự kiến được đưa vào Hegotá, nhắm mục tiêu vào năm 2027) để cung cấp cho người dùng **sự linh hoạt của chữ ký**. Các tài khoản cá nhân có thể chuyển sang một sơ đồ chữ ký hậu lượng tử mà không cần chờ toàn bộ giao thức thay đổi.
 
 Đây là một cách tiếp cận thực dụng. Người dùng và ví muốn có sự bảo vệ hậu lượng tử sớm có thể tự nguyện áp dụng nó, trong khi quá trình di chuyển rộng lớn hơn sẽ diễn ra theo thời gian.
 
@@ -112,22 +112,22 @@ Tổ chức Ethereum đã thành lập một nhóm Bảo mật Hậu lượng t�
 
 ### Các cột mốc di chuyển {#migration-milestones}
 
-Nhóm đã phác thảo một loạt các bản nâng cấp giao thức để từng bước đưa mật mã học hậu lượng tử vào Ethereum. Đây là các cột mốc lập kế hoạch, không phải là các cam kết được đảm bảo. Tên và thứ tự có thể thay đổi.
+[Bản phác thảo lộ trình L1 của Ethereum](https://strawmap.org/) phác họa cách Ethereum có thể giới thiệu mật mã học hậu lượng tử qua một số bản nâng cấp. Các cột mốc dưới đây minh họa một trình tự có thể xảy ra. Nội dung và thứ tự của chúng có thể thay đổi, và bảng này không phải là lịch trình phân nhánh đã được xác nhận.
 
-| Cột mốc | Những gì nó giới thiệu |
+| Cột mốc minh họa | Công việc đề xuất |
 |-----------|--------------------|
 | I* | Sổ đăng ký khóa PQ. Các trình xác thực có thể đăng ký khóa công khai hậu lượng tử cùng với các khóa BLS hiện có. |
 | J* | Các biên dịch trước (precompile) xác minh chữ ký PQ. Hợp đồng thông minh và ví có thể xác minh chữ ký PQ một cách tự nhiên. |
 | L* | Các chứng thực PQ và bằng chứng lớp đồng thuận theo thời gian thực thông qua leanVM. Các trình xác thực bắt đầu sử dụng chữ ký PQ cho sự đồng thuận. |
 | M* | Tổng hợp chữ ký PQ đầy đủ và các cam kết khối dữ liệu an toàn PQ. |
 
-**Mục tiêu**: Các cột mốc phân nhánh có cấu trúc nhắm mục tiêu hoàn thành cơ sở hạ tầng hậu lượng tử cốt lõi vào khoảng năm 2029. Việc di chuyển toàn bộ lớp thực thi và hệ sinh thái sẽ kéo dài hơn thế.
+**Mục tiêu**: Vào ngày 2 tháng 12 năm 2026, Tổ chức Ethereum [cho biết họ đặt mục tiêu giúp Ethereum đạt được bảo mật hậu lượng tử trước cuối năm 2027](https://x.com/ethereumfndn/status/2128199550837948711), mà không làm ảnh hưởng đến bảo mật, tính hoạt động hoặc sự phi tập trung hiện có của mạng lưới. Mục tiêu đó không ấn định ngày cho Hegotá, I*, hoặc khi nào các ví và ứng dụng hoàn tất việc di chuyển.
 
 ## Người dùng cần làm gì? {#what-users-need-to-do}
 
 **Ngay bây giờ: không cần làm gì cả.** Tiền của bạn vẫn an toàn. Không có máy tính lượng tử nào hiện nay có thể đe dọa mật mã học của Ethereum.
 
-**Trong tương lai**: Khi các sơ đồ chữ ký hậu lượng tử được hỗ trợ rộng rãi trên Ethereum (dự kiến sau đợt phân nhánh cứng Hegotá và việc triển khai EIP-8141), bạn sẽ muốn di chuyển tài khoản của mình sang các chữ ký an toàn lượng tử. Phần mềm ví sẽ hướng dẫn bạn qua quá trình chuyển đổi này.
+**Trong tương lai**: [Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), dự kiến cho Hegotá, sẽ giúp các ví áp dụng các chữ ký an toàn lượng tử. Chỉ riêng bản nâng cấp này sẽ không làm cho các tài khoản trở nên an toàn lượng tử hoặc ấn định ngày cho việc di chuyển ví. Khi ví của bạn hỗ trợ thay đổi này, hãy làm theo hướng dẫn di chuyển của nó.
 
 Nếu tài khoản của bạn chưa bao giờ gửi giao dịch (nghĩa là khóa công khai của bạn chưa bị lộ trên chuỗi), nó có thêm một lớp bảo vệ. Nhưng tất cả các tài khoản cuối cùng đều nên di chuyển.
 

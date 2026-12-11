@@ -1,5 +1,12 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.8/10
+Scope: `page-security*.json` (4 new namespaces, read in full), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU, tags, numbers (`110億`, `360万`) match English.
+
+**Fixed in this branch (#145):** `スマートコントラクト` to glossary `スマート・コントラクト` (page-security x3); `二要素認証` to `2要素認証`; `AI・エージェント` to `AIエージェント`; `デリゲート` to `委任`; unchanged-line drift restored to dev in roadmap/security (7 lines: `<strong>` to `**`, `専用` to `専門`, `デンクン`/`フサカ` bullets, `ロンドン` to `London`, heading, `2026年半ば時点：`, colon style), quantum-resistance (1 bullet), misconceptions (frontmatter quoting, `**` to `<strong>`), scams (2 list items).
+
+**Open (warnings):** `ツイッター/X、ディスコード、テレグラム` in scams.md line 100 is dev wording (English `Twitter/X, Discord, Telegram`); `豚の屠殺（ロマンス詐欺の一種）` gloss; hero CTAs vary (`始めましょう`, `はじめる`, `さあ、始めましょう`).
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.5/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

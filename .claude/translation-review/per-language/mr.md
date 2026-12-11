@@ -1,5 +1,9 @@
 # Marathi (mr) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.0/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#152).
+Fixed (critical): `रिकव्हरी फ्रेज` x24 to the wallets-page `रिकव्हरी वाक्य` (with neuter agreement); `घोटाळा`/`घोटाळेबाज` in `page-security` and `-online` to `स्कॅम`/`स्कॅमर`; `एआय` x3 to Latin `AI`; `cryptographic curve` x2 in `page-apps-security-*` to `क्रिप्टोग्राफिक वक्र`; title `(The walkaway test)` and `(keys)`/`(red flags)` glosses; link text `faucets` to `फॉसेट्स`; misconceptions DocLink `तुमचा क्रिप्टो` to the neuter `तुमचे क्रिप्टो` of the JSON; drifted unchanged lines restored to dev (scams 4, misconceptions frontmatter 2, quantum rows 3, `प्रमाणक` back). Open: scam is `घोटाळा` in scams.md and dev but `स्कॅम` in the new namespaces; `उपकरण`/`डिव्हाइस` mixed; `स्तर २ (L2)` native digit glossary-sourced (#122).
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.3/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

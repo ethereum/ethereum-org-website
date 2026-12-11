@@ -1,5 +1,19 @@
 # Urdu (ur) -- Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 7.8/10
+Scope: new `page-security*.json` x4 (read in full), `common` 1 key, `page-apps` privacy/BN254 keys, `page-community-support`, `page-values`, and the md `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure (0), key/ICU/tag parity, U+3002/U+2060/CJK/Cyrillic sweeps, MDX compile clean. First run with #20129/#20119: no English-identical value in the incremental JSON (only the three resource titles kept Latin); `پن (PIN)` long forms survived the abbreviation strip because English is bare on the other side.
+
+**Fixed in this branch:**
+
+- `ایتھ ۲` -> `ETH2` x3; `⁦$1.5 billion⁩` -> `$1.5 بلین`; English `December 2, 2026` x2 -> `۲ دسمبر ۲۰۲۶`; four Western year isolates in `page-security-ethereum` -> native digits (#123).
+- Scam term unified: `گھپلے` x28 -> `اسکیم`/`اسکیمز` with feminine agreement (dev tree); `کرپٹو` masculine everywhere (`اپنے کرپٹو`, dev json 5 to 0; `common` breadcrumb, `page-security`, scams); `برجز` -> `پل` (glossary); `مناظر`/`منظر` -> `پیش نظارہ`; `جعلی تحائف` -> `گیو اوے`; `سمجھوتہ` -> `ہیک` x3; `ہر تہہ` -> `ہر لیئر`; `ٹو فیکٹر آتھنٹیکیشن` -> `ٹو فیکٹر تصدیق`; `کوانٹم-سیف` -> `کوانٹم-محفوظ`; `لاک ڈاؤن` -> `محفوظ بنائیں`; `پن (PIN)` -> bare `PIN`; `پتہ` -> `پتے` x2 before postpositions; `Trillion Dollar Security` -> `ٹریلین ڈالر سیکیورٹی` (dev).
+- Drift restored to dev: `scams` steps 3-4, the recovery-scam fee sentence (`آپ کی ادائیگی کے بعد`, feminine `کرپٹو`); `roadmap/security` heading `سادہ`, the `ExpandableCard` title, the `ہیگوٹا` bullet label; `quantum-resistance` bullets 1 and 3 (with `۔`), `M*` row, `دستخطی چستی`, `پر جا سکتے ہیں`; the `scams` and `misconceptions` DocLink text aligned to the JSON title.
+
+**Open (warnings):**
+
+- Latin back-glosses `(SIM swapping)`, `(SIM swap)`, `(encryption)`, `(alias)`, `(previews)`, `(dust)`, `(liveness)`; `سم کے تبادلے` / `سم سویپ` mixed; `AI` (11) beside `مصنوعی ذہانت` (4) in the same namespaces (both on dev); `پتہ زہر آلود کرنا` for address poisoning where dev has `ایڈریس پوائزننگ`; `ڈرینر`/`پرمٹ فشنگ` transliterations.
+- Mixed digits: Western `⁦3.6⁩`, `⁦500,000⁩`, `⁦12⁩ یا ⁦24⁩`, `اسٹیج ⁦0⁩` beside native years; `لیئر ۲` (glossary form, #122); unchanged `scams` lines 77/100/118 transliterate `Coinbase`, `Binance`, `Twitter`, `Discord`, `Telegram`; unchanged `quantum-resistance` English month spans.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.2/10 (about 5/10 before the fix)
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 
