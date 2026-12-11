@@ -117,7 +117,7 @@ test.describe("getPageLastModified", () => {
       about: [commit("2025-01-02T03:04:05Z"), commit("2026-07-08T09:10:11Z")],
       "videos/example": [commit("2025-01-02T03:04:05Z")],
     },
-    appPages: {},
+    appPages: { staking: [commit("2026-01-01T00:00:00Z")] },
     generatedAt: "2026-10-16T00:00:00Z",
   }
 
@@ -135,5 +135,9 @@ test.describe("getPageLastModified", () => {
   test("is undefined without history or data", () => {
     expect(getPageLastModified(contributors, "/unknown/")).toBeUndefined()
     expect(getPageLastModified(null, "/about/")).toBeUndefined()
+  })
+
+  test("ignores app page history", () => {
+    expect(getPageLastModified(contributors, "/staking/")).toBeUndefined()
   })
 })
