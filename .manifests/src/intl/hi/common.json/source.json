@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-11T02:08:22.187Z",
-  "rootHash": "81c0bd905577",
+  "generatedAt": "2026-12-11T10:25:21.948Z",
+  "rootHash": "438e9d336d6f",
   "tree": {
-    "contentHash": "f61e04e72d81",
+    "contentHash": "e05f63a5b530",
     "anchorHash": "fcc9249effd3",
     "children": {
       "7702": {
@@ -1776,7 +1776,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "nav-hegota-description": {
-        "contentHash": "b352ae9bd7ab",
+        "contentHash": "692fe5c381a2",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-library-label": {
@@ -2844,5 +2844,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "c71970da08a3e431b776a70d73ebe04d3468074b"
+  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
 }
