@@ -15,7 +15,7 @@ template: upgrade
 
 [以太坊](/)即将到来的格拉姆斯特丹升级旨在为下一代扩容扫清道路。格拉姆斯特丹 (Glamsterdam) 的名字由“阿姆斯特丹 (Amsterdam)”（执行层升级，以之前的 Devconnect 举办地命名）和“Gloas”（共识层升级，以一颗恒星命名）组合而成。
 
-自 2026 年 10 月 6 日起，格拉姆斯特丹已在 Sepolia 测试网上线。[以太坊基金会公告](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)确认 Hoodi 将于 **UTC 时间 2026 年 12 月 15 日 19:12:24**（时段 143,616）激活。在同一时段，Hoodi 的区块 gas 上限计划提高至 2 亿，与 Sepolia 保持一致。如果 Hoodi 升级顺利，核心开发者已**初步将主网激活时间定为 2027 年 1 月 26 日**。请关注 [Forkcast 上的格拉姆斯特丹时间表](https://forkcast.org/upgrade/glamsterdam)以了解最新进展。
+格拉姆斯特丹自 2026 年 10 月 6 日起已在 Sepolia 测试网上线。[以太坊基金会公告](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)确认 Hoodi 激活时间为 **2026 年 12 月 15 日 19:12:24 UTC**（时段 143,616）。Hoodi 的区块 gas 上限计划在同一时段升至 2 亿，与 Sepolia 保持一致。如果 Hoodi 升级顺利，核心开发者已**初步将主网激活时间定为 2027 年 1 月 26 日**。请关注 [Forkcast 上的格拉姆斯特丹时间表](https://forkcast.org/upgrade/glamsterdam)以了解进展。
 
 继[弗萨卡](/roadmap/fusaka/)升级取得进展之后，格拉姆斯特丹侧重于通过重组网络处理交易和管理其不断增长的数据库的方式来扩展一层网络 (L1)，从根本上更新以太坊创建和验证区块的方式。
 

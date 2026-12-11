@@ -21,17 +21,17 @@ summaryPoints:
 
 ## 无须信任的区块构建 {#trustless-block-building}
 
-如今，大多数以太坊区块都是通过分工组装的：专门的构建者构建他们所能构建的最有价值的区块，而轮到提议的[验证者](/glossary/#validator)则提议最佳报价。这防止了专业的区块构建将[质押](/glossary/#staking)集中在最大的运营商手中，但自 2022 年以来，它一直依赖于网络无法验证的协议外软件。
+如今，大多数以太坊区块都是通过分工组装的：专业的构建者尽可能构建最有价值的区块，而轮到其出块的[验证者](/glossary/#validator)则提出最佳报价。这防止了专业的区块构建将[质押](/glossary/#staking)集中在最大的运营商手中，但自 2022 年以来，它一直依赖于网络无法验证的协议外软件。
 
-**协议内提议者-构建者分离 (ePBS，或 EIP-7732)** 将这种分离引入协议中，消除了对中继（目前在构建者和验证者之间传递区块的第三方中间人）的信任需求。ePBS 是[格拉姆斯特丹](/roadmap/glamsterdam/)升级的一部分，该升级自 2026 年 10 月 6 日起已在 Sepolia 测试网上线。Hoodi 测试网上的激活[计划于 2026 年 12 月 15 日 19:12:24 UTC 进行](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)。如果 Hoodi 升级顺利，核心开发者已[初步将主网升级时间定为 2027 年 1 月 26 日](https://forkcast.org/upgrade/glamsterdam)。
+**协议内提议者-构建者分离 (ePBS，或 EIP-7732)** 将这种分工移入协议中，消除了对中继（目前在构建者和验证者之间传递区块的第三方中间人）的信任需求。ePBS 是[格拉姆斯特丹](/roadmap/glamsterdam/)升级的一部分，该升级自 2026 年 10 月 6 日起已在 Sepolia 测试网上线。Hoodi 测试网上的激活[计划于 2026 年 12 月 15 日 19:12:24 UTC 进行](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)。如果 Hoodi 升级顺利，核心开发者已[初步将主网升级时间定为 2027 年 1 月 26 日](https://forkcast.org/upgrade/glamsterdam)。
 
-<ButtonLink variant="outline" href="/roadmap/pbs/">更多关于提议者-构建者分离的信息</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/pbs/">更多关于提议者-构建者分离 (PBS) 的信息</ButtonLink>
 
 ## 抗审查性 {#censorship-resistance}
 
 抗审查的网络意味着没有人可以阻止有效的交易上链。**分叉选择强制包含列表 (FOCIL，或 EIP-7805)** 赋予许多验证者对区块必须包含的内容的发言权：他们发布待处理交易的列表，区块构建者被要求包含这些交易。没有任何单一参与者可以悄悄地将你的交易排除在外。
 
-FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（计划在格拉姆斯特丹之后的升级），但核心开发者[在 2026 年 12 月 10 日拒绝将其纳入 Hegotá](https://forkcast.org/calls/acdc/193/)。对加密内存池（在等待中的交易被安全包含在区块中之前隐藏其内容）的研究仍在继续。
+FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（计划在格拉姆斯特丹之后的升级），但核心开发者[在 2026 年 12 月 10 日拒绝将其纳入 Hegotá](https://forkcast.org/calls/acdc/193/)。对加密内存池的研究仍在继续，该技术将隐藏等待中交易的内容，直到它们被安全地包含在区块中。
 
 ## 更快的最终性 {#faster-finality}
 
@@ -53,7 +53,7 @@ FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（计划在格拉姆�
 
 以太坊使用[密码学](/glossary/#cryptography)来保持网络安全并保护用户资金。最终，其中一些密码学方法将**容易受到量子计算机的攻击**，量子计算机解决特定数学问题的速度比经典机器快呈指数级。
 
-**今天没有任何量子计算机能够破解以太坊的密码学。** 所需的硬件尚未大规模存在。但最近的研究表明，这一差距缩小的速度比之前预期的要快。2026 年 3 月，Google Quantum AI 发表了一篇论文，估计破解 256 位椭圆曲线密码学（以太坊用于账户签名的类型）可能需要大约 1,200 个逻辑量子比特，比早期的估计少约 20 倍。
+<strong>如今没有任何量子计算机能够破解以太坊的密码学。</strong>所需的硬件尚未大规模存在。但最近的研究表明，这一差距缩小的速度比之前预期的要快。2026 年 3 月，Google Quantum AI 发表了一篇论文，估计破解 256 位椭圆曲线密码学（以太坊用于账户签名的类型）可能需要大约 1,200 个逻辑量子比特，比早期的估计少了约 20 倍。
 
 密码学过渡需要数年时间来安全地规划和执行，因此准备工作现在正在进行中，远在硬件出现之前。已确定有四个领域需要进行后量子升级：验证者共识签名 (BLS)、用于数据可用性的承诺方案 (KZG)、账户签名 (ECDSA) 以及[汇总](/glossary/#rollups)使用的零知识证明 (ZK-proof) 系统。
 
@@ -63,9 +63,9 @@ FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（计划在格拉姆�
 
 截至 2026 年 12 月，[以太坊后量子路线图中的目标](https://pq.ethereum.org/roadmap/)是在 2027 年上半年在主网上实现抗量子交易，验证者端也准备好随后跟进。这是一个目标，而不是确认的升级日期，计划于 2027 年 1 月进行时间表审查。
 
-<ExpandableCard title="今天量子计算机能偷走我的 ETH 吗？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="量子计算机今天能窃取我的 ETH 吗？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-不能。今天没有任何量子计算机能够破解以太坊的密码学。没有人知道何时会出现具备这种能力的机器，因此以太坊正在提前做好充分准备。当后量子钱包可用时，钱包软件将引导你完成迁移。目前，大多数持有者不需要做任何事情。如果你持有大量 ETH 或为他人持有密钥，请[查看最新的后量子指南以了解现在该怎么做](https://pq.ethereum.org/for-you/)。
+不能。如今没有任何量子计算机能够破解以太坊的密码学。没有人知道何时会出现具备这种能力的机器，因此以太坊正在提前做好充分准备。当后量子钱包可用时，钱包软件将引导你完成迁移。目前，大多数持有者不需要做任何事情。如果你持有大量 ETH 或为他人持有密钥，请[查看最新的后量子指南以了解现在该怎么做](https://pq.ethereum.org/for-you/)。
 
 </ExpandableCard>
 
@@ -87,7 +87,7 @@ FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（计划在格拉姆�
 
 - **[佩克特拉 (2025 年 5 月)](/roadmap/pectra/)**：引入了 EIP-7702，允许外部拥有账户临时委托给智能合约代码，这是迈向完全账户抽象的垫脚石。
 - **[弗萨卡 (2025 年 12 月)](/roadmap/fusaka/)**：部署了 PeerDAS (EIP-7594)，将数据可用性工作负载分布到整个网络。还增加了斑点参数，扩大了汇总的数据吞吐量。
-- **[Dencun (2024 年 3 月)](/roadmap/dencun/)**：引入了斑点交易 (EIP-4844) 以实现更便宜的 Rollup 数据，并限制了 `SELFDESTRUCT` (EIP-6780) 以消除长期存在的复杂性来源。
+- **[Dencun (2024 年 3 月)](/roadmap/dencun/)**：引入了斑点交易 (EIP-4844) 以降低 Rollup 数据成本，并限制了 `SELFDESTRUCT` (EIP-6780) 以消除一个长期存在的复杂性来源。
 - **[沙佩拉 (2023 年 4 月)](/staking/withdrawals/)**：允许验证者提取质押的 ETH (EIP-4895)，消除了[权益证明 (PoS)](/glossary/#pos) 质押的早期限制。
 - **伦敦 (2021 年 8 月)**：通过 EIP-1559 彻底改革了 Gas 定价，引入了基础费用和销毁机制，以实现更可预测的交易成本。
 

@@ -6,7 +6,7 @@ lang: zh
 template: upgrade
 ---
 
-Hegotá 是预计在[格拉姆斯特丹](/roadmap/glamsterdam/)之后进行的[以太坊](/)网络升级。它的名字由“Bogotá”（执行层升级，以之前的一届 Devcon 举办地命名）和“Heze”（共识层升级，以一颗恒星命名）组合而成。
+Hegotá 是预计在 [格拉姆斯特丹](/roadmap/glamsterdam/) 之后的 [以太坊](/) 网络升级。它的名字由“Bogotá”（执行层升级，以之前的 Devcon 举办地命名）和“Heze”（共识层升级，以一颗恒星命名）组合而成。
 
 Hegotá 处于早期规划阶段。目前已安排包含四项变更，以框架交易为主，但完整范围和激活日期尚未决定。
 
@@ -34,9 +34,9 @@ Hegotá 处于早期规划阶段。目前已安排包含四项变更，以框架
 
 完整范围尚未决定。核心开发者[目标是在 2026 年 12 月最终确定](https://forkcast.org/calls/acde/250/)。有关各项提案的状态，请参阅以下资源。
 
-目前考虑包含的提案包括 EIP-3298、EIP-4758、EIP-5920、EIP-7668、EIP-7709、EIP-7906、EIP-7979、EIP-8077、EIP-8116、EIP-8131、EIP-8148、EIP-8151、EIP-8163、EIP-8250、EIP-8253、EIP-8272、EIP-8279、EIP-8298 和 EIP-8360。被考虑意味着客户端团队正在评估一项提案，并不代表它一定会在 Hegotá 中发布。
+目前考虑包含的提案包括 EIP-3298、EIP-4758、EIP-5920、EIP-7668、EIP-7709、EIP-7906、EIP-7979、EIP-8077、EIP-8116、EIP-8131、EIP-8148、EIP-8151、EIP-8163、EIP-8250、EIP-8253、EIP-8272、EIP-8279、EIP-8298 和 EIP-8360。被考虑意味着客户端团队正在评估一项提案，并不意味着它将在 Hegotá 中发布。
 
-## 核心提案：FOCIL {#focil}
+## FOCIL {#focil}
 
 分叉选择强制包含列表（FOCIL，或 EIP-7805）曾被提议作为 Hegotá 共识层的重头戏。在其支持者撤回支持后，核心开发者[于 2026 年 12 月 10 日拒绝在 Hegotá 中加入 FOCIL](https://forkcast.org/calls/acdc/193/)，因此它不再是本次升级的一部分。
 
@@ -45,7 +45,7 @@ FOCIL 关乎[抗审查性](/roadmap/security/#censorship-resistance)：确保有
 ## 延伸阅读 {#further-reading}
 
 - [Forkcast：Hegotá](https://forkcast.org/upgrade/hegota) — 每项提案的实时状态
-- [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)
+- [Hegotá 元 EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
 - [EIP-8141 技术规范](https://eips.ethereum.org/EIPS/eip-8141)
 - [EIP-8483 技术规范](https://eips.ethereum.org/EIPS/eip-8483)
 - [EIP-7805 技术规范](https://eips.ethereum.org/EIPS/eip-7805)

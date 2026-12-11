@@ -6,7 +6,7 @@ lang: ja
 template: upgrade
 ---
 
-Hegotáは、[グラムステルダム](/roadmap/glamsterdam/)に続くと予想される[イーサリアム](/)ネットワークのアップグレードです。その名前は、「Bogotá」（過去のDevcon開催地にちなんで名付けられた実行レイヤーのアップグレード）と「Heze」（星にちなんで名付けられたコンセンサス・レイヤーのアップグレード）の組み合わせに由来しています。
+Hegotáは、[グラムステルダム](/roadmap/glamsterdam/)に続く予定の[イーサリアム](/)・ネットワークのアップグレードです。「Bogotá（ボゴタ）」（過去のDevcon開催地にちなんで名付けられた実行レイヤーのアップグレード）と「Heze（ヘゼ）」（星の名前にちなんで名付けられたコンセンサス・レイヤーのアップグレード）を組み合わせて名付けられました。
 
 Hegotáは初期の計画段階にあります。これまでのところ、フレーム・トランザクションを筆頭に4つの変更が含まれる予定ですが、全容や有効化の時期はまだ決定されていません。
 
@@ -34,9 +34,9 @@ Hegotáは初期の計画段階にあります。これまでのところ、フ�
 
 全容はまだ決定されていません。コア開発者は[2026年12月に最終決定することを目指しています](https://forkcast.org/calls/acde/250/)。各提案のステータスについては、以下のリソースを参照してください。
 
-現在、含めることが検討されている提案には、EIP-3298、EIP-4758、EIP-5920、EIP-7668、EIP-7709、EIP-7906、EIP-7979、EIP-8077、EIP-8116、EIP-8131、EIP-8148、EIP-8151、EIP-8163、EIP-8250、EIP-8253、EIP-8272、EIP-8279、EIP-8298、およびEIP-8360が含まれます。検討中であるということは、クライアント・チームが提案を評価しているということであり、Hegotáで実装されるということではありません。
+現在、導入が検討されている提案には、EIP-3298、EIP-4758、EIP-5920、EIP-7668、EIP-7709、EIP-7906、EIP-7979、EIP-8077、EIP-8116、EIP-8131、EIP-8148、EIP-8151、EIP-8163、EIP-8250、EIP-8253、EIP-8272、EIP-8279、EIP-8298、およびEIP-8360が含まれます。検討中であるということは、クライアント・チームが提案を評価しているということであり、Hegotáで実装されることが確定しているわけではありません。
 
-## 目玉機能：FOCIL {#focil}
+## FOCIL {#focil}
 
 フォーク選択によって強制されるインクルージョン・リスト（FOCIL、またはEIP-7805）は、Hegotáのコンセンサス・レイヤーの目玉として提案されました。コア開発者は、その推進者たちが支持を撤回したため、[2026年12月10日にHegotáへのFOCILの導入を見送りました](https://forkcast.org/calls/acdc/193/)。そのため、これはもはやこのアップグレードの一部ではありません。
 
@@ -47,6 +47,6 @@ FOCILは[検閲耐性](/roadmap/security/#censorship-resistance)に関するも�
 - [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) — 各提案のライブステータス
 - [HegotáメタEIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)
 - [EIP-8141 技術仕様](https://eips.ethereum.org/EIPS/eip-8141)
-- [EIP-8483の技術仕様](https://eips.ethereum.org/EIPS/eip-8483)
-- [EIP-7805の技術仕様](https://eips.ethereum.org/EIPS/eip-7805)
+- [EIP-8483 技術仕様](https://eips.ethereum.org/EIPS/eip-8483)
+- [EIP-7805 技術仕様](https://eips.ethereum.org/EIPS/eip-7805)
 - [イーサリアムのロードマップ](/roadmap/)
