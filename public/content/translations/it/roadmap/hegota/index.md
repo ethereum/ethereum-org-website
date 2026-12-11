@@ -36,7 +36,7 @@ L'ambito completo non è ancora stato deciso. Gli sviluppatori principali [punta
 
 Le proposte attualmente prese in considerazione per l'inclusione includono EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 ed EIP-8360. Essere prese in considerazione significa che i team dei client stanno valutando una proposta, non che verrà rilasciata in Hegotá.
 
-## Funzionalità principale: FOCIL {#focil}
+## FOCIL {#focil}
 
 Le liste di inclusione applicate dalla scelta del fork (FOCIL, o EIP-7805) sono state proposte come elemento di punta del livello di consenso di Hegotá. Gli sviluppatori principali [hanno rifiutato FOCIL per Hegotá il 10 dicembre 2026](https://forkcast.org/calls/acdc/193/) dopo che i suoi sostenitori hanno ritirato il loro supporto, quindi non fa più parte di questo aggiornamento.
 

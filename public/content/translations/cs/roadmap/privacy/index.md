@@ -39,7 +39,7 @@ PIR funguje na přístupové vrstvě a nachází se mezi softwarem peněženky a
 
 Soukromé čtení také snižuje vystavení útokům typu předbíhání a manipulaci s pořadím transakcí. Pokud poskytovatel infrastruktury nevidí, na jaký chytrý kontrakt nebo adresu se uživatel dotazuje, nemůže tuto informaci prodat aktérům, kteří profitují z předvídání onchain aktivity.
 
-## Soukromé zápisy zabraňují cenzuře a úniku transakcí {#private-writes}
+## Soukromý zápis zabraňuje cenzuře a úniku transakcí {#private-writes}
 
 Jakmile je transakce odeslána, prochází síťovou infrastrukturou, která ji může sledovat nebo zablokovat ještě předtím, než je zaznamenána onchain. Zde v praxi selhává mnoho protokolů pro ochranu soukromí. Velcí, centralizovaní tvůrci bloků monitorují mempool a mohou potichu odsunout na vedlejší kolej nebo cenzurovat transakce pocházející z nástrojů pro ochranu soukromí. I když je základní kryptografie v pořádku, transakce, která není nikdy zahrnuta do bloku, neposkytuje žádnou ochranu.
 
@@ -107,7 +107,7 @@ Soukromé dokazování také umožňuje **soukromí s ohledem na dodržování p
 
 zkEVM mohou tyto kontroly dodržování předpisů provádět soukromě, ověřovat regulační status bez odhalení podrobností o transakcích nebo identit uživatelů.
 
-## Aktuální pokrok v plánu rozvoje {#current-progress}
+## Současný pokrok v plánu rozvoje {#current-progress}
 
 Směřování vývoje soukromí na Ethereu je utvářeno shodou napříč celým ekosystémem spíše než jakoukoli jedinou organizací. Plán rozvoje [strawmap.org](https://strawmap.org/) shromažďuje navrhované aktualizace z celého ekosystému, aby sledoval a navrhoval, kde komunita dosáhla konsensu. Výzkumníci z Nadace Ethereum pomáhají spravovat paralelní plán výzkumu a vývoje napříč výzkumným ekosystémem, zaměřený na pokrok v nástrojích pro ochranu soukromí na přístupové vrstvě, infrastruktuře identity a systémech zohledňujících dodržování předpisů. Oba příklady odrážejí stejnou základní prioritu: učinit soukromí na Ethereu strukturálním, nikoli pouze volitelným.
 

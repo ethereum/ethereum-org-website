@@ -53,17 +53,17 @@ Dwa wcześniejsze pomysły badawcze, view-merge i [tajny wybór lidera](/roadmap
 
 Ethereum wykorzystuje [kryptografię](/glossary/#cryptography), aby zapewnić bezpieczeństwo sieci i chronić środki użytkowników. Z czasem niektóre z tych metod kryptograficznych staną się **podatne na ataki komputerów kwantowych**, które potrafią rozwiązywać określone problemy matematyczne wykładniczo szybciej niż klasyczne maszyny.
 
-**Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum.** Wymagany sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 r. Google Quantum AI opublikowało artykuł, w którym oszacowano, że złamanie 256-bitowej kryptografii krzywych eliptycznych (typu używanego przez Ethereum do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
+**Obecnie żaden komputer kwantowy nie jest w stanie złamać kryptografii Ethereum.** Wymagany do tego sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 roku Google Quantum AI opublikowało artykuł, w którym oszacowano, że złamanie 256-bitowej kryptografii opartej na krzywych eliptycznych (typu używanego przez Ethereum do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
 
 Przejścia kryptograficzne wymagają lat planowania i bezpiecznego wykonania, dlatego przygotowania trwają już teraz, na długo przed powstaniem odpowiedniego sprzętu. Zidentyfikowano cztery obszary wymagające aktualizacji postkwantowych: podpisy konsensusu walidatorów (BLS), schematy zobowiązań używane do dostępności danych (KZG), podpisy kont (ECDSA) oraz systemy dowodów z wiedzą zerową używane przez [rollupy](/glossary/#rollups).
 
-Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego (Post-Quantum Security team)** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashach podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także trzy postkwantowe sieci testowe.
+Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashu podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także trzy postkwantowe sieci testowe.
 
 [Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane do włączenia w aktualizacji Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
 
 Według stanu na grudzień 2026 roku, [celem na postkwantowej mapie drogowej Ethereum](https://pq.ethereum.org/roadmap/) jest pierwsza połowa 2027 roku dla transakcji odpornych na ataki kwantowe w Sieci głównej, a strona walidatorów ma być gotowa w następnej kolejności. Jest to cel, a nie potwierdzona data aktualizacji, a przegląd harmonogramu zaplanowano na styczeń 2027 roku.
 
-<ExpandableCard title="Czy komputery kwantowe mogą dziś ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Czy komputery kwantowe mogą dzisiaj ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Nie. Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum. Nikt nie wie, kiedy powstanie odpowiednia maszyna, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem. Kiedy dostępne staną się portfele postkwantowe, oprogramowanie portfela przeprowadzi Cię przez proces migracji. Na razie większość posiadaczy nie musi nic robić. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
 
@@ -99,7 +99,7 @@ W toku:
 
 ## Obecny postęp {#current-progress}
 
-Stan na grudzień 2026 r.:
+Stan na połowę 2026 roku:
 
 - **Budowanie bloków i odporność na cenzurę**: ePBS i listy dostępu na poziomie bloku działają w sieci Sepolia jako część Glamsterdam. FOCIL został odrzucony dla Hegotá w grudniu 2026 r.
 - **Ostateczność**: Minimmit i szersze prace nad konsensusem Lean Ethereum pozostają w fazie aktywnych badań, bez przypisania do konkretnego rozwidlenia.

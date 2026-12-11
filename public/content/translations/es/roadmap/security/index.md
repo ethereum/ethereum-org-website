@@ -57,7 +57,7 @@ Ethereum utiliza la [criptografía](/glossary/#cryptography) para mantener la re
 
 Las transiciones criptográficas tardan años en planificarse y ejecutarse de forma segura, por lo que la preparación se está llevando a cabo ahora, mucho antes de que exista el hardware. Se han identificado cuatro áreas que requieren actualizaciones poscuánticas: firmas de consenso de validadores (BLS), los esquemas de compromiso utilizados para la disponibilidad de datos (KZG), firmas de cuentas (ECDSA) y los sistemas de pruebas de conocimiento cero utilizados por los [rollups](/glossary/#rollups).
 
-La Fundación Ethereum formó un **equipo de Seguridad Poscuántica** dedicado en enero de 2026, y su trabajo se rastrea públicamente en [pq.ethereum.org](https://pq.ethereum.org). El trabajo activo incluye firmas de validador basadas en hash (leanXMSS) combinadas con una zkVM mínima (leanVM) que agrega las firmas seguras contra ataques cuánticos más grandes de manera eficiente y, a partir de diciembre de 2026, tres redes de prueba poscuánticas.
+La Fundación Ethereum formó un **equipo de Seguridad Poscuántica** dedicado en enero de 2026, y su trabajo se rastrea públicamente en [pq.ethereum.org](https://pq.ethereum.org). El trabajo activo incluye firmas de validadores basadas en hash (leanXMSS) combinadas con una zkVM mínima (leanVM) que agrega de manera eficiente las firmas más grandes seguras contra la computación cuántica, y, a partir de diciembre de 2026, tres redes de prueba poscuánticas.
 
 Las [transacciones de marco (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) están [programadas para su inclusión en Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permitirían a las cuentas elegir cómo verificar las transacciones a través de la [abstracción de cuentas](/roadmap/account-abstraction/) nativa, dando a las billeteras un camino para adoptar firmas seguras contra ataques cuánticos. Ese es un paso, no una migración de toda la red.
 
@@ -99,7 +99,7 @@ En progreso:
 
 ## Progreso actual {#current-progress}
 
-A diciembre de 2026:
+A mediados de 2026:
 
 - **Construcción de bloques y resistencia a la censura**: ePBS y las listas de acceso a nivel de bloque están activas en Sepolia como parte de Glamsterdam. FOCIL fue rechazada para Hegotá en diciembre de 2026.
 - **Finalidad**: Minimmit y el trabajo más amplio de consenso de Lean Ethereum siguen en investigación activa sin asignación de bifurcación todavía.

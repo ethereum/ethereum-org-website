@@ -25,7 +25,7 @@ Die meisten Ethereum-Blöcke werden heute durch Arbeitsteilung zusammengestellt:
 
 **Die verankerte Proposer-Builder-Trennung (ePBS oder EIP-7732)** verlagert diese Aufteilung in das Protokoll, wodurch die Notwendigkeit entfällt, Relays zu vertrauen – den Drittanbieter-Vermittlern, die derzeit Blöcke zwischen Buildern und Validatoren weiterleiten. ePBS ist Teil des [Glamsterdam](/roadmap/glamsterdam/)-Upgrades, das seit dem 6. Oktober 2026 auf dem Sepolia-Testnetz live ist. Die Aktivierung auf dem Hoodi-Testnetz ist [für den 15. Dezember 2026 um 19:12:24 UTC geplant](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Die Core-Entwickler haben [vorläufig den 26. Januar 2027 für das Mainnet festgelegt](https://forkcast.org/upgrade/glamsterdam), sofern das Hoodi-Upgrade reibungslos verläuft.
 
-<ButtonLink variant="outline" href="/roadmap/pbs/">Mehr zur Proposer-Builder-Trennung</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/pbs/">Mehr zur Proposer-Builder-Trennung (PBS)</ButtonLink>
 
 ## Zensurresistenz {#censorship-resistance}
 
@@ -99,7 +99,7 @@ In Arbeit:
 
 ## Aktueller Fortschritt {#current-progress}
 
-Stand Dezember 2026:
+Stand Mitte 2026:
 
 - **Block-Erstellung und Zensurresistenz**: ePBS und Zugriffslisten auf Blockebene sind als Teil von Glamsterdam auf Sepolia live. FOCIL wurde im Dezember 2026 für Hegotá abgelehnt.
 - **Endgültigkeit**: Minimmit und die breitere Lean-Ethereum-Konsensarbeit bleiben in aktiver Forschung, noch ohne Fork-Zuweisung.
