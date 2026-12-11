@@ -39,7 +39,7 @@ PIR arbeitet auf der Zugriffsebene und sitzt zwischen der Wallet-Software und de
 
 Private Lesezugriffe reduzieren auch die Anfälligkeit für Front-Running und Angriffe auf die Transaktionsreihenfolge. Wenn ein Infrastrukturanbieter nicht sehen kann, welchen Smart Contract oder welche Adresse ein Benutzer abfragt, kann er diese Informationen nicht an Akteure verkaufen, die davon profitieren, Onchain-Aktivitäten vorherzusehen.
 
-## Private Schreibzugriffe verhindern Zensur und das Durchsickern von Transaktionsdaten {#private-writes}
+## Private Schreibzugriffe verhindern Zensur und das Durchsickern von Transaktionen {#private-writes}
 
 Sobald eine Transaktion gesendet wird, durchläuft sie die Netzwerkinfrastruktur, die sie beobachten oder blockieren kann, bevor sie Onchain aufgezeichnet wird. Hier scheitern viele Privatsphäre-Protokolle in der Praxis. Große, zentralisierte Block-Builder überwachen den Mempool und können Transaktionen, die von Privatsphäre-Tools stammen, stillschweigend beiseite schieben oder zensieren. Selbst wenn die zugrunde liegende Kryptographie solide ist, bietet eine Transaktion, die niemals in einen Block aufgenommen wird, keinen Schutz.
 
@@ -55,7 +55,7 @@ Frame-Transaktionen ermöglichen es Konten, ihre eigene Methode zur Signaturveri
 
 </ExpandableCard>
 
-[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, oder FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) bietet den Durchsetzungsmechanismus für private Schreibzugriffe. Block-Proposer sind durch Konsensregeln verpflichtet, Transaktionen aus aggregierten lokalen Inclusion Lists, die Transaktionen aus mehreren Quellen sammeln, in ihre Blöcke aufzunehmen. Wenn ein Block-Builder versucht, eine Transaktion zu zensieren, die auf den Inclusion Lists stand, lehnen die attestierenden Knoten den vorgeschlagenen Block vollständig ab. FOCIL wurde für das [Hegotá-Upgrade](https://forkcast.org/upgrade/hegota/) vorgeschlagen, aber die Core-Entwickler [haben es im Dezember 2026 für Hegotá abgelehnt](https://forkcast.org/calls/acdc/193/).
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, oder FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) bietet den Durchsetzungsmechanismus für private Schreibzugriffe. Block-Proposer sind durch Konsensregeln verpflichtet, Transaktionen aus aggregierten lokalen Inklusionslisten, die Transaktionen aus mehreren Quellen sammeln, in ihre Blöcke aufzunehmen. Wenn ein Block-Builder versucht, eine Transaktion zu zensieren, die auf den Inklusionslisten stand, lehnen attestierende Knoten den vorgeschlagenen Block vollständig ab. FOCIL wurde für das [Hegotá-Upgrade](https://forkcast.org/upgrade/hegota/) vorgeschlagen, aber die Core-Entwickler [haben es im Dezember 2026 für Hegotá abgelehnt](https://forkcast.org/calls/acdc/193/).
 
 Frame-Transaktionen geben Benutzern die Flexibilität, privatsphäreschonende Transaktionen mit benutzerdefinierten Signaturschemata zu erstellen, während FOCIL sicherstellen würde, dass diese Transaktionen nicht selektiv zensiert werden können, sobald sie in den Mempool gelangen. Zusammen würden sie zwei verschiedene Schwachstellen angehen: Das eine ermöglicht das Format privater Transaktionen, das andere garantiert deren Aufnahme. Kein zentraler Akteur kann einen gültigen privaten Transfer blockieren.
 
@@ -75,7 +75,7 @@ In der Vergangenheit haben Privatsphäre-Lösungen auf App-Ebene die Liquidität
 
 Andere Forschungsansätze, die für die Transaktionsprivatsphäre vorangetrieben werden, umfassen Beweise, die es Benutzern ermöglichen, zu demonstrieren, dass Transaktionsbeträge gültig sind, ohne die tatsächlichen Werte preiszugeben (wie Bulletproofs und Range Proofs). Die Forschung zu **vertraulichen Transaktionen (Confidential Transactions)** zielt darauf ab, Beträge zu verbergen und dem Netzwerk dennoch die Verifizierung zu ermöglichen, dass kein Wert geschaffen oder zerstört wird.
 
-Diese Lösungen auf der Zahlungsebene bauen auf der zuvor in diesem Abschnitt beschriebenen Infrastruktur auf. PIR schützt die Vorbereitungsphase, Frame-Transaktionen und Inclusion Lists wie FOCIL würden dabei helfen, dass private Zahlungen den Mempool ohne Zensur erreichen, und zkVMs ermöglichen die komplexe Kryptographie, die für das Verbergen von Werten erforderlich ist, während die Sicherheitsgarantien des Netzwerks aufrechterhalten werden.
+Diese Lösungen auf der Zahlungsebene bauen auf der zuvor in diesem Abschnitt beschriebenen Infrastruktur auf. PIR schützt die Vorbereitungsphase, Frame-Transaktionen und Inklusionslisten wie FOCIL würden dabei helfen, dass private Zahlungen den Mempool ohne Zensur erreichen, und zkVMs ermöglichen die komplexe Kryptographie, die für das Verbergen von Werten erforderlich ist, während die Sicherheitsgarantien des Netzwerks aufrechterhalten werden.
 
 ## Privates Beweisen und Identitätsschutz {#private-proving}
 
@@ -113,11 +113,11 @@ Die Richtung der Privatsphäre-Entwicklung auf Ethereum wird eher durch eine ök
 
 Die Forschung und Entwicklung im Bereich Privatsphäre auf Ethereum erstreckt sich über Dutzende von Teams im gesamten Ökosystem. Die Arbeit an Protokoll-Upgrades, Lösungen auf der Zugriffsebene, Identitätsinfrastruktur und Compliance-bewussten Tools schreitet voran.
 
-**Protokoll-Upgrades**: EIP-8141 (Frame-Transaktionen) ist für das [Hegotá-Upgrade](https://forkcast.org/upgrade/hegota/) geplant, das nächste Netzwerk-Upgrade nach [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) wurde im Dezember 2026 für Hegotá abgelehnt. EIP-8250 (Keyed Nonces) befindet sich in aktiver Entwicklung, und EIP-8182 (Protocol-Level Shielded Pools) ist ein offener Vorschlag. Parallel dazu reift die Forschung rund um FHE-Coprozessoren, um verschlüsselte Smart Contracts für mehrere Parteien zu ermöglichen.
+**Protokoll-Upgrades**: EIP-8141 (Frame-Transaktionen) ist für das [Hegotá-Upgrade](https://forkcast.org/upgrade/hegota/) geplant, das nächste Netzwerk-Upgrade nach [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) wurde im Dezember 2026 für Hegotá abgelehnt. EIP-8250 (Keyed Nonces) befindet sich in aktiver Entwicklung, und EIP-8182 (abgeschirmte Pools auf Protokollebene) ist ein offener Vorschlag. Parallel dazu reift die Forschung rund um FHE-Koprozessoren, um verschlüsselte Smart Contracts für mehrere Parteien zu ermöglichen.
 
 **Zugriffsebene**: Die PIR-Forschung schreitet voran, wobei aktive Implementierungen wie [Raven](https://github.com/hisoka-io/raven) von Infrastrukturteams getestet werden. Das Kohaku-Wallet-SDK befindet sich als Open-Source-Referenz für privatsphäreschonende Wallets in der Entwicklung.
 
-**Client-Side Proving**: Teams nutzen aktiv benchmarkgesteuerte Testergebnisse, um zu optimieren, wie Zero-Knowledge-Beweise auf Standardgeräten ausgeführt werden. Projekte wie Spartan-WHIR treiben sichere, quantenresistente Beweise voran, die einfach direkt im Ethereum-Netzwerk verifiziert werden können. Forschungsinitiativen wie leanVM bieten eine leichtgewichtige zkVM, die darauf ausgelegt ist, mehrere kryptographische Signaturen zu bündeln, wodurch die Datengröße quantensicherer Signaturen um das 250-fache verringert wird, um Platz zu sparen und Netzwerkkosten zu senken.
+**Clientseitiges Beweisen (Client-side proving)**: Teams nutzen aktiv Benchmark-gesteuerte Testergebnisse, um zu optimieren, wie Zero-Knowledge-Beweise auf Standardgeräten ausgeführt werden. Projekte wie Spartan-WHIR treiben sichere, quantenresistente Beweise voran, die einfach direkt im Ethereum-Netzwerk verifiziert werden können. Forschungsinitiativen wie leanVM bieten eine leichtgewichtige zkVM, die darauf ausgelegt ist, mehrere kryptographische Signaturen zu bündeln, wodurch die Datengröße quantensicherer Signaturen um das 250-fache verringert wird, um Platz zu sparen und Netzwerkkosten zu senken.
 
 **Identität und Beweisen**: Die zkID-Initiative entwickelt optimierte Beweisschemata für mobile Geräte. MACI sichert weiterhin Runden der quadratischen Finanzierung und die Governance von DAOs ab, Tools wie das Freedom Tool von Rarimo bringen Zero-Knowledge-Abstimmungen in reale Wahlen, und die laufende Forschung zu privatsphäreschonenden Identitätsstandards wird fortgesetzt.
 

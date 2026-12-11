@@ -49,7 +49,7 @@ Dua peningkatan tingkat protokol mengatasi masalah ini bersama-sama:
 
 Transaksi frame dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/) Ethereum sebagai salah satu fitur utamanya, peningkatan jaringan berikutnya setelah [peningkatan Glamsterdam](/roadmap/glamsterdam/) yang akan datang. Peningkatan yang sama juga akan memungkinkan akun pintar untuk mengadopsi [tanda tangan tahan kuantum](/roadmap/security/quantum-resistance/) sebelum transisi jaringan pasca-kuantum penuh selesai.
 
-<ExpandableCard title="Bagaimana transaksi bingkai (EIP-8141) memungkinkan privasi?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
+<ExpandableCard title="Bagaimana transaksi frame (EIP-8141) memungkinkan privasi?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
 Transaksi frame memungkinkan akun untuk memilih metode verifikasi tanda tangan mereka sendiri. Untuk privasi, ini berarti pengguna dapat mengadopsi skema tanda tangan yang menjaga privasi tanpa menunggu migrasi berskala besar di seluruh jaringan. Transaksi frame juga memungkinkan abstraksi biaya gas, memungkinkan alat privasi untuk menutupi biaya transaksi tanpa mengekspos alamat pengguna onchain.
 

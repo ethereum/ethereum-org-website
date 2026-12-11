@@ -36,11 +36,11 @@ Cakupan penuhnya belum diputuskan. Pengembang inti [bertujuan untuk menyelesaika
 
 Proposal yang saat ini dipertimbangkan untuk disertakan meliputi EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298, dan EIP-8360. Dipertimbangkan berarti tim klien sedang mengevaluasi sebuah proposal, bukan berarti proposal tersebut akan dirilis di Hegotá.
 
-## Fitur Utama: FOCIL {#focil}
+## FOCIL {#focil}
 
-Daftar penyertaan yang dipaksakan oleh pilihan percabangan (FOCIL, atau EIP-7805) diusulkan sebagai fitur utama lapisan konsensus Hegotá. Pengembang inti [menolak FOCIL untuk Hegotá pada 10 Desember 2026](https://forkcast.org/calls/acdc/193/) setelah para pendukungnya menarik dukungan mereka, sehingga ini tidak lagi menjadi bagian dari peningkatan ini.
+Daftar inklusi yang dipaksakan oleh pilihan percabangan (FOCIL, atau EIP-7805) diusulkan sebagai fitur utama lapisan konsensus Hegotá. Pengembang inti [menolak FOCIL untuk Hegotá pada 10 Desember 2026](https://forkcast.org/calls/acdc/193/) setelah para pendukungnya menarik dukungan mereka, sehingga ini tidak lagi menjadi bagian dari peningkatan ini.
 
-FOCIL adalah tentang [resistensi penyensoran](/roadmap/security/#censorship-resistance): memastikan bahwa transaksi yang valid masuk ke dalam blok bahkan jika orang yang membangun blok lebih suka mengabaikannya. Ini akan menyebarkan keputusan tersebut ke banyak validator. Sebuah komite masing-masing akan mengusulkan daftar transaksi yang seharusnya disertakan, dan aturan protokol akan mewajibkan pembangun blok untuk menghormati daftar tersebut.
+FOCIL adalah tentang [resistensi sensor](/roadmap/security/#censorship-resistance): memastikan bahwa transaksi yang valid masuk ke dalam blok bahkan jika orang yang membangun blok lebih suka mengabaikannya. Ini akan menyebarkan keputusan tersebut ke banyak validator. Sebuah komite masing-masing akan mengusulkan daftar transaksi yang seharusnya disertakan, dan aturan protokol akan mewajibkan pembangun blok untuk menghormati daftar tersebut.
 
 ## Bacaan lebih lanjut {#further-reading}
 

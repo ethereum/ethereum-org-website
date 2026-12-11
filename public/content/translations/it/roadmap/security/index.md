@@ -19,7 +19,7 @@ Sì. Ethereum funziona ininterrottamente dal 2015 senza tempi di inattività. I 
 
 </ExpandableCard>
 
-## Costruzione dei blocchi trustless {#trustless-block-building}
+## Costruzione di blocchi trustless {#trustless-block-building}
 
 Oggi la maggior parte dei blocchi di Ethereum viene assemblata attraverso una divisione del lavoro: costruttori di blocchi specializzati costruiscono il blocco di maggior valore possibile e il [validatore](/glossary/#validator) di turno propone l'offerta migliore. Questo impedisce che la costruzione professionale di blocchi concentri lo [stake](/glossary/#staking) tra i grandi operatori, ma dal 2022 si basa su software fuori dal protocollo che la rete non può verificare.
 
@@ -79,7 +79,7 @@ I modelli di IA ora trovano bug nel software in produzione più velocemente di q
 
 <ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">Maggiori informazioni sulla resilienza all'IA</ButtonLink>
 
-## Protocollo più semplice ed efficiente {#simpler-and-more-efficient-protocol}
+## Protocollo più semplice e più efficiente {#simpler-and-more-efficient-protocol}
 
 La complessità crea opportunità per bug e vulnerabilità. Parte della roadmap si concentra sulla **semplificazione di Ethereum e sulla rimozione del debito tecnico**, in modo che il protocollo sia più facile da mantenere, controllare e comprendere. Un protocollo più semplice offre inoltre agli aggressori una superficie minore da sondare.
 
@@ -99,7 +99,7 @@ In corso:
 
 ## Progressi attuali {#current-progress}
 
-A dicembre 2026:
+A metà del 2026:
 
 - **Costruzione dei blocchi e resistenza alla censura**: l'ePBS e le liste di accesso a livello di blocco sono attive su Sepolia come parte di Glamsterdam. FOCIL è stato rifiutato per Hegotá a dicembre 2026.
 - **Definitività**: Minimmit e il più ampio lavoro sul consenso di Lean Ethereum rimangono in fase di ricerca attiva senza ancora alcuna assegnazione a un fork.

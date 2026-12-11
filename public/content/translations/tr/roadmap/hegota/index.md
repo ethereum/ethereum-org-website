@@ -40,7 +40,7 @@ Tam kapsam henüz kararlaştırılmadı. Çekirdek geliştiriciler [bunu Aralık
 
 Çatallanma seçimi zorunlu dahil etme listeleri (FOCIL veya EIP-7805), Hegotá'nın mutabakat katmanı ana özelliği olarak önerilmişti. Çekirdek geliştiriciler, destekçilerinin desteklerini çekmesinin ardından [10 Aralık 2026'da Hegotá için FOCIL'i reddettiler](https://forkcast.org/calls/acdc/193/), bu nedenle artık bu yükseltmenin bir parçası değil.
 
-FOCIL, [sansür direnci](/roadmap/security/#censorship-resistance) ile ilgilidir: blokları oluşturan kişiler onu dışarıda bırakmayı tercih etse bile geçerli bir işlemin bir bloğa girmesini sağlamak. Bu kararı birçok doğrulayıcıya yayardı. Bir komite, dahil edilmesi gereken işlemlerin bir listesini önerir ve protokolün kuralları, blok oluşturucuyu bu listelere uymaya mecbur bırakırdı.
+FOCIL, [sansür direnci](/roadmap/security/#censorship-resistance) ile ilgilidir: blokları oluşturan kişiler onu dışarıda bırakmayı tercih etse bile geçerli bir işlemin bir bloğa girmesini sağlamak. Bu kararı birçok doğrulayıcıya yayardı. Bir komite, dahil edilmesi gereken işlemlerin bir listesini önerirdi ve protokolün kuralları, blok oluşturucuyu bu listelere uymaya mecbur bırakırdı.
 
 ## Daha fazla bilgi {#further-reading}
 
