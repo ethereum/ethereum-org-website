@@ -8,16 +8,16 @@ template: upgrade
 <Alert variant="update">
 <AlertContent>
 <AlertDescription>
-Das Glamsterdam-Upgrade ist nur ein einzelner Schritt in den langfristigen Entwicklungszielen von Ethereum. Erfahre mehr über [die Protokoll-Roadmap](/roadmap/) und [frühere Upgrades](/ethereum-forks/).
+Das Glamsterdam-Upgrade ist nur ein einzelner Schritt in Ethereums langfristigen Entwicklungszielen. Erfahre mehr über [die Protokoll-Roadmap](/roadmap/) und [frühere Upgrades](/ethereum-forks/).
 </AlertDescription>
 </AlertContent>
 </Alert>
 
 [Ethereums](/) bevorstehendes Glamsterdam-Upgrade soll den Weg für die nächste Generation der Skalierung ebnen. Glamsterdam ist nach der Kombination aus „Amsterdam“ (Upgrade der Ausführungsschicht, benannt nach einem früheren Devconnect-Standort) und „Gloas“ (Upgrade der Konsensschicht, benannt nach einem Stern) benannt.
 
-Glamsterdam ist seit dem 6. Oktober 2026 auf dem Sepolia-Testnetz live. Die [Ankündigung der Ethereum Foundation](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) bestätigt die Hoodi-Aktivierung für den **15. Dezember 2026 um 19:12:24 UTC** (Epoche 143.616). Das Block-Gaslimit von Hoodi soll in derselben Epoche auf 200 Millionen steigen und damit Sepolia entsprechen. **Die Mainnet-Aktivierung ist noch nicht geplant.** Verfolge die [Glamsterdam-Zeitachse auf Forkcast](https://forkcast.org/upgrade/glamsterdam) für den Fortschritt.
+Glamsterdam ist seit dem 6. Oktober 2026 auf dem Sepolia-Testnetz live. Die [Ankündigung der Ethereum Foundation](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) bestätigt die Hoodi-Aktivierung für den **15. Dezember 2026 um 19:12:24 UTC** (Epoche 143.616). Das Block-Gaslimit von Hoodi soll in derselben Epoche auf 200 Millionen steigen und damit an Sepolia angepasst werden. Die Kernentwickler haben **die Mainnet-Aktivierung vorläufig auf den 26. Januar 2027 festgelegt**, sofern das Hoodi-Upgrade reibungslos verläuft. Verfolge die [Glamsterdam-Timeline auf Forkcast](https://forkcast.org/upgrade/glamsterdam), um über den Fortschritt auf dem Laufenden zu bleiben.
 
-Aufbauend auf den Fortschritten des [Fusaka](/roadmap/fusaka/)-Upgrades konzentriert sich Glamsterdam auf die Skalierung von Layer 1 (L1), indem es die Art und Weise neu organisiert, wie das Netzwerk Transaktionen verarbeitet und seine wachsende Datenbank verwaltet. Dabei wird grundlegend aktualisiert, wie Ethereum Blöcke erstellt und verifiziert.
+Aufbauend auf den Fortschritten des [Fusaka](/roadmap/fusaka/)-Upgrades konzentriert sich Glamsterdam auf die Skalierung von L1, indem es neu organisiert, wie das Netzwerk Transaktionen verarbeitet und seine wachsende Datenbank verwaltet. Dabei wird grundlegend aktualisiert, wie Ethereum Blöcke erstellt und verifiziert.
 
 Während sich Fusaka auf grundlegende Verfeinerungen konzentrierte, treibt Glamsterdam die Ziele „Scale L1“ und „Scale Blobs“ voran, indem es die Aufgabentrennung zwischen verschiedenen Netzwerkteilnehmern verankert und effizientere Methoden zur Datenverarbeitung einführt, um den [Zustand](/glossary/#state) auf eine Parallelisierung mit hohem Transaktionsdurchsatz vorzubereiten.
 
@@ -269,7 +269,7 @@ Diese Änderung würde Synchronisierungsfehler im Netzwerk in Zeiten hoher Aktiv
 - **Keine Aktion für deine ETH erforderlich**: Es besteht keine Notwendigkeit, deine ETH nach dem Glamsterdam-Upgrade zu konvertieren oder zu aktualisieren. Deine Kontostände bleiben gleich, und die ETH, die du derzeit hältst, bleiben nach dem Hard Fork in ihrer bestehenden Form zugänglich.
 - **Vorsicht vor Betrug!** <Emoji text="⚠️" /> **Jeder, der dich anweist, deine ETH zu „upgraden“, versucht, dich zu betrügen.** Du musst im Zusammenhang mit diesem Upgrade nichts tun. Deine Vermögenswerte bleiben völlig unberührt. Denke daran: Informiert zu bleiben, ist der beste Schutz gegen Betrug.
 
-[Mehr zum Erkennen und Vermeiden von Betrug](/security/)
+[Mehr zum Erkennen und Vermeiden von Betrug](/security/scams/)
 
 ### Betrifft das Glamsterdam-Upgrade alle Ethereum-Knoten und -Validatoren? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 
