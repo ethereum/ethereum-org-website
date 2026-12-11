@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "استكشف المؤسسات",
   "page-index-simulator-cta": "جرب المزيد من الأدلة",
   "page-index-latest-updates-title": "أحدث تحديثات إيثيريوم",
-  "page-index-latest-updates-cta": "عرض المزيد"
+  "page-index-latest-updates-cta": "عرض المزيد",
+  "page-index-futureproof-title": "إعداد إيثيريوم للحوسبة الكمومية والذكاء الاصطناعي",
+  "page-index-futureproof-description": "إيثيريوم آمنة من الحواسيب الكمومية والذكاء الاصطناعي اليوم. لقد كانت تستعد لهذه اللحظة لسنوات، وهذا العمل يتسارع الآن. يقوم الباحثون والمطورون وفرق العملاء بترقية علم التشفير الخاص بالشبكة، لكي تبقى إيثيريوم آمنة دون المساس بقيمها الأساسية.",
+  "page-index-futureproof-today-label": "اليوم",
+  "page-index-futureproof-today-value": "آمنة",
+  "page-index-futureproof-today-description": "لا يوجد حاسوب كمومي معروف اليوم يمكنه كسر توقيعات إيثيريوم.",
+  "page-index-futureproof-target-label": "الهدف",
+  "page-index-futureproof-target-value": "النصف الأول من 2027",
+  "page-index-futureproof-target-description": "هدف طموح، وقابل للتحقيق.",
+  "page-index-futureproof-track-record-label": "أُنجز من قبل",
+  "page-index-futureproof-track-record-value": "بدون توقف",
+  "page-index-futureproof-track-record-description": "قام الدمج بتغيير محرك إيثيريوم أثناء التحليق. هذه المرة، سنقوم بتغيير الأقفال.",
+  "page-index-futureproof-cta-primary": "استكشف مهمة ⁦PQAI⁩",
+  "page-index-futureproof-cta-security": "ابق آمنًا",
+  "page-index-futureproof-pill": "تستعد إيثيريوم للحوسبة الكمومية والذكاء الاصطناعي. <strong>اطلع على الخطة</strong>"
 }
