@@ -88,7 +88,7 @@ Few people know that a smart contract language, Vyper’s predecessor, was withd
 
 _[Source](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
-Or that the [ERC721 implementation](https://github.com/OpenZeppelin/openzeppelin-contracts/pull/803d) that enabled the NFT craze of 2021 was written here, three years before. 
+Or that the [ERC721 implementation](https://github.com/OpenZeppelin/openzeppelin-contracts/pull/803) that enabled the NFT craze of 2021 was written here, three years before. 
 
 Or that the deployments of [MakerDAO](https://x.com/MakerDAO) SAI and multi-collateral DAI happened from here, same as [Balancer](https://balancer.fi/) and [Aragon](https://www.aragon.org/). 
 

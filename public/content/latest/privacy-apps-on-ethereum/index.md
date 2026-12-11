@@ -89,7 +89,7 @@ The hard parts are product design, key management, metadata hygiene, audits, and
 1. [Zero-knowledge proofs (ethereum.org)](https://ethereum.org/zero-knowledge-proofs/)
 2. [Semaphore Documentation](https://docs.semaphore.pse.dev/)
 3. [MACI Documentation](https://maci.pse.dev/)
-4. [Circom Documentation](https://docs.circom.io/)
+4. [Circom Documentation](https://github.com/iden3/circom/tree/master/mkdocs/docs)
 5. [Noir Documentation](https://noir-lang.org/)
 6. [Halo2 Book](https://zcash.github.io/halo2/)
 7. [gnark Documentation](https://docs.gnark.consensys.io/)
