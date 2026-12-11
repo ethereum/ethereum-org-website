@@ -15,9 +15,9 @@ Aktualizacja Glamsterdam to tylko jeden krok w długoterminowych celach rozwojow
 
 Nadchodząca aktualizacja Glamsterdam w sieci [Ethereum](/) ma na celu utorowanie drogi dla następnej generacji skalowania. Nazwa Glamsterdam pochodzi z połączenia słów „Amsterdam” (aktualizacja warstwy wykonawczej, nazwana na cześć poprzedniej lokalizacji Devconnect) i „Gloas” (aktualizacja warstwy konsensusu, nazwana na cześć gwiazdy).
 
-Glamsterdam działa w sieci testowej Sepolia od 6 października 2026 r. [Ogłoszenie Fundacji Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) potwierdza aktywację Hoodi na **15 grudnia 2026 r. o 19:12:24 UTC** (epoka 143 616). Limit gazu bloku Hoodi ma wzrosnąć do 200 milionów w tej samej epoce, dorównując sieci Sepolia. **Aktywacja w sieci głównej nie jest jeszcze zaplanowana.** Śledź [harmonogram Glamsterdam na Forkcast](https://forkcast.org/upgrade/glamsterdam), aby być na bieżąco.
+Glamsterdam działa w sieci testowej Sepolia od 6 października 2026 r. [Ogłoszenie Fundacji Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) potwierdza aktywację Hoodi na **15 grudnia 2026 r. o 19:12:24 UTC** (epoka 143 616). Limit gazu bloku Hoodi ma wzrosnąć do 200 milionów w tej samej epoce, dorównując sieci Sepolia. Główni deweloperzy **wstępnie wyznaczyli aktywację w Sieci głównej na 26 stycznia 2027 r.**, jeśli aktualizacja Hoodi przebiegnie pomyślnie. Śledź [harmonogram Glamsterdam na Forkcast](https://forkcast.org/upgrade/glamsterdam), aby być na bieżąco z postępami.
 
-W ślad za postępami poczynionymi w aktualizacji [Fusaka](/roadmap/fusaka/), Glamsterdam skupia się na skalowaniu warstwy 1 (L1) poprzez reorganizację sposobu, w jaki sieć przetwarza transakcje i zarządza swoją rosnącą bazą danych, fundamentalnie aktualizując sposób, w jaki Ethereum tworzy i weryfikuje bloki.
+W ślad za postępami poczynionymi w aktualizacji [Fusaka](/roadmap/fusaka/), Glamsterdam koncentruje się na skalowaniu L1 poprzez reorganizację sposobu, w jaki sieć przetwarza transakcje i zarządza swoją rosnącą bazą danych, fundamentalnie aktualizując sposób, w jaki Ethereum tworzy i weryfikuje bloki.
 
 Podczas gdy Fusaka skupiała się na fundamentalnych ulepszeniach, Glamsterdam posuwa naprzód cele „Skalowania L1” i „Skalowania blobów” poprzez włączenie do protokołu podziału obowiązków między różnymi uczestnikami sieci oraz wprowadzenie bardziej wydajnych sposobów obsługi danych, aby przygotować [stan](/glossary/#state) na równoległość o wysokiej przepustowości.
 
@@ -269,7 +269,7 @@ Ta zmiana zapobiegłaby awariom synchronizacji sieci w okresach dużej aktywnoś
 - **Twoje ETH nie wymaga żadnych działań**: Nie ma potrzeby konwertowania ani aktualizowania Twojego ETH po aktualizacji Glamsterdam. Salda Twoich kont pozostaną takie same, a ETH, które obecnie posiadasz, pozostanie dostępne w swojej dotychczasowej formie po twardym rozwidleniu.
 - **Uważaj na oszustwa!** <Emoji text="⚠️" /> każdy, kto instruuje Cię, aby „zaktualizować” Twoje ETH, próbuje Cię oszukać. Nie musisz nic robić w związku z tą aktualizacją. Twoje aktywa pozostaną całkowicie nienaruszone. Pamiętaj, że bycie poinformowanym to najlepsza obrona przed oszustwami.
 
-[Więcej o rozpoznawaniu i unikaniu oszustw](/security/)
+[Więcej o rozpoznawaniu i unikaniu oszustw](/security/scams/)
 
 ### Czy aktualizacja Glamsterdam wpływa na wszystkie węzły i walidatory Ethereum? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 
