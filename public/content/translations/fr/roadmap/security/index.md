@@ -94,12 +94,12 @@ Livré jusqu'à présent :
 En cours :
 
 - **Glamsterdam (en ligne sur Sepolia)** : La mise à jour inclut l'ePBS (EIP-7732), les listes d'accès au niveau du bloc (EIP-7928) et des modifications de la tarification du gaz. L'activation sur Hoodi est prévue pour le 15 décembre 2026, et le Réseau principal est provisoirement fixé au 26 janvier 2027.
-- **Hegotá (en planification)** : Les transactions de trame (EIP-8141) et l'enregistrement de clés post-quantiques pour les validateurs (EIP-8483) font partie des changements dont l'inclusion est prévue. FOCIL (EIP-7805) a été refusé pour Hegotá en décembre 2026.
+- **Hegotá (en planification)** : Les transactions Frame (EIP-8141) et l'enregistrement de clés post-quantiques pour les validateurs (EIP-8483) font partie des changements dont l'inclusion est prévue. FOCIL (EIP-7805) a été refusé pour Hegotá en décembre 2026.
 - **En cours** : Les efforts pour simplifier l'[EVM](/developers/docs/evm/), harmoniser les implémentations des clients et supprimer progressivement les fonctionnalités obsolètes se poursuivent au sein des équipes clientes. Les travaux sur l'[absence d'état](/roadmap/statelessness/) (permettant aux participants de vérifier la chaîne sans stocker toutes ses données) sont en cours de refonte autour d'arbres de hash binaires résistants aux ordinateurs quantiques, qui remplaceraient la conception antérieure de l'[arbre de Verkle](/roadmap/verkle-trees/). L'approche finale reste à confirmer.
 
 ## Progrès actuels {#current-progress}
 
-En date de décembre 2026 :
+À la mi-2026 :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc sont en ligne sur Sepolia dans le cadre de Glamsterdam. FOCIL a été refusé pour Hegotá en décembre 2026.
 - **Finalité** : Minimmit et les travaux plus larges sur le consensus Lean Ethereum restent en recherche active sans affectation de fork pour le moment.

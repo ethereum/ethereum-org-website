@@ -30,7 +30,7 @@ Kwa sababu akaunti inachagua sheria zake yenyewe, inaweza pia kuchagua mfumo wa 
 - **Hakuna wathibitishaji wapya wa 0x00 (EIP-8365)**: Inazuia wathibitishaji wapya kuundwa na [vitambulisho vya uondoaji](/staking/withdrawals/) asili vya `0x00`. Baada ya uboreshaji, amana ambayo ingeunda mmoja haiundi mthibitishaji, na wasanidi wakuu [walikubaliana kwamba ETH yake itachomwa](https://forkcast.org/calls/acdc/193/). Wathibitishaji waliopo wa `0x00` wanaendelea kufanya kazi na bado wanaweza kusasisha vitambulisho vyao.
 - **Usafishaji wa Mnyororo wa Beacon (EIP-8015)**: Inaondoa amana za zamani na nyanja za `eth1data` kutoka kwenye Mnyororo wa Beacon ambazo hazihitajiki tena tangu amana zihamie kwenye itifaki katika [Pectra](/roadmap/pectra/).
 
-## Nini kingine kiko kwenye Hegotá {#scope}
+## Nini kingine kipo kwenye Hegotá {#scope}
 
 Upeo kamili haujaamuliwa bado. Wasanidi wakuu [wanalenga kuukamilisha mnamo Desemba 2026](https://forkcast.org/calls/acde/250/). Tazama rasilimali hapa chini kwa hali ya kila pendekezo.
 
@@ -40,13 +40,13 @@ Mapendekezo yanayofikiriwa kwa sasa kujumuishwa ni pamoja na EIP-3298, EIP-4758,
 
 Orodha za ujumuishaji zinazolazimishwa na chaguo la mchepuo (FOCIL, au EIP-7805) zilipendekezwa kama kivutio kikuu cha tabaka la mwafaka la Hegotá. Wasanidi wakuu [walikataa FOCIL kwa Hegotá mnamo Desemba 10, 2026](https://forkcast.org/calls/acdc/193/) baada ya watetezi wake kuondoa uungaji mkono wao, kwa hivyo sio sehemu tena ya uboreshaji huu.
 
-FOCIL inahusu [upinzani wa udhibiti](/roadmap/security/#censorship-resistance): kuhakikisha kwamba muamala halali unaingia kwenye kitalu hata kama watu wanaojenga vitalu wangependelea kuuacha nje. Ingesambaza uamuzi huo kwa wathibitishaji wengi. Kamati ingependekeza orodha ya miamala ambayo inapaswa kujumuishwa, na sheria za itifaki zingemlazimu mjenga kizuizi kuheshimu orodha hizo.
+FOCIL inahusu [upinzani dhidi ya udhibiti](/roadmap/security/#censorship-resistance): kuhakikisha kwamba muamala halali unaingia kwenye kitalu hata kama watu wanaojenga vitalu wangependelea kuuacha nje. Ingesambaza uamuzi huo kwa wathibitishaji wengi. Kamati ingependekeza orodha ya miamala ambayo inapaswa kujumuishwa, na sheria za itifaki zingemlazimu mjenga kizuizi kuheshimu orodha hizo.
 
-## Usomaji zaidi {#further-reading}
+## Kusoma zaidi {#further-reading}
 
 - [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) — hali ya moja kwa moja ya kila pendekezo
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
 - [Uainishaji wa kiufundi wa EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
-- [Uainisho wa kiufundi wa EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
-- [Uainisho wa kiufundi wa EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
+- [Uainishaji wa kiufundi wa EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
+- [Uainishaji wa kiufundi wa EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Ramani ya njia ya Ethereum](/roadmap/)

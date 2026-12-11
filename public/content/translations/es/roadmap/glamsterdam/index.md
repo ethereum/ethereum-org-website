@@ -17,7 +17,7 @@ La próxima actualización Glamsterdam de [Ethereum](/) está diseñada para des
 
 Glamsterdam ha estado activa en la red de prueba Sepolia desde el 6 de octubre de 2026. El [anuncio de la Fundación Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirma la activación de Hoodi para el **15 de diciembre de 2026 a las 19:12:24 UTC** (época 143.616). Está programado que el límite de gas del bloque de Hoodi aumente a 200 millones en la misma época, igualando a Sepolia. Los desarrolladores principales han **programado tentativamente la activación en la Red principal para el 26 de enero de 2027**, si la actualización Hoodi se desarrolla sin problemas. Siga el [cronograma de Glamsterdam en Forkcast](https://forkcast.org/upgrade/glamsterdam) para conocer el progreso.
 
-Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la L1 reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
+Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la capa 1 (L1) reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
 
 Mientras que Fusaka se centró en refinamientos fundamentales, Glamsterdam avanza en los objetivos de "Escalar la L1" y "Escalar los blobs" al consagrar la separación de funciones entre los diferentes participantes de la red, e introducir formas más eficientes de manejar los datos para preparar el [estado](/glossary/#state) para la paralelización de alta capacidad de procesamiento.
 

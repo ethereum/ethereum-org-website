@@ -57,7 +57,7 @@ Kode yang didelegasikan adalah batas keamanan. Jika dompet mengarahkan EOA ke ko
 
 ## Apa yang diubah dari cara membangun {#what-this-changes-about-how-to-build}
 
-Pertanyaan bawaan pembangun dulunya adalah "l2 mana yang cukup murah?" Pertanyaan itu masih memiliki jawaban, tetapi itu bukan satu-satunya. Dengan biaya L1 di kisaran sen per transaksi selama beban normal, dan EIP-7702 yang memungkinkan dompet mana pun mengekspos UX akun pintar tanpa memigrasikan alamat, pertanyaan bawaan yang lebih berguna adalah apakah aplikasi harus berada di Mainnet, atau apakah L2 tertentu memberikan keuntungan distribusi, likuiditas, atau UX nyata yang tidak dapat diberikan oleh L1.
+Pertanyaan bawaan pembangun dulunya adalah "L2 mana yang cukup murah?" Pertanyaan itu masih memiliki jawaban, tetapi itu bukan satu-satunya. Dengan biaya L1 di kisaran sen per transaksi selama beban normal, dan EIP-7702 yang memungkinkan dompet mana pun mengekspos UX akun pintar tanpa memigrasikan alamat, pertanyaan bawaan yang lebih berguna adalah apakah aplikasi harus berada di Mainnet, atau apakah L2 tertentu memberikan keuntungan distribusi, likuiditas, atau UX nyata yang tidak dapat diberikan oleh L1.
 
 Asumsi akun juga berubah. Jangan merancang aplikasi baru seolah-olah setiap akun pengguna adalah EOA ECDSA biasa yang harus menyimpan ETH sebelum melakukan sesuatu yang berguna. Utamakan antarmuka pemrosesan batch tingkat dompet seperti ERC-5792 `wallet_sendCalls`, asumsikan sponsor gas dan kunci sesi akan menjadi fitur dompet yang normal, dan perlakukan kunci sandi serta alur pemulihan sebagai bagian dari permukaan UX akun alih-alih peretasan orientasi yang terpisah.
 

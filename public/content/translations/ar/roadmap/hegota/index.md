@@ -30,11 +30,11 @@ template: upgrade
 - **لا مُدَقِّقين جُدد من نوع <span dir="ltr">0x00</span> (<span dir="ltr">EIP-8365</span>)**: يوقف إنشاء مُدَقِّقين جُدد باستخدام [بيانات اعتماد السحب](/staking/withdrawals/) الأصلية `0x00`. بعد الترقية، الإيداع الذي كان من شأنه إنشاء واحد لا ينشئ مُدَقِّقًا، و[وافق](https://forkcast.org/calls/acdc/193/) المطورون الأساسيون على أنه سيتم حرق الـ <span dir="ltr">ETH</span> الخاص به. يستمر المُدَقِّقون الحاليون من نوع `0x00` في العمل ولا يزال بإمكانهم تحديث بيانات اعتمادهم.
 - **تنظيف سلسلة المنارة (<span dir="ltr">EIP-8015</span>)**: يزيل حقول الإيداع القديمة و`eth1data` من سلسلة المنارة التي لم تعد هناك حاجة إليها منذ انتقال الإيداعات إلى البروتوكول في [بيكترا](/roadmap/pectra/).
 
-## ما الذي تتضمنه هيغوتا أيضًا {#scope}
+## ماذا يوجد أيضًا في هيغوتا {#scope}
 
 لم يتم تحديد النطاق الكامل بعد. [يهدف](https://forkcast.org/calls/acde/250/) المطورون الأساسيون إلى وضع اللمسات الأخيرة عليه في ديسمبر 2026. راجع الموارد أدناه لمعرفة حالة كل مقترح.
 
-تشمل المقترحات التي يتم النظر حاليًا في تضمينها <span dir="ltr">EIP-3298</span>، و<span dir="ltr">EIP-4758</span>، و<span dir="ltr">EIP-5920</span>، و<span dir="ltr">EIP-7668</span>، و<span dir="ltr">EIP-7709</span>، و<span dir="ltr">EIP-7906</span>، و<span dir="ltr">EIP-7979</span>، و<span dir="ltr">EIP-8077</span>، و<span dir="ltr">EIP-8116</span>، و<span dir="ltr">EIP-8131</span>، و<span dir="ltr">EIP-8148</span>، و<span dir="ltr">EIP-8151</span>، و<span dir="ltr">EIP-8163</span>، و<span dir="ltr">EIP-8250</span>، و<span dir="ltr">EIP-8253</span>، و<span dir="ltr">EIP-8272</span>، و<span dir="ltr">EIP-8279</span>، و<span dir="ltr">EIP-8298</span>، و<span dir="ltr">EIP-8360</span>. كون المقترح قيد النظر يعني أن فرق العملاء تقوم بتقييمه، وليس أنه سيتم إصداره في هيغوتا.
+تشمل المقترحات التي يُنظر حاليًا في تضمينها <span dir="ltr">EIP-3298</span>، و<span dir="ltr">EIP-4758</span>، و<span dir="ltr">EIP-5920</span>، و<span dir="ltr">EIP-7668</span>، و<span dir="ltr">EIP-7709</span>، و<span dir="ltr">EIP-7906</span>، و<span dir="ltr">EIP-7979</span>، و<span dir="ltr">EIP-8077</span>، و<span dir="ltr">EIP-8116</span>، و<span dir="ltr">EIP-8131</span>، و<span dir="ltr">EIP-8148</span>، و<span dir="ltr">EIP-8151</span>، و<span dir="ltr">EIP-8163</span>، و<span dir="ltr">EIP-8250</span>، و<span dir="ltr">EIP-8253</span>، و<span dir="ltr">EIP-8272</span>، و<span dir="ltr">EIP-8279</span>، و<span dir="ltr">EIP-8298</span>، و<span dir="ltr">EIP-8360</span>. كونها قيد النظر يعني أن فرق العملاء تقوم بتقييم المقترح، وليس أنه سيتم إصداره في هيغوتا.
 
 ## <span dir="ltr">FOCIL</span> {#focil}
 
@@ -42,7 +42,7 @@ template: upgrade
 
 تتعلق <span dir="ltr">FOCIL</span> بـ [مقاومة الرقابة](/roadmap/security/#censorship-resistance): التأكد من دخول معاملة صالحة في كتلة حتى لو كان الأشخاص الذين يبنون الكتل يفضلون استبعادها. من شأن ذلك أن يوزع هذا القرار عبر العديد من المُدَقِّقين. سيقترح كل عضو في لجنة قائمة بالمعاملات التي يجب تضمينها، وستلزم قواعد البروتوكول منشئ الكتل باحترام تلك القوائم.
 
-## قراءات إضافية {#further-reading}
+## قراءة متعمقة {#further-reading}
 
 - [توقعات التفرع (<span dir="ltr">Forkcast</span>): هيغوتا](https://forkcast.org/upgrade/hegota) — الحالة المباشرة لكل مقترح
 - [مقترح تحسين إيثريوم الوصفي لهيغوتا (<span dir="ltr">EIP-8081</span>)](https://eips.ethereum.org/EIPS/eip-8081)

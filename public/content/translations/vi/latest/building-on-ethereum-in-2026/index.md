@@ -61,7 +61,7 @@ Câu hỏi mặc định của trình xây dựng từng là "lớp 2 (L2) nào 
 
 Giả định về tài khoản cũng thay đổi. Đừng thiết kế các ứng dụng mới như thể mọi tài khoản người dùng đều là một EOA ECDSA thông thường phải giữ ETH trước khi làm bất cứ điều gì hữu ích. Hãy ưu tiên các giao diện gom lô cấp độ ví như ERC-5792 `wallet_sendCalls`, giả định rằng tài trợ gas và khóa phiên sẽ trở thành các tính năng bình thường của ví và coi mã khóa cùng các luồng khôi phục là một phần của bề mặt UX tài khoản thay vì các thủ thuật tiếp nhận người dùng riêng biệt.
 
-## Tiếp theo là gì {#whats-next}
+## Điều gì tiếp theo {#whats-next}
 
 Bản nâng cấp có tên tiếp theo của Ethereum là Glamsterdam, với Danh sách truy cập cấp độ khối (BAL) và tách biệt người đề xuất và người xây dựng (ePBS) được tích hợp sẵn là các tính năng chính. Cùng nhau, chúng đặt nền móng cho việc tăng dung lượng lớp 1 một cách an toàn. Glamsterdam đang hoạt động trên Sepolia và [Tổ chức Ethereum đã thông báo](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) rằng Hoodi sẽ kích hoạt vào ngày 15 tháng 12 năm 2026 lúc 19:12:24 UTC với giới hạn gas của khối là 200 triệu. Các nhà phát triển cốt lõi đã dự kiến sự kích hoạt trên Mạng chính vào ngày 26 tháng 1 năm 2027 và giới hạn gas của nó vẫn chưa được công bố. Sau Glamsterdam, [Hegotá](https://forkcast.org/upgrade/hegota/) được lên kế hoạch tiếp nối, với Giao dịch khung (EIP-8141) là tính năng chính của nó. Danh sách bao gồm được thực thi theo lựa chọn phân nhánh (FOCIL) ban đầu được chọn làm tính năng chính của Hegotá, nhưng các nhà phát triển cốt lõi [đã từ chối FOCIL cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/).
 
@@ -75,7 +75,7 @@ FOCIL là về việc đưa các giao dịch hợp lệ vào các khối ngay c�
 
 Điều đó thay đổi các giả định về sản phẩm. Tài trợ gas trở thành một mẫu tài khoản gốc thay vì cơ sở hạ tầng mà mỗi ứng dụng phải sắp xếp riêng. Các sơ đồ chữ ký thay thế trở nên dễ hỗ trợ hơn, bao gồm cả mã khóa hiện nay và một con đường rời khỏi ECDSA nếu việc di chuyển hậu lượng tử trở nên cần thiết. Nếu EIP-8141 hoặc một thiết kế trừu tượng hóa tài khoản gốc tương tự được triển khai, mô hình trình xây dựng sẽ chuyển từ "một EOA ký một giao dịch" sang "một tài khoản xác định cách nó xác thực, thanh toán và thực thi một giao dịch."
 
-Đó là hướng đi, không phải là một lời hứa. EIP-8141 đang ở dạng Bản nháp và tính đến tháng 5 năm 2026, nó chỉ được "xem xét để đưa vào" Hegotá, nghĩa là các nhóm máy khách đang thảo luận về nó nhưng chưa cam kết phát hành nó trong bản nâng cấp đó. Lộ trình xây dựng thực tế năm 2026 cho UX tài khoản vẫn là EIP-7702 cộng với các luồng ví ERC-4337, nhưng các trình xây dựng nên thiết kế như thể các tài khoản có thể lập trình đang trở thành mô hình tài khoản mặc định.
+Đó là định hướng, không phải là một lời hứa. EIP-8141 đang ở dạng Bản nháp và tính đến tháng 5 năm 2026, nó chỉ được "xem xét để đưa vào" Hegotá, nghĩa là các nhóm máy khách đang thảo luận về nó nhưng chưa cam kết phát hành nó trong bản nâng cấp đó. Con đường xây dựng thực tế năm 2026 cho UX tài khoản vẫn là EIP-7702 cộng với các luồng ví ERC-4337, nhưng các trình xây dựng nên thiết kế như thể các tài khoản có thể lập trình đang trở thành mô hình tài khoản mặc định.
 
 ## Những gì cần xây dựng khác đi ngay bây giờ {#what-to-build-differently-now}
 

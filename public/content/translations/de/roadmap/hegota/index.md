@@ -36,7 +36,7 @@ Der volle Umfang steht noch nicht fest. Die Core-Entwickler [streben an, ihn im 
 
 Zu den Vorschlägen, die derzeit für die Aufnahme in Betracht gezogen werden, gehören EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 und EIP-8360. In Betracht gezogen zu werden bedeutet, dass Client-Teams einen Vorschlag evaluieren, nicht, dass er in Hegotá ausgeliefert wird.
 
-## Hauptmerkmal: FOCIL {#focil}
+## FOCIL {#focil}
 
 Fork-Choice Enforced Inclusion Lists (FOCIL oder EIP-7805) wurden als das Highlight der Konsensschicht für Hegotá vorgeschlagen. Die Core-Entwickler [lehnten FOCIL für Hegotá am 10. Dezember 2026 ab](https://forkcast.org/calls/acdc/193/), nachdem seine Befürworter ihre Unterstützung zurückgezogen hatten, sodass es nicht mehr Teil dieses Upgrades ist.
 

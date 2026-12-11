@@ -49,7 +49,7 @@ Mawazo mawili ya awali ya utafiti, view-merge na [uchaguzi wa siri wa kiongozi](
 
 <ButtonLink variant="outline" href="/staking/dvt/">Zaidi kuhusu teknolojia ya kithibitishaji kilichosambazwa</ButtonLink>
 
-## Ukinzani wa kwanta {#quantum-resistance}
+## Upinzani wa kwanta {#quantum-resistance}
 
 Ethereum inatumia [kriptografia](/glossary/#cryptography) kuweka mtandao salama na kulinda fedha za watumiaji. Hatimaye, baadhi ya mbinu hizi za kriptografia zitakuwa **hatarini kwa kompyuta za kwanta**, ambazo zinaweza kutatua matatizo maalum ya hisabati kwa haraka sana kuliko mashine za kawaida.
 
@@ -69,7 +69,7 @@ Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Zaidi kuhusu ukinzani wa kwanta</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Zaidi kuhusu upinzani wa kwanta</ButtonLink>
 
 ## Ustahimilivu wa AI {#ai-resilience}
 

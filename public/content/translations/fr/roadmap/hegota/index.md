@@ -36,7 +36,7 @@ La portée complète n'est pas encore décidée. Les développeurs principaux [v
 
 Les propositions actuellement envisagées pour inclusion comprennent EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 et EIP-8360. Être envisagée signifie que les équipes clientes évaluent une proposition, et non qu'elle sera déployée dans Hegotá.
 
-## Fonctionnalité principale : FOCIL {#focil}
+## FOCIL {#focil}
 
 Les listes d'inclusion imposées par le choix de fork (FOCIL, ou EIP-7805) ont été proposées comme la fonctionnalité phare de la couche de consensus de Hegotá. Les développeurs principaux [ont refusé FOCIL pour Hegotá le 10 décembre 2026](https://forkcast.org/calls/acdc/193/) après que ses défenseurs ont retiré leur soutien, ce n'est donc plus une partie de cette mise à jour.
 
@@ -45,7 +45,7 @@ FOCIL concerne la [résistance à la censure](/roadmap/security/#censorship-resi
 ## Complément d'information {#further-reading}
 
 - [Forkcast : Hegotá](https://forkcast.org/upgrade/hegota) — statut en direct de chaque proposition
-- [Méta EIP Hegotá (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
+- [Méta-EIP Hegotá (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
 - [Spécification technique de l'EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Spécification technique de l'EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
 - [Spécification technique de l'EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)

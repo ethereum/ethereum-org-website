@@ -49,7 +49,7 @@ Hai bản nâng cấp cấp độ giao thức cùng nhau giải quyết vấn đ
 
 Các giao dịch khung được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/) của Ethereum như một trong những tính năng nổi bật của nó, bản nâng cấp mạng lưới tiếp theo sau [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/) sắp tới. Cùng bản nâng cấp này cũng sẽ cho phép các tài khoản thông minh áp dụng [chữ ký an toàn lượng tử](/roadmap/security/quantum-resistance/) trước khi quá trình chuyển đổi mạng lưới hậu lượng tử hoàn tất.
 
-<ExpandableCard title="Giao dịch khung (EIP-8141) hỗ trợ quyền riêng tư như thế nào?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
+<ExpandableCard title="Làm thế nào các giao dịch khung (EIP-8141) kích hoạt quyền riêng tư?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
 Các giao dịch khung cho phép các tài khoản chọn phương pháp xác minh chữ ký của riêng chúng. Đối với quyền riêng tư, điều này có nghĩa là người dùng có thể áp dụng các lược đồ chữ ký bảo vệ quyền riêng tư mà không cần chờ đợi một cuộc di chuyển quy mô lớn trên toàn mạng lưới. Các giao dịch khung cũng cho phép trừu tượng hóa phí gas, cho phép các công cụ quyền riêng tư trang trải chi phí giao dịch mà không làm lộ địa chỉ người dùng trên chuỗi.
 
@@ -65,7 +65,7 @@ Một điểm dễ bị tổn thương thứ hai đối với quyền riêng tư
 
 [**EIP-8250 (Nonce có khóa cho Giao dịch Khung)**](https://eips.ethereum.org/EIPS/eip-8250), hiện đang được xem xét cho Hegotá, giải quyết vấn đề này bằng cách cho phép một tài khoản duy nhất quản lý đồng thời nhiều chuỗi giao dịch song song. Người dùng có thể thực thi nhiều giao dịch riêng tư trên các bối cảnh khác nhau cùng một lúc, và những người quan sát không còn có thể tương quan một cách đáng tin cậy các hoạt động riêng biệt trở lại cùng một tài khoản gốc.
 
-### Thanh toán riêng tư và chuyển giá trị {#private-payments}
+### Thanh toán riêng tư và chuyển giao giá trị {#private-payments}
 
 Vượt ra ngoài việc định tuyến giao dịch và quản lý nonce, việc bảo vệ quá trình ghi yêu cầu che chắn danh tính và tài sản liên quan đến một giao dịch chuyển. Ngay cả khi người dùng truy vấn một cách riêng tư và phát sóng một giao dịch mà không bị kiểm duyệt, dữ liệu giao dịch được ghi lại trên chuỗi vẫn hiển thị công khai. Bất kỳ ai cũng có thể thấy ai đã gửi bao nhiêu cho ai, và các công ty phân tích chuỗi tổng hợp dữ liệu này thành các hồ sơ có thể tìm kiếm tồn tại vô thời hạn.
 
@@ -117,7 +117,7 @@ Nghiên cứu và phát triển về quyền riêng tư trên Ethereum trải d�
 
 **Lớp truy cập**: Nghiên cứu PIR đang tiến triển với các triển khai tích cực như [Raven](https://github.com/hisoka-io/raven) đang được thử nghiệm bởi các nhóm cơ sở hạ tầng. SDK ví Kohaku đang được phát triển như một tài liệu tham khảo mã nguồn mở cho các ví bảo vệ quyền riêng tư.
 
-**Chứng minh phía máy khách**: Các nhóm đang tích cực sử dụng kết quả kiểm tra dựa trên điểm chuẩn để tối ưu hóa cách các bằng chứng không tri thức chạy trên các thiết bị tiêu chuẩn. Các dự án như Spartan-WHIR đang thúc đẩy các bằng chứng an toàn, kháng lượng tử có thể dễ dàng được xác minh trực tiếp trên mạng lưới Ethereum. Các sáng kiến nghiên cứu như leanVM cung cấp một zkVM gọn nhẹ được thiết kế để gộp nhiều chữ ký mật mã học lại với nhau, thu nhỏ kích thước dữ liệu của các chữ ký an toàn lượng tử lên tới 250 lần để tiết kiệm không gian và giảm chi phí mạng lưới.
+**Chứng minh phía máy khách**: Các nhóm đang tích cực sử dụng kết quả thử nghiệm dựa trên điểm chuẩn để tối ưu hóa cách các bằng chứng không tri thức chạy trên các thiết bị tiêu chuẩn. Các dự án như Spartan-WHIR đang thúc đẩy các bằng chứng an toàn, kháng lượng tử có thể dễ dàng được xác minh trực tiếp trên mạng lưới Ethereum. Các sáng kiến nghiên cứu như leanVM cung cấp một zkVM nhẹ được thiết kế để gộp nhiều chữ ký mật mã học lại với nhau, thu nhỏ kích thước dữ liệu của các chữ ký an toàn lượng tử đi 250 lần để tiết kiệm không gian và giảm chi phí mạng lưới.
 
 **Danh tính và chứng minh**: Sáng kiến zkID đang tạo ra các lược đồ chứng minh được tối ưu hóa cho các thiết bị di động. MACI tiếp tục bảo mật các vòng tài trợ bậc hai và quản trị DAO, các công cụ như Freedom Tool của Rarimo đang đưa việc bỏ phiếu không tri thức vào các cuộc bầu cử trong thế giới thực, và nghiên cứu đang diễn ra tiếp tục đi sâu vào các tiêu chuẩn danh tính bảo vệ quyền riêng tư.
 

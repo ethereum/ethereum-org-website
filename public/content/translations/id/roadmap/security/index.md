@@ -19,7 +19,7 @@ Ya. Ethereum telah berjalan terus-menerus sejak 2015 tanpa waktu henti (downtime
 
 </ExpandableCard>
 
-## Pembuatan blok tanpa kepercayaan {#trustless-block-building}
+## Pembangunan blok tanpa kepercayaan {#trustless-block-building}
 
 Sebagian besar blok Ethereum saat ini dirakit melalui pembagian kerja: pembangun khusus menyusun blok paling bernilai yang mereka bisa, dan [validator](/glossary/#validator) yang mendapat giliran akan mengusulkan penawaran terbaik. Hal ini mencegah pembangunan blok profesional memusatkan [stake](/glossary/#staking) di antara operator terbesar, tetapi sejak 2022 hal ini bergantung pada perangkat lunak di luar protokol yang tidak dapat diverifikasi oleh jaringan.
 
@@ -63,7 +63,7 @@ Yayasan Ethereum membentuk **tim Keamanan Pasca-Kuantum** khusus pada Januari 20
 
 Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator siap menyusul. Ini adalah target, bukan tanggal peningkatan yang dikonfirmasi, dan peninjauan linimasa direncanakan pada Januari 2027.
 
-<ExpandableCard title="Dapatkah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Tidak. Tidak ada komputer kuantum saat ini yang dapat memecahkan kriptografi Ethereum. Tidak ada yang tahu kapan mesin yang mumpuni akan ada, jadi Ethereum bersiap jauh-jauh hari. Ketika dompet pasca-kuantum tersedia, perangkat lunak dompet akan memandu Anda melalui migrasi. Untuk saat ini, sebagian besar pemegang tidak perlu melakukan apa pun. Jika Anda memegang ETH dalam jumlah yang signifikan atau memegang kunci untuk orang lain, [periksa panduan pasca-kuantum terbaru untuk mengetahui apa yang harus dilakukan sekarang](https://pq.ethereum.org/for-you/).
 

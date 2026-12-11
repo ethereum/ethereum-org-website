@@ -61,7 +61,7 @@ Varsayılan oluşturucu sorusu eskiden "hangi L2 yeterince ucuz?" şeklindeydi. 
 
 Hesap varsayımı da değişiyor. Yeni uygulamaları, sanki her kullanıcı hesabı yararlı bir şey yapmadan önce ETH tutması gereken düz bir ECDSA EOA'sıymış gibi tasarlamayın. ERC-5792 `wallet_sendCalls` gibi cüzdan düzeyinde toplu işleme arayüzlerini tercih edin, gaz sponsorluğunun ve oturum anahtarlarının normal cüzdan özellikleri hâline geleceğini varsayın ve geçiş anahtarları ile kurtarma akışlarını ayrı sisteme katılım hileleri yerine hesap kullanıcı deneyimi yüzeyinin bir parçası olarak ele alın.
 
-## Sırada ne var {#whats-next}
+## Sırada ne var? {#whats-next}
 
 Ethereum'un bir sonraki isimlendirilmiş yükseltmesi, öne çıkan maddeler olarak Blok Düzeyinde Erişim Listeleri (BAL'ler) ve yerleşik teklifçi-oluşturucu ayrımı (ePBS) ile Glamsterdam'dır. Birlikte, katman 1 kapasitesini güvenli bir şekilde artırmanın temelini atarlar. Glamsterdam Sepolia'da yayında ve [Ethereum Vakfı'nın duyurduğuna göre](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) Hoodi, 15 Aralık 2026 saat 19:12:24 UTC'de 200 milyon blok gaz limiti ile etkinleştirilecek. Çekirdek geliştiriciler, Ana Ağ etkinleştirmesini geçici olarak 26 Ocak 2027 olarak belirledi ve gaz limiti henüz açıklanmadı. Glamsterdam'dan sonra, öne çıkan özelliği olarak Çerçeve İşlemleri (EIP-8141) ile [Hegotá](https://forkcast.org/upgrade/hegota/)'nın gelmesi planlanıyor. Çatallanma Seçimi Zorunlu Dahil Etme Listeleri (FOCIL) ilk olarak Hegotá'nın öne çıkan özelliği olarak seçilmişti, ancak çekirdek geliştiriciler [Aralık 2026'da Hegotá için FOCIL'i reddetti](https://forkcast.org/calls/acdc/193/).
 
