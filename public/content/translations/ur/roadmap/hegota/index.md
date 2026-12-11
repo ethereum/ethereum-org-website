@@ -1,7 +1,7 @@
 ---
 title: "⁦Hegotá⁩"
 metaTitle: "⁦Heze-Bogotá (Hegotá)⁩"
-description: "⁦Hegotá⁩ ایتھیریم کا وہ اپ گریڈ ہے جو گلیمسٹرڈیم کے بعد طے شدہ ہے۔ فریم ٹرانزیکشنز کے بارے میں جانیں، جو اکاؤنٹس کو دستخط کی نئی اقسام اپنانے کی سہولت دیتی ہیں، اور اب تک طے شدہ دیگر تبدیلیوں کے بارے میں بھی جانیں۔"
+description: "⁦Hegotá⁩ ایتھیریم کا وہ اپ گریڈ ہے جس کی گلیمسٹرڈیم کے بعد منصوبہ بندی کی گئی ہے۔ فریم ٹرانزیکشنز کے بارے میں جانیں، جو اکاؤنٹس کو دستخط کی نئی اقسام اپنانے کی سہولت دیتی ہیں، اور اب تک طے شدہ دیگر تبدیلیوں کے بارے میں بھی جانیں۔"
 lang: ur
 template: upgrade
 ---
@@ -10,7 +10,7 @@ template: upgrade
 
 <span dir="ltr">Hegotá</span> ابتدائی منصوبہ بندی کے مراحل میں ہے۔ اب تک شمولیت کے لیے ۴ تبدیلیاں طے کی گئی ہیں، جن میں فریم ٹرانزیکشنز سرِفہرست ہیں، لیکن مکمل دائرہ کار اور فعال سازی کی تاریخوں کا فیصلہ نہیں کیا گیا ہے۔
 
-[<span dir="ltr">December 8</span> کی اپ ڈیٹ](https://blog.ethereum.org/2026/12/08/pqai-2) میں، ایتھیریم فاؤنڈیشن نے کہا کہ وہ مین نیٹ پر <span dir="ltr">Hegotá</span> کے لیے ۲۰۲۷ کی پہلی سہ ماہی کو ہدف بنانے کے حق میں ہے، تاکہ ایتھیریم کی عمل درآمد کی تہہ میں پوسٹ کوانٹم تحفظات لائے جا سکیں۔ اسی سہ ماہی میں اتفاق رائے کی تہہ پر پوسٹ کوانٹم تحفظ کے لیے ایک الگ تجویز ابھی تیار کی جا رہی ہے۔ یہ اہداف ہیں، فعال سازی کی تصدیق شدہ تاریخیں نہیں۔
+[۸ دسمبر کی اپ ڈیٹ](https://blog.ethereum.org/2026/12/08/pqai-2) میں، ایتھیریم فاؤنڈیشن نے کہا کہ وہ مین نیٹ پر <span dir="ltr">Hegotá</span> کے لیے ۲۰۲۷ کی پہلی سہ ماہی کو ہدف بنانے کے حق میں ہے، تاکہ ایتھیریم کی عمل درآمد کی تہہ میں پوسٹ کوانٹم تحفظات لائے جا سکیں۔ اسی سہ ماہی میں اتفاق رائے کی تہہ پر پوسٹ کوانٹم تحفظ کے لیے ایک الگ تجویز ابھی تیار کی جا رہی ہے۔ یہ اہداف ہیں، فعال سازی کی تصدیق شدہ تاریخیں نہیں۔
 
 ## فریم ٹرانزیکشنز {#frame-transactions}
 
@@ -32,20 +32,20 @@ template: upgrade
 
 ## <span dir="ltr">Hegotá</span> میں اور کیا ہے {#scope}
 
-مکمل دائرہ کار کا ابھی فیصلہ نہیں ہوا ہے۔ کور ڈیولپرز کا [ہدف اسے <span dir="ltr">December 2026</span> میں حتمی شکل دینا ہے](https://forkcast.org/calls/acde/250/)۔ ہر تجویز کی صورتحال کے لیے ذیل میں دیے گئے وسائل دیکھیں۔
+مکمل دائرہ کار کا ابھی فیصلہ نہیں ہوا ہے۔ کور ڈیولپرز کا [ہدف اسے دسمبر ۲۰۲۶ میں حتمی شکل دینا ہے](https://forkcast.org/calls/acde/250/)۔ ہر تجویز کی صورتحال کے لیے ذیل میں دیے گئے وسائل دیکھیں۔
 
 فی الحال شمولیت کے لیے زیرِ غور تجاویز میں <span dir="ltr">EIP-3298</span>، <span dir="ltr">EIP-4758</span>، <span dir="ltr">EIP-5920</span>، <span dir="ltr">EIP-7668</span>، <span dir="ltr">EIP-7709</span>، <span dir="ltr">EIP-7906</span>، <span dir="ltr">EIP-7979</span>، <span dir="ltr">EIP-8077</span>، <span dir="ltr">EIP-8116</span>، <span dir="ltr">EIP-8131</span>، <span dir="ltr">EIP-8148</span>، <span dir="ltr">EIP-8151</span>، <span dir="ltr">EIP-8163</span>، <span dir="ltr">EIP-8250</span>، <span dir="ltr">EIP-8253</span>، <span dir="ltr">EIP-8272</span>، <span dir="ltr">EIP-8279</span>، <span dir="ltr">EIP-8298</span> اور <span dir="ltr">EIP-8360</span> شامل ہیں۔ زیرِ غور ہونے کا مطلب یہ ہے کہ کلائنٹ ٹیمیں کسی تجویز کا جائزہ لے رہی ہیں، یہ نہیں کہ اسے <span dir="ltr">Hegotá</span> میں شامل کیا جائے گا۔
 
 ## <span dir="ltr">FOCIL</span> {#focil}
 
-فورک چوائس انفورسڈ انکلوژن لسٹس (<span dir="ltr">FOCIL</span>، یا <span dir="ltr">EIP-7805</span>) کو <span dir="ltr">Hegotá</span> کی اتفاق رائے کی تہہ کے اہم ترین حصے کے طور پر تجویز کیا گیا تھا۔ کور ڈیولپرز نے اس کے حامیوں کی جانب سے حمایت واپس لینے کے بعد [<span dir="ltr">December 10, 2026</span> کو <span dir="ltr">Hegotá</span> کے لیے <span dir="ltr">FOCIL</span> کو مسترد کر دیا](https://forkcast.org/calls/acdc/193/)، لہذا اب یہ اس اپ گریڈ کا حصہ نہیں ہے۔
+فورک چوائس انفورسڈ انکلوژن لسٹس (<span dir="ltr">FOCIL</span>، یا <span dir="ltr">EIP-7805</span>) کو <span dir="ltr">Hegotá</span> کی اتفاق رائے کی تہہ کے اہم ترین حصے کے طور پر تجویز کیا گیا تھا۔ کور ڈیولپرز نے اس کے حامیوں کی جانب سے حمایت واپس لینے کے بعد [۱۰ دسمبر ۲۰۲۶ کو <span dir="ltr">Hegotá</span> کے لیے <span dir="ltr">FOCIL</span> کو مسترد کر دیا](https://forkcast.org/calls/acdc/193/)، لہذا اب یہ اس اپ گریڈ کا حصہ نہیں ہے۔
 
 <span dir="ltr">FOCIL</span> کا تعلق [سنسرشپ کے خلاف مزاحمت](/roadmap/security/#censorship-resistance) سے ہے: اس بات کو یقینی بنانا کہ ایک درست ٹرانزیکشن بلاک میں شامل ہو جائے، یہاں تک کہ اگر بلاک بنانے والے اسے چھوڑنا بھی چاہیں۔ یہ اس فیصلے کو کئی توثیق کاروں میں پھیلا دے گا۔ کمیٹی کا ہر رکن ٹرانزیکشنز کی ایک فہرست تجویز کرے گا جنہیں شامل کیا جانا چاہیے، اور پروٹوکول کے اصول بلاک بلڈر کو ان فہرستوں کا احترام کرنے کا پابند کریں گے۔
 
 ## مزید مطالعہ {#further-reading}
 
 - [<span dir="ltr">Forkcast: Hegotá</span>](https://forkcast.org/upgrade/hegota) — ہر تجویز کی لائیو صورتحال
-- [<span dir="ltr">Hegotá</span> میٹا <span dir="ltr">EIP</span> (<span dir="ltr">EIP-8081</span>)](https://eips.ethereum.org/EIPS/eip-8081)
+- [<span dir="ltr">Hegotá Meta EIP (EIP-8081)</span>](https://eips.ethereum.org/EIPS/eip-8081)
 - [<span dir="ltr">EIP-8141</span> تکنیکی تفصیلات](https://eips.ethereum.org/EIPS/eip-8141)
 - [<span dir="ltr">EIP-8483</span> تکنیکی تفصیلات](https://eips.ethereum.org/EIPS/eip-8483)
 - [<span dir="ltr">EIP-7805</span> تکنیکی تفصیلات](https://eips.ethereum.org/EIPS/eip-7805)
