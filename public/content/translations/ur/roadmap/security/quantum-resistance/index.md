@@ -58,7 +58,7 @@ template: roadmap
 
 ان میں سے کسی بھی اپ گریڈ کی ابھی تک کوئی تصدیق شدہ تاریخ نہیں ہے۔ تازہ ترین معلومات کے لیے روڈ میپ چیک کریں۔
 
-## صارفین کو کیا کرنے کی ضرورت ہے؟ {#what-users-need-to-do}
+## کیا مجھے کچھ کرنے کی ضرورت ہے؟ {#what-users-need-to-do}
 
 **زیادہ تر ہولڈرز کو آج کچھ کرنے کی ضرورت نہیں ہے۔** اپنا والیٹ حسب معمول استعمال کرتے رہیں۔ جب نئے طریقے تیار ہو جائیں گے، تو توقع ہے کہ والیٹ فراہم کنندگان وضاحت کریں گے کہ کیسے سوئچ کرنا ہے۔
 
@@ -108,7 +108,7 @@ template: roadmap
 
 </ExpandableCard>
 
-## مزید مطالعہ {#further-reading}
+## مزید جانیں {#further-reading}
 
 - [<span dir="ltr">pq.ethereum.org</span>](https://pq.ethereum.org) - _Ethereum Foundation_: ایتھیریم کے پوسٹ-کوانٹم کام پر منصوبے، پیش رفت اور تحقیق
 - [<span dir="ltr">PQAI transition tracker</span>](https://forkcast.org/pqai/) - _Forkcast_: ہر منصوبہ بند اپ گریڈ اور تجویز کی لائیو صورتحال
