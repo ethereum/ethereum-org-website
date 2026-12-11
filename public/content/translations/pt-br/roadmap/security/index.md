@@ -23,15 +23,15 @@ Sim. O Ethereum tem funcionado continuamente desde 2015 sem tempo de inatividade
 
 A maioria dos blocos do Ethereum hoje é montada por meio de uma divisão de trabalho: construtores especializados constroem o bloco mais valioso que podem, e o [validador](/glossary/#validator) cuja vez é propõe a melhor oferta. Isso evita que a construção profissional de blocos concentre o [stake](/glossary/#staking) entre os maiores operadores, mas desde 2022 ela tem dependido de software fora do protocolo que a rede não pode verificar.
 
-A **separação propositor-construtor (PBS) consagrada (ePBS, ou EIP-7732)** move essa divisão para o protocolo, removendo a necessidade de confiar em retransmissores (relays), os intermediários terceirizados que atualmente passam blocos entre construtores e validadores. O ePBS é um dos destaques da próxima atualização [Glamsterdam](/roadmap/glamsterdam/), prevista para 2026. Nenhuma data para a Mainnet foi definida; as equipes de clientes estão testando-o em devnets (redes de teste temporárias).
+A **separação propositor-construtor consagrada (ePBS, ou EIP-7732)** move essa divisão para o protocolo, removendo a necessidade de confiar em retransmissores (relays), os intermediários terceirizados que atualmente passam blocos entre construtores e validadores. A ePBS faz parte da atualização [Glamsterdam](/roadmap/glamsterdam/), que está ativa na rede de teste Sepolia desde 6 de outubro de 2026. A ativação na rede de teste Hoodi está [programada para 15 de dezembro de 2026 às 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Os desenvolvedores principais [definiram provisoriamente 26 de janeiro de 2027 para a Mainnet](https://forkcast.org/upgrade/glamsterdam), se a atualização Hoodi ocorrer sem problemas.
 
-<ButtonLink variant="outline" href="/roadmap/pbs/">Mais sobre a separação propositor-construtor (PBS)</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/pbs/">Mais sobre a separação propositor-construtor</ButtonLink>
 
 ## Resistência à censura {#censorship-resistance}
 
 Uma rede resistente à censura significa que ninguém pode impedir que uma transação válida chegue à cadeia. As **listas de inclusão aplicadas por escolha de bifurcação (FOCIL, ou EIP-7805)** dão a muitos validadores uma palavra sobre o que um bloco deve incluir: eles publicam listas de transações pendentes que o construtor de blocos é obrigado a incluir. Nenhum ator individual pode deixar sua transação de fora silenciosamente.
 
-O FOCIL é o destaque da camada de consenso da Hegotá, a atualização que segue a Glamsterdam e está prevista para 2027. Ele foi deliberadamente programado para depois da Glamsterdam para que o ePBS e o FOCIL nunca sejam lançados como uma combinação não testada. A pesquisa sobre mempools criptografados, que ocultariam o conteúdo das transações em espera até que sejam incluídas com segurança em um bloco, continua.
+FOCIL foi proposto para [Hegotá](/roadmap/hegota/#focil), a atualização planejada após Glamsterdam, mas os desenvolvedores principais [o recusaram para Hegotá em 10 de dezembro de 2026](https://forkcast.org/calls/acdc/193/). A pesquisa sobre mempools criptografados, que ocultariam o conteúdo das transações em espera até que fossem incluídas com segurança em um bloco, continua.
 
 ## Finalidade mais rápida {#faster-finality}
 
@@ -57,7 +57,7 @@ O Ethereum usa [criptografia](/glossary/#cryptography) para manter a rede segura
 
 As transições criptográficas levam anos para serem planejadas e executadas com segurança, portanto, a preparação está acontecendo agora, muito antes de o hardware existir. Quatro áreas foram identificadas como exigindo atualizações pós-quânticas: assinaturas de consenso do validador (BLS), os esquemas de compromisso usados para disponibilidade de dados (KZG), assinaturas de conta (ECDSA) e os sistemas de prova de conhecimento zero (ZK-proof) usados por [rollups](/glossary/#rollups).
 
-A Fundação Ethereum formou uma **equipe de Segurança Pós-Quântica** dedicada em janeiro de 2026, e seu trabalho é acompanhado publicamente em [pq.ethereum.org](https://pq.ethereum.org). O trabalho ativo inclui assinaturas de validador baseadas em hash (leanXMSS) combinadas com uma zkVM mínima (leanVM) que agrega as assinaturas maiores e seguras contra computadores quânticos de forma eficiente, e devnets de interoperabilidade semanais com mais de 10 equipes de clientes.
+A Fundação Ethereum formou uma **equipe de Segurança Pós-Quântica** dedicada em janeiro de 2026, e seu trabalho é acompanhado publicamente em [pq.ethereum.org](https://pq.ethereum.org). O trabalho ativo inclui assinaturas de validador baseadas em hash (leanXMSS) combinadas com uma zkVM mínima (leanVM) que agrega as assinaturas maiores seguras contra computadores quânticos de forma eficiente e, a partir de dezembro de 2026, três redes de teste pós-quânticas.
 
 As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) estão [programadas para inclusão na Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elas permitiriam que as contas escolhessem como verificar transações por meio da [abstração de conta](/roadmap/account-abstraction/) nativa, dando às carteiras um caminho para adotar assinaturas seguras contra computação quântica. Esse é um passo, não uma migração em toda a rede.
 
@@ -65,11 +65,11 @@ A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](htt
 
 <ExpandableCard title="Computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. O trabalho descrito nesta página é uma preparação inicial para uma ameaça que ainda está a anos de distância. Quando as carteiras pós-quânticas estiverem disponíveis, o software da carteira o guiará pela migração. Por enquanto, a maioria dos detentores não precisa fazer nada. Se você possui uma quantidade significativa de ETH ou guarda chaves para outras pessoas, [verifique as orientações pós-quânticas mais recentes sobre o que fazer agora](https://pq.ethereum.org/for-you/).
+Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. Ninguém sabe quando uma máquina capaz existirá, então o Ethereum está se preparando com bastante antecedência. Quando as carteiras pós-quânticas estiverem disponíveis, o software da carteira o guiará pela migração. Por enquanto, a maioria dos detentores não precisa fazer nada. Se você possui uma quantidade significativa de ETH ou guarda chaves para outras pessoas, [verifique as orientações pós-quânticas mais recentes sobre o que fazer agora](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre a resistência quântica</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre resistência quântica</ButtonLink>
 
 ## Resiliência à IA {#ai-resilience}
 
@@ -93,15 +93,15 @@ Entregue até agora:
 
 Em andamento:
 
-- **Glamsterdam (prevista para 2026)**: Os destaques são o ePBS (EIP-7732) e as listas de acesso no nível do bloco (EIP-7928), com a reprecificação do gás também sendo considerada.
-- **Hegotá (prevista para 2027)**: O FOCIL (EIP-7805) é o destaque da camada de consenso. Também programado para inclusão: EIP-8141 (abstração de conta nativa).
+- **Glamsterdam (ativa na Sepolia)**: A atualização inclui ePBS (EIP-7732), listas de acesso no nível do bloco (EIP-7928) e mudanças na precificação do gás. A ativação na Hoodi está programada para 15 de dezembro de 2026, e a Mainnet está provisoriamente definida para 26 de janeiro de 2027.
+- **Hegotá (em planejamento)**: Transações de quadro (EIP-8141) e registro de chave pós-quântica para validadores (EIP-8483) estão entre as mudanças programadas para inclusão. FOCIL (EIP-7805) foi recusado para Hegotá em dezembro de 2026.
 - **Contínuo**: Os esforços para simplificar a [EVM](/developers/docs/evm/), harmonizar as implementações de clientes e eliminar gradualmente os recursos obsoletos continuam nas equipes de clientes. O trabalho na [ausência de estado](/roadmap/statelessness/) (permitindo que os participantes verifiquem a cadeia sem armazenar todos os seus dados) está sendo redesenhado em torno de árvores de hash binárias seguras contra computadores quânticos, que substituiriam o design anterior da [árvore Verkle](/roadmap/verkle-trees/). A abordagem final ainda não foi confirmada.
 
 ## Progresso atual {#current-progress}
 
-Em meados de 2026:
+A partir de dezembro de 2026:
 
-- **Construção de blocos e resistência à censura**: O ePBS e as listas de acesso no nível do bloco estão sendo executados nas devnets da Glamsterdam. O FOCIL está planejado para a Hegotá, prevista para 2027.
+- **Construção de blocos e resistência à censura**: ePBS e listas de acesso no nível do bloco estão ativas na Sepolia como parte da Glamsterdam. FOCIL foi recusado para Hegotá em dezembro de 2026.
 - **Finalidade**: O Minimmit e o trabalho mais amplo de consenso do Lean Ethereum permanecem em pesquisa ativa, sem atribuição de bifurcação ainda.
 - **Resistência quântica**: O trabalho em assinaturas de validador pós-quânticas e provas de consenso continua. Veja [quando as mudanças pós-quânticas devem chegar](/roadmap/security/quantum-resistance/#timeline).
 - **Simplificação**: Pectra e Fusaka foram lançadas; Glamsterdam e Hegotá trazem a próxima rodada de limpezas.
