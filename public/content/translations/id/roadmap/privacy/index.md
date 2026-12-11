@@ -49,15 +49,15 @@ Dua peningkatan tingkat protokol mengatasi masalah ini bersama-sama:
 
 Transaksi frame dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/) Ethereum sebagai salah satu fitur utamanya, peningkatan jaringan berikutnya setelah [peningkatan Glamsterdam](/roadmap/glamsterdam/) yang akan datang. Peningkatan yang sama juga akan memungkinkan akun pintar untuk mengadopsi [tanda tangan tahan kuantum](/roadmap/security/quantum-resistance/) sebelum transisi jaringan pasca-kuantum penuh selesai.
 
-<ExpandableCard title="Bagaimana transaksi frame (EIP-8141) memungkinkan privasi?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
+<ExpandableCard title="Bagaimana transaksi bingkai (EIP-8141) memungkinkan privasi?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
 Transaksi frame memungkinkan akun untuk memilih metode verifikasi tanda tangan mereka sendiri. Untuk privasi, ini berarti pengguna dapat mengadopsi skema tanda tangan yang menjaga privasi tanpa menunggu migrasi berskala besar di seluruh jaringan. Transaksi frame juga memungkinkan abstraksi biaya gas, memungkinkan alat privasi untuk menutupi biaya transaksi tanpa mengekspos alamat pengguna onchain.
 
 </ExpandableCard>
 
-[**EIP-7805 (Daftar Penyertaan yang Ditegakkan oleh Pilihan Percabangan, atau FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) menyediakan mekanisme penegakan untuk penulisan privat. Pengusul blok diwajibkan oleh aturan konsensus untuk menyertakan transaksi dalam blok mereka dari daftar penyertaan lokal yang diagregasi, yang mengumpulkan transaksi dari berbagai sumber. Jika pembangun blok mencoba menyensor transaksi yang muncul di daftar penyertaan, node yang melakukan atestasi akan menolak blok yang diusulkan sepenuhnya. FOCIL dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/) sebagai salah satu fitur utamanya.
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, atau FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) menyediakan mekanisme penegakan untuk penulisan privat. Pengusul blok diwajibkan oleh aturan konsensus untuk menyertakan transaksi dalam blok mereka dari daftar penyertaan lokal yang diagregasi, yang mengumpulkan transaksi dari berbagai sumber. Jika seorang pembangun blok mencoba menyensor transaksi yang muncul di daftar penyertaan, node yang melakukan atestasi akan menolak blok yang diusulkan tersebut sepenuhnya. FOCIL diusulkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/), tetapi pengembang inti [menolaknya untuk Hegotá pada Desember 2026](https://forkcast.org/calls/acdc/193/).
 
-Transaksi frame memberi pengguna fleksibilitas untuk membangun transaksi yang menjaga privasi dengan skema tanda tangan kustom, sementara FOCIL memastikan transaksi tersebut tidak dapat disensor secara selektif setelah masuk ke mempool. Bersama-sama, keduanya mengatasi dua titik kegagalan yang berbeda: satu memungkinkan format transaksi privat, yang lain menjamin penyertaannya. Tidak ada aktor terpusat yang dapat memblokir transfer privat yang valid.
+Transaksi bingkai memberi pengguna fleksibilitas untuk membangun transaksi yang menjaga privasi dengan skema tanda tangan kustom, sementara FOCIL akan memastikan transaksi tersebut tidak dapat disensor secara selektif setelah masuk ke mempool. Bersama-sama, keduanya akan mengatasi dua titik kegagalan yang berbeda: satu memungkinkan format transaksi privat, yang lain menjamin penyertaannya. Tidak ada aktor terpusat yang dapat memblokir transfer privat yang valid.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Secara historis, solusi privasi tingkat aplikasi telah memecah likuiditas dan me
 
 Pendekatan penelitian lain yang sedang dikembangkan untuk privasi transaksi mencakup bukti yang memungkinkan pengguna untuk mendemonstrasikan bahwa jumlah transaksi valid tanpa mengungkapkan nilai sebenarnya (seperti bulletproofs dan range proofs). Penelitian tentang **transaksi rahasia** bertujuan untuk menyembunyikan jumlah sambil tetap memungkinkan jaringan untuk memverifikasi bahwa tidak ada nilai yang diciptakan atau dihancurkan.
 
-Solusi lapisan pembayaran ini dibangun di atas infrastruktur yang dijelaskan sebelumnya di bagian ini. PIR melindungi fase persiapan, transaksi frame dan FOCIL memastikan pembayaran privat mencapai mempool tanpa penyensoran, dan zkVM memungkinkan kriptografi kompleks yang diperlukan untuk menyembunyikan nilai sambil mempertahankan jaminan keamanan jaringan.
+Solusi lapisan pembayaran ini dibangun di atas infrastruktur yang dijelaskan sebelumnya di bagian ini. PIR melindungi fase persiapan, transaksi bingkai dan daftar penyertaan seperti FOCIL akan membantu pembayaran privat mencapai mempool tanpa penyensoran, dan zkVM memungkinkan kriptografi kompleks yang diperlukan untuk menyembunyikan nilai sambil mempertahankan jaminan keamanan jaringan.
 
 ## Pembuktian privat dan perlindungan identitas {#private-proving}
 
@@ -113,7 +113,7 @@ Arah pengembangan privasi di Ethereum dibentuk oleh penyelarasan di seluruh ekos
 
 Penelitian dan pengembangan privasi di Ethereum mencakup puluhan tim di seluruh ekosistem. Pekerjaan sedang mengalami kemajuan pada peningkatan protokol, solusi lapisan akses, infrastruktur identitas, dan alat yang sadar kepatuhan.
 
-**Peningkatan protokol**: EIP-8141 (Transaksi Frame) dan EIP-7805 (FOCIL) dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/), peningkatan jaringan berikutnya setelah [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Nonce Berkunci) sedang dalam pengembangan aktif, dan EIP-8182 (Kumpulan Terlindung Tingkat Protokol) adalah proposal terbuka. Secara paralel, penelitian semakin matang seputar koprosesor FHE untuk memungkinkan kontrak pintar terenkripsi multi-pihak.
+**Peningkatan protokol**: EIP-8141 (Transaksi Bingkai) dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/), peningkatan jaringan berikutnya setelah [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) ditolak untuk Hegotá pada Desember 2026. EIP-8250 (Nonce Berkunci) sedang dalam pengembangan aktif, dan EIP-8182 (Kumpulan Terlindungi Tingkat Protokol) adalah proposal terbuka. Secara paralel, penelitian semakin matang seputar koprosesor FHE untuk memungkinkan kontrak pintar terenkripsi multi-pihak.
 
 **Lapisan akses**: Penelitian PIR sedang berkembang dengan implementasi aktif seperti [Raven](https://github.com/hisoka-io/raven) yang sedang diuji oleh tim infrastruktur. SDK dompet Kohaku sedang dalam pengembangan sebagai referensi sumber terbuka (open-source) untuk dompet yang menjaga privasi.
 
