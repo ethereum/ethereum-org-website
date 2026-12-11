@@ -329,7 +329,11 @@ export const generated = {
     name: "Glamsterdam",
     status: "upcoming",
     mainnetTarget: {
-      when: null,
+      when: {
+        year: 2027,
+        month: 1,
+        day: 26,
+      },
       confirmed: false,
     },
     milestones: [
@@ -472,6 +476,15 @@ export const generated = {
           day: 15,
         },
         status: "confirmed",
+      },
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          month: 1,
+          day: 26,
+        },
+        status: "projected",
       },
     ],
     eips: [
@@ -766,15 +779,6 @@ export const generated = {
         },
       },
       {
-        id: 7805,
-        status: "scheduled",
-        networking: false,
-        decidedAt: {
-          call: "acdc/175",
-          date: "2026-02-19",
-        },
-      },
-      {
         id: 7906,
         status: "considered",
         networking: false,
@@ -910,15 +914,6 @@ export const generated = {
         },
       },
       {
-        id: 8334,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
         id: 8360,
         status: "considered",
         networking: false,
@@ -929,29 +924,20 @@ export const generated = {
       },
       {
         id: 8365,
-        status: "considered",
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acdc/188",
-          date: "2026-10-01",
+          call: "acdc/193",
+          date: "2026-12-10",
         },
       },
       {
-        id: 8383,
-        status: "considered",
+        id: 8483,
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
-        id: 8411,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
+          call: "acdc/193",
+          date: "2026-12-10",
         },
       },
     ],
