@@ -36,7 +36,7 @@ O escopo completo ainda não foi decidido. Os desenvolvedores principais [preten
 
 As propostas atualmente consideradas para inclusão incluem EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 e EIP-8360. Ser considerada significa que as equipes de clientes estão avaliando uma proposta, não que ela será lançada na Hegotá.
 
-## Destaque principal: FOCIL {#focil}
+## FOCIL {#focil}
 
 As listas de inclusão aplicadas por escolha de bifurcação (FOCIL, ou EIP-7805) foram propostas como o destaque da camada de consenso da Hegotá. Os desenvolvedores principais [recusaram a FOCIL para a Hegotá em 10 de dezembro de 2026](https://forkcast.org/calls/acdc/193/) depois que seus defensores retiraram seu apoio, portanto, ela não faz mais parte desta atualização.
 

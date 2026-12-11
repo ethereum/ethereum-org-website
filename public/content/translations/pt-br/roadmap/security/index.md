@@ -25,7 +25,7 @@ A maioria dos blocos do Ethereum hoje é montada por meio de uma divisão de tra
 
 A **separação propositor-construtor consagrada (ePBS, ou EIP-7732)** move essa divisão para o protocolo, removendo a necessidade de confiar em retransmissores (relays), os intermediários terceirizados que atualmente passam blocos entre construtores e validadores. A ePBS faz parte da atualização [Glamsterdam](/roadmap/glamsterdam/), que está ativa na rede de teste Sepolia desde 6 de outubro de 2026. A ativação na rede de teste Hoodi está [programada para 15 de dezembro de 2026 às 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Os desenvolvedores principais [definiram provisoriamente 26 de janeiro de 2027 para a Mainnet](https://forkcast.org/upgrade/glamsterdam), se a atualização Hoodi ocorrer sem problemas.
 
-<ButtonLink variant="outline" href="/roadmap/pbs/">Mais sobre a separação propositor-construtor</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/pbs/">Mais sobre a separação propositor-construtor (PBS)</ButtonLink>
 
 ## Resistência à censura {#censorship-resistance}
 
@@ -69,7 +69,7 @@ Não. Nenhum computador quântico hoje pode quebrar a criptografia do Ethereum. 
 
 </ExpandableCard>
 
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre resistência quântica</ButtonLink>
+<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">Mais sobre a resistência quântica</ButtonLink>
 
 ## Resiliência à IA {#ai-resilience}
 
@@ -99,7 +99,7 @@ Em andamento:
 
 ## Progresso atual {#current-progress}
 
-A partir de dezembro de 2026:
+Em meados de 2026:
 
 - **Construção de blocos e resistência à censura**: ePBS e listas de acesso no nível do bloco estão ativas na Sepolia como parte da Glamsterdam. FOCIL foi recusado para Hegotá em dezembro de 2026.
 - **Finalidade**: O Minimmit e o trabalho mais amplo de consenso do Lean Ethereum permanecem em pesquisa ativa, sem atribuição de bifurcação ainda.

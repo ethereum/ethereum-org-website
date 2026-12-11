@@ -23,7 +23,7 @@ Ano. Ethereum běží nepřetržitě od roku 2015 bez výpadků. Vylepšení na 
 
 Většina bloků Etherea je dnes sestavována prostřednictvím dělby práce: specializovaní tvůrci sestaví co nejhodnotnější blok a [validátor](/glossary/#validator), který je na řadě, navrhne nejlepší nabídku. To brání tomu, aby profesionální tvorba bloků koncentrovala [stake](/glossary/#staking) mezi největší operátory, ale od roku 2022 se spoléhá na software mimo protokol, který síť nemůže ověřit.
 
-**Zakotvené oddělení navrhovatele a tvůrce (ePBS, neboli EIP-7732)** přesouvá toto rozdělení do protokolu, čímž odstraňuje nutnost důvěřovat relayům, prostředníkům třetích stran, kteří v současnosti předávají bloky mezi tvůrci a validátory. ePBS je součástí upgradu [Glamsterdam](/roadmap/glamsterdam/), který běží na testnetu Sepolia od 6. října 2026. Aktivace na testnetu Hoodi je [naplánována na 15. prosince 2026 v 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Hlavní vývojáři [předběžně stanovili 26. leden 2027 pro Mainnet](https://forkcast.org/upgrade/glamsterdam), pokud upgrade Hoodi proběhne hladce.
+**Zakotvené oddělení navrhovatele a tvůrce (ePBS, neboli EIP-7732)** přesouvá toto rozdělení do protokolu, čímž odstraňuje nutnost důvěřovat zprostředkovatelům (relays), tedy třetím stranám, které v současnosti předávají bloky mezi tvůrci a validátory. ePBS je součástí upgradu [Glamsterdam](/roadmap/glamsterdam/), který běží na testnetu Sepolia od 6. října 2026. Aktivace na testnetu Hoodi je [naplánována na 15. prosince 2026 v 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Hlavní vývojáři [předběžně stanovili 26. leden 2027 pro Mainnet](https://forkcast.org/upgrade/glamsterdam), pokud upgrade Hoodi proběhne hladce.
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Více o oddělení navrhovatele a tvůrce</ButtonLink>
 
@@ -53,7 +53,7 @@ Dvě dřívější výzkumné myšlenky, view-merge a [tajná volba lídra](/roa
 
 Ethereum využívá [kryptografii](/glossary/#cryptography) k udržení bezpečnosti sítě a ochraně prostředků uživatelů. Časem budou některé z těchto kryptografických metod **zranitelné vůči kvantovým počítačům**, které dokážou řešit specifické matematické problémy exponenciálně rychleji než klasické stroje.
 
-**Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea.** Potřebný hardware zatím neexistuje v dostatečném měřítku. Nedávný výzkum však naznačuje, že se tato propast zmenšuje rychleji, než se dříve očekávalo. V březnu 2026 publikovala Google Quantum AI článek, ve kterém odhaduje, že prolomení 256bitové kryptografie eliptických křivek (typ, který Ethereum používá pro podpisy účtů) by mohlo vyžadovat zhruba 1 200 logických qubitů, což je asi 20krát méně než dřívější odhady.
+**Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea.** Potřebný hardware zatím v dostatečném měřítku neexistuje. Nedávný výzkum však naznačuje, že se tato propast zmenšuje rychleji, než se dříve očekávalo. V březnu 2026 publikovala společnost Google Quantum AI článek, ve kterém odhaduje, že prolomení 256bitové kryptografie eliptických křivek (typ, který Ethereum používá pro podpisy účtů) by mohlo vyžadovat zhruba 1 200 logických qubitů, což je asi 20krát méně než dřívější odhady.
 
 Kryptografické přechody trvají roky, než se bezpečně naplánují a provedou, takže přípravy probíhají již nyní, dlouho předtím, než bude existovat samotný hardware. Byly identifikovány čtyři oblasti, které vyžadují postkvantové upgrady: podpisy konsensu validátorů (BLS), závazková schémata používaná pro dostupnost dat (KZG), podpisy účtů (ECDSA) a systémy důkazů s nulovou znalostí používané [rollupy](/glossary/#rollups).
 
@@ -63,7 +63,7 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/roadmap/) první polovina roku 2027 pro kvantově odolné transakce na Mainnetu, přičemž strana validátorů by měla být připravena následovat. Jedná se o cíl, nikoli o potvrzené datum upgradu, a revize časového plánu je naplánována na leden 2027.
 
-<ExpandableCard title="Mohou mi dnes kvantové počítače ukrást mé ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
+<ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
 Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Nikdo neví, kdy bude existovat schopný stroj, takže se Ethereum připravuje s velkým předstihem. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Většina držitelů zatím nemusí dělat nic. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
 
@@ -99,7 +99,7 @@ Probíhá:
 
 ## Současný pokrok {#current-progress}
 
-K prosinci 2026:
+K polovině roku 2026:
 
 - **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloku běží na Sepolii jako součást Glamsterdamu. FOCIL byl pro Hegotá v prosinci 2026 zamítnut.
 - **Finalita**: Minimmit a širší práce na konsensu Lean Ethereum zůstávají v aktivním výzkumu, zatím bez přiřazení k forku.

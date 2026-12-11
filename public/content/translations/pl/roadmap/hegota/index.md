@@ -36,7 +36,7 @@ Pełny zakres nie został jeszcze ustalony. Główni programiści [zamierzają s
 
 Propozycje obecnie rozważane do włączenia to EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 i EIP-8360. Rozważanie oznacza, że zespoły klientów oceniają propozycję, a nie, że zostanie ona wprowadzona w Hegotá.
 
-## Główny element: FOCIL {#focil}
+## FOCIL {#focil}
 
 Listy włączeń wymuszane przez wybór rozwidlenia (FOCIL lub EIP-7805) zostały zaproponowane jako główny punkt warstwy konsensusu w Hegotá. Główni programiści [odrzucili FOCIL dla Hegotá 10 grudnia 2026 r.](https://forkcast.org/calls/acdc/193/) po tym, jak jego zwolennicy wycofali swoje poparcie, więc nie jest to już część tej aktualizacji.
 
