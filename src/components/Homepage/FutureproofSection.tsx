@@ -14,7 +14,7 @@ import missionPatch from "@/public/images/homepage/mission-pqai-patch.webp"
 const PQ_SITE_URL = "https://pq.ethereum.org"
 
 type PadlockProps = {
-  // Unique per render: the banner and the section both draw the padlock
+  // Prefixes the SVG pattern ids, which must be unique in the document
   id: string
   className?: string
   // Fill class for the padlock's faces; the lines use the text color

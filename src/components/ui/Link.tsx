@@ -174,7 +174,12 @@ export const BaseLink = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
           e.stopPropagation()
           createClickHandler("Clicked on hash link")(e)
           // The router ignores a click on the hash already in the URL, so scroll ourselves
-          if (!e.defaultPrevented && window.location.hash === href) {
+          if (
+            !e.defaultPrevented &&
+            e.button === 0 &&
+            !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) &&
+            window.location.hash === href
+          ) {
             document
               .getElementById(decodeURIComponent(url.getIdFromHash(href)))
               ?.scrollIntoView()
