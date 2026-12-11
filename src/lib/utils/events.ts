@@ -161,10 +161,24 @@ function matchesSeries(
   series?: EventSeries
 ) {
   if (!series || !sameType(feed, curated)) return false
-  const title = normalizeTitle(feed.title)
-  return [series.name, ...(series.aliases ?? [])]
-    .map(normalizeTitle)
-    .some((alias) => alias && title.startsWith(alias))
+  return [series.name, ...(series.aliases ?? [])].some((name) =>
+    startsWithName(feed.title, name)
+  )
+}
+
+// The name must end at a word boundary: "Devcon" matches "Devcon IX", not "Devconnect"
+function startsWithName(title: string, name: string) {
+  const target = [...normalizeTitle(name)]
+  if (!target.length) return false
+  const chars = [...title.toLowerCase()]
+  let matched = 0
+  for (let i = 0; i < chars.length; i++) {
+    if (!/[\p{L}\p{N}]/u.test(chars[i])) continue
+    if (chars[i] !== target[matched]) return false
+    matched++
+    if (matched === target.length) return !/\p{L}/u.test(chars[i + 1] ?? "")
+  }
+  return false
 }
 
 /**
