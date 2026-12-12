@@ -116,6 +116,7 @@ import type { LlmTranslator } from "./pipeline"
 import {
   findStructuralRegressions,
   getLlmSectionIds,
+  keepCommittedText,
   pipeline,
   restoreKeptBlocks,
 } from "./pipeline"
@@ -574,8 +575,22 @@ async function sanitizeAndGate(opts: {
       )
       const fixed = sanitized.changedFiles?.find(
         (f) => f.path === opts.destPath
-      )
-      return matchTrailingNewline(fixed?.content ?? text, opts.file.content)
+      )?.content
+      const kept =
+        fixed !== undefined &&
+        opts.mode === "incremental" &&
+        opts.baseline !== undefined &&
+        opts.baselineEnglish !== undefined
+          ? keepCommittedText(
+              opts.file.type,
+              text,
+              fixed,
+              opts.baseline,
+              opts.baselineEnglish,
+              opts.file.content
+            )
+          : (fixed ?? text)
+      return matchTrailingNewline(kept, opts.file.content)
     },
     gate: (output) =>
       runGates({
@@ -793,7 +808,12 @@ async function runIncremental(
     )
   }
 
-  const llmSectionIds = getLlmSectionIds(englishA, englishB, file.type)
+  const llmSectionIds = getLlmSectionIds(
+    englishA,
+    englishB,
+    file.type,
+    localeContent
+  )
   log(`[${locale}] ${file.path}: ${llmSectionIds.length} section(s) need LLM`)
 
   let translator: LlmTranslator | undefined
