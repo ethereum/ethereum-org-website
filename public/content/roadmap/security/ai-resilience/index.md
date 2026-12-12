@@ -80,11 +80,9 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets, not commitments, and they may shift.
 
-- **January 2027:** a planned review of the timeline&#x2060;<sup>[[8]](#further-reading)</sup>
-- **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let wallets start offering quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
-- **First half of 2027 (target):** quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow&#x2060;<sup>[[8]](#further-reading)</sup>
+[Hegotá](/roadmap/hegota/) is planned to let accounts opt in to post-quantum signatures. The timing and approach for the first post-quantum consensus upgrade are still open. The broader layer-one target is not a deadline for wallet users.
 
-<LinkWithArrow href="https://pq.ethereum.org">Follow the latest on Ethereum's post-quantum and AI security work</LinkWithArrow>
+<LinkWithArrow href="https://pq.ethereum.org/plan/">See the current Mission PQAI plan</LinkWithArrow>
 
 ## Frequently asked questions {#faq}
 
