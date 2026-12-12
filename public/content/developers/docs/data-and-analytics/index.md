@@ -82,7 +82,7 @@ To get started, follow the [HyperIndex quickstart](https://docs.envio.dev/docs/H
 
 [GoldRush](https://goldrush.dev/) is blockchain data infrastructure that serves structured onchain data for Ethereum and over 100 chains through one API. Developers can read token and NFT balances, full transaction history with decoded event logs, historical portfolio value and token prices over REST, without running nodes or building indexers. An MCP server exposes the same data to AI agents.
 
-To get started, visit the [documentation](https://goldrush.dev/docs/overview/), read the [Ethereum chain page](https://goldrush.dev/docs/chains/ethereum/), or sign up for a [14-day free trial](https://goldrush.dev/platform/auth/register/).
+To get started, visit the [documentation](https://goldrush.dev/docs/overview/) or read the [Ethereum chain page](https://goldrush.dev/docs/chains/ethereum/).
 
 ## Further Reading {#further-reading}
 
