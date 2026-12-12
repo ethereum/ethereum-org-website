@@ -320,7 +320,13 @@ async function main() {
           return
         }
 
-        const sectionIds = getLlmSectionIds(englishA, file.content, file.type)
+        const localeContent = fs.readFileSync(localePath, "utf-8")
+        const sectionIds = getLlmSectionIds(
+          englishA,
+          file.content,
+          file.type,
+          localeContent
+        )
         if (sectionIds.length === 0) return
 
         const langEntry = i18nConfig.find(
@@ -341,7 +347,7 @@ async function main() {
             locale,
             languageName: langEntry?.name ?? locale,
             englishContent: file.content,
-            localeContent: fs.readFileSync(localePath, "utf-8"),
+            localeContent,
             sectionIds,
             glossaryTerms,
             englishAContent: englishA,

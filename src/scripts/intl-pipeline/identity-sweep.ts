@@ -87,6 +87,7 @@ async function main() {
     { matchTrailingNewline },
     { runSanitizer },
     { runGates },
+    { keepCommittedText },
   ] = await Promise.all([
     import("./lib/llm/content-normalizer"),
     import("./lib/llm/gemini"),
@@ -94,6 +95,7 @@ async function main() {
     import("./lib/workflows/utils"),
     import("./intl-sanitizer"),
     import("./lib/gates"),
+    import("./pipeline"),
   ])
 
   const args = process.argv.slice(2)
@@ -102,11 +104,15 @@ async function main() {
   const matches = (p: string) =>
     !filters.length || filters.some((f) => p.includes(f))
 
+  // The sanitizer pass of main.ts, without its abbreviation strip; with a
+  // `baseline` (the locale file being replaced) it keeps committed text as main.ts does
   const sanitize = async (
     dest: string,
     rel: string,
     english: string,
-    output: string
+    output: string,
+    baseline?: string,
+    baselineEnglish?: string
   ) => {
     const sanitized = await quiet(() =>
       runSanitizer(
@@ -115,8 +121,21 @@ async function main() {
         new Map([[rel, english]])
       )
     )
-    const fixed = sanitized?.changedFiles?.find((f) => f.path === dest)
-    return matchTrailingNewline(fixed ? fixed.content : output, english)
+    const fixed = sanitized?.changedFiles?.find((f) => f.path === dest)?.content
+    const kept =
+      fixed !== undefined &&
+      baseline !== undefined &&
+      baselineEnglish !== undefined
+        ? keepCommittedText(
+            rel.endsWith(".json") ? "json" : "markdown",
+            output,
+            fixed,
+            baseline,
+            baselineEnglish,
+            english
+          )
+        : (fixed ?? output)
+    return matchTrailingNewline(kept, english)
   }
 
   if (pairs) {
@@ -160,7 +179,7 @@ async function main() {
           images: string[]
         }
       >()
-      const ids = getLlmSectionIds(englishA, englishB, type)
+      const ids = getLlmSectionIds(englishA, englishB, type, localeA)
       for (const s of buildSectionList(
         extract(englishB),
         extract(localeA),
@@ -263,7 +282,14 @@ async function main() {
           continue
         }
 
-        const output = await sanitize(dest, rel, englishB, merged)
+        const output = await sanitize(
+          dest,
+          rel,
+          englishB,
+          merged,
+          localeA,
+          englishA
+        )
         const { failures } = await runGates({
           destPath: dest,
           fileType: type,
@@ -273,8 +299,12 @@ async function main() {
           baselineEnglish: englishA,
           mode: "incremental",
         })
-        // The echo returns English for re-sent frontmatter too
-        const real = failures.filter((f) => !f.includes("frontmatter-english"))
+        // The echo returns English for re-sent frontmatter and uncarried renamed keys
+        const real = failures.filter(
+          (f) =>
+            !f.includes("frontmatter-english") &&
+            !f.includes("json-renamed-english")
+        )
         if (!real.length) continue
         failed++
         console.log(`${dest}\n  ${real.join("\n  ")}`)
