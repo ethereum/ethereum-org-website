@@ -55,7 +55,7 @@
   "page-apps-security-read-advisory": "Read the security advisory",
   "page-apps-security-read-railgun": "Read RAILGUN’s response",
   "page-apps-security-read-privacy-pools": "Read the Privacy Pools team’s response",
-  "page-apps-security-tornado-cash": "If you have funds deposited in Tornado Cash, plan to withdraw them in the coming weeks. There’s no need to rush. Never share your deposit note. Watch out for fake withdrawal or recovery services.",
+  "page-apps-security-tornado-cash": "If you have funds deposited in Tornado Cash, plan to withdraw them in the coming weeks. There’s no need to rush: withdrawal is one transaction per deposit. Withdraw to a wallet you control, and for better privacy, use a fresh address for each withdrawal. Never share your deposit note. Watch out for fake withdrawal or recovery services.",
   "page-apps-security-railgun": "RAILGUN uses BN254, a cryptographic curve that should be treated as insecure. If you use RAILGUN, follow any guidance the project provides.",
   "page-apps-security-privacy-pools": "Privacy Pools by 0xbow uses BN254, a cryptographic curve that should be treated as insecure. Follow the Privacy Pools team’s guidance for the version you use.",
   "page-apps-security-kohaku": "Some Kohaku integrations use RAILGUN or Privacy Pools, which rely on BN254. If you use a private transfer feature powered by either project, follow that project’s guidance. This warning does not apply to ordinary wallet balances.",
