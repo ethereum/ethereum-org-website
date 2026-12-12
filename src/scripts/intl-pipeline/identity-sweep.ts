@@ -299,8 +299,12 @@ async function main() {
           baselineEnglish: englishA,
           mode: "incremental",
         })
-        // The echo returns English for re-sent frontmatter too
-        const real = failures.filter((f) => !f.includes("frontmatter-english"))
+        // The echo returns English for re-sent frontmatter and uncarried renamed keys
+        const real = failures.filter(
+          (f) =>
+            !f.includes("frontmatter-english") &&
+            !f.includes("json-renamed-english")
+        )
         if (!real.length) continue
         failed++
         console.log(`${dest}\n  ${real.join("\n  ")}`)
