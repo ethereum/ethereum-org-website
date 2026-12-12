@@ -14,7 +14,7 @@ template: roadmap
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
+As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
 
 </AlertDescription>
 </AlertContent>
@@ -48,7 +48,7 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) sets out these steps:
+As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) sets out these steps:
 
 - **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
 - **January 2027**: A planned review of this timeline.

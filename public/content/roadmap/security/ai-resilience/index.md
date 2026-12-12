@@ -83,7 +83,6 @@ AI resilience shares its timeline with the [move to quantum-safe cryptography](/
 - **January 2027:** a planned review of the timeline&#x2060;<sup>[[8]](#further-reading)</sup>
 - **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let wallets start offering quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
 - **First half of 2027 (target):** quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow&#x2060;<sup>[[8]](#further-reading)</sup>
-- **End of 2027 (goal):** post-quantum security, [as the Ethereum Foundation set out on December 2, 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Follow the latest on Ethereum's post-quantum and AI security work</LinkWithArrow>
 
@@ -116,7 +115,7 @@ No. "Post-AI" is a goal, not a guarantee. The Ethlabs researchers behind the 202
 5. [EthLib: formally verified Ethereum primitives](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Verified zkEVM project](https://verified-zkevm.org/) - _Ethereum Foundation_
 7. [PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Foundation_
-8. [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) - _Ethereum Foundation_
+8. [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 
