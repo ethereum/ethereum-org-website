@@ -209,7 +209,7 @@ These libraries abstract away much of the complexity of interacting directly wit
 **GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains._**
 
 - [goldrush.dev](https://goldrush.dev/)
-- [Documentation](https://goldrush.dev/docs/)
+- [Documentation](https://goldrush.dev/docs/overview/)
 - [GitHub](https://github.com/covalenthq)
 - [Discord](https://discord.gg/8ZWgu2pWY4)
 

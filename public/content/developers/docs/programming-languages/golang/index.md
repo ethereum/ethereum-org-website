@@ -64,7 +64,7 @@ Need a more basic primer first? Check out [ethereum.org/learn](/learn/) or [ethe
 - [Multi Geth](https://github.com/multi-geth/multi-geth) - _Support for many species of Ethereum networks_
 - [Geth Light Client](https://github.com/zsfelfoldi/go-ethereum/wiki/Geth-Light-Client) - _Light Ethereum Subprotocol's Geth implementation_
 - [Ethereum Golang SDK](https://github.com/everFinance/goether) - _A simple Ethereum wallet implementation and utilities in Golang_
-- [GoldRush Go SDK](https://github.com/covalenthq/covalent-api-sdk-go) - _Go SDK for the GoldRush blockchain data API, covering Ethereum and 100+ chains_
+- [GoldRush (Covalent) Go SDK](https://github.com/covalenthq/covalent-api-sdk-go) - _Go SDK for the GoldRush blockchain data API, covering Ethereum and 100+ chains_
 
 Looking for more resources? Check out [ethereum.org/developers](/developers/)
 

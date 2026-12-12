@@ -124,10 +124,10 @@ Before diving into frameworks, we recommend you first read through our introduct
 
 - [GitHub](https://github.com/catapulta-sh)
 
-**GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains. Balances, transactions, decoded event logs and token prices over REST, real-time streams over WebSocket, and an MCP server for AI agents._**
+**GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains. Balances, transactions, decoded event logs and token prices over REST, and an MCP server for AI agents._**
 
 - [Website](https://goldrush.dev/)
-- [Documentation](https://goldrush.dev/docs/chains/ethereum)
+- [Documentation](https://goldrush.dev/docs/chains/ethereum/)
 - [GitHub](https://github.com/covalenthq)
 - [Discord](https://discord.gg/8ZWgu2pWY4)
 
