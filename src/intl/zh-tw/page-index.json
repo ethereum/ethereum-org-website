@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "探索企業資源",
   "page-index-simulator-cta": "嘗試更多指南",
   "page-index-latest-updates-title": "以太坊最新更新",
-  "page-index-latest-updates-cta": "查看更多"
+  "page-index-latest-updates-cta": "查看更多",
+  "page-index-futureproof-title": "讓以太坊為量子運算與 AI 做好準備",
+  "page-index-futureproof-description": "以太坊目前不受量子電腦與 AI 的威脅。它為這一刻已經準備了數年，而這項工作現在正在加速進行。研究人員、開發者與客戶端團隊正在升級網路的密碼學，讓以太坊在不妥協其核心價值的情況下保持安全。",
+  "page-index-futureproof-today-label": "目前",
+  "page-index-futureproof-today-value": "安全",
+  "page-index-futureproof-today-description": "目前已知的量子電腦都無法破解以太坊的簽章。",
+  "page-index-futureproof-target-label": "目標",
+  "page-index-futureproof-target-value": "2027 年上半年",
+  "page-index-futureproof-target-description": "一個充滿野心但可以實現的目標。",
+  "page-index-futureproof-track-record-label": "過往實績",
+  "page-index-futureproof-track-record-value": "零停機時間",
+  "page-index-futureproof-track-record-description": "合併在以太坊運行中更換了它的引擎。這一次，我們將為它更換安全鎖。",
+  "page-index-futureproof-cta-primary": "探索 PQAI 任務",
+  "page-index-futureproof-cta-security": "保持安全",
+  "page-index-futureproof-pill": "以太坊正在為量子運算與 AI 做好準備。<strong>查看計畫</strong>"
 }

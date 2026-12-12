@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "ఎంటర్‌ప్రైజ్‌ను అన్వేషించండి",
   "page-index-simulator-cta": "మరిన్ని గైడ్‌లను ప్రయత్నించండి",
   "page-index-latest-updates-title": "తాజా ఎథీరియం అప్‌డేట్‌లు",
-  "page-index-latest-updates-cta": "మరిన్ని చూడండి"
+  "page-index-latest-updates-cta": "మరిన్ని చూడండి",
+  "page-index-futureproof-title": "క్వాంటం కంప్యూటింగ్ మరియు AI కోసం ఎథీరియంను సిద్ధం చేయడం",
+  "page-index-futureproof-description": "ఈరోజు క్వాంటం కంప్యూటర్లు మరియు AI నుండి ఎథీరియం సురక్షితంగా ఉంది. ఇది సంవత్సరాలుగా ఈ క్షణం కోసం సిద్ధమవుతోంది, మరియు ఆ పని ఇప్పుడు వేగవంతం అవుతోంది. పరిశోధకులు, డెవలపర్లు మరియు క్లయింట్ బృందాలు నెట్‌వర్క్ యొక్క గూఢలిపి శాస్త్రాన్ని అప్‌గ్రేడ్ చేస్తున్నారు, కాబట్టి ఎథీరియం దాని ప్రధాన విలువలలో రాజీ పడకుండా సురక్షితంగా ఉంటుంది.",
+  "page-index-futureproof-today-label": "ఈరోజు",
+  "page-index-futureproof-today-value": "సురక్షితం",
+  "page-index-futureproof-today-description": "ఈరోజు తెలిసిన ఏ క్వాంటం కంప్యూటర్ కూడా ఎథీరియం సంతకాలను ఛేదించలేదు.",
+  "page-index-futureproof-target-label": "లక్ష్యం",
+  "page-index-futureproof-target-value": "2027 మొదటి సగం",
+  "page-index-futureproof-target-description": "ఒక ప్రతిష్టాత్మకమైన లక్ష్యం, మరియు సాధించగలిగేది.",
+  "page-index-futureproof-track-record-label": "ఇంతకు ముందు చేయబడింది",
+  "page-index-futureproof-track-record-value": "జీరో డౌన్‌టైమ్",
+  "page-index-futureproof-track-record-description": "ది మెర్జ్ ఎథీరియం యొక్క ఇంజిన్‌ను మధ్యలోనే మార్చేసింది. ఈసారి, మేము లాక్‌లను మారుస్తాము.",
+  "page-index-futureproof-cta-primary": "Mission PQAIని అన్వేషించండి",
+  "page-index-futureproof-cta-security": "సురక్షితంగా ఉండండి",
+  "page-index-futureproof-pill": "ఎథీరియం క్వాంటం కంప్యూటింగ్ మరియు AI కోసం సిద్ధమవుతోంది. <strong>ప్లాన్‌ను చూడండి</strong>"
 }

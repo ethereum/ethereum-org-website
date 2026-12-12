@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Дослідити рішення для підприємств",
   "page-index-simulator-cta": "Спробувати більше посібників",
   "page-index-latest-updates-title": "Останні оновлення Етеріуму",
-  "page-index-latest-updates-cta": "Переглянути більше"
+  "page-index-latest-updates-cta": "Переглянути більше",
+  "page-index-futureproof-title": "Підготовка Етеріуму до квантових обчислень та ШІ",
+  "page-index-futureproof-description": "Сьогодні Етеріум захищений від квантових комп'ютерів та ШІ. Він готувався до цього моменту роками, і зараз ця робота прискорюється. Дослідники, розробники та команди клієнтів оновлюють криптографію мережі, щоб Етеріум залишався безпечним без шкоди для своїх основних цінностей.",
+  "page-index-futureproof-today-label": "Сьогодні",
+  "page-index-futureproof-today-value": "У безпеці",
+  "page-index-futureproof-today-description": "Жоден відомий на сьогодні квантовий комп'ютер не може зламати підписи Етеріуму.",
+  "page-index-futureproof-target-label": "Ціль",
+  "page-index-futureproof-target-value": "Перша половина 2027",
+  "page-index-futureproof-target-description": "Амбітна, але досяжна ціль.",
+  "page-index-futureproof-track-record-label": "Вже робили раніше",
+  "page-index-futureproof-track-record-value": "Без простоїв",
+  "page-index-futureproof-track-record-description": "Злиття змінило рушій Етеріуму на льоту. Цього разу ми змінимо замки.",
+  "page-index-futureproof-cta-primary": "Дослідити місію PQAI",
+  "page-index-futureproof-cta-security": "Залишайтеся в безпеці",
+  "page-index-futureproof-pill": "Етеріум готується до квантових обчислень та ШІ. <strong>Переглянути план</strong>"
 }

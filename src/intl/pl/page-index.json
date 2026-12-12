@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Odkryj rozwiązania dla przedsiębiorstw",
   "page-index-simulator-cta": "Wypróbuj więcej przewodników",
   "page-index-latest-updates-title": "Najnowsze aktualizacje Ethereum",
-  "page-index-latest-updates-cta": "Zobacz więcej"
+  "page-index-latest-updates-cta": "Zobacz więcej",
+  "page-index-futureproof-title": "Przygotowanie Ethereum na komputery kwantowe i sztuczną inteligencję",
+  "page-index-futureproof-description": "Obecnie Ethereum jest bezpieczne przed komputerami kwantowymi i sztuczną inteligencją. Przygotowywało się do tego momentu od lat, a prace te teraz przyspieszają. Badacze, programiści i zespoły klientów aktualizują kryptografię sieci, aby Ethereum pozostało bezpieczne bez kompromisów w zakresie swoich podstawowych wartości.",
+  "page-index-futureproof-today-label": "Dzisiaj",
+  "page-index-futureproof-today-value": "Bezpieczne",
+  "page-index-futureproof-today-description": "Żaden znany dziś komputer kwantowy nie jest w stanie złamać podpisów Ethereum.",
+  "page-index-futureproof-target-label": "Cel",
+  "page-index-futureproof-target-value": "Pierwsza połowa 2027 r.",
+  "page-index-futureproof-target-description": "Ambitny, ale osiągalny cel.",
+  "page-index-futureproof-track-record-label": "Już to robiliśmy",
+  "page-index-futureproof-track-record-value": "Brak przestojów",
+  "page-index-futureproof-track-record-description": "The Merge zmienił silnik Ethereum w trakcie lotu. Tym razem wymienimy zamki.",
+  "page-index-futureproof-cta-primary": "Odkryj misję PQAI",
+  "page-index-futureproof-cta-security": "Zachowaj bezpieczeństwo",
+  "page-index-futureproof-pill": "Ethereum przygotowuje się na komputery kwantowe i sztuczną inteligencję. <strong>Zobacz plan</strong>"
 }
