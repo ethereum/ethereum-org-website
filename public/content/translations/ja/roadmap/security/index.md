@@ -61,7 +61,7 @@ FOCILはグラムステルダムの後に計画されているアップグレー
 
 [フレーム・トランザクション (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141)は、[Hegotáへの導入が予定されています](https://eips.ethereum.org/EIPS/eip-8081)。これにより、アカウントはネイティブな[アカウント抽象化](/roadmap/account-abstraction/)を通じてトランザクションの検証方法を選択できるようになり、ウォレットが量子耐性署名を採用する道が開かれます。これはネットワーク全体での移行ではなく、一つのステップです。
 
-2026年12月の時点で、[イーサリアムのポスト量子ロードマップにおける目標](https://pq.ethereum.org/plan/)は、2027年上半期にメインネットで耐量子トランザクションを実現し、バリデーター側もそれに続く準備を整えることです。これは目標であり、確定したアップグレード日ではありません。
+2026年12月現在、[イーサリアムのポスト量子ロードマップの目標](https://pq.ethereum.org/plan/)は、2027年上半期にメインネットで量子耐性トランザクションを実現し、それに続いてバリデータ側も準備を整えることです。これは目標であり、確定したアップグレード日ではありません。
 
 <ExpandableCard title="現在、量子コンピューターに私のETHを盗まれることはありますか？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
