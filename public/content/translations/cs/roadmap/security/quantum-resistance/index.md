@@ -48,7 +48,7 @@ Sítě [vrstvy 2](/layer-2/) publikují data na Ethereum, aby je mohl kdokoli zk
 
 Změny budou přicházet krok za krokem prostřednictvím několika upgradů sítě. Plánované upgrady se mohou před svým spuštěním ještě změnit.
 
-K prosinci 2026 stanovuje [postkvantový plán Etherea](https://pq.ethereum.org/plan/) tyto kroky:
+K prosinci 2026 stanovuje [postkvantový plán vývoje Etherea](https://pq.ethereum.org/plan/) tyto kroky:
 
 - **Nyní**: Výzkumníci a několik nezávislých týmů budují a testují nové metody na testovacích sítích.
 - **První čtvrtletí 2027 (plánováno)**: První krok, který umožní peněženkám přijmout nové typy podpisů, je naplánován pro [upgrade sítě Hegotá](/roadmap/hegota/).

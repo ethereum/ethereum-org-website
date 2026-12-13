@@ -48,7 +48,7 @@ Les réseaux de [couche 2](/layer-2/) publient des données sur Ethereum afin qu
 
 Les changements arriveront étape par étape, à travers plusieurs mises à niveau du réseau. Les mises à niveau prévues peuvent encore changer avant leur mise en ligne.
 
-En date de décembre 2026, [la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit les étapes suivantes :
+En date de décembre 2026, [la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit ces étapes :
 
 - **Maintenant** : Des chercheurs et plusieurs équipes indépendantes construisent et testent les nouvelles méthodes sur des réseaux de test.
 - **Premier trimestre 2027 (prévu)** : La première étape, permettant aux portefeuilles d'adopter de nouveaux types de signatures, est programmée pour la [mise à niveau du réseau Hegotá](/roadmap/hegota/).

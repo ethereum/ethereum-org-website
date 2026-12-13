@@ -48,7 +48,7 @@ Sieci [warstwy 2](/layer-2/) publikują dane w Ethereum, aby każdy mógł je sp
 
 Zmiany będą wprowadzane krok po kroku, poprzez kilka aktualizacji sieci. Planowane aktualizacje mogą jeszcze ulec zmianie przed ich wdrożeniem.
 
-Według stanu na grudzień 2026 r. [postkwantowa mapa drogowa Ethereum](https://pq.ethereum.org/plan/) określa następujące kroki:
+Według stanu na grudzień 2026 r., [mapa drogowa Ethereum po epoce kwantowej](https://pq.ethereum.org/plan/) określa następujące kroki:
 
 - **Teraz**: Badacze i kilka niezależnych zespołów budują i testują nowe metody w sieciach testowych.
 - **Pierwszy kwartał 2027 r. (planowany)**: Pierwszy krok, pozwalający portfelom na przyjęcie nowych typów podpisów, jest zaplanowany w ramach [aktualizacji sieci Hegotá](/roadmap/hegota/).
