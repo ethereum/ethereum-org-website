@@ -61,7 +61,7 @@ Yayasan Ethereum membentuk **tim Keamanan Pasca-Kuantum** khusus pada Januari 20
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [dijadwalkan untuk disertakan dalam Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ini akan memungkinkan akun memilih cara memverifikasi transaksi melalui [abstraksi akun](/roadmap/account-abstraction/) bawaan, memberikan dompet jalur untuk mengadopsi tanda tangan yang aman dari kuantum. Itu adalah satu langkah, bukan migrasi di seluruh jaringan.
 
-Per Desember 2026, [target dalam peta jalan pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator yang siap menyusul. Ini adalah sebuah target, bukan tanggal peningkatan yang telah dikonfirmasi.
+Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/plan/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet, dengan sisi validator siap menyusul. Ini adalah target, bukan tanggal peningkatan yang dikonfirmasi.
 
 <ExpandableCard title="Bisakah komputer kuantum mencuri ETH saya saat ini?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

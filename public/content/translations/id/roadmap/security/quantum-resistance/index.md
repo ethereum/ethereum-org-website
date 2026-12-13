@@ -48,7 +48,7 @@ Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa p
 
 Perubahan akan tiba selangkah demi selangkah, melalui beberapa peningkatan jaringan. Peningkatan yang direncanakan masih dapat berubah sebelum ditayangkan.
 
-Per Desember 2026, [peta jalan pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan langkah-langkah berikut:
+Hingga Desember 2026, [peta jalan pascakuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan langkah-langkah ini:
 
 - **Sekarang**: Para peneliti dan beberapa tim independen sedang membangun dan menguji metode baru di jaringan pengujian.
 - **Kuartal pertama 2027 (direncanakan)**: Langkah pertama, yang memungkinkan dompet mengadopsi jenis tanda tangan baru, dijadwalkan untuk [peningkatan jaringan Hegotá](/roadmap/hegota/).

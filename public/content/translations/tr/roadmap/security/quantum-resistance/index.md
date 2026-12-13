@@ -48,7 +48,7 @@ Doğrulayıcılar kuantum dirençli imzalara geçecek. Bunlar bugünkünden çok
 
 Değişiklikler, çeşitli ağ yükseltmeleri aracılığıyla adım adım gelecek. Planlanan yükseltmeler yayına girmeden önce hala değişebilir.
 
-Aralık 2026 itibarıyla, [Ethereum'un post-kuantum yol haritası](https://pq.ethereum.org/plan/) şu adımları belirlemektedir:
+Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritası](https://pq.ethereum.org/plan/) şu adımları belirlemektedir:
 
 - **Şimdi**: Araştırmacılar ve birkaç bağımsız ekip, test ağlarında yeni yöntemleri geliştiriyor ve test ediyor.
 - **2027'nin ilk çeyreği (planlanan)**: Cüzdanların yeni imza türlerini benimsemesine izin veren ilk adım, [Hegotá ağ yükseltmesi](/roadmap/hegota/) için planlanıyor.
