@@ -61,7 +61,7 @@ La Fondation Ethereum a formé une **équipe de sécurité post-quantique** déd
 
 [Les transactions Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sont [prévues pour être incluses dans Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elles permettraient aux comptes de choisir comment vérifier les transactions grâce à l'[abstraction de compte](/roadmap/account-abstraction/) native, offrant aux portefeuilles un moyen d'adopter des signatures post-quantiques. Il s'agit d'une étape, et non d'une migration à l'échelle du réseau.
 
-En date de décembre 2026, l'[objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) est le premier semestre 2027 pour les transactions résistantes aux ordinateurs quantiques sur le Réseau principal, la partie validateur étant prête à suivre. Il s'agit d'un objectif, et non d'une date de mise à jour confirmée.
+En date de décembre 2026, l'[objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) est le premier semestre 2027 pour des transactions résistantes aux ordinateurs quantiques sur le Réseau principal, le côté validateur étant prêt à suivre. Il s'agit d'un objectif, et non d'une date de mise à jour confirmée.
 
 <ExpandableCard title="Les ordinateurs quantiques peuvent-ils voler mes ETH aujourd'hui ?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

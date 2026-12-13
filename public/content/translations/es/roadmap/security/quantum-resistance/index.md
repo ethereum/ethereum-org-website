@@ -48,7 +48,7 @@ Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera 
 
 Los cambios llegarán paso a paso, a través de varias actualizaciones de la red. Las actualizaciones planificadas aún pueden cambiar antes de que se implementen.
 
-A fecha de diciembre de 2026, [la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
+A partir de diciembre de 2026, [la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
 
 - **Ahora**: Investigadores y varios equipos independientes están construyendo y probando los nuevos métodos en redes de prueba.
 - **Primer trimestre de 2027 (planificado)**: El primer paso, permitir que las billeteras adopten nuevos tipos de firmas, está programado para la [actualización de la red Hegotá](/roadmap/hegota/).

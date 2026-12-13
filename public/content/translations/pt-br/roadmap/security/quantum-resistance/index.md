@@ -48,7 +48,7 @@ As redes de [camada 2](/layer-2/) publicam dados no Ethereum para que qualquer p
 
 As mudanças chegarão passo a passo, por meio de várias atualizações de rede. As atualizações planejadas ainda podem mudar antes de entrarem no ar.
 
-Em dezembro de 2026, o [roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) define estas etapas:
+A partir de dezembro de 2026, o [roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) estabelece estas etapas:
 
 - **Agora**: Pesquisadores e várias equipes independentes estão construindo e testando os novos métodos em redes de teste.
 - **Primeiro trimestre de 2027 (planejado)**: O primeiro passo, permitindo que as carteiras adotem novos tipos de assinatura, está programado para a [atualização de rede Hegotá](/roadmap/hegota/).

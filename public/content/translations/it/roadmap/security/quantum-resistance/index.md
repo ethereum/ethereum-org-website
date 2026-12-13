@@ -48,7 +48,7 @@ Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque po
 
 I cambiamenti arriveranno passo dopo passo, attraverso diversi aggiornamenti della rete. Gli aggiornamenti pianificati possono ancora cambiare prima di essere attivati.
 
-A dicembre 2026, la [roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
+A partire da dicembre 2026, la [roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
 
 - **Ora**: I ricercatori e diversi team indipendenti stanno costruendo e testando i nuovi metodi sulle reti di prova.
 - **Primo trimestre del 2027 (pianificato)**: Il primo passo, che consente ai portafogli di adottare nuovi tipi di firma, è programmato per l'[aggiornamento della rete Hegotá](/roadmap/hegota/).
