@@ -10,8 +10,10 @@ on:
   # the same slot Algolia crawled on.
   schedule:
     - cron: "0 22 * * 5"
-  # Also dispatched with `locales: en` after each production deploy goes live, by
-  # netlify/plugins/search-reindex, so English search and Ask AI don't wait a week.
+  # English only, after each production deploy goes live, so English search and Ask AI
+  # don't wait a week. A push to master is what Netlify deploys to production.
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       locales:
@@ -22,15 +24,38 @@ jobs:
   locales:
     name: Resolve locales
     runs-on: ubuntu-latest
+    timeout-minutes: 130
+    # A newer push to master supersedes one still waiting for its deploy: the site will
+    # only ever show the newer commit. Other triggers get a group of their own.
+    concurrency:
+      group: typesense-deploy-${{ github.event_name == 'push' && 'push' || github.run_id }}
+      cancel-in-progress: true
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+
+      # Crawling before the deploy is live would index the old pages. The homepage's Sentry
+      # baggage names the deployed commit, as served to the scraper (Netlify drops its
+      # CDN cache on publish). Up to 90 min: a production build can queue behind previews.
+      - name: Wait for the production deploy
+        if: github.event_name == 'push'
+        run: |
+          for _ in $(seq 90); do
+            LIVE=$(curl -sS -m 20 https://ethereum.org/ \
+              | grep -o 'sentry-release=[0-9a-f]\{40\}' | head -1 | cut -d= -f2 || true)
+            [ "$LIVE" = "$GITHUB_SHA" ] && { echo "deploy of $GITHUB_SHA is live"; exit 0; }
+            echo "live: ${LIVE:-unknown}; waiting for $GITHUB_SHA"
+            sleep 60
+          done
+          echo "::error::ethereum.org never served $GITHUB_SHA within 90 minutes (deploy failed, still building, or the sentry-release tag moved)"
+          exit 1
+
       # i18n.config.json is the single source of truth for supported locales, so adding
       # one there is the only change needed to index it.
       - id: list
         env:
-          LOCALES: ${{ inputs.locales }}
+          LOCALES: ${{ github.event_name == 'push' && 'en' || inputs.locales }}
         run: |
           ALL=$(jq -c '[.[].code]' i18n.config.json)
           if [ -z "$LOCALES" ]; then
