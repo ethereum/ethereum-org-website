@@ -14,7 +14,7 @@ template: roadmap
 
 Žádný veřejně předvedený kvantový počítač nedokáže prolomit kryptografii Etherea. Výkonnější stroje by ji však jednoho dne mohly částečně prolomit, a proto se Ethereum připravuje s velkým předstihem.
 
-K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/roadmap/) první polovina roku 2027 pro transakce odolné vůči kvantovým počítačům na Mainnetu. Jde o cíl, nikoli o pevně stanovené datum. Peněženky, aplikace a uživatelé přejdou na nové metody až poté.
+K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro transakce odolné vůči kvantovým počítačům na Mainnetu. Jde o cíl, nikoli o pevně stanovené datum. Peněženky, aplikace a uživatelé přejdou na nové metody až poté.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Sítě [vrstvy 2](/layer-2/) publikují data na Ethereum, aby je mohl kdokoli zk
 
 Změny budou přicházet krok za krokem prostřednictvím několika upgradů sítě. Plánované upgrady se mohou před svým spuštěním ještě změnit.
 
-K prosinci 2026 stanovuje [postkvantový plán vývoje Etherea](https://pq.ethereum.org/roadmap/) tyto kroky:
+K prosinci 2026 stanovuje [postkvantový plán Etherea](https://pq.ethereum.org/plan/) tyto kroky:
 
 - **Nyní**: Výzkumníci a několik nezávislých týmů budují a testují nové metody na testovacích sítích.
-- **Leden 2027**: Plánovaná revize tohoto harmonogramu.
 - **První čtvrtletí 2027 (plánováno)**: První krok, který umožní peněženkám přijmout nové typy podpisů, je naplánován pro [upgrade sítě Hegotá](/roadmap/hegota/).
 - **První polovina 2027 (cíl)**: Transakce odolné vůči kvantovým počítačům na Mainnetu, přičemž upgrade pro validátory bude připraven následovat.
 - **Poté**: Peněženky, aplikace a uživatelé přejdou na nové metody. To zabere čas a neexistuje žádné pevně stanovené datum.
