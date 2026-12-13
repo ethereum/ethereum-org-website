@@ -14,7 +14,7 @@ template: roadmap
 
 Chưa có máy tính lượng tử nào được công bố công khai có thể phá vỡ mật mã học của Ethereum. Những cỗ máy mạnh mẽ hơn một ngày nào đó có thể phá vỡ một phần trong số đó, vì vậy Ethereum đang chuẩn bị từ rất sớm.
 
-Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/roadmap/) là nửa đầu năm 2027 cho các giao dịch kháng lượng tử trên Mạng chính. Đây là một mục tiêu, không phải là một ngày cố định. Các ví, ứng dụng và người dùng sẽ chuyển sang các phương thức mới sau đó.
+Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) là nửa đầu năm 2027 cho các giao dịch kháng lượng tử trên Mạng chính. Đây là một mục tiêu, không phải là một ngày cố định. Các ví, ứng dụng và người dùng sẽ chuyển sang các phương thức mới sau đó.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Các mạng lưới [lớp 2](/layer-2/) công bố dữ liệu lên Ethereum đ
 
 Những thay đổi sẽ đến từng bước, thông qua một số bản nâng cấp mạng lưới. Các bản nâng cấp theo kế hoạch vẫn có thể thay đổi trước khi chúng chính thức hoạt động.
 
-Tính đến tháng 12 năm 2026, [lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/roadmap/) đặt ra các bước sau:
+Tính đến tháng 12 năm 2026, [lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) đặt ra các bước sau:
 
 - **Hiện tại**: Các nhà nghiên cứu và một số nhóm độc lập đang xây dựng và thử nghiệm các phương thức mới trên các mạng lưới thử nghiệm.
-- **Tháng 1 năm 2027**: Một đợt đánh giá theo kế hoạch về dòng thời gian này.
 - **Quý đầu tiên của năm 2027 (dự kiến)**: Bước đầu tiên, cho phép các ví áp dụng các loại chữ ký mới, được lên lịch cho [bản nâng cấp mạng lưới Hegotá](/roadmap/hegota/).
 - **Nửa đầu năm 2027 (mục tiêu)**: Các giao dịch kháng lượng tử trên Mạng chính, với bản nâng cấp cho các trình xác thực sẵn sàng theo sau.
 - **Sau đó**: Các ví, ứng dụng và người dùng chuyển sang các phương thức mới. Điều này sẽ mất thời gian và không có ngày cố định.
