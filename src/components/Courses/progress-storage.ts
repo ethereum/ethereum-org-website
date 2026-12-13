@@ -38,8 +38,12 @@ export const flagProgress = (hasProgress: boolean) =>
 
 /** Forgets the signed-in hints, when the session ends or turns out gone */
 export const clearAccountHint = () => {
-  window.localStorage.removeItem(COURSE_ACCOUNT_KEY)
-  window.localStorage.removeItem(COURSE_ACCOUNT_USER_KEY)
+  try {
+    window.localStorage.removeItem(COURSE_ACCOUNT_KEY)
+    window.localStorage.removeItem(COURSE_ACCOUNT_USER_KEY)
+  } catch {
+    // Storage blocked: there is no hint to forget
+  }
   document.documentElement.removeAttribute(HAS_ACCOUNT_ATTR)
 }
 
