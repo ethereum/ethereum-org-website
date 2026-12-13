@@ -264,6 +264,32 @@ export function englishFrontmatter(input: GateInput): string[] {
   }).map((key) => `frontmatter-english: ${key}`)
 }
 
+/** New JSON keys shipped in English though the locale translated them under a removed key (PR #20137). */
+export function renamedJsonEnglish(input: GateInput): string[] {
+  if (input.fileType !== "json" || input.mode !== "incremental") return []
+  if (input.baseline === undefined || input.baselineEnglish === undefined)
+    return []
+  const [en, out, base, baseEn] = [
+    input.english,
+    input.output,
+    input.baseline,
+    input.baselineEnglish,
+  ].map(flatStrings)
+  const removed = Object.keys(baseEn).filter((k) => !Object.hasOwn(en, k))
+  const sameEnglish = (k: string) =>
+    removed.filter((r) => baseEn[r] === en[k] && Object.hasOwn(base, r))
+  return Object.keys(en)
+    .filter(
+      (k) =>
+        !Object.hasOwn(baseEn, k) &&
+        out[k] === en[k] &&
+        sameEnglish(k).some((r) => base[r] !== en[k]) &&
+        // A locale that kept the English under one of them may rightly do so
+        !sameEnglish(k).some((r) => base[r] === en[k])
+    )
+    .map((k) => `json-renamed-english: ${k}`)
+}
+
 /** Structure errors that keep a locale file from being seeded as current. */
 export function seedErrors(
   fileType: "markdown" | "json",
@@ -311,6 +337,7 @@ export async function runGates(input: GateInput): Promise<GateResult> {
 
   for (const f of structuralRegressions(input)) failures.push(`structure ${f}`)
   for (const f of englishFrontmatter(input)) failures.push(`structure ${f}`)
+  for (const f of renamedJsonEnglish(input)) failures.push(`structure ${f}`)
 
   if (input.fileType === "markdown") {
     const err = await mdxCompileError(input.output)
@@ -325,7 +352,7 @@ export async function runGates(input: GateInput): Promise<GateResult> {
 
 /** JSON checks whose finding names one message and nothing outside it. */
 const PER_KEY_CHECKS =
-  "json-placeholder|json-plural-placeholder|json-plural-branch|json-icu-parse|json-tag|json-tag-unbalanced|placeholder-residue"
+  "json-placeholder|json-plural-placeholder|json-plural-branch|json-icu-parse|json-tag|json-tag-unbalanced|placeholder-residue|json-renamed-english"
 const PER_KEY_RE = new RegExp(`^structure (?:${PER_KEY_CHECKS}): ([^\\s:]+)`)
 
 /**
