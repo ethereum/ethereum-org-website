@@ -14,7 +14,7 @@ template: roadmap
 
 Aucun ordinateur quantique publiquement démontré ne peut casser la cryptographie d'Ethereum. Des machines plus puissantes pourraient un jour en casser une partie, c'est pourquoi Ethereum se prépare bien à l'avance.
 
-En date de décembre 2026, [l'objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/roadmap/) est le premier semestre 2027 pour des transactions résistantes aux ordinateurs quantiques sur le Réseau principal. Il s'agit d'un objectif, pas d'une date fixe. Les portefeuilles, les applications et les utilisateurs passeront aux nouvelles méthodes après cela.
+En date de décembre 2026, [l'objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) est le premier semestre 2027 pour des transactions résistantes aux ordinateurs quantiques sur le Réseau principal. Il s'agit d'un objectif, pas d'une date fixe. Les portefeuilles, les applications et les utilisateurs passeront aux nouvelles méthodes après cela.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Les réseaux de [couche 2](/layer-2/) publient des données sur Ethereum afin qu
 
 Les changements arriveront étape par étape, à travers plusieurs mises à niveau du réseau. Les mises à niveau prévues peuvent encore changer avant leur mise en ligne.
 
-En date de décembre 2026, [la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/roadmap/) définit ces étapes :
+En date de décembre 2026, [la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit les étapes suivantes :
 
 - **Maintenant** : Des chercheurs et plusieurs équipes indépendantes construisent et testent les nouvelles méthodes sur des réseaux de test.
-- **Janvier 2027** : Une révision prévue de ce calendrier.
 - **Premier trimestre 2027 (prévu)** : La première étape, permettant aux portefeuilles d'adopter de nouveaux types de signatures, est programmée pour la [mise à niveau du réseau Hegotá](/roadmap/hegota/).
 - **Premier semestre 2027 (objectif)** : Transactions résistantes aux ordinateurs quantiques sur le Réseau principal, avec la mise à niveau pour les validateurs prête à suivre.
 - **Après cela** : Les portefeuilles, les applications et les utilisateurs passent aux nouvelles méthodes. Cela prendra du temps, et il n'y a pas de date fixe.
