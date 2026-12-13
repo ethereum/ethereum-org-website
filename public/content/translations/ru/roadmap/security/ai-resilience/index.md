@@ -80,10 +80,8 @@ summaryPoints:
 
 Устойчивость к ИИ имеет общие сроки с [переходом к квантово-безопасной криптографии](/roadmap/security/quantum-resistance/#timeline). Это цели, а не обязательства, и они могут измениться.
 
-- **Январь 2027 года:** запланированный пересмотр сроков&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Первый квартал 2027 года (запланировано):** Фонд Ethereum выступает за выпуск обновления Hegotá, которое позволит кошелькам начать предлагать квантово-безопасные подписи&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Первая половина 2027 года (цель):** квантово-устойчивые транзакции в Мейннете, за которыми последует обновление для валидаторов&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Конец 2027 года (цель):** постквантовая безопасность, [как Фонд Ethereum изложил 2 декабря 2026 года](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Следите за последними новостями о работе Эфириума в области постквантовой безопасности и безопасности ИИ</LinkWithArrow>
 
@@ -116,7 +114,7 @@ summaryPoints:
 5. [EthLib: формально верифицированные примитивы Эфириума](https://github.com/ethereum/EthLib) — _GitHub_
 6. [Проект верифицированной zkEVM](https://verified-zkevm.org/) — _Фонд Ethereum_
 7. [PQAI #2: Режим криптографической войны](https://blog.ethereum.org/2026/12/08/pqai-2) — _Фонд Ethereum_
-8. [Постквантовая дорожная карта Эфириума](https://pq.ethereum.org/roadmap/) — _Фонд Ethereum_
+8. [Постквантовая дорожная карта Эфириума](https://pq.ethereum.org/plan/) — _Фонд Ethereum_
 9. [Первоначальные мысли о pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) — _Майк Нойдер_
 10. [Взгляд Ethlabs на сроки постквантового перехода и перехода к пост-ИИ](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) — _Ethlabs_
 
