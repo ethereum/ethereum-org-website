@@ -85,7 +85,7 @@ This is still an open question. Some accounts have not been used for years. Thei
 
 <ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available.
+Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. That protection ends the first time the account sends a transaction, so it is not a reason to delay switching once the new methods arrive. All accounts should still switch to the new methods once they are available.
 
 </ExpandableCard>
 
