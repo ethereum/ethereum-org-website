@@ -6,25 +6,17 @@
 name: Typesense index
 
 on:
-  # Netlify's deploy-succeeded notification posts here, so we crawl content that is
-  # actually live rather than merely merged.
-  repository_dispatch:
-    types: [deploy-succeeded]
-  # Safety net: if a deploy notification is ever missed, the index still refreshes
-  # rather than quietly ageing. Friday evening, a few hours after the weekly release
-  # deploy -- the same slot Algolia crawled on.
+  # Every locale, weekly: Friday evening, a few hours after the weekly release deploy --
+  # the same slot Algolia crawled on.
   schedule:
     - cron: "0 22 * * 5"
+  # Also dispatched with `locales: en` after each production deploy goes live, by
+  # netlify/plugins/search-reindex, so English search and Ask AI don't wait a week.
   workflow_dispatch:
     inputs:
       locales:
         description: "Locales to index, comma- or space-separated. Blank = all."
         required: false
-
-concurrency:
-  # A full rebuild takes ~25 min per locale; overlapping runs would fight over aliases.
-  group: typesense-index
-  cancel-in-progress: false
 
 jobs:
   locales:
@@ -58,6 +50,12 @@ jobs:
     needs: locales
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Per locale: overlapping crawls of one locale would fight over its aliases. A newer
+    # queued job cancels a pending one, so a deploy can cancel a waiting weekly English
+    # job, but only in favour of a fresher English crawl; other locales are untouched.
+    concurrency:
+      group: typesense-index-${{ matrix.locale }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       # Polite to both ethereum.org and the shared Typesense instance.

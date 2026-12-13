@@ -8,7 +8,9 @@ TL;DR: site search runs on a self-hosted [Typesense](https://typesense.org/) ins
 
 Every locale is its own collection (`ethereumorg-en`, `ethereumorg-ja`, …) rather than one combined index. A combined crawl took roughly 16 hours; per-locale crawls run in parallel and finish in about 25 minutes each, and a failure in one locale can't hold up the other 24.
 
-Indexing runs from `.github/workflows/typesense-index.yml`: on a Netlify `deploy-succeeded` dispatch, and weekly on Friday evening as a safety net. It can also be run by hand from the Actions tab for one locale, a few, or all of them.
+Indexing runs from `.github/workflows/typesense-index.yml`: English after every production deploy, dispatched by the `netlify/plugins/search-reindex` build plugin once the deploy is live, and every locale weekly on Friday evening. A promoted crawl serves immediately; search and Ask AI query the alias, so no redeploy is needed. It can also be run by hand from the Actions tab for one locale, a few, or all of them.
+
+The plugin needs `SEARCH_REINDEX_TOKEN` in Netlify's environment: a fine-grained GitHub token for this repository with only the Actions read-and-write permission, owned by a bot account rather than a person. In Netlify, mark it as containing secret values and scope it to Builds in the Production context. Actions write can't be limited to one workflow, so the token can dispatch, cancel or re-run any workflow here; that's why it stays out of previews and functions. Without it, or once it expires or is revoked, every production deploy shows the plugin as failed while the deploy stays live, and Netlify sends no alert: a red search-reindex plugin on a green deploy means English search is back to weekly freshness until the token is replaced.
 
 ## What the crawler sees
 
