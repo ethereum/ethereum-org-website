@@ -20,16 +20,14 @@ on:
         description: "Locales to index, comma- or space-separated. Blank = all."
         required: false
 
+permissions:
+  contents: read
+
 jobs:
   locales:
     name: Resolve locales
     runs-on: ubuntu-latest
     timeout-minutes: 130
-    # A newer push to master supersedes one still waiting for its deploy: the site will
-    # only ever show the newer commit. Other triggers get a group of their own.
-    concurrency:
-      group: typesense-deploy-${{ github.event_name == 'push' && 'push' || github.run_id }}
-      cancel-in-progress: true
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
     steps:
@@ -41,23 +39,32 @@ jobs:
 
       # Crawling before the deploy is live would index the old pages. The homepage's Sentry
       # baggage names the deployed commit, as served to the scraper (Netlify drops its
-      # CDN cache on publish). Up to 90 min: a production build can queue behind previews.
+      # CDN cache on publish). 90 checks, up to 2h: a production build can queue behind
+      # previews. If master moves on first, this run stops and the newer push's run crawls.
       - name: Wait for the production deploy
+        id: wait
         if: github.event_name == 'push'
         run: |
           for _ in $(seq 90); do
             LIVE=$(curl -sS -m 20 https://ethereum.org/ \
               | grep -o 'sentry-release=[0-9a-f]\{40\}' | head -1 | cut -d= -f2 || true)
             [ "$LIVE" = "$GITHUB_SHA" ] && { echo "deploy of $GITHUB_SHA is live"; exit 0; }
+            HEAD=$(git ls-remote origin refs/heads/master | cut -f1 || true)
+            if [ -n "$HEAD" ] && [ "$HEAD" != "$GITHUB_SHA" ]; then
+              echo "::notice::master moved on to $HEAD before $GITHUB_SHA went live; that push's run crawls instead"
+              echo "superseded=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "live: ${LIVE:-unknown}; waiting for $GITHUB_SHA"
             sleep 60
           done
-          echo "::error::ethereum.org never served $GITHUB_SHA within 90 minutes (deploy failed, still building, or the sentry-release tag moved)"
+          echo "::error::ethereum.org never served $GITHUB_SHA after 90 checks (deploy failed, still building, or the sentry-release tag moved)"
           exit 1
 
       # i18n.config.json is the single source of truth for supported locales, so adding
       # one there is the only change needed to index it.
       - id: list
+        if: steps.wait.outputs.superseded != 'true'
         env:
           LOCALES: ${{ github.event_name == 'push' && 'en' || inputs.locales }}
         run: |
@@ -77,6 +84,7 @@ jobs:
   index:
     name: ${{ matrix.locale }}
     needs: locales
+    if: needs.locales.outputs.matrix != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Per locale: overlapping crawls of one locale would fight over its aliases. A newer
