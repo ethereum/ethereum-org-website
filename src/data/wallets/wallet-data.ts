@@ -59,7 +59,7 @@ import ZerionImage from "@/public/images/wallets/zerion.png"
 // copied from the "Wallet description" field of its listing issue.
 export const walletsData: Omit<WalletData, "open_source">[] = [
   {
-    last_updated: "2024-10-30",
+    last_updated: "2026-12-04",
     name: "Keystone",
     fees: [{ type: "device", usd: 149 }],
     image: KeystoneImage,
@@ -85,7 +85,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: true,
     license: "MIT",
-    repo_url: "https://github.com/KeystoneHQ",
+    repo_url: "https://github.com/KeystoneHQ/keystone3-firmware",
     non_custodial: true,
     security_audit: [
       "https://github.com/KeystoneHQ/Keystone-developer-hub/tree/main/audit-report",
@@ -112,7 +112,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2025-10-01",
+    last_updated: "2026-12-04",
     name: "Railway Wallet",
     fees: [{ type: "shield-unshield", percent: 0.25 }],
     image: RailwayImage,
@@ -208,7 +208,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Starknet"],
   },
   {
-    last_updated: "2024-02-23",
+    last_updated: "2026-12-04",
     name: "Coinbase Wallet",
     fees: [{ type: "swap", percent: 1 }],
     image: CoinbaseImage,
@@ -271,7 +271,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-05-05",
+    last_updated: "2026-12-04",
     name: "MetaMask",
     fees: [
       { type: "swap-bridge", percent: 0.875 },
@@ -340,7 +340,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: true,
     hardware: false,
     license: "_PROPRIETARY_SOURCE_AVAILABLE",
-    repo_url: "https://github.com/MetaMask",
+    repo_url: "https://github.com/MetaMask/metamask-extension",
     non_custodial: true,
     security_audit: [],
     scam_protection: false,
@@ -377,7 +377,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-11-21",
+    last_updated: "2026-12-04",
     name: "Safe",
     fees: [
       { type: "swap", percent: [0.05, 0.7] },
@@ -402,7 +402,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: false,
     license: "GPL-3.0",
-    repo_url: "https://github.com/5afe",
+    repo_url: "https://github.com/safe-global/safe-wallet-monorepo",
     non_custodial: true,
     security_audit: ["https://docs.safefoundation.org/security/audits"],
     scam_protection: false,
@@ -438,7 +438,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-01-31",
+    last_updated: "2026-12-04",
     name: "Coin Wallet",
     fees: [{ type: "swap", percent: 0 }],
     image: CoinWalletImage,
@@ -519,7 +519,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-12-05",
+    last_updated: "2026-12-04",
     name: "Ambire",
     fees: [{ type: "swap-bridge", percent: 0.5 }],
     image: AmbireImage,
@@ -576,7 +576,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-09-04",
+    last_updated: "2026-12-04",
     name: "imToken",
     fees: [
       {
@@ -650,7 +650,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-12-04",
+    last_updated: "2026-12-04",
     name: "io.finnet MPC wallet for Business",
     fees: [{ type: "free-tier-plans", usd: 399.99 }],
     image: IoFinnetImage,
@@ -699,7 +699,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet", "Arbitrum One", "OP Mainnet"],
   },
   {
-    last_updated: "2025-12-04",
+    last_updated: "2026-12-04",
     name: "1inch Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: OneInchWalletImage,
@@ -767,7 +767,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-02-25",
+    last_updated: "2026-12-04",
     name: "FoxWallet",
     fees: [{ type: "swap", percent: 0 }],
     image: FoxWalletImage,
@@ -804,7 +804,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: true,
     hardware: false,
     license: "_PROPRIETARY",
-    repo_url: "https://github.com/foxwallet",
+    repo_url: "https://github.com/foxwallet/foxwallet-extension",
     non_custodial: true,
     security_audit: ["https://www.certik.com/projects/fox-wallet"],
     scam_protection: true,
@@ -834,7 +834,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-01-13",
+    last_updated: "2026-12-04",
     name: "PillarX",
     fees: [{ type: "swap", percent: 1 }],
     image: PillarXImage,
@@ -888,7 +888,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-03-27",
+    last_updated: "2026-12-04",
     name: "MEW wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: MewImage,
@@ -940,7 +940,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-10-17",
+    last_updated: "2026-12-04",
     name: "Unstoppable wallet",
     fees: [{ type: "swap", percent: 0 }],
     image: UnstoppableWalletImage,
@@ -962,7 +962,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: false,
     license: "MIT",
-    repo_url: "https://github.com/horizontalsystems/",
+    repo_url: "https://github.com/horizontalsystems/unstoppable-wallet-android",
     non_custodial: true,
     security_audit: ["https://www.certik.com/projects/unstoppable.money"],
     scam_protection: true,
@@ -987,7 +987,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   },
 
   {
-    last_updated: "2022-06-24",
+    last_updated: "2026-12-04",
     name: "AlphaWallet",
     fees: [{ type: "swap", percent: 0 }],
     image: AlphaWalletImage,
@@ -1009,7 +1009,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: false,
     license: "MIT",
-    repo_url: "https://github.com/alphawallet",
+    repo_url: "https://github.com/AlphaWallet/alpha-wallet-android",
     non_custodial: true,
     security_audit: [""],
     scam_protection: false,
@@ -1088,7 +1088,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-07-13",
+    last_updated: "2026-12-04",
     name: "TokenPocket",
     fees: [
       { type: "swap", text: "undisclosed", qualifier: "tpt-holder-discounts" },
@@ -1169,7 +1169,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2023-09-21",
+    last_updated: "2026-12-04",
     name: "Rainbow",
     fees: [{ type: "swap", percent: 0.85 }],
     image: RainbowImage,
@@ -1237,7 +1237,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-06-16",
+    last_updated: "2026-12-04",
     name: "Trezor",
     fees: [
       { type: "device", usd: [59, 129] },
@@ -1265,7 +1265,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       default: "_PROPRIETARY_SOURCE_AVAILABLE",
       hardware: "GPL-3.0",
     },
-    repo_url: "https://github.com/trezor",
+    repo_url: "https://github.com/trezor/trezor-suite",
     non_custodial: true,
     security_audit: ["https://github.com/orgs/trezor/discussions"],
     scam_protection: false,
@@ -1314,7 +1314,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-11-21",
+    last_updated: "2026-12-04",
     name: "Ledger",
     fees: [
       { type: "device", usd: [79, 399] },
@@ -1353,7 +1353,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       default: "MIT",
       hardware: "_PROPRIETARY",
     },
-    repo_url: "https://github.com/LedgerHQ",
+    repo_url: "https://github.com/LedgerHQ/ledger-live",
     non_custodial: true,
     security_audit: [""],
     scam_protection: false,
@@ -1383,7 +1383,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-09-08",
+    last_updated: "2026-12-04",
     name: "Exodus",
     fees: [{ type: "swap", percent: 0.5, from: true }],
     image: ExodusImage,
@@ -1440,7 +1440,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-07-25",
+    last_updated: "2026-12-04",
     name: "Rabby Wallet",
     fees: [{ type: "swap", percent: 0.25 }],
     image: RabbyWalletImage,
@@ -1504,7 +1504,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-10-20",
+    last_updated: "2026-12-04",
     name: "Zerion Wallet",
     fees: [
       { type: "swap-bridge", percent: 0.67, qualifier: "lower-with-premium" },
@@ -1547,7 +1547,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       default: "_PROPRIETARY",
       browser: "GPL-3.0",
     },
-    repo_url: "https://github.com/zeriontech",
+    repo_url: "https://github.com/zeriontech/zerion-wallet-extension",
     non_custodial: true,
     security_audit: ["We've been audited by Cure53 and SecFault security"],
     scam_protection: true,
@@ -1583,7 +1583,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-11-21",
+    last_updated: "2026-12-04",
     name: "Enkrypt",
     fees: [{ type: "swap", text: "variable" }],
     image: EnkryptImage,
@@ -1636,7 +1636,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2022-11-01",
+    last_updated: "2026-12-04",
     name: "GridPlus Lattice1",
     fees: [{ type: "device", usd: 397 }],
     image: GridPlusImage,
@@ -1658,7 +1658,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: true,
     hardware: true,
     license: "_PROPRIETARY",
-    repo_url: "https://github.com/GridPlus",
+    repo_url: "https://github.com/GridPlus/lattice-manager",
     non_custodial: true,
     security_audit: ["none"],
     scam_protection: true,
@@ -1682,7 +1682,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet", "Arbitrum One", "OP Mainnet"],
   },
   {
-    last_updated: "2024-11-21",
+    last_updated: "2026-12-04",
     name: "Bitget Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: BitgetImage,
@@ -1753,7 +1753,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-10-30",
+    last_updated: "2026-12-04",
     name: "OneKey",
     fees: [{ type: "swap-bridge", percent: 0.85 }],
     image: OneKeyImage,
@@ -1797,7 +1797,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       default: "_PROPRIETARY_SOURCE_AVAILABLE",
       hardware: "GPL-3.0",
     },
-    repo_url: "https://github.com/onekeyhq",
+    repo_url: "https://github.com/OneKeyHQ/app-monorepo",
     non_custodial: true,
     security_audit: ["none"],
     scam_protection: true,
@@ -1829,7 +1829,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2024-04-18",
+    last_updated: "2026-12-04",
     name: "Taho",
     fees: [{ type: "swap", percent: 0.5 }],
     image: TahoImage,
@@ -1954,7 +1954,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet", "Base"],
   },
   {
-    last_updated: "2026-08-07",
+    last_updated: "2026-12-04",
     name: "Trust Wallet",
     fees: [{ type: "buy", text: "set-by-provider" }],
     image: TrustWalletImage,
@@ -2029,7 +2029,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-06-16",
+    last_updated: "2026-12-04",
     name: "ShapeShift",
     fees: [
       {
@@ -2069,7 +2069,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: true,
     hardware: false,
     license: "MIT",
-    repo_url: "https://github.com/shapeshift/",
+    repo_url: "https://github.com/shapeshift/web",
     non_custodial: true,
     security_audit: [
       "https://www.defisafety.com/app/pqrs/108",
@@ -2101,7 +2101,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-08-07",
+    last_updated: "2026-12-04",
     name: "Gem Wallet",
     fees: [
       { type: "swap", percent: 0 },
@@ -2158,7 +2158,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: false,
     license: "GPL-3.0",
-    repo_url: "https://github.com/gemwalletcom/",
+    repo_url: "https://github.com/gemwalletcom/wallet",
     non_custodial: true,
     security_audit: [
       "https://static.gemwallet.com/audits/Gem-Wallet-CertiK-Security-Audit-April-2026.pdf",
@@ -2240,7 +2240,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2025-05-16",
+    last_updated: "2026-12-04",
     name: "Cake Wallet",
     fees: [{ type: "swap", text: "variable" }],
     image: CakeWalletImage,
@@ -2310,7 +2310,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet"],
   },
   {
-    last_updated: "2025-05-16",
+    last_updated: "2026-12-04",
     name: "Clear Wallet",
     image: ClearWallet,
     twBackgroundColor: "bg-[#0500FF]",
@@ -2527,7 +2527,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Ethereum Mainnet", "Base"],
   },
   {
-    last_updated: "2025-09-13",
+    last_updated: "2026-12-04",
     name: "Edge Wallet",
     fees: [{ type: "swap", percent: [0.5, 2] }],
     image: EdgeImage,
@@ -2549,7 +2549,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: false,
     hardware: false,
     license: "BSD-3-Clause",
-    repo_url: "https://github.com/EdgeApp",
+    repo_url: "https://github.com/EdgeApp/edge-react-gui",
     non_custodial: true,
     security_audit: [],
     scam_protection: true,
@@ -2579,7 +2579,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2025-09-14",
+    last_updated: "2026-12-04",
     name: "NuFi",
     fees: [{ type: "swap", percent: 0.75 }],
     image: NuFiImage,
@@ -2678,7 +2678,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     supported_chains: ["Arbitrum One", "Base"],
   },
   {
-    last_updated: "2025-12-02",
+    last_updated: "2026-12-04",
     name: "Uniswap Wallet",
     fees: [{ type: "swap", percent: 0 }],
     image: UniswapWalletImage,
@@ -2743,7 +2743,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     ],
   },
   {
-    last_updated: "2026-05-05",
+    last_updated: "2026-12-04",
     name: "imKey Pro Hardware Wallet",
     fees: [
       { type: "device", usd: 110 },
@@ -2768,7 +2768,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     chromium: true,
     hardware: true,
     license: "_PROPRIETARY",
-    repo_url: "https://github.com/consenlabs/imkey-core",
+    repo_url: "https://github.com/consenlabs/token-core-monorepo",
     non_custodial: true,
     security_audit: [
       "https://drive.google.com/file/d/1P9NEfAQe_RMoou4XRm-8HHy6nuUKSyoD/view?usp=drive_link",
