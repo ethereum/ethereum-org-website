@@ -14,7 +14,7 @@ template: roadmap
 
 Halka açık olarak sergilenen hiçbir kuantum bilgisayar Ethereum'un kriptografisini kıramaz. Daha güçlü makineler bir gün bunun bir kısmını kırabilir, bu yüzden Ethereum çok önceden hazırlanıyor.
 
-Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef](https://pq.ethereum.org/roadmap/), Ana Ağ üzerindeki kuantum dirençli işlemler için 2027'nin ilk yarısıdır. Bu bir hedeftir, kesin bir tarih değildir. Cüzdanlar, uygulamalar ve kullanıcılar bundan sonra yeni yöntemlere geçecektir.
+Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef](https://pq.ethereum.org/plan/), Ana Ağ üzerindeki kuantum dirençli işlemler için 2027'nin ilk yarısıdır. Bu bir hedeftir, kesin bir tarih değildir. Cüzdanlar, uygulamalar ve kullanıcılar bundan sonra yeni yöntemlere geçecektir.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Doğrulayıcılar kuantum dirençli imzalara geçecek. Bunlar bugünkünden çok
 
 Değişiklikler, çeşitli ağ yükseltmeleri aracılığıyla adım adım gelecek. Planlanan yükseltmeler yayına girmeden önce hala değişebilir.
 
-Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritası](https://pq.ethereum.org/roadmap/) şu adımları belirlemektedir:
+Aralık 2026 itibarıyla, [Ethereum'un post-kuantum yol haritası](https://pq.ethereum.org/plan/) şu adımları belirlemektedir:
 
 - **Şimdi**: Araştırmacılar ve birkaç bağımsız ekip, test ağlarında yeni yöntemleri geliştiriyor ve test ediyor.
-- **Ocak 2027**: Bu zaman çizelgesinin planlanan bir incelemesi.
 - **2027'nin ilk çeyreği (planlanan)**: Cüzdanların yeni imza türlerini benimsemesine izin veren ilk adım, [Hegotá ağ yükseltmesi](/roadmap/hegota/) için planlanıyor.
 - **2027'nin ilk yarısı (hedef)**: Ana Ağ üzerinde kuantum dirençli işlemler ve ardından doğrulayıcılar için yükseltmenin hazır olması.
 - **Bundan sonra**: Cüzdanlar, uygulamalar ve kullanıcılar yeni yöntemlere geçer. Bu zaman alacaktır ve kesin bir tarih yoktur.
