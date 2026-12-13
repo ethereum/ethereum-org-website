@@ -31,7 +31,7 @@ SAML è un protocollo centralizzato. Un provider di servizi (SP) accetta asserzi
 
 Ad esempio, l'SP può essere un'agenzia di viaggi che fornisce servizi di viaggio alle aziende, e l'IdP può essere il sito web interno di un'azienda. Quando i dipendenti devono prenotare un viaggio di lavoro, l'agenzia di viaggi li invia per l'autenticazione da parte dell'azienda prima di consentire loro di prenotare effettivamente il viaggio.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Processo SAML passo dopo passo](./fig-01-saml.png)
 
 Questo è il modo in cui le tre entità, il browser, l'SP e l'IdP, negoziano l'accesso. L'SP non ha bisogno di sapere nulla in anticipo sull'utente che utilizza il browser, deve solo fidarsi dell'IdP.
 
@@ -39,11 +39,11 @@ Questo è il modo in cui le tre entità, il browser, l'SP e l'IdP, negoziano l'a
 
 Ethereum è un sistema decentralizzato. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Accesso a Ethereum](./fig-02-eth-logon.png)
 
 Gli utenti hanno una chiave privata (tipicamente conservata in un'estensione del browser). Dalla chiave privata è possibile derivare una chiave pubblica, e da questa un indirizzo di 20 byte. Quando gli utenti devono accedere a un sistema, viene loro richiesto di firmare un messaggio con un nonce (un valore monouso). Il server può verificare che la firma sia stata creata da quell'indirizzo.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Ottenere dati aggiuntivi dalle attestazioni](./fig-03-eas-data.png)
 
 La firma verifica solo l'indirizzo Ethereum. Per ottenere altri attributi dell'utente, in genere si utilizzano le [attestazioni](https://attest.org/). Un'attestazione ha tipicamente questi campi:
 
@@ -90,7 +90,7 @@ Il primo passo è far comunicare tra loro un SP SAML e un IdP SAML.
 
 Questo è ciò che accade, passo dopo passo:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Accesso SAML normale senza Ethereum](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ Nota che a questo punto non sappiamo come ottenere l'indirizzo email dall'indiri
 
 Le modifiche sono nei passaggi 4-5 del diagramma precedente.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![SAML con una firma Ethereum](./fig-05-saml-w-signature.png)
 
 L'unico file che abbiamo modificato è `idp.mts`. Ecco le parti modificate.
 
@@ -762,7 +762,7 @@ In entrambi i casi, dopo averlo fatto naviga verso [http://localhost:3000](http:
 
 ### Spiegazione dettagliata {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Passare dall'indirizzo Ethereum all'e-mail](./fig-06-saml-sig-n-email.png)
 
 I nuovi passaggi sono la comunicazione GraphQL, passaggi 5.6 e 5.7.
 

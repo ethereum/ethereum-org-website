@@ -1,14 +1,18 @@
 {
   "version": 2,
   "sourceFile": "public/content/prediction-markets/index.md",
-  "generatedAt": "2026-10-21T22:19:28.980Z",
-  "rootHash": "ee3864d09cf4",
+  "generatedAt": "2026-12-01T05:02:07.386Z",
+  "rootHash": "54abbe8b582d",
   "tree": {
-    "contentHash": "98d3ef3c2af9",
-    "anchorHash": "7a9503e17384",
+    "contentHash": "51a02000a996",
+    "anchorHash": "8c3371322175",
     "children": {
       "frontmatter:title": {
         "contentHash": "3b50eae8b6b6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "frontmatter:description": {
+        "contentHash": "1cfca5cce44a",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -443,6 +447,7 @@
     },
     "childrenOrder": [
       "frontmatter:title",
+      "frontmatter:description",
       "frontmatter:lang",
       "frontmatter:template",
       "frontmatter:image",
@@ -458,5 +463,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

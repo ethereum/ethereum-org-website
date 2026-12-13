@@ -21,12 +21,13 @@ Měli byste rozumět základním konceptům Etherea, abyste se vyznali v datech,
 
 ## Služby {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) – Soukromý prohlížeč Etherea. Také pro třídění a filtrování dat (mempool). Dostupný ve španělštině, francouzštině, italštině, nizozemštině, portugalštině, ruštině, čínštině a perštině
+- [Blockchair](https://blockchair.com/ethereum) - Soukromý prohlížeč Etherea. Také pro třídění a filtrování dat (mempool). K dispozici ve španělštině, francouzštině, italštině, nizozemštině, portugalštině, ruštině, čínštině a perštině
 - [Chainlens](https://www.chainlens.com/)
 - [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
-- [Etherscan](https://etherscan.io/) – Dostupný také v čínštině, korejštině, ruštině a japonštině
-- [Ethplorer](https://ethplorer.io/) – Prohlížeč bloků se zaměřením na tokeny. Dostupný také v čínštině, španělštině, francouzštině, turečtině, ruštině, korejštině a vietnamštině
+- [Etherscan](https://etherscan.io/) - K dispozici také v čínštině, korejštině, ruštině a japonštině
+- [Ethplorer](https://ethplorer.io/) - Prohlížeč bloků se zaměřením na tokeny. K dispozici také v čínštině, španělštině, francouzštině, turečtině, ruštině, korejštině a vietnamštině
+- [Ethscanner](https://ethscanner.io/) - Od Routescan. Přispívá ověřenými kontrakty do otevřené datové sady Verifier Alliance a zobrazuje meziřetězcové transakce
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -82,11 +83,11 @@ Prohlížeče bloků se staly běžným místem, kde lidé sledují průběh sv�
 - Stav – Indikace, zda transakce čeká na vyřízení, selhala nebo byla úspěšná
 - Blok – Blok, do kterého byla transakce zahrnuta
 - Časové razítko – Čas, kdy byla transakce zahrnuta do bloku navrženého validátorem
-- Od (From) – Adresa účtu, který transakci odeslal
-- Komu (To) – Adresa příjemce nebo chytrého kontraktu, se kterým transakce interaguje
+- Od – Adresa účtu, který transakci odeslal
+- Komu – Adresa příjemce nebo chytrého kontraktu, se kterým transakce interaguje
 - Převedené tokeny – Seznam tokenů, které byly převedeny jako součást transakce
 - Hodnota – Celková převáděná hodnota v ETH
-- Transakční poplatek – Částka zaplacená validátorovi za zpracování transakce (vypočítaná jako cena plynu \* použitý gas)
+- Transakční poplatek – Celkový poplatek zaplacený za transakci (vypočítaný jako cena plynu\*použitý gas). Část tvořící základní poplatek je spálena a validátorovi jde pouze prioritní poplatek
 
 **Pokročilá data**
 

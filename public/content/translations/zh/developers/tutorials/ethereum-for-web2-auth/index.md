@@ -31,7 +31,7 @@ SAML 是一种中心化协议。服务提供者 (SP) 仅在与身份提供者 (I
 
 例如，SP 可以是为公司提供差旅服务的旅行社，而 IdP 可以是公司的内部网站。当员工需要预订商务旅行时，旅行社会先将他们发送给公司进行身份验证，然后再允许他们实际预订行程。
 
-![Step by step SAML process](./fig-01-saml.png)
+![SAML 逐步流程](./fig-01-saml.png)
 
 这就是浏览器、SP 和 IdP 这三个实体协商访问权限的方式。SP 不需要提前了解使用浏览器的用户的任何信息，只需信任 IdP 即可。
 
@@ -39,11 +39,11 @@ SAML 是一种中心化协议。服务提供者 (SP) 仅在与身份提供者 (I
 
 以太坊是一个去中心化的系统。
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![以太坊登录](./fig-02-eth-logon.png)
 
 用户拥有一个私钥（通常保存在浏览器扩展程序中）。从私钥可以推导出公钥，进而推导出一个 20 字节的地址。当用户需要登录系统时，系统会要求他们使用一个随机数（一次性使用的值）对消息进行签名。服务器可以验证该签名是由该地址创建的。
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![从证明中获取额外数据](./fig-03-eas-data.png)
 
 签名仅验证以太坊地址。要获取其他用户属性，通常需要使用[证明](https://attest.org/)。证明通常包含以下字段：
 
@@ -90,7 +90,7 @@ SAML 是一种中心化协议。服务提供者 (SP) 仅在与身份提供者 (I
 
 以下是逐步发生的过程：
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![不使用以太坊的常规 SAML 登录](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ pnpm start
 
 更改发生在前面图表中的第 4-5 步。
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![带有以太坊签名的 SAML](./fig-05-saml-w-signature.png)
 
 我们唯一更改的文件是 `idp.mts`。以下是更改的部分。
 
@@ -761,7 +761,7 @@ pnpm start
 
 ### 详细解释 {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![从以太坊地址获取电子邮件](./fig-06-saml-sig-n-email.png)
 
 新的步骤是 GraphQL 通信，即第 5.6 步和第 5.7 步。
 

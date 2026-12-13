@@ -83,7 +83,7 @@ A skutečně, pokud se podíváme na Etherscan, uvidíme, že podvodník tento k
 
 ### Falešná funkce `_transfer` {#the-fake-transfer-function}
 
-Je standardní, že skutečné převody probíhají pomocí [interní funkce `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Je standardní, že skutečné převody probíhají pomocí [interní funkce `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 V `wARB` vypadá tato funkce téměř legitimně:
 
@@ -235,7 +235,7 @@ Tyto problémy s kvalitou kódu _nedokazují_, že je tento kód podvod, ale dě
 
 #### Funkce `mount` {#the-mount-function}
 
-Ačkoli to není specifikováno ve [standardu](https://eips.ethereum.org/EIPS/eip-20), obecně řečeno se funkce, která vytváří nové tokeny, nazývá [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Ačkoli to není specifikováno ve [standardu](https://eips.ethereum.org/EIPS/eip-20), obecně řečeno se funkce, která vytváří nové tokeny, nazývá [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Pokud se podíváme do konstruktoru `wARB`, uvidíme, že funkce pro ražení byla z nějakého důvodu přejmenována na `mount` a je volána pětkrát s pětinou počáteční zásoby, namísto toho, aby byla pro vyšší efektivitu zavolána jednou pro celou částku.
 

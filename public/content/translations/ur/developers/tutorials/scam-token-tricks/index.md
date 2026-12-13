@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### جعلی `_transfer` فنکشن {#the-fake-transfer-function}
 
-یہ ایک معیاری طریقہ ہے کہ اصل منتقلیاں [ایک اندرونی `_transfer` فنکشن](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) کا استعمال کرتے ہوئے ہوں۔
+یہ ایک معیاری طریقہ ہے کہ اصل منتقلیاں [ایک اندرونی `_transfer` فنکشن](/developers/tutorials/erc20-annotated-code/#transfer) کا استعمال کرتے ہوئے ہوں۔
 
 `wARB` میں یہ فنکشن تقریباً جائز لگتا ہے:
 
@@ -235,7 +235,7 @@ modifier auth() {
 
 #### `mount` فنکشن {#the-mount-function}
 
-اگرچہ یہ [معیار](https://eips.ethereum.org/EIPS/eip-20) میں متعین نہیں ہے، لیکن عام طور پر نئے ٹوکن بنانے والے فنکشن کو [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) کہا جاتا ہے۔
+اگرچہ یہ [معیار](https://eips.ethereum.org/EIPS/eip-20) میں متعین نہیں ہے، لیکن عام طور پر نئے ٹوکن بنانے والے فنکشن کو [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) کہا جاتا ہے۔
 
 اگر ہم `wARB` کنسٹرکٹر میں دیکھیں، تو ہم دیکھتے ہیں کہ ٹائم منٹ فنکشن کا نام کسی وجہ سے بدل کر `mount` رکھ دیا گیا ہے، اور کارکردگی کے لیے پوری رقم کے لیے ایک بار کال کرنے کے بجائے، اسے ابتدائی سپلائی کے پانچویں حصے کے ساتھ پانچ بار کال کیا گیا ہے۔
 

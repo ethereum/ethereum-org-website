@@ -29,7 +29,7 @@ Los contratos inteligentes de Ethereum son como API públicas, por lo que cualqu
 
 ### Ciclo de desarrollo más corto {#shorter-development-cycle}
 
-La composabilidad reduce el trabajo que los desarrolladores tienen que hacer al crear [aplicaciones descentralizadas (dapps)](/apps/#what-are-dapps). [Como dice Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "El código abierto significa que cada problema tiene que resolverse una sola vez".
+La composabilidad reduce el trabajo que los desarrolladores tienen que hacer al crear [aplicaciones descentralizadas (dapps)](/what-are-apps/). [Como dice Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "El código abierto significa que cada problema tiene que resolverse una sola vez".
 
 Si hay un contrato inteligente que resuelve un problema, otros desarrolladores pueden reutilizarlo, por lo que no tienen que resolver el mismo problema. De esta manera, los desarrolladores pueden tomar bibliotecas de software existentes y agregar funcionalidad adicional para crear nuevas dapps.
 
@@ -62,10 +62,6 @@ Construir sistemas de gobernanza a medida para una [DAO](/dao/) puede ser costos
 ### Gestión de identidad {#identity-management}
 
 En lugar de construir un sistema de autenticación personalizado o depender de proveedores centralizados, puede integrar herramientas de identidad descentralizada (DID) para gestionar la autenticación de los usuarios. Un ejemplo es [SpruceID](https://www.spruceid.com/), un conjunto de herramientas de código abierto que ofrece una funcionalidad de "Iniciar sesión con Ethereum" que permite a los usuarios autenticar identidades con una billetera de Ethereum.
-
-## Tutoriales relacionados {#related-tutorials}
-
-- [Inicie el desarrollo del frontend de su dapp con create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Una descripción general de cómo usar create-eth-app para crear aplicaciones con contratos inteligentes populares listos para usar._
 
 ## Lecturas adicionales {#further-reading}
 

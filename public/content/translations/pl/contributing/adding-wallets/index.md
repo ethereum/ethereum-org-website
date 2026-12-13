@@ -23,7 +23,7 @@ Portfele w Ethereum szybko się zmieniają. Staraliśmy się stworzyć uczciwe r
 - **Rozwijany przez aktywny zespół** – pomaga to zapewnić jakość i gwarantuje, że użytkownik otrzyma wsparcie w przypadku pytań.
 - **Uczciwe i dokładne informacje o wpisie** – oczekuje się, że wszelkie sugerowane wpisy projektów będą zawierać uczciwe i dokładne informacje. Produkty, które fałszują informacje, na przykład deklarując, że produkt jest „open source”, gdy tak nie jest, zostaną usunięte.
 - **Osoba kontaktowa** – punkt kontaktowy dla portfela znacznie pomoże nam w uzyskaniu dokładnych informacji w przypadku wprowadzania zmian. Ułatwi to zarządzanie aktualizacjami ethereum.org podczas gromadzenia przyszłych informacji.
-- **Transakcje EIP-1559 (typu 2)** – Twój portfel musi obsługiwać transakcje EIP-1559 (typu 2) dla transakcji w Sieci głównej Ethereum.
+- **Obsługa obecnego rynku opłat Ethereum** – Twój portfel musi obsługiwać dynamiczne opłaty transakcyjne dla konta i mechanizmów transakcji, których używa w sieci głównej Ethereum, i nie może polegać wyłącznie na przestarzałych transakcjach `gasPrice`. Może to zostać spełnione poprzez transakcje EIP-1559, EIP-7702 lub abstrakcję konta ERC-4337.
 - **Dobre doświadczenie użytkownika (UX)** – chociaż UX jest subiektywne, jeśli kilku członków głównego zespołu przetestuje produkt i uzna go za trudny w użyciu, zastrzegamy sobie prawo do odrzucenia portfela i zamiast tego przekażemy przydatne sugestie dotyczące ulepszeń. Robimy to, aby chronić naszą bazę użytkowników, która składa się głównie z początkujących.
 - **Skupienie na Ethereum** – portfel musi zapewniać doświadczenie skupione przede wszystkim na Ethereum. Oznacza to, że Ethereum (lub dowolna warstwa 2 (L2)) jest ustawione jako domyślna sieć, aktywa ERC są odpowiednio obsługiwane, a funkcje są dostosowane do ekosystemu Ethereum. Portfele, które w interfejsie użytkownika priorytetyzują alternatywne warstwy 1, nie będą umieszczane na liście. 
 
@@ -46,7 +46,7 @@ Portfele w Ethereum szybko się zmieniają. Staraliśmy się stworzyć uczciwe r
 - **Wymiana** – użytkownicy mogą wymieniać tokeny za pośrednictwem portfela.
 - **Sieci wielołańcuchowe (multichain)** – Twój portfel domyślnie obsługuje dostęp użytkowników do wielu sieci blockchain.
 - **Sieci warstwy 2** – Twój portfel domyślnie obsługuje dostęp użytkowników do sieci warstwy 2 (L2).
-- **Dostosowywanie opłat za gaz** – Twój portfel pozwala użytkownikom dostosować opłaty za gaz dla transakcji (opłata podstawowa, opłata priorytetowa, opłata maksymalna).
+- **Dostosowywanie opłat za gaz** – Twój portfel pozwala użytkownikom dostosować opłaty transakcyjne lub priorytet.
 - **Obsługa ENS** – Twój portfel pozwala użytkownikom wysyłać transakcje na nazwy ENS.
 - **Obsługa ERC-20** – Twój portfel pozwala użytkownikom importować kontrakty tokenów ERC-20 lub automatycznie wyszukuje i wyświetla tokeny ERC-20.
 - **Kupowanie krypto** – Twój portfel obsługuje bezpośrednie kupowanie i onboarding do krypto przez użytkowników.
@@ -70,6 +70,8 @@ Ze względu na płynną naturę Ethereum, zespoły i produkty pojawiają się i 
 
 - upewnić się, że wszystkie wymienione portfele i zdecentralizowane aplikacje (dapp) nadal spełniają nasze kryteria
 - sprawdzić, czy nie zasugerowano produktów, które spełniają więcej naszych kryteriów niż te obecnie wymienione
+
+Niektóre atrybuty portfela, takie jak obsługa ERC-5792, są pobierane z [Walletbeat](https://github.com/walletbeat/walletbeat), gdzie portfel jest oceniany. Jeśli jedna z tych wartości jest błędna, prześlij poprawkę do Walletbeat; okresowo synchronizujemy z nim dane. Portfele, których Walletbeat nie obejmuje, są aktualizowane poprzez regularne ponowne przesyłanie informacji co 6 miesięcy.
 
 ethereum.org jest utrzymywane przez społeczność open source i polegamy na niej, aby pomogła nam w aktualizowaniu tych informacji. Jeśli zauważysz jakiekolwiek informacje o wymienionych portfelach, które wymagają aktualizacji, [otwórz zgłoszenie](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) lub [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

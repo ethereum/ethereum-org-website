@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallet-descriptions.json",
-  "generatedAt": "2026-10-21T21:39:32.410Z",
-  "rootHash": "82d8c91776b6",
+  "generatedAt": "2026-12-07T23:02:22.110Z",
+  "rootHash": "140e3061adb6",
   "tree": {
-    "contentHash": "ad0b0e6624c9",
-    "anchorHash": "a9ad421fb0b2",
+    "contentHash": "812659583b2b",
+    "anchorHash": "1336b0436f65",
     "children": {
       "wallet-keystone-description": {
         "contentHash": "ef8f4a70fe39",
@@ -16,15 +16,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-ready-wallet-description": {
-        "contentHash": "bc7c8a18c1fa",
+        "contentHash": "c63350e2a198",
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-coinbase-wallet-description": {
         "contentHash": "726df3c0c508",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "wallet-frame-description": {
-        "contentHash": "5b4cf0955dc0",
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-metamask-description": {
@@ -112,7 +108,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-gridplus-lattice1-description": {
-        "contentHash": "cbb64ff897fa",
+        "contentHash": "24cd0d25871d",
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-bitget-wallet-description": {
@@ -197,7 +193,6 @@
       "wallet-railway-wallet-description",
       "wallet-ready-wallet-description",
       "wallet-coinbase-wallet-description",
-      "wallet-frame-description",
       "wallet-metamask-description",
       "wallet-safe-description",
       "wallet-coin-wallet-description",
@@ -241,5 +236,5 @@
       "wallet-infinex-wallet-crypto-superapp-description"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "123db8aaaebd2e9779991a66efc17ad17f59689f"
 }

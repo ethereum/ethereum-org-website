@@ -23,7 +23,7 @@ Dompet berubah dengan cepat di Ethereum. Kami telah mencoba membuat kerangka ker
 - **Dikerjakan oleh tim yang aktif** - ini membantu memastikan kualitas dan bahwa pengguna akan mendapatkan dukungan untuk pertanyaan mereka.
 - **Informasi pendaftaran yang jujur dan akurat** - diharapkan bahwa setiap pendaftaran yang disarankan dari proyek dilengkapi dengan informasi yang jujur dan akurat. Produk yang memalsukan informasi pendaftaran, seperti menyatakan produk Anda "sumber terbuka" padahal tidak, akan dihapus.
 - **Narahubung** - Narahubung untuk dompet akan sangat membantu kami mendapatkan informasi yang akurat saat perubahan dilakukan. Hal ini akan membuat pembaruan ethereum.org dapat dikelola saat mengumpulkan informasi di masa mendatang.
-- **Transaksi EIP-1559 (tipe 2)** - dompet Anda harus mendukung transaksi EIP-1559 (tipe 2) untuk transaksi di Mainnet Ethereum.
+- **Mendukung pasar biaya Ethereum saat ini** - dompet Anda harus mendukung biaya transaksi dinamis untuk akun dan mekanisme transaksi yang digunakannya di Mainnet Ethereum, dan tidak boleh hanya bergantung pada transaksi `gasPrice` lama. Hal ini dapat dipenuhi melalui transaksi EIP-1559, EIP-7702, atau abstraksi akun ERC-4337.
 - **Pengalaman pengguna yang baik** - Meskipun UX bersifat subjektif, jika beberapa anggota tim inti menguji produk dan merasa sulit digunakan, kami berhak menolak dompet tersebut dan sebagai gantinya akan memberikan saran yang berguna untuk perbaikan. Hal ini dilakukan untuk melindungi basis pengguna kami yang sebagian besar terdiri dari pemula.
 - **Berfokus pada Ethereum** - Dompet harus memberikan pengalaman utama yang berfokus pada Ethereum. Ini berarti Ethereum (atau lapisan 2 (l2) mana pun) ditetapkan sebagai jaringan default, aset ERC didukung dengan baik, dan fitur-fiturnya selaras dengan ekosistem Ethereum. Dompet yang memprioritaskan lapisan 1 alternatif di UI tidak akan didaftarkan. 
 
@@ -46,7 +46,7 @@ Dompet berubah dengan cepat di Ethereum. Kami telah mencoba membuat kerangka ker
 - **Tukar** - pengguna dapat menukar token melalui dompet.
 - **Jaringan multirantai** - dompet Anda mendukung pengguna untuk mengakses beberapa jaringan rantai blok secara default.
 - **Jaringan lapisan 2** - dompet Anda mendukung pengguna untuk mengakses jaringan lapisan 2 (l2) secara default.
-- **Menyesuaikan biaya gas** - dompet Anda memungkinkan pengguna untuk menyesuaikan biaya gas transaksi mereka (biaya dasar, biaya prioritas, biaya maksimum).
+- **Menyesuaikan biaya gas** - dompet Anda memungkinkan pengguna untuk menyesuaikan biaya atau prioritas transaksi mereka.
 - **Dukungan ENS** - dompet Anda memungkinkan pengguna untuk mengirim transaksi ke nama ENS.
 - **Dukungan ERC-20** - dompet Anda memungkinkan pengguna untuk mengimpor kontrak token ERC-20, atau secara otomatis menanyakan dan menampilkan token ERC-20.
 - **Beli kripto** - dompet Anda mendukung pengguna untuk membeli dan melakukan orientasi ke kripto secara langsung.
@@ -70,6 +70,8 @@ Karena sifat Ethereum yang dinamis, tim dan produk datang dan pergi serta inovas
 
 - memastikan bahwa semua dompet dan aplikasi terdesentralisasi (dapp) yang terdaftar masih memenuhi kriteria kami
 - memverifikasi bahwa tidak ada produk yang disarankan yang lebih memenuhi kriteria kami daripada yang terdaftar saat ini
+
+Beberapa atribut dompet, seperti dukungan ERC-5792, diambil dari [Walletbeat](https://github.com/walletbeat/walletbeat) yang menilai dompet tersebut. Jika salah satu nilai ini salah, silakan kirimkan koreksi ke Walletbeat; kami menyinkronkan ulang secara berkala dari sana. Dompet yang tidak dicakup oleh Walletbeat diperbarui melalui pengiriman ulang rutin 6 bulan.
 
 ethereum.org dipelihara oleh komunitas sumber terbuka & kami mengandalkan komunitas untuk membantu menjaganya tetap mutakhir. Jika Anda melihat ada informasi tentang dompet yang terdaftar yang perlu diperbarui, silakan [buka isu](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) atau [pull request](https://github.com/ethereum/ethereum-org-website/pulls)!
 

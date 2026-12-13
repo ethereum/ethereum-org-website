@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/eip-1271-smart-contract-signatures/index.md",
-  "generatedAt": "2026-06-17T23:30:21.701Z",
-  "rootHash": "7e3789170625",
+  "generatedAt": "2026-12-01T04:39:33.616Z",
+  "rootHash": "369049abc520",
   "tree": {
-    "contentHash": "cd7bbb20437d",
-    "anchorHash": "7910cde96bb4",
+    "contentHash": "3ca15d420990",
+    "anchorHash": "2043d8bcb264",
     "children": {
       "frontmatter:title": {
         "contentHash": "153f1ec85a6e",
@@ -56,8 +56,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "94b038409698"
+        "contentHash": "94b038409698",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
@@ -123,8 +123,8 @@
         ]
       },
       "why-does-eip-1271-exist": {
-        "contentHash": "59b1b540faff",
-        "anchorHash": "314573d00d9e",
+        "contentHash": "d62ef09b2295",
+        "anchorHash": "4724be0c31d1",
         "labelHash": "bd08345d9775",
         "children": {
           "_label": {
@@ -137,10 +137,10 @@
           },
           "link:0": {
             "contentHash": "459a15904b01",
-            "anchorHash": "fc296f82f0ac"
+            "anchorHash": "78d1d44420c4"
           },
           "prose:3": {
-            "contentHash": "501484f1e030",
+            "contentHash": "903aef5ef970",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
@@ -162,8 +162,8 @@
         ]
       },
       "how-does-eip-1271-work": {
-        "contentHash": "a1d054d2af8a",
-        "anchorHash": "2c56230375c9",
+        "contentHash": "747749a7e355",
+        "anchorHash": "482fe41a2dae",
         "labelHash": "11a0a83cff5c",
         "children": {
           "_label": {
@@ -191,8 +191,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "interface": {
-            "contentHash": "bbf08a4a67f7",
-            "anchorHash": "fae5d0d2a629",
+            "contentHash": "c843e42afcc2",
+            "anchorHash": "c8e960dd876b",
             "labelHash": "c26b3ed4ce70",
             "children": {
               "_label": {
@@ -205,10 +205,10 @@
               },
               "inline-code:0": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "757ab5ddb7e4"
+                "anchorHash": "c59ddd3f7ba6"
               },
               "prose:2": {
-                "contentHash": "e894a6fa5373",
+                "contentHash": "5ecca2921436",
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:4": {
@@ -218,6 +218,30 @@
               "code-fence:5": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "96c66a43ab91"
+              },
+              "prose:3": {
+                "contentHash": "e83108ccfc2d",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:1": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "e2efdd7db924"
+              },
+              "prose:4": {
+                "contentHash": "fda1b3e7a4f2",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "code-fence:11": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "eb84d1140d0b"
+              },
+              "link:0": {
+                "contentHash": "b98cdf75b9e9",
+                "anchorHash": "cbdb507416f9"
+              },
+              "link:1": {
+                "contentHash": "cf7bec2bd206",
+                "anchorHash": "5a3245d85d0e"
               }
             },
             "childrenOrder": [
@@ -226,7 +250,18 @@
               "inline-code:0",
               "prose:2",
               "code-comment:4",
-              "code-fence:5"
+              "code-fence:5",
+              "prose:2",
+              "inline-code:0",
+              "prose:3",
+              "inline-code:1",
+              "prose:4",
+              "code-fence:11",
+              "prose:2",
+              "link:0",
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           }
         },
@@ -241,15 +276,15 @@
         ]
       },
       "example-eip-1271-implementation-safe": {
-        "contentHash": "70726db7c76d",
-        "anchorHash": "c4de5e5d9990",
+        "contentHash": "1b31b1817719",
+        "anchorHash": "cb4329d05adc",
         "labelHash": "c920ad0e6876",
         "children": {
           "_label": {
             "contentHash": "c920ad0e6876",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:9": {
+          "prose:10": {
             "contentHash": "ce77ed060867",
             "anchorHash": "e3b0c44298fc"
           },
@@ -257,103 +292,113 @@
             "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "prose:10": {
-            "contentHash": "100aec84d303",
+          "prose:11": {
+            "contentHash": "75876dbc1b3a",
             "anchorHash": "e3b0c44298fc"
           },
-          "inline-code:1": {
+          "link:1": {
+            "contentHash": "1f7e99b4aca8",
+            "anchorHash": "f125a42302b4"
+          },
+          "prose:12": {
+            "contentHash": "bb01c44bd646",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "inline-code:2": {
             "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "link:2": {
+          "link:3": {
             "contentHash": "dec38000c5f8",
-            "anchorHash": "a8e04f3880d2"
+            "anchorHash": "a6a18b935151"
           },
-          "prose:11": {
+          "prose:13": {
             "contentHash": "125b6e95af10",
             "anchorHash": "e3b0c44298fc"
           },
-          "link:3": {
+          "link:4": {
             "contentHash": "0b2dac694987",
             "anchorHash": "0f4e7e1f15d8"
           },
-          "prose:12": {
+          "prose:14": {
             "contentHash": "4ec9e8024640",
             "anchorHash": "e3b0c44298fc"
           },
-          "inline-code:4": {
-            "contentHash": "e3b0c44298fc",
-            "anchorHash": "e06f464630a7"
+          "link:5": {
+            "contentHash": "63cbe2816735",
+            "anchorHash": "d72a68760fd2"
           },
-          "prose:13": {
+          "prose:15": {
             "contentHash": "2412a1d36dda",
             "anchorHash": "e3b0c44298fc"
           },
-          "inline-code:5": {
+          "inline-code:6": {
             "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "prose:14": {
+          "prose:16": {
             "contentHash": "6c203a216f22",
             "anchorHash": "e3b0c44298fc"
           },
-          "link:6": {
+          "link:7": {
             "contentHash": "0ad373b0239b",
-            "anchorHash": "22c47bb08e7f"
+            "anchorHash": "d1cf73fc4144"
           },
-          "prose:15": {
+          "prose:17": {
             "contentHash": "eeed6305ec01",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "inline-code:7": {
-            "contentHash": "e3b0c44298fc",
-            "anchorHash": "a54942c8e365"
-          },
-          "prose:16": {
-            "contentHash": "c372b6e9ef6e",
             "anchorHash": "e3b0c44298fc"
           },
           "inline-code:8": {
             "contentHash": "e3b0c44298fc",
+            "anchorHash": "a54942c8e365"
+          },
+          "prose:18": {
+            "contentHash": "c372b6e9ef6e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "inline-code:9": {
+            "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "prose:17": {
+          "prose:19": {
             "contentHash": "67fdd0c747a5",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:9",
-          "inline-code:0",
           "prose:10",
-          "inline-code:1",
-          "link:2",
+          "inline-code:0",
           "prose:11",
-          "link:3",
+          "link:1",
           "prose:12",
-          "inline-code:4",
+          "inline-code:2",
+          "link:3",
           "prose:13",
-          "inline-code:5",
+          "link:4",
           "prose:14",
-          "link:6",
+          "link:5",
           "prose:15",
-          "inline-code:7",
+          "inline-code:6",
           "prose:16",
+          "link:7",
+          "prose:17",
           "inline-code:8",
-          "prose:17"
+          "prose:18",
+          "inline-code:9",
+          "prose:19"
         ]
       },
       "what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message": {
-        "contentHash": "2cd951acdd44",
-        "anchorHash": "a63a51704b37",
+        "contentHash": "a8682da98a50",
+        "anchorHash": "7afd7952a5f0",
         "labelHash": "39682c5935fb",
         "children": {
           "_label": {
             "contentHash": "39682c5935fb",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:5": {
+          "prose:6": {
             "contentHash": "4632fc2096bb",
             "anchorHash": "e3b0c44298fc"
           },
@@ -361,7 +406,7 @@
             "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "prose:6": {
+          "prose:7": {
             "contentHash": "535686c94c21",
             "anchorHash": "e3b0c44298fc"
           },
@@ -369,7 +414,7 @@
             "contentHash": "8ba5c3ad6ffd",
             "anchorHash": "9c6865410dbe"
           },
-          "prose:7": {
+          "prose:8": {
             "contentHash": "40edc8458592",
             "anchorHash": "e3b0c44298fc"
           },
@@ -377,7 +422,7 @@
             "contentHash": "e3b0c44298fc",
             "anchorHash": "757ab5ddb7e4"
           },
-          "prose:8": {
+          "prose:9": {
             "contentHash": "f863329a93a5",
             "anchorHash": "e3b0c44298fc"
           },
@@ -385,7 +430,7 @@
             "contentHash": "e3b0c44298fc",
             "anchorHash": "20580ded3478"
           },
-          "prose:9": {
+          "prose:10": {
             "contentHash": "1ad7b380966d",
             "anchorHash": "e3b0c44298fc"
           },
@@ -393,13 +438,21 @@
             "contentHash": "dd53b8b7d168",
             "anchorHash": "3922f79936bc"
           },
-          "prose:10": {
-            "contentHash": "c4dfff961929",
+          "prose:11": {
+            "contentHash": "9820bf22e845",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:5": {
+            "contentHash": "a6a61363eb38",
+            "anchorHash": "c25f18aa2155"
+          },
+          "prose:12": {
+            "contentHash": "70796dfb1cf6",
             "anchorHash": "e3b0c44298fc"
           },
           "previous-eip-1271-specifications": {
             "contentHash": "d2119f44816a",
-            "anchorHash": "8d3308da547d",
+            "anchorHash": "45003a533c29",
             "labelHash": "d04a64bd3c5a",
             "children": {
               "_label": {
@@ -444,7 +497,7 @@
               },
               "link:4": {
                 "contentHash": "48d048fac016",
-                "anchorHash": "5615120da039"
+                "anchorHash": "bb26364e35ea"
               },
               "prose:10": {
                 "contentHash": "2140786d3f86",
@@ -469,17 +522,19 @@
         },
         "childrenOrder": [
           "_label",
-          "prose:5",
-          "inline-code:0",
           "prose:6",
-          "link:1",
+          "inline-code:0",
           "prose:7",
-          "inline-code:2",
+          "link:1",
           "prose:8",
-          "inline-code:3",
+          "inline-code:2",
           "prose:9",
-          "link:4",
+          "inline-code:3",
           "prose:10",
+          "link:4",
+          "prose:11",
+          "link:5",
+          "prose:12",
           "previous-eip-1271-specifications"
         ]
       },
@@ -550,5 +605,5 @@
       "conclusion"
     ]
   },
-  "sourceCommitSha": "f26be930391cbd4b6e0fa6c38957c436ace60c17"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

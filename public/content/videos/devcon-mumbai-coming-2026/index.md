@@ -1,6 +1,6 @@
 ---
-title: "Devcon Mumbai - Coming Nov 3-6, 2026"
-description: "The official announcement trailer for Devcon, the Ethereum Foundation's flagship community conference, held in Mumbai, India in November 2026."
+title: "Devcon Mumbai announcement trailer (Nov 3-6, 2026)"
+description: "The official announcement trailer for Devcon, the Ethereum Foundation's flagship community conference, held in Mumbai, India on November 3-6, 2026."
 lang: en
 youtubeId: "st_A7rRr9tk"
 uploadDate: 2025-11-21

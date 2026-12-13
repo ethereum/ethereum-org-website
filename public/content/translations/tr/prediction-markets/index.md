@@ -13,6 +13,7 @@ buttons:
   - content: Uygulamaları keşfet
     toId: find-a-prediction-market
     isSecondary: false
+description: "Tahmin piyasaları nedir? Ethereum tabanlı piyasaların herkesin gerçek dünya olaylarının sonucu üzerinden işlem yapmasına nasıl olanak tanıdığını ve oranlarının neden bu kadar isabetli olabildiğini öğrenin."
 ---
 
 Tahmin piyasaları, insanların gelecekteki olayların sonuçlarına dair pay alıp satmalarını sağlar. Bir payın fiyatı, piyasanın bir bütün olarak o sonucun gerçekleşme olasılığını nasıl gördüğünü gösterir. 2024 ABD seçimleri sırasında geniş ilgi topladılar.

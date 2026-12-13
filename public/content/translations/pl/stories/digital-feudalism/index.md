@@ -29,7 +29,7 @@ Cyfrowy feudalizm: Ty tworzysz treści, budujesz społeczności, generujesz dane
 
 Ich warunki się zmieniają. Twoja praca znika. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Postać odkrywcy z gry wideo stojąca przed zablokowanymi drzwiami](./tarrance-image-1.png)
 
 Nigdzie cyfrowy feudalizm nie jest bardziej widoczny niż w grach.
 
@@ -37,13 +37,13 @@ Kiedy wydawca gier Ubisoft wyłączył The Crew, cofnął również licencję o 
 
 Ruch [„Stop Killing Games”](https://en.wikipedia.org/wiki/Stop_Killing_Games) istnieje, ponieważ gracze mają już dość. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Zrzut ekranu z gry wideo z cofniętym dostępem użytkownika](./tarrance-2.png)
 
 To część legendarnej historii powstania Ethereum.
 
 Kiedy Blizzard osłabił postać w World of Warcraft należącą do Vitalika Buterina (współzałożyciela Ethereum), zdał on sobie sprawę z niebezpieczeństwa: scentralizowana kontrola oznacza, że wszystko, co zbudujesz, może zostać zniszczone dla kaprysu. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Postać odkrywcy z gry wideo patrząca na runy](./tarrance-3.png) 
 
 Nawet jeśli gry przetrwają, wszystko, co zbudujesz, jest zagrożone.
 
@@ -59,7 +59,7 @@ Kiedy gra Star Wars Galaxies została wyłączona, tysiące osób zalogowało si
 
 Odpalili fajerwerki i się pożegnali. To był pogrzeb świata, który zbudowali i kochali, ale którego nigdy nie posiadali. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Zrzut ekranu krajobrazu gry i społeczności podczas zdarzenia w grze z okazji zamknięcia Star Wars Galaxies](./tarrance-4.png) 
 
 ## Co się dzieje, gdy gracze kontrolują swoje światy {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ To koniec cyfrowego feudalizmu i początek nowej umowy społecznej.
 
 Cyfrowa Deklaracja Praw.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Ilustracja cyfrowej deklaracji praw](./tarrance-5.png) 
 
 Duch [gier onchain](/gaming/) to duch open-source.
 
@@ -77,13 +77,13 @@ Kiedy Unity zdradziło twórców gier opłatami Runtime Fees, [Godot Engine](htt
 
 Teraz silniki onchain, takie jak [Dojo](https://dojoengine.org/), oferują studiom gier alternatywę dla wydawania gier na scentralizowanych serwerach.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Zrzut ekranu obrazu kampanii z tekstem „The unity runtime fee is dead”](./tarrance-6.png) 
 
 Richard Garfield stworzył pierwszą miliardową markę Hasbro, *Magic: The Gathering*. 
 
 Teraz tworzy gry onchain, aby gracze mogli „nadal w nie grać, nawet po tym, jak przestaniemy je oficjalnie wspierać”.
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Obraz talii kart Magic: The Gathering](./tarrance-7.png) 
 
 Zaczęło się od [projektu Loot](https://www.lootproject.com/) [Doma Hofmanna](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Zaczęło się od [projektu Loot](https://www.lootproject.com/) [Doma Hofmanna](
 - Twórcy tacy jak [Cartridge](https://cartridge.gg/) zamienili to w rzeczywistość.
 - Silniki takie jak [Dojo](https://dojoengine.org/) sprawiają, że światy są domyślnie otwarte.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Torba Loot NFT zawierająca osiem przedmiotów: „Grim Shout” Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, „Death Root” Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Jeśli chcesz wiedzieć, jak to jest uciec od cyfrowego feudalizmu, nie wierz mi na słowo.
 
@@ -101,7 +101,7 @@ Zagraj w [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 Przyszłość, o której mówię? Już tu jest.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Zrzut ekranu z gry wideo Loot Survivor przedstawiający rycerza walczącego z potworem](./tarrance-9.png) 
 
 ## Sprawianie, by krypto zniknęło {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Kiedy serwery gier są wyłączane, unikalne światy i kultura idą z dymem.
 
 Pożar był nieunikniony. Centralizacja była wyborem. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Ilustracja płonących książek](./tarrance-10.png) 
 
 Tworzenie gier onchain to nie budowanie bezpieczniejszego skarbca dla Twoich światów.
 
@@ -157,7 +157,7 @@ To danie im prasy drukarskiej: mocy istnienia wszędzie naraz.
 
 Kopiowane, rozszerzane, przebudowywane, zachowywane, a nie zamykane za jednymi drzwiami. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Ilustracja mapy świata ze świecącymi węzłami łączącymi kraje](./tarrance-11.png) 
 
 Kiedy kod jest onchain:
 
@@ -179,7 +179,7 @@ Kiedy posiadasz swój świat, wartość przepływa przez Ciebie, a nie od Ciebie
 
 To nie tylko lepsze granie. To wolność. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Postać odkrywcy z gry wideo patrząca na świecącą Ziemię na nocnym niebie pełnym planet Ziemia](./tarrance-12.png) 
 
 <Divider />
 

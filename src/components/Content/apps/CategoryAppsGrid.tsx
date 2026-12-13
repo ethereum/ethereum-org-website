@@ -7,6 +7,7 @@ import AppCard from "@/components/AppCard"
 import FilterableCategoryAppsGrid from "@/components/Content/apps/FilterableCategoryAppsGrid"
 import { Grid } from "@/components/ui/grid"
 
+import { isAppDiscoverable } from "@/lib/utils/apps"
 import { getDayOfYear } from "@/lib/utils/date"
 import { seededShuffle } from "@/lib/utils/random"
 import { slugify } from "@/lib/utils/url"
@@ -72,7 +73,9 @@ const CategoryAppsGrid = async ({
   let apps: AppData[] = []
   try {
     const appsData = await getStaticAppsData()
-    apps = (appsData?.[categoryEnum] ?? []) as AppData[]
+    apps = ((appsData?.[categoryEnum] ?? []) as AppData[]).filter(
+      isAppDiscoverable
+    )
   } catch (error) {
     console.warn(`Failed to fetch ${category} apps:`, error)
   }

@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: "ஸ்லித்தர்"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## ஸ்லித்தர் (Slither) கருவியை எவ்வாறு பயன்படுத்துவது {#how-to-use-slither}
@@ -22,49 +22,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## நிறுவல் {#installation}
 
-ஸ்லித்தருக்கு Python >= 3.6 தேவை. இதை pip மூலமாகவோ அல்லது Docker-ஐப் பயன்படுத்தியோ நிறுவலாம்.
+Slither-க்கு Python 3.10 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை. இதை [uv](https://github.com/astral-sh/uv) மூலமாகவோ, மெய்நிகர் சூழலில் (virtual environment) pip மூலமாகவோ அல்லது Docker-ஐப் பயன்படுத்தியோ நிறுவலாம்.
 
-pip மூலம் ஸ்லித்தர்:
+uv மூலம் Slither-ஐ நிறுவுதல்:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Docker மூலம் ஸ்லித்தர்:
+மெய்நிகர் சூழலில் pip மூலம் Slither-ஐ நிறுவுதல்:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_கடைசி கட்டளையானது, உங்கள் தற்போதைய கோப்பகத்திற்கான அணுகலைக் கொண்ட ஒரு Docker-இல் eth-security-toolbox-ஐ இயக்குகிறது. உங்கள் ஹோஸ்டிலிருந்து கோப்புகளை மாற்றலாம், மேலும் Docker-இலிருந்து கோப்புகளில் கருவிகளை இயக்கலாம்_
+உங்கள் திட்டம் Foundry அல்லது Hardhat போன்ற [ஆதரிக்கப்படும் தொகுப்புக் கட்டமைப்பைப் (compilation framework)](https://github.com/crytic/crytic-compile) பயன்படுத்தாவிட்டால், Slither-க்கு Solidity கம்பைலர் (`solc`) தேவைப்படும். [solc-select](https://github.com/crytic/solc-select) கருவியானது கம்பைலர் பதிப்புகளை நிறுவவும் அவற்றுக்கிடையே மாறவும் உங்களை அனுமதிக்கிறது. மேலே உள்ள pip நிறுவல் அதை மெய்நிகர் சூழலில் உள்ளடக்கியுள்ளது; uv உடன், அதை `uv tool install solc-select` மூலம் நிறுவவும். உங்கள் ஒப்பந்தங்கள் பயன்படுத்தும் பதிப்பைத் தேர்ந்தெடுக்கவும், எடுத்துக்காட்டாக:
 
-Docker-இன் உள்ளே, இதை இயக்கவும்:
-
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
+
+Docker மூலம் Slither-ஐ நிறுவுதல்:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_கடைசி கட்டளையானது உங்கள் தற்போதைய கோப்பகத்தை அணுகக்கூடிய ஒரு Docker-இல் [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox)-ஐ இயக்குகிறது. உங்கள் ஹோஸ்டிலிருந்து கோப்புகளை மாற்றலாம், மேலும் Docker-இல் உள்ள கோப்புகளில் கருவிகளை இயக்கலாம்_
+
+Docker-க்குள், இதை இயக்கவும்:
+
+```sh
+cd /share
+```
+
+இந்த இமேஜ் பல `solc` பதிப்புகளுடன் முன்பே நிறுவப்பட்டு வருகிறது. அவற்றைப் பட்டியலிட `solc-select versions`-ஐப் பயன்படுத்தவும், மேலும் பதிப்புகளை மாற்ற மேலே காட்டப்பட்டுள்ளபடி `solc-select install` மற்றும் `solc-select use`-ஐப் பயன்படுத்தவும்.
 
 ### ஸ்கிரிப்டை இயக்குதல் {#running-a-script}
 
-python 3 உடன் ஒரு python ஸ்கிரிப்டை இயக்க:
+Python 3 உடன் ஒரு Python ஸ்கிரிப்டை இயக்க:
 
-```bash
+```sh
 python3 script.py
 ```
 
-### கட்டளை வரி {#command-line}
+### கட்டளை வரி (Command line) {#command-line}
 
-**கட்டளை வரி மற்றும் பயனர் வரையறுத்த ஸ்கிரிப்டுகள்.** பல பொதுவான பிழைகளைக் கண்டறியும் முன்வரையறுக்கப்பட்ட கண்டறிதல் கருவிகளின் (detectors) தொகுப்புடன் ஸ்லித்தர் வருகிறது. கட்டளை வரியிலிருந்து ஸ்லித்தரை அழைப்பது அனைத்து கண்டறிதல் கருவிகளையும் இயக்கும், இதற்கு நிலையான பகுப்பாய்வு பற்றிய விரிவான அறிவு தேவையில்லை:
+**கட்டளை வரி மற்றும் பயனர் வரையறுத்த ஸ்கிரிப்டுகள்.** பல பொதுவான பிழைகளைக் கண்டறியும் முன்வரையறுக்கப்பட்ட டிடெக்டர்களின் (detectors) தொகுப்புடன் Slither வருகிறது. கட்டளை வரியிலிருந்து Slither-ஐ அழைப்பது அனைத்து டிடெக்டர்களையும் இயக்கும், இதற்கு நிலையான பகுப்பாய்வு பற்றிய விரிவான அறிவு தேவையில்லை:
 
-```bash
+```sh
 slither project_paths
 ```
 
-கண்டறிதல் கருவிகளுக்கு கூடுதலாக, ஸ்லித்தர் அதன் [பிரிண்டர்கள் (printers)](https://github.com/crytic/slither#printers) மற்றும் [கருவிகள்](https://github.com/crytic/slither#tools) மூலம் குறியீட்டு மதிப்பாய்வு திறன்களைக் கொண்டுள்ளது.
-
-தனிப்பட்ட கண்டறிதல் கருவிகள் மற்றும் GitHub ஒருங்கிணைப்பிற்கான அணுகலைப் பெற [crytic.io](https://github.com/crytic)-ஐப் பயன்படுத்தவும்.
+டிடெக்டர்களுக்கு மேலதிகமாக, Slither அதன் [பிரிண்டர்கள் (printers)](https://github.com/crytic/slither#printers) மற்றும் [கருவிகள் (tools)](https://github.com/crytic/slither#tools) மூலம் குறியீட்டு மதிப்பாய்வு திறன்களைக் கொண்டுள்ளது.
 
 ## நிலையான பகுப்பாய்வு {#static-analysis}
 
@@ -82,11 +96,11 @@ slither project_paths
 
 ஒரே ஒரு செயலாக்கப் பாதையைப் பற்றி ஆராயும் மாறும் பகுப்பாய்விற்கு (dynamic analysis) மாறாக, நிலையான பகுப்பாய்வு அனைத்துப் பாதைகளையும் ஒரே நேரத்தில் ஆராய்கிறது. அவ்வாறு செய்ய, இது வேறுபட்ட குறியீட்டுப் பிரதிநிதித்துவத்தை நம்பியுள்ளது. சுருக்கமான தொடரியல் மரம் (abstract syntax tree - AST) மற்றும் கட்டுப்பாட்டு ஓட்ட வரைபடம் (control flow graph - CFG) ஆகியவை மிகவும் பொதுவான இரண்டு பிரதிநிதித்துவங்களாகும்.
 
-### சுருக்கமான தொடரியல் மரங்கள் (AST) {#abstract-syntax-trees-ast}
+### சுருக்கமான தொடரியல் மரங்கள் (Abstract Syntax Trees - AST) {#abstract-syntax-trees-ast}
 
 கம்பைலர் குறியீட்டைப் பாகுபடுத்தும் (parse) ஒவ்வொரு முறையும் AST பயன்படுத்தப்படுகிறது. நிலையான பகுப்பாய்வைச் செய்யக்கூடிய மிக அடிப்படையான கட்டமைப்பு இதுவாகத்தான் இருக்கும்.
 
-சுருக்கமாகச் சொன்னால், AST என்பது ஒரு கட்டமைக்கப்பட்ட மரமாகும், இதில் பொதுவாக ஒவ்வொரு இலையிலும் ஒரு மாறி (variable) அல்லது மாறிலி (constant) இருக்கும், மேலும் உள் கணுக்கள் (nodes) செயலிழப்புகள் (operands) அல்லது கட்டுப்பாட்டு ஓட்ட செயல்பாடுகளாக இருக்கும். பின்வரும் குறியீட்டைக் கவனியுங்கள்:
+சுருக்கமாகச் சொன்னால், AST என்பது ஒரு கட்டமைக்கப்பட்ட மரமாகும், இதில் பொதுவாக ஒவ்வொரு இலையும் ஒரு மாறி (variable) அல்லது மாறிலியைக் (constant) கொண்டிருக்கும் மற்றும் உள் கணுக்கள் (nodes) ஆப்பரண்டுகள் (operands) அல்லது கட்டுப்பாட்டு ஓட்ட செயல்பாடுகளாக (control flow operations) இருக்கும். பின்வரும் குறியீட்டைக் கவனியுங்கள்:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -97,13 +111,13 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-அதனுடன் தொடர்புடைய AST இதில் காட்டப்பட்டுள்ளது:
+இதற்குரிய AST இதில் காட்டப்பட்டுள்ளது:
 
 ![AST](./ast.png)
 
-solc மூலம் ஏற்றுமதி செய்யப்பட்ட AST-ஐ ஸ்லித்தர் பயன்படுத்துகிறது.
+solc மூலம் ஏற்றுமதி செய்யப்படும் AST-ஐ Slither பயன்படுத்துகிறது.
 
-உருவாக்க எளிமையானதாக இருந்தாலும், AST என்பது ஒரு உள்ளமைக்கப்பட்ட (nested) கட்டமைப்பாகும். சில நேரங்களில், இது பகுப்பாய்வு செய்வதற்கு மிகவும் நேரடியானதாக இருக்காது. எடுத்துக்காட்டாக, `a + b <= a` என்ற கோவையால் பயன்படுத்தப்படும் செயல்பாடுகளை அடையாளம் காண, நீங்கள் முதலில் `<=`-ஐயும் பின்னர் `+`-ஐயும் பகுப்பாய்வு செய்ய வேண்டும். மரத்தின் வழியாக சுழல்முறையில் (recursively) செல்லும் விசிட்டர் பேட்டர்ன் (visitor pattern) என்று அழைக்கப்படுவதைப் பயன்படுத்துவது ஒரு பொதுவான அணுகுமுறையாகும். ஸ்லித்தர் [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)-இல் ஒரு பொதுவான விசிட்டரைக் கொண்டுள்ளது.
+உருவாக்க எளிமையானதாக இருந்தாலும், AST என்பது ஒரு உள்ளமைக்கப்பட்ட (nested) கட்டமைப்பாகும். சில நேரங்களில், இது பகுப்பாய்வு செய்வதற்கு மிகவும் நேரடியானதாக இருக்காது. எடுத்துக்காட்டாக, `a + b <= a` என்ற கோவையால் (expression) பயன்படுத்தப்படும் செயல்பாடுகளை அடையாளம் காண, நீங்கள் முதலில் `<=`-ஐயும் பின்னர் `+`-ஐயும் பகுப்பாய்வு செய்ய வேண்டும். மரத்தின் வழியாக சுழல்முறையில் (recursively) செல்லும் விசிட்டர் பேட்டர்ன் (visitor pattern) என்று அழைக்கப்படுவதைப் பயன்படுத்துவது ஒரு பொதுவான அணுகுமுறையாகும். Slither [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)-இல் ஒரு பொதுவான விசிட்டரைக் கொண்டுள்ளது.
 
 கோவையில் கூட்டல் உள்ளதா என்பதைக் கண்டறிய பின்வரும் குறியீடு `ExpressionVisitor`-ஐப் பயன்படுத்துகிறது:
 
@@ -112,6 +126,11 @@ from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # expression-ஐ பார்வையிடும் super().__init__()-க்கு முன் அமைக்கப்பட வேண்டும்
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -171,19 +190,19 @@ variable_a = variable_b + 1;
 
 #### நிலையான-புள்ளி கணக்கீடு (Fixed-point computation) {#fixed-point-computation-2}
 
-உங்கள் பகுப்பாய்வு CFG வழியாகச் சென்று விளிம்புகளைப் பின்பற்றினால், ஏற்கனவே பார்வையிட்ட கணுக்களை நீங்கள் காண வாய்ப்புள்ளது. எடுத்துக்காட்டாக, கீழே காட்டப்பட்டுள்ளபடி ஒரு லூப் (loop) வழங்கப்பட்டால்:
+உங்கள் பகுப்பாய்வு CFG வழியாகச் சென்று விளிம்புகளைப் பின்பற்றினால், நீங்கள் ஏற்கனவே பார்வையிட்ட கணுக்களைப் பார்க்க வாய்ப்புள்ளது. எடுத்துக்காட்டாக, கீழே காட்டப்பட்டுள்ளபடி ஒரு லூப் (loop) வழங்கப்பட்டால்:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-உங்கள் பகுப்பாய்வு எப்போது நிறுத்த வேண்டும் என்பதை அறிய வேண்டும். இங்கே இரண்டு முக்கிய உத்திகள் உள்ளன: (1) ஒவ்வொரு கணுவிலும் ஒரு குறிப்பிட்ட எண்ணிக்கையிலான முறை மீண்டும் மீண்டும் செயல்படுவது, (2) _ஃபிக்ஸ்பாயிண்ட் (fixpoint)_ என்று அழைக்கப்படுவதைக் கணக்கிடுவது. ஃபிக்ஸ்பாயிண்ட் என்பது அடிப்படையில் இந்தக் கணுவைப் பகுப்பாய்வு செய்வது எந்த அர்த்தமுள்ள தகவலையும் வழங்காது என்பதாகும்.
+எப்போது நிறுத்த வேண்டும் என்பதை உங்கள் பகுப்பாய்வு தெரிந்து கொள்ள வேண்டும். இங்கே இரண்டு முக்கிய உத்திகள் உள்ளன: (1) ஒவ்வொரு கணுவிலும் ஒரு குறிப்பிட்ட எண்ணிக்கையிலான முறை மீண்டும் மீண்டும் செய்வது, (2) _ஃபிக்ஸ்பாயிண்ட் (fixpoint)_ என்று அழைக்கப்படுவதைக் கணக்கிடுவது. ஒரு ஃபிக்ஸ்பாயிண்ட் என்பது அடிப்படையில் இந்தக் கணுவைப் பகுப்பாய்வு செய்வது எந்த அர்த்தமுள்ள தகவலையும் வழங்காது என்பதாகும்.
 
-பயன்படுத்தப்படும் ஃபிக்ஸ்பாயிண்டின் ஒரு எடுத்துக்காட்டை மறுநுழைவுக் (reentrancy) கண்டறிதல் கருவிகளில் காணலாம்: ஸ்லித்தர் கணுக்களை ஆராய்கிறது, மேலும் வெளிப்புற அழைப்புகள், சேமிப்பகத்தில் எழுதுதல் மற்றும் படித்தல் ஆகியவற்றைத் தேடுகிறது. அது ஒரு ஃபிக்ஸ்பாயிண்டை அடைந்தவுடன் ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), அது ஆய்வை நிறுத்துகிறது, மேலும் வெவ்வேறு மறுநுழைவு வடிவங்கள் மூலம் ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) மறுநுழைவு உள்ளதா என்பதைப் பார்க்க முடிவுகளைப் பகுப்பாய்வு செய்கிறது.
+பயன்படுத்தப்படும் ஃபிக்ஸ்பாயிண்ட்டின் உதாரணத்தை மறுநுழைவு டிடெக்டர்களில் காணலாம்: Slither கணுக்களை ஆராய்கிறது, மேலும் வெளிப்புற அழைப்புகள் (external calls), சேமிப்பகத்தில் எழுதுதல் மற்றும் படித்தல் ஆகியவற்றைத் தேடுகிறது. அது ஒரு ஃபிக்ஸ்பாயிண்ட்டை அடைந்தவுடன் ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), அது ஆய்வை நிறுத்துகிறது, மேலும் வெவ்வேறு மறுநுழைவு வடிவங்கள் ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) மூலம் மறுநுழைவு உள்ளதா என்பதைப் பார்க்க முடிவுகளைப் பகுப்பாய்வு செய்கிறது.
 
-திறமையான நிலையான புள்ளி கணக்கீட்டைப் பயன்படுத்திப் பகுப்பாய்வுகளை எழுதுவதற்கு, பகுப்பாய்வு அதன் தகவலை எவ்வாறு பரப்புகிறது என்பதைப் பற்றிய நல்ல புரிதல் தேவை.
+திறமையான நிலையான புள்ளி கணக்கீட்டைப் பயன்படுத்தி பகுப்பாய்வுகளை எழுதுவதற்கு, பகுப்பாய்வு அதன் தகவலை எவ்வாறு பரப்புகிறது என்பதைப் பற்றிய நல்ல புரிதல் தேவை.
 
 ### இடைநிலை பிரதிநிதித்துவம் {#intermediate-representation}
 
@@ -208,8 +227,8 @@ slither = Slither('/path/to/project')
 ஒரு `Slither` ஆப்ஜெக்ட் (object) இவற்றைக் கொண்டுள்ளது:
 
 - `contracts (list(Contract)`: ஒப்பந்தங்களின் பட்டியல்
-- `contracts_derived (list(Contract)`: மற்றொரு ஒப்பந்தத்தால் மரபுரிமையாகப் பெறப்படாத ஒப்பந்தங்களின் பட்டியல் (ஒப்பந்தங்களின் துணைக்குழு)
-- `get_contract_from_name (str)`: ஒரு ஒப்பந்தத்தை அதன் பெயரிலிருந்து வழங்குகிறது
+- `contracts_derived (list(Contract)`: மற்றொரு ஒப்பந்தத்தால் மரபுரிமையாகப் பெறப்படாத (inherited) ஒப்பந்தங்களின் பட்டியல் (ஒப்பந்தங்களின் துணைக்குழு)
+- `get_contract_from_name (str)`: அந்தப் பெயரைக் கொண்ட ஒப்பந்தங்களின் பட்டியலை வழங்கும் (முதலாவதற்கு `[0]`-ஐப் பயன்படுத்தவும்)
 
 ஒரு `Contract` ஆப்ஜெக்ட் இவற்றைக் கொண்டுள்ளது:
 
@@ -217,18 +236,18 @@ slither = Slither('/path/to/project')
 - `functions (list(Function))`: செயல்பாடுகளின் பட்டியல்
 - `modifiers (list(Modifier))`: செயல்பாடுகளின் பட்டியல்
 - `all_functions_called (list(Function/Modifier))`: ஒப்பந்தத்தால் அடையக்கூடிய அனைத்து உள் செயல்பாடுகளின் பட்டியல்
-- `inheritance (list(Contract))`: மரபுரிமையாகப் பெறப்பட்ட ஒப்பந்தங்களின் பட்டியல்
-- `get_function_from_signature (str)`: ஒரு செயல்பாட்டை அதன் கையொப்பத்திலிருந்து வழங்குகிறது
-- `get_modifier_from_signature (str)`: ஒரு மாற்றி அமைப்பானை (Modifier) அதன் கையொப்பத்திலிருந்து வழங்குகிறது
-- `get_state_variable_from_name (str)`: ஒரு நிலை மாறியை (StateVariable) அதன் பெயரிலிருந்து வழங்குகிறது
+- `inheritance (list(Contract))`: மரபுரிமையாகப் பெற்ற ஒப்பந்தங்களின் பட்டியல்
+- `get_function_from_signature (str)`: அதன் கையொப்பத்திலிருந்து ஒரு செயல்பாட்டை (Function) வழங்கும்
+- `get_modifier_from_signature (str)`: அதன் கையொப்பத்திலிருந்து ஒரு மாடிஃபையரை (Modifier) வழங்கும்
+- `get_state_variable_from_name (str)`: அதன் பெயரிலிருந்து ஒரு நிலை மாறியை (StateVariable) வழங்கும்
 
-ஒரு `Function` அல்லது ஒரு `Modifier` ஆப்ஜெக்ட் இவற்றைக் கொண்டுள்ளது:
+ஒரு `Function` அல்லது `Modifier` ஆப்ஜெக்ட் இவற்றைக் கொண்டுள்ளது:
 
 - `name (str)`: செயல்பாட்டின் பெயர்
 - `contract (contract)`: செயல்பாடு அறிவிக்கப்பட்டுள்ள ஒப்பந்தம்
-- `nodes (list(Node))`: செயல்பாடு/மாற்றி அமைப்பானின் CFG-ஐ உருவாக்கும் கணுக்களின் பட்டியல்
+- `nodes (list(Node))`: செயல்பாடு/மாடிஃபையரின் CFG-ஐ உருவாக்கும் கணுக்களின் பட்டியல்
 - `entry_point (Node)`: CFG-இன் நுழைவுப் புள்ளி
 - `variables_read (list(Variable))`: படிக்கப்பட்ட மாறிகளின் பட்டியல்
 - `variables_written (list(Variable))`: எழுதப்பட்ட மாறிகளின் பட்டியல்
-- `state_variables_read (list(StateVariable))`: படிக்கப்பட்ட நிலை மாறிகளின் பட்டியல் (படிக்கப்பட்ட மாறிகளின் துணைக்குழு)
-- `state_variables_written (list(StateVariable))`: எழுதப்பட்ட நிலை மாறிகளின் பட்டியல் (எழுதப்பட்ட மாறிகளின் துணைக்குழு)
+- `state_variables_read (list(StateVariable))`: படிக்கப்பட்ட நிலை மாறிகளின் பட்டியல் (`variables_read`-இன் துணைக்குழு)
+- `state_variables_written (list(StateVariable))`: எழுதப்பட்ட நிலை மாறிகளின் பட்டியல் (`variables_written`-இன் துணைக்குழு)

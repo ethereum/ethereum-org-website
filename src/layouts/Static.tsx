@@ -3,9 +3,9 @@ import type { MdPageContent, StaticFrontmatter } from "@/lib/interfaces"
 
 import ContentFeedback from "@/components/ContentFeedback"
 import Contributors from "@/components/Contributors"
+import { mdxDiagramComponents } from "@/components/Diagrams/mdx-diagram-components"
 import EnergyConsumptionChart from "@/components/EnergyConsumptionChart"
 import FileContributors from "@/components/FileContributors"
-import GlossaryDefinition from "@/components/Glossary/GlossaryDefinition"
 import GlossaryTooltip from "@/components/Glossary/GlossaryTooltip"
 import { HubHero, PageHero } from "@/components/Hero"
 import NetworkUpgradeSummary from "@/components/History/NetworkUpgradeSummary"
@@ -34,7 +34,6 @@ export const staticComponents = {
   Callout,
   Contributors,
   EnergyConsumptionChart,
-  GlossaryDefinition,
   GlossaryTooltip,
   Link, // TODO: Refactor /community/online/ `Link` usage to `[]()` then deprecate this
   Logo,
@@ -44,6 +43,7 @@ export const staticComponents = {
   TranslationChartImage,
   ListenToPlayer,
   WhitepaperBridge,
+  ...mdxDiagramComponents,
 }
 
 type StaticLayoutProps = ChildOnlyProp &

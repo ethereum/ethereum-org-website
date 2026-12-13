@@ -13,6 +13,7 @@ buttons:
   - content: Jelajahi aplikasi
     toId: find-a-prediction-market
     isSecondary: false
+description: "Apa itu pasar prediksi? Pelajari bagaimana pasar berbasis Ethereum memungkinkan siapa pun bertransaksi atas hasil peristiwa dunia nyata, dan mengapa peluangnya bisa sangat akurat."
 ---
 
 Pasar prediksi memungkinkan orang membeli dan menjual saham pada hasil dari kejadian di masa depan. Harga saham menunjukkan seberapa besar kemungkinan hasil tersebut menurut pasar secara keseluruhan. Pasar ini menarik perhatian luas selama pemilihan umum AS tahun 2024.

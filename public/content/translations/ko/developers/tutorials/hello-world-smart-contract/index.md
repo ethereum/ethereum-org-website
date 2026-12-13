@@ -30,11 +30,11 @@ Alchemy 계정을 생성한 후에는 앱을 생성하여 API 키를 발급받�
 
 1.  Alchemy 대시보드의 내비게이션 바에서 "Select an app"을 선택하고 "Create new app"을 클릭하여 "Create new app" 페이지로 이동합니다.
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world 앱 생성](./hello-world-create-app.png)
 
 2. 앱 이름을 "Hello World"로 지정하고, 간단한 설명을 추가한 뒤 사용 사례(예: "Infra & Tooling")를 선택합니다. 다음으로 "Ethereum"을 검색하고 네트워크를 선택합니다.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world 앱 생성 화면](./create-app-view-hello-world.png)
 
 3. "Next"를 클릭하여 진행한 다음 "Create app"을 클릭하면 완료됩니다! 내비게이션 바의 드롭다운 메뉴에 앱이 표시되며, 복사할 수 있는 API 키가 제공됩니다.
 
@@ -46,7 +46,7 @@ Alchemy 계정을 생성한 후에는 앱을 생성하여 API 키를 발급받�
 
 Sepolia가 목록에 보이지 않는다면, 오른쪽 상단의 메뉴를 열고 "Networks"를 선택한 다음 네트워크 목록 하단에서 "Show test networks"를 켜세요([테스트넷 보기에 대한 메타마스크의 가이드](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) 참조). 그런 다음 네트워크 선택 메뉴에서 "Sepolia"를 선택합니다.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia 예시](./metamask-sepolia-example.png)
 
 ## 4단계: 퍼싯에서 이더 추가하기 {#step-4}
 
@@ -205,7 +205,7 @@ contract HelloWorld {
 - 개인 키를 내보내려면 [이 지침](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/)을 따르세요.
 - HTTP Alchemy API URL을 얻으려면 아래를 참조하세요.
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API 키 가져오기](./get-alchemy-api-key.png)
 
 Alchemy API URL 복사
 
@@ -338,11 +338,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 [Sepolia Etherscan](https://sepolia.etherscan.io/)으로 이동하여 컨트랙트 주소를 검색하면 성공적으로 배포되었음을 확인할 수 있습니다. 트랜잭션은 다음과 같이 보일 것입니다.
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan 컨트랙트](./etherscan-contract.png)
 
 `From` 주소는 메타마스크 계정 주소와 일치해야 하며 To 주소에는 "Contract Creation"이라고 표시되지만, 트랜잭션을 클릭하면 `To` 필드에서 컨트랙트 주소를 볼 수 있습니다.
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan 트랜잭션](./etherscan-transaction.png)
 
 축하합니다! 이더리움 체인에 스마트 컨트랙트를 배포했습니다 🎉
 

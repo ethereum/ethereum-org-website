@@ -1,7 +1,7 @@
 ---
-title: Introducción a los contratos inteligentes
+title: "Introducción a los contratos inteligentes"
 metaTitle: "Contratos inteligentes: qué son y sus beneficios"
-description: Una introducción no técnica a los contratos inteligentes
+description: "¿Qué son los contratos inteligentes? Una introducción no técnica a los programas que se ejecutan en Ethereum e impulsan aplicaciones como DeFi, NFT y DAO sin intermediarios."
 lang: es
 ---
 
@@ -29,13 +29,15 @@ Este tonto ejemplo ilustra el problema con cualquier acuerdo que no sea intelige
 
 Una metáfora sencilla para un contrato inteligente es una máquina expendedora, que funciona de manera algo similar a un contrato inteligente: entradas específicas garantizan resultados predeterminados.
 
-- Usted selecciona un producto
+- Selecciona un producto
 - La máquina expendedora muestra el precio
-- Usted paga el precio
+- Paga el precio
 - La máquina expendedora verifica que haya pagado la cantidad correcta
 - La máquina expendedora le entrega su artículo
 
 La máquina expendedora solo dispensará el producto deseado después de que se cumplan todos los requisitos. Si no selecciona un producto o no inserta suficiente dinero, la máquina expendedora no le entregará su producto.
+
+<VendingMachineDiagram />
 
 ## Ejecución automática {#automation}
 

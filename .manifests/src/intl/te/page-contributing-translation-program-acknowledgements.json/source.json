@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-contributing-translation-program-acknowledgements.json",
-  "generatedAt": "2026-10-21T21:36:06.445Z",
-  "rootHash": "9f5b74bebc61",
+  "generatedAt": "2026-12-01T04:22:45.067Z",
+  "rootHash": "f91f078b2ab7",
   "tree": {
-    "contentHash": "b271d2fb9f8f",
-    "anchorHash": "6f55114fd2ad",
+    "contentHash": "3709f5de54b2",
+    "anchorHash": "618903293cf4",
     "children": {
       "page-contributing-translation-program-acknowledgements-acknowledgement-page-title": {
         "contentHash": "c0b11dec333d",
@@ -31,10 +31,6 @@
         "contentHash": "fdfae0289879",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-contributing-translation-program-acknowledgements-acknowledgement-page-5": {
-        "contentHash": "6e29b4cb0157",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-contributing-translation-program-acknowledgements-cert-title": {
         "contentHash": "2a93a8a442e3",
         "anchorHash": "e3b0c44298fc"
@@ -49,10 +45,6 @@
       },
       "page-contributing-translation-program-acknowledgements-cert-3": {
         "contentHash": "cabaf08586bc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-contributing-translation-program-acknowledgements-hero-image-alt": {
-        "contentHash": "08f4f80599da",
         "anchorHash": "e3b0c44298fc"
       },
       "page-contributing-translation-program-acknowledgements-meta-description": {
@@ -81,10 +73,6 @@
       },
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-title": {
         "contentHash": "e06dcf9da784",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-contributing-translation-program-acknowledgements-translation-leaderboard-cta": {
-        "contentHash": "7ee40a179148",
         "anchorHash": "e3b0c44298fc"
       },
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-1": {
@@ -123,10 +111,6 @@
       },
       "page-contributing-translation-program-acknowledgements-translator": {
         "contentHash": "e6fe8ee281de",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-contributing-translation-program-acknowledgements-language": {
-        "contentHash": "a4fe65264ef7",
         "anchorHash": "e3b0c44298fc"
       },
       "page-contributing-translation-program-acknowledgements-total-words": {
@@ -185,12 +169,10 @@
       "page-contributing-translation-program-acknowledgements-acknowledgement-page-3",
       "page-contributing-translation-program-acknowledgements-acknowledgement-page-link",
       "page-contributing-translation-program-acknowledgements-acknowledgement-page-4",
-      "page-contributing-translation-program-acknowledgements-acknowledgement-page-5",
       "page-contributing-translation-program-acknowledgements-cert-title",
       "page-contributing-translation-program-acknowledgements-cert-1",
       "page-contributing-translation-program-acknowledgements-cert-2",
       "page-contributing-translation-program-acknowledgements-cert-3",
-      "page-contributing-translation-program-acknowledgements-hero-image-alt",
       "page-contributing-translation-program-acknowledgements-meta-description",
       "page-contributing-translation-program-acknowledgements-meta-title",
       "page-contributing-translation-program-acknowledgements-our-translators-cta",
@@ -198,7 +180,6 @@
       "page-contributing-translation-program-acknowledgements-our-translators-view-all",
       "page-contributing-translation-program-acknowledgements-our-translators-1",
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-title",
-      "page-contributing-translation-program-acknowledgements-translation-leaderboard-cta",
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-1",
       "page-contributing-translation-program-acknowledgements-translatathon-leaderboard",
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-all-time-view",
@@ -207,7 +188,6 @@
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-show-less",
       "page-contributing-translation-program-acknowledgements-translation-leaderboard-show-more",
       "page-contributing-translation-program-acknowledgements-translator",
-      "page-contributing-translation-program-acknowledgements-language",
       "page-contributing-translation-program-acknowledgements-total-words",
       "page-contributing-translation-program-acknowledgements-oats-title",
       "page-contributing-translation-program-acknowledgements-1",
@@ -222,5 +202,5 @@
       "page-contributing-translation-program-acknowledgements-4"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

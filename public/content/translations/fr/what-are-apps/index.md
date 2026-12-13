@@ -50,7 +50,7 @@ Les applications sont propulsées par des contrats intelligents — des morceaux
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Illustration d'un développeur Ethereum construisant un bloc](./developers-eth-blocks.png)
 
 </div>
 

@@ -23,7 +23,7 @@ Ethereum'da cüzdanlar hızla değişiyor. ethereum.org'da değerlendirme için 
 - **Aktif bir ekip tarafından üzerinde çalışılan** - bu, kaliteyi ve bir kullanıcının soruları için destek almasını sağlamaya yardımcı olur.
 - **Dürüst ve doğru listeleme bilgileri** - projelerden önerilen tüm listelemelerin dürüst ve doğru bilgilerle gelmesi beklenir. Ürününüz açık kaynak olmadığı halde "açık kaynak" olduğunu beyan etmek gibi listeleme bilgilerinde tahrifat yapan ürünler kaldırılacaktır.
 - **İletişim noktası** - Cüzdan için bir iletişim noktası, değişiklikler yapıldığında doğru bilgileri almamıza büyük ölçüde yardımcı olacaktır. Bu, gelecekteki bilgileri toplarken ethereum.org'u güncellemeyi yönetilebilir kılacaktır.
-- **EIP-1559 (tip 2) işlemleri** - cüzdanınız, Ana Ağ Ethereum'daki işlemler için EIP-1559 (tip 2) işlemlerini desteklemelidir.
+- **Ethereum'un mevcut ücret piyasasını destekler** - cüzdanınız, Ethereum Ana Ağı'nda kullandığı hesap ve işlem mekanizmaları için dinamik işlem ücretlerini desteklemeli ve yalnızca eski `gasPrice` işlemlerine dayanmamalıdır. Bu, EIP-1559 işlemleri, EIP-7702 veya ERC-4337 hesap soyutlama yoluyla sağlanabilir.
 - **İyi kullanıcı deneyimi** - Kullanıcı deneyimi (UX) öznel olsa da, birkaç çekirdek ekip üyesi ürünü test eder ve kullanımını zor bulursa, cüzdanı reddetme hakkımızı saklı tutarız ve bunun yerine iyileştirmek için yararlı öneriler sunarız. Bu, çoğunlukla yeni başlayanlardan oluşan kullanıcı tabanımızı korumak için yapılır.
 - **Ethereum odaklı** - Bir cüzdan, öncelikli olarak Ethereum odaklı bir deneyim sunmalıdır. Bu, Ethereum'un (veya herhangi bir katman 2 (l2)'nin) varsayılan ağ olarak ayarlandığı, ERC varlıklarının uygun şekilde desteklendiği ve özelliklerin Ethereum ekosistemiyle uyumlu olduğu anlamına gelir. Kullanıcı arayüzünde alternatif katman 1'lere öncelik veren cüzdanlar listelenmeyecektir. 
 
@@ -46,7 +46,7 @@ Ethereum'da cüzdanlar hızla değişiyor. ethereum.org'da değerlendirme için 
 - **Takaslar** - kullanıcılar cüzdan üzerinden Token takası yapabilirler.
 - **Çok zincirli ağlar** - cüzdanınız, kullanıcıların varsayılan olarak birden fazla Blokzincir ağına erişmesini destekler.
 - **Katman 2 ağları** - cüzdanınız, kullanıcıların varsayılan olarak katman 2 (l2) ağlarına erişmesini destekler.
-- **Gaz ücretlerini özelleştirme** - cüzdanınız, kullanıcıların işlem Gaz ücretlerini (taban ücret, öncelik ücreti, maksimum ücret) özelleştirmesine olanak tanır.
+- **Gaz ücretlerini özelleştirme** - cüzdanınız, kullanıcıların işlem ücretlerini veya önceliklerini ayarlamasına olanak tanır.
 - **ENS desteği** - cüzdanınız, kullanıcıların ENS isimlerine işlem göndermesine olanak tanır.
 - **ERC-20 desteği** - cüzdanınız, kullanıcıların ERC-20 Token sözleşmelerini içe aktarmasına olanak tanır veya ERC-20 Token'larını otomatik olarak sorgular ve görüntüler.
 - **Kripto satın alma** - cüzdanınız, kullanıcıların doğrudan satın almasını ve kripto sistemine katılımını destekler.
@@ -70,6 +70,8 @@ Ethereum'un akışkan doğası gereği, ekipler ve ürünler gelir ve gider, ino
 
 - listelenen tüm cüzdanların ve merkeziyetsiz uygulamaların (dapp'lerin) kriterlerimizi hala karşıladığından emin olmak
 - şu anda listelenenlerden daha fazla kriterimizi karşılayan önerilmiş ürünler olmadığını doğrulamak
+
+ERC-5792 desteği gibi bazı cüzdan özellikleri, cüzdanı derecelendiren [Walletbeat](https://github.com/walletbeat/walletbeat)'ten alınmıştır. Bu değerlerden biri yanlışsa, lütfen Walletbeat'e bir düzeltme gönderin; periyodik olarak oradan yeniden eşzamanlama yapıyoruz. Walletbeat'in kapsamadığı cüzdanlar, düzenli 6 aylık yeniden gönderim yoluyla güncellenir.
 
 ethereum.org açık kaynak topluluğu tarafından sürdürülmektedir ve bunu güncel tutmaya yardımcı olması için topluluğa güveniyoruz. Listelenen cüzdanlar hakkında güncellenmesi gereken herhangi bir bilgi fark ederseniz, lütfen [bir sorun (issue) açın](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) veya [çekme isteği (pull request) gönderin](https://github.com/ethereum/ethereum-org-website/pulls)!
 

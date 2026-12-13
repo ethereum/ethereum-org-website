@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-what-is-ether.json",
-  "generatedAt": "2026-06-29T23:52:03.390Z",
-  "rootHash": "23fbdadcd162",
+  "generatedAt": "2026-12-01T04:28:21.069Z",
+  "rootHash": "d7df88bee852",
   "tree": {
-    "contentHash": "5b01ba7d41d9",
-    "anchorHash": "dd57aea7ba10",
+    "contentHash": "ce4c60d2769e",
+    "anchorHash": "912726f01b52",
     "children": {
       "page-what-is-ether-meta-title": {
         "contentHash": "3e6e276fa4c1",
@@ -261,36 +261,6 @@
           }
         }
       },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-4": {
-        "contentHash": "38ef3f7ea187",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "6b5927aaf7ab",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-5": {
-        "contentHash": "2a99a33d5857",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "75e7df073974",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "page-what-is-ether-how-to-send-and-receive-eth-description-6": {
-        "contentHash": "89cb2da5b6bd",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "33ec8d964ac1",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
       "page-what-is-ether-how-to-send-and-receive-eth-description-7": {
         "contentHash": "14666da878c6",
         "anchorHash": "e3b0c44298fc"
@@ -410,6 +380,10 @@
             "anchorHash": "e3b0c44298fc"
           }
         }
+      },
+      "page-what-is-ether-what-is-the-eth-supply-learn-more": {
+        "contentHash": "3c7c85084512",
+        "anchorHash": "e3b0c44298fc"
       },
       "page-what-is-ether-what-is-the-distribution-of-eth": {
         "contentHash": "916cc56ca68a",
@@ -679,9 +653,6 @@
       "page-what-is-ether-how-to-send-and-receive-eth-description-1",
       "page-what-is-ether-how-to-send-and-receive-eth-description-2",
       "page-what-is-ether-how-to-send-and-receive-eth-description-3",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-4",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-5",
-      "page-what-is-ether-how-to-send-and-receive-eth-description-6",
       "page-what-is-ether-how-to-send-and-receive-eth-description-7",
       "page-what-is-ether-how-to-send-and-receive-eth-description-8",
       "page-what-is-ether-how-to-send-and-receive-eth-callout",
@@ -703,6 +674,7 @@
       "page-what-is-ether-what-is-the-eth-supply-description-4",
       "page-what-is-ether-what-is-the-eth-supply-description-5",
       "page-what-is-ether-what-is-the-eth-supply-description-6",
+      "page-what-is-ether-what-is-the-eth-supply-learn-more",
       "page-what-is-ether-what-is-the-distribution-of-eth",
       "page-what-is-ether-what-is-the-distribution-of-eth-description-1",
       "page-what-is-ether-breakdown",
@@ -741,5 +713,5 @@
       "page-what-is-ether-gas-table-row-3-1"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

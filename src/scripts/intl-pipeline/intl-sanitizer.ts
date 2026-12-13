@@ -1,12 +1,25 @@
 import * as fs from "fs"
 import * as path from "path"
 
+import { changedJsonKeys } from "./lib/gates"
+import {
+  applyBlockComments,
+  type BlockComment,
+  type CodeBlock,
+  extractComments,
+  getCommentSyntax,
+} from "./lib/llm/code-block-extractor"
 import {
   CODE_SPLIT_RE,
+  DIRECTIVE_LINE_RE,
   FENCE_SPLIT_RE,
+  FENCED_BLOCK_RE,
+  fenceLanguage,
+  PROSE_FENCE_TAGS,
   proseLineMask,
   replaceOutsideInlineCode,
 } from "./lib/shared-patterns"
+import { fenceBody, hrefs as gateHrefs } from "./lib/verify-structure"
 
 // franc-min is ESM-only; use dynamic import
 let francDetect: ((text: string) => string) | null = null
@@ -60,6 +73,7 @@ const BLOCK_MDX_COMPONENTS = [
   "InfoBanner",
   "Tabs",
   "TabItem",
+  "Flowchart",
 ]
 
 function listFiles(
@@ -108,10 +122,8 @@ const COMMON_SPELLING_MISTAKES = [
 const CASE_SENSITIVE_SPELLING_MISTAKES = ["Metamask", "Github"]
 
 /**
- * Locales that use non-Latin scripts and require transliteration of brand names.
- * For these languages, brand names should be transliterated into the target script,
- * NOT kept in Latin. The sanitizer should NOT revert transliterated brands to English.
- * Locales that use non-Latin scripts for brand name transliteration.
+ * Non-Latin-script locales: author names are transliterated there, and the
+ * brand-count warning is skipped (see fixProtectedBrandNames).
  */
 const TRANSLITERATION_LOCALES = new Set([
   "hi",
@@ -131,9 +143,9 @@ const TRANSLITERATION_LOCALES = new Set([
 
 /**
  * Brand names that should NEVER be translated in ANY language.
- * These are proper nouns - programming languages, companies, products.
- * For Latin-script languages: must stay in English.
- * For non-Latin-script languages: must be TRANSLITERATED (phonetic), not translated.
+ * These are proper nouns - programming languages, companies, products. They
+ * stay in Latin script in every locale (known-patterns 113), except Ethereum
+ * and Bitcoin, which follow the glossary.
  */
 const PROTECTED_BRAND_NAMES = [
   // Programming languages
@@ -719,6 +731,235 @@ function fixTickerTranspositions(content: string): {
 }
 
 /**
+ * Restore capitals on digit-bearing acronyms (L1, L2s, ERC20) that English
+ * writes in capitals and never in lower case (known-patterns #53, #111).
+ */
+function fixLowercasedAcronyms(
+  translated: string,
+  english: string
+): { content: string; fixCount: number } {
+  const lowerRe = (acronym: string) =>
+    new RegExp(
+      `(?<![A-Za-z0-9_/#.={"\\-])${escapeRegex(acronym.toLowerCase())}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
+      "g"
+    )
+  const englishProse = english
+    .split(CODE_SPLIT_RE)
+    .filter((_, i) => i % 2 === 0)
+    .join("\n")
+  const acronyms = [
+    ...new Set(
+      [
+        ...englishProse.matchAll(
+          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*)s?(?![A-Za-z0-9])/g
+        ),
+      ].map((m) => m[1])
+    ),
+  ].filter((acronym) => !lowerRe(acronym).test(englishProse))
+
+  let fixCount = 0
+  const parts = translated.split(CODE_SPLIT_RE)
+  for (let i = 0; i < parts.length; i += 2) {
+    for (const acronym of acronyms) {
+      parts[i] = parts[i].replace(lowerRe(acronym), (_, plural) => {
+        fixCount++
+        return acronym + plural
+      })
+    }
+    // ETHGlossary's `layer 2 (l2)` entries inject the parenthetical even where
+    // English has no acronym; a lowercase one is never right.
+    parts[i] = parts[i].replace(
+      /([(（])l([1-3])([)）])/g,
+      (_, open, n, close) => {
+        fixCount++
+        return `${open}L${n}${close}`
+      }
+    )
+  }
+  return { content: parts.join(""), fixCount }
+}
+
+/** What an abbreviation strip never touches: code, link targets, URLs, href/src values. */
+const ABBR_PROTECTED_RE = new RegExp(
+  [
+    CODE_SPLIT_RE.source,
+    String.raw`\]\([^)\s]*(?:\([^)\s]*\)[^)\s]*)*\)`,
+    String.raw`https?:\/\/[^\s<>"'\]]+`,
+    String.raw`\b(?:href|src)=(?:"[^"]*"|'[^']*')`,
+  ].join("|"),
+  "g"
+)
+// Groups: 1 space before, 2 token, 3 space after; bidi isolates count as space
+const ADDED_ABBR_RE =
+  /([ \t\u00A0\u3000\u2066-\u2069]*)[(\uFF08][\u2066-\u2069]*([A-Za-z0-9]{2,6})[\u2066-\u2069]*[)\uFF09]([ \t\u00A0\u3000\u2066-\u2069]*)/g
+const NO_SPACE_SCRIPT_RE =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\uFF00-\uFFEF]/u
+const ISOLATE_RE = /[\u2066-\u2069]/g
+// Added on purpose: `(EN)` marks a link to an English-only page
+const KEPT_ABBREVIATIONS = new Set(["EN"])
+
+/** Two or more capitals, or a capital and a digit: PoS, L1, EVM, ZK. */
+function isAbbreviationToken(token: string): boolean {
+  const upper = (token.match(/[A-Z]/g) ?? []).length
+  return upper >= 2 || (upper === 1 && /\d/.test(token))
+}
+
+/**
+ * Isolates around a removed parenthetical: an opener before it and a closer
+ * after it wrapped only the parenthetical and go with it; the rest stay.
+ */
+function survivingIsolates(lead: string, trail: string) {
+  const before = lead.match(ISOLATE_RE) ?? []
+  const after = trail.match(ISOLATE_RE) ?? []
+  // Pair the openers nearest the parenthetical with the closers right after it
+  while (before.length && before.at(-1) !== "\u2069" && after[0] === "\u2069") {
+    before.pop()
+    after.shift()
+  }
+  return {
+    before: before.join(""),
+    after: after.join(""),
+    space: trail.replace(ISOLATE_RE, ""),
+  }
+}
+
+/**
+ * Drop an `(ABBR)` the translation added where the English unit has neither
+ * `(ABBR)` nor the bare token: the model appends the glossary's abbreviation
+ * to a long form English spells out (known-patterns #112, #142). `context`
+ * is the translated unit `translated` belongs to, when it is only a part.
+ */
+function stripAddedAbbreviations(
+  translated: string,
+  english: string,
+  context = translated
+): { content: string; fixCount: number } {
+  let fixCount = 0
+  const tokenRe = (token: string, flags = "") =>
+    new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegex(token.replace(/s$/, ""))}s?(?![A-Za-z0-9])`,
+      flags
+    )
+  const englishText = english.replace(/\{#[^}]*\}/g, " ")
+  // Case-blind in prose only: `web3` covers `(Web3)`, a `/pos/` URL not `(PoS)`
+  const englishProse = englishText.replace(ABBR_PROTECTED_RE, " ")
+  const tokens = (text: string) =>
+    [...text.matchAll(ADDED_ABBR_RE)].map((m) => m[2])
+  // The locale introduced the abbreviation and goes on to use it bare
+  const usedBare = (token: string) =>
+    (context.match(tokenRe(token, "g")) ?? []).length >
+    tokens(context).filter((t) => t === token).length
+  const inEnglish = (token: string) =>
+    tokenRe(token).test(englishText) ||
+    tokenRe(token, "i").test(englishProse) ||
+    usedBare(token)
+  // An English `(USA)` the locale rendered as `(AS)`: its parenthetical is not added
+  const localized = tokens(englishText).some(
+    (t) => isAbbreviationToken(t) && !tokenRe(t, "i").test(context)
+  )
+  if (localized) return { content: translated, fixCount }
+  const strip = (prose: string, before: string, after: string) =>
+    prose.replace(
+      ADDED_ABBR_RE,
+      (
+        match: string,
+        lead: string,
+        token: string,
+        trail: string,
+        offset: number
+      ) => {
+        const prev = offset > 0 ? prose[offset - 1] : before
+        if (!prev || /[\s[(]/.test(prev)) return match
+        // Inside emphasis (`**(WETH)**`) removal would leave bare markers
+        if (!lead && /[*_]/.test(prev)) return match
+        if (!isAbbreviationToken(token) || KEPT_ABBREVIATIONS.has(token))
+          return match
+        if (inEnglish(token)) return match
+        fixCount++
+        const next = prose[offset + match.length] ?? after
+        const iso = survivingIsolates(lead, trail)
+        // CJK on both sides joins; next to Latin or digits one space stays
+        const joined =
+          NO_SPACE_SCRIPT_RE.test(prev) &&
+          (!next || NO_SPACE_SCRIPT_RE.test(next))
+        return iso.before + (joined ? "" : iso.space) + iso.after
+      }
+    )
+  let out = ""
+  let last = 0
+  for (const m of translated.matchAll(ABBR_PROTECTED_RE)) {
+    out += strip(translated.slice(last, m.index), out.slice(-1), m[0][0]) + m[0]
+    last = m.index + m[0].length
+  }
+  out += strip(translated.slice(last), out.slice(-1), "")
+  return { content: out, fixCount }
+}
+
+/**
+ * {@link stripAddedAbbreviations} per section: a heading's section is judged
+ * against the English section with the same `{#id}` (the whole English file
+ * when it has none), the text before the first heading against English's.
+ * With `baseline`, only prose lines the locale file did not already have are
+ * touched: kept, restored and untouched lines stay as committed.
+ */
+function stripAddedAbbreviationsMd(
+  translated: string,
+  english: string,
+  baseline?: string
+): { content: string; fixCount: number } {
+  const sections = (md: string) => {
+    const lines = md.split("\n")
+    const prose = proseLineMask(lines)
+    const out: { id: string; lines: string[]; prose: boolean[] }[] = [
+      { id: "", lines: [], prose: [] },
+    ]
+    lines.forEach((line, i) => {
+      const id = prose[i] && line.match(/^#{1,6}\s.*\{#([^}\s]+)\}\s*$/)?.[1]
+      if (id) out.push({ id, lines: [], prose: [] })
+      const cur = out[out.length - 1]
+      cur.lines.push(line)
+      cur.prose.push(prose[i])
+    })
+    return out.filter((s) => s.lines.length)
+  }
+  const englishById = new Map(
+    sections(english).map((s) => [s.id, s.lines.join("\n")])
+  )
+  // A link target or URL copied from English is no new text
+  const mask = (line: string) =>
+    line.replace(ABBR_PROTECTED_RE, "\u0000").replace(/\{#[^}]*\}/g, "\u0000")
+  const committed = new Map<string, number>()
+  for (const line of baseline?.split("\n").map(mask) ?? [])
+    committed.set(line, (committed.get(line) ?? 0) + 1)
+  let fixCount = 0
+  const content = sections(translated)
+    .map((s) => {
+      const en = englishById.get(s.id) ?? english
+      const text = s.lines.join("\n")
+      if (baseline === undefined) {
+        const r = stripAddedAbbreviations(text, en)
+        fixCount += r.fixCount
+        return r.content
+      }
+      return s.lines
+        .map((line, i) => {
+          const left = committed.get(mask(line)) ?? 0
+          if (left > 0) {
+            committed.set(mask(line), left - 1)
+            return line
+          }
+          if (!s.prose[i]) return line
+          const r = stripAddedAbbreviations(line, en, text)
+          fixCount += r.fixCount
+          return r.content
+        })
+        .join("\n")
+    })
+    .join("\n")
+  return { content, fixCount }
+}
+
+/**
  * Fix case-sensitive brand capitalization mistakes.
  *
  * Maps wrong-case variants to canonical forms. Skips URLs (github.com etc.)
@@ -926,12 +1167,9 @@ function fixProtectedBrandNames(
     )
   }
 
-  // Warn: Brand names with count mismatches in body content
-  // SKIP for non-Latin locales -- brands are transliterated, won't match Latin regex
-  if (isTranslitLang) {
-    // For transliteration languages, brand count mismatches are expected
-    // (brands appear in native script, not Latin). No warnings needed.
-  } else {
+  // Off for non-Latin locales: older pages there transliterate brands, so it
+  // floods (counts in the sanitizer reference doc)
+  if (!isTranslitLang) {
     for (const brand of PROTECTED_BRAND_NAMES) {
       const brandRegex = new RegExp(`\\b${escapeRegex(brand)}\\b`, "g")
       const inEnglish = englishContent.match(brandRegex)
@@ -1241,6 +1479,373 @@ function warnCodeFenceContentDrift(
   }
 
   return warnings
+}
+
+/**
+ * Backstop for known-patterns 114: restore translated directive comment lines
+ * from the English fence with the same index, language and line position.
+ */
+function restoreDirectiveComments(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const englishFences = [...englishContent.matchAll(FENCED_BLOCK_RE)]
+  const fences = [...content.matchAll(FENCED_BLOCK_RE)]
+  if (englishFences.length !== fences.length) return { content, fixCount: 0 }
+
+  let fixCount = 0
+  let out = ""
+  let last = 0
+  fences.forEach((fence, i) => {
+    const english = englishFences[i]
+    const body = fence[4]
+    const englishBody = english[4]
+    // Empty fences match the regex's second alternative (groups 5-7)
+    const language = fenceLanguage(english[3] ?? english[7] ?? "")
+    if (
+      body === undefined ||
+      englishBody === undefined ||
+      fenceLanguage(fence[3] ?? fence[7] ?? "") !== language ||
+      PROSE_FENCE_TAGS.has(language)
+    ) {
+      return
+    }
+    const lines = body.split("\n")
+    const englishLines = englishBody.split("\n")
+    if (lines.length !== englishLines.length) return
+    const directiveRe =
+      getCommentSyntax(language) === "js"
+        ? DIRECTIVE_LINE_RE.js
+        : DIRECTIVE_LINE_RE.hash
+    englishLines.forEach((englishLine, ln) => {
+      const directive = englishLine.match(directiveRe)
+      const line = lines[ln]
+      if (!directive || !line.startsWith(directive[1])) return
+      // A `/* directive */` may be followed by a translated comment: restore only up to `*/`
+      const close = directive[1].endsWith("/*")
+        ? englishLine.indexOf("*/", directive[1].length)
+        : -1
+      let restored = englishLine
+      if (close >= 0) {
+        const ownClose = line.indexOf("*/", directive[1].length)
+        if (ownClose < 0) return
+        restored = englishLine.slice(0, close + 2) + line.slice(ownClose + 2)
+      }
+      if (restored === line) return
+      lines[ln] = restored
+      fixCount++
+    })
+    const restored = lines.join("\n")
+    if (restored === body) return
+    const bodyStart = fence.index + fence[0].indexOf("\n") + 1
+    out += content.slice(last, bodyStart) + restored
+    last = bodyStart + body.length
+  })
+  return { content: out + content.slice(last), fixCount }
+}
+
+const openParens = (s: string) => (s.match(/[(（]/g) ?? []).length
+
+/** Contents of each top-level `(...)` / `（...）` group, nested groups kept inside */
+function parentheticals(text: string): string[] {
+  const groups: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "(" || text[i] === "（") {
+      if (depth++ === 0) start = i + 1
+    } else if ((text[i] === ")" || text[i] === "）") && depth > 0) {
+      if (--depth === 0) groups.push(text.slice(start, i))
+    }
+  }
+  return groups
+}
+
+// English-only function words; `on`, `to`, `a`, `in` are words in fr/pl/es/it/de too
+const ENGLISH_WORD_RE =
+  /\b(?:the|of|for|and|or|is|are|it|with|that|this|not|used|kept|never|always|often|generally|should|must)\b/gi
+
+/**
+ * A comment that gained a parenthetical shaped like an ETHGlossary note: plain
+ * English of several words ("A digital asset on Ethereum ...") that the English
+ * comment doesn't have, with at least two distinct English function words.
+ * Short glosses like "(NFT)", "(check the user balance)" and translated asides
+ * in Latin-script languages pass.
+ */
+function hasPastedNote(translated: string, english: string): boolean {
+  if (openParens(translated) <= openParens(english)) return false
+  const source = english.toLowerCase()
+  return parentheticals(translated).some((inner) => {
+    const words = inner.match(/[A-Za-z]+/g) ?? []
+    return (
+      /^[\x20-\x7E]+$/.test(inner) &&
+      new Set(
+        [...inner.matchAll(ENGLISH_WORD_RE)].map((m) => m[0].toLowerCase())
+      ).size >= 2 &&
+      words.length >= 2 &&
+      (inner.trim().endsWith(".") || words.length >= 4) &&
+      !source.includes(inner.toLowerCase())
+    )
+  })
+}
+
+/**
+ * Backstop for known-patterns 116-118, per non-prose fence that lines up with
+ * the English fence at its index (same tag, at least half its code lines
+ * matching): code lines that drifted from English come back from English
+ * (stripped indentation, a swapped line, translated program input), and a
+ * comment with a pasted glossary note (`hasPastedNote`) gets its English text
+ * back. With a different line count, only a fence English has no comment in
+ * is restored, whole.
+ */
+function restoreFenceCode(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const englishFences = [...englishContent.matchAll(FENCED_BLOCK_RE)]
+  const fences = [...content.matchAll(FENCED_BLOCK_RE)]
+  if (englishFences.length !== fences.length) return { content, fixCount: 0 }
+
+  let fixCount = 0
+  let out = ""
+  let last = 0
+  fences.forEach((fence, i) => {
+    const english = englishFences[i]
+    const body = fence[4]
+    const englishBody = english[4]
+    const language = fenceLanguage(english[3] ?? english[7] ?? "")
+    if (
+      body === undefined ||
+      englishBody === undefined ||
+      fenceLanguage(fence[3] ?? fence[7] ?? "") !== language ||
+      PROSE_FENCE_TAGS.has(language) ||
+      // A fence moved to another indent level: restoring only its body would mix the two
+      (fence[1] ?? fence[5] ?? "") !== (english[1] ?? english[5] ?? "")
+    ) {
+      return
+    }
+    const lines = body.split("\n")
+    const englishLines = englishBody.split("\n")
+    const englishComments = extractComments(englishBody, language).comments
+    const block: CodeBlock = { index: i, language, content: body, indent: "" }
+
+    if (lines.length !== englishLines.length) {
+      const theirs = englishLines.map((l) => l.trim()).filter(Boolean)
+      const ours = new Set(lines.map((l) => l.trim()))
+      if (
+        englishComments.length === 0 &&
+        theirs.filter((l) => ours.has(l)).length * 2 >= theirs.length
+      ) {
+        block.content = englishBody
+        fixCount++
+      }
+    } else {
+      const code = extractComments(body, language).strippedCode.split("\n")
+      const englishCode = extractComments(
+        englishBody,
+        language
+      ).strippedCode.split("\n")
+      const gateForm = (s: string) => s.replace(/[ \t]+$/, "")
+      let matched = 0
+      let total = 0
+      const drifted: number[] = []
+      englishCode.forEach((en, ln) => {
+        const ours = code[ln] ?? ""
+        if (gateForm(en) !== gateForm(ours)) drifted.push(ln)
+        if (!en.trim() && !ours.trim()) return
+        total++
+        if (en.trim() === ours.trim()) matched++
+      })
+      if (drifted.length && matched * 2 >= total) {
+        for (const ln of drifted) {
+          const ours = code[ln]
+          const theirs = englishCode[ln]
+          const rest = lines[ln].slice(ours.length)
+          if (
+            !rest ||
+            !lines[ln].startsWith(ours) ||
+            !englishLines[ln].startsWith(theirs) ||
+            (!theirs.trim() && ours.trim())
+          ) {
+            lines[ln] = englishLines[ln]
+          } else if (!theirs.trim()) {
+            // Indentation only: English indent, translated comment
+            lines[ln] = theirs + rest
+          } else {
+            // Keep the translated trailing comment and a gap before its marker
+            const gap = /[ \t]*$/.exec(ours)![0] || " "
+            lines[ln] = theirs.trimEnd() + gap + rest
+          }
+        }
+        const restored = lines.join("\n")
+        // All or nothing: a half-fixed fence would no longer match the gate's baseline
+        if (
+          fenceBody(restored, language) === fenceBody(englishBody, language)
+        ) {
+          block.content = restored
+          fixCount += drifted.length
+        }
+      }
+    }
+
+    const comments = extractComments(block.content, language).comments
+    if (
+      comments.length === englishComments.length &&
+      comments.every((c, k) => c.line === englishComments[k].line)
+    ) {
+      const found: BlockComment[] = []
+      const translations: Record<string, string> = {}
+      comments.forEach((comment, k) => {
+        const englishText = englishComments[k].text
+        if (!hasPastedNote(comment.text, englishText)) return
+        translations[`c${found.length}`] = englishText
+        found.push({ block, comment })
+      })
+      applyBlockComments(found, translations)
+      fixCount += found.length
+    }
+
+    if (block.content === body) return
+    const bodyStart = fence.index + fence[0].indexOf("\n") + 1
+    out += content.slice(last, bodyStart) + block.content
+    last = bodyStart + body.length
+  })
+  return { content: out + content.slice(last), fixCount }
+}
+
+const CODE_LINK_RE = /\[(`[^`\n]+`)\]\(([^()\s]+)\)/g
+
+/**
+ * Backstop for known-patterns 118: link text that is a lone code span (a file
+ * name such as `Cache.sol`) is code, so it comes back from the English link to
+ * the same URL when English has exactly one code span for it.
+ */
+function restoreLinkTextCode(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const byUrl = new Map<string, Set<string>>()
+  englishContent.split(FENCE_SPLIT_RE).forEach((part, i) => {
+    if (i % 2 === 1) return
+    for (const [, span, url] of part.matchAll(CODE_LINK_RE)) {
+      byUrl.set(url, (byUrl.get(url) ?? new Set()).add(span))
+    }
+  })
+  let fixCount = 0
+  const restored = content
+    .split(FENCE_SPLIT_RE)
+    .map((part, i) =>
+      i % 2 === 1
+        ? part
+        : part.replace(CODE_LINK_RE, (whole, span: string, url: string) => {
+            const english = byUrl.get(url)
+            if (!english || english.size !== 1 || english.has(span))
+              return whole
+            fixCount++
+            return `[${[...english][0]}](${url})`
+          })
+    )
+    .join("")
+  return { content: restored, fixCount }
+}
+
+const INTERNAL_LINK_RE = /(?<!!)\[(?!!\[)([^\]\n]*)\]\((\/[^)\s]*)\)/g
+
+/**
+ * Internal markdown links in prose, with their offset in `text`. Fences,
+ * inline code, HTML comments and frontmatter only show link syntax.
+ */
+function internalLinks(text: string) {
+  const out: { href: string; label: string; start: number; end: number }[] = []
+  const fm = text.match(/^---\n[\s\S]*?\n---(?:\n|$)/)?.[0].length ?? 0
+  let offset = 0
+  text.split(FENCE_SPLIT_RE).forEach((part, i) => {
+    if (i % 2 === 0) {
+      const masked = [...part.matchAll(/`[^`\n]+`|<!--[\s\S]*?-->/g)].map(
+        (m) => [m.index ?? 0, (m.index ?? 0) + m[0].length]
+      )
+      for (const m of part.matchAll(INTERNAL_LINK_RE)) {
+        const at = m.index ?? 0
+        if (offset + at < fm) continue
+        if (masked.some(([s, e]) => s <= at && at < e)) continue
+        const start = offset + at
+        out.push({
+          href: m[2],
+          label: m[1],
+          start,
+          end: start + m[0].length,
+        })
+      }
+    }
+    offset += part.length
+  })
+  return out
+}
+
+/**
+ * Backstop for known-patterns #128: the model links a term English links once
+ * a second time (zh-tw `/glossary/#gas`), and the gate fails the file on the
+ * href count. Surplus copies become plain text. The copies kept are the ones
+ * that line up with English's sequence of internal links (longest common
+ * subsequence), so the added link goes, not the original.
+ */
+function unwrapSurplusInternalLinks(
+  content: string,
+  englishContent: string
+): { content: string; fixCount: number } {
+  const en = internalLinks(englishContent).map((l) => l.href)
+  const tr = internalLinks(content)
+  const count = (xs: string[]) => {
+    const m = new Map<string, number>()
+    for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1)
+    return m
+  }
+  const enCount = count(en)
+  // Never more than the gate itself counts over, which includes images and
+  // JSX `href`s these links leave out
+  const gateEn = count(gateHrefs(englishContent))
+  const gateTr = count(gateHrefs(content))
+  const surplus = new Map<string, number>()
+  for (const [href, n] of count(tr.map((l) => l.href))) {
+    const want = enCount.get(href) ?? 0
+    const over = Math.min(
+      n - want,
+      (gateTr.get(href) ?? 0) - (gateEn.get(href) ?? 0)
+    )
+    if (want > 0 && over > 0) surplus.set(href, over)
+  }
+  if (surplus.size === 0) return { content, fixCount: 0 }
+
+  // lcs[i][j]: common subsequence length of tr[i..] and en[j..]
+  const lcs = Array.from({ length: tr.length + 1 }, () =>
+    new Array<number>(en.length + 1).fill(0)
+  )
+  for (let i = tr.length - 1; i >= 0; i--)
+    for (let j = en.length - 1; j >= 0; j--)
+      lcs[i][j] =
+        tr[i].href === en[j]
+          ? lcs[i + 1][j + 1] + 1
+          : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+  const aligned = new Set<number>()
+  for (let i = 0, j = 0; i < tr.length && j < en.length; ) {
+    if (tr[i].href === en[j]) {
+      aligned.add(i)
+      i++
+      j++
+    } else if (lcs[i + 1][j] >= lcs[i][j + 1]) i++
+    else j++
+  }
+
+  const drop = tr.filter((l, i) => {
+    const left = surplus.get(l.href) ?? 0
+    if (left === 0 || aligned.has(i)) return false
+    surplus.set(l.href, left - 1)
+    return true
+  })
+  let out = content
+  for (const l of drop.reverse())
+    out = out.slice(0, l.start) + l.label + out.slice(l.end)
+  return { content: out, fixCount: drop.length }
 }
 
 /**
@@ -1785,13 +2390,33 @@ function syncHeaderIdsWithEnglish(
   return result
 }
 
+/** Predicate: does an offset of `md` fall inside a code fence or inline code? */
+function codeOffsets(md: string): (offset: number) => boolean {
+  const spans = [...md.matchAll(CODE_SPLIT_RE)].map(
+    (m) => [m.index, m.index + m[0].length] as const
+  )
+  return (offset) => {
+    let lo = 0
+    let hi = spans.length - 1
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1
+      if (offset < spans[mid][0]) hi = mid - 1
+      else if (offset >= spans[mid][1]) lo = mid + 1
+      else return true
+    }
+    return false
+  }
+}
+
 function normalizeBlockHtmlLines(md: string): string {
   for (const tag of BLOCK_HTML_TAGS) {
-    // Use [ \t]* (horizontal whitespace) instead of \s* to preserve blank lines
-    const inlineCloseRe = new RegExp(`([^\\n])[ \\t]*</${tag}>`, "g")
+    // `\S` before the closer: an indented closer is already on its own line.
+    const inlineCloseRe = new RegExp(`(\\S)[ \\t]*</${tag}>`, "g")
+    const inCode = codeOffsets(md)
     md = md.replace(
       inlineCloseRe,
       (match: string, before: string, offset: number) => {
+        if (inCode(offset + match.lastIndexOf("</"))) return match
         // Find start of current line
         const lineStart = md.lastIndexOf("\n", offset) + 1
         const lineContent = md.slice(lineStart, offset + match.length)
@@ -1958,9 +2583,11 @@ function fixBlockComponentLineBreaks(md: string): {
 
   for (const component of BLOCK_MDX_COMPONENTS) {
     // Fix inline closing tags: content</Component> → content\n</Component>
-    // Use [ \t]* (horizontal whitespace) instead of \s* to preserve blank lines
-    const inlineCloseRe = new RegExp(`([^\\n])[ \\t]*</${component}>`, "g")
-    content = content.replace(inlineCloseRe, (_, before) => {
+    // `\S` before the closer: an indented closer is already on its own line.
+    const inlineCloseRe = new RegExp(`(\\S)[ \\t]*</${component}>`, "g")
+    let inCode = codeOffsets(content)
+    content = content.replace(inlineCloseRe, (match, before, offset) => {
+      if (inCode(offset + match.lastIndexOf("</"))) return match
       fixCount++
       return `${before}\n</${component}>`
     })
@@ -1968,11 +2595,15 @@ function fixBlockComponentLineBreaks(md: string): {
     // Fix inline opening tags: <Component>content → <Component>\ncontent
     // Match any non-newline character after the tag (including other tags)
     // Use (?![A-Za-z]) after component name to prevent "Alert" matching "AlertTitle"
+    // `>` inside `{}` (`icon={<Fish />}`) or a quoted value (`title="A > B"`)
+    // does not end the tag; a self-closing tag has no content to split off.
     const inlineOpenRe = new RegExp(
-      `(<${component}(?![A-Za-z])[^>]*>)([^\\n])`,
+      `(<${component}(?![A-Za-z])(?:[^>{"]|"[^"\\n]*"|\\{[^}]*\\})*>)([^\\n])`,
       "g"
     )
-    content = content.replace(inlineOpenRe, (_, tag, after) => {
+    inCode = codeOffsets(content)
+    content = content.replace(inlineOpenRe, (match, tag, after, offset) => {
+      if (tag.endsWith("/>") || inCode(offset)) return match
       fixCount++
       return `${tag}\n${after}`
     })
@@ -2204,6 +2835,9 @@ function fixCrowdinSplitBackticks(
   for (let i = 0; i < translatedLines.length; i++) {
     const line = translatedLines[i]
     if (line.startsWith("```") || line.startsWith("~~~")) continue
+    // A premature close leaves an odd backtick count; on an even line the gap
+    // between two correct spans would otherwise read as a split span.
+    if ((line.match(/`/g) ?? []).length % 2 === 0) continue
 
     for (const engCode of engCodeSpans) {
       // Build a pattern that matches the English code content split by
@@ -2539,6 +3173,78 @@ function fixAsciiGuillemets(content: string): {
 }
 
 /**
+ * Mixed damage (`dir="ltr”»`): a smart quote right before `»` closes an
+ * ASCII-opened value, unless a later `"` before the next tag could close it
+ * (ru `title="«Проект “X”» и «Мерж»" href="/x"`).
+ */
+function closesMixedQuote(s: string, i: number, quote: string): boolean {
+  if (quote !== '"' || s[i + 1] !== "\u00BB") return false
+  if (!/[\u201C-\u201F]/.test(s[i])) return false
+  const lineEnd = s.indexOf("\n", i)
+  const rest = s.slice(
+    i + 2,
+    lineEnd < 0 ? i + 502 : Math.min(lineEnd, i + 502)
+  )
+  const tagAt = rest.search(/<\/?[A-Za-z]/)
+  let scope = tagAt < 0 ? rest : rest.slice(0, tagAt)
+  // A multi-line tag goes on below; in a blockquote a `>` line is prose
+  const next = s.slice(lineEnd + 1, lineEnd + 200)
+  const inQuote = s[s.lastIndexOf("\n", i) + 1] === ">"
+  if (
+    tagAt < 0 &&
+    lineEnd >= 0 &&
+    i + 2 + rest.length === lineEnd &&
+    (TAG_CONTINUES_RE.test(next) || (!inQuote && TAG_END_LINE_RE.test(next)))
+  ) {
+    scope += " >"
+  }
+  for (let k = 0; k < scope.length; k++) {
+    if (scope[k] !== '"') continue
+    // A quote right after `name=` opens a value; a link title quote ends with `)`
+    if (/=\s*$/.test(scope.slice(Math.max(0, k - 20), k))) continue
+    VALUE_CLOSE_RE.lastIndex = k + 1
+    if (VALUE_CLOSE_RE.test(scope)) return false
+  }
+  return true
+}
+
+const TAG_CONTINUES_RE = /^[ \t]*(?:[A-Za-z_$][\w:.$-]*\s*=|\/>)/
+const TAG_END_LINE_RE = /^[ \t]*>[ \t]*(?:\n|$)/
+
+/**
+ * True when offset `end` of `s` is inside a quoted attribute value of a
+ * still-open tag. Looks back at most 500 chars to stay O(local).
+ */
+function insideQuotedTagValue(s: string, end: number): boolean {
+  const floor = Math.max(0, end - 500)
+  let start = end - 1
+  while (
+    start >= floor &&
+    !(s[start] === "<" && /[A-Za-z]/.test(s[start + 1] ?? ""))
+  ) {
+    start--
+  }
+  if (start < floor) return false
+  // A quote opens a value only after `=`; an unquoted `»` may be the tag's `>`
+  let quote = ""
+  let prev = ""
+  for (let i = start; i < end; i++) {
+    const c = s[i]
+    if (quote) {
+      if (c === quote || closesMixedQuote(s, i, quote)) {
+        quote = ""
+      }
+    } else if ((c === '"' || c === "'") && prev === "=") {
+      quote = c
+    } else if (c === ">" || c === "\u00BB") {
+      return false
+    }
+    if (!/\s/.test(c)) prev = c
+  }
+  return quote !== ""
+}
+
+/**
  * Fix Unicode guillemets (U+00AB, U+00BB) that replace < or > in HTML tags.
  *
  * Gemini/Crowdin sometimes substitutes the right guillemet for > when closing
@@ -2559,25 +3265,31 @@ function fixGuillemetsInHtmlTags(content: string): {
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue
 
-    // Process line by line for context
-    const lines = parts[i].split("\n")
+    // Process line by line for context; fixes keep lengths, so offsets into
+    // the original part locate a match for the multi-line tag check
+    const text = parts[i]
+    const lines = text.split("\n")
+    let lineStart = 0
     for (let j = 0; j < lines.length; j++) {
+      const lineOffset = lineStart
+      lineStart += lines[j].length + 1
       // Match complete tag-like patterns with guillemets replacing < or >
       // Pattern 1: «tagname attr="val"»  or «/tagname» (guillemets as < and >)
       // Must contain tag-like syntax: attributes (=, quotes) or be a closing tag (/)
       lines[j] = lines[j].replace(
         /\u00AB(\/?[a-zA-Z][\w]*(?:\s[^>\u00BB]*)?)[>\u00BB]/g,
-        (match, inner) => {
+        (match, inner, offset: number) => {
+          const asTag = () => {
+            if (insideQuotedTagValue(text, lineOffset + offset)) {
+              return match
+            }
+            fixCount++
+            return "<" + inner + ">"
+          }
           // Closing tag: «/span» -- always valid
-          if (inner.startsWith("/")) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (inner.startsWith("/")) return asTag()
           // Opening tag with attributes: «span dir="ltr"» -- has = or quotes
-          if (/[="']/.test(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (/[="']/.test(inner)) return asTag()
           // Simple tag: «br» «i» «b» -- only known HTML tag names
           // Whitelist prevents false positives on guillemet-quoted words
           // like «cat» «dog» «null» which are legitimate quotation marks
@@ -2607,19 +3319,26 @@ function fixGuillemetsInHtmlTags(content: string): {
             "sub",
             "sup",
           ])
-          if (KNOWN_SHORT_HTML_TAGS.has(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (KNOWN_SHORT_HTML_TAGS.has(inner)) return asTag()
           return match
         }
       )
 
       // Pattern 2: <tagname ...» (right guillemet as >, left < is correct)
-      lines[j] = lines[j].replace(/<([^<>]*)\u00BB/g, (_, inner) => {
-        fixCount++
-        return "<" + inner + ">"
-      })
+      // A guillemet inside a quoted value is a quotation mark (`title="« post-IA »"`)
+      lines[j] = lines[j].replace(
+        /<([^<>]*)\u00BB/g,
+        (match, inner, offset: number, line: string) => {
+          // The following lines tell a multi-line tag from prose
+          const ahead = text.slice(lineStart, lineStart + 600)
+          const at = offset + match.length - 1
+          if (insideQuotedTagValue(line + "\n" + ahead, at)) {
+            return match
+          }
+          fixCount++
+          return "<" + inner + ">"
+        }
+      )
     }
     parts[i] = lines.join("\n")
   }
@@ -3518,9 +4237,12 @@ function escapeMdxAngleBrackets(content: string): {
  * Restore a dropped `</p>` closing tag on a single-line block paragraph.
  * Translation sometimes drops the closing `</p>` (e.g. inside `<AlertContent>`),
  * leaving an unclosed `<p>` that breaks MDX. Uses a conservative heuristic to
- * avoid touching genuinely multi-line `<p>...</p>` blocks: only appends `</p>`
- * when the next non-blank line begins with another tag (`<`), which means the
- * paragraph text could not legitimately continue there. Skips fenced code.
+ * avoid touching genuinely multi-line `<p>...</p>` blocks: the `<p>` line must
+ * carry text, the next non-blank line must open another `<p>` or a component,
+ * or close something other than the paragraph, and no `</p>` may follow before
+ * a blank line or the next `<p>`. A bare `<p>` opens a block, and a line
+ * starting with `<a>` or `<Emoji />` can continue the paragraph (a language
+ * that puts the link first). Skips fenced code.
  */
 function fixUnclosedParagraphTags(content: string): {
   content: string
@@ -3543,6 +4265,7 @@ function fixUnclosedParagraphTags(content: string): {
 
     const trimmed = line.trim()
     if (!/^<p(\s|>)/.test(trimmed)) continue
+    if (!trimmed.replace(/^<p(\s[^>]*)?>/, "").trim()) continue
 
     const opens = (line.match(/<p(\s|>)/g) || []).length
     const closes = (line.match(/<\/p>/g) || []).length
@@ -3554,12 +4277,19 @@ function fixUnclosedParagraphTags(content: string): {
     if (j >= lines.length) continue
     const nextTrimmed = lines[j].trim()
 
-    // Only restore if the next line starts a tag — prose continuation would
-    // mean this is a legitimate multi-line paragraph and we must not touch it.
-    if (nextTrimmed.startsWith("<")) {
-      lines[i] = line + "</p>"
-      fixCount++
+    if (!/^(<\/(?!p>)|<p(\s|>)|<[A-Z])/.test(nextTrimmed)) continue
+    let closed = false
+    for (let k = j; k < lines.length; k++) {
+      const next = lines[k].trim()
+      if (!next || /^<p(\s|>)/.test(next)) break
+      if (next.includes("</p>")) {
+        closed = true
+        break
+      }
     }
+    if (closed) continue
+    lines[i] = line + "</p>"
+    fixCount++
   }
 
   return { content: lines.join("\n"), fixCount }
@@ -3988,9 +4718,10 @@ function fixDroppedAutolinkClose(content: string): {
     // (a) Dropped `>`: autolink open `](<`, a URL containing a parenthesised
     // segment, optionally followed by a stray duplicate `)`, and NOT already
     // followed by the closing `>`. The negative lookahead leaves correct
-    // `](<URL>)` untouched.
+    // `](<URL>)` untouched, and a URL that continues past the parenthesised
+    // segment (`...-(java-ethereum)/5dfa...>)`, `...-(1).pdf>)`).
     parts[i] = parts[i].replace(
-      /\]\(<(https?:\/\/[^\s<>]*\([^\s<>()]*\))\)?(?!>)/g,
+      /\]\(<(https?:\/\/[^\s<>]*\([^\s<>()]*\))\)?(?![^\s<>]*>)/g,
       (_, url) => {
         fixCount++
         return `](<${url}>)`
@@ -4840,6 +5571,11 @@ function processMarkdownFile(
     (n) => `Fixed ${n} guillemet(s) replacing < or > in HTML tags`
   )
   applyFix(
+    () => fixSmartQuotesInJsxAttributes(content),
+    (n) =>
+      `Fixed smart quotes in ${n} JSX tag attribute(s) after guillemet repair`
+  )
+  applyFix(
     () => fixMissingComponentClosingTags(content),
     (n) => `Fixed ${n} missing component closing tag(s)`
   )
@@ -4985,6 +5721,14 @@ function processMarkdownFile(
     content = brandResult.content
     issues.push(...brandResult.warnings)
 
+    const acronymResult = fixLowercasedAcronyms(content, englishMd)
+    if (acronymResult.fixCount > 0) {
+      issues.push(
+        `Restored capitals on ${acronymResult.fixCount} lowercased acronym(s)`
+      )
+    }
+    content = acronymResult.content
+
     // Restore abbreviations stripped from parentheses
     const abbrevResult = restoreStrippedAbbreviations(content, englishMd)
     if (abbrevResult.content !== content) {
@@ -5051,6 +5795,24 @@ function processMarkdownFile(
     // Warn on punctuation-only headings (dropped translation text)
     const punctuationHeadingWarnings = warnPunctuationOnlyHeadings(content)
     issues.push(...punctuationHeadingWarnings)
+
+    applyFix(
+      () => restoreDirectiveComments(content, englishMd),
+      (n) => `Restored ${n} translated directive comment(s) in code fences`
+    )
+    applyFix(
+      () => restoreFenceCode(content, englishMd),
+      (n) =>
+        `Restored ${n} drifted code line(s) or glossed comment(s) in code fences`
+    )
+    applyFix(
+      () => restoreLinkTextCode(content, englishMd),
+      (n) => `Restored ${n} translated code span(s) in link text`
+    )
+    applyFix(
+      () => unwrapSurplusInternalLinks(content, englishMd),
+      (n) => `Unwrapped ${n} internal link(s) English has fewer of`
+    )
 
     // Warn on code fence content drift (translated code blocks)
     const codeFenceWarnings = warnCodeFenceContentDrift(content, englishMd)
@@ -5204,6 +5966,11 @@ function processMarkdownFile(
  * The app expects the English key name. This function compares each
  * translated JSON value against its English counterpart and restores
  * the original placeholder names.
+ *
+ * Only names English doesn't have are renamed, to the English names the value
+ * lacks. A value whose names all exist in English is left alone: languages
+ * reorder arguments ("{name}'s screenshot {index}"), and renaming by position
+ * would swap them.
  */
 function fixTranslatedJsonPlaceholders(
   translatedJson: string,
@@ -5233,21 +6000,22 @@ function fixTranslatedJsonPlaceholders(
     const trPlaceholders = trObj[key].match(/\{[a-zA-Z_]\w*\}/g)
     if (!trPlaceholders || trPlaceholders.length === 0) continue
 
-    // If counts match but names differ, map by position
-    if (enPlaceholders.length === trPlaceholders.length) {
-      let val = trObj[key]
-      let changed = false
-      for (let j = 0; j < enPlaceholders.length; j++) {
-        if (trPlaceholders[j] !== enPlaceholders[j]) {
-          val = val.replace(trPlaceholders[j], enPlaceholders[j])
-          changed = true
-        }
-      }
-      if (changed) {
-        trObj[key] = val
-        fixCount++
-      }
-    }
+    if (enPlaceholders.length !== trPlaceholders.length) continue
+    const count = (names: string[], name: string) =>
+      names.filter((p) => p === name).length
+    const unknown = [...new Set(trPlaceholders)].filter(
+      (p) => !enPlaceholders.includes(p)
+    )
+    const missing = [...new Set(enPlaceholders)].filter(
+      (p) => count(trPlaceholders, p) < count(enPlaceholders, p)
+    )
+    if (unknown.length === 0 || unknown.length !== missing.length) continue
+    const rename = new Map(unknown.map((p, j) => [p, missing[j]]))
+    trObj[key] = trObj[key].replace(
+      /\{[a-zA-Z_]\w*\}/g,
+      (p) => rename.get(p) ?? p
+    )
+    fixCount++
   }
 
   if (fixCount === 0) return { content: translatedJson, fixCount }
@@ -5284,6 +6052,94 @@ function convertSpansToJsonBidi(content: string): {
     return `\u2066${inner}\u2069`
   })
   return { content: fixed, fixCount }
+}
+
+/** ICU reads a lone `'` before `<` or `{` as a quote, so `l'<strong>` renders the tag as text. */
+function fixIcuApostropheBeforeSyntax(content: string): {
+  content: string
+  fixCount: number
+} {
+  let fixCount = 0
+  const fixed = content.replace(/(?<!')'(?=[<{])/g, () => {
+    fixCount++
+    return "''"
+  })
+  return { content: fixed, fixCount }
+}
+
+/** fixLowercasedAcronyms per value, against the same key's English */
+function fixJsonLowercasedAcronyms(
+  translatedJson: string,
+  englishJson: string
+) {
+  return fixJsonValues(translatedJson, englishJson, fixLowercasedAcronyms)
+}
+
+/** stripAddedAbbreviations per value of `keys`, against the same key's English */
+function stripJsonAddedAbbreviations(
+  translatedJson: string,
+  englishJson: string,
+  keys?: string[]
+) {
+  return fixJsonValues(
+    translatedJson,
+    englishJson,
+    stripAddedAbbreviations,
+    keys && new Set(keys)
+  )
+}
+
+/**
+ * Drop added abbreviation parentheticals from what this run translated: in an
+ * incremental run only the JSON messages it translated
+ * ({@link changedJsonKeys}) and the markdown lines the locale file did not
+ * have, so committed text never changes; a full translation is all new.
+ */
+export function stripRunAbbreviations(opts: {
+  fileType: "markdown" | "json"
+  output: string
+  english: string
+  baseline?: string
+  baselineEnglish?: string
+}): { content: string; fixCount: number } {
+  if (opts.fileType === "markdown")
+    return stripAddedAbbreviationsMd(opts.output, opts.english, opts.baseline)
+  const keys = opts.baseline === undefined ? undefined : changedJsonKeys(opts)
+  return stripJsonAddedAbbreviations(opts.output, opts.english, keys)
+}
+
+/** Apply a per-unit fix to each string value against the same key's English */
+function fixJsonValues(
+  translatedJson: string,
+  englishJson: string,
+  fix: (
+    translated: string,
+    english: string
+  ) => { content: string; fixCount: number },
+  keys?: Set<string>
+): { content: string; fixCount: number } {
+  let trObj: Record<string, unknown>
+  let enObj: Record<string, unknown>
+  try {
+    trObj = JSON.parse(translatedJson)
+    enObj = JSON.parse(englishJson)
+  } catch {
+    return { content: translatedJson, fixCount: 0 }
+  }
+
+  let fixCount = 0
+  for (const [key, value] of Object.entries(trObj)) {
+    const enVal = enObj[key]
+    if (typeof value !== "string" || typeof enVal !== "string") continue
+    if (keys && !keys.has(key)) continue
+    const result = fix(value, enVal)
+    if (result.fixCount === 0) continue
+    trObj[key] = result.content
+    fixCount += result.fixCount
+  }
+
+  if (fixCount === 0) return { content: translatedJson, fixCount }
+  return { content: JSON.stringify(trObj, null, 2) + "\n", fixCount }
 }
 
 function processJsonFile(
@@ -5344,6 +6200,14 @@ function processJsonFile(
     issues.push(`Fixed ${compoundResult.fixCount} known wrong compound term(s)`)
   }
 
+  const apostropheResult = fixIcuApostropheBeforeSyntax(content)
+  if (apostropheResult.fixCount > 0) {
+    content = apostropheResult.content
+    issues.push(
+      `Escaped ${apostropheResult.fixCount} apostrophe(s) before ICU tag/placeholder`
+    )
+  }
+
   // Fix CJK ideographic full stops in JSON values
   if (jsonLocale) {
     const punctResult = fixCrossScriptPunctuation(content, jsonLocale)
@@ -5351,6 +6215,16 @@ function processJsonFile(
       content = punctResult.content
       issues.push(
         `Replaced ${punctResult.fixCount} CJK ideographic full stop(s) with locale-appropriate punctuation`
+      )
+    }
+  }
+
+  if (englishContent) {
+    const acronymResult = fixJsonLowercasedAcronyms(content, englishContent)
+    if (acronymResult.fixCount > 0) {
+      content = acronymResult.content
+      issues.push(
+        `Restored capitals on ${acronymResult.fixCount} lowercased acronym(s)`
       )
     }
   }
@@ -5716,8 +6590,8 @@ function stripLlmArtifactTokens(content: string): {
  * straight `"` inside `<Component attr="value" />` to typographic variants
  * (U+201C, U+201D, U+201E, U+201F), which breaks MDX compilation.
  *
- * Only touches quotes that appear inside `<Tag ...>` or `<Tag ... />` — smart
- * quotes in regular prose are left alone.
+ * Only the delimiters are converted: typographic quotes inside a value
+ * (zh `title="“后AI”是否……"`) are text and stay.
  */
 function fixSmartQuotesInJsxAttributes(content: string): {
   content: string
@@ -5727,22 +6601,104 @@ function fixSmartQuotesInJsxAttributes(content: string): {
 
   const parts = content.split(CODE_SPLIT_RE)
 
-  // Match JSX/HTML tags (self-closing or opening) that contain smart quotes
+  // Match JSX/HTML tags (self-closing or opening) without crossing another
+  // `<` outside `{}` or a blank line; only tags with a smart quote are touched
   const smartQuoteChars = /[\u201C\u201D\u201E\u201F]/
-  const tagPattern = /<[A-Za-z][^>]*[\u201C\u201D\u201E\u201F][^>]*\/?>/g
+  const tagPattern =
+    /<[A-Za-z](?:[^<>{\n]|\n(?!\n)|\{(?:[^{}]|\{[^{}]*\})*\})*>/g
 
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
     if (!smartQuoteChars.test(parts[i])) continue // Fast bail
 
     parts[i] = parts[i].replace(tagPattern, (tag) => {
-      const fixed = tag.replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+      if (!smartQuoteChars.test(tag)) return tag
+      const fixed = convertDelimiterSmartQuotes(tag)
       if (fixed !== tag) fixCount++
       return fixed
     })
   }
 
   return { content: parts.join(""), fixCount }
+}
+
+const ATTR_QUOTE_CHARS = '"\u201C\u201D\u201E\u201F'
+// A quote closes a value only where the tag can go on: its end, a spread `{`,
+// or further attributes up to `=` or the end. After a smart opener a `»`
+// standing in for `>` counts too; after `"` it is likely a quotation mark.
+const SMART_VALUE_END_RE = /\s*\u00BB/y
+const VALUE_CLOSE_RE =
+  /\s*(?:\/\s*)?>|\s*\{|\s*[A-Za-z_$][\w:.$-]*(?:\s+[A-Za-z_$][\w:.$-]*)*\s*=|(?:\s+[A-Za-z_$][\w:.$-]*)+\s*(?:\/\s*)?>/y
+// Within a matched tag its end also counts
+const VALUE_END_RE = new RegExp(`${VALUE_CLOSE_RE.source}|$`, "y")
+
+function endsValue(tag: string, j: number): boolean {
+  VALUE_END_RE.lastIndex = j + 1
+  return VALUE_END_RE.test(tag)
+}
+
+/**
+ * A `»` after the quote may stand in for `>`, but only when nothing later
+ * could close the value or start another attribute (ru `“«Проект “X”» это”`).
+ */
+function endsValueAtGuillemet(tag: string, j: number): boolean {
+  SMART_VALUE_END_RE.lastIndex = j + 1
+  if (!SMART_VALUE_END_RE.test(tag)) return false
+  if (/[A-Za-z_$][\w:.$-]*\s*=/.test(tag.slice(j + 1))) return false
+  for (let k = j + 1; k < tag.length; k++) {
+    if (ATTR_QUOTE_CHARS.includes(tag[k]) && endsValue(tag, k)) return false
+  }
+  return true
+}
+
+/** True when the quote at `j` directly follows `name=` (spaces allowed). */
+function opensValue(tag: string, j: number): boolean {
+  let k = j - 1
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  if (tag[k] !== "=") return false
+  k--
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  return k >= 0 && /[\w$:.-]/.test(tag[k])
+}
+
+/**
+ * Convert the smart-quote delimiters of each value: the opener right after
+ * `=` and the first quote that can close it (an ASCII opener may close smart).
+ */
+function convertDelimiterSmartQuotes(tag: string): string {
+  let out = ""
+  let pos = 0
+  const openRe = /=\s*["\u201C\u201D\u201E\u201F]/g
+  let m: RegExpExecArray | null
+  while ((m = openRe.exec(tag)) !== null) {
+    const open = m.index + m[0].length - 1
+    let close = -1
+    let innerSmart = 0
+    for (let j = open + 1; j < tag.length; j++) {
+      if (!ATTR_QUOTE_CHARS.includes(tag[j])) continue
+      const smart = tag[j] !== '"'
+      // An odd count leaves an inner pair open: this quote closes it, not the value
+      if (!smart || innerSmart % 2 === 0) {
+        if (endsValue(tag, j)) {
+          close = j
+          break
+        }
+        if (tag[open] !== '"' && endsValueAtGuillemet(tag, j)) {
+          close = j
+          break
+        }
+      }
+      if (smart) innerSmart++
+      // A non-closing quote after `name=` opens the next value: this one lost
+      // its closer, so leave the tag broken for the MDX gate, not merged
+      if (opensValue(tag, j)) break
+    }
+    // No closer for this opener means none for any later one either
+    if (close < 0) break
+    out += tag.slice(pos, open) + '"' + tag.slice(open + 1, close) + '"'
+    pos = openRe.lastIndex = close + 1
+  }
+  return out + tag.slice(pos)
 }
 
 /**
@@ -5792,6 +6748,11 @@ export const _testOnly = {
   removeStaleComponents,
   fixBlockComponentLineBreaks,
   fixTickerTranspositions,
+  fixLowercasedAcronyms,
+  fixJsonLowercasedAcronyms,
+  stripAddedAbbreviations,
+  stripAddedAbbreviationsMd,
+  stripJsonAddedAbbreviations,
   fixBrandCapitalization,
   fixMisplacedBacktickAroundJsxFragment,
   escapeMdxAngleBrackets,
@@ -5821,6 +6782,10 @@ export const _testOnly = {
   fixCrowdinSplitBackticks,
   restoreDroppedBackslashEscapes,
   fixCollapsedComponentLineBreaks,
+  restoreDirectiveComments,
+  restoreFenceCode,
+  unwrapSurplusInternalLinks,
+  restoreLinkTextCode,
   // Warnings
   warnPunctuationOnlyHeadings,
   fixBackslashBeforeClosingTag,
@@ -5836,6 +6801,7 @@ export const _testOnly = {
   fixEscapedQuotesInJsxAttributes,
   fixInnerQuotesInJsxAttributes,
   fixTranslatedJsonPlaceholders,
+  fixIcuApostropheBeforeSyntax,
   escapeTildeStrikethrough,
   fixBoldAdjacentNonLatin,
   fixItalicAdjacentNonLatin,

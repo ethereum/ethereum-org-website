@@ -23,7 +23,7 @@ Les portefeuilles évoluent rapidement sur Ethereum. Nous avons essayé de crée
 - **Développé par une équipe active** - cela permet de garantir la qualité et de s'assurer qu'un utilisateur obtiendra de l'aide pour ses questions.
 - **Des informations de référencement honnêtes et précises** - il est attendu que toute suggestion de référencement de projets soit accompagnée d'informations honnêtes et précises. Les produits qui falsifient les informations de référencement, par exemple en déclarant que votre produit est « open source » alors qu'il ne l'est pas, seront supprimés.
 - **Point de contact** - Un point de contact pour le portefeuille nous aidera grandement à obtenir des informations précises lorsque des modifications sont apportées. Cela permettra de garder la mise à jour d'ethereum.org gérable lors de la collecte d'informations futures.
-- **Transactions EIP-1559 (type 2)** - votre portefeuille doit prendre en charge les transactions EIP-1559 (type 2) pour les transactions sur le Réseau principal Ethereum.
+- **Prend en charge le marché des frais actuel d'Ethereum** - votre portefeuille doit prendre en charge les frais de transaction dynamiques pour le compte et les mécanismes de transaction qu'il utilise sur le réseau principal Ethereum, et ne doit pas s'appuyer exclusivement sur les transactions `gasPrice` héritées. Cela peut être satisfait par des transactions EIP-1559, EIP-7702 ou l'abstraction de compte ERC-4337.
 - **Bonne expérience utilisateur** - Bien que l'UX soit subjective, si plusieurs membres de l'équipe principale testent le produit et le trouvent difficile à utiliser, nous nous réservons le droit de rejeter le portefeuille et fournirons plutôt des suggestions utiles pour l'améliorer. Cela est fait pour protéger notre base d'utilisateurs qui est principalement composée de débutants.
 - **Axé sur Ethereum** - Un portefeuille doit offrir une expérience principalement axée sur Ethereum. Cela signifie qu'Ethereum (ou toute couche 2 (l2)) est défini comme le réseau par défaut, que les actifs ERC sont correctement pris en charge et que les fonctionnalités sont alignées sur l'écosystème Ethereum. Les portefeuilles qui donnent la priorité aux couches 1 alternatives dans l'interface utilisateur ne seront pas répertoriés. 
 
@@ -46,7 +46,7 @@ Les portefeuilles évoluent rapidement sur Ethereum. Nous avons essayé de crée
 - **Échanges** - les utilisateurs peuvent échanger des jetons via le portefeuille.
 - **Réseaux multichaînes** - votre portefeuille permet aux utilisateurs d'accéder à plusieurs réseaux de chaînes de blocs par défaut.
 - **Réseaux de couche 2** - votre portefeuille permet aux utilisateurs d'accéder aux réseaux de couche 2 (l2) par défaut.
-- **Personnalisation des frais de gaz** - votre portefeuille permet aux utilisateurs de personnaliser leurs frais de gaz de transaction (frais de base, frais de priorité, frais maximum).
+- **Personnalisation des frais de gaz** - votre portefeuille permet aux utilisateurs d'ajuster leurs frais de transaction ou leur priorité.
 - **Prise en charge d'ENS** - votre portefeuille permet aux utilisateurs d'envoyer des transactions vers des noms ENS.
 - **Prise en charge des ERC-20** - votre portefeuille permet aux utilisateurs d'importer des contrats de jetons ERC-20, ou interroge et affiche automatiquement les jetons ERC-20.
 - **Achat de crypto** - votre portefeuille permet aux utilisateurs d'acheter directement et de faciliter leur intégration à la crypto.
@@ -70,6 +70,8 @@ Si vous souhaitez ajouter un portefeuille sur ethereum.org, créez un ticket sur
 
 - nous assurer que tous les portefeuilles et applications décentralisées (dapps) répertoriés remplissent toujours nos critères
 - vérifier qu'il n'y a pas de produits suggérés qui répondent à plus de critères que ceux actuellement répertoriés
+
+Certains attributs de portefeuille, tels que la prise en charge d'ERC-5792, sont tirés de [Walletbeat](https://github.com/walletbeat/walletbeat) où il évalue le portefeuille. Si l'une de ces valeurs est erronée, veuillez soumettre une correction à Walletbeat ; nous nous synchronisons périodiquement à partir de celui-ci. Les portefeuilles que Walletbeat ne couvre pas sont mis à jour via la resoumission régulière de 6 mois.
 
 ethereum.org est maintenu par la communauté open source et nous comptons sur la communauté pour nous aider à le garder à jour. Si vous remarquez des informations sur les portefeuilles répertoriés qui doivent être mises à jour, veuillez [ouvrir un ticket](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) ou [soumettre une pull request](https://github.com/ethereum/ethereum-org-website/pulls) !
 

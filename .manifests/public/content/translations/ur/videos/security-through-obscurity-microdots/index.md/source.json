@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/security-through-obscurity-microdots/index.md",
   "generatedAt": "2026-09-30T19:16:58.945Z",
-  "rootHash": "93d0c6a0423c",
+  "rootHash": "6cc05dc3cd98",
   "tree": {
-    "contentHash": "2a0bfce1b46e",
-    "anchorHash": "41705b19420f",
+    "contentHash": "ddb6e636628d",
+    "anchorHash": "a7037321a5ad",
     "children": {
       "frontmatter:title": {
         "contentHash": "1bc4909c7c9c",
@@ -62,8 +62,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a6f67388a915"
+        "contentHash": "a6f67388a915",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "26b5145c6ffa",

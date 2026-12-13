@@ -32,7 +32,13 @@ import {
   serializeFrontmatter,
   setFrontmatterFieldText,
 } from "./lib/llm/frontmatter"
-import { TRANSLATABLE_ATTRIBUTES } from "./lib/shared-patterns"
+import {
+  fenceLanguage,
+  INLINE_CODE_RE,
+  PROSE_FENCE_TAGS,
+  TRANSLATABLE_ATTRIBUTES,
+} from "./lib/shared-patterns"
+import { fenceCode } from "./lib/verify-structure"
 
 /** Pseudo-section id for prose between the frontmatter and the first heading */
 export const PREAMBLE_ID = "_preamble"
@@ -73,6 +79,17 @@ export function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
+/**
+ * Where the section starting at `startFrom` ends: the next heading with an
+ * anchor. A heading without one (`##### Geth`) stays inside the section, as it
+ * does in the content tree and in the planner's `extractSections`, which sends
+ * it to the model as part of this section's body. English anchors every h1-h4,
+ * so an unanchored h1-h4 is a locale heading that lost its anchor: it still ends
+ * the section rather than be replaced along with it.
+ */
+const startsSection = (line: string) =>
+  /^#{1,4}\s/.test(line) || /^#{5,6}\s.*\{#[^}]+\}\s*$/.test(line)
+
 function findNextHeading(text: string, startFrom: number): number {
   let inFence = false
   const lines = text.slice(startFrom).split("\n")
@@ -86,7 +103,7 @@ function findNextHeading(text: string, startFrom: number): number {
     if (line.startsWith("```")) {
       inFence = !inFence
     }
-    if (!inFence && line.match(/^#{1,6}\s/)) {
+    if (!inFence && startsSection(line)) {
       return pos
     }
     pos += line.length + 1
@@ -247,8 +264,14 @@ function removeLocaleComponent(
 ): string {
   const tag = node.meta?.tagName
   if (!tag) return text
+  // Inert values only: a translated `title` never matches the English one
   const attrValues = node.children
-    .filter((c) => c.elementType === "component-attribute" && c.value)
+    .filter(
+      (c) =>
+        c.elementType === "component-attribute" &&
+        c.contentType === "inert" &&
+        c.value
+    )
     .map((c) => c.value as string)
 
   return applyInSection(text, sectionId, (scope) => {
@@ -307,7 +330,9 @@ function withAnchor(headingLine: string, sectionId: string): string {
  * The prompt sends the heading as an attribute and asks only for body content
  * back, so the heading must be supplied here rather than trusted to appear in
  * the model output. A model that echoes one anyway wins (it is the fresher
- * label), with its anchor forced back to the expected ID.
+ * label), with its anchor forced back to the expected ID. A deeper heading
+ * opening the body is not an echo but a subsection without an anchor
+ * (`##### _update` under `#### Internal Update Functions`).
  */
 function assembleSection(
   headingLine: string,
@@ -317,7 +342,12 @@ function assembleSection(
   const body = translated.replace(/^\s+/, "").trimEnd()
   const firstBreak = body.indexOf("\n")
   const firstLine = firstBreak === -1 ? body : body.slice(0, firstBreak)
-  if (/^#{1,6}\s/.test(firstLine)) {
+  const level = (line: string) => line.match(/^#*/)?.[0].length ?? 0
+  if (
+    /^#{1,6}\s/.test(firstLine) &&
+    (level(firstLine) <= level(headingLine) ||
+      firstLine.includes(`{#${sectionId}}`))
+  ) {
     const rest =
       firstBreak === -1 ? "" : body.slice(firstBreak + 1).replace(/^\n+/, "")
     const heading = withAnchor(firstLine, sectionId)
@@ -343,7 +373,13 @@ function spliceSection(
 // ---------------------------------------------------------------------------
 
 export interface StructuralRegression {
-  kind: "anchor" | "heading-count" | "href"
+  kind:
+    | "anchor"
+    | "heading-count"
+    | "href"
+    | "code-fence"
+    | "code-span"
+    | "section-order"
   detail: string
 }
 
@@ -351,12 +387,33 @@ function stripFences(text: string): string {
   return text.replace(/```[\s\S]*?```/g, "")
 }
 
+/** MDN serves one article per locale; any locale's copy is the same link. */
+const MDN_LOCALE_RE =
+  /^(https?:\/\/developer\.mozilla\.org\/)[a-z]{2}(?:-[A-Za-z]{2,4})?\//
+
 function hrefList(text: string): string[] {
   const body = stripFences(text)
   return [
     ...[...body.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]),
     ...[...body.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
-  ]
+  ].map((href) => href.replace(MDN_LOCALE_RE, "$1en-US/"))
+}
+
+/** Inline code spans outside fenced code and outside `skip` sections, counted. */
+function codeSpans(text: string, skip: Set<string>): Map<string, number> {
+  const counts = new Map<string, number>()
+  let section: string | null = PREAMBLE_ID
+  let inFence = false
+  for (const line of text.split("\n")) {
+    if (line.trimStart().startsWith("```")) inFence = !inFence
+    if (inFence) continue
+    if (startsSection(line))
+      section = line.match(/\{#([^}]+)\}\s*$/)?.[1] ?? null
+    if (section !== null && skip.has(section)) continue
+    for (const [span] of line.matchAll(INLINE_CODE_RE))
+      counts.set(span, (counts.get(span) ?? 0) + 1)
+  }
+  return counts
 }
 
 /** Multiset difference: items in `actual` that `expected` does not account for. */
@@ -378,6 +435,9 @@ interface StructuralDelta {
   headingDelta: number
   missingHrefs: string[]
   extraHrefs: string[]
+  missingFences: string[]
+  extraFences: string[]
+  outOfOrder: boolean
 }
 
 function structuralDelta(english: string, locale: string): StructuralDelta {
@@ -385,13 +445,30 @@ function structuralDelta(english: string, locale: string): StructuralDelta {
   const locAnchors = [...anchorSet(locale)]
   const enHrefs = hrefList(english)
   const locHrefs = hrefList(locale)
+  const enFences = fenceCode(english)
+  const locFences = fenceCode(locale)
+  // The anchors both share, in each text's order: the merge reorders h2
+  // sections only, so a subsection English moved stays where it was
+  const enIds = scanHeadings(english).flatMap((h) => (h.id ? [h.id] : []))
+  const locIds = scanHeadings(locale).flatMap((h) => (h.id ? [h.id] : []))
+  const shared = (xs: string[], ys: string[]) =>
+    xs.filter((x) => ys.includes(x))
   return {
     missingAnchors: surplus(locAnchors, enAnchors),
     extraAnchors: surplus(enAnchors, locAnchors),
     headingDelta: scanHeadings(english).length - scanHeadings(locale).length,
     missingHrefs: surplus(locHrefs, enHrefs),
     extraHrefs: surplus(enHrefs, locHrefs),
+    missingFences: surplus(locFences, enFences),
+    extraFences: surplus(enFences, locFences),
+    outOfOrder: shared(enIds, locIds).join() !== shared(locIds, enIds).join(),
   }
+}
+
+/** `fenceCode` entries are the language tag, then the code. */
+const describeFence = (fence: string) => {
+  const [tag, first = ""] = fence.split("\n")
+  return `\`${tag || "untagged"}\` fence \`${first.trim().slice(0, 60)}\``
 }
 
 /**
@@ -434,6 +511,79 @@ export function findStructuralRegressions(
   for (const href of surplus(before.extraHrefs, after.extraHrefs)) {
     out.push({ kind: "href", detail: `stale ${href} left in locale` })
   }
+  // Blind spot of the old-English baseline: a link or code span new to English
+  // that the locale already had, left with more copies than English and the locale had
+  const hrefCounts = (text: string) => {
+    const counts = new Map<string, number>()
+    for (const href of hrefList(text))
+      counts.set(href, (counts.get(href) ?? 0) + 1)
+    return counts
+  }
+  const noSkip = new Set<string>()
+  for (const [kind, tally] of [
+    ["href", hrefCounts],
+    ["code-span", (text: string) => codeSpans(text, noSkip)],
+  ] as const) {
+    const [cEnA, cEnB, cLocA, cLocB] = [
+      englishA,
+      englishB,
+      localeA,
+      localeB,
+    ].map(tally)
+    for (const [item, n] of cLocB) {
+      const [enA, enB, locA] = [cEnA, cEnB, cLocA].map(
+        (counts) => counts.get(item) ?? 0
+      )
+      if (enA === 0 && enB > 0 && locA > 0 && n > enB && n > locA) {
+        out.push({ kind, detail: `${item} duplicated in locale` })
+      }
+    }
+  }
+  for (const fence of surplus(before.missingFences, after.missingFences)) {
+    out.push({
+      kind: "code-fence",
+      detail: `${describeFence(fence)} missing from locale`,
+    })
+  }
+  for (const fence of surplus(before.extraFences, after.extraFences)) {
+    out.push({
+      kind: "code-fence",
+      detail: `stale ${describeFence(fence)} left in locale`,
+    })
+  }
+  // A section sent to the model replaces the locale's copy of it; a locale
+  // without that section keeps nothing of the change
+  const placed = anchorSet(localeB)
+  const retranslated = new Set<string>()
+  for (const id of getLlmSectionIds(englishA, englishB, "markdown")) {
+    if (id === PREAMBLE_ID || placed.has(id)) retranslated.add(id)
+    else if (anchorSet(englishB).has(id)) {
+      out.push({ kind: "anchor", detail: `{#${id}} changed but not in locale` })
+    }
+  }
+  // An inline code span English changed has to change in the locale as often
+  // outside the retranslated sections: a substitution finds nothing to rewrite
+  // when the locale words the span differently, and no other check compares
+  // inline code
+  const [spansA, spansLocA, spansB, spansLocB] = [
+    englishA,
+    localeA,
+    englishB,
+    localeB,
+  ].map((text) => codeSpans(text, retranslated))
+  for (const span of new Set([...spansA.keys(), ...spansB.keys()])) {
+    const english = (spansB.get(span) ?? 0) - (spansA.get(span) ?? 0)
+    const locale = (spansLocB.get(span) ?? 0) - (spansLocA.get(span) ?? 0)
+    if (english !== 0 && locale !== english) {
+      out.push({
+        kind: "code-span",
+        detail: `${span} not updated in locale`,
+      })
+    }
+  }
+  if (after.outOfOrder && !before.outOfOrder) {
+    out.push({ kind: "section-order", detail: "sections out of English order" })
+  }
   return out
 }
 
@@ -467,6 +617,31 @@ function replacePreamble(text: string, body: string): string {
 // JSON Pipeline
 // ---------------------------------------------------------------------------
 
+/** Locale values for keys English renamed with unchanged text (PR #20137), when the removed keys' values agree. */
+export function carriedJsonValues(
+  englishA: string,
+  englishB: string,
+  localeA: string
+): Map<string, string> {
+  const [enA, enB, locA] = [englishA, englishB, localeA].map(
+    (t) => JSON.parse(t) as Record<string, unknown>
+  )
+  const removed = Object.keys(enA).filter(
+    (k) => !Object.hasOwn(enB, k) && typeof enA[k] === "string"
+  )
+  const carried = new Map<string, string>()
+  for (const [key, english] of Object.entries(enB)) {
+    if (Object.hasOwn(enA, key) || typeof english !== "string") continue
+    const values = new Set(
+      removed
+        .filter((k) => enA[k] === english && typeof locA[k] === "string")
+        .map((k) => locA[k] as string)
+    )
+    if (values.size === 1) carried.set(key, [...values][0])
+  }
+  return carried
+}
+
 function pipelineJson(
   englishA: string,
   englishB: string,
@@ -485,8 +660,10 @@ function pipelineJson(
   const unchangedIds = new Set(dr.unchanged.map((e) => e.id))
   const inertIds = new Set(dr.inertDrift.map((e) => e.id))
   const translatableIds = new Set(dr.translatableDrift.map((e) => e.id))
-  const addedIds = new Set(dr.added.map((e) => e.id))
+  // A key English renamed with its text unchanged is a new key to the locale
+  const addedIds = new Set([...dr.added, ...dr.renamed].map((e) => e.id))
   const removedIds = new Set(dr.removed.map((e) => e.id))
+  const carried = carriedJsonValues(englishA, englishB, localeA)
 
   const result: Record<string, unknown> = {}
 
@@ -494,7 +671,8 @@ function pipelineJson(
     if (removedIds.has(key)) continue
 
     if (addedIds.has(key)) {
-      result[key] = llm ? llm(key, String(enB[key])) : enB[key]
+      const kept = carried.get(key)
+      result[key] = kept ?? (llm ? llm(key, String(enB[key])) : enB[key])
       continue
     }
 
@@ -543,7 +721,11 @@ function pipelineJson(
     }
 
     if (translatableIds.has(key)) {
-      result[key] = llm ? llm(key, String(enB[key])) : (locA[key] ?? enB[key])
+      if (!llm) {
+        result[key] = locA[key] ?? enB[key]
+        continue
+      }
+      result[key] = llm(key, String(enB[key]))
       continue
     }
 
@@ -604,31 +786,35 @@ function translatableFingerprint(node: TreeNode): string {
 }
 
 interface Routing {
-  leafTdPaths: string[]
   addedIds: Set<string>
   renamedOldIds: Set<string>
   llmSectionIds: Set<string>
 }
 
-function route(
-  treeA: TreeNode,
-  treeB: TreeNode,
-  dr: DiffResult,
+interface Trees {
+  treeA: TreeNode
+  treeB: TreeNode
+  dr: DiffResult
   cs: ChangeSet
+}
+
+function route(
+  { treeA, treeB, dr, cs }: Trees,
+  format: "markdown" | "json"
 ): Routing {
   // Leaf translatableDrift sections only -- parents would duplicate their children
   const tdPaths = dr.translatableDrift.map((e) => e.path)
   const leafTdPaths = tdPaths.filter(
     (p) => !tdPaths.some((o) => o !== p && o.startsWith(p + "/"))
   )
-  // Root-level elements (paths without a "/") are the preamble's prose; they
-  // have no heading of their own, so they translate as one pseudo-section.
+  // An element entry (`prose:0`, or a heading without an anchor, `_auto:geth`)
+  // translates as part of its nearest anchored section: no section answers to
+  // the element's own id. Root-level elements are the preamble's, which
+  // translates as one pseudo-section.
+  const isElement = (e: { id: string }) =>
+    e.id.includes(":") && !e.id.startsWith(FRONTMATTER_PREFIX)
   const toSectionId = (e: { id: string; path: string }) =>
-    !e.path.includes("/") &&
-    e.id.includes(":") &&
-    !e.id.startsWith(FRONTMATTER_PREFIX)
-      ? PREAMBLE_ID
-      : e.id
+    isElement(e) ? (containingSectionId(e.path) ?? PREAMBLE_ID) : e.id
   const leafTdIds = dr.translatableDrift
     .filter((e) => leafTdPaths.includes(e.path))
     .map(toSectionId)
@@ -636,8 +822,26 @@ function route(
   const renamedOldIds = new Set(cs.sectionRenames.map((r) => r.oldId))
   const renamedNewIds = new Set(cs.sectionRenames.map((r) => r.newId))
 
+  // Only whole new sections are inserted. diff() reports no addition for a
+  // subsection English adds under a section that had none, so new anchors are
+  // also found by comparing the trees, in English-B order so a new section is
+  // inserted after a new one it follows. JSON keys are never sections.
+  const anchored = (tree: TreeNode) =>
+    [...walk(tree)]
+      .filter((n) => n.nodeType === "section" && !n.id.includes(":"))
+      .map((n) => n.id)
+  const idsA = new Set(anchored(treeA))
+  const reportedAdded = dr.added
+    .filter((e) => !renamedNewIds.has(e.id) && !isElement(e))
+    .map((e) => e.id)
   const addedIds = new Set(
-    dr.added.filter((e) => !renamedNewIds.has(e.id)).map(toSectionId)
+    format === "json"
+      ? reportedAdded
+      : anchored(treeB).filter(
+          (id) =>
+            !renamedNewIds.has(id) &&
+            (reportedAdded.includes(id) || !idsA.has(id))
+        )
   )
 
   // A renamed section whose translatable content also changed has to be
@@ -660,7 +864,13 @@ function route(
   // kind of drift it shows: an item reorder or removal arrives as inert or
   // structural drift, and applying those edits by hand would put English item
   // text into a translated list.
-  const translatableFmIds = [...dr.inertDrift, ...dr.structuralDrift]
+  // A field English added counts too: without a section to route it, a run
+  // with no other change built no translator and inserted the English value.
+  const translatableFmIds = [
+    ...dr.inertDrift,
+    ...dr.structuralDrift,
+    ...dr.added,
+  ]
     .map((e) => e.id)
     .filter((id) => isTranslatableFrontmatter(id))
 
@@ -669,25 +879,99 @@ function route(
     ...addedIds,
     ...renamedRetranslateIds,
     ...translatableFmIds,
+    // A renamed key is new to the locale; only markdown applies renames
+    ...(format === "json" ? dr.renamed.map((e) => e.id) : []),
   ])
 
-  return { leafTdPaths, addedIds, renamedOldIds, llmSectionIds }
+  return { addedIds, renamedOldIds, llmSectionIds }
 }
 
-/** Section IDs the LLM must translate for this English diff. */
+/** A section's body without its heading line, whitespace-normalized. */
+function sectionBody(text: string, sectionId: string): string | null {
+  let body: string
+  if (sectionId === PREAMBLE_ID) {
+    const { start, end } = preambleRange(text)
+    body = text.slice(start, end)
+  } else {
+    const sec = findSection(text, sectionId)
+    if (!sec) return null
+    body = text.slice(sec.start, sec.end)
+    body = body.slice(body.indexOf("\n") + 1)
+  }
+  return body
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+}
+
+/**
+ * Markdown routing. Beyond what the diff reports, a section goes to the model
+ * whenever the deterministic steps can't carry it from English-A to English-B:
+ * they are run once with English-A standing in for the locale, and any section
+ * that doesn't come out as English-B's is retranslated. That covers edits the
+ * diff leaves out (a parent's own body, a fence's code or tag, a value whose
+ * id repeats after a fence), edits no step applies, and substitutions that hit
+ * an unchanged copy of the value.
+ */
+function routeMarkdown(
+  englishA: string,
+  englishB: string,
+  trees: Trees
+): Routing {
+  const routing = route(trees, "markdown")
+  // A pass-through model, so steps that defer to the model skip as they will
+  const probe = mergeMarkdown(
+    englishA,
+    englishB,
+    englishA,
+    trees,
+    routing,
+    (_, english) => english
+  )
+  const ids = [
+    PREAMBLE_ID,
+    ...[...walk(trees.treeB)]
+      .filter((n) => n.nodeType === "section" && !n.id.includes(":"))
+      .map((n) => n.id),
+  ]
+  for (const id of ids) {
+    if (routing.llmSectionIds.has(id)) continue
+    if (sectionBody(probe, id) !== sectionBody(englishB, id)) {
+      routing.llmSectionIds.add(id)
+    }
+  }
+  return routing
+}
+
+/**
+ * Section IDs the LLM must translate for this English diff. With the locale
+ * file, a JSON key whose value `carriedJsonValues` carries over is left out.
+ */
 export function getLlmSectionIds(
   englishA: string,
   englishB: string,
   format: "markdown" | "json",
+  localeA?: string,
   config: Partial<ContentTreeConfig> = PIPELINE_CONFIG
 ): string[] {
   const parse = format === "markdown" ? parseMarkdown : parseJson
   const treeA = parse(englishA, config)
   const treeB = parse(englishB, config)
-  return [
-    ...route(treeA, treeB, diff(treeA, treeB), extractChanges(treeA, treeB))
-      .llmSectionIds,
-  ]
+  const trees = {
+    treeA,
+    treeB,
+    dr: diff(treeA, treeB),
+    cs: extractChanges(treeA, treeB),
+  }
+  if (format === "markdown")
+    return [...routeMarkdown(englishA, englishB, trees).llmSectionIds]
+  const carried =
+    localeA === undefined
+      ? new Map<string, string>()
+      : carriedJsonValues(englishA, englishB, localeA)
+  return [...route(trees, "json").llmSectionIds].filter(
+    (id) => !carried.has(id)
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -703,16 +987,25 @@ function pipelineMarkdown(
 ): string {
   const treeA = parseMarkdown(englishA, config)
   const treeB = parseMarkdown(englishB, config)
-  const dr = diff(treeA, treeB)
-  const cs = extractChanges(treeA, treeB)
-
-  const renames = cs.sectionRenames
-  const { leafTdPaths, addedIds, renamedOldIds, llmSectionIds } = route(
+  const trees = {
     treeA,
     treeB,
-    dr,
-    cs
-  )
+    dr: diff(treeA, treeB),
+    cs: extractChanges(treeA, treeB),
+  }
+  const routing = routeMarkdown(englishA, englishB, trees)
+  return mergeMarkdown(englishA, englishB, localeA, trees, routing, llm)
+}
+
+function mergeMarkdown(
+  englishA: string,
+  englishB: string,
+  localeA: string,
+  { treeA, treeB, dr, cs }: Trees,
+  { addedIds, renamedOldIds, llmSectionIds }: Routing,
+  llm?: LlmTranslator
+): string {
+  const renames = cs.sectionRenames
 
   let result = localeA
 
@@ -835,23 +1128,11 @@ function pipelineMarkdown(
     if (change.oldValue === undefined || change.newValue === undefined) continue
     if (change.elementType === "frontmatter-field") continue
 
-    // Check if this change is inside an LLM section
-    let belongsToLlmSection = false
-    for (const id of llmSectionIds) {
-      if (
-        change.path.includes("/" + id + "/") ||
-        change.path.startsWith(id + "/")
-      ) {
-        belongsToLlmSection = true
-        break
-      }
-    }
-    for (const p of leafTdPaths) {
-      if (change.path.startsWith(p + "/") || change.path === p) {
-        belongsToLlmSection = true
-        break
-      }
-    }
+    // Only a change's own section is retranslated; a routed parent does not
+    // cover its anchored subsections.
+    const belongsToLlmSection = llmSectionIds.has(
+      containingSectionId(change.path) ?? PREAMBLE_ID
+    )
 
     // Skip changes inside LLM sections when mock is provided
     if (belongsToLlmSection && llm) continue
@@ -948,45 +1229,6 @@ function pipelineMarkdown(
       }
       continue
     }
-
-    if (change.elementType === "code-body" && change.newValue) {
-      const pathParts = change.path.split("/")
-      const codeFenceIdx = pathParts.findIndex((p) =>
-        p.startsWith("code-fence:")
-      )
-      const sectionId = codeFenceIdx > 0 ? pathParts[codeFenceIdx - 1] : ""
-
-      if (sectionId) {
-        const sec = findSection(result, sectionId)
-        if (sec) {
-          const enBSec = findSection(englishB, sectionId)
-          if (enBSec) {
-            const enBContent = englishB.slice(enBSec.start, enBSec.end)
-            const fencePattern = /```\w+\n[\s\S]*?```/g
-            const enASecObj = findSection(englishA, sectionId)
-            const enAContent = enASecObj
-              ? englishA.slice(enASecObj.start, enASecObj.end)
-              : ""
-            let fenceMatch: RegExpExecArray | null
-            while ((fenceMatch = fencePattern.exec(enBContent)) !== null) {
-              if (!enAContent.includes(fenceMatch[0])) {
-                const secContent = result.slice(sec.start, sec.end)
-                const trimmed = secContent.trimEnd()
-                const insertAt = sec.start + trimmed.length
-                result =
-                  result.slice(0, insertAt) +
-                  "\n\n" +
-                  fenceMatch[0] +
-                  "\n" +
-                  result.slice(sec.end)
-                break
-              }
-            }
-          }
-        }
-      }
-      continue
-    }
   }
 
   // 3e. Supplementary pass: propagate attribute changes extractChanges missed
@@ -1069,7 +1311,9 @@ function pipelineMarkdown(
 
   // --- Phase 4 & 5: LLM Translation + Assembly ---
 
+  const headinglessPlaced = new Set<string>()
   for (const sectionId of llmSectionIds) {
+    if (headinglessPlaced.has(sectionId)) continue
     if (sectionId.startsWith(FRONTMATTER_PREFIX)) {
       if (!localeFm || !englishFm || !isWholeField(sectionId)) continue
       const key = frontmatterKey(sectionId)
@@ -1107,22 +1351,95 @@ function pipelineMarkdown(
     if (addedIds.has(sectionId)) {
       const enBOrder = getSectionOrder(englishB)
       const idx = enBOrder.indexOf(sectionId)
-      if (idx <= 0) continue
-      const prevSec = findSection(result, enBOrder[idx - 1])
-      if (!prevSec) continue
+      if (idx < 0) continue
+      // After the section English puts before it; a new first section, or one
+      // whose predecessor the locale lacks, goes before the next one it has.
+      const prevSec = idx > 0 ? findSection(result, enBOrder[idx - 1]) : null
+      const at =
+        prevSec?.end ??
+        enBOrder
+          .slice(idx + 1)
+          .map((id) => findSection(result, id))
+          .find((sec) => sec !== null)?.start
+      if (at === undefined) continue
       // New section: no locale heading exists yet, so English-B's stands in when
       // the model returns body only.
       const section = assembleSection(enBSec.headingLine, translated, sectionId)
-      result =
-        result.slice(0, prevSec.end) +
-        section +
-        "\n\n" +
-        result.slice(prevSec.end)
+      const run = [sectionId]
+      for (const id of enBOrder.slice(idx + 1)) {
+        if (!addedIds.has(id) || findSection(result, id)) break
+        run.push(id)
+      }
+      const bodies = run.map((id) => sectionBody(englishB, id) ?? "")
+      const cut = bodies.findIndex((body) => !body)
+      if (cut !== -1) run.length = bodies.length = cut
+      // A retranslated predecessor already holds English-B's content
+      const prevId = enBOrder[idx - 1]
+      const prev = prevSec
+        ? (llmSectionIds.has(prevId)
+            ? [englishB]
+            : [englishB, englishA]
+          ).flatMap((text) => sectionBody(text, prevId) ?? [])
+        : []
+      const match =
+        prevSec && run.length && prev.length
+          ? headinglessRun(
+              result.slice(
+                result.indexOf("\n", prevSec.start) + 1,
+                prevSec.end
+              ),
+              result.indexOf("\n", prevSec.start) + 1,
+              bodies,
+              prev,
+              sectionId
+            )
+          : null
+      // A new section ahead of the headingless ones goes in before them
+      if (match && match.first > 0) {
+        const o = match.offsets[0]
+        result =
+          result.slice(0, o).replace(/\n+$/, "\n\n") +
+          section +
+          "\n\n" +
+          result.slice(o)
+        continue
+      }
+      if (match) {
+        const ends = [...match.offsets.slice(1), at]
+        let rebuilt = result.slice(0, match.offsets[0]).replace(/\n+$/, "\n\n")
+        const headingOf = (id: string) => {
+          const sec = findSection(englishB, id)
+          if (!sec) return ""
+          const content = englishB.slice(sec.start, sec.end).trimEnd()
+          return assembleSection(
+            sec.headingLine,
+            llm ? llm(id, content) : content,
+            id
+          )
+        }
+        match.offsets.forEach((o, k) => {
+          const heading = k === 0 ? section : headingOf(run[k])
+          rebuilt +=
+            heading.split("\n")[0] +
+            "\n\n" +
+            result.slice(o, ends[k]).replace(/\n*$/, "\n\n")
+          headinglessPlaced.add(run[k])
+        })
+        result = rebuilt + result.slice(at)
+        continue
+      }
+      result = result.slice(0, at) + section + "\n\n" + result.slice(at)
       continue
     }
 
     const localeSec = findSection(result, sectionId)
     if (!localeSec) continue
+    // English emptied the section's own body: nothing to translate, and the
+    // English fallback is just the English heading
+    if (!englishContent.includes("\n")) {
+      result = spliceSection(result, localeSec, localeSec.headingLine)
+      continue
+    }
     // An empty model response must never be written back: it would delete the
     // whole section, heading included.
     if (!translated.trim()) continue
@@ -1213,5 +1530,880 @@ export function pipeline(
   if (format === "json") {
     return pipelineJson(englishA, englishB, localeA, config, llm)
   }
-  return pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  return restoreUnchangedHeadings(
+    englishA,
+    englishB,
+    localeA,
+    pipelineMarkdown(englishA, englishB, localeA, config, llm)
+  )
+}
+
+/** A heading line's text and trailing `{#id}`, or null without an id. */
+function splitHeading(line: string) {
+  const m = line.match(/^(#{1,6}\s+)(.*?)(\s*\{#([^}]+)\}\s*)$/)
+  return m ? { prefix: m[1], text: m[2].trim(), suffix: m[3], id: m[4] } : null
+}
+
+/** Heading text by trailing anchor id; ids that repeat are left out. */
+function headingTexts(text: string): Map<string, string> {
+  const lines = text.split("\n")
+  const out = new Map<string, string>()
+  const seen = new Set<string>()
+  for (const h of scanHeadings(text)) {
+    const parts = splitHeading(lines[h.lineIdx])
+    if (!parts) continue
+    if (seen.has(parts.id)) out.delete(parts.id)
+    else out.set(parts.id, parts.text)
+    seen.add(parts.id)
+  }
+  return out
+}
+
+/**
+ * A heading English left unchanged keeps the locale's wording. A retranslated
+ * section sometimes comes back with its heading echoed, in English
+ * (known-patterns #121) or reworded, undoing a translation nothing asked to
+ * change.
+ */
+export function restoreUnchangedHeadings(
+  englishA: string,
+  englishB: string,
+  localeA: string,
+  merged: string
+): string {
+  const [enA, enB, locA] = [englishA, englishB, localeA].map(headingTexts)
+  // A locale heading in any English wording, still English by similarity, or
+  // with other numbers is no translation to protect
+  const englishWording = new Set([...enA.values(), ...enB.values()])
+  // A heading of only English words (`How staking works`, `Non-Fungible
+  // Tokens`) is English too, however far its bigrams are from the current one
+  const stem = (w: string) => w.toLowerCase().replace(/(?:ing|ed|es|s)$/, "")
+  const words = (t: string) => t.match(/\p{L}+/gu) ?? []
+  const vocabulary = new Set(words(englishA + englishB).map(stem))
+  const allEnglish = (t: string) =>
+    words(t).length > 0 &&
+    words(t).every((w) => /^[A-Za-z]+$/.test(w) && vocabulary.has(stem(w)))
+  const lines = merged.split("\n")
+  for (const h of scanHeadings(merged)) {
+    const parts = splitHeading(lines[h.lineIdx])
+    if (!parts) continue
+    const english = enB.get(parts.id)
+    const before = locA.get(parts.id)
+    if (english === undefined || before === undefined) continue
+    if (enA.get(parts.id) !== english || englishWording.has(before)) continue
+    if (allEnglish(before) || !keepable([english], [before])) continue
+    lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
+  }
+  return lines.join("\n")
+}
+
+/** Blank-line-separated blocks of `lines[start, end)` as line ranges, fence-aware. */
+function blockRanges(
+  lines: string[],
+  start: number,
+  end: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  let open = -1
+  let inFence = false
+  for (let i = start; i < end; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) inFence = !inFence
+    if (!inFence && lines[i].trim() === "") {
+      if (open !== -1) out.push([open, i])
+      open = -1
+    } else if (open === -1) open = i
+  }
+  if (open !== -1) out.push([open, end])
+  return out
+}
+
+// Inline HTML opening a paragraph (the RTL sanitizer's `<span dir="ltr">5</span>`) is still text
+const INLINE_TAG_RE =
+  /^<(?:span|a|b|i|em|strong|code|bdi|bdo|abbr|sub|sup|kbd|mark|small)\b/
+
+const LIST_ITEM_RE = /^\s*([-*+]|\d+[.)])\s/
+
+/** Kind, line count and list-item count: what a faithful translation keeps. */
+function blockShape(block: string[]): string {
+  const first = block[0].trimStart()
+  const kind = /^(```|~~~)/.test(first)
+    ? "fence"
+    : /^#{1,6}\s/.test(first)
+      ? "heading"
+      : LIST_ITEM_RE.test(first)
+        ? "list"
+        : first.startsWith(">")
+          ? "quote"
+          : first.startsWith("|")
+            ? "table"
+            : first.startsWith("<") && !INLINE_TAG_RE.test(first)
+              ? `tag${first.match(/^<\/?([\w.]*)/)?.[1] ?? ""}`
+              : first.startsWith("![")
+                ? "image"
+                : "text"
+  const items = block.filter((l) => LIST_ITEM_RE.test(l)).length
+  return `${kind}:${block.length}:${items}`
+}
+
+/** Link targets and code spans: what a translation of a block carries over verbatim. */
+function blockFingerprint(block: string[]): string {
+  const text = block.join("\n")
+  const urls = [...text.matchAll(/\]\(([^)\s]+)|href="([^"]+)"/g)].map(
+    (m) => m[1] ?? m[2]
+  )
+  const code = text.match(/`[^`\n]+`/g) ?? []
+  return [...urls, ...code].join("\0")
+}
+
+/**
+ * Locale-to-English length ratios of a section's longer prose blocks agree
+ * within 2x when the blocks really pair up; a paragraph merged in one place and
+ * split in another keeps every shape but breaks the ratio.
+ */
+function ratiosAgree(english: string[][], locale: string[][]): boolean {
+  const ratios = english
+    .map((b, i) => [b.join("\n").length, locale[i].join("\n").length])
+    .filter(([en]) => en >= 60)
+    .map(([en, loc]) => loc / en)
+  if (ratios.length < 2) return true
+  const median = [...ratios].sort((x, y) => x - y)[ratios.length >> 1]
+  return ratios.every((r) => r >= median / 2 && r <= median * 2)
+}
+
+function bigrams(text: string): Map<string, number> {
+  const t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
+  const out = new Map<string, number>()
+  for (let i = 0; i + 1 < t.length; i++) {
+    const g = t.slice(i, i + 2)
+    out.set(g, (out.get(g) ?? 0) + 1)
+  }
+  return out
+}
+
+function wordCounts(text: string): Map<string, number> {
+  const out = new Map<string, number>()
+  for (const w of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    out.set(w, (out.get(w) ?? 0) + 1)
+  return out
+}
+
+/** Dice coefficient over character bigrams; script-agnostic, so CJK works too. */
+function similarity(a: string, b: string): number {
+  return dice(bigrams(a), bigrams(b))
+}
+
+/** Dice coefficient over words; a CJK run is one word, so it stays low. */
+function wordSimilarity(a: string, b: string): number {
+  return dice(wordCounts(a), wordCounts(b))
+}
+
+function dice(x: Map<string, number>, y: Map<string, number>): number {
+  let shared = 0
+  let total = 0
+  for (const [g, n] of x) {
+    shared += Math.min(n, y.get(g) ?? 0)
+    total += n
+  }
+  for (const n of y.values()) total += n
+  return total ? (2 * shared) / total : 1
+}
+
+// Zero code points of the native digit sets our locales use
+const DIGIT_ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xc66, 0xff10]
+
+// Scripts written without spaces: `2021年` is still the number 2021
+const UNSPACED_SCRIPT_RE =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu
+
+/** Standalone numbers in order, native digits read as ASCII; `L2`, `web3` are names. */
+function numbers(text: string): string {
+  const ascii = text
+    .replace(/\p{Nd}/gu, (d) => {
+      const cp = d.codePointAt(0) ?? 0
+      const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
+      return zero === undefined ? d : String(cp - zero)
+    })
+    .replace(UNSPACED_SCRIPT_RE, " ")
+  return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
+}
+
+/** Index pairs of equal items in a longest common subsequence. */
+function lcsPairs(a: string[], b: string[]): Array<[number, number]> {
+  const dp = Array.from({ length: a.length + 1 }, () =>
+    new Array<number>(b.length + 1).fill(0)
+  )
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] =
+        a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1])
+  const pairs: Array<[number, number]> = []
+  let i = 0
+  let j = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      pairs.push([i, j])
+      i++
+      j++
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++
+    else j++
+  }
+  return pairs
+}
+
+const unitKey = (unit: string[]) => unit.join("\n")
+
+const FENCE_LINE_RE = /^\s*(```|~~~)/
+const MARKER_RE = /^\s*(?:[-*+]|\d+[.)])\s+/
+
+/** A restored list item takes the merge's marker and indent, so `*` among `-` doesn't split the list. */
+function withMarker(unit: string[], freshFirst: string): string[] {
+  const fresh = freshFirst.match(MARKER_RE)?.[0]
+  const old = unit[0].match(MARKER_RE)?.[0]
+  if (!fresh || !old || fresh === old) return unit
+  return [fresh + unit[0].slice(old.length), ...unit.slice(1)]
+}
+
+/** Unpaired units between LCS anchors, paired by position when both gaps are the same size. */
+function gapPairs(
+  pairs: Array<[number, number]>,
+  aLen: number,
+  bLen: number
+): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  const anchors: Array<[number, number]> = [[-1, -1], ...pairs, [aLen, bLen]]
+  for (let k = 1; k < anchors.length; k++) {
+    const [pi, pj] = anchors[k - 1]
+    const [ni, nj] = anchors[k]
+    if (ni - pi !== nj - pj) continue
+    for (let d = 1; pi + d < ni; d++) out.push([pi + d, pj + d])
+  }
+  return out
+}
+
+/** Line ranges of a list block's top-level items, continuation lines included. */
+function listItemRanges(block: string[]): Array<[number, number]> {
+  const indent = (line: string) => line.match(/^\s*/)?.[0].length ?? 0
+  const top = indent(block[0])
+  const starts = block
+    .map((line, i) =>
+      LIST_ITEM_RE.test(line) && indent(line) === top ? i : -1
+    )
+    .filter((i) => i !== -1)
+  return starts.map((s, k): [number, number] => [
+    s,
+    starts[k + 1] ?? block.length,
+  ])
+}
+
+const listItems = (block: string[]) =>
+  listItemRanges(block).map(([s, e]) => block.slice(s, e))
+
+const blocksOf = (text: string): string[][] => {
+  const lines = text.split("\n")
+  return blockRanges(lines, 0, lines.length).map(([s, e]) => lines.slice(s, e))
+}
+
+const sameShapes = (x: string[][], y: string[][]) =>
+  x.length === y.length && x.every((b, i) => blockShape(b) === blockShape(y[i]))
+
+export const KEEP_MARKER_RE = /<!-- KEEP_BLOCK_(\d+) -->/g
+const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
+
+/** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */
+const proseFence = (line: string) =>
+  PROSE_FENCE_TAGS.has(fenceLanguage(line.replace(/^\s*(?:```|~~~)/, "")))
+
+/**
+ * The locale's text for an English unit (block or list item) English left
+ * unchanged, when it can stand in for it: a translation (not English still),
+ * carrying the same links, code spans and numbers, and no fence.
+ */
+function keepable(english: string[], locale: string[]): boolean {
+  // Openers only: a closing fence is bare, its opener decides
+  const openers = (unit: string[]) => {
+    let open = false
+    return unit.filter((l) => FENCE_LINE_RE.test(l) && (open = !open))
+  }
+  if ([...openers(english), ...openers(locale)].some((l) => !proseFence(l)))
+    return false
+  // An indented block is a list continuation or indented code, never standalone
+  if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
+  if (stillEnglish(unitKey(english), unitKey(locale))) return false
+  return (
+    blockFingerprint(locale) === blockFingerprint(english) &&
+    numbersKept(english, locale)
+  )
+}
+
+/**
+ * Whether `locale` is `english` untranslated, judged on the words: a long
+ * shared URL or code span would make a translated list of links look
+ * untranslated, and a component's tag and fixed attributes (`eventName`) one
+ * whose title is translated.
+ */
+function stillEnglish(english: string, locale: string): boolean {
+  const words = (t: string) =>
+    t
+      .replace(/`[^`\n]*`/g, " ")
+      .replace(/\]\([^)]*\)/g, "]")
+      .replace(/https?:\/\/\S+/g, " ")
+      .replace(/([\w-]+)=("[^"]*"|'[^']*'|\{[^}]*\})/g, (_, name, value) =>
+        TRANSLATABLE_KEYS.has(name) ? ` ${value.slice(1, -1)} ` : " "
+      )
+      .replace(/<\/?[\w.]+|\/?>/g, " ")
+  const [loc, en] = [words(locale), words(english)]
+  // Bigrams alone read German compounds of English terms
+  // (`PQ-Signaturaggregation`) as English; whole words do not
+  return (
+    locale === english ||
+    (similarity(loc, en) >= 0.7 && wordSimilarity(loc, en) >= 0.6)
+  )
+}
+
+const isShort = (unit: string[]) => unitKey(unit).length < 60
+
+/** Latin words of 3+ letters outside link targets, lowercased. */
+const latinWords = (unit: string[]) =>
+  new Set(
+    (
+      unitKey(unit)
+        .replace(/\]\([^)]*\)/g, "]")
+        .match(/[A-Za-z]{3,}/g) ?? []
+    ).map((w) => w.toLowerCase())
+  )
+
+/**
+ * Units not to keep because a short one (under the 60 characters
+ * `ratiosAgree` judges) may sit in another order in the locale. A Latin word an
+ * English short unit shares with the locale must sit in its own unit, or
+ * nothing is kept; a short unit swapped with any unit of its kind must clearly
+ * break their length ratios or be shown by shared words, or every short unit
+ * and that partner go to the model.
+ */
+function unprovenOrder(english: string[][], locale: string[][]): Set<number> {
+  const short = english.flatMap((u, i) => (isShort(u) ? [i] : []))
+  const all = new Set(english.keys())
+  const words = locale.map(latinWords)
+  const anywhere = new Set(words.flatMap((w) => [...w]))
+  // A word proves order only when it tells the two units apart
+  const separates = (i: number, k: number) => {
+    const other = latinWords(english[k])
+    return [...latinWords(english[i])].some(
+      (w) => words[i].has(w) && !other.has(w)
+    )
+  }
+  for (const i of short)
+    if (
+      [...latinWords(english[i])].some(
+        (w) => anywhere.has(w) && !words[i].has(w)
+      )
+    )
+      return all
+  const out = new Set<number>()
+  const len = (u: string[]) => Math.max(unitKey(u).length, 1)
+  for (const i of short)
+    for (let k = 0; k < english.length; k++) {
+      if (k === i || blockKind(english[i]) !== blockKind(english[k])) continue
+      const [ei, ek, li, lk] = [
+        english[i],
+        english[k],
+        locale[i],
+        locale[k],
+      ].map(len)
+      const kept = Math.abs(Math.log(li / ei) - Math.log(lk / ek))
+      const swapped = Math.abs(Math.log(lk / ei) - Math.log(li / ek))
+      if (swapped - kept >= Math.log(1.3) || separates(i, k) || separates(k, i))
+        continue
+      out.add(k)
+      for (const x of short) out.add(x)
+    }
+  return out
+}
+
+/**
+ * Before a changed section goes to the model, swap each block or list item
+ * English left byte-identical for a marker, and keep the locale's text for it
+ * (known-patterns #130-#138). The model translates only what changed and keeps
+ * the markers; `restoreKeptBlocks` puts the locale's text back by marker, so
+ * no unit is ever paired by guesswork. A section is left whole unless the
+ * locale mirrors old English block for block.
+ */
+export function liftUnchangedBlocks(
+  english: string,
+  englishA: string,
+  locale: string
+): { prose: string; kept: string[] } {
+  const [b, a, loc] = [english, englishA, locale].map(blocksOf)
+  if (!sameShapes(a, loc) || !ratiosAgree(a, loc))
+    return { prose: english, kept: [] }
+  const kept: string[] = []
+  const keep = (lines: string[], indent = "") => {
+    kept.push(unitKey(lines))
+    return `${indent}${keepMarker(kept.length - 1)}`
+  }
+  const replaced = new Map<number, string[]>()
+  const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+  const sameMarker = (x: string, y: string) =>
+    x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
+  const unproven = unprovenOrder(a, loc)
+  for (const [i, j] of pairs)
+    if (
+      !unproven.has(i) &&
+      keepable(a[i], loc[i]) &&
+      sameMarker(loc[i][0], b[j][0])
+    )
+      replaced.set(j, [keep(loc[i])])
+  // A list with one changed item is a changed block: keep its other items
+  for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+    if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
+    // A fence inside the list would hide items from the splitter
+    if ([a[i], b[j], loc[i]].some((u) => u.some((l) => FENCE_LINE_RE.test(l))))
+      continue
+    const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
+    if (!sameShapes(ia, iloc)) continue
+    const unprovenItems = unprovenOrder(ia, iloc)
+    const keptItems = new Map<number, string>()
+    for (const [x, y] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+      if (
+        !unprovenItems.has(x) &&
+        keepable(ia[x], iloc[x]) &&
+        // Rebasing a multi-line item onto another marker would break its nesting
+        (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
+      )
+        keptItems.set(
+          y,
+          keep(withMarker(iloc[x], ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
+        )
+    if (keptItems.size > 0)
+      replaced.set(
+        j,
+        ib.flatMap((item, y) => {
+          const marker = keptItems.get(y)
+          return marker === undefined ? item : [marker]
+        })
+      )
+  }
+  if (replaced.size === 0) return { prose: english, kept: [] }
+  const lines = english.split("\n")
+  const ranges = blockRanges(lines, 0, lines.length)
+  for (let j = ranges.length - 1; j >= 0; j--) {
+    const lift = replaced.get(j)
+    if (lift) lines.splice(ranges[j][0], ranges[j][1] - ranges[j][0], ...lift)
+  }
+  return { prose: lines.join("\n"), kept }
+}
+
+/** A block's link targets and code spans, sorted: SOV locales reorder them. */
+const blockTokens = (block: string[]) =>
+  blockFingerprint(block).split("\0").filter(Boolean).sort().join("\0")
+
+const blockKind = (block: string[]) => blockShape(block).split(":")[0]
+
+function tokenCounts(blocks: string[][]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const b of blocks)
+    for (const t of blockFingerprint(b).split("\0").filter(Boolean))
+      counts.set(t, (counts.get(t) ?? 0) + 1)
+  return counts
+}
+
+/** Every English number is in the locale block, which may write more (`100K` as `100 000`). */
+function numbersKept(english: string[], locale: string[]): boolean {
+  const have = numbers(unitKey(locale)).split(" ")
+  return numbers(unitKey(english))
+    .split(" ")
+    .filter(Boolean)
+    .every((n) => {
+      const i = have.indexOf(n)
+      if (i !== -1) have.splice(i, 1)
+      return i !== -1
+    })
+}
+
+/** ratiosAgree needs two long blocks; a lone one still has to be of a translation's length. */
+function lengthInBand(english: string[], locale: string[]): boolean {
+  const en = unitKey(english).length
+  const ratio = unitKey(locale).length / en
+  return en < 60 || (ratio >= 0.2 && ratio <= 4)
+}
+
+const lineOffset = (lines: string[], line: number) =>
+  lines.slice(0, line).reduce((n, l) => n + l.length + 1, 0)
+
+/** Sections of `run` the locale carries headingless at the end of the section
+ * before (known-patterns #139): the first one's index and each one's offset. */
+function headinglessRun(
+  region: string,
+  offset: number,
+  run: string[],
+  prev: string[],
+  sectionId: string
+): { first: number; offsets: number[] } | null {
+  const lines = region.split("\n")
+  const ranges = blockRanges(lines, 0, lines.length)
+  const units = ranges.map(([a, z]) => lines.slice(a, z))
+  const english = run.map((body) => blocksOf(body.trim()))
+  const prevBlocks = prev.map(blocksOf)
+  // The predecessor keeps exactly the blocks English gives it, so none of its
+  // own paragraphs (split, added or token-free) is taken for an orphan
+  for (let s = 0; s < run.length; s++) {
+    for (let e = run.length - 1; e >= s; e--) {
+      const want = english.slice(s, e + 1)
+      const flat = want.flat()
+      const keep = units.length - flat.length
+      const own = prevBlocks.filter((p) => p.length === keep)
+      if (keep < 0 || own.length === 0) continue
+      // Only links or code pin where a section starts: a section without them, or
+      // a match opening on a block without them, is inserted whole instead
+      if (want.some((sec) => sec.every((b) => blockTokens(b) === ""))) continue
+      if (blockTokens(flat[0]) === "") continue
+      const [rest, tail] = [units.slice(0, keep), units.slice(keep)]
+      const matches = tail.every(
+        (b, i) =>
+          blockTokens(b) === blockTokens(flat[i]) &&
+          blockKind(b) === blockKind(flat[i]) &&
+          numbersKept(flat[i], b) &&
+          lengthInBand(flat[i], b)
+      )
+      if (!matches) continue
+      // What stays carries the predecessor's own links and code, and lengths scale alike
+      const restTokens = tokenCounts(rest)
+      const fits = own.some(
+        (p) =>
+          [...tokenCounts(p)].every(
+            ([t, n]) => (restTokens.get(t) ?? 0) >= n
+          ) && ratiosAgree([...p, ...flat], [...rest, ...tail])
+      )
+      if (!fits) continue
+      let k = keep
+      const offsets = want.map((section) => {
+        const at = offset + lineOffset(lines, ranges[k][0])
+        k += section.length
+        return at
+      })
+      return { first: s, offsets }
+    }
+  }
+  if (
+    english[0].every((b) => blockTokens(b) === "") &&
+    units.length > Math.min(...prevBlocks.map((p) => p.length))
+  ) {
+    console.warn(
+      `  Section "${sectionId}" is new in English and has no links or code to tell whether the locale already carries it without a heading; inserting it whole`
+    )
+  }
+  return null
+}
+
+const KEEP_LINE_RE = /^\s*<!-- KEEP_BLOCK_(0|[1-9]\d*) -->\s*$/
+const CODE_LINE_RE = /^\s*<!-- CODE_BLOCK_(0|[1-9]\d*) -->\s*$/
+
+/**
+ * The shape of a section as tokens: kept and code markers, list items by
+ * bullet, other text, and paragraph breaks. Breaks that change nothing
+ * structural (around a fence marker, between sibling items) are dropped, and
+ * a heading the model echoed on top is ignored (`assembleSection` strips it).
+ */
+function keepSkeleton(text: string): string {
+  const lines = text.split("\n")
+  while (lines.length && !lines[0].trim()) lines.shift()
+  if (lines.length && /^#{1,6}\s/.test(lines[0])) lines.shift()
+  const tokens: string[] = []
+  for (const line of lines) {
+    const keep = line.match(KEEP_LINE_RE)
+    const code = line.match(CODE_LINE_RE)
+    const item = line.match(/^\s*([-*+]|\d+[.)])\s/)
+    const token = !line.trim()
+      ? "|"
+      : keep
+        ? `K${keep[1]}`
+        : code
+          ? `C${code[1]}`
+          : item
+            ? `i${/\d/.test(item[1]) ? "1" : item[1]}`
+            : "t"
+    const last = tokens[tokens.length - 1]
+    if ((token === "|" || token === "t") && last === token) continue
+    tokens.push(token)
+  }
+  return tokens
+    .filter((t, k) => {
+      if (t !== "|") return true
+      const [prev, next] = [tokens[k - 1], tokens[k + 1]]
+      if (prev === undefined || next === undefined) return false
+      if (prev.startsWith("C") || next.startsWith("C")) return false
+      return !(prev.startsWith("i") && next.startsWith("i"))
+    })
+    .join(" ")
+}
+
+/**
+ * Why a reply cannot be assembled from the section as sent, or null. Shared
+ * by the re-send check and the restore, on the reply as returned (placeholders
+ * unexpanded): kept and code markers in the same places, the same list items
+ * and paragraph breaks, and no other KEEP_BLOCK text in any spelling.
+ */
+export function keptMarkerLoss(sent: string, reply: string): string | null {
+  const stray = reply
+    .split("\n")
+    .find((l) => /keep_block/i.test(l) && !KEEP_LINE_RE.test(l))
+  if (stray !== undefined)
+    return `kept-paragraph marker not alone on its line: ${stray.trim().slice(0, 80)}`
+  if (!sent.includes("KEEP_BLOCK"))
+    return reply.includes("KEEP_BLOCK")
+      ? "kept-paragraph marker in a section with nothing kept"
+      : null
+  const [want, got] = [keepSkeleton(sent), keepSkeleton(reply)]
+  if (want === got) return null
+  return `reply shape [${got.slice(0, 120)}] does not match the section sent [${want.slice(0, 120)}]`
+}
+
+/**
+ * Put the locale's kept units back into a reply as returned, validated before
+ * inline code, images and fences expand (those then run over the restored
+ * text too, which holds no placeholders). Throws when `keptMarkerLoss` objects.
+ */
+export function restoreKeptBlocks(
+  reply: string,
+  keep: { kept: string[]; sent: string } | undefined,
+  label: string
+): string {
+  const loss = keptMarkerLoss(keep?.sent ?? "", reply)
+  if (loss) throw new Error(`${label}: ${loss}`)
+  if (!keep) return reply
+  return reply
+    .split("\n")
+    .map((line) => {
+      const m = line.match(KEEP_LINE_RE)
+      return m ? keep.kept[Number(m[1])] : line
+    })
+    .join("\n")
+}
+
+/** Index pairs of identical `a` and `b` lines in diff order. */
+function sameLinePairs(a: string[], b: string[]): Array<[number, number]> {
+  let head = 0
+  while (head < a.length && head < b.length && a[head] === b[head]) head++
+  let tail = 0
+  while (
+    tail < a.length - head &&
+    tail < b.length - head &&
+    a[a.length - 1 - tail] === b[b.length - 1 - tail]
+  )
+    tail++
+  const [ma, mb] = [
+    a.slice(head, a.length - tail),
+    b.slice(head, b.length - tail),
+  ]
+  // The LCS table is quadratic: past this size the middle pairs nothing
+  const middle =
+    ma.length * mb.length > 4_000_000
+      ? []
+      : lcsPairs(ma, mb).map(([i, j]): [number, number] => [i + head, j + head])
+  const ends = (n: number, from: (k: number) => [number, number]) =>
+    Array.from({ length: n }, (_, k) => from(k))
+  return [
+    ...ends(head, (k) => [k, k]),
+    ...middle,
+    ...ends(tail, (k) => [a.length - tail + k, b.length - tail + k]),
+  ]
+}
+
+/**
+ * Lines of `baseline` (the locale file) whose English did not change from
+ * `englishA` to `englishB`: frontmatter fields, whole sections, and blocks and
+ * list items of changed sections where the locale mirrors old English.
+ */
+function unchangedEnglishLines(
+  baseline: string,
+  englishA: string,
+  englishB: string
+): Set<number> {
+  const lines = baseline.split("\n")
+  const out = new Set<number>()
+  const add = (start: number, end: number) => {
+    for (let i = start; i < end; i++) out.add(i)
+  }
+  const fmEnd =
+    lines[0]?.trim() === "---"
+      ? lines.findIndex((l, i) => i > 0 && l.trim() === "---")
+      : -1
+  if (fmEnd > 0) {
+    const [fa, fb] = [englishA, englishB].map(
+      (t) =>
+        (parseFrontmatterDoc(t)?.doc.toJSON() ?? {}) as Record<string, unknown>
+    )
+    out.add(0)
+    out.add(fmEnd)
+    let key: string | null = null
+    for (let i = 1; i < fmEnd; i++) {
+      key = lines[i].match(/^([\w-]+):/)?.[1] ?? key
+      if (key !== null && JSON.stringify(fa[key]) === JSON.stringify(fb[key]))
+        out.add(i)
+    }
+  }
+  const bodyStart = fmEnd > 0 ? fmEnd + 1 : 0
+  const heads = scanHeadings(baseline).filter((h) => h.lineIdx >= bodyStart)
+  const units = [
+    {
+      id: PREAMBLE_ID,
+      start: bodyStart,
+      end: heads[0]?.lineIdx ?? lines.length,
+    },
+    ...heads.map((h, k) => ({
+      id: h.id,
+      start: h.lineIdx,
+      end: heads[k + 1]?.lineIdx ?? lines.length,
+    })),
+  ]
+  const englishOf = (text: string, id: string) => {
+    const range =
+      id === PREAMBLE_ID ? preambleRange(text) : findSection(text, id)
+    return range ? text.slice(range.start, range.end) : null
+  }
+  // A repeated id names more than one section: findSection sees only the first
+  const once = (id: string) =>
+    [baseline, englishA, englishB].every(
+      (t) => scanHeadings(t).filter((h) => h.id === id).length <= 1
+    )
+  for (const { id, start, end } of units) {
+    if (id === null || (id !== PREAMBLE_ID && !once(id))) continue
+    const [ea, eb] = [englishA, englishB].map((t) => englishOf(t, id))
+    if (ea === null || eb === null) continue
+    if (ea.trimEnd() === eb.trimEnd()) {
+      add(start, end)
+      continue
+    }
+    const ranges = blockRanges(lines, start, end)
+    const [a, b] = [ea, eb].map(blocksOf)
+    const loc = ranges.map(([s, e]) => lines.slice(s, e))
+    if (!sameShapes(a, loc) || !ratiosAgree(a, loc)) continue
+    const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+    for (const [i] of pairs) add(...ranges[i])
+    for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+      if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
+      const [ia, ib] = [a[i], b[j]].map(listItems)
+      const il = listItemRanges(loc[i])
+      if (ia.length !== il.length) continue
+      for (const [x] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+        add(ranges[i][0] + il[x][0], ranges[i][0] + il[x][1])
+    }
+  }
+  return out
+}
+
+// Values YAML needs quoted, or would read as another type unquoted (`2`,
+// `yes`, a date, `1:30`, empty): quoting them is a real fix, never cosmetic
+const YAML_NEEDS_QUOTES_RE =
+  /^[#&*!|>%@`'"[{?,-]|: | #|:$|^$|^[-+]?\d[\d_]*(?::[0-5]?\d)+(?:\.\d*)?$|^(?:[-+]?(?:\d[\d_]*(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?|0x[\da-f]+|0o[0-7]+|true|false|null|yes|no|on|off|y|n|~|[-+]?\.inf|\.nan|\d{4}-\d\d?-\d\d?(?:[Tt ].*)?)$/i
+
+/**
+ * The sanitizer's edit only changed an all-lowercase or all-caps parenthesized
+ * abbreviation's case (`(l2)`) outside links, URLs and code; a frontmatter
+ * line's quoting; or whitespace runs and trailing whitespace. Real fixes
+ * (ICU apostrophes, hrefs, tags, brands, `Github`) differ in more and stand.
+ */
+function cosmeticEdit(
+  before: string,
+  after: string,
+  frontmatter = false
+): boolean {
+  if (before === after) return false
+  const unquote = (_: string, key: string, dq?: string, sq?: string) => {
+    const value =
+      dq !== undefined ? dq.replace(/\\(.)/g, "$1") : sq!.replace(/''/g, "'")
+    return YAML_NEEDS_QUOTES_RE.test(value) ? _ : key + value
+  }
+  const norm = (t: string) => {
+    const quoted = frontmatter
+      ? t.replace(
+          /^([\w-]+:\s+)(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')\s*$/,
+          unquote
+        )
+      : t
+    return quoted
+      .replace(
+        /(\]\([^)]*\)|https?:\/\/\S+|`[^`\n]*`)|\(([a-z0-9]{1,6}|[A-Z0-9]{1,6})\)/g,
+        (_, opaque?: string, abbr?: string) =>
+          opaque ?? `(${abbr!.toLowerCase()})`
+      )
+      .replace(/(?<=\S)[ \t]+(?=\S)/g, " ")
+      .replace(/\s+$/, "")
+  }
+  return norm(before) === norm(after)
+}
+
+/** Undo sanitizer edits to committed text whose English did not change (`(l2)`, frontmatter quoting; PRs #20149, #20158). */
+export function keepCommittedText(
+  fileType: "markdown" | "json",
+  before: string,
+  after: string,
+  baseline: string,
+  baselineEnglish: string,
+  english: string
+): string {
+  if (fileType === "json") {
+    let pre: Record<string, unknown>
+    let post: Record<string, unknown>
+    let base: Record<string, unknown>
+    let enA: Record<string, unknown>
+    let enB: Record<string, unknown>
+    try {
+      ;[pre, post, base, enA, enB] = [
+        before,
+        after,
+        baseline,
+        baselineEnglish,
+        english,
+      ].map((t) => JSON.parse(t))
+    } catch {
+      return after
+    }
+    const carried = carriedJsonValues(baselineEnglish, english, baseline)
+    const committed = (k: string) =>
+      Object.hasOwn(base, k)
+        ? pre[k] === base[k] &&
+          Object.hasOwn(enA, k) &&
+          JSON.stringify(enA[k]) === JSON.stringify(enB[k])
+        : carried.get(k) === pre[k]
+    let changed = false
+    for (const [k, v] of Object.entries(post)) {
+      if (typeof v !== "string" || typeof pre[k] !== "string") continue
+      if (!committed(k) || !cosmeticEdit(pre[k] as string, v)) continue
+      post[k] = pre[k]
+      changed = true
+    }
+    if (!changed) return after
+    return JSON.stringify(post, null, 2) + (after.endsWith("\n") ? "\n" : "")
+  }
+  const [pre, post, base] = [before, after, baseline].map((t) => t.split("\n"))
+  // Committed: paired by diff with a baseline line whose English is unchanged
+  const unchanged = unchangedEnglishLines(baseline, baselineEnglish, english)
+  const committed = new Set(
+    sameLinePairs(base, pre)
+      .filter(([x]) => unchanged.has(x))
+      .map(([, i]) => i)
+  )
+  const fmEnd =
+    pre[0]?.trim() === "---"
+      ? pre.findIndex((l, i) => i > 0 && l.trim() === "---")
+      : -1
+  let open = false
+  const code = pre.map((line) => {
+    const fence = FENCE_LINE_RE.test(line)
+    const inside = open || fence
+    if (fence) open = !open
+    return inside
+  })
+  const pairs = sameLinePairs(pre, post)
+  for (const [i, j] of gapPairs(pairs, pre.length, post.length))
+    if (
+      !code[i] &&
+      committed.has(i) &&
+      cosmeticEdit(pre[i], post[j], i < fmEnd)
+    )
+      post[j] = pre[i]
+  return post.join("\n")
 }

@@ -1,6 +1,6 @@
 ---
 title: Daten und Analysen
-description: "Wie man Onchain-Analysen und -Daten für die Verwendung in eigenen Dapps erhält"
+description: "So erhalten Sie Onchain-Daten für Ihre Dapp: Indexer, Subgraphen, Block-Explorer, SQL-Analyseplattformen und APIs zur Abfrage und Analyse von Ethereum-Daten."
 lang: de
 ---
 
@@ -31,6 +31,8 @@ Mit The Graph können Entwickler von Folgendem profitieren:
 - Dezentrale Indexierung: Ermöglicht die Indexierung von Blockchain-Daten durch mehrere Indexer und eliminiert so jeden Single Point of Failure.
 - GraphQL-Abfragen: Bietet eine leistungsstarke GraphQL-Schnittstelle zur Abfrage indexierter Daten, was den Datenabruf extrem einfach macht.
 - Anpassbarkeit: Definieren Sie Ihre eigene Logik zur Transformation und Speicherung von Blockchain-Daten und verwenden Sie Subgraphen wieder, die von anderen Entwicklern im The Graph-Netzwerk veröffentlicht wurden.
+
+The Graph unterstützt auch [Substreams](https://docs.substreams.dev/), das vollständige Blöcke von [Firehose](https://firehose.streamingfast.io/) streamt und sie mit parallelen Rust-Modulen indexiert. Gehostete Endpunkte sind von [StreamingFast](https://streamingfast.io/) und [Pinax](https://pinax.network/) verfügbar.
 
 Folgen Sie dieser [Schnellstartanleitung](https://thegraph.com/docs/en/quick-start/), um innerhalb von 5 Minuten einen Subgraph zu erstellen, bereitzustellen und abzufragen.
 
@@ -80,7 +82,7 @@ Um loszulegen, folgen Sie der [HyperIndex-Schnellstartanleitung](https://docs.en
 
 - [Erkundung von Krypto-Daten I: Datenflussarchitekturen](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
 - [Übersicht über das Graph-Netzwerk](https://thegraph.com/docs/en/about/)
-- [Graph Query Playground](https://thegraph.com/explorer/subgraph/graphprotocol/graph-network-mainnet?version=current)
+- [Graph Explorer](https://thegraph.com/explorer)
 - [API-Codebeispiele auf Etherscan](https://etherscan.io/apis#contracts)
 - [API-Dokumentation auf Blockscout](https://docs.blockscout.com/devs/apis)
 - [Beaconcha.in Beacon Chain-Explorer](https://beaconcha.in)

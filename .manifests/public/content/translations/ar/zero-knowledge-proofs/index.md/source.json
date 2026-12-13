@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/zero-knowledge-proofs/index.md",
-  "generatedAt": "2026-08-07T06:17:41.283Z",
-  "rootHash": "0d9d6fac7a4e",
+  "generatedAt": "2026-12-02T15:08:18.285Z",
+  "rootHash": "8f89db1d53f7",
   "tree": {
-    "contentHash": "84486fcad21d",
-    "anchorHash": "9408bb65c845",
+    "contentHash": "8ce41d587551",
+    "anchorHash": "38e14f41b823",
     "children": {
       "frontmatter:title": {
         "contentHash": "b27a6a2ef1a6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "ae5bb240b17e"
+        "contentHash": "ae5bb240b17e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "1a3be5504777",
+        "contentHash": "a86001854668",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -576,8 +576,8 @@
         ]
       },
       "how-do-zero-knowledge-proofs-work": {
-        "contentHash": "78723b5298ac",
-        "anchorHash": "7e780439dbba",
+        "contentHash": "5bf3618a36b1",
+        "anchorHash": "383f9e7600ba",
         "labelHash": "8ea220041d30",
         "children": {
           "_label": {
@@ -593,7 +593,11 @@
             "anchorHash": "d219fc4c7c0b"
           },
           "prose:2": {
-            "contentHash": "e4c3ae017e69",
+            "contentHash": "08a3ce8db589",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:4": {
+            "contentHash": "e3b0c44298fc",
             "anchorHash": "e3b0c44298fc"
           },
           "non-interactive-zero-knowledge-proofs": {
@@ -705,6 +709,7 @@
           "prose:1",
           "link:0",
           "prose:2",
+          "component:4",
           "non-interactive-zero-knowledge-proofs",
           "types-of-zero-knowledge-proofs"
         ]
@@ -945,5 +950,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3c76f545357f4d2d02a6f906d4b647d531be7088"
+  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
 }

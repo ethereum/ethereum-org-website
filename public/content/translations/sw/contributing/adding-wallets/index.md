@@ -23,7 +23,7 @@ Mikoba inabadilika kwa kasi katika Ethereum. Tumejaribu kuunda mfumo wa haki wa 
 - **Inafanyiwa kazi na timu inayoendelea** - hii inasaidia kuhakikisha ubora na kwamba mtumiaji atapata usaidizi kwa maswali yao.
 - **Taarifa za uorodheshaji za kweli na sahihi** - inatarajiwa kwamba mapendekezo yoyote ya uorodheshaji kutoka kwa miradi yanakuja na taarifa za kweli na sahihi. Bidhaa zinazodanganya taarifa za uorodheshaji, kama vile kutangaza bidhaa yako ni "chanzo wazi" wakati sio, zitaondolewa.
 - **Mtu wa kuwasiliana naye** - Mtu wa kuwasiliana naye kwa ajili ya mkoba atatusaidia sana kupata taarifa sahihi mabadiliko yanapofanywa. Hii itafanya usasishaji wa ethereum.org uweze kudhibitiwa wakati wa kukusanya taarifa za baadaye.
-- **Miamala ya EIP-1559 (aina ya 2)** - mkoba wako lazima uwezeshe miamala ya EIP-1559 (aina ya 2) kwa miamala kwenye Mtandao Mkuu wa Ethereum.
+- **Inasaidia soko la sasa la ada la Ethereum** - mkoba wako lazima usaidie ada za miamala zinazobadilika kwa akaunti na mifumo ya miamala inayoitumia kwenye Mtandao Mkuu wa Ethereum, na lazima isitegemee pekee miamala ya kizamani ya `gasPrice`. Hili linaweza kutimizwa kupitia miamala ya EIP-1559, EIP-7702, au udhanifu wa akaunti wa ERC-4337.
 - **Uzoefu mzuri wa mtumiaji** - Ingawa uzoefu wa mtumiaji (UX) unategemea mtazamo, ikiwa wanachama kadhaa wa timu kuu watajaribu bidhaa na kuona ni ngumu kutumia, tunahifadhi haki ya kukataa mkoba na badala yake tutatoa mapendekezo muhimu ya kuboresha. Hili linafanywa ili kulinda watumiaji wetu ambao wengi wao ni wanaoanza.
 - **Inayolenga Ethereum** - Mkoba lazima utoe uzoefu wa kimsingi unaolenga Ethereum. Hii inamaanisha Ethereum (au tabaka la 2 (l2) lolote) imewekwa kama mtandao chaguomsingi, rasilimali za ERC zinawezeshwa ipasavyo, na vipengele vinalingana na mfumo wa ikolojia wa Ethereum. Mikoba inayotanguliza matabaka ya 1 mbadala kwenye kiolesura cha mtumiaji (UI) haitaorodheshwa. 
 
@@ -46,7 +46,7 @@ Mikoba inabadilika kwa kasi katika Ethereum. Tumejaribu kuunda mfumo wa haki wa 
 - **Mabadilishano** - watumiaji wanaweza kubadilisha tokeni kupitia mkoba.
 - **Mitandao ya minyororo mingi** - mkoba wako unawawezesha watumiaji kufikia mitandao mingi ya mnyororo wa vitalu kwa chaguomsingi.
 - **Mitandao ya tabaka la 2 (l2)** - mkoba wako unawawezesha watumiaji kufikia mitandao ya tabaka la 2 (l2) kwa chaguomsingi.
-- **Kubinafsisha ada za gesi** - mkoba wako unaruhusu watumiaji kubinafsisha ada zao za gesi za muamala (ada ya msingi, ada ya kipaumbele, ada ya juu zaidi).
+- **Kubinafsisha ada za gesi** - mkoba wako unaruhusu watumiaji kurekebisha ada zao za miamala au kipaumbele.
 - **Uwezeshaji wa ENS** - mkoba wako unaruhusu watumiaji kutuma miamala kwa majina ya ENS.
 - **Uwezeshaji wa ERC-20** - mkoba wako unaruhusu watumiaji kuingiza mikataba ya tokeni za ERC-20, au kuuliza na kuonyesha tokeni za ERC-20 kiotomatiki.
 - **Kununua kripto** - mkoba wako unawawezesha watumiaji kununua moja kwa moja na uingizaji kwenye kripto.
@@ -70,6 +70,8 @@ Kama ilivyo asili ya kubadilika ya Ethereum, timu na bidhaa huja na kuondoka na 
 
 - kuhakikisha kwamba mikoba yote na programu tumizi zilizogatuliwa (dapps) zilizoorodheshwa bado zinatimiza vigezo vyetu
 - kuthibitisha hakuna bidhaa ambazo zimependekezwa ambazo zinakidhi vigezo vyetu zaidi kuliko zile zilizoorodheshwa kwa sasa
+
+Baadhi ya sifa za mkoba, kama vile usaidizi wa ERC-5792, zinachukuliwa kutoka [Walletbeat](https://github.com/walletbeat/walletbeat) ambapo inakadiria mkoba. Ikiwa mojawapo ya thamani hizi si sahihi, tafadhali wasilisha masahihisho kwa Walletbeat; sisi hufanya usawazishaji upya mara kwa mara kutoka kwayo. Mikoba ambayo Walletbeat haijumuishi inasasishwa kupitia uwasilishaji upya wa kawaida wa miezi 6.
 
 ethereum.org inadumishwa na jamii ya chanzo wazi na tunategemea jamii kusaidia kusasisha haya. Ikiwa utagundua taarifa yoyote kuhusu mikoba iliyoorodheshwa inayohitaji kusasishwa, tafadhali [fungua suala](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) au [ombi la kuvuta (pull request)](https://github.com/ethereum/ethereum-org-website/pulls)!
 

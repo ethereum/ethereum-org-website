@@ -1,7 +1,7 @@
 ---
 title: "O que são provas de conhecimento zero?"
 metaTitle: Provas de conhecimento zero
-description: "Uma introdução não técnica às provas de conhecimento zero para iniciantes."
+description: "O que são provas de conhecimento zero? Uma introdução acessível para iniciantes sobre como as provas ZK verificam uma reivindicação sem revelar os dados, e como o Ethereum as utiliza."
 lang: pt-br
 ---
 
@@ -100,7 +100,7 @@ A cadeia precisa de uma maneira de validar transações offchain sem reexecutá-
 
 Os [rollups de conhecimento zero](/developers/docs/scaling/zk-rollups) e os [validiums](/developers/docs/scaling/validium/) são duas soluções de escalabilidade offchain que usam provas de validade para fornecer escalabilidade segura. Esses protocolos executam milhares de transações offchain e enviam provas para verificação no Ethereum. Esses resultados podem ser aplicados imediatamente assim que a prova for verificada, permitindo que o Ethereum processe mais transações sem aumentar a computação na camada base.
 
-Além da escalabilidade da camada 2 (l2), as provas de conhecimento zero também podem verificar a própria execução do bloco da camada 1 (l1) do Ethereum. A [zkEVM para verificação da l1](/roadmap/zkevm/) permitiria que os validadores verificassem os blocos checando uma prova em vez de reexecutar todas as transações — permitindo limites de gás mais altos sem aumentar os requisitos de hardware do validador.
+Além da escalabilidade da camada 2 (L2), as provas de conhecimento zero também podem verificar a própria execução do bloco da camada 1 (L1) do Ethereum. A [zkEVM para verificação da L1](/roadmap/zkevm/) permitiria que os validadores verificassem os blocos checando uma prova em vez de reexecutar todas as transações — permitindo limites de gás mais altos sem aumentar os requisitos de hardware do validador.
 
 ### Reduzindo o suborno e o conluio na votação onchain {#secure-blockchain-voting}
 
@@ -140,11 +140,11 @@ Mas nos casos em que o coordenador permanece honesto, a MACI representa uma ferr
 
 ## Como funcionam as provas de conhecimento zero? {#how-do-zero-knowledge-proofs-work}
 
-Uma prova de conhecimento zero permite que você prove a verdade de uma afirmação sem compartilhar o conteúdo da afirmação ou revelar como você descobriu a verdade. Para tornar isso possível, os protocolos de conhecimento zero dependem de algoritmos que recebem alguns dados como entrada e retornam 'verdadeiro' ou 'falso' como saída.
+Uma prova de conhecimento zero permite que você prove a veracidade de uma afirmação sem compartilhar o conteúdo da afirmação ou revelar como você descobriu a verdade. Para tornar isso possível, os protocolos de conhecimento zero dependem de algoritmos que recebem alguns dados como entrada e retornam 'verdadeiro' ou 'falso' como saída.
 
 Um protocolo de conhecimento zero deve satisfazer os seguintes critérios:
 
-1. **Completude**: Se a entrada for válida, o protocolo de conhecimento zero sempre retornará 'verdadeiro'. Portanto, se a afirmação subjacente for verdadeira e o provador e o verificador agirem honestamente, a prova poderá ser aceita.
+1. **Completude**: Se a entrada for válida, o protocolo de conhecimento zero sempre retorna 'verdadeiro'. Portanto, se a afirmação subjacente for verdadeira, e o provador e o verificador agirem honestamente, a prova pode ser aceita.
 
 2. **Solidez**: Se a entrada for inválida, é teoricamente impossível enganar o protocolo de conhecimento zero para retornar 'verdadeiro'. Portanto, um provador mentiroso não pode enganar um verificador honesto fazendo-o acreditar que uma afirmação inválida é válida (exceto com uma margem minúscula de probabilidade).
 
@@ -154,13 +154,15 @@ Em sua forma básica, uma prova de conhecimento zero é composta por três eleme
 
 - **Testemunha**: Com uma prova de conhecimento zero, o provador quer provar o conhecimento de alguma informação oculta. A informação secreta é a "testemunha" da prova, e o conhecimento presumido do provador sobre a testemunha estabelece um conjunto de perguntas que só podem ser respondidas por uma parte com conhecimento da informação. Assim, o provador inicia o processo de prova escolhendo aleatoriamente uma pergunta, calculando a resposta e enviando-a ao verificador.
 
-- **Desafio**: O verificador escolhe aleatoriamente outra pergunta do conjunto e pede ao provador que a responda.
+- **Desafio**: O verificador escolhe aleatoriamente outra pergunta do conjunto e pede ao provador para respondê-la.
 
-- **Resposta**: O provador aceita a pergunta, calcula a resposta e a retorna ao verificador. A resposta do provador permite que o verificador cheque se o primeiro realmente tem acesso à testemunha. Para garantir que o provador não esteja adivinhando cegamente e obtendo as respostas corretas por acaso, o verificador escolhe mais perguntas para fazer. Ao repetir essa interação muitas vezes, a possibilidade de o provador fingir conhecimento da testemunha cai significativamente até que o verificador esteja satisfeito.
+- **Resposta**: O provador aceita a pergunta, calcula a resposta e a retorna ao verificador. A resposta do provador permite que o verificador cheque se o primeiro realmente tem acesso à testemunha. Para garantir que o provador não esteja adivinhando às cegas e obtendo as respostas corretas por acaso, o verificador escolhe mais perguntas para fazer. Ao repetir essa interação muitas vezes, a possibilidade de o provador fingir conhecimento da testemunha cai significativamente até que o verificador esteja satisfeito.
 
 O texto acima descreve a estrutura de uma 'prova de conhecimento zero interativa'. Os primeiros protocolos de conhecimento zero usavam provas interativas, onde a verificação da validade de uma afirmação exigia comunicação de ida e volta entre provadores e verificadores.
 
-Um bom exemplo que ilustra como as provas interativas funcionam é a famosa [história da caverna de Ali Babá](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. Na história, Peggy (a provadora) quer provar a Victor (o verificador) que ela conhece a frase secreta para abrir uma porta mágica sem revelar a frase.
+Um bom exemplo que ilustra como as provas interativas funcionam é a famosa [história da caverna de Ali Babá](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. Na história, Peggy (a provadora) quer provar a Victor (o verificador) que ela conhece a frase secreta para abrir uma porta mágica sem revelar a frase. A caverna tem o formato de um anel com a porta nos fundos. Peggy entra por qualquer um dos lados enquanto Victor espera do lado de fora, então Victor grita de qual lado ela deve voltar. Se ela souber a frase, ela sempre conseguirá fazer isso; se não souber, ela tem apenas 50% de chance a cada rodada, então, após muitas rodadas, Victor se convence sem nunca ouvir a frase.
+
+<ZkProofGameDiagram />
 
 ### Provas de conhecimento zero não interativas {#non-interactive-zero-knowledge-proofs}
 

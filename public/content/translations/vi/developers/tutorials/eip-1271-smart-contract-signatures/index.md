@@ -29,19 +29,19 @@ Tại sao? Ví dụ, nếu bạn đưa cho tôi một hợp đồng để ký, v
 
 Tương tự như vậy, một chữ ký số không có ý nghĩa gì nếu không có thông điệp đi kèm!
 
-## Tại sao EIP-1271 tồn tại? {#why-does-eip-1271-exist}
+## Tại sao EIP-1271 lại tồn tại? {#why-does-eip-1271-exist}
 
-Để tạo một chữ ký số để sử dụng trên các blockchain dựa trên Ethereum, bạn thường cần một khóa riêng tư bí mật mà không ai khác biết. Đây là điều làm cho chữ ký của bạn là của riêng bạn (không ai khác có thể tạo ra cùng một chữ ký mà không biết khóa bí mật).
+Để tạo một chữ ký số để sử dụng trên các blockchain dựa trên Ethereum, bạn thường cần một khóa riêng tư bí mật mà không ai khác biết. Đây là điều làm cho chữ ký của bạn là của bạn (không ai khác có thể tạo ra cùng một chữ ký mà không biết khóa bí mật).
 
-Tài khoản Ethereum của bạn (tức là Tài khoản thuộc sở hữu bên ngoài/EOA của bạn) có một khóa riêng tư được liên kết với nó và đây là khóa riêng tư thường được sử dụng khi một trang web hoặc ứng dụng phi tập trung (dapp) yêu cầu bạn cung cấp chữ ký (ví dụ: để "Đăng nhập bằng Ethereum").
+Tài khoản Ethereum của bạn (tức là tài khoản thuộc sở hữu bên ngoài (EOA) của bạn) có một khóa riêng tư được liên kết với nó và đây là khóa riêng tư thường được sử dụng khi một trang web hoặc dapp yêu cầu bạn cung cấp chữ ký (ví dụ: để "Đăng nhập bằng Ethereum").
 
-Một ứng dụng có thể [xác minh chữ ký](https://www.alchemy.com/docs/how-to-verify-a-message-signature-on-ethereum) mà bạn tạo bằng cách sử dụng Thư viện của bên thứ ba như ethers.js [mà không cần biết khóa riêng tư của bạn](https://en.wikipedia.org/wiki/Public-key_cryptography) và tin chắc rằng _bạn_ chính là người đã tạo ra chữ ký đó.
+Một ứng dụng có thể [xác minh chữ ký](https://viem.sh/docs/actions/public/verifyMessage) mà bạn tạo bằng một Thư viện như Viem hoặc Ethers.js [mà không cần biết khóa riêng tư của bạn](https://en.wikipedia.org/wiki/Public-key_cryptography) và tin tưởng rằng _bạn_ là người đã tạo ra chữ ký đó.
 
-> Trên thực tế, vì chữ ký số EOA sử dụng mật mã học khóa công khai, chúng có thể được tạo và xác minh **ngoài chuỗi**! Đây là cách hoạt động của việc bỏ phiếu DAO không tốn Gas — thay vì gửi các lượt bỏ phiếu trên chuỗi, chữ ký số có thể được tạo và xác minh ngoài chuỗi bằng cách sử dụng các Thư viện mật mã học.
+> Trên thực tế, vì chữ ký số của EOA sử dụng mật mã học khóa công khai, chúng có thể được tạo và xác minh **ngoài chuỗi**! Đây là cách hoạt động của việc bỏ phiếu DAO không tốn Gas — thay vì gửi các phiếu bầu trên chuỗi, chữ ký số có thể được tạo và xác minh ngoài chuỗi bằng cách sử dụng các Thư viện mật mã học.
 
-Mặc dù các Tài khoản EOA có khóa riêng tư, nhưng các Tài khoản hợp đồng thông minh không có bất kỳ loại khóa riêng tư hoặc khóa bí mật nào (vì vậy "Đăng nhập bằng Ethereum", v.v. không thể hoạt động nguyên bản với các Tài khoản hợp đồng thông minh).
+Mặc dù các Tài khoản EOA có khóa riêng tư, các Tài khoản hợp đồng thông minh không có bất kỳ loại khóa riêng tư hoặc khóa bí mật nào (vì vậy "Đăng nhập bằng Ethereum", v.v. không thể hoạt động theo cách nguyên bản với các Tài khoản hợp đồng thông minh).
 
-Vấn đề mà EIP-1271 hướng tới giải quyết: làm thế nào chúng ta có thể biết rằng một chữ ký hợp đồng thông minh là hợp lệ nếu hợp đồng thông minh không có "bí mật" nào để nó có thể kết hợp vào chữ ký?
+Vấn đề mà EIP-1271 nhằm giải quyết: làm thế nào chúng ta có thể biết rằng một chữ ký hợp đồng thông minh là hợp lệ nếu hợp đồng thông minh không có "bí mật" nào để nó có thể kết hợp vào chữ ký?
 
 ## EIP-1271 hoạt động như thế nào? {#how-does-eip-1271-work}
 
@@ -57,9 +57,9 @@ Nếu `isValidSignature` trả về một kết quả hợp lệ, điều đó g
 
 ### Giao diện {#interface}
 
-Đây là giao diện chính xác trong đặc tả EIP-1271 (chúng ta sẽ nói về tham số `_hash` ở bên dưới, nhưng hiện tại, hãy coi nó như là thông điệp đang được xác minh):
+Dưới đây là giao diện chính xác trong đặc tả EIP-1271 (chúng ta sẽ nói về tham số `_hash` ở bên dưới, nhưng hiện tại, hãy coi nó như là thông điệp đang được xác minh):
 
-```jsx
+```solidity
 pragma solidity ^0.5.0;
 
 contract ERC1271 {
@@ -69,12 +69,12 @@ contract ERC1271 {
 
   /**
    * @dev Nên trả về liệu chữ ký được cung cấp có hợp lệ cho mã băm được cung cấp hay không
-   * @param _hash      Mã băm của dữ liệu sẽ được ký
+   * @param _hash      Mã băm của dữ liệu cần ký
    * @param _signature Mảng byte chữ ký liên kết với _hash
    *
    * PHẢI trả về giá trị magic bytes4 0x1626ba7e khi hàm thực thi thành công.
    * KHÔNG ĐƯỢC sửa đổi trạng thái (sử dụng STATICCALL cho solc < 0.5, view modifier cho solc > 0.5)
-   * PHẢI cho phép các lệnh gọi bên ngoài
+   * PHẢI cho phép các lệnh gọi external
    */
   function isValidSignature(
     bytes32 _hash,
@@ -85,30 +85,42 @@ contract ERC1271 {
 }
 ```
 
-## Ví dụ triển khai EIP-1271: Safe {#example-eip-1271-implementation-safe}
+Đoạn mã đặc tả này nhắm mục tiêu đến Solidity 0.5 và không biên dịch được với Solidity 0.8, vốn yêu cầu một hợp đồng như vậy phải được đánh dấu là `abstract` và hàm của nó là `virtual`. Với một trình biên dịch hiện tại, thay vào đó hãy khai báo nó như một giao diện:
+
+```solidity
+pragma solidity ^0.8.0;
+
+interface IERC1271 {
+    function isValidSignature(bytes32 hash, bytes memory signature) external view returns (bytes4 magicValue);
+}
+```
+
+OpenZeppelin Contracts cung cấp giao diện này dưới dạng [`IERC1271`](https://docs.openzeppelin.com/contracts/5.x/api/interfaces#IERC1271) và Thư viện [`SignatureChecker`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#SignatureChecker) của nó xác minh một chữ ký từ một EOA hoặc một hợp đồng EIP-1271.
+
+## Ví dụ về triển khai EIP-1271: Safe {#example-eip-1271-implementation-safe}
 
 Các hợp đồng có thể triển khai `isValidSignature` theo nhiều cách — đặc tả không nói nhiều về việc triển khai chính xác.
 
 Một hợp đồng đáng chú ý triển khai EIP-1271 là Safe (trước đây là Gnosis Safe).
 
-Trong mã của Safe, `isValidSignature` [được triển khai](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol) để các chữ ký có thể được tạo và xác minh theo [hai cách](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
+Trong mã của Safe (được liên kết ở đây tại [bản phát hành v1.5.0](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)), `isValidSignature` [được triển khai](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol) để các chữ ký có thể được tạo và xác minh theo [hai cách](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
 
 1. Các thông điệp trên chuỗi
-   1. Tạo: một chủ sở hữu Safe tạo một giao dịch Safe mới để "ký" một thông điệp, truyền thông điệp dưới dạng dữ liệu vào giao dịch. Khi có đủ số lượng chủ sở hữu ký giao dịch để đạt đến ngưỡng đa chữ ký, giao dịch sẽ được phát sóng và chạy. Trong giao dịch, có một hàm Safe được gọi là (`signMessage(bytes calldata _data)`) giúp thêm thông điệp vào danh sách các thông điệp "được chấp thuận".
-   2. Xác minh: gọi `isValidSignature` trên hợp đồng Safe và truyền thông điệp cần xác minh làm tham số thông điệp và [một giá trị trống cho tham số chữ ký](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol#L32) (tức là `0x`). Safe sẽ thấy rằng tham số chữ ký trống và thay vì xác minh chữ ký bằng mật mã học, nó sẽ biết chỉ cần tiếp tục và kiểm tra xem thông điệp có nằm trong danh sách các thông điệp "được chấp thuận" hay không.
+   1. Tạo: một chủ sở hữu Safe tạo một giao dịch Safe mới để "ký" một thông điệp, truyền thông điệp dưới dạng dữ liệu vào giao dịch. Khi có đủ số lượng chủ sở hữu ký giao dịch để đạt đến ngưỡng đa chữ ký, giao dịch sẽ được phát sóng và chạy. Trong giao dịch, có một hàm Safe được gọi là ([`signMessage(bytes calldata _data)`](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/libraries/SignMessageLib.sol)) để thêm thông điệp vào danh sách các thông điệp "được chấp thuận".
+   2. Xác minh: gọi `isValidSignature` trên hợp đồng Safe và truyền thông điệp cần xác minh làm tham số thông điệp và [một giá trị trống cho tham số chữ ký](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol#L78-L79) (tức là `0x`). Safe sẽ thấy rằng tham số chữ ký trống và thay vì xác minh chữ ký bằng mật mã học, nó sẽ biết để tiếp tục và kiểm tra xem thông điệp có nằm trong danh sách các thông điệp "được chấp thuận" hay không.
 2. Các thông điệp ngoài chuỗi:
    1. Tạo: một chủ sở hữu Safe tạo một thông điệp ngoài chuỗi, sau đó yêu cầu các chủ sở hữu Safe khác ký thông điệp một cách riêng lẻ cho đến khi có đủ chữ ký để vượt qua ngưỡng chấp thuận đa chữ ký.
    2. Xác minh: gọi `isValidSignature`. Trong tham số thông điệp, truyền vào thông điệp cần được xác minh. Trong tham số chữ ký, truyền vào các chữ ký riêng lẻ của từng chủ sở hữu Safe được nối lại với nhau, liên tiếp. Safe sẽ kiểm tra xem có đủ chữ ký để đáp ứng ngưỡng **và** mỗi chữ ký có hợp lệ hay không. Nếu có, nó sẽ trả về một giá trị cho biết việc xác minh chữ ký thành công.
 
-## Chính xác thì tham số `_hash` là gì? Tại sao không truyền toàn bộ thông điệp? {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
+## Tham số `_hash` chính xác là gì? Tại sao không truyền toàn bộ thông điệp? {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
 
-Bạn có thể đã nhận thấy rằng hàm `isValidSignature` trong [giao diện EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) không nhận vào chính thông điệp đó, mà thay vào đó là một tham số `_hash`. Điều này có nghĩa là thay vì truyền toàn bộ thông điệp có độ dài tùy ý cho `isValidSignature`, thay vào đó chúng ta truyền một Mã băm 32 byte của thông điệp (thường là keccak256).
+Bạn có thể đã nhận thấy rằng hàm `isValidSignature` trong [giao diện EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) không nhận vào chính thông điệp, mà thay vào đó là một tham số `_hash`. Điều này có nghĩa là thay vì truyền toàn bộ thông điệp có độ dài tùy ý cho `isValidSignature`, thay vào đó chúng ta truyền một Mã băm 32 byte của thông điệp (thường là keccak256).
 
-Mỗi byte của dữ liệu lệnh gọi (calldata) — tức là dữ liệu tham số hàm được truyền cho một hàm hợp đồng thông minh — [tiêu tốn 16 Gas (4 Gas nếu là byte 0)](https://eips.ethereum.org/EIPS/eip-2028), vì vậy điều này có thể tiết kiệm rất nhiều Gas nếu một thông điệp dài.
+Mỗi byte của dữ liệu lệnh gọi — tức là dữ liệu tham số hàm được truyền cho một hàm hợp đồng thông minh — [tốn 16 Gas (4 Gas nếu là byte 0)](https://eips.ethereum.org/EIPS/eip-2028) (và kể từ bản nâng cấp Pectra, các giao dịch nặng về dữ liệu phải trả một [mức giá sàn cao hơn](https://eips.ethereum.org/EIPS/eip-7623)), vì vậy điều này có thể tiết kiệm rất nhiều Gas nếu một thông điệp dài.
 
 ### Các đặc tả EIP-1271 trước đây {#previous-eip-1271-specifications}
 
-Có những đặc tả EIP-1271 trong thực tế có hàm `isValidSignature` với tham số đầu tiên thuộc loại `bytes` (độ dài tùy ý, thay vì `bytes32` có độ dài cố định) và tên tham số là `message`. Đây là một [phiên bản cũ hơn](https://github.com/safe-global/safe-contracts/issues/391#issuecomment-1075427206) của tiêu chuẩn EIP-1271.
+Có những đặc tả EIP-1271 trong thực tế có hàm `isValidSignature` với tham số đầu tiên thuộc loại `bytes` (độ dài tùy ý, thay vì `bytes32` có độ dài cố định) và tên tham số là `message`. Đây là một [phiên bản cũ hơn](https://github.com/safe-fndn/safe-smart-account/issues/391#issuecomment-1075427206) của tiêu chuẩn EIP-1271.
 
 ## EIP-1271 nên được triển khai như thế nào trong các hợp đồng của riêng tôi? {#how-should-eip-1271-be-implemented-in-my-own-contracts}
 

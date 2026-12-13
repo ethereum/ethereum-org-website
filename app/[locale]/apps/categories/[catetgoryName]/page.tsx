@@ -16,7 +16,7 @@ import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
 import TabNav from "@/components/ui/TabNav"
 
-import { getHighlightedApps } from "@/lib/utils/apps"
+import { getDiscoverableAppsData, getHighlightedApps } from "@/lib/utils/apps"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
 import { getMetadata } from "@/lib/utils/metadata"
@@ -49,13 +49,14 @@ const Page = async (props: {
   const { locale, catetgoryName } = params
 
   // Fetch apps data using the new data-layer function (already cached)
-  const appsData = await getAppsData()
+  const allAppsData = await getAppsData()
 
   // Handle null case - throw error if required data is missing
-  if (!appsData) {
+  if (!allAppsData) {
     throw new Error("Failed to fetch apps data")
   }
 
+  const appsData = getDiscoverableAppsData(allAppsData)
   const t = await getTranslations("page-apps")
   const appDescriptions = await getTranslations("page-app-descriptions")
   const tSubcategory = await getTranslations("app-subcategories")

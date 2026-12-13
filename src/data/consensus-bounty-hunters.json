@@ -35,6 +35,11 @@
     "score": 9000
   },
   {
+    "username": "gzeoneth",
+    "name": "gzeon",
+    "score": 9000
+  },
+  {
     "username": "therealgregoai",
     "name": "Grego AI",
     "score": 8500
@@ -42,11 +47,6 @@
   {
     "username": "hyunmini",
     "name": "secuholic",
-    "score": 8000
-  },
-  {
-    "username": "gzeoneth",
-    "name": "gzeon",
     "score": 8000
   },
   {
@@ -98,11 +98,6 @@
     "username": "lgprbs",
     "name": "quasar",
     "score": 3500
-  },
-  {
-    "username": "quasar",
-    "name": "Evgeny Legerov",
-    "score": 3250
   },
   {
     "username": "karalabe",
@@ -165,6 +160,16 @@
     "score": 1500
   },
   {
+    "username": "x15-eth",
+    "name": "0x15",
+    "score": 1250
+  },
+  {
+    "username": "colinlyguo",
+    "name": "colinlyguo (AlphaSec)",
+    "score": 1125
+  },
+  {
     "username": "nerolation",
     "name": "Toni Wahrstätter",
     "score": 1000
@@ -215,11 +220,6 @@
     "score": 1000
   },
   {
-    "username": "colinlyguo",
-    "name": "colinlyguo (AlphaSec)",
-    "score": 1000
-  },
-  {
     "username": "kaslovdmitri",
     "name": "Dmitri Kaslov",
     "score": 1000
@@ -235,15 +235,15 @@
     "score": 1000
   },
   {
-    "username": "x15-eth",
-    "name": "0x15",
-    "score": 1000
-  },  
-  {
     "username": "srobins1205-sys",
     "name": "Greenbean17",
     "score": 1000
   },  
+  {
+    "username": "BlueIridium",
+    "name": "BlueIridium",
+    "score": 1000
+  }, 
   {
     "username": "sko94",
     "name": "XDZIBECX",

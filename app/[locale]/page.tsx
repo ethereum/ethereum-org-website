@@ -7,8 +7,12 @@ import type { PageParams } from "@/lib/types"
 
 import HomeHero from "@/components/Hero/HomeHero"
 import FeatureCards from "@/components/Homepage/FeatureCards"
+import FutureproofSection, {
+  FutureproofBanner,
+} from "@/components/Homepage/FutureproofSection"
 import GetStartedGrid from "@/components/Homepage/GetStartedGrid"
 import LatestUpdates from "@/components/Homepage/LatestUpdates"
+import SavingsCarousel from "@/components/Homepage/SavingsCarousel"
 import TrustLogos from "@/components/Homepage/TrustLogos"
 import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
@@ -20,14 +24,11 @@ import { getMetadata } from "@/lib/utils/metadata"
 
 import { DEFAULT_LOCALE, LOCALES_CODES } from "@/lib/constants"
 
-import {
-  KPISection,
-  SavingsCarousel,
-  SimulatorSection,
-} from "./_components/HomepageLazy"
+import { KPISection, SimulatorSection } from "./_components/HomepageLazy"
 import IndexPageJsonLD from "./page-jsonld"
 
 import { getAccountHolders, getGrowThePieData } from "@/lib/data"
+import { loadEthereumNames } from "@/lib/i18n/loadMessages"
 
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
@@ -35,10 +36,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   if (!LOCALES_CODES.includes(locale)) return notFound()
 
-  const [accountHoldersData, growThePieData] = await Promise.all([
-    getAccountHolders(),
-    getGrowThePieData(),
-  ])
+  const [accountHoldersData, growThePieData, ethereumNames] = await Promise.all(
+    [getAccountHolders(), getGrowThePieData(), loadEthereumNames()]
+  )
 
   if (!accountHoldersData) {
     throw new Error("Failed to fetch account holders data")
@@ -78,14 +78,27 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     <>
       <IndexPageJsonLD locale={locale} />
       <I18nProvider locale={locale} messages={messages}>
+        {/* The border-image outset paints the banner colour out to the viewport edges past the
+            layout's max width, without widening the page */}
+        <div className="w-full [&>aside]:[border-image:linear-gradient(var(--color-primary-action),var(--color-primary-action))_fill_0//0_100vw]">
+          <FutureproofBanner eventCategory={eventCategory} />
+        </div>
         <MainArticle className="flex w-full flex-col items-center" dir={dir}>
-          <HomeHero eventCategory={eventCategory} />
+          <HomeHero
+            eventCategory={eventCategory}
+            ethereumNames={ethereumNames}
+          />
 
           <div className="my-24 w-full space-y-24 px-4 md:mx-6 lg:my-32 lg:space-y-32">
             <KPISection
               accountHolders={accountHolders}
               transactionsToday={transactionsToday}
               className="py-12"
+            />
+
+            <FutureproofSection
+              className="py-12"
+              eventCategory={eventCategory}
             />
 
             <SavingsCarousel className="py-12" eventCategory={eventCategory} />

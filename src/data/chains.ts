@@ -1728,18 +1728,6 @@ const chains = [
     shortName: "reddio",
   },
   {
-    name: "Memento Mainnet",
-    infoURL: "",
-    chainId: 51888,
-    nativeCurrency: {
-      name: "Ether",
-      symbol: "ETH",
-      decimals: 18,
-    },
-    chain: "Memento",
-    shortName: "memento-mainnet",
-  },
-  {
     name: "Regulated Layer One",
     infoURL: "https://rl1.network",
     chainId: 53147,
@@ -2689,6 +2677,18 @@ const chains = [
     },
     chain: "ETH",
     shortName: "opcelestia-raspberry",
+  },
+  {
+    name: "Memento Mainnet",
+    infoURL: "https://mementoblockchain.com",
+    chainId: 886229927,
+    nativeCurrency: {
+      name: "Ether",
+      symbol: "ETH",
+      decimals: 18,
+    },
+    chain: "Memento",
+    shortName: "memento",
   },
   {
     name: "Ancient8",

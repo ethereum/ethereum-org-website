@@ -33,7 +33,7 @@ Alchemy 계정을 생성했다면, 앱을 생성하여 API 키를 생성할 수 
 
 1. 내비게이션 바에서 "Select an app"을 선택하고 "Create new app"을 클릭하여 Alchemy 대시보드의 "Create new app" 페이지로 이동합니다.
 
-![Create your app](./alchemy-create-new-app.png)
+![앱 만들기](./alchemy-create-new-app.png)
 
 2. 앱의 이름을 지정하고(여기서는 "My First NFT!"를 선택했습니다), 짧은 설명을 제공한 다음 사용 사례를 선택합니다. 다음으로 "Ethereum"을 검색하고 네트워크를 선택합니다. 애플리케이션 개발에 권장되는 테스트넷인 Sepolia를 사용할 것입니다([이더리움 네트워크](/developers/docs/networks/#ethereum-testnets) 참조).
 
@@ -45,7 +45,7 @@ Alchemy 계정을 생성했다면, 앱을 생성하여 API 키를 생성할 수 
 
 [여기](https://metamask.io/download)에서 메타마스크 계정을 무료로 다운로드하고 생성할 수 있습니다. 계정을 생성할 때, 또는 이미 계정이 있는 경우 네트워크 선택 메뉴를 사용하여 "Sepolia" 테스트넷으로 전환해야 합니다(실제 돈을 다루지 않기 위함입니다). Sepolia가 목록에 보이지 않는다면, 오른쪽 상단의 메뉴를 열고 "Networks"를 선택한 다음 "Show test networks"를 켜세요([테스트넷 보기에 대한 메타마스크의 가이드](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) 참조).
 
-![Set Sepolia as your network](./metamask-sepolia.png)
+![Sepolia를 네트워크로 설정하기](./metamask-sepolia.png)
 
 ## 4단계: 퍼싯에서 이더 추가하기 {#step-4-add-ether-from-a-faucet}
 
@@ -232,7 +232,7 @@ ERC-721 생성자에서 "MyNFT"와 "NFT"라는 2개의 문자열을 전달하는
 
 - HTTP Alchemy API URL을 가져와 클립보드에 복사하려면 아래를 참조하세요.
 
-![Copy your Alchemy API URL](./copy-alchemy-api-url.mp4#842x480)
+![Alchemy API URL 복사하기](./copy-alchemy-api-url.mp4#842x480)
 
 이제 `.env` 파일은 다음과 같아야 합니다.
 
@@ -364,11 +364,11 @@ Contract deployed to address: 0x4C5266cCc4b3F426965d2f51b6D910325a0E7650
 
 [Sepolia Etherscan](https://sepolia.etherscan.io/)으로 이동하여 컨트랙트 주소를 검색하면 성공적으로 배포되었음을 확인할 수 있습니다. 즉시 보이지 않는다면 시간이 조금 걸릴 수 있으므로 잠시 기다려 주세요. 트랜잭션은 다음과 같이 보일 것입니다.
 
-![View your transaction address on Etherscan](./etherscan-sepoila-contract-creation.png)
+![Etherscan에서 트랜잭션 주소 보기](./etherscan-sepoila-contract-creation.png)
 
 From 주소는 메타마스크 계정 주소와 일치해야 하며 To 주소에는 "Contract Creation"이라고 표시됩니다. 트랜잭션을 클릭하면 To 필드에서 컨트랙트 주소를 볼 수 있습니다.
 
-![View your contract address on Etherscan](./etherscan-sepolia-tx-details.png)
+![Etherscan에서 컨트랙트 주소 보기](./etherscan-sepolia-tx-details.png)
 
 야호! 방금 이더리움(테스트넷) 체인에 NFT 스마트 컨트랙트를 배포했습니다!
 

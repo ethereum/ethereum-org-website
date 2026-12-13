@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/latest/why-build-on-ethereum/index.md",
   "generatedAt": "2026-06-03T07:05:22.689Z",
-  "rootHash": "e18c62ec2060",
+  "rootHash": "5bbc0f21aa97",
   "tree": {
-    "contentHash": "6f6bd1954667",
-    "anchorHash": "1cea8c51b846",
+    "contentHash": "921eecafcbc1",
+    "anchorHash": "518d83bc204d",
     "children": {
       "frontmatter:title": {
         "contentHash": "477cfb910177",
@@ -55,8 +55,8 @@
         "anchorHash": "8c907365a866"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "477cfb910177"
+        "contentHash": "477cfb910177",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

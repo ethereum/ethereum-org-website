@@ -23,7 +23,7 @@ lang: zh
 
 试图颠覆陈旧的好莱坞体系，因为它太糟糕了。 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr 视频作品的动画镜头集锦](./pplpleasr-intro.mp4)
 
 我的第一个爆红时刻出现在 2021 年，当时我制作了[尤尼斯瓦普 v3 发布视频](https://x.com/Uniswap/status/1374069664297406467?s=20)，该视频在 24 小时内获得了超过 50 万次观看。
 
@@ -39,7 +39,7 @@ lang: zh
 
 那次拍卖掀起了一股集体资本形成的浪潮，我们至今仍能感受到它的影响。 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![报道 PleasrDAO 成立和收购的媒体头条截图拼贴](./pplpleasr-2.jpeg) 
 
 这是一个文化时刻，证明了在以太坊上进行集体资本协调不仅是可能的，而且是强大的。它帮助启发了 Juicebox 协议、PartyDAO 等。
 
@@ -49,7 +49,7 @@ lang: zh
 
 它在 48 小时内筹集了 1,036 ETH，完全由以太坊社区资助。 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![为《以太坊：无限花园》筹集 ETH 的众筹截图](./pplpleasr-3.jpeg) 
 
 这让我提出了一个更大的问题：如果以太坊可以资助一部电影，为什么不能资助很多部呢？
 
@@ -64,13 +64,13 @@ lang: zh
 - 质押以直接在播放器中对剧情决定进行投票
 - 赚取了 ERC-20 代币（我们的注意力代币） 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![《白兔》“选择你自己的冒险”动画演示](./white-rabbit.mp4#800x400)
 
 该 ERC-20 代币是在联合曲线上发行的。你参与得越早、越投入，赚取的就越多。投票（比如为主角色 Mirai 命名）是通过 Snapshot 进行的。 
 
 参与不仅会得到奖励，还有助于塑造故事本身。
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![代币持有者决定《白兔》动画系列主角名字的链上投票截图](./pplpleasr-5.jpeg) 
 
 我最自豪的部分之一是：演职员表。它们不是静态的，而是实时更新的。
 
@@ -80,7 +80,7 @@ lang: zh
 - 联合制片人
 - 制作助理（给最后一名的，哈哈） 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![《白兔》动画系列的片尾字幕截图](./pplpleasr-6.jpeg) 
 
 演职员表中的每一位制片人都是一个 ENS 或钱包地址。顺序像账本一样实时更新。
 
@@ -94,7 +94,7 @@ lang: zh
 
 这并不是为了追逐名气，而是证明以太坊故事可以推动文化。 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![结合了《白兔》在 Devcon 首映的照片和 Mirai 登上《Vogue Taiwan》封面的截图的合成图片](./pplpleasr-7.png) 
 
 我们刚刚发布了 5 部不同类型的原创试播集，每部都由不同的创作者制作。由我们资助并联合制作。
 
@@ -116,7 +116,7 @@ lang: zh
 
 我们可以共同证明这个系统是有效的，从而让更多的创作者和粉丝愿意来到 Web3。不是因为他们必须这样做，而是因为它更好。
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![展示 Shibuya 电影两张剧照的合成图片](./pplpleasr-8.png) 
 
 <Divider />
 

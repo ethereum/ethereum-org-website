@@ -23,7 +23,7 @@ Las billeteras cambian rápidamente en Ethereum. Hemos intentado crear un marco 
 - **Desarrollada por un equipo activo**: esto ayuda a garantizar la calidad y que el usuario obtendrá soporte para sus consultas.
 - **Información de listado honesta y precisa**: se espera que cualquier sugerencia de listado de proyectos venga con información honesta y precisa. Los productos que falsifiquen la información del listado, como declarar que su producto es de "código abierto" cuando no lo es, serán eliminados.
 - **Punto de contacto**: un punto de contacto para la billetera nos ayudará enormemente a obtener información precisa cuando se realicen cambios. Esto mantendrá la actualización de ethereum.org manejable al recopilar información futura.
-- **Transacciones EIP-1559 (tipo 2)**: tu billetera debe admitir transacciones EIP-1559 (tipo 2) para transacciones en la Red principal de Ethereum.
+- **Soporte para el mercado de tarifas actual de Ethereum**: tu billetera debe admitir tarifas de transacción dinámicas para la cuenta y los mecanismos de transacción que utiliza en la red principal de Ethereum, y no debe depender exclusivamente de transacciones `gasPrice` heredadas. Esto puede satisfacerse a través de transacciones EIP-1559, EIP-7702 o la abstracción de cuentas ERC-4337.
 - **Buena experiencia de usuario**: aunque la experiencia de usuario (UX) es subjetiva, si varios miembros del equipo principal prueban el producto y les resulta difícil de usar, nos reservamos el derecho de rechazar la billetera y, en su lugar, proporcionaremos sugerencias útiles para mejorar. Esto se hace para proteger a nuestra base de usuarios, que está compuesta en su mayoría por principiantes.
 - **Enfocada en Ethereum**: una billetera debe proporcionar una experiencia principal enfocada en Ethereum. Esto significa que Ethereum (o cualquier capa 2 (l2)) está configurada como la red predeterminada, los activos ERC son compatibles adecuadamente y las funciones están alineadas con el ecosistema de Ethereum. Las billeteras que prioricen en la interfaz de usuario (UI) capas 1 alternativas no serán listadas. 
 
@@ -46,7 +46,7 @@ Las billeteras cambian rápidamente en Ethereum. Hemos intentado crear un marco 
 - **Intercambios**: los usuarios pueden intercambiar tokens a través de la billetera.
 - **Redes multicadena**: tu billetera permite a los usuarios acceder a múltiples redes de cadenas de bloques por defecto.
 - **Redes de capa 2**: tu billetera permite a los usuarios acceder a redes de capa 2 (l2) por defecto.
-- **Personalización de tarifas de gas**: tu billetera permite a los usuarios personalizar las tarifas de gas de sus transacciones (tarifa base, tarifa de prioridad, tarifa máxima).
+- **Personalización de tarifas de gas**: tu billetera permite a los usuarios ajustar sus tarifas de transacción o prioridad.
 - **Soporte para ENS**: tu billetera permite a los usuarios enviar transacciones a nombres de ENS.
 - **Soporte para ERC-20**: tu billetera permite a los usuarios importar contratos de tokens ERC-20, o consulta y muestra automáticamente los tokens ERC-20.
 - **Comprar cripto**: tu billetera permite a los usuarios comprar directamente y facilita la incorporación a las cripto.
@@ -70,6 +70,8 @@ Dada la naturaleza fluida de Ethereum, los equipos y productos van y vienen, y l
 
 - asegurarnos de que todas las billeteras y aplicaciones descentralizadas (dapps) listadas sigan cumpliendo con nuestros criterios
 - verificar que no haya productos sugeridos que cumplan con más de nuestros criterios que los que están listados actualmente
+
+Algunos atributos de las billeteras, como el soporte para ERC-5792, se toman de [Walletbeat](https://github.com/walletbeat/walletbeat), donde se califica la billetera. Si uno de estos valores es incorrecto, envía una corrección a Walletbeat; nos sincronizamos periódicamente con él. Las billeteras que Walletbeat no cubre se actualizan a través del reenvío regular de 6 meses.
 
 ethereum.org es mantenido por la comunidad de código abierto y dependemos de ella para ayudar a mantener esto actualizado. Si notas alguna información sobre las billeteras listadas que necesite actualizarse, ¡por favor [abre un problema (issue)](https://github.com/ethereum/ethereum-org-website/issues/new?assignees=&labels=wallet+%3Apurse%3A&template=suggest_wallet.yaml) o una [solicitud de extracción (pull request)](https://github.com/ethereum/ethereum-org-website/pulls)!
 

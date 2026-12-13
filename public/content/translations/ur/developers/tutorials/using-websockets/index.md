@@ -41,7 +41,7 @@ npx wscat -c wss://<provider-host>/<your-api-key>
 
 شروع کرنے کے لیے، اپنے پرووائیڈر کا <span dir="ltr">WebSocket URL</span> استعمال کرتے ہوئے ایک <span dir="ltr">WebSocket</span> کھولیں۔ Alchemy کے ساتھ، آپ [ڈیش بورڈ](https://dashboard.alchemy.com/) میں اپنی ایپ کھول کر اور اس کی <span dir="ltr">API</span> کلید دیکھ کر اسے تلاش کر سکتے ہیں۔ نوٹ کریں کہ <span dir="ltr">WebSockets</span> کے لیے <span dir="ltr">URL</span> (`wss://`) <span dir="ltr">HTTP</span> درخواستوں کے <span dir="ltr">URL</span> (`https://`) سے مختلف ہے، حالانکہ زیادہ تر پرووائیڈرز دونوں کے لیے ایک ہی <span dir="ltr">API</span> کلید استعمال کرتے ہیں۔
 
-![Where to find your WebSocket URL in your Alchemy dashboard](./use-websockets.mp4#602x280)
+![اپنے Alchemy ڈیش بورڈ میں اپنا WebSocket URL کہاں تلاش کریں](./use-websockets.mp4#602x280)
 
 آپ کا پرووائیڈر جن [جے سن آر پی سی طریقوں](/developers/docs/apis/json-rpc/) کو سپورٹ کرتا ہے ان میں سے کسی کو بھی <span dir="ltr">WebSocket</span> کے ذریعے استعمال کیا جا سکتا ہے۔ ایسا کرنے کے لیے، وہی پے لوڈ استعمال کریں جو <span dir="ltr">HTTP POST</span> درخواست کی باڈی کے طور پر بھیجا جائے گا، لیکن اس کے بجائے اس پے لوڈ کو <span dir="ltr">WebSocket</span> کے ذریعے بھیجیں۔
 
