@@ -61,7 +61,7 @@ FOCIL은 글램스테르담 이후 계획된 업그레이드인 [헤고타](/roa
 
 [프레임 트랜잭션 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141)은 [헤고타에 포함될 예정](https://eips.ethereum.org/EIPS/eip-8081)입니다. 이를 통해 계정은 네이티브 [계정 추상화](/roadmap/account-abstraction/)를 통해 트랜잭션을 검증하는 방법을 선택할 수 있으며, 지갑이 양자 내성 서명을 채택할 수 있는 경로를 제공합니다. 이는 네트워크 전체의 마이그레이션이 아니라 하나의 단계입니다.
 
-2026년 12월 현재, [이더리움의 포스트 양자 로드맵 목표](https://pq.ethereum.org/plan/)는 2027년 상반기에 메인넷에 양자 내성 트랜잭션을 도입하는 것이며, 검증자 측도 그 뒤를 이을 준비를 하고 있습니다. 이는 목표일 뿐, 확정된 업그레이드 날짜는 아닙니다.
+2026년 12월 기준, [이더리움의 포스트 양자 로드맵 목표](https://pq.ethereum.org/plan/)는 2027년 상반기에 메인넷에서 양자 내성 트랜잭션을 구현하는 것이며, 검증자 측도 이에 따를 준비를 하고 있습니다. 이는 확정된 업그레이드 날짜가 아닌 목표입니다.
 
 <ExpandableCard title="오늘날 양자 컴퓨터가 내 ETH를 훔칠 수 있나요?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
