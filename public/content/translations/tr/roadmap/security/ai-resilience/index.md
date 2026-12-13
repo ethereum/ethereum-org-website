@@ -80,10 +80,8 @@ Ethereum [bağımsız olarak oluşturulmuş birkaç istemci](/developers/docs/no
 
 Yapay zeka dayanıklılığı, zaman çizelgesini [kuantum güvenli kriptografiye geçiş](/roadmap/security/quantum-resistance/#timeline) ile paylaşır. Bunlar taahhüt değil hedeftir ve değişebilirler.
 
-- **Ocak 2027:** zaman çizelgesinin planlanan bir incelemesi&#x2060;<sup>[[8]](#further-reading)</sup>
 - **2027'nin ilk çeyreği (planlanan):** Ethereum Vakfı, cüzdanların kuantum güvenli imzalar sunmaya başlamasını sağlayacak olan Hegotá yükseltmesini yayınlamayı destekliyor&#x2060;<sup>[[7]](#further-reading)</sup>
 - **2027'nin ilk yarısı (hedef):** Ana Ağ üzerinde kuantuma dirençli işlemler ve ardından gelmeye hazır doğrulayıcılar için yükseltme&#x2060;<sup>[[8]](#further-reading)</sup>
-- **2027 Sonu (amaç):** [Ethereum Vakfı'nın 2 Aralık 2026'da belirlediği gibi](https://x.com/ethereumfndn/status/2128199550837948711) kuantum sonrası güvenlik
 
 <LinkWithArrow href="https://pq.ethereum.org">Ethereum'un kuantum sonrası ve yapay zeka güvenlik çalışmaları hakkındaki en son gelişmeleri takip edin</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Hayır. "Yapay zeka sonrası" bir hedeftir, bir garanti değildir. 2027 planın�
 5. [EthLib: biçimsel olarak doğrulanmış Ethereum ilkelleri](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Doğrulanmış zkEVM projesi](https://verified-zkevm.org/) - _Ethereum Vakfı_
 7. [PQAI #2: Kriptografik Savaş Modu](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Vakfı_
-8. [Ethereum'un kuantum sonrası yol haritası](https://pq.ethereum.org/roadmap/) - _Ethereum Vakfı_
+8. [Ethereum'un kuantum sonrası yol haritası](https://pq.ethereum.org/plan/) - _Ethereum Vakfı_
 9. [pqai27 üzerine ilk düşünceler](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Kuantum sonrası ve yapay zeka sonrası zaman çizelgelerine Ethlabs bakışı](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

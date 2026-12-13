@@ -61,7 +61,7 @@ A Fundação Ethereum formou uma **equipe de Segurança Pós-Quântica** dedicad
 
 As [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) estão [programadas para inclusão na Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Elas permitiriam que as contas escolhessem como verificar transações por meio da [abstração de conta](/roadmap/account-abstraction/) nativa, dando às carteiras um caminho para adotar assinaturas seguras contra computação quântica. Esse é um passo, não uma migração em toda a rede.
 
-A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/roadmap/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet, com o lado do validador pronto para seguir. Esta é uma meta, não uma data de atualização confirmada, e uma revisão do cronograma está planejada para janeiro de 2027.
+Em dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet, com o lado do validador pronto para acompanhar. Esta é uma meta, não uma data de atualização confirmada.
 
 <ExpandableCard title="Computadores quânticos podem roubar meu ETH hoje?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

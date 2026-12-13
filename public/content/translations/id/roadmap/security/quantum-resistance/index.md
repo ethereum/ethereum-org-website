@@ -14,7 +14,7 @@ template: roadmap
 
 Tidak ada komputer kuantum yang didemonstrasikan secara publik yang dapat memecahkan kriptografi Ethereum. Mesin yang lebih kuat suatu hari nanti mungkin dapat memecahkan sebagian darinya, jadi Ethereum bersiap jauh-jauh hari.
 
-Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet. Ini adalah target, bukan tanggal pasti. Dompet, aplikasi, dan pengguna akan beralih ke metode baru setelah itu.
+Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/plan/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet. Ini adalah target, bukan tanggal pasti. Dompet, aplikasi, dan pengguna akan beralih ke metode baru setelah itu.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa p
 
 Perubahan akan tiba selangkah demi selangkah, melalui beberapa peningkatan jaringan. Peningkatan yang direncanakan masih dapat berubah sebelum ditayangkan.
 
-Hingga Desember 2026, [peta jalan pascakuantum Ethereum](https://pq.ethereum.org/roadmap/) menetapkan langkah-langkah ini:
+Per Desember 2026, [peta jalan pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan langkah-langkah berikut:
 
 - **Sekarang**: Para peneliti dan beberapa tim independen sedang membangun dan menguji metode baru di jaringan pengujian.
-- **Januari 2027**: Tinjauan yang direncanakan untuk linimasa ini.
 - **Kuartal pertama 2027 (direncanakan)**: Langkah pertama, yang memungkinkan dompet mengadopsi jenis tanda tangan baru, dijadwalkan untuk [peningkatan jaringan Hegotá](/roadmap/hegota/).
 - **Paruh pertama 2027 (target)**: Transaksi tahan kuantum di Mainnet, dengan peningkatan untuk validator siap menyusul.
 - **Setelah itu**: Dompet, aplikasi, dan pengguna beralih ke metode baru. Ini akan memakan waktu, dan tidak ada tanggal pasti.

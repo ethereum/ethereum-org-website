@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-roadmap.json",
-  "generatedAt": "2026-12-11T10:28:15.212Z",
-  "rootHash": "5e88075b58b8",
+  "generatedAt": "2026-12-13T15:03:31.310Z",
+  "rootHash": "87bc04061dc8",
   "tree": {
-    "contentHash": "6e14df69ba09",
+    "contentHash": "bf2e7fc887f1",
     "anchorHash": "ebc1122ae14b",
     "children": {
       "page-roadmap-title": {
@@ -258,7 +258,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-faq-2-p1": {
-        "contentHash": "57e0028331c8",
+        "contentHash": "8b954ea36868",
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-faq-2-p1-strong": {
@@ -939,5 +939,5 @@
       "page-roadmap-eip-status-considered"
     ]
   },
-  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }

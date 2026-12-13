@@ -80,10 +80,8 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 Die KI-Resilienz teilt ihren Zeitplan mit dem [Wechsel zu quantensicherer Kryptographie](/roadmap/security/quantum-resistance/#timeline). Dies sind Ziele, keine festen Zusagen, und sie können sich verschieben.
 
-- **Januar 2027:** eine geplante Überprüfung des Zeitplans&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Erstes Quartal 2027 (geplant):** Die Ethereum Foundation favorisiert die Auslieferung des Hegotá-Upgrades, das es Wallets ermöglichen würde, quantensichere Signaturen anzubieten&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Erste Hälfte 2027 (Ziel):** quantenresistente Transaktionen im Mainnet, wobei das Upgrade für Validatoren bereitsteht, um zu folgen&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Ende 2027 (Ziel):** Post-Quanten-Sicherheit, [wie von der Ethereum Foundation am 2. Dezember 2026 dargelegt](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Verfolge das Neueste zu Ethereums Post-Quanten- und KI-Sicherheitsarbeit</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Nein. „Post-KI“ ist ein Ziel, keine Garantie. Die Ethlabs-Forscher hinter de
 5. [EthLib: formally verified Ethereum primitives](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Verified zkEVM project](https://verified-zkevm.org/) - _Ethereum Foundation_
 7. [PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Foundation_
-8. [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) - _Ethereum Foundation_
+8. [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

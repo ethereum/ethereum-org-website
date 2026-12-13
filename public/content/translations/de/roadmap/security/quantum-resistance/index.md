@@ -14,7 +14,7 @@ template: roadmap
 
 Kein öffentlich demonstrierter Quantencomputer kann die Kryptographie von Ethereum knacken. Leistungsfähigere Maschinen könnten eines Tages Teile davon knacken, daher bereitet sich Ethereum weit im Voraus vor.
 
-Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/roadmap/) die erste Hälfte des Jahres 2027 für quantenresistente Transaktionen im Mainnet. Dies ist ein Ziel, kein festes Datum. Wallets, Apps und Nutzer werden danach zu den neuen Methoden wechseln.
+Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/plan/) die erste Hälfte des Jahres 2027 für quantenresistente Transaktionen im Mainnet. Dies ist ein Ziel, kein festes Datum. Wallets, Apps und Nutzer werden danach zu den neuen Methoden wechseln.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Validatoren werden zu quantenresistenten Signaturen wechseln. Diese sind viel gr
 
 Die Änderungen werden Schritt für Schritt durch mehrere Netzwerk-Upgrades eingeführt. Geplante Upgrades können sich noch ändern, bevor sie live gehen.
 
-Stand Dezember 2026 sieht [Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/roadmap/) diese Schritte vor:
+Stand Dezember 2026 sieht [Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/plan/) diese Schritte vor:
 
 - **Jetzt**: Forscher und mehrere unabhängige Teams entwickeln und testen die neuen Methoden in Testnetzwerken.
-- **Januar 2027**: Eine geplante Überprüfung dieses Zeitplans.
 - **Erstes Quartal 2027 (geplant)**: Der erste Schritt, der es Wallets ermöglicht, neue Signaturtypen zu übernehmen, ist für das [Hegotá-Netzwerk-Upgrade](/roadmap/hegota/) geplant.
 - **Erste Hälfte 2027 (Ziel)**: Quantenresistente Transaktionen im Mainnet, wobei das Upgrade für Validatoren bereitsteht, um zu folgen.
 - **Danach**: Wallets, Apps und Nutzer wechseln zu den neuen Methoden. Dies wird Zeit in Anspruch nehmen und es gibt kein festes Datum.
