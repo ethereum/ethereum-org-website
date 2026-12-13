@@ -33,7 +33,11 @@ jobs:
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
     steps:
+      # Every run uses the search config production was built from (curation pins to
+      # pages not yet live would fail curate). Push runs pin their own commit.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'master' }}
 
       # Crawling before the deploy is live would index the old pages. The homepage's Sentry
       # baggage names the deployed commit, as served to the scraper (Netlify drops its
@@ -89,6 +93,8 @@ jobs:
         locale: ${{ fromJson(needs.locales.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'master' }}
 
       # Fail in seconds with a clear message rather than after a Docker pull and a
       # Python traceback. Actions secrets are separate from Netlify's environment.

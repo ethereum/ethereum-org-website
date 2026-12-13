@@ -10,7 +10,7 @@ Every locale is its own collection (`ethereumorg-en`, `ethereumorg-ja`, …) rat
 
 Indexing runs from `.github/workflows/typesense-index.yml`: English after every push to `master` (releases and hotfixes), and every locale weekly on Friday evening. The push run waits until ethereum.org serves the pushed commit, read from the `sentry-release` value in the homepage's Sentry `baggage` meta tag, so it never crawls the previous deploy; it fails after 90 minutes if the deploy never shows up. A promoted crawl serves immediately; search and Ask AI query the alias, so no redeploy is needed. It can also be run by hand from the Actions tab for one locale, a few, or all of them.
 
-A Netlify rollback or a redeploy without a new commit doesn't trigger a crawl; the weekly run, or a manual `en` run, covers those. Push runs use `master`'s copy of the workflow and search config (`typesense/*.json`, `src/scripts/typesense/`), while weekly and manual runs use `dev`'s, so a curation change merged to `dev` reaches English only on Friday or a manual run until it ships.
+A Netlify rollback or a redeploy without a new commit doesn't trigger a crawl; the weekly run, or a manual `en` run, covers those. Every run checks out `master` (a push run, its own commit), so the search config it applies (`typesense/*.json`, `src/scripts/typesense/`) matches the content production serves: a curation change merged to `dev` takes effect with the release that ships it. Weekly and manual runs still take their workflow steps from `dev`, so a step that calls a new script flag waits for that release too.
 
 ## What the crawler sees
 
