@@ -14,7 +14,7 @@ template: roadmap
 
 Ninguna computadora cuántica demostrada públicamente puede romper la criptografía de Ethereum. Máquinas más potentes podrían algún día romper parte de ella, por lo que Ethereum se está preparando con mucha antelación.
 
-A partir de diciembre de 2026, el [objetivo en la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/roadmap/) es la primera mitad de 2027 para las transacciones resistentes a la computación cuántica en la Red principal. Este es un objetivo, no una fecha fija. Las billeteras, aplicaciones y usuarios pasarán a los nuevos métodos después de eso.
+A partir de diciembre de 2026, el [objetivo en la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) es la primera mitad de 2027 para las transacciones resistentes a la computación cuántica en la Red principal. Este es un objetivo, no una fecha fija. Las billeteras, aplicaciones y usuarios pasarán a los nuevos métodos después de eso.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera 
 
 Los cambios llegarán paso a paso, a través de varias actualizaciones de la red. Las actualizaciones planificadas aún pueden cambiar antes de que se implementen.
 
-A partir de diciembre de 2026, [la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/roadmap/) establece estos pasos:
+A fecha de diciembre de 2026, [la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
 
 - **Ahora**: Investigadores y varios equipos independientes están construyendo y probando los nuevos métodos en redes de prueba.
-- **Enero de 2027**: Una revisión planificada de este cronograma.
 - **Primer trimestre de 2027 (planificado)**: El primer paso, permitir que las billeteras adopten nuevos tipos de firmas, está programado para la [actualización de la red Hegotá](/roadmap/hegota/).
 - **Primera mitad de 2027 (objetivo)**: Transacciones resistentes a la computación cuántica en la Red principal, con la actualización para validadores lista para seguir.
 - **Después de eso**: Las billeteras, aplicaciones y usuarios pasarán a los nuevos métodos. Esto llevará tiempo y no hay una fecha fija.
