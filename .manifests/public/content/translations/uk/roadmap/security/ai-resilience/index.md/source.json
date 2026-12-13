@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/ai-resilience/index.md",
-  "generatedAt": "2026-12-10T14:12:22.475Z",
-  "rootHash": "63924ed4a5a4",
+  "generatedAt": "2026-12-13T15:02:10.761Z",
+  "rootHash": "80356f0b7b9a",
   "tree": {
-    "contentHash": "42fd79d4425f",
-    "anchorHash": "45229a0b5849",
+    "contentHash": "7f13981b9cd7",
+    "anchorHash": "f2fcacf3e3e6",
     "children": {
       "frontmatter:title": {
         "contentHash": "19f3c2dd3ced",
@@ -372,15 +372,15 @@
         ]
       },
       "timeline": {
-        "contentHash": "cb2f04a79063",
-        "anchorHash": "07954b826b7d",
+        "contentHash": "83c7d1bfa879",
+        "anchorHash": "58a0c981a283",
         "labelHash": "9dcff98e275f",
         "children": {
           "_label": {
             "contentHash": "9dcff98e275f",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:3": {
+          "prose:2": {
             "contentHash": "4b8d986bc0fd",
             "anchorHash": "e3b0c44298fc"
           },
@@ -388,26 +388,21 @@
             "contentHash": "9a0705141099",
             "anchorHash": "87b506f103b2"
           },
-          "prose:4": {
-            "contentHash": "5f43853605ad",
+          "prose:3": {
+            "contentHash": "c15101267a2f",
             "anchorHash": "e3b0c44298fc"
           },
-          "link:1": {
-            "contentHash": "2119412b694f",
-            "anchorHash": "6a6f8f4ff3a5"
-          },
-          "html-tag:2": {
+          "html-tag:1": {
             "contentHash": "e834ebdf3b8f",
             "anchorHash": "4b6a1a88b6bf"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:3",
+          "prose:2",
           "link:0",
-          "prose:4",
-          "link:1",
-          "html-tag:2"
+          "prose:3",
+          "html-tag:1"
         ]
       },
       "faq": {
@@ -513,7 +508,7 @@
       },
       "further-reading": {
         "contentHash": "701c430db94c",
-        "anchorHash": "1c9667ff7586",
+        "anchorHash": "7298d424bb5b",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -582,7 +577,7 @@
           },
           "link:7": {
             "contentHash": "a2781d6a60ad",
-            "anchorHash": "3cf18b4ec5da"
+            "anchorHash": "65830188ad79"
           },
           "prose:20": {
             "contentHash": "9949f02527d3",
@@ -666,5 +661,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "4b7bb4aa5a90ed0c923339af5a7669c10673d920"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }

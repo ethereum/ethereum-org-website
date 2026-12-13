@@ -80,10 +80,8 @@ summaryPoints:
 
 Стійкість до ШІ має спільну хронологію з [переходом до квантово-безпечної криптографії](/roadmap/security/quantum-resistance/#timeline). Це цілі, а не зобов'язання, і вони можуть змінюватися.
 
-- **Січень 2027 року:** запланований перегляд хронології&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Перший квартал 2027 року (заплановано):** Фундація Ethereum підтримує випуск оновлення Hegotá, яке дозволить гаманцям почати пропонувати квантово-безпечні підписи&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Перша половина 2027 року (ціль):** квантово-стійкі транзакції в Головній мережі, з оновленням для валідаторів, готовим до впровадження після цього&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Кінець 2027 року (мета):** постквантова безпека, [як Фундація Ethereum визначила 2 грудня 2026 року](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Слідкуйте за останніми новинами щодо роботи над постквантовою безпекою та безпекою від ШІ в Етеріумі</LinkWithArrow>
 
@@ -116,7 +114,7 @@ summaryPoints:
 5. [EthLib: формально верифіковані примітиви Етеріуму](https://github.com/ethereum/EthLib) — _GitHub_
 6. [Проєкт верифікованої zkEVM](https://verified-zkevm.org/) — _Фундація Ethereum_
 7. [PQAI #2: Режим криптографічної війни](https://blog.ethereum.org/2026/12/08/pqai-2) — _Фундація Ethereum_
-8. [Постквантова дорожня карта Етеріуму](https://pq.ethereum.org/roadmap/) — _Фундація Ethereum_
+8. [Постквантова дорожня карта Етеріуму](https://pq.ethereum.org/plan/) — _Фундація Ethereum_
 9. [Перші думки щодо pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) — _Mike Neuder_
 10. [Погляд Ethlabs на постквантову та пост-ШІ хронологію](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) — _Ethlabs_
 
