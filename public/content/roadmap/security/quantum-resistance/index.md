@@ -51,7 +51,6 @@ The changes will arrive step by step, through several network upgrades. Planned 
 As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) sets out these steps:
 
 - **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
-- **January 2027**: A planned review of this timeline.
 - **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
 - **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.

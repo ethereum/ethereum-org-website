@@ -294,7 +294,7 @@
   "post-quantum-cryptography-term": "Post-quantum cryptography",
   "post-quantum-cryptography-definition": "Cryptographic algorithms designed to stay secure against attacks by large quantum computers, which could break the elliptic-curve cryptography (such as <a href=\"/glossary/#ecdsa\">ECDSA</a>) used today. They run on ordinary computers. <a href=\"/roadmap/security/quantum-resistance/\">More on quantum resistance</a>.",
   "pqai-term": "PQAI (post-quantum, post-AI)",
-  "pqai-definition": "Short for post-quantum, post-AI. Cryptography and software designed to stay secure against both quantum computers and AI systems that can find bugs and weaknesses at scale. <a href=\"/roadmap/security/ai-resilience/\">More on AI resilience</a>.",
+  "pqai-definition": "Cryptography and software designed to stay secure against both quantum computers and AI systems that can find bugs and weaknesses at scale. <a href=\"/roadmap/security/ai-resilience/\">More on AI resilience</a>.",
   "private-key-term": "Private key",
   "private-key-definition": "A private key is a secret code that proves you own your digital money and lets you spend it, like a PIN for your account. <strong>DO NOT SHARE IT</strong>.",
   "public-goods-term": "Public goods",
