@@ -14,7 +14,7 @@ template: roadmap
 
 Nessun computer quantistico dimostrato pubblicamente può violare la crittografia di Ethereum. Macchine più potenti potrebbero un giorno violarne una parte, quindi Ethereum si sta preparando con largo anticipo.
 
-A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/roadmap/) è la prima metà del 2027 per le transazioni resistenti ai quanti sulla Mainnet. Questo è un obiettivo, non una data fissa. Portafogli, app e utenti passeranno ai nuovi metodi successivamente.
+A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per le transazioni resistenti ai quanti sulla Mainnet. Questo è un obiettivo, non una data fissa. Portafogli, app e utenti passeranno ai nuovi metodi successivamente.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque po
 
 I cambiamenti arriveranno passo dopo passo, attraverso diversi aggiornamenti della rete. Gli aggiornamenti pianificati possono ancora cambiare prima di essere attivati.
 
-A partire da dicembre 2026, la [roadmap post-quantistica di Ethereum](https://pq.ethereum.org/roadmap/) stabilisce questi passaggi:
+A dicembre 2026, la [roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
 
 - **Ora**: I ricercatori e diversi team indipendenti stanno costruendo e testando i nuovi metodi sulle reti di prova.
-- **Gennaio 2027**: Una revisione pianificata di questa tempistica.
 - **Primo trimestre del 2027 (pianificato)**: Il primo passo, che consente ai portafogli di adottare nuovi tipi di firma, è programmato per l'[aggiornamento della rete Hegotá](/roadmap/hegota/).
 - **Prima metà del 2027 (obiettivo)**: Transazioni resistenti ai quanti sulla Mainnet, con l'aggiornamento per i validatori pronto a seguire.
 - **Successivamente**: Portafogli, app e utenti passano ai nuovi metodi. Questo richiederà tempo e non c'è una data fissa.
