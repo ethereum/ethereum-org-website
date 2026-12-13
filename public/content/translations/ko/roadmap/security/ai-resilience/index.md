@@ -80,10 +80,8 @@ AI에 대한 이더리움의 해답은 단일 기능이 아닙니다. 이는 <st
 
 AI 복원력은 [양자 내성 암호학으로의 전환](/roadmap/security/quantum-resistance/#timeline)과 타임라인을 공유합니다. 이는 목표일 뿐 확정된 약속은 아니며 변경될 수 있습니다.
 
-- **2027년 1월:** 타임라인에 대한 계획된 검토&#x2060;<sup>[[8]](#further-reading)</sup>
 - **2027년 1분기 (계획):** 이더리움 재단은 지갑이 양자 내성 서명을 제공하기 시작할 수 있도록 하는 Hegotá 업그레이드 배포를 선호합니다.&#x2060;<sup>[[7]](#further-reading)</sup>
 - **2027년 상반기 (목표):** 메인넷에서의 양자 내성 트랜잭션, 검증자를 위한 업그레이드 준비 완료&#x2060;<sup>[[8]](#further-reading)</sup>
-- **2027년 말 (목표):** [2026년 12월 2일 이더리움 재단이 제시한](https://x.com/ethereumfndn/status/2128199550837948711) 포스트 양자 보안
 
 <LinkWithArrow href="https://pq.ethereum.org">이더리움의 포스트 양자 및 AI 보안 작업에 대한 최신 소식 팔로우하기</LinkWithArrow>
 
@@ -116,7 +114,7 @@ AI 복원력은 [양자 내성 암호학으로의 전환](/roadmap/security/quan
 5. [EthLib: 정형 검증된 이더리움 기본 요소](https://github.com/ethereum/EthLib) - _GitHub_
 6. [검증된 zkEVM 프로젝트](https://verified-zkevm.org/) - _이더리움 재단_
 7. [PQAI #2: 암호학적 전쟁 모드](https://blog.ethereum.org/2026/12/08/pqai-2) - _이더리움 재단_
-8. [이더리움의 포스트 양자 로드맵](https://pq.ethereum.org/roadmap/) - _이더리움 재단_
+8. [이더리움의 포스트 양자 로드맵](https://pq.ethereum.org/plan/) - _이더리움 재단_
 9. [pqai27에 대한 초기 생각](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [포스트 양자 및 포스트 AI 타임라인에 대한 Ethlabs의 견해](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 
