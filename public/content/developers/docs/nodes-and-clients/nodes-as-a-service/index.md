@@ -197,11 +197,12 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Technical support
 
 - [**Holosol**](https://holosol.xyz/)
-  - [Docs](https://holosol.xyz/llms.txt)
+  - [Docs](https://github.com/staccDOTsol/holosol-iaas#readme)
   - Features
-    - Multi-chain JSON-RPC covering Ethereum mainnet, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Solana, and more
-    - Pay-per-call HTTP 402 (x402 v2) USDC micropayment settlement ($0.0001/call) with zero API keys or account signup
-    - Built-in Streamable HTTP MCP server (`https://holosol.xyz/mcp`) and open-source MIT client adapters
+    - Multichain EVM and Solana support
+    - Pay-per-request pricing with no account required
+    - Free trial tier for testing
+    - Open-source gateway and MIT client adapters
 
 - [**InfStones**](https://infstones.com/)
   - Features
