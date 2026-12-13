@@ -80,10 +80,8 @@ summaryPoints:
 
 <span dir="ltr">AI</span> کی لچک اپنی ٹائم لائن کو [کوانٹم-محفوظ علمِ تشفیر کی طرف منتقلی](/roadmap/security/quantum-resistance/#timeline) کے ساتھ شیئر کرتی ہے۔ یہ اہداف ہیں، وعدے نہیں، اور یہ تبدیل ہو سکتے ہیں۔
 
-- **جنوری 2027:** ٹائم لائن کا ایک طے شدہ جائزہ&#x2060;<sup>[[8]](#further-reading)</sup>
 - **<span dir="ltr">2027</span> کی پہلی سہ ماہی (طے شدہ):** ایتھیریم فاؤنڈیشن <span dir="ltr">Hegotá</span> اپ گریڈ جاری کرنے کی حامی ہے، جو والیٹس کو کوانٹم-محفوظ دستخط پیش کرنا شروع کرنے کی اجازت دے گا&#x2060;<sup>[[7]](#further-reading)</sup>
 - **<span dir="ltr">2027</span> کی پہلی ششماہی (ہدف):** مین نیٹ پر کوانٹم-مزاحم ٹرانزیکشنز، جس کے بعد توثیق کاروں کے لیے اپ گریڈ تیار ہوگا&#x2060;<sup>[[8]](#further-reading)</sup>
-- **<span dir="ltr">2027</span> کا اختتام (مقصد):** پوسٹ-کوانٹم سیکیورٹی، [جیسا کہ ایتھیریم فاؤنڈیشن نے 2 دسمبر 2026 کو طے کیا تھا](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">ایتھیریم کے پوسٹ-کوانٹم اور <span dir="ltr">AI</span> سیکیورٹی کے کام پر تازہ ترین معلومات حاصل کریں</LinkWithArrow>
 
@@ -116,7 +114,7 @@ summaryPoints:
 5. [<span dir="ltr">EthLib</span>: باقاعدہ طور پر تصدیق شدہ ایتھیریم پرائمیٹوز](https://github.com/ethereum/EthLib) - _<span dir="ltr">GitHub</span>_
 6. [تصدیق شدہ <span dir="ltr">zkEVM</span> پروجیکٹ](https://verified-zkevm.org/) - _ایتھیریم فاؤنڈیشن_
 7. [<span dir="ltr">PQAI #2</span>: کرپٹوگرافک وار موڈ](https://blog.ethereum.org/2026/12/08/pqai-2) - _ایتھیریم فاؤنڈیشن_
-8. [ایتھیریم کا پوسٹ-کوانٹم روڈ میپ](https://pq.ethereum.org/roadmap/) - _ایتھیریم فاؤنڈیشن_
+8. [ایتھیریم کا پوسٹ-کوانٹم روڈ میپ](https://pq.ethereum.org/plan/) - _ایتھیریم فاؤنڈیشن_
 9. [<span dir="ltr">pqai27</span> پر ابتدائی خیالات](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _<span dir="ltr">Mike Neuder</span>_
 10. [پوسٹ-کوانٹم اور پوسٹ-AI ٹائم لائنز پر <span dir="ltr">Ethlabs</span> کا نقطہ نظر](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _<span dir="ltr">Ethlabs</span>_
 
