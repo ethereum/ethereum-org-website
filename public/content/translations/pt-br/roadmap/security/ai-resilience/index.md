@@ -80,10 +80,8 @@ O Ethereum é executado em [vários clientes construídos de forma independente]
 
 A resiliência à IA compartilha seu cronograma com a [mudança para a criptografia segura contra computadores quânticos](/roadmap/security/quantum-resistance/#timeline). Estes são alvos, não compromissos, e podem mudar.
 
-- **Janeiro de 2027:** uma revisão planejada do cronograma&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Primeiro trimestre de 2027 (planejado):** a Fundação Ethereum é a favor de lançar a atualização Hegotá, que permitiria que as carteiras começassem a oferecer assinaturas seguras contra computadores quânticos&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Primeiro semestre de 2027 (alvo):** transações resistentes a computadores quânticos na Mainnet, com a atualização para validadores pronta para seguir&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Final de 2027 (objetivo):** segurança pós-quântica, [conforme a Fundação Ethereum estabeleceu em 2 de dezembro de 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Acompanhe as novidades sobre o trabalho de segurança pós-quântica e de IA do Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Não. "Pós-IA" é um objetivo, não uma garantia. Os pesquisadores da Ethlabs p
 5. [EthLib: primitivas do Ethereum verificadas formalmente](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Projeto zkEVM verificado](https://verified-zkevm.org/) - _Fundação Ethereum_
 7. [PQAI #2: Modo de Guerra Criptográfica](https://blog.ethereum.org/2026/12/08/pqai-2) - _Fundação Ethereum_
-8. [Roteiro pós-quântico do Ethereum](https://pq.ethereum.org/roadmap/) - _Fundação Ethereum_
+8. [Roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) - _Fundação Ethereum_
 9. [Pensamentos iniciais sobre pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Uma visão da Ethlabs sobre os cronogramas pós-quânticos e pós-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

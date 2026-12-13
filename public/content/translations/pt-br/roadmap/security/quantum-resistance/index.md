@@ -14,7 +14,7 @@ template: roadmap
 
 Nenhum computador quântico demonstrado publicamente pode quebrar a criptografia do Ethereum. Máquinas mais poderosas poderiam um dia quebrar parte dela, então o Ethereum está se preparando com bastante antecedência.
 
-A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/roadmap/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet. Esta é uma meta, não uma data fixa. Carteiras, aplicativos e usuários mudarão para os novos métodos depois disso.
+A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet. Esta é uma meta, não uma data fixa. Carteiras, aplicativos e usuários mudarão para os novos métodos depois disso.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ As redes de [camada 2](/layer-2/) publicam dados no Ethereum para que qualquer p
 
 As mudanças chegarão passo a passo, por meio de várias atualizações de rede. As atualizações planejadas ainda podem mudar antes de entrarem no ar.
 
-A partir de dezembro de 2026, o [roteiro pós-quântico do Ethereum](https://pq.ethereum.org/roadmap/) estabelece estas etapas:
+Em dezembro de 2026, o [roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) define estas etapas:
 
 - **Agora**: Pesquisadores e várias equipes independentes estão construindo e testando os novos métodos em redes de teste.
-- **Janeiro de 2027**: Uma revisão planejada deste cronograma.
 - **Primeiro trimestre de 2027 (planejado)**: O primeiro passo, permitindo que as carteiras adotem novos tipos de assinatura, está programado para a [atualização de rede Hegotá](/roadmap/hegota/).
 - **Primeiro semestre de 2027 (meta)**: Transações resistentes a computadores quânticos na Mainnet, com a atualização para validadores pronta para seguir.
 - **Depois disso**: Carteiras, aplicativos e usuários mudam para os novos métodos. Isso levará tempo e não há uma data fixa.
