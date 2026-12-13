@@ -80,10 +80,8 @@ summaryPoints:
 
 تتشارك مرونة الذكاء الاصطناعي جدولها الزمني مع [الانتقال إلى علم التشفير الآمن كموميًا](/roadmap/security/quantum-resistance/#timeline). هذه أهداف، وليست التزامات، وقد تتغير.
 
-- **يناير 2027:** مراجعة مخططة للجدول الزمني&#x2060;<sup>[[8]](#further-reading)</sup>
 - **الربع الأول من عام 2027 (مخطط له):** تفضل مؤسسة إيثيريوم إطلاق ترقية Hegotá، والتي ستسمح للمحافظ بالبدء في تقديم توقيعات آمنة كموميًا&#x2060;<sup>[[7]](#further-reading)</sup>
 - **النصف الأول من عام 2027 (مستهدف):** معاملات مقاومة للكم على الشبكة الرئيسية، مع جاهزية الترقية للمُدَقِّقين لتتبعها&#x2060;<sup>[[8]](#further-reading)</sup>
-- **نهاية عام 2027 (هدف):** أمان ما بعد الكم، [كما حددت مؤسسة إيثيريوم في 2 ديسمبر 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">تابع أحدث التطورات حول عمل إيثيريوم في مجال أمان ما بعد الكم والذكاء الاصطناعي</LinkWithArrow>
 
@@ -116,7 +114,7 @@ summaryPoints:
 5. [EthLib: أساسيات إيثيريوم التي تم التحقق منها شكليًا](https://github.com/ethereum/EthLib) - _GitHub_
 6. [مشروع zkEVM الموثق](https://verified-zkevm.org/) - _مؤسسة إيثيريوم_
 7. [PQAI #2: وضع حرب علم التشفير](https://blog.ethereum.org/2026/12/08/pqai-2) - _مؤسسة إيثيريوم_
-8. [خارطة طريق إيثيريوم لما بعد الكم](https://pq.ethereum.org/roadmap/) - _مؤسسة إيثيريوم_
+8. [خارطة طريق إيثيريوم لما بعد الكم](https://pq.ethereum.org/plan/) - _مؤسسة إيثيريوم_
 9. [أفكار أولية حول pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [نظرة Ethlabs على الجداول الزمنية لما بعد الكم وما بعد الذكاء الاصطناعي](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 
