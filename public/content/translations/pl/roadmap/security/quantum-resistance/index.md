@@ -14,7 +14,7 @@ template: roadmap
 
 Żaden publicznie zaprezentowany komputer kwantowy nie jest w stanie złamać kryptografii Ethereum. Potężniejsze maszyny mogą pewnego dnia złamać jej część, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem.
 
-Według stanu na grudzień 2026 r., [celem na mapie drogowej Ethereum po epoce kwantowej](https://pq.ethereum.org/roadmap/) jest pierwsza połowa 2027 r. dla transakcji odpornych na komputery kwantowe w Sieci głównej. Jest to cel, a nie sztywna data. Portfele, aplikacje i użytkownicy przejdą na nowe metody po tym terminie.
+Według stanu na grudzień 2026 r., [celem na mapie drogowej Ethereum po epoce kwantowej](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 r. dla transakcji odpornych na komputery kwantowe w Sieci głównej. Jest to cel, a nie sztywna data. Portfele, aplikacje i użytkownicy przejdą na nowe metody po tym terminie.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Sieci [warstwy 2](/layer-2/) publikują dane w Ethereum, aby każdy mógł je sp
 
 Zmiany będą wprowadzane krok po kroku, poprzez kilka aktualizacji sieci. Planowane aktualizacje mogą jeszcze ulec zmianie przed ich wdrożeniem.
 
-Według stanu na grudzień 2026 r., [mapa drogowa Ethereum po epoce kwantowej](https://pq.ethereum.org/roadmap/) określa następujące kroki:
+Według stanu na grudzień 2026 r. [postkwantowa mapa drogowa Ethereum](https://pq.ethereum.org/plan/) określa następujące kroki:
 
 - **Teraz**: Badacze i kilka niezależnych zespołów budują i testują nowe metody w sieciach testowych.
-- **Styczeń 2027 r.**: Planowany przegląd tego harmonogramu.
 - **Pierwszy kwartał 2027 r. (planowany)**: Pierwszy krok, pozwalający portfelom na przyjęcie nowych typów podpisów, jest zaplanowany w ramach [aktualizacji sieci Hegotá](/roadmap/hegota/).
 - **Pierwsza połowa 2027 r. (cel)**: Transakcje odporne na komputery kwantowe w Sieci głównej, z gotową do wdrożenia aktualizacją dla walidatorów.
 - **Po tym terminie**: Portfele, aplikacje i użytkownicy przechodzą na nowe metody. Zajmie to trochę czasu i nie ma ustalonej daty.
