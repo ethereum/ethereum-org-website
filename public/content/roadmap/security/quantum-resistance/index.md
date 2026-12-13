@@ -14,7 +14,7 @@ template: roadmap
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-See the [Mission PQAI plan](https://pq.ethereum.org/plan/) for current targets. They are not wallet migration deadlines.
+As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users. Wallets, apps and users will move to the new methods after that.
 
 </AlertDescription>
 </AlertContent>
@@ -48,11 +48,15 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-- **Testing now**: Research and client teams are testing new methods on test networks.
-- **Opt-in account signatures**: The [Hegotá network upgrade](/roadmap/hegota/) is planned to let accounts opt in to post-quantum signatures. Wallets will need to support the new methods before people can use them.
-- **Validator signatures**: The first post-quantum consensus upgrade is separate. Its timing and approach are still open.
+As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets out these steps:
 
-The [Mission PQAI plan](https://pq.ethereum.org/plan/) tracks the broader target for Ethereum's base layer. Its targets are not confirmed activation dates, and there is no wallet migration deadline.
+- **Now**: Research and client teams are testing the new methods on test networks.
+- **First quarter of 2027 (planned)**: The [Hegotá network upgrade](/roadmap/hegota/) is planned to let accounts opt in to quantum-safe signatures. Wallets will need to support the new methods before people can use them.
+- **Validator signatures (not chosen yet)**: How validators switch to quantum-resistant signatures is still being decided. It could ship in Hegotá or a later upgrade.
+- **First half of 2027 (target)**: A post-quantum Ethereum base layer.
+- **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
+
+None of these upgrades has a confirmed date yet, and none is a deadline for wallet users.
 
 ## Do I need to do anything? {#what-users-need-to-do}
 
@@ -68,7 +72,7 @@ If you hold a significant amount of ETH, or hold keys for others, check the late
 
 - **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
 - **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
-- **"Everyone must switch wallets by the first half of 2027."** No. The [Mission PQAI plan](https://pq.ethereum.org/plan/) sets a target for Ethereum's base layer, not a deadline for all wallets, apps or users to switch. [Most holders do not need to act today](https://pq.ethereum.org/for-you/).
+- **"Everyone must switch wallets by the first half of 2027."** No. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets a target for Ethereum's base layer, not a deadline for all wallets, apps or users to switch. [Most holders do not need to act today](https://pq.ethereum.org/for-you/).
 - **"I need to buy a quantum-safe wallet or token."** There is nothing you need to buy. Be wary of anyone selling one.
 - **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
 
