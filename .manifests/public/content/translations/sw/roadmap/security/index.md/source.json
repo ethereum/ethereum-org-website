@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/index.md",
-  "generatedAt": "2026-12-11T10:30:52.230Z",
-  "rootHash": "1c2b5c97f110",
+  "generatedAt": "2026-12-13T15:02:32.768Z",
+  "rootHash": "84a5c575712e",
   "tree": {
-    "contentHash": "639e9c484b0e",
-    "anchorHash": "5960117ba9c3",
+    "contentHash": "c8c0903351b1",
+    "anchorHash": "4bb180e798bf",
     "children": {
       "frontmatter:title": {
         "contentHash": "9edb4b0e87b0",
@@ -302,8 +302,8 @@
         ]
       },
       "quantum-resistance": {
-        "contentHash": "badb78155dbe",
-        "anchorHash": "6550cf2a72f7",
+        "contentHash": "1d99c5c95abb",
+        "anchorHash": "11ac63ef7526",
         "labelHash": "e456dd4f208f",
         "children": {
           "_label": {
@@ -364,10 +364,10 @@
           },
           "link:6": {
             "contentHash": "1aadf57c8656",
-            "anchorHash": "3cf18b4ec5da"
+            "anchorHash": "65830188ad79"
           },
           "prose:14": {
-            "contentHash": "2933e91792d6",
+            "contentHash": "c6608af9f605",
             "anchorHash": "e3b0c44298fc"
           },
           "component:16": {
@@ -698,5 +698,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }

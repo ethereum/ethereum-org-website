@@ -80,10 +80,8 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 Ustahimilivu wa AI unashiriki ratiba yake na [kuhamia kwenye kriptografia salama kwa kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo, si ahadi, na yanaweza kubadilika.
 
-- **Januari 2027:** ukaguzi uliopangwa wa ratiba&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Robo ya kwanza ya 2027 (iliyopangwa):** Taasisi ya Ethereum inapendelea kusafirisha uboreshaji wa Hegotá, ambao ungeruhusu mikoba kuanza kutoa sahihi salama kwa kwanta&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Nusu ya kwanza ya 2027 (lengo):** miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku uboreshaji wa wathibitishaji ukiwa tayari kufuata&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Mwisho wa 2027 (lengo):** usalama wa baada ya kwanta, [kama Taasisi ya Ethereum ilivyoweka mnamo Desemba 2, 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Fuatilia habari za hivi punde kuhusu kazi ya usalama ya baada ya kwanta na AI ya Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Hapana. "Baada ya AI" ni lengo, si hakikisho. Watafiti wa Ethlabs nyuma ya mpang
 5. [EthLib: misingi ya Ethereum iliyopitia uthibitishaji rasmi](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Mradi wa zkEVM uliothibitishwa](https://verified-zkevm.org/) - _Taasisi ya Ethereum_
 7. [PQAI #2: Hali ya Vita ya Kriptografia](https://blog.ethereum.org/2026/12/08/pqai-2) - _Taasisi ya Ethereum_
-8. [Ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/roadmap/) - _Taasisi ya Ethereum_
+8. [Ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) - _Taasisi ya Ethereum_
 9. [Mawazo ya awali kuhusu pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Mtazamo wa Ethlabs kuhusu ratiba za baada ya kwanta na baada ya AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

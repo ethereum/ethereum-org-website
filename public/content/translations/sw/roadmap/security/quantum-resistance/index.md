@@ -14,7 +14,7 @@ template: roadmap
 
 Hakuna kompyuta ya kwanta iliyoonyeshwa hadharani inayoweza kuvunja kriptografia ya Ethereum. Mashine zenye nguvu zaidi zinaweza siku moja kuvunja baadhi yake, kwa hivyo Ethereum inajiandaa mapema.
 
-Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/roadmap/) ni nusu ya kwanza ya 2027 kwa miamala inayostahimili kwanta kwenye Mtandao Mkuu. Hili ni lengo, si tarehe maalum. Mikoba, programu na watumiaji watahamia kwenye mbinu mpya baada ya hapo.
+Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa miamala inayostahimili kwanta kwenye Mtandao Mkuu. Hili ni lengo, si tarehe maalum. Mikoba, programu na watumiaji watahamia kwenye mbinu mpya baada ya hapo.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Mitandao ya [tabaka la 2](/layer-2/) huchapisha data kwenye Ethereum ili mtu yey
 
 Mabadiliko yatafika hatua kwa hatua, kupitia masasisho kadhaa ya mtandao. Masasisho yaliyopangwa bado yanaweza kubadilika kabla ya kuanza kutumika.
 
-Kufikia Desemba 2026, [ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/roadmap/) inaweka hatua hizi:
+Kufikia Desemba 2026, [ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) inaweka hatua hizi:
 
 - **Sasa**: Watafiti na timu kadhaa huru wanaunda na kujaribu mbinu mpya kwenye mitandao ya majaribio.
-- **Januari 2027**: Mapitio yaliyopangwa ya ratiba hii.
 - **Robo ya kwanza ya 2027 (iliyopangwa)**: Hatua ya kwanza, kuruhusu mikoba kupitisha aina mpya za sahihi, imepangwa kwa [usasishaji wa mtandao wa Hegotá](/roadmap/hegota/).
 - **Nusu ya kwanza ya 2027 (lengo)**: Miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku usasishaji kwa wathibitishaji ukiwa tayari kufuata.
 - **Baada ya hapo**: Mikoba, programu na watumiaji watahamia kwenye mbinu mpya. Hii itachukua muda, na hakuna tarehe maalum.
