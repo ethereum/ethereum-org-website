@@ -104,8 +104,11 @@ export const findLegacyRedirect = (
     pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname
   ) ?? LEGACY_PATTERNS.find(([pattern]) => pattern.test(pathname))?.[1]
 
+// File-like paths stay slash-less, as Next's trailingSlash leaves them; a slash would loop
 const withTrailingSlash = (pathname: string) =>
-  pathname.endsWith("/") ? pathname : `${pathname}/`
+  pathname.endsWith("/") || /\.[^/]*$/.test(pathname)
+    ? pathname
+    : `${pathname}/`
 
 /** `destination` is a path (may carry `?`/`#`) or an absolute URL */
 export type PathRoute = { destination: string; permanent: boolean }

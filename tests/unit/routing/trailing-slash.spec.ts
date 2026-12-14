@@ -52,6 +52,13 @@ test("slashed URLs pass through to next-intl", () => {
   expect(resolvePathRoute("/de/developers/docs/bridges/")).toBeNull()
 })
 
+test("file-like paths get no slash", () => {
+  expect(resolvePathRoute("/x.php")).toBeNull()
+  expect(resolvePathRoute("/wp-admin/setup-config.php")).toBeNull()
+  expect(resolvePathRoute("/de/x.php")).toBeNull()
+  expect(resolvePathRoute("/X.PHP")).toEqual(redirect("/x.php"))
+})
+
 test("default-locale paths are left to next-intl's single-hop prefix strip", () => {
   expect(resolvePathRoute("/en")).toBeNull()
   expect(resolvePathRoute("/en/developers/docs/bridges")).toBeNull()
