@@ -26,7 +26,7 @@ Peněženky se v Ethereu rychle mění. Snažili jsme se vytvořit spravedlivý 
 - **Kontaktní osoba** – kontaktní osoba pro peněženku nám velmi pomůže získat přesné informace při provádění změn. Díky tomu bude aktualizace ethereum.org při shromažďování budoucích informací zvládnutelná.
 - **Podporuje současný trh s poplatky na Ethereu** – vaše peněženka musí podporovat dynamické transakční poplatky pro účet a transakční mechanismy, které používá na Ethereum Mainnetu, a nesmí se spoléhat výhradně na starší transakce `gasPrice`. To může být splněno prostřednictvím transakcí EIP-1559, EIP-7702 nebo abstrakce účtu ERC-4337.
 - **Dobrá uživatelská zkušenost** – ačkoli je UX subjektivní, pokud několik členů hlavního týmu produkt otestuje a zjistí, že se obtížně používá, vyhrazujeme si právo peněženku odmítnout a místo toho poskytneme užitečné návrhy na zlepšení. Děláme to proto, abychom chránili naši uživatelskou základnu, která se skládá převážně ze začátečníků.
-- **Zaměření na Ethereum** – peněženka musí poskytovat primární zkušenost zaměřenou na Ethereum. To znamená, že Ethereum (nebo jakákoli vrstva 2 (L2)) je nastaveno jako výchozí síť, aktiva ERC jsou řádně podporována a funkce jsou v souladu s ekosystémem Etherea. Peněženky, které v uživatelském rozhraní upřednostňují alternativní vrstvy 1, nebudou zařazeny.
+- **Zaměření na Ethereum** – peněženka musí poskytovat primární zkušenost zaměřenou na Ethereum. To znamená, že Ethereum (nebo jakákoli vrstva 2 (l2)) je nastaveno jako výchozí síť, aktiva ERC jsou řádně podporována a funkce jsou v souladu s ekosystémem Etherea. Peněženky, které v uživatelském rozhraní upřednostňují alternativní vrstvy 1, nebudou zařazeny. 
 
 ### Odstranění produktů {#product-removals}
 
