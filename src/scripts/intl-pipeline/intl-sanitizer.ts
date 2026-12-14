@@ -731,18 +731,26 @@ function fixTickerTranspositions(content: string): {
 }
 
 /**
- * Restore capitals on digit-bearing acronyms (L1, L2s, ERC20) that English
- * writes in capitals and never in lower case (known-patterns #53, #111).
+ * Restore the casing of digit-bearing acronyms (L1, L2s, ERC20, ETH2,
+ * EIP-7702) that English writes in capitals and never in another casing
+ * (known-patterns #53, #111, #151: `Eth2` from the glossary's casing).
  */
 function fixLowercasedAcronyms(
   translated: string,
   english: string
 ): { content: string; fixCount: number } {
-  const lowerRe = (acronym: string) =>
+  const variantRe = (acronym: string) =>
     new RegExp(
-      `(?<![A-Za-z0-9_/#.={"\\-])${escapeRegex(acronym.toLowerCase())}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
-      "g"
+      `(?<![A-Za-z0-9_/#.=\\-])${escapeRegex(acronym)}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
+      "gi"
     )
+  // A lower-case form after `"` or `{` is a slug, attribute value or ICU arg
+  const misCased = (acronym: string, match: string, before = "") => {
+    const word = match.slice(0, acronym.length)
+    return (
+      word !== acronym && !(word === word.toLowerCase() && /["{]/.test(before))
+    )
+  }
   const englishProse = english
     .split(CODE_SPLIT_RE)
     .filter((_, i) => i % 2 === 0)
@@ -751,20 +759,28 @@ function fixLowercasedAcronyms(
     ...new Set(
       [
         ...englishProse.matchAll(
-          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*)s?(?![A-Za-z0-9])/g
+          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*|[A-Z]{2,}-[0-9]+[A-Z0-9]*)s?(?![A-Za-z0-9])/g
         ),
       ].map((m) => m[1])
     ),
-  ].filter((acronym) => !lowerRe(acronym).test(englishProse))
+  ].filter((acronym) =>
+    [...englishProse.matchAll(variantRe(acronym))].every(
+      (m) => !misCased(acronym, m[0], englishProse[m.index - 1])
+    )
+  )
 
   let fixCount = 0
-  const parts = translated.split(CODE_SPLIT_RE)
+  const parts = translated.split(OPAQUE_SPLIT_RE)
   for (let i = 0; i < parts.length; i += 2) {
     for (const acronym of acronyms) {
-      parts[i] = parts[i].replace(lowerRe(acronym), (_, plural) => {
-        fixCount++
-        return acronym + plural
-      })
+      parts[i] = parts[i].replace(
+        variantRe(acronym),
+        (match, plural: string, offset: number, text: string) => {
+          if (!misCased(acronym, match, text[offset - 1])) return match
+          fixCount++
+          return acronym + plural
+        }
+      )
     }
     // ETHGlossary's `layer 2 (l2)` entries inject the parenthetical even where
     // English has no acronym; a lowercase one is never right.
@@ -788,6 +804,10 @@ const ABBR_PROTECTED_RE = new RegExp(
     String.raw`\b(?:href|src)=(?:"[^"]*"|'[^']*')`,
   ].join("|"),
   "g"
+)
+// ABBR_PROTECTED_RE as one capturing group, to split prose from what it protects
+const OPAQUE_SPLIT_RE = new RegExp(
+  `(${ABBR_PROTECTED_RE.source.replace(/^\(/, "(?:")})`
 )
 // Groups: 1 space before, 2 token, 3 space after; bidi isolates count as space
 const ADDED_ABBR_RE =
