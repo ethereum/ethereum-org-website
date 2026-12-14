@@ -100,17 +100,17 @@ lang: zh
 
 **想在以太坊领域找一份工作吗？**
 
-- [ethereum.org 职位](/about/#open-jobs)
+- [ethereum.org 工作机会](/about/#open-jobs)
 - [以太坊基金会招聘公告板](https://jobs.ashbyhq.com/ethereum-foundation)
-- [Ethereum Job Board](https://www.ethereumjobboard.com/)
-- [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
-- [ConsenSys 招聘](https://consensys.net/careers/)
-- [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
+- [以太坊招聘公告板](https://www.ethereumjobboard.com/)
+- [加密货币工作机会](https://cryptocurrencyjobs.co/ethereum/)
+- [ConsenSys 职业生涯](https://consensys.net/careers/)
+- [加密货币工作列表](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless 招聘公告板](https://www.bankless.com/jobs)
-- [Web3 Jobs](https://web3.career)
+- [Web3 工作机会](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
-- [Crypto Valley Jobs](https://cryptovalley.jobs/)
-- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
+- [加密谷工作机会](https://cryptovalley.jobs/)
+- [以太坊工作机会](https://startup.jobs/ethereum-jobs)
 
 ## 加入 DAO {#decentralized-autonomous-organizations-daos}
 
