@@ -198,32 +198,32 @@ Alice 的帳戶將入帳 **+1.0 ETH**
 
 ## 型別化交易封裝 {#typed-transaction-envelope}
 
-以太坊最初只有一種交易格式。每筆交易包含隨機數 (nonce)、Gas 價格 (gas price)、Gas 限制 (gas limit)、接收地址 (to address)、金額 (value)、資料 (data)、v、r 和 s。這些欄位經過[遞迴長度前綴 (RLP) 編碼](/developers/docs/data-structures-and-encoding/rlp/)，看起來像這樣：
+以太坊最初只有一種交易格式。每筆交易包含隨機數、Gas 價格、Gas 限制、接收地址、價值、資料、v、r 和 s。這些欄位經過[ RLP 編碼](/developers/docs/data-structures-and-encoding/rlp/)，看起來像這樣：
 
 `RLP([nonce, gasPrice, gasLimit, to, value, data, v, r, s])`
 
-以太坊已經演進為支援多種類型的交易，以允許實作存取清單 (access lists) 和 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 等新功能，而不會影響傳統的交易格式。
+以太坊已經發展為支援多種類型的交易，以允許實作存取清單和 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 等新功能，而不會影響傳統的交易格式。
 
 [EIP-2718](https://eips.ethereum.org/EIPS/eip-2718) 允許了這種行為。交易被解釋為：
 
 `TransactionType || TransactionPayload`
 
-其中欄位定義如下：
+其中欄位定義為：
 
 - `TransactionType` - 介於 0 和 0x7f 之間的數字，總共有 128 種可能的交易類型。
 - `TransactionPayload` - 由交易類型定義的任意位元組陣列。
 
 根據 `TransactionType` 的值，交易可以分類為：
 
-1. **類型 0（傳統）交易：** 自以太坊推出以來使用的原始交易格式。它們不包含 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 的功能，例如動態 Gas 費計算或智能合約的存取清單。傳統交易在其序列化形式中缺乏指示其類型的特定前綴，在使用[遞迴長度前綴 (RLP)](/developers/docs/data-structures-and-encoding/rlp) 編碼時以位元組 `0xf8` 開頭。這些交易的 TransactionType 值為 `0x0`。
+1. **類型 0（傳統）交易：** 自以太坊推出以來使用的原始交易格式。它們不包含 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 的功能，例如動態 Gas 費計算或智能合約的存取清單。傳統交易在其序列化形式中缺乏指示其類型的特定前綴，在使用[遞迴長度前綴（RLP）](/developers/docs/data-structures-and-encoding/rlp)編碼時以位元組 `0xf8` 開頭。這些交易的 TransactionType 值為 `0x0`。
 
-2. **類型 1 交易：** 在 [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) 中引入，作為以太坊[柏林升級](/ethereum-forks/#berlin)的一部分，這些交易包含一個 `accessList` 參數。此清單指定了交易預期存取的地址和儲存鍵，有助於潛在地降低涉及智能合約的複雜交易的 [Gas](/developers/docs/gas/) 成本。EIP-1559 費用市場變更不包含在類型 1 交易中。類型 1 交易還包含一個 `yParity` 參數，可以是 `0x0` 或 `0x1`，指示 secp256k1 簽章 y 值的奇偶性。它們透過以位元組 `0x01` 開頭來識別，其 TransactionType 值為 `0x1`。
+2. **類型 1 交易：** 在 [EIP-2930](https://eips.ethereum.org/EIPS/eip-2930) 中引入，作為以太坊[柏林升級](/ethereum-forks/#berlin)的一部分，這些交易包含一個 `accessList` 參數。此清單指定了交易預期存取的地址和儲存鍵，有助於潛在地降低涉及智能合約的複雜交易的[燃料](/developers/docs/gas/)成本。EIP-1559 費用市場變更不包含在類型 1 交易中。類型 1 交易還包含一個 `yParity` 參數，它可以是 `0x0` 或 `0x1`，表示 secp256k1 簽章 y 值的奇偶性。它們透過以位元組 `0x01` 開頭來識別，其 TransactionType 值為 `0x1`。
 
-3. **類型 2 交易**，通常被稱為 EIP-1559 交易，是在以太坊的[倫敦升級](/ethereum-forks/#london)中透過 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 引入的交易。它們已成為以太坊網路上的標準交易類型。這些交易引入了一種新的費用市場機制，透過將交易手續費分為基礎費用和優先費來提高可預測性。它們以位元組 `0x02` 開頭，並包含 `maxPriorityFeePerGas` 和 `maxFeePerGas` 等欄位。由於其靈活性和效率，類型 2 交易現在是預設選項，特別是在網路高度擁塞期間受到青睞，因為它們能夠幫助使用者更可預測地管理交易手續費。這些交易的 TransactionType 值為 `0x2`。
+3. **類型 2 交易**，通常被稱為 EIP-1559 交易，是在以太坊[倫敦升級](/ethereum-forks/#london)的 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) 中引入的交易。它們已成為以太坊網路上的標準交易類型。這些交易引入了一種新的費用市場機制，透過將交易手續費分為基礎費用和優先費來提高可預測性。它們以位元組 `0x02` 開頭，並包含 `maxPriorityFeePerGas` 和 `maxFeePerGas` 等欄位。由於其靈活性和效率，類型 2 交易現在是預設的，特別是在網路高度擁塞期間受到青睞，因為它們能夠幫助使用者更可預測地管理交易手續費。這些交易的 TransactionType 值為 `0x2`。
 
-4. <strong>類型 3（資料塊）交易</strong>是在 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) 中引入的，作為以太坊 [Dencun 升級](/ethereum-forks/#dencun)的一部分。這些交易旨在更有效地處理「資料塊 (blob)」資料（二進位大型物件），透過提供一種以較低成本將資料發佈到以太坊網路的方法，特別有利於第二層匯總。資料塊交易包含額外的欄位，例如 `blobVersionedHashes`、`maxFeePerBlobGas` 和 `blobGasPrice`。它們以位元組 `0x03` 開頭，其 TransactionType 值為 `0x3`。資料塊交易代表了以太坊資料可用性和擴展能力的重大改進。
+4. <strong>類型 3（資料塊）交易</strong>是在 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) 中引入的，作為以太坊 [Dencun 升級](/ethereum-forks/#dencun)的一部分。這些交易旨在更有效地處理「資料塊（blob）」資料（二進位大型物件），透過提供一種以較低成本將資料發布到以太坊網路的方法，特別有利於第二層 (L2) 匯總。資料塊交易包含額外的欄位，例如 `blobVersionedHashes`、`maxFeePerBlobGas` 和 `blobGasPrice`。它們以位元組 `0x03` 開頭，其 TransactionType 值為 `0x3`。資料塊交易代表了以太坊資料可用性和擴展能力的重大改進。
 
-5. <strong>類型 4 交易</strong>是在 [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) 中引入的，作為以太坊[佩克特拉升級](/roadmap/pectra/)的一部分。這些交易旨在與帳戶抽象化向前相容。它們允許 EOA 表現得像合約帳戶，直到委託被更改或清除，而不會損害其原始功能。它們包含一個 `authorization_list` 參數，該參數指定了 EOA 將其權限委託給哪個智能合約。交易完成後，EOA 的程式碼欄位將具有被委託智能合約的地址。
+5. <strong>類型 4 交易</strong>是在 [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) 中引入的，作為以太坊[佩克特拉升級](/roadmap/pectra/)的一部分。這些交易旨在與帳戶抽象化向前相容。它們允許外部擁有帳戶（EOA）表現得像合約帳戶，直到委託被更改或清除，而不會損害其原始功能。它們包含一個 `authorization_list` 參數，該參數指定了 EOA 將其權限委託給哪個智能合約。交易後，EOA 的程式碼欄位將具有被委託智能合約的地址。
 
 ## 延伸閱讀 {#further-reading}
 

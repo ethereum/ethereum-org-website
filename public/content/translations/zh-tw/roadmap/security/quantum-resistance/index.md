@@ -77,33 +77,33 @@ template: roadmap
 
 ## 常見問題 {#faq}
 
-<ExpandableCard title="不活躍的錢包會怎樣？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
+<ExpandableCard title="不活躍的錢包會發生什麼事？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
 
-這仍然是一個懸而未決的問題。有些帳戶已經多年未使用。它們的擁有者可能不知道需要進行切換，或者可能已經失去了存取權限。以太坊社群尚未就如何處理這些帳戶達成共識。如果您有一個仍受您控制的不活躍帳戶，一旦新方法可用，您將能夠對其進行切換。
+這仍然是一個懸而未決的問題。有些帳戶已經多年未使用。其擁有者可能不知道他們需要切換，或者可能已經失去存取權限。以太坊社群尚未就如何處理這些帳戶達成共識。如果您有一個仍受您控制的不活躍帳戶，一旦新方法可用，您將能夠對其進行切換。
 
 </ExpandableCard>
 
 <ExpandableCard title="某些帳戶是否比其他帳戶面臨更大的風險？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-是的，稍微大一點。當一個帳戶發送其第一筆交易時，其公鑰就會在鏈上可見。未來的量子電腦將需要該公鑰來攻擊該帳戶。僅接收過資金且從未在鏈上發佈過簽章（例如代幣許可）的帳戶，只會顯示其地址，這提供了一些額外的保護。這種保護在該帳戶首次發送交易時就會結束。一旦新方法可用，所有帳戶仍應切換到新方法。
+是的，稍微大一點。當帳戶發送第一筆交易時，其公鑰就會在鏈上可見。未來的量子電腦將需要該公鑰來攻擊該帳戶。只接收過資金，且從未在鏈上發佈過簽章（例如代幣許可）的帳戶，只會顯示其地址，這提供了一些額外的保護。這種保護在帳戶首次發送交易時結束。一旦新方法可用，所有帳戶仍應切換到新方法。
 
 </ExpandableCard>
 
 <ExpandableCard title="我如何知道何時該切換？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
 
-預計您的錢包供應商會在新方法可用時通知您。您也可以[在 pq.ethereum.org 上關注進度與最新指南](https://pq.ethereum.org/for-you/)。請對任何敦促您迅速採取行動的意外訊息保持警惕。
+一旦新方法可用，預計您的錢包供應商會通知您。您也可以[在 pq.ethereum.org 上關注進度和最新指南](https://pq.ethereum.org/for-you/)。請對敦促您迅速採取行動的意外訊息保持警惕。
 
 </ExpandableCard>
 
 <ExpandableCard title="EIP-7702 會讓我的帳戶具備量子安全性嗎？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked does EIP-7702 make my account quantum-safe?">
 
-單靠它本身並不能。EIP-7702 委託會將智能合約程式碼新增至您的帳戶，但您的原始金鑰仍控制著它。具備量子安全性的帳戶需要一種新的簽章類型，以及一種停用舊金鑰的方法。
+單靠它本身是不行的。EIP-7702 委託會將智能合約程式碼新增到您的帳戶中，但您的原始金鑰仍然控制著它。量子安全的帳戶需要新的簽章類型以及停用舊金鑰的方法。
 
 </ExpandableCard>
 
 <ExpandableCard title="DeFi 應用程式、跨鏈橋或第二層網路中的資金怎麼辦？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切換您的帳戶可以保護該帳戶所控制的資產。應用程式、跨鏈橋和第二層網路擁有自身的安全性，並將分別進行更新。請關注各個專案自身發佈的計畫公告。
+切換您的帳戶可以保護該帳戶所控制的資產。應用程式、跨鏈橋和第二層網路有其自身的安全性，並將分別進行更新。請關注每個專案自身關於其計畫的公告。
 
 </ExpandableCard>
 

@@ -85,7 +85,7 @@ To wciąż otwarte pytanie. Niektóre konta nie były używane od lat. Ich wła�
 
 <ExpandableCard title="Czy niektóre konta są bardziej narażone niż inne?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Tak, nieznacznie. Kiedy konto wysyła swoją pierwszą transakcję, jego klucz publiczny staje się widoczny onchain. Przyszły komputer kwantowy potrzebowałby tego klucza publicznego, aby zaatakować konto. Konta, które tylko otrzymywały środki i nigdy nie miały opublikowanego podpisu onchain (takiego jak zezwolenie na token), pokazują tylko swój adres, co daje pewną dodatkową ochronę. Ta ochrona kończy się w momencie, gdy konto po raz pierwszy wysyła transakcję. Wszystkie konta i tak powinny przejść na nowe metody, gdy tylko będą one dostępne.
+Tak, nieznacznie. Kiedy konto wysyła swoją pierwszą transakcję, jego klucz publiczny staje się widoczny onchain. Przyszły komputer kwantowy potrzebowałby tego klucza publicznego, aby zaatakować konto. Konta, które tylko otrzymywały środki i nigdy nie miały opublikowanego podpisu onchain (takiego jak pozwolenie na token), pokazują tylko swój adres, co daje pewną dodatkową ochronę. Ta ochrona kończy się w momencie, gdy konto po raz pierwszy wysyła transakcję. Wszystkie konta powinny jednak przejść na nowe metody, gdy tylko będą one dostępne.
 
 </ExpandableCard>
 

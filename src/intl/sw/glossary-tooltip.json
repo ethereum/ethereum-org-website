@@ -293,7 +293,7 @@
   "plasma-definition": "Suluhu ya kuongeza uwezo nje ya mnyororo inayotumia ushahidi wa udanganyifu, kama rollup za optimistic. Plasma ina kikomo kwa miamala rahisi kama uhamisho wa kimsingi wa tokeni na mabadilishano. <a href=\"/developers/docs/scaling/plasma\">Zaidi kuhusu Plasma</a>.",
   "post-quantum-cryptography-term": "Kriptografia ya baada ya kwanta",
   "post-quantum-cryptography-definition": "Aligoriti za kriptografia zilizoundwa ili kubaki salama dhidi ya mashambulizi ya kompyuta kubwa za kwanta. Aligoriti hizi huendeshwa kwenye kompyuta za kawaida.",
-  "pqai-term": "PQAI (baada ya kwanta, baada ya AI)",
+  "pqai-term": "PQAI (baada ya kwanta, baada ya akili bandia)",
   "pqai-definition": "Kriptografia na programu zilizoundwa ili kubaki salama dhidi ya kompyuta za kwanta na mifumo ya AI inayoweza kupata hitilafu na udhaifu kwa kiwango kikubwa.",
   "private-chain-term": "Mnyororo wa kibinafsi",
   "private-chain-definition": "Mnyororo wa vitalu wenye ufikiaji wenye ruhusa ambao haupatikani kwa matumizi ya umma.",
