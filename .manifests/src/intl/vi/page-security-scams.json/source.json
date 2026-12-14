@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security-scams.json",
-  "generatedAt": "2026-12-10T11:43:39.583Z",
-  "rootHash": "45030c730f85",
+  "generatedAt": "2026-12-14T15:04:59.307Z",
+  "rootHash": "3eac240a01de",
   "tree": {
-    "contentHash": "f7f883dcf6f8",
+    "contentHash": "cb3107494f5d",
     "anchorHash": "d26150e6b214",
     "children": {
       "page-security-scams-meta-title": {
@@ -570,11 +570,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-upgrades-description-2": {
-        "contentHash": "568aae2ebf94",
+        "contentHash": "87e40ca222b3",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "f4d8f99ba7a2",
+            "contentHash": "d9bcfc089891",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -788,5 +788,5 @@
       "page-security-scams-pathway-online-description"
     ]
   },
-  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
 }

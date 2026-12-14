@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "No necesitas hacer nada hoy",
   "page-security-future-nothing-description": "Ninguna computadora cuántica o técnica de IA conocida puede romper las firmas de Ethereum hoy en día. Cuando sea el momento de actualizar, tu billetera te guiará a través de ello.",
   "page-security-future-scam-title": "Cuidado con las estafas de actualización",
-  "page-security-future-scam-description": "Antes del cambio a la prueba de participación en 2022, los estafadores vendían tokens \"ETH2\" falsos. Espera los mismos trucos en torno a las actualizaciones cuánticas y en torno a cualquier titular sobre criptografía rota. <strong>Nunca necesitarás enviar tus ETH a nadie, ni compartir tu frase de recuperación, para mantenerte a salvo.</strong>",
+  "page-security-future-scam-description": "Antes del cambio a la prueba de participación en 2022, los estafadores vendían tokens \"ETH2\" falsos. Los mismos trucos ya están apareciendo en torno a las actualizaciones cuánticas, como cartas y mensajes que te instan a \"migrar\" tu billetera antes de una fecha límite, y seguirán a cualquier titular sobre criptografía vulnerada. <strong>Nunca necesitarás enviar tus ETH a nadie, ni compartir tu frase de recuperación, para mantenerte a salvo.</strong>",
   "page-security-future-cta": "Hoja de ruta de seguridad de Ethereum",
   "page-security-future-cta-quantum": "Más sobre la resistencia cuántica",
   "page-security-future-cta-ai": "Más sobre la resiliencia ante la IA",

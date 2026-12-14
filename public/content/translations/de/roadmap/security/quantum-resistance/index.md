@@ -85,7 +85,7 @@ Dies ist noch eine offene Frage. Einige Konten wurden seit Jahren nicht mehr gen
 
 <ExpandableCard title="Sind einige Konten stärker gefährdet als andere?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Ja, ein wenig. Wenn ein Konto seine erste Transaktion sendet, wird sein öffentlicher Schlüssel Onchain sichtbar. Ein zukünftiger Quantencomputer würde diesen öffentlichen Schlüssel benötigen, um das Konto anzugreifen. Konten, die nur Gelder empfangen haben und bei denen nie eine Signatur Onchain veröffentlicht wurde (wie z. B. eine Token-Genehmigung), zeigen nur ihre Adresse, was einen gewissen zusätzlichen Schutz bietet. Alle Konten sollten dennoch zu den neuen Methoden wechseln, sobald diese verfügbar sind.
+Ja, ein wenig. Wenn ein Konto seine erste Transaktion sendet, wird sein öffentlicher Schlüssel Onchain sichtbar. Ein zukünftiger Quantencomputer würde diesen öffentlichen Schlüssel benötigen, um das Konto anzugreifen. Konten, die nur Gelder empfangen haben und bei denen nie eine Signatur Onchain veröffentlicht wurde (wie z. B. eine Token-Genehmigung), zeigen nur ihre Adresse, was einen gewissen zusätzlichen Schutz bietet. Dieser Schutz endet, sobald das Konto zum ersten Mal eine Transaktion sendet. Alle Konten sollten dennoch zu den neuen Methoden wechseln, sobald diese verfügbar sind.
 
 </ExpandableCard>
 

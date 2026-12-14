@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "Vous n'avez rien à faire aujourd'hui",
   "page-security-future-nothing-description": "Aucun ordinateur quantique ni aucune technique d'IA connus ne peuvent briser les signatures d'Ethereum aujourd'hui. Lorsqu'il sera temps de procéder à la mise à niveau, votre portefeuille vous guidera tout au long du processus.",
   "page-security-future-scam-title": "Méfiez-vous des arnaques liées aux mises à niveau",
-  "page-security-future-scam-description": "Avant le passage à la preuve d'enjeu en 2022, des arnaqueurs ont vendu de faux jetons « ETH2 ». Attendez-vous aux mêmes ruses autour des mises à niveau quantiques, et autour de tout gros titre sur la cryptographie brisée. <strong>Vous n'aurez jamais besoin d'envoyer vos ETH à qui que ce soit, ni de partager votre phrase de récupération, pour rester en sécurité.</strong>",
+  "page-security-future-scam-description": "Avant le passage à la preuve d'enjeu en 2022, des arnaqueurs ont vendu de faux jetons « ETH2 ». Les mêmes ruses apparaissent déjà autour des mises à niveau quantiques, comme des lettres et des messages vous incitant à « migrer » votre portefeuille avant une date limite, et elles suivront tous les gros titres sur la cryptographie compromise. <strong>Vous n'aurez jamais besoin d'envoyer vos ETH à qui que ce soit, ni de partager votre phrase de récupération, pour rester en sécurité.</strong>",
   "page-security-future-cta": "Feuille de route de la sécurité d'Ethereum",
   "page-security-future-cta-quantum": "En savoir plus sur la résistance quantique",
   "page-security-future-cta-ai": "En savoir plus sur la résilience à l'IA",

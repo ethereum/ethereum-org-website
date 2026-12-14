@@ -85,7 +85,7 @@ Ini masih menjadi pertanyaan terbuka. Beberapa akun belum digunakan selama berta
 
 <ExpandableCard title="Apakah beberapa akun lebih terekspos daripada yang lain?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Ya, sedikit. Saat sebuah akun mengirimkan transaksi pertamanya, kunci publiknya menjadi terlihat onchain. Komputer kuantum di masa depan akan membutuhkan kunci publik tersebut untuk menyerang akun. Akun yang hanya menerima dana, dan tidak pernah memiliki tanda tangan yang dipublikasikan onchain (seperti izin token), hanya menampilkan alamatnya, yang memberikan perlindungan ekstra. Semua akun tetap harus beralih ke metode baru setelah tersedia.
+Ya, sedikit. Saat sebuah akun mengirimkan transaksi pertamanya, kunci publiknya menjadi terlihat onchain. Komputer kuantum di masa depan akan membutuhkan kunci publik tersebut untuk menyerang akun. Akun yang hanya menerima dana, dan tidak pernah memiliki tanda tangan yang dipublikasikan onchain (seperti izin token), hanya menampilkan alamatnya, yang memberikan perlindungan ekstra. Perlindungan tersebut berakhir saat pertama kali akun mengirimkan transaksi. Semua akun tetap harus beralih ke metode baru setelah tersedia.
 
 </ExpandableCard>
 
