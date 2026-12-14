@@ -85,7 +85,7 @@ Esta sigue siendo una pregunta abierta. Algunas cuentas no se han utilizado dura
 
 <ExpandableCard title="¿Están algunas cuentas más expuestas que otras?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Sí, un poco. Cuando una cuenta envía su primera transacción, su clave pública se vuelve visible en cadena. Una futura computadora cuántica necesitaría esa clave pública para atacar la cuenta. Las cuentas que solo han recibido fondos y nunca han tenido una firma publicada en cadena (como un permiso de token), muestran solo su dirección, lo que brinda cierta protección adicional. Todas las cuentas aún deberían cambiar a los nuevos métodos una vez que estén disponibles.
+Sí, ligeramente. Cuando una cuenta envía su primera transacción, su clave pública se vuelve visible en cadena. Una futura computadora cuántica necesitaría esa clave pública para atacar la cuenta. Las cuentas que solo han recibido fondos, y nunca han tenido una firma publicada en cadena (como un permiso de token), muestran solo su dirección, lo que brinda cierta protección adicional. Esa protección termina la primera vez que la cuenta envía una transacción. Todas las cuentas aún deberían cambiar a los nuevos métodos una vez que estén disponibles.
 
 </ExpandableCard>
 
