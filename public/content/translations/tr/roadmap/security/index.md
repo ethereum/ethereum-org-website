@@ -85,7 +85,7 @@ Karmaşıklık, hatalar ve güvenlik açıkları için fırsatlar yaratır. Yol 
 
 Şu ana kadar sunulanlar:
 
-- **[Pectra (Mayıs 2025)](/roadmap/pectra/)**: Harici olarak sahip olunan hesapların geçici olarak akıllı sözleşme koduna yetki devretmesine olanak tanıyan ve tam hesap soyutlamaya doğru bir atlama taşı olan EIP-7702'yi tanıttı.
+- **[Pectra (Mayıs 2025)](/roadmap/pectra/)**: Harici olarak sahip olunan hesapların akıllı sözleşme koduna yetki devretmesine olanak tanıyan ve tam hesap soyutlamaya doğru bir atlama taşı olan EIP-7702'yi tanıttı.
 - **[Fusaka (Aralık 2025)](/roadmap/fusaka/)**: Veri kullanılabilirliği iş yükünü ağa dağıtan PeerDAS'ı (EIP-7594) devreye aldı. Ayrıca blob parametrelerini artırarak toplamalar için veri işlem kapasitesini genişletti.
 - **[Dencun (Mart 2024)](/roadmap/dencun/)**: Daha ucuz Rollup verileri için blob işlemlerini (EIP-4844) tanıttı ve uzun süredir devam eden bir karmaşıklık kaynağını ortadan kaldırmak için `SELFDESTRUCT`'u (EIP-6780) kısıtladı.
 - **[Şapella (Nisan 2023)](/staking/withdrawals/)**: Doğrulayıcıların stake edilmiş ETH'leri çekmesini sağlayarak (EIP-4895), [Hisse Kanıtı (PoS)](/glossary/#pos) staking'inin erken dönem bir kısıtlamasını ortadan kaldırdı.
