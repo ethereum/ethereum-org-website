@@ -26,7 +26,7 @@ Các ví đang thay đổi nhanh chóng trên Ethereum. Chúng tôi đã cố g�
 - **Đầu mối liên hệ** - Một đầu mối liên hệ cho ví sẽ giúp chúng tôi rất nhiều trong việc có được thông tin chính xác khi có thay đổi. Điều này sẽ giúp việc cập nhật ethereum.org dễ quản lý hơn khi thu thập thông tin trong tương lai.
 - **Hỗ trợ thị trường phí hiện tại của Ethereum** - ví của bạn phải hỗ trợ phí giao dịch động cho tài khoản và các cơ chế giao dịch mà nó sử dụng trên Mạng chính Ethereum, và không được chỉ dựa vào các giao dịch `gasPrice` cũ. Điều này có thể được đáp ứng thông qua các giao dịch EIP-1559, EIP-7702 hoặc trừu tượng hóa tài khoản ERC-4337.
 - **Trải nghiệm người dùng tốt** - Mặc dù UX mang tính chủ quan, nhưng nếu một số thành viên cốt lõi của đội ngũ kiểm tra sản phẩm và thấy khó sử dụng, chúng tôi có quyền từ chối ví và thay vào đó sẽ cung cấp các đề xuất hữu ích để cải thiện. Điều này được thực hiện để bảo vệ cơ sở người dùng của chúng tôi, những người chủ yếu là người mới bắt đầu.
-- **Tập trung vào Ethereum** - Một ví phải cung cấp trải nghiệm chủ yếu tập trung vào Ethereum. Điều này có nghĩa là Ethereum (hoặc bất kỳ lớp 2 (L2) nào) được đặt làm mạng lưới mặc định, các tài sản ERC được hỗ trợ đúng cách và các tính năng phù hợp với hệ sinh thái Ethereum. Các ví ưu tiên các lớp 1 thay thế trong giao diện người dùng sẽ không được niêm yết.
+- **Tập trung vào Ethereum** - Một ví phải cung cấp trải nghiệm chủ yếu tập trung vào Ethereum. Điều này có nghĩa là Ethereum (hoặc bất kỳ lớp 2 (l2) nào) được đặt làm mạng lưới mặc định, các tài sản ERC được hỗ trợ đúng cách và các tính năng phù hợp với hệ sinh thái Ethereum. Các ví ưu tiên các lớp 1 thay thế trong giao diện người dùng sẽ không được niêm yết. 
 
 ### Gỡ bỏ sản phẩm {#product-removals}
 

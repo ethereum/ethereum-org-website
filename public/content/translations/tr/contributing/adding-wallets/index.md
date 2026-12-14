@@ -26,7 +26,7 @@ Ethereum'da cüzdanlar hızla değişiyor. ethereum.org'da değerlendirme için 
 - **İletişim noktası** - Cüzdan için bir iletişim noktası, değişiklikler yapıldığında doğru bilgileri almamıza büyük ölçüde yardımcı olacaktır. Bu, gelecekteki bilgileri toplarken ethereum.org'u güncellemeyi yönetilebilir kılacaktır.
 - **Ethereum'un mevcut ücret piyasasını destekler** - cüzdanınız, Ethereum Ana Ağı'nda kullandığı hesap ve işlem mekanizmaları için dinamik işlem ücretlerini desteklemeli ve yalnızca eski `gasPrice` işlemlerine dayanmamalıdır. Bu, EIP-1559 işlemleri, EIP-7702 veya ERC-4337 hesap soyutlama yoluyla sağlanabilir.
 - **İyi kullanıcı deneyimi** - Kullanıcı deneyimi (UX) öznel olsa da, birkaç çekirdek ekip üyesi ürünü test eder ve kullanımını zor bulursa, cüzdanı reddetme hakkımızı saklı tutarız ve bunun yerine iyileştirmek için yararlı öneriler sunarız. Bu, çoğunlukla yeni başlayanlardan oluşan kullanıcı tabanımızı korumak için yapılır.
-- **Ethereum odaklı** - Bir cüzdan, öncelikli olarak Ethereum odaklı bir deneyim sunmalıdır. Bu, Ethereum'un (veya herhangi bir katman 2 (L2)'nin) varsayılan ağ olarak ayarlandığı, ERC varlıklarının uygun şekilde desteklendiği ve özelliklerin Ethereum ekosistemiyle uyumlu olduğu anlamına gelir. Kullanıcı arayüzünde alternatif katman 1'lere öncelik veren cüzdanlar listelenmeyecektir.
+- **Ethereum odaklı** - Bir cüzdan, öncelikli olarak Ethereum odaklı bir deneyim sunmalıdır. Bu, Ethereum'un (veya herhangi bir katman 2 (l2)'nin) varsayılan ağ olarak ayarlandığı, ERC varlıklarının uygun şekilde desteklendiği ve özelliklerin Ethereum ekosistemiyle uyumlu olduğu anlamına gelir. Kullanıcı arayüzünde alternatif katman 1'lere öncelik veren cüzdanlar listelenmeyecektir. 
 
 ### Ürün kaldırmaları {#product-removals}
 

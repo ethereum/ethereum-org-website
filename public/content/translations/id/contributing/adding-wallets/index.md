@@ -26,7 +26,7 @@ Dompet berubah dengan cepat di Ethereum. Kami telah mencoba membuat kerangka ker
 - **Narahubung** - Narahubung untuk dompet akan sangat membantu kami mendapatkan informasi yang akurat saat perubahan dilakukan. Hal ini akan membuat pembaruan ethereum.org dapat dikelola saat mengumpulkan informasi di masa mendatang.
 - **Mendukung pasar biaya Ethereum saat ini** - dompet Anda harus mendukung biaya transaksi dinamis untuk akun dan mekanisme transaksi yang digunakannya di Mainnet Ethereum, dan tidak boleh hanya bergantung pada transaksi `gasPrice` lama. Hal ini dapat dipenuhi melalui transaksi EIP-1559, EIP-7702, atau abstraksi akun ERC-4337.
 - **Pengalaman pengguna yang baik** - Meskipun UX bersifat subjektif, jika beberapa anggota tim inti menguji produk dan merasa sulit digunakan, kami berhak menolak dompet tersebut dan sebagai gantinya akan memberikan saran yang berguna untuk perbaikan. Hal ini dilakukan untuk melindungi basis pengguna kami yang sebagian besar terdiri dari pemula.
-- **Berfokus pada Ethereum** - Dompet harus memberikan pengalaman utama yang berfokus pada Ethereum. Ini berarti Ethereum (atau lapisan 2 (L2) mana pun) ditetapkan sebagai jaringan default, aset ERC didukung dengan baik, dan fitur-fiturnya selaras dengan ekosistem Ethereum. Dompet yang memprioritaskan lapisan 1 alternatif di UI tidak akan didaftarkan.
+- **Berfokus pada Ethereum** - Dompet harus memberikan pengalaman utama yang berfokus pada Ethereum. Ini berarti Ethereum (atau lapisan 2 (l2) mana pun) ditetapkan sebagai jaringan default, aset ERC didukung dengan baik, dan fitur-fiturnya selaras dengan ekosistem Ethereum. Dompet yang memprioritaskan lapisan 1 alternatif di UI tidak akan didaftarkan. 
 
 ### Penghapusan produk {#product-removals}
 

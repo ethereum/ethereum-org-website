@@ -98,11 +98,11 @@ lang: ru
 
 ## Вакансии в Эфириуме {#ethereum-jobs}
 
-**Хотите найти работу, связанную с Эфириумом?**
+**Хотите найти работу в сфере Эфириума?**
 
-- [Вакансии на ethereum.org](/about/#open-jobs)
+- [Вакансии ethereum.org](/about/#open-jobs)
 - [Доска вакансий Фонда Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [Ethereum Job Board](https://www.ethereumjobboard.com/)
+- [Доска вакансий Эфириума](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Карьера в ConsenSys](https://consensys.net/careers/)
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
