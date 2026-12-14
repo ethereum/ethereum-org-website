@@ -85,7 +85,7 @@ Questa è ancora una questione aperta. Alcuni account non vengono utilizzati da 
 
 <ExpandableCard title="Alcuni account sono più esposti di altri?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Sì, leggermente. Quando un account invia la sua prima transazione, la sua chiave pubblica diventa visibile onchain. Un futuro computer quantistico avrebbe bisogno di quella chiave pubblica per attaccare l'account. Gli account che hanno solo ricevuto fondi e non hanno mai avuto una firma pubblicata onchain (come un permesso per i token), mostrano solo il loro indirizzo, il che offre una protezione extra. Tutti gli account dovrebbero comunque passare ai nuovi metodi una volta che saranno disponibili.
+Sì, leggermente. Quando un account invia la sua prima transazione, la sua chiave pubblica diventa visibile onchain. Un futuro computer quantistico avrebbe bisogno di quella chiave pubblica per attaccare l'account. Gli account che hanno solo ricevuto fondi e non hanno mai avuto una firma pubblicata onchain (come un permesso per i token), mostrano solo il loro indirizzo, il che offre una protezione aggiuntiva. Tale protezione termina la prima volta che l'account invia una transazione. Tutti gli account dovrebbero comunque passare ai nuovi metodi una volta disponibili.
 
 </ExpandableCard>
 
