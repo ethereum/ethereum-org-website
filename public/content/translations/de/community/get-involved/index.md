@@ -100,13 +100,13 @@ Das Ethereum-Ökosystem hat es sich zur Aufgabe gemacht, öffentliche Güter und
 
 **Möchtest du einen Job im Ethereum-Bereich finden?**
 
-- [Jobs bei ethereum.org](/about/#open-jobs)
-- [Stellenbörse der Ethereum Foundation](https://jobs.ashbyhq.com/ethereum-foundation)
+- [ethereum.org Jobs](/about/#open-jobs)
+- [Jobbörse der Ethereum Foundation](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Karriere bei ConsenSys](https://consensys.net/careers/)
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
-- [Stellenbörse von Bankless](https://www.bankless.com/jobs)
+- [Bankless-Jobbörse](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)

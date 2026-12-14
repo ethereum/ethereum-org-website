@@ -98,9 +98,9 @@ L'écosystème Ethereum a pour mission de financer des biens publics et des proj
 
 ## Emplois Ethereum {#ethereum-jobs}
 
-**Vous souhaitez trouver un emploi dans l'écosystème Ethereum ?**
+**Vous souhaitez trouver un emploi dans le domaine d'Ethereum ?**
 
-- [Offres d'emploi sur ethereum.org](/about/#open-jobs)
+- [Emplois sur ethereum.org](/about/#open-jobs)
 - [Offres d'emploi de la Fondation Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)

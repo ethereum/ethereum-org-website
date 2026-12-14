@@ -100,17 +100,17 @@ O ecossistema Ethereum tem a missão de financiar bens públicos e projetos de i
 
 **Quer encontrar um emprego trabalhando no Ethereum?**
 
-- [Vagas no ethereum.org](/about/#open-jobs)
+- [Empregos no ethereum.org](/about/#open-jobs)
 - [Quadro de empregos da Fundação Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [Ethereum Job Board](https://www.ethereumjobboard.com/)
+- [Quadro de Empregos do Ethereum](https://www.ethereumjobboard.com/)
 - [Empregos em Criptomoedas](https://cryptocurrencyjobs.co/ethereum/)
 - [Carreiras na ConsenSys](https://consensys.net/careers/)
 - [Lista de Empregos Cripto](https://cryptojobslist.com/ethereum-jobs)
-- [Painel de vagas do Bankless](https://www.bankless.com/jobs)
-- [Web3 Jobs](https://web3.career)
+- [Quadro de empregos do Bankless](https://www.bankless.com/jobs)
+- [Empregos na Web3](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
-- [Crypto Valley Jobs](https://cryptovalley.jobs/)
-- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
+- [Empregos no Crypto Valley](https://cryptovalley.jobs/)
+- [Empregos no Ethereum](https://startup.jobs/ethereum-jobs)
 
 ## Junte-se a uma DAO {#decentralized-autonomous-organizations-daos}
 
