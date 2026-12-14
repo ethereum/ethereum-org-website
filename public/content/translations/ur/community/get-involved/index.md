@@ -102,15 +102,15 @@ lang: ur
 
 - [<span dir="ltr">ethereum.org</span> کی نوکریاں](/about/#open-jobs)
 - [ایتھیریم فاؤنڈیشن جاب بورڈ](https://jobs.ashbyhq.com/ethereum-foundation)
-- [<span dir="ltr">Ethereum Job Board</span>](https://www.ethereumjobboard.com/)
-- [<span dir="ltr">Cryptocurrency Jobs</span>](https://cryptocurrencyjobs.co/ethereum/)
-- [<span dir="ltr">ConsenSys</span> میں کیریئرز](https://consensys.net/careers/)
-- [<span dir="ltr">Crypto Jobs List</span>](https://cryptojobslist.com/ethereum-jobs)
-- [<span dir="ltr">Bankless</span> جاب بورڈ](https://www.bankless.com/jobs)
-- [<span dir="ltr">Web3 Jobs</span>](https://web3.career)
+- [ایتھیریم جاب بورڈ](https://www.ethereumjobboard.com/)
+- [کرپٹو کرنسی کی نوکریاں](https://cryptocurrencyjobs.co/ethereum/)
+- [کنسینسس میں کیریئرز](https://consensys.net/careers/)
+- [کرپٹو جابز کی فہرست](https://cryptojobslist.com/ethereum-jobs)
+- [Bankless جابز بورڈ](https://www.bankless.com/jobs)
+- [Web3 کی نوکریاں](https://web3.career)
 - [<span dir="ltr">Web3 Army</span>](https://web3army.xyz/)
-- [<span dir="ltr">Crypto Valley Jobs</span>](https://cryptovalley.jobs/)
-- [<span dir="ltr">Ethereum Jobs</span>](https://startup.jobs/ethereum-jobs)
+- [کرپٹو ویلی کی نوکریاں](https://cryptovalley.jobs/)
+- [ایتھیریم کی نوکریاں](https://startup.jobs/ethereum-jobs)
 
 ## ایک DAO میں شامل ہوں {#decentralized-autonomous-organizations-daos}
 
