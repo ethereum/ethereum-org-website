@@ -293,7 +293,7 @@
   "plasma-definition": "一種使用欺詐證明的鏈下擴容解決方案，類似於樂觀 Rollup。電漿僅限於簡單的交易，如基本的代幣轉帳和兌換。<a href=\"/developers/docs/scaling/plasma\">更多關於電漿的資訊</a>。",
   "post-quantum-cryptography-term": "後量子密碼學",
   "post-quantum-cryptography-definition": "旨在抵禦大型量子電腦攻擊並保持安全的密碼學演算法。這些演算法在一般電腦上運行。",
-  "pqai-term": "PQAI (後量子、後 AI)",
+  "pqai-term": "PQAI（後量子、後 AI）",
   "pqai-definition": "旨在抵禦量子電腦以及能夠大規模發現錯誤和弱點的 AI 系統，並保持安全的密碼學與軟體。",
   "private-chain-term": "私有鏈",
   "private-chain-definition": "具有許可制存取權限且不公開供使用的區塊鏈。",

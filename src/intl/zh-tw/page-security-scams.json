@@ -108,7 +108,7 @@
   "page-security-scams-clipboard-description": "剪貼簿惡意軟體會等待你複製加密貨幣地址，然後悄悄將其替換為攻擊者控制的地址。貼上地址後請務必檢查，特別是中間的字元，而不僅僅是開頭和結尾。",
   "page-security-scams-upgrades-title": "假升級和遷移",
   "page-security-scams-upgrades-description-1": "在 2022 年合併之前，當以太坊轉換為權益證明時，詐騙者出售假的「Eth2」代幣，並告訴人們他們必須「升級」或「遷移」他們的 ETH。根本沒有 Eth2 代幣，也沒有人需要做任何事。人們在合併前持有的 ETH 與今天的 ETH 是一樣的。",
-  "page-security-scams-upgrades-description-2": "詐騙者已經將即將轉向抗量子密碼學的舉措作為誘餌，他們也會以同樣的方式利用未來的每一次升級。<strong>任何升級都不會要求你將 ETH 發送給任何人，或在網站上輸入你的恢復詞。</strong>如果你的錢包需要更新，它會在應用程式內通知你。",
+  "page-security-scams-upgrades-description-2": "詐騙者已經將即將轉向抗量子密碼學的舉措作為誘餌，他們也會以同樣的方式利用未來的每一次升級。<strong>任何升級都絕不會要求你將 ETH 發送給任何人，或在網站上輸入你的助記詞。</strong>如果你的錢包需要更新，它會在應用程式內通知你。",
   "page-security-scams-scammed-title": "已經被騙了嗎？",
   "page-security-scams-scammed-description": "迅速採取行動以保護剩下的資產：將剩餘資金轉移到在你信任的裝置上建立、具有新助記詞的新錢包，撤銷代幣授權，並通報發生的事情。我們的支援頁面會引導你完成每個步驟。",
   "page-security-scams-scammed-recovery": "<strong>當心資金追回詐騙。</strong>剛損失金錢的人經常會被假的「追回專家」聯絡，他們承諾收費幫忙找回資金。沒有人可以撤銷區塊鏈交易。",
