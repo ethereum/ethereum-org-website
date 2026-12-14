@@ -293,7 +293,7 @@
   "plasma-definition": "Eine Offchain-Skalierungslösung, die Betrugsnachweise verwendet, ähnlich wie Optimistic Rollups. Plasma ist auf einfache Transaktionen wie grundlegende Token-Transfers und Swaps beschränkt. <a href=\"/developers/docs/scaling/plasma\">Mehr zu Plasma</a>.",
   "post-quantum-cryptography-term": "Post-Quanten-Kryptographie",
   "post-quantum-cryptography-definition": "Kryptographische Algorithmen, die so konzipiert sind, dass sie gegen Angriffe durch große Quantencomputer sicher bleiben. Diese Algorithmen laufen auf gewöhnlichen Computern.",
-  "pqai-term": "PQAI (Post-Quanten, Post-KI)",
+  "pqai-term": "PQAI (post-quanten, post-KI)",
   "pqai-definition": "Kryptographie und Software, die so konzipiert sind, dass sie gegen Quantencomputer und KI-Systeme sicher bleiben, die Fehler und Schwachstellen in großem Maßstab finden können.",
   "private-chain-term": "Private Blockchain",
   "private-chain-definition": "Eine Blockchain mit erlaubnispflichtigem Zugang, die nicht öffentlich zur Nutzung verfügbar ist.",

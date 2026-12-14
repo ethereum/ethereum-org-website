@@ -293,7 +293,7 @@
   "plasma-definition": "Pozałańcuchowe rozwiązanie skalujące, które wykorzystuje dowody oszustwa, podobnie jak optymistyczne rollupy. Plasma ogranicza się do prostych transakcji, takich jak podstawowe transfery tokenów i wymiany. <a href=\"/developers/docs/scaling/plasma\">Więcej o technologii Plasma</a>.",
   "post-quantum-cryptography-term": "Kryptografia postkwantowa",
   "post-quantum-cryptography-definition": "Algorytmy kryptograficzne zaprojektowane tak, aby zachować bezpieczeństwo przed atakami ze strony dużych komputerów kwantowych. Algorytmy te działają na zwykłych komputerach.",
-  "pqai-term": "PQAI (postkwantowe, post-AI)",
+  "pqai-term": "PQAI (postkwantowy, post-AI)",
   "pqai-definition": "Kryptografia i oprogramowanie zaprojektowane tak, aby zachować bezpieczeństwo przed komputerami kwantowymi i systemami AI, które potrafią znajdować błędy i luki na dużą skalę.",
   "private-chain-term": "Łańcuch prywatny",
   "private-chain-definition": "Blockchain wymagający zezwolenia na dostęp, który nie jest publicznie dostępny do użytku.",
