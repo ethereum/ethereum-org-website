@@ -85,7 +85,7 @@ To je stále otevřená otázka. Některé účty nebyly použity roky. Jejich m
 
 <ExpandableCard title="Jsou některé účty ohroženější než jiné?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Ano, mírně. Když účet odešle svou první transakci, jeho veřejný klíč se stane viditelným onchain. Budoucí kvantový počítač by tento veřejný klíč potřeboval k útoku na účet. Účty, které pouze přijímaly prostředky a nikdy neměly onchain publikovaný podpis (jako je povolení pro token), ukazují pouze svou adresu, což poskytuje určitou dodatečnou ochranu. Všechny účty by však měly přejít na nové metody, jakmile budou k dispozici.
+Ano, mírně. Když účet odešle svou první transakci, jeho veřejný klíč se stane viditelným onchain. Budoucí kvantový počítač by tento veřejný klíč potřeboval k útoku na daný účet. Účty, které pouze přijímaly prostředky a nikdy neměly onchain zveřejněný podpis (například povolení pro token), ukazují pouze svou adresu, což poskytuje určitou dodatečnou ochranu. Tato ochrana končí ve chvíli, kdy účet odešle první transakci. Všechny účty by i tak měly přejít na nové metody, jakmile budou k dispozici.
 
 </ExpandableCard>
 
