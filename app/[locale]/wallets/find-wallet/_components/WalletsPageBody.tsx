@@ -31,6 +31,7 @@ const METHODOLOGY_CRITERIA = [
   "track-record",
   "maintenance",
   "honest-info",
+  "pricing",
   "contact",
   "eip1559",
   "ux",
