@@ -85,7 +85,7 @@ A complexidade cria oportunidades para bugs e vulnerabilidades. Parte do roteiro
 
 Entregue até agora:
 
-- **[Pectra (maio de 2025)](/roadmap/pectra/)**: Introduziu a EIP-7702, que permite que contas de propriedade externa deleguem para código de contrato inteligente, um passo em direção à abstração de conta total.
+- **[Pectra (maio de 2025)](/roadmap/pectra/)**: Introduziu a EIP-7702, que permite que contas de propriedade externa deleguem para o código de um contrato inteligente, um trampolim para a abstração de conta completa.
 - **[Fusaka (dezembro de 2025)](/roadmap/fusaka/)**: Implantou o PeerDAS (EIP-7594), que distribui a carga de trabalho de disponibilidade de dados pela rede. Também aumentou os parâmetros de blob, expandindo a vazão de dados para rollups.
 - **[Dencun (março de 2024)](/roadmap/dencun/)**: Introduziu transações de blob (EIP-4844) para dados de rollup mais baratos e restringiu o `SELFDESTRUCT` (EIP-6780) para remover uma fonte de complexidade de longa data.
 - **[Shapella (abril de 2023)](/staking/withdrawals/)**: Permitiu que os validadores retirassem o ETH em staking (EIP-4895), removendo uma restrição inicial do staking de [Prova de Participação (PoS)](/glossary/#pos).
