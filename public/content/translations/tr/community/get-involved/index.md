@@ -102,16 +102,15 @@ Ethereum ekosistemi, kamusal malları ve etkili projeleri finanse etme misyonund
 
 - [ethereum.org iş ilanları](/about/#open-jobs)
 - [Ethereum Vakfı iş panosu](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
-- [Ethereum İş Panosu](https://www.ethereumjobboard.com/)
+- [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Kripto Para İş İlanları](https://cryptocurrencyjobs.co/ethereum/)
-- [ConsenSys Kariyerleri](https://consensys.net/careers/)
+- [ConsenSys'te Kariyer](https://consensys.net/careers/)
 - [Kripto İş İlanları Listesi](https://cryptojobslist.com/ethereum-jobs)
-- [Bankless iş panosu](https://www.bankless.com/jobs)
-- [Web3 İş İlanları](https://web3.career)
+- [Bankless iş ilanları panosu](https://www.bankless.com/jobs)
+- [Web3 Jobs](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
-- [Crypto Valley İş İlanları](https://cryptovalley.jobs/)
-- [Ethereum İş İlanları](https://startup.jobs/ethereum-jobs)
+- [Crypto Valley Jobs](https://cryptovalley.jobs/)
+- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 
 ## Bir DAO'ya katılın {#decentralized-autonomous-organizations-daos}
 

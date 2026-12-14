@@ -93,6 +93,7 @@
   "docsearch-ask-answer": "Ethereum.org yanıtı",
   "docsearch-ask-beta": "Beta",
   "docsearch-ask-dismiss": "Kapat",
+  "docsearch-ask-buy-route": "ethereum.org ödeme uygulamalarını veya borsaları incelemez ya da tavsiye etmez.",
   "docsearch-ask-busy": "Aynı anda çok fazla soru soruldu. Yaklaşık {seconds} saniye içinde tekrar deneyin.",
   "docsearch-ask-disclaimer": "ethereum.org sayfalarından oluşturulmuştur. Bu özellik şu anda beta aşamasındadır. Harekete geçmeden önce kaynakları kontrol edin.",
   "docsearch-ask-error": "Yanıt oluşturulamadı. Bunun yerine arama sonuçlarını deneyin.",

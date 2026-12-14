@@ -98,18 +98,17 @@ lang: te
 
 ## ఎథీరియం ఉద్యోగాలు {#ethereum-jobs}
 
-**ఎథీరియంలో పనిచేసే ఉద్యోగాన్ని కనుగొనాలనుకుంటున్నారా?**
+**ఎథీరియంలో పనిచేయడానికి ఉద్యోగం కోసం వెతుకుతున్నారా?**
 
 - [ethereum.org ఉద్యోగాలు](/about/#open-jobs)
 - [ఎథీరియం ఫౌండేషన్ జాబ్ బోర్డ్](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [ఎథీరియం జాబ్ బోర్డ్](https://www.ethereumjobboard.com/)
 - [క్రిప్టోకరెన్సీ ఉద్యోగాలు](https://cryptocurrencyjobs.co/ethereum/)
-- [ConsenSysలో కెరీర్లు](https://consensys.net/careers/)
+- [ConsenSysలో కెరీర్‌లు](https://consensys.net/careers/)
 - [క్రిప్టో జాబ్స్ లిస్ట్](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless జాబ్స్ బోర్డ్](https://www.bankless.com/jobs)
-- [Web3 ఉద్యోగాలు](https://web3.career)
-- [Web3 ఆర్మీ](https://web3army.xyz/)
+- [వెబ్3 ఉద్యోగాలు](https://web3.career)
+- [వెబ్3 ఆర్మీ](https://web3army.xyz/)
 - [క్రిప్టో వ్యాలీ ఉద్యోగాలు](https://cryptovalley.jobs/)
 - [ఎథీరియం ఉద్యోగాలు](https://startup.jobs/ethereum-jobs)
 

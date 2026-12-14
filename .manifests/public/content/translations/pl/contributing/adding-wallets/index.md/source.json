@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/contributing/adding-wallets/index.md",
-  "generatedAt": "2026-12-03T23:04:49.194Z",
-  "rootHash": "a3b280941ecb",
+  "generatedAt": "2026-12-14T23:05:11.636Z",
+  "rootHash": "dc71b77a7308",
   "tree": {
-    "contentHash": "e7894a0c1dc8",
+    "contentHash": "a464a7d6c91d",
     "anchorHash": "6e4f2d9ac308",
     "children": {
       "frontmatter:title": {
@@ -32,7 +32,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "the-decision-framework": {
-        "contentHash": "9a3d17559e60",
+        "contentHash": "7fe472d23e2d",
         "anchorHash": "a2b73e8eab9c",
         "labelHash": "09f808a5016b",
         "children": {
@@ -41,7 +41,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "the-must-haves": {
-            "contentHash": "cba011837bfe",
+            "contentHash": "d1f404f00956",
             "anchorHash": "410f8d90f39a",
             "labelHash": "c0101a929d45",
             "children": {
@@ -50,7 +50,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:1": {
-                "contentHash": "7f8ea6996909",
+                "contentHash": "78ae6ccb099c",
                 "anchorHash": "e3b0c44298fc"
               },
               "inline-code:0": {
@@ -245,5 +245,5 @@
       "terms-of-use"
     ]
   },
-  "sourceCommitSha": "8919aac5a331df624df7e2b8a660a8828b0ce09e"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

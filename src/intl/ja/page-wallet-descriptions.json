@@ -25,7 +25,7 @@
   "wallet-zerion-wallet-description": "Zerionは、トークン、非代替性トークン (NFT)、ステークされた資産、および分散型金融 (DeFi) のポジションを1か所で表示するセルフカストディアル型ウォレットです。",
   "wallet-enkrypt-description": "Enkryptは、MyEtherWalletの開発チームが提供する、セルフカストディアル型でオープンソースのブラウザ拡張機能ウォレットです。イーサリアムやレイヤー2 (L2) ネットワークをネイティブにサポートしているほか、Polkadot、ビットコイン、その他のチェーンにも対応しています。",
   "wallet-gridplus-lattice1-description": "Lattice1は、セキュア・エンクレーブ、タッチスクリーン、人間が読める形式のコントラクト・データを備えたハードウェア・ウォレットであり、署名する内容を確認できます。メタマスクやその他のウォレットと連携して使用します。",
-  "wallet-bitget-wallet-description": "Bitget Walletは、スワップ、ステーキング、分散型アプリケーション (dapp) ブラウザ、および非代替性トークン (NFT) マーケットプレイスを備えたマルチチェーン・ウォレットです。シード・フレーズ、MPCキーレス、およびスマート・アカウントのウォレットをサポートしています。",
+  "wallet-bitget-wallet-description": "Bitget Walletは、スワップ、支払い、dappブラウザを備えたセルフカストディアル型ウォレットです。シード・フレーズ、ソーシャルログイン、およびハードウェア・ウォレットの接続をサポートしています。",
   "wallet-onekey-description": "OneKeyは、オープンソースのウォレット・アプリとハードウェア・ウォレットを提供しています。",
   "wallet-taho-description": "Tahoは、分散型自律組織 (DAO) によって運営されるコミュニティ主導のオープンソース・ウォレットであり、分散型アプリケーション (dapp) への接続に使用されます。",
   "wallet-phantom-description": "Phantomは、iOS、Android、およびブラウザ拡張機能向けのセルフカストディアル型のマルチチェーン・ウォレットであり、他のチェーンとともにイーサリアムやBaseをサポートしています。",

@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallet-descriptions.json",
-  "generatedAt": "2026-12-07T23:02:24.960Z",
-  "rootHash": "140e3061adb6",
+  "generatedAt": "2026-12-14T23:05:36.052Z",
+  "rootHash": "9628e9b655cc",
   "tree": {
-    "contentHash": "812659583b2b",
+    "contentHash": "829386bc490c",
     "anchorHash": "1336b0436f65",
     "children": {
       "wallet-keystone-description": {
@@ -112,7 +112,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-bitget-wallet-description": {
-        "contentHash": "c7ada606982b",
+        "contentHash": "33a5f292cc19",
         "anchorHash": "e3b0c44298fc"
       },
       "wallet-onekey-description": {
@@ -236,5 +236,5 @@
       "wallet-infinex-wallet-crypto-superapp-description"
     ]
   },
-  "sourceCommitSha": "123db8aaaebd2e9779991a66efc17ad17f59689f"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }
