@@ -86,9 +86,10 @@ export default async function proxy(request: NextRequest) {
 
 // Skip only real files and routes outside [locale]: every other path must pass
 // next-intl, or a junk first segment (e.g. /wp-admin/x.php) renders as a locale.
+// Folders are matched by file only: /assets/, /reports/ and /videos/ are also pages.
 // .md is left to the md-redirects, which run before the proxy.
 export const config = {
   matcher: [
-    "/((?!(?:api|_next|_vercel|\\.well-known|agent-md|assets|audio|code-examples|content|images|manifests|reports|sitemaps|videos)(?:/|$)|(?:robots\\.txt|llms\\.txt|sitemap\\.xml|manifest\\.json|world-map\\.json|favicon\\.ico|courses-sw\\.js|fc6bce24ef26bd1222946b181a2d2197\\.txt|security_at_ethereum\\.org\\.asc|developers/docs/llms\\.txt)$|.*\\.md$)[\\s\\S]*)",
+    "/((?!(?:api|_next|_vercel|\\.well-known)(?:/|$)|(?:agent-md|assets|audio|code-examples|content|images|manifests|reports|sitemaps|videos)/.*\\.[^/]*$|(?:robots\\.txt|llms\\.txt|sitemap\\.xml|manifest\\.json|world-map\\.json|favicon\\.ico|courses-sw\\.js|fc6bce24ef26bd1222946b181a2d2197\\.txt|security_at_ethereum\\.org\\.asc|developers/docs/llms\\.txt)$|.*\\.md$)[\\s\\S]*)",
   ],
 }
