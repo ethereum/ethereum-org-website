@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "You don't need to do anything today",
   "page-security-future-nothing-description": "No known quantum computer or AI technique can break Ethereum's signatures today. When it's time to upgrade, your wallet will guide you through it.",
   "page-security-future-scam-title": "Watch out for upgrade scams",
-  "page-security-future-scam-description": "Before the 2022 switch to proof-of-stake, scammers sold fake \"ETH2\" tokens. Expect the same tricks around quantum upgrades, and around any headlines about broken cryptography. <strong>You will never need to send your ETH to anyone, or share your recovery phrase, to stay safe.</strong>",
+  "page-security-future-scam-description": "Before the 2022 switch to proof-of-stake, scammers sold fake \"ETH2\" tokens. The same tricks are already appearing around quantum upgrades, such as letters and messages urging you to \"migrate\" your wallet before a deadline, and they will follow any headlines about broken cryptography. <strong>You will never need to send your ETH to anyone, or share your recovery phrase, to stay safe.</strong>",
   "page-security-future-cta": "Ethereum's security roadmap",
   "page-security-future-cta-quantum": "More on quantum resistance",
   "page-security-future-cta-ai": "More on AI resilience",

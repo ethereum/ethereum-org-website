@@ -85,7 +85,7 @@ Complexity creates opportunities for bugs and vulnerabilities. Part of the roadm
 
 Delivered so far:
 
-- **[Pectra (May 2025)](/roadmap/pectra/)**: Introduced EIP-7702, which lets externally owned accounts temporarily delegate to smart contract code, a stepping stone toward full account abstraction.
+- **[Pectra (May 2025)](/roadmap/pectra/)**: Introduced EIP-7702, which lets externally owned accounts delegate to smart contract code, a stepping stone toward full account abstraction.
 - **[Fusaka (December 2025)](/roadmap/fusaka/)**: Deployed PeerDAS (EIP-7594), which distributes the data availability workload across the network. Also increased blob parameters, expanding data throughput for rollups.
 - **[Dencun (March 2024)](/roadmap/dencun/)**: Introduced blob transactions (EIP-4844) for cheaper rollup data and restricted `SELFDESTRUCT` (EIP-6780) to remove a long-standing source of complexity.
 - **[Shapella (April 2023)](/staking/withdrawals/)**: Enabled validators to withdraw staked ETH (EIP-4895), removing an early constraint of [proof-of-stake](/glossary/#pos) staking.
