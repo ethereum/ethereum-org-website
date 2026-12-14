@@ -11,6 +11,7 @@ import { expect, test } from "@playwright/test"
 import {
   compileRedirectSource,
   findLegacyRedirect,
+  resolveFilePath,
   resolvePathRoute,
 } from "@/lib/utils/redirects"
 
@@ -57,6 +58,17 @@ test("file-like paths get no slash", () => {
   expect(resolvePathRoute("/wp-admin/setup-config.php")).toBeNull()
   expect(resolvePathRoute("/de/x.php")).toBeNull()
   expect(resolvePathRoute("/X.PHP")).toEqual(redirect("/x.php"))
+})
+
+test("file-like paths 404 under the default locale without a slash", () => {
+  expect(resolveFilePath("/x.php")).toBe("/en/x.php")
+  expect(resolveFilePath("/x.php/")).toBe("/en/x.php")
+  expect(resolveFilePath("/wp-admin/setup-config.php")).toBe(
+    "/en/wp-admin/setup-config.php"
+  )
+  expect(resolveFilePath("/a.b%0ac/")).toBe("/en/a.b%0ac")
+  expect(resolveFilePath("/es/x.php")).toBeNull()
+  expect(resolveFilePath("/en/x.php")).toBeNull()
 })
 
 test("default-locale paths are left to next-intl's single-hop prefix strip", () => {

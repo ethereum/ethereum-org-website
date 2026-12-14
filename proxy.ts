@@ -11,7 +11,7 @@ import {
 import { abTestRoutes, ALLOW_DEBUG_OVERRIDES } from "./src/lib/ab-testing/flags"
 import { getActiveExperimentNames } from "./src/lib/ab-testing/matomo-adapter"
 import { DEFAULT_LOCALE } from "./src/lib/constants"
-import { resolvePathRoute } from "./src/lib/utils/redirects"
+import { resolveFilePath, resolvePathRoute } from "./src/lib/utils/redirects"
 
 const handleI18nRouting = createMiddleware(routing)
 
@@ -64,6 +64,13 @@ export default async function proxy(request: NextRequest) {
     } catch (error) {
       console.error("[proxy] A/B precompute failed:", error)
     }
+  }
+
+  if (/\.[^/]*\/?$/.test(pathname)) {
+    const destination = resolveFilePath(pathname)
+    return destination
+      ? NextResponse.rewrite(new URL(destination, request.url))
+      : NextResponse.next()
   }
 
   // Handle i18n routing

@@ -149,3 +149,13 @@ export const resolvePathRoute = (pathname: string): PathRoute | null => {
   const destination = withTrailingSlash(locale === DEFAULT_LOCALE ? rest : path)
   return destination === pathname ? null : { destination, permanent: true }
 }
+
+/**
+ * Where the proxy sends a file-like path (/x.php, /wp-admin/x.php/) instead of
+ * next-intl, whose rewrite appends a slash that Next's trailingSlash strips
+ * again in a redirect loop. `null` passes it through to a valid locale.
+ */
+export const resolveFilePath = (pathname: string): string | null =>
+  LOCALES.has(getFirstSegment(pathname))
+    ? null
+    : `/${DEFAULT_LOCALE}${pathname.replace(/\/$/, "")}`
