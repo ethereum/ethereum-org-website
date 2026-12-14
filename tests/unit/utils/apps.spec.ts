@@ -42,3 +42,23 @@ test("Kohaku stays discoverable and links both affected projects", () => {
     ]
   )
 })
+
+for (const name of [
+  "Semaphore",
+  "Self",
+  "Rarimo",
+  "Freedom Tool",
+  "ZKPassport",
+  "The Interfold",
+  "zkPDF",
+  "Zupass",
+]) {
+  test(`${name} stays discoverable with the BN254 proof notice`, () => {
+    expect(isAppDiscoverable({ name })).toBe(true)
+    const notice = getAppSecurityNotice(slugify(name))
+    expect(notice?.textKey).toBe("page-apps-security-zk-proofs")
+    expect(notice?.links[0].href).toBe(
+      "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+    )
+  })
+}
