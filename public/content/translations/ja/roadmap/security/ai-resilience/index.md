@@ -80,10 +80,8 @@ AIに対するイーサリアムの答えは、単一の機能ではありませ
 
 AIのレジリエンスは、[量子耐性暗号への移行](/roadmap/security/quantum-resistance/#timeline)とタイムラインを共有しています。これらは目標であり、確約されたものではないため、変更される可能性があります。
 
-- **2027年1月:** タイムラインの計画的な見直し&#x2060;<sup>[[8]](#further-reading)</sup>
 - **2027年第1四半期 (計画):** イーサリアム財団は、ウォレットが量子耐性署名の提供を開始できるようにするHegotáアップグレードのリリースを支持しています&#x2060;<sup>[[7]](#further-reading)</sup>
 - **2027年上半期 (目標):** メインネットでの量子耐性トランザクション。バリデータ向けのアップグレードもそれに続く準備が整います&#x2060;<sup>[[8]](#further-reading)</sup>
-- **2027年末 (目標):** [イーサリアム財団が2026年12月2日に設定した](https://x.com/ethereumfndn/status/2128199550837948711)ポスト量子セキュリティ
 
 <LinkWithArrow href="https://pq.ethereum.org">イーサリアムのポスト量子およびAIセキュリティに関する最新の取り組みをフォローする</LinkWithArrow>
 
@@ -116,7 +114,7 @@ AIのレジリエンスは、[量子耐性暗号への移行](/roadmap/security/
 5. [EthLib: 形式的検証されたイーサリアムのプリミティブ](https://github.com/ethereum/EthLib) - _GitHub_
 6. [検証済みzkEVMプロジェクト](https://verified-zkevm.org/) - _イーサリアム財団_
 7. [PQAI #2: 暗号技術の戦争モード](https://blog.ethereum.org/2026/12/08/pqai-2) - _イーサリアム財団_
-8. [イーサリアムのポスト量子ロードマップ](https://pq.ethereum.org/roadmap/) - _イーサリアム財団_
+8. [イーサリアムのポスト量子ロードマップ](https://pq.ethereum.org/plan/) - _イーサリアム財団_
 9. [pqai27に関する初期の考察](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [ポスト量子およびポストAIのタイムラインに関するEthlabsの見解](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

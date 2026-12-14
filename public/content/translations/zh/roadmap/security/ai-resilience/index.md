@@ -80,10 +80,8 @@ AI 模型在生产软件中发现漏洞的速度已经超过了人工审查的�
 
 AI 韧性与[向抗量子密码学过渡](/roadmap/security/quantum-resistance/#timeline)共享其时间线。这些是目标，而非承诺，并且可能会发生变化。
 
-- **2027 年 1 月：** 计划对时间线进行审查&#x2060;<sup>[[8]](#further-reading)</sup>
 - **2027 年第一季度（计划）：** 以太坊基金会倾向于发布 Hegotá 升级，这将使钱包能够开始提供抗量子签名&#x2060;<sup>[[7]](#further-reading)</sup>
 - **2027 年上半年（目标）：** 主网上的抗量子交易，验证者的升级准备随后进行&#x2060;<sup>[[8]](#further-reading)</sup>
-- **2027 年底（目标）：** 后量子安全，[正如以太坊基金会在 2026 年 12 月 2 日所设定的那样](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">关注以太坊后量子和 AI 安全工作的最新进展</LinkWithArrow>
 
@@ -116,7 +114,7 @@ AI 韧性与[向抗量子密码学过渡](/roadmap/security/quantum-resistance/#
 5. [EthLib：经过形式化验证的以太坊原语](https://github.com/ethereum/EthLib) - _GitHub_
 6. [经过验证的 zkEVM 项目](https://verified-zkevm.org/) - _以太坊基金会_
 7. [PQAI #2：密码学战争模式](https://blog.ethereum.org/2026/12/08/pqai-2) - _以太坊基金会_
-8. [以太坊的后量子路线图](https://pq.ethereum.org/roadmap/) - _以太坊基金会_
+8. [以太坊的后量子路线图](https://pq.ethereum.org/plan/) - _以太坊基金会_
 9. [关于 pqai27 的初步想法](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Ethlabs 对后量子和后 AI 时间线的看法](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

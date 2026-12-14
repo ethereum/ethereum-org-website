@@ -61,7 +61,7 @@ Die Ethereum Foundation hat im Januar 2026 ein dediziertes **Post-Quanten-Sicher
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sind [für die Aufnahme in Hegotá vorgesehen](https://eips.ethereum.org/EIPS/eip-8081). Sie würden es Konten ermöglichen, durch native [Kontoabstraktion](/roadmap/account-abstraction/) zu wählen, wie Transaktionen verifiziert werden, was Wallets einen Weg eröffnet, quantensichere Signaturen zu übernehmen. Dies ist ein Schritt, keine netzwerkweite Migration.
 
-Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/roadmap/) die erste Hälfte des Jahres 2027 für quantenresistente Transaktionen im Mainnet, wobei die Validator-Seite bereit ist, zu folgen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum, und eine Überprüfung des Zeitplans ist für Januar 2027 geplant.
+Stand Dezember 2026 ist das [Ziel in Ethereums Post-Quanten-Roadmap](https://pq.ethereum.org/plan/) die erste Hälfte des Jahres 2027 für quantenresistente Transaktionen im Mainnet, wobei die Validator-Seite bereit ist, zu folgen. Dies ist ein Ziel, kein bestätigtes Upgrade-Datum.
 
 <ExpandableCard title="Können Quantencomputer heute meine ETH stehlen?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

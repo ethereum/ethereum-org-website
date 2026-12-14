@@ -61,7 +61,7 @@ Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwant
 
 [Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane do włączenia w aktualizacji Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
 
-Według stanu na grudzień 2026 roku, [celem na postkwantowej mapie drogowej Ethereum](https://pq.ethereum.org/roadmap/) jest pierwsza połowa 2027 roku dla transakcji odpornych na ataki kwantowe w Sieci głównej, a strona walidatorów ma być gotowa w następnej kolejności. Jest to cel, a nie potwierdzona data aktualizacji, a przegląd harmonogramu zaplanowano na styczeń 2027 roku.
+Według stanu na grudzień 2026 roku, [celem na postkwantowej mapie drogowej Ethereum](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 roku dla transakcji odpornych na ataki kwantowe w Sieci głównej, a strona walidatorów ma być gotowa w następnej kolejności. Jest to cel, a nie potwierdzona data aktualizacji.
 
 <ExpandableCard title="Czy komputery kwantowe mogą dzisiaj ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

@@ -80,10 +80,8 @@ Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/develop
 
 Ketahanan AI berbagi linimasanya dengan [peralihan ke kriptografi aman-kuantum](/roadmap/security/quantum-resistance/#timeline). Ini adalah target, bukan komitmen, dan dapat berubah.
 
-- **Januari 2027:** tinjauan terencana terhadap linimasa&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Kuartal pertama 2027 (direncanakan):** Yayasan Ethereum mendukung peluncuran peningkatan Hegotá, yang akan memungkinkan dompet mulai menawarkan tanda tangan aman-kuantum&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Paruh pertama 2027 (target):** transaksi tahan-kuantum di Mainnet, dengan peningkatan untuk validator siap menyusul&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Akhir 2027 (tujuan):** keamanan pasca-kuantum, [seperti yang ditetapkan Yayasan Ethereum pada 2 Desember 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Ikuti perkembangan terbaru tentang pekerjaan keamanan pasca-kuantum dan AI Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Tidak. "Pasca-AI" adalah sebuah tujuan, bukan jaminan. Para peneliti Ethlabs di 
 5. [EthLib: primitif Ethereum yang diverifikasi secara formal](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Proyek zkEVM terverifikasi](https://verified-zkevm.org/) - _Yayasan Ethereum_
 7. [PQAI #2: Mode Perang Kriptografi](https://blog.ethereum.org/2026/12/08/pqai-2) - _Yayasan Ethereum_
-8. [Peta jalan pasca-kuantum Ethereum](https://pq.ethereum.org/roadmap/) - _Yayasan Ethereum_
+8. [Peta jalan pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) - _Yayasan Ethereum_
 9. [Pemikiran awal tentang pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Pandangan Ethlabs tentang linimasa pasca-kuantum dan pasca-AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

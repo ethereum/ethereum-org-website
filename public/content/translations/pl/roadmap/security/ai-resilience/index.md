@@ -80,10 +80,8 @@ Ethereum działa na [kilku niezależnie zbudowanych klientach](/developers/docs/
 
 Odporność na sztuczną inteligencję dzieli swoją oś czasu z [przejściem na kryptografię odporną na komputery kwantowe](/roadmap/security/quantum-resistance/#timeline). Są to cele, a nie zobowiązania, i mogą ulec zmianie.
 
-- **Styczeń 2027 r.:** planowany przegląd osi czasu&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Pierwszy kwartał 2027 r. (planowane):** Fundacja Ethereum opowiada się za wdrożeniem aktualizacji Hegotá, która pozwoliłaby portfelom zacząć oferować podpisy odporne na komputery kwantowe&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Pierwsza połowa 2027 r. (cel):** transakcje odporne na komputery kwantowe w Sieci głównej, z gotową do wdrożenia aktualizacją dla walidatorów&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Koniec 2027 r. (cel):** bezpieczeństwo postkwantowe, [zgodnie z założeniami Fundacji Ethereum z 2 grudnia 2026 r.](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Śledź najnowsze informacje o pracach nad bezpieczeństwem postkwantowym i AI w Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Nie. „Post-AI” to cel, a nie gwarancja. Badacze z Ethlabs stojący za planem
 5. [EthLib: formalnie zweryfikowane prymitywy Ethereum](https://github.com/ethereum/EthLib) – _GitHub_
 6. [Projekt zweryfikowanego zkEVM](https://verified-zkevm.org/) – _Fundacja Ethereum_
 7. [PQAI #2: Kryptograficzny tryb wojny](https://blog.ethereum.org/2026/12/08/pqai-2) – _Fundacja Ethereum_
-8. [Postkwantowa mapa drogowa Ethereum](https://pq.ethereum.org/roadmap/) – _Fundacja Ethereum_
+8. [Postkwantowa mapa drogowa Ethereum](https://pq.ethereum.org/plan/) – _Fundacja Ethereum_
 9. [Początkowe przemyślenia na temat pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) – _Mike Neuder_
 10. [Spojrzenie Ethlabs na osie czasu postkwantowe i post-AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) – _Ethlabs_
 

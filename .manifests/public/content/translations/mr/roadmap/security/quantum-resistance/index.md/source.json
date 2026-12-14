@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/quantum-resistance/index.md",
-  "generatedAt": "2026-12-11T02:05:14.960Z",
-  "rootHash": "6bb26ed114d5",
+  "generatedAt": "2026-12-13T15:02:51.866Z",
+  "rootHash": "9b62e6e81d11",
   "tree": {
-    "contentHash": "43d0fca0004b",
-    "anchorHash": "975ec66c9317",
+    "contentHash": "e4057b288f7d",
+    "anchorHash": "2fc216d89f9f",
     "children": {
       "frontmatter:title": {
         "contentHash": "73432d9c6709",
@@ -33,7 +33,7 @@
       },
       "component:6": {
         "contentHash": "1f1524ece71f",
-        "anchorHash": "692c3fc3cc81",
+        "anchorHash": "93d1839c17db",
         "children": {
           "attr:variant": {
             "contentHash": "e3b0c44298fc",
@@ -41,7 +41,7 @@
           },
           "component:0": {
             "contentHash": "a3c315d90af2",
-            "anchorHash": "c6dca1487e87",
+            "anchorHash": "88b5f48fc472",
             "children": {
               "html-tag:0": {
                 "contentHash": "487c8d0192c0",
@@ -49,7 +49,7 @@
               },
               "component:1": {
                 "contentHash": "8cd76d9c993b",
-                "anchorHash": "76e44e8f9acf",
+                "anchorHash": "45f9682dd12f",
                 "children": {
                   "prose:1": {
                     "contentHash": "a48a8d2e26be",
@@ -57,7 +57,7 @@
                   },
                   "link:0": {
                     "contentHash": "1aadf57c8656",
-                    "anchorHash": "3cf18b4ec5da"
+                    "anchorHash": "65830188ad79"
                   },
                   "prose:2": {
                     "contentHash": "a591cc063dc6",
@@ -206,8 +206,8 @@
         ]
       },
       "timeline": {
-        "contentHash": "0fe6f25ff2d6",
-        "anchorHash": "6fe82c8d88ff",
+        "contentHash": "7793b441a388",
+        "anchorHash": "86bd0aefa4a6",
         "labelHash": "38b17631d381",
         "children": {
           "_label": {
@@ -220,10 +220,10 @@
           },
           "link:0": {
             "contentHash": "a2781d6a60ad",
-            "anchorHash": "3cf18b4ec5da"
+            "anchorHash": "65830188ad79"
           },
           "prose:3": {
-            "contentHash": "48cb02d0c5de",
+            "contentHash": "140213c4c212",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
@@ -572,5 +572,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "c71970da08a3e431b776a70d73ebe04d3468074b"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }

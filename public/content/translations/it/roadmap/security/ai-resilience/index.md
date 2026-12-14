@@ -80,10 +80,8 @@ Ethereum viene eseguito su [diversi client costruiti in modo indipendente](/deve
 
 La resilienza all'IA condivide la sua cronologia con il [passaggio alla crittografia sicura contro i computer quantistici](/roadmap/security/quantum-resistance/#timeline). Questi sono obiettivi, non impegni, e potrebbero cambiare.
 
-- **Gennaio 2027:** una revisione pianificata della cronologia&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Primo trimestre del 2027 (pianificato):** la Fondazione Ethereum è favorevole al rilascio dell'aggiornamento Hegotá, che consentirebbe ai portafogli di iniziare a offrire firme sicure contro i computer quantistici&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Prima metà del 2027 (obiettivo):** transazioni resistenti ai computer quantistici sulla Mainnet, con l'aggiornamento per i validatori pronto a seguire&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Fine del 2027 (obiettivo):** sicurezza post-quantistica, [come stabilito dalla Fondazione Ethereum il 2 dicembre 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Segui le ultime novità sul lavoro di sicurezza post-quantistica e dell'IA di Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ No. "Post-IA" è un obiettivo, non una garanzia. I ricercatori di Ethlabs dietro
 5. [EthLib: primitive di Ethereum verificate formalmente](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Progetto zkEVM verificato](https://verified-zkevm.org/) - _Fondazione Ethereum_
 7. [PQAI #2: Modalità di guerra crittografica](https://blog.ethereum.org/2026/12/08/pqai-2) - _Fondazione Ethereum_
-8. [Roadmap post-quantistica di Ethereum](https://pq.ethereum.org/roadmap/) - _Fondazione Ethereum_
+8. [Roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) - _Fondazione Ethereum_
 9. [Pensieri iniziali su pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Una visione di Ethlabs sulle cronologie post-quantistiche e post-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

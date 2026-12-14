@@ -80,10 +80,8 @@ Ethereum běží na [několika nezávisle vytvořených klientech](/developers/d
 
 Odolnost vůči umělé inteligenci sdílí svou časovou osu s [přechodem na kvantově bezpečnou kryptografii](/roadmap/security/quantum-resistance/#timeline). Jedná se o cíle, nikoli závazky, a mohou se posunout.
 
-- **Leden 2027:** plánovaná revize časové osy&#x2060;<sup>[[8]](#further-reading)</sup>
 - **První čtvrtletí 2027 (plánováno):** Nadace Ethereum upřednostňuje nasazení upgradu Hegotá, který by peněženkám umožnil začít nabízet kvantově bezpečné podpisy&#x2060;<sup>[[7]](#further-reading)</sup>
 - **První polovina 2027 (cíl):** kvantově odolné transakce na Mainnetu, přičemž upgrade pro validátory bude připraven následovat&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Konec 2027 (cíl):** postkvantová bezpečnost, [jak Nadace Ethereum stanovila 2. prosince 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Sledujte nejnovější informace o práci na postkvantové bezpečnosti a bezpečnosti proti umělé inteligenci Etherea</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Ne. „Post-AI“ je cíl, nikoli záruka. Výzkumníci z Ethlabs, kteří stoj�
 5. [EthLib: formálně verifikovaná primitiva Etherea](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Projekt verifikovaného zkEVM](https://verified-zkevm.org/) - _Nadace Ethereum_
 7. [PQAI #2: Kryptografický válečný režim](https://blog.ethereum.org/2026/12/08/pqai-2) - _Nadace Ethereum_
-8. [Postkvantový plán Etherea](https://pq.ethereum.org/roadmap/) - _Nadace Ethereum_
+8. [Postkvantový plán Etherea](https://pq.ethereum.org/plan/) - _Nadace Ethereum_
 9. [Prvotní myšlenky o pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Pohled Ethlabs na postkvantové a post-AI časové osy](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

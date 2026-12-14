@@ -47,7 +47,7 @@ Tornado Cash, para yatırma ve çekim arasındaki zincir içi bağlantıyı kopa
 
 Bu endişe verici görünüyordu ve öyleydi de. Sonra bu pay düştü. Ultra Sound ve Agnostic de dahil olmak üzere açıkça filtresiz yeni aktarıcılar başlatıldı ve teklif ediciler bunları MEV-Boost kurulumlarına eklemekte özgürdü. Hiç kimse her teklif ediciyi filtreleme yapan bir aktarıcıya zorlayamazdı, bu nedenle pay zirvede kalamadı. 2023'ün başlarında %50'nin altındaydı ve 2023'ün geri kalanı boyunca %27 ile %47 arasında değişti. OFAC, Mart 2025'te Tornado Cash'i yaptırım listesinden çıkardı. Bu olay, Ethereum'un en net sansür direnci stres testi olmaya devam ediyor.
 
-Ethereum ayrıca bu garantinin daha fazlasını protokolün kendisine taşıyor. FOCIL (EIP-7805) adlı planlanan bir yükseltme, dahil etme listeleri ekler. Rastgele seçilen doğrulayıcılar, halka açık bellek havuzunda gördükleri işlemleri yayınlar ve bir sonraki bloğun bu listeleri karşılaması beklenir. Bir blok bunları görmezden gelirse, ağın geri kalanı onu reddedebilir. Böylece hiç kimse kullanıcılarınızın uygulamanızı kullanmasını engelleyemez.
+Ethereum ayrıca bu garantinin daha fazlasını protokolün kendisine taşımak için çalışıyor. FOCIL (EIP-7805) adlı önerilen bir yükseltme, dahil etme listeleri ekleyecektir. Rastgele seçilen doğrulayıcılar, herkese açık bellek havuzunda gördükleri işlemleri yayınlayacak ve bir sonraki bloğun bu listeleri karşılaması gerekecektir. Eğer bir blok bunları görmezden gelirse, ağın geri kalanı onu reddedebilir, böylece hiç kimse kullanıcılarınızın uygulamanızı kullanmasını engelleyemez.
 
 ## İzinsiz {#permissionless}
 

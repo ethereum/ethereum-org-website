@@ -80,10 +80,8 @@ Ethereum chạy trên [một số máy khách được xây dựng độc lập]
 
 Khả năng phục hồi trước AI chia sẻ dòng thời gian của nó với [việc chuyển sang mật mã học an toàn lượng tử](/roadmap/security/quantum-resistance/#timeline). Đây là các mục tiêu, không phải cam kết, và chúng có thể thay đổi.
 
-- **Tháng 1 năm 2027:** một đợt đánh giá theo kế hoạch về dòng thời gian&#x2060;<sup>[[8]](#further-reading)</sup>
 - **Quý đầu tiên của năm 2027 (theo kế hoạch):** Tổ chức Ethereum ủng hộ việc triển khai bản nâng cấp Hegotá, điều này sẽ cho phép các ví bắt đầu cung cấp các chữ ký an toàn lượng tử&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Nửa đầu năm 2027 (mục tiêu):** các giao dịch kháng lượng tử trên Mạng chính, với bản nâng cấp cho các trình xác thực sẵn sàng theo sau&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Cuối năm 2027 (mục tiêu):** bảo mật hậu lượng tử, [như Tổ chức Ethereum đã đề ra vào ngày 2 tháng 12 năm 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
 <LinkWithArrow href="https://pq.ethereum.org">Theo dõi những thông tin mới nhất về công việc bảo mật hậu lượng tử và AI của Ethereum</LinkWithArrow>
 
@@ -116,7 +114,7 @@ Không. "Hậu AI" là một mục tiêu, không phải là một sự đảm b�
 5. [EthLib: các nguyên thủy Ethereum được xác minh hình thức](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Dự án zkEVM đã được xác minh](https://verified-zkevm.org/) - _Tổ chức Ethereum_
 7. [PQAI #2: Chế độ chiến tranh mật mã học](https://blog.ethereum.org/2026/12/08/pqai-2) - _Tổ chức Ethereum_
-8. [Lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/roadmap/) - _Tổ chức Ethereum_
+8. [Lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) - _Tổ chức Ethereum_
 9. [Những suy nghĩ ban đầu về pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Góc nhìn của Ethlabs về dòng thời gian hậu lượng tử và hậu AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

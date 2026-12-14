@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/glossary.json",
-  "generatedAt": "2026-11-27T09:45:40.328Z",
-  "rootHash": "24ad2b97c10d",
+  "generatedAt": "2026-12-13T15:03:31.814Z",
+  "rootHash": "d19f1ccce735",
   "tree": {
-    "contentHash": "92e538d96b3c",
-    "anchorHash": "7516c8e6247f",
+    "contentHash": "814a64f230d6",
+    "anchorHash": "7616c9a4c80e",
     "children": {
       "51%-attack-term": {
         "contentHash": "03ad01db08ac",
@@ -2688,6 +2688,58 @@
           "prose:2"
         ]
       },
+      "hash-based-signatures-term": {
+        "contentHash": "483a2a731f66",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "hash-based-signatures-definition": {
+        "contentHash": "ad839046109f",
+        "anchorHash": "11f8c08d6207",
+        "children": {
+          "html-tag:0": {
+            "contentHash": "ce47f2d3b885",
+            "anchorHash": "b9ad46be96df"
+          },
+          "prose:4": {
+            "contentHash": "0d7b7f2a23a2",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:1": {
+            "contentHash": "d04b98f48e8f",
+            "anchorHash": "0d98f7a17275"
+          },
+          "prose:5": {
+            "contentHash": "9ff3138c0810",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:2": {
+            "contentHash": "389fa4507cd5",
+            "anchorHash": "cd0e4acbac3f"
+          },
+          "prose:6": {
+            "contentHash": "e6b230534123",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:3": {
+            "contentHash": "793b555df4b4",
+            "anchorHash": "1692ccf80c5e"
+          },
+          "prose:7": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "html-tag:0",
+          "prose:4",
+          "html-tag:1",
+          "prose:5",
+          "html-tag:2",
+          "prose:6",
+          "html-tag:3",
+          "prose:7"
+        ]
+      },
       "hash-rate-term": {
         "contentHash": "b0581407865e",
         "anchorHash": "e3b0c44298fc"
@@ -3952,6 +4004,70 @@
           "prose:5",
           "html-tag:2",
           "prose:6"
+        ]
+      },
+      "post-quantum-cryptography-term": {
+        "contentHash": "265b66bf2d81",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "post-quantum-cryptography-definition": {
+        "contentHash": "3edb4f6932ab",
+        "anchorHash": "2deffa4d43cf",
+        "children": {
+          "prose:2": {
+            "contentHash": "7266c7ee926b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "389fa4507cd5",
+            "anchorHash": "cd0e4acbac3f"
+          },
+          "prose:3": {
+            "contentHash": "aaa385accd87",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:1": {
+            "contentHash": "793b555df4b4",
+            "anchorHash": "1692ccf80c5e"
+          },
+          "prose:4": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "html-tag:0",
+          "prose:3",
+          "html-tag:1",
+          "prose:4"
+        ]
+      },
+      "pqai-term": {
+        "contentHash": "1b4eaeec7756",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pqai-definition": {
+        "contentHash": "0e93f9c5819d",
+        "anchorHash": "d9395b853d2a",
+        "children": {
+          "prose:1": {
+            "contentHash": "a703701ba596",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "fd749a3b4b14",
+            "anchorHash": "5dc5887f545d"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
         ]
       },
       "private-key-term": {
@@ -5949,6 +6065,8 @@
       "hard-fork-definition",
       "hash-term",
       "hash-definition",
+      "hash-based-signatures-term",
+      "hash-based-signatures-definition",
       "hash-rate-term",
       "hash-rate-definition",
       "homestead-term",
@@ -6045,6 +6163,10 @@
       "permissionless-definition",
       "plasma-term",
       "plasma-definition",
+      "post-quantum-cryptography-term",
+      "post-quantum-cryptography-definition",
+      "pqai-term",
+      "pqai-definition",
       "private-key-term",
       "private-key-definition",
       "public-goods-term",
@@ -6179,5 +6301,5 @@
       "zk-rollup-definition"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }
