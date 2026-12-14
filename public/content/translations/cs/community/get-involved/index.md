@@ -100,14 +100,13 @@ Ekosystém Etherea má za cíl financovat veřejné statky a projekty s velkým 
 
 **Chcete najít práci v Ethereu?**
 
-- [Práce na ethereum.org](/about/#open-jobs)
-- [Pracovní nabídky Nadace Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
+- [Pracovní pozice na ethereum.org](/about/#open-jobs)
+- [Pracovní portál Nadace Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Kariéra v ConsenSys](https://consensys.net/careers/)
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
-- [Pracovní nabídky Bankless](https://www.bankless.com/jobs)
+- [Pracovní portál Bankless](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
