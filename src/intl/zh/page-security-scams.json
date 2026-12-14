@@ -108,7 +108,7 @@
   "page-security-scams-clipboard-description": "剪贴板恶意软件会等待你复制加密货币地址，然后悄悄将其替换为攻击者控制的地址。粘贴地址后务必进行检查，尤其是中间的字符，而不仅仅是开头和结尾。",
   "page-security-scams-upgrades-title": "虚假升级和迁移",
   "page-security-scams-upgrades-description-1": "在 2022 年合并（以太坊转向权益证明）之前，骗子出售虚假的“Eth2”代币，并告诉人们他们必须“升级”或“迁移”他们的 ETH。根本没有 Eth2 代币，也没有人需要做任何事情。人们在合并前持有的 ETH 与今天的 ETH 是一样的。",
-  "page-security-scams-upgrades-description-2": "骗子们已经将即将向抗量子密码学的过渡作为诱饵，并且他们将以同样的方式利用未来的每一次升级。<strong>任何升级都不会要求你向任何人发送 ETH，或在网站上输入你的恢复短语。</strong>如果你的钱包需要更新，它会在应用程序内通知你。",
+  "page-security-scams-upgrades-description-2": "骗子们已经将即将向抗量子密码学的过渡作为诱饵，并且他们将以同样的方式利用未来的每一次升级。<strong>任何升级都绝不会要求你向任何人发送 ETH 或在网站上输入你的助记词。</strong> 如果你的钱包需要更新，它会在应用程序内通知你。",
   "page-security-scams-scammed-title": "已经被骗了？",
   "page-security-scams-scammed-description": "迅速采取行动以保护剩下的资产：将剩余资金转移到在你信任的设备上创建的、带有新助记词的新钱包中，撤销代币授权，并报告发生的事情。我们的支持页面将引导你完成每一步。",
   "page-security-scams-scammed-recovery": "<strong>当心恢复骗局。</strong> 刚刚损失资金的人经常会被虚假的“恢复专家”联系，他们承诺收费找回资金。没有人可以撤销区块链交易。",

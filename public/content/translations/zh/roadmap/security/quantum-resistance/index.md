@@ -79,19 +79,19 @@ template: roadmap
 
 <ExpandableCard title="不活跃的钱包会怎样？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
 
-这仍然是一个悬而未决的问题。有些账户已经多年未使用。它们的所有者可能不知道需要进行切换，或者可能已经失去了访问权限。以太坊社区尚未就如何处理这些账户达成一致。如果你有一个仍然受你控制的不活跃账户，一旦新方法可用，你将能够对其进行切换。
+这仍然是一个悬而未决的问题。有些账户已经多年未使用。它们的所有者可能不知道需要切换，或者可能已经失去了访问权限。以太坊社区尚未就如何处理它们达成一致。如果你有一个仍然受你控制的不活跃账户，一旦新方法可用，你将能够对其进行切换。
 
 </ExpandableCard>
 
 <ExpandableCard title="有些账户比其他账户面临更大的风险吗？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-是的，稍微大一点。当一个账户发送其第一笔交易时，其公钥就会在链上可见。未来的量子计算机将需要该公钥来攻击该账户。只接收过资金，且从未在链上发布过签名（例如代币许可）的账户，仅显示其地址，这提供了一些额外的保护。这种保护在账户首次发送交易时结束。一旦新方法可用，所有账户仍应切换到新方法。
+是的，稍微大一点。当一个账户发送其第一笔交易时，其公钥就会在链上可见。未来的量子计算机将需要该公钥来攻击该账户。只接收过资金，且从未在链上发布过签名（例如代币许可）的账户，只显示其地址，这提供了一些额外的保护。这种保护在账户首次发送交易时结束。一旦新方法可用，所有账户仍应切换到新方法。
 
 </ExpandableCard>
 
-<ExpandableCard title="我怎么知道何时进行切换？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
+<ExpandableCard title="我怎么知道何时切换？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
 
-预计你的钱包提供商会在新方法可用时通知你。你也可以[在 pq.ethereum.org 上关注进展和最新指南](https://pq.ethereum.org/for-you/)。对敦促你迅速采取行动的意外消息保持警惕。
+一旦新方法可用，预计你的钱包提供商会通知你。你也可以[在 pq.ethereum.org 上关注进展和最新指南](https://pq.ethereum.org/for-you/)。对敦促你迅速采取行动的意外消息保持警惕。
 
 </ExpandableCard>
 
@@ -103,7 +103,7 @@ template: roadmap
 
 <ExpandableCard title="DeFi 应用程序、跨链桥或二层网络中的资金怎么办？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切换你的账户可以保护该账户所控制的资产。应用程序、跨链桥和二层网络拥有自身的安全性，并将分别进行更新。请关注每个项目自身关于其计划的公告。
+切换你的账户可以保护该账户所控制的资产。应用程序、跨链桥和二层网络拥有自身的安全性，并将分别进行更新。请关注每个项目自己发布的计划公告。
 
 </ExpandableCard>
 
