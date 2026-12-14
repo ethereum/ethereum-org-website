@@ -89,6 +89,20 @@ const search = async (
   )
 }
 
+const queryParams = (locale: string) => ({
+  collection: collectionFor(locale),
+  query_by: [...LVLS, "content"].join(","),
+  sort_by: SORT_BY,
+  text_match_type: TEXT_MATCH_TYPE,
+  // Every token has to match by default, which starved long questions of results.
+  drop_tokens_mode: "both_sides:3",
+})
+
+const pageFilter = (paths: string[]) =>
+  `type:=content && url_without_anchor:=[${paths
+    .map((path) => `${SITE_ORIGIN}${path}`)
+    .join(",")}]`
+
 const asRecord = (document: Record<string, string>): RetrievedRecord => ({
   url: sitePath(document.url),
   content: document.content || "",
@@ -105,15 +119,7 @@ const retrieve = async (
   query: string,
   locale: string
 ): Promise<RetrievedRecord[]> => {
-  const base = {
-    collection: collectionFor(locale),
-    query_by: [...LVLS, "content"].join(","),
-    per_page: RETRIEVE,
-    sort_by: SORT_BY,
-    text_match_type: TEXT_MATCH_TYPE,
-    // Every token has to match by default, which starved long questions of results.
-    drop_tokens_mode: "both_sides:3",
-  }
+  const base = { ...queryParams(locale), per_page: RETRIEVE }
   const keywords = keywordQuery(query)
   const [asked, named] = await Promise.all([
     search({ ...base, q: query, drop_tokens_threshold: 30 }),
@@ -122,6 +128,50 @@ const retrieve = async (
       : Promise.resolve([]),
   ])
   return [...named, ...asked].map(asRecord)
+}
+
+/**
+ * A topic's own pages, whatever the ranking does: each one's sections that match the
+ * question, or its opening when none do.
+ */
+const groundRecords = async (
+  paths: string[],
+  query: string,
+  trigger: string,
+  locale: string
+): Promise<RetrievedRecord[]> => {
+  if (!paths.length) return []
+  const grouped = {
+    filter_by: pageFilter(paths),
+    group_by: "url_without_anchor",
+    per_page: paths.length,
+  }
+  const [matched, openings] = await Promise.all([
+    search({
+      ...queryParams(locale),
+      ...grouped,
+      // Tokens drop from the right until something matches, so the topic word goes
+      // first and outlasts filler like "someone says".
+      q: `${trigger} ${keywordQuery(query)}`,
+      drop_tokens_mode: "right_to_left",
+      group_limit: 3,
+    }),
+    search({
+      collection: collectionFor(locale),
+      ...grouped,
+      q: "*",
+      group_limit: 1,
+      sort_by: "item_priority:desc",
+    }),
+  ])
+  const onPage = (path: string) => (record: RetrievedRecord) =>
+    record.url.split("#")[0] === path
+  return paths.flatMap((path) => {
+    const sections = matched.map(asRecord).filter(onPage(path))
+    return sections.length
+      ? sections
+      : openings.map(asRecord).filter(onPage(path))
+  })
 }
 
 /** Each page's opening paragraph; `item_priority` is highest at the top of the page. */
@@ -133,9 +183,7 @@ const leadParagraphs = async (
   const documents = await search({
     collection: collectionFor(locale),
     q: "*",
-    filter_by: `type:=content && url_without_anchor:=[${paths
-      .map((path) => `${SITE_ORIGIN}${path}`)
-      .join(",")}]`,
+    filter_by: pageFilter(paths),
     group_by: "url_without_anchor",
     group_limit: 1,
     per_page: Math.min(paths.length, 50),
@@ -171,8 +219,19 @@ export async function POST(request: Request) {
   }
 
   const question = q.slice(0, 500)
-  const records = await retrieve(question, locale)
-  const grouped = groupExcerpts(records, { maxPages: MAX_PAGES })
+  const referral = matchReferral(question)
+  const [ground, records] = await Promise.all([
+    groundRecords(
+      referral?.ground ?? [],
+      question,
+      referral?.trigger ?? "",
+      locale
+    ),
+    retrieve(question, locale),
+  ])
+  const grouped = groupExcerpts([...ground, ...records], {
+    maxPages: MAX_PAGES,
+  })
   if (!grouped.length) {
     return Response.json(
       { error: "Nothing to ground an answer in", code: "no-match" },
@@ -187,7 +246,6 @@ export async function POST(request: Request) {
     )
   )
 
-  const referral = matchReferral(question)
   const citations = new Citations(excerpts.length)
 
   const upstream = await fetch(
@@ -215,12 +273,19 @@ export async function POST(request: Request) {
     return null
   })
 
-  // Passed through so the client can say how long to wait.
-  if (upstream?.status === 429) {
+  // Passed through so the client can say how long to wait. A 503 is the provider out of
+  // capacity: the reader is told the same, analytics keep it apart.
+  if (upstream?.status === 503) {
+    console.error(
+      "[ask] upstream 503 %s",
+      (await upstream.text().catch(() => "")).slice(0, 500)
+    )
+  }
+  if (upstream?.status === 429 || upstream?.status === 503) {
     const retryAfter = upstream.headers.get("retry-after") ?? "20"
     return Response.json(
-      { error: "Rate limited", retryAfter: Number(retryAfter) || 20 },
-      { status: 429, headers: { "retry-after": retryAfter } }
+      { error: "Upstream busy", retryAfter: Number(retryAfter) || 20 },
+      { status: upstream.status, headers: { "retry-after": retryAfter } }
     )
   }
   if (!upstream?.ok || !upstream.body) {

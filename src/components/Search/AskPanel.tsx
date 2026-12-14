@@ -139,19 +139,28 @@ const AskPanel = ({
             setDone(true)
             return
           }
-          const seconds =
-            response.status === 429
+          // A 503 carrying `retryAfter` is the provider out of capacity; without it, the
+          // route itself is not configured.
+          const seconds: number | undefined =
+            response.status === 429 || response.status === 503
               ? await response
                   .json()
                   .then((body) => body?.retryAfter)
                   .catch(() => undefined)
               : undefined
+          const busy = response.status === 429 || seconds !== undefined
           setError(
-            response.status === 429
+            busy
               ? t("docsearch-ask-busy", { seconds: seconds ?? 20 })
               : t("docsearch-ask-error")
           )
-          report(response.status === 429 ? "rate limited upstream" : "failed")
+          report(
+            response.status === 429
+              ? "rate limited upstream"
+              : busy
+                ? "unavailable upstream"
+                : "failed"
+          )
           setDone(true)
           return
         }

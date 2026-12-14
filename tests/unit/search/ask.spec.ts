@@ -8,6 +8,7 @@ import {
 } from "@/lib/utils/ask"
 
 import {
+  buildMessages,
   Citations,
   citedSources,
   groupExcerpts,
@@ -112,6 +113,51 @@ test.describe("matchReferral", () => {
     expect(matchReferral("Apply for a GRANT?")?.name).toBe(
       "Ecosystem Support Program"
     )
+  })
+
+  test("points quantum questions to pq.ethereum.org", () => {
+    expect(
+      matchReferral("Should I migrate my ETH to a quantum-safe wallet?")?.name
+    ).toBe("pq.ethereum.org")
+    // Typed on a Turkish keyboard, as seen in the search logs.
+    expect(matchReferral("PQAI27")?.name).toBe("pq.ethereum.org")
+    expect(matchReferral("pqaı27")?.name).toBe("pq.ethereum.org")
+    // Portuguese and Spanish shorthand for "why", not post-quantum.
+    expect(matchReferral("pq o gas é tão caro")).toBeUndefined()
+  })
+
+  test("returns the trigger that matched", () => {
+    expect(matchReferral("What is bunker mode?")?.trigger).toBe("bunker mode")
+  })
+
+  test("a see-also topic beats a longer handoff trigger", () => {
+    // A handoff would refuse to answer a question about the plan itself.
+    expect(
+      matchReferral("what is the ethereum foundation's quantum plan")?.mode
+    ).toBe("see-also")
+  })
+})
+
+test.describe("buildMessages", () => {
+  const excerpts = [{ url: "/security/", headings: ["Security"], text: "x" }]
+
+  test("a see-also referral keeps the answer grounded in the excerpts", () => {
+    const [system] = buildMessages(
+      "when will ethereum be quantum resistant",
+      excerpts,
+      matchReferral("quantum")
+    )
+    expect(system.content).toContain("LATEST: pq.ethereum.org")
+    expect(system.content).not.toContain("AUTHORITY:")
+  })
+
+  test("a handoff referral tells the model not to answer", () => {
+    const [system] = buildMessages(
+      "devcon tickets",
+      excerpts,
+      matchReferral("devcon tickets")
+    )
+    expect(system.content).toContain("AUTHORITY: Devcon")
   })
 })
 

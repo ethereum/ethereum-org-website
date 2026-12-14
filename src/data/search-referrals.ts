@@ -11,6 +11,10 @@
  *
  * `triggers` are matched literally against the query. The spike matched on embeddings too;
  * without them a near-miss simply does not route, which is the safe direction to fail.
+ *
+ * A `see-also` referral is the exception: ethereum.org covers the topic, but the sibling
+ * site is where it changes first. The answer still comes from the excerpts, grounded in
+ * the site's own pages on it (`ground`), and points to the sibling for the latest.
  */
 
 export interface Referral {
@@ -19,6 +23,10 @@ export interface Referral {
   /** What the site owns, in the words a reader would use. Goes to the model verbatim. */
   owns: string
   triggers: string[]
+  /** Answer from the excerpts and point here for the latest, instead of handing off. */
+  mode?: "see-also"
+  /** Site paths always included as excerpts when this referral matches, best first. */
+  ground?: string[]
 }
 
 export const SEARCH_REFERRALS: Referral[] = [
@@ -78,6 +86,29 @@ export const SEARCH_REFERRALS: Referral[] = [
       "validator keys",
       "deposit data",
       "activate validator",
+    ],
+  },
+  {
+    name: "pq.ethereum.org",
+    url: "https://pq.ethereum.org/",
+    owns: "Ethereum's quantum resistance and AI security effort (PQAI): the current timeline and target dates, the upgrade plan and the network upgrades and EIPs it depends on, what users, wallets and developers will need to do and when, and the latest status updates.",
+    mode: "see-also",
+    ground: [
+      "/roadmap/security/quantum-resistance/",
+      "/security/",
+      "/roadmap/security/ai-resilience/",
+    ],
+    triggers: [
+      "quantum",
+      "postquantum",
+      "pqc",
+      "q day",
+      "shor",
+      "pqai",
+      "pqai27",
+      "bunker mode",
+      "ai security",
+      "ai resilience",
     ],
   },
 ]
