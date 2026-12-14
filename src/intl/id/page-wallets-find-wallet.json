@@ -115,6 +115,7 @@
   "page-find-wallet-methodology-criterion-track-record": "Telah aktif setidaknya selama enam bulan, atau dibangun oleh tim dengan rekam jejak yang mapan.",
   "page-find-wallet-methodology-criterion-maintenance": "Dipelihara secara aktif, dengan dukungan yang tersedia untuk pengguna.",
   "page-find-wallet-methodology-criterion-honest-info": "Menyediakan informasi pencantuman yang jujur dan akurat. Produk yang memalsukan detail akan dihapus.",
+  "page-find-wallet-methodology-criterion-pricing": "Menyatakan dengan jelas biaya apa pun yang dibayar pengguna untuk menggunakan dompet. Dompet berbayar dan berlangganan dapat dicantumkan.",
   "page-find-wallet-methodology-criterion-contact": "Memiliki narahubung yang disebutkan namanya sehingga kami dapat memverifikasi informasi saat ada perubahan.",
   "page-find-wallet-methodology-criterion-eip1559": "Mendukung pasar biaya Ethereum saat ini di Mainnet (EIP-1559, EIP-7702, atau ERC-4337), tidak hanya transaksi harga gas lama.",
   "page-find-wallet-methodology-criterion-ux": "Menawarkan pengalaman pengguna yang dapat ditinjau. Jika tim kami menemukan produk yang sulit digunakan, kami mungkin meminta perbaikan sebelum mencantumkannya.",
