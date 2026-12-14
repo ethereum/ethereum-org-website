@@ -293,7 +293,7 @@
   "plasma-definition": "İyimser rollup'lar gibi sahtekarlık kanıtlarını kullanan zincir dışı bir ölçeklendirme çözümü. Plasma, temel token transferleri ve takaslar gibi basit işlemlerle sınırlıdır. <a href=\"/developers/docs/scaling/plasma\">Plasma hakkında daha fazla bilgi</a>.",
   "post-quantum-cryptography-term": "Post-kuantum kriptografi",
   "post-quantum-cryptography-definition": "Büyük kuantum bilgisayarların saldırılarına karşı güvenli kalacak şekilde tasarlanmış kriptografik algoritmalar. Bu algoritmalar sıradan bilgisayarlarda çalışır.",
-  "pqai-term": "PQAI (post-kuantum, post-YZ)",
+  "pqai-term": "PQAI (post-kuantum, post-yapay zeka)",
   "pqai-definition": "Kuantum bilgisayarlara ve hataları ve zayıflıkları büyük ölçekte bulabilen yapay zeka sistemlerine karşı güvenli kalacak şekilde tasarlanmış kriptografi ve yazılım.",
   "private-chain-term": "Özel zincir",
   "private-chain-definition": "Kullanıma açık olmayan, izinli erişime sahip bir blokzincir.",

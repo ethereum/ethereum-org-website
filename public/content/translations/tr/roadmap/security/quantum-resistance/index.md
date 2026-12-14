@@ -85,7 +85,7 @@ Bu hala açık bir sorudur. Bazı hesaplar yıllardır kullanılmamaktadır. Sah
 
 <ExpandableCard title="Bazı hesaplar diğerlerinden daha mı fazla riske açık?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Evet, biraz. Bir hesap ilk işlemini gönderdiğinde, açık anahtarı zincir içi görünür hale gelir. Gelecekteki bir kuantum bilgisayarın hesaba saldırmak için bu açık anahtara ihtiyacı olacaktır. Yalnızca fon almış ve hiçbir zaman zincir içi bir imza yayınlamamış (örneğin bir Token izni) hesaplar, yalnızca adreslerini gösterir ve bu da biraz ekstra koruma sağlar. Bu koruma, hesap ilk kez bir işlem gönderdiğinde sona erer. Yine de tüm hesaplar, kullanıma sunulduğunda yeni yöntemlere geçmelidir.
+Evet, biraz. Bir hesap ilk işlemini gönderdiğinde, açık anahtarı zincir içi görünür hale gelir. Gelecekteki bir kuantum bilgisayarın hesaba saldırmak için bu açık anahtara ihtiyacı olacaktır. Yalnızca fon almış ve zincir içi yayınlanmış bir imzası (token izni gibi) hiç olmamış hesaplar, yalnızca adreslerini gösterir ve bu da biraz ekstra koruma sağlar. Bu koruma, hesap ilk kez bir işlem gönderdiğinde sona erer. Yine de tüm hesaplar, kullanıma sunulduğunda yeni yöntemlere geçmelidir.
 
 </ExpandableCard>
 
