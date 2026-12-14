@@ -100,13 +100,13 @@ lang: zh-tw
 
 **想在以太坊領域找工作嗎？**
 
-- [ethereum.org 職缺](/about/#open-jobs)
-- [以太坊基金會徵才看板](https://jobs.ashbyhq.com/ethereum-foundation)
+- [ethereum.org 工作機會](/about/#open-jobs)
+- [以太坊基金會職缺看板](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [ConsenSys 職缺](https://consensys.net/careers/)
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
-- [Bankless 徵才看板](https://www.bankless.com/jobs)
+- [Bankless 職缺看板](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
 - [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
