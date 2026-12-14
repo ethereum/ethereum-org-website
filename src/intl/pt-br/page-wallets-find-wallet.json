@@ -115,6 +115,7 @@
   "page-find-wallet-methodology-criterion-track-record": "Estar ativa há pelo menos seis meses ou ter sido desenvolvida por uma equipe com um histórico estabelecido.",
   "page-find-wallet-methodology-criterion-maintenance": "Mantida ativamente, com suporte disponível para os usuários.",
   "page-find-wallet-methodology-criterion-honest-info": "Fornece informações de listagem honestas e precisas. Produtos que falsificam detalhes são removidos.",
+  "page-find-wallet-methodology-criterion-pricing": "Informa claramente quaisquer taxas que os usuários pagam para usar a carteira. Carteiras pagas e por assinatura podem ser listadas.",
   "page-find-wallet-methodology-criterion-contact": "Possui um ponto de contato nomeado para que possamos verificar as informações quando elas mudarem.",
   "page-find-wallet-methodology-criterion-eip1559": "Suporta o atual mercado de taxas do Ethereum na Mainnet (EIP-1559, EIP-7702 ou ERC-4337), não apenas transações legadas de preço do gás.",
   "page-find-wallet-methodology-criterion-ux": "Oferece uma experiência de usuário revisável. Se nossa equipe achar um produto difícil de usar, podemos solicitar melhorias antes de listá-lo.",
