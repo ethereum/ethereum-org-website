@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "지금 당장 조치할 필요는 없습니다",
   "page-security-future-nothing-description": "현재 알려진 어떤 양자 컴퓨터나 AI 기술도 이더리움의 서명을 해독할 수 없습니다. 업그레이드할 때가 되면 지갑이 그 과정을 안내해 줄 것입니다.",
   "page-security-future-scam-title": "업그레이드 스캠 주의",
-  "page-security-future-scam-description": "2022년 지분 증명으로 전환하기 전, 스캐머들은 가짜 \"ETH2\" 토큰을 팔았습니다. 양자 업그레이드나 암호학이 해독되었다는 헤드라인을 둘러싸고도 같은 속임수가 나타날 것으로 예상됩니다. <strong>안전을 유지하기 위해 누구에게도 ETH를 보내거나 복구 구문을 공유할 필요는 절대 없습니다.</strong>",
+  "page-security-future-scam-description": "2022년 지분 증명으로 전환하기 전, 사기꾼들은 가짜 \"ETH2\" 토큰을 판매했습니다. 기한 내에 지갑을 \"마이그레이션\"하라고 재촉하는 편지나 메시지 등 양자 업그레이드와 관련해서도 이미 동일한 수법이 등장하고 있으며, 암호학이 해독되었다는 뉴스가 나올 때마다 이러한 사기가 뒤따를 것입니다. <strong>안전을 지키기 위해 누군가에게 ETH를 보내거나 복구 구문을 공유해야 하는 일은 절대 없습니다.</strong>",
   "page-security-future-cta": "이더리움 보안 로드맵",
   "page-security-future-cta-quantum": "양자 내성에 대해 더 알아보기",
   "page-security-future-cta-ai": "AI 회복력에 대해 더 알아보기",

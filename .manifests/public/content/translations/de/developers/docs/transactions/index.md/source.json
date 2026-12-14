@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/transactions/index.md",
-  "generatedAt": "2026-11-27T14:45:33.148Z",
-  "rootHash": "8e32cf4bd906",
+  "generatedAt": "2026-12-14T15:02:45.430Z",
+  "rootHash": "08d46bf95b63",
   "tree": {
-    "contentHash": "590bc9114db3",
+    "contentHash": "aa02d9ab5d65",
     "anchorHash": "be231d538f95",
     "children": {
       "frontmatter:title": {
@@ -708,7 +708,7 @@
         ]
       },
       "typed-transaction-envelope": {
-        "contentHash": "2ce0d220e8b5",
+        "contentHash": "9797c3c5842c",
         "anchorHash": "9c9e3767ed88",
         "labelHash": "79bcb6a310c8",
         "children": {
@@ -1005,7 +1005,7 @@
             "anchorHash": "d9d83a207b8e"
           },
           "prose:73": {
-            "contentHash": "8a0b729177ee",
+            "contentHash": "5395eb3238b4",
             "anchorHash": "e3b0c44298fc"
           },
           "inline-code:36": {
@@ -1203,5 +1203,5 @@
       "related-topics"
     ]
   },
-  "sourceCommitSha": "e1842064dd65585ac4ee544d57ed98f2215f78ff"
+  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
 }

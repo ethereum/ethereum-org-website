@@ -85,7 +85,7 @@ Složitost vytváří příležitosti pro chyby a zranitelnosti. Část plánu v
 
 Dosud realizováno:
 
-- **[Pectra (květen 2025)](/roadmap/pectra/)**: Zavedla EIP-7702, který umožňuje externě vlastněným účtům dočasně delegovat na kód chytrého kontraktu, což je odrazový můstek k plné abstrakci účtu.
+- **[Pectra (květen 2025)](/roadmap/pectra/)**: Zavedl EIP-7702, který umožňuje externě vlastněným účtům delegovat na kód chytrého kontraktu, což je odrazový můstek k plné abstrakci účtu.
 - **[Fusaka (prosinec 2025)](/roadmap/fusaka/)**: Nasadila PeerDAS (EIP-7594), který distribuuje zátěž dostupnosti dat napříč sítí. Také zvýšila parametry blobů, čímž rozšířila datovou propustnost pro rollupy.
 - **[Dencun (březen 2024)](/roadmap/dencun/)**: Zavedl blob transakce (EIP-4844) pro levnější data rollupů a omezil `SELFDESTRUCT` (EIP-6780), aby odstranil dlouhodobý zdroj složitosti.
 - **[Shapella (duben 2023)](/staking/withdrawals/)**: Umožnila validátorům vybírat stakované ETH (EIP-4895), čímž odstranila dřívější omezení stakingu pomocí [důkazu podílem (PoS)](/glossary/#pos).

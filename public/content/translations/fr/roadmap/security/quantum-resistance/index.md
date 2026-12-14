@@ -85,7 +85,7 @@ C'est encore une question ouverte. Certains comptes n'ont pas été utilisés de
 
 <ExpandableCard title="Certains comptes sont-ils plus exposés que d'autres ?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Oui, légèrement. Lorsqu'un compte envoie sa première transaction, sa clé publique devient visible onchain. Un futur ordinateur quantique aurait besoin de cette clé publique pour attaquer le compte. Les comptes qui n'ont fait que recevoir des fonds, et qui n'ont jamais eu de signature publiée onchain (comme une autorisation de jeton), ne montrent que leur adresse, ce qui offre une protection supplémentaire. Tous les comptes devront tout de même passer aux nouvelles méthodes une fois qu'elles seront disponibles.
+Oui, légèrement. Lorsqu'un compte envoie sa première transaction, sa clé publique devient visible onchain. Un futur ordinateur quantique aurait besoin de cette clé publique pour attaquer le compte. Les comptes qui n'ont fait que recevoir des fonds, et qui n'ont jamais eu de signature publiée onchain (comme une autorisation de jeton), ne montrent que leur adresse, ce qui offre une protection supplémentaire. Cette protection prend fin la première fois que le compte envoie une transaction. Tous les comptes devront tout de même passer aux nouvelles méthodes une fois qu'elles seront disponibles.
 
 </ExpandableCard>
 

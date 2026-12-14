@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/quantum-resistance/index.md",
-  "generatedAt": "2026-12-13T15:02:51.535Z",
-  "rootHash": "9b62e6e81d11",
+  "generatedAt": "2026-12-14T15:03:57.839Z",
+  "rootHash": "02ede61a2cba",
   "tree": {
-    "contentHash": "e4057b288f7d",
+    "contentHash": "1a29cfd1765f",
     "anchorHash": "2fc216d89f9f",
     "children": {
       "frontmatter:title": {
@@ -317,7 +317,7 @@
         ]
       },
       "faq": {
-        "contentHash": "4d668c096738",
+        "contentHash": "7bf93bd52b3c",
         "anchorHash": "6a3dc9004c4e",
         "labelHash": "e956a9404b46",
         "children": {
@@ -354,7 +354,7 @@
             ]
           },
           "component:2": {
-            "contentHash": "8c46b1b1cc07",
+            "contentHash": "da907fbf97e2",
             "anchorHash": "9c90483c9240",
             "children": {
               "attr:title": {
@@ -370,7 +370,7 @@
                 "anchorHash": "66ce2e2fbd9d"
               },
               "prose:0": {
-                "contentHash": "e771a12084e6",
+                "contentHash": "dc4a75b3fdeb",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -572,5 +572,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
+  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
 }

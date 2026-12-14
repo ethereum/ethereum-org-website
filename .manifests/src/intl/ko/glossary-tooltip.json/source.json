@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/glossary-tooltip.json",
-  "generatedAt": "2026-12-04T23:07:48.780Z",
-  "rootHash": "f90605e16203",
+  "generatedAt": "2026-12-14T15:04:23.029Z",
+  "rootHash": "06585127f92a",
   "tree": {
-    "contentHash": "8af2b25e7456",
-    "anchorHash": "07d69637f0aa",
+    "contentHash": "8601c557f168",
+    "anchorHash": "aad213eece4d",
     "children": {
       "51%-attack-term": {
         "contentHash": "03ad01db08ac",
@@ -1491,6 +1491,14 @@
           "prose:2"
         ]
       },
+      "hash-based-signatures-term": {
+        "contentHash": "483a2a731f66",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "hash-based-signatures-definition": {
+        "contentHash": "5eb1a8246f93",
+        "anchorHash": "e3b0c44298fc"
+      },
       "hash-rate-term": {
         "contentHash": "b0581407865e",
         "anchorHash": "e3b0c44298fc"
@@ -2209,6 +2217,22 @@
           "html-tag:0",
           "prose:2"
         ]
+      },
+      "post-quantum-cryptography-term": {
+        "contentHash": "265b66bf2d81",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "post-quantum-cryptography-definition": {
+        "contentHash": "0e665b9e3d53",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pqai-term": {
+        "contentHash": "1b4eaeec7756",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pqai-definition": {
+        "contentHash": "79b9b44f49c7",
+        "anchorHash": "e3b0c44298fc"
       },
       "private-chain-term": {
         "contentHash": "d8c2f7d114c2",
@@ -3679,6 +3703,8 @@
       "hard-fork-definition",
       "hash-term",
       "hash-definition",
+      "hash-based-signatures-term",
+      "hash-based-signatures-definition",
       "hash-rate-term",
       "hash-rate-definition",
       "holographic-consensus-term",
@@ -3775,6 +3801,10 @@
       "permissionless-definition",
       "plasma-term",
       "plasma-definition",
+      "post-quantum-cryptography-term",
+      "post-quantum-cryptography-definition",
+      "pqai-term",
+      "pqai-definition",
       "private-chain-term",
       "private-chain-definition",
       "private-key-term",
@@ -3909,5 +3939,5 @@
       "zk-rollup-definition"
     ]
   },
-  "sourceCommitSha": "af96cce8c19e7d6b82291cae9a0d9a10da37b356"
+  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
 }

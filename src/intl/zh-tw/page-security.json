@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "你今天不需要做任何事",
   "page-security-future-nothing-description": "目前沒有已知的量子電腦或 AI 技術可以破解以太坊的簽章。當需要升級時，你的錢包會引導你完成。",
   "page-security-future-scam-title": "當心升級詐騙",
-  "page-security-future-scam-description": "在 2022 年轉向權益證明之前，詐騙者出售了假的「Eth2」代幣。預計在量子升級以及任何關於密碼學被破解的頭條新聞周圍也會出現同樣的伎倆。<strong>你永遠不需要將你的 ETH 發送給任何人，或分享你的助記詞來保持安全。</strong>",
+  "page-security-future-scam-description": "在 2022 年轉換為權益證明之前，詐騙者曾出售假的「ETH2」代幣。同樣的伎倆已經出現在量子升級相關的事件中，例如敦促你在截止日期前「遷移」錢包的信件和訊息，而且這些詐騙會緊跟任何關於密碼學被破解的頭條新聞。<strong>為了保持安全，你永遠不需要將你的 ETH 發送給任何人，或分享你的恢復詞。</strong>",
   "page-security-future-cta": "以太坊的安全性路線圖",
   "page-security-future-cta-quantum": "更多關於抗量子性的資訊",
   "page-security-future-cta-ai": "更多關於 AI 韌性的資訊",

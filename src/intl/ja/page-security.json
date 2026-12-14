@@ -69,7 +69,7 @@
   "page-security-future-nothing-title": "今すぐ何かをする必要はありません",
   "page-security-future-nothing-description": "現在知られている量子コンピューターやAI技術で、イーサリアムの署名を破ることができるものはありません。アップグレードの時期が来れば、ウォレットが手順を案内してくれます。",
   "page-security-future-scam-title": "アップグレード詐欺に注意",
-  "page-security-future-scam-description": "2022年のプルーフ・オブ・ステークへの移行前には、詐欺師が偽の「Eth2」トークンを販売しました。量子アップグレードや、暗号技術が破られたという見出しの周辺でも、同じような手口が予想されます。<strong>安全を保つために、誰かにETHを送ったり、リカバリーフレーズを共有したりする必要は絶対にありません。</strong>",
+  "page-security-future-scam-description": "2022年にプルーフ・オブ・ステークへ移行する前、詐欺師たちは偽の「ETH2」トークンを販売しました。量子アップグレードに関しても、期限前にウォレットを「移行」するよう促す手紙やメッセージなど、すでに同じような手口が現れており、暗号技術が破られたというニュースの見出しが出るたびに、こうした手口が続くでしょう。<strong>安全を保つために、誰かにETHを送ったり、リカバリー・フレーズを共有したりする必要は絶対にありません。</strong>",
   "page-security-future-cta": "イーサリアムのセキュリティロードマップ",
   "page-security-future-cta-quantum": "量子耐性の詳細",
   "page-security-future-cta-ai": "AIの回復力の詳細",

@@ -85,7 +85,7 @@ Złożoność stwarza okazje do powstawania błędów i luk w zabezpieczeniach. 
 
 Dostarczone do tej pory:
 
-- **[Pectra (maj 2025)](/roadmap/pectra/)**: Wprowadzono EIP-7702, który pozwala kontom zewnętrznym na tymczasowe delegowanie do kodu inteligentnego kontraktu, co jest krokiem w kierunku pełnej abstrakcji konta.
+- **[Pectra (maj 2025 r.)](/roadmap/pectra/)**: Wprowadzono EIP-7702, który pozwala kontom zewnętrznym delegować do kodu inteligentnego kontraktu, co stanowi krok w stronę pełnej abstrakcji konta.
 - **[Fusaka (grudzień 2025)](/roadmap/fusaka/)**: Wdrożono PeerDAS (EIP-7594), który rozkłada obciążenie związane z dostępnością danych w całej sieci. Zwiększono również parametry blobów, zwiększając przepustowość danych dla rollupów.
 - **[Dencun (marzec 2024)](/roadmap/dencun/)**: Wprowadzono transakcje z blobami (EIP-4844) w celu obniżenia kosztów danych rollupów oraz ograniczono `SELFDESTRUCT` (EIP-6780), aby usunąć długotrwałe źródło złożoności.
 - **[Shapella (kwiecień 2023)](/staking/withdrawals/)**: Umożliwiono walidatorom wypłacanie stakowanego ETH (EIP-4895), usuwając wczesne ograniczenie stakingu w [dowodzie stawki (PoS)](/glossary/#pos).

@@ -85,7 +85,7 @@ Esta ainda é uma questão em aberto. Algumas contas não são usadas há anos. 
 
 <ExpandableCard title="Algumas contas estão mais expostas do que outras?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Sim, um pouco. Quando uma conta envia sua primeira transação, sua chave pública se torna visível onchain. Um futuro computador quântico precisaria dessa chave pública para atacar a conta. Contas que apenas receberam fundos e nunca tiveram uma assinatura publicada onchain (como uma permissão de token) mostram apenas seu endereço, o que oferece uma proteção extra. Todas as contas ainda devem mudar para os novos métodos assim que estiverem disponíveis.
+Sim, um pouco. Quando uma conta envia sua primeira transação, sua chave pública se torna visível onchain. Um futuro computador quântico precisaria dessa chave pública para atacar a conta. Contas que apenas receberam fundos e nunca tiveram uma assinatura publicada onchain (como uma permissão de token) mostram apenas seu endereço, o que oferece uma proteção extra. Essa proteção termina na primeira vez que a conta envia uma transação. Todas as contas ainda devem mudar para os novos métodos assim que estiverem disponíveis.
 
 </ExpandableCard>
 
