@@ -39,6 +39,14 @@ By baking in zero-knowledge technology into the protocol, privacy-focused [block
 
 **Zero-knowledge proofs are also being applied to anonymizing transactions on public blockchains**. An example is Tornado Cash, a decentralized, non-custodial service that allows users to conduct private transactions on Ethereum. Tornado Cash uses zero-knowledge proofs to obfuscate transaction details and guarantee financial privacy. Unfortunately, because these are "opt-in" privacy tools they are associated with illicit activity. To overcome this, privacy has to eventually become the default on public blockchains. Learn more about [privacy on Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**December 2026:** Tornado Cash's proofs rely on BN254, an elliptic curve that the Ethereum Foundation says [should now be treated as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Its users are advised to withdraw their funds calmly in the coming weeks. The same curve underlies many other zero-knowledge systems, including Semaphore and MACI, described below.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Identity protection {#identity-protection}
 
 Current identity management systems put personal information at risk. Zero-knowledge proofs can help individuals validate identity whilst protecting sensitive details.
