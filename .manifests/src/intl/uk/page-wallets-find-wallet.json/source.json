@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-12-11T23:02:21.826Z",
-  "rootHash": "8921fada8330",
+  "generatedAt": "2026-12-14T23:05:45.028Z",
+  "rootHash": "0985d063f7d7",
   "tree": {
-    "contentHash": "b0e81c09dcaf",
-    "anchorHash": "7d4f02c4ec1f",
+    "contentHash": "420aff30a569",
+    "anchorHash": "af0a08b5420a",
     "children": {
       "page-find-wallet-description": {
         "contentHash": "87fd5cc5aa8b",
@@ -529,6 +529,10 @@
         "contentHash": "685369520128",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-find-wallet-methodology-criterion-pricing": {
+        "contentHash": "01de0a2b9db8",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-find-wallet-methodology-criterion-contact": {
         "contentHash": "a59303094e3a",
         "anchorHash": "e3b0c44298fc"
@@ -939,6 +943,7 @@
       "page-find-wallet-methodology-criterion-track-record",
       "page-find-wallet-methodology-criterion-maintenance",
       "page-find-wallet-methodology-criterion-honest-info",
+      "page-find-wallet-methodology-criterion-pricing",
       "page-find-wallet-methodology-criterion-contact",
       "page-find-wallet-methodology-criterion-eip1559",
       "page-find-wallet-methodology-criterion-ux",
@@ -969,5 +974,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "5caa986d5ae7462b9e026934b3efed8025851df1"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

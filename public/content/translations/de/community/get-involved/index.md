@@ -102,7 +102,6 @@ Das Ethereum-Ökosystem hat es sich zur Aufgabe gemacht, öffentliche Güter und
 
 - [ethereum.org Jobs](/about/#open-jobs)
 - [Jobbörse der Ethereum Foundation](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Karriere bei ConsenSys](https://consensys.net/careers/)

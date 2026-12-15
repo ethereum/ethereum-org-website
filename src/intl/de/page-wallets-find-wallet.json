@@ -115,6 +115,7 @@
   "page-find-wallet-methodology-criterion-track-record": "Seit mindestens sechs Monaten live oder von einem Team mit nachgewiesener Erfolgsbilanz entwickelt.",
   "page-find-wallet-methodology-criterion-maintenance": "Aktiv gepflegt, mit verfügbarem Support für Nutzer.",
   "page-find-wallet-methodology-criterion-honest-info": "Bietet ehrliche, genaue Listungsinformationen. Produkte, die Details fälschen, werden entfernt.",
+  "page-find-wallet-methodology-criterion-pricing": "Gibt alle Gebühren, die Nutzer für die Nutzung der Wallet zahlen, klar an. Kostenpflichtige Wallets und Wallets mit Abonnement können gelistet werden.",
   "page-find-wallet-methodology-criterion-contact": "Hat einen benannten Ansprechpartner, damit wir Informationen bei Änderungen verifizieren können.",
   "page-find-wallet-methodology-criterion-eip1559": "Unterstützt den aktuellen Gebührenmarkt von Ethereum im Mainnet (EIP-1559, EIP-7702 oder ERC-4337), nicht nur Legacy-Gaspreis-Transaktionen.",
   "page-find-wallet-methodology-criterion-ux": "Bietet eine überprüfbare Benutzererfahrung. Wenn unser Team ein Produkt als schwer bedienbar einstuft, können wir vor der Listung Verbesserungen anfordern.",

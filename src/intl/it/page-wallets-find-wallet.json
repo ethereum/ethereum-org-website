@@ -115,6 +115,7 @@
   "page-find-wallet-methodology-criterion-track-record": "Essere attivo da almeno sei mesi o sviluppato da un team con una comprovata esperienza.",
   "page-find-wallet-methodology-criterion-maintenance": "Mantenuto attivamente, con supporto disponibile per gli utenti.",
   "page-find-wallet-methodology-criterion-honest-info": "Fornisce informazioni di inserimento oneste e accurate. I prodotti che falsificano i dettagli vengono rimossi.",
+  "page-find-wallet-methodology-criterion-pricing": "Dichiara chiaramente eventuali commissioni che gli utenti pagano per utilizzare il portafoglio. Possono essere elencati portafogli a pagamento e in abbonamento.",
   "page-find-wallet-methodology-criterion-contact": "Ha un punto di contatto designato in modo da poter verificare le informazioni quando cambiano.",
   "page-find-wallet-methodology-criterion-eip1559": "Supporta l'attuale mercato delle commissioni di Ethereum sulla Mainnet (EIP-1559, EIP-7702 o ERC-4337), non solo le transazioni legacy con prezzo del gas.",
   "page-find-wallet-methodology-criterion-ux": "Offre un'esperienza utente verificabile. Se il nostro team ritiene che un prodotto sia difficile da usare, potremmo richiedere miglioramenti prima di elencarlo.",

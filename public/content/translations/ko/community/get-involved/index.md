@@ -102,7 +102,6 @@ ETH를 스테이킹하면 보상을 받는 동시에 이더리움 네트워크�
 
 - [ethereum.org 채용 정보](/about/#open-jobs)
 - [이더리움 재단 채용 게시판](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [컨센시스(ConsenSys) 채용 정보](https://consensys.net/careers/)

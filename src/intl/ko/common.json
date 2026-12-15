@@ -93,6 +93,7 @@
   "docsearch-ask-answer": "Ethereum.org 답변",
   "docsearch-ask-beta": "베타",
   "docsearch-ask-dismiss": "닫기",
+  "docsearch-ask-buy-route": "ethereum.org는 결제 앱이나 거래소를 검토하거나 추천하지 않습니다.",
   "docsearch-ask-busy": "한 번에 너무 많은 질문이 접수되었습니다. 약 {seconds}초 후에 다시 시도해 주세요.",
   "docsearch-ask-disclaimer": "ethereum.org 페이지를 기반으로 생성되었습니다. 이 기능은 현재 베타 버전입니다. 실행하기 전에 출처를 확인하세요.",
   "docsearch-ask-error": "답변을 생성할 수 없습니다. 대신 검색 결과를 확인해 보세요.",

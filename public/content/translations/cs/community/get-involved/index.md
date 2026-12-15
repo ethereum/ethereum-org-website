@@ -102,7 +102,6 @@ Ekosystém Etherea má za cíl financovat veřejné statky a projekty s velkým 
 
 - [Práce na ethereum.org](/about/#open-jobs)
 - [Pracovní nabídky Nadace Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Kariéra v ConsenSys](https://consensys.net/careers/)
