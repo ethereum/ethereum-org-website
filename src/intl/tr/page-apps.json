@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Güvenlik uyarısını okuyun",
   "page-apps-security-read-railgun": "RAILGUN'ın yanıtını okuyun",
   "page-apps-security-read-privacy-pools": "Privacy Pools ekibinin yanıtını okuyun",
-  "page-apps-security-tornado-cash": "Tornado Cash'te yatırılmış fonlarınız varsa, bunları önümüzdeki haftalarda çekmeyi planlayın. Acele etmenize gerek yok. Yatırma notunuzu asla paylaşmayın. Sahte çekim veya kurtarma hizmetlerine karşı dikkatli olun.",
+  "page-apps-security-tornado-cash": "Tornado Cash'te yatırılmış fonlarınız varsa, önümüzdeki haftalarda bunları çekmeyi planlayın. Acele etmenize gerek yok: çekim işlemi her yatırma için tek bir işlemdir. Kontrol ettiğiniz bir Cüzdana çekim yapın ve daha iyi bir gizlilik için her çekim işleminde yeni bir Adres kullanın. Yatırma notunuzu asla paylaşmayın. Sahte çekim veya kurtarma hizmetlerine karşı dikkatli olun.",
   "page-apps-security-railgun": "RAILGUN, güvensiz olarak kabul edilmesi gereken bir kriptografik eğri olan BN254'ü kullanır. RAILGUN kullanıyorsanız, projenin sağladığı yönergeleri izleyin.",
   "page-apps-security-privacy-pools": "0xbow tarafından geliştirilen Privacy Pools, güvensiz olarak kabul edilmesi gereken bir kriptografik eğri olan BN254'ü kullanır. Kullandığınız sürüm için Privacy Pools ekibinin yönergelerini izleyin.",
+  "page-apps-security-zk-proofs": "Bu uygulamanın sıfır bilgi ispatları, güvensiz olarak kabul edilmesi gereken bir kriptografik eğri olan BN254'e dayanır. Projenin sağladığı yönergeleri izleyin. Bu uyarı sıradan Cüzdan bakiyeleri için geçerli değildir.",
   "page-apps-security-kohaku": "Bazı Kohaku entegrasyonları, BN254'e dayanan RAILGUN veya Privacy Pools'u kullanır. Her iki projeden biri tarafından desteklenen gizli bir transfer özelliği kullanıyorsanız, o projenin yönergelerini izleyin. Bu uyarı sıradan Cüzdan bakiyeleri için geçerli değildir.",
   "page-apps-detail-meta-title": "Ethereum Uygulamaları - {name}"
 }

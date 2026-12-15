@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-developers-tools-descriptions.json",
-  "generatedAt": "2026-12-01T04:23:08.478Z",
-  "rootHash": "0e091cd808d5",
+  "generatedAt": "2026-12-15T23:02:47.480Z",
+  "rootHash": "2321bdbc8c67",
   "tree": {
-    "contentHash": "769e5b43860d",
-    "anchorHash": "ce2ac1da432b",
+    "contentHash": "3809f56e3719",
+    "anchorHash": "2db5f3de4574",
     "children": {
       "tool-0x-description": {
         "contentHash": "252d71004992",
@@ -187,6 +187,10 @@
         "contentHash": "b0eb9a1effb3",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-bitpont-developer-api-mcp-description": {
+        "contentHash": "8a2c799e0a9e",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-bitquery-description": {
         "contentHash": "63da17f56e95",
         "anchorHash": "e3b0c44298fc"
@@ -227,6 +231,10 @@
         "contentHash": "3d15e6428df9",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-blockvectra-description": {
+        "contentHash": "5b5b85c7ff9c",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-bloxroute-description": {
         "contentHash": "afad6735cfcf",
         "anchorHash": "e3b0c44298fc"
@@ -257,6 +265,10 @@
       },
       "tool-c-kzg-4844-description": {
         "contentHash": "7927adebfba1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-cambrian-description": {
+        "contentHash": "afbb739f9311",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-cannon-description": {
@@ -293,6 +305,10 @@
       },
       "tool-chainstack-description": {
         "contentHash": "6ab0a360cef3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-chainwall-cli-description": {
+        "contentHash": "cfc4398d6410",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-checkpoint-snapshot-labs-description": {
@@ -357,10 +373,6 @@
       },
       "tool-contender-flashbots-description": {
         "contentHash": "106144751392",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "tool-covalent-goldrush-description": {
-        "contentHash": "1019551cac70",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-create2deployer-description": {
@@ -437,6 +449,10 @@
       },
       "tool-dynamic-description": {
         "contentHash": "1c04e743999e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-eagle-virtual-usdt-usdc-blacklist-tracker-description": {
+        "contentHash": "99c0474b5224",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-echidna-description": {
@@ -571,6 +587,10 @@
         "contentHash": "3fbdef34bcbe",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-etherscan-mcp-description": {
+        "contentHash": "d29a02c1060a",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-ethersjs-description": {
         "contentHash": "c4cfebeebf41",
         "anchorHash": "e3b0c44298fc"
@@ -624,7 +644,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "tool-evmole-description": {
-        "contentHash": "efc70d84e59e",
+        "contentHash": "b443c08ff2d9",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-executooor-description": {
@@ -647,8 +667,16 @@
         "contentHash": "a0010b4d07a5",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-forge-test-mcp-description": {
+        "contentHash": "0fcd4a00e5a5",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-forky-description": {
         "contentHash": "e241a914b54c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-foundry-anvil-testcontainers-description": {
+        "contentHash": "5557c037f0d6",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-foundry-description": {
@@ -689,6 +717,14 @@
       },
       "tool-goevmlab-description": {
         "contentHash": "5b8d5e069f24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-goldrush-description": {
+        "contentHash": "1bde67767201",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-goldrush-mcp-server-description": {
+        "contentHash": "dafa5cac58e6",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-goldsky-description": {
@@ -1039,6 +1075,14 @@
         "contentHash": "93b21f553c28",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-nuthatch-description": {
+        "contentHash": "dea89d801744",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-oksolc-description": {
+        "contentHash": "4b9e9574b560",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-okx-js-wallet-sdk-description": {
         "contentHash": "9b423295c865",
         "anchorHash": "e3b0c44298fc"
@@ -1375,6 +1419,10 @@
         "contentHash": "1958425c9046",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-serialized-description": {
+        "contentHash": "17e722636f50",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-shovel-description": {
         "contentHash": "8652fdf6d525",
         "anchorHash": "e3b0c44298fc"
@@ -1459,6 +1507,14 @@
         "contentHash": "f6c693879ba3",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-solhint-mcp-description": {
+        "contentHash": "203edd421b71",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-solidity-ai-kit-description": {
+        "contentHash": "25551a1c19f4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-solidity-by-example-description": {
         "contentHash": "72d6a11fc1ec",
         "anchorHash": "e3b0c44298fc"
@@ -1481,6 +1537,10 @@
       },
       "tool-solidity-testing-handbook-description": {
         "contentHash": "ec8189a0471e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-solidrpc-description": {
+        "contentHash": "c0c439cec134",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-solidstate-solidity-description": {
@@ -1511,12 +1571,24 @@
         "contentHash": "bc04a6a854be",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-spectra-ai-description": {
+        "contentHash": "bf7d3daba28d",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-speedrunethereum-description": {
         "contentHash": "0e4455aeac4a",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-splits-cli-and-mcp-server-description": {
+        "contentHash": "9090f285d274",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-splits-sdk-description": {
         "contentHash": "325c525e7051",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-splits-smart-accounts-description": {
+        "contentHash": "340ff6c6e32a",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-staking-deposit-cli-description": {
@@ -1560,7 +1632,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "tool-tatum-description": {
-        "contentHash": "9c58c6e515ad",
+        "contentHash": "22f898a94d3d",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-teku-description": {
@@ -1854,6 +1926,7 @@
       "tool-beaconchain-description",
       "tool-besu-description",
       "tool-biconomy-sdk-nexus-description",
+      "tool-bitpont-developer-api-mcp-description",
       "tool-bitquery-description",
       "tool-bitrefill-skill-description",
       "tool-blobscan-description",
@@ -1864,6 +1937,7 @@
       "tool-blockscout-mcp-server-description",
       "tool-blockscout-open-source-block-explorer-description",
       "tool-blocksmithjs-description",
+      "tool-blockvectra-description",
       "tool-bloxroute-description",
       "tool-blst-description",
       "tool-brownie-description",
@@ -1872,6 +1946,7 @@
       "tool-building-secure-contracts-description",
       "tool-bulloak-description",
       "tool-c-kzg-4844-description",
+      "tool-cambrian-description",
       "tool-cannon-description",
       "tool-certora-autoprover-description",
       "tool-certora-prover-description",
@@ -1881,6 +1956,7 @@
       "tool-chainlist-description",
       "tool-chainnodes-description",
       "tool-chainstack-description",
+      "tool-chainwall-cli-description",
       "tool-checkpoint-snapshot-labs-description",
       "tool-checkpointz-description",
       "tool-chimera-description",
@@ -1897,7 +1973,6 @@
       "tool-commit-boost-description",
       "tool-connectkit-description",
       "tool-contender-flashbots-description",
-      "tool-covalent-goldrush-description",
       "tool-create2deployer-description",
       "tool-createx-description",
       "tool-crossmint-description",
@@ -1917,6 +1992,7 @@
       "tool-drpc-description",
       "tool-dune-description",
       "tool-dynamic-description",
+      "tool-eagle-virtual-usdt-usdc-blacklist-tracker-description",
       "tool-echidna-description",
       "tool-eciesjs-description",
       "tool-edb-the-ethereum-project-debugger-description",
@@ -1950,6 +2026,7 @@
       "tool-ethernal-description",
       "tool-ethers-kt-description",
       "tool-etherscan-description",
+      "tool-etherscan-mcp-description",
       "tool-ethersjs-description",
       "tool-ethkit-sequence-description",
       "tool-ethlimo-description",
@@ -1969,7 +2046,9 @@
       "tool-fireblocks-sdk-description",
       "tool-firehose-firehose-ethereum-description",
       "tool-flashbots-protect-description",
+      "tool-forge-test-mcp-description",
       "tool-forky-description",
+      "tool-foundry-anvil-testcontainers-description",
       "tool-foundry-description",
       "tool-foundry-mcp-server-description",
       "tool-foundry-toolchain-github-action-description",
@@ -1980,6 +2059,8 @@
       "tool-go-ethereum-ethclientaccountsabigen-description",
       "tool-go-libp2p-description",
       "tool-goevmlab-description",
+      "tool-goldrush-description",
+      "tool-goldrush-mcp-server-description",
       "tool-goldsky-description",
       "tool-grandine-description",
       "tool-growthepie-ethereum-analytics-description",
@@ -2067,6 +2148,8 @@
       "tool-nodecore-description",
       "tool-nomicfoundationslang-description",
       "tool-nownodes-description",
+      "tool-nuthatch-description",
+      "tool-oksolc-description",
       "tool-okx-js-wallet-sdk-description",
       "tool-onfinality-description",
       "tool-op-rbuilder-description",
@@ -2151,6 +2234,7 @@
       "tool-semgrep-smart-contracts-rules-description",
       "tool-sentio-description",
       "tool-sequence-0xsequence-description",
+      "tool-serialized-description",
       "tool-shovel-description",
       "tool-simbolik-solidity-debugger-description",
       "tool-simple-optimism-node-description",
@@ -2172,12 +2256,15 @@
       "tool-solarity-description",
       "tool-solc-select-description",
       "tool-solhint-description",
+      "tool-solhint-mcp-description",
+      "tool-solidity-ai-kit-description",
       "tool-solidity-by-example-description",
       "tool-solidity-bytes-arrays-utils-library-description",
       "tool-solidity-coverage-description",
       "tool-solidity-description",
       "tool-solidity-docgen-description",
       "tool-solidity-testing-handbook-description",
+      "tool-solidrpc-description",
       "tool-solidstate-solidity-description",
       "tool-solx-description",
       "tool-sonobe-description",
@@ -2185,8 +2272,11 @@
       "tool-sp1-succinct-description",
       "tool-space-and-time-description",
       "tool-spamoor-description",
+      "tool-spectra-ai-description",
       "tool-speedrunethereum-description",
+      "tool-splits-cli-and-mcp-server-description",
       "tool-splits-sdk-description",
+      "tool-splits-smart-accounts-description",
       "tool-staking-deposit-cli-description",
       "tool-stereum-description",
       "tool-stripe-crypto-onramp-description",
@@ -2261,5 +2351,5 @@
       "tool-zktls-tlsnotary-description"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "e45d895f1ac398c665474d00a92eb74c84151302"
 }

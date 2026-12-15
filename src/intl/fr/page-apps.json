@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Lire l'avis de sécurité",
   "page-apps-security-read-railgun": "Lire la réponse de RAILGUN",
   "page-apps-security-read-privacy-pools": "Lire la réponse de l'équipe de Privacy Pools",
-  "page-apps-security-tornado-cash": "Si vous avez des fonds déposés dans Tornado Cash, prévoyez de les retirer dans les semaines à venir. Il n'y a pas d'urgence. Ne partagez jamais votre note de dépôt. Méfiez-vous des faux services de retrait ou de récupération.",
+  "page-apps-security-tornado-cash": "Si vous avez des fonds déposés sur Tornado Cash, prévoyez de les retirer dans les semaines à venir. Il n'y a pas d'urgence : le retrait correspond à une transaction par dépôt. Effectuez le retrait vers un portefeuille que vous contrôlez et, pour une meilleure confidentialité, utilisez une nouvelle adresse pour chaque retrait. Ne partagez jamais votre note de dépôt. Méfiez-vous des faux services de retrait ou de récupération.",
   "page-apps-security-railgun": "RAILGUN utilise BN254, une courbe cryptographique qui doit être considérée comme non sécurisée. Si vous utilisez RAILGUN, suivez les directives fournies par le projet.",
   "page-apps-security-privacy-pools": "Privacy Pools par 0xbow utilise BN254, une courbe cryptographique qui doit être considérée comme non sécurisée. Suivez les directives de l'équipe de Privacy Pools pour la version que vous utilisez.",
+  "page-apps-security-zk-proofs": "Les preuves à divulgation nulle de connaissance de cette application s'appuient sur BN254, une courbe cryptographique qui doit être considérée comme non sécurisée. Suivez les directives fournies par le projet. Cet avertissement ne s'applique pas aux soldes de portefeuille ordinaires.",
   "page-apps-security-kohaku": "Certaines intégrations de Kohaku utilisent RAILGUN ou Privacy Pools, qui s'appuient sur BN254. Si vous utilisez une fonctionnalité de transfert privé propulsée par l'un de ces projets, suivez les directives de ce projet. Cet avertissement ne s'applique pas aux soldes de portefeuille ordinaires.",
   "page-apps-detail-meta-title": "Applications Ethereum - {name}"
 }

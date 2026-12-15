@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Baca imbauan keamanan",
   "page-apps-security-read-railgun": "Baca tanggapan RAILGUN",
   "page-apps-security-read-privacy-pools": "Baca tanggapan tim Privacy Pools",
-  "page-apps-security-tornado-cash": "Jika Anda memiliki dana yang disetorkan di Tornado Cash, rencanakan untuk menariknya dalam beberapa minggu mendatang. Tidak perlu terburu-buru. Jangan pernah membagikan catatan setoran Anda. Waspadai layanan penarikan atau pemulihan palsu.",
+  "page-apps-security-tornado-cash": "Jika Anda memiliki dana yang disetorkan di Tornado Cash, rencanakan untuk menariknya dalam beberapa minggu mendatang. Tidak perlu terburu-buru: penarikan adalah satu transaksi per setoran. Tarik ke dompet yang Anda kendalikan, dan untuk privasi yang lebih baik, gunakan alamat baru untuk setiap penarikan. Jangan pernah membagikan catatan setoran Anda. Waspadai layanan penarikan atau pemulihan palsu.",
   "page-apps-security-railgun": "RAILGUN menggunakan BN254, sebuah kurva kriptografi yang harus dianggap tidak aman. Jika Anda menggunakan RAILGUN, ikuti panduan apa pun yang diberikan oleh proyek tersebut.",
   "page-apps-security-privacy-pools": "Privacy Pools oleh 0xbow menggunakan BN254, sebuah kurva kriptografi yang harus dianggap tidak aman. Ikuti panduan tim Privacy Pools untuk versi yang Anda gunakan.",
+  "page-apps-security-zk-proofs": "Bukti tanpa pengetahuan aplikasi ini bergantung pada BN254, sebuah kurva kriptografi yang harus dianggap tidak aman. Ikuti panduan apa pun yang diberikan oleh proyek tersebut. Peringatan ini tidak berlaku untuk saldo dompet biasa.",
   "page-apps-security-kohaku": "Beberapa integrasi Kohaku menggunakan RAILGUN atau Privacy Pools, yang bergantung pada BN254. Jika Anda menggunakan fitur transfer privat yang didukung oleh salah satu proyek tersebut, ikuti panduan proyek tersebut. Peringatan ini tidak berlaku untuk saldo dompet biasa.",
   "page-apps-detail-meta-title": "Aplikasi Ethereum - {name}"
 }
