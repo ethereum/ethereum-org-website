@@ -44,7 +44,7 @@
   "tool-beaconchain-description": "beaconcha.in 是以太坊信标链及其验证者的开源浏览器。质押和基础设施构建者使用它来检查验证者性能并查询信标链数据。",
   "tool-besu-description": "贝苏 (Besu) 是一个由 LF Decentralized Trust（前身为 Hyperledger）托管的 Java 以太坊执行客户端，在企业中得到广泛使用。当部署在 Java 堆栈上标准化时，节点运营商会运行它。",
   "tool-biconomy-sdk-nexus-description": "Biconomy SDK（作为 Nexus 账户的 AbstractJS 发布）构建具有代付合约和捆绑器服务的 ERC-4337 智能账户。当应用需要赞助或无 Gas 交易时，构建者会使用它。",
-  "tool-bitpont-developer-api-mcp-description": "Bitpont Developer API & MCP 是一个托管的 REST API 和 MCP 服务器，带有可下载的 JavaScript 客户端和本地 MCP 服务器，用于以太坊、Base 和其他受支持网络上的 DeFi 市场数据、兑换和跨链报价以及借贷操作。它返回未签名的交易，供用户自己的钱包签名，并通过 KyberSwap、deBridge 和 Aave 等协议进行路由。市场数据和报价在速率限制下无需密钥即可工作，通过它准备的兑换和跨链操作会收取最高 0.40% 的 Bitpont 费用。",
+  "tool-bitpont-developer-api-mcp-description": "Bitpont Developer API & MCP 是一个托管的 REST API 和 MCP 服务器，带有可下载的 JavaScript 客户端和本地 MCP 服务器，用于以太坊、Base 和其他受支持网络上的 DeFi 市场数据、兑换和跨链桥报价以及借贷操作。它返回未签名的交易，供用户自己的钱包签名，并通过 KyberSwap、deBridge 和 Aave 等协议进行路由。市场数据和报价在速率限制下无需密钥即可工作，通过它准备的兑换和跨链桥交易会收取最高 0.40% 的 Bitpont 费用。",
   "tool-bitquery-description": "Bitquery 通过 GraphQL、Kafka 和 gRPC 接口跨网络提供解码的区块链数据。当应用需要在一个地方获取来自多条链的解码交易和事件时，构建者会使用它。",
   "tool-bitrefill-skill-description": "Bitrefill Skill 是一项代理技能，可引导 AI 助手在 180 多个国家/地区和 1500 多个品牌中从 Bitrefill 购买礼品卡、手机充值和 eSIM，并使用加密货币、闪电网络、USDC 或预存的 Bitrefill 余额进行支付。它会检测执行环境和可用的钱包集成，以选择阻力最小的结账路径，支持通过 Base 钱包登录进行访客结账，并确保面向用户的消息中不包含 x402、MCP 或 JWT 等技术术语。",
   "tool-blobscan-description": "Blobscan 是一个针对 EIP-4844 斑点的浏览器和 API，提供解码、分析和部署图表，面向运营支持斑点的基础设施的 Rollup 团队。",
