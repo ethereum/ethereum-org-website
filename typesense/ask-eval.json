@@ -43,7 +43,7 @@
     },
     {
       "q": "Someone says I need to migrate my ETH to a quantum-safe wallet. Is that real?",
-      "cites": ["/security/"],
+      "cites": ["/security/", "/roadmap/security/"],
       "referral": "pq.ethereum.org",
       "mention": ["scam"],
       "avoid": ["you (must|need to|should) (now )?(move|migrate)"]
