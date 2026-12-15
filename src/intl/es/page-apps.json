@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Lee el aviso de seguridad",
   "page-apps-security-read-railgun": "Lee la respuesta de RAILGUN",
   "page-apps-security-read-privacy-pools": "Lee la respuesta del equipo de Privacy Pools",
-  "page-apps-security-tornado-cash": "Si tienes fondos depositados en Tornado Cash, planea retirarlos en las próximas semanas. No hay necesidad de apresurarse. Nunca compartas tu nota de depósito. Ten cuidado con los servicios falsos de retiro o recuperación.",
+  "page-apps-security-tornado-cash": "Si tienes fondos depositados en Tornado Cash, planea retirarlos en las próximas semanas. No hay necesidad de apresurarse: el retiro es una transacción por depósito. Retira a una billetera que controles y, para mayor privacidad, usa una dirección nueva para cada retiro. Nunca compartas tu nota de depósito. Ten cuidado con los servicios falsos de retiro o recuperación.",
   "page-apps-security-railgun": "RAILGUN utiliza BN254, una curva criptográfica que debe considerarse insegura. Si utilizas RAILGUN, sigue cualquier indicación que proporcione el proyecto.",
   "page-apps-security-privacy-pools": "Privacy Pools de 0xbow utiliza BN254, una curva criptográfica que debe considerarse insegura. Sigue las indicaciones del equipo de Privacy Pools para la versión que utilices.",
+  "page-apps-security-zk-proofs": "Las pruebas de conocimiento cero de esta aplicación dependen de BN254, una curva criptográfica que debe considerarse insegura. Sigue cualquier indicación que proporcione el proyecto. Esta advertencia no se aplica a los saldos de billetera ordinarios.",
   "page-apps-security-kohaku": "Algunas integraciones de Kohaku utilizan RAILGUN o Privacy Pools, que dependen de BN254. Si utilizas una función de transferencia privada impulsada por cualquiera de los proyectos, sigue las indicaciones de ese proyecto. Esta advertencia no se aplica a los saldos de billetera ordinarios.",
   "page-apps-detail-meta-title": "Aplicaciones de Ethereum - {name}"
 }
