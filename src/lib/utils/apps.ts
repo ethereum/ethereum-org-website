@@ -32,6 +32,11 @@ const BN254_LINKS = {
   },
 } satisfies Record<string, AppSecurityLink>
 
+const BN254_PROOFS_NOTICE: AppSecurityNotice = {
+  textKey: "page-apps-security-zk-proofs",
+  links: [BN254_LINKS.advisory],
+}
+
 const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
   railgun: {
     textKey: "page-apps-security-railgun",
@@ -49,6 +54,15 @@ const appSecurityNotices: Record<string, AppSecurityNotice | undefined> = {
     textKey: "page-apps-security-kohaku",
     links: [BN254_LINKS.railgun, BN254_LINKS.privacyPools],
   },
+  // Apps whose zero-knowledge proofs rely on BN254
+  semaphore: BN254_PROOFS_NOTICE,
+  self: BN254_PROOFS_NOTICE,
+  rarimo: BN254_PROOFS_NOTICE,
+  "freedom-tool": BN254_PROOFS_NOTICE,
+  zkpassport: BN254_PROOFS_NOTICE,
+  "the-interfold": BN254_PROOFS_NOTICE,
+  zkpdf: BN254_PROOFS_NOTICE,
+  zupass: BN254_PROOFS_NOTICE,
   "tornado-cash": {
     textKey: "page-apps-security-tornado-cash",
     links: [BN254_LINKS.advisory],
