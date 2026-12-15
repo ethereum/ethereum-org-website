@@ -44,12 +44,17 @@ const ask = async (q: string, retries = 2): Promise<Outcome> => {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ q, locale: "en" }),
   })
-  if ((response.status === 429 || response.status === 503) && retries > 0) {
+  const empty = { answer: "", sources: [], referral: null }
+  if (response.status === 429 || response.status === 503) {
+    // A 503 without `retryAfter` is the route not configured: waiting won't fix it.
     const body = await response.json().catch(() => ({}))
-    await new Promise((r) => setTimeout(r, (body.retryAfter ?? 20) * 1000))
+    const wait = body.retryAfter ?? (response.status === 429 ? 20 : undefined)
+    if (wait === undefined || retries === 0) {
+      return { ...empty, error: `HTTP ${response.status}` }
+    }
+    await new Promise((r) => setTimeout(r, wait * 1000))
     return ask(q, retries - 1)
   }
-  const empty = { answer: "", sources: [], referral: null }
   if (!response.ok) return { ...empty, error: `HTTP ${response.status}` }
 
   const outcome: Outcome = { ...empty }

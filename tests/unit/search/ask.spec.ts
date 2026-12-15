@@ -187,11 +187,20 @@ test.describe("matchReferral", () => {
     expect(matchReferral("What is bunker mode?")?.trigger).toBe("bunker mode")
   })
 
-  test("a see-also topic beats a longer handoff trigger", () => {
+  test("a see-also topic beats a broad handoff", () => {
     // A handoff would refuse to answer a question about the plan itself.
     expect(
       matchReferral("what is the ethereum foundation's quantum plan")?.mode
     ).toBe("see-also")
+  })
+
+  test("a specific handoff still beats a see-also topic", () => {
+    expect(
+      matchReferral(
+        "How do I apply for an ESP grant for post-quantum research?"
+      )?.name
+    ).toBe("Ecosystem Support Program")
+    expect(matchReferral("devcon talks on quantum")?.name).toBe("Devcon")
   })
 })
 
