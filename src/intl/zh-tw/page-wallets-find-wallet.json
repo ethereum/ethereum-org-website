@@ -115,6 +115,7 @@
   "page-find-wallet-methodology-criterion-track-record": "已上線至少六個月，或由具有良好記錄的團隊所開發。",
   "page-find-wallet-methodology-criterion-maintenance": "積極維護，並為使用者提供支援。",
   "page-find-wallet-methodology-criterion-honest-info": "提供誠實、準確的上架資訊。偽造詳細資訊的產品將被移除。",
+  "page-find-wallet-methodology-criterion-pricing": "清楚說明使用者使用錢包需支付的任何費用。付費和訂閱制錢包亦可上架。",
   "page-find-wallet-methodology-criterion-contact": "具有指定的聯絡窗口，以便我們在資訊變更時進行驗證。",
   "page-find-wallet-methodology-criterion-eip1559": "支援以太坊主網目前的費用市場（EIP-1559、EIP-7702 或 ERC-4337），而不僅僅是傳統的 Gas 價格交易。",
   "page-find-wallet-methodology-criterion-ux": "提供可審查的使用者體驗。如果我們的團隊發現產品難以使用，我們可能會在列出之前要求改進。",

@@ -4,6 +4,7 @@
 import { type Source } from "@/lib/utils/ask"
 import { sanitizeHitTitle } from "@/lib/utils/sanitizeHitTitle"
 
+import { ASK_BUY_TERMS, ASK_BUY_WHOLE_QUERY_TERMS } from "@/data/ask-buy-terms"
 import { type Referral, SEARCH_REFERRALS } from "@/data/search-referrals"
 
 export const SYSTEM_PROMPT = `You are the ethereum.org search assistant. Answer using ONLY the numbered excerpts provided.
@@ -141,31 +142,77 @@ export const withLeads = (
       : excerpt
   })
 
+/** Lowercased words separated by single spaces, so triggers match whole words only. */
+const normaliseQuery = (query: string) =>
+  fold(query)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+
+/** Specific handoffs first, then a see-also topic, then a handoff named only broadly. */
+const tier = (referral: Referral) =>
+  referral.mode === "see-also" ? 1 : referral.broad ? 0 : 2
+
 /**
- * The sibling site that owns the question, by word-bounded trigger; longest wins. A
- * see-also match beats any handoff: "the ethereum foundation's quantum plan" is about
- * the plan, and a handoff would refuse to answer it.
+ * The sibling site that owns the question, by word-bounded trigger: highest tier, then
+ * longest trigger. "The ethereum foundation's quantum plan" is about the plan, but "an
+ * ESP grant for quantum research" is still the grant program's.
  */
 export const matchReferral = (
   query: string,
   referrals: Referral[] = SEARCH_REFERRALS
 ): (Referral & { trigger: string }) | undefined => {
-  const haystack = ` ${fold(query)
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim()} `
+  const haystack = ` ${normaliseQuery(query)} `
   let best: (Referral & { trigger: string }) | undefined
-  let bestScore = 0
   for (const referral of referrals) {
     for (const trigger of referral.triggers) {
       if (!haystack.includes(` ${trigger} `)) continue
-      const score = trigger.length + (referral.mode === "see-also" ? 1000 : 0)
-      if (score > bestScore) {
+      if (
+        !best ||
+        tier(referral) > tier(best) ||
+        (tier(referral) === tier(best) && trigger.length > best.trigger.length)
+      ) {
         best = { ...referral, trigger }
-        bestScore = score
       }
     }
   }
   return best
+}
+
+/**
+ * Whether a query that grounded nothing names a local payment app or exchange, so the
+ * reader is better served by the get-ETH country picker than by the "English only"
+ * notice. Generic words count only as the whole query.
+ */
+export const matchBuyQuery = (
+  query: string,
+  terms: string[] = ASK_BUY_TERMS,
+  wholeQueryTerms: string[] = ASK_BUY_WHOLE_QUERY_TERMS
+): boolean => {
+  const words = normaliseQuery(query)
+  if (!words) return false
+  if (wholeQueryTerms.includes(words)) return true
+  const haystack = ` ${words} `
+  return terms.some((term) => haystack.includes(` ${term} `))
+}
+
+/** Words a person adds around a bare name, as in "how to buy ETH with M-Pesa". */
+const BUY_FILLER = ["buy", "eth", "ether", "use", "using", "send", "pay", "via"]
+
+/**
+ * Whether the query is only a payment app or exchange name, with optional buy words
+ * around it. Search answers these with a loosely related page, so they are routed before
+ * retrieval. "coinbase wallet" and "bridge from binance" stay with search.
+ */
+export const isBareBuyName = (
+  query: string,
+  terms: string[] = ASK_BUY_TERMS,
+  wholeQueryTerms: string[] = ASK_BUY_WHOLE_QUERY_TERMS
+): boolean => {
+  const name = keywordQuery(query)
+    .split(" ")
+    .filter((word) => word && !BUY_FILLER.includes(word))
+    .join(" ")
+  return !!name && (terms.includes(name) || wholeQueryTerms.includes(name))
 }
 
 export const buildMessages = (

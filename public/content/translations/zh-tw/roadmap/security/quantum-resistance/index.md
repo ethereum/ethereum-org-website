@@ -85,7 +85,7 @@ template: roadmap
 
 <ExpandableCard title="某些帳戶是否比其他帳戶面臨更大的風險？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-是的，稍微大一點。當帳戶發送第一筆交易時，其公鑰就會在鏈上可見。未來的量子電腦將需要該公鑰來攻擊該帳戶。只接收過資金，且從未在鏈上發佈過簽章（例如代幣許可）的帳戶，只會顯示其地址，這提供了一些額外的保護。一旦新方法可用，所有帳戶仍應切換到新方法。
+是的，稍微大一點。當帳戶發送第一筆交易時，其公鑰就會在鏈上可見。未來的量子電腦將需要該公鑰來攻擊該帳戶。只接收過資金，且從未在鏈上發佈過簽章（例如代幣許可）的帳戶，只會顯示其地址，這提供了一些額外的保護。這種保護在帳戶首次發送交易時結束。一旦新方法可用，所有帳戶仍應切換到新方法。
 
 </ExpandableCard>
 

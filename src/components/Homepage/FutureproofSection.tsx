@@ -216,7 +216,7 @@ const FutureproofSection = async ({
       eventName: "security",
     },
     {
-      href: "/roadmap/security/quantum-resistance/",
+      href: `${PQ_SITE_URL}/plan/`,
       label: tCommon("quantum-resistance"),
       eventName: "quantum_resistance",
     },

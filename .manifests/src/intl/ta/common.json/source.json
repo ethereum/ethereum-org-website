@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-11T10:16:24.484Z",
-  "rootHash": "438e9d336d6f",
+  "generatedAt": "2026-12-14T23:05:57.326Z",
+  "rootHash": "95f1adaa3d0c",
   "tree": {
-    "contentHash": "e05f63a5b530",
-    "anchorHash": "fcc9249effd3",
+    "contentHash": "74ce527e9c38",
+    "anchorHash": "6c5f6e7c7e37",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -400,6 +400,10 @@
       },
       "docsearch-ask-dismiss": {
         "contentHash": "48845bff334a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-buy-route": {
+        "contentHash": "cc5d89014d45",
         "anchorHash": "e3b0c44298fc"
       },
       "docsearch-ask-busy": {
@@ -2397,6 +2401,7 @@
       "docsearch-ask-answer",
       "docsearch-ask-beta",
       "docsearch-ask-dismiss",
+      "docsearch-ask-buy-route",
       "docsearch-ask-busy",
       "docsearch-ask-disclaimer",
       "docsearch-ask-error",
@@ -2844,5 +2849,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

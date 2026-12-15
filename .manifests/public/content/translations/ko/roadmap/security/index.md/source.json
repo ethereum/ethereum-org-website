@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/index.md",
-  "generatedAt": "2026-12-13T15:02:26.269Z",
-  "rootHash": "84a5c575712e",
+  "generatedAt": "2026-12-14T15:03:24.632Z",
+  "rootHash": "8d77317911c6",
   "tree": {
-    "contentHash": "c8c0903351b1",
+    "contentHash": "aa6a0008e674",
     "anchorHash": "4bb180e798bf",
     "children": {
       "frontmatter:title": {
@@ -459,7 +459,7 @@
         ]
       },
       "simpler-and-more-efficient-protocol": {
-        "contentHash": "04b8cdf2926d",
+        "contentHash": "a54d4382b578",
         "anchorHash": "61ba7c8312af",
         "labelHash": "c8decbc6e565",
         "children": {
@@ -476,7 +476,7 @@
             "anchorHash": "d9d83a207b8e"
           },
           "prose:10": {
-            "contentHash": "9dcf4e2f1441",
+            "contentHash": "b949a66b8fcb",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
@@ -698,5 +698,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
+  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
 }

@@ -25,7 +25,7 @@
   "wallet-zerion-wallet-description": "Zerion is a self-custodial wallet that shows tokens, NFTs, staked assets and DeFi positions in one place.",
   "wallet-enkrypt-description": "Enkrypt is a self-custodial, open-source browser extension wallet from the team behind MyEtherWallet. It supports Ethereum and layer 2 networks natively, as well as Polkadot, Bitcoin and other chains.",
   "wallet-gridplus-lattice1-description": "The Lattice1 is a hardware wallet with a secure enclave, a touchscreen and human-readable contract data, so you can check what you are signing. Pair it with MetaMask and other wallets.",
-  "wallet-bitget-wallet-description": "Bitget Wallet is a multi-chain wallet with swaps, staking, a dapp browser and an NFT marketplace. It supports seed-phrase, MPC keyless and smart account wallets.",
+  "wallet-bitget-wallet-description": "Bitget Wallet is a self-custodial wallet with swaps, payments, and a dapp browser. It supports seed phrases, social login, and hardware wallet connections.",
   "wallet-onekey-description": "OneKey makes an open-source wallet app and hardware wallets.",
   "wallet-taho-description": "Taho is a community-owned, open-source wallet governed by a DAO, for connecting to decentralized applications.",
   "wallet-phantom-description": "Phantom is a self-custodial multi-chain wallet for iOS, Android and browser extensions that supports Ethereum and Base alongside other chains.",

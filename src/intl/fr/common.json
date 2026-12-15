@@ -93,6 +93,7 @@
   "docsearch-ask-answer": "Réponse d'ethereum.org",
   "docsearch-ask-beta": "Bêta",
   "docsearch-ask-dismiss": "Ignorer",
+  "docsearch-ask-buy-route": "ethereum.org n'évalue ni ne recommande d'applications de paiement ou de plateformes d'échange.",
   "docsearch-ask-busy": "Trop de questions à la fois. Réessayez dans environ {seconds} secondes.",
   "docsearch-ask-disclaimer": "Généré à partir des pages d'ethereum.org. Cette fonctionnalité est actuellement en version bêta. Vérifiez les sources avant d'agir en conséquence.",
   "docsearch-ask-error": "La réponse n'a pas pu être générée. Essayez plutôt les résultats de recherche.",

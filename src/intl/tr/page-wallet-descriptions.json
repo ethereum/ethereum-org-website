@@ -25,7 +25,7 @@
   "wallet-zerion-wallet-description": "Zerion; token'ları, değiştirilemez token'ları (NFT'leri), stake edilmiş varlıkları ve merkeziyetsiz finans (DeFi) pozisyonlarını tek bir yerde gösteren gözetimsiz bir cüzdandır.",
   "wallet-enkrypt-description": "Enkrypt, MyEtherWallet'ın arkasındaki ekip tarafından geliştirilen gözetimsiz, açık kaynaklı bir tarayıcı uzantısı cüzdanıdır. Polkadot, Bitcoin ve diğer zincirlerin yanı sıra Ethereum ve katman 2 (L2) ağlarını yerel olarak destekler.",
   "wallet-gridplus-lattice1-description": "Lattice1; güvenli bir alana, dokunmatik ekrana ve insan tarafından okunabilen sözleşme verilerine sahip bir donanım cüzdanıdır, böylece ne imzaladığınızı kontrol edebilirsiniz. MetaMask ve diğer cüzdanlarla eşleştirebilirsiniz.",
-  "wallet-bitget-wallet-description": "Bitget Wallet; takaslar, staking, bir merkeziyetsiz uygulama (dapp) tarayıcısı ve bir değiştirilemez token (NFT) pazaryeri içeren çok zincirli bir cüzdandır. Kurtarma ifadesi, MPC anahtarsız ve akıllı hesap cüzdanlarını destekler.",
+  "wallet-bitget-wallet-description": "Bitget Wallet; takaslar, ödemeler ve bir dapp tarayıcısı içeren gözetimsiz bir cüzdandır. Tohum ifadelerini, sosyal girişleri ve donanım cüzdanı bağlantılarını destekler.",
   "wallet-onekey-description": "OneKey, açık kaynaklı bir cüzdan uygulaması ve donanım cüzdanları üretir.",
   "wallet-taho-description": "Taho, merkeziyetsiz uygulamalara (dapp'lere) bağlanmak için bir merkeziyetsiz otonom organizasyon (DAO) tarafından yönetilen, topluluğa ait, açık kaynaklı bir cüzdandır.",
   "wallet-phantom-description": "Phantom; diğer zincirlerin yanı sıra Ethereum ve Base'i destekleyen, iOS, Android ve tarayıcı uzantıları için gözetimsiz, çok zincirli bir cüzdandır.",

@@ -93,6 +93,7 @@
   "docsearch-ask-answer": "Ethereum.org का उत्तर",
   "docsearch-ask-beta": "बीटा",
   "docsearch-ask-dismiss": "खारिज करें",
+  "docsearch-ask-buy-route": "ethereum.org भुगतान ऐप्स या एक्सचेंजों की समीक्षा या अनुशंसा नहीं करता है।",
   "docsearch-ask-busy": "एक साथ बहुत सारे प्रश्न। लगभग {seconds} सेकंड में पुनः प्रयास करें।",
   "docsearch-ask-disclaimer": "ethereum.org पेजों से जनरेट किया गया। यह सुविधा वर्तमान में बीटा में है। इस पर कार्रवाई करने से पहले स्रोतों की जांच करें।",
   "docsearch-ask-error": "उत्तर जनरेट नहीं किया जा सका। इसके बजाय खोज परिणामों का प्रयास करें।",

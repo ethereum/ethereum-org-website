@@ -617,7 +617,57 @@ function replacePreamble(text: string, body: string): string {
 // JSON Pipeline
 // ---------------------------------------------------------------------------
 
-/** Locale values for keys English renamed with unchanged text (PR #20137), when the removed keys' values agree. */
+// A link target, href value or bare URL; trailing sentence punctuation is not part of a bare one
+const URL_TOKEN_RE =
+  /\]\(([^)\s]+)|\bhref=(?:"([^"]+)"|'([^']+)')|(https?:\/\/[^\s<>"'\])]*[^\s<>"'\]).,;:!?])/g
+
+function urlTokens(text: string): Array<{ url: string; at: number }> {
+  return [...text.matchAll(URL_TOKEN_RE)].map((m) => {
+    const url = m[1] ?? m[2] ?? m[3] ?? m[4]
+    return { url, at: m.index + m[0].indexOf(url) }
+  })
+}
+
+/**
+ * The locale unit with English's URL change applied, when English A -> B
+ * changed nothing but URLs and each changed URL occurs exactly once in A and
+ * in the locale; otherwise null, and the unit goes to the model.
+ */
+export function substituteUrls(
+  englishA: string,
+  englishB: string,
+  locale: string
+): string | null {
+  const [ta, tb, tl] = [englishA, englishB, locale].map(urlTokens)
+  if (ta.length !== tb.length) return null
+  const skeleton = (text: string, tokens: typeof ta) =>
+    tokens.reduceRight(
+      (s, t) => s.slice(0, t.at) + "\0" + s.slice(t.at + t.url.length),
+      text
+    )
+  if (skeleton(englishA, ta) !== skeleton(englishB, tb)) return null
+  const count = (tokens: typeof ta, url: string) =>
+    tokens.filter((t) => t.url === url).length
+  const swaps = ta.flatMap((t, i) => (t.url === tb[i].url ? [] : [i]))
+  if (swaps.length === 0) return null
+  if (
+    swaps.some((i) => count(ta, ta[i].url) !== 1 || count(tl, ta[i].url) !== 1)
+  )
+    return null
+  return swaps
+    .map((i) => ({ ...tl.find((t) => t.url === ta[i].url)!, to: tb[i].url }))
+    .sort((x, y) => y.at - x.at)
+    .reduce(
+      (s, e) => s.slice(0, e.at) + e.to + s.slice(e.at + e.url.length),
+      locale
+    )
+}
+
+/**
+ * Locale values that need no model: keys English renamed with unchanged text
+ * (PR #20137), when the removed keys' values agree, and keys whose English
+ * changed only in URLs, with the URL swapped.
+ */
 export function carriedJsonValues(
   englishA: string,
   englishB: string,
@@ -631,7 +681,16 @@ export function carriedJsonValues(
   )
   const carried = new Map<string, string>()
   for (const [key, english] of Object.entries(enB)) {
-    if (Object.hasOwn(enA, key) || typeof english !== "string") continue
+    if (typeof english !== "string") continue
+    if (Object.hasOwn(enA, key)) {
+      const [before, locale] = [enA[key], locA[key]]
+      if (typeof before !== "string" || typeof locale !== "string") continue
+      // An untranslated value is the model's to translate
+      if (stillEnglish(before, locale)) continue
+      const moved = substituteUrls(before, english, locale)
+      if (moved !== null) carried.set(key, moved)
+      continue
+    }
     const values = new Set(
       removed
         .filter((k) => enA[k] === english && typeof locA[k] === "string")
@@ -721,11 +780,10 @@ function pipelineJson(
     }
 
     if (translatableIds.has(key)) {
-      if (!llm) {
-        result[key] = locA[key] ?? enB[key]
-        continue
-      }
-      result[key] = llm(key, String(enB[key]))
+      const kept = carried.get(key)
+      if (kept !== undefined) result[key] = kept
+      else if (!llm) result[key] = locA[key] ?? enB[key]
+      else result[key] = llm(key, String(enB[key]))
       continue
     }
 
@@ -1591,7 +1649,7 @@ export function restoreUnchangedHeadings(
     const before = locA.get(parts.id)
     if (english === undefined || before === undefined) continue
     if (enA.get(parts.id) !== english || englishWording.has(before)) continue
-    if (allEnglish(before) || !keepable([english], [before])) continue
+    if (allEnglish(before) || !keepable([english], [before], true)) continue
     lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
   }
   return lines.join("\n")
@@ -1658,17 +1716,47 @@ function blockFingerprint(block: string[]): string {
 /**
  * Locale-to-English length ratios of a section's longer prose blocks agree
  * within 2x when the blocks really pair up; a paragraph merged in one place and
- * split in another keeps every shape but breaks the ratio.
+ * split in another keeps every shape but breaks the ratio. Blocks are picked by
+ * full length, as `isShort` does, so each is checked here or there; the ratio
+ * is of prose, which translation rewrites, and a block with none has no ratio.
  */
 function ratiosAgree(english: string[][], locale: string[][]): boolean {
+  // A prose-less block (bare URL, code) has no ratio: its partner must have none either
+  if (english.some((b, i) => hasProse(b) !== hasProse(locale[i]))) return false
   const ratios = english
-    .map((b, i) => [b.join("\n").length, locale[i].join("\n").length])
-    .filter(([en]) => en >= 60)
+    .flatMap((b, i) =>
+      isShort(b) || !hasProse(b)
+        ? []
+        : [[proseLength(b), proseLength(locale[i])]]
+    )
     .map(([en, loc]) => loc / en)
   if (ratios.length < 2) return true
   const median = [...ratios].sort((x, y) => x - y)[ratios.length >> 1]
   return ratios.every((r) => r >= median / 2 && r <= median * 2)
 }
+
+/**
+ * The text a translation rewrites: no code spans, link targets, URLs, tags or
+ * fixed attribute values (`eventName`), which it leaves as they are.
+ */
+const translatableText = (t: string) =>
+  t
+    .replace(/`[^`\n]*`/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/([\w-]+)=("[^"]*"|'[^']*'|\{[^}]*\})/g, (_, name, value) =>
+      TRANSLATABLE_KEYS.has(name) ? ` ${value.slice(1, -1)} ` : " "
+    )
+    .replace(/<\/?[\w.]+|\/?>/g, " ")
+
+/** A unit's translatable text without list markers. */
+const prose = (block: string[]) =>
+  translatableText(block.map((l) => l.replace(MARKER_RE, "")).join("\n")).trim()
+
+const proseLength = (block: string[]) => prose(block).length
+
+/** Whether a unit has words to translate; a bare URL, code or `[`/`![]` residue has none. */
+const hasProse = (block: string[]) => /[\p{L}\p{N}]/u.test(prose(block))
 
 function bigrams(text: string): Map<string, number> {
   const t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -1711,9 +1799,9 @@ function dice(x: Map<string, number>, y: Map<string, number>): number {
 // Zero code points of the native digit sets our locales use
 const DIGIT_ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xc66, 0xff10]
 
-// Scripts written without spaces: `2021年` is still the number 2021
-const UNSPACED_SCRIPT_RE =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu
+// Non-Latin letters glued to a number are a suffix (`2022లో`) or an unspaced
+// script (`2021年`), never part of a name like `L2`
+const NON_LATIN_LETTER_RE = /(?!\p{Script=Latin})\p{L}/gu
 
 /** Standalone numbers in order, native digits read as ASCII; `L2`, `web3` are names. */
 function numbers(text: string): string {
@@ -1723,7 +1811,7 @@ function numbers(text: string): string {
       const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
       return zero === undefined ? d : String(cp - zero)
     })
-    .replace(UNSPACED_SCRIPT_RE, " ")
+    .replace(NON_LATIN_LETTER_RE, " ")
   return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
 }
 
@@ -1818,9 +1906,15 @@ const proseFence = (line: string) =>
 /**
  * The locale's text for an English unit (block or list item) English left
  * unchanged, when it can stand in for it: a translation (not English still),
- * carrying the same links, code spans and numbers, and no fence.
+ * carrying the same links, code spans and numbers, and no fence. Links and code
+ * may sit in another order (`[EIP-2930]` after `[Berlin]`) only when `anyOrder`:
+ * the unit's set of them is its own among its siblings.
  */
-function keepable(english: string[], locale: string[]): boolean {
+function keepable(
+  english: string[],
+  locale: string[],
+  anyOrder: boolean
+): boolean {
   // Openers only: a closing fence is bare, its opener decides
   const openers = (unit: string[]) => {
     let open = false
@@ -1830,9 +1924,14 @@ function keepable(english: string[], locale: string[]): boolean {
     return false
   // An indented block is a list continuation or indented code, never standalone
   if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
+  // No prose means nothing pins it to its locale block (a bare URL), and an
+  // aligned one is English as it stands anyway
+  if (!hasProse(english)) return false
   if (stillEnglish(unitKey(english), unitKey(locale))) return false
   return (
-    blockFingerprint(locale) === blockFingerprint(english) &&
+    (anyOrder
+      ? blockTokens(locale) === blockTokens(english)
+      : blockFingerprint(locale) === blockFingerprint(english)) &&
     numbersKept(english, locale)
   )
 }
@@ -1844,16 +1943,7 @@ function keepable(english: string[], locale: string[]): boolean {
  * whose title is translated.
  */
 function stillEnglish(english: string, locale: string): boolean {
-  const words = (t: string) =>
-    t
-      .replace(/`[^`\n]*`/g, " ")
-      .replace(/\]\([^)]*\)/g, "]")
-      .replace(/https?:\/\/\S+/g, " ")
-      .replace(/([\w-]+)=("[^"]*"|'[^']*'|\{[^}]*\})/g, (_, name, value) =>
-        TRANSLATABLE_KEYS.has(name) ? ` ${value.slice(1, -1)} ` : " "
-      )
-      .replace(/<\/?[\w.]+|\/?>/g, " ")
-  const [loc, en] = [words(locale), words(english)]
+  const [loc, en] = [locale, english].map(translatableText)
   // Bigrams alone read German compounds of English terms
   // (`PQ-Signaturaggregation`) as English; whole words do not
   return (
@@ -1925,10 +2015,11 @@ function unprovenOrder(english: string[][], locale: string[][]): Set<number> {
 /**
  * Before a changed section goes to the model, swap each block or list item
  * English left byte-identical for a marker, and keep the locale's text for it
- * (known-patterns #130-#138). The model translates only what changed and keeps
- * the markers; `restoreKeptBlocks` puts the locale's text back by marker, so
- * no unit is ever paired by guesswork. A section is left whole unless the
- * locale mirrors old English block for block.
+ * (known-patterns #130-#138); one whose English changed only in URLs is kept
+ * with the URLs swapped (`substituteUrls`). The model translates only what
+ * changed and keeps the markers; `restoreKeptBlocks` puts the locale's text
+ * back by marker, so no unit is ever paired by guesswork. A section is left
+ * whole unless the locale mirrors old English block for block.
  */
 export function liftUnchangedBlocks(
   english: string,
@@ -1948,33 +2039,59 @@ export function liftUnchangedBlocks(
   const sameMarker = (x: string, y: string) =>
     x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
   const unproven = unprovenOrder(a, loc)
+  const ownA = ownTokens(a)
   for (const [i, j] of pairs)
     if (
       !unproven.has(i) &&
-      keepable(a[i], loc[i]) &&
+      keepable(a[i], loc[i], ownA(i)) &&
       sameMarker(loc[i][0], b[j][0])
     )
       replaced.set(j, [keep(loc[i])])
-  // A list with one changed item is a changed block: keep its other items
+  const urlMoved = (x: string[], y: string[], l: string[]) =>
+    substituteUrls(unitKey(x), unitKey(y), unitKey(l))?.split("\n") ?? null
   for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+    const moved = urlMoved(a[i], b[j], loc[i])
+    if (
+      moved &&
+      !unproven.has(i) &&
+      keepable(a[i], loc[i], ownA(i)) &&
+      sameMarker(loc[i][0], b[j][0])
+    ) {
+      replaced.set(j, [keep(moved)])
+      continue
+    }
+    // A list with one changed item is a changed block: keep its other items
     if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
     // A fence inside the list would hide items from the splitter
     if ([a[i], b[j], loc[i]].some((u) => u.some((l) => FENCE_LINE_RE.test(l))))
       continue
     const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
-    if (!sameShapes(ia, iloc)) continue
+    if (!sameShapes(ia, iloc) || !ratiosAgree(ia, iloc)) continue
     const unprovenItems = unprovenOrder(ia, iloc)
+    const ownItem = ownTokens(ia)
     const keptItems = new Map<number, string>()
-    for (const [x, y] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+    const itemPairs = lcsPairs(ia.map(unitKey), ib.map(unitKey))
+    const candidates: Array<[number, number, string[] | null]> = [
+      ...itemPairs.map(([x, y]): [number, number, string[]] => [x, y, iloc[x]]),
+      ...gapPairs(itemPairs, ia.length, ib.length).map(
+        ([x, y]): [number, number, string[] | null] => [
+          x,
+          y,
+          urlMoved(ia[x], ib[y], iloc[x]),
+        ]
+      ),
+    ]
+    for (const [x, y, text] of candidates)
       if (
+        text &&
         !unprovenItems.has(x) &&
-        keepable(ia[x], iloc[x]) &&
+        keepable(ia[x], iloc[x], ownItem(x)) &&
         // Rebasing a multi-line item onto another marker would break its nesting
         (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
       )
         keptItems.set(
           y,
-          keep(withMarker(iloc[x], ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
+          keep(withMarker(text, ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
         )
     if (keptItems.size > 0)
       replaced.set(
@@ -1998,6 +2115,12 @@ export function liftUnchangedBlocks(
 /** A block's link targets and code spans, sorted: SOV locales reorder them. */
 const blockTokens = (block: string[]) =>
   blockFingerprint(block).split("\0").filter(Boolean).sort().join("\0")
+
+/** Whether unit `i`'s links and code, as a set, are its alone among `units`. */
+function ownTokens(units: string[][]): (i: number) => boolean {
+  const sets = units.map(blockTokens)
+  return (i) => sets.filter((t) => t === sets[i]).length === 1
+}
 
 const blockKind = (block: string[]) => blockShape(block).split(":")[0]
 
@@ -2303,7 +2426,8 @@ const YAML_NEEDS_QUOTES_RE =
  * The sanitizer's edit only changed an all-lowercase or all-caps parenthesized
  * abbreviation's case (`(l2)`) outside links, URLs and code; a frontmatter
  * line's quoting; or whitespace runs and trailing whitespace. Real fixes
- * (ICU apostrophes, hrefs, tags, brands, `Github`) differ in more and stand.
+ * (ICU apostrophes, hrefs, tags, brands, `Github`, `Eth2` outside parentheses)
+ * differ in more and stand.
  */
 function cosmeticEdit(
   before: string,
@@ -2325,9 +2449,10 @@ function cosmeticEdit(
       : t
     return quoted
       .replace(
-        /(\]\([^)]*\)|https?:\/\/\S+|`[^`\n]*`)|\(([a-z0-9]{1,6}|[A-Z0-9]{1,6})\)/g,
-        (_, opaque?: string, abbr?: string) =>
-          opaque ?? `(${abbr!.toLowerCase()})`
+        // `(L2s)` is the sanitizer's plural of `(l2s)`
+        /(\]\([^)]*\)|https?:\/\/\S+|`[^`\n]*`)|\(([a-z0-9]{1,6}|[A-Z0-9]{1,6})(s?)\)/g,
+        (_, opaque?: string, abbr?: string, plural?: string) =>
+          opaque ?? `(${abbr!.toLowerCase()}${plural})`
       )
       .replace(/(?<=\S)[ \t]+(?=\S)/g, " ")
       .replace(/\s+$/, "")

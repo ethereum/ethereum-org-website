@@ -85,7 +85,7 @@ Kompleksitas menciptakan peluang untuk bug dan kerentanan. Bagian dari peta jala
 
 Telah dirilis sejauh ini:
 
-- **[Pectra (Mei 2025)](/roadmap/pectra/)**: Memperkenalkan EIP-7702, yang memungkinkan akun yang dimiliki secara eksternal untuk sementara mendelegasikan ke kode kontrak pintar, sebuah batu loncatan menuju abstraksi akun penuh.
+- **[Pectra (Mei 2025)](/roadmap/pectra/)**: Memperkenalkan EIP-7702, yang memungkinkan akun yang dimiliki secara eksternal mendelegasikan ke kode kontrak pintar, sebuah batu loncatan menuju abstraksi akun penuh.
 - **[Fusaka (Desember 2025)](/roadmap/fusaka/)**: Menerapkan PeerDAS (EIP-7594), yang mendistribusikan beban kerja ketersediaan data ke seluruh jaringan. Juga meningkatkan parameter blob, memperluas laju pemrosesan data untuk rollup.
 - **[Dencun (Maret 2024)](/roadmap/dencun/)**: Memperkenalkan transaksi blob (EIP-4844) untuk data rollup yang lebih murah dan membatasi `SELFDESTRUCT` (EIP-6780) untuk menghilangkan sumber kompleksitas yang telah lama ada.
 - **[Shapella (April 2023)](/staking/withdrawals/)**: Memungkinkan validator untuk menarik ETH yang di-stake (EIP-4895), menghilangkan kendala awal dari staking [Bukti Kepemilikan (PoS)](/glossary/#pos).

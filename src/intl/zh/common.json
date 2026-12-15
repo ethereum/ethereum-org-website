@@ -93,6 +93,7 @@
   "docsearch-ask-answer": "Ethereum.org 回答",
   "docsearch-ask-beta": "Beta 版",
   "docsearch-ask-dismiss": "关闭",
+  "docsearch-ask-buy-route": "ethereum.org 不审查或推荐支付应用或交易所。",
   "docsearch-ask-busy": "同时提出的问题过多。请在约 {seconds} 秒后重试。",
   "docsearch-ask-disclaimer": "由 ethereum.org 页面生成。此功能目前处于 Beta 阶段。在采取行动之前，请检查来源。",
   "docsearch-ask-error": "无法生成回答。请尝试查看搜索结果。",

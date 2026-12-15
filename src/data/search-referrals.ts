@@ -27,6 +27,8 @@ export interface Referral {
   mode?: "see-also"
   /** Site paths always included as excerpts when this referral matches, best first. */
   ground?: string[]
+  /** Named so broadly ("ef", "blog") that a see-also topic in the same question wins. */
+  broad?: true
 }
 
 export const SEARCH_REFERRALS: Referral[] = [
@@ -41,6 +43,7 @@ export const SEARCH_REFERRALS: Referral[] = [
   {
     name: "Ethereum Foundation",
     url: "https://ethereum.foundation/",
+    broad: true,
     owns: "The Ethereum Foundation as an organization: what the EF is, its mission and philosophy, its teams and people, leadership, annual reports and financial disclosures, the treasury, governance of the Foundation itself, jobs and open roles, press and media contact, and how to contact the EF.",
     triggers: [
       "ef",
@@ -54,6 +57,7 @@ export const SEARCH_REFERRALS: Referral[] = [
   {
     name: "Ethereum Foundation Blog",
     url: "https://blog.ethereum.org/",
+    broad: true,
     owns: "Official announcements and release notes: client releases, network upgrade and fork announcements, security advisories and disclosures, testnet and devnet news, research updates, grant round announcements, and time-sensitive statements from the Ethereum Foundation. Posts are dated statements of what was true when published.",
     triggers: [
       "blog",

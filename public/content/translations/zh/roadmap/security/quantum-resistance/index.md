@@ -85,7 +85,7 @@ template: roadmap
 
 <ExpandableCard title="有些账户比其他账户面临更大的风险吗？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-是的，稍微大一点。当一个账户发送其第一笔交易时，其公钥就会在链上可见。未来的量子计算机将需要该公钥来攻击该账户。只接收过资金，且从未在链上发布过签名（例如代币许可）的账户，只显示其地址，这提供了一些额外的保护。一旦新方法可用，所有账户仍应切换到新方法。
+是的，稍微大一点。当一个账户发送其第一笔交易时，其公钥就会在链上可见。未来的量子计算机将需要该公钥来攻击该账户。只接收过资金，且从未在链上发布过签名（例如代币许可）的账户，只显示其地址，这提供了一些额外的保护。这种保护在账户首次发送交易时结束。一旦新方法可用，所有账户仍应切换到新方法。
 
 </ExpandableCard>
 

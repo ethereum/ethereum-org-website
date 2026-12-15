@@ -85,7 +85,7 @@ Hili bado ni swali wazi. Baadhi ya akaunti hazijatumika kwa miaka. Wamiliki wao 
 
 <ExpandableCard title="Je, baadhi ya akaunti ziko hatarini zaidi kuliko zingine?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Ndiyo, kidogo. Wakati akaunti inatuma muamala wake wa kwanza, ufunguo wa umma wake unaonekana mnyororoni. Kompyuta ya kwanta ya baadaye itahitaji ufunguo wa umma huo kushambulia akaunti. Akaunti ambazo zimepokea fedha pekee, na hazijawahi kuwa na sahihi iliyochapishwa mnyororoni (kama vile kibali cha tokeni), zinaonyesha anwani yao tu, ambayo inatoa ulinzi wa ziada. Akaunti zote bado zinapaswa kubadilisha kwenye mbinu mpya mara tu zitakapopatikana.
+Ndiyo, kidogo. Wakati akaunti inatuma muamala wake wa kwanza, ufunguo wa umma wake unaonekana mnyororoni. Kompyuta ya kwanta ya baadaye itahitaji ufunguo wa umma huo kushambulia akaunti. Akaunti ambazo zimepokea fedha pekee, na hazijawahi kuwa na sahihi iliyochapishwa mnyororoni (kama vile kibali cha tokeni), zinaonyesha anwani yao tu, ambayo inatoa ulinzi wa ziada. Ulinzi huo huisha mara ya kwanza akaunti inapotuma muamala. Akaunti zote bado zinapaswa kubadilisha kwenye mbinu mpya mara tu zitakapopatikana.
 
 </ExpandableCard>
 

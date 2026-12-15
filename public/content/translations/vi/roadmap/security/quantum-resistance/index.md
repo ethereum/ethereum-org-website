@@ -85,7 +85,7 @@ Nếu bạn nắm giữ một lượng ETH đáng kể, hoặc giữ các khóa 
 
 <ExpandableCard title="Có phải một số tài khoản dễ bị tấn công hơn những tài khoản khác không?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Đúng vậy, một chút. Khi một tài khoản gửi giao dịch đầu tiên của nó, khóa công khai của nó sẽ hiển thị trên chuỗi. Một máy tính lượng tử trong tương lai sẽ cần khóa công khai đó để tấn công tài khoản. Các tài khoản chỉ mới nhận tiền và chưa bao giờ có chữ ký được công bố trên chuỗi (chẳng hạn như giấy phép token), chỉ hiển thị địa chỉ của chúng, điều này mang lại một số bảo vệ bổ sung. Tất cả các tài khoản vẫn nên chuyển sang các phương thức mới khi chúng có sẵn.
+Đúng vậy, một chút. Khi một tài khoản gửi giao dịch đầu tiên của nó, khóa công khai của nó sẽ hiển thị trên chuỗi. Một máy tính lượng tử trong tương lai sẽ cần khóa công khai đó để tấn công tài khoản. Các tài khoản chỉ mới nhận tiền và chưa bao giờ có chữ ký được công bố trên chuỗi (chẳng hạn như giấy phép token), chỉ hiển thị địa chỉ của chúng, điều này mang lại một số bảo vệ bổ sung. Sự bảo vệ đó kết thúc vào lần đầu tiên tài khoản gửi một giao dịch. Tất cả các tài khoản vẫn nên chuyển sang các phương thức mới khi chúng có sẵn.
 
 </ExpandableCard>
 

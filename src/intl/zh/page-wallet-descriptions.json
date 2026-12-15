@@ -25,7 +25,7 @@
   "wallet-zerion-wallet-description": "Zerion 是一款自托管钱包，可在一个地方集中显示代币、非同质化代币 (NFT)、质押资产和去中心化金融 (DeFi) 头寸。",
   "wallet-enkrypt-description": "Enkrypt 是由 MyEtherWallet 团队开发的一款自托管的开源浏览器扩展钱包。它原生支持以太坊和二层网络，以及 Polkadot、比特币和其他链。",
   "wallet-gridplus-lattice1-description": "Lattice1 是一款配备安全飞地、触摸屏和人类可读合约数据的硬件钱包，因此你可以检查自己正在签名的内容。可将其与梅塔马斯克和其他钱包配对使用。",
-  "wallet-bitget-wallet-description": "Bitget Wallet 是一款多链钱包，提供兑换、质押、去中心化应用 (dapp) 浏览器和非同质化代币 (NFT) 市场。它支持助记词、MPC 无密钥和智能账户钱包。",
+  "wallet-bitget-wallet-description": "Bitget Wallet 是一款自托管钱包，具有兑换、支付和 dapp 浏览器功能。它支持助记词、社交登录和硬件钱包连接。",
   "wallet-onekey-description": "OneKey 制造开源钱包应用和硬件钱包。",
   "wallet-taho-description": "Taho 是一款由社区拥有、由去中心化自治组织 (DAO) 治理的开源钱包，用于连接到去中心化应用 (dapp)。",
   "wallet-phantom-description": "Phantom 是一款适用于 iOS、Android 和浏览器扩展的自托管多链钱包，支持以太坊、Base 以及其他链。",

@@ -85,7 +85,7 @@ Utata hutengeneza fursa za hitilafu na udhaifu. Sehemu ya ramani ya njia inaleng
 
 Iliyowasilishwa hadi sasa:
 
-- **[Pectra (Mei 2025)](/roadmap/pectra/)**: Ilianzisha EIP-7702, ambayo inaruhusu akaunti zinazomilikiwa na watu wa nje kukaimisha kwa muda kwa msimbo wa mkataba mahiri, hatua muhimu kuelekea udhanifu kamili wa akaunti.
+- **[Pectra (Mei 2025)](/roadmap/pectra/)**: Ilianzisha EIP-7702, ambayo inaruhusu akaunti zinazomilikiwa na watu wa nje kukaimisha kwa msimbo wa mkataba mahiri, hatua muhimu kuelekea udhanifu kamili wa akaunti.
 - **[Fusaka (Desemba 2025)](/roadmap/fusaka/)**: Ilisambaza PeerDAS (EIP-7594), ambayo inasambaza mzigo wa kazi wa upatikanaji wa data kwenye mtandao. Pia iliongeza vigezo vya blobu, ikipanua uwezo wa upitishaji wa data kwa mikusanyiko.
 - **[Dencun (Machi 2024)](/roadmap/dencun/)**: Ilianzisha miamala ya blobu (EIP-4844) kwa data ya rollup ya bei nafuu na kuzuia `SELFDESTRUCT` (EIP-6780) ili kuondoa chanzo cha muda mrefu cha utata.
 - **[Shapella (Aprili 2023)](/staking/withdrawals/)**: Iliwezesha wathibitishaji kutoa ETH iliyowekwa dhamana (EIP-4895), na kuondoa kizuizi cha mapema cha uwekaji dhamana wa [Uthibitisho wa Dau (PoS)](/glossary/#pos).
