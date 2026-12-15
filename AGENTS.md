@@ -64,3 +64,7 @@ Specs in `tests/unit/routing/` catch missed registration, namespace and tracing 
 
 - A/B tests (`docs/ab-testing.md`): variants match Matomo **by array index**, so the `variants` order and the `testKey` must match the Matomo experiment exactly. Only the default locale is tested.
 - Site search (`docs/site-search.md`, `typesense/README.md`): ranking hints reach the index as `docsearch:*` meta tags from `src/lib/utils/metadata.ts`, so a change only takes effect after deploy and re-crawl. Block-explorer results come from `src/data/networks/networks.ts`.
+
+## Pull requests
+
+- ethorg-agent (`.github/workflows/pr-reviewer.md`) posts one first-pass review comment when a non-draft PR is opened or marked ready for review; later pushes don't trigger another. Wait for it before calling a PR ready to merge, fix the findings that need it, and reply on the PR addressing each one (fixed, with the commit, or not changed and why).
