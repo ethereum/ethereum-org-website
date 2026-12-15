@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Leggi l'avviso di sicurezza",
   "page-apps-security-read-railgun": "Leggi la risposta di RAILGUN",
   "page-apps-security-read-privacy-pools": "Leggi la risposta del team di Privacy Pools",
-  "page-apps-security-tornado-cash": "Se hai fondi depositati in Tornado Cash, pianifica di prelevarli nelle prossime settimane. Non c'è bisogno di affrettarsi. Non condividere mai la tua nota di deposito. Fai attenzione ai falsi servizi di prelievo o recupero.",
+  "page-apps-security-tornado-cash": "Se hai dei fondi depositati su Tornado Cash, pianifica di prelevarli nelle prossime settimane. Non c'è bisogno di affrettarsi: il prelievo richiede una transazione per deposito. Preleva su un portafoglio che controlli e, per una maggiore privacy, usa un nuovo indirizzo per ogni prelievo. Non condividere mai la tua nota di deposito. Fai attenzione ai falsi servizi di prelievo o recupero.",
   "page-apps-security-railgun": "RAILGUN utilizza BN254, una curva crittografica che dovrebbe essere considerata insicura. Se utilizzi RAILGUN, segui le indicazioni fornite dal progetto.",
   "page-apps-security-privacy-pools": "Privacy Pools di 0xbow utilizza BN254, una curva crittografica che dovrebbe essere considerata insicura. Segui le indicazioni del team di Privacy Pools per la versione che utilizzi.",
+  "page-apps-security-zk-proofs": "Le prove a conoscenza zero di questa app si basano su BN254, una curva crittografica che dovrebbe essere considerata insicura. Segui le indicazioni fornite dal progetto. Questo avviso non si applica ai normali saldi del portafoglio.",
   "page-apps-security-kohaku": "Alcune integrazioni di Kohaku utilizzano RAILGUN o Privacy Pools, che si basano su BN254. Se utilizzi una funzionalità di trasferimento privato basata su uno di questi progetti, segui le indicazioni di quel progetto. Questo avviso non si applica ai normali saldi del portafoglio.",
   "page-apps-detail-meta-title": "App Ethereum - {name}"
 }
