@@ -1,5 +1,12 @@
 # Traditional Chinese (zh-tw) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: `page-security*.json` (4 new namespaces; page-security-ethereum and scams sampled by term sweep, security and online by script), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU and numbers match English; no simplified characters.
+
+**Fixed in this branch (#145):** `您` to `你` in ethereum, online and scams JSON (274; `page-security.json` and the tree use `你`); `種子詞`/`秘密助記詞` to glossary `恢復詞`/`秘密恢復詞`; `二次詐騙` to `資金追回詐騙` (the scams.md heading term); unchanged-line drift restored to dev in roadmap/security (unchanged paragraph `您`, 4 lines, `目標定於`), quantum-resistance (bullet, table rows), misconceptions (frontmatter, `**`), scams (2 list items, `報案` heading); `(PoS)` stripped from the Shapella line.
+
+**Open (warnings):** md pages keep dev `您` while the JSON is now `你`; `燃料` for gas (ETHGlossary: `Gas 費`; dev tree `燃料`); `簽署`/`簽章` verb/noun split.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.4/10 (about 5/10 before the fix)
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

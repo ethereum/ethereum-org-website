@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "انٹرپرائز دریافت کریں",
   "page-index-simulator-cta": "مزید گائیڈز آزمائیں",
   "page-index-latest-updates-title": "ایتھیریم کی تازہ ترین اپ ڈیٹس",
-  "page-index-latest-updates-cta": "مزید دیکھیں"
+  "page-index-latest-updates-cta": "مزید دیکھیں",
+  "page-index-futureproof-title": "ایتھیریم کو کوانٹم کمپیوٹنگ اور ⁦AI⁩ کے لیے تیار کرنا",
+  "page-index-futureproof-description": "آج ایتھیریم کوانٹم کمپیوٹرز اور ⁦AI⁩ سے محفوظ ہے۔ یہ برسوں سے اس لمحے کی تیاری کر رہا ہے، اور اب اس کام میں تیزی آ رہی ہے۔ محققین، ڈیولپرز اور کلائنٹ ٹیمیں نیٹ ورک کے علمِ تشفیر کو اپ گریڈ کر رہی ہیں، تاکہ ایتھیریم اپنی بنیادی اقدار پر سمجھوتہ کیے بغیر محفوظ رہے۔",
+  "page-index-futureproof-today-label": "آج",
+  "page-index-futureproof-today-value": "محفوظ",
+  "page-index-futureproof-today-description": "آج تک معلوم کوئی بھی کوانٹم کمپیوٹر ایتھیریم کے دستخطوں کو نہیں توڑ سکتا۔",
+  "page-index-futureproof-target-label": "ہدف",
+  "page-index-futureproof-target-value": "2027 کی پہلی ششماہی",
+  "page-index-futureproof-target-description": "ایک پرعزم، اور قابلِ حصول ہدف۔",
+  "page-index-futureproof-track-record-label": "پہلے کیا جا چکا ہے",
+  "page-index-futureproof-track-record-value": "صفر ڈاؤن ٹائم",
+  "page-index-futureproof-track-record-description": "دی مرج نے دورانِ پرواز ایتھیریم کا انجن تبدیل کر دیا۔ اس بار، ہم تالے تبدیل کریں گے۔",
+  "page-index-futureproof-cta-primary": "مشن ⁦PQAI⁩ دریافت کریں",
+  "page-index-futureproof-cta-security": "محفوظ رہیں",
+  "page-index-futureproof-pill": "ایتھیریم کوانٹم کمپیوٹنگ اور ⁦AI⁩ کے لیے تیاری کر رہا ہے۔ <strong>منصوبہ دیکھیں</strong>"
 }

@@ -1,5 +1,12 @@
 # it Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.5/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `Furto d'identità` for `Impersonation` to `Sostituzione di persona`; `impersonificazione`; `ripristino` to `ripristinino`; `sono state alcune delle app` (bridge is masculine); `a loro` to `a lui`; `recruiter` to `reclutatori` to match `online`; `crittografia a prova di quantistica`; `firme quantum-safe` left English in `roadmap/security`; titles unified (`riconoscere le truffe cripto`, `mantenere al sicuro`, `token truffaldini` as on dev); heading `Tappe fondamentali della migrazione` restored; `ETH2`; drifted unchanged lines restored (`scams` 3, `quantum-resistance` rows `J*`/`M*`, `misconceptions` frontmatter, `bridge-tokens`) (#153, #155).
+
+**Open (warnings):** `(drainer)`, `(dust)`, `(clipboard)` glosses; `Frame Transaction` vs `Transazioni Frame` casing.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

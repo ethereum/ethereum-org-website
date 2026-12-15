@@ -102,7 +102,6 @@ lang: zh
 
 - [ethereum.org 工作机会](/about/#open-jobs)
 - [以太坊基金会招聘公告板](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [以太坊招聘公告板](https://www.ethereumjobboard.com/)
 - [加密货币工作机会](https://cryptocurrencyjobs.co/ethereum/)
 - [ConsenSys 职业生涯](https://consensys.net/careers/)

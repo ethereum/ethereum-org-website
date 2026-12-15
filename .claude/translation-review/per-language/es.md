@@ -1,5 +1,12 @@
 # Spanish (es) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `page-security-online.json` came back in `usted` while the hub, ethereum, `scams` and `page-apps` are `tú` (61 values to `tú`); titles unified (`a salvo`, `estafas de cripto`, `trampas de firmas`, `Por qué importa la seguridad`, `a los tokens`); `passkeys` left English to `claves de acceso` in the `scams` pathway; `$11 mil millones` to `11.000 millones de dólares`; `detuvieron brevemente a la red de finalizar` to `impidieron brevemente que la red finalizara`; `ETH2`; drifted unchanged lines restored (`roadmap/security` card title `mis ETH`, `quantum-resistance` summary points 1 and 3 and row `M*`, `scams` 3, `misconceptions` frontmatter, `bridge-tokens`) (#153, #155).
+
+**Open (warnings):** `scams.md` stays `usted` as on dev while the JSON is `tú`; JSON `exchange` vs markdown `intercambio`; `vitalidad` for liveness; `(pig butchering)` gloss.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 9.0/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

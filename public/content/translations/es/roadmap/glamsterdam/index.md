@@ -15,7 +15,7 @@ La actualización Glamsterdam es solo un paso en los objetivos de desarrollo a l
 
 La próxima actualización Glamsterdam de [Ethereum](/) está diseñada para despejar el camino hacia la próxima generación de escalabilidad. Glamsterdam recibe su nombre de la combinación de "Amsterdam" (actualización de la capa de ejecución, nombrada por una ubicación anterior de Devconnect) y "Gloas" (actualización de la capa de consenso, nombrada por una estrella).
 
-Glamsterdam ha estado activa en la red de prueba Sepolia desde el 6 de octubre de 2026. El [anuncio de la Fundación Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirma la activación de Hoodi para el **15 de diciembre de 2026 a las 19:12:24 UTC** (época 143.616). Está programado que el límite de gas del bloque de Hoodi aumente a 200 millones en la misma época, igualando a Sepolia. **La activación en la Red principal aún no está programada.** Siga el [cronograma de Glamsterdam en Forkcast](https://forkcast.org/upgrade/glamsterdam) para conocer el progreso.
+Glamsterdam ha estado activa en la red de prueba Sepolia desde el 6 de octubre de 2026. El [anuncio de la Fundación Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirma la activación de Hoodi para el **15 de diciembre de 2026 a las 19:12:24 UTC** (época 143.616). Está programado que el límite de gas del bloque de Hoodi aumente a 200 millones en la misma época, igualando a Sepolia. Los desarrolladores principales han **programado tentativamente la activación en la Red principal para el 26 de enero de 2027**, si la actualización Hoodi se desarrolla sin problemas. Siga el [cronograma de Glamsterdam en Forkcast](https://forkcast.org/upgrade/glamsterdam) para conocer el progreso.
 
 Tras el progreso logrado en la actualización [Fusaka](/roadmap/fusaka/), Glamsterdam se centra en escalar la capa 1 (L1) reorganizando cómo la red procesa las transacciones y gestiona su creciente base de datos, actualizando fundamentalmente cómo Ethereum crea y verifica los bloques.
 
@@ -269,7 +269,7 @@ Este cambio evitaría fallas de sincronización de la red durante períodos de g
 - **No se requiere ninguna acción para su ETH**: No hay necesidad de convertir o actualizar su ETH después de la actualización Glamsterdam. Los saldos de su cuenta seguirán siendo los mismos, y el ETH que posee actualmente seguirá siendo accesible en su forma existente después de la bifurcación dura.
 - **¡Cuidado con las estafas!** <Emoji text="⚠️" /> **cualquiera que le indique que "actualice" su ETH está intentando estafarle.** No hay nada que deba hacer en relación con esta actualización. Sus activos permanecerán completamente inalterados. Recuerde, mantenerse informado es la mejor defensa contra las estafas.
 
-[Más sobre cómo reconocer y evitar estafas](/security/)
+[Más sobre cómo reconocer y evitar estafas](/security/scams/)
 
 ### ¿La actualización Glamsterdam afecta a todos los nodos y validadores de Ethereum? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

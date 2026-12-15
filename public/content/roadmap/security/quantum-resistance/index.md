@@ -14,7 +14,7 @@ template: roadmap
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
+As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
 
 </AlertDescription>
 </AlertContent>
@@ -48,10 +48,9 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/roadmap/) sets out these steps:
+As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) sets out these steps:
 
 - **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
-- **January 2027**: A planned review of this timeline.
 - **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
 - **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
@@ -86,7 +85,7 @@ This is still an open question. Some accounts have not been used for years. Thei
 
 <ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
 
-Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. All accounts should still switch to the new methods once they are available.
+Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. That protection ends the first time the account sends a transaction. All accounts should still switch to the new methods once they are available.
 
 </ExpandableCard>
 

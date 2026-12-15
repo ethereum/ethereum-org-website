@@ -15,7 +15,7 @@ template: upgrade
 
 [以太坊](/)即将到来的格拉姆斯特丹升级旨在为下一代扩容扫清道路。格拉姆斯特丹 (Glamsterdam) 的名字由“阿姆斯特丹 (Amsterdam)”（执行层升级，以之前的 Devconnect 举办地命名）和“Gloas”（共识层升级，以一颗恒星命名）组合而成。
 
-格拉姆斯特丹自 2026 年 10 月 6 日起已在 Sepolia 测试网上线。[以太坊基金会公告](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)确认 Hoodi 激活时间为 **2026 年 12 月 15 日 19:12:24 UTC**（时段 143,616）。Hoodi 的区块 gas 上限计划在同一时段升至 2 亿，与 Sepolia 保持一致。**主网激活时间尚未安排。**请关注 [Forkcast 上的格拉姆斯特丹时间表](https://forkcast.org/upgrade/glamsterdam)以了解进展。
+格拉姆斯特丹自 2026 年 10 月 6 日起已在 Sepolia 测试网上线。[以太坊基金会公告](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)确认 Hoodi 激活时间为 **2026 年 12 月 15 日 19:12:24 UTC**（时段 143,616）。Hoodi 的区块 gas 上限计划在同一时段升至 2 亿，与 Sepolia 保持一致。如果 Hoodi 升级顺利，核心开发者已**初步将主网激活时间定为 2027 年 1 月 26 日**。请关注 [Forkcast 上的格拉姆斯特丹时间表](https://forkcast.org/upgrade/glamsterdam)以了解进展。
 
 继[弗萨卡](/roadmap/fusaka/)升级取得进展之后，格拉姆斯特丹侧重于通过重组网络处理交易和管理其不断增长的数据库的方式来扩展一层网络 (L1)，从根本上更新以太坊创建和验证区块的方式。
 
@@ -269,7 +269,7 @@ ETH 转账和销毁发出日志（即 EIP-7708）强制要求网络在每次移�
 - **你的 ETH 无需任何操作**：在格拉姆斯特丹升级之后，无需转换或升级你的 ETH。你的账户余额将保持不变，并且你目前持有的 ETH 在硬分叉后仍将以其现有形式可用。
 - **谨防诈骗！** <Emoji text="⚠️" /> **任何指示你“升级”你的 ETH 的人都是在试图诈骗你。** 关于此次升级，你不需要做任何事情。你的资产将完全不受影响。请记住，保持知情是防范诈骗的最佳方法。
 
-[更多关于识别和避免诈骗的信息](/security/)
+[更多关于识别和避免诈骗的信息](/security/scams/)
 
 ### 格拉姆斯特丹升级会影响所有以太坊节点和验证者吗？ {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

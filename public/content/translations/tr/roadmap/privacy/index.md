@@ -55,9 +55,9 @@ Bir işlem gönderildikten sonra, zincir içi kaydedilmeden önce onu gözlemley
 
 </ExpandableCard>
 
-[**EIP-7805 (Çatallanma Seçimi Zorunlu Dahil Etme Listeleri veya FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805), gizli yazmalar için uygulama mekanizması sağlar. Blok teklif edicilerin, mutabakat kuralları gereği, birden fazla kaynaktan işlem toplayan birleştirilmiş yerel dahil etme listelerindeki işlemleri bloklarına dahil etmeleri gerekir. Bir blok oluşturucu, dahil etme listelerinde görünen bir işlemi sansürlemeye çalışırsa, onaylayan düğümler önerilen bloğu tamamen reddeder. FOCIL, öne çıkan özelliklerinden biri olarak [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için planlanmıştır.
+[**EIP-7805 (Çatallanma Seçimi Zorunlu Dahil Etme Listeleri veya FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805), gizli yazmalar için uygulama mekanizmasını sağlar. Blok teklif edenlerin, işlemleri birden fazla kaynaktan toplayan birleştirilmiş yerel dahil etme listelerinden bloklarına dahil etmeleri mutabakat kuralları tarafından gerektirilir. Bir blok oluşturucu, dahil etme listelerinde görünen bir işlemi sansürlemeye çalışırsa, onaylayan düğümler önerilen bloğu tamamen reddeder. FOCIL, [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için teklif edilmişti, ancak çekirdek geliştiriciler [Aralık 2026'da Hegotá için bunu reddetti](https://forkcast.org/calls/acdc/193/).
 
-Çerçeve işlemler, kullanıcılara özel imza şemalarıyla gizliliği koruyan işlemler oluşturma esnekliği sağlarken, FOCIL bu işlemlerin bellek havuzuna girdikten sonra seçici olarak sansürlenememesini sağlar. Birlikte iki farklı başarısızlık noktasını ele alırlar: Biri gizli işlemlerin formatını mümkün kılar, diğeri ise bunların dahil edilmesini garanti eder. Hiçbir merkezi aktör geçerli bir gizli transferi engelleyemez.
+Çerçeve işlemleri, kullanıcılara özel imza şemalarıyla gizliliği koruyan işlemler oluşturma esnekliği sağlarken, FOCIL bu işlemlerin bellek havuzuna girdikten sonra seçici olarak sansürlenememesini sağlardı. Birlikte iki farklı hata noktasını ele alırlardı: Biri gizli işlemlerin formatını mümkün kılar, diğeri ise dahil edilmelerini garanti eder. Hiçbir merkezi aktör geçerli bir gizli transferi engelleyemez.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Tarihsel olarak, uygulama düzeyindeki gizlilik çözümleri likiditeyi parçala
 
 İşlem gizliliği için geliştirilen diğer araştırma yaklaşımları, kullanıcıların gerçek değerleri ifşa etmeden işlem tutarlarının geçerli olduğunu göstermelerine olanak tanıyan ispatları (bulletproofs ve aralık ispatları gibi) içerir. **Gizli işlemler** üzerine yapılan araştırmalar, ağın hiçbir değerin yaratılmadığını veya yok edilmediğini doğrulamasına izin verirken tutarları gizlemeyi amaçlamaktadır.
 
-Bu ödeme katmanı çözümleri, bu bölümün başlarında açıklanan altyapı üzerine inşa edilmiştir. PIR hazırlık aşamasını korur, çerçeve işlemler ve FOCIL gizli ödemelerin bellek havuzuna sansürsüz ulaşmasını sağlar ve zkVM'ler ağ güvenlik garantilerini korurken değer gizleme için gereken karmaşık kriptografiyi mümkün kılar.
+Bu ödeme katmanı çözümleri, bu bölümün başlarında açıklanan altyapı üzerine inşa edilmiştir. PIR hazırlık aşamasını korur, çerçeve işlemleri ve FOCIL gibi dahil etme listeleri gizli ödemelerin sansür olmadan bellek havuzuna ulaşmasına yardımcı olurdu ve zkVM'ler, ağ güvenlik garantilerini korurken değer gizleme için gereken karmaşık kriptografiyi mümkün kılar.
 
 ## Gizli kanıtlama ve kimlik koruması {#private-proving}
 
@@ -113,7 +113,7 @@ Ethereum'da gizlilik gelişiminin yönü, tek bir organizasyondan ziyade ekosist
 
 Ethereum'da gizlilik üzerine araştırma ve geliştirme, ekosistem genelinde düzinelerce ekibi kapsar. Protokol yükseltmeleri, erişim katmanı çözümleri, kimlik altyapısı ve uyumluluk bilincine sahip araçlar üzerinde çalışmalar ilerlemektedir.
 
-**Protokol yükseltmeleri**: EIP-8141 (Çerçeve İşlemler) ve EIP-7805 (FOCIL), [Glamsterdam'dan](/roadmap/glamsterdam/) sonraki ağ yükseltmesi olan [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için planlanmıştır. EIP-8250 (Anahtarlı Nonce'lar) aktif geliştirme aşamasındadır ve EIP-8182 (Protokol Düzeyinde Korumalı Havuzlar) açık bir tekliftir. Buna paralel olarak, çok taraflı şifrelenmiş akıllı sözleşmeleri mümkün kılmak için FHE yardımcı işlemcileri etrafındaki araştırmalar olgunlaşmaktadır.
+**Protokol yükseltmeleri**: EIP-8141 (Çerçeve İşlemleri), [Glamsterdam](/roadmap/glamsterdam/)'dan sonraki ağ yükseltmesi olan [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için planlanmıştır. EIP-7805 (FOCIL), Aralık 2026'da Hegotá için reddedildi. EIP-8250 (Anahtarlı Nonce'lar) aktif geliştirme aşamasındadır ve EIP-8182 (Protokol Düzeyinde Korumalı Havuzlar) açık bir tekliftir. Buna paralel olarak, çok partili şifrelenmiş akıllı sözleşmeleri mümkün kılmak için FHE yardımcı işlemcileri etrafındaki araştırmalar olgunlaşmaktadır.
 
 **Erişim katmanı**: PIR araştırması, altyapı ekipleri tarafından test edilen [Raven](https://github.com/hisoka-io/raven) gibi aktif uygulamalarla ilerlemektedir. Kohaku cüzdan SDK'sı, gizliliği koruyan cüzdanlar için açık kaynaklı bir referans olarak geliştirilme aşamasındadır.
 

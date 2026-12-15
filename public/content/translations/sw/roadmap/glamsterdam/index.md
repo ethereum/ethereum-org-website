@@ -15,7 +15,7 @@ Uboreshaji wa Glamsterdam ni hatua moja tu katika malengo ya maendeleo ya muda m
 
 Uboreshaji ujao wa Glamsterdam wa [Ethereum](/) umeundwa kusafisha njia kwa kizazi kijacho cha kuongeza uwezo. Glamsterdam imepewa jina kutokana na mchanganyiko wa "Amsterdam" (uboreshaji wa tabaka la utekelezaji, uliopewa jina la eneo la awali la Devconnect) na "Gloas" (uboreshaji wa tabaka la mwafaka, uliopewa jina la nyota).
 
-Glamsterdam imekuwa hewani kwenye mtandao wa majaribio wa Sepolia tangu Oktoba 6, 2026. [Tangazo la Taasisi ya Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) linathibitisha uanzishaji wa Hoodi kwa **Desemba 15, 2026 saa 19:12:24 UTC** (kipindi cha 143,616). Kikomo cha gesi cha kitalu cha Hoodi kimepangwa kupanda hadi milioni 200 katika kipindi hicho hicho, kikilingana na Sepolia. **Uanzishaji wa Mtandao Mkuu bado haujapangwa.** Fuatilia [ratiba ya Glamsterdam kwenye Forkcast](https://forkcast.org/upgrade/glamsterdam) kwa maendeleo.
+Glamsterdam imekuwa hewani kwenye mtandao wa majaribio wa Sepolia tangu tarehe 6 Oktoba 2026. [Tangazo la Taasisi ya Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) linathibitisha uanzishaji wa Hoodi mnamo **Desemba 15, 2026 saa 19:12:24 UTC** (kipindi cha 143,616). Kikomo cha gesi cha kitalu cha Hoodi kimepangwa kupanda hadi milioni 200 katika kipindi hicho hicho, kulingana na Sepolia. Wasanidi wakuu **wamepanga kwa muda uanzishaji wa Mtandao Mkuu mnamo Januari 26, 2027**, ikiwa uboreshaji wa Hoodi utaenda vizuri. Fuatilia [ratiba ya Glamsterdam kwenye Forkcast](https://forkcast.org/upgrade/glamsterdam) kwa maendeleo.
 
 Kufuatia maendeleo yaliyofanywa katika uboreshaji wa [Fusaka](/roadmap/fusaka/), Glamsterdam inalenga katika kuongeza uwezo wa tabaka la 1 (L1) kwa kupanga upya jinsi mtandao unavyochakata miamala na kusimamia hifadhidata yake inayokua, ikisasisha kimsingi jinsi Ethereum inavyounda na kuthibitisha vitalu.
 
@@ -269,7 +269,7 @@ Mabadiliko haya yangezuia kushindwa kwa usawazishaji wa mtandao wakati wa vipind
 - **Hakuna Hatua Inayohitajika kwa ETH Yako**: Hakuna haja ya kubadilisha au kuboresha ETH yako kufuatia uboreshaji wa Glamsterdam. Salio la akaunti yako litasalia sawa, na ETH unayoshikilia kwa sasa itasalia kupatikana katika muundo wake uliopo baada ya mchepuo mgumu.
 - **Jihadhari na utapeli!** <Emoji text="⚠️" /> **mtu yeyote anayekuelekeza "kuboresha" ETH yako anajaribu kukutapeli.** Hakuna unachohitaji kufanya kuhusiana na uboreshaji huu. Mali zako zitasalia bila kuathiriwa kabisa. Kumbuka, kukaa na taarifa ni ulinzi bora dhidi ya utapeli.
 
-[Zaidi kuhusu kutambua na kuepuka utapeli](/security/)
+[Zaidi kuhusu kutambua na kuepuka utapeli](/security/scams/)
 
 ### Je, uboreshaji wa Glamsterdam unaathiri nodi na wathibitishaji wote wa Ethereum? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

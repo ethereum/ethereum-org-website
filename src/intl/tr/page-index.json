@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Kurumsalı keşfedin",
   "page-index-simulator-cta": "Daha fazla rehber deneyin",
   "page-index-latest-updates-title": "En son Ethereum güncellemeleri",
-  "page-index-latest-updates-cta": "Daha fazlasını görüntüle"
+  "page-index-latest-updates-cta": "Daha fazlasını görüntüle",
+  "page-index-futureproof-title": "Ethereum'u kuantum hesaplama ve yapay zekaya hazırlamak",
+  "page-index-futureproof-description": "Ethereum bugün kuantum bilgisayarlara ve yapay zekaya karşı güvendedir. Yıllardır bu an için hazırlanıyor ve bu çalışmalar artık hızlanıyor. Araştırmacılar, geliştiriciler ve istemci ekipleri, Ethereum'un temel değerlerinden ödün vermeden güvenli kalması için ağın kriptografisini güncelliyor.",
+  "page-index-futureproof-today-label": "Bugün",
+  "page-index-futureproof-today-value": "Güvende",
+  "page-index-futureproof-today-description": "Bugün bilinen hiçbir kuantum bilgisayar Ethereum'un imzalarını kıramaz.",
+  "page-index-futureproof-target-label": "Hedef",
+  "page-index-futureproof-target-value": "2027'nin ilk yarısı",
+  "page-index-futureproof-target-description": "İddialı ve ulaşılabilir bir hedef.",
+  "page-index-futureproof-track-record-label": "Daha önce yapıldı",
+  "page-index-futureproof-track-record-value": "Sıfır kesinti",
+  "page-index-futureproof-track-record-description": "Birleşme, Ethereum'un motorunu uçuş sırasında değiştirdi. Bu sefer kilitleri değiştireceğiz.",
+  "page-index-futureproof-cta-primary": "PQAI Görevini Keşfedin",
+  "page-index-futureproof-cta-security": "Güvende kalın",
+  "page-index-futureproof-pill": "Ethereum kuantum hesaplama ve yapay zekaya hazırlanıyor. <strong>Planı görün</strong>"
 }

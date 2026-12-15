@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "企業向け情報を探す",
   "page-index-simulator-cta": "他のガイドを試す",
   "page-index-latest-updates-title": "イーサリアムの最新アップデート",
-  "page-index-latest-updates-cta": "さらに表示"
+  "page-index-latest-updates-cta": "さらに表示",
+  "page-index-futureproof-title": "量子コンピューティングとAIに向けたイーサリアムの準備",
+  "page-index-futureproof-description": "現在、イーサリアムは量子コンピューターやAIに対して安全です。イーサリアムは何年も前からこの瞬間に備えており、現在その取り組みは加速しています。研究者、開発者、クライアントチームは、イーサリアムがその中核となる価値観を損なうことなく安全性を維持できるよう、ネットワークの暗号技術をアップグレードしています。",
+  "page-index-futureproof-today-label": "現在",
+  "page-index-futureproof-today-value": "安全",
+  "page-index-futureproof-today-description": "現在知られている量子コンピューターで、イーサリアムの署名を破ることができるものはありません。",
+  "page-index-futureproof-target-label": "目標",
+  "page-index-futureproof-target-value": "2027年上半期",
+  "page-index-futureproof-target-description": "野心的でありながら、達成可能な目標です。",
+  "page-index-futureproof-track-record-label": "過去の実績",
+  "page-index-futureproof-track-record-value": "ゼロダウンタイム",
+  "page-index-futureproof-track-record-description": "マージは、飛行中のイーサリアムのエンジンを交換するようなものでした。今回は、鍵を交換します。",
+  "page-index-futureproof-cta-primary": "Mission PQAIの詳細を見る",
+  "page-index-futureproof-cta-security": "安全を保つ",
+  "page-index-futureproof-pill": "イーサリアムは量子コンピューティングとAIに備えています。<strong>計画を見る</strong>"
 }

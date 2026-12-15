@@ -652,6 +652,14 @@ test.describe("Standalone Fixes", () => {
       expect(fixCount).toBe(0)
     })
 
+    test("does not split at a > inside a quoted attribute value", () => {
+      const input =
+        '<ExpandableCard title="\u00AB post-IA > signifie-t-il ?" eventName="x">\n\nNon.\n</ExpandableCard>'
+      const { content, fixCount } = fixBlockComponentLineBreaks(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
     test("adds newline before closing tag", () => {
       const input = "Some content</Card>"
       const { content, fixCount } = fixBlockComponentLineBreaks(input)
@@ -1863,6 +1871,193 @@ author: Ori Pomerantz
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
     })
+
+    // ai-resilience/index.md line 104; zh and pl failed the MDX gate on runs
+    // 48563732016 and 48694993013 when inner quotes became ASCII `"`.
+    const AI_CARD_TAIL =
+      ' eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">'
+
+    test("keeps zh typographic quotes inside an ASCII-delimited value", () => {
+      const input = `<ExpandableCard title="\u201C\u540EAI\u201D\u662F\u5426\u610F\u5473\u7740\u4EE5\u592A\u574A\u53EF\u4EE5\u514D\u53D7\u672A\u6765\u4EFB\u4F55AI\u7684\u5A01\u80C1\uFF1F"${AI_CARD_TAIL}`
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("keeps pl low-9 quotes inside an ASCII-delimited value", () => {
+      const input = `<ExpandableCard title="Czy \u201Epost-AI\u201D oznacza, \u017Ce Ethereum jest bezpieczne?"${AI_CARD_TAIL}`
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("fixes smart delimiters but keeps inner typographic quotes", () => {
+      const input = `<ExpandableCard title=\u201ECzy \u201Epost-AI\u201D oznacza, \u017Ce Ethereum jest bezpieczne?\u201D${AI_CARD_TAIL}`
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(
+        `<ExpandableCard title="Czy \u201Epost-AI\u201D oznacza, \u017Ce Ethereum jest bezpieczne?"${AI_CARD_TAIL}`
+      )
+      expect(fixCount).toBe(1)
+    })
+
+    test("closes an ASCII-opened value on a smart quote", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          '<Card title="Hello\u201D description="World" />'
+        ).content
+      ).toBe('<Card title="Hello" description="World" />')
+    })
+
+    test("fixes smart delimiters next to a nested-brace attribute", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          '<a href=\u201C#x\u201D customEventOptions={{ eventCategory: "a" }}>x</a>'
+        ).content
+      ).toBe('<a href="#x" customEventOptions={{ eventCategory: "a" }}>x</a>')
+    })
+
+    test("accepts a spaced self-closing end after a smart quote", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes("<Card title=\u201CHallo\u201D / >")
+          .content
+      ).toBe('<Card title="Hallo" / >')
+    })
+
+    test("does not merge a value that lost its closer into the next one", () => {
+      for (const input of [
+        "<Card title=\u201CAutomatisiertes DeFi emoji=\u201C:money_with_wings:\u201D description=\u201Cx\u201D/>",
+        "<Card title=\u201Cx\u201D, emoji=\u201Cy\u201D />",
+      ]) {
+        const { content } = fixSmartQuotesInJsxAttributes(input)
+        expect(content).not.toContain('emoji=\u201C:money_with_wings:"')
+        expect(content).toMatch(/emoji=\u201C/)
+      }
+    })
+
+    test("closes a URL value that ends in a query `name=`", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          '<ButtonLink href="https://github.com/x/issues/new?template=a.yaml&title=\u201D>'
+        ).content
+      ).toBe(
+        '<ButtonLink href="https://github.com/x/issues/new?template=a.yaml&title=">'
+      )
+    })
+
+    test("does not take an inner closing quote as a dropped delimiter", () => {
+      for (const input of [
+        '<ExpandableCard title="Was ist \u201EPost-KI\u201C eventCategory="/x">',
+        '<ExpandableCard title="\u4EC0\u4E48\u662F\u201C\u540EAI\u201D eventCategory="/x">',
+        "<ExpandableCard title=\u201ECzy \u201Epost-AI\u201D eventCategory=\u201E/x\u201D>",
+        '<ButtonLink href="/x" title="The \u201Cmerge\u201D isSecondary>',
+      ]) {
+        expect(fixSmartQuotesInJsxAttributes(input).content).toBe(input)
+      }
+    })
+
+    test("still closes on a smart quote after a balanced inner pair", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          "<Card title=\u201CMeaning of \u201Cpost-AI\u201D\u201D />"
+        ).content
+      ).toBe('<Card title="Meaning of \u201Cpost-AI\u201D" />')
+    })
+
+    test("closes a value before a boolean attribute and the next value", () => {
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          "<ExpandableCard title=\u201Cx\u201D isOpen desc=\u201Cy\u201D>"
+        ).content
+      ).toBe('<ExpandableCard title="x" isOpen desc="y">')
+    })
+
+    test("leaves a dropped closing quote for the MDX gate to catch", () => {
+      for (const input of [
+        '<ButtonLink href="/x/ variant="outline">Go</ButtonLink>',
+        '<Card title="foo desc="bar" />',
+        `<ExpandableCard title="Does "post-AI" mean Ethereum is safe from any future AI?"${AI_CARD_TAIL}`,
+      ]) {
+        expect(fixSmartQuotesInJsxAttributes(input).content).toBe(input)
+      }
+    })
+
+    test("fixes delimiters on a multi-line tag and leaves JSX values alone", () => {
+      const input =
+        '<Card\n  title=\u201CLow barrier\u201D\n  icon={<Fish label="a" />}\n  description="Stake any amount."\n/>'
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(
+        '<Card\n  title="Low barrier"\n  icon={<Fish label="a" />}\n  description="Stake any amount."\n/>'
+      )
+      expect(fixCount).toBe(1)
+    })
+
+    test("ends a value before a boolean attribute", () => {
+      const input =
+        '<ExpandableCard title="\u0625\u0644\u0649 \u0645\u0627\u0630\u0627 \u064A\u0631\u0645\u0632 \u0627\u062E\u062A\u0635\u0627\u0631 dapp\u061F" visible>'
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a valid tag with no space between attributes alone", () => {
+      const input = '<a href="/x/"target="_blank">x</a>'
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("fixes smart delimiters with no space between attributes", () => {
+      const input = "<Card title=\u201Cx\u201Ddesc=\u201Cy\u201D />"
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe('<Card title="x"desc="y" />')
+      expect(fixCount).toBe(1)
+    })
+
+    test("fixes delimiters on tags with unquoted or unusual attributes", () => {
+      for (const [input, expected] of [
+        ["<td colspan=2 title=\u201Cx\u201D>", '<td colspan=2 title="x">'],
+        [
+          "<Card title='it's' desc=\u201Cy\u201D />",
+          "<Card title='it's' desc=\"y\" />",
+        ],
+        ["<Card @click=\u201Cx\u201D />", '<Card @click="x" />'],
+      ]) {
+        expect(fixSmartQuotesInJsxAttributes(input).content).toBe(expected)
+      }
+    })
+
+    test("ends a value before a spread or comment", () => {
+      for (const input of [
+        '<Card title="x" {...rest} desc="y" />',
+        '<Card title="x" {/* note */} />',
+      ]) {
+        expect(fixSmartQuotesInJsxAttributes(input).content).toBe(input)
+      }
+      expect(
+        fixSmartQuotesInJsxAttributes(
+          "<Card title=\u201Cx\u201D {...rest} desc=\u201Cy\u201D />"
+        ).content
+      ).toBe('<Card title="x" {...rest} desc="y" />')
+    })
+
+    test("stays fast on deeply nested JSX expressions", () => {
+      const input = "<a b={".repeat(1000) + "}".repeat(1000)
+      const started = Date.now()
+      expect(fixSmartQuotesInJsxAttributes(input).content).toBe(input)
+      expect(Date.now() - started).toBeLessThan(1000)
+    })
+
+    test("keeps the delimiter fallback inside one paragraph", () => {
+      const input = "a<b and \u201Cc\u201D\n\nmore x=\u201Cd\u201D <i>"
+      expect(fixSmartQuotesInJsxAttributes(input).content).toBe(input)
+    })
+
+    test("leaves prose with a stray < untouched", () => {
+      const input = 'Fees stay <b "cheap" for most users'
+      const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
   })
 
   test.describe("stripCrowdinBoilerplate", () => {
@@ -2271,6 +2466,58 @@ author: Ori Pomerantz
 
     test("skips inline code", () => {
       const input = 'Use `<span dir="ltr"\u00BB` for RTL'
+      const { content, fixCount } = fixGuillemetsInHtmlTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves guillemet quotes inside an attribute value", () => {
+      // fr run 48563732016 shipped `title="\u00AB post-IA >` from this input
+      const input =
+        '<ExpandableCard title="\u00AB post-IA \u00BB signifie-t-il qu\'Ethereum est \u00E0 l\'abri de toute IA future ?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">'
+      const { content, fixCount } = fixGuillemetsInHtmlTags(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves guillemets in a value on its own line or single-quoted", () => {
+      for (const input of [
+        '<Card\n  title="Le \u00ABb\u00BB est court"\n/>',
+        "<Card title='\u00AB a \u00BB' />",
+      ]) {
+        const { content, fixCount } = fixGuillemetsInHtmlTags(input)
+        expect(content).toBe(input)
+        expect(fixCount).toBe(0)
+      }
+    })
+
+    test("fixes tag guillemets around text with an apostrophe", () => {
+      for (const [input, expected] of [
+        [
+          '<span dir="ltr"\u00BBl\'abri\u00AB/span\u00BB',
+          '<span dir="ltr">l\'abri</span>',
+        ],
+        [
+          '<span dir="ltr"\u00BBEthereum\'s\u00AB/span\u00BB \u0646\u0635',
+          '<span dir="ltr">Ethereum\'s</span> \u0646\u0635',
+        ],
+        [
+          'texte\n<span dir="ltr"\u00BBl\'abri\n\u00AB/span\u00BB',
+          'texte\n<span dir="ltr">l\'abri\n</span>',
+        ],
+      ]) {
+        expect(fixGuillemetsInHtmlTags(input).content).toBe(expected)
+      }
+    })
+
+    test("leaves guillemets after an inner smart quote inside a value", () => {
+      const input =
+        '<Card title="\u00AB\u041F\u0440\u043E\u0435\u043A\u0442 \u201CX\u201D\u00BB \u044D\u0442\u043E" />'
+      expect(fixGuillemetsInHtmlTags(input).content).toBe(input)
+    })
+
+    test("leaves a guillemet-quoted tag name inside an attribute value", () => {
+      const input = '<Card title="Le mot \u00ABb\u00BB est court" />'
       const { content, fixCount } = fixGuillemetsInHtmlTags(input)
       expect(content).toBe(input)
       expect(fixCount).toBe(0)

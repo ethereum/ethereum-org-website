@@ -129,6 +129,7 @@ These are JSX component attributes that contain human-readable text. Translate e
 - Keeping technical identifiers (variable names, code references) untranslated when they appear
 - Matching the register/tone of UI copy (concise, user-facing)
 - Using Western Arabic numerals (0-9) for any digits. Exception: Urdu (ur) uses Urdu numerals (۰-۹).
+- Never using the > character inside a value
 - Returning ONE translation per input line, in the same order
 
 Attributes to translate:

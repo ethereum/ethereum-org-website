@@ -1,5 +1,12 @@
 # Swahili (sw) -- Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 7.8/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
+
+**Fixed (#147):** `recovery phrase` unified to the site's `kirai cha kurejesha` (was `kifungu cha maneno cha kurejesha` in 3 namespaces and `scams.md`, `kirai cha urejeshaji` in page-security-ethereum, `kikundi cha maneno` in 2 values); `funguo za siri` for passkeys to `vifunguo`, `funguo za faragha` to `funguo za siri` (glossary `ufunguo wa siri`); `nywila` to `nenosiri`; `ulaghai`/`walaghai`/`laghai` to `utapeli`/`matapeli`/`tapeli`; `kodi` (code) to `msimbo`; `kabla ya kukuidhinisha`; resource titles `Surveillance Self-Defense` / `Security in a Box` back to English; `ETH2`; `scams.md` heading `Aina za utapeli za kuangalia` (#150); drifted lines restored (`roadmap/security` 1, `quantum-resistance` 4, `scams` 4).
+
+**Open (warnings):** `feki` and `bandia` both used for `fake`; dev `scams.md` keeps `nywila` and `ulaghai` in unchanged lines; `sarafu-fiche` in one value next to `kripto`.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.2/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

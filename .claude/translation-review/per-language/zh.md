@@ -1,5 +1,12 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: `page-security*.json` (4 new namespaces, read in full), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU and numbers match English.
+
+**Fixed in this branch (#145):** `您` to `你` in `page-security-online.json` (67; tree is `你`); `恢复短语` to `助记词` in all four namespaces and scams.md (dev scams used `助记词`; definition sentence keeps `也称为恢复短语或秘密恢复短语`); `桥接` to glossary `跨链桥`; `万亿美元安全计划` to common's `万亿美元级安全项目`; `social-list-4` rebuilt to one `<strong>` pair like English; `SIM卡劫持` spacing; `(L2)` back to dev `(l2)`; unchanged-line drift restored to dev in roadmap/security (6 lines), quantum-resistance (table rows), misconceptions (frontmatter, headings, `**`), scams (list items, `报案` heading).
+
+**Open (warnings):** scams.md keeps dev `您` (49) against `你` in the JSON; `(PoS)` kept on the Shapella line (dev wording, English has none); `离场测试` for walkaway test is a calque with no glossary entry.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.9/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 

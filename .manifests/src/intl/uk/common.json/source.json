@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-01T04:20:11.426Z",
-  "rootHash": "8ca6eccf2b93",
+  "generatedAt": "2026-12-14T23:05:57.304Z",
+  "rootHash": "95f1adaa3d0c",
   "tree": {
-    "contentHash": "610a34c520a7",
-    "anchorHash": "782baa9b46a8",
+    "contentHash": "74ce527e9c38",
+    "anchorHash": "6c5f6e7c7e37",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -91,6 +91,10 @@
         "contentHash": "3d9e43485a12",
         "anchorHash": "e3b0c44298fc"
       },
+      "ai-resilience": {
+        "contentHash": "2b1d135cd877",
+        "anchorHash": "e3b0c44298fc"
+      },
       "apps": {
         "contentHash": "89dd748442c1",
         "anchorHash": "e3b0c44298fc"
@@ -157,6 +161,10 @@
       },
       "breadcrumb-security-challenges-overview": {
         "contentHash": "2e66138faef2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "breadcrumb-security-ethereum": {
+        "contentHash": "c1bec3464345",
         "anchorHash": "e3b0c44298fc"
       },
       "breadcrumb-what-is-ether": {
@@ -392,6 +400,10 @@
       },
       "docsearch-ask-dismiss": {
         "contentHash": "48845bff334a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-buy-route": {
+        "contentHash": "cc5d89014d45",
         "anchorHash": "e3b0c44298fc"
       },
       "docsearch-ask-busy": {
@@ -1591,6 +1603,10 @@
         "contentHash": "2ebcf10050c2",
         "anchorHash": "e3b0c44298fc"
       },
+      "nav-roadmap-ai-resilience": {
+        "contentHash": "2b1d135cd877",
+        "anchorHash": "e3b0c44298fc"
+      },
       "nav-roadmap-danksharding": {
         "contentHash": "d5c7c6294c3d",
         "anchorHash": "e3b0c44298fc"
@@ -1764,7 +1780,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "nav-hegota-description": {
-        "contentHash": "b352ae9bd7ab",
+        "contentHash": "692fe5c381a2",
         "anchorHash": "e3b0c44298fc"
       },
       "nav-library-label": {
@@ -2312,6 +2328,7 @@
       "adding-videos",
       "adding-wallets",
       "ai-agents",
+      "ai-resilience",
       "apps",
       "aria-toggle-menu-button",
       "aria-toggle-search-button",
@@ -2329,6 +2346,7 @@
       "breadcrumb-resources",
       "breadcrumb-rwa",
       "breadcrumb-security-challenges-overview",
+      "breadcrumb-security-ethereum",
       "breadcrumb-what-is-ether",
       "breadcrumb-what-is-layer-2",
       "bridges",
@@ -2383,6 +2401,7 @@
       "docsearch-ask-answer",
       "docsearch-ask-beta",
       "docsearch-ask-dismiss",
+      "docsearch-ask-buy-route",
       "docsearch-ask-busy",
       "docsearch-ask-disclaimer",
       "docsearch-ask-error",
@@ -2654,6 +2673,7 @@
       "nav-primary",
       "nav-reports-label",
       "nav-roadmap-account-abstraction",
+      "nav-roadmap-ai-resilience",
       "nav-roadmap-danksharding",
       "nav-roadmap-description",
       "nav-roadmap-home",
@@ -2829,5 +2849,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

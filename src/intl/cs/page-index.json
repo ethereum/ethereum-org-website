@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Prozkoumat řešení pro podniky",
   "page-index-simulator-cta": "Vyzkoušejte další průvodce",
   "page-index-latest-updates-title": "Nejnovější aktualizace Etherea",
-  "page-index-latest-updates-cta": "Zobrazit více"
+  "page-index-latest-updates-cta": "Zobrazit více",
+  "page-index-futureproof-title": "Příprava Etherea na kvantové počítače a umělou inteligenci",
+  "page-index-futureproof-description": "Ethereum je dnes před kvantovými počítači a umělou inteligencí v bezpečí. Na tento okamžik se připravuje již roky a tato práce nyní zrychluje. Výzkumníci, vývojáři a týmy klientů vylepšují kryptografii sítě, aby Ethereum zůstalo bezpečné, aniž by slevilo ze svých základních hodnot.",
+  "page-index-futureproof-today-label": "Dnes",
+  "page-index-futureproof-today-value": "Bezpečné",
+  "page-index-futureproof-today-description": "Žádný dnes známý kvantový počítač nedokáže prolomit podpisy Etherea.",
+  "page-index-futureproof-target-label": "Cíl",
+  "page-index-futureproof-target-value": "1. polovina roku 2027",
+  "page-index-futureproof-target-description": "Ambiciózní, ale dosažitelný cíl.",
+  "page-index-futureproof-track-record-label": "Už jsme to dokázali",
+  "page-index-futureproof-track-record-value": "Nulový výpadek",
+  "page-index-futureproof-track-record-description": "Merge změnil motor Etherea za letu. Tentokrát vyměníme zámky.",
+  "page-index-futureproof-cta-primary": "Prozkoumat misi PQAI",
+  "page-index-futureproof-cta-security": "Zůstaňte v bezpečí",
+  "page-index-futureproof-pill": "Ethereum se připravuje na kvantové počítače a umělou inteligenci. <strong>Podívejte se na plán</strong>"
 }

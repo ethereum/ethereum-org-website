@@ -617,6 +617,90 @@ function replacePreamble(text: string, body: string): string {
 // JSON Pipeline
 // ---------------------------------------------------------------------------
 
+// A link target, href value or bare URL; trailing sentence punctuation is not part of a bare one
+const URL_TOKEN_RE =
+  /\]\(([^)\s]+)|\bhref=(?:"([^"]+)"|'([^']+)')|(https?:\/\/[^\s<>"'\])]*[^\s<>"'\]).,;:!?])/g
+
+function urlTokens(text: string): Array<{ url: string; at: number }> {
+  return [...text.matchAll(URL_TOKEN_RE)].map((m) => {
+    const url = m[1] ?? m[2] ?? m[3] ?? m[4]
+    return { url, at: m.index + m[0].indexOf(url) }
+  })
+}
+
+/**
+ * The locale unit with English's URL change applied, when English A -> B
+ * changed nothing but URLs and each changed URL occurs exactly once in A and
+ * in the locale; otherwise null, and the unit goes to the model.
+ */
+export function substituteUrls(
+  englishA: string,
+  englishB: string,
+  locale: string
+): string | null {
+  const [ta, tb, tl] = [englishA, englishB, locale].map(urlTokens)
+  if (ta.length !== tb.length) return null
+  const skeleton = (text: string, tokens: typeof ta) =>
+    tokens.reduceRight(
+      (s, t) => s.slice(0, t.at) + "\0" + s.slice(t.at + t.url.length),
+      text
+    )
+  if (skeleton(englishA, ta) !== skeleton(englishB, tb)) return null
+  const count = (tokens: typeof ta, url: string) =>
+    tokens.filter((t) => t.url === url).length
+  const swaps = ta.flatMap((t, i) => (t.url === tb[i].url ? [] : [i]))
+  if (swaps.length === 0) return null
+  if (
+    swaps.some((i) => count(ta, ta[i].url) !== 1 || count(tl, ta[i].url) !== 1)
+  )
+    return null
+  return swaps
+    .map((i) => ({ ...tl.find((t) => t.url === ta[i].url)!, to: tb[i].url }))
+    .sort((x, y) => y.at - x.at)
+    .reduce(
+      (s, e) => s.slice(0, e.at) + e.to + s.slice(e.at + e.url.length),
+      locale
+    )
+}
+
+/**
+ * Locale values that need no model: keys English renamed with unchanged text
+ * (PR #20137), when the removed keys' values agree, and keys whose English
+ * changed only in URLs, with the URL swapped.
+ */
+export function carriedJsonValues(
+  englishA: string,
+  englishB: string,
+  localeA: string
+): Map<string, string> {
+  const [enA, enB, locA] = [englishA, englishB, localeA].map(
+    (t) => JSON.parse(t) as Record<string, unknown>
+  )
+  const removed = Object.keys(enA).filter(
+    (k) => !Object.hasOwn(enB, k) && typeof enA[k] === "string"
+  )
+  const carried = new Map<string, string>()
+  for (const [key, english] of Object.entries(enB)) {
+    if (typeof english !== "string") continue
+    if (Object.hasOwn(enA, key)) {
+      const [before, locale] = [enA[key], locA[key]]
+      if (typeof before !== "string" || typeof locale !== "string") continue
+      // An untranslated value is the model's to translate
+      if (stillEnglish(before, locale)) continue
+      const moved = substituteUrls(before, english, locale)
+      if (moved !== null) carried.set(key, moved)
+      continue
+    }
+    const values = new Set(
+      removed
+        .filter((k) => enA[k] === english && typeof locA[k] === "string")
+        .map((k) => locA[k] as string)
+    )
+    if (values.size === 1) carried.set(key, [...values][0])
+  }
+  return carried
+}
+
 function pipelineJson(
   englishA: string,
   englishB: string,
@@ -635,8 +719,10 @@ function pipelineJson(
   const unchangedIds = new Set(dr.unchanged.map((e) => e.id))
   const inertIds = new Set(dr.inertDrift.map((e) => e.id))
   const translatableIds = new Set(dr.translatableDrift.map((e) => e.id))
-  const addedIds = new Set(dr.added.map((e) => e.id))
+  // A key English renamed with its text unchanged is a new key to the locale
+  const addedIds = new Set([...dr.added, ...dr.renamed].map((e) => e.id))
   const removedIds = new Set(dr.removed.map((e) => e.id))
+  const carried = carriedJsonValues(englishA, englishB, localeA)
 
   const result: Record<string, unknown> = {}
 
@@ -644,7 +730,8 @@ function pipelineJson(
     if (removedIds.has(key)) continue
 
     if (addedIds.has(key)) {
-      result[key] = llm ? llm(key, String(enB[key])) : enB[key]
+      const kept = carried.get(key)
+      result[key] = kept ?? (llm ? llm(key, String(enB[key])) : enB[key])
       continue
     }
 
@@ -693,7 +780,10 @@ function pipelineJson(
     }
 
     if (translatableIds.has(key)) {
-      result[key] = llm ? llm(key, String(enB[key])) : (locA[key] ?? enB[key])
+      const kept = carried.get(key)
+      if (kept !== undefined) result[key] = kept
+      else if (!llm) result[key] = locA[key] ?? enB[key]
+      else result[key] = llm(key, String(enB[key]))
       continue
     }
 
@@ -847,6 +937,8 @@ function route(
     ...addedIds,
     ...renamedRetranslateIds,
     ...translatableFmIds,
+    // A renamed key is new to the locale; only markdown applies renames
+    ...(format === "json" ? dr.renamed.map((e) => e.id) : []),
   ])
 
   return { addedIds, renamedOldIds, llmSectionIds }
@@ -909,11 +1001,15 @@ function routeMarkdown(
   return routing
 }
 
-/** Section IDs the LLM must translate for this English diff. */
+/**
+ * Section IDs the LLM must translate for this English diff. With the locale
+ * file, a JSON key whose value `carriedJsonValues` carries over is left out.
+ */
 export function getLlmSectionIds(
   englishA: string,
   englishB: string,
   format: "markdown" | "json",
+  localeA?: string,
   config: Partial<ContentTreeConfig> = PIPELINE_CONFIG
 ): string[] {
   const parse = format === "markdown" ? parseMarkdown : parseJson
@@ -925,11 +1021,15 @@ export function getLlmSectionIds(
     dr: diff(treeA, treeB),
     cs: extractChanges(treeA, treeB),
   }
-  const routing =
-    format === "markdown"
-      ? routeMarkdown(englishA, englishB, trees)
-      : route(trees, "json")
-  return [...routing.llmSectionIds]
+  if (format === "markdown")
+    return [...routeMarkdown(englishA, englishB, trees).llmSectionIds]
+  const carried =
+    localeA === undefined
+      ? new Map<string, string>()
+      : carriedJsonValues(englishA, englishB, localeA)
+  return [...route(trees, "json").llmSectionIds].filter(
+    (id) => !carried.has(id)
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -1519,8 +1619,9 @@ function headingTexts(text: string): Map<string, string> {
 
 /**
  * A heading English left unchanged keeps the locale's wording. A retranslated
- * section sometimes comes back with its heading in English, undoing a
- * translation nothing asked to change (known-patterns #121).
+ * section sometimes comes back with its heading echoed, in English
+ * (known-patterns #121) or reworded, undoing a translation nothing asked to
+ * change.
  */
 export function restoreUnchangedHeadings(
   englishA: string,
@@ -1529,9 +1630,17 @@ export function restoreUnchangedHeadings(
   merged: string
 ): string {
   const [enA, enB, locA] = [englishA, englishB, localeA].map(headingTexts)
-  // A locale heading that is itself English (an untranslated older wording)
-  // is no translation to protect
+  // A locale heading in any English wording, still English by similarity, or
+  // with other numbers is no translation to protect
   const englishWording = new Set([...enA.values(), ...enB.values()])
+  // A heading of only English words (`How staking works`, `Non-Fungible
+  // Tokens`) is English too, however far its bigrams are from the current one
+  const stem = (w: string) => w.toLowerCase().replace(/(?:ing|ed|es|s)$/, "")
+  const words = (t: string) => t.match(/\p{L}+/gu) ?? []
+  const vocabulary = new Set(words(englishA + englishB).map(stem))
+  const allEnglish = (t: string) =>
+    words(t).length > 0 &&
+    words(t).every((w) => /^[A-Za-z]+$/.test(w) && vocabulary.has(stem(w)))
   const lines = merged.split("\n")
   for (const h of scanHeadings(merged)) {
     const parts = splitHeading(lines[h.lineIdx])
@@ -1540,7 +1649,7 @@ export function restoreUnchangedHeadings(
     const before = locA.get(parts.id)
     if (english === undefined || before === undefined) continue
     if (enA.get(parts.id) !== english || englishWording.has(before)) continue
-    if (parts.text !== english) continue
+    if (allEnglish(before) || !keepable([english], [before], true)) continue
     lines[h.lineIdx] = `${parts.prefix}${before}${parts.suffix}`
   }
   return lines.join("\n")
@@ -1607,17 +1716,47 @@ function blockFingerprint(block: string[]): string {
 /**
  * Locale-to-English length ratios of a section's longer prose blocks agree
  * within 2x when the blocks really pair up; a paragraph merged in one place and
- * split in another keeps every shape but breaks the ratio.
+ * split in another keeps every shape but breaks the ratio. Blocks are picked by
+ * full length, as `isShort` does, so each is checked here or there; the ratio
+ * is of prose, which translation rewrites, and a block with none has no ratio.
  */
 function ratiosAgree(english: string[][], locale: string[][]): boolean {
+  // A prose-less block (bare URL, code) has no ratio: its partner must have none either
+  if (english.some((b, i) => hasProse(b) !== hasProse(locale[i]))) return false
   const ratios = english
-    .map((b, i) => [b.join("\n").length, locale[i].join("\n").length])
-    .filter(([en]) => en >= 60)
+    .flatMap((b, i) =>
+      isShort(b) || !hasProse(b)
+        ? []
+        : [[proseLength(b), proseLength(locale[i])]]
+    )
     .map(([en, loc]) => loc / en)
   if (ratios.length < 2) return true
   const median = [...ratios].sort((x, y) => x - y)[ratios.length >> 1]
   return ratios.every((r) => r >= median / 2 && r <= median * 2)
 }
+
+/**
+ * The text a translation rewrites: no code spans, link targets, URLs, tags or
+ * fixed attribute values (`eventName`), which it leaves as they are.
+ */
+const translatableText = (t: string) =>
+  t
+    .replace(/`[^`\n]*`/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/([\w-]+)=("[^"]*"|'[^']*'|\{[^}]*\})/g, (_, name, value) =>
+      TRANSLATABLE_KEYS.has(name) ? ` ${value.slice(1, -1)} ` : " "
+    )
+    .replace(/<\/?[\w.]+|\/?>/g, " ")
+
+/** A unit's translatable text without list markers. */
+const prose = (block: string[]) =>
+  translatableText(block.map((l) => l.replace(MARKER_RE, "")).join("\n")).trim()
+
+const proseLength = (block: string[]) => prose(block).length
+
+/** Whether a unit has words to translate; a bare URL, code or `[`/`![]` residue has none. */
+const hasProse = (block: string[]) => /[\p{L}\p{N}]/u.test(prose(block))
 
 function bigrams(text: string): Map<string, number> {
   const t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -1629,9 +1768,24 @@ function bigrams(text: string): Map<string, number> {
   return out
 }
 
+function wordCounts(text: string): Map<string, number> {
+  const out = new Map<string, number>()
+  for (const w of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    out.set(w, (out.get(w) ?? 0) + 1)
+  return out
+}
+
 /** Dice coefficient over character bigrams; script-agnostic, so CJK works too. */
 function similarity(a: string, b: string): number {
-  const [x, y] = [bigrams(a), bigrams(b)]
+  return dice(bigrams(a), bigrams(b))
+}
+
+/** Dice coefficient over words; a CJK run is one word, so it stays low. */
+function wordSimilarity(a: string, b: string): number {
+  return dice(wordCounts(a), wordCounts(b))
+}
+
+function dice(x: Map<string, number>, y: Map<string, number>): number {
   let shared = 0
   let total = 0
   for (const [g, n] of x) {
@@ -1645,13 +1799,19 @@ function similarity(a: string, b: string): number {
 // Zero code points of the native digit sets our locales use
 const DIGIT_ZEROS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xc66, 0xff10]
 
+// Non-Latin letters glued to a number are a suffix (`2022లో`) or an unspaced
+// script (`2021年`), never part of a name like `L2`
+const NON_LATIN_LETTER_RE = /(?!\p{Script=Latin})\p{L}/gu
+
 /** Standalone numbers in order, native digits read as ASCII; `L2`, `web3` are names. */
 function numbers(text: string): string {
-  const ascii = text.replace(/\p{Nd}/gu, (d) => {
-    const cp = d.codePointAt(0) ?? 0
-    const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
-    return zero === undefined ? d : String(cp - zero)
-  })
+  const ascii = text
+    .replace(/\p{Nd}/gu, (d) => {
+      const cp = d.codePointAt(0) ?? 0
+      const zero = DIGIT_ZEROS.find((z) => cp >= z && cp <= z + 9)
+      return zero === undefined ? d : String(cp - zero)
+    })
+    .replace(NON_LATIN_LETTER_RE, " ")
   return (ascii.match(/(?<![\p{L}\d])\d+(?![\p{L}\d])/gu) ?? []).join(" ")
 }
 
@@ -1746,9 +1906,15 @@ const proseFence = (line: string) =>
 /**
  * The locale's text for an English unit (block or list item) English left
  * unchanged, when it can stand in for it: a translation (not English still),
- * carrying the same links, code spans and numbers, and no fence.
+ * carrying the same links, code spans and numbers, and no fence. Links and code
+ * may sit in another order (`[EIP-2930]` after `[Berlin]`) only when `anyOrder`:
+ * the unit's set of them is its own among its siblings.
  */
-function keepable(english: string[], locale: string[]): boolean {
+function keepable(
+  english: string[],
+  locale: string[],
+  anyOrder: boolean
+): boolean {
   // Openers only: a closing fence is bare, its opener decides
   const openers = (unit: string[]) => {
     let open = false
@@ -1758,28 +1924,102 @@ function keepable(english: string[], locale: string[]): boolean {
     return false
   // An indented block is a list continuation or indented code, never standalone
   if (/^\s/.test(english[0]) || /^\s/.test(locale[0])) return false
-  const [en, loc] = [unitKey(english), unitKey(locale)]
-  // Still English? Judged on the words: a long shared URL or code span would
-  // make a translated list of links look untranslated
-  const words = (t: string) =>
-    t
-      .replace(/`[^`\n]*`/g, " ")
-      .replace(/\]\([^)]*\)/g, "]")
-      .replace(/https?:\/\/\S+/g, " ")
-  if (loc === en || similarity(words(loc), words(en)) >= 0.7) return false
+  // No prose means nothing pins it to its locale block (a bare URL), and an
+  // aligned one is English as it stands anyway
+  if (!hasProse(english)) return false
+  if (stillEnglish(unitKey(english), unitKey(locale))) return false
   return (
-    blockFingerprint(locale) === blockFingerprint(english) &&
-    numbers(loc) === numbers(en)
+    (anyOrder
+      ? blockTokens(locale) === blockTokens(english)
+      : blockFingerprint(locale) === blockFingerprint(english)) &&
+    numbersKept(english, locale)
   )
+}
+
+/**
+ * Whether `locale` is `english` untranslated, judged on the words: a long
+ * shared URL or code span would make a translated list of links look
+ * untranslated, and a component's tag and fixed attributes (`eventName`) one
+ * whose title is translated.
+ */
+function stillEnglish(english: string, locale: string): boolean {
+  const [loc, en] = [locale, english].map(translatableText)
+  // Bigrams alone read German compounds of English terms
+  // (`PQ-Signaturaggregation`) as English; whole words do not
+  return (
+    locale === english ||
+    (similarity(loc, en) >= 0.7 && wordSimilarity(loc, en) >= 0.6)
+  )
+}
+
+const isShort = (unit: string[]) => unitKey(unit).length < 60
+
+/** Latin words of 3+ letters outside link targets, lowercased. */
+const latinWords = (unit: string[]) =>
+  new Set(
+    (
+      unitKey(unit)
+        .replace(/\]\([^)]*\)/g, "]")
+        .match(/[A-Za-z]{3,}/g) ?? []
+    ).map((w) => w.toLowerCase())
+  )
+
+/**
+ * Units not to keep because a short one (under the 60 characters
+ * `ratiosAgree` judges) may sit in another order in the locale. A Latin word an
+ * English short unit shares with the locale must sit in its own unit, or
+ * nothing is kept; a short unit swapped with any unit of its kind must clearly
+ * break their length ratios or be shown by shared words, or every short unit
+ * and that partner go to the model.
+ */
+function unprovenOrder(english: string[][], locale: string[][]): Set<number> {
+  const short = english.flatMap((u, i) => (isShort(u) ? [i] : []))
+  const all = new Set(english.keys())
+  const words = locale.map(latinWords)
+  const anywhere = new Set(words.flatMap((w) => [...w]))
+  // A word proves order only when it tells the two units apart
+  const separates = (i: number, k: number) => {
+    const other = latinWords(english[k])
+    return [...latinWords(english[i])].some(
+      (w) => words[i].has(w) && !other.has(w)
+    )
+  }
+  for (const i of short)
+    if (
+      [...latinWords(english[i])].some(
+        (w) => anywhere.has(w) && !words[i].has(w)
+      )
+    )
+      return all
+  const out = new Set<number>()
+  const len = (u: string[]) => Math.max(unitKey(u).length, 1)
+  for (const i of short)
+    for (let k = 0; k < english.length; k++) {
+      if (k === i || blockKind(english[i]) !== blockKind(english[k])) continue
+      const [ei, ek, li, lk] = [
+        english[i],
+        english[k],
+        locale[i],
+        locale[k],
+      ].map(len)
+      const kept = Math.abs(Math.log(li / ei) - Math.log(lk / ek))
+      const swapped = Math.abs(Math.log(lk / ei) - Math.log(li / ek))
+      if (swapped - kept >= Math.log(1.3) || separates(i, k) || separates(k, i))
+        continue
+      out.add(k)
+      for (const x of short) out.add(x)
+    }
+  return out
 }
 
 /**
  * Before a changed section goes to the model, swap each block or list item
  * English left byte-identical for a marker, and keep the locale's text for it
- * (known-patterns #130-#138). The model translates only what changed and keeps
- * the markers; `restoreKeptBlocks` puts the locale's text back by marker, so
- * no unit is ever paired by guesswork. A section is left whole unless the
- * locale mirrors old English block for block.
+ * (known-patterns #130-#138); one whose English changed only in URLs is kept
+ * with the URLs swapped (`substituteUrls`). The model translates only what
+ * changed and keeps the markers; `restoreKeptBlocks` puts the locale's text
+ * back by marker, so no unit is ever paired by guesswork. A section is left
+ * whole unless the locale mirrors old English block for block.
  */
 export function liftUnchangedBlocks(
   english: string,
@@ -1798,27 +2038,60 @@ export function liftUnchangedBlocks(
   const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
   const sameMarker = (x: string, y: string) =>
     x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
+  const unproven = unprovenOrder(a, loc)
+  const ownA = ownTokens(a)
   for (const [i, j] of pairs)
-    if (keepable(a[i], loc[i]) && sameMarker(loc[i][0], b[j][0]))
+    if (
+      !unproven.has(i) &&
+      keepable(a[i], loc[i], ownA(i)) &&
+      sameMarker(loc[i][0], b[j][0])
+    )
       replaced.set(j, [keep(loc[i])])
-  // A list with one changed item is a changed block: keep its other items
+  const urlMoved = (x: string[], y: string[], l: string[]) =>
+    substituteUrls(unitKey(x), unitKey(y), unitKey(l))?.split("\n") ?? null
   for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+    const moved = urlMoved(a[i], b[j], loc[i])
+    if (
+      moved &&
+      !unproven.has(i) &&
+      keepable(a[i], loc[i], ownA(i)) &&
+      sameMarker(loc[i][0], b[j][0])
+    ) {
+      replaced.set(j, [keep(moved)])
+      continue
+    }
+    // A list with one changed item is a changed block: keep its other items
     if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
     // A fence inside the list would hide items from the splitter
     if ([a[i], b[j], loc[i]].some((u) => u.some((l) => FENCE_LINE_RE.test(l))))
       continue
     const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
-    if (!sameShapes(ia, iloc)) continue
+    if (!sameShapes(ia, iloc) || !ratiosAgree(ia, iloc)) continue
+    const unprovenItems = unprovenOrder(ia, iloc)
+    const ownItem = ownTokens(ia)
     const keptItems = new Map<number, string>()
-    for (const [x, y] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+    const itemPairs = lcsPairs(ia.map(unitKey), ib.map(unitKey))
+    const candidates: Array<[number, number, string[] | null]> = [
+      ...itemPairs.map(([x, y]): [number, number, string[]] => [x, y, iloc[x]]),
+      ...gapPairs(itemPairs, ia.length, ib.length).map(
+        ([x, y]): [number, number, string[] | null] => [
+          x,
+          y,
+          urlMoved(ia[x], ib[y], iloc[x]),
+        ]
+      ),
+    ]
+    for (const [x, y, text] of candidates)
       if (
-        keepable(ia[x], iloc[x]) &&
+        text &&
+        !unprovenItems.has(x) &&
+        keepable(ia[x], iloc[x], ownItem(x)) &&
         // Rebasing a multi-line item onto another marker would break its nesting
         (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
       )
         keptItems.set(
           y,
-          keep(withMarker(iloc[x], ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
+          keep(withMarker(text, ib[y][0]), ib[y][0].match(/^\s*/)?.[0])
         )
     if (keptItems.size > 0)
       replaced.set(
@@ -1842,6 +2115,12 @@ export function liftUnchangedBlocks(
 /** A block's link targets and code spans, sorted: SOV locales reorder them. */
 const blockTokens = (block: string[]) =>
   blockFingerprint(block).split("\0").filter(Boolean).sort().join("\0")
+
+/** Whether unit `i`'s links and code, as a set, are its alone among `units`. */
+function ownTokens(units: string[][]): (i: number) => boolean {
+  const sets = units.map(blockTokens)
+  return (i) => sets.filter((t) => t === sets[i]).length === 1
+}
 
 const blockKind = (block: string[]) => blockShape(block).split(":")[0]
 
@@ -2024,4 +2303,232 @@ export function restoreKeptBlocks(
       return m ? keep.kept[Number(m[1])] : line
     })
     .join("\n")
+}
+
+/** Index pairs of identical `a` and `b` lines in diff order. */
+function sameLinePairs(a: string[], b: string[]): Array<[number, number]> {
+  let head = 0
+  while (head < a.length && head < b.length && a[head] === b[head]) head++
+  let tail = 0
+  while (
+    tail < a.length - head &&
+    tail < b.length - head &&
+    a[a.length - 1 - tail] === b[b.length - 1 - tail]
+  )
+    tail++
+  const [ma, mb] = [
+    a.slice(head, a.length - tail),
+    b.slice(head, b.length - tail),
+  ]
+  // The LCS table is quadratic: past this size the middle pairs nothing
+  const middle =
+    ma.length * mb.length > 4_000_000
+      ? []
+      : lcsPairs(ma, mb).map(([i, j]): [number, number] => [i + head, j + head])
+  const ends = (n: number, from: (k: number) => [number, number]) =>
+    Array.from({ length: n }, (_, k) => from(k))
+  return [
+    ...ends(head, (k) => [k, k]),
+    ...middle,
+    ...ends(tail, (k) => [a.length - tail + k, b.length - tail + k]),
+  ]
+}
+
+/**
+ * Lines of `baseline` (the locale file) whose English did not change from
+ * `englishA` to `englishB`: frontmatter fields, whole sections, and blocks and
+ * list items of changed sections where the locale mirrors old English.
+ */
+function unchangedEnglishLines(
+  baseline: string,
+  englishA: string,
+  englishB: string
+): Set<number> {
+  const lines = baseline.split("\n")
+  const out = new Set<number>()
+  const add = (start: number, end: number) => {
+    for (let i = start; i < end; i++) out.add(i)
+  }
+  const fmEnd =
+    lines[0]?.trim() === "---"
+      ? lines.findIndex((l, i) => i > 0 && l.trim() === "---")
+      : -1
+  if (fmEnd > 0) {
+    const [fa, fb] = [englishA, englishB].map(
+      (t) =>
+        (parseFrontmatterDoc(t)?.doc.toJSON() ?? {}) as Record<string, unknown>
+    )
+    out.add(0)
+    out.add(fmEnd)
+    let key: string | null = null
+    for (let i = 1; i < fmEnd; i++) {
+      key = lines[i].match(/^([\w-]+):/)?.[1] ?? key
+      if (key !== null && JSON.stringify(fa[key]) === JSON.stringify(fb[key]))
+        out.add(i)
+    }
+  }
+  const bodyStart = fmEnd > 0 ? fmEnd + 1 : 0
+  const heads = scanHeadings(baseline).filter((h) => h.lineIdx >= bodyStart)
+  const units = [
+    {
+      id: PREAMBLE_ID,
+      start: bodyStart,
+      end: heads[0]?.lineIdx ?? lines.length,
+    },
+    ...heads.map((h, k) => ({
+      id: h.id,
+      start: h.lineIdx,
+      end: heads[k + 1]?.lineIdx ?? lines.length,
+    })),
+  ]
+  const englishOf = (text: string, id: string) => {
+    const range =
+      id === PREAMBLE_ID ? preambleRange(text) : findSection(text, id)
+    return range ? text.slice(range.start, range.end) : null
+  }
+  // A repeated id names more than one section: findSection sees only the first
+  const once = (id: string) =>
+    [baseline, englishA, englishB].every(
+      (t) => scanHeadings(t).filter((h) => h.id === id).length <= 1
+    )
+  for (const { id, start, end } of units) {
+    if (id === null || (id !== PREAMBLE_ID && !once(id))) continue
+    const [ea, eb] = [englishA, englishB].map((t) => englishOf(t, id))
+    if (ea === null || eb === null) continue
+    if (ea.trimEnd() === eb.trimEnd()) {
+      add(start, end)
+      continue
+    }
+    const ranges = blockRanges(lines, start, end)
+    const [a, b] = [ea, eb].map(blocksOf)
+    const loc = ranges.map(([s, e]) => lines.slice(s, e))
+    if (!sameShapes(a, loc) || !ratiosAgree(a, loc)) continue
+    const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
+    for (const [i] of pairs) add(...ranges[i])
+    for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
+      if (!LIST_ITEM_RE.test(a[i][0]) || !LIST_ITEM_RE.test(b[j][0])) continue
+      const [ia, ib] = [a[i], b[j]].map(listItems)
+      const il = listItemRanges(loc[i])
+      if (ia.length !== il.length) continue
+      for (const [x] of lcsPairs(ia.map(unitKey), ib.map(unitKey)))
+        add(ranges[i][0] + il[x][0], ranges[i][0] + il[x][1])
+    }
+  }
+  return out
+}
+
+// Values YAML needs quoted, or would read as another type unquoted (`2`,
+// `yes`, a date, `1:30`, empty): quoting them is a real fix, never cosmetic
+const YAML_NEEDS_QUOTES_RE =
+  /^[#&*!|>%@`'"[{?,-]|: | #|:$|^$|^[-+]?\d[\d_]*(?::[0-5]?\d)+(?:\.\d*)?$|^(?:[-+]?(?:\d[\d_]*(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?|0x[\da-f]+|0o[0-7]+|true|false|null|yes|no|on|off|y|n|~|[-+]?\.inf|\.nan|\d{4}-\d\d?-\d\d?(?:[Tt ].*)?)$/i
+
+/**
+ * The sanitizer's edit only changed an all-lowercase or all-caps parenthesized
+ * abbreviation's case (`(l2)`) outside links, URLs and code; a frontmatter
+ * line's quoting; or whitespace runs and trailing whitespace. Real fixes
+ * (ICU apostrophes, hrefs, tags, brands, `Github`, `Eth2` outside parentheses)
+ * differ in more and stand.
+ */
+function cosmeticEdit(
+  before: string,
+  after: string,
+  frontmatter = false
+): boolean {
+  if (before === after) return false
+  const unquote = (_: string, key: string, dq?: string, sq?: string) => {
+    const value =
+      dq !== undefined ? dq.replace(/\\(.)/g, "$1") : sq!.replace(/''/g, "'")
+    return YAML_NEEDS_QUOTES_RE.test(value) ? _ : key + value
+  }
+  const norm = (t: string) => {
+    const quoted = frontmatter
+      ? t.replace(
+          /^([\w-]+:\s+)(?:"((?:[^"\\]|\\.)*)"|'((?:[^']|'')*)')\s*$/,
+          unquote
+        )
+      : t
+    return quoted
+      .replace(
+        // `(L2s)` is the sanitizer's plural of `(l2s)`
+        /(\]\([^)]*\)|https?:\/\/\S+|`[^`\n]*`)|\(([a-z0-9]{1,6}|[A-Z0-9]{1,6})(s?)\)/g,
+        (_, opaque?: string, abbr?: string, plural?: string) =>
+          opaque ?? `(${abbr!.toLowerCase()}${plural})`
+      )
+      .replace(/(?<=\S)[ \t]+(?=\S)/g, " ")
+      .replace(/\s+$/, "")
+  }
+  return norm(before) === norm(after)
+}
+
+/** Undo sanitizer edits to committed text whose English did not change (`(l2)`, frontmatter quoting; PRs #20149, #20158). */
+export function keepCommittedText(
+  fileType: "markdown" | "json",
+  before: string,
+  after: string,
+  baseline: string,
+  baselineEnglish: string,
+  english: string
+): string {
+  if (fileType === "json") {
+    let pre: Record<string, unknown>
+    let post: Record<string, unknown>
+    let base: Record<string, unknown>
+    let enA: Record<string, unknown>
+    let enB: Record<string, unknown>
+    try {
+      ;[pre, post, base, enA, enB] = [
+        before,
+        after,
+        baseline,
+        baselineEnglish,
+        english,
+      ].map((t) => JSON.parse(t))
+    } catch {
+      return after
+    }
+    const carried = carriedJsonValues(baselineEnglish, english, baseline)
+    const committed = (k: string) =>
+      Object.hasOwn(base, k)
+        ? pre[k] === base[k] &&
+          Object.hasOwn(enA, k) &&
+          JSON.stringify(enA[k]) === JSON.stringify(enB[k])
+        : carried.get(k) === pre[k]
+    let changed = false
+    for (const [k, v] of Object.entries(post)) {
+      if (typeof v !== "string" || typeof pre[k] !== "string") continue
+      if (!committed(k) || !cosmeticEdit(pre[k] as string, v)) continue
+      post[k] = pre[k]
+      changed = true
+    }
+    if (!changed) return after
+    return JSON.stringify(post, null, 2) + (after.endsWith("\n") ? "\n" : "")
+  }
+  const [pre, post, base] = [before, after, baseline].map((t) => t.split("\n"))
+  // Committed: paired by diff with a baseline line whose English is unchanged
+  const unchanged = unchangedEnglishLines(baseline, baselineEnglish, english)
+  const committed = new Set(
+    sameLinePairs(base, pre)
+      .filter(([x]) => unchanged.has(x))
+      .map(([, i]) => i)
+  )
+  const fmEnd =
+    pre[0]?.trim() === "---"
+      ? pre.findIndex((l, i) => i > 0 && l.trim() === "---")
+      : -1
+  let open = false
+  const code = pre.map((line) => {
+    const fence = FENCE_LINE_RE.test(line)
+    const inside = open || fence
+    if (fence) open = !open
+    return inside
+  })
+  const pairs = sameLinePairs(pre, post)
+  for (const [i, j] of gapPairs(pairs, pre.length, post.length))
+    if (
+      !code[i] &&
+      committed.has(i) &&
+      cosmeticEdit(pre[i], post[j], i < fmEnd)
+    )
+      post[j] = pre[i]
+  return post.join("\n")
 }

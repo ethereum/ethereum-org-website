@@ -1,24 +1,16 @@
 ---
 title: "Hegotá"
 metaTitle: "Heze-Bogotá (Hegotá)"
-description: "Hegotá ist das nach Glamsterdam geplante Ethereum-Upgrade. Erfahren Sie mehr über das Hauptmerkmal FOCIL für Zensurresistenz und Frame-Transaktionen für Konten."
+description: "Hegotá ist das Ethereum-Upgrade, das nach Glamsterdam geplant ist. Erfahren Sie mehr über Frame-Transaktionen, die es Konten ermöglichen, neue Signaturtypen zu übernehmen, und die anderen bisher geplanten Änderungen."
 lang: de
 template: upgrade
 ---
 
 Hegotá ist das [Ethereum](/)-Netzwerk-Upgrade, das voraussichtlich auf [Glamsterdam](/roadmap/glamsterdam/) folgen wird. Der Name setzt sich zusammen aus „Bogotá“ (Upgrade der Ausführungsschicht, benannt nach einem früheren Devcon-Standort) und „Heze“ (Upgrade der Konsensschicht, benannt nach einem Stern).
 
-Hegotá befindet sich in einer frühen Planungsphase. Das Hauptmerkmal (Headliner) wurde bereits ausgewählt und eine zweite Änderung ist inzwischen geplant, aber über den restlichen Umfang wird noch entschieden und es stehen noch keine Termine fest.
+Hegotá befindet sich in einer frühen Planungsphase. Bisher sind vier Änderungen für die Aufnahme vorgesehen, angeführt von Frame-Transaktionen, aber der volle Umfang und die Aktivierungsdaten stehen noch nicht fest.
 
-## Hauptmerkmal: FOCIL {#focil}
-
-<EipTag upgrade="hegota" id={7805} />
-
-Bei durch die Fork-Wahl erzwungenen Inklusionslisten (Fork-choice enforced inclusion lists, FOCIL oder EIP-7805) geht es um [Zensurresistenz](/roadmap/security/#censorship-resistance): Es soll sichergestellt werden, dass eine gültige Transaktion in einen Block aufgenommen wird, selbst wenn die Personen, die Blöcke erstellen (Block-Builder), sie lieber weglassen würden.
-
-Heute erstellt ein einzelner [Validator](/glossary/#validator) jeden Block und entscheidet, welche Transaktionen er enthält. Jeder, der genügend Block-Builder beeinflussen kann, kann daher eine Transaktion verzögern, und ein Benutzer hat keine andere Möglichkeit, dies zu erzwingen, als zu warten und zu hoffen.
-
-FOCIL verteilt diese Entscheidung auf viele Validatoren. Ein Komitee schlägt jeweils eine Liste von Transaktionen vor, die aufgenommen werden sollten, und die Regeln des Protokolls verpflichten den Block-Builder, diese Listen zu berücksichtigen. Die Zensur einer Transaktion ist somit nicht länger etwas, das eine Partei allein tun kann.
+In einem [Update vom 8. Dezember](https://blog.ethereum.org/2026/12/08/pqai-2) erklärte die Ethereum Foundation, dass sie das erste Quartal 2027 für Hegotá im Mainnet anstrebt, um Post-Quanten-Schutz auf die Ausführungsschicht von Ethereum zu bringen. Ein separater Vorschlag für Post-Quanten-Schutz auf der Konsensschicht im selben Quartal wird noch entwickelt. Dies sind Ziele, keine bestätigten Aktivierungsdaten.
 
 ## Frame-Transaktionen {#frame-transactions}
 
@@ -32,16 +24,29 @@ Eine Frame-Transaktion verlagert die Überprüfung in das Konto selbst. Das Kont
 
 Da das Konto seine eigenen Regeln wählt, kann es auch ein Signaturschema wählen, das ein Quantencomputer nicht knacken könnte. Das macht dies zu einem Schritt in Richtung [Quantenresistenz](/roadmap/security/#quantum-resistance) sowie zu besseren Wallets.
 
+## Weitere geplante Änderungen {#other-scheduled-changes}
+
+- **Post-Quanten-Schlüsselregistrierung (EIP-8483)**: Ermöglicht es [Validatoren](/glossary/#validator) und Block-Buildern, im Vorfeld eines zukünftigen Wechsels zu Post-Quanten-Signaturen einen quantenresistenten öffentlichen Schlüssel zu registrieren. Die Registrierung eines Schlüssels allein aktiviert noch nichts.
+- **Keine neuen 0x00-Validatoren (EIP-8365)**: Verhindert, dass neue Validatoren mit den ursprünglichen `0x00` [Auszahlungsberechtigungen](/staking/withdrawals/) erstellt werden. Nach dem Upgrade erstellt eine Einzahlung, die einen solchen Validator erstellen würde, keinen Validator, und die Core-Entwickler [stimmten zu, dass dessen ETH verbrannt werden](https://forkcast.org/calls/acdc/193/). Bestehende `0x00`-Validatoren funktionieren weiterhin und können ihre Berechtigungen immer noch aktualisieren.
+- **Beacon-Chain-Bereinigung (EIP-8015)**: Entfernt alte Einzahlungs- und `eth1data`-Felder aus der Beacon Chain, die nicht mehr benötigt werden, seit Einzahlungen in [Pectra](/roadmap/pectra/) in das Protokoll verschoben wurden.
+
 ## Was sonst noch in Hegotá enthalten ist {#scope}
 
-Das ist noch nicht entschieden. FOCIL und Frame-Transaktionen sind die beiden bisher geplanten Änderungen; Dutzende weitere wurden vorgeschlagen, aber noch ist nichts davon endgültig beschlossen. Diese Seite wird kurz bleiben, bis der Umfang feststeht – den aktuellen Stand der Diskussion finden Sie in den unten stehenden Ressourcen.
+Der volle Umfang steht noch nicht fest. Die Core-Entwickler [streben an, ihn im Dezember 2026 final festzulegen](https://forkcast.org/calls/acde/250/). Den Status jedes Vorschlags finden Sie in den unten stehenden Ressourcen.
 
-Zu den Vorschlägen, deren Aufnahme derzeit in Betracht gezogen wird, gehören EIP-3298, EIP-7668, EIP-7906, EIP-7979, EIP-8015, EIP-8131, EIP-8163, EIP-8198, EIP-8250, EIP-8253, EIP-8272, EIP-8279 und EIP-8365. In Betracht gezogen zu werden bedeutet, dass Client-Teams einen Vorschlag evaluieren, und nicht, dass er definitiv in Hegotá ausgeliefert wird.
+Zu den Vorschlägen, die derzeit für die Aufnahme in Betracht gezogen werden, gehören EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 und EIP-8360. In Betracht gezogen zu werden bedeutet, dass Client-Teams einen Vorschlag evaluieren, nicht, dass er in Hegotá ausgeliefert wird.
+
+## FOCIL {#focil}
+
+Fork-Choice Enforced Inclusion Lists (FOCIL oder EIP-7805) wurden als das Highlight der Konsensschicht für Hegotá vorgeschlagen. Die Core-Entwickler [lehnten FOCIL für Hegotá am 10. Dezember 2026 ab](https://forkcast.org/calls/acdc/193/), nachdem seine Befürworter ihre Unterstützung zurückgezogen hatten, sodass es nicht mehr Teil dieses Upgrades ist.
+
+Bei FOCIL geht es um [Zensurresistenz](/roadmap/security/#censorship-resistance): Es soll sichergestellt werden, dass eine gültige Transaktion in einen Block aufgenommen wird, selbst wenn die Personen, die Blöcke erstellen, sie lieber weglassen würden. Es würde diese Entscheidung auf viele Validatoren verteilen. Ein Komitee würde jeweils eine Liste von Transaktionen vorschlagen, die aufgenommen werden sollten, und die Regeln des Protokolls würden den Block-Builder verpflichten, diese Listen zu respektieren.
 
 ## Weiterführende Literatur {#further-reading}
 
 - [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) – Live-Status jedes Vorschlags
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
-- [Technische Spezifikation zu EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
-- [Technische Spezifikation zu EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
+- [Technische Spezifikation von EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
+- [Technische Spezifikation von EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
+- [Technische Spezifikation von EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
 - [Ethereum-Roadmap](/roadmap/)

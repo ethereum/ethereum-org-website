@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-apps.json",
-  "generatedAt": "2026-12-01T04:20:29.242Z",
-  "rootHash": "c0bbfe74e46d",
+  "generatedAt": "2026-12-10T11:42:44.468Z",
+  "rootHash": "e4bab5e76328",
   "tree": {
-    "contentHash": "f5b222886973",
-    "anchorHash": "5a98977aba6d",
+    "contentHash": "0872422cd094",
+    "anchorHash": "da2cdb305773",
     "children": {
       "page-apps-title": {
         "contentHash": "89dd748442c1",
@@ -152,11 +152,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-apps-category-privacy-meta-title": {
-        "contentHash": "53be8c8b401a",
+        "contentHash": "836140d891fb",
         "anchorHash": "e3b0c44298fc"
       },
       "page-apps-category-privacy-meta-description": {
-        "contentHash": "563f8f38232f",
+        "contentHash": "c3c4d8d75640",
         "anchorHash": "e3b0c44298fc"
       },
       "page-apps-category-dao-name": {
@@ -213,6 +213,38 @@
       },
       "page-apps-more-apps-like-this": {
         "contentHash": "5da04a5d9a6e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-title": {
+        "contentHash": "c038a2b5dd7a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-read-advisory": {
+        "contentHash": "cdf6b7993dac",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-read-railgun": {
+        "contentHash": "cfcb6fddeeda",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-read-privacy-pools": {
+        "contentHash": "17dc30631a18",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-tornado-cash": {
+        "contentHash": "6a123b2ca61e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-railgun": {
+        "contentHash": "367570954974",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-privacy-pools": {
+        "contentHash": "01570d6ae4f3",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-apps-security-kohaku": {
+        "contentHash": "b80d84cddbb0",
         "anchorHash": "e3b0c44298fc"
       },
       "page-apps-detail-meta-title": {
@@ -287,8 +319,16 @@
       "page-apps-info-listing-reviewed",
       "page-apps-info-listing-reviewed-tooltip",
       "page-apps-more-apps-like-this",
+      "page-apps-security-title",
+      "page-apps-security-read-advisory",
+      "page-apps-security-read-railgun",
+      "page-apps-security-read-privacy-pools",
+      "page-apps-security-tornado-cash",
+      "page-apps-security-railgun",
+      "page-apps-security-privacy-pools",
+      "page-apps-security-kohaku",
       "page-apps-detail-meta-title"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
 }

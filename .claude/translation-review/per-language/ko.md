@@ -1,5 +1,12 @@
 # Korean (ko) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.8/10
+Scope: `page-security*.json` (4 new namespaces, read in full), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU, tags, numbers match English.
+
+**Fixed in this branch (#145):** `당신` to `여러분` (9, ethereum); `프라이빗 키` to glossary `개인 키`; `사기꾼` to `스캐머` (3, matching the namespace); `허가(Permits)` to `퍼밋(Permits)`; `멀웨어`/`악성코드` to `악성 코드`; `이더2` to `ETH2`; `각 계층` to `각 레이어`; `(L2)` back to dev `(l2)` in `page-community-support-bridge-tokens`; unchanged-line drift restored to dev in roadmap/security (5 lines), quantum-resistance (2 bullets, 1 table row), misconceptions (frontmatter quoting, `**`), scams (heading, 2 list items, step 2 lead); `(PoS)` stripped from the Shapella line (English has none).
+
+**Open (warnings):** scams.md still says `사기꾼`/`사기` (dev wording) while the JSON says `스캐머`/`스캠`; `원격 액세스` vs `원격 접속`; `양자 내성` vs `양자 저항성` split between md files.
+
 ## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.4/10
 Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
 
