@@ -1,6 +1,11 @@
 import { cache } from "react"
 import { unstable_cache } from "next/cache"
 
+import type { GeodeApiEventItem } from "@/lib/types"
+
+import { mergeManualEvents } from "@/lib/utils/events"
+
+import communityEvents from "@/data/community-events.json"
 import * as dataLayer from "@/data-layer"
 
 import { BASE_TIME_UNIT } from "@/lib/constants"
@@ -183,7 +188,11 @@ export const getTotalEthStakedData = createCachedGetter(
 )
 
 export const getEventsData = createCachedGetter(
-  dataLayer.getEventsData,
+  async () =>
+    mergeManualEvents(
+      await dataLayer.getEventsData(),
+      communityEvents as GeodeApiEventItem[]
+    ),
   ["events-data"],
   CACHE_REVALIDATE_DAY
 )

@@ -1,0 +1,45 @@
+name: Check event duplicates
+
+# pull_request_target so fork PRs get the Netlify Blobs secrets. Only the base
+# branch's code runs; the PR's events file is read as data with `git show`.
+on:
+  pull_request_target:
+    branches: [dev, master, staging]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "src/data/community-events.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-event-duplicates-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: No duplicate events
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm-node
+
+      - name: Read the pull request's events file
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          git fetch --depth=1 "$REPO_URL" "refs/pull/${PR_NUMBER}/head"
+          git show FETCH_HEAD:src/data/community-events.json > "$RUNNER_TEMP/community-events.json"
+          echo "EVENTS_FILE=$RUNNER_TEMP/community-events.json" >> "$GITHUB_ENV"
+
+      - name: Check for duplicates
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_BLOBS_TOKEN: ${{ secrets.NETLIFY_BLOBS_TOKEN }}
+        run: pnpm exec tsx src/scripts/check-event-duplicates.ts ${EVENTS_FILE:-src/data/community-events.json}
