@@ -76,6 +76,36 @@ contentPreview="People, businesses, and other organizations who want to understa
 
 </ExpandableCard>
 
+## Voice and tone {#voice-and-tone}
+
+ethereum.org speaks as a neutral, knowledgeable guide. Every page should be:
+
+| Quality | What it means | In practice |
+| --- | --- | --- |
+| **Objective** | Credibly neutral, never advocating | State facts, cite sources, let readers decide |
+| **Expert** | Accurate and accessible | Show depth without gatekeeping; define jargon |
+| **Direct** | Concise and active | Lead with the point; cut filler |
+| **Optimistic** | Constructive, without hype | Describe what is possible and what the trade-offs are |
+| **Human** | Warm and inclusive | Write like a knowledgeable friend, not a textbook |
+
+Addressing the reader as "you" is fine, and so are contractions.
+
+**Avoid:**
+
+- "We", "our" or "us" when you mean Ethereum. Ethereum is a network and an ecosystem, not a company. Write "Ethereum" or "the Ethereum network" instead.
+- "I" as the author's voice
+- Hype: superlatives ("the best", "revolutionary"), exclamation marks, urgency ("don't miss out")
+- Unqualified absolutes. "Always", "never", "completely safe" and "works on any network" are rarely true. Say what the claim depends on.
+- Investment framing. Explain what people can do with ETH and Ethereum, not what it might be worth.
+- Clichéd openers such as "In the ever-evolving world of…" or "Let's dive in"
+
+| Do | Avoid |
+| --- | --- |
+| "Ethereum lets developers…" | "We built Ethereum to…" |
+| "Proof-of-stake uses about 99.95% less energy than proof-of-work" | "PoS is way more efficient" |
+| "Consider the trade-offs" | "This is clearly better" |
+| "Holding ETH in a wallet you control" | "Investing in ETH" |
+
 ## Best practices {#best-practices}
 
 **Style**
@@ -129,7 +159,47 @@ When introducing an unfamiliar acronym, spell out the full term, and put the acr
 
 Many of the topics covered on ethereum.org are technically complex. To reduce confusion to the reader, terms should be used consistently. For example, don't cycle back-and-forth between proof-of-work and PoW at random.
 
+[ETHGlossary](https://glossary.ethereum.org) is the source for how Ethereum terms are spelled, capitalized and translated. Check it when you are unsure of a term. If a term is missing or wrong, suggest a change there rather than working around it on the page.
+
 [Content standardization](/contributing/style-guide/content-standardization/) - Read more about proper usage of terminology and other aspects such as how to properly add an image, attribute etc.
+
+### Editorial policies {#editorial-policies}
+
+These apply to every page, in addition to [the listing policy](/contributing/adding-products/) for products:
+
+- **Ethereum and its layer 2 networks only.** Don't add other chains to pages or listings.
+- **Claims need a source.** Statements about maturity, security or adoption ("production-ready", "audited", "used by millions") need an independent source, not the project's own marketing.
+- **No single product in educational content.** Quizzes, explainers and how-to guides describe what to look for, and point to several options or to a listing page, rather than recommending one product.
+- **No tracking parameters** (such as `utm_`) on outbound links.
+- **Explain jargon where it appears.** If a page uses a term like CROPS, define it on that page or link to where it is defined.
+- **Write status claims so they age well.** Say what has shipped and what is planned, and date anything that will change: "As of March 2026, …". Don't describe a planned upgrade in the present tense.
+- **Prefer content that stays accurate.** Before adding a figure, screenshot or step that depends on one wallet or one version, consider whether it will still be true in a year.
+
+### Writing for translation {#writing-for-translation}
+
+Every English change is translated into every language the site supports, so small choices in the English source multiply:
+
+- **Avoid idioms** such as "under the hood" or "out of the box". Write the plain meaning.
+- **Use one term per concept.** If a diagram says "refund", the text shouldn't say "returned".
+- **Keep UI strings to one key per sentence.** Don't split a sentence across keys like `-strong` and `-continued`; use rich text inside one string instead.
+- **Don't make casing-only or wording-only edits to existing pages** unless they fix an error. Each edit re-translates the page in every language. Apply style fixes when you are already rewriting the text.
+- **Write component attributes without spaces around `=`**, for example `title="..."`. The translation pipeline skips `title= "..."`, so that text stays in English in every language.
+
+## Checklist by page type {#page-type-checklist}
+
+Reviewers use this checklist, along with the rest of this guide.
+
+| Page type | Check that |
+| --- | --- |
+| Any new page | Jargon and acronyms are defined on first use; the frontmatter description matches the body; nothing will be out of date within a year |
+| Guides (how-to) | Every step is something the reader can do; risks come before the happy path; there is a step for when something goes wrong |
+| Security | Nothing asks readers to do something risky; no absolutes; several tools are mentioned, not one brand |
+| Developer docs and tutorials | Claims are precise and sourced (EIP or spec); versions are pinned; the code matches the prose |
+| Roadmap | The tense matches the status (shipped or planned), with an "as of" date; primary sources (EIPs, meta EIPs) are linked |
+| Quizzes | Each question has one clearly correct answer that can't be guessed from the wording; no product names |
+| Product listings | Descriptions are neutral, avoid the first person, and make only verifiable claims |
+| UI strings | Text is short, in sentence case, without hype, and worth re-translating in every language |
+| Diagrams | Diagrams use the same terms as the page |
 
 ## Anything else? {#anything-else}
 
