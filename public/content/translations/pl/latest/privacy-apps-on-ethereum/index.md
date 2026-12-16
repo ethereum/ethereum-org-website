@@ -68,6 +68,14 @@ Odpowiedni stos technologiczny zależy od zadania. Circom z snarkjs to ugruntowa
 
 W przypadku anonimowego członkostwa, zanim napiszesz własny obwód, sięgnij po istniejący protokół. Semaphore pakuje członkostwo w grupie i zapobieganie podwójnemu użyciu oparte na nulifikatorach w kontrakty i biblioteki JavaScript. W przypadku prywatnego głosowania i zarządzania, MACI jest wyspecjalizowaną ścieżką, ponieważ dodaje właściwości antykoluzyjne. Dojrzałe protokoły są często bezpieczniejsze niż nowe obwody.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aktualizacja, grudzień 2026 r.:** Domyślne weryfikatory onchain dla Circom ze snarkjs, Noir z Barretenberg, Semaphore i MACI, a także weryfikatory EVM dla RISC Zero i SP1, wszystkie sprawdzają dowody w oparciu o BN254. Fundacja Ethereum informuje teraz, że BN254 [powinno być traktowane jako niebezpieczne, w tym przed klasycznymi atakami](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jeśli budujesz na którymkolwiek z tych rozwiązań, zapoznaj się z komunikatem, zanim wdrożysz cokolwiek, co chroni rzeczywistą wartość.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Sam dowód to za mało {#the-proof-is-not-enough}
 
 Nawet idealny dowód zawiedzie, jeśli przepływ w portfelu ujawni powiązanie. Zarejestruj się z portfela A, a później wykonaj działanie z portfela A, a każdy obserwujący będzie mógł połączyć te transakcje. Zasil portfel B z portfela A tuż przed działaniem, a ta transakcja zasilająca stworzy ten sam problem.

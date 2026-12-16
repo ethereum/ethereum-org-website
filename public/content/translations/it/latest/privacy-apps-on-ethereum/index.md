@@ -68,6 +68,14 @@ Lo stack giusto dipende dal lavoro. Circom con snarkjs è un percorso consolidat
 
 Per l'appartenenza anonima, affidati a un protocollo esistente prima di scrivere il tuo circuito. Semaphore pacchettizza l'appartenenza al gruppo e la prevenzione del doppio utilizzo basata su nullifier in contratti e librerie JavaScript. Per il voto privato e la governance, MACI è il percorso specializzato perché aggiunge proprietà anti-collusione. I protocolli maturi sono spesso più sicuri dei nuovi circuiti.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aggiornamento, dicembre 2026:** I verificatori onchain predefiniti per Circom con snarkjs, Noir con Barretenberg, Semaphore e MACI, e i verificatori EVM per RISC Zero e SP1, controllano tutti le prove su BN254. La Fondazione Ethereum ora afferma che BN254 [dovrebbe essere considerato insicuro, anche contro gli aggressori classici](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Se sviluppi su uno di questi, leggi l'avviso prima di distribuire qualsiasi cosa che protegga un valore reale.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## La prova non è sufficiente {#the-proof-is-not-enough}
 
 Anche una prova perfetta fallisce se il flusso del portafoglio fa trapelare il collegamento. Registrati dal portafoglio A e in seguito agisci dal portafoglio A, e chiunque stia guardando può collegare le transazioni. Finanzia il portafoglio B dal portafoglio A subito prima di agire, e quella transazione di finanziamento crea lo stesso problema.

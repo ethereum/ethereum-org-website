@@ -16,6 +16,14 @@ lang: it
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dicembre 2026:** Zokrates genera verificatori su BN254 per impostazione predefinita, e questo è il verificatore che questo tutorial distribuisce. La Fondazione Ethereum afferma che BN254 [dovrebbe ora essere considerato insicuro](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Il tutorial è ancora utile per imparare il pattern. Eseguilo su una catena locale o una testnet e non fare affidamento su questo verificatore per proteggere nulla di valore.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Non ci sono segreti sulla blockchain_. Tutto ciò che viene pubblicato sulla blockchain è aperto alla lettura di tutti. Questo è necessario, perché la blockchain si basa sul fatto che chiunque possa verificarla. Tuttavia, i giochi spesso si basano su uno stato segreto. Ad esempio, il gioco di [Minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) non ha assolutamente senso se puoi semplicemente andare su un esploratore di blockchain e vedere la mappa.
 
 La soluzione più semplice è utilizzare un [componente server](/developers/tutorials/server-components/) per mantenere lo stato segreto. Tuttavia, il motivo per cui utilizziamo la blockchain è impedire che lo sviluppatore del gioco bari. Dobbiamo garantire l'onestà del componente server. Il server può fornire un hash dello stato e utilizzare [prove a conoscenza zero](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) per dimostrare che lo stato utilizzato per calcolare il risultato di una mossa è quello corretto.

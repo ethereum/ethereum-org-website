@@ -16,6 +16,14 @@ lang: tr
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aralık 2026:** Zokrates varsayılan olarak BN254 üzerinde doğrulayıcılar üretir ve bu öğreticinin dağıttığı doğrulayıcı da budur. Ethereum Vakfı, BN254'ün [artık güvensiz olarak kabul edilmesi gerektiğini](https://blog.ethereum.org/2026/12/06/bn254-security-warning) söylüyor. Öğretici, bu yapıyı öğrenmek için hâlâ faydalıdır. Bunu yerel bir zincirde veya test ağında çalıştırın ve değerli herhangi bir şeyi korumak için bu doğrulayıcıya güvenmeyin.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Blokzincirde sır yoktur_. Blokzincirde yayınlanan her şey herkesin okumasına açıktır. Bu gereklidir, çünkü Blokzincir herkesin onu doğrulayabilmesine dayanır. Ancak oyunlar genellikle gizli duruma dayanır. Örneğin, [mayın tarlası](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) oyunu, sadece bir Blokzincir gezginine gidip haritayı görebiliyorsanız kesinlikle hiçbir anlam ifade etmez.
 
 En basit çözüm, gizli durumu tutmak için bir [sunucu bileşeni](/developers/tutorials/server-components/) kullanmaktır. Ancak, Blokzincir kullanmamızın nedeni oyun geliştiricisinin hile yapmasını önlemektir. Sunucu bileşeninin dürüstlüğünden emin olmamız gerekir. Sunucu, durumun bir hash'ini sağlayabilir ve bir hamlenin sonucunu hesaplamak için kullanılan durumun doğru olduğunu ispatlamak için [sıfır bilgi ispatlarını](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) kullanabilir.

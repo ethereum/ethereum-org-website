@@ -9,6 +9,14 @@ lang: es
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Diciembre de 2026:** Zokrates genera verificadores sobre BN254 por defecto, y ese es el verificador que despliega este tutorial. La Fundación Ethereum dice que BN254 [ahora debería tratarse como inseguro](https://blog.ethereum.org/2026/12/06/bn254-security-warning). El tutorial sigue siendo útil para aprender el patrón. Ejecútalo en una cadena local o en una red de prueba, y no confíes en este verificador para proteger nada de valor.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _No hay secretos en la cadena de bloques_. Todo lo que se publica en la cadena de bloques está abierto para que cualquiera lo lea. Esto es necesario, porque la cadena de bloques se basa en que cualquiera pueda verificarla. Sin embargo, los juegos a menudo dependen de un estado secreto. Por ejemplo, el juego del [buscaminas](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) no tiene ningún sentido si simplemente puedes ir a un explorador de bloques y ver el mapa.
 
 La solución más sencilla es usar un [componente de servidor](/developers/tutorials/server-components/) para mantener el estado secreto. Sin embargo, la razón por la que usamos la cadena de bloques es para evitar que el desarrollador del juego haga trampa. Necesitamos garantizar la honestidad del componente del servidor. El servidor puede proporcionar un hash del estado y usar [pruebas de conocimiento cero](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) para demostrar que el estado utilizado para calcular el resultado de un movimiento es el correcto.

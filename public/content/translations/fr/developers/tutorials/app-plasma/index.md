@@ -8,6 +8,15 @@ breadcrumb: "Plasma spécifique à une application"
 lang: fr
 published: 2025-10-15
 ---
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Décembre 2026 :** Le vérificateur Solidity que ce tutoriel déploie (`HonkVerifier`, généré par Barretenberg) vérifie les preuves sur BN254, une courbe elliptique qui, selon la Fondation Ethereum, [devrait désormais être considérée comme non sécurisée](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Le tutoriel reste utile pour apprendre comment les preuves à divulgation nulle de connaissance s'intègrent dans une application. Exécutez-le sur une chaîne locale ou un réseau de test, et n'utilisez pas cette conception pour détenir de la valeur réelle.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Introduction {#introduction}
 
 Contrairement aux [rollups](/developers/docs/scaling/zk-rollups/), les [Plasmas](/developers/docs/scaling/plasma) utilisent le réseau principal Ethereum pour l'intégrité, mais pas pour la disponibilité. Dans cet article, nous écrivons une application qui se comporte comme un Plasma, où Ethereum garantit l'intégrité (aucune modification non autorisée) mais pas la disponibilité (un composant centralisé peut tomber en panne et désactiver l'ensemble du système).

@@ -9,6 +9,14 @@ lang: vi
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Tháng 12 năm 2026:** Trình xác minh Solidity mà hướng dẫn này triển khai (`HonkVerifier`, được tạo bởi Barretenberg) kiểm tra các bằng chứng trên BN254, một đường cong elliptic mà Tổ chức Ethereum cho biết [hiện nên được coi là không an toàn](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Hướng dẫn này vẫn hữu ích để tìm hiểu cách các bằng chứng không kiến thức tích hợp vào một ứng dụng. Hãy chạy nó trên một chuỗi cục bộ hoặc một mạng thử nghiệm, và đừng sử dụng thiết kế này để lưu trữ giá trị thực.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Giới thiệu {#introduction}
 
 Trái ngược với [các bản cuộn (rollup)](/developers/docs/scaling/zk-rollups/), [Plasma](/developers/docs/scaling/plasma) sử dụng Mạng chính Ethereum cho tính toàn vẹn, nhưng không phải cho tính khả dụng. Trong bài viết này, chúng ta viết một ứng dụng hoạt động giống như một Plasma, với Ethereum đảm bảo tính toàn vẹn (không có thay đổi trái phép) nhưng không có tính khả dụng (một thành phần tập trung có thể gặp sự cố và vô hiệu hóa toàn bộ hệ thống).
