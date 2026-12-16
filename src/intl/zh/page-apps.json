@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "阅读安全公告",
   "page-apps-security-read-railgun": "阅读 RAILGUN 的回应",
   "page-apps-security-read-privacy-pools": "阅读 Privacy Pools 团队的回应",
-  "page-apps-security-tornado-cash": "如果您在 Tornado Cash 中存有资金，请计划在未来几周内将其提取。无需着急。切勿分享您的存款凭证。当心虚假的提款或恢复服务。",
+  "page-apps-security-tornado-cash": "如果您在 Tornado Cash 中存有资金，请计划在未来几周内将其提取。无需着急：每笔存款对应一次提款交易。请提款至您控制的钱包，为了更好地保护隐私，请为每次提款使用一个新地址。切勿分享您的存款凭证。当心虚假的提款或恢复服务。",
   "page-apps-security-railgun": "RAILGUN 使用 BN254，这是一种应被视为不安全的密码学曲线。如果您使用 RAILGUN，请遵循该项目提供的任何指导。",
   "page-apps-security-privacy-pools": "0xbow 开发的 Privacy Pools 使用 BN254，这是一种应被视为不安全的密码学曲线。请遵循 Privacy Pools 团队针对您所使用版本的指导。",
+  "page-apps-security-zk-proofs": "此应用的零知识证明依赖于 BN254，这是一种应被视为不安全的密码学曲线。请遵循该项目提供的任何指导。此警告不适用于普通钱包余额。",
   "page-apps-security-kohaku": "某些 Kohaku 集成使用了 RAILGUN 或 Privacy Pools，它们依赖于 BN254。如果您使用由这两个项目之一提供支持的隐私转账功能，请遵循该项目的指导。此警告不适用于普通钱包余额。",
   "page-apps-detail-meta-title": "以太坊应用 - {name}"
 }
