@@ -247,11 +247,11 @@ See the [hardware recommendations](https://eips.ethereum.org/EIPS/eip-7870) for 
 
 #### Full nodes {#full-nodes}
 
-A full node without validators can verify blob availability without downloading every column. It can also choose to store more than the minimum.
+A full node without validators custodies 4 of the 128 columns, and can verify blob availability without downloading every column. It can also choose to store more than the minimum.
 
 #### Solo stakers {#solo-stakers}
 
-A node serving validators has additional custody requirements. The amount of data it needs to store and receive depends on the total effective balance of its validators.
+A node serving validators custodies at least 8 columns. Above 256 ETH of total effective balance, it custodies one more column for every additional 32 ETH.
 
 Operators who build blocks locally also need enough upload bandwidth to distribute the blobs in their blocks.
 
@@ -259,7 +259,7 @@ Operators who build blocks locally also need enough upload bandwidth to distribu
 
 As the total effective balance served by a node grows, it must store more columns and needs more bandwidth and disk space.
 
-Nodes that store all columns can help peers recover missing data, but need more bandwidth and storage than nodes that store a subset.
+At 4096 ETH of total effective balance, the node becomes a supernode that stores all 128 columns. Supernodes can help peers recover missing data, but need more bandwidth and storage than nodes that store a subset.
 
 [Read the pre-launch bandwidth estimates.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
