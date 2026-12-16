@@ -78,12 +78,10 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 ## Timeline {#timeline}
 
-AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets, not commitments, and they may shift.
+AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets for the network, not commitments or deadlines for wallet users, and they may shift.
 
 - **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let accounts opt in to quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
-- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, including the move of validators to quantum-safe signatures. How and when validators switch has not been chosen yet&#x2060;<sup>[[8]](#further-reading)</sup>
-
-These are targets for the network, not deadlines for wallet users.
+- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, the target Ethlabs set on 8 December 2026. How and in which upgrade validators switch to quantum-safe signatures has not been chosen yet&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">See the latest on Ethereum's post-quantum plan</LinkWithArrow>
 

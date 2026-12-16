@@ -14,7 +14,7 @@ template: roadmap
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users. Wallets, apps and users will move to the new methods after that.
+As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users. Wallets, apps and users will move over time.
 
 </AlertDescription>
 </AlertContent>
@@ -52,8 +52,8 @@ As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan
 
 - **Now**: Research and client teams are testing the new methods on test networks.
 - **First quarter of 2027 (planned)**: The [Hegotá network upgrade](/roadmap/hegota/) is planned to let accounts opt in to quantum-safe signatures. Wallets will need to support the new methods before people can use them.
-- **Validator signatures (not chosen yet)**: How validators switch to quantum-resistant signatures is still being decided. It could ship in Hegotá or a later upgrade.
-- **First half of 2027 (target)**: A post-quantum Ethereum base layer.
+- **Validator signatures (not chosen yet)**: Hegotá is set to let validators register quantum-resistant keys alongside their current ones ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)), which changes nothing on its own. How validators then switch over is still being decided. It could ship in Hegotá or in Izar, a later upgrade.
+- **First half of 2027 (target)**: A post-quantum Ethereum base layer, the target Ethlabs set on 8 December 2026.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
 
 None of these upgrades has a confirmed date yet, and none is a deadline for wallet users.
