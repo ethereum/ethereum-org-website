@@ -8,18 +8,10 @@ template: roadmap
 summaryPoints:
   - AI tools now find software bugs faster than people can review them, and they help attackers and defenders alike
   - Ethereum's response is hardening, through conservative cryptography, formal verification and many independent teams
-  - Your ETH is safe today, and you don't need to do anything
+  - Client teams can improve testing and verification between network upgrades
 ---
 
-In just a few years, AI models have gone from barely finishing a line of code to finding real vulnerabilities in some of the most heavily reviewed software in the world. For a network built to protect value for decades, that changes the security picture. This page explains what AI changes for Ethereum, what it doesn't, and how the protocol is being hardened in response.
-
-The Ethereum Foundation is preparing for advanced AI and [the threat from quantum computers](/roadmap/security/quantum-resistance/) together, because much of the same work addresses both. The goal is an Ethereum that is "post-quantum" and "post-AI": built to stay secure in a world with both.
-
-<ExpandableCard title="Is Ethereum at risk from AI today?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
-
-No publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing you need to do. The nearer risk is in software: AI is making bugs in code easier to find, which is why the teams that build Ethereum's clients and apps are hardening their code now.
-
-</ExpandableCard>
+Ethereum relies on independently developed programs called clients to agree on which blocks are valid. If a new tool finds a bug in one client, how quickly can teams check the others and release a fix? This is one reason the [security roadmap](/roadmap/security/) covers both software and cryptography.
 
 ## What AI changes {#what-ai-changes}
 
@@ -67,43 +59,21 @@ A simpler protocol also gives attackers less to work with. [Simplifying Ethereum
 
 ### Many independent teams {#independent-teams}
 
-Ethereum runs on [several independently built clients](/developers/docs/nodes-and-clients/client-diversity/), so a bug in one doesn't take down the whole network. The [bug bounty program](/bug-bounty/) rewards anyone who finds a problem and reports it responsibly, and AI tools can help every one of these teams find and fix problems faster.
+Ethereum runs on [several independently built clients](/developers/docs/nodes-and-clients/client-diversity/), which helps limit the impact of a bug in one implementation. The [bug bounty program](/bug-bounty/) rewards anyone who finds a problem and reports it responsibly, and AI tools can help every one of these teams find and fix problems faster.
 
 ## What this means for you {#what-this-means-for-you}
 
-- **If you hold ETH:** there is nothing you need to do today. When an upgrade needs anything from you, your wallet will guide you through it. **No upgrade will ever require you to send your ETH to anyone or share your recovery phrase.** Expect scammers to use headlines about AI and broken cryptography to create panic.
-- **AI has also changed scams.** Deepfake videos, cloned voices and AI chatbots that point to fake websites are all in use today. [Learn how to spot crypto scams](/security/scams/).
-- **If you let AI agents use your wallet:** give them a separate account with only the funds they need, and set spending limits. [Learn how to manage approvals and delegations](/security/ethereum/#manage-approvals-permits-and-delegations).
-- **If you build on Ethereum:** assume attackers have AI tools that can read your code faster than any human. Use audits, formal methods and bug bounties, and use the same AI tools to look for problems before attackers do. If your app, rollup or bridge relies on BN254 proofs, re-examine its defenses now.
+A protocol upgrade can change how nodes check transactions. It cannot tell whether a message asking you to sign came from someone you trust. [Learn how to spot scams](/security/scams/) or [find guidance for your role](https://pq.ethereum.org/for-you/).
 
-## Timeline {#timeline}
+## Which changes need a network upgrade? {#timeline}
 
-AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets, not commitments, and they may shift.
+A client team can add a regression test or fix an implementation bug while keeping the same rules. Changing which signatures every node must accept requires coordination across clients through a [network upgrade](/roadmap/security/quantum-resistance/#timeline).
 
-- **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let wallets start offering quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
-- **First half of 2027 (target):** quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow&#x2060;<sup>[[8]](#further-reading)</sup>
+[Follow implementation milestones](https://pq.ethereum.org/plan/) or [read recent decisions](https://pq.ethereum.org/updates/).
 
-<LinkWithArrow href="https://pq.ethereum.org">Follow the latest on Ethereum's post-quantum and AI security work</LinkWithArrow>
+## Questions about AI and cryptography {#faq}
 
-## Frequently asked questions {#faq}
-
-<ExpandableCard title="Can AI break Ethereum's cryptography?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked can AI break ethereum's cryptography?">
-
-Not as far as anyone has shown. No AI technique is publicly known to break the signatures that protect Ethereum accounts and validators, and many researchers consider a sudden break unlikely. They are preparing anyway, because a better algorithm could appear at any time. Moving to conservative, hash-based cryptography reduces that risk.
-
-</ExpandableCard>
-
-<ExpandableCard title="Why are AI and quantum computing treated as one problem?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked why are AI and quantum treated as one problem?">
-
-Both could weaken the math that today's signatures rely on, and replacing elliptic-curve cryptography with hash-based cryptography addresses that for both. Treating them as one program avoids two separate migrations. The software side of the AI threat needs its own answer: hardening and formal verification. Some researchers see the two goals as separate rather than complementary, and point out that rewriting client software for new cryptography adds new code to secure.&#x2060;<sup>[[9]](#further-reading)</sup>
-
-</ExpandableCard>
-
-<ExpandableCard title="Does 'post-AI' mean Ethereum is safe from any future AI?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked does post-AI mean safe from any future AI?">
-
-No. "Post-AI" is a goal, not a guarantee. The Ethlabs researchers behind the 2027 plan describe it as cryptography that rests on as few assumptions as possible, and client software hardened against AI models that find bugs at scale.&#x2060;<sup>[[10]](#further-reading)</sup> No system can be certified safe against every future capability. The aim is to make Ethereum as hard to break as possible, and to keep improving it.
-
-</ExpandableCard>
+AI-assisted software testing and [quantum resistance](/roadmap/security/quantum-resistance/) address different risks. They overlap when researchers reconsider which mathematical assumptions Ethereum can rely on. [Explore questions about both risks](https://pq.ethereum.org/faq/).
 
 ## Further reading {#further-reading}
 
