@@ -71,7 +71,7 @@ Kwa uanachama usiojulikana, tumia itifaki iliyopo kabla ya kuandika saketi yako 
 <Alert variant="warning">
 <AlertContent>
 <AlertDescription>
-**Sasisho, Desemba 2026:** Wahakiki mnyororoni wa chaguo-msingi wa Circom na snarkjs, Noir na Barretenberg, Semaphore na MACI, na wahakiki wa EVM wa RISC Zero na SP1, wote hukagua uthibitisho kwenye BN254. Taasisi ya Ethereum sasa inasema BN254 [inapaswa kuchukuliwa kuwa si salama, ikiwa ni pamoja na dhidi ya washambuliaji wa kawaida](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Ikiwa unaunda kwenye mojawapo ya hizi, soma ushauri kabla ya kusambaza chochote kinacholinda thamani halisi.
+**Sasisho, Desemba 2026:** Wahakiki mnyororoni wa chaguo-msingi wa Circom na snarkjs, Noir na Barretenberg, Semaphore na MACI, na wahakiki wa EVM wa RISC Zero na SP1, wote hukagua uthibitisho kwenye BN254. Taasisi ya Ethereum sasa inasema BN254 [inapaswa kuchukuliwa kuwa si salama, ikiwa ni pamoja na dhidi ya washambuliaji wanaotumia kompyuta za kawaida](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Ikiwa unaunda kwenye mojawapo ya hizi, soma ushauri kabla ya kusambaza chochote kinacholinda thamani halisi.
 </AlertDescription>
 </AlertContent>
 </Alert>
