@@ -881,6 +881,8 @@ export type WalletData = {
   eip_4337_support?: boolean
   eip_7702_support?: boolean
   erc_5792_support?: boolean
+  /** Key into Walletbeat's data; see src/scripts/walletbeat-sync.ts. */
+  walletbeat_slug?: string
   onboard_documentation: string
   documentation: string
   mpc?: boolean
