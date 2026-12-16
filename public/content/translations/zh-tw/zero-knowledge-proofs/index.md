@@ -39,6 +39,14 @@ lang: zh-tw
 
 **零知識證明也正被應用於公共區塊鏈上的匿名交易**。一個例子是 Tornado Cash，這是一個去中心化的非託管服務，允許使用者在以太坊上進行私密交易。Tornado Cash 使用零知識證明來混淆交易細節並保證金融隱私。不幸的是，因為這些是「選擇性加入」的隱私工具，它們常與非法活動聯繫在一起。為了克服這個問題，隱私最終必須成為公共區塊鏈上的預設設定。了解更多關於[以太坊上的隱私](/privacy/)。
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026 年 12 月：**Tornado Cash 的證明依賴於 BN254，這是一種橢圓曲線，以太坊基金會表示[現在應將其視為不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。建議其使用者在未來幾週內冷靜地提取資金。相同的曲線也是許多其他零知識系統的基礎，包括下面描述的 Semaphore 和 MACI。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### 身分保護 {#identity-protection}
 
 目前的身分管理系統將個人資訊置於風險之中。零知識證明可以幫助個人驗證身分，同時保護敏感細節。
