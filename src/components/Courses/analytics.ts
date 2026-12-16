@@ -14,6 +14,8 @@ type CourseEventAction =
   | "Course check complete"
   /** Left mid-lesson; name `course/lesson/step` where they quit */
   | "Lesson exit"
+  /** Chose to see the answer after missing a step; name `course/lesson/step` */
+  | "Answer shown"
   /** Took a finished lesson or course check again from its results screen */
   | "Lesson restart"
   /** Opened an ethereum.org page from a lesson; name is the link */

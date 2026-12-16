@@ -146,6 +146,25 @@ const grade = (step: LessonStep, value: StepValue | undefined) => {
 
 const COMBO_MIN = 3
 
+/** Wrong checks on one step before a lesson offers to show the answer */
+const MISSES_TO_SHOW = 2
+
+/** The answer a data step grades as right; puzzle widgets render their own */
+const solution = (step: LessonStep): string[] | null => {
+  switch (step.type) {
+    case "choice":
+      return step.correct
+    case "order":
+      return step.items
+    case "match":
+      return step.pairs
+    case "fill":
+      return step.blanks
+    default:
+      return null
+  }
+}
+
 const LESSON_CSS = `@keyframes course-shake {
   0%, 100% { transform: translateX(0) }
   25% { transform: translateX(-6px) }
@@ -185,6 +204,9 @@ const LessonPlayer = ({
   const [values, setValues] = useState<Record<string, StepValue>>(resumed)
   const [status, setStatus] = useState<StepStatus>("answering")
   const [firstTry, setFirstTry] = useState<Record<string, boolean>>({})
+  const [misses, setMisses] = useState<Record<string, number>>({})
+  // Steps passed by showing the answer: no "Correct" verdict
+  const [shown, setShown] = useState<Record<string, boolean>>({})
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
   const [examFinish, setExamFinish] = useState<ExamFinish | null>(null)
@@ -211,6 +233,8 @@ const LessonPlayer = ({
     setValues({})
     setStatus("answering")
     setFirstTry({})
+    setMisses({})
+    setShown({})
     setCombo(0)
     setReward(null)
     setAttemptSeed(newAttemptSeed())
@@ -267,8 +291,27 @@ const LessonPlayer = ({
     if (isPrediction(step)) return setStatus("correct")
     const correct = grade(step, value)
     recordResult(correct)
+    if (!correct)
+      setMisses((prev) => ({ ...prev, [step.id]: (prev[step.id] ?? 0) + 1 }))
     setStatus(correct ? "correct" : "incorrect")
   }
+
+  // Already scored as missed, so showing changes no XP or accuracy
+  const handleShow = () => {
+    trackCourseEvent("Answer shown", `${courseId}/${lesson.id}/${step.id}`)
+    const answer = solution(step)
+    if (answer) setValue(answer)
+    setShown((prev) => ({ ...prev, [step.id]: true }))
+    setStatus("correct")
+    focusContinue.current = true
+  }
+  // The Show button unmounts as it's pressed: hand focus to Continue
+  const focusContinue = useRef(false)
+  const continueRef = useCallback((node: HTMLButtonElement | null) => {
+    if (!node || !focusContinue.current) return
+    focusContinue.current = false
+    node.focus()
+  }, [])
 
   // Sandbox widgets have no verdict: doing the thing unlocks Continue
   const handleWidgetComplete = () => setValue(true)
@@ -556,6 +599,10 @@ const LessonPlayer = ({
       ? value.hint
       : feedbackKey && t(feedbackKey)
 
+  const revealed = !!shown[step.id] && status === "correct"
+  const canShow =
+    !exam && status === "incorrect" && (misses[step.id] ?? 0) >= MISSES_TO_SHOW
+
   const reviewing = index < furthest
   const showCombo =
     !reviewing &&
@@ -566,7 +613,9 @@ const LessonPlayer = ({
   // Footer flag: beside the main button from md; on mobile, in the verdict or
   // explanation row when there is one
   const prediction = isPrediction(step)
-  const verdictText = prediction
+  // A shown answer reads like a prediction's reveal: no verdict colours
+  const neutral = prediction || revealed
+  const verdictText = neutral
     ? courseText
     : status === "correct"
       ? "text-green-700 dark:text-green-400"
@@ -679,6 +728,8 @@ const LessonPlayer = ({
             onAnswer={handleWidgetAnswer}
             locked={status === "correct"}
             wrong={status === "incorrect"}
+            // A widget remounts blank on a revisit, so a passed one shows an answer
+            reveal={revealed || (reviewing && status === "correct")}
           />
         )
     }
@@ -695,12 +746,13 @@ const LessonPlayer = ({
       </Button>
     ) : canContinue ? (
       <Button
+        ref={continueRef}
         variant="ghost"
         onClick={handleContinue}
         className={cn(
           chunkyButton,
           "w-full md:w-auto",
-          status === "correct" && !prediction && "border-green-800 bg-green-700"
+          status === "correct" && !neutral && "border-green-800 bg-green-700"
         )}
       >
         {t("page-courses-continue")}
@@ -868,7 +920,7 @@ const LessonPlayer = ({
                 ? "border-transparent bg-(--course-soft)"
                 : "border-border bg-background"),
             status === "correct" &&
-              (prediction
+              (neutral
                 ? "border-transparent bg-(--course-soft)"
                 : "border-transparent bg-success-light dark:bg-success-dark"),
             status === "incorrect" &&
@@ -901,7 +953,7 @@ const LessonPlayer = ({
                   exit={{ opacity: 0 }}
                   className="flex items-start gap-3"
                 >
-                  {prediction ? (
+                  {neutral ? (
                     <Lightbulb
                       className={cn("size-10 shrink-0", courseText)}
                       aria-hidden
@@ -927,9 +979,11 @@ const LessonPlayer = ({
                       >
                         {prediction
                           ? t("page-courses-predict-heading")
-                          : status === "correct"
-                            ? t("page-courses-correct")
-                            : t("page-courses-incorrect")}
+                          : revealed
+                            ? t("page-courses-answer-shown")
+                            : status === "correct"
+                              ? t("page-courses-correct")
+                              : t("page-courses-incorrect")}
                         {showCombo && (
                           <motion.span
                             initial={reduceMotion ? false : { scale: 0.4 }}
@@ -944,6 +998,15 @@ const LessonPlayer = ({
                       {reportFlag(cn("-my-2 md:hidden", verdictText))}
                     </div>
                     {feedback && <p className="m-0 mt-1">{feedback}</p>}
+                    {canShow && (
+                      <Button
+                        variant="link"
+                        onClick={handleShow}
+                        className="mt-1 h-auto min-h-0 p-0 font-bold text-error active:text-error dark:text-red-400 dark:active:text-red-400 hover-link:!text-red-600 dark:hover-link:!text-red-300"
+                      >
+                        {t("page-courses-show-answer")}
+                      </Button>
+                    )}
                   </div>
                 </motion.div>
               )}

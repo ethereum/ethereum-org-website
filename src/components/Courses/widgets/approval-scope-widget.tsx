@@ -27,11 +27,12 @@ const STOPS = [
 const TARGET = 1
 const START = 4
 
-const ApprovalScopeWidget = ({ onAnswer, locked }: WidgetProps) => {
+const ApprovalScopeWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const sliderId = useId()
   // Starts on unlimited: the default many apps ask for
-  const [stop, setStop] = useState<number>(START)
+  const [own, setStop] = useState<number>(START)
+  const stop = reveal ? TARGET : own
 
   const { id: stopId, amount: approved } = STOPS[stop]
   const unlimited = approved === null

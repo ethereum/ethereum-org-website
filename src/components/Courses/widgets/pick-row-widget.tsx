@@ -44,6 +44,7 @@ const PickRows = ({
   onAnswer,
   locked,
   wrong,
+  reveal,
 }: WidgetProps & {
   name: string
   rows: readonly string[]
@@ -55,7 +56,8 @@ const PickRows = ({
   const t = useTranslations("page-courses")
   const uid = useId()
   const listLabelId = `${uid}-list`
-  const [picked, setPicked] = useState("")
+  const [own, setPicked] = useState("")
+  const picked = reveal ? answer : own
 
   const resultFor = (id: string): PickResult | undefined => {
     if (id !== picked) return undefined

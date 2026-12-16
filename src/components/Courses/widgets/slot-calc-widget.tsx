@@ -34,7 +34,7 @@ const TARGET = 300
 // Three values and two signs cover every useful calculation here
 const MAX_ENTRIES = 5
 
-// Shown when a passed step comes back locked and blank
+// Shown on reveal, or when a passed step comes back locked and blank
 const SOLUTION: Entry[] = [
   { kind: "value", id: "hour" },
   { kind: "op", id: "divide" },
@@ -64,13 +64,14 @@ const evaluate = (entries: Entry[]) => {
  * Puzzle: build the calculation from key values (seconds in a minute, in a
  * slot...) instead of reaching for a calculator; graded on the result
  */
-const SlotCalcWidget = ({ onAnswer, locked }: WidgetProps) => {
+const SlotCalcWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const locale = useLocale()
   const int = numberFormat(locale)
   const result = numberFormat(locale, { maximumFractionDigits: 2 })
-  const [entries, setEntries] = useState<Entry[]>(locked ? SOLUTION : [])
+  const [own, setEntries] = useState<Entry[]>(locked ? SOLUTION : [])
+  const entries = reveal ? SOLUTION : own
 
   const last = entries[entries.length - 1]
   const full = entries.length >= MAX_ENTRIES

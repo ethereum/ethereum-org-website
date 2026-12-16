@@ -65,12 +65,16 @@ interface CallSorterWidgetProps extends WidgetProps {
 const CallSorterWidget = ({
   onAnswer,
   locked,
+  reveal,
   set = "calls",
 }: CallSorterWidgetProps) => {
   const t = useTranslations("page-courses")
   const int = numberFormat(useLocale())
-  const [sorted, setSorted] = useState<Record<string, string>>({})
   const { kinds, actions } = SETS[set]
+  const [own, setSorted] = useState<Record<string, string>>({})
+  const sorted: Record<string, string> = reveal
+    ? Object.fromEntries(actions.map(({ id, kind }) => [id, kind]))
+    : own
   const key = (name: string) => `page-courses-widget-${set}-${name}`
 
   const place = (id: string, kind: string) => {

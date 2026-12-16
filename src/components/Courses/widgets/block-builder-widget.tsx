@@ -45,7 +45,7 @@ const floor = iso.box(-8, -8, -10, BOX.w + 16, BOX.d + 16, 10)
 const corner = (x: number, y: number) =>
   [iso.P(x, y, 0), iso.P(x, y, BOX.h)] as const
 
-const BlockBuilderWidget = ({ onAnswer, locked }: WidgetProps) => {
+const BlockBuilderWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const locale = useLocale()
@@ -53,7 +53,8 @@ const BlockBuilderWidget = ({ onAnswer, locked }: WidgetProps) => {
   const int = numberFormat(locale)
 
   // A passed step comes back locked: show its answer
-  const [picked, setPicked] = useState<TxId[]>(locked ? BEST : [])
+  const [own, setPicked] = useState<TxId[]>(locked ? BEST : [])
+  const picked = reveal ? BEST : own
 
   const included = picked.map((id) => POOL.find((tx) => tx.id === id)!)
   const gasUsed = included.reduce((sum, tx) => sum + tx.gas, 0)

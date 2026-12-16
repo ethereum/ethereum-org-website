@@ -12,6 +12,9 @@ export type ReportReason = (typeof REPORT_REASONS)[number]
 /** Reports one address can send per hour, to the learner database */
 export const REPORTS_PER_HOUR = 20
 
+/** Reports the whole site takes per hour; past it, the dialog offers GitHub */
+export const SITE_REPORTS_PER_HOUR = 100
+
 export interface ReportContext {
   courseId: string
   lessonId: string
