@@ -35,7 +35,7 @@ FOCIL is the consensus-layer headliner of Hegotá, the upgrade that follows Glam
 
 ## Faster finality {#faster-finality}
 
-For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would cost an attacker an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. The work began as single-slot finality, evolved into three-slot finality, and now continues as Minimmit, a one-round consensus protocol in the Lean Ethereum program introduced in July 2025. Finality in seconds is a long-range north star on the draft roadmap, targeting roughly 2029. This remains active research, and no finality upgrade is assigned to a fork yet.
+For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would cost an attacker an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol in which a block can be finalized after a single round of voting. As of September 2026, the EF Protocol cluster's [current design direction](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) is "decoupled consensus", which separates finality from block production and is the leading headliner candidate for the fork after Hegotá. Finality in seconds remains a long-range goal on the [strawmap](https://strawmap.org/), and no finality change has been scheduled for any fork.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">More on faster finality research</ButtonLink>
 
@@ -92,7 +92,7 @@ In progress:
 As of mid 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are running on Glamsterdam devnets. FOCIL is planned for Hegotá, targeted for 2027.
-- **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
+- **Finality**: Decoupled consensus is the EF's current design direction for faster finality, with specifications and prototypes underway and no fork assignment yet.
 - **Quantum resistance**: Weekly post-quantum interop devnets are running, and core infrastructure milestones target approximately 2029.
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
