@@ -56,6 +56,7 @@ lang: hi
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code के लिए इथेरियम Solidity भाषा
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat टीम द्वारा Solidity और Hardhat समर्थन
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier का उपयोग करने वाला कोड फ़ॉर्मेटर
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc और Foundry द्वारा संचालित तेज़ Solidity लैंग्वेज सर्वर
 
 ## आगे की सामग्री {#further-reading}
 

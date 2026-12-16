@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/understanding-consensus-mechanisms/index.md",
   "generatedAt": "2026-09-30T19:18:07.164Z",
-  "rootHash": "58c0746393df",
+  "rootHash": "0b5cec2eb553",
   "tree": {
-    "contentHash": "654b55918416",
-    "anchorHash": "16a756f785df",
+    "contentHash": "b6c7bd4e3908",
+    "anchorHash": "71ac3a884f92",
     "children": {
       "frontmatter:title": {
         "contentHash": "94915bd5fc9f",
@@ -54,8 +54,8 @@
         "anchorHash": "60c68796bab5"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a7220e642781"
+        "contentHash": "a7220e642781",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "16716183ad44",

@@ -27,19 +27,19 @@ Một số lớp 2 phổ biến là:
 
 Đảm bảo rằng ví của bạn được kết nối với mạng lưới Mạng chính Ethereum. Nếu chưa, trang web sẽ tự động nhắc bạn chuyển đổi mạng lưới.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Giao diện chung để chuyển token qua cầu nối](./bridge1.png)
 
 ## 4. Chỉ định số lượng và chuyển tiền {#4-specify-the-amount-and-move-the-funds}
 
 Xem lại số lượng bạn sẽ nhận lại trên mạng lưới lớp 2 và các khoản phí để tránh những bất ngờ không mong muốn.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Giao diện chung để chuyển token qua cầu nối](./bridge2.png)
 
 ## 5. Xác nhận giao dịch trong ví của bạn {#5-confirm-the-transaction-in-your-wallet}
 
 Bạn sẽ phải trả một khoản phí (gọi là [Gas](/glossary/#gas)) dưới dạng ETH để xử lý giao dịch.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Giao diện chung để chuyển token qua cầu nối](./bridge3.png)
 
 ## 6. Chờ tiền của bạn được chuyển {#6-wait-for-your-funds-to-be-moved}
 

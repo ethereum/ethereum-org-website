@@ -766,7 +766,7 @@ Máy chủ của chúng ta dễ bị tấn công từ chối dịch vụ. Cuộc
 
 Ngoài ra, chúng ta đang khuyến khích hành vi xấu của người dùng. Đây là những gì chúng ta yêu cầu người dùng ký:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Ảnh chụp màn hình với dữ liệu lệnh gọi không rõ ràng](./fig-1-opaque-calldata.png)
 
 _Chúng ta_ biết đây là một giao dịch chuyển ERC-20 hợp pháp cho token, số lượng và Địa chỉ đích mà người dùng muốn chuyển. Nhưng hầu hết người dùng không biết cách diễn giải dữ liệu lệnh gọi và không biết họ đang ký cái gì. Đó là một thiết kế tồi, vì hai lý do:
 
@@ -775,11 +775,11 @@ _Chúng ta_ biết đây là một giao dịch chuyển ERC-20 hợp pháp cho t
 
 Giải pháp là có các hàm riêng biệt trong `UserProxy` cho các hàm thường được sử dụng, chẳng hạn như chuyển. Sau đó, người dùng có thể ký một cái gì đó mà họ hiểu.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Ảnh chụp màn hình với chi tiết chuyển](./fig-2-transparent-signature.png)
 
 **Lưu ý:** Mặc dù người dùng có thể sử dụng bất kỳ Ví nào họ muốn, nhưng chúng tôi đặc biệt khuyến nghị các ứng dụng sử dụng EIP-712 khuyến khích họ sử dụng một Ví [hiển thị toàn bộ dữ liệu chữ ký](https://rabby.io/). Một số Ví cắt bớt Địa chỉ, điều này không an toàn. Kẻ tấn công có thể tạo một Địa chỉ có các ký tự bắt đầu và kết thúc giống nhau, nhưng khác nhau ở giữa.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Ảnh chụp màn hình với các Địa chỉ bị cắt bớt](./fig-3-truncated-addresses.png)
 
 ## Kết luận {#conclusion}
 

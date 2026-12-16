@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server"
 
 import type { CatalogItem } from "@/lib/types"
 
+import Breadcrumbs from "@/components/Breadcrumbs"
 import ChainImages, { getRenderableChains } from "@/components/ChainImages"
 import { ChevronNext } from "@/components/Chevron"
 import ContentFeedback from "@/components/ContentFeedback"
@@ -11,14 +12,6 @@ import { Image } from "@/components/Image"
 import MainArticle from "@/components/MainArticle"
 import { SupportedLanguagesTooltip } from "@/components/SupportedLanguagesTooltip"
 import Tooltip from "@/components/Tooltip"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { Tag } from "@/components/ui/tag"
 
@@ -38,7 +31,10 @@ export const CatalogItemLinks = async ({ item }: { item: CatalogItem }) => {
     <CatalogItemLinkButtons
       item={item}
       labels={{
-        link: t.raw("catalog-item-link-label"),
+        link: t("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
         sourceCode: t("catalog-item-source-code"),
       }}
     />
@@ -126,10 +122,10 @@ const CatalogItemHero = ({ item }: { item: CatalogItem }) => (
         <div className="flex flex-col gap-2">
           {item.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {item.tags.map(({ label, status }) => (
-                <Tag key={label} status={status ?? "tag"}>
-                  {label}
-                </Tag>
+              {item.tags.map(({ label, status, node }) => (
+                <Fragment key={label}>
+                  {node ?? <Tag status={status ?? "tag"}>{label}</Tag>}
+                </Fragment>
               ))}
             </div>
           )}
@@ -167,15 +163,18 @@ export const RelatedCatalogItems = ({
  * Shared detail page for apps, developer tools and wallets. `children` fills
  * the About panel between the description and the gallery; `related` is a
  * `RelatedCatalogItems`, which the page omits when there is nothing related.
+ * `notice` sits right under the hero, for warnings a visitor must see first.
  */
 const CatalogItemLayout = async ({
   item,
   children,
   related,
+  notice,
 }: {
   item: CatalogItem
   children?: ReactNode
   related?: ReactNode
+  notice?: ReactNode
 }) => {
   const t = await getTranslations("component-catalog-item")
   const description = item.description && (
@@ -185,23 +184,7 @@ const CatalogItemLayout = async ({
   return (
     <>
       <div className="px-page py-hero lg:py-hero-2x">
-        <Breadcrumb>
-          <BreadcrumbList>
-            {item.breadcrumbs.map(({ label, href }) => (
-              <Fragment key={href}>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href={href}>{label}</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="ms-[0.625rem] me-[0.625rem] text-gray-400">
-                  /
-                </BreadcrumbSeparator>
-              </Fragment>
-            ))}
-            <BreadcrumbItem>
-              <BreadcrumbPage>{item.name}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <Breadcrumbs slug={item.breadcrumbSlug} label={item.name} />
       </div>
 
       <main className="px-page pb-page">
@@ -218,6 +201,8 @@ const CatalogItemLayout = async ({
           )}
 
           <CatalogItemHero item={item} />
+
+          {notice}
 
           <div className="grid grid-cols-1 gap-10 rounded-2xl bg-background-highlight px-4 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:px-8">
             <div className="flex min-w-0 flex-col gap-6">

@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Staking Launchpad'i Ziyaret Edin",
   "comp-withdrawal-credentials-placeholder": "Doğrulayıcı endeksi",
   "comp-withdrawal-credentials-verify": "{network} üzerinde doğrula",
-  "page-staking-withdrawals-when": "Kullanıma sunuldu!",
   "page-staking-image-alt": "Staking launchpad için Gergedan maskotunun görseli.",
   "page-staking-benefits-1-title": "Ödül kazanın",
   "page-staking-benefits-1-description": "Ödüller, ağın <a>mutabakat</a> sağlamasına yardımcı olan eylemler için verilir. İşlemleri yeni bloklar halinde düzgün bir şekilde gruplayan ve diğer doğrulayıcıların çalışmalarını kontrol eden bir yazılım çalıştırdığınız için ödüller alırsınız, çünkü zincirin güvenli bir şekilde çalışmasını sağlayan şey budur.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "ETH'nizi nasıl stake edersiniz",
   "page-staking-toc-comparison-of-options": "Staking seçeneklerinin karşılaştırması",
   "page-staking-toc-further": "Daha fazla okuma",
-  "page-staking-dom-info-title": "Ethereum ile Staking",
   "page-staking-join-community": "Staker topluluğuna katılın",
   "page-staking-join-community-desc": "EthStaker, herkesin Ethereum'da staking hakkında tartışabileceği ve bilgi edinebileceği bir topluluktur. Tavsiye, destek ve staking ile ilgili her şeyi konuşmak için dünyanın dört bir yanından on binlerce üyeye katılın.",
   "page-staking-meta-description": "Ethereum staking'e genel bir bakış: riskler, ödüller, gereksinimler ve nerede yapılacağı.",
   "page-staking-meta-title": "Ethereum staking: Nasıl çalışır?",
-  "page-staking-withdrawals-important-notices": "Önemli duyurular",
-  "page-staking-withdrawals-important-notices-desc": "Çekim işlemleri henüz mevcut değil. Daha fazla bilgi için lütfen <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Eth2 Birleşme ve birleşme sonrası SSS</a> bölümünü okuyun.",
   "page-upgrades-merge-btn": "Birleşme hakkında daha fazla bilgi",
-  "subscribe-to-ef-blog": "En son protokol duyuruları için e-posta bildirimleri almak üzere <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF Blog'a abone olun</a>.",
   "page-staking-any-amount": "Herhangi bir miktar",
   "page-staking-network-testnet": "{network} test ağı"
 }

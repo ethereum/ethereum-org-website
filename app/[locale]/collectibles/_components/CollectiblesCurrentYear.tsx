@@ -141,6 +141,7 @@ const CollectiblesCurrentYear = ({
   address,
 }: CollectiblesCurrentYearProps) => {
   const t = useTranslations("page-collectibles")
+  const tCommon = useTranslations("common")
 
   const socialBadges = React.useMemo(
     () => badges.filter((b) => b.category === "Events/Calls"),
@@ -187,13 +188,6 @@ const CollectiblesCurrentYear = ({
     () =>
       badges.find(
         (b) => b.category === "Design" && b.name.startsWith("User testing")
-      ),
-    [badges]
-  )
-  const gitpoapBadge = React.useMemo(
-    () =>
-      badges.find(
-        (b) => b.category === "Github" && b.name.startsWith("GitPOAP")
       ),
     [badges]
   )
@@ -248,7 +242,11 @@ const CollectiblesCurrentYear = ({
         <p className="mt-2">{t("page-collectibles-code-content-desc")}</p>
         <Accordion type="single" collapsible>
           <AccordionItem value="item-1" className="mt-4">
-            <AccordionTrigger className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent">
+            <AccordionTrigger
+              className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent"
+              headingLevel="h4"
+              headingId="code-content-instructions"
+            >
               {t("page-collectibles-instructions-label")}
             </AccordionTrigger>
             <AccordionContent className="text-base">
@@ -279,7 +277,7 @@ const CollectiblesCurrentYear = ({
                   address && !developerBadge.owned && "[&_img]:grayscale"
                 )}
                 src={developerBadge.image}
-                alt="Developer badge" // TODO: extract intl
+                alt={t("page-collectibles-developer-badge-alt")}
                 href={developerBadge.link}
               >
                 <h4 className="text-lg">
@@ -315,7 +313,7 @@ const CollectiblesCurrentYear = ({
                   address && !writingBadge.owned && "[&_img]:grayscale"
                 )}
                 src={writingBadge.image}
-                alt="Writer badge" // TODO: extract intl
+                alt={t("page-collectibles-writing-badge-alt")}
                 href={writingBadge.link}
               >
                 <h4 className="text-lg">
@@ -344,7 +342,7 @@ const CollectiblesCurrentYear = ({
                     "[&_img]:grayscale"
                 )}
                 src={designBadge.image}
-                alt="Design / user testing badge" // TODO: extract intl
+                alt={t("page-collectibles-design-badge-alt")}
                 href={designBadge.link}
               >
                 <h4 className="text-lg">
@@ -361,32 +359,6 @@ const CollectiblesCurrentYear = ({
                 </CheckList>
               </HighlightCardBody>
               <HighlightCardFooter href="/contributing/design/">
-                {t("page-collectibles-get-started")}
-              </HighlightCardFooter>
-            </HighlightCard>
-          )}
-          {/* GitPOAP */}
-          {gitpoapBadge && (
-            <HighlightCard>
-              <HighlightCardBody
-                className={cn(
-                  address && !gitpoapBadge.owned && "[&_img]:grayscale"
-                )}
-                src={gitpoapBadge.image}
-                alt="GitPOAP badge" // TODO: extract intl
-                href={gitpoapBadge.link}
-              >
-                <h4 className="text-lg">
-                  {t("page-collectibles-code-content-gitpoap-title")}
-                </h4>
-                <p>{t("page-collectibles-code-content-gitpoap-desc")}</p>
-                <CheckList>
-                  <CheckItem owned={gitpoapBadge.owned}>
-                    {t("page-collectibles-code-content-gitpoap-1pr")}
-                  </CheckItem>
-                </CheckList>
-              </HighlightCardBody>
-              <HighlightCardFooter href="https://github.com/ethereum/ethereum-org-website/issues">
                 {t("page-collectibles-get-started")}
               </HighlightCardFooter>
             </HighlightCard>
@@ -411,7 +383,7 @@ const CollectiblesCurrentYear = ({
               <HighlightCardBody
                 href={translationBadge.link}
                 src={translationBadge.image}
-                alt="Translations"
+                alt={t("page-collectibles-translations-badge-alt")}
                 className={cn(
                   address && !translationBadge.owned && "[&_img]:grayscale"
                 )}
@@ -442,7 +414,7 @@ const CollectiblesCurrentYear = ({
                 </CheckList>
               </HighlightCardBody>
               <HighlightCardFooter href="/contributing/translation-program/">
-                {t("common:learn-more")}
+                {tCommon("learn-more")}
               </HighlightCardFooter>
             </HighlightCard>
           </HighlightCardGrid>
@@ -460,7 +432,11 @@ const CollectiblesCurrentYear = ({
 
         <Accordion type="single" collapsible>
           <AccordionItem value="item-1" className="mt-4">
-            <AccordionTrigger className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent">
+            <AccordionTrigger
+              className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent"
+              headingLevel="h4"
+              headingId="social-instructions"
+            >
               {t("page-collectibles-instructions-label")}
             </AccordionTrigger>
             <AccordionContent className="text-base">

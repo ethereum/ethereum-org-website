@@ -16,6 +16,9 @@ import {
 import { useDisclosure } from "@/hooks/useDisclosure"
 import { useIsClient } from "@/hooks/useIsClient"
 
+const TRIGGER_CLASSNAME =
+  "focus-visible:rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-hover"
+
 export type TooltipProps = ComponentProps<typeof Popover> & {
   content: ReactNode
   children?: ReactNode
@@ -87,10 +90,18 @@ const Tooltip = ({
     }
   }
 
-  // Avoid rendering on the server since the user can't interact with it and we
-  // need to use different components depending on the device
+  // The tooltip itself mounts after hydration, because the component depends on
+  // the device (hover on desktop, tap on mobile). The trigger content still
+  // renders on the server so the text and icons are in the HTML and don't
+  // pop in after JavaScript loads.
   if (!isClient) {
-    return null
+    return asChild ? (
+      <>{children}</>
+    ) : (
+      <button type="button" className={TRIGGER_CLASSNAME}>
+        {children}
+      </button>
+    )
   }
 
   // Use Popover on mobile devices since the user can't hover
@@ -105,10 +116,7 @@ const Tooltip = ({
       delayDuration={200}
       {...props}
     >
-      <Trigger
-        asChild={asChild}
-        className="focus-visible:rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-hover"
-      >
+      <Trigger asChild={asChild} className={TRIGGER_CLASSNAME}>
         {children}
       </Trigger>
       <Portal container={container}>

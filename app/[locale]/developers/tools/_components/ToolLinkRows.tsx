@@ -87,7 +87,7 @@ const LinkList = ({
   detailHref: string
   moreLabel: string
 }) => (
-  <div className="flex flex-col items-end gap-1">
+  <div className="flex flex-col items-start gap-1 sm:items-end">
     {entries.map(({ href, label, count }) => (
       <InlineLink
         key={href}

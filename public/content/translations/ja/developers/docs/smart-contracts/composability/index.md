@@ -29,7 +29,7 @@ incomplete: true
 
 ### 開発サイクルの短縮 {#shorter-development-cycle}
 
-コンポーザビリティにより、開発者が[dapp](/apps/#what-are-dapps)を作成する際に行うべき作業が軽減されます。[Naval Ravikant氏が述べているように](https://twitter.com/naval/status/1444366754650656770)、「オープンソースとは、すべての問題が一度だけ解決されればよいことを意味します」。
+コンポーザビリティにより、開発者が[dapp](/what-are-apps/)を作成する際に行うべき作業が軽減されます。[Naval Ravikant氏が述べているように](https://twitter.com/naval/status/1444366754650656770)、「オープンソースとは、すべての問題が一度だけ解決されればよいことを意味します」。
 
 ある問題を解決するスマート・コントラクトが存在する場合、他の開発者はそれを再利用できるため、同じ問題を解決する必要はありません。このようにして、開発者は既存のソフトウェア・ライブラリを利用し、追加機能を追加して新しいdappを作成できます。
 
@@ -62,10 +62,6 @@ incomplete: true
 ### アイデンティティ管理 {#identity-management}
 
 カスタムの認証システムを構築したり、中央集権型のプロバイダーに依存したりする代わりに、分散型アイデンティティ (DID) ツールを統合してユーザーの認証を管理できます。その一例が[SpruceID](https://www.spruceid.com/)です。これは、ユーザーがイーサリアムのウォレットを使用してアイデンティティを認証できる「Sign in with Ethereum (イーサリアムでサインイン)」機能を提供するオープンソースのツールキットです。
-
-## 関連チュートリアル {#related-tutorials}
-
-- [create-eth-appを使用してdappのフロントエンド開発をキックスタートする](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– create-eth-appを使用して、人気のあるスマート・コントラクトをデフォルトで備えたアプリを作成する方法の概要。_
 
 ## 参考文献 {#further-reading}
 

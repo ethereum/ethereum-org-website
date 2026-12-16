@@ -102,7 +102,6 @@ L'ecosistema di Ethereum ha la missione di finanziare beni pubblici e progetti d
 
 - [Lavori su ethereum.org](/about/#open-jobs)
 - [Bacheca degli annunci di lavoro della Fondazione Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Bacheca degli annunci di lavoro di Ethereum](https://www.ethereumjobboard.com/)
 - [Lavori nelle criptovalute](https://cryptocurrencyjobs.co/ethereum/)
 - [Carriere in ConsenSys](https://consensys.net/careers/)

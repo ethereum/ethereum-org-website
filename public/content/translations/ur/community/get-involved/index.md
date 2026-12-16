@@ -102,7 +102,6 @@ lang: ur
 
 - [<span dir="ltr">ethereum.org</span> کی نوکریاں](/about/#open-jobs)
 - [ایتھیریم فاؤنڈیشن جاب بورڈ](https://jobs.ashbyhq.com/ethereum-foundation)
-- [<span dir="ltr">JobStash</span>](https://jobstash.xyz)
 - [ایتھیریم جاب بورڈ](https://www.ethereumjobboard.com/)
 - [کرپٹو کرنسی کی نوکریاں](https://cryptocurrencyjobs.co/ethereum/)
 - [کنسینسس میں کیریئرز](https://consensys.net/careers/)

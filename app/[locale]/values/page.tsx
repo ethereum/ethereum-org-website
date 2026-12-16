@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
 
@@ -49,8 +49,6 @@ type PrincipleCard = {
 const Page = async (props: { params: Promise<PageParams> }) => {
   const { locale } = await props.params
 
-  setRequestLocale(locale)
-
   const t = await getTranslations("page-values")
 
   const { contributors } = await getAppPageContributorInfo(
@@ -64,8 +62,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       title: t("page-values-card-privacy-title"),
       description: t("page-values-card-privacy-description"),
       icon: <PrivacyIcon />,
-      // Privacy, Open Source and Open Access have live destinations; the
-      // Security deep-dive is WIP, so its CTA is intentionally omitted.
       cta: { label: t("page-values-card-privacy-cta"), href: "/privacy" },
     },
     {
@@ -93,6 +89,10 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       title: t("page-values-card-security-title"),
       description: t("page-values-card-security-description"),
       icon: <ExtraSecurityIcon />,
+      cta: {
+        label: t("page-values-card-security-cta"),
+        href: "/security/",
+      },
     },
   ]
 
@@ -128,6 +128,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       <ValuesPageJsonLD locale={locale} contributors={contributors} />
 
       <HubHero
+        breadcrumbs={{ slug: "values" }}
         heroImg={layer2HubHeroImg}
         header={t("page-values-hero-header")}
         description={t("page-values-hero-description")}
@@ -267,8 +268,6 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await props.params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-values")
 

@@ -1,6 +1,6 @@
 import { Info } from "lucide-react"
 import { notFound } from "next/navigation"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { CatalogItem, ChainName, PageParams } from "@/lib/types"
 
@@ -9,11 +9,12 @@ import CatalogItemLayout, {
   RelatedCatalogItems,
 } from "@/components/CatalogItem"
 import { CheckCircle } from "@/components/icons/CheckCircle"
+import { MinusCircle } from "@/components/icons/MinusCircle"
 import { XCircle } from "@/components/icons/XCircle"
 import Tooltip from "@/components/Tooltip"
 
 import { formatDate } from "@/lib/utils/date"
-import { getMetadata } from "@/lib/utils/metadata"
+import { getMetadata, truncateDescription } from "@/lib/utils/metadata"
 import {
   buildWalletMetaDescription,
   type CatalogWallet,
@@ -31,9 +32,11 @@ import {
   WALLET_FEATURE_GROUPS,
   type WalletFeature,
 } from "@/data/wallets/features"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 import { buildPersonaLabels } from "@/data/wallets/personas"
 
 import WalletCard from "../_components/WalletCard"
+import WalletNotice from "../_components/WalletNotice"
 
 import WalletDetailPageJsonLD from "./page-jsonld"
 
@@ -46,12 +49,11 @@ type WalletPageParams = PageParams & { wallet: string }
 /** Standalone wallet detail: the linkable, crawlable twin of the catalog modal. */
 const Page = async (props: { params: Promise<WalletPageParams> }) => {
   const { locale, wallet: walletSlug } = await props.params
-  setRequestLocale(locale)
 
-  const [t, tCommon, tItem, walletDescriptions] = await Promise.all([
+  const [t, tItem, tCommon, walletDescriptions] = await Promise.all([
     getTranslations({ locale, namespace: "page-wallets-find-wallet" }),
-    getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "component-catalog-item" }),
+    getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "page-wallet-descriptions" }),
   ])
 
@@ -99,11 +101,7 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
         tooltip: t("page-find-wallet-info-listing-reviewed-tooltip"),
       },
     ].filter((row) => !!row),
-    breadcrumbs: [
-      { label: "ethereum.org", href: "/" },
-      { label: tCommon("wallets"), href: "/wallets/" },
-      { label: tCommon("find-wallet"), href: "/wallets/find-wallet/" },
-    ],
+    breadcrumbSlug: `/wallets/find-wallet/${walletSlug}`,
     next: {
       name: nextWallet.name,
       href: `/wallets/find-wallet/${getWalletSlug(nextWallet)}/`,
@@ -111,23 +109,33 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
   }
 
   const renderFeature = (feature: WalletFeature) => {
-    const supported = Boolean(wallet[feature.key])
+    const sourceAvailable =
+      feature.key === "open_source" &&
+      getLicenseGrade(wallet.license, wallet.devices) === "source-available"
+    const supported = sourceAvailable || Boolean(wallet[feature.key])
     return (
       <li key={feature.key} className="mb-2 flex flex-row gap-2">
-        {supported ? (
+        {sourceAvailable ? (
+          <MinusCircle className="shrink-0" />
+        ) : supported ? (
           <CheckCircle className="shrink-0" />
         ) : (
           <XCircle className="shrink-0" />
         )}
-        <p className={supported ? "text-body" : "text-disabled"}>
+        <div className={supported ? "text-body" : "text-disabled"}>
           {t(feature.labelKey)}
           <Tooltip
             nested
             content={<p className="text-body">{t(feature.descKey)}</p>}
           >
-            <Info className="ms-1 inline size-[0.875em] translate-y-0.5" />
+            <Info className="ms-1.5 inline size-[0.875em] -translate-y-[0.1em]" />
           </Tooltip>
-        </p>
+          {sourceAvailable && (
+            <p className="text-sm text-body-medium">
+              {t("page-find-wallet-source-available")}
+            </p>
+          )}
+        </div>
       </li>
     )
   }
@@ -137,6 +145,15 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
       <WalletDetailPageJsonLD locale={locale} wallet={wallet} />
       <CatalogItemLayout
         item={item}
+        notice={
+          wallet.notice && (
+            <WalletNotice
+              text={t(wallet.notice.key)}
+              url={wallet.notice.url}
+              learnMore={tCommon("learn-more")}
+            />
+          )
+        }
         related={
           relatedWallets.length > 0 && (
             <RelatedCatalogItems title={t("page-find-wallet-related-title")}>
@@ -182,7 +199,6 @@ export async function generateMetadata(props: {
   params: Promise<WalletPageParams>
 }) {
   const { locale, wallet: walletSlug } = await props.params
-  setRequestLocale(locale)
 
   const [t, walletDescriptions] = await Promise.all([
     getTranslations({ locale, namespace: "page-wallets-find-wallet" }),
@@ -201,7 +217,7 @@ export async function generateMetadata(props: {
     locale,
     slug: ["wallets", "find-wallet", walletSlug],
     title: wallet.name,
-    description: description.slice(0, 160),
+    description: truncateDescription(description),
     image: "/images/wallets/wallet-hero.png",
   })
 }

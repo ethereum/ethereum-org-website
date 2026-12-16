@@ -1,10 +1,6 @@
 import { pick } from "lodash"
 import { notFound } from "next/navigation"
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 
 import {
   AppCategoryEnum,
@@ -14,20 +10,13 @@ import {
   type SectionNavDetails,
 } from "@/lib/types"
 
+import Breadcrumbs from "@/components/Breadcrumbs"
 import PageHero from "@/components/Hero/PageHero"
 import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import TabNav from "@/components/ui/TabNav"
 
-import { getHighlightedApps } from "@/lib/utils/apps"
+import { getDiscoverableAppsData, getHighlightedApps } from "@/lib/utils/apps"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
 import { getMetadata } from "@/lib/utils/metadata"
@@ -58,16 +47,16 @@ const Page = async (props: {
 }) => {
   const params = await props.params
   const { locale, catetgoryName } = params
-  setRequestLocale(locale)
 
   // Fetch apps data using the new data-layer function (already cached)
-  const appsData = await getAppsData()
+  const allAppsData = await getAppsData()
 
   // Handle null case - throw error if required data is missing
-  if (!appsData) {
+  if (!allAppsData) {
     throw new Error("Failed to fetch apps data")
   }
 
+  const appsData = getDiscoverableAppsData(allAppsData)
   const t = await getTranslations("page-apps")
   const appDescriptions = await getTranslations("page-app-descriptions")
   const tSubcategory = await getTranslations("app-subcategories")
@@ -148,27 +137,10 @@ const Page = async (props: {
         <div className="flex flex-col gap-12">
           <PageHero
             breadcrumbs={
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="/">Ethereum.org</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="mx-2.5 text-body-medium">
-                    /
-                  </BreadcrumbSeparator>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="/apps">
-                      {t("page-apps-all-apps")}
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="mx-2.5 text-body-medium">
-                    /
-                  </BreadcrumbSeparator>
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{t(category.name)}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+              <Breadcrumbs
+                slug={`/apps/categories/${catetgoryName}`}
+                label={t(category.name)}
+              />
             }
             title={t(category.name)}
             description={t(category.description)}
@@ -232,8 +204,6 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale, catetgoryName } = params
-
-  setRequestLocale(locale)
 
   try {
     const t = await getTranslations("page-apps")

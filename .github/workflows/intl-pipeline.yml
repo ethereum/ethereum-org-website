@@ -30,7 +30,7 @@ on:
         default: "16"
         type: string
       stamp_only:
-        description: "Update manifests only, no translations"
+        description: "Update manifests only, no translations (also seeds manifests for locale files that have none)"
         required: false
         default: false
         type: boolean
@@ -58,7 +58,7 @@ on:
         default: "100"
         type: string
       mode:
-        description: "Translation mode: 'auto' (full for new files, incremental for existing), 'full' (retranslate everything), or 'estimate' (project cost, send nothing)"
+        description: "Translation mode: 'auto' (full for new files, incremental for existing), 'full' (retranslate everything), 'estimate' (project cost, send nothing), 'alt_backfill' (translate image alts left in English), 'estimate_alt_backfill' (project alt_backfill cost)"
         required: false
         default: "auto"
         type: choice
@@ -66,6 +66,8 @@ on:
           - auto
           - full
           - estimate
+          - alt_backfill
+          - estimate_alt_backfill
 
 concurrency:
   group: i18n-translation
@@ -95,14 +97,17 @@ jobs:
         run: pnpm install
 
       - name: Run translation pipeline
-        # estimate mode is a different entry point: it assembles every prompt,
-        # sends none, and never writes to GitHub.
+        # estimate modes are a different entry point: they assemble every
+        # prompt, send none, and never write to GitHub.
         run: |
-          if [ "${{ inputs.mode }}" = "estimate" ]; then
-            pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts
-          else
-            pnpm exec tsx ./src/scripts/intl-pipeline/main.ts
-          fi
+          case "${{ inputs.mode }}" in
+            estimate)
+              pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts ;;
+            estimate_alt_backfill)
+              MODE=estimate ESTIMATE_MODE=alt_backfill pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts ;;
+            *)
+              pnpm exec tsx ./src/scripts/intl-pipeline/main.ts ;;
+          esac
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

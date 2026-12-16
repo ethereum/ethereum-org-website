@@ -16,9 +16,9 @@ lang: ko
 
 Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 페이지 상단에 있는 언어 선택 메뉴를 사용하여 찾을 수 있습니다.
 
-![Language selector menu](./language-selector-menu.png)
+![언어 선택 메뉴](./language-selector-menu.png)
 
-두 가지 언어를 구사할 수 있고 우리가 더 많은 사람들에게 다가갈 수 있도록 돕고 싶다면, [ethereum.org 번역 프로그램](/contributing/translation-program/#translation-program)에 참여하여 웹사이트 번역을 도울 수도 있습니다.
+두 가지 언어를 구사할 수 있고 우리가 더 많은 사람들에게 다가갈 수 있도록 돕고 싶다면, [ethereum.org 번역 프로그램](/contributing/translation-program/)에 참여하여 웹사이트 번역을 도울 수도 있습니다.
 
 ## 커뮤니티 리소스 {#community}
 
@@ -45,7 +45,7 @@ Ethereum.org는 40개 이상의 언어로 기본 번역되어 있으며, 모든 
 
 **일반 리소스**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - 합의 레이어 업그레이드, 모든 코어 개발자 회의 노트, 레이어 2(l2) 등을 다루는 커뮤니티 유지 관리 콘텐츠.
+- [Ethereum.cn](https://www.ethereum.cn/) - 합의 레이어 업그레이드, 모든 코어 개발자 회의 노트, 레이어 2(L2) 등을 다루는 커뮤니티 유지 관리 콘텐츠.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - 기초부터 고급 이더리움 주제까지 모든 것을 배울 수 있습니다.
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - 이더리움, 탈중앙화 금융(DeFi), NFT, Web3 관련 지식을 다루는 커뮤니티 유지 관리 콘텐츠.
 - [123ETH](https://123eth.org/) - 이더리움 생태계 포털

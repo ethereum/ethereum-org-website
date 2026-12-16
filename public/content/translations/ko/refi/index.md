@@ -1,6 +1,6 @@
 ---
 title: "재생 금융(ReFi)"
-description: "재생 금융(ReFi)과 현재 사용 사례에 대한 개요입니다."
+description: "재생 금융(ReFi)이란 무엇일까요? 이더리움 도구가 어떻게 공공재, 기후 행동, 그리고 지속적으로 긍정적인 영향을 창출하는 커뮤니티 프로젝트에 자금을 지원하는지 알아보세요."
 lang: ko
 template: use-cases
 sidebarDepth: 2
@@ -20,7 +20,7 @@ summaryPoints:
 
 재생 금융의 기반 중 하나는 캐피털 인스티튜트(Capital Institute)의 존 풀러턴(John Fullerton)이 개척한 재생 경제학의 개념입니다. 그는 시스템적 건강의 기초가 되는 [상호 연결된 8가지 원칙](https://capitalinstitute.org/8-principles-regenerative-economy/)을 제안했습니다.
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![상호 연결된 8가지 원칙](refi-regenerative-economy-diagram.png)
 
 재생 금융 프로젝트는 [스마트 컨트랙트](/glossary/#smart-contract)와 [탈중앙화 금융(DeFi)](/glossary/#defi) 애플리케이션을 사용하여 훼손된 생태계 복원과 같은 재생적 행동을 장려하고, 기후 변화 및 생물 다양성 손실과 같은 전 지구적 문제에 대한 대규모 협력을 촉진함으로써 이러한 원칙을 실현합니다.
 

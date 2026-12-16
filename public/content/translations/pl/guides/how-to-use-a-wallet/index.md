@@ -37,7 +37,7 @@ Chcesz wysłać ETH na inny portfel?
 3. Wprowadź adres odbiorczy lub zeskanuj kod QR za pomocą aparatu, aby nie musieć wpisywać adresu ręcznie.
 4. Kliknij przycisk „Wyślij” w swoim portfelu (lub podobnie brzmiącą alternatywę).
 
-![Send field for crypto address](./send.png)
+![Pole wysyłania dla adresu krypto](./send.png)
 <br/>
 
 5. Wiele aktywów, takich jak DAI lub USDC, istnieje w wielu sieciach. Podczas transferu tokenów krypto upewnij się, że odbiorca korzysta z tej samej sieci co Ty, ponieważ nie są one zamienne.
@@ -52,14 +52,14 @@ Twój adres będzie taki sam we wszystkich projektach Ethereum. Nie musisz rejes
 2. Jeśli strona docelowa projektu jest tylko statycznym opisem projektu, powinieneś móc kliknąć przycisk „Otwórz aplikację” w menu, który przeniesie Cię do właściwej aplikacji internetowej.
 3. Będąc w aplikacji, kliknij „Połącz”.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Przycisk umożliwiający użytkownikowi połączenie się ze stroną internetową za pomocą portfela](./connect1.png)
 
 4. Wybierz swój portfel z podanej listy opcji. Jeśli nie widzisz swojego portfela, może on być ukryty pod opcją „WalletConnect”.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Wybieranie z listy portfeli do połączenia](./connect2.png)
 
 5. Potwierdź żądanie podpisu w swoim portfelu, aby nawiązać połączenie. **Podpisywanie tej wiadomości nie powinno wymagać wydawania żadnego ETH**.
-6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/#explore).
+6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

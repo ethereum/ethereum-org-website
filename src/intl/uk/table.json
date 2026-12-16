@@ -1,10 +1,3 @@
 {
-  "table-active": "активні",
-  "table-browser-engines": "Браузерні рушії",
-  "table-desktop-platforms": "Десктопні платформи",
-  "table-filters": "Фільтри",
-  "table-mobile-platforms": "Мобільні платформи",
-  "table-reset-filters": "Скинути",
-  "table-showing": "Показано",
-  "table-what-are-you-looking-for": "Що ви шукаєте?"
+  "table-filters": "Фільтри"
 }

@@ -2,7 +2,12 @@ import { getTranslations } from "next-intl/server"
 
 import type { TranslationKey } from "@/lib/types"
 
-import { cn } from "@/lib/utils/cn"
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
 
 export type UpgradeStatusProps = {
   dateKey: TranslationKey
@@ -23,18 +28,18 @@ const UpgradeStatus = async ({
   const whenKey = split[split.length - 1]
 
   return (
-    <aside
-      className={cn(
-        "flow w-full rounded-base p-6 shadow-2xl",
-        isShipped ? "bg-tint-success" : "bg-tint-accent-a"
-      )}
+    <Alert
+      variant={isShipped ? "success" : "update"}
+      className="items-start p-6 md:p-8"
     >
-      <h2 className="text-sm font-normal uppercase">
-        {tCommon("consensus-when-shipping")}
-      </h2>
-      <p className="text-h2 font-bold">{t(whenKey)}</p>
-      <p>{children}</p>
-    </aside>
+      <AlertContent className="gap-2">
+        <h2 className="text-sm font-normal uppercase">
+          {tCommon("consensus-when-shipping")}
+        </h2>
+        <AlertTitle className="text-h2">{t(whenKey)}</AlertTitle>
+        <AlertDescription>{children}</AlertDescription>
+      </AlertContent>
+    </Alert>
   )
 }
 

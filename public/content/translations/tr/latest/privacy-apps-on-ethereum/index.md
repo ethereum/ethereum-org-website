@@ -68,6 +68,14 @@ Doğru teknoloji yığını işe bağlıdır. snarkjs ile Circom, uygulama düze
 
 Anonim üyelik için, kendi devrenizi yazmadan önce mevcut bir protokole başvurun. Semaphore, grup üyeliğini ve iptal edici tabanlı mükerrer kullanım önlemesini sözleşmeler ve JavaScript kütüphaneleri hâline getirir. Gizli oylama ve yönetişim için MACI, gizli anlaşmaları önleme (anti-collusion) özellikleri eklediği için uzmanlaşmış bir yoldur. Olgun protokoller genellikle yeni devrelerden daha güvenlidir.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Güncelleme, Aralık 2026:** snarkjs ile Circom, Barretenberg ile Noir, Semaphore ve MACI için varsayılan zincir içi doğrulayıcılar ve RISC Zero ile SP1 için EVM doğrulayıcıları, tüm ispatları BN254 üzerinden kontrol eder. Ethereum Vakfı artık BN254'ün [klasik saldırganlara karşı da dâhil olmak üzere güvensiz olarak değerlendirilmesi gerektiğini](https://blog.ethereum.org/2026/12/06/bn254-security-warning) belirtiyor. Bunlardan herhangi biri üzerine inşa ediyorsanız, gerçek değeri koruyan herhangi bir şeyi dağıtmadan önce uyarıyı okuyun.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## İspat yeterli değildir {#the-proof-is-not-enough}
 
 Cüzdan akışı bağlantıyı sızdırırsa mükemmel bir ispat bile başarısız olur. A cüzdanından kaydolup daha sonra A cüzdanından eylemde bulunursanız, izleyen herkes işlemleri birbirine bağlayabilir. Eylemden hemen önce A cüzdanından B cüzdanını fonlarsanız, bu fonlama işlemi de aynı sorunu yaratır.

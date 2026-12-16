@@ -2,8 +2,9 @@
 
 Search is served from a self-hosted Typesense instance, one collection per locale
 (`ethereumorg-en`, `ethereumorg-ja`, …). Collections are rebuilt by
-`.github/workflows/typesense-index.yml`, on a Netlify `deploy-succeeded` dispatch and
-weekly on Friday evening (22:00 UTC) as a safety net.
+`.github/workflows/typesense-index.yml`: English after every push to `master` once that
+deploy is live (see `docs/site-search.md`), and every locale weekly on Friday evening
+(22:00 UTC).
 
 Run it by hand from the Actions tab. The `locales` input takes a comma- or
 space-separated list (`ja,ar`); leave it blank to rebuild all 25. Locales run five at a

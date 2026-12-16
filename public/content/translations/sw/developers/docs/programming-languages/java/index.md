@@ -34,9 +34,9 @@ Jifunze jinsi ya kutumia [Web3j](https://github.com/web3j/web3j) na Hyperledger 
 - [Karatasi ya Marejeleo ya Web3j](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 Jifunze jinsi ya kutumia [ethers-kt](https://github.com/Kr1ptal/ethers-kt), maktaba ya Kotlin yenye utendaji wa juu na isiyosawazishwa kwa ajili ya kutangamana na minyororo ya vitalu inayotegemea EVM. Inalenga majukwaa ya JVM na Android.
-- [Hamisho la tokeni za ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [Badilishano la UniswapV2 na usikilizaji wa matukio](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [Kifuatiliaji cha salio la ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [Hamisho la tokeni za ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [Badilishano la UniswapV2 na usikilizaji wa matukio](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [Kifuatiliaji cha salio la ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## Makala ya kati {#intermediate-articles}
 

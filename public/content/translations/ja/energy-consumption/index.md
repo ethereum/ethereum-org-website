@@ -50,7 +50,7 @@ lang: ja
 
 イーサリアムは当初から、プルーフ・オブ・ステークに基づくコンセンサス・メカニズムを実装することを計画していましたが、セキュリティと分散化を犠牲にすることなくそれを実現するには、何年にもわたる集中的な研究開発が必要でした。そのため、ネットワークを立ち上げるためにプルーフ・オブ・ワーク・メカニズムが使用されました。プルーフ・オブ・ワークでは、マイナーがコンピューティングハードウェアを使用して値を計算する必要があり、その過程でエネルギーを消費します。
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![マージ前後のイーサリアムのエネルギー消費量の比較。左側のエッフェル塔（高さ330m）でマージ前の高いエネルギー消費量を象徴し、右側の小さなレゴフィギュア（高さ4cm）でマージ後のエネルギー使用量の劇的な減少を表現している](energy_consumption_pre_post_merge.png)
 
 CCRIは、マージによってイーサリアムの年換算電力消費量が**99.988%**以上削減されたと推定しています。同様に、イーサリアムのカーボンフットプリントは約**99.992%**（11,016,000トンから870トンCO2eへ）減少しました。これを大局的に見ると、排出量の削減は、上の図に示されているように、エッフェル塔の高さから小さなプラスチックのおもちゃのフィギュアになるようなものです。その結果、ネットワークを保護するための環境コストは大幅に削減されました。同時に、ネットワークのセキュリティも向上したと考えられています。
 
