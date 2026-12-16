@@ -68,6 +68,14 @@ Ngăn xếp phù hợp phụ thuộc vào công việc. Circom với snarkjs là
 
 Đối với tư cách thành viên ẩn danh, hãy tìm đến một giao thức hiện có trước khi tự viết mạch của riêng bạn. Semaphore đóng gói tư cách thành viên nhóm và tính năng ngăn chặn sử dụng kép dựa trên bộ triệt tiêu vào các hợp đồng và thư viện JavaScript. Đối với việc bỏ phiếu và quản trị riêng tư, MACI là con đường chuyên biệt vì nó bổ sung các đặc tính chống thông đồng. Các giao thức trưởng thành thường an toàn hơn các mạch mới.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Cập nhật, tháng 12 năm 2026:** Các trình xác minh trên chuỗi mặc định cho Circom với snarkjs, Noir với Barretenberg, Semaphore và MACI, và các trình xác minh EVM cho RISC Zero và SP1, tất cả đều kiểm tra bằng chứng trên BN254. Tổ chức Ethereum hiện cho biết BN254 [nên được coi là không an toàn, bao gồm cả trước các kẻ tấn công cổ điển](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Nếu bạn xây dựng trên bất kỳ công cụ nào trong số này, hãy đọc khuyến cáo trước khi bạn triển khai bất cứ thứ gì bảo vệ giá trị thực.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Bằng chứng là chưa đủ {#the-proof-is-not-enough}
 
 Ngay cả một bằng chứng hoàn hảo cũng thất bại nếu luồng ví làm rò rỉ liên kết. Đăng ký từ ví A và sau đó hành động từ ví A, và bất kỳ ai theo dõi đều có thể kết nối các giao dịch. Cấp vốn cho ví B từ ví A ngay trước khi hành động, và giao dịch cấp vốn đó tạo ra cùng một vấn đề.

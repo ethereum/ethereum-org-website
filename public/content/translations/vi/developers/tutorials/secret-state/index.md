@@ -16,6 +16,14 @@ lang: vi
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Tháng 12 năm 2026:** Zokrates tạo ra các trình xác minh trên BN254 theo mặc định, và đó là trình xác minh mà hướng dẫn này triển khai. Ethereum Foundation cho biết BN254 [hiện nên được coi là không an toàn](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Hướng dẫn này vẫn hữu ích để tìm hiểu về mô hình. Hãy chạy nó trên một chuỗi cục bộ hoặc một testnet, và đừng dựa vào trình xác minh này để bảo vệ bất kỳ thứ gì có giá trị.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Không có bí mật nào trên chuỗi khối_. Mọi thứ được đăng trên chuỗi khối đều mở để mọi người có thể đọc. Điều này là cần thiết, vì chuỗi khối dựa trên việc bất kỳ ai cũng có thể xác minh nó. Tuy nhiên, các trò chơi thường dựa vào trạng thái bí mật. Ví dụ, trò chơi [dò mìn (minesweeper)](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) sẽ hoàn toàn vô nghĩa nếu bạn có thể truy cập vào một trình khám phá chuỗi khối và xem bản đồ.
 
 Giải pháp đơn giản nhất là sử dụng một [thành phần máy chủ](/developers/tutorials/server-components/) để giữ trạng thái bí mật. Tuy nhiên, lý do chúng ta sử dụng chuỗi khối là để ngăn chặn việc gian lận từ phía nhà phát triển trò chơi. Chúng ta cần đảm bảo tính trung thực của thành phần máy chủ. Máy chủ có thể cung cấp một mã băm của trạng thái, và sử dụng [bằng chứng không kiến thức](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) để chứng minh rằng trạng thái được sử dụng để tính toán kết quả của một nước đi là chính xác.

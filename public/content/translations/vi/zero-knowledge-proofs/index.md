@@ -39,6 +39,14 @@ Bằng cách tích hợp công nghệ không tri thức vào giao thức, các m
 
 **Bằng chứng không kiến thức cũng đang được áp dụng để ẩn danh các giao dịch trên các chuỗi khối công khai**. Một ví dụ là Tornado Cash, một dịch vụ phi tập trung, không lưu ký cho phép người dùng thực hiện các giao dịch riêng tư trên Ethereum. Tornado Cash sử dụng bằng chứng không kiến thức để làm xáo trộn các chi tiết giao dịch và đảm bảo quyền riêng tư tài chính. Thật không may, vì đây là các công cụ quyền riêng tư "tùy chọn tham gia" nên chúng thường bị liên kết với các hoạt động bất hợp pháp. Để khắc phục điều này, quyền riêng tư cuối cùng phải trở thành mặc định trên các chuỗi khối công khai. Tìm hiểu thêm về [quyền riêng tư trên Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Tháng 12 năm 2026:** Các bằng chứng của Tornado Cash dựa trên BN254, một đường cong elliptic mà Tổ chức Ethereum cho biết [hiện nên được coi là không an toàn](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Người dùng của nó được khuyên nên bình tĩnh rút tiền trong những tuần tới. Cùng một đường cong này là nền tảng cho nhiều hệ thống không tri thức khác, bao gồm Semaphore và MACI, được mô tả bên dưới.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Bảo vệ danh tính {#identity-protection}
 
 Các hệ thống quản lý danh tính hiện tại đặt thông tin cá nhân vào rủi ro. Bằng chứng không kiến thức có thể giúp các cá nhân xác thực danh tính trong khi bảo vệ các chi tiết nhạy cảm.
