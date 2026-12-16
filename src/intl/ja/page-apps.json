@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "セキュリティアドバイザリを読む",
   "page-apps-security-read-railgun": "RAILGUNの対応を読む",
   "page-apps-security-read-privacy-pools": "Privacy Poolsチームの対応を読む",
-  "page-apps-security-tornado-cash": "Tornado Cashに資金を預けている場合は、今後数週間以内に引き出しを計画してください。急ぐ必要はありません。デポジットノートは絶対に共有しないでください。偽の引き出しサービスや復旧サービスには注意してください。",
+  "page-apps-security-tornado-cash": "Tornado Cashに資金を預けている場合は、今後数週間以内に引き出しを計画してください。急ぐ必要はありません。引き出しは預け入れごとに1つのトランザクションで行われます。自身で管理しているウォレットに引き出し、プライバシーをより高めるために、引き出しごとに新しいアドレスを使用してください。デポジットノートは絶対に共有しないでください。偽の引き出しサービスや復旧サービスには注意してください。",
   "page-apps-security-railgun": "RAILGUNは、安全ではないとして扱うべき暗号曲線であるBN254を使用しています。RAILGUNを使用している場合は、プロジェクトが提供するガイダンスに従ってください。",
   "page-apps-security-privacy-pools": "0xbowによるPrivacy Poolsは、安全ではないとして扱うべき暗号曲線であるBN254を使用しています。使用しているバージョンについては、Privacy Poolsチームのガイダンスに従ってください。",
+  "page-apps-security-zk-proofs": "このアプリのゼロ知識証明は、安全ではないとして扱うべき暗号曲線であるBN254に依存しています。プロジェクトが提供するガイダンスに従ってください。この警告は、通常のウォレット残高には適用されません。",
   "page-apps-security-kohaku": "一部のKohaku統合では、BN254に依存するRAILGUNまたはPrivacy Poolsを使用しています。いずれかのプロジェクトが提供するプライベート送金機能を使用している場合は、そのプロジェクトのガイダンスに従ってください。この警告は、通常のウォレット残高には適用されません。",
   "page-apps-detail-meta-title": "イーサリアムアプリ - {name}"
 }
