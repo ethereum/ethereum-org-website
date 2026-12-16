@@ -183,7 +183,6 @@ Every English change is translated into every language the site supports, so sma
 - **Use one term per concept.** If a diagram says "refund", the text shouldn't say "returned".
 - **Keep UI strings to one key per sentence.** Don't split a sentence across keys like `-strong` and `-continued`; use rich text inside one string instead.
 - **Don't make casing-only or wording-only edits to existing pages** unless they fix an error. Each edit re-translates the page in every language. Apply style fixes when you are already rewriting the text.
-- **Write component attributes without spaces around `=`**, for example `title="..."`. The translation pipeline skips `title= "..."`, so that text stays in English in every language.
 
 ## Checklist by page type {#page-type-checklist}
 
