@@ -52,7 +52,7 @@
   "page-gas-table-item-4-transaction-type": "Swapping on Uniswap",
   "page-gas-faq-header": "Frequently asked questions",
   "page-gas-faq-question-1-q": "Who gets paid the gas fee in my transaction?",
-  "page-gas-faq-question-1-a-1": "Ethereum burns the base fee. The priority fee goes to the fee recipient for the block.",
+  "page-gas-faq-question-1-a-1": "Ethereum burns the base fee. The priority fee goes to whoever built the block.",
   "page-gas-faq-question-1-a-2": "You can read a detailed description of the process in <a href=\"/developers/docs/gas/\">the gas developer docs.</a>",
   "page-gas-faq-question-2-q": "Do I need to pay gas in ETH?",
   "page-gas-faq-question-2-a-1": "Yes. All gas fees on Ethereum must be paid in the native ETH currency.",
