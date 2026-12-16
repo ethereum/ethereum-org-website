@@ -80,7 +80,7 @@ A seed phrase, also called a recovery phrase, is a list of words that can restor
 
 ### What if I lose my recovery phrase? {#lost-recovery-phrase}
 
-If you still have access to your wallet, check its backup options before signing out or removing the app. If the phrase was your only recovery method and you no longer have access, support cannot reset it for you.
+If you still have access to your wallet, check its backup options before signing out or removing the app. If the phrase was your only recovery method and you no longer have access, support cannot reset it for you. To avoid relying on a single phrase, [see wallets with other recovery options](/security/ethereum/#go-beyond-a-single-key).
 
 ### If I own an ETH address, do I own the same address on other blockchains? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
