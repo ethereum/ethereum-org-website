@@ -10,7 +10,7 @@ Hegotá is the [Ethereum](/) network upgrade expected to follow [Glamsterdam](/r
 
 Hegotá is in early planning. Four changes are scheduled for inclusion so far, led by frame transactions, but the full scope and activation dates have not been decided.
 
-In a [December 8 update](https://blog.ethereum.org/2026/12/08/pqai-2), the Ethereum Foundation said it favors targeting the first quarter of 2027 for Hegotá on mainnet, to bring post-quantum protections to Ethereum's execution layer. A separate proposal for post-quantum protection on the consensus layer in the same quarter is still being developed. These are goals, not confirmed activation dates.
+The [roadmap](/roadmap/) shows a planning estimate from [Forkcast](https://forkcast.org/upgrade/hegota/). In its [December 8, 2026 update](https://blog.ethereum.org/2026/12/08/pqai-2), the Ethereum Foundation advocated a first-quarter 2027 Mainnet release to bring post-quantum protections to the execution layer. That proposal can differ from the estimate shown on the roadmap. Neither sets an activation date. The same update described consensus-layer protections as a separate proposal under development.
 
 ## Frame transactions {#frame-transactions}
 
