@@ -68,6 +68,14 @@ La pila tecnológica adecuada depende del trabajo. Circom con snarkjs es un cami
 
 Para la membresía anónima, recurra a un protocolo existente antes de escribir su propio circuito. Semaphore empaqueta la membresía de grupo y la prevención de doble uso basada en nulificadores en contratos y bibliotecas de JavaScript. Para la votación privada y la gobernanza, MACI es el camino especializado porque agrega propiedades anticolusión. Los protocolos maduros suelen ser más seguros que los circuitos nuevos.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Actualización, diciembre de 2026:** Los verificadores en cadena predeterminados para Circom con snarkjs, Noir con Barretenberg, Semaphore y MACI, y los verificadores de la EVM para RISC Zero y SP1, todos comprueban pruebas sobre BN254. La Fundación Ethereum ahora dice que BN254 [debe tratarse como inseguro, incluso contra atacantes clásicos](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Si construye sobre cualquiera de estos, lea el aviso antes de desplegar cualquier cosa que proteja valor real.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## La prueba no es suficiente {#the-proof-is-not-enough}
 
 Incluso una prueba perfecta falla si el flujo de la billetera filtra el vínculo. Regístrese desde la billetera A y luego actúe desde la billetera A, y cualquiera que esté observando podrá conectar las transacciones. Financie la billetera B desde la billetera A justo antes de actuar, y esa transacción de financiamiento crea el mismo problema.
