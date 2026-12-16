@@ -32,7 +32,11 @@ const EthPriceCard = ({
   const isNegativeChange = hasChange && ethPercentChange24h < 0
 
   const handleEthAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target
+    const value = event.target.value
+      .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) =>
+        String(d.charCodeAt(0) % 16)
+      )
+      .replace("\u066B", ".")
     if (/^\d*[.,]?\d{0,4}$/.test(value)) setEthAmount(value)
   }
 
