@@ -39,6 +39,14 @@ Zabudováním technologie s nulovým vědomím do protokolu umožňují [blockch
 
 **Důkazy s nulovou znalostí se také používají k anonymizaci transakcí na veřejných blockchainech**. Příkladem je Tornado Cash, decentralizovaná, nekustodiální služba, která uživatelům umožňuje provádět soukromé transakce na Ethereu. Tornado Cash používá důkazy s nulovou znalostí k zamlžení podrobností o transakcích a zaručení finančního soukromí. Bohužel, protože se jedná o nástroje pro soukromí typu „opt-in“ (na vyžádání), jsou spojovány s nezákonnou činností. Aby se to překonalo, soukromí se nakonec musí stát výchozím nastavením na veřejných blockchainech. Zjistěte více o [soukromí na Ethereu](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Prosinec 2026:** Důkazy Tornado Cash spoléhají na BN254, eliptickou křivku, o které Nadace Ethereum tvrdí, že [by nyní měla být považována za nezabezpečenou](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jeho uživatelům se doporučuje, aby v nadcházejících týdnech v klidu vybrali své prostředky. Stejná křivka je základem mnoha dalších systémů s nulovým vědomím, včetně Semaphore a MACI, které jsou popsány níže.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Ochrana identity {#identity-protection}
 
 Současné systémy správy identit vystavují osobní údaje riziku. Důkazy s nulovou znalostí mohou jednotlivcům pomoci ověřit identitu a zároveň chránit citlivé údaje.

@@ -9,6 +9,14 @@ lang: cs
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Prosinec 2026:** Zokrates ve výchozím nastavení generuje ověřovatele nad BN254 a to je ověřovatel, kterého tento tutoriál nasazuje. Nadace Ethereum uvádí, že BN254 [by nyní měl být považován za nezabezpečený](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Tento tutoriál je stále užitečný pro pochopení tohoto vzoru. Spusťte jej na lokálním řetězci nebo testnetu a nespoléhejte se na tohoto ověřovatele při ochraně čehokoli cenného.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Na blockchainu neexistují žádná tajemství_. Vše, co je na blockchain zveřejněno, si může kdokoli přečíst. Je to nezbytné, protože blockchain je založen na tom, že jej může kdokoli ověřit. Hry však často spoléhají na tajný stav. Například hra [Hledání min](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) nedává absolutně žádný smysl, pokud můžete jednoduše jít do prohlížeče blockchainu a podívat se na mapu.
 
 Nejjednodušším řešením je použít [serverovou komponentu](/developers/tutorials/server-components/) k uchování tajného stavu. Důvodem, proč používáme blockchain, je však zabránit podvádění ze strany vývojáře hry. Musíme zajistit poctivost serverové komponenty. Server může poskytnout hash stavu a použít [důkazy s nulovou znalostí](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) k prokázání, že stav použitý k výpočtu výsledku tahu je ten správný.

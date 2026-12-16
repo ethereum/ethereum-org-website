@@ -13,6 +13,14 @@ lang: cs
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Prosinec 2026:** Ověřovatel v Solidity, kterého tento tutoriál nasazuje (`HonkVerifier`, vygenerovaný nástrojem Barretenberg), kontroluje důkazy nad BN254, což je eliptická křivka, o které Nadace Ethereum tvrdí, že [by nyní měla být považována za nezabezpečenou](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Tutoriál stále funguje pro účely učení, jak důkazy s nulovou znalostí zapadají do aplikace. Spusťte jej na lokální síti nebo testnetu a nepoužívejte tento návrh k uchovávání skutečné hodnoty.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Úvod {#introduction}
 
 Na rozdíl od [rollupů](/developers/docs/scaling/zk-rollups/) používá [Plasma](/developers/docs/scaling/plasma) Ethereum Mainnet pro zajištění integrity, ale ne pro dostupnost. V tomto článku napíšeme aplikaci, která se chová jako Plasma, přičemž Ethereum zaručuje integritu (žádné neoprávněné změny), ale ne dostupnost (centralizovaná komponenta může selhat a vyřadit z provozu celý systém).
