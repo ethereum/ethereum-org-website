@@ -78,7 +78,7 @@ type DedupeFields = Pick<
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-const ROMAN_NUMERAL = /^[ivxlcdm]+$/
+const ROMAN_NUMERAL = /^x{0,2}(ix|iv|v?i{0,3})$/
 const IGNORED_TITLE_TOKENS = new Set(["the", "and", "of", "by", "edition"])
 
 function normalizeLink(link: string): string {
@@ -117,8 +117,10 @@ function titlesMatch(a: string, b: string): boolean {
   if (!ta.size || !tb.size) return false
 
   const shared = [...ta].filter((token) => tb.has(token)).length
-  // At least half the distinct words shared: "Devcon" matches "Devcon Lisbon"
-  // but not a side event such as "ZK Day at Devcon".
+  // A one-word title must match exactly, else "Devcon" would match "Devcon Hackathon".
+  if (ta.size === 1 || tb.size === 1)
+    return shared === ta.size && shared === tb.size
+  // At least half the distinct words shared, but not a side event such as "ZK Day at Devcon".
   return shared / (ta.size + tb.size - shared) >= 0.5
 }
 
@@ -214,11 +216,10 @@ const isHttpsUrl = (value: unknown) => {
     return false
   }
 }
-// Images are either a hosted https URL or a file under public/images/events/.
+// Remote images would need a next.config remotePatterns entry, so only local files are allowed.
 const isImage = (value: unknown) =>
   value === null ||
   value === "" ||
-  isHttpsUrl(value) ||
   (isString(value) && value.startsWith("/images/events/"))
 
 /** Returns one message per problem; an empty list means the entry is valid. */
@@ -254,13 +255,9 @@ export function validateManualEvent(entry: unknown, index: number): string[] {
   )
     errors.push(`${name}: "tags" must be a non-empty list of strings`)
   if (!isImage(event.logoImage))
-    errors.push(
-      `${name}: "logoImage" must be an https URL, a /images/events/ path, or null`
-    )
+    errors.push(`${name}: "logoImage" must be a /images/events/ path or null`)
   if (!isImage(event.bannerImage))
-    errors.push(
-      `${name}: "bannerImage" must be an https URL, a /images/events/ path, or null`
-    )
+    errors.push(`${name}: "bannerImage" must be a /images/events/ path or null`)
 
   return errors
 }

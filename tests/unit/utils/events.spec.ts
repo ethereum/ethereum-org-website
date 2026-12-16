@@ -38,7 +38,7 @@ test.describe("isDuplicateEvent", () => {
   })
 
   test("matches titles that differ only by edition markers", () => {
-    for (const title of ["Devcon 9", "Devcon Lisbon 2027", "DEVCON"]) {
+    for (const title of ["Devcon 9", "DEVCON 2027", "Devcon"]) {
       expect(
         isDuplicateEvent(
           event({}),
@@ -67,6 +67,21 @@ test.describe("isDuplicateEvent", () => {
         event({ title: "ZK Day at Devcon", link: "https://zkday.example" })
       )
     ).toBe(false)
+  })
+
+  test("does not match a title that only shares one word", () => {
+    for (const [a, b] of [
+      ["Devcon IX", "Devcon Hackathon"],
+      ["DID Summit", "ZK Summit"],
+      ["Mix Week", "ETH Week"],
+    ]) {
+      expect(
+        isDuplicateEvent(
+          event({ title: a }),
+          event({ title: b, link: "https://example.com" })
+        )
+      ).toBe(false)
+    }
   })
 
   test("does not match a recurring event on other dates", () => {
@@ -148,8 +163,12 @@ test.describe("community-events.json", () => {
   test("rejects malformed entries", () => {
     expect(
       validateManualEvents([
-        event({ link: "http://insecure.example", logoImage: "/images/x.png" }),
+        event({
+          link: "http://insecure.example",
+          logoImage: "/images/x.png",
+          bannerImage: "https://devcon.org/banner.jpg",
+        }),
       ])
-    ).toHaveLength(2)
+    ).toHaveLength(3)
   })
 })
