@@ -1,5 +1,7 @@
-// Client side of Ask AI. Prompt, retrieval and citation numbering live with the route,
-// in app/api/ask/grounding.ts, so none of it reaches the browser bundle.
+// Client side of Ask AI, plus the query matching the route shares. Prompt, retrieval and
+// citation numbering live with the route, in app/api/ask/grounding.ts.
+
+import { type Referral, SEARCH_REFERRALS } from "@/data/search-referrals"
 
 import { redactSeedPhrase } from "./seedPhrase"
 
@@ -166,4 +168,53 @@ export const takeAskAllowance = (now = Date.now()): AskAllowance => {
   }
   writeAsks([...recent, now])
   return { allowed: true, retryAfter: 0 }
+}
+
+/** Lowercase, with Turkish dotless ı read as i: "PQAI" typed on a Turkish keyboard. */
+export const fold = (text: string) => text.toLowerCase().replace(/ı/g, "i")
+
+/** Lowercased words separated by single spaces, so triggers match whole words only. */
+export const normaliseQuery = (query: string) =>
+  fold(query)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+
+/** Specific handoffs first, then a see-also topic, then a handoff named only broadly. */
+const tier = (referral: Referral) =>
+  referral.mode === "see-also" ? 1 : referral.broad ? 0 : 2
+
+/**
+ * The sibling site that owns the question, by word-bounded trigger: highest tier, then
+ * longest trigger. "The ethereum foundation's quantum plan" is about the plan, but "an
+ * ESP grant for quantum research" is still the grant program's.
+ */
+export const matchReferral = (
+  query: string,
+  referrals: Referral[] = SEARCH_REFERRALS
+): (Referral & { trigger: string }) | undefined => {
+  const haystack = ` ${normaliseQuery(query)} `
+  let best: (Referral & { trigger: string }) | undefined
+  for (const referral of referrals) {
+    for (const trigger of referral.triggers) {
+      if (!haystack.includes(` ${trigger} `)) continue
+      if (
+        !best ||
+        tier(referral) > tier(best) ||
+        (tier(referral) === tier(best) && trigger.length > best.trigger.length)
+      ) {
+        best = { ...referral, trigger }
+      }
+    }
+  }
+  return best
+}
+
+/** The referral link's text: "Ethereum Post-Quantum and AI (PQAI27)". */
+export const referralLabel = ({ name, short }: Referral) =>
+  short ? `${name} (${short})` : name
+
+/** The sibling site an answer to this query reads besides ethereum.org, if any. */
+export const siblingSite = (query: string): string | undefined => {
+  const source = matchReferral(query)?.source
+  return source && new URL(source).host
 }

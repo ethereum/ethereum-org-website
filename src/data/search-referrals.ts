@@ -20,6 +20,8 @@
 
 export interface Referral {
   name: string
+  /** Prefixes its cited sections and joins `name` on the link, so readers connect the two. */
+  short?: string
   url: string
   /** What the site owns, in the words a reader would use. Goes to the model verbatim. */
   owns: string
@@ -96,7 +98,8 @@ export const SEARCH_REFERRALS: Referral[] = [
     ],
   },
   {
-    name: "pq.ethereum.org",
+    name: "Ethereum Post-Quantum and AI",
+    short: "PQAI27",
     url: "https://pq.ethereum.org/",
     source: "https://pq.ethereum.org/llms-full.txt",
     owns: "Ethereum's quantum resistance and AI security effort (PQAI): the current timeline and target dates, the upgrade plan and the network upgrades and EIPs it depends on, what users, wallets and developers will need to do and when, and the latest status updates.",

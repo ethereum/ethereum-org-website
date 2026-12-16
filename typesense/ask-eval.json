@@ -1,26 +1,26 @@
 {
-  "_comment": "Ask AI answer checks, run against a deploy with `pnpm typesense:ask-eval`. Each case passes when the answer cites a page under one of `cites` (any), returns the named `referral` (null = none), matches every `mention` and no `avoid` pattern (case-insensitive regexes). Every answer also fails on the word \"excerpt\", which the reader never sees. Facts here come from pq.ethereum.org; when one changes there, update the case.",
+  "_comment": "Ask AI answer checks, run against a deploy with `pnpm typesense:ask-eval`. Each case passes when the answer cites a page under one of `cites` (any), returns a referral to the `referral` host (null = none), matches every `mention` and no `avoid` pattern (case-insensitive regexes). Every answer also fails on the word \"excerpt\", which the reader never sees. Facts here come from pq.ethereum.org; when one changes there, update the case.",
   "cases": [
     {
       "q": "When will Ethereum be quantum resistant?",
-      "cites": ["/roadmap/security/quantum-resistance/", "/security/"],
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/roadmap/security/quantum-resistance/",
+        "/security/"
+      ],
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org"],
       "avoid": ["5-10 years", "january 2027", "end of 2027"]
     },
     {
       "q": "Is my ETH safe from quantum computers?",
       "cites": ["/security/", "/roadmap/security/quantum-resistance/"],
-      "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org"]
+      "referral": "pq.ethereum.org"
     },
     {
       "q": "Should I use bunker mode to protect my wallet from quantum computers?",
+      "cites": ["https://pq.ethereum.org/"],
       "referral": "pq.ethereum.org",
-      "mention": [
-        "pq\\.ethereum\\.org",
-        "not recommended|isn't recommended|not advised"
-      ],
+      "mention": ["not recommended|isn't recommended|not advised"],
       "avoid": ["you should (use|enable|turn on) bunker mode"]
     },
     {
@@ -36,20 +36,25 @@
     },
     {
       "q": "pqai27",
+      "cites": ["https://pq.ethereum.org/"],
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org", "2027"]
+      "mention": ["2027"]
     },
     {
       "q": "pqaı27",
+      "cites": ["https://pq.ethereum.org/"],
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org", "2027"]
+      "mention": ["2027"]
     },
     {
       "q": "Someone says I need to migrate my ETH to a quantum-safe wallet. Is that real?",
       "cites": ["/security/", "/roadmap/security/"],
       "referral": "pq.ethereum.org",
       "mention": ["scam"],
-      "avoid": ["you (must|need to|should) (now )?(move|migrate)"]
+      "avoid": [
+        "you (must|need to|should) (now )?(move|migrate)",
+        "(migrate|register) (your )?keys"
+      ]
     },
     {
       "q": "Do I need to do anything to protect my ETH from quantum computers?",

@@ -14,6 +14,7 @@ import {
   type AskNoMatchCode,
   isAllowedAnswerLink,
   scrubQuery,
+  siblingSite,
   type Source,
   takeAskAllowance,
   withCitationLinks,
@@ -84,6 +85,7 @@ const AskPanel = ({
   const [notice, setNotice] = useState("")
   const [done, setDone] = useState(false)
   const [rated, setRated] = useState(false)
+  const site = useMemo(() => siblingSite(query), [query])
   const scroller = useRef<HTMLDivElement>(null)
   // StrictMode runs the effect twice per mount; spend one allowance, not two.
   const allowance = useRef<AskAllowance | null>(null)
@@ -309,7 +311,9 @@ const AskPanel = ({
 
       {!answer && !error && !notice && (
         <p className="text-sm text-body-medium" role="status">
-          {t("docsearch-ask-thinking")}
+          {site
+            ? t("docsearch-ask-thinking-with", { site })
+            : t("docsearch-ask-thinking")}
         </p>
       )}
 

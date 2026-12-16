@@ -1,11 +1,16 @@
 // What the model is told and how its citations are numbered. Server only: imported by
 // the route and the unit tests, never by a component.
 
-import { type Source } from "@/lib/utils/ask"
+import {
+  fold,
+  normaliseQuery,
+  referralLabel,
+  type Source,
+} from "@/lib/utils/ask"
 import { sanitizeHitTitle } from "@/lib/utils/sanitizeHitTitle"
 
 import { ASK_BUY_TERMS, ASK_BUY_WHOLE_QUERY_TERMS } from "@/data/ask-buy-terms"
-import { type Referral, SEARCH_REFERRALS } from "@/data/search-referrals"
+import { type Referral } from "@/data/search-referrals"
 
 export const SYSTEM_PROMPT = `You are the ethereum.org search assistant. Answer using ONLY the numbered excerpts provided.
 
@@ -35,9 +40,6 @@ const QUESTION_WORDS = new Set(
     " "
   )
 )
-
-/** Lowercase, with Turkish dotless ı read as i: "PQAI" typed on a Turkish keyboard. */
-const fold = (text: string) => text.toLowerCase().replace(/ı/g, "i")
 
 export const keywordQuery = (question: string): string =>
   fold(question)
@@ -143,42 +145,6 @@ export const withLeads = (
       : excerpt
   })
 
-/** Lowercased words separated by single spaces, so triggers match whole words only. */
-const normaliseQuery = (query: string) =>
-  fold(query)
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim()
-
-/** Specific handoffs first, then a see-also topic, then a handoff named only broadly. */
-const tier = (referral: Referral) =>
-  referral.mode === "see-also" ? 1 : referral.broad ? 0 : 2
-
-/**
- * The sibling site that owns the question, by word-bounded trigger: highest tier, then
- * longest trigger. "The ethereum foundation's quantum plan" is about the plan, but "an
- * ESP grant for quantum research" is still the grant program's.
- */
-export const matchReferral = (
-  query: string,
-  referrals: Referral[] = SEARCH_REFERRALS
-): (Referral & { trigger: string }) | undefined => {
-  const haystack = ` ${normaliseQuery(query)} `
-  let best: (Referral & { trigger: string }) | undefined
-  for (const referral of referrals) {
-    for (const trigger of referral.triggers) {
-      if (!haystack.includes(` ${trigger} `)) continue
-      if (
-        !best ||
-        tier(referral) > tier(best) ||
-        (tier(referral) === tier(best) && trigger.length > best.trigger.length)
-      ) {
-        best = { ...referral, trigger }
-      }
-    }
-  }
-  return best
-}
-
 /**
  * Whether a query that grounded nothing names a local payment app or exchange, so the
  * reader is better served by the get-ETH country picker than by the "English only"
@@ -223,7 +189,9 @@ export const buildMessages = (
 ) => {
   let system = SYSTEM_PROMPT
   if (referral?.mode === "see-also") {
-    system += `\n\nLATEST: ${referral.name} is the Ethereum Foundation's canonical, most current source for: ${referral.owns}\nExcerpts whose URL is on ${referral.name} are its current pages: where they and ethereum.org differ, they are right. Answer from the excerpts as usual. Never tell the reader to move or migrate funds to a new wallet ahead of an upgrade: messages urging that are a common scam, so if the question asks about one, say what the excerpts say about it and name the scam. Give any timeline, date or status as of the date the excerpt states, and end with one sentence saying ${referral.name} has the latest. If no excerpt answers the question, say so plainly and point to ${referral.name}. Do not write out its URL -- the link is shown to the reader separately. Do not attach a bracket citation to it -- it is not one of the numbered excerpts.`
+    const host = new URL(referral.url).host
+    const site = referralLabel(referral)
+    system += `\n\nLATEST: ${site}, the Ethereum Foundation's site at ${host}, is the canonical, most current source for: ${referral.owns}\nExcerpts whose URL is on ${host} are its current pages: where they and ethereum.org differ, they are right. Answer from the excerpts as usual. Never tell the reader to move or migrate funds to a new wallet ahead of an upgrade: messages urging that are a common scam, so if the question asks about one, say what the excerpts say about it and name the scam. Scam warnings are about wallet keys and funds: say "wallet keys", never just "keys", because validators registering a new key through the upgrade itself is a real step. Give any timeline, date or status as of the date the excerpt states. Do not end by pointing the reader to ${host}: a link to it is shown under the answer. If no excerpt answers the question, say so plainly and that ${referral.name} has the latest. Do not write out its URL. Do not attach a bracket citation to it -- it is not one of the numbered excerpts.`
   } else if (referral) {
     system += `\n\nAUTHORITY: ${referral.name} (${referral.url}) is the authoritative source for: ${referral.owns}\nIf the question is about any of that, say it is handled there and name the site, even if an excerpt mentions the topic in passing. Do not write out its URL -- the link is shown to the reader separately, so printing it repeats itself. Do not assemble an answer about it from the excerpts. Do not attach a bracket citation to this authority link -- it is not one of the numbered excerpts.`
   }

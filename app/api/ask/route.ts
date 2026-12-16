@@ -5,6 +5,8 @@
 import {
   type AskErrorCode,
   type AskNoMatchCode,
+  matchReferral,
+  referralLabel,
   SITE_ORIGIN,
 } from "@/lib/utils/ask"
 import { SORT_BY, TEXT_MATCH_TYPE } from "@/lib/utils/searchParams"
@@ -23,7 +25,6 @@ import {
   isBareBuyName,
   keywordQuery,
   matchBuyQuery,
-  matchReferral,
   rankSections,
   type RetrievedRecord,
   sectionsFromLlmsText,
@@ -198,7 +199,7 @@ const groundRecords = async (
  */
 const siblingExcerpts = async (
   question: string,
-  referral?: { source?: string; name: string; trigger: string }
+  referral?: { source?: string; name: string; short?: string; trigger: string }
 ): Promise<Excerpt[]> => {
   if (!referral?.source) return []
   try {
@@ -207,7 +208,10 @@ const siblingExcerpts = async (
       signal: AbortSignal.timeout(5000),
     })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const sections = sectionsFromLlmsText(await response.text(), referral.name)
+    const sections = sectionsFromLlmsText(
+      await response.text(),
+      referral.short ?? referral.name
+    )
     // A format change there would otherwise empty this silently.
     if (!sections.length) throw new Error("no sections parsed")
     return rankSections(sections, question, SIBLING_SECTIONS, referral.trigger)
@@ -377,7 +381,10 @@ export async function POST(request: Request) {
             event({
               type: "sources",
               sources: cited,
-              referral: referral && { name: referral.name, url: referral.url },
+              referral: referral && {
+                name: referralLabel(referral),
+                url: referral.url,
+              },
               followup: lead && lead in ASK_FOLLOWUPS ? lead : undefined,
             })
           )

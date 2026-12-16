@@ -3,7 +3,10 @@ import { expect, test } from "@playwright/test"
 import {
   collapseRepeatedCitations,
   isAllowedAnswerLink,
+  matchReferral,
+  referralLabel,
   scrubQuery,
+  siblingSite,
   withCitationLinks,
 } from "@/lib/utils/ask"
 
@@ -14,7 +17,6 @@ import {
   groupExcerpts,
   isBareBuyName,
   matchBuyQuery,
-  matchReferral,
   rankSections,
   sectionsFromLlmsText,
   withLeads,
@@ -175,12 +177,13 @@ test.describe("matchReferral", () => {
   })
 
   test("points quantum questions to pq.ethereum.org", () => {
+    const pq = "https://pq.ethereum.org/"
     expect(
-      matchReferral("Should I migrate my ETH to a quantum-safe wallet?")?.name
-    ).toBe("pq.ethereum.org")
+      matchReferral("Should I migrate my ETH to a quantum-safe wallet?")?.url
+    ).toBe(pq)
     // Typed on a Turkish keyboard, as seen in the search logs.
-    expect(matchReferral("PQAI27")?.name).toBe("pq.ethereum.org")
-    expect(matchReferral("pqaı27")?.name).toBe("pq.ethereum.org")
+    expect(matchReferral("PQAI27")?.url).toBe(pq)
+    expect(matchReferral("pqaı27")?.url).toBe(pq)
     // Portuguese and Spanish shorthand for "why", not post-quantum.
     expect(matchReferral("pq o gas é tão caro")).toBeUndefined()
   })
@@ -204,6 +207,20 @@ test.describe("matchReferral", () => {
     ).toBe("Ecosystem Support Program")
     expect(matchReferral("devcon talks on quantum")?.name).toBe("Devcon")
   })
+
+  test("labels a referral with its short name", () => {
+    expect(referralLabel(matchReferral("pqai27")!)).toBe(
+      "Ethereum Post-Quantum and AI (PQAI27)"
+    )
+    expect(referralLabel(matchReferral("devcon tickets")!)).toBe("Devcon")
+  })
+
+  test("names the sibling site an answer reads", () => {
+    expect(siblingSite("bunker mode")).toBe("pq.ethereum.org")
+    // Handed off, not read.
+    expect(siblingSite("devcon talks on quantum")).toBeUndefined()
+    expect(siblingSite("what is staking")).toBeUndefined()
+  })
 })
 
 test.describe("buildMessages", () => {
@@ -215,7 +232,10 @@ test.describe("buildMessages", () => {
       excerpts,
       matchReferral("quantum")
     )
-    expect(system.content).toContain("LATEST: pq.ethereum.org")
+    expect(system.content).toContain(
+      "LATEST: Ethereum Post-Quantum and AI (PQAI27), the Ethereum Foundation's site at pq.ethereum.org"
+    )
+    expect(system.content).toContain("Excerpts whose URL is on pq.ethereum.org")
     expect(system.content).not.toContain("AUTHORITY:")
   })
 

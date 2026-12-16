@@ -14,7 +14,7 @@ interface EvalCase {
   q: string
   /** Passes when any cited source starts with one of these paths. */
   cites?: string[]
-  /** Expected referral name; null means none. */
+  /** Expected referral host; null means none. */
   referral?: string | null
   mention?: string[]
   avoid?: string[]
@@ -69,7 +69,9 @@ const ask = async (q: string, retries = 2): Promise<Outcome> => {
     if (payload.type === "error") outcome.error = payload.code
     if (payload.type === "sources") {
       outcome.sources = payload.sources.map((s: { url: string }) => s.url)
-      outcome.referral = payload.referral?.name ?? null
+      outcome.referral = payload.referral
+        ? new URL(payload.referral.url).host
+        : null
     }
   }
   return outcome

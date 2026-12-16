@@ -113,6 +113,7 @@
   "docsearch-ask-placeholder": "Ask ethereum.org",
   "docsearch-ask-sources": "Sources",
   "docsearch-ask-thinking": "Reading ethereum.org...",
+  "docsearch-ask-thinking-with": "Reading ethereum.org and {site}...",
   "docsearch-error-help": "You might want to check your network connection.",
   "docsearch-error-title": "Unable to fetch results",
   "docsearch-explorer-address": "Search this address on {explorer}",
