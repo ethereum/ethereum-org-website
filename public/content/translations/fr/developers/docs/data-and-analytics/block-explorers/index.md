@@ -21,12 +21,13 @@ Vous devriez comprendre les concepts de base d'Ethereum afin de pouvoir donner u
 
 ## Services {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - Explorateur Ethereum privé. Également pour trier et filtrer les données (mempool). Disponible en espagnol, français, italien, néerlandais, portugais, russe, chinois et farsi
+- [Blockchair](https://blockchair.com/ethereum) - Explorateur Ethereum privé. Permet également de trier et de filtrer les données (mempool). Disponible en espagnol, français, italien, néerlandais, portugais, russe, chinois et farsi
 - [Chainlens](https://www.chainlens.com/)
 - [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Également disponible en chinois, coréen, russe et japonais
 - [Ethplorer](https://ethplorer.io/) - Un explorateur de blocs axé sur les jetons. Également disponible en chinois, espagnol, français, turc, russe, coréen et vietnamien
+- [Ethscanner](https://ethscanner.io/) - Par Routescan. Fournit des contrats vérifiés à l'ensemble de données ouvert de la Verifier Alliance et affiche les transactions inter-chaînes
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,19 +75,19 @@ Non seulement les explorateurs de blocs vous donneront des données sur l'utilis
 
 ### Transactions {#transactions}
 
-Les explorateurs de blocs sont devenus un endroit courant pour suivre la progression de ses transactions. C'est parce que le niveau de détail que vous pouvez obtenir offre une certitude supplémentaire. Les données de transaction incluent :
+Les explorateurs de blocs sont devenus un outil courant permettant aux utilisateurs de suivre la progression de leurs transactions. En effet, le niveau de détail que vous pouvez y obtenir offre une certitude supplémentaire. Les données de transaction comprennent :
 
 **Données standards**
 
 - Hachage de transaction - Un hash généré lors de la soumission de la transaction
-- Statut - Une indication indiquant si la transaction est en attente, a échoué ou a réussi
+- Statut - Indique si la transaction est en attente, a échoué ou a réussi
 - Bloc - Le bloc dans lequel la transaction a été incluse
 - Horodatage - L'heure à laquelle une transaction a été incluse dans un bloc proposé par un validateur
-- De (From) - L'adresse du compte qui a soumis la transaction
-- À (To) - L'adresse du destinataire ou du contrat intelligent avec lequel la transaction interagit
-- Jetons transférés - Une liste de jetons qui ont été transférés dans le cadre de la transaction
+- De - L'adresse du compte qui a soumis la transaction
+- À - L'adresse du destinataire ou du contrat intelligent avec lequel la transaction interagit
+- Jetons transférés - Une liste des jetons qui ont été transférés dans le cadre de la transaction
 - Valeur - La valeur totale en ETH transférée
-- Frais de transaction - Le montant payé au validateur pour traiter la transaction (calculé par prix du gaz \* gaz utilisé)
+- Frais de transaction - Le total des frais payés pour la transaction (calculés par prix du gaz\*gaz utilisé). La partie des frais de base est brûlée, et seuls les frais de priorité vont au validateur
 
 **Données avancées**
 

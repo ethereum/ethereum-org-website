@@ -29,7 +29,7 @@ lang: zh
 
 他们的条款一变，你的心血就会消失。 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![一个站在被封锁的门前的电子游戏探险家角色](./tarrance-image-1.png)
 
 数字封建主义在游戏领域表现得最为明显。
 
@@ -37,13 +37,13 @@ lang: zh
 
 [“停止扼杀游戏”（Stop Killing Games）运动](https://en.wikipedia.org/wiki/Stop_Killing_Games)的出现，正是因为玩家们已经受够了。 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![用户访问权限被撤销的电子游戏截图](./tarrance-2.png)
 
 这是以太坊传奇起源故事的一部分。
 
 当暴雪（Blizzard）削弱了维塔利克·布特林（以太坊联合创始人）的《魔兽世界》角色时，他意识到了其中的危险：中心化控制意味着你建立的一切都可能被随心所欲地摧毁。 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![一个看着符文的电子游戏探险家角色](./tarrance-3.png) 
 
 即使游戏存活下来，你建立的一切也面临风险。
 
@@ -59,7 +59,7 @@ Valve 一夜之间改变了交易规则。一半的价值瞬间蒸发。
 
 他们点燃烟花，互道再见。这是一场为他们建立、热爱却从未拥有过的世界举行的葬礼。 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies 游戏停服游戏内事件期间的游戏风景和社区截图](./tarrance-4.png) 
 
 ## 当玩家控制自己的世界时会发生什么 {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Valve 一夜之间改变了交易规则。一半的价值瞬间蒸发。
 
 一份数字权利宣言。
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![数字权利宣言插图](./tarrance-5.png) 
 
 [链上游戏](/gaming/)的精神就是开源的精神。
 
@@ -77,13 +77,13 @@ Valve 一夜之间改变了交易规则。一半的价值瞬间蒸发。
 
 现在，像 [Dojo](https://dojoengine.org/) 这样的链上引擎为游戏工作室提供了一个替代方案，让他们不必再将游戏发布在中心化服务器上。
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![带有“The unity runtime fee is dead”文本的活动图片截图](./tarrance-6.png) 
 
 理查德·加菲尔德（Richard Garfield）创造了孩之宝（Hasbro）首个价值十亿美元的品牌——*《万智牌》（Magic: The Gathering）*。 
 
 现在他正在开发链上游戏，以便玩家“即使在我们停止官方支持后，也能继续玩这些游戏”。
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![一副 Magic: The Gathering 卡牌的图片](./tarrance-7.png) 
 
 这一切始于 [Dom Hofmann 的](https://domhofmann.com/) [Loot 项目](https://www.lootproject.com/)。
 
@@ -93,7 +93,7 @@ Valve 一夜之间改变了交易规则。一半的价值瞬间蒸发。
 - 像 [Cartridge](https://cartridge.gg/) 这样的构建者将其变成了现实。
 - 像 [Dojo](https://dojoengine.org/) 这样的引擎让世界默认保持开放。
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![列出八件物品的 Loot NFT 背包：“Grim Shout” Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, “Death Root” Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 如果你想知道逃离数字封建主义是什么感觉，不要只听我的一面之词。
 
@@ -101,7 +101,7 @@ Valve 一夜之间改变了交易规则。一半的价值瞬间蒸发。
 
 我所说的未来？它已经上线了。
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![描绘骑士与怪物战斗的 Loot Survivor 电子游戏截图](./tarrance-9.png) 
 
 ## 让加密技术隐形 {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA 是《魔兽争霸 III》中一个由社区制作的模组（mod）。它�
 
 火灾是不可避免的。但中心化是一种选择。 
 
-![Illustration of books burning](./tarrance-10.png) 
+![书籍销毁的插图](./tarrance-10.png) 
 
 构建链上游戏并不是为你的世界建造一个更安全的金库。
 
@@ -157,7 +157,7 @@ DOTA 是《魔兽争霸 III》中一个由社区制作的模组（mod）。它�
 
 被复制、扩展、重建、保存，而不是被锁在一扇门后。 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![带有跨国连接的发光节点的世界地图插图](./tarrance-11.png) 
 
 当代码在链上时：
 
@@ -179,7 +179,7 @@ DOTA 是《魔兽争霸 III》中一个由社区制作的模组（mod）。它�
 
 这不仅仅是更好的游戏体验。这是自由。 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![一个电子游戏探险家角色在布满地球行星的夜空中眺望发光的地球](./tarrance-12.png) 
 
 <Divider />
 

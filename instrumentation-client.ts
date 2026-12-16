@@ -4,6 +4,25 @@ import {
   preloadSentry,
 } from "@/lib/sentry/client"
 
+// Page translators (Google Translate) swap React's text nodes, so React's own DOM
+// moves throw NotFoundError and crash the tree (facebook/react#11538, ETHORG-1B8)
+const { removeChild, insertBefore } = Node.prototype
+Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
+  if (child.parentNode !== this) return child
+  return removeChild.call(this, child) as T
+}
+Node.prototype.insertBefore = function <T extends Node>(
+  this: Node,
+  node: T,
+  child: Node | null
+) {
+  return insertBefore.call(
+    this,
+    node,
+    child && child.parentNode !== this ? null : child
+  ) as T
+}
+
 // Sentry is loaded after the page is idle instead of before hydration: the SDK
 // is the largest script on every page. Pageload traces still start at the
 // navigation's time origin and Web Vitals are read from buffered performance

@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/zero-knowledge-proofs/index.md",
-  "generatedAt": "2026-08-07T06:17:55.623Z",
-  "rootHash": "0d9d6fac7a4e",
+  "generatedAt": "2026-12-16T15:05:14.240Z",
+  "rootHash": "a3bd8e9946a7",
   "tree": {
-    "contentHash": "84486fcad21d",
-    "anchorHash": "9408bb65c845",
+    "contentHash": "06d177a5ab41",
+    "anchorHash": "9a8505044ca6",
     "children": {
       "frontmatter:title": {
         "contentHash": "b27a6a2ef1a6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "ae5bb240b17e"
+        "contentHash": "ae5bb240b17e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "1a3be5504777",
+        "contentHash": "a86001854668",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -65,8 +65,8 @@
         ]
       },
       "use-cases-for-zero-knowledge-proofs": {
-        "contentHash": "4c82ebed6a51",
-        "anchorHash": "f5f1b283e60c",
+        "contentHash": "993bed472083",
+        "anchorHash": "73a7ef2f0d82",
         "labelHash": "9f204ca88f42",
         "children": {
           "_label": {
@@ -74,8 +74,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "anonymous-payments": {
-            "contentHash": "2bb891878401",
-            "anchorHash": "12cccd6f99e7",
+            "contentHash": "51369945d954",
+            "anchorHash": "3c1ec85e9d0e",
             "labelHash": "ec4bbba69351",
             "children": {
               "_label": {
@@ -125,6 +125,49 @@
               "prose:10": {
                 "contentHash": "cdb4ee2aea69",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:12": {
+                "contentHash": "c78eb2f7b049",
+                "anchorHash": "f7ebdb835629",
+                "children": {
+                  "attr:variant": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "4bd9354bb652"
+                  },
+                  "component:0": {
+                    "contentHash": "340f26e1587d",
+                    "anchorHash": "9f5d1ca7c613",
+                    "children": {
+                      "component:0": {
+                        "contentHash": "017c1d056454",
+                        "anchorHash": "40ff2a378c14",
+                        "children": {
+                          "prose:1": {
+                            "contentHash": "7bc7af04106e",
+                            "anchorHash": "e3b0c44298fc"
+                          },
+                          "link:0": {
+                            "contentHash": "9482ae61e925",
+                            "anchorHash": "f620e293a43d"
+                          },
+                          "prose:2": {
+                            "contentHash": "89df4226c257",
+                            "anchorHash": "e3b0c44298fc"
+                          }
+                        },
+                        "childrenOrder": [
+                          "prose:1",
+                          "link:0",
+                          "prose:2"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "childrenOrder": [
+                  "attr:variant",
+                  "component:0"
+                ]
               }
             },
             "childrenOrder": [
@@ -139,7 +182,8 @@
               "link:3",
               "prose:9",
               "link:4",
-              "prose:10"
+              "prose:10",
+              "component:12"
             ]
           },
           "identity-protection": {
@@ -576,8 +620,8 @@
         ]
       },
       "how-do-zero-knowledge-proofs-work": {
-        "contentHash": "78723b5298ac",
-        "anchorHash": "7e780439dbba",
+        "contentHash": "5bf3618a36b1",
+        "anchorHash": "383f9e7600ba",
         "labelHash": "8ea220041d30",
         "children": {
           "_label": {
@@ -593,7 +637,11 @@
             "anchorHash": "d219fc4c7c0b"
           },
           "prose:2": {
-            "contentHash": "e4c3ae017e69",
+            "contentHash": "08a3ce8db589",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:4": {
+            "contentHash": "e3b0c44298fc",
             "anchorHash": "e3b0c44298fc"
           },
           "non-interactive-zero-knowledge-proofs": {
@@ -705,6 +753,7 @@
           "prose:1",
           "link:0",
           "prose:2",
+          "component:4",
           "non-interactive-zero-knowledge-proofs",
           "types-of-zero-knowledge-proofs"
         ]
@@ -945,5 +994,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3c76f545357f4d2d02a6f906d4b647d531be7088"
+  "sourceCommitSha": "0471bc6c9413a51df76d2fd7b69167f1c92ff274"
 }

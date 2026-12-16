@@ -14,29 +14,25 @@ Než začneme mluvit o Web3, pojďme se podívat, jak jsme se sem dostali.
 
 ## Raný web {#early-internet}
 
-Většina lidí považuje web za nepřetržitý pilíř moderního života – byl vynalezen a od té doby prostě existuje. Web, který dnes většina z nás zná, se však značně liší od původních představ. Abychom to lépe pochopili, je užitečné rozdělit krátkou historii webu do volných období – Web 1.0 a Web 2.0.
+Většina lidí považuje web za nepřetržitý pilíř moderního života – byl vynalezen a od té doby prostě existuje. Web, který dnes většina z nás zná, se však značně liší od původních představ. Abychom to lépe pochopili, je užitečné rozdělit krátkou historii webu do volných období – Web1 a Web2.
 
-### Web 1.0: Pouze pro čtení (1990–2004) {#web1}
+### Web1: Pouze pro čtení (1990–2004) {#web1}
 
 V roce 1989 v ženevském CERNu Tim Berners-Lee pilně vyvíjel protokoly, ze kterých se později stal World Wide Web. Jeho myšlenka? Vytvořit otevřené, decentralizované protokoly, které by umožňovaly sdílení informací odkudkoli na Zemi.
 
-První zrod Berners-Leeova výtvoru, dnes známého jako „Web 1.0“, proběhl zhruba v letech 1990 až 2004. Web 1.0 tvořily převážně statické webové stránky vlastněné společnostmi a interakce mezi uživateli se blížila nule – jednotlivci zřídkakdy vytvářeli obsah – což vedlo k tomu, že se stal známým jako web pouze pro čtení.
+První zrod Berners-Leeova výtvoru, dnes známého jako „Web1“, proběhl zhruba v letech 1990 až 2004. Web1 tvořily převážně statické webové stránky vlastněné společnostmi a interakce mezi uživateli se blížila nule – jednotlivci zřídkakdy vytvářeli obsah – což vedlo k tomu, že se stal známým jako web pouze pro čtení.
 
-![Client-server architecture, representing Web 1.0](./web1.png)
+### Web2: Čtení a zápis (2004–současnost) {#web2}
 
-### Web 2.0: Čtení a zápis (2004–současnost) {#web2}
-
-Období Web 2.0 začalo v roce 2004 s nástupem platforem sociálních médií. Místo webu pouze pro čtení se web vyvinul na web pro čtení i zápis. Místo toho, aby společnosti pouze poskytovaly obsah uživatelům, začaly také poskytovat platformy pro sdílení obsahu vytvářeného uživateli a zapojení do interakcí mezi uživateli. Jak se na internet připojovalo stále více lidí, hrstka předních společností začala ovládat neúměrné množství provozu a hodnoty generované na webu. Web 2.0 také zrodil model příjmů založený na reklamě. Ačkoli uživatelé mohli vytvářet obsah, nevlastnili jej a neměli prospěch z jeho monetizace.
-
-![Client-server architecture, representing Web 2.0](./web2.png)
+Období Web2 začalo v roce 2004 s nástupem platforem sociálních médií. Místo webu pouze pro čtení se web vyvinul na web pro čtení i zápis. Místo toho, aby společnosti pouze poskytovaly obsah uživatelům, začaly také poskytovat platformy pro sdílení obsahu vytvářeného uživateli a zapojení do interakcí mezi uživateli. Jak se na internet připojovalo stále více lidí, hrstka předních společností začala ovládat neúměrné množství provozu a hodnoty generované na webu. Web2 také zrodil model příjmů založený na reklamě. Ačkoli uživatelé mohli vytvářet obsah, nevlastnili jej a neměli prospěch z jeho monetizace.
 
 <Divider />
 
-## Web 3.0: Čtení, zápis a vlastnictví {#web3}
+## Web3: Čtení, zápis a vlastnictví {#web3}
 
-Koncept „Web 3.0“ vytvořil spoluzakladatel [Etherea](/) Gavin Wood krátce po spuštění Etherea v roce 2014. Gavin zformuloval řešení problému, který pociťovalo mnoho raných osvojitelů kryptoměn: web vyžadoval příliš mnoho důvěry. To znamená, že většina webu, který lidé dnes znají a používají, spoléhá na důvěru v hrstku soukromých společností, že budou jednat v nejlepším zájmu veřejnosti.
+Koncept „Web3“ vytvořil spoluzakladatel [Etherea](/) Gavin Wood krátce po spuštění Etherea v roce 2014. Gavin zformuloval řešení problému, který pociťovalo mnoho raných osvojitelů kryptoměn: web vyžadoval příliš mnoho důvěry. To znamená, že většina webu, který lidé dnes znají a používají, spoléhá na důvěru v hrstku soukromých společností, že budou jednat v nejlepším zájmu veřejnosti.
 
-![Decentralized node architecture, representing Web3](./web3.png)
+<WebErasDiagram />
 
 ### Co je Web3? {#what-is-web3}
 
@@ -75,11 +71,11 @@ Web3 umožňuje přímé vlastnictví prostřednictvím [nezaměnitelných token
 
 Dynamika moci mezi platformami a tvůrci obsahu je značně nevyvážená.
 
-OnlyFans je stránka s obsahem pro dospělé vytvářeným uživateli s více než 1 milionem tvůrců obsahu, z nichž mnozí využívají platformu jako svůj primární zdroj příjmů. V srpnu 2021 společnost OnlyFans oznámila plány na zákaz sexuálně explicitního obsahu. Toto oznámení vyvolalo pobouření mezi tvůrci na platformě, kteří měli pocit, že jsou okrádáni o příjem na platformě, kterou pomáhali vytvořit. Po vlně odporu bylo rozhodnutí rychle zrušeno. Přestože tvůrci tuto bitvu vyhráli, upozorňuje to na problém pro tvůrce na Web 2.0: pokud opustíte platformu, ztratíte reputaci a sledující, které jste si vybudovali.
+OnlyFans je stránka s obsahem pro dospělé vytvářeným uživateli s více než 1 milionem tvůrců obsahu, z nichž mnozí využívají platformu jako svůj primární zdroj příjmů. V srpnu 2021 společnost OnlyFans oznámila plány na zákaz sexuálně explicitního obsahu. Toto oznámení vyvolalo pobouření mezi tvůrci na platformě, kteří měli pocit, že jsou okrádáni o příjem na platformě, kterou pomáhali vytvořit. Po vlně odporu bylo rozhodnutí rychle zrušeno. Přestože tvůrci tuto bitvu vyhráli, upozorňuje to na problém pro tvůrce na Web2: pokud opustíte platformu, ztratíte reputaci a sledující, které jste si vybudovali.
 
 Na Web3 žijí vaše data na blockchainu. Když se rozhodnete opustit platformu, můžete si vzít svou reputaci s sebou a zapojit ji do jiného rozhraní, které více odpovídá vašim hodnotám.
 
-Web 2.0 vyžaduje, aby tvůrci obsahu důvěřovali platformám, že nezmění pravidla, ale odolnost vůči cenzuře je nativní funkcí platformy Web3.
+Web2 vyžaduje, aby tvůrci obsahu důvěřovali platformám, že nezmění pravidla, ale odolnost vůči cenzuře je nativní funkcí platformy Web3.
 
 #### Decentralizované autonomní organizace (DAO) {#daos}
 
@@ -128,7 +124,7 @@ Technická bariéra vstupu pro používání Web3 je v současné době příli�
 
 ### Vzdělávání {#education}
 
-Web3 přináší nová paradigmata, která vyžadují osvojení si jiných mentálních modelů než těch, které se používají ve Web 2.0. Podobná vzdělávací kampaň proběhla, když koncem 90. let získával na popularitě Web 1.0; zastánci World Wide Webu využívali k edukaci veřejnosti řadu vzdělávacích technik, od jednoduchých metafor (informační dálnice, prohlížeče, surfování po webu) až po [televizní vysílání](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 není složitý, ale je jiný. Vzdělávací iniciativy, které informují uživatele Web2 o těchto paradigmatech Web3, jsou pro jeho úspěch naprosto zásadní.
+Web3 přináší nová paradigmata, která vyžadují osvojení si jiných mentálních modelů než těch, které se používají ve Web2. Podobná vzdělávací kampaň proběhla, když koncem 90. let získával na popularitě Web1; zastánci World Wide Webu využívali k edukaci veřejnosti řadu vzdělávacích technik, od jednoduchých metafor (informační dálnice, prohlížeče, surfování po webu) až po [televizní vysílání](https://www.youtube.com/watch?v=SzQLI7BxfYI). Web3 není složitý, ale je jiný. Vzdělávací iniciativy, které informují uživatele Web2 o těchto paradigmatech Web3, jsou pro jeho úspěch naprosto zásadní.
 
 Ethereum.org přispělo ke vzdělávání o Web3 prostřednictvím svého [překladatelského programu](/contributing/translation-program/), díky kterému je důležitý obsah o Ethereu dostupný v desítkách jazyků.
 

@@ -1,78 +1,68 @@
 ---
 name: PR Reviewer (team)
-description: Lane-aware, verdict-first first-pass review of same-repo pull requests
+run-name: "PR Reviewer (team) #${{ github.event.pull_request.number || inputs.pr }}"
+description: Lane-aware, findings-only first-pass review of pull requests, including forks
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, ready_for_review]
-    draft: false
+    paths-ignore:
+      - src/data/consensus-bounty-hunters.json
+      - src/data/execution-bounty-hunters.json
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number to review"
+        required: true
+        type: string
+  roles: all
+  permissions:
+    contents: read
+    pull-requests: read
+  steps:
+    - uses: actions/checkout@v6
+      with:
+        sparse-checkout: |
+          .github/scripts
+          .github/CODEOWNERS
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - name: Take this PR or leave it to the other reviewer
+      id: select
+      continue-on-error: true
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        [ -n "$PR" ] || exit 0
+        kind=$(node .github/scripts/review.mjs select "$PR") || {
+          echo "::warning::Could not classify PR #$PR; PR Reviewer (listing) reviews it"
+          kind=listing
+        }
+        echo "PR #$PR: $kind"
+        [ "$kind" = team ]
   skip-bots:
     - allcontributors[bot]
-    - github-actions[bot]
     - dependabot[bot]
-if: github.event.pull_request.head.repo.full_name == github.repository
+if: needs.pre_activation.outputs.select_result == 'success'
+concurrency:
+  group: "gh-aw-${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr }}"
+  cancel-in-progress: true
+  job-discriminator: ${{ github.run_id }}
 permissions:
   contents: read
   issues: read
   pull-requests: read
   actions: read
-engine:
-  id: claude
+max-ai-credits: 500
+max-daily-ai-credits: 3000
 network: defaults
 strict: true
-timeout-minutes: 10
-tools:
-  github:
-    toolsets: [default, actions]
-safe-outputs:
-  github-app:
-    client-id: ${{ vars.ETHORG_AGENT_CLIENT_ID }}
-    private-key: ${{ secrets.ETHORG_AGENT_PRIVATE_KEY }}
-  add-comment:
-    max: 1
-    hide-older-comments: true
-  add-labels:
-    max: 3
-    allowed:
-      - "needs review 👀"
-      - "needs dev approval 🧑‍💻"
-      - "needs design approval 🧑‍🎨"
-      - "needs product review 🕵️"
-      - "needs technical content review 🧑‍🏫"
-      - "content 🖋️"
-      - "translation 🌍"
-      - "documentation 📖"
-      - "dependencies 📦"
-      - "tooling 🔧"
-      - "config ⚙️"
-  remove-labels:
-    max: 2
-    allowed:
-      - "content 🖋️"
-      - "translation 🌍"
-      - "documentation 📖"
-      - "dependencies 📦"
-      - "tooling 🔧"
-      - "config ⚙️"
-  noop:
-    report-as-issue: false
-  report-failure-as-issue: false
-pre-agent-steps:
-  - name: Pre-fetch PR diff and metadata
-    env:
-      GH_TOKEN: ${{ github.token }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-      REPO: ${{ github.repository }}
-    run: |
-      set -euo pipefail
-      mkdir -p /tmp/gh-aw/agent
-      { gh pr diff "$PR_NUMBER" --repo "$REPO" || true; } | head -n 3000 > /tmp/gh-aw/agent/pr-diff.patch
-      gh pr view "$PR_NUMBER" --repo "$REPO" \
-        --json number,title,body,author,isDraft,baseRefName,headRefName,additions,deletions,changedFiles,files,labels \
-        > /tmp/gh-aw/agent/pr-meta.json
+timeout-minutes: 20
 imports:
+  - shared/reviewer-config.md
   - shared/pr-review-core.md
+  - shared/submit-review.md
 ---
 
-Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }} following the core instructions below.
-
-This run handles same-repo (team) pull requests. Team authors know the codebase — skip the pleasantries you would give a first-time contributor, keep the verdict and findings tight, and hold code to full convention depth.
+Review pull request #${{ github.event.pull_request.number || inputs.pr }} in ${{ github.repository }} following the core instructions below.

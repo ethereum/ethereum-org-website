@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Odwiedź Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Indeks walidatora",
   "comp-withdrawal-credentials-verify": "Zweryfikuj w sieci {network}",
-  "page-staking-withdrawals-when": "Wdrożone!",
   "page-staking-image-alt": "Obraz maskotki nosorożca dla Staking Launchpad.",
   "page-staking-benefits-1-title": "Zdobywaj nagrody",
   "page-staking-benefits-1-description": "Nagrody są przyznawane za działania, które pomagają sieci osiągnąć <a>konsensus</a>. Otrzymasz nagrody za uruchomienie oprogramowania, które prawidłowo grupuje transakcje w nowe bloki i sprawdza pracę innych walidatorów, ponieważ to właśnie zapewnia bezpieczne działanie łańcucha.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Jak stakować swoje ETH",
   "page-staking-toc-comparison-of-options": "Porównanie opcji stakingu",
   "page-staking-toc-further": "Dalsza lektura",
-  "page-staking-dom-info-title": "Staking z Ethereum",
   "page-staking-join-community": "Dołącz do społeczności stakujących",
   "page-staking-join-community-desc": "EthStaker to społeczność dla każdego, kto chce dyskutować i uczyć się o stakingu na Ethereum. Dołącz do dziesiątek tysięcy członków z całego świata, aby uzyskać porady, wsparcie i porozmawiać o wszystkim, co związane ze stakingiem.",
   "page-staking-meta-description": "Przegląd stakingu Ethereum: ryzyko, nagrody, wymagania i gdzie to robić.",
   "page-staking-meta-title": "Staking Ethereum: Jak to działa?",
-  "page-staking-withdrawals-important-notices": "Ważne uwagi",
-  "page-staking-withdrawals-important-notices-desc": "Wypłaty nie są jeszcze dostępne. Przeczytaj <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ dotyczące The Merge w Eth2 i po nim</a>, aby uzyskać więcej informacji.",
   "page-upgrades-merge-btn": "Więcej o The Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Zasubskrybuj blog EF</a>, aby otrzymywać powiadomienia e-mail o najnowszych ogłoszeniach dotyczących protokołu.",
   "page-staking-any-amount": "Dowolna kwota",
   "page-staking-network-testnet": "Sieć testowa {network}"
 }

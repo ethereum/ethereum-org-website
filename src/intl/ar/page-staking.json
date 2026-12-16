@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "زيارة منصة إطلاق التخزين",
   "comp-withdrawal-credentials-placeholder": "مؤشر المُدَقِّق",
   "comp-withdrawal-credentials-verify": "التحقق على {network}",
-  "page-staking-withdrawals-when": "تم الإطلاق!",
   "page-staking-image-alt": "صورة لتميمة وحيد القرن لمنصة إطلاق التخزين.",
   "page-staking-benefits-1-title": "كسب مكافآت",
   "page-staking-benefits-1-description": "تُمنح المكافآت مقابل الإجراءات التي تساعد الشبكة في الوصول إلى <a>إجماع</a>. ستحصل على مكافآت مقابل تشغيل برنامج يقوم بتجميع المعاملات بشكل صحيح في كتل جديدة ويتحقق من عمل المُدَقِّقين الآخرين لأن هذا هو ما يحافظ على تشغيل السلسلة بأمان.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "كيفية تخزين ⁦ETH⁩ الخاص بك",
   "page-staking-toc-comparison-of-options": "مقارنة خيارات التخزين",
   "page-staking-toc-further": "قراءة إضافية",
-  "page-staking-dom-info-title": "التخزين مع إيثيريوم",
   "page-staking-join-community": "انضم إلى مجتمع المخزنين",
   "page-staking-join-community-desc": "⁦EthStaker⁩ هو مجتمع للجميع لمناقشة وتعلم التخزين على إيثيريوم. انضم إلى عشرات الآلاف من الأعضاء من جميع أنحاء العالم للحصول على المشورة والدعم والتحدث عن كل ما يخص التخزين.",
   "page-staking-meta-description": "نظرة عامة على التخزين في إيثيريوم: المخاطر، والمكافآت، والمتطلبات، وأماكن القيام بذلك.",
   "page-staking-meta-title": "التخزين في إيثيريوم: كيف يعمل؟",
-  "page-staking-withdrawals-important-notices": "إشعارات هامة",
-  "page-staking-withdrawals-important-notices-desc": "عمليات السحب غير متاحة بعد. يرجى قراءة <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">الأسئلة الشائعة حول دمج إيث 2 وما بعد الدمج</a> لمزيد من المعلومات.",
   "page-upgrades-merge-btn": "المزيد حول الدمج",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">اشترك في مدونة مؤسسة إيثيريوم (⁦EF⁩)</a> لتلقي إشعارات عبر البريد الإلكتروني لأحدث إعلانات البروتوكول.",
   "page-staking-any-amount": "أي مبلغ",
   "page-staking-network-testnet": "شبكة اختبار {network}"
 }

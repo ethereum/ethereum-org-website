@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "Значок за 5 принятых PR",
   "page-collectibles-code-content-developer-desc": "Любое улучшение, добавленное на веб-сайт.",
   "page-collectibles-code-content-developer-title": "Разработчик",
-  "page-collectibles-code-content-gitpoap-1pr": "Значок за принятый PR",
-  "page-collectibles-code-content-gitpoap-desc": "Автоматически доступно для востребования после принятия вашего PR.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "Перейдите в наш <a href=\"https://github.com/ethereum/ethereum-org-website\">репозиторий на GitHub</a>",
   "page-collectibles-code-content-instructions-2": "Выберите задачу для работы",
   "page-collectibles-code-content-instructions-3": "Внесите исправление или улучшение",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "Два участника общаются",
   "page-collectibles-contributor-progress-label": "Востребовано",
   "page-collectibles-current-year-title": "Текущий год",
+  "page-collectibles-design-badge-alt": "Значок за дизайн и пользовательское тестирование",
+  "page-collectibles-developer-badge-alt": "Значок разработчика",
   "page-collectibles-get-started": "Начать",
   "page-collectibles-hero-description": "Докажите, что вы работали над ethereum.org, ончейн.",
   "page-collectibles-hero-header": "Коллекционные предметы ethereum.org",
-  "page-collectibles-hero-title": "Значки",
   "page-collectibles-how-step1-desc": "на веб-сайт",
   "page-collectibles-how-step1-title": "Внесите вклад",
   "page-collectibles-how-step2-desc": "в Дискорд",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "Значок за 10 000 слов",
   "page-collectibles-translations-250": "Значок за 250 слов",
   "page-collectibles-translations-50000": "Значок за 50 000 слов",
+  "page-collectibles-translations-badge-alt": "Значок за переводы",
   "page-collectibles-translations-badge-desc": "На любой язык.",
   "page-collectibles-translations-desc": "Эти значки подтверждают прошлый вклад в Программу переводов ethereum.org, которая сворачивается и больше не проводит онбординг новых переводчиков.",
-  "page-collectibles-translations-title": "Переводы"
+  "page-collectibles-translations-title": "Переводы",
+  "page-collectibles-writing-badge-alt": "Значок автора"
 }

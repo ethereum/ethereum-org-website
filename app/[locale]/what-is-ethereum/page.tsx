@@ -6,7 +6,7 @@ import {
   SquareCode,
   User,
 } from "lucide-react"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams, ToCItem } from "@/lib/types"
 
@@ -38,8 +38,6 @@ import { getMetadata } from "@/lib/utils/metadata"
 import { screens } from "@/lib/utils/screen"
 import { getIdFromHash } from "@/lib/utils/url"
 
-import { ENTERPRISE_ETHEREUM_URL } from "@/lib/constants"
-
 import PageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
@@ -56,11 +54,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
 
-  setRequestLocale(locale)
-
   const t = await getTranslations("page-what-is-ethereum")
 
-  const { contributors, lastEditLocaleTimestamp } =
+  const { contributors, lastEditDate, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("what-is-ethereum", locale as Lang)
 
   const tocItems: ToCItem[] = [
@@ -85,14 +81,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     <>
       <PageJsonLD
         locale={locale}
-        lastEditLocaleTimestamp={lastEditLocaleTimestamp}
+        lastEditDate={lastEditDate}
         contributors={contributors}
       />
 
       <ContentLayout
         heroSection={
           <PageHero
-            breadcrumbs={{ slug: "learn/what-is-ethereum", startDepth: 1 }}
+            breadcrumbs={{ slug: "what-is-ethereum" }}
             heroImg={heroImg}
             title={tocItems[0].title}
             description={
@@ -703,7 +699,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               </CardParagraph>
             </CardContent>
             <CardFooter>
-              <ButtonLink href={ENTERPRISE_ETHEREUM_URL}>
+              <ButtonLink href="/organizations/">
                 {t("page-what-is-ethereum-start-business-cta")}
               </ButtonLink>
             </CardFooter>
@@ -922,8 +918,6 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-what-is-ethereum")
 

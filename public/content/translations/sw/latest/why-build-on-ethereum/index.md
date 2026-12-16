@@ -47,7 +47,7 @@ Tornado Cash ni mkataba wa mchanganyiko wa faragha unaovunja kiungo cha mnyororo
 
 Hiyo ilionekana ya kutisha, na ilikuwa hivyo. Kisha sehemu hiyo ilianguka. Relays mpya zilizinduliwa waziwazi bila vichungi, zikiwemo Ultra Sound na Agnostic, na wapendekezaji walikuwa huru kuziongeza kwenye usanidi wao wa MEV-Boost. Hakuna mtu angeweza kumlazimisha kila mpendekezaji kwenye relay inayochuja, kwa hivyo sehemu hiyo haikuweza kubaki kwenye kilele chake. Kufikia mapema 2023 ilikuwa chini ya 50%, na kwa muda wote wa 2023 ilianzia kati ya 27% na 47%. OFAC iliondoa Tornado Cash kutoka kwenye orodha ya vikwazo mnamo Machi 2025. Tukio hili linasalia kuwa jaribio wazi zaidi la shinikizo la upinzani dhidi ya udhibiti la Ethereum.
 
-Ethereum pia inahamisha zaidi ya hakikisho hili kwenye itifaki yenyewe. Uboreshaji uliopangwa unaoitwa FOCIL (EIP-7805) unaongeza orodha za ujumuishaji. Wathibitishaji waliochaguliwa kwa nasibu huchapisha miamala wanayoiona kwenye mempool ya umma, na kitalu kinachofuata kinatarajiwa kutosheleza orodha hizo. Ikiwa kitalu kitazipuuza, mtandao uliobaki unaweza kukikataa. Kwa hivyo hakuna anayeweza kuwazuia watumiaji wako kutumia programu yako.
+Ethereum pia inafanya kazi kuhamisha zaidi ya hakikisho hili kwenye itifaki yenyewe. Uboreshaji uliopendekezwa unaoitwa FOCIL (EIP-7805) ungeongeza orodha za ujumuishaji. Wathibitishaji waliochaguliwa bila mpangilio maalum wangetangaza miamala wanayoiona kwenye mempool ya umma, na kitalu kinachofuata kingelazimika kukidhi orodha hizo. Ikiwa kitalu kingezipuuza, mtandao uliobaki ungeweza kukikataa, kwa hivyo hakuna mtu ambaye angeweza kuwazuia watumiaji wako kutumia programu yako.
 
 ## Bila ruhusa {#permissionless}
 

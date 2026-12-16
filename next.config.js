@@ -14,6 +14,18 @@ const withNextIntl = createNextIntlPlugin()
 
 const LIMIT_CPUS = Number(process.env.LIMIT_CPUS ?? 2)
 
+// Written by `pnpm learner-db:prepare` on Netlify: whether this deploy gets
+// the learner database, and a preview's own database name. Absent locally
+const learnerDb = (() => {
+  try {
+    return JSON.parse(
+      require("fs").readFileSync(".netlify/learner-db.json", "utf8")
+    )
+  } catch {
+    return {}
+  }
+})()
+
 const experimental = LIMIT_CPUS
   ? {
       // This option could be enabled in the future when flagged as stable, to speed up builds
@@ -47,6 +59,9 @@ module.exports = (phase) => {
       // (e.g. useStakingProductsCardGrid) can opt out of randomization during
       // visual test builds. Server code reads it from process.env directly.
       IS_VISUAL_TEST: process.env.IS_VISUAL_TEST,
+      LEARNER_DB_ENABLED:
+        learnerDb.enabled === undefined ? "" : String(learnerDb.enabled),
+      LEARNER_DB_NAME: learnerDb.database ?? "",
     },
     webpack: (config) => {
       config.module.rules.push({
@@ -126,6 +141,9 @@ module.exports = (phase) => {
     // Replaces config.externals.push("pino-pretty", "lokijs", "encoding")
     serverExternalPackages: ["pino-pretty", "lokijs", "encoding"],
     trailingSlash: true,
+    // Show the proxy the raw path. Otherwise Netlify appends the trailing slash
+    // before the proxy runs, hiding slash-less URLs from its 301 (#19703).
+    skipProxyUrlNormalize: true,
     images: {
       // Disable Next's on-disk image LRU: its eager mkdir('.next/cache/images')
       // crashes on Netlify's read-only Lambda FS as an unhandled rejection.
@@ -184,16 +202,29 @@ module.exports = (phase) => {
       ]
     },
     async redirects() {
-      // Build a strict locale matcher from configured locales
-      const LOCALE_ALTS = i18nConfigJson.map(({ code }) => code).join("|") // e.g. "en|es|fr|..."
+      // Build a strict locale matcher from configured locales, minus the
+      // default locale, which is served unprefixed
+      const DEFAULT_LOCALE = "en"
+      const LOCALE_ALTS = i18nConfigJson
+        .map(({ code }) => code)
+        .filter((code) => code !== DEFAULT_LOCALE)
+        .join("|") // e.g. "es|fr|..."
 
-      // Helper function to generate both English (no prefix) and locale-prefixed redirects
+      // Helper function to generate English (no prefix) and locale-prefixed redirects
       const createRedirect = (source, destination, permanent = true) => {
         // For external URLs, don't modify the destination
         const isExternal = destination.startsWith("http")
 
         // English / default-locale: no prefix in source or destination
         const defaultRedirect = { source, destination, permanent }
+
+        // On Netlify the proxy issues these redirects itself (resolvePathRoute);
+        // these rules cover environments where Next's redirects run first.
+        const defaultLocaleRedirect = {
+          source: `/${DEFAULT_LOCALE}${source}`,
+          destination,
+          permanent,
+        }
 
         // Locale-prefixed: only match allowed locales (prevents matching arbitrary segments)
         const localeRedirect = {
@@ -202,7 +233,7 @@ module.exports = (phase) => {
           permanent,
         }
 
-        return [defaultRedirect, localeRedirect]
+        return [defaultRedirect, defaultLocaleRedirect, localeRedirect]
       }
 
       return [
@@ -219,7 +250,7 @@ module.exports = (phase) => {
           createRedirect(source, destination, permanent)
         ),
         // Agent-facing markdown source redirects (see md-redirects.config.js)
-        ...mdRedirects,
+        ...mdRedirects(),
       ]
     },
   }
@@ -317,6 +348,15 @@ module.exports = (phase) => {
         "\\[locale\\]/developers": [
           "./public/content/latest/**/*.md",
           "./public/content/translations/*/latest/**/*.md",
+        ],
+        "\\[locale\\]/community": [
+          "./public/content/stories/**/*.md",
+          "./public/content/translations/*/stories/**/*.md",
+        ],
+        // Story pages also read co-located and hero images from disk.
+        "\\[locale\\]/stories": [
+          "./public/content/stories/**/*",
+          "./public/content/translations/*/stories/**/*.md",
         ],
       },
     }

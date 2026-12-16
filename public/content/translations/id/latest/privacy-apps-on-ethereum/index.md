@@ -68,6 +68,14 @@ Tumpukan yang tepat bergantung pada pekerjaannya. Circom dengan snarkjs adalah j
 
 Untuk keanggotaan anonim, gunakan protokol yang sudah ada sebelum menulis sirkuit Anda sendiri. Semaphore memaketkan keanggotaan grup dan pencegahan penggunaan ganda berbasis nullifier ke dalam kontrak dan pustaka JavaScript. Untuk pemungutan suara privat dan tata kelola, MACI adalah jalur khusus karena menambahkan properti anti-kolusi. Protokol yang matang sering kali lebih aman daripada sirkuit baru.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Pembaruan, Desember 2026:** Pemverifikasi onchain bawaan untuk Circom dengan snarkjs, Noir dengan Barretenberg, Semaphore dan MACI, serta pemverifikasi EVM untuk RISC Zero dan SP1, semuanya memeriksa bukti melalui BN254. Yayasan Ethereum sekarang menyatakan bahwa BN254 [harus diperlakukan sebagai tidak aman, termasuk terhadap penyerang klasik](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jika Anda membangun di atas salah satu dari ini, bacalah peringatan tersebut sebelum Anda menyebarkan apa pun yang melindungi nilai nyata.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Bukti saja tidak cukup {#the-proof-is-not-enough}
 
 Bahkan bukti yang sempurna pun akan gagal jika alur dompet membocorkan tautannya. Mendaftar dari dompet A dan kemudian bertindak dari dompet A, dan siapa pun yang mengawasi dapat menghubungkan transaksi tersebut. Mendanai dompet B dari dompet A tepat sebelum bertindak, dan transaksi pendanaan tersebut menciptakan masalah yang sama.

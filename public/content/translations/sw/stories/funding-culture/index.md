@@ -23,7 +23,7 @@ Hii hapa ni safari yangu kutoka kuwa mhuishaji wa meme za fedha zilizogatuliwa (
 
 Kujaribu kubadilisha mfumo wa zamani wa Hollywood kwa sababu haufai. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![Mfululizo wa uhuishaji wa picha kutoka kwa kazi ya video ya pplpleasr](./pplpleasr-intro.mp4)
 
 Tukio langu la kwanza kusambaa sana lilikuja nilipotengeneza [video ya tangazo la Uniswap v3](https://x.com/Uniswap/status/1374069664297406467?s=20) mwaka wa 2021, ambayo ilipata watazamaji zaidi ya 500,000 ndani ya saa 24.
 
@@ -39,7 +39,7 @@ Hakuwa tajiri mkubwa (whale). Zilikuwa anwani 23 za mkoba ambazo zilianzisha DAO
 
 Uuzaji huo ulianzisha wimbi la uundaji wa mtaji wa pamoja ambalo bado tunalihisi leo. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![Mkusanyiko wa picha za skrini za vichwa vya habari vya vyombo vya habari vinavyoangazia uzinduzi na ununuzi wa PleasrDAO](./pplpleasr-2.jpeg) 
 
 Ilikuwa wakati wa kitamaduni uliothibitisha kuwa uratibu wa mtaji wa pamoja kwenye Ethereum haukuwa tu unawezekana, bali ulikuwa na nguvu. Ilisaidia kuhamasisha itifaki ya Juicebox, PartyDAO, na zaidi.
 
@@ -49,7 +49,7 @@ Baadaye msimu huo wa joto, nilitengeneza NFT zilizochangisha fedha kwa ajili ya 
 
 Ilichangisha 1,036 ETH ndani ya saa 48, ikifadhiliwa kikamilifu na jamii ya Ethereum. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Picha ya skrini ya Uchangishaji fedha inayochangisha ETH kwa ajili ya Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
 
 Ilinifanya niulize swali kubwa zaidi: Ikiwa Ethereum inaweza kufadhili filamu moja, kwa nini isiwe nyingi?
 
@@ -64,13 +64,13 @@ Jaribio letu la kwanza lilikuwa mfululizo wa anime ulioitwa [White Rabbit](https
 - Waliweka dhamana ili kupiga kura kuhusu maamuzi ya hadithi moja kwa moja kwenye kichezaji
 - Walipata ERC-20 (tokeni yetu ya usikivu) 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![Demo ya anime ya chagua-matukio-yako-mwenyewe ya White Rabbit](./white-rabbit.mp4#800x400)
 
 ERC-20 ilitolewa kwenye mkondo wa dhamana (bonding curve). Kadiri ulivyowahi na kushiriki zaidi, ndivyo ulivyopata zaidi. Kura (kama vile kumpa jina mhusika mkuu Mirai) zilifanyika kupitia Snapshot. 
 
 Ushiriki haukupewa tu tuzo, ulisaidia kuunda hadithi yenyewe.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Picha ya skrini ya kura mnyororoni kwa wamiliki wa tokeni kuamua jina la mhusika mkuu katika mfululizo wa anime wa White Rabbit](./pplpleasr-5.jpeg) 
 
 Moja ya sehemu ninazojivunia zaidi: orodha ya washiriki (credits). Hazikuwa tuli, bali zilisasishwa kwa wakati halisi.
 
@@ -80,7 +80,7 @@ Kulingana na mchango, mashabiki walitambuliwa kama:
 - Mtayarishaji Mshiriki
 - Msaidizi wa Uzalishaji (kwa nafasi ya mwisho, lol) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![Picha ya skrini ya sifa za filamu kwenye mfululizo wa anime wa White Rabbit](./pplpleasr-6.jpeg) 
 
 Kila mtayarishaji katika orodha ya washiriki ni ENS au anwani ya mkoba. Mpangilio unasasishwa moja kwa moja, kama leja.
 
@@ -94,7 +94,7 @@ Tulionyesha White Rabbit kwa mara ya kwanza kwenye jukwaa kuu katika Devcon 2024
 
 Sio kuhusu kutafuta umaarufu, bali ni kwamba hadithi za Ethereum zinaweza kuhamisha utamaduni. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![Picha iliyounganishwa inayoonyesha picha kutoka onyesho la kwanza la Devcon la White Rabbit na picha ya skrini ya Mirai kwenye jalada la Vogue Taiwan](./pplpleasr-7.png) 
 
 Tumeachia vipindi 5 vya majaribio (pilots) asili katika aina tofauti, kila kimoja kikiwa na mbunifu tofauti. Zimefadhiliwa na kutayarishwa kwa ushirikiano na sisi.
 
@@ -116,7 +116,7 @@ Ikiwa wengi wetu tutachangia bei ya kahawa, tunaweza kufadhili filamu nzuri mnyo
 
 Pamoja tunaweza kuthibitisha mfumo huu unafanya kazi, ili wabunifu na mashabiki zaidi watake kuja kwenye Web3. Sio kwa sababu wanapaswa, bali kwa sababu ni bora zaidi.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Picha iliyounganishwa inayoonyesha picha mbili tuli kutoka filamu za Shibuya](./pplpleasr-8.png) 
 
 <Divider />
 

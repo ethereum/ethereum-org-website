@@ -1,6 +1,6 @@
 ---
 title: Home stake your ETH
-description: An overview of how to get started home staking your ETH
+description: "How to home stake your ETH: run your own Ethereum validator with 32 ETH, earn rewards directly from the protocol and help secure the network."
 lang: en
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ Since the Fusaka upgrade introduced PeerDAS, a staking node only needs to store 
 <ExpandableCard title="Secure key management" eventCategory="SoloStaking" eventName="clicked secure key management">
 Just like how private keys secure your Ethereum address, you will need to generate keys specifically for your validator. You must understand how to keep any seed phrases or private keys safe and secure.{' '}
 
-[Ethereum security and scam prevention](/security/)
+[Ethereum security and scam prevention](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Maintenance" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -104,7 +104,7 @@ If you run multiple validators, you can consolidate them into a single compoundi
 
 ## Get started on the Staking Launchpad {#get-started-on-the-staking-launchpad}
 
-The Staking Launchpad is an open source application that will help you become a staker. It will guide you through choosing your clients, generate your keys and depositing your ETH to the staking deposit contract. A checklist is provided to make sure you've covered everything to get your validator set up safely.
+The Staking Launchpad is an open source application that will help you become a staker. It will guide you through choosing your clients, generate your keys and depositing your ETH to the [staking deposit contract](/staking/deposit-contract/). A checklist is provided to make sure you've covered everything to get your validator set up safely.
 
 <StakingLaunchpadWidget />
 

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/contributing/translation-program/resources/index.md",
   "generatedAt": "2026-09-30T18:19:27.728Z",
-  "rootHash": "12837094a880",
+  "rootHash": "758e25e0d400",
   "tree": {
-    "contentHash": "49ff4774fc05",
-    "anchorHash": "bacbecb318fe",
+    "contentHash": "0e349289f61c",
+    "anchorHash": "e0623a31e3d8",
     "children": {
       "frontmatter:title": {
         "contentHash": "e89b30aa1dc3",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "44ee2cf29ac4"
+        "contentHash": "44ee2cf29ac4",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

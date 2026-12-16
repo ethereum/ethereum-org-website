@@ -1,9 +1,11 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Scopri di più su 7702 nella versione Pectra
+title: Pectra EIP-7702
+metaTitle: Linee guida per Pectra EIP-7702
+description: "Scopri di più sull'EIP-7702 nell'aggiornamento Pectra"
 lang: it
 ---
+
+## Sintesi {#abstract}
 
 L'EIP-7702 definisce un meccanismo per aggiungere codice a un EOA. Questa proposta consente agli EOA, gli account Ethereum legacy, di ricevere miglioramenti delle funzionalità a breve termine, aumentando l'usabilità delle applicazioni. Ciò avviene impostando un puntatore a un codice già distribuito utilizzando un nuovo tipo di transazione: 4.
 
@@ -21,6 +23,8 @@ Questo nuovo tipo di transazione introduce un elenco di autorizzazioni. Ogni tup
 Una delega può essere ripristinata delegando all'indirizzo nullo.
 
 La chiave privata dell'EOA mantiene il pieno controllo sull'account dopo la delega. Ad esempio, delegare a un Safe non rende l'account un multisig perché c'è ancora una singola chiave che può aggirare qualsiasi politica di firma. D'ora in poi, gli sviluppatori dovrebbero progettare partendo dal presupposto che qualsiasi partecipante al sistema potrebbe essere uno smart contract. Per gli sviluppatori di smart contract, non è più sicuro presumere che `tx.origin` si riferisca a un EOA.
+## Migliori pratiche {#best-practices}
+
 **Astrazione dell'account**: Un contratto di delega dovrebbe allinearsi con i più ampi standard di astrazione dell'account (AA) di Ethereum per massimizzare la compatibilità. In particolare, dovrebbe idealmente essere conforme o compatibile con l'ERC-4337.
 
 **Design permissionless e resistente alla censura**: Ethereum valorizza la partecipazione permissionless. Un contratto di delega NON DEVE codificare in modo rigido o fare affidamento su un singolo relayer o servizio "fidato". Ciò bloccherebbe l'account se il relayer andasse offline. Funzionalità come il batching (ad es. approve+transferFrom) possono essere utilizzate dall'EOA stesso senza un relayer. Per gli sviluppatori di applicazioni che desiderano utilizzare funzionalità avanzate abilitate dall'EIP-7702 (astrazione del gas, prelievi che preservano la privacy) sarà necessario un relayer. Sebbene esistano diverse architetture di relayer, la nostra raccomandazione è di utilizzare i [bundler ERC-4337](https://www.erc4337.io/bundlers) che puntano almeno all'[entry point 0.8](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0) perché:
@@ -98,9 +102,11 @@ Adottando queste soluzioni, gli sviluppatori possono migliorare la sicurezza dei
 
 Quando gli utenti eseguono firme delegate, il contratto di destinazione che riceve la delega dovrebbe essere visualizzato in modo chiaro e ben visibile per aiutare a mitigare i rischi di phishing.
 
-**Superficie fidata minima e sicurezza**: Pur offrendo flessibilità, un contratto di delega dovrebbe mantenere la sua logica di base minima e verificabile. Il contratto è di fatto un'estensione dell'EOA dell'utente, quindi qualsiasi difetto può essere catastrofico. Le implementazioni dovrebbero seguire le migliori pratiche della comunità di sicurezza degli smart contract. Ad esempio, le funzioni del costruttore o dell'inizializzatore devono essere accuratamente protette: come evidenziato da Alchemy, se si utilizza un pattern proxy con il 7702, un inizializzatore non protetto potrebbe consentire a un utente malintenzionato di assumere il controllo dell'account. I team dovrebbero mirare a mantenere semplice il codice onchain: il contratto 7702 di Ambire è di sole ~200 righe di Solidity, riducendo deliberatamente la complessità per diminuire i bug. È necessario trovare un equilibrio tra una logica ricca di funzionalità e la semplicità che facilita l'auditing.
+Se un account è già stato delegato a un contratto che non riconosci, [Come controllare e rimuovere una delega dell'EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) mostra come trovare la delega e cancellarla.
 
-### Implementazioni note
+**Superficie fidata minima e sicurezza**: Pur offrendo flessibilità, un contratto di delega dovrebbe mantenere la sua logica di base minima e verificabile. Il contratto è di fatto un'estensione dell'EOA dell'utente, quindi qualsiasi difetto può essere catastrofico. Le implementazioni dovrebbero seguire le migliori pratiche della comunità di sicurezza degli smart contract. Ad esempio, le funzioni del costruttore o dell'inizializzatore devono essere accuratamente protette: come evidenziato da Alchemy, se si utilizza un pattern proxy con il EIP-7702, un inizializzatore non protetto potrebbe consentire a un utente malintenzionato di assumere il controllo dell'account. I team dovrebbero mirare a mantenere semplice il codice onchain: il contratto EIP-7702 di Ambire è di sole ~200 righe di Solidity, riducendo deliberatamente la complessità per diminuire i bug. È necessario trovare un equilibrio tra una logica ricca di funzionalità e la semplicità che facilita l'auditing.
+
+### Implementazioni note {#known-implementations}
 
 A causa della natura dell'EIP-7702, si raccomanda ai portafogli di usare cautela quando aiutano gli utenti a delegare a un contratto di terze parti. Di seguito è riportata una raccolta di implementazioni note che sono state sottoposte ad audit:
 
@@ -114,7 +120,7 @@ A causa della natura dell'EIP-7702, si raccomanda ai portafogli di usare cautela
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [audit](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                              |
 ## Linee guida per i portafogli hardware {#hardware-wallet-guidelines}
 
-I portafogli hardware non dovrebbero esporre deleghe arbitrarie. Il consenso nello spazio dei portafogli hardware è di utilizzare un elenco di contratti deleganti fidati. Suggeriamo di consentire le implementazioni note elencate sopra e di considerarne altre caso per caso. Poiché delegare il proprio EOA a un contratto conferisce il controllo su tutti gli asset, i portafogli hardware dovrebbero essere cauti nel modo in cui implementano il 7702.
+I portafogli hardware non dovrebbero esporre deleghe arbitrarie. Il consenso nello spazio dei portafogli hardware è di utilizzare un elenco di contratti deleganti fidati. Suggeriamo di consentire le implementazioni note elencate sopra e di considerarne altre caso per caso. Poiché delegare il proprio EOA a un contratto conferisce il controllo su tutti gli asset, i portafogli hardware dovrebbero essere cauti nel modo in cui implementano il EIP-7702.
 
 ### Scenari di integrazione per le app companion {#integration-scenarios-for-companion-apps}
 
@@ -128,12 +134,12 @@ Nota: alcuni asset potrebbero essere rifiutati automaticamente dal codice di del
 
 Notifica all'utente che è in atto una delega per l'EOA controllandone il codice e, facoltativamente, offri di rimuovere la delega.
 
-#### Delega comune
+#### Delega comune {#common-delegation}
 
 Il fornitore di hardware inserisce in whitelist i contratti di delega noti e implementa il loro supporto nell'app companion software. Si raccomanda di scegliere un contratto con pieno supporto per l'ERC-4337.
 
 Gli EOA delegati a uno diverso verranno gestiti come EOA standard.
-#### Delega personalizzata
+#### Delega personalizzata {#custom-delegation}
 
 Il fornitore di hardware implementa il proprio contratto di delega e lo aggiunge agli elenchi, implementandone il supporto nell'app companion software. Si raccomanda di creare un contratto con pieno supporto per l'ERC-4337.
 

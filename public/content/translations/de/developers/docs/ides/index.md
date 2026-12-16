@@ -53,9 +53,10 @@ Die meisten etablierten IDEs haben Plugins entwickelt, um die Ethereum-Entwicklu
 
 ## Plugins und Erweiterungen {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Ethereum Solidity Language für Visual Studio Code
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Ethereum Solidity-Sprache für Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Solidity- und Hardhat-Unterstützung durch das Hardhat-Team
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Code-Formatierer mit Prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Schneller Solidity-Sprachserver, unterstützt durch solc und Foundry
 
 ## Weiterführende Literatur {#further-reading}
 

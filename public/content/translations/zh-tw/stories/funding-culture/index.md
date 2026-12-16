@@ -23,7 +23,7 @@ lang: zh-tw
 
 試圖顛覆老舊的好萊塢體系，因為它糟透了。 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr 影片作品的動畫片段集錦](./pplpleasr-intro.mp4)
 
 我的第一個爆紅時刻出現在 2021 年，當時我製作了[尤尼斯瓦普 v3 公告影片](https://x.com/Uniswap/status/1374069664297406467?s=20)，該影片在 24 小時內獲得了超過 50 萬次觀看。
 
@@ -39,7 +39,7 @@ lang: zh-tw
 
 那次拍賣掀起了一波集體資本形成的浪潮，我們至今仍能感受到其影響。 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![報導 PleasrDAO 成立與收購的媒體頭條截圖拼貼](./pplpleasr-2.jpeg) 
 
 這是一個文化時刻，證明了在以太坊上進行集體資本協調不僅是可能的，而且非常強大。它幫助啟發了 Juicebox 協定、PartyDAO 等專案。
 
@@ -49,7 +49,7 @@ lang: zh-tw
 
 它在 48 小時內籌集了 1,036 ETH，完全由以太坊社群資助。 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![為《以太坊：無限花園》籌集 ETH 的 Crowdfund 截圖](./pplpleasr-3.jpeg) 
 
 這讓我提出了一個更大的問題：如果以太坊可以資助一部電影，為什麼不能資助很多部？
 
@@ -64,13 +64,13 @@ lang: zh-tw
 - 質押以直接在播放器中對劇情決定進行投票
 - 賺取了 ERC-20（我們的注意力代幣） 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![White Rabbit 選擇你自己的冒險動畫展示](./white-rabbit.mp4#800x400)
 
 該 ERC-20 是在聯合曲線 (bonding curve) 上發行的。你越早參與且參與度越高，賺取的就越多。投票（例如為主角命名為 Mirai）是透過 Snapshot 進行的。 
 
 參與不僅會獲得獎勵，還有助於塑造故事本身。
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![代幣持有者決定 White Rabbit 動畫影集主角名字的鏈上投票截圖](./pplpleasr-5.jpeg) 
 
 我最引以為傲的部分之一是：片尾名單。它們不是靜態的，而是即時更新的。
 
@@ -80,7 +80,7 @@ lang: zh-tw
 - 聯合製作人
 - 製作助理（給最後一名的，哈哈） 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![White Rabbit 動畫影集的片尾名單截圖](./pplpleasr-6.jpeg) 
 
 片尾名單中的每一位製作人都是一個 ENS 或錢包地址。順序會像帳本一樣即時更新。
 
@@ -94,7 +94,7 @@ lang: zh-tw
 
 這不是為了追求名氣，而是證明以太坊的故事能夠推動文化。 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![結合 White Rabbit 在 Devcon 首映照片與 Mirai 登上 Vogue Taiwan 封面截圖的組合圖片](./pplpleasr-7.png) 
 
 我們剛剛發布了 5 部不同類型的原創試播集，每部都由不同的創作者製作。由我們資助並共同製作。
 
@@ -116,7 +116,7 @@ lang: zh-tw
 
 我們可以一起證明這個系統是有效的，從而讓更多創作者和粉絲想要來到 Web3。不是因為他們必須這麼做，而是因為它更好。
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![顯示兩張 Shibuya 影片劇照的組合圖片](./pplpleasr-8.png) 
 
 <Divider />
 

@@ -35,7 +35,7 @@ Watumiaji huamua hatua zao zinazofuata kulingana na matokeo ya hatua zao za awal
 **Mfano:**
 Kuonyesha kila hatua inayohusika katika muamala huwasaidia watumiaji kujua wako wapi katika mchakato. Aikoni zinazofaa humjulisha mtumiaji hali ya vitendo vyao.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Kumjulisha mtumiaji kuhusu kila hatua wakati wa kubadilisha tokeni](./Image1.png)
 
 ### 2. Usalama na uaminifu vimejumuishwa {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Watu wanajali sana data zao. Usalama mara nyingi ni jambo la msingi kwa watumiaj
 **Mfano:** 
 Jumuisha ukaguzi wako kwenye sehemu ya chini ya ukurasa, kwa ukubwa unaoonekana wazi.
 
-![Audits referenced in the website footer](./Image2.png)
+![Ukaguzi uliorejelewa kwenye sehemu ya chini ya tovuti](./Image2.png)
 
 ### 3. Taarifa muhimu zaidi ni dhahiri {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Taarifa nyingi sana hulemea na watumiaji kwa kawaida hutegemea kipande kimoja ch
 
 **Mfano:** Tokeni kubwa zenye rangi kamili ni rahisi kupata unapopitia haraka. APR ni kubwa na imeangaziwa kwa rangi ya msisitizo.
 
-![The token and APR are easy to find](./Image3.png)
+![Tokeni na APR ni rahisi kupata](./Image3.png)
 
 ### 4. Istilahi zilizo wazi {#clear-terminology}
 
@@ -85,7 +85,7 @@ Jaribu kutumia maneno rahisi yatakayoeleweka na kundi kubwa zaidi la watu. Usibu
 **Mfano:**
 "Zawadi zako" ni neno linaloeleweka kwa mapana, lisiloegemea upande wowote; si neno jipya lililoundwa kwa ajili ya mradi huu. Zawadi hizo zimetajwa kwa USD ili kuendana na miundo ya kiakili ya ulimwengu halisi, hata kama zawadi zenyewe ziko katika tokeni nyingine.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Zawadi za tokeni, zinazoonyeshwa kwa dola za Marekani](./Image4.png)
 
 ### 5. Vitendo ni vifupi iwezekanavyo {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Hili linaweza kufanywa katika kiwango cha mkataba mahiri, pamoja na UI. Mtumiaji
 
 **Mfano:** Kuunganisha "ongeza ukwasi" na "weka dhamana" ni mfano rahisi wa kichapuzi kinachomwokoa mtumiaji muda na gesi.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Modali inayoonyesha swichi ya kuunganisha vitendo vya kuweka amana na kuweka dhamana](./Image5.png)
 
 ### 6. Miunganisho ya mtandao inaonekana na inabadilika {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Hili ni muhimu hasa kwenye programu za minyororo mingi. Kazi kuu za programu zin
 
 **Mfano:** Mwonyeshe mtumiaji ni mtandao gani ameunganishwa nao, na umruhusu kuubadilisha, kwenye upau wa programu.
 
-![Dropdown button showing the connected network](./Image6.png)
+![Kitufe cha kunjuzi kinachoonyesha mtandao uliounganishwa](./Image6.png)
 
 ### 7. Udhibiti kutoka kwenye programu, si kwenye mkoba {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Katika Web3, kuna vitendo unavyochukua kwenye UI, na vitendo unavyochukua kwenye
 
 **Mfano:** Kontena fiche humwonyesha mtumiaji ni tokeni gani husika alizonazo kwenye mkoba wake, na CTA kuu hutoa njia ya mkato ya kubadilisha mtandao.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![CTA kuu inamhimiza mtumiaji kubadilisha mtandao](./Image7.png)

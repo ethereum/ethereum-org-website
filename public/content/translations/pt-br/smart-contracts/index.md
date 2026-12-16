@@ -1,7 +1,7 @@
 ---
-title: Introdução aos contratos inteligentes
+title: "Introdução aos contratos inteligentes"
 metaTitle: "Contratos inteligentes: O que são e seus benefícios"
-description: Uma introdução não técnica aos contratos inteligentes
+description: "O que são contratos inteligentes? Uma introdução não técnica aos programas que são executados no Ethereum e alimentam aplicativos como DeFi, NFTs e DAOs sem intermediários."
 lang: pt-br
 ---
 
@@ -36,6 +36,8 @@ Uma metáfora simples para um contrato inteligente é uma máquina de venda auto
 - A máquina de venda automática entrega o seu item
 
 A máquina de venda automática só dispensará o produto desejado depois que todos os requisitos forem atendidos. Se você não selecionar um produto ou não inserir dinheiro suficiente, a máquina de venda automática não entregará o seu produto.
+
+<VendingMachineDiagram />
 
 ## Execução automática {#automation}
 

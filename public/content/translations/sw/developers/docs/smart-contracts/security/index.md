@@ -35,6 +35,7 @@ Kusajili anwani moja kama `Owner` katika mkataba mahiri huleta hatari ya uwekaji
 Katika udhibiti wa ufikiaji unaotegemea jukumu, ufikiaji wa vipengele nyeti vya utendaji husambazwa kati ya kundi la washiriki wanaoaminika. Kwa mfano, akaunti moja inaweza kuwajibika kwa ufuzi wa tokeni, huku akaunti nyingine ikifanya uboreshaji au kusitisha mkataba. Kugatua udhibiti wa ufikiaji kwa njia hii huondoa hatua moja ya kutofaulu na kupunguza dhana za uaminifu kwa watumiaji.
 
 ##### Kutumia mikoba ya saini-nyingi
+
 Mbinu nyingine ya kutekeleza udhibiti salama wa ufikiaji ni kutumia [akaunti ya saini-nyingi](/developers/docs/smart-contracts/#multisig) kusimamia mkataba. Tofauti na EOA ya kawaida, akaunti za saini-nyingi zinamilikiwa na huluki nyingi na zinahitaji saini kutoka kwa idadi ya chini ya akaunti—tuseme 3-kati-ya-5—ili kutekeleza miamala.
 
 Kutumia saini-nyingi kwa udhibiti wa ufikiaji huleta tabaka la ziada la usalama kwa kuwa vitendo kwenye mkataba lengwa vinahitaji idhini kutoka kwa pande nyingi. Hili ni muhimu hasa ikiwa kutumia muundo wa Umiliki ni muhimu, kwani inafanya iwe vigumu zaidi kwa mshambuliaji au mtu wa ndani mpotovu kuchezea vipengele nyeti vya utendaji vya mkataba kwa madhumuni mabaya.
@@ -73,11 +74,11 @@ contract VendingMachine {
 
 Kutobadilika kwa msimbo unaoendeshwa katika [Mashine Pepe ya Ethereum (EVM)](/developers/docs/evm/) kunamaanisha mikataba mahiri inahitaji kiwango cha juu cha tathmini ya ubora wakati wa awamu ya uundaji. Kujaribu mkataba wako kwa kina na kuuangalia kwa matokeo yoyote yasiyotarajiwa kutaboresha usalama kwa kiasi kikubwa na kuwalinda watumiaji wako kwa muda mrefu.
 
-Mbinu ya kawaida ni kuandika majaribio madogo ya vipengele (unit tests) kwa kutumia data ya majaribio ambayo mkataba unatarajiwa kupokea kutoka kwa watumiaji. [Majaribio ya vipengele](/developers/docs/smart-contracts/testing/#unit-testing) ni mazuri kwa kujaribu utendaji wa vipengele fulani na kuhakikisha mkataba mahiri unafanya kazi kama inavyotarajiwa.
+Mbinu ya kawaida ni kuandika majaribio madogo ya vipengele (unit tests) kwa kutumia data ya majaribio ambayo mkataba unatarajiwa kupokea kutoka kwa watumiaji. [Majaribio ya vipengele](/developers/docs/smart-contracts/testing/#unit-testing-for-smart-contracts) ni mazuri kwa kujaribu utendaji wa vipengele fulani na kuhakikisha mkataba mahiri unafanya kazi kama inavyotarajiwa.
 
 Kwa bahati mbaya, majaribio ya vipengele yana ufanisi mdogo katika kuboresha usalama wa mkataba mahiri yanapotumika pekee. Jaribio la kipengele linaweza kuthibitisha kuwa kipengele cha utendaji kinatekelezwa ipasavyo kwa data ya majaribio, lakini majaribio ya vipengele yana ufanisi sawa tu na majaribio yaliyoandikwa. Hii inafanya iwe vigumu kugundua hali za kipekee zilizokosekana na udhaifu ambao unaweza kuvunja usalama wa mkataba mahiri wako.
 
-Mbinu bora ni kuchanganya majaribio ya vipengele na majaribio yanayotegemea sifa yanayofanywa kwa kutumia [uchanganuzi tuli na thabiti](/developers/docs/smart-contracts/testing/#static-dynamic-analysis). Uchanganuzi tuli unategemea uwakilishi wa kiwango cha chini, kama vile [grafu za mtiririko wa udhibiti](https://en.wikipedia.org/wiki/Control-flow_graph) na [miti dhahania ya sintaksia](https://deepsource.io/glossary/ast/) ili kuchanganua hali za programu zinazofikika na njia za utekelezaji. Wakati huo huo, mbinu za uchanganuzi thabiti, kama vile [fuzzing ya mkataba mahiri](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry), hutekeleza msimbo wa mkataba na thamani za uingizaji za nasibu ili kugundua shughuli zinazokiuka sifa za usalama.
+Mbinu bora ni kuchanganya majaribio ya vipengele na majaribio yanayotegemea sifa yanayofanywa kwa kutumia [uchanganuzi tuli na thabiti](/developers/docs/smart-contracts/testing/#property-based-testing-for-smart-contracts). Uchanganuzi tuli unategemea uwakilishi wa kiwango cha chini, kama vile [grafu za mtiririko wa udhibiti](https://en.wikipedia.org/wiki/Control-flow_graph) na [miti dhahania ya sintaksia](https://deepsource.io/glossary/ast/) ili kuchanganua hali za programu zinazofikika na njia za utekelezaji. Wakati huo huo, mbinu za uchanganuzi thabiti, kama vile [fuzzing ya mkataba mahiri](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry), hutekeleza msimbo wa mkataba na thamani za uingizaji za nasibu ili kugundua shughuli zinazokiuka sifa za usalama.
 
 [Uthibitishaji rasmi](/developers/docs/smart-contracts/formal-verification) ni mbinu nyingine ya kuthibitisha sifa za usalama katika mikataba mahiri. Tofauti na majaribio ya kawaida, uthibitishaji rasmi unaweza kuthibitisha kwa uhakika kutokuwepo kwa makosa katika mkataba mahiri. Hili linafikiwa kwa kuunda vipimo rasmi vinavyonasa sifa za usalama zinazohitajika na kuthibitisha kwamba muundo rasmi wa mikataba unazingatia vipimo hivi.
 
@@ -98,7 +99,7 @@ Hata hivyo, unapaswa kuepuka kuchukulia kaguzi kama suluhisho la kila kitu. Kagu
 
 Kuanzisha programu ya zawadi ya kugundua hitilafu ni mbinu nyingine ya kutekeleza ukaguzi wa msimbo wa nje. Zawadi ya kugundua hitilafu ni tuzo ya kifedha inayotolewa kwa watu binafsi (kawaida wadukuzi wema au 'whitehat hackers') wanaogundua udhaifu katika programu.
 
-Inapotumiwa ipasavyo, zawadi za kugundua hitilafu huwapa wanachama wa jumuiya ya wadukuzi motisha ya kukagua msimbo wako kwa dosari muhimu. Mfano halisi ni "hitilafu ya pesa isiyo na kikomo" ambayo ingemruhusu mshambuliaji kuunda kiasi kisicho na kikomo cha Etha kwenye [Optimism](https://www.optimism.io/), itifaki ya [tabaka la 2 (l2)](/layer-2/) inayoendeshwa kwenye Ethereum. Kwa bahati nzuri, mdukuzi mwema [aligundua dosari hiyo](https://www.saurik.com/optimism.html) na kuijulisha timu, [na kupata malipo makubwa katika mchakato huo](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/).
+Inapotumiwa ipasavyo, zawadi za kugundua hitilafu huwapa wanachama wa jumuiya ya wadukuzi motisha ya kukagua msimbo wako kwa dosari muhimu. Mfano halisi ni "hitilafu ya pesa isiyo na kikomo" ambayo ingemruhusu mshambuliaji kuunda kiasi kisicho na kikomo cha Etha kwenye [Optimism](https://www.optimism.io/), itifaki ya [tabaka la 2 (L2)](/layer-2/) inayoendeshwa kwenye Ethereum. Kwa bahati nzuri, mdukuzi mwema [aligundua dosari hiyo](https://www.saurik.com/optimism.html) na kuijulisha timu, [na kupata malipo makubwa katika mchakato huo](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/).
 
 Mkakati muhimu ni kuweka malipo ya programu ya zawadi ya kugundua hitilafu kulingana na kiasi cha fedha kilicho hatarini. Ikifafanuliwa kama "[zawadi ya kugundua hitilafu inayoongezeka](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)", mbinu hii hutoa motisha ya kifedha kwa watu binafsi kufichua udhaifu kwa kuwajibika badala ya kuutumia vibaya.
 
@@ -306,6 +307,7 @@ Hakuna kosa hapa, isipokuwa kwamba `Attacker` ina kipengele kingine cha utendaji
 Muhtasari ni kwamba kwa sababu salio la mpigaji halijawekwa kuwa 0 hadi utekelezaji wa kipengele cha utendaji ukamilike, uanzishaji unaofuata utafaulu na kuruhusu mpigaji kutoa salio lake mara nyingi. Aina hii ya shambulio inaweza kutumika kukausha mkataba mahiri wa fedha zake, kama kile kilichotokea katika [udukuzi wa DAO wa 2016](https://www.coindesk.com/learn/understanding-the-dao-attack). Mashambulizi ya uingiaji upya bado ni suala muhimu kwa mikataba mahiri leo kama [orodha za umma za unyonyaji wa uingiaji upya](https://github.com/pcaversaccio/reentrancy-attacks) zinavyoonyesha.
 
 ##### Jinsi ya kuzuia mashambulizi ya uingiaji upya
+
 Mbinu ya kushughulikia uingiaji upya ni kufuata [muundo wa ukaguzi-athari-mwingiliano](https://docs.soliditylang.org/en/develop/security-considerations.html#use-the-checks-effects-interactions-pattern). Muundo huu hupanga utekelezaji wa vipengele vya utendaji kwa njia ambayo msimbo unaofanya ukaguzi muhimu kabla ya kuendelea na utekelezaji unakuja kwanza, ukifuatiwa na msimbo unaodhibiti hali ya mkataba, na msimbo unaoingiliana na mikataba mingine au EOAs ukifika mwisho.
 
 Muundo wa ukaguzi-athari-mwingiliano unatumika katika toleo lililorekebishwa la mkataba wa `Victim` ulioonyeshwa hapa chini:
@@ -430,7 +432,8 @@ contract Attack {
 ```
 
 ##### Jinsi ya kuzuia mizidio ya chini na mizidio ya nambari kamili
-Kuanzia toleo la 0.8.0, kikusanyaji cha Solidity kinakataa msimbo unaosababisha mizidio ya chini na mizidio ya nambari kamili. Hata hivyo, mikataba iliyokusanywa na toleo la chini la kikusanyaji inapaswa kufanya ukaguzi kwenye vipengele vya utendaji vinavyohusisha operesheni za hesabu au kutumia maktaba (k.m., [SafeMath](https://docs.openzeppelin.com/contracts/2.x/api/math)) ambayo hukagua mzidio wa chini/mzidio.
+
+Kuanzia toleo la 0.8.0, kikusanyaji cha Solidity kinakataa msimbo unaosababisha mizidio ya chini na mizidio ya nambari kamili. Hata hivyo, mikataba iliyokusanywa na toleo la chini la kikusanyaji inapaswa kufanya ukaguzi kwenye vipengele vya utendaji vinavyohusisha operesheni za hesabu au kutumia maktaba (k.m., [SafeMath](https://docs.openzeppelin.com/contracts/3.x/api/math)) ambayo hukagua mzidio wa chini/mzidio.
 
 #### Udanganyifu wa orakeli {#oracle-manipulation}
 
@@ -445,6 +448,7 @@ Bei za DEX mara nyingi ni sahihi, kwa kiasi kikubwa kutokana na wafanyabiashara 
 Kwa mfano, mshambuliaji anaweza kupandisha bei ya papo hapo ya rasilimali kwa njia isiyo ya asili kwa kuchukua mkopo wa ghafla kabla tu ya kuingiliana na mkataba wako wa ukopeshaji. Kuuliza DEX kwa bei ya rasilimali kungerudisha thamani ya juu kuliko kawaida (kutokana na "agizo la kununua" kubwa la mshambuliaji kupotosha mahitaji ya rasilimali), na kuwaruhusu kukopa zaidi ya wanavyopaswa. "Mashambulizi ya mkopo wa ghafla" kama haya yametumika kutumia vibaya utegemezi wa orakeli za bei kati ya programu za DeFi, na kugharimu itifaki mamilioni ya fedha zilizopotea.
 
 ##### Jinsi ya kuzuia udanganyifu wa orakeli
+
 Sharti la chini kabisa la [kuepuka udanganyifu wa orakeli](https://www.cyfrin.io/blog/price-oracle-manipultion-attacks-with-examples) ni kutumia mtandao wa orakeli uliogatuliwa ambao unauliza taarifa kutoka kwa vyanzo vingi ili kuepuka hatua moja ya kutofaulu. Katika hali nyingi, orakeli zilizogatuliwa zina motisha za kiuchumi za kripto zilizojengewa ndani ili kuhimiza nodi za orakeli kuripoti taarifa sahihi, na kuzifanya kuwa salama zaidi kuliko orakeli zilizowekwa kati.
 
 Ikiwa unapanga kuuliza orakeli ya mnyororoni kwa bei za rasilimali, fikiria kutumia ile inayotekeleza utaratibu wa bei ya wastani iliyopimwa kwa wakati (TWAP). [Orakeli ya TWAP](https://docs.uniswap.org/contracts/v2/concepts/core-concepts/oracles) huuliza bei ya rasilimali katika nyakati mbili tofauti (ambazo unaweza kurekebisha) na kukokotoa bei ya papo hapo kulingana na wastani uliopatikana. Kuchagua vipindi virefu vya muda hulinda itifaki yako dhidi ya udanganyifu wa bei kwa kuwa maagizo makubwa yaliyotekelezwa hivi karibuni hayawezi kuathiri bei za rasilimali.
@@ -457,9 +461,9 @@ Ikiwa unapanga kuuliza orakeli ya mnyororoni kwa bei za rasilimali, fikiria kutu
 
 - **[Zana za uthibitishaji rasmi](/developers/docs/smart-contracts/formal-verification/#formal-verification-tools)** - _Zana za kuthibitisha usahihi wa utendaji katika mikataba mahiri na kuangalia vitu visivyobadilika._
 
-- **[Huduma za ukaguzi wa mkataba mahiri](/developers/docs/smart-contracts/testing/#smart-contract-auditing-services)** - _Orodha ya mashirika yanayotoa huduma za ukaguzi wa mkataba mahiri kwa miradi ya usanidi wa Ethereum._
+- **[Huduma za ukaguzi wa mkataba mahiri](#smart-contract-auditing-services)** - _Orodha ya mashirika yanayotoa huduma za ukaguzi wa mkataba mahiri kwa miradi ya usanidi wa Ethereum._
 
-- **[Majukwaa ya tuzo za hitilafu](/developers/docs/smart-contracts/testing/#bug-bounty-platforms)** - _Majukwaa ya kuratibu tuzo za hitilafu na kutoa tuzo kwa ufichuaji wa kuwajibika wa udhaifu muhimu katika mikataba mahiri._
+- **[Majukwaa ya tuzo za hitilafu](#bug-bounty-platforms)** - _Majukwaa ya kuratibu tuzo za hitilafu na kutoa tuzo kwa ufichuaji wa kuwajibika wa udhaifu muhimu katika mikataba mahiri._
 
 - **[Fork Checker](https://forkchecker.hashex.org/)** - _Zana ya mtandaoni isiyolipishwa ya kuangalia taarifa zote zinazopatikana kuhusu mkataba wenye mchepuo._
 
@@ -560,8 +564,6 @@ Ikiwa unapanga kuuliza orakeli ya mnyororoni kwa bei za rasilimali, fikiria kutu
 - [Jinsi ya kuandika mikataba mahiri salama](/developers/tutorials/secure-development-workflow/)
 
 - [Jinsi ya kutumia Slither kupata hitilafu za mkataba mahiri](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
-
-- [Jinsi ya kutumia Manticore kupata hitilafu za mkataba mahiri](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
 
 - [Miongozo ya usalama wa mkataba mahiri](/developers/tutorials/smart-contract-security-guidelines/)
 

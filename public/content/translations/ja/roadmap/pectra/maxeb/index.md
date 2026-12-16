@@ -30,11 +30,11 @@ maxEB = バリデータの最大エフェクティブ・バランス（MAXimum E
 
 1. **Type 0**の出金クレデンシャル：バリデータの出金クレデンシャルが`0x00...`で始まる場合、シャペラのハード・フォーク前にデポジットを行っており、出金アドレスがまだ設定されていません。
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Type 0の出金クレデンシャル](./0x00-wd.png)
 
 2. **Type 1**の出金クレデンシャル：バリデータの出金クレデンシャルが`0x01...`で始まる場合、シャペラのハード・フォーク後にデポジットを行ったか、すでに**Type 0**のクレデンシャルを**Type 1**のクレデンシャルに変換しています。
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Type 1の出金クレデンシャル](./0x01-wd.png)
 
 3. **Type 2**の出金クレデンシャル：この新しい出金クレデンシャル・タイプは`0x02...`で始まり、ペクトラ以降に有効になります。**Type 2**の出金クレデンシャルを持つバリデータは、「**複利バリデータ（compounding validators）**」と呼ばれることもあります。
 
@@ -80,7 +80,7 @@ MaxEBにより、バリデータは自身の全残高を別のバリデータに
 - エグジット状態（またはスラッシングされた状態）でないこと
 - 手動でトリガーされた保留中の引き出しがないこと（スイープには適用されません）
 
-![conversion illustration](./conversion.png)
+![変換のイラスト](./conversion.png)
 
 ### 統合の要件 {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ MaxEBにより、バリデータは自身の全残高を別のバリデータに
 - **Type 2**の出金クレデンシャルを持っていること
 - エグジット状態でないこと
 
-![consolidation illustration](./consolidation.png)
+![統合のイラスト](./consolidation.png)
 
 ### 統合リクエスト {#the-consolidation-request}
 

@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: "슬리더"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## 슬리더 사용 방법 {#how-to-use-slither}
@@ -22,49 +22,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## 설치 {#installation}
 
-슬리더는 Python 3.6 이상이 필요합니다. pip를 통해 설치하거나 Docker를 사용하여 설치할 수 있습니다.
+Slither에는 Python 3.10 이상이 필요합니다. [uv](https://github.com/astral-sh/uv)를 사용하거나, 가상 환경 내에서 pip를 사용하거나, Docker를 사용하여 설치할 수 있습니다.
 
-pip를 통한 슬리더 설치:
+uv를 통한 Slither 설치:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Docker를 통한 슬리더 설치:
+가상 환경 내에서 pip를 통한 Slither 설치:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_마지막 명령은 현재 디렉터리에 액세스할 수 있는 Docker에서 eth-security-toolbox를 실행합니다. 호스트에서 파일을 변경하고 Docker의 파일에서 도구를 실행할 수 있습니다._
+프로젝트에서 Foundry나 Hardhat과 같은 [지원되는 컴파일 프레임워크](https://github.com/crytic/crytic-compile)를 사용하지 않는 한, Slither에는 Solidity 컴파일러(`solc`)가 필요합니다. [solc-select](https://github.com/crytic/solc-select)를 사용하면 컴파일러 버전을 설치하고 전환할 수 있습니다. 위의 pip 설치는 가상 환경에 이를 포함합니다. uv를 사용하는 경우 `uv tool install solc-select` 명령어로 설치하세요. 컨트랙트에서 사용하는 버전을 선택하세요. 예를 들면 다음과 같습니다.
 
-Docker 내부에서 다음을 실행합니다:
-
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
+
+Docker를 통한 Slither 설치:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_마지막 명령어는 현재 디렉터리에 접근할 수 있는 Docker에서 [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox)를 실행합니다. 호스트에서 파일을 변경하고 Docker에서 해당 파일에 대해 도구를 실행할 수 있습니다._
+
+Docker 내부에서 다음을 실행하세요.
+
+```sh
+cd /share
+```
+
+이 이미지에는 여러 `solc` 버전이 사전 설치되어 있습니다. `solc-select versions`를 사용하여 목록을 확인하고, 위에서 보여준 것처럼 `solc-select install` 및 `solc-select use`를 사용하여 버전을 변경하세요.
 
 ### 스크립트 실행 {#running-a-script}
 
 Python 3으로 Python 스크립트를 실행하려면:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### 명령줄 {#command-line}
 
-**명령줄 대 사용자 정의 스크립트.** 슬리더에는 일반적인 버그를 찾는 사전 정의된 탐지기 세트가 함께 제공됩니다. 명령줄에서 슬리더를 호출하면 모든 탐지기가 실행되며, 정적 분석에 대한 자세한 지식이 필요하지 않습니다:
+**명령줄 대 사용자 정의 스크립트.** Slither에는 많은 일반적인 버그를 찾는 사전 정의된 탐지기 세트가 함께 제공됩니다. 명령줄에서 Slither를 호출하면 모든 탐지기가 실행되므로 정적 분석에 대한 자세한 지식이 필요하지 않습니다.
 
-```bash
+```sh
 slither project_paths
 ```
 
-탐지기 외에도 슬리더는 [프린터(printers)](https://github.com/crytic/slither#printers) 및 [도구(tools)](https://github.com/crytic/slither#tools)를 통한 코드 리뷰 기능을 갖추고 있습니다.
-
-비공개 탐지기 및 GitHub 연동에 액세스하려면 [crytic.io](https://github.com/crytic)를 사용하세요.
+탐지기 외에도 Slither는 [프린터(printers)](https://github.com/crytic/slither#printers) 및 [도구(tools)](https://github.com/crytic/slither#tools)를 통한 코드 리뷰 기능을 갖추고 있습니다.
 
 ## 정적 분석 {#static-analysis}
 
@@ -84,9 +98,9 @@ slither project_paths
 
 ### 추상 구문 트리(AST) {#abstract-syntax-trees-ast}
 
-AST는 컴파일러가 코드를 파싱할 때마다 사용됩니다. 아마도 정적 분석을 수행할 수 있는 가장 기본적인 구조일 것입니다.
+AST는 컴파일러가 코드를 파싱할 때마다 사용됩니다. 이는 정적 분석을 수행할 수 있는 가장 기본적인 구조일 것입니다.
 
-간단히 말해, AST는 구조화된 트리로, 일반적으로 각 리프(leaf)에는 변수나 상수가 포함되고 내부 노드(internal nodes)는 피연산자나 제어 흐름 연산입니다. 다음 코드를 살펴보겠습니다:
+간단히 말해, AST는 일반적으로 각 리프(leaf)에 변수나 상수가 포함되고 내부 노드에는 피연산자나 제어 흐름 연산이 포함되는 구조화된 트리입니다. 다음 코드를 살펴보겠습니다.
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -97,21 +111,26 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-해당 AST는 다음과 같습니다:
+해당하는 AST는 다음과 같습니다.
 
 ![AST](./ast.png)
 
-슬리더는 solc에서 내보낸 AST를 사용합니다.
+Slither는 solc가 내보낸 AST를 사용합니다.
 
-구축하기는 간단하지만 AST는 중첩된 구조입니다. 때로는 분석하기가 가장 직관적이지 않을 수 있습니다. 예를 들어, `a + b <= a` 표현식에서 사용된 연산을 식별하려면 먼저 `<=`를 분석한 다음 `+`를 분석해야 합니다. 일반적인 접근 방식은 트리를 재귀적으로 탐색하는 이른바 방문자 패턴(visitor pattern)을 사용하는 것입니다. 슬리더는 [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)에 제네릭 방문자를 포함하고 있습니다.
+구축하기는 간단하지만 AST는 중첩된 구조입니다. 때로는 분석하기에 가장 직관적이지 않을 수 있습니다. 예를 들어, `a + b <= a` 표현식에서 사용된 연산을 식별하려면 먼저 `<=`를 분석한 다음 `+`를 분석해야 합니다. 일반적인 접근 방식은 트리를 재귀적으로 탐색하는 소위 방문자 패턴(visitor pattern)을 사용하는 것입니다. Slither는 [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)에 제네릭 방문자를 포함하고 있습니다.
 
-다음 코드는 `ExpressionVisitor`를 사용하여 표현식에 덧셈이 포함되어 있는지 감지합니다:
+다음 코드는 `ExpressionVisitor`를 사용하여 표현식에 덧셈이 포함되어 있는지 감지합니다.
 
 ```python
 from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # expression을 방문하는 super().__init__() 이전에 설정되어야 합니다
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression은 테스트할 표현식입니다.
+visitor = HasAddition(expression) # expression은 테스트할 표현식입니다
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,19 +190,19 @@ variable_a = variable_b + 1;
 
 #### 고정점 계산 {#fixed-point-computation-2}
 
-분석이 CFG를 탐색하고 간선을 따라가다 보면 이미 방문한 노드를 보게 될 가능성이 높습니다. 예를 들어 루프가 아래와 같이 표시되는 경우입니다:
+분석이 CFG를 탐색하고 간선을 따라가다 보면 이미 방문한 노드를 보게 될 가능성이 높습니다. 예를 들어, 아래와 같이 루프가 있는 경우입니다.
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-분석은 언제 중지해야 하는지 알아야 합니다. 여기에는 두 가지 주요 전략이 있습니다. (1) 각 노드에서 유한한 횟수만큼 반복합니다. (2) 이른바 <em>고정점(fixpoint)</em>을 계산합니다. 고정점은 기본적으로 이 노드를 분석해도 의미 있는 정보가 제공되지 않음을 의미합니다.
+분석은 언제 멈춰야 할지 알아야 합니다. 여기에는 두 가지 주요 전략이 있습니다. (1) 각 노드에서 유한한 횟수만큼 반복하거나, (2) 소위 <em>고정점(fixpoint)</em>을 계산하는 것입니다. 고정점은 기본적으로 이 노드를 분석해도 더 이상 의미 있는 정보를 제공하지 않음을 의미합니다.
 
-고정점이 사용된 예는 재진입 탐지기에서 찾을 수 있습니다. 슬리더는 노드를 탐색하고 외부 호출, 스토리지 쓰기 및 읽기를 찾습니다. 고정점에 도달하면([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)) 탐색을 중지하고 결과를 분석하여 다양한 재진입 패턴([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py))을 통해 재진입이 존재하는지 확인합니다.
+고정점이 사용된 예는 재진입 탐지기에서 찾을 수 있습니다. Slither는 노드를 탐색하고 외부 호출, 스토리지 쓰기 및 읽기를 찾습니다. 고정점에 도달하면([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), 탐색을 중지하고 결과를 분석하여 다양한 재진입 패턴([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py))을 통해 재진입이 존재하는지 확인합니다.
 
-효율적인 고정점 계산을 사용하여 분석을 작성하려면 분석이 정보를 전파하는 방식에 대한 충분한 이해가 필요합니다.
+효율적인 고정점 계산을 사용하여 분석을 작성하려면 분석이 정보를 전파하는 방식에 대한 깊은 이해가 필요합니다.
 
 ### 중간 표현 {#intermediate-representation}
 
@@ -205,24 +224,24 @@ slither = Slither('/path/to/project')
 
 ### 컨트랙트 및 함수 탐색 {#exploring-contracts-and-functions}
 
-`Slither` 객체에는 다음이 있습니다:
+`Slither` 객체는 다음을 가집니다.
 
 - `contracts (list(Contract)`: 컨트랙트 목록
 - `contracts_derived (list(Contract)`: 다른 컨트랙트가 상속하지 않는 컨트랙트 목록(컨트랙트의 하위 집합)
-- `get_contract_from_name (str)`: 이름으로 컨트랙트 반환
+- `get_contract_from_name (str)`: 해당 이름을 가진 컨트랙트 목록 반환(첫 번째 컨트랙트의 경우 `[0]` 사용)
 
-`Contract` 객체에는 다음이 있습니다:
+`Contract` 객체는 다음을 가집니다.
 
 - `name (str)`: 컨트랙트 이름
 - `functions (list(Function))`: 함수 목록
 - `modifiers (list(Modifier))`: 함수 목록
 - `all_functions_called (list(Function/Modifier))`: 컨트랙트에서 도달할 수 있는 모든 내부 함수 목록
 - `inheritance (list(Contract))`: 상속된 컨트랙트 목록
-- `get_function_from_signature (str)`: 서명으로 함수 반환
-- `get_modifier_from_signature (str)`: 서명으로 제어자(Modifier) 반환
-- `get_state_variable_from_name (str)`: 이름으로 상태 변수(StateVariable) 반환
+- `get_function_from_signature (str)`: 서명에서 함수 반환
+- `get_modifier_from_signature (str)`: 서명에서 제어자(Modifier) 반환
+- `get_state_variable_from_name (str)`: 이름에서 상태 변 반환
 
-`Function` 또는 `Modifier` 객체에는 다음이 있습니다:
+`Function` 또는 `Modifier` 객체는 다음을 가집니다.
 
 - `name (str)`: 함수 이름
 - `contract (contract)`: 함수가 선언된 컨트랙트
@@ -230,5 +249,5 @@ slither = Slither('/path/to/project')
 - `entry_point (Node)`: CFG의 진입점
 - `variables_read (list(Variable))`: 읽은 변수 목록
 - `variables_written (list(Variable))`: 쓴 변수 목록
-- `state_variables_read (list(StateVariable))`: 읽은 상태 변수 목록(variables`read의 하위 집합)
-- `state_variables_written (list(StateVariable))`: 쓴 상태 변수 목록(variables`written의 하위 집합)
+- `state_variables_read (list(StateVariable))`: 읽은 상태 변수 목록(`variables_read`의 하위 집합)
+- `state_variables_written (list(StateVariable))`: 쓴 상태 변수 목록(`variables_written`의 하위 집합)

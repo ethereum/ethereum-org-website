@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/quarkid-south-america-ssi/index.md",
   "generatedAt": "2026-07-29T05:54:26.146Z",
-  "rootHash": "8a3a1c5af538",
+  "rootHash": "9c7bbef4eeee",
   "tree": {
-    "contentHash": "90a8835807f2",
-    "anchorHash": "6c4f28a35cb4",
+    "contentHash": "a5f17cbe584a",
+    "anchorHash": "47f4c4ac104a",
     "children": {
       "frontmatter:title": {
         "contentHash": "9bede19b77d7",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c46640ff525e"
+        "contentHash": "c46640ff525e",
+        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [

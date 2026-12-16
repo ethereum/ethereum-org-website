@@ -27,19 +27,19 @@ lang: ko
 
 지갑이 이더리움 메인넷 네트워크에 연결되어 있는지 확인하세요. 연결되어 있지 않다면, 웹사이트에서 자동으로 네트워크 전환을 요청할 것입니다.
 
-![Common interface for bridging tokens](./bridge1.png)
+![토큰 브릿징을 위한 공통 인터페이스](./bridge1.png)
 
 ## 4. 금액 지정 및 자금 이동하기 {#4-specify-the-amount-and-move-the-funds}
 
 예상치 못한 상황을 피하기 위해 레이어 2 네트워크에서 돌려받을 금액과 수수료를 검토하세요.
 
-![Common interface for bridging tokens](./bridge2.png)
+![토큰 브릿징을 위한 공통 인터페이스](./bridge2.png)
 
 ## 5. 지갑에서 트랜잭션 확인하기 {#5-confirm-the-transaction-in-your-wallet}
 
 트랜잭션 처리를 위해 ETH 형태로 수수료([가스](/glossary/#gas)라고 함)를 지불해야 합니다.
 
-![Common interface for bridging tokens](./bridge3.png)
+![토큰 브릿징을 위한 공통 인터페이스](./bridge3.png)
 
 ## 6. 자금이 이동될 때까지 기다리기 {#6-wait-for-your-funds-to-be-moved}
 

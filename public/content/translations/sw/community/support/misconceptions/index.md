@@ -29,8 +29,8 @@ Hii inamaanisha:
 
 Hii ndiyo sababu kulinda kirai cha mbegu chako ni muhimu sana. Ndiyo njia pekee ya kufikia mkoba wako. Ikiwa itapotea au kuibiwa, hakuna chaguo la kurejesha.
 
-<DocLink href="/security/">
-  Usalama wa Ethereum na kuzuia utapeli
+<DocLink href="/security/ethereum/">
+  Jinsi ya kuweka kripto yako salama
 </DocLink>
 
 ## Je, bado ninaweza kufanya uchimbaji wa Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Hata hivyo, hakuna mtu kutoka Ethereum au ethereum.org ambaye atawahi:
 
 Ikiwa unahitaji msaada, jamii halisi zinazoweza kusaidia zimeorodheshwa kwenye [ukurasa wa usaidizi](/community/support/). Hizi ni jamii wazi zinazoendeshwa na watu wa kujitolea—sio njia rasmi za usaidizi.
 
-<DocLink href="/security/">
-  Usalama wa Ethereum na kuzuia utapeli
+<DocLink href="/security/scams/">
+  Jinsi ya kutambua ulaghai wa kripto
 </DocLink>
