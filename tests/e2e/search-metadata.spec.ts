@@ -12,6 +12,26 @@ const pages = [
   "/developers/docs/apis/json-rpc/",
 ]
 
+// Plain HTTP checks: identical in every browser project, so run them once
+test.skip(
+  ({ browserName, isMobile }) => browserName !== "chromium" || isMobile,
+  "Request-only checks run in desktop Chrome"
+)
+
+for (const [source, destination] of [
+  ["/developers/apis/json-rpc", "/developers/docs/apis/json-rpc/"],
+  ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
+]) {
+  test(`${source} permanently redirects to ${destination}`, async ({
+    request,
+  }) => {
+    const response = await request.get(source, { maxRedirects: 0 })
+    expect([301, 308]).toContain(response.status())
+    const location = new URL(response.headers().location, response.url())
+    expect(location.pathname).toBe(destination)
+  })
+}
+
 for (const path of pages) {
   test(`${path} serves search metadata without JavaScript`, async ({
     request,

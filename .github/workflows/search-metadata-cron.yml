@@ -1,0 +1,29 @@
+name: Check search metadata on production
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # Daily at 06:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  search-metadata:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+
+      - uses: ./.github/actions/setup-pnpm-node
+
+      - name: Install Playwright
+        run: npx playwright install chromium
+
+      # The noindex and canonical-origin checks only run against ethereum.org
+      - name: Check search metadata
+        run: pnpm exec playwright test tests/e2e/search-metadata.spec.ts --project=e2e
+        env:
+          PLAYWRIGHT_TEST_BASE_URL: https://ethereum.org
