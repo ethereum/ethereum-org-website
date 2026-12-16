@@ -19,12 +19,13 @@ const GWEI_PER_ETH = 1_000_000_000
 const PRICE_STEP = 2
 const PRICE_MAX = 30
 
-const GasFeeWidget = ({ onAnswer, locked }: WidgetProps) => {
+const GasFeeWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const sliderId = useId()
   // A passed step comes back locked: show its answer
-  const [price, setPrice] = useState(locked ? TARGET_PRICE : PRICE_STEP)
+  const [own, setPrice] = useState(locked ? TARGET_PRICE : PRICE_STEP)
+  const price = reveal ? TARGET_PRICE : own
 
   const int = numberFormat(locale)
   const eth = numberFormat(locale, { maximumSignificantDigits: 4 })

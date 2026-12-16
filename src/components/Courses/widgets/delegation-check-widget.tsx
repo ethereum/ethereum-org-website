@@ -30,11 +30,17 @@ const DANGEROUS: RequestId = "website"
 
 const FIELDS = ["from", "kind", "does"] as const
 
-const DelegationCheckWidget = ({ onAnswer, locked, wrong }: WidgetProps) => {
+const DelegationCheckWidget = ({
+  onAnswer,
+  locked,
+  wrong,
+  reveal,
+}: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const listLabelId = `${uid}-list`
-  const [picked, setPicked] = useState<RequestId | "">("")
+  const [own, setPicked] = useState<RequestId | "">("")
+  const picked = reveal ? DANGEROUS : own
 
   const resultFor = (id: RequestId): PickResult | undefined => {
     if (id !== picked) return undefined

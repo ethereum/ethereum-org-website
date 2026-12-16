@@ -56,13 +56,19 @@ const rowClasses = cn(
   "disabled:cursor-default disabled:active:translate-y-0 disabled:active:border-b-4"
 )
 
-const ExplorerLabelsWidget = ({ onAnswer, locked, wrong }: WidgetProps) => {
+const ExplorerLabelsWidget = ({
+  onAnswer,
+  locked,
+  wrong,
+  reveal,
+}: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const uid = useId()
   const titleId = `${uid}-title`
   const partId = (field: Field, part: string) => `${uid}-${field}-${part}`
-  const [picked, setPicked] = useState<Field | "">("")
+  const [own, setPicked] = useState<Field | "">("")
+  const picked = reveal ? ANSWER : own
 
   const resultFor = (id: Field): PickResult | undefined => {
     if (id !== picked) return undefined

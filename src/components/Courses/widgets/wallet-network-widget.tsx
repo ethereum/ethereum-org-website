@@ -34,11 +34,17 @@ const rowClasses = cn(
  * A mock wallet send screen with no field captions, since a "Network" label
  * would give the answer away: pick the part that names the network
  */
-const WalletNetworkWidget = ({ onAnswer, locked, wrong }: WidgetProps) => {
+const WalletNetworkWidget = ({
+  onAnswer,
+  locked,
+  wrong,
+  reveal,
+}: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const titleId = `${uid}-title`
-  const [picked, setPicked] = useState<Part | "">("")
+  const [own, setPicked] = useState<Part | "">("")
+  const picked = reveal ? ANSWER : own
 
   const resultFor = (id: Part): PickResult | undefined => {
     if (id !== picked) return undefined

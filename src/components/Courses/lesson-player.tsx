@@ -149,7 +149,7 @@ const COMBO_MIN = 3
 /** Wrong checks on one step before a lesson offers to show the answer */
 const MISSES_TO_SHOW = 2
 
-/** The answer a data step grades as right; puzzle widgets keep theirs inside */
+/** The answer a data step grades as right; puzzle widgets render their own */
 const solution = (step: LessonStep): string[] | null => {
   switch (step.type) {
     case "choice":
@@ -205,7 +205,7 @@ const LessonPlayer = ({
   const [status, setStatus] = useState<StepStatus>("answering")
   const [firstTry, setFirstTry] = useState<Record<string, boolean>>({})
   const [misses, setMisses] = useState<Record<string, number>>({})
-  // Steps passed by showing the answer: no "Correct", and a widget stays live
+  // Steps passed by showing the answer: no "Correct" verdict
   const [shown, setShown] = useState<Record<string, boolean>>({})
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -726,8 +726,10 @@ const LessonPlayer = ({
             keyFor={keyFor}
             onComplete={handleWidgetComplete}
             onAnswer={handleWidgetAnswer}
-            locked={status === "correct" && !revealed}
+            locked={status === "correct"}
             wrong={status === "incorrect"}
+            // A widget remounts blank on a revisit, so a passed one shows an answer
+            reveal={revealed || (reviewing && status === "correct")}
           />
         )
     }
@@ -1000,7 +1002,7 @@ const LessonPlayer = ({
                       <Button
                         variant="link"
                         onClick={handleShow}
-                        className="mt-1 h-auto min-h-0 p-0 font-bold text-error dark:text-red-400"
+                        className="mt-1 h-auto min-h-0 p-0 font-bold text-error active:text-error dark:text-red-400 dark:active:text-red-400 hover-link:!text-red-600 dark:hover-link:!text-red-300"
                       >
                         {t("page-courses-show-answer")}
                       </Button>

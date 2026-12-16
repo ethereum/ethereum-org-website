@@ -30,10 +30,13 @@ const ADDRESS = "0x7ae2…4d1c"
  * Each friend asked to be paid on one network; the learner picks the
  * network for every payment. Graded once all three are set.
  */
-const NetworkMatchWidget = ({ onAnswer, locked }: WidgetProps) => {
+const NetworkMatchWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const baseId = useId()
-  const [picks, setPicks] = useState<Partial<Record<PaymentId, Network>>>({})
+  const [own, setPicks] = useState<Partial<Record<PaymentId, Network>>>({})
+  const picks: Partial<Record<PaymentId, Network>> = reveal
+    ? Object.fromEntries(PAYMENTS.map(({ id, network }) => [id, network]))
+    : own
 
   const pick = (id: PaymentId, network: Network) => {
     const next = { ...picks, [id]: network }

@@ -4,15 +4,17 @@
 
 The `graded` flag on each `WIDGETS` entry in `interactive-step.tsx` decides which kind a widget is. Pick it per widget, not per lesson.
 
-|                                  | Sandbox (`graded: false`)                                           | Puzzle (`graded: true`)                                                                                  |
-| -------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Use for                          | Showing a property by playing with it (hashing, signing, tampering) | A target the learner must land on (an exact fee, the narrowest approval)                                 |
-| Calls                            | `onComplete()` once the key action has happened                     | `onAnswer({ correct, hint })` on every change; `null` when there's no answer                             |
-| Footer                           | Neutral tip with the step's `-explain` text; Continue unlocks       | Check, then Correct or Try again with the `hint`                                                         |
-| Counts toward accuracy and combo | No                                                                  | Yes                                                                                                      |
-| Rules                            | Never show a verdict                                                | Never auto-complete or reveal success before Check; freeze controls when `locked`; snap to stops (below) |
+|                                  | Sandbox (`graded: false`)                                           | Puzzle (`graded: true`)                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Use for                          | Showing a property by playing with it (hashing, signing, tampering) | A target the learner must land on (an exact fee, the narrowest approval)                                                                               |
+| Calls                            | `onComplete()` once the key action has happened                     | `onAnswer({ correct, hint })` on every change; `null` when there's no answer                                                                           |
+| Footer                           | Neutral tip with the step's `-explain` text; Continue unlocks       | Check, then Correct or Try again with the `hint`                                                                                                       |
+| Counts toward accuracy and combo | No                                                                  | Yes                                                                                                                                                    |
+| Rules                            | Never show a verdict                                                | Never auto-complete or reveal success before Check; freeze controls when `locked`; with `reveal`, render a right answer (below); snap to stops (below) |
 
-After two wrong checks on one step, a lesson (never Course Mastery) offers "Show me the answer" under the hint (`MISSES_TO_SHOW` in `lesson-player.tsx`). The step was already scored as missed, so showing changes no XP or accuracy; it reads "Here's the answer" in the prediction's neutral colours and unlocks Continue. Choice, order, match and fill steps fill in the right answer. A puzzle widget keeps its own state, so it shows the step's `-explain` text instead and stays unlocked; write that text so it states the answer.
+After two wrong checks on one step, a lesson (never Course Mastery) offers "Show me the answer" under the hint (`MISSES_TO_SHOW` in `lesson-player.tsx`). The step was already scored as missed, so showing changes no XP or accuracy; it reads "Here's the answer" in the prediction's neutral colours and unlocks Continue. Choice, order, match and fill steps fill in the right answer; a puzzle widget gets `reveal` with `locked` and renders a right answer itself (below).
+
+Every puzzle supports `reveal`: keep the learner's answer in state as `own` and render `reveal ? solution : own`, with the solution derived from the widget's own data (the constant or field its grading checks) and one its grading accepts. Never copy it into state or call `onAnswer` for it.
 
 Graded picks take the verdict's colours alone: `pickedTile` and `pickedMarker(result)` in `theme.ts` drop the course colour once a pick is marked correct or incorrect. Single-pick puzzles mark only the learner's pick, using the `wrong` prop, so a wrong answer never reveals the right one.
 

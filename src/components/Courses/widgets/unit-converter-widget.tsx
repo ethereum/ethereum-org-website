@@ -24,12 +24,13 @@ const STOPS = Array.from({ length: 7 }, (_, i) => ({
 }))
 const TARGET = 2
 
-const UnitConverterWidget = ({ onAnswer, locked }: WidgetProps) => {
+const UnitConverterWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const sliderId = useId()
   // A passed step comes back locked: show its answer
-  const [stop, setStop] = useState(locked ? TARGET : STOPS.length - 1)
+  const [own, setStop] = useState(locked ? TARGET : STOPS.length - 1)
+  const stop = reveal ? TARGET : own
 
   const int = numberFormat(locale)
   const eth = numberFormat(locale, { maximumSignificantDigits: 2 })
