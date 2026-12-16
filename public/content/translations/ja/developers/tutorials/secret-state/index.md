@@ -9,6 +9,14 @@ lang: ja
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026年12月:** ZokratesはデフォルトでBN254上の検証者を生成しており、このチュートリアルでデプロイするのもその検証者です。イーサリアム財団は、BN254は[現在安全ではないものとして扱うべきである](https://blog.ethereum.org/2026/12/06/bn254-security-warning)と述べています。このチュートリアルは、パターンを学ぶ上では依然として有用です。ローカルチェーンまたはテストネットで実行し、価値のあるものを保護するためにこの検証者に依存しないでください。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _ブロックチェーン上に秘密はありません_。ブロックチェーンに投稿されたすべての情報は、誰でも読むことができます。ブロックチェーンは誰でも検証できることに基づいているため、これは不可欠です。しかし、ゲームはしばしば秘密の状態に依存します。たとえば、[マインスイーパー](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)のゲームは、ブロックチェーンエクスプローラーにアクセスしてマップを見ることができれば、まったく意味をなしません。
 
 最も簡単な解決策は、秘密の状態を保持するために[サーバーコンポーネント](/developers/tutorials/server-components/)を使用することです。しかし、私たちがブロックチェーンを使用する理由は、ゲーム開発者による不正を防ぐためです。サーバーコンポーネントの誠実さを保証する必要があります。サーバーは状態のハッシュを提供し、[ゼロ知識証明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)を使用して、アクションの結果を計算するために使用された状態が正しいものであることを証明できます。
@@ -470,7 +478,7 @@ const calculateMapHash = function (hashMe: boolean[][]): string {
 出力は`"31337"`の形式の文字列、つまり引用符で囲まれた10進数です。しかし、`viem`に必要な出力は`0x60A7`の形式の16進数です。そのため、`.slice(1,-1)`を使用して引用符を削除し、残りの文字列（10進数）を`BigInt`に渡して[`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)に変換します。`.toString(16)`はこの`BigInt`を16進数の文字列に変換し、`"0x"+`は16進数のマーカーを追加します。
 
 ```typescript
-// 掘って、結果のゼロ知識証明 (Cryptographic proof that something is true without revealing the underlying data.)を返す
+// Dig and return a zero knowledge proof of the result
 // (サーバーサイドコード)
 ```
 
