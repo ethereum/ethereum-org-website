@@ -16,6 +16,14 @@ lang: sw
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desemba 2026:** Zokrates inazalisha wahakiki kwenye BN254 kwa chaguo-msingi, na huyo ndiye mhakiki ambaye mafunzo haya yanasambaza. Taasisi ya Ethereum inasema BN254 [sasa inapaswa kuchukuliwa kuwa si salama](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Mafunzo haya bado yanafaa kwa kujifunza muundo huu. Yaendeshe kwenye mnyororo wa ndani au mtandao wa majaribio, na usitegemee mhakiki huyu kulinda chochote chenye thamani.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Hakuna siri kwenye mnyororo wa vitalu_. Kila kitu kinachochapishwa kwenye mnyororo wa vitalu kiko wazi kwa kila mtu kusoma. Hili ni muhimu, kwa sababu mnyororo wa vitalu unategemea uwezo wa mtu yeyote kuuhakiki. Hata hivyo, michezo mara nyingi inategemea hali ya siri. Kwa mfano, mchezo wa [minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) hauna maana kabisa ikiwa unaweza tu kwenda kwenye kichunguzi cha mnyororo wa vitalu na kuona ramani.
 
 Suluhisho rahisi zaidi ni kutumia [kijenzi cha seva](/developers/tutorials/server-components/) kushikilia hali ya siri. Hata hivyo, sababu ya kutumia mnyororo wa vitalu ni kuzuia udanganyifu unaofanywa na msanidi wa mchezo. Tunahitaji kuhakikisha uaminifu wa kijenzi cha seva. Seva inaweza kutoa heshi ya hali, na kutumia [uthibitisho wa maarifa-sifuri](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) kuthibitisha kwamba hali iliyotumika kukokotoa matokeo ya hatua ni sahihi.

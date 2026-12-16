@@ -16,6 +16,14 @@ lang: zh-tw
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026 年 12 月：** Zokrates 預設會產生基於 BN254 的驗證者，這也是本教學部署的驗證者。以太坊基金會表示，BN254 [現在應被視為不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。本教學對於學習此模式仍然很有用。請在本地鏈或測試網上執行它，並且不要依賴此驗證者來保護任何有價值的東西。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _區塊鏈上沒有秘密_。發佈在區塊鏈上的所有內容都對所有人公開。這是必要的，因為區塊鏈的基礎是任何人都能夠驗證它。然而，遊戲通常依賴於秘密狀態。例如，如果您可以直接進入區塊鏈瀏覽器查看地圖，那麼[踩地雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)遊戲就完全沒有意義了。
 
 最簡單的解決方案是使用[伺服器元件](/developers/tutorials/server-components/)來保存秘密狀態。然而，我們使用區塊鏈的原因是為了防止遊戲開發者作弊。我們需要確保伺服器元件的誠實性。伺服器可以提供狀態的雜湊，並使用[零知識證明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)來證明用於計算移動結果的狀態是正確的。

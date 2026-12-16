@@ -39,6 +39,14 @@ Wbudowując technologię z wiedzą zerową w protokół, zorientowane na prywatn
 
 **Dowody z wiedzą zerową są również stosowane do anonimizacji transakcji na publicznych blockchainach**. Przykładem jest Tornado Cash, zdecentralizowana, niepowiernicza usługa, która pozwala użytkownikom na przeprowadzanie prywatnych transakcji na Ethereum. Tornado Cash wykorzystuje dowody z wiedzą zerową do zaciemniania szczegółów transakcji i gwarantowania prywatności finansowej. Niestety, ponieważ są to narzędzia prywatności typu „opt-in” (wymagające wyrażenia zgody), są one kojarzone z nielegalną działalnością. Aby temu zaradzić, prywatność musi ostatecznie stać się domyślna na publicznych blockchainach. Dowiedz się więcej o [prywatności na Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Grudzień 2026 r.:** Dowody Tornado Cash opierają się na BN254, krzywej eliptycznej, która według Fundacji Ethereum [powinna być teraz traktowana jako niebezpieczna](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Zaleca się, aby użytkownicy spokojnie wypłacili swoje środki w nadchodzących tygodniach. Ta sama krzywa stanowi podstawę wielu innych systemów z wiedzą zerową, w tym Semaphore i MACI, opisanych poniżej.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Ochrona tożsamości {#identity-protection}
 
 Obecne systemy zarządzania tożsamością narażają dane osobowe na ryzyko. Dowody z wiedzą zerową mogą pomóc jednostkom w walidacji tożsamości przy jednoczesnej ochronie poufnych danych.
