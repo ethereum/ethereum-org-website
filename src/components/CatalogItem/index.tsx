@@ -1,34 +1,26 @@
 import { Fragment, type ReactNode } from "react"
-import { AppWindowMac } from "lucide-react"
+import { AppWindowMac, Info } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import type { CatalogItem } from "@/lib/types"
 
+import Breadcrumbs from "@/components/Breadcrumbs"
 import ChainImages, { getRenderableChains } from "@/components/ChainImages"
 import { ChevronNext } from "@/components/Chevron"
 import ContentFeedback from "@/components/ContentFeedback"
 import { Image } from "@/components/Image"
 import MainArticle from "@/components/MainArticle"
 import { SupportedLanguagesTooltip } from "@/components/SupportedLanguagesTooltip"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import Tooltip from "@/components/Tooltip"
 import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { Tag } from "@/components/ui/tag"
-
-import { formatStringList } from "@/lib/utils/wallets"
 
 import { NUMBER_OF_SUPPORTED_LANGUAGES_SHOWN } from "@/lib/constants"
 
 import CatalogItemDescription from "./Description"
 import ExpandableDescription from "./ExpandableDescription"
 import CatalogItemGallery from "./Gallery"
-import CatalogItemLinkButtons, { detailEvent } from "./Links"
+import CatalogItemLinkButtons, { detailEvent } from "./LinkButtons"
 
 const COLLAPSE_AFTER_CHARS = 600
 const MAX_CHAINS = 8
@@ -38,10 +30,13 @@ export const CatalogItemLinks = async ({ item }: { item: CatalogItem }) => {
   return (
     <CatalogItemLinkButtons
       item={item}
-      sourceCodeLabel={t("catalog-item-source-code")}
-      linkLabel={(platform) =>
-        t("catalog-item-link-label", { name: item.name, platform })
-      }
+      labels={{
+        link: t("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
+        sourceCode: t("catalog-item-source-code"),
+      }}
     />
   )
 }
@@ -58,9 +53,16 @@ export const CatalogItemInfo = async ({
     <div className="flex h-fit w-full flex-col gap-4 rounded-base border bg-background p-8 md:w-56">
       <h3 className="text-lg">{t("catalog-item-info-title")}</h3>
       <dl className="flex flex-col gap-4">
-        {rows.map(({ label, value }) => (
+        {rows.map(({ label, value, tooltip }) => (
           <div key={label}>
-            <dt className="text-sm text-body-medium">{label}</dt>
+            <dt className="flex items-center gap-1 text-sm text-body-medium">
+              {label}
+              {tooltip && (
+                <Tooltip content={<p className="text-body">{tooltip}</p>}>
+                  <Info className="size-3.5 shrink-0" aria-label={tooltip} />
+                </Tooltip>
+              )}
+            </dt>
             <dd className="text-sm">{value}</dd>
           </div>
         ))}
@@ -72,7 +74,7 @@ export const CatalogItemInfo = async ({
 /** Info-card value for a language list; callers put the viewer's language first. */
 export const CatalogItemLanguages = ({ names }: { names: string[] }) => (
   <>
-    {formatStringList(names, NUMBER_OF_SUPPORTED_LANGUAGES_SHOWN)}{" "}
+    {names.slice(0, NUMBER_OF_SUPPORTED_LANGUAGES_SHOWN).join(", ")}{" "}
     <SupportedLanguagesTooltip supportedLanguages={names} />
   </>
 )
@@ -120,14 +122,14 @@ const CatalogItemHero = ({ item }: { item: CatalogItem }) => (
         <div className="flex flex-col gap-2">
           {item.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {item.tags.map(({ label, status }) => (
-                <Tag key={label} status={status ?? "tag"}>
-                  {label}
-                </Tag>
+              {item.tags.map(({ label, status, node }) => (
+                <Fragment key={label}>
+                  {node ?? <Tag status={status ?? "tag"}>{label}</Tag>}
+                </Fragment>
               ))}
             </div>
           )}
-          <h1 className="mt-0 line-clamp-2">{item.name}</h1>
+          <h1 className="mt-0 break-words">{item.name}</h1>
           {item.subtitle && (
             <p className="text-sm text-body-medium">{item.subtitle}</p>
           )}
@@ -149,7 +151,7 @@ export const RelatedCatalogItems = ({
   title: string
   children: ReactNode
 }) => (
-  <section className="flex flex-col items-center gap-8 rounded-base bg-tint-accent-a px-4 py-12 md:px-8">
+  <section className="flex flex-col items-center gap-8 rounded-base bg-background bg-tint-accent-a px-4 py-12 md:px-8">
     <h2>{title}</h2>
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
       {children}
@@ -161,15 +163,18 @@ export const RelatedCatalogItems = ({
  * Shared detail page for apps, developer tools and wallets. `children` fills
  * the About panel between the description and the gallery; `related` is a
  * `RelatedCatalogItems`, which the page omits when there is nothing related.
+ * `notice` sits right under the hero, for warnings a visitor must see first.
  */
 const CatalogItemLayout = async ({
   item,
   children,
   related,
+  notice,
 }: {
   item: CatalogItem
   children?: ReactNode
   related?: ReactNode
+  notice?: ReactNode
 }) => {
   const t = await getTranslations("component-catalog-item")
   const description = item.description && (
@@ -179,23 +184,7 @@ const CatalogItemLayout = async ({
   return (
     <>
       <div className="px-page py-hero lg:py-hero-2x">
-        <Breadcrumb>
-          <BreadcrumbList>
-            {item.breadcrumbs.map(({ label, href }) => (
-              <Fragment key={href}>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href={href}>{label}</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="ms-[0.625rem] me-[0.625rem] text-gray-400">
-                  /
-                </BreadcrumbSeparator>
-              </Fragment>
-            ))}
-            <BreadcrumbItem>
-              <BreadcrumbPage>{item.name}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <Breadcrumbs slug={item.breadcrumbSlug} label={item.name} />
       </div>
 
       <main className="px-page pb-page">
@@ -212,6 +201,8 @@ const CatalogItemLayout = async ({
           )}
 
           <CatalogItemHero item={item} />
+
+          {notice}
 
           <div className="grid grid-cols-1 gap-10 rounded-2xl bg-background-highlight px-4 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:px-8">
             <div className="flex min-w-0 flex-col gap-6">

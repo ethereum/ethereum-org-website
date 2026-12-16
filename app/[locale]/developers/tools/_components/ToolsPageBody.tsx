@@ -66,7 +66,7 @@ const ToolsPageBody = async ({
           // Slim projection: only what the island reads crosses to the client.
           tools={tools.map((tool) => ({
             ...toToolCard(tool),
-            detail: toToolDetail(tool, { locale, t, tCommon, tItem, labels }),
+            detail: toToolDetail(tool, { locale, t, tItem, labels }),
           }))}
           categories={categories}
           currentCategoryId={currentCategoryId}
@@ -80,6 +80,7 @@ const ToolsPageBody = async ({
             allCategories: t("page-developers-tools-categories-title"),
             resultsLabel: t("page-developers-tools-results-label"),
             noResults: t("page-developers-tools-no-results"),
+            cropsNative: t("page-developers-tools-crops-native"),
             filtersToggle: tTable("table-filters"),
             applyLabel: t("page-developers-tools-show-results"),
             closeLabel: tCommon("close"),
@@ -94,7 +95,17 @@ const ToolsPageBody = async ({
               package: t("page-developers-tools-modal-package"),
               packages: t("page-developers-tools-modal-packages"),
               sourceCode: tItem("catalog-item-source-code"),
-              linkLabel: tItem.raw("catalog-item-link-label"),
+              cropsNative: t("page-developers-tools-crops-native"),
+              cropsNativeDescription: t(
+                "page-developers-tools-crops-native-description"
+              ),
+              cropsNativeInfo: t(
+                "page-developers-tools-crops-native-info-label"
+              ),
+              linkLabel: tItem("catalog-item-link-label", {
+                name: "{name}",
+                platform: "{platform}",
+              }),
             },
           }}
         />

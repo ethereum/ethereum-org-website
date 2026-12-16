@@ -4,13 +4,14 @@ import { AppWindowMac } from "lucide-react"
 
 import CatalogDetailModal from "@/components/CatalogDetailModal"
 import DetailRow from "@/components/CatalogDetailModal/DetailRow"
-import CatalogItemLinkButtons from "@/components/CatalogItem/Links"
+import CatalogItemLinkButtons from "@/components/CatalogItem/LinkButtons"
 import { LinkWithArrow } from "@/components/ui/Link"
 import { Tag, TagsInlineText } from "@/components/ui/tag"
 
 import type { CatalogToolCard } from "@/lib/utils/developerToolsData"
 import { getToolKey } from "@/lib/utils/getToolKey"
 
+import CropsNativeTag from "./CropsNativeTag"
 import ToolLinkRows, { type ToolLinkRowsLabels } from "./ToolLinkRows"
 
 /** Built on the server so no i18n runtime ships to the browser. */
@@ -20,6 +21,9 @@ export type ToolModalLabels = ToolLinkRowsLabels & {
   tags: string
   fullDetails: string
   sourceCode: string
+  cropsNative: string
+  cropsNativeDescription: string
+  cropsNativeInfo: string
   /** Raw message with `{name}` and `{platform}` placeholders. */
   linkLabel: string
 }
@@ -73,9 +77,19 @@ const ToolDetailModal = ({
 
         <div className="flex flex-col gap-2">
           <DetailRow label={labels.category}>
-            <Tag size="small" status="tag">
-              {detail.category}
-            </Tag>
+            <div className="flex flex-wrap gap-2">
+              <Tag size="small" status="tag">
+                {detail.category}
+              </Tag>
+              {tool.crops_native && (
+                <CropsNativeTag
+                  size="small"
+                  label={labels.cropsNative}
+                  description={labels.cropsNativeDescription}
+                  infoLabel={labels.cropsNativeInfo}
+                />
+              )}
+            </div>
           </DetailRow>
 
           {detail.infoRows.map(({ label, value }) => (
@@ -107,12 +121,7 @@ const ToolDetailModal = ({
 
         <CatalogItemLinkButtons
           item={{ kind: "tool", name: tool.name, ...detail }}
-          sourceCodeLabel={labels.sourceCode}
-          linkLabel={(platform) =>
-            labels.linkLabel
-              .replace("{name}", tool.name)
-              .replace("{platform}", platform)
-          }
+          labels={{ link: labels.linkLabel, sourceCode: labels.sourceCode }}
         />
       </div>
     </CatalogDetailModal>

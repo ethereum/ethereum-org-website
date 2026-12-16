@@ -43,6 +43,7 @@ type ToolsCatalogProps = {
     allCategories: string
     resultsLabel: string
     noResults: string
+    cropsNative: string
     filtersToggle: string
     applyLabel: string
     closeLabel: string
@@ -88,6 +89,7 @@ type ToolsResultsProps = {
   categoryLabels: Record<string, string>
   subcategoryLabels: Record<string, string>
   onOpen: (key: string) => void
+  cropsNativeLabel: string
 }
 
 const ToolsResults = memo(function ToolsResults({
@@ -97,6 +99,7 @@ const ToolsResults = memo(function ToolsResults({
   categoryLabels,
   subcategoryLabels,
   onOpen,
+  cropsNativeLabel,
 }: ToolsResultsProps) {
   const nf = numberFormat(locale)
 
@@ -130,6 +133,10 @@ const ToolsResults = memo(function ToolsResults({
             const subcategoryTools =
               toolsBySubcategory.get(subcategory.id)?.slice() || []
             subcategoryTools.sort((a, b) => {
+              // CROPS Native tools lead their subcategory, ranked among themselves as usual
+              const cropsDiff =
+                Number(!!b.crops_native) - Number(!!a.crops_native)
+              if (cropsDiff !== 0) return cropsDiff
               const scoreDiff = getToolSortScore(b) - getToolSortScore(a)
               if (scoreDiff !== 0) return scoreDiff
               return a.name.localeCompare(b.name)
@@ -184,6 +191,7 @@ const ToolsResults = memo(function ToolsResults({
                         key={getToolKey(tool)}
                         tool={tool}
                         onOpen={onOpen}
+                        cropsNativeLabel={cropsNativeLabel}
                       />
                     ))}
                   </div>
@@ -320,6 +328,7 @@ export default function ToolsCatalog({
             categoryLabels={categoryLabels}
             subcategoryLabels={subcategoryLabels}
             onOpen={open}
+            cropsNativeLabel={labels.cropsNative}
           />
         )}
       />

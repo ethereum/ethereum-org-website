@@ -1,6 +1,6 @@
 ---
-title: التفاعل مع العقود الذكية
-description: تعلم كيفية القراءة من والكتابة إلى العقود الذكية المنشورة بالفعل على إيثيريوم.
+title: "التفاعل مع العقود الذكية"
+description: "تعلم كيفية القراءة من والكتابة إلى العقود الذكية المنشورة بالفعل على إيثيريوم."
 lang: ar
 ---
 
@@ -82,7 +82,7 @@ lang: ar
 
 - **[ethers.js](https://docs.ethers.org/)** - تعمل أيضًا في Node.js للبرامج النصية والروبوتات من جانب الخادم
 - **[web3.py](https://web3py.readthedocs.io/)** - مكتبة Python للتفاعل مع إيثيريوم
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - مكتبة Go الرسمية من فريق جو إيثريوم (geth)
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - مكتبة Go الرسمية من فريق جو إيثريوم (geth)
 
 ### مثال: قراءة رصيد رمز مميز باستخدام Viem {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## برامج تعليمية ذات صلة {#related-tutorials}
 
-- [استدعاء عقد ذكي من JavaScript](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [إرسال المعاملات باستخدام Web3.js وAlchemy](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
-- [كيفية عرض الرمز غير القابل للاستبدال (NFT) الخاص بك في محفظتك](/developers/tutorials/how-to-view-nft-in-metamask/)
+- [كيفية عرض الرمز غير القابل للاستبدال (<span dir="ltr">NFT</span>) الخاص بك في محفظتك](/developers/tutorials/how-to-view-nft-in-metamask/)
 
 ## قراءة إضافية {#further-reading}
 
-- [وثائق Viem: القراءة والكتابة إلى العقود](https://viem.sh/docs/contract/readContract)
+- [وثائق Viem: القراءة من العقود والكتابة إليها](https://viem.sh/docs/contract/readContract)
 - [وثائق Ethers.js: العقود](https://docs.ethers.org/v6/api/contract/)
-- [مواصفات واجهة التطبيق الثنائية (ABI) للغة Solidity](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [ما هي واجهة التطبيق الثنائية (ABI)؟ - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [مواصفات واجهة التطبيق الثنائية (<span dir="ltr">ABI</span>) للغة Solidity](https://docs.soliditylang.org/en/latest/abi-spec.html)
+- [كيف تعمل واجهات التطبيق الثنائية (<span dir="ltr">ABIs</span>) للعقود الذكية؟ - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## مواضيع ذات صلة {#related-topics}
 

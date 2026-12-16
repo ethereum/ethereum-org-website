@@ -102,7 +102,6 @@ lang: uk
 
 - [Вакансії на ethereum.org](/about/#open-jobs)
 - [Дошка вакансій Фундації Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Кар'єра в ConsenSys](https://consensys.net/careers/)

@@ -50,7 +50,7 @@ summary: "以太坊上的应用是免费且全球化的，它们使用公共区�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![以太坊开发者构建区块的插图](./developers-eth-blocks.png)
 
 </div>
 

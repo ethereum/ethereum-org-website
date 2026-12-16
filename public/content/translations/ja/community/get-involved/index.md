@@ -102,7 +102,6 @@ ETHをステーキングすることで、イーサリアムネットワーク�
 
 - [ethereum.orgの求人](/about/#open-jobs)
 - [イーサリアム財団の求人掲示板](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [コンセンシスの採用情報](https://consensys.net/careers/)

@@ -77,8 +77,8 @@ Některé řetězce obsahují názvy externích článků. Většina našich str
 
 Níže najdete několik příkladů toho, jak tyto řetězce vypadají pro překladatele a jak je identifikovat (odkazy na články najdete většinou ve spodní části těchto stránek v sekci „Další čtení“):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Názvy článků v postranním panelu.png](./article-titles-in-sidebar.png)
+![Názvy článků v editoru.png](./article-titles-in-editor.png)
 
 ## Upozornění platformy Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Pokud uvidíte takové varování, vraťte se prosím a navrhovaný překlad si 
 **Tato varování nikdy neignorujte, protože obvykle znamenají, že je něco špatně, nebo že v překladu chybí klíčová část zdrojového textu.**
 
 Příklad varování platformy Crowdin, když do překladu zapomenete přidat značku:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Příklad varování Crowdin](./crowdin-warning-example.png)
 
 ## Práce se značkami a úryvky kódu {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Velká část zdrojového obsahu obsahuje značky a proměnné, které jsou v ed
 Aby byla správa značek jednodušší a bylo možné je kopírovat přímo ze zdroje, doporučujeme změnit nastavení v editoru Crowdin.
 
 1. Otevřete nastavení
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Jak otevřít nastavení v editoru](./editor-settings.png)
 
 2. Přejděte dolů do sekce „Zobrazení HTML značek“ (HTML tags displaying)
 
 3. Vyberte možnost „Skrýt“ (Hide)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Vyberte prosím možnost „Skrýt“](./hide-tags.png)
 
 4. Klikněte na „Uložit“ (Save)
 
@@ -119,7 +119,7 @@ Ty by měly být totožné se zdrojem a neměly by se měnit ani překládat. Po
 
 Nejlepší způsob, jak zacházet s odkazy, je zkopírovat je přímo ze zdroje, a to buď kliknutím na ně, nebo pomocí tlačítka „Kopírovat zdroj“ (Copy Source) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Příklad odkazu.png](./example-of-link.png)
 
 Odkazy se ve zdrojovém textu objevují také ve formě značek (tj. `<0>` `</0>`). Pokud na značku najedete myší, editor zobrazí její celý obsah – někdy tyto značky představují odkazy.
 
@@ -127,7 +127,7 @@ Je velmi důležité kopírovat odkazy ze zdroje a neměnit jejich pořadí.
 
 Pokud se změní pořadí značek, odkaz, který představují, bude nefunkční.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Příklad odkazů uvnitř značek.png](./example-of-links-inside-tags.png)
 
 **Značky a proměnné**
 
@@ -143,7 +143,7 @@ Decentralizovaný - _Přeložitelný text_
 
 `</strong>` - _Uzavírací značka_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Příklad značek „strong“.png](./example-of-strong-tags.png)
 
 K úryvkům kódu by se mělo přistupovat trochu jinak než k ostatním značkám, protože obsahují kód, který by se neměl překládat.
 
@@ -155,13 +155,13 @@ nonce - _Nepřeložitelný text_
 
 `</code>` - _Uzavírací značka_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Příklad úryvků kódu.png](./example-of-code-snippets.png)
 
 Zdrojový text obsahuje také zkrácené značky, které obsahují pouze čísla, což znamená, že jejich funkce není na první pohled zřejmá. Najetím myší na tyto značky můžete přesně vidět, jakou funkci plní.
 
 V níže uvedeném příkladu můžete vidět, že najetí myší na značku `<0>` ukazuje, že představuje `<code>` a obsahuje úryvek kódu, proto by se obsah uvnitř těchto značek neměl překládat.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Příklad nejednoznačných značek.png](./example-of-ambiguous-tags.png)
 
 ## Krátké vs. plné tvary/zkratky {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Text tlačítka lze identifikovat zobrazením snímků obrazovky s kontextem, kt
 
 Překlady tlačítek by měly být co nejkratší, aby se předešlo problémům s formátováním. Překlady tlačítek by navíc měly být v rozkazovacím způsobu, tj. měly by představovat příkaz nebo požadavek.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Jak najít tlačítko.png](./how-to-find-a-button.png)
 
 ## Překládání s ohledem na inkluzivitu {#translating-for-inclusivity}
 

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-index.json",
-  "generatedAt": "2026-09-30T18:08:57.343Z",
-  "rootHash": "930dfa2637e4",
+  "generatedAt": "2026-12-11T23:01:55.373Z",
+  "rootHash": "2f293780d365",
   "tree": {
-    "contentHash": "cd793370138d",
-    "anchorHash": "846928701ae9",
+    "contentHash": "062d315498ba",
+    "anchorHash": "d1e7635fb585",
     "children": {
       "page-index-meta-title": {
         "contentHash": "2de94f4fbe78",
@@ -13,10 +13,6 @@
       },
       "page-index-meta-description": {
         "contentHash": "7951cb7e0b8b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-description": {
-        "contentHash": "f1a8914174d9",
         "anchorHash": "e3b0c44298fc"
       },
       "page-index-title": {
@@ -39,14 +35,6 @@
         "contentHash": "2adc964c0847",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-index-cta-build-apps-label": {
-        "contentHash": "c5d0453e23e4",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-cta-build-apps-description": {
-        "contentHash": "1377df536c62",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-index-modal-title": {
         "contentHash": "7cdf02f8996b",
         "anchorHash": "e3b0c44298fc"
@@ -65,10 +53,6 @@
       },
       "page-index-modal-builders": {
         "contentHash": "d7b363071b1f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-modal-enterprise": {
-        "contentHash": "c1c1f07a451b",
         "anchorHash": "e3b0c44298fc"
       },
       "page-index-modal-what-is-ethereum": {
@@ -93,14 +77,6 @@
       },
       "page-index-modal-docs": {
         "contentHash": "7af023c43013",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-modal-founders": {
-        "contentHash": "75f977702daa",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-modal-institutions": {
-        "contentHash": "52afccc9bd18",
         "anchorHash": "e3b0c44298fc"
       },
       "page-index-kpi-tag": {
@@ -346,10 +322,6 @@
       },
       "page-index-carousel-borrowing-ethereum-value": {
         "contentHash": "7f47f270667c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-index-trust-image-alt": {
-        "contentHash": "d36e659d3715",
         "anchorHash": "e3b0c44298fc"
       },
       "page-index-trust-never-offline": {
@@ -624,33 +596,89 @@
       "page-index-latest-updates-cta": {
         "contentHash": "267e5558ef02",
         "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-title": {
+        "contentHash": "7a4021142357",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-description": {
+        "contentHash": "d302c3d4751e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-label": {
+        "contentHash": "2b065c7c9ce4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-value": {
+        "contentHash": "4f9f0dabcd26",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-description": {
+        "contentHash": "e3ea83fda1ae",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-label": {
+        "contentHash": "978354db0c00",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-value": {
+        "contentHash": "833b8463fef2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-description": {
+        "contentHash": "5e714730ade5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-label": {
+        "contentHash": "c16b2fe41a44",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-value": {
+        "contentHash": "d87183a2bb24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-description": {
+        "contentHash": "04af8473f7db",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-cta-primary": {
+        "contentHash": "e50afc78d1ac",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-cta-security": {
+        "contentHash": "31779211577e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-pill": {
+        "contentHash": "18d52e7944b9",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "6c7a9c3065b3",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
       }
     },
     "childrenOrder": [
       "page-index-meta-title",
       "page-index-meta-description",
-      "page-index-description",
       "page-index-title",
       "page-index-hero-image-alt",
       "page-index-hero-title",
       "page-index-hero-subtitle",
       "page-index-hero-cta",
-      "page-index-cta-build-apps-label",
-      "page-index-cta-build-apps-description",
       "page-index-modal-title",
       "page-index-modal-description",
       "page-index-modal-beginners",
       "page-index-modal-explorers",
       "page-index-modal-builders",
-      "page-index-modal-enterprise",
       "page-index-modal-what-is-ethereum",
       "page-index-modal-pick-wallet",
       "page-index-modal-get-eth",
       "page-index-modal-try-apps",
       "page-index-modal-start-building",
       "page-index-modal-docs",
-      "page-index-modal-founders",
-      "page-index-modal-institutions",
       "page-index-kpi-tag",
       "page-index-kpi-title",
       "page-index-kpi-description",
@@ -686,7 +714,6 @@
       "page-index-carousel-borrowing-traditional-value",
       "page-index-carousel-borrowing-ethereum-label",
       "page-index-carousel-borrowing-ethereum-value",
-      "page-index-trust-image-alt",
       "page-index-trust-never-offline",
       "page-index-trust-uptime",
       "page-index-trust-years",
@@ -739,8 +766,22 @@
       "page-index-get-started-enterprise-cta",
       "page-index-simulator-cta",
       "page-index-latest-updates-title",
-      "page-index-latest-updates-cta"
+      "page-index-latest-updates-cta",
+      "page-index-futureproof-title",
+      "page-index-futureproof-description",
+      "page-index-futureproof-today-label",
+      "page-index-futureproof-today-value",
+      "page-index-futureproof-today-description",
+      "page-index-futureproof-target-label",
+      "page-index-futureproof-target-value",
+      "page-index-futureproof-target-description",
+      "page-index-futureproof-track-record-label",
+      "page-index-futureproof-track-record-value",
+      "page-index-futureproof-track-record-description",
+      "page-index-futureproof-cta-primary",
+      "page-index-futureproof-cta-security",
+      "page-index-futureproof-pill"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "5caa986d5ae7462b9e026934b3efed8025851df1"
 }

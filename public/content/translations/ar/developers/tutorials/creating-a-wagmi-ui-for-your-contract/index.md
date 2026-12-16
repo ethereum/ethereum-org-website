@@ -24,9 +24,9 @@ sidebarDepth: 3
 
 ### التثبيت {#installation}
 
-1. يستخدم التطبيق شبكة اختبار [Sepolia](https://sepolia.dev/). إذا لزم الأمر، [احصل على ETH لاختبار Sepolia](/developers/docs/networks/#sepolia) و[أضف Sepolia إلى محفظتك](https://chainlist.org/chain/11155111).
+1. يستخدم التطبيق شبكة الاختبار [Sepolia](https://sepolia.dev/). إذا لزم الأمر، [احصل على ETH لاختبار Sepolia](/developers/docs/networks/#sepolia) و[أضف Sepolia إلى محفظتك](https://chainlist.org/chain/11155111).
 
-2. استنسخ مستودع GitHub وقم بتثبيت الحزم اللازمة.
+2. استنسخ مستودع GitHub وثبّت الحزم اللازمة.
 
    ```sh
    git clone https://github.com/qbzzt/260301-modern-ui-web3.git
@@ -43,6 +43,12 @@ sidebarDepth: 3
    ```
 
 5. تصفح إلى عنوان URL الذي يعرضه التطبيق. في معظم الحالات، يكون ذلك [http://localhost:5173/](http://localhost:5173/).
+
+   يطلب `package.json` الخاص بالمستودع إصدار `latest` من كل حزمة، لذلك يحصل `npm install` على أي إصدار حالي. تم اختبار هذا البرنامج التعليمي باستخدام Wagmi <span dir="ltr">3.7.9</span>، وViem <span dir="ltr">2.57.8</span>، وReact <span dir="ltr">19.3.1</span>، وVite <span dir="ltr">8.3.5</span>، وTypeScript <span dir="ltr">7.0.2</span> (يتطلب Vite <span dir="ltr">8</span> إصدار Node.js <span dir="ltr">20.19</span> أو <span dir="ltr">22.12</span> أو أحدث). مع هذه الإصدارات يعمل `npm run dev`، لكن `npm run build` (الذي يشغل `tsc` أولاً) يبلغ عن أخطاء في النوع في كود المستودع. يتضمن الكود في هذا البرنامج التعليمي الإصلاحات بالفعل. لتطبيقها على نسختك المستنسخة:
+
+   - في `src/App.tsx`، قم بتغيير `onClick={disconnect}` إلى `onClick={() => disconnect()}`.
+   - في `src/Greeter.tsx`، قم بإجراء التغييرات الموضحة في [جولة `Greeter.tsx`](#greeter-tsx): استبدل `useAccount` بـ `useConnection`، واستورد `Address` من `viem` بدلاً من `AddressType` من `abitype`، وأضف `as const` بعد ABI، وقم بتطبيق التغييرات على `greeterAddr`، و`onLogs`، و`greetingChange`، و`simulation.data!.request`.
+   - في `src/wagmi.ts`، قم بإزالة استيرادات `webSocket` و`fallback` غير المستخدمة.
 
 6. يمكنك رؤية الكود المصدري للعقد، وهو نسخة معدلة من Greeter الخاص بـ Hardhat، [على مستكشف سلسلة الكتل](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
@@ -148,7 +154,7 @@ import { useEffect } from 'react'
 import { Greeter } from './Greeter'
 ```
 
-استيراد المكتبات التي نحتاجها، بالإضافة إلى [مكون `Greeter`](#greeter-tsx).
+استورد المكتبات التي نحتاجها، بالإضافة إلى [مكون `Greeter`](#greeter-tsx).
 
 ```tsx
 const SEPOLIA_CHAIN_ID = 11155111
@@ -160,7 +166,7 @@ const SEPOLIA_CHAIN_ID = 11155111
 function App() {
 ```
 
-هذه هي الطريقة القياسية لإنشاء مكون React: تحديد دالة يتم استدعاؤها كلما دعت الحاجة إلى عرضها. تحتوي هذه الدالة عادةً على كود TypeScript أو JavaScript، متبوعًا بعبارة `return` التي تُرجع كود JSX.
+هذه هي الطريقة القياسية لإنشاء مكون React: حدد دالة يتم استدعاؤها كلما دعت الحاجة إلى عرضها. تحتوي هذه الدالة عادةً على كود TypeScript أو JavaScript، متبوعًا بعبارة `return` التي تُرجع كود JSX.
 
 ```tsx
   const connection = useConnection()
@@ -168,7 +174,7 @@ function App() {
 
 استخدم [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) للحصول على معلومات تتعلق بالاتصال الحالي، مثل العنوان و`chainId`.
 
-بالعرف، في React الدوال التي تسمى `use...` هي [خطافات (hooks)](https://www.w3schools.com/react/react_hooks.asp). هذه الدوال لا تُرجع البيانات إلى المكون فحسب؛ بل تضمن أيضًا إعادة عرضه (يتم تنفيذ دالة المكون مرة أخرى، ويحل مخرجاتها محل المخرجات السابقة في HTML) عندما تتغير تلك البيانات.
+حسب العرف، في React تُسمى الدوال `use...` بـ [الخطافات (hooks)](https://www.w3schools.com/react/react_hooks.asp). لا تُرجع هذه الدوال البيانات إلى المكون فحسب؛ بل تضمن أيضًا إعادة عرضه (يتم تنفيذ دالة المكون مرة أخرى، ويحل ناتجها محل الناتج السابق في HTML) عندما تتغير تلك البيانات.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -208,7 +214,7 @@ function App() {
   }, [connection.status, connection.chainId])
 ```
 
-أعد تشغيل الدالة في كل مرة تتغير فيها حالة الاتصال أو معرف السلسلة (chainId) للاتصال.
+أعد تشغيل الدالة في كل مرة تتغير فيها حالة الاتصال أو معرف السلسلة (chainId) الخاص بالاتصال.
 
 ```tsx
   return (
@@ -225,17 +231,16 @@ _يجب_ أن يُرجع JSX الخاص بمكون React مكون HTML واحد�
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-توفير معلومات حول الاتصال الحالي. داخل JSX، يعني `{<expression>}` تقييم التعبير كـ JavaScript.
+قدم معلومات حول الاتصال الحالي. داخل JSX، يعني `{<expression>}` تقييم التعبير كـ JavaScript.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-بناء الجملة `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`".
+تعني الصيغة `{<condition> && <value>}` "إذا كان الشرط `true`، فقم بالتقييم إلى القيمة؛ وإذا لم يكن كذلك، فقم بالتقييم إلى `false`".
 
 هذه هي الطريقة القياسية لوضع عبارات if داخل JSX.
 
@@ -250,15 +255,14 @@ _يجب_ أن يُرجع JSX الخاص بمكون React مكون HTML واحد�
 هنا لدينا علامتان من هذا القبيل، `<Greeter />` (والتي تحتوي فعليًا على كود HTML الذي يتحدث إلى العقد) و[`<hr />` لخط أفقي](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-إذا نقر المستخدم على هذا الزر، فاستدعِ دالة `disconnect`.
+إذا نقر المستخدم على هذا الزر، فاستدعِ الدالة `disconnect`. نقوم بتغليفها في دالة سهمية لأن `onClick` سيمرر حدث النقر إلى `disconnect` كمعلمة له بخلاف ذلك.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -295,12 +299,11 @@ _يجب_ أن يُرجع JSX الخاص بمكون React مكون HTML واحد�
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-توفير معلومات إضافية. يخبر بناء جملة التعبير `<variable>?.<field>` JavaScript أنه إذا تم تعريف المتغير، فقم بالتقييم إلى ذلك الحقل. إذا لم يتم تعريف المتغير، فإن هذا التعبير يتم تقييمه إلى `undefined`.
+قدم معلومات إضافية. تخبر صيغة التعبير `<variable>?.<field>` JavaScript أنه إذا تم تعريف المتغير، فقم بالتقييم إلى ذلك الحقل. إذا لم يتم تعريف المتغير، فإن هذا التعبير يُقيّم إلى `undefined`.
 
 التعبير `error.message`، عندما لا يكون هناك خطأ، سيثير استثناءً. يتيح لنا استخدام `error?.message` تجنب هذه المشكلة.
 
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -325,10 +328,10 @@ import {  useChainId,
 نستخدم دوال المكتبة هذه. مرة أخرى، يتم شرحها أدناه حيث يتم استخدامها.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-تزودنا [مكتبة `abitype`](https://abitype.dev/) بتعريفات TypeScript لأنواع بيانات إيثيريوم المختلفة، مثل [`AddressType`](https://abitype.dev/config#addresstype).
+تزودنا [مكتبة Viem](https://viem.sh/) بتعريفات TypeScript لأنواع بيانات إيثيريوم المختلفة، مثل [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -338,18 +341,18 @@ let greeterABI = [
 ] as const   // greeterABI
 ```
 
-واجهة التطبيق الثنائية (ABI) لعقد `Greeter`.
-إذا كنت تقوم بتطوير العقود وواجهة المستخدم في نفس الوقت، فعادة ما تضعها في نفس المستودع وتستخدم ABI الذي تم إنشاؤه بواسطة مترجم Solidity كملف في تطبيقك. ومع ذلك، هذا ليس ضروريًا هنا لأن العقد قد تم تطويره بالفعل ولن يتغير.
+ABI لعقد `Greeter`.
+إذا كنت تقوم بتطوير العقود وواجهة المستخدم في نفس الوقت، فعادةً ما تضعها في نفس المستودع وتستخدم ABI الذي تم إنشاؤه بواسطة مترجم Solidity كملف في تطبيقك. ومع ذلك، هذا ليس ضروريًا هنا لأن العقد قد تم تطويره بالفعل ولن يتغير.
 
-نستخدم [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) لإخبار TypeScript أن هذا ثابت _حقيقي_. عادةً، عندما تحدد في JavaScript `const x = {"a": 1}`، يمكنك تغيير القيمة في `x`، لكنك لا تستطيع التعيين إليها.
+نستخدم [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) لإخبار TypeScript أن هذا ثابت _حقيقي_. عادةً، عندما تحدد في JavaScript `const x = {"a": 1}`، يمكنك تغيير القيمة في `x`، لكن لا يمكنك التعيين إليها.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-لغة TypeScript مكتوبة بقوة. نستخدم هذا التعريف لتحديد العنوان الذي يتم فيه نشر عقد `Greeter` عبر سلاسل مختلفة. المفتاح هو رقم (معرف السلسلة chainId)، والقيمة هي `AddressType` (عنوان).
+TypeScript مكتوب بقوة (strongly typed). نستخدم هذا التعريف لتحديد العنوان الذي يتم فيه نشر عقد `Greeter` عبر سلاسل مختلفة. المفتاح هو رقم (معرف السلسلة)، والقيمة هي `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,16 +414,16 @@ const Greeter = () => {
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-معلومات حول السلسلة والحساب الذي نستخدمه، مقدمة من [Wagmi](https://wagmi.sh/). نظرًا لأن هذا خطاف (`use...`)، يتم إعادة عرض المكون كلما تغيرت هذه المعلومات.
+معلومات حول السلسلة والحساب الذي نستخدمه، مقدمة من [Wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) و[`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). نظرًا لأن هذا خطاف (`use...`)، يتم إعادة عرض المكون كلما تغيرت هذه المعلومات.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-عنوان عقد Greeter، والذي يكون `undefined` إذا لم يكن لدينا معلومات السلسلة، أو كنا على سلسلة بدون ذلك العقد.
+عنوان عقد Greeter، والذي يكون `undefined` إذا كنا على سلسلة بدون ذلك العقد.
 
 ```tsx
   const readResults = useReadContract({
@@ -438,7 +441,7 @@ const Greeter = () => {
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-يتيح لنا [خطاف `useState`](https://www.w3schools.com/react/react_usestate.asp) الخاص بـ React تحديد متغير حالة، تستمر قيمته من عرض واحد للمكون إلى آخر. القيمة الأولية هي المعلمة، وفي هذه الحالة السلسلة الفارغة.
+يتيح لنا [خطاف `useState`](https://www.w3schools.com/react/react_usestate.asp) الخاص بـ React تحديد متغير حالة، والذي تستمر قيمته من عرض للمكون إلى آخر. القيمة الأولية هي المعلمة، وفي هذه الحالة السلسلة الفارغة.
 
 يُرجع خطاف `useState` قائمة بقيمتين:
 
@@ -451,14 +454,14 @@ const Greeter = () => {
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-إذا كان عدة مستخدمين يستخدمون نفس العقد في نفس الوقت، فقد يقومون بالكتابة فوق تحيات بعضهم البعض. سيبدو هذا للمستخدمين كما لو أن التطبيق معطل. إذا أظهر التطبيق من قام بتعيين التحية آخر مرة، فسيعرف المستخدم أنه شخص آخر وأن التطبيق يعمل بشكل صحيح.
+إذا كان عدة مستخدمين يستخدمون نفس العقد في نفس الوقت، فقد يكتبون فوق تحيات بعضهم البعض. سيبدو هذا للمستخدمين كما لو أن التطبيق معطل. إذا أظهر التطبيق من قام بتعيين التحية آخر مرة، فسيعرف المستخدم أنه كان شخصًا آخر وأن التطبيق يعمل بشكل صحيح.
 
 ```tsx
   const [ status, setStatus ] = useState("")
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-يحب المستخدمون أن يروا أن أفعالهم لها تأثير فوري. ومع ذلك، على سلسلة الكتل، ليس هذا هو الحال. تتيح لنا متغيرات الحالة هذه على الأقل عرض شيء ما للمستخدمين حتى يعرفوا أن الإجراء الخاص بهم قيد التقدم.
+يحب المستخدمون أن يروا أن لأفعالهم تأثيرًا فوريًا. ومع ذلك، على سلسلة الكتل، ليس هذا هو الحال. تتيح لنا متغيرات الحالة هذه على الأقل عرض شيء للمستخدمين حتى يعرفوا أن إجراءهم قيد التقدم.
 
 ```tsx
   useEffect(() => {
@@ -469,7 +472,7 @@ const Greeter = () => {
   }, [readResults.data])
 ```
 
-إذا قام `readResults` أعلاه بتغيير البيانات ولم يتم تعيينها إلى قيمة خاطئة (`undefined`، على سبيل المثال)، فقم بتحديث التحية الحالية إلى تلك المقروءة من سلسلة الكتل. أيضًا، قم بتحديث الحالة.
+إذا قام `readResults` أعلاه بتغيير البيانات ولم يتم تعيينه إلى قيمة خاطئة (`undefined`، على سبيل المثال)، فقم بتحديث التحية الحالية إلى تلك المقروءة من سلسلة الكتل. أيضًا، قم بتحديث الحالة.
 
 ```tsx
   useWatchContractEvent({
@@ -485,19 +488,21 @@ const Greeter = () => {
     enabled: !!greeterAddr,
 ```
 
-يعني `!!<value>` أنه إذا كانت القيمة `false`، أو قيمة يتم تقييمها على أنها خطأ، مثل `undefined` أو `0` أو سلسلة فارغة، فإن التعبير الإجمالي هو `false`. لأي قيمة أخرى، يكون `true`. إنها طريقة لتحويل القيم إلى قيم منطقية (booleans)، لأنه إذا لم يكن هناك `greeterAddr`، فإننا لا نريد الاستماع إلى الأحداث.
+يعني `!!<value>` أنه إذا كانت القيمة `false`، أو قيمة تُقيّم على أنها خاطئة، مثل `undefined`، أو `0`، أو سلسلة فارغة، فإن التعبير بشكل عام هو `false`. لأي قيمة أخرى، يكون `true`. إنها طريقة لتحويل القيم إلى قيم منطقية (booleans)، لأنه إذا لم يكن هناك `greeterAddr`، فلا نريد الاستماع إلى الأحداث.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
 عندما نرى السجلات (والذي يحدث عندما نرى حدثًا جديدًا)، فهذا يعني أنه تم تعديل التحية. في هذه الحالة، يمكننا تحديث `currentGreeting` و`lastSetterAddress` إلى القيم الجديدة. أيضًا، نريد تحديث عرض الحالة.
+
+نظرًا لأنه تم الإعلان عن ABI كـ `as const`، يعرف Wagmi أنواع حقول الحدث. ويعرف أيضًا أن السجل قد لا يتضمنها، لذا فإن نوعها هو `string | undefined`. يستبدل عامل `??` ([الدمج الخالي (nullish coalescing)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) `undefined` بسلسلة فارغة.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ const Greeter = () => {
 2. تحديث وقت آخر تحديث للحالة (`statusTime`) إلى الآن.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-هذا هو معالج الأحداث للتغييرات في حقل إدخال التحية الجديد. يمكننا تحديد نوع المعلمة `evt`، لكن TypeScript هي لغة اختيارية النوع. نظرًا لأن هذه الدالة يتم استدعاؤها مرة واحدة فقط، في معالج أحداث HTML، فلا أعتقد أن ذلك ضروري.
+هذا هو معالج الأحداث للتغييرات في حقل إدخال التحية الجديد. المعلمة `evt` هي [حدث تغيير](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) من عنصر `<input>`. يمكّن `tsconfig.json` الخاص بالمشروع الوضع الصارم، لذا يتطلب منا TypeScript تحديد النوع.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-الدالة للكتابة إلى عقد. إنها مشابهة لـ [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts)، لكنها تتيح تحديثات حالة أفضل.
+الدالة للكتابة إلى عقد، من [خطاف `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). على عكس `writeContract`، يُرجع `writeContractAsync` وعدًا (promise)، لذا يمكننا استخدام `await` عليه وتحديث الحالة عند إرسال المعاملة. (في Wagmi <span dir="ltr">3</span>، تتوفر نفس الدالة أيضًا كـ `mutateAsync`.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,15 +541,15 @@ const Greeter = () => {
 
 هذه هي عملية إرسال معاملة سلسلة الكتل من منظور العميل:
 
-1. إرسال المعاملة إلى عقدة في سلسلة الكتل باستخدام [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
-2. انتظر استجابة من العقدة.
-3. عند استلام الاستجابة، اطلب من المستخدم توقيع المعاملة من خلال المحفظة. _يجب_ أن تحدث هذه الخطوة بعد استلام استجابة العقدة لأنه يتم عرض تكلفة الغاز للمعاملة للمستخدم قبل توقيعها.
+1. أرسل المعاملة إلى عقدة في سلسلة الكتل باستخدام [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
+2. انتظر ردًا من العقدة.
+3. عند استلام الرد، اطلب من المستخدم توقيع المعاملة من خلال المحفظة. _يجب_ أن تحدث هذه الخطوة بعد استلام رد العقدة لأنه يتم عرض تكلفة الغاز للمعاملة للمستخدم قبل توقيعها.
 4. انتظر موافقة المستخدم.
-5. أرسل المعاملة مرة أخرى، هذه المرة باستخدام [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+5. أرسل المعاملة مرة أخرى، هذه المرة باستخدام [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
 من المرجح أن تستغرق الخطوة 2 قدرًا ملحوظًا من الوقت، قد يتساءل المستخدمون خلاله عما إذا كانت واجهة المستخدم قد تلقت أمرهم ولماذا لم يُطلب منهم توقيع المعاملة بعد. هذا يخلق تجربة مستخدم (UX) سيئة.
 
-أحد الحلول هو إرسال `eth_estimateGas` في كل مرة تتغير فيها معلمة. بعد ذلك، عندما يريد المستخدم فعليًا إرسال المعاملة (في هذه الحالة عن طريق الضغط على **تحديث التحية**)، تكون تكلفة الغاز معروفة، ويمكن للمستخدم رؤية صفحة المحفظة على الفور.
+أحد الحلول هو إرسال `eth_estimateGas` في كل مرة يتغير فيها معلمة. ثم، عندما يريد المستخدم فعليًا إرسال المعاملة (في هذه الحالة عن طريق الضغط على **تحديث التحية**)، تكون تكلفة الغاز معروفة، ويمكن للمستخدم رؤية صفحة المحفظة على الفور.
 
 ```tsx
   return (
@@ -558,7 +563,7 @@ const Greeter = () => {
       {currentGreeting}
 ```
 
-عرض التحية الحالية.
+اعرض التحية الحالية.
 
 ```tsx
       {lastSetterAddress && (
@@ -579,10 +584,10 @@ const Greeter = () => {
       <br />
 ```
 
-هذا هو حقل النص المدخل حيث يمكن للمستخدم تعيين تحية جديدة. في كل مرة يضغط فيها المستخدم على مفتاح، نستدعي `greetingChange`، والذي يستدعي `setNewGreeting`. نظرًا لأن `setNewGreeting` يأتي من `useState`، فإنه يتسبب في إعادة عرض مكون `Greeter`. هذا يعني أن:
+هذا هو حقل النص للإدخال حيث يمكن للمستخدم تعيين تحية جديدة. في كل مرة يضغط فيها المستخدم على مفتاح، نستدعي `greetingChange`، والذي يستدعي `setNewGreeting`. نظرًا لأن `setNewGreeting` يأتي من `useState`، فإنه يتسبب في إعادة عرض مكون `Greeter`. هذا يعني أن:
 
-- نحتاج إلى تحديد `value` للاحتفاظ بقيمة التحية الجديدة، لأنه بخلاف ذلك ستعود إلى الافتراضي، السلسلة الفارغة.
-- يتم تحديث `simulation` أيضًا في كل مرة يتغير فيها `newGreeting`، مما يعني أننا سنحصل على محاكاة بالتحية الصحيحة. قد يكون هذا ذا صلة لأن تكلفة الغاز تعتمد على حجم بيانات الاستدعاء، والتي تعتمد على طول السلسلة.
+- نحتاج إلى تحديد `value` للاحتفاظ بقيمة التحية الجديدة، لأنه بخلاف ذلك سيعود إلى الافتراضي، السلسلة الفارغة.
+- يتم تحديث `simulation` أيضًا في كل مرة يتغير فيها `newGreeting`، مما يعني أننا سنحصل على محاكاة بالتحية الصحيحة. قد يكون هذا ذا صلة لأن تكلفة الغاز تعتمد على حجم بيانات الاستدعاء، والذي يعتمد على طول السلسلة.
 
 ```tsx
       <button disabled={!simulation.data}
@@ -595,10 +600,10 @@ const Greeter = () => {
           updateStatus("Please confirm in wallet...")
 ```
 
-تحديث الحالة. في هذه المرحلة، يحتاج المستخدم إلى التأكيد في المحفظة.
+قم بتحديث الحالة. في هذه المرحلة، يحتاج المستخدم إلى التأكيد في المحفظة.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ const Greeter = () => {
 
 ```
 
-يُرجع `writeContractAsync` فقط بعد إرسال المعاملة فعليًا. يتيح لنا هذا أن نُظهر للمستخدم المدة التي انتظرتها المعاملة ليتم تضمينها في سلسلة الكتل.
+يتم تمكين الزر فقط عندما يكون `simulation.data` موجودًا، لكن TypeScript لا يمكنه معرفة ذلك. تخبر علامة التعجب TypeScript أن `simulation.data` مُعرّف هنا.
+
+لا يُرجع `writeContractAsync` إلا بعد إرسال المعاملة فعليًا. يتيح لنا هذا أن نوضح للمستخدم المدة التي انتظرتها المعاملة ليتم تضمينها في سلسلة الكتل.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -617,20 +624,20 @@ const Greeter = () => {
 }
 ```
 
-عرض الحالة والمدة التي مرت منذ تحديثها.
+اعرض الحالة والمدة التي مرت منذ تحديثها.
 
 ```
 export {Greeter}
 ```
 
-تصدير المكون.
+قم بتصدير المكون.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-أخيرًا، توجد تعريفات مختلفة تتعلق بـ Wagmi في `src/wagmi.ts`. لن أشرح كل شيء هنا، لأن معظمه عبارة عن نموذج أساسي من غير المحتمل أن تحتاج إلى تغييره.
+أخيرًا، توجد تعريفات مختلفة تتعلق بـ Wagmi في `src/wagmi.ts`. لن أشرح كل شيء هنا، لأن معظمه عبارة عن كود نموذجي (boilerplate) من غير المحتمل أن تحتاج إلى تغييره.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -663,17 +670,17 @@ export const config = createConfig({
 
 ## إضافة سلسلة كتل أخرى {#add-blockchain}
 
-في هذه الأيام، هناك الكثير من [حلول التوسع من الطبقة الثانية (<span dir="ltr">L2</span>)](https://ethereum.org/layer-2/)، وقد ترغب في دعم بعضها الذي لا يدعمه Viem بعد. للقيام بذلك، تقوم بتعديل `src/wagmi.ts`. تشرح هذه التعليمات كيفية إضافة [Optimism Sepolia](https://chainlist.org/chain/11155420).
+في هذه الأيام، هناك الكثير من [حلول التوسع L2](https://ethereum.org/layer-2/)، وقد ترغب في دعم بعضها الذي لا يدعمه Viem بعد. للقيام بذلك، تقوم بتعديل `src/wagmi.ts`. تشرح هذه التعليمات كيفية إضافة [Optimism Sepolia](https://chainlist.org/chain/11155420).
 
-1.  تحرير `src/wagmi.ts`
+1.  قم بتحرير `src/wagmi.ts`
 
-    أ. استيراد نوع `defineChain` من Viem.
+    أ. استورد نوع `defineChain` من Viem.
 
           ```ts
           import { defineChain } from 'viem'
           ```
 
-    ب. أضف تعريف الشبكة. لست بحاجة حقًا للقيام بذلك لـ Optimism Sepolia، [فهي موجودة بالفعل في `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts)، ولكن بهذه الطريقة تتعلم كيفية إضافة سلسلة كتل غير موجودة في `viem`.
+    ب. أضف تعريف الشبكة. لا تحتاج حقًا إلى القيام بذلك لـ Optimism Sepolia، [فهو موجود بالفعل في `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts)، ولكن بهذه الطريقة تتعلم كيفية إضافة سلسلة كتل غير موجودة في `viem`.
 
           ```ts
           const optimismSepolia = defineChain({
@@ -734,7 +741,7 @@ export const config = createConfig({
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 

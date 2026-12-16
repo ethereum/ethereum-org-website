@@ -27,19 +27,19 @@ Algumas camadas 2 populares são:
 
 Certifique-se de que sua carteira esteja conectada à Rede Principal do Ethereum. Se não estiver, o site solicitará automaticamente que você mude de rede.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Interface comum para ponte de tokens](./bridge1.png)
 
 ## 4. Especifique o valor e mova os fundos {#4-specify-the-amount-and-move-the-funds}
 
 Revise o valor que você receberá em troca na rede de camada 2 e as taxas para evitar surpresas desagradáveis.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Interface comum para ponte de tokens](./bridge2.png)
 
 ## 5. Confirme a transação em sua carteira {#5-confirm-the-transaction-in-your-wallet}
 
 Você terá que pagar uma taxa (chamada de [gás](/glossary/#gas)) na forma de ETH para processar a transação.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Interface comum para ponte de tokens](./bridge3.png)
 
 ## 6. Aguarde a movimentação dos seus fundos {#6-wait-for-your-funds-to-be-moved}
 

@@ -15,10 +15,13 @@ import { isModified } from "@/lib/utils/keyboard"
 const ToolCard = memo(function ToolCard({
   tool,
   onOpen,
+  cropsNativeLabel,
 }: {
   tool: ToolCardData
   /** When set, a plain click opens the modal instead of following the link. */
   onOpen?: (key: string) => void
+  /** Translated badge text; the badge renders only when `tool.crops_native` is set */
+  cropsNativeLabel?: string
 }) {
   const key = getToolKey(tool)
   return (
@@ -32,6 +35,8 @@ const ToolCard = memo(function ToolCard({
         descriptionClassName="text-sm [&>p]:text-body-medium"
         descriptionMaxLines={2}
         descriptionExpandable={false}
+        category={tool.crops_native ? cropsNativeLabel : undefined}
+        categoryTagStatus="success"
         thumbnail={tool.thumbnail_url ?? undefined}
         fallbackIcon={
           <AppWindowMac className="size-12 text-body-medium group-hover/appcard:text-primary-hover" />

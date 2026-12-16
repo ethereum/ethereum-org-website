@@ -26,7 +26,6 @@
   "page-layer-2-ready-to-start-description": "Dai un'occhiata a tutte le diverse reti a tua disposizione.",
   "page-layer-2-ready-to-start-button": "Esplora le reti",
   "page-layer-2-go": "Vai",
-  "page-layer-2-walking-alt": "Camminare",
   "page-layer-2-why-do-we-need-multiple-networks-1": "Perché abbiamo bisogno di più reti su Ethereum?",
   "page-layer-2-why-do-we-need-multiple-networks-2": "Perché ci sono tutte queste reti e non solo una rete Ethereum?",
   "page-layer-2-faq-title": "Domande frequenti",
@@ -48,14 +47,11 @@
   "page-layer-2-arbitrum-description": "Arbitrum One è un rollup ottimistico di uso generale costruito da Offchain Labs e governato dalla Arbitrum DAO.",
   "page-layer-2-base-description": "Base è un rollup ottimistico costruito con l'OP Stack. Offre un modo a basso costo e adatto ai costruttori per chiunque, ovunque, di costruire onchain.",
   "page-layer-2-optimism-description": "OP Mainnet è un rollup ottimistico equivalente all'EVM. Mira a essere veloce, semplice e sicuro.",
-  "page-layer-2-blast-description": "Blast è un rollup ottimistico compatibile con l'EVM che supporta il rendimento nativo.",
   "page-layer-2-zksync2-description": "ZKsync Era è un rollup ZK di uso generale con piena compatibilità EVM.",
   "page-layer-2-linea-description": "Linea è un rollup ZK basato sulla zkEVM di Consensys, progettato per scalare la rete Ethereum.",
   "page-layer-2-scroll-description": "Scroll è un rollup ZK che estende le capacità di Ethereum attraverso la tecnologia a conoscenza zero (ZK) e la compatibilità EVM.",
   "page-layer-2-starknet-description": "Starknet è un rollup ZK di uso generale basato su STARK e sulla Cairo VM.",
-  "page-layer-2-mode-description": "Mode è un rollup ottimistico basato su OP Stack che costruisce l'economia AIFi.",
-  "page-layer-2-taiko-description": "Taiko è un rollup zkEVM decentralizzato ed equivalente a Ethereum che consente una comunicazione cross-chain senza interruzioni.",
-  "page-layer-2-unichain-description": "Unichain è un layer 2 (l2) di Ethereum nativo per la DeFi, costruito per essere la casa della liquidità tra le catene",
+  "page-layer-2-unichain-description": "Unichain è un layer 2 (L2) di Ethereum nativo per la DeFi, costruito per essere la casa della liquidità tra le catene",
   "page-layer-2-ink-description": "Ink è una blockchain layer 2 di Ethereum basata su OP Stack progettata per essere la casa della DeFi per la Superchain; un potente livello di base per la distribuzione di protocolli DeFi innovativi.",
   "page-layer-2-zircuit-description": "Zircuit è un rollup ZK compatibile con l'EVM dotato di sicurezza a livello di sequencer basata sull'intelligenza artificiale per rilevare e prevenire transazioni dannose."
 }

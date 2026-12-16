@@ -80,5 +80,5 @@ lang: ar
 - [لجان توفر البيانات.](https://medium.com/starkware/data-availability-e5564c416424)
 - [لجان توفر البيانات القائمة على إثبات الحصة.](https://blog.matter-labs.io/zkporter-a-breakthrough-in-l2-scaling-ed5e48842fbf)
 - [حلول لمشكلة قابلية استرجاع البيانات](https://notes.ethereum.org/@vbuterin/data_sharding_roadmap#Who-would-store-historical-data-under-sharding)
-- [توفر البيانات أو: كيف تعلمت التجميعات التوقف عن القلق وحب إيثيريوم](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [توفر البيانات أو: كيف تعلمت التجميعات التوقف عن القلق وحب إيثيريوم](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [<span dir="ltr">EIP-7623</span>: زيادة تكلفة بيانات الاستدعاء](https://web.archive.org/web/20250515194659/https://research.2077.xyz/eip-7623-increase-calldata-cost)

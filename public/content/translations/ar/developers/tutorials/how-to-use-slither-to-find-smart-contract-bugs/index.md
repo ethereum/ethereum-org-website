@@ -12,7 +12,7 @@ skill: advanced
 breadcrumb: "⁦سليذر⁩"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## كيفية استخدام سليذر {#how-to-use-slither}
@@ -26,49 +26,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## التثبيت {#installation}
 
-يتطلب سليذر إصدار <span dir="ltr">Python >= 3.6</span>. يمكن تثبيته من خلال <span dir="ltr">pip</span> أو باستخدام Docker.
+يتطلب Slither إصدار <span dir="ltr">Python 3.10</span> أو أحدث. يمكن تثبيته باستخدام [uv](https://github.com/astral-sh/uv)، أو باستخدام pip داخل بيئة افتراضية، أو باستخدام Docker.
 
-تثبيت سليذر من خلال <span dir="ltr">pip</span>:
+تثبيت Slither من خلال uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-تثبيت سليذر من خلال Docker:
+تثبيت Slither من خلال pip، داخل بيئة افتراضية:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_يقوم الأمر الأخير بتشغيل <span dir="ltr">eth-security-toolbox</span> في Docker لديه حق الوصول إلى دليلك الحالي. يمكنك تغيير الملفات من مضيفك، وتشغيل الأدوات على الملفات من Docker_
+ما لم يكن مشروعك يستخدم [إطار عمل تجميع مدعوم](https://github.com/crytic/crytic-compile) مثل Foundry أو Hardhat، فإن Slither يحتاج إلى مترجم Solidity (`solc`). يتيح لك [solc-select](https://github.com/crytic/solc-select) تثبيت إصدارات المترجم والتبديل بينها. يتضمنه تثبيت pip أعلاه في البيئة الافتراضية؛ أما مع uv، فقم بتثبيته باستخدام `uv tool install solc-select`. اختر الإصدار الذي تستخدمه عقودك، على سبيل المثال:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+تثبيت Slither من خلال Docker:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_يقوم الأمر الأخير بتشغيل [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) في Docker لديه حق الوصول إلى دليلك الحالي. يمكنك تغيير الملفات من مضيفك، وتشغيل الأدوات على الملفات من Docker_
 
 داخل Docker، قم بتشغيل:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+تأتي الصورة مع عدة إصدارات `solc` مثبتة مسبقًا. استخدم `solc-select versions` لسردها، و`solc-select install` و`solc-select use` كما هو موضح أعلاه لتغيير الإصدارات.
 
 ### تشغيل برنامج نصي {#running-a-script}
 
 لتشغيل برنامج نصي بلغة Python باستخدام <span dir="ltr">Python 3</span>:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### سطر الأوامر {#command-line}
 
-**سطر الأوامر مقابل البرامج النصية المعرفة من قبل المستخدم.** يأتي سليذر مع مجموعة من أجهزة الكشف المحددة مسبقًا التي تعثر على العديد من الأخطاء الشائعة. سيؤدي استدعاء سليذر من سطر الأوامر إلى تشغيل جميع أجهزة الكشف، ولا حاجة إلى معرفة تفصيلية بالتحليل الثابت:
+**سطر الأوامر مقابل البرامج النصية المعرفة من قبل المستخدم.** يأتي Slither مع مجموعة من الكواشف المحددة مسبقًا التي تعثر على العديد من الأخطاء الشائعة. سيؤدي استدعاء Slither من سطر الأوامر إلى تشغيل جميع الكواشف، دون الحاجة إلى معرفة تفصيلية بالتحليل الثابت:
 
-```bash
+```sh
 slither project_paths
 ```
 
-بالإضافة إلى أجهزة الكشف، يتمتع سليذر بقدرات مراجعة التعليمات البرمجية من خلال [الطابعات (printers)](https://github.com/crytic/slither#printers) و[الأدوات](https://github.com/crytic/slither#tools) الخاصة به.
-
-استخدم [crytic.io](https://github.com/crytic) للوصول إلى أجهزة الكشف الخاصة والتكامل مع GitHub.
+بالإضافة إلى الكواشف، يتمتع Slither بقدرات مراجعة التعليمات البرمجية من خلال [طابعاته](https://github.com/crytic/slither#printers) و[أدواته](https://github.com/crytic/slither#tools).
 
 ## التحليل الثابت {#static-analysis}
 
@@ -86,11 +100,11 @@ slither project_paths
 
 على عكس التحليل الديناميكي، الذي يحلل مسار تنفيذ واحد، يحلل التحليل الثابت جميع المسارات في وقت واحد. للقيام بذلك، فإنه يعتمد على تمثيل مختلف للتعليمات البرمجية. أكثر تمثيلين شيوعًا هما شجرة بناء الجملة المجردة (AST) ورسم تدفق التحكم (CFG).
 
-### شجرة بناء الجملة المجردة (AST) {#abstract-syntax-trees-ast}
+### أشجار بناء الجملة المجردة (AST) {#abstract-syntax-trees-ast}
 
-يتم استخدام AST في كل مرة يقوم فيها المترجم بتحليل التعليمات البرمجية. ربما يكون الهيكل الأساسي الذي يمكن إجراء التحليل الثابت عليه.
+تُستخدم AST في كل مرة يقوم فيها المترجم بتحليل التعليمات البرمجية. ربما تكون البنية الأساسية التي يمكن إجراء التحليل الثابت عليها.
 
-باختصار، AST عبارة عن شجرة منظمة حيث تحتوي كل ورقة عادةً على متغير أو ثابت، وتكون العقد الداخلية عبارة عن معاملات أو عمليات تدفق التحكم. ضع في اعتبارك التعليمات البرمجية التالية:
+باختصار، AST هي شجرة منظمة حيث تحتوي كل ورقة عادةً على متغير أو ثابت، وتكون العقد الداخلية عبارة عن معاملات أو عمليات تدفق التحكم. ضع في اعتبارك التعليمات البرمجية التالية:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -101,13 +115,13 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-يظهر AST المقابل في:
+تظهر AST المقابلة في:
 
 ![AST](./ast.png)
 
-يستخدم سليذر AST المُصدَّر بواسطة <span dir="ltr">solc</span>.
+يستخدم Slither شجرة AST المُصدرة بواسطة solc.
 
-على الرغم من سهولة بنائه، إلا أن AST عبارة عن هيكل متداخل. في بعض الأحيان، لا يكون هذا هو الأسهل للتحليل. على سبيل المثال، لتحديد العمليات التي يستخدمها التعبير `a + b <= a`، يجب عليك أولاً تحليل `<=` ثم `+`. النهج الشائع هو استخدام ما يسمى بنمط الزائر (visitor pattern)، والذي يتنقل عبر الشجرة بشكل متكرر. يحتوي سليذر على زائر عام في [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+على الرغم من سهولة بنائها، إلا أن AST عبارة عن بنية متداخلة. في بعض الأحيان، لا يكون هذا هو الأسهل في التحليل. على سبيل المثال، لتحديد العمليات التي يستخدمها التعبير `a + b <= a`، يجب عليك أولاً تحليل `<=` ثم `+`. يتمثل النهج الشائع في استخدام ما يسمى بنمط الزائر (visitor pattern)، والذي يتنقل عبر الشجرة بشكل متكرر. يحتوي Slither على زائر عام في [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
 تستخدم التعليمات البرمجية التالية `ExpressionVisitor` لاكتشاف ما إذا كان التعبير يحتوي على عملية جمع:
 
@@ -117,6 +131,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # يجب تعيينه قبل super().__init__()، والذي يزور التعبير
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -124,7 +143,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # التعبير هو التعبير المراد اختباره
+visitor = HasAddition(expression) # expression هو التعبير المراد اختباره
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -178,14 +197,14 @@ variable_a = variable_b + 1;
 إذا كان تحليلك يتنقل عبر CFG ويتبع الحواف، فمن المحتمل أن ترى عقدًا تمت زيارتها بالفعل. على سبيل المثال، إذا تم تقديم حلقة كما هو موضح أدناه:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-سيحتاج تحليلك إلى معرفة متى يتوقف. هناك استراتيجيتان رئيسيتان هنا: (1) التكرار على كل عقدة لعدد محدود من المرات، (2) حساب ما يسمى _النقطة الثابتة (fixpoint)_. تعني النقطة الثابتة أساسًا أن تحليل هذه العقدة لا يوفر أي معلومات مفيدة.
+سيحتاج تحليلك إلى معرفة متى يتوقف. هناك استراتيجيتان رئيسيتان هنا: (1) التكرار على كل عقدة عددًا محدودًا من المرات، (2) حساب ما يسمى _النقطة الثابتة_ (fixpoint). تعني النقطة الثابتة أساسًا أن تحليل هذه العقدة لا يوفر أي معلومات مفيدة.
 
-يمكن العثور على مثال لاستخدام النقطة الثابتة في أجهزة كشف إعادة الدخول: يستكشف سليذر العقد، ويبحث عن الاستدعاءات الخارجية، والكتابة والقراءة في التخزين. بمجرد وصوله إلى نقطة ثابتة ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131))، فإنه يوقف الاستكشاف، ويحلل النتائج لمعرفة ما إذا كانت إعادة الدخول موجودة، من خلال أنماط إعادة الدخول المختلفة ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)، [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)، [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+يمكن العثور على مثال لاستخدام النقطة الثابتة في كواشف إعادة الدخول: يستكشف Slither العقد، ويبحث عن الاستدعاءات الخارجية، والكتابة والقراءة في التخزين. بمجرد وصوله إلى نقطة ثابتة ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319))، فإنه يوقف الاستكشاف، ويحلل النتائج لمعرفة ما إذا كانت إعادة الدخول موجودة، من خلال أنماط إعادة الدخول المختلفة ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)، [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)، [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
 تتطلب كتابة التحليلات باستخدام حساب النقطة الثابتة الفعال فهمًا جيدًا لكيفية نشر التحليل لمعلوماته.
 
@@ -212,8 +231,8 @@ slither = Slither('/path/to/project')
 يحتوي كائن `Slither` على:
 
 - `contracts (list(Contract)`: قائمة العقود
-- `contracts_derived (list(Contract)`: قائمة العقود التي لم يتم توريثها بواسطة عقد آخر (مجموعة فرعية من العقود)
-- `get_contract_from_name (str)`: إرجاع عقد من اسمه
+- `contracts_derived (list(Contract)`: قائمة العقود التي لا يرثها عقد آخر (مجموعة فرعية من العقود)
+- `get_contract_from_name (str)`: إرجاع قائمة بالعقود التي تحمل هذا الاسم (استخدم `[0]` للعقد الأول)
 
 يحتوي كائن `Contract` على:
 
@@ -224,7 +243,7 @@ slither = Slither('/path/to/project')
 - `inheritance (list(Contract))`: قائمة العقود الموروثة
 - `get_function_from_signature (str)`: إرجاع دالة من توقيعها
 - `get_modifier_from_signature (str)`: إرجاع مُعدِّل (Modifier) من توقيعه
-- `get_state_variable_from_name (str)`: إرجاع متغير حالة (StateVariable) من اسمه
+- `get_state_variable_from_name (str)`: إرجاع متغير حالة من اسمه
 
 يحتوي كائن `Function` أو `Modifier` على:
 
@@ -234,5 +253,5 @@ slither = Slither('/path/to/project')
 - `entry_point (Node)`: نقطة الدخول إلى CFG
 - `variables_read (list(Variable))`: قائمة المتغيرات المقروءة
 - `variables_written (list(Variable))`: قائمة المتغيرات المكتوبة
-- `state_variables_read (list(StateVariable))`: قائمة متغيرات الحالة المقروءة (مجموعة فرعية من المتغيرات المقروءة)
-- `state_variables_written (list(StateVariable))`: قائمة متغيرات الحالة المكتوبة (مجموعة فرعية من المتغيرات المكتوبة)
+- `state_variables_read (list(StateVariable))`: قائمة متغيرات الحالة المقروءة (مجموعة فرعية من `variables_read`)
+- `state_variables_written (list(StateVariable))`: قائمة متغيرات الحالة المكتوبة (مجموعة فرعية من `variables_written`)

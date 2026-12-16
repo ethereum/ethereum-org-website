@@ -2,22 +2,7 @@
   "page-upgrades-merge-infographic-el": "Hali ya Ethereum: miamala, programu, mikataba, salio",
   "page-upgrades-merge-infographic-alt-text": "Kielelezo kinachoonyesha jinsi Mnyororo wa Beacon unavyoungana kwenye tabaka la utekelezaji la Ethereum wakati wa mpito kutoka Uthibitisho wa Kazi (PoW) kwenda Uthibitisho wa Dau (PoS).",
   "page-upgrades-beacon-date": "Imetolewa!",
-  "page-upgrades-merge-date": "Septemba 2022",
-  "page-upgrades-shards-date": "~2023",
-  "page-upgrades-pbs": "Sio hivi karibuni - tarajia 2024/25",
-  "page-upgrades-post-merge-banner-tutorial-ood": "Mafunzo haya yamepitwa na wakati baada ya Unganisho na huenda yasifanye kazi. Tafadhali wasilisha PR ikiwa ungependa kuchangia.",
   "page-upgrades-upgrades-guide": "Mwongozo wa maboresho ya Ethereum",
   "page-upgrades-upgrades-docking": "Unganisho",
-  "page-upgrades-shard-title": "Sharding",
-  "page-upgrades-upgrades-beacon-chain": "Mnyororo wa Beacon",
-  "consensus-beaconscan-title": "beaconscan",
-  "consensus-beaconscan-in-title": "beaconcha.in",
-  "consensus-beaconcha-in-desc": "Kichunguzi cha Mnyororo wa Beacon cha chanzo wazi",
-  "consensus-beaconscan-desc": "Kichunguzi cha Mnyororo wa Beacon - Etherscan kwa ajili ya tabaka la mwafaka",
-  "consensus-become-staker": "Kuwa mweka dhamana",
-  "consensus-become-staker-desc": "Uwekaji dhamana upo hewani! Ikiwa unataka kuweka dhamana ETH yako ili kusaidia kulinda mtandao, hakikisha unafahamu hatari zake.",
-  "consensus-explore": "Chunguza data",
-  "consensus-run-beacon-chain": "Endesha mteja wa mwafaka",
-  "consensus-run-beacon-chain-desc": "Ethereum inahitaji wateja wengi wanaofanya kazi iwezekanavyo. Saidia na bidhaa hii ya umma ya Ethereum!",
-  "read-more": "Soma zaidi"
+  "page-upgrades-upgrades-beacon-chain": "Mnyororo wa Beacon"
 }

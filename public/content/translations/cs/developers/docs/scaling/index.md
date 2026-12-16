@@ -9,7 +9,7 @@ sidebarDepth: 3
 
 S tím, jak roste počet lidí používajících [Ethereum](/), dosáhl blockchain určitých kapacitních omezení. To vedlo ke zvýšení nákladů na používání sítě a vytvořilo potřebu „řešení škálování“. Zkoumá se, testuje a implementuje několik řešení, která k dosažení podobných cílů přistupují různými způsoby.
 
-Hlavním cílem škálovatelnosti je zvýšit rychlost transakcí (rychlejší finalita) a propustnost transakcí (vyšší počet transakcí za sekundu) bez obětování decentralizace nebo bezpečnosti. Na blockchainu Etherea na vrstvě 1 (l1) vede vysoká poptávka k pomalejším transakcím a neúnosným [cenám gasu](/developers/docs/gas/). Zvýšení kapacity sítě z hlediska rychlosti a propustnosti je zásadní pro smysluplné a masové přijetí Etherea.
+Hlavním cílem škálovatelnosti je zvýšit rychlost transakcí (rychlejší finalita) a propustnost transakcí (vyšší počet transakcí za sekundu) bez obětování decentralizace nebo bezpečnosti. Na blockchainu Etherea na vrstvě 1 (L1) vede vysoká poptávka k pomalejším transakcím a neúnosným [cenám gasu](/developers/docs/gas/). Zvýšení kapacity sítě z hlediska rychlosti a propustnosti je zásadní pro smysluplné a masové přijetí Etherea.
 
 Ačkoli jsou rychlost a propustnost důležité, je nezbytné, aby řešení škálování umožňující tyto cíle zůstala decentralizovaná a bezpečná. Udržení nízké bariéry vstupu pro provozovatele uzlů je kritické pro zabránění posunu směrem k centralizovanému a nezabezpečenému výpočetnímu výkonu.
 
@@ -21,7 +21,7 @@ Měli byste dobře rozumět všem základním tématům. Implementace řešení 
 
 ## Onchain škálování {#onchain-scaling}
 
-Onchain škálování vyžaduje změny v protokolu Etherea ([Mainnet](/glossary/#mainnet) na vrstvě 1). Dlouhou dobu se očekávalo, že Ethereum bude škálovat sharding blockchainu. To mělo zahrnovat rozdělení blockchainu na oddělené části (shardy), které by ověřovaly podmnožiny validátorů. Nicméně jako primární technika škálování převládlo škálování pomocí rollupů na vrstvě 2 (l2). To je podpořeno přidáním nové, levnější formy dat připojených k blokům Etherea, která je speciálně navržena tak, aby rollupy byly pro uživatele levné.
+Onchain škálování vyžaduje změny v protokolu Etherea ([Mainnet](/glossary/#mainnet) na vrstvě 1). Dlouhou dobu se očekávalo, že Ethereum bude škálovat sharding blockchainu. To mělo zahrnovat rozdělení blockchainu na oddělené části (shardy), které by ověřovaly podmnožiny validátorů. Nicméně jako primární technika škálování převládlo škálování pomocí rollupů na vrstvě 2 (L2). To je podpořeno přidáním nové, levnější formy dat připojených k blokům Etherea, která je speciálně navržena tak, aby rollupy byly pro uživatele levné.
 
 ### Sharding {#sharding}
 
@@ -100,14 +100,14 @@ _Vezměte prosím na vědomí, že vysvětlení ve videu používá termín „v
 ## Další čtení {#further-reading}
 
 - [Plán vývoje Etherea zaměřený na rollupy](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698) _Vitalik Buterin_
-- [Aktuální analytika řešení škálování na vrstvě 2 pro Ethereum](https://www.l2beat.com/)
+- [Aktuální analytika řešení škálování na vrstvě 2 pro Ethereum](https://ethbeat.org/)
 - [Hodnocení řešení škálování Etherea na vrstvě 2: Srovnávací rámec](https://medium.com/matter-labs/evaluating-ethereum-l2-scaling-solutions-a-comparison-framework-b6b2f410f955)
 - [Neúplný průvodce rollupy](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
 - [ZK-Rollupy poháněné Ethereem: Světová špička](https://hackmd.io/@canti/rkUT0BD8K)
 - [Optimistické rollupy vs. ZK rollupy](https://limechain.tech/blog/optimistic-rollups-vs-zk-rollups/)
 - [Proč jsou rollupy + datové shardy jediným udržitelným řešením pro vysokou škálovatelnost](https://polynya.medium.com/why-rollups-data-shards-are-the-only-sustainable-solution-for-high-scalability-c9aabd6fbb48)
 - [Jaké druhy vrstvy 3 dávají smysl?](https://vitalik.eth.limo/general/2022/09/17/layer_3.html)
-- [Dostupnost dat aneb: Jak se rollupy naučily přestat se bát a milovat Ethereum](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Dostupnost dat aneb: Jak se rollupy naučily přestat se bát a milovat Ethereum](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [Praktický průvodce rollupy na Ethereu](https://web.archive.org/web/20241108192208/https://research.2077.xyz/the-practical-guide-to-ethereum-rollups)
 
 _Víte o komunitním zdroji, který vám pomohl? Upravte tuto stránku a přidejte ho!_

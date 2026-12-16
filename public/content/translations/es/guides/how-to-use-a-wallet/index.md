@@ -37,7 +37,7 @@ Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberí
 3. Ingresa la dirección de recepción o escanea un código QR con tu cámara para que no tengas que escribir la dirección manualmente.
 4. Haz clic en el botón "Enviar" en tu billetera (o una alternativa con palabras similares).
 
-![Send field for crypto address](./send.png)
+![Campo de envío para dirección cripto](./send.png)
 <br/>
 
 5. Muchos activos, como DAI o USDC, existen en múltiples redes. Al transferir tokens cripto, asegúrate de que el destinatario esté usando la misma red que tú, ya que estos no son intercambiables.
@@ -52,14 +52,14 @@ Tu dirección será la misma en todos los proyectos de Ethereum. No necesitas re
 2. Si la página de inicio del proyecto es solo una descripción estática del mismo, deberías poder hacer clic en un botón "Abrir la aplicación" en el menú, que te llevará a la aplicación web real.
 3. Una vez que estés en la aplicación, haz clic en "Conectar".
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Botón que permite al usuario conectarse al sitio web con una billetera](./connect1.png)
 
 4. Selecciona tu billetera de la lista de opciones proporcionada. Si no puedes ver tu billetera, puede estar oculta bajo la opción "WalletConnect".
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Seleccionando de una lista de billeteras para conectarse](./connect2.png)
 
 5. Confirma la solicitud de firma en tu billetera para establecer la conexión. **Firmar este mensaje no debería requerir gastar ningún ETH**.
-6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/#explore).
+6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/).
    <br />
 
 <Alert variant="update">

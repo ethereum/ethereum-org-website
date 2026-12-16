@@ -1,22 +1,29 @@
 "use client"
 
+import { Info } from "lucide-react"
+
 import type { ChainName } from "@/lib/types"
 
 import CatalogDetailModal from "@/components/CatalogDetailModal"
 import DetailRow from "@/components/CatalogDetailModal/DetailRow"
+import CatalogItemLinkButtons, {
+  type CatalogItemLinkLabels,
+} from "@/components/CatalogItem/LinkButtons"
 import ChainImages, { getRenderableChains } from "@/components/ChainImages"
 import { CheckCircle } from "@/components/icons/CheckCircle"
-import Discord from "@/components/icons/discord.svg"
-import Twitter from "@/components/icons/twitter.svg"
+import { MinusCircle } from "@/components/icons/MinusCircle"
 import { XCircle } from "@/components/icons/XCircle"
-import { ButtonLink } from "@/components/ui/buttons/Button"
-import InlineLink, { LinkWithArrow } from "@/components/ui/Link"
+import Tooltip from "@/components/Tooltip"
+import { LinkWithArrow } from "@/components/ui/Link"
 
+import { cn } from "@/lib/utils/cn"
 import type { CatalogWalletCard } from "@/lib/utils/walletData"
 
 import { getDeviceLabels, type WalletDeviceId } from "@/data/wallets/devices"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 
 import WalletLanguages from "./WalletLanguages"
+import WalletNotice from "./WalletNotice"
 
 const LANGUAGES_SHOWN = 5
 
@@ -25,14 +32,16 @@ export type WalletModalLabels = {
   close: string
   yes: string
   no: string
+  sourceAvailable: string
   networkSupport: string
   device: string
   languages: string
   fees: string
   feesTooltip: string
   fullDetails: string
-  /** Raw message with a `{wallet}` placeholder. */
-  getWallet: string
+  visitWebsite: string
+  learnMore: string
+  links: CatalogItemLinkLabels
   /** CROPS rows, in display order; `key` is matched against `advancedFlags`. */
   crops: { key: string; label: string; tooltip: string }[]
 }
@@ -45,11 +54,14 @@ const WalletDetailModal = ({
   wallet,
   labels,
   deviceLabels: deviceLabelMap,
+  selectedDevices,
   onClose,
 }: {
   wallet: CatalogWalletCard
   labels: WalletModalLabels
   deviceLabels: Record<WalletDeviceId, string>
+  /** The license row follows the device filter. */
+  selectedDevices: string[]
   onClose: () => void
 }) => {
   const deviceLabels = getDeviceLabels(wallet.devices, deviceLabelMap)
@@ -60,7 +72,6 @@ const WalletDetailModal = ({
     <CatalogDetailModal
       title={wallet.name}
       image={wallet.image}
-      description={description}
       closeLabel={labels.close}
       onClose={onClose}
       // Radix aims focus at whatever was focused when the dialog mounted,
@@ -75,6 +86,10 @@ const WalletDetailModal = ({
       }}
     >
       <div className="flex flex-col gap-6">
+        {wallet.notice && (
+          <WalletNotice {...wallet.notice} learnMore={labels.learnMore} />
+        )}
+
         {description && <p className="text-body-medium">{description}</p>}
 
         <div className="flex flex-col gap-2">
@@ -82,7 +97,7 @@ const WalletDetailModal = ({
             <DetailRow label={labels.networkSupport}>
               <ChainImages
                 chains={chains}
-                className="flex-wrap justify-end gap-1"
+                className="flex-wrap gap-1 sm:justify-end"
                 nested
               />
             </DetailRow>
@@ -116,84 +131,77 @@ const WalletDetailModal = ({
             </DetailRow>
           )}
 
-          {labels.crops.map((feature) => {
-            const supported = (wallet.advancedFlags as string[]).includes(
-              feature.key
-            )
-            return (
-              <DetailRow
-                key={feature.key}
-                label={feature.label}
-                tooltip={feature.tooltip}
-              >
-                {supported ? (
-                  <span className="inline-flex items-center gap-1.5 font-bold text-success">
-                    <CheckCircle className="my-0 shrink-0" />
-                    {labels.yes}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 font-bold text-error">
-                    <XCircle className="my-0 shrink-0" />
-                    {labels.no}
-                  </span>
-                )}
-              </DetailRow>
-            )
-          })}
+          <ul className="m-0 grid list-none gap-x-6 gap-y-3 rounded-lg bg-background-highlight p-4 text-sm sm:grid-cols-2">
+            {labels.crops.map((feature) => {
+              const grade =
+                feature.key === "open_source"
+                  ? getLicenseGrade(
+                      wallet.license,
+                      wallet.devices,
+                      selectedDevices
+                    )
+                  : undefined
+              const partial = grade === "source-available"
+              const supported =
+                grade === undefined
+                  ? (wallet.advancedFlags as string[]).includes(feature.key)
+                  : grade === "open-source"
+              const Icon = partial
+                ? MinusCircle
+                : supported
+                  ? CheckCircle
+                  : XCircle
+              return (
+                <li key={feature.key} className="mb-0 flex items-start gap-2.5">
+                  <Icon className="my-0.5 shrink-0" aria-hidden />
+                  <div>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5",
+                        supported || partial ? "text-body" : "text-body-medium"
+                      )}
+                    >
+                      {feature.label}
+                      {!partial && (
+                        <span className="sr-only">
+                          {supported ? labels.yes : labels.no}
+                        </span>
+                      )}
+                      <Tooltip
+                        nested
+                        content={<p className="text-body">{feature.tooltip}</p>}
+                      >
+                        <Info className="size-4 shrink-0 text-body-medium" />
+                      </Tooltip>
+                    </span>
+                    {partial && (
+                      <p className="text-sm text-body-medium">
+                        {labels.sourceAvailable}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
 
           <LinkWithArrow
             href={`/wallets/find-wallet/${wallet.slug}/`}
-            className="mt-1 self-end text-sm"
+            className="mt-1 text-sm sm:self-end"
           >
             {labels.fullDetails}
           </LinkWithArrow>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <ButtonLink
-            href={wallet.url}
-            variant="solid"
-            className="w-fit"
-            customEventOptions={{
-              eventCategory: "WalletExternalLinkList",
-              eventAction: "Tap main button",
-              eventName: wallet.name,
-            }}
-          >
-            {labels.getWallet.replace("{wallet}", wallet.name)}
-          </ButtonLink>
-
-          <div className="flex flex-row items-center gap-2">
-            {wallet.discord && (
-              <InlineLink
-                href={wallet.discord}
-                hideArrow
-                className="flex size-10 items-center justify-center rounded-lg border transition-colors hover:bg-background-highlight"
-                customEventOptions={{
-                  eventCategory: "WalletExternalLinkList",
-                  eventAction: "Go to wallet",
-                  eventName: `Discord: ${wallet.name}`,
-                }}
-              >
-                <Discord className="size-5 text-[#5865F2]" />
-              </InlineLink>
-            )}
-            {wallet.twitter && (
-              <InlineLink
-                href={wallet.twitter}
-                hideArrow
-                className="flex size-10 items-center justify-center rounded-lg border transition-colors hover:bg-background-highlight"
-                customEventOptions={{
-                  eventCategory: "WalletExternalLinkList",
-                  eventAction: "Go to wallet",
-                  eventName: `Twitter: ${wallet.name}`,
-                }}
-              >
-                <Twitter className="size-5 text-body" />
-              </InlineLink>
-            )}
-          </div>
-        </div>
+        <CatalogItemLinkButtons
+          item={{
+            kind: "wallet",
+            name: wallet.name,
+            primaryLink: { href: wallet.url, label: labels.visitWebsite },
+            socialLinks: wallet.socialLinks,
+          }}
+          labels={labels.links}
+        />
       </div>
     </CatalogDetailModal>
   )

@@ -37,11 +37,11 @@ Stejně tak digitální podpis neznamená nic bez přidružené zprávy!
 
 Abyste mohli vytvořit digitální podpis pro použití na blockchainech založených na Ethereu, obecně potřebujete tajný soukromý klíč, který nikdo jiný nezná. To je to, co dělá váš podpis vaším (nikdo jiný nemůže vytvořit stejný podpis bez znalosti tajného klíče).
 
-Váš Ethereum účet (tj. váš externě vlastněný účet/EOA) má k sobě přidružený soukromý klíč a to je soukromý klíč, který se obvykle používá, když vás webová stránka nebo decentralizovaná aplikace (dapp) požádá o podpis (např. pro „Přihlášení pomocí Etherea“).
+Váš účet na Ethereu (tj. váš externě vlastněný účet (EOA)) má k sobě přidružený soukromý klíč, a to je soukromý klíč, který se obvykle používá, když vás webová stránka nebo dapp požádá o podpis (např. pro „Přihlášení pomocí Etherea“).
 
-Aplikace může [ověřit podpis](https://www.alchemy.com/docs/how-to-verify-a-message-signature-on-ethereum), který vytvoříte pomocí knihovny třetí strany, jako je Ethers.js, [aniž by znala váš soukromý klíč](https://en.wikipedia.org/wiki/Public-key_cryptography), a mít jistotu, že _vy_ jste byli tím, kdo podpis vytvořil.
+Aplikace může [ověřit podpis](https://viem.sh/docs/actions/public/verifyMessage), který vytvoříte pomocí knihovny jako Viem nebo Ethers.js, [aniž by znala váš soukromý klíč](https://en.wikipedia.org/wiki/Public-key_cryptography), a mít jistotu, že _vy_ jste byli tím, kdo podpis vytvořil.
 
-> Ve skutečnosti, protože digitální podpisy EOA používají kryptografii veřejného klíče, mohou být generovány a ověřovány **offchain**! Takto funguje hlasování v DAO bez poplatků za gas – místo odesílání hlasů onchain lze digitální podpisy vytvářet a ověřovat offchain pomocí kryptografických knihoven.
+> Ve skutečnosti, protože digitální podpisy EOA používají kryptografii s veřejným klíčem, mohou být generovány a ověřovány **offchain**! Takto funguje hlasování DAO bez poplatků za gas – místo odesílání hlasů onchain lze digitální podpisy vytvářet a ověřovat offchain pomocí kryptografických knihoven.
 
 Zatímco účty EOA mají soukromý klíč, účty chytrých kontraktů nemají žádný druh soukromého nebo tajného klíče (takže „Přihlášení pomocí Etherea“ atd. nemůže nativně fungovat s účty chytrých kontraktů).
 
@@ -63,7 +63,7 @@ Pokud `isValidSignature` vrátí platný výsledek, je to v podstatě kontrakt, 
 
 Zde je přesné rozhraní ve specifikaci EIP-1271 (o parametru `_hash` budeme mluvit níže, ale prozatím si ho představte jako zprávu, která se ověřuje):
 
-```jsx
+```solidity
 pragma solidity ^0.5.0;
 
 contract ERC1271 {
@@ -73,10 +73,10 @@ contract ERC1271 {
 
   /**
    * @dev Měl by vrátit, zda je poskytnutý podpis platný pro poskytnutý hash
-   * @param _hash      Hash dat k podepsání
-   * @param _signature Bajtové pole podpisu přidružené k _hash
+   * @param _hash      Hash dat, která mají být podepsána
+   * @param _signature Bajtové pole podpisu spojené s _hash
    *
-   * MUSÍ vrátit magickou hodnotu bytes4 0x1626ba7e, pokud funkce projde.
+   * MUSÍ vrátit magickou hodnotu bytes4 0x1626ba7e, když funkce uspěje.
    * NESMÍ měnit stav (pomocí STATICCALL pro solc < 0.5, modifikátoru view pro solc > 0.5)
    * MUSÍ umožňovat externí volání
    */
@@ -89,30 +89,42 @@ contract ERC1271 {
 }
 ```
 
+Tento úryvek specifikace cílí na Solidity 0.5 a nelze jej zkompilovat pomocí Solidity 0.8, které vyžaduje, aby byl takový kontrakt označen jako `abstract` a jeho funkce jako `virtual`. S aktuálním kompilátorem jej místo toho deklarujte jako rozhraní:
+
+```solidity
+pragma solidity ^0.8.0;
+
+interface IERC1271 {
+    function isValidSignature(bytes32 hash, bytes memory signature) external view returns (bytes4 magicValue);
+}
+```
+
+OpenZeppelin Contracts dodává toto rozhraní jako [`IERC1271`](https://docs.openzeppelin.com/contracts/5.x/api/interfaces#IERC1271) a jeho knihovna [`SignatureChecker`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#SignatureChecker) ověřuje podpis buď z EOA, nebo z kontraktu EIP-1271.
+
 ## Příklad implementace EIP-1271: Safe {#example-eip-1271-implementation-safe}
 
-Kontrakty mohou implementovat `isValidSignature` mnoha způsoby – specifikace o přesné implementaci příliš nemluví.
+Kontrakty mohou implementovat `isValidSignature` mnoha způsoby – specifikace toho o přesné implementaci příliš neříká.
 
 Jedním z významných kontraktů, který implementuje EIP-1271, je Safe (dříve Gnosis Safe).
 
-V kódu Safe [je implementována](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol) funkce `isValidSignature` tak, že podpisy lze vytvářet a ověřovat [dvěma způsoby](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
+V kódu Safe (zde odkazovaném ve [verzi v1.5.0](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)) je `isValidSignature` [implementována](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol) tak, že podpisy lze vytvářet a ověřovat [dvěma způsoby](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support):
 
 1. Onchain zprávy
-   1. Vytvoření: vlastník Safe vytvoří novou Safe transakci k „podepsání“ zprávy, přičemž zprávu předá jako data do transakce. Jakmile transakci podepíše dostatek vlastníků k dosažení prahu multisig, transakce je odeslána do sítě a spuštěna. V transakci je volána funkce Safe (`signMessage(bytes calldata _data)`), která přidá zprávu do seznamu „schválených“ zpráv.
-   2. Ověření: zavolejte `isValidSignature` na kontraktu Safe a předejte zprávu k ověření jako parametr zprávy a [prázdnou hodnotu pro parametr podpisu](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol#L32) (tj. `0x`). Safe uvidí, že parametr podpisu je prázdný, a místo kryptografického ověřování podpisu bude vědět, že má jednoduše zkontrolovat, zda je zpráva na seznamu „schválených“ zpráv.
+   1. Vytvoření: vlastník Safe vytvoří novou transakci Safe k „podepsání“ zprávy, přičemž zprávu předá jako data do transakce. Jakmile transakci podepíše dostatek vlastníků k dosažení prahové hodnoty multisig, transakce je odeslána a spuštěna. V transakci je volána funkce Safe ([`signMessage(bytes calldata _data)`](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/libraries/SignMessageLib.sol)), která přidá zprávu do seznamu „schválených“ zpráv.
+   2. Ověření: zavolejte `isValidSignature` na kontraktu Safe a předejte zprávu k ověření jako parametr zprávy a [prázdnou hodnotu pro parametr podpisu](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol#L78-L79) (tj. `0x`). Safe uvidí, že parametr podpisu je prázdný, a místo kryptografického ověřování podpisu bude vědět, že má jednoduše zkontrolovat, zda je zpráva na seznamu „schválených“ zpráv.
 2. Offchain zprávy:
-   1. Vytvoření: vlastník Safe vytvoří zprávu offchain a poté získá další vlastníky Safe, aby zprávu každý individuálně podepsal, dokud nebude dostatek podpisů k překonání prahu pro schválení multisig.
-   2. Ověření: zavolejte `isValidSignature`. V parametru zprávy předejte zprávu, která má být ověřena. V parametru podpisu předejte jednotlivé podpisy každého vlastníka Safe spojené dohromady, jeden za druhým. Safe zkontroluje, zda je dostatek podpisů ke splnění prahu **a** zda je každý podpis platný. Pokud ano, vrátí hodnotu indikující úspěšné ověření podpisu.
+   1. Vytvoření: vlastník Safe vytvoří zprávu offchain a poté získá další vlastníky Safe, aby zprávu podepsali každý zvlášť, dokud nebude dostatek podpisů k překonání prahové hodnoty pro schválení multisig.
+   2. Ověření: zavolejte `isValidSignature`. V parametru zprávy předejte zprávu, která má být ověřena. V parametru podpisu předejte jednotlivé podpisy každého vlastníka Safe spojené dohromady, jeden za druhým. Safe zkontroluje, zda je dostatek podpisů ke splnění prahové hodnoty **a** zda je každý podpis platný. Pokud ano, vrátí hodnotu indikující úspěšné ověření podpisu.
 
 ## Co přesně je parametr `_hash`? Proč nepředat celou zprávu? {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
 
-Možná jste si všimli, že funkce `isValidSignature` v [rozhraní EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) nepřijímá samotnou zprávu, ale místo toho parametr `_hash`. To znamená, že místo předání celé zprávy libovolné délky funkci `isValidSignature` předáme 32bajtový hash zprávy (obecně keccak256).
+Možná jste si všimli, že funkce `isValidSignature` v [rozhraní EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) nepřijímá samotnou zprávu, ale místo toho parametr `_hash`. To znamená, že místo předání celé zprávy libovolné délky do `isValidSignature` předáme 32bajtový hash zprávy (obecně keccak256).
 
-Každý bajt dat volání – tj. dat parametrů funkce předaných funkci chytrého kontraktu – [stojí 16 gas (4 gas, pokud jde o nulový bajt)](https://eips.ethereum.org/EIPS/eip-2028), takže to může ušetřit spoustu gas, pokud je zpráva dlouhá.
+Každý bajt dat volání – tj. dat parametrů funkce předaných funkci chytrého kontraktu – [stojí 16 gas (4 gas, pokud jde o nulový bajt)](https://eips.ethereum.org/EIPS/eip-2028) (a od upgradu Pectra platí transakce náročné na data [vyšší minimální cenu](https://eips.ethereum.org/EIPS/eip-7623)), takže to může ušetřit spoustu gas, pokud je zpráva dlouhá.
 
 ### Předchozí specifikace EIP-1271 {#previous-eip-1271-specifications}
 
-V praxi existují specifikace EIP-1271, které mají funkci `isValidSignature` s prvním parametrem typu `bytes` (libovolná délka, místo pevné délky `bytes32`) a názvem parametru `message`. Jedná se o [starší verzi](https://github.com/safe-global/safe-contracts/issues/391#issuecomment-1075427206) standardu EIP-1271.
+V praxi existují specifikace EIP-1271, které mají funkci `isValidSignature` s prvním parametrem typu `bytes` (libovolná délka, místo pevné délky `bytes32`) a názvem parametru `message`. Jedná se o [starší verzi](https://github.com/safe-fndn/safe-smart-account/issues/391#issuecomment-1075427206) standardu EIP-1271.
 
 ## Jak by měl být EIP-1271 implementován v mých vlastních kontraktech? {#how-should-eip-1271-be-implemented-in-my-own-contracts}
 

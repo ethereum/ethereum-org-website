@@ -1,7 +1,7 @@
 ---
 title: Cosa sono le prove a conoscenza zero?
 metaTitle: Prove a conoscenza zero
-description: Un'introduzione non tecnica alle prove a conoscenza zero per principianti.
+description: Cosa sono le prove a conoscenza zero? Un'introduzione per principianti su come le prove ZK verificano un'affermazione senza rivelare i dati e su come Ethereum le utilizza.
 lang: it
 ---
 
@@ -38,6 +38,14 @@ Esistono specifiche "privacy coin" progettate per transazioni completamente anon
 Integrando la tecnologia a conoscenza zero nel protocollo, le reti [blockchain](/glossary/#blockchain) incentrate sulla privacy consentono ai [nodi](/glossary/#node) di convalidare le transazioni senza dover accedere ai dati della transazione. L'[EIP-7503](https://eips.ethereum.org/EIPS/eip-7503) è un esempio di un design proposto che consentirà trasferimenti di valore privati nativi sulla blockchain di [Ethereum](/). Tali proposte sono, tuttavia, difficili da implementare a causa di un mix di problemi di sicurezza, normativi e di esperienza utente (UX).  
 
 **Le prove a conoscenza zero vengono applicate anche per rendere anonime le transazioni sulle blockchain pubbliche**. Un esempio è Tornado Cash, un servizio decentralizzato e non-custodial che consente agli utenti di condurre transazioni private su Ethereum. Tornado Cash utilizza le prove a conoscenza zero per offuscare i dettagli della transazione e garantire la privacy finanziaria. Sfortunatamente, poiché si tratta di strumenti per la privacy "opt-in" (facoltativi), sono associati ad attività illecite. Per superare questo problema, la privacy dovrà prima o poi diventare l'impostazione predefinita sulle blockchain pubbliche. Scopri di più sulla [privacy su Ethereum](/privacy/).
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dicembre 2026:** le prove di Tornado Cash si basano su BN254, una curva ellittica che la Fondazione Ethereum afferma [debba ora essere considerata insicura](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Si consiglia ai suoi utenti di prelevare i propri fondi con calma nelle prossime settimane. La stessa curva è alla base di molti altri sistemi a conoscenza zero, inclusi Semaphore e MACI, descritti di seguito.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ### Protezione dell'identità {#identity-protection}
 
@@ -140,27 +148,29 @@ Ma nei casi in cui il coordinatore rimane onesto, MACI rappresenta un potente st
 
 ## Come funzionano le prove a conoscenza zero? {#how-do-zero-knowledge-proofs-work}
 
-Una prova a conoscenza zero ti consente di dimostrare la verità di un'affermazione senza condividere i contenuti dell'affermazione o rivelare come hai scoperto la verità. Per rendere ciò possibile, i protocolli a conoscenza zero si basano su algoritmi che prendono alcuni dati come input e restituiscono "vero" o "falso" come output.
+Una prova a conoscenza zero consente di dimostrare la veridicità di un'affermazione senza condividere i contenuti dell'affermazione o rivelare come si è scoperta la verità. Per rendere ciò possibile, i protocolli a conoscenza zero si basano su algoritmi che prendono alcuni dati come input e restituiscono "vero" o "falso" come output.
 
 Un protocollo a conoscenza zero deve soddisfare i seguenti criteri:
 
-1. **Completezza**: se l'input è valido, il protocollo a conoscenza zero restituisce sempre "vero". Quindi, se l'affermazione sottostante è vera e il prover e il verificatore agiscono onestamente, la prova può essere accettata.
+1. **Completezza**: se l'input è valido, il protocollo a conoscenza zero restituisce sempre "vero". Pertanto, se l'affermazione sottostante è vera e il prover e il verificatore agiscono onestamente, la prova può essere accettata.
 
-2. **Correttezza (Soundness)**: se l'input non è valido, è teoricamente impossibile ingannare il protocollo a conoscenza zero per fargli restituire "vero". Quindi, un prover bugiardo non può ingannare un verificatore onesto facendogli credere che un'affermazione non valida sia valida (tranne con un piccolissimo margine di probabilità).
+2. **Solidità**: se l'input non è valido, è teoricamente impossibile ingannare il protocollo a conoscenza zero per fargli restituire "vero". Pertanto, un prover che mente non può ingannare un verificatore onesto facendogli credere che un'affermazione non valida sia valida (tranne che con un piccolissimo margine di probabilità).
 
-3. **Conoscenza zero**: il verificatore non impara nulla su un'affermazione oltre alla sua validità o falsità (ha "conoscenza zero" dell'affermazione). Questo requisito impedisce inoltre al verificatore di derivare l'input originale (i contenuti dell'affermazione) dalla prova.
+3. **Conoscenza zero**: il verificatore non apprende nulla su un'affermazione oltre alla sua validità o falsità (ha "conoscenza zero" dell'affermazione). Questo requisito impedisce inoltre al verificatore di derivare l'input originale (i contenuti dell'affermazione) dalla prova.
 
-Nella forma base, una prova a conoscenza zero è composta da tre elementi: **testimone**, **sfida** e **risposta**.
+Nella sua forma base, una prova a conoscenza zero è composta da tre elementi: **testimone**, **sfida** e **risposta**.
 
-- **Testimone**: con una prova a conoscenza zero, il prover vuole dimostrare la conoscenza di alcune informazioni nascoste. L'informazione segreta è il "testimone" della prova e la presunta conoscenza del testimone da parte del prover stabilisce una serie di domande a cui può rispondere solo una parte a conoscenza delle informazioni. Pertanto, il prover avvia il processo di dimostrazione scegliendo casualmente una domanda, calcolando la risposta e inviandola al verificatore.
+- **Testimone**: con una prova a conoscenza zero, il prover vuole dimostrare la conoscenza di alcune informazioni nascoste. Le informazioni segrete sono il "testimone" della prova e la presunta conoscenza del testimone da parte del prover stabilisce una serie di domande a cui può rispondere solo una parte a conoscenza delle informazioni. Pertanto, il prover avvia il processo di dimostrazione scegliendo casualmente una domanda, calcolando la risposta e inviandola al verificatore.
 
-- **Sfida**: il verificatore sceglie casualmente un'altra domanda dall'insieme e chiede al prover di rispondere.
+- **Sfida**: il verificatore sceglie casualmente un'altra domanda dall'insieme e chiede al prover di rispondervi.
 
-- **Risposta**: il prover accetta la domanda, calcola la risposta e la restituisce al verificatore. La risposta del prover consente al verificatore di controllare se il primo ha davvero accesso al testimone. Per garantire che il prover non stia tirando a indovinare alla cieca e ottenendo le risposte corrette per caso, il verificatore sceglie altre domande da porre. Ripetendo questa interazione molte volte, la possibilità che il prover finga di conoscere il testimone diminuisce in modo significativo finché il verificatore non è soddisfatto.
+- **Risposta**: il prover accetta la domanda, calcola la risposta e la restituisce al verificatore. La risposta del prover consente al verificatore di controllare se il primo ha davvero accesso al testimone. Per assicurarsi che il prover non stia tirando a indovinare ciecamente e ottenendo le risposte corrette per caso, il verificatore sceglie altre domande da porre. Ripetendo questa interazione molte volte, la possibilità che il prover finga la conoscenza del testimone diminuisce significativamente finché il verificatore non è soddisfatto.
 
-Quanto sopra descrive la struttura di una "prova a conoscenza zero interattiva". I primi protocolli a conoscenza zero utilizzavano la dimostrazione interattiva, in cui la verifica della validità di un'affermazione richiedeva una comunicazione avanti e indietro tra prover e verificatori.
+Quanto sopra descrive la struttura di una "prova a conoscenza zero interattiva". I primi protocolli a conoscenza zero utilizzavano la dimostrazione interattiva, in cui la verifica della validità di un'affermazione richiedeva una comunicazione bidirezionale tra prover e verificatori.
 
-Un buon esempio che illustra come funzionano le prove interattive è la famosa [storia della caverna di Ali Babà](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) di Jean-Jacques Quisquater. Nella storia, Peggy (il prover) vuole dimostrare a Victor (il verificatore) di conoscere la frase segreta per aprire una porta magica senza rivelare la frase.
+Un buon esempio che illustra come funzionano le prove interattive è la famosa [storia della caverna di Ali Babà](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) di Jean-Jacques Quisquater. Nella storia, Peggy (il prover) vuole dimostrare a Victor (il verificatore) di conoscere la frase segreta per aprire una porta magica senza rivelare la frase. La caverna è a forma di anello con la porta sul retro. Peggy entra da uno dei due lati mentre Victor aspetta fuori, poi Victor le grida da quale lato dovrebbe tornare. Se conosce la frase, può sempre farlo; se non la conosce, ha solo il 50% di probabilità a ogni round, quindi dopo molti round Victor si convince senza aver mai sentito la frase.
+
+<ZkProofGameDiagram />
 
 ### Prove a conoscenza zero non interattive {#non-interactive-zero-knowledge-proofs}
 

@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Посетить Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Индекс валидатора",
   "comp-withdrawal-credentials-verify": "Проверить в {network}",
-  "page-staking-withdrawals-when": "Запущено!",
   "page-staking-image-alt": "Изображение маскота-носорога для Staking Launchpad.",
   "page-staking-benefits-1-title": "Получайте вознаграждения",
   "page-staking-benefits-1-description": "Вознаграждения выдаются за действия, которые помогают сети достичь <a>консенсуса</a>. Вы будете получать вознаграждения за запуск программного обеспечения, которое правильно группирует транзакции в новые блоки и проверяет работу других валидаторов, поскольку именно это обеспечивает безопасную работу цепи.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Как стейкать свой ETH",
   "page-staking-toc-comparison-of-options": "Сравнение вариантов стейкинга",
   "page-staking-toc-further": "Дополнительная литература",
-  "page-staking-dom-info-title": "Стейкинг в Эфириуме",
   "page-staking-join-community": "Присоединяйтесь к сообществу стейкеров",
   "page-staking-join-community-desc": "EthStaker — это сообщество для всех, кто хочет обсуждать и изучать стейкинг в Эфириуме. Присоединяйтесь к десяткам тысяч участников со всего мира, чтобы получать советы, поддержку и говорить обо всем, что связано со стейкингом.",
   "page-staking-meta-description": "Обзор стейкинга в Эфириуме: риски, вознаграждения, требования и где им заняться.",
   "page-staking-meta-title": "Стейкинг в Эфириуме: как это работает?",
-  "page-staking-withdrawals-important-notices": "Важные уведомления",
-  "page-staking-withdrawals-important-notices-desc": "Вывод средств пока недоступен. Пожалуйста, прочтите <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ по Слиянию Eth2 и периоду после него</a> для получения дополнительной информации.",
   "page-upgrades-merge-btn": "Подробнее о Слиянии",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Подпишитесь на блог EF</a>, чтобы получать уведомления по электронной почте о последних анонсах Протокола.",
   "page-staking-any-amount": "Любая сумма",
   "page-staking-network-testnet": "тестовая сеть {network}"
 }

@@ -1,0 +1,601 @@
+{
+  "version": 2,
+  "sourceFile": "src/intl/en/page-security-online.json",
+  "generatedAt": "2026-12-10T11:37:46.793Z",
+  "rootHash": "137c12f506c8",
+  "tree": {
+    "contentHash": "112babf78ad7",
+    "anchorHash": "7a35f885d111",
+    "children": {
+      "page-security-online-meta-title": {
+        "contentHash": "f74d117dccb1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-meta-description": {
+        "contentHash": "503b456d5ac7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-title": {
+        "contentHash": "f74d117dccb1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-hero-description": {
+        "contentHash": "b531798cef0e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-hero-cta": {
+        "contentHash": "d98fb5c0b118",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-summary-title": {
+        "contentHash": "8e76a94ac832",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-summary-item-1": {
+        "contentHash": "fd0cb8b740e4",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "bfc27e0c0672",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-summary-item-2": {
+        "contentHash": "e77ef2cbe67b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "7437f90ef4f4",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-summary-item-3": {
+        "contentHash": "4723e7b419a5",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b9f970dce620",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-summary-item-4": {
+        "contentHash": "60f726dc7f43",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "26a6c035e59d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-intro-1": {
+        "contentHash": "6bfdb19e26e7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-intro-2": {
+        "contentHash": "70151e540369",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-title": {
+        "contentHash": "2d537aee3eda",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-description-1": {
+        "contentHash": "882b783ff599",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-description-2": {
+        "contentHash": "b5c2b548fd40",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8209ed3efb21",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-passwords-picks": {
+        "contentHash": "7cd04bcffc6b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8724553114ab",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-passwords-main-title": {
+        "contentHash": "e91a72af1817",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-main-description": {
+        "contentHash": "120070e8052e",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "3b411564880f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-passwords-breach-title": {
+        "contentHash": "5ccf3b0b22c6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-breach-description": {
+        "contentHash": "8a82b318de17",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "a46601af91d9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-passwords-personal-title": {
+        "contentHash": "0008db348416",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passwords-personal-description": {
+        "contentHash": "1e84bf409614",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passkeys-title": {
+        "contentHash": "95e68e2c5ab8",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passkeys-description-1": {
+        "contentHash": "cc66924ae615",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-passkeys-description-2": {
+        "contentHash": "8334404b1fbd",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "196d6172b06f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-passkeys-description-3": {
+        "contentHash": "2a057ddd7ef8",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "c151fd93d75d",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-2fa-title": {
+        "contentHash": "44286e054d22",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-description": {
+        "contentHash": "4994cd511640",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-keys-title": {
+        "contentHash": "433fdf145982",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-keys-description": {
+        "contentHash": "2578823c8cb3",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "85e4f15c55d1",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-2fa-apps-title": {
+        "contentHash": "fa9e3c25dbdf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-apps-description": {
+        "contentHash": "e6b4b60d9aff",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "848d45cd3816",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-2fa-sms-title": {
+        "contentHash": "2f5d22fa25e9",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-sms-description": {
+        "contentHash": "995c1048baca",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-backup-title": {
+        "contentHash": "e4ba5db96993",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-2fa-backup-description": {
+        "contentHash": "f43920d08936",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-sim-title": {
+        "contentHash": "69e64d1c8746",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-sim-description": {
+        "contentHash": "7ff390e22935",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-email-title": {
+        "contentHash": "6b5ac223eaf0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-email-description": {
+        "contentHash": "a59cbcb54bd1",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-email-list-1": {
+        "contentHash": "e66cef7851ca",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "25e3eaec7071",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-email-list-2": {
+        "contentHash": "771c7ae8e660",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "5cb774e9854f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-email-list-3": {
+        "contentHash": "631ab226ed67",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "59100b271592",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-email-list-4": {
+        "contentHash": "5ed497a53714",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "5454b3507e6c",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-email-cta": {
+        "contentHash": "1a379795bbfc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-title": {
+        "contentHash": "002b45c60c6e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-update-title": {
+        "contentHash": "b3cbdc6557ec",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-update-description": {
+        "contentHash": "98672aa18014",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-extensions-title": {
+        "contentHash": "285be728deab",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-extensions-description": {
+        "contentHash": "c7453fa49fe2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-downloads-title": {
+        "contentHash": "6c21cadbfb2b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-downloads-description": {
+        "contentHash": "7206461c608d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-strangers-title": {
+        "contentHash": "fb3169554c3f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-strangers-description": {
+        "contentHash": "787165d76a92",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-clipboard-title": {
+        "contentHash": "532f9321384f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-clipboard-description": {
+        "contentHash": "a8216f99afc2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-lock-title": {
+        "contentHash": "73609e5bc885",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-devices-lock-description": {
+        "contentHash": "453e608f5f91",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-social-title": {
+        "contentHash": "1deaa1341db4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-social-description-1": {
+        "contentHash": "38c8013f8fed",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-social-description-2": {
+        "contentHash": "6375e0678e88",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-social-list-1": {
+        "contentHash": "9055b4893a0b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "73b075e0a69b",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-social-list-2": {
+        "contentHash": "046d93e0ea9e",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "3e59b9407825",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-social-list-3": {
+        "contentHash": "ecbac664931f",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "78cd2b32d373",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-social-list-4": {
+        "contentHash": "162ef88cae41",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "17ba43e2341f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-social-alert-title": {
+        "contentHash": "6b64b1647d22",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-social-alert-description": {
+        "contentHash": "622958becedf",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-title": {
+        "contentHash": "fb07264a119c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-step-1": {
+        "contentHash": "1d0bb8a62d0b",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-step-2": {
+        "contentHash": "d7c38439d4d7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-step-3": {
+        "contentHash": "e7175b8ad4ba",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-step-4": {
+        "contentHash": "4de1a8a63241",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-compromised-step-5": {
+        "contentHash": "b5bf95af5808",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8ce3b39b7e55",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-privacy-title": {
+        "contentHash": "06773cc43034",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-privacy-description": {
+        "contentHash": "70f29c314ccd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-privacy-cta": {
+        "contentHash": "955579b60518",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-further-reading-title": {
+        "contentHash": "4082f515b2f4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-reference-ssd": {
+        "contentHash": "fe3d1dfb1643",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e156b2bcc8e9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-reference-security-in-a-box": {
+        "contentHash": "e23431f3c069",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "ea9f8267764f",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-reference-privacy-guides": {
+        "contentHash": "9ddf58f62db9",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "8d7e007b81c0",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-reference-hibp": {
+        "contentHash": "95a3622299ce",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "76e2231422dc",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-reference-security-questions": {
+        "contentHash": "4bc5efc221a3",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e8d0c590c609",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-security-online-pathway-why-title": {
+        "contentHash": "b22857effaa4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-pathway-why-description": {
+        "contentHash": "ef27a4f83fad",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-pathway-ethereum-title": {
+        "contentHash": "c1c7da311275",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-security-online-pathway-ethereum-description": {
+        "contentHash": "f5bef57dd256",
+        "anchorHash": "e3b0c44298fc"
+      }
+    },
+    "childrenOrder": [
+      "page-security-online-meta-title",
+      "page-security-online-meta-description",
+      "page-security-online-title",
+      "page-security-online-hero-description",
+      "page-security-online-hero-cta",
+      "page-security-online-summary-title",
+      "page-security-online-summary-item-1",
+      "page-security-online-summary-item-2",
+      "page-security-online-summary-item-3",
+      "page-security-online-summary-item-4",
+      "page-security-online-intro-1",
+      "page-security-online-intro-2",
+      "page-security-online-passwords-title",
+      "page-security-online-passwords-description-1",
+      "page-security-online-passwords-description-2",
+      "page-security-online-passwords-picks",
+      "page-security-online-passwords-main-title",
+      "page-security-online-passwords-main-description",
+      "page-security-online-passwords-breach-title",
+      "page-security-online-passwords-breach-description",
+      "page-security-online-passwords-personal-title",
+      "page-security-online-passwords-personal-description",
+      "page-security-online-passkeys-title",
+      "page-security-online-passkeys-description-1",
+      "page-security-online-passkeys-description-2",
+      "page-security-online-passkeys-description-3",
+      "page-security-online-2fa-title",
+      "page-security-online-2fa-description",
+      "page-security-online-2fa-keys-title",
+      "page-security-online-2fa-keys-description",
+      "page-security-online-2fa-apps-title",
+      "page-security-online-2fa-apps-description",
+      "page-security-online-2fa-sms-title",
+      "page-security-online-2fa-sms-description",
+      "page-security-online-2fa-backup-title",
+      "page-security-online-2fa-backup-description",
+      "page-security-online-sim-title",
+      "page-security-online-sim-description",
+      "page-security-online-email-title",
+      "page-security-online-email-description",
+      "page-security-online-email-list-1",
+      "page-security-online-email-list-2",
+      "page-security-online-email-list-3",
+      "page-security-online-email-list-4",
+      "page-security-online-email-cta",
+      "page-security-online-devices-title",
+      "page-security-online-devices-update-title",
+      "page-security-online-devices-update-description",
+      "page-security-online-devices-extensions-title",
+      "page-security-online-devices-extensions-description",
+      "page-security-online-devices-downloads-title",
+      "page-security-online-devices-downloads-description",
+      "page-security-online-devices-strangers-title",
+      "page-security-online-devices-strangers-description",
+      "page-security-online-devices-clipboard-title",
+      "page-security-online-devices-clipboard-description",
+      "page-security-online-devices-lock-title",
+      "page-security-online-devices-lock-description",
+      "page-security-online-social-title",
+      "page-security-online-social-description-1",
+      "page-security-online-social-description-2",
+      "page-security-online-social-list-1",
+      "page-security-online-social-list-2",
+      "page-security-online-social-list-3",
+      "page-security-online-social-list-4",
+      "page-security-online-social-alert-title",
+      "page-security-online-social-alert-description",
+      "page-security-online-compromised-title",
+      "page-security-online-compromised-step-1",
+      "page-security-online-compromised-step-2",
+      "page-security-online-compromised-step-3",
+      "page-security-online-compromised-step-4",
+      "page-security-online-compromised-step-5",
+      "page-security-online-privacy-title",
+      "page-security-online-privacy-description",
+      "page-security-online-privacy-cta",
+      "page-security-online-further-reading-title",
+      "page-security-online-reference-ssd",
+      "page-security-online-reference-security-in-a-box",
+      "page-security-online-reference-privacy-guides",
+      "page-security-online-reference-hibp",
+      "page-security-online-reference-security-questions",
+      "page-security-online-pathway-why-title",
+      "page-security-online-pathway-why-description",
+      "page-security-online-pathway-ethereum-title",
+      "page-security-online-pathway-ethereum-description"
+    ]
+  },
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+}

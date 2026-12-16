@@ -1,9 +1,5 @@
 import { pick } from "lodash"
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
 
@@ -17,9 +13,14 @@ import { existsNamespace } from "@/lib/utils/existsNamespace"
 import { getTutorialsData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import { filterTutorialsByLang } from "@/lib/utils/tutorial"
+
+import externalTutorials from "@/data/externalTutorials.json"
+
+import { DEFAULT_LOCALE } from "@/lib/constants"
 
 import TutorialSubmitModal from "./_components/modal"
-import TutorialsList from "./_components/TutorialsLazy"
+import TutorialsList from "./_components/tutorials"
 import TutorialsPageJsonLD from "./page-jsonld"
 
 import heroImg from "@/public/images/doge-computer.png"
@@ -27,8 +28,6 @@ import heroImg from "@/public/images/doge-computer.png"
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-developers-tutorials")
 
@@ -43,6 +42,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const dir = contentNotTranslated ? "ltr" : "unset"
 
   const internalTutorials = await getTutorialsData(locale)
+  const tutorials = filterTutorialsByLang(
+    internalTutorials,
+    externalTutorials,
+    (internalTutorials.length > 0 ? locale : DEFAULT_LOCALE) as Lang
+  )
 
   const { contributors } = await getAppPageContributorInfo(
     "developers/tutorials",
@@ -59,7 +63,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
       <I18nProvider locale={locale} messages={messages}>
         <PageHero
-          breadcrumbs={{ slug: "developers/tutorials", startDepth: 1 }}
+          breadcrumbs={{ slug: "developers/tutorials" }}
           heroImg={heroImg}
           title={t("page-tutorial-title")}
           description={t("page-tutorial-subtitle")}
@@ -74,7 +78,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           className="mx-auto my-page w-full max-w-screen-lg shadow-xl"
           dir={dir}
         >
-          <TutorialsList internalTutorials={internalTutorials} />
+          <TutorialsList tutorials={tutorials} />
         </MainArticle>
       </I18nProvider>
 
@@ -91,8 +95,6 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-developers-tutorials")
 

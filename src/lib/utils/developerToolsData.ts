@@ -6,7 +6,7 @@ import type {
   CatalogItem,
 } from "@/lib/types"
 
-import { formatDaysAgo } from "@/lib/utils/date"
+import { formatDate } from "@/lib/utils/date"
 import { getToolKey } from "@/lib/utils/getToolKey"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
 import { stripMarkdown } from "@/lib/utils/md"
@@ -72,6 +72,12 @@ export function getRankedRepos(tool: DeveloperTool) {
     .sort((a, b) => (b.stargazers ?? -1) - (a.stargazers ?? -1))
 }
 
+/** Archived only when every external repo is, so one retired repo doesn't flag a live tool. */
+export const isToolArchived = (tool: DeveloperTool) => {
+  const repos = getRankedRepos(tool)
+  return repos.length > 0 && repos.every((repo) => repo.isArchived)
+}
+
 /** External packages, most-downloaded first. */
 export function getRankedPackages(tool: DeveloperTool) {
   return (tool.packages ?? [])
@@ -108,6 +114,7 @@ export type ToolCardData = Pick<
   | "categoryId"
   | "subcategory_id"
   | "resource_score"
+  | "crops_native"
 > & {
   /**
    * Best star count across the tool's repos, precomputed here so the client
@@ -137,6 +144,7 @@ export const toToolCard = (tool: DeveloperToolWithCategory): ToolCardData => {
     ...(typeof tool.resource_score === "number" && {
       resource_score: tool.resource_score,
     }),
+    ...(tool.crops_native && { crops_native: true }),
     ...(stargazers > 0 && { stargazers }),
   }
 }
@@ -261,7 +269,7 @@ export function findToolBySlug(
 }
 
 /**
- * The tool's subcategory in catalog order (score, then stars, then name): the
+ * The tool's subcategory in catalog order (score or else stars, then name): the
  * next tool follows it and the related ones are the top of the rest.
  */
 export function getToolNeighbours(
@@ -288,17 +296,17 @@ export function toolToCatalogItem(
   {
     locale,
     t,
-    tCommon,
     tItem,
     labels,
     next,
+    showReviewed = true,
   }: {
     locale: string
     t: Translator
-    tCommon: Translator
     tItem: Translator
     labels: ReturnType<typeof buildToolLabels>
     next?: DeveloperToolWithCategory
+    showReviewed?: boolean
   }
 ): CatalogItem {
   const [topRepo] = getRankedRepos(tool)
@@ -309,7 +317,10 @@ export function toolToCatalogItem(
     0
   )
   const compact = numberFormat(locale, { notation: "compact" })
-  const lastUpdated = formatDaysAgo(locale, topRepo?.lastUpdated)
+  const reviewed =
+    showReviewed && tool.updated_at
+      ? formatDate(tool.updated_at, locale, { day: undefined })
+      : undefined
   const subcategory =
     labels.subcategoryLabels[tool.subcategory_id] || tool.subcategory_id
 
@@ -322,7 +333,7 @@ export function toolToCatalogItem(
     screenshots: [],
     tags: [
       { label: labels.categoryLabels[tool.categoryId] || tool.categoryId },
-      ...(topRepo?.isArchived
+      ...(isToolArchived(tool)
         ? [
             {
               label: t("page-developers-tools-archived"),
@@ -361,16 +372,13 @@ export function toolToCatalogItem(
         label: t("page-developers-tools-info-license"),
         value: topRepo.license,
       },
-      lastUpdated && {
-        label: t("page-developers-tools-info-last-updated"),
-        value: lastUpdated,
+      reviewed && {
+        label: t("page-developers-tools-info-listing-reviewed"),
+        value: reviewed,
+        tooltip: t("page-developers-tools-info-listing-reviewed-tooltip"),
       },
     ].filter((row) => !!row),
-    breadcrumbs: [
-      { label: "ethereum.org", href: "/" },
-      { label: tCommon("developers"), href: "/developers/" },
-      { label: tCommon("tools"), href: "/developers/tools/" },
-    ],
+    breadcrumbSlug: `/developers/tools/${getToolKey(tool)}`,
     next: next && {
       name: next.name,
       href: `/developers/tools/${getToolKey(next)}/`,
@@ -402,12 +410,14 @@ export type CatalogToolCard = ToolCardData & { detail: ToolDetailData }
 
 export function toToolDetail(
   tool: DeveloperToolWithCategory,
-  context: Omit<Parameters<typeof toolToCatalogItem>[1], "next">
+  context: Omit<
+    Parameters<typeof toolToCatalogItem>[1],
+    "next" | "showReviewed"
+  >
 ): ToolDetailData {
   const { t, labels } = context
-  const item = toolToCatalogItem(tool, context)
+  const item = toolToCatalogItem(tool, { ...context, showReviewed: false })
   const [category, archived] = item.tags
-  const lastUpdated = t("page-developers-tools-info-last-updated")
   const entries = getToolLinkEntries(tool, context.locale)
   const links = (kind: ToolLinkKind) => {
     const hidden = entries[kind].length - MODAL_LINKS_SHOWN
@@ -422,9 +432,10 @@ export function toToolDetail(
   return {
     category: category.label,
     ...(archived && { archived: archived.label }),
-    infoRows: item.infoRows
-      .filter(({ label }) => label !== lastUpdated)
-      .map(({ label, value }) => ({ label, value: String(value) })),
+    infoRows: item.infoRows.map(({ label, value }) => ({
+      label,
+      value: String(value),
+    })),
     tags: tool.tags.map((tag) => labels.tagLabels[tag] || tag),
     ...(item.primaryLink && { primaryLink: item.primaryLink }),
     socialLinks: item.socialLinks,

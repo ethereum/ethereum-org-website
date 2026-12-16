@@ -1,6 +1,6 @@
 ---
 title: The Merge
-description: Learn about The Merge - when Mainnet Ethereum adopted proof-of-stake.
+description: "Learn about The Merge, when Ethereum Mainnet moved from proof-of-work to proof-of-stake in September 2022, cutting its energy use by about 99.95%."
 lang: en
 template: upgrade
 image: /images/upgrades/merge.png
@@ -54,7 +54,7 @@ _This bears repeating_: As a user or holder of ETH or any other digital asset on
 
 Despite swapping out proof-of-work, the entire history of Ethereum since genesis remained intact and unaltered by the transition to proof-of-stake. Any funds held in your wallet before The Merge are still accessible after The Merge. **No action is required to upgrade on your part.**
 
-[More on Ethereum security](/security/#eth2-token-scam)
+[More on Ethereum security](/security/scams/#fake-upgrades-and-migrations)
 
 ### Node operators and dapp developers {#node-operators-dapp-developers}
 
@@ -129,7 +129,7 @@ There are two types of Ethereum nodes: nodes that can propose blocks and nodes t
 
 Nodes that propose blocks are only a small number of the total nodes on Ethereum. This category includes mining nodes under proof-of-work (PoW) and validator nodes under proof-of-stake (PoS). This category requires committing economic resources (such as GPU hash power in proof-of-work or staked ETH in proof-of-stake) in exchange for the ability to occasionally propose the next block and earn protocol rewards.
 
-The other nodes on the network (i.e., the majority) are not required to commit any economic resources beyond a consumer-grade computer with 1-2 TB of available storage and an internet connection. These nodes do not propose blocks, but they still serve a critical role in securing the network by holding all block proposers accountable by listening for new blocks and verifying their validity on arrival according to the network consensus rules. If the block is valid, the node continues propagating it through the network. If the block is invalid for whatever reason, the node software will disregard it as invalid and stop its propagation.
+The other nodes on the network (i.e., the majority) are not required to commit any economic resources beyond a consumer-grade computer with 4 TB of available storage and an internet connection. These nodes do not propose blocks, but they still serve a critical role in securing the network by holding all block proposers accountable by listening for new blocks and verifying their validity on arrival according to the network consensus rules. If the block is valid, the node continues propagating it through the network. If the block is invalid for whatever reason, the node software will disregard it as invalid and stop its propagation.
 
 Running a non-block-producing node is possible for anyone under either consensus mechanism (proof-of-work or proof-of-stake); it is <em>strongly encouraged</em> for all users if they have the means. Running a node is immensely valuable for Ethereum and gives added benefits to any individual running one, such as improved security, privacy and censorship resistance.
 

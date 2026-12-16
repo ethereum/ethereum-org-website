@@ -7,6 +7,8 @@ import type { CommunityBlog } from "./types"
 export const OLD_CONTENT_DIR = "src/content" // For old git commit history -- do not remove
 export const CONTENT_DIR = "public/content"
 export const CONTENT_PATH = "/content"
+// Build output: content pages with their diagrams written out as text; md-redirects.config.js mirrors it
+export const AGENT_CONTENT_DIR = "public/agent-md"
 export const TRANSLATED_IMAGES_DIR = "/content/translations"
 export const PLACEHOLDER_IMAGE_DIR = "src/data/placeholders"
 export const INTERNAL_TUTORIALS_JSON = "src/data/internalTutorials.json"
@@ -33,7 +35,6 @@ export const IS_PRODUCTION_DEPLOY =
 export const DISCORD_PATH = "/discord/"
 /** Absolute form of DISCORD_PATH, for link hrefs and JSON-LD. */
 export const DISCORD_URL = new URL(DISCORD_PATH, SITE_URL).href
-export const ENTERPRISE_ETHEREUM_URL = "https://institutions.ethereum.org/"
 export const GITHUB_REPO_URL =
   "https://github.com/ethereum/ethereum-org-website/"
 export const EDIT_CONTENT_URL = `https://github.com/ethereum/ethereum-org-website/tree/dev/`
@@ -48,6 +49,8 @@ export const GITHUB_BASE_API =
   "https://api.github.com/repos/ethereum/ethereum-org-website"
 export const GITHUB_COMMITS_URL = GITHUB_BASE_API + "/commits"
 export const GITHUB_URL = `https://github.com/`
+// Looser than GitHub's signup rule: legacy handles like `p-` end in a hyphen
+export const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$/
 export const COLOR_MODE_STORAGE_KEY = "theme"
 
 // API timing
@@ -130,8 +133,9 @@ export const SECTION_LABELS: NavSectionKey[] = [
   "learn",
   "use",
   "build",
-  "participate",
-  "research",
+  "roadmap",
+  "community",
+  "organizations",
 ]
 
 // Glossary Definition Component
@@ -224,5 +228,10 @@ export const LINE_CLAMP_CLASS_MAPPING = {
   4: "line-clamp-4",
 } as const
 
-export const DEVCON_INDIA_START_DATE = new Date(Date.UTC(2026, 10, 3, 6, 0, 0))
-export const DEVCON_INDIA_END_DATE = new Date(Date.UTC(2026, 10, 6, 18, 0, 0))
+/** `WhitepaperBridge`'s "what's changed" items, as `component-whitepaper` keys. */
+export const WHITEPAPER_EVOLUTION_KEYS = [
+  "evolution-pos",
+  "evolution-l2",
+  "evolution-usecases",
+  "evolution-standards",
+]

@@ -102,7 +102,6 @@ lang: ar
 
 - [وظائف <span dir="ltr">ethereum.org</span>](/about/#open-jobs)
 - [لوحة وظائف مؤسسة إيثيريوم](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [لوحة وظائف إيثيريوم](https://www.ethereumjobboard.com/)
 - [وظائف العملات المشفرة](https://cryptocurrencyjobs.co/ethereum/)
 - [الوظائف في كونسينسيس](https://consensys.net/careers/)

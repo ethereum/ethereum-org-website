@@ -57,7 +57,7 @@ const CatalogDetailModal = ({
       <DialogContent
         // Rows rather than the default auto-flow so the header stays put and
         // only the body scrolls once the content outgrows the viewport.
-        className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)]"
+        className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-5 p-5 sm:gap-4 sm:p-8"
         onCloseAutoFocus={onCloseAutoFocus}
         {...(description ? {} : { "aria-describedby": undefined })}
       >
@@ -88,17 +88,21 @@ const CatalogDetailModal = ({
             <X size="20" />
           </DialogClose>
         </div>
-        <div className="min-h-0 overflow-y-auto">{children}</div>
+        {/* Scrollbar sits in the side padding, not against the content */}
+        <div className="-me-5 min-h-0 overflow-y-auto pe-5 sm:-me-8 sm:pe-8">
+          {children}
+        </div>
       </DialogContent>
     </Dialog>
   )
 }
 
-/** Which catalog item's modal is open, with a history entry so Back closes it. */
-export const useCatalogModal = () => {
+/** Which item a client-side detail modal shows; Back closes it like a page. */
+export function useCatalogModal() {
   const [openId, setOpenId] = useState<string | null>(null)
 
-  // The click paints immediately; the Dialog mounts in a transition.
+  // The click paints immediately; the Dialog and its tooltips mount in a
+  // transition.
   const open = useCallback(
     (id: string) => startTransition(() => setOpenId(id)),
     []
@@ -110,8 +114,8 @@ export const useCatalogModal = () => {
     if (window.history.state?.catalogModal) window.history.back()
   }, [])
 
-  // Pushed a frame late (pushState inside the click costs +500ms INP) via the
-  // native method (Next patches the other).
+  // Extra entry so Back closes the modal. Pushed a frame late (pushState inside
+  // the click costs +500ms INP) via the native method (Next patches the other).
   useEffect(() => {
     if (!openId) return
     const frame = requestAnimationFrame(() => {

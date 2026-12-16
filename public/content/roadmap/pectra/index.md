@@ -1,7 +1,7 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Learn about the Pectra protocol upgrade
+description: "Pectra went live on May 7, 2025. Learn what this Ethereum upgrade changed, including EIP-7702 smart accounts and a 2048 ETH max validator balance."
 lang: en
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -77,7 +77,7 @@ The new precompile adds the ability for every developer to easily, efficiently, 
 
 The EVM currently provides `BLOCKHASH` opcode which enables contract developers to retrieve the hash of a block directly in the execution layer. However, this is limited only to the last 256 blocks and might become problematic for stateless clients in the future.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) creates a new system contract that can serve the last 8192 block hashes as storage slots. This helps to future-proof the protocol for stateless execution and becomes more efficient when verkle tries are adopted. However, apart from this, rollups can benefit from this right away, as they can query the contract directly with a longer historical window.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) creates a new system contract that can serve the last 8192 block hashes as storage slots. This helps to future-proof the protocol for stateless execution. However, apart from this, rollups can benefit from this right away, as they can query the contract directly with a longer historical window.
 
 ### Move committee index outside Attestation {#7549}
 
@@ -106,7 +106,7 @@ Yes, Pectra upgrade requires updates to both [execution clients and consensus cl
 - **No Action Required for Your ETH**: Following the Ethereum Pectra upgrade, there is no need to convert or upgrade your ETH. Your account balances will remain the same, and the ETH you currently hold will remain accessible in its existing form after the hard fork.
 - **Beware of Scams!** <Emoji text="⚠️" /> **anyone instructing you to "upgrade" your ETH is trying to scam you.** There is nothing you need to do in relation to this upgrade. Your assets will stay completely unaffected. Remember, staying informed is the best defense against scams.
 
-[More on recognizing and avoiding scams](/security/)
+[More on recognizing and avoiding scams](/security/scams/)
 
 ## More of a visual learner? {#visual-learner}
 

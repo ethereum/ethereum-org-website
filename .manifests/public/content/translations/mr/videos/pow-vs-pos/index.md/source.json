@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/pow-vs-pos/index.md",
   "generatedAt": "2026-09-30T19:13:21.152Z",
-  "rootHash": "9abb5b9d1431",
+  "rootHash": "a4b154a570c9",
   "tree": {
-    "contentHash": "86d75a8bce0f",
-    "anchorHash": "195d3e1afffd",
+    "contentHash": "c1d28c12902c",
+    "anchorHash": "dc4c3d3ff8d5",
     "children": {
       "frontmatter:title": {
         "contentHash": "1cb67b51059e",
@@ -62,8 +62,8 @@
         "anchorHash": "0e9f99303017"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "70150a5c83b9"
+        "contentHash": "70150a5c83b9",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "6bc9081c072f",

@@ -36,7 +36,7 @@ lang: ru
 
 Но когда они не могли их достать, они искали все, что было на них похоже.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Скриншот Google Search Trends, показывающий Аргентину как лидирующую страну по поисковым запросам Эфириум DAI](./santiago2.jpeg)
 
 _[Источник](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ _[Источник](https://trends.google.com/trends/explore?date=2018-01-01%202
 
 Я втянулся. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Фотография коворкинга Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire — Источник](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire стал рассадником для многих криптовал�
 
 Но это лишь некоторые из множества проектов, родившихся и выросших в Аргентине.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Коллаж из логотипов аргентинских криптовалютных проектов](./santiago4.jpeg)
 
 И не только проектов.
 
@@ -68,13 +68,13 @@ Voltaire стал рассадником для многих криптовал�
 
 Мы не просто используем криптовалюту — мы ее создаем.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Список аргентинских криптовалютных проектов](./santiago5.jpeg)
 
 Знаете ли вы, что в Аргентине в 2,8 раза больше активных разработчиков Web3, чем в США, если нормировать по общему числу разработчиков?
 
 И это только те, кто сам указывает свое местоположение.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Рейтинг разработчиков Web3 по странам](./santiago6.jpeg)
 
 _Источники: [Отчет разработчиков Electric Capital](https://www.developerreport.com/), [График инноваций GitHub](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ _Источники: [Отчет разработчиков Electric Capital](ht
 
 Мало кто знает, что язык смарт-контрактов, предшественник Vyper, был выведен из обращения на основании аудита, проведенного в одном из домов в Аргентине.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Скриншот твита Виталика Бутерина о языке Serpent](./santiago7.jpeg)
 
 _[Источник](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ _[Источник](https://medium.com/@AugurProject/serpent-compiler-vulnerabil
 
 (да, на футболках ниже написано «Devcon BA 2020»)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Фотография аргентинских разработчиков в футболках Devcon BA 2020](./santiago9.jpeg)
 
 _[Источник](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[Источник](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-202
 
 Не только потому, что это демонстрирует коммитмент Эфириума к децентрализации, но и потому, что мы можем показать миру, на что мы способны.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Аэрофотоснимок Буэнос-Айреса из материалов Devconnect](./santiago10.jpeg)
 
 _[Источник](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

@@ -1,6 +1,6 @@
 ---
-title: 丹克分片
-description: 了解原始 Danksharding 與丹克分片：這兩個用於擴展以太坊的連續升級。
+title: "丹克分片"
+description: "了解原始 Danksharding 與丹克分片：這兩個用於擴展以太坊的連續升級。"
 lang: zh-tw
 template: roadmap
 summaryPoints:
@@ -10,11 +10,11 @@ summaryPoints:
   - 隨後，完整的丹克分片會將驗證資料塊的責任分散到節點子集，進一步將以太坊擴展至每秒超過 100,000 筆交易。
 ---
 
-**丹克分片**是[以太坊](/)成為真正可擴展區塊鏈的方式，但要實現這一目標需要進行幾次協定升級。**原始 Danksharding** 是過程中的一個中間步驟。兩者的目標都是讓第二層 (L2) 上的交易對使用者來說盡可能便宜，並應將以太坊擴展至每秒超過 100,000 筆交易。
+<strong>丹克分片</strong>是[以太坊](/)成為真正可擴展區塊鏈的方式，但要實現這一目標需要進行幾次協定升級。**原始 Danksharding** 是過程中的一個中間步驟。兩者的目標都是讓第二層 (L2) 上的交易對使用者來說盡可能便宜，並應將以太坊擴展至每秒超過 100,000 筆交易。
 
 ## 什麼是原始 Danksharding？ {#what-is-protodanksharding}
 
-原始 Danksharding，也稱為 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)，是[匯總](/layer-2/#rollups)將更便宜的資料新增至區塊的一種方式。這個名稱來自提出該想法的兩位研究人員：Protolambda 和 Dankrad Feist。從歷史上看，匯總在降低使用者交易成本方面一直受到限制，因為它們將交易發布在 `CALLDATA` 中。
+原始 Danksharding，也稱為 [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)，是[匯總](/layer-2/learn/#how-does-layer-2-work)將更便宜的資料新增至區塊的一種方式。這個名稱來自提出該想法的兩位研究人員：Protolambda 和 Dankrad Feist。從歷史上看，匯總在降低使用者交易成本方面一直受到限制，因為它們將交易發布在 `CALLDATA` 中。
 
 這非常昂貴，因為它由所有以太坊節點處理並永遠存在於鏈上，即使匯總只需要這些資料很短的時間。原始 Danksharding 引入了可以發送並附加到區塊的資料塊。EVM 無法存取這些資料塊中的資料，並且會在固定時間段後自動刪除（在撰寫本文時設定為 4096 個 epoch，約 18 天）。這意味著匯總可以更便宜地發送其資料，並以更便宜的交易形式將節省的成本轉嫁給終端使用者。
 

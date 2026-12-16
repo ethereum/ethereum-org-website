@@ -24,7 +24,7 @@ Za tím, jak funguje moderní uživatelské rozhraní, je spousta teorie a exist
 
 ### Instalace {#installation}
 
-1. Aplikace používá testovací síť [Sepolia](https://sepolia.dev/). Pokud je to nutné, [získejte testovací ETH na síti Sepolia](/developers/docs/networks/#sepolia) a [přidejte si síť Sepolia do své peněženky](https://chainlist.org/chain/11155111).
+1. Aplikace používá testovací síť [Sepolia](https://sepolia.dev/). V případě potřeby [získejte testovací ETH na síti Sepolia](/developers/docs/networks/#sepolia) a [přidejte si síť Sepolia do své peněženky](https://chainlist.org/chain/11155111).
 
 2. Naklonujte repozitář na GitHubu a nainstalujte potřebné balíčky.
 
@@ -34,7 +34,7 @@ Za tím, jak funguje moderní uživatelské rozhraní, je spousta teorie a exist
    npm install
    ```
 
-3. Aplikace používá bezplatné přístupové body, které mají výkonnostní omezení. Pokud chcete použít poskytovatele [uzlu jako služby (Node as a service)](/developers/docs/nodes-and-clients/nodes-as-a-service/), nahraďte adresy URL v [`src/wagmi.ts`](#wagmi-ts).
+3. Aplikace používá bezplatné přístupové body, které mají výkonnostní omezení. Pokud chcete použít poskytovatele [uzlu jako služby](/developers/docs/nodes-and-clients/nodes-as-a-service/), nahraďte adresy URL v [`src/wagmi.ts`](#wagmi-ts).
 
 4. Spusťte aplikaci.
 
@@ -42,9 +42,15 @@ Za tím, jak funguje moderní uživatelské rozhraní, je spousta teorie a exist
    npm run dev
    ```
 
-5. Přejděte na adresu URL zobrazenou aplikací. Ve většině případů je to [http://localhost:5173/](http://localhost:5173/).
+5. Přejděte na adresu URL, kterou aplikace zobrazí. Ve většině případů je to [http://localhost:5173/](http://localhost:5173/).
 
-6. Zdrojový kód kontraktu, upravenou verzi Greeteru z Hardhat, si můžete prohlédnout [v prohlížeči blockchainu](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
+   Soubor `package.json` v repozitáři vyžaduje verzi `latest` každého balíčku, takže `npm install` získá to, co je aktuální. Tento tutoriál byl testován s wagmi 3.7.9, viem 2.57.8, React 19.3.1, Vite 8.3.5 a TypeScript 7.0.2 (Vite 8 vyžaduje Node.js 20.19 nebo 22.12 nebo novější). S těmito verzemi `npm run dev` funguje, ale `npm run build` (který nejprve spustí `tsc`) hlásí chyby typů v kódu repozitáře. Kód v tomto tutoriálu již obsahuje opravy. Chcete-li je aplikovat na svůj klon:
+
+   - V `src/App.tsx` změňte `onClick={disconnect}` na `onClick={() => disconnect()}`.
+   - V `src/Greeter.tsx` proveďte změny uvedené v [průvodci `Greeter.tsx`](#greeter-tsx): nahraďte `useAccount` za `useConnection`, importujte `Address` z `viem` místo `AddressType` z `abitype`, přidejte `as const` za ABI a aplikujte změny na `greeterAddr`, `onLogs`, `greetingChange` a `simulation.data!.request`.
+   - V `src/wagmi.ts` odstraňte nepoužívané importy `webSocket` a `fallback`.
+
+6. Zdrojový kód kontraktu, což je upravená verze Greeteru z Hardhat, si můžete prohlédnout [v průzkumníku blockchainu](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
 ### Průvodce soubory {#file-walk-through}
 
@@ -160,7 +166,7 @@ ID řetězce Sepolia.
 function App() {
 ```
 
-Toto je standardní způsob vytvoření komponenty React: definujte funkci, která se volá, kdykoli je potřeba ji vykreslit. Tato funkce obvykle obsahuje kód v TypeScript nebo JavaScript, následovaný příkazem `return`, který vrací kód JSX.
+Toto je standardní způsob vytvoření komponenty React: definujte funkci, která se volá, kdykoli je potřeba ji vykreslit. Tato funkce obvykle obsahuje kód v TypeScriptu nebo JavaScriptu, následovaný příkazem `return`, který vrací kód JSX.
 
 ```tsx
   const connection = useConnection()
@@ -168,7 +174,7 @@ Toto je standardní způsob vytvoření komponenty React: definujte funkci, kter
 
 Použijte [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) k získání informací souvisejících s aktuálním připojením, jako je adresa a `chainId`.
 
-Podle konvence se v Reactu funkce nazývané `use...` označují jako [hooky](https://www.w3schools.com/react/react_hooks.asp). Tyto funkce nejenže vracejí data komponentě; také zajišťují její opětovné vykreslení (funkce komponenty se znovu spustí a její výstup nahradí ten předchozí v HTML), když se tato data změní.
+Podle konvence se v Reactu funkce nazývané `use...` označují jako [hooky](https://www.w3schools.com/react/react_hooks.asp). Tyto funkce nevracejí komponentě pouze data; také zajišťují její opětovné vykreslení (funkce komponenty se znovu spustí a její výstup nahradí ten předchozí v HTML), když se tato data změní.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -192,7 +198,7 @@ Použijte [`useConnect`](https://wagmi.sh/react/api/hooks/useConnect) k získán
   useEffect(() => {
 ```
 
-Hook Reactu [`useEffect`](https://react.dev/reference/react/useEffect) vám umožňuje spustit funkci, kdykoli se změní hodnota proměnné, za účelem synchronizace externího systému.
+Hook Reactu [`useEffect`](https://react.dev/reference/react/useEffect) umožňuje spustit funkci, kdykoli se změní hodnota proměnné, za účelem synchronizace externího systému.
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -225,19 +231,18 @@ JSX komponenty React _musí_ vracet jedinou HTML komponentu. Když máme více k
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-Poskytněte informace o aktuálním připojení. V rámci JSX znamená `{<expression>}` vyhodnotit výraz jako JavaScript.
+Poskytněte informace o aktuálním připojení. V rámci JSX znamená `{<expression>}` vyhodnocení výrazu jako JavaScriptu.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-Syntaxe `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`“.
+Syntaxe `{<condition> && <value>}` znamená „pokud je podmínka `true`, vyhodnoťte na hodnotu; pokud není, vyhodnoťte na `false`“.
 
-Toto je standardní způsob, jak vkládat podmínky if do JSX.
+Toto je standardní způsob, jak vkládat příkazy if do JSX.
 
 ```tsx
         <div>
@@ -247,18 +252,17 @@ Toto je standardní způsob, jak vkládat podmínky if do JSX.
 
 JSX se řídí standardem XML, který je přísnější než HTML. Pokud značka nemá odpovídající koncovou značku, _musí_ mít na konci lomítko (`/`), které ji ukončí.
 
-Zde máme dvě takové značky, `<Greeter />` (která ve skutečnosti obsahuje HTML kód komunikující s kontraktem) a [`<hr />` pro vodorovnou čáru](https://www.w3schools.com/tags/tag_hr.asp).
+Zde máme dvě takové značky, `<Greeter />` (která ve skutečnosti obsahuje HTML kód, který komunikuje s kontraktem) a [`<hr />` pro vodorovnou čáru](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Pokud uživatel klikne na toto tlačítko, zavolejte funkci `disconnect`.
+Pokud uživatel klikne na toto tlačítko, zavolejte funkci `disconnect`. Obalíme ji do arrow funkce, protože jinak by `onClick` předalo událost kliknutí funkci `disconnect` jako její parametr.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -295,18 +299,17 @@ Tlačítka konektorů.
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Poskytněte další informace. Syntaxe výrazu `<variable>?.<field>` říká JavaScriptu, že pokud je proměnná definována, má se vyhodnotit na toto pole. Pokud proměnná definována není, pak se tento výraz vyhodnotí jako `undefined`.
+Poskytněte další informace. Syntaxe výrazu `<variable>?.<field>` říká JavaScriptu, že pokud je proměnná definována, má se vyhodnotit na toto pole. Pokud proměnná definována není, pak se tento výraz vyhodnotí na `undefined`.
 
-Výraz `error.message` by v případě, že nedojde k žádné chybě, vyvolal výjimku. Použití `error?.message` nám umožňuje tomuto problému předejít.
+Výraz `error.message` by v případě, že nedojde k chybě, vyvolal výjimku. Použití `error?.message` nám umožňuje tomuto problému předejít.
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-Tento soubor obsahuje většinu funkcí uživatelského rozhraní. Zahrnuje definice, které by normálně byly ve více souborech, ale protože se jedná o tutoriál, je program optimalizován tak, aby byl snadno pochopitelný napoprvé, spíše než pro výkon nebo snadnou údržbu.
+Tento soubor obsahuje většinu funkcí uživatelského rozhraní. Zahrnuje definice, které by normálně byly ve více souborech, ale protože se jedná o tutoriál, program je optimalizován tak, aby byl snadno pochopitelný napoprvé, spíše než pro výkon nebo snadnou údržbu.
 
 ```tsx
 import {
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -325,10 +328,10 @@ import {  useChainId,
 Používáme tyto funkce knihovny. Opět jsou vysvětleny níže tam, kde se používají.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[Knihovna `abitype`](https://abitype.dev/) nám poskytuje definice TypeScript pro různé datové typy Etherea, jako je [`AddressType`](https://abitype.dev/config#addresstype).
+[Knihovna Viem](https://viem.sh/) nám poskytuje definice TypeScriptu pro různé datové typy Etherea, jako je [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -345,11 +348,11 @@ Používáme [`as const`](https://www.typescriptlang.org/docs/handbook/release-n
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript je silně typovaný. Tuto definici používáme k určení adresy, kde je kontrakt `Greeter` nasazen napříč různými řetězci. Klíčem je číslo (chainId) a hodnotou je `AddressType` (adresa).
+TypeScript je silně typovaný. Tuto definici používáme k určení adresy, na které je kontrakt `Greeter` nasazen v různých řetězcích. Klíčem je číslo (chainId) a hodnotou je `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,16 +414,16 @@ Konečně se dostáváme k definici komponenty.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-Informace o řetězci a účtu, který používáme, díky [Wagmi](https://wagmi.sh/). Protože se jedná o hook (`use...`), komponenta se znovu vykreslí, kdykoli se tyto informace změní.
+Informace o řetězci a účtu, který používáme, díky [Wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) a [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Protože se jedná o hook (`use...`), komponenta se znovu vykreslí, kdykoli se tyto informace změní.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Adresa kontraktu Greeter, která je `undefined`, pokud nemáme informace o řetězci nebo jsme na řetězci bez tohoto kontraktu.
+Adresa kontraktu Greeter, která je `undefined`, pokud jsme na řetězci bez tohoto kontraktu.
 
 ```tsx
   const readResults = useReadContract({
@@ -438,7 +441,7 @@ Adresa kontraktu Greeter, která je `undefined`, pokud nemáme informace o řet�
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-Hook Reactu [`useState`](https://www.w3schools.com/react/react_usestate.asp) nám umožňuje specifikovat stavovou proměnnou, jejíž hodnota přetrvává z jednoho vykreslení komponenty do druhého. Počáteční hodnota je parametr, v tomto případě prázdný řetězec.
+[Hook `useState`](https://www.w3schools.com/react/react_usestate.asp) v Reactu nám umožňuje specifikovat stavovou proměnnou, jejíž hodnota přetrvává z jednoho vykreslení komponenty do druhého. Počáteční hodnota je parametr, v tomto případě prázdný řetězec.
 
 Hook `useState` vrací seznam se dvěma hodnotami:
 
@@ -451,7 +454,7 @@ V tomto případě používáme stavovou proměnnou pro nový pozdrav, který ch
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Pokud více uživatelů používá stejný kontrakt současně, mohou si navzájem přepisovat pozdravy. Uživatelům by to připadalo, jako by aplikace nefungovala správně. Pokud aplikace ukáže, kdo naposledy nastavil pozdrav, uživatel bude vědět, že to byl někdo jiný a že aplikace funguje správně.
+Pokud více uživatelů používá stejný kontrakt současně, mohou si navzájem přepisovat své pozdravy. Uživatelům by to připadalo, jako by aplikace nefungovala správně. Pokud aplikace ukáže, kdo naposledy nastavil pozdrav, uživatel bude vědět, že to byl někdo jiný a že aplikace funguje správně.
 
 ```tsx
   const [ status, setStatus ] = useState("")
@@ -469,7 +472,7 @@ Uživatelé rádi vidí, že jejich akce mají okamžitý účinek. Na blockchai
   }, [readResults.data])
 ```
 
-Pokud výše uvedený `readResults` změní data a není nastaven na nepravdivou hodnotu (například `undefined`), aktualizujte aktuální pozdrav na ten přečtený z blockchainu. Také aktualizujte stav.
+Pokud výše uvedené `readResults` změní data a není nastaveno na nepravdivou hodnotu (například `undefined`), aktualizujte aktuální pozdrav na ten přečtený z blockchainu. Také aktualizujte stav.
 
 ```tsx
   useWatchContractEvent({
@@ -479,25 +482,27 @@ Pokud výše uvedený `readResults` změní data a není nastaven na nepravdivou
     chainId,
 ```
 
-Poslouchejte události `SetGreeting`.
+Sledujte události `SetGreeting`.
 
 ```tsx
     enabled: !!greeterAddr,
 ```
 
-`!!<value>` znamená, že pokud je hodnota `false` nebo hodnota, která se vyhodnotí jako nepravda, jako je `undefined`, `0` nebo prázdný řetězec, celkový výraz je `false`. Pro jakoukoli jinou hodnotu je to `true`. Je to způsob, jak převést hodnoty na booleovské hodnoty, protože pokud neexistuje žádná `greeterAddr`, nechceme poslouchat události.
+`!!<value>` znamená, že pokud je hodnota `false` nebo hodnota, která se vyhodnotí jako nepravdivá, jako je `undefined`, `0` nebo prázdný řetězec, výraz jako celek je `false`. Pro jakoukoli jinou hodnotu je to `true`. Je to způsob, jak převést hodnoty na booleovské hodnoty, protože pokud neexistuje žádná `greeterAddr`, nechceme sledovat události.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-Když vidíme protokoly (což se stane, když vidíme novou událost), znamená to, že pozdrav byl upraven. V takovém případě můžeme aktualizovat `currentGreeting` a `lastSetterAddress` na nové hodnoty. Také chceme aktualizovat zobrazení stavu.
+Když vidíme logy (což se stane, když vidíme novou událost), znamená to, že pozdrav byl upraven. V takovém případě můžeme aktualizovat `currentGreeting` a `lastSetterAddress` na nové hodnoty. Také chceme aktualizovat zobrazení stavu.
+
+Protože je ABI deklarováno jako `as const`, Wagmi zná typy polí události. Také ví, že log je nemusí obsahovat, takže jejich typ je `string | undefined`. Operátor `??` ([nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) nahradí `undefined` prázdným řetězcem.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ Když aktualizujeme stav, chceme udělat dvě věci:
 2. Aktualizovat čas poslední aktualizace stavu (`statusTime`) na aktuální čas.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Toto je obslužná rutina události pro změny ve vstupním poli nového pozdravu. Mohli bychom specifikovat typ parametru `evt`, ale TypeScript je jazyk s volitelným typováním. Vzhledem k tomu, že se tato funkce volá pouze jednou, v obslužné rutině události HTML, nemyslím si, že je to nutné.
+Toto je obslužná rutina události pro změny ve vstupním poli nového pozdravu. Parametr `evt` je [událost změny](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) z prvku `<input>`. `tsconfig.json` projektu povoluje striktní režim, takže TypeScript vyžaduje, abychom specifikovali typ.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-Funkce pro zápis do kontraktu. Je podobná [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts), ale umožňuje lepší aktualizace stavu.
+Funkce pro zápis do kontraktu z [hooku `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). Na rozdíl od `writeContract` vrací `writeContractAsync` promise, takže na něj můžeme použít `await` a aktualizovat stav, když je transakce odeslána. (Ve Wagmi 3 je stejná funkce k dispozici také jako `mutateAsync`.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -534,17 +539,17 @@ Funkce pro zápis do kontraktu. Je podobná [`writeContracts`](https://wagmi.sh/
   })
 ```
 
-Toto je proces odeslání blockchainové transakce z pohledu klienta:
+Toto je proces odeslání transakce na blockchain z pohledu klienta:
 
-1. Odešlete transakci do uzlu v blockchainu pomocí [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
+1. Odešlete transakci do uzlu v blockchainu pomocí [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
 2. Počkejte na odpověď od uzlu.
-3. Po obdržení odpovědi požádejte uživatele, aby transakci podepsal prostřednictvím peněženky. Tento krok se _musí_ stát po obdržení odpovědi uzlu, protože uživateli se před podpisem zobrazí náklady na plyn (gas) transakce.
-4. Počkejte na schválení uživatelem.
-5. Odešlete transakci znovu, tentokrát pomocí [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+3. Po přijetí odpovědi požádejte uživatele, aby transakci podepsal prostřednictvím peněženky. Tento krok se _musí_ stát po přijetí odpovědi uzlu, protože uživateli se před podepsáním zobrazí náklady na gas transakce.
+4. Počkejte, až uživatel schválí.
+5. Odešlete transakci znovu, tentokrát pomocí [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
-Krok 2 pravděpodobně zabere znatelné množství času, během kterého se uživatelé mohou divit, zda byl jejich příkaz přijat uživatelským rozhraním a proč ještě nejsou požádáni o podepsání transakce. To vytváří špatný uživatelský zážitek (UX).
+Krok 2 pravděpodobně zabere znatelné množství času, během kterého se uživatelé mohou divit, zda jejich příkaz uživatelské rozhraní přijalo a proč ještě nejsou požádáni o podepsání transakce. To vytváří špatný uživatelský zážitek (UX).
 
-Jedním z řešení je odeslat `eth_estimateGas` pokaždé, když se změní parametr. Pak, když uživatel skutečně chce odeslat transakci (v tomto případě stisknutím **Update greeting**), jsou náklady na plyn známé a uživatel může okamžitě vidět stránku peněženky.
+Jedním z řešení je odeslat `eth_estimateGas` pokaždé, když se změní parametr. Pak, když chce uživatel skutečně odeslat transakci (v tomto případě stisknutím tlačítka **Update greeting**), jsou náklady na gas známy a uživatel může okamžitě vidět stránku peněženky.
 
 ```tsx
   return (
@@ -568,7 +573,7 @@ Zobrazte aktuální pozdrav.
       )}
 ```
 
-Pokud víme, kdo naposledy nastavil pozdrav, zobrazte tuto informaci. `Greeter` tyto informace neuchovává a my se nechceme ohlížet zpět na události `SetGreeting`, takže je získáme pouze tehdy, když se pozdrav změní během našeho běhu.
+Pokud víme, kdo naposledy nastavil pozdrav, zobrazte tuto informaci. `Greeter` tyto informace nesleduje a my se nechceme ohlížet zpět na události `SetGreeting`, takže je získáme, až když se pozdrav změní během našeho běhu.
 
 ```tsx
       <hr />      
@@ -582,23 +587,23 @@ Pokud víme, kdo naposledy nastavil pozdrav, zobrazte tuto informaci. `Greeter` 
 Toto je vstupní textové pole, kde může uživatel nastavit nový pozdrav. Pokaždé, když uživatel stiskne klávesu, zavoláme `greetingChange`, což zavolá `setNewGreeting`. Protože `setNewGreeting` pochází z `useState`, způsobí to opětovné vykreslení komponenty `Greeter`. To znamená, že:
 
 - Musíme specifikovat `value`, abychom zachovali hodnotu nového pozdravu, protože jinak by se vrátil zpět na výchozí hodnotu, prázdný řetězec.
-- `simulation` se také aktualizuje pokaždé, když se změní `newGreeting`, což znamená, že získáme simulaci se správným pozdravem. To by mohlo být relevantní, protože náklady na plyn závisí na velikosti dat volání, která závisí na délce řetězce.
+- `simulation` se také aktualizuje pokaždé, když se změní `newGreeting`, což znamená, že získáme simulaci se správným pozdravem. To by mohlo být relevantní, protože náklady na gas závisí na velikosti dat volání, která závisí na délce řetězce.
 
 ```tsx
       <button disabled={!simulation.data}
 ```
 
-Tlačítko povolte až poté, co budeme mít informace potřebné k odeslání transakce.
+Tlačítko povolte, až když budeme mít informace, které potřebujeme k odeslání transakce.
 
 ```tsx
         onClick={async () => {
           updateStatus("Please confirm in wallet...")
 ```
 
-Aktualizujte stav. V tomto okamžiku musí uživatel potvrdit akci v peněžence.
+Aktualizujte stav. V tomto okamžiku musí uživatel potvrdit v peněžence.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ Aktualizujte stav. V tomto okamžiku musí uživatel potvrdit akci v peněžence
 
 ```
 
-`writeContractAsync` se vrátí až po skutečném odeslání transakce. To nám umožňuje ukázat uživateli, jak dlouho transakce čeká na zahrnutí do blockchainu.
+Tlačítko je povoleno pouze tehdy, když existuje `simulation.data`, ale TypeScript to nemůže vědět. Vykřičník říká TypeScriptu, že `simulation.data` je zde definováno.
+
+`writeContractAsync` se vrátí až po skutečném odeslání transakce. To nám umožňuje ukázat uživateli, jak dlouho transakce čekala na zahrnutí do blockchainu.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -627,10 +634,10 @@ Exportujte komponentu.
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Nakonec jsou v `src/wagmi.ts` různé definice související s Wagmi. Nebudu zde vysvětlovat vše, protože většina z toho je šablona, kterou pravděpodobně nebudete muset měnit.
+Nakonec jsou různé definice související s Wagmi v `src/wagmi.ts`. Nebudu zde vysvětlovat vše, protože většina z toho je standardní kód, který pravděpodobně nebudete muset měnit.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -653,7 +660,7 @@ Konfigurace Wagmi zahrnuje řetězce podporované touto aplikací. Můžete se p
     [sepolia.id]: http()
 ```
 
-Výchozí HTTP koncový bod, který je dodáván s Viem, je dostatečně dobrý. Pokud chceme jinou adresu URL, můžeme použít `http("https:// hostname ")` nebo `webSocket("wss:// hostname ")`.
+Výchozí HTTP koncový bod, který je dodáván s Viem, je dostatečně dobrý. Pokud chceme jinou URL, můžeme použít `http("https:// hostname ")` nebo `webSocket("wss:// hostname ")`.
 
 ```ts
   },
@@ -663,7 +670,7 @@ Výchozí HTTP koncový bod, který je dodáván s Viem, je dostatečně dobrý.
 
 ## Přidání dalšího blockchainu {#add-blockchain}
 
-V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](https://ethereum.org/layer-2/) a možná budete chtít podpořit některá, která Viem ještě nepodporuje. Chcete-li to provést, upravte `src/wagmi.ts`. Tyto pokyny vysvětlují, jak přidat [Optimism Sepolia](https://chainlist.org/chain/11155420).
+V dnešní době existuje spousta [řešení škálování na L2](https://ethereum.org/layer-2/) a možná budete chtít podporovat některá, která Viem zatím nepodporuje. Chcete-li to provést, upravte `src/wagmi.ts`. Tyto pokyny vysvětlují, jak přidat [Optimism Sepolia](https://chainlist.org/chain/11155420).
 
 1.  Upravte `src/wagmi.ts`
 
@@ -673,7 +680,7 @@ V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](h
           import { defineChain } from 'viem'
           ```
 
-    B. Přidejte definici sítě. Pro Optimism Sepolia to ve skutečnosti dělat nemusíte, [už je v `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), ale tímto způsobem se naučíte, jak přidat blockchain, který v `viem` není.
+    B. Přidejte definici sítě. Pro Optimism Sepolia to ve skutečnosti dělat nemusíte, [už je v `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), ale tímto způsobem se naučíte, jak přidat blockchain, který není v `viem`.
 
           ```ts
           const optimismSepolia = defineChain({
@@ -712,7 +719,7 @@ V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](h
           })
           ```
 
-2.  Upravte `src/App.tsx` tak, abyste zakomentovali automatické přepnutí na síť Sepolia. V produkčním systému byste pravděpodobně zobrazili tlačítka s odkazy na každý z blockchainů, které podporujete.
+2.  Upravte `src/App.tsx`, abyste zakomentovali automatické přepnutí na síť Sepolia. V produkčním systému byste pravděpodobně zobrazili tlačítka s odkazy na každý z blockchainů, které podporujete.
 
     ```ts
     /*
@@ -726,7 +733,7 @@ V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](h
     */
     ```
 
-3.  Upravte `src/Greeter.tsx`, abyste zajistili, že aplikace zná adresu pro vaše kontrakty na nové síti.
+3.  Upravte `src/Greeter.tsx`, abyste zajistili, že aplikace zná adresu vašich kontraktů v nové síti.
 
     ```ts
     const contractAddrs: AddressPerBlockchainType = {
@@ -734,7 +741,7 @@ V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](h
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
@@ -742,7 +749,7 @@ V dnešní době existuje spousta [řešení škálování na 2. vrstvě (L2)](h
 
     A. Přejděte na [ChainList](https://chainlist.org/chain/11155420?testnets=true) a klikněte na jedno z tlačítek na pravé straně tabulky, abyste přidali řetězec do své peněženky.
 
-    B. V aplikaci klikněte na **Disconnect** (Odpojit) a poté se znovu připojte, abyste změnili blockchain. Existují hezčí způsoby, jak to vyřešit, ale vyžadovaly by změny v aplikaci.
+    B. V aplikaci klikněte na **Disconnect** a poté se znovu připojte, abyste změnili blockchain. Existují hezčí způsoby, jak to zvládnout, ale vyžadovaly by změny v aplikaci.
 
 ## Závěr {#conclusion}
 

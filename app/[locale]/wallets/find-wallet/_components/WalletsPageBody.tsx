@@ -31,6 +31,7 @@ const METHODOLOGY_CRITERIA = [
   "track-record",
   "maintenance",
   "honest-info",
+  "pricing",
   "contact",
   "eip1559",
   "ux",
@@ -60,6 +61,10 @@ const WalletsPageBody = async ({
     namespace: "page-wallets-find-wallet",
   })
   const tCommon = await getTranslations({ locale, namespace: "common" })
+  const tItem = await getTranslations({
+    locale,
+    namespace: "component-catalog-item",
+  })
 
   const catalogLabels: WalletCatalogLabels = {
     catalog: {
@@ -85,19 +90,30 @@ const WalletsPageBody = async ({
     },
     personaCards: {
       legend: t("page-find-wallet-persona-legend"),
-      countAvailable: t.raw("page-find-wallet-persona-count-available"),
+      countAvailable: t("page-find-wallet-persona-count-available", {
+        count: "{count}",
+      }),
     },
     modal: {
       close: tCommon("close"),
       yes: tCommon("yes"),
       no: tCommon("no"),
+      sourceAvailable: t("page-find-wallet-source-available"),
       networkSupport: t("page-find-wallet-network-support"),
       device: t("page-find-wallet-device"),
       languages: t("page-find-wallet-languages-supported"),
       fees: t("page-find-wallet-fee-row-label"),
       feesTooltip: t("page-find-wallet-fee-row-tooltip"),
       fullDetails: t("page-find-wallet-full-details"),
-      getWallet: t.raw("page-find-wallet-get-wallet"),
+      visitWebsite: tItem("catalog-item-visit-website"),
+      learnMore: tCommon("learn-more"),
+      links: {
+        link: tItem("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
+        sourceCode: tItem("catalog-item-source-code"),
+      },
       crops: CROPS_PROPERTIES.map(({ key, labelKey, descKey }) => ({
         key,
         label: t(labelKey),

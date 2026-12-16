@@ -1,30 +1,22 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-09-30T18:17:13.578Z",
-  "rootHash": "04f67d1cb9e9",
+  "generatedAt": "2026-12-14T23:05:40.413Z",
+  "rootHash": "0985d063f7d7",
   "tree": {
-    "contentHash": "a35002b3409f",
-    "anchorHash": "1087fd24b283",
+    "contentHash": "420aff30a569",
+    "anchorHash": "af0a08b5420a",
     "children": {
-      "page-find-wallet-clear": {
-        "contentHash": "7179ea0035fc",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-find-wallet-description": {
         "contentHash": "87fd5cc5aa8b",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-last-updated": {
-        "contentHash": "382ac5f308f7",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-find-wallet-meta-description": {
-        "contentHash": "1f3c795f2c85",
+        "contentHash": "7e2f75ce81b1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-meta-title": {
-        "contentHash": "30eddc01525e",
+        "contentHash": "20874703b633",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-meta-description-fallback": {
@@ -76,7 +68,7 @@
         ]
       },
       "page-find-wallet-title": {
-        "contentHash": "30eddc01525e",
+        "contentHash": "20874703b633",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-table-title": {
@@ -92,7 +84,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-open-source-desc": {
-        "contentHash": "3ba181ad2c45",
+        "contentHash": "b020b511e30f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-find-wallet-source-available": {
+        "contentHash": "b934df3582d3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-non-custodial": {
@@ -207,6 +203,10 @@
         "contentHash": "50560547d0bc",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-find-wallet-notice-keystone": {
+        "contentHash": "9ab549c9489a",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-find-wallet-multisig": {
         "contentHash": "a8e7d238af5c",
         "anchorHash": "e3b0c44298fc"
@@ -247,36 +247,20 @@
         "contentHash": "db332598745d",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-info-updated-on": {
-        "contentHash": "5d2e0d798d4b",
+      "page-find-wallet-info-listing-reviewed": {
+        "contentHash": "06aae7025f56",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-iOS": {
-        "contentHash": "355f5e748485",
+      "page-find-wallet-info-listing-reviewed-tooltip": {
+        "contentHash": "22618ef78714",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-android": {
-        "contentHash": "6d612a86bee4",
+      "page-find-wallet-info-languages": {
+        "contentHash": "318655cea4bd",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-linux": {
-        "contentHash": "4828e60247c1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-macOS": {
-        "contentHash": "aed6b7aa2a05",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-windows": {
-        "contentHash": "d598026a9cbc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-chromium": {
-        "contentHash": "443373ad0b9d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-firefox": {
-        "contentHash": "2f26233595d1",
+      "page-find-wallet-info-fees": {
+        "contentHash": "6d80486cc33a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware": {
@@ -340,7 +324,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware-hero-title": {
-        "contentHash": "48823975c206",
+        "contentHash": "dcae5feb8998",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware-hero-description": {
@@ -348,11 +332,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware-meta-title": {
-        "contentHash": "48823975c206",
+        "contentHash": "bc84558bd45c",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-hardware-meta-description": {
-        "contentHash": "0138e778e954",
+        "contentHash": "ce9e76fc52ec",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-finance-title": {
@@ -457,28 +441,6 @@
         "contentHash": "daee7606b339",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-find-wallet-visit-website": {
-        "contentHash": "15bf74726c6b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-get-wallet": {
-        "contentHash": "3ab3cba875a4",
-        "anchorHash": "e2fff598e2f7",
-        "children": {
-          "prose:1": {
-            "contentHash": "5fb9c3aba7ad",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "icu:0": {
-            "contentHash": "e3b0c44298fc",
-            "anchorHash": "a6db36a31d63"
-          }
-        },
-        "childrenOrder": [
-          "prose:1",
-          "icu:0"
-        ]
-      },
       "page-find-wallet-full-details": {
         "contentHash": "723fcb8e8d6c",
         "anchorHash": "e3b0c44298fc"
@@ -497,10 +459,6 @@
       },
       "page-find-wallet-crops-censorship-resistant-desc": {
         "contentHash": "f99725c9d4b3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-find-wallet-crops-private": {
-        "contentHash": "c63eb6720c6e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-crops-secure": {
@@ -571,12 +529,16 @@
         "contentHash": "685369520128",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-find-wallet-methodology-criterion-pricing": {
+        "contentHash": "01de0a2b9db8",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-find-wallet-methodology-criterion-contact": {
         "contentHash": "a59303094e3a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-eip1559": {
-        "contentHash": "6c62c791cbe1",
+        "contentHash": "7a38980f417a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-ux": {
@@ -865,9 +827,7 @@
       }
     },
     "childrenOrder": [
-      "page-find-wallet-clear",
       "page-find-wallet-description",
-      "page-find-wallet-last-updated",
       "page-find-wallet-meta-description",
       "page-find-wallet-meta-title",
       "page-find-wallet-meta-description-fallback",
@@ -876,6 +836,7 @@
       "page-find-wallet-results-label",
       "page-find-wallet-open-source",
       "page-find-wallet-open-source-desc",
+      "page-find-wallet-source-available",
       "page-find-wallet-non-custodial",
       "page-find-wallet-non-custodial-desc",
       "page-find-wallet-hardware-wallet-support",
@@ -904,6 +865,7 @@
       "page-find-wallet-sell-for-fiat",
       "page-find-wallet-sell-for-fiat-desc",
       "page-find-wallet-network-support",
+      "page-find-wallet-notice-keystone",
       "page-find-wallet-multisig",
       "page-find-wallet-multisig-desc",
       "page-find-wallet-social-recovery",
@@ -914,14 +876,10 @@
       "page-find-wallet-smart-contract",
       "page-find-wallet-advanced",
       "page-find-wallet-advanced-filters",
-      "page-find-wallet-info-updated-on",
-      "page-find-wallet-iOS",
-      "page-find-wallet-android",
-      "page-find-wallet-linux",
-      "page-find-wallet-macOS",
-      "page-find-wallet-windows",
-      "page-find-wallet-chromium",
-      "page-find-wallet-firefox",
+      "page-find-wallet-info-listing-reviewed",
+      "page-find-wallet-info-listing-reviewed-tooltip",
+      "page-find-wallet-info-languages",
+      "page-find-wallet-info-fees",
       "page-find-wallet-hardware",
       "page-find-wallet-new-to-crypto-title",
       "page-find-wallet-new-to-crypto-desc",
@@ -963,14 +921,11 @@
       "page-find-wallet-device",
       "page-find-wallet-filters",
       "page-find-wallet-reset-filters",
-      "page-find-wallet-visit-website",
-      "page-find-wallet-get-wallet",
       "page-find-wallet-full-details",
       "page-find-wallet-related-title",
       "page-find-wallet-show-results",
       "page-find-wallet-crops-censorship-resistant",
       "page-find-wallet-crops-censorship-resistant-desc",
-      "page-find-wallet-crops-private",
       "page-find-wallet-crops-secure",
       "page-find-wallet-empty-results-title",
       "page-find-wallet-empty-results-desc",
@@ -988,6 +943,7 @@
       "page-find-wallet-methodology-criterion-track-record",
       "page-find-wallet-methodology-criterion-maintenance",
       "page-find-wallet-methodology-criterion-honest-info",
+      "page-find-wallet-methodology-criterion-pricing",
       "page-find-wallet-methodology-criterion-contact",
       "page-find-wallet-methodology-criterion-eip1559",
       "page-find-wallet-methodology-criterion-ux",
@@ -1018,5 +974,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

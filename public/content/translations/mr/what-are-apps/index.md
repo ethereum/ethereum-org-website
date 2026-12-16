@@ -50,7 +50,7 @@ summary: "इथेरियमवरील ॲप्स विनामूल�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![इथेरियम डेव्हलपरच्या ब्लॉक बांधणीचे चित्र](./developers-eth-blocks.png)
 
 </div>
 

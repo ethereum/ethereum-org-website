@@ -1,7 +1,7 @@
 ---
 title: "Sıfır bilgi ispatları nedir?"
 metaTitle: "Sıfır bilgi ispatları"
-description: "Yeni başlayanlar için sıfır bilgi ispatlarına teknik olmayan bir giriş."
+description: "Sıfır bilgi ispatları nedir? ZK ispatlarının veriyi açığa çıkarmadan bir talebi nasıl doğruladığına ve Ethereum'un bunları nasıl kullandığına dair yeni başlayanlara uygun bir giriş."
 lang: tr
 ---
 
@@ -38,6 +38,14 @@ Tamamen anonim işlemler için tasarlanmış özel "gizlilik coinleri" vardır. 
 Gizlilik odaklı [blokzincir](/glossary/#blockchain) ağları, sıfır bilgi teknolojisini protokole dahil ederek, [düğümlerin](/glossary/#node) işlem verilerine erişmeye gerek kalmadan işlemleri doğrulamasına olanak tanır. [EIP-7503](https://eips.ethereum.org/EIPS/eip-7503), [Ethereum](/) blokzincirinde yerel özel değer transferlerini mümkün kılacak önerilen bir tasarım örneğidir. Ancak bu tür önerilerin güvenlik, düzenleme ve kullanıcı deneyimi (UX) endişelerinin birleşimi nedeniyle uygulanması zordur.  
 
 **Sıfır bilgi ispatları, halka açık blokzincirlerdeki işlemleri anonimleştirmek için de uygulanmaktadır**. Buna bir örnek, kullanıcıların Ethereum üzerinde özel işlemler gerçekleştirmesine olanak tanıyan merkeziyetsiz, gözetimsiz bir hizmet olan Tornado Cash'tir. Tornado Cash, işlem ayrıntılarını gizlemek ve finansal gizliliği garanti etmek için sıfır bilgi ispatlarını kullanır. Ne yazık ki, bunlar "isteğe bağlı" gizlilik araçları oldukları için yasa dışı faaliyetlerle ilişkilendirilmektedirler. Bunun üstesinden gelmek için, gizliliğin eninde sonunda halka açık blokzincirlerde varsayılan hale gelmesi gerekir. [Ethereum'da gizlilik](/privacy/) hakkında daha fazla bilgi edinin.
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aralık 2026:** Tornado Cash'in ispatları, Ethereum Vakfı'nın [artık güvensiz olarak kabul edilmesi gerektiğini](https://blog.ethereum.org/2026/12/06/bn254-security-warning) söylediği bir eliptik eğri olan BN254'e dayanmaktadır. Kullanıcılarına önümüzdeki haftalarda fonlarını sakince çekmeleri tavsiye edilmektedir. Aynı eğri, aşağıda açıklanan Semaphore ve MACI dahil olmak üzere diğer birçok sıfır bilgi sisteminin temelini oluşturmaktadır.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ### Kimlik koruması {#identity-protection}
 
@@ -140,27 +148,29 @@ Ancak koordinatörün dürüst kaldığı durumlarda MACI, zincir içi oylamanı
 
 ## Sıfır bilgi ispatları nasıl çalışır? {#how-do-zero-knowledge-proofs-work}
 
-Bir sıfır bilgi ispatı, ifadenin içeriğini paylaşmadan veya gerçeği nasıl keşfettiğinizi açıklamadan bir ifadenin doğruluğunu kanıtlamanıza olanak tanır. Bunu mümkün kılmak için sıfır bilgi protokolleri, bazı verileri girdi olarak alan ve çıktı olarak 'doğru' veya 'yanlış' döndüren algoritmalara güvenir.
+Bir sıfır bilgi ispatı, bir ifadenin içeriğini paylaşmadan veya gerçeği nasıl keşfettiğinizi açıklamadan o ifadenin doğruluğunu kanıtlamanıza olanak tanır. Bunu mümkün kılmak için sıfır bilgi protokolleri, bazı verileri girdi olarak alan ve çıktı olarak 'doğru' veya 'yanlış' döndüren algoritmalara dayanır.
 
 Bir sıfır bilgi protokolü aşağıdaki kriterleri karşılamalıdır:
 
-1. **Eksiksizlik**: Girdi geçerliyse, sıfır bilgi protokolü her zaman 'doğru' döndürür. Dolayısıyla, temel ifade doğruysa ve kanıtlayıcı ile doğrulayıcı dürüst davranırsa, kanıt kabul edilebilir.
+1. **Eksiksizlik**: Girdi geçerliyse, sıfır bilgi protokolü her zaman 'doğru' döndürür. Dolayısıyla, temel ifade doğruysa ve kanıtlayıcı ile doğrulayıcı dürüst davranırsa, ispat kabul edilebilir.
 
 2. **Sağlamlık**: Girdi geçersizse, sıfır bilgi protokolünü 'doğru' döndürmesi için kandırmak teorik olarak imkansızdır. Dolayısıyla, yalan söyleyen bir kanıtlayıcı, dürüst bir doğrulayıcıyı geçersiz bir ifadenin geçerli olduğuna inandıramaz (çok küçük bir olasılık payı hariç).
 
-3. **Sıfır bilgi**: Doğrulayıcı, bir ifade hakkında geçerliliği veya yanlışlığı dışında hiçbir şey öğrenmez (ifade hakkında "sıfır bilgiye" sahiptir). Bu gereklilik aynı zamanda doğrulayıcının orijinal girdiyi (ifadenin içeriğini) kanıttan türetmesini de engeller.
+3. **Sıfır bilgi**: Doğrulayıcı, bir ifade hakkında geçerliliği veya yanlışlığı dışında hiçbir şey öğrenmez (ifade hakkında "sıfır bilgiye" sahiptir). Bu gereklilik aynı zamanda doğrulayıcının orijinal girdiyi (ifadenin içeriğini) ispattan türetmesini de engeller.
 
-Temel biçimde, bir sıfır bilgi ispatı üç unsurdan oluşur: **tanık**, **meydan okuma** ve **yanıt**.
+Temel biçimiyle bir sıfır bilgi ispatı üç unsurdan oluşur: **tanık**, **meydan okuma** ve **yanıt**.
 
-- **Tanık**: Bir sıfır bilgi ispatı ile kanıtlayıcı, bazı gizli bilgilerin bilgisini kanıtlamak ister. Gizli bilgi, kanıtın "tanığıdır" ve kanıtlayıcının tanık hakkındaki varsayılan bilgisi, yalnızca bilgiye sahip bir tarafça yanıtlanabilecek bir dizi soru oluşturur. Böylece kanıtlayıcı, rastgele bir soru seçerek, cevabı hesaplayarak ve doğrulayıcıya göndererek kanıtlama sürecini başlatır.
+- **Tanık**: Bir sıfır bilgi ispatı ile kanıtlayıcı, bazı gizli bilgileri bildiğini kanıtlamak ister. Gizli bilgi, ispatın "tanığıdır" ve kanıtlayıcının tanık hakkındaki varsayılan bilgisi, yalnızca bilgiye sahip bir tarafça yanıtlanabilecek bir dizi soru oluşturur. Böylece kanıtlayıcı, rastgele bir soru seçip cevabı hesaplayarak ve doğrulayıcıya göndererek kanıtlama sürecini başlatır.
 
 - **Meydan okuma**: Doğrulayıcı, setten rastgele başka bir soru seçer ve kanıtlayıcıdan bunu yanıtlamasını ister.
 
-- **Yanıt**: Kanıtlayıcı soruyu kabul eder, cevabı hesaplar ve doğrulayıcıya döndürür. Kanıtlayıcının yanıtı, doğrulayıcının ilkinin gerçekten tanığa erişimi olup olmadığını kontrol etmesini sağlar. Kanıtlayıcının körü körüne tahmin etmediğinden ve doğru cevapları tesadüfen almadığından emin olmak için doğrulayıcı sorulacak daha fazla soru seçer. Bu etkileşimi birçok kez tekrarlayarak, kanıtlayıcının tanık bilgisini taklit etme olasılığı, doğrulayıcı tatmin olana kadar önemli ölçüde düşer.
+- **Yanıt**: Kanıtlayıcı soruyu kabul eder, cevabı hesaplar ve doğrulayıcıya geri döndürür. Kanıtlayıcının yanıtı, doğrulayıcının ilkinin gerçekten tanığa erişimi olup olmadığını kontrol etmesini sağlar. Kanıtlayıcının körü körüne tahmin etmediğinden ve doğru cevapları tesadüfen bulmadığından emin olmak için doğrulayıcı sorulacak daha fazla soru seçer. Bu etkileşimi birçok kez tekrarlayarak, kanıtlayıcının tanık bilgisini taklit etme olasılığı, doğrulayıcı tatmin olana kadar önemli ölçüde düşer.
 
 Yukarıdakiler, 'etkileşimli bir sıfır bilgi ispatının' yapısını açıklamaktadır. Erken dönem sıfır bilgi protokolleri, bir ifadenin geçerliliğini doğrulamanın kanıtlayıcılar ve doğrulayıcılar arasında karşılıklı iletişim gerektirdiği etkileşimli kanıtlamayı kullanıyordu.
 
-Etkileşimli ispatların nasıl çalıştığını gösteren iyi bir örnek, Jean-Jacques Quisquater'in ünlü [Ali Baba'nın mağarası hikayesidir](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave). Hikayede Peggy (kanıtlayıcı), Victor'a (doğrulayıcı) sihirli bir kapıyı açacak gizli ifadeyi bildiğini, ifadeyi açığa çıkarmadan kanıtlamak ister.
+Etkileşimli ispatların nasıl çalıştığını gösteren iyi bir örnek, Jean-Jacques Quisquater'in ünlü [Ali Baba mağarası hikayesidir](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave). Hikayede Peggy (kanıtlayıcı), Victor'a (doğrulayıcı) sihirli bir kapıyı açacak gizli ifadeyi bildiğini, ifadeyi açıklamadan kanıtlamak ister. Mağara, arkasında kapı olan bir halka şeklindedir. Victor dışarıda beklerken Peggy herhangi bir taraftan içeri girer, ardından Victor onun hangi taraftan geri dönmesi gerektiğini seslenir. Eğer ifadeyi biliyorsa, bunu her zaman yapabilir; bilmiyorsa, her turda yalnızca %50 şansı vardır, bu nedenle birçok turdan sonra Victor ifadeyi hiç duymadan ikna olur.
+
+<ZkProofGameDiagram />
 
 ### Etkileşimsiz sıfır bilgi ispatları {#non-interactive-zero-knowledge-proofs}
 

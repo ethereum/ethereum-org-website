@@ -29,7 +29,7 @@ Digitální feudalismus: vy tvoříte obsah, budujete komunity, generujete data.
 
 Jejich podmínky se změní. Vaše práce zmizí. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Postava průzkumníka z videohry stojící před zablokovanými dveřmi](./tarrance-image-1.png)
 
 Nikde není digitální feudalismus tak zřejmý jako v herním průmyslu.
 
@@ -37,13 +37,13 @@ Když herní vydavatel Ubisoft vypnul hru The Crew, zrušil zároveň každému 
 
 Hnutí [„Stop Killing Games“](https://en.wikipedia.org/wiki/Stop_Killing_Games) existuje proto, že hráči už toho mají dost. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Snímek obrazovky z videohry s odebraným přístupem uživatele](./tarrance-2.png)
 
 Je to součást legendárního příběhu o vzniku Etherea.
 
 Když Blizzard oslabil postavu ve World of Warcraft, za kterou hrál Vitalik Buterin (spoluzakladatel Etherea), uvědomil si to nebezpečí: centralizovaná kontrola znamená, že vše, co vybudujete, může být z rozmaru zničeno. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Postava průzkumníka z videohry prohlížející si runy](./tarrance-3.png) 
 
 I když hry přežijí, vše, co vybudujete, je v ohrožení.
 
@@ -59,7 +59,7 @@ Když byla ukončena hra Star Wars Galaxies, tisíce lidí se přihlásily, aby 
 
 Odpalovali ohňostroje a loučili se. Byl to pohřeb světa, který vybudovali a milovali, ale nikdy nevlastnili. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Snímek obrazovky herní krajiny a komunity během herní události při ukončení hry Star Wars Galaxies](./tarrance-4.png) 
 
 ## Co se stane, když hráči ovládají své světy {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Je to konec digitálního feudalismu a začátek nové společenské smlouvy.
 
 Digitální Deklarace práv.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Ilustrace digitální deklarace práv](./tarrance-5.png) 
 
 Duch [onchain hraní](/gaming/) je duchem open-source.
 
@@ -77,13 +77,13 @@ Když Unity zradilo herní vývojáře zavedením poplatků za běhové prostře
 
 Nyní onchain enginy jako [Dojo](https://dojoengine.org/) nabízejí herním studiím alternativu k vydávání her na centralizovaných serverech.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Snímek obrazovky obrázku kampaně s textem 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Richard Garfield vytvořil první miliardovou značku společnosti Hasbro, *Magic: The Gathering*. 
 
 Nyní vyvíjí onchain hry, aby hráči mohli „tyto hry hrát i poté, co je přestaneme oficiálně podporovat.“
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Obrázek balíčku karet Magic: The Gathering](./tarrance-7.png) 
 
 Začalo to [projektem Loot](https://www.lootproject.com/), za kterým stojí [Dom Hofmann](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Začalo to [projektem Loot](https://www.lootproject.com/), za kterým stojí [Do
 - Tvůrci jako [Cartridge](https://cartridge.gg/) to proměnili ve skutečnost.
 - Enginy jako [Dojo](https://dojoengine.org/) dělají světy ve výchozím nastavení otevřené.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Balíček Loot NFT se seznamem osmi položek: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Pokud chcete vědět, jaký je to pocit uniknout z digitálního feudalismu, nevěřte mi jen tak na slovo.
 
@@ -101,7 +101,7 @@ Zahrajte si [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 Budoucnost, o které mluvím? Už je tady.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Snímek obrazovky z videohry Loot Survivor zobrazující rytíře bojujícího s monstrem](./tarrance-9.png) 
 
 ## Jak nechat krypto zmizet {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Když se vypnou herní servery, jedinečné světy a kultura se obrátí v prach
 
 Požár byl nevyhnutelný. Centralizace byla volba. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Ilustrace hořících knih](./tarrance-10.png) 
 
 Budování onchain her neznamená stavět bezpečnější trezor pro vaše světy.
 
@@ -157,7 +157,7 @@ Znamená to dát jim tiskařský lis: schopnost existovat všude najednou.
 
 Kopírované, rozšiřované, přestavované, zachované, nikoli zamčené za jedinými dveřmi. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Ilustrace mapy světa se zářícími uzly propojujícími jednotlivé země](./tarrance-11.png) 
 
 Když je kód onchain:
 
@@ -179,7 +179,7 @@ Když vlastníte svůj svět, hodnota proudí skrze vás, ne od vás.
 
 To není jen lepší hraní. Je to svoboda. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Postava průzkumníka z videohry dívající se na zářící Zemi na noční obloze plné planet podobných Zemi](./tarrance-12.png) 
 
 <Divider />
 
