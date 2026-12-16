@@ -13,6 +13,14 @@ lang: pl
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Grudzień 2026:** Weryfikator Solidity wdrażany w tym samouczku (`HonkVerifier`, wygenerowany przez Barretenberg) sprawdza dowody na BN254, krzywej eliptycznej, która według Fundacji Ethereum [powinna być teraz traktowana jako niebezpieczna](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Samouczek nadal pozwala nauczyć się, jak dowody z wiedzą zerową działają w aplikacji. Uruchom go na lokalnym łańcuchu lub w sieci testowej i nie używaj tego projektu do przechowywania rzeczywistej wartości.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Wprowadzenie {#introduction}
 
 W przeciwieństwie do [rollupów](/developers/docs/scaling/zk-rollups/), sieci [Plasma](/developers/docs/scaling/plasma) wykorzystują sieć główną Ethereum do zapewnienia integralności, ale nie dostępności. W tym artykule napiszemy aplikację, która zachowuje się jak Plasma, gdzie Ethereum gwarantuje integralność (brak nieautoryzowanych zmian), ale nie dostępność (scentralizowany komponent może ulec awarii i unieruchomić cały system).
