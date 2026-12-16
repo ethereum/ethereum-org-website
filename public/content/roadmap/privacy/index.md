@@ -47,7 +47,7 @@ Two protocol-level upgrades address this problem together:
 
 [**EIP-8141 (Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8141) introduces a new transaction type that splits transactions into segments for signature validation and fee authorization, and for the actual transaction instructions. Frame transactions allow [smart accounts](/roadmap/account-abstraction/) to define their own signature schemes and use external contracts to cover gas fees. Strict sandboxing rules in the mempool prevent these transactions from opening the network to denial-of-service attacks.
 
-Frame transactions are scheduled for Ethereum's [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features, the next network upgrade after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). The same upgrade will also allow smart accounts to adopt [quantum-safe signatures](/roadmap/security/quantum-resistance/) before the full post-quantum network transition is complete.
+Frame transactions are scheduled for Ethereum's [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features, the next network upgrade after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). Frame transactions could also let accounts verify [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts). Changing how a payment is authorized does not by itself hide the sender or the amount.
 
 <ExpandableCard title="How do frame transactions (EIP-8141) enable privacy?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -62,8 +62,6 @@ Frame transactions give users the flexibility to build privacy-preserving transa
 <VideoWatch slug="eip-7805-focil-explained" />
 
 A second vulnerable point for user privacy is how Ethereum tracks the order of transactions, called the sequential nonce system. In the standard Ethereum account model, every account uses a single, linearly incrementing counter. If one private transaction is delayed in the mempool, all subsequent transactions from that account stall behind it. The nonce sequence also lets network observers link multiple transactions back to the same originating account, undermining privacy.
-
-The same flexibility has a second use. An account could check a [quantum-resistant signature](/roadmap/security/quantum-resistance/#protecting-accounts) when authorizing a payment. Changing the signature alone does not hide the sender or the amount.
 
 [**EIP-8250 (Keyed Nonces for Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8250), currently being considered for Hegotá, resolves this by allowing a single account to manage multiple parallel transaction sequences simultaneously. Users can execute many private transactions across different contexts at the same time, and observers can no longer reliably correlate distinct activities back to the same parent account.
 
