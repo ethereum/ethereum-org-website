@@ -297,7 +297,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                         {t("page-wallets-seed-phrase-snippet")}
                       </p>
                     </div>
-                    <p>{t("page-wallets-seed-phrase-write-down")}</p>
+                    <p>
+                      <Translation id="page-wallets:page-wallets-seed-phrase-write-down" />
+                    </p>
                   </HorizontalCard>
                   <HorizontalCard
                     key="2"
