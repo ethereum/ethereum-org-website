@@ -24,16 +24,16 @@ published: 2025-03-15
 </AlertContent>
 </Alert>
 
-_區塊鏈上沒有秘密_。發布在區塊鏈上的所有內容都公開讓所有人閱讀。這是必要的，因為區塊鏈的基礎是任何人都能夠驗證它。然而，遊戲通常依賴於秘密狀態。例如，如果您可以直接進入區塊鏈瀏覽器查看地圖，那麼[踩地雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)遊戲就完全沒有意義了。
+_區塊鏈上沒有秘密_。發佈在區塊鏈上的所有內容都對所有人公開。這是必要的，因為區塊鏈的基礎是任何人都能夠驗證它。然而，遊戲通常依賴於秘密狀態。例如，如果您可以直接進入區塊鏈瀏覽器查看地圖，那麼[踩地雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)遊戲就完全沒有意義了。
 
 最簡單的解決方案是使用[伺服器元件](/developers/tutorials/server-components/)來保存秘密狀態。然而，我們使用區塊鏈的原因是為了防止遊戲開發者作弊。我們需要確保伺服器元件的誠實性。伺服器可以提供狀態的雜湊，並使用[零知識證明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)來證明用於計算移動結果的狀態是正確的。
 
 閱讀本文後，您將了解如何建立這種保存秘密狀態的伺服器、用於顯示狀態的用戶端，以及用於兩者之間通訊的鏈上元件。我們使用的主要工具將是：
 
-| 工具                                          | 目的                                                    | 驗證版本            |
+| 工具                                          | 用途                                                    | 驗證版本 |
 | --------------------------------------------- | ------------------------------------------------------- | ------------------: |
 | [Zokrates](https://zokrates.github.io/)       | 零知識證明及其驗證                                      |               1.1.9 |
-| [Typescript](https://www.typescriptlang.org/) | 伺服器和用戶端的程式語言                                |               5.4.2 |
+| [TypeScript](https://www.typescriptlang.org/) | 伺服器和用戶端的程式語言                                |               5.4.2 |
 | [Node](https://nodejs.org/en)                 | 執行伺服器                                              |             20.18.2 |
 | [Foundry](https://getfoundry.sh/)             | 本地區塊鏈與合約部署                                    |               1.0.0 |
 | [Viem](https://viem.sh/)                      | 與區塊鏈通訊                                            |              2.9.20 |

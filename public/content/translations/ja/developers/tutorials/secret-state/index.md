@@ -478,7 +478,7 @@ const calculateMapHash = function (hashMe: boolean[][]): string {
 出力は`"31337"`の形式の文字列、つまり引用符で囲まれた10進数です。しかし、`viem`に必要な出力は`0x60A7`の形式の16進数です。そのため、`.slice(1,-1)`を使用して引用符を削除し、残りの文字列（10進数）を`BigInt`に渡して[`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)に変換します。`.toString(16)`はこの`BigInt`を16進数の文字列に変換し、`"0x"+`は16進数のマーカーを追加します。
 
 ```typescript
-// Dig and return a zero knowledge proof of the result
+// 掘って、結果のゼロ知識証明 (Cryptographic proof that something is true without revealing the underlying data.)を返す
 // (サーバーサイドコード)
 ```
 

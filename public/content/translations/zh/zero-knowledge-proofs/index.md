@@ -42,7 +42,7 @@ lang: zh
 <Alert variant="warning">
 <AlertContent>
 <AlertDescription>
-**2026 年 12 月：**Tornado Cash 的证明依赖于 BN254，这是一种椭圆曲线，以太坊基金会表示[现在应将其视为不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。建议其用户在未来几周内冷静提取资金。相同的曲线也是许多其他零知识系统的基础，包括下文描述的 Semaphore 和 MACI。
+<strong>2026 年 12 月：</strong>Tornado Cash 的证明依赖于 BN254，这是一种椭圆曲线，以太坊基金会表示[现在应将其视为不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。建议其用户在未来几周内冷静提取资金。相同的曲线也是许多其他零知识系统的基础，包括下文描述的 Semaphore 和 MACI。
 </AlertDescription>
 </AlertContent>
 </Alert>
