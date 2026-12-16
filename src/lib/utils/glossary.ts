@@ -297,8 +297,13 @@ export const glossaryHtmlToMarkdown = (
         (_, double?: string, single?: string, text = "") => {
           const href = double ?? single
           if (!href) return text
-          // The markdown copy has no term anchors, so in-page links go to the HTML page
-          return `[${text}](${href.startsWith("#") ? glossaryPath + href : href})`
+          // The markdown copy has no term anchors, so glossary links go to the locale's HTML page
+          const glossaryHref = href.startsWith("#")
+            ? glossaryPath + href
+            : href.startsWith("/glossary/")
+              ? glossaryPath + href.slice("/glossary/".length)
+              : href
+          return `[${text}](${glossaryHref})`
         }
       )
       .replace(/<\/?(strong|b)>/g, "**")

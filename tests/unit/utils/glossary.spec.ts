@@ -104,7 +104,7 @@ for (const [locale, base] of [
               id: "recovery-phrase",
               term,
               definition:
-                '<a href="#wallet">Wallet</a> <a href="/security/">Security</a>',
+                '<a href="#wallet">Wallet</a> <a href="/glossary/#block">Block</a> <a href="/security/">Security</a>',
             },
           ],
         },
@@ -115,7 +115,7 @@ for (const [locale, base] of [
     })
     expect(markdown).toContain(`[${term}](${base}#recovery-phrase)`)
     expect(markdown).toContain(
-      `[Wallet](${base}#wallet) [Security](/security/)`
+      `[Wallet](${base}#wallet) [Block](${base}#block) [Security](/security/)`
     )
   })
 }
