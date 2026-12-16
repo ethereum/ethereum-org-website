@@ -13,6 +13,14 @@ lang: zh
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+<strong>2026 年 12 月：</strong>本教程部署的 Solidity 验证者（`HonkVerifier`，由 Barretenberg 生成）基于 BN254 检查证明，以太坊基金会表示该椭圆曲线[现在应被视为不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。本教程仍然适用于学习零知识证明如何融入应用程序。请在本地链或测试网上运行它，并且不要使用此设计来持有实际资金。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 简介 {#introduction}
 
 与[汇总](/developers/docs/scaling/zk-rollups/)相反，[等离子体](/developers/docs/scaling/plasma)使用以太坊主网来保证完整性，但不保证可用性。在本文中，我们将编写一个行为类似等离子体的应用程序，由以太坊保证完整性（没有未经授权的更改），但不保证可用性（中心化组件可能会宕机并使整个系统瘫痪）。

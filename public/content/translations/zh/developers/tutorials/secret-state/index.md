@@ -16,22 +16,30 @@ lang: zh
 published: 2025-03-15
 ---
 
-_区块链上没有秘密_。发布在区块链上的所有内容都对所有人公开可见。这是必要的，因为区块链的基础是任何人都可以验证它。然而，游戏通常依赖于秘密状态。例如，如果你可以直接去区块链浏览器上查看地图，那么[扫雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)游戏就完全没有意义了。
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026 年 12 月：** Zokrates 默认在 BN254 上生成验证者，这也是本教程部署的验证者。以太坊基金会表示，BN254 [现在应被视为不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。本教程对于学习该模式仍然有用。请在本地链或测试网上运行它，不要依赖此验证者来保护任何有价值的东西。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
+_区块链上没有秘密_。发布在区块链上的所有内容都向所有人公开。这是必要的，因为区块链的基础是任何人都可以验证它。然而，游戏通常依赖于秘密状态。例如，如果你可以直接在区块链浏览器上看到地图，那么[扫雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)游戏就完全没有意义了。
 
 最简单的解决方案是使用[服务器组件](/developers/tutorials/server-components/)来保存秘密状态。然而，我们使用区块链的原因是为了防止游戏开发者作弊。我们需要确保服务器组件的诚实性。服务器可以提供状态的哈希，并使用[零知识证明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)来证明用于计算移动结果的状态是正确的。
 
 阅读本文后，你将了解如何创建这种保存秘密状态的服务器、用于显示状态的客户端，以及用于两者之间通信的链上组件。我们将使用的主要工具包括：
 
-| 工具                                          | 用途                                                 | 已验证版本 |
+| 工具                                          | 用途                                                    | 验证版本            |
 | --------------------------------------------- | ------------------------------------------------------- | ------------------: |
-| [Zokrates](https://zokrates.github.io/)       | 零知识证明及其验证            |               1.1.9 |
-| [TypeScript](https://www.typescriptlang.org/) | 用于服务器和客户端的编程语言 |               5.4.2 |
-| [Node](https://nodejs.org/en)                 | 运行服务器                                      |             20.18.2 |
-| [Foundry](https://getfoundry.sh/)             | 本地区块链和合约部署                |               1.0.0 |
-| [Viem](https://viem.sh/)                      | 与区块链通信                       |              2.9.20 |
-| [MUD](https://mud.dev/)                       | 链上数据管理                                 |              2.0.12 |
-| [React](https://react.dev/)                   | 客户端用户界面                                   |              18.2.0 |
-| [Vite](https://vitejs.dev/)                   | 提供客户端代码服务                                 |               4.2.1 |
+| [Zokrates](https://zokrates.github.io/)       | 零知识证明及其验证                                      |               1.1.9 |
+| [TypeScript](https://www.typescriptlang.org/) | 用于服务器和客户端的编程语言                            |               5.4.2 |
+| [Node](https://nodejs.org/en)                 | 运行服务器                                              |             20.18.2 |
+| [Foundry](https://getfoundry.sh/)             | 本地区块链和合约部署                                    |               1.0.0 |
+| [Viem](https://viem.sh/)                      | 与区块链通信                                            |              2.9.20 |
+| [MUD](https://mud.dev/)                       | 链上数据管理                                            |              2.0.12 |
+| [React](https://react.dev/)                   | 客户端用户界面                                          |              18.2.0 |
+| [Vite](https://vitejs.dev/)                   | 提供客户端代码                                          |               4.2.1 |
 
 ## 扫雷游戏示例 {#minesweeper}
 
