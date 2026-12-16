@@ -6,17 +6,19 @@ lang: en
 template: static
 ---
 
-<FeaturedText>Imagine sending a friend 0.1 ETH. Behind that simple payment, your wallet proves you authorized it and Ethereum checks that it follows the rules.</FeaturedText>
+Imagine sending a friend 0.1 ETH. Behind that simple payment, your wallet proves you authorized it and Ethereum checks that it follows the rules.
 
 Quantum computing and artificial intelligence (AI) are changing the security assumptions that make both of these steps possible. The same questions matter for banks, browsers and other digital services.
 
-<ButtonLink href="https://pq.ethereum.org/">Explore Ethereum's post-quantum and AI security work</ButtonLink>
+<ButtonLink href="https://pq.ethereum.org/">Explore the security initiative</ButtonLink>
+
+## Two emerging security challenges {#challenges}
 
 <Grid columns={2}>
 
-<Card size="lg" title="Quantum computing" description="Could someone forge the proof that you approved a payment?" ctaLabel="Quantum resistance roadmap" href="/roadmap/security/quantum-resistance/" />
+<Card size="lg" title="Quantum computing" description="Could someone forge the proof that you approved a payment?" ctaLabel="Quantum roadmap" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="Artificial intelligence" description="Could someone find a mistake in the software that processes your payment?" ctaLabel="AI resilience roadmap" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="Artificial intelligence" description="Could someone find a mistake in the software that processes your payment?" ctaLabel="AI roadmap" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 
