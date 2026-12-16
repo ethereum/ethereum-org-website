@@ -28,7 +28,7 @@ Upgrading early is like changing the locks before anyone has a key that fits. It
 
 ## How is Ethereum preparing? {#the-plan}
 
-Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that quantum computers are not known to break. The work covers three areas.
+Ethereum researchers are working on replacements for vulnerable cryptography, including methods based on hash functions. Ethereum already uses hash functions, which are expected to remain secure against quantum attacks when used with appropriate parameters. The work covers three areas.
 
 ### Protecting accounts {#protecting-accounts}
 
@@ -36,7 +36,7 @@ Ethereum plans to replace the parts at risk with methods based on hash functions
 
 ### Protecting the network {#protecting-the-network}
 
-Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check.
+Validators sign votes constantly, so larger post-quantum signatures create a challenge for network bandwidth and verification. Researchers are exploring ways to keep consensus efficient, including combining many signatures into a small proof. The approach and the upgrade in which validators switch are still being decided.
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
@@ -46,7 +46,7 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 Teams first test proposed changes on development networks. Once clients agree on the rules, a network upgrade can enable them on Mainnet. Accounts, validators and applications can adopt the new methods at different times.
 
-For example, registering a new validator key prepares the network for a later change. Validators still use the existing rules to sign votes until consensus clients switch to the new verification rules.
+For example, [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) in the planned [Hegotá upgrade](/roadmap/hegota/) would allow validators and block builders to register post-quantum public keys. Registration alone does not activate the new signing rules. Consensus clients need to agree on the switch. Network targets are also distinct from the time when each wallet or application will be ready to adopt the changes.
 
 [Track proposals and milestones on the post-quantum plan](https://pq.ethereum.org/plan/)
 
