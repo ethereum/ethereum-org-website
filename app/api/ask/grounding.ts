@@ -246,9 +246,9 @@ export const buildMessages = (
 const MAX_SECTION_CHARS = 2500
 
 /**
- * A sibling site's `llms-full.txt`, one excerpt per `###` or `####` section. Each page
- * opens with `## Title` and a `- Page: <url>` line; a section cites its own `- Link:`
- * anchor on that page when it has one, else the page.
+ * A sibling site's `llms-full.txt`: one excerpt per page lead and per `###`/`####`
+ * section, citing the most specific `- Page:` or `- Link:` it carries. Root-relative
+ * links are made absolute, or the answer would link them to ethereum.org.
  */
 export const sectionsFromLlmsText = (text: string, site: string): Excerpt[] => {
   const sections: Excerpt[] = []
@@ -258,11 +258,17 @@ export const sectionsFromLlmsText = (text: string, site: string): Excerpt[] => {
   const close = () => {
     const body = current?.text.trim()
     if (current && body && current.url) {
-      sections.push({ ...current, text: body.slice(0, MAX_SECTION_CHARS) })
+      const origin = new URL(current.url).origin
+      sections.push({
+        ...current,
+        text: body
+          .replace(/\]\((\/[^)\s]*)\)/g, `](${origin}$1)`)
+          .slice(0, MAX_SECTION_CHARS),
+      })
     }
     current = undefined
   }
-  for (const line of text.split("\n")) {
+  for (const line of text.replace(/\r/g, "").split("\n")) {
     const heading = /^(#{2,4}) (.+)$/.exec(line)
     if (heading) {
       close()
@@ -270,25 +276,23 @@ export const sectionsFromLlmsText = (text: string, site: string): Excerpt[] => {
       if (hashes.length === 2) {
         page = { title, url: "" }
         parent = ""
-        continue
-      }
-      if (hashes.length === 3) parent = title
+      } else if (hashes.length === 3) parent = title
+      // Titled by the section, so two sections of one page stay apart in the sources.
       current = {
         url: page.url,
         headings: [
-          `${site}: ${page.title}`,
+          `${site}: ${title}`,
+          ...(hashes.length > 2 ? [page.title] : []),
           ...(hashes.length === 4 && parent ? [parent] : []),
-          title,
         ],
         text: "",
       }
       continue
     }
-    const pageUrl = /^- Page: (https:\/\/\S+)$/.exec(line)
-    const link = /^- Link: (https:\/\/\S+)$/.exec(line)
-    if (pageUrl && !current) page.url = pageUrl[1]
-    else if (current && link && page.url && link[1].startsWith(page.url)) {
-      current.url = link[1]
+    const cited = /^- (Page|Link): (https:\/\/\S+)$/.exec(line)
+    if (cited && current) {
+      if (!page.url) page.url = cited[2]
+      current.url = cited[2]
     } else if (current && line !== "---") current.text += `${line}\n`
   }
   close()
@@ -296,18 +300,19 @@ export const sectionsFromLlmsText = (text: string, site: string): Excerpt[] => {
 }
 
 /**
- * The sections that best match the question: rarer words weigh more, and a word in a
- * section's heading counts extra. Words of four letters or more match as prefixes,
- * all-letter words of six or more less their last two letters ("migrate" finds
- * "migration"). Sections matching nothing are left out.
+ * Plain word overlap, weighted so a rare word outweighs a common one repeated, and the
+ * referral's own trigger words most of all: they name what the question is about.
  */
 export const rankSections = (
   sections: Excerpt[],
   question: string,
-  limit = 3
+  limit = 3,
+  focus = ""
 ): Excerpt[] => {
   const words = [...new Set(keywordQuery(question).split(" "))].filter(Boolean)
   if (!words.length) return []
+  const focused = new Set(keywordQuery(focus).split(" "))
+  // "migrate" finds "migration"; "pqai27" stays exact.
   const matches = (word: string) => {
     const stem = /^\p{L}{6,}$/u.test(word) ? word.slice(0, -2) : word
     return (token: string) =>
@@ -315,7 +320,12 @@ export const rankSections = (
   }
   const tokenised = sections.map((section) => ({
     section,
-    heading: normaliseQuery(section.headings.slice(1).join(" ")).split(" "),
+    heading: normaliseQuery(
+      [
+        section.headings[0].split(": ").slice(1).join(": "),
+        ...section.headings.slice(1),
+      ].join(" ")
+    ).split(" "),
     body: normaliseQuery(section.text).split(" "),
   }))
   const weight = new Map(
@@ -324,7 +334,8 @@ export const rankSections = (
         ({ body, heading }) =>
           heading.some(matches(word)) || body.some(matches(word))
       ).length
-      return [word, Math.log(1 + sections.length / (1 + containing))]
+      const idf = Math.log(1 + sections.length / (1 + containing))
+      return [word, focused.has(word) ? idf * 3 : idf]
     })
   )
   return tokenised
@@ -335,7 +346,7 @@ export const rankSections = (
         const idf = weight.get(word) ?? 0
         return (
           sum +
-          (count ? idf * (1 + Math.log(count)) : 0) +
+          (count ? idf * (1 + 0.5 * Math.log(count)) : 0) +
           (heading.some(matches(word)) ? idf * 2 : 0)
         )
       }, 0),

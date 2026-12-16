@@ -193,27 +193,28 @@ const groundRecords = async (
 
 /**
  * A sibling site's current pages on the question. Cached for an hour, so an edit there
- * reaches answers within one without a deploy here; unreachable means none.
+ * reaches answers within one without a deploy here. Any failure means none, never an
+ * error: the ethereum.org excerpts still answer.
  */
 const siblingExcerpts = async (
   question: string,
-  source?: string,
-  site = ""
+  referral?: { source?: string; name: string; trigger: string }
 ): Promise<Excerpt[]> => {
-  if (!source) return []
-  const response = await fetch(source, {
-    next: { revalidate: 3600 },
-    signal: AbortSignal.timeout(5000),
-  }).catch(() => null)
-  if (!response?.ok) {
-    console.error("[ask] %s unavailable: %s", source, response?.status)
+  if (!referral?.source) return []
+  try {
+    const response = await fetch(referral.source, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const sections = sectionsFromLlmsText(await response.text(), referral.name)
+    // A format change there would otherwise empty this silently.
+    if (!sections.length) throw new Error("no sections parsed")
+    return rankSections(sections, question, SIBLING_SECTIONS, referral.trigger)
+  } catch (error) {
+    console.error("[ask] %s unusable:", referral.source, error)
     return []
   }
-  return rankSections(
-    sectionsFromLlmsText(await response.text(), site),
-    question,
-    SIBLING_SECTIONS
-  )
 }
 
 /** Each page's opening paragraph; `item_priority` is highest at the top of the page. */
@@ -278,7 +279,7 @@ export async function POST(request: Request) {
       locale
     ),
     retrieve(question, locale),
-    siblingExcerpts(question, referral?.source, referral?.name),
+    siblingExcerpts(question, referral),
   ])
   const grouped = groupExcerpts([...ground, ...records], {
     maxPages: MAX_PAGES - sibling.length,

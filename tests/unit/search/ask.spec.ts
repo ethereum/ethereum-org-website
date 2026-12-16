@@ -506,7 +506,7 @@ test.describe("sibling site sections", () => {
     "",
     "## Questions",
     "",
-    "> Intro the parser skips.",
+    "> Answers to common questions.",
     "",
     "- Page: https://pq.example/faq/",
     "",
@@ -514,7 +514,7 @@ test.describe("sibling site sections", () => {
     "",
     "#### Do I need to move my ETH?",
     "",
-    "Not today. Treat any migration message as a scam.",
+    "Not today. Treat any migration message as a [scam](/faq/#scams).",
     "",
     "- Link: https://pq.example/faq/#move",
     "",
@@ -524,36 +524,48 @@ test.describe("sibling site sections", () => {
     "",
     "---",
     "",
-    "## Glossary",
+    "## The plan",
     "",
-    "- Page: https://pq.example/glossary/",
+    "- Page: https://pq.example/plan/",
     "",
-    "### Bunker mode",
+    "#### Today",
     "",
-    "An opt-in setup, not recommended for most users.",
+    "Bunker mode is opt-in and not recommended for most users.",
+    "",
+    "#### Later",
+    "",
+    "A mode for quantum wallets, wallet upgrades for quantum wallets.",
   ].join("\n")
   const sections = sectionsFromLlmsText(llms, "pq.example")
 
-  test("one excerpt per section, citing its own anchor or else its page", () => {
-    expect(sections.map(({ url, headings }) => [url, headings])).toEqual([
-      [
-        "https://pq.example/faq/#move",
-        ["pq.example: Questions", "Your ETH", "Do I need to move my ETH?"],
-      ],
-      ["https://pq.example/faq/", ["pq.example: Questions", "Timeline"]],
-      ["https://pq.example/glossary/", ["pq.example: Glossary", "Bunker mode"]],
+  test("one excerpt per page lead and section, titled by section", () => {
+    expect(sections.map(({ url, headings }) => [url, headings[0]])).toEqual([
+      ["https://pq.example/faq/", "pq.example: Questions"],
+      ["https://pq.example/faq/#move", "pq.example: Do I need to move my ETH?"],
+      ["https://pq.example/faq/", "pq.example: Timeline"],
+      ["https://pq.example/plan/", "pq.example: Today"],
+      ["https://pq.example/plan/", "pq.example: Later"],
     ])
-    expect(sections[0].text).not.toContain("- Link:")
+    expect(sections[1].text).not.toContain("- Link:")
+  })
+
+  test("makes root-relative links absolute on the sibling's origin", () => {
+    // Left relative, the answer would link them to ethereum.org.
+    expect(sections[1].text).toContain("[scam](https://pq.example/faq/#scams)")
   })
 
   test("ranks by the question's words, stems included", () => {
-    expect(rankSections(sections, "Should I use bunker mode?")[0].url).toBe(
-      "https://pq.example/glossary/"
-    )
     // "migrate" finds "migration".
     expect(
       rankSections(sections, "someone says I must migrate my eth")[0].url
     ).toBe("https://pq.example/faq/#move")
     expect(rankSections(sections, "staking rewards")).toEqual([])
+  })
+
+  test("the referral's trigger outweighs common words repeated", () => {
+    const question = "should I use bunker mode for my quantum wallet"
+    expect(
+      rankSections(sections, question, 1, "bunker mode")[0].headings[0]
+    ).toBe("pq.example: Today")
   })
 })
