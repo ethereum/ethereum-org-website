@@ -400,6 +400,10 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                 href: "/security/",
                 children: t("additional-reading-security"),
               },
+              {
+                href: "/pqai/",
+                children: t("additional-reading-pqai"),
+              },
               { href: "/gas/", children: t("additional-reading-gas") },
               { href: "/bridges/", children: t("additional-reading-bridges") },
               {
