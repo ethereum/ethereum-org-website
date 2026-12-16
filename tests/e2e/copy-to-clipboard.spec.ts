@@ -2,7 +2,12 @@ import { expect, test } from "@playwright/test"
 
 const PAGE_URL = "/developers/docs/smart-contracts/"
 
-test.use({ permissions: ["clipboard-read", "clipboard-write"] })
+test.skip(
+  ({ browserName }) => browserName !== "chromium",
+  "clipboard permissions are Chromium-only"
+)
+
+test.use({ permissions: ["clipboard-write"] })
 
 test("copied label lasts the full timeout after the latest copy", async ({
   page,
