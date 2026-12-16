@@ -18,12 +18,15 @@ import {
   buildMessages,
   Citations,
   citedSources,
+  type Excerpt,
   groupExcerpts,
   isBareBuyName,
   keywordQuery,
   matchBuyQuery,
   matchReferral,
+  rankSections,
   type RetrievedRecord,
+  sectionsFromLlmsText,
   sitePath,
   withLeads,
 } from "./grounding"
@@ -31,6 +34,8 @@ import {
 /** Records pulled for grounding, before grouping collapses them to one per page. */
 const RETRIEVE = 60
 const MAX_PAGES = 8
+/** Sibling-site sections cited ahead of ethereum.org's pages, within MAX_PAGES. */
+const SIBLING_SECTIONS = 3
 const MAX_TOKENS = 1200
 const TIMEOUT_MS = 45_000
 
@@ -186,6 +191,31 @@ const groundRecords = async (
   })
 }
 
+/**
+ * A sibling site's current pages on the question. Cached for an hour, so an edit there
+ * reaches answers within one without a deploy here; unreachable means none.
+ */
+const siblingExcerpts = async (
+  question: string,
+  source?: string,
+  site = ""
+): Promise<Excerpt[]> => {
+  if (!source) return []
+  const response = await fetch(source, {
+    next: { revalidate: 3600 },
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => null)
+  if (!response?.ok) {
+    console.error("[ask] %s unavailable: %s", source, response?.status)
+    return []
+  }
+  return rankSections(
+    sectionsFromLlmsText(await response.text(), site),
+    question,
+    SIBLING_SECTIONS
+  )
+}
+
 /** Each page's opening paragraph; `item_priority` is highest at the top of the page. */
 const leadParagraphs = async (
   paths: string[],
@@ -240,7 +270,7 @@ export async function POST(request: Request) {
     )
   }
   const referral = matchReferral(question)
-  const [ground, records] = await Promise.all([
+  const [ground, records, sibling] = await Promise.all([
     groundRecords(
       referral?.ground ?? [],
       question,
@@ -248,11 +278,12 @@ export async function POST(request: Request) {
       locale
     ),
     retrieve(question, locale),
+    siblingExcerpts(question, referral?.source, referral?.name),
   ])
   const grouped = groupExcerpts([...ground, ...records], {
-    maxPages: MAX_PAGES,
+    maxPages: MAX_PAGES - sibling.length,
   })
-  if (!grouped.length) {
+  if (!grouped.length && !sibling.length) {
     // A local payment app or exchange: the country picker helps, "English only" does not.
     const code: AskNoMatchCode = matchBuyQuery(question)
       ? "buy-route"
@@ -262,13 +293,16 @@ export async function POST(request: Request) {
       { status: 422 }
     )
   }
-  const excerpts = withLeads(
-    grouped,
-    await leadParagraphs(
-      grouped.map((excerpt) => excerpt.url.split("#")[0]),
-      locale
-    )
-  )
+  const excerpts = [
+    ...sibling,
+    ...withLeads(
+      grouped,
+      await leadParagraphs(
+        grouped.map((excerpt) => excerpt.url.split("#")[0]),
+        locale
+      )
+    ),
+  ]
 
   const citations = new Citations(excerpts.length)
 

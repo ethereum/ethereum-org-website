@@ -22,18 +22,21 @@ export type AskErrorCode = "address" | "empty" | "truncated"
 export type AskNoMatchCode = "no-match" | "buy-route"
 
 /**
- * A link the model wrote renders only if it is on this site or is the referral this
- * answer was given; anything else is likely injected. Resolved, not prefix-matched,
- * since `//evil.example` looks relative.
+ * A link the model wrote renders only if it is on this site or on the site of the
+ * referral this answer was given, whose pages it may cite; anything else is likely
+ * injected. Resolved, not prefix-matched, since `//evil.example` looks relative.
  */
 export const isAllowedAnswerLink = (
   href: string | undefined,
   referral?: string
 ): boolean => {
   if (!href) return false
-  if (referral && href === referral) return true
   try {
-    return new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
+    const { origin } = new URL(href, SITE_ORIGIN)
+    return (
+      origin === SITE_ORIGIN ||
+      (!!referral && origin === new URL(referral).origin)
+    )
   } catch {
     return false
   }

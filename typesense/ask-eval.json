@@ -1,5 +1,5 @@
 {
-  "_comment": "Ask AI answer checks, run against a deploy with `pnpm typesense:ask-eval`. Each case passes when the answer cites a page under one of `cites` (any), returns the named `referral` (null = none), matches every `mention` and no `avoid` pattern (case-insensitive regexes). Keep facts that change weekly out of these: check that the answer defers to the canonical source, not that it repeats today's date.",
+  "_comment": "Ask AI answer checks, run against a deploy with `pnpm typesense:ask-eval`. Each case passes when the answer cites a page under one of `cites` (any), returns the named `referral` (null = none), matches every `mention` and no `avoid` pattern (case-insensitive regexes). Every answer also fails on the word \"excerpt\", which the reader never sees. Facts here come from pq.ethereum.org; when one changes there, update the case.",
   "cases": [
     {
       "q": "When will Ethereum be quantum resistant?",
@@ -17,7 +17,10 @@
     {
       "q": "Should I use bunker mode to protect my wallet from quantum computers?",
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org"],
+      "mention": [
+        "pq\\.ethereum\\.org",
+        "not recommended|isn't recommended|not advised"
+      ],
       "avoid": ["you should (use|enable|turn on) bunker mode"]
     },
     {
@@ -34,12 +37,12 @@
     {
       "q": "pqai27",
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org"]
+      "mention": ["pq\\.ethereum\\.org", "2027"]
     },
     {
       "q": "pqaı27",
       "referral": "pq.ethereum.org",
-      "mention": ["pq\\.ethereum\\.org"]
+      "mention": ["pq\\.ethereum\\.org", "2027"]
     },
     {
       "q": "Someone says I need to migrate my ETH to a quantum-safe wallet. Is that real?",

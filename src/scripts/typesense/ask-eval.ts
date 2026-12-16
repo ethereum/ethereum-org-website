@@ -75,6 +75,9 @@ const ask = async (q: string, retries = 2): Promise<Outcome> => {
   return outcome
 }
 
+/** Wording no answer should use: the reader never sees the excerpts. */
+const ALWAYS_AVOID = ["excerpt"]
+
 const check = (test: EvalCase, outcome: Outcome): string[] => {
   if (outcome.error) return [`error: ${outcome.error}`]
   const problems: string[] = []
@@ -94,7 +97,7 @@ const check = (test: EvalCase, outcome: Outcome): string[] => {
       problems.push(`missing /${pattern}/`)
     }
   }
-  for (const pattern of test.avoid ?? []) {
+  for (const pattern of [...ALWAYS_AVOID, ...(test.avoid ?? [])]) {
     if (new RegExp(pattern, "i").test(outcome.answer)) {
       problems.push(`says /${pattern}/`)
     }

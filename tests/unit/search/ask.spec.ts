@@ -15,6 +15,8 @@ import {
   isBareBuyName,
   matchBuyQuery,
   matchReferral,
+  rankSections,
+  sectionsFromLlmsText,
   withLeads,
 } from "../../../app/api/ask/grounding"
 
@@ -277,6 +279,15 @@ test.describe("isAllowedAnswerLink", () => {
     expect(isAllowedAnswerLink("https://ethereum.org/dao/")).toBe(true)
   })
 
+  test("keeps pages on the referral's site, which it may cite", () => {
+    expect(isAllowedAnswerLink("https://devcon.org/tickets/", devcon)).toBe(
+      true
+    )
+    expect(
+      isAllowedAnswerLink("https://devcon.org.evil.example/", devcon)
+    ).toBe(false)
+  })
+
   test("keeps the referral this answer was actually given", () => {
     // The prompt asks for the link when it routes, so the model writes this one itself.
     expect(isAllowedAnswerLink(devcon, devcon)).toBe(true)
@@ -486,5 +497,63 @@ test.describe("scrubQuery", () => {
 
   test("drops nothing but an empty query", () => {
     expect(scrubQuery("   ")).toBeNull()
+  })
+})
+
+test.describe("sibling site sections", () => {
+  const llms = [
+    "# Site, full content",
+    "",
+    "## Questions",
+    "",
+    "> Intro the parser skips.",
+    "",
+    "- Page: https://pq.example/faq/",
+    "",
+    "### Your ETH",
+    "",
+    "#### Do I need to move my ETH?",
+    "",
+    "Not today. Treat any migration message as a scam.",
+    "",
+    "- Link: https://pq.example/faq/#move",
+    "",
+    "### Timeline",
+    "",
+    "The target is a target.",
+    "",
+    "---",
+    "",
+    "## Glossary",
+    "",
+    "- Page: https://pq.example/glossary/",
+    "",
+    "### Bunker mode",
+    "",
+    "An opt-in setup, not recommended for most users.",
+  ].join("\n")
+  const sections = sectionsFromLlmsText(llms, "pq.example")
+
+  test("one excerpt per section, citing its own anchor or else its page", () => {
+    expect(sections.map(({ url, headings }) => [url, headings])).toEqual([
+      [
+        "https://pq.example/faq/#move",
+        ["pq.example: Questions", "Your ETH", "Do I need to move my ETH?"],
+      ],
+      ["https://pq.example/faq/", ["pq.example: Questions", "Timeline"]],
+      ["https://pq.example/glossary/", ["pq.example: Glossary", "Bunker mode"]],
+    ])
+    expect(sections[0].text).not.toContain("- Link:")
+  })
+
+  test("ranks by the question's words, stems included", () => {
+    expect(rankSections(sections, "Should I use bunker mode?")[0].url).toBe(
+      "https://pq.example/glossary/"
+    )
+    // "migrate" finds "migration".
+    expect(
+      rankSections(sections, "someone says I must migrate my eth")[0].url
+    ).toBe("https://pq.example/faq/#move")
+    expect(rankSections(sections, "staking rewards")).toEqual([])
   })
 })

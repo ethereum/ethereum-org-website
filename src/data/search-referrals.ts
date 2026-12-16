@@ -7,7 +7,8 @@
  * perk. Every citation was real and the answer was wrong -- a class no recall metric sees.
  *
  * Deliberately not crawled. Authority is small and stable; their content is neither, and a
- * stale answer about ticket sale dates is worse than no answer.
+ * stale answer about ticket sale dates is worse than no answer. A `source` is the
+ * exception: a sibling's own `llms-full.txt`, read at answer time, so it can't go stale.
  *
  * `triggers` are matched literally against the query. The spike matched on embeddings too;
  * without them a near-miss simply does not route, which is the safe direction to fail.
@@ -27,6 +28,8 @@ export interface Referral {
   mode?: "see-also"
   /** Site paths always included as excerpts when this referral matches, best first. */
   ground?: string[]
+  /** The sibling's `llms-full.txt`, whose best-matching sections are cited alongside. */
+  source?: string
   /** Named so broadly ("ef", "blog") that a see-also topic in the same question wins. */
   broad?: true
 }
@@ -95,6 +98,7 @@ export const SEARCH_REFERRALS: Referral[] = [
   {
     name: "pq.ethereum.org",
     url: "https://pq.ethereum.org/",
+    source: "https://pq.ethereum.org/llms-full.txt",
     owns: "Ethereum's quantum resistance and AI security effort (PQAI): the current timeline and target dates, the upgrade plan and the network upgrades and EIPs it depends on, what users, wallets and developers will need to do and when, and the latest status updates.",
     mode: "see-also",
     ground: [
