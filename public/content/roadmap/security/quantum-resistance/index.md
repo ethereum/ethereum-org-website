@@ -1,5 +1,6 @@
 ---
-title: Preparing Ethereum for quantum computers
+title: Quantum resistance on Ethereum
+metaTitle: How Ethereum plans to upgrade accounts, validators and blob verification
 description: How Ethereum plans to change account signatures, validator votes and blob verification, and why network upgrades and wallet adoption happen in stages.
 lang: en
 image: /images/roadmap/roadmap-future.png
