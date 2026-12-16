@@ -68,6 +68,14 @@ lang: ko
 
 익명 멤버십의 경우, 자체 회로를 작성하기 전에 기존 프로토콜을 활용하세요. Semaphore는 그룹 멤버십과 널리파이어 기반의 이중 사용 방지 기능을 컨트랙트와 JavaScript 라이브러리로 패키징합니다. 비공개 투표 및 거버넌스의 경우, 담합 방지 속성을 추가하는 MACI가 특화된 방법입니다. 성숙한 프로토콜이 새로운 회로보다 더 안전한 경우가 많습니다.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**업데이트, 2026년 12월:** snarkjs를 사용하는 Circom, Barretenberg를 사용하는 Noir, Semaphore 및 MACI의 기본 온체인 검증자와 RISC Zero 및 SP1의 EVM 검증자는 모두 BN254 상에서 증명을 확인합니다. 이더리움 재단은 이제 BN254를 [고전적인 공격자에 대해서도 안전하지 않은 것으로 간주해야 한다](https://blog.ethereum.org/2026/12/06/bn254-security-warning)고 말합니다. 이 중 하나라도 기반으로 구축하는 경우, 실제 가치를 보호하는 무언가를 배포하기 전에 권고문을 읽어보시기 바랍니다.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 증명만으로는 충분하지 않습니다 {#the-proof-is-not-enough}
 
 지갑 흐름에서 연결 고리가 유출되면 완벽한 증명이라도 실패합니다. 지갑 A에서 등록하고 나중에 지갑 A에서 행동하면, 지켜보는 누구나 트랜잭션을 연결할 수 있습니다. 행동하기 직전에 지갑 A에서 지갑 B로 자금을 조달하면, 해당 자금 조달 트랜잭션이 동일한 문제를 일으킵니다.
