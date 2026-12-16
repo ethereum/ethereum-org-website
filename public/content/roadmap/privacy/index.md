@@ -63,6 +63,8 @@ Frame transactions give users the flexibility to build privacy-preserving transa
 
 A second vulnerable point for user privacy is how Ethereum tracks the order of transactions, called the sequential nonce system. In the standard Ethereum account model, every account uses a single, linearly incrementing counter. If one private transaction is delayed in the mempool, all subsequent transactions from that account stall behind it. The nonce sequence also lets network observers link multiple transactions back to the same originating account, undermining privacy.
 
+The same flexibility has a second use. An account could check a [quantum-resistant signature](/roadmap/security/quantum-resistance/#protecting-accounts) when authorizing a payment. Changing the signature alone does not hide the sender or the amount.
+
 [**EIP-8250 (Keyed Nonces for Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8250), currently being considered for Hegotá, resolves this by allowing a single account to manage multiple parallel transaction sequences simultaneously. Users can execute many private transactions across different contexts at the same time, and observers can no longer reliably correlate distinct activities back to the same parent account.
 
 ### Private payments and value transfer {#private-payments}
