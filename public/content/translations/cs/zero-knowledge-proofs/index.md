@@ -42,7 +42,7 @@ Zabudováním technologie s nulovým vědomím do protokolu umožňují [blockch
 <Alert variant="warning">
 <AlertContent>
 <AlertDescription>
-**Prosinec 2026:** Důkazy Tornado Cash spoléhají na BN254, eliptickou křivku, o které Nadace Ethereum tvrdí, že [by nyní měla být považována za nezabezpečenou](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jeho uživatelům se doporučuje, aby v nadcházejících týdnech v klidu vybrali své prostředky. Stejná křivka je základem mnoha dalších systémů s nulovým vědomím, včetně Semaphore a MACI, které jsou popsány níže.
+**Prosinec 2026:** Důkazy Tornado Cash spoléhají na BN254, eliptickou křivku, o které Nadace Ethereum tvrdí, že [by nyní měla být považována za nezabezpečenou](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jeho uživatelům se doporučuje, aby v nadcházejících týdnech v klidu vybrali své prostředky. Stejná křivka je základem mnoha dalších systémů s nulovou znalostí, včetně Semaphore a MACI, které jsou popsány níže.
 </AlertDescription>
 </AlertContent>
 </Alert>

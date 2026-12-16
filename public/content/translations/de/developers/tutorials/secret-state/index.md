@@ -24,22 +24,22 @@ published: 2025-03-15
 </AlertContent>
 </Alert>
 
-_Es gibt keine Geheimnisse auf der Blockchain_. Alles, was auf der Blockchain veröffentlicht wird, ist für jeden offen lesbar. Das ist notwendig, da die Blockchain darauf basiert, dass jeder sie verifizieren kann. Spiele sind jedoch oft auf einen geheimen Zustand angewiesen. Zum Beispiel ergibt das Spiel [Minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) absolut keinen Sinn, wenn man einfach auf einen Blockchain-Explorer gehen und die Karte sehen kann.
+_Es gibt keine Geheimnisse auf der Blockchain_. Alles, was auf der Blockchain veröffentlicht wird, ist für jeden offen lesbar. Dies ist notwendig, da die Blockchain darauf basiert, dass jeder sie verifizieren kann. Spiele sind jedoch oft auf einen geheimen Zustand angewiesen. Zum Beispiel ergibt das Spiel [Minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) absolut keinen Sinn, wenn man einfach einen Blockchain-Explorer aufrufen und die Karte sehen kann.
 
-Die einfachste Lösung besteht darin, eine [Serverkomponente](/developers/tutorials/server-components/) zu verwenden, um den geheimen Zustand zu speichern. Der Grund, warum wir die Blockchain verwenden, ist jedoch, Betrug durch den Spieleentwickler zu verhindern. Wir müssen die Ehrlichkeit der Serverkomponente sicherstellen. Der Server kann einen Hash des Zustands bereitstellen und [Zero-Knowledge-Beweise](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) verwenden, um zu beweisen, dass der Zustand, der zur Berechnung des Ergebnisses eines Zuges verwendet wurde, der richtige ist.
+Die einfachste Lösung besteht darin, eine [Serverkomponente](/developers/tutorials/server-components/) zu verwenden, um den geheimen Zustand zu speichern. Der Grund, warum wir die Blockchain nutzen, ist jedoch, Betrug durch den Spieleentwickler zu verhindern. Wir müssen die Ehrlichkeit der Serverkomponente sicherstellen. Der Server kann einen Hash des Zustands bereitstellen und [Zero-Knowledge-Beweise](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) verwenden, um zu beweisen, dass der Zustand, der zur Berechnung des Ergebnisses eines Zuges verwendet wurde, der richtige ist.
 
-Nach dem Lesen dieses Artikels werden Sie wissen, wie man diese Art von Server erstellt, der einen geheimen Zustand hält, einen Client zur Anzeige des Zustands und eine Onchain-Komponente für die Kommunikation zwischen den beiden. Die wichtigsten Werkzeuge, die wir verwenden werden, sind:
+Nach dem Lesen dieses Artikels werden Sie wissen, wie man diese Art von Server, der einen geheimen Zustand hält, einen Client zur Anzeige des Zustands und eine onchain-Komponente für die Kommunikation zwischen den beiden erstellt. Die wichtigsten Werkzeuge, die wir verwenden werden, sind:
 
-| Werkzeug                                      | Zweck                                                   | Verifiziert auf Version |
+| Werkzeug | Zweck | Verifiziert für Version |
 | --------------------------------------------- | ------------------------------------------------------- | ------------------: |
-| [Zokrates](https://zokrates.github.io/)       | Zero-Knowledge-Beweise und deren Verifizierung          |               1.1.9 |
-| [Typescript](https://www.typescriptlang.org/) | Programmiersprache für den Server und den Client        |               5.4.2 |
-| [Node](https://nodejs.org/en)                 | Ausführen des Servers                                   |             20.18.2 |
-| [Foundry](https://getfoundry.sh/)             | Lokale Blockchain und Bereitstellung von Verträgen      |               1.0.0 |
-| [Viem](https://viem.sh/)                      | Kommunikation mit der Blockchain                        |              2.9.20 |
-| [MUD](https://mud.dev/)                       | Onchain-Datenverwaltung                                 |              2.0.12 |
-| [React](https://react.dev/)                   | Benutzeroberfläche des Clients                          |              18.2.0 |
-| [Vite](https://vitejs.dev/)                   | Ausliefern des Client-Codes                             |               4.2.1 |
+| [Zokrates](https://zokrates.github.io/) | Zero-Knowledge-Beweise und deren Verifizierung | 1.1.9 |
+| [TypeScript](https://www.typescriptlang.org/) | Programmiersprache für den Server und den Client | 5.4.2 |
+| [Node](https://nodejs.org/en) | Ausführen des Servers | 20.18.2 |
+| [Foundry](https://getfoundry.sh/) | Lokale Blockchain und Vertragsbereitstellung | 1.0.0 |
+| [Viem](https://viem.sh/) | Kommunikation mit der Blockchain | 2.9.20 |
+| [MUD](https://mud.dev/) | Onchain-Datenverwaltung | 2.0.12 |
+| [React](https://react.dev/) | Client-Benutzeroberfläche | 18.2.0 |
+| [Vite](https://vitejs.dev/) | Bereitstellen des Client-Codes | 4.2.1 |
 
 ## Minesweeper-Beispiel {#minesweeper}
 
