@@ -71,7 +71,7 @@ lang: ar
 <Alert variant="warning">
 <AlertContent>
 <AlertDescription>
-**تحديث، ديسمبر 2026:** تتحقق جميع عقود المتحقق الافتراضية على السلسلة لـ <span dir="ltr">Circom</span> مع <span dir="ltr">snarkjs</span>، و<span dir="ltr">Noir</span> مع <span dir="ltr">Barretenberg</span>، و<span dir="ltr">Semaphore</span> و<span dir="ltr">MACI</span>، وعقود متحقق <span dir="ltr">EVM</span> لـ <span dir="ltr">RISC Zero</span> و<span dir="ltr">SP1</span>، من الإثباتات عبر <span dir="ltr">BN254</span>. تقول مؤسسة إيثيريوم الآن أنه يجب التعامل مع <span dir="ltr">BN254</span> [على أنه غير آمن، بما في ذلك ضد المهاجمين الكلاسيكيين](https://blog.ethereum.org/2026/12/06/bn254-security-warning). إذا كنت تبني على أي من هذه، فاقرأ التحذير قبل نشر أي شيء يحمي قيمة حقيقية.
+**تحديث، ديسمبر 2026:** تتحقق جميع عقود المتحقق الافتراضية على السلسلة لـ <span dir="ltr">Circom</span> مع <span dir="ltr">snarkjs</span>، و<span dir="ltr">Noir</span> مع <span dir="ltr">Barretenberg</span>، و<span dir="ltr">Semaphore</span> و<span dir="ltr">MACI</span>، وعقود متحقق <span dir="ltr">EVM</span> لـ <span dir="ltr">RISC Zero</span> و<span dir="ltr">SP1</span>، من الإثباتات عبر <span dir="ltr">BN254</span>. تقول مؤسسة إيثيريوم الآن إنه يجب التعامل مع <span dir="ltr">BN254</span> [على أنه غير آمن، بما في ذلك ضد المهاجمين الكلاسيكيين](https://blog.ethereum.org/2026/12/06/bn254-security-warning). إذا كنت تبني على أي من هذه، فاقرأ التحذير قبل نشر أي شيء يحمي قيمة حقيقية.
 </AlertDescription>
 </AlertContent>
 </Alert>
