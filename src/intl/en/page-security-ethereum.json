@@ -11,7 +11,7 @@
   "page-security-ethereum-summary-item-4": "<strong>Keep your holdings private.</strong> What you don't share can't make you a target.",
   "page-security-ethereum-intro-1": "On Ethereum, you hold your own assets. No bank can freeze your account, but no help desk can reverse a mistake or recover a stolen wallet either.",
   "page-security-ethereum-intro-2": "Ethereum's network is very hard to attack, so thieves go after people instead: their recovery phrases, their devices and the transactions they sign. The steps below close the most common gaps.",
-  "page-security-ethereum-phrase-title": "What is a seed phrase and how do you protect it?",
+  "page-security-ethereum-phrase-title": "Protect your recovery phrase",
   "page-security-ethereum-phrase-description": "Your recovery phrase, also called a seed phrase or secret recovery phrase, is a list of words, usually 12 or 24, that can restore your wallet on any device. <strong>Anyone who has it controls every account in that wallet.</strong> Private keys work the same way for a single account.",
   "page-security-ethereum-phrase-never-share-title": "Never share it",
   "page-security-ethereum-phrase-never-share-description": "No real wallet, app, exchange or support agent will ever ask for your recovery phrase. Anyone who does is trying to steal from you. Never type it, or a photo of it, into a chatbot or AI assistant either: chats can be stored, reviewed or leaked.",
