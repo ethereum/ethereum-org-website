@@ -50,7 +50,7 @@ Aplikace jsou poháněny chytrými kontrakty – kousky kódu, které žijí na 
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustrace vývojáře Etherea sestavujícího blok](./developers-eth-blocks.png)
 
 </div>
 

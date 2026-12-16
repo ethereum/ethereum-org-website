@@ -1,6 +1,6 @@
 ---
-title: 與智能合約互動
-description: 了解如何讀取和寫入已部署在以太坊上的智能合約。
+title: "與智能合約互動"
+description: "了解如何讀取和寫入已部署在以太坊上的智能合約。"
 lang: zh-tw
 ---
 
@@ -82,7 +82,7 @@ ABI 是一個 JSON 文件，描述了：
 
 - **[ethers.js](https://docs.ethers.org/)** - 也可在 Node.js 中運作，適用於伺服器端腳本和機器人
 - **[Web3.py](https://web3py.readthedocs.io/)** - 用於以太坊互動的 Python 函式庫
-- **[go-ethereum](https://geth.ethereum.org/docs/interact-with-geth)** - 來自 Geth 團隊的官方 Go 函式庫
+- **[go-ethereum](https://geth.ethereum.org/docs/developers/dapp-developer/native)** - 來自 Geth 團隊的官方 Go 函式庫
 
 ### 範例：使用 Viem 讀取代幣餘額 {#example-viem}
 
@@ -171,16 +171,15 @@ const result = await client.simulateContract({
 
 ## 相關教學 {#related-tutorials}
 
-- [從 JavaScript 呼叫智能合約](/developers/tutorials/calling-a-smart-contract-from-javascript/)
 - [使用 Web3.js 和 Alchemy 發送交易](/developers/tutorials/sending-transactions-using-web3-and-alchemy/)
 - [如何在錢包中檢視你的 NFT](/developers/tutorials/how-to-view-nft-in-metamask/)
 
-## 進階閱讀 {#further-reading}
+## 延伸閱讀 {#further-reading}
 
 - [Viem 文件：讀取與寫入合約](https://viem.sh/docs/contract/readContract)
 - [ethers.js 文件：合約](https://docs.ethers.org/v6/api/contract/)
 - [Solidity ABI 規範](https://docs.soliditylang.org/en/latest/abi-spec.html)
-- [什麼是 ABI？ - Alchemy](https://www.alchemy.com/overviews/what-is-an-abi)
+- [智能合約 ABI 如何運作？ - Alchemy](https://www.alchemy.com/docs/smart-contract-abi)
 
 ## 相關主題 {#related-topics}
 

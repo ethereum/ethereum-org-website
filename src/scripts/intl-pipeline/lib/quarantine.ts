@@ -99,6 +99,13 @@ export function classifyFailure(message: string): QuarantineClass | null {
   return null
 }
 
+/** An alt backfill says nothing about whether the pair translates cleanly */
+export const modeTracksQuarantine = (mode: string) => mode !== "alt_backfill"
+
+/** {@link classifyFailure} for a run in `mode`; never quarantines outside tracked modes */
+export const failureClass = (message: string, mode: string) =>
+  modeTracksQuarantine(mode) ? classifyFailure(message) : null
+
 export class Quarantine {
   private entries = new Map<string, QuarantineEntry>()
   private dirty = false

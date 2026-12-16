@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Відвідати Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Індекс валідатора",
   "comp-withdrawal-credentials-verify": "Перевірити в {network}",
-  "page-staking-withdrawals-when": "Запущено!",
   "page-staking-image-alt": "Зображення талісмана-носорога для Staking Launchpad.",
   "page-staking-benefits-1-title": "Отримуйте винагороди",
   "page-staking-benefits-1-description": "Винагороди надаються за дії, які допомагають мережі досягти <a>консенсусу</a>. Ви отримуватимете винагороди за запуск програмного забезпечення, яке належним чином групує транзакції в нові блоки та перевіряє роботу інших валідаторів, оскільки саме це забезпечує безпечну роботу ланцюга.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Як застейкати свій ETH",
   "page-staking-toc-comparison-of-options": "Порівняння варіантів стейкінгу",
   "page-staking-toc-further": "Додаткова література",
-  "page-staking-dom-info-title": "Стейкінг в Етеріумі",
   "page-staking-join-community": "Приєднуйтесь до спільноти стейкерів",
   "page-staking-join-community-desc": "EthStaker — це спільнота для всіх, хто хоче обговорювати та дізнаватися про стейкінг в Етеріумі. Приєднуйтесь до десятків тисяч учасників з усього світу, щоб отримати поради, підтримку та поговорити про все, що стосується стейкінгу.",
   "page-staking-meta-description": "Огляд стейкінгу в Етеріумі: ризики, винагороди, вимоги та де це можна зробити.",
   "page-staking-meta-title": "Стейкінг в Етеріумі: як це працює?",
-  "page-staking-withdrawals-important-notices": "Важливі повідомлення",
-  "page-staking-withdrawals-important-notices-desc": "Виведення ще недоступне. Будь ласка, прочитайте <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Поширені запитання щодо Злиття Eth2 та періоду після нього</a> для отримання додаткової інформації.",
   "page-upgrades-merge-btn": "Більше про Злиття",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Підпишіться на блог EF</a>, щоб отримувати сповіщення електронною поштою про останні анонси протоколу.",
   "page-staking-any-amount": "Будь-яка сума",
   "page-staking-network-testnet": "Тестова мережа {network}"
 }

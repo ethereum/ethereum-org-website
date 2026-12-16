@@ -35,7 +35,7 @@ lang: zh-tw
 **範例：**
 顯示交易中涉及的每個步驟，有助於使用者了解他們在流程中的位置。適當的圖示能讓使用者知道其動作的狀態。
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![在交換代幣時告知使用者每個步驟](./Image1.png)
 
 ### 2. 內建安全與信任 {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ lang: zh-tw
 **範例：** 
 在頁尾以醒目的尺寸包含你的稽核報告。
 
-![Audits referenced in the website footer](./Image2.png)
+![網站頁尾中引用的稽核報告](./Image2.png)
 
 ### 3. 最重要的資訊顯而易見 {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ lang: zh-tw
 
 **範例：** 全彩的大型代幣在掃描時很容易找到。APR 很大，並以強調色突顯。
 
-![The token and APR are easy to find](./Image3.png)
+![代幣和 APR 很容易找到](./Image3.png)
 
 ### 4. 清晰的術語 {#clear-terminology}
 
@@ -85,7 +85,7 @@ lang: zh-tw
 **範例：**
 「你的獎勵」是一個廣泛理解的中性術語；而不是為這個專案編造的新詞。獎勵以美元計價，以符合現實世界的心智模型，即使獎勵本身是另一種代幣。
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![以美元顯示的代幣獎勵](./Image4.png)
 
 ### 5. 動作盡可能簡短 {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ lang: zh-tw
 
 **範例：** 結合「添加流動性」和「質押」是一個簡單的加速器範例，可以為使用者節省時間和燃料。
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![顯示結合存款與質押操作開關的模態視窗](./Image5.png)
 
 ### 6. 網路連線可見且具彈性 {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ lang: zh-tw
 
 **範例：** 在應用程式列中向使用者顯示他們連接的網路，並允許他們更改它。
 
-![Dropdown button showing the connected network](./Image6.png)
+![顯示已連接網路的下拉式按鈕](./Image6.png)
 
 ### 7. 從應用程式控制，而非錢包 {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ UI 應該告訴使用者他們需要知道的一切，並讓他們控制需要�
 
 **範例：** 一個低調的容器向使用者顯示他們錢包中有哪些相關代幣，而主要的行動呼籲 (CTA) 提供了更改網路的捷徑。
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![主要 CTA 提示使用者切換網路](./Image7.png)

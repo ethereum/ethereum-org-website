@@ -1,7 +1,7 @@
 ---
 title: "Płatności Ethereum"
 metaTitle: "Płatności na Ethereum"
-description: "Przegląd płatności na Ethereum"
+description: "Jak działają płatności w Ethereum? Dowiedz się, jak wysyłać pieniądze na całym świecie za pomocą ETH i stablecoinów, często w kilka sekund i przy niskich kosztach, bez pośrednictwa banku."
 lang: pl
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ To nie jest odległe marzenie – to dzieje się już dziś na Ethereum. Podczas
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo Ethereum na ekranie komputera](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Podobny czas reakcji odnotowano również w przypadku tragedii, które miały mi
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Obraz robota Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Dzięki Ethereum każdy może zobaczyć, jak przemieszczają się pieniądze i j
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Obraz idącej postaci](./walking.png)
 
 </div>
 

@@ -24,7 +24,7 @@ sidebarDepth: 3
 
 ### انسٹالیشن {#installation}
 
-1. ایپلی کیشن Sepolia ٹیسٹ نیٹ ورک استعمال کرتی ہے۔ اگر ضروری ہو تو، [Sepolia ٹیسٹ ETH حاصل کریں](/developers/docs/networks/#sepolia) اور [اپنے والیٹ میں Sepolia شامل کریں](https://chainlist.org/chain/11155111)۔
+1. ایپلی کیشن [Sepolia](https://sepolia.dev/) ٹیسٹ نیٹ ورک استعمال کرتی ہے۔ اگر ضروری ہو تو، [Sepolia ٹیسٹ ETH حاصل کریں](/developers/docs/networks/#sepolia) اور [اپنے والیٹ میں Sepolia شامل کریں](https://chainlist.org/chain/11155111)۔
 
 2. GitHub ریپوزٹری کو کلون کریں اور ضروری پیکجز انسٹال کریں۔
 
@@ -34,7 +34,7 @@ sidebarDepth: 3
    npm install
    ```
 
-3. ایپلی کیشن مفت رسائی کے پوائنٹس استعمال کرتی ہے، جن کی کارکردگی کی حدود ہوتی ہیں۔ اگر آپ [نوڈ بطور سروس](/developers/docs/nodes-and-clients/nodes-as-a-service/) فراہم کنندہ استعمال کرنا چاہتے ہیں، تو [`src/wagmi.ts`](#wagmi-ts) میں <span dir="ltr">URLs</span> کو تبدیل کریں۔
+3. ایپلی کیشن مفت ایکسیس پوائنٹس استعمال کرتی ہے، جن کی کارکردگی کی حدود ہوتی ہیں۔ اگر آپ [سروس کے طور پر نوڈ (Node as a service)](/developers/docs/nodes-and-clients/nodes-as-a-service/) پرووائیڈر استعمال کرنا چاہتے ہیں، تو [`src/wagmi.ts`](#wagmi-ts) میں <span dir="ltr">URLs</span> کو تبدیل کریں۔
 
 4. ایپلی کیشن شروع کریں۔
 
@@ -42,7 +42,13 @@ sidebarDepth: 3
    npm run dev
    ```
 
-5. ایپلی کیشن کے دکھائے گئے <span dir="ltr">URL</span> پر براؤز کریں۔ زیادہ تر معاملات میں، یہ [http://localhost:5173/](http://localhost:5173/) ہوتا ہے۔
+5. ایپلی کیشن کے دکھائے گئے <span dir="ltr">URL</span> پر جائیں۔ زیادہ تر صورتوں میں، یہ [http://localhost:5173/](http://localhost:5173/) ہوتا ہے۔
+
+   ریپوزٹری کا `package.json` ہر پیکج کے `latest` ورژن کا تقاضا کرتا ہے، لہذا `npm install` جو بھی موجودہ ہو اسے حاصل کر لیتا ہے۔ اس ٹیوٹوریل کو <span dir="ltr">wagmi 3.7.9</span>، <span dir="ltr">viem 2.57.8</span>، <span dir="ltr">React 19.3.1</span>، <span dir="ltr">Vite 8.3.5</span>، اور <span dir="ltr">TypeScript 7.0.2</span> کے ساتھ ٹیسٹ کیا گیا تھا (<span dir="ltr">Vite 8</span> کے لیے <span dir="ltr">Node.js 20.19</span> یا <span dir="ltr">22.12</span> یا اس کے بعد کا ورژن درکار ہے)۔ ان ورژنز کے ساتھ `npm run dev` کام کرتا ہے، لیکن `npm run build` (جو پہلے `tsc` چلاتا ہے) ریپوزٹری کوڈ میں ٹائپ ایررز کی اطلاع دیتا ہے۔ اس ٹیوٹوریل کے کوڈ میں پہلے سے ہی اصلاحات شامل ہیں۔ انہیں اپنے کلون پر لاگو کرنے کے لیے:
+
+   - `src/App.tsx` میں، `onClick={disconnect}` کو `onClick={() => disconnect()}` میں تبدیل کریں۔
+   - `src/Greeter.tsx` میں، [`Greeter.tsx` کے جائزے](#greeter-tsx) میں دکھائی گئی تبدیلیاں کریں: `useAccount` کو `useConnection` سے تبدیل کریں، `abitype` سے `AddressType` کے بجائے `viem` سے `Address` امپورٹ کریں، ABI کے بعد `as const` شامل کریں، اور `greeterAddr`، `onLogs`، `greetingChange`، اور `simulation.data!.request` میں تبدیلیاں لاگو کریں۔
+   - `src/wagmi.ts` میں، غیر استعمال شدہ `webSocket` اور `fallback` امپورٹس کو ہٹا دیں۔
 
 6. آپ کنٹریکٹ کا سورس کوڈ، جو Hardhat کے Greeter کا ایک ترمیم شدہ ورژن ہے، [بلاک چین ایکسپلورر پر](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) دیکھ سکتے ہیں۔
 
@@ -148,7 +154,7 @@ import { useEffect } from 'react'
 import { Greeter } from './Greeter'
 ```
 
-ہمیں جن لائبریریوں کی ضرورت ہے انہیں امپورٹ کریں، اور ساتھ ہی [`Greeter` جزو](#greeter-tsx) کو بھی۔
+ہمیں درکار لائبریریوں کے ساتھ ساتھ [`Greeter` جزو](#greeter-tsx) کو امپورٹ کریں۔
 
 ```tsx
 const SEPOLIA_CHAIN_ID = 11155111
@@ -160,7 +166,7 @@ Sepolia چین کی <span dir="ltr">ID</span>۔
 function App() {
 ```
 
-React جزو بنانے کا یہ معیاری طریقہ ہے: ایک فنکشن کی وضاحت کریں جسے جب بھی رینڈر کرنے کی ضرورت ہو کال کیا جائے۔ اس فنکشن میں عام طور پر TypeScript یا JavaScript کوڈ ہوتا ہے، جس کے بعد ایک `return` سٹیٹمنٹ ہوتی ہے جو JSX کوڈ واپس کرتی ہے۔
+React جزو بنانے کا یہ معیاری طریقہ ہے: ایک فنکشن کی وضاحت کریں جسے جب بھی رینڈر کرنے کی ضرورت ہو کال کیا جائے۔ اس فنکشن میں عام طور پر TypeScript یا JavaScript کوڈ ہوتا ہے، جس کے بعد ایک `return` اسٹیٹمنٹ ہوتی ہے جو <span dir="ltr">JSX</span> کوڈ واپس کرتی ہے۔
 
 ```tsx
   const connection = useConnection()
@@ -168,7 +174,7 @@ React جزو بنانے کا یہ معیاری طریقہ ہے: ایک فنکش�
 
 موجودہ کنکشن سے متعلق معلومات حاصل کرنے کے لیے [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection) کا استعمال کریں، جیسے کہ پتہ اور `chainId`۔
 
-روایت کے مطابق، React میں `use...` کہلانے والے فنکشنز [ہکس (hooks)](https://www.w3schools.com/react/react_hooks.asp) ہوتے ہیں۔ یہ فنکشنز نہ صرف جزو کو ڈیٹا واپس کرتے ہیں؛ بلکہ وہ یہ بھی یقینی بناتے ہیں کہ جب وہ ڈیٹا تبدیل ہو تو اسے دوبارہ رینڈر کیا جائے (جزو کا فنکشن دوبارہ چلایا جاتا ہے، اور اس کا آؤٹ پٹ <span dir="ltr">HTML</span> میں پچھلے والے کی جگہ لے لیتا ہے)۔
+روایت کے مطابق، React میں `use...` کہلانے والے فنکشنز [ہکس (hooks)](https://www.w3schools.com/react/react_hooks.asp) ہوتے ہیں۔ یہ فنکشنز نہ صرف جزو کو ڈیٹا واپس کرتے ہیں؛ بلکہ وہ اس بات کو بھی یقینی بناتے ہیں کہ جب وہ ڈیٹا تبدیل ہو تو اسے دوبارہ رینڈر کیا جائے (جزو کا فنکشن دوبارہ چلایا جاتا ہے، اور اس کا آؤٹ پٹ <span dir="ltr">HTML</span> میں پچھلے والے کی جگہ لے لیتا ہے)۔
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -192,7 +198,7 @@ React جزو بنانے کا یہ معیاری طریقہ ہے: ایک فنکش�
   useEffect(() => {
 ```
 
-React ہک [`useEffect`](https://react.dev/reference/react/useEffect) آپ کو کسی بیرونی سسٹم کو ہم آہنگ کرنے کے لیے متغیر (variable) کی قدر تبدیل ہونے پر فنکشن چلانے کی سہولت دیتا ہے۔
+React ہک [`useEffect`](https://react.dev/reference/react/useEffect) آپ کو کسی بیرونی سسٹم کو ہم آہنگ کرنے کے لیے جب بھی کسی متغیر کی قدر تبدیل ہوتی ہے تو ایک فنکشن چلانے کی سہولت دیتا ہے۔
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -215,7 +221,7 @@ React ہک [`useEffect`](https://react.dev/reference/react/useEffect) آپ کو 
     <>
 ```
 
-React جزو کا JSX _لازمی_ طور پر ایک واحد <span dir="ltr">HTML</span> جزو واپس کرے۔ جب ہمارے پاس متعدد اجزاء ہوں اور ہمیں ان سب کو لپیٹنے کے لیے کسی کنٹینر کی ضرورت نہ ہو، تو ہم انہیں ایک واحد جزو میں ملانے کے لیے ایک خالی جزو (`<> ... </>`) استعمال کرتے ہیں۔
+React جزو کا <span dir="ltr">JSX</span> _لازمی_ طور پر ایک واحد <span dir="ltr">HTML</span> جزو واپس کرے۔ جب ہمارے پاس متعدد اجزاء ہوں اور ہمیں ان سب کو لپیٹنے کے لیے کسی کنٹینر کی ضرورت نہ ہو، تو ہم انہیں ایک واحد جزو میں ملانے کے لیے ایک خالی جزو (`<> ... </>`) استعمال کرتے ہیں۔
 
 ```tsx
       <h2>Connection</h2>
@@ -225,19 +231,18 @@ React جزو کا JSX _لازمی_ طور پر ایک واحد <span dir="ltr">H
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-موجودہ کنکشن کے بارے میں معلومات فراہم کریں۔ JSX کے اندر، `{<expression>}` کا مطلب ہے کہ ایکسپریشن کا JavaScript کے طور پر جائزہ لیا جائے۔
+موجودہ کنکشن کے بارے میں معلومات فراہم کریں۔ <span dir="ltr">JSX</span> کے اندر، `{<expression>}` کا مطلب ہے کہ ایکسپریشن کا جائزہ JavaScript کے طور پر لیا جائے۔
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-سنٹیکس `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`"۔
+سنٹیکس `{<condition> && <value>}` کا مطلب ہے "اگر شرط `true` ہے، تو قدر کا جائزہ لیں؛ اگر نہیں ہے، تو `false` کا جائزہ لیں"۔
 
-JSX کے اندر if سٹیٹمنٹس رکھنے کا یہ معیاری طریقہ ہے۔
+یہ <span dir="ltr">JSX</span> کے اندر <span dir="ltr">if</span> اسٹیٹمنٹس رکھنے کا معیاری طریقہ ہے۔
 
 ```tsx
         <div>
@@ -245,20 +250,19 @@ JSX کے اندر if سٹیٹمنٹس رکھنے کا یہ معیاری طریق
           <hr />
 ```
 
-JSX <span dir="ltr">XML</span> معیار کی پیروی کرتا ہے، جو <span dir="ltr">HTML</span> سے زیادہ سخت ہے۔ اگر کسی ٹیگ کا متعلقہ اختتامی ٹیگ نہیں ہے، تو اسے ختم کرنے کے لیے اس کے آخر میں سلیش (`/`) _لازمی_ ہونا چاہیے۔
+<span dir="ltr">JSX</span> <span dir="ltr">XML</span> معیار کی پیروی کرتا ہے، جو <span dir="ltr">HTML</span> سے زیادہ سخت ہے۔ اگر کسی ٹیگ کا متعلقہ اختتامی ٹیگ نہیں ہے، تو اسے ختم کرنے کے لیے اس کے آخر میں _لازمی_ طور پر ایک سلیش (`/`) ہونا چاہیے۔
 
 یہاں ہمارے پاس ایسے دو ٹیگز ہیں، `<Greeter />` (جس میں دراصل وہ <span dir="ltr">HTML</span> کوڈ ہوتا ہے جو کنٹریکٹ سے بات کرتا ہے) اور [افقی لائن کے لیے `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)۔
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-اگر صارف اس بٹن پر کلک کرتا ہے، تو `disconnect` فنکشن کو کال کریں۔
+اگر صارف اس بٹن پر کلک کرتا ہے، تو `disconnect` فنکشن کو کال کریں۔ ہم اسے ایک ایرو فنکشن میں لپیٹتے ہیں کیونکہ بصورت دیگر `onClick` کلک ایونٹ کو `disconnect` میں اس کے پیرامیٹر کے طور پر پاس کر دے گا۔
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -272,14 +276,14 @@ JSX <span dir="ltr">XML</span> معیار کی پیروی کرتا ہے، جو <
           {connectors.map((connector) => (
 ```
 
-`connectors` میں ہمارے پاس کنیکٹرز کی ایک فہرست ہے۔ ہم اسے دکھانے کے لیے JSX بٹنوں کی فہرست میں تبدیل کرنے کے لیے [`map`](https://www.w3schools.com/jsref/jsref_map.asp) کا استعمال کرتے ہیں۔
+`connectors` میں ہمارے پاس کنیکٹرز کی ایک فہرست ہے۔ ہم اسے دکھانے کے لیے <span dir="ltr">JSX</span> بٹنز کی فہرست میں تبدیل کرنے کے لیے [`map`](https://www.w3schools.com/jsref/jsref_map.asp) کا استعمال کرتے ہیں۔
 
 ```tsx
             <button
               key={connector.uid}
 ```
 
-JSX میں "بہن بھائی (sibling)" ٹیگز (وہ ٹیگز جو ایک ہی پیرنٹ سے نکلتے ہیں) کے لیے مختلف شناخت کنندگان (identifiers) کا ہونا ضروری ہے۔
+<span dir="ltr">JSX</span> میں "بہن بھائی" ٹیگز (وہ ٹیگز جو ایک ہی پیرنٹ سے نکلتے ہیں) کے لیے مختلف شناخت کنندگان (identifiers) کا ہونا ضروری ہے۔
 
 ```tsx
               onClick={() => connect({ connector })}
@@ -295,14 +299,13 @@ JSX میں "بہن بھائی (sibling)" ٹیگز (وہ ٹیگز جو ایک ہ�
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-اضافی معلومات فراہم کریں۔ ایکسپریشن سنٹیکس `<variable>?.<field>` JavaScript کو بتاتا ہے کہ اگر متغیر کی تعریف کی گئی ہے، تو اس فیلڈ کا جائزہ لیں۔ اگر متغیر کی تعریف نہیں کی گئی ہے، تو اس ایکسپریشن کا نتیجہ `undefined` نکلتا ہے۔
+اضافی معلومات فراہم کریں۔ ایکسپریشن سنٹیکس `<variable>?.<field>` JavaScript کو بتاتا ہے کہ اگر متغیر کی وضاحت کی گئی ہے، تو اس فیلڈ کا جائزہ لیں۔ اگر متغیر کی وضاحت نہیں کی گئی ہے، تو یہ ایکسپریشن `undefined` کا جائزہ لیتا ہے۔
 
-ایکسپریشن `error.message`، جب کوئی خرابی نہ ہو، تو ایک ایکسیپشن (exception) پیدا کرے گا۔ `error?.message` کا استعمال ہمیں اس مسئلے سے بچنے دیتا ہے۔
+ایکسپریشن `error.message`، جب کوئی خرابی نہ ہو، تو ایک استثنا (exception) پیدا کرے گا۔ `error?.message` کا استعمال ہمیں اس مسئلے سے بچنے کی سہولت دیتا ہے۔
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -325,10 +328,10 @@ import {  useChainId,
 ہم ان لائبریری فنکشنز کا استعمال کرتے ہیں۔ ایک بار پھر، ان کی وضاحت نیچے کی گئی ہے جہاں وہ استعمال ہوتے ہیں۔
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[`abitype` لائبریری](https://abitype.dev/) ہمیں مختلف ایتھیریم ڈیٹا ٹائپس کے لیے TypeScript تعریفیں فراہم کرتی ہے، جیسے کہ [`AddressType`](https://abitype.dev/config#addresstype)۔
+[Viem لائبریری](https://viem.sh/) ہمیں مختلف ایتھیریم ڈیٹا ٹائپس کے لیے TypeScript تعریفیں فراہم کرتی ہے، جیسے کہ [`Address`](https://viem.sh/docs/glossary/types#address)۔
 
 ```tsx
 let greeterABI = [
@@ -338,18 +341,18 @@ let greeterABI = [
 ] as const   // greeterABI
 ```
 
-`Greeter` کنٹریکٹ کے لیے <span dir="ltr">ABI</span>۔
-اگر آپ کنٹریکٹس اور <span dir="ltr">UI</span> ایک ہی وقت میں تیار کر رہے ہیں، تو آپ عام طور پر انہیں ایک ہی ریپوزٹری میں رکھیں گے اور Solidity کمپائلر کے ذریعے تیار کردہ <span dir="ltr">ABI</span> کو اپنی ایپلی کیشن میں ایک فائل کے طور پر استعمال کریں گے۔ تاہم، یہاں یہ ضروری نہیں ہے کیونکہ کنٹریکٹ پہلے ہی تیار ہو چکا ہے اور تبدیل نہیں ہوگا۔
+`Greeter` کنٹریکٹ کے لیے ABI۔
+اگر آپ کنٹریکٹس اور <span dir="ltr">UI</span> ایک ہی وقت میں تیار کر رہے ہیں، تو آپ عام طور پر انہیں ایک ہی ریپوزٹری میں رکھیں گے اور Solidity کمپائلر کے ذریعے تیار کردہ ABI کو اپنی ایپلی کیشن میں ایک فائل کے طور پر استعمال کریں گے۔ تاہم، یہاں اس کی ضرورت نہیں ہے کیونکہ کنٹریکٹ پہلے سے ہی تیار ہے اور تبدیل نہیں ہوگا۔
 
 ہم TypeScript کو یہ بتانے کے لیے [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) کا استعمال کرتے ہیں کہ یہ ایک _حقیقی_ مستقل (constant) ہے۔ عام طور پر، جب آپ JavaScript میں `const x = {"a": 1}` کی وضاحت کرتے ہیں، تو آپ `x` میں قدر تبدیل کر سکتے ہیں، آپ بس اسے تفویض (assign) نہیں کر سکتے۔
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript سختی سے ٹائپ شدہ (strongly typed) ہے۔ ہم اس تعریف کا استعمال اس پتے کی وضاحت کرنے کے لیے کرتے ہیں جہاں `Greeter` کنٹریکٹ مختلف چینز پر تعینات کیا گیا ہے۔ کلید ایک نمبر (<span dir="ltr">chainId</span>) ہے، اور قدر ایک `AddressType` (ایک پتہ) ہے۔
+TypeScript سختی سے ٹائپ شدہ (strongly typed) ہے۔ ہم اس تعریف کا استعمال اس پتے کی وضاحت کرنے کے لیے کرتے ہیں جہاں `Greeter` کنٹریکٹ مختلف چینز پر تعینات (deploy) کیا گیا ہے۔ کلید ایک نمبر ہے (<span dir="ltr">chainId</span>)، اور قدر ایک `Address` ہے۔
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,22 +414,22 @@ const Greeter = () => {
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-اس چین اور اکاؤنٹ کے بارے میں معلومات جو ہم استعمال کر رہے ہیں، [Wagmi](https://wagmi.sh/) کے بشکریہ۔ چونکہ یہ ایک ہک (`use...`) ہے، اس لیے جب بھی یہ معلومات تبدیل ہوتی ہیں تو جزو دوبارہ رینڈر ہوتا ہے۔
+اس چین اور اکاؤنٹ کے بارے میں معلومات جو ہم استعمال کر رہے ہیں، [Wagmi](https://wagmi.sh/) کی بدولت ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) اور [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection))۔ چونکہ یہ ایک ہک (`use...`) ہے، اس لیے جب بھی یہ معلومات تبدیل ہوتی ہیں تو جزو دوبارہ رینڈر ہوتا ہے۔
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Greeter کنٹریکٹ کا پتہ، جو `undefined` ہوتا ہے اگر ہمارے پاس چین کی معلومات نہ ہوں، یا ہم اس کنٹریکٹ کے بغیر کسی چین پر ہوں۔
+Greeter کنٹریکٹ کا پتہ، جو `undefined` ہے اگر ہم کسی ایسی چین پر ہیں جس میں وہ کنٹریکٹ نہیں ہے۔
 
 ```tsx
   const readResults = useReadContract({
     address: greeterAddr,
     abi: greeterABI,
-    functionName: "greet", // کوئی آرگومنٹس نہیں
+    functionName: "greet", // کوئی arguments نہیں
   })
 ```
 
@@ -438,12 +441,12 @@ Greeter کنٹریکٹ کا پتہ، جو `undefined` ہوتا ہے اگر ہم�
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp) ہمیں ایک حالت متغیر (state variable) کی وضاحت کرنے دیتا ہے، جس کی قدر جزو کی ایک رینڈرنگ سے دوسری تک برقرار رہتی ہے۔ ابتدائی قدر پیرامیٹر ہے، اس صورت میں خالی سٹرنگ۔
+React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp) ہمیں ایک حالت متغیر (state variable) کی وضاحت کرنے کی سہولت دیتا ہے، جس کی قدر جزو کی ایک رینڈرنگ سے دوسری تک برقرار رہتی ہے۔ ابتدائی قدر پیرامیٹر ہے، اس صورت میں خالی سٹرنگ۔
 
 `useState` ہک دو اقدار کے ساتھ ایک فہرست واپس کرتا ہے:
 
 1. حالت متغیر کی موجودہ قدر۔
-2. ضرورت پڑنے پر حالت متغیر میں ترمیم کرنے کا فنکشن۔ چونکہ یہ ایک ہک ہے، جب بھی اسے کال کیا جاتا ہے تو جزو دوبارہ رینڈر ہوتا ہے۔
+2. ضرورت پڑنے پر حالت متغیر میں ترمیم کرنے کا فنکشن۔ چونکہ یہ ایک ہک ہے، اس لیے جب بھی اسے کال کیا جاتا ہے تو جزو دوبارہ رینڈر ہوتا ہے۔
 
 اس صورت میں، ہم اس نئی مبارکباد (greeting) کے لیے ایک حالت متغیر استعمال کر رہے ہیں جسے صارف سیٹ کرنا چاہتا ہے۔
 
@@ -458,7 +461,7 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-صارفین یہ دیکھنا پسند کرتے ہیں کہ ان کے اعمال کا فوری اثر ہو۔ تاہم، بلاک چین پر، ایسا نہیں ہوتا ہے۔ یہ حالت متغیرات ہمیں کم از کم صارفین کو کچھ دکھانے کی سہولت دیتے ہیں تاکہ انہیں معلوم ہو کہ ان کی کارروائی جاری ہے۔
+صارفین یہ دیکھنا پسند کرتے ہیں کہ ان کے اعمال کا فوری اثر ہوتا ہے۔ تاہم، بلاک چین پر، ایسا نہیں ہوتا ہے۔ یہ حالت متغیرات ہمیں کم از کم صارفین کو کچھ دکھانے کی سہولت دیتے ہیں تاکہ انہیں معلوم ہو جائے کہ ان کا عمل جاری ہے۔
 
 ```tsx
   useEffect(() => {
@@ -469,7 +472,7 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
   }, [readResults.data])
 ```
 
-اگر اوپر موجود `readResults` ڈیٹا کو تبدیل کرتا ہے اور یہ کسی غلط قدر (مثال کے طور پر، `undefined`) پر سیٹ نہیں ہے، تو موجودہ مبارکباد کو بلاک چین سے پڑھی گئی مبارکباد میں اپ ڈیٹ کریں۔ نیز، سٹیٹس کو اپ ڈیٹ کریں۔
+اگر اوپر `readResults` ڈیٹا کو تبدیل کرتا ہے اور یہ کسی غلط قدر (مثال کے طور پر، `undefined`) پر سیٹ نہیں ہے، تو موجودہ مبارکباد کو بلاک چین سے پڑھی گئی مبارکباد میں اپ ڈیٹ کریں۔ نیز، اسٹیٹس کو اپ ڈیٹ کریں۔
 
 ```tsx
   useWatchContractEvent({
@@ -479,25 +482,27 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
     chainId,
 ```
 
-`SetGreeting` ایونٹس کو سنیں۔
+`SetGreeting` ایونٹس سنیں۔
 
 ```tsx
     enabled: !!greeterAddr,
 ```
 
-`!!<value>` کا مطلب ہے کہ اگر قدر `false` ہے، یا کوئی ایسی قدر جس کا نتیجہ غلط نکلتا ہے، جیسے کہ `undefined`، `0`، یا ایک خالی سٹرنگ، تو مجموعی طور پر ایکسپریشن `false` ہے۔ کسی بھی دوسری قدر کے لیے، یہ `true` ہے۔ یہ اقدار کو بولینز (booleans) میں تبدیل کرنے کا ایک طریقہ ہے، کیونکہ اگر کوئی `greeterAddr` نہیں ہے، تو ہم ایونٹس کو سننا نہیں چاہتے۔
+`!!<value>` کا مطلب ہے کہ اگر قدر `false` ہے، یا کوئی ایسی قدر ہے جس کا جائزہ غلط کے طور پر لیا جاتا ہے، جیسے کہ `undefined`، `0`، یا ایک خالی سٹرنگ، تو مجموعی طور پر ایکسپریشن `false` ہے۔ کسی بھی دوسری قدر کے لیے، یہ `true` ہے۔ یہ اقدار کو بولینز (booleans) میں تبدیل کرنے کا ایک طریقہ ہے، کیونکہ اگر کوئی `greeterAddr` نہیں ہے، تو ہم ایونٹس نہیں سننا چاہتے۔
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-جب ہم لاگز دیکھتے ہیں (جو اس وقت ہوتا ہے جب ہم کوئی نیا ایونٹ دیکھتے ہیں)، تو اس کا مطلب ہے کہ مبارکباد میں ترمیم کی گئی ہے۔ اس صورت میں، ہم `currentGreeting` اور `lastSetterAddress` کو نئی اقدار میں اپ ڈیٹ کر سکتے ہیں۔ نیز، ہم سٹیٹس ڈسپلے کو اپ ڈیٹ کرنا چاہتے ہیں۔
+جب ہم لاگز دیکھتے ہیں (جو اس وقت ہوتا ہے جب ہم کوئی نیا ایونٹ دیکھتے ہیں)، تو اس کا مطلب ہے کہ مبارکباد میں ترمیم کی گئی ہے۔ اس صورت میں، ہم `currentGreeting` اور `lastSetterAddress` کو نئی اقدار میں اپ ڈیٹ کر سکتے ہیں۔ نیز، ہم اسٹیٹس ڈسپلے کو اپ ڈیٹ کرنا چاہتے ہیں۔
+
+چونکہ ABI کو `as const` قرار دیا گیا ہے، اس لیے Wagmi ایونٹ فیلڈز کی اقسام جانتا ہے۔ یہ یہ بھی جانتا ہے کہ لاگ میں وہ شامل نہیں بھی ہو سکتے ہیں، اس لیے ان کی قسم `string | undefined` ہے۔ `??` آپریٹر ([nullish coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) `undefined` کو ایک خالی سٹرنگ سے بدل دیتا ہے۔
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -506,23 +511,23 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
   }
 ```
 
-جب ہم سٹیٹس کو اپ ڈیٹ کرتے ہیں تو ہم دو کام کرنا چاہتے ہیں:
+جب ہم اسٹیٹس کو اپ ڈیٹ کرتے ہیں تو ہم دو کام کرنا چاہتے ہیں:
 
-1. سٹیٹس سٹرنگ (`status`) کو اپ ڈیٹ کریں
-2. آخری سٹیٹس اپ ڈیٹ کے وقت (`statusTime`) کو موجودہ وقت پر اپ ڈیٹ کریں۔
+1. اسٹیٹس سٹرنگ (`status`) کو اپ ڈیٹ کریں
+2. آخری اسٹیٹس اپ ڈیٹ کے وقت (`statusTime`) کو اب (now) میں اپ ڈیٹ کریں۔
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-یہ نئی مبارکباد کی ان پٹ فیلڈ میں تبدیلیوں کے لیے ایونٹ ہینڈلر ہے۔ ہم `evt` پیرامیٹر کی قسم بتا سکتے ہیں، لیکن TypeScript ایک ٹائپ آپشنل زبان ہے۔ چونکہ یہ فنکشن صرف ایک بار کال کیا جاتا ہے، ایک <span dir="ltr">HTML</span> ایونٹ ہینڈلر میں، مجھے نہیں لگتا کہ یہ ضروری ہے۔
+یہ نئی مبارکباد کے ان پٹ فیلڈ میں تبدیلیوں کے لیے ایونٹ ہینڈلر ہے۔ `evt` پیرامیٹر ایک `<input>` عنصر سے ایک [تبدیلی کا ایونٹ (change event)](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) ہے۔ پروجیکٹ کا `tsconfig.json` سخت موڈ (strict mode) کو فعال کرتا ہے، اس لیے TypeScript ہم سے قسم کی وضاحت کرنے کا تقاضا کرتا ہے۔
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-کنٹریکٹ میں لکھنے کا فنکشن۔ یہ [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts) سے ملتا جلتا ہے، لیکن بہتر سٹیٹس اپ ڈیٹس کو فعال کرتا ہے۔
+[`useWriteContract` ہک](https://wagmi.sh/react/api/hooks/useWriteContract) سے کنٹریکٹ میں لکھنے کا فنکشن۔ `writeContract` کے برعکس، `writeContractAsync` ایک وعدہ (promise) واپس کرتا ہے، اس لیے ہم اسے `await` کر سکتے ہیں اور ٹرانزیکشن بھیجے جانے پر اسٹیٹس کو اپ ڈیٹ کر سکتے ہیں۔ (Wagmi 3 میں یہی فنکشن `mutateAsync` کے طور پر بھی دستیاب ہے۔)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,15 +541,15 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
 
 کلائنٹ کے نقطہ نظر سے بلاک چین ٹرانزیکشن جمع کرانے کا عمل یہ ہے:
 
-1. [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas) کا استعمال کرتے ہوئے بلاک چین میں ایک نوڈ کو ٹرانزیکشن بھیجیں۔
+1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas) کا استعمال کرتے ہوئے بلاک چین میں ایک نوڈ کو ٹرانزیکشن بھیجیں۔
 2. نوڈ سے جواب کا انتظار کریں۔
-3. جب جواب موصول ہو جائے، تو صارف سے والیٹ کے ذریعے ٹرانزیکشن پر دستخط کرنے کو کہیں۔ یہ قدم نوڈ کا جواب موصول ہونے کے بعد _لازمی_ ہونا چاہیے کیونکہ صارف کو دستخط کرنے سے پہلے ٹرانزیکشن کی گیس کی قیمت دکھائی جاتی ہے۔
-4. صارف کی منظوری کا انتظار کریں۔
-5. ٹرانزیکشن دوبارہ بھیجیں، اس بار [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction) کا استعمال کرتے ہوئے۔
+3. جب جواب موصول ہو جائے، تو صارف سے والیٹ کے ذریعے ٹرانزیکشن پر دستخط کرنے کو کہیں۔ یہ قدم نوڈ کا جواب موصول ہونے کے بعد _لازمی_ ہونا چاہیے کیونکہ صارف کو دستخط کرنے سے پہلے ٹرانزیکشن کی گیس کی لاگت دکھائی جاتی ہے۔
+4. صارف کے منظور کرنے کا انتظار کریں۔
+5. ٹرانزیکشن دوبارہ بھیجیں، اس بار [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction) کا استعمال کرتے ہوئے۔
 
-مرحلہ 2 میں ممکنہ طور پر قابل ذکر وقت لگ سکتا ہے، جس کے دوران صارفین سوچ سکتے ہیں کہ آیا ان کی کمانڈ یوزر انٹرفیس کو موصول ہوئی تھی اور ان سے ابھی تک ٹرانزیکشن پر دستخط کرنے کو کیوں نہیں کہا جا رہا ہے۔ اس سے صارف کا تجربہ (<span dir="ltr">UX</span>) خراب ہوتا ہے۔
+قدم 2 میں ممکنہ طور پر قابل ذکر وقت لگ سکتا ہے، جس کے دوران صارفین سوچ سکتے ہیں کہ آیا ان کی کمانڈ یوزر انٹرفیس کو موصول ہوئی ہے اور ان سے ابھی تک ٹرانزیکشن پر دستخط کرنے کو کیوں نہیں کہا جا رہا ہے۔ اس سے صارف کا تجربہ (<span dir="ltr">UX</span>) خراب ہوتا ہے۔
 
-اس کا ایک حل یہ ہے کہ جب بھی کوئی پیرامیٹر تبدیل ہو تو `eth_estimateGas` بھیجا جائے۔ پھر، جب صارف واقعی ٹرانزیکشن بھیجنا چاہتا ہے (اس صورت میں **Update greeting** دبا کر)، تو گیس کی قیمت معلوم ہوتی ہے، اور صارف فوری طور پر والیٹ کا صفحہ دیکھ سکتا ہے۔
+ایک حل یہ ہے کہ جب بھی کوئی پیرامیٹر تبدیل ہو تو `eth_estimateGas` بھیجیں۔ پھر، جب صارف دراصل ٹرانزیکشن بھیجنا چاہتا ہے (اس صورت میں **Update greeting** دبا کر)، تو گیس کی لاگت معلوم ہوتی ہے، اور صارف فوری طور پر والیٹ کا صفحہ دیکھ سکتا ہے۔
 
 ```tsx
   return (
@@ -568,7 +573,7 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
       )}
 ```
 
-اگر ہم جانتے ہیں کہ آخری بار مبارکباد کس نے سیٹ کی تھی، تو وہ معلومات دکھائیں۔ `Greeter` اس معلومات کا ٹریک نہیں رکھتا، اور ہم `SetGreeting` ایونٹس کے لیے پیچھے مڑ کر نہیں دیکھنا چاہتے، اس لیے ہم اسے صرف ایک بار حاصل کرتے ہیں جب ہمارے چلنے کے دوران مبارکباد تبدیل ہوتی ہے۔
+اگر ہم جانتے ہیں کہ آخری بار مبارکباد کس نے سیٹ کی تھی، تو وہ معلومات دکھائیں۔ `Greeter` اس معلومات کا ٹریک نہیں رکھتا ہے، اور ہم `SetGreeting` ایونٹس کے لیے پیچھے مڑ کر نہیں دیکھنا چاہتے، اس لیے ہم اسے صرف اس وقت حاصل کرتے ہیں جب ہمارے چلنے کے دوران مبارکباد تبدیل کی جاتی ہے۔
 
 ```tsx
       <hr />      
@@ -579,10 +584,10 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
       <br />
 ```
 
-یہ ان پٹ ٹیکسٹ فیلڈ ہے جہاں صارف نئی مبارکباد سیٹ کر سکتا ہے۔ جب بھی صارف کوئی کلید (key) دباتا ہے، ہم `greetingChange` کو کال کرتے ہیں، جو `setNewGreeting` کو کال کرتا ہے۔ چونکہ `setNewGreeting`، `useState` سے آتا ہے، اس لیے یہ `Greeter` جزو کو دوبارہ رینڈر کرنے کا سبب بنتا ہے۔ اس کا مطلب یہ ہے کہ:
+یہ وہ ان پٹ ٹیکسٹ فیلڈ ہے جہاں صارف ایک نئی مبارکباد سیٹ کر سکتا ہے۔ جب بھی صارف کوئی کلید دباتا ہے، ہم `greetingChange` کو کال کرتے ہیں، جو `setNewGreeting` کو کال کرتا ہے۔ چونکہ `setNewGreeting` `useState` سے آتا ہے، اس لیے یہ `Greeter` جزو کو دوبارہ رینڈر کرنے کا سبب بنتا ہے۔ اس کا مطلب ہے کہ:
 
 - ہمیں نئی مبارکباد کی قدر کو برقرار رکھنے کے لیے `value` کی وضاحت کرنے کی ضرورت ہے، کیونکہ بصورت دیگر یہ واپس ڈیفالٹ، یعنی خالی سٹرنگ میں تبدیل ہو جائے گی۔
-- جب بھی `newGreeting` تبدیل ہوتا ہے تو `simulation` بھی اپ ڈیٹ ہوتا ہے، جس کا مطلب ہے کہ ہمیں درست مبارکباد کے ساتھ ایک نقلی (simulation) ملے گی۔ یہ متعلقہ ہو سکتا ہے کیونکہ گیس کی قیمت کال ڈیٹا کے سائز پر منحصر ہوتی ہے، جو سٹرنگ کی لمبائی پر منحصر ہوتا ہے۔
+- جب بھی `newGreeting` تبدیل ہوتا ہے تو `simulation` بھی اپ ڈیٹ ہوتا ہے، جس کا مطلب ہے کہ ہمیں صحیح مبارکباد کے ساتھ ایک نقلی (simulation) ملے گی۔ یہ متعلقہ ہو سکتا ہے کیونکہ گیس کی لاگت کال ڈیٹا کے سائز پر منحصر ہوتی ہے، جو سٹرنگ کی لمبائی پر منحصر ہوتا ہے۔
 
 ```tsx
       <button disabled={!simulation.data}
@@ -595,10 +600,10 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
           updateStatus("Please confirm in wallet...")
 ```
 
-سٹیٹس کو اپ ڈیٹ کریں۔ اس مقام پر، صارف کو والیٹ میں تصدیق کرنے کی ضرورت ہے۔
+اسٹیٹس کو اپ ڈیٹ کریں۔ اس مقام پر، صارف کو والیٹ میں تصدیق کرنے کی ضرورت ہے۔
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
 
 ```
 
-`writeContractAsync` صرف اس وقت واپس آتا ہے جب ٹرانزیکشن دراصل بھیج دی جاتی ہے۔ اس سے ہم صارف کو دکھا سکتے ہیں کہ ٹرانزیکشن کو بلاک چین میں شامل ہونے کے لیے کتنا انتظار کرنا پڑا ہے۔
+بٹن صرف اس وقت فعال ہوتا ہے جب `simulation.data` موجود ہو، لیکن TypeScript یہ نہیں جان سکتا۔ فجائیہ نشان TypeScript کو بتاتا ہے کہ `simulation.data` کی وضاحت یہاں کی گئی ہے۔
+
+`writeContractAsync` صرف ٹرانزیکشن کے دراصل بھیجے جانے کے بعد واپس آتا ہے۔ اس سے ہم صارف کو دکھا سکتے ہیں کہ ٹرانزیکشن بلاک چین میں شامل ہونے کے لیے کتنی دیر سے انتظار کر رہی ہے۔
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -617,7 +624,7 @@ React کا [`useState` ہک](https://www.w3schools.com/react/react_usestate.asp)
 }
 ```
 
-سٹیٹس دکھائیں اور یہ بھی کہ اسے اپ ڈیٹ ہوئے کتنا وقت گزر چکا ہے۔
+اسٹیٹس دکھائیں اور یہ کہ اسے اپ ڈیٹ ہوئے کتنا وقت گزر چکا ہے۔
 
 ```
 export {Greeter}
@@ -627,10 +634,10 @@ export {Greeter}
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-آخر میں، Wagmi سے متعلق مختلف تعریفیں `src/wagmi.ts` میں ہیں۔ میں یہاں ہر چیز کی وضاحت نہیں کرنے جا رہا ہوں، کیونکہ اس کا زیادہ تر حصہ بوائلر پلیٹ ہے جسے آپ کو تبدیل کرنے کی ضرورت نہیں پڑے گی۔
+آخر کار، Wagmi سے متعلق مختلف تعریفیں `src/wagmi.ts` میں ہیں۔ میں یہاں ہر چیز کی وضاحت نہیں کرنے جا رہا ہوں، کیونکہ اس کا زیادہ تر حصہ بوائلر پلیٹ ہے جسے آپ کو تبدیل کرنے کی ضرورت کا امکان نہیں ہے۔
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -638,7 +645,7 @@ export const config = createConfig({
   chains: [sepolia],
 ```
 
-Wagmi کنفیگریشن میں اس ایپلی کیشن کے ذریعے سپورٹ کردہ چینز شامل ہیں۔ آپ [دستیاب چینز کی فہرست](https://wagmi.sh/core/api/chains) دیکھ سکتے ہیں۔
+Wagmi کنفیگریشن میں اس ایپلی کیشن کے ذریعے سپورٹ کی جانے والی چینز شامل ہیں۔ آپ [دستیاب چینز کی فہرست](https://wagmi.sh/core/api/chains) دیکھ سکتے ہیں۔
 
 ```ts
   connectors: [
@@ -663,17 +670,17 @@ Viem کے ساتھ آنے والا ڈیفالٹ <span dir="ltr">HTTP</span> ای
 
 ## ایک اور بلاک چین شامل کرنا {#add-blockchain}
 
-آج کل بہت سے [L2 سکیلنگ سلوشنز](https://ethereum.org/layer-2/) موجود ہیں، اور آپ شاید کچھ ایسے سلوشنز کو سپورٹ کرنا چاہیں جنہیں Viem ابھی تک سپورٹ نہیں کرتا۔ ایسا کرنے کے لیے، آپ `src/wagmi.ts` میں ترمیم کرتے ہیں۔ یہ ہدایات بتاتی ہیں کہ [Optimism Sepolia](https://chainlist.org/chain/11155420) کو کیسے شامل کیا جائے۔
+آج کل بہت سے [L2 اسکیلنگ سلوشنز](https://ethereum.org/layer-2/) موجود ہیں، اور آپ شاید کچھ ایسے سلوشنز کو سپورٹ کرنا چاہیں جنہیں Viem ابھی تک سپورٹ نہیں کرتا ہے۔ ایسا کرنے کے لیے، آپ `src/wagmi.ts` میں ترمیم کرتے ہیں۔ یہ ہدایات بتاتی ہیں کہ [Optimism Sepolia](https://chainlist.org/chain/11155420) کو کیسے شامل کیا جائے۔
 
 1.  `src/wagmi.ts` میں ترمیم کریں
 
-    A. Viem سے `defineChain` ٹائپ امپورٹ کریں۔
+    A. Viem سے `defineChain` قسم امپورٹ کریں۔
 
           ```ts
           import { defineChain } from 'viem'
           ```
 
-    B. نیٹ ورک کی تعریف شامل کریں۔ آپ کو واقعی Optimism Sepolia کے لیے ایسا کرنے کی ضرورت نہیں ہے، [یہ پہلے سے ہی `viem` میں موجود ہے](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts)، لیکن اس طرح آپ سیکھتے ہیں کہ ایک ایسی بلاک چین کو کیسے شامل کیا جائے جو `viem` میں نہیں ہے۔
+    B. نیٹ ورک کی تعریف شامل کریں۔ آپ کو واقعی Optimism Sepolia کے لیے ایسا کرنے کی ضرورت نہیں ہے، [یہ پہلے سے ہی `viem` میں موجود ہے](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts)، لیکن اس طرح آپ سیکھتے ہیں کہ ایسی بلاک چین کو کیسے شامل کیا جائے جو `viem` میں نہیں ہے۔
 
           ```ts
           const optimismSepolia = defineChain({
@@ -734,15 +741,15 @@ Viem کے ساتھ آنے والا ڈیفالٹ <span dir="ltr">HTTP</span> ای
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
 4.  اپنے براؤزر میں۔
 
-    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true) پر براؤز کریں اور چین کو اپنے والیٹ میں شامل کرنے کے لیے ٹیبل کے دائیں جانب موجود بٹنوں میں سے کسی ایک پر کلک کریں۔
+    A. [ChainList](https://chainlist.org/chain/11155420?testnets=true) پر جائیں اور اپنے والیٹ میں چین شامل کرنے کے لیے ٹیبل کے دائیں جانب موجود بٹنوں میں سے کسی ایک پر کلک کریں۔
 
-    B. ایپلی کیشن میں، بلاک چین کو تبدیل کرنے کے لیے **Disconnect** کریں اور پھر دوبارہ جڑیں۔ اسے سنبھالنے کے اور بھی اچھے طریقے ہیں، لیکن ان کے لیے ایپلی کیشن میں تبدیلیوں کی ضرورت ہوگی۔
+    B. ایپلی کیشن میں، بلاک چین کو تبدیل کرنے کے لیے **Disconnect** کریں اور پھر دوبارہ جڑیں۔ اس سے نمٹنے کے اور بھی بہتر طریقے ہیں، لیکن ان کے لیے ایپلی کیشن میں تبدیلیوں کی ضرورت ہوگی۔
 
 ## نتیجہ {#conclusion}
 

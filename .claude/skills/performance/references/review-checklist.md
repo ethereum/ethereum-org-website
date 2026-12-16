@@ -15,7 +15,7 @@ Mechanical scan of changed code against ethereum.org's perf landmines — patter
 | `cookies()` / `headers()` in a server component or route         | `edge-caching.md` — opts the route out of static caching                                                                                              |
 | `unstable_cache(` on an MDX-rendered route                       | `edge-caching.md` — triggers ISR + silent 404s on dynamic segments                                                                                    |
 | `import(\`…${` (template-literal dynamic import path)            | `build.md` — Webpack/Turbopack enumerates all combos → Netlify OOM                                                                                    |
-| `getImageProps(` used inside a manual `<picture>`                | `images.md` — `priority: true` does NOT set `fetchPriority`; add it manually                                                                          |
+| `getImageProps(` used inside a manual `<picture>`                | `images.md` — `preload: true` does NOT set `fetchPriority`; add it manually                                                                          |
 | New/changed `<Image …sizes=` on a non-LCP image                  | `images.md` — tighten `sizes` to actual rendered width; loose values over-fetch                                                                       |
 | New file `app/**/page.tsx`                                       | `edge-caching.md`, `bundle.md` — verify `revalidate` strategy + RSC payload                                                                           |
 | New file under `app/api/`                                        | `edge-caching.md` — TTL strategy, internal-only fetch boundary                                                                                        |
@@ -23,6 +23,7 @@ Mechanical scan of changed code against ethereum.org's perf landmines — patter
 | Changes to `next.config.js` / `outputFileTracing*`               | `build.md` — function bundle size, included paths                                                                                                     |
 | New large static asset (mp3, video, large image)                 | `build.md` — should be in `/public`, excluded from function trace                                                                                     |
 | New import of a heavy lib (chart, syntax highlighter, > 20KB gz) | `bundle.md` — verify it's lazy-imported via `LazyImports.tsx`                                                                                         |
+| `dynamic()` (with or without `ssr: false`) around prose or links | `bundle.md` — editorial content must be a direct import; `dynamic()` hides it from crawlers even when `ssr` is left on                                |
 | New data fetcher / cron / blob storage                           | _see `data-layer` skill_                                                                                                                              |
 
 If the diff is small or none of the rows apply cleanly, scan against the anti-patterns table in `SKILL.md` alone.

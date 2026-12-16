@@ -36,7 +36,7 @@ Devconnect 將於 11 月[來到阿根廷](https://devconnect.org/)。這個國�
 
 但當他們無法獲得美元時，他們就會尋找任何類似美元的東西。
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Google 搜尋趨勢的螢幕截圖，顯示阿根廷是以太坊 DAI 搜尋量最高的國家](./santiago2.jpeg)
 
 _[來源](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)。_
 
@@ -52,7 +52,7 @@ _[來源](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&
 
 我徹底入坑了。 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire 共享辦公室的圖片](./santiago3.jpeg)
 
 _[Casa Voltaire - 來源](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)。_
 
@@ -60,7 +60,7 @@ Voltaire 成為了許多加密貨幣專案的溫床，例如 [歐本齊柏林](h
 
 但這些只是在阿根廷誕生和發展的眾多專案中的一小部分。
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![阿根廷加密貨幣專案標誌的拼貼圖](./santiago4.jpeg)
 
 而且不僅僅是專案。
 
@@ -68,13 +68,13 @@ Voltaire 成為了許多加密貨幣專案的溫床，例如 [歐本齊柏林](h
 
 我們不僅僅使用加密貨幣——我們還建設它。
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![阿根廷加密貨幣專案列表](./santiago5.jpeg)
 
 你知道嗎？如果按開發者總數進行標準化計算，阿根廷活躍的 Web3 建置者數量是美國的 2.8 倍。
 
 而這還僅僅是那些主動報告其所在位置的人。
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![各國 Web3 開發者比例](./santiago6.jpeg)
 
 _來源：[Electric Capital 開發者報告](https://www.developerreport.com/)、[GitHub 創新圖表](https://innovationgraph.github.com/)。_
 
@@ -84,7 +84,7 @@ _來源：[Electric Capital 開發者報告](https://www.developerreport.com/)�
 
 很少有人知道，一種智能合約語言（Vyper 的前身）之所以停止流通，是因為一份來自阿根廷某棟房子的稽核報告。
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![維塔利克·布特林關於 Serpent 語言的推文螢幕截圖](./santiago7.jpeg)
 
 _[來源](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)。_
 
@@ -102,7 +102,7 @@ _[來源](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-so
 
 （是的，下面的 T 恤上寫著「Devcon BA 2020」）
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![穿著 Devcon BA 2020 T 恤的阿根廷建設者照片](./santiago9.jpeg)
 
 _[來源](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)。_
 
@@ -110,7 +110,7 @@ _[來源](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7th
 
 這不僅因為它展現了以太坊對去中心化的承諾，也因為我們可以向世界展示我們的實力。
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect 報導中布宜諾斯艾利斯的鳥瞰圖](./santiago10.jpeg)
 
 _[來源](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)。_
 

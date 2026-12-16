@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { Lang, Params } from "@/lib/types"
 
-import BugBountyCards from "@/components/BugBountyCards"
 import CardList, { type CardProps } from "@/components/CardList"
 import ContentFeedback from "@/components/ContentFeedback"
 import Emoji from "@/components/Emoji"
@@ -30,11 +29,13 @@ import { getMetadata } from "@/lib/utils/metadata"
 import consensusData from "@/data/consensus-bounty-hunters.json"
 import executionData from "@/data/execution-bounty-hunters.json"
 
+import BugBountyCards from "./_components/bug-bounty-cards"
 import Leaderboard from "./_components/bug-bounty-leaderboard"
 import BugBountyJsonLD from "./page-jsonld"
 
 import besu from "@/public/images/upgrades/besu.png"
 import erigon from "@/public/images/upgrades/erigon.png"
+import ethrex from "@/public/images/upgrades/ethrex.png"
 import geth from "@/public/images/upgrades/geth.png"
 import grandine from "@/public/images/upgrades/grandine.png"
 import lighthouseLight from "@/public/images/upgrades/lighthouse-light.png"
@@ -76,10 +77,8 @@ export default async function Page(props: { params: Promise<Params> }) {
   const params = await props.params
   const { locale } = params
 
-  setRequestLocale(locale)
-
   const t = await getTranslations("page-bug-bounty")
-  const tCommon = await getTranslations("common")
+  const tEvents = await getTranslations("page-community-events")
 
   const { contributors, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("bug-bounty", locale as Lang)
@@ -125,6 +124,11 @@ export default async function Page(props: { params: Promise<Params> }) {
       title: "Erigon",
       link: "https://github.com/erigontech/erigon",
       image: erigon,
+    },
+    {
+      title: "ethrex",
+      link: "https://docs.ethrex.xyz/",
+      image: ethrex,
     },
     {
       title: "Geth",
@@ -326,77 +330,84 @@ export default async function Page(props: { params: Promise<Params> }) {
             <div>
               <Image
                 src={besu}
-                alt={tCommon("item-logo", { item: "Besu" })}
+                alt={tEvents("item-logo", { item: "Besu" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={erigon}
-                alt={tCommon("item-logo", { item: "Erigon" })}
+                alt={tEvents("item-logo", { item: "Erigon" })}
+                {...iconImageProps()}
+              />
+            </div>
+            <div>
+              <Image
+                src={ethrex}
+                alt={tEvents("item-logo", { item: "ethrex" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={geth}
-                alt={tCommon("item-logo", { item: "Geth" })}
+                alt={tEvents("item-logo", { item: "Geth" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={nethermind}
-                alt={tCommon("item-logo", { item: "Nethermind" })}
+                alt={tEvents("item-logo", { item: "Nethermind" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={reth}
-                alt={tCommon("item-logo", { item: "Reth" })}
+                alt={tEvents("item-logo", { item: "Reth" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={lighthouseLight}
-                alt={tCommon("item-logo", { item: "Lighthouse" })}
+                alt={tEvents("item-logo", { item: "Lighthouse" })}
                 {...iconImageProps(true)}
               />
             </div>
             <div>
               <Image
                 src={lodestar}
-                alt={tCommon("item-logo", { item: "Lodestar" })}
+                alt={tEvents("item-logo", { item: "Lodestar" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={nimbus}
-                alt={tCommon("item-logo", { item: "Nimbus" })}
+                alt={tEvents("item-logo", { item: "Nimbus" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={prysm}
-                alt={tCommon("item-logo", { item: "Prysm" })}
+                alt={tEvents("item-logo", { item: "Prysm" })}
                 {...iconImageProps()}
               />
             </div>
             <div>
               <Image
                 src={tekuLight}
-                alt={tCommon("item-logo", { item: "Teku" })}
+                alt={tEvents("item-logo", { item: "Teku" })}
                 {...iconImageProps(true)}
               />
             </div>
             <div>
               <Image
                 src={grandine}
-                alt={tCommon("item-logo", { item: "Grandine" })}
+                alt={tEvents("item-logo", { item: "Grandine" })}
                 {...iconImageProps()}
               />
             </div>
@@ -674,8 +685,20 @@ export default async function Page(props: { params: Promise<Params> }) {
             <h2 className="max-w-[100ch]">
               {t("page-upgrades-bug-bounty-severity-qualifications-title")}
             </h2>
-            <p className="mb-8 max-w-[100ch] text-body-medium">
+            <p className="mb-0 max-w-[100ch] text-body-medium">
               {t("page-upgrades-bug-bounty-severity-qualifications-desc")}
+            </p>
+            <p className="mt-1 mb-8 max-w-[100ch] text-body-medium italic">
+              {t.rich(
+                "page-upgrades-bug-bounty-severity-qualifications-hardware",
+                {
+                  a: (chunks) => (
+                    <InlineLink href="https://eips.ethereum.org/EIPS/eip-7870">
+                      {chunks}
+                    </InlineLink>
+                  ),
+                }
+              )}
             </p>
             <Grid balanced={4}>
               {/* Low */}
@@ -910,8 +933,6 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-bug-bounty")
 

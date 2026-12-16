@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/dao/index.md",
-  "generatedAt": "2026-06-29T23:55:49.453Z",
-  "rootHash": "963721f4fb1d",
+  "generatedAt": "2026-11-27T10:03:07.273Z",
+  "rootHash": "8cb9f9bb26cf",
   "tree": {
-    "contentHash": "7750509d162b",
-    "anchorHash": "a700d166e0b3",
+    "contentHash": "2327c4fcad5d",
+    "anchorHash": "70b5343b5094",
     "children": {
       "frontmatter:title": {
         "contentHash": "a4b49ad8bfca",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "cb462b836707"
+        "contentHash": "cb462b836707",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "fa12a2303047",
+        "contentHash": "44436cc3eee6",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -977,5 +977,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

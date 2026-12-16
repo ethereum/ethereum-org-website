@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/erc-721-vyper-annotated-code/index.md",
-  "generatedAt": "2026-07-22T23:39:09.264Z",
-  "rootHash": "cc9b47afd77b",
+  "generatedAt": "2026-11-25T09:51:00.439Z",
+  "rootHash": "955a58523c89",
   "tree": {
-    "contentHash": "68824006cc77",
-    "anchorHash": "ff2ff6f6827d",
+    "contentHash": "576ed9c47adb",
+    "anchorHash": "ee9a84f848e2",
     "children": {
       "frontmatter:title": {
         "contentHash": "976b9cc1623c",
@@ -51,8 +51,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a906ac56dee8"
+        "contentHash": "a906ac56dee8",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
@@ -1495,5 +1495,5 @@
       "conclusion"
     ]
   },
-  "sourceCommitSha": "5b981c8a5bf1439902c9c764add8642d7f283824"
+  "sourceCommitSha": "2a4de29685c0f579e19dadc80da2e7ba58749e3e"
 }

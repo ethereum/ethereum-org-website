@@ -369,3 +369,17 @@ export const anniversaryStories: StoryData[] = [
 const tenYearStories: StoryData[] = [...newStories, ...anniversaryStories]
 
 export default tenYearStories
+
+/**
+ * Stories featured on /what-are-apps/, with twitter display overrides: the
+ * avatar derives a handle from a profile URL, while the story data holds
+ * status links or other platforms.
+ */
+export const whatAreAppsStories: {
+  storyKey: string
+  twitter: string | null
+}[] = [
+  { storyKey: "story-imrulo-eth", twitter: null },
+  { storyKey: "story-casio", twitter: "https://twitter.com/0xCasio" },
+  { storyKey: "story-thiago", twitter: null },
+]

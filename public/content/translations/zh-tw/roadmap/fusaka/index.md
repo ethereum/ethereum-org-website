@@ -1,7 +1,7 @@
 ---
 title: "富薩卡 🦓"
 metaTitle: "Fulu-Osaka (富薩卡)"
-description: "了解富薩卡協定升級"
+description: "富薩卡已於 2025 年 12 月 3 日上線。了解這次以太坊升級帶來了哪些改變，包括 PeerDAS，它擴展了資料塊以實現更便宜的第二層 (L2) 交易。"
 lang: zh-tw
 template: upgrade
 authors: ["Nixo", "馬里奧·哈維爾"]
@@ -53,7 +53,7 @@ authors: ["Nixo", "馬里奧·哈維爾"]
 
 當資料塊在 Dencun 升級中首次被加入網路時，目標是 3。在佩克特拉中增加到了 6，而在富薩卡之後，現在可以獨立於這些重大網路升級，以可持續的速度增加。
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![圖表顯示每個區塊的平均資料塊數量以及隨著升級而增加的目標](./average-blob-count-per-block.webp)
 
 圖表來源：[Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

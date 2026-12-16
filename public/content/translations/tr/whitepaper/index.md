@@ -25,7 +25,7 @@ Merkeziyetsiz dijital para birimi kavramı ve mülkiyet sicilleri gibi alternati
 
 ### Bir Durum Geçiş Sistemi Olarak Bitcoin {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Ethereum durum geçişi](./ethereum-state-transition.png)
 
 Teknik bir bakış açısıyla, Bitcoin gibi bir kripto paranın defteri, mevcut tüm bitcoin'lerin sahiplik statüsünden oluşan bir "durum" ve bir durum ile bir işlemi alıp sonuç olarak yeni bir durum çıkaran bir "durum geçiş fonksiyonu"nun bulunduğu bir durum geçiş sistemi olarak düşünülebilir. Örneğin standart bir bankacılık sisteminde durum bir bilançodur, işlem X$'ı A'dan B'ye taşımak için bir taleptir ve durum geçiş fonksiyonu A'nın hesabındaki değeri X$ kadar azaltır ve B'nin hesabındaki değeri X$ kadar artırır. Eğer A'nın hesabında en başta X$'dan daha az para varsa, durum geçiş fonksiyonu bir hata döndürür. Dolayısıyla, resmi olarak şu şekilde tanımlanabilir:
 
@@ -73,7 +73,7 @@ Durum geçiş fonksiyonu `APPLY(S,TX) -> S'` kabaca şu şekilde tanımlanabilir
 
 ### Madencilik {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Ethereum blokları](./ethereum-blocks.png)
 
 Güvenilir merkezi bir hizmete erişimimiz olsaydı, bu sistemin uygulanması çok kolay olurdu; durumu takip etmek için merkezi bir sunucunun sabit diskini kullanarak tam olarak açıklandığı gibi kodlanabilirdi. Ancak Bitcoin ile merkeziyetsiz bir para sistemi kurmaya çalışıyoruz, bu nedenle herkesin işlemlerin sırası üzerinde hemfikir olmasını sağlamak için durum işlem sistemini bir mutabakat sistemiyle birleştirmemiz gerekecek. Bitcoin'in merkeziyetsiz mutabakat süreci, ağdaki düğümlerin sürekli olarak "bloklar" adı verilen işlem paketleri üretmeye çalışmasını gerektirir. Ağın kabaca her on dakikada bir blok üretmesi amaçlanmıştır; her blok bir zaman damgası, bir nonce, önceki bloğa bir referans (yani hash'i) ve önceki bloktan bu yana gerçekleşen tüm işlemlerin bir listesini içerir. Zamanla bu, Bitcoin defterinin en son durumunu temsil etmek üzere sürekli güncellenen, kalıcı ve sürekli büyüyen bir "blokzincir" yaratır.
 
@@ -103,7 +103,7 @@ Adım (1) gerçekleştikten sonra, birkaç dakika içinde bir madenci işlemi bi
 
 ### Merkle Ağaçları {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![Bitcoin'de SPV](./spv-bitcoin.png)
 
 _Sol: Bir dalın geçerliliğinin kanıtını sunmak için bir Merkle ağacında yalnızca az sayıda düğüm sunmak yeterlidir._
 
@@ -186,7 +186,7 @@ Bir işlem veya sözleşme tarafından atanan gaz harcama izninin, o işlem ve t
 
 ### Ethereum Durum Geçiş İşlevi {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Ether durum geçişi](./ether-state-transition.png)
 
 Ethereum durum geçiş işlevi `APPLY(S,TX) -> S'` şu şekilde tanımlanabilir:
 
@@ -231,7 +231,7 @@ EVM kodunun resmi yürütme modeli şaşırtıcı derecede basittir. Ethereum sa
 
 ### Blokzincir ve Madencilik {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Ethereum blok uygulama diyagramı](./ethereum-apply-block-diagram.png)
 
 Ethereum blokzinciri birçok yönden Bitcoin blokzincirine benzer, ancak bazı farklılıkları vardır. Blokzincir mimarisi açısından Ethereum ve Bitcoin arasındaki temel fark, Bitcoin'in aksine Ethereum bloklarının hem işlem listesinin hem de en son durumun bir kopyasını içermesidir. Bunun dışında, blok numarası ve zorluk olmak üzere iki değer daha blokta saklanır. Ethereum'daki temel blok doğrulama algoritması aşağıdaki gibidir:
 
@@ -448,7 +448,7 @@ Bu, "dolar" ve "sent" veya "BTC" ve "satoshi" kavramının genişletilmiş bir v
 
 #### Uzun Vadeli Arz Büyüme Oranı (yüzde) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Ethereum enflasyonu](./ethereum-inflation.png)
 
 _Doğrusal para birimi ihracına rağmen, tıpkı Bitcoin'de olduğu gibi zamanla arz büyüme oranı yine de sıfıra eğilimlidir._
 

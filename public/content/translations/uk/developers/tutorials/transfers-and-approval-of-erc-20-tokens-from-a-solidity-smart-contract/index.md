@@ -11,24 +11,23 @@ skill: intermediate
 breadcrumb: "Перекази ERC-20"
 lang: uk
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-У попередньому посібнику ми вивчали [анатомію токена ERC-20 у Solidity](/developers/tutorials/understand-the-erc-20-token-smart-contract/) на блокчейні Етеріум. У цій статті ми розглянемо, як можна використовувати смарт-контракт для взаємодії з токеном за допомогою мови Solidity.
+У попередньому посібнику ми вивчали [анатомію токена ERC-20 у Solidity](/developers/tutorials/erc20-annotated-code/) у блокчейні Етеріум. У цій статті ми побачимо, як можна використовувати смарт-контракт для взаємодії з токеном за допомогою мови Solidity.
 
 Для цього смарт-контракту ми створимо справжню тестову децентралізовану біржу (DEX), де користувач зможе обмінювати етер на наш щойно розгорнутий [токен ERC-20](/developers/docs/standards/tokens/erc-20/).
 
-Для цього посібника ми використаємо код, написаний у попередньому посібнику, як основу. Наша DEX створить екземпляр контракту у своєму конструкторі та виконуватиме такі операції:
+Для цього посібника ми використаємо мінімальну реалізацію ERC-20 як основу. Наша DEX створить екземпляр контракту у своєму конструкторі та виконуватиме такі операції:
 
 - обмін токенів на етер
 - обмін етеру на токени
 
-Ми почнемо писати код нашої децентралізованої біржі з додавання простої кодової бази ERC-20:
+Ми почнемо код нашої децентралізованої біржі з додавання нашої простої кодової бази ERC20:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -60,12 +59,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -105,7 +104,7 @@ contract ERC20Basic is IERC20 {
 
 ```
 
-Наш новий смарт-контракт DEX розгорне ERC-20 і отримає всі випущені токени:
+Наш новий смарт-контракт DEX розгорне ERC-20 та отримає всю пропозицію:
 
 ```solidity
 contract DEX {
@@ -137,11 +136,11 @@ contract DEX {
 
 ## Функція buy {#the-buy-function}
 
-Давайте напишемо код функції buy. Спочатку нам потрібно буде перевірити кількість етеру, яку містить повідомлення, і переконатися, що контракт володіє достатньою кількістю токенів, а також що повідомлення містить певну кількість етеру. Якщо контракт має достатньо токенів, він надішле їх користувачеві та викличе подію `Bought`.
+Давайте напишемо код функції купівлі. Спочатку нам потрібно буде перевірити кількість етеру, яку містить повідомлення, і переконатися, що контракти володіють достатньою кількістю токенів, а також що повідомлення містить трохи етеру. Якщо контракт володіє достатньою кількістю токенів, він надішле кількість токенів користувачеві та викличе подію `Bought`.
 
-Зверніть увагу, що якщо ми викличемо функцію require у разі помилки, надісланий етер буде негайно повернуто користувачеві.
+Зверніть увагу, що якщо ми викличемо функцію require у разі помилки, надісланий етер буде безпосередньо скасовано та повернено користувачеві.
 
-Щоб усе було просто, ми обмінюємо 1 токен на 1 Wei.
+Щоб усе було просто, ми обмінюємо 1 базову одиницю токена на 1 Wei. Оскільки токен має 18 десяткових знаків, як і етер, надсилання 1 етеру купує рівно 1 токен.
 
 ```solidity
 function buy() payable public {
@@ -149,68 +148,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
-У разі успішної купівлі ми повинні побачити дві події в транзакції: подію токена `Transfer` та подію `Bought`.
+У разі успішної купівлі ми повинні побачити дві події в транзакції: `Transfer` токена та подію `Bought`.
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![Дві події в транзакції: Transfer та Bought](./transfer-and-bought-events.png)
 
 ## Функція sell {#the-sell-function}
 
-Функція, що відповідає за продаж, спочатку вимагатиме від користувача схвалити суму, заздалегідь викликавши функцію approve. Схвалення переказу вимагає, щоб користувач викликав токен ERC20Basic, екземпляр якого створено DEX. Цього можна досягти, спочатку викликавши функцію `token()` контракту DEX, щоб отримати адресу, за якою DEX розгорнула контракт ERC20Basic під назвою `token`. Потім ми створюємо екземпляр цього контракту в нашій сесії та викликаємо його функцію `approve`. Після цього ми можемо викликати функцію `sell` DEX і обміняти наші токени назад на етер. Наприклад, ось як це виглядає в інтерактивній сесії Brownie:
+Функція, відповідальна за продаж, спочатку вимагатиме від користувача схвалити суму, заздалегідь викликавши функцію approve. Схвалення переказу вимагає, щоб користувач викликав токен ERC20Basic, екземпляр якого створено DEX. Цього можна досягти, спочатку викликавши функцію `token()` контракту DEX, щоб отримати адресу, за якою DEX розгорнула контракт ERC20Basic під назвою `token`. Потім ми викликаємо його функцію `approve`. Після цього ми можемо викликати функцію `sell` DEX і обміняти наші токени назад на етер.
 
-```python
-#### Python в інтерактивній консолі Brownie...
+У Remix скопіюйте адресу, яку повертає `token()`, виберіть `ERC20Basic` у списку контрактів на панелі Deploy & Run, вставте адресу в **At Address** і викличте `approve` звідти. З командного рядка ви можете зробити те саме за допомогою [Foundry](https://getfoundry.sh/introduction/installation): збережіть повний код у кінці цього посібника як `src/DEX.sol` у новому проєкті (`forge init dex`), а потім запустіть локальний ланцюг розробки в окремому терміналі:
 
-# розгорнути DEX
-dex = DEX.deploy({'from':account1})
-
-# викликати функцію buy, щоб обміняти етер на токен
-# 1e18 — це 1 етер, номінований у Wei
-dex.buy({'from': account2, 1e18})
-
-# отримати адресу розгортання для токена ERC-20
-# який був розгорнутий під час створення контракту DEX
-# dex.token() повертає розгорнуту адресу для токена
-token = ERC20Basic.at(dex.token())
-
-# викликати функцію схвалення токена
-# схвалити адресу dex як витрачальника
-# і скільки ваших токенів їй дозволено витрачати
-token.approve(dex.address, 3e18, {'from':account2})
-
+```sh
+anvil
 ```
 
-Потім, коли викликається функція sell, ми перевіримо, чи був успішним переказ з адреси відправника на адресу контракту, а потім надішлемо етер назад на адресу відправника.
+Anvil виводить список тестових акаунтів із коштами та їхні приватні ключі. Використайте два з них, щоб розгорнути DEX, купити токени та надати дозвіл DEX витрачати їх:
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
+
+# розгорнути DEX
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
+
+# скопіюйте адресу "Deployed to" з виводу вище
+export DEX=<DEX contract address>
+
+# викличте функцію buy, щоб обміняти етер на токени
+# 1 етер — це 10^18 Wei, тому це купує 1 цілий токен
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# отримайте адресу розгортання для токена ERC20
+# який був розгорнутий під час створення контракту DEX
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
+
+# викличте функцію approve токена
+# схваліть адресу DEX як spender
+# і скільки ваших токенів йому дозволено витрачати
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+```
+
+Потім, коли викликається функція продажу, ми перевіримо, чи був успішним переказ з адреси ініціатора виклику на адресу контракту, а потім надішлемо етер назад на адресу ініціатора виклику. Етер надсилається останнім, після всіх перевірок і змін стану, дотримуючись [патерну checks-effects-interactions](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern). Ми надсилаємо його за допомогою низькорівневого `call` і перевіряємо, чи він був успішним, оскільки `transfer` застарів в останніх версіях Solidity.
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
+```
+
+З Foundry зворотний обмін виглядає так:
+
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# перевірте баланси другого акаунта
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
 ```
 
 Якщо все працює, ви повинні побачити 2 події (`Transfer` та `Sold`) у транзакції, а ваш баланс токенів і баланс етеру оновляться.
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+![Дві події в транзакції: Transfer та Sold](./transfer-and-sold-events.png)
 
 <Divider />
 
-З цього посібника ми дізналися, як перевіряти баланс і дозвіл токена ERC-20, а також як викликати `Transfer` та `TransferFrom` смарт-контракту ERC-20 за допомогою інтерфейсу.
+З цього посібника ми дізналися, як перевірити баланс і дозвіл токена ERC-20, а також як викликати `Transfer` та `TransferFrom` смарт-контракту ERC20 за допомогою інтерфейсу.
 
-Після здійснення транзакції у нас є посібник з JavaScript, щоб [дочекатися та отримати детальну інформацію про транзакції](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/), які були здійснені до вашого контракту, а також [посібник з декодування подій, згенерованих переказами токенів або будь-якими іншими подіями](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/), за умови, що у вас є ABI.
+Зверніть увагу, що DEX перевіряє `bool`, який повертають `transfer` та `transferFrom`. Деякі токени на практиці не дотримуються стандарту точно і нічого не повертають; коли ваш контракт повинен працювати з довільними токенами ERC-20, використовуйте обгортку, таку як [SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20) від OpenZeppelin.
 
-Ось повний код для цього посібника:
+Після здійснення транзакції ви можете використовувати бібліотеку JavaScript, таку як Viem, щоб [дочекатися включення транзакції в блок](https://viem.sh/docs/actions/public/waitForTransactionReceipt) і [декодувати події](https://viem.sh/docs/contract/parseEventLogs), згенеровані переказами токенів або будь-якими іншими подіями, за умови, що у вас є ABI. Дивіться також [логування даних зі смарт-контрактів за допомогою подій](/developers/tutorials/logging-events-smart-contracts/).
+
+Ось повний код для посібника:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -242,12 +267,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -302,7 +327,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -310,9 +335,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

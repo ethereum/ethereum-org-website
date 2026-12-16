@@ -11,13 +11,12 @@ export const getCrowdinContributors = (
 ): CrowdinContributor[] => {
   if (locale === DEFAULT_LOCALE) return []
 
-  let _fileId: number | null = null
-  const normalizedPath = path.replace(/content\//, "").replace(/^\/+|\/+$/g, "")
-  for (const { path, id } of fileIds) {
-    if (path.includes(normalizedPath)) {
-      _fileId = id
-    }
-  }
+  const slug = path
+    .replace(/content\//, "")
+    .replace(/\/index\.md$/, "")
+    .replace(/^\/+|\/+$/g, "")
+  // Exact match: a substring match credits `/guides/` with a child page's translators
+  const _fileId = fileIds.find((file) => file.path === `/${slug}/index.md`)?.id
 
   const data = translators.filter(({ lang }) => lang === locale)[0]?.data ?? []
   return data.filter(({ fileId }) => +fileId === _fileId)[0]?.contributors ?? []

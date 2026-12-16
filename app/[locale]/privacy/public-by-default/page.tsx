@@ -69,10 +69,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
       />
 
       <PageHero
-        breadcrumbs={{
-          slug: "privacy/public-by-default",
-          parentSlug: "values",
-        }}
+        breadcrumbs={{ slug: "privacy/public-by-default" }}
         eyebrow={
           <Eyebrow>{t("page-privacy-public-by-default-hero-kicker")}</Eyebrow>
         }

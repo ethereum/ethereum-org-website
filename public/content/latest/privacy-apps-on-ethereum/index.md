@@ -68,6 +68,14 @@ The right stack depends on the job. Circom with snarkjs is a long-established pa
 
 For anonymous membership, reach for an existing protocol before writing your own circuit. Semaphore packages group membership and nullifier-based double-use prevention into contracts and JavaScript libraries. For private voting and governance, MACI is the specialized path because it adds anti-collusion properties. Mature protocols are often safer than new circuits.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Update, December 2026:** The default onchain verifiers for Circom with snarkjs, Noir with Barretenberg, Semaphore and MACI, and the EVM verifiers for RISC Zero and SP1, all check proofs over BN254. The Ethereum Foundation now says BN254 [should be treated as insecure, including against classical attackers](https://blog.ethereum.org/2026/12/06/bn254-security-warning). If you build on any of these, read the advisory before you deploy anything that protects real value.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## The proof is not enough {#the-proof-is-not-enough}
 
 Even a perfect proof fails if the wallet flow leaks the link. Register from wallet A and later act from wallet A, and anyone watching can connect the transactions. Fund wallet B from wallet A right before acting, and that funding transaction creates the same problem.

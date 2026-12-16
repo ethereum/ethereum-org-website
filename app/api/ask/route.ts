@@ -2,7 +2,11 @@
 // limit: the provider's cap on the key is the backstop, and an environment without a
 // key answers 503. The per-browser limit in the UI is a courtesy, not a defence.
 
-import { type AskErrorCode, SITE_ORIGIN } from "@/lib/utils/ask"
+import {
+  type AskErrorCode,
+  type AskNoMatchCode,
+  SITE_ORIGIN,
+} from "@/lib/utils/ask"
 import { SORT_BY, TEXT_MATCH_TYPE } from "@/lib/utils/searchParams"
 
 import { ASK_FOLLOWUPS } from "@/data/ask-followups"
@@ -15,7 +19,9 @@ import {
   Citations,
   citedSources,
   groupExcerpts,
+  isBareBuyName,
   keywordQuery,
+  matchBuyQuery,
   matchReferral,
   type RetrievedRecord,
   sitePath,
@@ -113,6 +119,9 @@ const retrieve = async (
     text_match_type: TEXT_MATCH_TYPE,
     // Every token has to match by default, which starved long questions of results.
     drop_tokens_mode: "both_sides:3",
+    // The translators' contributors page is a list of names, so it matches any query
+    // that names an app or exchange.
+    filter_by: `type:=content && url_without_anchor:!=[${SITE_ORIGIN}/contributing/translation-program/contributors/]`,
   }
   const keywords = keywordQuery(query)
   const [asked, named] = await Promise.all([
@@ -171,11 +180,23 @@ export async function POST(request: Request) {
   }
 
   const question = q.slice(0, 500)
+  // A bare name skips search: retrieval only finds a loosely related page for it.
+  if (isBareBuyName(question)) {
+    const code: AskNoMatchCode = "buy-route"
+    return Response.json(
+      { error: "Nothing to ground an answer in", code },
+      { status: 422 }
+    )
+  }
   const records = await retrieve(question, locale)
   const grouped = groupExcerpts(records, { maxPages: MAX_PAGES })
   if (!grouped.length) {
+    // A local payment app or exchange: the country picker helps, "English only" does not.
+    const code: AskNoMatchCode = matchBuyQuery(question)
+      ? "buy-route"
+      : "no-match"
     return Response.json(
-      { error: "Nothing to ground an answer in", code: "no-match" },
+      { error: "Nothing to ground an answer in", code },
       { status: 422 }
     )
   }
@@ -205,11 +226,15 @@ export async function POST(request: Request) {
         temperature: 0.2,
         max_tokens: MAX_TOKENS,
         stream: true,
-        // Qwen3 otherwise spends `max_tokens` reasoning and returns an empty answer.
-        chat_template_kwargs: { enable_thinking: false },
+        // DeepSeek-V4.1-Flash thinks by default at effort 50, which spends `max_tokens`
+        // reasoning and returns an empty answer. "none" is the only off value it takes.
+        reasoning_effort: "none",
       }),
     }
-  ).catch(() => null)
+  ).catch((error) => {
+    console.error("[ask] inference request failed:", error)
+    return null
+  })
 
   // Passed through so the client can say how long to wait.
   if (upstream?.status === 429) {
@@ -220,6 +245,13 @@ export async function POST(request: Request) {
     )
   }
   if (!upstream?.ok || !upstream.body) {
+    // The client only ever sees a generic 502, which makes a rejected parameter and a
+    // wrong model name indistinguishable. The body says which.
+    console.error(
+      "[ask] upstream %s %s",
+      upstream?.status ?? "(no response)",
+      upstream ? (await upstream.text().catch(() => "")).slice(0, 500) : ""
+    )
     return Response.json({ error: "Upstream unavailable" }, { status: 502 })
   }
 

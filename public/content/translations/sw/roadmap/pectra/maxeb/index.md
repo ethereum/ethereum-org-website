@@ -30,11 +30,11 @@ Unapoendesha mthibitishaji, unakuwa na seti ya vitambulisho vya uondoaji. Hivi v
 
 1. Vitambulisho vya uondoaji vya **Aina ya 0**: Ikiwa vitambulisho vya uondoaji vya mthibitishaji wako vinaanza na `0x00...`, uliweka amana kabla ya mchepuo mgumu wa Shapella na bado hujaweka anwani ya utoaji.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Vitambulisho vya uondoaji vya Aina ya 0](./0x00-wd.png)
 
 2. Vitambulisho vya uondoaji vya **Aina ya 1**: Ikiwa vitambulisho vya uondoaji vya mthibitishaji wako vinaanza na `0x01...`, uliweka amana baada ya mchepuo mgumu wa Shapella au tayari ulibadilisha vitambulisho vyako vya **Aina ya 0** kuwa vitambulisho vya **Aina ya 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Vitambulisho vya uondoaji vya Aina ya 1](./0x01-wd.png)
 
 3. Vitambulisho vya uondoaji vya **Aina ya 2**: Aina hii mpya ya kitambulisho cha uondoaji itaanza na `0x02...` na itawezeshwa baada ya Pectra. Wathibitishaji wenye vitambulisho vya uondoaji vya **Aina ya 2** wakati mwingine huitwa "**wathibitishaji wanaolimbikiza**"
 
@@ -80,7 +80,7 @@ Mthibitishaji lazima...
 - asiwe katika hali ya kujitoa (au kufanyiwa ukataji)
 - asiwe na utoaji unaosubiri ulioanzishwa kwa mikono (haitumiki kwa ufagiaji)
 
-![conversion illustration](./conversion.png)
+![kielelezo cha ubadilishaji](./conversion.png)
 
 ### Mahitaji ya kujumuisha {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Mthibitishaji lengwa lazima
 - awe na vitambulisho vya uondoaji vya **Aina ya 2**
 - asiwe katika hali ya kujitoa.
 
-![consolidation illustration](./consolidation.png)
+![kielelezo cha ujumuishaji](./consolidation.png)
 
 ### Ombi la ujumuishaji {#the-consolidation-request}
 

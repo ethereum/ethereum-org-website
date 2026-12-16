@@ -10,7 +10,9 @@ import {
   useState,
 } from "react"
 
+import { useCatalogModal } from "@/components/CatalogDetailModal"
 import FilterableCatalog from "@/components/FilterableCatalog"
+import CatalogFiltersHeader from "@/components/FilterableCatalog/CatalogFiltersHeader"
 import type {
   CatalogFilterState,
   CatalogSelectOption,
@@ -23,6 +25,7 @@ import { numberFormat } from "@/lib/utils/numbers"
 import type { CatalogWalletCard } from "@/lib/utils/walletData"
 
 import { WALLET_DEVICE_IDS, type WalletDeviceId } from "@/data/wallets/devices"
+import { getLicenseGrade } from "@/data/wallets/licenses"
 import { WALLET_PERSONAS, type WalletPersonaId } from "@/data/wallets/personas"
 
 import WalletCard from "./WalletCard"
@@ -34,7 +37,7 @@ import WalletFilters, {
   LANGUAGE_KEY,
   NETWORKS_KEY,
   PURCHASES_KEY,
-  WalletFiltersHeader,
+  trackFiltersReset,
 } from "./WalletFilters"
 import WalletPersonaCards, {
   type WalletPersonaCard,
@@ -119,7 +122,12 @@ function filterWallet(
 
   const advanced = asArray(state[ADVANCED_KEY])
   if (
-    !advanced.every((flag) => (wallet.advancedFlags as string[]).includes(flag))
+    !advanced.every((flag) =>
+      flag === "open_source"
+        ? getLicenseGrade(wallet.license, wallet.devices, devices) ===
+          "open-source"
+        : (wallet.advancedFlags as string[]).includes(flag)
+    )
   ) {
     return false
   }
@@ -286,7 +294,11 @@ export default function WalletsCatalog({
   const [filtered, setFiltered] = useState(() =>
     wallets.filter((wallet) => filterWallet(wallet, selection, ""))
   )
-  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const {
+    openId: openSlug,
+    open: openWalletModal,
+    close: closeWalletModal,
+  } = useCatalogModal()
   // Persona pages render only their subset until interaction, so crawlers index it.
   const [revealAll, setRevealAll] = useState(!initialPersonaId)
   const urlRead = useRef(false)
@@ -370,39 +382,6 @@ export default function WalletsCatalog({
     trackEmptyStateReset()
   }, [])
 
-  // The click paints immediately; the Dialog and its tooltips mount in a
-  // transition, like the intercepted route used to.
-  const openWalletModal = useCallback(
-    (slug: string) => startTransition(() => setOpenSlug(slug)),
-    []
-  )
-
-  const closeWalletModal = useCallback(() => {
-    setOpenSlug(null)
-    // Drop the entry we pushed, or Back would have to be pressed twice.
-    if (window.history.state?.walletModal) window.history.back()
-  }, [])
-
-  // Extra entry so Back closes the modal. Pushed a frame late (pushState inside
-  // the click costs +500ms INP) via the native method (Next patches the other).
-  useEffect(() => {
-    if (!openSlug) return
-    const frame = requestAnimationFrame(() => {
-      History.prototype.pushState.call(
-        window.history,
-        { ...window.history.state, walletModal: openSlug },
-        "",
-        window.location.href
-      )
-    })
-    const close = () => setOpenSlug(null)
-    window.addEventListener("popstate", close)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("popstate", close)
-    }
-  }, [openSlug])
-
   const openWallet = openSlug
     ? wallets.find((wallet) => wallet.slug === openSlug)
     : undefined
@@ -432,10 +411,12 @@ export default function WalletsCatalog({
           labels={labels.catalog}
           onReset={onReset}
           renderSidebarHeader={({ state, setFilter }) => (
-            <WalletFiltersHeader
+            <CatalogFiltersHeader
               state={state}
               setFilter={setFilter}
+              keys={ALL_FILTER_KEYS}
               labels={labels.header}
+              onReset={trackFiltersReset}
             />
           )}
           renderSidebar={({ state, setFilter }) => (
@@ -469,6 +450,7 @@ export default function WalletsCatalog({
           wallet={openWallet}
           labels={labels.modal}
           deviceLabels={labels.devices}
+          selectedDevices={asArray(selection[DEVICES_KEY])}
           onClose={closeWalletModal}
         />
       )}

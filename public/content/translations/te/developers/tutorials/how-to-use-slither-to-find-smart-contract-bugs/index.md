@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: "స్లిదర్"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## స్లిదర్‌ను ఎలా ఉపయోగించాలి {#how-to-use-slither}
@@ -22,49 +22,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## ఇన్‌స్టాలేషన్ {#installation}
 
-స్లిదర్‌కు Python >= 3.6 అవసరం. దీనిని pip ద్వారా లేదా Docker ఉపయోగించి ఇన్‌స్టాల్ చేయవచ్చు.
+Slitherకు Python 3.10 లేదా ఆ తర్వాతి వెర్షన్ అవసరం. దీన్ని [uv](https://github.com/astral-sh/uv)తో, వర్చువల్ ఎన్విరాన్‌మెంట్‌లో pipతో లేదా docker ఉపయోగించి ఇన్‌స్టాల్ చేయవచ్చు.
 
-pip ద్వారా స్లిదర్:
+uv ద్వారా Slither:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Docker ద్వారా స్లిదర్:
+వర్చువల్ ఎన్విరాన్‌మెంట్‌లో pip ద్వారా Slither:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_చివరి కమాండ్ మీ ప్రస్తుత డైరెక్టరీకి యాక్సెస్ ఉన్న Dockerలో eth-security-toolboxని రన్ చేస్తుంది. మీరు మీ హోస్ట్ నుండి ఫైల్‌లను మార్చవచ్చు మరియు Docker నుండి ఫైల్‌లపై టూల్స్‌ను రన్ చేయవచ్చు_
+మీ ప్రాజెక్ట్ Foundry లేదా Hardhat వంటి [మద్దతు ఉన్న కంపైలేషన్ ఫ్రేమ్‌వర్క్‌ను](https://github.com/crytic/crytic-compile) ఉపయోగిస్తే తప్ప, Slitherకు Solidity కంపైలర్ (`solc`) అవసరం. [solc-select](https://github.com/crytic/solc-select) కంపైలర్ వెర్షన్‌లను ఇన్‌స్టాల్ చేయడానికి మరియు వాటి మధ్య మారడానికి మిమ్మల్ని అనుమతిస్తుంది. పైన ఉన్న pip ఇన్‌స్టాల్ దీన్ని వర్చువల్ ఎన్విరాన్‌మెంట్‌లో పొందుపరుస్తుంది; uvతో, దీన్ని `uv tool install solc-select`తో ఇన్‌స్టాల్ చేయండి. మీ కాంట్రాక్ట్‌లు ఉపయోగించే వెర్షన్‌ను ఎంచుకోండి, ఉదాహరణకు:
 
-Docker లోపల, ఇలా రన్ చేయండి:
-
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
+
+docker ద్వారా Slither:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_చివరి కమాండ్ మీ ప్రస్తుత డైరెక్టరీకి యాక్సెస్ ఉన్న dockerలో [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox)ను రన్ చేస్తుంది. మీరు మీ హోస్ట్ నుండి ఫైల్‌లను మార్చవచ్చు మరియు docker నుండి ఫైల్‌లపై టూల్స్‌ను రన్ చేయవచ్చు_
+
+docker లోపల, దీన్ని రన్ చేయండి:
+
+```sh
+cd /share
+```
+
+ఈ ఇమేజ్ ముందుగా ఇన్‌స్టాల్ చేయబడిన అనేక `solc` వెర్షన్‌లతో వస్తుంది. వాటిని జాబితా చేయడానికి `solc-select versions`ని ఉపయోగించండి మరియు వెర్షన్‌లను మార్చడానికి పైన చూపిన విధంగా `solc-select install` మరియు `solc-select use`ని ఉపయోగించండి.
 
 ### స్క్రిప్ట్‌ను రన్ చేయడం {#running-a-script}
 
-Python 3తో python స్క్రిప్ట్‌ను రన్ చేయడానికి:
+python 3తో python స్క్రిప్ట్‌ను రన్ చేయడానికి:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### కమాండ్ లైన్ {#command-line}
 
-**కమాండ్ లైన్ వర్సెస్ యూజర్-డిఫైన్డ్ స్క్రిప్ట్‌లు.** స్లిదర్ అనేక సాధారణ బగ్‌లను కనుగొనే ముందే నిర్వచించిన డిటెక్టర్‌ల సెట్‌తో వస్తుంది. కమాండ్ లైన్ నుండి స్లిదర్‌ను కాల్ చేయడం ద్వారా అన్ని డిటెక్టర్‌లు రన్ అవుతాయి, స్టాటిక్ అనాలిసిస్ గురించి వివరణాత్మక జ్ఞానం అవసరం లేదు:
+**కమాండ్ లైన్ వర్సెస్ యూజర్-డిఫైన్డ్ స్క్రిప్ట్‌లు.** అనేక సాధారణ బగ్‌లను కనుగొనే ముందే నిర్వచించిన డిటెక్టర్‌ల సెట్‌తో Slither వస్తుంది. కమాండ్ లైన్ నుండి Slitherను కాల్ చేయడం ద్వారా అన్ని డిటెక్టర్‌లు రన్ అవుతాయి, స్టాటిక్ అనాలిసిస్ గురించి ఎలాంటి వివరణాత్మక పరిజ్ఞానం అవసరం లేదు:
 
-```bash
+```sh
 slither project_paths
 ```
 
-డిటెక్టర్‌లతో పాటు, స్లిదర్ దాని [ప్రింటర్‌లు](https://github.com/crytic/slither#printers) మరియు [టూల్స్](https://github.com/crytic/slither#tools) ద్వారా కోడ్ రివ్యూ సామర్థ్యాలను కలిగి ఉంది.
-
-ప్రైవేట్ డిటెక్టర్‌లు మరియు GitHub ఇంటిగ్రేషన్‌కు యాక్సెస్ పొందడానికి [crytic.io](https://github.com/crytic)ని ఉపయోగించండి.
+డిటెక్టర్‌లతో పాటు, Slither దాని [ప్రింటర్‌లు](https://github.com/crytic/slither#printers) మరియు [టూల్స్](https://github.com/crytic/slither#tools) ద్వారా కోడ్ రివ్యూ సామర్థ్యాలను కలిగి ఉంది.
 
 ## స్టాటిక్ అనాలిసిస్ {#static-analysis}
 
@@ -86,7 +100,7 @@ slither project_paths
 
 కంపైలర్ కోడ్‌ను పార్స్ చేసిన ప్రతిసారీ AST ఉపయోగించబడుతుంది. స్టాటిక్ అనాలిసిస్ చేయగల అత్యంత ప్రాథమిక నిర్మాణం బహుశా ఇదే.
 
-క్లుప్తంగా చెప్పాలంటే, AST అనేది ఒక స్ట్రక్చర్డ్ ట్రీ, ఇక్కడ సాధారణంగా ప్రతి ఆకు (leaf) ఒక వేరియబుల్ లేదా స్థిరాంకాన్ని కలిగి ఉంటుంది మరియు అంతర్గత నోడ్‌లు ఆపరాండ్‌లు లేదా కంట్రోల్ ఫ్లో ఆపరేషన్‌లు. కింది కోడ్‌ను పరిశీలించండి:
+క్లుప్తంగా చెప్పాలంటే, AST అనేది ఒక స్ట్రక్చర్డ్ ట్రీ, ఇక్కడ సాధారణంగా ప్రతి లీఫ్ ఒక వేరియబుల్ లేదా స్థిరాంకాన్ని కలిగి ఉంటుంది మరియు అంతర్గత నోడ్‌లు ఆపరాండ్‌లు లేదా కంట్రోల్ ఫ్లో ఆపరేషన్‌లు. కింది కోడ్‌ను పరిశీలించండి:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -97,13 +111,13 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-దీనికి సంబంధించిన AST ఇందులో చూపబడింది:
+సంబంధిత AST ఇందులో చూపబడింది:
 
 ![AST](./ast.png)
 
-solc ఎగుమతి చేసిన ASTని స్లిదర్ ఉపయోగిస్తుంది.
+solc ఎగుమతి చేసిన ASTని Slither ఉపయోగిస్తుంది.
 
-నిర్మించడానికి సులభమైనప్పటికీ, AST అనేది ఒక నెస్టెడ్ స్ట్రక్చర్. కొన్నిసార్లు, దీన్ని విశ్లేషించడం అంత సులభం కాదు. ఉదాహరణకు, `a + b <= a` ఎక్స్‌ప్రెషన్ ఉపయోగించే ఆపరేషన్‌లను గుర్తించడానికి, మీరు ముందుగా `<=`ని ఆపై `+`ని విశ్లేషించాలి. ఒక సాధారణ విధానం ఏమిటంటే విజిటర్ ప్యాటర్న్ అని పిలువబడే దాన్ని ఉపయోగించడం, ఇది ట్రీ ద్వారా రికర్సివ్‌గా నావిగేట్ చేస్తుంది. స్లిదర్ [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)లో జెనరిక్ విజిటర్‌ను కలిగి ఉంటుంది.
+నిర్మించడానికి సులభమైనప్పటికీ, AST అనేది ఒక నెస్టెడ్ నిర్మాణం. కొన్నిసార్లు, దీన్ని విశ్లేషించడం అంత సులభం కాదు. ఉదాహరణకు, `a + b <= a` ఎక్స్‌ప్రెషన్ ఉపయోగించే ఆపరేషన్‌లను గుర్తించడానికి, మీరు ముందుగా `<=`ని ఆపై `+`ని విశ్లేషించాలి. ట్రీ ద్వారా రికర్సివ్‌గా నావిగేట్ చేసే విజిటర్ ప్యాటర్న్ అని పిలువబడే దాన్ని ఉపయోగించడం ఒక సాధారణ విధానం. Slither [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)లో జెనరిక్ విజిటర్‌ను కలిగి ఉంది.
 
 ఎక్స్‌ప్రెషన్‌లో కూడిక ఉందో లేదో గుర్తించడానికి కింది కోడ్ `ExpressionVisitor`ని ఉపయోగిస్తుంది:
 
@@ -113,6 +127,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # super().__init__() కంటే ముందుగా సెట్ చేయాలి, ఇది expression ను సందర్శిస్తుంది
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -120,7 +139,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression అనేది పరీక్షించాల్సిన ఎక్స్‌ప్రెషన్
+visitor = HasAddition(expression) # expression అనేది పరీక్షించాల్సిన expression
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -171,19 +190,19 @@ variable_a = variable_b + 1;
 
 #### ఫిక్స్‌డ్-పాయింట్ కంప్యూటేషన్ {#fixed-point-computation-2}
 
-మీ అనాలిసిస్ CFG ద్వారా నావిగేట్ చేసి, అంచులను అనుసరిస్తే, మీరు ఇప్పటికే సందర్శించిన నోడ్‌లను చూసే అవకాశం ఉంది. ఉదాహరణకు, కింద చూపిన విధంగా లూప్ ఉంటే:
+మీ అనాలిసిస్ CFG ద్వారా నావిగేట్ చేసి, అంచులను (edges) అనుసరిస్తే, మీరు ఇప్పటికే సందర్శించిన నోడ్‌లను చూసే అవకాశం ఉంది. ఉదాహరణకు, లూప్ కింద చూపిన విధంగా ఉంటే:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-ఎప్పుడు ఆపాలో మీ అనాలిసిస్‌కు తెలియాలి. ఇక్కడ రెండు ప్రధాన వ్యూహాలు ఉన్నాయి: (1) ప్రతి నోడ్‌పై పరిమిత సంఖ్యలో ఇటరేట్ చేయడం, (2) _ఫిక్స్‌పాయింట్_ అని పిలువబడే దాన్ని లెక్కించడం. ఫిక్స్‌పాయింట్ అంటే ప్రాథమికంగా ఈ నోడ్‌ను విశ్లేషించడం వల్ల ఎలాంటి అర్థవంతమైన సమాచారం లభించదు.
+ఎప్పుడు ఆపాలో మీ అనాలిసిస్‌కు తెలియాలి. ఇక్కడ రెండు ప్రధాన వ్యూహాలు ఉన్నాయి: (1) ప్రతి నోడ్‌పై పరిమిత సంఖ్యలో పునరావృతం చేయడం, (2) _ఫిక్స్‌పాయింట్_ అని పిలువబడే దాన్ని లెక్కించడం. ఫిక్స్‌పాయింట్ అంటే ప్రాథమికంగా ఈ నోడ్‌ను విశ్లేషించడం వల్ల ఎలాంటి అర్థవంతమైన సమాచారం లభించదని అర్థం.
 
-ఉపయోగించిన ఫిక్స్‌పాయింట్‌కు ఉదాహరణ రీఎంట్రెన్సీ డిటెక్టర్‌లలో కనుగొనవచ్చు: స్లిదర్ నోడ్‌లను అన్వేషిస్తుంది మరియు ఎక్స్‌టర్నల్ కాల్స్, స్టోరేజ్‌కి రాయడం మరియు చదవడం కోసం వెతుకుతుంది. అది ఫిక్స్‌పాయింట్‌కు చేరుకున్న తర్వాత ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), అది అన్వేషణను ఆపివేస్తుంది మరియు విభిన్న రీఎంట్రెన్సీ ప్యాటర్న్‌ల ద్వారా రీఎంట్రెన్సీ ఉందో లేదో చూడటానికి ఫలితాలను విశ్లేషిస్తుంది ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+ఉపయోగించిన ఫిక్స్‌పాయింట్‌కు ఉదాహరణను రీఎంట్రెన్సీ డిటెక్టర్‌లలో కనుగొనవచ్చు: Slither నోడ్‌లను అన్వేషిస్తుంది మరియు ఎక్స్‌టర్నల్ కాల్స్, స్టోరేజ్‌కు రాయడం మరియు చదవడం కోసం వెతుకుతుంది. ఇది ఫిక్స్‌పాయింట్‌ను చేరుకున్న తర్వాత ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), ఇది అన్వేషణను ఆపివేస్తుంది మరియు విభిన్న రీఎంట్రెన్సీ ప్యాటర్న్‌ల ద్వారా రీఎంట్రెన్సీ ఉందో లేదో చూడటానికి ఫలితాలను విశ్లేషిస్తుంది ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
-సమర్థవంతమైన ఫిక్స్‌డ్ పాయింట్ కంప్యూటేషన్‌ని ఉపయోగించి అనాలిసిస్‌లను రాయడానికి, అనాలిసిస్ దాని సమాచారాన్ని ఎలా ప్రచారం చేస్తుందనే దానిపై మంచి అవగాహన అవసరం.
+సమర్థవంతమైన ఫిక్స్‌డ్ పాయింట్ కంప్యూటేషన్‌ను ఉపయోగించి అనాలిసిస్‌లను రాయడానికి, అనాలిసిస్ దాని సమాచారాన్ని ఎలా ప్రచారం చేస్తుందనే దానిపై మంచి అవగాహన అవసరం.
 
 ### ఇంటర్మీడియట్ రిప్రజెంటేషన్ {#intermediate-representation}
 
@@ -208,27 +227,27 @@ slither = Slither('/path/to/project')
 `Slither` ఆబ్జెక్ట్ వీటిని కలిగి ఉంటుంది:
 
 - `contracts (list(Contract)`: కాంట్రాక్ట్‌ల జాబితా
-- `contracts_derived (list(Contract)`: మరొక కాంట్రాక్ట్ ద్వారా వారసత్వంగా పొందని కాంట్రాక్ట్‌ల జాబితా (కాంట్రాక్ట్‌ల ఉపసమితి)
-- `get_contract_from_name (str)`: దాని పేరు నుండి కాంట్రాక్ట్‌ను తిరిగి ఇస్తుంది
+- `contracts_derived (list(Contract)`: మరొక కాంట్రాక్ట్ ద్వారా వారసత్వంగా పొందని కాంట్రాక్ట్‌ల జాబితా (కాంట్రాక్ట్‌ల సబ్‌సెట్)
+- `get_contract_from_name (str)`: ఆ పేరుతో ఉన్న కాంట్రాక్ట్‌ల జాబితాను అందిస్తుంది (మొదటి దాని కోసం `[0]`ని ఉపయోగించండి)
 
 `Contract` ఆబ్జెక్ట్ వీటిని కలిగి ఉంటుంది:
 
 - `name (str)`: కాంట్రాక్ట్ పేరు
 - `functions (list(Function))`: ఫంక్షన్‌ల జాబితా
 - `modifiers (list(Modifier))`: ఫంక్షన్‌ల జాబితా
-- `all_functions_called (list(Function/Modifier))`: కాంట్రాక్ట్ ద్వారా చేరుకోగల అన్ని అంతర్గత ఫంక్షన్‌ల జాబితా
-- `inheritance (list(Contract))`: వారసత్వంగా వచ్చిన కాంట్రాక్ట్‌ల జాబితా
-- `get_function_from_signature (str)`: దాని సంతకం నుండి ఫంక్షన్‌ను తిరిగి ఇస్తుంది
-- `get_modifier_from_signature (str)`: దాని సంతకం నుండి మాడిఫైయర్‌ను తిరిగి ఇస్తుంది
-- `get_state_variable_from_name (str)`: దాని పేరు నుండి స్టేట్‌వేరియబుల్‌ను తిరిగి ఇస్తుంది
+- `all_functions_called (list(Function/Modifier))`: కాంట్రాక్ట్ ద్వారా చేరుకోగల అన్ని ఇంటర్నల్ ఫంక్షన్‌ల జాబితా
+- `inheritance (list(Contract))`: వారసత్వంగా పొందిన కాంట్రాక్ట్‌ల జాబితా
+- `get_function_from_signature (str)`: దాని సంతకం నుండి ఫంక్షన్‌ను అందిస్తుంది
+- `get_modifier_from_signature (str)`: దాని సంతకం నుండి మోడిఫైయర్‌ను అందిస్తుంది
+- `get_state_variable_from_name (str)`: దాని పేరు నుండి స్టేట్ వేరియబుల్‌ను అందిస్తుంది
 
 `Function` లేదా `Modifier` ఆబ్జెక్ట్ వీటిని కలిగి ఉంటుంది:
 
 - `name (str)`: ఫంక్షన్ పేరు
-- `contract (contract)`: ఫంక్షన్ ప్రకటించబడిన కాంట్రాక్ట్
-- `nodes (list(Node))`: ఫంక్షన్/మాడిఫైయర్ యొక్క CFGని కంపోజ్ చేసే నోడ్‌ల జాబితా
+- `contract (contract)`: ఫంక్షన్ డిక్లేర్ చేయబడిన కాంట్రాక్ట్
+- `nodes (list(Node))`: ఫంక్షన్/మోడిఫైయర్ యొక్క CFGని కంపోజ్ చేసే నోడ్‌ల జాబితా
 - `entry_point (Node)`: CFG యొక్క ఎంట్రీ పాయింట్
 - `variables_read (list(Variable))`: చదివిన వేరియబుల్స్ జాబితా
 - `variables_written (list(Variable))`: రాసిన వేరియబుల్స్ జాబితా
-- `state_variables_read (list(StateVariable))`: చదివిన స్థితి వేరియబుల్స్ జాబితా (చదివిన వేరియబుల్స్ ఉపసమితి)
-- `state_variables_written (list(StateVariable))`: రాసిన స్థితి వేరియబుల్స్ జాబితా (రాసిన వేరియబుల్స్ ఉపసమితి)
+- `state_variables_read (list(StateVariable))`: చదివిన స్థితి వేరియబుల్స్ జాబితా (`variables_read` యొక్క సబ్‌సెట్)
+- `state_variables_written (list(StateVariable))`: రాసిన స్థితి వేరియబుల్స్ జాబితా (`variables_written` యొక్క సబ్‌సెట్)

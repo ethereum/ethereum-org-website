@@ -36,7 +36,7 @@ Artık Arjantinliler dolara programlanmış durumda.
 
 Ancak dolar bulamadıklarında, ona benzeyen herhangi bir şeye yöneldiler.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Google Arama Trendleri'nden Arjantin'in Ethereum DAI aramalarında en üst sıradaki ülke olduğunu gösteren ekran görüntüsü](./santiago2.jpeg)
 
 _[Kaynak](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Benim kendi yolculuğum teknolojiyle 2017'de başladı. Ortak çalışma için t
 
 Büyülenmiştim. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire ortak çalışma evinin görseli](./santiago3.jpeg)
 
 _[Casa Voltaire - Kaynak](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire; [OpenZeppelin](https://www.openzeppelin.com/), [Decentraland](https://
 
 Ancak bunlar, Arjantin'de doğup büyüyen birçok projeden sadece birkaçıydı.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Arjantinli kripto projelerinin logolarından oluşan kolaj](./santiago4.jpeg)
 
 Ve sadece projeler de değil.
 
@@ -68,13 +68,13 @@ Arjantinli geliştiriciler Web3'ün her yerinde bulunabilir. Bir kripto şirketi
 
 Biz sadece kripto kullanmıyoruz, onu inşa ediyoruz.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Arjantinli kripto projelerinin listesi](./santiago5.jpeg)
 
 Toplam geliştirici sayısına oranlandığında, Arjantin'in ABD'ye kıyasla 2,8 kat daha fazla aktif Web3 geliştiricisine sahip olduğunu biliyor muydunuz?
 
 Üstelik bu sadece konumlarını kendileri bildirenlerin sayısı.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Ülkelere göre Web3 geliştirici oranı](./santiago6.jpeg)
 
 _Kaynaklar: [Electric Capital Geliştirici Raporu](https://www.developerreport.com/), [GitHub İnovasyon Grafiği](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ Bunun, Ethereum tarihindeki birçok önemli olayın buradan çıkmasına yol aç
 
 Çok az kişi, Vyper'ın öncülü olan bir akıllı sözleşme dilinin, Arjantin'deki bir evden çıkan bir denetime dayanarak dolaşımdan kaldırıldığını bilir.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Vitalik Buterin'in Serpent dili hakkındaki bir Tweet'inin ekran görüntüsü](./santiago7.jpeg)
 
 _[Kaynak](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ O kadar ki, Devcon(nect)'i buraya getirmek için 5 yılı aşkın süredir çaba
 
 (evet, aşağıdaki tişörtlerde “Devcon BA 2020” yazıyor)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020 tişörtleri giyen Arjantinli geliştiricilerin fotoğrafı](./santiago9.jpeg)
 
 _[Kaynak](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ Benim ve diğer birçok geliştirici için Devconnect'in burada yapılması bir 
 
 Sadece Ethereum'un merkeziyetsizlik taahhüdünü gösterdiği için değil, aynı zamanda dünyaya neler yapabileceğimizi gösterebileceğimiz için.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect yayınından Buenos Aires'in havadan görünümü](./santiago10.jpeg)
 
 _[Kaynak](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

@@ -30,11 +30,11 @@ Khi bạn chạy một trình xác thực, bạn có một bộ thông tin xác 
 
 1. Thông tin xác thực rút tiền **Loại 0**: Nếu thông tin xác thực rút tiền của trình xác thực của bạn bắt đầu bằng `0x00...`, bạn đã gửi tiền trước phân nhánh cứng Shapella và chưa thiết lập địa chỉ rút tiền.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Thông tin xác thực rút tiền Loại 0](./0x00-wd.png)
 
 2. Thông tin xác thực rút tiền **Loại 1**: Nếu thông tin xác thực rút tiền của trình xác thực của bạn bắt đầu bằng `0x01...`, bạn đã gửi tiền sau phân nhánh cứng Shapella hoặc đã chuyển đổi thông tin xác thực **Loại 0** của mình sang thông tin xác thực **Loại 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Thông tin xác thực rút tiền Loại 1](./0x01-wd.png)
 
 3. Thông tin xác thực rút tiền **Loại 2**: Loại thông tin xác thực rút tiền mới này sẽ bắt đầu bằng `0x02...` và sẽ được kích hoạt sau Pectra. Các trình xác thực có thông tin xác thực rút tiền **Loại 2** đôi khi được gọi là "**trình xác thực lãi kép**"
 
@@ -80,7 +80,7 @@ Trình xác thực phải...
 - không ở trạng thái đang thoát (hoặc bị phạt cắt giảm)
 - không có các khoản rút tiền được kích hoạt thủ công đang chờ xử lý (không áp dụng cho việc quét số dư)
 
-![conversion illustration](./conversion.png)
+![Hình minh họa chuyển đổi](./conversion.png)
 
 ### Yêu cầu để hợp nhất {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Trình xác thực đích phải
 - có thông tin xác thực rút tiền **Loại 2**
 - không ở trạng thái đang thoát.
 
-![consolidation illustration](./consolidation.png)
+![Hình minh họa hợp nhất](./consolidation.png)
 
 ### Yêu cầu hợp nhất {#the-consolidation-request}
 

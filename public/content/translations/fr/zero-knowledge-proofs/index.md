@@ -1,7 +1,7 @@
 ---
 title: "Que sont les preuves à divulgation nulle de connaissance ?"
 metaTitle: "Preuves à divulgation nulle de connaissance"
-description: "Une introduction non technique aux preuves à divulgation nulle de connaissance pour les débutants."
+description: "Que sont les preuves à divulgation nulle de connaissance ? Une introduction accessible aux débutants sur la façon dont les preuves ZK vérifient une réclamation sans révéler les données, et comment Ethereum les utilise."
 lang: fr
 ---
 
@@ -38,6 +38,14 @@ Il existe des « pièces de confidentialité » spécifiques conçues pour des t
 En intégrant la technologie à divulgation nulle de connaissance dans le protocole, les réseaux de [chaîne de blocs](/glossary/#blockchain) axés sur la confidentialité permettent aux [nœuds](/glossary/#node) de valider les transactions sans avoir besoin d'accéder aux données de transaction. [EIP-7503](https://eips.ethereum.org/EIPS/eip-7503) est un exemple de conception proposée qui permettra des transferts de valeur privés natifs sur la chaîne de blocs [Ethereum](/). De telles propositions sont cependant difficiles à mettre en œuvre en raison d'un mélange de préoccupations en matière de sécurité, de réglementation et d'expérience utilisateur (UX).  
 
 **Les preuves à divulgation nulle de connaissance sont également appliquées à l'anonymisation des transactions sur les chaînes de blocs publiques**. Un exemple est Tornado Cash, un service décentralisé et non dépositaire qui permet aux utilisateurs d'effectuer des transactions privées sur Ethereum. Tornado Cash utilise des preuves à divulgation nulle de connaissance pour masquer les détails des transactions et garantir la confidentialité financière. Malheureusement, comme il s'agit d'outils de confidentialité « sur adhésion » (opt-in), ils sont associés à des activités illicites. Pour surmonter cela, la confidentialité doit finalement devenir la norme par défaut sur les chaînes de blocs publiques. En savoir plus sur la [confidentialité sur Ethereum](/privacy/).
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Décembre 2026 :** Les preuves de Tornado Cash reposent sur BN254, une courbe elliptique qui, selon la Fondation Ethereum, [devrait désormais être considérée comme non sécurisée](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Il est conseillé à ses utilisateurs de retirer leurs fonds calmement dans les semaines à venir. La même courbe sous-tend de nombreux autres systèmes à divulgation nulle de connaissance, y compris Semaphore et MACI, décrits ci-dessous.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ### Protection de l'identité {#identity-protection}
 
@@ -100,7 +108,7 @@ C'est là que le calcul vérifiable entre en jeu. Lorsqu'un nœud exécute une t
 
 Les [rollup à divulgation nulle de connaissance](/developers/docs/scaling/zk-rollups) et les [validiums](/developers/docs/scaling/validium/) sont deux solutions de mise à l'échelle hors chaîne qui utilisent des preuves de validité pour fournir une évolutivité sécurisée. Ces protocoles exécutent des milliers de transactions hors chaîne et soumettent des preuves pour vérification sur Ethereum. Ces résultats peuvent être appliqués immédiatement une fois la preuve vérifiée, permettant à Ethereum de traiter plus de transactions sans augmenter le calcul sur la couche de base.
 
-Au-delà de la mise à l'échelle de la couche 2 (l2), les preuves à divulgation nulle de connaissance peuvent également vérifier l'exécution des blocs de la couche 1 (l1) d'Ethereum elle-même. Le [zkEVM pour la vérification L1](/roadmap/zkevm/) permettrait aux validateurs de vérifier les blocs en contrôlant une preuve plutôt qu'en réexécutant toutes les transactions — permettant des limites de gaz plus élevées sans augmenter les exigences matérielles des validateurs.
+Au-delà de la mise à l'échelle de la couche 2 (L2), les preuves à divulgation nulle de connaissance peuvent également vérifier l'exécution des blocs L1 d'Ethereum elle-même. Le [zkEVM pour la vérification L1](/roadmap/zkevm/) permettrait aux validateurs de vérifier les blocs en contrôlant une preuve plutôt qu'en réexécutant toutes les transactions — permettant des limites de gaz plus élevées sans augmenter les exigences matérielles des validateurs.
 
 ### Réduire la corruption et la collusion dans le vote onchain {#secure-blockchain-voting}
 
@@ -144,23 +152,25 @@ Une preuve à divulgation nulle de connaissance vous permet de prouver la vérac
 
 Un protocole à divulgation nulle de connaissance doit satisfaire aux critères suivants :
 
-1. **Complétude** : Si l'entrée est valide, le protocole à divulgation nulle de connaissance renvoie toujours « vrai ». Par conséquent, si l'affirmation sous-jacente est vraie, et que le prouveur et le vérificateur agissent honnêtement, la preuve peut être acceptée.
+1. **Complétude** : Si l'entrée est valide, le protocole à divulgation nulle de connaissance renvoie toujours « vrai ». Par conséquent, si l'affirmation sous-jacente est vraie et que le prouveur et le vérificateur agissent honnêtement, la preuve peut être acceptée.
 
 2. **Solidité** : Si l'entrée est invalide, il est théoriquement impossible de tromper le protocole à divulgation nulle de connaissance pour qu'il renvoie « vrai ». Par conséquent, un prouveur menteur ne peut pas tromper un vérificateur honnête en lui faisant croire qu'une affirmation invalide est valide (sauf avec une infime marge de probabilité).
 
-3. **Divulgation nulle de connaissance** : Le vérificateur n'apprend rien sur une affirmation au-delà de sa validité ou de sa fausseté (il a une « connaissance nulle » de l'affirmation). Cette exigence empêche également le vérificateur de dériver l'entrée d'origine (le contenu de l'affirmation) à partir de la preuve.
+3. **Divulgation nulle de connaissance** : Le vérificateur n'apprend rien sur une affirmation au-delà de sa validité ou de sa fausseté (il a une « connaissance nulle » de l'affirmation). Cette exigence empêche également le vérificateur de déduire l'entrée d'origine (le contenu de l'affirmation) à partir de la preuve.
 
 Dans sa forme de base, une preuve à divulgation nulle de connaissance est composée de trois éléments : le **témoin**, le **défi** et la **réponse**.
 
-- **Témoin** : Avec une preuve à divulgation nulle de connaissance, le prouveur veut prouver la connaissance de certaines informations cachées. L'information secrète est le « témoin » de la preuve, et la connaissance supposée du témoin par le prouveur établit un ensemble de questions auxquelles seule une partie ayant connaissance de l'information peut répondre. Ainsi, le prouveur commence le processus de preuve en choisissant au hasard une question, en calculant la réponse et en l'envoyant au vérificateur.
+- **Témoin** : Avec une preuve à divulgation nulle de connaissance, le prouveur veut prouver la connaissance de certaines informations cachées. L'information secrète est le « témoin » de la preuve, et la connaissance supposée du témoin par le prouveur établit un ensemble de questions auxquelles seule une partie connaissant l'information peut répondre. Ainsi, le prouveur commence le processus de preuve en choisissant une question au hasard, en calculant la réponse et en l'envoyant au vérificateur.
 
 - **Défi** : Le vérificateur choisit au hasard une autre question dans l'ensemble et demande au prouveur d'y répondre.
 
-- **Réponse** : Le prouveur accepte la question, calcule la réponse et la renvoie au vérificateur. La réponse du prouveur permet au vérificateur de contrôler si le premier a réellement accès au témoin. Pour s'assurer que le prouveur ne devine pas aveuglément et n'obtient pas les bonnes réponses par hasard, le vérificateur choisit d'autres questions à poser. En répétant cette interaction de nombreuses fois, la possibilité que le prouveur simule la connaissance du témoin diminue considérablement jusqu'à ce que le vérificateur soit satisfait.
+- **Réponse** : Le prouveur accepte la question, calcule la réponse et la renvoie au vérificateur. La réponse du prouveur permet au vérificateur de vérifier si le premier a réellement accès au témoin. Pour s'assurer que le prouveur ne devine pas aveuglément et n'obtient pas les bonnes réponses par hasard, le vérificateur choisit d'autres questions à poser. En répétant cette interaction de nombreuses fois, la possibilité que le prouveur simule la connaissance du témoin diminue considérablement jusqu'à ce que le vérificateur soit satisfait.
 
 Ce qui précède décrit la structure d'une « preuve interactive à divulgation nulle de connaissance ». Les premiers protocoles à divulgation nulle de connaissance utilisaient la preuve interactive, où la vérification de la validité d'une affirmation nécessitait une communication aller-retour entre les prouveurs et les vérificateurs.
 
-Un bon exemple qui illustre le fonctionnement des preuves interactives est la célèbre [histoire de la caverne d'Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. Dans l'histoire, Peggy (le prouveur) veut prouver à Victor (le vérificateur) qu'elle connaît la phrase secrète pour ouvrir une porte magique sans révéler la phrase.
+Un bon exemple qui illustre le fonctionnement des preuves interactives est la célèbre [histoire de la caverne d'Ali Baba](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. Dans l'histoire, Peggy (le prouveur) veut prouver à Victor (le vérificateur) qu'elle connaît la phrase secrète pour ouvrir une porte magique sans révéler la phrase. La caverne est un anneau avec la porte au fond. Peggy entre d'un côté ou de l'autre pendant que Victor attend à l'extérieur, puis Victor crie de quel côté elle doit revenir. Si elle connaît la phrase, elle peut toujours le faire ; si elle ne la connaît pas, elle n'a que 50 % de chances à chaque tour, donc après de nombreux tours, Victor est convaincu sans jamais entendre la phrase.
+
+<ZkProofGameDiagram />
 
 ### Preuves non interactives à divulgation nulle de connaissance {#non-interactive-zero-knowledge-proofs}
 

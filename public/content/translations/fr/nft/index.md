@@ -1,7 +1,7 @@
 ---
 title: Jetons non fongibles (NFT)
 metaTitle: Que sont les NFT ? | Avantages et utilisation
-description: "Un aperçu des NFT sur Ethereum"
+description: "Que sont les NFT ? Découvrez comment les jetons non fongibles prouvent la propriété d'œuvres d'art numériques, d'objets de collection, de billets et bien plus sur Ethereum, et comment les utiliser en toute sécurité."
 lang: fr
 template: use-cases
 sidebarDepth: 2
@@ -69,7 +69,7 @@ Ou considérez un billet pour un événement sportif. Tout comme un **organisate
 
 Sur ethereum.org, **les NFT sont utilisés pour démontrer que des personnes ont contribué de manière significative** à notre dépôt GitHub (programmé le site web, écrit ou modifié un article...), traduit notre contenu, ou assisté à nos appels communautaires, et nous avons même notre propre nom de domaine NFT. Si vous contribuez à ethereum.org, vous pouvez réclamer un NFT [POAP](/glossary/#poap). Certaines rencontres crypto ont utilisé des POAP comme billets. [En savoir plus sur les contributions](/contributing/#poap). Vous pouvez également explorer notre page d'[objets de collection ethereum.org](/collectibles/) pour voir les NFT de réussite de la communauté.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 Ce site web possède également un nom de domaine alternatif propulsé par des NFT, **ethereum.eth**. Notre adresse `.org` est gérée de manière centralisée par un fournisseur de système de noms de domaine (DNS), tandis qu'ethereum`.eth` est enregistré sur Ethereum via l'Ethereum Name Service (ENS). Et il est possédé et géré par nous. [Vérifier notre enregistrement ENS](https://app.ens.domains/name/ethereum.eth)
 

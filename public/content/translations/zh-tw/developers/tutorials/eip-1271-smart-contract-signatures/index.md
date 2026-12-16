@@ -31,15 +31,15 @@ published: 2023-01-12
 
 ## 為什麼會有 EIP-1271？ {#why-does-eip-1271-exist}
 
-為了建立可用於基於以太坊區塊鏈的數位簽章，您通常需要一把無人知曉的秘密私鑰。這正是讓您的簽章專屬於您的原因（如果不知道這把秘密金鑰，沒有人能建立相同的簽章）。
+為了在基於以太坊的區塊鏈上建立數位簽章，您通常需要一把無人知曉的秘密私鑰。這就是讓您的簽章專屬於您的原因（如果不知道這把秘密金鑰，沒有人能建立相同的簽章）。
 
-您的以太坊帳戶（即您的外部擁有帳戶／EOA）關聯著一把私鑰，當網站或去中心化應用程式 (dapp) 要求您提供簽章時（例如「使用以太坊登入」），通常就是使用這把私鑰。
+您的以太坊帳戶（即您的外部擁有的帳戶 (EOA)）有一把與之關聯的私鑰，當網站或 dapp 要求您提供簽章時（例如「使用以太坊登入」），通常就是使用這把私鑰。
 
-應用程式可以使用像 ethers.js 這樣的第三方函式庫來[驗證您建立的簽章](https://www.alchemy.com/docs/how-to-verify-a-message-signature-on-ethereum)，而[無需知道您的私鑰](https://en.wikipedia.org/wiki/Public-key_cryptography)，並確信_您_就是建立該簽章的人。
+應用程式可以使用 viem 或 ethers.js 等函式庫來[驗證您建立的簽章](https://viem.sh/docs/actions/public/verifyMessage)，而[無需知道您的私鑰](https://en.wikipedia.org/wiki/Public-key_cryptography)，並確信_您_就是建立該簽章的人。
 
-> 事實上，因為 EOA 數位簽章使用公開金鑰密碼學，所以它們可以在**鏈下**產生和驗證！這就是免燃料 (gasless) DAO 投票的運作方式——不需要在鏈上提交投票，而是可以使用密碼學函式庫在鏈下建立和驗證數位簽章。
+> 事實上，因為 EOA 數位簽章使用公鑰密碼學，所以它們可以在**鏈下**產生和驗證！這就是免燃料 DAO 投票的運作方式——不需要在鏈上提交投票，而是可以使用密碼學函式庫在鏈下建立和驗證數位簽章。
 
-雖然 EOA 帳戶擁有私鑰，但智能合約帳戶沒有任何形式的私鑰或秘密金鑰（因此「使用以太坊登入」等功能無法原生支援智能合約帳戶）。
+雖然 EOA 帳戶有私鑰，但智能合約帳戶沒有任何類型的私鑰或秘密金鑰（因此「使用以太坊登入」等功能無法原生支援智能合約帳戶）。
 
 EIP-1271 旨在解決的問題是：如果智能合約沒有可以納入簽章的「秘密」，我們該如何判斷智能合約簽章是否有效？
 
@@ -57,9 +57,9 @@ EIP-1271 所做的就是將這種「詢問」智能合約給定簽章是否有�
 
 ### 介面 {#interface}
 
-以下是 EIP-1271 規範中確切的介面（我們將在下面討論 `_hash` 參數，但現在，請將其視為正在被驗證的訊息）：
+以下是 EIP-1271 規範中確切的介面（我們將在下面討論 `_hash` 參數，但現在，請將其視為正在驗證的訊息）：
 
-```jsx
+```solidity
 pragma solidity ^0.5.0;
 
 contract ERC1271 {
@@ -68,12 +68,12 @@ contract ERC1271 {
   bytes4 constant internal MAGICVALUE = 0x1626ba7e;
 
   /**
-   * @dev 應回傳所提供的簽章對於所提供的雜湊是否有效
-   * @param _hash      要簽署的資料的雜湊
+   * @dev 應回傳提供的簽章對於提供的雜湊是否有效
+   * @param _hash      要簽署資料的雜湊
    * @param _signature 與 _hash 關聯的簽章位元組陣列
    *
    * 當函式通過時，必須回傳 bytes4 魔術值 0x1626ba7e。
-   * 絕對不能修改狀態（對於 solc < 0.5 使用 STATICCALL，對於 solc > 0.5 使用 view 修飾符）
+   * 絕對不可修改狀態（對於 solc < 0.5 使用 STATICCALL，對於 solc > 0.5 使用 view 修飾子）
    * 必須允許外部呼叫
    */
   function isValidSignature(
@@ -85,30 +85,42 @@ contract ERC1271 {
 }
 ```
 
+這個規範片段針對的是 Solidity 0.5，無法使用 Solidity 0.8 編譯，因為後者要求將此類合約標記為 `abstract`，且其函式標記為 `virtual`。使用目前的編譯器，請改為將其宣告為介面：
+
+```solidity
+pragma solidity ^0.8.0;
+
+interface IERC1271 {
+    function isValidSignature(bytes32 hash, bytes memory signature) external view returns (bytes4 magicValue);
+}
+```
+
+OpenZeppelin Contracts 將此介面作為 [`IERC1271`](https://docs.openzeppelin.com/contracts/5.x/api/interfaces#IERC1271) 提供，且其 [`SignatureChecker`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#SignatureChecker) 函式庫可驗證來自 EOA 或 EIP-1271 合約的簽章。
+
 ## EIP-1271 實作範例：Safe {#example-eip-1271-implementation-safe}
 
-合約可以透過多種方式實作 `isValidSignature`——規範並未對確切的實作方式多加著墨。
+合約可以透過多種方式實作 `isValidSignature`——規範並未對確切的實作方式多加說明。
 
-一個實作了 EIP-1271 的著名合約是 Safe（前身為 Gnosis Safe）。
+一個實作 EIP-1271 的著名合約是 Safe（前身為 Gnosis Safe）。
 
-在 Safe 的程式碼中，`isValidSignature` [的實作方式](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol)使得簽章可以透過[兩種方式](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support)建立和驗證：
+在 Safe 的程式碼中（此處連結為 [v1.5.0 版本](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0)），`isValidSignature` 的[實作方式](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol)允許透過[兩種方式](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support)建立和驗證簽章：
 
 1. 鏈上訊息
-   1. 建立：Safe 擁有者建立一筆新的 Safe 交易來「簽署」一則訊息，並將該訊息作為資料傳遞到交易中。一旦有足夠的擁有者簽署交易以達到多方簽名門檻，交易就會被廣播並執行。在交易中，有一個名為 (`signMessage(bytes calldata _data)`) 的 Safe 函式，它會將該訊息新增到「已授權」訊息清單中。
-   2. 驗證：在 Safe 合約上呼叫 `isValidSignature`，並傳入要驗證的訊息作為訊息參數，以及[簽章參數的空值](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol#L32)（即 `0x`）。Safe 會看到簽章參數為空，因此不會以密碼學方式驗證簽章，而是知道直接去檢查該訊息是否在「已授權」訊息清單中。
+   1. 建立：Safe 擁有者建立一筆新的 Safe 交易來「簽署」一則訊息，並將該訊息作為資料傳遞到交易中。一旦有足夠的擁有者簽署該交易以達到多方簽名門檻，該交易就會被廣播並執行。在交易中，會呼叫一個名為 ([`signMessage(bytes calldata _data)`](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/libraries/SignMessageLib.sol)) 的 Safe 函式，該函式會將訊息新增至「已授權」訊息清單中。
+   2. 驗證：在 Safe 合約上呼叫 `isValidSignature`，並將要驗證的訊息作為訊息參數傳入，同時[為簽章參數傳入空值](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol#L78-L79)（即 `0x`）。Safe 會看到簽章參數為空，因此不會以密碼學方式驗證簽章，而是知道直接去檢查該訊息是否在「已授權」訊息清單中。
 2. 鏈下訊息：
-   1. 建立：Safe 擁有者在鏈下建立一則訊息，然後讓其他 Safe 擁有者各自單獨簽署該訊息，直到有足夠的簽章超過多方簽名授權門檻。
-   2. 驗證：呼叫 `isValidSignature`。在訊息參數中，傳入要驗證的訊息。在簽章參數中，傳入每個 Safe 擁有者的個別簽章，將它們首尾相連串接在一起。Safe 將檢查是否有足夠的簽章達到門檻，**並且**每個簽章都是有效的。如果是，它將回傳一個指示簽章驗證成功的值。
+   1. 建立：Safe 擁有者在鏈下建立一則訊息，然後讓其他 Safe 擁有者各自單獨簽署該訊息，直到有足夠的簽章來跨越多方簽名授權門檻。
+   2. 驗證：呼叫 `isValidSignature`。在訊息參數中，傳入要驗證的訊息。在簽章參數中，傳入每位 Safe 擁有者的個別簽章，並將它們首尾相連串接在一起。Safe 會檢查是否有足夠的簽章來滿足門檻，**並且**每個簽章都是有效的。如果是，它將回傳一個表示簽章驗證成功的值。
 
 ## `_hash` 參數究竟是什麼？為什麼不傳遞整則訊息？ {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
 
-您可能已經注意到，[EIP-1271 介面](https://eips.ethereum.org/EIPS/eip-1271)中的 `isValidSignature` 函式並不接收訊息本身，而是接收一個 `_hash` 參數。這意味著我們不是將任意長度的完整訊息傳遞給 `isValidSignature`，而是傳遞該訊息的 32 位元組雜湊值（通常是 keccak256）。
+您可能已經注意到，[EIP-1271 介面](https://eips.ethereum.org/EIPS/eip-1271)中的 `isValidSignature` 函式並不接收訊息本身，而是接收一個 `_hash` 參數。這意味著我們不是將任意長度的完整訊息傳遞給 `isValidSignature`，而是傳遞該訊息的 32 位元組雜湊（通常是 keccak256）。
 
-呼叫資料（即傳遞給智能合約函式的函式參數資料）的每個位元組[花費 16 單位燃料（如果為零位元組則為 4 單位燃料）](https://eips.ethereum.org/EIPS/eip-2028)，因此如果訊息很長，這可以節省大量的燃料。
+呼叫資料（即傳遞給智能合約函式的函式參數資料）的每個位元組[需要消耗 16 燃料（如果是零位元組則為 4 燃料）](https://eips.ethereum.org/EIPS/eip-2028)（而且自佩克特拉升級以來，資料量大的交易需要支付[更高的底價](https://eips.ethereum.org/EIPS/eip-7623)），因此如果訊息很長，這樣做可以節省大量燃料。
 
 ### 以前的 EIP-1271 規範 {#previous-eip-1271-specifications}
 
-在實際應用中，有些 EIP-1271 規範的 `isValidSignature` 函式，其第一個參數的型別為 `bytes`（任意長度，而不是固定長度的 `bytes32`），且參數名稱為 `message`。這是 EIP-1271 標準的[較舊版本](https://github.com/safe-global/safe-contracts/issues/391#issuecomment-1075427206)。
+在實際應用中，有些 EIP-1271 規範的 `isValidSignature` 函式，其第一個參數的型別為 `bytes`（任意長度，而不是固定長度的 `bytes32`），且參數名稱為 `message`。這是 EIP-1271 標準的[較舊版本](https://github.com/safe-fndn/safe-smart-account/issues/391#issuecomment-1075427206)。
 
 ## 我該如何在自己的合約中實作 EIP-1271？ {#how-should-eip-1271-be-implemented-in-my-own-contracts}
 

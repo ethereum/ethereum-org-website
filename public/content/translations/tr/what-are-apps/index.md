@@ -50,7 +50,7 @@ Uygulamalar, Ethereum blokzincirinde yaşayan kod parçacıkları olan akıllı 
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ethereum geliştiricisi Blok inşası illüstrasyonu](./developers-eth-blocks.png)
 
 </div>
 

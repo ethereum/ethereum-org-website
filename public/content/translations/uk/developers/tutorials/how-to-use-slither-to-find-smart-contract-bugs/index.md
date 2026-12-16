@@ -12,7 +12,7 @@ skill: advanced
 breadcrumb: "Слізер"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Як використовувати Слізер {#how-to-use-slither}
@@ -26,49 +26,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## Встановлення {#installation}
 
-Слізер потребує Python >= 3.6. Його можна встановити за допомогою pip або використовуючи Docker.
+Slither потребує Python 3.10 або новішої версії. Його можна встановити за допомогою [uv](https://github.com/astral-sh/uv), через pip у віртуальному середовищі або використовуючи Docker.
 
-Слізер через pip:
+Slither через uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Слізер через Docker:
+Slither через pip, у віртуальному середовищі:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_Остання команда запускає eth-security-toolbox у Docker, який має доступ до вашого поточного каталогу. Ви можете змінювати файли на своєму хості та запускати інструменти для файлів із Docker_
+Якщо ваш проєкт не використовує [підтримуваний фреймворк для компіляції](https://github.com/crytic/crytic-compile), такий як Foundry або Hardhat, Slither потребує компілятора Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) дозволяє встановлювати та перемикатися між версіями компілятора. Наведене вище встановлення через pip включає його у віртуальне середовище; з uv встановіть його за допомогою `uv tool install solc-select`. Виберіть версію, яку використовують ваші контракти, наприклад:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+Slither через Docker:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_Остання команда запускає [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) у Docker, який має доступ до вашого поточного каталогу. Ви можете змінювати файли зі свого хоста та запускати інструменти для файлів із Docker_
 
 Усередині Docker виконайте:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Образ постачається з кількома попередньо встановленими версіями `solc`. Використовуйте `solc-select versions`, щоб переглянути їх список, а також `solc-select install` і `solc-select use`, як показано вище, щоб змінити версії.
 
 ### Запуск скрипта {#running-a-script}
 
 Щоб запустити скрипт Python за допомогою Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### Командний рядок {#command-line}
 
-**Командний рядок проти скриптів користувача.** Слізер постачається з набором попередньо визначених детекторів, які знаходять багато поширених помилок. Виклик Слізер з командного рядка запустить усі детектори, для цього не потрібні глибокі знання статичного аналізу:
+**Командний рядок проти скриптів, визначених користувачем.** Slither постачається з набором попередньо визначених детекторів, які знаходять багато поширених помилок. Виклик Slither з командного рядка запустить усі детектори, для цього не потрібні глибокі знання статичного аналізу:
 
-```bash
+```sh
 slither project_paths
 ```
 
-Окрім детекторів, Слізер має можливості перевірки коду за допомогою своїх [принтерів](https://github.com/crytic/slither#printers) та [інструментів](https://github.com/crytic/slither#tools).
-
-Використовуйте [crytic.io](https://github.com/crytic), щоб отримати доступ до приватних детекторів та інтеграції з GitHub.
+Окрім детекторів, Slither має можливості перевірки коду за допомогою своїх [принтерів](https://github.com/crytic/slither#printers) та [інструментів](https://github.com/crytic/slither#tools).
 
 ## Статичний аналіз {#static-analysis}
 
@@ -88,7 +102,7 @@ slither project_paths
 
 ### Абстрактні синтаксичні дерева (AST) {#abstract-syntax-trees-ast}
 
-AST використовуються щоразу, коли компілятор аналізує код. Це, мабуть, найбазовіша структура, на основі якої можна виконувати статичний аналіз.
+AST використовуються щоразу, коли компілятор аналізує код. Це, мабуть, найпростіша структура, на основі якої можна виконувати статичний аналіз.
 
 Коротко кажучи, AST — це структуроване дерево, де зазвичай кожен лист містить змінну або константу, а внутрішні вузли є операндами або операціями керування потоком. Розглянемо такий код:
 
@@ -105,17 +119,22 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 ![AST](./ast.png)
 
-Слізер використовує AST, експортоване solc.
+Slither використовує AST, експортоване solc.
 
-Хоча AST легко побудувати, воно є вкладеною структурою. Іноді це не найпростіший варіант для аналізу. Наприклад, щоб визначити операції, які використовуються виразом `a + b <= a`, ви повинні спочатку проаналізувати `<=`, а потім `+`. Поширеним підходом є використання так званого патерну «відвідувач» (visitor), який рекурсивно переміщується по дереву. Слізер містить загального відвідувача у [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Хоча AST легко побудувати, воно є вкладеною структурою. Іноді це не найпростіший варіант для аналізу. Наприклад, щоб визначити операції, які використовуються виразом `a + b <= a`, ви повинні спочатку проаналізувати `<=`, а потім `+`. Поширеним підходом є використання так званого патерну відвідувача (visitor pattern), який рекурсивно переміщується по дереву. Slither містить загальний відвідувач у [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
-Наступний код використовує `ExpressionVisitor` для виявлення того, чи містить вираз додавання:
+Наступний код використовує `ExpressionVisitor`, щоб виявити, чи містить вираз додавання:
 
 ```python
 from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Має бути встановлено перед super().__init__(), який відвідує вираз
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -178,14 +197,14 @@ variable_a = variable_b + 1;
 Якщо ваш аналіз переміщується по CFG і слідує за ребрами, ви, ймовірно, побачите вже відвідані вузли. Наприклад, якщо цикл представлений, як показано нижче:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
 Вашому аналізу потрібно буде знати, коли зупинитися. Тут є дві основні стратегії: (1) ітерувати кожен вузол скінченну кількість разів, (2) обчислити так звану _фіксовану точку_ (fixpoint). Фіксована точка в основному означає, що аналіз цього вузла не надає жодної значущої інформації.
 
-Приклад використання фіксованої точки можна знайти в детекторах повторного входу: Слізер досліджує вузли та шукає зовнішні виклики, запис і читання зі сховища. Щойно він досягає фіксованої точки ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), він зупиняє дослідження та аналізує результати, щоб побачити, чи присутній повторний вхід, за допомогою різних патернів повторного входу ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Приклад використання фіксованої точки можна знайти в детекторах повторного входу: Slither досліджує вузли та шукає зовнішні виклики, запис і читання зі сховища. Щойно він досягає фіксованої точки ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), він зупиняє дослідження та аналізує результати, щоб побачити, чи присутній повторний вхід, за допомогою різних патернів повторного входу ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
 Написання аналізів з використанням ефективного обчислення фіксованої точки вимагає хорошого розуміння того, як аналіз поширює свою інформацію.
 
@@ -213,26 +232,26 @@ slither = Slither('/path/to/project')
 
 - `contracts (list(Contract)`: список контрактів
 - `contracts_derived (list(Contract)`: список контрактів, які не успадковуються іншим контрактом (підмножина контрактів)
-- `get_contract_from_name (str)`: повертає контракт за його назвою
+- `get_contract_from_name (str)`: повертає список контрактів із цим ім'ям (використовуйте `[0]` для першого)
 
 Об'єкт `Contract` має:
 
-- `name (str)`: назва контракту
+- `name (str)`: ім'я контракту
 - `functions (list(Function))`: список функцій
 - `modifiers (list(Modifier))`: список функцій
 - `all_functions_called (list(Function/Modifier))`: список усіх внутрішніх функцій, доступних контракту
 - `inheritance (list(Contract))`: список успадкованих контрактів
 - `get_function_from_signature (str)`: повертає функцію за її підписом
 - `get_modifier_from_signature (str)`: повертає модифікатор за його підписом
-- `get_state_variable_from_name (str)`: повертає змінну стану за її назвою
+- `get_state_variable_from_name (str)`: повертає змінну стану за її ім'ям
 
 Об'єкт `Function` або `Modifier` має:
 
-- `name (str)`: назва функції
+- `name (str)`: ім'я функції
 - `contract (contract)`: контракт, у якому оголошено функцію
 - `nodes (list(Node))`: список вузлів, що складають CFG функції/модифікатора
 - `entry_point (Node)`: точка входу CFG
 - `variables_read (list(Variable))`: список прочитаних змінних
 - `variables_written (list(Variable))`: список записаних змінних
-- `state_variables_read (list(StateVariable))`: список прочитаних змінних стану (підмножина variables`read)
-- `state_variables_written (list(StateVariable))`: список записаних змінних стану (підмножина variables`written)
+- `state_variables_read (list(StateVariable))`: список прочитаних змінних стану (підмножина `variables_read`)
+- `state_variables_written (list(StateVariable))`: список записаних змінних стану (підмножина `variables_written`)

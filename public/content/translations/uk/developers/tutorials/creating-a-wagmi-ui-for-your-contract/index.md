@@ -24,7 +24,7 @@ sidebarDepth: 3
 
 ### Встановлення {#installation}
 
-1. Застосунок використовує тестову мережу [Sepolia](https://sepolia.dev/). За необхідності [отримайте тестові ETH у Sepolia](/developers/docs/networks/#sepolia) та [додайте Sepolia до свого гаманця](https://chainlist.org/chain/11155111).
+1. Застосунок використовує тестову мережу [Sepolia](https://sepolia.dev/). За необхідності [отримайте тестові ETH Sepolia](/developers/docs/networks/#sepolia) та [додайте Sepolia до свого гаманця](https://chainlist.org/chain/11155111).
 
 2. Клонуйте репозиторій GitHub та встановіть необхідні пакети.
 
@@ -34,7 +34,7 @@ sidebarDepth: 3
    npm install
    ```
 
-3. Застосунок використовує безкоштовні точки доступу, які мають обмеження продуктивності. Якщо ви хочете використовувати провайдера [вузлів як послуги](/developers/docs/nodes-and-clients/nodes-as-a-service/), замініть URL-адреси у [`src/wagmi.ts`](#wagmi-ts).
+3. Застосунок використовує безкоштовні точки доступу, які мають обмеження продуктивності. Якщо ви хочете використовувати провайдера [вузла як послуги](/developers/docs/nodes-and-clients/nodes-as-a-service/), замініть URL-адреси у [`src/wagmi.ts`](#wagmi-ts).
 
 4. Запустіть застосунок.
 
@@ -44,7 +44,13 @@ sidebarDepth: 3
 
 5. Перейдіть за URL-адресою, яку показує застосунок. У більшості випадків це [http://localhost:5173/](http://localhost:5173/).
 
-6. Ви можете переглянути вихідний код контракту, модифіковану версію Greeter від Hardhat, [в оглядачі блокчейну](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
+   Файл `package.json` репозиторію запитує версію `latest` для кожного пакета, тому `npm install` отримує найновішу. Цей посібник було протестовано з wagmi 3.7.9, viem 2.57.8, React 19.3.1, Vite 8.3.5 та TypeScript 7.0.2 (Vite 8 вимагає Node.js 20.19 або 22.12 чи новішої версії). З цими версіями `npm run dev` працює, але `npm run build` (який спочатку запускає `tsc`) повідомляє про помилки типів у коді репозиторію. Код у цьому посібнику вже містить виправлення. Щоб застосувати їх до вашого клону:
+
+   - У `src/App.tsx` змініть `onClick={disconnect}` на `onClick={() => disconnect()}`.
+   - У `src/Greeter.tsx` внесіть зміни, показані в [огляді `Greeter.tsx`](#greeter-tsx): замініть `useAccount` на `useConnection`, імпортуйте `Address` з `viem` замість `AddressType` з `abitype`, додайте `as const` після ABI та застосуйте зміни до `greeterAddr`, `onLogs`, `greetingChange` та `simulation.data!.request`.
+   - У `src/wagmi.ts` видаліть невикористані імпорти `webSocket` та `fallback`.
+
+6. Ви можете переглянути вихідний код контракту, модифіковану версію Greeter від Hardhat, [у провіднику блокчейну](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code).
 
 ### Огляд файлів {#file-walk-through}
 
@@ -166,15 +172,15 @@ function App() {
   const connection = useConnection()
 ```
 
-Використовуйте [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection), щоб отримати інформацію, пов'язану з поточним підключенням, таку як адреса та `chainId`.
+Використовуйте [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection), щоб отримати інформацію, пов'язану з поточним з'єднанням, таку як адреса та `chainId`.
 
-За домовленістю, у React функції, що починаються з `use...`, є [хуками](https://www.w3schools.com/react/react_hooks.asp). Ці функції не просто повертають дані компоненту; вони також забезпечують його повторний рендеринг (функція компонента виконується знову, і її результат замінює попередній у HTML), коли ці дані змінюються.
+За домовленістю, у React функції, що називаються `use...`, є [хуками](https://www.w3schools.com/react/react_hooks.asp). Ці функції не просто повертають дані компоненту; вони також гарантують його повторний рендеринг (функція компонента виконується знову, і її вивід замінює попередній у HTML), коли ці дані змінюються.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
 ```
 
-Використовуйте [`useConnect`](https://wagmi.sh/react/api/hooks/useConnect), щоб отримати інформацію про підключення гаманця.
+Використовуйте [`useConnect`](https://wagmi.sh/react/api/hooks/useConnect), щоб отримати інформацію про з'єднання з гаманцем.
 
 ```tsx
   const { disconnect } = useDisconnect()
@@ -192,7 +198,7 @@ function App() {
   useEffect(() => {
 ```
 
-Хук React [`useEffect`](https://react.dev/reference/react/useEffect) дозволяє запускати функцію щоразу, коли змінюється значення змінної, для синхронізації зовнішньої системи.
+Хук React [`useEffect`](https://react.dev/reference/react/useEffect) дозволяє запускати функцію щоразу, коли значення змінної змінюється, для синхронізації зовнішньої системи.
 
 ```tsx
     if (connection.status === 'connected' &&
@@ -208,7 +214,7 @@ function App() {
   }, [connection.status, connection.chainId])
 ```
 
-Повторно запускаємо функцію щоразу, коли змінюється статус підключення або chainId підключення.
+Повторно запускаємо функцію щоразу, коли змінюється статус з'єднання або chainId з'єднання.
 
 ```tsx
   return (
@@ -225,17 +231,16 @@ JSX компонента React _повинен_ повертати один HTML
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-Надаємо інформацію про поточне підключення. У JSX `{<expression>}` означає обчислення виразу як JavaScript.
+Надаємо інформацію про поточне з'єднання. У JSX `{<expression>}` означає обчислення виразу як JavaScript.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-Синтаксис `{<condition> && <value>} means "if the condition is `true`, evaluate to the value; if it isn't, evaluate to `false`».
+Синтаксис `{<condition> && <value>}` означає «якщо умова `true`, обчислити значення; якщо ні, обчислити `false`».
 
 Це стандартний спосіб вставлення операторів if всередині JSX.
 
@@ -245,20 +250,19 @@ JSX компонента React _повинен_ повертати один HTML
           <hr />
 ```
 
-JSX дотримується стандарту XML, який є суворішим за HTML. Якщо тег не має відповідного кінцевого тегу, він _повинен_ мати скісну риску (`/`) в кінці для його закриття.
+JSX дотримується стандарту XML, який є суворішим за HTML. Якщо тег не має відповідного кінцевого тегу, він _повинен_ мати скісну риску (`/`) в кінці для його завершення.
 
-Тут ми маємо два таких теги: `<Greeter />` (який фактично містить HTML-код, що взаємодіє з контрактом) та [`<hr />` для горизонтальної лінії](https://www.w3schools.com/tags/tag_hr.asp).
+Тут у нас є два таких теги: `<Greeter />` (який фактично містить HTML-код, що взаємодіє з контрактом) та [`<hr />` для горизонтальної лінії](https://www.w3schools.com/tags/tag_hr.asp).
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-Якщо користувач натискає цю кнопку, викликається функція `disconnect`.
+Якщо користувач натискає цю кнопку, викликаємо функцію `disconnect`. Ми обгортаємо її у стрілочну функцію, оскільки інакше `onClick` передав би подію кліку до `disconnect` як її параметр.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -272,7 +276,7 @@ JSX дотримується стандарту XML, який є суворіш�
           {connectors.map((connector) => (
 ```
 
-У `connectors` ми маємо список конекторів. Ми використовуємо [`map`](https://www.w3schools.com/jsref/jsref_map.asp), щоб перетворити його на список кнопок JSX для відображення.
+У `connectors` у нас є список конекторів. Ми використовуємо [`map`](https://www.w3schools.com/jsref/jsref_map.asp), щоб перетворити його на список кнопок JSX для відображення.
 
 ```tsx
             <button
@@ -295,12 +299,11 @@ JSX дотримується стандарту XML, який є суворіш�
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-Надаємо додаткову інформацію. Синтаксис виразу `<variable>?.<field>` вказує JavaScript, що якщо змінна визначена, слід обчислити це поле. Якщо змінна не визначена, то цей вираз обчислюється як `undefined`.
+Надаємо додаткову інформацію. Синтаксис виразу `<variable>?.<field>` вказує JavaScript, що якщо змінна визначена, обчислити це поле. Якщо змінна не визначена, то цей вираз обчислюється як `undefined`.
 
 Вираз `error.message`, коли немає помилки, викликав би виняток. Використання `error?.message` дозволяє нам уникнути цієї проблеми.
 
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -322,13 +325,13 @@ import {  useChainId,
        } from 'wagmi'
 ```
 
-Ми використовуємо ці бібліотечні функції. Знову ж таки, вони пояснюються нижче, там, де вони використовуються.
+Ми використовуємо ці бібліотечні функції. Знову ж таки, вони пояснюються нижче там, де використовуються.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[Бібліотека `abitype`](https://abitype.dev/) надає нам визначення TypeScript для різних типів даних Етеріуму, таких як [`AddressType`](https://abitype.dev/config#addresstype).
+[Бібліотека Viem](https://viem.sh/) надає нам визначення TypeScript для різних типів даних Етеріуму, таких як [`Address`](https://viem.sh/docs/glossary/types#address).
 
 ```tsx
 let greeterABI = [
@@ -339,17 +342,17 @@ let greeterABI = [
 ```
 
 ABI для контракту `Greeter`.
-Якщо ви розробляєте контракти та інтерфейс користувача одночасно, ви зазвичай розміщуєте їх в одному репозиторії та використовуєте ABI, згенерований компілятором Solidity, як файл у вашому застосунку. Однак тут це не обов'язково, оскільки контракт вже розроблено і він не зміниться.
+Якщо ви розробляєте контракти та інтерфейс користувача одночасно, ви зазвичай поміщаєте їх в один репозиторій і використовуєте ABI, згенерований компілятором Solidity, як файл у вашому застосунку. Однак тут це не потрібно, оскільки контракт вже розроблено і він не зміниться.
 
-Ми використовуємо [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions), щоб вказати TypeScript, що це _справжня_ константа. Зазвичай, коли ви вказуєте в JavaScript `const x = {"a": 1}`, ви можете змінити значення в `x`, ви просто не можете присвоїти йому нове значення.
+Ми використовуємо [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions), щоб повідомити TypeScript, що це _справжня_ константа. Зазвичай, коли ви вказуєте в JavaScript `const x = {"a": 1}`, ви можете змінити значення в `x`, ви просто не можете присвоїти йому нове значення.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript є строго типізованим. Ми використовуємо це визначення, щоб вказати адресу, за якою розгорнуто контракт `Greeter` у різних ланцюгах. Ключем є число (chainId), а значенням — `AddressType` (адреса).
+TypeScript є строго типізованим. Ми використовуємо це визначення, щоб вказати адресу, за якою розгорнуто контракт `Greeter` у різних ланцюгах. Ключем є число (chainId), а значенням — `Address`.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -411,16 +414,16 @@ const Greeter = () => {
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-Інформація про ланцюг та обліковий запис, які ми використовуємо, надана [Wagmi](https://wagmi.sh/). Оскільки це хук (`use...`), компонент рендериться повторно щоразу, коли ця інформація змінюється.
+Інформація про ланцюг та акаунт, які ми використовуємо, надана [Wagmi](https://wagmi.sh/) ([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) та [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)). Оскільки це хук (`use...`), компонент рендериться повторно щоразу, коли ця інформація змінюється.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Адреса контракту Greeter, яка дорівнює `undefined`, якщо у нас немає інформації про ланцюг, або ми знаходимося в ланцюзі без цього контракту.
+Адреса контракту Greeter, яка дорівнює `undefined`, якщо ми знаходимося в ланцюзі без цього контракту.
 
 ```tsx
   const readResults = useReadContract({
@@ -438,7 +441,7 @@ const Greeter = () => {
   const [ newGreeting, setNewGreeting ] = useState("")
 ```
 
-[Хук `useState`](https://www.w3schools.com/react/react_usestate.asp) у React дозволяє нам вказати змінну стану, значення якої зберігається від одного рендерингу компонента до іншого. Початковим значенням є параметр, у цьому випадку — порожній рядок.
+[Хук `useState`](https://www.w3schools.com/react/react_usestate.asp) від React дозволяє нам вказати змінну стану, значення якої зберігається від одного рендерингу компонента до іншого. Початковим значенням є параметр, у цьому випадку — порожній рядок.
 
 Хук `useState` повертає список із двома значеннями:
 
@@ -451,14 +454,14 @@ const Greeter = () => {
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-Якщо кілька користувачів використовують один і той самий контракт одночасно, вони можуть перезаписати привітання одне одного. Для користувачів це виглядало б так, ніби застосунок працює несправно. Якщо застосунок показує, хто останнім встановив привітання, користувач знатиме, що це був хтось інший, і що застосунок працює правильно.
+Якщо кілька користувачів використовують один і той самий контракт одночасно, вони можуть перезаписати привітання одне одного. Для користувачів це виглядало б так, ніби застосунок працює неправильно. Якщо застосунок показує, хто останнім встановив привітання, користувач знатиме, що це був хтось інший і що застосунок працює коректно.
 
 ```tsx
   const [ status, setStatus ] = useState("")
   const [ statusTime, setStatusTime ] = useState(new Date())
 ```
 
-Користувачам подобається бачити, що їхні дії мають негайний ефект. Однак у блокчейні це не так. Ці змінні стану дозволяють нам принаймні щось відобразити користувачам, щоб вони знали, що їхня дія виконується.
+Користувачам подобається бачити, що їхні дії мають негайний ефект. Однак у блокчейні це не так. Ці змінні стану дозволяють нам принаймні щось відображати користувачам, щоб вони знали, що їхня дія виконується.
 
 ```tsx
   useEffect(() => {
@@ -489,15 +492,17 @@ const Greeter = () => {
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-Коли ми бачимо журнали (що відбувається, коли ми бачимо нову подію), це означає, що привітання було змінено. У цьому випадку ми можемо оновити `currentGreeting` та `lastSetterAddress` на нові значення. Також ми хочемо оновити відображення статусу.
+Коли ми бачимо логи (що відбувається, коли ми бачими нову подію), це означає, що привітання було змінено. У цьому випадку ми можемо оновити `currentGreeting` та `lastSetterAddress` на нові значення. Також ми хочемо оновити відображення статусу.
+
+Оскільки ABI оголошено як `as const`, Wagmi знає типи полів події. Він також знає, що лог може їх не містити, тому їхній тип — `string | undefined`. Оператор `??` ([оператор об'єднання з null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)) замінює `undefined` на порожній рядок.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ const Greeter = () => {
 2. Оновити час останнього оновлення статусу (`statusTime`) на поточний.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-Це обробник подій для змін у полі введення нового привітання. Ми могли б вказати тип параметра `evt`, але TypeScript — це мова з необов'язковою типізацією. Оскільки ця функція викликається лише один раз, в обробнику подій HTML, я не думаю, що це необхідно.
+Це обробник подій для змін у полі введення нового привітання. Параметр `evt` — це [подія зміни](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) від елемента `<input>`. Файл `tsconfig.json` проєкту вмикає суворий режим, тому TypeScript вимагає від нас вказати тип.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-Функція для запису в контракт. Вона схожа на [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts), але забезпечує краще оновлення статусу.
+Функція для запису в контракт з [хука `useWriteContract`](https://wagmi.sh/react/api/hooks/useWriteContract). На відміну від `writeContract`, `writeContractAsync` повертає проміс, тому ми можемо використати `await` для нього та оновити статус, коли транзакція буде відправлена. (У Wagmi 3 ця ж функція також доступна як `mutateAsync`.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,11 +541,11 @@ const Greeter = () => {
 
 Ось процес надсилання транзакції в блокчейн з точки зору клієнта:
 
-1. Надіслати транзакцію до вузла в блокчейні за допомогою [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas).
+1. Надіслати транзакцію до вузла в блокчейні за допомогою [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas).
 2. Дочекатися відповіді від вузла.
-3. Коли відповідь отримано, попросити користувача підписати транзакцію через гаманець. Цей крок _повинен_ відбутися після отримання відповіді від вузла, оскільки користувачеві показується вартість газу для транзакції перед її підписанням.
-4. Дочекатися схвалення користувача.
-5. Надіслати транзакцію знову, цього разу використовуючи [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction).
+3. Коли відповідь отримана, попросити користувача підписати транзакцію через гаманець. Цей крок _повинен_ відбутися після отримання відповіді від вузла, оскільки користувачеві показується вартість газу для транзакції перед її підписанням.
+4. Дочекатися, поки користувач схвалить.
+5. Надіслати транзакцію знову, цього разу використовуючи [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction).
 
 Крок 2, ймовірно, займе відчутну кількість часу, протягом якого користувачі можуть задаватися питанням, чи була їхня команда отримана інтерфейсом користувача і чому їх ще не просять підписати транзакцію. Це створює поганий користувацький досвід (UX).
 
@@ -568,7 +573,7 @@ const Greeter = () => {
       )}
 ```
 
-Якщо ми знаємо, хто останнім встановив привітання, відображаємо цю інформацію. `Greeter` не відстежує цю інформацію, і ми не хочемо шукати попередні події `SetGreeting`, тому ми отримуємо її лише тоді, коли привітання змінюється під час нашої роботи.
+Якщо ми знаємо, хто останнім встановив привітання, відображаємо цю інформацію. `Greeter` не відстежує цю інформацію, і ми не хочемо озиратися назад на події `SetGreeting`, тому ми отримуємо її лише тоді, коли привітання змінюється під час нашої роботи.
 
 ```tsx
       <hr />      
@@ -598,7 +603,7 @@ const Greeter = () => {
 Оновлюємо статус. На цьому етапі користувачеві потрібно підтвердити дію в гаманці.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ const Greeter = () => {
 
 ```
 
-`writeContractAsync` повертає значення лише після того, як транзакція фактично надіслана. Це дозволяє нам показати користувачеві, як довго транзакція очікує на включення в блокчейн.
+Кнопка вмикається лише тоді, коли існує `simulation.data`, але TypeScript не може цього знати. Знак оклику повідомляє TypeScript, що `simulation.data` тут визначено.
+
+`writeContractAsync` повертається лише після того, як транзакція фактично відправлена. Це дозволяє нам показати користувачеві, як довго транзакція чекала на включення в блокчейн.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -627,10 +634,10 @@ export {Greeter}
 
 #### `src/wagmi.ts` {#wagmi-ts}
 
-Нарешті, різні визначення, пов'язані з Wagmi, знаходяться в `src/wagmi.ts`. Я не буду пояснювати тут усе, оскільки більшість із цього — шаблонний код, який вам навряд чи доведеться змінювати.
+Нарешті, різні визначення, пов'язані з Wagmi, знаходяться у `src/wagmi.ts`. Я не буду пояснювати тут усе, оскільки більша частина цього — шаблонний код, який вам навряд чи доведеться змінювати.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -653,7 +660,7 @@ export const config = createConfig({
     [sepolia.id]: http()
 ```
 
-Кінцевої точки HTTP за замовчуванням, яка постачається з Viem, цілком достатньо. Якщо ми хочемо іншу URL-адресу, ми можемо використовувати `http("https:// hostname ")` або `webSocket("wss:// hostname ")`.
+Кінцевої точки HTTP за замовчуванням, яка постачається з Viem, цілком достатньо. Якщо ми хочемо іншу URL-адресу, ми можемо використати `http("https:// hostname ")` або `webSocket("wss:// hostname ")`.
 
 ```ts
   },
@@ -663,7 +670,7 @@ export const config = createConfig({
 
 ## Додавання іншого блокчейну {#add-blockchain}
 
-Сьогодні існує багато [рішень для масштабування 2-го рівня (L2)](https://ethereum.org/layer-2/), і ви можете захотіти підтримувати деякі з них, які Viem ще не підтримує. Щоб зробити це, ви змінюєте `src/wagmi.ts`. Ці інструкції пояснюють, як додати [Optimism Sepolia](https://chainlist.org/chain/11155420).
+Сьогодні існує багато [рішень для масштабування L2](https://ethereum.org/layer-2/), і ви можете захотіти підтримувати деякі з них, які Viem ще не підтримує. Щоб зробити це, ви змінюєте `src/wagmi.ts`. Ці інструкції пояснюють, як додати [Optimism Sepolia](https://chainlist.org/chain/11155420).
 
 1.  Відредагуйте `src/wagmi.ts`
 
@@ -673,7 +680,7 @@ export const config = createConfig({
           import { defineChain } from 'viem'
           ```
 
-    B. Додайте визначення мережі. Насправді вам не потрібно робити це для Optimism Sepolia, [вона вже є в `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), але таким чином ви дізнаєтеся, як додати блокчейн, якого немає в `viem`.
+    B. Додайте визначення мережі. Насправді вам не потрібно робити це для Optimism Sepolia, [воно вже є у `viem`](https://github.com/wevm/viem/blob/main/src/chains/definitions/optimismSepolia.ts), але таким чином ви дізнаєтеся, як додати блокчейн, якого немає у `viem`.
 
           ```ts
           const optimismSepolia = defineChain({
@@ -712,7 +719,7 @@ export const config = createConfig({
           })
           ```
 
-2.  Відредагуйте `src/App.tsx`, щоб закоментувати автоматичне перемикання на Sepolia. У виробничій системі ви, ймовірно, показали б кнопки з посиланнями на кожен із блокчейнів, які ви підтримуєте.
+2.  Відредагуйте `src/App.tsx`, щоб закоментувати автоматичне перемикання на Sepolia. У робочій системі ви, ймовірно, показували б кнопки з посиланнями на кожен із блокчейнів, які ви підтримуєте.
 
     ```ts
     /*
@@ -734,15 +741,15 @@ export const config = createConfig({
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
 4.  У вашому браузері.
 
-    A. Перейдіть до [ChainList](https://chainlist.org/chain/11155420?testnets=true) і натисніть одну з кнопок у правій частині таблиці, щоб додати ланцюг до свого гаманця.
+    A. Перейдіть на [ChainList](https://chainlist.org/chain/11155420?testnets=true) і натисніть одну з кнопок у правій частині таблиці, щоб додати ланцюг до вашого гаманця.
 
-    B. У застосунку натисніть **Disconnect** (Відключитися), а потім підключіться знову, щоб змінити блокчейн. Існують кращі способи обробки цього, але вони вимагатимуть змін у застосунку.
+    B. У застосунку натисніть **Disconnect**, а потім підключіться знову, щоб змінити блокчейн. Існують кращі способи обробки цього, але вони вимагали б змін у застосунку.
 
 ## Висновок {#conclusion}
 

@@ -25,7 +25,7 @@ Il meccanismo alla base della Prova di lavoro (PoW) è stato una svolta nel sett
 
 ### Bitcoin come sistema di transizione di stato {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transizione di stato di Ethereum](./ethereum-state-transition.png)
 
 Da un punto di vista tecnico, il registro di una criptovaluta come Bitcoin può essere pensato come un sistema di transizione di stato, in cui c'è uno "stato" costituito dallo stato di proprietà di tutti i bitcoin esistenti e una "funzione di transizione di stato" che prende uno stato e una transazione e restituisce un nuovo stato che ne è il risultato. In un sistema bancario standard, ad esempio, lo stato è un bilancio, una transazione è una richiesta di spostare $X da A a B e la funzione di transizione di stato riduce il valore nell'account di A di $X e aumenta il valore nell'account di B di $X. Se l'account di A ha meno di $X in primo luogo, la funzione di transizione di stato restituisce un errore. Quindi, si può definire formalmente:
 
@@ -73,7 +73,7 @@ La prima metà del primo passaggio impedisce ai mittenti delle transazioni di sp
 
 ### Minaggio {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Blocchi di Ethereum](./ethereum-blocks.png)
 
 Se avessimo accesso a un servizio centralizzato affidabile, questo sistema sarebbe banale da implementare; potrebbe semplicemente essere codificato esattamente come descritto, utilizzando il disco rigido di un server centralizzato per tenere traccia dello stato. Tuttavia, con Bitcoin stiamo cercando di costruire un sistema di valuta decentralizzato, quindi dovremo combinare il sistema di transizione di stato con un sistema di consenso per garantire che tutti siano d'accordo sull'ordine delle transazioni. Il processo di consenso decentralizzato di Bitcoin richiede che i nodi della rete tentino continuamente di produrre pacchetti di transazioni chiamati "blocchi". La rete è progettata per produrre all'incirca un blocco ogni dieci minuti, dove ogni blocco contiene un timestamp, un nonce, un riferimento (ovvero l'hash) al blocco precedente e un elenco di tutte le transazioni avvenute dal blocco precedente. Nel tempo, questo crea una "blockchain" persistente e in continua crescita che si aggiorna costantemente per rappresentare l'ultimo stato del registro di Bitcoin.
 
@@ -186,7 +186,7 @@ Si noti che l'autorizzazione di spesa del gas assegnata da una transazione o da 
 
 ### Funzione di transizione di stato di Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transizione di stato di ether](./ether-state-transition.png)
 
 La funzione di transizione di stato di Ethereum, `APPLY(S,TX) -> S'`, può essere definita come segue:
 
@@ -231,7 +231,7 @@ Il modello di esecuzione formale del codice EVM è sorprendentemente semplice. M
 
 ### Blockchain e minaggio {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagramma di applicazione del blocco di Ethereum](./ethereum-apply-block-diagram.png)
 
 La blockchain di Ethereum è per molti versi simile alla blockchain di Bitcoin, sebbene presenti alcune differenze. La differenza principale tra Ethereum e Bitcoin per quanto riguarda l'architettura della blockchain è che, a differenza di Bitcoin, i blocchi di Ethereum contengono una copia sia dell'elenco delle transazioni sia dello stato più recente. A parte questo, anche altri due valori, il numero del blocco e la difficoltà, sono memorizzati nel blocco. L'algoritmo di base per la validazione del blocco in Ethereum è il seguente:
 
@@ -447,7 +447,7 @@ Il modello di emissione sarà il seguente:
 
 #### Tasso di crescita dell'offerta a lungo termine (percentuale) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflazione di Ethereum](./ethereum-inflation.png)
 
 _Nonostante l'emissione lineare di valuta, proprio come con Bitcoin nel tempo il tasso di crescita dell'offerta tende comunque a zero._
 
