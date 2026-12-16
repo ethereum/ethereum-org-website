@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE } from "@/lib/constants"
+
 export type GlossaryEntry = { id: string; term: string; definition: string }
 
 export type GlossaryGroup = {
@@ -283,7 +285,10 @@ const decodeEntities = (text: string) =>
     .replace(/&amp;/g, "&")
 
 /** A definition's inline HTML (`a br strong em sup ul li`) as markdown. */
-export const glossaryHtmlToMarkdown = (html: string) =>
+export const glossaryHtmlToMarkdown = (
+  html: string,
+  glossaryPath = "/glossary/"
+) =>
   decodeEntities(
     html
       .replace(/''/g, "'")
@@ -293,7 +298,7 @@ export const glossaryHtmlToMarkdown = (html: string) =>
           const href = double ?? single
           if (!href) return text
           // The markdown copy has no term anchors, so in-page links go to the HTML page
-          return `[${text}](${href.startsWith("#") ? `/glossary/${href}` : href})`
+          return `[${text}](${href.startsWith("#") ? glossaryPath + href : href})`
         }
       )
       .replace(/<\/?(strong|b)>/g, "**")
@@ -345,14 +350,16 @@ export const glossaryToMarkdown = ({
   footer: Record<string, string>
 }) => {
   const yaml = (value: string) => JSON.stringify(value)
+  const glossaryPath =
+    locale === DEFAULT_LOCALE ? "/glossary/" : `/${locale}/glossary/`
   const body = groups.map(
     ({ label, entries }) =>
       // A bare "#" would read as a closing sequence and empty the heading
       `## ${label === "#" ? "\\#" : label}\n\n` +
       entries
         .map(
-          ({ term, definition }) =>
-            `**${plainTerm(term)}**\n\n${glossaryHtmlToMarkdown(definition)}`
+          ({ id, term, definition }) =>
+            `**[${plainTerm(term)}](${glossaryPath}#${id})**\n\n${glossaryHtmlToMarkdown(definition, glossaryPath)}`
         )
         .join("\n\n")
   )

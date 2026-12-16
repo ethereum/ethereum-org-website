@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test"
 import {
   getGlossaryEntries,
   glossaryHtmlToMarkdown,
+  glossaryToMarkdown,
   groupGlossary,
 } from "@/lib/utils/glossary"
 
@@ -83,3 +84,38 @@ test("definition HTML becomes markdown", () => {
     "[ERC-20](/glossary/#erc-20)"
   )
 })
+
+for (const [locale, base] of [
+  ["en", "/glossary/"],
+  ["es", "/es/glossary/"],
+]) {
+  test(`markdown links to stable HTML term IDs in ${locale}`, () => {
+    const term = locale === "es" ? "Frase de recuperación" : "Recovery phrase"
+    const markdown = glossaryToMarkdown({
+      locale,
+      title: "Glossary",
+      description: "Terms",
+      groups: [
+        {
+          id: "section-f",
+          label: "F",
+          entries: [
+            {
+              id: "recovery-phrase",
+              term,
+              definition:
+                '<a href="#wallet">Wallet</a> <a href="/security/">Security</a>',
+            },
+          ],
+        },
+      ],
+      footer: JSON.parse(
+        fs.readFileSync("src/intl/en/page-glossary.json", "utf8")
+      ),
+    })
+    expect(markdown).toContain(`[${term}](${base}#recovery-phrase)`)
+    expect(markdown).toContain(
+      `[Wallet](${base}#wallet) [Security](/security/)`
+    )
+  })
+}
