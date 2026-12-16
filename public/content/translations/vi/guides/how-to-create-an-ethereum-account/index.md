@@ -20,7 +20,7 @@ Ví là một ứng dụng giúp bạn quản lý tài khoản Ethereum của m�
 
 Nếu bạn là người mới, bạn có thể chọn bộ lọc "Mới làm quen với tiền mã hóa" trên trang "tìm ví" để xác định các ví bao gồm tất cả các tính năng cần thiết phù hợp cho người mới bắt đầu.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Lựa chọn bộ lọc trên trang 'tìm ví'](./wallet-box.png)
 
 Ngoài ra còn có các bộ lọc hồ sơ khác để đáp ứng nhu cầu của bạn. Đây là những ví dụ về các ví thường được sử dụng - bạn nên tự nghiên cứu trước khi tin tưởng bất kỳ phần mềm nào.
 

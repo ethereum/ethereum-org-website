@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/a-developers-guide-to-ethereum-part-one/index.md",
   "generatedAt": "2026-11-27T10:37:23.357Z",
-  "rootHash": "f8f3ab547ffd",
+  "rootHash": "063e2761fa35",
   "tree": {
-    "contentHash": "3f8ba5e4234a",
-    "anchorHash": "9b774b022af6",
+    "contentHash": "58c32f9e2f65",
+    "anchorHash": "0c4f77b5de70",
     "children": {
       "frontmatter:title": {
         "contentHash": "e88d238bd61e",
@@ -46,8 +46,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "d0d453c8e7fe"
+        "contentHash": "d0d453c8e7fe",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

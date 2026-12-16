@@ -32,6 +32,8 @@ The Graph를 사용하면 개발자는 다음과 같은 이점을 얻을 수 있
 - GraphQL 쿼리: 인덱싱된 데이터를 쿼리하기 위한 강력한 GraphQL 인터페이스를 제공하여 데이터 검색을 매우 간단하게 만듭니다.
 - 사용자 정의: 블록체인 데이터를 변환하고 저장하기 위한 자체 로직을 정의하고, The Graph 네트워크에서 다른 개발자가 게시한 서브그래프를 재사용할 수 있습니다.
 
+The Graph는 또한 [Firehose](https://firehose.streamingfast.io/)에서 전체 블록을 스트리밍하고 병렬 Rust 모듈로 인덱싱하는 [Substreams](https://docs.substreams.dev/)를 지원합니다. 호스팅된 엔드포인트는 [StreamingFast](https://streamingfast.io/) 및 [Pinax](https://pinax.network/)에서 사용할 수 있습니다.
+
 이 [빠른 시작](https://thegraph.com/docs/en/quick-start/) 가이드를 따라 5분 안에 서브그래프를 생성, 배포 및 쿼리해 보세요.
 
 ## 클라이언트 다양성 {#client-diversity}

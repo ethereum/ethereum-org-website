@@ -20,7 +20,7 @@ Cüzdan, Ethereum hesabınızı yönetmenize yardımcı olan bir uygulamadır. A
 
 Eğer yeniyseniz, yeni başlayanlar için uygun tüm gerekli özellikleri içermesi gereken cüzdanları belirlemek için "cüzdan bul" sayfasındaki "Kriptoda yeni" filtresini seçebilirsiniz.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+!['Cüzdan bul' sayfasındaki filtre seçimi](./wallet-box.png)
 
 İhtiyaçlarınızı karşılayacak başka profil filtreleri de bulunmaktadır. Bunlar yaygın olarak kullanılan cüzdan örnekleridir; herhangi bir yazılıma güvenmeden önce kendi araştırmanızı yapmalısınız.
 

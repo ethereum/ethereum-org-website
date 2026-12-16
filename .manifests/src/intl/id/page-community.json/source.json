@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-community.json",
-  "generatedAt": "2026-11-27T09:53:47.530Z",
-  "rootHash": "7591b15f3ec5",
+  "generatedAt": "2026-12-01T04:22:42.482Z",
+  "rootHash": "a77f487561eb",
   "tree": {
-    "contentHash": "b49d3462426d",
-    "anchorHash": "47b7a0f71e0f",
+    "contentHash": "66198376acb6",
+    "anchorHash": "fa51bf90379d",
     "children": {
       "page-community-card-1-title": {
         "contentHash": "db4c80f82c55",
@@ -69,10 +69,6 @@
       },
       "page-community-hero-subtitle": {
         "contentHash": "3d493fbd0364",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-community-hero-title": {
-        "contentHash": "2b44a1bd7856",
         "anchorHash": "e3b0c44298fc"
       },
       "page-community-meta-title": {
@@ -302,7 +298,6 @@
       "page-community-get-eth-title",
       "page-community-hero-header",
       "page-community-hero-subtitle",
-      "page-community-hero-title",
       "page-community-meta-title",
       "page-community-meta-description",
       "page-community-open-source",
@@ -349,5 +344,5 @@
       "page-community-contribute-count"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

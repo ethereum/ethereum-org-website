@@ -1,0 +1,227 @@
+{
+  "version": 2,
+  "locale": "de",
+  "translatedAt": "2026-12-10T14:09:56.248Z",
+  "englishManifestHash": "63924ed4a5a4",
+  "placeholderOrder": [
+    "LINK-eac4c2",
+    "COMPONENT-6ded2d",
+    "LINK-bb0dfc",
+    "LINK-74b3ba",
+    "LINK-d7edfc",
+    "LINK-64fb7e",
+    "LINK-417687",
+    "LINK-161367",
+    "LINK-40cbf2",
+    "LINK-70f9a1",
+    "LINK-402472",
+    "LINK-b7c290",
+    "LINK-52a2f2",
+    "LINK-211d2b",
+    "COMPONENT-d7d338",
+    "COMPONENT-9f65ce",
+    "COMPONENT-ad1e25",
+    "LINK-749b8d",
+    "LINK-3e8050",
+    "LINK-c14ca0",
+    "LINK-786ba4",
+    "LINK-c57a3d",
+    "LINK-a4cf91",
+    "LINK-15563e",
+    "LINK-41cbeb",
+    "LINK-657650",
+    "LINK-151819",
+    "LINK-bd6f40",
+    "LINK-b9ceac"
+  ],
+  "placeholderMap": {
+    "COMPONENT-6ded2d": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/ai-resilience",
+        "eventName": "clicked is ethereum at risk from AI today?"
+      }
+    },
+    "COMPONENT-d7d338": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/ai-resilience",
+        "eventName": "clicked can AI break ethereum's cryptography?"
+      }
+    },
+    "COMPONENT-9f65ce": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/ai-resilience",
+        "eventName": "clicked why are AI and quantum treated as one problem?"
+      }
+    },
+    "COMPONENT-ad1e25": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/ai-resilience",
+        "eventName": "clicked does post-AI mean safe from any future AI?"
+      }
+    },
+    "LINK-eac4c2": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/quantum-resistance/"
+      }
+    },
+    "LINK-bb0dfc": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#cryptography"
+      }
+    },
+    "LINK-74b3ba": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#smart-contract"
+      }
+    },
+    "LINK-d7edfc": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#rollups"
+      }
+    },
+    "LINK-64fb7e": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/quantum-resistance/#the-plan"
+      }
+    },
+    "LINK-417687": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/hegota/"
+      }
+    },
+    "LINK-161367": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/#simpler-and-more-efficient-protocol"
+      }
+    },
+    "LINK-40cbf2": {
+      "type": "link",
+      "values": {
+        "url": "/developers/docs/nodes-and-clients/client-diversity/"
+      }
+    },
+    "LINK-70f9a1": {
+      "type": "link",
+      "values": {
+        "url": "/bug-bounty/"
+      }
+    },
+    "LINK-402472": {
+      "type": "link",
+      "values": {
+        "url": "/security/scams/"
+      }
+    },
+    "LINK-b7c290": {
+      "type": "link",
+      "values": {
+        "url": "/security/ethereum/#manage-approvals-permits-and-delegations"
+      }
+    },
+    "LINK-52a2f2": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/quantum-resistance/#timeline"
+      }
+    },
+    "LINK-211d2b": {
+      "type": "link",
+      "values": {
+        "url": "https://x.com/ethereumfndn/status/2128199550837948711"
+      }
+    },
+    "LINK-749b8d": {
+      "type": "link",
+      "values": {
+        "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
+      }
+    },
+    "LINK-3e8050": {
+      "type": "link",
+      "values": {
+        "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+      }
+    },
+    "LINK-c14ca0": {
+      "type": "link",
+      "values": {
+        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+      }
+    },
+    "LINK-786ba4": {
+      "type": "link",
+      "values": {
+        "url": "https://blog.ethereum.org/2026/11/24/pqai-1"
+      }
+    },
+    "LINK-c57a3d": {
+      "type": "link",
+      "values": {
+        "url": "https://github.com/ethereum/EthLib"
+      }
+    },
+    "LINK-a4cf91": {
+      "type": "link",
+      "values": {
+        "url": "https://verified-zkevm.org/"
+      }
+    },
+    "LINK-15563e": {
+      "type": "link",
+      "values": {
+        "url": "https://blog.ethereum.org/2026/12/08/pqai-2"
+      }
+    },
+    "LINK-41cbeb": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/roadmap/"
+      }
+    },
+    "LINK-657650": {
+      "type": "link",
+      "values": {
+        "url": "https://hackmd.io/@mikeneuder/thoughts-on-pqai27"
+      }
+    },
+    "LINK-151819": {
+      "type": "link",
+      "values": {
+        "url": "https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351"
+      }
+    },
+    "LINK-bd6f40": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/quantum-resistance/"
+      }
+    },
+    "LINK-b9ceac": {
+      "type": "link",
+      "values": {
+        "url": "/security/"
+      }
+    }
+  },
+  "sections": {
+    "_all": {
+      "translatedAt": "2026-12-10T14:09:56.248Z",
+      "status": "success"
+    }
+  }
+}

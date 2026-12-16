@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![கணினித் திரையில் எத்திரியம் லோகோ](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![எத்திரியம் ரோபோ படம்](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![நடக்கும் படம்](./walking.png)
 
 </div>
 

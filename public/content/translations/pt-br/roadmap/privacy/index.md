@@ -55,9 +55,9 @@ As transações de quadro permitem que as contas escolham seu próprio método d
 
 </ExpandableCard>
 
-A [**EIP-7805 (Listas de Inclusão Aplicadas por Escolha de Bifurcação, ou FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) fornece o mecanismo de aplicação para escritas privadas. Os proponentes de blocos são exigidos pelas regras de consenso a incluir transações em seus blocos a partir de listas de inclusão locais agregadas, que coletam transações de várias fontes. Se um construtor de blocos tentar censurar uma transação que apareceu nas listas de inclusão, os nós atestadores rejeitam totalmente o bloco proposto. A FOCIL está programada para a [atualização Hegotá](https://forkcast.org/upgrade/hegota/) como um de seus principais recursos.
+A [**EIP-7805 (Listas de Inclusão Aplicadas por Escolha de Bifurcação, ou FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) fornece o mecanismo de aplicação para escritas privadas. Os proponentes de blocos são exigidos pelas regras de consenso a incluir transações em seus blocos a partir de listas de inclusão locais agregadas, que coletam transações de várias fontes. Se um construtor de blocos tentar censurar uma transação que apareceu nas listas de inclusão, os nós atestadores rejeitam totalmente o bloco proposto. A FOCIL foi proposta para a [atualização Hegotá](https://forkcast.org/upgrade/hegota/), mas os desenvolvedores principais [a recusaram para a Hegotá em dezembro de 2026](https://forkcast.org/calls/acdc/193/).
 
-As transações de quadro dão aos usuários a flexibilidade de construir transações que preservam a privacidade com esquemas de assinatura personalizados, enquanto a FOCIL garante que essas transações não possam ser censuradas seletivamente depois de entrarem na mempool. Juntas, elas abordam dois pontos de falha diferentes: uma possibilita o formato de transações privadas, a outra garante sua inclusão. Nenhum ator central pode bloquear uma transferência privada válida.
+As transações de quadro dão aos usuários a flexibilidade de construir transações que preservam a privacidade com esquemas de assinatura personalizados, enquanto a FOCIL garantiria que essas transações não pudessem ser censuradas seletivamente depois de entrarem na mempool. Juntas, elas abordariam dois pontos de falha diferentes: uma permite o formato de transações privadas, a outra garante sua inclusão. Nenhum ator central pode bloquear uma transferência privada válida.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Historicamente, as soluções de privacidade no nível do aplicativo fragmentara
 
 Outras abordagens de pesquisa que estão sendo avançadas para a privacidade de transações incluem provas que permitem aos usuários demonstrar que os valores das transações são válidos sem revelar os valores reais (como bulletproofs e provas de intervalo). A pesquisa sobre **transações confidenciais** visa ocultar os valores e, ao mesmo tempo, permitir que a rede verifique se nenhum valor foi criado ou destruído.
 
-Essas soluções da camada de pagamento baseiam-se na infraestrutura descrita anteriormente nesta seção. A PIR protege a fase de preparação, as transações de quadro e a FOCIL garantem que os pagamentos privados cheguem à mempool sem censura, e as zkVMs possibilitam a criptografia complexa necessária para ocultar valores, mantendo as garantias de segurança da rede.
+Essas soluções da camada de pagamento baseiam-se na infraestrutura descrita anteriormente nesta seção. A PIR protege a fase de preparação, as transações de quadro e as listas de inclusão, como a FOCIL, ajudariam os pagamentos privados a chegar à mempool sem censura, e as zkVMs possibilitam a criptografia complexa necessária para ocultar valores, mantendo as garantias de segurança da rede.
 
 ## Provas privadas e proteção de identidade {#private-proving}
 
@@ -113,7 +113,7 @@ A direção do desenvolvimento da privacidade no Ethereum é moldada pelo alinha
 
 A pesquisa e o desenvolvimento em privacidade no Ethereum abrangem dezenas de equipes em todo o ecossistema. O trabalho está avançando em atualizações de protocolo, soluções de camada de acesso, infraestrutura de identidade e ferramentas cientes de conformidade.
 
-**Atualizações de protocolo**: A EIP-8141 (Transações de Quadro) e a EIP-7805 (FOCIL) estão programadas para a [atualização Hegotá](https://forkcast.org/upgrade/hegota/), a próxima atualização da rede após a [Glamsterdam](/roadmap/glamsterdam/). A EIP-8250 (Nonces Chaveados) está em desenvolvimento ativo, e a EIP-8182 (Pools Blindados no Nível do Protocolo) é uma proposta aberta. Em paralelo, a pesquisa está amadurecendo em torno de coprocessadores FHE para possibilitar contratos inteligentes criptografados multipartidários.
+**Atualizações de protocolo**: A EIP-8141 (Transações de Quadro) está programada para a [atualização Hegotá](https://forkcast.org/upgrade/hegota/), a próxima atualização da rede após a [Glamsterdam](/roadmap/glamsterdam/). A EIP-7805 (FOCIL) foi recusada para a Hegotá em dezembro de 2026. A EIP-8250 (Nonces Chaveados) está em desenvolvimento ativo, e a EIP-8182 (Pools Blindados no Nível do Protocolo) é uma proposta aberta. Em paralelo, a pesquisa está amadurecendo em torno de coprocessadores FHE para possibilitar contratos inteligentes criptografados multipartidários.
 
 **Camada de acesso**: A pesquisa de PIR está progredindo com implementações ativas como o [Raven](https://github.com/hisoka-io/raven) sendo testadas por equipes de infraestrutura. O SDK da carteira Kohaku está em desenvolvimento como uma referência de código aberto para carteiras que preservam a privacidade.
 

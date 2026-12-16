@@ -20,7 +20,7 @@ Invece, la ReFi mira a risolvere problemi ambientali, comunitari o sociali crean
 
 Uno dei fondamenti della ReFi è il concetto di economia rigenerativa, di cui John Fullerton del Capital Institute è stato pioniere. Ha proposto [otto principi interconnessi](https://capitalinstitute.org/8-principles-regenerative-economy/) che sono alla base della salute sistemica:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Otto principi interconnessi](refi-regenerative-economy-diagram.png)
 
 I progetti ReFi realizzano questi principi utilizzando [smart contract](/glossary/#smart-contract) e applicazioni di [finanza decentralizzata (DeFi)](/glossary/#defi) per incentivare comportamenti rigenerativi, ad es. il ripristino di ecosistemi degradati, e facilitare la collaborazione su larga scala su questioni globali come il cambiamento climatico e la perdita di biodiversità.
 

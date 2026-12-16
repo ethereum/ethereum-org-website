@@ -35,7 +35,7 @@ Uživatelé se rozhodují o svých dalších krocích na základě výsledku sv�
 **Příklad:**
 Zobrazení každého kroku zapojeného do transakce pomáhá uživatelům zjistit, kde se v procesu nacházejí. Vhodné ikony informují uživatele o stavu jejich akcí.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Informování uživatele o každém kroku při směně tokenů](./Image1.png)
 
 ### 2. Bezpečnost a důvěra jsou nedílnou součástí {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Lidem velmi záleží na jejich datech. Bezpečnost je pro uživatele často hla
 **Příklad:** 
 Zahrňte své audity do zápatí ve výrazné velikosti.
 
-![Audits referenced in the website footer](./Image2.png)
+![Audity uvedené v zápatí webu](./Image2.png)
 
 ### 3. Nejdůležitější informace jsou zřejmé {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Příliš mnoho informací je zahlcující a uživatelé se při rozhodování o
 
 **Příklad:** Velké tokeny v plných barvách se při skenování očima snadno hledají. APR je velké a zvýrazněné doplňkovou barvou.
 
-![The token and APR are easy to find](./Image3.png)
+![Token a APR lze snadno najít](./Image3.png)
 
 ### 4. Jasná terminologie {#clear-terminology}
 
@@ -85,7 +85,7 @@ Snažte se používat jednoduché termíny, kterým porozumí co nejširší sku
 **Příklad:**
 „Vaše odměny“ je široce srozumitelný, neutrální termín; nejedná se o nové slovo vymyšlené pro tento projekt. Odměny jsou denominovány v USD, aby odpovídaly mentálním modelům reálného světa, i když samotné odměny jsou v jiném tokenu.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Odměny v tokenech, zobrazené v amerických dolarech](./Image4.png)
 
 ### 5. Akce jsou co nejkratší {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ To lze provést na úrovni chytrého kontraktu i v uživatelském rozhraní. Už
 
 **Příklad:** Kombinace „přidat likviditu“ a „stake“ je jednoduchým příkladem urychlovače, který uživateli šetří čas i gas.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Modální okno zobrazující přepínač pro kombinaci akcí vkladu a stake](./Image5.png)
 
 ### 6. Síťová připojení jsou viditelná a flexibilní {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ To je obzvláště důležité u multichainových aplikací. Hlavní funkce apli
 
 **Příklad:** Zobrazte uživateli, k jaké síti je připojen, a umožněte mu ji změnit v horní liště aplikace (appbar).
 
-![Dropdown button showing the connected network](./Image6.png)
+![Rozbalovací tlačítko zobrazující připojenou síť](./Image6.png)
 
 ### 7. Ovládání z aplikace, nikoli z peněženky {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Ve Web3 existují akce, které provádíte v uživatelském rozhraní, a akce, k
 
 **Příklad:** Decentní kontejner ukazuje uživateli, jaké relevantní tokeny má ve své peněžence, a hlavní výzva k akci (CTA) poskytuje zkratku pro změnu sítě.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![Hlavní CTA vyzývá uživatele ke změně sítě](./Image7.png)

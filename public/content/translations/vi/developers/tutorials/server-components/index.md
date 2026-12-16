@@ -17,11 +17,11 @@ published: 2024-07-15
 
 Trong hầu hết các trường hợp, một ứng dụng phi tập trung (dapp) sử dụng một máy chủ để phân phối phần mềm, nhưng tất cả các tương tác thực tế đều diễn ra giữa máy khách (thường là trình duyệt web) và chuỗi khối.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Tương tác thông thường giữa máy chủ web, máy khách và chuỗi khối](./fig-1.svg)
 
 Tuy nhiên, có một số trường hợp mà một ứng dụng sẽ được hưởng lợi từ việc có một thành phần máy chủ chạy độc lập. Một máy chủ như vậy sẽ có thể phản hồi các sự kiện và các yêu cầu đến từ các nguồn khác, chẳng hạn như một API, bằng cách phát hành các giao dịch.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Tương tác khi có thêm một máy chủ](./fig-2.svg)
 
 Có một số tác vụ khả thi mà một máy chủ như vậy có thể thực hiện.
 

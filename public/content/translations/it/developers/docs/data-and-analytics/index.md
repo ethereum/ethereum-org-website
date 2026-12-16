@@ -32,6 +32,8 @@ Con The Graph, gli sviluppatori possono beneficiare di:
 - Query GraphQL: fornisce una potente interfaccia GraphQL per interrogare i dati indicizzati, rendendo il recupero dei dati estremamente semplice
 - Personalizzazione: definisci la tua logica per trasformare e archiviare i dati della blockchain e riutilizza i sottografi pubblicati da altri sviluppatori su The Graph Network
 
+The Graph supporta anche [Substreams](https://docs.substreams.dev/), che trasmette blocchi completi da [Firehose](https://firehose.streamingfast.io/) e li indicizza con moduli Rust paralleli. Gli endpoint ospitati sono disponibili da [StreamingFast](https://streamingfast.io/) e [Pinax](https://pinax.network/).
+
 Segui questa [guida rapida](https://thegraph.com/docs/en/quick-start/) per creare, distribuire e interrogare un sottografo in 5 minuti.
 
 ## Diversità dei client {#client-diversity}

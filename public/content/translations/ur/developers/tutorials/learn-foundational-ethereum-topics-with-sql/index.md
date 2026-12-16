@@ -65,13 +65,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscan ٹرانزیکشن ایکسپلورر ویو کا اسکرین شاٹ](./etherscan_view.png)
 
 [Blockscout پر EF کا کنٹریکٹ صفحہ۔](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Dune کوئری ڈیش بورڈ کا اسکرین شاٹ](./dune_view.png)
 
 آپ ڈیش بورڈ [یہاں](https://dune.com/paulapivat/Learn-Ethereum) تلاش کر سکتے ہیں۔ کوئری دیکھنے کے لیے ٹیبل پر کلک کریں (اوپر بھی دیکھیں)۔
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Dune پر <span dir="ltr">SQL</span> آؤٹ پٹ یہ ہے:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![ایتھیریم ٹرانزیکشنز کی فہرست کا اسکرین شاٹ](./list_of_txn.png)
 
 چین میں شامل ہونے والا یہ واحد بلاک ایتھیریم ورچوئل مشین ([<span dir="ltr">EVM</span>](/developers/docs/evm/)) کی حالت کو تبدیل کر دیتا ہے۔ بعض اوقات درجنوں، سینکڑوں ٹرانزیکشنز کی ایک ساتھ تصدیق کی جاتی ہے۔ اس مخصوص معاملے میں، <span dir="ltr">222</span> ٹرانزیکشنز شامل تھیں۔
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 بلاک <span dir="ltr">12396854</span> کے لیے، کل <span dir="ltr">222</span> ٹرانزیکشنز میں سے، <span dir="ltr">204</span> کی کامیابی سے تصدیق کی گئی:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![ایک کامیاب ایتھیریم ٹرانزیکشن کا اسکرین شاٹ](./successful_txn.png)
 
 ٹرانزیکشن کی درخواستیں فی سیکنڈ درجنوں بار ہوتی ہیں، لیکن بلاکس صرف وقفے وقفے سے شامل کیے جاتے ہیں ([ذریعہ](/developers/docs/blocks/))۔ ثبوتِ کار (PoW) کے تحت، ایک بلاک اوسطاً ہر <span dir="ltr">13</span> سے <span dir="ltr">15</span> سیکنڈ میں مائن کیا جاتا تھا، جس میں بہت زیادہ تغیر ہوتا تھا۔ ستمبر <span dir="ltr">2022</span> میں [دی مرج](/roadmap/merge/) کے بعد سے، حصہ داری کا ثبوت (PoS) وقت کو <span dir="ltr">12</span> سیکنڈ کے سلاٹس میں تقسیم کرتا ہے، اور ہر سلاٹ میں زیادہ سے زیادہ ایک بلاک ہو سکتا ہے۔
 
@@ -172,11 +172,11 @@ WHERE block_number = 12396854 AND success = true
 
 روزانہ تیار ہونے والے ایتھیریم بلاکس کا چارٹ (<span dir="ltr">2016 - 2021</span>) یہ ہے:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![روزانہ ایتھیریم بلاک کی تیاری دکھانے والا چارٹ](./daily_blocks.png)
 
 اس وقت کے دوران روزانہ تیار ہونے والے بلاکس کی اوسط تعداد تقریباً <span dir="ltr">5,874</span> ہے:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![روزانہ ایتھیریم بلاک کی تیاری دکھانے والا چارٹ](./avg_daily_blocks.png)
 
 کوئریز یہ ہیں:
 
@@ -220,7 +220,7 @@ GROUP BY 1
 
 بلاک گیس کی حد کو تصور کرنے کا ایک طریقہ یہ ہے کہ اسے دستیاب بلاک اسپیس کی **سپلائی** کے طور پر سوچا جائے جس میں ٹرانزیکشنز کو بیچ کیا جا سکے۔ بلاک گیس کی حد کی کوئری کی جا سکتی ہے اور اسے <span dir="ltr">2016</span> سے آج تک دیکھا جا سکتا ہے:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![وقت کے ساتھ اوسط ایتھیریم گیس کی حد دکھانے والا چارٹ](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 پھر ایتھیریم چین پر کی جانے والی کمپیوٹنگ (یعنی ٹرانزیکشن بھیجنا، سمارٹ کنٹریکٹ کو کال کرنا، غیر متبادل ٹوکن (NFT) کی ڈھلائی کرنا) کی ادائیگی کے لیے روزانہ استعمال ہونے والی اصل گیس ہے۔ یہ دستیاب ایتھیریم بلاک اسپیس کی **ڈیمانڈ** ہے:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![روزانہ استعمال ہونے والی ایتھیریم گیس دکھانے والا چارٹ](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ ORDER BY 1
 
 آخر میں، ہم ایتھیریم چین کے لیے اوسط یومیہ گیس کی قیمتوں کی کوئری کرنا چاہ سکتے ہیں، تاہم، ایسا کرنے کے نتیجے میں کوئری کا وقت خاص طور پر طویل ہو جائے گا، اس لیے ہم اپنی کوئری کو ایتھیریم فاؤنڈیشن کی جانب سے فی ٹرانزیکشن ادا کی جانے والی گیس کی اوسط مقدار تک فلٹر کریں گے۔
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![ایتھیریم فاؤنڈیشن کا روزانہ گیس کا استعمال دکھانے والا چارٹ](./ef_daily_gas.png)
 
 ہم سالوں کے دوران ایتھیریم فاؤنڈیشن کے پتے پر کی گئی تمام ٹرانزیکشنز کے لیے ادا کی گئی گیس کی قیمتیں دیکھ سکتے ہیں۔ کوئری یہ ہے:
 

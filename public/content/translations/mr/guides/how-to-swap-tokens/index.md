@@ -27,19 +27,19 @@ lang: mr
 ## 2. तुम्हाला ज्या टोकन्सची अदलाबदल करायची आहे त्यांची जोडी निवडा {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 उदाहरणार्थ, ETH आणि DAI. दोनपैकी एका टोकनमध्ये तुमच्याकडे निधी असल्याची खात्री करा.
-![Common interface for swapping](./swap1.png)
+![अदलाबदलीसाठी सामान्य इंटरफेस](./swap1.png)
 
 ## 3. तुम्हाला ट्रेड करायच्या असलेल्या टोकन्सची रक्कम प्रविष्ट करा आणि अदलाबदल वर क्लिक करा {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 तुम्हाला किती टोकन्स मिळतील याची एक्सचेंज आपोआप गणना करेल.
 
-![Common interface for swapping](./swap2.png)
+![अदलाबदलीसाठी सामान्य इंटरफेस](./swap2.png)
 
 ## 4. व्यवहाराची पुष्टी करा {#4-confirm-the-transaction}
 
 व्यवहाराच्या तपशीलांचे पुनरावलोकन करा. अनपेक्षित धक्के टाळण्यासाठी विनिमय दर आणि इतर कोणत्याही शुल्काची तपासणी करा.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![व्यवहाराचे पुनरावलोकन करण्यासाठी सामान्य इंटरफेस](./swap3.png)
 
 ## 5. व्यवहार पूर्ण होण्याची प्रतीक्षा करा {#5-wait-for-the-transaction-to-be-processed}
 

@@ -20,7 +20,7 @@ Místo toho se ReFi zaměřuje na řešení environmentálních, komunitních ne
 
 Jedním ze základů ReFi je koncept regenerativní ekonomie, jehož průkopníkem je John Fullerton z Capital Institute. Navrhl [osm vzájemně propojených principů](https://capitalinstitute.org/8-principles-regenerative-economy/), které jsou základem systémového zdraví:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Osm vzájemně propojených principů](refi-regenerative-economy-diagram.png)
 
 Projekty ReFi realizují tyto principy pomocí [chytrých kontraktů](/glossary/#smart-contract) a aplikací [decentralizovaných financí (DeFi)](/glossary/#defi) k motivaci regenerativního chování, např. obnovy degradovaných ekosystémů, a k usnadnění rozsáhlé spolupráce na globálních problémech, jako je změna klimatu a ztráta biologické rozmanitosti.
 

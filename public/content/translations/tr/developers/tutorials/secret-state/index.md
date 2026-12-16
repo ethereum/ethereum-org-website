@@ -96,7 +96,7 @@ Mayın Tarlası örneğini çalıştırmak için:
 
    Bu adım başarılı olursa, solda farklı süreçlerin ve sağda o anda seçili olan sürecin konsol çıktısının bulunduğu `mprocs` ekranını göreceksiniz.
 
-   ![The mprocs screen](./mprocs.png)
+   ![mprocs ekranı](./mprocs.png)
 
    `mprocs` ile ilgili bir sorun varsa, dört süreci her biri kendi komut satırı penceresinde olacak şekilde manuel olarak çalıştırabilirsiniz:
 

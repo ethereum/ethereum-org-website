@@ -45,7 +45,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>참고: 이더리움은 고정된 크기의 값("해시")을 생성하기 위해 <a href="https://wikipedia.org/wiki/Hash_function">해시 함수</a>를 정기적으로 사용합니다. 해시는 이더리움에서 중요한 역할을 하지만, 지금은 고유 ID라고 생각하셔도 무방합니다.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![각 블록 내부의 데이터를 포함한 블록체인을 묘사하는 다이어그램](./blockchain-diagram.png)
 
 _블록체인은 본질적으로 연결 리스트입니다. 각 블록에는 이전 블록에 대한 참조가 있습니다._
 
@@ -63,7 +63,7 @@ _블록체인은 본질적으로 연결 리스트입니다. 각 블록에는 이
 
 [이더리움 클라이언트](/developers/docs/nodes-and-clients/)는 [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP 또는 Websockets를 통해 접근할 수 있도록 구성할 수 있으므로, Web3.py도 이 구성을 반영해야 합니다. Web3.py는 이러한 연결 옵션을 <strong>공급자(provider)</strong>라고 부릅니다. Web3.py 인스턴스를 노드와 연결하려면 세 가지 공급자 중 하나를 선택해야 합니다.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Web3.py가 IPC를 사용하여 애플리케이션을 이더리움 노드에 연결하는 방법을 보여주는 다이어그램](./web3py-and-nodes.png)
 
 _이더리움 노드와 Web3.py가 동일한 프로토콜(예: 이 다이어그램의 IPC)을 통해 통신하도록 구성합니다._
 
@@ -166,7 +166,7 @@ Web3 모듈의 다른 유틸리티 메서드로는 데이터 형식 변환기(�
 
 이것이 "실제" 방법 중 하나이긴 하지만, 동기화 프로세스에는 몇 시간이 걸리며 개발 환경만 필요한 경우에는 불필요합니다. Web3.py는 이러한 목적을 위해 네 번째 공급자인 <strong>EthereumTesterProvider</strong>를 제공합니다. 이 테스터 공급자는 완화된 권한과 테스트용 가짜 통화가 있는 시뮬레이션된 이더리움 노드에 연결됩니다.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![EthereumTesterProvider가 Web3.py 애플리케이션을 시뮬레이션된 이더리움 노드에 연결하는 것을 보여주는 다이어그램](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider는 시뮬레이션된 노드에 연결되며 빠른 개발 환경을 구축하는 데 유용합니다._
 

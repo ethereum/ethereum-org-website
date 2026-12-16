@@ -13,11 +13,11 @@ published: 2024-07-15
 
 Çoğu durumda, merkeziyetsiz bir uygulama (dapp) yazılımı dağıtmak için bir sunucu kullanır, ancak asıl etkileşimin tamamı istemci (genellikle web tarayıcısı) ile Blokzincir arasında gerçekleşir.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Web sunucusu, istemci ve Blokzincir arasındaki normal etkileşim](./fig-1.svg)
 
 Ancak, bir uygulamanın bağımsız olarak çalışan bir sunucu bileşenine sahip olmaktan fayda sağlayacağı bazı durumlar vardır. Böyle bir sunucu, olaylara ve bir API gibi diğer kaynaklardan gelen isteklere işlemler göndererek yanıt verebilir.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Bir sunucunun eklenmesiyle etkileşim](./fig-2.svg)
 
 Böyle bir sunucunun yerine getirebileceği birkaç olası görev vardır.
 

@@ -18,7 +18,7 @@ Nota che, sebbene utilizzeremo il [contratto del token ERC-20 di OpenZeppelin](h
 Se vuoi vedere il codice sorgente completo:
 
 1. Apri l'[IDE Remix](https://remix.ethereum.org/).
-2. Fai clic sull'icona per clonare da GitHub (![clone github icon](icon-clone.png)).
+2. Fai clic sull'icona per clonare da GitHub (![icona per clonare da GitHub](icon-clone.png)).
 3. Clona il repository GitHub `https://github.com/qbzzt/20220815-erc20-safety-rails`.
 4. Apri **contracts > erc20-safety-rails.sol**.
 

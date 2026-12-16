@@ -65,13 +65,13 @@ Przyniesie to te same informacje, co na stronie transakcji Etherscan. Dla porów
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Zrzut ekranu widoku eksploratora transakcji Etherscan](./etherscan_view.png)
 
 [Strona kontraktu EF na Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Zrzut ekranu pulpitu zapytań Dune](./dune_view.png)
 
 Pulpit nawigacyjny można znaleźć [tutaj](https://dune.com/paulapivat/Learn-Ethereum). Kliknij tabelę, aby zobaczyć zapytanie (zobacz również powyżej).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Oto wynik SQL w Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Zrzut ekranu listy transakcji Ethereum](./list_of_txn.png)
 
 Ten pojedynczy blok dodany do łańcucha zmienia stan Maszyny Wirtualnej Ethereum ([EVM](/developers/docs/evm/)). Dziesiątki, a czasem setki transakcji są weryfikowane jednocześnie. W tym konkretnym przypadku uwzględniono 222 transakcje.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 Dla bloku 12396854, z 222 wszystkich transakcji, 204 zostały pomyślnie zweryfikowane:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Zrzut ekranu udanej transakcji Ethereum](./successful_txn.png)
 
 Żądania transakcji występują dziesiątki razy na sekundę, ale bloki są dodawane tylko okresowo ([źródło](/developers/docs/blocks/)). W ramach dowodu pracy (PoW) blok był kopany średnio co 13 do 15 sekund, z dużą zmiennością. Od czasu [The Merge](/roadmap/merge/) we wrześniu 2022 r., dowód stawki (PoS) dzieli czas na 12-sekundowe sloty, a każdy slot może mieć co najwyżej jeden blok.
 
@@ -172,11 +172,11 @@ Więc dzisiaj może być co najwyżej 86400 / 12 = 7200 bloków dziennie. W prak
 
 Wykres bloków Ethereum produkowanych dziennie (2016 - 2021) to:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Wykres przedstawiający dzienną produkcję bloków Ethereum](./daily_blocks.png)
 
 Średnia liczba bloków produkowanych dziennie w tym okresie wynosi ~5 874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Wykres przedstawiający dzienną produkcję bloków Ethereum](./avg_daily_blocks.png)
 
 Zapytania to:
 
@@ -220,7 +220,7 @@ Bloki mają ograniczony rozmiar. Każdy blok ma limit gazu, a od czasu [EIP-1559
 
 Jednym ze sposobów na konceptualizację limitu gazu w bloku jest myślenie o nim jako o **podaży** dostępnej przestrzeni bloku, w której można grupować transakcje. Limit gazu w bloku można odpytać i zwizualizować od 2016 roku do dnia dzisiejszego:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Wykres przedstawiający średni limit gazu Ethereum w czasie](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 Następnie mamy rzeczywisty gaz zużywany codziennie do opłacania obliczeń wykonywanych w łańcuchu Ethereum (tj. wysyłanie transakcji, wywoływanie inteligentnego kontraktu, wybijanie niewymiennego tokena (NFT)). Jest to **popyt** na dostępną przestrzeń bloków Ethereum:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Wykres przedstawiający dzienne zużycie gazu Ethereum](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ Dlatego możemy rozumieć ceny gazu jako funkcję popytu na przestrzeń bloków 
 
 Na koniec możemy chcieć odpytać średnie dzienne ceny gazu dla łańcucha Ethereum, jednak zrobienie tego spowoduje wyjątkowo długi czas zapytania, więc przefiltrujemy nasze zapytanie do średniej ilości gazu płaconej za transakcję przez Fundację Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Wykres przedstawiający dzienne zużycie gazu przez Fundację Ethereum](./ef_daily_gas.png)
 
 Możemy zobaczyć ceny gazu zapłacone za wszystkie transakcje dokonane na adres Fundacji Ethereum na przestrzeni lat. Oto zapytanie:
 

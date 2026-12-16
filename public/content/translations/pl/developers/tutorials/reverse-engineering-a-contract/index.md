@@ -20,7 +20,7 @@ Aby zrozumieć ten artykuł, powinieneś już znać podstawy EVM i być przynajm
 
 Kody operacji możesz uzyskać, przechodząc do Etherscan dla danego kontraktu, klikając zakładkę **Contract**, a następnie **Switch to Opcodes View**. Otrzymasz widok, w którym w każdym wierszu znajduje się jeden kod operacji.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Widok kodów operacji z Etherscan](opcode-view.png)
 
 Aby jednak móc zrozumieć skoki, musisz wiedzieć, gdzie w kodzie znajduje się każdy kod operacji. Jednym ze sposobów, aby to zrobić, jest otwarcie Arkusza Google i wklejenie kodów operacji w kolumnie C. [Możesz pominąć poniższe kroki, tworząc kopię tego już przygotowanego arkusza kalkulacyjnego](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Wiemy jednak, że wszelka inna funkcjonalność jest dostarczana przez kontrakt 
 
 Kiedy [przyglądamy się kontraktowi](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), możemy również zobaczyć transakcję, która go utworzyła.
 
-![Click the create transaction](create-tx.png)
+![Kliknij transakcję utworzenia](create-tx.png)
 
 Jeśli klikniemy tę transakcję, a następnie zakładkę **Stan**, możemy zobaczyć początkowe wartości parametrów. W szczególności możemy zauważyć, że Storage[3] zawiera [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Ten kontrakt musi zawierać brakującą funkcjonalność. Możemy go zrozumieć, używając tych samych narzędzi, których użyliśmy do badanego przez nas kontraktu.
 
@@ -720,7 +720,7 @@ Wygląda więc na to, że kontrakt próbuje wysłać ETH do `_param2`. Jeśli mu
 
 Na końcu funkcji widzimy, że generowany jest wpis logu. [Spójrz na wygenerowane wpisy logów](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) i przefiltruj po temacie, który zaczyna się od `0xdbd5...`. Jeśli [klikniemy jedną z transakcji, która wygenerowała taki wpis](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), zobaczymy, że rzeczywiście wygląda to na odebranie środków (claim) - konto wysłało wiadomość do kontraktu, który poddajemy inżynierii wstecznej, a w zamian otrzymało ETH.
 
-![A claim transaction](claim-tx.png)
+![Transakcja roszczenia](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

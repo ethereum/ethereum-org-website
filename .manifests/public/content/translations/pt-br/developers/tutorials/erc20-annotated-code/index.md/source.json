@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/erc20-annotated-code/index.md",
   "generatedAt": "2026-11-28T07:48:21.040Z",
-  "rootHash": "88ca6c104f55",
+  "rootHash": "a3b55d50f3cd",
   "tree": {
-    "contentHash": "85254103388e",
-    "anchorHash": "abf2a55dbe9a",
+    "contentHash": "64f6421f7633",
+    "anchorHash": "ed9697ea4e00",
     "children": {
       "frontmatter:title": {
         "contentHash": "47731cce3ab8",
@@ -46,8 +46,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "59ab6ce73fde"
+        "contentHash": "59ab6ce73fde",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

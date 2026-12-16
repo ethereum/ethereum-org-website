@@ -37,7 +37,7 @@ ERC-20-এর মতো একটি স্ট্যান্ডার্ডে�
 ইন্টারফেসে একই ডেফিনিশন ব্যবহার করতে পারে এবং এটি ব্যবহার করে এমন সমস্ত টোকেন কন্ট্রাক্টের সাথে সামঞ্জস্যপূর্ণ হতে পারে, তা সে
 MetaMask-এর মতো ওয়ালেট হোক, etherscan.io-এর মতো একটি dapp হোক, বা তারল্য পুল-এর মতো একটি ভিন্ন কন্ট্রাক্ট হোক।
 
-![Illustration of the ERC-20 interface](erc20_interface.png)
+![ERC-20 ইন্টারফেসের চিত্র](erc20_interface.png)
 
 আপনি যদি একজন অভিজ্ঞ প্রোগ্রামার হন, তবে আপনি সম্ভবত [Java](https://www.w3schools.com/java/java_interface.asp)
 বা এমনকি [C হেডার ফাইলগুলোতেও](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html) একই ধরনের গঠন দেখেছেন বলে মনে করতে পারেন।

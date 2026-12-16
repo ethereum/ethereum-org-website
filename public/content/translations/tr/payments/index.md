@@ -19,7 +19,7 @@ Bu uzak bir hayal değil; bugün Ethereum'da gerçekleşiyor. Geleneksel finans 
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Bilgisayar ekranında Ethereum logosu](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Hindistan ve Ukrayna'da yaşanan trajediler için de benzer tepki süreleri oldu
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Ethereum Robot Görseli](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Ethereum ile, bunların çoğunun bilinmediği geleneksel kuruluşların aksine,
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![yürüme görseli](./walking.png)
 
 </div>
 

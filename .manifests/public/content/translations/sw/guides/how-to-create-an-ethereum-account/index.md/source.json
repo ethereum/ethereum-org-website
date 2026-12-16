@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/guides/how-to-create-an-ethereum-account/index.md",
   "generatedAt": "2026-11-27T10:00:16.689Z",
-  "rootHash": "463063d9a321",
+  "rootHash": "ca95920f9ae6",
   "tree": {
-    "contentHash": "7f36165cabb3",
-    "anchorHash": "9b67befd47f3",
+    "contentHash": "3b5e262ddefa",
+    "anchorHash": "ed95adc9b103",
     "children": {
       "frontmatter:title": {
         "contentHash": "98647d7f95d2",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f434d7dbb52e"
+        "contentHash": "f434d7dbb52e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "db2eab31b57d",

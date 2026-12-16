@@ -34,9 +34,9 @@ incomplete: true
 - [<span dir="ltr">Web3j</span> چیٹ شیٹ](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 [<span dir="ltr">ethers-kt</span>](https://github.com/Kr1ptal/ethers-kt) استعمال کرنے کا طریقہ سیکھیں، جو <span dir="ltr">EVM</span> پر مبنی بلاک چینز کے ساتھ تعامل کے لیے ایک غیر مطابقت پذیر (async)، اعلی کارکردگی والی <span dir="ltr">Kotlin</span> لائبریری ہے۔ یہ <span dir="ltr">JVM</span> اور <span dir="ltr">Android</span> پلیٹ فارمز کو ہدف بناتی ہے۔
-- [<span dir="ltr">ERC-20</span> ٹوکنز کی منتقلی](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [ایونٹ سننے کے ساتھ <span dir="ltr">UniswapV2</span> کا تبادلہ](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [<span dir="ltr">ETH / ERC-20</span> بیلنس ٹریکر](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [<span dir="ltr">ERC-20</span> ٹوکنز کی منتقلی](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [ایونٹ سننے کے ساتھ <span dir="ltr">UniswapV2</span> کا تبادلہ](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [<span dir="ltr">ETH / ERC-20</span> بیلنس ٹریکر](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## درمیانی سطح کے مضامین {#intermediate-articles}
 

@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![컴퓨터 화면의 이더리움 로고](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![이더리움 로봇 이미지](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![걷는 이미지](./walking.png)
 
 </div>
 

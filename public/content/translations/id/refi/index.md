@@ -20,7 +20,7 @@ Sebaliknya, ReFi bertujuan untuk memecahkan masalah lingkungan, komunal, atau so
 
 Salah satu fondasi ReFi adalah konsep ekonomi regeneratif yang dipelopori oleh John Fullerton dari Capital Institute. Dia mengusulkan [delapan prinsip yang saling berhubungan](https://capitalinstitute.org/8-principles-regenerative-economy/) yang mendasari kesehatan sistemik:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Delapan prinsip yang saling berhubungan](refi-regenerative-economy-diagram.png)
 
 Proyek-proyek ReFi mewujudkan prinsip-prinsip ini menggunakan [kontrak pintar](/glossary/#smart-contract) dan aplikasi [keuangan terdesentralisasi (DeFi)](/glossary/#defi) untuk memberikan insentif pada perilaku regeneratif, misalnya, memulihkan ekosistem yang terdegradasi, dan memfasilitasi kolaborasi skala besar pada isu-isu global seperti perubahan iklim dan hilangnya keanekaragaman hayati.
 

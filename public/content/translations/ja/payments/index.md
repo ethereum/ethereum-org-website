@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![コンピュータ画面上のイーサリアムのロゴ](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![イーサリアムロボットの画像](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![歩いている画像](./walking.png)
 
 </div>
 

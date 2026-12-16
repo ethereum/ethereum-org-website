@@ -11,7 +11,11 @@ import {
   type ProgressState,
   withAccountProgress,
 } from "../../../src/lib/courses/progress"
-import { XP_EXAM_PASS, XP_LESSON } from "../../../src/lib/courses/rules"
+import {
+  XP_EXAM_PASS,
+  XP_LESSON,
+  XP_PERFECT_BONUS,
+} from "../../../src/lib/courses/rules"
 
 const lesson = (completedAt: string, accuracy = 1) => ({
   completedAt,
@@ -104,6 +108,12 @@ test.describe("mergeProgress", () => {
       mergeProgress(
         { ...EMPTY_PROGRESS, xp: 50 },
         { ...EMPTY_PROGRESS, lessons: { "wallets/keys": lesson("x") } }
+      ).xp
+    ).toBe(50 + XP_LESSON + XP_PERFECT_BONUS)
+    expect(
+      mergeProgress(
+        { ...EMPTY_PROGRESS, xp: 50 },
+        { ...EMPTY_PROGRESS, lessons: { "wallets/keys": lesson("x", 0.5) } }
       ).xp
     ).toBe(50 + XP_LESSON)
   })

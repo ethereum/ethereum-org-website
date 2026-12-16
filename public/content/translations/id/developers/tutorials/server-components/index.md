@@ -14,11 +14,11 @@ published: 2024-07-15
 
 Dalam kebanyakan kasus, aplikasi terdesentralisasi (dapp) menggunakan server untuk mendistribusikan perangkat lunak, tetapi semua interaksi aktual terjadi antara klien (biasanya, peramban web) dan rantai blok.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Interaksi normal antara server web, klien, dan rantai blok](./fig-1.svg)
 
 Namun, ada beberapa kasus di mana sebuah aplikasi akan mendapat manfaat dari memiliki komponen server yang berjalan secara independen. Server semacam itu akan dapat merespons peristiwa, dan permintaan yang datang dari sumber lain, seperti API, dengan mengeluarkan transaksi.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Interaksi dengan penambahan server](./fig-2.svg)
 
 Ada beberapa kemungkinan tugas yang dapat dipenuhi oleh server semacam itu.
 

@@ -27,19 +27,19 @@ Quelques couches 2 populaires :
 
 Assurez-vous que votre portefeuille est connecté au réseau principal Ethereum. Si ce n'est pas le cas, le site Web vous invitera automatiquement à changer de réseau.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Interface commune pour transférer des jetons via un pont](./bridge1.png)
 
 ## 4. Spécifier le montant et transférer les fonds {#4-specify-the-amount-and-move-the-funds}
 
 Vérifiez le montant que vous obtiendrez en retour sur le réseau de couche 2 ainsi que les frais pour éviter les mauvaises surprises.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Interface commune pour transférer des jetons via un pont](./bridge2.png)
 
 ## 5. Confirmer la transaction dans votre portefeuille {#5-confirm-the-transaction-in-your-wallet}
 
 Vous devrez payer des frais (appelés [gaz](/glossary/#gas)) sous forme d'ETH pour le traitement de la transaction.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Interface commune pour transférer des jetons via un pont](./bridge3.png)
 
 ## 6. Attendre que vos fonds soient transférés {#6-wait-for-your-funds-to-be-moved}
 

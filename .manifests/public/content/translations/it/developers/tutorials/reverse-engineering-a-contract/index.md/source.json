@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/reverse-engineering-a-contract/index.md",
   "generatedAt": "2026-11-28T07:03:59.820Z",
-  "rootHash": "4bfcead9331f",
+  "rootHash": "940a30af260e",
   "tree": {
-    "contentHash": "1b6823c6f014",
-    "anchorHash": "a1d1dbea7553",
+    "contentHash": "0e548d5a4d4c",
+    "anchorHash": "019f3d1fc235",
     "children": {
       "frontmatter:title": {
         "contentHash": "67ded7149734",
@@ -46,8 +46,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "03d0ed1ae5eb"
+        "contentHash": "03d0ed1ae5eb",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

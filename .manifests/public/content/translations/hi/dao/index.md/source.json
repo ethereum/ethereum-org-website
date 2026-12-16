@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/dao/index.md",
   "generatedAt": "2026-11-27T10:03:01.368Z",
-  "rootHash": "a8ab38d52865",
+  "rootHash": "8cb9f9bb26cf",
   "tree": {
-    "contentHash": "6c753be6740a",
-    "anchorHash": "a700d166e0b3",
+    "contentHash": "2327c4fcad5d",
+    "anchorHash": "70b5343b5094",
     "children": {
       "frontmatter:title": {
         "contentHash": "a4b49ad8bfca",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "cb462b836707"
+        "contentHash": "cb462b836707",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "44436cc3eee6",

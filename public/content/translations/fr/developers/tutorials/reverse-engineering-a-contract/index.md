@@ -20,7 +20,7 @@ Pour pouvoir comprendre cet article, vous devez déjà connaître les bases de l
 
 Vous pouvez obtenir les codes d'opération en allant sur Etherscan pour le contrat, en cliquant sur l'onglet **Contract** puis sur **Switch to Opcodes View**. Vous obtenez une vue avec un code d'opération par ligne.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Vue des codes d'opération depuis Etherscan](opcode-view.png)
 
 Cependant, pour pouvoir comprendre les sauts, vous devez savoir où se trouve chaque code d'opération dans le code. Pour ce faire, une méthode consiste à ouvrir une feuille de calcul Google (Google Spreadsheet) et à coller les codes d'opération dans la colonne C. [Vous pouvez ignorer les étapes suivantes en faisant une copie de cette feuille de calcul déjà préparée](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Mais nous savons que toute autre fonctionnalité est fournie par le contrat dans
 
 Lorsque nous [regardons un contrat](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), nous pouvons également voir la transaction qui l'a créé.
 
-![Click the create transaction](create-tx.png)
+![Cliquer sur la transaction de création](create-tx.png)
 
 Si nous cliquons sur cette transaction, puis sur l'onglet **État**, nous pouvons voir les valeurs initiales des paramètres. Plus précisément, nous pouvons voir que Storage[3] contient [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Ce contrat doit contenir la fonctionnalité manquante. Nous pouvons le comprendre en utilisant les mêmes outils que ceux utilisés pour le contrat que nous examinons.
 
@@ -720,7 +720,7 @@ Il semble donc que le contrat tente d'envoyer de l'ETH à `_param2`. S'il y parv
 
 À la fin de la fonction, nous voyons qu'une entrée de journal est générée. [Regardez les entrées de journal générées](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) et filtrez sur le sujet qui commence par `0xdbd5...`. Si nous [cliquons sur l'une des transactions qui a généré une telle entrée](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), nous voyons qu'il s'agit bien d'une réclamation : le compte a envoyé un message au contrat que nous rétro-ingénierons, et a reçu de l'ETH en retour.
 
-![A claim transaction](claim-tx.png)
+![Une transaction de réclamation](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

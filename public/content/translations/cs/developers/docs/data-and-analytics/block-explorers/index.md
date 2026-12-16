@@ -83,11 +83,11 @@ Prohlížeče bloků se staly běžným místem, kde lidé sledují průběh sv�
 - Stav – Indikace, zda transakce čeká na vyřízení, selhala nebo byla úspěšná
 - Blok – Blok, do kterého byla transakce zahrnuta
 - Časové razítko – Čas, kdy byla transakce zahrnuta do bloku navrženého validátorem
-- Od (From) – Adresa účtu, který transakci odeslal
-- Komu (To) – Adresa příjemce nebo chytrého kontraktu, se kterým transakce interaguje
+- Od – Adresa účtu, který transakci odeslal
+- Komu – Adresa příjemce nebo chytrého kontraktu, se kterým transakce interaguje
 - Převedené tokeny – Seznam tokenů, které byly převedeny jako součást transakce
 - Hodnota – Celková převáděná hodnota v ETH
-- Transakční poplatek – Částka zaplacená validátorovi za zpracování transakce (vypočítaná jako cena plynu \* použitý gas)
+- Transakční poplatek – Celkový poplatek zaplacený za transakci (vypočítaný jako cena plynu\*použitý gas). Část tvořící základní poplatek je spálena a validátorovi jde pouze prioritní poplatek
 
 **Pokročilá data**
 

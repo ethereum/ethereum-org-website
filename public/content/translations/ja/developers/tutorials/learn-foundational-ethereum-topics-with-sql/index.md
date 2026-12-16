@@ -65,13 +65,13 @@ FROM temp_table
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Etherscanのトランザクションエクスプローラー画面のスクリーンショット](./etherscan_view.png)
 
 [Blockscout上のEFのコントラクトページ。](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Duneのクエリダッシュボードのスクリーンショット](./dune_view.png)
 
 ダッシュボードは[こちら](https://dune.com/paulapivat/Learn-Ethereum)で確認できます。テーブルをクリックしてクエリを表示します（上記も参照）。
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 DuneでのSQL出力は次のとおりです。
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![イーサリアムのトランザクションリストのスクリーンショット](./list_of_txn.png)
 
 この単一のブロックがチェーンに追加されると、イーサリアム仮想マシン（[EVM](/developers/docs/evm/)）の状態が変化します。数十、時には数百のトランザクションが一度に検証されます。この特定のケースでは、222のトランザクションが含まれていました。
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 ブロック12396854の場合、合計222のトランザクションのうち、204が正常に検証されました。
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![成功したイーサリアムのトランザクションのスクリーンショット](./successful_txn.png)
 
 トランザクションの要求は1秒間に数十回発生しますが、ブロックは定期的にしか追加されません（[ソース](/developers/docs/blocks/)）。プルーフ・オブ・ワーク（PoW）の下では、ブロックは平均して13〜15秒ごとにマイニングされていましたが、ばらつきが大きくありました。2022年9月の[マージ](/roadmap/merge/)以降、プルーフ・オブ・ステーク（PoS）では時間を12秒のスロットに分割し、各スロットには最大1つのブロックを含めることができます。
 
@@ -172,11 +172,11 @@ WHERE block_number = 12396854 AND success = true
 
 1日あたりに生成されたイーサリアムのブロックのチャート（2016年〜2021年）は次のとおりです。
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![イーサリアムの1日あたりのブロック生成量を示すチャート](./daily_blocks.png)
 
 この期間に毎日生成されたブロックの平均数は約5,874です。
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![イーサリアムの1日あたりのブロック生成量を示すチャート](./avg_daily_blocks.png)
 
 クエリは次のとおりです。
 
@@ -220,7 +220,7 @@ GROUP BY 1
 
 ブロックのガス・リミットを概念化する1つの方法は、トランザクションをバッチ処理するために利用可能なブロックスペースの**供給**と考えることです。ブロックのガス・リミットは、2016年から現在までクエリして視覚化できます。
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![イーサリアムの平均ガス・リミットの推移を示すチャート](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 次に、イーサリアムチェーンで行われる計算（トランザクションの送信、スマート・コントラクトの呼び出し、NFTのミンティングなど）の支払いのために毎日使用される実際のガスがあります。これは、利用可能なイーサリアムのブロックスペースに対する**需要**です。
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![イーサリアムの1日あたりのガス使用量を示すチャート](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ ORDER BY 1
 
 最後に、イーサリアムチェーンの1日あたりの平均ガス代をクエリしたいと思うかもしれませんが、そうするとクエリ時間が非常に長くなるため、イーサリアム財団がトランザクションごとに支払ったガスの平均量にクエリをフィルタリングします。
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![イーサリアム財団の1日あたりのガス使用量を示すチャート](./ef_daily_gas.png)
 
 長年にわたってイーサリアム財団のアドレスに対して行われたすべてのトランザクションで支払われたガス代を確認できます。クエリは以下の通りです。
 

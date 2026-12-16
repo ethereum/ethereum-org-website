@@ -96,7 +96,7 @@ Um das Minesweeper-Beispiel auszuführen:
 
    Wenn dieser Schritt erfolgreich ist, sehen Sie den Bildschirm von `mprocs`, mit den verschiedenen Prozessen auf der linken Seite und der Konsolenausgabe für den aktuell ausgewählten Prozess auf der rechten Seite.
 
-   ![The mprocs screen](./mprocs.png)
+   ![Der mprocs-Bildschirm](./mprocs.png)
 
    Wenn es ein Problem mit `mprocs` gibt, können Sie die vier Prozesse manuell ausführen, jeden in seinem eigenen Befehlszeilenfenster:
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/secret-state/index.md",
   "generatedAt": "2026-11-28T07:18:32.085Z",
-  "rootHash": "31d7e617e385",
+  "rootHash": "ee61a5cc4564",
   "tree": {
-    "contentHash": "c80e41638f79",
-    "anchorHash": "acff8dfcea63",
+    "contentHash": "db0598eb363f",
+    "anchorHash": "71dc19060a5e",
     "children": {
       "frontmatter:title": {
         "contentHash": "6ff1aa8fc5e0",
@@ -67,8 +67,8 @@
         "anchorHash": "d21f85ea3816"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "9ad694f2cbab"
+        "contentHash": "9ad694f2cbab",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

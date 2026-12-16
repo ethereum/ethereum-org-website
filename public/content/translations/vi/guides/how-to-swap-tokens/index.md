@@ -27,19 +27,19 @@ Thú vị chứ? Tìm hiểu thêm về [tài chính phi tập trung (DeFi)](/de
 ## 2. Chọn cặp token bạn muốn hoán đổi {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Ví dụ: ETH và DAI. Đảm bảo bạn có số dư trong một trong hai token.
-![Common interface for swapping](./swap1.png)
+![Giao diện chung để hoán đổi](./swap1.png)
 
 ## 3. Nhập số lượng token bạn muốn giao dịch và nhấp vào hoán đổi {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Sàn giao dịch sẽ tự động tính toán số lượng token bạn sẽ nhận được.
 
-![Common interface for swapping](./swap2.png)
+![Giao diện chung để hoán đổi](./swap2.png)
 
 ## 4. Xác nhận giao dịch {#4-confirm-the-transaction}
 
 Xem lại các chi tiết của giao dịch. Kiểm tra tỷ giá hối đoái và bất kỳ khoản phí nào khác để tránh những bất ngờ không mong muốn.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Giao diện chung để xem lại giao dịch](./swap3.png)
 
 ## 5. Chờ giao dịch được xử lý {#5-wait-for-the-transaction-to-be-processed}
 

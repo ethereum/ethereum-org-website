@@ -63,7 +63,7 @@ const CatalogDetailModal = ({
       <DialogContent
         // Rows rather than the default auto-flow so the header stays put and
         // only the body scrolls once the content outgrows the viewport.
-        className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)]"
+        className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-5 p-5 sm:gap-4 sm:p-8"
         onCloseAutoFocus={onCloseAutoFocus}
         {...(description ? {} : { "aria-describedby": undefined })}
       >
@@ -94,7 +94,10 @@ const CatalogDetailModal = ({
             <X size="20" />
           </DialogClose>
         </div>
-        <div className="min-h-0 overflow-y-auto">{children}</div>
+        {/* Scrollbar sits in the side padding, not against the content */}
+        <div className="-me-5 min-h-0 overflow-y-auto pe-5 sm:-me-8 sm:pe-8">
+          {children}
+        </div>
       </DialogContent>
     </Dialog>
   )

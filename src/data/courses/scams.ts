@@ -14,7 +14,7 @@ export const scamsCourse: Course = {
     {
       id: "playbook",
       icon: "alert",
-      learnMore: "/security/#common-scams",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2, art: "lure" },
         { id: "sort", type: "interactive", widget: "red-flag-sort" },
@@ -59,7 +59,7 @@ export const scamsCourse: Course = {
     {
       id: "signatures",
       icon: "pen",
-      learnMore: "/security/#double-check-transactions",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2 },
         {
@@ -81,7 +81,7 @@ export const scamsCourse: Course = {
     {
       id: "bait",
       icon: "gift",
-      learnMore: "/security/#airdrop-scams",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 1 },
         { id: "spot", type: "interactive", widget: "claim-site" },
@@ -105,7 +105,7 @@ export const scamsCourse: Course = {
     {
       id: "too-good",
       icon: "eye",
-      learnMore: "/security/#broker-scams",
+      learnMore: "/security/scams/",
       steps: [
         { id: "intro", type: "concept", paragraphs: 2 },
         {
@@ -163,14 +163,14 @@ export const scamsCourse: Course = {
   exam: [
     {
       id: "marks",
-      source: "/security/#giveaway",
+      source: "/security/scams/",
       type: "choice",
       options: ["hurry", "fear", "good", "ask"],
       multi: true,
     },
     {
       id: "one",
-      source: "/security/#common-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["fine", "stop", "reply"],
     },
@@ -182,7 +182,7 @@ export const scamsCourse: Course = {
     },
     {
       id: "bookmark",
-      source: "/community/support/scams/#scam-types",
+      source: "/security/scams/",
       type: "choice",
       options: ["search", "message", "bookmark"],
     },
@@ -194,32 +194,32 @@ export const scamsCourse: Course = {
     },
     {
       id: "read",
-      source: "/security/#double-check-transactions",
+      source: "/security/scams/",
       type: "choice",
       options: ["who", "what", "button", "amount"],
       multi: true,
     },
     {
       id: "lead",
-      source: "/security/#airdrop-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["gift", "drain", "nowhere"],
     },
     {
       id: "trap",
-      source: "/security/#airdrop-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["connect", "look", "sign"],
     },
     {
       id: "guarantee",
-      source: "/security/#broker-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["scam", "luck", "tip"],
     },
     {
       id: "withdraw",
-      source: "/security/#broker-scams",
+      source: "/security/scams/",
       type: "choice",
       options: ["normal", "scam", "wait"],
     },
@@ -231,19 +231,19 @@ export const scamsCourse: Course = {
     },
     {
       id: "recovery",
-      source: "/community/support/scams/#scam-types",
+      source: "/community/support/scams/#recovery-scams",
       type: "choice",
       options: ["ignore", "pay", "half"],
     },
     {
       id: "label",
-      source: "/security/#double-check-transactions",
+      source: "/security/scams/",
       type: "choice",
       options: ["sign", "revoke", "close"],
     },
     {
       id: "support",
-      source: "/security/#protect-private-keys",
+      source: "/security/scams/",
       type: "choice",
       options: ["logo", "reply", "ignore"],
     },

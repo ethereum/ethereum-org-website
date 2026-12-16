@@ -10,6 +10,14 @@ export const XP_PERFECT_BONUS = 5
 export const XP_REPLAY = 5
 export const XP_EXAM_PASS = 30
 
+/** A lesson's XP: the first finish, plus a bonus when perfect; then a replay */
+export const lessonXp = (firstTime: boolean, accuracy: number) =>
+  firstTime ? XP_LESSON + (accuracy === 1 ? XP_PERFECT_BONUS : 0) : XP_REPLAY
+
+/** Course Mastery's XP from its finished attempts: the pass, a replay for each other */
+export const examXp = (finished: number, passed: boolean) =>
+  passed ? XP_EXAM_PASS + (finished - 1) * XP_REPLAY : finished * XP_REPLAY
+
 /** Shortest believable time per lesson step */
 export const MIN_STEP_MS = 2000
 

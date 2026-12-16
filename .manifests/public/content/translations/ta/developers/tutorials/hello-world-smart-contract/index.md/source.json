@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/hello-world-smart-contract/index.md",
   "generatedAt": "2026-10-23T20:57:26.021Z",
-  "rootHash": "fd4c0d80a41a",
+  "rootHash": "8a954ff788d2",
   "tree": {
-    "contentHash": "d627d9e33a36",
-    "anchorHash": "a1e295bad31e",
+    "contentHash": "9d7aa58bf7f3",
+    "anchorHash": "907a7c4cdbc7",
     "children": {
       "frontmatter:title": {
         "contentHash": "1c6c5c2b5d0c",
@@ -57,8 +57,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "ed2bbaacdef5"
+        "contentHash": "ed2bbaacdef5",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

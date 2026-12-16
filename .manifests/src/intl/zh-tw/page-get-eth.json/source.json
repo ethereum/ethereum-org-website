@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-get-eth.json",
-  "generatedAt": "2026-11-27T09:49:53.143Z",
-  "rootHash": "1cefb54ff30b",
+  "generatedAt": "2026-12-01T04:24:17.639Z",
+  "rootHash": "cc05b53107b0",
   "tree": {
-    "contentHash": "50fc855e183d",
-    "anchorHash": "e94abecba32d",
+    "contentHash": "65b9a38c6a7c",
+    "anchorHash": "14874927b039",
     "children": {
       "page-get-eth-hero-title": {
         "contentHash": "40eaa560c322",
@@ -17,10 +17,6 @@
       },
       "page-get-eth-get-eth-btn": {
         "contentHash": "8c677f2fb12b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-learn-about-eth-btn": {
-        "contentHash": "587ae24e9244",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-ways-you-can-get-eth": {
@@ -67,20 +63,12 @@
         "contentHash": "7d0a03e6fdda",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-article-store-digital-assets": {
-        "contentHash": "ad7d4d33a3cc",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-article-protecting-yourself-desc": {
         "contentHash": "afc2430b1667",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-article-keeping-crypto-safe-desc": {
         "contentHash": "8266deca6c65",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-article-store-digital-assets-desc": {
-        "contentHash": "892fa26d6e18",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-cex": {
@@ -134,10 +122,6 @@
           "prose:2"
         ]
       },
-      "page-get-eth-peers": {
-        "contentHash": "77d408137148",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-peers-desc": {
         "contentHash": "e82f078e748f",
         "anchorHash": "e3b0c44298fc"
@@ -170,55 +154,12 @@
         "contentHash": "cf742487cf38",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-dexs": {
-        "contentHash": "455b7e11c7d5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-dexs-desc": {
-        "contentHash": "14225fef64b6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-dexs-desc-2": {
-        "contentHash": "ac549543bf04",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-dexs-desc-3": {
-        "contentHash": "99e0cf388c18",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-dexs-desc-4": {
-        "contentHash": "89790fac7203",
-        "anchorHash": "ced707c6f760",
-        "children": {
-          "prose:1": {
-            "contentHash": "1902ec6581ee",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "html-tag:0": {
-            "contentHash": "9e8b5e3e0393",
-            "anchorHash": "81ffca0c77aa"
-          },
-          "prose:2": {
-            "contentHash": "cdb4ee2aea69",
-            "anchorHash": "e3b0c44298fc"
-          }
-        },
-        "childrenOrder": [
-          "prose:1",
-          "html-tag:0",
-          "prose:2"
-        ]
-      },
       "page-get-eth-do-not-copy": {
         "contentHash": "0cfac8ac2493",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-exchanges-disclaimer": {
         "contentHash": "b405b5d95f95",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-exchanges-empty-state-text": {
-        "contentHash": "ace35aaed4f8",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-exchanges-except": {
@@ -233,14 +174,6 @@
         "contentHash": "df77428663f3",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-exchanges-header-wallets": {
-        "contentHash": "e7fd629133a1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-exchanges-intro": {
-        "contentHash": "bfd1d96c17e4",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-exchanges-no-exchanges": {
         "contentHash": "b55fcf61bd1d",
         "anchorHash": "e3b0c44298fc"
@@ -249,36 +182,12 @@
         "contentHash": "b55fcf61bd1d",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-exchanges-no-wallets": {
-        "contentHash": "f7564339ab99",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-exchanges-search": {
         "contentHash": "d7a866e97629",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-exchanges-success-exchange": {
         "contentHash": "68ebb16ffd79",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-exchanges-success-wallet-link": {
-        "contentHash": "4085118690b6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-exchanges-success-wallet-paragraph": {
-        "contentHash": "3d9659a5f1be",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-exchanges-usa": {
-        "contentHash": "a12e5f3b0604",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-get-wallet-btn": {
-        "contentHash": "c96d704b5c33",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-hero-image-alt": {
-        "contentHash": "f2b460fff74b",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-keep-it-safe": {
@@ -293,18 +202,6 @@
         "contentHash": "bbaa90121be8",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-need-wallet": {
-        "contentHash": "2bcb780ad363",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-new-to-eth": {
-        "contentHash": "dd724659df6d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-other-cryptos": {
-        "contentHash": "f2401cfc6273",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-protect-eth-desc": {
         "contentHash": "8c5aa4a7c7be",
         "anchorHash": "e3b0c44298fc"
@@ -313,20 +210,8 @@
         "contentHash": "69b6aadf9cfe",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-search-by-country": {
-        "contentHash": "2aff448f9491",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-security": {
         "contentHash": "9e158a437d2c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-smart-contract-link": {
-        "contentHash": "3044d20b60c5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-swapping": {
-        "contentHash": "49c22a1b90d8",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-try-dex": {
@@ -361,32 +246,12 @@
         "contentHash": "b19a4eda8d48",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-warning": {
-        "contentHash": "6fdaf38c84b6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-what-are-DEX's": {
-        "contentHash": "9ef6d307d821",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-whats-eth-link": {
         "contentHash": "3115bf919b4c",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-get-eth-where-to-buy-desc": {
-        "contentHash": "0d5785150679",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-where-to-buy-desc-2": {
-        "contentHash": "863645e8b717",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-get-eth-where-to-buy-title": {
         "contentHash": "53f421e525f7",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-get-eth-ways-to-get": {
-        "contentHash": "adab5c90af16",
         "anchorHash": "e3b0c44298fc"
       },
       "page-get-eth-your-address": {
@@ -474,7 +339,6 @@
       "page-get-eth-hero-title",
       "page-get-eth-hero-subtitle",
       "page-get-eth-get-eth-btn",
-      "page-get-eth-learn-about-eth-btn",
       "page-get-eth-ways-you-can-get-eth",
       "page-get-eth-receive",
       "page-get-eth-receive-link",
@@ -486,10 +350,8 @@
       "page-get-eth-safety-eyebrow",
       "page-get-eth-article-keeping-crypto-safe",
       "page-get-eth-article-protecting-yourself",
-      "page-get-eth-article-store-digital-assets",
       "page-get-eth-article-protecting-yourself-desc",
       "page-get-eth-article-keeping-crypto-safe-desc",
-      "page-get-eth-article-store-digital-assets-desc",
       "page-get-eth-cex",
       "page-get-eth-cex-desc",
       "page-get-eth-checkout-dapps-btn",
@@ -498,7 +360,6 @@
       "page-get-eth-more-on-security",
       "page-get-eth-dex",
       "page-get-eth-dex-desc",
-      "page-get-eth-peers",
       "page-get-eth-peers-desc",
       "page-get-eth-staking",
       "page-get-eth-staking-desc",
@@ -507,41 +368,21 @@
       "page-get-eth-daos-link-desc",
       "page-get-eth-cex-link-desc",
       "page-get-eth-staking-link-desc",
-      "page-get-eth-dexs",
-      "page-get-eth-dexs-desc",
-      "page-get-eth-dexs-desc-2",
-      "page-get-eth-dexs-desc-3",
-      "page-get-eth-dexs-desc-4",
       "page-get-eth-do-not-copy",
       "page-get-eth-exchanges-disclaimer",
-      "page-get-eth-exchanges-empty-state-text",
       "page-get-eth-exchanges-except",
       "page-get-eth-exchanges-header",
       "page-get-eth-exchanges-header-exchanges",
-      "page-get-eth-exchanges-header-wallets",
-      "page-get-eth-exchanges-intro",
       "page-get-eth-exchanges-no-exchanges",
       "page-get-eth-exchanges-no-exchanges-or-wallets",
-      "page-get-eth-exchanges-no-wallets",
       "page-get-eth-exchanges-search",
       "page-get-eth-exchanges-success-exchange",
-      "page-get-eth-exchanges-success-wallet-link",
-      "page-get-eth-exchanges-success-wallet-paragraph",
-      "page-get-eth-exchanges-usa",
-      "page-get-eth-get-wallet-btn",
-      "page-get-eth-hero-image-alt",
       "page-get-eth-keep-it-safe",
       "page-get-eth-meta-description",
       "page-get-eth-meta-title",
-      "page-get-eth-need-wallet",
-      "page-get-eth-new-to-eth",
-      "page-get-eth-other-cryptos",
       "page-get-eth-protect-eth-desc",
       "page-get-eth-protect-eth-in-wallet",
-      "page-get-eth-search-by-country",
       "page-get-eth-security",
-      "page-get-eth-smart-contract-link",
-      "page-get-eth-swapping",
       "page-get-eth-try-dex",
       "page-get-eth-use-your-eth",
       "page-get-eth-use-your-eth-dapps",
@@ -550,13 +391,8 @@
       "page-get-eth-wallets",
       "page-get-eth-wallets-link",
       "page-get-eth-wallets-purchasing",
-      "page-get-eth-warning",
-      "page-get-eth-what-are-DEX's",
       "page-get-eth-whats-eth-link",
-      "page-get-eth-where-to-buy-desc",
-      "page-get-eth-where-to-buy-desc-2",
       "page-get-eth-where-to-buy-title",
-      "page-get-eth-ways-to-get",
       "page-get-eth-your-address",
       "page-get-eth-your-address-desc",
       "page-get-eth-your-address-desc-3",
@@ -579,5 +415,5 @@
       "page-get-eth-exchanges-success-p2p"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

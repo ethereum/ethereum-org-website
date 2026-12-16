@@ -55,9 +55,9 @@ Các giao dịch khung cho phép các tài khoản chọn phương pháp xác mi
 
 </ExpandableCard>
 
-[**EIP-7805 (Danh sách Bao gồm Bắt buộc Lựa chọn Phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các nhà đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách bao gồm cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách bao gồm, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/) như một trong những tính năng nổi bật của nó.
+[**EIP-7805 (Danh sách đưa vào bắt buộc theo lựa chọn phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các bên đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách đưa vào cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách đưa vào, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL đã được đề xuất cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), nhưng các nhà phát triển cốt lõi [đã từ chối nó cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/).
 
-Các giao dịch khung mang lại cho người dùng sự linh hoạt để xây dựng các giao dịch bảo vệ quyền riêng tư với các lược đồ chữ ký tùy chỉnh, trong khi FOCIL đảm bảo các giao dịch đó không thể bị kiểm duyệt có chọn lọc một khi chúng đi vào mempool. Cùng nhau, chúng giải quyết hai điểm thất bại khác nhau: một cái cho phép định dạng của các giao dịch riêng tư, cái kia đảm bảo sự bao gồm của chúng. Không một tác nhân trung tâm nào có thể chặn một giao dịch chuyển hợp lệ và riêng tư.
+Giao dịch khung mang lại cho người dùng sự linh hoạt để xây dựng các giao dịch bảo vệ quyền riêng tư với các lược đồ chữ ký tùy chỉnh, trong khi FOCIL sẽ đảm bảo các giao dịch đó không thể bị kiểm duyệt có chọn lọc một khi chúng đi vào mempool. Cùng với nhau, chúng sẽ giải quyết hai điểm lỗi khác nhau: một cái cho phép định dạng của các giao dịch riêng tư, cái còn lại đảm bảo việc đưa chúng vào. Không một tác nhân tập trung nào có thể chặn một giao dịch chuyển riêng tư hợp lệ.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Về mặt lịch sử, các giải pháp quyền riêng tư ở cấp độ ứ
 
 Các phương pháp nghiên cứu khác đang được thúc đẩy cho quyền riêng tư của giao dịch bao gồm các bằng chứng cho phép người dùng chứng minh rằng số tiền giao dịch là hợp lệ mà không tiết lộ các giá trị thực tế (như bulletproofs và bằng chứng phạm vi). Nghiên cứu về **các giao dịch bảo mật** nhằm mục đích ẩn số tiền trong khi vẫn cho phép mạng lưới xác minh rằng không có giá trị nào được tạo ra hoặc bị phá hủy.
 
-Các giải pháp lớp thanh toán này được xây dựng dựa trên cơ sở hạ tầng được mô tả trước đó trong phần này. PIR bảo vệ giai đoạn chuẩn bị, các giao dịch khung và FOCIL đảm bảo các khoản thanh toán riêng tư đến được mempool mà không bị kiểm duyệt, và các zkVM cho phép mật mã học phức tạp cần thiết cho việc ẩn giá trị trong khi vẫn duy trì các đảm bảo bảo mật của mạng lưới.
+Các giải pháp lớp thanh toán này được xây dựng dựa trên cơ sở hạ tầng đã mô tả trước đó trong phần này. PIR bảo vệ giai đoạn chuẩn bị, các giao dịch khung và danh sách đưa vào như FOCIL sẽ giúp các khoản thanh toán riêng tư tiếp cận mempool mà không bị kiểm duyệt, và các zkVM cho phép mật mã học phức tạp cần thiết để ẩn giá trị trong khi vẫn duy trì các đảm bảo bảo mật của mạng lưới.
 
 ## Chứng minh riêng tư và bảo vệ danh tính {#private-proving}
 
@@ -113,7 +113,7 @@ Hướng phát triển quyền riêng tư trên Ethereum được định hình 
 
 Nghiên cứu và phát triển về quyền riêng tư trên Ethereum trải dài qua hàng chục nhóm trên toàn hệ sinh thái. Công việc đang tiến triển trên các bản nâng cấp giao thức, các giải pháp lớp truy cập, cơ sở hạ tầng danh tính và các công cụ nhận thức tuân thủ.
 
-**Nâng cấp giao thức**: EIP-8141 (Giao dịch Khung) và EIP-7805 (FOCIL) được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), bản nâng cấp mạng lưới tiếp theo sau [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm che chắn cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang trưởng thành xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh được mã hóa nhiều bên.
+**Nâng cấp giao thức**: EIP-8141 (Giao dịch khung) được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), bản nâng cấp mạng lưới tiếp theo sau [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) đã bị từ chối cho Hegotá vào tháng 12 năm 2026. EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm ẩn danh cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang dần hoàn thiện xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh mã hóa nhiều bên.
 
 **Lớp truy cập**: Nghiên cứu PIR đang tiến triển với các triển khai tích cực như [Raven](https://github.com/hisoka-io/raven) đang được thử nghiệm bởi các nhóm cơ sở hạ tầng. SDK ví Kohaku đang được phát triển như một tài liệu tham khảo mã nguồn mở cho các ví bảo vệ quyền riêng tư.
 

@@ -18,7 +18,7 @@ published: 2022-08-15
 முழுமையான மூலக் குறியீட்டை நீங்கள் காண விரும்பினால்:
 
 1. [Remix IDE](https://remix.ethereum.org/)-ஐத் திறக்கவும்.
-2. clone github ஐகானைக் கிளிக் செய்யவும் (![clone github icon](icon-clone.png)).
+2. clone github ஐகானைக் கிளிக் செய்யவும் (![GitHub குளோன் ஐகான்](icon-clone.png)).
 3. `https://github.com/qbzzt/20220815-erc20-safety-rails` என்ற github களஞ்சியத்தை குளோன் (clone) செய்யவும்.
 4. **contracts > erc20-safety-rails.sol** என்பதைத் திறக்கவும்.
 

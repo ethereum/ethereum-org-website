@@ -43,7 +43,7 @@ Her [blok](/developers/docs/blocks/), kendinden önceki bloğa bir referans içe
 
 <FeaturedText>Not: Ethereum, sabit boyutlu değerler ("hash'ler") üretmek için düzenli olarak <a href="https://wikipedia.org/wiki/Hash_function">hash fonksiyonlarını</a> kullanır. Hash'ler Ethereum'da önemli bir rol oynar, ancak şimdilik onları benzersiz kimlikler (ID'ler) olarak düşünebilirsiniz.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Her bir blok içindeki verileri içeren bir blokzinciri gösteren şema](./blockchain-diagram.png)
 
 _Bir blokzincir temel olarak bağlı bir listedir; her blok önceki bloğa bir referans içerir._
 
@@ -61,7 +61,7 @@ Ethereum ile etkileşime geçmek isteyen Python geliştiricilerinin [Web3.py](ht
 
 [Ethereum istemcileri](/developers/docs/nodes-and-clients/) [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP veya Websocket'ler aracılığıyla erişilebilir olacak şekilde yapılandırılabilir, bu nedenle Web3.py'ın bu yapılandırmayı yansıtması gerekecektir. Web3.py bu bağlantı seçeneklerini **sağlayıcılar (providers)** olarak adlandırır. Web3.py örneğini düğümünüze bağlamak için bu üç sağlayıcıdan birini seçmek isteyeceksiniz.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Web3.py'ın uygulamanızı bir Ethereum düğümüne bağlamak için IPC'yi nasıl kullandığını gösteren bir şema](./web3py-and-nodes.png)
 
 _Ethereum düğümünü ve Web3.py'ı aynı protokol üzerinden iletişim kuracak şekilde yapılandırın, örn. bu diyagramdaki IPC._
 
@@ -164,7 +164,7 @@ Bu yoldan gitmeyeceğiz, ancak HTTP Sağlayıcısı kullanan eksiksiz bir iş ak
 
 Bu, bunu yapmanın "gerçek" bir yolu olsa da, eşzamanlama süreci saatler sürer ve sadece bir geliştirme ortamı istiyorsanız gereksizdir. Web3.py bu amaçla dördüncü bir sağlayıcı olan **EthereumTesterProvider**'ı sunar. Bu test sağlayıcısı, esnek izinlere ve oynamak için sahte para birimine sahip simüle edilmiş bir Ethereum düğümüne bağlanır.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![EthereumTesterProvider'ın Web3.py uygulamanızı simüle edilmiş bir Ethereum düğümüne bağladığını gösteren bir şema](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider simüle edilmiş bir düğüme bağlanır ve hızlı geliştirme ortamları için kullanışlıdır._
 

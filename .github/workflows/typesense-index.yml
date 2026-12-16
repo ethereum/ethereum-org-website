@@ -6,39 +6,67 @@
 name: Typesense index
 
 on:
-  # Netlify's deploy-succeeded notification posts here, so we crawl content that is
-  # actually live rather than merely merged.
-  repository_dispatch:
-    types: [deploy-succeeded]
-  # Safety net: if a deploy notification is ever missed, the index still refreshes
-  # rather than quietly ageing. Friday evening, a few hours after the weekly release
-  # deploy -- the same slot Algolia crawled on.
+  # Every locale, weekly: Friday evening, a few hours after the weekly release deploy --
+  # the same slot Algolia crawled on.
   schedule:
     - cron: "0 22 * * 5"
+  # English only, after each production deploy goes live, so English search and Ask AI
+  # don't wait a week. A push to master is what Netlify deploys to production.
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       locales:
         description: "Locales to index, comma- or space-separated. Blank = all."
         required: false
 
-concurrency:
-  # A full rebuild takes ~25 min per locale; overlapping runs would fight over aliases.
-  group: typesense-index
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
   locales:
     name: Resolve locales
     runs-on: ubuntu-latest
+    timeout-minutes: 130
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
     steps:
+      # Every run uses the search config production was built from (curation pins to
+      # pages not yet live would fail curate). Push runs pin their own commit.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'master' }}
+
+      # Crawling before the deploy is live would index the old pages. The homepage's Sentry
+      # baggage names the deployed commit, as served to the scraper (Netlify drops its
+      # CDN cache on publish). 90 checks, up to 2h: a production build can queue behind
+      # previews. If master moves on first, this run stops and the newer push's run crawls.
+      - name: Wait for the production deploy
+        id: wait
+        if: github.event_name == 'push'
+        run: |
+          for _ in $(seq 90); do
+            LIVE=$(curl -sS -m 20 https://ethereum.org/ \
+              | grep -o 'sentry-release=[0-9a-f]\{40\}' | head -1 | cut -d= -f2 || true)
+            [ "$LIVE" = "$GITHUB_SHA" ] && { echo "deploy of $GITHUB_SHA is live"; exit 0; }
+            HEAD=$(git ls-remote origin refs/heads/master | cut -f1 || true)
+            if [ -n "$HEAD" ] && [ "$HEAD" != "$GITHUB_SHA" ]; then
+              echo "::notice::master moved on to $HEAD before $GITHUB_SHA went live; that push's run crawls instead"
+              echo "superseded=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "live: ${LIVE:-unknown}; waiting for $GITHUB_SHA"
+            sleep 60
+          done
+          echo "::error::ethereum.org never served $GITHUB_SHA after 90 checks (deploy failed, still building, or the sentry-release tag moved)"
+          exit 1
+
       # i18n.config.json is the single source of truth for supported locales, so adding
       # one there is the only change needed to index it.
       - id: list
+        if: steps.wait.outputs.superseded != 'true'
         env:
-          LOCALES: ${{ inputs.locales }}
+          LOCALES: ${{ github.event_name == 'push' && 'en' || inputs.locales }}
         run: |
           ALL=$(jq -c '[.[].code]' i18n.config.json)
           if [ -z "$LOCALES" ]; then
@@ -56,8 +84,15 @@ jobs:
   index:
     name: ${{ matrix.locale }}
     needs: locales
+    if: needs.locales.outputs.matrix != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Per locale: overlapping crawls of one locale would fight over its aliases. A newer
+    # queued job cancels a pending one, so a deploy can cancel a waiting weekly English
+    # job, but only in favour of a fresher English crawl; other locales are untouched.
+    concurrency:
+      group: typesense-index-${{ matrix.locale }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       # Polite to both ethereum.org and the shared Typesense instance.
@@ -66,6 +101,8 @@ jobs:
         locale: ${{ fromJson(needs.locales.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'master' }}
 
       # Fail in seconds with a clear message rather than after a Docker pull and a
       # Python traceback. Actions secrets are separate from Netlify's environment.

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/payments/index.md",
   "generatedAt": "2026-11-27T09:59:04.489Z",
-  "rootHash": "f2458fcbefa0",
+  "rootHash": "aeb4636561c2",
   "tree": {
-    "contentHash": "125b3ffe3012",
-    "anchorHash": "0a2423c9bb52",
+    "contentHash": "c7e937ce9c2d",
+    "anchorHash": "2da747657d2a",
     "children": {
       "frontmatter:title": {
         "contentHash": "e731b2c33eaf",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "74a5e40762a2"
+        "contentHash": "74a5e40762a2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "3c817bfa434d",

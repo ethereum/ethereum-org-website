@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/token-integration-checklist/index.md",
   "generatedAt": "2026-11-28T07:24:26.772Z",
-  "rootHash": "13d88d34ec3f",
+  "rootHash": "db2fefc5d012",
   "tree": {
-    "contentHash": "5cff90e7a6ed",
-    "anchorHash": "b4c291dafb42",
+    "contentHash": "cd9899db9f10",
+    "anchorHash": "5becd8d6425e",
     "children": {
       "frontmatter:title": {
         "contentHash": "6c517ba5365d",
@@ -56,8 +56,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "fb9c098cb2b9"
+        "contentHash": "fb9c098cb2b9",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

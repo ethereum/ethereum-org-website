@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-10-year-anniversary.json",
-  "generatedAt": "2026-06-29T23:46:52.358Z",
-  "rootHash": "53f698129c20",
+  "generatedAt": "2026-12-01T04:20:13.412Z",
+  "rootHash": "9bdf198d27b2",
   "tree": {
-    "contentHash": "955bc61846ad",
-    "anchorHash": "651a0aa089f0",
+    "contentHash": "3d7138aa0d52",
+    "anchorHash": "1c71a273ab9a",
     "children": {
       "page-10-year-anniversary-meta-title": {
         "contentHash": "fe7d2f6cf9d7",
@@ -79,34 +79,6 @@
         "contentHash": "3a207a19402d",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-10-year-join-party-title": {
-        "contentHash": "0433072d089f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-join-party-description": {
-        "contentHash": "f3400e3fe4c2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-events-description-1": {
-        "contentHash": "370b7d8ce468",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-events-description-2": {
-        "contentHash": "828f7c645ff6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-host-event-title": {
-        "contentHash": "0018cd4e2e5c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-host-event-description": {
-        "contentHash": "962d4deebebc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-host-event-cta": {
-        "contentHash": "95930aa659b4",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-10-year-innovation-title": {
         "contentHash": "01424ca684ec",
         "anchorHash": "e3b0c44298fc"
@@ -163,75 +135,7 @@
         "contentHash": "5520de0c8f46",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-10-year-ideas-title": {
-        "contentHash": "6198099522d4",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-ideas-description": {
-        "contentHash": "1098f8fb229d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-ideas-cta": {
-        "contentHash": "e279b7c4dde7",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-10-year-event-link": {
-        "contentHash": "0f7afee5d58b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-expired": {
-        "contentHash": "21b75388d3ed",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-day": {
-        "contentHash": "944c27e5b97a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-days": {
-        "contentHash": "ab51004e9d71",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-hour": {
-        "contentHash": "9ac0add475dd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-hours": {
-        "contentHash": "404314b1f4bd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-minute": {
-        "contentHash": "28cdd20eaf13",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-minutes": {
-        "contentHash": "90e63d85fa1a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-second": {
-        "contentHash": "16367aacb67a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-countdown-seconds": {
-        "contentHash": "59f006d63bd0",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-banner-header": {
-        "contentHash": "a65f95b9101d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-banner-launch-text": {
-        "contentHash": "96528904892f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-banner-tagline": {
-        "contentHash": "ee09786ee73e",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-banner-cta": {
-        "contentHash": "0433072d089f",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-globe-go-to-event": {
         "contentHash": "0f7afee5d58b",
         "anchorHash": "e3b0c44298fc"
       },
@@ -450,7 +354,7 @@
       },
       "page-10-year-adoption-card-6-description": {
         "contentHash": "de1ea034ed62",
-        "anchorHash": "bce06ec3815c",
+        "anchorHash": "7e42e5f98b60",
         "children": {
           "prose:1": {
             "contentHash": "0cd7c4c68e78",
@@ -458,7 +362,7 @@
           },
           "html-tag:0": {
             "contentHash": "a41047195f5d",
-            "anchorHash": "2653ee05196e"
+            "anchorHash": "627e1c0ca9a9"
           }
         },
         "childrenOrder": [
@@ -468,42 +372,6 @@
       },
       "page-10-year-adoption-card-6-link-text": {
         "contentHash": "a77338216423",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-title": {
-        "contentHash": "28196f58262c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-description": {
-        "contentHash": "578a2ca4fd0c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-current-holder": {
-        "contentHash": "7b78ba07a73b",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-no-holder": {
-        "contentHash": "2ff7984d3d04",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-history-title": {
-        "contentHash": "8f6ac2aaf8eb",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-no-history": {
-        "contentHash": "477bced97097",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-from": {
-        "contentHash": "218197693424",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-to": {
-        "contentHash": "f4b06ef6d3c8",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-torch-view-tx": {
-        "contentHash": "ed06a90da21d",
         "anchorHash": "e3b0c44298fc"
       },
       "page-10-year-livestream-title": {
@@ -567,10 +435,6 @@
       "page-10-year-nft-link-label": {
         "contentHash": "4494afed9134",
         "anchorHash": "e3b0c44298fc"
-      },
-      "page-10-year-terms-and-conditions": {
-        "contentHash": "c3e3a6edeaa5",
-        "anchorHash": "e3b0c44298fc"
       }
     },
     "childrenOrder": [
@@ -592,13 +456,6 @@
       "page-10-year-hero-title",
       "page-10-year-hero-description",
       "page-10-year-hero-tagline",
-      "page-10-year-join-party-title",
-      "page-10-year-join-party-description",
-      "page-10-year-events-description-1",
-      "page-10-year-events-description-2",
-      "page-10-year-host-event-title",
-      "page-10-year-host-event-description",
-      "page-10-year-host-event-cta",
       "page-10-year-innovation-title",
       "page-10-year-innovation-subtitle",
       "page-10-year-innovation-description-1",
@@ -613,24 +470,7 @@
       "page-10-year-stories-description-1",
       "page-10-year-stories-description-2",
       "page-10-year-stories-cta",
-      "page-10-year-ideas-title",
-      "page-10-year-ideas-description",
-      "page-10-year-ideas-cta",
       "page-10-year-event-link",
-      "page-10-year-countdown-expired",
-      "page-10-year-countdown-day",
-      "page-10-year-countdown-days",
-      "page-10-year-countdown-hour",
-      "page-10-year-countdown-hours",
-      "page-10-year-countdown-minute",
-      "page-10-year-countdown-minutes",
-      "page-10-year-countdown-second",
-      "page-10-year-countdown-seconds",
-      "page-10-year-banner-header",
-      "page-10-year-banner-launch-text",
-      "page-10-year-banner-tagline",
-      "page-10-year-banner-cta",
-      "page-10-year-globe-go-to-event",
       "page-10-year-innovation-card-1-title",
       "page-10-year-innovation-card-1-date",
       "page-10-year-innovation-card-1-description-1",
@@ -673,15 +513,6 @@
       "page-10-year-adoption-card-6-title",
       "page-10-year-adoption-card-6-description",
       "page-10-year-adoption-card-6-link-text",
-      "page-10-year-torch-title",
-      "page-10-year-torch-description",
-      "page-10-year-torch-current-holder",
-      "page-10-year-torch-no-holder",
-      "page-10-year-torch-history-title",
-      "page-10-year-torch-no-history",
-      "page-10-year-torch-from",
-      "page-10-year-torch-to",
-      "page-10-year-torch-view-tx",
       "page-10-year-livestream-title",
       "page-10-year-livestream-video-title",
       "page-10-year-torch-nft-intro",
@@ -695,9 +526,8 @@
       "page-10-year-mint-card-ended-title",
       "page-10-year-mint-card-ended-description",
       "page-10-year-video-aria-label",
-      "page-10-year-nft-link-label",
-      "page-10-year-terms-and-conditions"
+      "page-10-year-nft-link-label"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

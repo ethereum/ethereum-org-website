@@ -65,13 +65,13 @@ Lưu ý rằng các địa chỉ được viết dưới dạng các giá trị 
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Ảnh chụp màn hình giao diện trình khám phá giao dịch Etherscan](./etherscan_view.png)
 
 [Trang hợp đồng của EF trên Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Ảnh chụp màn hình bảng điều khiển truy vấn Dune](./dune_view.png)
 
 Bạn có thể tìm thấy bảng điều khiển [tại đây](https://dune.com/paulapivat/Learn-Ethereum). Nhấp vào bảng để xem truy vấn (cũng xem ở trên).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Đây là đầu ra SQL trên Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Ảnh chụp màn hình danh sách các giao dịch Ethereum](./list_of_txn.png)
 
 Khối duy nhất này được thêm vào Chuỗi sẽ thay đổi trạng thái của Máy ảo Ethereum ([EVM](/developers/docs/evm/)). Hàng chục, đôi khi hàng trăm giao dịch được xác minh cùng một lúc. Trong trường hợp cụ thể này, 222 giao dịch đã được đưa vào.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 Đối với khối 12396854, trong tổng số 222 giao dịch, 204 giao dịch đã được xác minh thành công:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Ảnh chụp màn hình một giao dịch Ethereum thành công](./successful_txn.png)
 
 Các yêu cầu giao dịch xảy ra hàng chục lần mỗi giây, nhưng các khối chỉ được thêm vào theo định kỳ ([nguồn](/developers/docs/blocks/)). Dưới Bằng chứng công việc (PoW), một khối được khai thác trung bình cứ sau 13 đến 15 giây, với nhiều sự biến động. Kể từ [The Merge](/roadmap/merge/) vào tháng 9 năm 2022, Bằng chứng cổ phần (PoS) chia thời gian thành các khe 12 giây và mỗi khe có thể có tối đa một khối.
 
@@ -172,11 +172,11 @@ Vì vậy, ngày nay có thể có tối đa 86400 / 12 = 7200 khối mỗi ngà
 
 Biểu đồ cho các khối Ethereum được tạo ra mỗi ngày (2016 - 2021) là:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Biểu đồ hiển thị việc tạo khối Ethereum hàng ngày](./daily_blocks.png)
 
 Số lượng khối trung bình được tạo ra hàng ngày trong khoảng thời gian này là ~5.874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Biểu đồ hiển thị việc tạo khối Ethereum hàng ngày](./avg_daily_blocks.png)
 
 Các truy vấn là:
 
@@ -220,7 +220,7 @@ Các khối bị giới hạn về kích thước. Mỗi khối có một giới
 
 Một cách để khái niệm hóa giới hạn gas của khối là coi nó như **nguồn cung** không gian khối có sẵn để gộp các giao dịch. Giới hạn gas của khối có thể được truy vấn và trực quan hóa từ năm 2016 đến nay:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Biểu đồ hiển thị giới hạn gas Ethereum trung bình theo thời gian](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 Sau đó là lượng Gas thực tế được sử dụng hàng ngày để trả cho việc tính toán được thực hiện trên Chuỗi Ethereum (ví dụ: gửi giao dịch, gọi một hợp đồng thông minh, việc đúc một token không thể thay thế (NFT)). Đây là **nhu cầu** đối với không gian khối Ethereum có sẵn:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Biểu đồ hiển thị lượng Gas Ethereum được sử dụng hàng ngày](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ Do đó, chúng ta có thể hiểu giá Gas như một hàm của nhu cầu đ�
 
 Cuối cùng, chúng ta có thể muốn truy vấn giá Gas trung bình hàng ngày cho Chuỗi Ethereum, tuy nhiên, làm như vậy sẽ dẫn đến thời gian truy vấn đặc biệt dài, vì vậy chúng ta sẽ lọc truy vấn của mình theo lượng Gas trung bình được trả cho mỗi giao dịch bởi Tổ chức Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Biểu đồ hiển thị lượng Gas sử dụng hàng ngày của Tổ chức Ethereum](./ef_daily_gas.png)
 
 Chúng ta có thể thấy giá Gas được trả cho tất cả các giao dịch được thực hiện đến địa chỉ của Tổ chức Ethereum trong những năm qua. Đây là truy vấn:
 

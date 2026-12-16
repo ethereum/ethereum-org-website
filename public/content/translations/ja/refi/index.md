@@ -20,7 +20,7 @@ summaryPoints:
 
 ReFiの基盤の1つは、Capital InstituteのJohn Fullerton氏が提唱した再生経済学（Regenerative Economics）の概念です。彼は、システムの健全性の基礎となる[相互に関連する8つの原則](https://capitalinstitute.org/8-principles-regenerative-economy/)を提案しました。
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![相互に関連する8つの原則](refi-regenerative-economy-diagram.png)
 
 ReFiプロジェクトは、[スマートコントラクト](/glossary/#smart-contract)と[分散型金融 (DeFi)](/glossary/#defi)アプリケーションを使用してこれらの原則を実現し、劣化したエコシステムの回復などの再生行動にインセンティブを与え、気候変動や生物多様性の喪失といった地球規模の課題に対する大規模な協調を促進します。
 

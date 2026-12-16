@@ -27,7 +27,7 @@ Cet examen détaillé couvre les contrats OpenZeppelin v3.3 (Solidity 0.6/0.7). 
 
 L'objectif d'un standard comme l'ERC-20 est de permettre de nombreuses implémentations de jetons qui sont interopérables entre les applications, comme les portefeuilles et les échanges décentralisés. Pour y parvenir, nous créons une [interface](https://www.geeksforgeeks.org/solidity/solidity-basics-of-interface/). Tout code qui doit utiliser le contrat de jeton peut utiliser les mêmes définitions dans l'interface et être compatible avec tous les contrats de jetons qui l'utilisent, qu'il s'agisse d'un portefeuille tel que MetaMask, d'une dapp telle qu'etherscan.io, ou d'un contrat différent tel qu'une réserve de liquidité.
 
-![Illustration of the ERC-20 interface](erc20_interface.png)
+![Illustration de l'interface ERC-20](erc20_interface.png)
 
 Si vous êtes un programmeur expérimenté, vous vous souvenez probablement avoir vu des constructions similaires en [Java](https://www.w3schools.com/java/java_interface.asp) ou même dans des [fichiers d'en-tête C](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html).
 

@@ -33,7 +33,7 @@ published: 2021-04-22
 
 1. ন্যাভ বার-এ "Select an app" নির্বাচন করে এবং "Create new app"-এ ক্লিক করে আপনার Alchemy ড্যাশবোর্ড-এর "Create new app" পেজে যান
 
-![Create your app](./alchemy-create-new-app.png)
+![আপনার অ্যাপ তৈরি করুন](./alchemy-create-new-app.png)
 
 2. আপনার অ্যাপের নাম দিন (আমরা “My First NFT!” বেছে নিয়েছি), একটি ছোট বিবরণ দিন এবং একটি ইউজ কেস বেছে নিন। এরপর, "Ethereum" সার্চ করুন এবং নেটওয়ার্ক নির্বাচন করুন। আমরা Sepolia ব্যবহার করব, যা অ্যাপ্লিকেশন ডেভেলপমেন্ট-এর জন্য প্রস্তাবিত টেস্টনেট (দেখুন [ইথেরিয়াম নেটওয়ার্ক](/developers/docs/networks/#ethereum-testnets))।
 
@@ -45,7 +45,7 @@ published: 2021-04-22
 
 আপনি বিনামূল্যে [এখানে](https://metamask.io/download) একটি মেটামাস্ক অ্যাকাউন্ট ডাউনলোড এবং তৈরি করতে পারেন। যখন আপনি একটি অ্যাকাউন্ট তৈরি করছেন, বা যদি আপনার আগে থেকেই একটি অ্যাকাউন্ট থাকে, তবে নেটওয়ার্ক নির্বাচন মেনু ব্যবহার করে "Sepolia" টেস্ট নেটওয়ার্ক-এ স্যুইচ করতে ভুলবেন না (যাতে আমরা আসল টাকা নিয়ে কাজ না করি)। যদি আপনি Sepolia তালিকাভুক্ত না দেখেন, তবে উপরের ডানদিকের কোণায় মেনুটি খুলুন, "Networks" নির্বাচন করুন এবং "Show test networks" টগল অন করুন (দেখুন [টেস্টনেট দেখার জন্য মেটামাস্ক-এর গাইড](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/))।
 
-![Set Sepolia as your network](./metamask-sepolia.png)
+![আপনার নেটওয়ার্ক হিসেবে Sepolia সেট করুন](./metamask-sepolia.png)
 
 ## ধাপ 4: একটি ফসেট থেকে ইথার যোগ করুন {#step-4-add-ether-from-a-faucet}
 
@@ -232,7 +232,7 @@ mkdir scripts
 
 - HTTP Alchemy এপিআই URL পেতে নিচে দেখুন এবং এটি আপনার ক্লিপবোর্ডে কপি করুন
 
-![Copy your Alchemy API URL](./copy-alchemy-api-url.mp4#842x480)
+![আপনার Alchemy API URL কপি করুন](./copy-alchemy-api-url.mp4#842x480)
 
 আপনার `.env` এখন এরকম দেখতে হওয়া উচিত:
 
@@ -364,11 +364,11 @@ Contract deployed to address: 0x4C5266cCc4b3F426965d2f51b6D910325a0E7650
 
 যদি আমরা [Sepolia Etherscan](https://sepolia.etherscan.io/)-এ যাই এবং আমাদের কন্ট্রাক্ট ঠিকানা সার্চ করি তবে আমরা দেখতে পাব যে এটি সফলভাবে ডিপ্লয় হয়েছে। যদি আপনি এটি সাথে সাথে দেখতে না পান, তবে অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন কারণ এতে কিছুটা সময় লাগতে পারে। ট্রানজ্যাকশন-টি দেখতে এরকম হবে:
 
-![View your transaction address on Etherscan](./etherscan-sepoila-contract-creation.png)
+![Etherscan-এ আপনার ট্রানজ্যাকশন ঠিকানা দেখুন](./etherscan-sepoila-contract-creation.png)
 
 From ঠিকানাটি আপনার মেটামাস্ক অ্যাকাউন্ট ঠিকানার সাথে মিলতে হবে এবং To ঠিকানায় “Contract Creation” লেখা থাকবে। যদি আমরা ট্রানজ্যাকশন-এ ক্লিক করি, তবে আমরা To ফিল্ডে আমাদের কন্ট্রাক্ট ঠিকানা দেখতে পাব:
 
-![View your contract address on Etherscan](./etherscan-sepolia-tx-details.png)
+![Etherscan-এ আপনার কন্ট্রাক্ট ঠিকানা দেখুন](./etherscan-sepolia-tx-details.png)
 
 দারুণ! আপনি এইমাত্র ইথেরিয়াম (টেস্টনেট) চেইন-এ আপনার নন-ফাঞ্জিবল টোকেন (NFT) স্মার্ট কন্ট্রাক্ট ডিপ্লয় করেছেন!
 

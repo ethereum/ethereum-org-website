@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>Примітка: Етеріум регулярно використовує <a href="https://wikipedia.org/wiki/Hash_function">хеш-функції</a> для створення значень фіксованого розміру («хешів»). Хеші відіграють важливу роль в Етеріумі, але поки що ви можете сміливо вважати їх унікальними ідентифікаторами.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Схема, що зображує блокчейн, включно з даними всередині кожного блоку](./blockchain-diagram.png)
 
 _Блокчейн — це, по суті, зв'язний список; кожен блок має посилання на попередній блок._
 
@@ -61,7 +61,7 @@ Python-розробники, які хочуть взаємодіяти з Ет�
 
 [Клієнти Етеріуму](/developers/docs/nodes-and-clients/) можна налаштувати так, щоб вони були доступні через [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP або Websockets, тому Web3.py повинен відображати цю конфігурацію. Web3.py називає ці варіанти підключення **провайдерами**. Вам потрібно буде вибрати одного з трьох провайдерів, щоб зв'язати екземпляр Web3.py з вашим вузлом.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Схема, яка показує, як Web3.py використовує IPC для підключення вашого застосунку до вузла Етеріуму](./web3py-and-nodes.png)
 
 _Налаштуйте вузол Етеріуму та Web3.py для зв'язку через один і той самий протокол, наприклад, IPC на цій діаграмі._
 
@@ -164,7 +164,7 @@ Out[3]: Decimal('0.5')
 
 Хоча це один із «реальних» способів зробити це, процес синхронізації займає години і є непотрібним, якщо вам просто потрібне середовище для розробки. Для цієї мети Web3.py пропонує четвертого провайдера — **EthereumTesterProvider**. Цей тестовий провайдер підключається до симульованого вузла Етеріуму з послабленими дозволами та фальшивою валютою для гри.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Схема, яка показує, як EthereumTesterProvider з'єднує ваш застосунок Web3.py із симульованим вузлом Етеріуму](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider підключається до симульованого вузла і є зручним для швидкого створення середовищ розробки._
 

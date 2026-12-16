@@ -8,6 +8,7 @@
   "account-wallet-statement": "Sign in to ethereum.org. This signature costs nothing and can't move funds.",
   "account-wallet-taken": "This wallet is already used by another account.",
   "account-error": "Something went wrong. Please try again.",
+  "account-error-busy": "Too many attempts right now. Please try again later.",
   "account-passkey-default-name": "Passkey",
   "account-methods-title": "Ways to sign in",
   "account-methods-hint": "Add a second passkey or a wallet as a backup, so losing a device doesn't lose your account.",
@@ -40,5 +41,9 @@
   "account-name-link": "A name can't look like a link or an email address.",
   "account-name-reserved": "That name could pass for ethereum.org or its team. Try another.",
   "account-name-language": "That name includes a word we don't allow. Try another.",
+  "account-name-step-title": "Pick a display name",
+  "account-name-step-description": "It's how you show up on your profile. We picked one to start: keep it, shuffle for another or type your own. You can change it anytime on your profile.",
+  "account-name-shuffle": "Suggest another name",
+  "account-name-step-continue": "Continue",
   "account-name-edit": "Edit display name"
 }

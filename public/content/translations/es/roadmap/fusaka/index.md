@@ -53,7 +53,7 @@ Las bifurcaciones de solo parámetros de blob pueden ser configuradas por los cl
 
 Cuando se agregaron blobs por primera vez a la red en la actualización Dencun, el objetivo era 3. Eso se incrementó a 6 en Pectra y, después de Fusaka, ahora se puede aumentar a un ritmo sostenible independientemente de estas importantes actualizaciones de la red.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Gráfico que muestra la cantidad promedio de blobs por bloque y el aumento de los objetivos con las actualizaciones](./average-blob-count-per-block.webp)
 
 Fuente del gráfico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

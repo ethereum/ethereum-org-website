@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![電腦螢幕上的以太坊標誌](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![以太坊機器人圖片](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![走路的圖片](./walking.png)
 
 </div>
 

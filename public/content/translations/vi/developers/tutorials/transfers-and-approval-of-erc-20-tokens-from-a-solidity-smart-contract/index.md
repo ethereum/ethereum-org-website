@@ -7,16 +7,14 @@ skill: intermediate
 breadcrumb: "Chuyển ERC-20"
 lang: vi
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-Trong hướng dẫn trước, chúng ta đã tìm hiểu [cấu trúc của một token ERC-20 trong Solidity](/developers/tutorials/understand-the-erc-20-token-smart-contract/) trên chuỗi khối Ethereum. Trong bài viết này, chúng ta sẽ xem cách sử dụng một hợp đồng thông minh để tương tác với một token bằng ngôn ngữ Solidity.
+Trong hướng dẫn trước, chúng ta đã nghiên cứu [cấu trúc của một token ERC-20 trong Solidity](/developers/tutorials/erc20-annotated-code/) trên Chuỗi khối Ethereum. Trong bài viết này, chúng ta sẽ xem cách có thể sử dụng một hợp đồng thông minh để tương tác với một token bằng ngôn ngữ Solidity.
 
-Đối với hợp đồng thông minh này, chúng ta sẽ tạo một sàn giao dịch phi tập trung (DEX) mô phỏng thực tế, nơi người dùng có thể giao dịch ether để lấy [token ERC-20](/developers/docs/standards/tokens/erc-20/) mới được triển khai của chúng ta.
+Đối với hợp đồng thông minh này, chúng ta sẽ tạo một sàn giao dịch phi tập trung (DEX) mô phỏng thực tế, nơi người dùng có thể giao dịch ether lấy [token ERC-20](/developers/docs/standards/tokens/erc-20/) mới được triển khai của chúng ta.
 
-Trong hướng dẫn này, chúng ta sẽ sử dụng mã đã viết ở hướng dẫn trước làm cơ sở. DEX của chúng ta sẽ khởi tạo một phiên bản của hợp đồng trong hàm khởi tạo của nó và thực hiện các thao tác:
+Đối với hướng dẫn này, chúng ta sẽ sử dụng một bản triển khai ERC-20 tối giản làm cơ sở. DEX của chúng ta sẽ khởi tạo một phiên bản của hợp đồng trong hàm khởi tạo của nó và thực hiện các hoạt động:
 
 - hoán đổi token lấy ether
 - hoán đổi ether lấy token
@@ -24,7 +22,8 @@ Trong hướng dẫn này, chúng ta sẽ sử dụng mã đã viết ở hướ
 Chúng ta sẽ bắt đầu mã sàn giao dịch phi tập trung của mình bằng cách thêm cơ sở mã ERC20 đơn giản:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -56,12 +55,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -101,7 +100,7 @@ contract ERC20Basic is IERC20 {
 
 ```
 
-Hợp đồng thông minh DEX mới của chúng ta sẽ triển khai ERC-20 và nhận tất cả nguồn cung:
+Hợp đồng thông minh DEX mới của chúng ta sẽ triển khai ERC-20 và nhận toàn bộ nguồn cung:
 
 ```solidity
 contract DEX {
@@ -126,18 +125,18 @@ contract DEX {
 }
 ```
 
-Vậy là bây giờ chúng ta đã có DEX và nó có sẵn toàn bộ dự trữ token. Hợp đồng có hai hàm:
+Vì vậy, bây giờ chúng ta đã có DEX và nó có sẵn toàn bộ dự trữ token. Hợp đồng có hai hàm:
 
 - `buy`: Người dùng có thể gửi ether và nhận lại token
 - `sell`: Người dùng có thể quyết định gửi token để nhận lại ether
 
 ## Hàm mua (buy) {#the-buy-function}
 
-Hãy lập trình hàm mua. Trước tiên, chúng ta cần kiểm tra số lượng ether mà thông điệp chứa và xác minh rằng hợp đồng sở hữu đủ token cũng như thông điệp có chứa một lượng ether. Nếu hợp đồng sở hữu đủ token, nó sẽ gửi số lượng token đó cho người dùng và phát ra sự kiện `Bought`.
+Hãy lập trình hàm mua. Trước tiên, chúng ta sẽ cần kiểm tra số lượng ether mà thông điệp chứa và xác minh rằng hợp đồng sở hữu đủ token và thông điệp có chứa một lượng ether. Nếu hợp đồng sở hữu đủ token, nó sẽ gửi số lượng token cho người dùng và phát ra sự kiện `Bought`.
 
-Lưu ý rằng nếu chúng ta gọi hàm yêu cầu (require) trong trường hợp có lỗi, số ether đã gửi sẽ trực tiếp bị hoàn nguyên và trả lại cho người dùng.
+Lưu ý rằng nếu chúng ta gọi hàm require trong trường hợp có lỗi, ether đã gửi sẽ trực tiếp bị hoàn nguyên và trả lại cho người dùng.
 
-Để giữ cho mọi thứ đơn giản, chúng ta chỉ hoán đổi 1 token lấy 1 Wei.
+Để giữ cho mọi thứ đơn giản, chúng ta hoán đổi 1 đơn vị cơ sở của token lấy 1 Wei. Vì token có 18 chữ số thập phân, giống như ether, việc gửi 1 ether sẽ mua được chính xác 1 token.
 
 ```solidity
 function buy() payable public {
@@ -145,68 +144,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
 Trong trường hợp mua thành công, chúng ta sẽ thấy hai sự kiện trong giao dịch: Sự kiện `Transfer` của token và sự kiện `Bought`.
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![Hai sự kiện trong giao dịch: Transfer và Bought](./transfer-and-bought-events.png)
 
 ## Hàm bán (sell) {#the-sell-function}
 
-Hàm chịu trách nhiệm bán trước tiên sẽ yêu cầu người dùng đã chấp thuận số lượng bằng cách gọi hàm chấp thuận (approve) từ trước. Việc chấp thuận chuyển yêu cầu token ERC20Basic được khởi tạo bởi DEX phải được người dùng gọi. Điều này có thể đạt được bằng cách trước tiên gọi hàm `token()` của hợp đồng DEX để lấy địa chỉ nơi DEX đã triển khai hợp đồng ERC20Basic có tên là `token`. Sau đó, chúng ta tạo một phiên bản của hợp đồng đó trong phiên làm việc của mình và gọi hàm `approve` của nó. Tiếp theo, chúng ta có thể gọi hàm `sell` của DEX và hoán đổi token của chúng ta để lấy lại ether. Ví dụ, đây là cách nó hoạt động trong một phiên tương tác Brownie:
+Hàm chịu trách nhiệm bán trước tiên sẽ yêu cầu người dùng đã chấp thuận số lượng bằng cách gọi hàm approve từ trước. Việc chấp thuận chuyển yêu cầu token ERC20Basic được khởi tạo bởi DEX phải được người dùng gọi. Điều này có thể đạt được bằng cách trước tiên gọi hàm `token()` của hợp đồng DEX để lấy địa chỉ nơi DEX đã triển khai hợp đồng ERC20Basic có tên là `token`. Sau đó, chúng ta gọi hàm `approve` của nó. Tiếp theo, chúng ta có thể gọi hàm `sell` của DEX và hoán đổi token của chúng ta trở lại thành ether.
 
-```python
-#### Python trong bảng điều khiển Brownie tương tác...
+Trong Remix, sao chép địa chỉ được trả về bởi `token()`, chọn `ERC20Basic` trong danh sách hợp đồng của bảng Deploy & Run, dán địa chỉ vào **At Address** và gọi `approve` từ đó. Từ dòng lệnh, bạn có thể làm điều tương tự với [Foundry](https://getfoundry.sh/introduction/installation): lưu toàn bộ mã ở cuối hướng dẫn này dưới dạng `src/DEX.sol` trong một dự án mới (`forge init dex`), sau đó bắt đầu một Chuỗi phát triển cục bộ trong một terminal riêng biệt:
 
-# triển khai DEX
-dex = DEX.deploy({'from':account1})
-
-# gọi hàm buy để hoán đổi ether lấy token
-# 1e18 là 1 ether được tính bằng Wei
-dex.buy({'from': account2, 1e18})
-
-# lấy địa chỉ triển khai cho token ERC-20
-# đã được triển khai trong quá trình tạo hợp đồng DEX
-# dex.token() trả về địa chỉ đã được triển khai cho token
-token = ERC20Basic.at(dex.token())
-
-# gọi hàm chấp thuận của token
-# chấp thuận địa chỉ dex làm người chi tiêu
-# và số lượng token của bạn mà nó được phép chi tiêu
-token.approve(dex.address, 3e18, {'from':account2})
-
+```sh
+anvil
 ```
 
-Sau đó, khi hàm bán được gọi, chúng ta sẽ kiểm tra xem việc chuyển từ địa chỉ người gọi đến địa chỉ hợp đồng có thành công hay không và sau đó gửi lại Ether cho địa chỉ người gọi.
+Anvil in ra một danh sách các tài khoản thử nghiệm đã được cấp vốn và khóa riêng tư của chúng. Sử dụng hai trong số đó để triển khai DEX, mua token và chấp thuận cho DEX chi tiêu chúng:
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
+
+# triển khai DEX
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
+
+# sao chép Địa chỉ "Deployed to" từ đầu ra bên trên
+export DEX=<DEX contract address>
+
+# gọi hàm buy để hoán đổi ether lấy token
+# 1ether bằng 10^18 Wei, vì vậy lệnh này mua trọn 1 token
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# lấy Địa chỉ triển khai cho token ERC-20
+# đã được triển khai trong quá trình tạo hợp đồng DEX
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
+
+# gọi hàm approve của token
+# chấp thuận Địa chỉ dex làm người chi tiêu
+# và số lượng token của bạn mà nó được phép chi tiêu
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+```
+
+Sau đó, khi hàm bán được gọi, chúng ta sẽ kiểm tra xem việc chuyển từ địa chỉ người gọi đến địa chỉ hợp đồng có thành công hay không và sau đó gửi ether trở lại địa chỉ người gọi. Ether được gửi cuối cùng, sau tất cả các kiểm tra và thay đổi trạng thái, tuân theo [mẫu checks-effects-interactions](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern). Chúng ta gửi nó bằng một `call` cấp thấp và kiểm tra xem nó có thành công hay không, vì `transfer` đã không còn được dùng trong các phiên bản Solidity gần đây.
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
 ```
 
-Nếu mọi thứ hoạt động tốt, bạn sẽ thấy 2 sự kiện (một `Transfer` và `Sold`) trong giao dịch, đồng thời số dư token và số dư ether của bạn được cập nhật.
+Với Foundry, việc hoán đổi ngược lại trông như thế này:
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# kiểm tra số dư của tài khoản thứ hai
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
+```
+
+Nếu mọi thứ hoạt động, bạn sẽ thấy 2 sự kiện (một `Transfer` và `Sold`) trong giao dịch và số dư token cũng như số dư ether của bạn được cập nhật.
+
+![Hai sự kiện trong giao dịch: Transfer và Sold](./transfer-and-sold-events.png)
 
 <Divider />
 
-Từ hướng dẫn này, chúng ta đã thấy cách kiểm tra số dư và hạn mức của một token ERC-20, cũng như cách gọi `Transfer` và `TransferFrom` của một hợp đồng thông minh ERC20 bằng cách sử dụng giao diện.
+Từ hướng dẫn này, chúng ta đã thấy cách kiểm tra số dư và hạn mức của một token ERC-20 và cũng như cách gọi `Transfer` và `TransferFrom` của một hợp đồng thông minh ERC20 bằng cách sử dụng giao diện.
 
-Sau khi bạn thực hiện một giao dịch, chúng tôi có một hướng dẫn JavaScript để [chờ và lấy thông tin chi tiết về các giao dịch](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/) đã được thực hiện đối với hợp đồng của bạn và một [hướng dẫn để giải mã các sự kiện được tạo ra bởi việc chuyển token hoặc bất kỳ sự kiện nào khác](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/) miễn là bạn có ABI.
+Lưu ý rằng DEX kiểm tra `bool` được trả về bởi `transfer` và `transferFrom`. Một số token trong thực tế không tuân theo tiêu chuẩn một cách chính xác và không trả về gì cả; khi hợp đồng của bạn phải làm việc với các token ERC-20 tùy ý, hãy sử dụng một wrapper như [SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20) của OpenZeppelin.
+
+Khi bạn thực hiện một giao dịch, bạn có thể sử dụng một Thư viện JavaScript như Viem để [chờ giao dịch được đưa vào một khối](https://viem.sh/docs/actions/public/waitForTransactionReceipt) và để [giải mã các sự kiện](https://viem.sh/docs/contract/parseEventLogs) được tạo ra bởi các lần chuyển token hoặc bất kỳ sự kiện nào khác, miễn là bạn có ABI. Xem thêm [ghi nhật ký dữ liệu từ các hợp đồng thông minh bằng các sự kiện](/developers/tutorials/logging-events-smart-contracts/).
 
 Dưới đây là toàn bộ mã cho hướng dẫn:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -238,12 +263,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -298,7 +323,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -306,9 +331,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

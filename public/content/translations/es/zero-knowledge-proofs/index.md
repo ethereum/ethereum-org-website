@@ -140,27 +140,29 @@ Pero en los casos en que el coordinador sigue siendo honesto, MACI representa un
 
 ## ¿Cómo funcionan las pruebas de conocimiento cero? {#how-do-zero-knowledge-proofs-work}
 
-Una prueba de conocimiento cero le permite probar la verdad de una afirmación sin compartir el contenido de la afirmación ni revelar cómo descubrió la verdad. Para hacer esto posible, los protocolos de conocimiento cero se basan en algoritmos que toman algunos datos como entrada y devuelven «verdadero» o «falso» como salida.
+Una prueba de conocimiento cero le permite demostrar la veracidad de una afirmación sin compartir el contenido de la misma ni revelar cómo descubrió la verdad. Para que esto sea posible, los protocolos de conocimiento cero se basan en algoritmos que toman algunos datos como entrada y devuelven «verdadero» o «falso» como salida.
 
-Un protocolo de conocimiento cero debe cumplir con los siguientes criterios:
+Un protocolo de conocimiento cero debe cumplir los siguientes criterios:
 
-1. **Integridad**: Si la entrada es válida, el protocolo de conocimiento cero siempre devuelve «verdadero». Por lo tanto, si la afirmación subyacente es cierta, y el probador y el verificador actúan honestamente, la prueba puede ser aceptada.
+1. **Completitud**: Si la entrada es válida, el protocolo de conocimiento cero siempre devuelve «verdadero». Por lo tanto, si la afirmación subyacente es verdadera, y el probador y el verificador actúan honestamente, la prueba puede ser aceptada.
 
-2. **Solidez**: Si la entrada es inválida, es teóricamente imposible engañar al protocolo de conocimiento cero para que devuelva «verdadero». Por lo tanto, un probador mentiroso no puede engañar a un verificador honesto para que crea que una afirmación inválida es válida (excepto con un margen de probabilidad minúsculo).
+2. **Solidez**: Si la entrada es inválida, es teóricamente imposible engañar al protocolo de conocimiento cero para que devuelva «verdadero». Por lo tanto, un probador que miente no puede engañar a un verificador honesto para que crea que una afirmación inválida es válida (excepto con un margen de probabilidad minúsculo).
 
-3. **Conocimiento cero**: El verificador no aprende nada sobre una afirmación más allá de su validez o falsedad (tienen «conocimiento cero» de la afirmación). Este requisito también evita que el verificador derive la entrada original (el contenido de la afirmación) a partir de la prueba.
+3. **Conocimiento cero**: El verificador no aprende nada sobre una afirmación más allá de su validez o falsedad (tiene «conocimiento cero» de la afirmación). Este requisito también evita que el verificador derive la entrada original (el contenido de la afirmación) a partir de la prueba.
 
 En su forma básica, una prueba de conocimiento cero se compone de tres elementos: **testigo**, **desafío** y **respuesta**.
 
-- **Testigo**: Con una prueba de conocimiento cero, el probador quiere probar el conocimiento de alguna información oculta. La información secreta es el «testigo» de la prueba, y el conocimiento asumido del testigo por parte del probador establece un conjunto de preguntas que solo pueden ser respondidas por una parte con conocimiento de la información. Por lo tanto, el probador inicia el proceso de prueba eligiendo aleatoriamente una pregunta, calculando la respuesta y enviándola al verificador.
+- **Testigo**: Con una prueba de conocimiento cero, el probador quiere demostrar el conocimiento de alguna información oculta. La información secreta es el «testigo» de la prueba, y el supuesto conocimiento del testigo por parte del probador establece un conjunto de preguntas que solo pueden ser respondidas por una parte que conozca la información. Por lo tanto, el probador inicia el proceso de prueba eligiendo una pregunta al azar, calculando la respuesta y enviándola al verificador.
 
-- **Desafío**: El verificador elige aleatoriamente otra pregunta del conjunto y le pide al probador que la responda.
+- **Desafío**: El verificador elige al azar otra pregunta del conjunto y le pide al probador que la responda.
 
-- **Respuesta**: El probador acepta la pregunta, calcula la respuesta y se la devuelve al verificador. La respuesta del probador permite al verificador comprobar si el primero realmente tiene acceso al testigo. Para asegurarse de que el probador no esté adivinando a ciegas y obteniendo las respuestas correctas por casualidad, el verificador elige más preguntas para hacer. Al repetir esta interacción muchas veces, la posibilidad de que el probador finja el conocimiento del testigo disminuye significativamente hasta que el verificador esté satisfecho.
+- **Respuesta**: El probador acepta la pregunta, calcula la respuesta y se la devuelve al verificador. La respuesta del probador permite al verificador comprobar si el primero realmente tiene acceso al testigo. Para asegurarse de que el probador no está adivinando a ciegas y obteniendo las respuestas correctas por casualidad, el verificador elige más preguntas para hacer. Al repetir esta interacción muchas veces, la posibilidad de que el probador finja conocer al testigo se reduce significativamente hasta que el verificador queda satisfecho.
 
-Lo anterior describe la estructura de una «prueba de conocimiento cero interactiva». Los primeros protocolos de conocimiento cero utilizaban pruebas interactivas, donde la verificación de la validez de una afirmación requería una comunicación de ida y vuelta entre probadores y verificadores.
+Lo anterior describe la estructura de una «prueba de conocimiento cero interactiva». Los primeros protocolos de conocimiento cero utilizaban pruebas interactivas, donde la verificación de la validez de una afirmación requería una comunicación de ida y vuelta entre los probadores y los verificadores.
 
-Un buen ejemplo que ilustra cómo funcionan las pruebas interactivas es la famosa [historia de la cueva de Alí Babá](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. En la historia, Peggy (la probadora) quiere probarle a Victor (el verificador) que conoce la frase secreta para abrir una puerta mágica sin revelar la frase.
+Un buen ejemplo que ilustra cómo funcionan las pruebas interactivas es la famosa [historia de la cueva de Alí Babá](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) de Jean-Jacques Quisquater. En la historia, Peggy (la probadora) quiere demostrarle a Victor (el verificador) que conoce la frase secreta para abrir una puerta mágica sin revelar la frase. La cueva tiene forma de anillo con la puerta en la parte posterior. Peggy entra por cualquiera de los lados mientras Victor espera afuera, luego Victor grita por qué lado debería regresar. Si ella conoce la frase, siempre puede hacerlo; si no la conoce, solo tiene un 50 % de posibilidades en cada ronda, por lo que después de muchas rondas Victor se convence sin haber escuchado nunca la frase.
+
+<ZkProofGameDiagram />
 
 ### Pruebas de conocimiento cero no interactivas {#non-interactive-zero-knowledge-proofs}
 

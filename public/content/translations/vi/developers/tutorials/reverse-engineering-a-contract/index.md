@@ -20,7 +20,7 @@ Có các trình biên dịch ngược, nhưng chúng không phải lúc nào cũ
 
 Bạn có thể lấy các mã lệnh bằng cách truy cập Etherscan cho hợp đồng, nhấp vào tab **Contract** và sau đó chọn **Switch to Opcodes View**. Bạn sẽ nhận được một chế độ xem với mỗi mã lệnh trên một dòng.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Chế độ xem mã lệnh từ Etherscan](opcode-view.png)
 
 Tuy nhiên, để có thể hiểu được các lệnh nhảy, bạn cần biết vị trí của từng mã lệnh trong mã. Để làm điều đó, một cách là mở Google Spreadsheet và dán các mã lệnh vào cột C. [Bạn có thể bỏ qua các bước sau bằng cách tạo một bản sao của bảng tính đã được chuẩn bị sẵn này](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Nhưng chúng ta biết bất kỳ chức năng nào khác đều được cung 
 
 Khi chúng ta [xem xét một hợp đồng](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f), chúng ta cũng có thể thấy giao dịch đã tạo ra nó.
 
-![Click the create transaction](create-tx.png)
+![Nhấp vào giao dịch tạo](create-tx.png)
 
 Nếu chúng ta nhấp vào giao dịch đó, và sau đó là tab **Trạng thái**, chúng ta có thể thấy các giá trị ban đầu của các tham số. Cụ thể, chúng ta có thể thấy rằng Storage[3] chứa [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Hợp đồng đó chắc chắn chứa chức năng còn thiếu. Chúng ta có thể hiểu nó bằng cách sử dụng cùng các công cụ mà chúng ta đã sử dụng cho hợp đồng đang được điều tra.
 
@@ -720,7 +720,7 @@ Vì vậy, có vẻ như hợp đồng cố gắng gửi ETH đến `_param2`. N
 
 Ở cuối hàm, chúng ta thấy một mục nhật ký đang được tạo. [Hãy xem các mục nhật ký được tạo](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) và lọc theo chủ đề bắt đầu bằng `0xdbd5...`. Nếu chúng ta [nhấp vào một trong các giao dịch đã tạo ra mục như vậy](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274), chúng ta thấy rằng nó thực sự trông giống như một yêu cầu nhận - tài khoản đã gửi một thông điệp đến hợp đồng mà chúng ta đang dịch ngược, và đổi lại nhận được ETH.
 
-![A claim transaction](claim-tx.png)
+![Một giao dịch yêu cầu nhận](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

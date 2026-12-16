@@ -75,26 +75,26 @@ Sio tu kwamba vichunguzi vya bloku vitakupa data kuhusu matumizi ya Gesi katika 
 
 ### Miamala {#transactions}
 
-Vichunguzi vya bloku vimekuwa mahali pa kawaida kwa watu kufuatilia maendeleo ya miamala yao. Hiyo ni kwa sababu kiwango cha maelezo unayoweza kupata hutoa uhakika wa ziada. Data ya muamala inajumuisha:
+Vichunguzi vya bloku vimekuwa mahali pa kawaida kwa watu kufuatilia maendeleo ya miamala yao. Hiyo ni kwa sababu kiwango cha maelezo unachoweza kupata hutoa uhakika wa ziada. Data ya muamala inajumuisha:
 
 **Data ya kawaida**
 
-- Heshi ya muamala - Heshi inayozalishwa wakati muamala unawasilishwa
-- Hali - Kiashiria cha iwapo muamala unasubiri, umeshindwa au umefaulu
+- Heshi ya muamala - Heshi inayozalishwa wakati muamala unapowasilishwa
+- Hali - Kiashiria cha ikiwa muamala unasubiri, umeshindwa au umefaulu
 - Kitalu - Kitalu ambacho muamala umejumuishwa
 - Muhuri wa muda - Muda ambao muamala ulijumuishwa kwenye kitalu kilichopendekezwa na mthibitishaji
 - Kutoka - Anwani ya akaunti iliyowasilisha muamala
 - Kwenda - Anwani ya mpokeaji au mkataba mahiri ambao muamala unaingiliana nao
 - Tokeni zilizohamishwa - Orodha ya tokeni zilizohamishwa kama sehemu ya muamala
 - Thamani - Jumla ya thamani ya ETH inayohamishwa
-- Ada ya muamala - Kiasi kinacholipwa kwa mthibitishaji ili kuchakata muamala (hukokotolewa kwa bei ya gesi\*gesi iliyotumika)
+- Ada ya muamala - Jumla ya ada iliyolipwa kwa ajili ya muamala (hukokotolewa kwa bei ya gesi\*gesi iliyotumika). Sehemu ya ada ya msingi huchomwa, na ada ya kipaumbele pekee ndiyo huenda kwa mthibitishaji
 
 **Data ya hali ya juu**
 
 - Kikomo cha gesi - Idadi ya juu zaidi ya uniti za gesi ambazo muamala huu unaweza kutumia
 - Gesi iliyotumika - Kiasi halisi cha uniti za gesi ambazo muamala ulitumia
 - Bei ya gesi - Bei iliyowekwa kwa kila uniti ya gesi
-- Nonsi - Nambari ya muamala kwa anwani ya `from` (kumbuka hii inaanzia 0 hivyo nonsi ya `100` kwa kweli itakuwa muamala wa 101 uliowasilishwa na akaunti hii)
+- Nonsi - Nambari ya muamala kwa anwani ya `from` (kumbuka hii huanza na 0 hivyo nonsi ya `100` kwa kweli itakuwa muamala wa 101 uliowasilishwa na akaunti hii)
 - Data ya ingizo - Taarifa yoyote ya ziada inayohitajika na muamala
 
 ### Akaunti {#accounts}

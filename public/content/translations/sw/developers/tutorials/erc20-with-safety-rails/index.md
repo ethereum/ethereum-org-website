@@ -18,7 +18,7 @@ Kumbuka kwamba ingawa tutatumia [mkataba wa tokeni wa ERC-20 wa OpenZeppelin](ht
 Ikiwa unataka kuona msimbo kamili wa chanzo:
 
 1. Fungua [Remix IDE](https://remix.ethereum.org/).
-2. Bofya ikoni ya clone github (![clone github icon](icon-clone.png)).
+2. Bofya ikoni ya clone github (![ikoni ya clone GitHub](icon-clone.png)).
 3. Nakili (clone) hazina ya GitHub `https://github.com/qbzzt/20220815-erc20-safety-rails`.
 4. Fungua **contracts > erc20-safety-rails.sol**.
 

@@ -69,7 +69,7 @@ summaryPoints:
 
 على <span dir="ltr">ethereum.org</span>، **تُستخدم <span dir="ltr">NFTs</span> لإثبات أن الأشخاص قد ساهموا بشكل هادف** في مستودع <span dir="ltr">GitHub</span> الخاص بنا (برمجة الموقع، كتابة أو تعديل مقال...)، أو ترجمة محتوانا، أو حضور مكالمات مجتمعنا، ولدينا حتى اسم نطاق <span dir="ltr">NFT</span> الخاص بنا. إذا ساهمت في <span dir="ltr">ethereum.org</span>، يمكنك المطالبة بـ <span dir="ltr">NFT</span> من نوع [<span dir="ltr">POAP</span>](/glossary/#poap). استخدمت بعض لقاءات الكريبتو <span dir="ltr">POAPs</span> كتذاكر. [المزيد حول المساهمة](/contributing/#poap). يمكنك أيضًا استكشاف صفحة [مقتنيات <span dir="ltr">ethereum.org</span>](/collectibles/) الخاصة بنا لرؤية <span dir="ltr">NFTs</span> لإنجازات المجتمع.
 
-![ethereum.org POAP](./poap.png)
+![POAP ethereum.org](./poap.png)
 
 يحتوي هذا الموقع أيضًا على اسم نطاق بديل مدعوم بـ <span dir="ltr">NFTs</span>، وهو **<span dir="ltr">ethereum.eth</span>**. يُدار عنوان `.org` الخاص بنا مركزيًا بواسطة مزود نظام أسماء النطاقات (<span dir="ltr">DNS</span>)، بينما يتم تسجيل <span dir="ltr">ethereum</span>`.eth` على إيثيريوم عبر خدمة أسماء إيثيريوم (<span dir="ltr">ENS</span>). وهو مملوك ومُدار من قبلنا. [تحقق من سجل <span dir="ltr">ENS</span> الخاص بنا](https://app.ens.domains/name/ethereum.eth)
 

@@ -27,7 +27,7 @@ Dieser Durchlauf behandelt OpenZeppelin Contracts v3.3 (Solidity 0.6/0.7). Wenn 
 
 Der Zweck eines Standards wie ERC-20 ist es, viele Token-Implementierungen zu ermöglichen, die über Anwendungen hinweg interoperabel sind, wie Wallets und dezentrale Börsen. Um das zu erreichen, erstellen wir eine [Schnittstelle](https://www.geeksforgeeks.org/solidity/solidity-basics-of-interface/). Jeder Code, der den Token-Vertrag nutzen muss, kann dieselben Definitionen in der Schnittstelle verwenden und mit allen Token-Verträgen kompatibel sein, die diese nutzen, sei es eine Wallet wie MetaMask, eine dapp wie etherscan.io oder ein anderer Vertrag wie ein Liquiditätspool.
 
-![Illustration of the ERC-20 interface](erc20_interface.png)
+![Illustration der ERC-20-Schnittstelle](erc20_interface.png)
 
 Wenn Sie ein erfahrener Programmierer sind, erinnern Sie sich wahrscheinlich daran, ähnliche Konstrukte in [Java](https://www.w3schools.com/java/java_interface.asp) oder sogar in [C-Header-Dateien](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html) gesehen zu haben.
 

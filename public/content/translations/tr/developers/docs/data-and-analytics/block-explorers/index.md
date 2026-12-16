@@ -83,19 +83,19 @@ Blok gezginleri, insanların işlemlerinin ilerlemesini takip etmeleri için yay
 - Durum - İşlemin beklemede, başarısız veya başarılı olup olmadığının bir göstergesi
 - Blok - İşlemin dahil edildiği blok
 - Zaman damgası - Bir işlemin bir doğrulayıcı tarafından teklif edilen bir bloğa dahil edildiği zaman
-- Gönderen - İşlemi gönderen hesabın adresi
-- Alıcı - İşlemin etkileşime girdiği alıcının veya akıllı sözleşmenin adresi
+- Kimden - İşlemi gönderen hesabın adresi
+- Kime - İşlemin etkileşime girdiği alıcının veya akıllı sözleşmenin adresi
 - Transfer edilen token'lar - İşlemin bir parçası olarak transfer edilen token'ların bir listesi
 - Değer - Transfer edilen toplam ETH değeri
-- İşlem ücreti - İşlemi gerçekleştirmesi için doğrulayıcıya ödenen miktar (gas fiyatı\*kullanılan gaz ile hesaplanır)
+- İşlem ücreti - İşlem için ödenen toplam ücret (gas fiyatı\*kullanılan gaz ile hesaplanır). Taban ücret kısmı yakılır ve doğrulayıcıya yalnızca öncelik ücreti (bahşiş) gider
 
 **Gelişmiş veriler**
 
 - Gaz limiti - Bu işlemin tüketebileceği maksimum gaz birimi sayısı
 - Kullanılan gaz - İşlemin tükettiği gerçek gaz birimi miktarı
 - Gas fiyatı - Gaz birimi başına belirlenen fiyat
-- Nonce - `from` adresi için işlem numarası (bunun 0'dan başladığını unutmayın, bu nedenle `100` değerindeki bir nonce aslında bu hesap tarafından gönderilen 101. işlem olacaktır)
-- Girdi verisi - İşlem tarafından gereksinim duyulan herhangi bir ekstra bilgi
+- Nonce - `from` adresi için işlem numarası (bunun 0'dan başladığını unutmayın, bu nedenle `100` olan bir nonce aslında bu hesap tarafından gönderilen 101. işlem olacaktır)
+- Girdi verileri - İşlem için gereken herhangi bir ekstra bilgi
 
 ### Hesaplar {#accounts}
 

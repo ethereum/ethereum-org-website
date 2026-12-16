@@ -73,17 +73,17 @@ Nejlepším postupem, jak se tomu vyhnout, je pečlivě kontrolovat URL adresy n
 
 Podvodné tokeny mají obvykle nepatrné fondy likvidity, pokud vůbec nějaké, protože podvodníci nechtějí riskovat skutečná aktiva. Například fond `ARB`/`ETH` na Uniswapu drží zhruba milion dolarů ([aktuální hodnotu najdete zde](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) a nákup nebo prodej malého množství nezmění cenu:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Nákup legitimního tokenu](./uniswap-real.png)
 
 Když se ale pokusíte koupit podvodný token `wARB`, i nepatrný nákup by změnil cenu o více než 90 %:
 
-![Buying a scam token](./uniswap-scam.png)
+![Nákup podvodného tokenu](./uniswap-scam.png)
 
 To je další důkaz, který nám ukazuje, že `wARB` pravděpodobně není legitimní token.
 
 3. **Podívejte se na Etherscan**. Mnoho podvodných tokenů již bylo komunitou identifikováno a nahlášeno. Takové tokeny jsou [označeny na Etherscanu](https://info.etherscan.com/etherscan-token-reputation/). Ačkoli Etherscan není autoritativním zdrojem pravdy (je přirozeností decentralizovaných sítí, že nemůže existovat autoritativní zdroj legitimity), tokeny, které Etherscan identifikuje jako podvody, jimi pravděpodobně skutečně jsou.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Podvodný token na Etherscanu](./etherscan-scam.png)
 
 ## Závěr {#conclusion}
 

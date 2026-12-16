@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  ন্যাভ বারে "Select an app" নির্বাচন করে এবং "Create new app"-এ ক্লিক করে আপনার Alchemy ড্যাশবোর্ডের "Create new app" পেজে যান
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world অ্যাপ তৈরি](./hello-world-create-app.png)
 
 2. আপনার অ্যাপের নাম দিন “Hello World”, একটি সংক্ষিপ্ত বিবরণ দিন এবং একটি ইউজ কেস বেছে নিন, যেমন, "Infra & Tooling"। এরপর, "Ethereum" সার্চ করুন এবং নেটওয়ার্ক নির্বাচন করুন।
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world অ্যাপ তৈরির ভিউ](./create-app-view-hello-world.png)
 
 3. এগিয়ে যেতে "Next"-এ ক্লিক করুন, তারপর “Create app” এবং কাজ শেষ! আপনার অ্যাপটি ন্যাভ বারের ড্রপডাউন মেনুতে দেখা যাবে, যেখান থেকে একটি API কী কপি করা যাবে।
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 আপনি যদি তালিকায় Sepolia দেখতে না পান, তবে উপরের ডানদিকের কোণায় মেনুটি খুলুন, "Networks" নির্বাচন করুন এবং নেটওয়ার্ক তালিকার নিচে "Show test networks" টগল অন করুন ([টেস্টনেট দেখার জন্য মেটামাস্কের গাইড](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) দেখুন)। তারপর নেটওয়ার্ক নির্বাচন মেনুতে "Sepolia" নির্বাচন করুন।
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia উদাহরণ](./metamask-sepolia-example.png)
 
 ## ধাপ 4: একটি ফসেট থেকে ইথার যোগ করুন {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - আপনার প্রাইভেট কী এক্সপোর্ট করতে [এই নির্দেশিকাগুলো](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) অনুসরণ করুন
 - HTTP Alchemy API URL পেতে নিচে দেখুন
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API কী সংগ্রহ](./get-alchemy-api-key.png)
 
 Alchemy API URL কপি করুন
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 যদি আমরা [Sepolia Etherscan](https://sepolia.etherscan.io/)-এ যাই এবং আমাদের কন্ট্রাক্ট ঠিকানা সার্চ করি তবে আমরা দেখতে পাব যে এটি সফলভাবে ডিপ্লয় হয়েছে। ট্রানজ্যাকশনটি দেখতে এইরকম হবে:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan কন্ট্রাক্ট](./etherscan-contract.png)
 
 `From` ঠিকানাটি আপনার মেটামাস্ক অ্যাকাউন্ট ঠিকানার সাথে মিলতে হবে এবং To ঠিকানায় "Contract Creation" লেখা থাকবে কিন্তু যদি আমরা ট্রানজ্যাকশনে ক্লিক করি তবে আমরা `To` ফিল্ডে আমাদের কন্ট্রাক্ট ঠিকানা দেখতে পাব:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan ট্রানজ্যাকশন](./etherscan-transaction.png)
 
 অভিনন্দন! আপনি এইমাত্র ইথেরিয়াম চেইনে একটি স্মার্ট কন্ট্রাক্ট ডিপ্লয় করেছেন 🎉
 

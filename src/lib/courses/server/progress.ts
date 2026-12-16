@@ -1,10 +1,10 @@
-import { eq } from "drizzle-orm"
+import { count, eq, sql } from "drizzle-orm"
 import * as z from "zod"
 
 import { EXAM_PASS_MARK, getCourse, getLesson } from "@/data/courses"
 
 import { mergeProgress, type ProgressState } from "../progress"
-import { examAttemptsLeft, XP_EXAM_PASS, XP_LESSON } from "../rules"
+import { examAttemptsLeft, examXp, lessonXp } from "../rules"
 import {
   type AccountStreak,
   MAX_STREAK_DAYS,
@@ -18,6 +18,7 @@ import { recordStreakDays } from "./lessons"
 
 import { getDb } from "@/lib/db"
 import {
+  courseExamAttempt,
   courseLessonCompletion,
   courseMastery,
   courseProgressState,
@@ -115,9 +116,9 @@ const toDate = (value: string) => {
 }
 
 /**
- * The account's progress. XP counts verified work only; browser-only
- * progress shows in the UI but never here. The streak is worked out afresh
- * from the days every device recorded.
+ * The account's progress. XP counts verified work only, by the browser's
+ * rules; browser-only progress shows in the UI but earns none here. The
+ * streak is worked out afresh from the days every device recorded.
  */
 export const getProgress = async (request: Request, user: SessionUser) => {
   const db = getDb()
@@ -126,13 +127,21 @@ export const getProgress = async (request: Request, user: SessionUser) => {
   const since = new Date(
     Math.min(day.start.getTime(), now.getTime() - 86_400_000)
   )
-  const [lessons, masteries, attempts, saved] = await Promise.all([
+  const [lessons, masteries, attempts, exams, saved] = await Promise.all([
     db
       .select()
       .from(courseLessonCompletion)
       .where(eq(courseLessonCompletion.userId, user.id)),
     db.select().from(courseMastery).where(eq(courseMastery.userId, user.id)),
     recentAttempts(user.id, since),
+    db
+      .select({
+        finished: count(courseExamAttempt.finishedAt),
+        passed: sql<boolean>`coalesce(bool_or(${courseExamAttempt.passed}), false)`,
+      })
+      .from(courseExamAttempt)
+      .where(eq(courseExamAttempt.userId, user.id))
+      .groupBy(courseExamAttempt.courseId),
     db
       .select({ state: courseProgressState.state })
       .from(courseProgressState)
@@ -146,9 +155,18 @@ export const getProgress = async (request: Request, user: SessionUser) => {
       ...(startedByCourse.get(courseId) ?? []),
       startedAt,
     ])
+  // The browser's rules (`rules.ts`), over what the server saw
   const verifiedXp =
-    lessons.filter(({ verified }) => verified).length * XP_LESSON +
-    masteries.filter(({ verified }) => verified).length * XP_EXAM_PASS
+    lessons.reduce(
+      (sum, { verified, xp, accuracy }) =>
+        // A row an older deploy verified holds no XP yet
+        sum + (verified ? Math.max(xp, lessonXp(true, accuracy)) : 0),
+      0
+    ) +
+    exams.reduce(
+      (sum, { finished, passed }) => sum + examXp(finished, passed),
+      0
+    )
   return json({
     account: user.id,
     state: state && { ...state, ...streak },

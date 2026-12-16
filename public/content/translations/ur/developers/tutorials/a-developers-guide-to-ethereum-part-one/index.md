@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>نوٹ: ایتھیریم مقررہ سائز کی قدریں ("ہیشز") تیار کرنے کے لیے باقاعدگی سے <a href="https://wikipedia.org/wiki/Hash_function">ہیش فنکشنز</a> کا استعمال کرتا ہے۔ ہیشز ایتھیریم میں ایک اہم کردار ادا کرتے ہیں، لیکن فی الحال آپ انہیں منفرد <span dir="ltr">IDs</span> کے طور پر سمجھ سکتے ہیں۔</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![ایک خاکہ جو ایک بلاک چین کو ظاہر کرتا ہے جس میں ہر بلاک کے اندر کا ڈیٹا شامل ہے](./blockchain-diagram.png)
 
 _ایک بلاک چین بنیادی طور پر ایک لنکڈ لسٹ (linked list) ہے؛ ہر بلاک میں پچھلے بلاک کا حوالہ ہوتا ہے۔_
 
@@ -61,7 +61,7 @@ _ایک بلاک چین بنیادی طور پر ایک لنکڈ لسٹ (linked 
 
 [ایتھیریم کلائنٹس](/developers/docs/nodes-and-clients/) کو اس طرح کنفیگر کیا جا سکتا ہے کہ ان تک [<span dir="ltr">IPC</span>](https://wikipedia.org/wiki/Inter-process_communication)، <span dir="ltr">HTTP</span>، یا <span dir="ltr">Websockets</span> کے ذریعے رسائی حاصل کی جا سکے، لہذا <span dir="ltr">Web3.py</span> کو اس کنفیگریشن کی عکس بندی کرنے کی ضرورت ہوگی۔ <span dir="ltr">Web3.py</span> ان کنکشن کے اختیارات کو **پرووائیڈرز** کہتا ہے۔ آپ <span dir="ltr">Web3.py</span> انسٹینس کو اپنے نوڈ کے ساتھ جوڑنے کے لیے ان تینوں پرووائیڈرز میں سے کسی ایک کا انتخاب کرنا چاہیں گے۔
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![ایک خاکہ جو دکھاتا ہے کہ Web3.py آپ کی ایپلیکیشن کو ایک ایتھیریم نوڈ سے منسلک کرنے کے لیے IPC کا استعمال کیسے کرتا ہے](./web3py-and-nodes.png)
 
 _ایتھیریم نوڈ اور <span dir="ltr">Web3.py</span> کو ایک ہی پروٹوکول کے ذریعے بات چیت کرنے کے لیے کنفیگر کریں، مثال کے طور پر، اس خاکہ میں <span dir="ltr">IPC</span>۔_
 
@@ -164,7 +164,7 @@ Web3 ماڈیول پر دیگر یوٹیلیٹی طریقوں میں ڈیٹا ف
 
 اگرچہ یہ کام کرنے کا ایک "حقیقی" طریقہ ہے، لیکن ہم آہنگی کے عمل میں گھنٹوں لگتے ہیں اور اگر آپ صرف ایک ڈیولپمنٹ ماحول چاہتے ہیں تو یہ غیر ضروری ہے۔ <span dir="ltr">Web3.py</span> اس مقصد کے لیے ایک چوتھا پرووائیڈر، **EthereumTesterProvider** پیش کرتا ہے۔ یہ ٹیسٹر پرووائیڈر ایک نقلی ایتھیریم نوڈ سے جڑتا ہے جس میں نرم اجازتیں اور کھیلنے کے لیے نقلی کرنسی ہوتی ہے۔
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![ایک خاکہ جو دکھاتا ہے کہ EthereumTesterProvider آپ کی Web3.py ایپلیکیشن کو ایک نقلی ایتھیریم نوڈ سے جوڑ رہا ہے](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider ایک نقلی نوڈ سے جڑتا ہے اور فوری ڈیولپمنٹ ماحول کے لیے کارآمد ہے۔_
 

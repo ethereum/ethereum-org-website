@@ -53,7 +53,7 @@ Forky pouze pro parametry blobů mohou být nastaveny klienty, podobně jako jin
 
 Když byly bloby poprvé přidány do sítě v aktualizaci Dencun, cíl byl 3. V aktualizaci Pectra se tento počet zvýšil na 6 a po Fusace jej lze nyní zvyšovat udržitelným tempem nezávisle na těchto velkých aktualizacích sítě.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Graf znázorňující průměrný počet blobů na blok a rostoucí cíle s aktualizacemi](./average-blob-count-per-block.webp)
 
 Zdroj grafu: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

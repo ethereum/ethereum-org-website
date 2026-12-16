@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/community-eth-episode-1/index.md",
   "generatedAt": "2026-06-30T00:59:55.587Z",
-  "rootHash": "a16741816306",
+  "rootHash": "872a1dfc8b88",
   "tree": {
-    "contentHash": "62c9dc176425",
-    "anchorHash": "99aacde45dec",
+    "contentHash": "cf0b651574bd",
+    "anchorHash": "141e2b6db51c",
     "children": {
       "frontmatter:title": {
         "contentHash": "30df6280ddde",
@@ -54,8 +54,8 @@
         "anchorHash": "25d86b1bf80b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "9d7c0e231a69"
+        "contentHash": "9d7c0e231a69",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "5911cf696fb6",

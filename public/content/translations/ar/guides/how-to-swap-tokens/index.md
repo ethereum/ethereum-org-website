@@ -27,19 +27,19 @@ lang: ar
 ## 2. حدد زوج الرموز المميزة الذي ترغب في مبادلته {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 على سبيل المثال، <span dir="ltr">ETH</span> و <span dir="ltr">DAI</span>. تأكد من أن لديك أموالاً في أحد الرمزين المميزين.
-![Common interface for swapping](./swap1.png)
+![واجهة شائعة للمبادلة](./swap1.png)
 
 ## 3. أدخل كمية الرموز المميزة التي تريد تداولها وانقر على مبادلة {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 ستقوم منصة التداول تلقائياً بحساب عدد الرموز المميزة التي ستحصل عليها.
 
-![Common interface for swapping](./swap2.png)
+![واجهة شائعة للمبادلة](./swap2.png)
 
 ## 4. قم بتأكيد المعاملة {#4-confirm-the-transaction}
 
 راجع تفاصيل المعاملة. تحقق من سعر الصرف وأي رسوم أخرى لتجنب المفاجآت غير السارة.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![واجهة شائعة لمراجعة المعاملة](./swap3.png)
 
 ## 5. انتظر حتى تتم معالجة المعاملة {#5-wait-for-the-transaction-to-be-processed}
 

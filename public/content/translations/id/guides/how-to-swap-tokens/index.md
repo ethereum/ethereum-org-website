@@ -27,19 +27,19 @@ Menarik? Pelajari lebih lanjut tentang apa itu [keuangan terdesentralisasi (DeFi
 ## 2. Pilih pasangan token yang ingin Anda tukar {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Misalnya, ETH dan DAI. Pastikan Anda memiliki dana di salah satu dari kedua token tersebut.
-![Common interface for swapping](./swap1.png)
+![Antarmuka umum untuk penukaran](./swap1.png)
 
 ## 3. Masukkan jumlah token yang ingin Anda perdagangkan dan klik tukar {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Bursa akan secara otomatis menghitung berapa banyak token yang akan Anda dapatkan.
 
-![Common interface for swapping](./swap2.png)
+![Antarmuka umum untuk penukaran](./swap2.png)
 
 ## 4. Konfirmasi transaksi {#4-confirm-the-transaction}
 
 Tinjau detail transaksi. Periksa nilai tukar dan biaya lainnya untuk mencegah kejutan yang tidak menyenangkan.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Antarmuka umum untuk meninjau transaksi](./swap3.png)
 
 ## 5. Tunggu transaksi diproses {#5-wait-for-the-transaction-to-be-processed}
 

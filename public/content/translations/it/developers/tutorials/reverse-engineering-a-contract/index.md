@@ -20,7 +20,7 @@ Per poter comprendere questo articolo dovresti già conoscere le basi della EVM 
 
 Puoi ottenere i codici operativi (opcode) andando su Etherscan per il contratto, cliccando sulla scheda **Contract** e poi su **Switch to Opcodes View**. Otterrai una visualizzazione con un opcode per riga.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Visualizzazione dei codici operativi (opcode) da Etherscan](opcode-view.png)
 
 Per poter comprendere i salti, tuttavia, devi sapere dove si trova ciascun opcode nel codice. Per farlo, un modo è aprire un foglio di calcolo Google e incollare gli opcode nella colonna C. [Puoi saltare i passaggi seguenti creando una copia di questo foglio di calcolo già preparato](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Ma sappiamo che qualsiasi altra funzionalità è fornita dal contratto in Storag
 
 Quando [osserviamo un contratto](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) possiamo anche vedere la transazione che lo ha creato.
 
-![Click the create transaction](create-tx.png)
+![Clicca sulla transazione di creazione](create-tx.png)
 
 Se clicchiamo su quella transazione, e poi sulla scheda **Stato**, possiamo vedere i valori iniziali dei parametri. Nello specifico, possiamo vedere che Storage[3] contiene [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Quel contratto deve contenere la funzionalità mancante. Possiamo comprenderlo usando gli stessi strumenti che abbiamo usato per il contratto che stiamo analizzando.
 
@@ -720,7 +720,7 @@ Quindi sembra che il contratto tenti di inviare ETH a `_param2`. Se ci riesce, o
 
 Alla fine della funzione vediamo che viene generata una voce di log. [Guarda le voci di log generate](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) e filtra per l'argomento che inizia con `0xdbd5...`. Se [clicchiamo su una delle transazioni che ha generato tale voce](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) vediamo che in effetti sembra un riscatto: l'account ha inviato un messaggio al contratto di cui stiamo facendo il reverse engineering e in cambio ha ottenuto ETH.
 
-![A claim transaction](claim-tx.png)
+![Una transazione di riscatto](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

@@ -20,7 +20,7 @@ Bunun yerine ReFi, onarıcı döngüler yaratarak çevresel, toplumsal veya sosy
 
 ReFi'nin temellerinden biri, Capital Institute'tan John Fullerton'ın öncülük ettiği onarıcı ekonomi kavramıdır. Sistemik sağlığın temelini oluşturan [birbiriyle bağlantılı sekiz ilke](https://capitalinstitute.org/8-principles-regenerative-economy/) önermiştir:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Birbiriyle bağlantılı sekiz ilke](refi-regenerative-economy-diagram.png)
 
 ReFi projeleri, bozulmuş ekosistemleri onarmak gibi onarıcı davranışları teşvik etmek ve iklim değişikliği ile biyolojik çeşitlilik kaybı gibi küresel sorunlarda büyük ölçekli iş birliğini kolaylaştırmak için [akıllı sözleşmeler](/glossary/#smart-contract) ve [merkeziyetsiz finans (DeFi)](/glossary/#defi) uygulamalarını kullanarak bu ilkeleri hayata geçirir.
 

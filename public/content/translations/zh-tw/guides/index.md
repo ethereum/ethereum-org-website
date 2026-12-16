@@ -1,6 +1,6 @@
 ---
-title: 以太坊指南
-description: 為初學者解釋如何使用以太坊基礎知識的實用指南集合。
+title: "以太坊指南"
+description: "為初學者解釋如何使用以太坊基礎知識的實用指南集合。"
 lang: zh-tw
 ---
 
@@ -14,9 +14,11 @@ lang: zh-tw
 
 ## 安全基礎知識 {#security-basics}
 
-1. [如何撤銷智能合約對您加密貨幣資金的存取權限](/guides/how-to-revoke-token-access/) - 如果您突然在錢包中看到一筆不是由您發起的交易，本指南將教您如何防止這種情況再次發生。
+1. [如何撤銷智能合約對您加密貨幣資金的存取權限](/guides/how-to-revoke-token-access/) - 如果您突然在錢包中看到一筆您未發起的交易，本指南將教您如何防止這種情況再次發生。
 
-2. [如何識別詐騙代幣](/guides/how-to-id-scam-tokens/) - 什麼是詐騙代幣？它們如何讓自己看起來合法？您該如何識別它們以保護自己並避免被騙？
+2. [如何識別詐騙代幣](/guides/how-to-id-scam-tokens/) - 什麼是詐騙代幣？它們如何讓自己看起來合法，您又該如何識別它們以保護自己免受詐騙？
+
+3. [如何檢查並移除 EIP-7702 委託](/guides/how-to-check-and-remove-eip-7702-delegation/) - 如果您的帳戶被委託給智能合約，本指南將向您展示如何發現並關閉它。
 
 ## 使用以太坊 {#using-ethereum}
 

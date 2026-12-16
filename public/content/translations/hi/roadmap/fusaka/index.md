@@ -53,7 +53,7 @@ authors: ["निक्सो", "मारियो हैवेल"]
 
 जब डेंकन अपग्रेड में पहली बार नेटवर्क में ब्लॉब जोड़े गए थे, तो लक्ष्य 3 था। पेक्ट्रा में इसे बढ़ाकर 6 कर दिया गया था और, फुसाका के बाद, अब इसे इन प्रमुख नेटवर्क अपग्रेड से स्वतंत्र रूप से एक स्थायी दर पर बढ़ाया जा सकता है।
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![प्रति ब्लॉक औसत ब्लॉब संख्या और अपग्रेड के साथ बढ़ते लक्ष्यों को दर्शाने वाला चार्ट](./average-blob-count-per-block.webp)
 
 ग्राफ़ स्रोत: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

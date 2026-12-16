@@ -55,7 +55,8 @@ A maioria das IDEs estabelecidas criou plugins para aprimorar a experiência de 
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Linguagem Solidity do Ethereum para Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Suporte a Solidity e Hardhat pela equipe do Hardhat
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Formatador de código usando o Prettier
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Formatador de código usando prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Servidor de linguagem Solidity rápido desenvolvido com solc e Foundry
 
 ## Leitura adicional {#further-reading}
 

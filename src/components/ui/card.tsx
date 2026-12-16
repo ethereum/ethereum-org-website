@@ -44,7 +44,11 @@ const cardVariants = cva(
       border: { true: "ring ring-border" },
       // Set internally from `href` -- names the link-group and drives the
       // hover affordance below. Not a public prop (omitted from CardProps).
-      interactive: { true: "group/link", false: "" },
+      // Resting outline matches the global link focus ring so `transition-all` doesn't fade it in from black.
+      interactive: {
+        true: "group/link outline-offset-2 outline-primary-hover [outline-width:2px]",
+        false: "",
+      },
     },
     compoundVariants: [
       // Ghost link cards fill with the highlight bg on hover, no outline...

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Đăng nhập vào ethereum.org. Chữ ký này không tốn phí và không thể di chuyển tiền.",
   "account-wallet-taken": "Ví này đã được sử dụng bởi một tài khoản khác.",
   "account-error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+  "account-error-busy": "Quá nhiều lần thử lúc này. Vui lòng thử lại sau.",
   "account-passkey-default-name": "Mã khóa",
   "account-methods-title": "Các cách đăng nhập",
   "account-methods-hint": "Thêm mã khóa thứ hai hoặc ví làm phương án dự phòng, để khi mất thiết bị bạn không bị mất tài khoản.",
@@ -40,5 +41,9 @@
   "account-name-link": "Tên không được giống như một liên kết hoặc địa chỉ email.",
   "account-name-reserved": "Tên đó có thể bị nhầm lẫn với ethereum.org hoặc đội ngũ của trang. Hãy thử tên khác.",
   "account-name-language": "Tên đó chứa một từ mà chúng tôi không cho phép. Hãy thử tên khác.",
+  "account-name-step-title": "Chọn tên hiển thị",
+  "account-name-step-description": "Đây là tên sẽ hiển thị trên hồ sơ của bạn. Chúng tôi đã chọn sẵn một tên để bắt đầu: bạn có thể giữ nguyên, đổi tên ngẫu nhiên khác hoặc tự nhập tên của mình. Bạn có thể thay đổi tên bất cứ lúc nào trên hồ sơ.",
+  "account-name-shuffle": "Đề xuất tên khác",
+  "account-name-step-continue": "Tiếp tục",
   "account-name-edit": "Chỉnh sửa tên hiển thị"
 }

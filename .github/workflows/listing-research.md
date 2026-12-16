@@ -21,7 +21,7 @@ on:
     - uses: actions/checkout@v6
       with:
         sparse-checkout: |
-          .github/scripts/listing-research.mjs
+          .github/scripts
           .github/CODEOWNERS
         sparse-checkout-cone-mode: false
         persist-credentials: false
@@ -67,6 +67,9 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
+# Replies come from read-only outside authors, and gh-aw refuses to check out a PR for them; the research never needs PR code.
+checkout:
+  pull-request: false
 engine:
   id: claude
   model: claude-opus-5-5
@@ -145,7 +148,7 @@ safe-outputs:
           with:
             ref: ${{ github.sha }}
             sparse-checkout: |
-              .github/scripts/listing-research.mjs
+              .github/scripts
             sparse-checkout-cone-mode: false
             persist-credentials: false
         - name: Mint app token

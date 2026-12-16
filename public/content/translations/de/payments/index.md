@@ -19,7 +19,7 @@ Dies ist kein ferner Traum – es passiert heute auf Ethereum. Während traditio
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Ethereum-Logo auf dem Computerbildschirm](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Das Ergebnis davon? Innerhalb weniger Tage wurden über 6 Millionen US-Dollar ge
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Ethereum-Roboterbild](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Mit Ethereum kann jeder sehen, wie sich Geld bewegt und wie Kosten anfallen, im 
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Bild einer gehenden Person](./walking.png)
 
 </div>
 

@@ -20,7 +20,7 @@ Badala yake, ReFi inalenga kutatua matatizo ya kimazingira, kijamii, au ya kijum
 
 Moja ya misingi ya ReFi ni dhana ya uchumi wa ufufuaji iliyoanzishwa na John Fullerton wa Taasisi ya Capital. Alipendekeza [kanuni nane zinazounganishwa](https://capitalinstitute.org/8-principles-regenerative-economy/) ambazo zinasimamia afya ya kimfumo:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Kanuni nane zinazounganishwa](refi-regenerative-economy-diagram.png)
 
 Miradi ya ReFi inatekeleza kanuni hizi kwa kutumia [mikataba mahiri](/glossary/#smart-contract) na programu za [fedha zilizogatuliwa (DeFi)](/glossary/#defi) ili kuhamasisha tabia za ufufuaji, k.m., kurejesha mifumo ya ikolojia iliyoharibiwa, na kuwezesha ushirikiano mkubwa kwenye masuala ya kimataifa kama vile mabadiliko ya tabianchi na upotevu wa bioanuwai.
 

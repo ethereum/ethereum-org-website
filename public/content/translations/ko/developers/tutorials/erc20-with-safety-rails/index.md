@@ -18,7 +18,7 @@ published: 2022-08-15
 전체 소스 코드를 보려면 다음을 수행하세요.
 
 1. [Remix IDE](https://remix.ethereum.org/)를 엽니다.
-2. GitHub 복제 아이콘(![clone github icon](icon-clone.png))을 클릭합니다.
+2. GitHub 복제 아이콘(![GitHub 복제 아이콘](icon-clone.png))을 클릭합니다.
 3. GitHub 리포지토리 `https://github.com/qbzzt/20220815-erc20-safety-rails`를 복제합니다.
 4. <strong>contracts > erc20-safety-rails.sol</strong>을 엽니다.
 

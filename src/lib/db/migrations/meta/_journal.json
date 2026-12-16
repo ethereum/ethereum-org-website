@@ -57,6 +57,20 @@
       "when": 1795492597939,
       "tag": "0007_course_report",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796284826688,
+      "tag": "0008_lesson_xp",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796352301180,
+      "tag": "0009_guest_accounts",
+      "breakpoints": true
     }
   ]
 }

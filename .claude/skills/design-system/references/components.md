@@ -215,6 +215,8 @@ Higher-level convenience for typical modal needs. `tv` slots with `size` and `va
 **`size`**: `md | lg | xl`
 **`variant`**: `simulator | unstyled`
 
+**`fullscreenMobile`**: boolean. Full-bleed below `md` (no overlay padding, no max-width, no radius); identical to the default above `md`. For stepped or long-form dialogs where a centered card at phone width is just a worse page.
+
 ### `Dialog` -- `ui/dialog`
 
 ```tsx
@@ -474,7 +476,7 @@ Uses `tv` slots with React context. `"use client"` because of `useState(hasError
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 ```
 
-Pure Radix wrapper. Same stale-shadcn-token issue as `DropdownMenu`/`Select`.
+Radix wrapper, `"use client"`. Every panel ships in server HTML (`forceMount`, inactive ones `display:none`), and a URL hash pointing inside a closed panel opens that tab and scrolls to the target. Uncontrolled only (`defaultValue`). Same stale-shadcn-token issue as `DropdownMenu`/`Select`.
 
 ### `TabNav`
 

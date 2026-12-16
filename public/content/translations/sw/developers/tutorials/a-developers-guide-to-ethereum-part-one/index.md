@@ -43,7 +43,7 @@ Kila [kitalu](/developers/docs/blocks/) kina rejeleo la kitalu kilichotangulia; 
 
 <FeaturedText>Kumbuka: Ethereum hutumia mara kwa mara <a href="https://wikipedia.org/wiki/Hash_function">vitendaji vya heshi</a> kutoa thamani za ukubwa usiobadilika (“heshi”). Heshi zina jukumu muhimu katika Ethereum, lakini kwa sasa unaweza kuzichukulia kama vitambulisho vya kipekee.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Mchoro unaoonyesha mnyororo wa vitalu ikijumuisha data iliyo ndani ya kila kitalu](./blockchain-diagram.png)
 
 _Mnyororo wa vitalu kimsingi ni orodha iliyounganishwa; kila kitalu kina rejeleo la kitalu kilichotangulia._
 
@@ -61,7 +61,7 @@ Wasanidi wa Python wanaotaka kuingiliana na Ethereum wana uwezekano wa kutumia [
 
 [Wateja wa Ethereum](/developers/docs/nodes-and-clients/) wanaweza kusanidiwa kufikiwa na [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP, au Websockets, kwa hivyo Web3.py itahitaji kuakisi usanidi huu. Web3.py inarejelea chaguo hizi za muunganisho kama **watoa huduma**. Utataka kuchagua mmoja wa watoa huduma watatu ili kuunganisha mfano wa Web3.py na nodi yako.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Mchoro unaoonyesha jinsi Web3.py inavyotumia IPC kuunganisha programu yako kwenye nodi ya Ethereum](./web3py-and-nodes.png)
 
 _Sanidi nodi ya Ethereum na Web3.py ili kuwasiliana kupitia itifaki sawa, k.m., IPC katika mchoro huu._
 
@@ -164,7 +164,7 @@ Hatutapitia njia hii, lakini mfano wa mtiririko kamili wa kazi kwa kutumia Mtoa 
 
 Ingawa hii ni njia moja “halisi” ya kufanya hivyo, mchakato wa usawazishaji huchukua saa nyingi na si wa lazima ikiwa unataka tu mazingira ya uundaji. Web3.py inafichua mtoa huduma wa nne kwa madhumuni haya, **EthereumTesterProvider**. Mtoa huduma huyu wa majaribio huunganisha kwenye nodi ya Ethereum iliyoigwa yenye ruhusa zilizolegezwa na sarafu bandia ya kuchezea.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Mchoro unaoonyesha EthereumTesterProvider ikiunganisha programu yako ya Web3.py kwenye nodi ya Ethereum iliyoigwa](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider huunganisha kwenye nodi iliyoigwa na inafaa kwa mazingira ya haraka ya uundaji._
 

@@ -3,23 +3,30 @@ import { Cloud, Cpu, Droplets } from "lucide-react"
 import { useTranslations } from "next-intl"
 import type { JSX } from "react"
 
-import type {
-  MatomoEventOptions,
-  StakingPage,
-  TranslationKey,
-} from "@/lib/types"
+import type { MatomoEventOptions, StakingPage } from "@/lib/types"
 
 import { cn } from "@/lib/utils/cn"
 
+import { stakingComparisons, stakingComparisonTargets } from "@/data/staking"
+
 import { ButtonLink } from "../ui/buttons/Button"
 
-interface DataType {
-  title: TranslationKey
-  linkText: TranslationKey
-  href: string
-  matomo: MatomoEventOptions
-  glyphBgClassName: string
-  glyph: JSX.Element
+const GLYPHS: Record<
+  StakingPage,
+  { glyphBgClassName: string; glyph: JSX.Element }
+> = {
+  solo: {
+    glyphBgClassName: "bg-staking-gold/20",
+    glyph: <Cpu className="size-12 shrink-0 text-staking-gold" />,
+  },
+  saas: {
+    glyphBgClassName: "bg-staking-green/20",
+    glyph: <Cloud className="size-12 shrink-0 text-staking-green" />,
+  },
+  pools: {
+    glyphBgClassName: "bg-staking-blue/20",
+    glyph: <Droplets className="size-12 shrink-0 text-staking-blue" />,
+  },
 }
 
 export type StakingComparisonProps = {
@@ -30,80 +37,19 @@ export type StakingComparisonProps = {
 const StakingComparison = ({ page, className }: StakingComparisonProps) => {
   const t = useTranslations("page-staking")
 
-  const solo: DataType = {
-    title: "page-staking-dropdown-solo",
-    linkText: "page-staking-learn-more-solo",
-    href: "/staking/solo/",
-    matomo: {
-      eventCategory: `StakingComparison`,
-      eventAction: `Clicked`,
-      eventName: "clicked solo staking",
-    },
-    glyphBgClassName: "bg-staking-gold/20",
-    glyph: <Cpu className="size-12 shrink-0 text-staking-gold" />,
-  }
-  const saas: DataType = {
-    title: "page-staking-saas-with-abbrev",
-    linkText: "page-staking-learn-more-saas",
-    href: "/staking/saas/",
-    matomo: {
-      eventCategory: `StakingComparison`,
-      eventAction: `Clicked`,
-      eventName: "clicked staking as a service",
-    },
-    glyphBgClassName: "bg-staking-green/20",
-    glyph: <Cloud className="size-12 shrink-0 text-staking-green" />,
-  }
-  const pools: DataType = {
-    title: "page-staking-hierarchy-pools-h2",
-    linkText: "page-staking-learn-more-pools",
-    href: "/staking/pools/",
-    matomo: {
-      eventCategory: `StakingComparison`,
-      eventAction: `Clicked`,
-      eventName: "clicked pooled staking",
-    },
-    glyphBgClassName: "bg-staking-blue/20",
-    glyph: <Droplets className="size-12 shrink-0 text-staking-blue" />,
-  }
-  const data: {
-    [key in StakingPage]: (DataType & {
-      content: TranslationKey
-    })[]
-  } = {
-    solo: [
-      {
-        ...saas,
-        content: "page-staking-comparison-solo-saas",
-      },
-      {
-        ...pools,
-        content: "page-staking-comparison-solo-pools",
-      },
-    ],
-    saas: [
-      {
-        ...solo,
-        content: "page-staking-comparison-saas-solo",
-      },
-      {
-        ...pools,
-        content: "page-staking-comparison-saas-pools",
-      },
-    ],
-    pools: [
-      {
-        ...solo,
-        content: "page-staking-comparison-pools-solo",
-      },
-      {
-        ...saas,
-        content: "page-staking-comparison-pools-saas",
-      },
-    ],
-  }
-
-  const selectedData = data[page]
+  const selectedData = stakingComparisons[page].map(({ page, content }) => {
+    const { eventName, ...target } = stakingComparisonTargets[page]
+    return {
+      ...target,
+      ...GLYPHS[page],
+      content,
+      matomo: {
+        eventCategory: "StakingComparison",
+        eventAction: "Clicked",
+        eventName,
+      } satisfies MatomoEventOptions,
+    }
+  })
 
   return (
     <div

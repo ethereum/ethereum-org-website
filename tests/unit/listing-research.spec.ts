@@ -9,6 +9,7 @@ let blockers: Mod["blockers"],
   dataLine: Mod["dataLine"],
   followupComment: Mod["followupComment"],
   isListingIssue: Mod["isListingIssue"],
+  isListingPr: Mod["isListingPr"],
   issueLabel: Mod["issueLabel"],
   isListingReply: Mod["isListingReply"],
   latest: Mod["latest"],
@@ -31,6 +32,7 @@ test.beforeAll(async () => {
     dataLine,
     followupComment,
     isListingIssue,
+    isListingPr,
     issueLabel,
     isListingReply,
     latest,
@@ -113,7 +115,7 @@ test("LISTING matches listing pages and data files only", () => {
     "public/content/developers/docs/data-and-analytics/block-explorers/index.md",
     "public/content/staking/saas/index.md",
     "public/content/community/get-involved/index.md",
-    "public/content/security/index.md",
+    "app/[locale]/security/online/page.tsx",
     "src/data/wallets/wallet-data.ts",
     "src/data/networks/networks.ts",
     "src/data/staking-products.json",
@@ -341,6 +343,9 @@ test("check keeps an existing listing only when its text is in the file", async 
   const r = await check(
     {
       issue: "7",
+      criteria: JSON.stringify([
+        { criterion: "Scope", weight: "must", status: "unknown" },
+      ]),
       existing: JSON.stringify([
         { path: "public/content/a.md", text: "Foo   is a node provider" },
         { path: "public/content/a.md", text: "Bar is something else" },
@@ -516,5 +521,58 @@ test("an issue waits on its author until they answer the check's questions", () 
   // The last follow-up hands off to a maintainer even with blockers left.
   expect(issueLabel(at(rec({ Audited: "fail" }), asked), asked, true)).toBe(
     REVIEW
+  )
+})
+
+test("check refuses criteria that are missing or broken in transit", async () => {
+  const fetchPage = async () => ({ status: 200, url: "", text: "", links: [] })
+  // criteria JSON after URL redaction
+  const broken =
+    '[{"criterion":"Scope","weight":"must","status":"pass","quote":"Ethereum 1 (rpc.example.io/redacted),"url":"example.io","source":"author"}]'
+  await expect(check({ criteria: broken }, fetchPage)).rejects.toThrow()
+  await expect(check({ criteria: "[]" }, fetchPage)).rejects.toThrow()
+  await expect(check({}, fetchPage)).rejects.toThrow()
+})
+
+test("check drops malformed optional lists instead of failing", async () => {
+  const fetchPage = async () => ({ status: 200, url: "", text: "", links: [] })
+  const item = {
+    criteria: JSON.stringify([
+      { criterion: "Scope", weight: "must", status: "unknown" },
+    ]),
+    facts: "not json",
+    existing: '[{"path":"src/data/x.ts","text":"url: "foo.io}]',
+    ask_author: "none",
+  }
+  const r = await check(item, fetchPage)
+  expect(r.criteria).toHaveLength(1)
+  expect([r.facts, r.existing, r.askAuthor]).toEqual([[], [], []])
+  expect(productSites(item)).toEqual([])
+})
+
+test("isListingPr takes outside contributors' additions to listing pages", () => {
+  const pr = (over: object = {}) => ({
+    draft: false,
+    title: "Add Acme wallet",
+    author_association: "CONTRIBUTOR",
+    user: { login: "Outsider", type: "User" },
+    ...over,
+  })
+  const listing = () => ["src/data/wallets/wallet-data.ts", "public/a.png"]
+  const never = () => {
+    throw new Error("files fetched for a PR that can't be a listing")
+  }
+  expect(isListingPr(pr(), [], listing)).toBe(true)
+  expect(isListingPr(pr(), [], () => ["src/components/Nav.tsx"])).toBe(false)
+  expect(isListingPr(pr({ draft: true }), [], never)).toBe(false)
+  expect(isListingPr(pr({ author_association: "MEMBER" }), [], never)).toBe(
+    false
+  )
+  expect(isListingPr(pr(), ["outsider"], never)).toBe(false)
+  expect(
+    isListingPr(pr({ user: { login: "x[bot]", type: "Bot" } }), [], never)
+  ).toBe(false)
+  expect(isListingPr(pr({ title: "Fix typo in wallets" }), [], never)).toBe(
+    false
   )
 })

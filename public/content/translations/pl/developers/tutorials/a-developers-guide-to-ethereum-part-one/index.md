@@ -45,7 +45,7 @@ Każdy [blok](/developers/docs/blocks/) ma odniesienie do bloku, który go poprz
 
 <FeaturedText>Uwaga: Ethereum regularnie korzysta z <a href="https://wikipedia.org/wiki/Hash_function">funkcji hashujących</a> do tworzenia wartości o stałym rozmiarze („hashy”). Hashe odgrywają ważną rolę w Ethereum, ale na razie możesz o nich myśleć jak o unikalnych identyfikatorach.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Diagram przedstawiający blockchain wraz z danymi wewnątrz każdego bloku](./blockchain-diagram.png)
 
 _Blockchain to w zasadzie lista powiązana; każdy blok ma odniesienie do poprzedniego bloku._
 
@@ -63,7 +63,7 @@ Programiści Pythona, którzy chcą wejść w interakcję z Ethereum, prawdopodo
 
 [Klienci Ethereum](/developers/docs/nodes-and-clients/) mogą być skonfigurowani tak, aby byli osiągalni przez [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP lub Websockets, więc Web3.py będzie musiał odzwierciedlać tę konfigurację. Web3.py określa te opcje połączeń jako **dostawców** (providers). Będziesz musiał wybrać jednego z trzech dostawców, aby połączyć instancję Web3.py ze swoim węzłem.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Diagram pokazujący, jak Web3.py używa IPC do połączenia Twojej aplikacji z węzłem Ethereum](./web3py-and-nodes.png)
 
 _Skonfiguruj węzeł Ethereum i Web3.py do komunikacji za pomocą tego samego protokołu, np. IPC na tym schemacie._
 
@@ -166,7 +166,7 @@ Nie będziemy podążać tą ścieżką, ale przykład kompletnego przepływu pr
 
 Chociaż jest to jeden z „prawdziwych” sposobów, proces synchronizacji trwa godzinami i jest niepotrzebny, jeśli chcesz tylko środowiska programistycznego. Web3.py udostępnia w tym celu czwartego dostawcę, **EthereumTesterProvider**. Ten dostawca testowy łączy się z symulowanym węzłem Ethereum z luźniejszymi uprawnieniami i fałszywą walutą do zabawy.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Diagram pokazujący EthereumTesterProvider łączący Twoją aplikację Web3.py z symulowanym węzłem Ethereum](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider łączy się z symulowanym węzłem i jest przydatny w szybkich środowiskach programistycznych._
 

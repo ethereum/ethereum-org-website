@@ -77,8 +77,8 @@ Niektóre ciągi znaków zawierają tytuły artykułów zewnętrznych. Większo�
 
 Poniżej znajdziesz kilka przykładów tego, jak te ciągi znaków wyglądają dla tłumaczy i jak je zidentyfikować (linki do artykułów można znaleźć głównie na dole tych stron, w sekcji „Dalsza lektura”):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Tytuły artykułów w pasku bocznym.png](./article-titles-in-sidebar.png)
+![Tytuły artykułów w edytorze.png](./article-titles-in-editor.png)
 
 ## Ostrzeżenia na platformie Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Jeśli zobaczysz takie ostrzeżenie, wróć i dokładnie sprawdź sugerowane tł
 **Nigdy nie ignoruj tych ostrzeżeń, ponieważ zazwyczaj oznaczają one, że coś jest nie tak lub że w tłumaczeniu brakuje kluczowej części tekstu źródłowego.**
 
 Przykład ostrzeżenia Crowdin, gdy zapomnisz dodać tag do swojego tłumaczenia:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Przykład ostrzeżenia Crowdin](./crowdin-warning-example.png)
 
 ## Radzenie sobie z tagami i fragmentami kodu {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Wiele treści źródłowych zawiera tagi i zmienne, które są podświetlone na 
 Aby ułatwić zarządzanie tagami i kopiowanie ich bezpośrednio ze źródła, zalecamy zmianę ustawień w edytorze Crowdin.
 
 1. Otwórz ustawienia
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Jak otworzyć ustawienia w edytorze](./editor-settings.png)
 
 2. Przewiń w dół do sekcji „Wyświetlanie tagów HTML” (HTML tags displaying)
 
 3. Wybierz „Ukryj” (Hide)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Proszę wybrać „Ukryj”](./hide-tags.png)
 
 4. Kliknij „Zapisz” (Save)
 
@@ -119,7 +119,7 @@ Powinny one być identyczne ze źródłem i nie należy ich zmieniać ani tłuma
 
 Najlepszym sposobem obsługi linków jest skopiowanie ich bezpośrednio ze źródła, klikając na nie lub używając przycisku „Kopiuj źródło” (Copy Source) (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Przykład linku.png](./example-of-link.png)
 
 Linki pojawiają się również w tekście źródłowym w postaci tagów (tj. `<0>` `</0>`). Jeśli najedziesz kursorem na tag, edytor pokaże jego pełną zawartość – czasami te tagi będą reprezentować linki.
 
@@ -127,7 +127,7 @@ Bardzo ważne jest, aby kopiować linki ze źródła i nie zmieniać ich kolejno
 
 Jeśli kolejność tagów zostanie zmieniona, link, który reprezentują, zostanie uszkodzony.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Przykład linków wewnątrz tagów.png](./example-of-links-inside-tags.png)
 
 **Tagi i zmienne**
 
@@ -143,7 +143,7 @@ Zdecentralizowany - _Tekst do przetłumaczenia_
 
 `</strong>` - _Tag zamykający_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Przykład tagów „strong”.png](./example-of-strong-tags.png)
 
 Do fragmentów kodu należy podchodzić nieco inaczej niż do innych tagów, ponieważ zawierają one kod, którego nie należy tłumaczyć.
 
@@ -155,13 +155,13 @@ nonce - _Tekst niepodlegający tłumaczeniu_
 
 `</code>` - _Tag zamykający_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Przykład fragmentów kodu.png](./example-of-code-snippets.png)
 
 Tekst źródłowy zawiera również skrócone tagi, które zawierają tylko liczby, co oznacza, że ich funkcja nie jest od razu oczywista. Możesz najechać kursorem na te tagi, aby zobaczyć dokładnie, jaką funkcję pełnią.
 
 W poniższym przykładzie widać, że najechanie kursorem na tag `<0>` pokazuje, że reprezentuje on `<code>` i zawiera fragment kodu, dlatego zawartość wewnątrz tych tagów nie powinna być tłumaczona.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Przykład niejednoznacznych tagów.png](./example-of-ambiguous-tags.png)
 
 ## Formy krótkie a pełne/skróty {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ Tekst przycisku można zidentyfikować, przeglądając zrzuty ekranu z kontekste
 
 Tłumaczenia przycisków powinny być jak najkrótsze, aby zapobiec niedopasowaniom formatowania. Ponadto tłumaczenia przycisków powinny mieć formę trybu rozkazującego, tj. przedstawiać polecenie lub prośbę.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Jak znaleźć przycisk.png](./how-to-find-a-button.png)
 
 ## Tłumaczenie z myślą o inkluzywności {#translating-for-inclusivity}
 

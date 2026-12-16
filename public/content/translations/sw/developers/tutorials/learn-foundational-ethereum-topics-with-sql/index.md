@@ -69,13 +69,13 @@ Hii itatoa taarifa sawa na zinazotolewa kwenye ukurasa wa miamala wa Etherscan. 
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Picha ya skrini ya mwonekano wa kichunguzi cha muamala cha Etherscan](./etherscan_view.png)
 
 [Ukurasa wa mkataba wa EF kwenye Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Picha ya skrini ya dashibodi ya hoja ya Dune](./dune_view.png)
 
 Unaweza kupata dashibodi [hapa](https://dune.com/paulapivat/Learn-Ethereum). Bofya kwenye jedwali ili kuona hoja (pia tazama hapo juu).
 
@@ -153,7 +153,7 @@ WHERE block_number = 12396854
 
 Hapa kuna matokeo ya SQL kwenye Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Picha ya skrini ya orodha ya miamala ya Ethereum](./list_of_txn.png)
 
 Kitalu hiki kimoja kinachoongezwa kwenye mnyororo kinabadilisha hali ya Mashine Pepe ya Ethereum ([EVM](/developers/docs/evm/)). Makumi wakati mwingine, mamia ya miamala inathibitishwa kwa wakati mmoja. Katika kisa hiki maalum, miamala 222 ilijumuishwa.
 
@@ -168,7 +168,7 @@ WHERE block_number = 12396854 AND success = true
 
 Kwa kitalu 12396854, kati ya jumla ya miamala 222, 204 ilithibitishwa kwa mafanikio:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Picha ya skrini ya muamala wa Ethereum uliofanikiwa](./successful_txn.png)
 
 Maombi ya miamala hutokea makumi ya mara kwa sekunde, lakini vitalu huongezwa mara kwa mara tu ([chanzo](/developers/docs/blocks/)). Chini ya Uthibitisho wa Kazi (PoW), kitalu kilichimbwa kwa wastani kila sekunde 13 hadi 15, kukiwa na tofauti nyingi. Tangu [Unganisho](/roadmap/merge/) mnamo Septemba 2022, Uthibitisho wa Dau (PoS) unagawa muda katika sloti za sekunde 12, na kila sloti inaweza kuwa na kitalu kimoja pekee.
 
@@ -176,11 +176,11 @@ Kwa hivyo leo kunaweza kuwa na vitalu visivyozidi 86400 / 12 = 7200 kwa siku. Ka
 
 Chati ya vitalu vya Ethereum vinavyozalishwa kwa siku (2016 - 2021) ni:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Chati inayoonyesha uzalishaji wa vitalu vya Ethereum wa kila siku](./daily_blocks.png)
 
 Wastani wa idadi ya vitalu vinavyozalishwa kila siku katika kipindi hiki ni ~5,874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Chati inayoonyesha uzalishaji wa vitalu vya Ethereum wa kila siku](./avg_daily_blocks.png)
 
 Hoja ni:
 
@@ -224,7 +224,7 @@ Vitalu vina kikomo cha ukubwa. Kila kitalu kina kikomo cha gesi, na tangu [EIP-1
 
 Njia moja ya kufikiria kikomo cha gesi cha kitalu ni kukichukulia kama **usambazaji** wa nafasi ya kitalu inayopatikana ya kuweka miamala kwa makundi. Kikomo cha gesi cha kitalu kinaweza kuhojiwa na kuonekana kuanzia 2016 hadi leo:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Chati inayoonyesha wastani wa kikomo cha gesi cha Ethereum kadiri muda unavyopita](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -238,7 +238,7 @@ ORDER BY 1
 
 Kisha kuna gesi halisi inayotumika kila siku kulipia ukokotoaji unaofanywa kwenye mnyororo wa Ethereum (k.m., kutuma muamala, kuita mkataba mahiri, ufuzi wa tokani isiyobadilishika (NFT)). Hili ni **hitaji** la nafasi ya kitalu cha Ethereum inayopatikana:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Chati inayoonyesha gesi ya Ethereum inayotumika kila siku](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ Kwa hivyo tunaweza kuelewa bei za gesi kama matokeo ya hitaji la nafasi ya kital
 
 Hatimaye, tunaweza kutaka kuhoji wastani wa bei za gesi za kila siku kwa mnyororo wa Ethereum, hata hivyo, kufanya hivyo kutasababisha muda mrefu sana wa kuhoji, kwa hivyo tutachuja hoja yetu kwa wastani wa kiasi cha gesi kinacholipwa kwa kila muamala na Taasisi ya Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Chati inayoonyesha matumizi ya gesi ya kila siku ya Taasisi ya Ethereum](./ef_daily_gas.png)
 
 Tunaweza kuona bei za gesi zilizolipwa kwa miamala yote iliyofanywa kwenye anwani ya Taasisi ya Ethereum kwa miaka mingi. Hapa kuna hoja:
 

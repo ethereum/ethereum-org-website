@@ -49,21 +49,23 @@ test.describe("Wrapper restore closes with the element's own tag", () => {
 })
 
 test.describe("Positional recovery of a corrupted CODE hash", () => {
-  for (const markdown of [
-    // `x` is held inside the image, so it never reaches the model and must
-    // not count against recovering `y`.
-    "![a `x` b](./p.png) and `y` text.\n",
+  for (const [markdown, index] of [
+    // Image alt text is sent to the model, so code inside it is recoverable,
+    // and code beside the image is recovered on its own.
+    ["![a `x` b](./p.png) and text.\n", 0],
+    ["![a `x` b](./p.png) and `y` text.\n", 1],
     // Link text is sent to the model, so code inside it stays recoverable.
-    "Call [`eth_call`](/developers/docs/apis/json-rpc/#eth_call) to read state.\n",
-    // The same token both nested and sent.
-    "![a `x` b](./p.png) and `x` text.\n",
-  ]) {
+    [
+      "Call [`eth_call`](/developers/docs/apis/json-rpc/#eth_call) to read state.\n",
+      0,
+    ],
+  ] as const) {
     test(JSON.stringify(markdown), () => {
       const { normalized, extractions } = normalizeContent(markdown)
       const tokens = normalized.match(/<HTML-PLACEHOLDER-CODE-[a-f0-9]+ \/>/g)
-      expect(tokens).toHaveLength(1)
+      expect(tokens).toHaveLength(index + 1)
       const corrupted = normalized.replace(
-        tokens![0],
+        tokens![index],
         "<HTML-PLACEHOLDER-CODE-000000 />"
       )
       expect(

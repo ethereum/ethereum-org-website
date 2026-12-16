@@ -17,11 +17,11 @@ published: 2024-07-15
 
 En la mayoría de los casos, una aplicación descentralizada usa un servidor para distribuir el software, pero toda la interacción real ocurre entre el cliente (típicamente, el navegador web) y la cadena de bloques.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Interacción normal entre servidor web, cliente y cadena de bloques](./fig-1.svg)
 
 Sin embargo, hay algunos casos en los que una aplicación se beneficiaría de tener un componente de servidor que se ejecute de forma independiente. Dicho servidor podría responder a eventos y a solicitudes que provengan de otras fuentes, como una API, emitiendo transacciones.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![La interacción con la adición de un servidor](./fig-2.svg)
 
 Hay varias tareas posibles que dicho servidor podría cumplir.
 

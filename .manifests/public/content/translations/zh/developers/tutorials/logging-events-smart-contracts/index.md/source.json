@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/logging-events-smart-contracts/index.md",
   "generatedAt": "2026-11-27T10:17:06.344Z",
-  "rootHash": "7fb1d2185acc",
+  "rootHash": "7c4a05f43de9",
   "tree": {
-    "contentHash": "3b6a21eab1dd",
-    "anchorHash": "7a2684b3536e",
+    "contentHash": "a5983f80d7fd",
+    "anchorHash": "a7371281107f",
     "children": {
       "frontmatter:title": {
         "contentHash": "5972dbd44df7",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5ee998b10242"
+        "contentHash": "5ee998b10242",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

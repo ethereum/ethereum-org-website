@@ -45,6 +45,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   setRequestLocale(locale)
 
   const t = await getTranslations("page-courses")
+  const tCommon = await getTranslations("common")
 
   const allMessages = await getMessages({ locale })
   const messages = pickCourseMessages(
@@ -69,7 +70,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         <PageHero
           heroComponent={<HubNextUp tracks={catalog} />}
           breadcrumbs={{ slug: "courses" }}
-          title={t("page-courses-hero-title")}
+          title={
+            <>
+              {t("page-courses-hero-title")}{" "}
+              <sup className="static align-super text-base font-bold text-primary uppercase lg:text-xl">
+                {tCommon("docsearch-ask-beta")}
+              </sup>
+            </>
+          }
           description={t("page-courses-hero-description")}
         />
 

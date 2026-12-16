@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>குறிப்பு: நிலையான அளவிலான மதிப்புகளை (“ஹாஷ்கள்”) உருவாக்க எத்திரியம் <a href="https://wikipedia.org/wiki/Hash_function">ஹாஷ் செயல்பாடுகளை</a> தொடர்ந்து பயன்படுத்துகிறது. எத்திரியத்தில் ஹாஷ்கள் முக்கியப் பங்கு வகிக்கின்றன, ஆனால் இப்போதைக்கு அவற்றை தனித்துவமான ஐடிகள் (IDs) என்று நீங்கள் பாதுகாப்பாகக் கருதலாம்.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![ஒவ்வொரு தொகுதிக்குள்ளும் உள்ள தரவுகள் உட்பட ஒரு தொகுதிச்சங்கிலியைக் காட்டும் வரைபடம்](./blockchain-diagram.png)
 
 _ஒரு தொகுதிச்சங்கிலி என்பது அடிப்படையில் இணைக்கப்பட்ட பட்டியல் (linked list) ஆகும்; ஒவ்வொரு தொகுதியும் முந்தைய தொகுதிக்கான குறிப்பைக் கொண்டுள்ளது._
 
@@ -61,7 +61,7 @@ _ஒரு தொகுதிச்சங்கிலி என்பது அ�
 
 [எத்திரியம் கிளையண்டுகளை](/developers/docs/nodes-and-clients/) [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP அல்லது Websockets மூலம் அணுகக்கூடிய வகையில் உள்ளமைக்க முடியும், எனவே Web3.py இந்த உள்ளமைவைப் பிரதிபலிக்க வேண்டும். Web3.py இந்த இணைப்பு விருப்பங்களை **வழங்குநர்கள் (providers)** என்று குறிப்பிடுகிறது. Web3.py நிகழ்வை உங்கள் கணுவுடன் இணைக்க மூன்று வழங்குநர்களில் ஒன்றைத் தேர்ந்தெடுக்க வேண்டும்.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![உங்கள் பயன்பாட்டை ஒரு எத்திரியம் கணுவுடன் இணைக்க Web3.py எவ்வாறு IPC-ஐப் பயன்படுத்துகிறது என்பதைக் காட்டும் வரைபடம்](./web3py-and-nodes.png)
 
 _எத்திரியம் கணு மற்றும் Web3.py ஆகியவற்றை ஒரே நெறிமுறை மூலம் தொடர்பு கொள்ள உள்ளமைக்கவும், எ.கா., இந்த வரைபடத்தில் IPC._
 
@@ -164,7 +164,7 @@ Web3 தொகுதியில் உள்ள பிற பயன்பாட
 
 இதைச் செய்வதற்கான ஒரு “உண்மையான” வழி இதுவாக இருந்தாலும், ஒத்திசைத்தல் செயல்முறைக்கு பல மணிநேரம் ஆகும், மேலும் நீங்கள் ஒரு மேம்பாட்டுச் சூழலை மட்டுமே விரும்பினால் இது தேவையற்றது. இந்த நோக்கத்திற்காக Web3.py நான்காவது வழங்குநரான **EthereumTesterProvider**-ஐ வெளிப்படுத்துகிறது. இந்த சோதனையாளர் வழங்குநர், தளர்த்தப்பட்ட அனுமதிகள் மற்றும் விளையாடுவதற்கான போலி நாணயத்துடன் உருவகப்படுத்தப்பட்ட எத்திரியம் கணுவுடன் இணைகிறது.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![உங்கள் Web3.py பயன்பாட்டை உருவகப்படுத்தப்பட்ட எத்திரியம் கணுவுடன் EthereumTesterProvider இணைப்பதைக் காட்டும் வரைபடம்](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider உருவகப்படுத்தப்பட்ட கணுவுடன் இணைகிறது மற்றும் விரைவான மேம்பாட்டுச் சூழல்களுக்கு வசதியானது._
 

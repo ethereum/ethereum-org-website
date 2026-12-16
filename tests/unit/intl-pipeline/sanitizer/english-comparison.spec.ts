@@ -1673,6 +1673,51 @@ test.describe("English Comparison Fixes", () => {
       expect(content).toBe("L2-এ চলে")
     })
 
+    // PRs #20149, #20194: the glossary's `Eth2` casing replaced English `ETH2`
+    test("restores an all-caps acronym the locale wrote in mixed case", () => {
+      const english =
+        'Before The Merge in 2022, scammers sold fake "ETH2" tokens. There is no ETH2 token, and EIP-7702 changed nothing.'
+      const { content, fixCount } = fixLowercasedAcronyms(
+        "2022年のマージの前に、詐欺師は偽の「Eth2」トークンを販売しました。Eth2トークンは存在せず、Eip-7702 も何も変えていません。",
+        english
+      )
+      expect(content).toBe(
+        "2022年のマージの前に、詐欺師は偽の「ETH2」トークンを販売しました。ETH2トークンは存在せず、EIP-7702 も何も変えていません。"
+      )
+      expect(fixCount).toBe(3)
+      expect(
+        fixLowercasedAcronyms('Gefälschte "Eth2"-Token, kein Eth2.', english)
+          .content
+      ).toBe('Gefälschte "ETH2"-Token, kein ETH2.')
+    })
+
+    test("leaves an acronym's other casing in URLs, link targets and code", () => {
+      const translated =
+        "Siehe [Eth2](https://example.com/Eth2-scam), https://Eth2.example.org/x, [mehr](/eth2/) und `Eth2`, Anker {#eip-7702}."
+      const english =
+        "See [ETH2](https://example.com/Eth2-scam), https://Eth2.example.org/x, [more](/eth2/) and `ETH2`, EIP-7702."
+      expect(fixLowercasedAcronyms(translated, english).content).toBe(
+        "Siehe [ETH2](https://example.com/Eth2-scam), https://Eth2.example.org/x, [mehr](/eth2/) und `Eth2`, Anker {#eip-7702}."
+      )
+    })
+
+    test("skips an acronym English writes in another casing too", () => {
+      const translated = "Eth2 war ein früherer Name; ETH2-Token sind Betrug."
+      const { fixCount } = fixLowercasedAcronyms(
+        translated,
+        "Eth2 was a former name; ETH2 tokens are a scam."
+      )
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a transliteration alone (hi)", () => {
+      const translated = 'स्कैमर्स ने नकली "ईटीएच2" टोकन बेचे।'
+      expect(
+        fixLowercasedAcronyms(translated, 'Scammers sold fake "ETH2" tokens.')
+          .content
+      ).toBe(translated)
+    })
+
     test("JSON: compares each value with its own English", () => {
       const { content, fixCount } = fixJsonLowercasedAcronyms(
         JSON.stringify({ a: "capa 2 (l2)", b: "l2 bajo" }),

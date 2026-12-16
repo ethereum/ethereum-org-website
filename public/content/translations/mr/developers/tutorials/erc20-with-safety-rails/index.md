@@ -18,7 +18,7 @@ published: 2022-08-15
 जर तुम्हाला संपूर्ण सोर्स कोड पाहायचा असेल:
 
 1. [Remix IDE](https://remix.ethereum.org/) उघडा.
-2. clone github आयकॉनवर क्लिक करा (![clone github icon](icon-clone.png)).
+2. clone github आयकॉनवर क्लिक करा (![क्लोन GitHub आयकॉन](icon-clone.png)).
 3. github रिपॉझिटरी `https://github.com/qbzzt/20220815-erc20-safety-rails` क्लोन करा.
 4. **contracts > erc20-safety-rails.sol** उघडा.
 

@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>Примечание: Эфириум регулярно использует <a href="https://wikipedia.org/wiki/Hash_function">хеш-функции</a> для создания значений фиксированного размера («хешей»). Хеши играют важную роль в Эфириуме, но пока вы можете смело думать о них как об уникальных идентификаторах.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Диаграмма, изображающая блокчейн, включая данные внутри каждого блока](./blockchain-diagram.png)
 
 _Блокчейн — это, по сути, связанный список; каждый блок имеет ссылку на предыдущий блок._
 
@@ -61,7 +61,7 @@ Python-разработчики, которые хотят взаимодейс�
 
 [Клиенты Эфириума](/developers/docs/nodes-and-clients/) могут быть настроены для доступа по [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP или Websockets, поэтому Web3.py должен будет отражать эту конфигурацию. Web3.py называет эти варианты подключения **провайдерами** (providers). Вам нужно будет выбрать одного из трех провайдеров, чтобы связать экземпляр Web3.py с вашим узлом.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Диаграмма, показывающая, как Web3.py использует IPC для подключения вашего приложения к узлу Эфириума](./web3py-and-nodes.png)
 
 _Настройте узел Эфириума и Web3.py для связи по одному и тому же протоколу, например, IPC на этой диаграмме._
 
@@ -164,7 +164,7 @@ Out[3]: Decimal('0.5')
 
 Хотя это один из «реальных» способов сделать это, процесс синхронизации занимает часы и не нужен, если вам просто нужна среда разработки. Для этой цели Web3.py предоставляет четвертого провайдера — **EthereumTesterProvider**. Этот тестовый провайдер подключается к симулированному узлу Эфириума с ослабленными разрешениями и фальшивой валютой для экспериментов.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Диаграмма, показывающая, как EthereumTesterProvider связывает ваше приложение Web3.py с симулированным узлом Эфириума](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider подключается к симулированному узлу и удобен для быстрого развертывания сред разработки._
 

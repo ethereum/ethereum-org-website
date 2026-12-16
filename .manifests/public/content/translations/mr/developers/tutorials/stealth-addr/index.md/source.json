@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/stealth-addr/index.md",
   "generatedAt": "2026-11-28T07:08:26.611Z",
-  "rootHash": "a63af4566131",
+  "rootHash": "6fbddaa01721",
   "tree": {
-    "contentHash": "6c8db9dfe988",
-    "anchorHash": "05c4e170e0b9",
+    "contentHash": "8097685701fa",
+    "anchorHash": "c27d4136c176",
     "children": {
       "frontmatter:title": {
         "contentHash": "b107179d24eb",
@@ -57,8 +57,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "1658578f4024"
+        "contentHash": "1658578f4024",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

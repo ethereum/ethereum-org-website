@@ -1,5 +1,35 @@
 # id Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: four new `page-security*` namespaces (all values read), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
+
+**Fixed:** pathway titles unified (`Cara menjaga keamanan kripto Anda`, `Cara agar tetap aman saat online`, `giveaway palsu`); `Eth2` to `ETH2` (#151); `scams.md` heading `Jenis penipuan yang harus diwaspadai` to `Pelajari cara mengenali penipuan lainnya` (#150); drifted unchanged lines restored to dev (`quantum-resistance` 2, `scams` 2, `roadmap/security` 1, `bridge-tokens` `(l2)`).
+
+**Open (warnings):** `bridge`/`Bridge` kept next to `jembatan` (#147 family, 4 values in `page-security-ethereum`/`online`); `Situs cetak` for `mint`; `Laporkan Penipuan` translates the UK service name.
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- English glosses (`whistle-blowing`, `payable`); terms differ from glossary.json (`Percabangan` vs `Fork`).
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.9/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `kejadian` (event) while the frontmatter description kept `peristiwa`; unified. Open: three bare `event` words in prose.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 9.0/10
+Scope: 53 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim.
+
+**Open:** `roadmap/pectra/maxeb` lacks the first FAQ entry (`{#change-luck-or-rewards}` heading and answer), also missing on dev. Slither tutorial still links `findbugs.sourceforge.net` (English moved to `spotbugs.github.io`).
+
 ## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.6/10
 Scope: 15 markdown files (roadmap statelessness/privacy/merge/verkle, nodes-and-clients x3, frameworks, glossary, supply, transactions, data-structures x3, ethash), changed lines only; no JSON in this PR. Sweeps clean (U+3002, U+2060, foreign script, English leftovers). 12 diffs read.
 

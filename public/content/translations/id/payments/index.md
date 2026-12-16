@@ -19,7 +19,7 @@ Ini bukanlah mimpi yang jauh—ini terjadi hari ini di Ethereum. Meskipun lembag
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![Logo Ethereum di layar komputer](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ Ada juga waktu respons yang serupa untuk tragedi yang terjadi di India dan Ukrai
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![Gambar Robot Ethereum](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ Dengan Ethereum, semua orang dapat melihat bagaimana uang bergerak dan bagaimana
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![Gambar berjalan](./walking.png)
 
 </div>
 

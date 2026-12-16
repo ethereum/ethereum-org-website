@@ -45,7 +45,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>নোট: ইথেরিয়াম নির্দিষ্ট আকারের মান ("হ্যাশ") তৈরি করতে নিয়মিতভাবে <a href="https://wikipedia.org/wiki/Hash_function">হ্যাশ ফাংশন</a> ব্যবহার করে। ইথেরিয়ামে হ্যাশ একটি গুরুত্বপূর্ণ ভূমিকা পালন করে, তবে আপাতত আপনি এগুলোকে ইউনিক আইডি হিসেবে ভাবতে পারেন।</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![প্রতিটি ব্লকের ভেতরের ডেটাসহ একটি ব্লকচেইন প্রদর্শনকারী ডায়াগ্রাম](./blockchain-diagram.png)
 
 _একটি ব্লকচেইন মূলত একটি লিঙ্কড লিস্ট; প্রতিটি ব্লকে আগের ব্লকের একটি রেফারেন্স থাকে।_
 
@@ -63,7 +63,7 @@ _একটি ব্লকচেইন মূলত একটি লিঙ্ক
 
 [ইথেরিয়াম ক্লায়েন্টগুলো](/developers/docs/nodes-and-clients/) [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP, বা Websockets এর মাধ্যমে অ্যাক্সেসযোগ্য হওয়ার জন্য কনফিগার করা যেতে পারে, তাই Web3.py-কেও এই কনফিগারেশনটি মিরর করতে হবে। Web3.py এই কানেকশন অপশনগুলোকে **প্রোভাইডার (providers)** হিসেবে উল্লেখ করে। আপনার নোড এর সাথে Web3.py ইনস্ট্যান্স লিঙ্ক করতে আপনি এই তিনটি প্রোভাইডারের মধ্যে একটি বেছে নিতে চাইবেন।
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![কীভাবে Web3.py আপনার অ্যাপ্লিকেশনকে একটি ইথেরিয়াম নোড এর সাথে কানেক্ট করতে IPC ব্যবহার করে তা প্রদর্শনকারী একটি ডায়াগ্রাম](./web3py-and-nodes.png)
 
 _একই প্রোটোকল এর মাধ্যমে যোগাযোগ করার জন্য ইথেরিয়াম নোড এবং Web3.py কনফিগার করুন, যেমন, এই ডায়াগ্রামে IPC।_
 
@@ -166,7 +166,7 @@ Web3 মডিউলের অন্যান্য ইউটিলিটি ম
 
 যদিও এটি করার একটি "বাস্তব" উপায়, সিঙ্কিং প্রক্রিয়ায় কয়েক ঘণ্টা সময় লাগে এবং আপনি যদি শুধু একটি ডেভেলপমেন্ট এনভায়রনমেন্ট চান তবে এটি অপ্রয়োজনীয়। Web3.py এই উদ্দেশ্যে একটি চতুর্থ প্রোভাইডার, **EthereumTesterProvider** প্রকাশ করে। এই টেস্টার প্রোভাইডারটি শিথিল পারমিশন এবং কাজ করার জন্য নকল মুদ্রা সহ একটি সিমুলেটেড ইথেরিয়াম নোড এর সাথে লিঙ্ক করে।
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![EthereumTesterProvider আপনার Web3.py অ্যাপ্লিকেশনকে একটি সিমুলেটেড ইথেরিয়াম নোড এর সাথে লিঙ্ক করছে তা প্রদর্শনকারী একটি ডায়াগ্রাম](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider একটি সিমুলেটেড নোড এর সাথে কানেক্ট করে এবং দ্রুত ডেভেলপমেন্ট এনভায়রনমেন্টের জন্য সুবিধাজনক।_
 

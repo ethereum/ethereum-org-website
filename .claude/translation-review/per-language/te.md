@@ -1,5 +1,38 @@
 # Telugu (te) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#152).
+Fixed (critical): `రికవరీ ఫ్రేజ్` x13 to `రికవరీ పదబంధం` (wallets pages); `కృత్రిమ మేధ`/`కృత్రిమ మేధస్సు` x3 to Latin `AI`; organization and author names back to Latin (`Surveillance Self-Defense`, `Electronic Frontier Foundation`, `Security in a Box`, `Front Line Defenders`, `Privacy Guides`, `Troy Hunt`, `Freedom of the Press Foundation`, `Europol`, `Report Fraud`, `FBI Internet Crime Complaint Center`); `ఫండ్ ఫ్లోలను` to `నిధుల ప్రవాహాలను`; drifted unchanged lines restored to dev (scams 4, misconceptions frontmatter 2, security 8, quantum 5, incl. `సంతక` for `సంతకం`). Open: `ఇత్2` glossary form beside Latin `ETH`; `సంతక` as a prefix in the new `signature agility` line; `నకిలీ ముద్రించు` for fake mint (glossary `ముద్రించు`).
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.7/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Keccak-256`, `Ethash` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `Eth1` `ఇత్1` transliteration.
+
+## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
+Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
+Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).
+Open: te building line 66, glam and 7702 changed paragraphs read cleanly; unchanged paragraphs restored to dev (13 in building).
+
+## PR #20052 (intl/pending-dev) -- 2026-12-02 -- Score 8.6/10
+Scope: component-diagrams, page-courses (3 keys), zero-knowledge-proofs + smart-contracts incremental.
+Fixed (critical): zero-knowledge-proofs `‘true’`/`‘false’` left Latin -> `నిజం`/`తప్పు`; `స్టేట్‌మెంట్`/`కంటెంట్` x6 on changed lines -> dev `ప్రకటన`/`విషయాలు` (#126, #130); smart-contracts heading `## ఒక డిజిటల్ వెండింగ్ మెషిన్` restored (dropped `ఒక` although English unchanged, #121).
+Open: `మిమ్మల్ని లాక్ చేయగలరు` readout label is clipped.
+
+## PR #20043 (intl/pending-dev) -- 2026-12-01 -- Score 8.7/10
+Scope: `creating-a-wagmi-ui-for-your-contract` (incremental), diffed against dev.
+
+Fixed (critical): changed lines moved to the glossary `ఘటన` (event) while frontmatter and the event-handler line kept `ఈవెంట్`; unified to `ఘటన`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.4/10
+Scope: 58 md + 36 JSON incl. full `page-courses.json` (4668 keys, clean structure); sampled 10 courses keys and 3 diffs. Fixed (critical): English `description:` in prediction-markets (#120, glossary `ఎథీరియం`). Open: `మేము`/`మనం` exclusive-inclusive mix in mock-solidity (L34); `XP level` names (`Babbage`, `Lovelace`, `Shannon`) and fee values kept Latin in courses (intentional proper names); inline-code warning in ethereum-for-web2-auth lies on unchanged lines.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113/46112790344/46118259298) -- 2026-11-28 -- Score 8.4/10
 Scope: 16 developer tutorials (incremental updates), changed lines only; read 5 diffs (token-integration-checklist, all-you-can-cache, erc20-with-safety-rails, stealth-addr, plus sweeps over all) and scripted sweeps. No JSON.
 

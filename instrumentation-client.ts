@@ -4,6 +4,25 @@ import { getDropReason } from "@/lib/sentry/filter-event"
 
 const environment = process.env.NEXT_PUBLIC_CONTEXT || "development"
 
+// Page translators (Google Translate) swap React's text nodes, so React's own DOM
+// moves throw NotFoundError and crash the tree (facebook/react#11538, ETHORG-1B8)
+const { removeChild, insertBefore } = Node.prototype
+Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
+  if (child.parentNode !== this) return child
+  return removeChild.call(this, child) as T
+}
+Node.prototype.insertBefore = function <T extends Node>(
+  this: Node,
+  node: T,
+  child: Node | null
+) {
+  return insertBefore.call(
+    this,
+    node,
+    child && child.parentNode !== this ? null : child
+  ) as T
+}
+
 /**
  * Finds the closest element (including the element itself) that has an id attribute
  * @param element - The starting element to search from

@@ -20,7 +20,7 @@ _區塊鏈上沒有秘密_，發生的每一件事都是一致、可驗證且公
 
 您可以前往 Etherscan 查看該合約，點擊 **Contract** 標籤，然後點擊 **Switch to Opcodes View** 來取得操作碼。您將看到每行一個操作碼的畫面。
 
-![Opcode View from Etherscan](opcode-view.png)
+![Etherscan 的操作碼檢視](opcode-view.png)
 
 然而，為了能夠理解跳轉 (jump)，您需要知道每個操作碼在程式碼中的位置。為此，一種方法是開啟 Google 試算表，並將操作碼貼到 C 欄。[您可以透過建立這份已準備好的試算表副本來跳過以下步驟](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing)。
 
@@ -599,7 +599,7 @@ Etherscan 告訴我們 `1C` 是一個未知的操作碼，因為[它是在 Ether
 
 當我們[查看合約](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f)時，我們也可以看到建立該合約的交易。
 
-![Click the create transaction](create-tx.png)
+![點擊建立交易](create-tx.png)
 
 如果我們點擊該交易，然後點擊 **狀態** 分頁，我們可以看到參數的初始值。具體來說，我們可以看到 Storage[3] 包含 [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761)。該合約必定包含缺失的功能。我們可以使用與調查目前合約時相同的工具來理解它。
 
@@ -720,7 +720,7 @@ def unknown2e7ba6ef(uint256 _param1, uint256 _param2, uint256 _param3, array _pa
 
 在函式的最後，我們看到產生了一個日誌條目。[查看產生的日誌條目](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events)並篩選以 `0xdbd5...` 開頭的主題。如果我們[點擊其中一筆產生此類條目的交易](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274)，我們會發現它確實看起來像是一次申領——該帳戶向我們正在逆向工程的合約發送了一則訊息，並作為回報獲得了 ETH。
 
-![A claim transaction](claim-tx.png)
+![一筆申領交易](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

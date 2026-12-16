@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/ai-trading-agent/index.md",
   "generatedAt": "2026-11-28T07:55:23.295Z",
-  "rootHash": "9de436f610bb",
+  "rootHash": "3dcddb5a873f",
   "tree": {
-    "contentHash": "c19103b70486",
-    "anchorHash": "f8e7a21d2009",
+    "contentHash": "db7657897586",
+    "anchorHash": "7485bc8d9164",
     "children": {
       "frontmatter:title": {
         "contentHash": "3d256992fe68",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "6d4ec46a40ab"
+        "contentHash": "6d4ec46a40ab",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

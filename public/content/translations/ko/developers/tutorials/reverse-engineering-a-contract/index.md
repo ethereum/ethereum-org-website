@@ -20,7 +20,7 @@ _블록체인에는 비밀이 없습니다._ 일어나는 모든 일은 일관�
 
 해당 컨트랙트의 Etherscan으로 이동하여 **Contract** 탭을 클릭한 다음 <strong>Switch to Opcodes View</strong>를 클릭하면 연산 코드를 얻을 수 있습니다. 한 줄에 하나의 연산 코드가 표시되는 화면을 볼 수 있습니다.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Etherscan의 연산 코드 보기](opcode-view.png)
 
 하지만 점프(jump)를 이해하려면 각 연산 코드가 코드의 어느 위치에 있는지 알아야 합니다. 이를 위한 한 가지 방법은 Google 스프레드시트를 열고 C열에 연산 코드를 붙여넣는 것입니다. [이미 준비된 이 스프레드시트의 사본을 만들어 다음 단계를 건너뛸 수 있습니다](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -96,7 +96,7 @@ _블록체인에는 비밀이 없습니다._ 일어나는 모든 일은 일관�
 
 해당 트랜잭션을 살펴보고 <strong>Click to see More</strong>를 클릭하면, 입력 데이터라고 불리는 콜 데이터가 실제로 비어 있음을 알 수 있습니다(`0x`). 또한 값이 1.559 ETH라는 점에 주목하세요. 이는 나중에 관련이 있을 것입니다.
 
-![The call data is empty](calldata-empty.png)
+![콜 데이터가 비어 있음](calldata-empty.png)
 
 다음으로 **State** 탭을 클릭하고 리버스 엔지니어링 중인 컨트랙트(0x2510...)를 확장합니다. 트랜잭션 중에 `Storage[6]`가 변경된 것을 볼 수 있으며, Hex를 <strong>Number</strong>로 변경하면 전송된 값인 1,559,000,000,000,000,000 Wei(명확성을 위해 쉼표를 추가함)가 되어 다음 컨트랙트 값에 해당하는 것을 볼 수 있습니다.
 
@@ -599,7 +599,7 @@ calldataload(4)가 Storage[4]보다 작으면 다음 코드를 얻게 됩니다:
 
 [컨트랙트를 살펴볼](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) 때, 우리는 그것을 생성한 트랜잭션도 볼 수 있습니다.
 
-![Click the create transaction](create-tx.png)
+![생성 트랜잭션 클릭](create-tx.png)
 
 해당 트랜잭션을 클릭하고 **상태** 탭을 누르면 매개변수의 초기값을 확인할 수 있습니다. 구체적으로, Storage[3]에 [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761)이 포함되어 있는 것을 볼 수 있습니다. 해당 컨트랙트에는 누락된 기능이 포함되어 있을 것입니다. 우리가 조사 중인 컨트랙트에 사용했던 것과 동일한 도구를 사용하여 이를 이해할 수 있습니다.
 
@@ -720,7 +720,7 @@ def unknown2e7ba6ef(uint256 _param1, uint256 _param2, uint256 _param3, array _pa
 
 함수 끝에서 로그 항목이 생성되는 것을 볼 수 있습니다. [생성된 로그 항목을 살펴보고](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) `0xdbd5...`로 시작하는 주제로 필터링해 보세요. [이러한 항목을 생성한 트랜잭션 중 하나를 클릭하면](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) 실제로 청구처럼 보인다는 것을 알 수 있습니다. 계정이 우리가 리버스 엔지니어링 중인 컨트랙트로 메시지를 보냈고, 그 대가로 ETH를 받았습니다.
 
-![A claim transaction](claim-tx.png)
+![청구 트랜잭션](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

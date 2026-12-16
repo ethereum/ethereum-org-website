@@ -30,7 +30,7 @@ UI는 일반적으로 세 가지 요소를 포함합니다.
 2. 버튼
 3. 세부 정보 패널
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![세 가지 주요 요소를 보여주는 일반적인 DEX UI](./1.png)
 
 
 ## 변형 {#variations}
@@ -49,13 +49,13 @@ UI는 일반적으로 세 가지 요소를 포함합니다.
 
 DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하지만, 이는 다르게 구성될 수도 있습니다.
 
-![Input row, with a details row above and below](./2.png)
+![위아래에 세부 정보 행이 있는 입력 행](./2.png)
 
 ## 변형 {#variations2}
 
 여기에는 두 가지 UI 변형이 나와 있습니다. 하나는 테두리가 없어 매우 개방적인 디자인을 연출하고, 다른 하나는 입력 행에 테두리가 있어 해당 요소에 시선을 집중시킵니다.
 
-![Two UI variations of the main form](./3.png)
+![메인 폼의 두 가지 UI 변형](./3.png)
 
 이 기본 구조를 통해 디자인의 각 모서리에 하나씩, <strong>네 가지 핵심 정보</strong>를 표시할 수 있습니다. 상단/하단 행이 하나만 있는 경우에는 두 자리만 남게 됩니다.
 
@@ -78,7 +78,7 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 - 최대한 간소화하거나,
 - 아코디언 패널에 숨김
 
-![Details shown in the corners of that main form](./4.png)
+![메인 폼의 모서리에 표시된 세부 정보](./4.png)
 
 ## 포함할 추가 정보 {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 
 많은 사용자(특히 소액을 스왑하는 사용자)는 이러한 세부 정보에 신경 쓰지 않을 것입니다. 그들은 단순히 숫자를 입력하고 스왑을 누를 것입니다.
 
-![Some details show the same thing](./5.png)
+![동일한 내용을 보여주는 일부 세부 정보](./5.png)
 
 정확히 어떤 세부 정보를 표시할지는 대상 사용자와 앱에서 주고자 하는 느낌에 따라 달라집니다.
 
 세부 정보 패널에 슬리피지 허용 오차를 포함하는 경우, 여기에서 직접 편집할 수 있도록 해야 합니다. 이는 앱의 전반적인 사용성에 영향을 주지 않으면서 숙련된 사용자의 작업 흐름을 가속화할 수 있는 깔끔한 UX 기법인 '액셀러레이터(accelerator)'의 좋은 예입니다.
 
-![Slippage can be controlled from the details panel](./6.png)
+![세부 정보 패널에서 슬리피지를 제어할 수 있음](./6.png)
 
 한 화면의 특정 정보 하나뿐만 아니라 전체적인 흐름에 대해 신중하게 생각하는 것이 좋습니다.
 메인 폼에 숫자 입력 → 세부 정보 확인 → 미리보기 화면 클릭(미리보기 화면이 있는 경우). 
@@ -147,17 +147,17 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 
 아래 예시를 통해 이 모든 것을 조합하는 다양한 방법을 살펴보세요.
 
-![3 rows in a filled style](./7.png)
+![채워진 스타일의 3개 행](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![윤곽선 스타일의 3개 행](./8.png)
 
-![2 rows in an empty style](./9.png)
+![빈 스타일의 2개 행](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![세부 정보 패널이 있는 윤곽선 스타일의 3개 행](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![입력 행이 윤곽선 스타일인 3개 행](./11.png)
 
-![2 rows in a filled style](./12.png)
+![채워진 스타일의 2개 행](./12.png)
 
 ## 그렇다면 토큰은 어느 쪽에 배치해야 할까요? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 
 일반 사용자, 특히 왼쪽에서 오른쪽으로, 위에서 아래로 읽는 사람에게는 토큰이 오른쪽에 있는 것이 아마 더 자연스럽게 느껴질 것입니다.
 
-![A UI with tokens on the left](./13.png)
+![왼쪽에 토큰이 있는 UI](./13.png)
 
 토큰을 왼쪽에 두고 모든 숫자를 오른쪽에 두면 대칭적으로 보기 좋다는 장점이 있지만, 이 레이아웃에는 또 다른 단점이 있습니다.
 
@@ -181,9 +181,9 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 
 승인을 위한 별도의 버튼을 만들지 마세요. 또한 승인을 위해 별도로 클릭하게 하지 마세요. 사용자는 스왑을 원하므로 버튼에 '스왑'이라고만 표시하고 첫 번째 단계로 승인을 시작하세요. 모달을 통해 단계별 진행 상황을 보여주거나, '트랜잭션 1/2 - 승인 중'이라는 간단한 알림을 표시할 수 있습니다.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![승인 및 스왑을 위한 별도의 버튼이 있는 UI](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![승인이라고 표시된 하나의 버튼이 있는 UI](./15.png)
 
 ### 상황별 도움말로서의 버튼 {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ DEX는 일반적으로 위아래로 한 줄씩 추가 세부 정보를 표시하
 
 버튼은 수행해야 할 <strong>작업에 매핑</strong>될 수도 있습니다. 예를 들어, 사용자가 잘못된 네트워크에 있어 스왑할 수 없는 경우 버튼에 '이더리움으로 전환'이라고 표시하고, 사용자가 버튼을 클릭하면 네트워크가 이더리움으로 전환되어야 합니다. 이는 사용자 흐름의 속도를 크게 높여줍니다.
 
-![Key actions being initiated from the main CTA](./16.png)
+![메인 CTA에서 시작되는 주요 작업](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![메인 CTA 내에 표시된 오류 메시지](./17.png)
 
 ## 이 Figma 파일로 직접 구축해 보세요 {#build-your-own-with-this-figma-file}
 

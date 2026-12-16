@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/run-node-raspberry-pi/index.md",
   "generatedAt": "2026-11-28T07:16:27.537Z",
-  "rootHash": "0d34b96fac7a",
+  "rootHash": "9f53ee6a1e52",
   "tree": {
-    "contentHash": "595299974301",
-    "anchorHash": "89472e9733c9",
+    "contentHash": "9ef57bbf8c1c",
+    "anchorHash": "10eeadf8ec43",
     "children": {
       "frontmatter:title": {
         "contentHash": "ed6851f9b93c",
@@ -56,8 +56,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "4e12bfb83165"
+        "contentHash": "4e12bfb83165",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

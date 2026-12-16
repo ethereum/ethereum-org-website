@@ -43,7 +43,7 @@ Jeder [Block](/developers/docs/blocks/) hat einen Verweis auf den Block, der vor
 
 <FeaturedText>Hinweis: Ethereum verwendet regelmäßig <a href="https://wikipedia.org/wiki/Hash_function">Hash-Funktionen</a>, um Werte fester Größe („Hashes“) zu erzeugen. Hashes spielen in Ethereum eine wichtige Rolle, aber Sie können sie sich vorerst getrost als eindeutige IDs vorstellen.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Ein Diagramm, das eine Blockchain einschließlich der Daten in jedem Block darstellt](./blockchain-diagram.png)
 
 _Eine Blockchain ist im Wesentlichen eine verkettete Liste; jeder Block hat einen Verweis auf den vorherigen Block._
 
@@ -61,7 +61,7 @@ Python-Entwickler, die mit Ethereum interagieren möchten, greifen wahrscheinlic
 
 [Ethereum-Clients](/developers/docs/nodes-and-clients/) können so konfiguriert werden, dass sie über [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP oder Websockets erreichbar sind, daher muss Web3.py diese Konfiguration widerspiegeln. Web3.py bezeichnet diese Verbindungsoptionen als **Provider**. Sie müssen einen der drei Provider auswählen, um die Web3.py-Instanz mit Ihrem Knoten zu verknüpfen.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Ein Diagramm, das zeigt, wie Web3.py IPC verwendet, um Ihre Anwendung mit einem Ethereum-Knoten zu verbinden](./web3py-and-nodes.png)
 
 _Konfigurieren Sie den Ethereum-Knoten und Web3.py so, dass sie über dasselbe Protokoll kommunizieren, z. B. IPC in diesem Diagramm._
 
@@ -164,7 +164,7 @@ Wir werden diesen Weg nicht gehen, aber ein Beispiel für einen vollständigen W
 
 Obwohl dies ein „echter“ Weg ist, dauert der Synchronisierungsprozess Stunden und ist unnötig, wenn Sie nur eine Entwicklungsumgebung möchten. Web3.py stellt für diesen Zweck einen vierten Provider zur Verfügung, den **EthereumTesterProvider**. Dieser Tester-Provider stellt eine Verbindung zu einem simulierten Ethereum-Knoten mit gelockerten Berechtigungen und falscher Währung zum Spielen her.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Ein Diagramm, das zeigt, wie der EthereumTesterProvider Ihre Web3.py-Anwendung mit einem simulierten Ethereum-Knoten verbindet](./ethereumtesterprovider.png)
 
 _Der EthereumTesterProvider verbindet sich mit einem simulierten Knoten und ist praktisch für schnelle Entwicklungsumgebungen._
 

@@ -43,7 +43,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>గమనిక: స్థిర-పరిమాణ విలువలను (“హాష్‌లు”) ఉత్పత్తి చేయడానికి ఎథీరియం క్రమం తప్పకుండా <a href="https://wikipedia.org/wiki/Hash_function">హాష్ ఫంక్షన్‌లను</a> ఉపయోగిస్తుంది. ఎథీరియంలో హాష్‌లు ముఖ్యమైన పాత్ర పోషిస్తాయి, కానీ ప్రస్తుతానికి మీరు వాటిని ప్రత్యేకమైన IDలుగా భావించవచ్చు.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![ప్రతి బ్లాక్ లోపల ఉన్న డేటాతో సహా ఒక బ్లాక్‌చైన్‌ను చూపే రేఖాచిత్రం](./blockchain-diagram.png)
 
 _బ్లాక్‌చైన్ అనేది ప్రాథమికంగా ఒక లింక్డ్ లిస్ట్; ప్రతి బ్లాక్ మునుపటి బ్లాక్‌కి సూచనను కలిగి ఉంటుంది._
 
@@ -61,7 +61,7 @@ _బ్లాక్‌చైన్ అనేది ప్రాథమికం�
 
 [ఎథీరియం క్లయింట్‌లను](/developers/docs/nodes-and-clients/) [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP లేదా Websockets ద్వారా చేరుకునేలా కాన్ఫిగర్ చేయవచ్చు, కాబట్టి Web3.py ఈ కాన్ఫిగరేషన్‌ను ప్రతిబింబించాల్సి ఉంటుంది. Web3.py ఈ కనెక్షన్ ఎంపికలను **ప్రొవైడర్లు (providers)** అని పిలుస్తుంది. Web3.py ఇన్‌స్టాన్స్‌ను మీ నోడ్‌తో లింక్ చేయడానికి మీరు ఈ మూడు ప్రొవైడర్లలో ఒకదాన్ని ఎంచుకోవాలి.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![మీ అప్లికేషన్‌ను ఎథీరియం నోడ్‌కి కనెక్ట్ చేయడానికి Web3.py IPCని ఎలా ఉపయోగిస్తుందో చూపే ఒక రేఖాచిత్రం](./web3py-and-nodes.png)
 
 _ఒకే ప్రోటోకాల్ ద్వారా కమ్యూనికేట్ చేయడానికి ఎథీరియం నోడ్ మరియు Web3.py ని కాన్ఫిగర్ చేయండి, ఉదాహరణకు, ఈ రేఖాచిత్రంలో IPC._
 
@@ -164,7 +164,7 @@ Web3 మాడ్యూల్‌లోని ఇతర యుటిలిటీ 
 
 దీన్ని చేయడానికి ఇది ఒక "నిజమైన" మార్గం అయినప్పటికీ, సమకాలీకరణ ప్రక్రియకు గంటల సమయం పడుతుంది మరియు మీకు కేవలం డెవలప్‌మెంట్ ఎన్విరాన్‌మెంట్ మాత్రమే కావాలంటే ఇది అనవసరం. Web3.py ఈ ప్రయోజనం కోసం నాల్గవ ప్రొవైడర్‌ను అందిస్తుంది, అదే **EthereumTesterProvider**. ఈ టెస్టర్ ప్రొవైడర్ సడలించిన అనుమతులు మరియు ఆడుకోవడానికి నకిలీ కరెన్సీతో అనుకరణ చేయబడిన ఎథీరియం నోడ్‌కి లింక్ చేస్తుంది.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![మీ Web3.py అప్లికేషన్‌ను అనుకరణ చేయబడిన ఎథీరియం నోడ్‌కి EthereumTesterProvider లింక్ చేయడాన్ని చూపే ఒక రేఖాచిత్రం](./ethereumtesterprovider.png)
 
 _EthereumTesterProvider అనుకరణ చేయబడిన నోడ్‌కి కనెక్ట్ అవుతుంది మరియు శీఘ్ర డెవలప్‌మెంట్ ఎన్విరాన్‌మెంట్‌ల కోసం ఉపయోగకరంగా ఉంటుంది._
 

@@ -65,13 +65,13 @@ Isso produzirá as mesmas informações fornecidas na página de transações do
 
 #### Etherscan {#etherscan}
 
-![Screenshot of Etherscan transaction explorer view](./etherscan_view.png)
+![Captura de tela da visualização do explorador de transações do Etherscan](./etherscan_view.png)
 
 [Página do contrato da EF no Blockscout.](https://eth.blockscout.com/address/0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe)
 
 #### Dune {#dune-analytics}
 
-![Screenshot of a Dune query dashboard](./dune_view.png)
+![Captura de tela de um painel de consultas do Dune](./dune_view.png)
 
 Você pode encontrar o painel [aqui](https://dune.com/paulapivat/Learn-Ethereum). Clique na tabela para ver a consulta (veja também acima).
 
@@ -149,7 +149,7 @@ WHERE block_number = 12396854
 
 Aqui está a saída SQL na Dune:
 
-![Screenshot of a list of Ethereum transactions](./list_of_txn.png)
+![Captura de tela de uma lista de transações do Ethereum](./list_of_txn.png)
 
 Este único bloco sendo adicionado à cadeia altera o estado da Máquina Virtual Ethereum ([EVM](/developers/docs/evm/)). Dezenas, às vezes centenas de transações são verificadas de uma só vez. Neste caso específico, 222 transações foram incluídas.
 
@@ -164,7 +164,7 @@ WHERE block_number = 12396854 AND success = true
 
 Para o bloco 12396854, de um total de 222 transações, 204 foram verificadas com sucesso:
 
-![Screenshot of a successful Ethereum transaction](./successful_txn.png)
+![Captura de tela de uma transação bem-sucedida do Ethereum](./successful_txn.png)
 
 As solicitações de transação ocorrem dezenas de vezes por segundo, mas os blocos são adicionados apenas periodicamente ([fonte](/developers/docs/blocks/)). Sob a Prova de Trabalho (PoW), um bloco era minerado em média a cada 13 a 15 segundos, com muita variação. Desde o [The Merge](/roadmap/merge/) em setembro de 2022, a Prova de Participação (PoS) divide o tempo em slots de 12 segundos, e cada slot pode ter no máximo um bloco.
 
@@ -172,11 +172,11 @@ Então, hoje pode haver no máximo 86400 / 12 = 7200 blocos por dia. Na prática
 
 O gráfico de blocos do Ethereum produzidos por dia (2016 - 2021) é:
 
-![Chart showing daily Ethereum block production](./daily_blocks.png)
+![Gráfico mostrando a produção diária de blocos do Ethereum](./daily_blocks.png)
 
 O número médio de blocos produzidos diariamente durante este período é de ~5.874:
 
-![Chart showing daily Ethereum block production](./avg_daily_blocks.png)
+![Gráfico mostrando a produção diária de blocos do Ethereum](./avg_daily_blocks.png)
 
 As consultas são:
 
@@ -220,7 +220,7 @@ Os blocos têm tamanho limitado. Cada bloco tem um limite de gas, e desde a [EIP
 
 Uma maneira de conceituar o limite de gas do bloco é pensar nele como a **oferta** de espaço de bloco disponível no qual agrupar transações. O limite de gas do bloco pode ser consultado e visualizado de 2016 até os dias atuais:
 
-![Chart showing average Ethereum gas limit over time](./avg_gas_limit.png)
+![Gráfico mostrando o limite de gas médio do Ethereum ao longo do tempo](./avg_gas_limit.png)
 
 ```sql
 SELECT
@@ -234,7 +234,7 @@ ORDER BY 1
 
 Depois, há o gás real usado diariamente para pagar pela computação feita na cadeia Ethereum (ou seja, enviar transação, chamar um contrato inteligente, fazer a cunhagem de um token não fungível (NFT)). Esta é a **demanda** por espaço de bloco Ethereum disponível:
 
-![Chart showing daily Ethereum gas used](./daily_gas_used.png)
+![Gráfico mostrando o gás diário usado no Ethereum](./daily_gas_used.png)
 
 ```sql
 SELECT
@@ -254,7 +254,7 @@ Portanto, podemos entender os preços do gás como uma função da demanda por e
 
 Por fim, podemos querer consultar os preços médios diários do gás para a cadeia Ethereum, no entanto, fazer isso resultará em um tempo de consulta especialmente longo, então filtraremos nossa consulta para a quantidade média de gás paga por transação pela Fundação Ethereum.
 
-![Chart showing Ethereum Foundation daily gas usage](./ef_daily_gas.png)
+![Gráfico mostrando o uso diário de gás da Fundação Ethereum](./ef_daily_gas.png)
 
 Podemos ver os preços do gás pagos por todas as transações feitas para o endereço da Fundação Ethereum ao longo dos anos. Aqui está a consulta:
 

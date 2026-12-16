@@ -22,6 +22,8 @@ import chains from "@/data/chains"
 import type { Rollup } from "@/data/networks/networks"
 import allQuizData from "@/data/quizzes"
 import allQuestionData from "@/data/quizzes/questionBank"
+import type { WalletDeviceId } from "@/data/wallets/devices"
+import type { WalletLicense } from "@/data/wallets/licenses"
 
 import { screens } from "./utils/screen"
 
@@ -848,7 +850,14 @@ export type WalletData = {
   firefox: boolean
   chromium: boolean
   hardware: boolean
+  /** Derived from `license`: true only when every platform is open source. */
   open_source: boolean
+  /** One value, or a default plus the platforms whose license differs. */
+  license:
+    | WalletLicense
+    | ({ default: WalletLicense } & Partial<
+        Record<WalletDeviceId, WalletLicense>
+      >)
   repo_url: string
   non_custodial: boolean
   security_audit: string[]
@@ -871,6 +880,7 @@ export type WalletData = {
   social_recovery: boolean
   eip_4337_support?: boolean
   eip_7702_support?: boolean
+  erc_5792_support?: boolean
   onboard_documentation: string
   documentation: string
   mpc?: boolean
@@ -881,6 +891,11 @@ export type WalletData = {
    * Rendered by formatWalletFees; omitted when the wallet has no fee to surface.
    */
   fees?: WalletFee[]
+  /**
+   * Temporary warning on the wallet's modal and page, e.g. after a security
+   * incident. `key` lives in `page-wallets-find-wallet`; `url` adds "Learn more".
+   */
+  notice?: { key: string; url?: string }
 }
 
 export type Wallet = WalletData & {
@@ -1527,3 +1542,63 @@ export interface CatalogItem {
   breadcrumbSlug: string
   next?: { name: string; href: string }
 }
+
+/** ICU values for a diagram string: formatted text, or raw numbers for plurals. */
+export type DiagramValues = Record<string, string | number>
+
+/** Locale formatting a diagram model fills its strings with. */
+export interface DiagramText {
+  /** A locale number, through `numberFormat()`. */
+  number: (value: number, options?: Intl.NumberFormatOptions) => string
+  /** A `component-diagrams` message. */
+  t: (key: string, values?: DiagramValues) => string
+  /** `step1` to `step{last}`, the step numbers a description quotes. */
+  steps: (last: number) => DiagramValues
+}
+
+/** How a diagram's markdown tag reads as text: its key prefix and values. */
+export interface DiagramFigureText {
+  /** Prefix of its `-title`, `-caption` and `-description` keys. */
+  prefix: string
+  /** Every value its title, caption and description quote. */
+  values: (text: DiagramText) => DiagramValues
+  /** The caption's values, when an argument means something else there. */
+  captionValues?: (text: DiagramText) => DiagramValues
+  /** Scenarios whose description values differ: each preset's label key and values. */
+  presets?: { label: string; values: (text: DiagramText) => DiagramValues }[]
+}
+
+/** An MDX tag's props as written: `{...}` as its source, a bare prop as "true". */
+export type AgentTagProps = Record<string, string>
+
+/**
+ * How an MDX tag reads in the agent-facing markdown, given its figure number
+ * on the page (diagrams only) and its props. Throws when it can't be written.
+ */
+export type AgentTagText = (
+  fig: number,
+  props: AgentTagProps
+) => string | Promise<string>
+
+/** Messages and numbers in one locale, for agent text written outside React. */
+export interface AgentText {
+  locale: string
+  t: (
+    namespace: string,
+    key: string,
+    values?: Record<string, unknown>
+  ) => string
+  /** A rich message, each tag replaced by what its function returns. */
+  markup: (
+    namespace: string,
+    key: string,
+    values: Record<string, string | number | ((chunks: string) => string)>
+  ) => string
+  number: (value: number, options?: Intl.NumberFormatOptions) => string
+}
+
+/** How a component's markdown tag reads as text, from its props. */
+export type AgentTagWriter = (
+  props: AgentTagProps,
+  text: AgentText
+) => string | Promise<string>

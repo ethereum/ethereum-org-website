@@ -53,7 +53,7 @@ authors: ["Nixo", "마리오 하벨"]
 
 덴쿤 업그레이드에서 네트워크에 블롭이 처음 추가되었을 때 목표는 3이었습니다. 펙트라에서는 6으로 증가했으며, 푸사카 이후에는 이러한 주요 네트워크 업그레이드와 독립적으로 지속 가능한 속도로 증가할 수 있습니다.
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![블록당 평균 블롭 수 및 업그레이드에 따른 목표 증가를 보여주는 차트](./average-blob-count-per-block.webp)
 
 그래프 출처: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

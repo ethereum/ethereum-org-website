@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/real-world-assets/index.md",
   "generatedAt": "2026-11-27T09:59:19.541Z",
-  "rootHash": "f8cb8fc79abb",
+  "rootHash": "359ec73ea055",
   "tree": {
-    "contentHash": "d638fce64f47",
-    "anchorHash": "50d9a269008e",
+    "contentHash": "9389b539785e",
+    "anchorHash": "64fb6d997cb8",
     "children": {
       "frontmatter:title": {
         "contentHash": "5951c737e488",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a3c17856bca7"
+        "contentHash": "a3c17856bca7",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "6a1844b63e56",

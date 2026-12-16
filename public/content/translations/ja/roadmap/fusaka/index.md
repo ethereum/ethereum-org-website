@@ -53,7 +53,7 @@ authors: ["Nixo", "マリオ・ハベル"]
 
 デンクン・アップグレードで初めてネットワークにブロブが追加されたとき、ターゲットは3でした。それはペクトラで6に増やされ、フサカ以降は、これらの主要なネットワーク・アップグレードとは独立して、持続可能なペースで増やすことができるようになります。
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![1ブロックあたりの平均ブロブ数とアップグレードに伴うターゲットの増加を示すチャート](./average-blob-count-per-block.webp)
 
 グラフの出典: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 

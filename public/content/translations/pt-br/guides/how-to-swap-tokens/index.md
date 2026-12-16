@@ -27,19 +27,19 @@ Achou interessante? Saiba mais sobre o que são as [finanças descentralizadas (
 ## 2. Selecione o par de tokens que você deseja trocar {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Por exemplo, ETH e DAI. Certifique-se de ter fundos em um dos dois tokens.
-![Common interface for swapping](./swap1.png)
+![Interface comum para troca](./swap1.png)
 
 ## 3. Insira a quantidade de tokens que você deseja negociar e clique em trocar {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 A corretora calculará automaticamente quantos tokens você receberá.
 
-![Common interface for swapping](./swap2.png)
+![Interface comum para troca](./swap2.png)
 
 ## 4. Confirme a transação {#4-confirm-the-transaction}
 
 Revise os detalhes da transação. Verifique a taxa de câmbio e quaisquer outras taxas para evitar surpresas desagradáveis.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Interface comum para revisar a transação](./swap3.png)
 
 ## 5. Aguarde o processamento da transação {#5-wait-for-the-transaction-to-be-processed}
 

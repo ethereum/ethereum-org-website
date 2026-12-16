@@ -20,7 +20,7 @@ Ili kuweza kuelewa makala haya unapaswa kuwa tayari unajua misingi ya EVM, na an
 
 Unaweza kupata misimbo ya operesheni kwa kwenda kwenye Etherscan kwa ajili ya mkataba, kubofya kichupo cha **Mkataba** na kisha **Badilisha hadi Mwonekano wa Misimbo ya Operesheni**. Unapata mwonekano ambao ni msimbo wa operesheni mmoja kwa kila mstari.
 
-![Opcode View from Etherscan](opcode-view.png)
+![Mwonekano wa Msimbo wa Operesheni kutoka Etherscan](opcode-view.png)
 
 Hata hivyo, ili kuweza kuelewa miruko, unahitaji kujua ni wapi katika msimbo kila msimbo wa operesheni unapatikana. Ili kufanya hivyo, njia moja ni kufungua Lahajedwali ya Google na kubandika misimbo ya operesheni katika safu wima ya C. [Unaweza kuruka hatua zifuatazo kwa kutengeneza nakala ya lahajedwali hii ambayo tayari imeandaliwa](https://docs.google.com/spreadsheets/d/1tKmTJiNjUwHbW64wCKOSJxHjmh0bAUapt6btUYE7kDA/edit?usp=sharing).
 
@@ -599,7 +599,7 @@ Lakini tunajua utendakazi mwingine wowote hutolewa na mkataba katika Storage[3].
 
 Tunapo[angalia mkataba](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f) tunaweza pia kuona muamala uliouunda.
 
-![Click the create transaction](create-tx.png)
+![Bofya muamala wa kuunda](create-tx.png)
 
 Tukibofya muamala huo, na kisha kichupo cha **Hali**, tunaweza kuona thamani za awali za vigezo. Hasa, tunaweza kuona kwamba Storage[3] ina [0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761](https://etherscan.io/address/0x2f81e57ff4f4d83b40a9f719fd892d8e806e0761). Mkataba huo lazima uwe na utendaji uliokosekana. Tunaweza kuuelewa kwa kutumia zana zilezile tulizotumia kwa mkataba tunaouchunguza.
 
@@ -720,7 +720,7 @@ Kwa hivyo inaonekana kama mikataba inajaribu kutuma ETH kwa `_param2`. Ikiwa ina
 
 Mwishoni mwa kipengele tunaona ingizo la logi likitengenezwa. [Angalia maingizo ya logi yaliyotengenezwa](https://etherscan.io/address/0x2510c039cc3b061d79e564b38836da87e31b342f#events) na uchuje kwenye mada inayoanza na `0xdbd5...`. Ikiwa [tutabofya mmoja wa miamala iliyotengeneza ingizo kama hilo](https://etherscan.io/tx/0xe7d3b7e00f645af17dfbbd010478ef4af235896c65b6548def1fe95b3b7d2274) tunaona kwamba kwa kweli inaonekana kama dai - akaunti ilituma ujumbe kwenye mkataba tunaoufanyia uhandisi wa kinyume, na kwa malipo ikapata ETH.
 
-![A claim transaction](claim-tx.png)
+![Muamala wa dai](claim-tx.png)
 
 ### 1e7df9d3 {#1e7df9d3}
 

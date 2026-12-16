@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/privacy/index.md",
-  "generatedAt": "2026-11-27T14:27:23.842Z",
-  "rootHash": "b9948e9f8a37",
+  "generatedAt": "2026-12-11T10:14:54.985Z",
+  "rootHash": "af2c590cdf1c",
   "tree": {
-    "contentHash": "2a69542f7caf",
-    "anchorHash": "3f53fd7b853f",
+    "contentHash": "f15e890993a4",
+    "anchorHash": "d3b8ec03fd0d",
     "children": {
       "frontmatter:title": {
         "contentHash": "fc03a5350031",
@@ -113,8 +113,8 @@
         ]
       },
       "private-writes": {
-        "contentHash": "1f39a673db61",
-        "anchorHash": "ba57c1890fee",
+        "contentHash": "c9871ae4694b",
+        "anchorHash": "bcfeea65d916",
         "labelHash": "1743e72a35d6",
         "children": {
           "_label": {
@@ -122,7 +122,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:5": {
-            "contentHash": "3d7dd318f0f0",
+            "contentHash": "33945daaaf04",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
@@ -142,8 +142,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "link:2": {
-            "contentHash": "457aeaf7b301",
-            "anchorHash": "54e7ad503c0f"
+            "contentHash": "ecc2fb02515d",
+            "anchorHash": "fcf744d2d284"
           },
           "prose:8": {
             "contentHash": "0431d1b69774",
@@ -193,15 +193,15 @@
               "prose:0"
             ]
           },
-          "prose:2": {
-            "contentHash": "13d8f7055437",
-            "anchorHash": "e3b0c44298fc"
-          },
           "prose:3": {
-            "contentHash": "88738bbf9f74",
+            "contentHash": "affca932de7a",
             "anchorHash": "e3b0c44298fc"
           },
-          "component:17": {
+          "prose:4": {
+            "contentHash": "bfa98a257b6e",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:19": {
             "contentHash": "4b9f7d802648",
             "anchorHash": "35884d55ee8c",
             "children": {
@@ -215,8 +215,12 @@
             "contentHash": "b688143618a9",
             "anchorHash": "e3b0c44298fc"
           },
+          "prose:2": {
+            "contentHash": "13d8f7055437",
+            "anchorHash": "e3b0c44298fc"
+          },
           "private-payments": {
-            "contentHash": "6e1f8c7e335a",
+            "contentHash": "7b6f836ec7de",
             "anchorHash": "b5fb0f6ac2dc",
             "labelHash": "733d71b37118",
             "children": {
@@ -233,7 +237,7 @@
                 "anchorHash": "1193d980de9e"
               },
               "prose:2": {
-                "contentHash": "7ea2851fd2c3",
+                "contentHash": "28f4c75f0cfe",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -260,10 +264,12 @@
           "prose:10",
           "component:12",
           "link:0",
-          "prose:2",
-          "link:1",
           "prose:3",
-          "component:17",
+          "link:1",
+          "prose:4",
+          "link:2",
+          "prose:5",
+          "component:19",
           "prose:1",
           "link:0",
           "prose:2",
@@ -380,7 +386,7 @@
         ]
       },
       "current-progress": {
-        "contentHash": "7b2693095a89",
+        "contentHash": "6720ed81c91a",
         "anchorHash": "d1cf341a6d87",
         "labelHash": "e40ec557f711",
         "children": {
@@ -397,7 +403,7 @@
             "anchorHash": "0da9960e70bd"
           },
           "prose:6": {
-            "contentHash": "249692362807",
+            "contentHash": "a29f58ce74c8",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
@@ -413,7 +419,7 @@
             "anchorHash": "932587649fdb"
           },
           "prose:8": {
-            "contentHash": "d0aba872f9e1",
+            "contentHash": "348f6f38b84a",
             "anchorHash": "e3b0c44298fc"
           },
           "link:3": {
@@ -571,5 +577,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "e1842064dd65585ac4ee544d57ed98f2215f78ff"
+  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
 }

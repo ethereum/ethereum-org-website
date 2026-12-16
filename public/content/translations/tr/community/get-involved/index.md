@@ -102,7 +102,6 @@ Ethereum ekosistemi, kamusal malları ve etkili projeleri finanse etme misyonund
 
 - [ethereum.org iş ilanları](/about/#open-jobs)
 - [Ethereum Vakfı iş panosu](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Ethereum İş Panosu](https://www.ethereumjobboard.com/)
 - [Kripto Para İş İlanları](https://cryptocurrencyjobs.co/ethereum/)
 - [ConsenSys Kariyerleri](https://consensys.net/careers/)

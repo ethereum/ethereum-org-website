@@ -75,9 +75,10 @@ pnpm intl:estimate                                             # whole tree, all
 MODE=estimate TARGET_PATH=src/intl/en/learn-quizzes.json pnpm intl:estimate
 MODE=estimate TARGET_LANGUAGES=ar,de pnpm intl:estimate
 MODE=estimate ESTIMATE_MODE=full pnpm intl:estimate            # cost of a forced full run
+MODE=estimate ESTIMATE_MODE=alt_backfill pnpm intl:estimate    # cost of an alt_backfill run
 ```
 
-Assembles every prompt, sends none, prints projected prompt bytes / requests / tokens / cost per file and the budget verdict. Exits 1 if any plan would be refused. Also available as `mode: estimate` on the workflow. Planning is shared with the pipeline (`lib/llm/plan.ts`) so the projection is the run's own arithmetic; token counts are byte-derived estimates. For incremental plans it fetches each file+locale's glossary like a run does, so batch counts match the run's; full-mode rows assume 4KB of rules and glossary per chunk.
+Assembles every prompt, sends none, prints projected prompt bytes / requests / tokens / cost per file and the budget verdict. Exits 1 if any plan would be refused. Also available as `mode: estimate` (and `mode: estimate_alt_backfill`) on the workflow. Planning is shared with the pipeline (`lib/llm/plan.ts`) so the projection is the run's own arithmetic; token counts are byte-derived estimates. For incremental plans it fetches each file+locale's glossary like a run does, so batch counts match the run's; full-mode rows assume 4KB of rules and glossary per chunk.
 
 ## Provider selection
 

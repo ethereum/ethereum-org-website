@@ -100,14 +100,14 @@ _Beachten Sie, dass die Erklärung im Video den Begriff „Layer 2“ verwendet,
 ## Weiterführende Literatur {#further-reading}
 
 - [Eine Rollup-zentrierte Ethereum-Roadmap](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698) _Vitalik Buterin_
-- [Aktuelle Analysen zu Layer-2-Skalierungslösungen für Ethereum](https://www.l2beat.com/)
+- [Aktuelle Analysen zu Layer-2-Skalierungslösungen für Ethereum](https://ethbeat.org/)
 - [Bewertung von Ethereum-Layer-2-Skalierungslösungen: Ein Vergleichsrahmen](https://medium.com/matter-labs/evaluating-ethereum-l2-scaling-solutions-a-comparison-framework-b6b2f410f955)
 - [Ein unvollständiger Leitfaden zu Rollups](https://vitalik.eth.limo/general/2021/01/05/rollup.html)
 - [Ethereum-basierte ZK-Rollups: Weltklasse](https://hackmd.io/@canti/rkUT0BD8K)
 - [Optimistic Rollups vs. ZK-Rollups](https://limechain.tech/blog/optimistic-rollups-vs-zk-rollups/)
 - [Warum Rollups + Daten-Shards die einzige nachhaltige Lösung für hohe Skalierbarkeit sind](https://polynya.medium.com/why-rollups-data-shards-are-the-only-sustainable-solution-for-high-scalability-c9aabd6fbb48)
 - [Welche Art von Layer 3s machen Sinn?](https://vitalik.eth.limo/general/2022/09/17/layer_3.html)
-- [Datenverfügbarkeit oder: Wie Rollups lernten, sich keine Sorgen mehr zu machen und Ethereum zu lieben](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Datenverfügbarkeit oder: Wie Rollups lernten, sich keine Sorgen mehr zu machen und Ethereum zu lieben](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [Der praktische Leitfaden zu Ethereum-Rollups](https://web.archive.org/web/20241108192208/https://research.2077.xyz/the-practical-guide-to-ethereum-rollups)
 
 _Kennen Sie eine Community-Ressource, die Ihnen geholfen hat? Bearbeiten Sie diese Seite und fügen Sie sie hinzu!_

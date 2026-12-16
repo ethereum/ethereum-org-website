@@ -4,7 +4,7 @@ import * as z from "zod"
 
 import { getLesson } from "@/data/courses"
 
-import { LESSON_TOKEN_TTL_MS, MIN_STEP_MS } from "../rules"
+import { LESSON_TOKEN_TTL_MS, lessonXp, MIN_STEP_MS } from "../rules"
 import { type StreakDay, streakDayInZone } from "../streak"
 
 import { apiError, json, learnerDay, readBody, type SessionUser } from "./api"
@@ -108,6 +108,8 @@ export const completeLesson = async (request: Request, user: SessionUser) => {
     return apiError("too-fast", 422)
 
   const { timeZone } = await learnerDay(request, user)
+  // From the stored best accuracy: the run that earned it may predate this one
+  const firstFinishXp = sql`case when ${courseLessonCompletion.accuracy} = 1 then ${lessonXp(true, 1)}::integer else ${lessonXp(true, 0)}::integer end`
   const completed = await getDb().transaction(async (tx) => {
     const [used] = await tx
       .delete(courseLessonSession)
@@ -122,6 +124,7 @@ export const completeLesson = async (request: Request, user: SessionUser) => {
         lessonId: session.lessonId,
         verified: true,
         accuracy: body.accuracy,
+        xp: lessonXp(true, body.accuracy),
         completedAt: now,
       })
       .onConflictDoUpdate({
@@ -133,6 +136,10 @@ export const completeLesson = async (request: Request, user: SessionUser) => {
         set: {
           verified: true,
           accuracy: sql`greatest(${courseLessonCompletion.accuracy}, excluded.accuracy)`,
+          // A replay, on at least the first finish's XP (a row written by an
+          // older deploy has none); on an imported row, the signed-in run
+          // also vouches for the browser's first finish
+          xp: sql`case when ${courseLessonCompletion.verified} then greatest(${courseLessonCompletion.xp}, ${firstFinishXp}) else ${firstFinishXp} end + ${lessonXp(false, body.accuracy)}::integer`,
           // An imported (unverified) date isn't one the server saw
           completedAt: sql`case when ${courseLessonCompletion.verified} then ${courseLessonCompletion.completedAt} else excluded.completed_at end`,
         },

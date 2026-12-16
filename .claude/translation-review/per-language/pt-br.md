@@ -1,5 +1,30 @@
 # Brazilian Portuguese (pt-br) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `passphrase` rendered `frase secreta`, which is also a seed-phrase alias, to `frase-senha` (#154); titles unified (`sua cripto segura`, `golpes de cripto`); `para eles` to `para ele`; `Eth2` to `ETH2`; `Transações de Quadro` to `Frame Transactions` as in `roadmap/security`; drifted unchanged lines restored (`roadmap/security` card title and `ButtonLink` `a resistência`, `O FOCIL`, `quantum-resistance` rows `J*`/`L*`, `scams` 3 incl. `corretoras (exchanges)`, `misconceptions` frontmatter, `bridge-tokens`) (#153, #155).
+
+**Open (warnings):** `suas cripto` (plural) in `scams`/`online` vs `sua cripto` in hub/ethereum; `(pig butchering)` gloss.
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142). `Camada 1 (L1)` -> `Camada 1`.
+
+**Open (warnings):**
+
+- `finney` lowercase; `assert` left English vs glossary.json `asserção`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.9/10
+Scope: 54 md (mostly alt-only or incremental) + 35 JSON; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `transfers-and-approval-of-erc-20-tokens-from-a-solidity-smart-contract` had `The buy function` / `The sell function` headings regressed to English (dev: `A função de compra` / `A função de venda`).
+
+**Open:** none.
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.6/10
 Scope: `page-courses.json` (4,668 keys, first translation) + 17 tutorials (changed lines); scripted placeholder/tag/ICU/digit/negation checks over all keys (clean), about 90 keys and 6 tutorial diffs read.
 

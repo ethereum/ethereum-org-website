@@ -248,7 +248,7 @@ Ethereum wallets can be browser extensions, desktop and mobile apps or smart con
 #### Background reading {#background-reading-7}
 
 - [Introduction to wallets](/wallets/)
-- [Introduction to wallet security](/security/)
+- [Introduction to wallet security](/security/ethereum/)
 - [Account abstraction](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch Security](https://ethresear.ch/c/security/25)

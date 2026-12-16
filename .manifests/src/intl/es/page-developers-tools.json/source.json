@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-developers-tools.json",
-  "generatedAt": "2026-10-21T21:36:21.198Z",
-  "rootHash": "b2e6b97a54df",
+  "generatedAt": "2026-12-01T04:24:08.311Z",
+  "rootHash": "38cc09981300",
   "tree": {
-    "contentHash": "1fc9874dd9b2",
-    "anchorHash": "4b4880caccdf",
+    "contentHash": "ffa962a3b152",
+    "anchorHash": "077eea1bcd4c",
     "children": {
       "page-developers-tools-search-placeholder": {
         "contentHash": "dd886aee85fb",
@@ -227,10 +227,6 @@
       },
       "page-developers-tools-suggest-resource-button": {
         "contentHash": "0aa03459a85c",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-developers-tools-stats-downloads": {
-        "contentHash": "a1fb88f4a435",
         "anchorHash": "e3b0c44298fc"
       },
       "page-developers-tools-subtitle": {
@@ -697,7 +693,6 @@
       "page-developers-tools-results-label",
       "page-developers-tools-show-results",
       "page-developers-tools-suggest-resource-button",
-      "page-developers-tools-stats-downloads",
       "page-developers-tools-subtitle",
       "page-developers-tools-tag-abi-encoding",
       "page-developers-tools-tag-account-abstraction",
@@ -802,5 +797,5 @@
       "page-developers-tools-info-license"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

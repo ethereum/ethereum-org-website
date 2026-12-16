@@ -45,7 +45,7 @@ sourceUrl: https://snakecharmers.ethereum.org/a-developers-guide-to-ethereum-pt-
 
 <FeaturedText>注：イーサリアムは、固定サイズの値（「ハッシュ」）を生成するために<a href="https://wikipedia.org/wiki/Hash_function">ハッシュ関数</a>を定期的に使用します。ハッシュはイーサリアムで重要な役割を果たしますが、今のところは一意のIDと考えて差し支えありません。</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![各ブロック内のデータを含むブロックチェーンを示す図](./blockchain-diagram.png)
 
 _ブロックチェーンは本質的に連結リストです。各ブロックには前のブロックへの参照があります。_
 
@@ -63,7 +63,7 @@ _ブロックチェーンは本質的に連結リストです。各ブロック�
 
 [イーサリアムクライアント](/developers/docs/nodes-and-clients/)は、[IPC](https://wikipedia.org/wiki/Inter-process_communication)、HTTP、またはWebsockets経由で到達できるように構成できるため、Web3.pyはこの構成を反映する必要があります。Web3.pyは、これらの接続オプションを**プロバイダー**と呼びます。Web3.pyインスタンスをノードにリンクするには、3つのプロバイダーのいずれかを選択する必要があります。
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Web3.pyがIPCを使用してアプリケーションをイーサリアムノードに接続する方法を示す図](./web3py-and-nodes.png)
 
 _イーサリアムノードとWeb3.pyが同じプロトコル（この図ではIPCなど）を介して通信するように構成します。_
 
@@ -166,7 +166,7 @@ Web3モジュールのその他のユーティリティメソッドには、デ�
 
 これは「実際の」方法の1つですが、同期プロセスには何時間もかかり、単に開発環境が必要な場合には不要です。Web3.pyは、この目的のために4番目のプロバイダーである**EthereumTesterProvider**を公開しています。このテスタープロバイダーは、緩和された権限と遊ぶための偽の通貨を備えたシミュレートされたイーサリアムノードにリンクします。
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![EthereumTesterProviderがWeb3.pyアプリケーションをシミュレートされたイーサリアムノードにリンクする様子を示す図](./ethereumtesterprovider.png)
 
 _EthereumTesterProviderはシミュレートされたノードに接続し、迅速な開発環境に便利です。_
 

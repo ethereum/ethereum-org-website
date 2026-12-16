@@ -14,11 +14,11 @@ published: 2024-07-15
 
 Ve většině případů používá decentralizovaná aplikace server k distribuci softwaru, ale veškerá skutečná interakce probíhá mezi klientem (typicky webovým prohlížečem) a blockchainem.
 
-![Normal interaction between web server, client, and blockchain](./fig-1.svg)
+![Normální interakce mezi webovým serverem, klientem a blockchainem](./fig-1.svg)
 
 Existují však případy, kdy by pro aplikaci bylo přínosné mít serverovou komponentu, která běží nezávisle. Takový server by byl schopen reagovat na události a na požadavky z jiných zdrojů, jako je API, vydáváním transakcí.
 
-![The interaction with the addition of a server](./fig-2.svg)
+![Interakce s přidáním serveru](./fig-2.svg)
 
 Existuje několik možných úkolů, které by takový server mohl plnit.
 

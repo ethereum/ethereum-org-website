@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Staking Launchpad ని సందర్శించండి",
   "comp-withdrawal-credentials-placeholder": "వ్యాలిడేటర్ సూచిక",
   "comp-withdrawal-credentials-verify": "{network} లో ధృవీకరించండి",
-  "page-staking-withdrawals-when": "విడుదల చేయబడింది!",
   "page-staking-image-alt": "స్టేకింగ్ లాంచ్‌ప్యాడ్ కోసం రైనో మస్కట్ యొక్క చిత్రం.",
   "page-staking-benefits-1-title": "ప్రతిఫలాలను పొందండి",
   "page-staking-benefits-1-description": "నెట్‌వర్క్ <a>ఏకాభిప్రాయం</a> సాధించడంలో సహాయపడే చర్యలకు ప్రతిఫలాలు ఇవ్వబడతాయి. లావాదేవీలను కొత్త బ్లాక్‌లుగా సరిగ్గా బ్యాచ్ చేసే మరియు ఇతర ధృవీకర్తల పనిని తనిఖీ చేసే సాఫ్ట్‌వేర్‌ను రన్ చేసినందుకు మీరు ప్రతిఫలాలను పొందుతారు, ఎందుకంటే అదే చైన్‌ను సురక్షితంగా నడుపుతుంది.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "మీ ETHని ఎలా స్టేక్ చేయాలి",
   "page-staking-toc-comparison-of-options": "స్టేకింగ్ ఎంపికల పోలిక",
   "page-staking-toc-further": "మరింత పఠనం",
-  "page-staking-dom-info-title": "ఎథీరియంతో స్టేకింగ్",
   "page-staking-join-community": "స్టేకర్ కమ్యూనిటీలో చేరండి",
   "page-staking-join-community-desc": "EthStaker అనేది ఎథీరియంలో స్టేకింగ్ గురించి చర్చించడానికి మరియు తెలుసుకోవడానికి ప్రతి ఒక్కరికీ ఒక కమ్యూనిటీ. సలహాలు, మద్దతు మరియు స్టేకింగ్ గురించిన అన్ని విషయాలు మాట్లాడటానికి ప్రపంచవ్యాప్తంగా ఉన్న పదివేల మంది సభ్యులతో చేరండి.",
   "page-staking-meta-description": "ఎథీరియం స్టేకింగ్ యొక్క అవలోకనం: నష్టాలు, ప్రతిఫలాలు, అవసరాలు మరియు దానిని ఎక్కడ చేయాలి.",
   "page-staking-meta-title": "ఎథీరియం స్టేకింగ్: ఇది ఎలా పనిచేస్తుంది?",
-  "page-staking-withdrawals-important-notices": "ముఖ్యమైన గమనికలు",
-  "page-staking-withdrawals-important-notices-desc": "ఉపసంహరణలు ఇంకా అందుబాటులో లేవు. దయచేసి మరింత సమాచారం కోసం <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">ఇత్2 మెర్జ్ మరియు పోస్ట్-మెర్జ్ FAQ</a> చదవండి.",
   "page-upgrades-merge-btn": "ది మెర్జ్ గురించి మరింత",
-  "subscribe-to-ef-blog": "తాజా ప్రోటోకాల్ ప్రకటనల కోసం ఇమెయిల్ నోటిఫికేషన్‌లను స్వీకరించడానికి <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF బ్లాగ్‌కు సభ్యత్వాన్ని పొందండి</a>.",
   "page-staking-any-amount": "ఏదైనా మొత్తం",
   "page-staking-network-testnet": "{network} టెస్ట్‌నెట్"
 }

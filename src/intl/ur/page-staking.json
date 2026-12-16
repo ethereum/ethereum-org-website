@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "اسٹیکنگ لانچ پیڈ ملاحظہ کریں",
   "comp-withdrawal-credentials-placeholder": "توثیق کار کا اشاریہ",
   "comp-withdrawal-credentials-verify": "{network} پر تصدیق کریں",
-  "page-staking-withdrawals-when": "جاری کر دیا گیا!",
   "page-staking-image-alt": "اسٹیکنگ لانچ پیڈ کے لیے گینڈے کے شوبنکر کی تصویر۔",
   "page-staking-benefits-1-title": "انعامات کمائیں",
   "page-staking-benefits-1-description": "انعامات ان اعمال کے لیے دیے جاتے ہیں جو نیٹ ورک کو <a>اتفاق رائے</a> تک پہنچنے میں مدد کرتے ہیں۔ آپ کو ایسا سافٹ ویئر چلانے پر انعامات ملیں گے جو ٹرانزیکشنز کو مناسب طریقے سے نئے بلاکس میں بیچ کرتا ہے اور دوسرے توثیق کاروں کے کام کی جانچ کرتا ہے کیونکہ یہی چیز چین کو محفوظ طریقے سے چلاتی ہے۔",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "اپنا ⁦ETH⁩ کیسے اسٹیک کریں",
   "page-staking-toc-comparison-of-options": "اسٹیکنگ کے اختیارات کا موازنہ",
   "page-staking-toc-further": "مزید مطالعہ",
-  "page-staking-dom-info-title": "ایتھیریم کے ساتھ اسٹیکنگ",
   "page-staking-join-community": "اسٹیکر کمیونٹی میں شامل ہوں",
   "page-staking-join-community-desc": "EthStaker ہر ایک کے لیے ایک کمیونٹی ہے تاکہ ایتھیریم پر اسٹیکنگ کے بارے میں تبادلہ خیال کیا جا سکے اور سیکھا جا سکے۔ مشورے، تعاون، اور اسٹیکنگ سے متعلق ہر چیز پر بات کرنے کے لیے دنیا بھر سے دسیوں ہزار اراکین میں شامل ہوں۔",
   "page-staking-meta-description": "ایتھیریم اسٹیکنگ کا جائزہ: خطرات، انعامات، تقاضے، اور اسے کہاں کرنا ہے۔",
   "page-staking-meta-title": "ایتھیریم اسٹیکنگ: یہ کیسے کام کرتی ہے؟",
-  "page-staking-withdrawals-important-notices": "اہم نوٹس",
-  "page-staking-withdrawals-important-notices-desc": "انخلا ابھی دستیاب نہیں ہے۔ مزید معلومات کے لیے براہ کرم <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">ایتھ ۲ دی مرج اور مرج کے بعد کے اکثر پوچھے گئے سوالات</a> پڑھیں۔",
   "page-upgrades-merge-btn": "دی مرج پر مزید",
-  "subscribe-to-ef-blog": "تازہ ترین پروٹوکول کے اعلانات کے لیے ای میل اطلاعات موصول کرنے کے لیے <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF بلاگ کو سبسکرائب کریں</a>۔",
   "page-staking-any-amount": "کوئی بھی رقم",
   "page-staking-network-testnet": "{network} آزمائشی نیٹ ورک"
 }

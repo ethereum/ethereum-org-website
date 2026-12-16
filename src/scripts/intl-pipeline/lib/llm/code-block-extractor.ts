@@ -13,8 +13,10 @@ import {
   FENCED_BLOCK_RE,
   fenceLanguage,
   FRONTMATTER_RE,
+  IMAGE_RE,
   INLINE_CODE_RE,
   PROSE_FENCE_TAGS,
+  rebuildImage,
 } from "../shared-patterns"
 
 /** A single extracted code block */
@@ -49,6 +51,9 @@ const PLACEHOLDER_SUFFIX = " -->"
 
 /** Any fence placeholder line a prose reply must keep exactly once. */
 export const CODE_BLOCK_MARKER_RE = /<!-- CODE_BLOCK_\d+ -->/g
+
+/** Code fence and kept-paragraph markers: each must come back exactly once */
+export const BLOCK_MARKER_RE = /<!-- (?:CODE|KEEP)_BLOCK_\d+ -->/g
 
 function makePlaceholder(index: number): string {
   return `${PLACEHOLDER_PREFIX}${index}${PLACEHOLDER_SUFFIX}`
@@ -153,10 +158,132 @@ export function liftInlineCode(markdown: string): {
   return { prose: prose + lift(markdown.slice(last)), spans }
 }
 
+const imageTag = (i: number, alt: string) =>
+  alt.trim()
+    ? `<HTML-PLACEHOLDER-IMAGE-${i}>${alt}</HTML-PLACEHOLDER-IMAGE-${i}>`
+    : `<HTML-PLACEHOLDER-IMAGE-${i} />`
+const IMAGE_TAG_RE =
+  /<HTML-PLACEHOLDER-IMAGE-(\d+)>([\s\S]*?)<\/HTML-PLACEHOLDER-IMAGE-\1>|<HTML-PLACEHOLDER-IMAGE-(\d+)\s*\/>/g
+
+/**
+ * Swap each image outside fences for a numbered wrapper around its alt text,
+ * as the full path's normalizer does: the model translates the alt and never
+ * sees the src. `images[i]` is the markdown tag i stands for. Like inline
+ * code, an image inside a prose fence (```md) stays raw on this path.
+ */
+export function liftImages(markdown: string): {
+  prose: string
+  images: string[]
+} {
+  const images: string[] = []
+  const lift = (text: string) =>
+    text.replace(IMAGE_RE, (image, alt: string) =>
+      imageTag(images.push(image) - 1, alt)
+    )
+  let prose = ""
+  let last = 0
+  FENCED_BLOCK_RE.lastIndex = 0
+  for (const m of markdown.matchAll(FENCED_BLOCK_RE)) {
+    prose += lift(markdown.slice(last, m.index)) + m[0]
+    last = m.index + m[0].length
+  }
+  return { prose: prose + lift(markdown.slice(last)), images }
+}
+
+/** Rebuild lifted images around the reply's alt text; a tag the reply mangled stays for the checks to see. */
+export function restoreImages(text: string, images: string[]): string {
+  if (images.length === 0) return text
+  return text.replace(IMAGE_TAG_RE, (tag, i, alt, bare) => {
+    const original = images[Number(i ?? bare)]
+    if (original === undefined) return tag
+    return bare === undefined ? rebuildImage(original, alt) : original
+  })
+}
+
+const imagesIn = (text: string) =>
+  [...text.replace(INLINE_CODE_RE, "").matchAll(IMAGE_RE)].map((m) => ({
+    alt: m[1],
+    src: m[2],
+  }))
+
+/**
+ * Images the restored reply has that English doesn't, or lacks, compared by
+ * src as the gate does (dropped, repeated or invented), plus an alt English
+ * gives that came back empty. A raw `![alt](src)` the model wrote with the
+ * right src and an alt is fine. Details name tag indices, never the src, so a
+ * re-send isn't invited to paste raw images.
+ */
+export function imageLoss(
+  sent: string,
+  reply: string,
+  translated: string,
+  images: string[]
+): string[] {
+  const enAlts = new Map<string, string[]>()
+  for (const { alt, src } of imagesIn(sent))
+    enAlts.set(src, [...(enAlts.get(src) ?? []), alt])
+  const lifted = images.map((image) => imagesIn(image)[0]?.src)
+  const used = new Set(
+    [...reply.matchAll(IMAGE_TAG_RE)].map((m) => Number(m[1] ?? m[3]))
+  )
+  const named = (src: string, prefer: (i: number) => boolean) => {
+    const i = lifted.findIndex((s, j) => s === src && prefer(j))
+    const j = i < 0 ? lifted.indexOf(src) : i
+    return j < 0 ? "an image" : `image ${j}`
+  }
+  const out: string[] = []
+  for (const { alt, src } of imagesIn(translated)) {
+    const en = enAlts.get(src)?.shift()
+    if (en === undefined) {
+      out.push(
+        lifted.includes(src)
+          ? `repeated ${named(src, (i) => used.has(i))}`
+          : "an image that is not in the English"
+      )
+    } else if (en.trim() && !alt.trim()) {
+      out.push(`empty alt for ${named(src, () => true)}`)
+    }
+  }
+  for (const [src, alts] of enAlts) {
+    const unused = lifted.flatMap((s, i) =>
+      s === src && !used.has(i) ? [i] : []
+    )
+    alts.forEach((_, k) =>
+      out.push(
+        `missing ${unused[k] !== undefined ? `image ${unused[k]}` : named(src, () => true)}`
+      )
+    )
+  }
+  return out
+}
+
 /** Put lifted spans back; a tag the reply dropped stays lost for the checks to see. */
 export function restoreInlineCode(text: string, spans: string[]): string {
   if (spans.length === 0) return text
   return text.replace(INLINE_CODE_TAG_RE, (tag, i) => spans[Number(i)] ?? tag)
+}
+
+/**
+ * What the incremental path lifts out of a TRANSLATE section's prose: inline
+ * code first, then images, so a span inside an alt is already a tag.
+ */
+export function liftSectionProse(markdown: string): {
+  prose: string
+  spans: string[]
+  images: string[]
+} {
+  const code = liftInlineCode(markdown)
+  const { prose, images } = liftImages(code.prose)
+  return { prose, spans: code.spans, images }
+}
+
+/** Undo {@link liftSectionProse} on a reply: images, then inline code. */
+export function restoreSectionProse(
+  text: string,
+  spans: string[] = [],
+  images: string[] = []
+): string {
+  return restoreInlineCode(restoreImages(text, images), spans)
 }
 
 /**

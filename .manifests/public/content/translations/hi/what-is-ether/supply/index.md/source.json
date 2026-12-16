@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/what-is-ether/supply/index.md",
   "generatedAt": "2026-11-27T14:42:56.570Z",
-  "rootHash": "57e373bd75a9",
+  "rootHash": "fa9e40b0fe57",
   "tree": {
-    "contentHash": "154e5afc4f2f",
-    "anchorHash": "b697023976c9",
+    "contentHash": "e10839a2281e",
+    "anchorHash": "67979438c56b",
     "children": {
       "frontmatter:title": {
         "contentHash": "5d73cf97791a",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5228b2b6c1d2"
+        "contentHash": "5228b2b6c1d2",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "f552f47ac84c",

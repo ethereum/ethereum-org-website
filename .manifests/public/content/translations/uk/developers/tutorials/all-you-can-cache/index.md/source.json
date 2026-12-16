@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/all-you-can-cache/index.md",
   "generatedAt": "2026-11-28T07:02:07.791Z",
-  "rootHash": "73b2d8c013ed",
+  "rootHash": "604e0edf56b3",
   "tree": {
-    "contentHash": "d6d23ec4884f",
-    "anchorHash": "7c7110de718b",
+    "contentHash": "58413499c1b5",
+    "anchorHash": "c4c8aae1897f",
     "children": {
       "frontmatter:title": {
         "contentHash": "4ab62d2f7c5d",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5771fafbb439"
+        "contentHash": "5771fafbb439",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

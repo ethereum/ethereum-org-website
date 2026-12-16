@@ -18,6 +18,10 @@ export const COURSE_ACCOUNT_USER_KEY = "ethereum-org-course-account-user"
 /** Set while this browser has progress its account hasn't saved yet */
 export const COURSE_SYNC_PENDING_KEY = "ethereum-org-course-sync-pending"
 
+/** Progress a session left unsaved when it ended, out of sight until that
+ * account signs in here again */
+export const COURSE_UNSAVED_KEY = "ethereum-org-course-unsaved"
+
 /** Set on <html> before first paint while this browser is signed in */
 export const HAS_ACCOUNT_ATTR = "data-course-account"
 
@@ -42,9 +46,10 @@ export const clearAccountHint = () => {
 /**
  * Inline, render-blocking check so server HTML can hide "no progress"
  * content before it paints. Mirrors `hasAnyProgress`, plus the account flag,
- * which also sets the signed-in flag.
+ * which also sets the signed-in flag. An account's progress counts only
+ * while signed in.
  */
-export const HAS_PROGRESS_SCRIPT = `try{var d=document.documentElement,a=localStorage.getItem(${JSON.stringify(COURSE_ACCOUNT_KEY)}),p=JSON.parse(localStorage.getItem(${JSON.stringify(COURSE_PROGRESS_KEY)})||"null");if(a)d.setAttribute(${JSON.stringify(HAS_ACCOUNT_ATTR)},"");if(a||p&&(Object.keys(p.lessons||{}).length||Object.keys(p.exams||{}).length))d.setAttribute(${JSON.stringify(HAS_PROGRESS_ATTR)},"")}catch(e){}`
+export const HAS_PROGRESS_SCRIPT = `try{var d=document.documentElement,a=localStorage.getItem(${JSON.stringify(COURSE_ACCOUNT_KEY)}),p=JSON.parse(localStorage.getItem(${JSON.stringify(COURSE_PROGRESS_KEY)})||"null");if(a)d.setAttribute(${JSON.stringify(HAS_ACCOUNT_ATTR)},"");if(a||p&&!p.account&&(Object.keys(p.lessons||{}).length||Object.keys(p.exams||{}).length))d.setAttribute(${JSON.stringify(HAS_PROGRESS_ATTR)},"")}catch(e){}`
 
 // Parsed once and shared: every progress hook on a page reads this copy,
 // replaced on each save here and on each change from another tab

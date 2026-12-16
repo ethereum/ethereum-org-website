@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/clear-signing/index.md",
   "generatedAt": "2026-11-28T07:21:25.633Z",
-  "rootHash": "d29b681f3053",
+  "rootHash": "c9728c8fdc81",
   "tree": {
-    "contentHash": "d7d5a2ec591a",
-    "anchorHash": "a8fc6ddd9f54",
+    "contentHash": "d69fe587c84a",
+    "anchorHash": "db6fa29f1aad",
     "children": {
       "frontmatter:title": {
         "contentHash": "938863aeb4e2",
@@ -61,8 +61,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "856baa9954ba"
+        "contentHash": "856baa9954ba",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",

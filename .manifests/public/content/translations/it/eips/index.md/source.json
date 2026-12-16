@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/eips/index.md",
   "generatedAt": "2026-11-27T09:57:58.995Z",
-  "rootHash": "dd6d7ad293da",
+  "rootHash": "04367da7583a",
   "tree": {
-    "contentHash": "876fdf2ee242",
-    "anchorHash": "b87a579b79ce",
+    "contentHash": "76d92e1c39ec",
+    "anchorHash": "74ad0b3aa267",
     "children": {
       "frontmatter:title": {
         "contentHash": "0120202d46e4",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f56b9841cfbb"
+        "contentHash": "f56b9841cfbb",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "f3b1fa2b419f",

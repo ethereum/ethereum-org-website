@@ -1,5 +1,30 @@
 # Polish (pl) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `page-security.json` wrote `twoje`/`ci`/`cię` lowercase while the sibling namespaces and dev capitalize them (22 words); titles unified (`Jak chronić swoje krypto`, `Jak rozpoznać oszustwa krypto`, `fałszywe tokeny` as on dev); `pule wydobywcze` to `pule kopania` (glossary `kopanie`); `w niektórych jego oprogramowaniach`; `ETH2`; drifted unchanged lines restored (`roadmap/security` paragraph line 56, card title `dziś`, heading `wydajniejszy`, `quantum-resistance` summary points 1 and 3 and row `M*`, `scams` `(recovery scams)` gloss and paragraph, `misconceptions` frontmatter) (#153, #155).
+
+**Open (warnings):** gendered masculine second person (`zdecydowałeś`, `wszedłeś`, `Zostałeś`); `(permits)`, `(dust)`, `(claim)`, `(giveaways)` glosses; `Drenery portfeli`.
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `(Directed Acyclic Graph)`/`(offchain)`/`(payable)` English glosses; `Rozwidlenie` vs glossary.json `Fork`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 55 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `ipfs-decentralized-ui` had 5 headings regressed to English (`Rozpoczęcie pracy lokalnie`, `Przesyłanie`, `Korzystanie z IPFS`, `Wady`, `Odkrywalność poprzez ENS`).
+
+**Open:** none notable; `page-courses.json` glossary coverage clean (flags were inflection false positives).
+
 ## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
 Scope: 17 tutorials, changed lines; sweeps over all 17 plus a prose read of uniswap-v2, reverse-engineering and all-you-can-cache. 3 critical fixed: LLM glossary notes leaked into code comments in `erc20-with-safety-rails` lines 108, 180, 200 (restored from English/dev). Open: none notable.
 

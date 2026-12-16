@@ -32,6 +32,8 @@ The Graphを使用すると、開発者は以下の利点を得ることがで�
 - GraphQLクエリ: インデックス化されたデータをクエリするための強力なGraphQLインターフェースを提供し、データの取得を非常に簡単にします。
 - カスタマイズ: ブロックチェーンデータを変換および保存するための独自のロジックを定義し、The Graphネットワーク上で他の開発者が公開したサブグラフを再利用できます。
 
+The Graphは[Substreams](https://docs.substreams.dev/)もサポートしており、[Firehose](https://firehose.streamingfast.io/)から完全なブロックをストリーミングし、並列のRustモジュールでインデックスを作成します。ホスト型エンドポイントは、[StreamingFast](https://streamingfast.io/)および[Pinax](https://pinax.network/)から利用できます。
+
 この[クイックスタート](https://thegraph.com/docs/en/quick-start/)ガイドに従って、5分以内にサブグラフを作成、デプロイ、およびクエリしてください。
 
 ## クライアント・ダイバーシティ {#client-diversity}

@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-community-support.json",
-  "generatedAt": "2026-06-16T15:22:16.231Z",
-  "rootHash": "491c3f3b6a31",
+  "generatedAt": "2026-12-10T11:43:23.464Z",
+  "rootHash": "17267eec6f0a",
   "tree": {
-    "contentHash": "90b058883ad6",
+    "contentHash": "a72bd0ed8876",
     "anchorHash": "6e010280d82a",
     "children": {
       "page-community-support-alert-description": {
@@ -40,7 +40,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-community-support-full-security-guide": {
-        "contentHash": "e91c327c6462",
+        "contentHash": "c1c7da311275",
         "anchorHash": "e3b0c44298fc"
       },
       "page-community-support-get-help": {
@@ -217,5 +217,5 @@
       "page-community-support-using-ethereum"
     ]
   },
-  "sourceCommitSha": "b4cc44352022b9220b8ea8c01a595ecb84789aeb"
+  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
 }
