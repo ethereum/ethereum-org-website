@@ -4,11 +4,16 @@ import { getStep, stepAnswerIds } from "@/data/courses"
 
 import { LOCALES_CODES } from "@/lib/constants"
 
-import { cleanNote, REPORT_REASONS, REPORTS_PER_HOUR } from "../report"
+import {
+  cleanNote,
+  REPORT_REASONS,
+  REPORTS_PER_HOUR,
+  SITE_REPORTS_PER_HOUR,
+} from "../report"
 
 import { apiError, json, readBody } from "./api"
 
-import { withinRateLimit } from "@/lib/auth/server"
+import { withinRateLimit, withinSiteLimit } from "@/lib/auth/server"
 import { getDb, hasLearnerDb } from "@/lib/db"
 import { courseReport } from "@/lib/db/schema"
 
@@ -45,6 +50,11 @@ export const submitReport = async (request: Request) => {
     max: REPORTS_PER_HOUR,
   })
   if (!allowed) return apiError("rate-limited", 429)
+  const siteAllowed = await withinSiteLimit("/courses/report", {
+    window: 60 * 60,
+    max: SITE_REPORTS_PER_HOUR,
+  })
+  if (!siteAllowed) return apiError("rate-limited", 429)
   const { answer, note, ...where } = body
   await getDb()
     .insert(courseReport)

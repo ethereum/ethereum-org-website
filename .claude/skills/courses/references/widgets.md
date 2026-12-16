@@ -12,6 +12,8 @@ The `graded` flag on each `WIDGETS` entry in `interactive-step.tsx` decides whic
 | Counts toward accuracy and combo | No                                                                  | Yes                                                                                                      |
 | Rules                            | Never show a verdict                                                | Never auto-complete or reveal success before Check; freeze controls when `locked`; snap to stops (below) |
 
+After two wrong checks on one step, a lesson (never Course Mastery) offers "Show me the answer" under the hint (`MISSES_TO_SHOW` in `lesson-player.tsx`). The step was already scored as missed, so showing changes no XP or accuracy; it reads "Here's the answer" in the prediction's neutral colours and unlocks Continue. Choice, order, match and fill steps fill in the right answer. A puzzle widget keeps its own state, so it shows the step's `-explain` text instead and stays unlocked; write that text so it states the answer.
+
 Graded picks take the verdict's colours alone: `pickedTile` and `pickedMarker(result)` in `theme.ts` drop the course colour once a pick is marked correct or incorrect. Single-pick puzzles mark only the learner's pick, using the `wrong` prop, so a wrong answer never reveals the right one.
 
 Puzzle inputs snap to a handful of meaningful stops, and the answer is always one of them, so the learner reasons rather than pixel-hunts. For a range input that means roughly 20 positions at most (the approval slider has five named stops, not 1% steps); give it `aria-valuetext` with the human label.
