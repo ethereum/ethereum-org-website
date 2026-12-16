@@ -16,6 +16,14 @@ lang: fr
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Décembre 2026 :** Zokrates génère des vérificateurs sur BN254 par défaut, et c'est le vérificateur que ce tutoriel déploie. La Fondation Ethereum indique que BN254 [doit désormais être considéré comme non sécurisé](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Le tutoriel reste utile pour apprendre le modèle. Exécutez-le sur une chaîne locale ou un réseau de test, et ne vous fiez pas à ce vérificateur pour protéger quoi que ce soit de valeur.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Il n'y a pas de secrets sur la chaîne de blocs_. Tout ce qui est publié sur la chaîne de blocs est ouvert et peut être lu par tout le monde. Cela est nécessaire, car la chaîne de blocs repose sur le fait que n'importe qui puisse la vérifier. Cependant, les jeux s'appuient souvent sur un état secret. Par exemple, le jeu du [démineur](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) n'a absolument aucun sens si vous pouvez simplement aller sur un explorateur de chaîne de blocs et voir la carte.
 
 La solution la plus simple est d'utiliser un [composant serveur](/developers/tutorials/server-components/) pour conserver l'état secret. Cependant, la raison pour laquelle nous utilisons la chaîne de blocs est d'empêcher le développeur du jeu de tricher. Nous devons garantir l'honnêteté du composant serveur. Le serveur peut fournir un hash de l'état, et utiliser des [preuves à divulgation nulle de connaissance](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) pour prouver que l'état utilisé pour calculer le résultat d'un mouvement est le bon.
