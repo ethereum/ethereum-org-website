@@ -113,7 +113,7 @@ Khi bạn đã khai thác được sự hỗ trợ của địa phương, hãy m
 
 #### Các hình thức tài trợ thay thế cho sự kiện của bạn {#alternative-forms-of-funding-your-event}
 
-Các khoản tài trợ (grants) là một nguồn tài trợ tiềm năng khác mà nhiều nhà tổ chức bỏ qua. Các chương trình như [Chương trình Hỗ trợ Hệ sinh thái](https://esp.ethereum.foundation/) (ESP) của Tổ chức Ethereum và [các sáng kiến tài trợ khác](https://ethereum.org/community/grants/#ethereum-grants) tồn tại để hỗ trợ các sự kiện do cộng đồng thúc đẩy.
+Các khoản tài trợ (grants) là một nguồn tài trợ tiềm năng khác mà nhiều nhà tổ chức bỏ qua. Các chương trình như [Chương trình Hỗ trợ Hệ sinh thái](https://esp.ethereum.foundation/) (ESP) của Tổ chức Ethereum và [các sáng kiến tài trợ khác](/community/grants/) tồn tại để hỗ trợ các sự kiện do cộng đồng thúc đẩy.
 
 Ngoài các khoản tài trợ tài chính, hãy xem xét các quan hệ đối tác bằng hiện vật, đặc biệt là đối với đồ ăn và thức uống. Các thương hiệu phù hợp với văn hóa địa phương hoặc cộng đồng công nghệ có thể là những đối tác tuyệt vời cho sự kiện của bạn. Các thương hiệu cà phê, công ty đồ uống hoặc thậm chí là các tiệm bánh pizza địa phương có thể sẵn sàng cung cấp sản phẩm để đổi lấy sự hiện diện tại sự kiện. Những sự hợp tác này có thể giúp giảm chi phí đồng thời nâng cao trải nghiệm của người tham dự.
 
@@ -213,3 +213,5 @@ Twitter space:
 - [AMA của cộng đồng ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Bài viết:
+
+

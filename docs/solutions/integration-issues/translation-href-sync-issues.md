@@ -1,4 +1,6 @@
 ---
+status: historical
+superseded_by: "src/scripts/intl-pipeline/intl-sanitizer.ts (tests in tests/unit/intl-pipeline/); post_import_sanitize.ts no longer exists"
 title: "Translation href Sync Issues - Links Corrupted During Crowdin Translation"
 date: "2026-02-17"
 category: "integration-issues"
@@ -152,6 +154,5 @@ When reviewing any PR touching `src/intl/`:
 - `src/scripts/i18n/post_import_sanitize.ts` - Post-import sanitizer (needs JSON href support)
 - `src/scripts/i18n/lib/workflows/sanitization.ts` - Sanitization workflow runner
 - `.claude/commands/review-translations.md` - Translation review slash command
-- `.github/workflows/claude-review-translations.yml` - CI translation review workflow
 - `docs/header-ids.md` - Related: header IDs must also not be translated
 - `docs/solutions/translation-review/crowdin-import-review-vietnamese-pr-17176.md` - Full PR #17176 review post-mortem

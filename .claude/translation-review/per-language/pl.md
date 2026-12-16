@@ -1,5 +1,79 @@
 # Polish (pl) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity, stray-character sweeps clean.
+
+**Fixed:** `page-security.json` wrote `twoje`/`ci`/`cię` lowercase while the sibling namespaces and dev capitalize them (22 words); titles unified (`Jak chronić swoje krypto`, `Jak rozpoznać oszustwa krypto`, `fałszywe tokeny` as on dev); `pule wydobywcze` to `pule kopania` (glossary `kopanie`); `w niektórych jego oprogramowaniach`; `ETH2`; drifted unchanged lines restored (`roadmap/security` paragraph line 56, card title `dziś`, heading `wydajniejszy`, `quantum-resistance` summary points 1 and 3 and row `M*`, `scams` `(recovery scams)` gloss and paragraph, `misconceptions` frontmatter) (#153, #155).
+
+**Open (warnings):** gendered masculine second person (`zdecydowałeś`, `wszedłeś`, `Zostałeś`); `(permits)`, `(dust)`, `(claim)`, `(giveaways)` glosses; `Drenery portfeli`.
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `(Directed Acyclic Graph)`/`(offchain)`/`(payable)` English glosses; `Rozwidlenie` vs glossary.json `Fork`.
+
+## PR #20029 (intl/pending-dev) -- 2026-11-30 -- Score 8.8/10
+Scope: 55 md (mostly alt-only or incremental) + 36 JSON incl. first `page-courses.json`; scripted sweeps over all files.
+
+**Fixed:** `prediction-markets` `description` English verbatim; `ipfs-decentralized-ui` had 5 headings regressed to English (`Rozpoczęcie pracy lokalnie`, `Przesyłanie`, `Korzystanie z IPFS`, `Wady`, `Odkrywalność poprzez ENS`).
+
+**Open:** none notable; `page-courses.json` glossary coverage clean (flags were inflection false positives).
+
+## PR #19993 (intl/pending-dev, runs 46112784113 / 46112790344 / 46118259298) -- 2026-11-28 -- Score 8.9/10
+Scope: 17 tutorials, changed lines; sweeps over all 17 plus a prose read of uniswap-v2, reverse-engineering and all-you-can-cache. 3 critical fixed: LLM glossary notes leaked into code comments in `erc20-with-safety-rails` lines 108, 180, 200 (restored from English/dev). Open: none notable.
+
+## PR #19983 (intl/pending-dev, run 46014807045) -- 2026-11-27 -- Score 8.9/10
+Scope: 15 markdown files, changed lines; 7 diffs read in full (nodes-and-clients, ethash, data-structures x3, frameworks, transactions).
+
+**Fixed in this branch (12 critical, #112):** `(NFT)` long form x2 (frameworks Crossmint, supply); `(DeFi)` x2 (GoldRush, supply); `(dapp)` long forms x3 (nodes-and-clients, Scaffold-ETH, Tenderly) -> `dapp`/`dappow`; nodes-and-clients `Maszyny Wirtualnej Ethereum (EVM)` -> `EVM`, `maksymalna wartosc do wyodrebnienia (MEV)` -> `MEV`; statelessness `zdecentralizowana organizacja autonomiczna (DAO)` -> `DAO` and `warstwy 1 (L1)` -> `weryfikacji L1`; privacy `zdecentralizowanych organizacjach autonomicznych (DAO)` -> `DAO`.
+
+**Open:** `(PBS)` appended to `separacja proponujacego i budujacego` (3 sites); `konto posiadane zewnetrznie` is the ETHGlossary EOA form; table row for ethrex misaligned (renders fine); `blockchain` vs `blockchain-a` declension in nodes-and-clients.
+
+**Notes:** sweeps clean for U+3002, U+2060, foreign scripts, SPDX.
+
+## PR #19979 (intl/pending-dev, run 45975411591) -- 2026-11-27 -- Score 9.1/10
+Scope: 19 JSON namespaces (diffs read in full) + 71 markdown pages (diffs read in full, changed lines only). 6 critical fixed, 0 open critical.
+
+**Fixed in this branch:**
+
+- `glossary.json` `byzantium-fork-definition`: English fragment `Difficulty Bomb Delay and Block Reward Reduction` left in the Polish sentence -> `czyli opóźnienie bomby trudności i zmniejszenie nagrody za blok`
+- `glossary.json` `shielded-pool-term` `Pula osłonięta` -> `Osłonięta pula` (matches glossary-tooltip.json)
+- `page-layer-2-networks.json` `page-layer-2-networks-main-network` `Główna sieć` -> `Sieć główna` (ETHGlossary mainnet)
+- `verifying/index.md`: `binarnego interfejsu aplikacji (ABI)` and 2x `interfejsu programowania aplikacji (API)` expansions reverted to bare `ABI` / `API` (English is bare)
+- `programming-languages/javascript/index.md` heading `klienty` -> `klienci`
+- `page-get-eth.json` `page-get-eth-p2p-trusted-desc` `Ustalcie` (2nd plural) -> `Ustal` (rest of sentence is 2nd singular)
+
+**Open (warnings):**
+
+- `walidatory`/`walidatorzy` wobble: `roadmap/security` heading `Odporne walidatory` (was `Odporni walidatorzy`)
+- `developers/docs/bridges` reading list: external article titles reverted from Polish to the English originals (matches en)
+- `about/index.md` `Śledź postępy w Figma` (was `w Figmie`, uninflected); `a-developers-guide-to-ethereum-part-one` `Na twoim komputerze` lowercase `twoim`
+- `contributing/index.md` `technologiami open-source i sanctuary` leaves `sanctuary` bare
+
+**Notes:**
+
+- ETHGlossary `non-fungible token` = `niewymienny token` vs `fungible token` = `token zamienny` (inconsistent pair); the repo uses both `niewymienny` (glossary, nft page) and `niezamienny` (older pages). Not changed.
+- No U+3002, U+2060 or foreign-script characters in changed lines.
+
+## PR #19973 (intl/pending-dev) -- 2026-11-26 -- Score 9.0/10
+Scope: component-diagrams (5 new diagrams) and dev-tools descriptions (277 keys). 0 critical. Open: `pretendent` for challenger (claimant sense; `kwestionujacy` reads better), `Wszystkie {steps} krokow ... jest` agreement, `Budowniczowie` per glossary `budowniczy`.
+
+## PR #19902 (intl/pending-dev) -- 2026-11-25 -- Score 9.0/10
+Scope: 7-8 re-translated pages (pos, portal-network, optimistic-rollups, zk-rollups, verifying, erc-721-vyper, SQL tutorial, glamsterdam), full PR review, sonnet agents.
+
+Fixed: klient warstwy wykonawczej x4, typos falzywych/przesylaja, mining to kopanie (SQL), klientow konsensusu. Open: wsad vs partia split across zk/optimistic pages, walidatory/walidatorzy, tu/impersonal mix in erc-721.
+
+## PR #19815 (intl/pending-dev) -- 2026-11-24 -- Score 8.8/10
+Scope: 12 re-translated dev-docs/roadmap pages with interactive diagrams + new `component-diagrams.json` namespace (933 keys), reviewed against English at PR head 86deeb25cd.
+
+Fixed: pokwitowania replacing paragony (22 forms), ekwiwokacja. Open: missing `few` plural in 2 keys, gossip five ways, storage slot vs memory.
+
 > **PR:** #18418 (intl/pending-dev)
 > **Date:** 2026-06-16
 > **Quality Score:** 9.8/10
@@ -168,3 +242,39 @@ Scope: 26 files (smart-contracts/security + app-plasma retranslations, predictio
 - 10 warnings in the PR review (see the PR #19556 review body).
 
 **Summary:** The Polish output is accurate, idiomatic and consistent with the glossary. The only critical items are three founders tag labels the pipeline left in English across all locales. The rest are word-choice warnings, mainly the false friend `legalny` in scam-token-tricks.
+
+## PR #19568 (intl/pending-dev) -- 2026-10-22 -- Score 9.6/10
+Scope: 6 repaired developer tutorials (hello-world, mint/view/write NFT series, sending-transactions, using-websockets), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Duplicated `json` response block in how-to-write-and-deploy-an-nft removed (known-patterns #93)
+- Code-fence drift restored from English: `sh` tags, `npm install dotenv` (known-patterns #92)
+- `podpisananą` typo changed to `podpisaną` (sending:202)
+
+**Notes:**
+
+- Warnings: NFT gender drift (mint, neuter vs masculine); MetaMask UI labels given only in Polish.
+
+## PR #19803 (intl/pending-dev) -- 2026-11-16 -- Score 9.8/10
+Scope: 2 repaired developer tutorials (develop-and-test-dapps-with-a-multi-client-local-eth-testnet, how-to-use-echidna-to-test-smart-contracts), changed lines only. creating-a-wagmi-ui-for-your-contract was quarantined at the gate in all 24 locales (known-patterns #97). Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- multi-client:35 "a major reason" overstated as `głównym powodem` -> `jednym z głównych powodów`
+
+**Open / notes:**
+
+- echidna:413 `f` switches to feminine (`wycofana`) vs neuter on L411 -- informational
+
+## PR #19901 (intl/pending-dev) -- 2026-11-25 -- Score 9.0/10
+Scope: gas page, translation-program page, page-developers-index.json (3 files), changed lines only. Scores are for the PR's initial state.
+
+**Fixed in this branch:**
+
+- Gas page inline code spans restored to English (known-patterns #101 recurrence)
+
+**Open / notes:**
+
+- `kierują tłumaczeniami` shifts "guide"; `Wdrożenie.` bare noun in a step list.
+- `page-developers-index.json` lost its final newline vs dev (matches en; cosmetic)

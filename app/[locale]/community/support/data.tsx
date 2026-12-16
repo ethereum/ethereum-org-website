@@ -60,7 +60,7 @@ export const sections: {
       items: [
         {
           labelKey: "page-community-support-common-scam-tactics",
-          href: "/security/#common-scams",
+          href: "/security/scams/",
           eventName: "Common scam tactics and how to spot them",
         },
         {
@@ -75,8 +75,8 @@ export const sections: {
         },
         {
           labelKey: "page-community-support-full-security-guide",
-          href: "/security/",
-          eventName: "Full security and scam prevention guide",
+          href: "/security/ethereum/",
+          eventName: "How to keep your crypto safe",
         },
         {
           labelKey: "page-community-support-revoke-approvals",

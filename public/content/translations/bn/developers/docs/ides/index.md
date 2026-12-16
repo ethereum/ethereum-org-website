@@ -53,9 +53,10 @@ lang: bn
 
 ## প্লাগইন এবং এক্সটেনশন {#plugins-extensions}
 
-- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code-এর জন্য ইথেরিয়াম Solidity ল্যাঙ্গুয়েজ
-- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat টিমের দ্বারা Solidity এবং Hardhat সাপোর্ট
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier ব্যবহার করে কোড ফরম্যাটার
+- [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code-এর জন্য Ethereum Solidity ল্যাঙ্গুয়েজ
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat টিমের তৈরি Solidity এবং Hardhat সাপোর্ট
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Prettier ব্যবহার করে কোড ফরম্যাটার
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc এবং Foundry দ্বারা চালিত দ্রুত Solidity ল্যাঙ্গুয়েজ সার্ভার
 
 ## আরও পড়ুন {#further-reading}
 

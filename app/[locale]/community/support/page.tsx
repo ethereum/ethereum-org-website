@@ -1,5 +1,5 @@
 import { Shield } from "lucide-react"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
 
@@ -16,7 +16,6 @@ import {
 import { Grid } from "@/components/ui/grid"
 import Link from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
-import WindowBox from "@/components/WindowBox"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
@@ -24,6 +23,7 @@ import { getMetadata } from "@/lib/utils/metadata"
 
 import FooterCTA from "../events/_components/footer-cta"
 
+import WindowBox from "./_components/window-box"
 import { sections } from "./data"
 import PageJsonLD from "./page-jsonld"
 
@@ -32,8 +32,6 @@ const EVENT_CATEGORY = "Support"
 export default async function Page(props: { params: Promise<PageParams> }) {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-community-support")
 
@@ -191,8 +189,6 @@ export async function generateMetadata(props: {
 }) {
   const params = await props.params
   const { locale } = params
-
-  setRequestLocale(locale)
 
   const t = await getTranslations("page-community-support")
 

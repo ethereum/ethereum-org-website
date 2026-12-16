@@ -10,7 +10,7 @@ import type {
 
 import { formatDate } from "@/lib/utils/date"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
-import { getLanguageCodeName } from "@/lib/utils/intl"
+import { getLanguageCodeName, safeLocale } from "@/lib/utils/intl"
 import { stripMarkdown } from "@/lib/utils/md"
 import { numberFormat } from "@/lib/utils/numbers"
 import { seededShuffle } from "@/lib/utils/random"
@@ -117,7 +117,7 @@ export function getWalletLanguageOptions(
         (wallet.languages_supported as string[]).includes(code)
       ).length,
     }))
-    .sort((a, b) => a.name.localeCompare(b.name, locale))
+    .sort((a, b) => a.name.localeCompare(b.name, safeLocale(locale)))
 }
 
 export type CatalogWallet = Wallet & {
@@ -140,6 +140,7 @@ export type CatalogWalletCard = Pick<
   | "name"
   | "image"
   | "devices"
+  | "license"
   | "personas"
   | "advancedFlags"
   | "supportedLanguages"
@@ -155,6 +156,8 @@ export type CatalogWalletCard = Pick<
   fees?: string
   /** The viewer's own language, when this wallet speaks it. */
   localeLanguage?: string
+  /** `WalletData.notice` with its key already translated. */
+  notice?: { text: string; url?: string }
 }
 
 export const toCatalogCard = (
@@ -166,6 +169,7 @@ export const toCatalogCard = (
   name: wallet.name,
   image: wallet.image,
   devices: wallet.devices,
+  license: wallet.license,
   personas: wallet.personas,
   advancedFlags: wallet.advancedFlags,
   supported_chains: wallet.supported_chains,
@@ -181,6 +185,12 @@ export const toCatalogCard = (
   }),
   ...(wallet.fees?.length && {
     fees: formatWalletFees(wallet.fees, intl.locale, intl.t),
+  }),
+  ...(wallet.notice && {
+    notice: {
+      text: intl.t(wallet.notice.key),
+      ...(wallet.notice.url && { url: wallet.notice.url }),
+    },
   }),
   // `enrichWallet` hoists the viewer's language to the front of the list.
   ...((wallet.languages_supported as string[]).includes(intl.locale) && {
@@ -226,7 +236,7 @@ export function buildWalletMetaDescription(
   const nf = numberFormat(locale)
   return t("page-find-wallet-meta-description-fallback", {
     wallet: wallet.name,
-    devices: new Intl.ListFormat(locale, {
+    devices: new Intl.ListFormat(safeLocale(locale), {
       style: "long",
       type: "conjunction",
     }).format(devices),

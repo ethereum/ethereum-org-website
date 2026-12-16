@@ -47,7 +47,7 @@ Tornado Cash je mixážní kontrakt pro soukromí, který přerušuje onchain sp
 
 Vypadalo to znepokojivě a také bylo. Pak ale tento podíl klesl. Byla spuštěna nová relé explicitně bez filtrů, včetně Ultra Sound a Agnostic, a navrhovatelé je mohli volně přidat do svého nastavení MEV-Boost. Nikdo nemohl donutit každého navrhovatele, aby používal filtrující relé, takže podíl nemohl zůstat na svém vrcholu. Na začátku roku 2023 klesl pod 50 % a po zbytek roku 2023 se pohyboval mezi 27 % a 47 %. Úřad OFAC vyřadil Tornado Cash ze sankčního seznamu v březnu 2025. Tato epizoda zůstává nejjasnějším zátěžovým testem odolnosti Etherea vůči cenzuře.
 
-Ethereum také přesouvá větší část této záruky do samotného protokolu. Plánovaný upgrade zvaný FOCIL (EIP-7805) přidává seznamy pro zahrnutí (inclusion lists). Náhodně vybraní validátoři zveřejňují transakce, které vidí ve veřejném mempoolu, a očekává se, že další blok těmto seznamům vyhoví. Pokud je blok ignoruje, zbytek sítě jej může odmítnout. Nikdo tedy nemůže vašim uživatelům zabránit v používání vaší aplikace.
+Ethereum také pracuje na tom, aby se větší část této záruky přesunula do samotného protokolu. Navrhovaný upgrade zvaný FOCIL (EIP-7805) by přidal seznamy pro zahrnutí. Náhodně vybraní validátoři by zveřejňovali transakce, které vidí ve veřejném mempoolu, a další blok by musel tyto seznamy splňovat. Pokud by je blok ignoroval, zbytek sítě by jej mohl odmítnout, takže by nikdo nemohl vašim uživatelům zabránit v používání vaší aplikace.
 
 ## Nevyžadující povolení {#permissionless}
 

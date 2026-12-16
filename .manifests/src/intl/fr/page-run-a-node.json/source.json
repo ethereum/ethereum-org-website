@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-run-a-node.json",
-  "generatedAt": "2026-06-16T15:49:43.437Z",
-  "rootHash": "4c02db7f6bb0",
+  "generatedAt": "2026-12-01T04:25:28.584Z",
+  "rootHash": "6b8cfa5d8ccf",
   "tree": {
-    "contentHash": "5162bc007278",
-    "anchorHash": "bec48c9a9d99",
+    "contentHash": "e62826fd9c59",
+    "anchorHash": "0b8d7a0b5d04",
     "children": {
       "page-run-a-node-build-your-own-title": {
         "contentHash": "8887e9d916d6",
@@ -32,7 +32,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-run-a-node-build-your-own-min-ssd": {
-        "contentHash": "c5ee18948447",
+        "contentHash": "c9bccb92804e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-run-a-node-build-your-own-ssd-note": {
@@ -183,10 +183,6 @@
         "contentHash": "664f95d08859",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-run-a-node-choose-your-adventure-build-start": {
-        "contentHash": "c5d0453e23e4",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-run-a-node-decentralized-title": {
         "contentHash": "e8492d3e2f90",
         "anchorHash": "e3b0c44298fc"
@@ -290,34 +286,6 @@
           "prose:4"
         ]
       },
-      "page-run-a-node-getting-started-software-title": {
-        "contentHash": "249b69e2a727",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-terminal": {
-        "contentHash": "d4f32c9628a9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-phone": {
-        "contentHash": "663dc06d6743",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-dappnode": {
-        "contentHash": "40d8b7eb84cd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-pnp": {
-        "contentHash": "0765ccfa32dd",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-hardware": {
-        "contentHash": "568403ff5aaa",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-glyph-alt-software": {
-        "contentHash": "d7f4e7e4630d",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-run-a-node-glyph-alt-privacy": {
         "contentHash": "d6850e9aafd6",
         "anchorHash": "e3b0c44298fc"
@@ -340,10 +308,6 @@
       },
       "page-run-a-node-glyph-alt-sovereignty": {
         "contentHash": "155b88f93ca5",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-hero-alt": {
-        "contentHash": "65a5a2d7344b",
         "anchorHash": "e3b0c44298fc"
       },
       "page-run-a-node-hero-header": {
@@ -375,14 +339,6 @@
       },
       "page-run-a-node-hero-cta-1": {
         "contentHash": "1445799c033a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-install-manually-title": {
-        "contentHash": "2a0c284a95f6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-install-manually-1": {
-        "contentHash": "cc7167f4dd90",
         "anchorHash": "e3b0c44298fc"
       },
       "page-run-a-node-meta-description": {
@@ -453,10 +409,6 @@
       },
       "page-run-a-node-rasp-pi-note-3-description": {
         "contentHash": "fb5cd68747ba",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-run-a-node-shop": {
-        "contentHash": "d00aae6b7fbf",
         "anchorHash": "e3b0c44298fc"
       },
       "page-run-a-node-shop-avado": {
@@ -731,7 +683,6 @@
       "page-run-a-node-choose-your-adventure-build-bullet-1",
       "page-run-a-node-choose-your-adventure-build-bullet-2",
       "page-run-a-node-choose-your-adventure-build-bullet-3",
-      "page-run-a-node-choose-your-adventure-build-start",
       "page-run-a-node-decentralized-title",
       "page-run-a-node-decentralized-preview",
       "page-run-a-node-decentralized-1",
@@ -749,25 +700,15 @@
       "page-run-a-node-getting-started-software-section-2",
       "page-run-a-node-getting-started-software-section-3a",
       "page-run-a-node-getting-started-software-section-3b",
-      "page-run-a-node-getting-started-software-title",
-      "page-run-a-node-glyph-alt-terminal",
-      "page-run-a-node-glyph-alt-phone",
-      "page-run-a-node-glyph-alt-dappnode",
-      "page-run-a-node-glyph-alt-pnp",
-      "page-run-a-node-glyph-alt-hardware",
-      "page-run-a-node-glyph-alt-software",
       "page-run-a-node-glyph-alt-privacy",
       "page-run-a-node-glyph-alt-censorship-resistance",
       "page-run-a-node-glyph-alt-earth",
       "page-run-a-node-glyph-alt-decentralization",
       "page-run-a-node-glyph-alt-vote",
       "page-run-a-node-glyph-alt-sovereignty",
-      "page-run-a-node-hero-alt",
       "page-run-a-node-hero-header",
       "page-run-a-node-hero-subtitle",
       "page-run-a-node-hero-cta-1",
-      "page-run-a-node-install-manually-title",
-      "page-run-a-node-install-manually-1",
       "page-run-a-node-meta-description",
       "page-run-a-node-participate-title",
       "page-run-a-node-participate-preview",
@@ -784,7 +725,6 @@
       "page-run-a-node-rasp-pi-note-2-description",
       "page-run-a-node-rasp-pi-note-3-link",
       "page-run-a-node-rasp-pi-note-3-description",
-      "page-run-a-node-shop",
       "page-run-a-node-shop-avado",
       "page-run-a-node-shop-dappnode",
       "page-run-a-node-staking-title",
@@ -820,5 +760,5 @@
       "page-run-a-node-why-title"
     ]
   },
-  "sourceCommitSha": "b4cc44352022b9220b8ea8c01a595ecb84789aeb"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

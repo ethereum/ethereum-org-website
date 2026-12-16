@@ -160,7 +160,7 @@ authors: ["نيكسو"]
 - [تجميعات طبقة 2 (L2)](/layer-2/)
 - [بروتو-دانكشاردينغ](/roadmap/scaling/#proto-danksharding)
 - [تجزئة دانك](/roadmap/danksharding/)
-- [اقرأ مواصفات ترقية كانكون](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [اقرأ مواصفات ترقية كانكون](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### ملخص دينيب {#deneb-summary}
 
@@ -209,7 +209,7 @@ authors: ["نيكسو"]
 
 </ExpandableCard>
 
-- [اقرأ مواصفات ترقية شانغهاي](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [اقرأ مواصفات ترقية شانغهاي](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### ملخص كابيلا {#capella-summary}
 
@@ -234,7 +234,7 @@ authors: ["نيكسو"]
 
 تم تشغيل ترقية باريس بواسطة سلسلة كتل إثبات العمل التي تجاوزت [إجمالي الصعوبة النهائية](/glossary/#terminal-total-difficulty) البالغ <span dir="ltr">58750000000000000000000</span>. حدث هذا في الكتلة <span dir="ltr">15537393</span> في <span dir="ltr">15</span> سبتمبر <span dir="ltr">2022</span>، مما أدى إلى تشغيل ترقية باريس في الكتلة التالية. كانت باريس هي انتقال [الدمج](/roadmap/merge/) - وكانت ميزتها الرئيسية هي إيقاف تشغيل خوارزمية تعدين [إثبات العمل](/developers/docs/consensus-mechanisms/pow) ومنطق الإجماع المرتبط بها وتشغيل [إثبات الحصة](/developers/docs/consensus-mechanisms/pos) بدلاً من ذلك. كانت باريس نفسها ترقية لـ [عملاء التنفيذ](/developers/docs/nodes-and-clients/#execution-clients) (ما يعادل بيلاتريكس على طبقة الإجماع) مما مكنهم من أخذ التعليمات من [عملاء الإجماع](/developers/docs/nodes-and-clients/#consensus-clients) المتصلين بهم. تطلب هذا تنشيط مجموعة جديدة من طرق <span dir="ltr">API</span> الداخلية، والمعروفة مجتمعة باسم [<span dir="ltr">Engine API</span>](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). يمكن القول إن هذه كانت أهم ترقية في تاريخ إيثيريوم منذ [هومستيد](#homestead)!
 
-- [اقرأ مواصفات ترقية باريس](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [اقرأ مواصفات ترقية باريس](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIPs باريس" contentPreview="التحسينات الرسمية المضمنة في هذه الترقية.">
 
@@ -326,7 +326,7 @@ authors: ["نيكسو"]
 
 #### ملخص {#london-summary}
 
-قدمت ترقية لندن [<span dir="ltr">EIP-1559</span>](https://eips.ethereum.org/EIPS/eip-1559)، والذي أصلح سوق رسوم المعاملة، إلى جانب تغييرات في كيفية التعامل مع استرداد الغاز وجدول [العصر الجليدي](/glossary/#ice-age).
+قدمت ترقية لندن [<span dir="ltr">EIP-1559</span>](https://eips.ethereum.org/EIPS/eip-1559)، والذي أصلح سوق رسوم المعاملة، إلى جانب تغييرات في كيفية التعامل مع استرداد الغاز وجدول [العصر الجليدي](/glossary/#difficulty-bomb).
 
 #### ما هي ترقية لندن / <span dir="ltr">EIP-1559</span>؟ {#eip-1559}
 
@@ -342,7 +342,7 @@ authors: ["نيكسو"]
 
 يشرح هذا الفيديو <span dir="ltr">EIP-1559</span> والفوائد التي يجلبه: [شرح <span dir="ltr">EIP-1559</span>](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [هل أنت مطور تطبيق لامركزي (dapp)؟ تأكد من ترقية مكتباتك وأدواتك.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [هل أنت مطور تطبيق لامركزي (dapp)؟ تأكد من ترقية مكتباتك وأدواتك.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [اقرأ إعلان مؤسسة إيثيريوم](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [اقرأ شرح Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

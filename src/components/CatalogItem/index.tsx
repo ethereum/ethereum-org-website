@@ -31,7 +31,10 @@ export const CatalogItemLinks = async ({ item }: { item: CatalogItem }) => {
     <CatalogItemLinkButtons
       item={item}
       labels={{
-        link: t.raw("catalog-item-link-label"),
+        link: t("catalog-item-link-label", {
+          name: "{name}",
+          platform: "{platform}",
+        }),
         sourceCode: t("catalog-item-source-code"),
       }}
     />
@@ -160,15 +163,18 @@ export const RelatedCatalogItems = ({
  * Shared detail page for apps, developer tools and wallets. `children` fills
  * the About panel between the description and the gallery; `related` is a
  * `RelatedCatalogItems`, which the page omits when there is nothing related.
+ * `notice` sits right under the hero, for warnings a visitor must see first.
  */
 const CatalogItemLayout = async ({
   item,
   children,
   related,
+  notice,
 }: {
   item: CatalogItem
   children?: ReactNode
   related?: ReactNode
+  notice?: ReactNode
 }) => {
   const t = await getTranslations("component-catalog-item")
   const description = item.description && (
@@ -195,6 +201,8 @@ const CatalogItemLayout = async ({
           )}
 
           <CatalogItemHero item={item} />
+
+          {notice}
 
           <div className="grid grid-cols-1 gap-10 rounded-2xl bg-background-highlight px-4 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:px-8">
             <div className="flex min-w-0 flex-col gap-6">

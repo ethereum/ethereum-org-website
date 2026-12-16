@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-core-governance-explained/index.md",
   "generatedAt": "2026-09-30T18:38:51.173Z",
-  "rootHash": "6647a31d3b36",
+  "rootHash": "7b8a977176af",
   "tree": {
-    "contentHash": "44744042713d",
-    "anchorHash": "5c45cc8dc58f",
+    "contentHash": "9613df316c2b",
+    "anchorHash": "a9d6b0f3a005",
     "children": {
       "frontmatter:title": {
         "contentHash": "7ba44d4dab89",
@@ -67,8 +67,8 @@
         "anchorHash": "0038b8b17ecb"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0c00f778d680"
+        "contentHash": "0c00f778d680",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "39801b63b541",

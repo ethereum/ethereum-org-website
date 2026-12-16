@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-collectibles.json",
-  "generatedAt": "2026-09-30T18:08:24.775Z",
-  "rootHash": "4e6f812ec36d",
+  "generatedAt": "2026-12-07T10:31:35.671Z",
+  "rootHash": "09866e6226d7",
   "tree": {
-    "contentHash": "add9f33cf991",
-    "anchorHash": "f9d75714a6c6",
+    "contentHash": "76edefdda54a",
+    "anchorHash": "cdeba3d03e1f",
     "children": {
       "page-collectibles-already-desc": {
         "contentHash": "14ad5df25dd5",
@@ -53,18 +53,6 @@
       },
       "page-collectibles-code-content-developer-title": {
         "contentHash": "3fb7b39416f1",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-1pr": {
-        "contentHash": "0454aab00103",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-desc": {
-        "contentHash": "30bbed4594bc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-code-content-gitpoap-title": {
-        "contentHash": "7afd89be66e1",
         "anchorHash": "e3b0c44298fc"
       },
       "page-collectibles-code-content-instructions-1": {
@@ -129,6 +117,14 @@
         "contentHash": "07e958351b97",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-collectibles-design-badge-alt": {
+        "contentHash": "77bf590d55dc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-collectibles-developer-badge-alt": {
+        "contentHash": "0480a6fdc2bf",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-collectibles-get-started": {
         "contentHash": "983f31101864",
         "anchorHash": "e3b0c44298fc"
@@ -139,10 +135,6 @@
       },
       "page-collectibles-hero-header": {
         "contentHash": "bd16f9725e02",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-collectibles-hero-title": {
-        "contentHash": "185d8ef0ae5e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-collectibles-how-step1-desc": {
@@ -295,6 +287,10 @@
         "contentHash": "7cf3e2651d69",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-collectibles-translations-badge-alt": {
+        "contentHash": "89652adbd5e4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-collectibles-translations-badge-desc": {
         "contentHash": "5c6c9c6830be",
         "anchorHash": "e3b0c44298fc"
@@ -305,6 +301,10 @@
       },
       "page-collectibles-translations-title": {
         "contentHash": "266a41b90d4f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-collectibles-writing-badge-alt": {
+        "contentHash": "229573338882",
         "anchorHash": "e3b0c44298fc"
       }
     },
@@ -321,9 +321,6 @@
       "page-collectibles-code-content-developer-5pr",
       "page-collectibles-code-content-developer-desc",
       "page-collectibles-code-content-developer-title",
-      "page-collectibles-code-content-gitpoap-1pr",
-      "page-collectibles-code-content-gitpoap-desc",
-      "page-collectibles-code-content-gitpoap-title",
       "page-collectibles-code-content-instructions-1",
       "page-collectibles-code-content-instructions-2",
       "page-collectibles-code-content-instructions-3",
@@ -336,10 +333,11 @@
       "page-collectibles-contributor-img-alt",
       "page-collectibles-contributor-progress-label",
       "page-collectibles-current-year-title",
+      "page-collectibles-design-badge-alt",
+      "page-collectibles-developer-badge-alt",
       "page-collectibles-get-started",
       "page-collectibles-hero-description",
       "page-collectibles-hero-header",
-      "page-collectibles-hero-title",
       "page-collectibles-how-step1-desc",
       "page-collectibles-how-step1-title",
       "page-collectibles-how-step2-desc",
@@ -368,10 +366,12 @@
       "page-collectibles-translations-10000",
       "page-collectibles-translations-250",
       "page-collectibles-translations-50000",
+      "page-collectibles-translations-badge-alt",
       "page-collectibles-translations-badge-desc",
       "page-collectibles-translations-desc",
-      "page-collectibles-translations-title"
+      "page-collectibles-translations-title",
+      "page-collectibles-writing-badge-alt"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "8aa90e6816f71e8f865968607e1e9696832ff1ae"
 }

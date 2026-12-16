@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Staking Launchpad ஐப் பார்வையிடவும்",
   "comp-withdrawal-credentials-placeholder": "சரிபார்ப்பான் குறியீடு",
   "comp-withdrawal-credentials-verify": "{network} இல் சரிபார்க்கவும்",
-  "page-staking-withdrawals-when": "வெளியிடப்பட்டது!",
   "page-staking-image-alt": "பங்குவைத்தல் வெளியீட்டுத் தளத்திற்கான காண்டாமிருகச் சின்னத்தின் படம்.",
   "page-staking-benefits-1-title": "வெகுமதிகளைப் பெறுங்கள்",
   "page-staking-benefits-1-description": "பிணையம் <a>ஒருமித்த கருத்தை</a> அடைய உதவும் செயல்களுக்கு வெகுமதிகள் வழங்கப்படுகின்றன. பரிவர்த்தனைகளை புதிய தொகுதிகளாகச் சரியாகத் தொகுத்து, மற்ற சரிபார்ப்பான்களின் வேலையைச் சரிபார்க்கும் மென்பொருளை இயக்குவதற்கு உங்களுக்கு வெகுமதிகள் கிடைக்கும், ஏனெனில் அதுவே சங்கிலியைப் பாதுகாப்பாக இயங்க வைக்கிறது.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "உங்கள் ETH-ஐப் பங்குவைப்பது எப்படி",
   "page-staking-toc-comparison-of-options": "பங்குவைத்தல் விருப்பங்களின் ஒப்பீடு",
   "page-staking-toc-further": "மேலும் படிக்க",
-  "page-staking-dom-info-title": "எத்திரியத்துடன் பங்குவைத்தல்",
   "page-staking-join-community": "பங்குவைப்பவர் சமூகத்தில் சேரவும்",
   "page-staking-join-community-desc": "EthStaker என்பது எத்திரியத்தில் பங்குவைத்தல் பற்றி விவாதிக்கவும் அறிந்துகொள்ளவும் அனைவருக்குமான ஒரு சமூகமாகும். ஆலோசனை, ஆதரவு மற்றும் பங்குவைத்தல் தொடர்பான அனைத்தையும் பேச உலகெங்கிலும் உள்ள பல்லாயிரக்கணக்கான உறுப்பினர்களுடன் சேருங்கள்.",
   "page-staking-meta-description": "எத்திரியம் பங்குவைத்தல் பற்றிய ஒரு கண்ணோட்டம்: அபாயங்கள், வெகுமதிகள், தேவைகள் மற்றும் அதை எங்கு செய்வது.",
   "page-staking-meta-title": "எத்திரியம் பங்குவைத்தல்: இது எவ்வாறு செயல்படுகிறது?",
-  "page-staking-withdrawals-important-notices": "முக்கியமான அறிவிப்புகள்",
-  "page-staking-withdrawals-important-notices-desc": "திரும்பப் பெறுதல்கள் இன்னும் கிடைக்கவில்லை. மேலும் தகவலுக்கு <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">எத்2 ஒருங்கிணைப்பு மற்றும் ஒருங்கிணைப்புக்குப் பிந்தைய FAQ</a> ஐப் படிக்கவும்.",
   "page-upgrades-merge-btn": "ஒருங்கிணைப்பு பற்றி மேலும் அறிய",
-  "subscribe-to-ef-blog": "சமீபத்திய நெறிமுறை அறிவிப்புகளுக்கான மின்னஞ்சல் அறிவிப்புகளைப் பெற <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF வலைப்பதிவிற்கு குழுசேரவும்</a>.",
   "page-staking-any-amount": "எந்தவொரு தொகையும்",
   "page-staking-network-testnet": "{network} சோதனை வலையமைப்பு"
 }

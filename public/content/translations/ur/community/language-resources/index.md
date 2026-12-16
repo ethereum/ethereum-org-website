@@ -16,9 +16,9 @@ lang: ur
 
 <span dir="ltr">Ethereum.org</span> کا مقامی طور پر <span dir="ltr">40</span> سے زیادہ زبانوں میں ترجمہ کیا گیا ہے جسے آپ ہمارے زبان کے انتخاب کنندہ مینو کا استعمال کرتے ہوئے تلاش کر سکتے ہیں، جو ہر صفحے کے اوپری حصے میں واقع ہے۔
 
-![Language selector menu](./language-selector-menu.png)
+![زبان کے انتخاب کنندہ مینو](./language-selector-menu.png)
 
-اگر آپ دو زبانیں بولتے ہیں اور زیادہ لوگوں تک پہنچنے میں ہماری مدد کرنا چاہتے ہیں، تو آپ [<span dir="ltr">ethereum.org</span> کے ترجمہ پروگرام](/contributing/translation-program/#translation-program) میں بھی شامل ہو سکتے ہیں اور ویب سائٹ کا ترجمہ کرنے میں ہماری مدد کر سکتے ہیں۔
+اگر آپ دو زبانیں بولتے ہیں اور زیادہ لوگوں تک پہنچنے میں ہماری مدد کرنا چاہتے ہیں، تو آپ [<span dir="ltr">ethereum.org</span> کے ترجمہ پروگرام](/contributing/translation-program/) میں بھی شامل ہو سکتے ہیں اور ویب سائٹ کا ترجمہ کرنے میں ہماری مدد کر سکتے ہیں۔
 
 ## کمیونٹی کے وسائل {#community}
 
@@ -45,7 +45,7 @@ lang: ur
 
 **عمومی وسائل**
 
-- [<span dir="ltr">Ethereum.cn</span>](https://www.ethereum.cn/) - کمیونٹی کے زیر انتظام مواد، جس میں اتفاق رائے کی تہہ کی اپ گریڈ، تمام بنیادی ڈیولپرز کی میٹنگ کے نوٹس، لیئر ۲ (l2) وغیرہ شامل ہیں۔
+- [<span dir="ltr">Ethereum.cn</span>](https://www.ethereum.cn/) - کمیونٹی کے زیر انتظام مواد، جس میں اتفاق رائے کی تہہ کی اپ گریڈ، تمام بنیادی ڈیولپرز کی میٹنگ کے نوٹس، لیئر ۲ (L2) وغیرہ شامل ہیں۔
 - [<span dir="ltr">EthFans</span>](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - بنیادی باتوں سے لے کر جدید ایتھیریم موضوعات تک سب کچھ سیکھیں
 - [<span dir="ltr">Unitimes</span>](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - کمیونٹی کے زیر انتظام مواد، جس میں ایتھیریم، غیر مرکزی مالیات (DeFi)، <span dir="ltr">NFT</span>، اور <span dir="ltr">Web3</span> سے متعلق علم شامل ہے
 - [<span dir="ltr">123ETH</span>](https://123eth.org/) - ایتھیریم ایکو سسٹم کا ایک پورٹل

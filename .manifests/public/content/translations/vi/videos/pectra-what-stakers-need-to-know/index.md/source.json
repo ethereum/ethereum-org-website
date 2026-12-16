@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/pectra-what-stakers-need-to-know/index.md",
   "generatedAt": "2026-09-30T19:13:18.738Z",
-  "rootHash": "9f8f4fee94fc",
+  "rootHash": "0a56f21374a2",
   "tree": {
-    "contentHash": "c5a5e3b5d0ec",
-    "anchorHash": "48f0d5dd33c7",
+    "contentHash": "c46da62cc13b",
+    "anchorHash": "0110d3dea627",
     "children": {
       "frontmatter:title": {
         "contentHash": "996b6ea156d9",
@@ -54,8 +54,8 @@
         "anchorHash": "888b516a3b6c"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "efa037803535"
+        "contentHash": "efa037803535",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "9cf5e07ebe52",

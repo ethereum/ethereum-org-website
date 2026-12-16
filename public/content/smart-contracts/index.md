@@ -1,7 +1,7 @@
 ---
 title: Introduction to smart contracts
 metaTitle: "Smart contracts: What are they and their benefits"
-description: A non-technical introduction to smart contracts
+description: "What are smart contracts? A non-technical introduction to the programs that run on Ethereum and power apps like DeFi, NFTs and DAOs without middlemen."
 lang: en
 ---
 
@@ -36,6 +36,8 @@ A simple metaphor for a smart contract is a vending machine, which works somewha
 - The vending machine gives you your item
 
 The vending machine will only dispense your desired product after all requirements are met. If you don't select a product or insert enough money, the vending machine won't give out your product.
+
+<VendingMachineDiagram />
 
 ## Automatic execution {#automation}
 

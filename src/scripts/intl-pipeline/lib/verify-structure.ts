@@ -17,6 +17,7 @@ import {
   isDateElement,
   isNumberElement,
   isPluralElement,
+  isPoundElement,
   isSelectElement,
   isTagElement,
   isTimeElement,
@@ -28,6 +29,10 @@ import { extractComments } from "./llm/code-block-extractor"
 import {
   FENCED_BLOCK_RE,
   fenceLanguage,
+  IMAGE_RE,
+  inlineCodeDrift,
+  isProseAlt,
+  PLACEHOLDER_RESIDUE_RE,
   PROSE_FENCE_TAGS,
   proseLineMask,
   replaceOutsideInlineCode,
@@ -48,9 +53,36 @@ export type Finding = {
   check: string
   detail: string
   severity: Severity
+  /**
+   * The locale fence a finding is about, as `fenceIdentities` names it, so the
+   * gate can recognize a fence the locale already had wrong after English
+   * renumbered it.
+   */
+  key?: string
 }
 
 // --- helpers ---------------------------------------------------------------
+
+/**
+ * Each `<Flowchart>`'s list as nesting level plus whether the item opens with a
+ * **bold** edge label: `remarkFlowchart` draws boxes, arrows and decisions from
+ * exactly that, and throws when the list is gone.
+ */
+function flowchartShapes(src: string): string[] {
+  return [...src.matchAll(/<Flowchart\b[^>]*>([\s\S]*?)<\/Flowchart>/g)].map(
+    (m) => {
+      const items = [
+        ...m[1].matchAll(/^([ \t]*)(?:[-*+]|\d+[.)])[ \t]+(\*\*|__)?/gm),
+      ]
+      const indents = [...new Set(items.map((i) => i[1].length))].sort(
+        (a, b) => a - b
+      )
+      return items
+        .map((i) => `${indents.indexOf(i[1].length)}${i[2] ? "b" : ""}`)
+        .join(" ")
+    }
+  )
+}
 
 /** Heading scan that ignores fenced code (a shell `# comment` is not a heading). */
 function headings(src: string) {
@@ -124,14 +156,33 @@ function fenceBlocks(src: string): Fence[] {
  * Trailing whitespace goes too -- invisible, and Prettier rewrites it per
  * file. What is left is the code, which no translation may touch.
  */
-const fenceBody = (body: string, language: string) =>
+export const fenceBody = (body: string, language: string) =>
   extractComments(body, language)
     .strippedCode.split("\n")
     .map((l) => l.replace(/[ \t]+$/, ""))
     .filter((l) => l !== "")
     .join("\n")
-const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
-const altText = (src: string) => all(src, /!\[([^\]]*)\]/g)
+
+/** A fence as its language tag, then its code (see `fenceBody`). */
+const fenceIdentity = (f: Fence) =>
+  `${f.language}\n${fenceBody(f.body, f.language)}`
+
+/** Every fence, in document order. */
+export const fenceIdentities = (src: string) =>
+  fenceBlocks(src).map(fenceIdentity)
+
+/** Every fence the model never translates, in document order. */
+export const fenceCode = (src: string) =>
+  fenceBlocks(src)
+    .filter((f) => !PROSE_FENCE_TAGS.has(f.language))
+    .map(fenceIdentity)
+
+/** Headings outside fenced code. */
+export const headingCount = (src: string) => headings(src).length
+/** Internal link targets as the `internal-href` check counts them. */
+export const hrefs = (src: string) => all(src, /(?:\]\(|href=")(\/[^)"\s]*)/g)
+const images = (src: string) =>
+  [...src.matchAll(IMAGE_RE)].map((m) => ({ alt: m[1], src: m[2] }))
 const attrValues = (src: string, attr: string) =>
   all(src, new RegExp(`<[A-Z][A-Za-z0-9]*[^>]*?\\s${attr}="([^"]*)"`, "g"))
 
@@ -158,8 +209,12 @@ export function verifyMarkdown(
   file: string
 ): Finding[] {
   const f: Finding[] = []
-  const add = (check: string, detail: string, severity: Severity = "error") =>
-    f.push({ file, check, detail, severity })
+  const add = (
+    check: string,
+    detail: string,
+    severity: Severity = "error",
+    key?: string
+  ) => f.push({ file, check, detail, severity, ...(key ? { key } : {}) })
 
   const eh = headings(enSrc)
   const th = headings(trSrc)
@@ -190,9 +245,38 @@ export function verifyMarkdown(
   const tagDiff = diffMultiset(tags(enSrc), tags(trSrc))
   if (tagDiff.length) add("jsx-tags", tagDiff.join(", "))
 
+  // A differing <Flowchart> count is already a jsx-tags finding.
+  const efc = flowchartShapes(enSrc)
+  const tfc = flowchartShapes(trSrc)
+  if (efc.length === tfc.length)
+    efc.forEach((shape, i) => {
+      if (shape !== tfc[i])
+        add(
+          "flowchart-shape",
+          `flowchart ${i + 1}: list nesting or **bold** edge labels differ from English`
+        )
+    })
+
   // Internal links must be byte-identical.
   const hrefDiff = diffMultiset(hrefs(enSrc), hrefs(trSrc))
   if (hrefDiff.length) add("internal-href", hrefDiff.join(", "))
+
+  // Inline code is copied, not translated. A warning, so the gate ships the
+  // file and the translation review restores the span from English.
+  const code = inlineCodeDrift(enSrc, trSrc)
+  const listed = (label: string, spans: string[]) => [
+    ...spans.slice(0, 5).map((c) => `${label} ${c}`),
+    ...(spans.length > 5 ? [`(+${spans.length - 5} more ${label})`] : []),
+  ]
+  if (code.missing.length || code.extra.length)
+    add(
+      "inline-code",
+      [
+        ...listed("missing", code.missing),
+        ...listed("unexpected", code.extra),
+      ].join(", "),
+      "warn"
+    )
 
   // Code fences must survive untouched.
   const ef = fences(enSrc)
@@ -211,7 +295,9 @@ export function verifyMarkdown(
         if (eb[i].language !== tb[i].language) {
           add(
             "code-fence-lang",
-            `fence ${i + 1}: en=\`${eb[i].language || "(none)"}\` tr=\`${tb[i].language || "(none)"}\``
+            `fence ${i + 1}: en=\`${eb[i].language || "(none)"}\` tr=\`${tb[i].language || "(none)"}\``,
+            "error",
+            fenceIdentity(tb[i])
           )
           continue
         }
@@ -220,7 +306,9 @@ export function verifyMarkdown(
         if (fenceBody(eb[i].body, lang) !== fenceBody(tb[i].body, lang))
           add(
             "code-fence-content",
-            `fence ${i + 1} (\`${eb[i].language || "untagged"}\`) body differs from English`
+            `fence ${i + 1} (\`${eb[i].language || "untagged"}\`) body differs from English`,
+            "error",
+            fenceIdentity(tb[i])
           )
       }
     }
@@ -241,20 +329,29 @@ export function verifyMarkdown(
     })
   }
 
-  // Image alt text is reader-visible; flag values left identical to English.
-  const ealt = altText(enSrc)
-  const talt = altText(trSrc)
-  if (ealt.length !== talt.length)
-    add("img-alt-count", `en=${ealt.length} tr=${talt.length}`)
-  else
-    talt.forEach((v, i) => {
-      if (
-        v === ealt[i] &&
-        /[A-Za-z]{3}/.test(v) &&
-        v.trim().split(/\s+/).length > 1
-      )
-        add("img-alt-untranslated", `"${v}"`, "warn")
-    })
+  // Images: same count, every src (and title) byte-identical, and an alt
+  // English gives is never emptied. Alt left identical to English only warns.
+  // Paired by src, in order per src: the model may reorder images in a sentence.
+  const eimg = images(enSrc)
+  const timg = images(trSrc)
+  // One finding per src: the incremental gate fails only findings the locale it
+  // replaces did not have, so a combined one would let an old mismatch hide a new.
+  for (const d of diffMultiset(
+    eimg.map((i) => i.src),
+    timg.map((i) => i.src)
+  ))
+    add("img-src", d)
+  if (eimg.length !== timg.length)
+    add("img-alt-count", `en=${eimg.length} tr=${timg.length}`)
+  const enAlts = new Map<string, string[]>()
+  for (const { alt, src } of eimg)
+    enAlts.set(src, [...(enAlts.get(src) ?? []), alt])
+  for (const { alt: v, src } of timg) {
+    const en = enAlts.get(src)?.shift()
+    if (en === undefined) continue
+    if (en.trim() && !v.trim()) add("img-alt-empty", `image ${src}`)
+    if (v === en && isProseAlt(v)) add("img-alt-untranslated", `"${v}"`, "warn")
+  }
 
   // Headings left verbatim English (whole-block translation miss).
   if (eh.length === th.length) {
@@ -335,7 +432,7 @@ export function verifyMarkdown(
   }
 
   // Placeholder residue must never reach shipped output.
-  const residue = trSrc.match(/HTML-PLACEHOLDER-[A-Z]+-[0-9a-f]+/g)
+  const residue = trSrc.match(PLACEHOLDER_RESIDUE_RE)
   if (residue) add("placeholder-residue", [...new Set(residue)].join(", "))
 
   // Empty {#} anchors break the MDX parser (KB pattern 23). Scoped to prose:
@@ -370,8 +467,12 @@ interface IcuShape {
   names: Set<string>
   /** Names used inside a plural/select branch, where counts are language-specific */
   inBranch: Set<string>
-  /** Occurrences per name, branch contents excluded */
+  /** Occurrences per name, branch contents and plural/select selectors excluded */
   flatCounts: Map<string, number>
+  /** Selector uses per name outside any branch */
+  selectors: Map<string, number>
+  /** Of those, plurals rendering `#` in every branch that needs its number */
+  numberSelectors: Map<string, number>
   /**
    * Per plural/select argument, the names each branch uses. Branch COUNTS are
    * language-specific, but a branch that silently drops a placeholder is a
@@ -385,6 +486,8 @@ function icuShape(message: string): IcuShape | null {
     names: new Set(),
     inBranch: new Set(),
     flatCounts: new Map(),
+    selectors: new Map(),
+    numberSelectors: new Map(),
     branchNames: new Map(),
   }
   let ast: MessageFormatElement[]
@@ -397,9 +500,11 @@ function icuShape(message: string): IcuShape | null {
     return null
   }
 
-  const record = (name: string, branch: boolean) => {
+  const record = (name: string, branch: boolean, selector = false) => {
     shape.names.add(name)
     if (branch) shape.inBranch.add(name)
+    else if (selector)
+      shape.selectors.set(name, (shape.selectors.get(name) ?? 0) + 1)
     else shape.flatCounts.set(name, (shape.flatCounts.get(name) ?? 0) + 1)
   }
 
@@ -413,11 +518,25 @@ function icuShape(message: string): IcuShape | null {
       ) {
         record(node.value, branch)
       } else if (isPluralElement(node) || isSelectElement(node)) {
-        record(node.value, branch)
-        const perBranch = new Map<string, Set<string>>()
+        record(node.value, branch, true)
+        if (
+          !branch &&
+          isPluralElement(node) &&
+          Object.entries(node.options).every(
+            ([n, o]) => IDIOMATIC_WITHOUT_NUMBER.has(n) || hasPound(o.value)
+          )
+        )
+          shape.numberSelectors.set(
+            node.value,
+            (shape.numberSelectors.get(node.value) ?? 0) + 1
+          )
+        const perBranch =
+          shape.branchNames.get(node.value) ?? new Map<string, Set<string>>()
         for (const [branchName, option] of Object.entries(node.options)) {
           walk(option.value, true)
-          perBranch.set(branchName, namesIn(option.value))
+          const names = namesIn(option.value)
+          const seen = perBranch.get(branchName)
+          perBranch.set(branchName, seen ? new Set([...seen, ...names]) : names)
         }
         shape.branchNames.set(node.value, perBranch)
       } else if (isTagElement(node)) {
@@ -427,6 +546,12 @@ function icuShape(message: string): IcuShape | null {
   }
   walk(ast, false)
   return shape
+}
+
+function hasPound(nodes: MessageFormatElement[]): boolean {
+  return nodes.some(
+    (n) => isPoundElement(n) || (isTagElement(n) && hasPound(n.children))
+  )
 }
 
 /** Placeholder names directly reachable in a branch body. */
@@ -588,12 +713,22 @@ export function verifyJson(
           }
         }
 
-        for (const [name, count] of a.flatCounts) {
+        for (const name of a.names) {
           // A name a plural branch uses repeats once per CLDR category, which
           // is language-specific; only flat occurrences are comparable.
           if (a.inBranch.has(name) || b.inBranch.has(name)) continue
+          const count = a.flatCounts.get(name) ?? 0
           const got = b.flatCounts.get(name) ?? 0
-          if (got !== count)
+          // A selector may repeat for agreement (hi/ta select noun and verb on
+          // {count}) or become a plain {count} in a plural-less language (ja),
+          // so without a translated selector each English one needs a plain use.
+          // A plural rendering `#` where it needs the number shows it (pl/ru).
+          const enSel = a.selectors.get(name) ?? 0
+          const ok = b.selectors.has(name)
+            ? got + (b.numberSelectors.get(name) ?? 0) >= count &&
+              got <= count + enSel
+            : got >= count + Math.min(enSel, 1) && got <= count + enSel
+          if (!ok)
             add(
               "json-placeholder",
               `${k}: {${name}} appears ${count}x in en, ${got}x in tr`
@@ -609,7 +744,7 @@ export function verifyJson(
         add("json-tag-unbalanced", k)
     }
 
-    if (trStr.includes("HTML-PLACEHOLDER")) add("placeholder-residue", k)
+    if (/HTML-PLACEHOLDER/i.test(trStr)) add("placeholder-residue", k)
   }
   return f
 }

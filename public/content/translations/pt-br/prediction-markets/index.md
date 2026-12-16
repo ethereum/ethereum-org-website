@@ -13,6 +13,7 @@ buttons:
   - content: Explorar aplicativos
     toId: find-a-prediction-market
     isSecondary: false
+description: "O que são mercados de previsão? Saiba como mercados baseados em Ethereum permitem que qualquer pessoa negocie sobre o resultado de eventos do mundo real e por que suas probabilidades podem ser tão precisas."
 ---
 
 Os mercados de previsão permitem que as pessoas comprem e vendam ações no resultado de eventos futuros. O preço de uma ação mostra a probabilidade que o mercado como um todo atribui àquele resultado. Eles chamaram muita atenção durante as eleições dos EUA em 2024.

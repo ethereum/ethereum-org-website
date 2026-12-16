@@ -124,7 +124,7 @@ export function generateRunSummary(
     parts.push("", "Rerun the failed combinations:", "", "```")
     for (const f of shown) {
       parts.push(
-        `gh workflow run "Intl Pipeline" -f target_path="${f.file}" -f target_languages="${f.locale}"${f.quarantined ? " -f mode=full" : ""}`
+        `gh workflow run "Intl Pipeline" -f target_path="${f.file}" -f target_languages="${f.locale}"${mode === "alt_backfill" ? " -f mode=alt_backfill" : f.quarantined ? " -f mode=full" : ""}`
       )
     }
     if (extra > 0) parts.push(`# ...and ${extra} more (see workflow log)`)

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/privacy-fixes-most-people-never-make/index.md",
   "generatedAt": "2026-09-30T19:14:14.042Z",
-  "rootHash": "c59e21f72ce8",
+  "rootHash": "6c49d52ddcee",
   "tree": {
-    "contentHash": "2ec025fd7dab",
-    "anchorHash": "051659272a48",
+    "contentHash": "e3b00b81b14a",
+    "anchorHash": "145459722fb7",
     "children": {
       "frontmatter:title": {
         "contentHash": "91a0f3c44044",
@@ -54,8 +54,8 @@
         "anchorHash": "df6241a99cf9"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "6f7d5da00fe1"
+        "contentHash": "6f7d5da00fe1",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:2": {
         "contentHash": "ad812f326f31",

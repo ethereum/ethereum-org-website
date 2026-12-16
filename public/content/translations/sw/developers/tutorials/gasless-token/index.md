@@ -766,7 +766,7 @@ Seva yetu iko hatarini kwa mashambulizi ya kunyimwa huduma. Shambulio hili limee
 
 Zaidi ya hayo, tunahimiza tabia mbaya ya mtumiaji. Hiki ndicho tunachomwomba mtumiaji asaini:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Picha ya skrini yenye data za mwito zisizoeleweka](./fig-1-opaque-calldata.png)
 
 _Sisi_ tunajua hili ni hamisho halali la ERC-20 kwa ajili ya tokeni, kiasi, na anwani lengwa ambayo mtumiaji anataka kuhamisha. Lakini watumiaji wengi hawajui jinsi ya kufasiri data za mwito, na hawana wazo wanasaini nini. Huo ni muundo mbaya, kwa sababu mbili:
 
@@ -775,11 +775,11 @@ _Sisi_ tunajua hili ni hamisho halali la ERC-20 kwa ajili ya tokeni, kiasi, na a
 
 Suluhisho ni kuwa na vipengele tofauti katika `UserProxy` kwa ajili ya vipengele vinavyotumika sana, kama vile hamisho. Kisha watumiaji wanaweza kusaini kitu wanachokielewa.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Picha ya skrini yenye maelezo ya hamisho](./fig-2-transparent-signature.png)
 
 **Kumbuka:** Ingawa watumiaji wanaweza kutumia mkoba wowote wanaotaka, inapendekezwa sana kwamba programu zinazotumia EIP-712 ziwahimize kutumia mkoba ambao [unaonyesha data yote ya sahihi](https://rabby.io/). Baadhi ya mikoba hukata anwani, jambo ambalo si salama. Mshambuliaji anaweza kuunda anwani yenye herufi zinazofanana mwanzoni na mwishoni, lakini inatofautiana katikati.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Picha ya skrini yenye anwani zilizokatwa](./fig-3-truncated-addresses.png)
 
 ## Hitimisho {#conclusion}
 

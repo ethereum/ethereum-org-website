@@ -1,7 +1,7 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: Learn about the Fusaka protocol upgrade
+description: "Fusaka went live on December 3, 2025. Learn what this Ethereum upgrade changed, including PeerDAS, which scales blobs for cheaper layer 2 transactions."
 lang: en
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -197,7 +197,7 @@ Yes, the Fusaka upgrade requires updates to both [execution clients and consensu
 - **No Action Required for Your ETH**: Following the Ethereum Fusaka upgrade, there is no need to convert or upgrade your ETH. Your account balances will remain the same, and the ETH you currently hold will remain accessible in its existing form after the hard fork.
 - **Beware of Scams!** <Emoji text="⚠️" /> **anyone instructing you to "upgrade" your ETH is trying to scam you.** There is nothing you need to do in relation to this upgrade. Your assets will stay completely unaffected. Remember, staying informed is the best defense against scams.
 
-[More on recognizing and avoiding scams](/security/)
+[More on recognizing and avoiding scams](/security/scams/)
 
 ### What's with the zebras? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
