@@ -39,6 +39,14 @@ Dengan memasukkan teknologi zero-knowledge ke dalam protokol, jaringan [rantai b
 
 **Bukti tanpa pengetahuan juga diterapkan untuk menganonimkan transaksi di rantai blok publik**. Contohnya adalah Tornado Cash, layanan non-kustodial terdesentralisasi yang memungkinkan pengguna melakukan transaksi privat di Ethereum. Tornado Cash menggunakan bukti tanpa pengetahuan untuk mengaburkan detail transaksi dan menjamin privasi finansial. Sayangnya, karena ini adalah alat privasi "opt-in" (opsional), alat ini dikaitkan dengan aktivitas terlarang. Untuk mengatasinya, privasi pada akhirnya harus menjadi standar di rantai blok publik. Pelajari lebih lanjut tentang [privasi di Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desember 2026:** Bukti Tornado Cash bergantung pada BN254, sebuah kurva eliptik yang menurut Yayasan Ethereum [sekarang harus diperlakukan sebagai tidak aman](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Penggunanya disarankan untuk menarik dana mereka dengan tenang dalam beberapa minggu mendatang. Kurva yang sama mendasari banyak sistem zero-knowledge lainnya, termasuk Semaphore dan MACI, yang dijelaskan di bawah ini.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Perlindungan identitas {#identity-protection}
 
 Sistem manajemen identitas saat ini menempatkan informasi pribadi dalam risiko. Bukti tanpa pengetahuan dapat membantu individu memvalidasi identitas sambil melindungi detail sensitif.

@@ -9,6 +9,14 @@ lang: id
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desember 2026:** Zokrates menghasilkan pemverifikasi pada BN254 secara bawaan, dan itulah pemverifikasi yang disebarkan oleh tutorial ini. Yayasan Ethereum menyatakan bahwa BN254 [sekarang harus dianggap tidak aman](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Tutorial ini masih berguna untuk mempelajari polanya. Jalankan di rantai lokal atau testnet, dan jangan mengandalkan pemverifikasi ini untuk melindungi sesuatu yang berharga.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Tidak ada rahasia di rantai blok_. Segala sesuatu yang diposting di rantai blok terbuka untuk dibaca oleh siapa saja. Hal ini diperlukan, karena rantai blok didasarkan pada kemampuan siapa saja untuk memverifikasinya. Namun, permainan sering kali bergantung pada state rahasia. Misalnya, permainan [minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) sama sekali tidak masuk akal jika Anda bisa begitu saja membuka penjelajah rantai blok dan melihat petanya.
 
 Solusi paling sederhana adalah menggunakan [komponen server](/developers/tutorials/server-components/) untuk menyimpan state rahasia. Namun, alasan kita menggunakan rantai blok adalah untuk mencegah kecurangan oleh pengembang permainan. Kita perlu memastikan kejujuran komponen server. Server dapat memberikan hash dari state, dan menggunakan [bukti tanpa pengetahuan](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) untuk membuktikan bahwa state yang digunakan untuk menghitung hasil dari suatu langkah adalah state yang benar.
