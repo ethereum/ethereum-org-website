@@ -1,6 +1,6 @@
 ---
 title: Preparing Ethereum for quantum computers
-description: What quantum computers could mean for Ethereum, how Ethereum is preparing with post-quantum security, when the changes will happen, and whether you need to do anything.
+description: How Ethereum plans to change account signatures, validator votes and blob verification, and why network upgrades and wallet adoption happen in stages.
 lang: en
 image: /images/roadmap/roadmap-future.png
 alt: "Ethereum roadmap"
@@ -9,12 +9,10 @@ template: roadmap
 
 <Alert variant="update">
 <AlertContent>
-<AlertTitle size="lg">Your ETH is safe today. Most holders don't need to do anything yet.</AlertTitle>
+<AlertTitle size="lg">What this means for ETH holders</AlertTitle>
 <AlertDescription>
 
-No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
-
-As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
+No publicly demonstrated quantum computer can forge Ethereum account signatures today. Most holders have no reason to move ETH because of quantum computing. Never share a recovery phrase with anyone offering to upgrade your wallet.
 
 </AlertDescription>
 </AlertContent>
@@ -34,7 +32,7 @@ Ethereum plans to replace the parts at risk with methods based on hash functions
 
 ### Protecting accounts {#protecting-accounts}
 
-A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
+[Frame transactions](/roadmap/hegota/#frame-transactions) would let an account choose how to verify a transaction. This gives wallets a way to introduce new signature schemes. An account owner would still need to adopt one and make sure an old key cannot bypass it. Apps that check signatures independently may need their own updates.
 
 ### Protecting the network {#protecting-the-network}
 
@@ -42,70 +40,27 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
-[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
+[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. Ethereum uses [KZG commitments](/roadmap/danksharding/#what-is-kzg) to check that blob data matches what a block promises. Researchers are investigating how to replace this check while keeping verification practical for nodes. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
 
-## When will the changes happen? {#timeline}
+## How will the transition work? {#timeline}
 
-The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
+Teams first test proposed changes on development networks. Once clients agree on the rules, a network upgrade can enable them on Mainnet. Accounts, validators and applications can adopt the new methods at different times.
 
-As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) sets out these steps:
+For example, registering a new validator key prepares the network for a later change. Validators still use the existing rules to sign votes until consensus clients switch to the new verification rules.
 
-- **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
-- **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
-- **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
-- **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
+[Track proposals and milestones on the post-quantum plan](https://pq.ethereum.org/plan/)
 
-None of these upgrades has a confirmed date yet. Check the roadmap for the latest.
+## What changes for users? {#what-users-need-to-do}
 
-## Do I need to do anything? {#what-users-need-to-do}
+A wallet can support a new signature before you start using it. If you also use a bridge or a shared account, its contracts may check signatures separately. [Find guidance for your situation](https://pq.ethereum.org/for-you/).
 
-**Most holders don't need to do anything today.** Keep using your wallet as usual. When the new methods are ready, wallet providers are expected to explain how to switch.
+## What does a network upgrade guarantee? {#misconceptions}
 
-If you hold a significant amount of ETH, or hold keys for others, check the latest guidance below before changing your setup. Be careful with anything sold as making your account quantum-safe now.
+Adding a signing option does not automatically change the keys that control existing accounts. Decisions about older signing methods also affect people who rarely use their wallets.
 
-**Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam. Ignore anyone asking you to "migrate" or "register" your wallet keys, or to send your ETH somewhere to upgrade it.
+## Open questions {#faq}
 
-<Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research, with guides for holders, developers, stakers and infrastructure teams." ctaLabel="See what it means for you" href="https://pq.ethereum.org/for-you/" />
-
-## Common misconceptions {#misconceptions}
-
-- **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
-- **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
-- **"Ethereum will be fully quantum-resistant in the first half of 2027."** That is the current target for the network upgrades, not a fixed date. Wallets, apps and users will switch after that.
-- **"I need to buy a quantum-safe wallet or token."** There is nothing you need to buy. Be wary of anyone selling one.
-- **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
-
-## Frequently asked questions {#faq}
-
-<ExpandableCard title="What happens to inactive wallets?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what happens to inactive wallets?">
-
-This is still an open question. Some accounts have not been used for years. Their owners may not know they need to switch, or may have lost access. The Ethereum community has not yet agreed how to handle them. If you have an inactive account you still control, you will be able to switch it once the new methods are available.
-
-</ExpandableCard>
-
-<ExpandableCard title="Are some accounts more exposed than others?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked are some accounts more exposed than others?">
-
-Yes, slightly. When an account sends its first transaction, its public key becomes visible onchain. A future quantum computer would need that public key to attack the account. Accounts that have only received funds, and never had a signature published onchain (such as a token permit), show just their address, which gives some extra protection. That protection ends the first time the account sends a transaction. All accounts should still switch to the new methods once they are available.
-
-</ExpandableCard>
-
-<ExpandableCard title="How will I know when to switch?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked how will I know when to switch?">
-
-Your wallet provider is expected to tell you once the new methods are available. You can also [follow progress and the latest guidance on pq.ethereum.org](https://pq.ethereum.org/for-you/). Be wary of unexpected messages that urge you to act quickly.
-
-</ExpandableCard>
-
-<ExpandableCard title="Does EIP-7702 make my account quantum-safe?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked does EIP-7702 make my account quantum-safe?">
-
-Not on its own. An EIP-7702 delegation adds smart contract code to your account, but your original key still controls it. A quantum-safe account needs a new signature type and a way to retire the old key.
-
-</ExpandableCard>
-
-<ExpandableCard title="What about funds in DeFi apps, bridges or layer 2 networks?" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
-
-Switching your account protects what that account controls. Apps, bridges and layer 2 networks have their own security and will update it separately. Follow each project's own announcements for its plans.
-
-</ExpandableCard>
+How should Ethereum handle inactive accounts? What happens to funds in apps that depend on older signatures? [Read the latest answers on accounts, apps and rollups](https://pq.ethereum.org/faq/).
 
 ## Learn more {#further-reading}
 
