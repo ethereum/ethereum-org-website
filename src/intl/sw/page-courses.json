@@ -2639,7 +2639,7 @@
   "everyday-cash-summary": "Pesa ya Ethereum yenyewe, na kuituma bila benki.",
   "everyday-cash-picture-p1": "Mkabidhi rafiki pesa taslimu, na inaenda moja kwa moja kutoka kwako hadi kwake. Lipa kwa uhamisho wa benki, na unaiomba benki yako ikuhamishie.",
   "everyday-cash-try-prompt": "Panga kila njia ya kulipa: je, pesa inaenda mkono kwa mkono, au benki inakuhamishia?",
-  "everyday-cash-try-explain": "Mkono kwa mkono, pesa inaenda moja kwa moja na hakuna ruhusa ya mtu yeyote inayohitajika. Kupitia benki, benki inakuhamishia, na tu ikiwa itaidhinisha.",
+  "everyday-cash-try-explain": "Mkono kwa mkono, pesa inaenda moja kwa moja na hakuna ruhusa ya mtu inayohitajika. Kupitia benki, benki inakuhamishia, na tu ikiwa itaidhinisha.",
   "everyday-cash-reveal-p1": "Ethereum ina pesa yake yenyewe, inayoitwa <strong>Etha</strong>, au <strong>ETH</strong> kwa kifupi. Kuituma inafanya kazi kama kukabidhi pesa taslimu: hakuna benki katikati, ni mstari mpya tu kwenye mnyororo wa vitalu.",
   "everyday-cash-approve-prompt": "Unamtumia rafiki ETH katika nchi nyingine usiku wa manane. Je, benki inapaswa kuidhinisha kabla haijapita?",
   "everyday-cash-approve-opt-bank": "Ndiyo, benki yako, itakapofunguliwa",

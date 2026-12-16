@@ -2667,7 +2667,7 @@
   "everyday-stamp-title": "Prangko dan biaya",
   "everyday-stamp-summary": "Mengapa setiap pembayaran dikenakan biaya kecil, dan mengapa harganya berubah.",
   "everyday-stamp-picture-p1": "Setiap surat membutuhkan prangko untuk membayar pengirimannya, dan surat yang lebih berat membutuhkan lebih banyak prangko. Tanpanya, kantor pos akan terkubur dalam surat sampah.",
-  "everyday-stamp-try-prompt": "Beri prangko pada setiap paket untuk membayar pengirimannya: semakin banyak pekerjaan yang dibutuhkan untuk membawanya, semakin banyak prangko. Beberapa berisi cek dengan jumlah kecil, dan beberapa berisi cek dengan jumlah besar.",
+  "everyday-stamp-try-prompt": "Beri prangko pada setiap paket untuk membayar pengirimannya: semakin banyak pekerjaan yang dibutuhkan untuk membawanya, semakin banyak prangko. Beberapa membawa cek dengan jumlah kecil, dan beberapa cek dengan jumlah besar.",
   "everyday-stamp-try-explain": "Prangko membayar pekerjaan membawa paket. Peti membutuhkan lebih banyak pekerjaan daripada surat, tetapi cek besar tidak lebih berat daripada cek kecil.",
   "everyday-stamp-reveal-p1": "Di Ethereum, prangko adalah <strong>biaya</strong> kecil yang dibayarkan dalam ETH, sering disebut <strong>biaya gas</strong>. Pekerjaan yang lebih besar biayanya lebih mahal, dan biaya tersebut mencegah siapa pun membanjiri Ethereum dengan sampah.",
   "everyday-stamp-reveal-p2": "Tidak seperti prangko asli, biaya gas naik dan turun. Biaya ini naik ketika banyak orang menggunakan Ethereum secara bersamaan, dan turun lagi ketika lebih sepi.",

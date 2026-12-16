@@ -2639,7 +2639,7 @@
   "everyday-cash-summary": "以太坊專屬的貨幣，以及在沒有銀行的情況下發送它。",
   "everyday-cash-picture-p1": "將現金交給朋友，錢會直接從你手中轉交給他們。透過銀行轉帳付款，則是要求銀行替你轉移資金。",
   "everyday-cash-try-prompt": "將每種付款方式分類：資金是直接轉交，還是由銀行替你轉移？",
-  "everyday-cash-try-explain": "親手交接，金錢直接轉交，不需要任何人的許可。透過銀行，銀行會替你轉移資金，而且只有在銀行核准的情況下才會進行。",
+  "everyday-cash-try-explain": "直接轉交時，資金會直接轉移，不需要任何人的許可。透過銀行，銀行會替你轉移資金，而且只有在銀行核准的情況下才會進行。",
   "everyday-cash-reveal-p1": "以太坊有自己的貨幣，稱為<strong>以太幣</strong>，簡稱 <strong>ETH</strong>。發送它就像遞交現金一樣：中間沒有銀行，只是在區塊鏈上新增一行紀錄。",
   "everyday-cash-approve-prompt": "你在半夜發送 ETH 給另一個國家的朋友。在交易完成之前，是否需要銀行授權？",
   "everyday-cash-approve-opt-bank": "是的，你的銀行，一旦它開始營業",

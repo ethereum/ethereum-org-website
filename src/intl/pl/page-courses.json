@@ -2639,7 +2639,7 @@
   "everyday-cash-summary": "Własne pieniądze Ethereum i wysyłanie ich bez banku.",
   "everyday-cash-picture-p1": "Wręcz znajomemu gotówkę, a trafi ona prosto od ciebie do niego. Płacąc przelewem bankowym, prosisz swój bank o przeniesienie jej za ciebie.",
   "everyday-cash-try-prompt": "Posortuj każdy sposób płatności: czy pieniądze przechodzą z rąk do rąk, czy bank przenosi je za ciebie?",
-  "everyday-cash-try-explain": "Z rąk do rąk pieniądze przechodzą bezpośrednio i nie jest potrzebna niczyja zgoda. Przez bank, to bank przenosi je za ciebie, i to tylko wtedy, gdy to zatwierdzi.",
+  "everyday-cash-try-explain": "Z rąk do rąk pieniądze przechodzą bezpośrednio i niczyje pozwolenie nie jest potrzebne. Przez bank, to bank przenosi je za ciebie, i to tylko wtedy, gdy to zatwierdzi.",
   "everyday-cash-reveal-p1": "Ethereum ma własne pieniądze, zwane <strong>ether</strong>, lub w skrócie <strong>ETH</strong>. Ich wysyłanie działa jak wręczanie gotówki: bez banku pośrodku, po prostu nowa linijka na blockchainie.",
   "everyday-cash-approve-prompt": "Wysyłasz ETH do znajomego w innym kraju o północy. Czy bank musi to zatwierdzić, zanim transakcja przejdzie?",
   "everyday-cash-approve-opt-bank": "Tak, twój bank, gdy tylko zostanie otwarty",

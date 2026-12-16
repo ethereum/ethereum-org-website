@@ -2639,7 +2639,7 @@
   "everyday-cash-summary": "Tiền riêng của Ethereum, và việc gửi nó mà không cần ngân hàng.",
   "everyday-cash-picture-p1": "Trao tiền mặt cho một người bạn, và nó đi thẳng từ bạn đến họ. Thanh toán bằng chuyển khoản ngân hàng, và bạn yêu cầu ngân hàng chuyển nó giúp bạn.",
   "everyday-cash-try-prompt": "Phân loại từng cách thanh toán: tiền được trao tay, hay ngân hàng chuyển nó giúp bạn?",
-  "everyday-cash-try-explain": "Trao tay, tiền được chuyển thẳng và không cần sự cho phép của ai. Thông qua ngân hàng, ngân hàng chuyển tiền giúp bạn, và chỉ khi họ chấp thuận.",
+  "everyday-cash-try-explain": "Trao tay, tiền đi thẳng qua và không cần sự cho phép của ai. Thông qua ngân hàng, ngân hàng chuyển tiền giúp bạn, và chỉ khi họ chấp thuận.",
   "everyday-cash-reveal-p1": "Ethereum có tiền riêng của mình, được gọi là <strong>ether</strong>, hay gọi tắt là <strong>ETH</strong>. Việc gửi nó hoạt động giống như trao tay tiền mặt: không có ngân hàng ở giữa, chỉ là một dòng mới trên chuỗi khối.",
   "everyday-cash-approve-prompt": "Bạn gửi ETH cho một người bạn ở quốc gia khác vào lúc nửa đêm. Ngân hàng có phải chấp thuận nó trước khi nó được thông qua không?",
   "everyday-cash-approve-opt-bank": "Có, ngân hàng của bạn, khi họ mở cửa",

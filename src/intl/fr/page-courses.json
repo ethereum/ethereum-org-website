@@ -2639,7 +2639,7 @@
   "everyday-cash-summary": "La propre monnaie d'Ethereum, et comment l'envoyer sans banque.",
   "everyday-cash-picture-p1": "Remettez de l'argent liquide à un ami, et il passe directement de vous à lui. Payez par virement bancaire, et vous demandez à votre banque de le déplacer pour vous.",
   "everyday-cash-try-prompt": "Triez chaque mode de paiement : l'argent passe-t-il de la main à la main, ou une banque le déplace-t-elle pour vous ?",
-  "everyday-cash-try-explain": "De la main à la main, l'argent passe directement et l'autorisation de personne n'est nécessaire. En passant par une banque, la banque le déplace pour vous, et seulement si elle l'approuve.",
+  "everyday-cash-try-explain": "De la main à la main, l'argent passe directement et la permission de personne n'est requise. En passant par une banque, la banque le déplace pour vous, et seulement si elle l'approuve.",
   "everyday-cash-reveal-p1": "Ethereum possède sa propre monnaie, appelée <strong>ether</strong>, ou <strong>ETH</strong> pour faire court. L'envoyer fonctionne comme remettre de l'argent liquide : aucune banque au milieu, juste une nouvelle ligne sur la chaîne de blocs.",
   "everyday-cash-approve-prompt": "Vous envoyez des ETH à un ami dans un autre pays à minuit. Une banque doit-elle l'approuver avant que cela ne passe ?",
   "everyday-cash-approve-opt-bank": "Oui, votre banque, une fois qu'elle ouvre",

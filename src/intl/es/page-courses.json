@@ -2667,7 +2667,7 @@
   "everyday-stamp-title": "Sellos y tarifas",
   "everyday-stamp-summary": "Por qué cada pago conlleva una pequeña tarifa y por qué cambia su precio.",
   "everyday-stamp-picture-p1": "Cada carta necesita un sello para pagar su entrega, y el correo más pesado necesita más sellos. Sin ellos, la oficina de correos estaría enterrada en correo basura.",
-  "everyday-stamp-try-prompt": "Ponle un sello a cada paquete para pagar su envío: cuanto más trabajo cueste llevarlo, más sellos. Algunos llevan un cheque por una cantidad pequeña, y otros un cheque por una enorme.",
+  "everyday-stamp-try-prompt": "Ponle un sello a cada paquete para pagar su envío: cuanto más trabajo cueste llevarlo, más sellos. Algunos llevan un cheque por una cantidad pequeña y otros un cheque por una enorme.",
   "everyday-stamp-try-explain": "Los sellos pagan el trabajo de transportar un paquete. Una caja requiere más trabajo que una carta, pero un cheque enorme no pesa más que uno pequeño.",
   "everyday-stamp-reveal-p1": "En Ethereum, el sello es una pequeña <strong>tarifa</strong> pagada en ETH, a menudo llamada <strong>tarifa de gas</strong>. Los trabajos más grandes cuestan más, y la tarifa evita que alguien inunde Ethereum con basura.",
   "everyday-stamp-reveal-p2": "A diferencia de un sello real, las tarifas de gas suben y bajan. Aumentan cuando muchas personas usan Ethereum a la vez, y vuelven a bajar cuando está más tranquilo.",
