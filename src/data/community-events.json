@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Devcon IX",
+    "logoImage": "/images/events/devcon-ix-logo.png",
+    "bannerImage": "/images/events/devcon-ix-banner.jpg",
+    "startTime": "2027-10-12T00:00:00+00:00",
+    "endTime": "2027-10-14T00:00:00+00:00",
+    "location": "Lisbon, Portugal",
+    "link": "https://devcon.org/lisbon/",
+    "tags": ["Conference", "Ethereum Foundation"],
+    "highlight": false,
+    "discord": null,
+    "telegram": null,
+    "twitter": null,
+    "farcaster": null
+  }
+]

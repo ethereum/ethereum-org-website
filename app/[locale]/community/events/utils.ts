@@ -4,9 +4,8 @@ import type { EventItem, EventType } from "@/lib/types"
 
 import { TagProps } from "@/components/ui/tag"
 
+import { getEventTypes } from "@/lib/utils/events"
 import { localizeLocation } from "@/lib/utils/geography"
-
-import { getEventTypes } from "@/data-layer/fetchers/fetchEvents"
 
 // Map EventType to Tag component status colors
 export const TAG_STATUS_MAPPING: Record<EventType, TagProps["status"]> = {
