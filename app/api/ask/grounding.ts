@@ -277,9 +277,12 @@ export const rankSections = (
   limit = 3,
   focus = ""
 ): Excerpt[] => {
-  const words = [...new Set(keywordQuery(question).split(" "))].filter(Boolean)
-  if (!words.length) return []
   const focused = new Set(keywordQuery(focus).split(" "))
+  // The focus joins the words, so a typo the trigger matched ("quatum") still ranks.
+  const words = [
+    ...new Set([...keywordQuery(question).split(" "), ...focused]),
+  ].filter(Boolean)
+  if (!words.length) return []
   // "migrate" finds "migration"; "pqai27" stays exact.
   const matches = (word: string) => {
     const stem = /^\p{L}{6,}$/u.test(word) ? word.slice(0, -2) : word

@@ -63,6 +63,12 @@
       "avoid": ["you (must|need to|should) (now )?(move|migrate)"]
     },
     {
+      "q": "steps for validators to protect against quatum threat",
+      "cites": ["https://pq.ethereum.org/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["register"]
+    },
+    {
       "q": "Is FOCIL in Hegota?",
       "cites": ["/roadmap/"],
       "referral": null,

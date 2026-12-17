@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import {
+  closeEmDashes,
   collapseRepeatedCitations,
   isAllowedAnswerLink,
   matchReferral,
@@ -208,6 +209,29 @@ test.describe("matchReferral", () => {
     expect(matchReferral("devcon talks on quantum")?.name).toBe("Devcon")
   })
 
+  test("tolerates a one-letter typo in a see-also topic", () => {
+    const pq = "https://pq.ethereum.org/"
+    for (const typo of [
+      "quatum",
+      "quantom",
+      "qauntum",
+      "quanttum",
+      "postquantom",
+    ])
+      expect(
+        matchReferral(`steps for validators against ${typo} threat`)?.url
+      ).toBe(pq)
+    expect(matchReferral("quatum")?.trigger).toBe("quantum")
+  })
+
+  test("needs the exact word for short triggers and handoffs", () => {
+    // "shor" and "pqai" are too short to guess at; a handoff refuses to answer.
+    expect(matchReferral("short answer please")).toBeUndefined()
+    expect(matchReferral("pqa")).toBeUndefined()
+    expect(matchReferral("finding a wallet")).toBeUndefined()
+    expect(matchReferral("devcom")).toBeUndefined()
+  })
+
   test("labels a referral with its short name", () => {
     expect(referralLabel(matchReferral("pqai27")!)).toBe(
       "Ethereum Post-Quantum and AI (PQAI27)"
@@ -220,6 +244,15 @@ test.describe("matchReferral", () => {
     // Handed off, not read.
     expect(siblingSite("devcon talks on quantum")).toBeUndefined()
     expect(siblingSite("what is staking")).toBeUndefined()
+  })
+})
+
+test.describe("closeEmDashes", () => {
+  test("closes up spaced em dashes only", () => {
+    expect(closeEmDashes("upgrade it — that is a scam")).toBe(
+      "upgrade it—that is a scam"
+    )
+    expect(closeEmDashes("2026 – 2027 and a—b")).toBe("2026 – 2027 and a—b")
   })
 })
 
@@ -587,5 +620,23 @@ test.describe("sibling site sections", () => {
     expect(
       rankSections(sections, question, 1, "bunker mode")[0].headings[0]
     ).toBe("pq.example: Today")
+  })
+
+  test("a typo the trigger corrected still ranks", () => {
+    const sections = [
+      {
+        url: "https://pq.example/a",
+        headings: ["pq.example: Gas"],
+        text: "Gas fees are paid in ETH.",
+      },
+      {
+        url: "https://pq.example/b",
+        headings: ["pq.example: Validators"],
+        text: "Validators register quantum keys.",
+      },
+    ]
+    expect(
+      rankSections(sections, "validators quatum keys", 1, "quantum")[0].url
+    ).toBe("https://pq.example/b")
   })
 })

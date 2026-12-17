@@ -71,6 +71,10 @@ export const collapseRepeatedCitations = (text: string) =>
 
 const CITATION_RUN = /[ \t]*(\[\d{1,2}\])+/g
 
+/** Close up the spaced em dashes the model writes, to the site's unspaced style. */
+export const closeEmDashes = (text: string) =>
+  text.replace(/[ \t]+—[ \t]+/g, "—")
+
 /** Move a citation that landed before closing punctuation to after it. */
 export const citationsAfterPunctuation = (text: string) =>
   text.replace(/[ \t]*((?:\[\d{1,2}\])+)([.,;:!?]+)/g, "$2$1")
@@ -183,6 +187,31 @@ export const normaliseQuery = (query: string) =>
 const tier = (referral: Referral) =>
   referral.mode === "see-also" ? 1 : referral.broad ? 0 : 2
 
+/** Whether `a` becomes `b` with one letter added, dropped, changed or swapped with the next. */
+const oneEditApart = (a: string, b: string): boolean => {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b
+  let i = 0
+  while (a[i] === b[i]) i++
+  if (a.length === b.length)
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] &&
+        a[i + 1] === b[i] &&
+        a.slice(i + 2) === b.slice(i + 2))
+    )
+  return a.length > b.length
+    ? a.slice(i + 1) === b.slice(i)
+    : a.slice(i) === b.slice(i + 1)
+}
+
+/**
+ * Typos match see-also triggers only, and only single words of six letters or more:
+ * "quatum" adds pq.ethereum.org's pages, while a handoff refuses to answer, so a near
+ * miss there ("finding" for "funding") would cost the reader the answer.
+ */
+const tolerates = (referral: Referral, trigger: string) =>
+  referral.mode === "see-also" && /^\p{L}{6,}$/u.test(trigger)
+
 /**
  * The sibling site that owns the question, by word-bounded trigger: highest tier, then
  * longest trigger. "The ethereum foundation's quantum plan" is about the plan, but "an
@@ -192,11 +221,17 @@ export const matchReferral = (
   query: string,
   referrals: Referral[] = SEARCH_REFERRALS
 ): (Referral & { trigger: string }) | undefined => {
-  const haystack = ` ${normaliseQuery(query)} `
+  const words = normaliseQuery(query)
+  const haystack = ` ${words} `
+  const split = words.split(" ")
   let best: (Referral & { trigger: string }) | undefined
   for (const referral of referrals) {
     for (const trigger of referral.triggers) {
-      if (!haystack.includes(` ${trigger} `)) continue
+      const found =
+        haystack.includes(` ${trigger} `) ||
+        (tolerates(referral, trigger) &&
+          split.some((word) => oneEditApart(word, trigger)))
+      if (!found) continue
       if (
         !best ||
         tier(referral) > tier(best) ||

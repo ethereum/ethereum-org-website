@@ -12,6 +12,7 @@ import {
   type AskAllowance,
   type AskErrorCode,
   type AskNoMatchCode,
+  closeEmDashes,
   isAllowedAnswerLink,
   scrubQuery,
   siblingSite,
@@ -366,7 +367,7 @@ const AskPanel = ({
               },
             }}
           >
-            {withCitationLinks(answer, sources)}
+            {withCitationLinks(closeEmDashes(answer), sources)}
           </Markdown>
         </div>
       )}
