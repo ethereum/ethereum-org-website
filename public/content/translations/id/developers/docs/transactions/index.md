@@ -137,7 +137,7 @@ Karena bidang data berisi bita heksadesimal yang tidak jelas, bisa sangat sulit 
 
 Spesifikasi ERC-7730 menggunakan deskriptor transaksi (sering kali disusun sebagai file JSON) untuk memperkaya data yang ditemukan dalam ABI dan pesan terstruktur, seperti data panggilan transaksi EVM, pesan EIP-712, dan Operasi Pengguna EIP-4337. Pengembang menggunakan deskriptor ini untuk memetakan variabel transaksi tertentu secara langsung ke dalam templat pemformatan, memastikan data yang mendasarinya tetap dapat dibaca oleh mesin untuk aplikasi.
 
-Di sisi frontend, dompet menggunakan konteks pemformatan ini untuk menerjemahkan kode bita yang tidak jelas menjadi informasi yang jelas dan dapat dibaca manusia. Dengan secara otomatis menyelesaikan nilai seperti alamat token menjadi ticker yang dikenali, atau jumlah menjadi desimal, pengguna disajikan dengan ringkasan bahasa sederhana dari intensi pasti transaksi (misalnya, 'Tukar 1000 USDC dengan setidaknya 0,25 WETH') sebelum mereka menandatangani
+Di frontend, dompet menggunakan konteks pemformatan ini untuk menerjemahkan kode bita yang tidak jelas menjadi informasi yang jelas dan dapat dibaca oleh manusia. Dengan secara otomatis mengonversi nilai seperti alamat token menjadi ticker yang dikenali, atau jumlah menjadi desimal, pengguna akan disajikan dengan ringkasan dalam bahasa sederhana mengenai intensi pasti dari transaksi tersebut (misalnya, 'Tukar 1000 USDC dengan setidaknya 0,25 WETH') sebelum mereka menandatanganinya.
 
 ## Jenis-jenis transaksi {#types-of-transactions}
 
