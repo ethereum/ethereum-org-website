@@ -311,18 +311,20 @@ export async function POST(request: Request) {
 
   const citations = new Citations(excerpts.length)
 
-  const upstream = await fetch(
-    `${process.env.INFERENCE_URL.replace(/\/+$/, "")}/chat/completions`,
-    {
+  const messages = buildMessages(question, excerpts, referral)
+  // One deadline for both attempts, so a slow failure cannot double the wait.
+  const deadline = AbortSignal.timeout(TIMEOUT_MS)
+  const complete = (model: string) =>
+    fetch(`${process.env.INFERENCE_URL.replace(/\/+$/, "")}/chat/completions`, {
       method: "POST",
       headers: {
         authorization: `Bearer ${process.env.INFERENCE_API_KEY}`,
         "content-type": "application/json",
       },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: deadline,
       body: JSON.stringify({
-        model: process.env.INFERENCE_CHAT_MODEL,
-        messages: buildMessages(question, excerpts, referral),
+        model,
+        messages,
         temperature: 0.2,
         max_tokens: MAX_TOKENS,
         stream: true,
@@ -330,11 +332,30 @@ export async function POST(request: Request) {
         // reasoning and returns an empty answer. "none" is the only off value it takes.
         reasoning_effort: "none",
       }),
-    }
-  ).catch((error) => {
-    console.error("[ask] inference request failed:", error)
-    return null
-  })
+    }).catch((error) => {
+      console.error("[ask] inference request to %s failed:", model, error)
+      return null
+    })
+
+  let upstream = await complete(process.env.INFERENCE_CHAT_MODEL)
+  // The proxy's own fallback does not cover this model group, so retry here, once,
+  // before any token has streamed. Not after the deadline: there is no time left.
+  const fallback = process.env.INFERENCE_FALLBACK_MODEL
+  if (
+    fallback &&
+    fallback !== process.env.INFERENCE_CHAT_MODEL &&
+    !deadline.aborted &&
+    (!upstream || upstream.status === 429 || upstream.status >= 500)
+  ) {
+    console.error(
+      "[ask] %s failed with %s, retrying on %s: %s",
+      process.env.INFERENCE_CHAT_MODEL,
+      upstream?.status ?? "(no response)",
+      fallback,
+      upstream ? (await upstream.text().catch(() => "")).slice(0, 500) : ""
+    )
+    upstream = await complete(fallback)
+  }
 
   // Passed through so the client can say how long to wait. A 503 is the provider out of
   // capacity: the reader is told the same, analytics keep it apart.
