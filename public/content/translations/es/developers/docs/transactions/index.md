@@ -137,7 +137,7 @@ Debido a que el campo de datos contiene bytes hexadecimales opacos, puede ser ex
 
 La especificación ERC-7730 utiliza descriptores de transacciones (a menudo estructurados como archivos JSON) para enriquecer los datos que se encuentran en las ABI y los mensajes estructurados, como los datos de llamada de transacciones de la EVM, los mensajes EIP-712 y las operaciones de usuario EIP-4337. Los desarrolladores utilizan estos descriptores para mapear variables de transacciones específicas directamente en plantillas de formato, asegurando que los datos subyacentes sigan siendo legibles por máquina para las aplicaciones.
 
-En el frontend, las billeteras utilizan este contexto de formato para traducir el código de bytes opaco en información clara y legible para los humanos. Al resolver automáticamente valores como direcciones de tokens en símbolos reconocidos, o cantidades en decimales, a los usuarios se les presenta un resumen en lenguaje sencillo de la intención exacta de la transacción (por ejemplo, 'Intercambiar 1000 USDC por al menos 0.25 WETH') antes de que firmen.
+En el frontend, las billeteras usan este contexto de formato para traducir el código de bytes opaco en información clara y legible para humanos. Al resolver automáticamente valores como direcciones de tokens en símbolos reconocidos, o cantidades en decimales, se presenta a los usuarios un resumen en lenguaje sencillo de la intención exacta de la transacción (por ejemplo, 'Intercambio de 1000 USDC por al menos 0.25 WETH') antes de firmar.
 
 ## Tipos de transacciones {#types-of-transactions}
 
