@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/latest/privacy-apps-on-ethereum/index.md",
-  "generatedAt": "2026-06-03T07:00:35.821Z",
-  "rootHash": "ff0a201f2417",
+  "generatedAt": "2026-12-16T15:04:19.269Z",
+  "rootHash": "3e888faaee70",
   "tree": {
-    "contentHash": "e6a9511fea11",
-    "anchorHash": "cc3784f28875",
+    "contentHash": "7de53e70f992",
+    "anchorHash": "c8bbc7766786",
     "children": {
       "frontmatter:title": {
         "contentHash": "25602d1b9f5d",
@@ -179,8 +179,8 @@
         ]
       },
       "the-tooling-caught-up": {
-        "contentHash": "02148747d5de",
-        "anchorHash": "4b9f7d802648",
+        "contentHash": "d810968ef374",
+        "anchorHash": "0cd19038b996",
         "labelHash": "a3f9040ef6d5",
         "children": {
           "_label": {
@@ -190,11 +190,55 @@
           "prose:0": {
             "contentHash": "64d84bf46773",
             "anchorHash": "e3b0c44298fc"
+          },
+          "component:2": {
+            "contentHash": "9ae4b79196d9",
+            "anchorHash": "f7ebdb835629",
+            "children": {
+              "attr:variant": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "4bd9354bb652"
+              },
+              "component:0": {
+                "contentHash": "92fdffb82177",
+                "anchorHash": "9f5d1ca7c613",
+                "children": {
+                  "component:0": {
+                    "contentHash": "c47b05cbbb4e",
+                    "anchorHash": "40ff2a378c14",
+                    "children": {
+                      "prose:1": {
+                        "contentHash": "b761ab7c4f84",
+                        "anchorHash": "e3b0c44298fc"
+                      },
+                      "link:0": {
+                        "contentHash": "a462be875cbd",
+                        "anchorHash": "f620e293a43d"
+                      },
+                      "prose:2": {
+                        "contentHash": "d9f804bb7883",
+                        "anchorHash": "e3b0c44298fc"
+                      }
+                    },
+                    "childrenOrder": [
+                      "prose:1",
+                      "link:0",
+                      "prose:2"
+                    ]
+                  }
+                }
+              }
+            },
+            "childrenOrder": [
+              "attr:variant",
+              "component:0"
+            ]
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:0"
+          "prose:0",
+          "component:2"
         ]
       },
       "the-proof-is-not-enough": {
@@ -370,5 +414,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3d9ccec5aac63a907c96f18f2699f8c05f31816d"
+  "sourceCommitSha": "0471bc6c9413a51df76d2fd7b69167f1c92ff274"
 }

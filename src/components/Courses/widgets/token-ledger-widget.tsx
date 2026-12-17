@@ -26,16 +26,17 @@ const AMOUNT = 3
 const MAX = 10
 const TOTAL = HOLDERS.reduce((sum, h) => sum + h.before, 0)
 
-const initial = () =>
-  Object.fromEntries(HOLDERS.map(({ id, before }) => [id, before])) as Record<
+const balancesAt = (when: "before" | "after") =>
+  Object.fromEntries(HOLDERS.map((h) => [h.id, h[when]])) as Record<
     HolderId,
     number
   >
 
-const TokenLedgerWidget = ({ onAnswer, locked }: WidgetProps) => {
+const TokenLedgerWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const int = numberFormat(useLocale())
-  const [balances, setBalances] = useState(initial)
+  const [own, setBalances] = useState(() => balancesAt("before"))
+  const balances = reveal ? balancesAt("after") : own
 
   const name = (id: HolderId) => t(`page-courses-widget-ledger-name-${id}`)
   const total = HOLDERS.reduce((sum, { id }) => sum + balances[id], 0)

@@ -39,6 +39,14 @@ Al integrar la tecnología de conocimiento cero en el protocolo, las redes de [c
 
 **Las pruebas de conocimiento cero también se están aplicando para anonimizar transacciones en cadenas de bloques públicas**. Un ejemplo es Tornado Cash, un servicio descentralizado y sin custodia que permite a los usuarios realizar transacciones privadas en Ethereum. Tornado Cash utiliza pruebas de conocimiento cero para ofuscar los detalles de la transacción y garantizar la privacidad financiera. Desafortunadamente, debido a que estas son herramientas de privacidad «opcionales», están asociadas con actividades ilícitas. Para superar esto, la privacidad eventualmente tiene que convertirse en la opción predeterminada en las cadenas de bloques públicas. Obtenga más información sobre la [privacidad en Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Diciembre de 2026:** Las pruebas de Tornado Cash se basan en BN254, una curva elíptica que la Fundación Ethereum afirma que [ahora debería tratarse como insegura](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Se aconseja a sus usuarios que retiren sus fondos con calma en las próximas semanas. La misma curva es la base de muchos otros sistemas de conocimiento cero, incluidos Semaphore y MACI, que se describen a continuación.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Protección de identidad {#identity-protection}
 
 Los sistemas actuales de gestión de identidad ponen en riesgo la información personal. Las pruebas de conocimiento cero pueden ayudar a las personas a validar su identidad mientras protegen los detalles confidenciales.

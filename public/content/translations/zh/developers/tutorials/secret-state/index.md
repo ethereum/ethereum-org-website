@@ -16,6 +16,14 @@ lang: zh
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026 年 12 月：** Zokrates 默认在 BN254 上生成验证者，这也是本教程部署的验证者。以太坊基金会表示，BN254 [现在应被视为不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。本教程对于学习该模式仍然有用。请在本地链或测试网上运行它，不要依赖此验证者来保护任何有价值的东西。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _区块链上没有秘密_。发布在区块链上的所有内容都对所有人公开可见。这是必要的，因为区块链的基础是任何人都可以验证它。然而，游戏通常依赖于秘密状态。例如，如果你可以直接去区块链浏览器上查看地图，那么[扫雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)游戏就完全没有意义了。
 
 最简单的解决方案是使用[服务器组件](/developers/tutorials/server-components/)来保存秘密状态。然而，我们使用区块链的原因是为了防止游戏开发者作弊。我们需要确保服务器组件的诚实性。服务器可以提供状态的哈希，并使用[零知识证明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)来证明用于计算移动结果的状态是正确的。

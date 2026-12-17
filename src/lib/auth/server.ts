@@ -181,6 +181,18 @@ export const withinRateLimit = async (
   return allowed
 }
 
+/** One limit for everyone, which changing addresses can't get around; logs
+ * once per window when it's first reached */
+export const withinSiteLimit = async (
+  path: string,
+  rule: { window: number; max: number }
+) => {
+  const { count } = await countBucket(`site|${path}`, rule.window)
+  if (count === rule.max + 1)
+    console.error(`Site-wide limit reached for ${path}`)
+  return count <= rule.max
+}
+
 /** Requests a minute from one address: roomy enough for a classroom behind
  * one school address, tight enough to stop a script */
 const SIGN_IN_PER_MINUTE = 120

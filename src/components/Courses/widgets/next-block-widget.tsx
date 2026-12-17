@@ -36,10 +36,11 @@ const BEST = [...LINE]
   .slice(0, SPACE)
   .map(({ id }) => id)
 
-const NextBlockWidget = ({ onAnswer, locked }: WidgetProps) => {
+const NextBlockWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
-  const [picked, setPicked] = useState<PaymentId[]>([])
+  const [own, setPicked] = useState<PaymentId[]>([])
+  const picked = reveal ? BEST : own
 
   const name = (id: PaymentId) => t(`page-courses-widget-next-block-name-${id}`)
   const full = picked.length === SPACE

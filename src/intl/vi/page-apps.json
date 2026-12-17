@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Đọc tư vấn bảo mật",
   "page-apps-security-read-railgun": "Đọc phản hồi của RAILGUN",
   "page-apps-security-read-privacy-pools": "Đọc phản hồi của nhóm Privacy Pools",
-  "page-apps-security-tornado-cash": "Nếu bạn có tiền gửi trong Tornado Cash, hãy lên kế hoạch rút tiền trong những tuần tới. Không cần phải vội. Không bao giờ chia sẻ ghi chú tiền gửi của bạn. Hãy cẩn thận với các dịch vụ rút tiền hoặc khôi phục giả mạo.",
+  "page-apps-security-tornado-cash": "Nếu bạn có tiền gửi trong Tornado Cash, hãy lên kế hoạch rút tiền trong những tuần tới. Không cần phải vội: mỗi khoản tiền gửi tương ứng với một giao dịch rút tiền. Hãy rút tiền về một Ví mà bạn kiểm soát, và để có quyền riêng tư tốt hơn, hãy sử dụng một Địa chỉ mới cho mỗi lần rút tiền. Không bao giờ chia sẻ ghi chú tiền gửi của bạn. Hãy cẩn thận với các dịch vụ rút tiền hoặc khôi phục giả mạo.",
   "page-apps-security-railgun": "RAILGUN sử dụng BN254, một đường cong mật mã nên được coi là không an toàn. Nếu bạn sử dụng RAILGUN, hãy làm theo bất kỳ hướng dẫn nào mà dự án cung cấp.",
   "page-apps-security-privacy-pools": "Privacy Pools của 0xbow sử dụng BN254, một đường cong mật mã nên được coi là không an toàn. Hãy làm theo hướng dẫn của nhóm Privacy Pools cho phiên bản bạn sử dụng.",
+  "page-apps-security-zk-proofs": "Bằng chứng không kiến thức của ứng dụng này dựa trên BN254, một đường cong mật mã nên được coi là không an toàn. Hãy làm theo bất kỳ hướng dẫn nào mà dự án cung cấp. Cảnh báo này không áp dụng cho số dư Ví thông thường.",
   "page-apps-security-kohaku": "Một số tích hợp Kohaku sử dụng RAILGUN hoặc Privacy Pools, dựa trên BN254. Nếu bạn sử dụng tính năng chuyển riêng tư được hỗ trợ bởi một trong hai dự án, hãy làm theo hướng dẫn của dự án đó. Cảnh báo này không áp dụng cho số dư Ví thông thường.",
   "page-apps-detail-meta-title": "Các ứng dụng Ethereum - {name}"
 }

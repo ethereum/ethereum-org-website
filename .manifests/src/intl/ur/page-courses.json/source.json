@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-courses.json",
-  "generatedAt": "2026-12-02T15:07:55.997Z",
-  "rootHash": "8d1222434604",
+  "generatedAt": "2026-12-16T23:04:12.005Z",
+  "rootHash": "463e60bf2db9",
   "tree": {
-    "contentHash": "9bef117ff82d",
-    "anchorHash": "2e7e14b1f887",
+    "contentHash": "3200312198b6",
+    "anchorHash": "1cfbdc0b3a9b",
     "children": {
       "page-courses-meta-title": {
         "contentHash": "0c409c941f26",
@@ -982,6 +982,14 @@
       },
       "page-courses-incorrect": {
         "contentHash": "fd682cdc1fc5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-courses-show-answer": {
+        "contentHash": "de2a00527599",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-courses-answer-shown": {
+        "contentHash": "9d45d283cd43",
         "anchorHash": "e3b0c44298fc"
       },
       "page-courses-predict-heading": {
@@ -12874,7 +12882,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "everyday-cash-try-explain": {
-        "contentHash": "ea3e4173f68d",
+        "contentHash": "d3588bee1c06",
         "anchorHash": "e3b0c44298fc"
       },
       "everyday-cash-reveal-p1": {
@@ -13004,7 +13012,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "everyday-stamp-try-prompt": {
-        "contentHash": "881d15af1108",
+        "contentHash": "d14cab4af1ec",
         "anchorHash": "e3b0c44298fc"
       },
       "everyday-stamp-try-explain": {
@@ -23049,6 +23057,8 @@
       "page-courses-try-again",
       "page-courses-correct",
       "page-courses-incorrect",
+      "page-courses-show-answer",
+      "page-courses-answer-shown",
       "page-courses-predict-heading",
       "page-courses-predict-reveal",
       "page-courses-select-all",
@@ -27569,5 +27579,5 @@
       "page-courses-exam-topics"
     ]
   },
-  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
+  "sourceCommitSha": "9ff10d49e7e8b07c2070f211629b5f61d615a1a4"
 }

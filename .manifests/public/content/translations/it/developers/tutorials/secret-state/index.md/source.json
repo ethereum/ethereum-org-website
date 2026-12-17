@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/secret-state/index.md",
-  "generatedAt": "2026-11-28T07:11:17.381Z",
-  "rootHash": "ee61a5cc4564",
+  "generatedAt": "2026-12-16T15:03:53.367Z",
+  "rootHash": "7d65b9035b4f",
   "tree": {
-    "contentHash": "db0598eb363f",
-    "anchorHash": "71dc19060a5e",
+    "contentHash": "08be5d01d08a",
+    "anchorHash": "27523ecf15f1",
     "children": {
       "frontmatter:title": {
         "contentHash": "6ff1aa8fc5e0",
@@ -77,6 +77,49 @@
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
         "anchorHash": "80a9ca9872d5"
+      },
+      "component:8": {
+        "contentHash": "8719591ad5c5",
+        "anchorHash": "f7ebdb835629",
+        "children": {
+          "attr:variant": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4bd9354bb652"
+          },
+          "component:0": {
+            "contentHash": "35cd21ef6f60",
+            "anchorHash": "9f5d1ca7c613",
+            "children": {
+              "component:0": {
+                "contentHash": "5a2490a5952a",
+                "anchorHash": "40ff2a378c14",
+                "children": {
+                  "prose:1": {
+                    "contentHash": "6bdec116033d",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:0": {
+                    "contentHash": "9482ae61e925",
+                    "anchorHash": "f620e293a43d"
+                  },
+                  "prose:2": {
+                    "contentHash": "d49e5ffe1bc7",
+                    "anchorHash": "e3b0c44298fc"
+                  }
+                },
+                "childrenOrder": [
+                  "prose:1",
+                  "link:0",
+                  "prose:2"
+                ]
+              }
+            }
+          }
+        },
+        "childrenOrder": [
+          "attr:variant",
+          "component:0"
+        ]
       },
       "prose:11": {
         "contentHash": "4c15e5d50f20",
@@ -3269,6 +3312,7 @@
       "frontmatter:breadcrumb",
       "frontmatter:lang",
       "frontmatter:published",
+      "component:8",
       "prose:11",
       "link:0",
       "prose:12",
@@ -3299,5 +3343,5 @@
       "conclusion"
     ]
   },
-  "sourceCommitSha": "5b47cdd0767fb2af81d1867c4e131dfd280d81bc"
+  "sourceCommitSha": "0471bc6c9413a51df76d2fd7b69167f1c92ff274"
 }

@@ -9,6 +9,14 @@ lang: ko
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026년 12월:** 이 튜토리얼에서 배포하는 Solidity 검증자(Barretenberg가 생성한 `HonkVerifier`)는 이더리움 재단에서 [이제 안전하지 않은 것으로 간주해야 한다](https://blog.ethereum.org/2026/12/06/bn254-security-warning)고 밝힌 타원 곡선인 BN254에 대한 증명을 확인합니다. 이 튜토리얼은 영지식 증명이 앱에 어떻게 적용되는지 학습하는 데는 여전히 유효합니다. 로컬 체인이나 테스트넷에서 실행하고, 실제 가치를 보관하는 데 이 설계를 사용하지 마세요.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 소개 {#introduction}
 
 [롤업](/developers/docs/scaling/zk-rollups/)과 달리, [플라즈마](/developers/docs/scaling/plasma)는 무결성을 위해 이더리움 메인넷을 사용하지만 가용성을 위해서는 사용하지 않습니다. 이 글에서는 이더리움이 무결성(승인되지 않은 변경 없음)은 보장하지만 가용성(중앙화된 구성 요소가 다운되어 전체 시스템이 비활성화될 수 있음)은 보장하지 않는, 플라즈마처럼 작동하는 애플리케이션을 작성합니다.

@@ -55,9 +55,10 @@
   "page-apps-security-read-advisory": "Przeczytaj biuletyn bezpieczeństwa",
   "page-apps-security-read-railgun": "Przeczytaj odpowiedź RAILGUN",
   "page-apps-security-read-privacy-pools": "Przeczytaj odpowiedź zespołu Privacy Pools",
-  "page-apps-security-tornado-cash": "Jeśli masz środki zdeponowane w Tornado Cash, zaplanuj ich wypłatę w nadchodzących tygodniach. Nie ma powodu do pośpiechu. Nigdy nie udostępniaj swojej notatki depozytowej. Uważaj na fałszywe usługi wypłat lub odzyskiwania środków.",
+  "page-apps-security-tornado-cash": "Jeśli masz środki zdeponowane w Tornado Cash, zaplanuj ich wypłatę w nadchodzących tygodniach. Nie ma powodu do pośpiechu: wypłata to jedna transakcja na depozyt. Wypłacaj do portfela, który kontrolujesz, a dla lepszej prywatności używaj nowego adresu do każdej wypłaty. Nigdy nie udostępniaj swojej notatki depozytowej. Uważaj na fałszywe usługi wypłat lub odzyskiwania środków.",
   "page-apps-security-railgun": "RAILGUN używa BN254, krzywej kryptograficznej, którą należy traktować jako niebezpieczną. Jeśli używasz RAILGUN, postępuj zgodnie ze wskazówkami dostarczonymi przez projekt.",
   "page-apps-security-privacy-pools": "Privacy Pools od 0xbow używa BN254, krzywej kryptograficznej, którą należy traktować jako niebezpieczną. Postępuj zgodnie ze wskazówkami zespołu Privacy Pools dla używanej przez Ciebie wersji.",
+  "page-apps-security-zk-proofs": "Dowody z wiedzą zerową tej aplikacji opierają się na BN254, krzywej kryptograficznej, którą należy traktować jako niebezpieczną. Postępuj zgodnie ze wskazówkami dostarczonymi przez projekt. To ostrzeżenie nie dotyczy zwykłych sald portfeli.",
   "page-apps-security-kohaku": "Niektóre integracje Kohaku używają RAILGUN lub Privacy Pools, które opierają się na BN254. Jeśli używasz funkcji prywatnego transferu obsługiwanej przez którykolwiek z tych projektów, postępuj zgodnie z jego wskazówkami. To ostrzeżenie nie dotyczy zwykłych sald portfeli.",
   "page-apps-detail-meta-title": "Aplikacje Ethereum - {name}"
 }

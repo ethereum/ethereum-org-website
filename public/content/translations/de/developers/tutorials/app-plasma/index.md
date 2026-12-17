@@ -9,6 +9,14 @@ lang: de
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dezember 2026:** Der Solidity-Verifizierer, den dieses Tutorial bereitstellt (`HonkVerifier`, generiert von Barretenberg), prüft Beweise über BN254, eine elliptische Kurve, die laut der Ethereum Foundation [nun als unsicher behandelt werden sollte](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Das Tutorial funktioniert weiterhin, um zu lernen, wie Zero-Knowledge-Beweise in eine App integriert werden. Führen Sie es auf einer lokalen Chain oder einem Testnetz aus und verwenden Sie dieses Design nicht, um echte Werte zu halten.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Einführung {#introduction}
 
 Im Gegensatz zu [Rollups](/developers/docs/scaling/zk-rollups/) nutzen [Plasmas](/developers/docs/scaling/plasma) das Ethereum Mainnet für die Integrität, aber nicht für die Verfügbarkeit. In diesem Artikel schreiben wir eine Anwendung, die sich wie ein Plasma verhält, wobei Ethereum die Integrität (keine unautorisierten Änderungen), aber nicht die Verfügbarkeit garantiert (eine zentralisierte Komponente kann ausfallen und das gesamte System lahmlegen).

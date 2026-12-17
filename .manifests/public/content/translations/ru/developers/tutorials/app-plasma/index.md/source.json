@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/app-plasma/index.md",
-  "generatedAt": "2026-11-28T07:40:01.158Z",
-  "rootHash": "e70e19d76a81",
+  "generatedAt": "2026-12-16T15:05:49.808Z",
+  "rootHash": "34e3f40e8f9c",
   "tree": {
-    "contentHash": "b6a3ce5c12e4",
-    "anchorHash": "6b2465f98a81",
+    "contentHash": "8c82cf6ba37c",
+    "anchorHash": "381b6c89d0f8",
     "children": {
       "frontmatter:title": {
         "contentHash": "f66e67420f5c",
@@ -62,6 +62,59 @@
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
         "anchorHash": "0ba56a25feb4"
+      },
+      "component:8": {
+        "contentHash": "897b75327f39",
+        "anchorHash": "fec7ad6a248c",
+        "children": {
+          "attr:variant": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4bd9354bb652"
+          },
+          "component:0": {
+            "contentHash": "1f084d4e68d3",
+            "anchorHash": "2ef43f74a8ef",
+            "children": {
+              "component:0": {
+                "contentHash": "7b550e1c47b8",
+                "anchorHash": "66bef5ac2c66",
+                "children": {
+                  "prose:2": {
+                    "contentHash": "a666ff21c57b",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "inline-code:0": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "2978e9f90fae"
+                  },
+                  "prose:3": {
+                    "contentHash": "316c23b4d2d5",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:1": {
+                    "contentHash": "9482ae61e925",
+                    "anchorHash": "f620e293a43d"
+                  },
+                  "prose:4": {
+                    "contentHash": "70ead637060a",
+                    "anchorHash": "e3b0c44298fc"
+                  }
+                },
+                "childrenOrder": [
+                  "prose:2",
+                  "inline-code:0",
+                  "prose:3",
+                  "link:1",
+                  "prose:4"
+                ]
+              }
+            }
+          }
+        },
+        "childrenOrder": [
+          "attr:variant",
+          "component:0"
+        ]
       },
       "introduction": {
         "contentHash": "e7c7279747cc",
@@ -2173,6 +2226,7 @@
       "frontmatter:breadcrumb",
       "frontmatter:lang",
       "frontmatter:published",
+      "component:8",
       "introduction",
       "design",
       "implementation",
@@ -2181,5 +2235,5 @@
       "acknowledgements"
     ]
   },
-  "sourceCommitSha": "5b47cdd0767fb2af81d1867c4e131dfd280d81bc"
+  "sourceCommitSha": "0471bc6c9413a51df76d2fd7b69167f1c92ff274"
 }
