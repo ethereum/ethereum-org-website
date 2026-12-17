@@ -137,7 +137,7 @@ Bởi vì trường dữ liệu chứa các byte thập lục phân không rõ r
 
 Đặc tả ERC-7730 sử dụng các bộ mô tả giao dịch (thường được cấu trúc dưới dạng tệp JSON) để làm phong phú thêm dữ liệu được tìm thấy trong ABI và các tin nhắn có cấu trúc, như dữ liệu lệnh gọi giao dịch EVM, tin nhắn EIP-712 và Hoạt động người dùng EIP-4337. Các nhà phát triển sử dụng các bộ mô tả này để ánh xạ các biến giao dịch cụ thể trực tiếp vào các mẫu định dạng, đảm bảo dữ liệu cơ bản vẫn có thể đọc được bằng máy đối với các ứng dụng.
 
-Trên giao diện người dùng, các ví sử dụng ngữ cảnh định dạng này để dịch mã byte không rõ ràng thành thông tin rõ ràng, con người có thể đọc được. Bằng cách tự động phân giải các giá trị như địa chỉ token thành các mã giao dịch được công nhận, hoặc số lượng thành số thập phân, người dùng được trình bày một bản tóm tắt bằng ngôn ngữ thông thường về ý định chính xác của giao dịch (ví dụ: 'Hoán đổi 1000 USDC lấy ít nhất 0.25 Ether được bọc (WETH)') trước khi họ ký
+Trên giao diện người dùng (frontend), các Ví sử dụng ngữ cảnh định dạng này để dịch mã byte khó hiểu thành thông tin rõ ràng, dễ đọc đối với con người. Bằng cách tự động phân giải các giá trị như địa chỉ token thành các mã giao dịch (ticker) quen thuộc, hoặc số lượng thành số thập phân, người dùng sẽ được cung cấp một bản tóm tắt bằng ngôn ngữ thông thường về ý định chính xác của giao dịch (ví dụ: 'Hoán đổi 1000 USDC lấy ít nhất 0.25 WETH') trước khi họ ký.
 
 ## Các loại giao dịch {#types-of-transactions}
 

@@ -137,7 +137,7 @@ Da das Datenfeld undurchsichtige hexadezimale Bytes enthält, kann es extrem sch
 
 Die ERC-7730-Spezifikation verwendet Transaktionsdeskriptoren (oft als JSON-Dateien strukturiert), um die in ABIs und strukturierten Nachrichten gefundenen Daten anzureichern, wie z. B. EVM-Transaktions-Aufrufdaten, EIP-712-Nachrichten und EIP-4337 User Operations. Entwickler verwenden diese Deskriptoren, um spezifische Transaktionsvariablen direkt in Formatierungsvorlagen abzubilden, wodurch sichergestellt wird, dass die zugrunde liegenden Daten für Anwendungen maschinenlesbar bleiben.
 
-Im Frontend verwenden Wallets diesen Formatierungskontext, um undurchsichtigen Bytecode in klare, für Menschen lesbare Informationen zu übersetzen. Durch die automatische Auflösung von Werten wie Token-Adressen in erkannte Ticker oder Beträgen in Dezimalzahlen wird den Benutzern vor dem Signieren eine in einfacher Sprache verfasste Zusammenfassung des genauen Intents der Transaktion präsentiert (z. B. 'Tausch von 1000 USDC gegen mindestens 0.25 WETH').
+Im Frontend nutzen Wallets diesen Formatierungskontext, um undurchsichtigen Bytecode in klare, für Menschen lesbare Informationen zu übersetzen. Indem Werte wie Token-Adressen automatisch in erkannte Ticker oder Beträge in Dezimalzahlen aufgelöst werden, erhalten Benutzer vor dem Signieren eine klar verständliche Zusammenfassung des genauen Intents der Transaktion (z. B. 'Tausch von 1000 USDC gegen mindestens 0,25 WETH').
 
 ## Arten von Transaktionen {#types-of-transactions}
 
