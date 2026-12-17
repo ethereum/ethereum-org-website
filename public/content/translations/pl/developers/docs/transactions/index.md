@@ -137,7 +137,7 @@ Ponieważ pole danych zawiera nieprzejrzyste bajty szesnastkowe, weryfikacja teg
 
 Specyfikacja ERC-7730 wykorzystuje deskryptory transakcji (często ustrukturyzowane jako pliki JSON) do wzbogacania danych znajdujących się w ABI i ustrukturyzowanych wiadomościach, takich jak dane wywołania transakcji EVM, wiadomości EIP-712 oraz operacje użytkownika (User Operations) EIP-4337. Programiści używają tych deskryptorów do mapowania określonych zmiennych transakcji bezpośrednio na szablony formatowania, zapewniając, że podstawowe dane pozostają czytelne maszynowo dla aplikacji.
 
-Na frontendzie portfele używają tego kontekstu formatowania, aby przetłumaczyć nieprzejrzysty kod bajtowy na jasne, czytelne dla człowieka informacje. Dzięki automatycznemu przekształcaniu wartości, takich jak adresy tokenów, na rozpoznawalne symbole, a kwot na wartości dziesiętne, użytkownicy otrzymują napisane prostym językiem podsumowanie dokładnej intencji transakcji (np. „Wymiana 1000 USDC na co najmniej 0,25 WETH”) przed jej podpisaniem.
+Na frontendzie portfele używają tego kontekstu formatowania do tłumaczenia nieprzejrzystego kodu bajtowego na jasne, czytelne dla człowieka informacje. Dzięki automatycznemu rozwiązywaniu wartości, takich jak adresy tokenów na rozpoznawalne symbole (tickery) lub kwoty na ułamki dziesiętne, użytkownikom przedstawiane jest podsumowanie dokładnej intencji transakcji w prostym języku (np. „Wymiana 1000 USDC na co najmniej 0,25 WETH”) przed jej podpisaniem.
 
 ## Typy transakcji {#types-of-transactions}
 

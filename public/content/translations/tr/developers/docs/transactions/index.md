@@ -137,7 +137,7 @@ Veri alanı opak onaltılık baytlar içerdiğinden, bir işlemin gerçekte hang
 
 ERC-7730 spesifikasyonu, ABI'lerde ve EVM işlemi çağrı verisi, EIP-712 mesajları ve EIP-4337 Kullanıcı Operasyonları gibi yapılandırılmış mesajlarda bulunan verileri zenginleştirmek için işlem tanımlayıcılarını (genellikle JSON dosyaları olarak yapılandırılır) kullanır. Geliştiriciler, belirli işlem değişkenlerini doğrudan biçimlendirme şablonlarıyla eşlemek için bu tanımlayıcıları kullanır ve temel verilerin uygulamalar için makine tarafından okunabilir kalmasını sağlar.
 
-Ön uçta cüzdanlar, anlaşılmaz baytkodu açık, insan tarafından okunabilir bilgilere çevirmek için bu biçimlendirme bağlamını kullanır. Token adresleri gibi değerleri tanınan sembollere veya miktarları ondalık sayılara otomatik olarak çözümleyerek, kullanıcılara imzalamadan önce işlemin kesin niyetinin sade dilde bir özeti sunulur (ör. '1000 USDC'yi en az 0.25 WETH karşılığında takas et').
+Ön uçta cüzdanlar, opak baytkodu açık, insan tarafından okunabilir bilgilere çevirmek için bu biçimlendirme bağlamını kullanır. Token adresleri gibi değerleri tanınan sembollere veya miktarları ondalık sayılara otomatik olarak çözümleyerek, kullanıcılara imzalamadan önce işlemin kesin niyetinin sade bir dille özeti sunulur (örneğin, 'En az 0.25 WETH karşılığında 1000 USDC takas et').
 
 ## İşlem türleri {#types-of-transactions}
 
