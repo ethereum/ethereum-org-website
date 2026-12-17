@@ -39,6 +39,14 @@ Durch die Integration von Zero-Knowledge-Technologie in das Protokoll ermöglich
 
 **Zero-Knowledge-Beweise werden auch zur Anonymisierung von Transaktionen auf öffentlichen Blockchains eingesetzt**. Ein Beispiel ist Tornado Cash, ein dezentraler, nicht-verwahrender Dienst, der es Benutzern ermöglicht, private Transaktionen auf Ethereum durchzuführen. Tornado Cash verwendet Zero-Knowledge-Beweise, um Transaktionsdetails zu verschleiern und finanzielle Privatsphäre zu garantieren. Da es sich hierbei um „Opt-in“-Datenschutztools handelt, werden sie leider oft mit illegalen Aktivitäten in Verbindung gebracht. Um dies zu überwinden, muss Privatsphäre letztendlich zum Standard auf öffentlichen Blockchains werden. Erfahren Sie mehr über [Privatsphäre auf Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dezember 2026:** Die Beweise von Tornado Cash basieren auf BN254, einer elliptischen Kurve, die laut der Ethereum Foundation [nun als unsicher betrachtet werden sollte](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Nutzern wird geraten, ihre Gelder in den kommenden Wochen in Ruhe abzuheben. Dieselbe Kurve liegt vielen anderen Zero-Knowledge-Systemen zugrunde, einschließlich Semaphore und MACI, die unten beschrieben werden.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Identitätsschutz {#identity-protection}
 
 Aktuelle Identitätsmanagementsysteme gefährden persönliche Informationen. Zero-Knowledge-Beweise können Einzelpersonen dabei helfen, ihre Identität zu validieren und gleichzeitig sensible Details zu schützen.

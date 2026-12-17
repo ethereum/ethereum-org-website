@@ -9,6 +9,14 @@ lang: tr
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aralık 2026:** Bu eğitimin dağıttığı Solidity doğrulayıcısı (Barretenberg tarafından oluşturulan `HonkVerifier`), Ethereum Vakfı'nın [artık güvensiz olarak kabul edilmesi gerektiğini](https://blog.ethereum.org/2026/12/06/bn254-security-warning) belirttiği bir eliptik eğri olan BN254 üzerindeki ispatları kontrol eder. Eğitim, sıfır bilgi ispatlarının bir uygulamaya nasıl entegre edildiğini öğrenmek için hâlâ işe yaramaktadır. Bunu yerel bir zincirde veya bir test ağında çalıştırın ve bu tasarımı gerçek değer tutmak için kullanmayın.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Giriş {#introduction}
 
 [Toplamaların (rollups)](/developers/docs/scaling/zk-rollups/) aksine, [Plasma'lar](/developers/docs/scaling/plasma) kullanılabilirlik için değil, bütünlük için Ethereum Ana Ağı'nı kullanır. Bu makalede, Ethereum'un bütünlüğü garanti ettiği (yetkisiz değişiklikler yapılamaz) ancak kullanılabilirliği garanti etmediği (merkezi bir bileşen çökebilir ve tüm sistemi devre dışı bırakabilir) bir Plasma gibi davranan bir uygulama yazıyoruz.

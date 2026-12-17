@@ -39,6 +39,14 @@ Kwa kuingiza teknolojia ya sifuri-maarifa kwenye itifaki, mitandao ya [mnyororo 
 
 **Uthibitisho wa maarifa-sifuri pia unatumika kufanya miamala isitambulike kwenye minyororo ya vitalu ya umma**. Mfano ni Tornado Cash, huduma iliyogatuliwa, isiyo ya udhamini ambayo inaruhusu watumiaji kufanya miamala ya faragha kwenye Ethereum. Tornado Cash hutumia uthibitisho wa maarifa-sifuri kuficha maelezo ya muamala na kuhakikisha faragha ya kifedha. Kwa bahati mbaya, kwa sababu hizi ni zana za faragha za "kujitolea" zinahusishwa na shughuli haramu. Ili kuondokana na hili, faragha inapaswa hatimaye kuwa chaguo-msingi kwenye minyororo ya vitalu ya umma. Jifunze zaidi kuhusu [faragha kwenye Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desemba 2026:** Uthibitisho wa Tornado Cash unategemea BN254, tao la duaradufu ambalo Taasisi ya Ethereum inasema [sasa linapaswa kuchukuliwa kuwa si salama](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Watumiaji wake wanashauriwa kutoa fedha zao kwa utulivu katika wiki zijazo. Tao hilo hilo ndilo msingi wa mifumo mingine mingi ya sifuri-maarifa, ikiwa ni pamoja na Semaphore na MACI, iliyoelezwa hapa chini.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Ulinzi wa utambulisho {#identity-protection}
 
 Mifumo ya sasa ya usimamizi wa utambulisho inaweka taarifa za kibinafsi hatarini. Uthibitisho wa maarifa-sifuri unaweza kusaidia watu binafsi kuhalalisha utambulisho huku wakilinda maelezo nyeti.

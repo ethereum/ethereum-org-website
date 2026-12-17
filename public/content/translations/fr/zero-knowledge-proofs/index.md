@@ -39,6 +39,14 @@ En intégrant la technologie à divulgation nulle de connaissance dans le protoc
 
 **Les preuves à divulgation nulle de connaissance sont également appliquées à l'anonymisation des transactions sur les chaînes de blocs publiques**. Un exemple est Tornado Cash, un service décentralisé et non dépositaire qui permet aux utilisateurs d'effectuer des transactions privées sur Ethereum. Tornado Cash utilise des preuves à divulgation nulle de connaissance pour masquer les détails des transactions et garantir la confidentialité financière. Malheureusement, comme il s'agit d'outils de confidentialité « sur adhésion » (opt-in), ils sont associés à des activités illicites. Pour surmonter cela, la confidentialité doit finalement devenir la norme par défaut sur les chaînes de blocs publiques. En savoir plus sur la [confidentialité sur Ethereum](/privacy/).
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Décembre 2026 :** Les preuves de Tornado Cash reposent sur BN254, une courbe elliptique qui, selon la Fondation Ethereum, [devrait désormais être considérée comme non sécurisée](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Il est conseillé à ses utilisateurs de retirer leurs fonds calmement dans les semaines à venir. La même courbe sous-tend de nombreux autres systèmes à divulgation nulle de connaissance, y compris Semaphore et MACI, décrits ci-dessous.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Protection de l'identité {#identity-protection}
 
 Les systèmes actuels de gestion des identités mettent les informations personnelles en danger. Les preuves à divulgation nulle de connaissance peuvent aider les individus à valider leur identité tout en protégeant les détails sensibles.

@@ -75,10 +75,12 @@ const AddressCheckWidget = ({
   onAnswer,
   locked,
   wrong,
+  reveal,
   site = false,
 }: WidgetProps & { site?: boolean }) => {
   const t = useTranslations("page-courses")
-  const [picked, setPicked] = useState<OptionId | "">("")
+  const [own, setPicked] = useState<OptionId | "">("")
+  const picked: OptionId | "" = reveal ? "exact" : own
   const prefix = site
     ? "page-courses-widget-site"
     : "page-courses-widget-address"

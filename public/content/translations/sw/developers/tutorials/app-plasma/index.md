@@ -9,6 +9,14 @@ lang: sw
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desemba 2026:** Mhakiki wa Solidity ambao somo hili linasambaza (`HonkVerifier`, uliozalishwa na Barretenberg) hukagua uthibitisho kwenye BN254, tao la duaradufu ambalo Taasisi ya Ethereum inasema [sasa linapaswa kuchukuliwa kuwa si salama](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Somo hili bado linafanya kazi kwa kujifunza jinsi uthibitisho wa maarifa-sifuri unavyofaa kwenye programu. Iendeshe kwenye mnyororo wa ndani au mtandao wa majaribio, na usitumie muundo huu kushikilia thamani halisi.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Utangulizi {#introduction}
 
 Tofauti na [mikusanyiko](/developers/docs/scaling/zk-rollups/), [Plasma](/developers/docs/scaling/plasma) hutumia Mtandao Mkuu wa Ethereum kwa uadilifu, lakini si kwa upatikanaji. Katika makala haya, tunaandika programu inayofanya kazi kama Plasma, huku Ethereum ikihakikisha uadilifu (hakuna mabadiliko yasiyoidhinishwa) lakini si upatikanaji (kijenzi kilichowekwa kati kinaweza kuharibika na kulemaza mfumo mzima).

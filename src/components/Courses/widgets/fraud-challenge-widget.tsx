@@ -70,13 +70,19 @@ const WINDOW = 7
  * Three optimistic-rollup batches with their claimed results; challenge the
  * one that doesn't add up. Single pick, graded.
  */
-const FraudChallengeWidget = ({ onAnswer, locked, wrong }: WidgetProps) => {
+const FraudChallengeWidget = ({
+  onAnswer,
+  locked,
+  wrong,
+  reveal,
+}: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const uid = useId()
   const labelId = `${uid}-label`
   // A passed step comes back locked: show its answer
-  const [picked, setPicked] = useState(locked ? ANSWER : "")
+  const [own, setPicked] = useState(locked ? ANSWER : "")
+  const picked = reveal ? ANSWER : own
 
   const num = numberFormat(locale, { maximumFractionDigits: 1 })
   const int = numberFormat(locale)

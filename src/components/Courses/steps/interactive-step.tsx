@@ -366,6 +366,7 @@ interface InteractiveStepProps {
   onAnswer: (answer: WidgetAnswer | null) => void
   locked: boolean
   wrong: boolean
+  reveal: boolean
 }
 
 const InteractiveStep = ({
@@ -375,6 +376,7 @@ const InteractiveStep = ({
   onAnswer,
   locked,
   wrong,
+  reveal,
 }: InteractiveStepProps) => {
   const t = useTranslations("page-courses")
   const Widget = LOADABLE[step.widget].Component
@@ -387,6 +389,7 @@ const InteractiveStep = ({
         onAnswer={onAnswer}
         locked={locked}
         wrong={wrong}
+        reveal={reveal}
       />
     </div>
   )

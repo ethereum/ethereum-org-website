@@ -13,6 +13,14 @@ lang: zh-tw
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026 年 12 月：** 本教學部署的 Solidity 驗證者（`HonkVerifier`，由 Barretenberg 產生）會檢查 BN254 上的證明，這是一條以太坊基金會表示[現在應被視為不安全](https://blog.ethereum.org/2026/12/06/bn254-security-warning)的橢圓曲線。本教學仍然適用於學習零知識證明如何融入應用程式。請在本地鏈或測試網上執行它，並且不要使用此設計來持有真實價值。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 簡介 {#introduction}
 
 與[匯總 (rollups)](/developers/docs/scaling/zk-rollups/)相反，[電漿 (plasmas)](/developers/docs/scaling/plasma)使用以太坊主網來確保完整性，但不保證可用性。在本文中，我們將撰寫一個行為類似電漿的應用程式，由以太坊保證完整性（沒有未經授權的更改），但不保證可用性（中心化元件可能會停機並使整個系統癱瘓）。

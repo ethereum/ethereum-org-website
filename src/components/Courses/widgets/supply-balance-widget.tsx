@@ -29,12 +29,13 @@ const STOPS = [
 const TARGET = 3
 const MAX = Math.max(ISSUED, ...STOPS.map(({ burned }) => burned))
 
-const SupplyBalanceWidget = ({ onAnswer, locked }: WidgetProps) => {
+const SupplyBalanceWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const sliderId = useId()
   // A passed step comes back locked: show its answer
-  const [stop, setStop] = useState(locked ? TARGET : 0)
+  const [own, setStop] = useState(locked ? TARGET : 0)
+  const stop = reveal ? TARGET : own
 
   const int = numberFormat(locale)
   const { burned } = STOPS[stop]

@@ -9,6 +9,14 @@ lang: ko
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026년 12월:** Zokrates는 기본적으로 BN254를 기반으로 검증자를 생성하며, 이 튜토리얼에서 배포하는 검증자도 바로 이것입니다. 이더리움 재단은 BN254를 [이제 안전하지 않은 것으로 간주해야 한다](https://blog.ethereum.org/2026/12/06/bn254-security-warning)고 말합니다. 이 튜토리얼은 패턴을 학습하는 데 여전히 유용합니다. 로컬 체인이나 테스트넷에서 실행하고, 가치 있는 것을 보호하기 위해 이 검증자에 의존하지 마세요.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _블록체인에는 비밀이 없습니다_. 블록체인에 게시된 모든 내용은 누구나 읽을 수 있도록 공개되어 있습니다. 블록체인은 누구나 검증할 수 있다는 점을 기반으로 하기 때문에 이는 필수적입니다. 하지만 게임은 종종 비밀 상태에 의존합니다. 예를 들어, 블록체인 탐색기에 들어가서 지도를 볼 수 있다면 [지뢰찾기](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) 게임은 전혀 의미가 없습니다.
 
 가장 간단한 해결책은 [서버 컴포넌트](/developers/tutorials/server-components/)를 사용하여 비밀 상태를 보관하는 것입니다. 하지만 우리가 블록체인을 사용하는 이유는 게임 개발자의 부정행위를 방지하기 위해서입니다. 우리는 서버 컴포넌트의 정직성을 보장해야 합니다. 서버는 상태의 해시를 제공하고, [영지식 증명](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)을 사용하여 이동 결과를 계산하는 데 사용된 상태가 올바른 상태임을 증명할 수 있습니다.
