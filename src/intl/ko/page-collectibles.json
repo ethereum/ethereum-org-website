@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "대화를 나누는 두 명의 기여자",
   "page-collectibles-contributor-progress-label": "청구됨",
   "page-collectibles-current-year-title": "올해",
+  "page-collectibles-design-badge-alt": "디자인 및 사용자 테스트 배지",
+  "page-collectibles-developer-badge-alt": "개발자 배지",
   "page-collectibles-get-started": "시작하기",
   "page-collectibles-hero-description": "ethereum.org에서 작업했다는 것을 온체인에서 증명하세요.",
   "page-collectibles-hero-header": "Ethereum.org 수집품",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "10,000단어 배지",
   "page-collectibles-translations-250": "250단어 배지",
   "page-collectibles-translations-50000": "50,000단어 배지",
+  "page-collectibles-translations-badge-alt": "번역 배지",
   "page-collectibles-translations-badge-desc": "모든 언어 대상입니다.",
   "page-collectibles-translations-desc": "이 배지는 ethereum.org 번역 프로그램에 대한 과거의 기여를 인정하는 것입니다. 해당 프로그램은 현재 축소 중이며 더 이상 새로운 번역가를 온보딩하지 않습니다.",
-  "page-collectibles-translations-title": "번역"
+  "page-collectibles-translations-title": "번역",
+  "page-collectibles-writing-badge-alt": "작성자 배지"
 }

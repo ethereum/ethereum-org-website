@@ -9,6 +9,14 @@ lang: en
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**December 2026:** Zokrates generates verifiers over BN254 by default, and that is the verifier this tutorial deploys. The Ethereum Foundation says BN254 [should now be treated as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). The tutorial is still useful for learning the pattern. Run it on a local chain or a testnet, and don't rely on this verifier to protect anything of value.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _There are no secrets on the blockchain_. Everything that is posted on the blockchain is open to everybody to read. This is necessary, because the blockchain is based on anybody being able to verify it. However, games often rely on secret state. For example, the game of [minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) makes absolutely no sense if you can just go on a blockchain explorer and see the map.
 
 The simplest solution is to use a [server component](/developers/tutorials/server-components/) to hold the secret state. However, the reason we use blockchain is to prevent cheating by the game developer. We need to ensure the server component's honesty. The server can provide a hash of the state, and use [zero-knowledge proofs](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) to prove that the state used to calculate the result of a move is the correct one.

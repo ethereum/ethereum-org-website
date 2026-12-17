@@ -1,6 +1,6 @@
 "use client"
 
-import { siweClient } from "better-auth/client/plugins"
+import { anonymousClient, siweClient } from "better-auth/client/plugins"
 import { createAuthClient } from "better-auth/react"
 import { passkeyClient } from "@better-auth/passkey/client"
 
@@ -18,5 +18,5 @@ export const authClient = createAuthClient({
         init
       ),
   },
-  plugins: [siweClient(), passkeyClient()],
+  plugins: [siweClient(), passkeyClient(), anonymousClient()],
 })

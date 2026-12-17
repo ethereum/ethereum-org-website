@@ -1,7 +1,7 @@
 ---
-title: 佩克特拉 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: 了解更多關於佩克特拉版本中的 7702
+title: "佩克特拉 EIP-7702"
+metaTitle: "佩克特拉 EIP-7702 指南"
+description: "了解更多關於佩克特拉版本中的 EIP-7702"
 lang: zh-tw
 ---
 
@@ -117,7 +117,7 @@ EIP-7702 定義了一種將程式碼新增至外部擁有帳戶 (EOA) 的機制�
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/佩克特拉-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [稽核](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## 硬體錢包指南 {#hardware-wallet-guidelines}
 
-硬體錢包不應暴露任意委託。硬體錢包領域的共識是使用受信任的委託合約清單。我們建議允許上述列出的已知實作，並逐案考慮其他實作。由於將您的 EOA 委託給合約會賦予對所有資產的控制權，因此硬體錢包在實作 7702 的方式上應保持謹慎。
+硬體錢包不應暴露任意委託。硬體錢包領域的共識是使用受信任的委託合約清單。我們建議允許上述列出的已知實作，並逐案考慮其他實作。由於將您的 EOA 委託給合約會賦予對所有資產的控制權，因此硬體錢包在實作 EIP-7702 的方式上應保持謹慎。
 
 ### 配套應用程式的整合場景 {#integration-scenarios-for-companion-apps}
 

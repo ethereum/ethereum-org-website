@@ -8,6 +8,7 @@
   "account-wallet-statement": "Zaloguj się do ethereum.org. Ten podpis nic nie kosztuje i nie może przenosić środków.",
   "account-wallet-taken": "Ten portfel jest już używany przez inne konto.",
   "account-error": "Coś poszło nie tak. Spróbuj ponownie.",
+  "account-error-busy": "Zbyt wiele prób w tej chwili. Spróbuj ponownie później.",
   "account-passkey-default-name": "Klucz dostępu",
   "account-methods-title": "Sposoby logowania",
   "account-methods-hint": "Dodaj drugi klucz dostępu lub portfel jako kopię zapasową, aby utrata urządzenia nie oznaczała utraty konta.",
@@ -40,5 +41,9 @@
   "account-name-link": "Nazwa nie może wyglądać jak link ani adres e-mail.",
   "account-name-reserved": "Ta nazwa może być mylona z ethereum.org lub jego zespołem. Spróbuj innej.",
   "account-name-language": "Ta nazwa zawiera niedozwolone słowo. Spróbuj innej.",
+  "account-name-step-title": "Wybierz wyświetlaną nazwę",
+  "account-name-step-description": "Tak będziesz się wyświetlać w swoim profilu. Wybraliśmy jedną na początek: zachowaj ją, wylosuj inną lub wpisz własną. Możesz ją zmienić w dowolnym momencie w swoim profilu.",
+  "account-name-shuffle": "Zaproponuj inną nazwę",
+  "account-name-step-continue": "Kontynuuj",
   "account-name-edit": "Edytuj wyświetlaną nazwę"
 }

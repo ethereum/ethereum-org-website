@@ -55,9 +55,9 @@ Frame transactions allow accounts to choose their own signature verification met
 
 </ExpandableCard>
 
-[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, or FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) provides the enforcement mechanism for private writes. Block proposers are required by consensus rules to include transactions in their blocks from aggregated local inclusion lists, which collect transactions from multiple sources. If a block builder attempts to censor a transaction that appeared on the inclusion lists, attesting nodes reject the proposed block entirely. FOCIL is scheduled for the [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features.
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, or FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) provides the enforcement mechanism for private writes. Block proposers are required by consensus rules to include transactions in their blocks from aggregated local inclusion lists, which collect transactions from multiple sources. If a block builder attempts to censor a transaction that appeared on the inclusion lists, attesting nodes reject the proposed block entirely. FOCIL was proposed for the [Hegotá upgrade](https://forkcast.org/upgrade/hegota/), but core developers [declined it for Hegotá in December 2026](https://forkcast.org/calls/acdc/193/).
 
-Frame transactions give users the flexibility to build privacy-preserving transactions with custom signature schemes, while FOCIL ensures those transactions cannot be selectively censored once they enter the mempool. Together they address two different failure points: one enables the format of private transactions, the other guarantees their inclusion. No central actor can block a valid private transfer.
+Frame transactions give users the flexibility to build privacy-preserving transactions with custom signature schemes, while FOCIL would ensure those transactions cannot be selectively censored once they enter the mempool. Together they would address two different failure points: one enables the format of private transactions, the other guarantees their inclusion. No central actor can block a valid private transfer.
 
 <VideoWatch slug="eip-7805-focil-explained" />
 
@@ -75,7 +75,7 @@ Historically, app-level privacy solutions have fractured liquidity and suffered 
 
 Other research approaches being advanced for transaction privacy include proofs that allow users to demonstrate that transaction amounts are valid without revealing the actual values (like bulletproofs and range proofs). Research into **confidential transactions** aims to hide amounts while still allowing the network to verify that no value is created or destroyed.
 
-These payment-layer solutions build on the infrastructure described earlier in this section. PIR protects the preparation phase, frame transactions and FOCIL ensure private payments reach the mempool without censorship, and zkVMs enable the complex cryptography required for value hiding while maintaining network security guarantees.
+These payment-layer solutions build on the infrastructure described earlier in this section. PIR protects the preparation phase, frame transactions and inclusion lists such as FOCIL would help private payments reach the mempool without censorship, and zkVMs enable the complex cryptography required for value hiding while maintaining network security guarantees.
 
 ## Private proving and identity protection {#private-proving}
 
@@ -113,7 +113,7 @@ The direction of privacy development on Ethereum is shaped by ecosystem-wide ali
 
 Research and development into privacy on Ethereum spans dozens of teams across the ecosystem. Work is advancing on protocol upgrades, access-layer solutions, identity infrastructure, and compliance-aware tools.
 
-**Protocol upgrades**: EIP-8141 (Frame Transactions) and EIP-7805 (FOCIL) are scheduled for the [Hegotá upgrade](https://forkcast.org/upgrade/hegota/), the next network upgrade after [Glamsterdam](/roadmap/glamsterdam/). EIP-8250 (Keyed Nonces) is in active development, and EIP-8182 (Protocol-Level Shielded Pools) is an open proposal. In parallel, research is maturing around FHE coprocessors to enable multi-party encrypted smart contracts.
+**Protocol upgrades**: EIP-8141 (Frame Transactions) is scheduled for the [Hegotá upgrade](https://forkcast.org/upgrade/hegota/), the next network upgrade after [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) was declined for Hegotá in December 2026. EIP-8250 (Keyed Nonces) is in active development, and EIP-8182 (Protocol-Level Shielded Pools) is an open proposal. In parallel, research is maturing around FHE coprocessors to enable multi-party encrypted smart contracts.
 
 **Access layer**: PIR research is progressing with active implementations like [Raven](https://github.com/hisoka-io/raven) being tested by infrastructure teams. The Kohaku wallet SDK is under development as an open-source reference for privacy-preserving wallets.
 

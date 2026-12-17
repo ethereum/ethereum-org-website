@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 
-import { requestJson } from "@/components/Account/api"
+import { ensureSession, requestJson } from "@/components/Account/api"
 import { useAccount } from "@/components/Account/use-account"
 
 import { withTrailingSlash } from "@/lib/utils/api-path"
@@ -474,7 +474,8 @@ export const useReleaseEndedSession = () => {
     void authClient
       .getSession()
       .then(({ data, error }) => {
-        if (live && !data && (!error || error.status === 401))
+        const signedOut = !data || data.user.isAnonymous
+        if (live && signedOut && (!error || error.status === 401))
           releaseAccountProgress(false)
       })
       .catch(() => {
@@ -506,11 +507,27 @@ export const useServerProgress = () => {
   return { progress }
 }
 
+/** A lesson's start token; signed out, through a guest account made first */
+const startToken = async (
+  courseId: string,
+  lessonId: string,
+  signedIn: boolean
+) => {
+  if (!signedIn && !(await ensureSession())) return null
+  const { data } = await requestJson<{ token: string }>(
+    "/api/courses/lessons/start",
+    { courseId, lessonId }
+  )
+  return data?.token ?? null
+}
+
 /**
- * Server record of a lesson played while signed in: `start` when it opens,
- * `complete` at the end. Signed out, both do nothing. Opening a lesson or
- * Course Mastery signed in also syncs, so what it awards builds on the
- * account's latest progress, the streak from other devices included.
+ * Server record of a lesson: `start` when it opens, `complete` at the end.
+ * Signed out, a guest account keeps the record (made on the first lesson),
+ * so lessons are verified before anyone signs in, and they join the account
+ * on sign-in. Opening a lesson or Course Mastery signed in also syncs, so
+ * what it awards builds on the account's latest progress, the streak from
+ * other devices included.
  */
 export const useLessonSession = (
   courseId: string,
@@ -520,7 +537,7 @@ export const useLessonSession = (
   const { status } = useAccount()
   const [token, setToken] = useState<string | null>(null)
   const signedIn = status === "signed-in"
-  const active = enabled && signedIn
+  const active = enabled && (signedIn || status === "signed-out")
 
   useEffect(() => {
     if (signedIn) void syncProgress()
@@ -529,13 +546,14 @@ export const useLessonSession = (
   useEffect(() => {
     if (!active) return
     let live = true
-    void requestJson<{ token: string }>("/api/courses/lessons/start", {
-      courseId,
-      lessonId,
-    }).then(({ data }) => live && setToken(data?.token ?? null))
+    void startToken(courseId, lessonId, signedIn).then(
+      (started) => live && setToken(started)
+    )
     return () => {
       live = false
     }
+    // Signing in mid-lesson keeps the token: it moves to the account
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, courseId, lessonId])
 
   const complete = (accuracy: number) => {
@@ -547,11 +565,7 @@ export const useLessonSession = (
   /** A replay gets a fresh token */
   const restart = async () => {
     if (!active) return
-    const { data } = await requestJson<{ token: string }>(
-      "/api/courses/lessons/start",
-      { courseId, lessonId }
-    )
-    setToken(data?.token ?? null)
+    setToken(await startToken(courseId, lessonId, signedIn))
   }
 
   return { complete, restart }

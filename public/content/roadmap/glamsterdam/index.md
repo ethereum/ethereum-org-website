@@ -15,7 +15,7 @@ The Glamsterdam upgrade is only a single step in Ethereum's long-term developmen
 
 [Ethereum's](/) upcoming Glamsterdam upgrade is designed to clear the path for the next generation of scaling. Glamsterdam is named from the combination of "Amsterdam" (execution layer upgrade, named after a previous Devconnect location) and "Gloas" (consensus layer upgrade, named after a star).
 
-Glamsterdam has been live on the Sepolia testnet since October 6, 2026. The [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirms Hoodi activation for **December 15, 2026 at 19:12:24 UTC** (epoch 143,616). Hoodi's block gas limit is scheduled to rise to 200 million at the same epoch, matching Sepolia. **Mainnet activation is not yet scheduled.** Follow the [Glamsterdam timeline on Forkcast](https://forkcast.org/upgrade/glamsterdam) for progress.
+Glamsterdam has been live on the Sepolia testnet since October 6, 2026. The [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirms Hoodi activation for **December 15, 2026 at 19:12:24 UTC** (epoch 143,616). Hoodi's block gas limit is scheduled to rise to 200 million at the same epoch, matching Sepolia. Core developers have **tentatively set Mainnet activation for January 26, 2027**, if the Hoodi upgrade goes smoothly. Follow the [Glamsterdam timeline on Forkcast](https://forkcast.org/upgrade/glamsterdam) for progress.
 
 Following the progress made in the [Fusaka](/roadmap/fusaka/) upgrade, Glamsterdam focuses on scaling the L1 by reorganizing how the network processes transactions and manages its growing database, fundamentally updating how Ethereum creates and verifies blocks.
 
@@ -269,7 +269,7 @@ This change would prevent network sync failures during periods of heavy activity
 - **No Action Required for Your ETH**: There is no need to convert or upgrade your ETH following the Glamsterdam upgrade. Your account balances will remain the same, and the ETH you currently hold will remain accessible in its existing form after the hard fork.
 - **Beware of scams!** <Emoji text="⚠️" /> **anyone instructing you to "upgrade" your ETH is trying to scam you.** There is nothing you need to do in relation to this upgrade. Your assets will stay completely unaffected. Remember, staying informed is the best defense against scams.
 
-[More on recognizing and avoiding scams](/security/)
+[More on recognizing and avoiding scams](/security/scams/)
 
 ### Does the Glamsterdam upgrade affect all Ethereum nodes and validators? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

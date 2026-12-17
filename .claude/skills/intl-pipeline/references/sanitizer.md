@@ -31,6 +31,7 @@ Each fix function is one of:
 | Tilde range notation                  | `100~200` parsed as strikethrough by remark-gfm                         | Yes (convert to en-dash or `&#x7E;`)           |
 | Translated GitHub `@username`         | `@axic` → `@kwaaxic`                                                    | Yes (revert)                                   |
 | Crowdin `''text''` double apostrophes | Crowdin escaping artifact                                               | Yes (strip)                                    |
+| Added abbreviation parenthetical      | English `layer 2` -> `couche 2 (L2)`, in text a run task translated     | Yes (`stripRunAbbreviations`)                  |
 | Lorem ipsum placeholder               | Placeholder text left in translation                                    | No (flag as warning; manual review)            |
 | Cross-script contamination            | Unexpected script characters (Devanagari in Turkish)                    | No (flag as warning; manual review)            |
 

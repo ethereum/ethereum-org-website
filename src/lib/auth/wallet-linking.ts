@@ -101,6 +101,9 @@ export const walletLinking = () =>
           use: [sensitiveSessionMiddleware, freshSessionMiddleware],
         },
         async (ctx) => {
+          // A guest signs in with the wallet instead, and its progress moves
+          if (ctx.context.session.user.isAnonymous)
+            throw new APIError("FORBIDDEN", { message: "Sign in first" })
           const address = await verifiedSigner(ctx, ctx.body)
           const userId = ctx.context.session.user.id
           const existing = await ctx.context.adapter.findOne<WalletRow>({

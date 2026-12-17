@@ -1,7 +1,7 @@
 ---
-title: Pectra 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: Tìm hiểu thêm về 7702 trong bản phát hành Pectra
+title: Pectra EIP-7702
+metaTitle: "Hướng dẫn về Pectra EIP-7702"
+description: "Tìm hiểu thêm về EIP-7702 trong bản phát hành Pectra"
 lang: vi
 ---
 
@@ -102,7 +102,7 @@ Khi người dùng thực hiện các chữ ký được ủy quyền, hợp đ�
 
 Nếu một tài khoản đã được ủy quyền cho một hợp đồng mà bạn không nhận ra, [Cách kiểm tra và xóa sự ủy quyền EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) sẽ hướng dẫn cách tìm sự ủy quyền và xóa nó.
 
-**Bề mặt tin cậy tối thiểu & Bảo mật**: Mặc dù mang lại sự linh hoạt, một hợp đồng ủy quyền nên giữ cho logic cốt lõi của nó ở mức tối thiểu và có thể kiểm toán được. Hợp đồng thực chất là một phần mở rộng của EOA của người dùng, vì vậy bất kỳ lỗ hổng nào cũng có thể gây ra hậu quả thảm khốc. Các triển khai nên tuân theo các phương pháp hay nhất từ cộng đồng bảo mật hợp đồng thông minh. Ví dụ: các hàm khởi tạo (constructor hoặc initializer) phải được bảo mật cẩn thận – như Alchemy đã nhấn mạnh, nếu sử dụng mẫu proxy theo 7702, một initializer không được bảo vệ có thể cho phép kẻ tấn công chiếm đoạt tài khoản. Các nhóm nên hướng tới việc giữ cho mã trên chuỗi đơn giản: hợp đồng 7702 của Ambire chỉ có khoảng 200 dòng mã Solidity, cố tình giảm thiểu độ phức tạp để giảm thiểu lỗi. Cần phải đạt được sự cân bằng giữa logic giàu tính năng và sự đơn giản giúp dễ dàng kiểm toán.
+**Bề mặt tin cậy tối thiểu & Bảo mật**: Mặc dù mang lại sự linh hoạt, một hợp đồng ủy quyền nên giữ cho logic cốt lõi của nó ở mức tối thiểu và có thể kiểm toán được. Hợp đồng thực chất là một phần mở rộng của EOA của người dùng, vì vậy bất kỳ lỗ hổng nào cũng có thể gây ra hậu quả thảm khốc. Các triển khai nên tuân theo các phương pháp hay nhất từ cộng đồng bảo mật hợp đồng thông minh. Ví dụ: các hàm khởi tạo (constructor hoặc initializer) phải được bảo mật cẩn thận – như Alchemy đã nhấn mạnh, nếu sử dụng mẫu proxy theo EIP-7702, một initializer không được bảo vệ có thể cho phép kẻ tấn công chiếm đoạt tài khoản. Các nhóm nên hướng tới việc giữ cho mã trên chuỗi đơn giản: hợp đồng EIP-7702 của Ambire chỉ có khoảng 200 dòng mã Solidity, cố tình giảm thiểu độ phức tạp để giảm thiểu lỗi. Cần phải đạt được sự cân bằng giữa logic giàu tính năng và sự đơn giản giúp dễ dàng kiểm toán.
 
 ### Các triển khai đã biết {#known-implementations}
 Do bản chất của EIP-7702, các ví được khuyến nghị nên thận trọng khi giúp người dùng ủy quyền cho một hợp đồng của bên thứ 3. Dưới đây là danh sách các triển khai đã biết đã được kiểm toán:
@@ -117,7 +117,7 @@ Do bản chất của EIP-7702, các ví được khuyến nghị nên thận tr
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/Pectra-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [kiểm toán](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                          |
 ## Hướng dẫn về ví phần cứng {#hardware-wallet-guidelines}
 
-Các ví phần cứng không nên phơi bày sự ủy quyền tùy ý. Sự đồng thuận trong không gian ví phần cứng là sử dụng một danh sách các hợp đồng ủy quyền đáng tin cậy. Chúng tôi đề xuất cho phép các triển khai đã biết được liệt kê ở trên và xem xét các triển khai khác theo từng trường hợp cụ thể. Vì việc ủy quyền EOA của bạn cho một hợp đồng sẽ trao quyền kiểm soát đối với tất cả các tài sản, các ví phần cứng nên thận trọng với cách chúng triển khai 7702.
+Các ví phần cứng không nên phơi bày sự ủy quyền tùy ý. Sự đồng thuận trong không gian ví phần cứng là sử dụng một danh sách các hợp đồng ủy quyền đáng tin cậy. Chúng tôi đề xuất cho phép các triển khai đã biết được liệt kê ở trên và xem xét các triển khai khác theo từng trường hợp cụ thể. Vì việc ủy quyền EOA của bạn cho một hợp đồng sẽ trao quyền kiểm soát đối với tất cả các tài sản, các ví phần cứng nên thận trọng với cách chúng triển khai EIP-7702.
 
 ### Các kịch bản tích hợp cho các ứng dụng đồng hành {#integration-scenarios-for-companion-apps}
 

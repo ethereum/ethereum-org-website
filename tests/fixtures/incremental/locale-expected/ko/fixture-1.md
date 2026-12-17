@@ -39,7 +39,7 @@ _명확한 라이선스가 없다면_, 모든 프로젝트는 맞춤형 법률 �
 [자유 소프트웨어 재단(Free Software Foundation)](https://www.fsf.org/about/what-is-free-software)은 4가지 필수적인 자유를 정의합니다:
 
 - **자유 0**: 어떤 목적으로든 프로그램을 실행할 수 있는 자유
-- **자유 1**: 프로그램이 어떻게 작동하는지 연구하고 이를 수정할 수 있는 자유
+- **자유 1**: 프로그램의 작동 방식을 연구하고 수정할 수 있는 자유
 - **자유 2**: 복사본을 재배포할 수 있는 자유
 - **자유 3**: 프로그램을 개선하고 그 개선 사항을 배포할 수 있는 자유
 
@@ -47,7 +47,7 @@ _명확한 라이선스가 없다면_, 모든 프로젝트는 맞춤형 법률 �
 
 <InfoBanner title="Key concept" description="Free as in freedom, not free as in price">
 
-자유 소프트웨어에서 "자유(free)"라는 단어는 비용이 아니라 자유(liberty)를 의미합니다. 독점 소프트웨어도 무료일 수 있으며, 자유 소프트웨어도 상업적으로 판매될 수 있습니다. 자세한 설명은 [GNU 철학](https://www.gnu.org/philosophy/free-sw.html)을 참조하세요.
+자유 소프트웨어(free software)에서 "자유(free)"라는 단어는 비용이 아니라 자유(liberty)를 의미합니다. 독점 소프트웨어도 무료일 수 있으며, 자유 소프트웨어도 상업적으로 판매될 수 있습니다. 자세한 설명은 [GNU 철학](https://www.gnu.org/philosophy/free-sw.html)을 참조하세요.
 
 </InfoBanner>
 
@@ -55,7 +55,7 @@ _명확한 라이선스가 없다면_, 모든 프로젝트는 맞춤형 법률 �
 
 ### 카피레프트 라이선스 {#copyleft-licenses}
 
-`GPL-3.0`와 같은 카피레프트 라이선스는 파생 저작물도 동일한 라이선스를 사용하도록 요구합니다. 이는 소프트웨어와 모든 수정 사항이 자유롭게 유지되도록 보장합니다. `AGPL-3.0`는 이 요구 사항을 네트워크를 통해 액세스하는 소프트웨어로 확장합니다.
+`GPL-3.0`와 같은 카피레프트 라이선스는 파생 저작물도 동일한 라이선스를 사용하도록 요구합니다. 이를 통해 소프트웨어와 모든 수정 사항이 자유롭게 유지되도록 보장합니다. `AGPL-3.0`는 이 요구 사항을 네트워크를 통해 접근하는 소프트웨어로 확장합니다.
 
 ```solidity
 // SPDX-License-Identifier: GPL-3.0
@@ -72,17 +72,17 @@ contract ProjectRegistry {
 }
 ```
 
-카피레프트의 주요 장점은 개선 사항을 커뮤니티와 다시 공유해야 한다는 것입니다. 누군가 여러분의 GPL 라이선스 라이브러리를 기반으로 개발한다면, 그들의 수정 사항 역시 GPL 라이선스를 따라야 합니다.
+카피레프트의 주요 장점은 개선 사항을 커뮤니티와 다시 공유해야 한다는 것입니다. 누군가 귀하의 GPL 라이선스 라이브러리를 기반으로 개발한다면, 그들의 수정 사항 역시 GPL 라이선스를 따라야 합니다.
 
 <ExpandableCard title="When should I use copyleft?" contentPreview="Copyleft is ideal when you want to ensure derivatives stay open" eventCategory="/open-source/copyleft-guide">
 
 다음과 같은 경우 카피레프트를 사용하세요:
 
-1. 모든 파생 저작물이 오픈 소스로 유지되기를 원할 때
+1. 모든 파생 저작물이 오픈 소스로 유지되도록 보장하고 싶을 때
 2. 다른 사람들이 확장할 라이브러리나 프레임워크를 구축할 때
 3. 작업물의 독점적인 포크(fork)를 방지하고 싶을 때
 
-단점은 라이선스의 "바이러스성" 특성 때문에 일부 기업이 카피레프트 라이선스가 적용된 종속성을 피한다는 것입니다.
+단점은 일부 기업들이 라이선스의 "바이러스성(viral)" 특성 때문에 카피레프트 라이선스가 적용된 종속성을 피한다는 것입니다.
 
 카피레프트 규정 준수에 대한 일반적인 질문은 <a href="https://www.gnu.org/licenses/gpl-faq.html#AllCompatibility">GPL FAQ</a>를 확인하세요.
 
@@ -134,13 +134,13 @@ def is_permissive(license_text: str) -> bool:
 
 ### 라이선스 스캐닝 {#license-scanning}
 
-자동화된 라이선스 스캐닝은 모든 CI/CD 파이프라인의 일부가 되어야 합니다. 이는 호환되지 않는 라이선스가 종속성 트리에 들어가기 전에 잡아냅니다.
+자동화된 라이선스 스캐닝은 모든 CI/CD 파이프라인의 일부여야 합니다. 이는 호환되지 않는 라이선스가 종속성 트리에 들어가기 전에 잡아냅니다.
 
 ```bash
-# 프로젝트에서 라이선스 스캔을 실행합니다.
+# 프로젝트에서 라이선스 스캔을 실행합니다
 npx license-checker --production --json > licenses.json
 
-# 프로덕션 의존성에서 카피레프트 라이선스를 확인합니다.
+# 프로덕션 의존성에서 카피레프트 라이선스를 확인합니다
 npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;ISC"
 ```
 

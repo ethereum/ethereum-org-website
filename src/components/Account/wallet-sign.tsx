@@ -14,6 +14,7 @@ import {
   type ApiResult,
   CHALLENGE_HEADER,
   requestJson,
+  settleSession,
   solveAccountChallenge,
 } from "./api"
 
@@ -67,6 +68,7 @@ const Signer = ({
   const sign = async (from: `0x${string}`) => {
     onPending?.(true)
     try {
+      await settleSession()
       const nonce = await requestJson<{ nonce: string }>(
         "/api/auth/siwe/nonce",
         {}
@@ -94,6 +96,7 @@ const Signer = ({
       const result = send ? await send(request) : await request()
       if (!result) onCancel?.()
       else if (result.status === 409) onError(t("account-wallet-taken"))
+      else if (result.status === 429) onError(t("account-error-busy"))
       else if (mode === "confirm" && [401, 403].includes(result.status))
         onError(t("account-confirm-failed"))
       else if (!result.ok) onError(t("account-error"))

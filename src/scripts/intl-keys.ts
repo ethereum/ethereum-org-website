@@ -394,6 +394,8 @@ export async function findOrphanedKeys(root: string) {
           courses.some((id) => key.startsWith(`${id}-`))) ||
         // getLocalizedDescription: `${prefix}-${slugify(name)}-description`
         (ns.endsWith("-descriptions") && key.endsWith("-description")) ||
+        // getGlossaryEntries renders every `-term`/`-definition` pair
+        (ns === "glossary" && /-(term|definition)$/.test(key)) ||
         (ns === "component-diagrams" &&
           [...diagramPrefixes, "diagram"].some((p) =>
             key.startsWith(`${p}-`)

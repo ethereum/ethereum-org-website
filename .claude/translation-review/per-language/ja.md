@@ -1,5 +1,26 @@
 # Japanese (ja) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.8/10
+Scope: `page-security*.json` (4 new namespaces, read in full), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU, tags, numbers (`110億`, `360万`) match English.
+
+**Fixed in this branch (#145):** `スマートコントラクト` to glossary `スマート・コントラクト` (page-security x3); `二要素認証` to `2要素認証`; `AI・エージェント` to `AIエージェント`; `デリゲート` to `委任`; unchanged-line drift restored to dev in roadmap/security (7 lines: `<strong>` to `**`, `専用` to `専門`, `デンクン`/`フサカ` bullets, `ロンドン` to `London`, heading, `2026年半ば時点：`, colon style), quantum-resistance (1 bullet), misconceptions (frontmatter quoting, `**` to `<strong>`), scams (2 list items).
+
+**Open (warnings):** `ツイッター/X、ディスコード、テレグラム` in scams.md line 100 is dev wording (English `Twitter/X, Discord, Telegram`); `豚の屠殺（ロマンス詐欺の一種）` gloss; hero CTAs vary (`始めましょう`, `はじめる`, `さあ、始めましょう`).
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.5/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Keccak-256`, `Ethash`, `Casper FFG` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142). Dropped `(EVM)`/`(IDE)` from link text (#142).
+
+**Open (warnings):**
+
+- `エキボケーション` for equivocation is transliteration only (ETHGlossary form); `Slot` `スロット` etc. fine.
+
+## PR #20071 (intl/pending-dev) -- 2026-12-03 -- Score 7.5/10 pre-fix (9.0/10 after)
+Scope: adding-wallets, data-and-analytics, page-wallets-find-wallet.json, learn-quizzes.json. Fixed (critical): drifted unchanged lines in adding-wallets restored to dev (known-patterns #136), only the fee-market bullet, Customize-gas bullet and Walletbeat paragraph kept. JSON and data-and-analytics clean.
+
 ## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.3/10
 Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
 

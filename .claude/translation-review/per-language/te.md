@@ -1,5 +1,20 @@
 # Telugu (te) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.3/10
+Scope: new `page-security`, `-ethereum`, `-online`, `-scams` namespaces (full), `common`/`page-apps`/`page-community-support`/`page-values` incremental, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance` markdown; verify-structure, MDX compile, ICU/tag/arg parity, key parity, ETHGlossary filter on all four namespaces, per-term frequency across namespaces, unchanged-line diff against dev (#152).
+Fixed (critical): `రికవరీ ఫ్రేజ్` x13 to `రికవరీ పదబంధం` (wallets pages); `కృత్రిమ మేధ`/`కృత్రిమ మేధస్సు` x3 to Latin `AI`; organization and author names back to Latin (`Surveillance Self-Defense`, `Electronic Frontier Foundation`, `Security in a Box`, `Front Line Defenders`, `Privacy Guides`, `Troy Hunt`, `Freedom of the Press Foundation`, `Europol`, `Report Fraud`, `FBI Internet Crime Complaint Center`); `ఫండ్ ఫ్లోలను` to `నిధుల ప్రవాహాలను`; drifted unchanged lines restored to dev (scams 4, misconceptions frontmatter 2, security 8, quantum 5, incl. `సంతక` for `సంతకం`). Open: `ఇత్2` glossary form beside Latin `ETH`; `సంతక` as a prefix in the new `signature agility` line; `నకిలీ ముద్రించు` for fake mint (glossary `ముద్రించు`).
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.7/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Keccak-256`, `Ethash` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `Eth1` `ఇత్1` transliteration.
+
 ## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
 Scope: web3 (new `WebErasDiagram`, web1/web2/web3 rename), glamsterdam and building-on-ethereum-in-2026 (Hoodi update), 7702 (delegation guide link); changed lines diffed against dev.
 Fixed (critical): `metaTitle` left English in web3 (known-patterns #135) translated; sentence-initial Latin `Web3` aligned to the glossary form on 5 prose lines; unchanged English paragraphs restored to dev wording in glam/building/7702 (known-patterns #130, #135).

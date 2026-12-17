@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Esplora le soluzioni aziendali",
   "page-index-simulator-cta": "Prova altre guide",
   "page-index-latest-updates-title": "Ultimi aggiornamenti di Ethereum",
-  "page-index-latest-updates-cta": "Visualizza altro"
+  "page-index-latest-updates-cta": "Visualizza altro",
+  "page-index-futureproof-title": "Preparare Ethereum per l'informatica quantistica e l'IA",
+  "page-index-futureproof-description": "Oggi Ethereum è al sicuro dai computer quantistici e dall'IA. Si sta preparando a questo momento da anni e ora questo lavoro sta accelerando. Ricercatori, sviluppatori e team dei client stanno aggiornando la crittografia della rete, in modo che Ethereum rimanga sicuro senza compromettere i suoi valori fondamentali.",
+  "page-index-futureproof-today-label": "Oggi",
+  "page-index-futureproof-today-value": "Sicuro",
+  "page-index-futureproof-today-description": "Nessun computer quantistico noto oggi può violare le firme di Ethereum.",
+  "page-index-futureproof-target-label": "Obiettivo",
+  "page-index-futureproof-target-value": "Prima metà del 2027",
+  "page-index-futureproof-target-description": "Un obiettivo ambizioso e realizzabile.",
+  "page-index-futureproof-track-record-label": "Già fatto in passato",
+  "page-index-futureproof-track-record-value": "Zero tempi di inattività",
+  "page-index-futureproof-track-record-description": "The Merge ha cambiato il motore di Ethereum in volo. Questa volta, cambieremo le serrature.",
+  "page-index-futureproof-cta-primary": "Esplora la Missione PQAI",
+  "page-index-futureproof-cta-security": "Resta al sicuro",
+  "page-index-futureproof-pill": "Ethereum si sta preparando per l'informatica quantistica e l'IA. <strong>Scopri il piano</strong>"
 }

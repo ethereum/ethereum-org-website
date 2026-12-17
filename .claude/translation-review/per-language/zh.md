@@ -1,5 +1,26 @@
 # Simplified Chinese (zh) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.6/10
+Scope: `page-security*.json` (4 new namespaces, read in full), scams/misconceptions/roadmap-security/quantum-resistance md, 4 incremental JSON. verify-structure and MDX compile clean; ICU and numbers match English.
+
+**Fixed in this branch (#145):** `您` to `你` in `page-security-online.json` (67; tree is `你`); `恢复短语` to `助记词` in all four namespaces and scams.md (dev scams used `助记词`; definition sentence keeps `也称为恢复短语或秘密恢复短语`); `桥接` to glossary `跨链桥`; `万亿美元安全计划` to common's `万亿美元级安全项目`; `social-list-4` rebuilt to one `<strong>` pair like English; `SIM卡劫持` spacing; `(L2)` back to dev `(l2)`; unchanged-line drift restored to dev in roadmap/security (6 lines), quantum-resistance (table rows), misconceptions (frontmatter, headings, `**`), scams (list items, `报案` heading).
+
+**Open (warnings):** scams.md keeps dev `您` (49) against `你` in the JSON; `(PoS)` kept on the Shapella line (dev wording, English has none); `离场测试` for walkaway test is a calque with no glossary entry.
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.9/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `desci-term` keeps the glossary.json long form `去中心化科学 (DeSci)`.
+
+## PR #20071 (intl/pending-dev) -- 2026-12-03 -- Score 7.5/10 pre-fix (9.0/10 after)
+Scope: adding-wallets, data-and-analytics, page-wallets-find-wallet.json, learn-quizzes.json. Fixed (critical): drifted unchanged lines in adding-wallets restored to dev (known-patterns #136), only the fee-market bullet, Customize-gas bullet and Walletbeat paragraph kept. JSON and data-and-analytics clean. Open: zh/zh-tw data-and-analytics still lack the Mobula and Envio sections (heading-count 12 vs 14, predates this PR).
+
 ## PR #20060 (intl/pending-dev) -- 2026-12-02 -- Score 8.4/10
 Scope: web3, glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed paragraph by paragraph against dev.
 

@@ -8,6 +8,7 @@
   "account-wallet-statement": "Inicia sesión en ethereum.org. Esta firma no cuesta nada y no puede mover fondos.",
   "account-wallet-taken": "Esta billetera ya está siendo utilizada por otra cuenta.",
   "account-error": "Algo salió mal. Por favor, inténtalo de nuevo.",
+  "account-error-busy": "Demasiados intentos en este momento. Por favor, inténtalo de nuevo más tarde.",
   "account-passkey-default-name": "Clave de acceso",
   "account-methods-title": "Formas de iniciar sesión",
   "account-methods-hint": "Añade una segunda clave de acceso o una billetera como respaldo, para que perder un dispositivo no signifique perder tu cuenta.",
@@ -40,5 +41,9 @@
   "account-name-link": "Un nombre no puede parecer un enlace o una dirección de correo electrónico.",
   "account-name-reserved": "Ese nombre podría hacerse pasar por ethereum.org o su equipo. Intenta con otro.",
   "account-name-language": "Ese nombre incluye una palabra que no permitimos. Intenta con otro.",
+  "account-name-step-title": "Elige un nombre para mostrar",
+  "account-name-step-description": "Así es como aparecerás en tu perfil. Hemos elegido uno para empezar: consérvalo, genera otro o escribe el tuyo. Puedes cambiarlo en cualquier momento en tu perfil.",
+  "account-name-shuffle": "Sugerir otro nombre",
+  "account-name-step-continue": "Continuar",
   "account-name-edit": "Editar nombre para mostrar"
 }

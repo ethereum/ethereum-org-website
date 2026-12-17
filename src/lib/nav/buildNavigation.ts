@@ -338,6 +338,10 @@ export const buildNavigation = (
             href: "/roadmap/security/quantum-resistance/",
           },
           {
+            label: t("nav-roadmap-ai-resilience"),
+            href: "/roadmap/security/ai-resilience/",
+          },
+          {
             label: t("nav-roadmap-scaling-label"),
             href: "/roadmap/scaling/",
           },

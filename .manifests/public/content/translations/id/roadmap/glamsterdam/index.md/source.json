@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/glamsterdam/index.md",
-  "generatedAt": "2026-12-02T23:06:53.331Z",
-  "rootHash": "8ebe769c3322",
+  "generatedAt": "2026-12-11T10:12:57.568Z",
+  "rootHash": "6360161a7b30",
   "tree": {
-    "contentHash": "f7a28ac3832d",
-    "anchorHash": "262991b97464",
+    "contentHash": "bec7eca41b48",
+    "anchorHash": "43fc369229e5",
     "children": {
       "frontmatter:title": {
         "contentHash": "e2c1912b24c8",
@@ -89,7 +89,7 @@
         "anchorHash": "0bbf2688bd8c"
       },
       "prose:7": {
-        "contentHash": "7be5919716d2",
+        "contentHash": "b1aabe7f1309",
         "anchorHash": "e3b0c44298fc"
       },
       "link:2": {
@@ -936,7 +936,7 @@
       },
       "faq": {
         "contentHash": "6fc7eed1fe4b",
-        "anchorHash": "c4256b772ef8",
+        "anchorHash": "bdffe1b2b212",
         "labelHash": "dbc468a14b60",
         "children": {
           "_label": {
@@ -945,7 +945,7 @@
           },
           "how-can-eth-be-converted-after-the-hardfork": {
             "contentHash": "688ddddcbcd5",
-            "anchorHash": "cd324c2c3d88",
+            "anchorHash": "fa08b532b402",
             "labelHash": "5eee5037f1d4",
             "children": {
               "_label": {
@@ -966,7 +966,7 @@
               },
               "link:1": {
                 "contentHash": "d108e3435588",
-                "anchorHash": "a66cf66c9cba"
+                "anchorHash": "12a5475159ef"
               }
             },
             "childrenOrder": [
@@ -1222,5 +1222,5 @@
       "faq"
     ]
   },
-  "sourceCommitSha": "8d9aa0c3c05c2b4f062fe3458fb64747057054a3"
+  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
 }

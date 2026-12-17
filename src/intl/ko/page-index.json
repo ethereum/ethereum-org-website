@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "기업용 자료 탐색하기",
   "page-index-simulator-cta": "더 많은 가이드 체험하기",
   "page-index-latest-updates-title": "최신 이더리움 업데이트",
-  "page-index-latest-updates-cta": "더 보기"
+  "page-index-latest-updates-cta": "더 보기",
+  "page-index-futureproof-title": "양자 컴퓨팅 및 AI에 대비하는 이더리움",
+  "page-index-futureproof-description": "오늘날 이더리움은 양자 컴퓨터와 AI로부터 안전합니다. 이더리움은 수년 전부터 이 순간을 준비해 왔으며, 현재 그 작업이 가속화되고 있습니다. 연구원, 개발자, 클라이언트 팀은 이더리움이 핵심 가치를 훼손하지 않으면서도 안전하게 유지될 수 있도록 네트워크의 암호학을 업그레이드하고 있습니다.",
+  "page-index-futureproof-today-label": "현재",
+  "page-index-futureproof-today-value": "안전함",
+  "page-index-futureproof-today-description": "오늘날 알려진 어떤 양자 컴퓨터도 이더리움의 서명을 해독할 수 없습니다.",
+  "page-index-futureproof-target-label": "목표",
+  "page-index-futureproof-target-value": "2027년 상반기",
+  "page-index-futureproof-target-description": "야심 차지만 달성 가능한 목표입니다.",
+  "page-index-futureproof-track-record-label": "이전 성과",
+  "page-index-futureproof-track-record-value": "다운타임 제로",
+  "page-index-futureproof-track-record-description": "머지는 비행 중인 이더리움의 엔진을 교체했습니다. 이번에는 자물쇠를 교체할 것입니다.",
+  "page-index-futureproof-cta-primary": "미션 PQAI 탐색하기",
+  "page-index-futureproof-cta-security": "안전 유지하기",
+  "page-index-futureproof-pill": "이더리움은 양자 컴퓨팅과 AI에 대비하고 있습니다. <strong>계획 보기</strong>"
 }

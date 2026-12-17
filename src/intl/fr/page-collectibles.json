@@ -23,6 +23,8 @@
   "page-collectibles-contributor-img-alt": "Deux contributeurs qui discutent",
   "page-collectibles-contributor-progress-label": "Réclamé",
   "page-collectibles-current-year-title": "Année en cours",
+  "page-collectibles-design-badge-alt": "Badge de design et de tests utilisateurs",
+  "page-collectibles-developer-badge-alt": "Badge de développeur",
   "page-collectibles-get-started": "Commencer",
   "page-collectibles-hero-description": "Prouvez que vous avez travaillé sur ethereum.org, onchain.",
   "page-collectibles-hero-header": "Objets de collection Ethereum.org",
@@ -54,7 +56,9 @@
   "page-collectibles-translations-10000": "Badge de 10 000 mots",
   "page-collectibles-translations-250": "Badge de 250 mots",
   "page-collectibles-translations-50000": "Badge de 50 000 mots",
+  "page-collectibles-translations-badge-alt": "Badge de traduction",
   "page-collectibles-translations-badge-desc": "Vers n'importe quelle langue.",
   "page-collectibles-translations-desc": "Ces badges reconnaissent les contributions passées au programme de traduction d'ethereum.org, qui touche à sa fin et n'intègre plus de nouveaux traducteurs.",
-  "page-collectibles-translations-title": "Traductions"
+  "page-collectibles-translations-title": "Traductions",
+  "page-collectibles-writing-badge-alt": "Badge de rédacteur"
 }

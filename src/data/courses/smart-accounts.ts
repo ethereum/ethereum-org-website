@@ -183,7 +183,7 @@ export const smartAccountsCourse: Course = {
     },
     {
       id: "unexpected",
-      source: "/security/#double-check-transactions",
+      source: "/security/ethereum/",
       type: "choice",
       options: ["what", "free", "fast"],
     },

@@ -4,7 +4,18 @@ import { dirname, join, relative, sep } from "path"
 import { AGENT_TAG_TEXT } from "@/components/agent-tag-text"
 import { DIAGRAM_FIGURE_TEXT } from "@/components/Diagrams/figure-text"
 
-import { AGENT_CONTENT_DIR, CONTENT_DIR, DEFAULT_LOCALE } from "@/lib/constants"
+import {
+  getGlossaryEntries,
+  glossaryToMarkdown,
+  groupGlossary,
+} from "@/lib/utils/glossary"
+
+import {
+  AGENT_CONTENT_DIR,
+  CONTENT_DIR,
+  DEFAULT_LOCALE,
+  LOCALES_CODES,
+} from "@/lib/constants"
 
 import en from "@/intl/en/component-diagrams.json"
 import {
@@ -98,8 +109,25 @@ const main = async () => {
       process.exit(1)
     }
   }
+  for (const locale of LOCALES_CODES) {
+    const messages = messagesFor(locale)
+    const markdown = glossaryToMarkdown({
+      title: messages("common")["ethereum-glossary"],
+      description: messages("page-glossary")["page-glossary-description"],
+      locale,
+      groups: groupGlossary(getGlossaryEntries(messages("glossary")), locale),
+      footer: messages("page-glossary"),
+    })
+    const out = join(
+      AGENT_CONTENT_DIR,
+      locale === DEFAULT_LOCALE ? "" : `translations/${locale}`,
+      "glossary/index.md"
+    )
+    fs.mkdirSync(dirname(out), { recursive: true })
+    fs.writeFileSync(out, markdown)
+  }
   console.log(
-    `agent-markdown: wrote ${pages.length} pages to ${AGENT_CONTENT_DIR}`
+    `agent-markdown: wrote ${pages.length} pages and ${LOCALES_CODES.length} glossaries to ${AGENT_CONTENT_DIR}`
   )
 }
 

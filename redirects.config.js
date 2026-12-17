@@ -234,7 +234,7 @@ module.exports = [
     "/developers/docs/consensus-mechanisms/pos/slashing",
     "/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/",
   ],
-  ["/wallets/security", "/security/"],
+  ["/wallets/security", "/security/ethereum/"],
   ["/developers/docs/sharding", "/developers/docs/data-availability/"],
   ["/layer-2-scaling", "/layer-2/"],
   ["/layer-2-scaling/rollups", "/developers/docs/scaling/"],

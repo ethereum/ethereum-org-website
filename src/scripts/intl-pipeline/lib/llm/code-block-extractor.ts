@@ -52,6 +52,9 @@ const PLACEHOLDER_SUFFIX = " -->"
 /** Any fence placeholder line a prose reply must keep exactly once. */
 export const CODE_BLOCK_MARKER_RE = /<!-- CODE_BLOCK_\d+ -->/g
 
+/** Code fence and kept-paragraph markers: each must come back exactly once */
+export const BLOCK_MARKER_RE = /<!-- (?:CODE|KEEP)_BLOCK_\d+ -->/g
+
 function makePlaceholder(index: number): string {
   return `${PLACEHOLDER_PREFIX}${index}${PLACEHOLDER_SUFFIX}`
 }

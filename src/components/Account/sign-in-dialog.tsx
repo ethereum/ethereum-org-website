@@ -1,7 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { KeyRound, Wallet } from "lucide-react"
+import {
+  type FormEvent,
+  useEffect,
+  useId,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import { Dices, KeyRound, Wallet } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 
@@ -14,11 +20,159 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog-modal"
+import Input from "@/components/ui/input"
 
-import { CHALLENGE_HEADER, isCancelled, solveAccountChallenge } from "./api"
-import { useAccount } from "./use-account"
+import {
+  CHALLENGE_HEADER,
+  isCancelled,
+  settleSession,
+  solveAccountChallenge,
+} from "./api"
+import { useAccount, useSaveDisplayName } from "./use-account"
 
 import { authClient } from "@/lib/auth/client"
+import {
+  DISPLAY_NAME_MAX,
+  generateDisplayName,
+  isGeneratedName,
+  normalizeDisplayName,
+} from "@/lib/auth/display-name"
+
+// A session started this soon after its account was made by the sign-in
+// that created it (both server times, so the device clock doesn't matter).
+// A name already changed means the step was done: a quick second sign-in
+// skips it
+const NEW_ACCOUNT_MS = 60 * 1000
+
+// The name step outlives the sign-in dialog: callers unmount that once the
+// session turns signed-in, so `NewAccountNameDialog` shows it instead
+let pendingName: string | null = null
+const nameListeners = new Set<() => void>()
+const setPendingName = (name: string | null) => {
+  pendingName = name
+  nameListeners.forEach((listener) => listener())
+}
+const subscribeName = (listener: () => void) => {
+  nameListeners.add(listener)
+  return () => void nameListeners.delete(listener)
+}
+
+interface NameStepProps {
+  /** The generated name the account started with */
+  initial: string
+  onDone: () => void
+}
+
+/**
+ * A new account's one extra screen: keep the generated name, shuffle for
+ * another or type one. Closing the dialog keeps the generated name
+ */
+const NameStep = ({ initial, onDone }: NameStepProps) => {
+  const t = useTranslations("component-account")
+  const saveName = useSaveDisplayName()
+  const id = useId()
+  const [draft, setDraft] = useState(initial)
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  // Shuffle leaves focus on its button, so the new name is read out here
+  const [shuffled, setShuffled] = useState("")
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    if (normalizeDisplayName(draft) === initial) return onDone()
+    setBusy(true)
+    setError(null)
+    const refusal = await saveName(draft)
+    setBusy(false)
+    if (refusal) return setError(refusal)
+    onDone()
+  }
+
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{t("account-name-step-title")}</DialogTitle>
+      </DialogHeader>
+      <DialogDescription>
+        {t("account-name-step-description")}
+      </DialogDescription>
+      <form onSubmit={submit} className="flex flex-col gap-3">
+        <div className="flex gap-2">
+          <Input
+            id={id}
+            autoFocus
+            value={draft}
+            maxLength={DISPLAY_NAME_MAX * 2}
+            autoComplete="nickname"
+            aria-label={t("account-name-label")}
+            aria-describedby={`${id}-error`}
+            aria-invalid={!!error || undefined}
+            onChange={(event) => {
+              setDraft(event.target.value)
+              setError(null)
+            }}
+            className="w-full min-w-0 bg-background font-bold"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            isSecondary
+            aria-label={t("account-name-shuffle")}
+            title={t("account-name-shuffle")}
+            onClick={() => {
+              const name = generateDisplayName()
+              setDraft(name)
+              setShuffled(name)
+              setError(null)
+            }}
+            className="shrink-0"
+          >
+            <Dices aria-hidden />
+          </Button>
+          <span aria-live="polite" className="sr-only">
+            {shuffled}
+          </span>
+        </div>
+        {/* Kept mounted so a refusal is announced when it appears */}
+        <p
+          id={`${id}-error`}
+          role="status"
+          className="m-0 text-sm font-bold text-error empty:hidden"
+        >
+          {error}
+        </p>
+        <Button type="submit" disabled={busy}>
+          {t("account-name-step-continue")}
+        </Button>
+      </form>
+    </>
+  )
+}
+
+/**
+ * A new account's name step, mounted once on each page that offers sign-in
+ * (the courses layout), so it survives the sign-in dialog unmounting
+ */
+export const NewAccountNameDialog = () => {
+  const name = useSyncExternalStore(
+    subscribeName,
+    () => pendingName,
+    () => null
+  )
+  return (
+    <Dialog
+      variant="stacked"
+      open={name !== null}
+      onOpenChange={(next) => !next && setPendingName(null)}
+    >
+      <DialogContent className="flow block max-w-md">
+        {name !== null && (
+          <NameStep initial={name} onDone={() => setPendingName(null)} />
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 const loadWalletSign = () => import("./wallet-sign")
 
@@ -54,23 +208,48 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     void loadWalletSign()
   }, [])
 
-  const finish = async () => {
-    refetch()
-    await onSignedIn?.()
+  const close = () => {
     setOpen(false)
     setHidden(false)
   }
 
+  // `newAccount`: a guest's first passkey keeps the guest's older account
+  // row, so the timing below can't tell it's new
+  const finish = async (newAccount = false) => {
+    refetch()
+    await onSignedIn?.()
+    close()
+    try {
+      const { data } = await authClient.getSession()
+      if (
+        data &&
+        (newAccount ||
+          new Date(data.session.createdAt).getTime() -
+            new Date(data.user.createdAt).getTime() <
+            NEW_ACCOUNT_MS) &&
+        isGeneratedName(data.user.name)
+      )
+        setPendingName(data.user.name)
+    } catch {
+      // Signed in either way; the name can still be changed on the profile
+    }
+  }
+
   const run = async (
     action: () => Promise<{ error: unknown } | void>,
-    onFailed = () => setError(t("account-error"))
+    onFailed = () => setError(t("account-error")),
+    newAccount = false
   ) => {
     setBusy(true)
     setError(null)
     try {
+      await settleSession()
       const result = await action()
-      if (result?.error) onFailed()
-      else await finish()
+      // A rate limit: retrying now only fails again
+      if (result?.error && (result.error as { status?: number }).status === 429)
+        setError(t("account-error-busy"))
+      else if (result?.error) onFailed()
+      else await finish(newAccount)
     } catch (caught) {
       if (!isCancelled(caught)) setError(t("account-error"))
     } finally {
@@ -85,14 +264,17 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
     )
 
   const createWithPasskey = () =>
-    run(async () =>
-      authClient.passkey.addPasskey({
-        name: t("account-passkey-default-name"),
-        createSession: true,
-        fetchOptions: {
-          headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
-        },
-      })
+    run(
+      async () =>
+        authClient.passkey.addPasskey({
+          name: t("account-passkey-default-name"),
+          createSession: true,
+          fetchOptions: {
+            headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
+          },
+        }),
+      undefined,
+      true
     )
 
   return (
@@ -105,6 +287,7 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
           setError(null)
           setOfferCreate(false)
           setWalletStart(0)
+          setHidden(false)
         }
       }}
     >

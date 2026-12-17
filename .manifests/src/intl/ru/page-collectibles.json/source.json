@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-collectibles.json",
-  "generatedAt": "2026-12-01T04:21:39.541Z",
-  "rootHash": "0a165e704a3e",
+  "generatedAt": "2026-12-07T10:31:35.671Z",
+  "rootHash": "09866e6226d7",
   "tree": {
-    "contentHash": "f788a78ca161",
-    "anchorHash": "a9625fcc7dea",
+    "contentHash": "76edefdda54a",
+    "anchorHash": "cdeba3d03e1f",
     "children": {
       "page-collectibles-already-desc": {
         "contentHash": "14ad5df25dd5",
@@ -115,6 +115,14 @@
       },
       "page-collectibles-current-year-title": {
         "contentHash": "07e958351b97",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-collectibles-design-badge-alt": {
+        "contentHash": "77bf590d55dc",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-collectibles-developer-badge-alt": {
+        "contentHash": "0480a6fdc2bf",
         "anchorHash": "e3b0c44298fc"
       },
       "page-collectibles-get-started": {
@@ -279,6 +287,10 @@
         "contentHash": "7cf3e2651d69",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-collectibles-translations-badge-alt": {
+        "contentHash": "89652adbd5e4",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-collectibles-translations-badge-desc": {
         "contentHash": "5c6c9c6830be",
         "anchorHash": "e3b0c44298fc"
@@ -289,6 +301,10 @@
       },
       "page-collectibles-translations-title": {
         "contentHash": "266a41b90d4f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-collectibles-writing-badge-alt": {
+        "contentHash": "229573338882",
         "anchorHash": "e3b0c44298fc"
       }
     },
@@ -317,6 +333,8 @@
       "page-collectibles-contributor-img-alt",
       "page-collectibles-contributor-progress-label",
       "page-collectibles-current-year-title",
+      "page-collectibles-design-badge-alt",
+      "page-collectibles-developer-badge-alt",
       "page-collectibles-get-started",
       "page-collectibles-hero-description",
       "page-collectibles-hero-header",
@@ -348,10 +366,12 @@
       "page-collectibles-translations-10000",
       "page-collectibles-translations-250",
       "page-collectibles-translations-50000",
+      "page-collectibles-translations-badge-alt",
       "page-collectibles-translations-badge-desc",
       "page-collectibles-translations-desc",
-      "page-collectibles-translations-title"
+      "page-collectibles-translations-title",
+      "page-collectibles-writing-badge-alt"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "8aa90e6816f71e8f865968607e1e9696832ff1ae"
 }

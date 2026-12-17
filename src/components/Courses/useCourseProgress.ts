@@ -2,6 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from "react"
 
+import { forgetGuest } from "../Account/api"
+
 import { clearPendingUpload, queueProgressUpload } from "./account-sync"
 import {
   flagProgress,
@@ -211,6 +213,7 @@ export const useCourseProgress = () => {
     writeStoredProgress(INITIAL_PROGRESS)
     clearPendingUpload()
     flagProgress(false)
+    void forgetGuest()
   }
 
   return {

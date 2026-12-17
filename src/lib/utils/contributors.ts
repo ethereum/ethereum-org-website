@@ -52,8 +52,6 @@ export const getAppPageContributorInfo = async (
   pagePath: string,
   locale: Lang
 ) => {
-  // TODO: Incorporate Crowdin contributor information
-
   const contributorsData = await getStaticGitHubContributors()
   const gitHubContributors = contributorsData?.appPages[pagePath] ?? []
 
@@ -78,8 +76,16 @@ export const getAppPageContributorInfo = async (
   //   )
   // }
 
+  // Pages rebuilt from markdown keep their Crowdin translators
+  const crowdinContributors = convertToFileContributorFromCrowdin(
+    getCrowdinContributors(join(CONTENT_PATH, pagePath), locale)
+  )
+
   return {
-    contributors: sortTeamToEnd(uniqueGitHubContributors),
+    contributors: [
+      ...crowdinContributors,
+      ...sortTeamToEnd(uniqueGitHubContributors),
+    ],
     lastEditDate: latestCommitDate,
     lastEditLocaleTimestamp,
   }

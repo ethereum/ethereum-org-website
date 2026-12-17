@@ -39,6 +39,14 @@ Gizlilik odaklı [blokzincir](/glossary/#blockchain) ağları, sıfır bilgi tek
 
 **Sıfır bilgi ispatları, halka açık blokzincirlerdeki işlemleri anonimleştirmek için de uygulanmaktadır**. Buna bir örnek, kullanıcıların Ethereum üzerinde özel işlemler gerçekleştirmesine olanak tanıyan merkeziyetsiz, gözetimsiz bir hizmet olan Tornado Cash'tir. Tornado Cash, işlem ayrıntılarını gizlemek ve finansal gizliliği garanti etmek için sıfır bilgi ispatlarını kullanır. Ne yazık ki, bunlar "isteğe bağlı" gizlilik araçları oldukları için yasa dışı faaliyetlerle ilişkilendirilmektedirler. Bunun üstesinden gelmek için, gizliliğin eninde sonunda halka açık blokzincirlerde varsayılan hale gelmesi gerekir. [Ethereum'da gizlilik](/privacy/) hakkında daha fazla bilgi edinin.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aralık 2026:** Tornado Cash'in ispatları, Ethereum Vakfı'nın [artık güvensiz olarak kabul edilmesi gerektiğini](https://blog.ethereum.org/2026/12/06/bn254-security-warning) söylediği bir eliptik eğri olan BN254'e dayanmaktadır. Kullanıcılarına önümüzdeki haftalarda fonlarını sakince çekmeleri tavsiye edilmektedir. Aynı eğri, aşağıda açıklanan Semaphore ve MACI dahil olmak üzere diğer birçok sıfır bilgi sisteminin temelini oluşturmaktadır.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ### Kimlik koruması {#identity-protection}
 
 Mevcut kimlik yönetimi sistemleri kişisel bilgileri riske atmaktadır. Sıfır bilgi ispatları, bireylerin hassas ayrıntıları korurken kimliklerini doğrulamalarına yardımcı olabilir.

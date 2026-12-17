@@ -45,10 +45,16 @@ const exposed = (scope: Scope | "", nft: (typeof NFTS)[number]) => {
   return false
 }
 
-const NftApprovalWidget = ({ onAnswer, locked, wrong }: WidgetProps) => {
+const NftApprovalWidget = ({
+  onAnswer,
+  locked,
+  wrong,
+  reveal,
+}: WidgetProps) => {
   const t = useTranslations("page-courses")
   const listLabelId = useId()
-  const [picked, setPicked] = useState<Scope | "">("")
+  const [own, setPicked] = useState<Scope | "">("")
+  const picked = reveal ? ANSWER : own
 
   const resultFor = (id: Scope): PickResult | undefined => {
     if (id !== picked) return undefined

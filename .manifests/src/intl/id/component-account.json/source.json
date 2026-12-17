@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/component-account.json",
-  "generatedAt": "2026-11-26T15:02:28.169Z",
-  "rootHash": "3b27ac9e7641",
+  "generatedAt": "2026-12-07T10:31:43.981Z",
+  "rootHash": "b83b23194f32",
   "tree": {
-    "contentHash": "e2278338712d",
-    "anchorHash": "c66fdec2febf",
+    "contentHash": "13f7813e7346",
+    "anchorHash": "f4d41ff5537b",
     "children": {
       "account-continue-title": {
         "contentHash": "f2fe3e7a3a87",
@@ -41,6 +41,10 @@
       },
       "account-error": {
         "contentHash": "3ccd9d6586ef",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-error-busy": {
+        "contentHash": "8ec61e616d7e",
         "anchorHash": "e3b0c44298fc"
       },
       "account-passkey-default-name": {
@@ -214,6 +218,22 @@
         "contentHash": "c9d799a93423",
         "anchorHash": "e3b0c44298fc"
       },
+      "account-name-step-title": {
+        "contentHash": "352b3b746e7a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-step-description": {
+        "contentHash": "0bdb4b46e5e2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-shuffle": {
+        "contentHash": "d1550d9ebead",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "account-name-step-continue": {
+        "contentHash": "31fbef162594",
+        "anchorHash": "e3b0c44298fc"
+      },
       "account-name-edit": {
         "contentHash": "e6868d03ec2a",
         "anchorHash": "e3b0c44298fc"
@@ -229,6 +249,7 @@
       "account-wallet-statement",
       "account-wallet-taken",
       "account-error",
+      "account-error-busy",
       "account-passkey-default-name",
       "account-methods-title",
       "account-methods-hint",
@@ -261,8 +282,12 @@
       "account-name-link",
       "account-name-reserved",
       "account-name-language",
+      "account-name-step-title",
+      "account-name-step-description",
+      "account-name-shuffle",
+      "account-name-step-continue",
       "account-name-edit"
     ]
   },
-  "sourceCommitSha": "01d9bbb68daf967f8383bdea4591448682bbd542"
+  "sourceCommitSha": "8aa90e6816f71e8f865968607e1e9696832ff1ae"
 }

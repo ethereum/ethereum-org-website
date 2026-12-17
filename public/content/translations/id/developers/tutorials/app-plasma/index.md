@@ -13,6 +13,14 @@ lang: id
 published: 2025-10-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Desember 2026:** Pemverifikasi Solidity yang disebarkan oleh tutorial ini (`HonkVerifier`, dihasilkan oleh Barretenberg) memeriksa bukti pada BN254, sebuah kurva eliptik yang menurut Yayasan Ethereum [sekarang harus dianggap tidak aman](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Tutorial ini masih berfungsi untuk mempelajari bagaimana bukti tanpa pengetahuan diterapkan dalam sebuah aplikasi. Jalankan pada rantai lokal atau testnet, dan jangan gunakan desain ini untuk menyimpan nilai nyata.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Pengantar {#introduction}
 
 Berbeda dengan [rollup](/developers/docs/scaling/zk-rollups/), [Plasma](/developers/docs/scaling/plasma) menggunakan mainnet Ethereum untuk integritas, tetapi tidak untuk ketersediaan. Dalam artikel ini, kita menulis aplikasi yang berperilaku seperti Plasma, dengan Ethereum menjamin integritas (tidak ada perubahan yang tidak sah) tetapi tidak untuk ketersediaan (komponen terpusat dapat mati dan melumpuhkan seluruh sistem).

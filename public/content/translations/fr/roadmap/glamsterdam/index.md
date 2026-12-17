@@ -15,7 +15,7 @@ La mise à jour Glamsterdam n'est qu'une étape dans les objectifs de développe
 
 La prochaine mise à jour Glamsterdam [d'Ethereum](/) est conçue pour ouvrir la voie à la prochaine génération de mise à l'échelle. Glamsterdam tire son nom de la combinaison de « Amsterdam » (mise à jour de la couche d'exécution, nommée d'après un précédent lieu de Devconnect) et de « Gloas » (mise à jour de la couche de consensus, nommée d'après une étoile).
 
-Glamsterdam est en ligne sur le réseau de test Sepolia depuis le 6 octobre 2026. L'[annonce de la Fondation Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirme l'activation de Hoodi pour le **15 décembre 2026 à 19:12:24 UTC** (époque 143 616). La limite de gaz de bloc de Hoodi devrait passer à 200 millions à la même époque, correspondant à Sepolia. **L'activation sur le Réseau principal n'est pas encore programmée.** Suivez la [chronologie de Glamsterdam sur Forkcast](https://forkcast.org/upgrade/glamsterdam) pour suivre les progrès.
+Glamsterdam est en ligne sur le réseau de test Sepolia depuis le 6 octobre 2026. L'[annonce de la Fondation Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirme l'activation de Hoodi pour le **15 décembre 2026 à 19:12:24 UTC** (époque 143 616). La limite de gaz des blocs de Hoodi devrait passer à 200 millions à la même époque, s'alignant ainsi sur Sepolia. Les développeurs principaux ont **provisoirement fixé l'activation sur le Réseau principal au 26 janvier 2027**, si la mise à jour Hoodi se déroule sans problème. Suivez le [calendrier de Glamsterdam sur Forkcast](https://forkcast.org/upgrade/glamsterdam) pour suivre l'avancement.
 
 Suite aux progrès réalisés lors de la mise à jour [Fusaka](/roadmap/fusaka/), Glamsterdam se concentre sur la mise à l'échelle de la couche 1 (L1) en réorganisant la façon dont le réseau traite les transactions et gère sa base de données croissante, mettant fondamentalement à jour la façon dont Ethereum crée et vérifie les blocs.
 
@@ -269,7 +269,7 @@ Ce changement empêcherait les échecs de synchronisation du réseau pendant les
 - **Aucune action requise pour vos ETH** : Il n'est pas nécessaire de convertir ou de mettre à niveau vos ETH suite à la mise à jour Glamsterdam. Les soldes de vos comptes resteront les mêmes, et les ETH que vous détenez actuellement resteront accessibles dans leur forme existante après le hard fork.
 - **Méfiez-vous des arnaques !** <Emoji text="⚠️" /> **toute personne vous demandant de « mettre à niveau » vos ETH essaie de vous arnaquer.** Vous n'avez rien à faire en relation avec cette mise à jour. Vos actifs resteront totalement inchangés. N'oubliez pas que rester informé est la meilleure défense contre les arnaques.
 
-[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/)
+[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/scams/)
 
 ### La mise à jour Glamsterdam affecte-elle tous les nœuds et validateurs Ethereum ? {#does-the-glamsterdam-upgrade-affect-all-ethereum-nodes-and-validators}
 

@@ -86,6 +86,26 @@ export function assertStampScope(opts: {
   )
 }
 
+/**
+ * How a file+locale pair is handled before any English diff. A stamp run never
+ * calls the model: a locale file with no manifest is seeded (copy translated
+ * elsewhere), a missing locale file is skipped.
+ */
+export function routePair(opts: {
+  mode: string
+  stampOnly: boolean
+  hasLocale: boolean
+  hasManifest: boolean
+}): "seed" | "full" | "skip" | "incremental" {
+  if (opts.stampOnly) {
+    if (!opts.hasLocale) return "skip"
+    return opts.hasManifest ? "incremental" : "seed"
+  }
+  if (opts.mode === "full" || !opts.hasLocale || !opts.hasManifest)
+    return "full"
+  return "incremental"
+}
+
 assertStampScope({
   stampOnly,
   targetPaths,

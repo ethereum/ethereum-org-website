@@ -8,6 +8,7 @@
   "account-wallet-statement": "登入 ethereum.org。此簽章不需花費任何費用，也無法轉移資金。",
   "account-wallet-taken": "此錢包已被另一個帳戶使用。",
   "account-error": "發生錯誤。請再試一次。",
+  "account-error-busy": "目前嘗試次數過多。請稍後再試。",
   "account-passkey-default-name": "通行密鑰",
   "account-methods-title": "登入方式",
   "account-methods-hint": "新增第二個通行密鑰或錢包作為備份，這樣遺失裝置就不會遺失你的帳戶。",
@@ -40,5 +41,9 @@
   "account-name-link": "名稱不能看起來像連結或電子郵件地址。",
   "account-name-reserved": "該名稱可能會被誤認為 ethereum.org 或其團隊。請嘗試其他名稱。",
   "account-name-language": "該名稱包含我們不允許的字詞。請嘗試其他名稱。",
+  "account-name-step-title": "選擇顯示名稱",
+  "account-name-step-description": "這是你在個人檔案上顯示的名稱。我們為你挑選了一個作為開始：你可以保留它、隨機換一個，或是輸入你自己的名稱。你可以隨時在個人檔案中更改它。",
+  "account-name-shuffle": "建議其他名稱",
+  "account-name-step-continue": "繼續",
   "account-name-edit": "編輯顯示名稱"
 }

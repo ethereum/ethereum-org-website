@@ -110,6 +110,8 @@ export interface TranslateFileOptions {
   useNormalizer?: boolean
   /** Content has been normalized with HTML-PLACEHOLDER tags (set internally) */
   normalized?: boolean
+  /** A rule appended to the format rules for this call only */
+  extraRule?: string
 }
 
 /** Inert value associated with a placeholder (URL, path, className, etc.) */
@@ -1260,6 +1262,7 @@ async function callGemini(
     glossaryTerms,
     htmlExtracted,
     normalized,
+    extraRule,
   } = options
 
   const languageName = LANGUAGE_NAMES[targetLanguage] || targetLanguage
@@ -1272,6 +1275,7 @@ async function callGemini(
     glossaryTerms,
     htmlExtracted,
     normalized,
+    extraRule,
   })
   let prompt = basePrompt
   // chunkProse / chunkJson only exceed MAX_CHUNK_BYTES for a unit they cannot

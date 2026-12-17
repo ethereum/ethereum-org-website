@@ -16,6 +16,14 @@ lang: de
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dezember 2026:** Zokrates generiert standardmäßig Verifizierer über BN254, und das ist der Verifizierer, den dieses Tutorial bereitstellt. Die Ethereum Foundation sagt, dass BN254 [nun als unsicher behandelt werden sollte](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Das Tutorial ist dennoch nützlich, um das Muster zu erlernen. Führen Sie es auf einer lokalen Chain oder einem Testnetz aus und verlassen Sie sich nicht auf diesen Verifizierer, um etwas von Wert zu schützen.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Es gibt keine Geheimnisse auf der Blockchain_. Alles, was auf der Blockchain veröffentlicht wird, ist für jeden offen lesbar. Dies ist notwendig, da die Blockchain darauf basiert, dass jeder sie verifizieren kann. Spiele sind jedoch oft auf einen geheimen Zustand angewiesen. Zum Beispiel ergibt das Spiel [Minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) absolut keinen Sinn, wenn man einfach einen Blockchain-Explorer aufrufen und die Karte sehen kann.
 
 Die einfachste Lösung besteht darin, eine [Serverkomponente](/developers/tutorials/server-components/) zu verwenden, um den geheimen Zustand zu speichern. Der Grund, warum wir die Blockchain nutzen, ist jedoch, Betrug durch den Spieleentwickler zu verhindern. Wir müssen die Ehrlichkeit der Serverkomponente sicherstellen. Der Server kann einen Hash des Zustands bereitstellen und [Zero-Knowledge-Beweise](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) verwenden, um zu beweisen, dass der Zustand, der zur Berechnung des Ergebnisses eines Zuges verwendet wurde, der richtige ist.

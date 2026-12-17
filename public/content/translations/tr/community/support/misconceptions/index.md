@@ -29,8 +29,8 @@ Bunun anlamı şudur:
 
 Bu nedenle kurtarma ifadenizi korumak kritik öneme sahiptir. Cüzdanınıza erişmenin tek yolu budur. Kaybolur veya çalınırsa, hiçbir kurtarma seçeneği yoktur.
 
-<DocLink href="/security/">
-  Ethereum güvenliği ve dolandırıcılığı önleme
+<DocLink href="/security/ethereum/">
+  Kriptonuzu nasıl güvende tutarsınız
 </DocLink>
 
 ## Hâlâ Ethereum madenciliği yapabilir miyim? {#no-mining}
@@ -66,6 +66,6 @@ Bununla birlikte, Ethereum veya ethereum.org'dan hiç kimse asla:
 
 Yardıma ihtiyacınız varsa, yardımcı olabilecek gerçek topluluklar [destek sayfasında](/community/support/) listelenmiştir. Bunlar gönüllüler tarafından yürütülen açık topluluklardır; resmi destek kanalları değildir.
 
-<DocLink href="/security/">
-  Ethereum güvenliği ve dolandırıcılığı önleme
+<DocLink href="/security/scams/">
+  Kripto dolandırıcılıkları nasıl tespit edilir
 </DocLink>

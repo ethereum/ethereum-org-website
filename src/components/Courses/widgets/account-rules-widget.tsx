@@ -71,15 +71,16 @@ const outcomes = (rules: Rules) => {
  * Puzzle: pick rules that stop a thief and a lost key without blocking an
  * everyday payment. Only a daily limit plus recovery contacts does all three.
  */
-const AccountRulesWidget = ({ onAnswer, locked }: WidgetProps) => {
+const AccountRulesWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const amount = numberFormat(useLocale()).format(LIMIT_ETH)
-  const [rules, setRules] = useState<Rules>(OFF)
+  const [own, setRules] = useState<Rules>(OFF)
+  const rules: Rules = reveal ? { ...OFF, limit: true, contacts: true } : own
   const situations = outcomes(rules)
 
   const toggle = (id: RuleId) => {
-    const next = { ...rules, [id]: !rules[id] }
+    const next = { ...own, [id]: !own[id] }
     setRules(next)
     const [coffee, thief, lost] = outcomes(next)
     onAnswer({

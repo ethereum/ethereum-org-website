@@ -400,3 +400,43 @@ export function extractPlaceholderData(tree: TreeNode): {
 // Re-export types consumers need
 export type { DiffEntry, DiffResult, TreeManifest, TreeNode, ValidationResult }
 export { MANIFEST_VERSION }
+
+/**
+ * The manifests a translated locale file is recorded with, from current
+ * English: a full run's, or a seed's for copy translated outside the pipeline.
+ */
+export function seedManifests(
+  englishContent: string,
+  sourceFile: string,
+  format: "markdown" | "json",
+  locale: string,
+  sourceCommitSha: string,
+  placeholders?: {
+    placeholderOrder: string[]
+    placeholderMap: Record<
+      string,
+      { type: string; values: Record<string, string> }
+    >
+  } | null
+): { source: string; translation: string | null } {
+  const source =
+    format === "markdown"
+      ? buildMarkdownManifest(englishContent, sourceFile, sourceCommitSha)
+      : buildJsonManifest(englishContent, sourceFile, sourceCommitSha)
+  const data =
+    placeholders ??
+    (format === "json"
+      ? extractPlaceholderData(parseEnglishJson(englishContent))
+      : null)
+  if (!data) return { source, translation: null }
+  const translation = buildLocaleTranslationManifest({
+    locale,
+    englishManifestHash: JSON.parse(source).rootHash,
+    placeholderOrder: data.placeholderOrder,
+    placeholderMap: data.placeholderMap,
+    sections: {
+      _all: { translatedAt: new Date().toISOString(), status: "success" },
+    },
+  })
+  return { source, translation }
+}

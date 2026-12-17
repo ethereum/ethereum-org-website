@@ -17,4 +17,10 @@ export interface WidgetProps {
    * Single-pick widgets mark only the learner's pick, never the right one.
    */
   wrong?: boolean
+  /**
+   * The learner asked to see the answer: render a right answer in place of
+   * their own (derived at render, not copied into state) and stay frozen.
+   * Comes with `locked`; never calls `onAnswer` on its own
+   */
+  reveal?: boolean
 }

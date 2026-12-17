@@ -9,6 +9,14 @@ lang: pl
 published: 2025-03-15
 ---
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Grudzień 2026:** Zokrates domyślnie generuje weryfikatory dla BN254 i to właśnie taki weryfikator jest wdrażany w tym samouczku. Fundacja Ethereum twierdzi, że BN254 [powinno być teraz traktowane jako niezabezpieczone](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Samouczek jest nadal przydatny do nauki tego wzorca. Uruchom go w lokalnym łańcuchu lub sieci testowej i nie polegaj na tym weryfikatorze w celu ochrony czegokolwiek wartościowego.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 _Na blockchainie nie ma tajemnic_. Wszystko, co jest publikowane na blockchainie, jest otwarte dla każdego do przeczytania. Jest to konieczne, ponieważ blockchain opiera się na tym, że każdy może go zweryfikować. Jednak gry często opierają się na tajnym stanie. Na przykład gra w [sapera](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) nie ma absolutnie żadnego sensu, jeśli możesz po prostu wejść do eksploratora blockchain i zobaczyć mapę.
 
 Najprostszym rozwiązaniem jest użycie [komponentu serwerowego](/developers/tutorials/server-components/) do przechowywania tajnego stanu. Jednak powodem, dla którego używamy blockchaina, jest zapobieganie oszustwom ze strony twórcy gry. Musimy zapewnić uczciwość komponentu serwerowego. Serwer może dostarczyć hash stanu i użyć [dowodów z wiedzą zerową](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important), aby udowodnić, że stan użyty do obliczenia wyniku ruchu jest prawidłowy.

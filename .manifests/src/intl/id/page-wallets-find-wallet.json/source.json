@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets-find-wallet.json",
-  "generatedAt": "2026-12-01T04:28:10.280Z",
-  "rootHash": "57193dcac9ea",
+  "generatedAt": "2026-12-14T23:05:34.845Z",
+  "rootHash": "0985d063f7d7",
   "tree": {
-    "contentHash": "072a7f7cc95a",
-    "anchorHash": "c4a12feb3223",
+    "contentHash": "420aff30a569",
+    "anchorHash": "af0a08b5420a",
     "children": {
       "page-find-wallet-description": {
         "contentHash": "87fd5cc5aa8b",
@@ -84,7 +84,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-open-source-desc": {
-        "contentHash": "3ba181ad2c45",
+        "contentHash": "b020b511e30f",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-find-wallet-source-available": {
+        "contentHash": "b934df3582d3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-non-custodial": {
@@ -525,12 +529,16 @@
         "contentHash": "685369520128",
         "anchorHash": "e3b0c44298fc"
       },
+      "page-find-wallet-methodology-criterion-pricing": {
+        "contentHash": "01de0a2b9db8",
+        "anchorHash": "e3b0c44298fc"
+      },
       "page-find-wallet-methodology-criterion-contact": {
         "contentHash": "a59303094e3a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-eip1559": {
-        "contentHash": "6c62c791cbe1",
+        "contentHash": "7a38980f417a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-find-wallet-methodology-criterion-ux": {
@@ -828,6 +836,7 @@
       "page-find-wallet-results-label",
       "page-find-wallet-open-source",
       "page-find-wallet-open-source-desc",
+      "page-find-wallet-source-available",
       "page-find-wallet-non-custodial",
       "page-find-wallet-non-custodial-desc",
       "page-find-wallet-hardware-wallet-support",
@@ -934,6 +943,7 @@
       "page-find-wallet-methodology-criterion-track-record",
       "page-find-wallet-methodology-criterion-maintenance",
       "page-find-wallet-methodology-criterion-honest-info",
+      "page-find-wallet-methodology-criterion-pricing",
       "page-find-wallet-methodology-criterion-contact",
       "page-find-wallet-methodology-criterion-eip1559",
       "page-find-wallet-methodology-criterion-ux",
@@ -964,5 +974,5 @@
       "page-find-wallet-fee-value-variable"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
 }

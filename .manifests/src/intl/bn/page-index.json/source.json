@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-index.json",
-  "generatedAt": "2026-12-01T04:24:17.921Z",
-  "rootHash": "33c6d5656dd6",
+  "generatedAt": "2026-12-11T23:01:52.574Z",
+  "rootHash": "2f293780d365",
   "tree": {
-    "contentHash": "8530c9b2ae03",
-    "anchorHash": "aaa5d70fd1da",
+    "contentHash": "062d315498ba",
+    "anchorHash": "d1e7635fb585",
     "children": {
       "page-index-meta-title": {
         "contentHash": "2de94f4fbe78",
@@ -596,6 +596,68 @@
       "page-index-latest-updates-cta": {
         "contentHash": "267e5558ef02",
         "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-title": {
+        "contentHash": "7a4021142357",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-description": {
+        "contentHash": "d302c3d4751e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-label": {
+        "contentHash": "2b065c7c9ce4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-value": {
+        "contentHash": "4f9f0dabcd26",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-today-description": {
+        "contentHash": "e3ea83fda1ae",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-label": {
+        "contentHash": "978354db0c00",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-value": {
+        "contentHash": "833b8463fef2",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-target-description": {
+        "contentHash": "5e714730ade5",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-label": {
+        "contentHash": "c16b2fe41a44",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-value": {
+        "contentHash": "d87183a2bb24",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-track-record-description": {
+        "contentHash": "04af8473f7db",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-cta-primary": {
+        "contentHash": "e50afc78d1ac",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-cta-security": {
+        "contentHash": "31779211577e",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-index-futureproof-pill": {
+        "contentHash": "18d52e7944b9",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "6c7a9c3065b3",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
       }
     },
     "childrenOrder": [
@@ -704,8 +766,22 @@
       "page-index-get-started-enterprise-cta",
       "page-index-simulator-cta",
       "page-index-latest-updates-title",
-      "page-index-latest-updates-cta"
+      "page-index-latest-updates-cta",
+      "page-index-futureproof-title",
+      "page-index-futureproof-description",
+      "page-index-futureproof-today-label",
+      "page-index-futureproof-today-value",
+      "page-index-futureproof-today-description",
+      "page-index-futureproof-target-label",
+      "page-index-futureproof-target-value",
+      "page-index-futureproof-target-description",
+      "page-index-futureproof-track-record-label",
+      "page-index-futureproof-track-record-value",
+      "page-index-futureproof-track-record-description",
+      "page-index-futureproof-cta-primary",
+      "page-index-futureproof-cta-security",
+      "page-index-futureproof-pill"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "5caa986d5ae7462b9e026934b3efed8025851df1"
 }

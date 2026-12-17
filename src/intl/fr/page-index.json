@@ -104,5 +104,19 @@
   "page-index-get-started-enterprise-cta": "Explorer pour les entreprises",
   "page-index-simulator-cta": "Essayer d'autres guides",
   "page-index-latest-updates-title": "Dernières mises à jour d'Ethereum",
-  "page-index-latest-updates-cta": "Voir plus"
+  "page-index-latest-updates-cta": "Voir plus",
+  "page-index-futureproof-title": "Préparer Ethereum à l'informatique quantique et à l'IA",
+  "page-index-futureproof-description": "Ethereum est aujourd'hui à l'abri des ordinateurs quantiques et de l'IA. Il se prépare à ce moment depuis des années, et ce travail s'accélère maintenant. Les chercheurs, les développeurs et les équipes clientes mettent à niveau la cryptographie du réseau, afin qu'Ethereum reste sécurisé sans compromettre ses valeurs fondamentales.",
+  "page-index-futureproof-today-label": "Aujourd'hui",
+  "page-index-futureproof-today-value": "Sécurisé",
+  "page-index-futureproof-today-description": "Aucun ordinateur quantique connu à ce jour ne peut casser les signatures d'Ethereum.",
+  "page-index-futureproof-target-label": "Objectif",
+  "page-index-futureproof-target-value": "Premier semestre 2027",
+  "page-index-futureproof-target-description": "Un objectif ambitieux, mais réalisable.",
+  "page-index-futureproof-track-record-label": "Déjà fait",
+  "page-index-futureproof-track-record-value": "Zéro temps d'arrêt",
+  "page-index-futureproof-track-record-description": "La Fusion a changé le moteur d'Ethereum en plein vol. Cette fois, nous allons changer les serrures.",
+  "page-index-futureproof-cta-primary": "Explorer la Mission PQAI",
+  "page-index-futureproof-cta-security": "Rester en sécurité",
+  "page-index-futureproof-pill": "Ethereum se prépare à l'informatique quantique et à l'IA. <strong>Voir le plan</strong>"
 }

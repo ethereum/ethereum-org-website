@@ -1,6 +1,7 @@
 import * as fs from "fs"
 import * as path from "path"
 
+import { changedJsonKeys } from "./lib/gates"
 import {
   applyBlockComments,
   type BlockComment,
@@ -730,18 +731,26 @@ function fixTickerTranspositions(content: string): {
 }
 
 /**
- * Restore capitals on digit-bearing acronyms (L1, L2s, ERC20) that English
- * writes in capitals and never in lower case (known-patterns #53, #111).
+ * Restore the casing of digit-bearing acronyms (L1, L2s, ERC20, ETH2,
+ * EIP-7702) that English writes in capitals and never in another casing
+ * (known-patterns #53, #111, #151: `Eth2` from the glossary's casing).
  */
 function fixLowercasedAcronyms(
   translated: string,
   english: string
 ): { content: string; fixCount: number } {
-  const lowerRe = (acronym: string) =>
+  const variantRe = (acronym: string) =>
     new RegExp(
-      `(?<![A-Za-z0-9_/#.={"\\-])${escapeRegex(acronym.toLowerCase())}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
-      "g"
+      `(?<![A-Za-z0-9_/#.=\\-])${escapeRegex(acronym)}(s?)(?![A-Za-z0-9_/]|[-.][A-Za-z0-9])`,
+      "gi"
     )
+  // A lower-case form after `"` or `{` is a slug, attribute value or ICU arg
+  const misCased = (acronym: string, match: string, before = "") => {
+    const word = match.slice(0, acronym.length)
+    return (
+      word !== acronym && !(word === word.toLowerCase() && /["{]/.test(before))
+    )
+  }
   const englishProse = english
     .split(CODE_SPLIT_RE)
     .filter((_, i) => i % 2 === 0)
@@ -750,20 +759,28 @@ function fixLowercasedAcronyms(
     ...new Set(
       [
         ...englishProse.matchAll(
-          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*)s?(?![A-Za-z0-9])/g
+          /(?<![A-Za-z0-9])([A-Z]+[0-9][A-Z0-9]*|[A-Z]{2,}-[0-9]+[A-Z0-9]*)s?(?![A-Za-z0-9])/g
         ),
       ].map((m) => m[1])
     ),
-  ].filter((acronym) => !lowerRe(acronym).test(englishProse))
+  ].filter((acronym) =>
+    [...englishProse.matchAll(variantRe(acronym))].every(
+      (m) => !misCased(acronym, m[0], englishProse[m.index - 1])
+    )
+  )
 
   let fixCount = 0
-  const parts = translated.split(CODE_SPLIT_RE)
+  const parts = translated.split(OPAQUE_SPLIT_RE)
   for (let i = 0; i < parts.length; i += 2) {
     for (const acronym of acronyms) {
-      parts[i] = parts[i].replace(lowerRe(acronym), (_, plural) => {
-        fixCount++
-        return acronym + plural
-      })
+      parts[i] = parts[i].replace(
+        variantRe(acronym),
+        (match, plural: string, offset: number, text: string) => {
+          if (!misCased(acronym, match, text[offset - 1])) return match
+          fixCount++
+          return acronym + plural
+        }
+      )
     }
     // ETHGlossary's `layer 2 (l2)` entries inject the parenthetical even where
     // English has no acronym; a lowercase one is never right.
@@ -776,6 +793,190 @@ function fixLowercasedAcronyms(
     )
   }
   return { content: parts.join(""), fixCount }
+}
+
+/** What an abbreviation strip never touches: code, link targets, URLs, href/src values. */
+const ABBR_PROTECTED_RE = new RegExp(
+  [
+    CODE_SPLIT_RE.source,
+    String.raw`\]\([^)\s]*(?:\([^)\s]*\)[^)\s]*)*\)`,
+    String.raw`https?:\/\/[^\s<>"'\]]+`,
+    String.raw`\b(?:href|src)=(?:"[^"]*"|'[^']*')`,
+  ].join("|"),
+  "g"
+)
+// ABBR_PROTECTED_RE as one capturing group, to split prose from what it protects
+const OPAQUE_SPLIT_RE = new RegExp(
+  `(${ABBR_PROTECTED_RE.source.replace(/^\(/, "(?:")})`
+)
+// Groups: 1 space before, 2 token, 3 space after; bidi isolates count as space
+const ADDED_ABBR_RE =
+  /([ \t\u00A0\u3000\u2066-\u2069]*)[(\uFF08][\u2066-\u2069]*([A-Za-z0-9]{2,6})[\u2066-\u2069]*[)\uFF09]([ \t\u00A0\u3000\u2066-\u2069]*)/g
+const NO_SPACE_SCRIPT_RE =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\uFF00-\uFFEF]/u
+const ISOLATE_RE = /[\u2066-\u2069]/g
+// Added on purpose: `(EN)` marks a link to an English-only page
+const KEPT_ABBREVIATIONS = new Set(["EN"])
+
+/** Two or more capitals, or a capital and a digit: PoS, L1, EVM, ZK. */
+function isAbbreviationToken(token: string): boolean {
+  const upper = (token.match(/[A-Z]/g) ?? []).length
+  return upper >= 2 || (upper === 1 && /\d/.test(token))
+}
+
+/**
+ * Isolates around a removed parenthetical: an opener before it and a closer
+ * after it wrapped only the parenthetical and go with it; the rest stay.
+ */
+function survivingIsolates(lead: string, trail: string) {
+  const before = lead.match(ISOLATE_RE) ?? []
+  const after = trail.match(ISOLATE_RE) ?? []
+  // Pair the openers nearest the parenthetical with the closers right after it
+  while (before.length && before.at(-1) !== "\u2069" && after[0] === "\u2069") {
+    before.pop()
+    after.shift()
+  }
+  return {
+    before: before.join(""),
+    after: after.join(""),
+    space: trail.replace(ISOLATE_RE, ""),
+  }
+}
+
+/**
+ * Drop an `(ABBR)` the translation added where the English unit has neither
+ * `(ABBR)` nor the bare token: the model appends the glossary's abbreviation
+ * to a long form English spells out (known-patterns #112, #142). `context`
+ * is the translated unit `translated` belongs to, when it is only a part.
+ */
+function stripAddedAbbreviations(
+  translated: string,
+  english: string,
+  context = translated
+): { content: string; fixCount: number } {
+  let fixCount = 0
+  const tokenRe = (token: string, flags = "") =>
+    new RegExp(
+      `(?<![A-Za-z0-9])${escapeRegex(token.replace(/s$/, ""))}s?(?![A-Za-z0-9])`,
+      flags
+    )
+  const englishText = english.replace(/\{#[^}]*\}/g, " ")
+  // Case-blind in prose only: `web3` covers `(Web3)`, a `/pos/` URL not `(PoS)`
+  const englishProse = englishText.replace(ABBR_PROTECTED_RE, " ")
+  const tokens = (text: string) =>
+    [...text.matchAll(ADDED_ABBR_RE)].map((m) => m[2])
+  // The locale introduced the abbreviation and goes on to use it bare
+  const usedBare = (token: string) =>
+    (context.match(tokenRe(token, "g")) ?? []).length >
+    tokens(context).filter((t) => t === token).length
+  const inEnglish = (token: string) =>
+    tokenRe(token).test(englishText) ||
+    tokenRe(token, "i").test(englishProse) ||
+    usedBare(token)
+  // An English `(USA)` the locale rendered as `(AS)`: its parenthetical is not added
+  const localized = tokens(englishText).some(
+    (t) => isAbbreviationToken(t) && !tokenRe(t, "i").test(context)
+  )
+  if (localized) return { content: translated, fixCount }
+  const strip = (prose: string, before: string, after: string) =>
+    prose.replace(
+      ADDED_ABBR_RE,
+      (
+        match: string,
+        lead: string,
+        token: string,
+        trail: string,
+        offset: number
+      ) => {
+        const prev = offset > 0 ? prose[offset - 1] : before
+        if (!prev || /[\s[(]/.test(prev)) return match
+        // Inside emphasis (`**(WETH)**`) removal would leave bare markers
+        if (!lead && /[*_]/.test(prev)) return match
+        if (!isAbbreviationToken(token) || KEPT_ABBREVIATIONS.has(token))
+          return match
+        if (inEnglish(token)) return match
+        fixCount++
+        const next = prose[offset + match.length] ?? after
+        const iso = survivingIsolates(lead, trail)
+        // CJK on both sides joins; next to Latin or digits one space stays
+        const joined =
+          NO_SPACE_SCRIPT_RE.test(prev) &&
+          (!next || NO_SPACE_SCRIPT_RE.test(next))
+        return iso.before + (joined ? "" : iso.space) + iso.after
+      }
+    )
+  let out = ""
+  let last = 0
+  for (const m of translated.matchAll(ABBR_PROTECTED_RE)) {
+    out += strip(translated.slice(last, m.index), out.slice(-1), m[0][0]) + m[0]
+    last = m.index + m[0].length
+  }
+  out += strip(translated.slice(last), out.slice(-1), "")
+  return { content: out, fixCount }
+}
+
+/**
+ * {@link stripAddedAbbreviations} per section: a heading's section is judged
+ * against the English section with the same `{#id}` (the whole English file
+ * when it has none), the text before the first heading against English's.
+ * With `baseline`, only prose lines the locale file did not already have are
+ * touched: kept, restored and untouched lines stay as committed.
+ */
+function stripAddedAbbreviationsMd(
+  translated: string,
+  english: string,
+  baseline?: string
+): { content: string; fixCount: number } {
+  const sections = (md: string) => {
+    const lines = md.split("\n")
+    const prose = proseLineMask(lines)
+    const out: { id: string; lines: string[]; prose: boolean[] }[] = [
+      { id: "", lines: [], prose: [] },
+    ]
+    lines.forEach((line, i) => {
+      const id = prose[i] && line.match(/^#{1,6}\s.*\{#([^}\s]+)\}\s*$/)?.[1]
+      if (id) out.push({ id, lines: [], prose: [] })
+      const cur = out[out.length - 1]
+      cur.lines.push(line)
+      cur.prose.push(prose[i])
+    })
+    return out.filter((s) => s.lines.length)
+  }
+  const englishById = new Map(
+    sections(english).map((s) => [s.id, s.lines.join("\n")])
+  )
+  // A link target or URL copied from English is no new text
+  const mask = (line: string) =>
+    line.replace(ABBR_PROTECTED_RE, "\u0000").replace(/\{#[^}]*\}/g, "\u0000")
+  const committed = new Map<string, number>()
+  for (const line of baseline?.split("\n").map(mask) ?? [])
+    committed.set(line, (committed.get(line) ?? 0) + 1)
+  let fixCount = 0
+  const content = sections(translated)
+    .map((s) => {
+      const en = englishById.get(s.id) ?? english
+      const text = s.lines.join("\n")
+      if (baseline === undefined) {
+        const r = stripAddedAbbreviations(text, en)
+        fixCount += r.fixCount
+        return r.content
+      }
+      return s.lines
+        .map((line, i) => {
+          const left = committed.get(mask(line)) ?? 0
+          if (left > 0) {
+            committed.set(mask(line), left - 1)
+            return line
+          }
+          if (!s.prose[i]) return line
+          const r = stripAddedAbbreviations(line, en, text)
+          fixCount += r.fixCount
+          return r.content
+        })
+        .join("\n")
+    })
+    .join("\n")
+  return { content, fixCount }
 }
 
 /**
@@ -2414,10 +2615,10 @@ function fixBlockComponentLineBreaks(md: string): {
     // Fix inline opening tags: <Component>content → <Component>\ncontent
     // Match any non-newline character after the tag (including other tags)
     // Use (?![A-Za-z]) after component name to prevent "Alert" matching "AlertTitle"
-    // Attribute values may hold JSX (`icon={<Fish />}`), so `>` inside `{}`
+    // `>` inside `{}` (`icon={<Fish />}`) or a quoted value (`title="A > B"`)
     // does not end the tag; a self-closing tag has no content to split off.
     const inlineOpenRe = new RegExp(
-      `(<${component}(?![A-Za-z])(?:[^>{]|\\{[^}]*\\})*>)([^\\n])`,
+      `(<${component}(?![A-Za-z])(?:[^>{"]|"[^"\\n]*"|\\{[^}]*\\})*>)([^\\n])`,
       "g"
     )
     inCode = codeOffsets(content)
@@ -2991,6 +3192,78 @@ function fixAsciiGuillemets(content: string): {
 }
 
 /**
+ * Mixed damage (`dir="ltr”»`): a smart quote right before `»` closes an
+ * ASCII-opened value, unless a later `"` before the next tag could close it
+ * (ru `title="«Проект “X”» и «Мерж»" href="/x"`).
+ */
+function closesMixedQuote(s: string, i: number, quote: string): boolean {
+  if (quote !== '"' || s[i + 1] !== "\u00BB") return false
+  if (!/[\u201C-\u201F]/.test(s[i])) return false
+  const lineEnd = s.indexOf("\n", i)
+  const rest = s.slice(
+    i + 2,
+    lineEnd < 0 ? i + 502 : Math.min(lineEnd, i + 502)
+  )
+  const tagAt = rest.search(/<\/?[A-Za-z]/)
+  let scope = tagAt < 0 ? rest : rest.slice(0, tagAt)
+  // A multi-line tag goes on below; in a blockquote a `>` line is prose
+  const next = s.slice(lineEnd + 1, lineEnd + 200)
+  const inQuote = s[s.lastIndexOf("\n", i) + 1] === ">"
+  if (
+    tagAt < 0 &&
+    lineEnd >= 0 &&
+    i + 2 + rest.length === lineEnd &&
+    (TAG_CONTINUES_RE.test(next) || (!inQuote && TAG_END_LINE_RE.test(next)))
+  ) {
+    scope += " >"
+  }
+  for (let k = 0; k < scope.length; k++) {
+    if (scope[k] !== '"') continue
+    // A quote right after `name=` opens a value; a link title quote ends with `)`
+    if (/=\s*$/.test(scope.slice(Math.max(0, k - 20), k))) continue
+    VALUE_CLOSE_RE.lastIndex = k + 1
+    if (VALUE_CLOSE_RE.test(scope)) return false
+  }
+  return true
+}
+
+const TAG_CONTINUES_RE = /^[ \t]*(?:[A-Za-z_$][\w:.$-]*\s*=|\/>)/
+const TAG_END_LINE_RE = /^[ \t]*>[ \t]*(?:\n|$)/
+
+/**
+ * True when offset `end` of `s` is inside a quoted attribute value of a
+ * still-open tag. Looks back at most 500 chars to stay O(local).
+ */
+function insideQuotedTagValue(s: string, end: number): boolean {
+  const floor = Math.max(0, end - 500)
+  let start = end - 1
+  while (
+    start >= floor &&
+    !(s[start] === "<" && /[A-Za-z]/.test(s[start + 1] ?? ""))
+  ) {
+    start--
+  }
+  if (start < floor) return false
+  // A quote opens a value only after `=`; an unquoted `»` may be the tag's `>`
+  let quote = ""
+  let prev = ""
+  for (let i = start; i < end; i++) {
+    const c = s[i]
+    if (quote) {
+      if (c === quote || closesMixedQuote(s, i, quote)) {
+        quote = ""
+      }
+    } else if ((c === '"' || c === "'") && prev === "=") {
+      quote = c
+    } else if (c === ">" || c === "\u00BB") {
+      return false
+    }
+    if (!/\s/.test(c)) prev = c
+  }
+  return quote !== ""
+}
+
+/**
  * Fix Unicode guillemets (U+00AB, U+00BB) that replace < or > in HTML tags.
  *
  * Gemini/Crowdin sometimes substitutes the right guillemet for > when closing
@@ -3011,25 +3284,31 @@ function fixGuillemetsInHtmlTags(content: string): {
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue
 
-    // Process line by line for context
-    const lines = parts[i].split("\n")
+    // Process line by line for context; fixes keep lengths, so offsets into
+    // the original part locate a match for the multi-line tag check
+    const text = parts[i]
+    const lines = text.split("\n")
+    let lineStart = 0
     for (let j = 0; j < lines.length; j++) {
+      const lineOffset = lineStart
+      lineStart += lines[j].length + 1
       // Match complete tag-like patterns with guillemets replacing < or >
       // Pattern 1: «tagname attr="val"»  or «/tagname» (guillemets as < and >)
       // Must contain tag-like syntax: attributes (=, quotes) or be a closing tag (/)
       lines[j] = lines[j].replace(
         /\u00AB(\/?[a-zA-Z][\w]*(?:\s[^>\u00BB]*)?)[>\u00BB]/g,
-        (match, inner) => {
+        (match, inner, offset: number) => {
+          const asTag = () => {
+            if (insideQuotedTagValue(text, lineOffset + offset)) {
+              return match
+            }
+            fixCount++
+            return "<" + inner + ">"
+          }
           // Closing tag: «/span» -- always valid
-          if (inner.startsWith("/")) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (inner.startsWith("/")) return asTag()
           // Opening tag with attributes: «span dir="ltr"» -- has = or quotes
-          if (/[="']/.test(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (/[="']/.test(inner)) return asTag()
           // Simple tag: «br» «i» «b» -- only known HTML tag names
           // Whitelist prevents false positives on guillemet-quoted words
           // like «cat» «dog» «null» which are legitimate quotation marks
@@ -3059,19 +3338,26 @@ function fixGuillemetsInHtmlTags(content: string): {
             "sub",
             "sup",
           ])
-          if (KNOWN_SHORT_HTML_TAGS.has(inner)) {
-            fixCount++
-            return "<" + inner + ">"
-          }
+          if (KNOWN_SHORT_HTML_TAGS.has(inner)) return asTag()
           return match
         }
       )
 
       // Pattern 2: <tagname ...» (right guillemet as >, left < is correct)
-      lines[j] = lines[j].replace(/<([^<>]*)\u00BB/g, (_, inner) => {
-        fixCount++
-        return "<" + inner + ">"
-      })
+      // A guillemet inside a quoted value is a quotation mark (`title="« post-IA »"`)
+      lines[j] = lines[j].replace(
+        /<([^<>]*)\u00BB/g,
+        (match, inner, offset: number, line: string) => {
+          // The following lines tell a multi-line tag from prose
+          const ahead = text.slice(lineStart, lineStart + 600)
+          const at = offset + match.length - 1
+          if (insideQuotedTagValue(line + "\n" + ahead, at)) {
+            return match
+          }
+          fixCount++
+          return "<" + inner + ">"
+        }
+      )
     }
     parts[i] = lines.join("\n")
   }
@@ -5304,6 +5590,11 @@ function processMarkdownFile(
     (n) => `Fixed ${n} guillemet(s) replacing < or > in HTML tags`
   )
   applyFix(
+    () => fixSmartQuotesInJsxAttributes(content),
+    (n) =>
+      `Fixed smart quotes in ${n} JSX tag attribute(s) after guillemet repair`
+  )
+  applyFix(
     () => fixMissingComponentClosingTags(content),
     (n) => `Fixed ${n} missing component closing tag(s)`
   )
@@ -5799,6 +6090,52 @@ function fixIcuApostropheBeforeSyntax(content: string): {
 function fixJsonLowercasedAcronyms(
   translatedJson: string,
   englishJson: string
+) {
+  return fixJsonValues(translatedJson, englishJson, fixLowercasedAcronyms)
+}
+
+/** stripAddedAbbreviations per value of `keys`, against the same key's English */
+function stripJsonAddedAbbreviations(
+  translatedJson: string,
+  englishJson: string,
+  keys?: string[]
+) {
+  return fixJsonValues(
+    translatedJson,
+    englishJson,
+    stripAddedAbbreviations,
+    keys && new Set(keys)
+  )
+}
+
+/**
+ * Drop added abbreviation parentheticals from what this run translated: in an
+ * incremental run only the JSON messages it translated
+ * ({@link changedJsonKeys}) and the markdown lines the locale file did not
+ * have, so committed text never changes; a full translation is all new.
+ */
+export function stripRunAbbreviations(opts: {
+  fileType: "markdown" | "json"
+  output: string
+  english: string
+  baseline?: string
+  baselineEnglish?: string
+}): { content: string; fixCount: number } {
+  if (opts.fileType === "markdown")
+    return stripAddedAbbreviationsMd(opts.output, opts.english, opts.baseline)
+  const keys = opts.baseline === undefined ? undefined : changedJsonKeys(opts)
+  return stripJsonAddedAbbreviations(opts.output, opts.english, keys)
+}
+
+/** Apply a per-unit fix to each string value against the same key's English */
+function fixJsonValues(
+  translatedJson: string,
+  englishJson: string,
+  fix: (
+    translated: string,
+    english: string
+  ) => { content: string; fixCount: number },
+  keys?: Set<string>
 ): { content: string; fixCount: number } {
   let trObj: Record<string, unknown>
   let enObj: Record<string, unknown>
@@ -5813,7 +6150,8 @@ function fixJsonLowercasedAcronyms(
   for (const [key, value] of Object.entries(trObj)) {
     const enVal = enObj[key]
     if (typeof value !== "string" || typeof enVal !== "string") continue
-    const result = fixLowercasedAcronyms(value, enVal)
+    if (keys && !keys.has(key)) continue
+    const result = fix(value, enVal)
     if (result.fixCount === 0) continue
     trObj[key] = result.content
     fixCount += result.fixCount
@@ -6271,8 +6609,8 @@ function stripLlmArtifactTokens(content: string): {
  * straight `"` inside `<Component attr="value" />` to typographic variants
  * (U+201C, U+201D, U+201E, U+201F), which breaks MDX compilation.
  *
- * Only touches quotes that appear inside `<Tag ...>` or `<Tag ... />` — smart
- * quotes in regular prose are left alone.
+ * Only the delimiters are converted: typographic quotes inside a value
+ * (zh `title="“后AI”是否……"`) are text and stay.
  */
 function fixSmartQuotesInJsxAttributes(content: string): {
   content: string
@@ -6282,22 +6620,104 @@ function fixSmartQuotesInJsxAttributes(content: string): {
 
   const parts = content.split(CODE_SPLIT_RE)
 
-  // Match JSX/HTML tags (self-closing or opening) that contain smart quotes
+  // Match JSX/HTML tags (self-closing or opening) without crossing another
+  // `<` outside `{}` or a blank line; only tags with a smart quote are touched
   const smartQuoteChars = /[\u201C\u201D\u201E\u201F]/
-  const tagPattern = /<[A-Za-z][^>]*[\u201C\u201D\u201E\u201F][^>]*\/?>/g
+  const tagPattern =
+    /<[A-Za-z](?:[^<>{\n]|\n(?!\n)|\{(?:[^{}]|\{[^{}]*\})*\})*>/g
 
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
     if (!smartQuoteChars.test(parts[i])) continue // Fast bail
 
     parts[i] = parts[i].replace(tagPattern, (tag) => {
-      const fixed = tag.replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+      if (!smartQuoteChars.test(tag)) return tag
+      const fixed = convertDelimiterSmartQuotes(tag)
       if (fixed !== tag) fixCount++
       return fixed
     })
   }
 
   return { content: parts.join(""), fixCount }
+}
+
+const ATTR_QUOTE_CHARS = '"\u201C\u201D\u201E\u201F'
+// A quote closes a value only where the tag can go on: its end, a spread `{`,
+// or further attributes up to `=` or the end. After a smart opener a `»`
+// standing in for `>` counts too; after `"` it is likely a quotation mark.
+const SMART_VALUE_END_RE = /\s*\u00BB/y
+const VALUE_CLOSE_RE =
+  /\s*(?:\/\s*)?>|\s*\{|\s*[A-Za-z_$][\w:.$-]*(?:\s+[A-Za-z_$][\w:.$-]*)*\s*=|(?:\s+[A-Za-z_$][\w:.$-]*)+\s*(?:\/\s*)?>/y
+// Within a matched tag its end also counts
+const VALUE_END_RE = new RegExp(`${VALUE_CLOSE_RE.source}|$`, "y")
+
+function endsValue(tag: string, j: number): boolean {
+  VALUE_END_RE.lastIndex = j + 1
+  return VALUE_END_RE.test(tag)
+}
+
+/**
+ * A `»` after the quote may stand in for `>`, but only when nothing later
+ * could close the value or start another attribute (ru `“«Проект “X”» это”`).
+ */
+function endsValueAtGuillemet(tag: string, j: number): boolean {
+  SMART_VALUE_END_RE.lastIndex = j + 1
+  if (!SMART_VALUE_END_RE.test(tag)) return false
+  if (/[A-Za-z_$][\w:.$-]*\s*=/.test(tag.slice(j + 1))) return false
+  for (let k = j + 1; k < tag.length; k++) {
+    if (ATTR_QUOTE_CHARS.includes(tag[k]) && endsValue(tag, k)) return false
+  }
+  return true
+}
+
+/** True when the quote at `j` directly follows `name=` (spaces allowed). */
+function opensValue(tag: string, j: number): boolean {
+  let k = j - 1
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  if (tag[k] !== "=") return false
+  k--
+  while (k >= 0 && /\s/.test(tag[k])) k--
+  return k >= 0 && /[\w$:.-]/.test(tag[k])
+}
+
+/**
+ * Convert the smart-quote delimiters of each value: the opener right after
+ * `=` and the first quote that can close it (an ASCII opener may close smart).
+ */
+function convertDelimiterSmartQuotes(tag: string): string {
+  let out = ""
+  let pos = 0
+  const openRe = /=\s*["\u201C\u201D\u201E\u201F]/g
+  let m: RegExpExecArray | null
+  while ((m = openRe.exec(tag)) !== null) {
+    const open = m.index + m[0].length - 1
+    let close = -1
+    let innerSmart = 0
+    for (let j = open + 1; j < tag.length; j++) {
+      if (!ATTR_QUOTE_CHARS.includes(tag[j])) continue
+      const smart = tag[j] !== '"'
+      // An odd count leaves an inner pair open: this quote closes it, not the value
+      if (!smart || innerSmart % 2 === 0) {
+        if (endsValue(tag, j)) {
+          close = j
+          break
+        }
+        if (tag[open] !== '"' && endsValueAtGuillemet(tag, j)) {
+          close = j
+          break
+        }
+      }
+      if (smart) innerSmart++
+      // A non-closing quote after `name=` opens the next value: this one lost
+      // its closer, so leave the tag broken for the MDX gate, not merged
+      if (opensValue(tag, j)) break
+    }
+    // No closer for this opener means none for any later one either
+    if (close < 0) break
+    out += tag.slice(pos, open) + '"' + tag.slice(open + 1, close) + '"'
+    pos = openRe.lastIndex = close + 1
+  }
+  return out + tag.slice(pos)
 }
 
 /**
@@ -6349,6 +6769,9 @@ export const _testOnly = {
   fixTickerTranspositions,
   fixLowercasedAcronyms,
   fixJsonLowercasedAcronyms,
+  stripAddedAbbreviations,
+  stripAddedAbbreviationsMd,
+  stripJsonAddedAbbreviations,
   fixBrandCapitalization,
   fixMisplacedBacktickAroundJsxFragment,
   escapeMdxAngleBrackets,

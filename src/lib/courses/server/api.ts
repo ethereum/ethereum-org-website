@@ -20,14 +20,18 @@ export const apiError = (error: string, status: number, extra = {}) =>
 /**
  * A course API handler for signed-in learners. 404 where the deploy has no
  * learner database; 401 when signed out, so the browser keeps going on local
- * progress alone.
+ * progress alone. A guest account counts as signed out unless `guests`.
  */
 export const withUser =
-  (handler: (request: Request, user: SessionUser) => Promise<Response>) =>
+  (
+    handler: (request: Request, user: SessionUser) => Promise<Response>,
+    { guests = false } = {}
+  ) =>
   async (request: Request) => {
     if (!hasLearnerDb) return apiError("not-found", 404)
     const user = await getSessionUser(request)
-    if (!user) return apiError("unauthorized", 401)
+    if (!user || (user.isAnonymous && !guests))
+      return apiError("unauthorized", 401)
     return handler(request, user)
   }
 

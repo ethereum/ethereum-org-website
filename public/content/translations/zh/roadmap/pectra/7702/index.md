@@ -1,7 +1,7 @@
 ---
-title: 佩克特拉 7702
-metaTitle: Pectra EIP-7702 guidelines
-description: 了解有关佩克特拉版本中 7702 的更多信息
+title: "佩克特拉 EIP-7702"
+metaTitle: "佩克特拉 EIP-7702 指南"
+description: "了解有关佩克特拉版本中 EIP-7702 的更多信息"
 lang: zh
 ---
 
@@ -119,7 +119,7 @@ EIP-7702 定义了一种向外部拥有账户（EOA）添加代码的机制。�
 | 0x17c11FDdADac2b341F2455aFe988fec4c3ba26e3 | [Luganodes/佩克特拉-Batch-Contract](https://github.com/Luganodes/Pectra-Batch-Contract)                                                      | [审计](https://certificate.quantstamp.com/full/luganodes-pectra-batch-contract/23f0765f-969a-4798-9edd-188d276c4a2b/index.html)                             |
 ## 硬件钱包指南 {#hardware-wallet-guidelines}
 
-硬件钱包不应暴露任意委托。硬件钱包领域的共识是使用受信任的委托人合约列表。我们建议允许上面列出的已知实现，并根据具体情况考虑其他实现。由于将你的 EOA 委托给合约会赋予其对所有资产的控制权，因此硬件钱包在实现 7702 的方式上应保持谨慎。
+硬件钱包不应暴露任意委托。硬件钱包领域的共识是使用受信任的委托人合约列表。我们建议允许上面列出的已知实现，并根据具体情况考虑其他实现。由于将你的 EOA 委托给合约会赋予其对所有资产的控制权，因此硬件钱包在实现 EIP-7702 的方式上应保持谨慎。
 
 ### 配套应用的集成场景 {#integration-scenarios-for-companion-apps}
 

@@ -8,6 +8,15 @@ breadcrumb: "アプリ固有のプラズマ"
 lang: ja
 published: 2025-10-15
 ---
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**2026年12月:** このチュートリアルでデプロイするSolidityの検証者（Barretenbergによって生成された `HonkVerifier`）は、イーサリアム財団が[現在では安全ではないとして扱うべきである](https://blog.ethereum.org/2026/12/06/bn254-security-warning)としている楕円曲線であるBN254上の証明をチェックします。このチュートリアルは、ゼロ知識証明がアプリにどのように組み込まれるかを学ぶ目的では引き続き有効です。ローカルチェーンまたはテストネットで実行し、実際の価値を保持するためにこの設計を使用しないでください。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## はじめに {#introduction}
 
 [ロールアップ](/developers/docs/scaling/zk-rollups/)とは対照的に、[プラズマ](/developers/docs/scaling/plasma)は整合性のためにイーサリアム・メインネットを使用しますが、可用性のためには使用しません。この記事では、プラズマのように振る舞うアプリケーションを作成します。イーサリアムは整合性（不正な変更がないこと）を保証しますが、可用性（中央集権的なコンポーネントがダウンしてシステム全体が機能しなくなる可能性があること）は保証しません。

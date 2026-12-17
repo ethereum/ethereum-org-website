@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/zero-knowledge-proofs/index.md",
-  "generatedAt": "2026-12-02T15:09:02.286Z",
-  "rootHash": "8f89db1d53f7",
+  "generatedAt": "2026-12-16T15:05:03.037Z",
+  "rootHash": "a3bd8e9946a7",
   "tree": {
-    "contentHash": "8ce41d587551",
-    "anchorHash": "38e14f41b823",
+    "contentHash": "06d177a5ab41",
+    "anchorHash": "9a8505044ca6",
     "children": {
       "frontmatter:title": {
         "contentHash": "b27a6a2ef1a6",
@@ -65,8 +65,8 @@
         ]
       },
       "use-cases-for-zero-knowledge-proofs": {
-        "contentHash": "4c82ebed6a51",
-        "anchorHash": "f5f1b283e60c",
+        "contentHash": "993bed472083",
+        "anchorHash": "73a7ef2f0d82",
         "labelHash": "9f204ca88f42",
         "children": {
           "_label": {
@@ -74,8 +74,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "anonymous-payments": {
-            "contentHash": "2bb891878401",
-            "anchorHash": "12cccd6f99e7",
+            "contentHash": "51369945d954",
+            "anchorHash": "3c1ec85e9d0e",
             "labelHash": "ec4bbba69351",
             "children": {
               "_label": {
@@ -125,6 +125,49 @@
               "prose:10": {
                 "contentHash": "cdb4ee2aea69",
                 "anchorHash": "e3b0c44298fc"
+              },
+              "component:12": {
+                "contentHash": "c78eb2f7b049",
+                "anchorHash": "f7ebdb835629",
+                "children": {
+                  "attr:variant": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "4bd9354bb652"
+                  },
+                  "component:0": {
+                    "contentHash": "340f26e1587d",
+                    "anchorHash": "9f5d1ca7c613",
+                    "children": {
+                      "component:0": {
+                        "contentHash": "017c1d056454",
+                        "anchorHash": "40ff2a378c14",
+                        "children": {
+                          "prose:1": {
+                            "contentHash": "7bc7af04106e",
+                            "anchorHash": "e3b0c44298fc"
+                          },
+                          "link:0": {
+                            "contentHash": "9482ae61e925",
+                            "anchorHash": "f620e293a43d"
+                          },
+                          "prose:2": {
+                            "contentHash": "89df4226c257",
+                            "anchorHash": "e3b0c44298fc"
+                          }
+                        },
+                        "childrenOrder": [
+                          "prose:1",
+                          "link:0",
+                          "prose:2"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "childrenOrder": [
+                  "attr:variant",
+                  "component:0"
+                ]
               }
             },
             "childrenOrder": [
@@ -139,7 +182,8 @@
               "link:3",
               "prose:9",
               "link:4",
-              "prose:10"
+              "prose:10",
+              "component:12"
             ]
           },
           "identity-protection": {
@@ -950,5 +994,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "8a9ef2b03deacac68ef049d02c0890147b7b6308"
+  "sourceCommitSha": "0471bc6c9413a51df76d2fd7b69167f1c92ff274"
 }

@@ -1,5 +1,30 @@
 # Russian (ru) Translation Review Findings
 
+## PR #20149 (intl/pending-dev, run 48535798672) -- 2026-12-10 -- Score 8.5/10
+Scope: four new `page-security*` namespaces (all values read), incremental JSON, `scams`, `misconceptions`, `roadmap/security`, `quantum-resistance`. verify-structure, MDX compile, ICU/tag parity clean.
+
+**Fixed:** pathway titles (`Как обезопасить свою криптовалюту`, `в интернете`, `имеет значение`, `мошенничество с криптовалютой`) (#147); `(passkeys)` gloss dropped (#148); `Eth2` to `ETH2`; `"..."` to `«...»` in 12 `scams` values; `Втеревшись`; digits back to words (`один`, `два`, `шести`) in `online`; `scams.md` heading `Виды мошенничества, которых следует остерегаться` (#150); drifted unchanged lines restored (`quantum-resistance` summary point 3 and four table rows, `roadmap/security` 2, `scams` 4, `bridge-tokens`, `misconceptions` frontmatter quotes).
+
+**Open (warnings):** trailing periods added to bullets in `scams.md` (English has none); `востребовать` for `claim` (awkward but readable); `Джеймсон Лопп` transliterated in `ethereum-reference-physical-attacks` (uk/id/tr/sw/vi keep `Jameson Lopp`).
+
+## PR #20091 (intl/pending-dev, run 47443355100) -- 2026-12-04 -- Score 8.8/10
+Scope: `glossary-tooltip.json` (122 new terms and definitions, 244 values) and `component-account.json` (4 new keys), changed values only. verify-structure, ICU/tag parity, number parity against English, U+3002/U+2060, script and Mainland/Taiwan-term sweeps, ETHGlossary and `glossary.json` term comparison. `component-account.json` clean everywhere.
+
+**Fixed in this branch:**
+
+- `Ethash`, `Casper FFG` Latin (#141); Dropped `(PoS)`/`(PoW)`/`(L1)`/`(L2)`/`(LST)` appended where English spells the term out (#142).
+
+**Open (warnings):**
+
+- `Дерево Меркла — Патриции` dash vs glossary.json hyphen; `Утверждение` vs glossary.json `assert`.
+
+## PR #20071 (intl/pending-dev, run 47223568657) -- 2026-12-03 -- Score 7.5/10 (pre-fix)
+Scope: adding-wallets, data-and-analytics, `page-wallets-find-wallet.json` (1 key), `learn-quizzes.json` (2 keys), diffed against dev. First run with the paragraph restore (#20064).
+
+**Fixed (critical):** the restore did not hold on `adding-wallets`: about 20 paragraphs whose English was unchanged drifted from dev (`Поддерживается активной командой` -> `Разрабатывается`, `(PR (запросы на включение изменений))` and `(dapp)` expansions, `(l2)` -> `(L2)` case flips, `Ориентация на Эфириум`, nice-to-haves rephrased). File rebuilt from dev with only the fee-market bullet, `Настройка комиссий за газ` bullet and the new Walletbeat paragraph applied. `учетной записи` -> glossary `аккаунта`; `Мейннет` in the fee-market key and bullet -> `основной сети`.
+
+**Open (warnings):** `data-and-analytics` heading-count en=14 tr=12 is pre-existing on dev.
+
 ## PR #20060 (intl/pending-dev, run 46990864210) -- 2026-12-02 -- Score 7.0/10 (pre-fix)
 Scope: web3 (diagram), glamsterdam, building-on-ethereum-in-2026, pectra/7702 (incremental), diffed against dev.
 
