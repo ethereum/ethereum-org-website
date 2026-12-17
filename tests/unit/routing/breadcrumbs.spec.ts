@@ -20,9 +20,7 @@ const LABEL_FROM_PROPS = [
   "stories/",
   "videos/",
 ]
-// TODO(self-sovereign draft): drop the v2 entry before merge; it is a
-// temporary second design at its own URL, for review only.
-const NO_CRUMBS = ["developers/docs", "guides/how-to-be-self-sovereign/v2"]
+const NO_CRUMBS = ["developers/docs"]
 
 const contentPaths = () => {
   const root = path.join(process.cwd(), "public/content")

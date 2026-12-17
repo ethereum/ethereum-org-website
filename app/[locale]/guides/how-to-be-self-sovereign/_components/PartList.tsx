@@ -11,7 +11,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import DoneToggle from "./DoneToggle"
-import { NodeTag } from "./PartCard"
+import { NodeTag } from "./PartSections"
 
 export type PartRowItem = {
   id: string
@@ -47,7 +47,7 @@ const PartList = ({ items }: { items: PartRowItem[] }) => (
             {item.number}
           </span>
           <span className="flex flex-1 flex-col items-start gap-2 pt-1">
-            {item.needsNode && <NodeTag needsNode />}
+            {item.needsNode && <NodeTag />}
             <span className="text-lg leading-snug font-black group-hover:text-primary lg:text-xl">
               {item.title}
             </span>

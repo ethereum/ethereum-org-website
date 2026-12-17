@@ -2,13 +2,9 @@ import type { ReactNode } from "react"
 
 import InlineLink from "@/components/ui/Link"
 
-import type { Readiness } from "./PartCard"
-
 // Prototype copy, adapted from "How to be a mountain man on Ethereum"
 // (Austin Griffith, draft 3, 2026-12-01). Moves into intl JSON once the
 // design is approved.
-
-export type Status = "seen" | "built" | "partly" | "plan"
 
 export type Tool = {
   name: string
@@ -26,7 +22,6 @@ export type Part = {
   does: ReactNode
   replaces: ReactNode
   needsNode: boolean
-  status: Status
   uses: Tool[]
   setup: ReactNode[]
   commands?: Command[]
@@ -42,9 +37,7 @@ export type LevelInfo = {
   outcome: string
   why: string
   gain: string
-  leaks: number
   effort: string
-  readiness: Readiness
 }
 
 export type Stage = {
@@ -64,7 +57,6 @@ const watcher: Part = {
   does: "Lists every outside server your computer talks to, and which program did it. This is how you know the rest works.",
   replaces: "Guessing, and taking a wallet's word for it.",
   needsNode: false,
-  status: "seen",
   uses: [
     {
       name: "Trainspotter",
@@ -123,7 +115,6 @@ const testBox: Part = {
   does: "Runs the whole setup in a throwaway virtual machine, with one page that shows the wallet, every host it reached, and what broke.",
   replaces: "Testing on your real machine with your real wallet.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Free Trapper",
@@ -175,7 +166,6 @@ const account: Part = {
   does: "Decides who can move the money: more than one key, a daily limit for the phone, and a way back in when a key is lost.",
   replaces: "One seed phrase, and a company that can lock you out.",
   needsNode: false,
-  status: "built",
   uses: [
     { name: "Safe", href: "https://github.com/safe-global/safe-smart-account" },
     {
@@ -235,7 +225,6 @@ const signer: Part = {
   replaces:
     "A key on a phone or laptop, and trusting what the computer's screen says.",
   needsNode: false,
-  status: "built",
   uses: [
     { name: "wedgie", href: "https://wedgie.dev", unaudited: true },
     {
@@ -306,7 +295,6 @@ const node: Part = {
   does: "Answers every question about the chain and sends your transactions. Everything else stands on it.",
   replaces: "Hosted node companies.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "BuidlGuidl Client",
@@ -393,7 +381,6 @@ const lightClient: Part = {
   does: "Checks each balance and each signing preview against a proof, so even your own node can't show you a wrong number.",
   replaces: "Trusting whoever answers.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Colibri",
@@ -459,7 +446,6 @@ const wallet: Part = {
   does: "Serves the wallet's screens from your own machine, with your own node behind them.",
   replaces: "The wallet's web host, its server, and its secrets.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Instant Wallet",
@@ -535,7 +521,6 @@ const noExternal: Part = {
   does: "One setting. When it's on, nothing leaves the computer except calls to your own nodes.",
   replaces: "Hoping nothing leaks.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Instant Wallet → Settings",
@@ -573,7 +558,6 @@ const indexer: Part = {
   does: "Tells the wallet which tokens you hold, and your history.",
   replaces: "Hosted token and history APIs.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "iw-indexer",
@@ -627,7 +611,6 @@ const prices: Part = {
   does: "A dollar price for each token.",
   replaces: "A price service, which learns which tokens you hold.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "iw-indexer /prices",
@@ -661,7 +644,6 @@ const simulator: Part = {
   replaces:
     "A hosted simulator, which sees every transaction before you sign it.",
   needsNode: true,
-  status: "built",
   uses: [
     {
       name: "iw-sim",
@@ -718,7 +700,6 @@ const clearSigning: Part = {
   replaces:
     "Fetching those words from a hosted registry, which then knows what you're about to sign.",
   needsNode: false,
-  status: "built",
   uses: [
     {
       name: "ERC-7730 registry",
@@ -770,7 +751,6 @@ const relay: Part = {
   replaces:
     "The wallet company's relay, which sees your IP with your transaction and can refuse it.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Instant Wallet → Your relay",
@@ -802,7 +782,6 @@ const swaps: Part = {
   does: "Prices a swap by asking Uniswap's Quoter contract through your node.",
   replaces: "A quote API that learns what you want to trade and how much.",
   needsNode: true,
-  status: "partly",
   uses: [
     {
       name: "Instant Wallet → Swap",
@@ -832,7 +811,6 @@ const apps: Part = {
   does: "Earn, borrow, stake and name screens, served from your own copy and reading the chain through the wallet.",
   replaces: "Hosted app pages and portfolio APIs.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "instant-wallet-apps",
@@ -864,7 +842,6 @@ const names: Part = {
   does: "Turns alice.eth into an address, and shows the name's picture, by reading ENS contracts on your node.",
   replaces: "A hosted node or name API, which learns who you're about to pay.",
   needsNode: true,
-  status: "seen",
   uses: [
     {
       name: "Instant Wallet → Send",
@@ -900,7 +877,6 @@ const tor: Part = {
   does: "Hides your IP from the node, when the node isn't on your own network.",
   replaces: "The node's operator seeing where you are.",
   needsNode: true,
-  status: "built",
   uses: [
     {
       name: "BuidlGuidl Client --tor",
@@ -984,10 +960,8 @@ export const stages: Stage[] = [
         "No node company answers your wallet's questions, and no node can show you a balance that isn't true.",
       why: "No company sees what you look up or can feed you a wrong balance.",
       gain: "Closes 3 of 10 leaks",
-      leaks: 7,
       effort:
         "Hard: a computer you leave running, a 4 TB disk and days of syncing",
-      readiness: "ready",
     },
   },
   {
@@ -1002,9 +976,7 @@ export const stages: Stage[] = [
         "Your wallet works even when every company's server is down, blocked or lying.",
       why: "Your wallet keeps working when company servers are down or blocked.",
       gain: "Closes 6 more leaks",
-      leaks: 1,
       effort: "Medium: one script on a Mac, pointed at your node",
-      readiness: "mostly",
     },
   },
   {
@@ -1017,9 +989,7 @@ export const stages: Stage[] = [
         "Your node can sit on someone else's network without them seeing where you are.",
       why: "Reach your node from anywhere without showing where it is.",
       gain: "Hides where you are",
-      leaks: 1,
       effort: "Easy: one node setting and one address to paste",
-      readiness: "partly",
     },
   },
 ]
@@ -1030,9 +1000,7 @@ export const exitDrillLevel = {
   outcome: "Nobody stands between you and your funds.",
   why: "Check that you can still use your funds with every company cut off.",
   gain: "Proves it works",
-  leaks: 1,
   effort: "Easy: block outside servers, then run the five steps",
-  readiness: "not-yet",
 } satisfies LevelInfo & { id: string; title: string }
 
 export const levels = [
