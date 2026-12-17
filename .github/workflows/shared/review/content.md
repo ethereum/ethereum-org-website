@@ -19,4 +19,4 @@ Run it when the PR adds a page, adds a section under a new heading, or rewrites 
 - House components: FAQs use `ExpandableCard`; no raw emoji characters in prose.
 - Typos in changed lines.
 
-Report bar: factual errors, broken or misleading links, broken rendering and string edits that break or discard translations take the severity given above (`should fix` unless a rule says `blocking`). Editor-pass issues on safety, claims, sources, tense, consistency, completeness and regressions are `should fix`. Voice, terminology (follow ETHGlossary), house components and typos are nits. Never flag text the PR didn't touch or rewrite.
+Report bar: factual errors, broken or misleading links, broken rendering and string edits that break or discard translations take the severity given above (`blocking` when merging ships broken content, per the core rules; otherwise `should fix`). Editor-pass issues on safety, claims, sources, tense, consistency, completeness and regressions are `should fix`. Voice, terminology (follow ETHGlossary), house components and typos are nits. Never flag text the PR didn't touch or rewrite.
