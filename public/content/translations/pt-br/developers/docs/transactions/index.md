@@ -137,7 +137,7 @@ Como o campo de dados contém bytes hexadecimais opacos, pode ser extremamente d
 
 A especificação ERC-7730 usa descritores de transação (frequentemente estruturados como arquivos JSON) para enriquecer os dados encontrados em ABIs e mensagens estruturadas, como dados de chamada de transação da EVM, mensagens EIP-712 e Operações de Usuário EIP-4337. Os desenvolvedores usam esses descritores para mapear variáveis de transação específicas diretamente em modelos de formatação, garantindo que os dados subjacentes permaneçam legíveis por máquina para os aplicativos.
 
-No frontend, as carteiras usam esse contexto de formatação para traduzir bytecode opaco em informações claras e legíveis por humanos. Ao resolver automaticamente valores como endereços de token em tickers reconhecidos, ou valores em decimais, os usuários recebem um resumo em linguagem simples da intenção exata da transação (por exemplo, 'Trocar 1000 USDC por pelo menos 0,25 WETH') antes de assinarem.
+No frontend, as carteiras usam esse contexto de formatação para traduzir bytecode opaco em informações claras e legíveis para humanos. Ao resolver automaticamente valores como endereços de token em símbolos reconhecidos, ou quantias em decimais, é apresentado aos usuários um resumo em linguagem simples da intenção exata da transação (por exemplo, 'Trocar 1000 USDC por pelo menos 0,25 WETH') antes de assinarem.
 
 ## Tipos de transações {#types-of-transactions}
 
