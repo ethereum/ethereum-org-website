@@ -51,33 +51,17 @@ Two earlier research ideas, view-merge and [secret leader election](/roadmap/sec
 
 ## Quantum resistance {#quantum-resistance}
 
-Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure and protect user funds. Eventually, some of these cryptographic methods will be **vulnerable to quantum computers**, which can solve specific mathematical problems exponentially faster than classical machines.
+Ethereum checks signatures when you send a transaction and when validators vote on blocks. A powerful enough quantum computer could forge those signatures. Changing how Ethereum verifies them takes coordination across wallets, clients and validators.
 
-**No quantum computer can break Ethereum's cryptography today.** The hardware required does not yet exist at scale. But recent research suggests the gap is closing faster than previously expected. In March 2026, Google Quantum AI published a paper estimating that breaking 256-bit elliptic curve cryptography (the type Ethereum uses for account signatures) could require roughly 1,200 logical qubits, about 20 times fewer than earlier estimates.
-
-Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas have been identified as requiring post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
-
-The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and, as of December 2026, three post-quantum test networks.
-
-[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for inclusion in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
-
-As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) is the first half of 2027 for quantum-resistant transactions on Mainnet, with the validator side ready to follow. This is a target, not a confirmed upgrade date.
-
-<ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
-
-No. No quantum computer today can break Ethereum's cryptography. No one knows when a capable machine will exist, so Ethereum is preparing well in advance. When post-quantum wallets become available, wallet software will guide you through the migration. For now, most holders don't need to do anything. If you hold a significant amount of ETH or hold keys for others, [check the latest post-quantum guidance for what to do now](https://pq.ethereum.org/for-you/).
-
-</ExpandableCard>
-
-<ButtonLink variant="outline" href="/roadmap/security/quantum-resistance/">More on quantum resistance</ButtonLink>
+[Explore the changes to accounts, consensus and data availability](/roadmap/security/quantum-resistance/)
 
 ## AI resilience {#ai-resilience}
 
-AI models now find bugs in production software faster than people can review them, and they are starting to improve on decades-old algorithms. That puts pressure on both Ethereum's software and the math behind its cryptography. Unlike a quantum attack, a better algorithm would need no new kinds of hardware.
+AI tools can help people find software bugs faster. Ethereum teams can also use them to test how different clients handle the same block. When clients disagree about a block, the network can split.
 
-**No publicly known AI technique can break Ethereum's signatures today.** But the Ethereum Foundation now treats AI as the more urgent of the two threats, and in December 2026 it made post-quantum and AI security the top priority for its whole staff. The response is hardening: a move to conservative, hash-based cryptography, formal verification of core components, and many independent client teams, so that a bug in one doesn't take down the network.
+[How Ethereum teams test and strengthen the protocol](/roadmap/security/ai-resilience/)
 
-<ButtonLink variant="outline" href="/roadmap/security/ai-resilience/">More on AI resilience</ButtonLink>
+For practical steps, [find guidance for your role on pq.ethereum.org](https://pq.ethereum.org/for-you/).
 
 ## Simpler and more efficient protocol {#simpler-and-more-efficient-protocol}
 
@@ -103,7 +87,7 @@ As of December 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are live on Sepolia as part of Glamsterdam. FOCIL was declined for Hegotá in December 2026.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
-- **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [when the post-quantum changes are expected to arrive](/roadmap/security/quantum-resistance/#timeline).
+- **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [how the transition works](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.
