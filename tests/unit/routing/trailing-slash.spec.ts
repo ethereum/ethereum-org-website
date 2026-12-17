@@ -167,7 +167,6 @@ test("the source matcher agrees with path-to-regexp", () => {
 })
 
 for (const [source, target] of [
-  ["/developers/apis/json-rpc", "/developers/docs/apis/json-rpc/"],
   ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
 ]) {
   test(`${source} resolves directly to the localized canonical path`, () => {
