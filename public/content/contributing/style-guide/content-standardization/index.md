@@ -195,7 +195,7 @@ Write dates with the month spelled out, so they can't be misread in any locale.
 **Examples:**
 
 - Preferred: November 2, 2023, or November 2023
-- Avoid: 2/11/2023, 11/2/2023, 2023-11-02
+- Avoid in body text: 2/11/2023, 11/2/2023, 2023-11-02 (frontmatter dates stay YYYY-MM-DD)
 
 For statements that will change over time, such as network figures or upgrade status, add "As of" with the month and year: "As of March 2026, …".
 

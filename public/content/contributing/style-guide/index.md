@@ -191,7 +191,7 @@ Reviewers use this checklist, along with the rest of this guide.
 | Page type | Check that |
 | --- | --- |
 | Any new page | Jargon and acronyms are defined on first use; the frontmatter description matches the body; nothing will be out of date within a year |
-| Guides (how-to) | Every step is something the reader can do; risks come before the happy path; there is a step for when something goes wrong |
+| Guides (how-to) | Every step is something the reader can do; risks come before the normal steps; there is a step for when something goes wrong |
 | Security | Nothing asks readers to do something risky; no absolutes; several tools are mentioned, not one brand |
 | Developer docs and tutorials | Claims are precise and sourced (EIP or spec); versions are pinned; the code matches the prose |
 | Roadmap | The tense matches the status (shipped or planned), with an "as of" date; primary sources (EIPs, meta EIPs) are linked |
