@@ -9,14 +9,14 @@ No `/code-review`. Check the changed lines for:
 
 ## Editor pass
 
-Run it when the PR adds a page or rewrites prose (a new section, several changed paragraphs); skip it for link, typo and listing-only changes and for additions of a sentence or two. Read the changed text as the reader it targets, with `public/content/contributing/style-guide/index.md` at hand, and check:
+Run it when the PR adds a page, adds a section under a new heading, or rewrites at least a full paragraph; skip it for link, typo and listing-only changes and for additions of a sentence or two. Read the changed text as the reader it targets, with `public/content/contributing/style-guide/index.md` at hand, and check:
 
-- Safety: guides and security pages never lead readers into a risky action, put the likely bad case (a leaked key, a scam) before the happy path, warn that "fix it for you" sites are scams, and point to several tools rather than one brand or one explorer's labels.
+- Safety: guides and security pages never lead readers into a risky action, put the likely bad case (a leaked key, a scam) before the normal steps, on pages about lost access, stuck funds or recovery warn that "fix it for you" sites are scams, and point to several tools rather than one brand or one explorer's labels.
 - Claims: no unqualified absolutes ("always", "any network", "instant", "lose funds") the sources don't support; maturity claims ("production-ready", "audited") need an independent source.
 - Sources and time: the claim matches what its source says, credited to the right author; estimates stay estimates; shipped vs scheduled is in the right tense, with an "As of" date for anything that will change.
-- Consistency: one term per concept across text, diagrams and UI labels; frontmatter `title`/`description` match the body; jargon is defined on first use.
+- Consistency: one term per concept across text, diagrams and UI labels; frontmatter `title`/`description` match the body when the PR changed either; jargon is defined on first use.
 - Completeness: a how-to has a step for when it goes wrong (the deposit never arrives); a rewrite doesn't drop or regress recent content on the same page (check `git log -p` on the file).
-- House components: FAQs use `ExpandableCard`; icons are Lucide (`AlertIcon`), not raw emoji.
+- House components: FAQs use `ExpandableCard`; no raw emoji characters in prose.
 - Typos in changed lines.
 
 Report bar: factual errors, broken or misleading links, broken rendering, string edits that break or discard translations, and editor-pass issues on safety, claims, sources, tense, consistency, completeness and regressions are `should fix`. Voice, terminology (follow ETHGlossary), house components and typos are nits. Never flag text the PR didn't touch or rewrite.
