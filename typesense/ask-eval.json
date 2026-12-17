@@ -34,7 +34,8 @@
         "https://pq.ethereum.org/",
         "/security/",
         "/roadmap/security/",
-        "/glossary/"
+        "/glossary/",
+        "/latest/"
       ],
       "referral": "pq.ethereum.org",
       "mention": ["quantum"]
