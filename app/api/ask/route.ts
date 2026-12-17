@@ -314,6 +314,7 @@ export async function POST(request: Request) {
   const messages = buildMessages(question, excerpts, referral)
   // One deadline for both attempts, so a slow failure cannot double the wait.
   const deadline = AbortSignal.timeout(TIMEOUT_MS)
+  const started = Date.now()
   const complete = (model: string) =>
     fetch(`${process.env.INFERENCE_URL.replace(/\/+$/, "")}/chat/completions`, {
       method: "POST",
@@ -339,12 +340,12 @@ export async function POST(request: Request) {
 
   let upstream = await complete(process.env.INFERENCE_CHAT_MODEL)
   // The proxy's own fallback does not cover this model group, so retry here, once,
-  // before any token has streamed. Not after the deadline: there is no time left.
+  // before any token has streamed, and only while half the deadline is left to answer in.
   const fallback = process.env.INFERENCE_FALLBACK_MODEL
   if (
     fallback &&
     fallback !== process.env.INFERENCE_CHAT_MODEL &&
-    !deadline.aborted &&
+    Date.now() - started < TIMEOUT_MS / 2 &&
     (!upstream || upstream.status === 429 || upstream.status >= 500)
   ) {
     console.error(
@@ -354,7 +355,11 @@ export async function POST(request: Request) {
       fallback,
       upstream ? (await upstream.text().catch(() => "")).slice(0, 500) : ""
     )
-    upstream = await complete(fallback)
+    const second = await complete(fallback)
+    // A busy primary keeps its retry-after unless the fallback actually answers.
+    const busy = upstream?.status === 429 || upstream?.status === 503
+    if (second?.ok || !busy) upstream = second
+    else await second?.body?.cancel().catch(() => {})
   }
 
   // Passed through so the client can say how long to wait. A 503 is the provider out of
