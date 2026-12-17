@@ -2,20 +2,19 @@ import { expect, test } from "@playwright/test"
 
 import type { CuratedEvent, EventItem, EventSeries } from "@/lib/types"
 
-import { formatEventDate } from "@/lib/utils/date"
+import { getEventTypes, isEventOver } from "@/lib/utils/event-types"
 import {
   curatedToEventItem,
+  formatEventDate,
   getEventLocation,
-  getEventTypes,
-  isEventOver,
   isSchemaEvent,
   mergeEvents,
   toSchemaDate,
-  validateCuratedEvents,
 } from "@/lib/utils/events"
 import { parseLocationToContinent } from "@/lib/utils/geography"
 
 import curatedEditions from "@/data/events/editions.json"
+import { validateCuratedEvents } from "@/data/events/schema"
 import curatedSeries from "@/data/events/series.json"
 
 const NOW = new Date("2027-01-15T12:00:00Z")

@@ -21,7 +21,7 @@ import TabNav from "@/components/ui/TabNav"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
-import { formatEventDate } from "@/lib/utils/date"
+import { formatEventDate } from "@/lib/utils/events"
 
 import { TAG_STATUS_MAPPING } from "../utils"
 

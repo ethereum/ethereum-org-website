@@ -41,7 +41,7 @@ import { SECTION_IDS } from "./constants"
 import { getMeetupGroups } from "./meetup-groups"
 import PageJsonLD from "./page-jsonld"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 import geodeLabsLogo from "@/public/images/community/geode-labs-logo.png"
 import heroImage from "@/public/images/enterprise-eth.png"
 import organizerImage from "@/public/images/people-learning.png"
@@ -50,7 +50,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
 
-  const _events = (await getEventsData()) ?? []
+  const _events = await getEvents()
 
   const t = await getTranslations("page-community-events")
 

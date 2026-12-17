@@ -1,6 +1,6 @@
 import type { EventItem, GeodeApiEventItem } from "@/lib/types"
 
-import { getEventTypes, isEventOver } from "@/lib/utils/events"
+import { getEventTypes, isEventOver } from "@/lib/utils/event-types"
 import {
   isOnlineLocation,
   parseLocationToContinent,

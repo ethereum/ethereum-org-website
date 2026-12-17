@@ -21,7 +21,7 @@ import { sanitize } from "../utils"
 
 import PageJsonLD from "./page-jsonld"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 
 const safeDecodeURIComponent = (str: string) => {
   try {
@@ -40,7 +40,7 @@ const Page = async (props: {
   const { locale } = params
   const { q } = searchParams
 
-  const _events = (await getEventsData()) ?? []
+  const _events = await getEvents()
 
   const t = await getTranslations("page-community-events")
   const tCommon = await getTranslations("common")

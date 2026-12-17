@@ -22,13 +22,13 @@ import OrganizerCTA from "../_components/organizer-cta"
 
 import PageJsonLD from "./page-jsonld"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
 
-  const _events = (await getEventsData()) ?? []
+  const _events = await getEvents()
 
   const t = await getTranslations("page-community-events")
 

@@ -1,8 +1,8 @@
 import type { CuratedEvent, EventSeries } from "@/lib/types"
 
 import curatedEditions from "../data/events/editions.json"
+import { validateCuratedEvents } from "../data/events/schema"
 import curatedSeries from "../data/events/series.json"
-import { validateCuratedEvents } from "../lib/utils/events"
 
 /**
  * Validates src/data/events/. With --check-links, also requests every link

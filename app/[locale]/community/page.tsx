@@ -47,7 +47,7 @@ import CommunityStories from "../stories/_components/CommunityStories"
 import EventCard from "./events/_components/event-card"
 import PageJsonLD from "./page-jsonld"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 import dogeComputerImg from "@/public/images/doge-computer.png"
 import ethImg from "@/public/images/eth.png"
 import heroImg from "@/public/images/heroes/community-hero.png"
@@ -117,7 +117,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
   ]
 
   // Upcoming conferences for the strip, reusing the events data + card.
-  const rawEvents = (await getEventsData()) ?? []
+  const rawEvents = await getEvents()
   const events = mapEventTranslations(rawEvents, tEvents, locale)
   const conferences = events
     .filter(

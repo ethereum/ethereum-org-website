@@ -10,7 +10,8 @@ import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
-import { formatDate, formatEventDate } from "@/lib/utils/date"
+import { formatDate } from "@/lib/utils/date"
+import { formatEventDate } from "@/lib/utils/events"
 
 import { TAG_STATUS_MAPPING } from "../utils"
 
