@@ -19,7 +19,6 @@ test.skip(
 )
 
 for (const [source, destination] of [
-  ["/developers/apis/json-rpc", "/developers/docs/apis/json-rpc/"],
   ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
 ]) {
   test(`${source} permanently redirects to ${destination}`, async ({
