@@ -128,10 +128,15 @@ const ASK_RATE_KEY = "ethereum-org.ask-rate"
 // Fallback when localStorage throws (some private modes), so the limit still holds.
 let askMemory: number[] = []
 
+// Merged with memory: storage that reads but refuses writes (full quota) would
+// otherwise return the same stale list forever and never hold an ask.
 const readAsks = (): number[] => {
   try {
     const stored = localStorage.getItem(ASK_RATE_KEY)
-    return stored ? (JSON.parse(stored) as number[]) : []
+    const parsed: unknown = stored ? JSON.parse(stored) : []
+    return [
+      ...new Set([...(Array.isArray(parsed) ? parsed : []), ...askMemory]),
+    ]
   } catch {
     return askMemory
   }

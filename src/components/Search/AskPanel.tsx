@@ -189,7 +189,7 @@ const AskPanel = ({
         const decoder = new TextDecoder()
         let buffer = ""
         let ended = false
-        for (;;) {
+        while (!ended) {
           const { done: finished, value } = await reader.read()
           if (finished) break
           buffer += decoder.decode(value, { stream: true })
@@ -214,8 +214,11 @@ const AskPanel = ({
               // An address in the answer would come back on a retry; the rest might clear.
               if (payload.code !== "address") release(0)
             }
+            if (ended) break
           }
         }
+        // Nothing follows a final event; a reset after it must not overwrite the outcome.
+        if (ended) reader.cancel().catch(() => {})
         // The route always ends on sources or an error; a stream closed before either was cut.
         if (!ended) {
           setError(t("docsearch-ask-error-truncated"))
@@ -392,7 +395,11 @@ const AskPanel = ({
         </div>
       )}
 
-      {error && <p className="text-sm text-error">{error}</p>}
+      {error && (
+        <p className="text-sm text-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {notice && <p className="text-sm text-body-medium">{notice}</p>}
 
