@@ -95,7 +95,7 @@
   "docsearch-ask-dismiss": "Ignora",
   "docsearch-ask-buy-route": "ethereum.org non recensisce né raccomanda app di pagamento o exchange.",
   "docsearch-ask-busy": "Troppe domande contemporaneamente. Riprova tra circa {seconds} secondi.",
-  "docsearch-ask-disclaimer": "Generato da ethereum.org e dalle pagine correlate della Fondazione Ethereum. Questa funzionalità è attualmente in beta. Controlla le fonti prima di agire.",
+  "docsearch-ask-disclaimer": "Generato da ethereum.org e dalle pagine correlate della Fondazione Ethereum. Questa funzionalità è attualmente in beta. Controlla le fonti prima di agire di conseguenza.",
   "docsearch-ask-error": "Impossibile generare la risposta. Prova invece con i risultati di ricerca.",
   "docsearch-ask-error-address": "Questa risposta menzionava un indirizzo di portafoglio, quindi è stata interrotta. È troppo facile sbagliare un indirizzo per prenderlo da una risposta generata. Apri la pagina e copialo da lì.",
   "docsearch-ask-error-empty": "Nessuna risposta restituita.",

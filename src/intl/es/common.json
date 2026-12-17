@@ -95,7 +95,7 @@
   "docsearch-ask-dismiss": "Descartar",
   "docsearch-ask-buy-route": "ethereum.org no revisa ni recomienda aplicaciones de pago ni plataformas de intercambio.",
   "docsearch-ask-busy": "Demasiadas preguntas a la vez. Vuelve a intentarlo en unos {seconds} segundos.",
-  "docsearch-ask-disclaimer": "Generado a partir de ethereum.org y páginas relacionadas de la Fundación Ethereum. Esta función está actualmente en fase beta. Revisa las fuentes antes de actuar.",
+  "docsearch-ask-disclaimer": "Generado a partir de ethereum.org y páginas relacionadas de la Fundación Ethereum. Esta función se encuentra actualmente en fase beta. Comprueba las fuentes antes de actuar en consecuencia.",
   "docsearch-ask-error": "No se pudo generar la respuesta. Prueba con los resultados de búsqueda.",
   "docsearch-ask-error-address": "Esta respuesta mencionaba una dirección de billetera, por lo que se detuvo. Es muy fácil equivocarse con una dirección como para tomarla de una respuesta generada. Abre la página y cópiala desde allí.",
   "docsearch-ask-error-empty": "No se obtuvo ninguna respuesta.",

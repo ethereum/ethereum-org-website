@@ -95,7 +95,7 @@
   "docsearch-ask-dismiss": "關閉",
   "docsearch-ask-buy-route": "ethereum.org 不會審查或推薦支付應用程式或交易所。",
   "docsearch-ask-busy": "同時有太多問題。請在約 {seconds} 秒後再試一次。",
-  "docsearch-ask-disclaimer": "由 ethereum.org 及相關的以太坊基金會頁面生成。此功能目前為 Beta 版。在採取行動前請先確認來源。",
+  "docsearch-ask-disclaimer": "由 ethereum.org 及相關的以太坊基金會頁面生成。此功能目前處於 Beta 測試階段。在採取行動前請先檢查來源。",
   "docsearch-ask-error": "無法生成解答。請嘗試查看搜尋結果。",
   "docsearch-ask-error-address": "此解答提到了錢包地址，因此已被停止。從生成的解答中獲取地址非常容易出錯。請開啟頁面並從該處複製。",
   "docsearch-ask-error-empty": "未返回任何解答。",

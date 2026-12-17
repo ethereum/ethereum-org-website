@@ -95,7 +95,7 @@
   "docsearch-ask-dismiss": "閉じる",
   "docsearch-ask-buy-route": "ethereum.orgは決済アプリや取引所の審査や推奨を行っていません。",
   "docsearch-ask-busy": "同時に多数の質問が寄せられています。約{seconds}秒後にもう一度お試しください。",
-  "docsearch-ask-disclaimer": "ethereum.orgおよび関連するイーサリアム財団のページから生成されています。この機能は現在ベータ版です。情報を利用する前にソースを確認してください。",
+  "docsearch-ask-disclaimer": "ethereum.orgおよび関連するイーサリアム財団のページから生成されています。この機能は現在ベータ版です。実行する前にソースを確認してください。",
   "docsearch-ask-error": "回答を生成できませんでした。代わりに検索結果をお試しください。",
   "docsearch-ask-error-address": "この回答にはウォレットのアドレスが含まれていたため、生成が停止されました。生成された回答からアドレスを取得するのは間違いの元になりやすいため、ページを開いてそこからコピーしてください。",
   "docsearch-ask-error-empty": "回答が返されませんでした。",
