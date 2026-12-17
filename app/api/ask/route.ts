@@ -5,6 +5,8 @@
 import {
   type AskErrorCode,
   type AskNoMatchCode,
+  matchReferral,
+  referralLabel,
   SITE_ORIGIN,
 } from "@/lib/utils/ask"
 import { SORT_BY, TEXT_MATCH_TYPE } from "@/lib/utils/searchParams"
@@ -18,12 +20,14 @@ import {
   buildMessages,
   Citations,
   citedSources,
+  type Excerpt,
   groupExcerpts,
   isBareBuyName,
   keywordQuery,
   matchBuyQuery,
-  matchReferral,
+  rankSections,
   type RetrievedRecord,
+  sectionsFromLlmsText,
   sitePath,
   withLeads,
 } from "./grounding"
@@ -31,6 +35,8 @@ import {
 /** Records pulled for grounding, before grouping collapses them to one per page. */
 const RETRIEVE = 60
 const MAX_PAGES = 8
+/** Sibling-site sections cited ahead of ethereum.org's pages, within MAX_PAGES. */
+const SIBLING_SECTIONS = 3
 const MAX_TOKENS = 1200
 const TIMEOUT_MS = 45_000
 
@@ -95,6 +101,20 @@ const search = async (
   )
 }
 
+const queryParams = (locale: string) => ({
+  collection: collectionFor(locale),
+  query_by: [...LVLS, "content"].join(","),
+  sort_by: SORT_BY,
+  text_match_type: TEXT_MATCH_TYPE,
+  // Every token has to match by default, which starved long questions of results.
+  drop_tokens_mode: "both_sides:3",
+})
+
+const pageFilter = (paths: string[]) =>
+  `type:=content && url_without_anchor:=[${paths
+    .map((path) => `${SITE_ORIGIN}${path}`)
+    .join(",")}]`
+
 const asRecord = (document: Record<string, string>): RetrievedRecord => ({
   url: sitePath(document.url),
   content: document.content || "",
@@ -112,13 +132,8 @@ const retrieve = async (
   locale: string
 ): Promise<RetrievedRecord[]> => {
   const base = {
-    collection: collectionFor(locale),
-    query_by: [...LVLS, "content"].join(","),
+    ...queryParams(locale),
     per_page: RETRIEVE,
-    sort_by: SORT_BY,
-    text_match_type: TEXT_MATCH_TYPE,
-    // Every token has to match by default, which starved long questions of results.
-    drop_tokens_mode: "both_sides:3",
     // The translators' contributors page is a list of names, so it matches any query
     // that names an app or exchange.
     filter_by: `type:=content && url_without_anchor:!=[${SITE_ORIGIN}/contributing/translation-program/contributors/]`,
@@ -133,6 +148,79 @@ const retrieve = async (
   return [...named, ...asked].map(asRecord)
 }
 
+/**
+ * A topic's own pages, whatever the ranking does: each one's sections that match the
+ * question, or its opening when none do.
+ */
+const groundRecords = async (
+  paths: string[],
+  query: string,
+  trigger: string,
+  locale: string
+): Promise<RetrievedRecord[]> => {
+  if (!paths.length) return []
+  const grouped = {
+    filter_by: pageFilter(paths),
+    group_by: "url_without_anchor",
+    per_page: paths.length,
+  }
+  const [matched, openings] = await Promise.all([
+    search({
+      ...queryParams(locale),
+      ...grouped,
+      // Tokens drop from the right until something matches, so the topic word goes
+      // first and outlasts filler like "someone says".
+      q: `${trigger} ${keywordQuery(query)}`,
+      drop_tokens_mode: "right_to_left",
+      group_limit: 3,
+    }),
+    search({
+      collection: collectionFor(locale),
+      ...grouped,
+      q: "*",
+      group_limit: 1,
+      sort_by: "item_priority:desc",
+    }),
+  ])
+  const onPage = (path: string) => (record: RetrievedRecord) =>
+    record.url.split("#")[0] === path
+  return paths.flatMap((path) => {
+    const sections = matched.map(asRecord).filter(onPage(path))
+    return sections.length
+      ? sections
+      : openings.map(asRecord).filter(onPage(path))
+  })
+}
+
+/**
+ * A sibling site's current pages on the question. Cached for an hour, so an edit there
+ * reaches answers within one without a deploy here. Any failure means none, never an
+ * error: the ethereum.org excerpts still answer.
+ */
+const siblingExcerpts = async (
+  question: string,
+  referral?: { source?: string; name: string; short?: string; trigger: string }
+): Promise<Excerpt[]> => {
+  if (!referral?.source) return []
+  try {
+    const response = await fetch(referral.source, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const sections = sectionsFromLlmsText(
+      await response.text(),
+      referral.short ?? referral.name
+    )
+    // A format change there would otherwise empty this silently.
+    if (!sections.length) throw new Error("no sections parsed")
+    return rankSections(sections, question, SIBLING_SECTIONS, referral.trigger)
+  } catch (error) {
+    console.error("[ask] %s unusable:", referral.source, error)
+    return []
+  }
+}
+
 /** Each page's opening paragraph; `item_priority` is highest at the top of the page. */
 const leadParagraphs = async (
   paths: string[],
@@ -142,9 +230,7 @@ const leadParagraphs = async (
   const documents = await search({
     collection: collectionFor(locale),
     q: "*",
-    filter_by: `type:=content && url_without_anchor:=[${paths
-      .map((path) => `${SITE_ORIGIN}${path}`)
-      .join(",")}]`,
+    filter_by: pageFilter(paths),
     group_by: "url_without_anchor",
     group_limit: 1,
     per_page: Math.min(paths.length, 50),
@@ -188,9 +274,21 @@ export async function POST(request: Request) {
       { status: 422 }
     )
   }
-  const records = await retrieve(question, locale)
-  const grouped = groupExcerpts(records, { maxPages: MAX_PAGES })
-  if (!grouped.length) {
+  const referral = matchReferral(question)
+  const [ground, records, sibling] = await Promise.all([
+    groundRecords(
+      referral?.ground ?? [],
+      question,
+      referral?.trigger ?? "",
+      locale
+    ),
+    retrieve(question, locale),
+    siblingExcerpts(question, referral),
+  ])
+  const grouped = groupExcerpts([...ground, ...records], {
+    maxPages: MAX_PAGES - sibling.length,
+  })
+  if (!grouped.length && !sibling.length) {
     // A local payment app or exchange: the country picker helps, "English only" does not.
     const code: AskNoMatchCode = matchBuyQuery(question)
       ? "buy-route"
@@ -200,15 +298,17 @@ export async function POST(request: Request) {
       { status: 422 }
     )
   }
-  const excerpts = withLeads(
-    grouped,
-    await leadParagraphs(
-      grouped.map((excerpt) => excerpt.url.split("#")[0]),
-      locale
-    )
-  )
+  const excerpts = [
+    ...sibling,
+    ...withLeads(
+      grouped,
+      await leadParagraphs(
+        grouped.map((excerpt) => excerpt.url.split("#")[0]),
+        locale
+      )
+    ),
+  ]
 
-  const referral = matchReferral(question)
   const citations = new Citations(excerpts.length)
 
   const upstream = await fetch(
@@ -236,12 +336,19 @@ export async function POST(request: Request) {
     return null
   })
 
-  // Passed through so the client can say how long to wait.
-  if (upstream?.status === 429) {
+  // Passed through so the client can say how long to wait. A 503 is the provider out of
+  // capacity: the reader is told the same, analytics keep it apart.
+  if (upstream?.status === 503) {
+    console.error(
+      "[ask] upstream 503 %s",
+      (await upstream.text().catch(() => "")).slice(0, 500)
+    )
+  }
+  if (upstream?.status === 429 || upstream?.status === 503) {
     const retryAfter = upstream.headers.get("retry-after") ?? "20"
     return Response.json(
-      { error: "Rate limited", retryAfter: Number(retryAfter) || 20 },
-      { status: 429, headers: { "retry-after": retryAfter } }
+      { error: "Upstream busy", retryAfter: Number(retryAfter) || 20 },
+      { status: upstream.status, headers: { "retry-after": retryAfter } }
     )
   }
   if (!upstream?.ok || !upstream.body) {
@@ -274,7 +381,10 @@ export async function POST(request: Request) {
             event({
               type: "sources",
               sources: cited,
-              referral: referral && { name: referral.name, url: referral.url },
+              referral: referral && {
+                name: referralLabel(referral),
+                url: referral.url,
+              },
               followup: lead && lead in ASK_FOLLOWUPS ? lead : undefined,
             })
           )

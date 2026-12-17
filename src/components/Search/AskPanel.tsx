@@ -12,8 +12,10 @@ import {
   type AskAllowance,
   type AskErrorCode,
   type AskNoMatchCode,
+  closeEmDashes,
   isAllowedAnswerLink,
   scrubQuery,
+  siblingSite,
   type Source,
   takeAskAllowance,
   withCitationLinks,
@@ -84,6 +86,7 @@ const AskPanel = ({
   const [notice, setNotice] = useState("")
   const [done, setDone] = useState(false)
   const [rated, setRated] = useState(false)
+  const site = useMemo(() => siblingSite(query), [query])
   const scroller = useRef<HTMLDivElement>(null)
   // StrictMode runs the effect twice per mount; spend one allowance, not two.
   const allowance = useRef<AskAllowance | null>(null)
@@ -153,19 +156,28 @@ const AskPanel = ({
             setDone(true)
             return
           }
-          const seconds =
-            response.status === 429
+          // A 503 carrying `retryAfter` is the provider out of capacity; without it, the
+          // route itself is not configured.
+          const seconds: number | undefined =
+            response.status === 429 || response.status === 503
               ? await response
                   .json()
                   .then((body) => body?.retryAfter)
                   .catch(() => undefined)
               : undefined
+          const busy = response.status === 429 || seconds !== undefined
           setError(
-            response.status === 429
+            busy
               ? t("docsearch-ask-busy", { seconds: seconds ?? 20 })
               : t("docsearch-ask-error")
           )
-          report(response.status === 429 ? "rate limited upstream" : "failed")
+          report(
+            response.status === 429
+              ? "rate limited upstream"
+              : busy
+                ? "unavailable upstream"
+                : "failed"
+          )
           setDone(true)
           return
         }
@@ -300,7 +312,9 @@ const AskPanel = ({
 
       {!answer && !error && !notice && (
         <p className="text-sm text-body-medium" role="status">
-          {t("docsearch-ask-thinking")}
+          {site
+            ? t("docsearch-ask-thinking-with", { site })
+            : t("docsearch-ask-thinking")}
         </p>
       )}
 
@@ -353,7 +367,7 @@ const AskPanel = ({
               },
             }}
           >
-            {withCitationLinks(answer, sources)}
+            {withCitationLinks(closeEmDashes(answer), sources)}
           </Markdown>
         </div>
       )}

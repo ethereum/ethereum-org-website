@@ -36,6 +36,12 @@ Three behaviors live in the app rather than the index, in `src/components/Search
 
 **A `0x` value or an ENS-style name gets block explorers instead.** Site content cannot answer it. Which networks appear comes from `src/data/networks/networks.ts`; see the runbook. We never probe explorers to find which chain a value belongs to, since that would hand the reader's address to every one of them on each keystroke -- all networks are offered and the reader picks.
 
+## Ask AI
+
+Ask AI (`app/api/ask/`) answers from the same English index: it retrieves sections for the question, groups them into at most eight numbered page excerpts and has the model cite them. Two kinds of sibling-site referral live in `src/data/search-referrals.ts`, matched by literal trigger words. A handoff (Devcon, ESP, EIPs) tells the model the topic is answered elsewhere and not to assemble an answer from passing mentions. A `see-also` referral (pq.ethereum.org, for quantum and AI security) keeps the answer grounded in ethereum.org, always includes that topic's own pages (`ground`) whatever retrieval ranks, and links the sibling site under the answer for the latest, since that is where the facts change first. With a `source`, the sibling's own `llms-full.txt` is read at answer time (cached for an hour), and its best-matching sections are cited first, so an edit on that site reaches answers within the hour without a deploy or re-crawl here; the status line names that site while the answer loads. A `short` name (PQAI27) prefixes those cited sections and joins the full name on the link, so readers connect the two.
+
+`typesense/ask-eval.json` holds questions with the pages, referral and wording each answer should and should not have. `pnpm typesense:ask-eval -- --origin <deploy URL>` asks a deploy every one and exits non-zero on a failure. Answers are generated, so re-run a single failure before acting on it.
+
 ## Patches to the search library
 
 `patches/typesense-docsearch-react.patch` changes two constants the package gives no way to configure. Both are load-bearing; a version bump must re-verify them, and `tests/unit/search/explorer-query.spec.ts` fails if the first stops applying.
