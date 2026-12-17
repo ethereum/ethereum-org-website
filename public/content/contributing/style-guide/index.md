@@ -167,7 +167,7 @@ Many of the topics covered on ethereum.org are technically complex. To reduce co
 
 These apply to every page, in addition to [the listing policy](/contributing/adding-products/) for products:
 
-- **Ethereum and its layer 2 networks only.** Don't add other chains to pages or listings.
+- **Ethereum first.** Don't add pages or listings that promote other L1 chains. Mentioning them for comparison or interoperability is fine, and app listings may include the app-only networks they already support.
 - **Claims need a source.** Statements about maturity, security or adoption ("production-ready", "audited", "used by millions") need an independent source, not the project's own marketing.
 - **No single product in educational content.** Quizzes, explainers and how-to guides describe what to look for, and point to several options or to a listing page, rather than recommending one product.
 - **No tracking parameters** (such as `utm_`) on outbound links.
