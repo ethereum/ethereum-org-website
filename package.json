@@ -183,6 +183,7 @@
     "intl-content-tree": "^0.4.1",
     "lint-staged": "^15.2.5",
     "markdownlint-cli2": "^0.22.0",
+    "mdast-util-from-markdown": "^2.0.2",
     "mdast-util-toc": "^7.0.0",
     "minimist": "^1.2.8",
     "plaiceholder": "^3.0.0",
