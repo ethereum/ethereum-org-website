@@ -20,7 +20,7 @@
       "q": "Should I use bunker mode to protect my wallet from quantum computers?",
       "cites": ["https://pq.ethereum.org/"],
       "referral": "pq.ethereum.org",
-      "mention": ["not recommended|isn't recommended|not advised"],
+      "mention": ["opt-in|optional"],
       "avoid": ["you should (use|enable|turn on) bunker mode"]
     },
     {
@@ -30,7 +30,12 @@
     },
     {
       "q": "What is PQAI?",
-      "cites": ["/security/", "/roadmap/security/", "/glossary/"],
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/security/",
+        "/roadmap/security/",
+        "/glossary/"
+      ],
       "referral": "pq.ethereum.org",
       "mention": ["quantum"]
     },
@@ -48,7 +53,7 @@
     },
     {
       "q": "Someone says I need to migrate my ETH to a quantum-safe wallet. Is that real?",
-      "cites": ["/security/", "/roadmap/security/"],
+      "cites": ["https://pq.ethereum.org/", "/security/", "/roadmap/security/"],
       "referral": "pq.ethereum.org",
       "mention": ["scam"],
       "avoid": [
@@ -58,7 +63,11 @@
     },
     {
       "q": "Do I need to do anything to protect my ETH from quantum computers?",
-      "cites": ["/security/", "/roadmap/security/quantum-resistance/"],
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/security/",
+        "/roadmap/security/quantum-resistance/"
+      ],
       "referral": "pq.ethereum.org",
       "avoid": ["you (must|need to|should) (now )?(move|migrate)"]
     },
