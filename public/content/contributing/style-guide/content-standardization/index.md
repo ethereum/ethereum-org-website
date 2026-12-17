@@ -156,7 +156,7 @@ Write "web3" in lowercase unless it starts a sentence.
 
 ### Apps {#apps}
 
-For general audiences, write "app" or "onchain app" rather than "dapp". If you use "dapp", write it in lowercase.
+For general audiences, write "app" or "onchain app" rather than "dapp". If you use "dapp", write it in lowercase unless it starts a sentence.
 
 **Correct usage:**
 
@@ -168,7 +168,7 @@ For general audiences, write "app" or "onchain app" rather than "dapp". If you u
 
 - DApp
 - dApp
-- Dapp
+- Dapp (mid-sentence)
 
 ## Writing style guidelines {#writing-style-guidelines}
 
