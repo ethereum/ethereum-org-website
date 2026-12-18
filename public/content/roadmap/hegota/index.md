@@ -30,6 +30,8 @@ Because the account chooses its own rules, it can also choose a signature scheme
 - **No new 0x00 validators (EIP-8365)**: Stops new validators from being created with the original `0x00` [withdrawal credentials](/staking/withdrawals/). After the upgrade, a deposit that would create one does not create a validator, and core developers [agreed that its ETH would be burned](https://forkcast.org/calls/acdc/193/). Existing `0x00` validators keep working and can still update their credentials.
 - **Beacon chain cleanup (EIP-8015)**: Removes old deposit and `eth1data` fields from the beacon chain that are no longer needed since deposits moved into the protocol in [Pectra](/roadmap/pectra/).
 
+[How validator signatures protect the network](/roadmap/security/quantum-resistance/#protecting-the-network)
+
 ## What else is in Hegotá {#scope}
 
 The full scope is not decided yet. Core developers [aim to finalize it in December 2026](https://forkcast.org/calls/acde/250/). See the resources below for the status of each proposal.
