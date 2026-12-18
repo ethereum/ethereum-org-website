@@ -1102,7 +1102,7 @@ Generates and returns an estimate of how much gas is necessary to allow the tran
 
 **Parameters**
 
-See [eth_call](#eth-call) parameters, except that all properties are optional. If no gas limit is specified, the upper bound is the gas limit of the selected block (`latest` when no block is given), capped by the node's RPC gas cap. As a result the returned estimate might not be enough to execute the call/transaction when the amount of gas is higher than that block gas limit.
+See [eth_call](#eth-call) parameters, except that all properties are optional. If no gas limit is specified, the upper bound is the gas limit of the selected block (`latest` when no block is given), further capped by any protocol per-transaction gas limit (such as [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)'s 2^24 since Fusaka), the node's RPC gas cap, and, if a gas price is given, what the sender's balance can pay for. As a result the returned estimate might not be enough to execute the call/transaction when it needs more gas than that bound.
 
 **Returns**
 
