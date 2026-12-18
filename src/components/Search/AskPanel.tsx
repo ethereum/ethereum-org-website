@@ -1,6 +1,13 @@
 "use client"
 
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { ThumbsDown, ThumbsUp } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import Markdown from "react-markdown"
@@ -65,6 +72,11 @@ interface AskPanelProps {
   onRetryable: (seconds: number) => void
   onHoverTarget: (index: number | null) => void
 }
+
+/** A heading the model writes anyway (the fallback model does) reads as a bold line. */
+const BoldLine = ({ children }: { children?: ReactNode }) => (
+  <p className="font-bold">{children}</p>
+)
 
 /** One question's answer. Remounted per ask, so its state starts fresh. */
 const AskPanel = ({
@@ -359,9 +371,21 @@ const AskPanel = ({
               "ol",
               "li",
               "br",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
             ]}
             unwrapDisallowed
             components={{
+              h1: BoldLine,
+              h2: BoldLine,
+              h3: BoldLine,
+              h4: BoldLine,
+              h5: BoldLine,
+              h6: BoldLine,
               a: ({ href, children }) => {
                 if (isCitation(href, children, sources))
                   return (
