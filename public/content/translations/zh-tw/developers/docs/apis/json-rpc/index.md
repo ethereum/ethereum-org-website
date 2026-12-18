@@ -1093,7 +1093,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 ### eth_estimateGas {#eth-estimategas}
 
-產生並回傳讓交易完成所需燃料的估算值。該交易不會被加入到區塊鏈中。請注意，由於 EVM 機制和節點效能等多種原因，估算值可能會明顯高於交易實際使用的燃料量。
+產生並回傳完成交易所需 Gas 的估算值。該交易不會被加入區塊鏈中。請注意，由於 EVM 機制和節點效能等多種原因，估算值可能會明顯高於交易實際使用的 Gas 量。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_estimateGas">
   在遊樂場中嘗試端點
@@ -1101,11 +1101,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 **參數**
 
-請參閱 [eth_call](#eth-call) 的參數，差別在於所有屬性皆為選填。如果未指定 Gas 限制，Geth 會使用待處理區塊的區塊 Gas 限制作為上限。因此，當燃料量高於待處理區塊的 Gas 限制時，回傳的估算值可能不足以執行該呼叫／交易。
+請參閱 [eth_call](#eth-call) 的參數，差別在於所有屬性皆為選填。如果未指定 Gas 限制，其上限為所選區塊的 Gas 限制（未給定區塊時為 `latest`），並進一步受到任何協定每筆交易 Gas 限制（例如自富薩卡升級以來的 [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) 的 2^24）、節點的 RPC Gas 上限，以及（如果給定了 Gas 價格）發送者餘額所能支付的金額所限制。因此，當呼叫／交易需要的 Gas 超過該上限時，回傳的估算值可能不足以執行該呼叫／交易。
 
 **回傳值**
 
-`QUANTITY` - 使用的燃料量。
+`QUANTITY` - 使用的 Gas 量。
 
 **範例**
 

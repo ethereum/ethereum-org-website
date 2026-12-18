@@ -1093,7 +1093,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 ### eth_estimateGas {#eth-estimategas}
 
-Gera e retorna uma estimativa de quanto gás é necessário para permitir que a transação seja concluída. A transação não será adicionada à blockchain. Note que a estimativa pode ser significativamente maior do que a quantidade de gás realmente usada pela transação, por vários motivos, incluindo a mecânica da EVM e o desempenho do nó.
+Gera e retorna uma estimativa de quanto gás é necessário para permitir que a transação seja concluída. A transação não será adicionada à blockchain. Observe que a estimativa pode ser significativamente maior do que a quantidade de gás realmente usada pela transação, por vários motivos, incluindo a mecânica da EVM e o desempenho do nó.
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_estimateGas">
   Testar endpoint no playground
@@ -1101,7 +1101,7 @@ Gera e retorna uma estimativa de quanto gás é necessário para permitir que a 
 
 **Parâmetros**
 
-Consulte os parâmetros de [eth_call](#eth-call), exceto que todas as propriedades são opcionais. Se nenhum limite de gas for especificado, o Geth usará o limite de gas do bloco pendente como um limite superior. Como resultado, a estimativa retornada pode não ser suficiente para executar a chamada/transação quando a quantidade de gás for maior que o limite de gas do bloco pendente.
+Consulte os parâmetros de [eth_call](#eth-call), exceto que todas as propriedades são opcionais. Se nenhum limite de gas for especificado, o limite superior será o limite de gas do bloco selecionado (`latest` quando nenhum bloco for fornecido), limitado ainda mais por qualquer limite de gas por transação do protocolo (como 2^24 da [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) desde Fusaka), pelo limite de gás de RPC do nó e, se um preço do gás for fornecido, pelo que o saldo do remetente puder pagar. Como resultado, a estimativa retornada pode não ser suficiente para executar a chamada/transação quando ela precisar de mais gás do que esse limite.
 
 **Retornos**
 
@@ -1112,7 +1112,7 @@ Consulte os parâmetros de [eth_call](#eth-call), exceto que todas as propriedad
 ```js
 // Requisição
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{see above}],"id":1}'
-// Result
+// Resultado
 {
   "id":1,
   "jsonrpc": "2.0",

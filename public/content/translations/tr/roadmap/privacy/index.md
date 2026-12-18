@@ -47,7 +47,7 @@ Bir işlem gönderildikten sonra, zincir içi kaydedilmeden önce onu gözlemley
 
 [**EIP-8141 (Çerçeve İşlemler)**](https://eips.ethereum.org/EIPS/eip-8141), işlemleri imza doğrulaması ve ücret yetkilendirmesi ile asıl işlem talimatları için bölümlere ayıran yeni bir işlem türü sunar. Çerçeve işlemler, [akıllı hesapların](/roadmap/account-abstraction/) kendi imza şemalarını tanımlamasına ve gaz ücretlerini karşılamak için harici sözleşmeler kullanmasına olanak tanır. Bellek havuzundaki katı korumalı alan (sandboxing) kuralları, bu işlemlerin ağı hizmet reddi (denial-of-service) saldırılarına açmasını engeller.
 
-Çerçeve işlemler, yaklaşan [Glamsterdam yükseltmesinden](/roadmap/glamsterdam/) sonraki ağ yükseltmesi olan Ethereum'un [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için öne çıkan özelliklerinden biri olarak planlanmıştır. Aynı yükseltme, tam kuantum sonrası ağ geçişi tamamlanmadan önce akıllı hesapların [kuantum güvenli imzaları](/roadmap/security/quantum-resistance/) benimsemesine de olanak tanıyacaktır.
+Çerçeve işlemleri, yaklaşan [Glamsterdam yükseltmesinden](/roadmap/glamsterdam/) sonraki ağ yükseltmesi olan Ethereum'un [Hegotá yükseltmesi](https://forkcast.org/upgrade/hegota/) için öne çıkan özelliklerinden biri olarak planlanmıştır. Çerçeve işlemleri ayrıca hesapların [kuantum dirençli imzaları](/roadmap/security/quantum-resistance/#protecting-accounts) doğrulamasına da olanak tanıyabilir. Bir ödemenin nasıl yetkilendirildiğini değiştirmek, tek başına göndericiyi veya tutarı gizlemez.
 
 <ExpandableCard title="Çerçeve işlemler (EIP-8141) gizliliği nasıl sağlar?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
