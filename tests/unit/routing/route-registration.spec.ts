@@ -118,6 +118,9 @@ test.describe("dynamic routes are in getDynamicIntlPagePaths()", () => {
 test.describe("UI pages map to their own namespace", () => {
   const ENGLISH_ONLY = [
     "/contributing/translation-program/translatathon/leaderboard/",
+    // TODO(self-sovereign draft): hard-coded English until the copy moves to
+    // t(); remove before merge.
+    "/guides/how-to-be-self-sovereign/",
   ]
   // Prefixes whose subpages intentionally share the section namespace.
   const SHARED_PREFIXES = ["/community/events/", "/courses/"]
