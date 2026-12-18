@@ -165,3 +165,20 @@ test("the source matcher agrees with path-to-regexp", () => {
     }
   }
 })
+
+for (const [source, target] of [
+  ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
+]) {
+  test(`${source} resolves directly to the localized canonical path`, () => {
+    for (const prefix of ["", "/en", "/de"]) {
+      const destination = prefix === "/en" ? target : prefix + target
+      for (const suffix of ["", "/"]) {
+        expect(resolvePathRoute(prefix + source + suffix)).toEqual(
+          redirect(destination)
+        )
+      }
+      expect(resolvePathRoute(destination)).toBeNull()
+    }
+    expect(resolvePathRoute(source + "/other/")).toBeNull()
+  })
+}
