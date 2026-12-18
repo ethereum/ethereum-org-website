@@ -75,6 +75,13 @@ const CITATION_RUN = /[ \t]*(\[\d{1,2}\])+/g
 export const closeEmDashes = (text: string) =>
   text.replace(/[ \t]+—[ \t]+/g, "—")
 
+/**
+ * A `#` heading the model writes anyway (the fallback model does) becomes a bold line of its
+ * own. Only `#` lines: text over a `---` underline would turn bold while a list streams in.
+ */
+export const headingsAsBold = (text: string) =>
+  text.replace(/^#{1,6}[ \t]+(.+?)[ \t#]*$/gm, "**$1**\n")
+
 /** Move a citation that landed before closing punctuation to after it. */
 export const citationsAfterPunctuation = (text: string) =>
   text.replace(/[ \t]*((?:\[\d{1,2}\])+)([.,;:!?]+)/g, "$2$1")
