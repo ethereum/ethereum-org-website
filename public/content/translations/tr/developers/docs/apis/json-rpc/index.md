@@ -1101,7 +1101,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 **Parametreler**
 
-Tüm özelliklerin isteğe bağlı olması dışında [eth_call](#eth-call) parametrelerine bakın. Eğer bir gaz limiti belirtilmemişse, üst sınır seçilen bloğun gaz limitidir (hiçbir blok verilmediğinde `latest`); bu sınır ayrıca herhangi bir protokol işlem başına gaz limiti (Fusaka'dan bu yana [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)'in 2^24'ü gibi), düğümün RPC gaz sınırı ve eğer bir gas fiyatı verilmişse göndericinin bakiyesinin karşılayabileceği miktar ile daha da sınırlandırılır. Sonuç olarak, çağrıyı/işlemi yürütmek için bu sınırdan daha fazla gaza ihtiyaç duyulduğunda, döndürülen tahmin yeterli olmayabilir.
+Tüm özelliklerin isteğe bağlı olması dışında [eth_call](#eth-call) parametrelerine bakın. Eğer bir gaz limiti belirtilmemişse, üst sınır seçilen bloğun gaz limitidir (hiçbir blok verilmediğinde `latest`); bu sınır ayrıca herhangi bir protokol işlem başına gaz limiti (Fusaka'dan bu yana [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)'in 2^24'ü gibi), düğümün RPC gaz sınırı ve eğer bir gaz fiyatı verilmişse göndericinin bakiyesinin karşılayabileceği miktar ile daha da sınırlandırılır. Sonuç olarak, çağrıyı/işlemi yürütmek için bu sınırdan daha fazla gaza ihtiyaç duyulduğunda, döndürülen tahmin yeterli olmayabilir.
 
 **Döndürülenler**
 

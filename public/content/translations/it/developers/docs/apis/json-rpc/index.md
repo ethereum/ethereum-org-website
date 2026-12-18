@@ -1102,7 +1102,7 @@ Genera e restituisce una stima di quanto gas sia necessario per consentire il co
 
 **Parametri**
 
-Vedi i parametri di [eth_call](#eth-call), tranne per il fatto che tutte le proprietà sono opzionali. Se non viene specificato alcun limite di gas, il limite superiore è il limite di gas del blocco selezionato (`latest` quando non viene fornito alcun blocco), ulteriormente limitato da qualsiasi limite di gas per transazione del protocollo (come 2^24 dell'[EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) a partire da Fusaka), dal limite di gas RPC del nodo e, se viene fornito un prezzo del gas, da ciò che il saldo del mittente può pagare. Di conseguenza, la stima restituita potrebbe non essere sufficiente per eseguire la chiamata/transazione quando questa necessita di più gas rispetto a tale limite.
+Vedi i parametri di [eth_call](#eth-call), con l'eccezione che tutte le proprietà sono facoltative. Se non viene specificato alcun limite di gas, il limite superiore è il limite di gas del blocco selezionato (`latest` quando non viene fornito alcun blocco), ulteriormente limitato da qualsiasi limite di gas per transazione del protocollo (come 2^24 dell'[EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) a partire da Fusaka), dal limite di gas RPC del nodo e, se viene fornito un prezzo del gas, da ciò che il saldo del mittente può pagare. Di conseguenza, la stima restituita potrebbe non essere sufficiente per eseguire la chiamata/transazione quando questa necessita di più gas rispetto a tale limite.
 
 **Restituisce**
 

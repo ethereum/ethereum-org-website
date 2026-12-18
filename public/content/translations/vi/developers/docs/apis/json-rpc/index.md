@@ -1105,7 +1105,7 @@ Xem các tham số của [eth_call](#eth-call), ngoại trừ việc tất cả 
 
 **Kết quả trả về**
 
-`QUANTITY` - lượng Gas đã sử dụng.
+`QUANTITY` - lượng Gas được sử dụng.
 
 **Ví dụ**
 

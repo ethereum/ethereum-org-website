@@ -1105,14 +1105,14 @@ Consulte los parámetros de [eth_call](#eth-call), excepto que todas las propied
 
 **Devuelve**
 
-`QUANTITY` - la cantidad de gas utilizado.
+`QUANTITY` - la cantidad de gas utilizada.
 
 **Ejemplo**
 
 ```js
 // Solicitud
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{see above}],"id":1}'
-// Resultado
+// Result
 {
   "id":1,
   "jsonrpc": "2.0",

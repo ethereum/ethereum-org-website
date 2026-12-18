@@ -47,7 +47,7 @@ PIRはアクセスレイヤーで動作し、ウォレットソフトウェア�
 
 [**EIP-8141 (フレーム・トランザクション)**](https://eips.ethereum.org/EIPS/eip-8141) は、トランザクションを署名検証と手数料の承認のためのセグメントと、実際のトランザクション命令のためのセグメントに分割する新しいトランザクションタイプを導入します。フレーム・トランザクションにより、[スマート・アカウント](/roadmap/account-abstraction/)は独自の署名スキームを定義し、外部コントラクトを使用してガス代をカバーできるようになります。メンプール内の厳格なサンドボックスルールにより、これらのトランザクションがネットワークをサービス拒否攻撃にさらすのを防ぎます。
 
-フレーム・トランザクションは、次回の[グラムステルダム・アップグレード](/roadmap/glamsterdam/)に続くネットワーク・アップグレードである、イーサリアムの[Hegotáアップグレード](https://forkcast.org/upgrade/hegota/)の目玉機能の1つとして予定されています。フレーム・トランザクションにより、アカウントが[耐量子署名](/roadmap/security/quantum-resistance/#protecting-accounts)を検証できるようになる可能性もあります。支払いの承認方法を変更するだけでは、送信者や金額を隠すことはできません。
+フレーム・トランザクションは、次回の[グラムステルダム・アップグレード](/roadmap/glamsterdam/)に続くネットワークアップグレードである、イーサリアムの[Hegotáアップグレード](https://forkcast.org/upgrade/hegota/)の目玉機能の1つとして予定されています。フレーム・トランザクションにより、アカウントが[耐量子署名](/roadmap/security/quantum-resistance/#protecting-accounts)を検証できるようになる可能性もあります。支払いの承認方法を変更するだけでは、送信者や金額を隠すことはできません。
 
 <ExpandableCard title="フレーム・トランザクション (EIP-8141) はどのようにプライバシーを実現するのでしょうか？" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 

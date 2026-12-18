@@ -1105,14 +1105,14 @@ Tazama vigezo vya [eth_call](#eth-call), isipokuwa kwamba sifa zote ni za hiari.
 
 **Inarejesha**
 
-`QUANTITY` - kiasi cha gesi iliyotumika.
+`QUANTITY` - kiasi cha gesi kilichotumika.
 
 **Mfano**
 
 ```js
-// Ombi
+// Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{see above}],"id":1}'
-// Matokeo
+// Result
 {
   "id":1,
   "jsonrpc": "2.0",

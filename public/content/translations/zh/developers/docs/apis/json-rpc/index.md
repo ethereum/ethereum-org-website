@@ -1093,15 +1093,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 ### eth_estimateGas {#eth-estimategas}
 
-生成并返回完成交易所需 Gas 的估算值。该交易不会被添加到区块链中。请注意，由于 EVM 机制和节点性能等多种原因，估算值可能会明显高于交易实际使用的 Gas 量。
+生成并返回完成该交易所需 Gas 的估算值。该交易不会被添加到区块链中。请注意，由于 EVM 机制和节点性能等多种原因，估算值可能会大大超过交易实际使用的 Gas 量。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_estimateGas">
-  在演练场中尝试端点
+  在演练场中尝试此端点
 </ButtonLink>
 
 **参数**
 
-请参阅 [eth_call](#eth-call) 参数，但所有属性都是可选的。如果未指定 gas 上限，则上限为所选区块的 gas 上限（未指定区块时为 `latest`），并进一步受到任何协议规定的单笔交易 gas 上限（例如自弗萨卡以来的 [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) 的 2^24）、节点的 RPC Gas 上限的限制，并且如果给定了 Gas 价格，还会受到发送方余额可支付金额的限制。因此，当调用/交易需要的 Gas 超过该上限时，返回的估算值可能不足以执行该调用/交易。
+参见 [eth_call](#eth-call) 参数，但所有属性都是可选的。如果未指定 gas 上限，则上限为所选区块的 gas 上限（未指定区块时为 `latest`），并进一步受到任何协议规定的单笔交易 gas 上限（例如自弗萨卡以来的 [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) 的 2^24）、节点的 RPC Gas 上限的限制，并且如果给定了 Gas 价格，还会受到发送方余额可支付金额的限制。因此，当调用/交易需要的 Gas 超过该上限时，返回的估算值可能不足以执行该调用/交易。
 
 **返回值**
 

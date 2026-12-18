@@ -47,7 +47,7 @@ Maboresho mawili ya kiwango cha itifaki yanashughulikia tatizo hili kwa pamoja:
 
 [**EIP-8141 (Miamala ya Fremu)**](https://eips.ethereum.org/EIPS/eip-8141) inaleta aina mpya ya muamala inayotenganisha miamala katika sehemu kwa ajili ya uthibitishaji wa sahihi na uidhinishaji wa ada, na kwa ajili ya maagizo halisi ya muamala. Miamala ya fremu inaruhusu [akaunti mahiri](/roadmap/account-abstraction/) kufafanua mifumo yao wenyewe ya sahihi na kutumia mikataba ya nje kulipia ada za gesi. Sheria kali za kutenga (sandboxing) kwenye mempool huzuia miamala hii kufungua mtandao kwa mashambulizi ya kunyima huduma (denial-of-service).
 
-Miamala ya fremu imepangwa kwa ajili ya [boresho la Hegotá](https://forkcast.org/upgrade/hegota/) la Ethereum kama mojawapo ya vipengele vyake vikuu, boresho la mtandao linalofuata baada ya [boresho la Glamsterdam](/roadmap/glamsterdam/) linalokuja. Miamala ya fremu pia inaweza kuruhusu akaunti kuthibitisha [sahihi zinazokinza kwanta](/roadmap/security/quantum-resistance/#protecting-accounts). Kubadilisha jinsi malipo yanavyoidhinishwa pekee hakufichi mtumaji au kiasi.
+Miamala ya fremu imepangwa kwa ajili ya [boresho la Hegotá](https://forkcast.org/upgrade/hegota/) la Ethereum kama mojawapo ya vipengele vyake vikuu, boresho linalofuata la mtandao baada ya [boresho la Glamsterdam](/roadmap/glamsterdam/) linalokuja. Miamala ya fremu pia inaweza kuruhusu akaunti kuthibitisha [sahihi zinazokinza kwanta](/roadmap/security/quantum-resistance/#protecting-accounts). Kubadilisha jinsi malipo yanavyoidhinishwa pekee hakufichi mtumaji au kiasi.
 
 <ExpandableCard title="Je, miamala ya fremu (EIP-8141) inawezeshaje faragha?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
