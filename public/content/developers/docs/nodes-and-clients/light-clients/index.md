@@ -52,7 +52,7 @@ There are several light clients in development, including execution, consensus a
 
 To our knowledge, only colibri and helios are considered production-ready yet.
 
-There is also a lot of work being done to improve the ways that light clients can access Ethereum data. Currently, some light clients rely on RPC requests to full nodes using a client/server model, others are utilizing the SNAP protocol for purposes other than its intended use but in the future the data could be requested in a more decentralized way using a dedicated network such as the [Portal Network](https://www.ethportal.net/) that could serve the data to light clients using a peer-to-peer gossip protocol.
+There is also a lot of work being done to improve the ways that light clients can access Ethereum data. Currently, most light clients rely on RPC requests to full nodes using a client/server model, while some experimental ones use the SNAP protocol over the peer-to-peer network. The [Portal Network](/developers/docs/networking-layer/portal-network/) was first designed to serve this data to light clients over a peer-to-peer network, but its development now focuses on serving the history of past blocks.
 
 Other [roadmap](/roadmap/) items such as [Verkle trees](/roadmap/verkle-trees/) and [statelessness](/roadmap/statelessness/) will eventually bring the security guarantees of light clients equal to those of full clients.
 
@@ -62,4 +62,3 @@ Other [roadmap](/roadmap/) items such as [Verkle trees](/roadmap/verkle-trees/) 
 - [Etan Kissling on light client networking](https://www.youtube.com/watch?v=85MeiMA4dD8)
 - [Etan Kissling on light clients after The Merge](https://www.youtube.com/watch?v=ZHNrAXf3RDE)
 - [Piper Merriam: The winding road to functional light clients](https://snakecharmers.ethereum.org/the-winding-road-to-functional-light-clients/)
-- [Steffen Kux on light clients and stateless clients](https://www.corpuscore.tech/blog/blockchain-client-types)
