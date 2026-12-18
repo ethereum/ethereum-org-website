@@ -1101,7 +1101,7 @@ Génère et retourne une estimation de la quantité de gaz nécessaire pour perm
 
 **Paramètres**
 
-Voir les paramètres de [eth_call](#eth-call), à l'exception du fait que toutes les propriétés sont facultatives. Si aucune limite de gaz n'est spécifiée, Geth utilise la limite de gaz du bloc en attente comme limite supérieure. Par conséquent, l'estimation retournée pourrait ne pas être suffisante pour exécuter l'appel/la transaction lorsque la quantité de gaz est supérieure à la limite de gaz du bloc en attente.
+Voir les paramètres de [eth_call](#eth-call), sauf que toutes les propriétés sont facultatives. Si aucune limite de gaz n'est spécifiée, la limite supérieure est la limite de gaz du bloc sélectionné (`latest` lorsqu'aucun bloc n'est fourni), plafonnée en outre par toute limite de gaz par transaction du protocole (comme les 2^24 de l'[EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) depuis Fusaka), le plafond de gaz RPC du nœud et, si un prix du gaz est fourni, ce que le solde de l'expéditeur peut payer. Par conséquent, l'estimation renvoyée pourrait ne pas être suffisante pour exécuter l'appel/la transaction lorsque l'appel/la transaction nécessite plus de gaz que cette limite.
 
 **Retours**
 
