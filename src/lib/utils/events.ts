@@ -91,7 +91,8 @@ const matchesSeries = (
   series?: EventSeries
 ) => sameType(feed, curated) && hasSeriesName(feed.title, series)
 
-// The feed types events it has no tag for as "other"; the series name plus its own site stand in
+// The feed types events it has no tag for as "other"; the series name plus its own site root
+// stand in (a root, so side events on shared hosts like Luma stay separate)
 const matchesUntypedSeries = (
   feed: EventItem,
   curated: EventItem,
@@ -100,7 +101,7 @@ const matchesUntypedSeries = (
   feed.eventTypes[0] === "other" &&
   hasSeriesName(feed.title, series) &&
   [curated.link, series?.link].some(
-    (link) => !!link && parseUrl(link)?.host === parseUrl(feed.link)?.host
+    (link) => !!link && isSameSiteRoot(feed.link, link)
   )
 
 // The name must end at a word boundary: "Devcon" matches "Devcon IX", not "Devconnect"
