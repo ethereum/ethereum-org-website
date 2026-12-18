@@ -47,7 +47,7 @@ Dwie aktualizacje na poziomie protokołu wspólnie rozwiązują ten problem:
 
 [**EIP-8141 (Transakcje ramowe)**](https://eips.ethereum.org/EIPS/eip-8141) wprowadza nowy typ transakcji, który dzieli transakcje na segmenty służące do walidacji podpisu i autoryzacji opłat oraz na właściwe instrukcje transakcji. Transakcje ramowe pozwalają [inteligentnym kontom](/roadmap/account-abstraction/) na definiowanie własnych schematów podpisów i używanie zewnętrznych kontraktów do pokrywania opłat za gaz. Surowe zasady piaskownicy (sandboxing) w mempoolu zapobiegają otwarciu sieci na ataki typu odmowa usługi (DoS) przez te transakcje.
 
-Transakcje ramowe są zaplanowane w aktualizacji Ethereum [Hegotá](https://forkcast.org/upgrade/hegota/) jako jedna z jej głównych funkcji, będącej kolejną aktualizacją sieci po nadchodzącej aktualizacji [Glamsterdam](/roadmap/glamsterdam/). Ta sama aktualizacja pozwoli również inteligentnym kontom na przyjęcie [podpisów odpornych na komputery kwantowe](/roadmap/security/quantum-resistance/) przed zakończeniem pełnego przejścia sieci na erę postkwantową.
+Transakcje ramowe zaplanowano jako jedną z głównych funkcji aktualizacji [Hegotá](https://forkcast.org/upgrade/hegota/) w Ethereum, kolejnej aktualizacji sieci po nadchodzącej [aktualizacji Glamsterdam](/roadmap/glamsterdam/). Transakcje ramowe mogłyby również pozwolić kontom na weryfikację [podpisów odpornych na ataki kwantowe](/roadmap/security/quantum-resistance/#protecting-accounts). Sama zmiana sposobu autoryzacji płatności nie ukrywa nadawcy ani kwoty.
 
 <ExpandableCard title="W jaki sposób transakcje ramowe (EIP-8141) zapewniają prywatność?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
