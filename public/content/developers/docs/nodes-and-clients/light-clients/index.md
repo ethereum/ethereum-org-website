@@ -50,7 +50,7 @@ There are several light clients in development, including execution, consensus a
 - [Myotis](https://github.com/biafra23/myotis): experimental light client using p2p and SNAP, originally built for Android
 - [Nethermind](https://github.com/NethermindEth/nethermind/pull/14457): experimental light client using p2p and SNAP
 
-To our knowledge, only colibri and helios are considered production-ready yet.
+To our knowledge none of these are considered production-ready yet.
 
 There is also a lot of work being done to improve the ways that light clients can access Ethereum data. Currently, most light clients rely on RPC requests to full nodes using a client/server model, while some experimental ones use the SNAP protocol over the peer-to-peer network. The [Portal Network](/developers/docs/networking-layer/portal-network/) was first designed to serve this data to light clients over a peer-to-peer network, but its development now focuses on serving the history of past blocks.
 
