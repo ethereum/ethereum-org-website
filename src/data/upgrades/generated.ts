@@ -475,7 +475,7 @@ export const generated = {
           month: 12,
           day: 15,
         },
-        status: "confirmed",
+        status: "complete",
       },
       {
         kind: "mainnet",
@@ -708,6 +708,16 @@ export const generated = {
     },
     milestones: [
       {
+        kind: "devnet",
+        version: 0,
+        when: {
+          year: 2026,
+          month: 12,
+          day: 14,
+        },
+        status: "live",
+      },
+      {
         kind: "testnet",
         network: "Sepolia",
         when: {
@@ -734,66 +744,12 @@ export const generated = {
     ],
     eips: [
       {
-        id: 3298,
-        status: "considered",
+        id: 7851,
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 4758,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 5920,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 7668,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 7709,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 7906,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 7979,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
       {
@@ -806,33 +762,6 @@ export const generated = {
         },
       },
       {
-        id: 8077,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8116,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8131,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
         id: 8141,
         status: "scheduled",
         networking: false,
@@ -842,84 +771,21 @@ export const generated = {
         },
       },
       {
-        id: 8148,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
         id: 8151,
-        status: "considered",
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
       {
         id: 8163,
-        status: "considered",
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8250,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8253,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8272,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8279,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8298,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8360,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
       {
