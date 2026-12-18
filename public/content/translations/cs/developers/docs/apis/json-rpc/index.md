@@ -1101,7 +1101,7 @@ Generuje a vrací odhad toho, kolik gasu je potřeba k dokončení transakce. Tr
 
 **Parametry**
 
-Viz parametry [eth_call](#eth-call) s tím rozdílem, že všechny vlastnosti jsou volitelné. Pokud není specifikován žádný limit plynu, geth použije jako horní hranici limit plynu z čekajícího bloku. V důsledku toho vrácený odhad nemusí stačit k provedení volání/transakce, pokud je množství gasu vyšší než limit plynu čekajícího bloku.
+Viz parametry [eth_call](#eth-call), s tím rozdílem, že všechny vlastnosti jsou volitelné. Pokud není zadán žádný limit plynu, horní hranicí je limit plynu vybraného bloku (`latest`, pokud není zadán žádný blok), dále omezený jakýmkoli limitem plynu protokolu na transakci (jako je 2^24 podle [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) od Fusaka), RPC limitem plynu uzlu a, pokud je zadána cena plynu, tím, co může pokrýt zůstatek odesílatele. V důsledku toho nemusí vrácený odhad stačit k provedení volání/transakce, pokud potřebuje více gasu, než je tato hranice.
 
 **Vrací**
 
