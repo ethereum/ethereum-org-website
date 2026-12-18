@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 import {
   closeEmDashes,
   collapseRepeatedCitations,
+  headingsAsBold,
   isAllowedAnswerLink,
   matchReferral,
   referralLabel,
@@ -244,6 +245,19 @@ test.describe("matchReferral", () => {
     // Handed off, not read.
     expect(siblingSite("devcon talks on quantum")).toBeUndefined()
     expect(siblingSite("what is staking")).toBeUndefined()
+  })
+})
+
+test.describe("headingsAsBold", () => {
+  test("turns # headings into a bold line of their own", () => {
+    expect(headingsAsBold("## Steps for validators ##\nAs of now...")).toBe(
+      "**Steps for validators**\n\nAs of now..."
+    )
+  })
+
+  test("leaves underlined text, hashtags and mid-line # alone", () => {
+    const text = "A paragraph\n---\n#hashtag and issue #5"
+    expect(headingsAsBold(text)).toBe(text)
   })
 })
 
