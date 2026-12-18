@@ -1093,7 +1093,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 ### eth_estimateGas {#eth-estimategas}
 
-Generiert und gibt eine Schätzung zurück, wie viel Gas erforderlich ist, damit die Transaktion abgeschlossen werden kann. Die Transaktion wird nicht zur Blockchain hinzugefügt. Beachten Sie, dass die Schätzung aus verschiedenen Gründen, einschließlich EVM-Mechanik und Knotenleistung, deutlich höher sein kann als die tatsächlich von der Transaktion verbrauchte Gasmenge.
+Generiert und gibt eine Schätzung zurück, wie viel Gas erforderlich ist, damit die Transaktion abgeschlossen werden kann. Die Transaktion wird nicht zur Blockchain hinzugefügt. Beachten Sie, dass die Schätzung aus verschiedenen Gründen, einschließlich EVM-Mechaniken und der Leistung des Knotens, deutlich höher sein kann als die tatsächlich von der Transaktion verbrauchte Gasmenge.
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_estimateGas">
   Endpunkt im Playground ausprobieren
@@ -1101,7 +1101,7 @@ Generiert und gibt eine Schätzung zurück, wie viel Gas erforderlich ist, damit
 
 **Parameter**
 
-Siehe [eth_call](#eth-call)-Parameter, mit der Ausnahme, dass alle Eigenschaften optional sind. Wenn kein Gaslimit angegeben ist, verwendet Geth das Block-Gaslimit des ausstehenden Blocks als Obergrenze. Infolgedessen reicht die zurückgegebene Schätzung möglicherweise nicht aus, um den Aufruf/die Transaktion auszuführen, wenn die Gasmenge höher ist als das Gaslimit des ausstehenden Blocks.
+Siehe Parameter für [eth_call](#eth-call), mit der Ausnahme, dass alle Eigenschaften optional sind. Wenn kein Gaslimit angegeben ist, ist die Obergrenze das Gaslimit des ausgewählten Blocks (`latest`, wenn kein Block angegeben ist), weiter begrenzt durch jegliches Protokoll-Gaslimit pro Transaktion (wie 2^24 von [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) seit Fusaka), das RPC-Gaslimit des Knotens und, falls ein Gaspreis angegeben ist, das, was das Guthaben des Senders bezahlen kann. Infolgedessen reicht die zurückgegebene Schätzung möglicherweise nicht aus, um den Aufruf/die Transaktion auszuführen, wenn mehr Gas als diese Grenze benötigt wird.
 
 **Rückgabe**
 
