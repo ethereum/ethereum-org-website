@@ -360,18 +360,6 @@ const chains = [
     shortName: "Swan",
   },
   {
-    name: "Kroma",
-    infoURL: "https://kroma.network",
-    chainId: 255,
-    nativeCurrency: {
-      name: "Ether",
-      symbol: "ETH",
-      decimals: 18,
-    },
-    chain: "ETH",
-    shortName: "kroma",
-  },
-  {
     name: "High Performance Blockchain",
     infoURL: "https://hpb.io",
     chainId: 269,
@@ -2677,6 +2665,18 @@ const chains = [
     },
     chain: "ETH",
     shortName: "opcelestia-raspberry",
+  },
+  {
+    name: "Umbra Mainnet Stealth",
+    infoURL: "",
+    chainId: 201400007,
+    nativeCurrency: {
+      name: "Ether",
+      symbol: "ETH",
+      decimals: 18,
+    },
+    chain: "USM",
+    shortName: "umbra-mainnet",
   },
   {
     name: "Memento Mainnet",
