@@ -126,7 +126,11 @@ const markPending = (account: string) => {
 /** Forgets the pending upload; with `id`, only if nothing was saved since */
 export const clearPendingUpload = (id?: number) => {
   if (id === undefined || readPending()?.id === id)
-    window.localStorage.removeItem(COURSE_SYNC_PENDING_KEY)
+    try {
+      window.localStorage.removeItem(COURSE_SYNC_PENDING_KEY)
+    } catch {
+      // Storage blocked: nothing was kept
+    }
 }
 
 /** Progress set aside by account, from sessions that ended before it saved */
@@ -158,7 +162,13 @@ const keepUnsaved = (account: string, progress: CourseProgress) => {
   writeUnsaved(unsaved)
 }
 
-const signedInHere = () => !!window.localStorage.getItem(COURSE_ACCOUNT_KEY)
+const signedInHere = () => {
+  try {
+    return !!window.localStorage.getItem(COURSE_ACCOUNT_KEY)
+  } catch {
+    return false
+  }
+}
 
 /** The account this page synced with; uploads only happen while it's set */
 let syncedAccount: string | null = null
@@ -391,7 +401,11 @@ const merge = async () => {
     ),
     account: data.account,
   })
-  window.localStorage.setItem(COURSE_ACCOUNT_KEY, "1")
+  try {
+    window.localStorage.setItem(COURSE_ACCOUNT_KEY, "1")
+  } catch {
+    // Storage blocked: the hint is only a head start on the next load
+  }
   if (rejoining) {
     delete unsaved[data.account]
     writeUnsaved(unsaved)
@@ -601,13 +615,17 @@ export const useCourseAccount = () => {
   }, [raw])
 
   useEffect(() => {
-    if (status === "signed-in" && user)
-      window.localStorage.setItem(
-        COURSE_ACCOUNT_USER_KEY,
-        JSON.stringify({ id: user.id, name: user.name } satisfies AccountHint)
-      )
-    else if (status === "unavailable")
-      window.localStorage.removeItem(COURSE_ACCOUNT_USER_KEY)
+    try {
+      if (status === "signed-in" && user)
+        window.localStorage.setItem(
+          COURSE_ACCOUNT_USER_KEY,
+          JSON.stringify({ id: user.id, name: user.name } satisfies AccountHint)
+        )
+      else if (status === "unavailable")
+        window.localStorage.removeItem(COURSE_ACCOUNT_USER_KEY)
+    } catch {
+      // Storage blocked: the hint is only a head start on the next load
+    }
   }, [status, user])
 
   const shown: AccountHint | null =
