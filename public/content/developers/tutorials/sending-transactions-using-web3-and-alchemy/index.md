@@ -11,7 +11,7 @@ source: Alchemy docs
 sourceUrl: https://www.alchemy.com/docs/how-to-send-transactions-on-ethereum
 ---
 
-This is a beginner friendly guide to sending Ethereum transactions using the [viem](https://viem.sh/) library. There are three main steps in order to send a transaction to the Ethereum blockchain: create, sign, and broadcast. We’ll go through all three, hopefully answering any questions you might have! In this tutorial, we'll be using [Alchemy](https://www.alchemy.com/) to send our transactions to the Ethereum chain. You can [create a free Alchemy account here](https://auth.alchemy.com/signup).
+This is a beginner friendly guide to sending Ethereum transactions using the [viem](https://viem.sh/) library. There are three main steps in order to send a transaction to the Ethereum blockchain: create, sign, and broadcast. We’ll go through all three, hopefully answering any questions you might have! In this tutorial, we'll be using [Alchemy](https://www.alchemy.com/) to send our transactions to the Ethereum chain. You can [create a free Alchemy account here](https://dashboard.alchemy.com/signup).
 
 **NOTE:** This guide is for signing your transactions on the _backend_ for your app. If you want to integrate signing your transactions on the frontend, check out the [MetaMask provider API](https://docs.metamask.io/wallet/reference/provider-api/).
 
@@ -63,7 +63,7 @@ Okay, now that we have a few of these questions out of the way, let’s move on 
 
 **NOTE:** This guide requires an Alchemy account, an Ethereum address or MetaMask wallet, NodeJs, and npm installed. If not, follow these steps:
 
-1.  [Create a free Alchemy account](https://auth.alchemy.com/signup)
+1.  [Create a free Alchemy account](https://dashboard.alchemy.com/signup)
 2.  [Create MetaMask account](https://metamask.io/) (or get an Ethereum address)
 3.  [Install Node.js and npm](https://nodejs.org/en/download/)
 
