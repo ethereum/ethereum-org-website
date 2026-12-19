@@ -47,7 +47,7 @@ Tento problém společně řeší dvě aktualizace na úrovni protokolu:
 
 [**EIP-8141 (Rámcové transakce)**](https://eips.ethereum.org/EIPS/eip-8141) zavádí nový typ transakce, který rozděluje transakce na segmenty pro ověření podpisu a autorizaci poplatků a na samotné instrukce transakce. Rámcové transakce umožňují [chytrým účtům](/roadmap/account-abstraction/) definovat vlastní schémata podpisů a používat externí kontrakty k pokrytí poplatků za plyn. Přísná pravidla sandboxingu v mempoolu zabraňují tomu, aby tyto transakce otevřely síť útokům typu odepření služby.
 
-Rámcové transakce jsou naplánovány pro aktualizaci Etherea [Hegotá](https://forkcast.org/upgrade/hegota/) jako jedna z jejích hlavních funkcí, což je další aktualizace sítě po nadcházející [aktualizaci Glamsterdam](/roadmap/glamsterdam/). Stejná aktualizace také umožní chytrým účtům přijmout [kvantově bezpečné podpisy](/roadmap/security/quantum-resistance/) ještě před dokončením úplného přechodu sítě na postkvantovou éru.
+Rámcové transakce jsou naplánovány pro aktualizaci Etherea [Hegotá](https://forkcast.org/upgrade/hegota/) jako jedna z jejích hlavních funkcí, což je další aktualizace sítě po nadcházející [aktualizaci Glamsterdam](/roadmap/glamsterdam/). Rámcové transakce by také mohly umožnit účtům ověřovat [kvantově odolné podpisy](/roadmap/security/quantum-resistance/#protecting-accounts). Změna způsobu autorizace platby sama o sobě neskrývá odesílatele ani částku.
 
 <ExpandableCard title="Jak rámcové transakce (EIP-8141) umožňují soukromí?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
