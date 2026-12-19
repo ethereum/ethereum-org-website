@@ -115,3 +115,4 @@ Switching your account protects what that account controls. Apps, bridges and la
 - [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: why the work is happening now
 - [Preparing Ethereum for advanced AI](/roadmap/security/ai-resilience/): how Ethereum is hardening its software and cryptography against advances in AI
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: estimates of the quantum computer needed to break today's signatures
+- [Post-Quantum Blockchains — Ethereum](https://balance0014.github.io/post-quantum-blockchains/chains/ethereum/) - _Post-Quantum Blockchains_: Ethereum's post-quantum signature proposals and stage, with primary sources, alongside 95 other chains
