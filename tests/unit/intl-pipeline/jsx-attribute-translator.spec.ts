@@ -557,4 +557,21 @@ Más texto en español.
       expect(result.appliedCount).toBe(0)
     })
   })
+
+  test("translates attrs with whitespace around =", async () => {
+    const md = `<ExpandableCard title= "Can quantum computers steal my ETH?" description = 'Read about the risks today'>\n\nBody\n\n</ExpandableCard>\n`
+    const leaves = extractAttributeLeaves(md)
+    expect(leaves.map((l) => l.attributeName)).toEqual(["title", "description"])
+    const result = await translateJsxAttributes({
+      leaves,
+      localeContent: md,
+      targetLanguage: "es",
+      glossary: new Map(),
+      llmOverride: async () =>
+        "1. ¿Pueden robar mi ETH?\n2. Lee sobre los riesgos",
+    })
+    expect(result.appliedCount).toBe(2)
+    expect(result.content).toContain(`title= "¿Pueden robar mi ETH?"`)
+    expect(result.content).toContain(`description = 'Lee sobre los riesgos'`)
+  })
 })
