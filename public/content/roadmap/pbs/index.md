@@ -1,19 +1,19 @@
 ---
 title: Proposer-builder separation
-description: Learn how and why Ethereum validators will split their block building and block broadcasting responsibilities.
+description: Learn how and why Ethereum validators split block building from block proposing, and how enshrined PBS (ePBS) brings this into the protocol.
 lang: en
 template: roadmap
 ---
 
-Present-day [Ethereum](/) validators create _and_ broadcast blocks. They bundle together transactions that they have heard about through the gossip network and package them into a block that is sent out to peers on the Ethereum network. **Proposer-builder separation (PBS)** splits these tasks across multiple validators. Block builders become responsible for creating blocks and offering them to the block proposer in each slot. The block proposer cannot see the contents of the block, they simply choose the most profitable one, receiving a fee from the block builder (or the builder pays a bid to the proposer) before sending the block to its peers.
+In [Ethereum](/), a validator is selected to propose a block in each slot. A proposer can build the block locally or source one from a specialized builder. This split is called **proposer-builder separation (PBS)**. On mainnet today, validators can use [MEV-Boost](https://github.com/flashbots/mev-boost) to receive bids through relays outside the Ethereum protocol.
 
 This is an important upgrade for several reasons. First, it creates opportunities to prevent transaction censorship at the protocol level. Second, it prevents hobbyist validators from being out-competed by institutional players that can better optimize the profitability of their block building. Third, it helps with scaling Ethereum by enabling the Danksharding upgrades.
 
 ## PBS and censorship resistance {#pbs-and-censorship-resistance}
 
-Separating out block builders and block proposers makes it much harder for block builders to censor transactions. This is because relatively complex inclusion criteria can be added that ensure no censorship has taken place before the block is proposed. As the block proposer is a separate entity from the block builder, it can take on the role of protector against censoring block builders.
+Separating block building from block proposing does not prevent censorship by itself. Inclusion lists are one way to make it harder for builders to omit valid transactions.
 
-For example, inclusion lists can be introduced so that when validators know about transactions but don't see them included in blocks, they can impose them as must-haves in the next block. The inclusion list is generated from the block proposers local mempool (the list of transactions it is aware of) and sent to their peers just before a block is proposed. If any of the transactions from the inclusion list are missing, the proposer could either reject the block, add the missing transactions before proposing it, or propose it and let it get rejected by other validators when they receive it. There is also a potentially more efficient version of this idea that asserts that builders must fully utilize the available block space and if they don't transactions are added from the proposer's inclusion list. This is still an area of active research and the optimal configuration for the inclusion lists has not yet been determined.
+Under fork-choice enforced inclusion lists ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), a committee of validators publishes lists of transactions from their local transaction pools. Attesting validators check that the block includes eligible transactions from the lists they received in time. FOCIL is currently scheduled for the Hegotá upgrade, which follows Glamsterdam.
 
 [Encrypted mempools](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) could also make it impossible for builders and proposers to know which transactions they are including in a block until after the block was already broadcast.
 
@@ -36,11 +36,11 @@ Individuals could be incentivized to stake with pools rather than on their own d
 
 ## PBS and Danksharding {#pbs-and-danksharding}
 
-Danksharding is the way Ethereum will scale to >100,000 transactions per second and minimize fees for rollup users. It relies upon PBS because it adds to the workload for block builders, who will have to compute proofs for up to 64 MB of rollup data in less than 1 second. This will probably require specialized builders that can dedicate fairly substantial hardware to the task. However, in the current situation block building could become increasingly centralized around more sophisticated and powerful operators anyway due to MEV extraction. Proposer-builder separation is a way to embrace this reality and prevent it from exerting centralizing force on block validation (the important part) or the distribution of staking rewards. A great side-benefit is that the specialized block builders are also willing and able to compute the necessary data proofs for Danksharding.
+Danksharding is the way Ethereum will scale to >100,000 transactions per second and minimize fees for rollup users. It relies upon PBS because it adds to the workload for block builders, who will have to handle much larger amounts of blob data in every slot. This will probably require specialized builders that can dedicate fairly substantial hardware to the task. However, in the current situation block building could become increasingly centralized around more sophisticated and powerful operators anyway due to MEV extraction. Proposer-builder separation is a way to embrace this reality and prevent it from exerting centralizing force on block validation (the important part) or the distribution of staking rewards. A great side-benefit is that the specialized block builders are also willing and able to take on the extra data work that Danksharding requires.
 
 ## Current progress {#current-progress}
 
-PBS is in an advanced stage of research, but there are still some important design questions that need to be resolved before it can be prototyped in Ethereum clients. There is no finalized specification yet. This means PBS is likely a year away or more. Check the latest [state of the research](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance).
+Enshrined proposer-builder separation (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) brings this separation into the protocol. It is a headlining feature of the [Glamsterdam upgrade](/roadmap/glamsterdam/#epbs), which has been live on Sepolia since October 6, 2026. Activation on Hoodi is [scheduled for December 15, 2026 at 19:12 UTC](https://github.com/eth-clients/hoodi/pull/35). No mainnet date has been set.
 
 ## Further Reading {#further-reading}
 
@@ -48,3 +48,5 @@ PBS is in an advanced stage of research, but there are still some important desi
 - [PBS-friendly fee market designs](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS and censorship resistance](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Inclusion lists](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Enshrined Proposer-Builder Separation](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
