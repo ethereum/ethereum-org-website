@@ -400,6 +400,15 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Fastest getting of the new block and reading of the blockchain
     - The best price per API call guarantee
 
+- [**ZAN**](https://zan.top/)
+  - [Docs](https://docs.zan.top/)
+  - Features
+    - JSON-RPC over HTTPS and WebSocket for Ethereum mainnet, Sepolia and Hoodi
+    - Archive data available on every plan, including the free tier
+    - Free tier with 150M credits per month, no credit card required
+    - Shared and dedicated nodes, with multi-region routing on paid plans
+    - Real-time node health monitoring and a public status page
+
 - [**Zeeve**](https://www.zeeve.io/)
   - [Docs](https://www.zeeve.io/docs/)
   - Features
