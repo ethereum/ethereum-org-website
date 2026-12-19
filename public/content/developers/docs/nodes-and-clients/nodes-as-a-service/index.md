@@ -391,6 +391,15 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Resource scaling
     - High processing speeds
 
+- [**Willow**](https://willow.tech/)
+  - [Docs](https://docs.willow.tech/)
+  - Features
+    - Every block is [verified against its block hash](https://docs.willow.tech/concepts/verification/) before any data from it is served, and on Ethereum the canonical chain is verified against the Helios light client
+    - [Proofs](https://docs.willow.tech/proofs/) of transactions, receipts, and logs that can be checked against Ethereum without trusting Willow's servers, including log proofs that no log matching the filter was left out of the block range
+    - Open-source [verifying client](https://github.com/willow-network/willow-verify/tree/main/web/client) for viem and ethers that verifies these proofs before the app sees the data
+    - [Ethereum Mainnet, plus L2s](https://docs.willow.tech/reference/chains/) including Arbitrum One, OP Mainnet, and Unichain
+    - [Free plan](https://willow.tech/pricing/) with 10M units a month and no card; state methods and `eth_call` on paid plans
+
 - [**ZMOK**](https://zmok.io/)
   - [Docs](https://docs.zmok.io/)
   - Features
