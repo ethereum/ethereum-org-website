@@ -7,7 +7,7 @@ import { Tag, type TagProps } from "@/components/ui/tag"
 /**
  * "CROPS Native" tag. The label links to the EF mandate, and a separate info
  * button opens the explanation tooltip, so both stay reachable by keyboard.
- * Shared by the standalone tool page and the intercepted tool modal.
+ * Shared by the standalone tool page and the catalog tool modal.
  */
 const CropsNativeTag = ({
   label,

@@ -10,7 +10,6 @@ import {
 } from "react"
 import { X } from "lucide-react"
 import type { StaticImageData } from "next/image"
-import { useRouter } from "next/navigation"
 
 import { Image } from "@/components/Image"
 import {
@@ -43,21 +42,16 @@ const CatalogDetailModal = ({
   /** When absent, Radix's describedby warning is opted out. */
   description?: string
   closeLabel: string
-  /** Defaults to popping an intercepted detail route off history. */
-  onClose?: () => void
+  onClose: () => void
   onCloseAutoFocus?: ComponentProps<typeof DialogContent>["onCloseAutoFocus"]
   children: ReactNode
 }) => {
-  const router = useRouter()
-
   return (
     <Dialog
       open
       size="lg"
       onOpenChange={(open) => {
-        if (open) return
-        if (onClose) onClose()
-        else router.back()
+        if (!open) onClose()
       }}
     >
       <DialogContent
@@ -108,7 +102,7 @@ export function useCatalogModal() {
   const [openId, setOpenId] = useState<string | null>(null)
 
   // The click paints immediately; the Dialog and its tooltips mount in a
-  // transition, like the intercepted route used to.
+  // transition.
   const open = useCallback(
     (id: string) => startTransition(() => setOpenId(id)),
     []
