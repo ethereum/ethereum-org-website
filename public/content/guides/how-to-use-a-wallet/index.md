@@ -21,12 +21,12 @@ Your address is like your home address: you need to tell people what it is so th
 
 You need to provide whoever wants to send you money with your public address. Many wallet apps let you copy your address or show a QR code to scan for easier usage. Avoid typing any Ethereum address manually. This can easily lead to clerical errors and lost funds.
 
-Different apps may vary or use different language, but they should take you through a similar process if you are trying to transfer funds.
+Different apps may vary or use different language, but they should take you through a similar process if you are trying to receive crypto.
 
 1. Open your wallet app.
 2. Click on "Receive" (or similarly worded option).
 3. Copy your Ethereum address to clipboard.
-4. Provide the sender with your receiving Ethereum address.
+4. Share your receiving address and the network name with the sender.
 
 ## Send cryptocurrency {#send-cryptocurrency}
 
