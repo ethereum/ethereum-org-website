@@ -85,9 +85,10 @@ export const getMetadata = async ({
     .toLowerCase()
     .includes(SITE_TITLE.toLowerCase())
 
+  // Directional isolates appear as stray characters in browser tabs and share cards.
   const finalTitle = titleAlreadyHasBrand
     ? title
-    : `${title} | \u2066${SITE_TITLE}\u2069`
+    : `${title} | ${SITE_TITLE}`
 
   // Auto-detect translated locales if not provided
   const finalTranslatedLocales =
@@ -150,8 +151,8 @@ export const getMetadata = async ({
       title: finalTitle,
       description: twitterDescription || description,
       card: "summary_large_image",
-      creator: author || SITE_TITLE,
-      site: author || SITE_TITLE,
+      creator: author || "@ethdotorg",
+      site: "@ethdotorg",
       images: [
         {
           url: ogImage,
