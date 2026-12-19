@@ -110,6 +110,7 @@ No part of this work is finished, and all timelines are estimates that may shift
 
 ## Further reading {#further-reading}
 
+- [How quantum computing and AI affect a payment](/pqai/)
 - [Forkcast: Ethereum network upgrade tracker](https://forkcast.org)
 - [Strawmap: a draft Ethereum L1 roadmap](https://strawmap.org) - _EF Architecture_
 - [Post-Quantum Ethereum](https://pq.ethereum.org) - _Ethereum Foundation_
