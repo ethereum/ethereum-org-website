@@ -1,6 +1,9 @@
 import * as fs from "fs"
 import * as path from "path"
 
+import type { Nodes } from "mdast"
+import { fromMarkdown } from "mdast-util-from-markdown"
+
 import { changedJsonKeys } from "./lib/gates"
 import {
   applyBlockComments,
@@ -5092,6 +5095,92 @@ function fixItalicAdjacentNonLatin(content: string): {
   return { content: parts.join(""), fixCount }
 }
 
+const LITERAL_EMPHASIS: [RegExp, string, RegExp][] = [
+  [
+    /(?<![\w\\/*])\*\*(?![\s*])([^*|\n\uE001]*?[^\s\\*|\uE001])\*\*(?![\w*])/g,
+    "strong",
+    /(?<!\\)\*\*/,
+  ],
+  [
+    /(?<![\w\\/*])\*(?![\s*])([^*|\n\uE001]*?[^\s\\*|\uE001])\*(?![\w*])/g,
+    "em",
+    /(?<![\\\w])\*|\*(?!\w)/,
+  ],
+  [
+    /(?<![\w\\/_])_(?![\s_])([^_|\n\uE001]*?[^\s\\_|\uE001])_(?![\w_])/g,
+    "em",
+    /(?<![\\\w])_|_(?!\w)/,
+  ],
+]
+
+/**
+ * Convert emphasis markers that CommonMark leaves as literal text into HTML
+ * tags, e.g. `**加速：**使用` (closing `**` after CJK punctuation is not
+ * right-flanking) or `_トラストレス_で`. Decided by the parser: only markers
+ * inside mdast text nodes are touched, so code, URLs and emphasis that
+ * already parses are never rewritten. Markers pair across sibling nodes
+ * (`**[link](/x)**で`), so everything else in the parent is masked out.
+ */
+export function fixLiteralEmphasis(content: string): {
+  content: string
+  fixCount: number
+} {
+  const body = content.replace(/^---\n[\s\S]*?\n---(?:\n|$)/, "")
+  const bodyStart = content.length - body.length
+  const MASK = "\uE000"
+  const edits: [number, number, string][] = []
+
+  const visit = (node: Nodes) => {
+    if (!("children" in node)) return
+    node.children.forEach(visit)
+    if (!node.children.some((c) => c.type === "text" && /[*_]/.test(c.value)))
+      return
+    const from = node.position!.start.offset!
+    let masked = body
+      .slice(from, node.position!.end.offset!)
+      .replace(/[^\n]/g, MASK)
+    for (const child of node.children) {
+      const start = child.position!.start.offset! - from
+      const end = child.position!.end.offset! - from
+      const raw = body.slice(from + start, from + end)
+      // Parsed emphasis gets its own mask so a literal pair can't wrap it.
+      const fill =
+        child.type === "text"
+          ? raw
+          : raw.replace(
+              /[^\n]/g,
+              child.type === "emphasis" || child.type === "strong"
+                ? "\uE001"
+                : MASK
+            )
+      masked = masked.slice(0, start) + fill + masked.slice(end)
+    }
+    for (const [re, tag, stray] of LITERAL_EMPHASIS) {
+      const pairs: [number, number, string][] = []
+      const fixed = masked.replace(
+        re,
+        (match, inner: string, offset: number) => {
+          const len = (match.length - inner.length) / 2
+          pairs.push([from + offset, len, `<${tag}>`])
+          pairs.push([from + offset + len + inner.length, len, `</${tag}>`])
+          return MASK.repeat(len) + inner + MASK.repeat(len)
+        }
+      )
+      // An unpaired marker means the pairing is ambiguous; leave the node as is.
+      if (!pairs.length || stray.test(fixed)) continue
+      masked = fixed
+      edits.push(...pairs)
+    }
+  }
+  visit(fromMarkdown(body))
+
+  let out = content
+  for (const [at, len, tag] of edits.sort((x, y) => y[0] - x[0])) {
+    out = out.slice(0, bodyStart + at) + tag + out.slice(bodyStart + at + len)
+  }
+  return { content: out, fixCount: edits.length / 2 }
+}
+
 /**
  * Warn when the translation has significantly fewer inline code spans than
  * English, or when backtick spans cross line boundaries (indicating broken
@@ -5563,6 +5652,10 @@ function processMarkdownFile(
   applyFix(
     () => fixItalicAdjacentNonLatin(content),
     (n) => `Converted ${n} *italic* to <em> tags before non-Latin text`
+  )
+  applyFix(
+    () => fixLiteralEmphasis(content),
+    (n) => `Converted ${n} literal emphasis marker pair(s) to HTML tags`
   )
 
   applyFix(
@@ -6824,6 +6917,7 @@ export const _testOnly = {
   escapeTildeStrikethrough,
   fixBoldAdjacentNonLatin,
   fixItalicAdjacentNonLatin,
+  fixLiteralEmphasis,
   fixDuplicateFrontmatterAuthor,
   fixBrokenBracketInLinks,
   stripLlmArtifactTokens,

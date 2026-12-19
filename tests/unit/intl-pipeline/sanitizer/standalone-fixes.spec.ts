@@ -39,6 +39,7 @@ const {
   escapeTildeStrikethrough,
   fixBoldAdjacentNonLatin,
   fixItalicAdjacentNonLatin,
+  fixLiteralEmphasis,
   fixDuplicateFrontmatterAuthor,
   fixBrokenBracketInLinks,
   stripLlmArtifactTokens,
@@ -1573,6 +1574,60 @@ test.describe("Standalone Fixes", () => {
       const { content, fixCount } = fixItalicAdjacentNonLatin(input)
       expect(content).toBe("<em>\u6982\u8981</em>\u306B\u3064\u3044\u3066")
       expect(fixCount).toBe(1)
+    })
+  })
+
+  test.describe("fixLiteralEmphasis", () => {
+    test("converts bold the parser drops after CJK punctuation", () => {
+      const input = "- **加速：**使用 Layer 2"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe("- <strong>加速：</strong>使用 Layer 2")
+      expect(fixCount).toBe(1)
+    })
+
+    test("converts underscore italic inside Japanese text", () => {
+      const input = "これは_トラストレス_です。"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe("これは<em>トラストレス</em>です。")
+      expect(fixCount).toBe(1)
+    })
+
+    test("leaves emphasis that already parses unchanged", () => {
+      const input = "**加速**は _重要_ です。\n\nsnake_case and 2\\*\\*256"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves code spans, fences and URLs unchanged", () => {
+      const input =
+        "`**加速：**使用` と https://x.org/a_b_c\n\n```\n**加速：**使用\n```"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("pairs markers around a link", () => {
+      const input = "こちらの**[ガイド](/guide/)**をご覧ください。"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(
+        "こちらの<strong>[ガイド](/guide/)</strong>をご覧ください。"
+      )
+      expect(fixCount).toBe(1)
+    })
+
+    test("does not wrap emphasis the parser already built", () => {
+      const input = "稱為**「[完全](/x)」**（以前）。則為**「匹配」**（以前）"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
+
+    test("leaves a node with an unpaired marker unchanged", () => {
+      const input = "资金_之前_发生_。"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
     })
   })
 

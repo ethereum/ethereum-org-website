@@ -402,6 +402,9 @@ importers:
       markdownlint-cli2:
         specifier: ^0.22.0
         version: 0.22.0
+      mdast-util-from-markdown:
+        specifier: ^2.0.2
+        version: 2.0.2
       mdast-util-toc:
         specifier: ^7.0.0
         version: 7.1.0
