@@ -1,19 +1,19 @@
 ---
 title: Separazione proponente-costruttore
-description: Scopri come e perché i validatori di Ethereum divideranno le loro responsabilità di costruzione e trasmissione dei blocchi.
+description: "Scopri come e perché i validatori di Ethereum separano la costruzione dei blocchi dalla proposta dei blocchi, e come la PBS integrata (ePBS) porta questo nel protocollo."
 lang: it
 template: roadmap
 ---
 
-Gli attuali validatori di [Ethereum](/) creano _e_ trasmettono i blocchi. Raggruppano le transazioni di cui sono venuti a conoscenza tramite la rete gossip e le confezionano in un blocco che viene inviato ai peer sulla rete Ethereum. La **separazione proponente-costruttore (PBS)** divide questi compiti tra più validatori. I costruttori di blocchi diventano responsabili della creazione dei blocchi e della loro offerta al proponente del blocco in ogni slot. Il proponente del blocco non può vedere i contenuti del blocco, sceglie semplicemente quello più redditizio, ricevendo una commissione dal costruttore di blocchi (o il costruttore paga un'offerta al proponente) prima di inviare il blocco ai suoi peer.
+In [Ethereum](/), un validatore viene selezionato per proporre un blocco in ogni slot. Un proponente può costruire il blocco localmente o ottenerne uno da un costruttore specializzato. Questa divisione è chiamata **separazione proponente-costruttore (PBS)**. Sulla Mainnet oggi, i validatori possono usare [MEV-Boost](https://github.com/flashbots/mev-boost) per ricevere offerte tramite relay al di fuori del protocollo di Ethereum.
 
-Questo è un aggiornamento importante per diverse ragioni. In primo luogo, crea opportunità per prevenire la censura delle transazioni a livello di protocollo. In secondo luogo, impedisce che i validatori amatoriali vengano superati dalla concorrenza di attori istituzionali che possono ottimizzare meglio la redditività della loro costruzione di blocchi. In terzo luogo, aiuta a scalare Ethereum abilitando gli aggiornamenti del Danksharding.
+Portare la PBS nel protocollo (ePBS) è importante per diverse ragioni. In primo luogo, può funzionare insieme alle liste di inclusione per resistere alla censura delle transazioni a livello di protocollo. In secondo luogo, impedisce ai validatori amatoriali di essere superati dagli attori istituzionali che possono ottimizzare meglio la redditività della loro costruzione dei blocchi. In terzo luogo, aiuta a scalare Ethereum abilitando gli aggiornamenti del danksharding.
 
 ## PBS e resistenza alla censura {#pbs-and-censorship-resistance}
 
-Separare i costruttori di blocchi e i proponenti del blocco rende molto più difficile per i costruttori di blocchi censurare le transazioni. Questo perché possono essere aggiunti criteri di inclusione relativamente complessi che assicurano che non sia avvenuta alcuna censura prima che il blocco venga proposto. Poiché il proponente del blocco è un'entità separata dal costruttore di blocchi, può assumere il ruolo di protettore contro i costruttori di blocchi che censurano.
+Separare la costruzione dei blocchi dalla proposta dei blocchi non previene la censura di per sé. Le liste di inclusione sono un modo per rendere più difficile ai costruttori omettere transazioni valide.
 
-Ad esempio, possono essere introdotte liste di inclusione in modo che quando i validatori sono a conoscenza di transazioni ma non le vedono incluse nei blocchi, possano imporle come obbligatorie nel blocco successivo. La lista di inclusione viene generata dalla mempool locale del proponente del blocco (l'elenco delle transazioni di cui è a conoscenza) e inviata ai suoi peer appena prima che venga proposto un blocco. Se manca una qualsiasi delle transazioni dalla lista di inclusione, il proponente potrebbe rifiutare il blocco, aggiungere le transazioni mancanti prima di proporlo, oppure proporlo e lasciare che venga rifiutato dagli altri validatori quando lo ricevono. Esiste anche una versione potenzialmente più efficiente di questa idea che asserisce che i costruttori debbano utilizzare appieno lo spazio disponibile nel blocco e, in caso contrario, le transazioni vengono aggiunte dalla lista di inclusione del proponente. Questa è ancora un'area di ricerca attiva e la configurazione ottimale per le liste di inclusione non è ancora stata determinata.
+Con le liste di inclusione applicate dalla scelta del fork ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), un comitato di validatori pubblica liste di transazioni dalle loro pool di transazioni locali. I validatori attestanti verificano che il blocco includa le transazioni idonee dalle liste che hanno ricevuto in tempo. FOCIL è stato proposto per l'aggiornamento Hegotá, ma gli sviluppatori principali lo hanno rifiutato per Hegotá a dicembre 2026.
 
 Le [mempool crittografate](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) potrebbero anche rendere impossibile per i costruttori e i proponenti sapere quali transazioni stanno includendo in un blocco fino a dopo che il blocco è già stato trasmesso.
 
@@ -36,11 +36,11 @@ Gli individui potrebbero essere incentivati a mettere in staking con le pool piu
 
 ## PBS e Danksharding {#pbs-and-danksharding}
 
-Il Danksharding è il modo in cui Ethereum scalerà a >100.000 transazioni al secondo e minimizzerà le commissioni per gli utenti dei rollup. Si basa sulla PBS perché si aggiunge al carico di lavoro per i costruttori di blocchi, che dovranno calcolare le prove per un massimo di 64 MB di dati di rollup in meno di 1 secondo. Questo richiederà probabilmente costruttori specializzati che possano dedicare hardware abbastanza sostanzioso al compito. Tuttavia, nella situazione attuale la costruzione dei blocchi potrebbe diventare sempre più centralizzata attorno a operatori più sofisticati e potenti in ogni caso a causa dell'estrazione di MEV. La separazione proponente-costruttore è un modo per abbracciare questa realtà e impedire che eserciti una forza centralizzante sulla validazione del blocco (la parte importante) o sulla distribuzione delle ricompense di staking. Un grande vantaggio collaterale è che i costruttori di blocchi specializzati sono anche disposti e in grado di calcolare le prove dei dati necessarie per il Danksharding.
+Il danksharding è il modo in cui Ethereum scalerà a >100.000 transazioni al secondo e minimizzerà le commissioni per gli utenti dei rollup. Si basa sulla PBS perché aggiunge carico di lavoro per i costruttori di blocchi, che dovranno gestire quantità molto più grandi di dati blob in ogni slot. Questo richiederà probabilmente costruttori specializzati in grado di dedicare hardware piuttosto sostanzioso al compito. Tuttavia, nella situazione attuale la costruzione dei blocchi potrebbe diventare sempre più centralizzata attorno a operatori più sofisticati e potenti in ogni caso a causa dell'estrazione del MEV. La separazione proponente-costruttore è un modo per accettare questa realtà e impedire che eserciti una forza centralizzante sulla validazione del blocco (la parte importante) o sulla distribuzione delle ricompense di staking. Un grande vantaggio collaterale è che i costruttori di blocchi specializzati sono anche disposti e in grado di farsi carico del lavoro extra sui dati che il danksharding richiede.
 
 ## Progressi attuali {#current-progress}
 
-La PBS è in una fase avanzata di ricerca, ma ci sono ancora alcune importanti questioni di progettazione che devono essere risolte prima che possa essere prototipata nei client di Ethereum. Non c'è ancora una specifica finalizzata. Ciò significa che la PBS è probabilmente lontana un anno o più. Controlla l'ultimo [stato della ricerca](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance).
+La separazione proponente-costruttore integrata (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) porta questa separazione nel protocollo. È una funzionalità di punta dell'[aggiornamento Glamsterdam](/roadmap/glamsterdam/#epbs). Consulta la [pagina di Glamsterdam](/roadmap/glamsterdam/) per il programma attuale della testnet e della Mainnet.
 
 ## Letture consigliate {#further-reading}
 
@@ -48,3 +48,5 @@ La PBS è in una fase avanzata di ricerca, ma ci sono ancora alcune importanti q
 - [Progetti di mercato delle commissioni compatibili con la PBS](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS e resistenza alla censura](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Liste di inclusione](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Separazione proponente-costruttore integrata](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Liste di inclusione applicate dalla scelta del fork (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

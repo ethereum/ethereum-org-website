@@ -11,7 +11,7 @@ La struttura dati di Ethereum è un 'Merkle Patricia Trie modificato', chiamato 
 
 Un Merkle Patricia Trie è deterministico e verificabile crittograficamente: l'unico modo per generare una radice di stato è calcolarla da ogni singolo pezzo dello stato, e due stati identici possono essere facilmente dimostrati tali confrontando l'hash radice e gli hash che hanno portato ad esso (_una prova di Merkle_). Al contrario, non c'è modo di creare due stati diversi con lo stesso hash radice, e qualsiasi tentativo di modificare lo stato con valori diversi risulterà in un hash radice di stato diverso. Teoricamente, questa struttura fornisce il 'Santo Graal' dell'efficienza `O(log(n))` per inserimenti, ricerche ed eliminazioni.
 
-Ethereum prevede di sostituire questo trie con un nuovo albero di stato, attualmente proposto come albero binario unificato nella [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Una precedente proposta di utilizzare un [albero di Verkle](/roadmap/verkle-trees/) è stata accantonata.
+Ethereum ha in programma di sostituire questo trie con un nuovo albero di stato, attualmente proposto come albero binario partizionato nell'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Una precedente proposta di utilizzare un [albero di Verkle](/roadmap/verkle-trees/) è stata accantonata.
 
 ## Prerequisiti {#prerequisites}
 
@@ -22,7 +22,7 @@ Per comprendere meglio questa pagina, sarebbe utile avere una conoscenza di base
 In un trie radix di base, ogni nodo si presenta come segue:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Dove `i_0 ... i_n` rappresentano i simboli dell'alfabeto (spesso binario o esadecimale), `value` è il valore terminale nel nodo, e i valori negli slot `i_0, i_1 ... i_n` sono `NULL` o puntatori a (nel nostro caso, hash di) altri nodi. Questo forma un archivio `(key, value)` di base.
@@ -170,7 +170,7 @@ Supponiamo di volere un trie contenente quattro coppie percorso/valore `('do', '
 Innanzitutto, convertiamo sia i percorsi che i valori in `bytes`. Di seguito, le rappresentazioni in byte effettive per i _percorsi_ sono indicate da `<>`, sebbene i _valori_ siano ancora mostrati come stringhe, indicati da `''`, per una più facile comprensione (anch'essi, in realtà, sarebbero `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Innanzitutto, convertiamo sia i percorsi che i valori in `bytes`. Di seguito, le
 Ora, costruiamo un tale trie con le seguenti coppie chiave/valore nel DB sottostante:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]
