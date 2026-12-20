@@ -30,6 +30,8 @@ Existing wallets and transactions do not automatically become quantum-resistant 
 - **No new 0x00 validators (EIP-8365)**: Stops new validators from being created with the original `0x00` [withdrawal credentials](/staking/withdrawals/). Under the current specification, ETH deposited to create such a validator would not be recoverable. Existing `0x00` validators can keep validating, receive top-ups and update their credentials.
 - **Beacon chain cleanup (EIP-8015)**: Removes old deposit and `eth1data` fields from the beacon chain that are no longer needed since deposits moved into the protocol in [Pectra](/roadmap/pectra/).
 
+[How validator signatures protect the network](/roadmap/security/quantum-resistance/#protecting-the-network)
+
 ## What else is in Hegotá {#scope}
 
 The [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) records the proposals scheduled for the fork. The [December 17, 2026 All Core Devs Execution agenda](https://github.com/ethereum/pm/issues/2336) proposed narrowing the scope and adding the following changes:

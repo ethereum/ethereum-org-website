@@ -45,13 +45,17 @@ const SortWidget = ({
   config: { name, buckets, items },
   onAnswer,
   locked,
+  reveal,
 }: WidgetProps & { config: SortConfig }) => {
   const t = useTranslations("page-courses")
   const baseId = useId()
   const hintId = `${baseId}-hint`
   const poolRef = useRef<HTMLUListElement>(null)
   const sortedRef = useRef<HTMLParagraphElement>(null)
-  const [placement, setPlacement] = useState<Placement>({})
+  const [own, setPlacement] = useState<Placement>({})
+  const placement: Placement = reveal
+    ? Object.fromEntries(items.map(({ id, bucket }) => [id, bucket]))
+    : own
   const [selected, setSelected] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState("")
   const [hover, setHover] = useState<string | null>(null)

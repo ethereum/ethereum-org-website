@@ -47,7 +47,7 @@ Two protocol-level upgrades address this problem together:
 
 [**EIP-8141 (Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8141) introduces a new transaction type that splits transactions into segments for signature validation and fee authorization, and for the actual transaction instructions. Frame transactions allow [smart accounts](/roadmap/account-abstraction/) to define their own signature schemes and use external contracts to cover gas fees. Strict sandboxing rules in the mempool prevent these transactions from opening the network to denial-of-service attacks.
 
-Frame transactions are scheduled for Ethereum's [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features, the next network upgrade after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). The same upgrade will also allow smart accounts to adopt [quantum-safe signatures](/roadmap/security/quantum-resistance/) before the full post-quantum network transition is complete.
+Frame transactions are scheduled for Ethereum's [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features, the next network upgrade after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). Frame transactions could also let accounts verify [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts). Changing how a payment is authorized does not by itself hide the sender or the amount.
 
 <ExpandableCard title="How do frame transactions (EIP-8141) enable privacy?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 

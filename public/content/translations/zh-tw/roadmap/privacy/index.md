@@ -47,7 +47,7 @@ PIR 在存取層運作，位於錢包軟體和節點提供者之間。隨著 PIR
 
 [**EIP-8141（框架交易）**](https://eips.ethereum.org/EIPS/eip-8141) 引入了一種新的交易類型，將交易分為用於簽章驗證和費用授權的區段，以及用於實際交易指令的區段。框架交易允許[智能帳戶](/roadmap/account-abstraction/)定義自己的簽章方案，並使用外部合約來支付 Gas 費。記憶體池中嚴格的沙盒規則可防止這些交易讓網路遭受阻斷服務攻擊。
 
-框架交易預計將作為以太坊 [Hegotá 升級](https://forkcast.org/upgrade/hegota/) 的主要功能之一，這是即將到來的[格蘭斯特丹升級](/roadmap/glamsterdam/)之後的下一次網路升級。同一次升級也將允許智能帳戶在完全的後量子網路過渡完成之前，採用[抗量子簽章](/roadmap/security/quantum-resistance/)。
+框架交易預計將作為以太坊 [Hegotá 升級](https://forkcast.org/upgrade/hegota/) 的主要功能之一，這是即將到來的[格蘭斯特丹升級](/roadmap/glamsterdam/)之後的下一次網路升級。框架交易也可以讓帳戶驗證[抗量子簽章](/roadmap/security/quantum-resistance/#protecting-accounts)。改變支付授權的方式本身並不能隱藏發送者或金額。
 
 <ExpandableCard title="框架交易 (EIP-8141) 如何實現隱私？" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 

@@ -1101,7 +1101,7 @@ Gera e retorna uma estimativa de quanto gás é necessário para permitir que a 
 
 **Parâmetros**
 
-Consulte os parâmetros de [eth_call](#eth-call), exceto que todas as propriedades são opcionais. Se nenhum limite de gas for especificado, o Geth usará o limite de gas do bloco pendente como um limite superior. Como resultado, a estimativa retornada pode não ser suficiente para executar a chamada/transação quando a quantidade de gás for maior que o limite de gas do bloco pendente.
+Consulte os parâmetros de [eth_call](#eth-call), exceto que todas as propriedades são opcionais. Se nenhum limite de gas for especificado, o limite superior será o limite de gas do bloco selecionado (`latest` quando nenhum bloco for fornecido), limitado ainda mais por qualquer limite de gas por transação do protocolo (como 2^24 da [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) desde Fusaka), pelo limite de gás de RPC do nó e, se um preço do gás for fornecido, pelo que o saldo do remetente puder pagar. Como resultado, a estimativa retornada pode não ser suficiente para executar a chamada/transação quando ela precisar de mais gás do que esse limite.
 
 **Retornos**
 

@@ -78,12 +78,12 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 ## Timeline {#timeline}
 
-AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets, not commitments, and they may shift.
+AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets for the network, not commitments or deadlines for wallet users, and they may shift.
 
-- **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let wallets start offering quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
-- **First half of 2027 (target):** quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow&#x2060;<sup>[[8]](#further-reading)</sup>
+- **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let accounts opt in to quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
+- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, the target Ethlabs set on 8 December 2026. How and in which upgrade validators switch to quantum-safe signatures has not been chosen yet&#x2060;<sup>[[8]](#further-reading)</sup>
 
-<LinkWithArrow href="https://pq.ethereum.org">Follow the latest on Ethereum's post-quantum and AI security work</LinkWithArrow>
+<LinkWithArrow href="https://pq.ethereum.org/plan/">See the latest on Ethereum's post-quantum plan</LinkWithArrow>
 
 ## Frequently asked questions {#faq}
 
@@ -114,7 +114,7 @@ No. "Post-AI" is a goal, not a guarantee. The Ethlabs researchers behind the 202
 5. [EthLib: formally verified Ethereum primitives](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Verified zkEVM project](https://verified-zkevm.org/) - _Ethereum Foundation_
 7. [PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2) - _Ethereum Foundation_
-8. [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
+8. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

@@ -33,9 +33,14 @@ const initial = () =>
     Person
   >
 
-const NftLedgerWidget = ({ onAnswer, locked }: WidgetProps) => {
+const NftLedgerWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
-  const [owners, setOwners] = useState(initial)
+  const [own, setOwners] = useState(initial)
+  const owners = reveal
+    ? (Object.fromEntries(
+        TICKETS.map(({ id, after }) => [id, after])
+      ) as Record<TicketId, Person>)
+    : own
 
   const name = (id: Person) => t(`page-courses-widget-ledger-name-${id}`)
 

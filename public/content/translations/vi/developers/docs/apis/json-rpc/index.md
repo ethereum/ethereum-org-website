@@ -1101,7 +1101,7 @@ Tạo và trả về một ước tính về lượng Gas cần thiết để ch
 
 **Các tham số**
 
-Xem các tham số của [eth_call](#eth-call), ngoại trừ việc tất cả các thuộc tính đều là tùy chọn. Nếu không có giới hạn gas nào được chỉ định, Geth sẽ sử dụng giới hạn gas của khối từ khối đang chờ xử lý làm giới hạn trên. Do đó, ước tính được trả về có thể không đủ để thực thi lời gọi/giao dịch khi lượng Gas cao hơn giới hạn gas của khối đang chờ xử lý.
+Xem các tham số của [eth_call](#eth-call), ngoại trừ việc tất cả các thuộc tính đều là tùy chọn. Nếu không có giới hạn gas nào được chỉ định, giới hạn trên là giới hạn gas của khối được chọn (`latest` khi không có khối nào được cung cấp), được giới hạn thêm bởi bất kỳ giới hạn gas mỗi giao dịch nào của Giao thức (chẳng hạn như 2^24 của [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) kể từ Fusaka), giới hạn Gas RPC của nút, và, nếu giá gas được cung cấp, những gì số dư của người gửi có thể chi trả. Do đó, ước tính được trả về có thể không đủ để thực thi lời gọi/giao dịch khi nó cần nhiều Gas hơn giới hạn đó.
 
 **Kết quả trả về**
 

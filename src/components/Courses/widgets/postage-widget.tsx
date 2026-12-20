@@ -49,11 +49,17 @@ const broken = (stamps: Stamps): "value" | "size" | null => {
  * Stamp each parcel. Graded on the relationship, not exact counts: parcels
  * of one size match, and each bigger size carries more stamps.
  */
-const PostageWidget = ({ onAnswer, locked }: WidgetProps) => {
+const PostageWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
-  const [stamps, setStamps] = useState<Stamps>(() =>
+  const [own, setStamps] = useState<Stamps>(() =>
     Object.fromEntries(PARCELS.map(({ id }) => [id, 0]))
   )
+  // One stamp per size step: letters 1, the box 2, the crate 3
+  const stamps: Stamps = reveal
+    ? Object.fromEntries(
+        PARCELS.map(({ id, size }) => [id, SIZES[size].rank + 1])
+      )
+    : own
   const [announcement, setAnnouncement] = useState("")
   const nameOf = (id: string) => t(`page-courses-widget-postage-item-${id}`)
 

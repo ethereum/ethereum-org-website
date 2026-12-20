@@ -26,17 +26,19 @@ const RiskSpotWidget = ({
   config: { name, rows },
   onAnswer,
   locked,
+  reveal,
 }: WidgetProps & { config: RiskSpotConfig }) => {
   const t = useTranslations("page-courses")
   const uid = useId()
   const titleId = `${uid}-title`
-  const [flagged, setFlagged] = useState<string[]>([])
+  const [own, setFlagged] = useState<string[]>([])
+  const flagged = reveal
+    ? rows.filter(({ risky }) => risky).map(({ id }) => id)
+    : own
   const key = (suffix: string) => `page-courses-widget-${name}-${suffix}`
 
   const toggle = (id: string) => {
-    const next = flagged.includes(id)
-      ? flagged.filter((f) => f !== id)
-      : [...flagged, id]
+    const next = own.includes(id) ? own.filter((f) => f !== id) : [...own, id]
     setFlagged(next)
     if (!next.length) return onAnswer(null)
     const missed = rows.filter(

@@ -47,7 +47,7 @@ PIR은 지갑 소프트웨어와 노드 제공자 사이에 위치하여 접근 
 
 [**EIP-8141 (프레임 트랜잭션)**](https://eips.ethereum.org/EIPS/eip-8141)은 트랜잭션을 서명 검증 및 수수료 승인을 위한 세그먼트와 실제 트랜잭션 명령을 위한 세그먼트로 분할하는 새로운 트랜잭션 유형을 도입합니다. 프레임 트랜잭션은 [스마트 계정](/roadmap/account-abstraction/)이 자체 서명 체계를 정의하고 외부 컨트랙트를 사용하여 가스비를 충당할 수 있게 해줍니다. 멤풀의 엄격한 샌드박싱 규칙은 이러한 트랜잭션이 네트워크를 서비스 거부(DoS) 공격에 노출시키는 것을 방지합니다.
 
-프레임 트랜잭션은 다가오는 [글램스테르담 업그레이드](/roadmap/glamsterdam/) 이후의 다음 네트워크 업그레이드인 이더리움의 [Hegotá 업그레이드](https://forkcast.org/upgrade/hegota/)의 주요 기능 중 하나로 예정되어 있습니다. 동일한 업그레이드를 통해 완전한 포스트 퀀텀 네트워크 전환이 완료되기 전에 스마트 계정이 [양자 내성 서명](/roadmap/security/quantum-resistance/)을 채택할 수 있게 될 것입니다.
+프레임 트랜잭션은 다가오는 [글램스테르담 업그레이드](/roadmap/glamsterdam/) 이후의 다음 네트워크 업그레이드인 이더리움의 [Hegotá 업그레이드](https://forkcast.org/upgrade/hegota/)의 주요 기능 중 하나로 예정되어 있습니다. 프레임 트랜잭션은 또한 계정이 [양자 내성 서명](/roadmap/security/quantum-resistance/#protecting-accounts)을 검증할 수 있게 해줄 수 있습니다. 결제 승인 방식을 변경하는 것만으로는 발신자나 금액이 숨겨지지 않습니다.
 
 <ExpandableCard title="프레임 트랜잭션(EIP-8141)은 어떻게 프라이버시를 가능하게 하나요?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 

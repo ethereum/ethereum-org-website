@@ -35,12 +35,13 @@ const TWO_THIRDS = 2 / 3
 
 type CheckpointState = "waiting" | "voting" | "backed"
 
-const FinalityClockWidget = ({ onAnswer, locked }: WidgetProps) => {
+const FinalityClockWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const sliderId = useId()
   // A passed step comes back locked: show its answer
-  const [stop, setStop] = useState(locked ? TARGET : 0)
+  const [own, setStop] = useState(locked ? TARGET : 0)
+  const stop = reveal ? TARGET : own
 
   const int = numberFormat(locale)
   const { blocks, votes } = STOPS[stop]

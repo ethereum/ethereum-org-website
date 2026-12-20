@@ -7,13 +7,17 @@ import Markdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 
 import { BaseLink } from "@/components/ui/Link"
+import { Spinner } from "@/components/ui/spinner"
 
 import {
   type AskAllowance,
   type AskErrorCode,
   type AskNoMatchCode,
+  closeEmDashes,
+  headingsAsBold,
   isAllowedAnswerLink,
   scrubQuery,
+  siblingSite,
   type Source,
   takeAskAllowance,
   withCitationLinks,
@@ -58,8 +62,8 @@ interface AskPanelProps {
   onTargets: (targets: AskTarget[]) => void
   /** Index into the reported targets, or null while the highlight is elsewhere. */
   activeTarget: number | null
-  /** The ask never reached the model, so the question is still unanswered. */
-  onThrottled: (retryAfter: number) => void
+  /** The question is still unanswered, so it can be asked again after `seconds`. */
+  onRetryable: (seconds: number) => void
   onHoverTarget: (index: number | null) => void
 }
 
@@ -70,7 +74,7 @@ const AskPanel = ({
   onTargets,
   activeTarget,
   onHoverTarget,
-  onThrottled,
+  onRetryable,
 }: AskPanelProps) => {
   const t = useTranslations("common")
   const locale = useLocale()
@@ -84,16 +88,19 @@ const AskPanel = ({
   const [notice, setNotice] = useState("")
   const [done, setDone] = useState(false)
   const [rated, setRated] = useState(false)
+  const site = useMemo(() => siblingSite(query), [query])
   const scroller = useRef<HTMLDivElement>(null)
   // StrictMode runs the effect twice per mount; spend one allowance, not two.
   const allowance = useRef<AskAllowance | null>(null)
 
-  const throttled = useEffectEvent((retryAfter: number) =>
-    onThrottled(retryAfter)
-  )
+  const retryable = useEffectEvent((seconds: number) => onRetryable(seconds))
 
   useEffect(() => {
     const controller = new AbortController()
+    // A superseded run must not re-enable the button while the next ask is in flight.
+    const release = (seconds: number) => {
+      if (!controller.signal.aborted) retryable(seconds)
+    }
 
     // One event per question, once the outcome is known.
     let reported = false
@@ -125,7 +132,7 @@ const AskPanel = ({
         )
         report("throttled locally")
         setDone(true)
-        throttled(allowance.current.retryAfter)
+        release(allowance.current.retryAfter)
         return
       }
       try {
@@ -153,26 +160,37 @@ const AskPanel = ({
             setDone(true)
             return
           }
-          const seconds =
-            response.status === 429
+          // A 503 carrying `retryAfter` is the provider out of capacity; without it, the
+          // route itself is not configured.
+          const seconds: number | undefined =
+            response.status === 429 || response.status === 503
               ? await response
                   .json()
                   .then((body) => body?.retryAfter)
                   .catch(() => undefined)
               : undefined
+          const busy = response.status === 429 || seconds !== undefined
           setError(
-            response.status === 429
+            busy
               ? t("docsearch-ask-busy", { seconds: seconds ?? 20 })
               : t("docsearch-ask-error")
           )
-          report(response.status === 429 ? "rate limited upstream" : "failed")
+          report(
+            response.status === 429
+              ? "rate limited upstream"
+              : busy
+                ? "unavailable upstream"
+                : "failed"
+          )
+          release(busy ? (seconds ?? 20) : 0)
           setDone(true)
           return
         }
         const reader = response.body.getReader()
         const decoder = new TextDecoder()
         let buffer = ""
-        for (;;) {
+        let ended = false
+        while (!ended) {
           const { done: finished, value } = await reader.read()
           if (finished) break
           buffer += decoder.decode(value, { stream: true })
@@ -183,6 +201,7 @@ const AskPanel = ({
             const payload = JSON.parse(line)
             if (payload.type === "token") setAnswer((a) => a + payload.value)
             if (payload.type === "sources") {
+              ended = true
               setSources(payload.sources)
               setReferral(payload.referral ?? null)
               setFollowup(payload.followup ?? null)
@@ -190,15 +209,28 @@ const AskPanel = ({
               report(payload.sources.length ? "answered" : "refused")
             }
             if (payload.type === "error") {
+              ended = true
               setError(t(`docsearch-ask-error-${payload.code as AskErrorCode}`))
               report("failed")
+              // An address in the answer would come back on a retry; the rest might clear.
+              if (payload.code !== "address") release(0)
             }
+            if (ended) break
           }
+        }
+        // Nothing follows a final event; a reset after it must not overwrite the outcome.
+        if (ended) reader.cancel().catch(() => {})
+        // The route always ends on sources or an error; a stream closed before either was cut.
+        if (!ended) {
+          setError(t("docsearch-ask-error-truncated"))
+          report("failed")
+          release(0)
         }
       } catch (caught) {
         if ((caught as Error).name !== "AbortError") {
           setError(t("docsearch-ask-error"))
           report("failed")
+          release(0)
         }
       } finally {
         // An aborted run (StrictMode's first, or a dismiss) must not end the live one.
@@ -299,9 +331,15 @@ const AskPanel = ({
       <p className="line-clamp-2 text-md font-bold text-body">{query}</p>
 
       {!answer && !error && !notice && (
-        <p className="text-sm text-body-medium" role="status">
-          {t("docsearch-ask-thinking")}
-        </p>
+        <div
+          className="flex items-center gap-2 text-sm text-body-medium"
+          role="status"
+        >
+          <Spinner aria-hidden className="shrink-0" />
+          {site
+            ? t("docsearch-ask-thinking-with", { site })
+            : t("docsearch-ask-thinking")}
+        </div>
       )}
 
       {answer && (
@@ -353,12 +391,16 @@ const AskPanel = ({
               },
             }}
           >
-            {withCitationLinks(answer, sources)}
+            {withCitationLinks(headingsAsBold(closeEmDashes(answer)), sources)}
           </Markdown>
         </div>
       )}
 
-      {error && <p className="text-sm text-error">{error}</p>}
+      {error && (
+        <p className="text-sm text-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {notice && <p className="text-sm text-body-medium">{notice}</p>}
 
