@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Visita lo Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Indice del validatore",
   "comp-withdrawal-credentials-verify": "Verifica su {network}",
-  "page-staking-withdrawals-when": "Rilasciato!",
   "page-staking-image-alt": "Immagine della mascotte rinoceronte per lo staking launchpad.",
   "page-staking-benefits-1-title": "Ottieni ricompense",
   "page-staking-benefits-1-description": "Le ricompense vengono assegnate per le azioni che aiutano la rete a raggiungere il <a>consenso</a>. Otterrai ricompense per l'esecuzione di software che raggruppa correttamente le transazioni in nuovi blocchi e controlla il lavoro di altri validatori, perché è questo che mantiene la catena in funzione in modo sicuro.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Come mettere in staking i tuoi ETH",
   "page-staking-toc-comparison-of-options": "Confronto delle opzioni di staking",
   "page-staking-toc-further": "Letture di approfondimento",
-  "page-staking-dom-info-title": "Staking con Ethereum",
   "page-staking-join-community": "Unisciti alla community degli staker",
   "page-staking-join-community-desc": "EthStaker è una community per tutti coloro che vogliono discutere e imparare sullo staking su Ethereum. Unisciti a decine di migliaia di membri da tutto il mondo per consigli, supporto e per parlare di tutto ciò che riguarda lo staking.",
   "page-staking-meta-description": "Una panoramica dello staking su Ethereum: i rischi, le ricompense, i requisiti e dove farlo.",
   "page-staking-meta-title": "Staking su Ethereum: come funziona?",
-  "page-staking-withdrawals-important-notices": "Avvisi importanti",
-  "page-staking-withdrawals-important-notices-desc": "I prelievi non sono ancora disponibili. Leggi le <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ su The Merge di Eth2 e post-merge</a> per maggiori informazioni.",
   "page-upgrades-merge-btn": "Maggiori informazioni su The Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Iscriviti al blog della EF</a> per ricevere notifiche via email sugli ultimi annunci del protocollo.",
   "page-staking-any-amount": "Qualsiasi importo",
   "page-staking-network-testnet": "testnet {network}"
 }

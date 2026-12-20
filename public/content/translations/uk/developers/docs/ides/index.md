@@ -55,7 +55,8 @@ lang: uk
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) — Мова Solidity для Етеріуму у Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) — Підтримка Solidity та Hardhat від команди Hardhat
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) — Форматер коду з використанням Prettier
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) — Форматер коду з використанням prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) — Швидкий мовний сервер Solidity на базі solc та Foundry
 
 ## Подальше читання {#further-reading}
 

@@ -88,7 +88,7 @@ I rzeczywiście, jeśli spojrzymy na Etherscan, zobaczymy, że oszust używał t
 
 ### Fałszywa funkcja `_transfer` {#the-fake-transfer-function}
 
-Standardem jest, że rzeczywiste transfery odbywają się za pomocą [wewnętrznej funkcji `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Standardem jest, że rzeczywiste transfery odbywają się za pomocą [wewnętrznej funkcji `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 W `wARB` ta funkcja wygląda prawie na autentyczną:
 
@@ -240,7 +240,7 @@ Te problemy z jakością kodu nie _udowadniają_, że ten kod to oszustwo, ale s
 
 #### Funkcja `mount` {#the-mount-function}
 
-Chociaż nie jest to określone w [standardzie](https://eips.ethereum.org/EIPS/eip-20), ogólnie rzecz biorąc, funkcja tworząca nowe tokeny nazywa się [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Chociaż nie jest to określone w [standardzie](https://eips.ethereum.org/EIPS/eip-20), ogólnie rzecz biorąc, funkcja tworząca nowe tokeny nazywa się [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Jeśli spojrzymy na konstruktor `wARB`, zobaczymy, że funkcja wybijania została z jakiegoś powodu przemianowana na `mount` i jest wywoływana pięć razy z jedną piątą początkowej podaży, zamiast raz dla całej kwoty w celu zwiększenia wydajności.
 

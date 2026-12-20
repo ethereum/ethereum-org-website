@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/privacy-is-existential/index.md",
   "generatedAt": "2026-09-30T19:15:49.561Z",
-  "rootHash": "df79f6332b50",
+  "rootHash": "ff16dd739e7c",
   "tree": {
-    "contentHash": "37d2af414f40",
-    "anchorHash": "2c00cb45e519",
+    "contentHash": "b2519004ecb7",
+    "anchorHash": "9006090f3042",
     "children": {
       "frontmatter:title": {
         "contentHash": "4b5e7d6d8baa",
@@ -54,8 +54,8 @@
         "anchorHash": "f7f25fa7ef5c"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "54a57c3147c4"
+        "contentHash": "54a57c3147c4",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "69cb5b358911",

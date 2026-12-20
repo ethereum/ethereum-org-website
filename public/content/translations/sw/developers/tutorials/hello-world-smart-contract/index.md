@@ -25,11 +25,11 @@ Pindi utakapounda akaunti ya Alchemy, unaweza kuzalisha ufunguo wa API kwa kuund
 
 1.  Nenda kwenye ukurasa wa "Create new app" (Unda programu mpya) katika Dashibodi yako ya Alchemy kwa kuchagua "Select an app" (Chagua programu) kwenye upau wa kusogeza na kubofya "Create new app"
 
-![Hello world create app](./hello-world-create-app.png)
+![Unda programu ya Hello world](./hello-world-create-app.png)
 
 2. Ipe programu yako jina la “Hello World”, toa maelezo mafupi, na uchague matumizi, k.m., "Infra & Tooling." Kisha, tafuta "Ethereum" na uchague mtandao.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Mwonekano wa kuunda programu ya Hello world](./create-app-view-hello-world.png)
 
 3. Bofya "Next" (Inayofuata) ili kuendelea, kisha “Create app” (Unda programu) na ndivyo hivyo! Programu yako inapaswa kuonekana kwenye menyu kunjuzi ya upau wa kusogeza, ikiwa na Ufunguo wa API unaopatikana kwa ajili ya kunakiliwa.
 
@@ -41,7 +41,7 @@ Unaweza kupakua MetaMask na kuunda akaunti ya Ethereum bila malipo [hapa](https:
 
 Ikiwa huoni Sepolia kwenye orodha, fungua menyu kwenye kona ya juu kulia, chagua "Networks" (Mitandao), na uwashe "Show test networks" (Onyesha mitandao ya majaribio) chini ya orodha ya mtandao (tazama [mwongozo wa MetaMask wa kutazama mitandao ya majaribio](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)). Kisha chagua "Sepolia" kwenye menyu ya kuchagua mtandao.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![Mfano wa MetaMask Sepolia](./metamask-sepolia-example.png)
 
 ## Hatua ya 4: Ongeza Etha kutoka kwenye bomba {#step-4}
 
@@ -200,7 +200,7 @@ Unda faili la `.env` kwenye saraka kuu ya mradi wetu, na uongeze ufunguo wa siri
 - Fuata [maagizo haya](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) ili kuhamisha ufunguo wa siri wako
 - Tazama hapa chini ili kupata URL ya API ya HTTP ya Alchemy
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Pata ufunguo wa API wa Alchemy](./get-alchemy-api-key.png)
 
 Nakili URL ya API ya Alchemy
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 Tukienda kwenye [Etherscan ya Sepolia](https://sepolia.etherscan.io/) na kutafuta anwani ya mkataba wetu tunapaswa kuweza kuona kwamba umesambazwa kwa ufanisi. Muamala utaonekana kama hivi:
 
-![etherscan contract](./etherscan-contract.png)
+![Mkataba wa Etherscan](./etherscan-contract.png)
 
 Anwani ya `From` inapaswa kulingana na anwani ya akaunti yako ya MetaMask na anwani ya To itasema “Contract Creation” lakini tukibofya kwenye muamala tutaona anwani ya mkataba wetu kwenye sehemu ya `To`:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Muamala wa Etherscan](./etherscan-transaction.png)
 
 Hongera! Umetoka tu kusambaza mkataba mahiri kwenye mnyororo wa Ethereum 🎉
 

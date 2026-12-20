@@ -29,7 +29,7 @@ Kontrak pintar Ethereum seperti API publik, sehingga siapa pun dapat berinteraks
 
 ### Siklus pengembangan yang lebih singkat {#shorter-development-cycle}
 
-Komposabilitas mengurangi pekerjaan yang harus dilakukan pengembang saat membuat [aplikasi terdesentralisasi (dapp)](/apps/#what-are-dapps). [Seperti yang dikatakan Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Sumber terbuka berarti setiap masalah hanya perlu diselesaikan sekali."
+Komposabilitas mengurangi pekerjaan yang harus dilakukan pengembang saat membuat [aplikasi terdesentralisasi (dapp)](/what-are-apps/). [Seperti yang dikatakan Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) "Sumber terbuka berarti setiap masalah hanya perlu diselesaikan sekali."
 
 Jika ada kontrak pintar yang memecahkan satu masalah, pengembang lain dapat menggunakannya kembali, sehingga mereka tidak perlu memecahkan masalah yang sama. Dengan cara ini, pengembang dapat mengambil pustaka perangkat lunak yang ada dan menambahkan fungsionalitas ekstra untuk membuat dapp baru.
 
@@ -62,10 +62,6 @@ Membangun sistem tata kelola khusus untuk sebuah [DAO](/dao/) bisa mahal dan mem
 ### Manajemen identitas {#identity-management}
 
 Daripada membangun sistem autentikasi khusus atau mengandalkan penyedia terpusat, Anda dapat mengintegrasikan alat identitas terdesentralisasi (DID) untuk mengelola autentikasi bagi pengguna. Contohnya adalah [SpruceID](https://www.spruceid.com/), sebuah perangkat sumber terbuka yang menawarkan fungsionalitas "Masuk dengan Ethereum" yang memungkinkan pengguna mengautentikasi identitas dengan dompet Ethereum.
-
-## Tutorial terkait {#related-tutorials}
-
-- [Mulai pengembangan frontend dapp Anda dengan create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Gambaran umum tentang cara menggunakan create-eth-app untuk membuat aplikasi dengan kontrak pintar populer tanpa konfigurasi tambahan._
 
 ## Bacaan lebih lanjut {#further-reading}
 

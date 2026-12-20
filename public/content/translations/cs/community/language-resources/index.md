@@ -16,9 +16,9 @@ Víte o vzdělávacím zdroji ve vašem jazyce? [Otevřete issue](https://github
 
 Ethereum.org je nativně přeloženo do více než 40 jazyků, které najdete pomocí naší nabídky pro výběr jazyka umístěné v horní části každé stránky.
 
-![Language selector menu](./language-selector-menu.png)
+![Nabídka pro výběr jazyka](./language-selector-menu.png)
 
-Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se také zapojit do [překladatelského programu ethereum.org](/contributing/translation-program/#translation-program) a pomoci nám s překladem webu.
+Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se také zapojit do [překladatelského programu ethereum.org](/contributing/translation-program/) a pomoci nám s překladem webu.
 
 ## Komunitní zdroje {#community}
 
@@ -45,7 +45,7 @@ Pokud jste bilingvní a chcete nám pomoci oslovit více lidí, můžete se tak�
 
 **Obecné zdroje**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - komunitou spravovaný obsah pokrývající upgrade vrstvy konsensu, poznámky ze všech schůzek hlavních vývojářů, vrstvu 2 (l2) atd.
+- [Ethereum.cn](https://www.ethereum.cn/) - komunitou spravovaný obsah pokrývající upgrade vrstvy konsensu, poznámky ze všech schůzek hlavních vývojářů, vrstvu 2 (L2) atd.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - naučte se vše od základů až po pokročilá témata Etherea
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - komunitou spravovaný obsah pokrývající znalosti týkající se Etherea, decentralizovaných financí (DeFi), NFT a Web3
 - [123ETH](https://123eth.org/) - portál do ekosystému Etherea

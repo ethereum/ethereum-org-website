@@ -48,6 +48,8 @@ Có [nhiều sàn giao dịch phi tập trung (DEX)](/apps/categories/defi/) cho
 
 Đối với mô hình ngôn ngữ lớn, tôi đã chọn bắt đầu với [OpenAI](https://openai.com/). Để chạy ứng dụng trong hướng dẫn này, bạn sẽ cần trả phí để truy cập API. Khoản thanh toán tối thiểu 5 đô la là quá đủ.
 
+Thư viện Python của OpenAI cũng có thể giao tiếp với bất kỳ điểm cuối nào tương thích với OpenAI, bao gồm cả mô hình bạn chạy trên máy tính của riêng mình. Xem [Giao tiếp với LLM](#interface-llm) để biết cách trỏ nó đến nơi khác.
+
 ## Phát triển, từng bước một {#step-by-step}
 
 Để đơn giản hóa quá trình phát triển, chúng ta tiến hành theo từng giai đoạn. Mỗi bước là một nhánh trên GitHub.
@@ -517,10 +519,10 @@ Xác định thời điểm trong tương lai mà chúng ta muốn ước tính 
 
 ### Giao tiếp với một LLM {#interface-llm}
 
-Tiếp theo, chúng ta nhắc một LLM thực tế và nhận được giá trị tương lai dự kiến. Tôi đã viết chương trình này bằng OpenAI, vì vậy nếu bạn muốn sử dụng một nhà cung cấp khác, bạn sẽ cần điều chỉnh nó.
+Tiếp theo, chúng ta đưa ra lời nhắc cho một LLM thực tế và nhận được giá trị kỳ vọng trong tương lai. Tôi đã viết chương trình này bằng OpenAI, vì vậy nếu bạn muốn sử dụng một nhà cung cấp khác, bạn sẽ cần điều chỉnh nó.
 
-1. Nhận một [Tài khoản OpenAI](https://auth.openai.com/create-account)
-2. [Nạp tiền vào Tài khoản](https://platform.openai.com/settings/organization/billing/overview)—số tiền tối thiểu tại thời điểm viết bài là 5 đô la
+1. Lấy một [tài khoản OpenAI](https://auth.openai.com/create-account)
+2. [Nạp tiền vào tài khoản](https://platform.openai.com/settings/organization/billing/overview)—số tiền tối thiểu tại thời điểm viết bài là 5 đô la
 3. [Tạo một khóa API](https://platform.openai.com/settings/organization/api-keys)
 4. Trong dòng lệnh, xuất khóa API để chương trình của bạn có thể sử dụng nó
 
@@ -528,12 +530,29 @@ Tiếp theo, chúng ta nhắc một LLM thực tế và nhận được giá tr�
    export OPENAI_API_KEY=sk-<the rest of the key goes here>
    ```
 
-5. Checkout và chạy tác nhân
+5. Checkout tác nhân
 
    ```sh
    git checkout 04-interface-llm
+   ```
+
+6. Mã trong kho lưu trữ sử dụng mô hình `gpt-4-turbo`, mà [OpenAI sẽ ngừng hoạt động vào ngày 23 tháng 10 năm 2026](https://developers.openai.com/api/docs/deprecations). Chuyển nó sang `gpt-6-luna`, một mô hình chi phí thấp hiện tại. Bởi vì `gpt-6-luna` là một mô hình suy luận, lệnh này cũng tắt tính năng suy luận (`reasoning_effort="none"`, giúp giữ cho `temperature` có thể sử dụng được) và thay thế tham số `max_tokens` đã không còn được dùng nữa bằng `max_completion_tokens`.
+
+   ```sh
+   sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
+   ```
+
+7. Chạy tác nhân
+
+   ```sh
    uv run agent.py
    ```
+
+Nếu bạn muốn sử dụng một điểm cuối tương thích với OpenAI khác, chẳng hạn như một mô hình bạn lưu trữ cục bộ, thư viện OpenAI sẽ đọc điểm cuối từ biến môi trường `OPENAI_BASE_URL`. Hãy thiết lập nó, đặt bất kỳ giá trị nào không rỗng vào `OPENAI_API_KEY` nếu máy chủ không kiểm tra khóa, và thay đổi `gpt-6-luna` trong `agent.py` và `test-predictor.py` thành tên của một mô hình mà máy chủ đó cung cấp. Nếu máy chủ từ chối `reasoning_effort`, hãy xóa tham số đó.
+
+```sh
+export OPENAI_BASE_URL=http://localhost:<port>/v1
+```
 
 Dưới đây là mã mới.
 
@@ -543,20 +562,20 @@ from openai import OpenAI
 open_ai = OpenAI()  # Máy khách đọc biến môi trường OPENAI_API_KEY
 ```
 
-Nhập và khởi tạo API OpenAI.
+Nhập và khởi tạo API OpenAI. Máy khách cũng đọc `OPENAI_BASE_URL` nếu nó được thiết lập, vì vậy cùng một mã sẽ hoạt động với các điểm cuối tương thích với OpenAI khác.
 
 ```python
 response = open_ai.chat.completions.create(
-    model="gpt-4-turbo",
+    model="gpt-6-luna", reasoning_effort="none",
     messages=[
         {"role": "user", "content": prompt}
     ],
     temperature=0.0,
-    max_tokens=16,
+    max_completion_tokens=16,
 )
 ```
 
-Gọi API OpenAI (`open_ai.chat.completions.create`) để tạo phản hồi.
+Gọi API OpenAI (`open_ai.chat.completions.create`) để tạo phản hồi. Một `temperature` bằng không yêu cầu câu trả lời dễ đoán nhất, và `max_completion_tokens` giới hạn độ dài của câu trả lời, vốn chỉ cần chứa một con số. Với một mô hình suy luận, `max_completion_tokens` cũng đếm các token mà mô hình sử dụng để suy nghĩ, đây là một lý do khác để thiết lập `reasoning_effort` thành `none`.
 
 ```python
 expected_price = Decimal(response.choices[0].message.content.strip())
@@ -571,7 +590,7 @@ else:
     print(f"Sell, I expect the price to go down by {current_price - expected_price} USD")
 ```
 
-Xuất giá và cung cấp đề xuất mua hoặc bán.
+Xuất ra giá và đưa ra đề xuất mua hoặc bán.
 
 #### Kiểm tra các dự đoán {#testing-the-predictions}
 
@@ -695,9 +714,9 @@ Sử dụng [`filter`](https://www.w3schools.com/python/ref_func_filter.asp) đ�
 
 ### Gửi các giao dịch {#submit-txn}
 
-Bây giờ chúng ta cần thực sự gửi các giao dịch. Tuy nhiên, tôi không muốn tiêu tiền thật vào thời điểm này, trước khi hệ thống được chứng minh. Thay vào đó, chúng ta sẽ tạo một Phân nhánh cục bộ của Mạng chính và "giao dịch" trên mạng lưới đó.
+Bây giờ chúng ta cần thực sự gửi các giao dịch. Tuy nhiên, tôi không muốn tiêu tiền thật vào thời điểm này, trước khi hệ thống được chứng minh. Thay vào đó, chúng ta sẽ tạo một phân nhánh cục bộ của Mạng chính và "giao dịch" trên mạng lưới đó.
 
-Dưới đây là các bước để tạo một Phân nhánh cục bộ và kích hoạt giao dịch.
+Dưới đây là các bước để tạo một phân nhánh cục bộ và kích hoạt giao dịch.
 
 1. Cài đặt [Foundry](https://getfoundry.sh/introduction/installation)
 
@@ -709,7 +728,7 @@ Dưới đây là các bước để tạo một Phân nhánh cục bộ và kí
 
    `anvil` đang lắng nghe trên URL mặc định cho Foundry, http://localhost:8545, vì vậy chúng ta không cần chỉ định URL cho [lệnh `cast`](https://getfoundry.sh/cast/overview) mà chúng ta sử dụng để thao tác với Chuỗi khối.
 
-3. Khi chạy trong `anvil`, có mười Tài khoản thử nghiệm có ETH—hãy thiết lập các biến môi trường cho Tài khoản đầu tiên
+3. Khi chạy trong `anvil`, có mười tài khoản thử nghiệm có ETH—hãy thiết lập các biến môi trường cho tài khoản đầu tiên
 
    ```sh
    PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
@@ -729,13 +748,13 @@ Dưới đây là các bước để tạo một Phân nhánh cục bộ và kí
    USDC_TO_WETH=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB480001F4C02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
    ```
 
-5. Mỗi Tài khoản thử nghiệm có 10.000 ETH. Sử dụng hợp đồng WETH để bọc 1000 ETH nhằm thu được 1000 WETH để giao dịch.
+5. Mỗi tài khoản thử nghiệm có 10.000 ETH. Sử dụng hợp đồng WETH để bọc 1000 ETH nhằm thu được 1000 WETH để giao dịch.
 
    ```sh
    cast send $WETH_ADDRESS "deposit()" --value 1000ether --private-key $PRIVATE_KEY
    ```
 
-6. Sử dụng `SwapRouter` để giao dịch 500 WETH lấy USDC.
+6. Sử dụng `SwapRouter` để hoán đổi 500 WETH lấy USDC.
 
    ```sh
    cast send $WETH_ADDRESS "approve(address,uint256)" $SWAP_ROUTER 500ether --private-key $PRIVATE_KEY
@@ -746,9 +765,9 @@ Dưới đây là các bước để tạo một Phân nhánh cục bộ và kí
        --private-key $PRIVATE_KEY
    ```
 
-   Lệnh gọi `approve` tạo ra một hạn mức cho phép `SwapRouter` chi tiêu một số token của chúng ta. Các hợp đồng không thể giám sát các sự kiện, vì vậy nếu chúng ta chuyển token trực tiếp đến hợp đồng `SwapRouter`, nó sẽ không biết rằng nó đã được thanh toán. Thay vào đó, chúng ta cho phép hợp đồng `SwapRouter` chi tiêu một số lượng nhất định, và sau đó `SwapRouter` thực hiện điều đó. Điều này được thực hiện thông qua một hàm được gọi bởi `SwapRouter`, vì vậy nó biết liệu nó có thành công hay không.
+   Lệnh gọi `approve` tạo ra một hạn mức cho phép `SwapRouter` chi tiêu một số token của chúng ta. Các hợp đồng không thể theo dõi các sự kiện, vì vậy nếu chúng ta chuyển token trực tiếp đến hợp đồng `SwapRouter`, nó sẽ không biết rằng nó đã được thanh toán. Thay vào đó, chúng ta cho phép hợp đồng `SwapRouter` chi tiêu một số lượng nhất định, và sau đó `SwapRouter` thực hiện điều đó. Điều này được thực hiện thông qua một hàm được gọi bởi `SwapRouter`, vì vậy nó biết liệu nó có thành công hay không.
 
-7. Xác minh bạn có đủ cả hai token.
+7. Xác minh rằng bạn có đủ cả hai token.
 
    ```sh
    cast call $WETH_ADDRESS "balanceOf(address)" $ADDRESS | cast from-wei
@@ -758,9 +777,12 @@ Dưới đây là các bước để tạo một Phân nhánh cục bộ và kí
 Bây giờ chúng ta đã có WETH và USDC, chúng ta có thể thực sự chạy tác nhân.
 
 ```sh
-git checkout 05-trade
+git checkout -f 05-trade
+sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
 uv run agent.py
 ```
+
+Lệnh `-f` loại bỏ thay đổi mô hình mà bạn đã thực hiện trên nhánh trước đó, vì vậy lệnh `sed` áp dụng lại nó cho phiên bản mới của `agent.py`.
 
 Đầu ra sẽ trông tương tự như:
 
@@ -823,7 +845,7 @@ SWAP_ROUTER_ABI = [
 ]
 ```
 
-Trong ABI của `SwapRouter`, chúng ta chỉ cần `exactInput`. Có một hàm liên quan, `exactOutput`, chúng ta có thể sử dụng để mua chính xác một WETH, nhưng để đơn giản, chúng ta chỉ sử dụng `exactInput` trong cả hai trường hợp.
+Trong ABI của `SwapRouter`, chúng ta chỉ cần `exactInput`. Có một hàm liên quan, `exactOutput`, mà chúng ta có thể sử dụng để mua chính xác một WETH, nhưng để đơn giản, chúng ta chỉ sử dụng `exactInput` trong cả hai trường hợp.
 
 ```python
 account = w3.eth.account.from_key(PRIVATE_KEY)
@@ -945,7 +967,7 @@ print("Account balances after trade:")
 balances()
 ```
 
-Tác nhân này hiện chỉ hoạt động một lần. Tuy nhiên, bạn có thể thay đổi nó để hoạt động liên tục bằng cách chạy nó từ [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) hoặc bằng cách bọc các dòng 368-400 trong một vòng lặp và sử dụng [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) để chờ cho đến khi đến thời điểm cho chu kỳ tiếp theo.
+Tác nhân này hiện chỉ hoạt động một lần. Tuy nhiên, bạn có thể thay đổi nó để hoạt động liên tục bằng cách chạy nó từ [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) hoặc bằng cách bọc các dòng 368-397 trong một vòng lặp và sử dụng [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) để chờ cho đến khi đến thời điểm cho chu kỳ tiếp theo.
 
 ## Các cải tiến có thể có {#improvements}
 
@@ -961,9 +983,9 @@ Có hai sự thật quan trọng mà tác nhân bỏ qua khi quyết định ph�
 
 ### Điều gì xảy ra nếu bạn muốn giữ bí mật chiến lược giao dịch của mình? {#secret}
 
-Các nhà cung cấp AI có thể xem các truy vấn bạn gửi đến LLM của họ, điều này có thể làm lộ hệ thống giao dịch thiên tài mà bạn đã phát triển với tác nhân của mình. Một hệ thống giao dịch mà quá nhiều người sử dụng là vô giá trị vì quá nhiều người cố gắng mua khi bạn muốn mua (và giá tăng lên) và cố gắng bán khi bạn muốn bán (và giá giảm xuống).
+Các nhà cung cấp AI có thể thấy các truy vấn bạn gửi đến LLM của họ, điều này có thể làm lộ hệ thống giao dịch thiên tài mà bạn đã phát triển với tác nhân của mình. Một hệ thống giao dịch mà quá nhiều người sử dụng sẽ trở nên vô giá trị vì quá nhiều người cố gắng mua khi bạn muốn mua (và giá tăng lên) và cố gắng bán khi bạn muốn bán (và giá giảm xuống).
 
-Bạn có thể chạy một LLM cục bộ, ví dụ: sử dụng [LM-Studio](https://lmstudio.ai/), để tránh vấn đề này.
+Bạn có thể chạy một LLM cục bộ, ví dụ: sử dụng `llama-server` của [llama.cpp](https://github.com/ggml-org/llama.cpp), để tránh vấn đề này. Nó cung cấp một điểm cuối tương thích với OpenAI, vì vậy bạn chỉ cần thiết lập `OPENAI_BASE_URL` và tên mô hình như được giải thích trong [Giao tiếp với LLM](#interface-llm).
 
 ### Từ bot AI đến tác nhân AI {#bot-to-agent}
 

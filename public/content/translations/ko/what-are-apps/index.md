@@ -50,7 +50,7 @@ summary: "이더리움의 앱은 무료이고 전 세계에서 사용할 수 있
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![이더리움 개발자의 블록 구축 일러스트](./developers-eth-blocks.png)
 
 </div>
 

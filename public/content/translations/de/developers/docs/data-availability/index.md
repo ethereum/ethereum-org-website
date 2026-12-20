@@ -80,5 +80,5 @@ Das Kern-Ethereum-Protokoll befasst sich in erster Linie mit der Datenverfügbar
 - [Data Availability Committees.](https://medium.com/starkware/data-availability-e5564c416424)
 - [Proof-of-Stake-Datenverfügbarkeitskomitees.](https://blog.matter-labs.io/zkporter-a-breakthrough-in-l2-scaling-ed5e48842fbf)
 - [Lösungen für das Problem der Datenabrufbarkeit](https://notes.ethereum.org/@vbuterin/data_sharding_roadmap#Who-would-store-historical-data-under-sharding)
-- [Datenverfügbarkeit oder: Wie Rollups lernten, sich keine Sorgen mehr zu machen und Ethereum zu lieben](https://web.archive.org/web/20250515194659/https://web.archive.org/web/20241108192208/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
+- [Datenverfügbarkeit oder: Wie Rollups lernten, sich keine Sorgen mehr zu machen und Ethereum zu lieben](https://web.archive.org/web/20241204053849/https://research.2077.xyz/data-availability-or-how-rollups-learned-to-stop-worrying-and-love-ethereum)
 - [EIP-7623: Erhöhung der Kosten für Aufrufdaten](https://web.archive.org/web/20250515194659/https://research.2077.xyz/eip-7623-increase-calldata-cost)

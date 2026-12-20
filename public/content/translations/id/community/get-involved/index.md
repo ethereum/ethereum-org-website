@@ -102,7 +102,6 @@ Ekosistem Ethereum memiliki misi untuk mendanai barang publik dan proyek-proyek 
 
 - [Pekerjaan ethereum.org](/about/#open-jobs)
 - [Papan lowongan kerja Yayasan Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Papan Lowongan Kerja Ethereum](https://www.ethereumjobboard.com/)
 - [Pekerjaan Mata Uang Kripto](https://cryptocurrencyjobs.co/ethereum/)
 - [Karier di ConsenSys](https://consensys.net/careers/)

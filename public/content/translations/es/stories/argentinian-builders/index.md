@@ -36,7 +36,7 @@ Ahora, los argentinos están programados para pensar en dólares.
 
 Pero cuando no podían conseguirlos, buscaban cualquier cosa que se les pareciera.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Captura de pantalla de Google Search Trends que muestra a Argentina como el principal país en búsquedas de Ethereum DAI](./santiago2.jpeg)
 
 _[Fuente](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Mi propio viaje comenzó con la tecnología, allá por 2017. Visité por casuali
 
 Me atrapó por completo. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Imagen de la casa de coworking Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire - Fuente](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire sería el semillero de muchos proyectos cripto, como [OpenZeppelin](htt
 
 Pero estos serían solo algunos de los muchos proyectos nacidos y criados en Argentina.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Collage de logotipos de proyectos cripto argentinos](./santiago4.jpeg)
 
 Y no solo proyectos.
 
@@ -68,13 +68,13 @@ Se pueden encontrar constructores argentinos en toda la Web3. Si trabajas en una
 
 No solo usamos las cripto, las construimos.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Lista de proyectos cripto argentinos](./santiago5.jpeg)
 
 ¿Sabías que Argentina tiene 2,8 veces más constructores activos en la Web3 que los EE. UU., cuando se normaliza por el total de desarrolladores?
 
 Y esos son solo los que informan su ubicación por sí mismos.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Tasa de desarrolladores de Web3 por país](./santiago6.jpeg)
 
 _Fuentes: [Electric Capital Developer Report](https://www.developerreport.com/), [GitHub Innovation Graph](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ No es de extrañar que esto llevara a que muchos eventos significativos en la hi
 
 Pocas personas saben que un lenguaje de contratos inteligentes, el predecesor de Vyper, fue retirado de circulación basándose en una auditoría que salió de una casa en Argentina.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Captura de pantalla de un Tweet de Vitalik Buterin sobre el lenguaje Serpent](./santiago7.jpeg)
 
 _[Fuente](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ Tanto es así que habíamos estado presionando para traer la Devcon(nect) aquí 
 
 (sí, las camisetas de abajo dicen “Devcon BA 2020”)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Foto de desarrolladores argentinos vistiendo camisetas de Devcon BA 2020](./santiago9.jpeg)
 
 _[Fuente](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ Para mí y muchos otros constructores, tener la Devconnect aquí es un sueño he
 
 No solo porque demuestra el compromiso de Ethereum con la descentralización, sino también porque podemos mostrarle al mundo de qué estamos hechos.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Vista aérea de Buenos Aires desde la cobertura de Devconnect](./santiago10.jpeg)
 
 _[Fuente](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

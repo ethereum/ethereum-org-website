@@ -25,11 +25,11 @@ Alchemyアカウントを作成したら、アプリを作成してAPIキーを�
 
 1.  ナビゲーションバーの「Select an app」を選択し、「Create new app」をクリックして、Alchemyダッシュボードの「Create new app」ページに移動します。
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello worldアプリの作成](./hello-world-create-app.png)
 
 2. アプリに「Hello World」という名前を付け、簡単な説明を入力し、「Infra & Tooling」などのユースケースを選択します。次に、「Ethereum」を検索してネットワークを選択します。
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello worldアプリ作成画面](./create-app-view-hello-world.png)
 
 3. 「Next」をクリックして進み、「Create app」をクリックすれば完了です！ナビゲーションバーのドロップダウンメニューにアプリが表示され、APIキーをコピーできるようになります。
 
@@ -41,7 +41,7 @@ Alchemyアカウントを作成したら、アプリを作成してAPIキーを�
 
 Sepoliaがリストに表示されない場合は、右上のメニューを開き、「Networks」を選択して、ネットワークリストの下部にある「Show test networks」をオンに切り替えます（[テストネットの表示に関するメタマスクのガイド](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)を参照してください）。次に、ネットワーク選択メニューで「Sepolia」を選択します。
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepoliaの例](./metamask-sepolia-example.png)
 
 ## ステップ4: フォーセットからイーサを追加する {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - 秘密鍵をエクスポートするには、[こちらの手順](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/)に従ってください。
 - HTTP Alchemy API URLを取得するには、以下を参照してください。
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API鍵の取得](./get-alchemy-api-key.png)
 
 Alchemy API URLをコピーします。
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 [SepoliaのEtherscan](https://sepolia.etherscan.io/)にアクセスしてコントラクトのアドレスを検索すると、正常にデプロイされたことが確認できるはずです。トランザクションは次のようになります。
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscanのコントラクト](./etherscan-contract.png)
 
 `From`アドレスはメタマスクのアカウントアドレスと一致し、Toアドレスには「Contract Creation」と表示されますが、トランザクションをクリックすると、`To`フィールドにコントラクトのアドレスが表示されます。
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscanのトランザクション](./etherscan-transaction.png)
 
 おめでとうございます！イーサリアムチェーンにスマート・コントラクトをデプロイしました 🎉
 

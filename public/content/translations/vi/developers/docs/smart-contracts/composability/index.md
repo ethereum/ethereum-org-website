@@ -29,7 +29,7 @@ Các hợp đồng thông minh Ethereum giống như các API công khai, vì v�
 
 ### Chu kỳ phát triển ngắn hơn {#shorter-development-cycle}
 
-Khả năng kết hợp làm giảm khối lượng công việc mà các nhà phát triển phải làm khi tạo ra các [ứng dụng phi tập trung (dapp)](/apps/#what-are-dapps). [Như Naval Ravikant đã nói:](https://twitter.com/naval/status/1444366754650656770) "Mã nguồn mở có nghĩa là mỗi vấn đề chỉ cần được giải quyết một lần."
+Khả năng kết hợp làm giảm khối lượng công việc mà các nhà phát triển phải làm khi tạo ra các [ứng dụng phi tập trung (dapp)](/what-are-apps/). [Như Naval Ravikant đã nói:](https://twitter.com/naval/status/1444366754650656770) "Mã nguồn mở có nghĩa là mỗi vấn đề chỉ cần được giải quyết một lần."
 
 Nếu có một hợp đồng thông minh giải quyết được một vấn đề, các nhà phát triển khác có thể tái sử dụng nó, vì vậy họ không phải giải quyết lại cùng một vấn đề. Bằng cách này, các nhà phát triển có thể lấy các thư viện phần mềm hiện có và thêm các chức năng bổ sung để tạo ra các dapp mới.
 
@@ -62,10 +62,6 @@ Việc xây dựng các hệ thống quản trị tùy chỉnh cho một [DAO](/
 ### Quản lý danh tính {#identity-management}
 
 Thay vì xây dựng một hệ thống xác thực tùy chỉnh hoặc dựa vào các nhà cung cấp tập trung, bạn có thể tích hợp các công cụ danh tính phi tập trung (DID) để quản lý xác thực cho người dùng. Một ví dụ là [SpruceID](https://www.spruceid.com/), một bộ công cụ mã nguồn mở cung cấp chức năng "Đăng nhập bằng Ethereum" cho phép người dùng xác thực danh tính bằng một ví Ethereum.
-
-## Các hướng dẫn liên quan {#related-tutorials}
-
-- [Khởi động phát triển frontend cho dapp của bạn với create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Tổng quan về cách sử dụng create-eth-app để tạo các ứng dụng với các hợp đồng thông minh phổ biến có sẵn._
 
 ## Đọc thêm {#further-reading}
 

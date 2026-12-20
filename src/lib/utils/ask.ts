@@ -1,5 +1,7 @@
-// Client side of Ask AI. Prompt, retrieval and citation numbering live with the route,
-// in app/api/ask/grounding.ts, so none of it reaches the browser bundle.
+// Client side of Ask AI, plus the query matching the route shares. Prompt, retrieval and
+// citation numbering live with the route, in app/api/ask/grounding.ts.
+
+import { type Referral, SEARCH_REFERRALS } from "@/data/search-referrals"
 
 import { redactSeedPhrase } from "./seedPhrase"
 
@@ -16,18 +18,27 @@ export interface Source {
 export type AskErrorCode = "address" | "empty" | "truncated"
 
 /**
- * A link the model wrote renders only if it is on this site or is the referral this
- * answer was given; anything else is likely injected. Resolved, not prefix-matched,
- * since `//evil.example` looks relative.
+ * Codes on the route's 422 when nothing grounds an answer. `buy-route` means the query
+ * named a local payment app or exchange, so the panel points to the country picker.
+ */
+export type AskNoMatchCode = "no-match" | "buy-route"
+
+/**
+ * A link the model wrote renders only if it is on this site or on the site of the
+ * referral this answer was given, whose pages it may cite; anything else is likely
+ * injected. Resolved, not prefix-matched, since `//evil.example` looks relative.
  */
 export const isAllowedAnswerLink = (
   href: string | undefined,
   referral?: string
 ): boolean => {
   if (!href) return false
-  if (referral && href === referral) return true
   try {
-    return new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
+    const { origin } = new URL(href, SITE_ORIGIN)
+    return (
+      origin === SITE_ORIGIN ||
+      (!!referral && origin === new URL(referral).origin)
+    )
   } catch {
     return false
   }
@@ -59,6 +70,17 @@ export const collapseRepeatedCitations = (text: string) =>
     .join("\n")
 
 const CITATION_RUN = /[ \t]*(\[\d{1,2}\])+/g
+
+/** Close up the spaced em dashes the model writes, to the site's unspaced style. */
+export const closeEmDashes = (text: string) =>
+  text.replace(/[ \t]+—[ \t]+/g, "—")
+
+/**
+ * A `#` heading the model writes anyway (the fallback model does) becomes a bold line of its
+ * own. Only `#` lines: text over a `---` underline would turn bold while a list streams in.
+ */
+export const headingsAsBold = (text: string) =>
+  text.replace(/^#{1,6}[ \t]+(.+?)[ \t#]*$/gm, "**$1**\n")
 
 /** Move a citation that landed before closing punctuation to after it. */
 export const citationsAfterPunctuation = (text: string) =>
@@ -113,10 +135,15 @@ const ASK_RATE_KEY = "ethereum-org.ask-rate"
 // Fallback when localStorage throws (some private modes), so the limit still holds.
 let askMemory: number[] = []
 
+// Merged with memory: storage that reads but refuses writes (full quota) would
+// otherwise return the same stale list forever and never hold an ask.
 const readAsks = (): number[] => {
   try {
     const stored = localStorage.getItem(ASK_RATE_KEY)
-    return stored ? (JSON.parse(stored) as number[]) : []
+    const parsed: unknown = stored ? JSON.parse(stored) : []
+    return [
+      ...new Set([...(Array.isArray(parsed) ? parsed : []), ...askMemory]),
+    ]
   } catch {
     return askMemory
   }
@@ -157,4 +184,84 @@ export const takeAskAllowance = (now = Date.now()): AskAllowance => {
   }
   writeAsks([...recent, now])
   return { allowed: true, retryAfter: 0 }
+}
+
+/** Lowercase, with Turkish dotless ı read as i: "PQAI" typed on a Turkish keyboard. */
+export const fold = (text: string) => text.toLowerCase().replace(/ı/g, "i")
+
+/** Lowercased words separated by single spaces, so triggers match whole words only. */
+export const normaliseQuery = (query: string) =>
+  fold(query)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+
+/** Specific handoffs first, then a see-also topic, then a handoff named only broadly. */
+const tier = (referral: Referral) =>
+  referral.mode === "see-also" ? 1 : referral.broad ? 0 : 2
+
+/** Whether `a` becomes `b` with one letter added, dropped, changed or swapped with the next. */
+const oneEditApart = (a: string, b: string): boolean => {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b
+  let i = 0
+  while (a[i] === b[i]) i++
+  if (a.length === b.length)
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] &&
+        a[i + 1] === b[i] &&
+        a.slice(i + 2) === b.slice(i + 2))
+    )
+  return a.length > b.length
+    ? a.slice(i + 1) === b.slice(i)
+    : a.slice(i) === b.slice(i + 1)
+}
+
+/**
+ * Typos match see-also triggers only, and only single words of six letters or more:
+ * "quatum" adds pq.ethereum.org's pages, while a handoff refuses to answer, so a near
+ * miss there ("finding" for "funding") would cost the reader the answer.
+ */
+const tolerates = (referral: Referral, trigger: string) =>
+  referral.mode === "see-also" && /^\p{L}{6,}$/u.test(trigger)
+
+/**
+ * The sibling site that owns the question, by word-bounded trigger: highest tier, then
+ * longest trigger. "The ethereum foundation's quantum plan" is about the plan, but "an
+ * ESP grant for quantum research" is still the grant program's.
+ */
+export const matchReferral = (
+  query: string,
+  referrals: Referral[] = SEARCH_REFERRALS
+): (Referral & { trigger: string }) | undefined => {
+  const words = normaliseQuery(query)
+  const haystack = ` ${words} `
+  const split = words.split(" ")
+  let best: (Referral & { trigger: string }) | undefined
+  for (const referral of referrals) {
+    for (const trigger of referral.triggers) {
+      const found =
+        haystack.includes(` ${trigger} `) ||
+        (tolerates(referral, trigger) &&
+          split.some((word) => oneEditApart(word, trigger)))
+      if (!found) continue
+      if (
+        !best ||
+        tier(referral) > tier(best) ||
+        (tier(referral) === tier(best) && trigger.length > best.trigger.length)
+      ) {
+        best = { ...referral, trigger }
+      }
+    }
+  }
+  return best
+}
+
+/** The referral link's text: "Ethereum Post-Quantum and AI (PQAI27)". */
+export const referralLabel = ({ name, short }: Referral) =>
+  short ? `${name} (${short})` : name
+
+/** The sibling site an answer to this query reads besides ethereum.org, if any. */
+export const siblingSite = (query: string): string | undefined => {
+  const source = matchReferral(query)?.source
+  return source && new URL(source).host
 }

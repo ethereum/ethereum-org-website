@@ -1,7 +1,7 @@
 ---
 title: Was sind Zero-Knowledge-Beweise?
 metaTitle: Zero-Knowledge-Beweise
-description: "Eine nicht-technische Einführung in Zero-Knowledge-Beweise für Anfänger."
+description: "Was sind Zero-Knowledge-Beweise? Eine anfängerfreundliche Einführung dazu, wie ZK-Beweise einen Anspruch verifizieren, ohne die Daten preiszugeben, und wie Ethereum sie verwendet."
 lang: de
 ---
 
@@ -38,6 +38,14 @@ Es gibt spezielle „Privacy Coins“, die für vollständig anonyme Transaktion
 Durch die Integration von Zero-Knowledge-Technologie in das Protokoll ermöglichen auf Privatsphäre ausgerichtete [Blockchain](/glossary/#blockchain)-Netzwerke den [Knoten](/glossary/#node), Transaktionen zu validieren, ohne auf Transaktionsdaten zugreifen zu müssen. [EIP-7503](https://eips.ethereum.org/EIPS/eip-7503) ist ein Beispiel für ein vorgeschlagenes Design, das native private Werttransfers auf der [Ethereum](/)-Blockchain ermöglichen wird. Solche Vorschläge sind jedoch aufgrund einer Mischung aus Sicherheits-, Regulierungs- und UX-Bedenken schwer umzusetzen.  
 
 **Zero-Knowledge-Beweise werden auch zur Anonymisierung von Transaktionen auf öffentlichen Blockchains eingesetzt**. Ein Beispiel ist Tornado Cash, ein dezentraler, nicht-verwahrender Dienst, der es Benutzern ermöglicht, private Transaktionen auf Ethereum durchzuführen. Tornado Cash verwendet Zero-Knowledge-Beweise, um Transaktionsdetails zu verschleiern und finanzielle Privatsphäre zu garantieren. Da es sich hierbei um „Opt-in“-Datenschutztools handelt, werden sie leider oft mit illegalen Aktivitäten in Verbindung gebracht. Um dies zu überwinden, muss Privatsphäre letztendlich zum Standard auf öffentlichen Blockchains werden. Erfahren Sie mehr über [Privatsphäre auf Ethereum](/privacy/).
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Dezember 2026:** Die Beweise von Tornado Cash basieren auf BN254, einer elliptischen Kurve, die laut der Ethereum Foundation [nun als unsicher betrachtet werden sollte](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Nutzern wird geraten, ihre Gelder in den kommenden Wochen in Ruhe abzuheben. Dieselbe Kurve liegt vielen anderen Zero-Knowledge-Systemen zugrunde, einschließlich Semaphore und MACI, die unten beschrieben werden.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ### Identitätsschutz {#identity-protection}
 
@@ -140,27 +148,29 @@ Aber in Fällen, in denen der Koordinator ehrlich bleibt, stellt MACI ein mächt
 
 ## Wie funktionieren Zero-Knowledge-Beweise? {#how-do-zero-knowledge-proofs-work}
 
-Ein Zero-Knowledge-Beweis ermöglicht es Ihnen, die Wahrheit einer Aussage zu beweisen, ohne den Inhalt der Aussage zu teilen oder preiszugeben, wie Sie die Wahrheit herausgefunden haben. Um dies zu ermöglichen, stützen sich Zero-Knowledge-Protokolle auf Algorithmen, die einige Daten als Eingabe nehmen und als Ausgabe „wahr“ oder „falsch“ zurückgeben.
+Ein Zero-Knowledge-Beweis ermöglicht es Ihnen, die Wahrheit einer Aussage zu beweisen, ohne den Inhalt der Aussage zu teilen oder preiszugeben, wie Sie die Wahrheit herausgefunden haben. Um dies zu ermöglichen, stützen sich Zero-Knowledge-Protokolle auf Algorithmen, die bestimmte Daten als Eingabe nehmen und als Ausgabe „wahr“ (true) oder „falsch“ (false) zurückgeben.
 
 Ein Zero-Knowledge-Protokoll muss die folgenden Kriterien erfüllen:
 
 1. **Vollständigkeit**: Wenn die Eingabe gültig ist, gibt das Zero-Knowledge-Protokoll immer „wahr“ zurück. Wenn also die zugrunde liegende Aussage wahr ist und der Beweiser und der Verifizierer ehrlich handeln, kann der Beweis akzeptiert werden.
 
-2. **Stichhaltigkeit**: Wenn die Eingabe ungültig ist, ist es theoretisch unmöglich, das Zero-Knowledge-Protokoll so zu täuschen, dass es „wahr“ zurückgibt. Daher kann ein lügender Beweiser einen ehrlichen Verifizierer nicht dazu bringen, zu glauben, dass eine ungültige Aussage gültig ist (außer mit einer winzigen Wahrscheinlichkeitsmarge).
+2. **Stichhaltigkeit**: Wenn die Eingabe ungültig ist, ist es theoretisch unmöglich, das Zero-Knowledge-Protokoll so zu täuschen, dass es „wahr“ zurückgibt. Daher kann ein lügender Beweiser einen ehrlichen Verifizierer nicht dazu bringen, zu glauben, dass eine ungültige Aussage gültig ist (außer mit einer winzigen Wahrscheinlichkeit).
 
-3. **Zero-Knowledge**: Der Verifizierer erfährt nichts über eine Aussage, was über ihre Gültigkeit oder Falschheit hinausgeht (er hat „Null Wissen“ über die Aussage). Diese Anforderung verhindert auch, dass der Verifizierer die ursprüngliche Eingabe (den Inhalt der Aussage) aus dem Beweis ableitet.
+3. **Zero-Knowledge**: Der Verifizierer erfährt nichts über eine Aussage, außer ob sie gültig oder falsch ist (er hat „Zero-Knowledge“ bzw. null Wissen über die Aussage). Diese Anforderung verhindert auch, dass der Verifizierer die ursprüngliche Eingabe (den Inhalt der Aussage) aus dem Beweis ableitet.
 
 In seiner Grundform besteht ein Zero-Knowledge-Beweis aus drei Elementen: **Zeuge**, **Herausforderung** und **Antwort**.
 
-- **Zeuge**: Mit einem Zero-Knowledge-Beweis möchte der Beweiser die Kenntnis einiger verborgener Informationen beweisen. Die geheime Information ist der „Zeuge“ für den Beweis, und das angenommene Wissen des Beweisers über den Zeugen legt eine Reihe von Fragen fest, die nur von einer Partei beantwortet werden können, die Kenntnis von den Informationen hat. Somit beginnt der Beweiser den Beweisprozess, indem er zufällig eine Frage auswählt, die Antwort berechnet und sie an den Verifizierer sendet.
+- **Zeuge**: Bei einem Zero-Knowledge-Beweis möchte der Beweiser die Kenntnis bestimmter verborgener Informationen beweisen. Die geheime Information ist der „Zeuge“ für den Beweis, und das angenommene Wissen des Beweisers über den Zeugen legt eine Reihe von Fragen fest, die nur von einer Partei beantwortet werden können, die Kenntnis von der Information hat. Somit beginnt der Beweiser den Beweisprozess, indem er zufällig eine Frage auswählt, die Antwort berechnet und sie an den Verifizierer sendet.
 
-- **Herausforderung**: Der Verifizierer wählt zufällig eine weitere Frage aus der Menge aus und bittet den Beweiser, sie zu beantworten.
+- **Herausforderung**: Der Verifizierer wählt zufällig eine andere Frage aus der Menge aus und bittet den Beweiser, sie zu beantworten.
 
-- **Antwort**: Der Beweiser akzeptiert die Frage, berechnet die Antwort und gibt sie an den Verifizierer zurück. Die Antwort des Beweisers ermöglicht es dem Verifizierer zu überprüfen, ob ersterer wirklich Zugriff auf den Zeugen hat. Um sicherzustellen, dass der Beweiser nicht blind rät und die richtigen Antworten durch Zufall erhält, wählt der Verifizierer weitere Fragen aus, die er stellen kann. Durch die vielfache Wiederholung dieser Interaktion sinkt die Wahrscheinlichkeit, dass der Beweiser das Wissen über den Zeugen vortäuscht, erheblich, bis der Verifizierer zufrieden ist.
+- **Antwort**: Der Beweiser akzeptiert die Frage, berechnet die Antwort und gibt sie an den Verifizierer zurück. Die Antwort des Beweisers ermöglicht es dem Verifizierer zu überprüfen, ob ersterer wirklich Zugriff auf den Zeugen hat. Um sicherzustellen, dass der Beweiser nicht blind rät und die richtigen Antworten durch Zufall erhält, wählt der Verifizierer weitere Fragen aus, die er stellen kann. Durch die häufige Wiederholung dieser Interaktion sinkt die Wahrscheinlichkeit, dass der Beweiser das Wissen über den Zeugen vortäuscht, erheblich, bis der Verifizierer zufrieden ist.
 
-Das Obige beschreibt die Struktur eines „interaktiven Zero-Knowledge-Beweises“. Frühe Zero-Knowledge-Protokolle verwendeten interaktives Beweisen, bei dem die Verifizierung der Gültigkeit einer Aussage eine Hin- und Her-Kommunikation zwischen Beweisern und Verifizierern erforderte.
+Das Obige beschreibt die Struktur eines „interaktiven Zero-Knowledge-Beweises“. Frühe Zero-Knowledge-Protokolle verwendeten interaktives Beweisen, bei dem die Überprüfung der Gültigkeit einer Aussage eine Hin- und Her-Kommunikation zwischen Beweisern und Verifizierern erforderte.
 
-Ein gutes Beispiel, das veranschaulicht, wie interaktive Beweise funktionieren, ist Jean-Jacques Quisquaters berühmte [Ali-Baba-Höhlengeschichte](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave). In der Geschichte möchte Peggy (die Beweiserin) Victor (dem Verifizierer) beweisen, dass sie den geheimen Satz kennt, um eine magische Tür zu öffnen, ohne den Satz preiszugeben.
+Ein gutes Beispiel, das veranschaulicht, wie interaktive Beweise funktionieren, ist Jean-Jacques Quisquaters berühmte [Geschichte der Ali-Baba-Höhle](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave). In der Geschichte möchte Peggy (die Beweiserin) Victor (dem Verifizierer) beweisen, dass sie den geheimen Satz kennt, um eine magische Tür zu öffnen, ohne den Satz preiszugeben. Die Höhle ist ringförmig mit der Tür auf der Rückseite. Peggy geht auf einer der beiden Seiten hinein, während Victor draußen wartet. Dann ruft Victor, von welcher Seite sie zurückkommen soll. Wenn sie den Satz kennt, kann sie dies immer tun; wenn nicht, hat sie in jeder Runde nur eine Chance von 50 %. Nach vielen Runden ist Victor also überzeugt, ohne den Satz jemals gehört zu haben.
+
+<ZkProofGameDiagram />
 
 ### Nicht-interaktive Zero-Knowledge-Beweise {#non-interactive-zero-knowledge-proofs}
 

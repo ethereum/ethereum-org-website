@@ -76,7 +76,9 @@ const NetworksPageBody = async ({
     },
     maturity,
     mainNetwork: t("page-layer-2-networks-main-network"),
-    walletsCount: t.raw("page-layer-2-networks-wallets-count"),
+    walletsCount: t("page-layer-2-networks-wallets-count", {
+      count: "{count}",
+    }),
   }
 
   // Wallets that support no listed network would only lead to an empty result.

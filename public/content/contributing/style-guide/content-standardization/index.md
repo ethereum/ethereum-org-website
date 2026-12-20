@@ -18,6 +18,8 @@ For words that have multiple spellings, use American English over British Englis
 
 ## Terminology {#terminology}
 
+[ETHGlossary](https://glossary.ethereum.org) is the reference for Ethereum terms. It lists the preferred form of each term, its casing, forms to avoid, and its translations. The entries below cover the terms that are most often written incorrectly. If a term isn't covered here, check ETHGlossary.
+
 ### Ethereum {#ethereum}
 
 Ethereum is a proper noun and should always be capitalized.
@@ -139,6 +141,35 @@ When using the abbreviated form of zero-knowledge rollup you should shorten zero
 - zK rollup
 - zk rollup
 
+### web3 {#web3}
+
+Write "web3" in lowercase unless it starts a sentence.
+
+**Correct usage:**
+
+- web3
+
+**Incorrect usage:**
+
+- Web3 (mid-sentence)
+- Web 3
+
+### Apps {#apps}
+
+For general audiences, write "app" or "onchain app" rather than "dapp". If you use "dapp", write it in lowercase unless it starts a sentence.
+
+**Correct usage:**
+
+- app
+- onchain app
+- decentralized application (dapp)
+
+**Incorrect usage:**
+
+- DApp
+- dApp
+- Dapp (mid-sentence)
+
 ## Writing style guidelines {#writing-style-guidelines}
 
 ### Use active voice {#use-active-voice}
@@ -159,18 +190,14 @@ _This isn't an easy one, especially for non-native English speakers. If you aren
 
 ### Date format {#date-format}
 
-When including dates in markdown content across Ethereum documentation, it is essential to maintain a consistent and clear presentation. In order to achieve this, we recommend the following guidelines:
-
-**Format:**
-
-Use the "D-Mon-YYYY" format for dates. This format eliminates ambiguity between the month and day, providing a standardized and easily understandable representation.
+Write dates with the month spelled out, so they can't be misread in any locale.
 
 **Examples:**
 
-- Preferred: 2-Nov-2023, 11-Feb-2023
-- Avoid: Nov-2-2023, 2/11/2023, 11/2/2023
+- Preferred: November 2, 2023, or November 2023
+- Avoid in body text: 2/11/2023, 11/2/2023, 2023-11-02 (frontmatter dates stay YYYY-MM-DD)
 
-By adhering to these guidelines, we create a unified approach to presenting dates, fostering clarity and comprehension throughout Ethereum documentation.
+For statements that will change over time, such as network figures or upgrade status, add "As of" with the month and year: "As of March 2026, …".
 
 ### Linking to internal pages {#internal-links}
 

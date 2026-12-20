@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/crypto-security-passwords/index.md",
   "generatedAt": "2026-09-30T18:35:25.853Z",
-  "rootHash": "7f0598bbc937",
+  "rootHash": "ccdfef916358",
   "tree": {
-    "contentHash": "9bcf2ade3e42",
-    "anchorHash": "712949860616",
+    "contentHash": "6e22268b9000",
+    "anchorHash": "d6cb421d5141",
     "children": {
       "frontmatter:title": {
         "contentHash": "c43b2270b153",
@@ -54,8 +54,8 @@
         "anchorHash": "c5176c9dda2f"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "cb90ade0f422"
+        "contentHash": "cb90ade0f422",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "d5ef93f6183b",

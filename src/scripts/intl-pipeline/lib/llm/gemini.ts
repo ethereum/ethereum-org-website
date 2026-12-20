@@ -15,7 +15,7 @@ import {
   MAX_PROMPT_BYTES,
   MAX_SPLIT_DEPTH,
 } from "../../constants"
-import { wrapperTags } from "../shared-patterns"
+import { rebuildImage, wrapperTags } from "../shared-patterns"
 import { delay } from "../workflows/utils"
 
 import {
@@ -32,7 +32,7 @@ import {
   restoreComments,
 } from "./code-block-extractor"
 import { type ContentNode, normalizeContent } from "./content-normalizer"
-import { recordUsage, reserveForCall } from "./cost-meter"
+import { recordUsage, reserveForCall, RunFuseExceededError } from "./cost-meter"
 import {
   chunkJson,
   mergeJsonBatches,
@@ -110,6 +110,8 @@ export interface TranslateFileOptions {
   useNormalizer?: boolean
   /** Content has been normalized with HTML-PLACEHOLDER tags (set internally) */
   normalized?: boolean
+  /** A rule appended to the format rules for this call only */
+  extraRule?: string
 }
 
 /** Inert value associated with a placeholder (URL, path, className, etc.) */
@@ -256,7 +258,7 @@ async function translateNormalizedMarkdown(
   const { normalized, tree, extractions } = normalizeContent(fileContent)
 
   const blockCount = Array.from(extractions.keys()).filter(
-    (k) => !k.startsWith("LINK:") && !k.startsWith("HTMLTAG:")
+    (k) => !/^(?:LINK|IMAGE|HTMLTAG):/.test(k)
   ).length
   const wrapperCount = extractions.size - blockCount
 
@@ -492,6 +494,30 @@ function restoreHeadingIds(translated: string, english: string): string {
   return lines.join("\n")
 }
 
+/** Inline-code placeholders the translation dropped or repeated: per tag, and how many copies are off in all. */
+function codePlaceholderIssues(
+  source: string,
+  translated: string
+): { issues: string[]; off: number } {
+  const count = (text: string) => {
+    const m = new Map<string, number>()
+    for (const tag of text.match(/<HTML-PLACEHOLDER-CODE-[a-f0-9]+ \/>/g) ?? [])
+      m.set(tag, (m.get(tag) ?? 0) + 1)
+    return m
+  }
+  const want = count(source)
+  const got = count(translated)
+  const issues: string[] = []
+  let off = 0
+  for (const tag of new Set([...want.keys(), ...got.keys()])) {
+    const w = want.get(tag) ?? 0
+    const g = got.get(tag) ?? 0
+    if (w !== g) issues.push(`${tag} x${g} (expected x${w})`)
+    off += Math.abs(w - g)
+  }
+  return { issues, off }
+}
+
 /**
  * Verify all placeholder tags from the normalized input survive in the translation.
  * Returns a list of missing placeholders.
@@ -519,7 +545,7 @@ function verifyPlaceholders(normalized: string, translated: string): string[] {
 
   // Wrapper open tags
   const wrapperOpenRe =
-    /<HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|HTMLTAG|COMPONENT)-[a-f0-9]+>/g
+    /<HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|IMAGE|HTMLTAG|COMPONENT)-[a-f0-9]+>/g
   while ((match = wrapperOpenRe.exec(normalized)) !== null) {
     if (!translated.includes(match[0])) {
       missing.push(match[0])
@@ -528,7 +554,7 @@ function verifyPlaceholders(normalized: string, translated: string): string[] {
 
   // Wrapper close tags
   const wrapperCloseRe =
-    /<\/HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|HTMLTAG|COMPONENT)-[a-f0-9]+>/g
+    /<\/HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|IMAGE|HTMLTAG|COMPONENT)-[a-f0-9]+>/g
   while ((match = wrapperCloseRe.exec(normalized)) !== null) {
     if (!translated.includes(match[0])) {
       missing.push(match[0])
@@ -546,7 +572,16 @@ function verifyPlaceholders(normalized: string, translated: string): string[] {
  * that Gemini placed between the tags.
  */
 /** Placeholder TYPE -> the extraction-key prefix used in the extractions Map. */
-type WrapperType = "LINK" | "HTMLTAG" | "COMPONENT" | "CODEBLOCK"
+type WrapperType = "LINK" | "IMAGE" | "HTMLTAG" | "COMPONENT" | "CODEBLOCK"
+const WRAPPER_TYPES: WrapperType[] = [
+  "LINK",
+  "IMAGE",
+  "HTMLTAG",
+  "COMPONENT",
+  "CODEBLOCK",
+]
+const isWrapperKey = (key: string) =>
+  WRAPPER_TYPES.some((type) => key.startsWith(`${type}:`))
 type SelfClosingType = "CODE" | "IMAGE" | "CODEBLOCK" | "COMPONENT" | "HTMLTAG"
 
 /**
@@ -567,6 +602,8 @@ function rebuildWrapper(
       if (!urlMatch) return null
       return `[${translatedText}](${urlMatch[1]})`
     }
+    case "IMAGE":
+      return rebuildImage(original, translatedText)
     case "HTMLTAG":
     case "COMPONENT": {
       const tags = wrapperTags(original)
@@ -605,12 +642,6 @@ function recoverPlaceholdersByPosition(
   extractions: Map<string, string>,
   sent: string
 ): string {
-  const wrapperTypes: WrapperType[] = [
-    "LINK",
-    "HTMLTAG",
-    "COMPONENT",
-    "CODEBLOCK",
-  ]
   const selfClosingTypes: SelfClosingType[] = [
     "CODE",
     "IMAGE",
@@ -626,7 +657,7 @@ function recoverPlaceholdersByPosition(
     sent.includes(token) && !originalTranslated.includes(token)
 
   // --- Wrapper recovery (open/close tag pairs) ---
-  for (const type of wrapperTypes) {
+  for (const type of WRAPPER_TYPES) {
     const prefix = `${type}:`
     // Unconsumed extraction entries of this type, in insertion (document) order:
     // their correctly-hashed open tag was absent from the model's raw output,
@@ -680,14 +711,7 @@ function recoverPlaceholdersByPosition(
     const unconsumed: string[] = []
     extractions.forEach((original, key) => {
       // Wrapper-keyed entries (prefixed) are handled above; skip them here.
-      if (
-        key.startsWith("LINK:") ||
-        key.startsWith("HTMLTAG:") ||
-        key.startsWith("COMPONENT:") ||
-        key.startsWith("CODEBLOCK:")
-      ) {
-        return
-      }
+      if (isWrapperKey(key)) return
       const selfCloseRe = new RegExp(
         `^<HTML-PLACEHOLDER-${type}-([A-Za-z0-9]+) />$`
       )
@@ -749,21 +773,16 @@ function reconstructFromPlaceholders(
   // same inline code/image appears repeatedly (e.g., `base fee` x5).
   // Reverse insertion order: a later pass can capture an earlier placeholder
   // (inline code `<hr />` holds an HTMLTAG token), so outer expands first.
-  ;[...extractions].reverse().forEach(([placeholder, original]) => {
-    if (
-      placeholder.startsWith("LINK:") ||
-      placeholder.startsWith("HTMLTAG:") ||
-      placeholder.startsWith("COMPONENT:") ||
-      placeholder.startsWith("CODEBLOCK:")
-    ) {
-      return
-    }
-    result = result.split(placeholder).join(original)
-  })
+  const expandBlocks = () =>
+    [...extractions].reverse().forEach(([placeholder, original]) => {
+      if (isWrapperKey(placeholder)) return
+      result = result.split(placeholder).join(original)
+    })
+  expandBlocks()
 
   // Wrapper placeholders, rebuilt around the translated text between them.
   // Loop per key: content-addressed duplicates share one hash.
-  for (const type of ["LINK", "HTMLTAG", "COMPONENT", "CODEBLOCK"] as const) {
+  for (const type of WRAPPER_TYPES) {
     extractions.forEach((original, key) => {
       if (!key.startsWith(`${type}:`)) return
       const hash = key.slice(type.length + 1)
@@ -787,6 +806,8 @@ function reconstructFromPlaceholders(
       }
     })
   }
+  // An emptied image alt falls back to English, which may hold inline-code tokens.
+  expandBlocks()
 
   // Final pass: positional fallback for tokens the exact-hash passes could not
   // restore because Gemini corrupted the hash (e.g. -> 000000). Only fires when
@@ -1173,23 +1194,11 @@ async function translateCodeComments(
 
   if (allComments.length === 0) return content
 
-  // Build a compact payload for comment translation
-  const commentPayload: Record<string, string> = {}
-  for (let i = 0; i < allComments.length; i++) {
-    commentPayload[`c${i}`] = allComments[i].text
-  }
-
-  const languageName = LANGUAGE_NAMES[targetLanguage] || targetLanguage
-  const glossaryLines: string[] = []
-  glossaryTerms.forEach((loc, en) => glossaryLines.push(`  ${en} = ${loc}`))
-  const glossaryHint =
-    glossaryLines.length > 0
-      ? `\nUse these exact translations for glossary terms:\n${glossaryLines.slice(0, 30).join("\n")}`
-      : ""
-
-  const commentPrompt = `Translate these code comments to ${languageName}. Return ONLY a JSON object with the same keys and translated values. Do not add explanations.${glossaryHint}
-
-${JSON.stringify(commentPayload, null, 2)}`
+  const commentPrompt = buildCommentPrompt({
+    comments: allComments.map((c) => c.text),
+    languageName: LANGUAGE_NAMES[targetLanguage] || targetLanguage,
+    glossaryTerms,
+  })
 
   const result = await callGeminiRaw(commentPrompt, {
     filePath,
@@ -1242,7 +1251,8 @@ ${JSON.stringify(commentPayload, null, 2)}`
  */
 async function callGemini(
   options: TranslateFileOptions,
-  metadata?: GeminiCallMetadata
+  metadata?: GeminiCallMetadata,
+  raw: typeof callGeminiRaw = callGeminiRaw
 ): Promise<TranslateFileResult> {
   const {
     filePath,
@@ -1252,10 +1262,11 @@ async function callGemini(
     glossaryTerms,
     htmlExtracted,
     normalized,
+    extraRule,
   } = options
 
   const languageName = LANGUAGE_NAMES[targetLanguage] || targetLanguage
-  const prompt = buildTranslationPrompt({
+  const basePrompt = buildTranslationPrompt({
     filePath,
     fileContent,
     fileType,
@@ -1264,19 +1275,48 @@ async function callGemini(
     glossaryTerms,
     htmlExtracted,
     normalized,
+    extraRule,
   })
+  let prompt = basePrompt
+  // chunkProse / chunkJson only exceed MAX_CHUNK_BYTES for a unit they cannot
+  // split (one paragraph, one JSON key). Such a chunk is irreducible: there is
+  // no smaller call to make, so the per-call ceiling does not apply to it.
+  const irreducible =
+    metadata?.irreducible ??
+    isIrreducibleChunk(Buffer.byteLength(fileContent, "utf-8"))
+
+  // Every attempt is billed, so its tokens count.
+  const tokensUsed = { input: 0, output: 0 }
+  // The valid reply that lost the least so far: other placeholders first (a
+  // lost link or component fails the gate), then inline-code tags. Lost code
+  // never fails the file: what re-sending can't clear ships for review.
+  let best: {
+    text: string
+    issues: string[]
+    off: number
+    otherLost: number
+  } | null = null
+  const shipBest = (why: string) => {
+    console.warn(
+      `[WARN] ${filePath}: ${why}; shipping the reply that lost the least inline code (${best!.issues.join(", ")}) for review`
+    )
+    return { translatedContent: best!.text, tokensUsed }
+  }
 
   // Retry loop for validation failures (API call retries are in callGeminiRaw)
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    // chunkProse / chunkJson only exceed MAX_CHUNK_BYTES for a unit they cannot
-    // split (one paragraph, one JSON key). Such a chunk is irreducible: there is
-    // no smaller call to make, so the per-call ceiling does not apply to it.
-    const result = await callGeminiRaw(prompt, {
-      ...metadata,
-      irreducible:
-        metadata?.irreducible ??
-        isIrreducibleChunk(Buffer.byteLength(fileContent, "utf-8")),
-    })
+    let result: Awaited<ReturnType<typeof callGeminiRaw>>
+    try {
+      result = await raw(prompt, { ...metadata, irreducible })
+    } catch (error) {
+      if (!best || error instanceof RunFuseExceededError) throw error
+      return shipBest(
+        `re-send failed (${error instanceof Error ? error.message.split("\n")[0] : error})`
+      )
+    }
+
+    tokensUsed.input += result.tokensUsed.input
+    tokensUsed.output += result.tokensUsed.output
 
     let text = result.text
     text = stripCodeBlockWrapping(text, fileType)
@@ -1287,10 +1327,41 @@ async function callGemini(
         : validateTranslatedMarkdown(text, fileContent, targetLanguage)
 
     if (validation.valid) {
-      return {
-        translatedContent: text,
-        tokensUsed: result.tokensUsed,
+      const { issues, off } =
+        normalized && fileType === "markdown"
+          ? codePlaceholderIssues(fileContent, text)
+          : { issues: [], off: 0 }
+      const otherLost =
+        normalized && fileType === "markdown"
+          ? verifyPlaceholders(fileContent, text).filter(
+              (p) => !p.includes("PLACEHOLDER-CODE-")
+            ).length
+          : 0
+      if (
+        !best ||
+        otherLost < best.otherLost ||
+        (otherLost === best.otherLost && off < best.off)
+      )
+        best = { text, issues, off, otherLost }
+      if (!best.issues.length) {
+        return { translatedContent: best.text, tokensUsed }
       }
+      // The same prompt would come back the same at temperature 0
+      const withNote =
+        basePrompt +
+        `\n\nA previous attempt lost or repeated inline-code placeholders (${best.issues.slice(0, 10).join(", ")}${best.issues.length > 10 ? ` (+${best.issues.length - 10} more)` : ""}). Every <HTML-PLACEHOLDER-CODE-****** /> tag must appear exactly as many times as in the source.`
+      if (
+        attempt < MAX_RETRIES &&
+        (irreducible ||
+          Buffer.byteLength(withNote, "utf-8") <= MAX_PROMPT_BYTES)
+      ) {
+        console.warn(
+          `[WARN] ${filePath} attempt ${attempt}: inline code ${best.issues.join(", ")}. Retrying...`
+        )
+        prompt = withNote
+        continue
+      }
+      return shipBest("inline code still differs")
     }
 
     if (attempt < MAX_RETRIES) {
@@ -1300,6 +1371,8 @@ async function callGemini(
       await delay(RETRY_DELAY_MS * attempt)
       continue
     }
+
+    if (best) return shipBest(`re-send failed validation (${validation.error})`)
 
     throw new Error(
       `Output validation failed after ${MAX_RETRIES} attempts: ${validation.error}`
@@ -1378,7 +1451,8 @@ export async function callGeminiRaw(
       // call while it is in flight -- see reserveForCall.
       const settleReservation = reserveForCall(
         `${ctx} (${prompt.length} chars)`,
-        promptBytes
+        promptBytes,
+        metadata?.irreducible ?? false
       )
 
       console.log(
@@ -1503,7 +1577,7 @@ export async function callGeminiRaw(
             // thoughtsTokenCount in. Cost triage can read tokens_out alone.
             `tokens_out=${billableOutput}` +
             (reasoningTokens
-              ? ` (of which reasoning=${reasoningTokens}, visible=${visibleOutput})`
+              ? ` (of which reasoning=${reasoningTokens}, visible=${billableOutput - reasoningTokens})`
               : "") +
             (response.costUsd != null
               ? ` cost=$${response.costUsd.toFixed(6)}`
@@ -1613,4 +1687,6 @@ function stripCodeBlockWrapping(
 /** Test-only exports for internal helpers (not part of the public API). */
 export const _testOnly = {
   reconstructFromPlaceholders,
+  codePlaceholderIssues,
+  callGemini,
 }

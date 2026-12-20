@@ -1,6 +1,6 @@
 ---
 title: "再生金融 (ReFi)"
-description: "再生金融 (ReFi) 及其目前使用案例的概述。"
+description: "什麼是再生金融 (ReFi)？了解以太坊工具如何資助公共財、氣候行動與社群專案，從而創造持久的正面影響。"
 lang: zh-tw
 template: use-cases
 sidebarDepth: 2
@@ -20,7 +20,7 @@ summaryPoints:
 
 ReFi 的基礎之一是由資本研究所 (Capital Institute) 的 John Fullerton 所倡導的再生經濟學概念。他提出了構成系統健康基礎的[八個相互關聯的原則](https://capitalinstitute.org/8-principles-regenerative-economy/)：
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![八個相互關聯的原則](refi-regenerative-economy-diagram.png)
 
 ReFi 專案利用[智能合約](/glossary/#smart-contract)與[去中心化金融 (DeFi)](/glossary/#defi) 應用程式來實現這些原則，以激勵再生行為（例如：修復退化的生態系統），並促進在氣候變遷與生物多樣性喪失等全球議題上的大規模協作。
 

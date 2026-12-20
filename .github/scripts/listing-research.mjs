@@ -1,21 +1,17 @@
 // Listing research helpers for third-party listing requests, on PRs (pr-reviewer-listing.md) and issues (listing-research.md).
-//   match <pr>                  exit 0 if <pr> is an outside contributor's listing PR (needs GH_TOKEN, REPO)
 //   match-issue <n>             exit 0 if issue <n> is an outside contributor's listing request
 //   match-reply <n> <comment>   exit 0 if <comment> is the author answering an earlier listing check on <n>, under the follow-up cap
 //   prefetch <n> <dir>          save the issue or PR, its thread, the pages it links and domain-age evidence as plain text for the agent
-//   check < item.json           re-check a submit item's listing fields and quotes; print the verified listing JSON
-//   section < listing.json      print the "Listing check" section of the review comment
-//   latest <n>                  print the newest listing check on an issue or PR, or null
-//   signal <pr> < {record,prev} apply or clear the blocker signals on a PR; print the record with its blockers
 //   submit <n> < item.json      verify a submit_listing item, post the research or follow-up comment and apply its signals
 // Every fetched page is attacker-controlled: it is only ever saved or searched as text, never executed.
 import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 
+import { BOT, RECORD, recordLine } from "./review.mjs"
+
 const REPO = process.env.REPO || "ethereum/ethereum-org-website"
 const TEAM = ["OWNER", "MEMBER", "COLLABORATOR"]
-const BOT = "ethorg-agent[bot]"
 const LISTING_LABELS = ["product 🧰", "wallet 👛", "resource 📚"]
 const AWAITING = "awaiting changes"
 const PRODUCT_REVIEW = "needs product review 🕵️"
@@ -31,7 +27,6 @@ export const LISTING = new RegExp(
     "developers/docs/smart-contracts/security",
     "staking/(?:pools|saas|solo|dvt)",
     "community/(?:grants|online|get-involved)",
-    "security",
     "bridges",
     "desci",
   ].join("|")})/index\\.md|src/data/(?:${[
@@ -42,7 +37,9 @@ export const LISTING = new RegExp(
     "externalTutorials\\.json",
     "community-meetups\\.json",
     "community/reddit-communities\\.ts",
-  ].join("|")})|app/\\[locale\\]/resources/utils\\.tsx)$`
+  ].join(
+    "|"
+  )})|app/\\[locale\\]/resources/utils\\.tsx|app/\\[locale\\]/security/(?:ethereum|online)/page\\.tsx)$`
 )
 const MAX_LINKED = 10
 const MAX_PAGES = 15
@@ -234,7 +231,7 @@ async function pool(items, n, fn) {
   return out
 }
 
-function codeowners() {
+export function codeowners() {
   try {
     return [
       ...readFileSync(".github/CODEOWNERS", "utf8").matchAll(
@@ -246,21 +243,14 @@ function codeowners() {
   }
 }
 
-async function match(pr) {
-  const p = ghJson(`repos/${REPO}/pulls/${pr}`)
-  if (
-    p.draft ||
-    p.user.type === "Bot" ||
-    TEAM.includes(p.author_association) ||
-    codeowners().includes(p.user.login.toLowerCase()) ||
-    !TITLE.test(p.title)
-  )
-    process.exit(1)
-  const files = ghJson(`repos/${REPO}/pulls/${pr}/files?per_page=100`).map(
-    (f) => f.filename
-  )
-  process.exit(files.some((f) => LISTING.test(f)) ? 0 : 1)
-}
+// An outside contributor's PR that adds to a listing page. `files` is only called when the author and title fit.
+export const isListingPr = (p, owners, files) =>
+  !p.draft &&
+  p.user.type !== "Bot" &&
+  !TEAM.includes(p.author_association) &&
+  !owners.includes(p.user.login.toLowerCase()) &&
+  TITLE.test(p.title) &&
+  files().some((f) => LISTING.test(f))
 
 const isOutsider = (x, owners) =>
   x.user?.type !== "Bot" &&
@@ -291,8 +281,6 @@ export const coveringPr = (issue, rel) =>
       x.number !== issue.number &&
       x.author === issue.user?.login
   )?.number
-
-const RECORD = /<!-- ethorg-(listing|review): (.*?) -->/
 
 // The bot's listing checks on an item, oldest first: a review's `listing` block or a standalone `ethorg-listing` line.
 export function records(comments) {
@@ -340,6 +328,31 @@ export function isListingReply(item, comment, comments) {
   return l.record != null && l.followups < MAX_FOLLOWUPS
 }
 
+const bodyEditedSince = (n, author, since) => {
+  const [owner, name] = REPO.split("/")
+  const e = JSON.parse(
+    execFileSync(
+      "gh",
+      [
+        "api",
+        "graphql",
+        "-f",
+        "query=query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){issue(number:$n){lastEditedAt editor{login}}}}",
+        "-f",
+        `o=${owner}`,
+        "-f",
+        `r=${name}`,
+        "-F",
+        `n=${n}`,
+        "--jq",
+        ".data.repository.issue",
+      ],
+      { encoding: "utf8" }
+    )
+  )
+  return e.editor?.login === author && e.lastEditedAt > since
+}
+
 const itemComments = (n) =>
   ghList(`repos/${REPO}/issues/${n}/comments?per_page=100`)
 
@@ -383,7 +396,7 @@ const sitesOf = (urls) =>
 // The product's own sites, from the author-sourced URLs the agent cited; the request's links only when those give none.
 export function productSites(item, request = "") {
   const cited = sitesOf(
-    [...arr(item.criteria, 20), ...arr(item.facts, 15)]
+    [...arr(item.criteria, 20), ...optArr(item.facts, 15)]
       .filter((c) => c.source === "author")
       .map((c) => publicUrl(String(c.url || "")))
   )
@@ -571,14 +584,21 @@ const STATUS = ["pass", "fail", "unknown"]
 const SOURCES = ["author", "independent", "repo"]
 const num = (v) => Number(String(v ?? "").replace(/\D/g, "")) || undefined
 const str = (v, n = 500) => String(v ?? "").slice(0, n)
+// Fails closed: a malformed list (e.g. JSON broken by URL redaction in transit) must not post as an empty one.
 const arr = (v, n = 15) => {
-  if (typeof v === "string")
-    try {
-      v = JSON.parse(v)
-    } catch {
-      v = []
-    }
-  return (Array.isArray(v) ? v : []).filter((x) => x != null).slice(0, n)
+  if (v == null || v === "") return []
+  if (typeof v === "string") v = JSON.parse(v)
+  if (!Array.isArray(v))
+    throw new Error(`expected a JSON array, got ${typeof v}`)
+  return v.filter((x) => x != null).slice(0, n)
+}
+// A malformed optional list is dropped so it can't stop the post.
+const optArr = (v, n) => {
+  try {
+    return arr(v, n)
+  } catch {
+    return []
+  }
 }
 
 // The quote must be ≥20 chars; "…" may join pieces of ≥12 chars that appear in order.
@@ -670,9 +690,11 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
     }
   }
 
+  const submitted = arr(item.criteria, 32)
+  if (!submitted.length) throw new Error("no criteria submitted")
   let downgraded = 0
   const criteria = []
-  for (const c of arr(item.criteria, 32)) {
+  for (const c of submitted) {
     const x = {
       criterion: str(c.criterion, 200),
       status: STATUS.includes(c.status) ? c.status : "unknown",
@@ -692,7 +714,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
 
   let dropped = 0
   const facts = []
-  for (const f of arr(item.facts, 15)) {
+  for (const f of optArr(item.facts, 15)) {
     const x = { fact: str(f.fact, 300), ...base(f) }
     if (facts.length < 5 && x.fact && (await verify(x, f)) === "ok")
       facts.push(x)
@@ -701,7 +723,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
 
   // Kept only when the quoted text really is in that file on dev.
   const existing = []
-  for (const e of arr(item.existing, 5)) {
+  for (const e of optArr(item.existing, 5)) {
     const x = { path: str(e.path, 200), text: str(e.text, 200) }
     if (!/^[\w./[\]-]+$/.test(x.path) || x.path.includes("..")) continue
     if (squash(x.text).length < 8) continue
@@ -723,7 +745,7 @@ export async function check(item, fetchPage = fetchText, readFile = repoFile) {
     criteria,
     facts,
     existing,
-    askAuthor: arr(item.ask_author, 3).map((s) => str(s, 300)),
+    askAuthor: optArr(item.ask_author, 3).map((s) => str(s, 300)),
     injection: str(item.injection, 300),
     verification: { checked, downgraded, dropped },
   }
@@ -824,6 +846,11 @@ export function researchComment(r, { author, isPr }) {
     .join("\n\n")
 }
 
+export const newQuestions = (r, prev) => {
+  const asked = new Set((prev?.askAuthor || []).map(squash))
+  return (r.askAuthor || []).filter((q) => !asked.has(squash(q)))
+}
+
 // A reply to the author: only what changed since the previous check, the full check folded away.
 export function followupComment(r, prev, { author, followups }) {
   const before = new Map(
@@ -834,8 +861,7 @@ export function followupComment(r, prev, { author, followups }) {
       c.status !== "unknown" && before.get(squash(c.criterion)) !== c.status
   )
   const open = r.criteria.filter((c) => c.status === "unknown")
-  const asked = new Set((prev?.askAuthor || []).map(squash))
-  const questions = r.askAuthor.filter((q) => !asked.has(squash(q)))
+  const questions = newQuestions(r, prev)
   const was = blockingOf(prev)
   const now = blockers(r, prev)
   const last = followups + 1 >= MAX_FOLLOWUPS
@@ -867,38 +893,60 @@ export function followupComment(r, prev, { author, followups }) {
     .join("\n\n")
 }
 
-export const dataLine = (r) =>
-  `<!-- ethorg-listing: ${JSON.stringify(r).replace(/</g, "\\u003c").replace(/>/g, "\\u003e")} -->`
+export const dataLine = (r) => recordLine("listing", r)
 
 const tryWrite = (...a) => {
   try {
     ghWrite(...a)
+    return true
   } catch (e) {
     console.log(
       `::warning::${a[0]} ${a[1]}: ${String(e.message).slice(0, 200)}`
     )
+    return false
   }
 }
 
-// Blockers are must-criteria verified as failing. Signals change only when the blockers do, so a maintainer's dismissal or label removal sticks.
-function signal(n, isPr, record, prev) {
+const blockerChange = (b, prev) => {
   const was = blockingOf(prev)
+  return {
+    added: b.some((x) => !was.some((w) => squash(w) === squash(x))),
+    cleared: !b.length && was.length > 0,
+  }
+}
+
+// On issues, a new blocker or question waits on the author; their answer, or the last follow-up, hands it to product review. Otherwise a maintainer's labels stay.
+export function issueLabel(record, prev, last) {
+  if (last) return PRODUCT_REVIEW
+  const { added, cleared } = blockerChange(record.blocking, prev)
+  if (added || newQuestions(record, prev).length) return AWAITING
+  if (cleared || !prev) return PRODUCT_REVIEW
+  return record.kind === "followup" && !record.blocking.length && prev.waiting
+    ? PRODUCT_REVIEW
+    : null
+}
+
+// Blockers are must-criteria verified as failing. PR signals change only when the blockers do, so a maintainer's dismissal or label removal sticks.
+export function signal(n, isPr, record, prev, to, current = []) {
   const b = blockers(record, prev)
   record.blocking = b
-  const added = b.some((x) => !was.some((w) => squash(w) === squash(x)))
-  const cleared = !b.length && was.length > 0
+  const { added, cleared } = blockerChange(b, prev)
   const labels = `repos/${REPO}/issues/${n}/labels`
   const unlabel = (l) =>
     tryWrite("DELETE", `${labels}/${encodeURIComponent(l)}`)
-  if (added) {
-    tryWrite("POST", labels, { labels: [AWAITING] })
-    if (!isPr) unlabel(PRODUCT_REVIEW)
-  } else if (cleared) {
-    unlabel(AWAITING)
-    if (!isPr) tryWrite("POST", labels, { labels: [PRODUCT_REVIEW] })
-  } else if (!prev && !isPr)
-    tryWrite("POST", labels, { labels: [PRODUCT_REVIEW] })
-  if (!isPr || !(added || cleared)) return record
+  if (!isPr) {
+    const other = to === AWAITING ? PRODUCT_REVIEW : AWAITING
+    if (
+      to &&
+      tryWrite("POST", labels, { labels: [to] }) &&
+      current.includes(other)
+    )
+      unlabel(other)
+    return record
+  }
+  if (added) tryWrite("POST", labels, { labels: [AWAITING] })
+  else if (cleared) unlabel(AWAITING)
+  if (!(added || cleared)) return record
   const mine = ghList(`repos/${REPO}/pulls/${n}/reviews?per_page=100`).filter(
     (v) => v.user?.login === BOT && v.state === "CHANGES_REQUESTED"
   )
@@ -927,9 +975,10 @@ async function submit(n, item) {
   const prior = latest(cs)
   const replied =
     prior.record &&
-    cs.some(
+    (cs.some(
       (c) => c.user?.login === i.user.login && c.created_at > prior.posted
-    )
+    ) ||
+      (!isPr && bodyEditedSince(n, i.user.login, prior.posted)))
   if (replied && prior.followups >= MAX_FOLLOWUPS)
     return console.log(`#${n} reached ${MAX_FOLLOWUPS} follow-ups`)
   const r = await check({ ...item, pr: isPr ? n : "", issue: isPr ? "" : n })
@@ -938,6 +987,14 @@ async function submit(n, item) {
   r.related = related(r.domains, n)
   r.kind = replied ? "followup" : "research"
   r.blocking = blockers(r, prior.record)
+  const to = isPr
+    ? null
+    : issueLabel(
+        r,
+        prior.record,
+        replied && prior.followups + 1 >= MAX_FOLLOWUPS
+      )
+  if (!isPr) r.waiting = to ? to === AWAITING : !!prior.record?.waiting
   const ctx = { author: i.user.login, isPr, followups: prior.followups }
   let text =
     r.kind === "followup"
@@ -953,14 +1010,36 @@ async function submit(n, item) {
     body: `${text}\n\n${dataLine(r)}`,
   })
   console.log(`Posted listing ${r.kind} on #${n}`)
-  signal(n, isPr, { ...r }, prior.record)
+  signal(
+    n,
+    isPr,
+    { ...r },
+    prior.record,
+    to,
+    i.labels.map((l) => l.name)
+  )
 }
+
+// The listing block of a PR review (review.mjs): the checked research plus where the product's sites lead.
+export async function reviewListing(item) {
+  const r = await check(item)
+  let body = ""
+  try {
+    body = ghJson(`repos/${REPO}/issues/${num(item.pr)}`).body || ""
+  } catch {
+    // Without the PR body, the sites come from the agent's citations alone.
+  }
+  r.domains = productSites(item, body)
+  r.siteAge = await pool(r.domains, 3, domainAge)
+  r.related = related(r.domains, num(item.pr))
+  return r
+}
+
+export const latestRecord = (n) => latest(itemComments(n)).record
 
 async function main() {
   const [cmd, ...args] = process.argv.slice(2)
-  const stdin = () => JSON.parse(readFileSync(0, "utf8"))
-  if (cmd === "match") await match(args[0])
-  else if (cmd === "match-issue") {
+  if (cmd === "match-issue") {
     const i = ghJson(`repos/${REPO}/issues/${args[0]}`)
     if (!isListingIssue(i, codeowners())) process.exit(1)
     const sites = productSites({}, i.body || "")
@@ -982,33 +1061,24 @@ async function main() {
         ? 0
         : 1
     )
+  else if (cmd === "match-edit")
+    process.exit(
+      isListingReply(
+        ghJson(`repos/${REPO}/issues/${args[0]}`),
+        { user: { login: args[1] } },
+        itemComments(args[0])
+      )
+        ? 0
+        : 1
+    )
   else if (cmd === "prefetch") await prefetch(args[0], args[1])
-  else if (cmd === "latest")
-    process.stdout.write(JSON.stringify(latest(itemComments(args[0])).record))
-  else if (cmd === "signal") {
-    const { record, prev } = stdin()
-    process.stdout.write(JSON.stringify(signal(args[0], true, record, prev)))
-  } else if (cmd === "submit") await submit(num(args[0]), stdin())
-  else if (cmd === "check") {
-    const item = JSON.parse(readFileSync(0, "utf8"))
-    const r = await check(item)
-    let body = ""
-    try {
-      body = ghJson(`repos/${REPO}/issues/${num(item.pr)}`).body || ""
-    } catch {
-      // Without the PR body, the sites come from the agent's citations alone.
-    }
-    r.domains = productSites(item, body)
-    r.siteAge = await pool(r.domains, 3, domainAge)
-    r.related = related(r.domains, num(item.pr))
-    process.stdout.write(JSON.stringify(r))
-  } else if (cmd === "section")
-    process.stdout.write(section(JSON.parse(readFileSync(0, "utf8"))))
+  else if (cmd === "submit")
+    await submit(num(args[0]), JSON.parse(readFileSync(0, "utf8")))
   else throw new Error(`unknown command: ${cmd}`)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  // Exit 1 means "not a listing" for `match`; any crash exits 2 so callers can tell them apart.
+  // Exit 1 means "no match"; any crash exits 2 so callers can tell them apart.
   main().catch((e) => {
     console.error(e)
     process.exit(2)

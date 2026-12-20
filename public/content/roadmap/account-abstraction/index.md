@@ -41,6 +41,8 @@ Account abstraction solves this by using a smart contract to hold assets and aut
 
 For example, backup keys can be added to a wallet, enabling key replacement if the primary key is compromised. Each key can be secured differently or distributed among trusted individuals, significantly increasing security. Additional wallet rules can mitigate damage from key exposure, such as requiring multiple signatures for high-value transactions or restricting transactions to trusted addresses.
 
+One rule a smart account can change is how it checks a signature. For example, an account could accept a new signing method while keeping the same address. An older key that still has permission to move funds remains a way in. [How Ethereum is preparing accounts for quantum computers](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Better user experience {#better-user-experience}
 
 Account abstraction greatly enhances the user experience and security by supporting smart contract wallets at the protocol level. Developers can innovate freely, improving transaction bundling for speed and efficiency. Simple swaps can become one-click operations, significantly improving ease of use.

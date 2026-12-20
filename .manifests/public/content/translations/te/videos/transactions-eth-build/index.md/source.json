@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/transactions-eth-build/index.md",
   "generatedAt": "2026-09-30T19:18:06.165Z",
-  "rootHash": "50635f55ba3a",
+  "rootHash": "1e70b40f2c55",
   "tree": {
-    "contentHash": "28b859a22101",
-    "anchorHash": "7ad31d7b64f0",
+    "contentHash": "0c1f0d6195c4",
+    "anchorHash": "19d3a86e9c7f",
     "children": {
       "frontmatter:title": {
         "contentHash": "904970c81a57",
@@ -54,8 +54,8 @@
         "anchorHash": "e618f8f25b6b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0664d2e7c98d"
+        "contentHash": "0664d2e7c98d",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "451a7eedc4aa",

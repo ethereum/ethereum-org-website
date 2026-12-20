@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/energy-consumption/index.md",
   "generatedAt": "2026-08-07T06:11:21.294Z",
-  "rootHash": "cb5663ba8983",
+  "rootHash": "e449ec4c83a7",
   "tree": {
-    "contentHash": "3aa00972e9ce",
-    "anchorHash": "ad8450e58b3d",
+    "contentHash": "5e9720e20b1e",
+    "anchorHash": "e66555d958b8",
     "children": {
       "frontmatter:title": {
         "contentHash": "5044d91b7190",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "29990cc6891c"
+        "contentHash": "29990cc6891c",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "6483d7a5e4f1",

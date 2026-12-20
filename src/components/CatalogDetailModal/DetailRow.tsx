@@ -31,14 +31,14 @@ const DetailRow = ({
 }) => (
   <div
     className={cn(
-      "flex justify-between gap-4 rounded-lg bg-background-highlight px-4 py-3",
-      alignTop ? "items-start" : "items-center"
+      "flex flex-col gap-1 rounded-lg bg-background-highlight px-4 py-3 sm:flex-row sm:justify-between sm:gap-4",
+      alignTop ? "sm:items-start" : "sm:items-center"
     )}
   >
     <div
       className={cn(
         "flex items-center gap-1.5 text-sm text-body-medium",
-        roomyLabel && "min-w-[35%]"
+        roomyLabel && "sm:min-w-[35%]"
       )}
     >
       <span>{label}</span>
@@ -48,7 +48,7 @@ const DetailRow = ({
         </Tooltip>
       )}
     </div>
-    <div className="min-w-0 text-end text-sm">{children}</div>
+    <div className="min-w-0 text-sm sm:text-end">{children}</div>
   </div>
 )
 

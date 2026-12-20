@@ -56,6 +56,7 @@ Hầu hết các IDE lâu đời đều đã xây dựng các plugin để nâng
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Ngôn ngữ Ethereum Solidity cho Visual Studio Code
 - [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hỗ trợ Solidity và Hardhat bởi nhóm Hardhat
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Trình định dạng mã sử dụng prettier
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Máy chủ ngôn ngữ Solidity nhanh được hỗ trợ bởi solc và Foundry
 
 ## Đọc thêm {#further-reading}
 

@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Tembelea Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Faharisi ya mthibitishaji",
   "comp-withdrawal-credentials-verify": "Thibitisha kwenye {network}",
-  "page-staking-withdrawals-when": "Imetolewa!",
   "page-staking-image-alt": "Picha ya kinyago cha Kifaru kwa ajili ya Staking Launchpad.",
   "page-staking-benefits-1-title": "Pata tuzo",
   "page-staking-benefits-1-description": "Tuzo hutolewa kwa vitendo vinavyosaidia mtandao kufikia <a>mwafaka</a>. Utapata tuzo kwa kuendesha programu inayopanga miamala ipasavyo katika vitalu vipya na kuangalia kazi ya wathibitishaji wengine kwa sababu ndivyo vinavyofanya mnyororo uendelee kufanya kazi kwa usalama.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Jinsi ya kuweka dhamana ETH yako",
   "page-staking-toc-comparison-of-options": "Ulinganisho wa chaguzi za uwekaji dhamana",
   "page-staking-toc-further": "Kusoma zaidi",
-  "page-staking-dom-info-title": "Uwekaji dhamana na Ethereum",
   "page-staking-join-community": "Jiunge na jamii ya waweka dhamana",
   "page-staking-join-community-desc": "EthStaker ni jamii kwa kila mtu kujadili na kujifunza kuhusu uwekaji dhamana kwenye Ethereum. Jiunge na makumi ya maelfu ya wanachama kutoka kote ulimwenguni kwa ushauri, usaidizi, na kuzungumza mambo yote ya uwekaji dhamana.",
   "page-staking-meta-description": "Muhtasari wa uwekaji dhamana wa Ethereum: hatari, tuzo, mahitaji, na wapi pa kuifanya.",
   "page-staking-meta-title": "Uwekaji dhamana wa Ethereum: Inafanyaje kazi?",
-  "page-staking-withdrawals-important-notices": "Arifa muhimu",
-  "page-staking-withdrawals-important-notices-desc": "Utoaji bado haupatikani. Tafadhali soma <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Maswali Yanayoulizwa Mara kwa Mara kuhusu Unganisho la Eth2 na baada ya unganisho</a> kwa maelezo zaidi.",
   "page-upgrades-merge-btn": "Zaidi kuhusu Unganisho",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Jisajili kwenye Blogu ya EF</a> ili kupokea arifa za barua pepe kwa matangazo ya hivi punde ya itifaki.",
   "page-staking-any-amount": "Kiasi chochote",
   "page-staking-network-testnet": "mtandao wa majaribio wa {network}"
 }

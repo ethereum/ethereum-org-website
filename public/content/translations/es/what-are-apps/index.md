@@ -50,7 +50,7 @@ Las aplicaciones funcionan con contratos inteligentes: fragmentos de código que
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustración de un desarrollador de Ethereum construyendo bloques](./developers-eth-blocks.png)
 
 </div>
 

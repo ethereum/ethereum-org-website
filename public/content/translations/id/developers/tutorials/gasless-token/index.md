@@ -763,7 +763,7 @@ Server kita rentan terhadap serangan penolakan layanan. Serangan ini dijelaskan 
 
 Selain itu, kita mendorong perilaku pengguna yang buruk. Inilah yang kita minta untuk ditandatangani oleh pengguna:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Tangkapan layar dengan data panggilan buram](./fig-1-opaque-calldata.png)
 
 _Kita_ tahu ini adalah transfer ERC-20 yang sah untuk token, jumlah, dan alamat tujuan yang ingin ditransfer oleh pengguna. Namun, sebagian besar pengguna tidak tahu cara menafsirkan data panggilan (calldata), dan tidak tahu apa yang mereka tandatangani. Itu adalah desain yang buruk, karena dua alasan:
 
@@ -772,11 +772,11 @@ _Kita_ tahu ini adalah transfer ERC-20 yang sah untuk token, jumlah, dan alamat 
 
 Solusinya adalah memiliki fungsi terpisah di `UserProxy` untuk fungsi yang umum digunakan, seperti transfer. Kemudian pengguna dapat menandatangani sesuatu yang mereka pahami.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Tangkapan layar dengan detail transfer](./fig-2-transparent-signature.png)
 
 **Catatan:** Meskipun pengguna dapat menggunakan dompet apa pun yang mereka inginkan, sangat disarankan agar aplikasi yang menggunakan EIP-712 mendorong mereka untuk menggunakan dompet yang [menampilkan seluruh data tanda tangan](https://rabby.io/). Beberapa dompet memotong alamat, yang mana tidak aman. Penyerang dapat membuat alamat yang memiliki karakter awal dan akhir yang sama, tetapi berbeda di bagian tengah.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Tangkapan layar dengan alamat yang terpotong](./fig-3-truncated-addresses.png)
 
 ## Kesimpulan {#conclusion}
 

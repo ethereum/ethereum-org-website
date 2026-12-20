@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### 偽の`_transfer`関数 {#the-fake-transfer-function}
 
-実際の送金は[内部の`_transfer`関数](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer)を使用して行われるのが標準的です。
+実際の送金は[内部の`_transfer`関数](/developers/tutorials/erc20-annotated-code/#transfer)を使用して行われるのが標準的です。
 
 `wARB`では、この関数はほぼ正当なものに見えます。
 
@@ -235,7 +235,7 @@ ERC-20コントラクトにはアローワンスのための[`approve`関数](/d
 
 #### `mount`関数 {#the-mount-function}
 
-[標準](https://eips.ethereum.org/EIPS/eip-20)では指定されていませんが、一般的に新しいトークンを作成する関数は[`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn)と呼ばれます。
+[標準](https://eips.ethereum.org/EIPS/eip-20)では指定されていませんが、一般的に新しいトークンを作成する関数は[`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn)と呼ばれます。
 
 `wARB`のコンストラクタを見ると、ミント関数がなぜか`mount`に名前変更されており、効率化のために全額を1回で呼び出すのではなく、初期供給量の5分の1ずつ5回呼び出されていることがわかります。
 

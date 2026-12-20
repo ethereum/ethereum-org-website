@@ -29,7 +29,7 @@ lang: zh-tw
 
 他們的條款一變，你的心血就隨之消失。 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![一名電玩遊戲探險家角色站在被封鎖的門前](./tarrance-image-1.png)
 
 數位封建主義在遊戲領域中最為明顯。
 
@@ -37,13 +37,13 @@ lang: zh-tw
 
 [「停止扼殺遊戲」（Stop Killing Games）運動](https://en.wikipedia.org/wiki/Stop_Killing_Games)之所以存在，是因為玩家已經受夠了。 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![使用者存取權限被撤銷的電玩遊戲截圖](./tarrance-2.png)
 
 這是以太坊傳奇起源故事的一部分。
 
 當暴雪（Blizzard）削弱了維塔利克·布特林（以太坊共同創辦人）的《魔獸世界》角色時，他意識到了其中的危險：中心化控制意味著你所建立的一切都可能在他人的一念之間被摧毀。 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![一名電玩遊戲探險家角色看著符文](./tarrance-3.png) 
 
 即使遊戲存活下來，你所建立的一切依然處於風險之中。
 
@@ -59,7 +59,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 他們點燃煙火並道別。這是一場為他們建立、熱愛卻從未擁有過的世界所舉行的葬禮。 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![《星際大戰：銀河系》遊戲關閉遊戲內事件期間的遊戲風景與社群截圖](./tarrance-4.png) 
 
 ## 當玩家掌控自己的世界時會發生什麼事 {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 一份數位的權利宣言。
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![數位權利宣言的插圖](./tarrance-5.png) 
 
 [鏈上遊戲](/gaming/)的精神就是開源的精神。
 
@@ -77,13 +77,13 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 現在，像 [Dojo](https://dojoengine.org/) 這樣的鏈上引擎，為遊戲工作室提供了一個替代方案，讓他們不必再將遊戲發布在中心化伺服器上。
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![帶有「The unity runtime fee is dead」文字的活動圖片截圖](./tarrance-6.png) 
 
 理查·加菲爾（Richard Garfield）創造了孩之寶（Hasbro）第一個價值十億美元的品牌——*《魔法風雲會》（Magic: The Gathering）*。 
 
 現在他正在開發鏈上遊戲，讓玩家「即使在我們停止官方支援後，也能繼續遊玩這些遊戲」。
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![一副《魔法風雲會》卡牌的圖片](./tarrance-7.png) 
 
 這一切始於 [Dom Hofmann 的](https://domhofmann.com/) [Loot 專案](https://www.lootproject.com/)。
 
@@ -93,7 +93,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 - 像 [Cartridge](https://cartridge.gg/) 這樣的開發者將其化為現實。
 - 像 [Dojo](https://dojoengine.org/) 這樣的引擎讓世界預設為開放。
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![列出八件物品的 Loot NFT 背包：「Grim Shout」Grave Wand of Skill +1、Hard Leather Armor、Divine Hood、Hard Leather Belt、「Death Root」Ornate Greaves of Skill、Studded Leather Gloves、Necklace of Enlightenment、Gold Ring](./tarrance-8.png)
 
 如果你想知道逃離數位封建主義是什麼感覺，別只聽我說。
 
@@ -101,7 +101,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 我所說的未來？它已經上線了。
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![描繪騎士與怪物戰鬥的《Loot Survivor》電玩遊戲截圖](./tarrance-9.png) 
 
 ## 讓加密貨幣隱形 {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 火災是不可避免的。但中心化卻是一種選擇。 
 
-![Illustration of books burning](./tarrance-10.png) 
+![書籍銷毀的插圖](./tarrance-10.png) 
 
 開發鏈上遊戲並不是為你的世界建造一個更安全的金庫。
 
@@ -157,7 +157,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 被複製、擴展、重建、保存，而不是被鎖在一扇門後。 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![帶有發光節點在各國之間連接的世界地圖插圖](./tarrance-11.png) 
 
 當程式碼在鏈上時：
 
@@ -179,7 +179,7 @@ Valve 卻在一夜之間改變了交易規則。一半的價值瞬間蒸發。
 
 這不僅僅是更好的遊戲體驗。這是自由。 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![一名電玩遊戲探險家角色望向滿是地球行星的夜空中發光的地球](./tarrance-12.png) 
 
 <Divider />
 

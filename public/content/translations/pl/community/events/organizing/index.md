@@ -113,7 +113,7 @@ Kiedy już wykorzystasz lokalne wsparcie, rozszerz swój zasięg na globalnych g
 
 #### Alternatywne formy finansowania wydarzenia {#alternative-forms-of-funding-your-event}
 
-Granty to kolejne potencjalne źródło finansowania, które wielu organizatorów pomija. Programy takie jak [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) Fundacji Ethereum i [inne inicjatywy grantowe](https://ethereum.org/community/grants/#ethereum-grants) istnieją po to, aby wspierać wydarzenia organizowane przez społeczność.
+Granty to kolejne potencjalne źródło finansowania, które wielu organizatorów pomija. Programy takie jak [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) Fundacji Ethereum i [inne inicjatywy grantowe](/community/grants/) istnieją po to, aby wspierać wydarzenia organizowane przez społeczność.
 
 Poza sponsoringiem finansowym, rozważ partnerstwa barterowe, zwłaszcza w zakresie jedzenia i napojów. Marki, które pasują do lokalnej kultury lub społeczności technologicznej, mogą być świetnymi partnerami dla Twojego wydarzenia. Marki kawowe, firmy produkujące napoje, a nawet lokalne pizzerie mogą być skłonne dostarczyć produkty w zamian za widoczność na wydarzeniu. Taka współpraca może pomóc obniżyć koszty, jednocześnie poprawiając wrażenia uczestników.
 
@@ -215,3 +215,5 @@ Twitter Space:
 - [AMA społeczności ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Artykuły:
+
+

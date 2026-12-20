@@ -30,7 +30,7 @@ L'interface utilisateur (UI) contient généralement trois éléments :
 2. Bouton
 3. Panneau de détails
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![Interface utilisateur générique de DEX, montrant les trois éléments principaux](./1.png)
 
 
 ## Variations {#variations}
@@ -49,13 +49,13 @@ C'est la boîte où vous choisissez réellement le jeton que vous souhaitez éch
 
 Les DEX affichent généralement des détails supplémentaires sur une ligne au-dessus et une ligne en dessous, bien que cela puisse être configuré différemment.
 
-![Input row, with a details row above and below](./2.png)
+![Ligne de saisie, avec une ligne de détails au-dessus et en dessous](./2.png)
 
 ## Variations {#variations2}
 
 Deux variations d'interface utilisateur sont présentées ici ; l'une sans aucune bordure, créant un design très ouvert, et l'autre où la ligne de saisie a une bordure, créant une focalisation sur cet élément.
 
-![Two UI variations of the main form](./3.png)
+![Deux variations d'interface utilisateur du formulaire principal](./3.png)
 
 Cette structure de base permet d'afficher **quatre informations clés** dans la conception : une dans chaque coin. S'il n'y a qu'une seule ligne en haut/en bas, il n'y a alors que deux emplacements.
 
@@ -78,7 +78,7 @@ Des détails supplémentaires peuvent être affichés sous le formulaire princip
 - le garder aussi minimal que possible, ou ;
 - le cacher dans un panneau en accordéon
 
-![Details shown in the corners of that main form](./4.png)
+![Détails affichés dans les coins de ce formulaire principal](./4.png)
 
 ## Informations supplémentaires à inclure {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ L'« impact sur le prix » est souvent indiqué entre parenthèses à côté de 
 
 De nombreux utilisateurs (en particulier ceux qui échangent de petits montants) ne se soucieront pas de ces détails ; ils entreront simplement un nombre et cliqueront sur échanger.
 
-![Some details show the same thing](./5.png)
+![Certains détails montrent la même chose](./5.png)
 
 Les détails exacts qui sont affichés dépendront de votre public et de l'ambiance que vous souhaitez donner à l'application.
 
 Si vous incluez la tolérance au glissement dans le panneau de détails, vous devriez également la rendre modifiable directement à partir d'ici. C'est un bon exemple d'« accélérateur » ; une astuce UX ingénieuse qui peut accélérer les flux des utilisateurs expérimentés, sans avoir d'impact sur l'utilisabilité générale de l'application.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Le glissement peut être contrôlé depuis le panneau de détails](./6.png)
 
 C'est une bonne idée de réfléchir attentivement non seulement à une information spécifique sur un écran, mais à l'ensemble du flux :
 Saisie des nombres dans le formulaire principal → Analyse des détails → Clic vers l'écran d'aperçu (si vous avez un écran d'aperçu). 
@@ -147,17 +147,17 @@ Le kit Figma inclus contient des composants vides, avec contour et remplis.
 
 Jetez un œil aux exemples ci-dessous pour voir différentes façons de tout assembler :
 
-![3 rows in a filled style](./7.png)
+![3 lignes dans un style rempli](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 lignes dans un style avec contour](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 lignes dans un style vide](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 lignes dans un style avec contour, avec un panneau de détails](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 lignes avec la ligne de saisie dans un style avec contour](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 lignes dans un style rempli](./12.png)
 
 ## Mais de quel côté le jeton doit-il aller ? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ La convention financière place traditionnellement le symbole de la devise avant
 
 Pour l'utilisateur général - en particulier quelqu'un qui lit de gauche à droite, de haut en bas - le jeton à droite semble probablement plus naturel.
 
-![A UI with tokens on the left](./13.png)
+![Une interface utilisateur avec des jetons sur la gauche](./13.png)
 
 Mettre le jeton à gauche et tous les nombres à droite semble agréablement symétrique, ce qui est un plus, mais il y a un autre inconvénient à cette disposition.
 
@@ -181,9 +181,9 @@ En fin de compte, il y a des avantages et des inconvénients pour les deux optio
 
 N'ayez pas de bouton séparé pour Approuver. N'ayez pas non plus de clic séparé pour Approuver. L'utilisateur veut Échanger, alors indiquez simplement « échanger » sur le bouton et initiez l'approbation comme première étape. Une fenêtre modale peut afficher la progression avec un indicateur d'étapes, ou une simple notification « tx 1 sur 2 - en cours d'approbation ».
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Une interface utilisateur avec des boutons séparés pour approuver et échanger](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Une interface utilisateur avec un seul bouton indiquant approuver](./15.png)
 
 ### Le bouton comme aide contextuelle {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Si l'action principale - ÉCHANGER - est indisponible en raison d'une erreur, la
 
 Le bouton peut également être **associé à l'action** qui doit être effectuée. Par exemple, si l'utilisateur ne peut pas échanger parce qu'il est sur le mauvais réseau, le bouton devrait indiquer « passer à Ethereum », et lorsque l'utilisateur clique sur le bouton, il devrait changer le réseau pour Ethereum. Cela accélère considérablement le flux de l'utilisateur.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Actions clés initiées depuis le CTA principal](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Message d'erreur affiché dans le CTA principal](./17.png)
 
 ## Créez le vôtre avec ce fichier Figma {#build-your-own-with-this-figma-file}
 

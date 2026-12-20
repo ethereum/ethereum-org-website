@@ -28,6 +28,7 @@ export default async function AppsAppJsonLD({
   name,
   description,
   sameAs,
+  unlisted,
 }: {
   locale: string
   app: AppData
@@ -35,6 +36,7 @@ export default async function AppsAppJsonLD({
   name: string
   description: string
   sameAs: string[]
+  unlisted?: boolean
 }) {
   const url = normalizeUrlForJsonLd(locale, `/apps/${slugify(app.name)}/`)
 
@@ -65,37 +67,42 @@ export default async function AppsAppJsonLD({
         ),
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
-        mainEntity: { "@id": `${url}#applications` },
+        ...(!unlisted && { mainEntity: { "@id": `${url}#applications` } }),
       },
-      {
-        "@type": "WebApplication",
-        "@id": `${url}#applications`,
-        name: app.name,
-        description,
-        url: app.url,
-        image: app.image,
-        applicationCategory:
-          APPLICATION_CATEGORY_MAP[app.category] ?? "UtilitiesApplication",
-        applicationSubCategory: app.subCategory.join(", "),
-        operatingSystem: "Web Browser",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/OnlineOnly",
-        },
-        author: [
-          {
-            "@type": "Organization",
-            name: app.parentCompany,
-          },
-        ],
-        datePublished: app.dateOfLaunch,
-        dateModified: app.lastUpdated,
-        inLanguage: app.languages,
-        screenshot: app.screenshots.slice(0, 5),
-        sameAs,
-      },
+      ...(!unlisted
+        ? [
+            {
+              "@type": "WebApplication",
+              "@id": `${url}#applications`,
+              name: app.name,
+              description,
+              url: app.url,
+              image: app.image,
+              applicationCategory:
+                APPLICATION_CATEGORY_MAP[app.category] ??
+                "UtilitiesApplication",
+              applicationSubCategory: app.subCategory.join(", "),
+              operatingSystem: "Web Browser",
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "USD",
+                availability: "https://schema.org/OnlineOnly",
+              },
+              author: [
+                {
+                  "@type": "Organization",
+                  name: app.parentCompany,
+                },
+              ],
+              datePublished: app.dateOfLaunch,
+              dateModified: app.lastUpdated,
+              inLanguage: app.languages,
+              screenshot: app.screenshots.slice(0, 5),
+              sameAs,
+            },
+          ]
+        : []),
     ],
   }
 
