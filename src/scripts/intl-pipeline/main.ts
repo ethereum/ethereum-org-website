@@ -84,11 +84,7 @@ import {
   createOrUpdateTranslationPR,
   type SkippedPair,
 } from "./lib/workflows/pr-creation"
-import {
-  logSection,
-  matchTrailingNewline,
-  shouldAbortRun,
-} from "./lib/workflows/utils"
+import { logSection, shouldAbortRun } from "./lib/workflows/utils"
 import {
   config,
   getExcludedReason,
@@ -115,8 +111,8 @@ import { runSanitizer, stripRunAbbreviations } from "./intl-sanitizer"
 import type { LlmTranslator } from "./pipeline"
 import {
   findStructuralRegressions,
+  finishOutput,
   getLlmSectionIds,
-  keepCommittedText,
   pipeline,
   restoreKeptBlocks,
 } from "./pipeline"
@@ -573,24 +569,19 @@ async function sanitizeAndGate(opts: {
         undefined,
         new Map([[opts.file.path, opts.file.content]])
       )
-      const fixed = sanitized.changedFiles?.find(
-        (f) => f.path === opts.destPath
-      )?.content
-      const kept =
-        fixed !== undefined &&
-        opts.mode === "incremental" &&
-        opts.baseline !== undefined &&
-        opts.baselineEnglish !== undefined
-          ? keepCommittedText(
-              opts.file.type,
-              text,
-              fixed,
-              opts.baseline,
-              opts.baselineEnglish,
-              opts.file.content
-            )
-          : (fixed ?? text)
-      return matchTrailingNewline(kept, opts.file.content)
+      const fixed =
+        sanitized.changedFiles?.find((f) => f.path === opts.destPath)
+          ?.content ?? text
+      // The merge itself drops committed bytes too, not only the sanitizer
+      const incremental = opts.mode === "incremental"
+      return finishOutput(
+        opts.file.type,
+        text,
+        fixed,
+        opts.file.content,
+        incremental ? opts.baseline : undefined,
+        incremental ? opts.baselineEnglish : undefined
+      )
     },
     gate: (output) =>
       runGates({

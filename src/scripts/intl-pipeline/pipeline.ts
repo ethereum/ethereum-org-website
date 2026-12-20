@@ -1723,9 +1723,11 @@ function blockFingerprint(block: string[]): string {
 function ratiosAgree(english: string[][], locale: string[][]): boolean {
   // A prose-less block (bare URL, code) has no ratio: its partner must have none either
   if (english.some((b, i) => hasProse(b) !== hasProse(locale[i]))) return false
+  // A table's line count keeps it from absorbing a neighbor, and its cells are
+  // mostly names, numbers and alignment padding (secret-state, PR #20213)
   const ratios = english
     .flatMap((b, i) =>
-      isShort(b) || !hasProse(b)
+      isShort(b) || !hasProse(b) || blockKind(b) === "table"
         ? []
         : [[proseLength(b), proseLength(locale[i])]]
     )
@@ -1908,12 +1910,14 @@ const proseFence = (line: string) =>
  * unchanged, when it can stand in for it: a translation (not English still),
  * carrying the same links, code spans and numbers, and no fence. Links and code
  * may sit in another order (`[EIP-2930]` after `[Berlin]`) only when `anyOrder`:
- * the unit's set of them is its own among its siblings.
+ * the unit's set of them is its own among its siblings. A `named` unit naming
+ * its sites (`siteName`) may stay English.
  */
 function keepable(
   english: string[],
   locale: string[],
-  anyOrder: boolean
+  anyOrder: boolean,
+  named = false
 ): boolean {
   // Openers only: a closing fence is bare, its opener decides
   const openers = (unit: string[]) => {
@@ -1927,7 +1931,11 @@ function keepable(
   // No prose means nothing pins it to its locale block (a bare URL), and an
   // aligned one is English as it stands anyway
   if (!hasProse(english)) return false
-  if (stillEnglish(unitKey(english), unitKey(locale))) return false
+  if (
+    !(named && siteName(english)) &&
+    stillEnglish(unitKey(english), unitKey(locale))
+  )
+    return false
   return (
     (anyOrder
       ? blockTokens(locale) === blockTokens(english)
@@ -1954,6 +1962,45 @@ function stillEnglish(english: string, locale: string): boolean {
 
 const isShort = (unit: string[]) => unitKey(unit).length < 60
 
+const LABEL_RE = /(?<!!)\[[^\]]*\]/g
+
+/** A unit's link labels as written, RTL `<span dir="ltr">` wrappers removed; `null` with words outside them. */
+function labelText(unit: string[]): string | null {
+  if (/\p{L}/u.test(prose(unit).replace(LABEL_RE, ""))) return null
+  const raw = unitKey(unit).replace(/<span dir="ltr">([^<]*)<\/span>/g, "$1")
+  return (raw.match(LABEL_RE) ?? []).join(" ")
+}
+
+/** Only link labels and numbers, left as English wrote them: nothing of a neighbour can be in it. */
+function nameItem(english: string[], locale: string[]): boolean {
+  const en = labelText(english)
+  return (
+    en !== null &&
+    en === labelText(locale) &&
+    numbers(unitKey(english)) === numbers(unitKey(locale))
+  )
+}
+
+/**
+ * Every label spells the second-to-last host label it links to, alone or with the TLD
+ * (`[Web3 Army](https://web3army.xyz/)`, `[Crypto Valley Jobs](https://cryptovalley.jobs/)`),
+ * so it may stay English; a hyphenated domain never matches.
+ */
+function siteName(english: string[]): boolean {
+  const links = [
+    ...unitKey(english).matchAll(/(?<!!)\[([^\]]*)\]\(<?([^)\s>]*)/g),
+  ]
+  const spelled = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
+  return (
+    links.length > 0 &&
+    links.every(([, label, url]) => {
+      const host = url.match(/^https?:\/\/([^/:?#]+)/i)?.[1] ?? ""
+      const [name, tld] = host.toLowerCase().split(".").slice(-2)
+      return !!tld && [name, name + tld].includes(spelled(label))
+    })
+  )
+}
+
 /** Latin words of 3+ letters outside link targets, lowercased. */
 const latinWords = (unit: string[]) =>
   new Set(
@@ -1970,9 +2017,14 @@ const latinWords = (unit: string[]) =>
  * English short unit shares with the locale must sit in its own unit, or
  * nothing is kept; a short unit swapped with any unit of its kind must clearly
  * break their length ratios or be shown by shared words, or every short unit
- * and that partner go to the model.
+ * and that partner go to the model. `names` (`nameItem`) hold nothing to move,
+ * so they skip the swap test.
  */
-function unprovenOrder(english: string[][], locale: string[][]): Set<number> {
+function unprovenOrder(
+  english: string[][],
+  locale: string[][],
+  names: Set<number>
+): Set<number> {
   const short = english.flatMap((u, i) => (isShort(u) ? [i] : []))
   const all = new Set(english.keys())
   const words = locale.map(latinWords)
@@ -1993,9 +2045,10 @@ function unprovenOrder(english: string[][], locale: string[][]): Set<number> {
       return all
   const out = new Set<number>()
   const len = (u: string[]) => Math.max(unitKey(u).length, 1)
-  for (const i of short)
+  for (const i of short.filter((x) => !names.has(x)))
     for (let k = 0; k < english.length; k++) {
-      if (k === i || blockKind(english[i]) !== blockKind(english[k])) continue
+      if (k === i || names.has(k)) continue
+      if (blockKind(english[i]) !== blockKind(english[k])) continue
       const [ei, ek, li, lk] = [
         english[i],
         english[k],
@@ -2038,25 +2091,15 @@ export function liftUnchangedBlocks(
   const pairs = lcsPairs(a.map(unitKey), b.map(unitKey))
   const sameMarker = (x: string, y: string) =>
     x.match(MARKER_RE)?.[0] === y.match(MARKER_RE)?.[0]
-  const unproven = unprovenOrder(a, loc)
-  const ownA = ownTokens(a)
+  const keepsA = keepableUnits(a, loc)
   for (const [i, j] of pairs)
-    if (
-      !unproven.has(i) &&
-      keepable(a[i], loc[i], ownA(i)) &&
-      sameMarker(loc[i][0], b[j][0])
-    )
+    if (keepsA(i) && sameMarker(loc[i][0], b[j][0]))
       replaced.set(j, [keep(loc[i])])
   const urlMoved = (x: string[], y: string[], l: string[]) =>
     substituteUrls(unitKey(x), unitKey(y), unitKey(l))?.split("\n") ?? null
   for (const [i, j] of gapPairs(pairs, a.length, b.length)) {
     const moved = urlMoved(a[i], b[j], loc[i])
-    if (
-      moved &&
-      !unproven.has(i) &&
-      keepable(a[i], loc[i], ownA(i)) &&
-      sameMarker(loc[i][0], b[j][0])
-    ) {
+    if (moved && keepsA(i) && sameMarker(loc[i][0], b[j][0])) {
       replaced.set(j, [keep(moved)])
       continue
     }
@@ -2067,8 +2110,7 @@ export function liftUnchangedBlocks(
       continue
     const [ia, ib, iloc] = [a[i], b[j], loc[i]].map(listItems)
     if (!sameShapes(ia, iloc) || !ratiosAgree(ia, iloc)) continue
-    const unprovenItems = unprovenOrder(ia, iloc)
-    const ownItem = ownTokens(ia)
+    const keepsItem = keepableUnits(ia, iloc)
     const keptItems = new Map<number, string>()
     const itemPairs = lcsPairs(ia.map(unitKey), ib.map(unitKey))
     const candidates: Array<[number, number, string[] | null]> = [
@@ -2084,8 +2126,7 @@ export function liftUnchangedBlocks(
     for (const [x, y, text] of candidates)
       if (
         text &&
-        !unprovenItems.has(x) &&
-        keepable(ia[x], iloc[x], ownItem(x)) &&
+        keepsItem(x) &&
         // Rebasing a multi-line item onto another marker would break its nesting
         (iloc[x].length === 1 || sameMarker(iloc[x][0], ib[y][0]))
       )
@@ -2110,6 +2151,20 @@ export function liftUnchangedBlocks(
     if (lift) lines.splice(ranges[j][0], ranges[j][1] - ranges[j][0], ...lift)
   }
   return { prose: lines.join("\n"), kept }
+}
+
+/** Whether unit `i` may keep its locale text: in proven order and `keepable`. */
+function keepableUnits(
+  english: string[][],
+  locale: string[][]
+): (i: number) => boolean {
+  const names = new Set(
+    [...english.keys()].filter((i) => nameItem(english[i], locale[i]))
+  )
+  const own = ownTokens(english)
+  const unproven = unprovenOrder(english, locale, names)
+  return (i) =>
+    !unproven.has(i) && keepable(english[i], locale[i], own(i), names.has(i))
 }
 
 /** A block's link targets and code spans, sorted: SOV locales reorder them. */
@@ -2460,8 +2515,63 @@ function cosmeticEdit(
   return norm(before) === norm(after)
 }
 
-/** Undo sanitizer edits to committed text whose English did not change (`(l2)`, frontmatter quoting; PRs #20149, #20158). */
+/**
+ * Finish every incremental output: committed lines only cosmetically changed get
+ * the locale's bytes back, and the file keeps the locale's ending unless English's moved.
+ */
 export function keepCommittedText(
+  fileType: "markdown" | "json",
+  before: string,
+  after: string,
+  baseline: string,
+  baselineEnglish: string,
+  english: string
+): string {
+  const out = restoreCommitted(
+    fileType,
+    before,
+    after,
+    baseline,
+    baselineEnglish,
+    english
+  )
+  const ending = (t: string) => t.match(/\n*$/)?.[0] ?? ""
+  const wanted =
+    ending(baselineEnglish) === ending(english)
+      ? ending(baseline)
+      : ending(english)
+  return out && out.replace(/\n*$/, wanted)
+}
+
+/** A full output takes its English source's file ending: models often drop the final newline. */
+export function matchTrailingNewline(output: string, english: string): string {
+  if (!output) return output
+  const wanted = english.match(/\n*$/)?.[0] ?? ""
+  return output.replace(/\n*$/, wanted)
+}
+
+/** The sanitized output as committed: `keepCommittedText` given the file it replaces, else English's ending. */
+export function finishOutput(
+  fileType: "markdown" | "json",
+  output: string,
+  sanitized: string,
+  english: string,
+  baseline?: string,
+  baselineEnglish?: string
+): string {
+  return baseline !== undefined && baselineEnglish !== undefined
+    ? keepCommittedText(
+        fileType,
+        output,
+        sanitized,
+        baseline,
+        baselineEnglish,
+        english
+      )
+    : matchTrailingNewline(sanitized, english)
+}
+
+function restoreCommitted(
   fileType: "markdown" | "json",
   before: string,
   after: string,
@@ -2504,12 +2614,14 @@ export function keepCommittedText(
     return JSON.stringify(post, null, 2) + (after.endsWith("\n") ? "\n" : "")
   }
   const [pre, post, base] = [before, after, baseline].map((t) => t.split("\n"))
-  // Committed: paired by diff with a baseline line whose English is unchanged
+  // Committed: paired by diff with a baseline line whose English is unchanged.
+  // Section trims drop the trailing space of a kept unit's last line.
   const unchanged = unchangedEnglishLines(baseline, baselineEnglish, english)
-  const committed = new Set(
-    sameLinePairs(base, pre)
+  const trimmed = (lines: string[]) => lines.map((l) => l.trimEnd())
+  const committed = new Map(
+    sameLinePairs(trimmed(base), trimmed(pre))
       .filter(([x]) => unchanged.has(x))
-      .map(([, i]) => i)
+      .map(([x, i]) => [i, x])
   )
   const fmEnd =
     pre[0]?.trim() === "---"
@@ -2523,12 +2635,17 @@ export function keepCommittedText(
     return inside
   })
   const pairs = sameLinePairs(pre, post)
-  for (const [i, j] of gapPairs(pairs, pre.length, post.length))
+  for (const [i, j] of [
+    ...pairs,
+    ...gapPairs(pairs, pre.length, post.length),
+  ]) {
+    const x = committed.get(i)
     if (
+      x !== undefined &&
       !code[i] &&
-      committed.has(i) &&
-      cosmeticEdit(pre[i], post[j], i < fmEnd)
+      cosmeticEdit(base[x], post[j], i < fmEnd)
     )
-      post[j] = pre[i]
+      post[j] = base[x]
+  }
   return post.join("\n")
 }

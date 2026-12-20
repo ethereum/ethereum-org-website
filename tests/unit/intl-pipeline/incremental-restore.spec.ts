@@ -10,11 +10,17 @@ import { expect, test } from "@playwright/test"
 
 import { renamedJsonEnglish, runGates } from "@/scripts/intl-pipeline/lib/gates"
 import {
+  restoreCodeBlocksStrict,
+  restoreSectionProse,
+} from "@/scripts/intl-pipeline/lib/llm/code-block-extractor"
+import { planIncrementalBatches } from "@/scripts/intl-pipeline/lib/llm/plan"
+import {
   carriedJsonValues,
   getLlmSectionIds,
   keepCommittedText,
   liftUnchangedBlocks,
   pipeline,
+  restoreKeptBlocks,
   substituteUrls,
 } from "@/scripts/intl-pipeline/pipeline"
 
@@ -930,5 +936,695 @@ test.describe("a unit whose English changed only in URLs", () => {
     expect(
       getLlmSectionIds(json({ k: enA }), json({ k: enB }), "json", de)
     ).toEqual(["k"])
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Queue 67: unchanged text rewritten in every locale (PRs #20197, #20213).
+// Real dev content: get-involved lost JobStash, adding-wallets gained an
+// item, secret-state and privacy-apps-on-ethereum gained a BN254 warning.
+// ---------------------------------------------------------------------------
+
+/**
+ * An incremental merge through the real planner, whose model echoes what a
+ * section with kept units sends; main.ts's restore order, as main.ts can't load here.
+ */
+function mergeWithEcho(enA: string, enB: string, locA: string): string {
+  const plan = planIncrementalBatches({
+    filePath: "x.md",
+    fileType: "markdown",
+    locale: "de",
+    languageName: "German",
+    englishContent: enB,
+    localeContent: locA,
+    sectionIds: getLlmSectionIds(enA, enB, "markdown", locA),
+    glossaryTerms: new Map(),
+    englishAContent: enA,
+  })
+  return pipeline(enA, enB, locA, "markdown", (id, fallback) => {
+    const keep = plan?.keptBlocks.get(id)
+    if (!plan || !keep) return fallback
+    const prose = restoreSectionProse(
+      restoreKeptBlocks(keep.sent, keep, id),
+      plan.inlineCode.get(id),
+      plan.images.get(id)
+    )
+    const blocks = plan.codeBlocks.get(id)
+    return blocks?.length ? restoreCodeBlocksStrict(prose, blocks, id) : prose
+  })
+}
+
+test.describe("unchanged items of a link list (get-involved, PR #20197)", () => {
+  const ITEMS_EN = [
+    "- [ethereum.org jobs](/about/#open-jobs)",
+    "- [Ethereum Foundation job board](https://jobs.ashbyhq.com/ethereum-foundation)",
+    "- [JobStash](https://jobstash.xyz)",
+    "- [Ethereum Job Board](https://www.ethereumjobboard.com/)",
+    "- [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)",
+    "- [Careers at ConsenSys](https://consensys.net/careers/)",
+    "- [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)",
+    "- [Bankless jobs board](https://www.bankless.com/jobs)",
+    "- [Web3 Jobs](https://web3.career)",
+    "- [Web3 Army](https://web3army.xyz/)",
+    "- [Crypto Valley Jobs](https://cryptovalley.jobs/)",
+    "- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)",
+  ]
+  const section = (question: string, items: string[]) =>
+    `${question}\n\n${items.join("\n")}`
+  const QUESTION_EN = "**Want to find a job working in Ethereum?**"
+  const enA = section(QUESTION_EN, ITEMS_EN)
+  const enB = section(
+    QUESTION_EN,
+    ITEMS_EN.filter((i) => !i.includes("JobStash"))
+  )
+
+  // `jobs` in English-left labels, missing from the translated first item, could
+  // be a moved clause: a retranslation beats shipping a sentence twice
+  test("zh-tw keeps nothing while a sibling's label holds a word of another item", () => {
+    const QUESTION = "**想在以太坊領域找工作嗎？**"
+    const items = [
+      "- [ethereum.org 工作機會](/about/#open-jobs)",
+      "- [以太坊基金會職缺看板](https://jobs.ashbyhq.com/ethereum-foundation)",
+      "- [JobStash](https://jobstash.xyz)",
+      "- [Ethereum Job Board](https://www.ethereumjobboard.com/)",
+      "- [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)",
+      "- [ConsenSys 職缺](https://consensys.net/careers/)",
+      "- [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)",
+      "- [Bankless 職缺看板](https://www.bankless.com/jobs)",
+      "- [Web3 Jobs](https://web3.career)",
+      "- [Web3 Army](https://web3army.xyz/)",
+      "- [Crypto Valley Jobs](https://cryptovalley.jobs/)",
+      "- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)",
+    ]
+    const { kept } = liftUnchangedBlocks(enB, enA, section(QUESTION, items))
+    expect(kept).toEqual([])
+  })
+
+  test("an untranslated paragraph with its own link still goes to the model", () => {
+    const para =
+      "Validators propose and attest to blocks, and the [staking guide](/staking/) explains how rewards and penalties keep them honest over time."
+    const { kept } = liftUnchangedBlocks(
+      `${para}\n\nNew tail.`,
+      `${para}\n\nOld tail.`,
+      `${para}\n\nAlter Schluss.`
+    )
+    expect(kept).toEqual([])
+  })
+
+  test("a short linked sentence left in English still goes to the model", () => {
+    const a = "- Learn how [staking](/staking/) works today.\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const de = "- Learn how [staking](/staking/) works today.\n- Alter Punkt."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a sentence as a link label, left in English, still goes to the model", () => {
+    const LABEL =
+      "- [Learn how staking works and why it matters for security](/staking/)"
+    const a = [LABEL, "- [Read the whitepaper](/whitepaper/)", "- Old item."]
+    const de = [
+      LABEL,
+      "- [Lesen Sie das Whitepaper](/whitepaper/)",
+      "- Alter Punkt.",
+    ]
+    const b = a.join("\n").replace("Old item.", "New item.")
+    expect(liftUnchangedBlocks(b, a.join("\n"), de.join("\n")).kept).toEqual([
+      de[1],
+    ])
+  })
+
+  test("a bold sentence label left in English still goes to the model", () => {
+    const LABEL =
+      "**[Getting started with Ethereum development](/developers/)**"
+    expect(
+      liftUnchangedBlocks(
+        `${LABEL}\n\nNew.`,
+        `${LABEL}\n\nOld.`,
+        `${LABEL}\n\nAlt.`
+      ).kept
+    ).toEqual([])
+  })
+
+  test("an image alt left in English still goes to the model", () => {
+    const IMG =
+      "![A diagram showing how a validator moves through its lifecycle](./lifecycle.png)"
+    expect(
+      liftUnchangedBlocks(
+        `${IMG}\n\nNew paragraph.`,
+        `${IMG}\n\nOld paragraph.`,
+        `${IMG}\n\nAlter Absatz.`
+      ).kept
+    ).toEqual([])
+  })
+
+  test("ja prose swapped with a pinned item English changed keeps nothing", () => {
+    const a = "- Install the client app.\n- Read [docs](/docs/) now."
+    const b = a.replace("now.", "today, then deploy.")
+    const ja = "- 今すぐ読んでください。\n- [文書](/docs/)：アプリを導入。"
+    expect(liftUnchangedBlocks(b, a, ja).kept).toEqual([])
+  })
+
+  test("a pinned item holding a changed sibling's sentence goes to the model", () => {
+    const a = "- [X](/x) is a tool.\n- It is fast.\n- Then deploy it.\n- Done."
+    const b = a.replace("It is fast.", "It is very fast.")
+    const de =
+      "- [X](/x) ist ein Werkzeug. Es ist schnell.\n- Dann\n- bereitstellen.\n- Fertig."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("short page titles left in English go to the model", () => {
+    const a = [
+      "- [What is Ethereum?](/what-is-ethereum/)",
+      "- [How staking works](/staking/)",
+      "- [Solo staking](/staking/solo/)",
+      "- [Discord server](/discord/)",
+      "- Old item.",
+    ].join("\n")
+    const b = a.replace("Old item.", "New item.")
+    const it = a.replace("Old item.", "Vecchio punto.")
+    expect(liftUnchangedBlocks(b, a, it).kept).toEqual([])
+  })
+
+  test("an outside site's name left in English is kept", () => {
+    const a =
+      "- [Web3 Army](https://web3army.xyz/)\n- [Docs](/docs/)\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const it =
+      "- [Web3 Army](https://web3army.xyz/)\n- [Documenti](/docs/)\n- Vecchio punto."
+    expect(liftUnchangedBlocks(b, a, it).kept).toEqual([
+      "- [Web3 Army](https://web3army.xyz/)",
+      "- [Documenti](/docs/)",
+    ])
+  })
+
+  test("generic outside link labels left in English go to the model", () => {
+    const a = [
+      "- [Read the docs](https://docs.soliditylang.org/)",
+      "- [Get started](https://book.getfoundry.sh/)",
+      "- Old item.",
+    ].join("\n")
+    const b = a.replace("Old item.", "New item.")
+    const de = a.replace("Old item.", "Alter Punkt.")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a label the locale only re-cased goes to the model", () => {
+    const a = "- [ethereum.org jobs](/about/#open-jobs)\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const de = "- [ethereum.org Jobs](/about/#open-jobs)\n- Alter Punkt."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  // Known limitation dev shares: a lone long unit skips `ratiosAgree`, so the
+  // half of O's translation in item 2 is kept while the label half is resent
+  test("hi/ur/ar: a label holding a neighbour's clause is resent, its split partner kept (dev's limitation)", () => {
+    const O_EN =
+      "Validators propose and attest to blocks, and the staking guide explains how rewards and penalties keep them honest."
+    const a = ["[Learn staking](/staking/)", "It is easy.", O_EN]
+      .map((i) => `- ${i}`)
+      .join("\n")
+    const b = a.replace("It is easy.", "It is easy for anyone.")
+    const cases = [
+      [
+        "[स्टेकिंग सीखें। यह आसान है](/staking/)",
+        "वैलिडेटर ब्लॉक प्रस्तावित करते हैं और उन्हें प्रमाणित करते हैं,",
+        "और स्टेकिंग गाइड बताती है कि पुरस्कार और दंड उन्हें ईमानदार कैसे रखते हैं।",
+      ],
+      [
+        "[اسٹیکنگ سیکھیں۔ یہ آسان ہے](/staking/)",
+        "تصدیق کنندگان بلاکس تجویز کرتے ہیں اور ان کی تصدیق کرتے ہیں،",
+        "اور اسٹیکنگ گائیڈ بتاتی ہے کہ انعامات اور جرمانے انہیں ایماندار کیسے رکھتے ہیں۔",
+      ],
+      [
+        "[تعلم التخزين، إنه سهل](/staking/)",
+        "يقترح المدققون الكتل ويصادقون عليها،",
+        "ويشرح دليل التخزين كيف تحافظ المكافآت والعقوبات على نزاهتهم.",
+      ],
+    ]
+    for (const items of cases) {
+      const loc = items.map((i) => `- ${i}`).join("\n")
+      expect(liftUnchangedBlocks(b, a, loc).kept).toEqual([`- ${items[2]}`])
+    }
+  })
+
+  test("an English site name the locale wraps for RTL is kept", () => {
+    const a =
+      "- [Web3 Army](https://web3army.xyz/)\n- [Docs](/docs/)\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const ar =
+      '- [<span dir="ltr">Web3 Army</span>](https://web3army.xyz/)\n- [المستندات](/docs/)\n- عنصر قديم.'
+    expect(liftUnchangedBlocks(b, a, ar).kept).toEqual([
+      '- [<span dir="ltr">Web3 Army</span>](https://web3army.xyz/)',
+      "- [المستندات](/docs/)",
+    ])
+  })
+
+  // Lengths alike and words shared: only the name's exemption places the sentence
+  test("a site name beside its own sentence, both kept", () => {
+    const a =
+      "- [Web3 Army](https://web3army.xyz/)\n- Join the Web3 Army on its website.\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const de =
+      "- [Web3 Army](https://web3army.xyz/)\n- Tritt der Web3 Army über ihre Seite bei.\n- Alter Punkt."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([
+      "- [Web3 Army](https://web3army.xyz/)",
+      "- Tritt der Web3 Army über ihre Seite bei.",
+    ])
+  })
+
+  test("a sibling's English word in another unit's prose keeps nothing", () => {
+    const a =
+      "- Use Foundry.\n- Foundry is fast.\n- Old item, long enough to be judged by its length ratio alone."
+    const b = a.replace("Old item", "New item")
+    const de =
+      "- Schnell.\n- Foundry verwenden.\n- Alter Punkt, lang genug, um allein nach seinem Längenverhältnis beurteilt zu werden."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a site's link inside an English sentence goes to the model", () => {
+    const a =
+      "- [Web3 Army](https://web3army.xyz/) lists jobs.\n- [Docs](/docs/)\n- Old item."
+    const b = a.replace("Old item.", "New item.")
+    const it = a
+      .replace("[Docs]", "[Documenti]")
+      .replace("Old item.", "Vecchio punto.")
+    expect(liftUnchangedBlocks(b, a, it).kept).toEqual([
+      "- [Documenti](/docs/)",
+    ])
+  })
+
+  test("a label repeating its neighbour's word keeps nothing", () => {
+    const a = "- [Foundry book](/book)\n- Use Foundry.\n- Old item."
+    const b = a.replace("Use Foundry.", "Use Foundry daily.")
+    const de =
+      "- [Foundry-Buch Foundry nutzen](/book)\n- Täglich.\n- Alter Punkt."
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("English labels that do not spell their own link's domain go to the model", () => {
+    for (const item of [
+      "- [Solidity Documentation](https://docs.soliditylang.org/)",
+      "- [Ethereum Foundation Blog](https://blog.ethereum.org/)",
+      "- [Foundry book](https://book.getfoundry.sh/)",
+      "- [Flashbots docs](https://docs.flashbots.net/)",
+      "- [Client diversity dashboard](https://clientdiversity.org/)",
+      "- [What is a DAO?](https://coinmarketcap.com/alexandria/article/what-is-a-dao) – [Coinmarketcap](https://coinmarketcap.com)",
+      "- [Etherscan](https://beaconcha.in/) · [Beaconcha.in](https://etherscan.io/)",
+      "- [Web3 Army](https://web3army.xyz/) · [Read more](https://web3army.xyz/about)",
+    ]) {
+      const a = `${item}\n- Old item.`
+      const de = `${item}\n- Alter Punkt.`
+      expect(
+        liftUnchangedBlocks(a.replace("Old item.", "New item."), a, de).kept
+      ).toEqual([])
+    }
+  })
+
+  test("a subdomain's label goes to the model: only the host's last two labels name the site", () => {
+    for (const item of [
+      "- [Docs](https://docs.flashbots.net/)",
+      "- [Blog](https://blog.ethereum.org/)",
+    ]) {
+      const a = `${item}\n- Old item.`
+      const de = `${item}\n- Alter Punkt.`
+      expect(
+        liftUnchangedBlocks(a.replace("Old item.", "New item."), a, de).kept
+      ).toEqual([])
+    }
+  })
+
+  test("a label spelling its domain with the TLD stays English", () => {
+    const a = "- [Crypto Valley Jobs](https://cryptovalley.jobs/)\n- Old item."
+    const de =
+      "- [Crypto Valley Jobs](https://cryptovalley.jobs/)\n- Alter Punkt."
+    expect(
+      liftUnchangedBlocks(a.replace("Old item.", "New item."), a, de).kept
+    ).toEqual(["- [Crypto Valley Jobs](https://cryptovalley.jobs/)"])
+  })
+
+  test("a name item holding a neighbour's number goes to the model", () => {
+    const a = [
+      "- [Devcon](https://devcon.org)",
+      "- The conference was held in Bangkok in November 2024 with thousands of builders attending.",
+      "- Old item that is long enough to skip the short-unit order checks entirely.",
+    ].join("\n")
+    const b = a.replace("Old item", "New item")
+    const de = [
+      "- [Devcon](https://devcon.org) 2024",
+      "- Die Konferenz fand im November in Bangkok mit Tausenden von Entwicklern statt.",
+      "- Alter Punkt, lang genug, um die Prüfungen für kurze Einheiten ganz zu überspringen.",
+    ].join("\n")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a short sibling's clause merged into a labelled unit's prose keeps nothing", () => {
+    const K =
+      "The [Foundry book](/book) explains how to compile, test and deploy contracts from the command line."
+    const a = [K, "Foundry is fast.", "Then deploy it.", "Old tail."].join(
+      "\n\n"
+    )
+    const b = a.replace("Foundry is fast.", "Foundry is very fast.")
+    const de = [
+      "Das [Foundry-Buch](/book) erklärt, wie man Verträge über die Kommandozeile kompiliert, testet und bereitstellt; es ist schnell.",
+      "Danach",
+      "bereitstellen.",
+      "Alter Schluss.",
+    ]
+    expect(liftUnchangedBlocks(b, a, de.join("\n\n")).kept).toEqual([])
+    const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n")
+    const la = list([
+      "The [Foundry book](/book) explains how to compile, test and deploy contracts.",
+      "Foundry is fast.",
+      "Then deploy it.",
+      "Old item.",
+    ])
+    const lde = list([
+      "Das [Foundry-Buch](/book) erklärt, wie man Verträge kompiliert, testet und bereitstellt; es ist schnell.",
+      "Danach",
+      "bereitstellen.",
+      "Alter Punkt.",
+    ])
+    expect(
+      liftUnchangedBlocks(
+        la.replace("Foundry is fast.", "Foundry is very fast."),
+        la,
+        lde
+      ).kept
+    ).toEqual([])
+  })
+
+  test("a long paragraph holding a short sibling's sentence keeps nothing", () => {
+    const P =
+      "Foundry is a toolchain that compiles, tests and deploys contracts from the command line."
+    const a = [P, "Use Foundry.", "Then deploy.", "Old tail."].join("\n\n")
+    const b = a.replace("Old tail.", "New tail.")
+    const de = [
+      "Foundry ist eine Toolchain, die Verträge über die Kommandozeile kompiliert, testet und bereitstellt. Verwenden Sie Foundry.",
+      "Danach",
+      "bereitstellen.",
+      "Alter Schluss.",
+    ].join("\n\n")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a pinned item holding an unkeepable sibling's sentence goes to the model", () => {
+    const a = [
+      "- [X](/x) is a tool.",
+      "- It compiles contracts quickly and costs about 5 dollars per month for a whole team of developers.",
+      "- Old item.",
+    ].join("\n")
+    const b = a.replace("Old item.", "New item.")
+    const de = [
+      "- [X](/x) ist ein Werkzeug. Es kostet etwa 5 Dollar pro Monat.",
+      "- Es kompiliert Verträge schnell für ein ganzes Entwicklerteam.",
+      "- Alter Punkt.",
+    ].join("\n")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a name label holding a neighbour's clause keeps nothing", () => {
+    const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n")
+    const a = list([
+      "[Learn staking](/staking/)",
+      "It is easy.",
+      "Then deploy.",
+      "Old item.",
+    ])
+    const de = list([
+      "[Staking lernen, es ist einfach](/staking/)",
+      "Dann",
+      "bereitstellen.",
+      "Alter Punkt.",
+    ])
+    const b = a.replace("Old item.", "New item.")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+    const para = (t: string) => t.replace(/^- /gm, "").split("\n").join("\n\n")
+    expect(liftUnchangedBlocks(para(b), para(a), para(de)).kept).toEqual([])
+    const docs = list([
+      "[Docs](/docs/)",
+      "Read them carefully.",
+      "Then deploy your contract.",
+      "Old item.",
+    ])
+    const docsDe = list([
+      "[Dokumente sorgfältig lesen](/docs/)",
+      "Dann Ihren",
+      "Vertrag bereitstellen.",
+      "Alter Punkt.",
+    ])
+    expect(
+      liftUnchangedBlocks(docs.replace("Old item.", "New item."), docs, docsDe)
+        .kept
+    ).toEqual([])
+  })
+
+  test("a link label holding a short neighbour's word keeps nothing", () => {
+    const a = [
+      "- See the [book](/book) for details about deploying and testing in larger projects.",
+      "- Use Foundry.",
+      "- Then deploy.",
+      "- Old item.",
+    ].join("\n")
+    const de = [
+      "- Siehe das [Foundry-Buch](/book) für Details zum Bereitstellen und Testen in größeren Projekten.",
+      "- Danach",
+      "- bereitstellen.",
+      "- Alter Punkt.",
+    ].join("\n")
+    const b = a.replace("Old item.", "New item.")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("name labels swapped between their links keep nothing", () => {
+    const a =
+      "- [Solo staking](/staking/solo/)\n- [Pooled staking](/staking/pools/)\n- Old item."
+    const de =
+      "- [Gepooltes Staking](/staking/solo/)\n- [Solo-Staking](/staking/pools/)\n- Alter Punkt."
+    const b = a.replace("Old item.", "New item.")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("generic title-case labels naming no site's domain go to the model", () => {
+    const a = [
+      "- [Developer Docs](https://docs.soliditylang.org/)",
+      "- [Getting Started](https://getting-started.dev/)",
+      "- Old item.",
+    ].join("\n")
+    const b = a.replace("Old item.", "New item.")
+    const de = a.replace("Old item.", "Alter Punkt.")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  test("a sentence the locale moved into a pinned neighbour keeps nothing", () => {
+    const para =
+      "Smart contracts are deployed with a toolchain, and the [staking guide](/staking/) shows how deposits reach the beacon chain."
+    const a = [para, "Use Foundry.", "Old tail."].join("\n\n")
+    const b = a.replace("Old tail.", "New tail.")
+    const de = [
+      "Smart Contracts werden mit einer Toolchain bereitgestellt, und der [Staking-Leitfaden](/staking/) zeigt, wie Einzahlungen die Beacon Chain erreichen. Verwenden Sie Foundry.",
+      "Danach bereitstellen.",
+      "Alter Schluss.",
+    ].join("\n\n")
+    expect(liftUnchangedBlocks(b, a, de).kept).toEqual([])
+  })
+
+  // Items of like length may have swapped places, and nothing tells them apart
+  test("es keeps only the items the order proof places", () => {
+    const QUESTION = "**¿Desea encontrar un trabajo en Ethereum?**"
+    const items = [
+      "- [Trabajos en ethereum.org](/about/#open-jobs)",
+      "- [Bolsa de trabajo de la Fundación Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)",
+      "- [JobStash](https://jobstash.xyz)",
+      "- [Bolsa de trabajo de Ethereum](https://www.ethereumjobboard.com/)",
+      "- [Trabajos en criptomonedas](https://cryptocurrencyjobs.co/ethereum/)",
+      "- [Carreras en ConsenSys](https://consensys.net/careers/)",
+      "- [Lista de trabajos cripto](https://cryptojobslist.com/ethereum-jobs)",
+      "- [Bolsa de trabajo de Bankless](https://www.bankless.com/jobs)",
+      "- [Trabajos en Web3](https://web3.career)",
+      "- [Web3 Army](https://web3army.xyz/)",
+      "- [Trabajos en Crypto Valley](https://cryptovalley.jobs/)",
+      "- [Trabajos en Ethereum](https://startup.jobs/ethereum-jobs)",
+    ]
+    const { kept } = liftUnchangedBlocks(enB, enA, section(QUESTION, items))
+    expect(kept).toEqual([QUESTION, items[1], items[4], items[6]])
+  })
+})
+
+test("a mostly English paragraph holding a translated sentence keeps nothing", () => {
+  const A =
+    "Validators propose and attest to blocks, and the staking guide explains how rewards and penalties keep them honest over a long period of time for everybody involved."
+  const B =
+    "The deposit contract holds the stake of every validator. Withdrawals return it to the owner after the exit queue has been processed by the beacon chain."
+  const C =
+    "Slashing removes part of the stake when a validator signs two conflicting blocks, which protects the network against equivocation attacks."
+  const a = [A, B, C, "Old tail."].join("\n\n")
+  const zh = [
+    A + "存款合约持有每个验证者的质押。",
+    "提款在退出队列被信标链处理后将其返还给所有者。",
+    "当验证者签署两个冲突的区块时，罚没会移除部分质押，从而保护网络免受模棱两可攻击。",
+    "旧尾。",
+  ].join("\n\n")
+  const b = a.replace("Old tail.", "New tail.")
+  expect(liftUnchangedBlocks(b, a, zh).kept).toEqual([])
+})
+
+test.describe("an unchanged table next to a changed block (secret-state, PR #20213)", () => {
+  const P1_EN =
+    "_There are no secrets on the blockchain_. Everything that is posted on the blockchain is open to everybody to read. This is necessary, because the blockchain is based on anybody being able to verify it. However, games often rely on secret state. For example, the game of [minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) makes absolutely no sense if you can just go on a blockchain explorer and see the map."
+  const P2_EN =
+    "The simplest solution is to use a [server component](/developers/tutorials/server-components/) to hold the secret state. However, the reason we use blockchain is to prevent cheating by the game developer. We need to ensure the server component's honesty. The server can provide a hash of the state, and use [zero-knowledge proofs](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) to prove that the state used to calculate the result of a move is the correct one."
+  const P3_EN =
+    "After reading this article you will know how to create this kind of secret state holding server, a client for showing the state, and an onchain component for communication between the two. The main tools we use will be:"
+  const TABLE_EN = `| Tool                                          | Purpose                                                 | Verified on version |
+| --------------------------------------------- | ------------------------------------------------------- | ------------------: |
+| [Zokrates](https://zokrates.github.io/)       | Zero-knowledge proofs and their verification            |               1.1.9 |
+| [Typescript](https://www.typescriptlang.org/) | Programming language for both the server and the client |               5.4.2 |
+| [Node](https://nodejs.org/en)                 | Running the server                                      |             20.18.2 |
+| [Foundry](https://getfoundry.sh/)             | Local blockchain and contract deployment                |               1.0.0 |
+| [Viem](https://viem.sh/)                      | Communication with the Blockchain                       |              2.9.20 |
+| [MUD](https://mud.dev/)                       | Onchain data management                                 |              2.0.12 |
+| [React](https://react.dev/)                   | Client user interface                                   |              18.2.0 |
+| [Vite](https://vitejs.dev/)                   | Serving the client code                                 |               4.2.1 |`
+  const WARNING = `<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**December 2026:** Zokrates generates verifiers over BN254 by default, and that is the verifier this tutorial deploys. The Ethereum Foundation says BN254 [should now be treated as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). The tutorial is still useful for learning the pattern. Run it on a local chain or a testnet, and don't rely on this verifier to protect anything of value.
+</AlertDescription>
+</AlertContent>
+</Alert>`
+  const enA = [P1_EN, P2_EN, P3_EN, TABLE_EN].join("\n\n")
+  const enB = [WARNING, enA].join("\n\n")
+
+  test("de keeps its compact table and paragraphs", () => {
+    const de = [
+      "_Es gibt keine Geheimnisse auf der Blockchain_. Alles, was auf der Blockchain veröffentlicht wird, ist für jeden offen lesbar. Dies ist notwendig, da die Blockchain darauf basiert, dass jeder sie verifizieren kann. Spiele sind jedoch oft auf einen geheimen Zustand angewiesen. Zum Beispiel ergibt das Spiel [Minesweeper](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>) absolut keinen Sinn, wenn man einfach einen Blockchain-Explorer aufrufen und die Karte sehen kann.",
+      "Die einfachste Lösung besteht darin, eine [Serverkomponente](/developers/tutorials/server-components/) zu verwenden, um den geheimen Zustand zu speichern. Der Grund, warum wir die Blockchain nutzen, ist jedoch, Betrug durch den Spieleentwickler zu verhindern. Wir müssen die Ehrlichkeit der Serverkomponente sicherstellen. Der Server kann einen Hash des Zustands bereitstellen und [Zero-Knowledge-Beweise](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important) verwenden, um zu beweisen, dass der Zustand, der zur Berechnung des Ergebnisses eines Zuges verwendet wurde, der richtige ist.",
+      "Nach dem Lesen dieses Artikels werden Sie wissen, wie man diese Art von Server, der einen geheimen Zustand hält, einen Client zur Anzeige des Zustands und eine onchain-Komponente für die Kommunikation zwischen den beiden erstellt. Die wichtigsten Werkzeuge, die wir verwenden werden, sind:",
+      `| Werkzeug | Zweck | Verifiziert für Version |
+| --------------------------------------------- | ------------------------------------------------------- | ------------------: |
+| [Zokrates](https://zokrates.github.io/) | Zero-Knowledge-Beweise und deren Verifizierung | 1.1.9 |
+| [TypeScript](https://www.typescriptlang.org/) | Programmiersprache für den Server und den Client | 5.4.2 |
+| [Node](https://nodejs.org/en) | Ausführen des Servers | 20.18.2 |
+| [Foundry](https://getfoundry.sh/) | Lokale Blockchain und Vertragsbereitstellung | 1.0.0 |
+| [Viem](https://viem.sh/) | Kommunikation mit der Blockchain | 2.9.20 |
+| [MUD](https://mud.dev/) | Onchain-Datenverwaltung | 2.0.12 |
+| [React](https://react.dev/) | Client-Benutzeroberfläche | 18.2.0 |
+| [Vite](https://vitejs.dev/) | Bereitstellen des Client-Codes | 4.2.1 |`,
+    ]
+    expect(liftUnchangedBlocks(enB, enA, de.join("\n\n")).kept).toEqual(de)
+  })
+
+  test("zh keeps a table of names whose length barely moved", () => {
+    const zh = [
+      "_区块链上没有秘密_。发布在区块链上的所有内容都对所有人公开可见。这是必要的，因为区块链的基础是任何人都可以验证它。然而，游戏通常依赖于秘密状态。例如，如果你可以直接去区块链浏览器上查看地图，那么[扫雷](<https://en.wikipedia.org/wiki/Minesweeper_(video_game)>)游戏就完全没有意义了。",
+      "最简单的解决方案是使用[服务器组件](/developers/tutorials/server-components/)来保存秘密状态。然而，我们使用区块链的原因是为了防止游戏开发者作弊。我们需要确保服务器组件的诚实性。服务器可以提供状态的哈希，并使用[零知识证明](/zero-knowledge-proofs/#why-zero-knowledge-proofs-are-important)来证明用于计算移动结果的状态是正确的。",
+      "阅读本文后，你将了解如何创建这种保存秘密状态的服务器、用于显示状态的客户端，以及用于两者之间通信的链上组件。我们将使用的主要工具包括：",
+      `| 工具                                          | 用途                                                 | 已验证版本 |
+| --------------------------------------------- | ------------------------------------------------------- | ------------------: |
+| [Zokrates](https://zokrates.github.io/)       | 零知识证明及其验证            |               1.1.9 |
+| [TypeScript](https://www.typescriptlang.org/) | 用于服务器和客户端的编程语言 |               5.4.2 |
+| [Node](https://nodejs.org/en)                 | 运行服务器                                      |             20.18.2 |
+| [Foundry](https://getfoundry.sh/)             | 本地区块链和合约部署                |               1.0.0 |
+| [Viem](https://viem.sh/)                      | 与区块链通信                       |              2.9.20 |
+| [MUD](https://mud.dev/)                       | 链上数据管理                                 |              2.0.12 |
+| [React](https://react.dev/)                   | 客户端用户界面                                   |              18.2.0 |
+| [Vite](https://vitejs.dev/)                   | 提供客户端代码服务                                 |               4.2.1 |`,
+    ]
+    expect(liftUnchangedBlocks(enB, enA, zh.join("\n\n")).kept).toEqual(zh)
+  })
+})
+
+test.describe("committed text the merge or sanitizer touched (adding-wallets, PR #20197)", () => {
+  const doc = (must: string, items: string[], removals: string, item: string) =>
+    `### ${must} {#the-must-haves}\n\n${items.join("\n")}\n\n### ${removals} {#product-removals}\n\n${item}\n`
+  const TEAM_EN =
+    "- **Worked on by an active team** - this helps to ensure quality and that a user will get support for their queries."
+  const HONEST_EN =
+    "- **Honest and accurate listing information** - it is expected that any suggested listings from projects come with honest and accurate information. Products that falsify listing information, such as declaring your product is “open source” when it is not, will be removed."
+  const PRICING_EN =
+    "- **Clear pricing** - paid wallets, including subscription-based ones, can be listed. Any fees users pay to use the wallet must be stated clearly in the listing information."
+  // Trailing space as in English and every locale
+  const FOCUS_EN =
+    "- **Ethereum focused** - A wallet must provide a primary Ethereum-focused experience. This means Ethereum (or any L2) is set as the default network, ERC assets are properly supported, and features are aligned with the Ethereum ecosystem. Wallets that prioritize in the UI alternative layer 1s will not be listed. "
+  const UPDATED_EN =
+    "- **Updated information** - Wallet providers are responsible for resubmitting their wallet information every 6 months to ensure validity and relevance of provided information (even if there are no changes to their product). If the product team fails to do so, ethereum.org may remove the project from the page."
+  const MUST_EN = "Criteria for inclusion: the must-haves"
+  const enA = doc(
+    MUST_EN,
+    [TEAM_EN, HONEST_EN, FOCUS_EN],
+    "Product removals",
+    UPDATED_EN
+  )
+  const enB = doc(
+    MUST_EN,
+    [TEAM_EN, HONEST_EN, PRICING_EN, FOCUS_EN],
+    "Product removals",
+    UPDATED_EN
+  )
+  const FOCUS_ES =
+    "- **Enfocada en Ethereum**: una billetera debe proporcionar una experiencia principal enfocada en Ethereum. Esto significa que Ethereum (o cualquier capa 2 (l2)) está configurada como la red predeterminada, los activos ERC son compatibles adecuadamente y las funciones están alineadas con el ecosistema de Ethereum. Las billeteras que prioricen en la interfaz de usuario (UI) capas 1 alternativas no serán listadas. "
+  const es = doc(
+    "Criterios de inclusión: los requisitos indispensables",
+    [
+      "- **Desarrollada por un equipo activo**: esto ayuda a garantizar la calidad y que el usuario obtendrá soporte para sus consultas.",
+      '- **Información de listado honesta y precisa**: se espera que cualquier sugerencia de listado de proyectos venga con información honesta y precisa. Los productos que falsifiquen la información del listado, como declarar que su producto es de "código abierto" cuando no lo es, serán eliminados.',
+      FOCUS_ES,
+    ],
+    "Eliminación de productos",
+    "- **Información actualizada**: los proveedores de billeteras son responsables de volver a enviar la información de su billetera cada 6 meses para garantizar la validez y relevancia de la información proporcionada (incluso si no hay cambios en su producto). Si el equipo del producto no lo hace, ethereum.org puede eliminar el proyecto de la página."
+  )
+
+  test("a kept item ending its section keeps its trailing space", () => {
+    const merged = mergeWithEcho(enA, enB, es)
+    const out = keepCommittedText("markdown", merged, merged, es, enA, enB)
+    expect(out.split("\n")).toContain(FOCUS_ES)
+    expect(out).toContain(PRICING_EN)
+  })
+
+  test("the sanitizer's (L2) on that item is reverted with the space", () => {
+    const merged = mergeWithEcho(enA, enB, es)
+    const sanitized = merged.replace("(l2)", "(L2)")
+    const out = keepCommittedText("markdown", merged, sanitized, es, enA, enB)
+    expect(out.split("\n")).toContain(FOCUS_ES)
+  })
+})
+
+test.describe("end of file (privacy-apps-on-ethereum, PR #20213)", () => {
+  const MATURE_EN =
+    "For anonymous membership, reach for an existing protocol before writing your own circuit. Semaphore packages group membership and nullifier-based double-use prevention into contracts and JavaScript libraries. For private voting and governance, MACI is the specialized path because it adds anti-collusion properties. Mature protocols are often safer than new circuits."
+  const WARNING = `<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Update, December 2026:** The default onchain verifiers for Circom with snarkjs, Noir with Barretenberg, Semaphore and MACI, and the EVM verifiers for RISC Zero and SP1, all check proofs over BN254. The Ethereum Foundation now says BN254 [should be treated as insecure, including against classical attackers](https://blog.ethereum.org/2026/12/06/bn254-security-warning). If you build on any of these, read the advisory before you deploy anything that protects real value.
+</AlertDescription>
+</AlertContent>
+</Alert>`
+  const doc = (tooling: string, body: string, reading: string, list: string) =>
+    `## ${tooling} {#the-tooling-caught-up}\n\n${body}\n\n## ${reading} {#further-reading}\n\n${list}`
+  const LIST_EN =
+    "9. [SP1 Documentation](https://docs.succinct.xyz/docs/sp1/introduction)\n10. [EIP-4337: Account Abstraction via EntryPoint Contract](https://eips.ethereum.org/EIPS/eip-4337)"
+  const enA = `${doc("The tooling caught up", MATURE_EN, "Further reading", LIST_EN)}\n`
+  const enB = `${doc("The tooling caught up", `${MATURE_EN}\n\n${WARNING}`, "Further reading", LIST_EN)}\n`
+  // dev's de file ends without a newline
+  const de = doc(
+    "Die Werkzeuge haben aufgeholt",
+    "Greifen Sie für anonyme Mitgliedschaften auf ein bestehendes Protokoll zurück, bevor Sie Ihren eigenen Schaltkreis schreiben. Semaphore verpackt Gruppenmitgliedschaft und Nullifier-basierte Verhinderung von Doppelnutzung in Verträge und JavaScript-Bibliotheken. Für private Abstimmungen und Governance ist MACI der spezialisierte Weg, da es Anti-Kollusions-Eigenschaften hinzufügt. Ausgereifte Protokolle sind oft sicherer als neue Schaltkreise.",
+    "Weiterführende Literatur",
+    "9. [SP1-Dokumentation](https://docs.succinct.xyz/docs/sp1/introduction)\n10. [EIP-4337: Kontoabstraktion über den EntryPoint-Vertrag](https://eips.ethereum.org/EIPS/eip-4337)"
+  )
+
+  test("keeps the locale's missing final newline when English's ending did not change", () => {
+    const merged = mergeWithEcho(enA, enB, de)
+    const out = keepCommittedText("markdown", merged, merged, de, enA, enB)
+    expect(out).toContain(WARNING)
+    expect(out.endsWith("/eip-4337)")).toBe(true)
+  })
+
+  test("follows English when English changed its ending", () => {
+    const enNone = enA.replace(/\n$/, "")
+    const merged = mergeWithEcho(enNone, enB, de).replace(/\n*$/, "")
+    expect(keepCommittedText("markdown", merged, merged, de, enNone, enB)).toBe(
+      `${merged}\n`
+    )
   })
 })
