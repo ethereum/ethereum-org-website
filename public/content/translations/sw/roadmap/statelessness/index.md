@@ -65,7 +65,7 @@ Ubilahali dhaifu unahusisha mabadiliko ya jinsi nodi za Ethereum zinavyothibitis
 
 **Katika ubilahali dhaifu kupendekeza vitalu kunahitaji ufikiaji wa data kamili ya hali lakini kuthibitisha vitalu hakuhitaji data ya hali**
 
-Ili hili lifanyike, wateja wa Ethereum lazima kwanza wakubali muundo mpya wa data wa kuhifadhi data ya hali ya Ethereum ambao unaruhusu "mashahidi" wadogo wa data kupitishwa kati ya marika na kutumika kuthibitisha vitalu badala ya kuthibitisha vitalu dhidi ya hifadhidata za ndani. Pendekezo la sasa ni mti wa mfumo wa namba mbili uliounganishwa ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), ambao ulichukua nafasi ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/). [Utengano wa mpendekezaji na mjengaji (PBS)](/roadmap/pbs/) pia unahitajika kwa sababu hii inaruhusu wajengaji wa vitalu kuwa nodi maalum zilizo na vifaa vyenye nguvu zaidi, na hizo ndizo zinazohitaji ufikiaji wa data kamili ya hali.
+Ili hili litokee, viteja vya Ethereum lazima kwanza vikubali muundo mpya wa data wa kuhifadhi data ya hali ya Ethereum unaoruhusu "mashahidi" wadogo wa data kupitishwa kati ya wenza na kutumika kuthibitisha vitalu badala ya kuthibitisha vitalu dhidi ya hifadhidata za ndani. Pendekezo la sasa ni mti wa jozi uliogawanywa ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), ambao ulichukua nafasi ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/). [Utengano wa mpendekezaji na mjengaji](/roadmap/pbs/) pia unahitajika kwa sababu hii inaruhusu wajenga kizuizi kuwa nodi maalum zenye vifaa vyenye nguvu zaidi, na hizo ndizo zinazohitaji ufikiaji wa data kamili ya hali.
 
 <ExpandableCard title="Kwa nini ni sawa kutegemea wapendekezaji wachache wa vitalu?" eventCategory="/roadmap/statelessness" eventName="clicked why is it OK to rely on fewer block proposers?">
 
@@ -88,7 +88,7 @@ Ubilahali thabiti umechunguzwa na watafiti lakini kwa sasa hautarajiwi kuwa sehe
 
 ## Maendeleo ya sasa {#current-progress}
 
-Ukomo wa historia wa kiasi ulisafirishwa mnamo Julai 2025, ukiruhusu wateja wa utekelezaji kuacha historia kutoka kabla ya Unganisho. Ubilahali dhaifu, ukomo wa historia unaoendelea na ukomo wa hali bado ziko katika awamu ya utafiti na zinatarajiwa kusafirishwa miaka kadhaa kuanzia sasa. Hakuna hakikisho kwamba mapendekezo haya yote yatatekelezwa, kwa mfano, ikiwa ukomo wa hali utatekelezwa kwanza kunaweza kusiwe na hitaji la kutekeleza pia ukomo wa historia. Pia kuna vipengee vingine vya ramani ya njia, kama vile mti mpya wa hali (unaopendekezwa kwa sasa kama mti wa mfumo wa namba mbili katika [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) na [Utengano wa mpendekezaji na mjengaji (PBS)](/roadmap/pbs) ambavyo vinahitaji kukamilishwa kwanza.
+Ukomo wa historia kwa kiasi ulisafirishwa mnamo Julai 2025, ukiruhusu viteja vya utekelezaji kutupa historia ya kabla ya Unganisho. Ubilahali dhaifu, ukomo wa historia unaoendelea na ukomo wa hali bado viko katika awamu ya utafiti na vinatarajiwa kusafirishwa miaka kadhaa kuanzia sasa. Hakuna hakikisho kwamba mapendekezo haya yote yatatekelezwa, kwa mfano, ikiwa ukomo wa hali utatekelezwa kwanza kunaweza kusiwe na hitaji la kutekeleza pia ukomo wa historia. Pia kuna vipengee vingine vya ramani ya njia, kama vile mti mpya wa hali (unaopendekezwa kwa sasa kama mti wa jozi uliogawanywa katika [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) na [Utengano wa mpendekezaji na mjengaji](/roadmap/pbs) ambavyo vinahitaji kukamilishwa kwanza.
 
 ## Usomaji zaidi {#further-reading}
 

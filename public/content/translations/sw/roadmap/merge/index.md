@@ -54,7 +54,7 @@ _Hili linastahili kurudiwa_: Kama mtumiaji au mmiliki wa ETH au rasilimali ya di
 
 Licha ya kubadilisha Uthibitisho wa Kazi, historia nzima ya Ethereum tangu mwanzo ilibaki sawa na haikubadilishwa na mpito kwenda kwenye Uthibitisho wa Dau. Fedha zozote zilizokuwa kwenye mkoba wako kabla ya Unganisho bado zinapatikana baada ya Unganisho. **Hakuna hatua inayohitajika kuboresha kwa upande wako.**
 
-[Zaidi kuhusu usalama wa Ethereum](/security/#eth2-token-scam)
+[Zaidi kuhusu usalama wa Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Waendeshaji wa nodi na wasanidi wa programu tumizi zilizogatuliwa (dapp) {#node-operators-dapp-developers}
 
@@ -168,16 +168,16 @@ Hapo awali baada ya Unganisho, waweka dhamana wangeweza tu kufikia ada za kipaum
 
 Tangu uboreshaji wa mtandao wa Shanghai/Capella, waweka dhamana sasa wanaweza kuteua <em>anwani ya utoaji</em> ili kuanza kupokea malipo ya kiotomatiki ya salio lolote la ziada la uwekaji dhamana (ETH zaidi ya 32 kutoka kwenye tuzo za itifaki). Uboreshaji huu pia uliwezesha uwezo wa mthibitishaji kufungua na kudai salio lake lote anapojitoa kwenye mtandao.
 
-[Zaidi kuhusu utoaji wa dhamana](/staking/withdrawals/)
+[Zaidi kuhusu utoaji wa uwekaji dhamana](/staking/withdrawals/)
 
 </ExpandableCard>
 
 <ExpandableCard
 title="Dhana potofu: &quot;Kwa kuwa sasa Unganisho umekamilika, na utoaji umewezeshwa, waweka dhamana wote wanaweza kujitoa kwa wakati mmoja.&quot;"
-contentPreview="Si kweli. Kujitoa kwa mthibitishaji kuna kikomo cha kiwango kwa sababu za kiusalama.">
-Kwa kuwa uboreshaji wa Shanghai/Capella uliwezesha utoaji, wathibitishaji wanahamasishwa kutoa salio lao la uwekaji dhamana lililo juu ya 32 ETH, kwani fedha hizi haziongezi faida na vinginevyo zimefungwa. Kulingana na APR (inayoamuliwa na jumla ya ETH iliyowekwa dhamana), wanaweza kuhamasishwa kujitoa kwenye mthibitishaji wao ili kudai salio lao lote au kuweka dhamana zaidi kwa kutumia tuzo zao ili kupata faida zaidi.
+contentPreview="Si kweli. Kujitoa kwa wathibitishaji kumewekewa kikomo cha kasi kwa sababu za kiusalama.">
+Tangu uboreshaji wa Shanghai/Capella uwezeshe utoaji, wathibitishaji wenye vitambulisho vya uondoaji vya `0x01` wanahamasishwa kutoa salio lao la uwekaji dhamana lililo juu ya 32 ETH, kwa kuwa fedha hizi haziongezi faida na vinginevyo zimefungwa. Tangu [uboreshaji wa Pectra](/roadmap/pectra/maxeb/), wathibitishaji wenye vitambulisho vya `0x02` badala yake wanaweza kuruhusu salio lao kujilimbikiza hadi 2048 ETH. Kulingana na APR (inayoamuliwa na jumla ya ETH iliyowekwa dhamana), wanaweza kuhamasishwa kujitoa kwenye mthibitishaji wao (au wathibitishaji wao) ili kudai salio lao lote au kuweka dhamana zaidi kwa kutumia tuzo zao ili kupata faida zaidi.
 
-Tahadhari muhimu hapa, kujitoa kamili kwa mthibitishaji kuna kikomo cha kiwango na itifaki, na ni wathibitishaji wachache tu wanaoweza kujitoa kwa kila kipindi (kila baada ya dakika 6.4). Kikomo hiki hubadilika kulingana na idadi ya wathibitishaji wanaofanya kazi, lakini inakadiriwa kuwa takriban 0.33% ya jumla ya ETH iliyowekwa dhamana inaweza kutolewa kwenye mtandao kwa siku moja.
+Tahadhari muhimu hapa, kujitoa kamili kwa mthibitishaji kumewekewa kikomo cha kasi na itifaki. Tangu uboreshaji wa Pectra, kikomo ("kasi ya kujitoa") kimewekwa katika ETH iliyowekwa dhamana kwa kila kipindi (kila dakika 6.4) badala ya idadi ya wathibitishaji, kwa hivyo ni sehemu ndogo tu ya jumla ya dhamana inayoweza kuondoka katika kipindi chochote. [Zaidi kuhusu jinsi kasi ya kujitoa inavyofanya kazi](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Hii inazuia utoaji mkubwa wa fedha zilizowekwa dhamana. Zaidi ya hayo, inazuia mshambuliaji anayeweza kufikia sehemu kubwa ya jumla ya ETH iliyowekwa dhamana kufanya kosa linaloweza kusababisha ukataji na kujitoa/kutoa masalio yote ya mthibitishaji anayekosa katika kipindi hicho hicho kabla ya itifaki kutekeleza adhabu ya ukataji.
 
@@ -221,7 +221,7 @@ Kwa wale wanaotaka kujua, jifunze zaidi kuhusu [Nini Kinatokea Baada ya Unganish
 
 Hapo awali, mpango ulikuwa kufanyia kazi shadi kabla ya Unganisho ili kushughulikia uwezo wa kuongezeka. Hata hivyo, kutokana na kuongezeka kwa [suluhu za kuongeza uwezo za tabaka la 2 (L2)](/layer-2/), kipaumbele kilibadilika na kuwa kubadilisha Uthibitisho wa Kazi kwenda kwenye Uthibitisho wa Dau kwanza.
 
-Mipango ya shadi inabadilika kwa kasi, lakini kutokana na kuongezeka na mafanikio ya teknolojia za tabaka la 2 (L2) ili kuongeza uwezo wa utekelezaji wa miamala, mipango ya shadi imebadilika na kutafuta njia bora zaidi ya kusambaza mzigo wa kuhifadhi data za mwito zilizobanwa kutoka kwenye mikataba ya rollup, kuruhusu ukuaji mkubwa katika uwezo wa mtandao. Hili lisingewezekana bila kwanza kuhamia kwenye Uthibitisho wa Dau.
+Kutokana na kuongezeka na mafanikio ya teknolojia za tabaka la 2 katika kuongeza uwezo wa utekelezaji wa miamala, mipango ya shadi imebadilika na kuelekea katika kutafuta njia bora zaidi ya kusambaza mzigo wa kuhifadhi data za rollup, kwanza kwa mablobu ([Proto-Danksharding](/roadmap/danksharding/)) na kisha kwa usampulishaji wa upatikanaji wa data ([PeerDAS](/roadmap/fusaka/peerdas/)), ikiruhusu ukuaji mkubwa katika uwezo wa mtandao. Hili lisingewezekana bila kwanza kuhamia kwenye Uthibitisho wa Dau.
 
 <ButtonLink href="/roadmap/danksharding/">
   Shadi

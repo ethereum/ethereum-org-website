@@ -1,27 +1,13 @@
 ---
 title: Kuongeza Uwezo wa Ethereum
-description: Mikusanyiko huweka miamala pamoja nje ya mtandao, na kupunguza gharama kwa mtumiaji. Hata hivyo, jinsi mikusanyiko inavyotumia data kwa sasa ni ghali sana, na kuzuia jinsi miamala inavyoweza kuwa nafuu. Proto-Danksharding inasuluhisha hili.
+description: Rollups hukusanya miamala pamoja nje ya mtandao, na kupunguza gharama kwa mtumiaji. Mablobu, yaliyoongezwa na Proto-Danksharding na kupanuliwa na PeerDAS, hufanya data ambayo rollups huweka kwenye Ethereum kuwa nafuu zaidi.
 lang: sw
 image: /images/roadmap/roadmap-transactions.png
 alt: "Ramani ya njia ya Ethereum"
 template: roadmap
 ---
 
-Uwezo wa Ethereum unaongezwa kwa kutumia [matabaka ya 2](/layer-2/learn/#how-does-layer-2-work) (pia inajulikana kama mikusanyiko), ambayo huweka miamala pamoja na kutuma matokeo kwenye Ethereum. Ingawa mikusanyiko ni nafuu hadi mara nane zaidi ya Mtandao Mkuu wa Ethereum, inawezekana kuboresha mikusanyiko zaidi ili kupunguza gharama kwa watumiaji wa mwisho. Mikusanyiko pia inategemea baadhi ya vijenzi vilivyowekwa kati ambavyo wasanidi wanaweza kuviondoa kadiri mikusanyiko inavyokomaa.
-
-<Alert variant="update">
-<AlertContent>
-<AlertTitle className="mb-4">
-  Gharama za miamala
-</AlertTitle>
-  <ul style={{ marginBottom: 0 }}>
-    <li>Mikusanyiko ya leo ni nafuu <strong>\~5-20x</strong> kuliko tabaka la 1 la Ethereum</li>
-    <li>Mikusanyiko ya ZK hivi karibuni itapunguza ada kwa <strong>\~40-100x</strong></li>
-    <li>Mabadiliko yajayo kwenye Ethereum yatatoa ongezeko lingine la uwezo la <strong>\~100-1000x</strong></li>
- <li style={{ marginBottom: 0 }}>Watumiaji wanapaswa kunufaika na miamala <strong>inayogharimu chini ya $0.001</strong></li>
-  </ul>
-</AlertContent>
-</Alert>
+Uwezo wa Ethereum huongezwa kwa kutumia [matabaka ya 2](/layer-2/learn/#how-does-layer-2-work) (pia hujulikana kama rollups), ambayo hukusanya miamala pamoja na kutuma matokeo kwenye Ethereum. Rollups tayari hufanya miamala kuwa nafuu zaidi kuliko kwenye Mtandao Mkuu wa Ethereum, na inawezekana kuziboresha zaidi ili kupunguza gharama kwa watumiaji wa mwisho. Rollups pia hutegemea baadhi ya vijenzi vilivyowekwa kati ambavyo wasanidi wanaweza kuviondoa kadiri rollups zinavyokomaa.
 
 ## Kufanya data iwe nafuu {#making-data-cheaper}
 
@@ -37,7 +23,7 @@ Kwa Proto-Danksharding, inawezekana kuongeza mablobu mengi kwenye vitalu vya Eth
 
 Hatua ya pili ya kupanua data ya blobu ni ngumu kwa sababu inahitaji mbinu mpya za kuangalia kama data ya rollup inapatikana kwenye mtandao na inategemea [wathibitishaji](/glossary/#validator) kutenganisha majukumu yao ya ujenzi wa [kitalu](/glossary/#block) na pendekezo la kitalu. Pia inahitaji njia ya kuthibitisha kwa njia ya kificho kwamba wathibitishaji wamethibitisha vijisehemu vidogo vya data ya blobu.
 
-Hatua hii ya pili inajulikana kama ["danksharding"](/roadmap/danksharding/). Kazi ya utekelezaji inaendelea, huku maendeleo yakifanywa kwenye mahitaji ya awali kama vile [utengano wa ujenzi wa kitalu na pendekezo la kitalu](/roadmap/pbs) na miundo mipya ya mtandao inayowezesha mtandao kuthibitisha kwa ufanisi kwamba data inapatikana kwa kuchukua sampuli za kilobaiti chache kwa wakati mmoja bila mpangilio maalum, inayojulikana kama [uchukuaji sampuli wa upatikanaji wa data (DAS)](/developers/docs/data-availability).
+Hatua hii ya pili inajulikana kama ["danksharding"](/roadmap/danksharding/). Aina ya kwanza ya [usampulishaji wa upatikanaji wa data (DAS)](/developers/docs/data-availability), ambayo inaruhusu mtandao kuthibitisha kuwa data inapatikana kwa kusampulisha kwa nasibu kilobaiti chache kwa wakati mmoja, ilianza kutumika kama [PeerDAS](/roadmap/fusaka/peerdas/) mnamo Desemba 2025. [Utengano wa mpendekezaji na mjengaji uliowekwa rasmi](/roadmap/pbs/) umepangwa kwa ajili ya Glamsterdam. Inaleta kwenye itifaki utengano ambao tayari upo nje yake kupitia MEV-Boost.
 
 <ButtonLink variant="outline-color" href="/roadmap/danksharding/">Zaidi kuhusu danksharding</ButtonLink>
 
@@ -57,7 +43,7 @@ Mikusanyiko sio njia pekee ya kuongeza uwezo. Leo kila [mthibitishaji](/glossary
 
 Proto-Danksharding ilitekelezwa kwa mafanikio kama sehemu ya sasisho la mtandao la Cancun-Deneb ("Dencun") mnamo Machi 2024. Tangu utekelezaji wake, mikusanyiko imeanza kutumia hifadhi ya blobu, na kusababisha kupungua kwa gharama za miamala kwa watumiaji na mamilioni ya miamala kuchakatwa katika mablobu.
 
-Kazi ya danksharding kamili inaendelea, huku maendeleo yakifanywa kwenye mahitaji yake ya awali kama vile utengano wa mpendekezaji na mjengaji (PBS) na uchukuaji sampuli wa upatikanaji wa data (DAS). Kugawa madaraka ya miundombinu ya rollup ni mchakato wa taratibu - kuna mikusanyiko mingi tofauti inayojenga mifumo tofauti kidogo na itagawa madaraka kikamilifu kwa viwango tofauti.
+PeerDAS, aina ya kwanza ya DAS (usampulishaji wa upatikanaji wa data), ilianza kutumika pamoja na sasisho la Fusaka mnamo Desemba 3, 2025. Michepuo miwili ya kigezo-cha-blobu-pekee (BPO) kisha iliongeza uwezo wa mablobu: BPO1 mnamo Desemba 9, 2025 (lengo 10, upeo 15) na BPO2 mnamo Januari 7, 2026 (lengo 14, upeo 21). Kazi ya danksharding kamili inaendelea, na PBS (utengano wa mpendekezaji na mjengaji) iliyowekwa rasmi imepangwa kwa ajili ya [sasisho la Glamsterdam](/roadmap/glamsterdam/#epbs). Kugawa madaraka ya miundombinu ya rollup ni mchakato wa taratibu - kuna rollups nyingi tofauti ambazo zinajenga mifumo tofauti kidogo na zitagawa madaraka kikamilifu kwa viwango tofauti.
 
 [Zaidi kuhusu sasisho la mtandao la Dencun na athari zake](/roadmap/dencun/)
 

@@ -97,7 +97,7 @@ Usalama wa Ethereum unatokana na [Uthibitisho wa Dau (PoS)](/glossary/#pos). Mfu
 
 Masuala ya usalama yanayohusiana na NFT mara nyingi yanahusiana na ulaghai wa kuhadaa ili kupata maelezo ya kibinafsi, udhaifu wa mkataba mahiri au makosa ya mtumiaji (kama vile kufichua funguo za faragha bila kukusudia), na kufanya usalama mzuri wa mkoba kuwa muhimu kwa wamiliki wa NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Zaidi kuhusu usalama
 </ButtonLink>
 
