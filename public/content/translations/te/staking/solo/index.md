@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="సురక్షితమైన కీ నిర్వహణ" eventCategory="SoloStaking" eventName="clicked secure key management">
 ప్రైవేట్ కీలు మీ ఎథీరియం చిరునామాను ఎలా సురక్షితం చేస్తాయో అదే విధంగా, మీరు మీ ధృవీకర్త కోసం ప్రత్యేకంగా కీలను రూపొందించాలి. ఏదైనా సీడ్ పదబంధాలు లేదా ప్రైవేట్ కీలను ఎలా సురక్షితంగా మరియు భద్రంగా ఉంచాలో మీరు తప్పక అర్థం చేసుకోవాలి.{' '}
 
-[ఎథీరియం భద్రత మరియు స్కామ్ నివారణ](/security/)
+[ఎథీరియం భద్రత మరియు స్కామ్ నివారణ](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="నిర్వహణ" eventCategory="SoloStaking" eventName="clicked maintenance">
