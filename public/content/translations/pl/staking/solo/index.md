@@ -60,7 +60,7 @@ Odkąd aktualizacja Fusaka wprowadziła PeerDAS, węzeł stakingowy musi przecho
 <ExpandableCard title="Bezpieczne zarządzanie kluczami" eventCategory="SoloStaking" eventName="clicked secure key management">
 Podobnie jak klucze prywatne zabezpieczają Twój adres Ethereum, będziesz musiał wygenerować klucze specjalnie dla swojego walidatora. Musisz zrozumieć, jak bezpiecznie przechowywać wszelkie frazy odzyskiwania lub klucze prywatne.{' '}
 
-[Bezpieczeństwo Ethereum i zapobieganie oszustwom](/security/)
+[Bezpieczeństwo Ethereum i zapobieganie oszustwom](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Konserwacja" eventCategory="SoloStaking" eventName="clicked maintenance">
