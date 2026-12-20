@@ -72,13 +72,13 @@ summaryPoints:
 వెర్కిల్ (చారిత్రక):
 
 - [స్థితిరాహిత్యం కోసం వెర్కిల్ ట్రీస్](https://verkle.info/)
-- [PEEPanEIPలో వెర్కిల్ ట్రీస్‌ను డాంక్రడ్ ఫీస్ట్ వివరించారు](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
+- [PEEPanEIPలో వెర్కిల్ ట్రీస్‌ను వివరించిన డాంక్రడ్ ఫీస్ట్](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
 - [మిగిలిన మన కోసం వెర్కిల్ ట్రీస్](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
 - [వెర్కిల్ ప్రూఫ్ యొక్క అనాటమీ](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
-- [ETHGlobal వద్ద వెర్కిల్ ట్రీస్‌ను గిలౌమ్ బ్యాలెట్ వివరించారు](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- [Devcon 6 వద్ద గిలౌమ్ బ్యాలెట్ ద్వారా "వెర్కిల్ ట్రీస్ ఎథీరియంను ఎలా సన్నగా మరియు అర్థవంతంగా చేస్తాయి"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- [ETHGlobal వద్ద వెర్కిల్ ట్రీస్‌ను వివరించిన గుయిలౌమ్ బ్యాలెట్](https://www.youtube.com/watch?v=f7bEtX3Z57o)
+- [డెవ్‌కాన్ 6 వద్ద గుయిలౌమ్ బ్యాలెట్ ద్వారా "వెర్కిల్ ట్రీస్ ఎథీరియంను ఎలా లీన్ మరియు మీన్‌గా చేస్తాయి"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [ETHDenver 2020 నుండి స్థితిరహిత క్లయింట్‌లపై పైపర్ మెరియం](https://www.youtube.com/watch?v=0yiZJNciIJ4)
-- [జీరో నాలెడ్జ్ పాడ్‌కాస్ట్‌లో వెర్కిల్ ట్రీస్ మరియు స్థితిరాహిత్యాన్ని డాంక్రడ్ ఫీస్ట్ వివరించారు](https://zeroknowledge.fm/podcast/202/)
+- [శూన్య-జ్ఞాన పాడ్‌క్యాస్ట్‌లో వెర్కిల్ ట్రీస్ మరియు స్థితిరాహిత్యాన్ని వివరించిన డాంక్రడ్ ఫీస్ట్](https://zeroknowledge.fm/podcast/202/)
 - [వెర్కిల్ ట్రీస్‌పై విటాలిక్ బుటెరిన్](https://vitalik.eth.limo/general/2021/06/18/verkle.html)
 - [వెర్కిల్ ట్రీస్‌పై డాంక్రడ్ ఫీస్ట్](https://dankradfeist.de/ethereum/2021/06/18/verkle-trie-for-eth1.html)
 - [వెర్కిల్ ట్రీ EIP డాక్యుమెంటేషన్](https://notes.ethereum.org/@vbuterin/verkle_tree_eip#Illustration)

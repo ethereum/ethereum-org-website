@@ -5,7 +5,7 @@ lang: zh
 authors: ["Nixo", "马里奥·哈维尔"]
 ---
 
-[以太坊](/)协议正在经历自[通过 EIP-4844 引入斑点（blob）交易](/roadmap/danksharding/)以来最重大的扩容升级。作为[弗萨卡升级](/roadmap/fusaka/)的一部分，PeerDAS 引入了一种处理斑点数据的新方法，为二层网络（L2）提供了大约一个数量级的**[数据可用性（DA）](/developers/docs/data-availability/)**容量提升。
+[以太坊](/)协议正在经历自[通过 EIP-4844 引入斑点（blob）交易](/roadmap/danksharding/)以来最重大的扩容升级。作为[弗萨卡升级](/roadmap/fusaka/)的一部分，PeerDAS 引入了一种处理斑点数据的新方法，为二层网络（l2）提供了大约一个数量级的**[数据可用性（DA）](/developers/docs/data-availability/)**容量提升。
 
 [了解更多关于斑点扩容路线图的信息](https://blog.ethereum.org/2025/08/22/protocol-update-002)
 

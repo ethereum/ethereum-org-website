@@ -14,7 +14,7 @@ summaryPoints:
 
 ## ステートレス性 {#statelessness}
 
-ヴァークル・ツリーは、ステートレスなイーサリアム・クライアントへの道筋の一歩として設計されました。ステートレス・クライアントとは、受信したブロックを検証するために状態データベース全体を保存する必要がないクライアントのことです。ステートレス・クライアントは、ブロックを検証するためにイーサリアムの状態のローカル・コピーを使用する代わりに、ブロックとともに到着する状態データの「ウィットネス」を使用します。ウィットネスとは、特定のトランザクションのセットを実行するために必要な状態データの個々の断片の集合であり、そのウィットネスが実際に完全なデータの一部であるという暗号技術による証明です。ウィットネスは、状態データベースの_代わり_に使用されます。これが機能するためには、バリデーターが12秒のスロット内で処理するのに間に合うようにネットワーク全体に安全にブロードキャストできるように、ウィットネスが非常に小さくなければなりません。現在の状態データ構造は、ウィットネスが大きすぎるため適していません。ヴァークル・ツリーは、小さなウィットネスを可能にすることでこの問題を解決し、ステートレス・クライアントへの主要な障壁の1つを取り除くように設計されました。
+ヴァークル・ツリーは、ステートレスなイーサリアムクライアントへの道筋の一歩として設計されました。ステートレスクライアントとは、受信したブロックを検証するために状態データベース全体を保存する必要がないクライアントのことです。ステートレスクライアントは、ブロックを検証するためにイーサリアムの状態のローカルコピーを使用する代わりに、ブロックとともに到着する状態データの「ウィットネス」を使用します。ウィットネスは、特定のトランザクションセットを実行するために必要な状態データの個々の断片のコレクションであり、ウィットネスが本当に完全なデータの一部であるという暗号技術による証明です。ウィットネスは、状態データベースの「代わり」に使用されます。これが機能するためには、バリデータが12秒のスロット内で処理するのに間に合うようにネットワーク全体に安全にブロードキャストできるように、ウィットネスが非常に小さくなければなりません。現在の状態データ構造は、ウィットネスが大きすぎるため適していません。ヴァークル・ツリーは、小さなウィットネスを可能にすることでこの問題を解決し、ステートレス・クライアントへの主要な障壁の1つを取り除くように設計されました。
 
 <ExpandableCard title="なぜステートレスクライアントが必要なのでしょうか？" eventCategory="/roadmap/verkle-trees" eventName="clicked why do we want stateless clients?">
 
@@ -76,8 +76,8 @@ summaryPoints:
 - [一般向けのヴァークル・ツリー](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
 - [ヴァークル証明の解剖学](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [ETHGlobalでのGuillaume Balletによるヴァークル・ツリーの解説](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- [Devcon 6でのGuillaume Balletによる「How Verkle trees make Ethereum lean and mean」](https://www.youtube.com/watch?v=Q7rStTKwuYs)
-- [ETHDenver 2020でのPiper Merriamによるステートレス・クライアントについて](https://www.youtube.com/watch?v=0yiZJNciIJ4)
+- [Devcon 6でのGuillaume Balletによる「ヴァークル・ツリーがイーサリアムを無駄なく強力にする方法」](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- [ETHDenver 2020でのPiper Merriamによるステートレスクライアントについて](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [Zero KnowledgeポッドキャストでのDankrad Fiestによるヴァークル・ツリーとステートレス性の解説](https://zeroknowledge.fm/podcast/202/)
 - [ヴィタリック・ブテリンによるヴァークル・ツリーについて](https://vitalik.eth.limo/general/2021/06/18/verkle.html)
 - [Dankrad Feistによるヴァークル・ツリーについて](https://dankradfeist.de/ethereum/2021/06/18/verkle-trie-for-eth1.html)

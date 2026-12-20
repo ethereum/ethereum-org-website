@@ -72,12 +72,12 @@ summaryPoints:
 வெர்கிள் (வரலாற்று):
 
 - [நிலையற்ற தன்மைக்கான வெர்கிள் மரங்கள்](https://verkle.info/)
-- [PEEPanEIP இல் வெர்கிள் மரங்களை டான்க்ராட் ஃபீஸ்ட் (Dankrad Feist) விளக்குகிறார்](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
-- [நம்மில் மற்றவர்களுக்கான வெர்கிள் மரங்கள்](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
-- [ஒரு வெர்கிள் நிரூபணத்தின் உடற்கூறியல்](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
-- [ETHGlobal இல் வெர்கிள் மரங்களை கில்லூம் பாலே விளக்குகிறார்](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- [Devcon 6 இல் கில்லூம் பாலே வழங்கிய "வெர்கிள் மரங்கள் எத்திரியத்தை எவ்வாறு மெலிதாகவும் வலிமையாகவும் ஆக்குகின்றன"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
-- [ETHDenver 2020 இலிருந்து நிலையற்ற கிளையண்டுகள் பற்றி பைபர் மெரியம் (Piper Merriam)](https://www.youtube.com/watch?v=0yiZJNciIJ4)
+- [PEEPanEIP இல் வெர்கிள் மரங்களை டான்க்ராட் ஃபீஸ்ட் விளக்குகிறார்](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
+- [நமக்கான வெர்கிள் மரங்கள்](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
+- [வெர்கிள் நிரூபணத்தின் உடற்கூறியல்](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
+- [ETHGlobal இல் வெர்கிள் மரங்களை குய்லூம் பாலே விளக்குகிறார்](https://www.youtube.com/watch?v=f7bEtX3Z57o)
+- [Devcon 6 இல் குய்லூம் பாலே வழங்கிய "வெர்கிள் மரங்கள் எத்திரியத்தை எவ்வாறு மெலிதாகவும் வலிமையாகவும் ஆக்குகின்றன"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- [ETHDenver 2020 இலிருந்து நிலையற்ற கிளையண்டுகள் பற்றி பைபர் மெரியம்](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [ஜீரோ நாலெட்ஜ் (Zero Knowledge) பாட்காஸ்டில் வெர்கிள் மரங்கள் மற்றும் நிலையற்ற தன்மையை டான்க்ராட் ஃபீஸ்ட் விளக்குகிறார்](https://zeroknowledge.fm/podcast/202/)
 - [வெர்கிள் மரங்கள் பற்றி விட்டாலிக் புட்டெரின்](https://vitalik.eth.limo/general/2021/06/18/verkle.html)
 - [வெர்கிள் மரங்கள் பற்றி டான்க்ராட் ஃபீஸ்ட்](https://dankradfeist.de/ethereum/2021/06/18/verkle-trie-for-eth1.html)
