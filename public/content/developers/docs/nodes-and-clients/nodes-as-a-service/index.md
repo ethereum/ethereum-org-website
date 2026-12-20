@@ -263,6 +263,16 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Unique API endpoints
     - Direct, technical support
 
+- [**node101**](https://node101.io/en/rpc/ethereum)
+  - [Docs](https://node101.io/en/rpc/docs/network/ethereum)
+  - Features
+    - Shared and dedicated nodes on 101+ networks
+    - Free plan, flat monthly packages and pay-as-you-go usage
+    - Archive nodes, Debug and Trace APIs
+    - 99.9% uptime SLA
+    - ISO 27001 certified
+    - 24/7 support
+
 - [**NodeReal MegaNode**](https://nodereal.io/)
   - [Docs](https://docs.nodereal.io/docs/introduction)
   - Features
