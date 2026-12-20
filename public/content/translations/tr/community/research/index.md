@@ -91,7 +91,7 @@ Yürütme katmanı, işlemleri yürütmek, [Ethereum sanal makinesini (EVM)](/de
 
 ### Durum büyümesi ve durumsuzluk {#state-growth-and-statelessness}
 
-Her tam düğüm Ethereum'un durumunu depolar, bu nedenle bu durumun büyüme hızı, bir düğüm çalıştırmanın maliyeti için bir taban belirler. Kısa vadede araştırmalar, durum oluşturan işlemleri yeniden fiyatlandırmaya ve düğümlerin artık tutmasına gerek kalmayan geçmiş sonlanmasına odaklanmaktadır. Daha uzun vadede plan, Ethereum'un on altılı Merkle-Patricia ağacını çok daha küçük ispatlar üreten ikili bir ağaçla değiştirmek ve bir düğümün tüm durumu tutmadan blokları doğrulayabilmesi için durumsuzluğa doğru ilerlemektir. Bu alandaki önceki çalışmalar Verkle Ağaçları'nı varsayıyordu; mevcut teklif, bu önceki çalışma çizgisi için belirlenen tanık gaz programını taşıyan birleşik bir ikili ağaçtır.
+Her tam düğüm Ethereum'un durumunu depolar, bu nedenle bu durumun büyüme hızı, bir düğüm çalıştırmanın maliyeti için bir taban belirler. Kısa vadede araştırmalar, durum oluşturan işlemleri yeniden fiyatlandırmaya ve düğümlerin artık tutmasına gerek kalmayan geçmişi sonlandırmaya odaklanmaktadır. Daha uzun vadede plan, Ethereum'un on altılı Merkle Patricia Trie yapısını çok daha küçük kanıtlar üreten ikili bir ağaçla değiştirmek ve bir düğümün tüm durumu tutmadan blokları doğrulayabilmesi için durumsuzluğa doğru ilerlemektir. Bu alandaki önceki çalışmalar Verkle ağaçlarını varsayıyordu; mevcut teklif, gaz programını değiştirmeden bırakan bölümlenmiş bir ikili ağaçtır ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)).
 
 #### Arka plan okuması {#background-reading-22}
 
@@ -100,8 +100,8 @@ Her tam düğüm Ethereum'un durumunu depolar, bu nedenle bu durumun büyüme h�
 
 #### Son araştırmalar {#recent-research-22}
 
-- [EIP-7864: Birleşik ikili ağaç kullanan Ethereum durumu](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Durumsuzluk gaz maliyeti değişiklikleri](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Bölümlenmiş İkili Ağaç](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: PBT'ye Çevrimdışı Durum Geçişi](https://eips.ethereum.org/EIPS/eip-8347)
 - [Merkeziyetsiz durum Ethereum için neden önemlidir?](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Kuantum sonrası kriptografi {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Ethereum cüzdanları tarayıcı eklentileri, masaüstü ve mobil uygulamalar ve
 #### Arka plan okuması {#background-reading-7}
 
 - [Cüzdanlara giriş](/wallets/)
-- [Cüzdan güvenliğine giriş](/security/)
+- [Cüzdan güvenliğine giriş](/security/ethereum/)
 - [Hesap soyutlama](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch Güvenlik](https://ethresear.ch/c/security/25)

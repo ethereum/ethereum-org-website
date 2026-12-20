@@ -99,7 +99,7 @@ Bunlar, EVM baytkodunu yürütmek için RISC-V tabanlı sanal makineler kullanı
 
 zkEVM L1 doğrulaması, diğer birkaç Ethereum yol haritası öğesiyle bağlantılıdır:
 
-- **Yeni durum ağacı**: Önceki [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerine önerilen birleşik bir ikili ağaç ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), durumsuz doğrulama için daha küçük tanıklara olanak tanır ve kanıtlanması daha kolay olacak şekilde tasarlanmıştır
+- **Yeni durum ağacı**: Önceki [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerine önerilen bölümlenmiş bir ikili ağaç ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), durumsuz doğrulama için daha küçük tanıklara olanak tanıyacak ve kanıtlanması daha kolay olacak şekilde tasarlanmıştır
 - **[Durumsuzluk](/roadmap/statelessness/)**: zkEVM kilit bir etkendir; yürütmenin ZK ispatları sayesinde, düğümlerin blokları doğrulamak için tam duruma ihtiyacı kalmaz
 - **[PBS](/roadmap/pbs/)**: Blok oluşturucular ispat üretimini potansiyel olarak entegre edebilir veya ayrı bir kanıtlayıcı piyasası ortaya çıkabilir
 - **[Tek slot kesinliği](/roadmap/single-slot-finality/)**: Daha hızlı ispat üretimi, kriptografik garantilerle tek slot kesinliğine olanak tanıyabilir

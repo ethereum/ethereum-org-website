@@ -33,9 +33,9 @@ Bu EIP ile kullanıcılar, işlem paketleme, gazsız işlem yapma ve alternatif 
 
 ### Maksimum etkin bakiyeyi artırma {#7251}
 
-Doğrulayıcının mevcut etkin bakiyesi tam olarak 32 ETH'dir. Bu, mutabakata katılmak için gereken minimum miktar olmakla birlikte aynı zamanda tek bir doğrulayıcının stake edebileceği maksimum miktardır.
+Pectra'dan önce, bir doğrulayıcının maksimum etkin bakiyesi 32 ETH idi. Bu, mutabakata katılmak için gereken minimum miktardı, ancak aynı zamanda tek bir doğrulayıcının stake'ine sayılabilecek maksimum miktardı. Bir doğrulayıcının toplam bakiyesi ödüller aracılığıyla 32 ETH'nin üzerine çıkabilirdi, ancak 32 ETH'nin üzerindeki hiçbir miktar etkin bakiyesine sayılmazdı ve ek ödül kazandırmazdı.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), olası maksimum etkin bakiyeyi 2048 ETH'ye çıkarır, bu da tek bir doğrulayıcının artık 32 ile 2048 ETH arasında stake yapabileceği anlamına gelir. Stake edenler artık 32'nin katları yerine stake etmek için rastgele bir ETH miktarı seçebilir ve minimumun üzerindeki her 1 ETH için ödül alabilirler. Örneğin, bir doğrulayıcının bakiyesi ödülleriyle birlikte 33 ETH'ye çıkarsa, fazladan 1 ETH de etkin bakiyenin bir parçası olarak kabul edilir ve ödül alır.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251), `0x02` (bileşik) çekim kimlik bilgilerine sahip doğrulayıcılar için mümkün olan maksimum etkin bakiyeyi 2048 ETH'ye çıkarır, bu da böyle bir doğrulayıcının artık 32 ile 2048 ETH arasında stake edebileceği anlamına gelir. `0x01` kimlik bilgilerine sahip doğrulayıcılar 32 ETH maksimum sınırını korur. Stake edenler artık 32'nin katları yerine stake etmek için rastgele bir ETH miktarı seçebilir ve minimumun üzerindeki her 1 ETH için ödül alabilirler. Örneğin, bir doğrulayıcının bakiyesi ödülleriyle birlikte 33 ETH'ye çıkarsa, fazladan 1 ETH de etkin bakiyenin bir parçası olarak kabul edilir ve ödül alır.
 
 Ancak doğrulayıcılar için daha iyi bir ödül sisteminin faydası, bu iyileştirmenin yalnızca bir parçasıdır. Birden fazla doğrulayıcı çalıştıran [stake edenler](/staking/), artık bunları tek bir doğrulayıcıda birleştirebilir; bu da daha kolay bir operasyon sağlar ve ağ yükünü azaltır. İşaret zincirindeki her doğrulayıcı her dönemde bir imza sunduğundan, daha fazla doğrulayıcı ve yayılması gereken çok sayıda imza ile bant genişliği gereksinimleri artar. Doğrulayıcıları birleştirmek, aynı ekonomik güvenliği korurken ağın yükünü hafifletecek ve yeni ölçeklendirme seçeneklerinin önünü açacaktır.
 
@@ -55,13 +55,13 @@ Bunu ele almak için [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623), çağr
 
 ### Yürütme katmanı tetiklenebilir çıkışları {#7002}
 
-Şu anda, bir doğrulayıcıdan çıkış yapmak ve [stake edilmiş ETH'yi çekmek](/staking/withdrawals/), aktif bir doğrulayıcı anahtarı gerektiren bir mutabakat katmanı işlemidir; bu, doğrulayıcı tarafından onaylar gibi aktif görevleri yerine getirmek için kullanılan aynı BLS anahtarıdır. Çekim kimlik bilgileri, çıkış yapılan stake'i alan ancak çıkışı tetikleyemeyen ayrı bir soğuk anahtardır. Stake edenlerin çıkış yapmasının tek yolu, aktif doğrulayıcı anahtarı kullanılarak imzalanmış özel bir mesajı İşaret zinciri ağına göndermektir. Bu, çekim kimlik bilgileri ile doğrulayıcı anahtarının farklı varlıklar tarafından tutulduğu veya doğrulayıcı anahtarının kaybolduğu senaryolarda sınırlayıcıdır.
+Pectra'dan önce, bir doğrulayıcıdan çıkış yapmak ve [stake edilen ETH'yi çekmek](/staking/withdrawals/), doğrulayıcı tarafından onaylar gibi aktif görevleri yerine getirmek için kullanılan aynı BLS anahtarı olan aktif bir doğrulayıcı anahtarı gerektiren bir mutabakat katmanı işlemiydi. Çekim kimlik bilgileri, çıkış yapılan stake'i alan ancak çıkışı tetikleyemeyen ayrı bir soğuk anahtardır. Stake edenlerin çıkış yapmasının tek yolu, aktif doğrulayıcı anahtarı kullanılarak imzalanmış özel bir mesajı İşaret zinciri ağına göndermekti. Bu, çekim kimlik bilgileri ile doğrulayıcı anahtarının farklı varlıklar tarafından tutulduğu veya doğrulayıcı anahtarının kaybolduğu senaryolarda kısıtlayıcıydı.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002), yürütme katmanı çekim kimlik bilgilerini kullanarak çıkışı tetiklemek için kullanılabilecek yeni bir sözleşme sunar. Stake edenler, doğrulayıcı imzalama anahtarlarına veya İşaret zincirine erişime hiç ihtiyaç duymadan bu özel sözleşmedeki bir işlevi çağırarak doğrulayıcılarından çıkış yapabilecekler. Önemli bir şekilde, doğrulayıcı çekim işlemlerini zincir içi olarak etkinleştirmek, düğüm operatörleri üzerinde azaltılmış güven varsayımlarına sahip staking protokollerine olanak tanır.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002), yürütme katmanı çekim kimlik bilgilerini kullanarak çıkışı tetiklemek için kullanılabilecek yeni bir sözleşme sunar. Stake edenler, doğrulayıcı imzalama anahtarlarına veya İşaret zincirine erişime hiç ihtiyaç duymadan bu özel sözleşmedeki bir işlevi çağırarak doğrulayıcılarından çıkış yapabilirler. Önemli bir şekilde, doğrulayıcı çekim işlemlerini zincir içi olarak etkinleştirmek, düğüm operatörleri üzerinde azaltılmış güven varsayımlarına sahip staking protokollerine olanak tanır.
 
 ### Zincir içi doğrulayıcı yatırma işlemleri {#6110}
 
-Doğrulayıcı yatırma işlemleri şu anda, İşaret zincirinde yürütme katmanından veri getiren bir işlev olan [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) tarafından işlenmektedir. Bu, İşaret zincirinin ayrı bir ağ olduğu ve İş Kanıtı (PoW) yeniden düzenlemeleriyle ilgilenmek zorunda kaldığı Birleşme öncesi zamanlardan kalma bir tür teknik borçtur. 
+Pectra'dan önce, doğrulayıcı yatırma işlemleri, İşaret zincirinde yürütme katmanından veri getiren bir işlev olan [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) tarafından işleniyordu. Bu, İşaret zincirinin ayrı bir ağ olduğu ve İş Kanıtı yeniden düzenlemeleriyle ilgilenmek zorunda kaldığı Birleşme öncesi zamanlardan kalma bir tür teknik borçtu. 
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110), yatırma işlemlerini yürütme katmanından mutabakat katmanına iletmenin yeni bir yoludur ve daha az uygulama karmaşıklığı ile anında işlemeye olanak tanır. Birleştirilmiş Ethereum'a özgü yatırma işlemlerini ele almanın daha güvenli bir yoludur. Ayrıca, geçmiş sonlanması için gerekli olan düğümü başlatmak için geçmiş yatırma işlemlerini gerektirmediğinden protokolü geleceğe hazırlamaya yardımcı olur.
 
@@ -106,7 +106,7 @@ Evet, Pectra güncellemesi hem [yürütme istemcilerinde hem de fikir birliği i
 - **ETH'niz İçin Herhangi Bir İşlem Gerekmez**: Ethereum Pectra güncellemesinin ardından ETH'nizi dönüştürmenize veya yükseltmenize gerek yoktur. Hesap bakiyeleriniz aynı kalacak ve şu anda elinizde bulunan ETH, sert çatallanmadan sonra mevcut haliyle erişilebilir olmaya devam edecektir.
 - **Dolandırıcılıklara Karşı Dikkatli Olun!** <Emoji text="⚠️" /> **size ETH'nizi "yükseltmenizi" söyleyen herkes sizi dolandırmaya çalışıyordur.** Bu güncellemeyle ilgili yapmanız gereken hiçbir şey yoktur. Varlıklarınız tamamen etkilenmeden kalacaktır. Unutmayın, bilgili kalmak dolandırıcılıklara karşı en iyi savunmadır.
 
-[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazla bilgi](/security/)
+[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazla bilgi](/security/scams/)
 
 ## Görsel öğrenmeyi mi tercih ediyorsunuz? {#visual-learner}
 
