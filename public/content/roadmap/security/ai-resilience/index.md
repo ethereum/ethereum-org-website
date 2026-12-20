@@ -41,7 +41,7 @@ That doesn't mean AI will break Ethereum's cryptography. As the Ethereum Foundat
 
 But it adds uncertainty about how long today's assumptions will hold. Unlike a quantum attack, a better algorithm wouldn't need new kinds of hardware: it could run on today's non-quantum computers as soon as someone found it.
 
-Cryptographic assumptions can also weaken suddenly. In December 2026, Ethereum Foundation researchers warned that BN254, an elliptic curve used by some privacy apps and zero-knowledge proof systems, "should now be treated as insecure, including against classical, non-quantum attackers."&#x2060;<sup>[[2]](#further-reading)</sup> The warning didn't say how the weakness was found. It came days after US security agencies said AI companies had disclosed discoveries affecting some cryptography in use, while assessing no immediate, widespread threat.&#x2060;<sup>[[3]](#further-reading)</sup> Ethereum itself is not at risk, and ETH and tokens in ordinary wallets need no action.
+Cryptographic assumptions can also weaken suddenly. In December 2026, Ethereum Foundation researchers warned that BN254, an elliptic curve used by some privacy apps and zero-knowledge proof systems, "should now be treated as insecure, including against classical, non-quantum attackers."&#x2060;<sup>[[2]](#further-reading)</sup> The warning didn't say how the weakness was found. It came days after US security agencies said AI companies had disclosed discoveries affecting some cryptography in use, while assessing no immediate, widespread threat.&#x2060;<sup>[[3]](#further-reading)</sup> The warning does not affect Ethereum's base layer, and ETH and tokens in ordinary wallets need no action. People who use apps that rely on BN254 should follow those apps' guidance.
 
 ## How Ethereum is responding {#how-ethereum-is-responding}
 
@@ -49,13 +49,13 @@ Ethereum's answer to AI is not a single feature. It's a commitment to **hardenin
 
 ### Conservative cryptography {#conservative-cryptography}
 
-The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative and well-studied math available. Ethereum already depends on the security of hash functions, so this adds no new assumption. Ethereum Foundation researchers recommend Keccak-256, the hash function Ethereum has used since launch, for all of this work, because it has withstood years of attempts to break it and still has a wide safety margin.&#x2060;<sup>[[4]](#further-reading)</sup>
+The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative and well-studied math available. Ethereum already depends on the security of hash functions. The new signature schemes still need careful review of how they use those functions and of how they are implemented. Ethereum Foundation researchers recommend Keccak-256, the hash function Ethereum has used since launch, for all of this work, because it has withstood years of attempts to break it and still has a wide safety margin.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 The same move protects against quantum computers, which is why the two threats share one plan. Validator signatures, user accounts and the data that [rollups](/glossary/#rollups) publish would all switch over, though which signature scheme accounts will use is still being decided. [How Ethereum is preparing for quantum computers](/roadmap/security/quantum-resistance/#the-plan) explains each part in more detail.
 
 ### Formal verification {#formal-verification}
 
-Testing can show that code works in the cases someone thought to test. **Formal verification** goes further: it uses mathematical proof to show that code behaves exactly as its specification says, which rules out whole classes of bugs at once. That matters more when attackers can search for bugs at machine speed.
+Testing can show that code works in the cases someone thought to test. **Formal verification** goes further: it uses mathematical proof to show that code behaves exactly as its specification says, which can rule out whole classes of bugs that the specification and proof cover. That matters more when attackers can search for bugs at machine speed.
 
 Ethereum's researchers want core components to be formally verified. EthLib is one example: a library of Ethereum's building blocks, from hash functions and signatures to consensus rules, with machine-checked proofs.&#x2060;<sup>[[5]](#further-reading)</sup> The Ethereum Foundation also supports formal verification of zkEVMs, the systems that prove Ethereum transactions were executed correctly, along with the proof systems they rely on.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ A simpler protocol also gives attackers less to work with. [Simplifying Ethereum
 
 ### Many independent teams {#independent-teams}
 
-Ethereum runs on [several independently built clients](/developers/docs/nodes-and-clients/client-diversity/), so a bug in one doesn't take down the whole network. The [bug bounty program](/bug-bounty/) rewards anyone who finds a problem and reports it responsibly, and AI tools can help every one of these teams find and fix problems faster.
+Ethereum runs on [several independently built clients](/developers/docs/nodes-and-clients/client-diversity/), which helps limit the damage a bug in any one of them can do. The [bug bounty program](/bug-bounty/) rewards anyone who finds a problem and reports it responsibly, and AI tools can help every one of these teams find and fix problems faster.
 
 ## What this means for you {#what-this-means-for-you}
 
