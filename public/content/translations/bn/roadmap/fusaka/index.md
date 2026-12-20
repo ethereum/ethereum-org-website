@@ -38,8 +38,8 @@ authors: ["নিক্সো", "মারিও হ্যাভেল"]
 **রিসোর্স**:
 
 - [EIP-7594 টেকনিক্যাল স্পেসিফিকেশন](https://eips.ethereum.org/EIPS/eip-7594)
-- [PeerDAS-এ DappLion: স্কেলিং ইথেরিয়াম টুডে | ETHSofia 2024](https://youtu.be/bONWd1x2TjQ?t=328)
-- [একাডেমিক: ইথেরিয়ামের PeerDAS-এর একটি ডকুমেন্টেশন (PDF)](https://eprint.iacr.org/2024/1362.pdf)
+- [PeerDAS-এ DappLion: Scaling Ethereum Today | ETHSofia 2024](https://youtu.be/bONWd1x2TjQ?t=328)
+- [একাডেমিক: A Documentation of Ethereum’s PeerDAS (PDF)](https://eprint.iacr.org/2024/1362.pdf)
 
 #### ব্লব-প্যারামিটার-অনলি ফর্ক {#blob-parameter-only-forks}
 

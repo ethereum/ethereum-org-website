@@ -1,6 +1,6 @@
 ---
 title: Menskalakan Ethereum
-description: Rollup mengumpulkan transaksi bersama-sama secara offchain, mengurangi biaya bagi pengguna. Blob, yang ditambahkan dengan Proto-Danksharding dan diperluas dengan PeerDAS, membuat data yang dikirimkan rollup ke Ethereum menjadi jauh lebih murah.
+description: Rollup menggabungkan transaksi secara offchain, mengurangi biaya bagi pengguna. Blob, yang ditambahkan dengan Proto-Danksharding dan diperluas dengan PeerDAS, membuat data yang dikirimkan rollup ke Ethereum menjadi jauh lebih murah.
 lang: id
 image: /images/roadmap/roadmap-transactions.png
 alt: "Peta jalan Ethereum"
@@ -43,7 +43,7 @@ Rollup bukanlah satu-satunya jalan untuk menskalakan. Saat ini setiap [validator
 
 Proto-Danksharding berhasil diimplementasikan sebagai bagian dari pembaruan jaringan Cancun-Deneb ("Dencun") pada bulan Maret 2024. Sejak implementasinya, rollup telah mulai memanfaatkan penyimpanan blob, yang menghasilkan pengurangan biaya transaksi bagi pengguna dan jutaan transaksi yang diproses dalam blob.
 
-PeerDAS, bentuk pertama dari DAS (pencuplikan ketersediaan data), diluncurkan bersama pembaruan Fusaka pada 3 Desember 2025. Dua percabangan blob-parameter-only (BPO) kemudian meningkatkan kapasitas blob: BPO1 pada 9 Desember 2025 (target 10, maks 15) dan BPO2 pada 7 Januari 2026 (target 14, maks 21). Pengerjaan danksharding penuh terus berlanjut, dan PBS (pemisahan pengusul-pembangun) yang tertanam dijadwalkan untuk [pembaruan Glamsterdam](/roadmap/glamsterdam/#epbs). Mendesentralisasikan infrastruktur rollup adalah proses yang bertahap - ada banyak rollup berbeda yang membangun sistem yang sedikit berbeda dan akan sepenuhnya terdesentralisasi pada tingkat kecepatan yang berbeda.
+PeerDAS, bentuk pertama dari DAS (pencuplikan ketersediaan data), diluncurkan bersama pembaruan Fusaka pada 3 Desember 2025. Dua percabangan blob-parameter-only (BPO) kemudian meningkatkan kapasitas blob: BPO1 pada 9 Desember 2025 (target 10, maks 15) dan BPO2 pada 7 Januari 2026 (target 14, maks 21). Pengerjaan danksharding penuh terus berlanjut, dan PBS (pemisahan pengusul-pembangun) yang tertanam dijadwalkan untuk [pembaruan Glamsterdam](/roadmap/glamsterdam/#epbs). Mendesentralisasikan infrastruktur rollup adalah proses bertahap - ada banyak rollup berbeda yang membangun sistem yang sedikit berbeda dan akan sepenuhnya terdesentralisasi pada tingkat yang berbeda.
 
 [Lebih lanjut tentang pembaruan jaringan Dencun dan dampaknya](/roadmap/dencun/)
 

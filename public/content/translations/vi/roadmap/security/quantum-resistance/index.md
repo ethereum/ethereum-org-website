@@ -34,7 +34,7 @@ Ethereum có kế hoạch thay thế các phần có nguy cơ bằng các phươ
 
 ### Bảo vệ các tài khoản {#protecting-accounts}
 
-Một bản nâng cấp theo kế hoạch sẽ cho phép các ví thêm các loại chữ ký mới, bao gồm cả những chữ ký kháng lượng tử. Mục đích là để bạn giữ nguyên tài khoản hiện tại của mình và chuyển đổi cách nó được bảo mật, thay vì chuyển mọi token sang một địa chỉ mới. Việc thêm một loại chữ ký mới tự nó là chưa đủ: khóa ban đầu của tài khoản cũng phải được loại bỏ để nó không thể vượt qua khóa mới. Các thay đổi [được lên lịch cho bản nâng cấp Hegotá](/roadmap/hegota/#other-scheduled-changes) được thiết kế để biến điều đó thành hiện thực. Một số ứng dụng, chẳng hạn như các giao thức DeFi và cầu nối, cũng có thể cần các bản cập nhật bảo mật của riêng chúng.
+Một bản nâng cấp theo kế hoạch sẽ cho phép các ví thêm các loại chữ ký mới, bao gồm cả những chữ ký kháng lượng tử. Mục đích là để bạn giữ nguyên tài khoản hiện tại của mình và chuyển đổi cách thức bảo mật, thay vì chuyển mọi token sang một địa chỉ mới. Việc thêm một loại chữ ký mới tự nó là chưa đủ: khóa ban đầu của tài khoản cũng phải được loại bỏ để nó không thể vượt qua khóa mới. Các thay đổi [được lên lịch cho bản nâng cấp Hegotá](/roadmap/hegota/#other-scheduled-changes) được thiết kế để biến điều đó thành hiện thực. Một số ứng dụng, chẳng hạn như các giao thức DeFi và cầu nối, cũng có thể cần các bản cập nhật bảo mật của riêng chúng.
 
 ### Bảo vệ mạng lưới {#protecting-the-network}
 

@@ -1,6 +1,6 @@
 ---
 title: Kuongeza Uwezo wa Ethereum
-description: Rollups hukusanya miamala pamoja nje ya mtandao, na kupunguza gharama kwa mtumiaji. Mablobu, yaliyoongezwa na Proto-Danksharding na kupanuliwa na PeerDAS, hufanya data ambayo rollups huweka kwenye Ethereum kuwa nafuu zaidi.
+description: Mikusanyiko huweka miamala pamoja nje ya mtandao, na kupunguza gharama kwa mtumiaji. Mablobu, yaliyoongezwa na Proto-Danksharding na kupanuliwa na PeerDAS, hufanya data ambayo rollups huweka kwenye Ethereum kuwa nafuu zaidi.
 lang: sw
 image: /images/roadmap/roadmap-transactions.png
 alt: "Ramani ya njia ya Ethereum"
@@ -43,7 +43,7 @@ Mikusanyiko sio njia pekee ya kuongeza uwezo. Leo kila [mthibitishaji](/glossary
 
 Proto-Danksharding ilitekelezwa kwa mafanikio kama sehemu ya sasisho la mtandao la Cancun-Deneb ("Dencun") mnamo Machi 2024. Tangu utekelezaji wake, mikusanyiko imeanza kutumia hifadhi ya blobu, na kusababisha kupungua kwa gharama za miamala kwa watumiaji na mamilioni ya miamala kuchakatwa katika mablobu.
 
-PeerDAS, aina ya kwanza ya DAS (usampulishaji wa upatikanaji wa data), ilianza kutumika pamoja na sasisho la Fusaka mnamo Desemba 3, 2025. Michepuo miwili ya kigezo-cha-blobu-pekee (BPO) kisha iliongeza uwezo wa mablobu: BPO1 mnamo Desemba 9, 2025 (lengo 10, upeo 15) na BPO2 mnamo Januari 7, 2026 (lengo 14, upeo 21). Kazi ya danksharding kamili inaendelea, na PBS (utengano wa mpendekezaji na mjengaji) iliyowekwa rasmi imepangwa kwa ajili ya [sasisho la Glamsterdam](/roadmap/glamsterdam/#epbs). Kugawa madaraka ya miundombinu ya rollup ni mchakato wa taratibu - kuna rollups nyingi tofauti ambazo zinajenga mifumo tofauti kidogo na zitagawa madaraka kikamilifu kwa viwango tofauti.
+PeerDAS, aina ya kwanza ya DAS (usampulishaji wa upatikanaji wa data), ilianza kutumika pamoja na sasisho la Fusaka mnamo Desemba 3, 2025. Michepuo miwili ya kigezo-cha-blobu-pekee (BPO) kisha iliongeza uwezo wa mablobu: BPO1 mnamo Desemba 9, 2025 (lengo 10, upeo 15) na BPO2 mnamo Januari 7, 2026 (lengo 14, upeo 21). Kazi ya danksharding kamili inaendelea, na PBS (utengano wa mpendekezaji na mjengaji) iliyowekwa rasmi imepangwa kwa ajili ya [sasisho la Glamsterdam](/roadmap/glamsterdam/#epbs). Kugawa madaraka ya miundombinu ya rollup ni mchakato wa taratibu - kuna mikusanyiko mingi tofauti inayojenga mifumo tofauti kidogo na itagawa madaraka kikamilifu kwa viwango tofauti.
 
 [Zaidi kuhusu sasisho la mtandao la Dencun na athari zake](/roadmap/dencun/)
 

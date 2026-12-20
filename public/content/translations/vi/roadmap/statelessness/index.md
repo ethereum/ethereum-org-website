@@ -88,7 +88,7 @@ Tính phi trạng thái mạnh đã được các nhà nghiên cứu điều tra
 
 ## Tiến độ hiện tại {#current-progress}
 
-Hết hạn lịch sử một phần đã được phát hành vào tháng 7 năm 2025, cho phép các máy khách thực thi loại bỏ lịch sử từ trước The Merge. Tính phi trạng thái yếu, hết hạn lịch sử cuốn chiếu và hết hạn trạng thái vẫn đang trong giai đoạn nghiên cứu và dự kiến sẽ được phát hành trong vài năm tới. Không có gì đảm bảo rằng tất cả các đề xuất này sẽ được triển khai, ví dụ, nếu hết hạn trạng thái được triển khai trước thì có thể không cần phải triển khai hết hạn lịch sử. Cũng có các mục lộ trình khác, chẳng hạn như một cây trạng thái mới (hiện được đề xuất là một cây nhị phân được phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) và [Tách biệt người đề xuất và người xây dựng](/roadmap/pbs) cần phải được hoàn thành trước.
+Hết hạn lịch sử một phần đã được triển khai vào tháng 7 năm 2025, cho phép các máy khách thực thi loại bỏ lịch sử từ trước The Merge. Tính phi trạng thái yếu, hết hạn lịch sử theo chu kỳ cuốn chiếu và hết hạn trạng thái vẫn đang trong giai đoạn nghiên cứu và dự kiến sẽ được triển khai trong vài năm tới. Không có gì đảm bảo rằng tất cả các đề xuất này sẽ được triển khai, ví dụ, nếu hết hạn trạng thái được triển khai trước thì có thể không cần phải triển khai thêm hết hạn lịch sử. Cũng có các mục lộ trình khác, chẳng hạn như một cây trạng thái mới (hiện được đề xuất là một cây nhị phân được phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) và [Tách biệt người đề xuất và người xây dựng](/roadmap/pbs) cần phải được hoàn thành trước.
 
 ## Đọc thêm {#further-reading}
 

@@ -11,7 +11,7 @@ Ethereum'un veri yapısı, PATRICIA'nın (Alfanümerik Olarak Kodlanmış Bilgil
 
 Bir Merkle Patricia Ağacı deterministik ve kriptografik olarak doğrulanabilirdir: Bir durum kökü oluşturmanın tek yolu, onu durumun her bir parçasından hesaplamaktır ve tamamen aynı olan iki durum, kök hash'i ve ona yol açan hash'ler karşılaştırılarak kolayca kanıtlanabilir (_bir Merkle kanıtı_). Aksine, aynı kök hash'ine sahip iki farklı durum yaratmanın hiçbir yolu yoktur ve durumu farklı değerlerle değiştirme girişimi farklı bir durum kök hash'i ile sonuçlanacaktır. Teorik olarak bu yapı, eklemeler, aramalar ve silmeler için `O(log(n))` verimliliğinin 'kutsal kasesini' sağlar.
 
-Ethereum, bu trie'yi şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) kapsamında bölümlenmiş bir ikili ağaç olarak teklif edilen yeni bir durum ağacıyla değiştirmeyi planlıyor. Bir [Verkle ağacı](/roadmap/verkle-trees/) kullanmaya yönelik daha önceki bir teklif bir kenara bırakıldı.
+Ethereum, bu trie'yi şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) kapsamında bölümlenmiş bir ikili ağaç olarak teklif edilen yeni bir durum ağacıyla değiştirmeyi planlıyor. Bir [Verkle ağacı](/roadmap/verkle-trees/) kullanmaya yönelik daha önceki bir teklif bir kenara bırakılmıştır.
 
 ## Ön Koşullar {#prerequisites}
 

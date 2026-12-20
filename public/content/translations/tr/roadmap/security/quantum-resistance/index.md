@@ -30,11 +30,11 @@ Erken yükseltme yapmak, kimsenin elinde uyan bir anahtar olmadan önce kilitler
 
 ## Ethereum nasıl hazırlanıyor? {#the-plan}
 
-Ethereum, risk altındaki parçaları hash fonksiyonlarına dayalı yöntemlerle değiştirmeyi planlıyor. Bu, Ethereum'un halihazırda kullandığı ve yeterince büyük parametrelerle kullanıldığında kuantum bilgisayarlara karşı güvenli kalması beklenen bir kriptografi türüdür. Çalışma üç alanı kapsamaktadır.
+Ethereum, risk altındaki kısımları hash fonksiyonlarına dayalı yöntemlerle değiştirmeyi planlıyor. Bu, Ethereum'un halihazırda kullandığı ve yeterince büyük parametrelerle kullanıldığında kuantum bilgisayarlara karşı güvenli kalması beklenen bir kriptografi türüdür. Çalışma üç alanı kapsamaktadır.
 
 ### Hesapları korumak {#protecting-accounts}
 
-Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine olanak tanıyacaktır. Amaç, her bir Token'ı yeni bir adrese taşımak yerine mevcut hesabınızı korumanız ve nasıl güvence altına alındığını değiştirmenizdir. Yeni bir imza türü eklemek tek başına yeterli değildir: hesabın orijinal anahtarının da yenisini atlayamaması için emekliye ayrılması gerekir. [Hegotá yükseltmesi için planlanan](/roadmap/hegota/#other-scheduled-changes) değişiklikler bunu mümkün kılmak üzere tasarlanmıştır. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
+Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine izin verecektir. Amaç, her token'ı yeni bir adrese taşımak yerine mevcut hesabınızı korumanız ve nasıl güvence altına alındığını değiştirmenizdir. Yeni bir imza türü eklemek tek başına yeterli değildir: hesabın orijinal anahtarının da yenisini atlayamaması için emekliye ayrılması gerekir. [Hegotá yükseltmesi için planlanan](/roadmap/hegota/#other-scheduled-changes) değişiklikler bunu mümkün kılmak üzere tasarlanmıştır. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
 
 ### Ağı korumak {#protecting-the-network}
 
@@ -42,7 +42,7 @@ Doğrulayıcılar kuantum dirençli imzalara geçecek. Bunlar bugünkünden çok
 
 ### Ölçeklendirme ağlarını korumak {#protecting-scaling-networks}
 
-[Katman 2](/layer-2/) ağları, herkesin kontrol edebilmesi için Ethereum'a veri yayınlar. Ethereum'un bu verileri doğrulamak için kullandığı yöntem olan [KZG taahhütleri](/roadmap/danksharding/#what-is-kzg), bir kuantum bilgisayar tarafından kırılabileceğinden değiştirilecektir. Her katman 2 ağının ayrıca köprüler ve yönetici anahtarları gibi kendi sistemlerini de yükseltmesi gerekecektir.
+[Katman 2](/layer-2/) ağları, herkesin kontrol edebilmesi için verileri Ethereum'da yayınlar. Ethereum'un bu verileri doğrulamak için kullandığı yöntem olan [KZG taahhütleri](/roadmap/danksharding/#what-is-kzg), bir kuantum bilgisayar tarafından kırılabileceğinden değiştirilecektir. Her katman 2 ağının ayrıca köprüler ve yönetici anahtarları gibi kendi sistemlerini de yükseltmesi gerekecektir.
 
 ## Değişiklikler ne zaman gerçekleşecek? {#timeline}
 

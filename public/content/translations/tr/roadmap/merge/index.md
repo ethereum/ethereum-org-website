@@ -174,8 +174,8 @@ Birleşme'den sonraki ilk zamanlarda, staker'lar yalnızca blok önerileri sonuc
 
 <ExpandableCard
 title="Yanılgı: &quot;Artık Birleşme tamamlandığına ve çekim işlemleri etkinleştirildiğine göre, staker'ların hepsi aynı anda çıkış yapabilir.&quot;"
-contentPreview="Yanlış. Doğrulayıcı çıkışları güvenlik nedenleriyle hız sınırına tabidir.">
-Şanghay/Capella yükseltmesi çekim işlemlerini etkinleştirdiğinden beri, `0x01` çekim kimlik bilgilerine sahip doğrulayıcılar, bu fonlar getiriye katkıda bulunmadığı ve aksi takdirde kilitli kalacağı için 32 ETH'nin üzerindeki staking bakiyelerini çekmeye teşvik edilir. [Pectra yükseltmesinden](/roadmap/pectra/maxeb/) bu yana, `0x02` kimlik bilgilerine sahip doğrulayıcılar bunun yerine bakiyelerinin 2048 ETH'ye kadar bileşik getiri sağlamasına izin verebilir. APR'ye (stake edilen toplam ETH tarafından belirlenir) bağlı olarak, tüm bakiyelerini geri almak için doğrulayıcılarından çıkış yapmaya veya daha fazla getiri elde etmek için ödüllerini kullanarak potansiyel olarak daha da fazla stake etmeye teşvik edilebilirler.
+contentPreview="Yanlış. Doğrulayıcı çıkışları güvenlik nedenleriyle oranla sınırlandırılmıştır.">
+Şanghay/Capella yükseltmesi çekim işlemlerini etkinleştirdiğinden beri, `0x01` çekim kimlik bilgilerine sahip doğrulayıcılar, bu fonlar getiriye katkıda bulunmadığı ve aksi takdirde kilitli kalacağı için 32 ETH'nin üzerindeki staking bakiyelerini çekmeye teşvik edilir. [Pectra yükseltmesinden](/roadmap/pectra/maxeb/) bu yana, `0x02` kimlik bilgilerine sahip doğrulayıcılar bunun yerine bakiyelerinin 2048 ETH'ye kadar bileşik getiri sağlamasına izin verebilir. APR'ye (toplam stake edilmiş ETH tarafından belirlenir) bağlı olarak, tüm bakiyelerini geri almak için doğrulayıcılarından çıkış yapmaya veya daha fazla getiri elde etmek için ödüllerini kullanarak potansiyel olarak daha da fazla stake etmeye teşvik edilebilirler.
 
 Burada önemli bir uyarı, tam doğrulayıcı çıkışlarının protokol tarafından hız sınırına tabi olmasıdır. Pectra yükseltmesinden bu yana, sınır ("çıkış sirkülasyonu"), doğrulayıcı sayısı yerine dönem başına (her 6,4 dakikada bir) stake edilen ETH cinsinden belirlenir, bu nedenle herhangi bir dönemde toplam stake'in yalnızca küçük bir kısmı ayrılabilir. [Çıkış sirkülasyonunun nasıl çalıştığı hakkında daha fazla bilgi](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
@@ -219,12 +219,12 @@ Merak edenler için, Nisan 2021 ETHGlobal etkinliğinde Vitalik tarafından sunu
 
 ### Birleşme ve parça zinciri (sharding) {#merge-and-data-sharding}
 
-Başlangıçta plan, ölçeklenebilirliği ele almak için Birleşme'den önce sharding üzerinde çalışmaktı. Ancak, [katman 2 ölçeklendirme çözümlerinin](/layer-2/) patlamasıyla birlikte öncelik, ilk olarak İş Kanıtı'nı Hisse Kanıtı ile değiştirmeye kaydı.
+Başlangıçta plan, ölçeklenebilirliği ele almak için Birleşme'den önce parça zinciri (sharding) üzerinde çalışmaktı. Ancak, [katman 2 (L2) ölçeklendirme çözümlerinin](/layer-2/) patlamasıyla birlikte öncelik, ilk olarak İş Kanıtı'nı (PoW) Hisse Kanıtı (PoS) ile değiştirmeye kaydı.
 
-İşlem yürütmeyi ölçeklendirmek için katman 2 teknolojilerinin yükselişi ve başarısı göz önüne alındığında, sharding planları, ağ kapasitesinde üstel büyümeye olanak tanıyacak şekilde, önce blob'lar ([Proto-Danksharding](/roadmap/danksharding/)) ve ardından veri kullanılabilirliği örneklemesi ([PeerDAS](/roadmap/fusaka/peerdas/)) ile Rollup verilerini depolama yükünü dağıtmanın en uygun yolunu bulmaya yöneldi. Bu, ilk olarak Hisse Kanıtı'na geçiş yapılmadan mümkün olmazdı.
+İşlem yürütmeyi ölçeklendirmek için katman 2 teknolojilerinin yükselişi ve başarısı göz önüne alındığında, parça zinciri (sharding) planları, ağ kapasitesinde üstel büyümeye olanak tanıyacak şekilde, önce blob'lar ([Proto-Danksharding](/roadmap/danksharding/)) ve ardından veri kullanılabilirliği örneklemesi ([PeerDAS](/roadmap/fusaka/peerdas/)) ile Rollup verilerini depolama yükünü dağıtmanın en uygun yolunu bulmaya yöneldi. Bu, ilk olarak Hisse Kanıtı'na (PoS) geçiş yapılmadan mümkün olmazdı.
 
 <ButtonLink href="/roadmap/danksharding/">
-  Sharding
+  Parça Zinciri (Sharding)
 </ButtonLink>
 
 ## Daha fazla bilgi {#further-reading}

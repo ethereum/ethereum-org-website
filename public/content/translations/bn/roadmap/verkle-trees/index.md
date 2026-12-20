@@ -76,7 +76,7 @@ summaryPoints:
 - [আমাদের বাকিদের জন্য ভার্কেল ট্রি](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
 - [একটি ভার্কেল প্রমাণের অ্যানাটমি](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [ETHGlobal-এ গুইলাউম ব্যালেটের ভার্কেল ট্রি ব্যাখ্যা](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- [Devcon 6-এ গুইলাউম ব্যালেটের "How Verkle trees make Ethereum lean and mean"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- [ডেভকন 6-এ গুইলাউম ব্যালেটের "কীভাবে ভার্কেল ট্রি ইথেরিয়ামকে লিন এবং মিন করে তোলে"](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [ETHDenver 2020 থেকে স্টেটহীন ক্লায়েন্টদের বিষয়ে পাইপার মেরিয়াম](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [জিরো-নলেজ পডকাস্টে ড্যানক্র্যাড ফিস্টের ভার্কেল ট্রি এবং স্টেটহীনতা ব্যাখ্যা](https://zeroknowledge.fm/podcast/202/)
 - [ভার্কেল ট্রির বিষয়ে ভিটালিক বুটেরিন](https://vitalik.eth.limo/general/2021/06/18/verkle.html)

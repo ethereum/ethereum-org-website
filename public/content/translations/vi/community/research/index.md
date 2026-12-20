@@ -91,7 +91,7 @@ Hầu hết các khối Ethereum hiện đang được lắp ráp bởi một s�
 
 ### Sự gia tăng trạng thái và tính phi trạng thái {#state-growth-and-statelessness}
 
-Mọi nút đầy đủ đều lưu trữ trạng thái của Ethereum, vì vậy tốc độ gia tăng của trạng thái đó thiết lập mức sàn cho chi phí chạy một nút. Trong ngắn hạn, nghiên cứu tập trung vào việc định giá lại các hoạt động tạo ra trạng thái và làm hết hạn lịch sử mà các nút không còn cần phải giữ lại. Trong dài hạn, kế hoạch là thay thế cây tiền tố Merkle Patricia cơ số 16 của Ethereum bằng một cây nhị phân tạo ra các bằng chứng nhỏ hơn nhiều, và tiến tới tính phi trạng thái, để một nút có thể xác minh các khối mà không cần giữ toàn bộ trạng thái. Các công việc trước đây trong lĩnh vực này giả định sử dụng cây Verkle; đề xuất hiện tại là một cây nhị phân được phân vùng ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), giúp giữ nguyên biểu phí Gas.
+Mỗi nút đầy đủ đều lưu trữ trạng thái của Ethereum, vì vậy tốc độ gia tăng của trạng thái đó thiết lập mức sàn cho chi phí chạy một nút. Trong ngắn hạn, nghiên cứu tập trung vào việc định giá lại các hoạt động tạo ra trạng thái và hết hạn lịch sử mà các nút không còn cần phải giữ lại. Trong dài hạn, kế hoạch là thay thế cây tiền tố Merkle Patricia cơ số 16 của Ethereum bằng một cây nhị phân tạo ra các bằng chứng nhỏ hơn nhiều, và tiến tới tính phi trạng thái, để một nút có thể xác minh các khối mà không cần giữ toàn bộ trạng thái. Các công việc trước đây trong lĩnh vực này giả định sử dụng cây Verkle; đề xuất hiện tại là một cây nhị phân được phân vùng ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), giúp giữ nguyên biểu phí Gas.
 
 #### Tài liệu đọc thêm {#background-reading-22}
 

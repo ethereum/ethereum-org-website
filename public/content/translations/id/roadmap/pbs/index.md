@@ -7,7 +7,7 @@ template: roadmap
 
 Di [Ethereum](/), sebuah validator dipilih untuk mengusulkan sebuah blok di setiap slot. Seorang pengusul dapat membangun blok secara lokal atau mengambilnya dari pembangun khusus. Pemisahan ini disebut **pemisahan pengusul-pembangun (PBS)**. Di Mainnet saat ini, validator dapat menggunakan [MEV-Boost](https://github.com/flashbots/mev-boost) untuk menerima penawaran melalui relai di luar protokol Ethereum.
 
-Membawa PBS ke dalam protokol (ePBS) penting karena beberapa alasan. Pertama, ini dapat bekerja sama dengan daftar inklusi untuk menolak penyensoran transaksi di tingkat protokol. Kedua, ini mencegah validator hobi dikalahkan oleh pemain institusional yang dapat mengoptimalkan profitabilitas pembangunan blok mereka dengan lebih baik. Ketiga, ini membantu penskalaan Ethereum dengan memungkinkan peningkatan danksharding.
+Membawa PBS ke dalam protokol (ePBS) penting karena beberapa alasan. Pertama, ini dapat bekerja sama dengan daftar inklusi untuk menolak penyensoran transaksi di tingkat protokol. Kedua, ini mencegah validator hobi kalah bersaing dengan pemain institusional yang dapat mengoptimalkan profitabilitas pembangunan blok mereka dengan lebih baik. Ketiga, ini membantu penskalaan Ethereum dengan memungkinkan peningkatan Danksharding.
 
 ## PBS dan ketahanan terhadap penyensoran {#pbs-and-censorship-resistance}
 
@@ -36,7 +36,7 @@ Individu dapat diberi insentif untuk melakukan staking dengan pool daripada mela
 
 ## PBS dan Danksharding {#pbs-and-danksharding}
 
-Danksharding adalah cara Ethereum akan berskala hingga >100.000 transaksi per detik dan meminimalkan biaya untuk pengguna rollup. Ini bergantung pada PBS karena ini menambah beban kerja untuk pembangun blok, yang harus menangani jumlah data blob yang jauh lebih besar di setiap slot. Ini mungkin akan mewajibkan pembangun khusus yang dapat mendedikasikan perangkat keras yang cukup besar untuk tugas tersebut. Namun, dalam situasi saat ini, pembangunan blok dapat menjadi semakin terpusat di sekitar operator yang lebih canggih dan kuat karena ekstraksi MEV. Pemisahan pengusul-pembangun adalah cara untuk merangkul kenyataan ini dan mencegahnya memberikan kekuatan sentralisasi pada validasi blok (bagian yang penting) atau distribusi imbalan staking. Manfaat sampingan yang besar adalah bahwa pembangun blok khusus juga bersedia dan mampu mengambil pekerjaan data ekstra yang diwajibkan oleh danksharding.
+Danksharding adalah cara Ethereum akan menskalakan hingga >100.000 transaksi per detik dan meminimalkan biaya untuk pengguna rollup. Ini bergantung pada PBS karena ini menambah beban kerja untuk pembangun blok, yang harus menangani jumlah data blob yang jauh lebih besar di setiap slot. Ini mungkin akan membutuhkan pembangun khusus yang dapat mendedikasikan perangkat keras yang cukup besar untuk tugas tersebut. Namun, dalam situasi saat ini, pembangunan blok dapat menjadi semakin terpusat di sekitar operator yang lebih canggih dan kuat karena ekstraksi MEV. Pemisahan pengusul-pembangun adalah cara untuk merangkul kenyataan ini dan mencegahnya memberikan kekuatan sentralisasi pada validasi blok (bagian yang penting) atau distribusi imbalan staking. Manfaat sampingan yang besar adalah bahwa pembangun blok khusus juga bersedia dan mampu mengambil pekerjaan data ekstra yang diwajibkan oleh danksharding.
 
 ## Kemajuan saat ini {#current-progress}
 
