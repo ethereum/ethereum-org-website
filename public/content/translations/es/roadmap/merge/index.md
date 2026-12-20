@@ -173,8 +173,8 @@ Desde la actualización de la red de Shanghái/Capella, los stakers ahora pueden
 </ExpandableCard>
 
 <ExpandableCard
-title="Concepto erróneo: &quot;Ahora que La Fusión se ha completado y los retiros están habilitados, todos los stakers podrían salir a la vez&quot;."
-contentPreview="Falso. Las salidas de los validadores tienen un límite de tasa por razones de seguridad.">
+title="Concepto erróneo: &quot;Ahora que La Fusión está completa y los retiros están habilitados, todos los stakers podrían salir a la vez.&quot;"
+contentPreview="Falso. Las salidas de los validadores tienen una tasa limitada por razones de seguridad.">
 Desde que la actualización Shanghái/Capella habilitó los retiros, los validadores con credenciales de retiro `0x01` tienen incentivos para retirar su saldo de staking por encima de 32 ETH, ya que estos fondos no aumentan el rendimiento y, de lo contrario, estarían bloqueados. Desde la [actualización Pectra](/roadmap/pectra/maxeb/), los validadores con credenciales `0x02` pueden, en cambio, dejar que su saldo se capitalice hasta 2048 ETH. Dependiendo del APR (determinado por el total de ETH en staking), pueden tener incentivos para salir de su(s) validador(es) para reclamar todo su saldo o potencialmente hacer staking de aún más utilizando sus recompensas para obtener más rendimiento.
 
 Una advertencia importante aquí es que las salidas completas de los validadores tienen un límite de tasa establecido por el protocolo. Desde la actualización Pectra, el límite (la "rotación de salida") se establece en ETH en staking por época (cada 6.4 minutos) en lugar de en número de validadores, por lo que solo una pequeña fracción de la participación total puede salir en cualquier época. [Más información sobre cómo funciona la rotación de salida](/roadmap/merge/issuance/#cl-issuance-post-merge).

@@ -69,7 +69,7 @@ Přímým dopadem na uživatele (zejména uživatele vrstvy 2 (l2)) jsou nižš�
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Síť může teoreticky zpracovat 8x více blobů, ale navýšení počtu blobů je změna, kterou je třeba řádně otestovat a bezpečně provést postupnými kroky. Testnety poskytují dostatečnou jistotu pro nasazení těchto funkcí na Mainnet, ale před povolením výrazně vyššího počtu blobů musíme zajistit stabilitu p2p sítě. 
+Síť může teoreticky zpracovat 8x více blobů, ale navýšení počtu blobů je změna, kterou je třeba řádně otestovat a bezpečně provést postupnými kroky. Testnety poskytují dostatečnou jistotu pro nasazení funkcí na Mainnet, ale před povolením výrazně vyššího počtu blobů musíme zajistit stabilitu p2p sítě. 
 
 K postupnému zvyšování cílového počtu blobů na blok bez přetížení sítě zavádí Fusaka forky **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Na rozdíl od běžných forků, které vyžadují širokou koordinaci ekosystému, dohodu a aktualizace softwaru, jsou [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) předprogramované aktualizace, které v průběhu času zvyšují maximální počet blobů bez nutnosti zásahu.
 

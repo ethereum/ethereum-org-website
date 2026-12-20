@@ -7,7 +7,7 @@ template: roadmap
 
 No [Ethereum](/), um validador é selecionado para propor um bloco em cada slot. Um proponente pode construir o bloco localmente ou obter um de um construtor especializado. Essa divisão é chamada de **separação propositor-construtor (PBS)**. Na Mainnet hoje, os validadores podem usar o [MEV-Boost](https://github.com/flashbots/mev-boost) para receber lances por meio de retransmissores fora do protocolo Ethereum.
 
-Trazer a PBS para o protocolo (ePBS) é importante por vários motivos. Primeiro, ela pode trabalhar em conjunto com listas de inclusão para resistir à censura de transações no nível do protocolo. Segundo, evita que validadores amadores sejam superados por participantes institucionais que podem otimizar melhor a lucratividade da construção de blocos. Terceiro, ajuda a escalar o Ethereum ao permitir as atualizações do danksharding.
+Trazer a PBS para o protocolo (ePBS) é importante por vários motivos. Primeiro, ela pode trabalhar em conjunto com listas de inclusão para resistir à censura de transações no nível do protocolo. Segundo, evita que validadores amadores sejam superados por participantes institucionais que podem otimizar melhor a lucratividade de sua construção de blocos. Terceiro, ajuda a escalar o Ethereum ao possibilitar as atualizações do danksharding.
 
 ## PBS e resistência à censura {#pbs-and-censorship-resistance}
 
@@ -36,7 +36,7 @@ Indivíduos poderiam ser incentivados a fazer staking com pools em vez de por co
 
 ## PBS e danksharding {#pbs-and-danksharding}
 
-O danksharding é a maneira como o Ethereum escalará para >100.000 transações por segundo e minimizará as taxas para usuários de rollup. Ele depende da PBS porque aumenta a carga de trabalho para os construtores de blocos, que terão que lidar com quantidades muito maiores de dados de blob em cada slot. Isso provavelmente exigirá construtores especializados que possam dedicar um hardware bastante substancial à tarefa. No entanto, na situação atual, a construção de blocos poderia se tornar cada vez mais centralizada em torno de operadores mais sofisticados e poderosos de qualquer maneira, devido à extração de MEV. A separação propositor-construtor é uma maneira de abraçar essa realidade e evitar que ela exerça uma força centralizadora na validação de bloco (a parte importante) ou na distribuição de recompensas de staking. Um grande benefício adicional é que os construtores de blocos especializados também estão dispostos e aptos a assumir o trabalho extra de dados que o danksharding exige.
+O danksharding é a maneira como o Ethereum escalará para >100.000 transações por segundo e minimizará as taxas para usuários de rollup. Ele depende da PBS porque aumenta a carga de trabalho para os construtores de blocos, que terão que lidar com quantidades muito maiores de dados de blob em cada slot. Isso provavelmente exigirá construtores especializados que possam dedicar um hardware bastante substancial à tarefa. No entanto, na situação atual, a construção de blocos poderia se tornar cada vez mais centralizada em torno de operadores mais sofisticados e poderosos de qualquer maneira devido à extração de MEV. A separação propositor-construtor é uma maneira de abraçar essa realidade e evitar que ela exerça força centralizadora na validação de bloco (a parte importante) ou na distribuição de recompensas de staking. Um grande benefício adicional é que os construtores de blocos especializados também estão dispostos e aptos a assumir o trabalho extra de dados que o danksharding exige.
 
 ## Progresso atual {#current-progress}
 

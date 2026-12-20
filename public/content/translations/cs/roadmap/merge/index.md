@@ -173,7 +173,7 @@ Od aktualizace sítě Šanghaj/Capella mohou nyní stakeři určit <em>adresu pr
 </ExpandableCard>
 
 <ExpandableCard
-title="Mýtus: „Nyní, když je Merge dokončen a výběry jsou povoleny, by všichni stakeři mohli vystoupit najednou.“"
+title="Mylná představa: &quot;Nyní, když je Merge dokončen a výběry jsou povoleny, by mohli všichni stakeři vystoupit najednou.&quot;"
 contentPreview="Nepravda. Výstupy validátorů jsou z bezpečnostních důvodů rychlostně omezeny.">
 Od aktualizace Šanghaj/Capella, která povolila výběry, jsou validátoři s pověřením k výběru `0x01` motivováni k výběru svého zůstatku ze stakingu nad 32 ETH, protože tyto prostředky nezvyšují výnos a jsou jinak uzamčeny. Od aktualizace [Pectra](/roadmap/pectra/maxeb/) mohou validátoři s pověřením `0x02` místo toho nechat svůj zůstatek úročit až do výše 2048 ETH. V závislosti na APR (určené celkovým množstvím stakovaných ETH) mohou být motivováni k výstupu svého validátoru (nebo validátorů), aby získali zpět celý svůj zůstatek, nebo případně stakovali ještě více pomocí svých odměn, aby získali vyšší výnos.
 

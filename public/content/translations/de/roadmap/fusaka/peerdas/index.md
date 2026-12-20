@@ -69,7 +69,7 @@ Die direkte Auswirkung auf Benutzer (insbesondere L2-Benutzer) sind niedrigere G
 
 ## Blob-Parameter-Only (BPOs) {#bpo}
 
-Das Netzwerk kann theoretisch 8-mal mehr Blobs verarbeiten, aber Erhöhungen der Blob-Anzahl sind eine Änderung, die ordnungsgemäß getestet und sicher schrittweise durchgeführt werden muss. Testnetze bieten genug Vertrauen, um die Funktionen im Mainnet bereitzustellen, aber wir müssen die Stabilität des P2P-Netzwerks sicherstellen, bevor wir eine deutlich höhere Anzahl von Blobs aktivieren. 
+Das Netzwerk kann theoretisch 8-mal mehr Blobs verarbeiten, aber Erhöhungen der Blob-Anzahl sind eine Änderung, die ordnungsgemäß getestet und sicher schrittweise durchgeführt werden muss. Testnets bieten genug Vertrauen, um die Funktionen im Mainnet bereitzustellen, aber wir müssen die Stabilität des P2P-Netzwerks sicherstellen, bevor wir eine deutlich höhere Anzahl von Blobs aktivieren. 
 
 Um die Zielanzahl von Blobs pro Block schrittweise zu erhöhen, ohne das Netzwerk zu überlasten, führt Fusaka **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**-Forks ein. Im Gegensatz zu regulären Forks, die eine breite Koordination im Ökosystem, Zustimmung und Software-Updates erfordern, sind [BPOs (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) vorprogrammierte Upgrades, die die maximale Anzahl von Blobs im Laufe der Zeit ohne Eingreifen erhöhen.
 

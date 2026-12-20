@@ -11,7 +11,7 @@ Die Datenstruktur von Ethereum ist ein „modifizierter Merkle-Patricia-Trie“,
 
 Ein Merkle-Patricia-Trie ist deterministisch und kryptographisch verifizierbar: Der einzige Weg, eine Zustandswurzel zu generieren, besteht darin, sie aus jedem einzelnen Teil des Zustands zu berechnen, und zwei identische Zustände können leicht als solche bewiesen werden, indem man den Wurzel-Hash und die Hashes, die zu ihm geführt haben, vergleicht (_ein Merkle-Beweis_). Umgekehrt gibt es keine Möglichkeit, zwei verschiedene Zustände mit demselben Wurzel-Hash zu erstellen, und jeder Versuch, den Zustand mit anderen Werten zu ändern, führt zu einem anderen Wurzel-Hash des Zustands. Theoretisch bietet diese Struktur den „heiligen Gral“ der `O(log(n))`-Effizienz für Einfügungen, Suchvorgänge und Löschungen.
 
-Ethereum plant, diesen Trie durch einen neuen Zustandsbaum zu ersetzen, der derzeit als partitionierter Binärbaum in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) vorgeschlagen wird. Ein früherer Vorschlag zur Verwendung eines [Verkle-Baums](/roadmap/verkle-trees/) wurde zurückgestellt.
+Ethereum plant, diesen Trie durch einen neuen Zustandsbaum zu ersetzen, der derzeit als partitionierter Binärbaum in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) vorgeschlagen wird. Ein früherer Vorschlag, einen [Verkle-Baum](/roadmap/verkle-trees/) zu verwenden, wurde zurückgestellt.
 
 ## Voraussetzungen {#prerequisites}
 

@@ -55,7 +55,7 @@ Als Blobs im Dencun-Upgrade erstmals zum Netzwerk hinzugefügt wurden, lag das Z
 
 ![Diagramm, das die durchschnittliche Blob-Anzahl pro Block und die mit Upgrades steigenden Ziele zeigt](./average-blob-count-per-block.webp)
 
-Diagrammquelle: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
+Grafikquelle: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
 **Ressourcen**: [Technische Spezifikation zu EIP-7892](https://eips.ethereum.org/EIPS/eip-7892)
 

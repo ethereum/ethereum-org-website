@@ -78,7 +78,7 @@ Ethereum se ejecuta en [varios clientes construidos de forma independiente](/dev
 
 ## Cronograma {#timeline}
 
-La resiliencia ante la IA comparte su cronograma con el [cambio a la criptografía segura contra ataques cuánticos](/roadmap/security/quantum-resistance/#timeline). Estos son objetivos para la red, no compromisos ni fechas límite para los usuarios de billeteras, y pueden cambiar.
+La resiliencia a la IA comparte su cronograma con el [cambio a la criptografía segura contra la computación cuántica](/roadmap/security/quantum-resistance/#timeline). Estos son objetivos para la red, no compromisos ni fechas límite para los usuarios de billeteras, y pueden cambiar.
 
 - **Primer trimestre de 2027 (planificado):** la Fundación Ethereum favorece el lanzamiento de la actualización Hegotá, que permitiría a las cuentas optar por firmas seguras contra ataques cuánticos&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Primera mitad de 2027 (objetivo):** una capa base de Ethereum poscuántica y con resiliencia ante la IA, el objetivo que Ethlabs estableció el 8 de diciembre de 2026. Aún no se ha elegido cómo y en qué actualización los validadores cambiarán a firmas seguras contra ataques cuánticos&#x2060;<sup>[[8]](#further-reading)</sup>

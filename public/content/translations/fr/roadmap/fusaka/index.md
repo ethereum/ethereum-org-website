@@ -27,7 +27,7 @@ La mise à jour Fusaka n'est qu'une étape parmi les objectifs de développement
 
 #### PeerDAS {#peerdas}
 
-C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 publient actuellement leurs données sur Ethereum dans des blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existent. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données deviendrait intenable en termes de ressources.
+C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 (L2) publient actuellement leurs données sur Ethereum sous forme de blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existent. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données deviendrait intenable en termes de ressources.
 
 Avec [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), les données de blob étendues sont divisées en colonnes. Les nœuds stockent les colonnes qui leur sont assignées et échantillonnent des colonnes supplémentaires auprès de leurs pairs pour vérifier la disponibilité. Les exigences de conservation varient selon le nœud, et n'importe quelle moitié des colonnes suffit pour reconstruire l'intégralité des données.
 

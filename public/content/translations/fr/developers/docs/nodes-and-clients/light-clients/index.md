@@ -51,7 +51,7 @@ Plusieurs clients légers sont en cours de développement, notamment des clients
 
 De nombreux travaux sont également en cours pour améliorer la façon dont les clients légers peuvent accéder aux données d'Ethereum. Actuellement, les clients légers s'appuient sur des requêtes RPC vers des nœuds complets en utilisant un modèle client/serveur. Le [Portal Network](/developers/docs/networking-layer/portal-network/) a d'abord été conçu pour fournir ces données aux clients légers sur un réseau pair à pair, mais son développement se concentre désormais sur la fourniture de l'historique des blocs passés.
 
-D'autres éléments de la [feuille de route](/roadmap/) tels qu'un nouvel arbre d'état (actuellement proposé sous la forme d'un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) et l'[absence d'état](/roadmap/statelessness/) permettront à terme d'offrir aux clients légers des garanties de sécurité égales à celles des clients complets.
+D'autres éléments de la [feuille de route](/roadmap/) tels qu'un nouvel arbre d'état (actuellement proposé comme un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) et l'[absence d'état](/roadmap/statelessness/) finiront par apporter aux clients légers des garanties de sécurité égales à celles des clients complets.
 
 ## Lectures complémentaires {#further-reading}
 

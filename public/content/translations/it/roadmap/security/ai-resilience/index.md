@@ -55,7 +55,7 @@ La stessa mossa protegge dai computer quantistici, motivo per cui le due minacce
 
 ### Verifica formale {#formal-verification}
 
-I test possono dimostrare che il codice funziona nei casi che qualcuno ha pensato di testare. La **verifica formale** va oltre: utilizza prove matematiche per dimostrare che il codice si comporta esattamente come indicato nelle sue specifiche, il che può escludere intere classi di bug coperte dalle specifiche e dalle prove. Questo è ancora più importante quando gli aggressori possono cercare bug alla velocità delle macchine.
+I test possono dimostrare che il codice funziona nei casi che qualcuno ha pensato di testare. La **verifica formale** va oltre: utilizza prove matematiche per dimostrare che il codice si comporta esattamente come indicato nelle sue specifiche, il che può escludere intere classi di bug coperte dalle specifiche e dalle prove. Questo conta di più quando gli aggressori possono cercare bug alla velocità della macchina.
 
 I ricercatori di Ethereum vogliono che i componenti principali siano verificati formalmente. EthLib ne è un esempio: una libreria dei blocchi costitutivi di Ethereum, dalle funzioni di hash e le firme alle regole del consenso, con prove controllate dalla macchina.&#x2060;<sup>[[5]](#further-reading)</sup> La Fondazione Ethereum supporta anche la verifica formale delle zkEVM, i sistemi che provano che le transazioni di Ethereum sono state eseguite correttamente, insieme ai sistemi di prova su cui si basano.&#x2060;<sup>[[6]](#further-reading)</sup>
 

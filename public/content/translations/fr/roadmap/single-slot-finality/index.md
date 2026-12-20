@@ -57,7 +57,7 @@ Le problème avec la mise à l'échelle de l'agrégation en augmentant le nombre
 
 ## Progrès actuels {#current-progress}
 
-La SSF est en phase de recherche. Son déploiement n'est pas prévu avant plusieurs années, probablement après d'autres mises à niveau majeures telles qu'un nouvel arbre d'état (actuellement proposé sous la forme d'un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) et le [danksharding](/roadmap/danksharding/).
+La SSF est en phase de recherche. Son déploiement n'est pas prévu avant plusieurs années, probablement après d'autres mises à niveau substantielles telles qu'un nouvel arbre d'état (actuellement proposé comme un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) et le [danksharding](/roadmap/danksharding/).
 
 ## Complément d'information {#further-reading}
 

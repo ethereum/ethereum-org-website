@@ -51,7 +51,7 @@ Zgodnie z naszą wiedzą, żaden z nich nie jest jeszcze uważany za gotowy do u
 
 Trwa również wiele prac nad ulepszeniem sposobów, w jakie lekkie klienty mogą uzyskiwać dostęp do danych Ethereum. Obecnie lekkie klienty opierają się na żądaniach RPC do pełnych węzłów przy użyciu modelu klient-serwer. Sieć [Portal Network](/developers/docs/networking-layer/portal-network/) została pierwotnie zaprojektowana do dostarczania tych danych do lekkich klientów za pośrednictwem sieci peer-to-peer, ale jej rozwój skupia się teraz na udostępnianiu historii przeszłych bloków.
 
-Inne elementy [mapy drogowej](/roadmap/), takie jak nowe drzewo stanu (obecnie proponowane jako partycjonowane drzewo binarne w [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) oraz [bezstanowość](/roadmap/statelessness/), ostatecznie sprawią, że gwarancje bezpieczeństwa lekkich klientów będą równe gwarancjom pełnych klientów.
+Inne elementy [mapy drogowej](/roadmap/), takie jak nowe drzewo stanu (obecnie proponowane jako partycjonowane drzewo binarne w [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) oraz [bezstanowość](/roadmap/statelessness/), ostatecznie zrównają gwarancje bezpieczeństwa lekkich klientów z gwarancjami pełnych klientów.
 
 ## Dalsza lektura {#further-reading}
 

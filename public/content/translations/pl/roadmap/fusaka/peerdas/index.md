@@ -69,7 +69,7 @@ Bezpośrednim wpływem na użytkowników (szczególnie użytkowników warstwy 2 
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Sieć może teoretycznie przetwarzać 8 razy więcej blobów, ale zwiększenie ich liczby to zmiana, która musi zostać odpowiednio przetestowana i bezpiecznie przeprowadzona w sposób stopniowy. Sieci testowe dają wystarczającą pewność, aby wdrożyć te funkcje w Sieci głównej, ale musimy zapewnić stabilność sieci p2p przed włączeniem znacznie większej liczby blobów. 
+Sieć może teoretycznie przetwarzać 8 razy więcej blobów, ale wzrost liczby blobów to zmiana, która musi zostać odpowiednio przetestowana i bezpiecznie wdrożona w sposób krokowy. Sieci testowe dają wystarczającą pewność, aby wdrożyć te funkcje w Sieci głównej, ale musimy zapewnić stabilność sieci p2p przed włączeniem znacznie większej liczby blobów. 
 
 Aby stopniowo zwiększać docelową liczbę blobów na blok bez przeciążania sieci, Fusaka wprowadza rozwidlenia **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. W przeciwieństwie do zwykłych rozwidleń, które wymagają szerokiej koordynacji ekosystemu, porozumienia i aktualizacji oprogramowania, [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) to wstępnie zaprogramowane aktualizacje, które z czasem zwiększają maksymalną liczbę blobów bez interwencji.
 

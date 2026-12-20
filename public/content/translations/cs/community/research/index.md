@@ -91,7 +91,7 @@ Většinu bloků Etherea v současnosti sestavuje malý počet specializovaných
 
 ### Růst stavu a bezstavovost {#state-growth-and-statelessness}
 
-Každý plný uzel ukládá stav Etherea, takže rychlost, jakou tento stav roste, určuje spodní hranici nákladů na jeho provoz. V krátkodobém horizontu se výzkum zaměřuje na přecenění operací, které vytvářejí stav, a na exspiraci historie, kterou uzly již nepotřebují uchovávat. V dlouhodobějším horizontu je v plánu nahradit hexární Merkle-Patricia trie Etherea binárním stromem, který produkuje mnohem menší důkazy, a posunout se směrem k bezstavovosti, aby uzel mohl ověřovat bloky bez nutnosti uchovávat celý stav. Dřívější práce v této oblasti předpokládaly Verkle stromy; současným návrhem je rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), který ponechává rozvrh gasu beze změny.
+Každý plný uzel ukládá stav Etherea, takže rychlost, jakou tento stav roste, stanovuje spodní hranici nákladů na jeho provoz. V krátkodobém horizontu se výzkum zaměřuje na přecenění operací, které vytvářejí stav, a na exspiraci historie, kterou uzly již nepotřebují uchovávat. V dlouhodobějším horizontu je v plánu nahradit hexární Merkle-Patricia trie Etherea binárním stromem, který produkuje mnohem menší důkazy, a posunout se směrem k bezstavovosti, aby uzel mohl ověřovat bloky bez nutnosti uchovávat celý stav. Dřívější práce v této oblasti předpokládaly Verkle stromy; současným návrhem je rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), který ponechává rozvrh gasu beze změny.
 
 #### Doporučená četba {#background-reading-22}
 

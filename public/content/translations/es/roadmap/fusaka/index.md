@@ -27,7 +27,7 @@ La actualización Fusaka es solo un paso en los objetivos de desarrollo a largo 
 
 #### PeerDAS {#peerdas}
 
-Esta es la _característica principal_ de la bifurcación Fusaka, la función más importante añadida en esta actualización. Las capas 2 actualmente publican sus datos en Ethereum en blobs, el tipo de datos efímero creado específicamente para las capas 2. Antes de Fusaka, cada nodo completo tenía que almacenar cada blob para garantizar que los datos existieran. A medida que aumenta la capacidad de procesamiento de blobs, tener que descargar todos estos datos se volvería insosteniblemente intensivo en recursos.
+Este es el _atractivo principal_ de la bifurcación Fusaka, la característica principal añadida en esta actualización. Las capas 2 (L2) actualmente publican sus datos en Ethereum en blobs, el tipo de datos efímero creado específicamente para las capas 2. Antes de Fusaka, cada nodo completo tenía que almacenar cada blob para garantizar que los datos existieran. A medida que aumenta la capacidad de procesamiento de blobs, tener que descargar todos estos datos se volvería insosteniblemente intensivo en recursos.
 
 Con [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), los datos extendidos de los blobs se dividen en columnas. Los nodos almacenan las columnas que se les asignan y muestrean columnas adicionales de sus pares para verificar la disponibilidad. Los requisitos de custodia varían según el nodo, y cualquier mitad de las columnas es suficiente para reconstruir los datos completos.
 

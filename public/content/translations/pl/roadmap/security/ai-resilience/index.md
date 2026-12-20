@@ -55,7 +55,7 @@ Ten sam ruch chroni przed komputerami kwantowymi, dlatego oba te zagrożenia maj
 
 ### Weryfikacja formalna {#formal-verification}
 
-Testowanie może pokazać, że kod działa w przypadkach, które ktoś wpadł na pomysł przetestować. **Weryfikacja formalna** idzie o krok dalej: wykorzystuje dowód matematyczny, aby wykazać, że kod zachowuje się dokładnie tak, jak mówi jego specyfikacja, co może wykluczyć całe klasy błędów, które obejmuje specyfikacja i dowód. Ma to większe znaczenie, gdy atakujący mogą szukać błędów z prędkością maszynową.
+Testowanie może wykazać, że kod działa w przypadkach, które ktoś postanowił przetestować. **Weryfikacja formalna** idzie o krok dalej: wykorzystuje dowód matematyczny, aby wykazać, że kod zachowuje się dokładnie tak, jak mówi jego specyfikacja, co może wykluczyć całe klasy błędów, które obejmuje specyfikacja i dowód. Ma to większe znaczenie, gdy atakujący mogą szukać błędów z prędkością maszynową.
 
 Badacze Ethereum chcą, aby kluczowe komponenty przeszły weryfikację formalną. Jednym z przykładów jest EthLib: biblioteka bloków konstrukcyjnych Ethereum, od funkcji skrótu i podpisów po zasady konsensusu, z dowodami sprawdzanymi maszynowo.&#x2060;<sup>[[5]](#further-reading)</sup> Fundacja Ethereum wspiera również weryfikację formalną zkEVM, systemów, które dowodzą, że transakcje Ethereum zostały wykonane poprawnie, wraz z systemami dowodów, na których się opierają.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Prostszy protokół daje również atakującym mniejsze pole manewru. [Upraszcza
 
 ### Wiele niezależnych zespołów {#independent-teams}
 
-Ethereum działa na [kilku niezależnie zbudowanych klientach](/developers/docs/nodes-and-clients/client-diversity/), co pomaga ograniczyć szkody, jakie może wyrządzić błąd w którymkolwiek z nich. [Program bug bounty](/bug-bounty/) nagradza każdego, kto znajdzie problem i odpowiedzialnie go zgłosi, a narzędzia AI mogą pomóc każdemu z tych zespołów szybciej znajdować i naprawiać problemy.
+Ethereum działa na [kilku niezależnie zbudowanych klientach](/developers/docs/nodes-and-clients/client-diversity/), co pomaga ograniczyć szkody, jakie może wyrządzić błąd w którymkolwiek z nich. [Program nagród za znalezienie błędów (bug bounty)](/bug-bounty/) nagradza każdego, kto znajdzie problem i odpowiedzialnie go zgłosi, a narzędzia AI mogą pomóc każdemu z tych zespołów szybciej znajdować i naprawiać problemy.
 
 ## Co to oznacza dla Ciebie {#what-this-means-for-you}
 
@@ -78,7 +78,7 @@ Ethereum działa na [kilku niezależnie zbudowanych klientach](/developers/docs/
 
 ## Oś czasu {#timeline}
 
-Odporność na AI dzieli swój harmonogram z [przejściem na kryptografię odporną na komputery kwantowe](/roadmap/security/quantum-resistance/#timeline). Są to cele dla sieci, a nie zobowiązania czy terminy dla użytkowników portfeli, i mogą one ulec zmianie.
+Odporność na sztuczną inteligencję dzieli swoją oś czasu z [przejściem na kryptografię odporną na komputery kwantowe](/roadmap/security/quantum-resistance/#timeline). Są to cele dla sieci, a nie zobowiązania czy terminy dla użytkowników portfeli, i mogą one ulec zmianie.
 
 - **Pierwszy kwartał 2027 r. (planowany):** Fundacja Ethereum opowiada się za wdrożeniem aktualizacji Hegotá, która pozwoliłaby kontom na dobrowolne przejście na podpisy odporne na komputery kwantowe&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Pierwsza połowa 2027 r. (cel):** postkwantowa, odporna na AI warstwa bazowa Ethereum, cel wyznaczony przez Ethlabs 8 grudnia 2026 r. Sposób i aktualizacja, w której walidatorzy przejdą na podpisy odporne na komputery kwantowe, nie zostały jeszcze wybrane&#x2060;<sup>[[8]](#further-reading)</sup>
@@ -114,7 +114,7 @@ Nie. „Post-AI” to cel, a nie gwarancja. Badacze z Ethlabs stojący za planem
 5. [EthLib: formalnie zweryfikowane prymitywy Ethereum](https://github.com/ethereum/EthLib) – _GitHub_
 6. [Projekt zweryfikowanego zkEVM](https://verified-zkevm.org/) – _Fundacja Ethereum_
 7. [PQAI #2: Kryptograficzny tryb wojny](https://blog.ethereum.org/2026/12/08/pqai-2) – _Fundacja Ethereum_
-8. [Plan postkwantowy Ethereum](https://pq.ethereum.org/plan/) - _Fundacja Ethereum_
+8. [Plan postkwantowy Ethereum](https://pq.ethereum.org/plan/) – _Fundacja Ethereum_
 9. [Początkowe przemyślenia na temat pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) – _Mike Neuder_
 10. [Spojrzenie Ethlabs na osie czasu postkwantowe i post-AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) – _Ethlabs_
 

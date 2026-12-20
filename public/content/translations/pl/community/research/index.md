@@ -91,7 +91,7 @@ Większość bloków Ethereum jest obecnie składana przez niewielką liczbę wy
 
 ### Wzrost stanu i bezstanowość {#state-growth-and-statelessness}
 
-Każdy pełny węzeł przechowuje stan Ethereum, więc tempo, w jakim ten stan rośnie, wyznacza dolną granicę kosztów jego prowadzenia. W perspektywie krótkoterminowej badania skupiają się na zmianie wyceny operacji tworzących stan oraz na wygasaniu historii, której węzły nie muszą już przechowywać. W dłuższej perspektywie planuje się zastąpienie szesnastkowego drzewa Merkle Patricia w Ethereum drzewem binarnym, które generuje znacznie mniejsze dowody, oraz przejście w kierunku bezstanowości, tak aby węzeł mógł weryfikować bloki bez przechowywania całego stanu. Wcześniejsze prace w tym obszarze zakładały użycie drzew Verkle; obecna propozycja to partycjonowane drzewo binarne ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), które pozostawia cennik gazu bez zmian.
+Każdy pełny węzeł przechowuje stan Ethereum, więc tempo, w jakim ten stan rośnie, wyznacza dolną granicę kosztów jego prowadzenia. W perspektywie krótkoterminowej badania koncentrują się na zmianie wyceny operacji tworzących stan oraz na wygasaniu historii, której węzły nie muszą już przechowywać. W dłuższej perspektywie planuje się zastąpienie szesnastkowego drzewa Merkle Patricia w Ethereum drzewem binarnym, które generuje znacznie mniejsze dowody, oraz przejście w kierunku bezstanowości, tak aby węzeł mógł weryfikować bloki bez przechowywania całego stanu. Wcześniejsze prace w tym obszarze zakładały użycie drzew Verkle; obecna propozycja to partycjonowane drzewo binarne ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), które pozostawia cennik gazu bez zmian.
 
 #### Lektury uzupełniające {#background-reading-22}
 

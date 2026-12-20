@@ -11,7 +11,7 @@ Struktura danych Ethereum to „zmodyfikowane drzewo Merkle Patricia”, nazwane
 
 Drzewo Merkle Patricia jest deterministyczne i kryptograficznie weryfikowalne: jedynym sposobem na wygenerowanie korzenia stanu jest obliczenie go z każdego pojedynczego elementu stanu, a dwa identyczne stany można łatwo udowodnić, porównując hash korzenia i hashe, które do niego doprowadziły (_dowód Merklego_). Z drugiej strony, nie ma możliwości utworzenia dwóch różnych stanów z tym samym hashem korzenia, a każda próba modyfikacji stanu za pomocą innych wartości spowoduje powstanie innego hasha korzenia stanu. Teoretycznie struktura ta zapewnia „świętego Graala” wydajności `O(log(n))` dla wstawiania, wyszukiwania i usuwania.
 
-Ethereum planuje zastąpić to drzewo trie nowym drzewem stanu, obecnie proponowanym jako partycjonowane drzewo binarne w [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Wcześniejsza propozycja wykorzystania [drzewa Verkle](/roadmap/verkle-trees/) została odłożona.
+Ethereum planuje zastąpić to drzewo trie nowym drzewem stanu, obecnie proponowanym jako partycjonowane drzewo binarne w [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Wcześniejsza propozycja użycia [drzewa Verkle](/roadmap/verkle-trees/) została odłożona na bok.
 
 ## Wymagania wstępne {#prerequisites}
 

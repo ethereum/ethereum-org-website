@@ -27,7 +27,7 @@ Aktualizacja Fusaka to tylko jeden krok w długoterminowych celach rozwojowych E
 
 #### PeerDAS {#peerdas}
 
-To _główny punkt programu_ rozwidlenia Fusaka, najważniejsza funkcja dodana w tej aktualizacji. Sieci warstwy 2 obecnie publikują swoje dane w Ethereum w blobach, efemerycznym typie danych stworzonym specjalnie dla sieci warstwy 2. Przed Fusaka każdy pełny węzeł musiał przechowywać każdego bloba, aby upewnić się, że dane istnieją. W miarę wzrostu przepustowości blobów konieczność pobierania wszystkich tych danych stałaby się zbyt zasobochłonna do utrzymania.
+To _główna atrakcja_ rozwidlenia Fusaka, najważniejsza funkcja dodana w tej aktualizacji. Sieci warstwy 2 (L2) obecnie publikują swoje dane w Ethereum w postaci blobów, efemerycznego typu danych stworzonego specjalnie dla warstwy 2. Przed Fusaka każdy pełny węzeł musiał przechowywać każdego bloba, aby upewnić się, że dane istnieją. W miarę wzrostu przepustowości blobów konieczność pobierania wszystkich tych danych stałaby się zbyt zasobochłonna do utrzymania.
 
 Dzięki [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) rozszerzone dane blobów są dzielone na kolumny. Węzły przechowują przypisane im kolumny i próbkują dodatkowe kolumny od węzłów równorzędnych, aby sprawdzić dostępność. Wymagania dotyczące przechowywania różnią się w zależności od węzła, a dowolna połowa kolumn wystarczy do zrekonstruowania pełnych danych.
 

@@ -91,7 +91,7 @@ A maioria dos blocos da Ethereum é atualmente montada por um pequeno número de
 
 ### Crescimento de estado e ausência de estado {#state-growth-and-statelessness}
 
-Todo nó completo armazena o estado da Ethereum, então a taxa na qual esse estado cresce estabelece um piso para o custo de executar um. No curto prazo, a pesquisa se concentra em reprecificar as operações que criam estado e na expiração de histórico que os nós não precisam mais manter. No longo prazo, o plano é substituir a trie de Merkle Patricia hexária da Ethereum por uma árvore binária que produz provas muito menores, e avançar em direção à ausência de estado, para que um nó possa verificar blocos sem manter todo o estado. Trabalhos anteriores nesta área presumiam árvores Verkle; a proposta atual é uma árvore binária particionada ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deixa a tabela de gás inalterada.
+Todo nó completo armazena o estado da Ethereum, portanto, a taxa na qual esse estado cresce define um piso para o custo de executar um. No curto prazo, a pesquisa se concentra em reprecificar as operações que criam estado e na expiração de histórico que os nós não precisam mais manter. No longo prazo, o plano é substituir a trie de Merkle Patricia hexária da Ethereum por uma árvore binária que produz provas muito menores, e avançar em direção à ausência de estado, para que um nó possa verificar blocos sem manter todo o estado. Trabalhos anteriores nesta área presumiam árvores Verkle; a proposta atual é uma árvore binária particionada ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deixa a tabela de gás inalterada.
 
 #### Leitura de base {#background-reading-22}
 

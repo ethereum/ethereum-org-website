@@ -67,7 +67,7 @@ Un protocole plus simple donne également moins de matière aux attaquants. [Sim
 
 ### De nombreuses équipes indépendantes {#independent-teams}
 
-Ethereum fonctionne sur [plusieurs clients développés indépendamment](/developers/docs/nodes-and-clients/client-diversity/), ce qui permet de limiter les dégâts qu'un bug dans l'un d'entre eux pourrait causer. Le [programme de primes aux bugs](/bug-bounty/) récompense toute personne qui trouve un problème et le signale de manière responsable, et les outils d'IA peuvent aider chacune de ces équipes à trouver et à corriger les problèmes plus rapidement.
+Ethereum fonctionne sur [plusieurs clients développés indépendamment](/developers/docs/nodes-and-clients/client-diversity/), ce qui permet de limiter les dégâts qu'un bug dans l'un d'entre eux pourrait causer. Le [programme de primes aux bugs](/bug-bounty/) récompense quiconque trouve un problème et le signale de manière responsable, et les outils d'IA peuvent aider chacune de ces équipes à trouver et corriger les problèmes plus rapidement.
 
 ## Ce que cela signifie pour vous {#what-this-means-for-you}
 

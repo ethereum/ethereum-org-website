@@ -65,7 +65,7 @@ Slabá bezstavovost sice zahrnuje změny ve způsobu, jakým uzly Etherea ověř
 
 **U slabé bezstavovosti vyžaduje navrhování bloků přístup k úplným datům stavu, ale ověřování bloků nevyžaduje žádná data stavu.**
 
-Aby k tomu mohlo dojít, musí klienti Etherea nejprve přijmout novou datovou strukturu pro ukládání dat stavu Etherea, která umožní předávání malých „svědků“ k datům mezi peery a jejich použití k ověřování bloků namísto ověřování bloků vůči lokálním databázím. Současným návrhem je rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), který nahradil dřívější návrh [Verkle tree](/roadmap/verkle-trees/). Vyžaduje se také [oddělení navrhovatele a tvůrce](/roadmap/pbs/), protože to umožňuje, aby tvůrci bloků byli specializovanými uzly s výkonnějším hardwarem, a právě ti vyžadují přístup k úplným datům stavu.
+Aby se tak stalo, musí klienti Etherea nejprve přijmout novou datovou strukturu pro ukládání dat stavu Etherea, která umožňuje předávání malých „svědků“ o datech mezi peery a jejich použití k ověřování bloků namísto ověřování bloků vůči lokálním databázím. Současným návrhem je rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), který nahradil dřívější návrh [Verkle tree](/roadmap/verkle-trees/). Vyžaduje se také [oddělení navrhovatele a tvůrce (PBS)](/roadmap/pbs/), protože to umožňuje, aby tvůrci bloků byli specializovanými uzly s výkonnějším hardwarem, a právě ti vyžadují přístup k úplným datům stavu.
 
 <ExpandableCard title="Proč je v pořádku spoléhat se na méně navrhovatelů bloků?" eventCategory="/roadmap/statelessness" eventName="clicked why is it OK to rely on fewer block proposers?">
 
@@ -88,7 +88,7 @@ Silná bezstavovost byla zkoumna výzkumníky, ale v současné době se neoček
 
 ## Současný pokrok {#current-progress}
 
-Částečná exspirace historie byla spuštěna v červenci 2025, což exekučním klientům umožnilo zahodit historii z doby před Mergem. Slabá bezstavovost, průběžná exspirace historie a exspirace stavu jsou stále ve fázi výzkumu a očekává se, že budou spuštěny za několik let. Neexistuje žádná záruka, že budou implementovány všechny tyto návrhy, například pokud bude exspirace stavu implementována jako první, možná nebude nutné implementovat také exspiraci historie. Existují také další položky roadmapy, jako je nový strom stavu (v současnosti navrhovaný jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) a [oddělení navrhovatele a tvůrce](/roadmap/pbs), které musí být dokončeny jako první.
+Částečná exspirace historie byla nasazena v červenci 2025, což exekučním klientům umožňuje zahodit historii z doby před Merge. Slabá bezstavovost, průběžná exspirace historie a exspirace stavu jsou stále ve fázi výzkumu a očekává se, že budou nasazeny za několik let. Neexistuje žádná záruka, že všechny tyto návrhy budou implementovány; například pokud bude nejprve implementována exspirace stavu, možná nebude nutné implementovat i exspiraci historie. Existují také další položky roadmapy, jako je nový strom stavu (v současnosti navrhovaný jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) a [oddělení navrhovatele a tvůrce](/roadmap/pbs), které musí být dokončeny jako první.
 
 ## Další čtení {#further-reading}
 

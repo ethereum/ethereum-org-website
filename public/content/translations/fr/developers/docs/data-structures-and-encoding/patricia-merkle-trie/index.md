@@ -11,7 +11,7 @@ La structure de données d'Ethereum est un « trie de Merkle Patricia modifié �
 
 Un trie de Merkle Patricia est déterministe et vérifiable cryptographiquement : la seule façon de générer une racine d'état est de la calculer à partir de chaque élément individuel de l'état, et il est facile de prouver que deux états sont identiques en comparant le hash racine et les hashs qui y ont conduit (_une preuve de Merkle_). Inversement, il n'y a aucun moyen de créer deux états différents avec le même hash racine, et toute tentative de modifier l'état avec des valeurs différentes entraînera un hash de racine d'état différent. Théoriquement, cette structure offre le « Saint Graal » de l'efficacité `O(log(n))` pour les insertions, les recherches et les suppressions.
 
-Ethereum prévoit de remplacer ce trie par un nouvel arbre d'état, actuellement proposé sous la forme d'un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Une proposition antérieure visant à utiliser un [arbre de Verkle](/roadmap/verkle-trees/) a été écartée.
+Ethereum prévoit de remplacer ce trie par un nouvel arbre d'état, actuellement proposé sous la forme d'un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Une proposition antérieure d'utiliser un [arbre de Verkle](/roadmap/verkle-trees/) a été mise de côté.
 
 ## Prérequis {#prerequisites}
 
@@ -22,7 +22,7 @@ Pour mieux comprendre cette page, il serait utile d'avoir des connaissances de b
 Dans un trie radix de base, chaque nœud se présente comme suit :
 
 ```
-[i_0, i_1 ... i_n, valeur]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Où `i_0 ... i_n` représentent les symboles de l'alphabet (souvent binaire ou hexadécimal), `value` est la valeur terminale au niveau du nœud, et les valeurs dans les créneaux `i_0, i_1 ... i_n` sont soit `NULL` soit des pointeurs vers (dans notre cas, des hashs de) d'autres nœuds. Cela forme un stockage `(key, value)` de base.
