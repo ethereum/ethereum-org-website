@@ -33,9 +33,9 @@ Với EIP này, người dùng có thể chọn tham gia vào các ví có thể
 
 ### Tăng số dư hiệu dụng tối đa {#7251}
 
-Số dư hiệu dụng hiện tại của trình xác thực chính xác là 32 ETH. Đây là số tiền tối thiểu cần thiết để tham gia vào đồng thuận nhưng đồng thời cũng là mức tối đa mà một trình xác thực duy nhất có thể đặt cọc.
+Trước Pectra, số dư hiệu dụng tối đa của một trình xác thực là 32 ETH. Đó là số tiền tối thiểu cần thiết để tham gia vào đồng thuận nhưng đồng thời cũng là mức tối đa có thể được tính vào khoản đặt cọc của một trình xác thực duy nhất. Tổng số dư của một trình xác thực có thể tăng lên trên 32 ETH thông qua các phần thưởng, nhưng bất kỳ khoản nào trên 32 ETH đều không được tính vào số dư hiệu dụng của nó và không kiếm được thêm phần thưởng nào.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) nâng số dư hiệu dụng tối đa có thể lên 2048 ETH, nghĩa là một trình xác thực duy nhất hiện có thể đặt cọc từ 32 đến 2048 ETH. Thay vì bội số của 32, người đặt cọc hiện có thể chọn một lượng ETH tùy ý để đặt cọc và nhận phần thưởng trên mỗi 1 ETH vượt quá mức tối thiểu. Ví dụ: nếu số dư của trình xác thực tăng lên cùng với phần thưởng của họ thành 33 ETH, thì 1 ETH bổ sung cũng được coi là một phần của số dư hiệu dụng và nhận được phần thưởng.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) nâng số dư hiệu dụng tối đa có thể lên 2048 ETH cho các trình xác thực có thông tin xác thực rút tiền `0x02` (tích lũy), nghĩa là một trình xác thực như vậy hiện có thể đặt cọc từ 32 đến 2048 ETH. Các trình xác thực có thông tin xác thực `0x01` giữ nguyên mức tối đa 32 ETH. Thay vì bội số của 32, những người đặt cọc hiện có thể chọn một lượng ETH tùy ý để đặt cọc và nhận phần thưởng trên mỗi 1 ETH vượt quá mức tối thiểu. Ví dụ: nếu số dư của một trình xác thực tăng cùng với phần thưởng của họ lên 33 ETH, thì 1 ETH bổ sung cũng được coi là một phần của số dư hiệu dụng và nhận được phần thưởng.
 
 Nhưng lợi ích của một hệ thống phần thưởng tốt hơn cho các trình xác thực chỉ là một phần của cải tiến này. [Người đặt cọc](/staking/) chạy nhiều trình xác thực hiện có thể tổng hợp chúng thành một trình xác thực duy nhất, điều này cho phép vận hành dễ dàng hơn và giảm chi phí mạng lưới. Bởi vì mọi trình xác thực trong Chuỗi Beacon đều gửi một chữ ký trong mỗi kỷ nguyên, các yêu cầu về băng thông sẽ tăng lên khi có nhiều trình xác thực hơn và một lượng lớn chữ ký cần được truyền đi. Việc tổng hợp các trình xác thực sẽ giảm tải cho mạng lưới và mở ra các tùy chọn mở rộng quy mô mới trong khi vẫn giữ nguyên tính bảo mật kinh tế.
 
@@ -55,13 +55,13 @@ Trước khi giới thiệu [các khối dữ liệu trong bản nâng cấp Den
 
 ### Các lối thoát có thể kích hoạt từ lớp thực thi {#7002}
 
-Hiện tại, việc thoát một trình xác thực và [rút ETH đã đặt cọc](/staking/withdrawals/) là một hoạt động của lớp đồng thuận yêu cầu một khóa trình xác thực đang hoạt động, cùng một khóa BLS được trình xác thực sử dụng để thực hiện các nhiệm vụ đang hoạt động như chứng thực. Thông tin xác thực rút tiền là một khóa lạnh riêng biệt nhận khoản đặt cọc đã thoát nhưng không thể kích hoạt việc thoát. Cách duy nhất để người đặt cọc thoát là gửi một thông điệp đặc biệt đến mạng lưới Chuỗi Beacon được ký bằng khóa trình xác thực đang hoạt động. Điều này gây hạn chế trong các tình huống mà thông tin xác thực rút tiền và khóa trình xác thực được nắm giữ bởi các thực thể khác nhau hoặc khi khóa trình xác thực bị mất.
+Trước Pectra, việc thoát một trình xác thực và [rút ETH đã đặt cọc](/staking/withdrawals/) là một hoạt động của lớp đồng thuận yêu cầu một khóa trình xác thực đang hoạt động, cùng một khóa BLS được trình xác thực sử dụng để thực hiện các nhiệm vụ đang hoạt động như chứng thực. Thông tin xác thực rút tiền là một khóa lạnh riêng biệt nhận khoản đặt cọc đã thoát nhưng không thể kích hoạt việc thoát. Cách duy nhất để những người đặt cọc thoát là gửi một thông điệp đặc biệt đến mạng lưới Chuỗi Beacon được ký bằng khóa trình xác thực đang hoạt động. Điều này gây hạn chế trong các tình huống mà thông tin xác thực rút tiền và khóa trình xác thực được nắm giữ bởi các thực thể khác nhau hoặc khi khóa trình xác thực bị mất.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) giới thiệu một hợp đồng mới có thể được sử dụng để kích hoạt việc thoát bằng cách sử dụng thông tin xác thực rút tiền của lớp thực thi. Người đặt cọc sẽ có thể thoát trình xác thực của họ bằng cách gọi một hàm trong hợp đồng đặc biệt này mà không cần khóa ký trình xác thực của họ hoặc quyền truy cập vào Chuỗi Beacon. Quan trọng là, việc cho phép rút tiền của trình xác thực trên chuỗi cho phép các giao thức đặt cọc với các giả định tin cậy được giảm bớt đối với các nhà điều hành nút.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) giới thiệu một hợp đồng mới có thể được sử dụng để kích hoạt việc thoát bằng cách sử dụng thông tin xác thực rút tiền của lớp thực thi. Những người đặt cọc có thể thoát trình xác thực của họ bằng cách gọi một hàm trong hợp đồng đặc biệt này mà không cần khóa ký trình xác thực của họ hoặc quyền truy cập vào Chuỗi Beacon. Quan trọng là, việc cho phép rút tiền của trình xác thực trên chuỗi cho phép các giao thức đặt cọc giảm bớt các giả định tin cậy đối với các nhà điều hành nút.
 
 ### Tiền gửi của trình xác thực trên chuỗi {#6110}
 
-Tiền gửi của trình xác thực hiện được xử lý bởi [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), đây là một hàm trên Chuỗi Beacon lấy dữ liệu từ lớp thực thi. Đây là một loại nợ kỹ thuật từ thời điểm trước The Merge khi Chuỗi Beacon là một mạng lưới riêng biệt và phải quan tâm đến các đợt tổ chức lại Bằng chứng công việc (PoW). 
+Trước Pectra, các khoản tiền gửi của trình xác thực được xử lý bởi [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), đây là một hàm trên Chuỗi Beacon lấy dữ liệu từ lớp thực thi. Nó giống như một khoản nợ kỹ thuật từ thời điểm trước The Merge khi Chuỗi Beacon là một mạng lưới riêng biệt và phải quan tâm đến các đợt tổ chức lại của bằng chứng công việc. 
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) là một cách mới để chuyển tiền gửi từ lớp thực thi sang lớp đồng thuận, cho phép xử lý tức thì với độ phức tạp triển khai ít hơn. Đây là một cách an toàn hơn để xử lý các khoản tiền gửi gốc cho Ethereum đã hợp nhất. Nó cũng giúp giao thức bắt kịp tương lai vì nó không yêu cầu các khoản tiền gửi lịch sử để khởi động nút, điều này cần thiết cho việc hết hạn lịch sử.
 
@@ -106,7 +106,7 @@ Có, bản nâng cấp Pectra yêu cầu cập nhật cho cả [ứng dụng kh�
 - **Không cần thực hiện hành động nào đối với ETH của bạn**: Sau bản nâng cấp Pectra của Ethereum, không cần phải chuyển đổi hoặc nâng cấp ETH của bạn. Số dư tài khoản của bạn sẽ giữ nguyên và ETH bạn hiện đang nắm giữ sẽ vẫn có thể truy cập được ở dạng hiện tại sau phân nhánh cứng.
 - **Cảnh giác với các trò lừa đảo!** <Emoji text="⚠️" /> **bất kỳ ai hướng dẫn bạn "nâng cấp" ETH của mình đều đang cố gắng lừa đảo bạn.** Bạn không cần phải làm gì liên quan đến bản nâng cấp này. Tài sản của bạn sẽ hoàn toàn không bị ảnh hưởng. Hãy nhớ rằng, việc luôn cập nhật thông tin là cách phòng vệ tốt nhất chống lại các trò lừa đảo.
 
-[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/)
+[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/scams/)
 
 ## Bạn thích học qua hình ảnh hơn? {#visual-learner}
 

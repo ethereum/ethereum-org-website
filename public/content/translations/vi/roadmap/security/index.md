@@ -61,7 +61,7 @@ Tổ chức Ethereum đã thành lập một **nhóm Bảo mật Hậu lượng 
 
 [Giao dịch Khung (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) được [lên lịch đưa vào Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Chúng sẽ cho phép các tài khoản chọn cách xác minh giao dịch thông qua [trừu tượng hóa tài khoản](/roadmap/account-abstraction/) gốc, mang lại cho các ví một lộ trình để áp dụng các chữ ký an toàn lượng tử. Đó là một bước tiến, không phải là một cuộc di chuyển trên toàn mạng lưới.
 
-Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) là nửa đầu năm 2027 cho các giao dịch kháng lượng tử trên Mạng chính, với phía trình xác thực sẵn sàng theo sau. Đây là một mục tiêu, không phải là ngày nâng cấp đã được xác nhận.
+Tính đến tháng 12 năm 2026, [mục tiêu trong kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) là nửa đầu năm 2027 cho một lớp cơ sở Ethereum hậu lượng tử, bắt đầu với các tài khoản an toàn lượng tử tùy chọn trong Hegotá. Cách các trình xác thực sẽ chuyển sang các chữ ký an toàn lượng tử, và trong bản nâng cấp nào, vẫn chưa được quyết định. Đây là các mục tiêu, không phải là ngày nâng cấp đã được xác nhận hay thời hạn cho người dùng ví.
 
 <ExpandableCard title="Máy tính lượng tử hiện nay có thể đánh cắp ETH của tôi không?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

@@ -57,7 +57,7 @@ Vấn đề với việc mở rộng quy mô tổng hợp bằng cách tăng s�
 
 ## Tiến độ hiện tại {#current-progress}
 
-SSF đang trong giai đoạn nghiên cứu. Nó dự kiến sẽ không được triển khai trong vài năm tới, có khả năng là sau các bản nâng cấp quan trọng khác như một cây trạng thái mới (hiện được đề xuất dưới dạng cây nhị phân trong [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) và [danksharding](/roadmap/danksharding/).
+SSF đang trong giai đoạn nghiên cứu. Dự kiến sẽ mất vài năm nữa mới có thể ra mắt, có khả năng là sau các bản nâng cấp quan trọng khác như một cây trạng thái mới (hiện được đề xuất dưới dạng cây nhị phân phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) và [danksharding](/roadmap/danksharding/).
 
 ## Đọc thêm {#further-reading}
 

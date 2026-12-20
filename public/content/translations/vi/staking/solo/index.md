@@ -60,7 +60,7 @@ Kể từ khi bản nâng cấp Fusaka giới thiệu PeerDAS, một nút đặt
 <ExpandableCard title="Quản lý khóa an toàn" eventCategory="SoloStaking" eventName="clicked secure key management">
 Giống như cách các khóa riêng tư bảo mật địa chỉ Ethereum của bạn, bạn sẽ cần tạo các khóa dành riêng cho trình xác thực của mình. Bạn phải hiểu cách giữ an toàn và bảo mật cho bất kỳ cụm từ hạt giống hoặc khóa riêng tư nào.{' '}
 
-[Bảo mật Ethereum và phòng chống lừa đảo](/security/)
+[Bảo mật Ethereum và phòng chống lừa đảo](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Bảo trì" eventCategory="SoloStaking" eventName="clicked maintenance">

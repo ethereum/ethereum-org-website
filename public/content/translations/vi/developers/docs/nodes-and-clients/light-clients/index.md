@@ -51,7 +51,7 @@ Theo hiểu biết của chúng tôi, chưa có bản nào trong số này đư�
 
 Cũng có rất nhiều công việc đang được thực hiện để cải thiện các cách mà máy khách nhẹ có thể truy cập dữ liệu Ethereum. Hiện tại, các máy khách nhẹ dựa vào các yêu cầu RPC đến các nút đầy đủ bằng cách sử dụng mô hình máy khách/máy chủ. [Portal Network](/developers/docs/networking-layer/portal-network/) ban đầu được thiết kế để phục vụ dữ liệu này cho các máy khách nhẹ qua một mạng lưới ngang hàng, nhưng quá trình phát triển của nó hiện tập trung vào việc phục vụ lịch sử của các khối trong quá khứ.
 
-Các mục khác trong [lộ trình](/roadmap/) như một cây trạng thái mới (hiện được đề xuất dưới dạng cây nhị phân trong [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) và [tính phi trạng thái](/roadmap/statelessness/) cuối cùng sẽ mang lại các đảm bảo bảo mật của máy khách nhẹ ngang bằng với các máy khách đầy đủ.
+Các mục [lộ trình](/roadmap/) khác như một cây trạng thái mới (hiện được đề xuất là một cây nhị phân được phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) và [tính phi trạng thái](/roadmap/statelessness/) cuối cùng sẽ giúp các đảm bảo bảo mật của máy khách nhẹ ngang bằng với các máy khách đầy đủ.
 
 ## Đọc thêm {#further-reading}
 

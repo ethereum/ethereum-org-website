@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/fusaka/peerdas/index.md",
-  "generatedAt": "2026-11-20T02:20:18.832Z",
-  "rootHash": "10e68372cb79",
+  "generatedAt": "2026-12-20T15:19:52.701Z",
+  "rootHash": "5cf9e8d76d40",
   "tree": {
-    "contentHash": "b9f3f952f9c3",
+    "contentHash": "73ec99c49077",
     "anchorHash": "c7a7d3ffc879",
     "children": {
       "frontmatter:title": {
@@ -306,7 +306,7 @@
         ]
       },
       "bpo": {
-        "contentHash": "9ca80c968427",
+        "contentHash": "20bccdefad25",
         "anchorHash": "35b5a904c7e0",
         "labelHash": "1e44c3a48a03",
         "children": {
@@ -315,7 +315,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:2": {
-            "contentHash": "e95f02314ea5",
+            "contentHash": "93d79dfeb92d",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
@@ -331,7 +331,7 @@
             "anchorHash": "395be300b7ec"
           },
           "prose:4": {
-            "contentHash": "4538a7c8a6f5",
+            "contentHash": "b3e233302e62",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -452,5 +452,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "a5e622b8c76898f296518509dc1c5fa1454dc0ee"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

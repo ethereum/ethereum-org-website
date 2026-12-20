@@ -91,7 +91,7 @@ Hầu hết các khối Ethereum hiện đang được lắp ráp bởi một s�
 
 ### Sự gia tăng trạng thái và tính phi trạng thái {#state-growth-and-statelessness}
 
-Mỗi nút đầy đủ đều lưu trữ trạng thái của Ethereum, vì vậy tốc độ gia tăng của trạng thái đó thiết lập mức sàn cho chi phí chạy một nút. Trong ngắn hạn, nghiên cứu tập trung vào việc định giá lại các hoạt động tạo ra trạng thái và hết hạn lịch sử mà các nút không còn cần phải giữ lại. Trong dài hạn, kế hoạch là thay thế cây Merkle-Patricia hệ cơ số 16 của Ethereum bằng một cây nhị phân tạo ra các bằng chứng nhỏ hơn nhiều, và tiến tới tính phi trạng thái, để một nút có thể xác minh các khối mà không cần giữ toàn bộ trạng thái. Các công trình trước đây trong lĩnh vực này giả định sử dụng cây Verkle; đề xuất hiện tại là một cây nhị phân thống nhất, kế thừa lịch trình Gas bằng chứng dữ liệu được chỉ định cho hướng nghiên cứu trước đó.
+Mọi nút đầy đủ đều lưu trữ trạng thái của Ethereum, vì vậy tốc độ gia tăng của trạng thái đó thiết lập mức sàn cho chi phí chạy một nút. Trong ngắn hạn, nghiên cứu tập trung vào việc định giá lại các hoạt động tạo ra trạng thái và làm hết hạn lịch sử mà các nút không còn cần phải giữ lại. Trong dài hạn, kế hoạch là thay thế cây tiền tố Merkle Patricia cơ số 16 của Ethereum bằng một cây nhị phân tạo ra các bằng chứng nhỏ hơn nhiều, và tiến tới tính phi trạng thái, để một nút có thể xác minh các khối mà không cần giữ toàn bộ trạng thái. Các công việc trước đây trong lĩnh vực này giả định sử dụng cây Verkle; đề xuất hiện tại là một cây nhị phân được phân vùng ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), giúp giữ nguyên biểu phí Gas.
 
 #### Tài liệu đọc thêm {#background-reading-22}
 
@@ -100,8 +100,8 @@ Mỗi nút đầy đủ đều lưu trữ trạng thái của Ethereum, vì vậ
 
 #### Nghiên cứu gần đây {#recent-research-22}
 
-- [EIP-7864: Trạng thái Ethereum sử dụng cây nhị phân thống nhất](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Những thay đổi về chi phí Gas của tính phi trạng thái](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Cây nhị phân được phân vùng](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Di chuyển trạng thái ngoại tuyến sang PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Tại sao trạng thái phi tập trung lại quan trọng đối với Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Mật mã học hậu lượng tử {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Ví Ethereum có thể là tiện ích mở rộng trình duyệt, ứng dụng 
 #### Tài liệu đọc thêm {#background-reading-7}
 
 - [Giới thiệu về Ví](/wallets/)
-- [Giới thiệu về bảo mật Ví](/security/)
+- [Giới thiệu về bảo mật Ví](/security/ethereum/)
 - [Trừu tượng hóa tài khoản](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Bảo mật trên Ethresear.ch](https://ethresear.ch/c/security/25)

@@ -23,7 +23,7 @@ Một loại giao dịch mới cho phép các nhà cung cấp bản cuộn lưu 
 - **Không cần thực hiện hành động nào đối với ETH của bạn**: Sau bản nâng cấp Dencun của Ethereum, bạn không cần phải chuyển đổi hoặc nâng cấp ETH của mình. Số dư Tài khoản của bạn sẽ giữ nguyên và số ETH bạn hiện đang nắm giữ vẫn có thể truy cập được ở dạng hiện tại sau Phân nhánh cứng.
 - **Cảnh giác với lừa đảo!** <Emoji text="⚠️" /> **bất kỳ ai hướng dẫn bạn "nâng cấp" ETH của mình đều đang cố lừa đảo bạn.** Bạn không cần phải làm bất cứ điều gì liên quan đến bản nâng cấp này. Tài sản của bạn sẽ hoàn toàn không bị ảnh hưởng. Hãy nhớ rằng, luôn cập nhật thông tin là cách phòng vệ tốt nhất chống lại các trò lừa đảo.
 
-[Tìm hiểu thêm về cách nhận biết và phòng tránh lừa đảo](/security/)
+[Tìm hiểu thêm về cách nhận biết và phòng tránh lừa đảo](/security/scams/)
 
 ## Bản nâng cấp mạng lưới Dencun giải quyết vấn đề gì? {#network-impact}
 
@@ -69,8 +69,8 @@ Các máy khách đồng thuận xử lý phần mềm _trình xác thực_, t�
 
 ## Cancun-Deneb (Dencun) ảnh hưởng như thế nào đến các mạng thử nghiệm Ethereum? {#testnet-impact}
 
-- Các mạng phát triển (devnet), Sepolia và Holesky đều đã trải qua bản nâng cấp Dencun và có Proto-Danksharding hoạt động đầy đủ
-- Các nhà phát triển bản cuộn có thể sử dụng các mạng lưới này để thử nghiệm EIP-4844
+- Các mạng phát triển, Sepolia và Holesky đều đã trải qua bản nâng cấp Dencun và chạy Proto-Danksharding. Holesky kể từ đó đã [ngừng hoạt động](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia được khuyến nghị cho các thử nghiệm ứng dụng và công cụ, bao gồm cả EIP-4844. Hoodi cũng hỗ trợ các khối dữ liệu và được dành cho việc thử nghiệm giao thức và cơ sở hạ tầng.
 - Hầu hết người dùng sẽ hoàn toàn không bị ảnh hưởng bởi thay đổi này đối với mỗi mạng thử nghiệm
 
 ## Liệu tất cả các giao dịch trên L2 hiện nay sẽ sử dụng không gian khối dữ liệu tạm thời hay bạn sẽ có thể lựa chọn? {#calldata-vs-blobs}
