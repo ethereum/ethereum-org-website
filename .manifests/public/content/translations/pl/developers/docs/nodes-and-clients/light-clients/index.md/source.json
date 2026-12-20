@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/nodes-and-clients/light-clients/index.md",
-  "generatedAt": "2026-11-27T10:19:26.035Z",
-  "rootHash": "0902a2011b5a",
+  "generatedAt": "2026-12-20T15:15:52.028Z",
+  "rootHash": "5f9c7acf4aed",
   "tree": {
-    "contentHash": "ab3b5ba8f79b",
-    "anchorHash": "bf3a1d856746",
+    "contentHash": "83625a743aa7",
+    "anchorHash": "cdcc31871da0",
     "children": {
       "frontmatter:title": {
         "contentHash": "499190d80be6",
@@ -118,8 +118,8 @@
         ]
       },
       "current-state-of-development": {
-        "contentHash": "4abe038543b7",
-        "anchorHash": "5c89d3f65f99",
+        "contentHash": "15b482b0d3b1",
+        "anchorHash": "3cb253d06e51",
         "labelHash": "96f4091057cd",
         "children": {
           "_label": {
@@ -175,12 +175,12 @@
             "anchorHash": "0d9f7701bb4e"
           },
           "prose:14": {
-            "contentHash": "a76ab70d9c7e",
+            "contentHash": "89d72d175542",
             "anchorHash": "e3b0c44298fc"
           },
           "link:6": {
-            "contentHash": "f7b332825bb2",
-            "anchorHash": "d95e7bf1ea74"
+            "contentHash": "70de463e747e",
+            "anchorHash": "858a2069f2b6"
           },
           "prose:15": {
             "contentHash": "177e9e7313d9",
@@ -286,5 +286,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

@@ -97,7 +97,7 @@ Bezpečnost Etherea pochází z [důkazu podílem (PoS)](/glossary/#pos). Systé
 
 Bezpečnostní problémy týkající se NFT nejčastěji souvisejí s phishingovými podvody, zranitelnostmi chytrých kontraktů nebo chybami uživatelů (jako je neúmyslné odhalení soukromých klíčů), což činí dobrou bezpečnost peněženky pro majitele NFT kritickou.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Více o bezpečnosti
 </ButtonLink>
 

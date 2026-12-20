@@ -69,11 +69,11 @@ Přímým dopadem na uživatele (zejména uživatele vrstvy 2 (l2)) jsou nižš�
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Síť bude teoreticky schopna zpracovat 8x více blobů, ale nárůst blobů je změna, kterou je třeba řádně otestovat a bezpečně provést postupným způsobem. Testnety poskytují dostatečnou jistotu pro nasazení funkcí na Mainnet, ale před povolením výrazně vyššího počtu blobů musíme zajistit stabilitu p2p sítě. 
+Síť může teoreticky zpracovat 8x více blobů, ale navýšení počtu blobů je změna, kterou je třeba řádně otestovat a bezpečně provést postupnými kroky. Testnety poskytují dostatečnou jistotu pro nasazení těchto funkcí na Mainnet, ale před povolením výrazně vyššího počtu blobů musíme zajistit stabilitu p2p sítě. 
 
 K postupnému zvyšování cílového počtu blobů na blok bez přetížení sítě zavádí Fusaka forky **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Na rozdíl od běžných forků, které vyžadují širokou koordinaci ekosystému, dohodu a aktualizace softwaru, jsou [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) předprogramované aktualizace, které v průběhu času zvyšují maximální počet blobů bez nutnosti zásahu.
 
-To znamená, že bezprostředně po aktivaci aktualizace Fusaka a spuštění PeerDAS zůstane počet blobů nezměněn. Počet blobů se začne každých několik týdnů zdvojnásobovat, dokud nedosáhne maxima 48, zatímco vývojáři budou monitorovat, aby zajistili, že mechanismus funguje podle očekávání a nemá nepříznivé účinky na uzly provozující síť.
+Když byla 3. prosince 2025 aktivována Fusaka a spuštěn PeerDAS, počet blobů zůstal nezměněn. Dva BPO forky ho pak navýšily: BPO1 9. prosince 2025 (cíl 10, max. 15) a BPO2 7. ledna 2026 (cíl 14, max. 21). Vývojáři síť monitorují, aby se ujistili, že žádné navýšení nemá nepříznivé dopady na uzly, které ji provozují. Nejsou naplánovány žádné další BPO forky na Mainnetu.
 
 ## Budoucí směřování {#future-directions}
 

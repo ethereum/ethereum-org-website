@@ -41,6 +41,8 @@ Udhanifu wa akaunti hutatua hili kwa kutumia mkataba mahiri kushikilia mali na k
 
 Kwa mfano, funguo za nakala rudufu zinaweza kuongezwa kwenye mkoba, kuwezesha ubadilishaji wa ufunguo ikiwa ufunguo wa msingi umeingiliwa. Kila ufunguo unaweza kulindwa kwa njia tofauti au kusambazwa miongoni mwa watu wanaoaminika, na kuongeza usalama kwa kiasi kikubwa. Sheria za ziada za mkoba zinaweza kupunguza uharibifu kutokana na kufichuliwa kwa ufunguo, kama vile kuhitaji saini nyingi kwa miamala ya thamani ya juu au kuzuia miamala kwa anwani zinazoaminika.
 
+Sheria moja ambayo akaunti janja inaweza kubadilisha ni jinsi inavyokagua sahihi. Kwa mfano, akaunti inaweza kukubali mbinu mpya ya kusaini huku ikihifadhi anwani ile ile. Ufunguo wa zamani ambao bado una ruhusa ya kuhamisha fedha unasalia kuwa njia ya kuingia. [Jinsi Ethereum inavyotayarisha akaunti kwa ajili ya kompyuta za kwanta](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Matumizi bora ya mtumiaji {#better-user-experience}
 
 Udhanifu wa akaunti huongeza sana matumizi ya mtumiaji na usalama kwa kusaidia mikoba ya mkataba mahiri katika kiwango cha itifaki. Wasanidi wanaweza kubuni kwa uhuru, kuboresha ukusanyaji wa miamala kwa kasi na ufanisi. Mabadilishano rahisi yanaweza kuwa shughuli za kubofya mara moja, na kuboresha sana urahisi wa matumizi.
@@ -53,17 +55,20 @@ Kwa sasa, mikoba ya mkataba mahiri ni changamoto kutekeleza kwani inategemea msi
 
 ### EIP-4337: Udhanifu wa akaunti bila mabadiliko ya itifaki {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 huwezesha usaidizi wa asili wa mkoba wa mkataba mahiri bila kurekebisha itifaki kuu ya Ethereum. Inaleta vipengee vya `UserOperation` vilivyokusanywa katika makundi ya miamala na wathibitishaji, na kurahisisha uundaji wa mkoba. Mkataba wa EntryPoint wa EIP-4337 ulitumwa kwenye Mtandao Mkuu wa Ethereum mnamo tarehe 1 Machi 2023 na umewezesha uundaji wa zaidi ya mikoba mahiri milioni 26 na UserOperations milioni 170.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) huwezesha mikoba ya mkataba mahiri bila kubadilisha itifaki kuu ya Ethereum. Watumiaji huwasilisha vipengee vya `UserOperation`, ambavyo vifungashaji huvifungasha kuwa miamala ili kujumuishwa kwenye kitalu. Mkataba wa EntryPoint wa ERC-4337 ulisambazwa kwa mara ya kwanza kwenye Mtandao Mkuu wa Ethereum mnamo Machi 2023.
 
 ## Maendeleo ya sasa {#current-progress}
 
-Kama sehemu ya uboreshaji wa Pectra wa Ethereum, EIP-7702 imepangwa kufanyika Mei 7, 2025. EIP-4337 imepitishwa kwa kiasi kikubwa, [na zaidi ya akaunti mahiri milioni 26 zilizotumwa na zaidi ya UserOperations milioni 170 zilizochakatwa](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) ilianza kutumika pamoja na uboreshaji wa Pectra mnamo Mei 7, 2025, na kuruhusu EOAs zilizopo kutumia msimbo wa mkataba mahiri. EIP-4337 imepitishwa kwa upana; [dashibodi ya upitishaji wa ERC-4337](https://www.bundlebear.com/erc4337-overview/all) hufuatilia matumizi ya sasa.
+
+Hatua inayofuata ni [miamala ya fremu](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), ambayo huruhusu akaunti kujiamulia yenyewe kile kinachohesabiwa kama muamala halali na jinsi gesi yake inavyolipwa. Miamala ya fremu kwa sasa imeratibiwa kwa ajili ya uboreshaji wa Hegotá, ambao bado hauna tarehe ya uanzishaji.
 
 ## Usomaji zaidi {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Nyaraka za EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Nyaraka za EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Nyaraka za EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Dashibodi ya upitishaji wa ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["Njia ya Udhanifu wa Akaunti" ya Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blogu ya Vitalik kuhusu mikoba ya urejeshaji wa kijamii](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

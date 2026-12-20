@@ -60,7 +60,7 @@ Da das Fusaka-Upgrade PeerDAS eingeführt hat, muss ein Staking-Knoten nur noch 
 <ExpandableCard title="Sichere Schlüsselverwaltung" eventCategory="SoloStaking" eventName="clicked secure key management">
 Genauso wie private Schlüssel Ihre Ethereum-Adresse sichern, müssen Sie Schlüssel speziell für Ihren Validator generieren. Sie müssen verstehen, wie Sie Seed-Phrasen oder private Schlüssel sicher aufbewahren.{' '}
 
-[Ethereum-Sicherheit und Betrugsprävention](/security/)
+[Ethereum-Sicherheit und Betrugsprävention](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Wartung" eventCategory="SoloStaking" eventName="clicked maintenance">

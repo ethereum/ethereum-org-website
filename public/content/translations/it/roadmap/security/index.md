@@ -61,7 +61,7 @@ La Fondazione Ethereum ha formato un **team per la sicurezza post-quantistica** 
 
 [Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
 
-A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per le transazioni resistenti ai computer quantistici sulla Mainnet, con il lato dei validatori pronto a seguire. Questo è un obiettivo, non una data di aggiornamento confermata.
+A dicembre 2026, l'[obiettivo nel piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per un livello base post-quantistico di Ethereum, iniziando con account quantum-safe opt-in in Hegotá. Come i validatori passeranno alle firme quantum-safe, e in quale aggiornamento, non è ancora stato deciso. Questi sono obiettivi, non date di aggiornamento confermate o scadenze per gli utenti dei portafogli.
 
 <ExpandableCard title="I computer quantistici possono rubare i miei ETH oggi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

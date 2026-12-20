@@ -11,7 +11,7 @@ Struktura danych Ethereum to „zmodyfikowane drzewo Merkle Patricia”, nazwane
 
 Drzewo Merkle Patricia jest deterministyczne i kryptograficznie weryfikowalne: jedynym sposobem na wygenerowanie korzenia stanu jest obliczenie go z każdego pojedynczego elementu stanu, a dwa identyczne stany można łatwo udowodnić, porównując hash korzenia i hashe, które do niego doprowadziły (_dowód Merklego_). Z drugiej strony, nie ma możliwości utworzenia dwóch różnych stanów z tym samym hashem korzenia, a każda próba modyfikacji stanu za pomocą innych wartości spowoduje powstanie innego hasha korzenia stanu. Teoretycznie struktura ta zapewnia „świętego Graala” wydajności `O(log(n))` dla wstawiania, wyszukiwania i usuwania.
 
-Ethereum planuje zastąpić to drzewo trie nowym drzewem stanu, obecnie proponowanym jako zunifikowane drzewo binarne w [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Wcześniejsza propozycja użycia [drzewa Verkle](/roadmap/verkle-trees/) została odłożona na bok.
+Ethereum planuje zastąpić to drzewo trie nowym drzewem stanu, obecnie proponowanym jako partycjonowane drzewo binarne w [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Wcześniejsza propozycja wykorzystania [drzewa Verkle](/roadmap/verkle-trees/) została odłożona.
 
 ## Wymagania wstępne {#prerequisites}
 
@@ -22,7 +22,7 @@ Aby lepiej zrozumieć tę stronę, pomocna będzie podstawowa wiedza na temat [h
 W podstawowym drzewie radix każdy węzeł wygląda następująco:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Gdzie `i_0 ... i_n` reprezentują symbole alfabetu (często binarne lub szesnastkowe), `value` jest wartością końcową w węźle, a wartości w slotach `i_0, i_1 ... i_n` to albo `NULL`, albo wskaźniki do (w naszym przypadku hashe) innych węzłów. Tworzy to podstawowy magazyn `(key, value)`.
@@ -170,7 +170,7 @@ Załóżmy, że chcemy mieć drzewo trie zawierające cztery pary ścieżka/wart
 Najpierw konwertujemy zarówno ścieżki, jak i wartości na `bytes`. Poniżej rzeczywiste reprezentacje bajtowe dla _ścieżek_ są oznaczone przez `<>`, chociaż _wartości_ są nadal pokazywane jako ciągi znaków, oznaczone przez `''`, dla łatwiejszego zrozumienia (one również byłyby w rzeczywistości `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Najpierw konwertujemy zarówno ścieżki, jak i wartości na `bytes`. Poniżej r
 Teraz budujemy takie drzewo trie z następującymi parami klucz/wartość w bazowej bazie danych:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

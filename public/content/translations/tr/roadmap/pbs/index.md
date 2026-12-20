@@ -1,19 +1,19 @@
 ---
 title: Teklifçi-oluşturucu ayrımı
-description: Ethereum doğrulayıcılarının blok oluşturma ve blok yayınlama sorumluluklarını nasıl ve neden ayıracaklarını öğrenin.
+description: "Ethereum doğrulayıcılarının blok oluşturmayı blok teklif etmekten nasıl ve neden ayırdığını ve protokole dahil edilmiş PBS'nin (ePBS) bunu protokole nasıl getirdiğini öğrenin."
 lang: tr
 template: roadmap
 ---
 
-Günümüz [Ethereum](/) doğrulayıcıları blokları oluşturur _ve_ yayınlar. Dedikodu ağı (gossip network) aracılığıyla duydukları işlemleri bir araya getirir ve Ethereum ağındaki eşlere gönderilen bir blok halinde paketlerler. **Teklifçi-oluşturucu ayrımı (PBS)**, bu görevleri birden fazla doğrulayıcı arasında böler. Blok oluşturucular, blokları oluşturmaktan ve her bir slotta bunları blok teklifçisine sunmaktan sorumlu hale gelir. Blok teklifçisi bloğun içeriğini göremez, sadece en kârlı olanı seçer ve bloğu eşlerine göndermeden önce blok oluşturucudan bir ücret alır (veya oluşturucu teklifçiye bir teklif öder).
+[Ethereum](/) ağında, her slotta bir blok teklif etmesi için bir doğrulayıcı seçilir. Bir teklif edici, bloğu yerel olarak oluşturabilir veya uzmanlaşmış bir oluşturucudan temin edebilir. Bu ayrıma **teklifçi-oluşturucu ayrımı (PBS)** denir. Bugün Ana Ağ üzerinde doğrulayıcılar, Ethereum protokolü dışındaki aktarıcılar (relay) aracılığıyla teklifler almak için [MEV-Boost](https://github.com/flashbots/mev-boost) kullanabilirler.
 
-Bu, birkaç nedenden dolayı önemli bir yükseltmedir. İlk olarak, protokol düzeyinde işlem sansürünü önlemek için fırsatlar yaratır. İkinci olarak, hobi amaçlı doğrulayıcıların, blok oluşturma kârlılıklarını daha iyi optimize edebilen kurumsal oyuncular tarafından rekabette geride bırakılmasını önler. Üçüncü olarak, Danksharding yükseltmelerini etkinleştirerek Ethereum'un ölçeklenmesine yardımcı olur.
+PBS'yi protokole dahil etmek (ePBS) birkaç nedenden dolayı önemlidir. İlk olarak, protokol düzeyinde işlem sansürüne direnmek için dahil etme listeleriyle birlikte çalışabilir. İkinci olarak, hobi amaçlı doğrulayıcıların, blok oluşturma kârlılıklarını daha iyi optimize edebilen kurumsal oyuncular tarafından rekabet dışı bırakılmasını önler. Üçüncü olarak, danksharding yükseltmelerini etkinleştirerek Ethereum'un ölçeklenmesine yardımcı olur.
 
 ## PBS ve sansür direnci {#pbs-and-censorship-resistance}
 
-Blok oluşturucuları ve blok teklifçilerini ayırmak, blok oluşturucuların işlemleri sansürlemesini çok daha zor hale getirir. Bunun nedeni, blok teklif edilmeden önce hiçbir sansürün gerçekleşmediğinden emin olmayı sağlayan nispeten karmaşık dahil etme kriterlerinin eklenebilmesidir. Blok teklifçisi, blok oluşturucudan ayrı bir varlık olduğu için, sansür uygulayan blok oluşturuculara karşı koruyucu rolünü üstlenebilir.
+Blok oluşturmayı blok teklif etmekten ayırmak, sansürü tek başına engellemez. Dahil etme listeleri, oluşturucuların geçerli işlemleri atlamasını zorlaştırmanın bir yoludur.
 
-Örneğin, doğrulayıcılar işlemlerden haberdar olduklarında ancak bunların bloklara dahil edildiğini görmediklerinde, bunları bir sonraki blokta olmazsa olmazlar olarak dayatabilmeleri için dahil etme listeleri sunulabilir. Dahil etme listesi, blok teklifçisinin yerel bellek havuzundan (haberdar olduğu işlemlerin listesi) oluşturulur ve bir blok teklif edilmeden hemen önce eşlerine gönderilir. Dahil etme listesindeki işlemlerden herhangi biri eksikse, teklif edici bloğu reddedebilir, teklif etmeden önce eksik işlemleri ekleyebilir veya teklif edip diğer doğrulayıcılar tarafından alındığında reddedilmesine izin verebilir. Bu fikrin, oluşturucuların mevcut blok alanını tam olarak kullanması gerektiğini ve kullanmazlarsa işlemlerin teklif edicinin dahil etme listesinden ekleneceğini ileri süren potansiyel olarak daha verimli bir versiyonu da vardır. Bu hala aktif bir araştırma alanıdır ve dahil etme listeleri için en uygun yapılandırma henüz belirlenmemiştir.
+Çatallanma seçimi ile zorunlu kılınan dahil etme listeleri ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)) kapsamında, bir doğrulayıcı komitesi yerel işlem havuzlarından işlem listeleri yayınlar. Onaylayan doğrulayıcılar, bloğun zamanında aldıkları listelerdeki uygun işlemleri içerip içermediğini kontrol eder. FOCIL, Hegotá yükseltmesi için önerilmişti, ancak çekirdek geliştiriciler Aralık 2026'da Hegotá için bunu reddetti.
 
 [Şifrelenmiş bellek havuzları](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3), oluşturucuların ve teklif edicilerin bir bloğa hangi işlemleri dahil ettiklerini blok yayınlanana kadar bilmelerini imkansız hale getirebilir.
 
@@ -36,11 +36,11 @@ Bireyler, karmaşık MEV stratejilerinin sunduğu artırılmış ödüller neden
 
 ## PBS ve Danksharding {#pbs-and-danksharding}
 
-Danksharding, Ethereum'un saniyede 100.000'den fazla işleme ölçeklenmesinin ve Rollup kullanıcıları için ücretleri en aza indirmesinin yoludur. PBS'ye dayanır çünkü 1 saniyeden daha kısa bir sürede 64 MB'a kadar Rollup verisi için kanıtları hesaplamak zorunda kalacak olan blok oluşturucuların iş yükünü artırır. Bu muhtemelen göreve oldukça önemli donanımlar ayırabilen uzmanlaşmış oluşturucular gerektirecektir. Ancak mevcut durumda, MEV çıkarımı nedeniyle blok oluşturma zaten daha karmaşık ve güçlü operatörler etrafında giderek daha fazla merkezileşebilir. Teklifçi-oluşturucu ayrımı, bu gerçeği benimsemenin ve blok doğrulama (önemli kısım) veya staking ödüllerinin dağıtımı üzerinde merkezileştirici bir güç uygulamasını önlemenin bir yoludur. Harika bir yan fayda, uzmanlaşmış blok oluşturucuların Danksharding için gerekli veri kanıtlarını hesaplamaya da istekli ve yetenekli olmalarıdır.
+Danksharding, Ethereum'un saniyede 100.000'den fazla işleme ölçeklenmesinin ve Rollup kullanıcıları için ücretleri en aza indirmesinin yoludur. PBS'ye dayanır çünkü her slotta çok daha büyük miktarlarda blob verisini işlemesi gerekecek olan blok oluşturucuların iş yükünü artırır. Bu muhtemelen, bu göreve oldukça önemli donanımlar ayırabilen uzmanlaşmış oluşturucular gerektirecektir. Ancak mevcut durumda, blok oluşturma zaten MEV çıkarımı nedeniyle daha gelişmiş ve güçlü operatörler etrafında giderek daha fazla merkezileşebilir. Teklifçi-oluşturucu ayrımı, bu gerçeği kabullenmenin ve blok doğrulama (önemli kısım) veya staking ödüllerinin dağıtımı üzerinde merkezileştirici bir güç uygulamasını önlemenin bir yoludur. Harika bir yan faydası da, uzmanlaşmış blok oluşturucuların danksharding'in gerektirdiği ekstra veri işini üstlenmeye istekli ve yetenekli olmalarıdır.
 
 ## Mevcut ilerleme {#current-progress}
 
-PBS ileri bir araştırma aşamasındadır, ancak Ethereum istemcilerinde prototiplenmeden önce çözülmesi gereken bazı önemli tasarım soruları hala mevcuttur. Henüz kesinleşmiş bir spesifikasyon yoktur. Bu, PBS'nin muhtemelen bir yıl veya daha fazla uzakta olduğu anlamına gelir. Araştırmanın en son [durumunu](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance) kontrol edin.
+Protokole dahil edilmiş teklifçi-oluşturucu ayrımı (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) bu ayrımı protokole getirir. Bu, [Glamsterdam yükseltmesinin](/roadmap/glamsterdam/#epbs) öne çıkan bir özelliğidir. Mevcut test ağı ve Ana Ağ takvimi için [Glamsterdam sayfasına](/roadmap/glamsterdam/) bakın.
 
 ## Daha Fazla Okuma {#further-reading}
 
@@ -48,3 +48,5 @@ PBS ileri bir araştırma aşamasındadır, ancak Ethereum istemcilerinde protot
 - [PBS dostu ücret piyasası tasarımları](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS ve sansür direnci](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Dahil etme listeleri](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Protokole Dahil Edilmiş Teklifçi-Oluşturucu Ayrımı](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Çatallanma Seçimi ile Zorunlu Kılınan Dahil Etme Listeleri (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

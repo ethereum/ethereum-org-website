@@ -97,7 +97,7 @@ summaryPoints:
 
 <span dir="ltr">NFTs</span> سے متعلق سیکیورٹی کے مسائل اکثر فشنگ سکیمز، سمارٹ کنٹریکٹ کی کمزوریوں یا صارف کی غلطیوں (جیسے نادانستہ طور پر نجی کلیدوں کو ظاہر کرنا) سے متعلق ہوتے ہیں، جس کی وجہ سے <span dir="ltr">NFT</span> مالکان کے لیے والیٹ کی اچھی سیکیورٹی انتہائی اہم ہو جاتی ہے۔
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   سیکیورٹی کے بارے میں مزید
 </ButtonLink>
 

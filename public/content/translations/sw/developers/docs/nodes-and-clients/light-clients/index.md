@@ -51,7 +51,7 @@ Kwa ufahamu wetu hakuna hata moja kati ya hizi inayochukuliwa kuwa tayari kwa uz
 
 Pia kuna kazi nyingi inayofanywa ili kuboresha njia ambazo viteja vyepesi vinaweza kufikia data ya Ethereum. Kwa sasa, viteja vyepesi hutegemea maombi ya RPC kwa nodi kamili kwa kutumia muundo wa kiteja/seva. [Potal Netwoki](/developers/docs/networking-layer/portal-network/) ilibuniwa kwanza kutoa data hii kwa viteja vyepesi kupitia mtandao wa rika-kwa-rika, lakini maendeleo yake sasa yanalenga kutoa historia ya vitalu vilivyopita.
 
-Vipengele vingine vya [ramani ya njia](/roadmap/) kama vile mti mpya wa hali (unaopendekezwa kwa sasa kama mti wa jozi katika [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) na [ubilahali](/roadmap/statelessness/) hatimaye vitaleta dhamana za usalama za viteja vyepesi sawa na zile za viteja kamili.
+Vipengele vingine vya [ramani ya njia](/roadmap/) kama vile mti mpya wa hali (unaopendekezwa kwa sasa kama mti wa jozi uliogawanywa katika [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) na [ubilahali](/roadmap/statelessness/) hatimaye vitaleta dhamana za usalama za viteja vyepesi kuwa sawa na zile za viteja kamili.
 
 ## Usomaji zaidi {#further-reading}
 

@@ -1,27 +1,13 @@
 ---
 title: "Ethereum'u Ölçeklendirmek"
-description: "Toplamalar, işlemleri zincir dışında bir araya getirerek kullanıcı için maliyetleri düşürür. Ancak, toplamaların şu anda verileri kullanma şekli çok pahalıdır ve işlemlerin ne kadar ucuz olabileceğini sınırlar. Proto-Danksharding bunu düzeltir."
+description: "Rollup'lar işlemleri zincir dışında bir araya getirerek kullanıcı için maliyetleri düşürür. Proto-Danksharding ile eklenen ve PeerDAS ile genişletilen blob'lar, Rollup'ların Ethereum'a gönderdiği verileri çok daha ucuz hale getirir."
 lang: tr
 image: /images/roadmap/roadmap-transactions.png
 alt: "Ethereum yol haritası"
 template: roadmap
 ---
 
-Ethereum, işlemleri bir araya getiren ve çıktıyı Ethereum'a gönderen [katman 2'ler](/layer-2/learn/#how-does-layer-2-work) (toplamalar olarak da bilinir) kullanılarak ölçeklendirilir. Toplamalar, Ethereum Ana Ağı'ndan sekiz kata kadar daha ucuz olsa da, son kullanıcılar için maliyetleri düşürmek amacıyla toplamaları daha da optimize etmek mümkündür. Toplamalar ayrıca, toplamalar olgunlaştıkça geliştiricilerin kaldırabileceği bazı merkezi bileşenlere dayanır.
-
-<Alert variant="update">
-<AlertContent>
-<AlertTitle className="mb-4">
-  İşlem maliyetleri
-</AlertTitle>
-  <ul style={{ marginBottom: 0 }}>
-    <li>Günümüzün toplamaları, Ethereum katman 1'den <strong>\~5-20 kat</strong> daha ucuzdur</li>
-    <li>ZK-toplamaları yakında ücretleri <strong>\~40-100 kat</strong> düşürecektir</li>
-    <li>Ethereum'da yapılacak olan yaklaşan değişiklikler, <strong>\~100-1000 kat</strong> daha fazla ölçeklendirme sağlayacaktır</li>
- <li style={{ marginBottom: 0 }}>Kullanıcılar, <strong>0,001 $'dan daha aza mal olan</strong> işlemlerden faydalanmalıdır</li>
-  </ul>
-</AlertContent>
-</Alert>
+Ethereum, işlemleri bir araya getiren ve çıktıyı Ethereum'a gönderen [katman 2'ler](/layer-2/learn/#how-does-layer-2-work) (Rollup'lar olarak da bilinir) kullanılarak ölçeklendirilir. Rollup'lar halihazırda işlemleri Ethereum Ana Ağı'ndan daha ucuz hale getiriyor ve son kullanıcılar için maliyetleri düşürmek amacıyla bunları daha da optimize etmek mümkündür. Rollup'lar ayrıca, Rollup'lar olgunlaştıkça geliştiricilerin kaldırabileceği bazı merkezi bileşenlere dayanır.
 
 ## Verileri daha ucuz hale getirmek {#making-data-cheaper}
 
@@ -37,7 +23,7 @@ Proto-Danksharding ile Ethereum bloklarına birçok blob eklemek mümkündür. B
 
 Blob verilerini genişletmenin ikinci aşaması karmaşıktır çünkü Rollup verilerinin ağda mevcut olup olmadığını kontrol etmek için yeni yöntemler gerektirir ve [doğrulayıcıların](/glossary/#validator) [blok](/glossary/#block) oluşturma ve blok teklifi sorumluluklarını ayırmasına dayanır. Ayrıca, doğrulayıcıların blob verilerinin küçük alt kümelerini doğruladığını kriptografik olarak kanıtlamanın bir yolunu gerektirir.
 
-Bu ikinci adım ["Danksharding"](/roadmap/danksharding/) olarak bilinir. [Blok oluşturma ve blok teklifini ayırma](/roadmap/pbs) gibi ön koşullar ve ağın bir seferde birkaç kilobaytlık rastgele örnekleme yaparak verilerin mevcut olduğunu verimli bir şekilde onaylamasını sağlayan ve [veri kullanılabilirliği örneklemesi (DAS)](/developers/docs/data-availability) olarak bilinen yeni ağ tasarımları üzerinde ilerleme kaydedilerek uygulama çalışmaları devam etmektedir.
+Bu ikinci adım ["danksharding"](/roadmap/danksharding/) olarak bilinir. Ağın her seferinde birkaç kilobaytlık rastgele örnekleme yaparak verilerin kullanılabilir olduğunu onaylamasını sağlayan [veri kullanılabilirliği örneklemesinin (DAS)](/developers/docs/data-availability) ilk biçimi, Aralık 2025'te [PeerDAS](/roadmap/fusaka/peerdas/) olarak yayına girdi. [Protokole dahil edilmiş teklifçi-oluşturucu ayrımı](/roadmap/pbs/) Glamsterdam için planlanıyor. Bu, MEV-Boost aracılığıyla halihazırda dışında var olan bir ayrımı Protokole getirir.
 
 <ButtonLink variant="outline-color" href="/roadmap/danksharding/">Danksharding hakkında daha fazlası</ButtonLink>
 
@@ -57,7 +43,7 @@ Toplamalar ölçeklendirme için tek yol değildir. Bugün her [doğrulayıcı](
 
 Proto-Danksharding, Mart 2024'teki Cancun-Deneb ("Dencun") ağ güncellemesinin bir parçası olarak başarıyla uygulandı. Uygulanmasından bu yana toplamalar, blob depolamasını kullanmaya başladı ve bu da kullanıcılar için işlem maliyetlerinin düşmesini ve blob'larda milyonlarca işlemin işlenmesini sağladı.
 
-Tam Danksharding üzerindeki çalışmalar, PBS (Teklifçi-Oluşturucu Ayrımı) ve DAS (Veri Kullanılabilirliği Örneklemesi) gibi ön koşullarında kaydedilen ilerlemelerle devam etmektedir. Rollup altyapısını merkeziyetsizleştirmek kademeli bir süreçtir; biraz farklı sistemler inşa eden ve farklı hızlarda tamamen merkeziyetsizleşecek birçok farklı Rollup vardır.
+DAS'ın (Veri Kullanılabilirliği Örneklemesi) ilk biçimi olan PeerDAS, 3 Aralık 2025'te Fusaka güncellemesiyle yayına girdi. Ardından yalnızca blob parametreli (BPO) iki çatallanma blob kapasitesini artırdı: 9 Aralık 2025'te BPO1 (hedef 10, maksimum 15) ve 7 Ocak 2026'da BPO2 (hedef 14, maksimum 21). Tam danksharding üzerindeki çalışmalar devam ediyor ve protokole dahil edilmiş PBS (Teklifçi-Oluşturucu Ayrımı), [Glamsterdam güncellemesi](/roadmap/glamsterdam/#epbs) için planlanıyor. Rollup altyapısını merkeziyetsizleştirmek kademeli bir süreçtir; biraz farklı sistemler inşa eden ve farklı hızlarda tamamen merkeziyetsizleşecek birçok farklı Rollup vardır.
 
 [Dencun ağ güncellemesi ve etkisi hakkında daha fazlası](/roadmap/dencun/)
 

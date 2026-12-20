@@ -54,7 +54,7 @@ _Warto to powtórzyć_: Jako użytkownik lub posiadacz ETH, lub jakiegokolwiek i
 
 Mimo rezygnacji z dowodu pracy, cała historia Ethereum od bloku genezy pozostała nienaruszona i niezmieniona przez przejście na dowód stawki. Wszelkie środki przechowywane w Twoim portfelu przed The Merge są nadal dostępne po The Merge. **Z Twojej strony nie są wymagane żadne działania w celu aktualizacji.**
 
-[Więcej o bezpieczeństwie Ethereum](/security/#eth2-token-scam)
+[Więcej o bezpieczeństwie Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Operatorzy węzłów i deweloperzy dapp {#node-operators-dapp-developers}
 
@@ -173,11 +173,11 @@ Od czasu aktualizacji sieci Szanghaj/Capella stakerzy mogą teraz wyznaczyć <em
 </ExpandableCard>
 
 <ExpandableCard
-title="Błędne przekonanie: &quot;Teraz, gdy The Merge zostało zakończone, a wypłaty są włączone, wszyscy stakerzy mogliby wyjść jednocześnie.&quot;"
-contentPreview="Fałsz. Wyjścia walidatorów są ograniczone pod względem częstotliwości ze względów bezpieczeństwa.">
-Ponieważ aktualizacja Szanghaj/Capella umożliwiła wypłaty, walidatorzy są zachęcani do wypłacania swojego salda stakingu powyżej 32 ETH, ponieważ środki te nie zwiększają zysku i w przeciwnym razie są zablokowane. W zależności od APR (określanego przez całkowitą ilość stakowanych ETH), mogą oni być zachęcani do wyjścia ze swojego walidatora (lub walidatorów), aby odzyskać całe swoje saldo, lub potencjalnie stakować jeszcze więcej, wykorzystując swoje nagrody do uzyskania większego zysku.
+title="Błędne przekonanie: &quot;Skoro The Merge zostało zakończone, a wypłaty są włączone, wszyscy stakerzy mogliby wyjść jednocześnie.&quot;"
+contentPreview="Fałsz. Wyjścia walidatorów są limitowane ze względów bezpieczeństwa.">
+Odkąd aktualizacja Szanghaj/Capella umożliwiła wypłaty, walidatorzy z danymi uwierzytelniającymi wypłaty `0x01` są zachęcani do wypłaty swojego salda stakingu powyżej 32 ETH, ponieważ te środki nie zwiększają zysku, a w przeciwnym razie są zablokowane. Od czasu [aktualizacji Pectra](/roadmap/pectra/maxeb/), walidatorzy z danymi uwierzytelniającymi `0x02` mogą zamiast tego pozwolić na kapitalizację swojego salda aż do 2048 ETH. W zależności od APR (określanego przez całkowitą ilość stakowanego ETH), mogą oni być zachęcani do wyjścia ze swojego walidatora (lub walidatorów), aby odzyskać całe swoje saldo, lub potencjalnie stakować jeszcze więcej, wykorzystując swoje nagrody do uzyskania większego zysku.
 
-Ważnym zastrzeżeniem jest to, że pełne wyjścia walidatorów są ograniczone przez protokół pod względem częstotliwości i tylko określona liczba walidatorów może wyjść w każdej epoce (co 6,4 minuty). Limit ten waha się w zależności od liczby aktywnych walidatorów, ale ostatecznie wynosi około 0,33% całkowitego stakowanego ETH, które może zostać wycofane z sieci w ciągu jednego dnia.
+Ważne zastrzeżenie: pełne wyjścia walidatorów są limitowane przez protokół. Od czasu aktualizacji Pectra, limit (tzw. „exit churn”) jest ustalany w stakowanym ETH na epokę (co 6,4 minuty), a nie w liczbie walidatorów, więc tylko niewielki ułamek całkowitej stawki może opuścić sieć w dowolnej epoce. [Więcej o tym, jak działa limit wyjść](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Zapobiega to masowemu odpływowi stakowanych środków. Ponadto zapobiega to sytuacji, w której potencjalny atakujący z dostępem do dużej części całkowitego stakowanego ETH popełnia wykroczenie podlegające cięciu i wychodzi/wypłaca wszystkie salda winnych walidatorów w tej samej epoce, zanim protokół zdąży wyegzekwować karę cięcia.
 
@@ -221,7 +221,7 @@ Dla ciekawskich, dowiedz się więcej o tym, [co dzieje się po The Merge](https
 
 Początkowo plan zakładał pracę nad shardingiem przed The Merge, aby rozwiązać problem skalowalności. Jednak wraz z boomem na [rozwiązania skalujące warstwy 2 (L2)](/layer-2/), priorytet przesunął się na zamianę dowodu pracy na dowód stawki w pierwszej kolejności.
 
-Plany dotyczące shardingu szybko ewoluują, ale biorąc pod uwagę rozwój i sukces technologii warstwy 2 w skalowaniu wykonywania transakcji, plany shardingu przesunęły się na znalezienie najbardziej optymalnego sposobu dystrybucji ciężaru przechowywania skompresowanych danych wywołania (call data) z kontraktów rollupów, co pozwoli na wykładniczy wzrost przepustowości sieci. Nie byłoby to możliwe bez wcześniejszego przejścia na dowód stawki.
+Biorąc pod uwagę rozwój i sukces technologii warstwy 2 w skalowaniu wykonywania transakcji, plany dotyczące shardingu przesunęły się w kierunku znalezienia najbardziej optymalnego sposobu dystrybucji obciążenia związanego z przechowywaniem danych rollupów, najpierw za pomocą blobów ([proto-danksharding](/roadmap/danksharding/)), a następnie poprzez próbkowanie dostępności danych ([PeerDAS](/roadmap/fusaka/peerdas/)), co pozwala na wykładniczy wzrost przepustowości sieci. Nie byłoby to możliwe bez wcześniejszego przejścia na dowód stawki.
 
 <ButtonLink href="/roadmap/danksharding/">
   Sharding

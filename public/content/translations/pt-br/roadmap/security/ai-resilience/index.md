@@ -41,7 +41,7 @@ Isso não significa que a IA quebrará a criptografia do Ethereum. Como os pesqu
 
 Mas isso adiciona incerteza sobre por quanto tempo as suposições de hoje se manterão. Ao contrário de um ataque quântico, um algoritmo melhor não precisaria de novos tipos de hardware: ele poderia ser executado nos computadores não quânticos de hoje assim que alguém o encontrasse.
 
-As suposições criptográficas também podem enfraquecer repentinamente. Em dezembro de 2026, pesquisadores da Fundação Ethereum alertaram que a BN254, uma curva elíptica usada por alguns aplicativos de privacidade e sistemas de prova de conhecimento zero, "deve agora ser tratada como insegura, inclusive contra invasores clássicos, não quânticos".&#x2060;<sup>[[2]](#further-reading)</sup> O aviso não disse como a fraqueza foi encontrada. Ele veio dias depois que agências de segurança dos EUA disseram que empresas de IA haviam divulgado descobertas afetando algumas criptografias em uso, embora avaliassem não haver ameaça imediata e generalizada.&#x2060;<sup>[[3]](#further-reading)</sup> O próprio Ethereum não está em risco, e o ETH e os tokens em carteiras comuns não precisam de nenhuma ação.
+As suposições criptográficas também podem enfraquecer repentinamente. Em dezembro de 2026, pesquisadores da Fundação Ethereum alertaram que a BN254, uma curva elíptica usada por alguns aplicativos de privacidade e sistemas de prova de conhecimento zero, "deve agora ser tratada como insegura, inclusive contra invasores clássicos, não quânticos."&#x2060;<sup>[[2]](#further-reading)</sup> O alerta não disse como a fraqueza foi encontrada. Ele ocorreu dias depois que agências de segurança dos EUA disseram que empresas de IA haviam divulgado descobertas que afetavam algumas criptografias em uso, embora avaliassem que não havia ameaça imediata e generalizada.&#x2060;<sup>[[3]](#further-reading)</sup> O alerta não afeta a segurança do consenso do Ethereum ou de contas comuns, e o ETH e os tokens em carteiras comuns não precisam de nenhuma ação. As pessoas que usam aplicativos que dependem da BN254 devem seguir as orientações desses aplicativos.
 
 ## Como o Ethereum está respondendo {#how-ethereum-is-responding}
 
@@ -49,13 +49,13 @@ A resposta do Ethereum à IA não é um recurso único. É um compromisso com o 
 
 ### Criptografia conservadora {#conservative-cryptography}
 
-A Fundação Ethereum está defendendo uma mudança para a **criptografia baseada em hash**, que depende de algumas das matemáticas mais conservadoras e bem estudadas disponíveis. O Ethereum já depende da segurança das funções de hash, então isso não adiciona nenhuma nova suposição. Os pesquisadores da Fundação Ethereum recomendam o Keccak-256, a função de hash que o Ethereum usa desde o lançamento, para todo esse trabalho, porque resistiu a anos de tentativas de quebrá-lo e ainda tem uma ampla margem de segurança.&#x2060;<sup>[[4]](#further-reading)</sup>
+A Fundação Ethereum está defendendo uma mudança para a **criptografia baseada em hash**, que depende de algumas das matemáticas mais conservadoras e bem estudadas disponíveis. O Ethereum já depende da segurança das funções de hash. Os novos esquemas de assinatura ainda precisam de uma revisão cuidadosa de como usam essas funções e de como são implementados. Os pesquisadores da Fundação Ethereum recomendam a Keccak-256, a função de hash que o Ethereum usa desde o lançamento, para todo esse trabalho, porque ela resistiu a anos de tentativas de quebrá-la e ainda tem uma ampla margem de segurança.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 A mesma mudança protege contra computadores quânticos, e é por isso que as duas ameaças compartilham um plano. As assinaturas de validador, as contas de usuário e os dados que os [rollups](/glossary/#rollups) publicam mudariam, embora qual esquema de assinatura as contas usarão ainda esteja sendo decidido. [Como o Ethereum está se preparando para computadores quânticos](/roadmap/security/quantum-resistance/#the-plan) explica cada parte com mais detalhes.
 
 ### Verificação formal {#formal-verification}
 
-Os testes podem mostrar que o código funciona nos casos que alguém pensou em testar. A **verificação formal** vai além: ela usa provas matemáticas para mostrar que o código se comporta exatamente como sua especificação diz, o que descarta classes inteiras de bugs de uma só vez. Isso importa mais quando os invasores podem procurar bugs na velocidade da máquina.
+Os testes podem mostrar que o código funciona nos casos que alguém pensou em testar. A **verificação formal** vai além: ela usa provas matemáticas para mostrar que o código se comporta exatamente como sua especificação diz, o que pode descartar classes inteiras de bugs que a especificação e a prova cobrem. Isso importa mais quando os invasores podem procurar bugs na velocidade da máquina.
 
 Os pesquisadores do Ethereum querem que os componentes principais sejam verificados formalmente. A EthLib é um exemplo: uma biblioteca de blocos de construção do Ethereum, desde funções de hash e assinaturas até regras de consenso, com provas verificadas por máquina.&#x2060;<sup>[[5]](#further-reading)</sup> A Fundação Ethereum também apoia a verificação formal de zkEVMs, os sistemas que provam que as transações do Ethereum foram executadas corretamente, juntamente com os sistemas de prova nos quais eles se baseiam.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Um protocolo mais simples também dá aos invasores menos com o que trabalhar. [
 
 ### Muitas equipes independentes {#independent-teams}
 
-O Ethereum é executado em [vários clientes construídos de forma independente](/developers/docs/nodes-and-clients/client-diversity/), então um bug em um deles não derruba toda a rede. O [programa de recompensas por bugs](/bug-bounty/) recompensa qualquer pessoa que encontre um problema e o relate de forma responsável, e as ferramentas de IA podem ajudar cada uma dessas equipes a encontrar e corrigir problemas mais rapidamente.
+O Ethereum é executado em [vários clientes construídos de forma independente](/developers/docs/nodes-and-clients/client-diversity/), o que ajuda a limitar os danos que um bug em qualquer um deles pode causar. O [programa de recompensas por bugs](/bug-bounty/) recompensa qualquer pessoa que encontre um problema e o relate de forma responsável, e as ferramentas de IA podem ajudar cada uma dessas equipes a encontrar e corrigir problemas mais rapidamente.
 
 ## O que isso significa para você {#what-this-means-for-you}
 
@@ -78,12 +78,12 @@ O Ethereum é executado em [vários clientes construídos de forma independente]
 
 ## Cronograma {#timeline}
 
-A resiliência à IA compartilha seu cronograma com a [mudança para a criptografia segura contra computadores quânticos](/roadmap/security/quantum-resistance/#timeline). Estes são alvos, não compromissos, e podem mudar.
+A resiliência à IA compartilha seu cronograma com a [mudança para a criptografia segura contra computadores quânticos](/roadmap/security/quantum-resistance/#timeline). Essas são metas para a rede, não compromissos ou prazos para usuários de carteiras, e elas podem mudar.
 
-- **Primeiro trimestre de 2027 (planejado):** a Fundação Ethereum é a favor de lançar a atualização Hegotá, que permitiria que as carteiras começassem a oferecer assinaturas seguras contra computadores quânticos&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Primeiro semestre de 2027 (alvo):** transações resistentes a computadores quânticos na Mainnet, com a atualização para validadores pronta para seguir&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Primeiro trimestre de 2027 (planejado):** a Fundação Ethereum é a favor de lançar a atualização Hegotá, que permitiria que as contas optassem por assinaturas seguras contra computadores quânticos&#x2060;<sup>[[7]](#further-reading)</sup>
+- **Primeiro semestre de 2027 (meta):** uma camada base do Ethereum pós-quântica e com resiliência à IA, a meta que a Ethlabs definiu em 8 de dezembro de 2026. Como e em qual atualização os validadores mudarão para assinaturas seguras contra computadores quânticos ainda não foi escolhido&#x2060;<sup>[[8]](#further-reading)</sup>
 
-<LinkWithArrow href="https://pq.ethereum.org">Acompanhe as novidades sobre o trabalho de segurança pós-quântica e de IA do Ethereum</LinkWithArrow>
+<LinkWithArrow href="https://pq.ethereum.org/plan/">Veja as novidades sobre o plano pós-quântico do Ethereum</LinkWithArrow>
 
 ## Perguntas frequentes {#faq}
 
@@ -114,7 +114,7 @@ Não. "Pós-IA" é um objetivo, não uma garantia. Os pesquisadores da Ethlabs p
 5. [EthLib: primitivas do Ethereum verificadas formalmente](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Projeto zkEVM verificado](https://verified-zkevm.org/) - _Fundação Ethereum_
 7. [PQAI #2: Modo de Guerra Criptográfica](https://blog.ethereum.org/2026/12/08/pqai-2) - _Fundação Ethereum_
-8. [Roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) - _Fundação Ethereum_
+8. [Plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) - _Fundação Ethereum_
 9. [Pensamentos iniciais sobre pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Uma visão da Ethlabs sobre os cronogramas pós-quânticos e pós-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

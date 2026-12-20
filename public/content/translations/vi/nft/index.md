@@ -97,7 +97,7 @@ Tính bảo mật của Ethereum đến từ [Bằng chứng cổ phần (PoS)](
 
 Các vấn đề bảo mật liên quan đến NFT thường liên quan nhất đến các trò lừa đảo tấn công giả mạo (phishing), lỗ hổng hợp đồng thông minh hoặc lỗi của người dùng (chẳng hạn như vô tình để lộ khóa riêng tư), làm cho việc bảo mật ví tốt trở nên quan trọng đối với chủ sở hữu NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Tìm hiểu thêm về bảo mật
 </ButtonLink>
 

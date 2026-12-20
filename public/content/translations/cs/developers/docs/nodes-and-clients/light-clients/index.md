@@ -51,7 +51,7 @@ Pokud víme, žádný z nich zatím není považován za připravený pro produk
 
 Pracuje se také na mnoha vylepšeních způsobů, jakými mohou lehcí klienti přistupovat k datům Etherea. V současné době se lehcí klienti spoléhají na RPC požadavky na plné uzly pomocí modelu klient/server. [Portal Network](/developers/docs/networking-layer/portal-network/) byla původně navržena tak, aby tato data poskytovala lehkým klientům přes peer-to-peer síť, ale její vývoj se nyní zaměřuje na poskytování historie minulých bloků.
 
-Další položky [plánu vývoje](/roadmap/), jako je nový strom stavu (v současnosti navrhovaný jako binární strom v [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) a [bezstavovost](/roadmap/statelessness/), nakonec přinesou lehkým klientům stejné bezpečnostní záruky, jaké mají plní klienti.
+Další položky [plánu](/roadmap/), jako je nový stavový strom (v současnosti navrhovaný jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) a [bezstavovost](/roadmap/statelessness/), nakonec zajistí, že bezpečnostní záruky lehkých klientů budou stejné jako u plných klientů.
 
 ## Další čtení {#further-reading}
 

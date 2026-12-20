@@ -14,7 +14,7 @@ template: roadmap
 
 Žádný veřejně předvedený kvantový počítač nedokáže prolomit kryptografii Etherea. Výkonnější stroje by ji však jednoho dne mohly částečně prolomit, a proto se Ethereum připravuje s velkým předstihem.
 
-K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro transakce odolné vůči kvantovým počítačům na Mainnetu. Jde o cíl, nikoli o pevně stanovené datum. Peněženky, aplikace a uživatelé přejdou na nové metody až poté.
+K prosinci 2026 je [cílem v postkvantovém plánu Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro postkvantovou základní vrstvu Etherea. Toto je cíl pro síť, nikoli termín pro uživatele peněženek. Peněženky, aplikace a uživatelé budou přecházet postupně.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Včasný upgrade je jako výměna zámků předtím, než má někdo klíč, kte
 
 ## Jak se Ethereum připravuje? {#the-plan}
 
-Ethereum plánuje nahradit ohrožené části metodami založenými na hashovacích funkcích. Jedná se o typ kryptografie, který Ethereum již používá a o kterém není známo, že by jej kvantové počítače dokázaly prolomit. Práce pokrývá tři oblasti.
+Ethereum plánuje nahradit ohrožené části metodami založenými na hashovacích funkcích. Jedná se o typ kryptografie, který Ethereum již používá a u kterého se očekává, že při použití s dostatečně velkými parametry zůstane bezpečný proti kvantovým počítačům. Práce pokrývá tři oblasti.
 
 ### Ochrana účtů {#protecting-accounts}
 
-Plánovaný upgrade umožní peněženkám přidat nové typy podpisů, včetně těch odolných vůči kvantovým počítačům. Cílem je, abyste si ponechali svůj stávající účet a změnili způsob jeho zabezpečení, místo abyste přesouvali každý token na novou adresu. Některé aplikace, jako jsou protokoly DeFi a mosty, mohou také potřebovat vlastní bezpečnostní aktualizace.
+Plánovaný upgrade umožní peněženkám přidat nové typy podpisů, včetně těch kvantově odolných. Cílem je, abyste si ponechali svůj stávající účet a změnili způsob jeho zabezpečení, místo abyste přesouvali každý token na novou adresu. Přidání nového typu podpisu samo o sobě nestačí: původní klíč účtu musí být také vyřazen, aby nemohl obejít ten nový. Změny [naplánované pro upgrade Hegotá](/roadmap/hegota/#other-scheduled-changes) jsou navrženy tak, aby to umožnily. Některé aplikace, jako jsou protokoly DeFi a mosty, mohou také potřebovat své vlastní bezpečnostní aktualizace.
 
 ### Ochrana sítě {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Validátoři přejdou na podpisy odolné vůči kvantovým počítačům. Ty jso
 
 ### Ochrana škálovacích sítí {#protecting-scaling-networks}
 
-Sítě [vrstvy 2](/layer-2/) publikují data na Ethereum, aby je mohl kdokoli zkontrolovat. Metoda, kterou Ethereum používá k ověření těchto dat, by mohla být prolomena kvantovým počítačem, takže bude nahrazena. Každá síť vrstvy 2 bude také muset upgradovat své vlastní systémy, jako jsou mosty a administrátorské klíče.
+Sítě [vrstvy 2](/layer-2/) publikují data na Ethereu, aby je mohl kdokoli zkontrolovat. Metoda, kterou Ethereum používá k ověření těchto dat, [závazky KZG](/roadmap/danksharding/#what-is-kzg), by mohla být prolomena kvantovým počítačem, takže bude nahrazena. Každá síť vrstvy 2 bude také muset upgradovat své vlastní systémy, jako jsou mosty a administrátorské klíče.
 
 ## Kdy ke změnám dojde? {#timeline}
 
 Změny budou přicházet krok za krokem prostřednictvím několika upgradů sítě. Plánované upgrady se mohou před svým spuštěním ještě změnit.
 
-K prosinci 2026 stanovuje [postkvantový plán vývoje Etherea](https://pq.ethereum.org/plan/) tyto kroky:
+K prosinci 2026 stanovuje [postkvantový plán Etherea](https://pq.ethereum.org/plan/) tyto kroky:
 
-- **Nyní**: Výzkumníci a několik nezávislých týmů budují a testují nové metody na testovacích sítích.
-- **První čtvrtletí 2027 (plánováno)**: První krok, který umožní peněženkám přijmout nové typy podpisů, je naplánován pro [upgrade sítě Hegotá](/roadmap/hegota/).
-- **První polovina 2027 (cíl)**: Transakce odolné vůči kvantovým počítačům na Mainnetu, přičemž upgrade pro validátory bude připraven následovat.
+- **Nyní**: Výzkumné a klientské týmy testují nové metody na testovacích sítích.
+- **První čtvrtletí 2027 (preferováno)**: Upgrade sítě [Hegotá](/roadmap/hegota/) má umožnit účtům přejít na kvantově bezpečné podpisy. Nadace Ethereum preferuje jeho spuštění v tomto čtvrtletí, ale hlavní vývojáři zatím nestanovili datum. Peněženky budou muset nové metody podporovat, než je lidé budou moci používat.
+- **Podpisy validátorů (zatím nevybráno)**: Hegotá má umožnit validátorům zaregistrovat kvantově odolné klíče vedle jejich současných ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Samotná registrace klíče nic nemění, ale každý validátor si jej bude muset před přechodem zaregistrovat. Jak pak validátoři přejdou a zda se tak stane v Izaru nebo v pozdějším upgradu, se stále rozhoduje.
+- **První polovina 2027 (cíl)**: Postkvantová základní vrstva Etherea, cíl, který Ethlabs stanovili 8. prosince 2026.
 - **Poté**: Peněženky, aplikace a uživatelé přejdou na nové metody. To zabere čas a neexistuje žádné pevně stanovené datum.
 
-Žádný z těchto upgradů zatím nemá potvrzené datum. Nejnovější informace najdete v plánu vývoje.
+Žádný z těchto upgradů zatím nemá potvrzené datum a žádný z nich není termínem pro uživatele peněženek.
 
 ## Co musí uživatelé udělat? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, př
 
 - **„Kvantové počítače už dokážou ukrást krypto.“** Žádný veřejně předvedený kvantový počítač nedokáže prolomit podpisy, které chrání účty na Ethereu.
 - **„Kvantové počítače prolomí celé Ethereum.“** Ohrožena je pouze část jeho kryptografie. O hashovacích funkcích, které používají nové metody Etherea, není známo, že by je kvantové počítače dokázaly prolomit.
-- **„Ethereum bude plně odolné vůči kvantovým počítačům v první polovině roku 2027.“** To je současný cíl pro upgrady sítě, nikoli pevně stanovené datum. Peněženky, aplikace a uživatelé přejdou až poté.
+- **„Všichni musí přejít na nové peněženky do první poloviny roku 2027.“** Ne. [Postkvantový plán Etherea](https://pq.ethereum.org/plan/) stanovuje cíl pro základní vrstvu Etherea, nikoli termín pro přechod všech peněženek, aplikací nebo uživatelů. [Většina držitelů dnes nemusí nic dělat](https://pq.ethereum.org/for-you/).
 - **„Musím si koupit kvantově bezpečnou peněženku nebo token.“** Není nic, co byste si museli kupovat. Buďte obezřetní vůči komukoli, kdo něco takového prodává.
 - **„Budu muset přesunout všechny své tokeny na novou adresu.“** Plán je takový, že si budete moci ponechat svůj účet a změnit způsob jeho zabezpečení.
 

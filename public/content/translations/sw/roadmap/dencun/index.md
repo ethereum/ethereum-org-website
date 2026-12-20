@@ -23,7 +23,7 @@ Hili hupunguza kwa kiasi kikubwa gharama za mikusanyiko, hudhibiti ukuaji wa mny
 - **Hakuna Hatua Inayohitajika kwa ETH Yako**: Kufuatia sasisho la Dencun la Ethereum, hakuna haja ya kubadilisha au kusasisha ETH yako. Salio la akaunti yako litasalia vile vile, na ETH unayomiliki kwa sasa itaendelea kufikiwa katika muundo wake uliopo baada ya mchepuo mgumu.
 - **Jihadhari na Matapeli!** <Emoji text="⚠️" /> **mtu yeyote anayekuelekeza "kusasisha" ETH yako anajaribu kukutapeli.** Hakuna unachohitaji kufanya kuhusiana na sasisho hili. Mali zako zitasalia bila kuathiriwa kabisa. Kumbuka, kuwa na taarifa ni ulinzi bora dhidi ya matapeli.
 
-[Zaidi kuhusu kutambua na kuepuka matapeli](/security/)
+[Zaidi kuhusu kutambua na kuepuka matapeli](/security/scams/)
 
 ## Je, sasisho la mtandao la Dencun linatatua tatizo gani? {#network-impact}
 
@@ -69,8 +69,8 @@ Wateja wa mwafaka hushughulikia programu ya _Mthibitishaji_, ambayo yote imesasi
 
 ## Je, Cancun-Deneb (Dencun) inaathiri vipi mitandao ya majaribio ya Ethereum? {#testnet-impact}
 
-- Devnets, Sepolia na Holesky zote zimepitia sasisho la Dencun na zina Proto-Danksharding inayofanya kazi kikamilifu
-- Wasanidi wa rollup wanaweza kutumia mitandao hii kwa majaribio ya EIP-4844
+- Mitandao ya wasanidi, Sepolia na Holesky yote ilipitia sasisho la Dencun na kuendesha Proto-Danksharding. Tangu wakati huo Holesky [imefungwa](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia inapendekezwa kwa majaribio ya programu na zana, ikiwa ni pamoja na EIP-4844. Hoodi pia inasaidia mablobu na inakusudiwa kwa majaribio ya itifaki na miundombinu.
 - Watumiaji wengi hawataathiriwa kabisa na mabadiliko haya kwa kila mtandao wa majaribio
 
 ## Je, miamala yote kwenye tabaka la 2 (L2) sasa itatumia nafasi ya muda ya blobu, au utaweza kuchagua? {#calldata-vs-blobs}

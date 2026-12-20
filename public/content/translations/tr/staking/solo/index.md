@@ -60,7 +60,7 @@ Fusaka yükseltmesi PeerDAS'ı tanıttığından beri, bir staking düğümünü
 <ExpandableCard title="Güvenli anahtar yönetimi" eventCategory="SoloStaking" eventName="clicked secure key management">
 Tıpkı özel anahtarların Ethereum adresinizi güvence altına alması gibi, doğrulayıcınız için özel olarak anahtarlar oluşturmanız gerekecektir. Herhangi bir kurtarma ifadesini veya özel anahtarı nasıl güvende ve emniyette tutacağınızı anlamalısınız.{' '}
 
-[Ethereum güvenliği ve dolandırıcılığı önleme](/security/)
+[Ethereum güvenliği ve dolandırıcılığı önleme](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Bakım" eventCategory="SoloStaking" eventName="clicked maintenance">

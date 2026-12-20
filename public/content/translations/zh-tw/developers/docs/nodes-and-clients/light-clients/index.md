@@ -51,7 +51,7 @@ lang: zh-tw
 
 此外，目前也有許多工作致力於改善輕客戶端存取以太坊資料的方式。目前，輕客戶端依賴使用主從式架構向全節點發送 RPC 請求。[波特爾網路](/developers/docs/networking-layer/portal-network/)最初的設計是透過點對點網路將這些資料提供給輕客戶端，但其目前的開發重點已轉向提供過去區塊的歷史紀錄。
 
-其他[路線圖](/roadmap/)項目，例如新的狀態樹（目前在 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) 中提議為二元樹）和[無狀態性](/roadmap/statelessness/)，最終將使輕客戶端的安全保證與全客戶端達到同等水準。
+其他[路線圖](/roadmap/)項目，例如新的狀態樹（目前在 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) 中提議為分區二元樹）和[無狀態性](/roadmap/statelessness/)，最終將使輕客戶端的安全保證與全客戶端相同。
 
 ## 進一步閱讀 {#further-reading}
 

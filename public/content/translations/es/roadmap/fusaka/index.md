@@ -27,9 +27,9 @@ La actualización Fusaka es solo un paso en los objetivos de desarrollo a largo 
 
 #### PeerDAS {#peerdas}
 
-Este es el _atractivo principal_ de la bifurcación Fusaka, la característica principal añadida en esta actualización. Las capas 2 (L2) actualmente publican sus datos en Ethereum en blobs, el tipo de datos efímero creado específicamente para las capas 2. Antes de Fusaka, cada nodo completo tenía que almacenar cada blob para garantizar que los datos existieran. A medida que aumenta la capacidad de procesamiento de blobs, tener que descargar todos estos datos se vuelve insosteniblemente intensivo en recursos.
+Esta es la _característica principal_ de la bifurcación Fusaka, la función más importante añadida en esta actualización. Las capas 2 actualmente publican sus datos en Ethereum en blobs, el tipo de datos efímero creado específicamente para las capas 2. Antes de Fusaka, cada nodo completo tenía que almacenar cada blob para garantizar que los datos existieran. A medida que aumenta la capacidad de procesamiento de blobs, tener que descargar todos estos datos se volvería insosteniblemente intensivo en recursos.
 
-Con el [muestreo de disponibilidad de datos](https://notes.ethereum.org/@fradamt/das-fork-choice), en lugar de tener que almacenar todos los datos del blob, cada nodo será responsable de un subconjunto de los datos del blob. Los blobs se distribuyen de manera uniforme y aleatoria entre los nodos de la red, y cada nodo completo contiene solo 1/8 de los datos, lo que permite un escalado teórico de hasta 8 veces. Para garantizar la disponibilidad de los datos, cualquier porción de los datos se puede reconstruir a partir de cualquier 50 % existente del total con métodos que reducen la probabilidad de datos incorrectos o faltantes a un nivel criptográficamente insignificante (\~uno en 10<sup>20</sup> a uno en 10<sup>24</sup>).
+Con [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), los datos extendidos de los blobs se dividen en columnas. Los nodos almacenan las columnas que se les asignan y muestrean columnas adicionales de sus pares para verificar la disponibilidad. Los requisitos de custodia varían según el nodo, y cualquier mitad de las columnas es suficiente para reconstruir los datos completos.
 
 Esto mantiene los requisitos de hardware y ancho de banda para los nodos sostenibles al tiempo que permite el escalado de blobs, lo que resulta en una mayor escala con tarifas más pequeñas para las capas 2.
 
@@ -51,7 +51,7 @@ Estas actualizaciones coordinadas generalmente incluyen muchos cambios, requiere
 
 Las bifurcaciones de solo parámetros de blob pueden ser configuradas por los clientes, de manera similar a otras configuraciones como el límite de gas. Entre las principales actualizaciones de Ethereum, los clientes pueden acordar aumentar los blobs `target` y `max` a, por ejemplo, 9 y 12, y luego los operadores de nodos se actualizarán para participar en esa pequeña bifurcación. Estas bifurcaciones de solo parámetros de blob se pueden configurar en cualquier momento.
 
-Cuando se agregaron blobs por primera vez a la red en la actualización Dencun, el objetivo era 3. Eso se incrementó a 6 en Pectra y, después de Fusaka, ahora se puede aumentar a un ritmo sostenible independientemente de estas importantes actualizaciones de la red.
+Cuando los blobs se añadieron por primera vez a la red en la actualización Dencun, el objetivo era 3. Eso se incrementó a 6 en Pectra. Desde Fusaka, se puede incrementar a un ritmo sostenible independientemente de estas actualizaciones principales de la red: BPO1 el 9 de diciembre de 2025 (objetivo 10, máximo 15) y BPO2 el 7 de enero de 2026 (objetivo 14, máximo 21).
 
 ![Gráfico que muestra la cantidad promedio de blobs por bloque y el aumento de los objetivos con las actualizaciones](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Sí, la actualización Fusaka requiere actualizaciones tanto para los [clientes 
 - **No se requiere ninguna acción para tu ETH**: Después de la actualización Fusaka de Ethereum, no hay necesidad de convertir o actualizar tu ETH. Los saldos de tu cuenta seguirán siendo los mismos, y el ETH que posees actualmente seguirá siendo accesible en su forma existente después de la bifurcación dura.
 - **¡Cuidado con las estafas!** <Emoji text="⚠️" /> **cualquiera que te indique que "actualices" tu ETH está intentando estafarte.** No hay nada que debas hacer en relación con esta actualización. Tus activos permanecerán completamente inalterados. Recuerda, mantenerte informado es la mejor defensa contra las estafas.
 
-[Más sobre cómo reconocer y evitar estafas](/security/)
+[Más sobre cómo reconocer y evitar estafas](/security/scams/)
 
 ### ¿Qué pasa con las cebras? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Como usuario o validador, no necesitas actualizar tus clientes para cada BPO y s
 
 ### ¿Cuál es el cronograma de BPO? {#what-is-the-bpo-schedule}
 
-El cronograma exacto de las actualizaciones de BPO se determinará con los lanzamientos de Fusaka. Sigue los [anuncios del protocolo](https://blog.ethereum.org/category/protocol) y las notas de la versión de tus clientes.
-
-Ejemplo de cómo podría verse:
+Fusaka se lanzó con dos bifurcaciones BPO planificadas, ambas ya activas en la Red principal:
 
 - Antes de Fusaka: objetivo 6, máximo 9
-- En la activación de Fusaka: objetivo 6, máximo 9
-- BPO1, unas semanas después de la activación de Fusaka: objetivo 10, máximo 15, aumentando en dos tercios
-- BPO2, unas semanas después de BPO1: objetivo 14, máximo 21
+- En la activación de Fusaka (3 de diciembre de 2025): objetivo 6, máximo 9
+- BPO1 (9 de diciembre de 2025): objetivo 10, máximo 15
+- BPO2 (7 de enero de 2026): objetivo 14, máximo 21
+
+No hay más bifurcaciones BPO programadas para la Red principal. Cualquier aumento futuro se anunciará en los [Anuncios del protocolo](https://blog.ethereum.org/category/protocol) y en las notas de la versión de tus clientes.
 
 ### ¿Esto reducirá las tarifas en Ethereum (capa 1)? {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Este cambio no modifica cómo funciona tu cliente de validador, sin embargo, pro
 
 ### ¿Cómo afecta Fusaka a los requisitos de ancho de banda para nodos y validadores? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS hace un cambio significativo en cómo los nodos transmiten los datos de los blobs. Todos los datos se dividen en partes llamadas columnas a través de 128 subredes, y los nodos se suscriben solo a algunas de ellas. La cantidad de columnas de subred que los nodos tienen que custodiar depende de su configuración y del número de validadores conectados. Los requisitos reales de ancho de banda dependerán de la cantidad de blobs permitidos en la red y del tipo de nodo. En el momento de la activación de Fusaka, el objetivo de blobs se mantiene igual que antes, pero con PeerDAS, los operadores de nodos pueden ver una disminución en su uso de disco de blobs y tráfico de red. A medida que las BPO configuran un mayor número de blobs en la red, el ancho de banda necesario aumentará con cada BPO.
+PeerDAS cambia la forma en que los nodos reciben los datos de los blobs. Los nodos se suscriben a un subconjunto de 128 subredes de columnas, dependiendo de su configuración y de los validadores a los que sirven. Fusaka mantuvo el objetivo de blobs en 6 cuando PeerDAS se activó. BPO1 y BPO2 posteriormente elevaron el objetivo a 10 y 14 respectivamente, con un máximo de 21 blobs por bloque después de BPO2. El ancho de banda real depende del uso de los blobs, los requisitos de custodia y si el operador construye bloques localmente.
 
-Los requisitos de los nodos todavía están dentro de los [márgenes recomendados](https://eips.ethereum.org/EIPS/eip-7870) incluso después de las BPO de Fusaka.
+Consulta las [recomendaciones de hardware](https://eips.ethereum.org/EIPS/eip-7870) para obtener orientación sobre el aprovisionamiento de un nodo.
 
 #### Nodos completos {#full-nodes}
 
-Los nodos regulares sin ningún validador se suscribirán a solo 4 subredes, proporcionando custodia para 1/8 de los datos originales. Esto significa que con la misma cantidad de datos de blob, el ancho de banda del nodo para descargarlos sería menor por un factor de ocho (8). El uso del disco y el ancho de banda de descarga de blobs para un nodo completo normal podría disminuir alrededor del 80 %, a solo unos pocos Mb.
+Un nodo completo sin validadores custodia 4 de las 128 columnas, y puede verificar la disponibilidad de los blobs sin descargar cada columna. También puede optar por almacenar más del mínimo.
 
 #### Stakers en solitario {#solo-stakers}
 
-Si el nodo se utiliza para un cliente de validador, tiene que custodiar más columnas y, por lo tanto, procesar más datos. Con un validador añadido, el nodo se suscribe a al menos 8 subredes de columnas y, por lo tanto, procesa el doble de datos que un nodo regular, pero aún menos que antes de Fusaka. Si el saldo del validador es superior a 287 ETH, se suscribirá a cada vez más subredes.
+Un nodo que sirve a validadores custodia al menos 8 columnas. Por encima de 256 ETH de saldo efectivo total, custodia una columna más por cada 32 ETH adicionales.
 
-Para un staker en solitario, esto significa que su uso de disco y ancho de banda de descarga disminuirán alrededor del 50 %. Sin embargo, para construir bloques localmente y subir todos los blobs a la red, se necesita más ancho de banda de subida. Los constructores locales necesitarán un ancho de banda de subida de 2 a 3 veces mayor que antes en el momento de Fusaka y con el objetivo BPO2 de 15/21 blobs, el ancho de banda de subida final necesario tendrá que ser alrededor de 5 veces mayor, a 100 Mbps.
+Los operadores que construyen bloques localmente también necesitan suficiente ancho de banda de subida para distribuir los blobs en sus bloques.
 
 #### Grandes validadores {#large-validators}
 
-El número de subredes suscritas crece con más saldo y validadores añadidos al nodo. Por ejemplo, con un saldo de alrededor de 800 ETH, el nodo custodia 25 columnas y necesitará alrededor de un 30 % más de ancho de banda de descarga que antes. La carga necesaria aumenta de manera similar a los nodos regulares y se necesitan al menos 100 Mbps.
+A medida que crece el saldo efectivo total servido por un nodo, este debe almacenar más columnas y necesita más ancho de banda y espacio en disco.
 
-A 4096 ETH, 2 validadores de saldo máximo, el nodo se convierte en un 'supernodo' que custodia todas las columnas, por lo tanto, descarga y almacena todo. Estos nodos curan activamente la red al contribuir con los datos faltantes, pero también requieren mucho más ancho de banda y almacenamiento. Con el objetivo final de blobs siendo 6 veces mayor que antes, los supernodos tendrán que almacenar alrededor de 600 GB de datos de blobs adicionales y tener un ancho de banda de descarga sostenido más rápido de alrededor de 20 Mbps.
+A los 4096 ETH de saldo efectivo total, el nodo se convierte en un supernodo que almacena las 128 columnas. Los supernodos pueden ayudar a los pares a recuperar datos faltantes, pero necesitan más ancho de banda y almacenamiento que los nodos que almacenan un subconjunto.
 
-[Lee más detalles sobre los requisitos esperados.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Lee las estimaciones de ancho de banda previas al lanzamiento.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### ¿Qué cambios de la EVM se implementan? {#what-evm-changes-are-implemented}
 

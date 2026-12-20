@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="Безопасное управление ключами" eventCategory="SoloStaking" eventName="clicked secure key management">
 Подобно тому, как приватные ключи защищают ваш адрес в Эфириуме, вам нужно будет сгенерировать ключи специально для вашего валидатора. Вы должны понимать, как хранить любые сид-фразы или приватные ключи в безопасности.{' '}
 
-[Безопасность Эфириума и предотвращение мошенничества](/security/)
+[Безопасность Эфириума и предотвращение мошенничества](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Обслуживание" eventCategory="SoloStaking" eventName="clicked maintenance">

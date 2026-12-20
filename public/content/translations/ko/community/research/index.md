@@ -91,7 +91,7 @@ lang: ko
 
 ### 상태 증가 및 무상태성 {#state-growth-and-statelessness}
 
-모든 풀 노드는 이더리움의 상태를 저장하므로, 해당 상태가 증가하는 속도는 노드 운영 비용의 하한선을 설정합니다. 단기적으로 연구는 상태를 생성하는 작업의 가격을 재조정하고 노드가 더 이상 유지할 필요가 없는 기록 만료에 중점을 둡니다. 장기적인 계획은 이더리움의 16진수 머클-패트리샤 트라이(hexary Merkle-Patricia trie)를 훨씬 더 작은 증거를 생성하는 이진 트리로 교체하고, 노드가 전체 상태를 보유하지 않고도 블록을 검증할 수 있도록 무상태성으로 나아가는 것입니다. 이 분야의 초기 작업은 버클 트리를 가정했습니다. 현재 제안은 통합 이진 트리(unified binary tree)이며, 이는 초기 작업 라인에 지정된 증거 가스 일정을 이어받습니다.
+모든 풀 노드는 이더리움의 상태를 저장하므로, 상태가 증가하는 속도는 노드 운영 비용의 하한선을 설정합니다. 단기적으로 연구는 상태를 생성하는 작업의 가스 비용을 재조정하고 노드가 더 이상 유지할 필요가 없는 기록을 만료시키는 데 중점을 둡니다. 장기적인 계획은 이더리움의 16진수 머클 패트리샤 트라이를 훨씬 더 작은 증명을 생성하는 이진 트리로 교체하고, 노드가 전체 상태를 보유하지 않고도 블록을 검증할 수 있도록 무상태성으로 나아가는 것입니다. 이 분야의 초기 연구는 버클 트리를 가정했지만, 현재 제안은 가스 스케줄을 변경하지 않고 유지하는 분할된 이진 트리([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297))입니다.
 
 #### 배경 지식 읽기 {#background-reading-22}
 
@@ -100,8 +100,8 @@ lang: ko
 
 #### 최근 연구 {#recent-research-22}
 
-- [EIP-7864: 통합 이진 트리를 사용하는 이더리움 상태](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: 무상태성 가스 비용 변경](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: 분할된 이진 트리](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: PBT로의 오프라인 상태 마이그레이션](https://eips.ethereum.org/EIPS/eip-8347)
 - [이더리움에서 탈중앙화된 상태가 중요한 이유](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### 양자 내성 암호학 {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ lang: ko
 #### 배경 지식 읽기 {#background-reading-7}
 
 - [지갑 소개](/wallets/)
-- [지갑 보안 소개](/security/)
+- [지갑 보안 소개](/security/ethereum/)
 - [계정 추상화](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch 보안](https://ethresear.ch/c/security/25)

@@ -1,27 +1,13 @@
 ---
 title: "扩容以太坊"
-description: "汇总将交易在链下批量处理，从而降低用户的成本。然而，目前汇总使用数据的方式过于昂贵，限制了交易成本的降低空间。Proto-Danksharding 解决了这个问题。"
+description: "Rollup 在链下将交易批量打包在一起，从而降低用户的成本。通过 Proto-Danksharding 添加并由 PeerDAS 扩展的斑点，使得 Rollup 发布到以太坊的数据变得更加便宜。"
 lang: zh
 image: /images/roadmap/roadmap-transactions.png
 alt: "以太坊路线图"
 template: roadmap
 ---
 
-以太坊通过 [二层网络](/layer-2/learn/#how-does-layer-2-work)（也称为汇总）进行扩容，汇总将交易批量处理并将结果发送到以太坊。尽管汇总的成本比以太坊主网低多达八倍，但仍有可能进一步优化汇总以降低最终用户的成本。汇总还依赖于一些中心化组件，随着汇总的成熟，开发人员可以移除这些组件。
-
-<Alert variant="update">
-<AlertContent>
-<AlertTitle className="mb-4">
-  交易成本
-</AlertTitle>
-  <ul style={{ marginBottom: 0 }}>
-    <li>如今的汇总比以太坊一层网络 (L1) 便宜 <strong>约 5-20 倍</strong></li>
-    <li>ZK-rollup 很快将使费用降低 <strong>约 40-100 倍</strong></li>
-    <li>以太坊即将进行的变更将提供另外 <strong>约 100-1000 倍</strong> 的扩容</li>
- <li style={{ marginBottom: 0 }}>用户将受益于 <strong>成本低于 0.001 美元</strong> 的交易</li>
-  </ul>
-</AlertContent>
-</Alert>
+以太坊使用[二层网络](/layer-2/learn/#how-does-layer-2-work)（也称为 Rollup）进行扩容，它将交易批量打包在一起并将输出发送到以太坊。Rollup 已经使交易比在以太坊主网上更便宜，并且可以进一步优化它们以降低最终用户的成本。Rollup 还依赖于一些中心化组件，随着 Rollup 的成熟，开发人员可以移除这些组件。
 
 ## 降低数据成本 {#making-data-cheaper}
 
@@ -37,7 +23,7 @@ template: roadmap
 
 扩展斑点数据的第二阶段很复杂，因为它需要新的方法来检查网络上是否可用 Rollup 数据，并且依赖于 [验证者](/glossary/#validator) 分离其 [区块](/glossary/#block) 构建和区块提案职责。它还需要一种方法来通过密码学证明验证者已经验证了斑点数据的一小部分。
 
-这第二步被称为 [“丹克分片”](/roadmap/danksharding/)。实施工作仍在继续，在诸如 [分离区块构建和区块提案](/roadmap/pbs) 等先决条件方面取得了进展，并且新的网络设计使网络能够通过每次随机采样几千字节来有效地确认数据可用，这被称为 [数据可用性采样 (DAS)](/developers/docs/data-availability)。
+这第二步被称为“[丹克分片](/roadmap/danksharding/)”。[数据可用性采样 (DAS)](/developers/docs/data-availability) 的第一种形式允许网络通过每次随机采样几千字节来确认数据是否可用，它已于 2025 年 12 月作为 [PeerDAS](/roadmap/fusaka/peerdas/) 上线。[协议内提议者-构建者分离](/roadmap/pbs/)计划在格拉姆斯特丹升级中进行。它将一种在协议外通过 MEV-Boost 已经存在的分离机制引入到协议中。
 
 <ButtonLink variant="outline-color" href="/roadmap/danksharding/">更多关于丹克分片的信息</ButtonLink>
 
@@ -57,7 +43,7 @@ template: roadmap
 
 Proto-Danksharding 已作为 2024 年 3 月坎昆-德内布（“Dencun”）网络升级的一部分成功实施。自实施以来，汇总已开始利用斑点存储，从而降低了用户的交易成本，并在斑点中处理了数百万笔交易。
 
-完整丹克分片的工作仍在继续，在其先决条件（如提议者-构建者分离 (PBS) 和数据可用性采样 (DAS)）方面取得了进展。去中心化 Rollup 基础设施是一个渐进的过程——有许多不同的汇总正在构建略有不同的系统，并将以不同的速度完全去中心化。
+PeerDAS 是 DAS（数据可用性采样）的第一种形式，已于 2025 年 12 月 3 日随弗萨卡升级上线。随后，两次仅限斑点参数 (BPO) 的分叉提高了斑点容量：2025 年 12 月 9 日的 BPO1（目标 10，最大 15）和 2026 年 1 月 7 日的 BPO2（目标 14，最大 21）。全面丹克分片的工作仍在继续，协议内 PBS（提议者-构建者分离）计划在[格拉姆斯特丹升级](/roadmap/glamsterdam/#epbs)中进行。去中心化 Rollup 基础设施是一个渐进的过程——有许多不同的 Rollup 正在构建略有不同的系统，并将以不同的速度实现完全去中心化。
 
 [更多关于 Dencun 网络升级及其影响的信息](/roadmap/dencun/)
 

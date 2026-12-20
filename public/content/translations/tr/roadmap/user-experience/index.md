@@ -17,11 +17,13 @@ Bunun çözümü, Ethereum ile etkileşime girmek için [akıllı sözleşme](/g
 
 <ButtonLink variant="outline-color" href="/roadmap/account-abstraction/">Hesap soyutlama hakkında daha fazlası</ButtonLink>
 
+Bir cüzdanın işlemleri imzalama şeklini değiştirmek aynı zamanda bir tasarım sorusunu da gündeme getirir. Bir yükseltmeden sonra birisi hesabını hâlâ hangi anahtarların kontrol ettiğini nasıl denetleyebilir? Bu, cüzdanlar [kuantum dirençli imzalar](/roadmap/security/quantum-resistance/#protecting-accounts) için destek eklediğinde önemlidir.
+
 ## Herkes için düğümler {#nodes-for-everyone}
 
 [Düğümleri](/glossary/#node) çalıştıran kullanıcılar, kendilerine veri sağlamaları için üçüncü taraflara güvenmek zorunda kalmazlar ve Ethereum [blokzinciri](/glossary/#blockchain) ile hızlı, gizli ve izinsiz bir şekilde etkileşime girebilirler. Ancak, şu anda bir düğüm çalıştırmak teknik bilgi ve önemli miktarda disk alanı gerektirir, bu da birçok kişinin bunun yerine aracılara güvenmesi gerektiği anlamına gelir.
 
-Düğüm çalıştırmayı çok daha kolay ve çok daha az kaynak yoğun hale getirecek çeşitli güncellemeler vardır. Ethereum'un durumunun, şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) içinde bir ikili ağaç olarak teklif edilen ve çok daha küçük kanıtlar üreten yeni bir ağaç yapısına geçmesi beklenmektedir. Ayrıca, [durumsuzluk](/roadmap/statelessness) veya [veri süresinin dolması](/roadmap/statelessness/#data-expiry) ile Ethereum düğümleri, tüm Ethereum durum verilerinin bir kopyasını depolamak zorunda kalmayacak ve sabit disk alanı gereksinimlerini büyük ölçüde azaltacaktır. [Hafif düğümler](/developers/docs/nodes-and-clients/light-clients/), tam düğüm çalıştırmanın birçok avantajını sunacak ancak cep telefonlarında veya basit tarayıcı uygulamalarında kolayca çalışabilecektir.
+Düğüm çalıştırmayı çok daha kolay ve çok daha az kaynak yoğun hâle getirecek birkaç yükseltme vardır. Ethereum'un durumunun, şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) içinde bölümlenmiş bir ikili ağaç olarak önerilen ve çok daha küçük kanıtlar üreten yeni bir ağaç yapısına geçmesi beklenmektedir. Ayrıca, [durumsuzluk](/roadmap/statelessness) veya [veri süresi dolumu](/roadmap/statelessness/#data-expiry) ile Ethereum düğümlerinin tüm Ethereum durum verilerinin bir kopyasını depolamasına gerek kalmayacak ve bu da sabit disk alanı gereksinimlerini büyük ölçüde azaltacaktır. [Hafif düğümler](/developers/docs/nodes-and-clients/light-clients/), tam düğüm çalıştırmanın birçok avantajını sunacak ancak cep telefonlarında veya basit tarayıcı uygulamalarında kolayca çalışabilecektir.
 
 <ButtonLink variant="outline" href="/roadmap/statelessness/">Durumsuzluk hakkında daha fazlası</ButtonLink>
 
@@ -29,8 +31,8 @@ Bu güncellemelerle, bir düğüm çalıştırmanın önündeki engeller fiilen 
 
 ## Mevcut ilerleme {#current-progress}
 
-Akıllı sözleşme cüzdanları halihazırda mevcuttur, ancak bunları mümkün olduğunca merkeziyetsiz ve izinsiz hale getirmek için daha fazla güncelleme gereklidir. EIP-4337, Ethereum protokolünde herhangi bir değişiklik gerektirmeyen olgun bir tekliftir. EIP-4337 için gerekli olan ana akıllı sözleşme **Mart 2023'te dağıtıldı**.
+Akıllı sözleşme cüzdanları hâlihazırda mevcuttur, ancak bunları mümkün olduğunca merkeziyetsiz ve izinsiz hâle getirmek için daha fazla yükseltme gereklidir. EIP-4337, Ethereum protokolünde herhangi bir değişiklik gerektirmeyen olgun bir tekliftir. EIP-4337 için gerekli olan ana akıllı sözleşme **Mart 2023'te dağıtıldı**. Mevcut EOA'ların akıllı sözleşme kodunu kullanmasına izin veren [EIP-7702](/roadmap/pectra/7702/), 7 Mayıs 2025'te Pectra yükseltmesiyle yayına girdi. Bir hesabın neyin geçerli bir işlem sayılacağına kendisinin karar vermesini sağlayan [Çerçeve işlemleri](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), şu anda Hegotá yükseltmesi için planlanmaktadır.
 
-**Tam durumsuzluk hâlâ araştırma aşamasındadır** ve uygulanmasına muhtemelen birkaç yıl vardır. Tam durumsuzluğa giden yolda, daha erken uygulanabilecek veri süresinin dolması da dahil olmak üzere çeşitli kilometre taşları vardır. Yeni bir durum ağacı (şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) içinde bir ikili ağaç olarak teklif edilmektedir) ve [Teklifçi-oluşturucu ayrımı](/roadmap/pbs/) gibi diğer yol haritası öğelerinin öncelikle tamamlanması gerekmektedir.
+**Tam durumsuzluk hâlâ araştırma aşamasındadır** ve uygulanmasına muhtemelen birkaç yıl vardır. Tam durumsuzluğa giden yolda, veri süresi dolumu da dâhil olmak üzere daha erken uygulanabilecek birkaç dönüm noktası vardır. Yeni bir durum ağacı (şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) içinde bölümlenmiş bir ikili ağaç olarak önerilmektedir) ve [teklifçi-oluşturucu ayrımı](/roadmap/pbs/) gibi diğer yol haritası öğelerinin önce tamamlanması gerekir.
 
-Bu rol için [Verkle Ağaçları](/roadmap/verkle-trees/) araştırılmıştı, ancak Verkle ağacı teklifi ([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)) şu anda durgun durumdadır. EIP-7864 hâlâ bir taslaktır ve bir ağ güncellemesi için planlanmamıştır.
+Bu rol için [Verkle Ağaçları](/roadmap/verkle-trees/) araştırılmıştı, ancak Verkle ağacı teklifi ([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)) şu anda durgun durumdadır. EIP-8297 hâlâ bir taslaktır ve bir ağ yükseltmesi için planlanmamıştır.

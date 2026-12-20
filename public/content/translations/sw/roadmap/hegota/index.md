@@ -1,52 +1,57 @@
 ---
 title: "Hegotá"
 metaTitle: "Heze-Bogotá (Hegotá)"
-description: "Hegotá ni uboreshaji wa Ethereum uliopangwa baada ya Glamsterdam. Jifunze kuhusu miamala ya fremu, ambayo inaruhusu akaunti kutumia aina mpya za sahihi, na mabadiliko mengine yaliyopangwa hadi sasa."
+description: "Hegotá ni uboreshaji wa Ethereum uliopangwa baada ya Glamsterdam. Chunguza mabadiliko yaliyopangwa kwa mikoba, wathibitishaji na mtandao, na ufuatilie maendeleo ya uboreshaji."
 lang: sw
 template: upgrade
 ---
 
-Hegotá ni uboreshaji wa mtandao wa [Ethereum](/) unaotarajiwa kufuata [Glamsterdam](/roadmap/glamsterdam/). Imepewa jina kutokana na mchanganyiko wa "Bogotá" (uboreshaji wa tabaka la utekelezaji, uliopewa jina la eneo la awali la Devcon) na "Heze" (uboreshaji wa tabaka la mwafaka, uliopewa jina la nyota).
+Hegotá ni uboreshaji wa mtandao wa [Ethereum](/) unaotarajiwa kufuata [Glamsterdam](/roadmap/glamsterdam/). Jina lake linachanganya "Bogotá" (uboreshaji wa tabaka la utekelezaji, uliopewa jina la eneo la awali la Devcon) na "Heze" (uboreshaji wa tabaka la mwafaka, uliopewa jina la nyota).
 
-Hegotá iko katika mipango ya awali. Mabadiliko manne yamepangwa kujumuishwa hadi sasa, yakiongozwa na miamala ya fremu, lakini upeo kamili na tarehe za uanzishaji hazijaamuliwa.
+Hegotá inalenga kufanya iwezekane kwa akaunti kuhamia kwenye uthibitishaji unaokinza kwanta na kuandaa wathibitishaji kwa mabadiliko ya baadaye kwenye sahihi zao. Miamala ya fremu ndicho kipengele kikuu kilichopangwa kwa uboreshaji huu. Mtandao wa kwanza wa pamoja wa wasanidi wa tabaka la utekelezaji na tabaka la mwafaka (hegota-devnet-0) [ulizinduliwa mnamo Desemba 14, 2026](https://forkcast.org/calls/acdt/107/). Majaribio yanaendelea, na baadhi ya sehemu za vipimo na upeo bado zinakubaliwa.
 
-Katika [sasisho la Desemba 8](https://blog.ethereum.org/2026/12/08/pqai-2), Taasisi ya Ethereum ilisema inapendelea kulenga robo ya kwanza ya 2027 kwa Hegotá kwenye Mtandao Mkuu, ili kuleta ulinzi wa baada ya kwanta kwenye tabaka la utekelezaji la Ethereum. Pendekezo tofauti la ulinzi wa baada ya kwanta kwenye tabaka la mwafaka katika robo hiyo hiyo bado linatengenezwa. Haya ni malengo, sio tarehe zilizothibitishwa za uanzishaji.
+Hegotá haina tarehe iliyothibitishwa ya uanzishaji wa Mtandao Mkuu. Katika [sasisho lake la Desemba 8, 2026](https://blog.ethereum.org/2026/12/08/pqai-2), Taasisi ya Ethereum ilipendekeza kutolewa katika robo ya kwanza ya 2027 ili kuleta ulinzi wa baada ya kwanta kwenye tabaka la utekelezaji. [Ramani ya njia](/roadmap/) inaonyesha makadirio ya sasa ya kazi kutoka [Forkcast](https://forkcast.org/upgrade/hegota/), ambayo yanaweza kutofautiana na lengo hilo. Kubadilisha kwenda kwenye sahihi za mwafaka za baada ya kwanta kunaundwa kando.
 
 ## Miamala ya fremu {#frame-transactions}
 
 <EipTag upgrade="hegota" id={8141} />
 
-Miamala ya fremu (EIP-8141) inaruhusu [akaunti](/glossary/#account) kujiamulia yenyewe kile kinachohesabika kama muamala halali, badala ya itifaki kusisitiza juu ya mfumo mmoja uliowekwa wa sahihi.
+Miamala ya fremu (EIP-8141) inaleta aina ya muamala inayotenganisha hatua za kuangalia uidhinishaji, kuidhinisha malipo ya gesi na kutekeleza vitendo vilivyoombwa.
 
-Leo hii kila muamala unaruhusiwa kwa njia sawa: sahihi moja, kutoka kwa ufunguo mmoja. [Akaunti za mikataba mahiri](/roadmap/account-abstraction/) hutatua hilo kwa kupitisha miamala kupitia miundombinu ya ziada, ambayo inagharimu gesi na kuongeza sehemu zinazosonga ambazo zinaweza kufeli.
+Akaunti nyingi za Ethereum leo zinategemea sahihi kutoka kwa ufunguo wa siri mmoja ili kuwasilisha miamala. [Udhanifu wa akaunti](/roadmap/account-abstraction/) tayari unaruhusu watumiaji kutumia sheria zinazobadilika zaidi za mkoba kupitia mikataba mahiri na zana zingine. Miamala ya fremu inajenga juu ya kazi hiyo kwa kuruhusu akaunti kufafanua jinsi miamala inavyoidhinishwa na jinsi ada zinavyolipwa ndani ya itifaki.
 
-Muamala wa fremu unahamisha ukaguzi kwenye akaunti yenyewe. Akaunti inaendesha mantiki yake ya uthibitishaji, kwa hivyo uwezo ambao kwa sasa unahitaji miundombinu hiyo ya ziada — urejeshaji wa kijamii, vikomo vya matumizi, kuhitaji idhini kadhaa, kuruhusu mtu mwingine kulipia gesi — unakuwa mambo ambayo itifaki inasaidia moja kwa moja.
+Hii inawapa wasanidi wa mikoba unyumbufu zaidi wa kusaidia vipengele kama vile mzunguko wa ufunguo, uidhinishaji mwingi, ukusanyaji wa mafungu wa vitendo na kulipa ada za muamala kwa niaba ya watumiaji. Pia inatoa njia kwa akaunti kutumia mifumo ya sahihi iliyoundwa kukinza mashambulizi ya kwanta.
 
-Kwa sababu akaunti inachagua sheria zake yenyewe, inaweza pia kuchagua mfumo wa sahihi ambao kompyuta ya kwanta isingeweza kuvunja. Hiyo inafanya hii kuwa hatua kuelekea [upinzani wa kwanta](/roadmap/security/#quantum-resistance) pamoja na pochi bora zaidi.
+Mikoba na miamala iliyopo haitakuwa inayokinza kwanta kiotomatiki wakati Hegotá inapoanzishwa. Mikoba itahitaji kusaidia aina mpya ya muamala na mbinu za uhamiaji, na programu zinazotegemea sahihi asili ya akaunti zinaweza kuhitaji mabadiliko. Kwa mpito mpana wa mtandao, tazama [mpango wa baada ya kwanta wa Ethereum](https://pq.ethereum.org/plan/).
 
 ## Mabadiliko mengine yaliyopangwa {#other-scheduled-changes}
 
-- **Usajili wa ufunguo wa baada ya kwanta (EIP-8483)**: Inaruhusu [wathibitishaji](/glossary/#validator) na wajenga kizuizi kusajili ufunguo wa umma unaokinza kwanta kabla ya mabadiliko ya baadaye kwenda kwenye sahihi za baada ya kwanta. Kusajili ufunguo hakuanzishi chochote peke yake.
-- **Hakuna wathibitishaji wapya wa 0x00 (EIP-8365)**: Inazuia wathibitishaji wapya kuundwa na [vitambulisho vya uondoaji](/staking/withdrawals/) asili vya `0x00`. Baada ya uboreshaji, amana ambayo ingeunda mmoja haiundi mthibitishaji, na wasanidi wakuu [walikubaliana kwamba ETH yake itachomwa](https://forkcast.org/calls/acdc/193/). Wathibitishaji waliopo wa `0x00` wanaendelea kufanya kazi na bado wanaweza kusasisha vitambulisho vyao.
-- **Usafishaji wa Mnyororo wa Beacon (EIP-8015)**: Inaondoa amana za zamani na nyanja za `eth1data` kutoka kwenye Mnyororo wa Beacon ambazo hazihitajiki tena tangu amana zihamie kwenye itifaki katika [Pectra](/roadmap/pectra/).
+- **Usajili wa ufunguo wa baada ya kwanta (EIP-8483)**: Inaruhusu [wathibitishaji](/glossary/#validator) walio na vitambulisho vya uondoaji vya tabaka la utekelezaji na wajenga kizuizi kusajili nyenzo kwa ajili ya uthibitishaji wa baada ya kwanta kabla ya uboreshaji wa mwafaka wa siku zijazo. Kusajili ufunguo hakubadilishi jinsi wathibitishaji au wajenzi wanavyoweka sahihi kwa sasa.
+- **Hakuna wathibitishaji wapya wa 0x00 (EIP-8365)**: Inazuia wathibitishaji wapya kuundwa kwa kutumia [vitambulisho vya uondoaji](/staking/withdrawals/) asili vya `0x00`. Chini ya vipimo vya sasa, ETH iliyowekwa ili kuunda mthibitishaji kama huyo isingeweza kurejeshwa. Wathibitishaji waliopo wa `0x00` wanaweza kuendelea kuthibitisha, kupokea nyongeza na kusasisha vitambulisho vyao.
+- **Usafishaji wa Mnyororo wa Beacon (EIP-8015)**: Inaondoa sehemu za zamani za amana na `eth1data` kutoka kwenye Mnyororo wa Beacon ambazo hazihitajiki tena tangu amana zihamie kwenye itifaki katika [Pectra](/roadmap/pectra/).
+- **Kustaafisha ufunguo asili wa akaunti ([EIP-7851](https://eips.ethereum.org/EIPS/eip-7851))**: Inaruhusu akaunti inayotumia msimbo wa mkoba uliokaimishwa kuzima kabisa uwezo wa ufunguo wake asili wa kutuma miamala, huku ikiendelea kuwa na uwezo wa kusasisha ukaimishaji huo.
+- **Kuzuia urejeshaji wa sahihi za zamani ([EIP-8151](https://eips.ethereum.org/EIPS/eip-8151))**: Inabadilisha jinsi utendakazi wa kurejesha sahihi wa itifaki (`ecrecover`) unavyoshughulikia akaunti zilizohamishwa, ili funguo zao za zamani zisiweze kuendelea kuidhinisha vitendo katika programu isipokuwa msimbo wa akaunti ukubali sahihi hiyo. Baadhi ya programu zinazotegemea utendakazi huu zinaweza kuhitaji mabadiliko.
+- **Kuhifadhi agizo la EVM ([EIP-8163](https://eips.ethereum.org/EIPS/eip-8163))**: Inahifadhi msimbo wa agizo kwa ajili ya viendelezi vinavyotumiwa na mitandao ya EVM nje ya Mtandao Mkuu wa Ethereum. Haiongezi tabia mpya kwenye Mtandao Mkuu.
+
+[Jinsi sahihi za mthibitishaji zinavyolinda mtandao](/roadmap/security/quantum-resistance/#protecting-the-network)
 
 ## Nini kingine kipo kwenye Hegotá {#scope}
 
-Upeo kamili haujaamuliwa bado. Wasanidi wakuu [wanalenga kuukamilisha mnamo Desemba 2026](https://forkcast.org/calls/acde/250/). Tazama rasilimali hapa chini kwa hali ya kila pendekezo.
+Katika [simu ya All Core Devs Execution mnamo Desemba 17, 2026](https://forkcast.org/calls/acde/251/), wasanidi wakuu walipanga EIP-7851, EIP-8151 na EIP-8163 na kukataa wagombea wengine wengi, ikiwa ni pamoja na pendekezo la kiwango cha kufagia cha mthibitishaji (EIP-8148) na mabadiliko mawili ya EVM kutoka kwenye ukaguzi wa usalama wa Glamsterdam (EIP-8455 na EIP-8456). Wahakiki wa ziada wa sahihi bado wanajadiliwa na hawajajumuishwa kwa chaguo-msingi.
 
-Mapendekezo yanayofikiriwa kwa sasa kujumuishwa ni pamoja na EIP-3298, EIP-4758, EIP-5920, EIP-7668, EIP-7709, EIP-7906, EIP-7979, EIP-8077, EIP-8116, EIP-8131, EIP-8148, EIP-8151, EIP-8163, EIP-8250, EIP-8253, EIP-8272, EIP-8279, EIP-8298 na EIP-8360. Kufikiriwa kunamaanisha timu za wateja zinatathmini pendekezo, sio kwamba litatolewa kwenye Hegotá.
+Mtandao wa kwanza wa wasanidi wa Hegotá unajaribu miamala ya fremu, usajili wa ufunguo wa baada ya kwanta, usafishaji wa Mnyororo wa Beacon, mabadiliko ya mthibitishaji wa `0x00`, EIP-7851 na EIP-8151.
+
+Fuatilia [Hegotá kwenye Forkcast](https://forkcast.org/upgrade/hegota/) kwa hali ya hivi punde ya ujumuishaji na hatua muhimu za majaribio. Vipengele vilivyopangwa ni mpango wa sasa; bado vinaweza kubadilika wakati wa majaribio kabla ya uanzishaji.
 
 ## FOCIL {#focil}
 
-Orodha za ujumuishaji zinazolazimishwa na chaguo la mchepuo (FOCIL, au EIP-7805) zilipendekezwa kama kivutio kikuu cha tabaka la mwafaka la Hegotá. Wasanidi wakuu [walikataa FOCIL kwa Hegotá mnamo Desemba 10, 2026](https://forkcast.org/calls/acdc/193/) baada ya watetezi wake kuondoa uungaji mkono wao, kwa hivyo sio sehemu tena ya uboreshaji huu.
-
-FOCIL inahusu [upinzani dhidi ya udhibiti](/roadmap/security/#censorship-resistance): kuhakikisha kwamba muamala halali unaingia kwenye kitalu hata kama watu wanaojenga vitalu wangependelea kuuacha nje. Ingesambaza uamuzi huo kwa wathibitishaji wengi. Kamati ingependekeza orodha ya miamala ambayo inapaswa kujumuishwa, na sheria za itifaki zingemlazimu mjenga kizuizi kuheshimu orodha hizo.
+Orodha za ujumuishaji zinazotekelezwa na chaguo la mchepuo (FOCIL, EIP-7805) zilipendekezwa hapo awali kama kipengele kikuu cha tabaka la mwafaka la Hegotá ili kuboresha [ukinzani wa udhibiti](/roadmap/security/#censorship-resistance). Wasanidi wakuu [walikataa FOCIL kwa Hegotá mnamo Desemba 10, 2026](https://forkcast.org/calls/acdc/193/) baada ya watetezi wake kuondoa uungaji mkono wa kuijumuisha katika uboreshaji huu.
 
 ## Kusoma zaidi {#further-reading}
 
-- [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota) — hali ya moja kwa moja ya kila pendekezo
-- [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
-- [Uainishaji wa kiufundi wa EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
-- [Uainishaji wa kiufundi wa EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)
-- [Uainishaji wa kiufundi wa EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)
+- [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota/) — hali ya moja kwa moja ya mapendekezo na hatua muhimu za majaribio
+- [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — upeo wa kiufundi wa uboreshaji
+- [Vipimo vya kiufundi vya EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) — miamala ya fremu
+- [Vipimo vya kiufundi vya EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) — usajili wa nyenzo za baada ya kwanta
+- [Mpito wa baada ya kwanta wa Ethereum](https://pq.ethereum.org/transition/) — kazi iliyopangwa katika uboreshaji wa siku zijazo
 - [Ramani ya njia ya Ethereum](/roadmap/)

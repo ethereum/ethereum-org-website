@@ -14,7 +14,7 @@ template: roadmap
 
 Hakuna kompyuta ya kwanta iliyoonyeshwa hadharani inayoweza kuvunja kriptografia ya Ethereum. Mashine zenye nguvu zaidi zinaweza siku moja kuvunja baadhi yake, kwa hivyo Ethereum inajiandaa mapema.
 
-Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa miamala inayostahimili kwanta kwenye Mtandao Mkuu. Hili ni lengo, si tarehe maalum. Mikoba, programu na watumiaji watahamia kwenye mbinu mpya baada ya hapo.
+Kufikia Desemba 2026, [lengo katika mpango wa baada ya kwanta wa Ethereum](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa tabaka la msingi la Ethereum la baada ya kwanta. Hili ni lengo kwa mtandao, sio tarehe ya mwisho kwa watumiaji wa mikoba. Mikoba, programu na watumiaji watahamia kadiri muda unavyosonga.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Kusasisha mapema ni kama kubadilisha kufuli kabla ya mtu yeyote kuwa na ufunguo 
 
 ## Ethereum inajiandaaje? {#the-plan}
 
-Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea utendakazi wa heshi. Hii ni aina ya kriptografia ambayo Ethereum tayari inatumia, na ambayo kompyuta za kwanta hazijulikani kuvunja. Kazi hii inashughulikia maeneo matatu.
+Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea kazi za heshi. Hii ni aina ya kriptografia ambayo Ethereum tayari inatumia, na ambayo inatarajiwa kubaki salama dhidi ya kompyuta za kwanta inapotumiwa na vigezo vikubwa vya kutosha. Kazi hii inashughulikia maeneo matatu.
 
 ### Kulinda akaunti {#protecting-accounts}
 
-Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazostahimili kwanta. Lengo ni kwamba uweke akaunti yako iliyopo na ubadilishe jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
+Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazokinza kwanta. Lengo ni kwamba uweke akaunti yako iliyopo na ubadilishe jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Hegotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
 
 ### Kulinda mtandao {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Wathibitishaji watahamia kwenye sahihi zinazostahimili kwanta. Hizi ni kubwa zai
 
 ### Kulinda mitandao ya kuongeza uwezo {#protecting-scaling-networks}
 
-Mitandao ya [tabaka la 2](/layer-2/) huchapisha data kwenye Ethereum ili mtu yeyote aweze kuiangalia. Mbinu ambayo Ethereum inatumia kuthibitisha data hiyo inaweza kuvunjwa na kompyuta ya kwanta, kwa hivyo itabadilishwa. Kila mtandao wa tabaka la 2 pia utahitaji kusasisha mifumo yake yenyewe, kama vile madaraja na funguo za msimamizi.
+Mitandao ya [tabaka la 2](/layer-2/) huchapisha data kwenye Ethereum ili mtu yeyote aweze kuiangalia. Mbinu ambayo Ethereum inatumia kuthibitisha data hiyo, [mafungamanisho ya KZG](/roadmap/danksharding/#what-is-kzg), inaweza kuvunjwa na kompyuta ya kwanta, kwa hivyo itabadilishwa. Kila mtandao wa tabaka la 2 pia utahitaji kusasisha mifumo yake yenyewe, kama vile madaraja na funguo za msimamizi.
 
 ## Mabadiliko yatatokea lini? {#timeline}
 
 Mabadiliko yatafika hatua kwa hatua, kupitia masasisho kadhaa ya mtandao. Masasisho yaliyopangwa bado yanaweza kubadilika kabla ya kuanza kutumika.
 
-Kufikia Desemba 2026, [ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) inaweka hatua hizi:
+Kufikia Desemba 2026, [mpango wa baada ya kwanta wa Ethereum](https://pq.ethereum.org/plan/) unaweka hatua hizi:
 
-- **Sasa**: Watafiti na timu kadhaa huru wanaunda na kujaribu mbinu mpya kwenye mitandao ya majaribio.
-- **Robo ya kwanza ya 2027 (iliyopangwa)**: Hatua ya kwanza, kuruhusu mikoba kupitisha aina mpya za sahihi, imepangwa kwa [usasishaji wa mtandao wa Hegotá](/roadmap/hegota/).
-- **Nusu ya kwanza ya 2027 (lengo)**: Miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku usasishaji kwa wathibitishaji ukiwa tayari kufuata.
+- **Sasa**: Timu za utafiti na wateja zinajaribu mbinu mpya kwenye mitandao ya majaribio.
+- **Robo ya kwanza ya 2027 (inayopendelewa)**: [Usasishaji wa mtandao wa Hegotá](/roadmap/hegota/) umepangwa kuruhusu akaunti kuchagua kutumia sahihi salama dhidi ya kwanta. Taasisi ya Ethereum inapendelea kuitoa katika robo hii, lakini wasanidi programu wakuu hawajaweka tarehe. Mikoba itahitaji kusaidia mbinu mpya kabla ya watu kuanza kuzitumia.
+- **Sahihi za wathibitishaji (hazijachaguliwa bado)**: Hegotá imepangwa kuruhusu wathibitishaji kusajili funguo zinazokinza kwanta pamoja na zile zao za sasa ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Kusajili ufunguo hakubadilishi chochote peke yake, lakini kila mthibitishaji atahitaji kusajili mmoja kabla ya mabadiliko. Jinsi wathibitishaji watakavyobadilisha baadaye, na kama hilo litatokea katika Izar au usasishaji wa baadaye, bado kunaamuliwa.
+- **Nusu ya kwanza ya 2027 (lengo)**: Tabaka la msingi la Ethereum la baada ya kwanta, lengo ambalo Ethlabs iliweka tarehe 8 Desemba 2026.
 - **Baada ya hapo**: Mikoba, programu na watumiaji watahamia kwenye mbinu mpya. Hii itachukua muda, na hakuna tarehe maalum.
 
-Hakuna hata moja ya masasisho haya ambayo ina tarehe iliyothibitishwa bado. Angalia ramani ya njia kwa taarifa za hivi punde.
+Hakuna hata moja ya masasisho haya ambayo ina tarehe iliyothibitishwa bado, na hakuna ambayo ni tarehe ya mwisho kwa watumiaji wa mikoba.
 
 ## Je, ninahitaji kufanya chochote? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Ikiwa unamiliki kiasi kikubwa cha ETH, au unashikilia funguo za wengine, angalia
 
 - **"Kompyuta za kwanta tayari zinaweza kuiba kripto."** Hakuna kompyuta ya kwanta iliyoonyeshwa hadharani inayoweza kuvunja sahihi zinazolinda akaunti za Ethereum.
 - **"Kompyuta za kwanta zitavunja Ethereum yote."** Ni baadhi tu ya kriptografia yake iko hatarini. Utendakazi wa heshi ambao mbinu mpya za Ethereum zinatumia hazijulikani kuvunjwa na kompyuta za kwanta.
-- **"Ethereum itastahimili kwanta kikamilifu katika nusu ya kwanza ya 2027."** Hilo ndilo lengo la sasa la masasisho ya mtandao, si tarehe maalum. Mikoba, programu na watumiaji watabadilisha baada ya hapo.
+- **"Kila mtu lazima abadilishe mikoba ifikapo nusu ya kwanza ya 2027."** Hapana. [Mpango wa baada ya kwanta wa Ethereum](https://pq.ethereum.org/plan/) unaweka lengo kwa tabaka la msingi la Ethereum, sio tarehe ya mwisho kwa mikoba, programu au watumiaji wote kubadilisha. [Wamiliki wengi hawahitaji kuchukua hatua leo](https://pq.ethereum.org/for-you/).
 - **"Ninahitaji kununua mkoba au tokeni iliyo salama dhidi ya kwanta."** Hakuna unachohitaji kununua. Kuwa mwangalifu na mtu yeyote anayeuza moja.
 - **"Nitalazimika kuhamisha tokeni zangu zote kwenye anwani mpya."** Mpango ni kukuacha uweke akaunti yako na ubadilishe jinsi inavyolindwa.
 

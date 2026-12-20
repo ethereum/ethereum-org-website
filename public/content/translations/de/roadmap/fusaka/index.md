@@ -27,9 +27,9 @@ Das Fusaka-Upgrade ist nur ein einzelner Schritt in Ethereums langfristigen Entw
 
 #### PeerDAS {#peerdas}
 
-Dies ist das _Hauptmerkmal_ des Fusaka-Forks, die wichtigste Funktion, die in diesem Upgrade hinzugefügt wurde. Layer 2 (L2) veröffentlichen ihre Daten derzeit in Blobs auf Ethereum, dem flüchtigen Datentyp, der speziell für Layer 2 (L2) erstellt wurde. Vor Fusaka muss jeder Full Node jeden Blob speichern, um sicherzustellen, dass die Daten existieren. Da der Blob-Transaktionsdurchsatz steigt, wird das Herunterladen all dieser Daten unhaltbar ressourcenintensiv.
+Dies ist das _Aushängeschild_ des Fusaka-Forks, die Hauptfunktion, die in diesem Upgrade hinzugefügt wurde. Layer 2 veröffentlichen ihre Daten derzeit in Blobs auf Ethereum, dem flüchtigen Datentyp, der speziell für Layer 2 erstellt wurde. Vor Fusaka musste jeder Full Node jeden Blob speichern, um sicherzustellen, dass die Daten existieren. Da der Transaktionsdurchsatz von Blobs steigt, würde das Herunterladen all dieser Daten unhaltbar ressourcenintensiv werden.
 
-Mit [Data Availability Sampling (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice) wird jeder Knoten für eine Teilmenge der Blob-Daten verantwortlich sein, anstatt alle Blob-Daten speichern zu müssen. Blobs werden gleichmäßig und zufällig über die Knoten im Netzwerk verteilt, wobei jeder Full Node nur 1/8 der Daten hält, was eine theoretische Skalierung um das 8-fache ermöglicht. Um die Verfügbarkeit der Daten sicherzustellen, kann jeder Teil der Daten aus beliebigen vorhandenen 50 % des Ganzen rekonstruiert werden, mit Methoden, die die Wahrscheinlichkeit falscher oder fehlender Daten auf ein kryptografisch vernachlässigbares Niveau senken (\~eins zu 10<sup>20</sup> bis eins zu 10<sup>24</sup>).
+Mit [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) werden erweiterte Blob-Daten in Spalten aufgeteilt. Knoten speichern die ihnen zugewiesenen Spalten und rufen zusätzliche Spalten von Peers ab (Sampling), um die Verfügbarkeit zu überprüfen. Die Aufbewahrungsanforderungen variieren je nach Knoten, und jede beliebige Hälfte der Spalten reicht aus, um die vollständigen Daten zu rekonstruieren.
 
 Dies hält die Hardware- und Bandbreitenanforderungen für Knoten vertretbar, während die Blob-Skalierung ermöglicht wird, was zu mehr Skalierung mit geringeren Gebühren für Layer 2 (L2) führt.
 
@@ -51,11 +51,11 @@ Diese koordinierten Upgrades beinhalten in der Regel viele Änderungen, erforder
 
 Blob-Parameter-Only-Forks können von Clients festgelegt werden, ähnlich wie andere Konfigurationen wie das Gaslimit. Zwischen großen Ethereum-Upgrades können sich Clients darauf einigen, die `target` und `max` Blobs auf z. B. 9 und 12 zu erhöhen, und dann werden Knotenbetreiber aktualisieren, um an diesem winzigen Fork teilzunehmen. Diese Blob-Parameter-Only-Forks können jederzeit konfiguriert werden.
 
-Als Blobs im Dencun-Upgrade erstmals zum Netzwerk hinzugefügt wurden, lag das Ziel bei 3. Dies wurde in Pectra auf 6 erhöht und kann nach Fusaka nun unabhängig von diesen großen Netzwerk-Upgrades in einem nachhaltigen Tempo erhöht werden.
+Als Blobs im Dencun-Upgrade erstmals zum Netzwerk hinzugefügt wurden, lag das Ziel bei 3. Dies wurde in Pectra auf 6 erhöht. Seit Fusaka kann es unabhängig von diesen großen Netzwerk-Upgrades in einer nachhaltigen Rate erhöht werden: BPO1 am 9. Dezember 2025 (Ziel 10, max. 15) und BPO2 am 7. Januar 2026 (Ziel 14, max. 21).
 
 ![Diagramm, das die durchschnittliche Blob-Anzahl pro Block und die mit Upgrades steigenden Ziele zeigt](./average-blob-count-per-block.webp)
 
-Grafikquelle: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
+Diagrammquelle: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
 **Ressourcen**: [Technische Spezifikation zu EIP-7892](https://eips.ethereum.org/EIPS/eip-7892)
 
@@ -197,7 +197,7 @@ Ja, das Fusaka-Upgrade erfordert Updates sowohl für [Ausführungs-Clients als a
 - **Keine Aktion für deine ETH erforderlich**: Nach dem Ethereum-Fusaka-Upgrade besteht keine Notwendigkeit, deine ETH zu konvertieren oder zu aktualisieren. Deine Kontostände bleiben gleich, und die ETH, die du derzeit hältst, bleiben nach dem Hard Fork in ihrer bestehenden Form zugänglich.
 - **Vorsicht vor Betrug!** <Emoji text="⚠️" /> **Jeder, der dich anweist, deine ETH zu „aktualisieren“, versucht, dich zu betrügen.** Du musst im Zusammenhang mit diesem Upgrade nichts tun. Deine Vermögenswerte bleiben völlig unberührt. Denke daran, dass informiert zu bleiben die beste Verteidigung gegen Betrug ist.
 
-[Mehr zum Erkennen und Vermeiden von Betrug](/security/)
+[Mehr zum Erkennen und Vermeiden von Betrug](/security/scams/)
 
 ### Was hat es mit den Zebras auf sich? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Als Benutzer oder Validator musst du deine Clients nicht für jeden BPO aktualis
 
 ### Wie sieht der BPO-Zeitplan aus? {#what-is-the-bpo-schedule}
 
-Der genaue Zeitplan der BPO-Updates wird mit den Fusaka-Releases festgelegt. Verfolge [Protokollankündigungen](https://blog.ethereum.org/category/protocol) und die Release Notes deiner Clients.
+Fusaka wurde mit zwei geplanten BPO-Forks ausgeliefert, die nun beide im Mainnet live sind:
 
-Beispiel, wie es aussehen könnte:
+- Vor Fusaka: Ziel 6, max. 9
+- Bei der Fusaka-Aktivierung (3. Dezember 2025): Ziel 6, max. 9
+- BPO1 (9. Dezember 2025): Ziel 10, max. 15
+- BPO2 (7. Januar 2026): Ziel 14, max. 21
 
-- Vor Fusaka: Ziel 6, Max 9
-- Bei Fusaka-Aktivierung: Ziel 6, Max 9
-- BPO1, wenige Wochen nach Fusaka-Aktivierung: Ziel 10, Max 15, Erhöhung um zwei Drittel
-- BPO2, wenige Wochen nach BPO1: Ziel 14, Max 21
+Es sind keine weiteren BPO-Forks für das Mainnet geplant. Jede zukünftige Erhöhung wird in den [Protokollankündigungen](https://blog.ethereum.org/category/protocol) und den Release Notes deiner Clients bekannt gegeben.
 
 ### Wird dies die Gebühren auf Ethereum (Layer 1) senken? {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Diese Änderung ändert nicht die Funktionsweise deines Validator-Clients, biete
 
 ### Wie wirkt sich Fusaka auf die Bandbreitenanforderungen für Knoten und Validatoren aus? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS bewirkt eine signifikante Änderung in der Art und Weise, wie Knoten Blob-Daten übertragen. Alle Daten werden in Teile, sogenannte Spalten, über 128 Subnetze aufgeteilt, wobei Knoten nur einige davon abonnieren. Die Anzahl der Subnetz-Spalten, die Knoten verwahren müssen, hängt von ihrer Konfiguration und der Anzahl der verbundenen Validatoren ab. Die tatsächlichen Bandbreitenanforderungen hängen von der Menge der im Netzwerk zulässigen Blobs und dem Typ des Knotens ab. Zum Zeitpunkt der Fusaka-Aktivierung bleibt das Blob-Ziel dasselbe wie zuvor, aber mit PeerDAS können Knotenbetreiber einen Rückgang ihrer Festplattennutzung durch Blobs und des Netzwerkverkehrs feststellen. Da BPOs eine höhere Anzahl von Blobs im Netzwerk konfigurieren, wird die erforderliche Bandbreite mit jedem BPO steigen.
+PeerDAS ändert, wie Knoten Blob-Daten empfangen. Knoten abonnieren eine Teilmenge von 128 Spalten-Subnetzen, abhängig von ihrer Konfiguration und den Validatoren, die sie bedienen. Fusaka behielt das Blob-Ziel bei 6, als PeerDAS live ging. BPO1 und BPO2 erhöhten das Ziel später auf 10 bzw. 14, mit einem Maximum von 21 Blobs pro Block nach BPO2. Die tatsächliche Bandbreite hängt von der Blob-Nutzung, den Aufbewahrungsanforderungen und davon ab, ob der Betreiber Blöcke lokal erstellt.
 
-Die Anforderungen an Knoten liegen auch nach Fusaka-BPOs noch innerhalb der [empfohlenen Margen](https://eips.ethereum.org/EIPS/eip-7870).
+Siehe die [Hardware-Empfehlungen](https://eips.ethereum.org/EIPS/eip-7870) für Anleitungen zur Bereitstellung eines Knotens.
 
 #### Full Nodes {#full-nodes}
 
-Reguläre Knoten ohne Validatoren abonnieren nur 4 Subnetze und übernehmen die Verwahrung für 1/8 der ursprünglichen Daten. Das bedeutet, dass bei gleicher Menge an Blob-Daten die Knotenbandbreite für das Herunterladen um den Faktor acht (8) geringer wäre. Die Festplattennutzung und Download-Bandbreite von Blobs für einen normalen Full Node könnte um etwa 80 % auf nur wenige MB sinken.
+Ein Full Node ohne Validatoren bewahrt 4 der 128 Spalten auf und kann die Blob-Verfügbarkeit verifizieren, ohne jede Spalte herunterzuladen. Er kann sich auch dafür entscheiden, mehr als das Minimum zu speichern.
 
 #### Solo-Staker {#solo-stakers}
 
-Wenn der Knoten für einen Validator-Client verwendet wird, muss er mehr Spalten verwahren und daher mehr Daten verarbeiten. Wenn ein Validator hinzugefügt wird, abonniert der Knoten mindestens 8 Spalten-Subnetze und verarbeitet daher doppelt so viele Daten wie ein regulärer Knoten, aber immer noch weniger als vor Fusaka. Wenn das Validator-Guthaben über 287 ETH liegt, werden immer mehr Subnetze abonniert.
+Ein Knoten, der Validatoren bedient, bewahrt mindestens 8 Spalten auf. Ab einem gesamten effektiven Guthaben von 256 ETH bewahrt er für jede weiteren 32 ETH eine zusätzliche Spalte auf.
 
-Für einen Solo-Staker bedeutet dies, dass seine Festplattennutzung und Download-Bandbreite um etwa 50 % sinken werden. Um jedoch Blöcke lokal zu erstellen und alle Blobs in das Netzwerk hochzuladen, wird mehr Upload-Bandbreite benötigt. Lokale Builder werden zum Zeitpunkt von Fusaka eine 2- bis 3-mal höhere Upload-Bandbreite als zuvor benötigen, und mit dem BPO2-Ziel von 15/21 Blobs muss die letztendlich erforderliche Upload-Bandbreite etwa 5-mal höher sein, bei 100 Mbit/s.
+Betreiber, die Blöcke lokal erstellen, benötigen außerdem genügend Upload-Bandbreite, um die Blobs in ihren Blöcken zu verteilen.
 
 #### Große Validatoren {#large-validators}
 
-Die Anzahl der abonnierten Subnetze wächst mit mehr Guthaben und Validatoren, die dem Knoten hinzugefügt werden. Bei einem Guthaben von etwa 800 ETH verwahrt der Knoten beispielsweise 25 Spalten und benötigt etwa 30 % mehr Download-Bandbreite als zuvor. Der erforderliche Upload steigt ähnlich wie bei regulären Knoten und es sind mindestens 100 Mbit/s erforderlich.
+Wenn das gesamte effektive Guthaben, das von einem Knoten bedient wird, wächst, muss er mehr Spalten speichern und benötigt mehr Bandbreite und Speicherplatz.
 
-Bei 4096 ETH, 2 Validatoren mit maximalem Guthaben, wird der Knoten zu einem „Supernode“, der alle Spalten verwahrt und daher alles herunterlädt und speichert. Diese Knoten heilen das Netzwerk aktiv, indem sie fehlende Daten zurückgeben, benötigen aber auch viel mehr Bandbreite und Speicherplatz. Da das endgültige Blob-Ziel 6-mal höher ist als zuvor, müssen Supernodes etwa 600 GB zusätzliche Blob-Daten speichern und über eine schnellere dauerhafte Download-Bandbreite von etwa 20 Mbit/s verfügen.
+Bei 4096 ETH an gesamtem effektiven Guthaben wird der Knoten zu einem Supernode, der alle 128 Spalten speichert. Supernodes können Peers helfen, fehlende Daten wiederherzustellen, benötigen jedoch mehr Bandbreite und Speicherplatz als Knoten, die eine Teilmenge speichern.
 
-[Lies weitere Details zu den erwarteten Anforderungen.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Lies die Bandbreitenschätzungen vor dem Start.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Welche EVM-Änderungen werden implementiert? {#what-evm-changes-are-implemented}
 

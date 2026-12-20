@@ -57,7 +57,7 @@ Il problema dello scalare l'aggregazione aumentando il numero di validatori per 
 
 ## Progressi attuali {#current-progress}
 
-La SSF è in fase di ricerca. Non si prevede che venga rilasciata prima di diversi anni, probabilmente dopo altri aggiornamenti sostanziali come un nuovo albero di stato (attualmente proposto come albero binario nella [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) e il [danksharding](/roadmap/danksharding/).
+La SSF è in fase di ricerca. Non se ne prevede il rilascio per diversi anni, probabilmente dopo altri aggiornamenti sostanziali come un nuovo albero di stato (attualmente proposto come albero binario partizionato nell'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) e il [danksharding](/roadmap/danksharding/).
 
 ## Letture consigliate {#further-reading}
 

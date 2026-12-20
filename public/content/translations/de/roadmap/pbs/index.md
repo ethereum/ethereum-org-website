@@ -1,19 +1,19 @@
 ---
 title: Proposer-Builder-Trennung (PBS)
-description: Erfahre, wie und warum Ethereum-Validatoren ihre Verantwortlichkeiten für die Block-Erstellung und das Block-Broadcasting aufteilen werden.
+description: Erfahren Sie, wie und warum Ethereum-Validatoren die Block-Erstellung vom Block-Vorschlag trennen und wie die verankerte PBS (ePBS) dies in das Protokoll integriert.
 lang: de
 template: roadmap
 ---
 
-Heutige [Ethereum](/)-Validatoren erstellen _und_ übertragen (broadcasten) Blöcke. Sie bündeln Transaktionen, von denen sie über das Gossip-Netzwerk erfahren haben, und verpacken sie in einen Block, der an Peers im Ethereum-Netzwerk gesendet wird. **Proposer-Builder-Trennung (PBS)** teilt diese Aufgaben auf mehrere Validatoren auf. Block-Builder werden dafür verantwortlich, Blöcke zu erstellen und sie dem Block-Proposer in jedem Slot anzubieten. Der Block-Proposer kann den Inhalt des Blocks nicht sehen; er wählt einfach den profitabelsten aus und erhält eine Gebühr vom Block-Builder (oder der Builder zahlt ein Gebot an den Proposer), bevor er den Block an seine Peers sendet.
+Bei [Ethereum](/) wird in jedem Slot ein Validator ausgewählt, um einen Block vorzuschlagen. Ein Proposer kann den Block lokal erstellen oder ihn von einem spezialisierten Builder beziehen. Diese Aufteilung wird als **Proposer-Builder-Trennung (PBS)** bezeichnet. Im heutigen Mainnet können Validatoren [MEV-Boost](https://github.com/flashbots/mev-boost) verwenden, um Gebote über Relays außerhalb des Ethereum-Protokolls zu erhalten.
 
-Dies ist aus mehreren Gründen ein wichtiges Upgrade. Erstens schafft es Möglichkeiten, die Zensur von Transaktionen auf Protokollebene zu verhindern. Zweitens verhindert es, dass Hobby-Validatoren von institutionellen Akteuren verdrängt werden, die die Rentabilität ihrer Block-Erstellung besser optimieren können. Drittens hilft es bei der Skalierung von Ethereum, indem es die Danksharding-Upgrades ermöglicht.
+Die Integration von PBS in das Protokoll (ePBS) ist aus mehreren Gründen wichtig. Erstens kann sie mit Inklusionslisten zusammenarbeiten, um Transaktionszensur auf Protokollebene zu widerstehen. Zweitens verhindert sie, dass Hobby-Validatoren von institutionellen Akteuren verdrängt werden, die die Rentabilität ihrer Block-Erstellung besser optimieren können. Drittens hilft sie bei der Skalierung von Ethereum, indem sie die Danksharding-Upgrades ermöglicht.
 
 ## PBS und Zensurresistenz {#pbs-and-censorship-resistance}
 
-Die Trennung von Block-Buildern und Block-Proposern macht es für Block-Builder viel schwieriger, Transaktionen zu zensieren. Das liegt daran, dass relativ komplexe Aufnahmekriterien hinzugefügt werden können, die sicherstellen, dass keine Zensur stattgefunden hat, bevor der Block vorgeschlagen wird. Da der Block-Proposer eine vom Block-Builder getrennte Entität ist, kann er die Rolle des Beschützers vor zensierenden Block-Buildern übernehmen.
+Die Trennung der Block-Erstellung vom Block-Vorschlag verhindert Zensur nicht von allein. Inklusionslisten sind eine Möglichkeit, es Buildern zu erschweren, gültige Transaktionen wegzulassen.
 
-Zum Beispiel können Inklusionslisten (inclusion lists) eingeführt werden, sodass Validatoren, wenn sie von Transaktionen wissen, diese aber nicht in Blöcken enthalten sehen, sie als zwingend erforderlich für den nächsten Block vorschreiben können. Die Inklusionsliste wird aus dem lokalen Mempool des Block-Proposers (der Liste der Transaktionen, die ihm bekannt sind) generiert und kurz vor dem Vorschlag eines Blocks an seine Peers gesendet. Wenn eine der Transaktionen aus der Inklusionsliste fehlt, könnte der Proposer den Block entweder ablehnen, die fehlenden Transaktionen hinzufügen, bevor er ihn vorschlägt, oder ihn vorschlagen und zulassen, dass er von anderen Validatoren abgelehnt wird, wenn sie ihn erhalten. Es gibt auch eine potenziell effizientere Version dieser Idee, die besagt, dass Builder den verfügbaren Blockplatz vollständig ausnutzen müssen, und wenn sie dies nicht tun, werden Transaktionen aus der Inklusionsliste des Proposers hinzugefügt. Dies ist noch ein Bereich aktiver Forschung, und die optimale Konfiguration für die Inklusionslisten wurde noch nicht festgelegt.
+Unter durch die Fork-Choice erzwungenen Inklusionslisten ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)) veröffentlicht ein Komitee von Validatoren Listen von Transaktionen aus ihren lokalen Transaktionspools. Bestätigende Validatoren prüfen, ob der Block berechtigte Transaktionen aus den Listen enthält, die sie rechtzeitig erhalten haben. FOCIL wurde für das Hegotá-Upgrade vorgeschlagen, aber die Kernentwickler haben es im Dezember 2026 für Hegotá abgelehnt.
 
 [Verschlüsselte Mempools](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) könnten es für Builder und Proposer auch unmöglich machen, zu wissen, welche Transaktionen sie in einen Block aufnehmen, bis der Block bereits übertragen wurde.
 
@@ -36,11 +36,11 @@ Einzelpersonen könnten aufgrund der höheren Belohnungen, die durch ausgefeilte
 
 ## PBS und Danksharding {#pbs-and-danksharding}
 
-Danksharding ist der Weg, wie Ethereum auf >100.000 Transaktionen pro Sekunde skalieren und die Gebühren für Rollup-Nutzer minimieren wird. Es stützt sich auf PBS, da es die Arbeitslast für Block-Builder erhöht, die in weniger als 1 Sekunde Beweise für bis zu 64 MB an Rollup-Daten berechnen müssen. Dies wird wahrscheinlich spezialisierte Builder erfordern, die dieser Aufgabe ziemlich umfangreiche Hardware widmen können. In der aktuellen Situation könnte die Block-Erstellung jedoch aufgrund der MEV-Extraktion ohnehin zunehmend um ausgefeiltere und leistungsfähigere Betreiber zentralisiert werden. Die Proposer-Builder-Trennung ist ein Weg, diese Realität anzunehmen und zu verhindern, dass sie eine zentralisierende Kraft auf die Blockvalidierung (den wichtigen Teil) oder die Verteilung der Staking-Belohnungen ausübt. Ein großer Nebeneffekt ist, dass die spezialisierten Block-Builder auch bereit und in der Lage sind, die notwendigen Datenbeweise für Danksharding zu berechnen.
+Danksharding ist der Weg, wie Ethereum auf >100.000 Transaktionen pro Sekunde skalieren und die Gebühren für Rollup-Nutzer minimieren wird. Es stützt sich auf PBS, da es die Arbeitslast für Block-Builder erhöht, die in jedem Slot viel größere Mengen an Blob-Daten verarbeiten müssen. Dies wird wahrscheinlich spezialisierte Builder erfordern, die für diese Aufgabe recht umfangreiche Hardware bereitstellen können. In der aktuellen Situation könnte die Block-Erstellung aufgrund der MEV-Extraktion jedoch ohnehin zunehmend um raffiniertere und leistungsfähigere Betreiber zentralisiert werden. Die Proposer-Builder-Trennung ist ein Weg, diese Realität anzunehmen und zu verhindern, dass sie eine zentralisierende Kraft auf die Blockvalidierung (den wichtigen Teil) oder die Verteilung der Staking-Belohnungen ausübt. Ein großer Nebeneffekt ist, dass die spezialisierten Block-Builder auch bereit und in der Lage sind, die zusätzliche Datenarbeit zu übernehmen, die Danksharding erfordert.
 
 ## Aktueller Fortschritt {#current-progress}
 
-PBS befindet sich in einem fortgeschrittenen Forschungsstadium, aber es gibt noch einige wichtige Designfragen, die gelöst werden müssen, bevor es in Ethereum-Clients als Prototyp umgesetzt werden kann. Es gibt noch keine endgültige Spezifikation. Das bedeutet, dass PBS wahrscheinlich noch ein Jahr oder länger entfernt ist. Sieh dir den neuesten [Stand der Forschung](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance) an.
+Die verankerte Proposer-Builder-Trennung (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) bringt diese Trennung in das Protokoll. Sie ist ein Hauptmerkmal des [Glamsterdam-Upgrades](/roadmap/glamsterdam/#epbs). Auf der [Glamsterdam-Seite](/roadmap/glamsterdam/) finden Sie den aktuellen Zeitplan für das Testnetz und Mainnet.
 
 ## Weiterführende Literatur {#further-reading}
 
@@ -48,3 +48,5 @@ PBS befindet sich in einem fortgeschrittenen Forschungsstadium, aber es gibt noc
 - [PBS-freundliche Gebührenmarkt-Designs](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS und Zensurresistenz](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Inklusionslisten](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Verankerte Proposer-Builder-Trennung (Enshrined Proposer-Builder Separation)](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Durch die Fork-Choice erzwungene Inklusionslisten (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

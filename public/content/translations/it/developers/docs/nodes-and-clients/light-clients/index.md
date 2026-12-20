@@ -51,7 +51,7 @@ Per quanto ne sappiamo, nessuno di questi è ancora considerato pronto per la pr
 
 Si sta anche lavorando molto per migliorare i modi in cui i client leggeri possono accedere ai dati di Ethereum. Attualmente, i client leggeri si affidano a richieste RPC ai nodi completi utilizzando un modello client/server. Il [Portal Network](/developers/docs/networking-layer/portal-network/) è stato inizialmente progettato per servire questi dati ai client leggeri su una rete peer-to-peer, ma il suo sviluppo ora si concentra sul servire la cronologia dei blocchi passati.
 
-Altre voci della [roadmap](/roadmap/) come un nuovo albero di stato (attualmente proposto come albero binario nella [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) e l'[assenza di stato](/roadmap/statelessness/) porteranno infine le garanzie di sicurezza dei client leggeri a essere pari a quelle dei client completi.
+Altri elementi della [roadmap](/roadmap/) come un nuovo albero di stato (attualmente proposto come albero binario partizionato nell'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) e l'[assenza di stato](/roadmap/statelessness/) porteranno infine le garanzie di sicurezza dei client leggeri al pari di quelle dei client completi.
 
 ## Letture consigliate {#further-reading}
 

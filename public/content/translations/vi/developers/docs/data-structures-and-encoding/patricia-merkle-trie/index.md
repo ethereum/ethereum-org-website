@@ -11,7 +11,7 @@ Cấu trúc dữ liệu của Ethereum là một 'cây tiền tố Merkle Patric
 
 Một cây tiền tố Merkle Patricia có tính tất định và có thể xác minh bằng mật mã học: Cách duy nhất để tạo ra một gốc trạng thái là tính toán nó từ từng phần riêng lẻ của trạng thái, và hai trạng thái giống hệt nhau có thể dễ dàng được chứng minh như vậy bằng cách so sánh mã băm gốc và các mã băm dẫn đến nó (_một bằng chứng Merkle_). Ngược lại, không có cách nào để tạo ra hai trạng thái khác nhau với cùng một mã băm gốc, và bất kỳ nỗ lực nào nhằm sửa đổi trạng thái với các giá trị khác nhau sẽ dẫn đến một mã băm gốc trạng thái khác. Về mặt lý thuyết, cấu trúc này cung cấp 'chén thánh' về hiệu quả `O(log(n))` cho các thao tác chèn, tra cứu và xóa.
 
-Ethereum có kế hoạch thay thế cây tiền tố này bằng một cây trạng thái mới, hiện được đề xuất dưới dạng một cây nhị phân hợp nhất trong [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Một đề xuất trước đó về việc sử dụng [cây Verkle](/roadmap/verkle-trees/) đã bị gác lại.
+Ethereum có kế hoạch thay thế cây tiền tố này bằng một cây trạng thái mới, hiện được đề xuất dưới dạng cây nhị phân phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Một đề xuất trước đó về việc sử dụng [cây Verkle](/roadmap/verkle-trees/) đã bị gác lại.
 
 ## Điều kiện tiên quyết {#prerequisites}
 
@@ -22,7 +22,7 @@ Ethereum có kế hoạch thay thế cây tiền tố này bằng một cây tr�
 Trong một cây tiền tố cơ số cơ bản, mỗi nút trông như sau:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Trong đó `i_0 ... i_n` đại diện cho các ký hiệu của bảng chữ cái (thường là nhị phân hoặc thập lục phân), `value` là giá trị đầu cuối tại nút, và các giá trị trong các khe `i_0, i_1 ... i_n` có thể là `NULL` hoặc các con trỏ trỏ đến (trong trường hợp của chúng ta là mã băm của) các nút khác. Điều này tạo thành một kho lưu trữ `(key, value)` cơ bản.
@@ -170,7 +170,7 @@ Giả sử chúng ta muốn một cây tiền tố chứa bốn cặp đường 
 Đầu tiên, chúng ta chuyển đổi cả đường dẫn và giá trị thành `bytes`. Dưới đây, các biểu diễn byte thực tế cho _đường dẫn_ được biểu thị bằng `<>`, mặc dù _giá trị_ vẫn được hiển thị dưới dạng chuỗi, được biểu thị bằng `''`, để dễ hiểu hơn (chúng cũng sẽ thực sự là `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Giả sử chúng ta muốn một cây tiền tố chứa bốn cặp đường 
 Bây giờ, chúng ta xây dựng một cây tiền tố như vậy với các cặp khóa/giá trị sau trong DB bên dưới:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

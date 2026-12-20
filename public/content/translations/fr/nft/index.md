@@ -97,7 +97,7 @@ La sécurité d'Ethereum provient de la [preuve d'enjeu (PoS)](/glossary/#pos). 
 
 Les problèmes de sécurité liés aux NFT sont le plus souvent liés à des escroqueries par hameçonnage (phishing), à des vulnérabilités de contrats intelligents ou à des erreurs d'utilisateurs (comme l'exposition par inadvertance de clés privées), ce qui rend une bonne sécurité du portefeuille essentielle pour les propriétaires de NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   En savoir plus sur la sécurité
 </ButtonLink>
 
