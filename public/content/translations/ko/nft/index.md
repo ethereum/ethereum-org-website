@@ -97,7 +97,7 @@ NFT 스마트 컨트랙트는 몇 가지 주요 작업을 수행할 수 있습�
 
 NFT와 관련된 보안 문제는 대부분 피싱 사기, 스마트 컨트랙트 취약점 또는 사용자 오류(개인 키를 무심코 노출하는 등)와 관련이 있으므로, NFT 소유자에게는 철저한 지갑 보안이 매우 중요합니다.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   보안에 대해 더 알아보기
 </ButtonLink>
 

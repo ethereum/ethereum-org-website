@@ -57,7 +57,7 @@ template: roadmap
 
 ## 현재 진행 상황 {#current-progress}
 
-SSF는 연구 단계에 있습니다. 새로운 상태 트리(현재 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)에서 이진 트리로 제안됨) 및 [댕크샤딩](/roadmap/danksharding/)과 같은 다른 주요 업그레이드 이후에나 도입될 가능성이 높으며, 출시까지는 수년이 걸릴 것으로 예상됩니다.
+SSF는 연구 단계에 있습니다. 향후 몇 년간은 도입되지 않을 것으로 예상되며, 새로운 상태 트리(현재 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)에서 분할 이진 트리로 제안됨) 및 [댕크샤딩](/roadmap/danksharding/)과 같은 다른 주요 업그레이드 이후에 도입될 가능성이 높습니다.
 
 ## 더 읽어보기 {#further-reading}
 
