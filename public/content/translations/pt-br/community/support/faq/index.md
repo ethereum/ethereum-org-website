@@ -63,7 +63,7 @@ As transações no Ethereum podem ficar travadas quando a taxa de gas que você 
 
 As distribuições gratuitas de Ethereum são golpes projetados para roubar seu ETH. Não se sinta tentado por ofertas que parecem boas demais para ser verdade. Se você enviar ETH para um endereço de distribuição gratuita, não receberá a distribuição gratuita e não conseguirá recuperar seus fundos.
 
-[Mais sobre prevenção de golpes](/security/#common-scams)
+[Mais sobre prevenção de golpes](/security/scams/)
 
 ## Como faço stake de ETH? {#how-to-stake}
 

@@ -91,7 +91,7 @@ A maioria dos blocos da Ethereum é atualmente montada por um pequeno número de
 
 ### Crescimento de estado e ausência de estado {#state-growth-and-statelessness}
 
-Todo nó completo armazena o estado da Ethereum, portanto, a taxa na qual esse estado cresce define um piso para o custo de executar um. No curto prazo, a pesquisa se concentra em reprecificar as operações que criam estado e na expiração de histórico que os nós não precisam mais manter. A longo prazo, o plano é substituir a trie Merkle-Patricia hexária da Ethereum por uma árvore binária que produz provas muito menores, e avançar em direção à ausência de estado, para que um nó possa verificar blocos sem manter todo o estado. Trabalhos anteriores nesta área assumiam árvores Verkle; a proposta atual é uma árvore binária unificada, que transporta o cronograma de gas de testemunha especificado para essa linha de trabalho anterior.
+Todo nó completo armazena o estado da Ethereum, então a taxa na qual esse estado cresce estabelece um piso para o custo de executar um. No curto prazo, a pesquisa se concentra em reprecificar as operações que criam estado e na expiração de histórico que os nós não precisam mais manter. No longo prazo, o plano é substituir a trie de Merkle Patricia hexária da Ethereum por uma árvore binária que produz provas muito menores, e avançar em direção à ausência de estado, para que um nó possa verificar blocos sem manter todo o estado. Trabalhos anteriores nesta área presumiam árvores Verkle; a proposta atual é uma árvore binária particionada ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deixa a tabela de gás inalterada.
 
 #### Leitura de base {#background-reading-22}
 
@@ -100,8 +100,8 @@ Todo nó completo armazena o estado da Ethereum, portanto, a taxa na qual esse e
 
 #### Pesquisa recente {#recent-research-22}
 
-- [EIP-7864: Estado da Ethereum usando uma árvore binária unificada](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Mudanças no custo de gas para ausência de estado](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Árvore Binária Particionada](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Migração de Estado Offline para a PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Por que o estado descentralizado é importante para a Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Criptografia pós-quântica {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ As carteiras da Ethereum podem ser extensões de navegador, aplicativos para des
 #### Leitura de base {#background-reading-7}
 
 - [Introdução a carteiras](/wallets/)
-- [Introdução à segurança de carteiras](/security/)
+- [Introdução à segurança de carteiras](/security/ethereum/)
 - [Abstração de conta](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Segurança no Ethresear.ch](https://ethresear.ch/c/security/25)
