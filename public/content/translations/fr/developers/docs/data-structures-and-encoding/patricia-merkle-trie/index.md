@@ -11,7 +11,7 @@ La structure de données d'Ethereum est un « trie de Merkle Patricia modifié �
 
 Un trie de Merkle Patricia est déterministe et vérifiable cryptographiquement : la seule façon de générer une racine d'état est de la calculer à partir de chaque élément individuel de l'état, et il est facile de prouver que deux états sont identiques en comparant le hash racine et les hashs qui y ont conduit (_une preuve de Merkle_). Inversement, il n'y a aucun moyen de créer deux états différents avec le même hash racine, et toute tentative de modifier l'état avec des valeurs différentes entraînera un hash de racine d'état différent. Théoriquement, cette structure offre le « Saint Graal » de l'efficacité `O(log(n))` pour les insertions, les recherches et les suppressions.
 
-Ethereum prévoit de remplacer ce trie par un nouvel arbre d'état, actuellement proposé sous la forme d'un arbre binaire unifié dans l'[EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Une proposition antérieure d'utiliser un [arbre de Verkle](/roadmap/verkle-trees/) a été mise de côté.
+Ethereum prévoit de remplacer ce trie par un nouvel arbre d'état, actuellement proposé sous la forme d'un arbre binaire partitionné dans l'[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Une proposition antérieure visant à utiliser un [arbre de Verkle](/roadmap/verkle-trees/) a été écartée.
 
 ## Prérequis {#prerequisites}
 
@@ -170,7 +170,7 @@ Supposons que nous voulions un trie contenant quatre paires chemin/valeur `('do'
 Tout d'abord, nous convertissons les chemins et les valeurs en `bytes`. Ci-dessous, les représentations réelles en octets pour les _chemins_ sont désignées par `<>`, bien que les _valeurs_ soient toujours affichées sous forme de chaînes, désignées par `''`, pour une compréhension plus facile (elles aussi seraient en réalité des `bytes`) :
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Tout d'abord, nous convertissons les chemins et les valeurs en `bytes`. Ci-desso
 Maintenant, nous construisons un tel trie avec les paires clé/valeur suivantes dans la BD sous-jacente :
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

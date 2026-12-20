@@ -23,7 +23,7 @@ Cela réduit considérablement le coût des rollups, limite la croissance de la 
 - **Aucune action requise pour vos ETH** : Suite à la mise à jour Dencun d'Ethereum, il n'est pas nécessaire de convertir ou de mettre à niveau vos ETH. Les soldes de vos comptes resteront les mêmes, et les ETH que vous détenez actuellement resteront accessibles dans leur forme existante après le hard fork.
 - **Attention aux arnaques !** <Emoji text="⚠️" /> **toute personne vous demandant de « mettre à niveau » vos ETH essaie de vous arnaquer.** Vous n'avez rien à faire en rapport avec cette mise à jour. Vos actifs ne seront absolument pas affectés. N'oubliez pas que rester informé est la meilleure défense contre les arnaques.
 
-[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/)
+[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/scams/)
 
 ## Quel problème la mise à jour du réseau Dencun résout-elle ? {#network-impact}
 
@@ -69,8 +69,8 @@ Les clients de consensus gèrent le logiciel _Validateur_, qui a été entièrem
 
 ## Comment Cancun-Deneb (Dencun) affecte-t-il les réseaux de test d'Ethereum ? {#testnet-impact}
 
-- Les réseaux de développement (devnets), Sepolia et Holesky ont tous subi la mise à jour Dencun et ont le proto-danksharding entièrement fonctionnel
-- Les développeurs de rollups peuvent utiliser ces réseaux pour les tests de l'EIP-4844
+- Les devnets, Sepolia et Holesky ont tous subi la mise à jour Dencun et exécuté le proto-danksharding. Holesky a depuis été [fermé](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia est recommandé pour les tests d'applications et d'outils, y compris l'EIP-4844. Hoodi prend également en charge les blobs et est destiné aux tests de protocole et d'infrastructure.
 - La plupart des utilisateurs ne seront absolument pas affectés par ce changement sur chaque réseau de test
 
 ## Toutes les transactions sur les L2 utiliseront-elles désormais l'espace de blobs temporaire, ou pourrez-vous choisir ? {#calldata-vs-blobs}

@@ -63,7 +63,7 @@ Les transactions sur Ethereum peuvent rester bloquées lorsque les frais de gaz 
 
 Les distributions gratuites (giveaways) d'Ethereum sont des escroqueries conçues pour voler vos ETH. Ne vous laissez pas tenter par des offres qui semblent trop belles pour être vraies. Si vous envoyez des ETH à une adresse de distribution gratuite, vous ne recevrez aucune distribution gratuite et vous ne pourrez pas récupérer vos fonds.
 
-[En savoir plus sur la prévention des escroqueries](/security/#common-scams)
+[En savoir plus sur la prévention des escroqueries](/security/scams/)
 
 ## Comment staker des ETH ? {#how-to-stake}
 
