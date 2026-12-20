@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="নিরাপদ কী ব্যবস্থাপনা" eventCategory="SoloStaking" eventName="clicked secure key management">
 প্রাইভেট কী যেভাবে আপনার ইথেরিয়াম ঠিকানা সুরক্ষিত করে, ঠিক সেভাবেই আপনাকে আপনার ভ্যালিডেটরের জন্য বিশেষভাবে কী তৈরি করতে হবে। যেকোনো সিড ফ্রেজ বা প্রাইভেট কী কীভাবে নিরাপদ ও সুরক্ষিত রাখতে হয় তা আপনাকে অবশ্যই বুঝতে হবে।{' '}
 
-[ইথেরিয়াম নিরাপত্তা এবং স্ক্যাম প্রতিরোধ](/security/)
+[ইথেরিয়াম নিরাপত্তা এবং স্ক্যাম প্রতিরোধ](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="রক্ষণাবেক্ষণ" eventCategory="SoloStaking" eventName="clicked maintenance">
