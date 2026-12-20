@@ -54,7 +54,7 @@ _Vale la pena repetirlo_: Como usuario o titular de ETH o cualquier otro activo 
 
 A pesar de cambiar la prueba de trabajo, todo el historial de Ethereum desde el génesis permaneció intacto e inalterado por la transición a la prueba de participación. Cualquier fondo mantenido en su billetera antes de La Fusión sigue siendo accesible después de La Fusión. **No se requiere ninguna acción de su parte para actualizar.**
 
-[Más sobre la seguridad de Ethereum](/security/#eth2-token-scam)
+[Más sobre la seguridad de Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Operadores de nodos y desarrolladores de aplicaciones descentralizadas (dapps) {#node-operators-dapp-developers}
 
@@ -173,11 +173,11 @@ Desde la actualización de la red de Shanghái/Capella, los stakers ahora pueden
 </ExpandableCard>
 
 <ExpandableCard
-title="Concepto erróneo: &quot;Ahora que La Fusión está completa y los retiros están habilitados, todos los stakers podrían salir a la vez.&quot;"
-contentPreview="Falso. Las salidas de los validadores tienen una tasa limitada por razones de seguridad.">
-Dado que la actualización de Shanghái/Capella habilitó los retiros, los validadores están incentivados a retirar su saldo de staking por encima de 32 ETH, ya que estos fondos no aumentan el rendimiento y, de lo contrario, estarían bloqueados. Dependiendo del APR (determinado por el total de ETH en staking), pueden estar incentivados a salir de su(s) validador(es) para reclamar todo su saldo o potencialmente hacer aún más staking utilizando sus recompensas para ganar más rendimiento.
+title="Concepto erróneo: &quot;Ahora que La Fusión se ha completado y los retiros están habilitados, todos los stakers podrían salir a la vez&quot;."
+contentPreview="Falso. Las salidas de los validadores tienen un límite de tasa por razones de seguridad.">
+Desde que la actualización Shanghái/Capella habilitó los retiros, los validadores con credenciales de retiro `0x01` tienen incentivos para retirar su saldo de staking por encima de 32 ETH, ya que estos fondos no aumentan el rendimiento y, de lo contrario, estarían bloqueados. Desde la [actualización Pectra](/roadmap/pectra/maxeb/), los validadores con credenciales `0x02` pueden, en cambio, dejar que su saldo se capitalice hasta 2048 ETH. Dependiendo del APR (determinado por el total de ETH en staking), pueden tener incentivos para salir de su(s) validador(es) para reclamar todo su saldo o potencialmente hacer staking de aún más utilizando sus recompensas para obtener más rendimiento.
 
-Una advertencia importante aquí es que las salidas completas de los validadores tienen una tasa limitada por el protocolo, y solo un número determinado de validadores puede salir por época (cada 6.4 minutos). Este límite fluctúa dependiendo del número de validadores activos, pero resulta en que aproximadamente el 0.33 % del total de ETH en staking puede salir de la red en un solo día.
+Una advertencia importante aquí es que las salidas completas de los validadores tienen un límite de tasa establecido por el protocolo. Desde la actualización Pectra, el límite (la "rotación de salida") se establece en ETH en staking por época (cada 6.4 minutos) en lugar de en número de validadores, por lo que solo una pequeña fracción de la participación total puede salir en cualquier época. [Más información sobre cómo funciona la rotación de salida](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Esto evita un éxodo masivo de fondos en staking. Además, evita que un atacante potencial con acceso a una gran parte del total de ETH en staking cometa una infracción sujeta a recorte y salga/retire todos los saldos de los validadores infractores en la misma época antes de que el protocolo pueda aplicar la penalización de recorte.
 
@@ -221,7 +221,7 @@ Para los curiosos, obtenga más información sobre [Qué sucede después de La F
 
 Originalmente, el plan era trabajar en la cadena de fragmentos antes de La Fusión para abordar la escalabilidad. Sin embargo, con el auge de las [soluciones de escalado de capa 2 (L2)](/layer-2/), la prioridad cambió a cambiar la prueba de trabajo a la prueba de participación primero.
 
-Los planes para la cadena de fragmentos están evolucionando rápidamente, pero dado el aumento y el éxito de las tecnologías de capa 2 (L2) para escalar la ejecución de transacciones, los planes de la cadena de fragmentos han cambiado a encontrar la forma más óptima de distribuir la carga de almacenar datos de llamada comprimidos de los contratos de rollup, lo que permite un crecimiento exponencial en la capacidad de la red. Esto no sería posible sin antes hacer la transición a la prueba de participación.
+Dado el aumento y el éxito de las tecnologías de capa 2 para escalar la ejecución de transacciones, los planes de fragmentación han cambiado a encontrar la forma más óptima de distribuir la carga de almacenar datos de rollup, primero con blobs ([Proto-Danksharding](/roadmap/danksharding/)) y luego con el muestreo de disponibilidad de datos ([PeerDAS](/roadmap/fusaka/peerdas/)), lo que permite un crecimiento exponencial en la capacidad de la red. Esto no sería posible sin antes hacer la transición a la prueba de participación.
 
 <ButtonLink href="/roadmap/danksharding/">
   Cadena de fragmentos
