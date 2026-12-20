@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="کلید کا محفوظ انتظام" eventCategory="SoloStaking" eventName="clicked secure key management">
 بالکل اسی طرح جیسے نجی کلیدیں آپ کے ایتھیریم پتہ کو محفوظ بناتی ہیں، آپ کو خاص طور پر اپنے توثیق کار کے لیے کلیدیں تیار کرنے کی ضرورت ہوگی۔ آپ کو یہ سمجھنا چاہیے کہ کسی بھی سیڈ فریز یا نجی کلیدوں کو کیسے محفوظ اور مامون رکھا جائے۔{' '}
 
-[ایتھیریم سیکیورٹی اور اسکیم سے بچاؤ](/security/)
+[ایتھیریم سیکیورٹی اور اسکیم سے بچاؤ](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="دیکھ بھال" eventCategory="SoloStaking" eventName="clicked maintenance">
