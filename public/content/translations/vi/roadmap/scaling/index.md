@@ -1,6 +1,6 @@
 ---
 title: "Mở rộng quy mô Ethereum"
-description: "Các Rollup gom các giao dịch lại với nhau ngoài chuỗi, giúp giảm chi phí cho người dùng. Các khối dữ liệu, được thêm vào cùng với Proto-Danksharding và được mở rộng với PeerDAS, làm cho dữ liệu mà các Rollup đăng lên Ethereum rẻ hơn rất nhiều."
+description: "Các bản cuộn gộp các giao dịch lại với nhau ngoài chuỗi, giúp giảm chi phí cho người dùng. Các khối dữ liệu, được thêm vào cùng với Proto-Danksharding và được mở rộng với PeerDAS, làm cho dữ liệu mà các Rollup đăng lên Ethereum rẻ hơn rất nhiều."
 lang: vi
 image: /images/roadmap/roadmap-transactions.png
 alt: "Lộ trình Ethereum"
@@ -43,7 +43,7 @@ Các bản cuộn không phải là con đường duy nhất để mở rộng q
 
 Proto-Danksharding đã được triển khai thành công như một phần của bản nâng cấp mạng lưới Cancun-Deneb ("Dencun") vào tháng 3 năm 2024. Kể từ khi được triển khai, các bản cuộn đã bắt đầu sử dụng lưu trữ khối dữ liệu, dẫn đến giảm chi phí giao dịch cho người dùng và hàng triệu giao dịch được xử lý trong các khối dữ liệu.
 
-PeerDAS, hình thức đầu tiên của DAS (Lấy mẫu tính khả dụng của dữ liệu), đã đi vào hoạt động cùng với bản nâng cấp Fusaka vào ngày 3 tháng 12 năm 2025. Hai đợt Phân nhánh chỉ thay đổi tham số khối dữ liệu (BPO) sau đó đã nâng dung lượng khối dữ liệu: BPO1 vào ngày 9 tháng 12 năm 2025 (mục tiêu 10, tối đa 15) và BPO2 vào ngày 7 tháng 1 năm 2026 (mục tiêu 14, tối đa 21). Công việc về danksharding đầy đủ vẫn tiếp tục, và PBS (Tách biệt người đề xuất và người xây dựng) được tích hợp sẵn được lên kế hoạch cho [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/#epbs). Việc phi tập trung hóa cơ sở hạ tầng Rollup là một quá trình dần dần - có nhiều Rollup khác nhau đang xây dựng các hệ thống hơi khác nhau và sẽ phi tập trung hóa hoàn toàn ở các tốc độ khác nhau.
+PeerDAS, hình thức đầu tiên của DAS (Lấy mẫu tính khả dụng của dữ liệu), đã đi vào hoạt động cùng với bản nâng cấp Fusaka vào ngày 3 tháng 12 năm 2025. Hai đợt Phân nhánh chỉ thay đổi tham số khối dữ liệu (BPO) sau đó đã nâng dung lượng khối dữ liệu: BPO1 vào ngày 9 tháng 12 năm 2025 (mục tiêu 10, tối đa 15) và BPO2 vào ngày 7 tháng 1 năm 2026 (mục tiêu 14, tối đa 21). Công việc về danksharding đầy đủ vẫn tiếp tục, và PBS (Tách biệt người đề xuất và người xây dựng) được tích hợp sẵn được lên kế hoạch cho [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/#epbs). Việc phi tập trung hóa cơ sở hạ tầng Rollup là một quá trình dần dần - có nhiều bản cuộn khác nhau đang xây dựng các hệ thống hơi khác nhau và sẽ phi tập trung hóa hoàn toàn ở các tốc độ khác nhau.
 
 [Tìm hiểu thêm về bản nâng cấp mạng lưới Dencun và tác động của nó](/roadmap/dencun/)
 

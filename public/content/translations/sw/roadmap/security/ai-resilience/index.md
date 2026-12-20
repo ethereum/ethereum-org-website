@@ -55,7 +55,7 @@ Hatua hiyo hiyo inalinda dhidi ya kompyuta za kwanta, ndiyo maana vitisho hivyo 
 
 ### Uthibitishaji rasmi {#formal-verification}
 
-Majaribio yanaweza kuonyesha kuwa msimbo unafanya kazi katika hali ambazo mtu alifikiria kujaribu. **Uthibitishaji rasmi** unaenda mbali zaidi: unatumia uthibitisho wa kihisabati kuonyesha kuwa msimbo unafanya kazi sawasawa na jinsi vipimo vyake vinavyosema, jambo ambalo linaweza kuondoa makundi yote ya hitilafu ambazo vipimo na uthibitisho unashughulikia. Hilo ni muhimu zaidi wakati washambuliaji wanaweza kutafuta hitilafu kwa kasi ya mashine.
+Kujaribu kunaweza kuonyesha kuwa msimbo unafanya kazi katika matukio ambayo mtu alifikiria kujaribu. **Uthibitishaji rasmi** unaenda mbali zaidi: unatumia uthibitisho wa kihisabati kuonyesha kuwa msimbo unafanya kazi sawasawa na jinsi vipimo vyake vinavyosema, jambo ambalo linaweza kuondoa makundi yote ya hitilafu ambazo vipimo na uthibitisho unashughulikia. Hilo ni muhimu zaidi wakati washambuliaji wanaweza kutafuta hitilafu kwa kasi ya mashine.
 
 Watafiti wa Ethereum wanataka vipengele vya msingi vipitie uthibitishaji rasmi. EthLib ni mfano mmoja: maktaba ya vizuizi vya ujenzi vya Ethereum, kutoka kwa kazi za heshi na sahihi hadi sheria za mwafaka, na uthibitisho uliokaguliwa na mashine.&#x2060;<sup>[[5]](#further-reading)</sup> Taasisi ya Ethereum pia inasaidia uthibitishaji rasmi wa zkEVMs, mifumo inayothibitisha miamala ya Ethereum ilitekelezwa kwa usahihi, pamoja na mifumo ya uthibitisho wanayoitegemea.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Itifaki rahisi pia inawapa washambuliaji mambo machache ya kufanyia kazi. [Kurah
 
 ### Timu nyingi zinazojitegemea {#independent-teams}
 
-Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/developers/docs/nodes-and-clients/client-diversity/), jambo ambalo husaidia kupunguza uharibifu ambao hitilafu katika mmoja wao inaweza kufanya. [Mpango wa zawadi za hitilafu](/bug-bounty/) humtuza mtu yeyote anayepata tatizo na kuliripoti kwa uwajibikaji, na zana za AI zinaweza kusaidia kila moja ya timu hizi kupata na kurekebisha matatizo haraka zaidi.
+Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/developers/docs/nodes-and-clients/client-diversity/), jambo ambalo husaidia kupunguza uharibifu ambao hitilafu katika mmoja wao inaweza kufanya. [Programu ya zawadi ya hitilafu](/bug-bounty/) humzawadia yeyote anayepata tatizo na kuliripoti kwa kuwajibika, na zana za AI zinaweza kusaidia kila moja ya timu hizi kupata na kurekebisha matatizo haraka.
 
 ## Hii inamaanisha nini kwako {#what-this-means-for-you}
 
@@ -78,7 +78,7 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 ## Ratiba {#timeline}
 
-Ustahimilivu dhidi ya akili bandia unashiriki ratiba yake na [kuhamia kwenye kriptografia salama dhidi ya kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo kwa mtandao, si ahadi au tarehe za mwisho kwa watumiaji wa mkoba, na yanaweza kubadilika.
+Ustahimilivu wa AI unashiriki ratiba yake na [kuhamia kwenye kriptografia salama kwa kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo kwa mtandao, si ahadi au tarehe za mwisho kwa watumiaji wa mkoba, na yanaweza kubadilika.
 
 - **Robo ya kwanza ya 2027 (iliyopangwa):** Taasisi ya Ethereum inapendelea kutoa uboreshaji wa Hegotá, ambao ungeruhusu akaunti kuchagua kutumia sahihi salama dhidi ya kwanta&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Nusu ya kwanza ya 2027 (lengo):** safu ya msingi ya Ethereum ya baada ya kwanta, yenye ustahimilivu dhidi ya akili bandia, lengo ambalo Ethlabs iliweka tarehe 8 Desemba 2026. Jinsi na katika uboreshaji gani wathibitishaji watabadilika kwenda kwenye sahihi salama dhidi ya kwanta bado haijachaguliwa&#x2060;<sup>[[8]](#further-reading)</sup>

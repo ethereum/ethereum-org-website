@@ -91,7 +91,7 @@ Vitalu vingi vya Ethereum kwa sasa vinakusanywa na idadi ndogo ya wajenzi maalum
 
 ### Ukuaji wa hali na ubilahali {#state-growth-and-statelessness}
 
-Kila nodi kamili huhifadhi hali ya Ethereum, kwa hivyo kiwango ambacho hali hiyo inakua huweka kiwango cha chini cha gharama ya kuiendesha. Kwa muda mfupi, utafiti unalenga kupanga upya bei ya shughuli zinazounda hali na kumaliza muda wa historia ambayo nodi hazihitaji tena kuhifadhi. Kwa muda mrefu, mpango ni kubadilisha Trie ya Merkle Patricia ya heksari ya Ethereum na mti wa jozi unaozalisha uthibitisho mdogo zaidi, na kuelekea kwenye ubilahali, ili nodi iweze kuthibitisha vitalu bila kushikilia hali nzima. Kazi ya awali katika eneo hili ilichukulia Miti ya Verkle; pendekezo la sasa ni mti wa jozi uliogawanywa ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), ambao huacha ratiba ya gesi bila kubadilika.
+Kila nodi kamili huhifadhi hali ya Ethereum, kwa hivyo kiwango ambacho hali hiyo inakua huweka msingi wa gharama ya kuiendesha. Kwa muda mfupi, utafiti unalenga katika kupanga upya bei ya shughuli zinazounda hali na ukomo wa historia ambayo nodi hazihitaji tena kuhifadhi. Kwa muda mrefu, mpango ni kubadilisha Trie ya Merkle Patricia ya heksari ya Ethereum na mti wa jozi unaozalisha uthibitisho mdogo zaidi, na kuelekea kwenye ubilahali, ili nodi iweze kuthibitisha vitalu bila kushikilia hali nzima. Kazi ya awali katika eneo hili ilichukulia Miti ya Verkle; pendekezo la sasa ni mti wa jozi uliogawanywa ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), ambao huacha ratiba ya gesi bila kubadilika.
 
 #### Usomaji wa usuli {#background-reading-22}
 

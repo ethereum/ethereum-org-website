@@ -11,7 +11,7 @@ Struktur data Ethereum adalah 'Trie Merkle Patricia yang dimodifikasi', dinamaka
 
 Trie Merkle Patricia bersifat deterministik dan dapat diverifikasi secara kriptografi: Satu-satunya cara untuk menghasilkan akar state adalah dengan menghitungnya dari setiap potongan individu dari state, dan dua state yang identik dapat dengan mudah dibuktikan demikian dengan membandingkan hash akar dan hash yang mengarah kepadanya (_bukti Merkle_). Sebaliknya, tidak ada cara untuk membuat dua state yang berbeda dengan hash akar yang sama, dan setiap upaya untuk memodifikasi state dengan nilai yang berbeda akan menghasilkan hash akar state yang berbeda. Secara teoretis, struktur ini memberikan 'solusi ideal' efisiensi `O(log(n))` untuk penyisipan, pencarian, dan penghapusan.
 
-Ethereum berencana untuk mengganti trie ini dengan pohon state baru, yang saat ini diusulkan sebagai pohon biner terpartisi dalam [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Sebuah proposal sebelumnya untuk menggunakan [pohon Verkle](/roadmap/verkle-trees/) telah dikesampingkan.
+Ethereum berencana untuk mengganti trie ini dengan pohon state baru, yang saat ini diusulkan sebagai pohon biner terpartisi dalam [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Proposal sebelumnya untuk menggunakan [pohon Verkle](/roadmap/verkle-trees/) telah dikesampingkan.
 
 ## Prasyarat {#prerequisites}
 

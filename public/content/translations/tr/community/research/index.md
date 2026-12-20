@@ -91,7 +91,7 @@ Yürütme katmanı, işlemleri yürütmek, [Ethereum sanal makinesini (EVM)](/de
 
 ### Durum büyümesi ve durumsuzluk {#state-growth-and-statelessness}
 
-Her tam düğüm Ethereum'un durumunu depolar, bu nedenle bu durumun büyüme hızı, bir düğüm çalıştırmanın maliyeti için bir taban belirler. Kısa vadede araştırmalar, durum oluşturan işlemleri yeniden fiyatlandırmaya ve düğümlerin artık tutmasına gerek kalmayan geçmişi sonlandırmaya odaklanmaktadır. Daha uzun vadede plan, Ethereum'un on altılı Merkle Patricia Trie yapısını çok daha küçük kanıtlar üreten ikili bir ağaçla değiştirmek ve bir düğümün tüm durumu tutmadan blokları doğrulayabilmesi için durumsuzluğa doğru ilerlemektir. Bu alandaki önceki çalışmalar Verkle ağaçlarını varsayıyordu; mevcut teklif, gaz programını değiştirmeden bırakan bölümlenmiş bir ikili ağaçtır ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)).
+Her tam düğüm Ethereum'un durumunu depolar, bu nedenle bu durumun büyüme hızı, bir düğüm çalıştırmanın maliyeti için bir taban belirler. Kısa vadede araştırmalar, durum oluşturan işlemleri yeniden fiyatlandırmaya ve düğümlerin artık tutmasına gerek kalmayan geçmiş sonlanmasına odaklanmaktadır. Daha uzun vadede plan, Ethereum'un on altılı Merkle Patricia Trie yapısını çok daha küçük kanıtlar üreten ikili bir ağaçla değiştirmek ve bir düğümün tüm durumu tutmadan blokları doğrulayabilmesi için durumsuzluğa doğru ilerlemektir. Bu alandaki önceki çalışmalar Verkle ağaçlarını varsayıyordu; mevcut teklif, gaz programını değiştirmeden bırakan bölümlenmiş bir ikili ağaçtır ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)).
 
 #### Arka plan okuması {#background-reading-22}
 

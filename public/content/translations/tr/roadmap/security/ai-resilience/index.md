@@ -49,13 +49,13 @@ Ethereum'un yapay zekaya yanıtı tek bir özellik değildir. Bu bir **güçlend
 
 ### Muhafazakar kriptografi {#conservative-cryptography}
 
-Ethereum Vakfı, mevcut en muhafazakar ve iyi çalışılmış matematiklerden bazılarına dayanan **hash tabanlı kriptografiye** geçişi savunuyor. Ethereum halihazırda hash fonksiyonlarının güvenliğine bağlıdır. Yeni imza şemalarının, bu fonksiyonları nasıl kullandıkları ve nasıl uygulandıkları konusunda hala dikkatli bir şekilde incelenmesi gerekiyor. Ethereum Vakfı araştırmacıları, Ethereum'un lansmanından bu yana kullandığı hash fonksiyonu olan Keccak-256'yı tüm bu çalışmalar için önermektedir, çünkü onu kırmaya yönelik yıllarca süren girişimlere dayanmıştır ve hala geniş bir güvenlik marjına sahiptir.&#x2060;<sup>[[4]](#further-reading)</sup>
+Ethereum Vakfı, mevcut en muhafazakar ve iyi çalışılmış matematiklerden bazılarına dayanan **hash tabanlı kriptografiye** geçişi savunuyor. Ethereum halihazırda hash fonksiyonlarının güvenliğine bağlıdır. Yeni imza şemalarının, bu fonksiyonları nasıl kullandıkları ve nasıl uygulandıkları konusunda hala dikkatli bir şekilde incelenmesi gerekiyor. Ethereum Vakfı araştırmacıları, tüm bu çalışmalar için Ethereum'un piyasaya sürülmesinden bu yana kullandığı hash fonksiyonu olan Keccak-256'yı önermektedir, çünkü onu kırmaya yönelik yıllarca süren girişimlere dayanmıştır ve hala geniş bir güvenlik marjına sahiptir.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Aynı hamle kuantum bilgisayarlara karşı da koruma sağlar, bu nedenle iki tehdit tek bir planı paylaşır. Doğrulayıcı imzaları, kullanıcı hesapları ve [toplamaların](/glossary/#rollups) yayınladığı verilerin tümü geçiş yapacaktır, ancak hesapların hangi imza şemasını kullanacağına henüz karar verilmemiştir. [Ethereum'un kuantum bilgisayarlara nasıl hazırlandığı](/roadmap/security/quantum-resistance/#the-plan) her bir bölümü daha ayrıntılı olarak açıklamaktadır.
 
 ### Biçimsel doğrulama {#formal-verification}
 
-Testler, kodun birinin test etmeyi düşündüğü durumlarda çalıştığını gösterebilir. **Biçimsel doğrulama** daha da ileri gider: kodun tam olarak spesifikasyonunun söylediği gibi davrandığını göstermek için matematiksel ispat kullanır, bu da spesifikasyonun ve ispatın kapsadığı tüm hata sınıflarını ortadan kaldırabilir. Saldırganlar makine hızında hata arayabildiğinde bu daha da önemlidir.
+Test etme, kodun birisinin test etmeyi düşündüğü durumlarda çalıştığını gösterebilir. **Biçimsel doğrulama** daha da ileri gider: kodun tam olarak spesifikasyonunun söylediği gibi davrandığını göstermek için matematiksel ispat kullanır, bu da spesifikasyonun ve ispatın kapsadığı tüm hata sınıflarını ortadan kaldırabilir. Saldırganlar makine hızında hata arayabildiğinde bu daha da önemlidir.
 
 Ethereum araştırmacıları, temel bileşenlerin biçimsel olarak doğrulanmasını istiyor. EthLib buna bir örnektir: hash fonksiyonları ve imzalardan mutabakat kurallarına kadar Ethereum'un yapı taşlarının makine kontrollü ispatlara sahip bir kütüphanesi.&#x2060;<sup>[[5]](#further-reading)</sup> Ethereum Vakfı ayrıca, dayandıkları ispat sistemleriyle birlikte Ethereum işlemlerinin doğru bir şekilde yürütüldüğünü kanıtlayan sistemler olan zkEVM'lerin biçimsel doğrulamasını da desteklemektedir.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -78,7 +78,7 @@ Ethereum, herhangi birindeki bir hatanın verebileceği zararı sınırlamaya ya
 
 ## Zaman Çizelgesi {#timeline}
 
-Yapay zeka direnci, zaman çizelgesini [kuantum güvenli kriptografiye geçiş](/roadmap/security/quantum-resistance/#timeline) ile paylaşır. Bunlar ağ için hedeflerdir, cüzdan kullanıcıları için taahhütler veya son tarihler değildir ve değişebilirler.
+Yapay zeka dayanıklılığı, zaman çizelgesini [kuantum güvenli kriptografiye geçiş](/roadmap/security/quantum-resistance/#timeline) ile paylaşır. Bunlar ağ için hedeflerdir, cüzdan kullanıcıları için taahhütler veya son tarihler değildir ve değişebilirler.
 
 - **2027'nin ilk çeyreği (planlanan):** Ethereum Vakfı, hesapların kuantum güvenli imzalara geçmesine olanak tanıyacak olan Hegotá yükseltmesini kullanıma sunmayı destekliyor&#x2060;<sup>[[7]](#further-reading)</sup>
 - **2027'nin ilk yarısı (hedef):** Ethlabs'in 8 Aralık 2026'da belirlediği hedef olan post-kuantum, yapay zeka dirençli bir Ethereum temel katmanı. Doğrulayıcıların kuantum güvenli imzalara nasıl ve hangi yükseltmede geçeceği henüz seçilmedi&#x2060;<sup>[[8]](#further-reading)</sup>

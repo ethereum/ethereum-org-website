@@ -34,7 +34,7 @@ Ethereum berencana untuk mengganti bagian-bagian yang berisiko dengan metode ber
 
 ### Melindungi akun {#protecting-accounts}
 
-Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Tujuannya adalah agar Anda tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Menambahkan jenis tanda tangan baru saja tidak cukup: kunci asli akun juga harus dipensiunkan agar tidak dapat melewati kunci yang baru. Perubahan yang [dijadwalkan untuk peningkatan Hegotá](/roadmap/hegota/#other-scheduled-changes) dirancang untuk memungkinkan hal tersebut. Beberapa aplikasi, seperti protokol DeFi dan jembatan, mungkin juga memerlukan pembaruan keamanannya sendiri.
+Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Tujuannya adalah agar Anda tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Menambahkan jenis tanda tangan baru saja tidak cukup: kunci asli akun juga harus dipensiunkan agar tidak dapat melewati kunci yang baru. Perubahan yang [dijadwalkan untuk peningkatan Hegotá](/roadmap/hegota/#other-scheduled-changes) dirancang untuk memungkinkan hal tersebut. Beberapa aplikasi, seperti protokol DeFi dan bridge, mungkin juga memerlukan pembaruan keamanan mereka sendiri.
 
 ### Melindungi jaringan {#protecting-the-network}
 
@@ -42,7 +42,7 @@ Validator akan beralih ke tanda tangan tahan kuantum. Tanda tangan ini jauh lebi
 
 ### Melindungi jaringan penskalaan {#protecting-scaling-networks}
 
-Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut, [komitmen KZG](/roadmap/danksharding/#what-is-kzg), dapat diretas oleh komputer kuantum, sehingga akan diganti. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti jembatan dan kunci admin.
+Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut, [komitmen KZG](/roadmap/danksharding/#what-is-kzg), dapat diretas oleh komputer kuantum, sehingga akan diganti. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti bridge dan kunci admin.
 
 ## Kapan perubahan akan terjadi? {#timeline}
 

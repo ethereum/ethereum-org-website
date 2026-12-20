@@ -7,7 +7,7 @@ template: roadmap
 
 [Ethereum](/) ağında, her slotta bir blok teklif etmesi için bir doğrulayıcı seçilir. Bir teklif edici, bloğu yerel olarak oluşturabilir veya uzmanlaşmış bir oluşturucudan temin edebilir. Bu ayrıma **teklifçi-oluşturucu ayrımı (PBS)** denir. Bugün Ana Ağ üzerinde doğrulayıcılar, Ethereum protokolü dışındaki aktarıcılar (relay) aracılığıyla teklifler almak için [MEV-Boost](https://github.com/flashbots/mev-boost) kullanabilirler.
 
-PBS'yi protokole dahil etmek (ePBS) birkaç nedenden dolayı önemlidir. İlk olarak, protokol düzeyinde işlem sansürüne direnmek için dahil etme listeleriyle birlikte çalışabilir. İkinci olarak, hobi amaçlı doğrulayıcıların, blok oluşturma kârlılıklarını daha iyi optimize edebilen kurumsal oyuncular tarafından rekabet dışı bırakılmasını önler. Üçüncü olarak, danksharding yükseltmelerini etkinleştirerek Ethereum'un ölçeklenmesine yardımcı olur.
+PBS'yi protokole dahil etmek (ePBS) birkaç nedenden dolayı önemlidir. İlk olarak, protokol düzeyinde işlem sansürüne direnmek için dahil etme listeleriyle birlikte çalışabilir. İkinci olarak, hobi amaçlı doğrulayıcıların, blok oluşturma kârlılıklarını daha iyi optimize edebilen kurumsal oyuncular tarafından rekabette geride bırakılmasını önler. Üçüncü olarak, Danksharding yükseltmelerini etkinleştirerek Ethereum'un ölçeklenmesine yardımcı olur.
 
 ## PBS ve sansür direnci {#pbs-and-censorship-resistance}
 
@@ -36,7 +36,7 @@ Bireyler, karmaşık MEV stratejilerinin sunduğu artırılmış ödüller neden
 
 ## PBS ve Danksharding {#pbs-and-danksharding}
 
-Danksharding, Ethereum'un saniyede 100.000'den fazla işleme ölçeklenmesinin ve Rollup kullanıcıları için ücretleri en aza indirmesinin yoludur. PBS'ye dayanır çünkü her slotta çok daha büyük miktarlarda blob verisini işlemesi gerekecek olan blok oluşturucuların iş yükünü artırır. Bu muhtemelen, bu göreve oldukça önemli donanımlar ayırabilen uzmanlaşmış oluşturucular gerektirecektir. Ancak mevcut durumda, blok oluşturma zaten MEV çıkarımı nedeniyle daha gelişmiş ve güçlü operatörler etrafında giderek daha fazla merkezileşebilir. Teklifçi-oluşturucu ayrımı, bu gerçeği kabullenmenin ve blok doğrulama (önemli kısım) veya staking ödüllerinin dağıtımı üzerinde merkezileştirici bir güç uygulamasını önlemenin bir yoludur. Harika bir yan faydası da, uzmanlaşmış blok oluşturucuların danksharding'in gerektirdiği ekstra veri işini üstlenmeye istekli ve yetenekli olmalarıdır.
+Danksharding, Ethereum'un saniyede 100.000'den fazla işleme ölçeklenmesinin ve Rollup kullanıcıları için ücretleri en aza indirmesinin yoludur. PBS'ye dayanır çünkü her slotta çok daha büyük miktarlarda blob verisini işlemesi gerekecek olan blok oluşturucuların iş yükünü artırır. Bu muhtemelen göreve oldukça önemli donanımlar ayırabilen uzmanlaşmış oluşturucular gerektirecektir. Ancak mevcut durumda, MEV çıkarımı nedeniyle blok oluşturma zaten daha karmaşık ve güçlü operatörler etrafında giderek daha fazla merkezileşebilir. Teklifçi-oluşturucu ayrımı, bu gerçeği benimsemenin ve blok doğrulama (önemli kısım) veya staking ödüllerinin dağıtımı üzerinde merkezileştirici bir güç uygulamasını önlemenin bir yoludur. Harika bir yan faydası da, uzmanlaşmış blok oluşturucuların danksharding'in gerektirdiği ekstra veri işini üstlenmeye istekli ve yetenekli olmalarıdır.
 
 ## Mevcut ilerleme {#current-progress}
 

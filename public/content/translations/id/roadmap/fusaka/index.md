@@ -27,7 +27,7 @@ Pembaruan Fusaka hanyalah satu langkah dalam tujuan pengembangan jangka panjang 
 
 #### PeerDAS {#peerdas}
 
-Ini adalah _sorotan utama_ dari percabangan Fusaka, fitur utama yang ditambahkan dalam pembaruan ini. Lapisan 2 saat ini memposting data mereka ke Ethereum dalam blob, tipe data sementara yang dibuat khusus untuk lapisan 2. Sebelum Fusaka, setiap full node harus menyimpan setiap blob untuk memastikan bahwa data tersebut ada. Seiring meningkatnya laju pemrosesan blob, keharusan untuk mengunduh semua data ini akan menjadi sangat intensif sumber daya dan tidak dapat dipertahankan.
+Ini adalah _sorotan utama_ dari percabangan Fusaka, fitur utama yang ditambahkan dalam pembaruan ini. Lapisan 2 (L2) saat ini memposting data mereka ke Ethereum dalam blob, tipe data sementara yang dibuat khusus untuk lapisan 2. Sebelum Fusaka, setiap full node harus menyimpan setiap blob untuk memastikan bahwa data tersebut ada. Seiring meningkatnya laju pemrosesan blob, keharusan untuk mengunduh semua data ini akan menjadi sangat intensif sumber daya dan tidak dapat dipertahankan.
 
 Dengan [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), data blob yang diperluas dibagi menjadi beberapa kolom. Node menyimpan kolom yang ditugaskan kepada mereka dan mengambil sampel kolom tambahan dari peer untuk memeriksa ketersediaan. Persyaratan penyimpanan bervariasi berdasarkan node, dan separuh dari kolom mana pun sudah cukup untuk merekonstruksi data lengkap.
 
@@ -249,7 +249,7 @@ Lihat [rekomendasi perangkat keras](https://eips.ethereum.org/EIPS/eip-7870) unt
 
 Sebuah full node tanpa validator menyimpan 4 dari 128 kolom, dan dapat memverifikasi ketersediaan blob tanpa mengunduh setiap kolom. Node ini juga dapat memilih untuk menyimpan lebih dari jumlah minimum.
 
-#### Solo staker {#solo-stakers}
+#### Staker solo {#solo-stakers}
 
 Sebuah node yang melayani validator menyimpan setidaknya 8 kolom. Di atas 256 ETH dari total saldo efektif, node tersebut menyimpan satu kolom lagi untuk setiap tambahan 32 ETH.
 

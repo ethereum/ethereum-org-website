@@ -49,13 +49,13 @@ Jawaban Ethereum terhadap AI bukanlah fitur tunggal. Ini adalah komitmen terhada
 
 ### Kriptografi konservatif {#conservative-cryptography}
 
-Yayasan Ethereum menganjurkan peralihan ke **kriptografi berbasis hash**, yang bergantung pada beberapa matematika paling konservatif dan dipelajari dengan baik yang tersedia. Ethereum sudah bergantung pada keamanan fungsi hash. Skema tanda tangan yang baru masih memerlukan peninjauan yang cermat tentang bagaimana mereka menggunakan fungsi-fungsi tersebut dan bagaimana mereka diimplementasikan. Para peneliti Yayasan Ethereum merekomendasikan Keccak-256, fungsi hash yang telah digunakan Ethereum sejak peluncuran, untuk semua pekerjaan ini, karena telah bertahan dari upaya bertahun-tahun untuk membobolnya dan masih memiliki margin keamanan yang luas.&#x2060;<sup>[[4]](#further-reading)</sup>
+Yayasan Ethereum menganjurkan peralihan ke **kriptografi berbasis hash**, yang bergantung pada beberapa matematika paling konservatif dan dipelajari dengan baik yang tersedia. Ethereum sudah bergantung pada keamanan fungsi hash. Skema tanda tangan yang baru masih memerlukan peninjauan yang cermat tentang bagaimana mereka menggunakan fungsi-fungsi tersebut dan bagaimana mereka diimplementasikan. Para peneliti Yayasan Ethereum merekomendasikan Keccak-256, fungsi hash yang telah digunakan Ethereum sejak peluncuran, untuk semua pekerjaan ini, karena telah bertahan dari upaya pembobolan selama bertahun-tahun dan masih memiliki margin keamanan yang luas.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Langkah yang sama melindungi dari komputer kuantum, itulah sebabnya kedua ancaman tersebut berbagi satu rencana. Tanda tangan validator, akun pengguna, dan data yang dipublikasikan oleh [rollup](/glossary/#rollups) semuanya akan beralih, meskipun skema tanda tangan mana yang akan digunakan akun masih diputuskan. [Bagaimana Ethereum bersiap menghadapi komputer kuantum](/roadmap/security/quantum-resistance/#the-plan) menjelaskan setiap bagian secara lebih rinci.
 
 ### Verifikasi formal {#formal-verification}
 
-Pengujian dapat menunjukkan bahwa kode berfungsi pada kasus-kasus yang terpikirkan oleh seseorang untuk diuji. **Verifikasi formal** melangkah lebih jauh: ini menggunakan bukti matematis untuk menunjukkan bahwa kode berperilaku persis seperti yang tertulis dalam spesifikasinya, yang dapat menyingkirkan seluruh kelas bug yang dicakup oleh spesifikasi dan bukti tersebut. Hal itu menjadi lebih penting ketika penyerang dapat mencari bug dengan kecepatan mesin.
+Pengujian dapat menunjukkan bahwa kode berfungsi dalam kasus yang terpikirkan untuk diuji oleh seseorang. **Verifikasi formal** melangkah lebih jauh: ini menggunakan bukti matematis untuk menunjukkan bahwa kode berperilaku persis seperti yang tertulis dalam spesifikasinya, yang dapat menyingkirkan seluruh kelas bug yang dicakup oleh spesifikasi dan bukti tersebut. Hal itu menjadi lebih penting ketika penyerang dapat mencari bug dengan kecepatan mesin.
 
 Para peneliti Ethereum ingin komponen inti diverifikasi secara formal. EthLib adalah salah satu contohnya: sebuah pustaka blok penyusun Ethereum, mulai dari fungsi hash dan tanda tangan hingga aturan konsensus, dengan bukti yang diperiksa oleh mesin.&#x2060;<sup>[[5]](#further-reading)</sup> Yayasan Ethereum juga mendukung verifikasi formal zkEVM, sistem yang membuktikan bahwa transaksi Ethereum dieksekusi dengan benar, bersama dengan sistem bukti yang menjadi sandarannya.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Protokol yang lebih sederhana juga memberikan lebih sedikit celah bagi penyerang
 
 ### Banyak tim independen {#independent-teams}
 
-Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/developers/docs/nodes-and-clients/client-diversity/), yang membantu membatasi kerusakan yang dapat ditimbulkan oleh bug pada salah satu klien tersebut. [Program bug bounty](/bug-bounty/) memberikan imbalan kepada siapa saja yang menemukan masalah dan melaporkannya secara bertanggung jawab, dan alat AI dapat membantu setiap tim ini menemukan dan memperbaiki masalah dengan lebih cepat.
+Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/developers/docs/nodes-and-clients/client-diversity/), yang membantu membatasi kerusakan yang dapat ditimbulkan oleh bug pada salah satu klien tersebut. [Program bug bounty](/bug-bounty/) memberi imbalan kepada siapa saja yang menemukan masalah dan melaporkannya secara bertanggung jawab, dan alat AI dapat membantu setiap tim ini menemukan dan memperbaiki masalah dengan lebih cepat.
 
 ## Apa artinya ini bagi Anda {#what-this-means-for-you}
 
@@ -78,7 +78,7 @@ Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/develop
 
 ## Linimasa {#timeline}
 
-Ketahanan terhadap AI berbagi lini masanya dengan [peralihan ke kriptografi aman kuantum](/roadmap/security/quantum-resistance/#timeline). Ini adalah target untuk jaringan, bukan komitmen atau tenggat waktu bagi pengguna dompet, dan dapat berubah.
+Ketahanan AI berbagi linimasanya dengan [peralihan ke kriptografi aman-kuantum](/roadmap/security/quantum-resistance/#timeline). Ini adalah target untuk jaringan, bukan komitmen atau tenggat waktu bagi pengguna dompet, dan dapat berubah.
 
 - **Kuartal pertama 2027 (direncanakan):** Yayasan Ethereum mendukung peluncuran peningkatan Hegotá, yang akan memungkinkan akun untuk ikut serta dalam tanda tangan aman kuantum&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Paruh pertama 2027 (target):** lapisan dasar Ethereum yang pasca-kuantum dan memiliki ketahanan terhadap AI, target yang ditetapkan Ethlabs pada 8 Desember 2026. Bagaimana dan pada peningkatan mana validator beralih ke tanda tangan aman kuantum belum dipilih&#x2060;<sup>[[8]](#further-reading)</sup>

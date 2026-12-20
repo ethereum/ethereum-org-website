@@ -41,7 +41,7 @@ Mật mã học dựa trên các bài toán được cho là rất khó giải. 
 
 Nhưng nó làm tăng thêm sự không chắc chắn về việc các giả định ngày nay sẽ tồn tại được bao lâu. Không giống như một cuộc tấn công lượng tử, một thuật toán tốt hơn sẽ không cần các loại phần cứng mới: nó có thể chạy trên các máy tính phi lượng tử hiện nay ngay khi ai đó tìm ra nó.
 
-Các giả định mật mã học cũng có thể suy yếu đột ngột. Vào tháng 12 năm 2026, các nhà nghiên cứu của Tổ chức Ethereum đã cảnh báo rằng BN254, một đường cong elliptic được sử dụng bởi một số ứng dụng quyền riêng tư và hệ thống bằng chứng không kiến thức, "hiện nên được coi là không an toàn, kể cả trước các kẻ tấn công cổ điển, phi lượng tử."&#x2060;<sup>[[2]](#further-reading)</sup> Cảnh báo không cho biết điểm yếu đã được tìm thấy như thế nào. Nó xuất hiện vài ngày sau khi các cơ quan an ninh Hoa Kỳ cho biết các công ty AI đã tiết lộ những khám phá ảnh hưởng đến một số mật mã học đang được sử dụng, đồng thời đánh giá không có mối đe dọa tức thời, trên diện rộng nào.&#x2060;<sup>[[3]](#further-reading)</sup> Cảnh báo này không ảnh hưởng đến tính bảo mật của sự đồng thuận của Ethereum hoặc của các tài khoản thông thường, và ETH cùng các token trong các ví thông thường không cần phải thực hiện hành động nào. Những người sử dụng các ứng dụng dựa trên BN254 nên làm theo hướng dẫn của các ứng dụng đó.
+Các giả định mật mã học cũng có thể suy yếu đột ngột. Vào tháng 12 năm 2026, các nhà nghiên cứu của Tổ chức Ethereum đã cảnh báo rằng BN254, một đường cong elliptic được sử dụng bởi một số ứng dụng quyền riêng tư và hệ thống bằng chứng không kiến thức, "hiện nên được coi là không an toàn, kể cả đối với các kẻ tấn công cổ điển, phi lượng tử."&#x2060;<sup>[[2]](#further-reading)</sup> Cảnh báo không cho biết điểm yếu được tìm thấy như thế nào. Nó xuất hiện vài ngày sau khi các cơ quan an ninh Hoa Kỳ cho biết các công ty AI đã tiết lộ những khám phá ảnh hưởng đến một số mật mã học đang được sử dụng, đồng thời đánh giá không có mối đe dọa tức thời, trên diện rộng nào.&#x2060;<sup>[[3]](#further-reading)</sup> Cảnh báo này không ảnh hưởng đến tính bảo mật của sự đồng thuận của Ethereum hoặc của các tài khoản thông thường, và ETH cùng các token trong các ví thông thường không cần phải thực hiện hành động nào. Những người sử dụng các ứng dụng dựa trên BN254 nên làm theo hướng dẫn của các ứng dụng đó.
 
 ## Cách Ethereum đang ứng phó {#how-ethereum-is-responding}
 
@@ -49,7 +49,7 @@ Câu trả lời của Ethereum đối với AI không phải là một tính n�
 
 ### Mật mã học bảo thủ {#conservative-cryptography}
 
-Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm. Các lược đồ chữ ký mới vẫn cần được xem xét cẩn thận về cách chúng sử dụng các hàm đó và cách chúng được triển khai. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, cho tất cả công việc này, bởi vì nó đã chống chịu được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
+Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm. Các lược đồ chữ ký mới vẫn cần được xem xét cẩn thận về cách chúng sử dụng các hàm đó và cách chúng được triển khai. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, cho tất cả công việc này, bởi vì nó đã chịu đựng được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Động thái tương tự cũng bảo vệ chống lại máy tính lượng tử, đó là lý do tại sao hai mối đe dọa này chia sẻ chung một kế hoạch. Các chữ ký của trình xác thực, tài khoản người dùng và dữ liệu mà các [bản cuộn](/glossary/#rollups) xuất bản đều sẽ chuyển đổi, mặc dù cơ chế chữ ký nào mà các tài khoản sẽ sử dụng vẫn đang được quyết định. [Cách Ethereum đang chuẩn bị cho máy tính lượng tử](/roadmap/security/quantum-resistance/#the-plan) giải thích chi tiết hơn về từng phần.
 
@@ -67,7 +67,7 @@ Một giao thức đơn giản hơn cũng khiến những kẻ tấn công có �
 
 ### Nhiều nhóm độc lập {#independent-teams}
 
-Ethereum chạy trên [một số máy khách được xây dựng độc lập](/developers/docs/nodes-and-clients/client-diversity/), điều này giúp hạn chế thiệt hại mà một lỗi trong bất kỳ máy khách nào có thể gây ra. [Chương trình tiền thưởng tìm lỗi](/bug-bounty/) trao phần thưởng cho bất kỳ ai tìm thấy sự cố và báo cáo nó một cách có trách nhiệm, và các công cụ AI có thể giúp mỗi nhóm này tìm và khắc phục sự cố nhanh hơn.
+Ethereum chạy trên [một số máy khách được xây dựng độc lập](/developers/docs/nodes-and-clients/client-diversity/), điều này giúp hạn chế thiệt hại mà một lỗi trong bất kỳ máy khách nào có thể gây ra. [Chương trình tiền thưởng tìm lỗi](/bug-bounty/) trao thưởng cho bất kỳ ai tìm thấy sự cố và báo cáo nó một cách có trách nhiệm, và các công cụ AI có thể giúp mỗi nhóm này tìm và khắc phục sự cố nhanh hơn.
 
 ## Điều này có ý nghĩa gì đối với bạn {#what-this-means-for-you}
 

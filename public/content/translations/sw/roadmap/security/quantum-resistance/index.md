@@ -30,11 +30,11 @@ Kusasisha mapema ni kama kubadilisha kufuli kabla ya mtu yeyote kuwa na ufunguo 
 
 ## Ethereum inajiandaaje? {#the-plan}
 
-Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea kazi za heshi. Hii ni aina ya kriptografia ambayo Ethereum tayari inatumia, na ambayo inatarajiwa kubaki salama dhidi ya kompyuta za kwanta inapotumiwa na vigezo vikubwa vya kutosha. Kazi hii inashughulikia maeneo matatu.
+Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea utendakazi wa heshi. Hii ni aina ya kriptografia ambayo Ethereum tayari inatumia, na ambayo inatarajiwa kubaki salama dhidi ya kompyuta za kwanta inapotumiwa na vigezo vikubwa vya kutosha. Kazi hii inashughulikia maeneo matatu.
 
 ### Kulinda akaunti {#protecting-accounts}
 
-Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazokinza kwanta. Lengo ni kwamba uweke akaunti yako iliyopo na ubadilishe jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Hegotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
+Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazostahimili kwanta. Lengo ni kwamba uweke akaunti yako iliyopo na ubadilishe jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Hegotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
 
 ### Kulinda mtandao {#protecting-the-network}
 

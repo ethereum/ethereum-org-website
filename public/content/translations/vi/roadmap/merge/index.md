@@ -173,7 +173,7 @@ Kể từ bản nâng cấp mạng lưới Thượng Hải/Capella, những ngư
 </ExpandableCard>
 
 <ExpandableCard
-title="Quan niệm sai lầm: &quot;Bây giờ The Merge đã hoàn tất và tính năng rút tiền đã được kích hoạt, tất cả những người đặt cọc có thể thoát cùng một lúc.&quot;"
+title="Quan niệm sai lầm: &quot;Bây giờ The Merge đã hoàn tất và việc rút tiền đã được kích hoạt, tất cả những người đặt cọc có thể thoát cùng một lúc.&quot;"
 contentPreview="Sai. Việc thoát của trình xác thực bị giới hạn tỷ lệ vì lý do bảo mật.">
 Kể từ khi bản nâng cấp Thượng Hải/Capella kích hoạt tính năng rút tiền, các trình xác thực có thông tin xác thực rút tiền `0x01` được khuyến khích rút số dư đặt cọc trên 32 ETH của họ, vì những khoản tiền này không làm tăng thêm lợi suất và nếu không thì sẽ bị khóa. Kể từ [bản nâng cấp Pectra](/roadmap/pectra/maxeb/), các trình xác thực có thông tin xác thực `0x02` thay vào đó có thể để số dư của họ cộng dồn lên đến 2048 ETH. Tùy thuộc vào APR (được xác định bởi tổng số ETH đã đặt cọc), họ có thể được khuyến khích thoát (các) trình xác thực của mình để lấy lại toàn bộ số dư hoặc có khả năng đặt cọc nhiều hơn nữa bằng cách sử dụng phần thưởng của họ để kiếm thêm lợi suất.
 
@@ -221,7 +221,7 @@ Thay vào đó, các khối được đề xuất bởi các nút xác thực đ
 
 Ban đầu, kế hoạch là làm việc trên phân mảnh trước The Merge để giải quyết khả năng mở rộng. Tuy nhiên, với sự bùng nổ của [các giải pháp mở rộng quy mô lớp 2 (L2)](/layer-2/), ưu tiên đã chuyển sang việc hoán đổi bằng chứng công việc (PoW) sang bằng chứng cổ phần (PoS) trước.
 
-Với sự gia tăng và thành công của các công nghệ lớp 2 để mở rộng quy mô thực thi giao dịch, các kế hoạch phân mảnh đã chuyển sang tìm kiếm cách tối ưu nhất để phân bổ gánh nặng lưu trữ dữ liệu Rollup, đầu tiên là với các khối dữ liệu ([Proto-Danksharding](/roadmap/danksharding/)) và sau đó là với việc lấy mẫu tính khả dụng của dữ liệu ([PeerDAS](/roadmap/fusaka/peerdas/)), cho phép tăng trưởng theo cấp số nhân về dung lượng mạng lưới. Điều này sẽ không thể thực hiện được nếu không chuyển đổi sang bằng chứng cổ phần trước.
+Với sự gia tăng và thành công của các công nghệ lớp 2 để mở rộng quy mô thực thi giao dịch, các kế hoạch phân mảnh đã chuyển sang tìm kiếm cách tối ưu nhất để phân bổ gánh nặng lưu trữ dữ liệu Rollup, đầu tiên là với các khối dữ liệu ([Proto-Danksharding](/roadmap/danksharding/)) và sau đó là với việc lấy mẫu tính khả dụng của dữ liệu ([PeerDAS](/roadmap/fusaka/peerdas/)), cho phép tăng trưởng theo cấp số nhân về dung lượng mạng lưới. Điều này sẽ không thể thực hiện được nếu không chuyển đổi sang bằng chứng cổ phần (PoS) trước.
 
 <ButtonLink href="/roadmap/danksharding/">
   Phân mảnh
