@@ -7,13 +7,13 @@ template: roadmap
 
 In [Ethereum](/), a validator is selected to propose a block in each slot. A proposer can build the block locally or source one from a specialized builder. This split is called **proposer-builder separation (PBS)**. On mainnet today, validators can use [MEV-Boost](https://github.com/flashbots/mev-boost) to receive bids through relays outside the Ethereum protocol.
 
-This is an important upgrade for several reasons. First, it creates opportunities to prevent transaction censorship at the protocol level. Second, it prevents hobbyist validators from being out-competed by institutional players that can better optimize the profitability of their block building. Third, it helps with scaling Ethereum by enabling the Danksharding upgrades.
+Bringing PBS into the protocol (ePBS) matters for several reasons. First, it can work together with inclusion lists to resist transaction censorship at the protocol level. Second, it prevents hobbyist validators from being out-competed by institutional players that can better optimize the profitability of their block building. Third, it helps with scaling Ethereum by enabling the Danksharding upgrades.
 
 ## PBS and censorship resistance {#pbs-and-censorship-resistance}
 
 Separating block building from block proposing does not prevent censorship by itself. Inclusion lists are one way to make it harder for builders to omit valid transactions.
 
-Under fork-choice enforced inclusion lists ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), a committee of validators publishes lists of transactions from their local transaction pools. Attesting validators check that the block includes eligible transactions from the lists they received in time. FOCIL is currently scheduled for the Hegotá upgrade, which follows Glamsterdam.
+Under fork-choice enforced inclusion lists ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), a committee of validators publishes lists of transactions from their local transaction pools. Attesting validators check that the block includes eligible transactions from the lists they received in time. FOCIL was proposed for the Hegotá upgrade, but core developers declined it for Hegotá in December 2026.
 
 [Encrypted mempools](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) could also make it impossible for builders and proposers to know which transactions they are including in a block until after the block was already broadcast.
 
@@ -40,7 +40,7 @@ Danksharding is the way Ethereum will scale to >100,000 transactions per second 
 
 ## Current progress {#current-progress}
 
-Enshrined proposer-builder separation (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) brings this separation into the protocol. It is a headlining feature of the [Glamsterdam upgrade](/roadmap/glamsterdam/#epbs), which has been live on Sepolia since October 6, 2026. Activation on Hoodi is [scheduled for December 15, 2026 at 19:12 UTC](https://github.com/eth-clients/hoodi/pull/35). No mainnet date has been set.
+Enshrined proposer-builder separation (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) brings this separation into the protocol. It is a headlining feature of the [Glamsterdam upgrade](/roadmap/glamsterdam/#epbs). See the [Glamsterdam page](/roadmap/glamsterdam/) for the current testnet and mainnet schedule.
 
 ## Further Reading {#further-reading}
 
