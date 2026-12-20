@@ -27,7 +27,7 @@ Bản nâng cấp Fusaka chỉ là một bước tiến duy nhất trong các m�
 
 #### PeerDAS {#peerdas}
 
-Đây là _điểm nhấn_ của Phân nhánh Fusaka, tính năng chính được thêm vào trong bản nâng cấp này. Các lớp 2 hiện đăng dữ liệu của chúng lên Ethereum dưới dạng các khối dữ liệu, loại dữ liệu tạm thời được tạo riêng cho các lớp 2. Trước Fusaka, mọi nút đầy đủ đều phải lưu trữ mọi khối dữ liệu để đảm bảo rằng dữ liệu đó tồn tại. Khi thông lượng khối dữ liệu tăng lên, việc phải tải xuống tất cả dữ liệu này sẽ trở nên tiêu tốn tài nguyên đến mức không thể duy trì được.
+Đây là _điểm nhấn chính_ của Phân nhánh Fusaka, tính năng chính được thêm vào trong bản nâng cấp này. Các lớp 2 (L2) hiện tại đăng dữ liệu của chúng lên Ethereum dưới dạng các khối dữ liệu, loại dữ liệu tạm thời được tạo riêng cho các lớp 2 (L2). Trước Fusaka, mọi nút đầy đủ đều phải lưu trữ mọi khối dữ liệu để đảm bảo rằng dữ liệu đó tồn tại. Khi thông lượng khối dữ liệu tăng lên, việc phải tải xuống tất cả dữ liệu này sẽ trở nên tiêu tốn tài nguyên đến mức không thể duy trì được.
 
 Với [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), dữ liệu của khối dữ liệu mở rộng được chia thành các cột. Các nút lưu trữ các cột mà chúng được chỉ định và lấy mẫu các cột bổ sung từ các nút ngang hàng để kiểm tra tính khả dụng. Yêu cầu lưu ký thay đổi tùy theo từng nút và bất kỳ một nửa số cột nào cũng đủ để tái tạo lại toàn bộ dữ liệu.
 

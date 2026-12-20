@@ -78,7 +78,7 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 ## Zeitplan {#timeline}
 
-Die Resilienz gegenüber KI teilt ihren Zeitplan mit dem [Wechsel zu quantensicherer Kryptographie](/roadmap/security/quantum-resistance/#timeline). Dies sind Ziele für das Netzwerk, keine Zusagen oder Fristen für Wallet-Nutzer, und sie können sich verschieben.
+Die KI-Resilienz teilt ihren Zeitplan mit dem [Wechsel zu quantensicherer Kryptographie](/roadmap/security/quantum-resistance/#timeline). Dies sind Ziele für das Netzwerk, keine Zusagen oder Fristen für Wallet-Nutzer, und sie können sich verschieben.
 
 - **Erstes Quartal 2027 (geplant):** Die Ethereum Foundation favorisiert die Veröffentlichung des Hegotá-Upgrades, das es Konten ermöglichen würde, sich für quantensichere Signaturen zu entscheiden&#x2060;<sup>[[7]](#further-reading)</sup>
 - **Erste Hälfte 2027 (Ziel):** Eine post-quanten, gegenüber KI resiliente Ethereum-Basisschicht, das Ziel, das Ethlabs am 8. Dezember 2026 festgelegt hat. Wie und in welchem Upgrade Validatoren zu quantensicheren Signaturen wechseln, wurde noch nicht entschieden&#x2060;<sup>[[8]](#further-reading)</sup>

@@ -57,7 +57,7 @@ Aby rozwiązać ten problem, [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623)
 
 Przed aktualizacją Pectra wyjście walidatora i [wypłata stakowanych ETH](/staking/withdrawals/) było operacją w warstwie konsensusu, która wymagała aktywnego klucza walidatora, tego samego klucza BLS używanego przez walidatora do wykonywania aktywnych obowiązków, takich jak poświadczenia. Dane uwierzytelniające wypłaty to oddzielny zimny klucz, który otrzymuje wycofaną stawkę, ale nie może wyzwolić wyjścia. Jedynym sposobem na wyjście dla stakujących było wysłanie specjalnej wiadomości do sieci Beacon Chain podpisanej przy użyciu aktywnego klucza walidatora. Było to ograniczające w scenariuszach, w których dane uwierzytelniające wypłaty i klucz walidatora są w posiadaniu różnych podmiotów lub gdy klucz walidatora zostanie zgubiony.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) wprowadza nowy kontrakt, który może zostać użyty do wyzwolenia wyjścia przy użyciu danych uwierzytelniających wypłaty z warstwy wykonawczej. Stakujący mogą wyjść ze swojego walidatora, wywołując funkcję w tym specjalnym kontrakcie bez potrzeby posiadania klucza do podpisywania walidatora ani dostępu do Beacon Chain. Co ważne, umożliwienie wypłat walidatorów onchain pozwala na protokoły stakingu ze zmniejszonymi założeniami dotyczącymi zaufania wobec operatorów węzłów.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) wprowadza nowy kontrakt, który może zostać użyty do wyzwolenia wyjścia przy użyciu danych uwierzytelniających wypłaty z warstwy wykonawczej. Stakujący mogą wyjść ze swojego walidatora, wywołując funkcję w tym specjalnym kontrakcie bez potrzeby posiadania klucza do podpisywania walidatora ani dostępu do Beacon Chain. Co ważne, umożliwienie wypłat walidatorów onchain pozwala na protokoły stakingu ze zmniejszonymi założeniami dotyczące zaufania wobec operatorów węzłów.
 
 ### Depozyty walidatorów onchain {#6110}
 
@@ -117,6 +117,8 @@ _Co wchodzi w skład aktualizacji Pectra? - Christine Kim_
 <VideoWatch slug="pectra-what-stakers-need-to-know" />
 
 _Aktualizacja Ethereum Pectra: Co stakujący muszą wiedzieć — Blockdaemon_
+
+## Dalsza lektura {#further-reading}
 
 - [Mapa drogowa Ethereum](/roadmap/)
 - [FAQ dotyczące Pectra](https://epf.wiki/#/wiki/pectra-faq)

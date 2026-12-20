@@ -30,7 +30,7 @@ Ein frühzeitiges Upgrade ist wie das Auswechseln der Schlösser, bevor jemand e
 
 ## Wie bereitet sich Ethereum vor? {#the-plan}
 
-Ethereum plant, die gefährdeten Teile durch Methoden zu ersetzen, die auf Hashfunktionen basieren. Dies ist eine Art der Kryptographie, die Ethereum bereits verwendet und von der erwartet wird, dass sie bei Verwendung ausreichend großer Parameter gegen Quantencomputer sicher bleibt. Die Arbeit umfasst drei Bereiche.
+Ethereum plant, die gefährdeten Teile durch Methoden zu ersetzen, die auf Hash-Funktionen basieren. Dies ist eine Art der Kryptographie, die Ethereum bereits verwendet und von der erwartet wird, dass sie bei Verwendung ausreichend großer Parameter gegen Quantencomputer sicher bleibt. Die Arbeit umfasst drei Bereiche.
 
 ### Konten schützen {#protecting-accounts}
 
@@ -48,7 +48,7 @@ Validatoren werden zu quantenresistenten Signaturen wechseln. Diese sind viel gr
 
 Die Änderungen werden Schritt für Schritt durch mehrere Netzwerk-Upgrades eingeführt. Geplante Upgrades können sich noch ändern, bevor sie live gehen.
 
-Stand Dezember 2026 sieht [Ethereums Post-Quanten-Plan](https://pq.ethereum.org/plan/) folgende Schritte vor:
+Stand Dezember 2026 sieht [Ethereums Post-Quanten-Plan](https://pq.ethereum.org/plan/) diese Schritte vor:
 
 - **Jetzt**: Forschungs- und Client-Teams testen die neuen Methoden in Testnetzwerken.
 - **Erstes Quartal 2027 (favorisiert)**: Das [Hegotá-Netzwerk-Upgrade](/roadmap/hegota/) soll es Konten ermöglichen, quantensichere Signaturen zu aktivieren. Die Ethereum Foundation favorisiert die Einführung in diesem Quartal, aber die Kernentwickler haben noch kein Datum festgelegt. Wallets müssen die neuen Methoden unterstützen, bevor die Leute sie nutzen können.

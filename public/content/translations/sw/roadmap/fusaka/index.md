@@ -27,7 +27,7 @@ Sasisho la Fusaka ni hatua moja tu katika malengo ya maendeleo ya muda mrefu ya 
 
 #### PeerDAS {#peerdas}
 
-Hiki ndicho _kivutio kikuu_ cha mchepuo wa Fusaka, kipengele kikuu kilichoongezwa katika sasisho hili. Matabaka ya 2 kwa sasa huchapisha data zao kwenye Ethereum katika mablobu, aina ya data ya muda mfupi iliyoundwa mahususi kwa matabaka ya 2. Kabla ya Fusaka, kila nodi kamili ililazimika kuhifadhi kila blobu ili kuhakikisha kuwa data ipo. Kadiri uwezo wa upitishaji wa blobu unavyoongezeka, kulazimika kupakua data hii yote kungekuwa na matumizi makubwa ya rasilimali yasiyoweza kudumishwa.
+Hiki ndicho _kivutio kikuu_ cha mchepuo wa Fusaka, kipengele kikuu kilichoongezwa katika sasisho hili. Matabaka ya 2 (L2) kwa sasa huchapisha data zao kwenye Ethereum katika mablobu, aina ya data ya muda mfupi iliyoundwa mahususi kwa ajili ya matabaka ya 2 (L2). Kabla ya Fusaka, kila nodi kamili ililazimika kuhifadhi kila blobu ili kuhakikisha kuwa data ipo. Kadiri uwezo wa upitishaji wa blobu unavyoongezeka, kulazimika kupakua data hii yote kungekuwa na matumizi makubwa ya rasilimali yasiyoweza kudumishwa.
 
 Kwa kutumia [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), data iliyopanuliwa ya blobu inagawanywa katika safuwima. Nodi huhifadhi safuwima walizopangiwa na kuchukua sampuli za safuwima za ziada kutoka kwa wenza ili kuangalia upatikanaji. Mahitaji ya uhifadhi hutofautiana kulingana na nodi, na nusu yoyote ya safuwima inatosha kuunda upya data kamili.
 

@@ -71,15 +71,15 @@ Für diese Umstellung wurde noch kein Netzwerk-Upgrade geplant. Der Vorschlag f�
 
 Verkle (historisch):
 
-- [Verkle-Bäume für Zustandslosigkeit](https://verkle.info/)
+- [Verkle Trees for Statelessness](https://verkle.info/)
 - [Dankrad Feist erklärt Verkle-Bäume bei PEEPanEIP](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
-- [Verkle-Bäume für den Rest von uns](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
-- [Anatomie eines Verkle-Beweises](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
+- [Verkle Trees For The Rest Of Us](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
+- [Anatomy of A Verkle Proof](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [Guillaume Ballet erklärt Verkle-Bäume bei ETHGlobal](https://www.youtube.com/watch?v=f7bEtX3Z57o)
 - [„How Verkle trees make Ethereum lean and mean“ von Guillaume Ballet auf der Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [Piper Merriam über zustandslose Clients von der ETHDenver 2020](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [Dankrad Feist erklärt Verkle-Bäume und Zustandslosigkeit im Zero-Knowledge-Podcast](https://zeroknowledge.fm/podcast/202/)
 - [Vitalik Buterin über Verkle-Bäume](https://vitalik.eth.limo/general/2021/06/18/verkle.html)
 - [Dankrad Feist über Verkle-Bäume](https://dankradfeist.de/ethereum/2021/06/18/verkle-trie-for-eth1.html)
-- [Verkle-Baum-EIP-Dokumentation](https://notes.ethereum.org/@vbuterin/verkle_tree_eip#Illustration)
-- [EIP-6800: Ethereum-Zustand unter Verwendung eines einheitlichen Verkle-Baums](https://eips.ethereum.org/EIPS/eip-6800)
+- [EIP-Dokumentation zu Verkle-Bäumen](https://notes.ethereum.org/@vbuterin/verkle_tree_eip#Illustration)
+- [EIP-6800: Ethereum-Zustand mit einem einheitlichen Verkle-Baum](https://eips.ethereum.org/EIPS/eip-6800)

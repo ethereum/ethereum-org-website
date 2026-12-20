@@ -91,7 +91,7 @@ La mayoría de los bloques de Ethereum son ensamblados actualmente por un peque�
 
 ### Crecimiento del estado y ausencia de estado {#state-growth-and-statelessness}
 
-Cada nodo completo almacena el estado de Ethereum, por lo que la velocidad a la que crece ese estado establece un piso para el costo de ejecutar uno. A corto plazo, la investigación se centra en revaluar las operaciones que crean estado y en la expiración del historial que los nodos ya no necesitan conservar. A largo plazo, el plan es reemplazar el trie de Merkle Patricia hexario de Ethereum con un árbol binario que produzca pruebas mucho más pequeñas, y avanzar hacia la ausencia de estado, de modo que un nodo pueda verificar bloques sin almacenar todo el estado. El trabajo anterior en esta área asumía árboles Verkle; la propuesta actual es un árbol binario particionado ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deja el esquema de gas sin cambios.
+Cada nodo completo almacena el estado de Ethereum, por lo que la velocidad a la que crece ese estado establece un piso en el costo de ejecutar uno. A corto plazo, la investigación se centra en revaluar las operaciones que crean estado y en la expiración del historial que los nodos ya no necesitan conservar. A largo plazo, el plan es reemplazar el trie de Merkle Patricia hexario de Ethereum con un árbol binario que produzca pruebas mucho más pequeñas, y avanzar hacia la ausencia de estado, de modo que un nodo pueda verificar bloques sin almacenar todo el estado. El trabajo anterior en esta área asumía árboles Verkle; la propuesta actual es un árbol binario particionado ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deja el esquema de gas sin cambios.
 
 #### Lecturas complementarias {#background-reading-22}
 

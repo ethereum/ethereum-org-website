@@ -42,13 +42,13 @@ Los validadores pasarán a firmas resistentes a la computación cuántica. Estas
 
 ### Proteger las redes de escalado {#protecting-scaling-networks}
 
-Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera pueda verificarlos. El método que utiliza Ethereum para verificar esos datos, los [compromisos KZG](/roadmap/danksharding/#what-is-kzg), podría ser vulnerado por una computadora cuántica, por lo que será reemplazado. Cada red de capa 2 también necesitará actualizar sus propios sistemas, como los puentes y las claves de administrador.
+Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera pueda verificarlos. El método que utiliza Ethereum para verificar esos datos, los [compromisos KZG](/roadmap/danksharding/#what-is-kzg), podría ser vulnerado por una computadora cuántica, por lo que será reemplazado. Cada red de capa 2 también necesitará actualizar sus propios sistemas, como puentes y claves de administrador.
 
 ## ¿Cuándo ocurrirán los cambios? {#timeline}
 
 Los cambios llegarán paso a paso, a través de varias actualizaciones de la red. Las actualizaciones planificadas aún pueden cambiar antes de que se implementen.
 
-A diciembre de 2026, el [plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
+A partir de diciembre de 2026, [el plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
 
 - **Ahora**: Los equipos de investigación y de clientes están probando los nuevos métodos en redes de prueba.
 - **Primer trimestre de 2027 (preferido)**: La [actualización de la red Hegotá](/roadmap/hegota/) está programada para permitir que las cuentas opten por firmas seguras contra la computación cuántica. La Fundación Ethereum prefiere lanzarla en este trimestre, pero los desarrolladores principales no han fijado una fecha. Las billeteras deberán ser compatibles con los nuevos métodos antes de que las personas puedan usarlos.

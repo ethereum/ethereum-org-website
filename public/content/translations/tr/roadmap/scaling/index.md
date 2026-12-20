@@ -1,6 +1,6 @@
 ---
 title: "Ethereum'u Ölçeklendirmek"
-description: "Rollup'lar işlemleri zincir dışında bir araya getirerek kullanıcı için maliyetleri düşürür. Proto-Danksharding ile eklenen ve PeerDAS ile genişletilen blob'lar, Rollup'ların Ethereum'a gönderdiği verileri çok daha ucuz hale getirir."
+description: "Toplamalar, işlemleri zincir dışında bir araya getirerek kullanıcı için maliyetleri düşürür. Proto-Danksharding ile eklenen ve PeerDAS ile genişletilen blob'lar, Rollup'ların Ethereum'a gönderdiği verileri çok daha ucuz hale getirir."
 lang: tr
 image: /images/roadmap/roadmap-transactions.png
 alt: "Ethereum yol haritası"
@@ -23,7 +23,7 @@ Proto-Danksharding ile Ethereum bloklarına birçok blob eklemek mümkündür. B
 
 Blob verilerini genişletmenin ikinci aşaması karmaşıktır çünkü Rollup verilerinin ağda mevcut olup olmadığını kontrol etmek için yeni yöntemler gerektirir ve [doğrulayıcıların](/glossary/#validator) [blok](/glossary/#block) oluşturma ve blok teklifi sorumluluklarını ayırmasına dayanır. Ayrıca, doğrulayıcıların blob verilerinin küçük alt kümelerini doğruladığını kriptografik olarak kanıtlamanın bir yolunu gerektirir.
 
-Bu ikinci adım ["danksharding"](/roadmap/danksharding/) olarak bilinir. Ağın her seferinde birkaç kilobaytlık rastgele örnekleme yaparak verilerin kullanılabilir olduğunu onaylamasını sağlayan [veri kullanılabilirliği örneklemesinin (DAS)](/developers/docs/data-availability) ilk biçimi, Aralık 2025'te [PeerDAS](/roadmap/fusaka/peerdas/) olarak yayına girdi. [Protokole dahil edilmiş teklifçi-oluşturucu ayrımı](/roadmap/pbs/) Glamsterdam için planlanıyor. Bu, MEV-Boost aracılığıyla halihazırda dışında var olan bir ayrımı Protokole getirir.
+Bu ikinci adım ["Danksharding"](/roadmap/danksharding/) olarak bilinir. Ağın her seferinde birkaç kilobaytlık rastgele örnekleme yaparak verilerin kullanılabilir olduğunu onaylamasını sağlayan [veri kullanılabilirliği örneklemesinin (DAS)](/developers/docs/data-availability) ilk biçimi, Aralık 2025'te [PeerDAS](/roadmap/fusaka/peerdas/) olarak yayına girdi. [Protokole dahil edilmiş teklifçi-oluşturucu ayrımı](/roadmap/pbs/) Glamsterdam için planlanıyor. Bu, MEV-Boost aracılığıyla halihazırda dışında var olan bir ayrımı Protokole getirir.
 
 <ButtonLink variant="outline-color" href="/roadmap/danksharding/">Danksharding hakkında daha fazlası</ButtonLink>
 

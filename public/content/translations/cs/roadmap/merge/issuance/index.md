@@ -76,7 +76,7 @@ Emise na vrstvě konsensu pokračuje i dnes stejně jako před Merge, s malými 
 
 Od upgradu Šanghaj/Capella, který proběhl v dubnu 2023, jsou tyto výběry pro stakery povoleny. Stakeři jsou motivováni k výběru svých _výdělků/odměn (zůstatek nad 32 ETH)_, protože tyto prostředky jinak nepřispívají k váze jejich staku (která je u validátorů s pověřením k výběru `0x01` omezena na maximálně 32 ETH). Od upgradu [Pectra](/roadmap/pectra/maxeb/) mohou mít validátoři s pověřením ke skládání odměn `0x02` efektivní zůstatek až 2048 ETH, takže se jejich odměny nadále přičítají k váze jejich staku až do tohoto limitu.
 
-Stakeři se také mohou rozhodnout vystoupit a vybrat celý zůstatek svého validátora. Aby bylo zajištěno, že Ethereum zůstane stabilní, je množství staku, které může odejít současně, omezeno.
+Stakeři se také mohou rozhodnout pro výstup a vybrat celý zůstatek svého validátora. Aby bylo zajištěno, že Ethereum zůstane stabilní, je množství staku, které může odejít současně, omezeno.
 
 Od upgradu Pectra se tento limit („fluktuace“) měří ve stakovaných ETH za epochu (každých 6,4 minuty) spíše než v počtu validátorů. V každé epoše protokol vypočítá limit fluktuace jako 1/65 536 (2<sup>16</sup>) z celkového aktivního staku, zaokrouhlený dolů na celé ETH, s minimem 128 ETH. Výstupy mohou využít až tento limit, s maximem 256 ETH za epochu. Vklady nového staku podléhají stejnému limitu na epochu, ale počítají se odděleně, takže výstupy a vklady nečerpají z jednoho sdíleného rozpočtu. Konsolidace, při kterých validátoři slučují své zůstatky, mají svůj vlastní limit: jakoukoli část limitu fluktuace, která přesahuje 256 ETH. Tento limit záměrně zabraňuje tomu, aby bylo současně vybráno velké destabilizující množství stakovaných ETH.
 

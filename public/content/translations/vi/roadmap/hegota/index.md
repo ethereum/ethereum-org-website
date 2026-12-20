@@ -6,7 +6,7 @@ lang: vi
 template: upgrade
 ---
 
-Hegotá là bản nâng cấp mạng lưới [Ethereum](/) dự kiến sẽ theo sau [Glamsterdam](/roadmap/glamsterdam/). Tên của nó kết hợp "Bogotá" (bản nâng cấp lớp thực thi, được đặt theo tên một địa điểm tổ chức Devcon trước đây) và "Heze" (bản nâng cấp lớp đồng thuận, được đặt theo tên một ngôi sao).
+Hegotá là bản nâng cấp mạng lưới [Ethereum](/) dự kiến sẽ diễn ra sau [Glamsterdam](/roadmap/glamsterdam/). Tên của nó kết hợp "Bogotá" (bản nâng cấp lớp thực thi, được đặt theo tên một địa điểm tổ chức Devcon trước đây) và "Heze" (bản nâng cấp lớp đồng thuận, được đặt theo tên một ngôi sao).
 
 Hegotá tập trung vào việc giúp các tài khoản có thể chuyển sang xác thực kháng lượng tử và chuẩn bị cho các trình xác thực đối với một thay đổi sau này về chữ ký của họ. Giao dịch khung (Frame transactions) là tính năng chính được lên lịch cho bản nâng cấp. Mạng phát triển lớp thực thi và lớp đồng thuận chung đầu tiên (hegota-devnet-0) [đã ra mắt vào ngày 14 tháng 12 năm 2026](https://forkcast.org/calls/acdt/107/). Quá trình thử nghiệm đang được tiến hành, và một số phần của đặc tả kỹ thuật cũng như phạm vi vẫn đang được giải quyết.
 
@@ -28,7 +28,7 @@ Các ví và giao dịch hiện tại không tự động trở nên kháng lư�
 
 - **Đăng ký khóa hậu lượng tử (EIP-8483)**: Cho phép các [trình xác thực](/glossary/#validator) có thông tin xác thực rút tiền ở lớp thực thi và các trình tạo block đăng ký tài liệu cho xác thực hậu lượng tử trước một bản nâng cấp đồng thuận trong tương lai. Việc đăng ký một khóa không thay đổi cách các trình xác thực hoặc trình tạo block ký hiện tại.
 - **Không có trình xác thực 0x00 mới (EIP-8365)**: Ngăn chặn việc tạo các trình xác thực mới với [thông tin xác thực rút tiền](/staking/withdrawals/) `0x00` ban đầu. Theo đặc tả kỹ thuật hiện tại, ETH được nạp để tạo một trình xác thực như vậy sẽ không thể phục hồi được. Các trình xác thực `0x00` hiện tại có thể tiếp tục xác thực, nhận tiền nạp thêm và cập nhật thông tin xác thực của họ.
-- **Dọn dẹp chuỗi Beacon (EIP-8015)**: Loại bỏ các trường tiền nạp và `eth1data` cũ khỏi chuỗi Beacon không còn cần thiết kể từ khi các khoản tiền nạp được chuyển vào giao thức trong [Pectra](/roadmap/pectra/).
+- **Dọn dẹp Chuỗi Beacon (EIP-8015)**: Loại bỏ các trường tiền gửi cũ và `eth1data` khỏi Chuỗi Beacon không còn cần thiết nữa kể từ khi các khoản tiền gửi được chuyển vào giao thức trong [Pectra](/roadmap/pectra/).
 - **Ngừng hoạt động khóa ban đầu của tài khoản ([EIP-7851](https://eips.ethereum.org/EIPS/eip-7851))**: Cho phép một tài khoản sử dụng mã ví được ủy quyền tắt vĩnh viễn quyền gửi giao dịch của khóa ban đầu, trong khi vẫn có thể cập nhật sự ủy quyền đó.
 - **Hạn chế khôi phục chữ ký cũ ([EIP-8151](https://eips.ethereum.org/EIPS/eip-8151))**: Thay đổi cách hàm khôi phục chữ ký của giao thức (`ecrecover`) xử lý các tài khoản đã di chuyển, để các khóa cũ của chúng không thể tiếp tục ủy quyền các hành động trong ứng dụng trừ khi mã của tài khoản chấp nhận chữ ký. Một số ứng dụng phụ thuộc vào hàm này có thể cần thay đổi.
 - **Dành riêng một lệnh EVM ([EIP-8163](https://eips.ethereum.org/EIPS/eip-8163))**: Dành riêng một mã lệnh cho các tiện ích mở rộng được sử dụng bởi các mạng lưới EVM bên ngoài Mạng chính Ethereum. Nó không thêm hành vi mới nào vào Mạng chính.

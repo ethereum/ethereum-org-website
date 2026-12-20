@@ -7,7 +7,7 @@ template: roadmap
 
 En [Ethereum](/), se selecciona un validador para proponer un bloque en cada slot. Un proponente puede construir el bloque localmente u obtener uno de un constructor especializado. Esta división se llama **separación proponente-constructor (PBS)**. En la Red principal hoy en día, los validadores pueden usar [MEV-Boost](https://github.com/flashbots/mev-boost) para recibir ofertas a través de retransmisores fuera del protocolo de Ethereum.
 
-Integrar la PBS en el protocolo (ePBS) es importante por varias razones. En primer lugar, puede funcionar junto con las listas de inclusión para resistir la censura de transacciones a nivel del protocolo. En segundo lugar, evita que los validadores aficionados sean superados por actores institucionales que pueden optimizar mejor la rentabilidad de su construcción de bloques. En tercer lugar, ayuda a escalar Ethereum al habilitar las actualizaciones de danksharding.
+Integrar la PBS en el protocolo (ePBS) es importante por varias razones. En primer lugar, puede funcionar junto con las listas de inclusión para resistir la censura de transacciones a nivel del protocolo. En segundo lugar, evita que los validadores aficionados se vean superados por actores institucionales que pueden optimizar mejor la rentabilidad de su construcción de bloques. En tercer lugar, ayuda a escalar Ethereum al habilitar las actualizaciones de danksharding.
 
 ## PBS y resistencia a la censura {#pbs-and-censorship-resistance}
 

@@ -11,7 +11,7 @@ Datová struktura Etherea je „upravená Merkle-Patricia trie“, pojmenovaná 
 
 Merkle-Patricia trie je deterministická a kryptograficky ověřitelná: Jediný způsob, jak vygenerovat kořen stavu (state root), je vypočítat jej z každé jednotlivé části stavu, a o dvou identických stavech to lze snadno dokázat porovnáním kořenového hashe a hashů, které k němu vedly (_Merkleův důkaz_). Naopak neexistuje způsob, jak vytvořit dva různé stavy se stejným kořenovým hashem, a jakýkoli pokus o úpravu stavu s jinými hodnotami bude mít za následek jiný kořenový hash stavu. Teoreticky tato struktura poskytuje „svatý grál“ efektivity `O(log(n))` pro vkládání, vyhledávání a mazání.
 
-Ethereum plánuje nahradit tuto trii novým stavovým stromem, v současnosti navrhovaným jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Dřívější návrh na použití [Verkleova stromu](/roadmap/verkle-trees/) byl odložen.
+Ethereum plánuje nahradit tuto trii novým stavovým stromem, který je v současnosti navržen jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Dřívější návrh na použití [Verkleova stromu](/roadmap/verkle-trees/) byl odložen.
 
 ## Předpoklady {#prerequisites}
 

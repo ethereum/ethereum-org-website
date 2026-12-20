@@ -7,7 +7,7 @@ template: roadmap
 
 V síti [Ethereum](/) je v každém slotu vybrán validátor, aby navrhl blok. Navrhovatel může vytvořit blok lokálně, nebo jej získat od specializovaného tvůrce. Toto rozdělení se nazývá **oddělení navrhovatele a tvůrce (PBS)**. Na Mainnetu dnes mohou validátoři používat [MEV-Boost](https://github.com/flashbots/mev-boost) k přijímání nabídek prostřednictvím relé mimo protokol Ethereum.
 
-Zavedení PBS do protokolu (ePBS) je důležité z několika důvodů. Zaprvé může fungovat společně se seznamy pro zahrnutí (inclusion lists) a bránit tak cenzuře transakcí na úrovni protokolu. Zadruhé brání tomu, aby amatérští validátoři byli vytlačeni institucionálními hráči, kteří dokážou lépe optimalizovat ziskovost své tvorby bloků. Zatřetí pomáhá se škálováním Etherea tím, že umožňuje upgrady dankshardingu.
+Zavedení PBS do protokolu (ePBS) je důležité z několika důvodů. Zaprvé může fungovat společně se seznamy pro zahrnutí (inclusion lists) a bránit tak cenzuře transakcí na úrovni protokolu. Zadruhé brání tomu, aby byli amatérští validátoři vytlačeni institucionálními hráči, kteří dokážou lépe optimalizovat ziskovost své tvorby bloků. Zatřetí pomáhá se škálováním Etherea tím, že umožňuje upgrady dankshardingu.
 
 ## PBS a odolnost vůči cenzuře {#pbs-and-censorship-resistance}
 
@@ -36,7 +36,7 @@ Jednotlivci by mohli být motivováni ke stakingu v poolech spíše než na vlas
 
 ## PBS a danksharding {#pbs-and-danksharding}
 
-Danksharding je způsob, jakým bude Ethereum škálovat na >100 000 transakcí za sekundu a minimalizovat poplatky pro uživatele rollupů. Spoléhá na PBS, protože zvyšuje pracovní zátěž pro tvůrce bloků, kteří budou muset v každém slotu zpracovávat mnohem větší množství dat blobů. To bude pravděpodobně vyžadovat specializované tvůrce, kteří mohou tomuto úkolu věnovat poměrně značný hardware. V současné situaci by se však tvorba bloků mohla kvůli těžbě MEV stejně stále více centralizovat kolem sofistikovanějších a výkonnějších provozovatelů. Oddělení navrhovatele a tvůrce je způsob, jak tuto realitu přijmout a zabránit tomu, aby vyvíjela centralizační tlak na validaci bloků (což je ta důležitá část) nebo na rozdělování odměn za staking. Skvělým vedlejším přínosem je, že specializovaní tvůrci bloků jsou také ochotni a schopni převzít práci s daty navíc, kterou danksharding vyžaduje.
+Danksharding je způsob, jakým bude Ethereum škálovat na >100 000 transakcí za sekundu a minimalizovat poplatky pro uživatele rollupů. Spoléhá na PBS, protože zvyšuje pracovní zátěž pro tvůrce bloků, kteří budou muset v každém slotu zpracovávat mnohem větší množství dat blobů. To bude pravděpodobně vyžadovat specializované tvůrce, kteří mohou tomuto úkolu věnovat poměrně značný hardware. V současné situaci by se však tvorba bloků mohla kvůli těžbě MEV stejně stále více centralizovat kolem sofistikovanějších a výkonnějších provozovatelů. Oddělení navrhovatele a tvůrce je způsob, jak tuto realitu přijmout a zabránit jí ve vyvíjení centralizační síly na validaci bloků (ta důležitá část) nebo na distribuci odměn za staking. Skvělým vedlejším přínosem je, že specializovaní tvůrci bloků jsou také ochotni a schopni převzít práci s daty navíc, kterou danksharding vyžaduje.
 
 ## Současný pokrok {#current-progress}
 

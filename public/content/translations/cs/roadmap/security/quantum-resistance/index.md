@@ -42,7 +42,7 @@ Validátoři přejdou na podpisy odolné vůči kvantovým počítačům. Ty jso
 
 ### Ochrana škálovacích sítí {#protecting-scaling-networks}
 
-Sítě [vrstvy 2](/layer-2/) publikují data na Ethereu, aby je mohl kdokoli zkontrolovat. Metoda, kterou Ethereum používá k ověření těchto dat, [závazky KZG](/roadmap/danksharding/#what-is-kzg), by mohla být prolomena kvantovým počítačem, takže bude nahrazena. Každá síť vrstvy 2 bude také muset upgradovat své vlastní systémy, jako jsou mosty a administrátorské klíče.
+Sítě [vrstvy 2](/layer-2/) publikují data na Ethereum, aby je mohl kdokoli zkontrolovat. Metoda, kterou Ethereum používá k ověření těchto dat, [závazky KZG](/roadmap/danksharding/#what-is-kzg), by mohla být prolomena kvantovým počítačem, takže bude nahrazena. Každá síť vrstvy 2 bude také muset upgradovat své vlastní systémy, jako jsou mosty a administrátorské klíče.
 
 ## Kdy ke změnám dojde? {#timeline}
 

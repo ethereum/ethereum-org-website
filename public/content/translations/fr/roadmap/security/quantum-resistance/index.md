@@ -30,7 +30,7 @@ Mettre à niveau tôt, c'est comme changer les serrures avant que quelqu'un n'ai
 
 ## Comment Ethereum se prépare-t-il ? {#the-plan}
 
-Ethereum prévoit de remplacer les parties à risque par des méthodes basées sur des fonctions de hachage. Il s'agit d'un type de cryptographie qu'Ethereum utilise déjà, et qui devrait rester sécurisé face aux ordinateurs quantiques lorsqu'il est utilisé avec des paramètres suffisamment grands. Les travaux couvrent trois domaines.
+Ethereum prévoit de remplacer les parties à risque par des méthodes basées sur des fonctions de hash. Il s'agit d'un type de cryptographie qu'Ethereum utilise déjà, et qui devrait rester sécurisé face aux ordinateurs quantiques lorsqu'il est utilisé avec des paramètres suffisamment grands. Le travail couvre trois domaines.
 
 ### Protéger les comptes {#protecting-accounts}
 
@@ -48,7 +48,7 @@ Les réseaux de [couche 2](/layer-2/) publient des données sur Ethereum afin qu
 
 Les changements arriveront étape par étape, à travers plusieurs mises à niveau du réseau. Les mises à niveau prévues peuvent encore changer avant leur mise en ligne.
 
-En décembre 2026, le [plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit les étapes suivantes :
+En date de décembre 2026, [le plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit ces étapes :
 
 - **Maintenant** : Les équipes de recherche et de clients testent les nouvelles méthodes sur des réseaux de test.
 - **Premier trimestre 2027 (privilégié)** : La [mise à niveau du réseau Hegotá](/roadmap/hegota/) devrait permettre aux comptes d'opter pour des signatures résistantes aux ordinateurs quantiques. La Fondation Ethereum privilégie un déploiement au cours de ce trimestre, mais les développeurs principaux n'ont pas fixé de date. Les portefeuilles devront prendre en charge les nouvelles méthodes avant que les utilisateurs ne puissent s'en servir.

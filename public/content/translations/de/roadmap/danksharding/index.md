@@ -74,7 +74,7 @@ Spezialisierte Builder können die Arbeit des Zusammenstellens und Verteilens vo
 
 </ExpandableCard>
 
-<ExpandableCard title="Warum erfordert Danksharding Datenverfügbarkeits-Sampling?" eventCategory="/roadmap/danksharding" eventName="clicked why does danksharding require data availability sampling?">
+<ExpandableCard title="Warum erfordert Danksharding Data-Availability-Sampling?" eventCategory="/roadmap/danksharding" eventName="clicked why does danksharding require data availability sampling?">
 
 Data Availability Sampling ist erforderlich, damit Validatoren Blob-Daten schnell und effizient verifizieren können. Mithilfe von Data Availability Sampling können sich die Validatoren sehr sicher sein, dass die Blob-Daten verfügbar waren und korrekt committet wurden. Jeder Validator kann zufällig nur wenige Datenpunkte abtasten und einen Beweis erstellen, was bedeutet, dass kein Validator den gesamten Blob überprüfen muss. Wenn Daten fehlen, wird dies schnell erkannt und der Blob abgelehnt.
 

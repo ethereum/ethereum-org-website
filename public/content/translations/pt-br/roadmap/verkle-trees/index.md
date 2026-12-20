@@ -71,10 +71,10 @@ Nenhuma atualização de rede foi agendada para essa mudança. A proposta da ár
 
 Verkle (histórico):
 
-- [Árvores Verkle para Ausência de Estado](https://verkle.info/)
+- [Árvores Verkle para ausência de estado](https://verkle.info/)
 - [Dankrad Feist explica as árvores Verkle no PEEPanEIP](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
-- [Árvores Verkle Para o Resto de Nós](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
-- [Anatomia de Uma Prova Verkle](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
+- [Árvores Verkle para o resto de nós](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
+- [Anatomia de uma prova Verkle](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [Guillaume Ballet explica as árvores Verkle na ETHGlobal](https://www.youtube.com/watch?v=f7bEtX3Z57o)
 - ["Como as árvores Verkle tornam o Ethereum enxuto e eficiente" por Guillaume Ballet na Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [Piper Merriam sobre clientes sem estado na ETHDenver 2020](https://www.youtube.com/watch?v=0yiZJNciIJ4)

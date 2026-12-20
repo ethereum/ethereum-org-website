@@ -11,7 +11,7 @@ A estrutura de dados do Ethereum é uma 'trie de Merkle Patricia modificada', no
 
 Uma trie de Merkle Patricia é determinística e verificável criptograficamente: a única maneira de gerar uma raiz de estado é calculando-a a partir de cada parte individual do estado, e dois estados que são idênticos podem ser facilmente provados como tal comparando o hash raiz e os hashes que levaram a ele (_uma prova de Merkle_). Por outro lado, não há como criar dois estados diferentes com o mesmo hash raiz, e qualquer tentativa de modificar o estado com valores diferentes resultará em um hash raiz de estado diferente. Teoricamente, essa estrutura fornece o 'santo graal' da eficiência `O(log(n))` para inserções, pesquisas e exclusões.
 
-O Ethereum planeja substituir esta trie por uma nova árvore de estado, atualmente proposta como uma árvore binária particionada na [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Uma proposta anterior de usar uma [árvore Verkle](/roadmap/verkle-trees/) foi deixada de lado.
+O Ethereum planeja substituir essa trie por uma nova árvore de estado, atualmente proposta como uma árvore binária particionada na [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Uma proposta anterior de usar uma [árvore de Verkle](/roadmap/verkle-trees/) foi deixada de lado.
 
 ## Pré-requisitos {#prerequisites}
 

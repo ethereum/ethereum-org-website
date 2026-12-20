@@ -173,9 +173,9 @@ Sejak peningkatan jaringan Shanghai/Capella, pelaku staking sekarang dapat menun
 </ExpandableCard>
 
 <ExpandableCard
-title="Kesalahpahaman: &quot;Sekarang setelah The Merge selesai, dan penarikan diaktifkan, semua pelaku staking dapat keluar sekaligus.&quot;"
-contentPreview="Salah. Keluarnya validator dibatasi kecepatannya untuk alasan keamanan.">
-Sejak peningkatan Shanghai/Capella mengaktifkan penarikan, validator dengan kredensial penarikan `0x01` diberi insentif untuk menarik saldo staking mereka di atas 32 ETH, karena dana ini tidak menambah imbal hasil dan sebaliknya akan terkunci. Sejak [peningkatan Pectra](/roadmap/pectra/maxeb/), validator dengan kredensial `0x02` dapat membiarkan saldo mereka terakumulasi secara majemuk hingga 2048 ETH. Bergantung pada APR (ditentukan oleh total ETH yang di-stake), mereka mungkin diberi insentif untuk keluar dari validator mereka untuk mengklaim kembali seluruh saldo mereka atau berpotensi men-stake lebih banyak lagi menggunakan imbalan mereka untuk mendapatkan lebih banyak imbal hasil.
+title="Kesalahpahaman: &quot;Sekarang setelah The Merge selesai, dan penarikan diaktifkan, pelaku staking dapat keluar secara bersamaan.&quot;"
+contentPreview="Salah. Keluar validator dibatasi lajunya demi alasan keamanan.">
+Sejak peningkatan Shanghai/Capella mengaktifkan penarikan, validator dengan kredensial penarikan `0x01` diberi insentif untuk menarik saldo staking mereka di atas 32 ETH, karena dana ini tidak menambah imbal hasil dan sebaliknya akan terkunci. Sejak [peningkatan Pectra](/roadmap/pectra/maxeb/), validator dengan kredensial `0x02` dapat membiarkan saldo mereka terakumulasi secara majemuk hingga 2048 ETH. Bergantung pada APR (ditentukan oleh total ETH yang di-stake), mereka mungkin diberi insentif untuk keluar dari validator mereka untuk mengklaim kembali seluruh saldo mereka atau berpotensi melakukan staking lebih banyak lagi menggunakan hadiah mereka untuk mendapatkan lebih banyak imbal hasil.
 
 Peringatan penting di sini, keluarnya validator penuh dibatasi kecepatannya oleh protokol. Sejak peningkatan Pectra, batas tersebut ("exit churn") ditetapkan dalam ETH yang di-stake per Epok (setiap 6,4 menit) alih-alih dalam jumlah validator, sehingga hanya sebagian kecil dari total stake yang dapat keluar di Epok mana pun. [Lebih lanjut tentang cara kerja exit churn](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
@@ -222,7 +222,7 @@ Bagi yang penasaran, pelajari lebih lanjut tentang [Apa yang Terjadi Setelah The
 
 Awalnya, rencananya adalah mengerjakan sharding sebelum The Merge untuk mengatasi skalabilitas. Namun, dengan ledakan [solusi penskalaan lapisan 2 (L2)](/layer-2/), prioritas bergeser ke menukar Bukti Kerja (PoW) ke Bukti Kepemilikan (PoS) terlebih dahulu.
 
-Mengingat kebangkitan dan keberhasilan teknologi lapisan 2 untuk menskalakan eksekusi transaksi, rencana sharding telah bergeser untuk menemukan cara paling optimal untuk mendistribusikan beban penyimpanan data rollup, pertama dengan blob ([Proto-Danksharding](/roadmap/danksharding/)) dan kemudian dengan pencuplikan ketersediaan data ([PeerDAS](/roadmap/fusaka/peerdas/)), yang memungkinkan pertumbuhan eksponensial dalam kapasitas jaringan. Hal ini tidak akan mungkin terjadi tanpa terlebih dahulu beralih ke Bukti Kepemilikan.
+Mengingat kebangkitan dan keberhasilan teknologi lapisan 2 untuk menskalakan eksekusi transaksi, rencana sharding telah bergeser untuk menemukan cara paling optimal untuk mendistribusikan beban penyimpanan data rollup, pertama dengan blob ([Proto-Danksharding](/roadmap/danksharding/)) dan kemudian dengan pencuplikan ketersediaan data ([PeerDAS](/roadmap/fusaka/peerdas/)), yang memungkinkan pertumbuhan eksponensial dalam kapasitas jaringan. Ini tidak akan mungkin terjadi tanpa terlebih dahulu bertransisi ke Bukti Kepemilikan (PoS).
 
 <ButtonLink href="/roadmap/danksharding/">
   Sharding

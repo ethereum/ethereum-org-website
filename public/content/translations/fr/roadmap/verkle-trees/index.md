@@ -71,12 +71,12 @@ Aucune mise à niveau du réseau n'a été programmée pour ce changement. La pr
 
 Verkle (historique) :
 
-- [Arbres Verkle pour l'absence d'état](https://verkle.info/)
+- [Les arbres Verkle pour l'absence d'état](https://verkle.info/)
 - [Dankrad Feist explique les arbres Verkle sur PEEPanEIP](https://www.youtube.com/watch?v=RGJOQHzg3UQ)
 - [Les arbres Verkle pour le reste d'entre nous](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
 - [Anatomie d'une preuve Verkle](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [Guillaume Ballet explique les arbres Verkle à l'ETHGlobal](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- [« How Verkle trees make Ethereum lean and mean » par Guillaume Ballet à la Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- [« Comment les arbres Verkle rendent Ethereum svelte et efficace » par Guillaume Ballet à la Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [Piper Merriam sur les clients sans état à l'ETHDenver 2020](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [Dankrad Feist explique les arbres Verkle et l'absence d'état sur le podcast Zero Knowledge](https://zeroknowledge.fm/podcast/202/)
 - [Vitalik Buterin sur les arbres Verkle](https://vitalik.eth.limo/general/2021/06/18/verkle.html)

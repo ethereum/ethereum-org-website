@@ -51,7 +51,7 @@ Hasta donde sabemos, ninguno de estos se considera listo para producción todav�
 
 También se está trabajando mucho para mejorar las formas en que los clientes ligeros pueden acceder a los datos de Ethereum. Actualmente, los clientes ligeros dependen de solicitudes RPC a nodos completos utilizando un modelo cliente/servidor. La [Portal Network](/developers/docs/networking-layer/portal-network/) se diseñó inicialmente para servir estos datos a los clientes ligeros a través de una red entre pares, pero su desarrollo ahora se centra en servir el historial de bloques pasados.
 
-Otros elementos de la [hoja de ruta](/roadmap/), como un nuevo árbol de estado (actualmente propuesto como un árbol binario particionado en el [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) y la [ausencia de estado](/roadmap/statelessness/), eventualmente igualarán las garantías de seguridad de los clientes ligeros con las de los clientes completos.
+Otros elementos de la [hoja de ruta](/roadmap/) como un nuevo árbol de estado (actualmente propuesto como un árbol binario particionado en la [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) y la [ausencia de estado](/roadmap/statelessness/) eventualmente igualarán las garantías de seguridad de los clientes ligeros a las de los clientes completos.
 
 ## Lecturas adicionales {#further-reading}
 

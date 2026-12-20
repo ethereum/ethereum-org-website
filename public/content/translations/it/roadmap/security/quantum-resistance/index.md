@@ -42,13 +42,13 @@ I validatori passeranno a firme resistenti ai quanti. Queste sono molto più gra
 
 ### Proteggere le reti di ridimensionamento {#protecting-scaling-networks}
 
-Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati, i [commitment KZG](/roadmap/danksharding/#what-is-kzg), potrebbe essere violato da un computer quantistico, quindi verrà sostituito. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i ponti e le chiavi di amministrazione.
+Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati, i [commitment KZG](/roadmap/danksharding/#what-is-kzg), potrebbe essere violato da un computer quantistico, quindi verrà sostituito. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i bridge e le chiavi di amministrazione.
 
 ## Quando avverranno i cambiamenti? {#timeline}
 
 I cambiamenti arriveranno passo dopo passo, attraverso diversi aggiornamenti della rete. Gli aggiornamenti pianificati possono ancora cambiare prima di essere attivati.
 
-A dicembre 2026, il [piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
+A partire da dicembre 2026, il [piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
 
 - **Ora**: I team di ricerca e dei client stanno testando i nuovi metodi sulle reti di test.
 - **Primo trimestre del 2027 (preferito)**: L'[aggiornamento di rete Hegotá](/roadmap/hegota/) è impostato per consentire agli account di optare per firme sicure contro i computer quantistici. La Fondazione Ethereum preferisce rilasciarlo in questo trimestre, ma gli sviluppatori principali non hanno fissato una data. I portafogli dovranno supportare i nuovi metodi prima che le persone possano usarli.

@@ -174,7 +174,7 @@ Seit dem Shanghai/Capella-Netzwerk-Upgrade können Staker nun eine <em>Abhebungs
 
 <ExpandableCard
 title="Missverständnis: &quot;Jetzt, da der Merge abgeschlossen ist und Abhebungen aktiviert sind, könnten alle Staker auf einmal austreten.&quot;"
-contentPreview="Falsch. Validator-Austritte sind aus Sicherheitsgründen ratenbegrenzt.">
+contentPreview="Falsch. Validator-Austritte sind aus Sicherheitsgründen ratenlimitiert.">
 Seit das Shanghai/Capella-Upgrade Abhebungen ermöglicht hat, haben Validatoren mit `0x01`-Auszahlungsberechtigungen einen Anreiz, ihr Staking-Guthaben über 32 ETH abzuheben, da diese Mittel nicht zur Rendite beitragen und ansonsten gesperrt sind. Seit dem [Pectra-Upgrade](/roadmap/pectra/maxeb/) können Validatoren mit `0x02`-Berechtigungen stattdessen ihr Guthaben auf bis zu 2048 ETH anwachsen lassen. Abhängig von der APR (bestimmt durch die gesamten gestakten ETH) könnten sie einen Anreiz haben, mit ihrem Validator (oder ihren Validatoren) auszutreten, um ihr gesamtes Guthaben zurückzufordern, oder möglicherweise noch mehr zu staken, indem sie ihre Belohnungen verwenden, um mehr Rendite zu erzielen.
 
 Ein wichtiger Vorbehalt hierbei ist, dass vollständige Validator-Austritte durch das Protokoll ratenbegrenzt sind. Seit dem Pectra-Upgrade wird das Limit (der „Exit-Churn“) in gestakten ETH pro Epoche (alle 6,4 Minuten) anstatt in der Anzahl der Validatoren festgelegt, sodass in jeder Epoche nur ein kleiner Bruchteil des gesamten Stakes das Netzwerk verlassen kann. [Mehr darüber, wie der Exit-Churn funktioniert](/roadmap/merge/issuance/#cl-issuance-post-merge).

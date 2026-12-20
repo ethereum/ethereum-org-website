@@ -30,7 +30,7 @@ Wczesna aktualizacja jest jak wymiana zamków, zanim ktokolwiek będzie miał pa
 
 ## Jak przygotowuje się Ethereum? {#the-plan}
 
-Ethereum planuje zastąpić zagrożone części metodami opartymi na funkcjach skrótu. Jest to rodzaj kryptografii, którego Ethereum już używa i oczekuje się, że pozostanie bezpieczny przed komputerami kwantowymi, jeśli zostanie użyty z wystarczająco dużymi parametrami. Prace obejmują trzy obszary.
+Ethereum planuje zastąpić zagrożone części metodami opartymi na funkcjach hash. Jest to rodzaj kryptografii, którego Ethereum już używa i oczekuje się, że pozostanie bezpieczny przed komputerami kwantowymi, jeśli zostanie użyty z wystarczająco dużymi parametrami. Prace obejmują trzy obszary.
 
 ### Ochrona kont {#protecting-accounts}
 

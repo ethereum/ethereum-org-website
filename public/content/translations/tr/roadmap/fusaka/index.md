@@ -27,7 +27,7 @@ Fusaka güncellemesi, Ethereum'un uzun vadeli geliştirme hedeflerinde yalnızca
 
 #### PeerDAS {#peerdas}
 
-Bu, Fusaka çatallanmasının _başrol oyuncusu_, bu güncellemede eklenen ana özelliktir. Katman 2'ler şu anda verilerini Ethereum'a, özellikle katman 2'ler için oluşturulmuş geçici veri türü olan blob'lar halinde gönderiyor. Fusaka'dan önce, verilerin var olduğundan emin olmak için her tam düğümün her blob'u depolaması gerekiyordu. Blob işlem kapasitesi arttıkça, tüm bu verileri indirmek zorunda kalmak savunulamaz derecede kaynak yoğun hale gelirdi.
+Bu, Fusaka çatallanmasının _başrol oyuncusu_, bu güncellemede eklenen ana özelliktir. Katman 2'ler (L2) şu anda verilerini Ethereum'a, katman 2'ler için özel olarak oluşturulmuş geçici veri türü olan blob'lar halinde gönderir. Fusaka'dan önce, verilerin var olduğundan emin olmak için her tam düğümün her blob'u depolaması gerekiyordu. Blob işlem kapasitesi arttıkça, tüm bu verileri indirmek zorunda kalmak savunulamaz derecede kaynak yoğun hale gelirdi.
 
 [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) ile genişletilmiş blob verileri sütunlara bölünür. Düğümler kendilerine atanan sütunları depolar ve kullanılabilirliği kontrol etmek için eşlerden ek sütunlar örnekler. Saklama gereksinimleri düğüme göre değişir ve sütunların herhangi bir yarısı tüm verileri yeniden oluşturmak için yeterlidir.
 
@@ -51,7 +51,7 @@ Bu koordineli güncellemeler genellikle birçok değişiklik içerir, çok fazla
 
 Yalnızca blob parametreli çatallanmalar, gaz limiti gibi diğer yapılandırmalara benzer şekilde istemciler tarafından ayarlanabilir. Büyük Ethereum güncellemeleri arasında, istemciler `target` ve `max` blob'larını örneğin 9 ve 12'ye çıkarmak için anlaşabilir ve ardından düğüm operatörleri bu küçük çatallanmada yer almak için güncelleme yapacaktır. Bu yalnızca blob parametreli çatallanmalar herhangi bir zamanda yapılandırılabilir.
 
-Blob'lar ağa ilk olarak Dencun güncellemesinde eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı. Fusaka'dan bu yana, bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir: 9 Aralık 2025'te BPO1 (hedef 10, maksimum 15) ve 7 Ocak 2026'da BPO2 (hedef 14, maksimum 21).
+Blob'lar Dencun güncellemesinde ağa ilk eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı. Fusaka'dan bu yana, bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir: 9 Aralık 2025'te BPO1 (hedef 10, maksimum 15) ve 7 Ocak 2026'da BPO2 (hedef 14, maksimum 21).
 
 ![Blok başına ortalama blob sayısını ve güncellemelerle artan hedefleri gösteren grafik](./average-blob-count-per-block.webp)
 

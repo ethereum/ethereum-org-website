@@ -34,13 +34,13 @@ Bằng chứng mở chỉ là một phần của bằng chứng dữ liệu. M�
 
 <ExpandableCard title="Chính xác thì cây Verkle có thể giảm kích thước bằng chứng dữ liệu bao nhiêu?" eventCategory="/roadmap/verkle-trees" eventName="clicked exactly how much can Verkle trees reduce witness size?">
 
-Kích thước bằng chứng dữ liệu thay đổi tùy thuộc vào số lượng lá mà nó bao gồm. Giả sử bằng chứng dữ liệu bao phủ 1000 lá, một bằng chứng dữ liệu cho cây tiền tố Merkle Patricia hệ cơ số 16 ngày nay sẽ vào khoảng 3,5MB (giả sử có 7 cấp độ cho trie). Một bằng chứng dữ liệu cho cùng một dữ liệu trong cây Verkle (giả sử có 4 cấp độ cho cây) sẽ vào khoảng 150 kB - **nhỏ hơn khoảng 23 lần**. Sự sụt giảm kích thước bằng chứng dữ liệu này sẽ làm cho các bằng chứng dữ liệu của máy khách phi trạng thái nhỏ ở mức có thể chấp nhận được.
+Kích thước bằng chứng dữ liệu thay đổi tùy thuộc vào số lượng lá mà nó bao gồm. Giả sử bằng chứng dữ liệu bao phủ 1000 lá, một bằng chứng dữ liệu cho cây tiền tố Merkle Patricia hệ cơ số 16 ngày nay sẽ vào khoảng 3,5MB (giả sử có 7 cấp độ cho trie). Một bằng chứng dữ liệu cho cùng một dữ liệu trong một cây Verkle (giả sử cây có 4 cấp độ) sẽ vào khoảng 150 kB - **nhỏ hơn khoảng 23 lần**. Sự sụt giảm kích thước bằng chứng dữ liệu này sẽ làm cho các bằng chứng dữ liệu của máy khách phi trạng thái nhỏ ở mức có thể chấp nhận được.
 
 </ExpandableCard>
 
 ## Cấu trúc của một cây Verkle là gì? {#what-is-the-structure-of-a-verkle-tree}
 
-Cây Verkle là các cặp `(key,value)` trong đó các khóa là các phần tử 32 byte bao gồm một _thân_ 31 byte và một _hậu tố_ một byte duy nhất. Các khóa này được tổ chức thành các nút _mở rộng_ và các nút _bên trong_. Các nút mở rộng đại diện cho một thân duy nhất cho 256 nút con với các hậu tố khác nhau. Các nút bên trong cũng có 256 nút con, nhưng chúng có thể là các nút mở rộng khác. Sự khác biệt chính giữa cây Verkle và cấu trúc cây tiền tố Merkle Patricia là cây Verkle phẳng hơn nhiều, nghĩa là có ít nút trung gian liên kết một lá với gốc hơn, và do đó cần ít dữ liệu hơn để tạo ra một bằng chứng.
+Cây Verkle là các cặp `(key,value)` trong đó các khóa là các phần tử 32 byte bao gồm một _thân_ 31 byte và một _hậu tố_ một byte. Các khóa này được tổ chức thành các nút _mở rộng_ và các nút _bên trong_. Các nút mở rộng đại diện cho một thân duy nhất cho 256 nút con với các hậu tố khác nhau. Các nút bên trong cũng có 256 nút con, nhưng chúng có thể là các nút mở rộng khác. Sự khác biệt chính giữa cây Verkle và cấu trúc cây tiền tố Merkle Patricia là cây Verkle phẳng hơn nhiều, nghĩa là có ít nút trung gian liên kết một lá với gốc hơn, và do đó cần ít dữ liệu hơn để tạo ra một bằng chứng.
 
 <VerkleTreeDiagram />
 
@@ -76,7 +76,7 @@ Verkle (lịch sử):
 - [Cây Verkle cho phần còn lại của chúng ta](https://web.archive.org/web/20250124132255/https://research.2077.xyz/verkle-trees)
 - [Giải phẫu một bằng chứng Verkle](https://ihagopian.com/posts/anatomy-of-a-verkle-proof)
 - [Guillaume Ballet giải thích về cây Verkle tại ETHGlobal](https://www.youtube.com/watch?v=f7bEtX3Z57o)
-- ["Cách cây Verkle làm cho Ethereum trở nên tinh gọn và mạnh mẽ" của Guillaume Ballet tại Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
+- ["Cách cây Verkle làm cho Ethereum trở nên tinh gọn và mạnh mẽ" bởi Guillaume Ballet tại Devcon 6](https://www.youtube.com/watch?v=Q7rStTKwuYs)
 - [Piper Merriam nói về các máy khách phi trạng thái từ ETHDenver 2020](https://www.youtube.com/watch?v=0yiZJNciIJ4)
 - [Dankrad Fiest giải thích về cây Verkle và tính phi trạng thái trên podcast Zero Knowledge](https://zeroknowledge.fm/podcast/202/)
 - [Vitalik Buterin nói về cây Verkle](https://vitalik.eth.limo/general/2021/06/18/verkle.html)

@@ -249,7 +249,7 @@ Consulta le [raccomandazioni hardware](https://eips.ethereum.org/EIPS/eip-7870) 
 
 Un nodo completo senza validatori custodisce 4 delle 128 colonne e può verificare la disponibilità dei blob senza scaricare ogni colonna. Può anche scegliere di archiviare più del minimo.
 
-#### Staker in solitaria {#solo-stakers}
+#### Solo staker {#solo-stakers}
 
 Un nodo che serve validatori custodisce almeno 8 colonne. Oltre i 256 ETH di saldo effettivo totale, custodisce una colonna in più per ogni 32 ETH aggiuntivi.
 
