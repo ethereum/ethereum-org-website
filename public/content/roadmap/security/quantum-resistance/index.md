@@ -30,11 +30,11 @@ Upgrading early is like changing the locks before anyone has a key that fits. It
 
 ## How is Ethereum preparing? {#the-plan}
 
-Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that quantum computers are not known to break. The work covers three areas.
+Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that is expected to stay secure against quantum computers when used with large enough parameters. The work covers three areas.
 
 ### Protecting accounts {#protecting-accounts}
 
-A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
+A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Adding a new signature type is not enough on its own: the account's original key also has to be retired so it cannot bypass the new one. Changes [scheduled for the Hegotá upgrade](/roadmap/hegota/#other-scheduled-changes) are designed to make that possible. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
 
 ### Protecting the network {#protecting-the-network}
 
@@ -42,7 +42,7 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
-[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
+[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data, [KZG commitments](/roadmap/danksharding/#what-is-kzg), could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
 
 ## When will the changes happen? {#timeline}
 
