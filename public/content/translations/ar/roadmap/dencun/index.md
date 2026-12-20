@@ -69,8 +69,8 @@ template: upgrade
 
 ## كيف تؤثر <span dir="ltr">Cancun-Deneb (Dencun)</span> على شبكات اختبار إيثيريوم؟ {#testnet-impact}
 
-- خضعت شبكات التطوير، وSepolia، وهوليسكي جميعها لترقية دينكون وشغّلت بروتو-دانكشاردينغ. ومنذ ذلك الحين تم [إيقاف تشغيل](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement) هوليسكي
-- يُوصى باستخدام Sepolia لاختبارات التطبيقات والأدوات، بما في ذلك <span dir="ltr">EIP-4844</span>. تدعم Hoodi أيضًا كتل البيانات وهي مخصصة لاختبار البروتوكول والبنية التحتية.
+- خضعت شبكات التطوير (<span dir="ltr">Devnets</span>) و <span dir="ltr">Sepolia</span> وهوليسكي جميعها لترقية دينكون وشغّلت بروتو-دانكشاردينغ. ومنذ ذلك الحين تم [إيقاف تشغيل](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement) هوليسكي
+- يُوصى باستخدام <span dir="ltr">Sepolia</span> لاختبارات التطبيقات والأدوات، بما في ذلك <span dir="ltr">EIP-4844</span>. تدعم <span dir="ltr">Hoodi</span> أيضًا كتل البيانات وهي مخصصة لاختبار البروتوكول والبنية التحتية.
 - لن يتأثر معظم المستخدمين تمامًا بهذا التغيير في كل شبكة اختبار
 
 ## هل ستستخدم جميع المعاملات على طبقة 2 (<span dir="ltr">L2</span>) الآن مساحة كتل البيانات المؤقتة، أم ستتمكن من الاختيار؟ {#calldata-vs-blobs}

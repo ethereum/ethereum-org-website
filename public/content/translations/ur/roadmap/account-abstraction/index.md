@@ -55,11 +55,11 @@ summaryPoints:
 
 ### <span dir="ltr">EIP-4337</span>: پروٹوکول کی تبدیلیوں کے بغیر اکاؤنٹ کی تجرید {#eip-4337-account-abstraction-without-protocol-changes}
 
-[<span dir="ltr">ERC-4337</span>](https://eips.ethereum.org/EIPS/eip-4337) ایتھیریم کے بنیادی پروٹوکول کو تبدیل کیے بغیر سمارٹ کنٹریکٹ والیٹس کو فعال بناتا ہے۔ صارفین `UserOperation` آبجیکٹس جمع کراتے ہیں، جنہیں بنڈلرز ایک بلاک میں شامل کرنے کے لیے ٹرانزیکشنز میں پیک کرتے ہیں۔ <span dir="ltr">ERC-4337 EntryPoint</span> کنٹریکٹ کو پہلی بار مارچ 2023 میں ایتھیریم مین نیٹ پر تعینات کیا گیا تھا۔
+[<span dir="ltr">ERC-4337</span>](https://eips.ethereum.org/EIPS/eip-4337) ایتھیریم کے بنیادی پروٹوکول کو تبدیل کیے بغیر سمارٹ کنٹریکٹ والیٹس کو فعال بناتا ہے۔ صارفین `UserOperation` آبجیکٹس جمع کراتے ہیں، جنہیں بنڈلرز ایک بلاک میں شامل کرنے کے لیے ٹرانزیکشنز میں پیک کرتے ہیں۔ <span dir="ltr">ERC-4337 EntryPoint</span> کنٹریکٹ کو پہلی بار مارچ ۲۰۲۳ میں ایتھیریم مین نیٹ پر تعینات کیا گیا تھا۔
 
 ## موجودہ پیشرفت {#current-progress}
 
-[<span dir="ltr">EIP-7702</span>](/roadmap/pectra/7702/) 7 مئی 2025 کو پیکٹرا اپ گریڈ کے ساتھ لائیو ہوا، جس سے موجودہ <span dir="ltr">EOAs</span> کو سمارٹ کنٹریکٹ کوڈ استعمال کرنے کی اجازت ملی۔ <span dir="ltr">EIP-4337</span> کو وسیع پیمانے پر اپنایا گیا ہے؛ [<span dir="ltr">ERC-4337</span> ایڈاپشن ڈیش بورڈ](https://www.bundlebear.com/erc4337-overview/all) موجودہ استعمال کو ٹریک کرتا ہے۔
+[<span dir="ltr">EIP-7702</span>](/roadmap/pectra/7702/) ۷ مئی ۲۰۲۵ کو پیکٹرا اپ گریڈ کے ساتھ لائیو ہوا، جس سے موجودہ <span dir="ltr">EOAs</span> کو سمارٹ کنٹریکٹ کوڈ استعمال کرنے کی اجازت ملی۔ <span dir="ltr">EIP-4337</span> کو وسیع پیمانے پر اپنایا گیا ہے؛ [<span dir="ltr">ERC-4337</span> ایڈاپشن ڈیش بورڈ](https://www.bundlebear.com/erc4337-overview/all) موجودہ استعمال کو ٹریک کرتا ہے۔
 
 اگلا قدم [فریم ٹرانزیکشنز](/roadmap/hegota/#frame-transactions) ([<span dir="ltr">EIP-8141</span>](https://eips.ethereum.org/EIPS/eip-8141)) ہے، جو ایک اکاؤنٹ کو خود فیصلہ کرنے دیتا ہے کہ ایک درست ٹرانزیکشن کیا شمار ہوتی ہے اور اس کی گیس کیسے ادا کی جاتی ہے۔ فریم ٹرانزیکشنز فی الحال <span dir="ltr">Hegotá</span> اپ گریڈ کے لیے شیڈول ہیں، جس کی ابھی تک کوئی فعال سازی کی تاریخ نہیں ہے۔
 
