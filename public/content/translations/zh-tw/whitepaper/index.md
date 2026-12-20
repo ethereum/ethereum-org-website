@@ -25,7 +25,7 @@ _雖然已經過去幾年，我們仍保留下方的原始論文，因為它繼�
 
 ### 作為狀態轉換系統的比特幣 {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![以太坊狀態轉換](./ethereum-state-transition.png)
 
 從技術角度來看，比特幣等加密貨幣的帳本可以被視為一個狀態轉換系統，其中有一個由所有現有比特幣所有權狀態組成的「狀態」，以及一個接收狀態和交易並輸出新狀態作為結果的「狀態轉換函數」。例如，在標準銀行系統中，狀態是資產負債表，交易是將 $X 從 A 轉移到 B 的請求，而狀態轉換函數會將 A 帳戶中的價值減少 $X，並將 B 帳戶中的價值增加 $X。如果 A 的帳戶一開始少於 $X，狀態轉換函數會回傳錯誤。因此，可以正式定義為：
 
@@ -73,7 +73,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 挖礦 {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![以太坊區塊](./ethereum-blocks.png)
 
 如果我們能使用值得信賴的中心化服務，這個系統的實作將微不足道；它可以完全按照描述進行編碼，使用中心化伺服器的硬碟來追蹤狀態。然而，對於比特幣，我們試圖建立一個去中心化的貨幣系統，因此我們需要將狀態轉換系統與共識系統結合，以確保每個人都對交易順序達成一致。比特幣的去中心化共識過程要求網路中的節點不斷嘗試產生稱為「區塊」的交易封包。網路旨在每十分鐘左右產生一個區塊，每個區塊包含一個時間戳記、一個隨機數、對前一個區塊的引用（即雜湊）以及自前一個區塊以來發生的所有交易的清單。隨著時間的推移，這創造了一個持久、不斷增長的「區塊鏈」，它不斷更新以代表比特幣帳本的最新狀態。
 
@@ -103,7 +103,7 @@ APPLY({ Alice: $50, Bob: $50 },"send $70 from Alice to Bob") = ERROR
 
 ### 默克爾樹 {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![比特幣中的 SPV](./spv-bitcoin.png)
 
 _左圖：只需呈現默克爾樹中的少數節點，即可提供分支有效性的證明。_
 
@@ -186,7 +186,7 @@ _右圖：任何試圖更改默克爾樹任何部分的行為，最終都會導�
 
 ### 以太坊狀態轉換函數 {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![以太幣狀態轉換](./ether-state-transition.png)
 
 以太坊狀態轉換函數 `APPLY(S,TX) -> S'` 可以定義如下：
 
@@ -231,7 +231,7 @@ EVM 程式碼的正式執行模型出奇地簡單。當以太坊虛擬機 (EVM) 
 
 ### 區塊鏈與挖礦 {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![以太坊套用區塊圖](./ethereum-apply-block-diagram.png)
 
 以太坊區塊鏈在許多方面與比特幣區塊鏈相似，儘管它確實有一些差異。關於區塊鏈架構，以太坊和比特幣之間的主要區別在於，與比特幣不同，以太坊區塊包含交易列表和最新狀態的副本。除此之外，區塊中還儲存了另外兩個值：區塊號和難度。以太坊中的基本區塊驗證演算法如下：
 
@@ -449,7 +449,7 @@ C50: (run one step of a program and record the change in storage)
 
 #### 長期供應成長率（百分比） {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![以太坊通貨膨脹](./ethereum-inflation.png)
 
 _儘管貨幣發行是線性的，但就像比特幣一樣，隨著時間的推移，供應成長率仍然趨近於零。_
 

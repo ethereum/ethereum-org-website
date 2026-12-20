@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/using-websockets/index.md",
   "generatedAt": "2026-10-22T21:29:10.027Z",
-  "rootHash": "f5b14801f6d1",
+  "rootHash": "3a67b2f4d6e6",
   "tree": {
-    "contentHash": "acbdd8112607",
-    "anchorHash": "77e9a7b01cfd",
+    "contentHash": "575615de7476",
+    "anchorHash": "cdd8669ea123",
     "children": {
       "frontmatter:title": {
         "contentHash": "67cc51a00913",
@@ -56,8 +56,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7cc572bfaa1c"
+        "contentHash": "7cc572bfaa1c",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:source": {
         "contentHash": "e3b0c44298fc",

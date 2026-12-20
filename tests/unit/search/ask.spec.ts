@@ -1,17 +1,26 @@
 import { expect, test } from "@playwright/test"
 
 import {
+  closeEmDashes,
   collapseRepeatedCitations,
+  headingsAsBold,
   isAllowedAnswerLink,
+  matchReferral,
+  referralLabel,
   scrubQuery,
+  siblingSite,
   withCitationLinks,
 } from "@/lib/utils/ask"
 
 import {
+  buildMessages,
   Citations,
   citedSources,
   groupExcerpts,
-  matchReferral,
+  isBareBuyName,
+  matchBuyQuery,
+  rankSections,
+  sectionsFromLlmsText,
   withLeads,
 } from "../../../app/api/ask/grounding"
 
@@ -84,6 +93,61 @@ test.describe("withLeads", () => {
   })
 })
 
+test.describe("matchBuyQuery", () => {
+  test("routes a payment app or exchange named anywhere in the query", () => {
+    // Real no-match asks from the issue: a local app, a bank, an exchange.
+    expect(matchBuyQuery("easypaisa")).toBe(true)
+    expect(matchBuyQuery("how to buy eth with JazzCash")).toBe(true)
+    expect(matchBuyQuery("islami bank plc")).toBe(true)
+    expect(matchBuyQuery("Toobit")).toBe(true)
+    expect(matchBuyQuery("can I use opay?")).toBe(true)
+  })
+
+  test("normalises punctuation, so m-pesa and M PESA both match", () => {
+    expect(matchBuyQuery("buy ETH with M-Pesa")).toBe(true)
+    expect(matchBuyQuery("mpesa")).toBe(true)
+    expect(matchBuyQuery("google pay")).toBe(true)
+  })
+
+  test("matches whole words only", () => {
+    expect(matchBuyQuery("opaque")).toBe(false)
+    expect(matchBuyQuery("upington")).toBe(false)
+  })
+
+  test("matches everyday words only as the whole query", () => {
+    expect(matchBuyQuery("wave")).toBe(true)
+    expect(matchBuyQuery("Dana")).toBe(true)
+    expect(matchBuyQuery("what is a wave of liquidations")).toBe(false)
+    expect(matchBuyQuery("rocket")).toBe(false)
+    expect(matchBuyQuery("dbbl rocket")).toBe(true)
+  })
+
+  test("leaves other queries and wallet names alone", () => {
+    expect(matchBuyQuery("")).toBe(false)
+    expect(matchBuyQuery("what is proof of stake")).toBe(false)
+    expect(matchBuyQuery("trust wallet")).toBe(false)
+  })
+})
+
+test.describe("isBareBuyName", () => {
+  test("routes a bare payment app or exchange name before search", () => {
+    expect(isBareBuyName("bkash")).toBe(true)
+    expect(isBareBuyName("Toobit")).toBe(true)
+    expect(isBareBuyName("dbbl rocket")).toBe(true)
+    expect(isBareBuyName("buy ETH with M-Pesa")).toBe(true)
+    expect(isBareBuyName("can I use opay?")).toBe(true)
+    expect(isBareBuyName("Dana")).toBe(true)
+  })
+
+  test("leaves a name inside a real question to search", () => {
+    expect(isBareBuyName("coinbase wallet")).toBe(false)
+    expect(isBareBuyName("bridge from binance")).toBe(false)
+    expect(isBareBuyName("what is a wave of liquidations")).toBe(false)
+    expect(isBareBuyName("rocket")).toBe(false)
+    expect(isBareBuyName("")).toBe(false)
+  })
+})
+
 test.describe("matchReferral", () => {
   test("routes a question the site does not own", () => {
     // The failure this exists for: answered from the contributor-rewards page, with
@@ -112,6 +176,123 @@ test.describe("matchReferral", () => {
     expect(matchReferral("Apply for a GRANT?")?.name).toBe(
       "Ecosystem Support Program"
     )
+  })
+
+  test("points quantum questions to pq.ethereum.org", () => {
+    const pq = "https://pq.ethereum.org/"
+    expect(
+      matchReferral("Should I migrate my ETH to a quantum-safe wallet?")?.url
+    ).toBe(pq)
+    // Typed on a Turkish keyboard, as seen in the search logs.
+    expect(matchReferral("PQAI27")?.url).toBe(pq)
+    expect(matchReferral("pqaı27")?.url).toBe(pq)
+    // Portuguese and Spanish shorthand for "why", not post-quantum.
+    expect(matchReferral("pq o gas é tão caro")).toBeUndefined()
+  })
+
+  test("returns the trigger that matched", () => {
+    expect(matchReferral("What is bunker mode?")?.trigger).toBe("bunker mode")
+  })
+
+  test("a see-also topic beats a broad handoff", () => {
+    // A handoff would refuse to answer a question about the plan itself.
+    expect(
+      matchReferral("what is the ethereum foundation's quantum plan")?.mode
+    ).toBe("see-also")
+  })
+
+  test("a specific handoff still beats a see-also topic", () => {
+    expect(
+      matchReferral(
+        "How do I apply for an ESP grant for post-quantum research?"
+      )?.name
+    ).toBe("Ecosystem Support Program")
+    expect(matchReferral("devcon talks on quantum")?.name).toBe("Devcon")
+  })
+
+  test("tolerates a one-letter typo in a see-also topic", () => {
+    const pq = "https://pq.ethereum.org/"
+    for (const typo of [
+      "quatum",
+      "quantom",
+      "qauntum",
+      "quanttum",
+      "postquantom",
+    ])
+      expect(
+        matchReferral(`steps for validators against ${typo} threat`)?.url
+      ).toBe(pq)
+    expect(matchReferral("quatum")?.trigger).toBe("quantum")
+  })
+
+  test("needs the exact word for short triggers and handoffs", () => {
+    // "shor" and "pqai" are too short to guess at; a handoff refuses to answer.
+    expect(matchReferral("short answer please")).toBeUndefined()
+    expect(matchReferral("pqa")).toBeUndefined()
+    expect(matchReferral("finding a wallet")).toBeUndefined()
+    expect(matchReferral("devcom")).toBeUndefined()
+  })
+
+  test("labels a referral with its short name", () => {
+    expect(referralLabel(matchReferral("pqai27")!)).toBe(
+      "Ethereum Post-Quantum and AI (PQAI27)"
+    )
+    expect(referralLabel(matchReferral("devcon tickets")!)).toBe("Devcon")
+  })
+
+  test("names the sibling site an answer reads", () => {
+    expect(siblingSite("bunker mode")).toBe("pq.ethereum.org")
+    // Handed off, not read.
+    expect(siblingSite("devcon talks on quantum")).toBeUndefined()
+    expect(siblingSite("what is staking")).toBeUndefined()
+  })
+})
+
+test.describe("headingsAsBold", () => {
+  test("turns # headings into a bold line of their own", () => {
+    expect(headingsAsBold("## Steps for validators ##\nAs of now...")).toBe(
+      "**Steps for validators**\n\nAs of now..."
+    )
+  })
+
+  test("leaves underlined text, hashtags and mid-line # alone", () => {
+    const text = "A paragraph\n---\n#hashtag and issue #5"
+    expect(headingsAsBold(text)).toBe(text)
+  })
+})
+
+test.describe("closeEmDashes", () => {
+  test("closes up spaced em dashes only", () => {
+    expect(closeEmDashes("upgrade it — that is a scam")).toBe(
+      "upgrade it—that is a scam"
+    )
+    expect(closeEmDashes("2026 – 2027 and a—b")).toBe("2026 – 2027 and a—b")
+  })
+})
+
+test.describe("buildMessages", () => {
+  const excerpts = [{ url: "/security/", headings: ["Security"], text: "x" }]
+
+  test("a see-also referral keeps the answer grounded in the excerpts", () => {
+    const [system] = buildMessages(
+      "when will ethereum be quantum resistant",
+      excerpts,
+      matchReferral("quantum")
+    )
+    expect(system.content).toContain(
+      "LATEST: Ethereum Post-Quantum and AI (PQAI27), the Ethereum Foundation's site at pq.ethereum.org"
+    )
+    expect(system.content).toContain("Excerpts whose URL is on pq.ethereum.org")
+    expect(system.content).not.toContain("AUTHORITY:")
+  })
+
+  test("a handoff referral tells the model not to answer", () => {
+    const [system] = buildMessages(
+      "devcon tickets",
+      excerpts,
+      matchReferral("devcon tickets")
+    )
+    expect(system.content).toContain("AUTHORITY: Devcon")
   })
 })
 
@@ -163,6 +344,15 @@ test.describe("isAllowedAnswerLink", () => {
     expect(isAllowedAnswerLink("/staking/")).toBe(true)
     expect(isAllowedAnswerLink("/get-eth/#country-picker")).toBe(true)
     expect(isAllowedAnswerLink("https://ethereum.org/dao/")).toBe(true)
+  })
+
+  test("keeps pages on the referral's site, which it may cite", () => {
+    expect(isAllowedAnswerLink("https://devcon.org/tickets/", devcon)).toBe(
+      true
+    )
+    expect(
+      isAllowedAnswerLink("https://devcon.org.evil.example/", devcon)
+    ).toBe(false)
   })
 
   test("keeps the referral this answer was actually given", () => {
@@ -374,5 +564,93 @@ test.describe("scrubQuery", () => {
 
   test("drops nothing but an empty query", () => {
     expect(scrubQuery("   ")).toBeNull()
+  })
+})
+
+test.describe("sibling site sections", () => {
+  const llms = [
+    "# Site, full content",
+    "",
+    "## Questions",
+    "",
+    "> Answers to common questions.",
+    "",
+    "- Page: https://pq.example/faq/",
+    "",
+    "### Your ETH",
+    "",
+    "#### Do I need to move my ETH?",
+    "",
+    "Not today. Treat any migration message as a [scam](/faq/#scams).",
+    "",
+    "- Link: https://pq.example/faq/#move",
+    "",
+    "### Timeline",
+    "",
+    "The target is a target.",
+    "",
+    "---",
+    "",
+    "## The plan",
+    "",
+    "- Page: https://pq.example/plan/",
+    "",
+    "#### Today",
+    "",
+    "Bunker mode is opt-in and not recommended for most users.",
+    "",
+    "#### Later",
+    "",
+    "A mode for quantum wallets, wallet upgrades for quantum wallets.",
+  ].join("\n")
+  const sections = sectionsFromLlmsText(llms, "pq.example")
+
+  test("one excerpt per page lead and section, titled by section", () => {
+    expect(sections.map(({ url, headings }) => [url, headings[0]])).toEqual([
+      ["https://pq.example/faq/", "pq.example: Questions"],
+      ["https://pq.example/faq/#move", "pq.example: Do I need to move my ETH?"],
+      ["https://pq.example/faq/", "pq.example: Timeline"],
+      ["https://pq.example/plan/", "pq.example: Today"],
+      ["https://pq.example/plan/", "pq.example: Later"],
+    ])
+    expect(sections[1].text).not.toContain("- Link:")
+  })
+
+  test("makes root-relative links absolute on the sibling's origin", () => {
+    // Left relative, the answer would link them to ethereum.org.
+    expect(sections[1].text).toContain("[scam](https://pq.example/faq/#scams)")
+  })
+
+  test("ranks by the question's words, stems included", () => {
+    // "migrate" finds "migration".
+    expect(
+      rankSections(sections, "someone says I must migrate my eth")[0].url
+    ).toBe("https://pq.example/faq/#move")
+    expect(rankSections(sections, "staking rewards")).toEqual([])
+  })
+
+  test("the referral's trigger outweighs common words repeated", () => {
+    const question = "should I use bunker mode for my quantum wallet"
+    expect(
+      rankSections(sections, question, 1, "bunker mode")[0].headings[0]
+    ).toBe("pq.example: Today")
+  })
+
+  test("a typo the trigger corrected still ranks", () => {
+    const sections = [
+      {
+        url: "https://pq.example/a",
+        headings: ["pq.example: Gas"],
+        text: "Gas fees are paid in ETH.",
+      },
+      {
+        url: "https://pq.example/b",
+        headings: ["pq.example: Validators"],
+        text: "Validators register quantum keys.",
+      },
+    ]
+    expect(
+      rankSections(sections, "validators quatum keys", 1, "quantum")[0].url
+    ).toBe("https://pq.example/b")
   })
 })

@@ -46,7 +46,9 @@ sidebarDepth: 3
 
 ### <span dir="ltr">OpenAI</span> {#openai}
 
-ایک بڑے لینگویج ماڈل کے لیے، میں نے [<span dir="ltr">OpenAI</span>](https://openai.com/) کے ساتھ شروعات کرنے کا انتخاب کیا۔ اس ٹیوٹوریل میں ایپلیکیشن چلانے کے لیے آپ کو <span dir="ltr">API</span> تک رسائی کے لیے ادائیگی کرنی ہوگی۔ <span dir="ltr">$5</span> کی کم از کم ادائیگی کافی سے زیادہ ہے۔
+ایک بڑے لینگویج ماڈل کے لیے، میں نے [<span dir="ltr">OpenAI</span>](https://openai.com/) کے ساتھ شروعات کرنے کا انتخاب کیا۔ اس ٹیوٹوریل میں ایپلی کیشن کو چلانے کے لیے آپ کو <span dir="ltr">API</span> تک رسائی کے لیے ادائیگی کرنی ہوگی۔ <span dir="ltr">$5</span> کی کم از کم ادائیگی کافی سے زیادہ ہے۔
+
+<span dir="ltr">OpenAI Python</span> لائبریری کسی بھی دوسرے <span dir="ltr">OpenAI</span> سے مطابقت رکھنے والے اینڈ پوائنٹ سے بھی بات کر سکتی ہے، بشمول وہ ماڈل جو آپ اپنے کمپیوٹر پر چلاتے ہیں۔ اسے کسی اور جگہ پوائنٹ کرنے کے طریقے کے لیے [<span dir="ltr">LLM</span> کے ساتھ انٹرفیسنگ](#interface-llm) دیکھیں۔
 
 ## ڈیولپمنٹ، قدم بہ قدم {#step-by-step}
 
@@ -358,15 +360,15 @@ uv run agent.py
 آؤٹ پٹ اب <span dir="ltr">LLM</span> کے لیے ایک پرامپٹ ہونے جا رہا ہے، جو کچھ اس طرح ہوگا:
 
 ```
-ان کوٹس کو دیکھتے ہوئے:
-اثاثہ: WETH/USDC
+Given these quotes:
+Asset: WETH/USDC
         2026-01-20T16:34 3016.21
         .
         .
         .
         2026-02-01T17:49 2299.10
 
-اثاثہ: WBTC/WETH
+Asset: WBTC/WETH
         2026-01-20T16:34 29.84
         .
         .
@@ -374,10 +376,10 @@ uv run agent.py
         2026-02-01T17:50 33.46
 
 
-آپ کے خیال میں 2026-02-02T17:56 کے وقت WETH/USDC کی قدر کیا ہوگی؟
+What would you expect the value for WETH/USDC to be at time 2026-02-02T17:56?
 
-اپنا جواب دو اعشاریہ مقامات تک راؤنڈ کیے گئے ایک واحد نمبر کے طور پر فراہم کریں،
-بغیر کسی اور متن کے۔
+Provide your answer as a single number rounded to two decimal places,
+without any other text.
 ```
 
 نوٹ کریں کہ یہاں دو اثاثوں، `WETH/USDC` اور `WBTC/WETH` کے لیے کوٹس موجود ہیں۔ کسی دوسرے اثاثے سے کوٹس شامل کرنے سے پیش گوئی کی درستگی بہتر ہو سکتی ہے۔
@@ -515,48 +517,65 @@ print(make_prompt(wethusdc_quotes + wethwbtc_quotes, future_time, wethusdc_pool.
 
 مستقبل کے اس وقت کا تعین کریں جس کے لیے ہم تخمینہ چاہتے ہیں، اور پرامپٹ بنائیں۔
 
-### ایک <span dir="ltr">LLM</span> کے ساتھ انٹرفیسنگ {#interface-llm}
+### <span dir="ltr">LLM</span> کے ساتھ انٹرفیسنگ {#interface-llm}
 
-اس کے بعد، ہم ایک حقیقی <span dir="ltr">LLM</span> کو پرامپٹ کرتے ہیں اور مستقبل کی متوقع قدر حاصل کرتے ہیں۔ میں نے یہ پروگرام <span dir="ltr">OpenAI</span> کا استعمال کرتے ہوئے لکھا ہے، لہذا اگر آپ کوئی مختلف پرووائیڈر استعمال کرنا چاہتے ہیں، تو آپ کو اسے ایڈجسٹ کرنا ہوگا۔
+اس کے بعد، ہم ایک حقیقی <span dir="ltr">LLM</span> کو پرامپٹ کرتے ہیں اور ایک متوقع مستقبل کی قدر حاصل کرتے ہیں۔ میں نے یہ پروگرام <span dir="ltr">OpenAI</span> کا استعمال کرتے ہوئے لکھا ہے، لہذا اگر آپ کوئی مختلف پرووائیڈر استعمال کرنا چاہتے ہیں، تو آپ کو اسے ایڈجسٹ کرنے کی ضرورت ہوگی۔
 
 1. ایک [<span dir="ltr">OpenAI</span> اکاؤنٹ](https://auth.openai.com/create-account) حاصل کریں
-2. [اکاؤنٹ میں فنڈز ڈالیں](https://platform.openai.com/settings/organization/billing/overview)—لکھتے وقت کم از کم رقم <span dir="ltr">$5</span> ہے
-3. ایک [<span dir="ltr">API</span> کلید بنائیں](https://platform.openai.com/settings/organization/api-keys)
+2. [اکاؤنٹ میں فنڈز شامل کریں](https://platform.openai.com/settings/organization/billing/overview)—لکھتے وقت کم از کم رقم <span dir="ltr">$5</span> ہے
+3. [ایک <span dir="ltr">API</span> کلید بنائیں](https://platform.openai.com/settings/organization/api-keys)
 4. کمانڈ لائن میں، <span dir="ltr">API</span> کلید کو ایکسپورٹ کریں تاکہ آپ کا پروگرام اسے استعمال کر سکے
 
    ```sh
    export OPENAI_API_KEY=sk-<the rest of the key goes here>
    ```
 
-5. ایجنٹ کو چیک آؤٹ کریں اور چلائیں
+5. ایجنٹ کو چیک آؤٹ کریں
 
    ```sh
    git checkout 04-interface-llm
+   ```
+
+6. ریپوزٹری میں موجود کوڈ `gpt-4-turbo` ماڈل استعمال کرتا ہے، جسے [<span dir="ltr">OpenAI</span> 23 اکتوبر 2026 کو بند کر رہا ہے](https://developers.openai.com/api/docs/deprecations)۔ اسے `gpt-6-luna` پر سوئچ کریں، جو کہ ایک موجودہ کم لاگت والا ماڈل ہے۔ چونکہ `gpt-6-luna` ایک ریزننگ ماڈل ہے، اس لیے کمانڈ ریزننگ کو بھی بند کر دیتی ہے (`reasoning_effort="none"`، جو `temperature` کو قابل استعمال رکھتا ہے) اور متروک `max_tokens` پیرامیٹر کو `max_completion_tokens` سے بدل دیتی ہے۔
+
+   ```sh
+   sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
+   ```
+
+7. ایجنٹ کو چلائیں
+
+   ```sh
    uv run agent.py
    ```
+
+اگر آپ اس کے بجائے کوئی مختلف <span dir="ltr">OpenAI</span> سے مطابقت رکھنے والا اینڈ پوائنٹ استعمال کرنا چاہتے ہیں، جیسے کہ وہ ماڈل جسے آپ مقامی طور پر ہوسٹ کرتے ہیں، تو <span dir="ltr">OpenAI</span> لائبریری `OPENAI_BASE_URL` انوائرنمنٹ ویری ایبل سے اینڈ پوائنٹ پڑھتی ہے۔ اسے سیٹ کریں، اگر سرور کلیدیں چیک نہیں کرتا ہے تو `OPENAI_API_KEY` میں کوئی بھی غیر خالی قدر ڈالیں، اور `agent.py` اور `test-predictor.py` میں `gpt-6-luna` کو اس ماڈل کے نام سے تبدیل کریں جو سرور فراہم کرتا ہے۔ اگر سرور `reasoning_effort` کو مسترد کرتا ہے، تو اس پیرامیٹر کو ہٹا دیں۔
+
+```sh
+export OPENAI_BASE_URL=http://localhost:<port>/v1
+```
 
 یہاں نیا کوڈ ہے۔
 
 ```python
 from openai import OpenAI
 
-open_ai = OpenAI()  # کلائنٹ OPENAI_API_KEY ماحولیاتی متغیر کو پڑھتا ہے
+open_ai = OpenAI()  # کلائنٹ OPENAI_API_KEY ماحولیاتی متغیر کو پڑھتا ہے۔
 ```
 
-<span dir="ltr">OpenAI API</span> کو امپورٹ کریں اور انسٹینشی ایٹ (instantiate) کریں۔
+<span dir="ltr">OpenAI API</span> کو امپورٹ کریں اور انسٹینشی ایٹ (instantiate) کریں۔ کلائنٹ `OPENAI_BASE_URL` کو بھی پڑھتا ہے اگر یہ سیٹ ہو، لہذا یہی کوڈ دیگر <span dir="ltr">OpenAI</span> سے مطابقت رکھنے والے اینڈ پوائنٹس کے ساتھ کام کرتا ہے۔
 
 ```python
 response = open_ai.chat.completions.create(
-    model="gpt-4-turbo",
+    model="gpt-6-luna", reasoning_effort="none",
     messages=[
         {"role": "user", "content": prompt}
     ],
     temperature=0.0,
-    max_tokens=16,
+    max_completion_tokens=16,
 )
 ```
 
-جواب بنانے کے لیے <span dir="ltr">OpenAI API</span> (`open_ai.chat.completions.create`) کو کال کریں۔
+جواب بنانے کے لیے <span dir="ltr">OpenAI API</span> (`open_ai.chat.completions.create`) کو کال کریں۔ صفر کا `temperature` سب سے زیادہ متوقع جواب طلب کرتا ہے، اور `max_completion_tokens` جواب کی لمبائی کو محدود کرتا ہے، جس میں صرف ایک نمبر رکھنے کی ضرورت ہوتی ہے۔ ریزننگ ماڈل کے ساتھ، `max_completion_tokens` ان ٹوکنز کو بھی گنتا ہے جنہیں ماڈل سوچنے کے لیے استعمال کرتا ہے، جو کہ `reasoning_effort` کو `none` پر سیٹ کرنے کی ایک اور وجہ ہے۔
 
 ```python
 expected_price = Decimal(response.choices[0].message.content.strip())
@@ -693,9 +712,9 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
 
 منافع بخش دنوں کی تعداد اور نقصان والے دنوں کی تعداد گننے کے لیے [`filter`](https://www.w3schools.com/python/ref_func_filter.asp) کا استعمال کریں۔ نتیجہ ایک فلٹر آبجیکٹ ہے، جسے لمبائی حاصل کرنے کے لیے ہمیں ایک فہرست میں تبدیل کرنے کی ضرورت ہے۔
 
-### ٹرانزیکشنز جمع کرانا {#submit-txn}
+### ٹرانزیکشنز جمع کروانا {#submit-txn}
 
-اب ہمیں درحقیقت ٹرانزیکشنز جمع کرانے کی ضرورت ہے۔ تاہم، میں اس مقام پر، سسٹم کے ثابت ہونے سے پہلے، حقیقی رقم خرچ نہیں کرنا چاہتا۔ اس کے بجائے، ہم مین نیٹ کا ایک مقامی فورک بنائیں گے، اور اس نیٹ ورک پر "ٹریڈ" کریں گے۔
+اب ہمیں درحقیقت ٹرانزیکشنز جمع کروانے کی ضرورت ہے۔ تاہم، میں اس وقت حقیقی رقم خرچ نہیں کرنا چاہتا، اس سے پہلے کہ سسٹم ثابت ہو جائے۔ اس کے بجائے، ہم مین نیٹ کا ایک مقامی فورک بنائیں گے، اور اس نیٹ ورک پر "ٹریڈ" کریں گے۔
 
 مقامی فورک بنانے اور ٹریڈنگ کو فعال کرنے کے اقدامات یہ ہیں۔
 
@@ -707,18 +726,18 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    anvil --fork-url https://eth.drpc.org --block-time 12
    ```
 
-   `anvil` <span dir="ltr">Foundry</span> کے ڈیفالٹ <span dir="ltr">URL</span>، <span dir="ltr">http://localhost:8545</span> پر سن رہا ہے، اس لیے ہمیں [`cast` کمانڈ](https://getfoundry.sh/cast/overview) کے لیے <span dir="ltr">URL</span> کی وضاحت کرنے کی ضرورت نہیں ہے جسے ہم بلاک چین میں ہیرا پھیری کرنے کے لیے استعمال کرتے ہیں۔
+   `anvil` Foundry کے ڈیفالٹ <span dir="ltr">URL</span>، <span dir="ltr">http://localhost:8545</span> پر سن رہا ہے، لہذا ہمیں [اس `cast` کمانڈ](https://getfoundry.sh/cast/overview) کے لیے <span dir="ltr">URL</span> بتانے کی ضرورت نہیں ہے جسے ہم بلاک چین میں ہیرا پھیری کے لیے استعمال کرتے ہیں۔
 
-3. `anvil` میں چلاتے وقت، دس ٹیسٹ اکاؤنٹس ہوتے ہیں جن میں <span dir="ltr">ETH</span> ہوتا ہے—پہلے والے کے لیے انوائرنمنٹ ویری ایبلز سیٹ کریں
+3. جب `anvil` میں چلایا جاتا ہے، تو دس ٹیسٹ اکاؤنٹس ہوتے ہیں جن میں <span dir="ltr">ETH</span> ہوتا ہے—پہلے والے کے لیے انوائرنمنٹ ویری ایبلز سیٹ کریں
 
    ```sh
    PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
    ADDRESS=`cast wallet address $PRIVATE_KEY`
    ```
 
-4. یہ وہ کنٹریکٹس ہیں جنہیں ہمیں استعمال کرنے کی ضرورت ہے۔ [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) یونی سویپ <span dir="ltr">v3</span> کنٹریکٹ ہے جسے ہم درحقیقت ٹریڈ کرنے کے لیے استعمال کرتے ہیں۔ ہم براہ راست پول کے ذریعے ٹریڈ کر سکتے تھے، لیکن یہ بہت آسان ہے۔
+4. یہ وہ کنٹریکٹس ہیں جنہیں ہمیں استعمال کرنے کی ضرورت ہے۔ [`SwapRouter`](https://github.com/Uniswap/v3-periphery/blob/main/contracts/SwapRouter.sol) وہ Uniswap <span dir="ltr">v3</span> کنٹریکٹ ہے جسے ہم درحقیقت ٹریڈ کرنے کے لیے استعمال کرتے ہیں۔ ہم براہ راست پول کے ذریعے ٹریڈ کر سکتے ہیں، لیکن یہ بہت آسان ہے۔
 
-   نیچے والے دو ویری ایبلز یونی سویپ <span dir="ltr">v3</span> پاتھس ہیں جو <span dir="ltr">WETH</span> اور <span dir="ltr">USDC</span> کے درمیان تبادلہ کرنے کے لیے درکار ہیں۔
+   نیچے والے دو ویری ایبلز Uniswap <span dir="ltr">v3</span> پاتھس ہیں جو WETH اور USDC کے درمیان تبادلہ کرنے کے لیے درکار ہیں۔
 
    ```sh
    WETH_ADDRESS=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
@@ -729,13 +748,13 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    USDC_TO_WETH=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB480001F4C02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
    ```
 
-5. ہر ٹیسٹ اکاؤنٹ میں <span dir="ltr">10,000 ETH</span> ہیں۔ ٹریڈنگ کے لیے <span dir="ltr">1000 WETH</span> حاصل کرنے کے لیے <span dir="ltr">1000 ETH</span> کو ریپ کرنے کے لیے <span dir="ltr">WETH</span> کنٹریکٹ کا استعمال کریں۔
+5. ہر ٹیسٹ اکاؤنٹ میں <span dir="ltr">10,000 ETH</span> ہیں۔ ٹریڈنگ کے لیے <span dir="ltr">1000 WETH</span> حاصل کرنے کے لیے <span dir="ltr">1000 ETH</span> کو ریپ (wrap) کرنے کے لیے WETH کنٹریکٹ کا استعمال کریں۔
 
    ```sh
    cast send $WETH_ADDRESS "deposit()" --value 1000ether --private-key $PRIVATE_KEY
    ```
 
-6. <span dir="ltr">USDC</span> کے بدلے <span dir="ltr">500 WETH</span> کی ٹریڈ کرنے کے لیے `SwapRouter` کا استعمال کریں۔
+6. <span dir="ltr">500 WETH</span> کو <span dir="ltr">USDC</span> کے بدلے ٹریڈ کرنے کے لیے `SwapRouter` کا استعمال کریں۔
 
    ```sh
    cast send $WETH_ADDRESS "approve(address,uint256)" $SWAP_ROUTER 500ether --private-key $PRIVATE_KEY
@@ -746,7 +765,7 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
        --private-key $PRIVATE_KEY
    ```
 
-   `approve` کال ایک الاؤنس بناتی ہے جو `SwapRouter` کو ہمارے کچھ ٹوکنز خرچ کرنے کی اجازت دیتی ہے۔ کنٹریکٹس ایونٹس کی نگرانی نہیں کر سکتے، اس لیے اگر ہم ٹوکنز براہ راست `SwapRouter` کنٹریکٹ میں منتقل کرتے ہیں، تو اسے معلوم نہیں ہوگا کہ اسے ادائیگی کی گئی تھی۔ اس کے بجائے، ہم `SwapRouter` کنٹریکٹ کو ایک مخصوص رقم خرچ کرنے کی اجازت دیتے ہیں، اور پھر `SwapRouter` ایسا کرتا ہے۔ یہ `SwapRouter` کے ذریعے کال کیے گئے ایک فنکشن کے ذریعے کیا جاتا ہے، تاکہ اسے معلوم ہو سکے کہ آیا یہ کامیاب رہا۔
+   `approve` کال ایک الاؤنس بناتی ہے جو `SwapRouter` کو ہمارے کچھ ٹوکنز خرچ کرنے کی اجازت دیتی ہے۔ کنٹریکٹس ایونٹس کی نگرانی نہیں کر سکتے، لہذا اگر ہم ٹوکنز براہ راست `SwapRouter` کنٹریکٹ میں منتقل کرتے ہیں، تو اسے معلوم نہیں ہوگا کہ اسے ادائیگی کی گئی تھی۔ اس کے بجائے، ہم `SwapRouter` کنٹریکٹ کو ایک مخصوص رقم خرچ کرنے کی اجازت دیتے ہیں، اور پھر `SwapRouter` ایسا کرتا ہے۔ یہ `SwapRouter` کے ذریعے کال کیے گئے فنکشن کے ذریعے کیا جاتا ہے، لہذا اسے معلوم ہوتا ہے کہ آیا یہ کامیاب رہا۔
 
 7. تصدیق کریں کہ آپ کے پاس دونوں ٹوکنز کافی مقدار میں ہیں۔
 
@@ -755,12 +774,15 @@ print (f"Losing days: {len(list(filter(lambda x: x < 0, changes)))/length_change
    echo `cast call $USDC_ADDRESS "balanceOf(address)" $ADDRESS | cast to-dec`/10^6 | bc
    ```
 
-اب جب کہ ہمارے پاس <span dir="ltr">WETH</span> اور <span dir="ltr">USDC</span> ہیں، ہم درحقیقت ایجنٹ کو چلا سکتے ہیں۔
+اب جب کہ ہمارے پاس WETH اور USDC ہیں، ہم درحقیقت ایجنٹ کو چلا سکتے ہیں۔
 
 ```sh
-git checkout 05-trade
+git checkout -f 05-trade
+sed -i.bak -e 's/"gpt-4-turbo"/"gpt-6-luna", reasoning_effort="none"/' -e 's/max_tokens=/max_completion_tokens=/' agent.py test-predictor.py
 uv run agent.py
 ```
+
+`-f` اس ماڈل کی تبدیلی کو ضائع کر دیتا ہے جو آپ نے پچھلی برانچ پر کی تھی، لہذا `sed` کمانڈ اسے دوبارہ `agent.py` کے نئے ورژن پر لاگو کرتی ہے۔
 
 آؤٹ پٹ کچھ اس طرح نظر آئے گا:
 
@@ -783,9 +805,9 @@ WETH Balance: 499
 
 اسے درحقیقت استعمال کرنے کے لیے، آپ کو چند معمولی تبدیلیوں کی ضرورت ہے۔
 
-- لائن <span dir="ltr">14</span> میں، `MAINNET_URL` کو ایک حقیقی ایکسیس پوائنٹ میں تبدیل کریں، جیسے کہ `https://eth.drpc.org`
-- لائن <span dir="ltr">28</span> میں، `PRIVATE_KEY` کو اپنی نجی کلید میں تبدیل کریں
-- جب تک کہ آپ بہت امیر نہ ہوں اور ایک غیر ثابت شدہ ایجنٹ کے لیے ہر روز <span dir="ltr">1 ETH</span> خرید یا بیچ نہ سکیں، آپ `WETH_TRADE_AMOUNT` کو کم کرنے کے لیے <span dir="ltr">29</span> کو تبدیل کرنا چاہیں گے
+- لائن 14 میں، `MAINNET_URL` کو ایک حقیقی ایکسیس پوائنٹ میں تبدیل کریں، جیسے کہ `https://eth.drpc.org`
+- لائن 28 میں، `PRIVATE_KEY` کو اپنی نجی کلید میں تبدیل کریں
+- جب تک کہ آپ بہت امیر نہ ہوں اور کسی غیر ثابت شدہ ایجنٹ کے لیے ہر روز <span dir="ltr">1 ETH</span> خرید یا بیچ نہ سکیں، آپ `WETH_TRADE_AMOUNT` کو کم کرنے کے لیے 29 کو تبدیل کرنا چاہیں گے
 
 #### کوڈ کی وضاحت {#trading-code}
 
@@ -798,7 +820,7 @@ USDC_TO_WETH=bytes.fromhex("A0b86991c6218b36c1d19D4a2e9Eb0cE3606eB480001F4C02aaA
 PRIVATE_KEY="0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 ```
 
-وہی ویری ایبلز جو ہم نے قدم <span dir="ltr">4</span> میں استعمال کیے تھے۔
+وہی ویری ایبلز جو ہم نے مرحلہ 4 میں استعمال کیے تھے۔
 
 ```python
 WETH_TRADE_AMOUNT=1
@@ -815,7 +837,7 @@ ERC20_ABI = [
 ]
 ```
 
-درحقیقت ٹریڈ کرنے کے لیے، ہمیں `approve` فنکشن کی ضرورت ہے۔ ہم پہلے اور بعد کے بیلنس بھی دکھانا چاہتے ہیں، اس لیے ہمیں `balanceOf` کی بھی ضرورت ہے۔
+درحقیقت ٹریڈ کرنے کے لیے، ہمیں `approve` فنکشن کی ضرورت ہے۔ ہم پہلے اور بعد کے بیلنس بھی دکھانا چاہتے ہیں، لہذا ہمیں `balanceOf` کی بھی ضرورت ہے۔
 
 ```python
 SWAP_ROUTER_ABI = [
@@ -823,7 +845,7 @@ SWAP_ROUTER_ABI = [
 ]
 ```
 
-`SwapRouter` <span dir="ltr">ABI</span> میں ہمیں صرف `exactInput` کی ضرورت ہے۔ ایک متعلقہ فنکشن، `exactOutput` ہے، جسے ہم بالکل ایک <span dir="ltr">WETH</span> خریدنے کے لیے استعمال کر سکتے ہیں، لیکن سادگی کے لیے ہم دونوں صورتوں میں صرف `exactInput` استعمال کرتے ہیں۔
+`SwapRouter` <span dir="ltr">ABI</span> میں ہمیں صرف `exactInput` کی ضرورت ہے۔ ایک متعلقہ فنکشن، `exactOutput` ہے، جسے ہم بالکل ایک WETH خریدنے کے لیے استعمال کر سکتے ہیں، لیکن سادگی کے لیے ہم دونوں صورتوں میں صرف `exactInput` استعمال کرتے ہیں۔
 
 ```python
 account = w3.eth.account.from_key(PRIVATE_KEY)
@@ -859,7 +881,7 @@ def approve_token(contract: Contract, amount: int):
     tx_hash = w3.eth.send_raw_transaction(signed_txn.raw_transaction)
 ```
 
-اس طرح ہم <span dir="ltr">Web3</span> میں ٹرانزیکشن بھیجتے ہیں۔ پہلے ہم ٹرانزیکشن بنانے کے لیے [`Contract` آبجیکٹ](https://web3py.readthedocs.io/en/stable/web3.contract.html) کا استعمال کرتے ہیں۔ پھر ہم `PRIVATE_KEY` کا استعمال کرتے ہوئے، ٹرانزیکشن پر دستخط کرنے کے لیے [`web3.eth.account.sign_transaction`](https://web3py.readthedocs.io/en/stable/web3.eth.account.html#sign-a-contract-transaction) کا استعمال کرتے ہیں۔ آخر میں، ہم ٹرانزیکشن بھیجنے کے لیے [`w3.eth.send_raw_transaction`](https://web3py.readthedocs.io/en/stable/transactions.html#chapter-2-w3-eth-send-raw-transaction) کا استعمال کرتے ہیں۔
+اس طرح ہم <span dir="ltr">Web3</span> میں ٹرانزیکشن بھیجتے ہیں۔ پہلے ہم ٹرانزیکشن بنانے کے لیے [`Contract` آبجیکٹ](https://web3py.readthedocs.io/en/stable/web3.contract.html) استعمال کرتے ہیں۔ پھر ہم `PRIVATE_KEY` کا استعمال کرتے ہوئے، ٹرانزیکشن پر دستخط کرنے کے لیے [`web3.eth.account.sign_transaction`](https://web3py.readthedocs.io/en/stable/web3.eth.account.html#sign-a-contract-transaction) استعمال کرتے ہیں۔ آخر میں، ہم ٹرانزیکشن بھیجنے کے لیے [`w3.eth.send_raw_transaction`](https://web3py.readthedocs.io/en/stable/transactions.html#chapter-2-w3-eth-send-raw-transaction) استعمال کرتے ہیں۔
 
 ```python
     print(f"Approve transaction sent: {tx_hash.hex()}")
@@ -879,7 +901,7 @@ SELL_PARAMS = {
 }
 ```
 
-<span dir="ltr">WETH</span> بیچتے وقت یہ پیرامیٹرز ہوتے ہیں۔
+WETH بیچتے وقت یہ پیرامیٹرز ہوتے ہیں۔
 
 ```python
 def make_buy_params(quote: Quote) -> dict:
@@ -928,7 +950,7 @@ def balances():
     print(f"{wethusdc_pool.token1.symbol} Balance: {Decimal(token1_balance) / Decimal(10 ** wethusdc_pool.token1.decimals)}")
 ```
 
-دونوں کرنسیوں میں صارف کے بیلنس کی رپورٹ دیں۔
+دونوں کرنسیوں میں صارف کے بیلنس کی رپورٹ کریں۔
 
 ```python
 print("Account balances before trade:")
@@ -945,7 +967,7 @@ print("Account balances after trade:")
 balances()
 ```
 
-یہ ایجنٹ فی الحال صرف ایک بار کام کرتا ہے۔ تاہم، آپ اسے مسلسل کام کرنے کے لیے تبدیل کر سکتے ہیں یا تو اسے [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) سے چلا کر یا لائنز <span dir="ltr">368-400</span> کو ایک لوپ میں لپیٹ کر اور [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) کا استعمال کر کے اس وقت تک انتظار کر کے جب تک کہ اگلے سائیکل کا وقت نہ ہو جائے۔
+یہ ایجنٹ فی الحال صرف ایک بار کام کرتا ہے۔ تاہم، آپ اسے [`crontab`](https://man7.org/linux/man-pages/man1/crontab.1.html) سے چلا کر یا لائنز 368-397 کو ایک لوپ میں لپیٹ کر اور اگلے سائیکل کا وقت آنے تک انتظار کرنے کے لیے [`time.sleep`](https://docs.python.org/3/library/time.html#time.sleep) کا استعمال کر کے اسے مسلسل کام کرنے کے لیے تبدیل کر سکتے ہیں۔
 
 ## ممکنہ بہتری {#improvements}
 
@@ -961,9 +983,9 @@ balances()
 
 ### کیا ہوگا اگر آپ اپنی ٹریڈنگ کی حکمت عملی کو خفیہ رکھنا چاہتے ہیں؟ {#secret}
 
-<span dir="ltr">AI</span> وینڈرز وہ استفسارات دیکھ سکتے ہیں جو آپ ان کے <span dir="ltr">LLMs</span> کو بھیجتے ہیں، جو آپ کے ایجنٹ کے ساتھ تیار کردہ شاندار ٹریڈنگ سسٹم کو بے نقاب کر سکتا ہے۔ ایک ٹریڈنگ سسٹم جسے بہت زیادہ لوگ استعمال کرتے ہیں وہ بے کار ہے کیونکہ جب آپ خریدنا چاہتے ہیں تو بہت سے لوگ خریدنے کی کوشش کرتے ہیں (اور قیمت اوپر جاتی ہے) اور جب آپ بیچنا چاہتے ہیں تو بیچنے کی کوشش کرتے ہیں (اور قیمت نیچے جاتی ہے)۔
+<span dir="ltr">AI</span> وینڈرز وہ سوالات دیکھ سکتے ہیں جو آپ ان کے <span dir="ltr">LLMs</span> کو بھیجتے ہیں، جو آپ کے ایجنٹ کے ساتھ تیار کردہ شاندار ٹریڈنگ سسٹم کو بے نقاب کر سکتا ہے۔ ایک ٹریڈنگ سسٹم جسے بہت زیادہ لوگ استعمال کرتے ہیں وہ بے کار ہے کیونکہ جب آپ خریدنا چاہتے ہیں تو بہت سے لوگ خریدنے کی کوشش کرتے ہیں (اور قیمت بڑھ جاتی ہے) اور جب آپ بیچنا چاہتے ہیں تو بیچنے کی کوشش کرتے ہیں (اور قیمت گر جاتی ہے)۔
 
-اس مسئلے سے بچنے کے لیے آپ مقامی طور پر ایک <span dir="ltr">LLM</span> چلا سکتے ہیں، مثال کے طور پر، [<span dir="ltr">LM-Studio</span>](https://lmstudio.ai/) کا استعمال کرتے ہوئے۔
+آپ اس مسئلے سے بچنے کے لیے مقامی طور پر ایک <span dir="ltr">LLM</span> چلا سکتے ہیں، مثال کے طور پر، [<span dir="ltr">llama.cpp</span>](https://github.com/ggml-org/llama.cpp) کا `llama-server` استعمال کر کے۔ یہ ایک <span dir="ltr">OpenAI</span> سے مطابقت رکھنے والا اینڈ پوائنٹ فراہم کرتا ہے، لہذا آپ کو صرف `OPENAI_BASE_URL` اور ماڈل کا نام سیٹ کرنے کی ضرورت ہے جیسا کہ [<span dir="ltr">LLM</span> کے ساتھ انٹرفیسنگ](#interface-llm) میں بیان کیا گیا ہے۔
 
 ### <span dir="ltr">AI</span> بوٹ سے <span dir="ltr">AI</span> ایجنٹ تک {#bot-to-agent}
 

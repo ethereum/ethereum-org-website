@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/real-world-assets/index.md",
-  "generatedAt": "2026-06-30T00:51:26.589Z",
-  "rootHash": "63a8cc9cf957",
+  "generatedAt": "2026-11-27T09:59:22.719Z",
+  "rootHash": "359ec73ea055",
   "tree": {
-    "contentHash": "825f4f2cb5fb",
-    "anchorHash": "50d9a269008e",
+    "contentHash": "9389b539785e",
+    "anchorHash": "64fb6d997cb8",
     "children": {
       "frontmatter:title": {
         "contentHash": "5951c737e488",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a3c17856bca7"
+        "contentHash": "a3c17856bca7",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "36288fac90eb",
+        "contentHash": "6a1844b63e56",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -598,5 +598,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

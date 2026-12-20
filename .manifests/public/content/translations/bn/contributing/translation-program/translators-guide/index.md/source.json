@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/contributing/translation-program/translators-guide/index.md",
   "generatedAt": "2026-09-30T18:19:28.129Z",
-  "rootHash": "2e0b45785635",
+  "rootHash": "2c75b6f4643e",
   "tree": {
-    "contentHash": "e506e2fab39d",
-    "anchorHash": "a7307eb0ffb8",
+    "contentHash": "91341a7042c5",
+    "anchorHash": "52a52f22c870",
     "children": {
       "frontmatter:title": {
         "contentHash": "8fdf18774d20",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e50ceaf1b837"
+        "contentHash": "e50ceaf1b837",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

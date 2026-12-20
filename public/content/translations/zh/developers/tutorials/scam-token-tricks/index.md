@@ -88,7 +88,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### 伪造的 `_transfer` 函数 {#the-fake-transfer-function}
 
-使用[内部 `_transfer` 函数](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer)进行实际转账是标准做法。
+使用[内部 `_transfer` 函数](/developers/tutorials/erc20-annotated-code/#transfer)进行实际转账是标准做法。
 
 在 `wARB` 中，这个函数看起来几乎是合法的：
 
@@ -240,7 +240,7 @@ ERC-20 合约应该有一个用于授权额度的 [`approve` 函数](/developers
 
 #### `mount` 函数 {#the-mount-function}
 
-虽然[标准](https://eips.ethereum.org/EIPS/eip-20)中没有规定，但一般来说，创建新代币的函数被称为 [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn)。
+虽然[标准](https://eips.ethereum.org/EIPS/eip-20)中没有规定，但一般来说，创建新代币的函数被称为 [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn)。
 
 如果我们查看 `wARB` 构造函数，我们会发现由于某种原因，铸造函数被重命名为 `mount`，并且被调用了五次，每次铸造初始供应量的五分之一，而不是为了效率一次性铸造全部数量。
 

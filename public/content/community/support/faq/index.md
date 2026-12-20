@@ -63,7 +63,7 @@ Transactions on Ethereum can get stuck when the gas fee you set was lower than w
 
 Ethereum giveaways are scams designed to steal your ETH. Do not be tempted by offers that seem too good to be true. If you send ETH to a giveaway address, you will not receive a giveaway, and you will not be able to recover your funds.
 
-[More on scam prevention](/security/#common-scams)
+[More on scam prevention](/security/scams/)
 
 ## How do I stake ETH? {#how-to-stake}
 

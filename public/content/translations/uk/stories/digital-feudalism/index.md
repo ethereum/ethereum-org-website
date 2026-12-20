@@ -29,7 +29,7 @@ lang: uk
 
 Їхні умови змінюються. Ваша праця зникає. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Персонаж-дослідник з відеогри стоїть перед заблокованими дверима](./tarrance-image-1.png)
 
 Ніде цифровий феодалізм не є настільки очевидним, як в іграх.
 
@@ -37,13 +37,13 @@ lang: uk
 
 Рух [«Stop Killing Games»](https://en.wikipedia.org/wiki/Stop_Killing_Games) існує, тому що гравцям це набридло. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Скриншот відеогри з анульованим доступом користувача](./tarrance-2.png)
 
 Це частина легендарної історії створення Етеріуму.
 
 Коли Blizzard погіршили характеристики персонажа Віталіка Бутеріна (співзасновника Етеріуму) у World of Warcraft, він усвідомив небезпеку: централізований контроль означає, що все, що ви створюєте, може бути знищено за чиєюсь забаганкою. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Персонаж-дослідник з відеогри дивиться на руни](./tarrance-3.png) 
 
 Навіть коли ігри виживають, усе, що ви створюєте, перебуває під загрозою.
 
@@ -59,7 +59,7 @@ Valve змінила правила обміну за одну ніч. Поло�
 
 Вони запускали феєрверки та прощалися. Це був похорон світу, який вони побудували та любили, але яким ніколи не володіли. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Скриншот ігрового ландшафту та спільноти під час внутрішньоігрової події закриття гри Star Wars Galaxies](./tarrance-4.png) 
 
 ## Що відбувається, коли гравці контролюють свої світи {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Valve змінила правила обміну за одну ніч. Поло�
 
 Цифрова Декларація прав.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Ілюстрація цифрової декларації прав](./tarrance-5.png) 
 
 Дух [ончейн-ігор](/gaming/) — це дух відкритого коду.
 
@@ -77,13 +77,13 @@ Valve змінила правила обміну за одну ніч. Поло�
 
 Тепер ончейн-рушії, такі як [Dojo](https://dojoengine.org/), пропонують ігровим студіям альтернативу запуску ігор на централізованих серверах.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Скриншот зображення кампанії з текстом «The unity runtime fee is dead»](./tarrance-6.png) 
 
 Річард Гарфілд створив перший бренд Hasbro вартістю в мільярд доларів — *Magic: The Gathering*. 
 
 Тепер він створює ончейн-ігри, щоб гравці могли «продовжувати грати в ці ігри навіть після того, як ми припинимо їх офіційну підтримку».
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Зображення колоди карт Magic: The Gathering](./tarrance-7.png) 
 
 Усе почалося з [Дома Гофмана](https://domhofmann.com/) та його [проєкту Loot](https://www.lootproject.com/).
 
@@ -93,7 +93,7 @@ Valve змінила правила обміну за одну ніч. Поло�
 - Розробники, такі як [Cartridge](https://cartridge.gg/), втілили це в реальність.
 - Рушії, такі як [Dojo](https://dojoengine.org/), роблять світи відкритими за замовчуванням.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Сумка Loot NFT зі списком із восьми предметів: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Якщо ви хочете дізнатися, як це — вирватися з цифрового феодалізму, не вірте мені на слово.
 
@@ -101,7 +101,7 @@ Valve змінила правила обміну за одну ніч. Поло�
 
 Майбутнє, про яке я говорю? Воно вже працює.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Скриншот відеогри Loot Survivor, на якому зображено лицаря, що б'ється з монстром](./tarrance-9.png) 
 
 ## Як зробити крипто непомітним {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA була створеним спільнотою модом для Warcraft
 
 Пожежа була неминучою. Централізація була вибором. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Ілюстрація спалювання книг](./tarrance-10.png) 
 
 Створення ончейн-ігор — це не побудова безпечнішого сховища для ваших світів.
 
@@ -157,7 +157,7 @@ DOTA була створеним спільнотою модом для Warcraft
 
 Скопійовані, розширені, відбудовані, збережені, а не замкнені за одними дверима. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Ілюстрація карти світу з вузлами, що світяться та з'єднують країни](./tarrance-11.png) 
 
 Коли код ончейн:
 
@@ -179,7 +179,7 @@ DOTA була створеним спільнотою модом для Warcraft
 
 Це не просто кращі ігри. Це свобода. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Персонаж-дослідник з відеогри дивиться на Землю, що світиться, у нічному небі, повному планет, схожих на Землю](./tarrance-12.png) 
 
 <Divider />
 

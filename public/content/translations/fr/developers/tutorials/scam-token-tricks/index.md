@@ -83,7 +83,7 @@ Et en effet, si nous regardons dans Etherscan, nous voyons que l'escroc n'a util
 
 ### La fausse fonction `_transfer` {#the-fake-transfer-function}
 
-Il est courant que les transferts réels se produisent en utilisant [une fonction interne `_transfer`](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Il est courant que les transferts réels se produisent en utilisant [une fonction interne `_transfer`](/developers/tutorials/erc20-annotated-code/#transfer).
 
 Dans `wARB`, cette fonction semble presque légitime :
 
@@ -235,7 +235,7 @@ Ces problèmes de qualité du code ne _prouvent_ pas que ce code est une escroqu
 
 #### La fonction `mount` {#the-mount-function}
 
-Bien que cela ne soit pas spécifié dans [la norme](https://eips.ethereum.org/EIPS/eip-20), en règle générale, la fonction qui crée de nouveaux jetons est appelée [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Bien que cela ne soit pas spécifié dans [la norme](https://eips.ethereum.org/EIPS/eip-20), en règle générale, la fonction qui crée de nouveaux jetons est appelée [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Si nous regardons dans le constructeur `wARB`, nous voyons que la fonction de frappe a été renommée en `mount` pour une raison quelconque, et est appelée cinq fois avec un cinquième de l'offre initiale, au lieu d'une seule fois pour la totalité du montant par souci d'efficacité.
 

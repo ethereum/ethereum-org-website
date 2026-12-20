@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-basics-intro/index.md",
   "generatedAt": "2026-09-30T18:37:56.853Z",
-  "rootHash": "25fe97a1d6c3",
+  "rootHash": "a2d92e8d720f",
   "tree": {
-    "contentHash": "440a47148b6f",
-    "anchorHash": "aa6da8ca0fd5",
+    "contentHash": "7ae7fbe3f482",
+    "anchorHash": "383e2fec8b27",
     "children": {
       "frontmatter:title": {
         "contentHash": "37af31f0222f",
@@ -54,8 +54,8 @@
         "anchorHash": "8f6f74eb2c71"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a5f291a7514b"
+        "contentHash": "a5f291a7514b",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "8267e94b8f6e",

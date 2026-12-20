@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react"
 import { Link as NavigationMenuLink } from "@radix-ui/react-navigation-menu"
 
 import type { MatomoEventOptions } from "@/lib/types"
@@ -64,7 +65,9 @@ export const HubCard = ({
             <ChevronNext className="size-4 shrink-0 text-primary transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none rtl:group-hover/link:-translate-x-0.5" />
           </span>
         </CardTitle>
-        <CardParagraph size="sm">{hub.description}</CardParagraph>
+        <CardParagraph size="sm" textColor="body">
+          {hub.description}
+        </CardParagraph>
       </CardContent>
     </Card>
   )
@@ -141,6 +144,112 @@ export const GroupHeading = ({
     </p>
   )
 
+// Tighter than the panel's own radius so the cards nest inside its corners
+const nestedCardClasses = "rounded-lg [--card-pad:--spacing(3)]"
+
+const COLUMN_SELECTOR = "[data-nav-column]"
+
+const overlapsVertically = (a: DOMRect, b: DOMRect) =>
+  a.top < b.bottom && a.bottom > b.top
+
+/**
+ * Left/Right hop to the neighbouring column in the same row, landing on the link nearest
+ * the current one. Works from on-screen positions, so it follows RTL and the stacked layout.
+ */
+const hopColumn = (
+  panel: HTMLElement,
+  current: Element,
+  column: Element,
+  toRight: boolean
+) => {
+  const from = column.getBoundingClientRect()
+  const row = current.getBoundingClientRect()
+  const beside = [...panel.querySelectorAll(COLUMN_SELECTOR)]
+    .map((el) => {
+      const box = el.getBoundingClientRect()
+      return {
+        el,
+        box,
+        gap: toRight ? box.left - from.right : from.left - box.right,
+      }
+    })
+    .filter(({ gap, box }) => gap >= -1 && overlapsVertically(box, from))
+  const level = beside.filter(({ box }) => overlapsVertically(box, row))
+  const pool = level.length ? level : beside
+  const nearest = Math.min(...pool.map(({ gap }) => gap))
+  const links = pool
+    .filter(({ gap }) => gap <= nearest + 1)
+    .flatMap(({ el }) =>
+      el.matches("a") ? [el] : [...el.querySelectorAll("a")]
+    )
+  const distance = (link: Element) =>
+    Math.abs(link.getBoundingClientRect().top - row.top)
+  return links.sort((a, b) => distance(a) - distance(b))[0]
+}
+
+/** With the cards side by side above the columns, Down skips from the hub card to the first column */
+const stepPastCards = (panel: HTMLElement, current: Element) => {
+  const [hub, featured] = panel.querySelectorAll(`a${COLUMN_SELECTOR}`)
+  if (
+    current !== hub ||
+    !featured ||
+    !overlapsVertically(
+      hub.getBoundingClientRect(),
+      featured.getBoundingClientRect()
+    )
+  )
+    return null
+  return panel.querySelector(`${COLUMN_SELECTOR} a`)
+}
+
+const overlapX = (a: DOMRect, b: DOMRect) =>
+  Math.min(a.right, b.right) - Math.max(a.left, b.left)
+
+/**
+ * Up from the top link of a column: the link straight above it, or the open section's
+ * trigger from the top row. Radix keeps the panel open while focus stays in the menu.
+ */
+const stepUp = (panel: HTMLElement, current: Element, column: Element) => {
+  if (column !== current && column.querySelector("a") !== current) return null
+  const box = current.getBoundingClientRect()
+  const [above] = [...panel.querySelectorAll("a")]
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(({ rect }) => rect.bottom <= box.top + 1 && overlapX(rect, box) > 0)
+    .sort(
+      (a, b) =>
+        b.rect.bottom - a.rect.bottom ||
+        overlapX(b.rect, box) - overlapX(a.rect, box)
+    )
+  if (above) return above.el
+  const triggerId = panel
+    .closest("[aria-labelledby]")
+    ?.getAttribute("aria-labelledby")
+  return triggerId ? document.getElementById(triggerId) : null
+}
+
+const handleArrowKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  const panel = event.currentTarget
+  const current = document.activeElement
+  const column = current?.closest(COLUMN_SELECTOR)
+  if (!current || !column) return
+
+  let target: Element | null | undefined
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    target = hopColumn(panel, current, column, event.key === "ArrowRight")
+  } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    target =
+      event.key === "ArrowUp"
+        ? stepUp(panel, current, column)
+        : stepPastCards(panel, current)
+    if (!target) return
+  } else return
+
+  // Radix treats arrow keys as previous/next link; it skips a prevented event
+  event.preventDefault()
+  if (target instanceof HTMLElement) target.focus()
+}
+
 type MenuPanelProps = {
   sectionKey: NavSectionKey
   section: NavSectionDetail
@@ -178,14 +287,34 @@ const MenuPanel = ({
   )
 
   return (
-    <div className="flex gap-6 p-6 max-xl:flex-col xl:gap-8">
+    <div
+      onKeyDownCapture={handleArrowKeys}
+      className="flex gap-6 p-4 max-xl:flex-col xl:gap-8"
+    >
       <div className="grid shrink-0 auto-rows-min gap-3 max-xl:grid-cols-2 xl:w-64">
-        <NavigationMenuLink asChild active={isActive(section.hub.href)}>
-          <HubCard sectionKey={sectionKey} hub={section.hub} track={track} />
+        <NavigationMenuLink
+          asChild
+          data-nav-column
+          active={isActive(section.hub.href)}
+        >
+          <HubCard
+            sectionKey={sectionKey}
+            hub={section.hub}
+            track={track}
+            className={nestedCardClasses}
+          />
         </NavigationMenuLink>
         {section.featured && (
-          <NavigationMenuLink asChild active={isActive(section.featured.href)}>
-            <FeaturedCard featured={section.featured} track={track} />
+          <NavigationMenuLink
+            asChild
+            data-nav-column
+            active={isActive(section.featured.href)}
+          >
+            <FeaturedCard
+              featured={section.featured}
+              track={track}
+              className={nestedCardClasses}
+            />
           </NavigationMenuLink>
         )}
       </div>
@@ -197,6 +326,7 @@ const MenuPanel = ({
           return (
             <div
               key={group.id}
+              data-nav-column
               className="min-w-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:items-start"
             >
               {group.href ? (

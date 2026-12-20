@@ -360,18 +360,6 @@ const chains = [
     shortName: "Swan",
   },
   {
-    name: "Kroma",
-    infoURL: "https://kroma.network",
-    chainId: 255,
-    nativeCurrency: {
-      name: "Ether",
-      symbol: "ETH",
-      decimals: 18,
-    },
-    chain: "ETH",
-    shortName: "kroma",
-  },
-  {
     name: "High Performance Blockchain",
     infoURL: "https://hpb.io",
     chainId: 269,
@@ -1728,18 +1716,6 @@ const chains = [
     shortName: "reddio",
   },
   {
-    name: "Memento Mainnet",
-    infoURL: "",
-    chainId: 51888,
-    nativeCurrency: {
-      name: "Ether",
-      symbol: "ETH",
-      decimals: 18,
-    },
-    chain: "Memento",
-    shortName: "memento-mainnet",
-  },
-  {
     name: "Regulated Layer One",
     infoURL: "https://rl1.network",
     chainId: 53147,
@@ -2689,6 +2665,30 @@ const chains = [
     },
     chain: "ETH",
     shortName: "opcelestia-raspberry",
+  },
+  {
+    name: "Umbra Mainnet Stealth",
+    infoURL: "",
+    chainId: 201400007,
+    nativeCurrency: {
+      name: "Ether",
+      symbol: "ETH",
+      decimals: 18,
+    },
+    chain: "USM",
+    shortName: "umbra-mainnet",
+  },
+  {
+    name: "Memento Mainnet",
+    infoURL: "https://mementoblockchain.com",
+    chainId: 886229927,
+    nativeCurrency: {
+      name: "Ether",
+      symbol: "ETH",
+      decimals: 18,
+    },
+    chain: "Memento",
+    shortName: "memento",
   },
   {
     name: "Ancient8",

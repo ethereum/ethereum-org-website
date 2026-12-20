@@ -25,7 +25,7 @@ Utaratibu ulio nyuma ya Uthibitisho wa Kazi (PoW) ulikuwa mafanikio makubwa kati
 
 ### Bitcoin Kama Mfumo wa Mpito wa Hali {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Mpito wa hali ya Ethereum](./ethereum-state-transition.png)
 
 Kutoka kwa mtazamo wa kiufundi, leja ya sarafu-fiche kama vile Bitcoin inaweza kufikiriwa kama mfumo wa mpito wa hali, ambapo kuna "hali" inayojumuisha hali ya umiliki wa bitcoins zote zilizopo na "kazi ya mpito wa hali" ambayo inachukua hali na muamala na kutoa hali mpya ambayo ni matokeo. Katika mfumo wa kawaida wa kibenki, kwa mfano, hali ni mizania, muamala ni ombi la kuhamisha $X kutoka A hadi B, na kazi ya mpito wa hali inapunguza thamani katika akaunti ya A kwa $X na kuongeza thamani katika akaunti ya B kwa $X. Ikiwa akaunti ya A ina chini ya $X hapo awali, kazi ya mpito wa hali inarudisha hitilafu. Kwa hivyo, mtu anaweza kufafanua rasmi:
 
@@ -73,7 +73,7 @@ Nusu ya kwanza ya hatua ya kwanza inazuia watumaji wa muamala kutumia sarafu amb
 
 ### Uchimbaji {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Vitalu vya Ethereum](./ethereum-blocks.png)
 
 Ikiwa tungekuwa na ufikiaji wa huduma inayoaminika iliyowekwa kati, mfumo huu ungekuwa rahisi sana kutekeleza; ungeweza tu kuwekwa msimbo kama ilivyoelezwa, kwa kutumia diski kuu ya seva iliyowekwa kati kufuatilia hali. Hata hivyo, kwa Bitcoin tunajaribu kujenga mfumo wa sarafu iliyogatuliwa, kwa hivyo tutahitaji kuchanganya mfumo wa muamala wa hali na mfumo wa mwafaka ili kuhakikisha kwamba kila mtu anakubaliana juu ya mpangilio wa miamala. Mchakato wa mwafaka uliogatuliwa wa Bitcoin unahitaji nodi katika mtandao kujaribu mfululizo kuzalisha vifurushi vya miamala vinavyoitwa "vitalu". Mtandao unakusudiwa kuzalisha takriban kitalu kimoja kila baada ya dakika kumi, huku kila kitalu kikiwa na muhuri wa muda, nonsi, rejeleo la (yaani, heshi ya) kitalu kilichotangulia na orodha ya miamala yote ambayo imefanyika tangu kitalu kilichotangulia. Baada ya muda, hii inaunda "mnyororo wa vitalu" unaoendelea, unaokua kila wakati ambao unasasishwa kila mara ili kuwakilisha hali ya hivi punde ya leja ya Bitcoin.
 
@@ -103,7 +103,7 @@ Mara tu hatua ya (1) imefanyika, baada ya dakika chache mchimbaji fulani atajumu
 
 ### Miti ya Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV katika Bitcoin](./spv-bitcoin.png)
 
 _Kushoto: inatosha kuwasilisha idadi ndogo tu ya nodi katika mti wa Merkle ili kutoa uthibitisho wa uhalali wa tawi._
 
@@ -186,7 +186,7 @@ Kumbuka kwamba kibali cha gesi kilichotolewa na muamala au mkataba kinatumika kw
 
 ### Kitendaji cha Mpito wa Hali ya Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Mpito wa hali ya Etha](./ether-state-transition.png)
 
 Kitendaji cha mpito wa hali ya Ethereum, `APPLY(S,TX) -> S'` kinaweza kufafanuliwa kama ifuatavyo:
 
@@ -231,7 +231,7 @@ Muundo rasmi wa utekelezaji wa msimbo wa EVM ni rahisi kwa kushangaza. Wakati ma
 
 ### Mnyororo wa vitalu na Uchimbaji {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Mchoro wa kutumia kitalu cha Ethereum](./ethereum-apply-block-diagram.png)
 
 Mnyororo wa vitalu wa Ethereum kwa njia nyingi unafanana na mnyororo wa vitalu wa Bitcoin, ingawa una tofauti kadhaa. Tofauti kuu kati ya Ethereum na Bitcoin kuhusiana na usanifu wa mnyororo wa vitalu ni kwamba, tofauti na Bitcoin, vitalu vya Ethereum vina nakala ya orodha ya miamala na hali ya hivi karibuni. Mbali na hayo, thamani nyingine mbili, nambari ya kitalu na ugumu, pia zimehifadhiwa kwenye kitalu. Kanuni ya msingi ya uthibitishaji wa kitalu katika Ethereum ni kama ifuatavyo:
 
@@ -447,7 +447,7 @@ Muundo wa utoaji utakuwa kama ifuatavyo:
 
 #### Kiwango cha Ukuaji wa Usambazaji wa Muda Mrefu (asilimia) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Mfumuko wa bei wa Ethereum](./ethereum-inflation.png)
 
 _Licha ya utoaji wa sarafu wa mstari (linear), kama ilivyo kwa Bitcoin kadiri muda unavyopita kiwango cha ukuaji wa usambazaji hata hivyo huelekea sifuri._
 

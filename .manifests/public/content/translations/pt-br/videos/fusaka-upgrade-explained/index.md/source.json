@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/fusaka-upgrade-explained/index.md",
   "generatedAt": "2026-09-30T18:41:04.374Z",
-  "rootHash": "c83e9cb72a3b",
+  "rootHash": "a0fb9b03871b",
   "tree": {
-    "contentHash": "6ac209f4dcf0",
-    "anchorHash": "e45679c5e752",
+    "contentHash": "b277a098955c",
+    "anchorHash": "6dfc37c3437a",
     "children": {
       "frontmatter:title": {
         "contentHash": "9de0d8b78093",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "6dbd08d5ba8e"
+        "contentHash": "6dbd08d5ba8e",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "0ca5acdb0737",

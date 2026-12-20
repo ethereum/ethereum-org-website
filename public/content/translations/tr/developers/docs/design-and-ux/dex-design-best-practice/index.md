@@ -30,7 +30,7 @@ Kullanıcı arayüzü (UI) genellikle üç unsur içerir:
 2. Düğme
 3. Ayrıntılar paneli
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![Üç ana unsuru gösteren genel DEX kullanıcı arayüzü](./1.png)
 
 
 ## Varyasyonlar {#variations}
@@ -49,13 +49,13 @@ Bu, aslında hangi token'ı takas etmek istediğinizi seçtiğiniz kutudur. Bile
 
 DEX'ler genellikle ek ayrıntıları bir satır üstte ve bir satır altta gösterir, ancak bu farklı şekilde yapılandırılabilir.
 
-![Input row, with a details row above and below](./2.png)
+![Üstünde ve altında birer ayrıntı satırı bulunan girdi satırı](./2.png)
 
 ## Varyasyonlar {#variations2}
 
 Burada iki kullanıcı arayüzü varyasyonu gösterilmektedir; biri hiç kenarlığı olmayan ve çok açık bir tasarım yaratan, diğeri ise girdi satırının bir kenarlığa sahip olduğu ve o unsura odaklanmayı sağlayan varyasyondur.
 
-![Two UI variations of the main form](./3.png)
+![Ana formun iki kullanıcı arayüzü varyasyonu](./3.png)
 
 Bu temel yapı, tasarımda **dört temel bilgi parçasının** gösterilmesine olanak tanır: her köşede bir tane. Yalnızca bir üst/alt satır varsa, o zaman sadece iki nokta vardır.
 
@@ -78,7 +78,7 @@ Ek ayrıntılar ana formun altında gösterilebilir. Bu tür bilgiler çoğunluk
 - mümkün olduğunca minimal tutmak veya;
 - bir akordeon panelinde gizlemek
 
-![Details shown in the corners of that main form](./4.png)
+![Bu ana formun köşelerinde gösterilen ayrıntılar](./4.png)
 
 ## Dahil edilecek ek bilgiler {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Diğer bazı ayrıntılar ise aynı şeyi farklı şekillerde ifade etmekten iba
 
 Pek çok kullanıcı (özellikle küçük miktarlarda takas yapanlar) bu ayrıntıları umursamayacaktır; sadece bir sayı girip takas düğmesine basacaklardır.
 
-![Some details show the same thing](./5.png)
+![Aynı şeyi gösteren bazı ayrıntılar](./5.png)
 
 Tam olarak hangi ayrıntıların gösterileceği, hedef kitlenize ve uygulamanın nasıl bir his vermesini istediğinize bağlı olacaktır.
 
 Ayrıntılar paneline fiyat kayması toleransını dahil ederseniz, bunu doğrudan buradan düzenlenebilir hale de getirmelisiniz. Bu, bir "hızlandırıcı" için iyi bir örnektir; uygulamanın genel kullanılabilirliğini etkilemeden deneyimli kullanıcıların akışlarını hızlandırabilen akıllıca bir UX hilesidir.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Fiyat kayması ayrıntılar panelinden kontrol edilebilir](./6.png)
 
 Sadece bir ekrandaki belirli bir bilgi parçası hakkında değil, tüm akış hakkında dikkatlice düşünmek iyi bir fikirdir:
 Ana Forma sayıları girmek → Ayrıntıları Taramak → Önizleme Ekranına Tıklamak (bir önizleme ekranınız varsa). 
@@ -147,17 +147,17 @@ Dahil edilen Figma kiti boş, dış hatlı ve dolu bileşenler içerir.
 
 Tüm bunları bir araya getirmenin farklı yollarını görmek için aşağıdaki örneklere göz atın:
 
-![3 rows in a filled style](./7.png)
+![Dolgulu stilde 3 satır](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![Kenarlıklı stilde 3 satır](./8.png)
 
-![2 rows in an empty style](./9.png)
+![Boş stilde 2 satır](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![Ayrıntılar paneli ile kenarlıklı stilde 3 satır](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![Girdi satırı kenarlıklı stilde olan 3 satır](./11.png)
 
-![2 rows in a filled style](./12.png)
+![Dolgulu stilde 2 satır](./12.png)
 
 ## Peki token hangi tarafta olmalı? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Finansal gelenekler genellikle para birimi sembolünü sayıdan önce koyar, ör
 
 Genel kullanıcı için - özellikle soldan sağa, yukarıdan aşağıya okuyan biri için - token'ın sağda olması muhtemelen daha doğal hissettirir.
 
-![A UI with tokens on the left](./13.png)
+![Token'ların solda olduğu bir kullanıcı arayüzü](./13.png)
 
 Token'ı sola ve tüm sayıları sağa koymak hoş bir şekilde simetrik görünür, ki bu bir artıdır, ancak bu düzenin başka bir dezavantajı vardır.
 
@@ -181,9 +181,9 @@ Sonuçta, her iki seçeneğin de artıları ve eksileri vardır, ancak eğilimin
 
 Onaylamak için ayrı bir düğmeniz olmasın. Ayrıca Onaylamak için ayrı bir tıklama da olmasın. Kullanıcı Takas yapmak istiyor, bu yüzden düğmede sadece "takas" deyin ve ilk adım olarak onayı başlatın. Bir kipsel (modal), bir adım göstergesiyle veya basit bir "işlem 1/2 - onaylanıyor" bildirimiyle ilerlemeyi gösterebilir.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Onaylamak ve takas için ayrı düğmeleri olan bir kullanıcı arayüzü](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Onaylamak yazan tek bir düğmesi olan bir kullanıcı arayüzü](./15.png)
 
 ### Bağlamsal yardım olarak düğme {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Ana eylem - TAKAS - bir hata nedeniyle kullanılamıyorsa, bunun nedeni düğme 
 
 Düğme ayrıca gerçekleştirilmesi gereken **eylemle eşleştirilebilir**. Örneğin, kullanıcı yanlış ağda olduğu için takas yapamıyorsa, düğmede "Ethereum'a geç" yazmalı ve kullanıcı düğmeye tıkladığında ağı Ethereum olarak değiştirmelidir. Bu, kullanıcı akışını önemli ölçüde hızlandırır.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Ana CTA'dan başlatılan anahtar eylemler](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Ana CTA içinde gösterilen hata mesajı](./17.png)
 
 ## Bu figma dosyasıyla kendinizinkini oluşturun {#build-your-own-with-this-figma-file}
 

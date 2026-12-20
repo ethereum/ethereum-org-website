@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-everywhere-santiago-palladino/index.md",
   "generatedAt": "2026-06-30T01:02:26.194Z",
-  "rootHash": "a601ca6356d5",
+  "rootHash": "55f3d98d7d30",
   "tree": {
-    "contentHash": "7868c098c926",
-    "anchorHash": "7c2c61132336",
+    "contentHash": "5d5bf21bf8f4",
+    "anchorHash": "f92b4e15ceb1",
     "children": {
       "frontmatter:title": {
         "contentHash": "23c4a2fd2814",
@@ -67,8 +67,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7c6987817c71"
+        "contentHash": "7c6987817c71",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "dc392434fd7e",

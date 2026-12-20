@@ -83,7 +83,7 @@ Và thực sự, nếu chúng ta nhìn vào Etherscan, chúng ta thấy rằng k
 
 ### Hàm `_transfer` giả mạo {#the-fake-transfer-function}
 
-Theo tiêu chuẩn, các giao dịch chuyển thực tế sẽ diễn ra bằng cách sử dụng [một hàm `_transfer` nội bộ](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Theo tiêu chuẩn, các giao dịch chuyển thực tế sẽ diễn ra bằng cách sử dụng [một hàm `_transfer` nội bộ](/developers/tutorials/erc20-annotated-code/#transfer).
 
 Trong `wARB`, hàm này trông gần như hợp pháp:
 
@@ -235,7 +235,7 @@ Những vấn đề về chất lượng mã này không _chứng minh_ rằng m
 
 #### Hàm `mount` {#the-mount-function}
 
-Mặc dù nó không được chỉ định trong [tiêu chuẩn](https://eips.ethereum.org/EIPS/eip-20), nói chung hàm tạo ra các token mới được gọi là [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Mặc dù nó không được chỉ định trong [tiêu chuẩn](https://eips.ethereum.org/EIPS/eip-20), nói chung hàm tạo ra các token mới được gọi là [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Nếu chúng ta nhìn vào hàm khởi tạo `wARB`, chúng ta thấy hàm đúc thời gian đã được đổi tên thành `mount` vì một lý do nào đó, và được gọi năm lần với một phần năm nguồn cung ban đầu, thay vì một lần cho toàn bộ số lượng để đạt hiệu quả.
 

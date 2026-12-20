@@ -1,7 +1,7 @@
 ---
-title: Wprowadzenie do inteligentnych kontraktów
+title: "Wprowadzenie do inteligentnych kontraktów"
 metaTitle: "Inteligentne kontrakty: Czym są i jakie mają zalety"
-description: Nietechniczne wprowadzenie do inteligentnych kontraktów
+description: "Czym są inteligentne kontrakty? Nietechniczne wprowadzenie do programów, które działają na Ethereum i napędzają aplikacje takie jak DeFi, NFT i DAO bez pośredników."
 lang: pl
 ---
 
@@ -27,15 +27,17 @@ Ten banalny przykład ilustruje problem z każdą umową, która nie jest inteli
 
 ## Cyfrowy automat sprzedający {#vending-machine}
 
-Prostą metaforą inteligentnego kontraktu jest automat sprzedający, który działa w pewnym sensie podobnie do inteligentnego kontraktu – określone dane wejściowe gwarantują z góry określone wyniki.
+Prostą metaforą inteligentnego kontraktu jest automat sprzedający, który działa w sposób nieco podobny do inteligentnego kontraktu – określone dane wejściowe gwarantują z góry określone wyniki.
 
 - Wybierasz produkt
-- Automat wyświetla cenę
+- Automat sprzedający wyświetla cenę
 - Płacisz cenę
-- Automat weryfikuje, czy zapłaciłeś odpowiednią kwotę
-- Automat wydaje Ci Twój przedmiot
+- Automat sprzedający weryfikuje, czy zapłaciłeś odpowiednią kwotę
+- Automat sprzedający wydaje Ci Twój przedmiot
 
-Automat wyda pożądany produkt tylko po spełnieniu wszystkich wymagań. Jeśli nie wybierzesz produktu lub nie wrzucisz wystarczającej ilości pieniędzy, automat nie wyda produktu.
+Automat sprzedający wyda pożądany produkt tylko po spełnieniu wszystkich wymagań. Jeśli nie wybierzesz produktu lub nie wrzucisz wystarczającej ilości pieniędzy, automat sprzedający nie wyda Twojego produktu.
+
+<VendingMachineDiagram />
 
 ## Automatyczne wykonanie {#automation}
 

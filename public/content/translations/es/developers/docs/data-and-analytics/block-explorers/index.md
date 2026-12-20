@@ -21,12 +21,13 @@ Debe comprender los conceptos básicos de Ethereum para poder dar sentido a los 
 
 ## Servicios {#services}
 
-- [Blockchair](https://blockchair.com/ethereum): explorador privado de Ethereum. También para ordenar y filtrar datos (mempool). Disponible en español, francés, italiano, holandés, portugués, ruso, chino y farsi.
+- [Blockchair](https://blockchair.com/ethereum) - Explorador privado de Ethereum. También para ordenar y filtrar datos (mempool). Disponible en español, francés, italiano, neerlandés, portugués, ruso, chino y farsi
 - [Chainlens](https://www.chainlens.com/)
-- [Explorador de bloques DexGuru](https://ethereum.dex.guru/)
+- [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
-- [Etherscan](https://etherscan.io/): también disponible en chino, coreano, ruso y japonés.
-- [Ethplorer](https://ethplorer.io/): un explorador de bloques centrado en tokens. También disponible en chino, español, francés, turco, ruso, coreano y vietnamita.
+- [Etherscan](https://etherscan.io/) - También disponible en chino, coreano, ruso y japonés
+- [Ethplorer](https://ethplorer.io/) - Un explorador de bloques centrado en tokens. También disponible en chino, español, francés, turco, ruso, coreano y vietnamita
+- [Ethscanner](https://ethscanner.io/) - De Routescan. Aporta contratos verificados al conjunto de datos abiertos de Verifier Alliance y muestra transacciones intercadena
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,27 +75,27 @@ Los exploradores de bloques no solo le darán datos sobre el uso de gas en trans
 
 ### Transacciones {#transactions}
 
-Los exploradores de bloques se han convertido en un lugar común para que las personas rastreen el progreso de sus transacciones. Eso se debe a que el nivel de detalle que puede obtener proporciona una certeza adicional. Los datos de la transacción incluyen:
+Los exploradores de bloques se han convertido en un lugar común para que las personas rastreen el progreso de sus transacciones. Esto se debe a que el nivel de detalle que puede obtener proporciona una certeza adicional. Los datos de la transacción incluyen:
 
 **Datos estándar**
 
-- Hash de transacción: un hash generado cuando se envía la transacción.
-- Estado: una indicación de si la transacción está pendiente, fallida o es un éxito.
-- Bloque: el bloque en el que se ha incluido la transacción.
-- Marca de tiempo: la hora a la que se incluyó una transacción en un bloque propuesto por un validador.
-- De (From): la dirección de la cuenta que envió la transacción.
-- Para (To): la dirección del destinatario o contrato inteligente con el que interactúa la transacción.
-- Tokens transferidos: una lista de tokens que se transfirieron como parte de la transacción.
-- Valor: el valor total de ETH que se transfiere.
-- Tarifa de transacción: la cantidad pagada al validador para procesar la transacción (calculada por el precio del gas \* gas utilizado).
+- Hash de transacción: un hash generado cuando se envía la transacción
+- Estado: una indicación de si la transacción está pendiente, falló o tuvo éxito
+- Bloque: el bloque en el que se ha incluido la transacción
+- Marca de tiempo: la hora a la que se incluyó una transacción en un bloque propuesto por un validador
+- De: la dirección de la cuenta que envió la transacción
+- Para: la dirección del destinatario o contrato inteligente con el que interactúa la transacción
+- Tokens transferidos: una lista de tokens que se transfirieron como parte de la transacción
+- Valor: el valor total de ETH que se transfiere
+- Tarifa de transacción: la tarifa total pagada por la transacción (calculada por el precio del gas \* gas utilizado). La parte de la tarifa base se quema, y solo la tarifa de prioridad va al validador
 
 **Datos avanzados**
 
-- Límite de gas: el número máximo de unidades de gas que esta transacción puede consumir.
-- Gas utilizado: la cantidad real de unidades de gas que consumió la transacción.
-- Precio del gas: el precio establecido por unidad de gas.
-- Nonce: el número de transacción para la dirección `from` (tenga en cuenta que esto comienza en 0, por lo que un nonce de `100` sería en realidad la 101.ª transacción enviada por esta cuenta).
-- Datos de entrada: cualquier información adicional requerida por la transacción.
+- Límite de gas: el número máximo de unidades de gas que esta transacción puede consumir
+- Gas utilizado: la cantidad real de unidades de gas que consumió la transacción
+- Precio del gas: el precio establecido por unidad de gas
+- Nonce: el número de transacción para la dirección `from` (tenga en cuenta que esto comienza en 0, por lo que un nonce de `100` sería en realidad la transacción número 101 enviada por esta cuenta)
+- Datos de entrada: cualquier información adicional requerida por la transacción
 
 ### Cuentas {#accounts}
 

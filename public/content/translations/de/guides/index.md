@@ -1,6 +1,6 @@
 ---
-title: Ethereum-Leitfäden
-description: Eine Sammlung praktischer Leitfäden, die Anfängern die Grundlagen der Nutzung von Ethereum erklären.
+title: "Ethereum-Leitfäden"
+description: "Eine Sammlung praktischer Leitfäden, die Anfängern die Grundlagen der Nutzung von Ethereum erklären."
 lang: de
 ---
 
@@ -14,9 +14,11 @@ Möchtest du deine Ethereum-Reise beginnen? Unsere praktischen Leitfäden führe
 
 ## Sicherheitsgrundlagen {#security-basics}
 
-1. [Wie man den Zugriff von Smart Contracts auf sein Krypto-Guthaben widerruft](/guides/how-to-revoke-token-access/) - Wenn du plötzlich eine Transaktion in deiner Wallet siehst, die du nicht initiiert hast, zeigt dir dieser Leitfaden, wie du verhindern kannst, dass dies erneut passiert.
+1. [Wie man den Zugriff von Smart Contracts auf seine Krypto-Guthaben widerruft](/guides/how-to-revoke-token-access/) - Wenn du plötzlich eine Transaktion in deiner Wallet siehst, die du nicht initiiert hast, zeigt dir dieser Leitfaden, wie du verhindern kannst, dass dies erneut passiert.
 
-2. [Wie man Betrugs-Tokens erkennt](/guides/how-to-id-scam-tokens/) - Was sind Betrugs-Tokens (Scam-Tokens)? Wie lassen sie sich legitim erscheinen und wie erkennst du sie, um dich zu schützen und nicht betrogen zu werden?
+2. [Wie man Scam-Tokens erkennt](/guides/how-to-id-scam-tokens/) - Was sind Scam-Tokens? Wie erwecken sie den Anschein, legitim zu sein, und wie erkennst du sie, um dich zu schützen und Betrug zu vermeiden?
+
+3. [Wie man eine EIP-7702-Delegation überprüft und entfernt](/guides/how-to-check-and-remove-eip-7702-delegation/) - Wenn dein Konto an einen Smart Contract delegiert wurde, zeigt dir dieser Leitfaden, wie du dies erkennst und deaktivierst.
 
 ## Ethereum nutzen {#using-ethereum}
 

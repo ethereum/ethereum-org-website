@@ -37,7 +37,7 @@ Vorresti inviare ETH a un altro portafoglio?
 3. Inserisci l'indirizzo di ricezione o scansiona un codice QR con la tua fotocamera in modo da non dover scrivere l'indirizzo manualmente.
 4. Clicca su un pulsante "Invia" nel tuo portafoglio (o un'alternativa con una dicitura simile).
 
-![Send field for crypto address](./send.png)
+![Campo di invio per l'indirizzo cripto](./send.png)
 <br/>
 
 5. Molti asset, come DAI o USDC, esistono su più reti. Quando trasferisci token cripto, assicurati che il destinatario stia utilizzando la tua stessa rete, poiché non sono intercambiabili.
@@ -52,14 +52,14 @@ Il tuo indirizzo sarà lo stesso in tutti i progetti Ethereum. Non è necessario
 2. Se la pagina di destinazione del progetto è solo una descrizione statica del progetto, dovresti poter cliccare su un pulsante "Apri l'App" nel menu che ti indirizzerà all'app web vera e propria.
 3. Una volta nell'app, clicca su "Connetti".
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Pulsante che consente all'utente di connettersi al sito web con un portafoglio](./connect1.png)
 
 4. Seleziona il tuo portafoglio dall'elenco delle opzioni fornite. Se non riesci a vedere il tuo portafoglio, potrebbe essere nascosto sotto l'opzione "WalletConnect".
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Selezione da un elenco di portafogli con cui connettersi](./connect2.png)
 
 5. Conferma la richiesta di firma nel tuo portafoglio per stabilire la connessione. **La firma di questo messaggio non dovrebbe richiedere la spesa di alcun ETH**.
-6. Questo è tutto! Inizia a usare l'app. Puoi trovare alcuni progetti interessanti sulla nostra [pagina delle dapp](/apps/#explore).
+6. Questo è tutto! Inizia a usare l'app. Puoi trovare alcuni progetti interessanti sulla nostra [pagina delle dapp](/apps/).
    <br />
 
 <Alert variant="update">

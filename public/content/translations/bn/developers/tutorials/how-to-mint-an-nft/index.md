@@ -89,7 +89,7 @@ JSON ফাইলটি এডিট করা শেষ হলে, এটি �
 
 এখন, আমাদের কন্ট্রাক্টের সাথে ইন্টারঅ্যাক্ট করার জন্য, আমাদের কোডে এর একটি ইনস্ট্যান্স তৈরি করতে হবে। এটি করার জন্য আমাদের কন্ট্রাক্ট ঠিকানা প্রয়োজন হবে, যা আমাদের ডিপ্লয় স্ক্রিপ্ট 1ম অংশে প্রিন্ট করেছিল। আপনি কন্ট্রাক্টটি ডিপ্লয় করার জন্য যে ঠিকানাটি ব্যবহার করেছিলেন তা অনুসন্ধান করে [Etherscan](https://sepolia.etherscan.io/) বা [Blockscout](https://eth-sepolia.blockscout.com/)-এও এটি খুঁজে পেতে পারেন।
 
-![View your contract address on Etherscan](./view-contract-etherscan.png)
+![Etherscan-এ আপনার কন্ট্রাক্ট ঠিকানা দেখুন](./view-contract-etherscan.png)
 
 উপরের উদাহরণে, আমাদের কন্ট্রাক্ট ঠিকানা হলো 0x5a738a5c5fe46a1fd5ee7dd7e38f722e2aef7778।
 
@@ -176,7 +176,7 @@ async function mintNFT(tokenURI) {
 
 > একটি আলাদা উইন্ডোতে `https://gateway.pinata.cloud/ipfs/<metadata-CID>` লোড করে ডাবল চেক করুন যে আপনার কপি করা CID-টি আপনার **nft-metadata.json**-এর সাথে লিঙ্ক করা আছে কিনা। পেজটি নিচের স্ক্রিনশটের মতো দেখতে হওয়া উচিত:
 
-![Your page should display the json metadata](./metadataJSON.png)_আপনার পেজে json মেটাডেটা প্রদর্শিত হওয়া উচিত_
+![আপনার পেজে json মেটাডেটা প্রদর্শিত হওয়া উচিত](./metadataJSON.png)_আপনার পেজে json মেটাডেটা প্রদর্শিত হওয়া উচিত_
 
 সব মিলিয়ে, আপনার কোডটি এরকম দেখতে হওয়া উচিত:
 
@@ -222,7 +222,7 @@ Your NFT was minted in block <block number>
 
 আপনার ট্রানজ্যাকশনের বিস্তারিত দেখতে, [Etherscan](https://sepolia.etherscan.io/) বা [Blockscout](https://eth-sepolia.blockscout.com/)-এ এর হ্যাশ অনুসন্ধান করুন।
 
-![View your NFT transaction hash on Etherscan](./view-nft-etherscan.png)_Etherscan-এ আপনার NFT ট্রানজ্যাকশন হ্যাশ দেখুন_
+![Etherscan-এ আপনার NFT ট্রানজ্যাকশন হ্যাশ দেখুন](./view-nft-etherscan.png)_Etherscan-এ আপনার NFT ট্রানজ্যাকশন হ্যাশ দেখুন_
 
 আর এভাবেই হয়ে গেল! আপনি এখন ইথেরিয়াম ব্লকচেইনে একটি NFT ডিপ্লয় এবং মিন্ট করেছেন <Emoji text=":money_mouth_face:" size={1} />
 

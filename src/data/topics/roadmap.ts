@@ -39,6 +39,11 @@ export const roadmap: TopicConfig = {
             matomoEvent: "clicked roadmap quantum resistance",
           },
           {
+            textKey: "nav-roadmap-ai-resilience",
+            href: "/roadmap/security/ai-resilience/",
+            matomoEvent: "clicked roadmap ai resilience",
+          },
+          {
             textKey: "nav-roadmap-statelessness",
             href: "/roadmap/statelessness/",
             matomoEvent: "clicked roadmap statelessness",

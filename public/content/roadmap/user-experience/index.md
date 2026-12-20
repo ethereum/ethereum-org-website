@@ -17,6 +17,8 @@ The solution to this is using [smart contract](/glossary/#smart-contract) wallet
 
 <ButtonLink variant="outline" href="/roadmap/account-abstraction/">More on account abstraction</ButtonLink>
 
+Changing the way a wallet signs transactions also raises a design question. How can someone check which keys still control their account after an upgrade? That matters when wallets add support for [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Nodes for everyone {#nodes-for-everyone}
 
 Users running [nodes](/glossary/#node) do not have to trust third parties to provide them with data, and they can interact quickly, privately, and permissionlessly with the Ethereum [blockchain](/glossary/#blockchain). However, running a node right now requires technical knowledge and substantial disk space, meaning many people must trust intermediaries instead.

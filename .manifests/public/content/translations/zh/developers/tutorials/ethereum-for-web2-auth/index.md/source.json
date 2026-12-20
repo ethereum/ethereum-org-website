@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/ethereum-for-web2-auth/index.md",
   "generatedAt": "2026-06-17T00:09:08.432Z",
-  "rootHash": "e08aec1fcdf7",
+  "rootHash": "ddb6ef3e964d",
   "tree": {
-    "contentHash": "97b806f5e403",
-    "anchorHash": "a891f2af310b",
+    "contentHash": "905c95416fdf",
+    "anchorHash": "4187cc2075d7",
     "children": {
       "frontmatter:title": {
         "contentHash": "61465ebbff63",
@@ -47,8 +47,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "a0774755e807"
+        "contentHash": "a0774755e807",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

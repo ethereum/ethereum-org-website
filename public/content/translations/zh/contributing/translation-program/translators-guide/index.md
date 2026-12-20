@@ -77,8 +77,8 @@ Ethereum.org 提供了多种语言版本，使用不同于拉丁字母的书写�
 
 你可以在下面找到这些字符串对译者来说是什么样子的，以及如何识别它们的一些示例（文章链接通常可以在这些页面的底部“延伸阅读”部分找到）：
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![侧边栏中的文章标题.png](./article-titles-in-sidebar.png)
+![编辑器中的文章标题.png](./article-titles-in-editor.png)
 
 ## Crowdin 警告 {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Crowdin 有一个内置功能，会在译者即将犯错时发出警告。如果
 **切勿忽略这些警告，因为它们通常意味着出现了错误，或者翻译中遗漏了原文的关键部分。**
 
 当你忘记在翻译中添加标签时，Crowdin 警告的示例：
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Crowdin 警告示例](./crowdin-warning-example.png)
 
 ## 处理标签和代码片段 {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Crowdin 有一个内置功能，会在译者即将犯错时发出警告。如果
 为了更轻松地管理标签并直接从原文中复制它们，我们建议在 Crowdin 编辑器中更改你的设置。
 
 1. 打开设置
-   ![How to open settings in the editor](./editor-settings.png)
+   ![如何在编辑器中打开设置](./editor-settings.png)
 
 2. 向下滚动到“HTML tags displaying”（HTML 标签显示）部分
 
 3. 选择“Hide”（隐藏）
-   ![Please select 'Hide'](./hide-tags.png)
+   ![请选择“Hide”](./hide-tags.png)
 
 4. 点击“Save”（保存）
 
@@ -119,7 +119,7 @@ Crowdin 有一个内置功能，会在译者即将犯错时发出警告。如果
 
 处理链接的最佳方法是直接从原文中复制它们，可以通过点击它们或使用“Copy Source”（复制原文）按钮（`Alt+C`）来实现。
 
-![Example of link.png](./example-of-link.png)
+![链接示例.png](./example-of-link.png)
 
 链接也会以标签的形式出现在源文本中（即 `<0>` `</0>`）。如果你将鼠标悬停在标签上，编辑器将显示其完整内容——有时这些标签代表链接。
 
@@ -127,7 +127,7 @@ Crowdin 有一个内置功能，会在译者即将犯错时发出警告。如果
 
 如果更改了标签的顺序，它们所代表的链接将会损坏。
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![标签内的链接示例.png](./example-of-links-inside-tags.png)
 
 **标签和变量**
 
@@ -143,7 +143,7 @@ Crowdin 有一个内置功能，会在译者即将犯错时发出警告。如果
 
 `</strong>` - _结束标签_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![“strong”标签示例.png](./example-of-strong-tags.png)
 
 代码片段的处理方式应与其他标签略有不同，因为它们包含不应翻译的代码。
 
@@ -155,13 +155,13 @@ nonce - _不可翻译文本_
 
 `</code>` - _结束标签_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![代码片段示例.png](./example-of-code-snippets.png)
 
 源文本还包含缩短的标签，它们仅包含数字，这意味着它们的功能并不一目了然。你可以将鼠标悬停在这些标签上，以确切查看它们的作用。
 
 在下面的示例中，你可以看到将鼠标悬停在 `<0>` 标签上会显示它代表 `<code>` 并包含一个代码片段，因此这些标签内的内容不应被翻译。
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![模糊标签示例.png](./example-of-ambiguous-tags.png)
 
 ## 缩写与全称 {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ nonce - _不可翻译文本_
 
 按钮的翻译应尽可能简短，以防止格式不匹配。此外，按钮翻译应使用祈使句，即表达命令或请求。
 
-![How to find a button.png](./how-to-find-a-button.png)
+![如何查找按钮.png](./how-to-find-a-button.png)
 
 ## 包容性翻译 {#translating-for-inclusivity}
 

@@ -29,7 +29,7 @@ lang: ta
 
 அவர்களின் விதிமுறைகள் மாறுகின்றன. உங்கள் உழைப்பு மறைந்துவிடுகிறது. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![அடைக்கப்பட்ட கதவின் முன் நிற்கும் ஒரு வீடியோ கேம் ஆய்வாளர் கதாபாத்திரம்](./tarrance-image-1.png)
 
 டிஜிட்டல் நிலப்பிரபுத்துவம் கேமிங்கை விட வேறு எங்கும் இவ்வளவு வெளிப்படையாகத் தெரிவதில்லை.
 
@@ -37,13 +37,13 @@ lang: ta
 
 விளையாடுபவர்கள் பொறுமையிழந்ததாலேயே ['Stop Killing Games' இயக்கம்](https://en.wikipedia.org/wiki/Stop_Killing_Games) உருவானது. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![பயனரின் அணுகல் ரத்து செய்யப்பட்ட வீடியோ கேமின் ஸ்கிரீன்ஷாட்](./tarrance-2.png)
 
 இது எத்திரியம் உருவான கதையின் ஒரு பகுதியாகும்.
 
 Blizzard நிறுவனம் விட்டாலிக் புட்டெரின் (எத்திரியம் இணை நிறுவனர்) விளையாடிய World of Warcraft கதாபாத்திரத்தின் திறனைக் குறைத்தபோது, அவர் ஆபத்தை உணர்ந்தார்: மையப்படுத்தப்பட்ட கட்டுப்பாடு என்பது நீங்கள் உருவாக்கும் அனைத்தும் ஒரு நொடியில் அழிக்கப்படலாம் என்பதாகும். 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![ரூன்களைப் பார்க்கும் ஒரு வீடியோ கேம் ஆய்வாளர் கதாபாத்திரம்](./tarrance-3.png) 
 
 கேம்கள் தொடர்ந்து இயங்கினாலும், நீங்கள் உருவாக்கும் அனைத்தும் ஆபத்தில் உள்ளன.
 
@@ -59,7 +59,7 @@ Star Wars Galaxies கேம் மூடப்பட்டபோது, 14 ஆ�
 
 அவர்கள் பட்டாசுகளை வெடித்து விடைபெற்றனர். இது அவர்கள் உருவாக்கி நேசித்த, ஆனால் ஒருபோதும் சொந்தமாக இல்லாத ஒரு உலகத்திற்கான இறுதிச் சடங்காகும். 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies கேம் மூடப்படும் கேம்-உள்ளான நிகழ்வின் போது கேம் நிலப்பரப்பு மற்றும் சமூகத்தின் ஸ்கிரீன்ஷாட்](./tarrance-4.png) 
 
 ## விளையாடுபவர்கள் தங்கள் உலகங்களைக் கட்டுப்படுத்தும்போது என்ன நடக்கும் {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Star Wars Galaxies கேம் மூடப்பட்டபோது, 14 ஆ�
 
 ஒரு டிஜிட்டல் உரிமைகள் பிரகடனம்.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![டிஜிட்டல் உரிமைகள் பிரகடனத்தின் விளக்கப்படம்](./tarrance-5.png) 
 
 [சங்கிலிசார் கேமிங்கின்](/gaming/) உணர்வு என்பது ஓப்பன் சோர்ஸின் உணர்வாகும்.
 
@@ -77,13 +77,13 @@ Unity நிறுவனம் ரன்டைம் கட்டணங்கள
 
 இப்போது [Dojo](https://dojoengine.org/) போன்ற சங்கிலிசார் என்ஜின்கள், மையப்படுத்தப்பட்ட சர்வர்களில் கேம்களை வெளியிடுவதற்கு மாற்றாக கேம் ஸ்டுடியோக்களுக்கு ஒரு மாற்று வழியை வழங்குகின்றன.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+!['The unity runtime fee is dead' என்ற உரையுடன் கூடிய பிரச்சாரப் படத்தின் ஸ்கிரீன்ஷாட்](./tarrance-6.png) 
 
 ரிச்சர்ட் கார்பீல்ட் Hasbro நிறுவனத்தின் முதல் பில்லியன் டாலர் பிராண்டான *Magic: The Gathering*-ஐ உருவாக்கினார். 
 
 இப்போது அவர் சங்கிலிசார் கேம்களை உருவாக்குகிறார், இதனால் "நாங்கள் அதிகாரப்பூர்வமாக ஆதரவளிப்பதை நிறுத்திய பிறகும் விளையாடுபவர்கள் இந்த கேம்களைத் தொடர்ந்து விளையாட முடியும்."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gathering கார்டுகளின் அடுக்கின் படம்](./tarrance-7.png) 
 
 இது [டாம் ஹாஃப்மேனின்](https://domhofmann.com/) [Loot திட்டத்துடன்](https://www.lootproject.com/) தொடங்கியது.
 
@@ -93,7 +93,7 @@ Unity நிறுவனம் ரன்டைம் கட்டணங்கள
 - [Cartridge](https://cartridge.gg/) போன்ற உருவாக்குநர்கள் அதை நனவாக்கினர்.
 - [Dojo](https://dojoengine.org/) போன்ற என்ஜின்கள் உலகங்களை இயல்பாகவே திறந்தவையாக மாற்றுகின்றன.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![எட்டு பொருட்களைப் பட்டியலிடும் Loot NFT பை: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 டிஜிட்டல் நிலப்பிரபுத்துவத்திலிருந்து தப்பிப்பது எப்படி இருக்கும் என்பதை நீங்கள் அறிய விரும்பினால், என் வார்த்தையை மட்டும் நம்ப வேண்டாம்.
 
@@ -101,7 +101,7 @@ Unity நிறுவனம் ரன்டைம் கட்டணங்கள
 
 நான் பேசும் எதிர்காலம்? அது இப்போது நேரலையில் உள்ளது.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![ஒரு மாவீரன் அரக்கனுடன் சண்டையிடுவதைச் சித்தரிக்கும் Loot Survivor வீடியோ கேமின் ஸ்கிரீன்ஷாட்](./tarrance-9.png) 
 
 ## கிரிப்டோவை மறையச் செய்தல் {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA என்பது Warcraft III-க்குள் சமூகத்தா
 
 தீ விபத்து தவிர்க்க முடியாதது. மையப்படுத்தல் என்பது ஒரு தேர்வாக இருந்தது. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![புத்தகங்கள் எரிவதைக் காட்டும் விளக்கப்படம்](./tarrance-10.png) 
 
 சங்கிலிசார் கேம்களை உருவாக்குவது என்பது உங்கள் உலகங்களுக்குப் பாதுகாப்பான பெட்டகத்தை உருவாக்குவது அல்ல.
 
@@ -157,7 +157,7 @@ DOTA என்பது Warcraft III-க்குள் சமூகத்தா
 
 நகலெடுக்கப்பட்டு, நீட்டிக்கப்பட்டு, மீண்டும் கட்டமைக்கப்பட்டு, பாதுகாக்கப்படுகிறதே தவிர, ஒரு ஒற்றைக் கதவின் பின்னால் பூட்டி வைக்கப்படுவதில்லை. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![நாடுகள் முழுவதும் ஒளிரும் முனைகளை இணைக்கும் உலக வரைபடத்தின் விளக்கப்படம்](./tarrance-11.png) 
 
 குறியீடு சங்கிலிசார் முறையில் இருக்கும்போது:
 
@@ -179,7 +179,7 @@ DOTA என்பது Warcraft III-க்குள் சமூகத்தா
 
 அது சிறந்த கேமிங் மட்டுமல்ல. அது சுதந்திரம். 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![பூமி கிரகங்கள் நிறைந்த இரவு வானத்தில் ஒளிரும் பூமியைப் பார்க்கும் ஒரு வீடியோ கேம் ஆய்வாளர் கதாபாத்திரம்](./tarrance-12.png) 
 
 <Divider />
 

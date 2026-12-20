@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/key-pair-eth-build/index.md",
   "generatedAt": "2026-09-30T18:41:10.309Z",
-  "rootHash": "cfa5e5928fb3",
+  "rootHash": "419b2259e846",
   "tree": {
-    "contentHash": "d878c378e4ff",
-    "anchorHash": "cbb394eb376e",
+    "contentHash": "41633d0c0821",
+    "anchorHash": "8d40ec49ea57",
     "children": {
       "frontmatter:title": {
         "contentHash": "ce8d1345ea33",
@@ -54,8 +54,8 @@
         "anchorHash": "e618f8f25b6b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "25e9578ebade"
+        "contentHash": "25e9578ebade",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "13b5a27cf17c",

@@ -23,7 +23,7 @@ Ethereum'u sadece kodu değil, kültürü de fonlamak için kullandığınızda 
 
 Eski Hollywood sistemini yıkmaya çalışıyorum çünkü gerçekten berbat. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr'ın video çalışmalarından karelerin animasyonlu makarası](./pplpleasr-intro.mp4)
 
 İlk viral anım, 2021'de 24 saat içinde 500.000'den fazla izlenen [Uniswap v3 duyuru videosunu](https://x.com/Uniswap/status/1374069664297406467?s=20) yaptığımda gerçekleşti.
 
@@ -39,7 +39,7 @@ Bu bir balina değildi. Fonları bir araya getirip açık artırmayı kazanmak i
 
 Bu satış, etkisini bugün hala hissettiğimiz bir kolektif sermaye oluşumu dalgasını başlattı. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![PleasrDAO lansmanını ve satın alımını kapsayan medya manşetlerinin ekran görüntülerinden oluşan kolaj](./pplpleasr-2.jpeg) 
 
 Ethereum üzerinde kolektif sermaye koordinasyonunun sadece mümkün değil, aynı zamanda güçlü olduğunu kanıtlayan kültürel bir andı. Juicebox Protokolü, PartyDAO ve daha fazlasına ilham vermeye yardımcı oldu.
 
@@ -49,7 +49,7 @@ O yazın ilerleyen günlerinde, Ethereum hakkındaki ilk uzun metrajlı belgesel
 
 Tamamen Ethereum topluluğu tarafından fonlanarak 48 saat içinde 1.036 ETH topladı. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![Ethereum: The Infinite Garden için ETH toplayan kitle fonlamasının ekran görüntüsü](./pplpleasr-3.jpeg) 
 
 Bu bana daha büyük bir soru sordurdu: Ethereum bir filmi fonlayabiliyorsa, neden daha fazlasını fonlamasın?
 
@@ -64,13 +64,13 @@ Hollywood'un modası geçmiş, bürokratik sisteminin tamamen yerini alabilir ve
 - Oynatıcı üzerinden doğrudan olay örgüsü kararlarına Oy vermek için stake ettiler
 - Bir ERC-20 (dikkat Token'ımız) kazandılar 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![White Rabbit kendi maceranı seç anime demosu](./white-rabbit.mp4#800x400)
 
 ERC-20 bir bağlanma eğrisi (bonding curve) üzerinde ihraç edildi. Ne kadar erken katılır ve ne kadar çok etkileşime girerseniz, o kadar çok kazanıyordunuz. Oylar (ana karaktere Mirai adını vermek gibi) Snapshot üzerinden gerçekleşti. 
 
 Katılım sadece ödüllendirilmekle kalmadı, hikayenin kendisini şekillendirmeye de yardımcı oldu.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![Token sahiplerinin White Rabbit anime serisindeki ana karakterin ismine karar vermesi için yapılan zincir içi Oy ekran görüntüsü](./pplpleasr-5.jpeg) 
 
 En çok gurur duyduğum kısımlardan biri: jenerik. Statik değildi, gerçek zamanlı olarak güncelleniyordu.
 
@@ -80,7 +80,7 @@ Katkılarına bağlı olarak hayranlar jenerikte şu şekilde yer aldı:
 - Ortak Yapımcı
 - Yapım Asistanı (sonuncu olanlar için, haha) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![White Rabbit anime serisindeki film jeneriğinin ekran görüntüsü](./pplpleasr-6.jpeg) 
 
 Jenerikteki her yapımcı bir ENS veya Cüzdan Adresi. Sıralama, bir defter gibi canlı olarak güncelleniyor.
 
@@ -94,7 +94,7 @@ White Rabbit'in prömiyerini Devcon 2024'te ana sahnede yaptık. VMA ve Webby'ye
 
 Mesele popülerlik peşinde koşmak değil, Ethereum hikayelerinin kültürü taşıyabilmesidir. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![White Rabbit'in Devcon prömiyerinden bir fotoğraf ile Mirai'nin Vogue Tayvan kapağındaki ekran görüntüsünü gösteren birleşik görsel](./pplpleasr-7.png) 
 
 Kısa süre önce, her biri farklı bir yaratıcı tarafından hazırlanan, farklı türlerde 5 orijinal pilot bölüm yayımladık. Bizim tarafımızdan fonlandı ve ortak yapımcılığı üstlenildi.
 
@@ -116,7 +116,7 @@ Eğer yeterli sayıda kişi bir kahve parası kadar katkıda bulunursa, harika f
 
 Birlikte bu sistemin çalıştığını kanıtlayabiliriz, böylece daha fazla yaratıcı ve hayran Web3'e gelmek ister. Zorunda oldukları için değil, daha iyi olduğu için.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Shibuya filmlerinden iki kareyi gösteren birleşik görsel](./pplpleasr-8.png) 
 
 <Divider />
 

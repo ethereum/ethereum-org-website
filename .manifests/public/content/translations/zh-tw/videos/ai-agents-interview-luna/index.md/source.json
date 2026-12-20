@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ai-agents-interview-luna/index.md",
   "generatedAt": "2026-09-30T18:34:14.010Z",
-  "rootHash": "0a75fd1e057d",
+  "rootHash": "430b2e3ef25a",
   "tree": {
-    "contentHash": "cc7463f40de8",
-    "anchorHash": "d22f70a18fc4",
+    "contentHash": "98539aef0ca0",
+    "anchorHash": "00ac026fea54",
     "children": {
       "frontmatter:title": {
         "contentHash": "7d9a05c3d60c",
@@ -54,8 +54,8 @@
         "anchorHash": "15c1d86f25e9"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f92c2ad4534d"
+        "contentHash": "f92c2ad4534d",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "9ecd8c66309c",

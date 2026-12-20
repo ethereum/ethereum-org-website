@@ -73,17 +73,17 @@ Praktik terbaik untuk menghindari hal ini adalah dengan memeriksa URL secara cer
 
 Token penipuan biasanya memiliki kolam likuiditas yang sangat kecil, jika ada, karena penipu tidak ingin mempertaruhkan aset nyata. Misalnya, kolam Uniswap `ARB`/`ETH` menampung sekitar satu juta dolar ([lihat di sini untuk nilai terbarunya](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) dan membeli atau menjual dalam jumlah kecil tidak akan mengubah harganya:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Membeli token yang sah](./uniswap-real.png)
 
 Namun, ketika Anda mencoba membeli token penipuan `wARB`, bahkan pembelian kecil pun akan mengubah harga lebih dari 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Membeli token penipuan](./uniswap-scam.png)
 
 Ini adalah bukti lain yang menunjukkan kepada kita bahwa `wARB` kemungkinan besar bukanlah token yang sah.
 
 3. **Lihat di Etherscan**. Banyak token penipuan telah diidentifikasi dan dilaporkan oleh komunitas. Token semacam itu [ditandai di Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Meskipun Etherscan bukanlah sumber kebenaran yang otoritatif (sudah menjadi sifat jaringan terdesentralisasi bahwa tidak mungkin ada sumber otoritatif untuk legitimasi), token yang diidentifikasi oleh Etherscan sebagai penipuan kemungkinan besar adalah penipuan.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Token penipuan di Etherscan](./etherscan-scam.png)
 
 ## Kesimpulan {#conclusion}
 
