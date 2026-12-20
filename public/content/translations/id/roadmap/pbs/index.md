@@ -1,19 +1,19 @@
 ---
 title: Pemisahan pengusul-pembangun
-description: Pelajari bagaimana dan mengapa validator Ethereum akan memisahkan tanggung jawab pembangunan blok dan penyiaran blok mereka.
+description: Pelajari bagaimana dan mengapa validator Ethereum memisahkan pembangunan blok dari pengusulan blok, dan bagaimana PBS yang tertanam (ePBS) membawanya ke dalam protokol.
 lang: id
 template: roadmap
 ---
 
-Validator [Ethereum](/) saat ini membuat _dan_ menyiarkan blok. Mereka menggabungkan transaksi yang telah mereka dengar melalui jaringan gosip dan mengemasnya ke dalam sebuah blok yang dikirimkan ke rekan-rekan (peers) di jaringan Ethereum. **Pemisahan pengusul-pembangun (PBS)** membagi tugas-tugas ini ke beberapa validator. Pembangun blok menjadi bertanggung jawab untuk membuat blok dan menawarkannya kepada pengusul blok di setiap slot. Pengusul blok tidak dapat melihat isi blok tersebut, mereka hanya memilih yang paling menguntungkan, menerima biaya dari pembangun blok (atau pembangun membayar tawaran kepada pengusul) sebelum mengirimkan blok tersebut ke rekan-rekannya.
+Di [Ethereum](/), sebuah validator dipilih untuk mengusulkan sebuah blok di setiap slot. Seorang pengusul dapat membangun blok secara lokal atau mengambilnya dari pembangun khusus. Pemisahan ini disebut **pemisahan pengusul-pembangun (PBS)**. Di Mainnet saat ini, validator dapat menggunakan [MEV-Boost](https://github.com/flashbots/mev-boost) untuk menerima penawaran melalui relai di luar protokol Ethereum.
 
-Ini adalah peningkatan yang penting karena beberapa alasan. Pertama, ini menciptakan peluang untuk mencegah penyensoran transaksi di tingkat protokol. Kedua, ini mencegah validator hobi kalah bersaing dengan pemain institusional yang dapat mengoptimalkan profitabilitas pembangunan blok mereka dengan lebih baik. Ketiga, ini membantu penskalaan Ethereum dengan memungkinkan peningkatan Danksharding.
+Membawa PBS ke dalam protokol (ePBS) penting karena beberapa alasan. Pertama, ini dapat bekerja sama dengan daftar inklusi untuk menolak penyensoran transaksi di tingkat protokol. Kedua, ini mencegah validator hobi dikalahkan oleh pemain institusional yang dapat mengoptimalkan profitabilitas pembangunan blok mereka dengan lebih baik. Ketiga, ini membantu penskalaan Ethereum dengan memungkinkan peningkatan danksharding.
 
 ## PBS dan ketahanan terhadap penyensoran {#pbs-and-censorship-resistance}
 
-Memisahkan pembangun blok dan pengusul blok membuatnya jauh lebih sulit bagi pembangun blok untuk menyensor transaksi. Hal ini karena kriteria penyertaan yang relatif kompleks dapat ditambahkan untuk memastikan tidak ada penyensoran yang terjadi sebelum blok diusulkan. Karena pengusul blok adalah entitas yang terpisah dari pembangun blok, ia dapat mengambil peran sebagai pelindung terhadap pembangun blok yang melakukan penyensoran.
+Memisahkan pembangunan blok dari pengusulan blok tidak mencegah penyensoran dengan sendirinya. Daftar inklusi adalah salah satu cara untuk mempersulit pembangun untuk mengabaikan transaksi yang valid.
 
-Sebagai contoh, daftar penyertaan (inclusion lists) dapat diperkenalkan sehingga ketika validator mengetahui tentang transaksi tetapi tidak melihatnya disertakan dalam blok, mereka dapat memaksakannya sebagai hal yang wajib ada di blok berikutnya. Daftar penyertaan dihasilkan dari mempool lokal pengusul blok (daftar transaksi yang diketahuinya) dan dikirim ke rekan-rekan mereka tepat sebelum sebuah blok diusulkan. Jika ada transaksi dari daftar penyertaan yang hilang, pengusul dapat menolak blok tersebut, menambahkan transaksi yang hilang sebelum mengusulkannya, atau mengusulkannya dan membiarkannya ditolak oleh validator lain ketika mereka menerimanya. Ada juga versi yang berpotensi lebih efisien dari ide ini yang menegaskan bahwa pembangun harus sepenuhnya memanfaatkan ruang blok yang tersedia dan jika tidak, transaksi ditambahkan dari daftar penyertaan pengusul. Ini masih merupakan area penelitian aktif dan konfigurasi optimal untuk daftar penyertaan belum ditentukan.
+Di bawah daftar inklusi yang ditegakkan oleh pilihan percabangan ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), sebuah komite validator menerbitkan daftar transaksi dari pool transaksi lokal mereka. Validator yang melakukan atestasi memeriksa bahwa blok tersebut menyertakan transaksi yang memenuhi syarat dari daftar yang mereka terima tepat waktu. FOCIL diusulkan untuk peningkatan Hegotá, tetapi pengembang inti menolaknya untuk Hegotá pada bulan Desember 2026.
 
 [Mempool terenkripsi](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) juga dapat membuat pembangun dan pengusul tidak mungkin mengetahui transaksi mana yang mereka sertakan dalam sebuah blok sampai setelah blok tersebut disiarkan.
 
@@ -36,11 +36,11 @@ Individu dapat diberi insentif untuk melakukan staking dengan pool daripada mela
 
 ## PBS dan Danksharding {#pbs-and-danksharding}
 
-Danksharding adalah cara Ethereum akan menskalakan hingga >100.000 transaksi per detik dan meminimalkan biaya untuk pengguna rollup. Ini bergantung pada PBS karena menambah beban kerja bagi pembangun blok, yang harus menghitung bukti untuk data rollup hingga 64 MB dalam waktu kurang dari 1 detik. Ini mungkin akan membutuhkan pembangun khusus yang dapat mendedikasikan perangkat keras yang cukup besar untuk tugas tersebut. Namun, dalam situasi saat ini, pembangunan blok dapat menjadi semakin terpusat di sekitar operator yang lebih canggih dan kuat karena ekstraksi MEV. Pemisahan pengusul-pembangun adalah cara untuk merangkul kenyataan ini dan mencegahnya memberikan kekuatan sentralisasi pada validasi blok (bagian yang penting) atau distribusi imbalan staking. Manfaat sampingan yang luar biasa adalah bahwa pembangun blok khusus juga bersedia dan mampu menghitung bukti data yang diperlukan untuk Danksharding.
+Danksharding adalah cara Ethereum akan berskala hingga >100.000 transaksi per detik dan meminimalkan biaya untuk pengguna rollup. Ini bergantung pada PBS karena ini menambah beban kerja untuk pembangun blok, yang harus menangani jumlah data blob yang jauh lebih besar di setiap slot. Ini mungkin akan mewajibkan pembangun khusus yang dapat mendedikasikan perangkat keras yang cukup besar untuk tugas tersebut. Namun, dalam situasi saat ini, pembangunan blok dapat menjadi semakin terpusat di sekitar operator yang lebih canggih dan kuat karena ekstraksi MEV. Pemisahan pengusul-pembangun adalah cara untuk merangkul kenyataan ini dan mencegahnya memberikan kekuatan sentralisasi pada validasi blok (bagian yang penting) atau distribusi imbalan staking. Manfaat sampingan yang besar adalah bahwa pembangun blok khusus juga bersedia dan mampu mengambil pekerjaan data ekstra yang diwajibkan oleh danksharding.
 
 ## Kemajuan saat ini {#current-progress}
 
-PBS berada dalam tahap penelitian lanjutan, tetapi masih ada beberapa pertanyaan desain penting yang perlu diselesaikan sebelum dapat dibuat prototipenya di klien Ethereum. Belum ada spesifikasi yang difinalisasi. Ini berarti PBS kemungkinan masih satu tahun lagi atau lebih. Periksa [status penelitian](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance) terbaru.
+Pemisahan pengusul-pembangun yang tertanam (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) membawa pemisahan ini ke dalam protokol. Ini adalah fitur utama dari [peningkatan Glamsterdam](/roadmap/glamsterdam/#epbs). Lihat [halaman Glamsterdam](/roadmap/glamsterdam/) untuk jadwal testnet dan Mainnet saat ini.
 
 ## Bacaan Lebih Lanjut {#further-reading}
 
@@ -48,3 +48,5 @@ PBS berada dalam tahap penelitian lanjutan, tetapi masih ada beberapa pertanyaan
 - [Desain pasar biaya yang ramah PBS](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS dan ketahanan terhadap penyensoran](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Daftar penyertaan](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Pemisahan Pengusul-Pembangun yang Tertanam (Enshrined Proposer-Builder Separation)](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Daftar Inklusi yang Ditegakkan oleh Pilihan Percabangan (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

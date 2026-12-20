@@ -27,9 +27,9 @@ Pembaruan Fusaka hanyalah satu langkah dalam tujuan pengembangan jangka panjang 
 
 #### PeerDAS {#peerdas}
 
-Ini adalah _sorotan utama_ dari percabangan Fusaka, fitur utama yang ditambahkan dalam pembaruan ini. Lapisan 2 (L2) saat ini memposting data mereka ke Ethereum dalam blob, tipe data sementara yang dibuat khusus untuk lapisan 2. Sebelum Fusaka, setiap full node harus menyimpan setiap blob untuk memastikan bahwa data tersebut ada. Seiring meningkatnya laju pemrosesan blob, keharusan mengunduh semua data ini menjadi sangat memakan sumber daya.
+Ini adalah _sorotan utama_ dari percabangan Fusaka, fitur utama yang ditambahkan dalam pembaruan ini. Lapisan 2 saat ini memposting data mereka ke Ethereum dalam blob, tipe data sementara yang dibuat khusus untuk lapisan 2. Sebelum Fusaka, setiap full node harus menyimpan setiap blob untuk memastikan bahwa data tersebut ada. Seiring meningkatnya laju pemrosesan blob, keharusan untuk mengunduh semua data ini akan menjadi sangat intensif sumber daya dan tidak dapat dipertahankan.
 
-Dengan [pengambilan sampel ketersediaan data (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice), alih-alih harus menyimpan semua data blob, setiap node akan bertanggung jawab atas sebagian data blob. Blob didistribusikan secara acak dan seragam di seluruh node dalam jaringan dengan setiap full node hanya menyimpan 1/8 dari data, sehingga memungkinkan penskalaan teoretis hingga 8x. Untuk memastikan ketersediaan data, bagian mana pun dari data dapat direkonstruksi dari 50% keseluruhan data yang ada dengan metode yang menurunkan probabilitas data yang salah atau hilang ke tingkat yang dapat diabaikan secara kriptografis (\~satu dari 10<sup>20</sup> hingga satu dari 10<sup>24</sup>).
+Dengan [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), data blob yang diperluas dibagi menjadi beberapa kolom. Node menyimpan kolom yang ditugaskan kepada mereka dan mengambil sampel kolom tambahan dari peer untuk memeriksa ketersediaan. Persyaratan penyimpanan bervariasi berdasarkan node, dan separuh dari kolom mana pun sudah cukup untuk merekonstruksi data lengkap.
 
 Hal ini menjaga persyaratan perangkat keras dan bandwidth untuk node tetap masuk akal sambil memungkinkan penskalaan blob yang menghasilkan lebih banyak skala dengan biaya yang lebih kecil untuk lapisan 2.
 
@@ -51,7 +51,7 @@ Pembaruan terkoordinasi ini umumnya mencakup banyak perubahan, memerlukan banyak
 
 Percabangan hanya parameter blob dapat diatur oleh klien, mirip dengan konfigurasi lain seperti batas gas. Di antara pembaruan besar Ethereum, klien dapat setuju untuk meningkatkan blob `target` dan `max` menjadi mis. 9 dan 12 dan kemudian operator node akan memperbarui untuk mengambil bagian dalam percabangan kecil tersebut. Percabangan hanya parameter blob ini dapat dikonfigurasi kapan saja.
 
-Ketika blob pertama kali ditambahkan ke jaringan dalam pembaruan Dencun, targetnya adalah 3. Itu ditingkatkan menjadi 6 di Pectra dan, setelah Fusaka, itu sekarang dapat ditingkatkan pada tingkat yang berkelanjutan secara independen dari pembaruan jaringan utama ini.
+Ketika blob pertama kali ditambahkan ke jaringan dalam pembaruan Dencun, targetnya adalah 3. Target tersebut ditingkatkan menjadi 6 di Pectra. Sejak Fusaka, target ini dapat ditingkatkan pada tingkat yang berkelanjutan secara independen dari pembaruan jaringan utama ini: BPO1 pada 9 Desember 2025 (target 10, maks 15) dan BPO2 pada 7 Januari 2026 (target 14, maks 21).
 
 ![Grafik yang menunjukkan rata-rata jumlah blob per blok dan peningkatan target seiring dengan pembaruan](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Ya, pembaruan Fusaka memerlukan pembaruan pada [klien eksekusi dan klien konsens
 - **Tidak Ada Tindakan yang Diperlukan untuk ETH Anda**: Setelah pembaruan Fusaka Ethereum, tidak perlu mengonversi atau memperbarui ETH Anda. Saldo akun Anda akan tetap sama, dan ETH yang Anda pegang saat ini akan tetap dapat diakses dalam bentuknya yang ada setelah percabangan keras.
 - **Waspada Penipuan!** <Emoji text="⚠️" /> **siapa pun yang menginstruksikan Anda untuk "memperbarui" ETH Anda sedang mencoba menipu Anda.** Tidak ada yang perlu Anda lakukan sehubungan dengan pembaruan ini. Aset Anda akan tetap sama sekali tidak terpengaruh. Ingat, tetap mendapat informasi adalah pertahanan terbaik terhadap penipuan.
 
-[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/)
+[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/scams/)
 
 ### Ada apa dengan zebra? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Sebagai pengguna atau validator, Anda tidak perlu memperbarui klien Anda untuk s
 
 ### Apa jadwal BPO? {#what-is-the-bpo-schedule}
 
-Jadwal pasti pembaruan BPO akan ditentukan dengan rilis Fusaka. Ikuti [Pengumuman protokol](https://blog.ethereum.org/category/protocol) dan catatan rilis klien Anda.
-
-Contoh bagaimana tampilannya nanti:
+Fusaka diluncurkan dengan dua percabangan BPO yang direncanakan, keduanya sekarang aktif di Mainnet:
 
 - Sebelum Fusaka: target 6, maks 9
-- Pada aktivasi Fusaka: target 6, maks 9
-- BPO1, beberapa minggu setelah aktivasi Fusaka: target 10, maks 15, meningkat dua pertiga
-- BPO2, beberapa minggu setelah BPO1: target 14, maks 21
+- Pada aktivasi Fusaka (3 Desember 2025): target 6, maks 9
+- BPO1 (9 Desember 2025): target 10, maks 15
+- BPO2 (7 Januari 2026): target 14, maks 21
+
+Tidak ada percabangan BPO Mainnet lebih lanjut yang dijadwalkan. Setiap peningkatan di masa mendatang akan diumumkan di [Pengumuman Protokol](https://blog.ethereum.org/category/protocol) dan catatan rilis klien Anda.
 
 ### Apakah ini akan menurunkan biaya di Ethereum (lapisan 1) {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Perubahan ini tidak mengubah cara fungsi klien validator Anda, namun, ini akan m
 
 ### Bagaimana Fusaka memengaruhi persyaratan bandwidth untuk node dan validator? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS membuat perubahan signifikan dalam cara node mentransmisikan data blob. Semua data dibagi menjadi beberapa bagian yang disebut kolom di 128 subnet dengan node yang hanya berlangganan beberapa di antaranya. Jumlah kolom subnet yang harus disimpan oleh node bergantung pada konfigurasi mereka dan jumlah validator yang terhubung. Persyaratan bandwidth aktual akan bergantung pada jumlah blob yang diizinkan dalam jaringan dan jenis node. Pada saat aktivasi Fusaka, target blob tetap sama seperti sebelumnya, tetapi dengan PeerDAS, operator node dapat melihat penurunan penggunaan disk blob dan lalu lintas jaringan mereka. Saat BPO mengonfigurasi jumlah blob yang lebih tinggi dalam jaringan, bandwidth yang diperlukan akan meningkat dengan setiap BPO.
+PeerDAS mengubah cara node menerima data blob. Node berlangganan ke subset dari 128 subnet kolom, bergantung pada konfigurasi mereka dan validator yang mereka layani. Fusaka mempertahankan target blob di angka 6 saat PeerDAS ditayangkan. BPO1 dan BPO2 kemudian menaikkan target masing-masing menjadi 10 dan 14, dengan maksimum 21 blob per blok setelah BPO2. Bandwidth aktual bergantung pada penggunaan blob, persyaratan penyimpanan, dan apakah operator membangun blok secara lokal.
 
-Persyaratan node masih dalam [margin yang disarankan](https://eips.ethereum.org/EIPS/eip-7870) bahkan setelah BPO Fusaka.
+Lihat [rekomendasi perangkat keras](https://eips.ethereum.org/EIPS/eip-7870) untuk panduan tentang penyediaan node.
 
 #### Full node {#full-nodes}
 
-Node reguler tanpa validator apa pun hanya akan berlangganan 4 subnet, menyediakan penyimpanan untuk 1/8 dari data asli. Ini berarti bahwa dengan jumlah data blob yang sama, bandwidth node untuk mengunduhnya akan lebih kecil dengan faktor delapan (8). Penggunaan disk dan bandwidth unduhan blob untuk full node normal mungkin menurun sekitar 80%, menjadi hanya beberapa Mb.
+Sebuah full node tanpa validator menyimpan 4 dari 128 kolom, dan dapat memverifikasi ketersediaan blob tanpa mengunduh setiap kolom. Node ini juga dapat memilih untuk menyimpan lebih dari jumlah minimum.
 
-#### Staker solo {#solo-stakers}
+#### Solo staker {#solo-stakers}
 
-Jika node digunakan untuk klien validator, node tersebut harus menyimpan lebih banyak kolom dan karenanya memproses lebih banyak data. Dengan penambahan validator, node berlangganan setidaknya 8 subnet kolom dan karenanya memproses data dua kali lipat lebih banyak daripada node reguler tetapi masih lebih sedikit daripada sebelum Fusaka. Jika saldo validator di atas 287 ETH, akan semakin banyak subnet yang dilanggan.
+Sebuah node yang melayani validator menyimpan setidaknya 8 kolom. Di atas 256 ETH dari total saldo efektif, node tersebut menyimpan satu kolom lagi untuk setiap tambahan 32 ETH.
 
-Bagi staker solo, ini berarti penggunaan disk dan bandwidth unduhan mereka akan berkurang sekitar 50%. Namun, untuk membangun blok secara lokal dan mengunggah semua blob ke jaringan, diperlukan lebih banyak bandwidth unggahan. Pembangun lokal akan membutuhkan bandwidth unggahan 2-3 kali lebih tinggi dari sebelumnya pada saat Fusaka dan dengan target BPO2 sebesar 15/21 blob, bandwidth unggahan akhir yang diperlukan harus sekitar 5 kali lebih tinggi, pada 100Mbps.
+Operator yang membangun blok secara lokal juga membutuhkan bandwidth unggah yang cukup untuk mendistribusikan blob di dalam blok mereka.
 
 #### Validator besar {#large-validators}
 
-Jumlah subnet yang dilanggan bertambah dengan lebih banyak saldo dan validator yang ditambahkan ke node. Misalnya, sekitar saldo 800 ETH, node menyimpan 25 kolom dan akan membutuhkan sekitar 30% lebih banyak bandwidth unduhan dari sebelumnya. Unggahan yang diperlukan meningkat mirip dengan node reguler dan setidaknya diperlukan 100Mbps.
+Seiring bertambahnya total saldo efektif yang dilayani oleh sebuah node, node tersebut harus menyimpan lebih banyak kolom dan membutuhkan lebih banyak bandwidth serta ruang disk.
 
-Pada 4096 ETH, 2 validator saldo maks, node menjadi 'supernode' yang menyimpan semua kolom, karenanya mengunduh dan menyimpan semuanya. Node ini secara aktif menyembuhkan jaringan dengan menyumbangkan kembali data yang hilang tetapi juga membutuhkan lebih banyak bandwidth dan penyimpanan. Dengan target blob akhir menjadi 6 kali lebih tinggi dari sebelumnya, super node harus menyimpan sekitar 600GB data blob ekstra dan memiliki bandwidth unduhan berkelanjutan yang lebih cepat di sekitar 20Mbps.
+Pada 4096 ETH dari total saldo efektif, node tersebut menjadi supernode yang menyimpan seluruh 128 kolom. Supernode dapat membantu peer memulihkan data yang hilang, tetapi membutuhkan lebih banyak bandwidth dan penyimpanan daripada node yang menyimpan subset.
 
-[Baca detail lebih lanjut tentang persyaratan yang diharapkan.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Baca perkiraan bandwidth prapeluncuran.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Perubahan EVM apa yang diimplementasikan? {#what-evm-changes-are-implemented}
 

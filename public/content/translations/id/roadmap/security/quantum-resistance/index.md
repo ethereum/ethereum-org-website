@@ -14,7 +14,7 @@ template: roadmap
 
 Tidak ada komputer kuantum yang didemonstrasikan secara publik yang dapat memecahkan kriptografi Ethereum. Mesin yang lebih kuat suatu hari nanti mungkin dapat memecahkan sebagian darinya, jadi Ethereum bersiap jauh-jauh hari.
 
-Hingga Desember 2026, [target dalam peta jalan pascakuantum Ethereum](https://pq.ethereum.org/plan/) adalah paruh pertama tahun 2027 untuk transaksi tahan kuantum di Mainnet. Ini adalah target, bukan tanggal pasti. Dompet, aplikasi, dan pengguna akan beralih ke metode baru setelah itu.
+Per Desember 2026, [target dalam rencana pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) adalah paruh pertama tahun 2027 untuk lapisan dasar Ethereum pasca-kuantum. Ini adalah target untuk jaringan, bukan tenggat waktu bagi pengguna dompet. Dompet, aplikasi, dan pengguna akan beralih seiring berjalannya waktu.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Meningkatkan lebih awal ibarat mengganti kunci sebelum ada yang memiliki kunci y
 
 ## Bagaimana Ethereum bersiap? {#the-plan}
 
-Ethereum berencana untuk mengganti bagian-bagian yang berisiko dengan metode berdasarkan fungsi hash. Ini adalah jenis kriptografi yang sudah digunakan Ethereum, dan yang belum diketahui dapat dipecahkan oleh komputer kuantum. Pekerjaan ini mencakup tiga area.
+Ethereum berencana untuk mengganti bagian-bagian yang berisiko dengan metode berdasarkan fungsi hash. Ini adalah jenis kriptografi yang sudah digunakan Ethereum, dan diharapkan tetap aman terhadap komputer kuantum jika digunakan dengan parameter yang cukup besar. Pekerjaan ini mencakup tiga area.
 
 ### Melindungi akun {#protecting-accounts}
 
-Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Tujuannya adalah agar Anda tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Beberapa aplikasi, seperti protokol DeFi dan bridge, mungkin juga memerlukan pembaruan keamanan mereka sendiri.
+Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Tujuannya adalah agar Anda tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Menambahkan jenis tanda tangan baru saja tidak cukup: kunci asli akun juga harus dipensiunkan agar tidak dapat melewati kunci yang baru. Perubahan yang [dijadwalkan untuk peningkatan Hegotá](/roadmap/hegota/#other-scheduled-changes) dirancang untuk memungkinkan hal tersebut. Beberapa aplikasi, seperti protokol DeFi dan jembatan, mungkin juga memerlukan pembaruan keamanannya sendiri.
 
 ### Melindungi jaringan {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Validator akan beralih ke tanda tangan tahan kuantum. Tanda tangan ini jauh lebi
 
 ### Melindungi jaringan penskalaan {#protecting-scaling-networks}
 
-Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut dapat dipecahkan oleh komputer kuantum, sehingga metode tersebut akan diganti. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti bridge dan kunci admin.
+Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut, [komitmen KZG](/roadmap/danksharding/#what-is-kzg), dapat diretas oleh komputer kuantum, sehingga akan diganti. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti jembatan dan kunci admin.
 
 ## Kapan perubahan akan terjadi? {#timeline}
 
 Perubahan akan tiba selangkah demi selangkah, melalui beberapa peningkatan jaringan. Peningkatan yang direncanakan masih dapat berubah sebelum ditayangkan.
 
-Hingga Desember 2026, [peta jalan pascakuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan langkah-langkah ini:
+Per Desember 2026, [rencana pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan langkah-langkah berikut:
 
-- **Sekarang**: Para peneliti dan beberapa tim independen sedang membangun dan menguji metode baru di jaringan pengujian.
-- **Kuartal pertama 2027 (direncanakan)**: Langkah pertama, yang memungkinkan dompet mengadopsi jenis tanda tangan baru, dijadwalkan untuk [peningkatan jaringan Hegotá](/roadmap/hegota/).
-- **Paruh pertama 2027 (target)**: Transaksi tahan kuantum di Mainnet, dengan peningkatan untuk validator siap menyusul.
+- **Sekarang**: Tim riset dan klien sedang menguji metode baru di jaringan pengujian.
+- **Kuartal pertama tahun 2027 (diunggulkan)**: [Peningkatan jaringan Hegotá](/roadmap/hegota/) disiapkan untuk memungkinkan akun memilih ikut serta dalam tanda tangan aman kuantum. Yayasan Ethereum lebih memilih untuk merilisnya pada kuartal ini, tetapi pengembang inti belum menetapkan tanggal. Dompet perlu mendukung metode baru sebelum orang dapat menggunakannya.
+- **Tanda tangan validator (belum dipilih)**: Hegotá disiapkan untuk memungkinkan validator mendaftarkan kunci tahan kuantum bersama dengan kunci mereka saat ini ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Mendaftarkan kunci saja tidak mengubah apa pun, tetapi setiap validator perlu mendaftarkan satu kunci sebelum peralihan. Bagaimana validator kemudian beralih, dan apakah itu terjadi di Izar atau peningkatan selanjutnya, masih diputuskan.
+- **Paruh pertama tahun 2027 (target)**: Lapisan dasar Ethereum pasca-kuantum, target yang ditetapkan Ethlabs pada 8 Desember 2026.
 - **Setelah itu**: Dompet, aplikasi, dan pengguna beralih ke metode baru. Ini akan memakan waktu, dan tidak ada tanggal pasti.
 
-Belum ada satu pun dari peningkatan ini yang memiliki tanggal yang dikonfirmasi. Periksa peta jalan untuk informasi terbaru.
+Belum ada satu pun dari peningkatan ini yang memiliki tanggal pasti, dan tidak ada yang menjadi tenggat waktu bagi pengguna dompet.
 
 ## Apa yang perlu dilakukan pengguna? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Jika Anda memegang ETH dalam jumlah yang signifikan, atau memegang kunci untuk o
 
 - **"Komputer kuantum sudah bisa mencuri kripto."** Tidak ada komputer kuantum yang didemonstrasikan secara publik yang dapat memecahkan tanda tangan yang melindungi akun Ethereum.
 - **"Komputer kuantum akan menghancurkan seluruh Ethereum."** Hanya sebagian kriptografinya yang berisiko. Fungsi hash yang digunakan metode baru Ethereum belum diketahui dapat dipecahkan oleh komputer kuantum.
-- **"Ethereum akan sepenuhnya tahan kuantum pada paruh pertama tahun 2027."** Itu adalah target saat ini untuk peningkatan jaringan, bukan tanggal pasti. Dompet, aplikasi, dan pengguna akan beralih setelah itu.
+- **"Semua orang harus beralih dompet pada paruh pertama tahun 2027."** Tidak. [Rencana pasca-kuantum Ethereum](https://pq.ethereum.org/plan/) menetapkan target untuk lapisan dasar Ethereum, bukan tenggat waktu bagi semua dompet, aplikasi, atau pengguna untuk beralih. [Sebagian besar pemegang belum perlu bertindak hari ini](https://pq.ethereum.org/for-you/).
 - **"Saya perlu membeli dompet atau token yang aman dari kuantum."** Tidak ada yang perlu Anda beli. Waspadalah terhadap siapa pun yang menjualnya.
 - **"Saya harus memindahkan semua token saya ke alamat baru."** Rencananya adalah membiarkan Anda menyimpan akun Anda dan mengubah cara pengamanannya.
 

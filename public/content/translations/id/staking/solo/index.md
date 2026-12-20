@@ -60,7 +60,7 @@ Sejak peningkatan Fusaka memperkenalkan PeerDAS, node staking hanya perlu menyim
 <ExpandableCard title="Manajemen kunci yang aman" eventCategory="SoloStaking" eventName="clicked secure key management">
 Sama seperti bagaimana kunci privat mengamankan alamat Ethereum Anda, Anda perlu membuat kunci khusus untuk validator Anda. Anda harus memahami cara menjaga frasa benih (seed phrase) atau kunci privat apa pun agar tetap aman dan terlindungi.{' '}
 
-[Keamanan Ethereum dan pencegahan penipuan](/security/)
+[Keamanan Ethereum dan pencegahan penipuan](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Pemeliharaan" eventCategory="SoloStaking" eventName="clicked maintenance">

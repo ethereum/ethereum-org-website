@@ -97,7 +97,7 @@ Keamanan Ethereum berasal dari [Bukti Kepemilikan (PoS)](/glossary/#pos). Sistem
 
 Masalah keamanan yang berkaitan dengan NFT paling sering terkait dengan penipuan phishing, kerentanan kontrak pintar, atau kesalahan pengguna (seperti secara tidak sengaja mengekspos kunci privat), sehingga keamanan dompet yang baik sangat penting bagi pemilik NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Lebih lanjut tentang keamanan
 </ButtonLink>
 

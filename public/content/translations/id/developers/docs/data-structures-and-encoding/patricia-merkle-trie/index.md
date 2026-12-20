@@ -11,7 +11,7 @@ Struktur data Ethereum adalah 'Trie Merkle Patricia yang dimodifikasi', dinamaka
 
 Trie Merkle Patricia bersifat deterministik dan dapat diverifikasi secara kriptografi: Satu-satunya cara untuk menghasilkan akar state adalah dengan menghitungnya dari setiap potongan individu dari state, dan dua state yang identik dapat dengan mudah dibuktikan demikian dengan membandingkan hash akar dan hash yang mengarah kepadanya (_bukti Merkle_). Sebaliknya, tidak ada cara untuk membuat dua state yang berbeda dengan hash akar yang sama, dan setiap upaya untuk memodifikasi state dengan nilai yang berbeda akan menghasilkan hash akar state yang berbeda. Secara teoretis, struktur ini memberikan 'solusi ideal' efisiensi `O(log(n))` untuk penyisipan, pencarian, dan penghapusan.
 
-Ethereum berencana untuk mengganti trie ini dengan pohon state baru, yang saat ini diusulkan sebagai pohon biner terpadu dalam [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Proposal sebelumnya untuk menggunakan [pohon Verkle](/roadmap/verkle-trees/) telah dikesampingkan.
+Ethereum berencana untuk mengganti trie ini dengan pohon state baru, yang saat ini diusulkan sebagai pohon biner terpartisi dalam [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Sebuah proposal sebelumnya untuk menggunakan [pohon Verkle](/roadmap/verkle-trees/) telah dikesampingkan.
 
 ## Prasyarat {#prerequisites}
 
@@ -22,7 +22,7 @@ Untuk lebih memahami halaman ini, akan sangat membantu jika Anda memiliki penget
 Dalam trie radix dasar, setiap node terlihat sebagai berikut:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Di mana `i_0 ... i_n` mewakili simbol-simbol alfabet (sering kali biner atau hex), `value` adalah nilai terminal pada node, dan nilai-nilai di slot `i_0, i_1 ... i_n` adalah `NULL` atau penunjuk ke (dalam kasus kita, hash dari) node lain. Ini membentuk penyimpanan `(key, value)` dasar.
@@ -170,7 +170,7 @@ Misalkan kita menginginkan trie yang berisi empat pasangan jalur/nilai `('do', '
 Pertama, kita mengonversi jalur dan nilai menjadi `bytes`. Di bawah ini, representasi byte aktual untuk _jalur_ dilambangkan dengan `<>`, meskipun _nilai_ masih ditampilkan sebagai string, dilambangkan dengan `''`, untuk pemahaman yang lebih mudah (mereka juga sebenarnya akan menjadi `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Pertama, kita mengonversi jalur dan nilai menjadi `bytes`. Di bawah ini, represe
 Sekarang, kita membangun trie semacam itu dengan pasangan kunci/nilai berikut di DB yang mendasarinya:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]
