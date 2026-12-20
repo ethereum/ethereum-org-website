@@ -23,7 +23,7 @@ To významně snižuje náklady na rollupy, omezuje růst řetězce a pomáhá p
 - **Pro vaše ETH není vyžadována žádná akce**: Po aktualizaci Dencun na síti Ethereum není nutné vaše ETH nijak převádět ani aktualizovat. Zůstatky na vašem účtu zůstanou stejné a ETH, které aktuálně držíte, zůstane po hard forku přístupné ve své stávající podobě.
 - **Pozor na podvody!** <Emoji text="⚠️" /> **kdokoli, kdo vás nabádá k „aktualizaci“ vašeho ETH, se vás snaží podvést.** V souvislosti s touto aktualizací nemusíte dělat vůbec nic. Vaše aktiva zůstanou zcela nedotčena. Pamatujte, že nejlepší obranou proti podvodům je být informován.
 
-[Více o tom, jak rozpoznat podvody a jak se jim vyhnout](/security/)
+[Více o tom, jak rozpoznat podvody a jak se jim vyhnout](/security/scams/)
 
 ## Jaký problém řeší aktualizace sítě Dencun? {#network-impact}
 
@@ -69,8 +69,8 @@ Klienti konsensu spravují software _validátoru_, který byl kompletně aktuali
 
 ## Jak Cancún-Deneb (Dencun) ovlivňuje testnety Etherea? {#testnet-impact}
 
-- Devnety, Sepolia a Holesky již prošly aktualizací Dencun a proto-danksharding na nich plně funguje
-- Vývojáři rollupů mohou tyto sítě využít k testování EIP-4844
+- Devnety, Sepolia a Holesky prošly aktualizací Dencun a spustily proto-danksharding. Síť Holesky byla od té doby [ukončena](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia se doporučuje pro testování aplikací a nástrojů, včetně EIP-4844. Hoodi také podporuje bloby a je určen pro testování protokolu a infrastruktury.
 - Většina uživatelů nebude touto změnou na jednotlivých testnetech vůbec ovlivněna
 
 ## Budou nyní všechny transakce na L2 využívat dočasný prostor blobů, nebo si budete moci vybrat? {#calldata-vs-blobs}

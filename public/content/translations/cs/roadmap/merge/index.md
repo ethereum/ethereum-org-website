@@ -54,7 +54,7 @@ _To stojí za zopakování_: Jako uživatel nebo držitel ETH či jakéhokoli ji
 
 Navzdory výměně důkazu prací (PoW) zůstala celá historie Etherea od genesis nedotčena a přechodem na důkaz podílem (PoS) se nezměnila. Jakékoli prostředky držené ve vaší peněžence před Merge jsou přístupné i po Merge. **Z vaší strany není vyžadována žádná akce k aktualizaci.**
 
-[Více o bezpečnosti Etherea](/security/#eth2-token-scam)
+[Více o bezpečnosti Etherea](/security/scams/#fake-upgrades-and-migrations)
 
 ### Provozovatelé uzlů a vývojáři dapp {#node-operators-dapp-developers}
 
@@ -173,11 +173,11 @@ Od aktualizace sítě Šanghaj/Capella mohou nyní stakeři určit <em>adresu pr
 </ExpandableCard>
 
 <ExpandableCard
-title="Mylná představa: &quot;Nyní, když je Merge dokončen a výběry jsou povoleny, by mohli všichni stakeři vystoupit najednou.&quot;"
+title="Mýtus: „Nyní, když je Merge dokončen a výběry jsou povoleny, by všichni stakeři mohli vystoupit najednou.“"
 contentPreview="Nepravda. Výstupy validátorů jsou z bezpečnostních důvodů rychlostně omezeny.">
-Vzhledem k tomu, že aktualizace Šanghaj/Capella umožnila výběry, jsou validátoři motivováni k výběru svého zůstatku ze stakingu nad 32 ETH, protože tyto prostředky nezvyšují výnos a jsou jinak uzamčeny. V závislosti na APR (určené celkovým stakovaným ETH) mohou být motivováni k výstupu svého validátora (nebo validátorů), aby získali zpět celý svůj zůstatek, nebo případně stakovali ještě více pomocí svých odměn, aby získali vyšší výnos.
+Od aktualizace Šanghaj/Capella, která povolila výběry, jsou validátoři s pověřením k výběru `0x01` motivováni k výběru svého zůstatku ze stakingu nad 32 ETH, protože tyto prostředky nezvyšují výnos a jsou jinak uzamčeny. Od aktualizace [Pectra](/roadmap/pectra/maxeb/) mohou validátoři s pověřením `0x02` místo toho nechat svůj zůstatek úročit až do výše 2048 ETH. V závislosti na APR (určené celkovým množstvím stakovaných ETH) mohou být motivováni k výstupu svého validátoru (nebo validátorů), aby získali zpět celý svůj zůstatek, nebo případně stakovali ještě více pomocí svých odměn, aby získali vyšší výnos.
 
-Důležité upozornění: úplné výstupy validátorů jsou protokolem rychlostně omezeny a v každé epoše (každých 6,4 minuty) může vystoupit pouze určitý počet validátorů. Tento limit kolísá v závislosti na počtu aktivních validátorů, ale vychází to tak, že za jediný den může ze sítě vystoupit přibližně 0,33 % z celkového stakovaného ETH.
+Důležitým upozorněním je, že úplné výstupy validátorů jsou protokolem rychlostně omezeny. Od aktualizace Pectra je limit („exit churn“) stanoven ve stakovaných ETH za epochu (každých 6,4 minuty) spíše než v počtu validátorů, takže v jakékoli epoše může odejít pouze malý zlomek celkového staku. [Více o tom, jak funguje exit churn](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 To zabraňuje masovému odlivu stakovaných prostředků. Dále to brání potenciálnímu útočníkovi s přístupem k velké části celkového stakovaného ETH spáchat přestupek podléhající penalizaci a vystoupit/vybrat všechny zůstatky provinilých validátorů ve stejné epoše dříve, než protokol stihne uplatnit penalizaci.
 
@@ -221,7 +221,7 @@ Pro zvědavé, přečtěte si více o tom, [co se stane po Merge](https://youtu.
 
 Původně bylo v plánu pracovat na shardingu před Merge, aby se vyřešila škálovatelnost. S rozmachem [řešení škálování na vrstvě 2 (L2)](/layer-2/) se však priorita přesunula na to, aby se nejprve vyměnil důkaz prací (PoW) za důkaz podílem (PoS).
 
-Plány pro sharding se rychle vyvíjejí, ale vzhledem k vzestupu a úspěchu technologií vrstvy 2 (L2) pro škálování exekuce transakcí se plány shardingu přesunuly k nalezení nejoptimálnějšího způsobu, jak rozložit zátěž ukládání komprimovaných dat volání (call data) z kontraktů rollupů, což umožní exponenciální růst kapacity sítě. To by nebylo možné bez předchozího přechodu na důkaz podílem (PoS).
+Vzhledem k nárůstu a úspěchu technologií vrstvy 2 pro škálování exekuce transakcí se plány na sharding přesunuly k hledání nejoptimálnějšího způsobu rozložení zátěže spojené s ukládáním dat rollupů, nejprve pomocí blobů ([proto-danksharding](/roadmap/danksharding/)) a poté pomocí vzorkování dostupnosti dat ([PeerDAS](/roadmap/fusaka/peerdas/)), což umožňuje exponenciální růst kapacity sítě. To by nebylo možné bez předchozího přechodu na důkaz podílem.
 
 <ButtonLink href="/roadmap/danksharding/">
   Sharding

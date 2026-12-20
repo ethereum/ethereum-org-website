@@ -11,7 +11,7 @@ Datová struktura Etherea je „upravená Merkle-Patricia trie“, pojmenovaná 
 
 Merkle-Patricia trie je deterministická a kryptograficky ověřitelná: Jediný způsob, jak vygenerovat kořen stavu (state root), je vypočítat jej z každé jednotlivé části stavu, a o dvou identických stavech to lze snadno dokázat porovnáním kořenového hashe a hashů, které k němu vedly (_Merkleův důkaz_). Naopak neexistuje způsob, jak vytvořit dva různé stavy se stejným kořenovým hashem, a jakýkoli pokus o úpravu stavu s jinými hodnotami bude mít za následek jiný kořenový hash stavu. Teoreticky tato struktura poskytuje „svatý grál“ efektivity `O(log(n))` pro vkládání, vyhledávání a mazání.
 
-Ethereum plánuje nahradit tuto trii novým stavovým stromem, který je v současnosti navržen jako sjednocený binární strom v [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Dřívější návrh na použití [Verkleova stromu](/roadmap/verkle-trees/) byl odložen.
+Ethereum plánuje nahradit tuto trii novým stavovým stromem, v současnosti navrhovaným jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Dřívější návrh na použití [Verkleova stromu](/roadmap/verkle-trees/) byl odložen.
 
 ## Předpoklady {#prerequisites}
 
@@ -22,7 +22,7 @@ Pro lepší pochopení této stránky by bylo užitečné mít základní znalos
 V základní radixové trii vypadá každý uzel následovně:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Kde `i_0 ... i_n` představují symboly abecedy (často binární nebo hexadecimální), `value` je koncová hodnota v uzlu a hodnoty ve slotech `i_0, i_1 ... i_n` jsou buď `NULL`, nebo ukazatele na (v našem případě hashe) další uzly. To tvoří základní úložiště `(key, value)`.
@@ -170,7 +170,7 @@ Předpokládejme, že chceme trii obsahující čtyři páry cesta/hodnota `('do
 Nejprve převedeme cesty i hodnoty na `bytes`. Níže jsou skutečné bajtové reprezentace pro _cesty_ označeny pomocí `<>`, ačkoli _hodnoty_ jsou pro snazší pochopení stále zobrazeny jako řetězce, označené pomocí `''` (i ty by ve skutečnosti byly `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Nejprve převedeme cesty i hodnoty na `bytes`. Níže jsou skutečné bajtové r
 Nyní vytvoříme takovou trii s následujícími páry klíč/hodnota v podkladové databázi:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]
