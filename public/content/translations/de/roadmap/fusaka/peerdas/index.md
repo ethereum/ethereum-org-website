@@ -69,11 +69,11 @@ Die direkte Auswirkung auf Benutzer (insbesondere L2-Benutzer) sind niedrigere G
 
 ## Blob-Parameter-Only (BPOs) {#bpo}
 
-Das Netzwerk wird theoretisch in der Lage sein, 8-mal mehr Blobs zu verarbeiten, aber Blob-Erhöhungen sind eine Änderung, die ordnungsgemäß getestet und sicher schrittweise ausgeführt werden muss. Testnets bieten genug Vertrauen, um die Funktionen im Mainnet bereitzustellen, aber wir müssen die Stabilität des P2P-Netzwerks sicherstellen, bevor wir eine deutlich höhere Anzahl von Blobs aktivieren. 
+Das Netzwerk kann theoretisch 8-mal mehr Blobs verarbeiten, aber Erhöhungen der Blob-Anzahl sind eine Änderung, die ordnungsgemäß getestet und sicher schrittweise durchgeführt werden muss. Testnetze bieten genug Vertrauen, um die Funktionen im Mainnet bereitzustellen, aber wir müssen die Stabilität des P2P-Netzwerks sicherstellen, bevor wir eine deutlich höhere Anzahl von Blobs aktivieren. 
 
 Um die Zielanzahl von Blobs pro Block schrittweise zu erhöhen, ohne das Netzwerk zu überlasten, führt Fusaka **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**-Forks ein. Im Gegensatz zu regulären Forks, die eine breite Koordination im Ökosystem, Zustimmung und Software-Updates erfordern, sind [BPOs (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) vorprogrammierte Upgrades, die die maximale Anzahl von Blobs im Laufe der Zeit ohne Eingreifen erhöhen.
 
-Das bedeutet, dass unmittelbar nach der Aktivierung von Fusaka und dem Livegang von PeerDAS die Anzahl der Blobs unverändert bleibt. Die Anzahl der Blobs wird sich alle paar Wochen verdoppeln, bis sie ein Maximum von 48 erreicht, während Entwickler überwachen, um sicherzustellen, dass der Mechanismus wie erwartet funktioniert und keine nachteiligen Auswirkungen auf die Knoten hat, die das Netzwerk betreiben.
+Als Fusaka am 3. Dezember 2025 aktiviert wurde und PeerDAS live ging, blieb die Anzahl der Blobs unverändert. Zwei BPO-Forks haben sie dann erhöht: BPO1 am 9. Dezember 2025 (Ziel 10, max. 15) und BPO2 am 7. Januar 2026 (Ziel 14, max. 21). Entwickler überwachen das Netzwerk, um sicherzustellen, dass jede Erhöhung keine negativen Auswirkungen auf die Knoten hat, die es ausführen. Es sind keine weiteren Mainnet-BPO-Forks geplant.
 
 ## Zukünftige Richtungen {#future-directions}
 

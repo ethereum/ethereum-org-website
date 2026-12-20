@@ -99,7 +99,7 @@ Diese verwenden RISC-V-basierte virtuelle Maschinen, um EVM-Bytecode auszuführe
 
 Die zkEVM-L1-Verifizierung ist mit mehreren anderen Punkten der Ethereum-Roadmap verknüpft:
 
-- **Neuer Zustandsbaum**: Ein vereinheitlichter Binärbaum ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), der anstelle des früheren [Verkle-Baum](/roadmap/verkle-trees/)-Designs vorgeschlagen wurde, würde kleinere Witnesses für die zustandslose Verifizierung ermöglichen und ist so konzipiert, dass er leichter zu beweisen ist.
+- **Neuer Zustandsbaum**: Ein partitionierter Binärbaum ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), der anstelle des früheren [Verkle-Baum](/roadmap/verkle-trees/)-Designs vorgeschlagen wurde, würde kleinere Zeugen für die zustandslose Verifizierung ermöglichen und ist so konzipiert, dass er leichter zu beweisen ist
 - **[Zustandslosigkeit](/roadmap/statelessness/)**: Die zkEVM ist ein wichtiger Wegbereiter – mit ZK-Beweisen der Ausführung benötigen Knoten nicht den vollständigen Zustand, um Blöcke zu verifizieren.
 - **[PBS](/roadmap/pbs/)**: Block-Builder könnten potenziell die Beweiserstellung integrieren, oder es könnte ein separater Beweiser-Markt entstehen.
 - **[Single-Slot-Finalität](/roadmap/single-slot-finality/)**: Eine schnellere Beweiserstellung könnte die Single-Slot-Finalität mit kryptografischen Garantien ermöglichen.
