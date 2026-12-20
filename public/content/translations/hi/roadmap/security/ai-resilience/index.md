@@ -114,7 +114,7 @@ AI प्रतिरोध अपनी समयरेखा को [क्व
 5. [EthLib: औपचारिक रूप से सत्यापित इथेरियम प्रिमिटिव्स](https://github.com/ethereum/EthLib) - _GitHub_
 6. [सत्यापित zkEVM प्रोजेक्ट](https://verified-zkevm.org/) - _एथेरियम फाउंडेशन_
 7. [PQAI #2: क्रिप्टोग्राफ़िक वॉर मोड](https://blog.ethereum.org/2026/12/08/pqai-2) - _एथेरियम फाउंडेशन_
-8. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) - _एथेरियम फाउंडेशन_
+8. [इथेरियम की पोस्ट-क्वांटम योजना](https://pq.ethereum.org/plan/) - _एथेरियम फाउंडेशन_
 9. [pqai27 पर प्रारंभिक विचार](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _माइक न्यूडर_
 10. [पोस्ट-क्वांटम और पोस्ट-AI समयसीमा पर एक Ethlabs का दृष्टिकोण](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 
