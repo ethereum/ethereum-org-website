@@ -78,17 +78,31 @@ const sameYear = (a: EventItem, b: EventItem) =>
 const sameType = (a: EventItem, b: EventItem) =>
   a.eventTypes[0] === b.eventTypes[0]
 
+const hasSeriesName = (title: string, series?: EventSeries) =>
+  !!series &&
+  [series.name, ...(series.aliases ?? [])].some((name) =>
+    startsWithName(title, name)
+  )
+
 // Same type too, so a series' side events (e.g. a happy hour) stay separate
-function matchesSeries(
+const matchesSeries = (
   feed: EventItem,
   curated: EventItem,
   series?: EventSeries
-) {
-  if (!series || !sameType(feed, curated)) return false
-  return [series.name, ...(series.aliases ?? [])].some((name) =>
-    startsWithName(feed.title, name)
+) => sameType(feed, curated) && hasSeriesName(feed.title, series)
+
+// The feed types events it has no tag for as "other"; the series name plus its own site root
+// stand in (a root, so side events on shared hosts like Luma stay separate)
+const matchesUntypedSeries = (
+  feed: EventItem,
+  curated: EventItem,
+  series?: EventSeries
+) =>
+  feed.eventTypes[0] === "other" &&
+  hasSeriesName(feed.title, series) &&
+  [curated.link, series?.link].some(
+    (link) => !!link && isSameSiteRoot(feed.link, link)
   )
-}
 
 // The name must end at a word boundary: "Devcon" matches "Devcon IX", not "Devconnect"
 function startsWithName(title: string, name: string) {
@@ -107,7 +121,8 @@ function startsWithName(title: string, name: string) {
 
 /**
  * Overlapping dates, plus the same URL or normalized title, or (same type
- * only) a shared site root or series name.
+ * only) a shared site root or series name. A feed event typed "other" also
+ * matches on series name plus the series' site.
  */
 export function isExactMatch(
   feed: EventItem,
@@ -119,7 +134,8 @@ export function isExactMatch(
     (isSameUrl(feed.link, curated.link) ||
       isSameTitle(feed.title, curated.title) ||
       (sameType(feed, curated) && isSameSiteRoot(feed.link, curated.link)) ||
-      matchesSeries(feed, curated, series))
+      matchesSeries(feed, curated, series) ||
+      matchesUntypedSeries(feed, curated, series))
   )
 }
 

@@ -304,6 +304,82 @@ test.describe("mergeEvents", () => {
     expect(titles).toEqual(["Devcon IX", "Devconnect 2027"])
   })
 
+  test("pairs an untyped feed event by series name and site", () => {
+    const ethconf: EventSeries[] = [
+      {
+        id: "ethconf",
+        name: "ETHConf",
+        link: "https://ethconf.com/",
+        type: "conference",
+        country: "US",
+      },
+    ]
+    const ethconf2027 = edition({
+      series: "ethconf",
+      title: "ETHConf 2027",
+      link: "https://ethconf.com/",
+      city: "New York",
+      startDate: "2027-06-14",
+      endDate: "2027-06-16",
+    })
+    const untyped = { tags: [], eventTypes: ["other" as const] }
+    const feed = [
+      feedEvent({
+        ...untyped,
+        title: "ETHConf",
+        link: "https://ethconf.com/tickets?ref=ETHSTARS",
+        startTime: "2027-06-14T00:00:00+00:00",
+        endTime: "2027-06-15T00:00:00+00:00",
+      }),
+      feedEvent({
+        ...untyped,
+        title: "ETHConf Afterparty",
+        link: "https://luma.com/ethconf-afterparty",
+        startTime: "2027-06-15T00:00:00+00:00",
+        endTime: "2027-06-15T00:00:00+00:00",
+      }),
+    ]
+    const merged = mergeEvents(feed, [ethconf2027], ethconf, {}, NOW)
+    expect(merged.map((e) => [e.title, e.eventTypes[0]])).toEqual([
+      ["ETHConf 2027", "conference"],
+      ["ETHConf Afterparty", "other"],
+    ])
+  })
+
+  test("keeps untyped side events on a shared host separate", () => {
+    const ethcluj: EventSeries[] = [
+      {
+        id: "ethcluj",
+        name: "ETHCluj",
+        link: "https://www.ethcluj.org/",
+        type: "conference",
+        country: "RO",
+      },
+    ]
+    const ethcluj2027 = edition({
+      series: "ethcluj",
+      title: "ETHCluj 2027",
+      link: "https://luma.com/ETHCluj-2027",
+      city: "Cluj-Napoca",
+      startDate: "2027-05-12",
+      endDate: "2027-05-13",
+    })
+    const feed = [
+      feedEvent({
+        tags: [],
+        eventTypes: ["other"],
+        title: "ETHCluj Afterparty",
+        link: "https://luma.com/ethcluj-afterparty",
+        startTime: "2027-05-13T00:00:00+00:00",
+        endTime: "2027-05-13T00:00:00+00:00",
+      }),
+    ]
+    const titles = mergeEvents(feed, [ethcluj2027], ethcluj, {}, NOW).map(
+      (e) => e.title
+    )
+    expect(titles).toEqual(["ETHCluj 2027", "ETHCluj Afterparty"])
+  })
+
   test("drops feed events with unrenderable dates", () => {
     const feed = [feedEvent({ endTime: "invalid" })]
     expect(mergeEvents(feed, [], [], {}, NOW)).toHaveLength(0)
