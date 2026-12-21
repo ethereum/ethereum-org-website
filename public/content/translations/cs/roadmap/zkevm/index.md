@@ -99,7 +99,7 @@ Tyto implementace používají virtuální stroje založené na RISC-V k provád
 
 Verifikace zkEVM na vrstvě 1 souvisí s několika dalšími body plánu Etherea:
 
-- **Nový strom stavu**: Rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), navržený namísto dřívějšího návrhu [Verkle stromu](/roadmap/verkle-trees/), by umožnil menší svědky pro bezstavovou verifikaci a je navržen tak, aby bylo snazší jej dokázat
+- **Nový stavový strom**: Rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), navržený namísto dřívějšího návrhu [Verkle stromu](/roadmap/verkle-trees/), by umožnil menší svědky pro bezstavovou verifikaci a je navržen tak, aby bylo snazší jej dokázat.
 - **[Bezstavovost](/roadmap/statelessness/)**: zkEVM je klíčovým předpokladem – díky ZK důkazům o provedení uzly nepotřebují k verifikaci bloků úplný stav.
 - **[PBS](/roadmap/pbs/)**: Tvůrci bloků by mohli potenciálně integrovat generování důkazů, nebo by mohl vzniknout samostatný trh dokazovatelů.
 - **[Jednoslotová finalita](/roadmap/single-slot-finality/)**: Rychlejší generování důkazů by mohlo umožnit jednoslotovou finalitu s kryptografickými zárukami.
