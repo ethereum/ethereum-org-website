@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/zkevm/index.md",
-  "generatedAt": "2026-11-27T10:15:02.258Z",
-  "rootHash": "88f7f233919a",
+  "generatedAt": "2026-12-21T02:32:13.463Z",
+  "rootHash": "66ebfd63fbf0",
   "tree": {
-    "contentHash": "271e34c6fec1",
-    "anchorHash": "ea23144e79c9",
+    "contentHash": "c409d4968436",
+    "anchorHash": "a441ff5cb5bb",
     "children": {
       "frontmatter:title": {
         "contentHash": "6a3637808297",
@@ -386,8 +386,8 @@
         ]
       },
       "related-upgrades": {
-        "contentHash": "1d1f4d552dce",
-        "anchorHash": "a2944d5bf398",
+        "contentHash": "cad7bc754547",
+        "anchorHash": "ecd424e44b55",
         "labelHash": "a7e9d6c0e7f1",
         "children": {
           "_label": {
@@ -395,12 +395,12 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:5": {
-            "contentHash": "c19bb5373ae5",
+            "contentHash": "fe05714fb800",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "f7b332825bb2",
-            "anchorHash": "d95e7bf1ea74"
+            "contentHash": "70de463e747e",
+            "anchorHash": "858a2069f2b6"
           },
           "prose:6": {
             "contentHash": "ea91f9a064b5",
@@ -596,5 +596,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "06bc72991163f37f2cd8e0916dfd9ae0ee614aff"
 }
