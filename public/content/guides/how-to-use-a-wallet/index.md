@@ -74,6 +74,14 @@ Your address will be the same in all Ethereum projects. You do not need to regis
 
 ## Frequently asked questions {#frequently-asked-questions}
 
+### What is a seed phrase? {#what-is-a-seed-phrase}
+
+A seed phrase, also called a recovery phrase, is a list of words that can restore access to your accounts. You never need to share it to receive ETH or connect to an app. [Learn how to protect your recovery phrase](/security/ethereum/#protect-your-recovery-phrase).
+
+### What if I lose my recovery phrase? {#lost-recovery-phrase}
+
+If you still have access to your wallet, check its backup options before signing out or removing the app. If the phrase was your only recovery method and you no longer have access, support cannot reset it for you. To avoid relying on a single phrase, [see wallets with other recovery options](/security/ethereum/#go-beyond-a-single-key).
+
 ### If I own an ETH address, do I own the same address on other blockchains? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
 You can use the same address on all EVM compatible blockchains (if you have the type of wallet with a recovery phrase). This [list](https://chainlist.org/) will show you which blockchains you can use with the same address. Some blockchains, like Bitcoin, implement a completely separate set of network rules and you will need a different address with a different format. If you have a smart contract wallet you should check its product website for more info on which blockchains are supported.
