@@ -15,13 +15,25 @@ import {
   MAX_PLANNED_PROMPT_BYTES,
   MIN_CONTENT_BUDGET_BYTES,
 } from "../../constants"
-import { keptMarkerLoss, liftUnchangedBlocks } from "../../pipeline"
+import {
+  keptMarkerLoss,
+  liftUnchangedBlocks,
+  numbersKept,
+  stillEnglish,
+  wholeNumbers,
+} from "../../pipeline"
+import { icuNames } from "../verify-structure"
 
 import {
   type CodeBlock,
   extractCodeFencesOnly,
   extractComments,
+  extraLinkTargets,
+  liftReference,
+  liftReferenceLinks,
   liftSectionProse,
+  restoreSectionProse,
+  TRANSLATE_ANEW_TAG,
 } from "./code-block-extractor"
 import { createFileBudget, type FileBudget } from "./cost-meter"
 import { FRONTMATTER_PREFIX } from "./frontmatter"
@@ -33,6 +45,8 @@ import {
   extractJsonSections,
   extractSections,
   sectionCodeLoss,
+  type SectionForPrompt,
+  type SectionReference,
   sectionWireBytes,
 } from "./incremental-translate"
 import { buildCommentPrompt } from "./prompt-builder"
@@ -57,6 +71,8 @@ export interface IncrementalPlan {
   projectedBytes: number
   /** Wire bytes of content being translated (drives the budget) */
   translatableBytes: number
+  /** Revise-reference bytes the plan carries, per section id */
+  referenceSizes: Map<string, number>
   /** Content bytes only, no envelope -- what the model actually renders */
   translatableContentBytes: number
   /** Rules and scaffolding bytes every call carries; glossary terms vary per batch */
@@ -109,6 +125,70 @@ export interface PlanOptions {
 export function planIncrementalBatches(
   options: PlanOptions
 ): IncrementalPlan | null {
+  const base = planBatches(options, false)
+  if (!base || base.overBudget || base.tooManyBatches) return base
+  const tag = `${options.filePath} (${options.locale})`
+  const irreducible = (p: IncrementalPlan) =>
+    p.batches.filter((b) => b.irreducible).length
+  let revised: IncrementalPlan | null = null
+  let reason = ""
+  try {
+    revised = planBatches(options, true)
+  } catch (err) {
+    reason = (err instanceof Error ? err.message : String(err)).split("\n")[0]
+  }
+  if (revised?.tooManyBatches) reason = "batch cap"
+  else if (revised && irreducible(revised) > irreducible(base))
+    reason = "irreducible batch"
+  if (reason)
+    console.warn(`  ${tag}: sent without revise references (${reason})`)
+  if (!revised || reason || revised.referenceSizes.size === 0) return base
+  // Credited the bytes they add, so references never refuse a file
+  const budget = createFileBudget(
+    tag,
+    revised.translatableBytes,
+    Math.max(0, revised.projectedBytes - base.projectedBytes)
+  )
+  return {
+    ...revised,
+    budget,
+    overBudget: revised.projectedBytes > budget.limitBytes,
+  }
+}
+
+/** Items of `items` beyond their count in `have` (multiset difference). */
+function beyond(items: string[], have: string[]): string[] {
+  const left = [...have]
+  return items.filter((x) => {
+    const k = left.indexOf(x)
+    if (k !== -1) left.splice(k, 1)
+    return k === -1
+  })
+}
+
+/**
+ * A JSON value's or frontmatter field's existing translation with each line
+ * still English or missing a number swapped for TRANSLATE_ANEW_TAG; null when
+ * its lines do not mirror old English.
+ */
+function vetLines(english: string, existing: string): string | null {
+  const [en, loc] = [english, existing].map((t) => t.split("\n"))
+  if (en.length !== loc.length) return null
+  return loc
+    .map((line, i) =>
+      /\p{L}/u.test(en[i]) &&
+      (stillEnglish(en[i], line) || !numbersKept([en[i]], [line]))
+        ? TRANSLATE_ANEW_TAG
+        : line
+    )
+    .join("\n")
+}
+
+/** One plan, with or without revise references. */
+function planBatches(
+  options: PlanOptions,
+  revise: boolean
+): IncrementalPlan | null {
   const {
     filePath,
     fileType,
@@ -131,12 +211,49 @@ export function planIncrementalBatches(
     fileType
   )
 
+  const before = new Map(
+    englishAContent === undefined
+      ? []
+      : extract(englishAContent).map((s) => [s.id, s.body])
+  )
+  const current = new Map(extract(localeContent).map((s) => [s.id, s.body]))
+
+  // A unit English modified goes out with its old English and existing
+  // translation, so the model revises the wording instead of replacing it.
+  const references = new Map<string, SectionReference>()
+  // Number tokens old English had that English no longer does
+  const staleNumbers = new Map<string, Set<string>>()
+  for (const section of revise ? sectionList : []) {
+    // No headingText: a markdown section the locale doesn't have yet
+    if (section.action !== "TRANSLATE" || section.headingText === undefined)
+      continue
+    const [english, existing] = [
+      before.get(section.id),
+      current.get(section.id),
+    ]
+    const content = section.content || ""
+    if (!english || !existing?.trim() || english === content) continue
+    if (fileType === "markdown")
+      staleNumbers.set(
+        section.id,
+        new Set(beyond(wholeNumbers(english), wholeNumbers(content)))
+      )
+    // Markdown sections are vetted unit by unit in liftUnchangedBlocks
+    if (fileType === "markdown" && !section.id.startsWith(FRONTMATTER_PREFIX)) {
+      references.set(section.id, { english, existing })
+      continue
+    }
+    // A renamed ICU argument would show the model the old name
+    if (fileType === "json" && icuNames(english) !== icuNames(content)) continue
+    if (stillEnglish(content, existing)) continue
+    const vetted = vetLines(english, existing)
+    if (vetted) references.set(section.id, { english, existing: vetted })
+  }
+
   // Units English left unchanged never reach the model: the locale keeps its
   // wording for them, by marker (see liftUnchangedBlocks).
   const keptBlocks = new Map<string, { kept: string[]; sent: string }>()
   if (fileType === "markdown" && englishAContent !== undefined) {
-    const before = new Map(extract(englishAContent).map((s) => [s.id, s.body]))
-    const current = new Map(extract(localeContent).map((s) => [s.id, s.body]))
     for (const section of sectionList) {
       if (section.action !== "TRANSLATE" || section.headingText === undefined)
         continue
@@ -146,11 +263,15 @@ export function planIncrementalBatches(
         current.get(section.id),
       ]
       if (englishA === undefined || locale === undefined) continue
-      const { prose, kept } = liftUnchangedBlocks(
+      const { prose, kept, reference } = liftUnchangedBlocks(
         section.content || "",
         englishA,
         locale
       )
+      // Only a reference the keep checks vetted unit by unit is offered
+      if (references.has(section.id))
+        if (reference) references.set(section.id, reference)
+        else references.delete(section.id)
       if (kept.length === 0) continue
       section.content = prose
       keptBlocks.set(section.id, { kept, sent: prose })
@@ -192,6 +313,29 @@ export function planIncrementalBatches(
     }
   }
 
+  const sentById = new Map(sectionList.map((s) => [s.id, s.content || ""]))
+  for (const [id, reference] of references) {
+    const sent = sentById.get(id) ?? ""
+    const lifted =
+      fileType === "markdown"
+        ? liftReference(
+            reference,
+            sent,
+            codeBlocks.get(id) ?? [],
+            inlineCode.get(id) ?? [],
+            images.get(id) ?? []
+          )
+        : liftReferenceLinks(reference, sent)
+    // An insert-only edit leaves nothing in it to copy; a delete-only one
+    // nothing to revise, only a deleted unit the model might restore
+    const hasProse = (text: string) =>
+      /\p{L}/u.test(
+        text.replace(/<!--[\s\S]*?-->|<\/?HTML-PLACEHOLDER-[^>]*>/g, "")
+      )
+    if (hasProse(lifted.existing) && hasProse(sent)) references.set(id, lifted)
+    else references.delete(id)
+  }
+
   // Markers are checked against the section exactly as it goes out
   for (const section of sectionList) {
     const keep = keptBlocks.get(section.id)
@@ -201,25 +345,38 @@ export function planIncrementalBatches(
   const translateSections = sectionList.filter((s) => s.action === "TRANSLATE")
   if (translateSections.length === 0) return null
 
+  // A reference that would push its section past the content budget is
+  // dropped: that section is translated as before rather than sent oversize.
+  const withReferences = (budget: number) =>
+    sectionList.map((s) => {
+      const reference = references.get(s.id)
+      if (!reference) return s
+      const revised = { ...s, reference }
+      return sectionWireBytes({ ...revised, content: s.content || "" }) <=
+        budget
+        ? revised
+        : s
+    })
+
   // Build, measure, tighten. Predicting a prompt's size from a budget means
   // every future prompt change can silently break the arithmetic -- the first
   // attempt at this missed the "Sections to translate:" id list and ran 307
   // bytes over. Instead the planner renders the real prompts and shrinks the
   // content budget until no splittable batch exceeds the per-call ceiling.
   const buildPlan = (budget: number): PlannedBatch[] => {
+    const planned = withReferences(budget)
     const batches = batchSections(
-      sectionList.map((s) => ({
+      planned.map((s) => ({
         id: s.id,
         content: s.content || "",
         action: s.action,
         headingText: s.headingText,
+        reference: s.reference,
       })),
       budget
     )
     return batches.map((batch) => {
-      const sections = sectionList.filter((s) =>
-        batch.some((b) => b.id === s.id)
-      )
+      const sections = planned.filter((s) => batch.some((b) => b.id === s.id))
       const prompt = buildIncrementalPrompt({
         filePath,
         fileType,
@@ -240,6 +397,7 @@ export function planIncrementalBatches(
           action: "TRANSLATE",
           headingText: translate[0].headingText,
           level: translate[0].level,
+          reference: translate[0].reference,
         }) > budget
       return {
         prompt,
@@ -295,17 +453,20 @@ export function planIncrementalBatches(
     )
   }
 
-  const translatableBytes = translateSections.reduce(
-    (sum, s) =>
-      sum +
-      sectionWireBytes({
-        id: s.id,
-        content: s.content || "",
-        action: "TRANSLATE",
-        headingText: s.headingText,
-        level: s.level,
-      }),
-    0
+  const wire = (s: SectionForPrompt) =>
+    sectionWireBytes({
+      id: s.id,
+      content: s.content || "",
+      action: "TRANSLATE",
+      headingText: s.headingText,
+      level: s.level,
+      reference: s.reference,
+    })
+  const translatableBytes = translateSections.reduce((n, s) => n + wire(s), 0)
+  const referenceSizes = new Map(
+    withReferences(contentBudget)
+      .filter((s) => s.reference)
+      .map((s) => [s.id, wire(s) - wire({ ...s, reference: undefined })])
   )
   const translatableContentBytes = translateSections.reduce(
     (sum, s) => sum + Buffer.byteLength(s.content || "", "utf-8"),
@@ -340,6 +501,7 @@ export function planIncrementalBatches(
     batches: planned,
     projectedBytes,
     translatableBytes,
+    referenceSizes,
     translatableContentBytes,
     overheadBytes,
     translateCount: translateSections.length,
@@ -359,11 +521,38 @@ export function planIncrementalBatches(
               images.get(id)
             )
             const kept = keptMarkerLoss(keptBlocks.get(id)?.sent ?? "", reply)
-            if (!kept) return code
+            // Links and numbers a reply took from the reference, not the English
+            const revised = referenceSizes.has(id)
+            const stale = revised
+              ? extraLinkTargets(sent, reply).map((t) => `link ${t}`)
+              : []
+            const old = staleNumbers.get(id)
+            if (revised && old?.size)
+              stale.push(
+                ...beyond(
+                  wholeNumbers(
+                    restoreSectionProse(
+                      reply,
+                      inlineCode.get(id),
+                      images.get(id)
+                    )
+                  ),
+                  wholeNumbers(sent)
+                )
+                  .filter((n) => old.has(n))
+                  .map((n) => `number ${n}`)
+              )
+            if (!kept && !stale.length) return code
             return {
-              markers: (code?.markers ?? 0) + 1,
-              spans: code?.spans ?? 0,
-              detail: [code?.detail, kept].filter(Boolean).join(", "),
+              markers: (code?.markers ?? 0) + (kept ? 1 : 0),
+              spans: (code?.spans ?? 0) + stale.length,
+              detail: [
+                code?.detail,
+                kept,
+                ...stale.map((t) => `${t} not in the English`),
+              ]
+                .filter(Boolean)
+                .join(", "),
             }
           }
         : null,

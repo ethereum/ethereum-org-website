@@ -630,6 +630,12 @@ const setsEqual = (a: Set<string>, b: Set<string>) =>
 
 const sorted = (xs: Iterable<string>) => [...xs].sort().join(",")
 
+/** The ICU argument names a message uses, sorted; null when it does not parse. */
+export const icuNames = (message: string) => {
+  const shape = icuShape(message)
+  return shape ? sorted(shape.names) : null
+}
+
 export function verifyJson(
   enRaw: string,
   trRaw: string,
