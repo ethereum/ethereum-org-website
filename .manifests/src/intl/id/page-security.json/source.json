@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security.json",
-  "generatedAt": "2026-12-14T15:05:10.626Z",
-  "rootHash": "8f2703ef8dde",
+  "generatedAt": "2026-12-21T02:32:58.782Z",
+  "rootHash": "19bef9fae849",
   "tree": {
-    "contentHash": "072b6f89e60d",
+    "contentHash": "4a26430b2ef5",
     "anchorHash": "31328c53e74a",
     "children": {
       "page-security-meta-title": {
@@ -390,11 +390,11 @@
         }
       },
       "page-security-future-description-2": {
-        "contentHash": "f3f2092f07ea",
+        "contentHash": "f97de1165623",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "879422e195c9",
+            "contentHash": "77db2af52c98",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -636,5 +636,5 @@
       "page-security-pathway-online-description"
     ]
   },
-  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
+  "sourceCommitSha": "06bc72991163f37f2cd8e0916dfd9ae0ee614aff"
 }
