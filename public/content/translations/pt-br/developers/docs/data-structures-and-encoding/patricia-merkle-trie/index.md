@@ -11,7 +11,7 @@ A estrutura de dados do Ethereum é uma 'trie de Merkle Patricia modificada', no
 
 Uma trie de Merkle Patricia é determinística e verificável criptograficamente: a única maneira de gerar uma raiz de estado é calculando-a a partir de cada parte individual do estado, e dois estados que são idênticos podem ser facilmente provados como tal comparando o hash raiz e os hashes que levaram a ele (_uma prova de Merkle_). Por outro lado, não há como criar dois estados diferentes com o mesmo hash raiz, e qualquer tentativa de modificar o estado com valores diferentes resultará em um hash raiz de estado diferente. Teoricamente, essa estrutura fornece o 'santo graal' da eficiência `O(log(n))` para inserções, pesquisas e exclusões.
 
-O Ethereum planeja substituir essa trie por uma nova árvore de estado, atualmente proposta como uma árvore binária unificada na [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Uma proposta anterior de usar uma [árvore de Verkle](/roadmap/verkle-trees/) foi deixada de lado.
+O Ethereum planeja substituir essa trie por uma nova árvore de estado, atualmente proposta como uma árvore binária particionada na [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Uma proposta anterior de usar uma [árvore de Verkle](/roadmap/verkle-trees/) foi deixada de lado.
 
 ## Pré-requisitos {#prerequisites}
 
@@ -22,7 +22,7 @@ Para entender melhor esta página, seria útil ter conhecimento básico sobre [h
 Em uma trie radix básica, cada nó se parece com o seguinte:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Onde `i_0 ... i_n` representam os símbolos do alfabeto (frequentemente binário ou hexadecimal), `value` é o valor terminal no nó, e os valores nos slots `i_0, i_1 ... i_n` são `NULL` ou ponteiros para (no nosso caso, hashes de) outros nós. Isso forma um armazenamento básico de `(key, value)`.
@@ -170,7 +170,7 @@ Suponha que queremos uma trie contendo quatro pares de caminho/valor `('do', 've
 Primeiro, convertemos caminhos e valores para `bytes`. Abaixo, as representações reais de bytes para _caminhos_ são denotadas por `<>`, embora os _valores_ ainda sejam mostrados como strings, denotados por `''`, para facilitar a compreensão (eles também seriam, na verdade, `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Primeiro, convertemos caminhos e valores para `bytes`. Abaixo, as representaçõ
 Agora, construímos essa trie com os seguintes pares de chave/valor no banco de dados subjacente:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

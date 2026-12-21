@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="الإدارة الآمنة للمفاتيح" eventCategory="SoloStaking" eventName="clicked secure key management">
 تمامًا كما تؤمن المفاتيح الخاصة عنوان إيثيريوم الخاص بك، ستحتاج إلى إنشاء مفاتيح خصيصًا للمُدَقِّق الخاص بك. يجب أن تفهم كيفية الحفاظ على أي عبارات استرداد أو مفاتيح خاصة آمنة ومحمية.{' '}
 
-[أمان إيثيريوم والوقاية من الاحتيال](/security/)
+[أمان إيثيريوم والوقاية من الاحتيال](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="الصيانة" eventCategory="SoloStaking" eventName="clicked maintenance">

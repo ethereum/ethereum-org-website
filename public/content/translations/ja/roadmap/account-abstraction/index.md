@@ -41,6 +41,8 @@ summaryPoints:
 
 たとえば、ウォレットにバックアップ鍵を追加して、プライマリ鍵が侵害された場合に鍵を交換できるようにすることができます。各鍵を異なる方法で保護したり、信頼できる個人間で分散させたりすることで、セキュリティを大幅に向上させることができます。高額のトランザクションに複数の署名を要求したり、トランザクションを信頼できるアドレスに制限したりするなど、追加のウォレットルールにより、鍵の漏洩による被害を軽減できます。
 
+スマート・アカウントが変更できるルールの1つは、署名の確認方法です。たとえば、アカウントは同じアドレスを維持しながら、新しい署名方法を受け入れることができます。資金を移動する権限をまだ持っている古い鍵は、引き続きアクセス手段として残ります。[イーサリアムが量子コンピューターに向けてアカウントをどのように準備しているか](/roadmap/security/quantum-resistance/#protecting-accounts)。
+
 ## より優れたユーザー体験 {#better-user-experience}
 
 アカウント抽象化は、プロトコルレベルでスマート・コントラクト・ウォレットをサポートすることで、ユーザー体験とセキュリティを大幅に向上させます。開発者は自由に革新を起こし、速度と効率のためにトランザクションのバンドルを改善できます。シンプルなスワップはワンクリックの操作になり、使いやすさが大幅に向上します。
@@ -53,17 +55,20 @@ summaryPoints:
 
 ### EIP-4337: プロトコルの変更を伴わないアカウント抽象化 {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337は、イーサリアムのコアプロトコルを変更することなく、ネイティブのスマート・コントラクト・ウォレットのサポートを可能にします。バリデーターによってトランザクションのバンドルに収集される `UserOperation` オブジェクトを導入し、ウォレット開発を簡素化します。EIP-4337のEntryPointコントラクトは2023年3月1日にイーサリアム・メインネットにデプロイされ、2,600万以上のスマートウォレットと1億7,000万以上のUserOperationsの作成を促進しました。
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337)は、イーサリアムのコアプロトコルを変更することなく、スマート・コントラクト・ウォレットを可能にします。ユーザーは`UserOperation`オブジェクトを送信し、バンドラーはそれをトランザクションにパッケージ化してブロックに含めます。ERC-4337のEntryPointコントラクトは、2023年3月に初めてイーサリアム・メインネットにデプロイされました。
 
 ## 現在の進捗状況 {#current-progress}
 
-イーサリアムのペクトラ・アップグレードの一環として、EIP-7702は2025年5月7日に予定されています。EIP-4337は広く採用されており、[2,600万以上のスマートアカウントがデプロイされ、1億7,000万以上のUserOperationsが処理されています](https://www.bundlebear.com/erc4337-overview/all)。
+[EIP-7702](/roadmap/pectra/7702/)は、2025年5月7日のペクトラ・アップグレードで稼働し、既存のEOAがスマート・コントラクトのコードを使用できるようになりました。EIP-4337は広く採用されており、[ERC-4337採用ダッシュボード](https://www.bundlebear.com/erc4337-overview/all)で現在の使用状況を追跡できます。
+
+次のステップは[フレーム・トランザクション](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) であり、これによりアカウントは、何が有効なトランザクションと見なされるか、およびそのガスがどのように支払われるかを自ら決定できるようになります。フレーム・トランザクションは現在、Hegotáアップグレードで予定されていますが、有効化の時期はまだ決まっていません。
 
 ## 参考文献 {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337 ドキュメント](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702 ドキュメント](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141のドキュメント](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337 採用ダッシュボード](https://www.bundlebear.com/erc4337-overview/all)
 - [ヴィタリックの「アカウント抽象化への道 (Road to Account Abstraction)」](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [ソーシャル・リカバリー・ウォレットに関するヴィタリックのブログ](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/dencun/index.md",
-  "generatedAt": "2026-11-27T10:18:21.514Z",
-  "rootHash": "2b278085151e",
+  "generatedAt": "2026-12-20T15:18:01.029Z",
+  "rootHash": "1c91b43cfa98",
   "tree": {
-    "contentHash": "e8f057d9ab89",
-    "anchorHash": "e94caabc7cf9",
+    "contentHash": "2fca7de7e908",
+    "anchorHash": "28f30d5c2291",
     "children": {
       "frontmatter:title": {
         "contentHash": "5c987ca90176",
@@ -68,7 +68,7 @@
       },
       "scam-alert": {
         "contentHash": "675d7779bd7b",
-        "anchorHash": "cd324c2c3d88",
+        "anchorHash": "fa08b532b402",
         "labelHash": "ff2b9359b165",
         "children": {
           "_label": {
@@ -89,7 +89,7 @@
           },
           "link:1": {
             "contentHash": "d108e3435588",
-            "anchorHash": "a66cf66c9cba"
+            "anchorHash": "12a5475159ef"
           }
         },
         "childrenOrder": [
@@ -222,22 +222,32 @@
         ]
       },
       "testnet-impact": {
-        "contentHash": "1cf0268664de",
-        "anchorHash": "4b9f7d802648",
+        "contentHash": "801ab15d131c",
+        "anchorHash": "009a89e81087",
         "labelHash": "093ba3d7f42a",
         "children": {
           "_label": {
             "contentHash": "093ba3d7f42a",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:0": {
-            "contentHash": "521b08b4187f",
+          "prose:1": {
+            "contentHash": "1625e6ddda99",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "53a25cb61867",
+            "anchorHash": "8bb9fce01164"
+          },
+          "prose:2": {
+            "contentHash": "546896f5de53",
             "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:0"
+          "prose:1",
+          "link:0",
+          "prose:2"
         ]
       },
       "calldata-vs-blobs": {
@@ -459,5 +469,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

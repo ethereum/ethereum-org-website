@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/staking/solo/index.md",
-  "generatedAt": "2026-11-27T10:09:12.185Z",
-  "rootHash": "e0d313755acb",
+  "generatedAt": "2026-12-20T15:34:23.959Z",
+  "rootHash": "75ceaa77007b",
   "tree": {
     "contentHash": "a27dab8a3aed",
-    "anchorHash": "148852b48e05",
+    "anchorHash": "a3b069202155",
     "children": {
       "frontmatter:title": {
         "contentHash": "5b7cb5e07235",
@@ -163,7 +163,7 @@
       },
       "considerations-before-staking-solo": {
         "contentHash": "240caabc2eaa",
-        "anchorHash": "6cd2356c1fc1",
+        "anchorHash": "e3dd7afa62b1",
         "labelHash": "99f1709fc257",
         "children": {
           "_label": {
@@ -270,7 +270,7 @@
           },
           "component:5": {
             "contentHash": "68cda52f7491",
-            "anchorHash": "70be3fb3794a",
+            "anchorHash": "72720180695e",
             "children": {
               "attr:title": {
                 "contentHash": "c09a71e211bd",
@@ -290,7 +290,7 @@
               },
               "link:0": {
                 "contentHash": "d9e12940a383",
-                "anchorHash": "a66cf66c9cba"
+                "anchorHash": "ff8160a91cd2"
               }
             },
             "childrenOrder": [
@@ -1108,5 +1108,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

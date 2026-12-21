@@ -60,7 +60,7 @@ Depuis que la mise à jour Fusaka a introduit PeerDAS, un nœud de staking n'a b
 <ExpandableCard title="Gestion sécurisée des clés" eventCategory="SoloStaking" eventName="clicked secure key management">
 Tout comme les clés privées sécurisent votre adresse Ethereum, vous devrez générer des clés spécifiquement pour votre validateur. Vous devez comprendre comment conserver en toute sécurité toute phrase secrète ou clé privée.{' '}
 
-[Sécurité d'Ethereum et prévention des arnaques](/security/)
+[Sécurité d'Ethereum et prévention des arnaques](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Maintenance" eventCategory="SoloStaking" eventName="clicked maintenance">

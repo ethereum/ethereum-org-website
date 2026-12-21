@@ -27,9 +27,9 @@ Fusaka güncellemesi, Ethereum'un uzun vadeli geliştirme hedeflerinde yalnızca
 
 #### PeerDAS {#peerdas}
 
-Bu, Fusaka çatallanmasının _başrol oyuncusu_, bu güncellemede eklenen ana özelliktir. Katman 2'ler (L2) şu anda verilerini Ethereum'a, katman 2'ler için özel olarak oluşturulmuş geçici veri türü olan blob'lar halinde gönderir. Fusaka öncesinde, her tam düğüm verilerin var olduğundan emin olmak için her blob'u depolamak zorundadır. Blob işlem kapasitesi arttıkça, tüm bu verileri indirmek zorunda kalmak savunulamaz derecede kaynak yoğun hale gelir.
+Bu, Fusaka çatallanmasının _başrol oyuncusu_, bu güncellemede eklenen ana özelliktir. Katman 2'ler (L2) şu anda verilerini Ethereum'a, katman 2'ler için özel olarak oluşturulmuş geçici veri türü olan blob'lar halinde gönderir. Fusaka'dan önce, verilerin var olduğundan emin olmak için her tam düğümün her blob'u depolaması gerekiyordu. Blob işlem kapasitesi arttıkça, tüm bu verileri indirmek zorunda kalmak savunulamaz derecede kaynak yoğun hale gelirdi.
 
-[Veri kullanılabilirliği örneklemesi (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice) ile, tüm blob verilerini depolamak zorunda kalmak yerine, her düğüm blob verilerinin bir alt kümesinden sorumlu olacaktır. Blob'lar ağdaki düğümler arasında tekdüze rastgele dağıtılır ve her tam düğüm verilerin yalnızca 1/8'ini tutar, böylece teorik olarak 8 kata kadar ölçeklendirme sağlanır. Verilerin kullanılabilirliğini sağlamak için, verilerin herhangi bir kısmı, yanlış veya eksik veri olasılığını kriptografik olarak ihmal edilebilir bir seviyeye (\~10<sup>20</sup>'de bir ila 10<sup>24</sup>'te bir) düşüren yöntemlerle bütünün mevcut herhangi bir %50'sinden yeniden oluşturulabilir.
+[PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) ile genişletilmiş blob verileri sütunlara bölünür. Düğümler kendilerine atanan sütunları depolar ve kullanılabilirliği kontrol etmek için eşlerden ek sütunlar örnekler. Saklama gereksinimleri düğüme göre değişir ve sütunların herhangi bir yarısı tüm verileri yeniden oluşturmak için yeterlidir.
 
 Bu, düğümler için donanım ve bant genişliği gereksinimlerini makul tutarken, katman 2'ler için daha küçük ücretlerle daha fazla ölçeklendirme sağlayan blob ölçeklendirmesini mümkün kılar.
 
@@ -51,7 +51,7 @@ Bu koordineli güncellemeler genellikle birçok değişiklik içerir, çok fazla
 
 Yalnızca blob parametreli çatallanmalar, gaz limiti gibi diğer yapılandırmalara benzer şekilde istemciler tarafından ayarlanabilir. Büyük Ethereum güncellemeleri arasında, istemciler `target` ve `max` blob'larını örneğin 9 ve 12'ye çıkarmak için anlaşabilir ve ardından düğüm operatörleri bu küçük çatallanmada yer almak için güncelleme yapacaktır. Bu yalnızca blob parametreli çatallanmalar herhangi bir zamanda yapılandırılabilir.
 
-Blob'lar Dencun güncellemesinde ağa ilk eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı ve Fusaka'dan sonra, artık bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir.
+Blob'lar Dencun güncellemesinde ağa ilk eklendiğinde hedef 3'tü. Bu, Pectra'da 6'ya çıkarıldı. Fusaka'dan bu yana, bu büyük ağ güncellemelerinden bağımsız olarak sürdürülebilir bir oranda artırılabilir: 9 Aralık 2025'te BPO1 (hedef 10, maksimum 15) ve 7 Ocak 2026'da BPO2 (hedef 14, maksimum 21).
 
 ![Blok başına ortalama blob sayısını ve güncellemelerle artan hedefleri gösteren grafik](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Evet, Fusaka güncellemesi hem [yürütme istemcilerinde hem de mutabakat istemc
 - **ETH'niz İçin Hiçbir İşlem Gerekmez**: Ethereum Fusaka güncellemesinin ardından ETH'nizi dönüştürmenize veya güncellemenize gerek yoktur. Hesap bakiyeleriniz aynı kalacak ve şu anda elinizde bulunan ETH, sert çatallanmadan sonra mevcut haliyle erişilebilir kalacaktır.
 - **Dolandırıcılıklara Karşı Dikkatli Olun!** <Emoji text="⚠️" /> **Size ETH'nizi "güncellemenizi" söyleyen herkes sizi dolandırmaya çalışıyordur.** Bu güncellemeyle ilgili yapmanız gereken hiçbir şey yoktur. Varlıklarınız tamamen etkilenmeden kalacaktır. Unutmayın, bilgili kalmak dolandırıcılıklara karşı en iyi savunmadır.
 
-[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazlası](/security/)
+[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazlası](/security/scams/)
 
 ### Zebraların olayı ne? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Bir kullanıcı veya doğrulayıcı olarak, her BPO için istemcilerinizi günce
 
 ### BPO takvimi nedir? {#what-is-the-bpo-schedule}
 
-BPO güncellemelerinin kesin takvimi Fusaka sürümleriyle belirlenecektir. [Protokol duyurularını](https://blog.ethereum.org/category/protocol) ve istemcilerinizin sürüm notlarını takip edin.
+Fusaka, her ikisi de şu anda Ana Ağ'da yayında olan planlanmış iki BPO çatallanmasıyla birlikte geldi:
 
-Nasıl görünebileceğine dair örnek:
+- Fusaka'dan önce: hedef 6, maksimum 9
+- Fusaka etkinleştirmesinde (3 Aralık 2025): hedef 6, maksimum 9
+- BPO1 (9 Aralık 2025): hedef 10, maksimum 15
+- BPO2 (7 Ocak 2026): hedef 14, maksimum 21
 
-- Fusaka öncesi: hedef 6, maksimum 9
-- Fusaka etkinleştirmesinde: hedef 6, maksimum 9
-- BPO1, Fusaka etkinleştirmesinden birkaç hafta sonra: hedef 10, maksimum 15, üçte iki oranında artıyor
-- BPO2, BPO1'den birkaç hafta sonra: hedef 14, maksimum 21
+Başka bir Ana Ağ BPO çatallanması planlanmamaktadır. Gelecekteki herhangi bir artış, [Protokol duyurularında](https://blog.ethereum.org/category/protocol) ve istemcilerinizin sürüm notlarında duyurulacaktır.
 
 ### Bu, Ethereum'daki (katman 1) ücretleri düşürecek mi? {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Bu değişiklik doğrulayıcı istemcinizin nasıl çalıştığını değiştir
 
 ### Fusaka, düğümler ve doğrulayıcılar için bant genişliği gereksinimlerini nasıl etkiler? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS, düğümlerin blob verilerini nasıl ilettiği konusunda önemli bir değişiklik yapar. Tüm veriler, düğümlerin yalnızca bazılarına abone olduğu 128 alt ağ boyunca sütun adı verilen parçalara bölünür. Düğümlerin koruması gereken alt ağ sütunlarının miktarı, yapılandırmalarına ve bağlı doğrulayıcı sayısına bağlıdır. Gerçek bant genişliği gereksinimleri, ağda izin verilen blob miktarına ve düğümün türüne bağlı olacaktır. Fusaka etkinleştirildiği anda blob hedefi eskisi gibi kalır, ancak PeerDAS ile düğüm operatörleri blob disk kullanımlarında ve ağ trafiğinde bir azalma görebilirler. BPO'lar ağda daha yüksek sayıda blob yapılandırdıkça, gerekli bant genişliği her BPO ile artacaktır.
+PeerDAS, düğümlerin blob verilerini alma şeklini değiştirir. Düğümler, yapılandırmalarına ve hizmet verdikleri doğrulayıcılara bağlı olarak 128 sütunlu alt ağların bir alt kümesine abone olurlar. PeerDAS yayına girdiğinde Fusaka blob hedefini 6'da tuttu. BPO1 ve BPO2 daha sonra hedefi sırasıyla 10 ve 14'e yükseltti ve BPO2'den sonra blok başına maksimum 21 blob oldu. Gerçek bant genişliği, blob kullanımına, saklama gereksinimlerine ve operatörün blokları yerel olarak oluşturup oluşturmadığına bağlıdır.
 
-Düğüm gereksinimleri, Fusaka BPO'larından sonra bile hala [önerilen marjlar](https://eips.ethereum.org/EIPS/eip-7870) içindedir.
+Bir düğümün tedarik edilmesiyle ilgili rehberlik için [donanım önerilerine](https://eips.ethereum.org/EIPS/eip-7870) bakın.
 
 #### Tam düğümler {#full-nodes}
 
-Herhangi bir doğrulayıcısı olmayan normal düğümler yalnızca 4 alt ağa abone olacak ve orijinal verilerin 1/8'i için koruma sağlayacaktır. Bu, aynı miktarda blob verisiyle, bunları indirmenin düğüm bant genişliğinin sekiz (8) kat daha küçük olacağı anlamına gelir. Normal bir tam düğüm için blob'ların disk kullanımı ve indirme bant genişliği yaklaşık %80 azalarak yalnızca birkaç Mb'a düşebilir.
+Doğrulayıcıları olmayan bir tam düğüm, 128 sütundan 4'ünü saklar ve her sütunu indirmeden blob kullanılabilirliğini doğrulayabilir. Ayrıca minimumdan daha fazlasını depolamayı da seçebilir.
 
 #### Bireysel staker'lar {#solo-stakers}
 
-Düğüm bir doğrulayıcı istemcisi için kullanılıyorsa, daha fazla sütunu koruması ve dolayısıyla daha fazla veriyi işlemesi gerekir. Bir doğrulayıcı eklendiğinde, düğüm en az 8 sütun alt ağına abone olur ve bu nedenle normal bir düğümden iki kat daha fazla veri işler, ancak yine de Fusaka'dan öncesine göre daha azdır. Doğrulayıcı bakiyesi 287 ETH'nin üzerindeyse, giderek daha fazla alt ağa abone olunacaktır.
+Doğrulayıcılara hizmet veren bir düğüm en az 8 sütun saklar. Toplam etkin bakiyenin 256 ETH'nin üzerinde olması durumunda, her ek 32 ETH için bir sütun daha saklar.
 
-Bireysel bir staker için bu, disk kullanımlarının ve indirme bant genişliklerinin yaklaşık %50 oranında azalacağı anlamına gelir. Ancak, blokları yerel olarak oluşturmak ve tüm blob'ları ağa yüklemek için daha fazla yükleme bant genişliğine ihtiyaç vardır. Yerel oluşturucular, Fusaka zamanında eskisinden 2-3 kat daha yüksek yükleme bant genişliğine ihtiyaç duyacak ve 15/21 blob'luk BPO2 hedefiyle, nihai gerekli yükleme bant genişliğinin yaklaşık 5 kat daha yüksek, yani 100 Mbps olması gerekecektir.
+Blokları yerel olarak oluşturan operatörlerin, bloklarındaki blob'ları dağıtmak için yeterli yükleme bant genişliğine de ihtiyacı vardır.
 
 #### Büyük doğrulayıcılar {#large-validators}
 
-Abone olunan alt ağların sayısı, düğüme daha fazla bakiye ve doğrulayıcı eklendikçe artar. Örneğin, yaklaşık 800 ETH bakiyesinde, düğüm 25 sütunu korur ve eskisinden yaklaşık %30 daha fazla indirme bant genişliğine ihtiyaç duyacaktır. Gerekli yükleme normal düğümlere benzer şekilde artar ve en az 100 Mbps gereklidir.
+Bir düğüm tarafından hizmet verilen toplam etkin bakiye arttıkça, daha fazla sütun depolaması gerekir ve daha fazla bant genişliği ile disk alanına ihtiyaç duyar.
 
-4096 ETH'de, 2 maksimum bakiye doğrulayıcısı ile düğüm, tüm sütunları koruyan, dolayısıyla her şeyi indiren ve depolayan bir 'süper düğüm' haline gelir. Bu düğümler eksik verileri geri katarak ağı aktif olarak iyileştirir ancak aynı zamanda çok daha fazla bant genişliği ve depolama gerektirir. Nihai blob hedefinin eskisinden 6 kat daha yüksek olmasıyla, süper düğümlerin yaklaşık 600 GB ekstra blob verisi depolaması ve yaklaşık 20 Mbps'de daha hızlı sürekli indirme bant genişliğine sahip olması gerekecektir.
+Toplam etkin bakiye 4096 ETH'ye ulaştığında, düğüm 128 sütunun tamamını depolayan bir süper düğüm haline gelir. Süper düğümler, eşlerin eksik verileri kurtarmasına yardımcı olabilir, ancak bir alt kümeyi depolayan düğümlerden daha fazla bant genişliğine ve depolamaya ihtiyaç duyar.
 
-[Beklenen gereksinimler hakkında daha fazla ayrıntı okuyun.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Lansman öncesi bant genişliği tahminlerini okuyun.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Hangi EVM değişiklikleri uygulandı? {#what-evm-changes-are-implemented}
 

@@ -33,9 +33,9 @@ Přečtěte si podrobnější informace o EIP-7702 [zde](/roadmap/pectra/7702/)
 
 ### Zvýšení maximálního efektivního zůstatku {#7251}
 
-Současný efektivní zůstatek validátora je přesně 32 ETH. Je to minimální nezbytná částka pro účast na konsensu, ale zároveň maximum, které může jeden validátor vložit jako stake.
+Před aktualizací Pectra byl maximální efektivní zůstatek validátora 32 ETH. To byla minimální nezbytná částka pro účast na konsensu, ale zároveň maximum, které se mohlo započítat do staku jednoho validátora. Celkový zůstatek validátora mohl díky odměnám vzrůst nad 32 ETH, ale cokoli nad 32 ETH se nezapočítávalo do jeho efektivního zůstatku a nepřinášelo žádné další odměny.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) zvyšuje maximální možný efektivní zůstatek na 2048 ETH, což znamená, že jeden validátor nyní může vložit jako stake částku mezi 32 a 2048 ETH. Místo násobků 32 si nyní mohou stakeři zvolit libovolnou částku ETH pro staking a získávat odměny za každé 1 ETH nad minimum. Pokud například zůstatek validátora vzroste díky odměnám na 33 ETH, toto 1 ETH navíc je také považováno za součást efektivního zůstatku a získává odměny.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) zvyšuje maximální možný efektivní zůstatek na 2048 ETH pro validátory s pověřením k výběru `0x02` (s reinvestováním), což znamená, že takový validátor nyní může stakovat mezi 32 a 2048 ETH. Validátoři s pověřením `0x01` si zachovávají maximum 32 ETH. Místo násobků 32 si nyní stakeři mohou vybrat libovolnou částku ETH ke stakování a získávat odměny za každý 1 ETH nad minimum. Pokud například zůstatek validátora vzroste díky odměnám na 33 ETH, tento 1 ETH navíc je také považován za součást efektivního zůstatku a získává odměny.
 
 Výhoda lepšího systému odměn pro validátory je však pouze částí tohoto vylepšení. [Stakeři](/staking/) provozující více validátorů je nyní mohou agregovat do jednoho, což usnadňuje provoz a snižuje režii sítě. Protože každý validátor v Beacon chainu odesílá podpis v každé epoše, požadavky na šířku pásma rostou s větším počtem validátorů a velkým množstvím podpisů k šíření. Agregace validátorů sníží zátěž sítě a otevře nové možnosti škálování při zachování stejné ekonomické bezpečnosti.
 
@@ -55,13 +55,13 @@ K vyřešení tohoto problému zvyšuje [EIP-7623](https://eips.ethereum.org/EIP
 
 ### Výstupy spustitelné z exekuční vrstvy {#7002}
 
-V současné době je výstup validátora a [výběr stakovaných ETH](/staking/withdrawals/) operací vrstvy konsensu, která vyžaduje aktivní klíč validátora, tedy stejný klíč BLS, který validátor používá k plnění aktivních povinností, jako jsou atestace. Pověření k výběru je samostatný studený klíč (cold key), který přijímá vybraný stake, ale nemůže spustit výstup. Jediným způsobem, jak mohou stakeři provést výstup, je odeslat do sítě Beacon chain speciální zprávu podepsanou pomocí aktivního klíče validátora. To je omezující ve scénářích, kdy pověření k výběru a klíč validátora drží různé subjekty, nebo když dojde ke ztrátě klíče validátora.
+Před aktualizací Pectra byl výstup validátora a [výběr stakovaných ETH](/staking/withdrawals/) operací na vrstvě konsensu, která vyžadovala aktivní klíč validátora, stejný klíč BLS, jaký validátor používá k plnění aktivních povinností, jako jsou atestace. Pověření k výběru je samostatný studený klíč (cold key), který přijímá vybraný stake, ale nemůže spustit výstup. Jediným způsobem, jak mohli stakeři vystoupit, bylo odeslat speciální zprávu do sítě Beacon chain podepsanou pomocí aktivního klíče validátora. To bylo omezující ve scénářích, kdy pověření k výběru a klíč validátora drží různé subjekty, nebo když se klíč validátora ztratí.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) zavádí nový kontrakt, který lze použít ke spuštění výstupu pomocí pověření k výběru na exekuční vrstvě. Stakeři budou moci provést výstup svého validátora zavoláním funkce v tomto speciálním kontraktu, aniž by vůbec potřebovali svůj podepisovací klíč validátora nebo přístup k Beacon chainu. Důležité je, že povolení výběrů validátorů onchain umožňuje staking protokoly se sníženými předpoklady důvěry vůči provozovatelům uzlů.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) zavádí nový kontrakt, který lze použít ke spuštění výstupu pomocí pověření k výběru na exekuční vrstvě. Stakeři mohou provést výstup svého validátora zavoláním funkce v tomto speciálním kontraktu, aniž by vůbec potřebovali svůj podepisovací klíč validátora nebo přístup k Beacon chainu. Důležité je, že povolení výběrů validátorů onchain umožňuje staking protokoly se sníženými předpoklady důvěry vůči provozovatelům uzlů.
 
 ### Vklady validátorů onchain {#6110}
 
-Vklady validátorů jsou v současné době zpracovávány pomocí [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), což je funkce na Beacon chainu, která načítá data z exekuční vrstvy. Je to jakýsi technický dluh z dob před aktualizací Merge, kdy byl Beacon chain samostatnou sítí a musel se zabývat reorganizacemi v rámci důkazu prací (PoW). 
+Před aktualizací Pectra byly vklady validátorů zpracovávány pomocí [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), což je funkce na Beacon chainu, která načítá data z exekuční vrstvy. Byl to jakýsi technický dluh z dob před Merge, kdy byl Beacon chain samostatnou sítí a musel se zabývat reorganizacemi důkazu prací. 
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) je nový způsob doručování vkladů z exekuční vrstvy do vrstvy konsensu, který umožňuje okamžité zpracování s menší složitostí implementace. Je to bezpečnější způsob zpracování vkladů, který je nativní pro sloučené Ethereum. Pomáhá také připravit protokol na budoucnost, protože k zavedení uzlu nevyžaduje historické vklady, což je nezbytné pro exspiraci historie.
 
@@ -106,7 +106,7 @@ Ano, aktualizace Pectra vyžaduje aktualizace jak [klientů exekuční vrstvy, t
 - **Pro vaše ETH není vyžadována žádná akce**: Po aktualizaci Etherea Pectra není nutné vaše ETH nijak převádět ani aktualizovat. Zůstatky na vašich účtech zůstanou stejné a ETH, které v současné době držíte, zůstane po hard forku přístupné ve své stávající podobě.
 - **Pozor na podvody!** <Emoji text="⚠️" /> **Kdokoli, kdo vás nabádá k „aktualizaci“ vašeho ETH, se vás snaží podvést.** V souvislosti s touto aktualizací nemusíte dělat vůbec nic. Vaše aktiva zůstanou zcela nedotčena. Pamatujte, že nejlepší obranou proti podvodům je být informován.
 
-[Více o rozpoznávání a předcházení podvodům](/security/)
+[Více o rozpoznávání a předcházení podvodům](/security/scams/)
 
 ## Učíte se raději vizuálně? {#visual-learner}
 

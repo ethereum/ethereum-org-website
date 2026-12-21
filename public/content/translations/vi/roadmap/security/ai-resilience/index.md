@@ -41,7 +41,7 @@ Mật mã học dựa trên các bài toán được cho là rất khó giải. 
 
 Nhưng nó làm tăng thêm sự không chắc chắn về việc các giả định ngày nay sẽ tồn tại được bao lâu. Không giống như một cuộc tấn công lượng tử, một thuật toán tốt hơn sẽ không cần các loại phần cứng mới: nó có thể chạy trên các máy tính phi lượng tử hiện nay ngay khi ai đó tìm ra nó.
 
-Các giả định mật mã học cũng có thể suy yếu đột ngột. Vào tháng 12 năm 2026, các nhà nghiên cứu của Tổ chức Ethereum đã cảnh báo rằng BN254, một đường cong elliptic được sử dụng bởi một số ứng dụng quyền riêng tư và hệ thống bằng chứng không kiến thức, "hiện nên được coi là không an toàn, kể cả đối với các kẻ tấn công cổ điển, phi lượng tử."&#x2060;<sup>[[2]](#further-reading)</sup> Cảnh báo không cho biết điểm yếu được tìm thấy như thế nào. Nó xuất hiện vài ngày sau khi các cơ quan an ninh Hoa Kỳ cho biết các công ty AI đã tiết lộ những khám phá ảnh hưởng đến một số mật mã học đang được sử dụng, đồng thời đánh giá không có mối đe dọa lan rộng, ngay lập tức nào.&#x2060;<sup>[[3]](#further-reading)</sup> Bản thân Ethereum không gặp rủi ro, và ETH cùng các token trong các ví thông thường không cần phải thực hiện hành động nào.
+Các giả định mật mã học cũng có thể suy yếu đột ngột. Vào tháng 12 năm 2026, các nhà nghiên cứu của Tổ chức Ethereum đã cảnh báo rằng BN254, một đường cong elliptic được sử dụng bởi một số ứng dụng quyền riêng tư và hệ thống bằng chứng không kiến thức, "hiện nên được coi là không an toàn, kể cả đối với các kẻ tấn công cổ điển, phi lượng tử."&#x2060;<sup>[[2]](#further-reading)</sup> Cảnh báo không cho biết điểm yếu được tìm thấy như thế nào. Nó xuất hiện vài ngày sau khi các cơ quan an ninh Hoa Kỳ cho biết các công ty AI đã tiết lộ những khám phá ảnh hưởng đến một số mật mã học đang được sử dụng, đồng thời đánh giá không có mối đe dọa tức thời, trên diện rộng nào.&#x2060;<sup>[[3]](#further-reading)</sup> Cảnh báo này không ảnh hưởng đến tính bảo mật của sự đồng thuận của Ethereum hoặc của các tài khoản thông thường, và ETH cùng các token trong các ví thông thường không cần phải thực hiện hành động nào. Những người sử dụng các ứng dụng dựa trên BN254 nên làm theo hướng dẫn của các ứng dụng đó.
 
 ## Cách Ethereum đang ứng phó {#how-ethereum-is-responding}
 
@@ -49,13 +49,13 @@ Câu trả lời của Ethereum đối với AI không phải là một tính n�
 
 ### Mật mã học bảo thủ {#conservative-cryptography}
 
-Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm, vì vậy điều này không thêm giả định mới nào. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, cho tất cả công việc này, bởi vì nó đã chịu đựng được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
+Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm. Các lược đồ chữ ký mới vẫn cần được xem xét cẩn thận về cách chúng sử dụng các hàm đó và cách chúng được triển khai. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, cho tất cả công việc này, bởi vì nó đã chịu đựng được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Động thái tương tự cũng bảo vệ chống lại máy tính lượng tử, đó là lý do tại sao hai mối đe dọa này chia sẻ chung một kế hoạch. Các chữ ký của trình xác thực, tài khoản người dùng và dữ liệu mà các [bản cuộn](/glossary/#rollups) xuất bản đều sẽ chuyển đổi, mặc dù cơ chế chữ ký nào mà các tài khoản sẽ sử dụng vẫn đang được quyết định. [Cách Ethereum đang chuẩn bị cho máy tính lượng tử](/roadmap/security/quantum-resistance/#the-plan) giải thích chi tiết hơn về từng phần.
 
 ### Xác minh hình thức {#formal-verification}
 
-Việc kiểm thử có thể cho thấy mã hoạt động trong các trường hợp mà ai đó đã nghĩ đến để kiểm thử. **Xác minh hình thức** tiến xa hơn: nó sử dụng bằng chứng toán học để chứng minh rằng mã hoạt động chính xác như đặc tả của nó, điều này loại trừ toàn bộ các lớp lỗi cùng một lúc. Điều đó quan trọng hơn khi những kẻ tấn công có thể tìm kiếm lỗi ở tốc độ của máy móc.
+Việc kiểm thử có thể cho thấy mã hoạt động trong các trường hợp mà ai đó đã nghĩ đến để kiểm thử. **Xác minh hình thức** tiến xa hơn: nó sử dụng bằng chứng toán học để cho thấy mã hoạt động chính xác như đặc tả của nó, điều này có thể loại trừ toàn bộ các loại lỗi mà đặc tả và bằng chứng bao hàm. Điều đó quan trọng hơn khi những kẻ tấn công có thể tìm kiếm lỗi ở tốc độ của máy móc.
 
 Các nhà nghiên cứu của Ethereum muốn các thành phần cốt lõi được xác minh hình thức. EthLib là một ví dụ: một thư viện các khối xây dựng của Ethereum, từ các hàm băm và chữ ký đến các quy tắc đồng thuận, với các bằng chứng được máy kiểm tra.&#x2060;<sup>[[5]](#further-reading)</sup> Tổ chức Ethereum cũng hỗ trợ xác minh hình thức cho các zkEVM, các hệ thống chứng minh các giao dịch Ethereum đã được thực thi chính xác, cùng với các hệ thống bằng chứng mà chúng dựa vào.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Một giao thức đơn giản hơn cũng khiến những kẻ tấn công có �
 
 ### Nhiều nhóm độc lập {#independent-teams}
 
-Ethereum chạy trên [một số máy khách được xây dựng độc lập](/developers/docs/nodes-and-clients/client-diversity/), vì vậy một lỗi trong một máy khách sẽ không làm sập toàn bộ mạng lưới. [Chương trình tiền thưởng tìm lỗi](/bug-bounty/) trao thưởng cho bất kỳ ai tìm thấy sự cố và báo cáo nó một cách có trách nhiệm, và các công cụ AI có thể giúp mỗi nhóm này tìm và khắc phục sự cố nhanh hơn.
+Ethereum chạy trên [một số máy khách được xây dựng độc lập](/developers/docs/nodes-and-clients/client-diversity/), điều này giúp hạn chế thiệt hại mà một lỗi trong bất kỳ máy khách nào có thể gây ra. [Chương trình tiền thưởng tìm lỗi](/bug-bounty/) trao thưởng cho bất kỳ ai tìm thấy sự cố và báo cáo nó một cách có trách nhiệm, và các công cụ AI có thể giúp mỗi nhóm này tìm và khắc phục sự cố nhanh hơn.
 
 ## Điều này có ý nghĩa gì đối với bạn {#what-this-means-for-you}
 
@@ -78,12 +78,12 @@ Ethereum chạy trên [một số máy khách được xây dựng độc lập]
 
 ## Dòng thời gian {#timeline}
 
-Khả năng phục hồi trước AI chia sẻ dòng thời gian của nó với [việc chuyển sang mật mã học an toàn lượng tử](/roadmap/security/quantum-resistance/#timeline). Đây là các mục tiêu, không phải cam kết, và chúng có thể thay đổi.
+Khả năng chống chịu AI chia sẻ dòng thời gian của nó với [việc chuyển sang mật mã học an toàn lượng tử](/roadmap/security/quantum-resistance/#timeline). Đây là các mục tiêu cho mạng lưới, không phải là cam kết hay thời hạn cho người dùng ví, và chúng có thể thay đổi.
 
-- **Quý đầu tiên của năm 2027 (theo kế hoạch):** Tổ chức Ethereum ủng hộ việc triển khai bản nâng cấp Hegotá, điều này sẽ cho phép các ví bắt đầu cung cấp các chữ ký an toàn lượng tử&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Nửa đầu năm 2027 (mục tiêu):** các giao dịch kháng lượng tử trên Mạng chính, với bản nâng cấp cho các trình xác thực sẵn sàng theo sau&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Quý đầu tiên của năm 2027 (theo kế hoạch):** Tổ chức Ethereum ủng hộ việc phát hành bản nâng cấp Hegotá, cho phép các tài khoản chọn tham gia vào các chữ ký an toàn lượng tử&#x2060;<sup>[[7]](#further-reading)</sup>
+- **Nửa đầu năm 2027 (mục tiêu):** một lớp cơ sở Ethereum hậu lượng tử, có khả năng chống chịu AI, mục tiêu mà Ethlabs đặt ra vào ngày 8 tháng 12 năm 2026. Cách thức và bản nâng cấp nào mà các trình xác thực chuyển sang các chữ ký an toàn lượng tử vẫn chưa được chọn&#x2060;<sup>[[8]](#further-reading)</sup>
 
-<LinkWithArrow href="https://pq.ethereum.org">Theo dõi những thông tin mới nhất về công việc bảo mật hậu lượng tử và AI của Ethereum</LinkWithArrow>
+<LinkWithArrow href="https://pq.ethereum.org/plan/">Xem thông tin mới nhất về kế hoạch hậu lượng tử của Ethereum</LinkWithArrow>
 
 ## Câu hỏi thường gặp {#faq}
 
@@ -114,7 +114,7 @@ Không. "Hậu AI" là một mục tiêu, không phải là một sự đảm b�
 5. [EthLib: các nguyên thủy Ethereum được xác minh hình thức](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Dự án zkEVM đã được xác minh](https://verified-zkevm.org/) - _Tổ chức Ethereum_
 7. [PQAI #2: Chế độ chiến tranh mật mã học](https://blog.ethereum.org/2026/12/08/pqai-2) - _Tổ chức Ethereum_
-8. [Lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) - _Tổ chức Ethereum_
+8. [Kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) - _Tổ chức Ethereum_
 9. [Những suy nghĩ ban đầu về pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Góc nhìn của Ethlabs về dòng thời gian hậu lượng tử và hậu AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 

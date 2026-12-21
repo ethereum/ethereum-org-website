@@ -97,7 +97,7 @@ NFT 智能合约可以做几件关键的事情：
 
 与 NFT 相关的安全问题通常与网络钓鱼诈骗、智能合约漏洞或用户错误（例如无意中暴露私钥）有关，因此良好的钱包安全性对 NFT 所有者至关重要。
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   了解有关安全性的更多信息
 </ButtonLink>
 

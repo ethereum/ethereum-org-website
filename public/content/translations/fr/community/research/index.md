@@ -91,7 +91,7 @@ La plupart des blocs Ethereum sont actuellement assemblés par un petit nombre d
 
 ### Croissance de l'état et absence d'état {#state-growth-and-statelessness}
 
-Chaque nœud complet stocke l'état d'Ethereum, de sorte que le rythme auquel cet état croît fixe un plancher pour le coût de son fonctionnement. À court terme, la recherche se concentre sur la réévaluation des opérations qui créent de l'état et sur l'expiration de l'historique que les nœuds n'ont plus besoin de conserver. À plus long terme, le plan est de remplacer le trie hexaire Merkle-Patricia d'Ethereum par un arbre binaire qui produit des preuves beaucoup plus petites, et d'évoluer vers l'absence d'état, afin qu'un nœud puisse vérifier les blocs sans détenir l'état complet. Les travaux antérieurs dans ce domaine supposaient des arbres Verkle ; la proposition actuelle est un arbre binaire unifié, qui reprend le barème de gaz des témoins spécifié pour cette ligne de travail antérieure.
+Chaque nœud complet stocke l'état d'Ethereum, de sorte que le rythme auquel cet état croît fixe un plancher pour le coût de son fonctionnement. À court terme, la recherche se concentre sur la réévaluation des opérations qui créent de l'état et sur l'expiration de l'historique que les nœuds n'ont plus besoin de conserver. À plus long terme, le plan est de remplacer le trie de Merkle Patricia hexaire d'Ethereum par un arbre binaire qui produit des preuves beaucoup plus petites, et d'évoluer vers l'absence d'état, afin qu'un nœud puisse vérifier les blocs sans détenir l'état complet. Les travaux antérieurs dans ce domaine supposaient l'utilisation d'arbres Verkle ; la proposition actuelle est un arbre binaire partitionné ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), qui laisse le barème de gaz inchangé.
 
 #### Lectures de base {#background-reading-22}
 
@@ -100,8 +100,8 @@ Chaque nœud complet stocke l'état d'Ethereum, de sorte que le rythme auquel ce
 
 #### Recherches récentes {#recent-research-22}
 
-- [EIP-7864 : État d'Ethereum utilisant un arbre binaire unifié](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762 : Modifications du coût en gaz pour l'absence d'état](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297 : Arbre binaire partitionné](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347 : Migration d'état hors ligne vers le PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Pourquoi l'état décentralisé est important pour Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Cryptographie post-quantique {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Les portefeuilles Ethereum peuvent être des extensions de navigateur, des appli
 #### Lectures de base {#background-reading-7}
 
 - [Introduction aux portefeuilles](/wallets/)
-- [Introduction à la sécurité des portefeuilles](/security/)
+- [Introduction à la sécurité des portefeuilles](/security/ethereum/)
 - [Abstraction de compte](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Sécurité sur Ethresear.ch](https://ethresear.ch/c/security/25)

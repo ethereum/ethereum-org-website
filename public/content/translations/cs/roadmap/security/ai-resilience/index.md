@@ -41,7 +41,7 @@ To neznamená, že umělá inteligence prolomí kryptografii Etherea. Jak říka
 
 Přidává to však nejistotu ohledně toho, jak dlouho budou dnešní předpoklady platit. Na rozdíl od kvantového útoku by lepší algoritmus nepotřeboval nové druhy hardwaru: mohl by běžet na dnešních nekvantových počítačích, jakmile by ho někdo objevil.
 
-Kryptografické předpoklady mohou také náhle oslabit. V prosinci 2026 výzkumníci z Nadace Ethereum varovali, že BN254, eliptická křivka používaná některými aplikacemi pro soukromí a systémy pro důkaz s nulovou znalostí, „by nyní měla být považována za nezabezpečenou, a to i proti klasickým, nekvantovým útočníkům.“&#x2060;<sup>[[2]](#further-reading)</sup> Varování neuvádělo, jak byla slabina nalezena. Přišlo několik dní poté, co americké bezpečnostní agentury uvedly, že společnosti zabývající se umělou inteligencí zveřejnily objevy ovlivňující některou používanou kryptografii, přičemž nevyhodnotily žádnou bezprostřední, rozsáhlou hrozbu.&#x2060;<sup>[[3]](#further-reading)</sup> Samotné Ethereum není v ohrožení a ETH a tokeny v běžných peněženkách nevyžadují žádnou akci.
+Kryptografické předpoklady mohou také náhle oslabit. V prosinci 2026 výzkumníci z Nadace Ethereum varovali, že BN254, eliptická křivka používaná některými aplikacemi pro soukromí a systémy důkazů s nulovou znalostí, „by nyní měla být považována za nezabezpečenou, a to i proti klasickým, nekvantovým útočníkům.“&#x2060;<sup>[[2]](#further-reading)</sup> Varování neuvádělo, jak byla slabina nalezena. Přišlo několik dní poté, co americké bezpečnostní agentury uvedly, že společnosti zabývající se umělou inteligencí zveřejnily objevy ovlivňující některou používanou kryptografii, přičemž nevyhodnotily žádnou bezprostřední, rozsáhlou hrozbu.&#x2060;<sup>[[3]](#further-reading)</sup> Varování neovlivňuje bezpečnost konsensu Etherea ani běžných účtů a ETH a tokeny v běžných peněženkách nevyžadují žádnou akci. Lidé, kteří používají aplikace spoléhající na BN254, by se měli řídit pokyny těchto aplikací.
 
 ## Jak Ethereum reaguje {#how-ethereum-is-responding}
 
@@ -49,13 +49,13 @@ Odpovědí Etherea na umělou inteligenci není jediná funkce. Je to závazek k
 
 ### Konzervativní kryptografie {#conservative-cryptography}
 
-Nadace Ethereum prosazuje přechod na **kryptografii založenou na hashi**, která spoléhá na jedny z nejkonzervativnějších a nejlépe prostudovaných dostupných matematických postupů. Ethereum již závisí na bezpečnosti hashovacích funkcí, takže to nepřidává žádný nový předpoklad. Výzkumníci z Nadace Ethereum doporučují pro veškerou tuto práci Keccak-256, hashovací funkci, kterou Ethereum používá od svého spuštění, protože odolala letům pokusů o prolomení a stále má širokou bezpečnostní rezervu.&#x2060;<sup>[[4]](#further-reading)</sup>
+Nadace Ethereum prosazuje přechod na **kryptografii založenou na hashi**, která spoléhá na jedny z nejkonzervativnějších a nejlépe prostudovaných dostupných matematických postupů. Ethereum již závisí na bezpečnosti hashovacích funkcí. Nová schémata podpisů stále vyžadují pečlivé přezkoumání toho, jak tyto funkce používají a jak jsou implementována. Výzkumníci z Nadace Ethereum doporučují pro veškerou tuto práci Keccak-256, hashovací funkci, kterou Ethereum používá od svého spuštění, protože odolala letům pokusů o její prolomení a stále má širokou bezpečnostní rezervu.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Stejný krok chrání před kvantovými počítači, a proto obě hrozby sdílejí jeden plán. Podpisy validátorů, uživatelské účty a data, která publikují [rollupy](/glossary/#rollups), by všechny přešly na nový systém, ačkoli o tom, jaké schéma podpisu budou účty používat, se stále rozhoduje. [Jak se Ethereum připravuje na kvantové počítače](/roadmap/security/quantum-resistance/#the-plan) vysvětluje každou část podrobněji.
 
 ### Formální verifikace {#formal-verification}
 
-Testování může ukázat, že kód funguje v případech, které někoho napadlo otestovat. **Formální verifikace** jde dále: používá matematický důkaz k prokázání, že se kód chová přesně tak, jak říká jeho specifikace, což vylučuje celé třídy chyb najednou. Na tom záleží více, když útočníci mohou hledat chyby strojovou rychlostí.
+Testování může ukázat, že kód funguje v případech, které někoho napadlo otestovat. **Formální verifikace** jde ještě dál: používá matematický důkaz k tomu, aby ukázala, že se kód chová přesně tak, jak říká jeho specifikace, což může vyloučit celé třídy chyb, které specifikace a důkaz pokrývají. Na tom záleží více, když útočníci mohou hledat chyby strojovou rychlostí.
 
 Výzkumníci Etherea chtějí, aby byly základní komponenty formálně verifikovány. Jedním z příkladů je EthLib: knihovna stavebních bloků Etherea, od hashovacích funkcí a podpisů až po pravidla konsenzu, se strojově kontrolovanými důkazy.&#x2060;<sup>[[5]](#further-reading)</sup> Nadace Ethereum také podporuje formální verifikaci zkEVM, systémů, které dokazují, že transakce na Ethereu byly provedeny správně, spolu se systémy důkazů, na které spoléhají.&#x2060;<sup>[[6]](#further-reading)</sup>
 
@@ -67,7 +67,7 @@ Jednodušší protokol také dává útočníkům méně prostoru k manipulaci. 
 
 ### Mnoho nezávislých týmů {#independent-teams}
 
-Ethereum běží na [několika nezávisle vytvořených klientech](/developers/docs/nodes-and-clients/client-diversity/), takže chyba v jednom z nich neshodí celou síť. [Program odměn za nalezení chyb](/bug-bounty/) odměňuje každého, kdo najde problém a zodpovědně ho nahlásí, a nástroje umělé inteligence mohou pomoci každému z těchto týmů nacházet a opravovat problémy rychleji.
+Ethereum běží na [několika nezávisle vytvořených klientech](/developers/docs/nodes-and-clients/client-diversity/), což pomáhá omezit škody, které může způsobit chyba v kterémkoli z nich. [Program odměn za nalezení chyb](/bug-bounty/) odměňuje každého, kdo najde problém a zodpovědně ho nahlásí, a nástroje umělé inteligence mohou pomoci každému z těchto týmů nacházet a opravovat problémy rychleji.
 
 ## Co to znamená pro vás {#what-this-means-for-you}
 
@@ -78,12 +78,12 @@ Ethereum běží na [několika nezávisle vytvořených klientech](/developers/d
 
 ## Časová osa {#timeline}
 
-Odolnost vůči umělé inteligenci sdílí svou časovou osu s [přechodem na kvantově bezpečnou kryptografii](/roadmap/security/quantum-resistance/#timeline). Jedná se o cíle, nikoli závazky, a mohou se posunout.
+Odolnost vůči AI sdílí svou časovou osu s [přechodem na kvantově bezpečnou kryptografii](/roadmap/security/quantum-resistance/#timeline). Jedná se o cíle pro síť, nikoli o závazky nebo termíny pro uživatele peněženek, a mohou se posunout.
 
-- **První čtvrtletí 2027 (plánováno):** Nadace Ethereum upřednostňuje nasazení upgradu Hegotá, který by peněženkám umožnil začít nabízet kvantově bezpečné podpisy&#x2060;<sup>[[7]](#further-reading)</sup>
-- **První polovina 2027 (cíl):** kvantově odolné transakce na Mainnetu, přičemž upgrade pro validátory bude připraven následovat&#x2060;<sup>[[8]](#further-reading)</sup>
+- **První čtvrtletí 2027 (plánováno):** Nadace Ethereum upřednostňuje vydání upgradu Hegotá, který by účtům umožnil přihlásit se ke kvantově bezpečným podpisům&#x2060;<sup>[[7]](#further-reading)</sup>
+- **První polovina 2027 (cíl):** postkvantová základní vrstva Etherea s odolností vůči AI, cíl, který společnost Ethlabs stanovila 8. prosince 2026. Jak a ve kterém upgradu přejdou validátory na kvantově bezpečné podpisy, zatím nebylo zvoleno&#x2060;<sup>[[8]](#further-reading)</sup>
 
-<LinkWithArrow href="https://pq.ethereum.org">Sledujte nejnovější informace o práci na postkvantové bezpečnosti a bezpečnosti proti umělé inteligenci Etherea</LinkWithArrow>
+<LinkWithArrow href="https://pq.ethereum.org/plan/">Podívejte se na nejnovější informace o postkvantovém plánu Etherea</LinkWithArrow>
 
 ## Často kladené dotazy {#faq}
 

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/research/index.md",
-  "generatedAt": "2026-11-27T10:12:05.814Z",
-  "rootHash": "10e07854f6c4",
+  "generatedAt": "2026-12-20T15:15:22.434Z",
+  "rootHash": "12bf14594ddf",
   "tree": {
-    "contentHash": "907323ff9d88",
-    "anchorHash": "2351022fe2ce",
+    "contentHash": "a6f885de56ea",
+    "anchorHash": "fee5ade703c8",
     "children": {
       "frontmatter:title": {
         "contentHash": "54144186c8d1",
@@ -181,8 +181,8 @@
         ]
       },
       "protocol-research": {
-        "contentHash": "a92fbdfd892c",
-        "anchorHash": "f54103f8c669",
+        "contentHash": "a9f4e8cfc357",
+        "anchorHash": "ab4a84d57ef9",
         "labelHash": "ee3df45a2d34",
         "children": {
           "_label": {
@@ -591,16 +591,24 @@
             ]
           },
           "state-growth-and-statelessness": {
-            "contentHash": "4140af001949",
-            "anchorHash": "dc0700a06423",
+            "contentHash": "e939b4d6f88f",
+            "anchorHash": "e1ddd91c0299",
             "labelHash": "086c7ed61ec6",
             "children": {
               "_label": {
                 "contentHash": "086c7ed61ec6",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "60670c3a3b20",
+              "prose:1": {
+                "contentHash": "f98bf58608e7",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "70de463e747e",
+                "anchorHash": "858a2069f2b6"
+              },
+              "prose:2": {
+                "contentHash": "7302335f6406",
                 "anchorHash": "e3b0c44298fc"
               },
               "background-reading-22": {
@@ -638,8 +646,8 @@
                 ]
               },
               "recent-research-22": {
-                "contentHash": "904785fb56aa",
-                "anchorHash": "a92a955364ea",
+                "contentHash": "12ad09f1994e",
+                "anchorHash": "086731c85624",
                 "labelHash": "0b74f62773b6",
                 "children": {
                   "_label": {
@@ -651,16 +659,16 @@
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:0": {
-                    "contentHash": "92ebecd6c2de",
-                    "anchorHash": "d95e7bf1ea74"
+                    "contentHash": "b788f6246a4b",
+                    "anchorHash": "858a2069f2b6"
                   },
                   "prose:4": {
                     "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:1": {
-                    "contentHash": "2b15c1135a46",
-                    "anchorHash": "dfbd710b1fb5"
+                    "contentHash": "f27931ce0803",
+                    "anchorHash": "bff1b6b7fb83"
                   },
                   "prose:5": {
                     "contentHash": "3973e022e932",
@@ -684,7 +692,9 @@
             },
             "childrenOrder": [
               "_label",
-              "prose:0",
+              "prose:1",
+              "link:0",
+              "prose:2",
               "background-reading-22",
               "recent-research-22"
             ]
@@ -1479,7 +1489,7 @@
       },
       "security": {
         "contentHash": "3c6276dcfee2",
-        "anchorHash": "cea8beec1148",
+        "anchorHash": "1a577924449b",
         "labelHash": "8f6fb4eb7f42",
         "children": {
           "_label": {
@@ -1619,7 +1629,7 @@
           },
           "wallets": {
             "contentHash": "f763ccbf00df",
-            "anchorHash": "a0c4566b1357",
+            "anchorHash": "ab7000451179",
             "labelHash": "e7fd629133a1",
             "children": {
               "_label": {
@@ -1632,7 +1642,7 @@
               },
               "background-reading-7": {
                 "contentHash": "24d1363dfecb",
-                "anchorHash": "c700628ce0ab",
+                "anchorHash": "6dd0ce37f2e8",
                 "labelHash": "2d3a4fec94b0",
                 "children": {
                   "_label": {
@@ -1653,7 +1663,7 @@
                   },
                   "link:1": {
                     "contentHash": "dca48a6456ca",
-                    "anchorHash": "a66cf66c9cba"
+                    "anchorHash": "ff8160a91cd2"
                   },
                   "prose:7": {
                     "contentHash": "3973e022e932",
@@ -3216,5 +3226,5 @@
       "apps-and-tooling"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

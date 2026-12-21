@@ -14,7 +14,7 @@ template: roadmap
 
 Żaden publicznie zaprezentowany komputer kwantowy nie jest w stanie złamać kryptografii Ethereum. Potężniejsze maszyny mogą pewnego dnia złamać jej część, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem.
 
-Według stanu na grudzień 2026 r., [celem na mapie drogowej Ethereum po epoce kwantowej](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 r. dla transakcji odpornych na komputery kwantowe w Sieci głównej. Jest to cel, a nie sztywna data. Portfele, aplikacje i użytkownicy przejdą na nowe metody po tym terminie.
+Według stanu na grudzień 2026 r., [celem w postkwantowym planie Ethereum](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 r. dla postkwantowej warstwy bazowej Ethereum. Jest to cel dla sieci, a nie ostateczny termin dla użytkowników portfeli. Portfele, aplikacje i użytkownicy będą przechodzić na nowe rozwiązania z czasem.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Wczesna aktualizacja jest jak wymiana zamków, zanim ktokolwiek będzie miał pa
 
 ## Jak przygotowuje się Ethereum? {#the-plan}
 
-Ethereum planuje zastąpić zagrożone części metodami opartymi na funkcjach hash. Jest to rodzaj kryptografii, z którego Ethereum już korzysta, a o którym nie wiadomo, by komputery kwantowe mogły go złamać. Prace obejmują trzy obszary.
+Ethereum planuje zastąpić zagrożone części metodami opartymi na funkcjach hash. Jest to rodzaj kryptografii, którego Ethereum już używa i oczekuje się, że pozostanie bezpieczny przed komputerami kwantowymi, jeśli zostanie użyty z wystarczająco dużymi parametrami. Prace obejmują trzy obszary.
 
 ### Ochrona kont {#protecting-accounts}
 
-Planowana aktualizacja pozwoli portfelom na dodawanie nowych typów podpisów, w tym tych odpornych na komputery kwantowe. Celem jest zachowanie istniejącego konta i zmiana sposobu jego zabezpieczenia, zamiast przenoszenia każdego tokena na nowy adres. Niektóre aplikacje, takie jak protokoły DeFi i mosty, mogą również wymagać własnych aktualizacji bezpieczeństwa.
+Planowana aktualizacja pozwoli portfelom na dodawanie nowych typów podpisów, w tym tych odpornych na ataki kwantowe. Celem jest zachowanie istniejącego konta i zmiana sposobu jego zabezpieczenia, zamiast przenoszenia każdego tokena na nowy adres. Dodanie nowego typu podpisu to jednak za mało: oryginalny klucz konta również musi zostać wycofany, aby nie mógł ominąć nowego. Zmiany [zaplanowane w aktualizacji Hegotá](/roadmap/hegota/#other-scheduled-changes) mają to umożliwić. Niektóre aplikacje, takie jak protokoły DeFi i mosty, mogą również wymagać własnych aktualizacji bezpieczeństwa.
 
 ### Ochrona sieci {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Walidatorzy przejdą na podpisy odporne na komputery kwantowe. Są one znacznie 
 
 ### Ochrona sieci skalujących {#protecting-scaling-networks}
 
-Sieci [warstwy 2](/layer-2/) publikują dane w Ethereum, aby każdy mógł je sprawdzić. Metoda, której Ethereum używa do weryfikacji tych danych, mogłaby zostać złamana przez komputer kwantowy, więc zostanie zastąpiona. Każda sieć warstwy 2 będzie również musiała zaktualizować własne systemy, takie jak mosty i klucze administratora.
+Sieci [warstwy 2](/layer-2/) publikują dane w Ethereum, aby każdy mógł je sprawdzić. Metoda, której Ethereum używa do weryfikacji tych danych, [zobowiązania KZG](/roadmap/danksharding/#what-is-kzg), mogłaby zostać złamana przez komputer kwantowy, więc zostanie zastąpiona. Każda sieć warstwy 2 będzie również musiała zaktualizować własne systemy, takie jak mosty i klucze administratora.
 
 ## Kiedy nastąpią zmiany? {#timeline}
 
 Zmiany będą wprowadzane krok po kroku, poprzez kilka aktualizacji sieci. Planowane aktualizacje mogą jeszcze ulec zmianie przed ich wdrożeniem.
 
-Według stanu na grudzień 2026 r., [mapa drogowa Ethereum po epoce kwantowej](https://pq.ethereum.org/plan/) określa następujące kroki:
+Według stanu na grudzień 2026 r., [postkwantowy plan Ethereum](https://pq.ethereum.org/plan/) określa następujące kroki:
 
-- **Teraz**: Badacze i kilka niezależnych zespołów budują i testują nowe metody w sieciach testowych.
-- **Pierwszy kwartał 2027 r. (planowany)**: Pierwszy krok, pozwalający portfelom na przyjęcie nowych typów podpisów, jest zaplanowany w ramach [aktualizacji sieci Hegotá](/roadmap/hegota/).
-- **Pierwsza połowa 2027 r. (cel)**: Transakcje odporne na komputery kwantowe w Sieci głównej, z gotową do wdrożenia aktualizacją dla walidatorów.
+- **Teraz**: Zespoły badawcze i zespoły klientów testują nowe metody w sieciach testowych.
+- **Pierwszy kwartał 2027 r. (preferowany)**: Aktualizacja sieci [Hegotá](/roadmap/hegota/) ma pozwolić kontom na dobrowolne korzystanie z podpisów bezpiecznych przed atakami kwantowymi. Fundacja Ethereum preferuje wdrożenie jej w tym kwartale, ale główni deweloperzy nie ustalili jeszcze daty. Portfele będą musiały obsługiwać nowe metody, zanim ludzie będą mogli z nich korzystać.
+- **Podpisy walidatorów (jeszcze nie wybrano)**: Hegotá ma pozwolić walidatorom na rejestrację kluczy odpornych na ataki kwantowe obok ich obecnych kluczy ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Sama rejestracja klucza niczego nie zmienia, ale każdy walidator będzie musiał go zarejestrować przed przełączeniem. Sposób, w jaki walidatorzy następnie się przełączą, i czy nastąpi to w aktualizacji Izar, czy w późniejszej, jest nadal ustalany.
+- **Pierwsza połowa 2027 r. (cel)**: Postkwantowa warstwa bazowa Ethereum, cel wyznaczony przez Ethlabs 8 grudnia 2026 r.
 - **Po tym terminie**: Portfele, aplikacje i użytkownicy przechodzą na nowe metody. Zajmie to trochę czasu i nie ma ustalonej daty.
 
-Żadna z tych aktualizacji nie ma jeszcze potwierdzonej daty. Sprawdź mapę drogową, aby uzyskać najnowsze informacje.
+Żadna z tych aktualizacji nie ma jeszcze potwierdzonej daty i żadna nie jest ostatecznym terminem dla użytkowników portfeli.
 
 ## Co muszą zrobić użytkownicy? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, przed
 
 - **„Komputery kwantowe mogą już kraść krypto”.** Żaden publicznie zaprezentowany komputer kwantowy nie jest w stanie złamać podpisów chroniących konta Ethereum.
 - **„Komputery kwantowe złamią całe Ethereum”.** Tylko część jego kryptografii jest zagrożona. Nie wiadomo, by funkcje hash, z których korzystają nowe metody Ethereum, mogły zostać złamane przez komputery kwantowe.
-- **„Ethereum będzie w pełni odporne na komputery kwantowe w pierwszej połowie 2027 r.”.** Jest to obecny cel dla aktualizacji sieci, a nie sztywna data. Portfele, aplikacje i użytkownicy przełączą się po tym terminie.
+- **„Każdy musi zmienić portfel do pierwszej połowy 2027 r.”** Nie. [Postkwantowy plan Ethereum](https://pq.ethereum.org/plan/) wyznacza cel dla warstwy bazowej Ethereum, a nie ostateczny termin na zmianę dla wszystkich portfeli, aplikacji czy użytkowników. [Większość posiadaczy nie musi dziś nic robić](https://pq.ethereum.org/for-you/).
 - **„Muszę kupić portfel lub token bezpieczny przed komputerami kwantowymi”.** Nie musisz niczego kupować. Uważaj na każdego, kto to sprzedaje.
 - **„Będę musiał przenieść wszystkie moje tokeny na nowy adres”.** Plan zakłada, że zachowasz swoje konto i zmienisz sposób jego zabezpieczenia.
 

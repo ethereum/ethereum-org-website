@@ -27,9 +27,9 @@ Aktualizacja Fusaka to tylko jeden krok w długoterminowych celach rozwojowych E
 
 #### PeerDAS {#peerdas}
 
-To _główna atrakcja_ rozwidlenia Fusaka, najważniejsza funkcja dodana w tej aktualizacji. Sieci warstwy 2 (L2) obecnie publikują swoje dane w Ethereum w postaci blobów, efemerycznego typu danych stworzonego specjalnie dla warstwy 2. Przed Fusaka każdy pełny węzeł musiał przechowywać każdy blob, aby upewnić się, że dane istnieją. W miarę wzrostu przepustowości blobów konieczność pobierania wszystkich tych danych staje się nieznośnie zasobochłonna.
+To _główna atrakcja_ rozwidlenia Fusaka, najważniejsza funkcja dodana w tej aktualizacji. Sieci warstwy 2 (L2) obecnie publikują swoje dane w Ethereum w postaci blobów, efemerycznego typu danych stworzonego specjalnie dla warstwy 2. Przed Fusaka każdy pełny węzeł musiał przechowywać każdego bloba, aby upewnić się, że dane istnieją. W miarę wzrostu przepustowości blobów konieczność pobierania wszystkich tych danych stałaby się zbyt zasobochłonna do utrzymania.
 
-Dzięki [próbkowaniu dostępności danych (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice), zamiast przechowywać wszystkie dane blobów, każdy węzeł będzie odpowiedzialny za ich podzbiór. Bloby są równomiernie i losowo rozdzielane między węzły w sieci, a każdy pełny węzeł przechowuje tylko 1/8 danych, co umożliwia teoretyczne skalowanie do 8 razy. Aby zapewnić dostępność danych, dowolną ich część można zrekonstruować z dowolnych istniejących 50% całości za pomocą metod, które obniżają prawdopodobieństwo błędnych lub brakujących danych do kryptograficznie pomijalnego poziomu (\~od jednego na 10<sup>20</sup> do jednego na 10<sup>24</sup>).
+Dzięki [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594) rozszerzone dane blobów są dzielone na kolumny. Węzły przechowują przypisane im kolumny i próbkują dodatkowe kolumny od węzłów równorzędnych, aby sprawdzić dostępność. Wymagania dotyczące przechowywania różnią się w zależności od węzła, a dowolna połowa kolumn wystarczy do zrekonstruowania pełnych danych.
 
 Utrzymuje to wymagania sprzętowe i przepustowości dla węzłów na akceptowalnym poziomie, jednocześnie umożliwiając skalowanie blobów, co skutkuje większą skalą i mniejszymi opłatami dla warstwy 2.
 
@@ -51,7 +51,7 @@ Te skoordynowane aktualizacje zazwyczaj obejmują wiele zmian, wymagają wielu t
 
 Rozwidlenia tylko dla parametrów blobów mogą być ustawiane przez klientów, podobnie jak inne konfiguracje, takie jak limit gazu. Pomiędzy głównymi aktualizacjami Ethereum klienci mogą zgodzić się na zwiększenie liczby blobów `target` i `max` do np. 9 i 12, a następnie operatorzy węzłów zaktualizują oprogramowanie, aby wziąć udział w tym drobnym rozwidleniu. Te rozwidlenia tylko dla parametrów blobów mogą być konfigurowane w dowolnym momencie.
 
-Kiedy bloby zostały po raz pierwszy dodane do sieci w aktualizacji Dencun, celem były 3. Liczba ta została zwiększona do 6 w Pectra, a po Fusaka może być teraz zwiększana w zrównoważonym tempie, niezależnie od tych głównych aktualizacji sieci.
+Kiedy bloby zostały po raz pierwszy dodane do sieci w aktualizacji Dencun, celem było 3. Zostało to zwiększone do 6 w Pectra. Od czasu Fusaka można to zwiększać w zrównoważonym tempie niezależnie od tych głównych aktualizacji sieci: BPO1 9 grudnia 2025 r. (cel 10, maks. 15) i BPO2 7 stycznia 2026 r. (cel 14, maks. 21).
 
 ![Wykres przedstawiający średnią liczbę blobów na blok i rosnące cele wraz z aktualizacjami](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Tak, aktualizacja Fusaka wymaga aktualizacji zarówno [klientów warstwy wykonaw
 - **Twoje ETH nie wymaga żadnych działań**: Po aktualizacji Ethereum Fusaka nie ma potrzeby konwertowania ani aktualizowania Twojego ETH. Salda Twoich kont pozostaną takie same, a posiadane obecnie ETH pozostanie dostępne w dotychczasowej formie po twardym rozwidleniu.
 - **Uważaj na oszustwa!** <Emoji text="⚠️" /> **każdy, kto instruuje Cię, aby „zaktualizować” Twoje ETH, próbuje Cię oszukać.** Nie musisz nic robić w związku z tą aktualizacją. Twoje aktywa pozostaną całkowicie nienaruszone. Pamiętaj, że bycie poinformowanym to najlepsza obrona przed oszustwami.
 
-[Więcej o rozpoznawaniu i unikaniu oszustw](/security/)
+[Więcej o rozpoznawaniu i unikaniu oszustw](/security/scams/)
 
 ### O co chodzi z zebrami? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Jako użytkownik lub walidator nie musisz aktualizować swoich klientów dla ka�
 
 ### Jaki jest harmonogram BPO? {#what-is-the-bpo-schedule}
 
-Dokładny harmonogram aktualizacji BPO zostanie określony wraz z wydaniami Fusaka. Śledź [ogłoszenia dotyczące protokołu](https://blog.ethereum.org/category/protocol) oraz informacje o wydaniach swoich klientów.
-
-Przykład, jak to może wyglądać:
+Fusaka została wdrożona z dwoma zaplanowanymi rozwidleniami BPO, z których oba są już aktywne w Sieci głównej:
 
 - Przed Fusaka: cel 6, maks. 9
-- Przy aktywacji Fusaka: cel 6, maks. 9
-- BPO1, kilka tygodni po aktywacji Fusaka: cel 10, maks. 15, wzrost o dwie trzecie
-- BPO2, kilka tygodni po BPO1: cel 14, maks. 21
+- W momencie aktywacji Fusaka (3 grudnia 2025 r.): cel 6, maks. 9
+- BPO1 (9 grudnia 2025 r.): cel 10, maks. 15
+- BPO2 (7 stycznia 2026 r.): cel 14, maks. 21
+
+Nie zaplanowano żadnych dalszych rozwidleń BPO w Sieci głównej. Wszelkie przyszłe wzrosty będą ogłaszane w [Ogłoszeniach dotyczących protokołu](https://blog.ethereum.org/category/protocol) oraz w informacjach o wydaniach Twoich klientów.
 
 ### Czy to obniży opłaty w Ethereum (warstwa 1)? {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Zmiana ta nie wpływa na sposób funkcjonowania klienta walidatora, jednak zapew
 
 ### Jak Fusaka wpływa na wymagania dotyczące przepustowości dla węzłów i walidatorów? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS wprowadza znaczącą zmianę w sposobie przesyłania danych blobów przez węzły. Wszystkie dane są dzielone na części zwane kolumnami w 128 podsieciach, a węzły subskrybują tylko niektóre z nich. Liczba kolumn podsieci, które węzły muszą przechowywać, zależy od ich konfiguracji i liczby podłączonych walidatorów. Rzeczywiste wymagania dotyczące przepustowości będą zależeć od liczby blobów dozwolonych w sieci i typu węzła. W momencie aktywacji Fusaka cel blobów pozostaje taki sam jak wcześniej, ale dzięki PeerDAS operatorzy węzłów mogą zauważyć spadek zużycia dysku przez bloby i ruchu sieciowego. Ponieważ BPO konfigurują większą liczbę blobów w sieci, niezbędna przepustowość będzie rosła z każdym BPO.
+PeerDAS zmienia sposób, w jaki węzły otrzymują dane blobów. Węzły subskrybują podzbiór 128 podsieci kolumn, w zależności od ich konfiguracji i walidatorów, które obsługują. Fusaka utrzymała cel blobów na poziomie 6, gdy PeerDAS został uruchomiony. BPO1 i BPO2 później podniosły cel odpowiednio do 10 i 14, z maksymalnie 21 blobami na blok po BPO2. Rzeczywista przepustowość zależy od wykorzystania blobów, wymagań dotyczących przechowywania oraz tego, czy operator buduje bloki lokalnie.
 
-Wymagania węzłów nadal mieszczą się w [zalecanych marginesach](https://eips.ethereum.org/EIPS/eip-7870) nawet po BPO Fusaka.
+Zobacz [zalecenia sprzętowe](https://eips.ethereum.org/EIPS/eip-7870), aby uzyskać wskazówki dotyczące przygotowania węzła.
 
 #### Pełne węzły {#full-nodes}
 
-Zwykłe węzły bez żadnych walidatorów będą subskrybować tylko 4 podsieci, zapewniając przechowywanie 1/8 oryginalnych danych. Oznacza to, że przy tej samej ilości danych blobów przepustowość węzła potrzebna do ich pobrania byłaby mniejsza ośmiokrotnie (8). Zużycie dysku i przepustowość pobierania blobów dla normalnego pełnego węzła może spaść o około 80%, do zaledwie kilku Mb.
+Pełny węzeł bez walidatorów przechowuje 4 ze 128 kolumn i może weryfikować dostępność blobów bez pobierania każdej kolumny. Może również zdecydować się na przechowywanie większej ilości danych niż minimum.
 
 #### Stakerzy solo {#solo-stakers}
 
-Jeśli węzeł jest używany przez klienta walidatora, musi przechowywać więcej kolumn, a tym samym przetwarzać więcej danych. Po dodaniu walidatora węzeł subskrybuje co najmniej 8 podsieci kolumn, a zatem przetwarza dwa razy więcej danych niż zwykły węzeł, ale wciąż mniej niż przed Fusaka. Jeśli saldo walidatora przekracza 287 ETH, subskrybowanych będzie coraz więcej podsieci.
+Węzeł obsługujący walidatory przechowuje co najmniej 8 kolumn. Powyżej 256 ETH całkowitego salda efektywnego przechowuje jedną dodatkową kolumnę na każde dodatkowe 32 ETH.
 
-Dla stakera solo oznacza to, że zużycie dysku i przepustowość pobierania spadną o około 50%. Jednak do lokalnego budowania bloków i wysyłania wszystkich blobów do sieci potrzebna jest większa przepustowość wysyłania. Lokalni budowniczowie będą potrzebować 2-3 razy większej przepustowości wysyłania niż wcześniej w momencie aktywacji Fusaka, a przy celu BPO2 wynoszącym 15/21 blobów, ostateczna niezbędna przepustowość wysyłania będzie musiała być około 5 razy wyższa, na poziomie 100 Mbps.
+Operatorzy, którzy budują bloki lokalnie, potrzebują również wystarczającej przepustowości wysyłania, aby dystrybuować bloby w swoich blokach.
 
 #### Duzi walidatorzy {#large-validators}
 
-Liczba subskrybowanych podsieci rośnie wraz z większym saldem i liczbą walidatorów dodanych do węzła. Na przykład przy saldzie około 800 ETH węzeł przechowuje 25 kolumn i będzie potrzebował około 30% większej przepustowości pobierania niż wcześniej. Niezbędne wysyłanie rośnie podobnie jak w przypadku zwykłych węzłów i konieczne jest co najmniej 100 Mbps.
+W miarę wzrostu całkowitego salda efektywnego obsługiwanego przez węzeł, musi on przechowywać więcej kolumn i potrzebuje więcej przepustowości oraz miejsca na dysku.
 
-Przy 4096 ETH, 2 walidatorach z maksymalnym saldem, węzeł staje się „superwęzłem”, który przechowuje wszystkie kolumny, a zatem pobiera i przechowuje wszystko. Węzły te aktywnie leczą sieć, dostarczając z powrotem brakujące dane, ale wymagają również znacznie większej przepustowości i pamięci masowej. Ponieważ ostateczny cel blobów jest 6 razy wyższy niż wcześniej, superwęzły będą musiały przechowywać około 600 GB dodatkowych danych blobów i mieć szybszą stałą przepustowość pobierania na poziomie około 20 Mbps.
+Przy 4096 ETH całkowitego salda efektywnego węzeł staje się superwęzłem, który przechowuje wszystkie 128 kolumn. Superwęzły mogą pomóc węzłom równorzędnym w odzyskaniu brakujących danych, ale potrzebują więcej przepustowości i pamięci masowej niż węzły, które przechowują tylko podzbiór.
 
-[Przeczytaj więcej szczegółów na temat oczekiwanych wymagań.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Przeczytaj szacunki przepustowości sprzed uruchomienia.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Jakie zmiany w EVM zostały wdrożone? {#what-evm-changes-are-implemented}
 

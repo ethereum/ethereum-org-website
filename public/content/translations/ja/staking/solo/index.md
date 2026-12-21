@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="安全な鍵管理" eventCategory="SoloStaking" eventName="clicked secure key management">
 秘密鍵がイーサリアムアドレスを保護するのと同じように、バリデータ専用の鍵を生成する必要があります。シード・フレーズや秘密鍵を安全かつ確実に保管する方法を理解しておく必要があります。{' '}
 
-[イーサリアムのセキュリティと詐欺防止](/security/)
+[イーサリアムのセキュリティと詐欺防止](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="メンテナンス" eventCategory="SoloStaking" eventName="clicked maintenance">

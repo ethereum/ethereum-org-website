@@ -14,7 +14,7 @@ template: roadmap
 
 Ninguna computadora cuántica demostrada públicamente puede romper la criptografía de Ethereum. Máquinas más potentes podrían algún día romper parte de ella, por lo que Ethereum se está preparando con mucha antelación.
 
-A partir de diciembre de 2026, el [objetivo en la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) es la primera mitad de 2027 para las transacciones resistentes a la computación cuántica en la Red principal. Este es un objetivo, no una fecha fija. Las billeteras, aplicaciones y usuarios pasarán a los nuevos métodos después de eso.
+A diciembre de 2026, el [objetivo en el plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) es la primera mitad de 2027 para una capa base de Ethereum poscuántica. Este es un objetivo para la red, no una fecha límite para los usuarios de billeteras. Las billeteras, aplicaciones y usuarios harán la transición con el tiempo.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Actualizar temprano es como cambiar las cerraduras antes de que alguien tenga un
 
 ## ¿Cómo se está preparando Ethereum? {#the-plan}
 
-Ethereum planea reemplazar las partes en riesgo con métodos basados en funciones hash. Este es un tipo de criptografía que Ethereum ya utiliza y que no se sabe que las computadoras cuánticas puedan romper. El trabajo abarca tres áreas.
+Ethereum planea reemplazar las partes en riesgo con métodos basados en funciones hash. Este es un tipo de criptografía que Ethereum ya utiliza, y que se espera que se mantenga segura contra las computadoras cuánticas cuando se usa con parámetros lo suficientemente grandes. El trabajo abarca tres áreas.
 
 ### Proteger las cuentas {#protecting-accounts}
 
-Una actualización planificada permitirá a las billeteras agregar nuevos tipos de firmas, incluidas las resistentes a la computación cuántica. El objetivo es que conserves tu cuenta existente y cambies la forma en que está protegida, en lugar de mover cada token a una nueva dirección. Algunas aplicaciones, como los protocolos DeFi y los puentes, también pueden necesitar sus propias actualizaciones de seguridad.
+Una actualización planificada permitirá a las billeteras agregar nuevos tipos de firmas, incluidas las resistentes a ataques cuánticos. El objetivo es que conserves tu cuenta existente y cambies cómo está protegida, en lugar de mover cada token a una nueva dirección. Agregar un nuevo tipo de firma no es suficiente por sí solo: la clave original de la cuenta también debe retirarse para que no pueda eludir la nueva. Los cambios [programados para la actualización Hegotá](/roadmap/hegota/#other-scheduled-changes) están diseñados para hacer eso posible. Algunas aplicaciones, como los protocolos DeFi y los puentes, también pueden necesitar sus propias actualizaciones de seguridad.
 
 ### Proteger la red {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Los validadores pasarán a firmas resistentes a la computación cuántica. Estas
 
 ### Proteger las redes de escalado {#protecting-scaling-networks}
 
-Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera pueda verificarlos. El método que utiliza Ethereum para verificar esos datos podría ser roto por una computadora cuántica, por lo que será reemplazado. Cada red de capa 2 también necesitará actualizar sus propios sistemas, como puentes y claves de administrador.
+Las redes de [capa 2](/layer-2/) publican datos en Ethereum para que cualquiera pueda verificarlos. El método que utiliza Ethereum para verificar esos datos, los [compromisos KZG](/roadmap/danksharding/#what-is-kzg), podría ser vulnerado por una computadora cuántica, por lo que será reemplazado. Cada red de capa 2 también necesitará actualizar sus propios sistemas, como puentes y claves de administrador.
 
 ## ¿Cuándo ocurrirán los cambios? {#timeline}
 
 Los cambios llegarán paso a paso, a través de varias actualizaciones de la red. Las actualizaciones planificadas aún pueden cambiar antes de que se implementen.
 
-A partir de diciembre de 2026, [la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
+A partir de diciembre de 2026, [el plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) establece estos pasos:
 
-- **Ahora**: Investigadores y varios equipos independientes están construyendo y probando los nuevos métodos en redes de prueba.
-- **Primer trimestre de 2027 (planificado)**: El primer paso, permitir que las billeteras adopten nuevos tipos de firmas, está programado para la [actualización de la red Hegotá](/roadmap/hegota/).
-- **Primera mitad de 2027 (objetivo)**: Transacciones resistentes a la computación cuántica en la Red principal, con la actualización para validadores lista para seguir.
+- **Ahora**: Los equipos de investigación y de clientes están probando los nuevos métodos en redes de prueba.
+- **Primer trimestre de 2027 (preferido)**: La [actualización de la red Hegotá](/roadmap/hegota/) está programada para permitir que las cuentas opten por firmas seguras contra la computación cuántica. La Fundación Ethereum prefiere lanzarla en este trimestre, pero los desarrolladores principales no han fijado una fecha. Las billeteras deberán ser compatibles con los nuevos métodos antes de que las personas puedan usarlos.
+- **Firmas de validadores (aún no decidido)**: Hegotá está programada para permitir que los validadores registren claves resistentes a ataques cuánticos junto con las actuales ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registrar una clave no cambia nada por sí solo, pero cada validador deberá registrar una antes del cambio. Aún se está decidiendo cómo harán la transición los validadores y si eso sucederá en Izar o en una actualización posterior.
+- **Primera mitad de 2027 (objetivo)**: Una capa base de Ethereum poscuántica, el objetivo que Ethlabs estableció el 8 de diciembre de 2026.
 - **Después de eso**: Las billeteras, aplicaciones y usuarios pasarán a los nuevos métodos. Esto llevará tiempo y no hay una fecha fija.
 
-Ninguna de estas actualizaciones tiene una fecha confirmada todavía. Consulta la hoja de ruta para conocer las últimas novedades.
+Ninguna de estas actualizaciones tiene una fecha confirmada todavía, y ninguna es una fecha límite para los usuarios de billeteras.
 
 ## ¿Qué necesitan hacer los usuarios? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Si tienes una cantidad significativa de ETH, o tienes claves de otros, consulta 
 
 - **"Las computadoras cuánticas ya pueden robar cripto."** Ninguna computadora cuántica demostrada públicamente puede romper las firmas que protegen las cuentas de Ethereum.
 - **"Las computadoras cuánticas romperán todo Ethereum."** Solo parte de su criptografía está en riesgo. No se sabe que las funciones hash que utilizan los nuevos métodos de Ethereum puedan ser rotas por computadoras cuánticas.
-- **"Ethereum será totalmente resistente a la computación cuántica en la primera mitad de 2027."** Ese es el objetivo actual para las actualizaciones de la red, no una fecha fija. Las billeteras, aplicaciones y usuarios harán el cambio después de eso.
+- **"Todos deben cambiar de billetera para la primera mitad de 2027".** No. El [plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) establece un objetivo para la capa base de Ethereum, no una fecha límite para que todas las billeteras, aplicaciones o usuarios hagan el cambio. [La mayoría de los titulares no necesitan actuar hoy](https://pq.ethereum.org/for-you/).
 - **"Necesito comprar una billetera o token seguro contra la computación cuántica."** No hay nada que necesites comprar. Desconfía de cualquiera que venda uno.
 - **"Tendré que mover todos mis tokens a una nueva dirección."** El plan es permitirte conservar tu cuenta y cambiar la forma en que está protegida.
 

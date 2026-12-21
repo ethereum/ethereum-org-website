@@ -97,7 +97,7 @@ A segurança do Ethereum vem da [Prova de Participação (PoS)](/glossary/#pos).
 
 Problemas de segurança relacionados a NFTs estão mais frequentemente relacionados a golpes de phishing, vulnerabilidades de contratos inteligentes ou erros do usuário (como expor inadvertidamente chaves privadas), tornando a boa segurança da carteira fundamental para os proprietários de NFTs.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Mais sobre segurança
 </ButtonLink>
 

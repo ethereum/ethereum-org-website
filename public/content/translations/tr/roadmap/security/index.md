@@ -61,7 +61,7 @@ Ethereum Vakfı, Ocak 2026'da özel bir **Post-Kuantum Güvenlik ekibi** kurdu v
 
 [Frame İşlemleri (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141), [Hegotá'ya dahil edilmek üzere planlanmıştır](https://eips.ethereum.org/EIPS/eip-8081). Bunlar, hesapların yerel [hesap soyutlama](/roadmap/account-abstraction/) aracılığıyla işlemleri nasıl doğrulayacaklarını seçmelerine olanak tanıyarak cüzdanlara kuantum güvenli imzaları benimsemeleri için bir yol sunacaktır. Bu sadece bir adımdır, ağ çapında bir geçiş değildir.
 
-Aralık 2026 itibarıyla, [Ethereum'un kuantum sonrası yol haritasındaki hedef](https://pq.ethereum.org/plan/), Ana Ağ üzerindeki kuantum dirençli işlemler için 2027'nin ilk yarısıdır ve doğrulayıcı tarafı da bunu takip etmeye hazır olacaktır. Bu bir hedeftir, onaylanmış bir güncelleme tarihi değildir.
+Aralık 2026 itibarıyla, [Ethereum'un post-kuantum planındaki hedef](https://pq.ethereum.org/plan/), Hegotá'da isteğe bağlı kuantum güvenli hesaplarla başlayarak, post-kuantum bir Ethereum temel katmanı için 2027'nin ilk yarısıdır. Doğrulayıcıların kuantum güvenli imzalara nasıl geçeceği ve bunun hangi güncellemede olacağı henüz seçilmemiştir. Bunlar hedeflerdir, onaylanmış güncelleme tarihleri veya cüzdan kullanıcıları için son tarihler değildir.
 
 <ExpandableCard title="Kuantum bilgisayarlar bugün ETH'mi çalabilir mi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

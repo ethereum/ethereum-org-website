@@ -69,11 +69,11 @@ El impacto directo en los usuarios (particularmente los usuarios de las l2) son 
 
 ## Solo parámetros de blob (BPO) {#bpo}
 
-La red teóricamente podrá procesar 8 veces más blobs, pero los aumentos de blobs son un cambio que debe probarse adecuadamente y ejecutarse de manera segura y gradual. Las redes de prueba proporcionan suficiente confianza para desplegar las características en la Red principal, pero necesitamos asegurar la estabilidad de la red p2p antes de habilitar un número significativamente mayor de blobs. 
+La red puede procesar teóricamente 8 veces más blobs, pero los aumentos de blobs son un cambio que debe probarse adecuadamente y ejecutarse de manera segura y gradual. Las redes de prueba proporcionan suficiente confianza para desplegar las características en la Red principal, pero necesitamos asegurar la estabilidad de la red p2p antes de habilitar un número significativamente mayor de blobs. 
 
 Para aumentar gradualmente el número objetivo de blobs por bloque sin sobrecargar la red, Fusaka introduce las bifurcaciones de **[solo parámetros de blob (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. A diferencia de las bifurcaciones regulares que necesitan una amplia coordinación del ecosistema, acuerdos y actualizaciones de software, los [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) son actualizaciones preprogramadas que aumentan el número máximo de blobs con el tiempo sin intervención.
 
-Esto significa que inmediatamente después de que Fusaka se active y PeerDAS entre en funcionamiento, el número de blobs permanecerá sin cambios. El número de blobs comenzará a duplicarse cada pocas semanas hasta alcanzar un máximo de 48, mientras los desarrolladores monitorean para asegurar que el mecanismo esté funcionando como se espera y no esté teniendo efectos adversos en los nodos que ejecutan la red.
+Cuando Fusaka se activó el 3 de diciembre de 2025 y PeerDAS entró en funcionamiento, el número de blobs se mantuvo sin cambios. Luego, dos bifurcaciones BPO lo aumentaron: BPO1 el 9 de diciembre de 2025 (objetivo 10, máximo 15) y BPO2 el 7 de enero de 2026 (objetivo 14, máximo 21). Los desarrolladores monitorean la red para asegurarse de que cada aumento no tenga efectos adversos en los nodos que la ejecutan. No hay programadas más bifurcaciones BPO en la Red principal.
 
 ## Direcciones futuras {#future-directions}
 

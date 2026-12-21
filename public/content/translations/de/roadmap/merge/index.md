@@ -54,7 +54,7 @@ _Dies muss wiederholt werden_: Als Benutzer oder Inhaber von ETH oder einem ande
 
 Trotz des Austauschs von Proof-of-Work blieb die gesamte Geschichte von Ethereum seit der Genesis intakt und wurde durch den Übergang zu Proof-of-Stake nicht verändert. Alle Gelder, die vor dem Merge in Ihrer Wallet gehalten wurden, sind auch nach dem Merge noch zugänglich. **Ihrerseits ist keine Aktion für das Upgrade erforderlich.**
 
-[Mehr zur Ethereum-Sicherheit](/security/#eth2-token-scam)
+[Mehr zur Ethereum-Sicherheit](/security/scams/#fake-upgrades-and-migrations)
 
 ### Knotenbetreiber und Dapp-Entwickler {#node-operators-dapp-developers}
 
@@ -175,9 +175,9 @@ Seit dem Shanghai/Capella-Netzwerk-Upgrade können Staker nun eine <em>Abhebungs
 <ExpandableCard
 title="Missverständnis: &quot;Jetzt, da der Merge abgeschlossen ist und Abhebungen aktiviert sind, könnten alle Staker auf einmal austreten.&quot;"
 contentPreview="Falsch. Validator-Austritte sind aus Sicherheitsgründen ratenlimitiert.">
-Da das Shanghai/Capella-Upgrade Abhebungen ermöglicht hat, haben Validatoren einen Anreiz, ihr Staking-Guthaben über 32 ETH abzuheben, da diese Mittel nicht zur Rendite beitragen und ansonsten gesperrt sind. Abhängig von der APR (bestimmt durch die gesamten gestakten ETH) könnten sie einen Anreiz haben, mit ihrem Validator (oder ihren Validatoren) auszutreten, um ihr gesamtes Guthaben zurückzufordern, oder möglicherweise noch mehr zu staken, indem sie ihre Belohnungen verwenden, um mehr Rendite zu erzielen.
+Seit das Shanghai/Capella-Upgrade Abhebungen ermöglicht hat, haben Validatoren mit `0x01`-Auszahlungsberechtigungen einen Anreiz, ihr Staking-Guthaben über 32 ETH abzuheben, da diese Mittel nicht zur Rendite beitragen und ansonsten gesperrt sind. Seit dem [Pectra-Upgrade](/roadmap/pectra/maxeb/) können Validatoren mit `0x02`-Berechtigungen stattdessen ihr Guthaben auf bis zu 2048 ETH anwachsen lassen. Abhängig von der APR (bestimmt durch die gesamten gestakten ETH) könnten sie einen Anreiz haben, mit ihrem Validator (oder ihren Validatoren) auszutreten, um ihr gesamtes Guthaben zurückzufordern, oder möglicherweise noch mehr zu staken, indem sie ihre Belohnungen verwenden, um mehr Rendite zu erzielen.
 
-Ein wichtiger Vorbehalt hierbei ist, dass vollständige Validator-Austritte durch das Protokoll ratenlimitiert sind und nur eine bestimmte Anzahl von Validatoren pro Epoche (alle 6,4 Minuten) austreten darf. Dieses Limit schwankt je nach Anzahl der aktiven Validatoren, läuft aber darauf hinaus, dass an einem einzigen Tag etwa 0,33 % der gesamten gestakten ETH aus dem Netzwerk abgezogen werden können.
+Ein wichtiger Vorbehalt hierbei ist, dass vollständige Validator-Austritte durch das Protokoll ratenbegrenzt sind. Seit dem Pectra-Upgrade wird das Limit (der „Exit-Churn“) in gestakten ETH pro Epoche (alle 6,4 Minuten) anstatt in der Anzahl der Validatoren festgelegt, sodass in jeder Epoche nur ein kleiner Bruchteil des gesamten Stakes das Netzwerk verlassen kann. [Mehr darüber, wie der Exit-Churn funktioniert](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Dies verhindert einen Massenexodus von gestakten Mitteln. Darüber hinaus verhindert es, dass ein potenzieller Angreifer mit Zugriff auf einen großen Teil der gesamten gestakten ETH ein Slashing-Vergehen begeht und alle Guthaben der betroffenen Validatoren in derselben Epoche abzieht/abhebt, bevor das Protokoll die Slashing-Strafe durchsetzen kann.
 
@@ -221,7 +221,7 @@ Für Neugierige: Erfahren Sie mehr darüber, [was nach dem Merge passiert](https
 
 Ursprünglich war geplant, vor dem Merge an Sharding zu arbeiten, um die Skalierbarkeit anzugehen. Mit dem Boom von [Layer-2-Skalierungslösungen](/layer-2/) verlagerte sich die Priorität jedoch darauf, zuerst Proof-of-Work gegen Proof-of-Stake auszutauschen.
 
-Die Pläne für Sharding entwickeln sich rasant, aber angesichts des Aufstiegs und Erfolgs von Layer-2-Technologien zur Skalierung der Transaktionsausführung haben sich die Sharding-Pläne darauf verlagert, den optimalsten Weg zu finden, um die Last der Speicherung komprimierter Aufrufdaten von Rollup-Verträgen zu verteilen, was ein exponentielles Wachstum der Netzwerkkapazität ermöglicht. Dies wäre ohne den vorherigen Übergang zu Proof-of-Stake nicht möglich.
+Angesichts des Aufstiegs und Erfolgs von Layer-2-Technologien zur Skalierung der Transaktionsausführung haben sich die Sharding-Pläne darauf verlagert, den optimalsten Weg zu finden, um die Last der Speicherung von Rollup-Daten zu verteilen, zunächst mit Blobs ([Proto-Danksharding](/roadmap/danksharding/)) und dann mit Datenverfügbarkeits-Sampling ([PeerDAS](/roadmap/fusaka/peerdas/)), was ein exponentielles Wachstum der Netzwerkkapazität ermöglicht. Dies wäre ohne den vorherigen Übergang zu Proof-of-Stake nicht möglich.
 
 <ButtonLink href="/roadmap/danksharding/">
   Sharding

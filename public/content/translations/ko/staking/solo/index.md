@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="안전한 키 관리" eventCategory="SoloStaking" eventName="clicked secure key management">
 개인 키가 이더리움 주소를 보호하는 것과 마찬가지로, 검증자를 위한 전용 키를 생성해야 합니다. 시드 구문이나 개인 키를 안전하게 보관하는 방법을 이해해야 합니다.{' '}
 
-[이더리움 보안 및 스캠 예방](/security/)
+[이더리움 보안 및 스캠 예방](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="유지보수" eventCategory="SoloStaking" eventName="clicked maintenance">

@@ -51,7 +51,7 @@ Sepengetahuan kami, belum ada satu pun dari implementasi ini yang dianggap siap 
 
 Ada juga banyak pekerjaan yang sedang dilakukan untuk meningkatkan cara klien ringan dapat mengakses data Ethereum. Saat ini, klien ringan bergantung pada permintaan RPC ke full node menggunakan model klien/server. [Portal Network](/developers/docs/networking-layer/portal-network/) pada awalnya dirancang untuk menyajikan data ini kepada klien ringan melalui jaringan peer-to-peer, tetapi pengembangannya sekarang berfokus pada penyajian riwayat blok masa lalu.
 
-Item [peta jalan](/roadmap/) lainnya seperti pohon state baru (saat ini diusulkan sebagai pohon biner dalam [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) dan [ketiadaan state](/roadmap/statelessness/) pada akhirnya akan membawa jaminan keamanan klien ringan setara dengan klien penuh.
+Item [peta jalan](/roadmap/) lainnya seperti pohon state baru (saat ini diusulkan sebagai pohon biner terpartisi dalam [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) dan [ketiadaan state](/roadmap/statelessness/) pada akhirnya akan membawa jaminan keamanan klien ringan setara dengan klien penuh.
 
 ## Bacaan lebih lanjut {#further-reading}
 

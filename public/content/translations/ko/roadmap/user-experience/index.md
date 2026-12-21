@@ -17,11 +17,13 @@ template: roadmap
 
 <ButtonLink variant="outline-color" href="/roadmap/account-abstraction/">계정 추상화에 대해 더 알아보기</ButtonLink>
 
+지갑이 트랜잭션에 서명하는 방식을 변경하면 설계상의 문제도 발생합니다. 업그레이드 후 어떤 키가 여전히 자신의 계정을 제어하는지 어떻게 확인할 수 있을까요? 이는 지갑이 [양자 내성 서명](/roadmap/security/quantum-resistance/#protecting-accounts)에 대한 지원을 추가할 때 중요합니다.
+
 ## 모두를 위한 노드 {#nodes-for-everyone}
 
 [노드](/glossary/#node)를 실행하는 사용자는 데이터를 제공받기 위해 제3자를 신뢰할 필요가 없으며, 이더리움 [블록체인](/glossary/#blockchain)과 빠르고 비공개적으로, 그리고 무허가성으로 상호작용할 수 있습니다. 하지만 현재 노드를 실행하려면 기술적 지식과 상당한 디스크 공간이 필요하므로, 많은 사람들이 대신 중개자를 신뢰해야 합니다.
 
-노드 실행을 훨씬 쉽고 리소스 집약적이지 않게 만들어 줄 몇 가지 업그레이드가 있습니다. 이더리움의 상태는 훨씬 더 작은 증명을 생성하는 새로운 트리 구조로 이동할 것으로 예상되며, 이는 현재 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)에서 이진 트리로 제안되어 있습니다. 또한, [무상태성](/roadmap/statelessness)이나 [데이터 만료](/roadmap/statelessness/#data-expiry)를 통해 이더리움 노드는 전체 이더리움 상태 데이터의 복사본을 저장할 필요가 없어지므로 하드 디스크 공간 요구 사항이 크게 줄어듭니다. [라이트 노드](/developers/docs/nodes-and-clients/light-clients/)는 풀 노드를 실행하는 것과 같은 많은 이점을 제공하면서도 휴대폰이나 간단한 브라우저 앱 내에서 쉽게 실행할 수 있습니다.
+노드 실행을 훨씬 쉽고 리소스 집약적이지 않게 만드는 몇 가지 업그레이드가 있습니다. 이더리움의 상태는 훨씬 더 작은 증명을 생성하는 새로운 트리 구조로 이동할 것으로 예상되며, 현재 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)에서 분할된 이진 트리(partitioned binary tree)로 제안되어 있습니다. 또한 [무상태성](/roadmap/statelessness) 또는 [데이터 만료](/roadmap/statelessness/#data-expiry)를 통해 이더리움 노드는 전체 이더리움 상태 데이터의 사본을 저장할 필요가 없어 하드 디스크 공간 요구 사항을 대폭 줄일 수 있습니다. [라이트 노드](/developers/docs/nodes-and-clients/light-clients/)는 풀 노드를 실행하는 것과 같은 많은 이점을 제공하면서도 휴대폰이나 간단한 브라우저 앱 내에서 쉽게 실행할 수 있습니다.
 
 <ButtonLink variant="outline" href="/roadmap/statelessness/">무상태성에 대해 더 알아보기</ButtonLink>
 
@@ -29,8 +31,8 @@ template: roadmap
 
 ## 현재 진행 상황 {#current-progress}
 
-스마트 컨트랙트 지갑은 이미 사용할 수 있지만, 이를 최대한 탈중앙화되고 무허가성을 갖추도록 만들기 위해서는 더 많은 업그레이드가 필요합니다. EIP-4337은 이더리움 프로토콜을 변경할 필요가 없는 성숙한 제안입니다. EIP-4337에 필요한 주요 스마트 컨트랙트는 **2023년 3월에 배포되었습니다**.
+스마트 컨트랙트 지갑은 이미 사용할 수 있지만, 가능한 한 탈중앙화되고 무허가성을 갖추도록 하려면 더 많은 업그레이드가 필요합니다. EIP-4337은 이더리움 프로토콜을 변경할 필요가 없는 성숙한 제안입니다. EIP-4337에 필요한 주요 스마트 컨트랙트는 **2023년 3월에 배포되었습니다**. 기존 EOA가 스마트 컨트랙트 코드를 사용할 수 있게 해주는 [EIP-7702](/roadmap/pectra/7702/)는 2025년 5월 7일 펙트라 업그레이드와 함께 활성화되었습니다. 계정이 유효한 트랜잭션으로 간주되는 것을 스스로 결정할 수 있게 해주는 [프레임 트랜잭션](/roadmap/hegota/#frame-transactions)([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))은 현재 Hegotá 업그레이드에 예정되어 있습니다.
 
-**완전한 무상태성은 아직 연구 단계에 있으며** 구현되기까지는 몇 년이 걸릴 가능성이 높습니다. 완전한 무상태성으로 가는 길에는 데이터 만료를 포함하여 더 빨리 구현될 수 있는 몇 가지 이정표가 있습니다. 새로운 상태 트리(현재 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)에서 이진 트리로 제안됨) 및 [제안자-빌더 분리](/roadmap/pbs/)와 같은 다른 로드맵 항목이 먼저 완료되어야 합니다.
+**완전한 무상태성은 아직 연구 단계에 있으며** 구현되기까지 몇 년이 걸릴 가능성이 높습니다. 완전한 무상태성으로 가는 길에는 데이터 만료를 포함하여 더 빨리 구현될 수 있는 몇 가지 이정표가 있습니다. 새로운 상태 트리(현재 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)에서 분할된 이진 트리로 제안됨) 및 [제안자-빌더 분리](/roadmap/pbs/)와 같은 다른 로드맵 항목이 먼저 완료되어야 합니다.
 
-이 역할을 위해 [버클 트리](/roadmap/verkle-trees/)가 탐구되었지만, 버클 트리 제안([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800))은 현재 정체되어 있습니다. EIP-7864는 아직 초안이며 네트워크 업그레이드 일정이 잡히지 않았습니다.
+이 역할을 위해 [버클 트리](/roadmap/verkle-trees/)가 탐색되었지만, 버클 트리 제안([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800))은 현재 정체되어 있습니다. EIP-8297은 아직 초안이며 네트워크 업그레이드 일정이 잡히지 않았습니다.

@@ -14,7 +14,7 @@ template: roadmap
 
 Nenhum computador quântico demonstrado publicamente pode quebrar a criptografia do Ethereum. Máquinas mais poderosas poderiam um dia quebrar parte dela, então o Ethereum está se preparando com bastante antecedência.
 
-A partir de dezembro de 2026, a [meta no roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) é o primeiro semestre de 2027 para transações resistentes a computadores quânticos na Mainnet. Esta é uma meta, não uma data fixa. Carteiras, aplicativos e usuários mudarão para os novos métodos depois disso.
+A partir de dezembro de 2026, a [meta no plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) é o primeiro semestre de 2027 para uma camada base do Ethereum pós-quântica. Esta é uma meta para a rede, não um prazo para os usuários de carteiras. Carteiras, aplicativos e usuários farão a transição ao longo do tempo.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Atualizar cedo é como trocar as fechaduras antes que alguém tenha uma chave qu
 
 ## Como o Ethereum está se preparando? {#the-plan}
 
-O Ethereum planeja substituir as partes em risco por métodos baseados em funções de hash. Este é um tipo de criptografia que o Ethereum já usa e que não se sabe se os computadores quânticos conseguem quebrar. O trabalho abrange três áreas.
+O Ethereum planeja substituir as partes em risco por métodos baseados em funções de hash. Este é um tipo de criptografia que o Ethereum já usa e que deve permanecer seguro contra computadores quânticos quando usado com parâmetros grandes o suficiente. O trabalho abrange três áreas.
 
 ### Protegendo contas {#protecting-accounts}
 
-Uma atualização planejada permitirá que as carteiras adicionem novos tipos de assinaturas, incluindo aquelas resistentes a computadores quânticos. O objetivo é que você mantenha sua conta existente e mude a forma como ela é protegida, em vez de mover cada token para um novo endereço. Alguns aplicativos, como protocolos DeFi e pontes, também podem precisar de suas próprias atualizações de segurança.
+Uma atualização planejada permitirá que as carteiras adicionem novos tipos de assinaturas, incluindo aquelas resistentes a computadores quânticos. O objetivo é que você mantenha sua conta existente e mude a forma como ela é protegida, em vez de mover cada token para um novo endereço. Adicionar um novo tipo de assinatura não é suficiente por si só: a chave original da conta também deve ser aposentada para que não possa contornar a nova. As mudanças [programadas para a atualização Hegotá](/roadmap/hegota/#other-scheduled-changes) foram projetadas para tornar isso possível. Alguns aplicativos, como protocolos DeFi e pontes, também podem precisar de suas próprias atualizações de segurança.
 
 ### Protegendo a rede {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Os validadores mudarão para assinaturas resistentes a computadores quânticos. 
 
 ### Protegendo redes de escalabilidade {#protecting-scaling-networks}
 
-As redes de [camada 2](/layer-2/) publicam dados no Ethereum para que qualquer pessoa possa verificá-los. O método que o Ethereum usa para verificar esses dados poderia ser quebrado por um computador quântico, então ele será substituído. Cada rede de camada 2 também precisará atualizar seus próprios sistemas, como pontes e chaves de administrador.
+As redes de [camada 2](/layer-2/) publicam dados no Ethereum para que qualquer pessoa possa verificá-los. O método que o Ethereum usa para verificar esses dados, os [compromissos KZG](/roadmap/danksharding/#what-is-kzg), poderia ser quebrado por um computador quântico, então ele será substituído. Cada rede de camada 2 também precisará atualizar seus próprios sistemas, como pontes e chaves de administrador.
 
 ## Quando as mudanças acontecerão? {#timeline}
 
 As mudanças chegarão passo a passo, por meio de várias atualizações de rede. As atualizações planejadas ainda podem mudar antes de entrarem no ar.
 
-A partir de dezembro de 2026, o [roteiro pós-quântico do Ethereum](https://pq.ethereum.org/plan/) estabelece estas etapas:
+A partir de dezembro de 2026, o [plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) estabelece estas etapas:
 
-- **Agora**: Pesquisadores e várias equipes independentes estão construindo e testando os novos métodos em redes de teste.
-- **Primeiro trimestre de 2027 (planejado)**: O primeiro passo, permitindo que as carteiras adotem novos tipos de assinatura, está programado para a [atualização de rede Hegotá](/roadmap/hegota/).
-- **Primeiro semestre de 2027 (meta)**: Transações resistentes a computadores quânticos na Mainnet, com a atualização para validadores pronta para seguir.
+- **Agora**: Equipes de pesquisa e de clientes estão testando os novos métodos em redes de teste.
+- **Primeiro trimestre de 2027 (favorável)**: A [atualização da rede Hegotá](/roadmap/hegota/) está programada para permitir que as contas optem por assinaturas seguras contra computadores quânticos. A Fundação Ethereum é a favor de lançá-la neste trimestre, mas os desenvolvedores principais não definiram uma data. As carteiras precisarão suportar os novos métodos antes que as pessoas possam usá-los.
+- **Assinaturas de validadores (ainda não escolhido)**: A Hegotá está programada para permitir que os validadores registrem chaves resistentes a computadores quânticos junto com as atuais ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registrar uma chave não muda nada por si só, mas cada validador precisará registrar uma antes da mudança. Como os validadores farão a transição e se isso acontecerá na Izar ou em uma atualização posterior, ainda está sendo decidido.
+- **Primeiro semestre de 2027 (meta)**: Uma camada base do Ethereum pós-quântica, a meta que a Ethlabs definiu em 8 de dezembro de 2026.
 - **Depois disso**: Carteiras, aplicativos e usuários mudam para os novos métodos. Isso levará tempo e não há uma data fixa.
 
-Nenhuma dessas atualizações tem uma data confirmada ainda. Verifique o roteiro para as novidades mais recentes.
+Nenhuma dessas atualizações tem uma data confirmada ainda, e nenhuma é um prazo para os usuários de carteiras.
 
 ## O que os usuários precisam fazer? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Se você possui uma quantidade significativa de ETH ou guarda chaves para outras
 
 - **"Computadores quânticos já podem roubar cripto."** Nenhum computador quântico demonstrado publicamente pode quebrar as assinaturas que protegem as contas do Ethereum.
 - **"Computadores quânticos quebrarão todo o Ethereum."** Apenas parte de sua criptografia está em risco. Não se sabe se as funções de hash que os novos métodos do Ethereum usam podem ser quebradas por computadores quânticos.
-- **"O Ethereum será totalmente resistente a computadores quânticos no primeiro semestre de 2027."** Essa é a meta atual para as atualizações da rede, não uma data fixa. Carteiras, aplicativos e usuários farão a mudança depois disso.
+- **"Todos devem trocar de carteira até o primeiro semestre de 2027."** Não. O [plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) define uma meta para a camada base do Ethereum, não um prazo para que todas as carteiras, aplicativos ou usuários façam a transição. [A maioria dos detentores não precisa agir hoje](https://pq.ethereum.org/for-you/).
 - **"Preciso comprar uma carteira ou token seguro contra computadores quânticos."** Não há nada que você precise comprar. Desconfie de qualquer pessoa que esteja vendendo um.
 - **"Terei que mover todos os meus tokens para um novo endereço."** O plano é permitir que você mantenha sua conta e mude a forma como ela é protegida.
 

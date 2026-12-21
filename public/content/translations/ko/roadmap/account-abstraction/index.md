@@ -9,7 +9,7 @@ summaryPoints:
   - 분실되거나 노출된 키는 다중 백업을 사용하여 복구할 수 있습니다.
 ---
 
-대부분의 기존 사용자는 **[외부 소유 계정(EOA)](/glossary/#eoa)**을 사용하여 [이더리움](/)과 상호작용합니다. 이는 사용자가 이더리움과 상호작용하는 방식을 제한합니다. 예를 들어, 트랜잭션을 일괄 처리하기 어렵게 만들고 트랜잭션 수수료를 지불하기 위해 사용자가 항상 ETH 잔액을 유지하도록 요구합니다.
+대부분의 기존 사용자는 <strong>[외부 소유 계정(EOA)](/glossary/#eoa)</strong>을 사용하여 [이더리움](/)과 상호작용합니다. 이는 사용자가 이더리움과 상호작용하는 방식을 제한합니다. 예를 들어, 트랜잭션을 일괄 처리하기 어렵게 만들고 트랜잭션 수수료를 지불하기 위해 사용자가 항상 ETH 잔액을 유지하도록 요구합니다.
 
 계정 추상화는 사용자가 자신의 계정에 더 높은 보안과 더 나은 사용자 경험을 유연하게 프로그래밍할 수 있도록 하여 이러한 문제를 해결하는 방법입니다. 이는 스마트 컨트랙트로 제어할 수 있도록 [EOA를 업그레이드](https://eips.ethereum.org/EIPS/eip-7702)(EIP-7702)함으로써 가능해집니다. 또한 기존 프로토콜과 병렬로 실행되도록 [두 번째의 독립적인 트랜잭션 시스템](https://eips.ethereum.org/EIPS/eip-4337)(EIP-4337)을 추가하는 또 다른 방법도 있습니다. 어떤 경로를 택하든, 결과적으로 기존 프로토콜의 일부로 기본 지원되거나 추가 트랜잭션 네트워크를 통해 스마트 컨트랙트 지갑을 경유하여 이더리움에 접근하게 됩니다.
 
@@ -41,6 +41,8 @@ summaryPoints:
 
 예를 들어, 지갑에 백업 키를 추가하여 기본 키가 손상된 경우 키를 교체할 수 있습니다. 각 키는 다르게 보호되거나 신뢰할 수 있는 개인 간에 분산될 수 있어 보안이 크게 향상됩니다. 고액 트랜잭션에 다중 서명을 요구하거나 신뢰할 수 있는 주소로만 트랜잭션을 제한하는 등 추가적인 지갑 규칙을 통해 키 노출로 인한 피해를 완화할 수 있습니다.
 
+스마트 계정이 변경할 수 있는 규칙 중 하나는 서명을 확인하는 방법입니다. 예를 들어, 계정은 동일한 주소를 유지하면서 새로운 서명 방식을 허용할 수 있습니다. 자금을 이동할 권한이 여전히 있는 이전 키는 계속해서 접근 수단으로 남습니다. [이더리움이 양자 컴퓨터에 대비하여 계정을 준비하는 방법](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## 더 나은 사용자 경험 {#better-user-experience}
 
 계정 추상화는 프로토콜 수준에서 스마트 컨트랙트 지갑을 지원함으로써 사용자 경험과 보안을 크게 향상시킵니다. 개발자는 자유롭게 혁신하여 속도와 효율성을 위한 트랜잭션 번들링을 개선할 수 있습니다. 단순한 스왑은 원클릭 작업으로 처리될 수 있어 사용 편의성이 크게 향상됩니다.
@@ -53,17 +55,20 @@ summaryPoints:
 
 ### EIP-4337: 프로토콜 변경 없는 계정 추상화 {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337은 이더리움의 핵심 프로토콜을 수정하지 않고도 네이티브 스마트 컨트랙트 지갑 지원을 가능하게 합니다. 검증자가 트랜잭션 번들로 수집하는 `UserOperation` 객체를 도입하여 지갑 개발을 단순화합니다. EIP-4337 EntryPoint 컨트랙트는 2023년 3월 1일 이더리움 메인넷에 배포되었으며, 2,600만 개 이상의 스마트 지갑과 1억 7,000만 개 이상의 UserOperation 생성을 촉진했습니다.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337)은 이더리움의 핵심 프로토콜을 변경하지 않고도 스마트 컨트랙트 지갑을 가능하게 합니다. 사용자가 `UserOperation` 객체를 제출하면, 번들러가 이를 트랜잭션으로 패키징하여 블록에 포함시킵니다. ERC-4337 EntryPoint 컨트랙트는 2023년 3월 이더리움 메인넷에 처음 배포되었습니다.
 
 ## 현재 진행 상황 {#current-progress}
 
-이더리움의 펙트라 업그레이드의 일환으로 EIP-7702가 2025년 5월 7일로 예정되어 있습니다. EIP-4337은 널리 채택되어 [2,600만 개 이상의 스마트 계정이 배포되고 1억 7,000만 개 이상의 UserOperation이 처리되었습니다](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/)는 2025년 5월 7일 펙트라 업그레이드와 함께 활성화되어, 기존 EOA가 스마트 컨트랙트 코드를 사용할 수 있게 되었습니다. EIP-4337은 널리 채택되었으며, [ERC-4337 채택 대시보드](https://www.bundlebear.com/erc4337-overview/all)에서 현재 사용 현황을 추적할 수 있습니다.
+
+다음 단계는 계정이 무엇을 유효한 트랜잭션으로 간주할지, 그리고 가스를 어떻게 지불할지 스스로 결정할 수 있게 해주는 [프레임 트랜잭션](/roadmap/hegota/#frame-transactions)([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))입니다. 프레임 트랜잭션은 현재 Hegotá 업그레이드에 예정되어 있으며, 아직 활성화 날짜는 정해지지 않았습니다.
 
 ## 더 읽어보기 {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337 문서](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702 문서](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141 문서](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337 채택 대시보드](https://www.bundlebear.com/erc4337-overview/all)
 - [비탈릭의 "계정 추상화로 가는 길(Road to Account Abstraction)"](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [소셜 복구 지갑에 대한 비탈릭의 블로그](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

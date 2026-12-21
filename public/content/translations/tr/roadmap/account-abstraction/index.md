@@ -41,6 +41,8 @@ Hesap soyutlama, varlıkları tutmak ve işlemleri yetkilendirmek için bir akı
 
 Örneğin, bir cüzdana yedek anahtarlar eklenebilir, bu da birincil anahtarın tehlikeye girmesi durumunda anahtar değişimini sağlar. Her anahtar farklı şekilde güvence altına alınabilir veya güvenilir kişiler arasında dağıtılabilir, bu da güvenliği önemli ölçüde artırır. Ek cüzdan kuralları, yüksek değerli işlemler için birden fazla imza gerektirmek veya işlemleri güvenilir adreslerle sınırlamak gibi anahtarın açığa çıkmasından kaynaklanan hasarı hafifletebilir.
 
+Bir akıllı hesabın değiştirebileceği kurallardan biri, bir imzayı nasıl kontrol ettiğidir. Örneğin, bir hesap aynı adresi korurken yeni bir imzalama yöntemini kabul edebilir. Fonları taşıma iznine sahip olan daha eski bir anahtar, bir giriş yolu olarak kalmaya devam eder. [Ethereum hesapları kuantum bilgisayarlara nasıl hazırlıyor](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Daha iyi kullanıcı deneyimi {#better-user-experience}
 
 Hesap soyutlama, akıllı sözleşme cüzdanlarını protokol düzeyinde destekleyerek kullanıcı deneyimini ve güvenliği büyük ölçüde artırır. Geliştiriciler, hız ve verimlilik için işlem gruplamayı iyileştirerek özgürce yenilik yapabilirler. Basit takaslar tek tıklamalı işlemler haline gelebilir ve kullanım kolaylığını önemli ölçüde artırabilir.
@@ -53,17 +55,20 @@ Gaz yönetimi önemli ölçüde iyileşir. Uygulamalar kullanıcıların gaz üc
 
 ### EIP-4337: Protokol değişiklikleri olmadan hesap soyutlama {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337, Ethereum'un çekirdek protokolünü değiştirmeden yerel akıllı sözleşme cüzdanı desteği sağlar. Doğrulayıcılar tarafından işlem grupları halinde toplanan `UserOperation` nesnelerini tanıtarak cüzdan geliştirmeyi basitleştirir. EIP-4337 EntryPoint sözleşmesi 1 Mart 2023'te Ethereum Ana Ağı'na dağıtıldı ve 26 milyondan fazla akıllı cüzdanın ve 170 milyondan fazla UserOperations'ın oluşturulmasını kolaylaştırdı.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337), Ethereum'un çekirdek protokolünü değiştirmeden akıllı sözleşme cüzdanlarını mümkün kılar. Kullanıcılar, paketleyicilerin bir bloğa dahil edilmek üzere işlemler halinde paketlediği `UserOperation` nesnelerini gönderir. ERC-4337 EntryPoint sözleşmesi ilk olarak Mart 2023'te Ethereum Ana Ağı'na dağıtıldı.
 
 ## Mevcut ilerleme {#current-progress}
 
-Ethereum'un Pectra yükseltmesinin bir parçası olarak, EIP-7702'nin 7 Mayıs 2025'te yapılması planlanıyor. EIP-4337, [dağıtılan 26 milyondan fazla akıllı hesap ve işlenen 170 milyondan fazla UserOperations ile](https://www.bundlebear.com/erc4337-overview/all) geniş çapta benimsenmiştir.
+[EIP-7702](/roadmap/pectra/7702/), 7 Mayıs 2025'te Pectra yükseltmesiyle yayına girerek mevcut EOA'ların akıllı sözleşme kodunu kullanmasına olanak tanıdı. EIP-4337 geniş çapta benimsendi; [ERC-4337 benimsenme panosu](https://www.bundlebear.com/erc4337-overview/all) mevcut kullanımı izlemektedir.
+
+Bir sonraki adım, bir hesabın neyin geçerli bir işlem sayılacağına ve gazının nasıl ödeneceğine kendisinin karar vermesini sağlayan [çerçeve işlemleridir](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)). Çerçeve işlemleri şu anda henüz bir etkinleştirme tarihi olmayan Hegotá yükseltmesi için planlanmaktadır.
 
 ## Daha fazla bilgi {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337 belgeleri](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702 belgeleri](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141 belgeleri](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337 benimsenme panosu](https://www.bundlebear.com/erc4337-overview/all)
 - [Vitalik'in "Hesap Soyutlamaya Giden Yol" yazısı](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Vitalik'in sosyal kurtarma cüzdanları hakkındaki blog yazısı](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

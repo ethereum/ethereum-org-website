@@ -57,7 +57,7 @@ template: roadmap
 
 ## 当前进展 {#current-progress}
 
-SSF 目前处于研究阶段。预计几年内不会发布，可能会在其他重大升级之后推出，例如新的状态树（目前在 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) 中提议为二叉树）和[丹克分片](/roadmap/danksharding/)。
+SSF 目前处于研究阶段。预计几年内不会发布，很可能在其他重大升级之后推出，例如新的状态树（目前在 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) 中提议为分区二叉树）和[丹克分片](/roadmap/danksharding/)。
 
 ## 延伸阅读 {#further-reading}
 

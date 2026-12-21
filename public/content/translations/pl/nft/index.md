@@ -97,7 +97,7 @@ Bezpieczeństwo Ethereum wynika z [dowodu stawki (PoS)](/glossary/#pos). System 
 
 Kwestie bezpieczeństwa związane z NFT najczęściej dotyczą oszustw typu phishing, luk w inteligentnych kontraktach lub błędów użytkowników (takich jak nieumyślne ujawnienie kluczy prywatnych), co sprawia, że dobre bezpieczeństwo portfela jest kluczowe dla właścicieli NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Więcej o bezpieczeństwie
 </ButtonLink>
 

@@ -41,6 +41,8 @@ L'astrazione dell'account risolve questo problema utilizzando uno smart contract
 
 Ad esempio, è possibile aggiungere chiavi di backup a un portafoglio, consentendo la sostituzione della chiave se la chiave primaria viene compromessa. Ogni chiave può essere protetta in modo diverso o distribuita tra individui fidati, aumentando significativamente la sicurezza. Regole aggiuntive del portafoglio possono mitigare i danni derivanti dall'esposizione della chiave, come richiedere firme multiple per transazioni di alto valore o limitare le transazioni a indirizzi fidati.
 
+Una regola che uno smart account può cambiare è il modo in cui verifica una firma. Ad esempio, un account potrebbe accettare un nuovo metodo di firma mantenendo lo stesso indirizzo. Una chiave più vecchia che ha ancora il permesso di spostare fondi rimane una via d'accesso. [Come Ethereum sta preparando gli account per i computer quantistici](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Migliore esperienza utente {#better-user-experience}
 
 L'astrazione dell'account migliora notevolmente l'esperienza utente e la sicurezza supportando i portafogli smart contract a livello di protocollo. Gli sviluppatori possono innovare liberamente, migliorando il raggruppamento delle transazioni per velocità ed efficienza. I semplici swap possono diventare operazioni con un solo clic, migliorando significativamente la facilità d'uso.
@@ -53,18 +55,21 @@ Attualmente, i portafogli smart contract sono difficili da implementare poiché 
 
 ### EIP-4337: Astrazione dell'account senza modifiche al protocollo {#eip-4337-account-abstraction-without-protocol-changes}
 
-L'EIP-4337 abilita il supporto nativo per i portafogli smart contract senza modificare il protocollo principale di Ethereum. Introduce oggetti `UserOperation` raccolti in pacchetti di transazioni dai validatori, semplificando lo sviluppo dei portafogli. Il contratto EntryPoint dell'EIP-4337 è stato distribuito sulla Mainnet di Ethereum il 1° marzo 2023 e ha facilitato la creazione di oltre 26 milioni di portafogli smart e 170 milioni di UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) abilita i portafogli smart contract senza modificare il protocollo principale di Ethereum. Gli utenti inviano oggetti `UserOperation`, che i bundler impacchettano in transazioni per l'inclusione in un blocco. Il contratto EntryPoint di ERC-4337 è stato distribuito per la prima volta sulla Mainnet di Ethereum a marzo 2023.
 
 ## Progressi attuali {#current-progress}
 
-Come parte dell'aggiornamento Pectra di Ethereum, l'EIP-7702 è programmato per il 7 maggio 2025. L'EIP-4337 è stato ampiamente adottato, [con oltre 26 milioni di account smart distribuiti e più di 170 milioni di UserOperations elaborate](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) è andato online con l'aggiornamento Pectra il 7 maggio 2025, consentendo agli EOA esistenti di utilizzare il codice degli smart contract. EIP-4337 è stato ampiamente adottato; la [dashboard di adozione di ERC-4337](https://www.bundlebear.com/erc4337-overview/all) traccia l'utilizzo attuale.
+
+Il passo successivo sono le [transazioni frame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), che consentono a un account di decidere autonomamente cosa conta come transazione valida e come viene pagato il suo gas. Le transazioni frame sono attualmente programmate per l'aggiornamento Hegotá, che non ha ancora una data di attivazione.
 
 ## Letture di approfondimento {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Documentazione dell'EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Documentazione dell'EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
-- [Dashboard di adozione dell'ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
+- [Documentazione di EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
+- [Dashboard di adozione di ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["Road to Account Abstraction" di Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog di Vitalik sui portafogli a recupero sociale](https://vitalik.eth.limo/general/2021/01/11/recovery.html)
 - [Awesome Account Abstraction](https://github.com/4337Mafia/awesome-account-abstraction)

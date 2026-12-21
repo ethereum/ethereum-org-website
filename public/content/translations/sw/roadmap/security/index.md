@@ -61,7 +61,7 @@ Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo 
 
 [Miamala ya Fremu (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [imepangiwa kujumuishwa kwenye Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ingeruhusu akaunti kuchagua jinsi ya kuthibitisha miamala kupitia [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia, na kuipa mikoba njia ya kutumia saini salama dhidi ya kwanta. Hiyo ni hatua moja, si uhamiaji wa mtandao mzima.
 
-Kufikia Desemba 2026, [lengo katika ramani ya njia ya baada ya kwanta ya Ethereum](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa miamala inayostahimili kwanta kwenye Mtandao Mkuu, huku upande wa mthibitishaji ukiwa tayari kufuata. Hili ni lengo, si tarehe iliyothibitishwa ya uboreshaji.
+Kufikia Desemba 2026, [lengo katika mpango wa Ethereum wa baada ya kwanta](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa tabaka la msingi la Ethereum la baada ya kwanta, kuanzia na akaunti salama dhidi ya kwanta za hiari katika Hegotá. Jinsi wathibitishaji watakavyohamia kwenye sahihi salama dhidi ya kwanta, na katika uboreshaji upi, bado haijachaguliwa. Haya ni malengo, si tarehe zilizothibitishwa za uboreshaji au tarehe za mwisho kwa watumiaji wa mkoba.
 
 <ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

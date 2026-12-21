@@ -63,7 +63,7 @@ Transaksi di Ethereum dapat macet ketika biaya gas yang Anda tetapkan lebih rend
 
 Giveaway Ethereum adalah penipuan yang dirancang untuk mencuri ETH Anda. Jangan tergoda oleh penawaran yang tampaknya terlalu bagus untuk menjadi kenyataan. Jika Anda mengirim ETH ke alamat giveaway, Anda tidak akan menerima giveaway, dan Anda tidak akan dapat memulihkan dana Anda.
 
-[Lebih lanjut tentang pencegahan penipuan](/security/#common-scams)
+[Lebih lanjut tentang pencegahan penipuan](/security/scams/)
 
 ## Bagaimana cara saya melakukan stake ETH? {#how-to-stake}
 
