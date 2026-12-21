@@ -617,6 +617,8 @@ test.describe("markdown", () => {
       ["500,000", "1,000,000", ["1,000,000", "100万"], "500,000"],
       ["100,000", "1 million", ["100万"], null],
       ["10,000", "100,000", ["10万", "100,000"], null],
+      ["1", "10,000", ["1万"], null],
+      ["10", "1,000,000", ["10,00,000"], null],
     ]
     for (const [before, after, fresh, stale] of cases) {
       const planned = plan({

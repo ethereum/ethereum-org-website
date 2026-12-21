@@ -527,7 +527,13 @@ function planBatches(
               ? extraLinkTargets(sent, reply).map((t) => `link ${t}`)
               : []
             const old = staleNumbers.get(id)
-            if (revised && old?.size)
+            if (revised && old?.size) {
+              const sentNumbers = wholeNumbers(sent)
+              // 1万, 1만, 10,00,000: a leading part of a new number, the rest zeros
+              const magnitudeOf = (n: string) =>
+                sentNumbers.some(
+                  (m) => m.startsWith(n) && /^0+$/.test(m.slice(n.length))
+                )
               stale.push(
                 ...beyond(
                   wholeNumbers(
@@ -537,11 +543,12 @@ function planBatches(
                       images.get(id)
                     )
                   ),
-                  wholeNumbers(sent)
+                  sentNumbers
                 )
-                  .filter((n) => old.has(n))
+                  .filter((n) => old.has(n) && !magnitudeOf(n))
                   .map((n) => `number ${n}`)
               )
+            }
             if (!kept && !stale.length) return code
             return {
               markers: (code?.markers ?? 0) + (kept ? 1 : 0),
