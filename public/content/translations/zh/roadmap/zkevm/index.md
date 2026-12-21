@@ -99,7 +99,7 @@ zkEVM 一层网络 (L1) 验证的主要挑战是速度。以太坊区块每 12 �
 
 zkEVM 一层网络 (L1) 验证与以太坊路线图中的其他几个项目相关联：
 
-- **新状态树**：统一的二叉树（[EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)）被提议用来取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计，它将为无状态验证提供更小的见证数据，并且在设计上更容易证明
+- **新状态树**：分区二叉树（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)）被提议用来取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计，它将为无状态验证提供更小的见证数据，并且在设计上更容易证明
 - **[无状态](/roadmap/statelessness/)**：zkEVM 是一个关键的推动因素——有了执行的 ZK 证明，节点不需要完整状态即可验证区块
 - **[提议者-构建者分离 (PBS)](/roadmap/pbs/)**：区块构建者可能会整合证明生成，或者可能会出现一个独立的证明者市场
 - **[单槽最终性](/roadmap/single-slot-finality/)**：更快的证明生成可以通过密码学保证实现单槽最终性
