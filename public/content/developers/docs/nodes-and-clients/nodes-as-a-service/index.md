@@ -266,11 +266,12 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
 - [**node101**](https://node101.io/en/rpc/ethereum)
   - [Docs](https://node101.io/en/rpc/docs/network/ethereum)
   - Features
+    - Only Ethereum RPC provider with nodes in Türkiye
     - Shared and dedicated nodes on 101+ networks
     - Free plan and flat monthly packages
     - Archive nodes (on request), Debug and Trace APIs
     - Uptime SLA of up to 99.9%
-    - ISO 27001 certified
+    - ISO 27001 certified; GDPR, KVKK and DORA compliant
     - 24/7 support on Business plans and above
 
 - [**NodeReal MegaNode**](https://nodereal.io/)
