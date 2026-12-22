@@ -32,12 +32,12 @@ Usando provedores, essas bibliotecas permitem que você se conecte ao Ethereum e
 
 ```js
 // Um BrowserProvider envolve um provedor Web3 padrão, que é
-// o que o MetaMask injeta como window.ethereum em cada página
+// o que a MetaMask injeta como window.ethereum em cada página
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// O plugin do MetaMask também permite assinar transações para
+// O plugin da MetaMask também permite assinar transações para
 // enviar ether e pagar para alterar o estado dentro da blockchain.
-// Para isso, precisamos do signatário da conta...
+// Para isso, precisamos do assinante da conta...
 const signer = await provider.getSigner()
 ```
 
@@ -45,21 +45,21 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// ou
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // alterar provedor
 web3.setProvider("ws://localhost:8546")
-// ou
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Usando o provedor IPC no node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // caminho do mac os
-// ou
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // caminho no mac os
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // caminho do mac os
+) // caminho no mac os
 // no windows o caminho é: "\\\\.\\pipe\\geth.ipc"
 // no linux o caminho é: "/users/myuser/.ethereum/geth.ipc"
 ```

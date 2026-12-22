@@ -295,7 +295,7 @@ sidebarDepth: 2
   - خصوصیات
     - آزاد سپلائرز کے ذریعے فراہم کردہ لامركزی RPC نیٹ ورک
     - شائع شدہ ریٹ کی حدود کے ساتھ مفت، بغیر کلید کے عوامی اینڈ پوائنٹس
-    - ایتھیریم مین نیٹ، Sepolia، اور لیئر <span dir="ltr">2s</span> بشمول Arbitrum، Base، Optimism، Linea، Scroll، اور ZKsync Era
+    - ایتھیریم مین نیٹ، Sepolia، اور لیئر <span dir="ltr">2s</span> بشمول Arbitrum، Base، Optimism، Linea، Scroll، اور zkSync Era
     - آرکائیول ڈیٹا کی سپورٹ
     - درخواستیں خود بخود مسائل کے گرد روٹ ہو جاتی ہیں
     - [عوامی API پورٹل](https://api.pocket.network/)

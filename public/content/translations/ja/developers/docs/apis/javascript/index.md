@@ -31,13 +31,13 @@ JavaScriptを理解することに加えて、[イーサリアムスタック](/
 **Ethersの例**
 
 ```js
-// BrowserProvider は標準の Web3 プロバイダーをラップするものであり、これは
-// MetaMask が window.ethereum として各ページに注入するものです
+// BrowserProviderは標準のWeb3プロバイダーをラップします。これは
+// メタマスクが各ページにwindow.ethereumとして注入するものです
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask プラグインはまた、トランザクションに署名して
-// イーサを送信し、ブロックチェーン内の状態を変更するための支払いを可能にします。
-// このために、アカウントの署名者が必要です...
+// メタマスクのプラグインは、トランザクションに署名して
+// イーサを送信し、ブロックチェーン内の状態を変更するための支払いをすることも可能にします。
+// このためには、アカウントの署名者（signer）が必要です...
 const signer = await provider.getSigner()
 ```
 
@@ -48,20 +48,20 @@ var web3 = new Web3("http://localhost:8545")
 // または
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// プロバイダーを変更する
+// プロバイダーの変更
 web3.setProvider("ws://localhost:8546")
 // または
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js で IPC プロバイダーを使用する
+// node.jsでIPCプロバイダーを使用する
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os のパス
-// または
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // Mac OSのパス
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // mac os のパス
-// windows でのパスは: "\\\\.\\pipe\\geth.ipc"
-// linux でのパスは: "/users/myuser/.ethereum/geth.ipc"
+) // Mac OSのパス
+// Windowsでのパス: "\\\\.\\pipe\\geth.ipc"
+// Linuxでのパス: "/users/myuser/.ethereum/geth.ipc"
 ```
 
 セットアップが完了すると、ブロックチェーンに対して以下のクエリを実行できるようになります。
@@ -79,18 +79,18 @@ var web3 = new Web3(
 以下はEthersの例です。
 
 ```js
-// ニーモニックからウォレットのインスタンスを作成する...
+// ニーモニックからウォレットのインスタンスを作成します...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...または秘密鍵から
+// ...または秘密鍵から作成します
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API による Promise としてのアドレス
+// Signer APIによるPromiseとしてのアドレス
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -110,8 +110,8 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// 注: 秘密鍵で作成されたウォレットは
-//       ニーモニックを持ちません（派生により防がれます）
+// 注: 秘密鍵で作成されたウォレットには
+//       ニーモニックがありません（派生により防がれます）
 walletPrivateKey.mnemonic
 // undefined
 
@@ -128,8 +128,8 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect メソッドは、以下の新しいインスタンスを返します
-// プロバイダーに接続されたウォレット
+// connectメソッドは、プロバイダーに接続された
+// ウォレットの新しいインスタンスを返します
 wallet = walletMnemonic.connect(provider)
 
 // ネットワークへのクエリ
@@ -222,12 +222,12 @@ ETHの値はデフォルトでWei単位です。1 ETH = 1,000,000,000,000,000,00
 Ethersでは次のようになります。
 
 ```js
-// アカウントの残高を取得する（アドレスまたは ENS 名による）
+// アカウントの残高を取得する（アドレスまたはENS名による）
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// 多くの場合、ユーザーのために出力をフォーマットする必要があります
-// ユーザーは（Wei ではなく）イーサで値を見ることを好むためです
+// 多くの場合、ユーザー向けに出力をフォーマットする必要があります
+// ユーザーは（Weiではなく）イーサで値を見ることを好むためです
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

@@ -31,13 +31,13 @@ JavaScript समजून घेण्यासोबतच, [इथेरि�
 **Ethers चे उदाहरण**
 
 ```js
-// BrowserProvider एका मानक वेब3 प्रोव्हायडरला रॅप करतो, जे
-// MetaMask प्रत्येक पेजमध्ये window.ethereum म्हणून इंजेक्ट करते
+// BrowserProvider एका मानक Web3 प्रोव्हायडरला रॅप करतो, जे
+// मेटामास्क प्रत्येक पेजमध्ये window.ethereum म्हणून इंजेक्ट करते
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask प्लगइन व्यवहार साईन करण्याची देखील परवानगी देते जेणेकरून
+// मेटामास्क प्लगइन ट्रान्झॅक्शन्स साईन करण्याची देखील परवानगी देते जेणेकरून
 // इथर पाठवता येईल आणि ब्लॉकचेनमध्ये स्टेट बदलण्यासाठी पैसे देता येतील.
-// यासाठी, आपल्याला खाते सायनरची आवश्यकता आहे...
+// यासाठी, आपल्याला अकाउंट सायनरची आवश्यकता आहे...
 const signer = await provider.getSigner()
 ```
 
@@ -53,10 +53,10 @@ web3.setProvider("ws://localhost:8546")
 // किंवा
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js मध्ये IPC प्रोव्हायडर वापरणे
+// नोड.js मध्ये IPC प्रोव्हायडर वापरणे
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os पाथ
-// किंवा
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os पाथ
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// सायनर API नुसार प्रॉमिस म्हणून पत्ता
+// सायनर API नुसार प्रॉमिस म्हणून ॲड्रेस
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// वॉलेट पत्ता सिंक्रोनसपणे देखील उपलब्ध आहे
+// वॉलेट ॲड्रेस सिंक्रोनसपणे देखील उपलब्ध आहे
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -111,7 +111,7 @@ walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // टीप: प्रायव्हेट की ने तयार केलेल्या वॉलेटमध्ये
-//       निमोनिक नसते (डेरिव्हेशन त्याला प्रतिबंधित करते)
+//       निमोनिक नसते (डेरिव्हेशन यास प्रतिबंधित करते)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -124,11 +124,11 @@ tx = {
   value: ethers.parseEther("1.0"),
 }
 
-// व्यवहार साईन करणे
+// ट्रान्झॅक्शन साईन करणे
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect पद्धत याचा एक नवीन इन्स्टन्स परत करते
+// कनेक्ट मेथड याचा नवीन इन्स्टन्स रिटर्न करते
 // प्रोव्हायडरशी कनेक्ट केलेले वॉलेट
 wallet = walletMnemonic.connect(provider)
 
@@ -222,12 +222,12 @@ ETH मूल्ये डीफॉल्टनुसार Wei मध्ये 
 आणि ethers मध्ये ते असे दिसते:
 
 ```js
-// खात्याचा बॅलन्स मिळवा (पत्ता किंवा ENS नावाद्वारे)
+// अकाउंटचा बॅलन्स मिळवा (ॲड्रेस किंवा ENS नावाद्वारे)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// अनेकदा तुम्हाला वापरकर्त्यासाठी आउटपुट फॉरमॅट करावे लागेल
-// ज्यांना मूल्ये (Wei ऐवजी) इथरमध्ये पाहणे आवडते
+// अनेकदा तुम्हाला युजरसाठी आउटपुट फॉरमॅट करावे लागेल
+// ज्यांना व्हॅल्यूज Wei ऐवजी इथरमध्ये पाहणे आवडते
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

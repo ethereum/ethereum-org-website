@@ -295,7 +295,7 @@ Aquí hay una lista de algunos de los proveedores de nodos de Ethereum más popu
   - Características
     - Red RPC descentralizada servida por proveedores independientes
     - Puntos de conexión públicos gratuitos y sin clave con límites de tasa publicados
-    - Red principal de Ethereum, Sepolia y capas 2 que incluyen Arbitrum, Base, Optimism, Linea, Scroll y ZKsync Era
+    - Red principal de Ethereum, Sepolia y capas 2 que incluyen Arbitrum, Base, Optimism, Linea, Scroll y zkSync Era
     - Soporte de datos de archivo
     - Las solicitudes se enrutan automáticamente para evitar problemas
     - [Portal de API pública](https://api.pocket.network/)

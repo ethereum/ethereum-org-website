@@ -31,12 +31,12 @@ JavaScriptను అర్థం చేసుకోవడంతో పాటు,
 **Ethers ఉదాహరణ**
 
 ```js
-// ఒక BrowserProvider ప్రామాణిక వెబ్3 ప్రొవైడర్‌ను చుట్టి ఉంటుంది, ఇది
-// ప్రతి పేజీలోకి window.ethereum గా MetaMask ఇంజెక్ట్ చేసేది
+// BrowserProvider ఒక ప్రామాణిక Web3 ప్రొవైడర్‌ను వ్రాప్ చేస్తుంది, ఇది
+// మెటామాస్క్ ప్రతి పేజీలోకి window.ethereum గా ఇంజెక్ట్ చేసేది
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// లావాదేవీలపై సంతకం చేయడానికి కూడా MetaMask ప్లగిన్ అనుమతిస్తుంది
-// ఈథర్ పంపడానికి మరియు బ్లాక్‌చైన్ లోపల స్థితిని మార్చడానికి చెల్లించడానికి.
+// మెటామాస్క్ ప్లగిన్ లావాదేవీలపై సంతకం చేయడానికి కూడా అనుమతిస్తుంది
+// ఈథర్‌ను పంపడానికి మరియు బ్లాక్‌చైన్ లోపల స్థితిని మార్చడానికి చెల్లించడానికి.
 // దీని కోసం, మనకు ఖాతా సైనర్ అవసరం...
 const signer = await provider.getSigner()
 ```
@@ -56,7 +56,7 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // node.js లో IPC ప్రొవైడర్‌ను ఉపయోగించడం
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os పాత్
-// లేదా
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os పాత్
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API ప్రకారం Promise గా చిరునామా
+// సైనర్ API ప్రకారం ప్రామిస్‌గా చిరునామా
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -110,8 +110,8 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// గమనిక: ప్రైవేట్ కీ తో సృష్టించబడిన వాలెట్
-//       నెమోనిక్‌ను కలిగి ఉండదు (డెరివేషన్ దానిని నిరోధిస్తుంది)
+// గమనిక: ప్రైవేట్ కీతో సృష్టించబడిన వాలెట్ కలిగి ఉండదు
+//       నెమోనిక్‌ను (డెరివేషన్ దానిని నిరోధిస్తుంది)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -128,7 +128,7 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect పద్ధతి దీని యొక్క కొత్త ఇన్‌స్టాన్స్‌ను అందిస్తుంది
+// కనెక్ట్ పద్ధతి దీని యొక్క కొత్త ఇన్‌స్టాన్స్‌ను అందిస్తుంది
 // ప్రొవైడర్‌కు కనెక్ట్ చేయబడిన వాలెట్
 wallet = walletMnemonic.connect(provider)
 
@@ -138,7 +138,7 @@ await provider.getBalance(wallet.address)
 await wallet.getNonce()
 // 0
 
-// ఈథర్ పంపడం
+// ఈథర్‌ను పంపడం
 wallet.sendTransaction(tx)
 ```
 
@@ -227,7 +227,7 @@ balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // తరచుగా మీరు వినియోగదారు కోసం అవుట్‌పుట్‌ను ఫార్మాట్ చేయాల్సి ఉంటుంది
-// వారు విలువలను (Wei కి బదులుగా) ఈథర్ లో చూడటానికి ఇష్టపడతారు
+// వారు విలువలని (Wei కి బదులుగా) ఈథర్‌లో చూడటానికి ఇష్టపడతారు
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

@@ -98,9 +98,9 @@ lang: zh-tw
 
 ## 以太坊工作機會 {#ethereum-jobs}
 
-**想找以太坊領域的工作嗎？**
+**想在以太坊領域找工作嗎？**
 
-- [ethereum.org 職缺](/about/#open-jobs)
+- [ethereum.org 工作機會](/about/#open-jobs)
 - [以太坊基金會職缺看板](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
@@ -109,7 +109,7 @@ lang: zh-tw
 - [Bankless 職缺看板](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
-- [以太坊職缺](https://startup.jobs/ethereum-jobs)
+- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 
 ## 加入 DAO {#decentralized-autonomous-organizations-daos}
 

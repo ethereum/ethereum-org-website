@@ -31,11 +31,11 @@ lang: zh
 **Ethers 示例**
 
 ```js
-// BrowserProvider 包装了一个标准的 Web3 provider，它是
-// MetaMask 作为 window.ethereum 注入到每个页面的内容
+// BrowserProvider 包装了一个标准的 Web3 提供者，也就是
+// 梅塔马斯克作为 window.ethereum 注入到每个页面的内容
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask 插件还允许签署交易来
+// 梅塔马斯克插件还允许对交易进行签名，以
 // 发送以太币并支付费用以改变区块链内的状态。
 // 为此，我们需要账户签名者...
 const signer = await provider.getSigner()
@@ -48,15 +48,15 @@ var web3 = new Web3("http://localhost:8545")
 // 或者
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// 更改 provider
+// 更改提供者
 web3.setProvider("ws://localhost:8546")
 // 或者
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// 在 node.js 中使用 IPC provider
+// 在 node.js 中使用 IPC 提供者
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os 路径
-// 或者
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os 路径
@@ -76,7 +76,7 @@ var web3 = new Web3(
 
 这些库为你提供了创建钱包、管理密钥和签署交易的功能。
 
-以下是 Ethers 的一个示例：
+以下是 Ethers 的一个示例
 
 ```js
 // 从助记词创建一个钱包实例...
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// 根据 Signer API 作为 Promise 的地址
+// 根据 Signer API，地址作为一个 Promise 返回
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -111,11 +111,11 @@ walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // 注意：使用私钥创建的钱包没有
-//       助记词（派生过程阻止了它）
+//       助记词（派生过程阻止了这一点）
 walletPrivateKey.mnemonic
 // undefined
 
-// 签署消息
+// 签名消息
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
@@ -124,12 +124,12 @@ tx = {
   value: ethers.parseEther("1.0"),
 }
 
-// 签署交易
+// 签名交易
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // connect 方法返回一个新的
-// 连接到 provider 的钱包实例
+// 连接到提供者的钱包实例
 wallet = walletMnemonic.connect(provider)
 
 // 查询网络
@@ -222,12 +222,12 @@ ETH 的值默认以 Wei 为单位。1 ETH = 1,000,000,000,000,000,000 WEI ——
 在 Ethers 中，它看起来像这样：
 
 ```js
-// 获取账户的余额（通过地址或 ENS 名称）
+// 获取账户余额（通过地址或 ENS 名称）
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // 通常你需要为用户格式化输出
-// 他们更喜欢看到以太币（而不是 Wei）的值
+// 他们更喜欢看到以太币的值（而不是 Wei）
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

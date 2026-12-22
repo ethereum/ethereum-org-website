@@ -68,25 +68,25 @@ sidebarDepth: 2
   - [문서](https://docs.allnodes.com/)
   - 기능
     - Allnodes 포트폴리오 페이지에서 생성된 PublicNode 토큰으로 속도 제한 없음.
-    - [PublicNode](https://www.publicnode.com)에서 프라이버시 중심의 무료 RPC 엔드포인트(100개 이상의 블록체인) 제공
+    - [PublicNode](https://www.publicnode.com)에서 프라이버시에 중점을 둔 무료 RPC 엔드포인트(100개 이상의 블록체인)
     - 90개 이상의 블록체인에 대한 속도 제한 없는 전용 노드
     - 30개 이상의 블록체인에 대한 전용 아카이브 노드
     - 3개 지역(미국, 유럽, 아시아)에서 사용 가능
-    - [PublicNode](https://www.publicnode.com/snapshots)에서 100개 이상의 블록체인에 대한 스냅샷 제공
-    - 99.90%-99.98% 가동 시간 SLA(요금제에 따라 다름)로 연중무휴 기술 지원.
-    - 시간당 과금
-    - 신용카드, PayPal 또는 암호화폐로 결제 가능
+    - [PublicNode](https://www.publicnode.com/snapshots)에서 100개 이상의 블록체인에 대한 스냅샷
+    - 99.90%-99.98% 가동 시간 SLA(플랜에 따라 다름)를 제공하는 연중무휴 기술 지원.
+    - 시간당 요금제
+    - 신용카드, 페이팔 또는 암호화폐로 결제
 
 - [**All That Node**](https://allthatnode.com/)
   - [문서](https://docs.allthatnode.com/)
   - 기능
-    - 무료 티어로 일일 50,000건의 요청 제공
+    - 무료 티어로 일일 50,000건의 요청
     - 40개 이상의 프로토콜 지원
     - JSON-RPC(EVM, Tendermint), REST 및 Websocket API 지원
     - 아카이브 데이터에 대한 무제한 접근
     - 연중무휴 기술 지원 및 99.9% 이상의 가동 시간
-    - 다중 체인에서 퍼싯 사용 가능
-    - 무제한 API 키로 무제한 엔드포인트 접근
+    - 멀티 체인에서 퍼싯 사용 가능
+    - 무제한 API 키를 통한 무제한 엔드포인트 접근
     - Trace/Debug API 지원
     - 자동 업데이트
 
@@ -98,7 +98,7 @@ sidebarDepth: 2
     - HTTP 및 보안 WebSocket을 통한 JSON-RPC
     - 3개 체인 지원
     - SLA, 연중무휴 AWS 지원
-    - 고 이더리움 (Geth) 및 Lighthouse
+    - Go-ethereum 및 Lighthouse
 
 - [**Ankr**](https://www.ankr.com/)
   - [문서](https://docs.ankr.com/)
@@ -120,13 +120,13 @@ sidebarDepth: 2
     - 다중 지역 노드 호스팅
     - 탈중앙화된 인프라
     - 퍼블릭 API
-    - 전용 무료 요금제
-    - 다중 체인 지원(17개 이상의 블록체인)
+    - 전용 무료 플랜
+    - 멀티체인 지원(17개 이상의 블록체인)
     - 아카이브 노드
-    - 연중무휴 Discord 지원
+    - 연중무휴 디스코드 지원
     - 연중무휴 모니터링 및 알림
-    - 전체 SLA 99.9%
-    - 암호화폐로 결제 가능
+    - 99.9%의 전반적인 SLA
+    - 암호화폐로 결제
 
 - [**BlockDaemon**](https://blockdaemon.com/)
   - [문서](https://ubiquity.docs.blockdaemon.com/)
@@ -165,8 +165,8 @@ sidebarDepth: 2
     - RPC 및 WSS 엔드포인트
     - 전용 풀 노드 및 아카이브 노드
     - 전용 배포를 위한 빠른 동기화 시간
-    - 자체 클라우드 사용 가능
-    - 시간당 과금
+    - 자체 클라우드 사용
+    - 시간당 요금제
     - 연중무휴 직접 지원
 
 - [**dRPC**](https://drpc.org/)
@@ -206,7 +206,7 @@ sidebarDepth: 2
     - 전용 풀 노드
     - 전용 배포를 위한 빠른 동기화 시간
     - 연중무휴 직접 지원
-    - 50개 이상의 블록체인 노드에 접근
+    - 50개 이상의 블록체인 노드에 대한 접근
 
 - [**Infura**](https://infura.io/)
   - [문서](https://docs.infura.io/)
@@ -282,10 +282,10 @@ sidebarDepth: 2
 
 - [**NOWNodes**](https://nownodes.io/)
   - 기능
-    - 50개 이상의 블록체인 노드에 접근
+    - 50개 이상의 블록체인 노드에 대한 접근
     - 무료 API 키
     - 블록 탐색기
-    - API 응답 시간 1초 이하
+    - API 응답 시간 ⩽ 1초
     - 연중무휴 지원 팀
     - 개인 계정 관리자
     - 공유, 아카이브, 백업 및 전용 노드
@@ -295,7 +295,7 @@ sidebarDepth: 2
   - 기능
     - 독립적인 공급자가 서비스하는 탈중앙화된 RPC 네트워크
     - 공개된 속도 제한이 있는 무료 키리스 퍼블릭 엔드포인트
-    - 이더리움 메인넷, Sepolia 및 Arbitrum, Base, Optimism, Linea, Scroll, ZKsync Era를 포함한 레이어 2
+    - 이더리움 메인넷, Sepolia 및 Arbitrum, Base, Optimism, Linea, Scroll, zkSync Era를 포함한 레이어 2
     - 아카이브 데이터 지원
     - 문제를 자동으로 우회하여 요청 라우팅
     - [퍼블릭 API 포털](https://api.pocket.network/)
@@ -303,9 +303,9 @@ sidebarDepth: 2
 - [**QuickNode**](https://www.quicknode.com)
   - [문서](https://www.quicknode.com/docs/)
   - 기능
-    - 연중무휴 기술 지원 및 개발자 Discord 커뮤니티
-    - 지리적으로 분산된 다중 클라우드/베어메탈, 저지연 네트워크
-    - 다중 체인 지원(Optimism, Arbitrum, Polygon 및 기타 11개)
+    - 연중무휴 기술 지원 및 개발자 디스코드 커뮤니티
+    - 지리적으로 균형 잡힌 멀티 클라우드/메탈, 저지연 네트워크
+    - 멀티체인 지원(옵티미즘, 아비트럼, 폴리곤 및 기타 11개)
     - 속도 및 안정성을 위한 미들 레이어(호출 라우팅, 캐시, 인덱싱)
     - 웹훅을 통한 스마트 컨트랙트 모니터링
     - 직관적인 대시보드, 분석 제품군, RPC 컴포저
@@ -347,7 +347,7 @@ sidebarDepth: 2
   - 기능
     - 월 2,500만 Tenderly 유닛이 포함된 무료 티어
     - 과거 데이터에 대한 무료 접근
-    - 읽기 작업이 많은 워크로드에서 최대 8배 빠른 속도
+    - 읽기 작업이 많은 워크로드에서 최대 8배 더 빠른 속도
     - 100% 일관된 읽기 접근
     - JSON-RPC 엔드포인트
     - UI 기반 RPC 요청 빌더 및 요청 미리보기
@@ -355,18 +355,18 @@ sidebarDepth: 2
     - 트랜잭션 시뮬레이션
     - 사용량 분석 및 필터링
     - 손쉬운 접근 키 관리
-    - 채팅, 이메일 및 Discord를 통한 전담 엔지니어링 지원
+    - 채팅, 이메일 및 디스코드를 통한 전담 엔지니어링 지원
 
 - [**Tokenview**](https://services.tokenview.io/)
   - [문서](https://services.tokenview.io/docs?type=nodeService)
   - 기능
-    - 연중무휴 기술 지원 및 개발자 Telegram 커뮤니티
-    - 다중 체인 지원(비트코인, 이더리움, Tron, BNB Smart Chain, 이더리움 클래식)
+    - 연중무휴 기술 지원 및 개발자 텔레그램 커뮤니티
+    - 멀티체인 지원(비트코인, 이더리움, 트론, BNB 스마트 체인, 이더리움 클래식)
     - RPC 및 WSS 엔드포인트 모두 사용 가능
     - 아카이브 데이터 API에 대한 무제한 접근
-    - 요청 탐색기 및 멤풀 감시기가 있는 대시보드
+    - Request Explorer 및 Mempool Watcher가 포함된 대시보드
     - NFT 데이터 API 및 웹훅 알림
-    - 암호화폐로 결제 가능
+    - 암호화폐로 결제
     - 추가 동작 요구 사항에 대한 외부 지원
 
 - [**Watchdata**](https://watchdata.io/)
@@ -394,12 +394,12 @@ sidebarDepth: 2
   - [문서](https://www.zeeve.io/docs/)
   - 기능
     - 블록체인 노드 및 네트워크의 배포, 모니터링 및 관리를 제공하는 엔터프라이즈급 노코드 자동화 플랫폼
-    - 30개 이상의 지원 프로토콜 및 통합, 지속적인 추가
-    - 실제 사용 사례를 위한 탈중앙화 스토리지, 탈중앙화 신원증명 및 블록체인 원장 데이터 API와 같은 부가가치 웹3 인프라 서비스
-    - 연중무휴 지원 및 사전 모니터링으로 항상 노드의 상태 보장.
+    - 30개 이상의 지원되는 프로토콜 및 통합, 지속적인 추가
+    - 실제 사용 사례를 위한 탈중앙화 스토리지, 탈중앙화 신원증명(DID) 및 블록체인 원장 데이터 API와 같은 부가가치 Web3 인프라 서비스
+    - 연중무휴 지원 및 사전 모니터링을 통해 항상 노드의 상태를 보장합니다.
     - RPC 엔드포인트는 API에 대한 인증된 접근, 직관적인 대시보드 및 분석을 통한 번거로움 없는 관리를 제공합니다.
-    - 관리형 클라우드 및 자체 클라우드(bring your own cloud) 옵션을 모두 제공하며 AWS, Azure, Google Cloud, Digital Ocean 및 온프레미스와 같은 모든 주요 클라우드 제공업체를 지원합니다.
-    - 지능형 라우팅을 사용하여 매번 사용자와 가장 가까운 노드에 연결합니다.
+    - 관리형 클라우드 및 자체 클라우드 사용 옵션을 모두 제공하며 AWS, Azure, Google Cloud, Digital Ocean 및 온프레미스와 같은 모든 주요 클라우드 제공업체를 지원합니다.
+    - 지능형 라우팅을 사용하여 매번 사용자에게 가장 가까운 노드에 연결합니다.
 
 ## 더 읽을거리 {#further-reading}
 

@@ -31,13 +31,13 @@ JavaScript کو سمجھنے کے ساتھ ساتھ، [ایتھیریم اسٹی
 **Ethers کی مثال**
 
 ```js
-// ایک BrowserProvider ایک معیاری ویب۳ پرووائیڈر کو لپیٹتا ہے، جو کہ
-// وہ ہے جسے MetaMask ہر صفحے میں window.ethereum کے طور پر داخل کرتا ہے
+// ایک BrowserProvider ایک معیاری Web3 پرووائیڈر کو ریپ کرتا ہے، جو کہ
+// وہ ہے جسے میٹاماسک ہر صفحے میں window.ethereum کے طور پر انجیکٹ کرتا ہے
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask پلگ ان ٹرانزیکشنز پر دستخط کرنے کی بھی اجازت دیتا ہے تاکہ
-// ایتھر بھیجا جا سکے اور بلاک چین کے اندر حالت تبدیل کرنے کے لیے ادائیگی کی جا سکے۔
-// اس کے لیے، ہمیں اکاؤنٹ کے دستخط کنندہ کی ضرورت ہے...
+// میٹاماسک پلگ ان ٹرانزیکشنز پر دستخط کرنے کی بھی اجازت دیتا ہے تاکہ
+// ایتھر بھیجا جا سکے اور بلاک چین کے اندر اسٹیٹ تبدیل کرنے کے لیے ادائیگی کی جا سکے۔
+// اس کے لیے، ہمیں اکاؤنٹ سائنر کی ضرورت ہے...
 const signer = await provider.getSigner()
 ```
 
@@ -55,13 +55,13 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // node.js میں IPC پرووائیڈر کا استعمال
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os کا راستہ
-// یا
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os کا پاتھ
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // mac os کا راستہ
-// windows پر راستہ یہ ہے: "\\\\.\\pipe\\geth.ipc"
-// linux پر راستہ یہ ہے: "/users/myuser/.ethereum/geth.ipc"
+) // mac os کا پاتھ
+// ونڈوز پر پاتھ یہ ہے: "\\\\.\\pipe\\geth.ipc"
+// لینکس پر پاتھ یہ ہے: "/users/myuser/.ethereum/geth.ipc"
 ```
 
 ایک بار سیٹ اپ ہونے کے بعد آپ بلاک چین سے درج ذیل کے لیے استفسار (query) کر سکیں گے:
@@ -79,22 +79,22 @@ var web3 = new Web3(
 یہاں Ethers کی ایک مثال ہے
 
 ```js
-// ایک mnemonic سے والیٹ کی مثال بنائیں...
+// ایک نیومونک سے والیٹ انسٹینس بنائیں...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...یا ایک نجی کلید سے
+// ...یا پرائیویٹ کی سے
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API کے مطابق پتہ ایک Promise کے طور پر
+// سائنر API کے مطابق ایڈریس ایک Promise کے طور پر
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// ایک والیٹ کا پتہ ہم وقت (synchronously) بھی دستیاب ہوتا ہے
+// والیٹ ایڈریس سنکرونس طور پر بھی دستیاب ہوتا ہے
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -104,18 +104,18 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// والیٹ کا mnemonic
+// والیٹ کا نیومونک
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// نوٹ: ایک نجی کلید کے ساتھ بنایا گیا والیٹ
-//       mnemonic نہیں رکھتا (اخذ اسے روکتا ہے)
+// نوٹ: پرائیویٹ کی سے بنائے گئے والیٹ میں
+//       نیومونک نہیں ہوتا (ڈیریویشن اسے روکتی ہے)
 walletPrivateKey.mnemonic
 // undefined
 
-// ایک پیغام پر دستخط کرنا
+// پیغام پر دستخط کرنا
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
@@ -124,15 +124,15 @@ tx = {
   value: ethers.parseEther("1.0"),
 }
 
-// ایک ٹرانزیکشن پر دستخط کرنا
+// ٹرانزیکشن پر دستخط کرنا
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect طریقہ اس کی ایک نئی مثال لوٹاتا ہے
-// والیٹ جو ایک پرووائیڈر سے منسلک ہے
+// connect میتھڈ ایک نیا انسٹینس لوٹاتا ہے جو
+// ایک پرووائیڈر سے منسلک والیٹ کا ہوتا ہے
 wallet = walletMnemonic.connect(provider)
 
-// نیٹ ورک سے استفسار کرنا
+// نیٹ ورک سے کیوری کرنا
 await provider.getBalance(wallet.address)
 // 42n
 await wallet.getNonce()
@@ -222,12 +222,12 @@ ETH کی قدریں پہلے سے طے شدہ طور پر Wei میں ہوتی ہ
 اور ethers میں یہ اس طرح لگتا ہے:
 
 ```js
-// کسی اکاؤنٹ کا بیلنس حاصل کریں (پتہ یا ENS نام کے ذریعے)
+// کسی اکاؤنٹ کا بیلنس حاصل کریں (ایڈریس یا ENS نام کے ذریعے)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // اکثر آپ کو صارف کے لیے آؤٹ پٹ کو فارمیٹ کرنے کی ضرورت ہوگی
-// جو اقدار کو ایتھر میں دیکھنا پسند کرتے ہیں (Wei کے بجائے)
+// جو اقدار کو Wei کے بجائے ایتھر میں دیکھنا پسند کرتے ہیں
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
