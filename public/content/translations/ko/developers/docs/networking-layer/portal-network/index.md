@@ -26,7 +26,7 @@ lang: ko
 
 이더리움 노드에는 서로 통신하는 방법을 정의하는 엄격한 프로토콜이 있습니다. 실행 클라이언트는 [devp2p](/developers/docs/networking-layer/#devp2p)로 알려진 하위 프로토콜 세트를 사용하여 통신하는 반면, 합의 클라이언트는 [libp2p](/developers/docs/networking-layer/#libp2p)라는 다른 하위 프로토콜 스택을 사용합니다. devp2p를 통해 노드는 피어에게 블록 본문과 영수증을 요청할 수 있지만, 오래된 기록을 삭제한 피어는 이를 제공할 수 없습니다. 앱과 지갑은 [JSON-RPC API](/developers/docs/apis/json-rpc/)를 통해 노드에서 데이터를 가져올 수도 있지만, 이는 데이터를 저장하고 있는 단일 노드나 제공자에 의존하며 그들이 정직하다고 신뢰해야 합니다.
 
-포털 네트워크는 기록 공유를 위해 구축된 별도의 피어 투 피어 네트워크입니다. 이 네트워크는 합의 클라이언트가 피어를 찾을 때도 사용하는 노드 디스커버리 프로토콜인 [discv5](https://github.com/ethereum/devp2p/blob/master/discv5/discv5.md)에서 실행되며, 비트토렌트(BitTorrent)와 유사하게 노드들을 [분산 해시 테이블(DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)로 구성합니다. 모든 노드는 노드 ID를 가지며, 특정 블록의 영수증과 같은 모든 콘텐츠 조각은 블록 번호에서 파생된 동일한 ID 공간 내의 콘텐츠 ID를 가집니다. 각 노드는 자신의 ID와 가장 가까운 ID를 가진 콘텐츠를 반경(radius)이라고 부르는 자신이 선택한 거리 내에서 저장합니다. 콘텐츠 조각을 가져오기 위해 노드는 자신이 알고 있는 피어 중 콘텐츠 ID와 가장 가까운 피어에게 요청합니다. 해당 콘텐츠가 없는 피어는 더 가까운 노드들을 응답으로 알려주며, 이 과정은 콘텐츠를 저장하고 있는 노드에 요청이 도달할 때까지 반복됩니다.
+포털 네트워크는 기록 공유를 위해 구축된 별도의 피어 투 피어 네트워크입니다. 이 네트워크는 합의 클라이언트가 피어를 찾을 때도 사용하는 노드 디스커버리 프로토콜인 [discv5](https://github.com/ethereum/network-specs/blob/master/discovery/discv5/discv5.md)에서 실행되며, 비트토렌트(BitTorrent)와 유사하게 노드들을 [분산 해시 테이블(DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)로 구성합니다. 모든 노드는 노드 ID를 가지며, 특정 블록의 영수증과 같은 모든 콘텐츠 조각은 블록 번호에서 파생된 동일한 ID 공간 내의 콘텐츠 ID를 가집니다. 각 노드는 자신의 ID와 가장 가까운 ID를 가진 콘텐츠를 반경(radius)이라고 부르는 자신이 선택한 거리 내에서 저장합니다. 콘텐츠 조각을 가져오기 위해 노드는 자신이 알고 있는 피어 중 콘텐츠 ID와 가장 가까운 피어에게 요청합니다. 해당 콘텐츠가 없는 피어는 더 가까운 노드들을 응답으로 알려주며, 이 과정은 콘텐츠를 저장하고 있는 노드에 요청이 도달할 때까지 반복됩니다.
 
 <PortalHistoryDiagram />
 
