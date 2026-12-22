@@ -29,7 +29,9 @@ The word 'gwei' is a contraction of 'giga-wei', meaning 'billion wei'. One gwei 
 
 ## How are gas fees calculated? {#how-are-gas-fees-calculated}
 
-You can set the amount of gas you are willing to pay when you submit a transaction. By offering a certain amount of gas, you are bidding for your transaction to be included in the next block. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
+You can set the maximum amount of gas you are willing to spend when you submit a transaction. This `gas limit` is an execution budget: it caps how much gas the transaction may consume, but it does not set the price you pay per unit of gas. Raising it is not a higher bid for inclusion.
+
+What you bid for inclusion is the price you pay per unit of gas. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
 
 The price you pay per unit of gas is divided into two components: the `base fee` and the `priority fee` (tip).
 
@@ -88,7 +90,9 @@ The priority fee (tip) incentivizes validators to maximize the number of transac
 
 To execute a transaction on the network, users can specify a maximum limit they are willing to pay for their transaction to be executed. This optional parameter is known as the `maxFeePerGas`. For a transaction to be executed, the max fee must be at least the base fee, and the tip paid is capped so that the base fee plus the tip never exceeds the max fee. The transaction sender is refunded the difference between the max fee and the sum of the base fee and tip.
 
+For a transaction that is eligible for inclusion, the priority fee actually paid per gas is capped by the max fee: `min(maxPriorityFeePerGas, maxFeePerGas - baseFeePerGas)`, as defined in [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559#specification).
 ### Block size {#block-size}
+
 
 Each block has a target size of half the current gas limit, but the size of blocks will increase or decrease in accordance with network demand, up until the block limit is reached (2x the target block size). The protocol achieves an equilibrium average block size at the target through the process of _tâtonnement_. This means if the block size is greater than the target block size, the protocol will increase the base fee for the following block. Similarly, the protocol will decrease the base fee if the block size is less than the target block size.
 
