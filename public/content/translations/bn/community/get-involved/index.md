@@ -100,18 +100,16 @@ lang: bn
 
 **ইথেরিয়ামে কাজ করার জন্য চাকরি খুঁজছেন?**
 
-- [ethereum.org চাকরি](/about/#open-jobs)
+- [ethereum.org-এ চাকরি](/about/#open-jobs)
 - [ইথেরিয়াম ফাউন্ডেশন জব বোর্ড](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [ইথেরিয়াম জব বোর্ড](https://www.ethereumjobboard.com/)
-- [ক্রিপ্টোকারেন্সি চাকরি](https://cryptocurrencyjobs.co/ethereum/)
+- [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [ConsenSys-এ ক্যারিয়ার](https://consensys.net/careers/)
-- [ক্রিপ্টো জবস লিস্ট](https://cryptojobslist.com/ethereum-jobs)
-- [Bankless জবস বোর্ড](https://www.bankless.com/jobs)
-- [Web3 চাকরি](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
-- [ক্রিপ্টো ভ্যালি চাকরি](https://cryptovalley.jobs/)
-- [ইথেরিয়াম চাকরি](https://startup.jobs/ethereum-jobs)
+- [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
+- [Bankless জব বোর্ড](https://www.bankless.com/jobs)
+- [Web3 Jobs](https://web3.career)
+- [Crypto Valley Jobs](https://cryptovalley.jobs/)
+- [ইথেরিয়াম জবস](https://startup.jobs/ethereum-jobs)
 
 ## একটি DAO-তে যোগ দিন {#decentralized-autonomous-organizations-daos}
 
