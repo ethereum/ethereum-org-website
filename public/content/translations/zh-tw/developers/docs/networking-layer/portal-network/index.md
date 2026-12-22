@@ -26,7 +26,7 @@ lang: zh-tw
 
 以太坊節點具有嚴格的協定，定義了它們如何相互通訊。執行客戶端使用一組稱為 [DevP2P](/developers/docs/networking-layer/#devp2p) 的子協定進行通訊，而共識客戶端則使用稱為 [libP2P](/developers/docs/networking-layer/#libp2p) 的不同子協定堆疊。DevP2P 允許節點向其對等節點請求區塊主體和收據，但已捨棄舊歷史記錄的對等節點無法提供它。應用程式和錢包也可以透過 [JSON-RPC 應用程式介面 (API)](/developers/docs/apis/json-rpc/) 從節點取得資料，但這依賴於單一節點或提供者儲存資料，並信任其是誠實的。
 
-波特爾網路是一個獨立的點對點網路，專為共享歷史記錄而建置。它在 [discv5](https://github.com/ethereum/devp2p/blob/master/discv5/discv5.md) 上執行，這是共識客戶端也用來尋找對等節點的節點發現協定，並將其節點組織為[分散式雜湊表 (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)，類似於 BitTorrent 的做法。每個節點都有一個節點 ID，而每一段內容（例如一個區塊的收據）在相同的 ID 空間中都有一個內容 ID，該 ID 衍生自其區塊號碼。每個節點會儲存 ID 最接近其自身 ID 的內容，直到其選擇的距離（稱為其半徑）。為了擷取一段內容，節點會詢問它所知最接近該內容 ID 的對等節點。沒有該內容的對等節點會回覆更接近的節點，直到請求到達儲存該內容的節點為止。
+波特爾網路是一個獨立的點對點網路，專為共享歷史記錄而建置。它在 [discv5](https://github.com/ethereum/network-specs/blob/master/discovery/discv5/discv5.md) 上執行，這是共識客戶端也用來尋找對等節點的節點發現協定，並將其節點組織為[分散式雜湊表 (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)，類似於 BitTorrent 的做法。每個節點都有一個節點 ID，而每一段內容（例如一個區塊的收據）在相同的 ID 空間中都有一個內容 ID，該 ID 衍生自其區塊號碼。每個節點會儲存 ID 最接近其自身 ID 的內容，直到其選擇的距離（稱為其半徑）。為了擷取一段內容，節點會詢問它所知最接近該內容 ID 的對等節點。沒有該內容的對等節點會回覆更接近的節點，直到請求到達儲存該內容的節點為止。
 
 <PortalHistoryDiagram />
 
