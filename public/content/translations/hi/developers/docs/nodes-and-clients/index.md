@@ -269,7 +269,7 @@ Grandine एक सर्वसम्मति क्लाइंट कार�
 - सबसे तेज़ सिंकिंग रणनीति, वर्तमान में इथेरियम मेननेट में डिफ़ॉल्ट है।
 - सुरक्षा से समझौता किए बिना बहुत सारे डिस्क उपयोग और नेटवर्क बैंडविड्थ बचाता है।
 
-[स्नैप सिंकिंग पर अधिक](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)।
+[स्नैप सिंकिंग पर अधिक](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)।
 
 #### लाइट सिंकिंग {#light-sync}
 

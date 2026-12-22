@@ -316,7 +316,7 @@
   "receipt-term": "Biên lai",
   "receipt-definition": "Dữ liệu được trả về bởi một ứng dụng khách Ethereum để đại diện cho kết quả của một <a href=\"/glossary/#transaction\">giao dịch</a> cụ thể, bao gồm một <a href=\"/glossary/#hash\">mã băm</a> của giao dịch, số <a href=\"/glossary/#block\">khối</a> của nó, lượng <a href=\"/glossary/#gas\">Gas</a> đã sử dụng, và, trong trường hợp triển khai một <a href=\"/glossary/#smart-contract\">hợp đồng thông minh</a>, <a href=\"/glossary/#address\">địa chỉ</a> của hợp đồng.",
   "recovery-phrase-term": "Cụm từ hạt giống/cụm từ khôi phục",
-  "recovery-phrase-definition": "Một danh sách các từ được cung cấp cho bạn khi bạn tạo một ví kỹ thuật số. Nó hoạt động giống như một mật khẩu có thể giúp bạn lấy lại quyền truy cập vào ví của mình nếu bạn bị mất quyền truy cập, đảm bảo bạn không bị mất tiền kỹ thuật số hoặc token của mình.",
+  "recovery-phrase-definition": "Một danh sách các từ có thể khôi phục quyền truy cập vào các tài khoản trong một ví. Bất kỳ ai có cụm từ này đều có thể sử dụng nó, vì vậy hãy giữ nó bí mật. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Tìm hiểu cách bảo vệ cụm từ khôi phục của bạn</a>.",
   "re-entrancy-attack-term": "Tấn công tái nhập",
   "re-entrancy-attack-definition": "Một cuộc tấn công bao gồm việc hợp đồng của kẻ tấn công gọi một hàm của hợp đồng nạn nhân theo cách mà trong quá trình thực thi, nạn nhân lại gọi hợp đồng của kẻ tấn công một lần nữa, một cách đệ quy. Điều này có thể dẫn đến, ví dụ, việc đánh cắp tiền bằng cách bỏ qua các phần của hợp đồng nạn nhân cập nhật số dư hoặc đếm số tiền rút. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Thêm về tấn công tái nhập</a>.",
   "reward-term": "Phần thưởng",

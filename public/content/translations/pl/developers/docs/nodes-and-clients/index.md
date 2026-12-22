@@ -270,7 +270,7 @@ Synchronizacja snap również weryfikuje łańcuch blok po bloku. Jednak zamiast
 - Najszybsza strategia synchronizacji, obecnie domyślna w sieci głównej Ethereum.
 - Oszczędza dużo miejsca na dysku i przepustowości sieci bez poświęcania bezpieczeństwa.
 
-[Więcej o synchronizacji snap](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Więcej o synchronizacji snap](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Lekka synchronizacja {#light-sync}
 

@@ -1,42 +1,38 @@
 ---
 title: "Nezastupitelné tokeny (NFT)"
-metaTitle: "Co jsou to NFT? | Výhody a využití"
-description: "Co jsou to NFT? Zjistěte, jak nezaměnitelné tokeny prokazují vlastnictví digitálního umění, sběratelských předmětů, vstupenek a dalších věcí na Ethereu a jak zůstat v bezpečí při jejich používání."
+metaTitle: "Co je to NFT? Význam, příklady a jak NFT fungují"
+description: "Zjistěte, jak nezaměnitelné tokeny fungují na Ethereu, co znamená vlastnit NFT a jak zkontrolovat token, jeho metadata a práva, která s ním souvisejí."
 lang: cs
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: "Logo Eth zobrazené jako hologram."
 summaryPoints:
-  - "Způsob, jak reprezentovat cokoli jedinečného jako aktivum na Ethereu."
-  - "NFT dávají tvůrcům obsahu více moci než kdykoli předtím."
-  - "Poháněno chytrými kontrakty na blockchainu Etherea."
+  - "NFT je odlišný token, který může reprezentovat položku, jako je vstupenka nebo sběratelský předmět."
+  - "Na Ethereu můžete zkontrolovat, kdo token drží."
+  - "Práva, která s tokenem souvisejí, závisí na podmínkách projektu."
 ---
 
 ## Co jsou to NFT? {#what-are-nfts}
 
-NFT jsou tokeny, které jsou **individuálně jedinečné**. Každé NFT má odlišné vlastnosti (je nezastupitelné) a je prokazatelně vzácné. To se liší od tokenů, jako je [ETH](/glossary/#ether) nebo jiné tokeny založené na [Ethereu](/), jako je USDC, kde je každý token identický a má stejné vlastnosti („zastupitelný“). Nezajímá vás, jakou konkrétní dolarovou bankovku (nebo ETH) máte ve své peněžence, protože všechny jsou identické a mají stejnou hodnotu. Zajímá vás _však_, jaké konkrétní NFT vlastníte, protože všechna mají individuální vlastnosti, které je odlišují od ostatních („nezastupitelné“).
+NFT (nezaměnitelný token) je digitální token, který můžete odlišit od ostatních tokenů. Představte si dvě vstupenky na stejný koncert. Jedna vám zajistí sedadlo A1 a druhá sedadlo B4. I když stojí stejně, jejich výměna změní místo, kde budete sedět.
 
-Jedinečnost každého NFT umožňuje tokenizaci věcí, jako je umění, sběratelské předměty nebo dokonce nemovitosti, kde jedno konkrétní jedinečné NFT reprezentuje nějaký konkrétní jedinečný předmět z reálného nebo digitálního světa. Vlastnictví aktiva je veřejně ověřitelné na [blockchainu](/glossary/#blockchain) Etherea.
+Pro srovnání, jedno [ETH](/glossary/#ether) je zaměnitelné za jiné ETH. Tato vlastnost se nazývá **zaměnitelnost**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
 ## Internet aktiv {#internet-of-assets}
 
-NFT a Ethereum řeší některé z problémů, které dnes na internetu existují. S tím, jak se vše stává více digitálním, vzniká potřeba replikovat vlastnosti fyzických předmětů, jako je vzácnost, jedinečnost a důkaz vlastnictví, způsobem, který není kontrolován centrální organizací. Například s NFT můžete vlastnit hudební soubor mp3 napříč všemi aplikacemi založenými na Ethereu a nebýt vázáni na konkrétní hudební aplikaci jedné společnosti, jako je Spotify nebo Apple Music. Můžete vlastnit uživatelské jméno na sociálních sítích, které můžete prodat nebo swapovat, ale poskytovatel platformy vám ho **nemůže svévolně odebrat**.
-
-Zde je srovnání internetu s NFT s internetem, který dnes většina z nás používá...
+Na Ethereu můžete zkontrolovat, která adresa drží token. U vstupenky rozhoduje organizátor, které tokeny umožňují vstup. U uměleckých děl vám vlastnictví tokenu automaticky nedává autorská práva ani povolení prodávat tisky. Před použitím díla si zkontrolujte licenci.
 
 ### Srovnání {#nft-comparison}
 
-| Internet s NFT                                                                                                         | Dnešní internet                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Vlastníte svá aktiva!** Pouze vy je můžete prodat nebo swapovat.                                                                    | **Aktivum si pronajímáte** od nějaké organizace a může vám být odebráno.                                                                            |
-| NFT jsou **digitálně jedinečná**, žádná dvě NFT nejsou stejná.                                                                    | **Kopii často nelze rozeznat** od originálu.                                                                                   |
-| Vlastnictví NFT je uloženo na blockchainu, aby si ho mohl kdokoli **veřejně ověřit**.                                                   | Přístup k záznamům o vlastnictví digitálních položek je **kontrolován institucemi** – musíte jim věřit na slovo.                                 |
-| NFT jsou [chytré kontrakty](/glossary/#smart-contract) na Ethereu. To znamená, že je **lze snadno použít v jiných chytrých kontraktech** a aplikacích na Ethereu! | Společnosti s digitálními položkami obvykle **vyžadují vlastní uzavřenou infrastrukturu**.                                                                 |
-| **Tvůrci obsahu mohou prodávat svá díla kdekoli** a mají přístup na globální trh.                                           | Tvůrci spoléhají na infrastrukturu a distribuci platforem, které používají. Ty často podléhají podmínkám použití a **geografickým omezením**. |
-| Tvůrci NFT si **mohou ponechat vlastnická práva** ke svému vlastnímu dílu a naprogramovat licenční poplatky přímo do kontraktu NFT.     | Platformy, jako jsou hudební **streamovací služby, si ponechávají většinu zisků z prodeje**.                                                                |
+| Otázka | Kde to zkontrolovat |
+| --- | --- |
+| Který token ERC-721 to je? | Zkontrolujte síť, adresu kontraktu a ID tokenu. Různé kontrakty mohou používat stejné ID. |
+| Kdo jej vydal? | Porovnejte adresu kontraktu s tou, kterou zveřejnil tvůrce nebo organizátor. Název sbírky může zkopírovat kdokoli. |
+| Kde je umělecké dílo? | Metadata tokenu mohou obsahovat obrázek nebo odkazovat na soubor uložený jinde. Soubor se může stát nedostupným, i když token zůstává na Ethereu. |
+| Mohu jej převést? | Zkontrolujte pravidla kontraktu a veškerá omezení, která vydavatel klade na používání položky. |
 
 ## K čemu se NFT používají? {#nft-use-cases}
 

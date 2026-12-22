@@ -269,7 +269,7 @@ Snap eşzamanlamaları da zinciri blok blok doğrular. Bununla birlikte, başlan
 - En hızlı eşzamanlama stratejisi, şu anda Ethereum Ana Ağı'nda varsayılandır.
 - Güvenlikten ödün vermeden çok fazla disk kullanımı ve ağ bant genişliği tasarrufu sağlar.
 
-[Snap eşzamanlaması hakkında daha fazlası](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Snap eşzamanlaması hakkında daha fazlası](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Hafif eşzamanlama {#light-sync}
 

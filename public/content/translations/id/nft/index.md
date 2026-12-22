@@ -1,42 +1,38 @@
 ---
 title: Token non-fungible (NFT)
-metaTitle: Apa itu NFT? | Manfaat dan kegunaan
-description: Apa itu NFT? Pelajari bagaimana token yang tidak dapat dipertukarkan membuktikan kepemilikan seni digital, barang koleksi, tiket, dan lainnya di Ethereum, serta cara tetap aman saat menggunakannya.
+metaTitle: Apa itu NFT? Arti, contoh, dan cara kerja NFT
+description: Pelajari cara kerja token yang tidak dapat dipertukarkan di Ethereum, apa arti memiliki NFT, dan cara memeriksa token, metadatanya, serta hak-hak yang menyertainya.
 lang: id
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: Logo Eth yang ditampilkan melalui hologram.
 summaryPoints:
-  - "Cara untuk merepresentasikan apa pun yang unik sebagai aset berbasis Ethereum."
-  - "NFT memberikan lebih banyak kekuatan kepada pembuat konten daripada sebelumnya."
-  - "Didukung oleh kontrak pintar di rantai blok Ethereum."
+  - "NFT adalah token berbeda yang dapat merepresentasikan suatu barang seperti tiket atau barang koleksi."
+  - "Anda dapat memeriksa siapa yang memegang token di Ethereum."
+  - "Hak-hak yang menyertai token bergantung pada ketentuan proyek."
 ---
 
 ## Apa itu NFT? {#what-are-nfts}
 
-NFT adalah token yang **secara individual unik**. Setiap NFT memiliki properti yang berbeda (non-fungible) dan terbukti langka. Hal ini berbeda dengan token seperti [ETH](/glossary/#ether) atau token berbasis [Ethereum](/) lainnya seperti USDC di mana setiap token identik dan memiliki properti yang sama ('fungible'). Anda tidak peduli lembaran uang dolar (atau ETH) spesifik mana yang ada di dompet Anda, karena semuanya identik dan bernilai sama. Namun, Anda _sangat_ peduli NFT spesifik mana yang Anda miliki, karena semuanya memiliki properti individual yang membedakannya dari yang lain ('non-fungible').
+NFT (token yang tidak dapat dipertukarkan) adalah token digital yang dapat Anda bedakan dari token lainnya. Bayangkan dua tiket konser untuk pertunjukan yang sama. Satu tiket memberi Anda kursi A1 dan yang lainnya memberi Anda kursi B4. Meskipun harganya sama, menukarnya akan mengubah tempat duduk Anda.
 
-Keunikan setiap NFT memungkinkan tokenisasi hal-hal seperti seni, barang koleksi, atau bahkan real estat, di mana satu NFT unik yang spesifik merepresentasikan beberapa barang dunia nyata atau digital unik yang spesifik. Kepemilikan suatu aset dapat diverifikasi secara publik di [rantai blok](/glossary/#blockchain) Ethereum.
+Sebagai perbandingan, satu [ETH](/glossary/#ether) dapat dipertukarkan dengan ETH lainnya. Properti ini disebut **fungibility**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## Internet aset {#internet-of-assets}
+## Apa yang Anda miliki saat membeli NFT? {#internet-of-assets}
 
-NFT dan Ethereum memecahkan beberapa masalah yang ada di internet saat ini. Seiring dengan segala sesuatu yang menjadi lebih digital, ada kebutuhan untuk mereplikasi properti barang fisik seperti kelangkaan, keunikan, dan bukti kepemilikan dengan cara yang tidak dikendalikan oleh organisasi pusat. Misalnya, dengan NFT, Anda dapat memiliki file mp3 musik di semua aplikasi berbasis Ethereum dan tidak terikat pada aplikasi musik spesifik milik satu perusahaan seperti Spotify atau Apple Music. Anda dapat memiliki nama pengguna media sosial yang dapat Anda jual atau tukar, tetapi **tidak dapat diambil secara sewenang-wenang dari Anda** oleh penyedia platform.
+Di Ethereum, Anda dapat memeriksa alamat mana yang memegang suatu token. Untuk tiket, penyelenggara memutuskan token mana yang memberikan izin masuk. Untuk karya seni, memiliki token tidak secara otomatis memberi Anda hak cipta atau izin untuk menjual cetakannya. Periksa lisensi sebelum menggunakan karya tersebut.
 
-Berikut adalah perbandingan internet NFT dengan internet yang sebagian besar dari kita gunakan saat ini...
+### Apa yang dapat Anda verifikasi? {#nft-comparison}
 
-### Sebuah perbandingan {#nft-comparison}
-
-| Internet NFT                                                                                                         | Internet saat ini                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Anda memiliki aset Anda!** Hanya Anda yang dapat menjual atau menukarnya.                                                                    | **Anda menyewa aset** dari suatu organisasi dan aset tersebut dapat diambil dari Anda.                                                                            |
-| NFT **secara digital unik**, tidak ada dua NFT yang sama.                                                                    | **Salinan sering kali tidak dapat dibedakan** dari aslinya.                                                                                   |
-| Kepemilikan NFT disimpan di rantai blok agar siapa pun dapat **memverifikasinya secara publik**.                                                   | Akses ke catatan kepemilikan barang digital **dikendalikan oleh institusi** – Anda harus mempercayai kata-kata mereka.                                 |
-| NFT adalah [kontrak pintar](/glossary/#smart-contract) di Ethereum. Ini berarti NFT **dapat dengan mudah digunakan dalam kontrak pintar lainnya** dan aplikasi di Ethereum! | Perusahaan dengan barang digital biasanya **membutuhkan infrastruktur "taman berdinding" (walled garden) mereka sendiri**.                                                                 |
-| **Pembuat konten dapat menjual karya mereka di mana saja** dan dapat mengakses pasar global.                                           | Pembuat konten bergantung pada infrastruktur dan distribusi platform yang mereka gunakan. Hal ini sering kali tunduk pada ketentuan penggunaan dan **pembatasan geografis**. |
-| Pembuat NFT **dapat mempertahankan hak kepemilikan** atas karya mereka sendiri, dan memprogram royalti langsung ke dalam kontrak NFT.     | Platform, seperti **layanan streaming musik, menahan sebagian besar keuntungan dari penjualan**.                                                                |
+| Pertanyaan | Tempat memeriksa |
+| --- | --- |
+| Token ERC-721 manakah ini? | Periksa jaringan, alamat kontrak, dan ID token. Kontrak yang berbeda dapat menggunakan ID yang sama. |
+| Siapa yang menerbitkannya? | Bandingkan alamat kontrak dengan yang dipublikasikan oleh pembuat atau penyelenggara. Siapa pun dapat menyalin nama koleksi. |
+| Di mana karya seninya? | Metadata token mungkin menyertakan gambar atau menunjuk ke file yang disimpan di tempat lain. Sebuah file bisa menjadi tidak tersedia meskipun token tetap ada di Ethereum. |
+| Bisakah saya mentransfernya? | Periksa aturan kontrak dan batasan apa pun yang ditetapkan penerbit dalam menggunakan barang tersebut. |
 
 ## Untuk apa NFT digunakan? {#nft-use-cases}
 

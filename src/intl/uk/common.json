@@ -187,6 +187,7 @@
   "error-page-description": "Ви можете допомогти нам покращити сайт, повідомивши про цю проблему в нашому <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>репозиторії на GitHub</a>.",
   "error-page-home-link": "Повернутися на головну сторінку",
   "esp": "Програма підтримки екосистеми (ESP)",
+  "eth-convert-to-usd": "Конвертувати ETH в USD",
   "eth-current-price": "Поточна ціна ETH (USD)",
   "ethereum": "Етеріум",
   "ethereum-brand-assets": "Брендові активи Етеріуму",

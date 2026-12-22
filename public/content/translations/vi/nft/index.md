@@ -1,42 +1,38 @@
 ---
 title: "Token không thể thay thế (NFT)"
-metaTitle: "NFT là gì? | Lợi ích và cách sử dụng"
-description: "NFT là gì? Tìm hiểu cách các token không thể thay thế chứng minh quyền sở hữu đối với nghệ thuật kỹ thuật số, đồ sưu tầm, vé và nhiều thứ khác trên Ethereum, cũng như cách giữ an toàn khi sử dụng chúng."
+metaTitle: "NFT là gì? Ý nghĩa, ví dụ và cách NFT hoạt động"
+description: "Tìm hiểu cách các token không thể thay thế hoạt động trên Ethereum, việc sở hữu một NFT có ý nghĩa gì và cách kiểm tra token, siêu dữ liệu của nó cũng như các quyền đi kèm với nó."
 lang: vi
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: "Logo Eth được hiển thị qua ảnh ba chiều."
 summaryPoints:
-  - "Một cách để đại diện cho bất kỳ thứ gì độc nhất dưới dạng tài sản trên Ethereum."
-  - "NFT đang trao nhiều quyền lực hơn cho những người sáng tạo nội dung so với trước đây."
-  - "Được hỗ trợ bởi các hợp đồng thông minh trên chuỗi khối Ethereum."
+  - "Một NFT là một token riêng biệt có thể đại diện cho một mặt hàng chẳng hạn như một vé hoặc một vật phẩm sưu tầm."
+  - "Bạn có thể kiểm tra ai đang nắm giữ một token trên Ethereum."
+  - "Các quyền đi kèm với token phụ thuộc vào các điều khoản của dự án."
 ---
 
 ## NFT là gì? {#what-are-nfts}
 
-NFT là các token **độc nhất vô nhị**. Mỗi NFT có các thuộc tính khác nhau (không thể thay thế) và có thể chứng minh được sự khan hiếm. Điều này khác với các token như [ETH](/glossary/#ether) hoặc các token dựa trên [Ethereum](/) khác như USDC, nơi mọi token đều giống hệt nhau và có cùng thuộc tính ('có thể thay thế'). Bạn không quan tâm đến tờ đô la (hoặc ETH) cụ thể nào bạn có trong ví của mình, bởi vì tất cả chúng đều giống hệt nhau và có giá trị như nhau. Tuy nhiên, bạn _thực sự_ quan tâm đến việc bạn sở hữu NFT cụ thể nào, bởi vì tất cả chúng đều có các thuộc tính riêng biệt để phân biệt chúng với những NFT khác ('không thể thay thế').
+Một NFT (token không thể thay thế) là một token kỹ thuật số mà bạn có thể phân biệt với các token khác. Hãy nghĩ về hai vé xem hòa nhạc cho cùng một buổi biểu diễn. Một vé cho bạn chỗ ngồi A1 và vé kia cho bạn chỗ ngồi B4. Ngay cả khi chúng có cùng giá, việc hoán đổi chúng sẽ thay đổi chỗ bạn ngồi.
 
-Tính độc nhất của mỗi NFT cho phép token hóa những thứ như nghệ thuật, đồ sưu tầm hoặc thậm chí là bất động sản, trong đó một NFT độc nhất cụ thể đại diện cho một mặt hàng kỹ thuật số hoặc thế giới thực độc nhất cụ thể. Quyền sở hữu một tài sản có thể được xác minh công khai trên [chuỗi khối](/glossary/#blockchain) Ethereum.
+Để so sánh, một [ETH](/glossary/#ether) có thể hoán đổi với một ETH khác. Thuộc tính này được gọi là **tính có thể thay thế**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## Internet của tài sản {#internet-of-assets}
+## Bạn sở hữu gì khi mua một NFT? {#internet-of-assets}
 
-NFT và Ethereum giải quyết một số vấn đề tồn tại trên internet ngày nay. Khi mọi thứ trở nên kỹ thuật số hóa hơn, cần phải tái tạo các thuộc tính của các mặt hàng vật lý như sự khan hiếm, tính độc nhất và bằng chứng sở hữu theo cách không bị kiểm soát bởi một tổ chức trung tâm. Ví dụ: với NFT, bạn có thể sở hữu một tệp nhạc mp3 trên tất cả các ứng dụng dựa trên Ethereum và không bị ràng buộc với ứng dụng âm nhạc cụ thể của một công ty như Spotify hoặc Apple Music. Bạn có thể sở hữu một tên miền mạng xã hội mà bạn có thể bán hoặc hoán đổi, nhưng **không thể bị tước đoạt một cách tùy tiện** bởi nhà cung cấp nền tảng.
+Trên Ethereum, bạn có thể kiểm tra địa chỉ nào đang nắm giữ một token. Đối với một vé, người tổ chức quyết định token nào cấp quyền vào cửa. Đối với tác phẩm nghệ thuật, việc sở hữu token không tự động cấp cho bạn bản quyền hoặc quyền bán các bản in. Hãy kiểm tra giấy phép trước khi sử dụng tác phẩm.
 
-Dưới đây là cách một internet của NFT so sánh với internet mà hầu hết chúng ta sử dụng ngày nay...
+### Bạn có thể xác minh điều gì? {#nft-comparison}
 
-### Bảng so sánh {#nft-comparison}
-
-| Một internet NFT                                                                                                         | Internet ngày nay                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Bạn sở hữu tài sản của mình!** Chỉ bạn mới có thể bán hoặc hoán đổi chúng.                                                                    | **Bạn thuê một tài sản** từ một tổ chức nào đó và nó có thể bị tước đoạt khỏi bạn.                                                                            |
-| NFT là **độc nhất về mặt kỹ thuật số**, không có hai NFT nào giống nhau.                                                                    | **Một bản sao thường không thể phân biệt được** với bản gốc.                                                                                   |
-| Quyền sở hữu NFT được lưu trữ trên chuỗi khối để bất kỳ ai cũng có thể **xác minh công khai**.                                                   | Quyền truy cập vào hồ sơ sở hữu của các mặt hàng kỹ thuật số bị **kiểm soát bởi các tổ chức** – bạn phải tin lời họ.                                 |
-| NFT là các [hợp đồng thông minh](/glossary/#smart-contract) trên Ethereum. Điều này có nghĩa là chúng **có thể dễ dàng được sử dụng trong các hợp đồng thông minh khác** và các ứng dụng trên Ethereum! | Các công ty có mặt hàng kỹ thuật số thường **yêu cầu cơ sở hạ tầng "khu vườn có tường bao quanh" của riêng họ**.                                                                 |
-| Những người **sáng tạo nội dung có thể bán tác phẩm của họ ở bất cứ đâu** và có thể tiếp cận thị trường toàn cầu.                                           | Những người sáng tạo phụ thuộc vào cơ sở hạ tầng và sự phân phối của các nền tảng mà họ sử dụng. Những điều này thường phải tuân theo các điều khoản sử dụng và **hạn chế về mặt địa lý**. |
-| Những người tạo NFT **có thể giữ lại quyền sở hữu** đối với tác phẩm của chính họ và lập trình tiền bản quyền trực tiếp vào hợp đồng NFT.     | Các nền tảng, chẳng hạn như **dịch vụ phát trực tuyến âm nhạc, giữ lại phần lớn lợi nhuận từ doanh số bán hàng**.                                                                |
+| Câu hỏi | Nơi kiểm tra |
+| --- | --- |
+| Đây là token ERC-721 nào? | Kiểm tra mạng lưới, địa chỉ hợp đồng và ID token. Các hợp đồng khác nhau có thể sử dụng cùng một ID. |
+| Ai đã phát hành nó? | So sánh địa chỉ hợp đồng với địa chỉ được công bố bởi người tạo hoặc người tổ chức. Bất kỳ ai cũng có thể sao chép tên bộ sưu tập. |
+| Tác phẩm nghệ thuật ở đâu? | Siêu dữ liệu của token có thể bao gồm hình ảnh hoặc trỏ đến một tệp được lưu trữ ở nơi khác. Một tệp có thể trở nên không khả dụng ngay cả khi token vẫn còn trên Ethereum. |
+| Tôi có thể chuyển nó không? | Kiểm tra các quy tắc của hợp đồng và bất kỳ hạn chế nào mà người phát hành đặt ra đối với việc sử dụng mặt hàng. |
 
 ## NFT được sử dụng để làm gì? {#nft-use-cases}
 

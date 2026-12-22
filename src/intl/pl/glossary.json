@@ -316,7 +316,7 @@
   "receipt-term": "Pokwitowanie",
   "receipt-definition": "Dane zwracane przez klienta Ethereum w celu reprezentowania wyniku konkretnej <a href=\"/glossary/#transaction\">transakcji</a>, w tym <a href=\"/glossary/#hash\">hash</a> transakcji, numer jej <a href=\"/glossary/#block\">bloku</a>, ilość zużytego <a href=\"/glossary/#gas\">gazu</a> oraz, w przypadku wdrożenia <a href=\"/glossary/#smart-contract\">inteligentnego kontraktu</a>, <a href=\"/glossary/#address\">adres</a> kontraktu.",
   "recovery-phrase-term": "Fraza odzyskiwania",
-  "recovery-phrase-definition": "Lista słów, którą otrzymujesz podczas tworzenia portfela cyfrowego. Działa jak hasło, które może pomóc Ci odzyskać dostęp do portfela w przypadku jego utraty, upewniając się, że nie stracisz swoich cyfrowych pieniędzy ani tokenów.",
+  "recovery-phrase-definition": "Lista słów, która może przywrócić dostęp do kont w portfelu. Każdy, kto posiada tę frazę, może jej użyć, dlatego zachowaj ją w tajemnicy. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Dowiedz się, jak chronić swoją frazę odzyskiwania</a>.",
   "re-entrancy-attack-term": "Atak ponownego wejścia",
   "re-entrancy-attack-definition": "Atak polegający na tym, że kontrakt atakującego wywołuje funkcję kontraktu ofiary w taki sposób, że podczas wykonywania ofiara ponownie wywołuje kontrakt atakującego w sposób rekurencyjny. Może to skutkować na przykład kradzieżą środków poprzez pominięcie części kontraktu ofiary, które aktualizują salda lub zliczają kwoty wypłat. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Więcej o atakach ponownego wejścia</a>.",
   "reward-term": "Nagroda",
