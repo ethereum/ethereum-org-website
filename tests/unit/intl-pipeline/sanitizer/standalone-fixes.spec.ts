@@ -1629,6 +1629,20 @@ test.describe("Standalone Fixes", () => {
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
     })
+
+    test("converts bold after CJK punctuation followed by a Latin letter", () => {
+      const input = "**Nirvaan Ranganathan：**ReFi"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe("<strong>Nirvaan Ranganathan：</strong>ReFi")
+      expect(fixCount).toBe(1)
+    })
+
+    test("leaves single-asterisk math between word characters unchanged", () => {
+      const input = "a*(b+c)*d"
+      const { content, fixCount } = fixLiteralEmphasis(input)
+      expect(content).toBe(input)
+      expect(fixCount).toBe(0)
+    })
   })
 
   test.describe("escapeTildeStrikethrough", () => {

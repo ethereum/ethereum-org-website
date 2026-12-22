@@ -5097,7 +5097,7 @@ function fixItalicAdjacentNonLatin(content: string): {
 
 const LITERAL_EMPHASIS: [RegExp, string, RegExp][] = [
   [
-    /(?<![\w\\/*])\*\*(?![\s*])([^*|\n\uE001]*?[^\s\\*|\uE001])\*\*(?![\w*])/g,
+    /(?<![\\/*])\*\*(?![\s*])([^*|\n\uE001]*?[^\s\\*|\uE001])\*\*(?!\*)/g,
     "strong",
     /(?<!\\)\*\*/,
   ],
