@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/glossary.json",
-  "generatedAt": "2026-12-13T15:03:32.626Z",
-  "rootHash": "d19f1ccce735",
+  "generatedAt": "2026-12-22T15:07:11.151Z",
+  "rootHash": "0d85ca13fbef",
   "tree": {
-    "contentHash": "814a64f230d6",
-    "anchorHash": "7616c9a4c80e",
+    "contentHash": "27f464afe703",
+    "anchorHash": "479c8fbf37cc",
     "children": {
       "51%-attack-term": {
         "contentHash": "03ad01db08ac",
@@ -4259,8 +4259,27 @@
         "anchorHash": "e3b0c44298fc"
       },
       "recovery-phrase-definition": {
-        "contentHash": "a8c9e1219f61",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "29c2f653c71b",
+        "anchorHash": "4e709927a68e",
+        "children": {
+          "prose:1": {
+            "contentHash": "b546f0312465",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:0": {
+            "contentHash": "82627d6b37f8",
+            "anchorHash": "8414365767ba"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "html-tag:0",
+          "prose:2"
+        ]
       },
       "re-entrancy-attack-term": {
         "contentHash": "f702174ed44b",
@@ -6301,5 +6320,5 @@
       "zk-rollup-definition"
     ]
   },
-  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }
