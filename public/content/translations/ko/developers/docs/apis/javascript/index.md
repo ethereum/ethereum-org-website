@@ -31,13 +31,13 @@ JavaScript를 이해하는 것 외에도 [이더리움 스택](/developers/docs/
 **Ethers 예시**
 
 ```js
-// BrowserProvider는 표준 웹3 provider를 래핑하며, 이는
-// MetaMask가 각 페이지에 window.ethereum으로 주입하는 것입니다
+// BrowserProvider는 표준 Web3 공급자를 래핑하며, 이는
+// 메타마스크가 각 페이지에 window.ethereum으로 주입하는 것입니다.
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask 플러그인은 또한 트랜잭션에 서명하여
-// 이더를 전송하고 블록체인 내의 상태를 변경하기 위해 지불하는 것을 허용합니다.
-// 이를 위해, 우리는 계정 서명자가 필요합니다...
+// 메타마스크 플러그인은 또한 트랜잭션 서명을 허용하여
+// 이더를 전송하고 블록체인 내의 상태를 변경하기 위해 지불할 수 있게 합니다.
+// 이를 위해 계정 서명자가 필요합니다...
 const signer = await provider.getSigner()
 ```
 
@@ -48,15 +48,15 @@ var web3 = new Web3("http://localhost:8545")
 // 또는
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// provider 변경
+// 공급자 변경
 web3.setProvider("ws://localhost:8546")
 // 또는
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js에서 IPC provider 사용
+// node.js에서 IPC 공급자 사용
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os 경로
-// 또는
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os 경로
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API에 따른 Promise로서의 주소
+// Signer API에 따른 Promise 형태의 주소
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// 지갑 주소는 동기적으로도 사용할 수 있습니다
+// 지갑 주소는 동기식으로도 사용할 수 있습니다.
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -128,8 +128,8 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect 메서드는 다음의 새 인스턴스를 반환합니다
-// provider에 연결된 지갑
+// connect 메서드는 다음의 새 인스턴스를 반환합니다.
+// 공급자에 연결된 지갑
 wallet = walletMnemonic.connect(provider)
 
 // 네트워크 쿼리
@@ -226,8 +226,8 @@ ETH 값은 기본적으로 Wei 단위입니다. 1 ETH = 1,000,000,000,000,000,00
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// 종종 사용자를 위해 출력을 포맷해야 할 것입니다
-// 그들은 (Wei 대신) 이더로 값을 보는 것을 선호합니다
+// 종종 사용자를 위해 출력을 포맷해야 할 필요가 있습니다.
+// 사용자는 (Wei 대신) 이더로 값을 보는 것을 선호합니다.
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

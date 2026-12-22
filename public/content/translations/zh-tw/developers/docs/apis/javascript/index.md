@@ -31,11 +31,11 @@ lang: zh-tw
 **Ethers 範例**
 
 ```js
-// BrowserProvider 包裝了一個標準的 Web3 提供者，這正是
-// MetaMask 作為 window.ethereum 注入到每個頁面中的東西
+// BrowserProvider 包裝了一個標準的 Web3 提供者，也就是
+// 梅塔馬斯克 作為 window.ethereum 注入到每個頁面中的東西
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask 外掛程式也允許簽署交易來
+// 梅塔馬斯克 擴充功能也允許簽署交易來
 // 發送以太幣並支付費用以改變區塊鏈內的狀態。
 // 為此，我們需要帳戶簽署者...
 const signer = await provider.getSigner()
@@ -56,12 +56,12 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // 在 node.js 中使用 IPC 提供者
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os 路徑
-// 或
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os 路徑
-// 在 windows 上路徑為："\\\\.\\pipe\\geth.ipc"
-// 在 linux 上路徑為："/users/myuser/.ethereum/geth.ipc"
+// 在 windows 上的路徑是："\\\\.\\pipe\\geth.ipc"
+// 在 linux 上的路徑是："/users/myuser/.ethereum/geth.ipc"
 ```
 
 設定完成後，您將能夠向區塊鏈查詢：
@@ -76,7 +76,7 @@ var web3 = new Web3(
 
 這些函式庫為您提供建立錢包、管理金鑰和簽署交易的功能。
 
-以下是 Ethers 的範例：
+以下是 Ethers 的範例
 
 ```js
 // 從助記詞建立一個錢包實例...
@@ -84,13 +84,13 @@ mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...或從私密金鑰
+// ...或從私鑰建立
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// 根據 Signer API 作為 Promise 的地址
+// 根據 Signer API，地址作為一個 Promise
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -98,7 +98,7 @@ walletMnemonic.getAddress()
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
-// 內部密碼學組件
+// 內部密碼學元件
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
@@ -110,8 +110,8 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// 注意：使用私密金鑰建立的錢包不會
-//       有助記詞（推導過程阻止了它）
+// 注意：使用私鑰建立的錢包沒有
+//       助記詞（推導過程阻止了它）
 walletPrivateKey.mnemonic
 // undefined
 
@@ -128,7 +128,7 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect 方法返回一個新的
+// connect 方法會回傳一個新的
 // 連接到提供者的錢包實例
 wallet = walletMnemonic.connect(provider)
 
@@ -222,12 +222,12 @@ ETH 的值預設以 Wei 為單位。1 ETH = 1,000,000,000,000,000,000 WEI – �
 而在 Ethers 中，它看起來像這樣：
 
 ```js
-// 取得帳戶的餘額（透過地址或 ENS 名稱）
+// 取得帳戶餘額（透過地址或 ENS 名稱）
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // 通常您會需要為使用者格式化輸出
-// 他們更喜歡看到以太幣（而不是 Wei）的值
+// 他們偏好看到以太幣（而不是 Wei）的值
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

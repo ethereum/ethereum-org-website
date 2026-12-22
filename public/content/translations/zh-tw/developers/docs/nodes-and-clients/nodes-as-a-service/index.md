@@ -295,7 +295,7 @@ sidebarDepth: 2
   - 功能
     - 由獨立供應商提供服務的去中心化 RPC 網路
     - 免費、無金鑰的公共端點，並具有公開的速率限制
-    - 以太坊主網、Sepolia 以及包含 Arbitrum、Base、Optimism、Linea、Scroll 和 ZKsync Era 的 layer 2
+    - 以太坊主網、Sepolia 以及包含 Arbitrum、Base、Optimism、Linea、Scroll 和 zkSync Era 的 layer 2
     - 支援歸檔資料
     - 請求會自動繞過問題進行路由
     - [公共 API 入口網站](https://api.pocket.network/)
@@ -345,12 +345,12 @@ sidebarDepth: 2
 - [**Tenderly**](https://tenderly.co/web3-gateway)
   - [文件](https://docs.tenderly.co/web3-gateway/web3-gateway)
   - 功能
-    - 免費方案包含每月 2500 萬個 Tenderly 單位
+    - 免費方案包含每月 2500 萬個 Tenderly 單元
     - 免費存取歷史資料
-    - 讀取密集型工作負載速度提升高達 8 倍
+    - 讀取繁重的工作負載速度提升高達 8 倍
     - 100% 一致的讀取存取
     - JSON-RPC 端點
-    - 基於使用者介面的 RPC 請求建構器和請求預覽
+    - 基於 UI 的 RPC 請求建構器和請求預覽
     - 與 Tenderly 的開發、除錯和測試工具緊密整合
     - 交易模擬
     - 使用量分析和過濾
