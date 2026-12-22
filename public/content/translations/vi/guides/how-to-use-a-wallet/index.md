@@ -15,18 +15,18 @@ Bạn sẽ thấy một bảng điều khiển có thể hiển thị số dư c
 
 Bạn có muốn nhận tiền mã hóa vào ví của mình không?
 
-Mỗi tài khoản Ethereum có một địa chỉ nhận riêng, đó là một chuỗi số và chữ cái duy nhất. Địa chỉ này hoạt động giống như một số tài khoản ngân hàng. Các địa chỉ Ethereum sẽ luôn bắt đầu bằng "0x". Bạn có thể chia sẻ địa chỉ này với bất kỳ ai: việc này là an toàn.
+Mỗi tài khoản Ethereum có địa chỉ nhận riêng, là một chuỗi số và chữ cái duy nhất. Địa chỉ này hoạt động giống như số tài khoản ngân hàng. Các địa chỉ Ethereum sẽ luôn bắt đầu bằng "0x". Bạn có thể chia sẻ địa chỉ này với bất kỳ ai: việc này rất an toàn.
 
-Địa chỉ của bạn giống như địa chỉ nhà của bạn: bạn cần cho mọi người biết nó là gì để họ có thể tìm thấy bạn. Việc này là an toàn, bởi vì bạn vẫn có thể khóa cửa trước bằng một khóa khác mà chỉ bạn mới kiểm soát được để không ai có thể vào, ngay cả khi họ biết bạn sống ở đâu.
+Địa chỉ của bạn giống như địa chỉ nhà của bạn: bạn cần cho mọi người biết nó là gì để họ có thể tìm thấy bạn. Việc này rất an toàn, vì bạn vẫn có thể khóa cửa trước bằng một khóa khác mà chỉ bạn mới kiểm soát được để không ai có thể vào, ngay cả khi họ biết bạn sống ở đâu.
 
-Bạn cần cung cấp địa chỉ công khai của mình cho bất kỳ ai muốn gửi tiền cho bạn. Nhiều ứng dụng ví cho phép bạn sao chép địa chỉ của mình hoặc hiển thị mã QR để quét cho dễ sử dụng hơn. Tránh nhập bất kỳ địa chỉ Ethereum nào theo cách thủ công. Điều này có thể dễ dàng dẫn đến lỗi đánh máy và mất tiền.
+Bạn cần cung cấp địa chỉ công khai của mình cho bất kỳ ai muốn gửi tiền cho bạn. Nhiều ứng dụng ví cho phép bạn sao chép địa chỉ của mình hoặc hiển thị mã QR để quét nhằm sử dụng dễ dàng hơn. Tránh nhập bất kỳ địa chỉ Ethereum nào theo cách thủ công. Điều này có thể dễ dàng dẫn đến lỗi đánh máy và mất tiền.
 
-Các ứng dụng khác nhau có thể khác nhau hoặc sử dụng ngôn ngữ khác nhau, nhưng chúng sẽ đưa bạn qua một quy trình tương tự nếu bạn đang cố gắng chuyển tiền.
+Các ứng dụng khác nhau có thể khác nhau hoặc sử dụng ngôn ngữ khác nhau, nhưng chúng sẽ đưa bạn qua một quy trình tương tự nếu bạn đang cố gắng nhận tiền mã hóa.
 
 1. Mở ứng dụng ví của bạn.
 2. Nhấp vào "Receive" (Nhận) (hoặc tùy chọn có từ ngữ tương tự).
 3. Sao chép địa chỉ Ethereum của bạn vào khay nhớ tạm.
-4. Cung cấp cho người gửi địa chỉ Ethereum nhận của bạn.
+4. Chia sẻ địa chỉ nhận của bạn và tên mạng lưới với người gửi.
 
 ## Gửi tiền mã hóa {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Bạn có muốn gửi ETH sang một ví khác không?
 </Alert>
 
 ## Các câu hỏi thường gặp {#frequently-asked-questions}
+
+### Cụm từ hạt giống là gì? {#what-is-a-seed-phrase}
+
+Cụm từ hạt giống, còn được gọi là cụm từ khôi phục, là một danh sách các từ có thể khôi phục quyền truy cập vào các tài khoản của bạn. Bạn không bao giờ cần phải chia sẻ nó để nhận ETH hoặc kết nối với một ứng dụng. [Tìm hiểu cách bảo vệ cụm từ khôi phục của bạn](/security/ethereum/#protect-your-recovery-phrase).
+
+### Điều gì xảy ra nếu tôi làm mất cụm từ khôi phục của mình? {#lost-recovery-phrase}
+
+Nếu bạn vẫn có quyền truy cập vào ví của mình, hãy kiểm tra các tùy chọn sao lưu của nó trước khi đăng xuất hoặc xóa ứng dụng. Nếu cụm từ này là phương pháp khôi phục duy nhất của bạn và bạn không còn quyền truy cập nữa, bộ phận hỗ trợ không thể đặt lại nó cho bạn. Để tránh phụ thuộc vào một cụm từ duy nhất, [hãy xem các ví có các tùy chọn khôi phục khác](/security/ethereum/#go-beyond-a-single-key).
 
 ### Nếu tôi sở hữu một địa chỉ ETH, tôi có sở hữu cùng địa chỉ đó trên các Chuỗi khối khác không? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
