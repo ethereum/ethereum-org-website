@@ -26,7 +26,7 @@ lang: zh
 
 以太坊节点具有严格的协议，定义了它们如何相互通信。执行客户端使用一组称为 [devp2p](/developers/docs/networking-layer/#devp2p) 的子协议进行通信，而共识客户端使用称为 [libp2p](/developers/docs/networking-layer/#libp2p) 的不同子协议栈。devp2p 允许节点向其对等节点请求区块体和收据，但已丢弃旧历史数据的对等节点无法提供这些数据。应用程序和钱包也可以通过 [JSON-RPC 应用程序编程接口 (API)](/developers/docs/apis/json-rpc/) 从节点获取数据，但这依赖于一个节点或提供商存储数据并信任其是诚实的。
 
-波特尔网络是一个独立的点对点网络，专为共享历史数据而构建。它运行在 [discv5](https://github.com/ethereum/devp2p/blob/master/discv5/discv5.md) 上，这是共识客户端也用于寻找对等节点的节点发现协议，并将其节点组织为[分布式哈希表 (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)，类似于 BitTorrent 的结构。每个节点都有一个节点 ID，并且每条内容（例如一个区块的收据）在相同的 ID 空间中都有一个内容 ID，该 ID 派生自其区块号。每个节点存储其 ID 最接近自身 ID 的内容，直到其选择的距离（称为其半径）。为了获取一条内容，节点会向其已知最接近该内容 ID 的对等节点发出请求。没有该内容的对等节点会回复更接近的节点，直到请求到达存储该内容的节点。
+波特尔网络是一个独立的点对点网络，专为共享历史数据而构建。它运行在 [discv5](https://github.com/ethereum/network-specs/blob/master/discovery/discv5/discv5.md) 上，这是共识客户端也用于寻找对等节点的节点发现协议，并将其节点组织为[分布式哈希表 (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table)，类似于 BitTorrent 的结构。每个节点都有一个节点 ID，并且每条内容（例如一个区块的收据）在相同的 ID 空间中都有一个内容 ID，该 ID 派生自其区块号。每个节点存储其 ID 最接近自身 ID 的内容，直到其选择的距离（称为其半径）。为了获取一条内容，节点会向其已知最接近该内容 ID 的对等节点发出请求。没有该内容的对等节点会回复更接近的节点，直到请求到达存储该内容的节点。
 
 <PortalHistoryDiagram />
 
