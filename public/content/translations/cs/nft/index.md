@@ -13,7 +13,7 @@ summaryPoints:
   - "Práva, která s tokenem souvisejí, závisí na podmínkách projektu."
 ---
 
-## Co jsou to NFT? {#what-are-nfts}
+## Co je to NFT? {#what-are-nfts}
 
 NFT (nezaměnitelný token) je digitální token, který můžete odlišit od ostatních tokenů. Představte si dvě vstupenky na stejný koncert. Jedna vám zajistí sedadlo A1 a druhá sedadlo B4. I když stojí stejně, jejich výměna změní místo, kde budete sedět.
 
@@ -21,11 +21,11 @@ Pro srovnání, jedno [ETH](/glossary/#ether) je zaměnitelné za jiné ETH. Tat
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## Internet aktiv {#internet-of-assets}
+## Co vlastníte, když si koupíte NFT? {#internet-of-assets}
 
 Na Ethereu můžete zkontrolovat, která adresa drží token. U vstupenky rozhoduje organizátor, které tokeny umožňují vstup. U uměleckých děl vám vlastnictví tokenu automaticky nedává autorská práva ani povolení prodávat tisky. Před použitím díla si zkontrolujte licenci.
 
-### Srovnání {#nft-comparison}
+### Co můžete ověřit? {#nft-comparison}
 
 | Otázka | Kde to zkontrolovat |
 | --- | --- |
