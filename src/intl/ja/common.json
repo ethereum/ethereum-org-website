@@ -187,6 +187,7 @@
   "error-page-description": "この問題を<a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>GitHubリポジトリ</a>で報告して、改善にご協力ください。",
   "error-page-home-link": "ホームページに戻る",
   "esp": "エコシステム・サポート・プログラム",
+  "eth-convert-to-usd": "ETHをUSDに換算",
   "eth-current-price": "現在のETH価格（USD）",
   "ethereum": "イーサリアム",
   "ethereum-brand-assets": "イーサリアムのブランドアセット",

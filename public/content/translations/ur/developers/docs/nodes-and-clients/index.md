@@ -270,7 +270,7 @@ Grandine ایک اتفاقِ رائے کے کلائنٹ کا نفاذ ہے، ج�
 - تیز ترین ہم آہنگی کی حکمت عملی، فی الحال ایتھیریم مین نیٹ میں ڈیفالٹ ہے۔
 - سیکیورٹی کی قربانی دیے بغیر ڈسک کے استعمال اور نیٹ ورک بینڈوتھ کی بہت بچت کرتا ہے۔
 
-[اسنیپ ہم آہنگی پر مزید](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)۔
+[اسنیپ ہم آہنگی پر مزید](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)۔
 
 #### لائٹ ہم آہنگی {#light-sync}
 

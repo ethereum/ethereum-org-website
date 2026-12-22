@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-17T15:07:56.730Z",
-  "rootHash": "cdc279257907",
+  "generatedAt": "2026-12-22T15:06:35.798Z",
+  "rootHash": "0c3e8721e488",
   "tree": {
-    "contentHash": "7cdfdcabee0e",
-    "anchorHash": "7f9a08d5f0a5",
+    "contentHash": "9dd2d78e2a01",
+    "anchorHash": "c982afe4a53f",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -875,6 +875,10 @@
       },
       "esp": {
         "contentHash": "026022cfd560",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth-convert-to-usd": {
+        "contentHash": "22c5bd52c5d4",
         "anchorHash": "e3b0c44298fc"
       },
       "eth-current-price": {
@@ -2518,6 +2522,7 @@
       "error-page-description",
       "error-page-home-link",
       "esp",
+      "eth-convert-to-usd",
       "eth-current-price",
       "ethereum",
       "ethereum-brand-assets",
@@ -2873,5 +2878,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "51447a2fdf83650d486132a948694cb57f00650d"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

@@ -187,6 +187,7 @@
   "error-page-description": "您可以在我们的 <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>GitHub 仓库</a>中报告此问题，帮助我们改进。",
   "error-page-home-link": "返回首页",
   "esp": "生态系统支持计划",
+  "eth-convert-to-usd": "将 ETH 兑换为 USD",
   "eth-current-price": "当前 ETH 价格 (USD)",
   "ethereum": "以太坊",
   "ethereum-brand-assets": "以太坊品牌资产",

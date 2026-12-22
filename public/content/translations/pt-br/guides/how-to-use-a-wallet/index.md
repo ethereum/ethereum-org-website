@@ -21,12 +21,12 @@ Seu endereço é como o endereço da sua casa: você precisa dizer às pessoas q
 
 Você precisa fornecer seu endereço público a quem quiser lhe enviar dinheiro. Muitos aplicativos de carteira permitem que você copie seu endereço ou mostre um código QR para escanear, facilitando o uso. Evite digitar qualquer endereço Ethereum manualmente. Isso pode facilmente levar a erros de digitação e perda de fundos.
 
-Diferentes aplicativos podem variar ou usar uma linguagem diferente, mas eles devem guiá-lo por um processo semelhante se você estiver tentando transferir fundos.
+Diferentes aplicativos podem variar ou usar uma linguagem diferente, mas eles devem guiá-lo por um processo semelhante se você estiver tentando receber cripto.
 
 1. Abra seu aplicativo de carteira.
 2. Clique em "Receber" (ou em uma opção com palavras semelhantes).
 3. Copie seu endereço Ethereum para a área de transferência.
-4. Forneça ao remetente o seu endereço Ethereum de recebimento.
+4. Compartilhe seu endereço de recebimento e o nome da rede com o remetente.
 
 ## Enviar criptomoeda {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Seu endereço será o mesmo em todos os projetos Ethereum. Você não precisa se
 </Alert>
 
 ## Perguntas frequentes {#frequently-asked-questions}
+
+### O que é uma frase semente? {#what-is-a-seed-phrase}
+
+Uma frase semente, também chamada de frase de recuperação, é uma lista de palavras que pode restaurar o acesso às suas contas. Você nunca precisa compartilhá-la para receber ETH ou se conectar a um aplicativo. [Aprenda como proteger sua frase de recuperação](/security/ethereum/#protect-your-recovery-phrase).
+
+### E se eu perder minha frase de recuperação? {#lost-recovery-phrase}
+
+Se você ainda tiver acesso à sua carteira, verifique as opções de backup antes de sair ou remover o aplicativo. Se a frase era seu único método de recuperação e você não tem mais acesso, o suporte não pode redefini-la para você. Para evitar depender de uma única frase, [veja carteiras com outras opções de recuperação](/security/ethereum/#go-beyond-a-single-key).
 
 ### Se eu possuo um endereço ETH, eu possuo o mesmo endereço em outras blockchains? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
