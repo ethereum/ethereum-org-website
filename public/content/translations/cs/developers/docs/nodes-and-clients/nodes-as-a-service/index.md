@@ -295,7 +295,7 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
   - Funkce
     - Decentralizovaná síť RPC obsluhovaná nezávislými poskytovateli
     - Bezplatné veřejné koncové body bez nutnosti klíče se zveřejněnými limity počtu požadavků
-    - Ethereum Mainnet, Sepolia a vrstvy 2 včetně Arbitrum, Base, Optimism, Linea, Scroll a ZKsync Era
+    - Ethereum Mainnet, Sepolia a vrstvy 2 včetně Arbitrum, Base, Optimism, Linea, Scroll a zkSync Era
     - Podpora archivních dat
     - Požadavky automaticky obcházejí problémy
     - [Veřejný portál API](https://api.pocket.network/)

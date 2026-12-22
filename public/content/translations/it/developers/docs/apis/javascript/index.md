@@ -36,8 +36,8 @@ Utilizzando i provider, queste librerie ti consentono di connetterti a Ethereum 
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Il plugin MetaMask consente anche di firmare transazioni per
-// inviare ether e pagare per cambiare stato all'interno della blockchain.
-// Per questo, abbiamo bisogno del firmatario dell'account...
+// inviare ether e pagare per cambiare lo stato all'interno della blockchain.
+// Per questo, abbiamo bisogno del signer dell'account...
 const signer = await provider.getSigner()
 ```
 
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// o
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // cambiare provider
 web3.setProvider("ws://localhost:8546")
-// o
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// Utilizzando il provider IPC in node.js
+// Usare il provider IPC in node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // percorso mac os
-// o
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // percorso mac os
@@ -79,7 +79,7 @@ Queste librerie ti offrono funzionalità per creare portafogli, gestire chiavi e
 Ecco un esempio da Ethers
 
 ```js
-// Crea un'istanza di portafoglio da un mnemonico...
+// Crea un'istanza del portafoglio da una frase mnemonica...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// L'indirizzo come Promise secondo l'API Signer
+// L'indirizzo come Promise secondo l'API del Signer
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Un indirizzo di portafoglio è disponibile anche in modo sincrono
+// Un indirizzo del portafoglio è disponibile anche in modo sincrono
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -104,14 +104,14 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Il mnemonico del portafoglio
+// La frase mnemonica del portafoglio
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // Nota: Un portafoglio creato con una chiave privata non
-//       ha un mnemonico (la derivazione lo impedisce)
+//       ha una frase mnemonica (la derivazione lo impedisce)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -129,7 +129,7 @@ walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // Il metodo connect restituisce una nuova istanza del
-// portafoglio connesso a un provider
+// Portafoglio connesso a un provider
 wallet = walletMnemonic.connect(provider)
 
 // Interrogazione della rete
@@ -227,7 +227,7 @@ balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // Spesso sarà necessario formattare l'output per l'utente
-// che preferisce vedere i valori in ether (invece di Wei)
+// che preferisce vedere i valori in ether (invece che in Wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

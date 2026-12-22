@@ -31,7 +31,7 @@ Usando proveedores, estas bibliotecas te permiten conectarte a Ethereum y leer s
 **Ejemplo con Ethers**
 
 ```js
-// Un BrowserProvider envuelve un proveedor Web3 estándar, el cual es
+// Un BrowserProvider envuelve un proveedor estándar de Web3, que es
 // lo que MetaMask inyecta como window.ethereum en cada página
 const provider = new ethers.BrowserProvider(window.ethereum)
 
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// o
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// cambiar proveedor
+// cambiar de proveedor
 web3.setProvider("ws://localhost:8546")
-// o
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Usando el proveedor IPC en node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // ruta de mac os
-// o
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // ruta de mac os
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// La dirección como una Promise según la API de Signer
+// La dirección como una Promesa según la API del Firmante
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Una dirección de billetera también está disponible de forma síncrona
+// Una dirección de Billetera también está disponible de forma síncrona
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -129,7 +129,7 @@ walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // El método connect devuelve una nueva instancia de la
-// billetera conectada a un proveedor
+// Billetera conectada a un proveedor
 wallet = walletMnemonic.connect(provider)
 
 // Consultando la red

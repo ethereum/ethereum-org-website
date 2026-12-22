@@ -295,7 +295,7 @@ sidebarDepth: 2
   - वैशिष्ट्ये
     - स्वतंत्र पुरवठादारांद्वारे सेवा दिलेले विकेंद्रित RPC नेटवर्क
     - प्रकाशित रेट लिमिट्ससह विनामूल्य, कीलेस सार्वजनिक एंडपॉइंट्स
-    - इथरियम मेननेट, Sepolia, आणि Arbitrum, Base, Optimism, Linea, Scroll, आणि ZKsync Era यांसारखे लेयर 2
+    - इथरियम मेननेट, Sepolia, आणि Arbitrum, Base, Optimism, Linea, Scroll, आणि zkSync Era यांसारखे लेयर 2
     - आर्काइव्हल डेटा सपोर्ट
     - विनंत्या आपोआप समस्या टाळून मार्गक्रमण करतात
     - [सार्वजनिक API पोर्टल](https://api.pocket.network/)

@@ -104,11 +104,11 @@ lang: ta
 - [எத்தீரியம் அறக்கட்டளை வேலைவாய்ப்புப் பலகை](https://jobs.ashbyhq.com/ethereum-foundation)
 - [எத்திரியம் வேலைவாய்ப்புப் பலகை](https://www.ethereumjobboard.com/)
 - [மறைக்குறியீட்டு நாணய வேலைகள்](https://cryptocurrencyjobs.co/ethereum/)
-- [ConsenSys இல் வேலைவாய்ப்புகள்](https://consensys.net/careers/)
-- [கிரிப்டோ வேலைகள் பட்டியல்](https://cryptojobslist.com/ethereum-jobs)
+- [கன்சென்சிஸில் வேலைவாய்ப்புகள்](https://consensys.net/careers/)
+- [கிரிப்டோ வேலைகளின் பட்டியல்](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless வேலைவாய்ப்புப் பலகை](https://www.bankless.com/jobs)
-- [வெப்3 வேலைகள்](https://web3.career)
-- [கிரிப்டோ வேலி வேலைகள்](https://cryptovalley.jobs/)
+- [Web3 வேலைகள்](https://web3.career)
+- [Crypto Valley வேலைகள்](https://cryptovalley.jobs/)
 - [எத்திரியம் வேலைகள்](https://startup.jobs/ethereum-jobs)
 
 ## ஒரு DAO இல் இணையுங்கள் {#decentralized-autonomous-organizations-daos}
