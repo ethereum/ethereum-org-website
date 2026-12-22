@@ -295,7 +295,7 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
   - Fonctionnalités
     - Réseau RPC décentralisé desservi par des fournisseurs indépendants
     - Points de terminaison publics gratuits et sans clé avec des limites de débit publiées
-    - Réseau principal Ethereum, Sepolia et les couches 2, notamment Arbitrum, Base, Optimism, Linea, Scroll et ZKsync Era
+    - Réseau principal Ethereum, Sepolia et les couches 2, notamment Arbitrum, Base, Optimism, Linea, Scroll et zkSync Era
     - Prise en charge des données d'archive
     - Les requêtes contournent automatiquement les problèmes
     - [Portail d'API publique](https://api.pocket.network/)

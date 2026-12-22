@@ -36,8 +36,8 @@ Korzystając z dostawców (providers), biblioteki te pozwalają na połączenie 
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Wtyczka MetaMask pozwala również na podpisywanie transakcji, aby
-// wysyłać ether i płacić za zmianę stanu w blockchainie.
-// Do tego potrzebujemy obiektu podpisującego konto...
+// wysyłać ether i płacić za zmianę stanu w blockchain.
+// Do tego potrzebujemy obiektu podpisującego konta...
 const signer = await provider.getSigner()
 ```
 
@@ -45,21 +45,21 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// lub
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // zmień dostawcę
 web3.setProvider("ws://localhost:8546")
-// lub
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Używanie dostawcy IPC w node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // ścieżka mac os
-// lub
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // ścieżka w mac os
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // ścieżka mac os
+) // ścieżka w mac os
 // w systemie windows ścieżka to: "\\\\.\\pipe\\geth.ipc"
 // w systemie linux ścieżka to: "/users/myuser/.ethereum/geth.ipc"
 ```
@@ -110,7 +110,7 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// Uwaga: portfel utworzony za pomocą klucza prywatnego nie
+// Uwaga: Portfel utworzony za pomocą klucza prywatnego nie
 //       posiada mnemonika (zapobiega temu derywacja)
 walletPrivateKey.mnemonic
 // undefined
@@ -226,7 +226,7 @@ A w Ethers wygląda to tak:
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// Często będziesz musiał sformatować dane wyjściowe dla użytkownika
+// Często będziesz musiał sformatować dane wyjściowe dla użytkownika,
 // który woli widzieć wartości w etherze (zamiast w wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'

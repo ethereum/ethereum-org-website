@@ -295,7 +295,7 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
   - Funzionalità
     - Rete RPC decentralizzata servita da fornitori indipendenti
     - Endpoint pubblici gratuiti e senza chiavi con limiti di frequenza pubblicati
-    - Mainnet di Ethereum, Sepolia e layer 2 tra cui Arbitrum, Base, Optimism, Linea, Scroll e ZKsync Era
+    - Mainnet di Ethereum, Sepolia e layer 2 tra cui Arbitrum, Base, Optimism, Linea, Scroll e zkSync Era
     - Supporto per i dati di archivio
     - Le richieste aggirano automaticamente i problemi
     - [Portale API pubblico](https://api.pocket.network/)

@@ -31,7 +31,7 @@ En utilisant des fournisseurs, ces bibliothèques vous permettent de vous connec
 **Exemple avec Ethers**
 
 ```js
-// Un BrowserProvider enveloppe un fournisseur Web3 standard, qui est
+// Un BrowserProvider enveloppe un fournisseur Web3 standard, ce qui est
 // ce que MetaMask injecte en tant que window.ethereum dans chaque page
 const provider = new ethers.BrowserProvider(window.ethereum)
 
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// ou
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // changer de fournisseur
 web3.setProvider("ws://localhost:8546")
-// ou
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Utilisation du fournisseur IPC dans node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // chemin mac os
-// ou
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // chemin mac os
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// L'adresse en tant que Promise selon l'API Signer
+// L'adresse sous forme de Promise selon l'API Signer
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -110,8 +110,8 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// Remarque : Un portefeuille créé avec une clé privée ne
-//       possède pas de mnémonique (la dérivation l'empêche)
+// Remarque : Un portefeuille créé avec une clé privée n'a pas
+//       de mnémonique (la dérivation l'empêche)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -129,7 +129,7 @@ walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // La méthode connect retourne une nouvelle instance du
-// portefeuille connecté à un fournisseur
+// Portefeuille connecté à un fournisseur
 wallet = walletMnemonic.connect(provider)
 
 // Interroger le réseau
