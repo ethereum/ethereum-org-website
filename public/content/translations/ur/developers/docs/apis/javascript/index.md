@@ -31,14 +31,14 @@ JavaScript کو سمجھنے کے ساتھ ساتھ، [ایتھیریم اسٹی
 **Ethers کی مثال**
 
 ```js
-// ایک BrowserProvider ایک معیاری Web3 پرووائیڈر کو ریپ کرتا ہے، جو کہ
-// وہ ہے جسے میٹاماسک ہر صفحے میں window.ethereum کے طور پر انجیکٹ کرتا ہے
+// ایک BrowserProvider ایک معیاری ویب۳ پرووائیڈر کو لپیٹتا ہے، جو کہ
+// وہ ہے جسے MetaMask ہر صفحے میں window.ethereum کے طور پر داخل کرتا ہے
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// میٹاماسک پلگ ان ٹرانزیکشنز پر دستخط کرنے کی بھی اجازت دیتا ہے تاکہ
-// ایتھر بھیجا جا سکے اور بلاک چین کے اندر اسٹیٹ تبدیل کرنے کے لیے ادائیگی کی جا سکے۔
-// اس کے لیے، ہمیں اکاؤنٹ سائنر کی ضرورت ہے...
-const signer = provider.getSigner()
+// MetaMask پلگ ان ٹرانزیکشنز پر دستخط کرنے کی بھی اجازت دیتا ہے تاکہ
+// ایتھر بھیجا جا سکے اور بلاک چین کے اندر حالت تبدیل کرنے کے لیے ادائیگی کی جا سکے۔
+// اس کے لیے، ہمیں اکاؤنٹ کے دستخط کنندہ کی ضرورت ہے...
+const signer = await provider.getSigner()
 ```
 
 **Web3js کی مثال**
@@ -55,13 +55,13 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // node.js میں IPC پرووائیڈر کا استعمال
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os کا پاتھ
-// or
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os کا راستہ
+// یا
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // mac os کا پاتھ
-// ونڈوز پر پاتھ یہ ہے: "\\\\.\\pipe\\geth.ipc"
-// لینکس پر پاتھ یہ ہے: "/users/myuser/.ethereum/geth.ipc"
+) // mac os کا راستہ
+// windows پر راستہ یہ ہے: "\\\\.\\pipe\\geth.ipc"
+// linux پر راستہ یہ ہے: "/users/myuser/.ethereum/geth.ipc"
 ```
 
 ایک بار سیٹ اپ ہونے کے بعد آپ بلاک چین سے درج ذیل کے لیے استفسار (query) کر سکیں گے:
@@ -79,22 +79,22 @@ var web3 = new Web3(
 یہاں Ethers کی ایک مثال ہے
 
 ```js
-// ایک نیومونک سے والیٹ انسٹینس بنائیں...
+// ایک mnemonic سے والیٹ کی مثال بنائیں...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...یا پرائیویٹ کی سے
+// ...یا ایک نجی کلید سے
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// سائنر API کے مطابق ایڈریس ایک Promise کے طور پر
+// Signer API کے مطابق پتہ ایک Promise کے طور پر
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// والیٹ ایڈریس سنکرونس طور پر بھی دستیاب ہوتا ہے
+// ایک والیٹ کا پتہ ہم وقت (synchronously) بھی دستیاب ہوتا ہے
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,49 +102,47 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// والیٹ کا نیومونک
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+// والیٹ کا mnemonic
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
-// نوٹ: پرائیویٹ کی سے بنائے گئے والیٹ میں
-//       نیومونک نہیں ہوتا (ڈیریویشن اسے روکتی ہے)
+// نوٹ: ایک نجی کلید کے ساتھ بنایا گیا والیٹ
+//       mnemonic نہیں رکھتا (اخذ اسے روکتا ہے)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
-// پیغام پر دستخط کرنا
+// ایک پیغام پر دستخط کرنا
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
-// ٹرانزیکشن پر دستخط کرنا
+// ایک ٹرانزیکشن پر دستخط کرنا
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect میتھڈ ایک نیا انسٹینس لوٹاتا ہے جو
-// ایک پرووائیڈر سے منسلک والیٹ کا ہوتا ہے
+// connect طریقہ اس کی ایک نئی مثال لوٹاتا ہے
+// والیٹ جو ایک پرووائیڈر سے منسلک ہے
 wallet = walletMnemonic.connect(provider)
 
-// نیٹ ورک سے کیوری کرنا
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+// نیٹ ورک سے استفسار کرنا
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // ایتھر بھیجنا
 wallet.sendTransaction(tx)
 ```
 
-[مکمل دستاویزات پڑھیں](https://docs.ethers.io/v5/api/signer/#Wallet)
+[مکمل دستاویزات پڑھیں](https://docs.ethers.org/v6/api/wallet/)
 
 ایک بار سیٹ اپ ہونے کے بعد آپ اس قابل ہو جائیں گے:
 
@@ -224,13 +222,13 @@ ETH کی قدریں پہلے سے طے شدہ طور پر Wei میں ہوتی ہ
 اور ethers میں یہ اس طرح لگتا ہے:
 
 ```js
-// کسی اکاؤنٹ کا بیلنس حاصل کریں (ایڈریس یا ENS نام کے ذریعے)
+// کسی اکاؤنٹ کا بیلنس حاصل کریں (پتہ یا ENS نام کے ذریعے)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // اکثر آپ کو صارف کے لیے آؤٹ پٹ کو فارمیٹ کرنے کی ضرورت ہوگی
-// جو اقدار کو Wei کے بجائے ایتھر میں دیکھنا پسند کرتے ہیں
-ethers.utils.formatEther(balance)
+// جو اقدار کو ایتھر میں دیکھنا پسند کرتے ہیں (Wei کے بجائے)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_JavaScript اور TypeScript میں مکمل ایتھیریم والیٹ کا نفاذ اور یوٹیلیٹیز۔_**
 
 - [Ethers.js ہوم](https://ethers.org/)
-- [دستاویزات](https://docs.ethers.io)
+- [دستاویزات](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_ایتھیریم اور IPFS ڈیٹا کو انڈیکس کرنے اور GraphQL کا استعمال کرتے ہوئے اس سے استفسار کرنے کا ایک پروٹوکول۔_**
