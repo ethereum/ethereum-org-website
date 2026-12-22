@@ -29,7 +29,7 @@ Her iki yığın da paralel çalışır. Keşif yığını yeni ağ katılımcı
 
 Keşif, ağdaki diğer düğümleri bulma sürecidir. Bu, küçük bir başlatma düğümü (adresleri istemciye [sabit kodlanmış](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go) olan, böylece hemen bulunabilen ve istemciyi eşlere bağlayan düğümler) kümesi kullanılarak başlatılır. Bu başlatma düğümleri yalnızca yeni bir düğümü bir dizi eşe tanıtmak için vardır; tek amaçları budur, zinciri eşzamanlama gibi normal istemci görevlerine katılmazlar ve yalnızca bir istemci ilk kez çalıştırıldığında kullanılırlar.
 
-Düğüm-başlatma düğümü etkileşimleri için kullanılan protokol, düğüm listelerini paylaşmak için [dağıtık bir hash tablosu](https://en.wikipedia.org/wiki/Distributed_hash_table) kullanan [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f)'nın değiştirilmiş bir biçimidir. Her düğüm, en yakın eşlerine bağlanmak için gereken bilgileri içeren bu tablonun bir sürümüne sahiptir. Bu 'yakınlık' coğrafi değildir; mesafe, düğümün kimliğinin (ID) benzerliği ile tanımlanır. Her düğümün tablosu bir güvenlik özelliği olarak düzenli olarak yenilenir. Örneğin, [Discv5](https://github.com/ethereum/devp2p/tree/master/discv5) keşif protokolünde düğümler, istemcinin desteklediği alt protokolleri gösteren 'reklamlar' da gönderebilir, bu da eşlerin iletişim kurmak için her ikisinin de kullanabileceği protokoller hakkında pazarlık yapmasına olanak tanır.
+Düğüm-başlatma düğümü etkileşimleri için kullanılan protokol, düğüm listelerini paylaşmak için [dağıtık bir hash tablosu](https://en.wikipedia.org/wiki/Distributed_hash_table) kullanan [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f)'nın değiştirilmiş bir biçimidir. Her düğüm, en yakın eşlerine bağlanmak için gereken bilgileri içeren bu tablonun bir sürümüne sahiptir. Bu 'yakınlık' coğrafi değildir; mesafe, düğümün kimliğinin (ID) benzerliği ile tanımlanır. Her düğümün tablosu bir güvenlik özelliği olarak düzenli olarak yenilenir. Örneğin, [Discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) keşif protokolünde düğümler, istemcinin desteklediği alt protokolleri gösteren 'reklamlar' da gönderebilir, bu da eşlerin iletişim kurmak için her ikisinin de kullanabileceği protokoller hakkında pazarlık yapmasına olanak tanır.
 
 Keşif bir PING-PONG oyunuyla başlar. Başarılı bir PING-PONG, yeni düğümü bir başlatma düğümüne "bağlar". Bir başlatma düğümünü ağa giren yeni bir düğümün varlığı konusunda uyaran ilk mesaj bir `PING` mesajıdır. Bu `PING`, yeni düğüm, başlatma düğümü ve bir sona erme zaman damgası hakkında hash'lenmiş bilgiler içerir. Başlatma düğümü `PING` mesajını alır ve `PING` hash'ini içeren bir `PONG` döndürür. `PING` ve `PONG` hash'leri eşleşirse, yeni düğüm ile başlatma düğümü arasındaki bağlantı doğrulanır ve "bağlandıkları" kabul edilir.
 
@@ -41,7 +41,7 @@ Yeni düğüm başlatma düğümünden komşuların bir listesini aldığında, 
 start client --> connect to bootnode --> bond to bootnode --> find neighbours --> bond to neighbours
 ```
 
-Yürütme istemcileri şu anda [Discv4](https://github.com/ethereum/devp2p/blob/master/discv4.md) keşif protokolünü kullanmaktadır ve [Discv5](https://github.com/ethereum/devp2p/tree/master/discv5) protokolüne geçiş için aktif bir çaba vardır.
+Yürütme istemcileri şu anda [Discv4](https://github.com/ethereum/network-specs/blob/master/discovery/discv4/discv4.md) keşif protokolünü kullanmaktadır ve [Discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) protokolüne geçiş için aktif bir çaba vardır.
 
 #### ENR: Ethereum Düğüm Kayıtları {#enr}
 
@@ -53,7 +53,7 @@ UDP herhangi bir hata denetimini, başarısız paketlerin yeniden gönderilmesin
 
 ### DevP2P {#devp2p}
 
-DevP2P'nin kendisi, Ethereum'un eşler arası ağı kurmak ve sürdürmek için uyguladığı bütün bir protokoller yığınıdır. Yeni düğümler ağa girdikten sonra, etkileşimleri [DevP2P](https://github.com/ethereum/devp2p) yığınındaki protokoller tarafından yönetilir. Bunların tümü TCP üzerinde yer alır ve RLPx taşıma protokolünü, tel (wire) protokolünü ve çeşitli alt protokolleri içerir. [RLPx](https://github.com/ethereum/devp2p/blob/master/rlpx.md), düğümler arasındaki oturumları başlatmayı, kimlik doğrulamayı ve sürdürmeyi yöneten protokoldür. RLPx, mesajları düğümler arasında göndermek üzere verileri minimal bir yapıya kodlamanın çok alan verimli bir yöntemi olan Özyineli Uzunluk Öneki (RLP) kullanarak kodlar.
+DevP2P'nin kendisi, Ethereum'un eşler arası ağı kurmak ve sürdürmek için uyguladığı bütün bir protokoller yığınıdır. Yeni düğümler ağa girdikten sonra, etkileşimleri [DevP2P](https://github.com/ethereum/devp2p) yığınındaki protokoller tarafından yönetilir. Bunların tümü TCP üzerinde yer alır ve RLPx taşıma protokolünü, tel (wire) protokolünü ve çeşitli alt protokolleri içerir. [RLPx](https://github.com/ethereum/network-specs/blob/master/transport/rlpx.md), düğümler arasındaki oturumları başlatmayı, kimlik doğrulamayı ve sürdürmeyi yöneten protokoldür. RLPx, mesajları düğümler arasında göndermek üzere verileri minimal bir yapıya kodlamanın çok alan verimli bir yöntemi olan Özyineli Uzunluk Öneki (RLP) kullanarak kodlar.
 
 İki düğüm arasındaki bir RLPx oturumu, ilk kriptografik el sıkışma ile başlar. Bu, düğümün bir kimlik doğrulama (auth) mesajı göndermesini ve bunun daha sonra eş tarafından doğrulanmasını içerir. Başarılı doğrulama üzerine eş, başlatıcı düğüme döndürmek için bir kimlik doğrulama onayı (auth-acknowledgement) mesajı oluşturur. Bu, düğümlerin özel ve güvenli bir şekilde iletişim kurmasını sağlayan bir anahtar değişimi sürecidir. Başarılı bir kriptografik el sıkışma daha sonra her iki düğümün de birbirine "tel üzerinde" (on the wire) bir "merhaba" (hello) mesajı göndermesini tetikler. Tel protokolü, merhaba mesajlarının başarılı bir şekilde değiş tokuş edilmesiyle başlatılır.
 
@@ -73,19 +73,19 @@ Merhaba mesajlarıyla birlikte, tel protokolü bir eşe bağlantının kapatıla
 
 #### Tel protokolü {#wire-protocol}
 
-Eşler bağlandıktan ve bir RLPx oturumu başlatıldıktan sonra, tel protokolü eşlerin nasıl iletişim kuracağını tanımlar. Başlangıçta, tel protokolü üç ana görev tanımladı: zincir eşzamanlama, blok yayılımı ve işlem değişimi. Ancak, Ethereum Hisse Kanıtı (PoS) sistemine geçtiğinde, blok yayılımı ve zincir eşzamanlama mutabakat katmanının bir parçası haline geldi. İşlem değişimi hala yürütme istemcilerinin yetki alanındadır. İşlem değişimi, blok oluşturucuların bir sonraki bloğa dahil etmek üzere bazılarını seçebilmesi için düğümler arasında bekleyen işlemlerin değiş tokuş edilmesini ifade eder. Bu görevler hakkında ayrıntılı bilgi [burada](https://github.com/ethereum/devp2p/blob/master/caps/eth.md) mevcuttur. Bu alt protokolleri destekleyen istemciler, bunları [JSON-RPC](/developers/docs/apis/json-rpc/) aracılığıyla sunar.
+Eşler bağlandıktan ve bir RLPx oturumu başlatıldıktan sonra, tel protokolü eşlerin nasıl iletişim kuracağını tanımlar. Başlangıçta, tel protokolü üç ana görev tanımladı: zincir eşzamanlama, blok yayılımı ve işlem değişimi. Ancak, Ethereum Hisse Kanıtı (PoS) sistemine geçtiğinde, blok yayılımı ve zincir eşzamanlama mutabakat katmanının bir parçası haline geldi. İşlem değişimi hala yürütme istemcilerinin yetki alanındadır. İşlem değişimi, blok oluşturucuların bir sonraki bloğa dahil etmek üzere bazılarını seçebilmesi için düğümler arasında bekleyen işlemlerin değiş tokuş edilmesini ifade eder. Bu görevler hakkında ayrıntılı bilgi [burada](https://github.com/ethereum/network-specs/blob/master/execution/eth.md) mevcuttur. Bu alt protokolleri destekleyen istemciler, bunları [JSON-RPC](/developers/docs/apis/json-rpc/) aracılığıyla sunar.
 
 #### les (hafif Ethereum alt protokolü) {#les}
 
-Bu, hafif istemcileri eşzamanlamak için minimal bir protokoldür. Geleneksel olarak bu protokol nadiren kullanılmıştır çünkü tam düğümlerin teşvik edilmeden hafif istemcilere veri sunması gerekir. Yürütme istemcilerinin varsayılan davranışı, les üzerinden hafif istemci verisi sunmamaktır. Daha fazla bilgi les [şartnamesinde](https://github.com/ethereum/devp2p/blob/master/caps/les.md) mevcuttur.
+Bu, hafif istemcileri eşzamanlamak için minimal bir protokoldür. Geleneksel olarak bu protokol nadiren kullanılmıştır çünkü tam düğümlerin teşvik edilmeden hafif istemcilere veri sunması gerekir. Yürütme istemcilerinin varsayılan davranışı, les üzerinden hafif istemci verisi sunmamaktır. Daha fazla bilgi les [şartnamesinde](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/les.md) mevcuttur.
 
 #### Snap {#snap}
 
-[Snap protokolü](https://github.com/ethereum/devp2p/blob/master/caps/snap.md#ethereum-snapshot-protocol-snap), eşlerin son durumların anlık görüntülerini (snapshots) değiş tokuş etmesine olanak tanıyan ve eşlerin ara Merkle trie düğümlerini indirmek zorunda kalmadan hesap ve depolama verilerini doğrulamasına izin veren isteğe bağlı bir uzantıdır.
+[Snap protokolü](https://github.com/ethereum/network-specs/blob/master/execution/snap.md#ethereum-snapshot-protocol-snap), eşlerin son durumların anlık görüntülerini (snapshots) değiş tokuş etmesine olanak tanıyan ve eşlerin ara Merkle trie düğümlerini indirmek zorunda kalmadan hesap ve depolama verilerini doğrulamasına izin veren isteğe bağlı bir uzantıdır.
 
 #### Wit (tanık protokolü) {#wit}
 
-[Tanık protokolü](https://github.com/ethereum/devp2p/blob/master/caps/wit.md#ethereum-witness-protocol-wit), eşler arasında durum tanıklarının değişimini sağlayan ve istemcileri zincirin ucuna eşzamanlamaya yardımcı olan isteğe bağlı bir uzantıdır.
+[Tanık protokolü](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/wit.md#ethereum-witness-protocol-wit), eşler arasında durum tanıklarının değişimini sağlayan ve istemcileri zincirin ucuna eşzamanlamaya yardımcı olan isteğe bağlı bir uzantıdır.
 
 #### Whisper {#whisper}
 
