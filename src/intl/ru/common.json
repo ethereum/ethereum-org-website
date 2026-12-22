@@ -187,6 +187,7 @@
   "error-page-description": "Вы можете помочь нам стать лучше, сообщив об этой проблеме в нашем <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>репозитории на GitHub</a>.",
   "error-page-home-link": "Вернуться на главную страницу",
   "esp": "Программа поддержки экосистемы (ESP)",
+  "eth-convert-to-usd": "Конвертировать ETH в USD",
   "eth-current-price": "Текущая цена ETH (USD)",
   "ethereum": "Эфириум",
   "ethereum-brand-assets": "Бренд-активы Эфириума",
