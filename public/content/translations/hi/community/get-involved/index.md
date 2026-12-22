@@ -98,16 +98,16 @@ lang: hi
 
 ## इथेरियम नौकरियां {#ethereum-jobs}
 
-**क्या आप इथेरियम में नौकरी खोजना चाहते हैं?**
+**क्या आप इथेरियम में काम करने के लिए नौकरी खोजना चाहते हैं?**
 
-- [ethereum.org जॉब्स](/about/#open-jobs)
+- [ethereum.org नौकरियां](/about/#open-jobs)
 - [एथेरियम फाउंडेशन जॉब बोर्ड](https://jobs.ashbyhq.com/ethereum-foundation)
 - [इथेरियम जॉब बोर्ड](https://www.ethereumjobboard.com/)
-- [क्रिप्टोकरेंसी जॉब्स](https://cryptocurrencyjobs.co/ethereum/)
-- [ConsenSys में करियर](https://consensys.net/careers/)
+- [क्रिप्टोकरेंसी नौकरियां](https://cryptocurrencyjobs.co/ethereum/)
+- [कॉन्सेन्सिस में करियर](https://consensys.net/careers/)
 - [क्रिप्टो जॉब्स लिस्ट](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless जॉब्स बोर्ड](https://www.bankless.com/jobs)
-- [वेब3 जॉब्स](https://web3.career)
+- [Web3 जॉब्स](https://web3.career)
 - [क्रिप्टो वैली जॉब्स](https://cryptovalley.jobs/)
 - [इथेरियम जॉब्स](https://startup.jobs/ethereum-jobs)
 
