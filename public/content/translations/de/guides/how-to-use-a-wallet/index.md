@@ -24,7 +24,7 @@ Du musst jedem, der dir Geld senden möchte, deine öffentliche Adresse mitteile
 Verschiedene Apps können variieren oder eine andere Sprache verwenden, aber sie sollten dich durch einen ähnlichen Prozess führen, wenn du versuchst, Krypto zu empfangen.
 
 1. Öffne deine Wallet-App.
-2. Klicke auf „Empfangen“ (oder eine ähnlich formulierte Option).
+2. Klicke auf "Empfangen" (oder eine ähnlich formulierte Option).
 3. Kopiere deine Ethereum-Adresse in die Zwischenablage.
 4. Teile dem Absender deine Empfangsadresse und den Netzwerknamen mit.
 
