@@ -74,6 +74,16 @@ export const takeInstallPrompt = () => {
   return event
 }
 
+/** A refused prompt leaves the manual instructions visible. */
+export const showInstallPrompt = async (event: BeforeInstallPromptEvent) => {
+  try {
+    await event.prompt()
+    return await event.userChoice
+  } catch {
+    return null
+  }
+}
+
 /**
  * Holds the prompt for the hub notice. Only suppresses Chrome's own mini-infobar
  * when the notice will offer it instead (Android, not dismissed).
