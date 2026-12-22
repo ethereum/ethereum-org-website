@@ -6,7 +6,7 @@ lang: zh-tw
 
 智能合約極具彈性，能夠控制大量的價值與資料，同時根據部署在區塊鏈上的程式碼執行不可變的邏輯。這創造了一個充滿活力的無須信任且去中心化應用程式生態系統，提供了許多傳統系統所沒有的優勢。它們也為企圖透過利用智能合約漏洞來獲利的攻擊者提供了機會。
 
-像[以太坊](/)這樣的公有區塊鏈，進一步使保護智能合約安全的問題變得更加複雜。已部署的合約程式碼_通常_無法更改以修補安全漏洞，而從智能合約中被盜的資產極難追蹤，且由於不可竄改性，大多無法追回。
+像[以太坊](/)這樣的公有區塊鏈，進一步使保護智能合約安全的問題變得更加複雜。已部署的合約程式碼<em>通常</em>無法更改以修補安全漏洞，而從智能合約中被盜的資產極難追蹤，且由於不可竄改性，大多無法追回。
 
 雖然數據不一，但據估計，因智能合約安全缺陷而被盜或遺失的總價值輕易超過 10 億美元。這包括一些備受矚目的事件，例如 [DAO 駭客攻擊](https://hackingdistributed.com/2016/06/18/analysis-of-the-dao-exploit/)（被盜 360 萬枚 ETH，以今日價格計算價值超過 10 億美元）、[Parity 多重簽名錢包駭客攻擊](https://www.coindesk.com/markets/2017/07/19/30-million-ether-reported-stolen-due-to-parity-wallet-breach)（駭客造成 3000 萬美元損失），以及 [Parity 凍結錢包問題](https://www.theguardian.com/technology/2017/nov/08/cryptocurrency-300m-dollars-stolen-bug-ether)（超過 3 億美元的 ETH 被永久鎖定）。
 
@@ -129,7 +129,7 @@ contract VendingMachine {
 
 雖然以太坊智能合約預設是不可變的，但可以透過使用升級模式來實現某種程度的可變性。在嚴重缺陷導致舊合約無法使用，且部署新邏輯是最可行選項的情況下，升級合約是必要的。
 
-合約升級機制的運作方式各不相同，但「代理模式」是升級智能合約較受歡迎的方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)將應用程式的狀態和邏輯拆分到_兩個_合約中。第一個合約（稱為「代理合約」）儲存狀態變數（例如，使用者餘額），而第二個合約（稱為「邏輯合約」）則保存用於執行合約函式的程式碼。
+合約升級機制的運作方式各不相同，但「代理模式」是升級智能合約較受歡迎的方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)將應用程式的狀態和邏輯拆分到<em>兩個</em>合約中。第一個合約（稱為「代理合約」）儲存狀態變數（例如，使用者餘額），而第二個合約（稱為「邏輯合約」）則保存用於執行合約函式的程式碼。
 
 帳戶與代理合約互動，代理合約使用 [`delegatecall()`](https://docs.soliditylang.org/en/v0.8.16/introduction-to-smart-contracts.html?highlight=delegatecall#delegatecall-callcode-and-libraries) 低階呼叫將所有函式呼叫分派給邏輯合約。與一般的訊息呼叫不同，`delegatecall()` 確保在邏輯合約地址執行的程式碼是在呼叫合約的上下文中執行的。這意味著邏輯合約將始終寫入代理的儲存空間（而不是其自身的儲存空間），並且保留了 `msg.sender` 和 `msg.value` 的原始值。
 
@@ -262,7 +262,7 @@ contract Victim {
 2. 將資金發送到呼叫地址
 3. 將其餘額重設為 0，防止使用者進行額外提款
 
-`Victim` 合約中的 `withdraw()` 函式遵循「檢查-互動-效果 (checks-interactions-effects)」模式。它會_檢查_是否滿足執行所需的條件（即使用者有正的 ETH 餘額），並透過將 ETH 發送到呼叫者的地址來執行_互動_，然後再套用交易的_效果_（即減少使用者的餘額）。
+`Victim` 合約中的 `withdraw()` 函式遵循「檢查-互動-效果 (checks-interactions-effects)」模式。它會<em>檢查</em>是否滿足執行所需的條件（即使用者有正的 ETH 餘額），並透過將 ETH 發送到呼叫者的地址來執行<em>互動</em>，然後再套用交易的<em>效果</em>（即減少使用者的餘額）。
 
 如果從外部擁有的帳戶 (EOA) 呼叫 `withdraw()`，函式會按預期執行：`msg.sender.call.value()` 將 ETH 發送給呼叫者。然而，如果 `msg.sender` 是一個智能合約帳戶呼叫 `withdraw()`，使用 `msg.sender.call.value()` 發送資金也會觸發儲存在該地址的程式碼執行。
 
@@ -289,7 +289,7 @@ contract Victim {
 2. 將 1 ETH 存入受害者合約
 3. 提取儲存在智能合約中的 1 ETH
 
-這裡沒有什麼問題，除了 `Attacker` 有另一個函式，如果傳入的 `msg.sender.call.value` 剩餘的燃料 (gas) 超過 40,000，它會再次呼叫 `Victim` 中的 `withdraw()`。這使得 `Attacker` 能夠在第一次呼叫 `withdraw` 完成_之前_，重新進入 `Victim` 並提取更多資金。循環看起來像這樣：
+這裡沒有什麼問題，除了 `Attacker` 有另一個函式，如果傳入的 `msg.sender.call.value` 剩餘的燃料 (gas) 超過 40,000，它會再次呼叫 `Victim` 中的 `withdraw()`。這使得 `Attacker` 能夠在第一次呼叫 `withdraw` 完成<em>之前</em>，重新進入 `Victim` 並提取更多資金。循環看起來像這樣：
 
 ```solidity
 - Attacker's EOA calls `Attacker.beginAttack()` with 1 ETH
@@ -323,7 +323,7 @@ contract NoLongerAVictim {
 }
 ```
 
-此合約對使用者的餘額執行_檢查_，套用 `withdraw()` 函式的_效果_（透過將使用者的餘額重設為 0），然後繼續執行_互動_（將 ETH 發送到使用者的地址）。這確保了合約在外部呼叫之前更新其儲存空間，消除了促成第一次攻擊的重入條件。`Attacker` 合約仍然可以回呼到 `NoLongerAVictim`，但由於 `balances[msg.sender]` 已被設定為 0，額外的提款將拋出錯誤。
+此合約對使用者的餘額執行<em>檢查</em>，套用 `withdraw()` 函式的<em>效果</em>（透過將使用者的餘額重設為 0），然後繼續執行<em>互動</em>（將 ETH 發送到使用者的地址）。這確保了合約在外部呼叫之前更新其儲存空間，消除了促成第一次攻擊的重入條件。`Attacker` 合約仍然可以回呼到 `NoLongerAVictim`，但由於 `balances[msg.sender]` 已被設定為 0，額外的提款將拋出錯誤。
 
 另一個選項是使用互斥鎖（通常稱為「mutex」），它會鎖定合約狀態的一部分，直到函式呼叫完成。這是使用一個布林變數來實作的，該變數在函式執行前設定為 `true`，並在呼叫完成後恢復為 `false`。如下例所示，使用互斥鎖可保護函式在原始呼叫仍在處理時免受遞迴呼叫的影響，從而有效阻止重入。
 

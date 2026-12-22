@@ -15,7 +15,7 @@ lang: zh-tw
 
 基於這個背景，當您建議交易所時，我們需要一些特定資訊。
 
-**注意：**如果您想列出去中心化交易所，請查看我們的[上架錢包與去中心化應用程式 (dapp) 的政策](/contributing/adding-products/)。
+<strong>注意：</strong>如果您想列出去中心化交易所，請查看我們的[上架錢包與去中心化應用程式 (dapp) 的政策](/contributing/adding-products/)。
 
 ## 我們需要的資訊 {#what-we-need}
 

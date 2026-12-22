@@ -204,7 +204,7 @@ contract MerkleProof {
     }   // setRoot
 ```
 
-默克爾根的設定和取得函數。在生產系統中讓每個人都能更新默克爾根是一個_極其糟糕的主意_。為了範例程式碼的簡單起見，我在這裡這樣做。**不要在資料完整性真正重要的系統上這樣做**。
+默克爾根的設定和取得函數。在生產系統中讓每個人都能更新默克爾根是一個<em>極其糟糕的主意</em>。為了範例程式碼的簡單起見，我在這裡這樣做。**不要在資料完整性真正重要的系統上這樣做**。
 
 ```solidity
     function hash(uint _a) internal pure returns(uint) {
@@ -249,6 +249,6 @@ contract MerkleProof {
 
 在現實生活中，你可能永遠不會自己實作默克爾樹。你可以使用眾所周知且經過稽核的函式庫，例如 OpenZeppelin 的 [`MerkleProof`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#MerkleProof) 合約及其配套的 JavaScript 函式庫 [`@openzeppelin/merkle-tree`](https://github.com/OpenZeppelin/merkle-tree)，一般來說，最好不要自己實作密碼學原語。但我希望現在你能更了解默克爾證明，並能決定何時值得使用它們。
 
-請注意，雖然默克爾證明保留了_完整性_，但它們並不保留_可用性_。如果資料儲存決定不允許存取，而你也無法建構默克爾樹來存取它們，那麼知道沒有其他人可以拿走你的資產也只是微小的安慰。因此，默克爾樹最好與某種去中心化的儲存空間（例如 IPFS）一起使用。
+請注意，雖然默克爾證明保留了<em>完整性</em>，但它們並不保留<em>可用性</em>。如果資料儲存決定不允許存取，而你也無法建構默克爾樹來存取它們，那麼知道沒有其他人可以拿走你的資產也只是微小的安慰。因此，默克爾樹最好與某種去中心化的儲存空間（例如 IPFS）一起使用。
 
 [點擊此處查看我的更多作品](https://cryptodocguy.pro/)。

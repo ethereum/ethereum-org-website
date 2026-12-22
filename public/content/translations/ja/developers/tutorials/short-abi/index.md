@@ -227,7 +227,7 @@ L1ではガスを節約するためにこれらのテストをスキップする
 ```
 
 Solidityコントラクトへの呼び出しがどの関数シグネチャとも一致しない場合、[`fallback()`関数](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function)が呼び出されます（存在すると仮定した場合）。
-`CalldataInterpreter`の場合、他の`external`関数や`public`関数がないため、_あらゆる_呼び出しがここに到達します。
+`CalldataInterpreter`の場合、他の`external`関数や`public`関数がないため、<em>あらゆる</em>呼び出しがここに到達します。
 
 ```solidity
         uint _func;

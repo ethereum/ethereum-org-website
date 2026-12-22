@@ -228,7 +228,7 @@ contract CalldataInterpreter {
 ```
 
 當對 Solidity 合約的呼叫與任何函式簽章都不匹配時，它會呼叫 [`fallback()` 函式](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function)（假設存在）。
-在 `CalldataInterpreter` 的情況下，_任何_呼叫都會到達這裡，因為沒有其他 `external` 或 `public` 函式。
+在 `CalldataInterpreter` 的情況下，<em>任何</em>呼叫都會到達這裡，因為沒有其他 `external` 或 `public` 函式。
 
 ```solidity
         uint _func;

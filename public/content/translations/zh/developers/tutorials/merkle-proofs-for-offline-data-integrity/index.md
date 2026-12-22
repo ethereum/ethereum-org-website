@@ -204,7 +204,7 @@ contract MerkleProof {
     }   // setRoot
 ```
 
-默克尔根的设置和获取函数。在生产系统中让每个人都更新默克尔根是一个_极其糟糕的主意_。我在这里这样做是为了示例代码的简单性。**不要在数据完整性真正重要的系统上这样做**。
+默克尔根的设置和获取函数。在生产系统中让每个人都更新默克尔根是一个<em>极其糟糕的主意</em>。我在这里这样做是为了示例代码的简单性。**不要在数据完整性真正重要的系统上这样做**。
 
 ```solidity
     function hash(uint _a) internal pure returns(uint) {
@@ -249,6 +249,6 @@ contract MerkleProof {
 
 在现实生活中，你可能永远不会自己实现默克尔树。你可以使用众所周知且经过审计的库，例如 OpenZeppelin 的 [`MerkleProof`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#MerkleProof) 合约及其配套的 JavaScript 库 [`@openzeppelin/merkle-tree`](https://github.com/OpenZeppelin/merkle-tree)，一般来说，最好不要自己实现密码学原语。但我希望现在你能更好地理解默克尔证明，并能决定何时值得使用它们。
 
-请注意，虽然默克尔证明保留了_完整性_，但它们并不保留_可用性_。如果数据存储决定不允许访问，并且你也无法构建默克尔树来访问它们，那么知道没有其他人可以拿走你的资产也只是微小的安慰。因此，默克尔树最好与某种去中心化的存储（例如 IPFS）一起使用。
+请注意，虽然默克尔证明保留了<em>完整性</em>，但它们并不保留<em>可用性</em>。如果数据存储决定不允许访问，并且你也无法构建默克尔树来访问它们，那么知道没有其他人可以拿走你的资产也只是微小的安慰。因此，默克尔树最好与某种去中心化的存储（例如 IPFS）一起使用。
 
 [点击此处查看我的更多作品](https://cryptodocguy.pro/)。
