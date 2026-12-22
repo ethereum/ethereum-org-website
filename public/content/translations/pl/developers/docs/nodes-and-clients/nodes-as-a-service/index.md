@@ -290,25 +290,15 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum. Śmia
     - Osobisty opiekun konta
     - Węzły współdzielone, archiwalne, zapasowe i dedykowane
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Dokumentacja](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Dokumentacja](https://docs.pocket.network/)
   - Funkcje
-    - Zdecentralizowany protokół RPC i rynek
-    - Darmowy plan z 1 mln żądań dziennie (na punkt końcowy, maks. 2)
-    - Program Pre-Stake+ (jeśli potrzebujesz więcej niż 1 mln żądań dziennie)
-    - Obsługa ponad 15 blockchainów
-    - Ponad 6400 węzłów zarabiających POKT za obsługę aplikacji
-    - Obsługa węzłów archiwalnych, węzłów archiwalnych z tracingiem i węzłów sieci testowej
-    - Różnorodność klientów węzłów sieci głównej Ethereum
-    - Brak pojedynczego punktu awarii
-    - Zerowy czas przestoju
-    - Opłacalna tokenomika bliska zeru (zastakuj POKT raz, aby uzyskać przepustowość sieci)
-    - Brak miesięcznych kosztów utopionych, zamień swoją infrastrukturę w aktywo
-    - Równoważenie obciążenia wbudowane w protokół
-    - Nieskończone skalowanie liczby żądań dziennie i węzłów na godzinę w miarę potrzeb
-    - Najbardziej prywatna, odporna na cenzurę opcja
-    - Praktyczne wsparcie dla deweloperów
-    - Panel i analityka [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Zdecentralizowana sieć RPC obsługiwana przez niezależnych dostawców
+    - Darmowe, publiczne punkty końcowe bez kluczy z opublikowanymi limitami zapytań
+    - Sieć główna Ethereum, Sepolia i warstwy 2, w tym Arbitrum, Base, Optimism, Linea, Scroll i ZKsync Era
+    - Obsługa danych archiwalnych
+    - Automatyczne przekierowywanie żądań w przypadku problemów
+    - [Publiczny portal API](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentacja](https://www.quicknode.com/docs/)
