@@ -7,11 +7,12 @@ test.skip(
   "clipboard permissions are Chromium-only"
 )
 
-test.use({ permissions: ["clipboard-write"] })
+test.use({ permissions: ["clipboard-read", "clipboard-write"] })
 
 test("copied label lasts the full timeout after the latest copy", async ({
   page,
 }) => {
+  await page.clock.install()
   await page.goto(PAGE_URL)
 
   const copyButton = page
@@ -23,11 +24,17 @@ test("copied label lasts the full timeout after the latest copy", async ({
     await expect(copyButton).toHaveText("Copied", { timeout: 1000 })
   }).toPass({ timeout: 30000 })
 
-  await page.waitForTimeout(1000)
+  await page.clock.runFor(1000)
+  await page.evaluate(() => navigator.clipboard.writeText("sentinel"))
   await copyButton.click()
+  // the reset timer is scheduled only after the async clipboard write resolves
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .not.toBe("sentinel")
 
-  await page.waitForTimeout(1000)
-  expect((await copyButton.textContent())?.trim()).toBe("Copied")
+  await page.clock.runFor(1000)
+  await expect(copyButton).toHaveText("Copied")
 
-  await expect(copyButton).toHaveText("Copy", { timeout: 3000 })
+  await page.clock.runFor(600)
+  await expect(copyButton).toHaveText("Copy")
 })
