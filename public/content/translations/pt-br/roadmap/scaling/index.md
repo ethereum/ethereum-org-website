@@ -1,27 +1,13 @@
 ---
 title: Escalando o Ethereum
-description: "Os rollups agrupam transações fora da cadeia (offchain), reduzindo os custos para o usuário. No entanto, a forma como os rollups usam os dados atualmente é muito cara, limitando o quão baratas as transações podem ser. O Proto-Danksharding resolve isso."
+description: "Os rollups agrupam transações fora da cadeia, reduzindo os custos para o usuário. Os blobs, adicionados com o Proto-Danksharding e expandidos com o PeerDAS, tornam os dados que os rollups publicam no Ethereum muito mais baratos."
 lang: pt-br
 image: /images/roadmap/roadmap-transactions.png
 alt: "Roteiro do Ethereum"
 template: roadmap
 ---
 
-O Ethereum é escalado usando [camadas 2 (L2)](/layer-2/learn/#how-does-layer-2-work) (também conhecidas como rollups), que agrupam transações e enviam o resultado para o Ethereum. Embora os rollups sejam até oito vezes mais baratos que a Rede Principal do Ethereum, é possível otimizar ainda mais os rollups para reduzir os custos para os usuários finais. Os rollups também dependem de alguns componentes centralizados que os desenvolvedores podem remover à medida que os rollups amadurecem.
-
-<Alert variant="update">
-<AlertContent>
-<AlertTitle className="mb-4">
-  Custos de transação
-</AlertTitle>
-  <ul style={{ marginBottom: 0 }}>
-    <li>Os rollups de hoje são <strong>\~5-20x</strong> mais baratos que a camada 1 (L1) do Ethereum</li>
-    <li>Os ZK-rollups em breve reduzirão as taxas em <strong>\~40-100x</strong></li>
-    <li>As próximas mudanças no Ethereum fornecerão mais <strong>\~100-1000x</strong> de escalabilidade</li>
- <li style={{ marginBottom: 0 }}>Os usuários devem se beneficiar de transações <strong>custando menos de US$ 0,001</strong></li>
-  </ul>
-</AlertContent>
-</Alert>
+O Ethereum é escalado usando [camadas 2](/layer-2/learn/#how-does-layer-2-work) (também conhecidas como rollups), que agrupam transações e enviam o resultado para o Ethereum. Os rollups já tornam as transações mais baratas do que na Rede Principal do Ethereum, e é possível otimizá-los ainda mais para reduzir os custos para os usuários finais. Os rollups também dependem de alguns componentes centralizados que os desenvolvedores podem remover à medida que os rollups amadurecem.
 
 ## Tornando os dados mais baratos {#making-data-cheaper}
 
@@ -37,7 +23,7 @@ Com o Proto-Danksharding, é possível adicionar muitos blobs aos blocos do Ethe
 
 O segundo estágio da expansão de dados de blob é complicado porque requer novos métodos para verificar se os dados do rollup estão disponíveis na rede e depende de [validadores](/glossary/#validator) separando suas responsabilidades de construção de [bloco](/glossary/#block) e proposta de bloco. Também requer uma maneira de provar criptograficamente que os validadores verificaram pequenos subconjuntos dos dados do blob.
 
-Esta segunda etapa é conhecida como ["danksharding"](/roadmap/danksharding/). O trabalho de implementação continua, com progresso sendo feito em pré-requisitos como a [separação da construção de blocos e da proposta de blocos](/roadmap/pbs) e novos designs de rede que permitem à rede confirmar eficientemente que os dados estão disponíveis por meio da amostragem aleatória de alguns kilobytes por vez, conhecida como [amostragem de disponibilidade de dados (DAS)](/developers/docs/data-availability).
+Esta segunda etapa é conhecida como ["danksharding"](/roadmap/danksharding/). Uma primeira forma de [amostragem de disponibilidade de dados (DAS)](/developers/docs/data-availability), que permite que a rede confirme que os dados estão disponíveis amostrando aleatoriamente alguns kilobytes por vez, entrou no ar como [PeerDAS](/roadmap/fusaka/peerdas/) em dezembro de 2025. A [separação propositor-construtor consagrada](/roadmap/pbs/) está programada para a Glamsterdam. Ela traz para o protocolo uma separação que já existe fora dele por meio do MEV-Boost.
 
 <ButtonLink variant="outline-color" href="/roadmap/danksharding/">Mais sobre o danksharding</ButtonLink>
 
@@ -57,7 +43,7 @@ Os rollups não são o único caminho para escalar. Hoje, cada [validador](/glos
 
 O Proto-Danksharding foi implementado com sucesso como parte da atualização da rede Cancun-Deneb ("Dencun") em março de 2024. Desde a sua implementação, os rollups começaram a utilizar o armazenamento de blob, resultando em custos de transação reduzidos para os usuários e milhões de transações processadas em blobs.
 
-O trabalho no danksharding completo continua, com progresso sendo feito em seus pré-requisitos, como a separação propositor-construtor (PBS) e a amostragem de disponibilidade de dados (DAS). A descentralização da infraestrutura de rollup é um processo gradual - existem muitos rollups diferentes que estão construindo sistemas ligeiramente diferentes e se descentralizarão totalmente em ritmos diferentes.
+O PeerDAS, uma primeira forma de DAS (amostragem de disponibilidade de dados), entrou no ar com a atualização Fusaka em 3 de dezembro de 2025. Em seguida, duas bifurcações apenas de parâmetros de blob (BPO) aumentaram a capacidade de blobs: BPO1 em 9 de dezembro de 2025 (alvo 10, máx. 15) e BPO2 em 7 de janeiro de 2026 (alvo 14, máx. 21). O trabalho no danksharding completo continua, e a PBS (separação propositor-construtor) consagrada está programada para a [atualização Glamsterdam](/roadmap/glamsterdam/#epbs). A descentralização da infraestrutura de rollup é um processo gradual - existem muitos rollups diferentes que estão construindo sistemas ligeiramente diferentes e se descentralizarão totalmente em ritmos diferentes.
 
 [Mais sobre a atualização da rede Dencun e seu impacto](/roadmap/dencun/)
 

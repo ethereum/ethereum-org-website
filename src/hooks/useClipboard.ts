@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useCopyToClipboard } from "usehooks-ts"
 
 export type UseClipboardOptions = {
@@ -11,6 +11,11 @@ export type UseClipboardOptions = {
 export const useClipboard = ({ timeout = 1500 }: UseClipboardOptions = {}) => {
   const [hasCopied, setHasCopied] = useState(false)
   const [, copy] = useCopyToClipboard()
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
+
+  useEffect(() => () => clearTimeout(timeoutRef.current), [])
 
   const onCopy = async (value: string) => {
     try {
@@ -19,7 +24,8 @@ export const useClipboard = ({ timeout = 1500 }: UseClipboardOptions = {}) => {
       setHasCopied(copied)
       if (!copied) return
 
-      setTimeout(() => {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(() => {
         setHasCopied(false)
       }, timeout)
     } catch (error) {

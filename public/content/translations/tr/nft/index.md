@@ -1,42 +1,38 @@
 ---
 title: "Değiştirilemez token'lar (NFT)"
-metaTitle: "NFT'ler nedir? | Faydaları ve kullanımı"
-description: "NFT'ler nedir? Değiştirilemez token'ların Ethereum üzerinde dijital sanat eserlerinin, koleksiyon ürünlerinin, biletlerin ve daha fazlasının sahipliğini nasıl kanıtladığını ve bunları kullanırken nasıl güvende kalacağınızı öğrenin."
+metaTitle: "NFT nedir? Anlamı, örnekleri ve NFT'lerin nasıl çalıştığı"
+description: "Değiştirilemez token'ların Ethereum üzerinde nasıl çalıştığını, bir NFT'ye sahip olmanın ne anlama geldiğini ve token'ı, meta verilerini ve beraberinde gelen hakları nasıl kontrol edeceğinizi öğrenin."
 lang: tr
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: "Hologram aracılığıyla görüntülenen bir Eth logosu."
 summaryPoints:
-  - "Benzersiz herhangi bir şeyi Ethereum tabanlı bir varlık olarak temsil etmenin bir yolu."
-  - "NFT'ler içerik oluşturuculara her zamankinden daha fazla güç veriyor."
-  - "Ethereum blokzincirindeki akıllı sözleşmeler tarafından desteklenmektedir."
+  - "NFT, bilet veya koleksiyonluk bir ürün gibi bir öğeyi temsil edebilen farklı bir token'dır."
+  - "Ethereum üzerinde bir token'ı kimin elinde tuttuğunu kontrol edebilirsiniz."
+  - "Token ile birlikte gelen haklar projenin şartlarına bağlıdır."
 ---
 
-## NFT'ler nedir? {#what-are-nfts}
+## NFT nedir? {#what-are-nfts}
 
-NFT'ler **bireysel olarak benzersiz** olan token'lardır. Her NFT farklı özelliklere sahiptir (değiştirilemez) ve kanıtlanabilir şekilde nadirdir. Bu, her token'ın aynı olduğu ve aynı özelliklere sahip olduğu ('değiştirilebilir') [ETH](/glossary/#ether) veya USDC gibi diğer [Ethereum](/) tabanlı token'lardan farklıdır. Cüzdanınızda hangi belirli dolar banknotunun (veya ETH'nin) olduğu umurunuzda olmaz, çünkü hepsi aynıdır ve aynı değere sahiptir. Ancak, hangi belirli NFT'ye sahip olduğunuzu _önemsersiniz_, çünkü hepsinin onları diğerlerinden ayıran bireysel özellikleri vardır ('değiştirilemez').
+Bir NFT (değiştirilemez token), diğer token'lardan ayırt edebileceğiniz dijital bir token'dır. Aynı gösteri için iki konser bileti düşünün. Biri size A1 koltuğunu, diğeri ise B4 koltuğunu verir. Fiyatları aynı olsa bile, onları takas etmek oturduğunuz yeri değiştirir.
 
-Her NFT'nin benzersizliği, belirli bir benzersiz NFT'nin belirli bir benzersiz gerçek dünya veya dijital öğeyi temsil ettiği sanat, koleksiyon ürünleri veya hatta gayrimenkul gibi şeylerin tokenlaştırılmasına olanak tanır. Bir varlığın sahipliği, Ethereum [blokzinciri](/glossary/#blockchain) üzerinde herkese açık olarak doğrulanabilir.
+Karşılaştırmak gerekirse, bir [ETH](/glossary/#ether) başka bir ETH ile değiştirilebilir. Bu özelliğe **değiştirilebilirlik** denir.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## Varlıkların interneti {#internet-of-assets}
+## Bir NFT satın aldığınızda neye sahip olursunuz? {#internet-of-assets}
 
-NFT'ler ve Ethereum, günümüzde internette var olan bazı sorunları çözer. Her şey daha dijital hale geldikçe, kıtlık, benzersizlik ve sahiplik kanıtı gibi fiziksel öğelerin özelliklerini merkezi bir kuruluş tarafından kontrol edilmeyen bir şekilde kopyalamaya ihtiyaç vardır. Örneğin, NFT'ler ile tüm Ethereum tabanlı uygulamalarda bir müzik mp3 dosyasına sahip olabilir ve Spotify veya Apple Music gibi tek bir şirketin belirli müzik uygulamasına bağlı kalmazsınız. Satabileceğiniz veya takas edebileceğiniz, ancak bir platform sağlayıcısı tarafından **keyfi olarak elinizden alınamayacak** bir sosyal medya kullanıcı adına sahip olabilirsiniz.
+Ethereum üzerinde, bir token'ı hangi adresin elinde tuttuğunu kontrol edebilirsiniz. Bir bilet için, hangi token'ların giriş hakkı vereceğine organizatör karar verir. Sanat eserleri için, token'a sahip olmak size otomatik olarak telif hakkı veya baskı satma izni vermez. Eseri kullanmadan önce lisansını kontrol edin.
 
-İşte NFT'lerin internetinin çoğumuzun bugün kullandığı internetle karşılaştırması...
+### Neleri doğrulayabilirsiniz? {#nft-comparison}
 
-### Bir karşılaştırma {#nft-comparison}
-
-| Bir NFT interneti                                                                                                         | Günümüz interneti                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Varlıklarınızın sahibi sizsiniz!** Onları yalnızca siz satabilir veya takas edebilirsiniz.                                                                    | Bir kuruluştan **bir varlık kiralarsınız** ve bu varlık elinizden alınabilir.                                                                            |
-| NFT'ler **dijital olarak benzersizdir**, hiçbir iki NFT aynı değildir.                                                                    | **Bir kopya genellikle orijinalinden ayırt edilemez**.                                                                                   |
-| Bir NFT'nin sahipliği, herkesin **herkese açık olarak doğrulaması** için blokzincirinde saklanır.                                                   | Dijital öğelerin sahiplik kayıtlarına erişim **kurumlar tarafından kontrol edilir** – onların sözüne güvenmek zorundasınız.                                 |
-| NFT'ler Ethereum üzerindeki [akıllı sözleşmelerdir](/glossary/#smart-contract). Bu, Ethereum'daki **diğer akıllı sözleşmelerde ve uygulamalarda kolayca kullanılabilecekleri** anlamına gelir! | Dijital öğelere sahip şirketler genellikle **kendi "duvarlarla çevrili bahçe" altyapılarını gerektirir**.                                                                 |
-| İçerik **oluşturucular eserlerini her yerde satabilir** ve küresel bir pazara erişebilirler.                                           | Oluşturucular, kullandıkları platformların altyapısına ve dağıtımına güvenirler. Bunlar genellikle kullanım koşullarına ve **coğrafi kısıtlamalara** tabidir. |
-| NFT oluşturucuları kendi eserleri üzerindeki **sahiplik haklarını koruyabilir** ve telif haklarını doğrudan NFT sözleşmesine programlayabilirler.     | Müzik **yayın hizmetleri gibi platformlar, satışlardan elde edilen kârın çoğunu elinde tutar**.                                                                |
+| Soru | Nereden kontrol edilir |
+| --- | --- |
+| Bu hangi ERC-721 token'ı? | Ağı, sözleşme adresini ve token kimliğini kontrol edin. Farklı sözleşmeler aynı kimliği kullanabilir. |
+| Bunu kim ihraç etti? | Sözleşme adresini, oluşturucu veya organizatör tarafından yayınlanan adresle karşılaştırın. Herkes bir koleksiyon adını kopyalayabilir. |
+| Sanat eseri nerede? | Token meta verileri görseli içerebilir veya başka bir yerde saklanan bir dosyayı işaret edebilir. Token Ethereum üzerinde kalsa bile bir dosya kullanılamaz hale gelebilir. |
+| Bunu transfer edebilir miyim? | Sözleşme kurallarını ve ihraççının öğenin kullanımına getirdiği kısıtlamaları kontrol edin. |
 
 ## NFT'ler ne için kullanılır? {#nft-use-cases}
 
@@ -97,7 +93,7 @@ Ethereum'un güvenliği [Hisse Kanıtı'ndan (PoS)](/glossary/#pos) gelir. Siste
 
 NFT'lerle ilgili güvenlik sorunları çoğunlukla kimlik avı dolandırıcılıkları, akıllı sözleşme güvenlik açıkları veya kullanıcı hatalarıyla (özel anahtarları yanlışlıkla ifşa etmek gibi) ilgilidir ve bu da iyi bir cüzdan güvenliğini NFT sahipleri için kritik hale getirir.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Güvenlik hakkında daha fazlası
 </ButtonLink>
 

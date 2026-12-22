@@ -1,42 +1,38 @@
 ---
 title: Non-fungible tokens (NFT)
-metaTitle: What are NFTs? | Benefits and use
-description: "What are NFTs? Learn how non-fungible tokens prove ownership of digital art, collectibles, tickets and more on Ethereum, and how to stay safe using them."
+metaTitle: What is an NFT? Meaning, examples and how NFTs work
+description: "Learn how non-fungible tokens work on Ethereum, what owning an NFT means, and how to check the token, its metadata and the rights that come with it."
 lang: en
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: An Eth logo being displayed via hologram.
 summaryPoints:
-  - "A way to represent anything unique as an Ethereum-based asset."
-  - "NFTs are giving more power to content creators than ever before."
-  - "Powered by smart contracts on the Ethereum blockchain."
+  - "An NFT is a distinct token that can represent an item such as a ticket or a collectible."
+  - "You can check who holds a token on Ethereum."
+  - "The rights that come with the token depend on the terms of the project."
 ---
 
-## What are NFTs? {#what-are-nfts}
+## What is an NFT? {#what-are-nfts}
 
-NFTs are tokens that are **individually unique**. Each NFT has different properties (non-fungible) and is provably scarce. This is different from tokens such as [ETH](/glossary/#ether) or other [Ethereum](/) based tokens like USDC where every token is identical and has the same properties ('fungible'). You don't care which specific dollar bill (or ETH) you have in your wallet, because they are all identical and worth the same. However, you _do_ care which specific NFT you own, because they all have individual properties that distinguish them from others ('non-fungible').
+An NFT (non-fungible token) is a digital token you can distinguish from other tokens. Think of two concert tickets for the same show. One gives you seat A1 and the other gives you seat B4. Even if they cost the same, swapping them changes where you sit.
 
-The uniqueness of each NFT enables tokenization of things like art, collectibles, or even real estate, where one specific unique NFT represents some specific unique real world or digital item. Ownership of an asset is publicly verifiable on Ethereum [blockchain](/glossary/#blockchain).
+By comparison, one [ETH](/glossary/#ether) is interchangeable with another ETH. This property is called **fungibility**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## The internet of assets {#internet-of-assets}
+## What do you own when you buy an NFT? {#internet-of-assets}
 
-NFTs and Ethereum solve some of the problems that exist on the internet today. As everything becomes more digital, there's a need to replicate the properties of physical items like scarcity, uniqueness, and proof of ownership in a way that isn't controlled by a central organization. For example, with NFTs, you can own a music mp3 file across all Ethereum based apps and not be bound to one company's specific music app like Spotify or Apple Music. You can own a social media handle that you can sell or swap, but **can't be arbitrarily taken away from you** by a platform provider.
+On Ethereum, you can check which address holds a token. For a ticket, the organiser decides which tokens grant admission. For artwork, owning the token does not automatically give you copyright or permission to sell prints. Check the licence before using the work.
 
-Here's how an internet of NFTs compared to the internet most of us use today looks...
+### What can you verify? {#nft-comparison}
 
-### A comparison {#nft-comparison}
-
-| An NFT internet                                                                                                         | The internet today                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **You own your assets!** Only you can sell or swap them.                                                                    | **You rent an asset** from some organization and it can be taken away from you.                                                                            |
-| NFTs are **digitally unique**, no two NFTs are the same.                                                                    | **A copy often cannot be distinguished** from the original.                                                                                   |
-| Ownership of an NFT is stored on the blockchain for anyone to **verify publicly**.                                                   | The access to ownership records of digital items is **controlled by institutions** – you must take their word for it.                                 |
-| NFTs are [smart contracts](/glossary/#smart-contract) on Ethereum. This means they **can easily be used in other smart contracts** and apps on Ethereum! | Companies with digital items usually **require their own "walled garden" infrastructure**.                                                                 |
-| Content **creators can sell their work anywhere** and can access a global market.                                           | Creators rely on the infrastructure and distribution of the platforms they use. These are often subject to terms of use and **geographical restrictions**. |
-| NFT creators **can retain ownership rights** over their own work, and program royalties directly into the NFT contract.     | Platforms, such as music **streaming services, retain the majority of profits from sales**.                                                                |
+| Question | Where to check |
+| --- | --- |
+| Which ERC-721 token is this? | Check the network, contract address and token ID. Different contracts can use the same ID. |
+| Who issued it? | Compare the contract address with the one published by the creator or organiser. Anyone can copy a collection name. |
+| Where is the artwork? | The token metadata may include the image or point to a file stored elsewhere. A file can become unavailable even while the token remains on Ethereum. |
+| Can I transfer it? | Check the contract rules and any restrictions the issuer places on using the item. |
 
 ## What are NFTs used for? {#nft-use-cases}
 

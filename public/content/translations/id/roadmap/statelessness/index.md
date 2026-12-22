@@ -65,7 +65,7 @@ Ketiadaan state lemah memang melibatkan perubahan pada cara node Ethereum memver
 
 **Dalam ketiadaan state lemah, mengusulkan blok mewajibkan akses ke data state penuh tetapi memverifikasi blok tidak mewajibkan data state**
 
-Agar hal ini terjadi, klien Ethereum pertama-tama harus mengadopsi struktur data baru untuk menyimpan data state Ethereum yang memungkinkan "saksi" kecil untuk data tersebut diteruskan di antara rekan dan digunakan untuk memverifikasi blok alih-alih memverifikasi blok terhadap basis data lokal. Proposal saat ini adalah pohon biner terpadu ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), yang menggantikan desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya. [Pemisahan pengusul-pembangun (PBS)](/roadmap/pbs/) juga diwajibkan karena ini memungkinkan pembangun blok menjadi node khusus dengan perangkat keras yang lebih kuat, dan merekalah yang mewajibkan akses ke data state penuh.
+Agar hal ini terjadi, klien Ethereum pertama-tama harus mengadopsi struktur data baru untuk menyimpan data state Ethereum yang memungkinkan "saksi" kecil untuk data tersebut diteruskan di antara rekan dan digunakan untuk memverifikasi blok alih-alih memverifikasi blok terhadap basis data lokal. Proposal saat ini adalah pohon biner terpartisi ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), yang menggantikan desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya. [Pemisahan pengusul-pembangun (PBS)](/roadmap/pbs/) juga diwajibkan karena ini memungkinkan pembangun blok menjadi node khusus dengan perangkat keras yang lebih kuat, dan merekalah yang mewajibkan akses ke data state penuh.
 
 <ExpandableCard title="Mengapa tidak masalah untuk bergantung pada lebih sedikit pengusul blok?" eventCategory="/roadmap/statelessness" eventName="clicked why is it OK to rely on fewer block proposers?">
 
@@ -88,7 +88,7 @@ Ketiadaan state kuat telah diselidiki oleh para peneliti tetapi saat ini tidak d
 
 ## Kemajuan saat ini {#current-progress}
 
-Kedaluwarsa riwayat parsial diluncurkan pada Juli 2025, memungkinkan klien eksekusi membuang riwayat dari sebelum The Merge. Ketiadaan state lemah, kedaluwarsa riwayat bergulir, dan kedaluwarsa state masih dalam tahap penelitian dan diharapkan akan diluncurkan beberapa tahun dari sekarang. Tidak ada jaminan bahwa semua proposal ini akan diimplementasikan, misalnya, jika kedaluwarsa state diimplementasikan terlebih dahulu, mungkin tidak perlu juga mengimplementasikan kedaluwarsa riwayat. Ada juga item peta jalan lainnya, seperti pohon state baru (saat ini diusulkan sebagai pohon biner dalam [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) dan [Pemisahan pengusul-pembangun (PBS)](/roadmap/pbs) yang perlu diselesaikan terlebih dahulu.
+Kedaluwarsa riwayat parsial diluncurkan pada Juli 2025, memungkinkan klien eksekusi membuang riwayat dari sebelum The Merge. Ketiadaan state lemah, kedaluwarsa riwayat bergulir, dan kedaluwarsa state masih dalam tahap penelitian dan diharapkan akan diluncurkan beberapa tahun dari sekarang. Tidak ada jaminan bahwa semua proposal ini akan diimplementasikan, misalnya, jika kedaluwarsa state diimplementasikan terlebih dahulu, mungkin tidak perlu juga mengimplementasikan kedaluwarsa riwayat. Ada juga item peta jalan lainnya, seperti pohon state baru (saat ini diusulkan sebagai pohon biner terpartisi dalam [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) dan [Pemisahan pengusul-pembangun](/roadmap/pbs) yang perlu diselesaikan terlebih dahulu.
 
 ## Bacaan lebih lanjut {#further-reading}
 

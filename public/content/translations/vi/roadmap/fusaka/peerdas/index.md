@@ -69,11 +69,11 @@ Tác động trực tiếp đến người dùng (đặc biệt là người dù
 
 ## Chỉ tham số khối dữ liệu (BPO) {#bpo}
 
-Về mặt lý thuyết, mạng lưới sẽ có thể xử lý số lượng khối dữ liệu nhiều hơn gấp 8 lần, nhưng sự gia tăng khối dữ liệu là một thay đổi cần được kiểm tra kỹ lưỡng và thực thi an toàn theo từng bước. Các mạng thử nghiệm cung cấp đủ sự tự tin để triển khai các tính năng trên Mạng chính nhưng chúng ta cần đảm bảo tính ổn định của mạng lưới p2p trước khi kích hoạt số lượng khối dữ liệu cao hơn đáng kể. 
+Mạng lưới về mặt lý thuyết có thể xử lý số lượng khối dữ liệu nhiều hơn gấp 8 lần, nhưng việc tăng khối dữ liệu là một thay đổi cần được thử nghiệm đúng cách và thực hiện an toàn theo từng bước. Các mạng thử nghiệm cung cấp đủ sự tự tin để triển khai các tính năng trên Mạng chính nhưng chúng ta cần đảm bảo tính ổn định của mạng lưới p2p trước khi kích hoạt số lượng khối dữ liệu cao hơn đáng kể. 
 
 Để tăng dần số lượng khối dữ liệu mục tiêu trên mỗi khối mà không làm quá tải mạng lưới, Fusaka giới thiệu các phân nhánh **[Chỉ tham số khối dữ liệu (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Không giống như các phân nhánh thông thường cần sự phối hợp, thỏa thuận và cập nhật phần mềm trên toàn hệ sinh thái, [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) là các bản nâng cấp được lập trình sẵn giúp tăng số lượng khối dữ liệu tối đa theo thời gian mà không cần can thiệp.
 
-Điều này có nghĩa là ngay sau khi Fusaka kích hoạt và PeerDAS đi vào hoạt động, số lượng khối dữ liệu sẽ không thay đổi. Số lượng khối dữ liệu sẽ bắt đầu tăng gấp đôi sau mỗi vài tuần cho đến khi đạt tối đa 48, trong khi các nhà phát triển theo dõi để đảm bảo cơ chế hoạt động như mong đợi và không có tác động bất lợi đến các nút đang chạy mạng lưới.
+Khi Fusaka được kích hoạt vào ngày 3 tháng 12 năm 2025 và PeerDAS đi vào hoạt động, số lượng khối dữ liệu vẫn không thay đổi. Hai đợt phân nhánh BPO sau đó đã tăng con số này lên: BPO1 vào ngày 9 tháng 12 năm 2025 (mục tiêu 10, tối đa 15) và BPO2 vào ngày 7 tháng 1 năm 2026 (mục tiêu 14, tối đa 21). Các nhà phát triển theo dõi mạng lưới để đảm bảo mỗi lần tăng không gây ra tác động bất lợi cho các nút đang chạy nó. Không có đợt phân nhánh BPO nào trên Mạng chính được lên lịch thêm.
 
 ## Các hướng đi trong tương lai {#future-directions}
 

@@ -60,7 +60,7 @@ Vzhledem k tomu, že upgrade Fusaka zavedl PeerDAS, stakingový uzel potřebuje 
 <ExpandableCard title="Bezpečná správa klíčů" eventCategory="SoloStaking" eventName="clicked secure key management">
 Stejně jako soukromé klíče zabezpečují vaši adresu na Ethereu, budete muset vygenerovat klíče speciálně pro váš validátor. Musíte rozumět tomu, jak udržet jakékoli seed fráze nebo soukromé klíče v bezpečí.{' '}
 
-[Bezpečnost Etherea a prevence podvodů](/security/)
+[Bezpečnost Etherea a prevence podvodů](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Údržba" eventCategory="SoloStaking" eventName="clicked maintenance">

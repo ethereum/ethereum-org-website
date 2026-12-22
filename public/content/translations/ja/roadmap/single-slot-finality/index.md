@@ -57,7 +57,7 @@ template: roadmap
 
 ## 現在の進捗状況 {#current-progress}
 
-SSFは研究段階にあります。数年間は実装されないと予想されており、おそらく新しい状態ツリー（現在、[EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)でバイナリツリーとして提案されています）や[ダンクシャーディング](/roadmap/danksharding/)などの他の大規模なアップグレードの後に実装されるでしょう。
+SSFは研究段階にあります。数年間はリリースされないと予想されており、おそらく新しい状態ツリー（現在、[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)で分割バイナリツリーとして提案されています）や[ダンクシャーディング](/roadmap/danksharding/)などの他の大規模なアップグレードの後に実装される可能性が高いです。
 
 ## 参考文献 {#further-reading}
 

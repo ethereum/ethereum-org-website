@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/guides/how-to-use-a-wallet/index.md",
-  "generatedAt": "2026-12-01T05:01:06.743Z",
-  "rootHash": "1e983b43f192",
+  "generatedAt": "2026-12-22T15:06:23.959Z",
+  "rootHash": "f4de9c360412",
   "tree": {
-    "contentHash": "ac3d6c9aed77",
-    "anchorHash": "d3bc9e0f7a44",
+    "contentHash": "37c0a11d820e",
+    "anchorHash": "eb14139f7412",
     "children": {
       "frontmatter:title": {
         "contentHash": "2b58bdf9f156",
@@ -55,7 +55,7 @@
         ]
       },
       "receive-cryptocurrency": {
-        "contentHash": "9c70efb44f33",
+        "contentHash": "fe799607e365",
         "anchorHash": "4b9f7d802648",
         "labelHash": "2c293cd66b44",
         "children": {
@@ -64,7 +64,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:0": {
-            "contentHash": "631fce52c57e",
+            "contentHash": "70c0dfbcee8b",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -225,13 +225,71 @@
         ]
       },
       "frequently-asked-questions": {
-        "contentHash": "4e7f7f0decc7",
-        "anchorHash": "c40a8f19a11b",
+        "contentHash": "bc7b13f4422d",
+        "anchorHash": "8ca441709c7e",
         "labelHash": "e956a9404b46",
         "children": {
           "_label": {
             "contentHash": "e956a9404b46",
             "anchorHash": "e3b0c44298fc"
+          },
+          "what-is-a-seed-phrase": {
+            "contentHash": "94e808f566e2",
+            "anchorHash": "81dd626bf2a1",
+            "labelHash": "2be9792684f5",
+            "children": {
+              "_label": {
+                "contentHash": "2be9792684f5",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "ee88483ee551",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "82627d6b37f8",
+                "anchorHash": "5c55953aca03"
+              },
+              "prose:2": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0",
+              "prose:2"
+            ]
+          },
+          "lost-recovery-phrase": {
+            "contentHash": "41bd918846ad",
+            "anchorHash": "f3aa6612848e",
+            "labelHash": "81696755f202",
+            "children": {
+              "_label": {
+                "contentHash": "81696755f202",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "3942351c1c1e",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "c6f3ce62b973",
+                "anchorHash": "331f072be04a"
+              },
+              "prose:2": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0",
+              "prose:2"
+            ]
           },
           "if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains": {
             "contentHash": "691781051e61",
@@ -332,6 +390,8 @@
         },
         "childrenOrder": [
           "_label",
+          "what-is-a-seed-phrase",
+          "lost-recovery-phrase",
           "if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains",
           "can-i-use-the-same-address-on-multiple-devices",
           "i-have-not-received-the-crypto-where-can-i-check-the-status-of-a-transaction",
@@ -354,5 +414,5 @@
       "frequently-asked-questions"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

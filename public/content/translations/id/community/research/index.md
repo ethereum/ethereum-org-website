@@ -91,7 +91,7 @@ Sebagian besar blok Ethereum saat ini dirakit oleh sejumlah kecil pembangun khus
 
 ### Pertumbuhan state dan ketiadaan state {#state-growth-and-statelessness}
 
-Setiap full node menyimpan state Ethereum, sehingga tingkat pertumbuhan state tersebut menetapkan batas bawah biaya untuk menjalankannya. Dalam jangka pendek, penelitian berfokus pada penetapan ulang harga operasi yang menciptakan state dan pada kedaluwarsa riwayat yang tidak lagi perlu disimpan oleh node. Dalam jangka panjang, rencananya adalah mengganti trie Merkle-Patricia heksari Ethereum dengan pohon biner yang menghasilkan bukti yang jauh lebih kecil, dan bergerak menuju ketiadaan state, sehingga sebuah node dapat memverifikasi blok tanpa menyimpan seluruh state. Pekerjaan sebelumnya di area ini mengasumsikan Pohon Verkle; proposal saat ini adalah pohon biner terpadu, yang membawa jadwal gas Saksi yang ditentukan untuk lini pekerjaan sebelumnya tersebut.
+Setiap full node menyimpan state Ethereum, sehingga tingkat pertumbuhan state tersebut menetapkan batas bawah biaya untuk menjalankannya. Dalam jangka pendek, penelitian berfokus pada penetapan ulang harga operasi yang menciptakan state dan pada kedaluwarsa riwayat yang tidak lagi perlu disimpan oleh node. Dalam jangka panjang, rencananya adalah mengganti Trie Merkle Patricia heksari Ethereum dengan pohon biner yang menghasilkan bukti yang jauh lebih kecil, dan bergerak menuju ketiadaan state, sehingga sebuah node dapat memverifikasi blok tanpa menyimpan seluruh state. Pekerjaan sebelumnya di area ini mengasumsikan Pohon Verkle; proposal saat ini adalah pohon biner terpartisi ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), yang membiarkan jadwal gas tidak berubah.
 
 #### Bacaan latar belakang {#background-reading-22}
 
@@ -100,8 +100,8 @@ Setiap full node menyimpan state Ethereum, sehingga tingkat pertumbuhan state te
 
 #### Penelitian terbaru {#recent-research-22}
 
-- [EIP-7864: State Ethereum menggunakan pohon biner terpadu](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Perubahan biaya gas ketiadaan state](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Pohon Biner Terpartisi](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Migrasi State Offline ke PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Mengapa state terdesentralisasi penting bagi Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Kriptografi pasca-kuantum {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Dompet Ethereum dapat berupa ekstensi peramban, aplikasi desktop dan seluler, at
 #### Bacaan latar belakang {#background-reading-7}
 
 - [Pengantar dompet](/wallets/)
-- [Pengantar keamanan dompet](/security/)
+- [Pengantar keamanan dompet](/security/ethereum/)
 - [Abstraksi akun](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Keamanan Ethresear.ch](https://ethresear.ch/c/security/25)

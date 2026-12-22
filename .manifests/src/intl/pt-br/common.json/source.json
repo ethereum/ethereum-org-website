@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-14T23:05:54.053Z",
-  "rootHash": "95f1adaa3d0c",
+  "generatedAt": "2026-12-22T15:06:45.761Z",
+  "rootHash": "0c3e8721e488",
   "tree": {
-    "contentHash": "74ce527e9c38",
-    "anchorHash": "6c5f6e7c7e37",
+    "contentHash": "9dd2d78e2a01",
+    "anchorHash": "c982afe4a53f",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -430,7 +430,7 @@
         ]
       },
       "docsearch-ask-disclaimer": {
-        "contentHash": "a6efd545c6bb",
+        "contentHash": "b0de8e6e06f0",
         "anchorHash": "e3b0c44298fc"
       },
       "docsearch-ask-error": {
@@ -500,6 +500,29 @@
       "docsearch-ask-thinking": {
         "contentHash": "11810d7baccb",
         "anchorHash": "e3b0c44298fc"
+      },
+      "docsearch-ask-thinking-with": {
+        "contentHash": "20dfc6dd0491",
+        "anchorHash": "e06aa4e0db5e",
+        "children": {
+          "prose:1": {
+            "contentHash": "1ae097e8b1bd",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "e3f001b06f07"
+          },
+          "prose:2": {
+            "contentHash": "ab5df625bc76",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
       },
       "docsearch-error-help": {
         "contentHash": "a90ebaa3e738",
@@ -852,6 +875,10 @@
       },
       "esp": {
         "contentHash": "026022cfd560",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "eth-convert-to-usd": {
+        "contentHash": "22c5bd52c5d4",
         "anchorHash": "e3b0c44298fc"
       },
       "eth-current-price": {
@@ -2421,6 +2448,7 @@
       "docsearch-ask-placeholder",
       "docsearch-ask-sources",
       "docsearch-ask-thinking",
+      "docsearch-ask-thinking-with",
       "docsearch-error-help",
       "docsearch-error-title",
       "docsearch-explorer-address",
@@ -2494,6 +2522,7 @@
       "error-page-description",
       "error-page-home-link",
       "esp",
+      "eth-convert-to-usd",
       "eth-current-price",
       "ethereum",
       "ethereum-brand-assets",
@@ -2849,5 +2878,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "ea95fd290110617a8cd02b46f17e5775d60225eb"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

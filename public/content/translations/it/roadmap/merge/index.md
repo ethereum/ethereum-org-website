@@ -54,7 +54,7 @@ _Vale la pena ripeterlo_: come utente o detentore di ETH o di qualsiasi altro as
 
 Nonostante la sostituzione della Prova di lavoro (PoW), l'intera cronologia di Ethereum dalla genesi è rimasta intatta e inalterata dalla transizione alla Proof-of-Stake. Tutti i fondi detenuti nel tuo portafoglio prima di The Merge sono ancora accessibili dopo The Merge. **Non è richiesta alcuna azione di aggiornamento da parte tua.**
 
-[Maggiori informazioni sulla sicurezza di Ethereum](/security/#eth2-token-scam)
+[Maggiori informazioni sulla sicurezza di Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Operatori di nodi e sviluppatori di dapp {#node-operators-dapp-developers}
 
@@ -174,10 +174,10 @@ Dall'aggiornamento di rete Shanghai/Capella, gli staker possono ora designare un
 
 <ExpandableCard
 title="Falso mito: &quot;Ora che The Merge è completo e i prelievi sono abilitati, gli staker potrebbero uscire tutti in una volta.&quot;"
-contentPreview="Falso. Le uscite dei validatori sono limitate nella frequenza per motivi di sicurezza.">
-Poiché l'aggiornamento Shanghai/Capella ha abilitato i prelievi, i validatori sono incentivati a prelevare il loro saldo di staking superiore a 32 ETH, in quanto questi fondi non si aggiungono al rendimento e sarebbero altrimenti bloccati. A seconda dell'APR (determinato dagli ETH totali in staking), potrebbero essere incentivati a far uscire i propri validatori per reclamare il loro intero saldo o potenzialmente mettere in staking ancora di più utilizzando le loro ricompense per guadagnare un rendimento maggiore.
+contentPreview="Falso. Le uscite dei validatori sono limitate in frequenza per motivi di sicurezza.">
+Da quando l'aggiornamento Shanghai/Capella ha abilitato i prelievi, i validatori con credenziali di prelievo `0x01` sono incentivati a prelevare il loro saldo in staking superiore a 32 ETH, poiché questi fondi non aumentano il rendimento e sono altrimenti bloccati. A partire dall'aggiornamento [Pectra](/roadmap/pectra/maxeb/), i validatori con credenziali `0x02` possono invece lasciare che il loro saldo si accumuli fino a 2048 ETH. A seconda dell'APR (determinato dal totale di ETH in staking), potrebbero essere incentivati a uscire dal/i loro validatore/i per recuperare l'intero saldo o potenzialmente mettere in staking ancora di più utilizzando le loro ricompense per ottenere un rendimento maggiore.
 
-Un avvertimento importante in questo caso: le uscite complete dei validatori sono limitate nella frequenza dal protocollo e solo un certo numero di validatori può uscire per epoca (ogni 6,4 minuti). Questo limite fluttua a seconda del numero di validatori attivi, ma si traduce in circa lo 0,33% degli ETH totali in staking che può uscire dalla rete in un solo giorno.
+Un'avvertenza importante in questo caso: le uscite complete dei validatori sono limitate in frequenza dal protocollo. A partire dall'aggiornamento Pectra, il limite (il tasso di uscita o "exit churn") è impostato in ETH in staking per epoca (ogni 6,4 minuti) piuttosto che in numero di validatori, quindi solo una piccola frazione dello stake totale può uscire in qualsiasi epoca. [Maggiori informazioni su come funziona il tasso di uscita](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Questo previene un esodo di massa dei fondi in staking. Inoltre, impedisce a un potenziale attaccante con accesso a un'ampia porzione degli ETH totali in staking di commettere un'infrazione passibile di slashing e di uscire/prelevare tutti i saldi dei validatori colpevoli nella stessa epoca prima che il protocollo possa applicare la penalità di slashing.
 
@@ -221,7 +221,7 @@ Per i più curiosi, scoprite di più su [Cosa succede dopo The Merge](https://yo
 
 Inizialmente, il piano era di lavorare sullo sharding prima di The Merge per affrontare la scalabilità. Tuttavia, con il boom delle [soluzioni di scalabilità di layer 2 (L2)](/layer-2/), la priorità si è spostata prima sul passaggio dalla Prova di lavoro (PoW) alla Proof-of-Stake.
 
-I piani per lo sharding si stanno evolvendo rapidamente, ma dato l'aumento e il successo delle tecnologie di layer 2 (L2) per scalare l'esecuzione delle transazioni, i piani di sharding si sono spostati sulla ricerca del modo più ottimale per distribuire l'onere dell'archiviazione dei dati di chiamata compressi dai contratti di rollup, consentendo una crescita esponenziale della capacità della rete. Questo non sarebbe possibile senza prima passare alla Proof-of-Stake.
+Dato l'aumento e il successo delle tecnologie di layer 2 per scalare l'esecuzione delle transazioni, i piani per lo sharding si sono spostati verso la ricerca del modo più ottimale per distribuire il carico di archiviazione dei dati dei rollup, prima con i blob ([Proto-Danksharding](/roadmap/danksharding/)) e poi con il campionamento della disponibilità dei dati ([PeerDAS](/roadmap/fusaka/peerdas/)), consentendo una crescita esponenziale della capacità della rete. Questo non sarebbe possibile senza prima passare alla Proof-of-Stake.
 
 <ButtonLink href="/roadmap/danksharding/">
   Sharding

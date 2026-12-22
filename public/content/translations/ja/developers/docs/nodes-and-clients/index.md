@@ -270,7 +270,7 @@ Grandineは、GPL-3.0ライセンスの下でRustで記述されたコンセン�
 - 最速の同期ストラテジーであり、現在イーサリアム・メインネットのデフォルトです。
 - セキュリティを犠牲にすることなく、ディスク使用量とネットワーク帯域幅を大幅に節約します。
 
-[スナップ同期の詳細](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)。
+[スナップ同期の詳細](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)。
 
 #### ライト同期 {#light-sync}
 

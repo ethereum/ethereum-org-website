@@ -316,7 +316,7 @@
   "receipt-term": "收据",
   "receipt-definition": "以太坊客户端返回的数据，用于表示特定<a href=\"/glossary/#transaction\">交易</a>的结果，包括交易的<a href=\"/glossary/#hash\">哈希</a>、其<a href=\"/glossary/#block\">区块</a>号、使用的 <a href=\"/glossary/#gas\">Gas</a> 数量，以及在部署<a href=\"/glossary/#smart-contract\">智能合约</a>的情况下，合约的<a href=\"/glossary/#address\">地址</a>。",
   "recovery-phrase-term": "助记词/恢复短语",
-  "recovery-phrase-definition": "创建数字钱包时提供给您的一组单词。它的作用类似于密码，如果您失去访问权限，它可以帮助您重新进入钱包，确保您不会丢失数字货币或代币。",
+  "recovery-phrase-definition": "可以恢复钱包中账户访问权限的一组单词。任何人只要拥有该短语就可以使用它，因此请务必保密。<a href=\"/security/ethereum/#protect-your-recovery-phrase\">了解如何保护您的恢复短语</a>。",
   "re-entrancy-attack-term": "重入攻击",
   "re-entrancy-attack-definition": "一种攻击方式，攻击者合约以某种方式调用受害者合约函数，使得在执行过程中受害者再次递归调用攻击者合约。例如，这可能导致通过跳过受害者合约中更新余额或计算提款金额的部分来窃取资金。<a href=\"/developers/docs/smart-contracts/security/#reentrancy\">更多关于重入攻击的信息</a>。",
   "reward-term": "奖励",

@@ -11,7 +11,7 @@ Die Datenstruktur von Ethereum ist ein „modifizierter Merkle-Patricia-Trie“,
 
 Ein Merkle-Patricia-Trie ist deterministisch und kryptographisch verifizierbar: Der einzige Weg, eine Zustandswurzel zu generieren, besteht darin, sie aus jedem einzelnen Teil des Zustands zu berechnen, und zwei identische Zustände können leicht als solche bewiesen werden, indem man den Wurzel-Hash und die Hashes, die zu ihm geführt haben, vergleicht (_ein Merkle-Beweis_). Umgekehrt gibt es keine Möglichkeit, zwei verschiedene Zustände mit demselben Wurzel-Hash zu erstellen, und jeder Versuch, den Zustand mit anderen Werten zu ändern, führt zu einem anderen Wurzel-Hash des Zustands. Theoretisch bietet diese Struktur den „heiligen Gral“ der `O(log(n))`-Effizienz für Einfügungen, Suchvorgänge und Löschungen.
 
-Ethereum plant, diesen Trie durch einen neuen Zustandsbaum zu ersetzen, der derzeit als vereinheitlichter Binärbaum in [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) vorgeschlagen wird. Ein früherer Vorschlag, einen [Verkle-Baum](/roadmap/verkle-trees/) zu verwenden, wurde zurückgestellt.
+Ethereum plant, diesen Trie durch einen neuen Zustandsbaum zu ersetzen, der derzeit als partitionierter Binärbaum in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) vorgeschlagen wird. Ein früherer Vorschlag, einen [Verkle-Baum](/roadmap/verkle-trees/) zu verwenden, wurde zurückgestellt.
 
 ## Voraussetzungen {#prerequisites}
 
@@ -22,7 +22,7 @@ Um diese Seite besser zu verstehen, wäre es hilfreich, über Grundkenntnisse zu
 In einem grundlegenden Radix-Trie sieht jeder Knoten wie folgt aus:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Wobei `i_0 ... i_n` die Symbole des Alphabets (oft binär oder hexadezimal) darstellen, `value` der Endwert am Knoten ist und die Werte in den `i_0, i_1 ... i_n`-Slots entweder `NULL` oder Zeiger auf (in unserem Fall Hashes von) andere Knoten sind. Dies bildet einen grundlegenden `(key, value)`-Speicher.
@@ -170,7 +170,7 @@ Angenommen, wir möchten einen Trie, der vier Pfad/Wert-Paare enthält: `('do', 
 Zuerst konvertieren wir sowohl Pfade als auch Werte in `bytes`. Unten werden die tatsächlichen Byte-Darstellungen für _Pfade_ durch `<>` gekennzeichnet, obwohl _Werte_ zum leichteren Verständnis weiterhin als Zeichenfolgen angezeigt werden, gekennzeichnet durch `''` (auch sie wären eigentlich `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Zuerst konvertieren wir sowohl Pfade als auch Werte in `bytes`. Unten werden die
 Nun bauen wir einen solchen Trie mit den folgenden Schlüssel/Wert-Paaren in der zugrunde liegenden Datenbank auf:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

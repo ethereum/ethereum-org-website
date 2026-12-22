@@ -54,7 +54,7 @@ _Vale a pena repetir_: Como usuário ou detentor de ETH ou qualquer outro ativo 
 
 Apesar de substituir a Prova de Trabalho (PoW), todo o histórico do Ethereum desde a gênese permaneceu intacto e inalterado pela transição para a Prova de Participação (PoS). Quaisquer fundos mantidos em sua carteira antes do The Merge ainda estão acessíveis após The Merge. **Nenhuma ação é necessária da sua parte para a atualização.**
 
-[Mais sobre a segurança do Ethereum](/security/#eth2-token-scam)
+[Mais sobre a segurança do Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Operadores de nós e desenvolvedores de dapps {#node-operators-dapp-developers}
 
@@ -175,9 +175,9 @@ Desde a atualização da rede Shanghai/Capella, os stakers agora podem designar 
 <ExpandableCard
 title="Equívoco: &quot;Agora que The Merge está concluído e os saques estão habilitados, todos os stakers poderiam sair de uma vez.&quot;"
 contentPreview="Falso. As saídas de validadores têm limite de taxa por motivos de segurança.">
-Como a atualização Shanghai/Capella habilitou os saques, os validadores são incentivados a sacar seu saldo de staking acima de 32 ETH, pois esses fundos não aumentam o rendimento e, de outra forma, ficam bloqueados. Dependendo da APR (determinada pelo total de ETH em staking), eles podem ser incentivados a sair de seu(s) validador(es) para recuperar todo o seu saldo ou potencialmente fazer ainda mais staking usando suas recompensas para ganhar mais rendimento.
+Desde que a atualização Shanghai/Capella habilitou os saques, os validadores com credenciais de saque `0x01` são incentivados a sacar seu saldo de staking acima de 32 ETH, pois esses fundos não aumentam o rendimento e, de outra forma, ficam bloqueados. Desde a [atualização Pectra](/roadmap/pectra/maxeb/), os validadores com credenciais `0x02` podem, em vez disso, deixar seu saldo acumular até 2048 ETH. Dependendo da APR (determinada pelo total de ETH em staking), eles podem ser incentivados a sair de seu(s) validador(es) para recuperar todo o seu saldo ou potencialmente fazer ainda mais staking usando suas recompensas para obter mais rendimento.
 
-Uma ressalva importante aqui, as saídas completas de validadores têm limite de taxa pelo protocolo, e apenas um certo número de validadores pode sair por época (a cada 6,4 minutos). Esse limite flutua dependendo do número de validadores ativos, mas resulta em aproximadamente 0,33% do total de ETH em staking que pode sair da rede em um único dia.
+Uma ressalva importante aqui: as saídas completas de validadores são limitadas por taxa pelo protocolo. Desde a atualização Pectra, o limite (a "rotatividade de saída") é definido em ETH em staking por época (a cada 6,4 minutos) em vez de em número de validadores, de modo que apenas uma pequena fração do stake total pode sair em qualquer época. [Mais sobre como a rotatividade de saída funciona](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Isso evita um êxodo em massa de fundos em staking. Além disso, evita que um invasor em potencial com acesso a uma grande parte do total de ETH em staking cometa uma ofensa passível de penalização e saia/saque todos os saldos dos validadores infratores na mesma época antes que o protocolo possa aplicar a penalização.
 
@@ -221,7 +221,7 @@ Para os curiosos, saiba mais sobre [O que acontece após The Merge](https://yout
 
 Originalmente, o plano era trabalhar na cadeia de fragmentos antes do The Merge para lidar com a escalabilidade. No entanto, com o boom das [soluções de escalabilidade da camada 2 (L2)](/layer-2/), a prioridade mudou para trocar a Prova de Trabalho (PoW) pela Prova de Participação (PoS) primeiro.
 
-Os planos para a cadeia de fragmentos estão evoluindo rapidamente, mas dado o aumento e o sucesso das tecnologias da camada 2 (L2) para escalar a execução de transações, os planos da cadeia de fragmentos mudaram para encontrar a maneira mais ideal de distribuir o fardo de armazenar dados de chamada compactados de contratos de rollup, permitindo um crescimento exponencial na capacidade da rede. Isso não seria possível sem primeiro fazer a transição para a Prova de Participação (PoS).
+Dado o surgimento e o sucesso das tecnologias de camada 2 para escalar a execução de transações, os planos de fragmentação mudaram para encontrar a maneira mais ideal de distribuir o fardo de armazenar dados de rollup, primeiro com blobs ([Proto-Danksharding](/roadmap/danksharding/)) e depois com amostragem de disponibilidade de dados ([PeerDAS](/roadmap/fusaka/peerdas/)), permitindo um crescimento exponencial na capacidade da rede. Isso não seria possível sem primeiro fazer a transição para a Prova de Participação (PoS).
 
 <ButtonLink href="/roadmap/danksharding/">
   Cadeia de fragmentos

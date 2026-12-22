@@ -202,7 +202,9 @@ export interface FileBudget {
  * a 200KB file gets one chunk's budget rather than a proportional one.
  *
  * `translatableBytes` is wire bytes (content plus <SECTION> envelope) so the
- * budget and the batcher measure the same thing.
+ * budget and the batcher measure the same thing. `extraBytes` is added to the
+ * limit as is, not scaled into chunks: the projected bytes revise references
+ * add (see plan.ts).
  *
  * Only planned prompt bytes are charged here. Retries re-send the same prompt
  * and are already bounded per call; charging them would fail a legitimate file
@@ -210,10 +212,11 @@ export interface FileBudget {
  */
 export function createFileBudget(
   label: string,
-  translatableBytes: number
+  translatableBytes: number,
+  extraBytes = 0
 ): FileBudget {
   const chunks = Math.max(1, Math.ceil(translatableBytes / MAX_CHUNK_BYTES))
-  const limitBytes = chunks * MAX_PROMPT_BYTES
+  const limitBytes = chunks * MAX_PROMPT_BYTES + extraBytes
   let spentBytes = 0
 
   const fail = (attempted: number, detail: string) => {

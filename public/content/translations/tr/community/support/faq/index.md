@@ -63,7 +63,7 @@ Ethereum üzerindeki işlemler, belirlediğiniz gaz ücreti ağın o anda gerekt
 
 Ethereum çekilişleri, ETH'nizi çalmak için tasarlanmış dolandırıcılıklardır. Gerçek olamayacak kadar iyi görünen tekliflere aldanmayın. Bir çekiliş adresine ETH gönderirseniz, herhangi bir hediye alamazsınız ve fonlarınızı kurtaramazsınız.
 
-[Dolandırıcılığı önleme hakkında daha fazlası](/security/#common-scams)
+[Dolandırıcılığı önleme hakkında daha fazlası](/security/scams/)
 
 ## Nasıl ETH stake edebilirim? {#how-to-stake}
 

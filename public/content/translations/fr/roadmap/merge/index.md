@@ -54,7 +54,7 @@ _Il convient de le répéter_ : en tant qu'utilisateur ou détenteur d'ETH ou de
 
 Malgré l'abandon de la preuve de travail, l'intégralité de l'historique d'Ethereum depuis la genèse est restée intacte et inaltérée par la transition vers la preuve d'enjeu. Tous les fonds détenus dans votre portefeuille avant La Fusion sont toujours accessibles après La Fusion. **Aucune action n'est requise de votre part pour la mise à niveau.**
 
-[En savoir plus sur la sécurité d'Ethereum](/security/#eth2-token-scam)
+[En savoir plus sur la sécurité d'Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Opérateurs de nœuds et développeurs de dapps {#node-operators-dapp-developers}
 
@@ -175,9 +175,9 @@ Depuis la mise à niveau du réseau Shanghai/Capella, les stakers peuvent désor
 <ExpandableCard
 title="Idée reçue : &quot;Maintenant que La Fusion est terminée et que les retraits sont activés, les stakers pourraient tous sortir en même temps.&quot;"
 contentPreview="Faux. Les sorties de validateurs sont limitées en fréquence pour des raisons de sécurité.">
-Depuis que la mise à niveau Shanghai/Capella a activé les retraits, les validateurs sont incités à retirer leur solde de staking supérieur à 32 ETH, car ces fonds ne génèrent pas de rendement supplémentaire et sont autrement bloqués. Selon l'APR (déterminé par le total des ETH stakés), ils peuvent être incités à sortir leur(s) validateur(s) pour récupérer l'intégralité de leur solde ou potentiellement staker encore plus en utilisant leurs récompenses pour générer plus de rendement.
+Depuis que la mise à niveau Shanghai/Capella a activé les retraits, les validateurs avec des identifiants de retrait `0x01` sont incités à retirer leur solde de staking supérieur à 32 ETH, car ces fonds n'augmentent pas le rendement et sont autrement bloqués. Depuis la [mise à niveau Pectra](/roadmap/pectra/maxeb/), les validateurs avec des identifiants `0x02` peuvent plutôt laisser leur solde se composer jusqu'à 2048 ETH. En fonction de l'APR (déterminé par le total d'ETH stakés), ils peuvent être incités à sortir leur(s) validateur(s) pour récupérer l'intégralité de leur solde ou potentiellement staker encore plus en utilisant leurs récompenses pour obtenir plus de rendement.
 
-Une mise en garde importante ici : les sorties complètes de validateurs sont limitées en fréquence par le protocole, et seul un certain nombre de validateurs peuvent sortir par époque (toutes les 6,4 minutes). Cette limite fluctue en fonction du nombre de validateurs actifs, mais équivaut à environ 0,33 % du total des ETH stakés pouvant être retirés du réseau en une seule journée.
+Une mise en garde importante ici, les sorties complètes de validateurs sont limitées en fréquence par le protocole. Depuis la mise à niveau Pectra, la limite (la « rotation des sorties ») est définie en ETH stakés par époque (toutes les 6,4 minutes) plutôt qu'en nombre de validateurs, de sorte que seule une petite fraction de la mise totale peut sortir au cours d'une époque. [En savoir plus sur le fonctionnement de la rotation des sorties](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Cela empêche un exode massif des fonds stakés. De plus, cela empêche un attaquant potentiel ayant accès à une grande partie du total des ETH stakés de commettre une infraction passible de réduction et de sortir/retirer tous les soldes des validateurs fautifs dans la même époque avant que le protocole ne puisse appliquer la pénalité de réduction.
 
@@ -221,7 +221,7 @@ Pour les curieux, apprenez-en davantage sur [ce qui se passe après La Fusion](h
 
 À l'origine, le plan était de travailler sur les chaînes de fragments avant La Fusion pour aborder la scalabilité. Cependant, avec l'essor des [solutions de mise à l'échelle de couche 2 (L2)](/layer-2/), la priorité est passée au remplacement de la preuve de travail par la preuve d'enjeu en premier.
 
-Les plans pour les chaînes de fragments évoluent rapidement, mais compte tenu de l'essor et du succès des technologies de couche 2 (L2) pour mettre à l'échelle l'exécution des transactions, les plans de chaînes de fragments se sont orientés vers la recherche du moyen le plus optimal de répartir la charge de stockage des données d'appel compressées provenant des contrats de rollups, permettant une croissance exponentielle de la capacité du réseau. Cela ne serait pas possible sans une transition préalable vers la preuve d'enjeu.
+Compte tenu de l'essor et du succès des technologies de couche 2 pour mettre à l'échelle l'exécution des transactions, les plans de fragmentation se sont réorientés vers la recherche du moyen le plus optimal de répartir la charge de stockage des données de rollup, d'abord avec les blobs ([proto-danksharding](/roadmap/danksharding/)) puis avec l'échantillonnage de la disponibilité des données ([PeerDAS](/roadmap/fusaka/peerdas/)), permettant une croissance exponentielle de la capacité du réseau. Cela ne serait pas possible sans une transition préalable vers la preuve d'enjeu.
 
 <ButtonLink href="/roadmap/danksharding/">
   Chaînes de fragments

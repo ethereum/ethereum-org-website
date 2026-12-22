@@ -61,7 +61,7 @@ FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（計畫在格蘭斯特�
 
 [框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入 Hegotá 升級](https://eips.ethereum.org/EIPS/eip-8081)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
 
-截至 2026 年 12 月，[以太坊後量子路線圖的目標](https://pq.ethereum.org/plan/)是在 2027 年上半年於主網 (Mainnet) 實現抗量子交易，而驗證者端也準備好隨後跟進。這是一個目標，而非確認的升級日期。
+截至 2026 年 12 月，[以太坊後量子計畫的目標](https://pq.ethereum.org/plan/)是在 2027 年上半年實現後量子以太坊基礎層，並從 Hegotá 升級中可選擇加入的量子安全帳戶開始。驗證者將如何切換至量子安全簽章，以及將在哪次升級中進行，目前尚未決定。這些僅為目標，並非已確認的升級日期，也不是錢包使用者的最後期限。
 
 <ExpandableCard title="量子電腦今天能竊取我的 ETH 嗎？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

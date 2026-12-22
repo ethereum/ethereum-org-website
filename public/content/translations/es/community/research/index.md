@@ -91,7 +91,7 @@ La mayoría de los bloques de Ethereum son ensamblados actualmente por un peque�
 
 ### Crecimiento del estado y ausencia de estado {#state-growth-and-statelessness}
 
-Cada nodo completo almacena el estado de Ethereum, por lo que la velocidad a la que crece ese estado establece un piso en el costo de ejecutar uno. A corto plazo, la investigación se centra en revaluar las operaciones que crean estado y en la expiración del historial que los nodos ya no necesitan conservar. A más largo plazo, el plan es reemplazar el trie hexario de Merkle-Patricia de Ethereum con un árbol binario que produzca pruebas mucho más pequeñas, y avanzar hacia la ausencia de estado, para que un nodo pueda verificar bloques sin mantener todo el estado. El trabajo anterior en esta área asumía árboles Verkle; la propuesta actual es un árbol binario unificado, que traslada el programa de gas de testigo especificado para esa línea de trabajo anterior.
+Cada nodo completo almacena el estado de Ethereum, por lo que la velocidad a la que crece ese estado establece un piso en el costo de ejecutar uno. A corto plazo, la investigación se centra en revaluar las operaciones que crean estado y en la expiración del historial que los nodos ya no necesitan conservar. A largo plazo, el plan es reemplazar el trie de Merkle Patricia hexario de Ethereum con un árbol binario que produzca pruebas mucho más pequeñas, y avanzar hacia la ausencia de estado, de modo que un nodo pueda verificar bloques sin almacenar todo el estado. El trabajo anterior en esta área asumía árboles Verkle; la propuesta actual es un árbol binario particionado ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), que deja el esquema de gas sin cambios.
 
 #### Lecturas complementarias {#background-reading-22}
 
@@ -100,8 +100,8 @@ Cada nodo completo almacena el estado de Ethereum, por lo que la velocidad a la 
 
 #### Investigación reciente {#recent-research-22}
 
-- [EIP-7864: Estado de Ethereum utilizando un árbol binario unificado](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Cambios en el costo de gas por ausencia de estado](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Árbol binario particionado](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Migración de estado fuera de línea al PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Por qué el estado descentralizado es importante para Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Criptografía poscuántica {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Las billeteras de Ethereum pueden ser extensiones de navegador, aplicaciones de 
 #### Lecturas complementarias {#background-reading-7}
 
 - [Introducción a las billeteras](/wallets/)
-- [Introducción a la seguridad de la billetera](/security/)
+- [Introducción a la seguridad de la billetera](/security/ethereum/)
 - [Abstracción de cuentas](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Seguridad en Ethresear.ch](https://ethresear.ch/c/security/25)

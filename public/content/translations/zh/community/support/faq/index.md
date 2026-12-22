@@ -37,7 +37,7 @@ lang: zh
 <AlertContent>
 <AlertDescription>
 
-**切勿与任何**声称能帮你恢复钱包的人**分享你的助记词**。这是最常见的诈骗手段之一。任何合法的服务都不会要求你提供助记词。
+<strong>切勿与任何</strong>声称能帮你恢复钱包的人**分享你的助记词**。这是最常见的诈骗手段之一。任何合法的服务都不会要求你提供助记词。
 
 </AlertDescription>
 </AlertContent>
@@ -63,7 +63,7 @@ lang: zh
 
 以太坊赠品是旨在窃取你 ETH 的骗局。不要被那些好得令人难以置信的提议所诱惑。如果你将 ETH 发送到赠品地址，你将不会收到任何赠品，也无法找回你的资金。
 
-[了解更多关于防范诈骗的信息](/security/#common-scams)
+[了解更多关于防范诈骗的信息](/security/scams/)
 
 ## 我该如何质押 ETH？ {#how-to-stake}
 

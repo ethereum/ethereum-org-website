@@ -14,7 +14,7 @@ template: roadmap
 
 Aucun ordinateur quantique publiquement démontré ne peut casser la cryptographie d'Ethereum. Des machines plus puissantes pourraient un jour en casser une partie, c'est pourquoi Ethereum se prépare bien à l'avance.
 
-En date de décembre 2026, [l'objectif de la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) est le premier semestre 2027 pour des transactions résistantes aux ordinateurs quantiques sur le Réseau principal. Il s'agit d'un objectif, pas d'une date fixe. Les portefeuilles, les applications et les utilisateurs passeront aux nouvelles méthodes après cela.
+En décembre 2026, l'[objectif du plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/) est fixé au premier semestre 2027 pour une couche de base Ethereum post-quantique. Il s'agit d'un objectif pour le réseau, et non d'une date limite pour les utilisateurs de portefeuilles. Les portefeuilles, les applications et les utilisateurs feront la transition au fil du temps.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Mettre à niveau tôt, c'est comme changer les serrures avant que quelqu'un n'ai
 
 ## Comment Ethereum se prépare-t-il ? {#the-plan}
 
-Ethereum prévoit de remplacer les parties à risque par des méthodes basées sur des fonctions de hash. C'est un type de cryptographie qu'Ethereum utilise déjà, et que les ordinateurs quantiques ne sont pas connus pour casser. Le travail couvre trois domaines.
+Ethereum prévoit de remplacer les parties à risque par des méthodes basées sur des fonctions de hash. Il s'agit d'un type de cryptographie qu'Ethereum utilise déjà, et qui devrait rester sécurisé face aux ordinateurs quantiques lorsqu'il est utilisé avec des paramètres suffisamment grands. Le travail couvre trois domaines.
 
 ### Protéger les comptes {#protecting-accounts}
 
-Une mise à niveau prévue permettra aux portefeuilles d'ajouter de nouveaux types de signatures, y compris celles résistantes aux ordinateurs quantiques. L'objectif est que vous conserviez votre compte existant et que vous changiez la façon dont il est sécurisé, au lieu de déplacer chaque jeton vers une nouvelle adresse. Certaines applications, telles que les protocoles DeFi et les ponts, pourraient également avoir besoin de leurs propres mises à jour de sécurité.
+Une mise à niveau prévue permettra aux portefeuilles d'ajouter de nouveaux types de signatures, y compris celles résistantes aux ordinateurs quantiques. L'objectif est que vous conserviez votre compte existant et que vous changiez la façon dont il est sécurisé, au lieu de déplacer chaque jeton vers une nouvelle adresse. L'ajout d'un nouveau type de signature ne suffit pas à lui seul : la clé d'origine du compte doit également être retirée afin qu'elle ne puisse pas contourner la nouvelle. Les changements [prévus pour la mise à niveau Hegotá](/roadmap/hegota/#other-scheduled-changes) sont conçus pour rendre cela possible. Certaines applications, telles que les protocoles DeFi et les ponts, pourraient également avoir besoin de leurs propres mises à jour de sécurité.
 
 ### Protéger le réseau {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Les validateurs passeront à des signatures résistantes aux ordinateurs quantiq
 
 ### Protéger les réseaux de mise à l'échelle {#protecting-scaling-networks}
 
-Les réseaux de [couche 2](/layer-2/) publient des données sur Ethereum afin que n'importe qui puisse les vérifier. La méthode qu'Ethereum utilise pour vérifier ces données pourrait être cassée par un ordinateur quantique, elle sera donc remplacée. Chaque réseau de couche 2 devra également mettre à niveau ses propres systèmes, tels que les ponts et les clés d'administration.
+Les réseaux de [couche 2](/layer-2/) publient des données sur Ethereum afin que n'importe qui puisse les vérifier. La méthode qu'utilise Ethereum pour vérifier ces données, les [engagements KZG](/roadmap/danksharding/#what-is-kzg), pourrait être cassée par un ordinateur quantique, elle sera donc remplacée. Chaque réseau de couche 2 devra également mettre à niveau ses propres systèmes, tels que les ponts et les clés d'administration.
 
 ## Quand les changements auront-ils lieu ? {#timeline}
 
 Les changements arriveront étape par étape, à travers plusieurs mises à niveau du réseau. Les mises à niveau prévues peuvent encore changer avant leur mise en ligne.
 
-En date de décembre 2026, [la feuille de route post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit ces étapes :
+En date de décembre 2026, [le plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/) définit ces étapes :
 
-- **Maintenant** : Des chercheurs et plusieurs équipes indépendantes construisent et testent les nouvelles méthodes sur des réseaux de test.
-- **Premier trimestre 2027 (prévu)** : La première étape, permettant aux portefeuilles d'adopter de nouveaux types de signatures, est programmée pour la [mise à niveau du réseau Hegotá](/roadmap/hegota/).
-- **Premier semestre 2027 (objectif)** : Transactions résistantes aux ordinateurs quantiques sur le Réseau principal, avec la mise à niveau pour les validateurs prête à suivre.
+- **Maintenant** : Les équipes de recherche et de clients testent les nouvelles méthodes sur des réseaux de test.
+- **Premier trimestre 2027 (privilégié)** : La [mise à niveau du réseau Hegotá](/roadmap/hegota/) devrait permettre aux comptes d'opter pour des signatures résistantes aux ordinateurs quantiques. La Fondation Ethereum privilégie un déploiement au cours de ce trimestre, mais les développeurs principaux n'ont pas fixé de date. Les portefeuilles devront prendre en charge les nouvelles méthodes avant que les utilisateurs ne puissent s'en servir.
+- **Signatures des validateurs (non encore choisi)** : Hegotá devrait permettre aux validateurs d'enregistrer des clés résistantes aux ordinateurs quantiques en plus de leurs clés actuelles ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). L'enregistrement d'une clé ne change rien en soi, mais chaque validateur devra en enregistrer une avant la transition. La manière dont les validateurs effectueront ensuite la transition, et si cela se produira dans Izar ou lors d'une mise à niveau ultérieure, est toujours en cours de décision.
+- **Premier semestre 2027 (objectif)** : Une couche de base Ethereum post-quantique, l'objectif fixé par Ethlabs le 8 décembre 2026.
 - **Après cela** : Les portefeuilles, les applications et les utilisateurs passent aux nouvelles méthodes. Cela prendra du temps, et il n'y a pas de date fixe.
 
-Aucune de ces mises à niveau n'a encore de date confirmée. Consultez la feuille de route pour les dernières informations.
+Aucune de ces mises à niveau n'a encore de date confirmée, et aucune ne constitue une date limite pour les utilisateurs de portefeuilles.
 
 ## Que doivent faire les utilisateurs ? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Si vous détenez une quantité importante d'ETH, ou si vous détenez des clés p
 
 - **« Les ordinateurs quantiques peuvent déjà voler des cryptos. »** Aucun ordinateur quantique publiquement démontré ne peut casser les signatures qui protègent les comptes Ethereum.
 - **« Les ordinateurs quantiques vont casser tout Ethereum. »** Seule une partie de sa cryptographie est à risque. Les fonctions de hash que les nouvelles méthodes d'Ethereum utilisent ne sont pas connues pour être cassables par des ordinateurs quantiques.
-- **« Ethereum sera entièrement résistant aux ordinateurs quantiques au premier semestre 2027. »** C'est l'objectif actuel pour les mises à niveau du réseau, pas une date fixe. Les portefeuilles, les applications et les utilisateurs feront la transition après cela.
+- **« Tout le monde doit changer de portefeuille d'ici le premier semestre 2027. »** Non. Le [plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/) fixe un objectif pour la couche de base d'Ethereum, et non une date limite pour que tous les portefeuilles, applications ou utilisateurs fassent la transition. [La plupart des détenteurs n'ont pas besoin d'agir aujourd'hui](https://pq.ethereum.org/for-you/).
 - **« Je dois acheter un portefeuille ou un jeton résistant aux ordinateurs quantiques. »** Il n'y a rien que vous deviez acheter. Méfiez-vous de quiconque en vend un.
 - **« Je devrai déplacer tous mes jetons vers une nouvelle adresse. »** Le plan est de vous laisser conserver votre compte et de changer la façon dont il est sécurisé.
 

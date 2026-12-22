@@ -316,7 +316,7 @@
   "receipt-term": "Recibo",
   "receipt-definition": "Dados retornados por um cliente Ethereum para representar o resultado de uma <a href=\"/glossary/#transaction\">transação</a> específica, incluindo um <a href=\"/glossary/#hash\">hash</a> da transação, o número do seu <a href=\"/glossary/#block\">bloco</a>, a quantidade de <a href=\"/glossary/#gas\">gas</a> usada e, no caso de implantação de um <a href=\"/glossary/#smart-contract\">contrato inteligente</a>, o <a href=\"/glossary/#address\">endereço</a> do contrato.",
   "recovery-phrase-term": "Frase semente/frase de recuperação",
-  "recovery-phrase-definition": "Uma lista de palavras fornecida a você ao criar uma carteira digital. Ela atua como uma senha que pode ajudá-lo a recuperar o acesso à sua carteira caso o perca, garantindo que você não perca seu dinheiro digital ou tokens.",
+  "recovery-phrase-definition": "Uma lista de palavras que pode restaurar o acesso a contas em uma carteira. Qualquer pessoa com a frase pode usá-la, portanto, mantenha-a em sigilo. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Aprenda a proteger sua frase de recuperação</a>.",
   "re-entrancy-attack-term": "Ataque de reentrada",
   "re-entrancy-attack-definition": "Um ataque que consiste em um contrato invasor chamando uma função de um contrato vítima de tal forma que, durante a execução, a vítima chama o contrato invasor novamente, de forma recursiva. Isso pode resultar, por exemplo, no roubo de fundos ao pular partes do contrato vítima que atualizam saldos ou contam valores de saque. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Mais sobre reentrada</a>.",
   "reward-term": "Recompensa",

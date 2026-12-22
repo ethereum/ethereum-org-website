@@ -269,7 +269,7 @@ Grandine 是一個在 GPL-3.0 授權下用 Rust 編寫的共識客戶端實作�
 - 最快的同步策略，目前是以太坊主網的預設策略。
 - 節省大量磁碟使用量和網路頻寬，而不會犧牲安全性。
 
-[更多關於快照同步的資訊](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)。
+[更多關於快照同步的資訊](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)。
 
 #### 輕同步 (Light sync) {#light-sync}
 

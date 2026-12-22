@@ -57,7 +57,7 @@ Tatizo la kupanua ujumuishaji kwa kukuza idadi ya wathibitishaji kwa kila mtanda
 
 ## Maendeleo ya sasa {#current-progress}
 
-SSF iko katika awamu ya utafiti. Haitegemewi kutolewa kwa miaka kadhaa, huenda baada ya maboresho mengine makubwa kama vile mti mpya wa hali (kwa sasa unapendekezwa kama mti wa jozi katika [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) na [danksharding](/roadmap/danksharding/).
+SSF iko katika awamu ya utafiti. Haitegemewi kuzinduliwa kwa miaka kadhaa, huenda baada ya maboresho mengine makubwa kama vile mti mpya wa hali (unaopendekezwa kwa sasa kama mti wa jozi uliogawanywa katika [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) na [danksharding](/roadmap/danksharding/).
 
 ## Usomaji zaidi {#further-reading}
 

@@ -69,11 +69,11 @@ L'impact direct sur les utilisateurs (en particulier les utilisateurs de l2) est
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Le réseau sera théoriquement capable de traiter 8 fois plus de blobs, mais les augmentations de blobs sont un changement qui doit être correctement testé et exécuté en toute sécurité de manière progressive. Les réseaux de test fournissent suffisamment de confiance pour déployer les fonctionnalités sur le Réseau principal, mais nous devons assurer la stabilité du réseau p2p avant d'activer un nombre significativement plus élevé de blobs. 
+Le réseau peut théoriquement traiter 8 fois plus de blobs, mais les augmentations de blobs sont un changement qui doit être correctement testé et exécuté en toute sécurité de manière progressive. Les réseaux de test fournissent suffisamment de confiance pour déployer les fonctionnalités sur le Réseau principal, mais nous devons assurer la stabilité du réseau p2p avant d'activer un nombre significativement plus élevé de blobs. 
 
 Pour augmenter progressivement le nombre cible de blobs par bloc sans surcharger le réseau, Fusaka introduit les forks **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Contrairement aux forks réguliers qui nécessitent une large coordination de l'écosystème, un accord et des mises à jour logicielles, les [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) sont des mises à jour préprogrammées qui augmentent le nombre maximum de blobs au fil du temps sans intervention.
 
-Cela signifie qu'immédiatement après l'activation de Fusaka et le lancement de PeerDAS, le nombre de blobs restera inchangé. Le nombre de blobs commencera à doubler toutes les quelques semaines jusqu'à atteindre un maximum de 48, tandis que les développeurs surveilleront pour s'assurer que le mécanisme fonctionne comme prévu et n'a pas d'effets indésirables sur les nœuds exécutant le réseau.
+Lorsque Fusaka a été activée le 3 décembre 2025 et que PeerDAS a été mis en ligne, le nombre de blobs est resté inchangé. Deux forks BPO l'ont ensuite augmenté : BPO1 le 9 décembre 2025 (cible 10, max 15) et BPO2 le 7 janvier 2026 (cible 14, max 21). Les développeurs surveillent le réseau pour s'assurer que chaque augmentation n'a pas d'effets indésirables sur les nœuds qui l'exécutent. Aucun autre fork BPO sur le Réseau principal n'est prévu.
 
 ## Orientations futures {#future-directions}
 

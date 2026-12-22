@@ -91,7 +91,7 @@ lang: zh
 
 ### 状态增长与无状态 {#state-growth-and-statelessness}
 
-每个全节点都存储以太坊的状态，因此该状态增长的速度设定了运行全节点的成本底线。在短期内，研究重点是重新定价创建状态的操作，以及过期节点不再需要保留的历史数据。从长远来看，计划是用产生更小证明的二叉树替换以太坊的十六进制 Merkle-Patricia 树，并向无状态迈进，以便节点可以在不持有整个状态的情况下验证区块。该领域早期的工作假设使用沃克尔树 (Verkle trees)；目前的提案是统一的二叉树，它延续了为早期工作线指定的见证数据 Gas 计划。
+每个全节点都存储以太坊的状态，因此该状态增长的速度设定了运行全节点的成本下限。在短期内，研究的重点是对创建状态的操作重新定价，以及使节点不再需要保留的历史数据过期。从长远来看，计划是用一种能生成更小证明的二叉树来取代以太坊的十六叉默克尔帕特里夏树，并向无状态方向发展，以便节点可以在不保存整个状态的情况下验证区块。该领域早期的工作假设使用沃克尔树；目前的提案是分区二叉树（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)），它保持 Gas 机制不变。
 
 #### 背景阅读 {#background-reading-22}
 
@@ -100,8 +100,8 @@ lang: zh
 
 #### 近期研究 {#recent-research-22}
 
-- [EIP-7864：使用统一二叉树的以太坊状态](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762：无状态 Gas 成本变更](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297：分区二叉树](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347：向 PBT 的离线状态迁移](https://eips.ethereum.org/EIPS/eip-8347)
 - [为什么去中心化状态对以太坊很重要](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### 抗量子密码学 {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ lang: zh
 #### 背景阅读 {#background-reading-7}
 
 - [钱包简介](/wallets/)
-- [钱包安全简介](/security/)
+- [钱包安全简介](/security/ethereum/)
 - [账户抽象](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch 安全性](https://ethresear.ch/c/security/25)

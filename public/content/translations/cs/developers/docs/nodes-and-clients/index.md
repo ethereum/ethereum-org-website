@@ -269,7 +269,7 @@ Snap synchronizace také ověřují řetězec blok po bloku. Místo toho, aby za
 - Nejrychlejší strategie synchronizace, v současnosti výchozí v síti Ethereum Mainnet.
 - Šetří spoustu místa na disku a šířky pásma sítě bez obětování bezpečnosti.
 
-[Více o snap synchronizaci](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Více o snap synchronizaci](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Lehká synchronizace {#light-sync}
 

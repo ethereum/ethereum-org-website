@@ -99,7 +99,7 @@ Estas usam máquinas virtuais baseadas em RISC-V para executar o bytecode da EVM
 
 A verificação da L1 com zkEVM se conecta com vários outros itens do roteiro do Ethereum:
 
-- **Nova árvore de estado**: Uma árvore binária unificada ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), proposta no lugar do design anterior da [árvore Verkle](/roadmap/verkle-trees/), permitiria testemunhas menores para verificação sem estado e foi projetada para ser mais fácil de provar
+- **Nova árvore de estado**: Uma árvore binária particionada ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), proposta no lugar do design anterior da [árvore Verkle](/roadmap/verkle-trees/), permitiria testemunhas menores para verificação sem estado e foi projetada para ser mais fácil de provar
 - **[Ausência de estado](/roadmap/statelessness/)**: A zkEVM é um facilitador fundamental — com provas ZK de execução, os nós não precisam do estado completo para verificar blocos
 - **[PBS](/roadmap/pbs/)**: Os construtores de blocos poderiam potencialmente integrar a geração de provas, ou um mercado de provadores separado poderia surgir
 - **[Finalidade de slot único](/roadmap/single-slot-finality/)**: A geração mais rápida de provas poderia permitir a finalidade de slot único com garantias criptográficas

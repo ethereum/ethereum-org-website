@@ -61,7 +61,7 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 [Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány k zahrnutí do upgradu Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
 
-K prosinci 2026 je [cílem v postkvantovém plánu vývoje Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro kvantově odolné transakce na Mainnetu, přičemž strana validátorů by měla být připravena následovat. Jedná se o cíl, nikoli o potvrzené datum upgradu.
+K prosinci 2026 je [cílem v postkvantovém plánu Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro postkvantovou základní vrstvu Etherea, počínaje volitelnými kvantově bezpečnými účty v upgradu Hegotá. Jak validátory přejdou na kvantově bezpečné podpisy a ve kterém upgradu, zatím nebylo rozhodnuto. Jedná se o cíle, nikoli o potvrzená data upgradů nebo termíny pro uživatele peněženek.
 
 <ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

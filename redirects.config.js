@@ -14,6 +14,7 @@ module.exports = [
   ["/crowdsale", "/developers/"],
   ["/cli", "/developers/"],
   ["/greeter", "/developers/"],
+  ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
   ["/roadmap/vision", "/roadmap/"],
   ["/roadmap/future-proofing", "/roadmap/security/"],
   [

@@ -51,7 +51,7 @@ lang: zh
 
 此外，还有大量工作致力于改进轻客户端访问以太坊数据的方式。目前，轻客户端依赖于使用客户端/服务器模型向全节点发送 RPC 请求。[波特尔网络](/developers/docs/networking-layer/portal-network/)最初旨在通过点对点网络向轻客户端提供这些数据，但其目前的开发重点是提供过去区块的历史记录。
 
-其他[路线图](/roadmap/)项目，例如新的状态树（目前在 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) 中提议为二叉树）和[无状态](/roadmap/statelessness/)，最终将使轻客户端的安全保证与全客户端同等。
+其他[路线图](/roadmap/)项目，例如新的状态树（目前在 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) 中提议为分区二叉树）和[无状态](/roadmap/statelessness/)，最终将使轻客户端的安全保证与全客户端同等。
 
 ## 延伸阅读 {#further-reading}
 

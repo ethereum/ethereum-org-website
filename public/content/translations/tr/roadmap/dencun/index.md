@@ -23,7 +23,7 @@ Bu, toplamaların maliyetini önemli ölçüde azaltır, Zincir büyümesini sı
 - **ETH'niz İçin Hiçbir İşlem Gerekmiyor**: Ethereum Dencun güncellemesinin ardından ETH'nizi dönüştürmenize veya yükseltmenize gerek yoktur. Hesap bakiyeleriniz aynı kalacak ve şu anda elinizde bulunan ETH, sert çatallanma sonrasında mevcut haliyle erişilebilir olmaya devam edecektir.
 - **Dolandırıcılıklara Karşı Dikkatli Olun!** <Emoji text="⚠️" /> **Size ETH'nizi "yükseltmenizi" söyleyen herkes sizi dolandırmaya çalışıyordur.** Bu güncellemeyle ilgili yapmanız gereken hiçbir şey yoktur. Varlıklarınız tamamen etkilenmeden kalacaktır. Unutmayın, bilgili kalmak dolandırıcılıklara karşı en iyi savunmadır.
 
-[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazlası](/security/)
+[Dolandırıcılıkları tanıma ve bunlardan kaçınma hakkında daha fazlası](/security/scams/)
 
 ## Dencun ağ güncellemesi hangi sorunu çözüyor? {#network-impact}
 
@@ -69,8 +69,8 @@ Mutabakat istemcileri, tümü güncellemeyi barındıracak şekilde güncellenmi
 
 ## Kankun-Deneb (Dencun) Ethereum test ağlarını nasıl etkiler? {#testnet-impact}
 
-- Geliştirici ağları (Devnet'ler), Sepolia ve Holesky, Dencun güncellemesinden geçti ve Proto-Danksharding tam olarak çalışıyor
-- Rollup geliştiricileri bu ağları EIP-4844 testi için kullanabilir
+- Geliştirici ağları, Sepolia ve Holesky'nin tümü Dencun güncellemesinden geçti ve Proto-Danksharding'i çalıştırdı. Holesky o zamandan beri [kapatıldı](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia, EIP-4844 dahil olmak üzere uygulama ve araç testleri için önerilir. Hoodi de blob'ları destekler ve Protokol ile altyapı testleri için tasarlanmıştır.
 - Çoğu kullanıcı, her bir test ağındaki bu değişiklikten tamamen etkilenmeyecektir
 
 ## L2'lerdeki tüm işlemler artık geçici blob alanını mı kullanacak, yoksa seçim yapabilecek misiniz? {#calldata-vs-blobs}

@@ -23,7 +23,7 @@ template: upgrade
 - **您的 ETH 无需执行任何操作**：在以太坊 Dencun 升级之后，无需转换或升级您的 ETH。您的账户余额将保持不变，并且您目前持有的 ETH 在硬分叉后仍将以其现有形式可供访问。
 - **谨防诈骗！** <Emoji text="⚠️" /> **任何指示您“升级”您的 ETH 的人都是在试图诈骗您。** 关于此次升级，您无需执行任何操作。您的资产将完全不受影响。请记住，保持信息灵通是防范诈骗的最佳手段。
 
-[了解更多关于识别和避免诈骗的信息](/security/)
+[了解更多关于识别和避免诈骗的信息](/security/scams/)
 
 ## Dencun 网络升级解决了什么问题？ {#network-impact}
 
@@ -69,8 +69,8 @@ Proto-Danksharding 为全面实施 [丹克分片](/roadmap/danksharding/) 奠定
 
 ## 坎昆-Deneb (Dencun) 如何影响以太坊测试网？ {#testnet-impact}
 
-- 开发者网络 (Devnets)、Sepolia 和 Holesky 都经历了 Dencun 升级，并且 Proto-Danksharding 已全面运行
-- Rollup 开发人员可以使用这些网络进行 EIP-4844 测试
+- 开发网、Sepolia 和 Holesky 都经历了 Dencun 升级并运行了 Proto-Danksharding。Holesky 此后已被[关闭](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- 建议将 Sepolia 用于应用程序和工具测试，包括 EIP-4844。Hoodi 也支持斑点，旨在用于协议和基础设施测试。
 - 大多数用户将完全不受每个测试网的这一变化的影响
 
 ## 现在 二层网络 (L2) 上的所有交易都会使用临时斑点空间吗，还是您可以选择？ {#calldata-vs-blobs}

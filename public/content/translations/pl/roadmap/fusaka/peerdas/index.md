@@ -69,11 +69,11 @@ Bezpośrednim wpływem na użytkowników (szczególnie użytkowników warstwy 2 
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Sieć teoretycznie będzie w stanie przetwarzać 8 razy więcej blobów, ale wzrost liczby blobów to zmiana, która musi zostać odpowiednio przetestowana i bezpiecznie wdrożona w sposób krokowy. Sieci testowe dają wystarczającą pewność, aby wdrożyć te funkcje w Sieci głównej, ale musimy zapewnić stabilność sieci p2p przed włączeniem znacznie większej liczby blobów. 
+Sieć może teoretycznie przetwarzać 8 razy więcej blobów, ale wzrost liczby blobów to zmiana, która musi zostać odpowiednio przetestowana i bezpiecznie wdrożona w sposób krokowy. Sieci testowe dają wystarczającą pewność, aby wdrożyć te funkcje w Sieci głównej, ale musimy zapewnić stabilność sieci p2p przed włączeniem znacznie większej liczby blobów. 
 
 Aby stopniowo zwiększać docelową liczbę blobów na blok bez przeciążania sieci, Fusaka wprowadza rozwidlenia **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. W przeciwieństwie do zwykłych rozwidleń, które wymagają szerokiej koordynacji ekosystemu, porozumienia i aktualizacji oprogramowania, [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) to wstępnie zaprogramowane aktualizacje, które z czasem zwiększają maksymalną liczbę blobów bez interwencji.
 
-Oznacza to, że natychmiast po aktywacji Fusaka i uruchomieniu PeerDAS liczba blobów pozostanie niezmieniona. Liczba blobów zacznie się podwajać co kilka tygodni, aż osiągnie maksimum 48, podczas gdy programiści będą monitorować, aby upewnić się, że mechanizm działa zgodnie z oczekiwaniami i nie ma negatywnego wpływu na węzły obsługujące sieć.
+Kiedy Fusaka została aktywowana 3 grudnia 2025 r., a PeerDAS został uruchomiony, liczba blobów pozostała niezmieniona. Dwa rozwidlenia BPO następnie ją zwiększyły: BPO1 9 grudnia 2025 r. (cel 10, maks. 15) i BPO2 7 stycznia 2026 r. (cel 14, maks. 21). Programiści monitorują sieć, aby upewnić się, że każde zwiększenie nie powoduje niepożądanych skutków dla działających węzłów. Nie zaplanowano żadnych dalszych rozwidleń BPO w Sieci głównej.
 
 ## Przyszłe kierunki {#future-directions}
 

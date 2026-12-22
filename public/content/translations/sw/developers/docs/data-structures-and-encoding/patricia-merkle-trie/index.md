@@ -11,7 +11,7 @@ Muundo wa data wa Ethereum ni 'Trie ya Merkle Patricia iliyorekebishwa', iliyope
 
 Trie ya Merkle Patricia ni thabiti na inaweza kuthibitishwa kwa njia ya kriptografia: Njia pekee ya kuzalisha mzizi wa hali ni kwa kuukokotoa kutoka kwa kila kipande cha hali, na hali mbili zinazofanana zinaweza kuthibitishwa kwa urahisi kwa kulinganisha heshi ya mzizi na heshi zilizosababisha (_uthibitisho wa Merkle_). Kinyume chake, hakuna njia ya kuunda hali mbili tofauti zenye heshi ya mzizi sawa, na jaribio lolote la kurekebisha hali kwa thamani tofauti litasababisha heshi tofauti ya mzizi wa hali. Kinadharia, muundo huu unatoa 'suluhisho kamilifu' la ufanisi wa `O(log(n))` kwa uwekaji, utafutaji na ufutaji.
 
-Ethereum inapanga kubadilisha trie hii na mti mpya wa hali, ambao kwa sasa unapendekezwa kama mti wa jozi uliounganishwa katika [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864). Pendekezo la awali la kutumia [mti wa Verkle](/roadmap/verkle-trees/) limewekwa kando.
+Ethereum inapanga kubadilisha trie hii na mti mpya wa hali, ambao kwa sasa unapendekezwa kama mti wa jozi uliogawanywa katika [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297). Pendekezo la awali la kutumia [mti wa Verkle](/roadmap/verkle-trees/) limewekwa kando.
 
 ## Mahitaji ya Awali {#prerequisites}
 
@@ -22,7 +22,7 @@ Ili kuelewa vyema ukurasa huu, itakuwa na manufaa kuwa na ujuzi wa kimsingi wa [
 Katika trie ya kimsingi ya radix, kila nodi inaonekana kama ifuatavyo:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Ambapo `i_0 ... i_n` inawakilisha alama za alfabeti (mara nyingi mfumo wa jozi au heksadesimali), `value` ni thamani ya mwisho kwenye nodi, na thamani katika sloti za `i_0, i_1 ... i_n` ni ama `NULL` au vielekezi kwa (katika kesi yetu, heshi za) nodi zingine. Hii inaunda hifadhi ya kimsingi ya `(key, value)`.
@@ -170,7 +170,7 @@ Tuseme tunataka trie iliyo na jozi nne za njia/thamani `('do', 'verb')`, `('dog'
 Kwanza, tunabadilisha njia na thamani zote kuwa `bytes`. Hapa chini, uwakilishi halisi wa baiti kwa _njia_ unaonyeshwa na `<>`, ingawa _thamani_ bado zinaonyeshwa kama mifuatano, inayoonyeshwa na `''`, kwa ufahamu rahisi (hizo pia, kwa kweli zingekuwa `bytes`):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Kwanza, tunabadilisha njia na thamani zote kuwa `bytes`. Hapa chini, uwakilishi 
 Sasa, tunajenga trie kama hiyo na jozi zifuatazo za ufunguo/thamani katika DB ya msingi:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

@@ -41,6 +41,8 @@ Account abstraction solves this by using a smart contract to hold assets and aut
 
 For example, backup keys can be added to a wallet, enabling key replacement if the primary key is compromised. Each key can be secured differently or distributed among trusted individuals, significantly increasing security. Additional wallet rules can mitigate damage from key exposure, such as requiring multiple signatures for high-value transactions or restricting transactions to trusted addresses.
 
+One rule a smart account can change is how it checks a signature. For example, an account could accept a new signing method while keeping the same address. An older key that still has permission to move funds remains a way in. [How Ethereum is preparing accounts for quantum computers](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Better user experience {#better-user-experience}
 
 Account abstraction greatly enhances the user experience and security by supporting smart contract wallets at the protocol level. Developers can innovate freely, improving transaction bundling for speed and efficiency. Simple swaps can become one-click operations, significantly improving ease of use.
@@ -53,17 +55,20 @@ Currently, smart contract wallets are challenging to implement as they rely on c
 
 ### EIP-4337: Account abstraction without protocol changes {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 enables native smart contract wallet support without modifying Ethereum's core protocol. It introduces `UserOperation` objects collected into transaction bundles by validators, simplifying wallet development. The EIP-4337 EntryPoint contract was deployed to Ethereum Mainnet on 1st March 2023 and has facilitated the creation of over 26 million smart wallets and 170 million UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) enables smart contract wallets without changing Ethereum's core protocol. Users submit `UserOperation` objects, which bundlers package into transactions for inclusion in a block. The ERC-4337 EntryPoint contract was first deployed to Ethereum Mainnet in March 2023.
 
 ## Current progress {#current-progress}
 
-As part of Ethereum's Pectra upgrade, EIP-7702 is scheduled for May 7, 2025. EIP-4337 has been widely adopted, [with over 26 million smart accounts deployed and more than 170 million UserOperations processed](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) went live with the Pectra upgrade on May 7, 2025, letting existing EOAs use smart contract code. EIP-4337 has been widely adopted; the [ERC-4337 adoption dashboard](https://www.bundlebear.com/erc4337-overview/all) tracks current usage.
+
+The next step is [frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction and how its gas is paid. Frame transactions are currently scheduled for the Hegotá upgrade, which has no activation date yet.
 
 ## Further reading {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337 documentation](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702 documentation](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141 documentation](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337 adoption dashboard](https://www.bundlebear.com/erc4337-overview/all)
 - [Vitalik's "Road to Account Abstraction"](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Vitalik's blog on social recovery wallets](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

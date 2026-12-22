@@ -1,42 +1,38 @@
 ---
 title: Jetons non fongibles (NFT)
-metaTitle: Que sont les NFT ? | Avantages et utilisation
-description: "Que sont les NFT ? Découvrez comment les jetons non fongibles prouvent la propriété d'œuvres d'art numériques, d'objets de collection, de billets et bien plus sur Ethereum, et comment les utiliser en toute sécurité."
+metaTitle: Qu'est-ce qu'un NFT ? Signification, exemples et fonctionnement des NFT
+description: "Découvrez comment les jetons non fongibles fonctionnent sur Ethereum, ce que signifie posséder un NFT, et comment vérifier le jeton, ses métadonnées et les droits qui l'accompagnent."
 lang: fr
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: "Un logo Eth affiché via un hologramme."
 summaryPoints:
-  - "Un moyen de représenter tout élément unique sous forme d'actif basé sur Ethereum."
-  - "Les NFT donnent plus de pouvoir que jamais aux créateurs de contenu."
-  - "Propulsés par des contrats intelligents sur la chaîne de blocs Ethereum."
+  - "Un NFT est un jeton distinct qui peut représenter un élément tel qu'un billet ou un objet de collection."
+  - "Vous pouvez vérifier qui détient un jeton sur Ethereum."
+  - "Les droits qui accompagnent le jeton dépendent des conditions du projet."
 ---
 
-## Que sont les NFT ? {#what-are-nfts}
+## Qu'est-ce qu'un NFT ? {#what-are-nfts}
 
-Les NFT sont des jetons qui sont **individuellement uniques**. Chaque NFT possède des propriétés différentes (non fongible) et sa rareté est prouvable. C'est différent des jetons tels que l'[ETH](/glossary/#ether) ou d'autres jetons basés sur [Ethereum](/) comme l'USDC, où chaque jeton est identique et possède les mêmes propriétés (« fongible »). Vous ne vous souciez pas de savoir quel billet de un dollar (ou quel ETH) spécifique vous avez dans votre portefeuille, car ils sont tous identiques et ont la même valeur. Cependant, vous vous souciez _vraiment_ de savoir quel NFT spécifique vous possédez, car ils ont tous des propriétés individuelles qui les distinguent des autres (« non fongibles »).
+Un NFT (jeton non fongible) est un jeton numérique que vous pouvez distinguer des autres jetons. Pensez à deux billets de concert pour le même spectacle. L'un vous donne la place A1 et l'autre la place B4. Même s'ils coûtent le même prix, les échanger change l'endroit où vous êtes assis.
 
-Le caractère unique de chaque NFT permet la tokenisation de choses comme l'art, les objets de collection ou même l'immobilier, où un NFT unique spécifique représente un élément numérique ou du monde réel unique et spécifique. La propriété d'un actif est publiquement vérifiable sur la [chaîne de blocs](/glossary/#blockchain) Ethereum.
+En comparaison, un [ETH](/glossary/#ether) est interchangeable avec un autre ETH. Cette propriété est appelée **fongibilité**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## L'internet des actifs {#internet-of-assets}
+## Que possédez-vous lorsque vous achetez un NFT ? {#internet-of-assets}
 
-Les NFT et Ethereum résolvent certains des problèmes qui existent sur Internet aujourd'hui. À mesure que tout devient plus numérique, il est nécessaire de reproduire les propriétés des objets physiques telles que la rareté, l'unicité et la preuve de propriété d'une manière qui ne soit pas contrôlée par une organisation centrale. Par exemple, avec les NFT, vous pouvez posséder un fichier musical mp3 sur toutes les applications basées sur Ethereum et ne pas être lié à l'application musicale spécifique d'une entreprise comme Spotify ou Apple Music. Vous pouvez posséder un identifiant de réseau social que vous pouvez vendre ou échanger, mais qui **ne peut pas vous être retiré arbitrairement** par un fournisseur de plateforme.
+Sur Ethereum, vous pouvez vérifier quelle adresse détient un jeton. Pour un billet, l'organisateur décide quels jetons donnent droit à l'entrée. Pour une œuvre d'art, posséder le jeton ne vous donne pas automatiquement les droits d'auteur ou l'autorisation de vendre des impressions. Vérifiez la licence avant d'utiliser l'œuvre.
 
-Voici à quoi ressemble un internet de NFT comparé à l'internet que la plupart d'entre nous utilisons aujourd'hui...
+### Que pouvez-vous vérifier ? {#nft-comparison}
 
-### Une comparaison {#nft-comparison}
-
-| Un internet NFT                                                                                                         | L'internet d'aujourd'hui                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Vous possédez vos actifs !** Vous seul pouvez les vendre ou les échanger.                                                                    | **Vous louez un actif** à une organisation et il peut vous être retiré.                                                                            |
-| Les NFT sont **numériquement uniques**, il n'y a pas deux NFT identiques.                                                                    | **Une copie ne peut souvent pas être distinguée** de l'original.                                                                                   |
-| La propriété d'un NFT est stockée sur la chaîne de blocs pour que quiconque puisse la **vérifier publiquement**.                                                   | L'accès aux registres de propriété des éléments numériques est **contrôlé par des institutions** – vous devez les croire sur parole.                                 |
-| Les NFT sont des [contrats intelligents](/glossary/#smart-contract) sur Ethereum. Cela signifie qu'ils **peuvent facilement être utilisés dans d'autres contrats intelligents** et applications sur Ethereum ! | Les entreprises proposant des éléments numériques **nécessitent généralement leur propre infrastructure en « écosystème fermé »**.                                                                 |
-| Les **créateurs de contenu peuvent vendre leur travail n'importe où** et accéder à un marché mondial.                                           | Les créateurs dépendent de l'infrastructure et de la distribution des plateformes qu'ils utilisent. Celles-ci sont souvent soumises à des conditions d'utilisation et à des **restrictions géographiques**. |
-| Les créateurs de NFT **peuvent conserver les droits de propriété** sur leur propre travail et programmer des redevances directement dans le contrat NFT.     | Les plateformes, telles que les **services de streaming musical, conservent la majorité des bénéfices des ventes**.                                                                |
+| Question | Où vérifier |
+| --- | --- |
+| Quel est ce jeton ERC-721 ? | Vérifiez le réseau, l'adresse du contrat et l'identifiant du jeton. Différents contrats peuvent utiliser le même identifiant. |
+| Qui l'a émis ? | Comparez l'adresse du contrat avec celle publiée par le créateur ou l'organisateur. N'importe qui peut copier le nom d'une collection. |
+| Où se trouve l'œuvre d'art ? | Les métadonnées du jeton peuvent inclure l'image ou pointer vers un fichier stocké ailleurs. Un fichier peut devenir indisponible même si le jeton reste sur Ethereum. |
+| Puis-je le transférer ? | Vérifiez les règles du contrat et toute restriction imposée par l'émetteur sur l'utilisation de l'élément. |
 
 ## À quoi servent les NFT ? {#nft-use-cases}
 
@@ -97,7 +93,7 @@ La sécurité d'Ethereum provient de la [preuve d'enjeu (PoS)](/glossary/#pos). 
 
 Les problèmes de sécurité liés aux NFT sont le plus souvent liés à des escroqueries par hameçonnage (phishing), à des vulnérabilités de contrats intelligents ou à des erreurs d'utilisateurs (comme l'exposition par inadvertance de clés privées), ce qui rend une bonne sécurité du portefeuille essentielle pour les propriétaires de NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   En savoir plus sur la sécurité
 </ButtonLink>
 

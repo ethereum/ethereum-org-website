@@ -27,9 +27,9 @@ Sasisho la Fusaka ni hatua moja tu katika malengo ya maendeleo ya muda mrefu ya 
 
 #### PeerDAS {#peerdas}
 
-Hiki ndicho _kivutio kikuu_ cha mchepuo wa Fusaka, kipengele kikuu kilichoongezwa katika sasisho hili. Matabaka ya 2 (L2) kwa sasa huchapisha data zao kwenye Ethereum katika mablobu, aina ya data ya muda mfupi iliyoundwa mahususi kwa ajili ya matabaka ya 2 (L2). Kabla ya Fusaka, kila nodi kamili inapaswa kuhifadhi kila blobu ili kuhakikisha kuwa data ipo. Kadiri uwezo wa upitishaji wa blobu unavyoongezeka, kulazimika kupakua data hii yote kunakuwa na matumizi makubwa ya rasilimali yasiyoweza kuvumilika.
+Hiki ndicho _kivutio kikuu_ cha mchepuo wa Fusaka, kipengele kikuu kilichoongezwa katika sasisho hili. Matabaka ya 2 (L2) kwa sasa huchapisha data zao kwenye Ethereum katika mablobu, aina ya data ya muda mfupi iliyoundwa mahususi kwa ajili ya matabaka ya 2 (L2). Kabla ya Fusaka, kila nodi kamili ililazimika kuhifadhi kila blobu ili kuhakikisha kuwa data ipo. Kadiri uwezo wa upitishaji wa blobu unavyoongezeka, kulazimika kupakua data hii yote kungekuwa na matumizi makubwa ya rasilimali yasiyoweza kudumishwa.
 
-Pamoja na [uchukuaji sampuli wa upatikanaji wa data](https://notes.ethereum.org/@fradamt/das-fork-choice) , badala ya kulazimika kuhifadhi data zote za blobu, kila nodi itawajibika kwa sehemu ndogo ya data ya blobu. Mablobu yanasambazwa kwa usawa na kwa nasibu kwenye nodi katika mtandao huku kila nodi kamili ikishikilia 1/8 tu ya data, hivyo kuwezesha uwezo wa kuongezeka kinadharia hadi mara 8. Ili kuhakikisha upatikanaji wa data, sehemu yoyote ya data inaweza kujengwa upya kutoka kwa 50% yoyote iliyopo ya jumla kwa mbinu zinazopunguza uwezekano wa data isiyo sahihi au inayokosekana hadi kiwango kidogo sana cha kifumbaji (\~moja katika 10<sup>20</sup> hadi moja katika 10<sup>24</sup>).
+Kwa kutumia [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), data iliyopanuliwa ya blobu inagawanywa katika safuwima. Nodi huhifadhi safuwima walizopangiwa na kuchukua sampuli za safuwima za ziada kutoka kwa wenza ili kuangalia upatikanaji. Mahitaji ya uhifadhi hutofautiana kulingana na nodi, na nusu yoyote ya safuwima inatosha kuunda upya data kamili.
 
 Hii huweka mahitaji ya maunzi na kipimo data kwa nodi kuwa yanayowezekana huku ikiwezesha kuongezeka kwa blobu na kusababisha uwezo zaidi wa kuongezeka kwa ada ndogo kwa matabaka ya 2 (L2).
 
@@ -51,7 +51,7 @@ Masasisho haya yaliyoratibiwa kwa ujumla yanajumuisha mabadiliko mengi, yanahita
 
 Michepuo ya kigezo cha blobu pekee inaweza kuwekwa na wateja, sawa na usanidi mwingine kama kikomo cha gesi. Kati ya masasisho makuu ya Ethereum, wateja wanaweza kukubaliana kuongeza mablobu ya `target` na `max` hadi k.m. 9 na 12 na kisha waendeshaji wa nodi watasasisha ili kushiriki katika mchepuo huo mdogo. Michepuo hii ya kigezo cha blobu pekee inaweza kusanidiwa wakati wowote.
 
-Wakati mablobu yalipoongezwa kwa mara ya kwanza kwenye mtandao katika sasisho la Dencun, lengo lilikuwa 3. Hiyo iliongezwa hadi 6 katika Pectra na, baada ya Fusaka, hiyo sasa inaweza kuongezwa kwa kiwango endelevu bila kutegemea masasisho haya makuu ya mtandao.
+Wakati mablobu yalipoongezwa kwa mara ya kwanza kwenye mtandao katika sasisho la Dencun, lengo lilikuwa 3. Hilo liliongezwa hadi 6 katika Pectra. Tangu Fusaka, inaweza kuongezwa kwa kiwango endelevu bila kutegemea masasisho haya makuu ya mtandao: BPO1 mnamo tarehe 9 Desemba 2025 (lengo 10, kiwango cha juu 15) na BPO2 mnamo tarehe 7 Januari 2026 (lengo 14, kiwango cha juu 21).
 
 ![Chati inayoonyesha idadi ya wastani ya blobu kwa kila kitalu na malengo yanayoongezeka pamoja na masasisho](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Ndiyo, sasisho la Fusaka linahitaji masasisho kwa [wateja wa utekelezaji na wate
 - **Hakuna Hatua Inayohitajika kwa ETH Yako**: Kufuatia sasisho la Fusaka la Ethereum, hakuna haja ya kubadilisha au kusasisha ETH yako. Salio la akaunti yako litabaki vile vile, na ETH unayoshikilia kwa sasa itaendelea kupatikana katika muundo wake uliopo baada ya mchepuo mgumu.
 - **Jihadhari na Utapeli!** <Emoji text="⚠️" /> **mtu yeyote anayekuelekeza "kusasisha" ETH yako anajaribu kukutapeli.** Hakuna unachohitaji kufanya kuhusiana na sasisho hili. Mali zako zitabaki bila kuathiriwa kabisa. Kumbuka, kukaa na taarifa ni ulinzi bora dhidi ya utapeli.
 
-[Zaidi kuhusu kutambua na kuepuka utapeli](/security/)
+[Zaidi kuhusu kutambua na kuepuka utapeli](/security/scams/)
 
 ### Kuna nini kuhusu punda milia? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Kama mtumiaji au mthibitishaji, huhitaji kusasisha wateja wako kwa kila BPO na h
 
 ### Ratiba ya BPO ni ipi? {#what-is-the-bpo-schedule}
 
-Ratiba kamili ya masasisho ya BPO itabainishwa na matoleo ya Fusaka. Fuata [Matangazo ya Itifaki](https://blog.ethereum.org/category/protocol) na maelezo ya toleo la wateja wako.
-
-Mfano wa jinsi inavyoweza kuonekana:
+Fusaka ilitolewa na michepuo miwili ya BPO iliyopangwa, yote sasa inatumika kwenye Mtandao Mkuu:
 
 - Kabla ya Fusaka: lengo 6, kiwango cha juu 9
-- Wakati wa uanzishaji wa Fusaka: lengo 6, kiwango cha juu 9
-- BPO1, wiki chache baada ya uanzishaji wa Fusaka: lengo 10, kiwango cha juu 15, ikiongezeka kwa theluthi mbili
-- BPO2, wiki chache baada ya BPO1: lengo 14, kiwango cha juu 21
+- Wakati wa uanzishaji wa Fusaka (3 Desemba 2025): lengo 6, kiwango cha juu 9
+- BPO1 (9 Desemba 2025): lengo 10, kiwango cha juu 15
+- BPO2 (7 Januari 2026): lengo 14, kiwango cha juu 21
+
+Hakuna michepuo zaidi ya BPO ya Mtandao Mkuu iliyoratibiwa. Ongezeko lolote la baadaye litatangazwa katika [Matangazo ya Itifaki](https://blog.ethereum.org/category/protocol) na maelezo ya toleo la wateja wako.
 
 ### Je, hii itapunguza ada kwenye Ethereum (tabaka la 1) {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Mabadiliko haya hayabadilishi jinsi mteja wako wa mthibitishaji anavyofanya kazi
 
 ### Je, Fusaka inaathiri vipi mahitaji ya kipimo data kwa nodi na wathibitishaji? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS inafanya mabadiliko makubwa katika jinsi nodi zinavyosambaza data ya blobu. Data yote imegawanywa katika vipande vinavyoitwa safu wima kwenye vijitandao 128 huku nodi zikijiandikisha kwa baadhi yao tu. Kiasi cha safu wima za kijitandao ambazo nodi zinapaswa kuhifadhi inategemea usanidi wao na idadi ya wathibitishaji waliounganishwa. Mahitaji halisi ya kipimo data yatategemea kiasi cha mablobu yanayoruhusiwa kwenye mtandao na aina ya nodi. Wakati wa uanzishaji wa Fusaka lengo la blobu linabaki sawa na hapo awali, lakini kwa PeerDAS, waendeshaji wa nodi wanaweza kuona kupungua kwa matumizi yao ya diski ya mablobu na trafiki ya mtandao. Kadiri BPO zinavyosanidi idadi kubwa ya mablobu kwenye mtandao, kipimo data kinachohitajika kitaongezeka kwa kila BPO.
+PeerDAS inabadilisha jinsi nodi zinavyopokea data ya blobu. Nodi hujiandikisha kwa kikundi kidogo cha mitandao midogo ya safuwima 128, kulingana na usanidi wao na wathibitishaji wanaowahudumia. Fusaka iliweka lengo la blobu kuwa 6 wakati PeerDAS ilipoanza kutumika. BPO1 na BPO2 baadaye ziliongeza lengo hadi 10 na 14 mtawalia, na kiwango cha juu cha mablobu 21 kwa kila kitalu baada ya BPO2. Kipimo data halisi kinategemea matumizi ya blobu, mahitaji ya uhifadhi, na ikiwa mwendeshaji anaunda vitalu kwa ndani.
 
-Mahitaji ya nodi bado yako ndani ya [ukingo uliopendekezwa](https://eips.ethereum.org/EIPS/eip-7870) hata baada ya BPO za Fusaka.
+Tazama [mapendekezo ya maunzi](https://eips.ethereum.org/EIPS/eip-7870) kwa mwongozo wa kuandaa nodi.
 
 #### Nodi kamili {#full-nodes}
 
-Nodi za kawaida zisizo na wathibitishaji wowote zitajiandikisha kwa vijitandao 4 tu, zikitoa hifadhi kwa 1/8 ya data asili. Hii inamaanisha kuwa kwa kiasi sawa cha data ya blobu, kipimo data cha nodi cha kuzipakua kitakuwa kidogo kwa sababu ya nane (8). Matumizi ya diski na kipimo data cha kupakua cha mablobu kwa nodi kamili ya kawaida kinaweza kupungua karibu 80%, hadi Mb chache tu.
+Nodi kamili isiyo na wathibitishaji huhifadhi safuwima 4 kati ya 128, na inaweza kuthibitisha upatikanaji wa blobu bila kupakua kila safuwima. Inaweza pia kuchagua kuhifadhi zaidi ya kiwango cha chini.
 
 #### Waweka dhamana binafsi {#solo-stakers}
 
-Ikiwa nodi inatumiwa kwa mteja wa mthibitishaji, inabidi ihifadhi safu wima zaidi na hivyo kuchakata data zaidi. Pamoja na mthibitishaji kuongezwa, nodi hujiandikisha kwa angalau vijitandao 8 vya safu wima na hivyo kuchakata data mara mbili zaidi ya nodi ya kawaida lakini bado ni chini ya kabla ya Fusaka. Ikiwa salio la mthibitishaji liko juu ya ETH 287, vijitandao zaidi na zaidi vitajiandikishwa.
+Nodi inayohudumia wathibitishaji huhifadhi angalau safuwima 8. Zaidi ya ETH 256 za salio tendaji la jumla, huhifadhi safuwima moja zaidi kwa kila ETH 32 za ziada.
 
-Kwa mweka dhamana binafsi, hii inamaanisha matumizi yao ya diski na kipimo data cha kupakua kitapungua kwa karibu 50%. Hata hivyo ili kuunda vitalu kwenye mashine ya ndani na kupakia mablobu yote kwenye mtandao, kipimo data zaidi cha kupakia kinahitajika. Wajenzi wa ndani watahitaji kipimo data cha kupakia cha juu mara 2-3 kuliko hapo awali wakati wa Fusaka na kwa lengo la BPO2 la mablobu 15/21, kipimo data cha mwisho cha kupakia kinachohitajika kitapaswa kuwa juu mara 5 zaidi, kwa 100Mbps.
+Waendeshaji wanaounda vitalu kwa ndani pia wanahitaji kipimo data cha kutosha cha kupakia ili kusambaza mablobu katika vitalu vyao.
 
 #### Wathibitishaji wakubwa {#large-validators}
 
-Idadi ya vijitandao vilivyojiandikishwa inakua na salio zaidi na wathibitishaji kuongezwa kwenye nodi. Kwa mfano, karibu salio la ETH 800, nodi huhifadhi safu wima 25 na itahitaji karibu 30% zaidi ya kipimo data cha kupakua kuliko hapo awali. Upakiaji unaohitajika hupanda sawa na nodi za kawaida na angalau 100Mbps inahitajika.
+Kadiri salio tendaji la jumla linalohudumiwa na nodi linavyokua, lazima ihifadhi safuwima zaidi na inahitaji kipimo data na nafasi zaidi ya diski.
 
-Kwa ETH 4096, wathibitishaji 2 wa salio la juu, nodi inakuwa 'nodi kuu' ambayo huhifadhi safu wima zote, kwa hivyo hupakua na kuhifadhi kila kitu. Nodi hizi huponya mtandao kikamilifu kwa kuchangia data inayokosekana lakini pia inahitaji kipimo data na hifadhi zaidi. Huku lengo la mwisho la blobu likiwa mara 6 zaidi ya hapo awali, nodi kuu zitalazimika kuhifadhi karibu 600GB ya data ya ziada ya blobu na kuwa na kipimo data cha kupakua cha haraka zaidi kwa karibu 20Mbps.
+Katika ETH 4096 za salio tendaji la jumla, nodi inakuwa nodi kuu (supernode) inayohifadhi safuwima zote 128. Nodi kuu zinaweza kusaidia wenza kurejesha data inayokosekana, lakini zinahitaji kipimo data na hifadhi zaidi kuliko nodi zinazohifadhi kikundi kidogo.
 
-[Soma maelezo zaidi kuhusu mahitaji yanayotarajiwa.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Soma makadirio ya kipimo data kabla ya uzinduzi.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Ni mabadiliko gani ya EVM yanatekelezwa? {#what-evm-changes-are-implemented}
 

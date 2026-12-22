@@ -91,7 +91,7 @@ Vitalu vingi vya Ethereum kwa sasa vinakusanywa na idadi ndogo ya wajenzi maalum
 
 ### Ukuaji wa hali na ubilahali {#state-growth-and-statelessness}
 
-Kila nodi kamili huhifadhi hali ya Ethereum, kwa hivyo kiwango ambacho hali hiyo inakua huweka msingi wa gharama ya kuiendesha. Kwa muda mfupi, utafiti unalenga katika kupanga upya bei ya shughuli zinazounda hali na ukomo wa historia ambayo nodi hazihitaji tena kuhifadhi. Kwa muda mrefu, mpango ni kubadilisha mti wa hexary Merkle-Patricia wa Ethereum na mti wa jozi ambao hutoa uthibitisho mdogo zaidi, na kuelekea kwenye ubilahali, ili nodi iweze kuthibitisha vitalu bila kushikilia hali nzima. Kazi ya awali katika eneo hili ilichukulia Miti ya Verkle; pendekezo la sasa ni mti wa jozi uliounganishwa, ambao unabeba ratiba ya gesi ya Shahidi iliyobainishwa kwa njia hiyo ya awali ya kazi.
+Kila nodi kamili huhifadhi hali ya Ethereum, kwa hivyo kiwango ambacho hali hiyo inakua huweka msingi wa gharama ya kuiendesha. Kwa muda mfupi, utafiti unalenga katika kupanga upya bei ya shughuli zinazounda hali na ukomo wa historia ambayo nodi hazihitaji tena kuhifadhi. Kwa muda mrefu, mpango ni kubadilisha Trie ya Merkle Patricia ya heksari ya Ethereum na mti wa jozi unaozalisha uthibitisho mdogo zaidi, na kuelekea kwenye ubilahali, ili nodi iweze kuthibitisha vitalu bila kushikilia hali nzima. Kazi ya awali katika eneo hili ilichukulia Miti ya Verkle; pendekezo la sasa ni mti wa jozi uliogawanywa ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), ambao huacha ratiba ya gesi bila kubadilika.
 
 #### Usomaji wa usuli {#background-reading-22}
 
@@ -100,8 +100,8 @@ Kila nodi kamili huhifadhi hali ya Ethereum, kwa hivyo kiwango ambacho hali hiyo
 
 #### Utafiti wa hivi karibuni {#recent-research-22}
 
-- [EIP-7864: Hali ya Ethereum kwa kutumia mti wa jozi uliounganishwa](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Mabadiliko ya gharama ya gesi ya ubilahali](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Mti wa Jozi Uliogawanywa](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Uhamishaji wa Hali Nje ya Mtandao kwenda kwenye PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Kwa nini hali iliyogatuliwa ni muhimu kwa Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Kriptografia ya baada ya kwanta {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Mikoba ya Ethereum inaweza kuwa viendelezi vya kivinjari, programu za eneo-kazi 
 #### Usomaji wa usuli {#background-reading-7}
 
 - [Utangulizi wa mikoba](/wallets/)
-- [Utangulizi wa usalama wa mkoba](/security/)
+- [Utangulizi wa usalama wa mkoba](/security/ethereum/)
 - [Udhanifu wa akaunti](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Usalama wa Ethresear.ch](https://ethresear.ch/c/security/25)

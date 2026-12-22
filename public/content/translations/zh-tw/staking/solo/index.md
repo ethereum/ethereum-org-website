@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="安全的金鑰管理" eventCategory="SoloStaking" eventName="clicked secure key management">
 就像私鑰保護你的以太坊地址一樣，你需要專門為你的驗證者產生金鑰。你必須了解如何確保任何助記詞或私鑰的安全。{' '}
 
-[以太坊安全與防騙](/security/)
+[以太坊安全與防騙](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="維護" eventCategory="SoloStaking" eventName="clicked maintenance">

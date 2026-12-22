@@ -17,11 +17,13 @@ The solution to this is using [smart contract](/glossary/#smart-contract) wallet
 
 <ButtonLink variant="outline" href="/roadmap/account-abstraction/">More on account abstraction</ButtonLink>
 
+Changing the way a wallet signs transactions also raises a design question. How can someone check which keys still control their account after an upgrade? That matters when wallets add support for [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Nodes for everyone {#nodes-for-everyone}
 
 Users running [nodes](/glossary/#node) do not have to trust third parties to provide them with data, and they can interact quickly, privately, and permissionlessly with the Ethereum [blockchain](/glossary/#blockchain). However, running a node right now requires technical knowledge and substantial disk space, meaning many people must trust intermediaries instead.
 
-There are several upgrades that will make running nodes far easier and far less resource intensive. Ethereum's state is expected to move to a new tree structure, currently proposed as a binary tree in [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864), that produces much smaller proofs. Also, with [statelessness](/roadmap/statelessness) or [data expiry](/roadmap/statelessness/#data-expiry), Ethereum nodes will not need to store a copy of the entire Ethereum state data, drastically reducing hard disk space requirements. [Light nodes](/developers/docs/nodes-and-clients/light-clients/) will offer many benefits of running a full node but can run easily on mobile phones or inside simple browser apps.
+There are several upgrades that will make running nodes far easier and far less resource intensive. Ethereum's state is expected to move to a new tree structure, currently proposed as a partitioned binary tree in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297), that produces much smaller proofs. Also, with [statelessness](/roadmap/statelessness) or [data expiry](/roadmap/statelessness/#data-expiry), Ethereum nodes will not need to store a copy of the entire Ethereum state data, drastically reducing hard disk space requirements. [Light nodes](/developers/docs/nodes-and-clients/light-clients/) will offer many benefits of running a full node but can run easily on mobile phones or inside simple browser apps.
 
 <ButtonLink variant="outline" href="/roadmap/statelessness/">More on statelessness</ButtonLink>
 
@@ -29,8 +31,8 @@ With these upgrades, the barriers to running a node are reduced to effectively z
 
 ## Current progress {#current-progress}
 
-Smart contract wallets are already available, but more upgrades are required to make them as decentralized and permissionless as possible. EIP-4337 is a mature proposal that does not require any changes to Ethereum's protocol. The main smart contract required for EIP-4337 was **deployed in March 2023**.
+Smart contract wallets are already available, but more upgrades are required to make them as decentralized and permissionless as possible. EIP-4337 is a mature proposal that does not require any changes to Ethereum's protocol. The main smart contract required for EIP-4337 was **deployed in March 2023**. [EIP-7702](/roadmap/pectra/7702/), which lets existing EOAs use smart contract code, went live with the Pectra upgrade on May 7, 2025. [Frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction, are currently scheduled for the Hegotá upgrade.
 
-**Full statelessness is still in the research phase** and is likely several years away from being implemented. There are several milestones on the road to full statelessness, including data expiry, that may be implemented sooner. Other roadmap items, such as a new state tree (currently proposed as a binary tree in [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) and [Proposer-builder separation](/roadmap/pbs/) need to be completed first.
+**Full statelessness is still in the research phase** and is likely several years away from being implemented. There are several milestones on the road to full statelessness, including data expiry, that may be implemented sooner. Other roadmap items, such as a new state tree (currently proposed as a partitioned binary tree in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) and [Proposer-builder separation](/roadmap/pbs/) need to be completed first.
 
-[Verkle trees](/roadmap/verkle-trees/) were explored for this role, but the Verkle tree proposal ([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)) is now stagnant. EIP-7864 is still a draft and has not been scheduled for a network upgrade.
+[Verkle trees](/roadmap/verkle-trees/) were explored for this role, but the Verkle tree proposal ([EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)) is now stagnant. EIP-8297 is still a draft and has not been scheduled for a network upgrade.

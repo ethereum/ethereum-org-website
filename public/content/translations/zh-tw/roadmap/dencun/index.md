@@ -23,7 +23,7 @@ template: upgrade
 - **您的 ETH 無需採取任何行動**：在以太坊 Dencun 升級之後，您無需轉換或升級您的 ETH。您的帳戶餘額將保持不變，並且您目前持有的 ETH 在硬分叉後仍將以其現有形式可供存取。
 - **當心詐騙！** <Emoji text="⚠️" /> <strong>任何指示您「升級」ETH 的人都是企圖詐騙您。</strong>關於此次升級，您無需執行任何操作。您的資產將完全不受影響。請記住，隨時掌握資訊是防範詐騙的最佳方法。
 
-[更多關於識別和避免詐騙的資訊](/security/)
+[更多關於識別和避免詐騙的資訊](/security/scams/)
 
 ## Dencun 網路升級解決了什麼問題？ {#network-impact}
 
@@ -69,8 +69,8 @@ Dencun 升級中引入的原始 Danksharding 為這些證明增加了更便宜�
 
 ## 坎昆-Deneb (Dencun) 如何影響以太坊測試網？ {#testnet-impact}
 
-- 開發網 (Devnets)、Sepolia 和 Holesky 都已進行了 Dencun 升級，並且原始 Danksharding 已全面運作
-- 匯總開發者可以使用這些網路進行 EIP-4844 測試
+- 開發網、Sepolia 和 Holesky 都經歷了 Dencun 升級並執行了原始 Danksharding。Holesky 此後已被[關閉](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)。
+- 建議將 Sepolia 用於應用程式和工具測試，包括 EIP-4844。Hoodi 也支援資料塊，並旨在用於協定和基礎設施測試。
 - 大多數使用者將完全不受每個測試網此項變更的影響
 
 ## 現在 L2 上的所有交易都會使用臨時資料塊空間嗎？還是您可以選擇？ {#calldata-vs-blobs}

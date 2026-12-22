@@ -54,7 +54,7 @@ _Điều này cần được nhắc lại_: Là người dùng hoặc người n
 
 Mặc dù đã loại bỏ bằng chứng công việc (PoW), toàn bộ lịch sử của Ethereum kể từ khối nguyên thủy vẫn còn nguyên vẹn và không bị thay đổi bởi quá trình chuyển đổi sang bằng chứng cổ phần (PoS). Bất kỳ khoản tiền nào được giữ trong Ví của bạn trước The Merge vẫn có thể truy cập được sau The Merge. **Bạn không cần thực hiện bất kỳ hành động nào để nâng cấp.**
 
-[Tìm hiểu thêm về bảo mật Ethereum](/security/#eth2-token-scam)
+[Tìm hiểu thêm về bảo mật Ethereum](/security/scams/#fake-upgrades-and-migrations)
 
 ### Người vận hành nút và nhà phát triển dapp {#node-operators-dapp-developers}
 
@@ -175,9 +175,9 @@ Kể từ bản nâng cấp mạng lưới Thượng Hải/Capella, những ngư
 <ExpandableCard
 title="Quan niệm sai lầm: &quot;Bây giờ The Merge đã hoàn tất và việc rút tiền đã được kích hoạt, tất cả những người đặt cọc có thể thoát cùng một lúc.&quot;"
 contentPreview="Sai. Việc thoát của trình xác thực bị giới hạn tỷ lệ vì lý do bảo mật.">
-Kể từ khi bản nâng cấp Thượng Hải/Capella kích hoạt việc rút tiền, các trình xác thực được khuyến khích rút số dư đặt cọc của họ trên 32 ETH, vì những khoản tiền này không làm tăng thêm lợi suất và nếu không sẽ bị khóa. Tùy thuộc vào APR (được xác định bởi tổng số ETH đã đặt cọc), họ có thể được khuyến khích thoát (các) trình xác thực của mình để lấy lại toàn bộ số dư hoặc có khả năng đặt cọc nhiều hơn nữa bằng cách sử dụng phần thưởng của họ để kiếm thêm lợi suất.
+Kể từ khi bản nâng cấp Thượng Hải/Capella kích hoạt tính năng rút tiền, các trình xác thực có thông tin xác thực rút tiền `0x01` được khuyến khích rút số dư đặt cọc trên 32 ETH của họ, vì những khoản tiền này không làm tăng thêm lợi suất và nếu không thì sẽ bị khóa. Kể từ [bản nâng cấp Pectra](/roadmap/pectra/maxeb/), các trình xác thực có thông tin xác thực `0x02` thay vào đó có thể để số dư của họ cộng dồn lên đến 2048 ETH. Tùy thuộc vào APR (được xác định bởi tổng số ETH đã đặt cọc), họ có thể được khuyến khích thoát (các) trình xác thực của mình để lấy lại toàn bộ số dư hoặc có khả năng đặt cọc nhiều hơn nữa bằng cách sử dụng phần thưởng của họ để kiếm thêm lợi suất.
 
-Một lưu ý quan trọng ở đây, việc thoát hoàn toàn của trình xác thực bị giới hạn tỷ lệ bởi giao thức và chỉ có một số lượng trình xác thực nhất định có thể thoát mỗi kỷ nguyên (mỗi 6,4 phút). Giới hạn này dao động tùy thuộc vào số lượng trình xác thực đang hoạt động, nhưng tính ra khoảng 0,33% tổng số ETH đã đặt cọc có thể được thoát khỏi mạng lưới trong một ngày.
+Một lưu ý quan trọng ở đây, việc thoát hoàn toàn của trình xác thực bị giới hạn tỷ lệ bởi Giao thức. Kể từ bản nâng cấp Pectra, giới hạn ("tỷ lệ thoát") được đặt bằng số ETH đã đặt cọc trên mỗi Kỷ nguyên (mỗi 6,4 phút) thay vì số lượng trình xác thực, do đó chỉ một phần nhỏ trong tổng số tiền đặt cọc có thể rời đi trong bất kỳ Kỷ nguyên nào. [Tìm hiểu thêm về cách hoạt động của tỷ lệ thoát](/roadmap/merge/issuance/#cl-issuance-post-merge).
 
 Điều này ngăn chặn một cuộc di cư hàng loạt của các khoản tiền đã đặt cọc. Hơn nữa, nó ngăn chặn một kẻ tấn công tiềm năng có quyền truy cập vào một phần lớn tổng số ETH đã đặt cọc thực hiện một hành vi vi phạm có thể bị phạt cắt giảm và thoát/rút toàn bộ số dư của trình xác thực vi phạm trong cùng một kỷ nguyên trước khi giao thức có thể thực thi hình phạt cắt giảm.
 
@@ -221,7 +221,7 @@ Thay vào đó, các khối được đề xuất bởi các nút xác thực đ
 
 Ban đầu, kế hoạch là làm việc trên phân mảnh trước The Merge để giải quyết khả năng mở rộng. Tuy nhiên, với sự bùng nổ của [các giải pháp mở rộng quy mô lớp 2 (L2)](/layer-2/), ưu tiên đã chuyển sang việc hoán đổi bằng chứng công việc (PoW) sang bằng chứng cổ phần (PoS) trước.
 
-Các kế hoạch cho phân mảnh đang phát triển nhanh chóng, nhưng với sự gia tăng và thành công của các công nghệ lớp 2 (L2) để mở rộng quy mô thực thi giao dịch, các kế hoạch phân mảnh đã chuyển sang việc tìm ra cách tối ưu nhất để phân bổ gánh nặng lưu trữ dữ liệu lệnh gọi nén từ các hợp đồng Rollup, cho phép tăng trưởng theo cấp số nhân về công suất mạng lưới. Điều này sẽ không thể thực hiện được nếu không chuyển đổi sang bằng chứng cổ phần (PoS) trước.
+Với sự gia tăng và thành công của các công nghệ lớp 2 để mở rộng quy mô thực thi giao dịch, các kế hoạch phân mảnh đã chuyển sang tìm kiếm cách tối ưu nhất để phân bổ gánh nặng lưu trữ dữ liệu Rollup, đầu tiên là với các khối dữ liệu ([Proto-Danksharding](/roadmap/danksharding/)) và sau đó là với việc lấy mẫu tính khả dụng của dữ liệu ([PeerDAS](/roadmap/fusaka/peerdas/)), cho phép tăng trưởng theo cấp số nhân về dung lượng mạng lưới. Điều này sẽ không thể thực hiện được nếu không chuyển đổi sang bằng chứng cổ phần (PoS) trước.
 
 <ButtonLink href="/roadmap/danksharding/">
   Phân mảnh

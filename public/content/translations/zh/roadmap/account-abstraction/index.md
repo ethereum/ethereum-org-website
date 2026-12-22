@@ -41,6 +41,8 @@ summaryPoints:
 
 例如，可以向钱包添加备份密钥，以便在主密钥被泄露时进行密钥替换。每个密钥可以采用不同的安全保护方式，或分布在受信任的个人之间，从而显著提高安全性。额外的钱包规则可以减轻密钥泄露造成的损害，例如要求对高价值交易进行多重签名，或将交易限制在受信任的地址。
 
+智能账户可以更改的一项规则是它如何检查签名。例如，一个账户可以接受一种新的签名方法，同时保持相同的地址。仍然拥有转移资金权限的旧密钥仍然是一种访问方式。[以太坊如何为量子计算机准备账户](/roadmap/security/quantum-resistance/#protecting-accounts)。
+
 ## 更好的用户体验 {#better-user-experience}
 
 账户抽象通过在协议层面支持智能合约钱包，极大地提升了用户体验和安全性。开发者可以自由创新，改进交易捆绑以提高速度和效率。简单的兑换可以变成一键式操作，显著提高易用性。
@@ -53,17 +55,20 @@ Gas 管理得到了显著改善。应用程序可以为用户支付 Gas 费，�
 
 ### EIP-4337：无需更改协议的账户抽象 {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 在不修改以太坊核心协议的情况下实现了原生的智能合约钱包支持。它引入了由验证者收集到交易捆绑包中的 `UserOperation` 对象，简化了钱包开发。EIP-4337 EntryPoint 合约于 2023 年 3 月 1 日部署到以太坊主网，并已促成超过 2600 万个智能钱包的创建和 1.7 亿次 UserOperation 的处理。
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) 在不改变以太坊核心协议的情况下实现了智能合约钱包。用户提交 `UserOperation` 对象，捆绑器将其打包成交易以包含在区块中。ERC-4337 EntryPoint 合约于 2023 年 3 月首次部署到以太坊主网。
 
 ## 当前进展 {#current-progress}
 
-作为以太坊佩克特拉 (Pectra) 升级的一部分，EIP-7702 计划于 2025 年 5 月 7 日进行。EIP-4337 已被广泛采用，[部署了超过 2600 万个智能账户，处理了超过 1.7 亿次 UserOperation](https://www.bundlebear.com/erc4337-overview/all)。
+[EIP-7702](/roadmap/pectra/7702/) 随 2025 年 5 月 7 日的佩克特拉升级上线，允许现有的 EOA 使用智能合约代码。EIP-4337 已被广泛采用；[ERC-4337 采用仪表板](https://www.bundlebear.com/erc4337-overview/all)跟踪了当前的使用情况。
+
+下一步是[框架交易](/roadmap/hegota/#frame-transactions)（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)），它允许账户自行决定什么算作有效交易以及如何支付其 Gas 费。框架交易目前计划在 Hegotá 升级中进行，该升级尚未确定激活日期。
 
 ## 进一步阅读 {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337 文档](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702 文档](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141 文档](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337 采用情况仪表板](https://www.bundlebear.com/erc4337-overview/all)
 - [Vitalik 的“账户抽象之路”](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Vitalik 关于社交恢复钱包的博客](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

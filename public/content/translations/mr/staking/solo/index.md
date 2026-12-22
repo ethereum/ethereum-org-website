@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="सुरक्षित की व्यवस्थापन" eventCategory="SoloStaking" eventName="clicked secure key management">
 ज्याप्रमाणे खाजगी की तुमचा इथेरियम पत्ता सुरक्षित करतात, त्याचप्रमाणे तुम्हाला तुमच्या प्रमाणकासाठी विशेषतः कीज तयार कराव्या लागतील. कोणतीही बीज वाक्ये किंवा खाजगी की सुरक्षित आणि संरक्षित कसे ठेवायचे हे तुम्हाला समजले पाहिजे.{' '}
 
-[इथेरियम सुरक्षा आणि घोटाळा प्रतिबंध](/security/)
+[इथेरियम सुरक्षा आणि घोटाळा प्रतिबंध](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="देखभाल" eventCategory="SoloStaking" eventName="clicked maintenance">

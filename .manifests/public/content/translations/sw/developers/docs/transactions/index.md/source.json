@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/transactions/index.md",
-  "generatedAt": "2026-12-14T15:02:45.728Z",
-  "rootHash": "08d46bf95b63",
+  "generatedAt": "2026-12-17T23:04:10.902Z",
+  "rootHash": "c5ffa63a3656",
   "tree": {
-    "contentHash": "aa02d9ab5d65",
+    "contentHash": "29c0c142f664",
     "anchorHash": "be231d538f95",
     "children": {
       "frontmatter:title": {
@@ -71,7 +71,7 @@
         ]
       },
       "whats-a-transaction": {
-        "contentHash": "35b7cc3fe9d8",
+        "contentHash": "83a32f6ee561",
         "anchorHash": "32ee2949ae2d",
         "labelHash": "b33ece17c8cc",
         "children": {
@@ -391,7 +391,7 @@
             ]
           },
           "transaction-descriptors": {
-            "contentHash": "f298d43151ef",
+            "contentHash": "e77baf7f5968",
             "anchorHash": "0490a1b16291",
             "labelHash": "4cb934295b68",
             "children": {
@@ -416,7 +416,7 @@
                 "anchorHash": "d332fd34a564"
               },
               "prose:4": {
-                "contentHash": "6bc13795f5f6",
+                "contentHash": "24942d54aa17",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -1203,5 +1203,5 @@
       "related-topics"
     ]
   },
-  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
+  "sourceCommitSha": "b991fb4f2d3d030b1ff10d9f800bf75adc7c6177"
 }

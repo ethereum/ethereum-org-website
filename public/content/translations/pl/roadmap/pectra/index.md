@@ -33,9 +33,9 @@ Przeczytaj szczegółową analizę 7702 [tutaj](/roadmap/pectra/7702/)
 
 ### Zwiększenie maksymalnego salda efektywnego {#7251}
 
-Obecne saldo efektywne walidatora wynosi dokładnie 32 ETH. Jest to minimalna kwota niezbędna do uczestnictwa w konsensusie, ale jednocześnie maksymalna, jaką pojedynczy walidator może stakować.
+Przed aktualizacją Pectra maksymalne saldo efektywne walidatora wynosiło 32 ETH. Była to minimalna kwota niezbędna do uczestnictwa w konsensusie, ale jednocześnie maksymalna, która mogła wliczać się do stawki pojedynczego walidatora. Całkowite saldo walidatora mogło wzrosnąć powyżej 32 ETH dzięki nagrodom, ale wszystko powyżej 32 ETH nie wliczało się do jego salda efektywnego i nie przynosiło dodatkowych nagród.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) podnosi maksymalne możliwe saldo efektywne do 2048 ETH, co oznacza, że pojedynczy walidator może teraz stakować od 32 do 2048 ETH. Zamiast wielokrotności 32, stakujący mogą teraz wybrać dowolną kwotę ETH do stakowania i otrzymywać nagrody za każde 1 ETH powyżej minimum. Na przykład, jeśli saldo walidatora wzrośnie wraz z jego nagrodami do 33 ETH, dodatkowe 1 ETH jest również uważane za część salda efektywnego i otrzymuje nagrody.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) podnosi maksymalne możliwe saldo efektywne do 2048 ETH dla walidatorów z danymi uwierzytelniającymi wypłaty `0x02` (składanymi), co oznacza, że taki walidator może teraz stakować od 32 do 2048 ETH. Walidatorzy z danymi uwierzytelniającymi `0x01` zachowują maksimum 32 ETH. Zamiast wielokrotności 32, stakujący mogą teraz wybrać dowolną kwotę ETH do stakowania i otrzymywać nagrody za każdy 1 ETH powyżej minimum. Na przykład, jeśli saldo walidatora wzrośnie wraz z nagrodami do 33 ETH, dodatkowy 1 ETH jest również uważany za część salda efektywnego i otrzymuje nagrody.
 
 Jednak korzyść z lepszego systemu nagród dla walidatorów to tylko część tego ulepszenia. [Stakujący](/staking/) obsługujący wiele walidatorów mogą teraz połączyć je w jeden, co ułatwia obsługę i zmniejsza obciążenie sieci. Ponieważ każdy walidator w Beacon Chain przesyła podpis w każdej epoce, wymagania dotyczące przepustowości rosną wraz z większą liczbą walidatorów i dużą liczbą podpisów do propagacji. Agregacja walidatorów odciąży sieć i otworzy nowe opcje skalowania przy zachowaniu tego samego bezpieczeństwa ekonomicznego.
 
@@ -55,13 +55,13 @@ Aby rozwiązać ten problem, [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623)
 
 ### Wyjścia wyzwalane w warstwie wykonawczej {#7002}
 
-Obecnie wyjście walidatora i [wypłata stakowanego ETH](/staking/withdrawals/) to operacja w warstwie konsensusu, która wymaga aktywnego klucza walidatora, tego samego klucza BLS używanego przez walidatora do wykonywania aktywnych obowiązków, takich jak poświadczenia. Dane uwierzytelniające wypłaty to oddzielny zimny klucz, który otrzymuje wycofaną stawkę, ale nie może wyzwolić wyjścia. Jedynym sposobem na wyjście dla stakujących jest wysłanie specjalnej wiadomości do sieci Beacon Chain podpisanej przy użyciu aktywnego klucza walidatora. Jest to ograniczające w scenariuszach, w których dane uwierzytelniające wypłaty i klucz walidatora są w posiadaniu różnych podmiotów lub gdy klucz walidatora zostanie utracony.
+Przed aktualizacją Pectra wyjście walidatora i [wypłata stakowanych ETH](/staking/withdrawals/) było operacją w warstwie konsensusu, która wymagała aktywnego klucza walidatora, tego samego klucza BLS używanego przez walidatora do wykonywania aktywnych obowiązków, takich jak poświadczenia. Dane uwierzytelniające wypłaty to oddzielny zimny klucz, który otrzymuje wycofaną stawkę, ale nie może wyzwolić wyjścia. Jedynym sposobem na wyjście dla stakujących było wysłanie specjalnej wiadomości do sieci Beacon Chain podpisanej przy użyciu aktywnego klucza walidatora. Było to ograniczające w scenariuszach, w których dane uwierzytelniające wypłaty i klucz walidatora są w posiadaniu różnych podmiotów lub gdy klucz walidatora zostanie zgubiony.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) wprowadza nowy kontrakt, który może zostać użyty do wyzwolenia wyjścia przy użyciu danych uwierzytelniających wypłaty z warstwy wykonawczej. Stakujący będą mogli wyjść ze swojego walidatora, wywołując funkcję w tym specjalnym kontrakcie bez potrzeby posiadania klucza podpisującego walidatora ani dostępu do Beacon Chain. Co ważne, umożliwienie wypłat walidatorów onchain pozwala na protokoły stakingu ze zmniejszonymi założeniami dotyczące zaufania wobec operatorów węzłów.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) wprowadza nowy kontrakt, który może zostać użyty do wyzwolenia wyjścia przy użyciu danych uwierzytelniających wypłaty z warstwy wykonawczej. Stakujący mogą wyjść ze swojego walidatora, wywołując funkcję w tym specjalnym kontrakcie bez potrzeby posiadania klucza do podpisywania walidatora ani dostępu do Beacon Chain. Co ważne, umożliwienie wypłat walidatorów onchain pozwala na protokoły stakingu ze zmniejszonymi założeniami dotyczące zaufania wobec operatorów węzłów.
 
 ### Depozyty walidatorów onchain {#6110}
 
-Depozyty walidatorów są obecnie przetwarzane przez [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), co jest funkcją w Beacon Chain, która pobiera dane z warstwy wykonawczej. Jest to swego rodzaju dług technologiczny z czasów przed The Merge, kiedy Beacon Chain był oddzielną siecią i musiał zajmować się reorganizacjami dowodu pracy (PoW). 
+Przed aktualizacją Pectra depozyty walidatorów były przetwarzane przez [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), co jest funkcją w Beacon Chain, która pobiera dane z warstwy wykonawczej. Był to swego rodzaju dług technologiczny z czasów przed The Merge, kiedy Beacon Chain był oddzielną siecią i musiał zajmować się reorganizacjami dowodu pracy. 
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) to nowy sposób dostarczania depozytów z warstwy wykonawczej do warstwy konsensusu, który pozwala na natychmiastowe przetwarzanie przy mniejszej złożoności implementacji. Jest to bezpieczniejszy sposób obsługi depozytów natywny dla połączonego Ethereum. Pomaga to również zabezpieczyć protokół na przyszłość, ponieważ nie wymaga historycznych depozytów do uruchomienia węzła, co jest niezbędne do wygasania historii.
 
@@ -106,7 +106,7 @@ Tak, aktualizacja Pectra wymaga aktualizacji zarówno [klientów warstwy wykonaw
 - **Twoje ETH nie wymaga żadnych działań**: Po aktualizacji Ethereum Pectra nie ma potrzeby konwertowania ani aktualizowania Twojego ETH. Salda Twoich kont pozostaną takie same, a posiadane obecnie ETH pozostanie dostępne w dotychczasowej formie po twardym rozwidleniu.
 - **Uwaga na oszustwa!** <Emoji text="⚠️" /> **każdy, kto instruuje Cię, aby „zaktualizować” Twoje ETH, próbuje Cię oszukać.** Nie musisz nic robić w związku z tą aktualizacją. Twoje aktywa pozostaną całkowicie nienaruszone. Pamiętaj, że bycie poinformowanym to najlepsza obrona przed oszustwami.
 
-[Więcej o rozpoznawaniu i unikaniu oszustw](/security/)
+[Więcej o rozpoznawaniu i unikaniu oszustw](/security/scams/)
 
 ## Wolisz uczyć się wzrokowo? {#visual-learner}
 
@@ -117,6 +117,8 @@ _Co wchodzi w skład aktualizacji Pectra? - Christine Kim_
 <VideoWatch slug="pectra-what-stakers-need-to-know" />
 
 _Aktualizacja Ethereum Pectra: Co stakujący muszą wiedzieć — Blockdaemon_
+
+## Dalsza lektura {#further-reading}
 
 - [Mapa drogowa Ethereum](/roadmap/)
 - [FAQ dotyczące Pectra](https://epf.wiki/#/wiki/pectra-faq)

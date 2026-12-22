@@ -14,7 +14,7 @@ template: roadmap
 
 Nessun computer quantistico dimostrato pubblicamente può violare la crittografia di Ethereum. Macchine più potenti potrebbero un giorno violarne una parte, quindi Ethereum si sta preparando con largo anticipo.
 
-A partire da dicembre 2026, l'[obiettivo nella roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per le transazioni resistenti ai quanti sulla Mainnet. Questo è un obiettivo, non una data fissa. Portafogli, app e utenti passeranno ai nuovi metodi successivamente.
+A dicembre 2026, l'[obiettivo nel piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per un livello di base di Ethereum post-quantistico. Questo è un obiettivo per la rete, non una scadenza per gli utenti dei portafogli. Portafogli, app e utenti passeranno col tempo.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Aggiornare in anticipo è come cambiare le serrature prima che qualcuno abbia un
 
 ## Come si sta preparando Ethereum? {#the-plan}
 
-Ethereum prevede di sostituire le parti a rischio con metodi basati su funzioni di hash. Questo è un tipo di crittografia che Ethereum usa già e che non è noto possa essere violato dai computer quantistici. Il lavoro copre tre aree.
+Ethereum prevede di sostituire le parti a rischio con metodi basati su funzioni di hash. Questo è un tipo di crittografia che Ethereum usa già e che si prevede rimarrà sicuro contro i computer quantistici se usato con parametri sufficientemente grandi. Il lavoro copre tre aree.
 
 ### Proteggere gli account {#protecting-accounts}
 
-Un aggiornamento pianificato consentirà ai portafogli di aggiungere nuovi tipi di firme, incluse quelle resistenti ai quanti. L'obiettivo è farti mantenere il tuo account esistente e cambiare il modo in cui è protetto, invece di spostare ogni token su un nuovo indirizzo. Anche alcune app, come i protocolli DeFi e i bridge, potrebbero aver bisogno dei propri aggiornamenti di sicurezza.
+Un aggiornamento pianificato consentirà ai portafogli di aggiungere nuovi tipi di firme, incluse quelle resistenti ai computer quantistici. L'obiettivo è mantenere il proprio account esistente e cambiare il modo in cui è protetto, invece di spostare ogni token su un nuovo indirizzo. Aggiungere un nuovo tipo di firma non è sufficiente da solo: anche la chiave originale dell'account deve essere ritirata in modo che non possa aggirare quella nuova. Le modifiche [programmate per l'aggiornamento Hegotá](/roadmap/hegota/#other-scheduled-changes) sono progettate per renderlo possibile. Alcune app, come i protocolli DeFi e i ponti, potrebbero anche aver bisogno dei propri aggiornamenti di sicurezza.
 
 ### Proteggere la rete {#protecting-the-network}
 
@@ -42,20 +42,21 @@ I validatori passeranno a firme resistenti ai quanti. Queste sono molto più gra
 
 ### Proteggere le reti di ridimensionamento {#protecting-scaling-networks}
 
-Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati potrebbe essere violato da un computer quantistico, quindi verrà sostituito. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i bridge e le chiavi di amministrazione.
+Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati, i [commitment KZG](/roadmap/danksharding/#what-is-kzg), potrebbe essere violato da un computer quantistico, quindi verrà sostituito. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i bridge e le chiavi di amministrazione.
 
 ## Quando avverranno i cambiamenti? {#timeline}
 
 I cambiamenti arriveranno passo dopo passo, attraverso diversi aggiornamenti della rete. Gli aggiornamenti pianificati possono ancora cambiare prima di essere attivati.
 
-A partire da dicembre 2026, la [roadmap post-quantistica di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
+A partire da dicembre 2026, il [piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) stabilisce questi passaggi:
 
-- **Ora**: I ricercatori e diversi team indipendenti stanno costruendo e testando i nuovi metodi sulle reti di prova.
-- **Primo trimestre del 2027 (pianificato)**: Il primo passo, che consente ai portafogli di adottare nuovi tipi di firma, è programmato per l'[aggiornamento della rete Hegotá](/roadmap/hegota/).
-- **Prima metà del 2027 (obiettivo)**: Transazioni resistenti ai quanti sulla Mainnet, con l'aggiornamento per i validatori pronto a seguire.
+- **Ora**: I team di ricerca e dei client stanno testando i nuovi metodi sulle reti di test.
+- **Primo trimestre del 2027 (preferito)**: L'[aggiornamento di rete Hegotá](/roadmap/hegota/) è impostato per consentire agli account di optare per firme sicure contro i computer quantistici. La Fondazione Ethereum preferisce rilasciarlo in questo trimestre, ma gli sviluppatori principali non hanno fissato una data. I portafogli dovranno supportare i nuovi metodi prima che le persone possano usarli.
+- **Firme dei validatori (non ancora scelto)**: Hegotá è impostato per consentire ai validatori di registrare chiavi resistenti ai computer quantistici insieme a quelle attuali ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registrare una chiave non cambia nulla di per sé, ma ogni validatore dovrà registrarne una prima del passaggio. Come i validatori effettueranno poi il passaggio, e se ciò avverrà in Izar o in un aggiornamento successivo, è ancora in fase di decisione.
+- **Prima metà del 2027 (obiettivo)**: Un livello di base di Ethereum post-quantistico, l'obiettivo fissato da Ethlabs l'8 dicembre 2026.
 - **Successivamente**: Portafogli, app e utenti passano ai nuovi metodi. Questo richiederà tempo e non c'è una data fissa.
 
-Nessuno di questi aggiornamenti ha ancora una data confermata. Controlla la roadmap per le ultime novità.
+Nessuno di questi aggiornamenti ha ancora una data confermata e nessuno rappresenta una scadenza per gli utenti dei portafogli.
 
 ## Cosa devono fare gli utenti? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Se detieni una quantità significativa di ETH, o detieni chiavi per altri, contr
 
 - **"I computer quantistici possono già rubare cripto."** Nessun computer quantistico dimostrato pubblicamente può violare le firme che proteggono gli account Ethereum.
 - **"I computer quantistici distruggeranno tutto Ethereum."** Solo una parte della sua crittografia è a rischio. Non è noto che le funzioni di hash utilizzate dai nuovi metodi di Ethereum possano essere violate dai computer quantistici.
-- **"Ethereum sarà completamente resistente ai quanti nella prima metà del 2027."** Questo è l'obiettivo attuale per gli aggiornamenti della rete, non una data fissa. Portafogli, app e utenti effettueranno il passaggio successivamente.
+- **"Tutti devono cambiare portafoglio entro la prima metà del 2027."** No. Il [piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) fissa un obiettivo per il livello di base di Ethereum, non una scadenza entro cui tutti i portafogli, le app o gli utenti devono effettuare il passaggio. [La maggior parte dei detentori non deve agire oggi](https://pq.ethereum.org/for-you/).
 - **"Devo comprare un portafoglio o un token sicuro dai quanti."** Non c'è nulla che tu debba comprare. Diffida di chiunque ne venda uno.
 - **"Dovrò spostare tutti i miei token su un nuovo indirizzo."** Il piano è di farti mantenere il tuo account e cambiare il modo in cui è protetto.
 

@@ -316,7 +316,7 @@
   "receipt-term": "Stakabadhi",
   "receipt-definition": "Data inayorejeshwa na kiteja cha Ethereum ili kuwakilisha matokeo ya <a href=\"/glossary/#transaction\">muamala</a> fulani, ikijumuisha <a href=\"/glossary/#hash\">heshi</a> ya muamala, nambari yake ya <a href=\"/glossary/#block\">kitalu</a>, kiasi cha <a href=\"/glossary/#gas\">gesi</a> kilichotumika, na, katika kesi ya usambazaji wa <a href=\"/glossary/#smart-contract\">mkataba mahiri</a>, <a href=\"/glossary/#address\">anwani</a> ya mkataba.",
   "recovery-phrase-term": "Kirai cha mbegu/kirai cha kurejesha",
-  "recovery-phrase-definition": "Orodha ya maneno unayopewa unapounda mkoba wa kidijitali. Hufanya kazi kama nenosiri linaloweza kukusaidia kurudi kwenye mkoba wako ikiwa utapoteza ufikiaji, na kuhakikisha hupotezi pesa au tokeni zako za kidijitali.",
+  "recovery-phrase-definition": "Orodha ya maneno inayoweza kurejesha ufikiaji wa akaunti katika mkoba. Mtu yeyote aliye na kirai hicho anaweza kukitumia, kwa hivyo kiweke siri. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Jifunze jinsi ya kulinda kirai chako cha kurejesha</a>.",
   "re-entrancy-attack-term": "Shambulio la kuingia tena",
   "re-entrancy-attack-definition": "Shambulio linalohusisha mkataba wa mshambuliaji kuita fanksheni ya mkataba wa mwathiriwa kwa namna ambayo wakati wa utekelezaji mwathiriwa huita mkataba wa mshambuliaji tena, kwa kujirudia. Hii inaweza kusababisha, kwa mfano, wizi wa fedha kwa kuruka sehemu za mkataba wa mwathiriwa zinazosasisha masalio au kuhesabu kiasi cha utoaji. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Zaidi kuhusu kuingia tena</a>.",
   "reward-term": "Tuzo",

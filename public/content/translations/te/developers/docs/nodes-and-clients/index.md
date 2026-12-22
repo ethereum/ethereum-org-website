@@ -269,7 +269,7 @@ Grandine అనేది GPL-3.0 లైసెన్స్ క్రింద Rus
 - వేగవంతమైన సమకాలీకరణ వ్యూహం, ప్రస్తుతం ఎథీరియం మెయిన్‌నెట్‌లో డిఫాల్ట్.
 - భద్రతను త్యాగం చేయకుండా చాలా డిస్క్ వినియోగం మరియు నెట్‌వర్క్ బ్యాండ్‌విడ్త్‌ను ఆదా చేస్తుంది.
 
-[స్నాప్ సమకాలీకరణపై మరింత](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[స్నాప్ సమకాలీకరణపై మరింత](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### లైట్ సమకాలీకరణ {#light-sync}
 

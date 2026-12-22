@@ -269,7 +269,7 @@ Usawazishaji wa snap pia huthibitisha mnyororo kitalu kwa kitalu. Hata hivyo, ba
 - Mkakati wa usawazishaji wa haraka zaidi, kwa sasa ni chaguo-msingi katika Mtandao Mkuu wa Ethereum.
 - Huokoa matumizi mengi ya diski na kipimo data cha mtandao bila kuathiri usalama.
 
-[Zaidi kuhusu usawazishaji wa snap](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Zaidi kuhusu usawazishaji wa snap](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Usawazishaji mwepesi {#light-sync}
 

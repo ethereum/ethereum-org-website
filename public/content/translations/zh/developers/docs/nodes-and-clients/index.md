@@ -269,7 +269,7 @@ Grandine 是一个共识客户端实现，用 Rust 编写，采用 GPL-3.0 许�
 - 最快的同步策略，目前是以太坊主网的默认策略。
 - 在不牺牲安全性的情况下节省大量磁盘使用量和网络带宽。
 
-[有关快照同步的更多信息](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)。
+[有关快照同步的更多信息](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)。
 
 #### 轻同步 {#light-sync}
 

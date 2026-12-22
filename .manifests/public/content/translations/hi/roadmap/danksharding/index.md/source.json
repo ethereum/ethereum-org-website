@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/danksharding/index.md",
-  "generatedAt": "2026-12-01T05:02:10.056Z",
-  "rootHash": "fb6dbea1d624",
+  "generatedAt": "2026-12-20T15:17:02.061Z",
+  "rootHash": "459f85833887",
   "tree": {
-    "contentHash": "1db5325eafea",
-    "anchorHash": "b069b74931a0",
+    "contentHash": "b17e6365696b",
+    "anchorHash": "9b822e9241bc",
     "children": {
       "frontmatter:title": {
         "contentHash": "d5c7c6294c3d",
@@ -64,8 +64,8 @@
         "anchorHash": "e3b0c44298fc"
       },
       "what-is-protodanksharding": {
-        "contentHash": "b297bcd9c5b7",
-        "anchorHash": "58568e4097b4",
+        "contentHash": "e655f2920593",
+        "anchorHash": "bc33ba89f87b",
         "labelHash": "50dc2ad15f24",
         "children": {
           "_label": {
@@ -226,15 +226,15 @@
             ]
           },
           "what-is-kzg": {
-            "contentHash": "c3de0cf1f4f6",
-            "anchorHash": "ed22b1aa6261",
+            "contentHash": "bda2f8720e8d",
+            "anchorHash": "4dc90b3d2361",
             "labelHash": "23bd8b68c0f0",
             "children": {
               "_label": {
                 "contentHash": "23bd8b68c0f0",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:2": {
+              "prose:3": {
                 "contentHash": "d7723b7c92b8",
                 "anchorHash": "e3b0c44298fc"
               },
@@ -242,7 +242,7 @@
                 "contentHash": "8691746e5202",
                 "anchorHash": "ed8e9a83fbe5"
               },
-              "prose:3": {
+              "prose:4": {
                 "contentHash": "181cb78b3b86",
                 "anchorHash": "e3b0c44298fc"
               },
@@ -250,18 +250,28 @@
                 "contentHash": "c0b68a7aa576",
                 "anchorHash": "211f4aa8a6bd"
               },
-              "prose:4": {
-                "contentHash": "f5d3760a3590",
+              "prose:5": {
+                "contentHash": "1550590e3503",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "70e056563f31",
+                "anchorHash": "ddfddabd4c25"
+              },
+              "prose:6": {
+                "contentHash": "3f57d1dfdba2",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:2",
-              "link:0",
               "prose:3",
+              "link:0",
+              "prose:4",
               "link:1",
-              "prose:4"
+              "prose:5",
+              "link:2",
+              "prose:6"
             ]
           },
           "what-is-a-kzg-ceremony": {
@@ -378,20 +388,36 @@
         ]
       },
       "what-is-danksharding": {
-        "contentHash": "36fd0df40831",
-        "anchorHash": "b204b1c74149",
+        "contentHash": "b96cb8f8b916",
+        "anchorHash": "acbc9beb909d",
         "labelHash": "cc5191cb4e4b",
         "children": {
           "_label": {
             "contentHash": "cc5191cb4e4b",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:0": {
-            "contentHash": "f59e741f8529",
+          "prose:2": {
+            "contentHash": "4480f7348764",
             "anchorHash": "e3b0c44298fc"
           },
-          "component:2": {
-            "contentHash": "df4df0886eb4",
+          "link:0": {
+            "contentHash": "53aac8951f16",
+            "anchorHash": "7b168c5cd30c"
+          },
+          "prose:3": {
+            "contentHash": "8cf196715fb3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:1": {
+            "contentHash": "fa7c837e73df",
+            "anchorHash": "6c9f8d2d0eb7"
+          },
+          "prose:4": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:6": {
+            "contentHash": "77b8e8fae169",
             "anchorHash": "ef193d34ed36",
             "children": {
               "attr:title": {
@@ -407,7 +433,7 @@
                 "anchorHash": "139d47347792"
               },
               "prose:0": {
-                "contentHash": "cff1d5b7b99d",
+                "contentHash": "50b0f1042e75",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -418,7 +444,7 @@
               "prose:0"
             ]
           },
-          "component:3": {
+          "component:7": {
             "contentHash": "e76f0f6dc732",
             "anchorHash": "a93eb07e6bcd",
             "children": {
@@ -447,32 +473,62 @@
             ]
           },
           "current-progress": {
-            "contentHash": "7c63aa7b6a0e",
-            "anchorHash": "198dd1b64bd5",
+            "contentHash": "1448006069dd",
+            "anchorHash": "29489b6d52b7",
             "labelHash": "46814fcae9de",
             "children": {
               "_label": {
                 "contentHash": "46814fcae9de",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
-                "contentHash": "4710cf278a97",
+              "prose:4": {
+                "contentHash": "b827703f2cc5",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
                 "contentHash": "f194e16a604a",
                 "anchorHash": "f8f55ea8fe5a"
               },
-              "prose:2": {
-                "contentHash": "379634780146",
+              "prose:5": {
+                "contentHash": "82f3cd8f70a5",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "87618f74444a",
+                "anchorHash": "b97fe8ed93cb"
+              },
+              "prose:6": {
+                "contentHash": "606eedfc981f",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "8e69ae7e95d9",
+                "anchorHash": "73127bba9213"
+              },
+              "prose:7": {
+                "contentHash": "26da54a76d2d",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:3": {
+                "contentHash": "c559a4ac42ca",
+                "anchorHash": "d9a7e8b859c8"
+              },
+              "prose:8": {
+                "contentHash": "86558fd69d03",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
+              "prose:4",
               "link:0",
-              "prose:2"
+              "prose:5",
+              "link:1",
+              "prose:6",
+              "link:2",
+              "prose:7",
+              "link:3",
+              "prose:8"
             ]
           },
           "further-reading": {
@@ -572,9 +628,13 @@
         },
         "childrenOrder": [
           "_label",
-          "prose:0",
-          "component:2",
-          "component:3",
+          "prose:2",
+          "link:0",
+          "prose:3",
+          "link:1",
+          "prose:4",
+          "component:6",
+          "component:7",
           "current-progress",
           "further-reading"
         ]
@@ -593,5 +653,5 @@
       "what-is-danksharding"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

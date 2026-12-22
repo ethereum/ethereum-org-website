@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/merge/index.md",
-  "generatedAt": "2026-11-27T14:29:39.729Z",
-  "rootHash": "aa885dc64705",
+  "generatedAt": "2026-12-20T15:21:43.423Z",
+  "rootHash": "8c8f9e1df630",
   "tree": {
-    "contentHash": "ff3a1146688e",
-    "anchorHash": "9721fd27f53a",
+    "contentHash": "589fe3e31fc9",
+    "anchorHash": "e79a7c679182",
     "children": {
       "frontmatter:title": {
         "contentHash": "c09500586c2c",
@@ -156,7 +156,7 @@
       },
       "merging-with-mainnet": {
         "contentHash": "a95e47877033",
-        "anchorHash": "882e73295a7e",
+        "anchorHash": "97ddb8896fb0",
         "labelHash": "8fd5c98add6b",
         "children": {
           "_label": {
@@ -212,7 +212,7 @@
           },
           "users-holders": {
             "contentHash": "2614b52c32e4",
-            "anchorHash": "502890df8877",
+            "anchorHash": "103ba8c7cadc",
             "labelHash": "e8675a8649b5",
             "children": {
               "_label": {
@@ -225,7 +225,7 @@
               },
               "link:0": {
                 "contentHash": "d2ea416e563d",
-                "anchorHash": "070d53b1e5e4"
+                "anchorHash": "074dc0b4bd40"
               }
             },
             "childrenOrder": [
@@ -449,8 +449,8 @@
         ]
       },
       "misconceptions": {
-        "contentHash": "09b6910bd82c",
-        "anchorHash": "d3c14ea0db57",
+        "contentHash": "8a8bdc1f679e",
+        "anchorHash": "12d4cd57923c",
         "labelHash": "774c00f1bee9",
         "children": {
           "_label": {
@@ -585,8 +585,8 @@
             ]
           },
           "component:5": {
-            "contentHash": "5cfbfbbd2735",
-            "anchorHash": "918e1f78a588",
+            "contentHash": "9470541297c2",
+            "anchorHash": "244e7e3eeb22",
             "children": {
               "attr:title": {
                 "contentHash": "a7d69fd1aab4",
@@ -596,15 +596,55 @@
                 "contentHash": "1b09fbb21f6f",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "bbbc2c7c4ff0",
+              "prose:4": {
+                "contentHash": "7e564443b464",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:0": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "b51c80e50d66"
+              },
+              "prose:5": {
+                "contentHash": "2eab046c0a5f",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "00f384b17c1b",
+                "anchorHash": "384f05f55011"
+              },
+              "prose:6": {
+                "contentHash": "df710a75ad78",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:2": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "e6bdd4a65e4b"
+              },
+              "prose:7": {
+                "contentHash": "0dcd62a88aa0",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:3": {
+                "contentHash": "1decc9329343",
+                "anchorHash": "d90659f25860"
+              },
+              "prose:8": {
+                "contentHash": "f9c6238f1229",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "attr:title",
               "attr:contentPreview",
-              "prose:0"
+              "prose:4",
+              "inline-code:0",
+              "prose:5",
+              "link:1",
+              "prose:6",
+              "inline-code:2",
+              "prose:7",
+              "link:3",
+              "prose:8"
             ]
           }
         },
@@ -642,8 +682,8 @@
         ]
       },
       "relationship-between-upgrades": {
-        "contentHash": "67a78753c72c",
-        "anchorHash": "a952fcb1ad20",
+        "contentHash": "4e32cc35afe8",
+        "anchorHash": "313eb828b131",
         "labelHash": "7d0ab12f7495",
         "children": {
           "_label": {
@@ -732,15 +772,15 @@
             ]
           },
           "merge-and-data-sharding": {
-            "contentHash": "0d44b53ad944",
-            "anchorHash": "cff526462143",
+            "contentHash": "e22e84f7af77",
+            "anchorHash": "72fd4d87e521",
             "labelHash": "f3e99f609dd5",
             "children": {
               "_label": {
                 "contentHash": "f3e99f609dd5",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:1": {
+              "prose:3": {
                 "contentHash": "8e3b4c82d9c7",
                 "anchorHash": "e3b0c44298fc"
               },
@@ -748,11 +788,27 @@
                 "contentHash": "ca5697982882",
                 "anchorHash": "3b52f2e35fd0"
               },
-              "prose:2": {
-                "contentHash": "530fbcdf6231",
+              "prose:4": {
+                "contentHash": "d69953c2ec69",
                 "anchorHash": "e3b0c44298fc"
               },
-              "component:4": {
+              "link:1": {
+                "contentHash": "b79a668ee69a",
+                "anchorHash": "375512cb1465"
+              },
+              "prose:5": {
+                "contentHash": "4f827539d08a",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "87618f74444a",
+                "anchorHash": "b97fe8ed93cb"
+              },
+              "prose:6": {
+                "contentHash": "31686e84dab6",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "component:8": {
                 "contentHash": "85ddbc1571ac",
                 "anchorHash": "09a87205dbac",
                 "children": {
@@ -773,10 +829,14 @@
             },
             "childrenOrder": [
               "_label",
-              "prose:1",
+              "prose:3",
               "link:0",
-              "prose:2",
-              "component:4"
+              "prose:4",
+              "link:1",
+              "prose:5",
+              "link:2",
+              "prose:6",
+              "component:8"
             ]
           }
         },
@@ -838,5 +898,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "e1842064dd65585ac4ee544d57ed98f2215f78ff"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

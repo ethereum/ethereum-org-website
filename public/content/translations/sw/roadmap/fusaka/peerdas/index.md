@@ -69,11 +69,11 @@ Athari ya moja kwa moja kwa watumiaji (hasa watumiaji wa tabaka la 2 (l2)) ni ad
 
 ## Kigezo-cha-Blobu-Pekee (Blob-Parameter-Only - BPOs) {#bpo}
 
-Mtandao kinadharia utaweza kuchakata mablobu mara 8 zaidi, lakini ongezeko la mablobu ni mabadiliko ambayo yanahitaji kujaribiwa ipasavyo na kutekelezwa kwa usalama kwa hatua. Mitandao ya majaribio (Testnets) hutoa ujasiri wa kutosha kusambaza vipengele kwenye Mtandao Mkuu lakini tunahitaji kuhakikisha uthabiti wa mtandao wa p2p kabla ya kuwezesha idadi kubwa zaidi ya mablobu. 
+Mtandao unaweza kinadharia kuchakata mablobu mara 8 zaidi, lakini ongezeko la mablobu ni mabadiliko yanayohitaji kujaribiwa ipasavyo na kutekelezwa kwa usalama kwa hatua. Mitandao ya majaribio (Testnets) hutoa ujasiri wa kutosha kusambaza vipengele kwenye Mtandao Mkuu lakini tunahitaji kuhakikisha uthabiti wa mtandao wa p2p kabla ya kuwezesha idadi kubwa zaidi ya mablobu. 
 
 Ili kuongeza hatua kwa hatua idadi lengwa ya mablobu kwa kila kitalu bila kulemea mtandao, Fusaka inaleta michepuo ya **[Kigezo-cha-Blobu-Pekee (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Tofauti na michepuo ya kawaida inayohitaji uratibu mpana wa mfumo ikolojia, makubaliano, na sasisho za programu, [BPOs (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) ni sasisho zilizopangwa mapema ambazo huongeza idadi ya juu zaidi ya mablobu kadiri muda unavyosonga bila kuingiliwa.
 
-Hii inamaanisha kwamba mara tu baada ya Fusaka kuwezeshwa na PeerDAS kuanza kufanya kazi, idadi ya mablobu itabaki bila kubadilika. Idadi ya mablobu itaanza kuongezeka mara mbili kila baada ya wiki chache hadi ifikie kiwango cha juu cha 48, huku wasanidi programu wakifuatilia ili kuhakikisha utaratibu unafanya kazi kama inavyotarajiwa na hauna athari mbaya kwa nodi zinazoendesha mtandao.
+Wakati Fusaka ilipoamilishwa tarehe 3 Desemba 2025 na PeerDAS kuanza kufanya kazi, idadi ya mablobu ilibaki bila kubadilika. Michepuo miwili ya BPO kisha ikaiongeza: BPO1 mnamo tarehe 9 Desemba 2025 (lengo 10, upeo 15) na BPO2 mnamo tarehe 7 Januari 2026 (lengo 14, upeo 21). Wasanidi programu hufuatilia mtandao ili kuhakikisha kila ongezeko halina athari mbaya kwenye nodi zinazouendesha. Hakuna michepuo zaidi ya BPO ya Mtandao Mkuu iliyopangwa.
 
 ## Maelekezo ya baadaye {#future-directions}
 

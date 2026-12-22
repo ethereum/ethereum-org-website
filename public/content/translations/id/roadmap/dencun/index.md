@@ -23,7 +23,7 @@ Hal ini secara signifikan mengurangi biaya rollup, membatasi pertumbuhan rantai,
 - **Tidak Ada Tindakan yang Diperlukan untuk ETH Anda**: Setelah pembaruan Dencun Ethereum, tidak perlu mengonversi atau memperbarui ETH Anda. Saldo akun Anda akan tetap sama, dan ETH yang Anda pegang saat ini akan tetap dapat diakses dalam bentuknya yang ada setelah percabangan keras.
 - **Hati-hati terhadap Penipuan!** <Emoji text="⚠️" /> **siapa pun yang menginstruksikan Anda untuk "memperbarui" ETH Anda sedang mencoba menipu Anda.** Tidak ada yang perlu Anda lakukan sehubungan dengan pembaruan ini. Aset Anda tidak akan terpengaruh sama sekali. Ingat, tetap mendapat informasi adalah pertahanan terbaik terhadap penipuan.
 
-[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/)
+[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/scams/)
 
 ## Masalah apa yang diselesaikan oleh pembaruan jaringan Dencun? {#network-impact}
 
@@ -69,8 +69,8 @@ Klien konsensus menangani perangkat lunak _Validator_, yang semuanya telah diper
 
 ## Bagaimana Cancun-Deneb (Dencun) memengaruhi testnet Ethereum? {#testnet-impact}
 
-- Devnet, Sepolia, dan Holesky semuanya telah menjalani pembaruan Dencun dan memiliki Proto-Danksharding yang berfungsi penuh
-- Pengembang rollup dapat menggunakan jaringan ini untuk pengujian EIP-4844
+- Devnet, Sepolia, dan Holesky semuanya menjalani pembaruan Dencun dan menjalankan Proto-Danksharding. Holesky sejak saat itu telah [ditutup](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia direkomendasikan untuk pengujian aplikasi dan alat, termasuk EIP-4844. Hoodi juga mendukung blob dan ditujukan untuk pengujian protokol dan infrastruktur.
 - Sebagian besar pengguna sama sekali tidak akan terpengaruh oleh perubahan ini pada setiap testnet
 
 ## Apakah semua transaksi di L2 sekarang akan menggunakan ruang blob sementara, atau apakah Anda dapat memilih? {#calldata-vs-blobs}

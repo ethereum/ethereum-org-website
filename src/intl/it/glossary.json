@@ -316,7 +316,7 @@
   "receipt-term": "Ricevuta",
   "receipt-definition": "Dati restituiti da un client Ethereum per rappresentare il risultato di una particolare <a href=\"/glossary/#transaction\">transazione</a>, incluso un <a href=\"/glossary/#hash\">hash</a> della transazione, il suo numero di <a href=\"/glossary/#block\">blocco</a>, la quantità di <a href=\"/glossary/#gas\">gas</a> utilizzata e, in caso di distribuzione di uno <a href=\"/glossary/#smart-contract\">smart contract</a>, l''<a href=\"/glossary/#address\">indirizzo</a> del contratto.",
   "recovery-phrase-term": "Frase seme/frase di recupero",
-  "recovery-phrase-definition": "Un elenco di parole che ti viene fornito quando crei un portafoglio digitale. Agisce come una password che può aiutarti a rientrare nel tuo portafoglio se perdi l'accesso, assicurandoti di non perdere il tuo denaro digitale o i tuoi token.",
+  "recovery-phrase-definition": "Un elenco di parole che può ripristinare l'accesso agli account in un portafoglio. Chiunque abbia la frase può usarla, quindi mantienila privata. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Scopri come proteggere la tua frase di recupero</a>.",
   "re-entrancy-attack-term": "Attacco di rientranza",
   "re-entrancy-attack-definition": "Un attacco che consiste in un contratto attaccante che chiama una funzione di un contratto vittima in modo tale che, durante l'esecuzione, la vittima chiami di nuovo il contratto attaccante, in modo ricorsivo. Ciò può comportare, ad esempio, il furto di fondi saltando parti del contratto vittima che aggiornano i saldi o contano gli importi dei prelievi. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Maggiori informazioni sulla rientranza</a>.",
   "reward-term": "Ricompensa",
