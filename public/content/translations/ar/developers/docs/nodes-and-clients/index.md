@@ -270,7 +270,7 @@ Grandine هو تطبيق عميل إجماع، مكتوب بلغة Rust بموج
 - أسرع استراتيجية مزامنة، وهي الافتراضية حاليًا في شبكة إيثيريوم الرئيسية.
 - توفر الكثير من استخدام القرص وعرض النطاق الترددي للشبكة دون التضحية بالأمان.
 
-[المزيد حول مزامنة Snap](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[المزيد حول مزامنة Snap](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### المزامنة الخفيفة {#light-sync}
 
