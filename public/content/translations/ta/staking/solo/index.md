@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="பாதுகாப்பான திறவுகோல் மேலாண்மை" eventCategory="SoloStaking" eventName="clicked secure key management">
 தனிப்பட்ட திறவுகோல்கள் உங்கள் எத்திரியம் முகவரியை எவ்வாறு பாதுகாக்கின்றனவோ, அதேபோல உங்கள் சரிபார்ப்பானுக்காக பிரத்யேகமாக திறவுகோல்களை உருவாக்க வேண்டும். எந்தவொரு விதைச் சொற்றொடர்களையும் (seed phrases) அல்லது தனிப்பட்ட திறவுகோல்களையும் எவ்வாறு பாதுகாப்பாகவும் பத்திரமாகவும் வைத்திருப்பது என்பதை நீங்கள் புரிந்து கொள்ள வேண்டும்.{' '}
 
-[எத்திரியம் பாதுகாப்பு மற்றும் மோசடி தடுப்பு](/security/)
+[எத்திரியம் பாதுகாப்பு மற்றும் மோசடி தடுப்பு](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="பராமரிப்பு" eventCategory="SoloStaking" eventName="clicked maintenance">

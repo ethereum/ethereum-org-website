@@ -270,7 +270,7 @@ Snap syncs also verify the chain block-by-block. However, instead of starting at
 - Fastest sync strategy, currently default in Ethereum Mainnet.
 - Saves a lot of disk usage and network bandwidth without sacrificing security.
 
-[More on snap sync](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[More on snap sync](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Light sync {#light-sync}
 

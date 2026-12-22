@@ -69,11 +69,11 @@ Kullanıcılar (özellikle katman 2 (l2) kullanıcıları) üzerindeki doğrudan
 
 ## Yalnızca Blob Parametresi (BPO'lar) {#bpo}
 
-Ağ teorik olarak 8 kat daha fazla blob işleyebilecektir, ancak blob artışları düzgün bir şekilde test edilmesi ve adım adım güvenli bir şekilde yürütülmesi gereken bir değişikliktir. Test ağları, özellikleri Ana Ağ'da dağıtmak için yeterli güveni sağlar, ancak önemli ölçüde daha yüksek sayıda blob'u etkinleştirmeden önce p2p ağının kararlılığından emin olmamız gerekir. 
+Ağ teorik olarak 8 kat daha fazla blob işleyebilir, ancak blob artışları düzgün bir şekilde test edilmesi ve adım adım güvenli bir şekilde yürütülmesi gereken bir değişikliktir. Test ağları, özellikleri Ana Ağ'da dağıtmak için yeterli güveni sağlar, ancak önemli ölçüde daha yüksek sayıda blob'u etkinleştirmeden önce p2p ağının kararlılığından emin olmamız gerekir. 
 
 Ağı aşırı yüklemeden blok başına hedeflenen blob sayısını kademeli olarak artırmak için Fusaka, **[Yalnızca Blob Parametresi (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)** çatallanmalarını sunar. Geniş ekosistem koordinasyonu, anlaşma ve yazılım güncellemeleri gerektiren normal çatallanmaların aksine, [BPO'lar (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892), müdahale olmadan zaman içinde maksimum blob sayısını artıran önceden programlanmış güncellemelerdir.
 
-Bu, Fusaka etkinleştirildikten ve PeerDAS yayına girdikten hemen sonra blob sayısının değişmeden kalacağı anlamına gelir. Geliştiriciler mekanizmanın beklendiği gibi çalıştığından ve ağı çalıştıran düğümler üzerinde olumsuz etkileri olmadığından emin olmak için izlerken, blob sayısı maksimum 48'e ulaşana kadar birkaç haftada bir ikiye katlanmaya başlayacaktır.
+Fusaka 3 Aralık 2025'te etkinleştirildiğinde ve PeerDAS canlıya alındığında, blob sayısı değişmeden kaldı. Ardından iki BPO çatallanması bu sayıyı artırdı: 9 Aralık 2025'te BPO1 (hedef 10, maks 15) ve 7 Ocak 2026'da BPO2 (hedef 14, maks 21). Geliştiriciler, her artışın ağı çalıştıran düğümler üzerinde olumsuz etkilere yol açmadığından emin olmak için ağı izler. Planlanmış başka bir Ana Ağ BPO çatallanması bulunmamaktadır.
 
 ## Gelecekteki yönelimler {#future-directions}
 

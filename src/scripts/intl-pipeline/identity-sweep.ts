@@ -84,18 +84,16 @@ async function main() {
     { normalizeContent },
     { restoreNormalizedMarkdown },
     { chunkProse, PROSE_SIZE_THRESHOLD },
-    { matchTrailingNewline },
+    { finishOutput },
     { runSanitizer },
     { runGates },
-    { keepCommittedText },
   ] = await Promise.all([
     import("./lib/llm/content-normalizer"),
     import("./lib/llm/gemini"),
     import("./lib/llm/code-block-extractor"),
-    import("./lib/workflows/utils"),
+    import("./pipeline"),
     import("./intl-sanitizer"),
     import("./lib/gates"),
-    import("./pipeline"),
   ])
 
   const args = process.argv.slice(2)
@@ -121,21 +119,16 @@ async function main() {
         new Map([[rel, english]])
       )
     )
-    const fixed = sanitized?.changedFiles?.find((f) => f.path === dest)?.content
-    const kept =
-      fixed !== undefined &&
-      baseline !== undefined &&
-      baselineEnglish !== undefined
-        ? keepCommittedText(
-            rel.endsWith(".json") ? "json" : "markdown",
-            output,
-            fixed,
-            baseline,
-            baselineEnglish,
-            english
-          )
-        : (fixed ?? output)
-    return matchTrailingNewline(kept, english)
+    const fixed =
+      sanitized?.changedFiles?.find((f) => f.path === dest)?.content ?? output
+    return finishOutput(
+      rel.endsWith(".json") ? "json" : "markdown",
+      output,
+      fixed,
+      english,
+      baseline,
+      baselineEnglish
+    )
   }
 
   if (pairs) {

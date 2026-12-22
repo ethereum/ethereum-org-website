@@ -27,9 +27,9 @@ Bản nâng cấp Fusaka chỉ là một bước tiến duy nhất trong các m�
 
 #### PeerDAS {#peerdas}
 
-Đây là _điểm nhấn chính_ của Phân nhánh Fusaka, tính năng chính được thêm vào trong bản nâng cấp này. Các lớp 2 (L2) hiện tại đăng dữ liệu của chúng lên Ethereum dưới dạng các khối dữ liệu, loại dữ liệu tạm thời được tạo riêng cho các lớp 2 (L2). Trước Fusaka, mọi nút đầy đủ phải lưu trữ mọi khối dữ liệu để đảm bảo rằng dữ liệu đó tồn tại. Khi thông lượng khối dữ liệu tăng lên, việc phải tải xuống tất cả dữ liệu này trở nên tiêu tốn tài nguyên một cách không thể duy trì được.
+Đây là _điểm nhấn chính_ của Phân nhánh Fusaka, tính năng chính được thêm vào trong bản nâng cấp này. Các lớp 2 (L2) hiện tại đăng dữ liệu của chúng lên Ethereum dưới dạng các khối dữ liệu, loại dữ liệu tạm thời được tạo riêng cho các lớp 2 (L2). Trước Fusaka, mọi nút đầy đủ đều phải lưu trữ mọi khối dữ liệu để đảm bảo rằng dữ liệu đó tồn tại. Khi thông lượng khối dữ liệu tăng lên, việc phải tải xuống tất cả dữ liệu này sẽ trở nên tiêu tốn tài nguyên đến mức không thể duy trì được.
 
-Với [việc lấy mẫu tính khả dụng của dữ liệu](https://notes.ethereum.org/@fradamt/das-fork-choice), thay vì phải lưu trữ toàn bộ dữ liệu của khối dữ liệu, mỗi nút sẽ chịu trách nhiệm cho một tập hợp con của dữ liệu khối dữ liệu. Các khối dữ liệu được phân phối ngẫu nhiên đồng đều trên các nút trong mạng lưới với mỗi nút đầy đủ chỉ giữ 1/8 dữ liệu, do đó cho phép mở rộng quy mô theo lý thuyết lên đến 8 lần. Để đảm bảo tính khả dụng của dữ liệu, bất kỳ phần dữ liệu nào cũng có thể được tái tạo lại từ bất kỳ 50% dữ liệu hiện có nào của toàn bộ dữ liệu bằng các phương pháp giúp giảm xác suất dữ liệu sai hoặc bị thiếu xuống mức không đáng kể về mặt mật mã học (\~một phần 10<sup>20</sup> đến một phần 10<sup>24</sup>).
+Với [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), dữ liệu của khối dữ liệu mở rộng được chia thành các cột. Các nút lưu trữ các cột mà chúng được chỉ định và lấy mẫu các cột bổ sung từ các nút ngang hàng để kiểm tra tính khả dụng. Yêu cầu lưu ký thay đổi tùy theo từng nút và bất kỳ một nửa số cột nào cũng đủ để tái tạo lại toàn bộ dữ liệu.
 
 Điều này giữ cho các yêu cầu về phần cứng và băng thông đối với các nút ở mức có thể duy trì được trong khi cho phép mở rộng khối dữ liệu, dẫn đến quy mô lớn hơn với mức phí nhỏ hơn cho các lớp 2 (L2).
 
@@ -51,7 +51,7 @@ Các bản nâng cấp phối hợp này thường bao gồm rất nhiều thay 
 
 Các Phân nhánh chỉ dành cho tham số khối dữ liệu có thể được thiết lập bởi các máy khách, tương tự như các cấu hình khác như giới hạn gas. Giữa các bản nâng cấp lớn của Ethereum, các máy khách có thể đồng ý tăng các khối dữ liệu `target` và `max` lên ví dụ như 9 và 12, sau đó các nhà điều hành nút sẽ cập nhật để tham gia vào Phân nhánh nhỏ đó. Các Phân nhánh chỉ dành cho tham số khối dữ liệu này có thể được cấu hình bất cứ lúc nào.
 
-Khi các khối dữ liệu lần đầu tiên được thêm vào mạng lưới trong bản nâng cấp Dencun, mục tiêu là 3. Con số đó đã được tăng lên 6 trong Pectra và, sau Fusaka, giờ đây nó có thể được tăng lên ở một tốc độ bền vững độc lập với các bản nâng cấp mạng lưới lớn này.
+Khi các khối dữ liệu lần đầu tiên được thêm vào mạng lưới trong bản nâng cấp Dencun, mục tiêu là 3. Con số đó đã được tăng lên 6 trong Pectra. Kể từ Fusaka, nó có thể được tăng lên ở một tốc độ bền vững độc lập với các bản nâng cấp mạng lưới lớn này: BPO1 vào ngày 9 tháng 12 năm 2025 (mục tiêu 10, tối đa 15) và BPO2 vào ngày 7 tháng 1 năm 2026 (mục tiêu 14, tối đa 21).
 
 ![Biểu đồ cho thấy số lượng khối dữ liệu trung bình mỗi khối và mục tiêu tăng dần qua các bản nâng cấp](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Có, bản nâng cấp Fusaka yêu cầu cập nhật cho cả [máy khách th�
 - **Không cần thực hiện hành động nào đối với ETH của bạn**: Sau bản nâng cấp Fusaka của Ethereum, không cần phải chuyển đổi hoặc nâng cấp ETH của bạn. Số dư Tài khoản của bạn sẽ giữ nguyên và ETH bạn hiện đang nắm giữ sẽ vẫn có thể truy cập được ở dạng hiện tại sau Phân nhánh cứng.
 - **Cảnh giác với các trò lừa đảo!** <Emoji text="⚠️" /> **bất kỳ ai hướng dẫn bạn "nâng cấp" ETH của mình đều đang cố gắng lừa đảo bạn.** Bạn không cần phải làm gì liên quan đến bản nâng cấp này. Tài sản của bạn sẽ hoàn toàn không bị ảnh hưởng. Hãy nhớ rằng, việc luôn cập nhật thông tin là cách phòng vệ tốt nhất chống lại các trò lừa đảo.
 
-[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/)
+[Tìm hiểu thêm về cách nhận biết và tránh các trò lừa đảo](/security/scams/)
 
 ### Những con ngựa vằn có ý nghĩa gì? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ Là người dùng hoặc trình xác thực, bạn không cần cập nhật m�
 
 ### Lịch trình BPO là gì? {#what-is-the-bpo-schedule}
 
-Lịch trình chính xác của các bản cập nhật BPO sẽ được xác định cùng với các bản phát hành Fusaka. Theo dõi [các thông báo Giao thức](https://blog.ethereum.org/category/protocol) và ghi chú phát hành của các máy khách của bạn.
-
-Ví dụ về cách nó có thể diễn ra:
+Fusaka được phát hành với hai Phân nhánh BPO theo kế hoạch, cả hai hiện đã hoạt động trên Mạng chính:
 
 - Trước Fusaka: mục tiêu 6, tối đa 9
-- Tại thời điểm kích hoạt Fusaka: mục tiêu 6, tối đa 9
-- BPO1, vài tuần sau khi kích hoạt Fusaka: mục tiêu 10, tối đa 15, tăng thêm hai phần ba
-- BPO2, vài tuần sau BPO1: mục tiêu 14, tối đa 21
+- Tại thời điểm kích hoạt Fusaka (ngày 3 tháng 12 năm 2025): mục tiêu 6, tối đa 9
+- BPO1 (ngày 9 tháng 12 năm 2025): mục tiêu 10, tối đa 15
+- BPO2 (ngày 7 tháng 1 năm 2026): mục tiêu 14, tối đa 21
+
+Không có Phân nhánh BPO nào trên Mạng chính được lên lịch thêm. Bất kỳ sự gia tăng nào trong tương lai sẽ được thông báo trong [Các thông báo Giao thức](https://blog.ethereum.org/category/protocol) và ghi chú phát hành của các máy khách của bạn.
 
 ### Điều này có làm giảm phí trên Ethereum (lớp 1 (L1)) không {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Thay đổi này không làm thay đổi cách thức hoạt động của máy 
 
 ### Fusaka ảnh hưởng như thế nào đến các yêu cầu về băng thông đối với các nút và trình xác thực? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS tạo ra một sự thay đổi đáng kể trong cách các nút truyền dữ liệu khối dữ liệu. Tất cả dữ liệu được chia thành các phần gọi là các cột trên 128 mạng con với các nút chỉ đăng ký một số trong số chúng. Số lượng các cột mạng con mà các nút phải lưu giữ phụ thuộc vào cấu hình của chúng và số lượng trình xác thực được kết nối. Các yêu cầu về băng thông thực tế sẽ phụ thuộc vào số lượng khối dữ liệu được phép trong mạng lưới và loại nút. Tại thời điểm kích hoạt Fusaka, mục tiêu khối dữ liệu vẫn giữ nguyên như trước, nhưng với PeerDAS, các nhà điều hành nút có thể thấy sự sụt giảm trong việc sử dụng ổ đĩa của các khối dữ liệu và lưu lượng mạng lưới. Khi các BPO cấu hình số lượng khối dữ liệu cao hơn trong mạng lưới, băng thông cần thiết sẽ tăng lên với mỗi BPO.
+PeerDAS thay đổi cách các nút nhận dữ liệu của khối dữ liệu. Các nút đăng ký một tập hợp con của 128 mạng con cột, tùy thuộc vào cấu hình của chúng và các trình xác thực mà chúng phục vụ. Fusaka giữ mục tiêu khối dữ liệu ở mức 6 khi PeerDAS đi vào hoạt động. BPO1 và BPO2 sau đó đã nâng mục tiêu lên tương ứng là 10 và 14, với tối đa 21 khối dữ liệu mỗi khối sau BPO2. Băng thông thực tế phụ thuộc vào việc sử dụng khối dữ liệu, yêu cầu lưu ký và liệu người vận hành có xây dựng các khối cục bộ hay không.
 
-Các yêu cầu của nút vẫn nằm trong [các giới hạn được khuyến nghị](https://eips.ethereum.org/EIPS/eip-7870) ngay cả sau các BPO của Fusaka.
+Xem [các khuyến nghị về phần cứng](https://eips.ethereum.org/EIPS/eip-7870) để được hướng dẫn về việc cung cấp một nút.
 
 #### Nút đầy đủ {#full-nodes}
 
-Các nút thông thường không có bất kỳ trình xác thực nào sẽ chỉ đăng ký 4 mạng con, cung cấp quyền lưu giữ cho 1/8 dữ liệu gốc. Điều này có nghĩa là với cùng một lượng dữ liệu khối dữ liệu, băng thông tải xuống của nút sẽ nhỏ hơn tám (8) lần. Việc sử dụng ổ đĩa và băng thông tải xuống của các khối dữ liệu đối với một nút đầy đủ bình thường có thể giảm khoảng 80%, xuống chỉ còn vài Mb.
+Một nút đầy đủ không có các trình xác thực sẽ lưu ký 4 trong số 128 cột và có thể xác minh tính khả dụng của khối dữ liệu mà không cần tải xuống mọi cột. Nó cũng có thể chọn lưu trữ nhiều hơn mức tối thiểu.
 
 #### Người đặt cọc độc lập {#solo-stakers}
 
-Nếu nút được sử dụng cho một máy khách trình xác thực, nó phải lưu giữ nhiều cột hơn và do đó xử lý nhiều dữ liệu hơn. Khi một trình xác thực được thêm vào, nút sẽ đăng ký ít nhất 8 mạng con cột và do đó xử lý lượng dữ liệu gấp đôi so với nút thông thường nhưng vẫn ít hơn so với trước Fusaka. Nếu số dư của trình xác thực trên 287 ETH, ngày càng nhiều mạng con sẽ được đăng ký.
+Một nút phục vụ các trình xác thực sẽ lưu ký ít nhất 8 cột. Trên 256 ETH tổng số dư hiệu dụng, nó sẽ lưu ký thêm một cột cho mỗi 32 ETH bổ sung.
 
-Đối với một người đặt cọc độc lập, điều này có nghĩa là việc sử dụng ổ đĩa và băng thông tải xuống của họ sẽ giảm khoảng 50%. Tuy nhiên, để xây dựng các khối cục bộ và tải tất cả các khối dữ liệu lên mạng lưới, cần nhiều băng thông tải lên hơn. Các nhà xây dựng cục bộ sẽ cần băng thông tải lên cao gấp 2-3 lần so với trước đây tại thời điểm Fusaka và với mục tiêu BPO2 là 15/21 khối dữ liệu, băng thông tải lên cần thiết cuối cùng sẽ phải cao hơn khoảng 5 lần, ở mức 100Mbps.
+Những người vận hành xây dựng các khối cục bộ cũng cần đủ băng thông tải lên để phân phối các khối dữ liệu trong các khối của họ.
 
 #### Trình xác thực lớn {#large-validators}
 
-Số lượng mạng con được đăng ký tăng lên khi có nhiều số dư và trình xác thực được thêm vào nút. Ví dụ: với số dư khoảng 800 ETH, nút lưu giữ 25 cột và sẽ cần băng thông tải xuống nhiều hơn khoảng 30% so với trước đây. Băng thông tải lên cần thiết tăng tương tự như các nút thông thường và cần ít nhất 100Mbps.
+Khi tổng số dư hiệu dụng được phục vụ bởi một nút tăng lên, nó phải lưu trữ nhiều cột hơn và cần nhiều băng thông cũng như không gian đĩa hơn.
 
-Ở mức 4096 ETH, 2 trình xác thực có số dư tối đa, nút trở thành 'siêu nút' lưu giữ tất cả các cột, do đó tải xuống và lưu trữ mọi thứ. Các nút này chủ động chữa lành mạng lưới bằng cách đóng góp lại dữ liệu bị thiếu nhưng cũng yêu cầu nhiều băng thông và dung lượng lưu trữ hơn. Với mục tiêu khối dữ liệu cuối cùng cao gấp 6 lần so với trước đây, các siêu nút sẽ phải lưu trữ thêm khoảng 600GB dữ liệu khối dữ liệu và có băng thông tải xuống duy trì nhanh hơn ở mức khoảng 20Mbps.
+Ở mức 4096 ETH tổng số dư hiệu dụng, nút sẽ trở thành một siêu nút lưu trữ tất cả 128 cột. Các siêu nút có thể giúp các nút ngang hàng khôi phục dữ liệu bị thiếu, nhưng cần nhiều băng thông và dung lượng lưu trữ hơn so với các nút lưu trữ một tập hợp con.
 
-[Đọc thêm chi tiết về các yêu cầu dự kiến.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Đọc các ước tính băng thông trước khi ra mắt.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Những thay đổi EVM nào được triển khai? {#what-evm-changes-are-implemented}
 

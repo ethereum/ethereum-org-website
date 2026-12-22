@@ -99,7 +99,7 @@ Ini menggunakan mesin virtual berbasis RISC-V untuk mengeksekusi kode bita EVM, 
 
 Verifikasi L1 zkEVM terhubung dengan beberapa item peta jalan Ethereum lainnya:
 
-- **Pohon state baru**: Pohon biner terpadu ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), yang diusulkan sebagai pengganti desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya, akan memungkinkan saksi (witness) yang lebih kecil untuk verifikasi ketiadaan state dan dirancang agar lebih mudah dibuktikan
+- **Pohon state baru**: Pohon biner terpartisi ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), yang diusulkan sebagai pengganti desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya, akan memungkinkan saksi (witness) yang lebih kecil untuk verifikasi ketiadaan state dan dirancang agar lebih mudah dibuktikan
 - **[Ketiadaan state](/roadmap/statelessness/)**: zkEVM adalah pendorong utama—dengan bukti eksekusi ZK, node tidak memerlukan state penuh untuk memverifikasi blok
 - **[PBS](/roadmap/pbs/)**: Pembangun blok berpotensi mengintegrasikan pembuatan bukti, atau pasar pembukti yang terpisah dapat muncul
 - **[Finalitas Slot Tunggal](/roadmap/single-slot-finality/)**: Pembuatan bukti yang lebih cepat dapat memungkinkan finalitas slot tunggal dengan jaminan kriptografis

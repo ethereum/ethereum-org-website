@@ -69,11 +69,11 @@ O impacto direto nos usuários (particularmente usuários de l2) são taxas mais
 
 ## Blob-Parameter-Only (BPOs) {#bpo}
 
-A rede teoricamente será capaz de processar 8x mais blobs, mas os aumentos de blobs são uma mudança que precisa ser devidamente testada e executada com segurança de maneira gradual. As redes de teste fornecem confiança suficiente para implantar os recursos na Mainnet, mas precisamos garantir a estabilidade da rede p2p antes de habilitar um número significativamente maior de blobs. 
+A rede pode teoricamente processar 8x mais blobs, mas os aumentos de blobs são uma mudança que precisa ser devidamente testada e executada com segurança de maneira gradual. As redes de teste fornecem confiança suficiente para implantar os recursos na Mainnet, mas precisamos garantir a estabilidade da rede p2p antes de habilitar um número significativamente maior de blobs. 
 
 Para aumentar gradualmente o número alvo de blobs por bloco sem sobrecarregar a rede, a Fusaka introduz as bifurcações **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Ao contrário das bifurcações regulares que precisam de ampla coordenação do ecossistema, acordo e atualizações de software, as [BPOs (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) são atualizações pré-programadas que aumentam o número máximo de blobs ao longo do tempo sem intervenção.
 
-Isso significa que imediatamente após a ativação da Fusaka e o PeerDAS entrar no ar, o número de blobs permanecerá inalterado. O número de blobs começará a dobrar a cada poucas semanas até atingir um máximo de 48, enquanto os desenvolvedores monitoram para garantir que o mecanismo esteja funcionando conforme o esperado e não esteja tendo efeitos adversos nos nós que executam a rede.
+Quando a Fusaka foi ativada em 3 de dezembro de 2025 e o PeerDAS entrou no ar, o número de blobs permaneceu inalterado. Duas bifurcações BPO então o aumentaram: BPO1 em 9 de dezembro de 2025 (alvo 10, máximo 15) e BPO2 em 7 de janeiro de 2026 (alvo 14, máximo 21). Os desenvolvedores monitoram a rede para garantir que cada aumento não esteja causando efeitos adversos nos nós que a executam. Nenhuma outra bifurcação BPO na Mainnet está programada.
 
 ## Direções futuras {#future-directions}
 

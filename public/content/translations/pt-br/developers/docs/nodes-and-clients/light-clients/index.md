@@ -51,7 +51,7 @@ Até onde sabemos, nenhum deles é considerado pronto para produção ainda.
 
 Também há muito trabalho sendo feito para melhorar as maneiras pelas quais os clientes leves podem acessar os dados do Ethereum. Atualmente, os clientes leves dependem de solicitações RPC para nós completos usando um modelo cliente/servidor. A [Portal Network](/developers/docs/networking-layer/portal-network/) foi inicialmente projetada para fornecer esses dados a clientes leves em uma rede ponto a ponto, mas seu desenvolvimento agora se concentra em fornecer o histórico de blocos passados.
 
-Outros itens do [roteiro](/roadmap/), como uma nova árvore de estado (atualmente proposta como uma árvore binária na [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) e a [ausência de estado](/roadmap/statelessness/), eventualmente trarão as garantias de segurança dos clientes leves para o mesmo nível das dos clientes completos.
+Outros itens do [roteiro](/roadmap/), como uma nova árvore de estado (atualmente proposta como uma árvore binária particionada na [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) e a [ausência de estado](/roadmap/statelessness/), eventualmente trarão as garantias de segurança dos clientes leves para o mesmo nível das dos clientes completos.
 
 ## Leitura adicional {#further-reading}
 

@@ -65,7 +65,7 @@ Zayıf durumsuzluk, Ethereum düğümlerinin durum değişikliklerini doğrulama
 
 **Zayıf durumsuzlukta blok teklif etmek tam durum verilerine erişim gerektirir ancak blokları doğrulamak hiçbir durum verisi gerektirmez**
 
-Bunun gerçekleşmesi için Ethereum istemcilerinin öncelikle, verilere yönelik küçük "tanıkların" eşler arasında aktarılmasına ve blokları yerel veritabanlarına karşı doğrulamak yerine blokları doğrulamak için kullanılmasına olanak tanıyan, Ethereum durum verilerini depolamak için yeni bir veri yapısını benimsemesi gerekir. Mevcut teklif, daha önceki bir [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerini alan birleşik bir ikili ağaçtır ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)). [Teklifçi-oluşturucu ayrımı (PBS)](/roadmap/pbs/) da gereklidir çünkü bu, blok oluşturucuların daha güçlü donanıma sahip uzmanlaşmış düğümler olmasına olanak tanır ve tam durum verilerine erişim gerektirenler bunlardır.
+Bunun gerçekleşmesi için Ethereum istemcilerinin öncelikle, verilere yönelik küçük "tanıkların" eşler arasında aktarılmasına ve blokları yerel veritabanlarına karşı doğrulamak yerine blokları doğrulamak için kullanılmasına olanak tanıyan, Ethereum durum verilerini depolamak için yeni bir veri yapısını benimsemesi gerekir. Mevcut teklif, daha önceki bir [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerini alan bölümlenmiş bir ikili ağaçtır ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)). [Teklifçi-oluşturucu ayrımı (PBS)](/roadmap/pbs/) da gereklidir çünkü bu, blok oluşturucuların daha güçlü donanıma sahip uzmanlaşmış düğümler olmasına olanak tanır ve tam durum verilerine erişim gerektirenler bunlardır.
 
 <ExpandableCard title="Daha az blok teklifçisine güvenmek neden sorun değil?" eventCategory="/roadmap/statelessness" eventName="clicked why is it OK to rely on fewer block proposers?">
 
@@ -88,7 +88,7 @@ Güçlü durumsuzluk araştırmacılar tarafından incelenmiştir ancak şu anda
 
 ## Mevcut ilerleme {#current-progress}
 
-Kısmi geçmiş sonlanması Temmuz 2025'te kullanıma sunuldu ve yürütme istemcilerinin Birleşme'den önceki geçmişi atmasına olanak tanıdı. Zayıf durumsuzluk, sürekli geçmiş sonlanması ve durum zaman aşımı hala araştırma aşamasındadır ve bundan birkaç yıl sonra kullanıma sunulması beklenmektedir. Tüm bu tekliflerin uygulanacağının bir garantisi yoktur, örneğin, durum zaman aşımı önce uygulanırsa geçmiş sonlanmasını da uygulamaya gerek kalmayabilir. Ayrıca, ilk olarak tamamlanması gereken yeni bir durum ağacı (şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) içinde bir ikili ağaç olarak önerilmektedir) ve [Teklifçi-oluşturucu ayrımı (PBS)](/roadmap/pbs) gibi başka yol haritası öğeleri de vardır.
+Kısmi geçmiş sonlanması Temmuz 2025'te kullanıma sunuldu ve yürütme istemcilerinin Birleşme'den önceki geçmişi atmasına olanak tanıdı. Zayıf durumsuzluk, sürekli geçmiş sonlanması ve durum zaman aşımı hala araştırma aşamasındadır ve bundan birkaç yıl sonra kullanıma sunulması beklenmektedir. Tüm bu tekliflerin uygulanacağının bir garantisi yoktur, örneğin, durum zaman aşımı önce uygulanırsa geçmiş sonlanmasını da uygulamaya gerek kalmayabilir. Ayrıca, ilk olarak tamamlanması gereken yeni bir durum ağacı (şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) içinde bölümlenmiş bir ikili ağaç olarak teklif edilmektedir) ve [Teklifçi-oluşturucu ayrımı](/roadmap/pbs) gibi başka yol haritası öğeleri de vardır.
 
 ## Daha fazla bilgi {#further-reading}
 

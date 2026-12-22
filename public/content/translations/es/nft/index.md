@@ -97,7 +97,7 @@ La seguridad de Ethereum proviene de la [prueba de participación (PoS)](/glossa
 
 Los problemas de seguridad relacionados con los NFT suelen estar relacionados con estafas de phishing, vulnerabilidades de contratos inteligentes o errores del usuario (como exponer inadvertidamente claves privadas), lo que hace que una buena seguridad de la billetera sea fundamental para los propietarios de NFT.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Más sobre seguridad
 </ButtonLink>
 

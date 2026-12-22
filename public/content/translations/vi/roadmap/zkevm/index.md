@@ -99,7 +99,7 @@ Những triển khai này sử dụng các máy ảo dựa trên RISC-V để th
 
 Việc xác minh zkEVM L1 kết nối với một số hạng mục khác trong lộ trình Ethereum:
 
-- **Cây trạng thái mới**: Một cây nhị phân hợp nhất ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), được đề xuất thay thế cho thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó, sẽ cho phép các witness nhỏ hơn cho việc xác minh phi trạng thái và được thiết kế để dễ chứng minh hơn
+- **Cây trạng thái mới**: Một cây nhị phân được phân vùng ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), được đề xuất thay thế cho thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó, sẽ cho phép các witness nhỏ hơn cho việc xác minh phi trạng thái và được thiết kế để dễ chứng minh hơn
 - **[Tính phi trạng thái](/roadmap/statelessness/)**: zkEVM là một yếu tố hỗ trợ chính—với các bằng chứng ZK về việc thực thi, các nút không cần toàn bộ trạng thái để xác minh các khối
 - **[PBS](/roadmap/pbs/)**: Những người xây dựng khối có khả năng tích hợp việc tạo bằng chứng, hoặc một thị trường trình chứng minh riêng biệt có thể xuất hiện
 - **[Tính chung cuộc trong một slot](/roadmap/single-slot-finality/)**: Việc tạo bằng chứng nhanh hơn có thể cho phép tính chung cuộc trong một slot với các đảm bảo về mật mã học

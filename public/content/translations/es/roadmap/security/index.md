@@ -61,7 +61,7 @@ La Fundación Ethereum formó un **equipo de Seguridad Poscuántica** dedicado e
 
 Las [transacciones de marco (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) están [programadas para su inclusión en Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permitirían a las cuentas elegir cómo verificar las transacciones a través de la [abstracción de cuentas](/roadmap/account-abstraction/) nativa, dando a las billeteras un camino para adoptar firmas seguras contra ataques cuánticos. Ese es un paso, no una migración de toda la red.
 
-A diciembre de 2026, el [objetivo en la hoja de ruta poscuántica de Ethereum](https://pq.ethereum.org/plan/) es la primera mitad de 2027 para las transacciones resistentes a la computación cuántica en la Red principal, con el lado del validador listo para seguir. Este es un objetivo, no una fecha de actualización confirmada.
+A diciembre de 2026, el [objetivo en el plan poscuántico de Ethereum](https://pq.ethereum.org/plan/) es la primera mitad de 2027 para una capa base poscuántica de Ethereum, comenzando con cuentas opcionales seguras contra la computación cuántica en Hegotá. Aún no se ha elegido cómo los validadores cambiarán a firmas seguras contra la computación cuántica, ni en qué actualización. Estos son objetivos, no fechas de actualización confirmadas ni fechas límite para los usuarios de billeteras.
 
 <ExpandableCard title="¿Pueden las computadoras cuánticas robar mi ETH hoy?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 

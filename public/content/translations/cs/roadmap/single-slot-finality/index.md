@@ -57,7 +57,7 @@ Problém se škálováním agregace prostřednictvím zvyšování počtu valid�
 
 ## Současný pokrok {#current-progress}
 
-SSF je ve fázi výzkumu. Její nasazení se neočekává dříve než za několik let, pravděpodobně až po dalších podstatných vylepšeních, jako je nový stavový strom (v současnosti navrhovaný jako binární strom v [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)) a [danksharding](/roadmap/danksharding/).
+SSF je ve fázi výzkumu. Její nasazení se neočekává dříve než za několik let, pravděpodobně až po dalších podstatných vylepšeních, jako je nový stavový strom (v současnosti navrhovaný jako rozdělený binární strom v [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) a [danksharding](/roadmap/danksharding/).
 
 ## Další čtení {#further-reading}
 

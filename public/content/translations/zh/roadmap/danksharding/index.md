@@ -36,7 +36,9 @@ Proto-Danksharding，也称为 [EIP-4844](https://eips.ethereum.org/EIPS/eip-484
 
 ### 什么是 KZG？ {#what-is-kzg}
 
-KZG 代表 Kate-Zaverucha-Goldberg——这是一种将数据斑点缩减为小型[密码学“承诺”](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html)方案的三位[原作者](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11)的名字。必须验证汇总提交的数据斑点，以确保汇总没有不当行为。这涉及证明者重新执行斑点中的交易，以检查承诺是否有效。这在概念上与执行客户端使用默克尔证明（Merkle proofs）检查一层网络 (L1) 上以太坊交易有效性的方式相同。KZG 是一种将多项式方程拟合到数据的替代证明。承诺在一些秘密数据点上评估多项式。证明者将在数据上拟合相同的多项式，并在相同的值上对其进行评估，检查结果是否相同。这是一种验证数据的方法，它与一些汇总以及最终以太坊协议的其他部分所使用的零知识技术兼容。
+KZG 代表 Kate-Zaverucha-Goldberg——这是将数据斑点缩减为小型[密码学“承诺”](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html)方案的三位[原作者](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11)的名字。必须验证 Rollup 提交的数据斑点，以确保 Rollup 没有作恶。这涉及证明者重新执行斑点中的交易，以检查承诺是否有效。这在概念上与执行客户端使用默克尔证明检查一层网络上以太坊交易有效性的方式相同。KZG 是一种将多项式方程拟合到数据的替代证明。承诺在一些秘密数据点上评估多项式。证明者将对数据拟合相同的多项式，并在相同的值上对其进行评估，以检查结果是否相同。这是一种验证数据的方法，它与一些 Rollup 以及最终以太坊协议的其他部分所使用的零知识技术相兼容。
+
+KZG 承诺依赖于足够强大的量子计算机可以破解的数学原理。随着网络改变其密码学，以太坊研究人员正在探索[如何保持斑点数据可验证](/roadmap/security/quantum-resistance/#protecting-scaling-networks)。
 
 ### 什么是 KZG 仪式？ {#what-is-a-kzg-ceremony}
 
@@ -64,11 +66,11 @@ EIP-4844 KZG 仪式向公众开放，成千上万的人参与其中，添加了�
 
 丹克分片是始于 Proto-Danksharding 的汇总扩展的全面实现。丹克分片将为以太坊带来大量空间，供汇总转储其压缩的交易数据。这意味着以太坊将能够轻松支持数百个独立的汇总，并使每秒数百万笔交易成为现实。
 
-它的工作方式是将附加到区块的斑点从 Proto-Danksharding 中的六 (6) 个扩展到完整丹克分片中的 64 个。所需的其余更改都是对共识客户端运行方式的更新，以使它们能够处理新的大型斑点。其中一些更改已经出于独立于丹克分片的其他目的而列入路线图。例如，丹克分片要求已经实现了提议者-构建者分离 (PBS)。这是一项将构建区块和提议区块的任务分配给不同验证者的升级。同样，丹克分片需要数据可用性采样，但开发不存储太多历史数据的非常轻量级的客户端（“无状态客户端”）也需要它。
+完整的丹克分片将使以太坊每个区块处理比 Proto-Danksharding 更多的斑点数据。该设计将数据可用性采样（允许节点在不下载所有数据的情况下检查可用性）与[提议者-构建者分离](/roadmap/pbs/)（允许专门的构建者承担组装区块的工作）结合起来。协议内提议者-构建者分离 (ePBS) 计划在[格拉姆斯特丹升级](/roadmap/glamsterdam/#epbs)中进行。
 
 <ExpandableCard title="为什么丹克分片要求提议者-构建者分离？" eventCategory="/roadmap/danksharding" eventName="clicked why does danksharding require proposer-builder separation?">
 
-需要提议者-构建者分离 (PBS) 以防止单个验证者必须为 32MB 的斑点数据生成昂贵的承诺和证明。这会给家庭质押者带来太大的压力，并要求他们投资更强大的硬件，这会损害去中心化。相反，专门的区块构建者承担这项昂贵的计算工作。然后，他们将自己的区块提供给区块提议者进行广播。区块提议者只需选择最有利可图的区块。任何人都可以廉价且快速地验证斑点，这意味着任何普通验证者都可以检查区块构建者是否表现诚实。这允许在不牺牲去中心化的情况下处理大型斑点。行为不端的区块构建者可以简单地被逐出网络并被罚没——其他人将取代他们的位置，因为区块构建是一项有利可图的活动。
+专门的构建者可以承担组装和分发包含更多斑点数据的区块的工作。这使得验证者可以提议区块，而无需自己构建这些区块。验证者仍然根据协议规则检查区块。
 
 </ExpandableCard>
 
@@ -80,7 +82,11 @@ EIP-4844 KZG 仪式向公众开放，成千上万的人参与其中，添加了�
 
 ### 当前进展 {#current-progress}
 
-完整的丹克分片还需要几年的时间。与此同时，KZG 仪式已经结束，贡献超过 140,000 次，并且 Proto-Danksharding 的 [EIP](https://eips.ethereum.org/EIPS/eip-4844) 已经成熟。该提案已在所有测试网中全面实施，并于 2024 年 3 月随 Cancun-Deneb（“Dencun”）网络升级在主网上线。
+KZG 仪式已经结束，共有超过 140,000 次贡献，Proto-Danksharding 的 [EIP](https://eips.ethereum.org/EIPS/eip-4844) 已于 2024 年 3 月随 Cancun-Deneb（“Dencun”）网络升级在主网上线。
+
+下一步，[PeerDAS](/roadmap/fusaka/peerdas/) (EIP-7594) 已于 2025 年 12 月 3 日随[弗萨卡升级](/roadmap/fusaka/)上线。借助 PeerDAS，节点可以通过存储和采样斑点数据的子集来检查可用性。它们存储多少数据取决于其托管要求。随后，两次仅斑点参数 (BPO) 分叉提高了斑点容量：2025 年 12 月 9 日的 BPO1（目标 10，最大 15）和 2026 年 1 月 7 日的 BPO2（目标 14，最大 21）。
+
+完整的丹克分片仍然是一个研究目标。PeerDAS 对每个斑点单独应用纠删码；完整的丹克分片将在两个维度上扩展区块中所有斑点的数据（[FullDAS](https://ethresear.ch/t/fulldas-towards-massive-scalability-with-32mb-blocks-and-beyond/19529)），从而允许每个区块包含多得多的斑点数据。
 
 ### 延伸阅读 {#further-reading}
 

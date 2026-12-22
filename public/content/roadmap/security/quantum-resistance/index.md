@@ -14,7 +14,7 @@ template: roadmap
 
 No publicly demonstrated quantum computer can break Ethereum's cryptography. More powerful machines could one day break some of it, so Ethereum is preparing well in advance.
 
-As of December 2026, the [target in Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) is the first half of 2027 for quantum-resistant transactions on Mainnet. This is a target, not a fixed date. Wallets, apps and users will move to the new methods after that.
+As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. This is a target for the network, not a deadline for wallet users. Wallets, apps and users will move over time.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Upgrading early is like changing the locks before anyone has a key that fits. It
 
 ## How is Ethereum preparing? {#the-plan}
 
-Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that quantum computers are not known to break. The work covers three areas.
+Ethereum plans to replace the parts at risk with methods based on hash functions. This is a type of cryptography that Ethereum already uses, and that is expected to stay secure against quantum computers when used with large enough parameters. The work covers three areas.
 
 ### Protecting accounts {#protecting-accounts}
 
-A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
+A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Adding a new signature type is not enough on its own: the account's original key also has to be retired so it cannot bypass the new one. Changes [scheduled for the Hegotá upgrade](/roadmap/hegota/#other-scheduled-changes) are designed to make that possible. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
 
 ### Protecting the network {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
-[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
+[Layer 2](/layer-2/) networks publish data to Ethereum so anyone can check it. The method Ethereum uses to verify that data, [KZG commitments](/roadmap/danksharding/#what-is-kzg), could be broken by a quantum computer, so it will be replaced. Each layer 2 network will also need to upgrade its own systems, such as bridges and admin keys.
 
 ## When will the changes happen? {#timeline}
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-As of December 2026, [Ethereum's post-quantum roadmap](https://pq.ethereum.org/plan/) sets out these steps:
+As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets out these steps:
 
-- **Now**: Researchers and several independent teams are building and testing the new methods on test networks.
-- **First quarter of 2027 (planned)**: The first step, letting wallets adopt new signature types, is scheduled for the [Hegotá network upgrade](/roadmap/hegota/).
-- **First half of 2027 (target)**: Quantum-resistant transactions on Mainnet, with the upgrade for validators ready to follow.
+- **Now**: Research and client teams are testing the new methods on test networks.
+- **First quarter of 2027 (favored)**: The [Hegotá network upgrade](/roadmap/hegota/) is set to let accounts opt in to quantum-safe signatures. The Ethereum Foundation favors shipping it in this quarter, but core developers have not set a date. Wallets will need to support the new methods before people can use them.
+- **Validator signatures (not chosen yet)**: Hegotá is set to let validators register quantum-resistant keys alongside their current ones ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registering a key changes nothing on its own, but every validator will need to register one before the switch. How validators then switch over, and whether that happens in Izar or a later upgrade, is still being decided.
+- **First half of 2027 (target)**: A post-quantum Ethereum base layer, the target Ethlabs set on 8 December 2026.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
 
-None of these upgrades has a confirmed date yet. Check the roadmap for the latest.
+None of these upgrades has a confirmed date yet, and none is a deadline for wallet users.
 
 ## Do I need to do anything? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ If you hold a significant amount of ETH, or hold keys for others, check the late
 
 - **"Quantum computers can already steal crypto."** No publicly demonstrated quantum computer can break the signatures that protect Ethereum accounts.
 - **"Quantum computers will break all of Ethereum."** Only some of its cryptography is at risk. The hash functions that Ethereum's new methods use are not known to be breakable by quantum computers.
-- **"Ethereum will be fully quantum-resistant in the first half of 2027."** That is the current target for the network upgrades, not a fixed date. Wallets, apps and users will switch after that.
+- **"Everyone must switch wallets by the first half of 2027."** No. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets a target for Ethereum's base layer, not a deadline for all wallets, apps or users to switch. [Most holders do not need to act today](https://pq.ethereum.org/for-you/).
 - **"I need to buy a quantum-safe wallet or token."** There is nothing you need to buy. Be wary of anyone selling one.
 - **"I will have to move all my tokens to a new address."** The plan is to let you keep your account and change how it is secured.
 

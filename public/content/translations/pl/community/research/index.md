@@ -91,7 +91,7 @@ Większość bloków Ethereum jest obecnie składana przez niewielką liczbę wy
 
 ### Wzrost stanu i bezstanowość {#state-growth-and-statelessness}
 
-Każdy pełny węzeł przechowuje stan Ethereum, więc tempo, w jakim ten stan rośnie, wyznacza dolną granicę kosztów jego prowadzenia. W perspektywie krótkoterminowej badania koncentrują się na zmianie wyceny operacji tworzących stan oraz na wygasaniu historii, której węzły nie muszą już przechowywać. W dłuższej perspektywie planuje się zastąpienie szesnastkowego drzewa Merkle-Patricia w Ethereum drzewem binarnym, które generuje znacznie mniejsze dowody, oraz przejście w kierunku bezstanowości, tak aby węzeł mógł weryfikować bloki bez przechowywania całego stanu. Wcześniejsze prace w tym obszarze zakładały drzewa Verkle; obecna propozycja to zunifikowane drzewo binarne, które przenosi harmonogram gazu dla świadka określony dla tego wcześniejszego kierunku prac.
+Każdy pełny węzeł przechowuje stan Ethereum, więc tempo, w jakim ten stan rośnie, wyznacza dolną granicę kosztów jego prowadzenia. W perspektywie krótkoterminowej badania koncentrują się na zmianie wyceny operacji tworzących stan oraz na wygasaniu historii, której węzły nie muszą już przechowywać. W dłuższej perspektywie planuje się zastąpienie szesnastkowego drzewa Merkle Patricia w Ethereum drzewem binarnym, które generuje znacznie mniejsze dowody, oraz przejście w kierunku bezstanowości, tak aby węzeł mógł weryfikować bloki bez przechowywania całego stanu. Wcześniejsze prace w tym obszarze zakładały użycie drzew Verkle; obecna propozycja to partycjonowane drzewo binarne ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), które pozostawia cennik gazu bez zmian.
 
 #### Lektury uzupełniające {#background-reading-22}
 
@@ -100,8 +100,8 @@ Każdy pełny węzeł przechowuje stan Ethereum, więc tempo, w jakim ten stan r
 
 #### Najnowsze badania {#recent-research-22}
 
-- [EIP-7864: Stan Ethereum z wykorzystaniem zunifikowanego drzewa binarnego](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Zmiany kosztów gazu dla bezstanowości](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Partycjonowane drzewo binarne](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Migracja stanu offline do PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Dlaczego zdecentralizowany stan jest ważny dla Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Kryptografia postkwantowa {#post-quantum-cryptography}
@@ -248,7 +248,7 @@ Portfele Ethereum mogą być rozszerzeniami przeglądarki, aplikacjami na komput
 #### Lektury uzupełniające {#background-reading-7}
 
 - [Wprowadzenie do portfeli](/wallets/)
-- [Wprowadzenie do bezpieczeństwa portfeli](/security/)
+- [Wprowadzenie do bezpieczeństwa portfeli](/security/ethereum/)
 - [Abstrakcja konta](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Bezpieczeństwo na Ethresear.ch](https://ethresear.ch/c/security/25)

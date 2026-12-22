@@ -1101,7 +1101,7 @@ Inazalisha na kurudisha makadirio ya kiasi gani cha gesi kinahitajika ili kuruhu
 
 **Vigezo**
 
-Tazama vigezo vya [eth_call](#eth-call), isipokuwa kwamba sifa zote ni za hiari. Ikiwa hakuna kikomo cha gesi kilichobainishwa geth hutumia kikomo cha gesi cha kitalu kutoka kwenye kitalu kinachosubiri kama kikomo cha juu. Kutokana na hili, makadirio yaliyorejeshwa yanaweza yasiwe ya kutosha kutekeleza mwito/muamala wakati kiasi cha gesi ni kikubwa kuliko kikomo cha gesi cha kitalu kinachosubiri.
+Tazama vigezo vya [eth_call](#eth-call), isipokuwa kwamba sifa zote ni za hiari. Ikiwa hakuna kikomo cha gesi kilichobainishwa, kikomo cha juu ni kikomo cha gesi cha kitalu kilichochaguliwa (`latest` wakati hakuna kitalu kilichotolewa), kikidhibitiwa zaidi na kikomo chochote cha gesi cha itifaki kwa kila muamala (kama vile 2^24 ya [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) tangu Fusaka), kikomo cha gesi cha RPC cha nodi, na, ikiwa bei ya gesi imetolewa, kile ambacho salio la mtumaji linaweza kulipia. Kutokana na hili, makadirio yaliyorejeshwa yanaweza yasiwe ya kutosha kutekeleza mwito/muamala wakati unahitaji gesi zaidi ya kikomo hicho.
 
 **Inarejesha**
 

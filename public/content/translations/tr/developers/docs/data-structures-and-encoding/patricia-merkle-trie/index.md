@@ -11,7 +11,7 @@ Ethereum'un veri yapısı, PATRICIA'nın (Alfanümerik Olarak Kodlanmış Bilgil
 
 Bir Merkle Patricia Ağacı deterministik ve kriptografik olarak doğrulanabilirdir: Bir durum kökü oluşturmanın tek yolu, onu durumun her bir parçasından hesaplamaktır ve tamamen aynı olan iki durum, kök hash'i ve ona yol açan hash'ler karşılaştırılarak kolayca kanıtlanabilir (_bir Merkle kanıtı_). Aksine, aynı kök hash'ine sahip iki farklı durum yaratmanın hiçbir yolu yoktur ve durumu farklı değerlerle değiştirme girişimi farklı bir durum kök hash'i ile sonuçlanacaktır. Teorik olarak bu yapı, eklemeler, aramalar ve silmeler için `O(log(n))` verimliliğinin 'kutsal kasesini' sağlar.
 
-Ethereum, bu trie'yi şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) içinde birleşik bir ikili ağaç olarak önerilen yeni bir durum ağacı ile değiştirmeyi planlamaktadır. Bir [Verkle ağacı](/roadmap/verkle-trees/) kullanmaya yönelik daha önceki bir teklif bir kenara bırakılmıştır.
+Ethereum, bu trie'yi şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) kapsamında bölümlenmiş bir ikili ağaç olarak teklif edilen yeni bir durum ağacıyla değiştirmeyi planlıyor. Bir [Verkle ağacı](/roadmap/verkle-trees/) kullanmaya yönelik daha önceki bir teklif bir kenara bırakılmıştır.
 
 ## Ön Koşullar {#prerequisites}
 
@@ -22,7 +22,7 @@ Bu sayfayı daha iyi anlamak için [hash'ler](https://en.wikipedia.org/wiki/Hash
 Temel bir radix trie'sinde, her düğüm aşağıdaki gibi görünür:
 
 ```
-[i_0, i_1 ... i_n, value]
+    [i_0, i_1 ... i_n, value]
 ```
 
 Burada `i_0 ... i_n` alfabenin sembollerini (genellikle ikili veya onaltılı) temsil eder, `value` düğümdeki terminal değeridir ve `i_0, i_1 ... i_n` slotlarındaki değerler ya `NULL` ya da diğer düğümlere işaretçilerdir (bizim durumumuzda, hash'leridir). Bu, temel bir `(key, value)` deposu oluşturur.
@@ -170,7 +170,7 @@ Dört yol/değer çifti içeren bir trie istediğimizi varsayalım: `('do', 'ver
 İlk olarak, hem yolları hem de değerleri `bytes` formatına dönüştürüyoruz. Aşağıda, _yollar_ için gerçek bayt temsilleri `<>` ile gösterilirken, _değerler_ daha kolay anlaşılması için hala `''` ile gösterilen dizeler olarak gösterilmektedir (onlar da aslında `bytes` olacaktır):
 
 ```
-<64 6f> : 'verb'
+    <64 6f> : 'verb'
     <64 6f 67> : 'puppy'
     <64 6f 67 65> : 'coins'
     <68 6f 72 73 65> : 'stallion'
@@ -179,7 +179,7 @@ Dört yol/değer çifti içeren bir trie istediğimizi varsayalım: `('do', 'ver
 Şimdi, altta yatan veritabanında aşağıdaki anahtar/değer çiftleriyle böyle bir trie oluşturuyoruz:
 
 ```
-rootHash: [ <16>, hashA ]
+    rootHash: [ <16>, hashA ]
     hashA:    [ <>, <>, <>, <>, hashB, <>, <>, <>, [ <20 6f 72 73 65>, 'stallion' ], <>, <>, <>, <>, <>, <>, <>, <> ]
     hashB:    [ <00 6f>, hashC ]
     hashC:    [ <>, <>, <>, <>, <>, <>, hashD, <>, <>, <>, <>, <>, <>, <>, <>, <>, 'verb' ]

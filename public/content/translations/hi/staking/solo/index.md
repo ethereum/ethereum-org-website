@@ -63,7 +63,7 @@ summaryPoints:
 <ExpandableCard title="सुरक्षित कुंजी प्रबंधन" eventCategory="SoloStaking" eventName="clicked secure key management">
 जिस तरह निजी कुंजियाँ आपके इथेरियम पते को सुरक्षित करती हैं, उसी तरह आपको विशेष रूप से अपने सत्यापक के लिए कुंजियाँ उत्पन्न करने की आवश्यकता होगी। आपको यह समझना चाहिए कि किसी भी बीज वाक्यांश या निजी कुंजियों को सुरक्षित और संरक्षित कैसे रखा जाए।{' '}
 
-[इथेरियम सुरक्षा और घोटाले की रोकथाम](/security/)
+[इथेरियम सुरक्षा और घोटाले की रोकथाम](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="रखरखाव" eventCategory="SoloStaking" eventName="clicked maintenance">

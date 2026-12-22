@@ -33,9 +33,9 @@ Baca pembahasan mendalam tentang 7702 [di sini](/roadmap/pectra/7702/)
 
 ### Peningkatan saldo efektif maksimum {#7251}
 
-Saldo efektif validator saat ini adalah tepat 32 ETH. Ini adalah jumlah minimum yang diperlukan untuk berpartisipasi dalam konsensus tetapi pada saat yang sama merupakan jumlah maksimum yang dapat di-stake oleh satu validator.
+Sebelum Pectra, saldo efektif maksimum dari sebuah validator adalah 32 ETH. Itu adalah jumlah minimum yang diperlukan untuk berpartisipasi dalam konsensus tetapi pada saat yang sama merupakan jumlah maksimum yang dapat dihitung ke dalam stake satu validator. Total saldo validator dapat tumbuh di atas 32 ETH melalui imbalan, tetapi apa pun di atas 32 ETH tidak dihitung ke dalam saldo efektifnya dan tidak mendapatkan imbalan tambahan.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) menaikkan saldo efektif maksimum yang dimungkinkan menjadi 2048 ETH, yang berarti bahwa satu validator sekarang dapat melakukan staking antara 32 dan 2048 ETH. Alih-alih kelipatan 32, staker sekarang dapat memilih jumlah ETH arbitrer untuk di-stake dan menerima imbalan pada setiap 1 ETH di atas batas minimum. Misalnya, jika saldo validator bertambah dengan imbalan mereka menjadi 33 ETH, tambahan 1 ETH tersebut juga dianggap sebagai bagian dari saldo efektif dan menerima imbalan.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) menaikkan saldo efektif maksimum yang mungkin menjadi 2048 ETH untuk validator dengan kredensial penarikan `0x02` (majemuk), yang berarti bahwa validator semacam itu sekarang dapat melakukan stake antara 32 dan 2048 ETH. Validator dengan kredensial `0x01` tetap mempertahankan maksimum 32 ETH. Alih-alih kelipatan 32, staker sekarang dapat memilih jumlah ETH arbitrer untuk di-stake dan menerima imbalan pada setiap 1 ETH di atas batas minimum. Misalnya, jika saldo validator bertambah dengan imbalan mereka menjadi 33 ETH, tambahan 1 ETH tersebut juga dianggap sebagai bagian dari saldo efektif dan menerima imbalan.
 
 Namun, manfaat dari sistem imbalan yang lebih baik untuk validator hanyalah sebagian dari peningkatan ini. [Staker](/staking/) yang menjalankan beberapa validator sekarang dapat menggabungkannya menjadi satu, yang memungkinkan pengoperasian yang lebih mudah dan mengurangi beban jaringan. Karena setiap validator di Rantai suar mengirimkan tanda tangan di setiap Epok, persyaratan bandwidth tumbuh dengan lebih banyak validator dan sejumlah besar tanda tangan yang harus disebarkan. Menggabungkan validator akan mengurangi beban jaringan dan membuka opsi penskalaan baru sambil mempertahankan keamanan ekonomi yang sama.
 
@@ -55,13 +55,13 @@ Untuk mengatasi hal ini, [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) men
 
 ### Keluar yang dapat dipicu oleh lapisan eksekusi {#7002}
 
-Saat ini, keluar dari validator dan [menarik ETH yang di-stake](/staking/withdrawals/) adalah operasi lapisan konsensus yang mewajibkan kunci validator aktif, kunci BLS yang sama yang digunakan oleh validator untuk melakukan tugas aktif seperti atestasi. Kredensial penarikan adalah kunci dingin terpisah yang menerima stake yang keluar tetapi tidak dapat memicu keluar. Satu-satunya cara bagi staker untuk keluar adalah dengan mengirimkan pesan khusus ke jaringan Rantai suar yang ditandatangani menggunakan kunci validator aktif. Hal ini membatasi dalam skenario di mana kredensial penarikan dan kunci validator dipegang oleh entitas yang berbeda atau ketika kunci validator hilang.
+Sebelum Pectra, keluar dari validator dan [menarik ETH yang di-stake](/staking/withdrawals/) adalah operasi lapisan konsensus yang mewajibkan kunci validator aktif, kunci BLS yang sama yang digunakan oleh validator untuk melakukan tugas aktif seperti atestasi. Kredensial penarikan adalah kunci dingin terpisah yang menerima stake yang keluar tetapi tidak dapat memicu keluar. Satu-satunya cara bagi staker untuk keluar adalah dengan mengirimkan pesan khusus ke jaringan Rantai suar yang ditandatangani menggunakan kunci validator aktif. Hal ini membatasi dalam skenario di mana kredensial penarikan dan kunci validator dipegang oleh entitas yang berbeda atau ketika kunci validator hilang.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) memperkenalkan kontrak baru yang dapat digunakan untuk memicu keluar menggunakan kredensial penarikan lapisan eksekusi. Staker akan dapat keluar dari validator mereka dengan memanggil fungsi dalam kontrak khusus ini tanpa memerlukan kunci penandatanganan validator mereka atau akses ke Rantai suar sama sekali. Yang terpenting, mengaktifkan penarikan validator secara onchain memungkinkan protokol staking dengan asumsi kepercayaan yang berkurang terhadap operator node.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) memperkenalkan kontrak baru yang dapat digunakan untuk memicu keluar menggunakan kredensial penarikan lapisan eksekusi. Staker dapat keluar dari validator mereka dengan memanggil fungsi dalam kontrak khusus ini tanpa memerlukan kunci penandatanganan validator mereka atau akses ke Rantai suar sama sekali. Yang terpenting, mengaktifkan penarikan validator secara onchain memungkinkan protokol staking dengan asumsi kepercayaan yang berkurang terhadap operator node.
 
 ### Deposit validator secara onchain {#6110}
 
-Deposit validator saat ini diproses oleh [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) yang merupakan fungsi pada Rantai suar yang mengambil data dari lapisan eksekusi. Ini semacam utang teknis dari masa sebelum The Merge ketika Rantai suar adalah jaringan terpisah dan harus berurusan dengan reorganisasi Bukti Kerja (PoW). 
+Sebelum Pectra, deposit validator diproses oleh [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) yang merupakan fungsi pada Rantai suar yang mengambil data dari lapisan eksekusi. Ini semacam utang teknis dari masa sebelum The Merge ketika Rantai suar adalah jaringan terpisah dan harus berurusan dengan re-org Bukti Kerja. 
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) adalah cara baru untuk mengirimkan deposit dari lapisan eksekusi ke lapisan konsensus, yang memungkinkan pemrosesan instan dengan kompleksitas implementasi yang lebih sedikit. Ini adalah cara yang lebih aman untuk menangani deposit yang asli pada Ethereum yang telah digabungkan. Ini juga membantu mempersiapkan protokol untuk masa depan karena tidak mewajibkan deposit historis untuk melakukan bootstrap pada node, yang diperlukan untuk kedaluwarsa riwayat.
 
@@ -106,7 +106,7 @@ Ya, pembaruan Pectra mewajibkan pembaruan pada [klien eksekusi dan klien konsens
 - **Tidak Ada Tindakan yang Diperlukan untuk ETH Anda**: Setelah pembaruan Pectra Ethereum, tidak perlu mengonversi atau memperbarui ETH Anda. Saldo akun Anda akan tetap sama, dan ETH yang Anda pegang saat ini akan tetap dapat diakses dalam bentuknya yang ada setelah percabangan keras.
 - **Waspada Penipuan!** <Emoji text="⚠️" /> **siapa pun yang menginstruksikan Anda untuk "memperbarui" ETH Anda sedang mencoba menipu Anda.** Tidak ada yang perlu Anda lakukan sehubungan dengan pembaruan ini. Aset Anda akan tetap sama sekali tidak terpengaruh. Ingat, tetap mendapat informasi adalah pertahanan terbaik terhadap penipuan.
 
-[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/)
+[Lebih lanjut tentang mengenali dan menghindari penipuan](/security/scams/)
 
 ## Lebih suka belajar secara visual? {#visual-learner}
 

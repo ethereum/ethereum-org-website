@@ -41,6 +41,8 @@ L'abstraction de compte résout ce problème en utilisant un contrat intelligent
 
 Par exemple, des clés de sauvegarde peuvent être ajoutées à un portefeuille, permettant le remplacement de la clé si la clé principale est compromise. Chaque clé peut être sécurisée différemment ou distribuée entre des personnes de confiance, augmentant considérablement la sécurité. Des règles de portefeuille supplémentaires peuvent atténuer les dommages causés par l'exposition des clés, comme exiger plusieurs signatures pour les transactions de grande valeur ou restreindre les transactions à des adresses de confiance.
 
+Une règle qu'un compte intelligent peut modifier est la façon dont il vérifie une signature. Par exemple, un compte pourrait accepter une nouvelle méthode de signature tout en conservant la même adresse. Une ancienne clé qui a toujours l'autorisation de déplacer des fonds reste un moyen d'accès. [Comment Ethereum prépare les comptes pour les ordinateurs quantiques](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Une meilleure expérience utilisateur {#better-user-experience}
 
 L'abstraction de compte améliore grandement l'expérience utilisateur et la sécurité en prenant en charge les portefeuilles de contrats intelligents au niveau du protocole. Les développeurs peuvent innover librement, améliorant le regroupement des transactions pour plus de rapidité et d'efficacité. De simples échanges peuvent devenir des opérations en un clic, améliorant considérablement la facilité d'utilisation.
@@ -53,17 +55,20 @@ Actuellement, les portefeuilles de contrats intelligents sont difficiles à mett
 
 ### EIP-4337 : Abstraction de compte sans modification du protocole {#eip-4337-account-abstraction-without-protocol-changes}
 
-L'EIP-4337 permet la prise en charge native des portefeuilles de contrats intelligents sans modifier le protocole de base d'Ethereum. Il introduit des objets `UserOperation` rassemblés dans des lots de transactions par les validateurs, simplifiant ainsi le développement de portefeuilles. Le contrat EntryPoint de l'EIP-4337 a été déployé sur le réseau principal Ethereum le 1er mars 2023 et a facilité la création de plus de 26 millions de portefeuilles intelligents et de 170 millions d'UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) permet les portefeuilles de contrats intelligents sans modifier le protocole de base d'Ethereum. Les utilisateurs soumettent des objets `UserOperation`, que les assembleurs regroupent en transactions pour les inclure dans un bloc. Le contrat EntryPoint ERC-4337 a été déployé pour la première fois sur le réseau principal Ethereum en mars 2023.
 
 ## Progrès actuels {#current-progress}
 
-Dans le cadre de la mise à jour Pectra d'Ethereum, l'EIP-7702 est prévu pour le 7 mai 2025. L'EIP-4337 a été largement adopté, [avec plus de 26 millions de comptes intelligents déployés et plus de 170 millions d'UserOperations traitées](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) a été activé avec la mise à jour Pectra le 7 mai 2025, permettant aux EOA existants d'utiliser le code de contrats intelligents. L'EIP-4337 a été largement adopté ; le [tableau de bord d'adoption de l'ERC-4337](https://www.bundlebear.com/erc4337-overview/all) suit l'utilisation actuelle.
+
+La prochaine étape concerne les [transactions de trame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), qui permettent à un compte de décider par lui-même de ce qui compte comme une transaction valide et de la manière dont son gaz est payé. Les transactions de trame sont actuellement prévues pour la mise à jour Hegotá, qui n'a pas encore de date d'activation.
 
 ## Complément d'information {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Documentation de l'EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Documentation de l'EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Documentation de l'EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Tableau de bord de l'adoption de l'ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - [« Road to Account Abstraction » par Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog de Vitalik sur les portefeuilles à récupération sociale](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

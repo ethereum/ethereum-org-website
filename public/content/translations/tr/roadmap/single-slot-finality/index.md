@@ -57,7 +57,7 @@ Alt ağ başına doğrulayıcı sayısını artırarak birleştirmeyi ölçeklen
 
 ## Mevcut ilerleme {#current-progress}
 
-SSF araştırma aşamasındadır. Birkaç yıl daha kullanıma sunulması beklenmemektedir; muhtemelen yeni bir durum ağacı (şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) kapsamında bir ikili ağaç olarak önerilmektedir) ve [danksharding](/roadmap/danksharding/) gibi diğer önemli yükseltmelerden sonra gerçekleşecektir.
+SSF araştırma aşamasındadır. Birkaç yıl daha kullanıma sunulması beklenmemektedir ve muhtemelen yeni bir durum ağacı (şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) kapsamında bölümlenmiş bir ikili ağaç olarak önerilmektedir) ile [danksharding](/roadmap/danksharding/) gibi diğer önemli güncellemelerin ardından gelecektir.
 
 ## Daha fazla bilgi {#further-reading}
 

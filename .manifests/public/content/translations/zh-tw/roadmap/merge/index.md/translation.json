@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "locale": "zh-tw",
-  "translatedAt": "2026-06-19T23:42:20.112Z",
-  "englishManifestHash": "256c8a0080ae",
+  "translatedAt": "2026-12-20T15:26:03.941Z",
+  "englishManifestHash": "8c8f9e1df630",
   "placeholderOrder": [
     "LINK-7557df",
     "LINK-a21a82",
@@ -11,7 +11,7 @@
     "LINK-1baecb",
     "LINK-2655ce",
     "LINK-ee43a0",
-    "LINK-dd9e76",
+    "LINK-a44bda",
     "COMPONENT-f9d517",
     "CODE-b64eec",
     "CODE-b64eec",
@@ -20,7 +20,7 @@
     "HTMLTAG-030613",
     "LINK-a1f74a",
     "LINK-ebe6d6",
-    "COMPONENT-3fdce8",
+    "COMPONENT-79214b",
     "LINK-cdc605",
     "COMPONENT-64a3ab",
     "HTMLTAG-0e9c8f",
@@ -29,11 +29,17 @@
     "COMPONENT-a59630",
     "COMPONENT-42e9c6",
     "LINK-8ee4c0",
-    "COMPONENT-dcc83d",
+    "COMPONENT-33230f",
+    "CODE-b51c80",
+    "LINK-1a594f",
+    "CODE-e6bdd4",
+    "LINK-f49a4c",
     "LINK-5bf45f",
     "LINK-1baecb",
     "LINK-335470",
-    "LINK-f9bc7f"
+    "LINK-f9bc7f",
+    "LINK-076ea9",
+    "LINK-231e42"
   ],
   "placeholderMap": {
     "COMPONENT-f9d517": {
@@ -70,7 +76,7 @@
         "href": "https://blog.ethereum.org/2021/11/29/how-the-merge-impacts-app-layer"
       }
     },
-    "COMPONENT-3fdce8": {
+    "COMPONENT-79214b": {
       "type": "component",
       "values": {
         "componentName": "ExpandableCard",
@@ -129,11 +135,35 @@
         "url": "/staking/withdrawals/"
       }
     },
-    "COMPONENT-dcc83d": {
+    "COMPONENT-33230f": {
       "type": "component",
       "values": {
         "componentName": "ExpandableCard",
         "title": "Misconception: &quot;Now that The Merge is complete, and withdrawals are enabled, stakers could all exit at once.&quot;"
+      }
+    },
+    "CODE-b51c80": {
+      "type": "inline-code",
+      "values": {
+        "content": "0x01"
+      }
+    },
+    "CODE-e6bdd4": {
+      "type": "inline-code",
+      "values": {
+        "content": "0x02"
+      }
+    },
+    "LINK-1a594f": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/pectra/maxeb/"
+      }
+    },
+    "LINK-f49a4c": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/merge/issuance/#cl-issuance-post-merge"
       }
     },
     "LINK-7557df": {
@@ -178,10 +208,10 @@
         "url": "/roadmap/merge/issuance/"
       }
     },
-    "LINK-dd9e76": {
+    "LINK-a44bda": {
       "type": "link",
       "values": {
-        "url": "/security/#eth2-token-scam"
+        "url": "/security/scams/#fake-upgrades-and-migrations"
       }
     },
     "LINK-a1f74a": {
@@ -213,11 +243,23 @@
       "values": {
         "url": "/layer-2/"
       }
+    },
+    "LINK-076ea9": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/danksharding/"
+      }
+    },
+    "LINK-231e42": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/fusaka/peerdas/"
+      }
     }
   },
   "sections": {
     "_all": {
-      "translatedAt": "2026-06-19T23:42:20.112Z",
+      "translatedAt": "2026-12-20T15:26:03.941Z",
       "status": "success"
     }
   }

@@ -97,7 +97,7 @@ Ethereum'un güvenliği [Hisse Kanıtı'ndan (PoS)](/glossary/#pos) gelir. Siste
 
 NFT'lerle ilgili güvenlik sorunları çoğunlukla kimlik avı dolandırıcılıkları, akıllı sözleşme güvenlik açıkları veya kullanıcı hatalarıyla (özel anahtarları yanlışlıkla ifşa etmek gibi) ilgilidir ve bu da iyi bir cüzdan güvenliğini NFT sahipleri için kritik hale getirir.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Güvenlik hakkında daha fazlası
 </ButtonLink>
 

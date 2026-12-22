@@ -47,7 +47,7 @@ Dua peningkatan tingkat protokol mengatasi masalah ini bersama-sama:
 
 [**EIP-8141 (Transaksi Frame)**](https://eips.ethereum.org/EIPS/eip-8141) memperkenalkan jenis transaksi baru yang membagi transaksi menjadi beberapa segmen untuk validasi tanda tangan dan otorisasi biaya, serta untuk instruksi transaksi yang sebenarnya. Transaksi frame memungkinkan [akun pintar](/roadmap/account-abstraction/) untuk menentukan skema tanda tangan mereka sendiri dan menggunakan kontrak eksternal untuk menutupi biaya gas. Aturan sandboxing yang ketat di mempool mencegah transaksi ini membuka jaringan terhadap serangan penolakan layanan (denial-of-service).
 
-Transaksi frame dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/) Ethereum sebagai salah satu fitur utamanya, peningkatan jaringan berikutnya setelah [peningkatan Glamsterdam](/roadmap/glamsterdam/) yang akan datang. Peningkatan yang sama juga akan memungkinkan akun pintar untuk mengadopsi [tanda tangan tahan kuantum](/roadmap/security/quantum-resistance/) sebelum transisi jaringan pasca-kuantum penuh selesai.
+Transaksi frame dijadwalkan untuk [peningkatan Hegotá](https://forkcast.org/upgrade/hegota/) Ethereum sebagai salah satu fitur utamanya, peningkatan jaringan berikutnya setelah [peningkatan Glamsterdam](/roadmap/glamsterdam/) yang akan datang. Transaksi frame juga dapat memungkinkan akun untuk memverifikasi [tanda tangan tahan kuantum](/roadmap/security/quantum-resistance/#protecting-accounts). Mengubah cara pembayaran diotorisasi tidak dengan sendirinya menyembunyikan pengirim atau jumlahnya.
 
 <ExpandableCard title="Bagaimana transaksi frame (EIP-8141) memungkinkan privasi?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 

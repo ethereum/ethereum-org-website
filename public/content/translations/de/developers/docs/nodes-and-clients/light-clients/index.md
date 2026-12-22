@@ -51,7 +51,7 @@ Nach unserem Kenntnisstand gilt noch keiner davon als produktionsreif.
 
 Es wird auch viel daran gearbeitet, die Möglichkeiten zu verbessern, wie Light-Clients auf Ethereum-Daten zugreifen können. Derzeit sind Light-Clients auf RPC-Anfragen an Full Nodes angewiesen, die ein Client/Server-Modell verwenden. Das [Portal-Netzwerk](/developers/docs/networking-layer/portal-network/) wurde ursprünglich entwickelt, um diese Daten für Light-Clients über ein Peer-to-Peer-Netzwerk bereitzustellen, aber seine Entwicklung konzentriert sich nun auf die Bereitstellung der Historie vergangener Blöcke.
 
-Andere Punkte auf der [Roadmap](/roadmap/), wie ein neuer Zustandsbaum (derzeit als Binärbaum in [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) vorgeschlagen) und [Zustandslosigkeit](/roadmap/statelessness/), werden die Sicherheitsgarantien von Light-Clients letztendlich an die von Full-Clients angleichen.
+Andere Punkte auf der [Roadmap](/roadmap/), wie ein neuer Zustandsbaum (derzeit als partitionierter Binärbaum in [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) vorgeschlagen) und [Zustandslosigkeit](/roadmap/statelessness/), werden die Sicherheitsgarantien von Light-Clients letztendlich an die von Full-Clients angleichen.
 
 ## Weiterführende Literatur {#further-reading}
 

@@ -27,9 +27,9 @@ La mise à jour Fusaka n'est qu'une étape parmi les objectifs de développement
 
 #### PeerDAS {#peerdas}
 
-C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 (L2) publient actuellement leurs données sur Ethereum sous forme de blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existaient. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données devient insoutenable en termes de ressources.
+C'est la _tête d'affiche_ du fork Fusaka, la fonctionnalité principale ajoutée dans cette mise à jour. Les couches 2 (L2) publient actuellement leurs données sur Ethereum sous forme de blobs, le type de données éphémère créé spécifiquement pour les couches 2. Avant Fusaka, chaque nœud complet devait stocker chaque blob pour s'assurer que les données existent. À mesure que le débit des blobs augmente, devoir télécharger toutes ces données deviendrait intenable en termes de ressources.
 
-Avec l'[échantillonnage de la disponibilité des données](https://notes.ethereum.org/@fradamt/das-fork-choice), au lieu de devoir stocker toutes les données des blobs, chaque nœud sera responsable d'un sous-ensemble des données de blob. Les blobs sont distribués de manière uniformément aléatoire sur les nœuds du réseau, chaque nœud complet ne détenant qu'un huitième (1/8) des données, ce qui permet une mise à l'échelle théorique jusqu'à 8x. Pour garantir la disponibilité des données, n'importe quelle portion des données peut être reconstruite à partir de n'importe quel 50 % existant de l'ensemble, avec des méthodes qui réduisent la probabilité de données erronées ou manquantes à un niveau cryptographiquement négligeable (\~une sur 10<sup>20</sup> à une sur 10<sup>24</sup>).
+Avec [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), les données de blob étendues sont divisées en colonnes. Les nœuds stockent les colonnes qui leur sont assignées et échantillonnent des colonnes supplémentaires auprès de leurs pairs pour vérifier la disponibilité. Les exigences de conservation varient selon le nœud, et n'importe quelle moitié des colonnes suffit pour reconstruire l'intégralité des données.
 
 Cela permet de maintenir les exigences matérielles et de bande passante des nœuds à un niveau acceptable tout en permettant la mise à l'échelle des blobs, ce qui se traduit par une plus grande capacité de mise à l'échelle avec des frais réduits pour les couches 2.
 
@@ -51,7 +51,7 @@ Ces mises à jour coordonnées incluent généralement beaucoup de changements, 
 
 Les forks de paramètres de blob uniquement peuvent être définis par les clients, de la même manière que d'autres configurations comme la limite de gaz. Entre les mises à jour majeures d'Ethereum, les clients peuvent convenir d'augmenter les blobs `target` et `max` à, par exemple, 9 et 12, puis les opérateurs de nœuds se mettront à jour pour participer à ce petit fork. Ces forks de paramètres de blob uniquement peuvent être configurés à tout moment.
 
-Lorsque les blobs ont été ajoutés pour la première fois au réseau lors de la mise à jour Dencun, la cible était de 3. Cela a été augmenté à 6 dans Pectra et, après Fusaka, cela peut maintenant être augmenté à un rythme soutenable indépendamment de ces mises à jour majeures du réseau.
+Lorsque les blobs ont été ajoutés pour la première fois au réseau lors de la mise à jour Dencun, la cible était de 3. Elle a été augmentée à 6 dans Pectra. Depuis Fusaka, elle peut être augmentée à un rythme soutenable indépendamment de ces mises à jour majeures du réseau : BPO1 le 9 décembre 2025 (cible 10, max 15) et BPO2 le 7 janvier 2026 (cible 14, max 21).
 
 ![Graphique montrant le nombre moyen de blobs par bloc et l'augmentation des cibles avec les mises à jour](./average-blob-count-per-block.webp)
 
@@ -197,7 +197,7 @@ Oui, la mise à jour Fusaka nécessite des mises à jour à la fois des [clients
 - **Aucune action requise pour votre ETH** : Suite à la mise à jour Fusaka d'Ethereum, il n'est pas nécessaire de convertir ou de mettre à niveau votre ETH. Les soldes de vos comptes resteront les mêmes, et l'ETH que vous détenez actuellement restera accessible dans sa forme existante après le hard fork.
 - **Méfiez-vous des arnaques !** <Emoji text="⚠️" /> **Toute personne vous demandant de « mettre à niveau » votre ETH essaie de vous arnaquer.** Vous n'avez rien à faire en rapport avec cette mise à jour. Vos actifs resteront totalement intacts. N'oubliez pas que rester informé est la meilleure défense contre les arnaques.
 
-[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/)
+[En savoir plus sur la reconnaissance et l'évitement des arnaques](/security/scams/)
 
 ### Pourquoi des zèbres ? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -217,14 +217,14 @@ En tant qu'utilisateur ou validateur, vous n'avez pas besoin de mettre à jour v
 
 ### Quel est le calendrier des BPO ? {#what-is-the-bpo-schedule}
 
-Le calendrier exact des mises à jour BPO sera déterminé avec les versions de Fusaka. Suivez les [annonces du protocole](https://blog.ethereum.org/category/protocol) et les notes de version de vos clients.
-
-Exemple de ce à quoi cela pourrait ressembler :
+Fusaka a été livré avec deux forks BPO prévus, tous deux désormais actifs sur le Réseau principal :
 
 - Avant Fusaka : cible 6, max 9
-- À l'activation de Fusaka : cible 6, max 9
-- BPO1, quelques semaines après l'activation de Fusaka : cible 10, max 15, augmentation de deux tiers
-- BPO2, quelques semaines après BPO1 : cible 14, max 21
+- À l'activation de Fusaka (3 décembre 2025) : cible 6, max 9
+- BPO1 (9 décembre 2025) : cible 10, max 15
+- BPO2 (7 janvier 2026) : cible 14, max 21
+
+Aucun autre fork BPO n'est prévu sur le Réseau principal. Toute augmentation future sera annoncée dans les [Annonces du protocole](https://blog.ethereum.org/category/protocol) et les notes de version de vos clients.
 
 ### Cela réduira-t-il les frais sur Ethereum (couche 1) {#will-this-lower-gas}
 
@@ -241,27 +241,27 @@ Ce changement ne modifie pas le fonctionnement de votre client validateur, cepen
 
 ### Comment Fusaka affecte-t-il les exigences de bande passante pour les nœuds et les validateurs ? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-PeerDAS apporte un changement significatif dans la façon dont les nœuds transmettent les données de blob. Toutes les données sont divisées en morceaux appelés colonnes sur 128 sous-réseaux, les nœuds ne s'abonnant qu'à certains d'entre eux. La quantité de colonnes de sous-réseau que les nœuds doivent conserver dépend de leur configuration et du nombre de validateurs connectés. Les exigences réelles en matière de bande passante dépendront de la quantité de blobs autorisés sur le réseau et du type de nœud. Au moment de l'activation de Fusaka, la cible de blobs reste la même qu'auparavant, mais avec PeerDAS, les opérateurs de nœuds peuvent constater une diminution de leur utilisation du disque pour les blobs et du trafic réseau. À mesure que les BPO configurent un plus grand nombre de blobs sur le réseau, la bande passante nécessaire augmentera avec chaque BPO.
+PeerDAS modifie la façon dont les nœuds reçoivent les données de blob. Les nœuds s'abonnent à un sous-ensemble de 128 sous-réseaux de colonnes, en fonction de leur configuration et des validateurs qu'ils servent. Fusaka a maintenu la cible de blobs à 6 lorsque PeerDAS a été mis en ligne. BPO1 et BPO2 ont ensuite augmenté la cible à 10 et 14 respectivement, avec un maximum de 21 blobs par bloc après BPO2. La bande passante réelle dépend de l'utilisation des blobs, des exigences de conservation et du fait que l'opérateur construise ou non des blocs localement.
 
-Les exigences des nœuds restent dans les [marges recommandées](https://eips.ethereum.org/EIPS/eip-7870) même après les BPO de Fusaka.
+Consultez les [recommandations matérielles](https://eips.ethereum.org/EIPS/eip-7870) pour obtenir des conseils sur le provisionnement d'un nœud.
 
 #### Nœuds complets {#full-nodes}
 
-Les nœuds réguliers sans aucun validateur ne s'abonneront qu'à 4 sous-réseaux, assurant la conservation d'un huitième (1/8) des données d'origine. Cela signifie qu'avec la même quantité de données de blob, la bande passante du nœud pour les télécharger serait réduite d'un facteur huit (8). L'utilisation du disque et la bande passante de téléchargement des blobs pour un nœud complet normal pourraient diminuer d'environ 80 %, pour n'atteindre que quelques Mo.
+Un nœud complet sans validateurs conserve 4 des 128 colonnes et peut vérifier la disponibilité des blobs sans télécharger chaque colonne. Il peut également choisir de stocker plus que le minimum.
 
 #### Stakers en solo {#solo-stakers}
 
-Si le nœud est utilisé pour un client validateur, il doit conserver plus de colonnes et donc traiter plus de données. Avec l'ajout d'un validateur, le nœud s'abonne à au moins 8 sous-réseaux de colonnes et traite donc deux fois plus de données qu'un nœud régulier, mais toujours moins qu'avant Fusaka. Si le solde du validateur est supérieur à 287 ETH, il s'abonnera à de plus en plus de sous-réseaux.
+Un nœud servant des validateurs conserve au moins 8 colonnes. Au-dessus de 256 ETH de solde effectif total, il conserve une colonne supplémentaire pour chaque tranche de 32 ETH supplémentaires.
 
-Pour un staker en solo, cela signifie que son utilisation du disque et sa bande passante de téléchargement diminueront d'environ 50 %. Cependant, pour construire des blocs localement et envoyer tous les blobs sur le réseau, une plus grande bande passante d'envoi est nécessaire. Les constructeurs locaux auront besoin d'une bande passante d'envoi 2 à 3 fois supérieure à celle d'avant au moment de Fusaka et avec la cible BPO2 de 15/21 blobs, la bande passante d'envoi finale nécessaire devra être environ 5 fois plus élevée, à 100 Mbps.
+Les opérateurs qui construisent des blocs localement ont également besoin de suffisamment de bande passante montante pour distribuer les blobs dans leurs blocs.
 
 #### Grands validateurs {#large-validators}
 
-Le nombre de sous-réseaux abonnés augmente avec l'ajout de solde et de validateurs au nœud. Par exemple, autour de 800 ETH de solde, le nœud conserve 25 colonnes et aura besoin d'environ 30 % de bande passante de téléchargement en plus qu'auparavant. L'envoi nécessaire augmente de la même manière que pour les nœuds réguliers et au moins 100 Mbps sont nécessaires.
+À mesure que le solde effectif total servi par un nœud augmente, il doit stocker plus de colonnes et a besoin de plus de bande passante et d'espace disque.
 
-À 4096 ETH, soit 2 validateurs au solde maximum, le nœud devient un « supernœud » qui conserve toutes les colonnes, et donc télécharge et stocke tout. Ces nœuds guérissent activement le réseau en restituant les données manquantes, mais nécessitent également beaucoup plus de bande passante et de stockage. La cible finale de blobs étant 6 fois plus élevée qu'auparavant, les supernœuds devront stocker environ 600 Go de données de blob supplémentaires et disposer d'une bande passante de téléchargement soutenue plus rapide, d'environ 20 Mbps.
+À 4096 ETH de solde effectif total, le nœud devient un supernœud qui stocke les 128 colonnes. Les supernœuds peuvent aider leurs pairs à récupérer les données manquantes, mais ont besoin de plus de bande passante et de stockage que les nœuds qui stockent un sous-ensemble.
 
-[Lisez plus de détails sur les exigences attendues.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Lisez les estimations de bande passante avant le lancement.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Quels changements de l'EVM sont implémentés ? {#what-evm-changes-are-implemented}
 

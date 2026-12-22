@@ -97,7 +97,7 @@ Die Sicherheit von Ethereum beruht auf [Proof-of-Stake (PoS)](/glossary/#pos). D
 
 Sicherheitsprobleme im Zusammenhang mit NFTs hängen meist mit Phishing-Betrug, Schwachstellen in Smart Contracts oder Benutzerfehlern (wie dem versehentlichen Offenlegen privater Schlüssel) zusammen, was eine gute Wallet-Sicherheit für NFT-Besitzer entscheidend macht.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   Mehr zum Thema Sicherheit
 </ButtonLink>
 

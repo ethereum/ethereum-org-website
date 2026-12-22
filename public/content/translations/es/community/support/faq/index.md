@@ -63,7 +63,7 @@ Las transacciones en Ethereum pueden atascarse cuando la tarifa de gas que estab
 
 Los sorteos de Ethereum son estafas diseñadas para robar tus ETH. No te dejes tentar por ofertas que parecen demasiado buenas para ser verdad. Si envías ETH a una dirección de sorteo, no recibirás ningún premio y no podrás recuperar tus fondos.
 
-[Más sobre la prevención de estafas](/security/#common-scams)
+[Más sobre la prevención de estafas](/security/scams/)
 
 ## ¿Cómo hago staking de ETH? {#how-to-stake}
 

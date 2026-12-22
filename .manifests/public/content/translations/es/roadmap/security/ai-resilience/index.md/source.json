@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/ai-resilience/index.md",
-  "generatedAt": "2026-12-13T15:01:59.036Z",
-  "rootHash": "80356f0b7b9a",
+  "generatedAt": "2026-12-20T15:27:33.745Z",
+  "rootHash": "511680f98a13",
   "tree": {
-    "contentHash": "7f13981b9cd7",
-    "anchorHash": "f2fcacf3e3e6",
+    "contentHash": "d2f479b65137",
+    "anchorHash": "bdccbc052310",
     "children": {
       "frontmatter:title": {
         "contentHash": "19f3c2dd3ced",
@@ -95,7 +95,7 @@
         ]
       },
       "what-ai-changes": {
-        "contentHash": "c98bdda7c218",
+        "contentHash": "d61b63c62392",
         "anchorHash": "7f2fffe57ee0",
         "labelHash": "bd1a2df3fa43",
         "children": {
@@ -145,7 +145,7 @@
             ]
           },
           "weakening-the-math": {
-            "contentHash": "b0e3256b8339",
+            "contentHash": "f9a9595d5805",
             "anchorHash": "4b9f7d802648",
             "labelHash": "2ad6b280c7a1",
             "children": {
@@ -154,7 +154,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:0": {
-                "contentHash": "c0c6a0631ce2",
+                "contentHash": "3f8fec31025b",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -174,7 +174,7 @@
         ]
       },
       "how-ethereum-is-responding": {
-        "contentHash": "f43b6da6f970",
+        "contentHash": "2a069e96af71",
         "anchorHash": "92ec1df54c05",
         "labelHash": "bd9349acebce",
         "children": {
@@ -187,7 +187,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "conservative-cryptography": {
-            "contentHash": "93cbbbee24f6",
+            "contentHash": "66a60c03ef09",
             "anchorHash": "da2b10dea77d",
             "labelHash": "38bf52b7071a",
             "children": {
@@ -196,7 +196,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:2": {
-                "contentHash": "9b97ea773da1",
+                "contentHash": "4ee11877f89a",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
@@ -226,7 +226,7 @@
             ]
           },
           "formal-verification": {
-            "contentHash": "527a73d24fd2",
+            "contentHash": "58f196555f68",
             "anchorHash": "4b9f7d802648",
             "labelHash": "112a665937b5",
             "children": {
@@ -235,7 +235,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:0": {
-                "contentHash": "aac45e77d526",
+                "contentHash": "37622496f26f",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -284,7 +284,7 @@
             ]
           },
           "independent-teams": {
-            "contentHash": "f29497329fcc",
+            "contentHash": "59bc265001c9",
             "anchorHash": "4da4d5f5f722",
             "labelHash": "47edaf998987",
             "children": {
@@ -301,7 +301,7 @@
                 "anchorHash": "63aedaf4407d"
               },
               "prose:3": {
-                "contentHash": "4ded9f4fe38c",
+                "contentHash": "c7df5e208a4b",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:1": {
@@ -372,8 +372,8 @@
         ]
       },
       "timeline": {
-        "contentHash": "83c7d1bfa879",
-        "anchorHash": "58a0c981a283",
+        "contentHash": "24fac10f9d03",
+        "anchorHash": "014ef14ef25d",
         "labelHash": "9dcff98e275f",
         "children": {
           "_label": {
@@ -389,12 +389,12 @@
             "anchorHash": "87b506f103b2"
           },
           "prose:3": {
-            "contentHash": "c15101267a2f",
+            "contentHash": "3f3c9409d01f",
             "anchorHash": "e3b0c44298fc"
           },
           "html-tag:1": {
-            "contentHash": "e834ebdf3b8f",
-            "anchorHash": "4b6a1a88b6bf"
+            "contentHash": "a8a0907e5add",
+            "anchorHash": "3fd82e1524a4"
           }
         },
         "childrenOrder": [
@@ -507,7 +507,7 @@
         ]
       },
       "further-reading": {
-        "contentHash": "701c430db94c",
+        "contentHash": "61e01e15987a",
         "anchorHash": "7298d424bb5b",
         "labelHash": "4082f515b2f4",
         "children": {
@@ -576,7 +576,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "link:7": {
-            "contentHash": "a2781d6a60ad",
+            "contentHash": "e95c68452a79",
             "anchorHash": "65830188ad79"
           },
           "prose:20": {
@@ -661,5 +661,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

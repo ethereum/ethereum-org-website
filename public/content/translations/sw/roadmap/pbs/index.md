@@ -1,19 +1,19 @@
 ---
 title: Utengano wa mpendekezaji na mjengaji
-description: Jifunze jinsi na kwa nini wathibitishaji wa Ethereum watagawanya majukumu yao ya kujenga kitalu na kutangaza kitalu.
+description: Jifunze jinsi na kwa nini wathibitishaji wa Ethereum hutenganisha ujenzi wa kitalu na upendekezaji wa kitalu, na jinsi PBS iliyowekwa rasmi (ePBS) inavyoleta hili kwenye itifaki.
 lang: sw
 template: roadmap
 ---
 
-Wathibitishaji wa [Ethereum](/) wa sasa wanaunda _na_ kutangaza vitalu. Wanakusanya pamoja miamala ambayo wamesikia kupitia mtandao wa tetesi na kuifunga katika kitalu ambacho kinatumwa kwa wenzao kwenye mtandao wa Ethereum. **Utengano wa mpendekezaji na mjengaji (PBS)** unagawanya majukumu haya kwa wathibitishaji wengi. Wajenga kizuizi wanakuwa na jukumu la kuunda vitalu na kuvitoa kwa mpendekezaji wa bloku katika kila sloti. Mpendekezaji wa bloku hawezi kuona yaliyomo kwenye kitalu, anachagua tu kile chenye faida zaidi, akipokea ada kutoka kwa mjenga kizuizi (au mjenzi analipa zabuni kwa mpendekezaji) kabla ya kutuma kitalu kwa wenzao.
+Katika [Ethereum](/), mthibitishaji huchaguliwa kupendekeza kitalu katika kila sloti. Mpendekezaji anaweza kujenga kitalu hicho ndani ya mfumo wake au kukipata kutoka kwa mjenzi maalum. Mgawanyo huu unaitwa **utengano wa mpendekezaji na mjengaji (PBS)**. Kwenye Mtandao Mkuu leo, wathibitishaji wanaweza kutumia [MEV-Boost](https://github.com/flashbots/mev-boost) kupokea zabuni kupitia wapatanishi nje ya itifaki ya Ethereum.
 
-Hili ni sasisho muhimu kwa sababu kadhaa. Kwanza, linaunda fursa za kuzuia udhibiti wa miamala katika kiwango cha itifaki. Pili, linazuia wathibitishaji wa ridhaa kushindwa na wachezaji wa kitaasisi ambao wanaweza kuboresha zaidi faida ya ujenzi wao wa kitalu. Tatu, inasaidia katika kuongeza uwezo wa Ethereum kwa kuwezesha sasisho za danksharding.
+Kuleta PBS kwenye itifaki (ePBS) ni muhimu kwa sababu kadhaa. Kwanza, inaweza kufanya kazi pamoja na orodha za ujumuishaji kupinga udhibiti wa miamala katika kiwango cha itifaki. Pili, linazuia wathibitishaji wa ridhaa kushindwa na wachezaji wa kitaasisi ambao wanaweza kuboresha zaidi faida ya ujenzi wao wa kitalu. Tatu, inasaidia katika kuongeza uwezo wa Ethereum kwa kuwezesha sasisho za danksharding.
 
 ## PBS na upinzani wa udhibiti {#pbs-and-censorship-resistance}
 
-Kutenganisha wajenga kizuizi na wapendekezaji wa bloku kunafanya iwe vigumu sana kwa wajenga kizuizi kudhibiti miamala. Hii ni kwa sababu vigezo tata vya ujumuishaji vinaweza kuongezwa ambavyo vinahakikisha hakuna udhibiti uliofanyika kabla ya kitalu kupendekezwa. Kwa kuwa mpendekezaji wa bloku ni chombo tofauti na mjenga kizuizi, anaweza kuchukua jukumu la mlinzi dhidi ya wajenga kizuizi wanaodhibiti.
+Kutenganisha ujenzi wa kitalu na upendekezaji wa kitalu hakuzuii udhibiti peke yake. Orodha za ujumuishaji ni njia mojawapo ya kufanya iwe vigumu kwa wajenzi kuacha miamala halali.
 
-Kwa mfano, orodha za ujumuishaji zinaweza kuanzishwa ili wakati wathibitishaji wanajua kuhusu miamala lakini hawaioni ikijumuishwa kwenye vitalu, wanaweza kuilazimisha kama lazima iwepo kwenye kitalu kinachofuata. Orodha ya ujumuishaji inazalishwa kutoka kwenye mempool ya ndani ya wapendekezaji wa bloku (orodha ya miamala wanayoijua) na kutumwa kwa wenzao kabla tu ya kitalu kupendekezwa. Ikiwa miamala yoyote kutoka kwenye orodha ya ujumuishaji inakosekana, mpendekezaji anaweza kukataa kitalu, kuongeza miamala inayokosekana kabla ya kukipendekeza, au kukipendekeza na kukiacha kikataliwe na wathibitishaji wengine wanapokipokea. Pia kuna toleo linaloweza kuwa na ufanisi zaidi la wazo hili ambalo linasisitiza kwamba wajenzi lazima watumie kikamilifu nafasi ya kitalu inayopatikana na ikiwa hawatafanya hivyo miamala inaongezwa kutoka kwenye orodha ya ujumuishaji ya mpendekezaji. Hili bado ni eneo la utafiti unaoendelea na usanidi bora wa orodha za ujumuishaji bado haujabainishwa.
+Chini ya orodha za ujumuishaji zinazolazimishwa na chaguo la mchepuo ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), kamati ya wathibitishaji huchapisha orodha za miamala kutoka kwenye makusanyiko yao ya miamala ya ndani. Wathibitishaji wanaoshuhudia hukagua kuwa kitalu kinajumuisha miamala inayostahiki kutoka kwenye orodha walizopokea kwa wakati. FOCIL ilipendekezwa kwa ajili ya uboreshaji wa Hegotá, lakini watengenezaji wakuu waliikataa kwa Hegotá mnamo Desemba 2026.
 
 [Mempool zilizosimbwa kwa njia fiche](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) pia zinaweza kufanya iwezekane kwa wajenzi na wapendekezaji kujua ni miamala gani wanayojumuisha kwenye kitalu hadi baada ya kitalu kuwa tayari kimetangazwa.
 
@@ -36,11 +36,11 @@ Watu binafsi wanaweza kuhamasishwa kuweka dhamana na makundi badala ya wao wenye
 
 ## PBS na danksharding {#pbs-and-danksharding}
 
-Danksharding ni njia ambayo Ethereum itaongeza uwezo hadi miamala >100,000 kwa sekunde na kupunguza ada kwa watumiaji wa rollup. Inategemea PBS kwa sababu inaongeza mzigo wa kazi kwa wajenga kizuizi, ambao watalazimika kukokotoa uthibitisho wa hadi MB 64 za data ya rollup katika chini ya sekunde 1. Hii labda itahitaji wajenzi maalum ambao wanaweza kutenga maunzi makubwa kwa kazi hiyo. Hata hivyo, katika hali ya sasa ujenzi wa kitalu unaweza kuzidi kuwekwa kati kwa waendeshaji wa hali ya juu na wenye nguvu zaidi hata hivyo kutokana na uchimbaji wa MEV. Utengano wa mpendekezaji na mjengaji ni njia ya kukumbatia ukweli huu na kuuzuia usitumie nguvu ya kuweka kati kwenye uthibitishaji wa kitalu (sehemu muhimu) au usambazaji wa tuzo za uwekaji dhamana. Faida kubwa ya ziada ni kwamba wajenga kizuizi maalum pia wako tayari na wana uwezo wa kukokotoa uthibitisho wa data muhimu kwa danksharding.
+Danksharding ni njia ambayo Ethereum itaongeza uwezo hadi miamala >100,000 kwa sekunde na kupunguza ada kwa watumiaji wa rollup. Inategemea PBS kwa sababu inaongeza mzigo wa kazi kwa wajenga kizuizi, ambao watalazimika kushughulikia kiasi kikubwa zaidi cha data za blobu katika kila sloti. Hii labda itahitaji wajenzi maalum ambao wanaweza kutenga maunzi makubwa kwa kazi hiyo. Hata hivyo, katika hali ya sasa ujenzi wa kitalu unaweza kuzidi kuwekwa kati kwa waendeshaji wa hali ya juu na wenye nguvu zaidi hata hivyo kutokana na uchimbaji wa MEV. Utengano wa mpendekezaji na mjengaji ni njia ya kukumbatia ukweli huu na kuuzuia usitumie nguvu ya kuweka kati kwenye uthibitishaji wa kitalu (sehemu muhimu) au usambazaji wa tuzo za uwekaji dhamana. Faida kubwa ya ziada ni kwamba wajenga kizuizi maalum pia wako tayari na wana uwezo wa kuchukua kazi ya ziada ya data ambayo danksharding inahitaji.
 
 ## Maendeleo ya sasa {#current-progress}
 
-PBS iko katika hatua ya juu ya utafiti, lakini bado kuna maswali muhimu ya muundo ambayo yanahitaji kutatuliwa kabla ya kuigwa katika wateja wa Ethereum. Hakuna vipimo vilivyokamilishwa bado. Hii inamaanisha PBS inawezekana iko umbali wa mwaka mmoja au zaidi. Angalia [hali ya utafiti](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance) ya hivi punde.
+Utengano wa mpendekezaji na mjengaji uliowekwa rasmi (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) unaleta utengano huu kwenye itifaki. Ni kipengele kikuu cha [uboreshaji wa Glamsterdam](/roadmap/glamsterdam/#epbs). Tazama [ukurasa wa Glamsterdam](/roadmap/glamsterdam/) kwa ratiba ya sasa ya mtandao wa majaribio na Mtandao Mkuu.
 
 ## Usomaji Zaidi {#further-reading}
 
@@ -48,3 +48,5 @@ PBS iko katika hatua ya juu ya utafiti, lakini bado kuna maswali muhimu ya muund
 - [Miundo ya soko la ada inayofaa kwa PBS](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS na upinzani wa udhibiti](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Orodha za ujumuishaji](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Utengano wa Mpendekezaji na Mjengaji Uliowekwa Rasmi](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Orodha za Ujumuishaji Zinazolazimishwa na Chaguo la Mchepuo (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

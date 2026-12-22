@@ -69,11 +69,11 @@ Dampak langsung pada pengguna (terutama pengguna lapisan 2 (l2)) adalah biaya ya
 
 ## Blob-Parameter-Only (BPO) {#bpo}
 
-Jaringan secara teoretis akan dapat memproses blob 8x lebih banyak, tetapi peningkatan blob adalah perubahan yang perlu diuji dengan benar dan dieksekusi dengan aman secara bertahap. Testnet memberikan keyakinan yang cukup untuk menyebarkan fitur-fitur tersebut di Mainnet, tetapi kita perlu memastikan stabilitas jaringan p2p sebelum mengaktifkan jumlah blob yang jauh lebih tinggi. 
+Jaringan secara teoretis dapat memproses blob 8x lebih banyak, tetapi peningkatan blob adalah perubahan yang perlu diuji dengan benar dan dieksekusi dengan aman secara bertahap. Testnet memberikan keyakinan yang cukup untuk menyebarkan fitur-fitur tersebut di Mainnet, tetapi kita perlu memastikan stabilitas jaringan p2p sebelum mengaktifkan jumlah blob yang jauh lebih tinggi. 
 
 Untuk secara bertahap menaikkan target jumlah blob per blok tanpa membebani jaringan, Fusaka memperkenalkan percabangan **[Blob-Parameter-Only (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**. Tidak seperti percabangan biasa yang membutuhkan koordinasi ekosistem yang luas, kesepakatan, dan pembaruan perangkat lunak, [BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) adalah pembaruan yang telah diprogram sebelumnya yang meningkatkan jumlah maksimum blob dari waktu ke waktu tanpa intervensi.
 
-Ini berarti bahwa segera setelah Fusaka aktif dan PeerDAS ditayangkan, jumlah blob akan tetap tidak berubah. Jumlah blob akan mulai berlipat ganda setiap beberapa minggu hingga mencapai maksimum 48, sementara pengembang memantau untuk memastikan mekanismenya bekerja seperti yang diharapkan dan tidak memiliki efek buruk pada node yang menjalankan jaringan.
+Ketika Fusaka diaktifkan pada 3 Desember 2025 dan PeerDAS mulai beroperasi, jumlah blob tetap tidak berubah. Dua percabangan BPO kemudian meningkatkannya: BPO1 pada 9 Desember 2025 (target 10, maks 15) dan BPO2 pada 7 Januari 2026 (target 14, maks 21). Pengembang memantau jaringan untuk memastikan setiap peningkatan tidak memberikan dampak buruk pada node yang menjalankannya. Tidak ada percabangan BPO Mainnet lebih lanjut yang dijadwalkan.
 
 ## Arah masa depan {#future-directions}
 

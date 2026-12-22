@@ -60,7 +60,7 @@ Tangu uboreshaji wa Fusaka ulipoanzisha PeerDAS, nodi ya uwekaji dhamana inahita
 <ExpandableCard title="Usimamizi salama wa funguo" eventCategory="SoloStaking" eventName="clicked secure key management">
 Kama vile jinsi funguo za siri zinavyolinda anwani yako ya Ethereum, utahitaji kuzalisha funguo mahususi kwa ajili ya mthibitishaji wako. Lazima uelewe jinsi ya kuweka misemo yoyote ya mbegu au funguo za siri salama na zikiwa zimelindwa.{' '}
 
-[Usalama wa Ethereum na uzuiaji wa ulaghai](/security/)
+[Usalama wa Ethereum na uzuiaji wa ulaghai](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Matengenezo" eventCategory="SoloStaking" eventName="clicked maintenance">

@@ -51,7 +51,7 @@ Bildiğimiz kadarıyla bunların hiçbiri henüz üretime hazır olarak değerle
 
 Hafif istemcilerin Ethereum verilerine erişim yollarını iyileştirmek için de pek çok çalışma yapılmaktadır. Şu anda hafif istemciler, bir istemci/sunucu modeli kullanarak tam düğümlere yapılan RPC isteklerine dayanmaktadır. [Portal Ağı](/developers/docs/networking-layer/portal-network/) ilk olarak bu verileri eşler arası bir ağ üzerinden hafif istemcilere sunmak için tasarlanmıştı, ancak gelişimi artık geçmiş blokların tarihçesini sunmaya odaklanıyor.
 
-Yeni bir durum ağacı (şu anda [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) içinde bir ikili ağaç olarak önerilmektedir) ve [durumsuzluk](/roadmap/statelessness/) gibi diğer [yol haritası](/roadmap/) öğeleri, eninde sonunda hafif istemcilerin güvenlik garantilerini tam istemcilerinkine eşit hâle getirecektir.
+Yeni bir durum ağacı (şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) içinde bölümlenmiş bir ikili ağaç olarak önerilmektedir) ve [durumsuzluk](/roadmap/statelessness/) gibi diğer [yol haritası](/roadmap/) öğeleri, eninde sonunda hafif istemcilerin güvenlik garantilerini tam istemcilerinkine eşit hâle getirecektir.
 
 ## Daha fazla bilgi {#further-reading}
 

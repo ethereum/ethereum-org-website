@@ -97,7 +97,7 @@ NFT 智能合約可以執行幾個關鍵操作：
 
 與 NFT 相關的安全問題通常與網路釣魚詐騙、智能合約漏洞或使用者錯誤（例如不慎暴露私鑰）有關，因此良好的錢包安全性對 NFT 擁有者來說至關重要。
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   更多關於安全性的資訊
 </ButtonLink>
 

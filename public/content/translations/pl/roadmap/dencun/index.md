@@ -23,7 +23,7 @@ Znacznie obniża to koszty rollupów, ogranicza rozrost łańcucha i pomaga obs�
 - **Twoje ETH nie wymaga żadnych działań**: Po aktualizacji Dencun w Ethereum nie ma potrzeby konwertowania ani aktualizowania ETH. Salda Twojego konta pozostaną takie same, a posiadane obecnie ETH pozostanie dostępne w dotychczasowej formie po twardym rozwidleniu.
 - **Uwaga na oszustwa!** <Emoji text="⚠️" /> **każdy, kto instruuje Cię, aby „zaktualizować” Twoje ETH, próbuje Cię oszukać.** W związku z tą aktualizacją nie musisz nic robić. Twoje aktywa pozostaną całkowicie nienaruszone. Pamiętaj, że bycie poinformowanym to najlepsza obrona przed oszustwami.
 
-[Więcej o rozpoznawaniu i unikaniu oszustw](/security/)
+[Więcej o rozpoznawaniu i unikaniu oszustw](/security/scams/)
 
 ## Jaki problem rozwiązuje aktualizacja sieci Dencun? {#network-impact}
 
@@ -69,8 +69,8 @@ Klienci konsensusu obsługują oprogramowanie _walidatora_, które zostało w ca
 
 ## Jak Cancun-Deneb (Dencun) wpływa na sieci testowe Ethereum? {#testnet-impact}
 
-- Sieci deweloperskie (devnets), Sepolia i Holesky przeszły aktualizację Dencun i mają w pełni funkcjonujący proto-danksharding
-- Deweloperzy rollupów mogą korzystać z tych sieci do testowania EIP-4844
+- Sieci deweloperskie, Sepolia i Holesky przeszły aktualizację Dencun i uruchomiły proto-danksharding. Sieć Holesky została od tego czasu [wyłączona](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia jest zalecana do testów aplikacji i narzędzi, w tym EIP-4844. Hoodi również obsługuje bloby i jest przeznaczona do testowania protokołu i infrastruktury.
 - Większość użytkowników w ogóle nie odczuje tej zmiany w żadnej sieci testowej
 
 ## Czy wszystkie transakcje na L2 będą teraz korzystać z tymczasowej przestrzeni blobów, czy będzie można wybrać? {#calldata-vs-blobs}

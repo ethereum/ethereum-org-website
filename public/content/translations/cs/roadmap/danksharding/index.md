@@ -38,6 +38,8 @@ Rollupy odesílají transakce, které provádějí, v datových blobech. Odesíl
 
 KZG je zkratka pro Kate-Zaverucha-Goldberg – jména tří [původních autorů](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) schématu, které redukuje datový blob na malý [kryptografický „závazek“](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html). Datový blob odeslaný rollupem musí být ověřen, aby se zajistilo, že se rollup nechová nesprávně. To zahrnuje dokazovatele, který znovu provede transakce v blobu, aby zkontroloval, zda byl závazek platný. Koncepčně je to stejné jako způsob, jakým exekuční klienti kontrolují platnost transakcí Etherea na vrstvě 1 (L1) pomocí Merkleových důkazů. KZG je alternativní důkaz, který na data aplikuje polynomiální rovnici. Závazek vyhodnocuje polynom v některých tajných datových bodech. Dokazovatel by aplikoval stejný polynom na data a vyhodnotil jej na stejných hodnotách, přičemž by zkontroloval, zda je výsledek stejný. Jedná se o způsob ověření dat, který je kompatibilní s technikami s nulovým vědomím používanými některými rollupy a případně dalšími částmi protokolu Ethereum.
 
+Závazky KZG spoléhají na matematiku, kterou by dostatečně výkonný kvantový počítač mohl prolomit. Výzkumníci Etherea zkoumají, [jak zachovat ověřitelnost dat v blobech](/roadmap/security/quantum-resistance/#protecting-scaling-networks), zatímco síť mění svou kryptografii.
+
 ### Co byl ceremoniál KZG? {#what-is-a-kzg-ceremony}
 
 Ceremoniál KZG byl způsob, jakým mohlo mnoho lidí z celé komunity Etherea společně vygenerovat tajný náhodný řetězec čísel, který lze použít k ověření některých dat. Je velmi důležité, aby tento řetězec čísel nebyl znám a nikdo jej nemohl znovu vytvořit. Aby se to zajistilo, každá osoba, která se ceremoniálu zúčastnila, obdržela řetězec od předchozího účastníka. Poté vytvořila nějaké nové náhodné hodnoty (např. tím, že svému prohlížeči umožnila měřit pohyb myši) a smíchala je s předchozí hodnotou. Následně odeslala hodnotu dalšímu účastníkovi a zničila ji ze svého lokálního počítače. Dokud to alespoň jedna osoba v ceremoniálu udělala poctivě, konečná hodnota bude pro útočníka neznámá.
@@ -64,11 +66,11 @@ Pokud někdo zná náhodná místa použitá pro závazek, je pro něj snadné v
 
 Danksharding je plnou realizací škálování rollupů, které začalo s proto-dankshardingem. Danksharding přinese na Ethereu obrovské množství prostoru pro rollupy, aby mohly ukládat svá komprimovaná transakční data. To znamená, že Ethereum bude schopno snadno podporovat stovky jednotlivých rollupů a učinit miliony transakcí za sekundu realitou.
 
-Funguje to tak, že se rozšíří počet blobů připojených k blokům ze šesti (6) v proto-dankshardingu na 64 v plném dankshardingu. Zbytek požadovaných změn jsou všechno aktualizace způsobu, jakým fungují konsensuální klienti, aby jim umožnily zpracovávat nové velké bloby. Několik z těchto změn je již v plánu pro jiné účely nezávislé na dankshardingu. Například danksharding vyžaduje, aby bylo implementováno oddělení navrhovatele a tvůrce (PBS). Jedná se o aktualizaci, která odděluje úkoly vytváření bloků a navrhování bloků mezi různé validátory. Podobně je pro danksharding vyžadováno vzorkování dostupnosti dat, ale je také vyžadováno pro vývoj velmi lehkých klientů, kteří neukládají mnoho historických dat („bezstavoví klienti“).
+Plný danksharding by Ethereu umožnil zpracovat více dat v blobech na blok než proto-danksharding. Návrh kombinuje vzorkování dostupnosti dat, které uzlům umožňuje kontrolovat dostupnost bez stahování všech dat, s [oddělením navrhovatele a tvůrce](/roadmap/pbs/), což umožňuje specializovaným tvůrcům převzít práci na sestavování bloků. Zabudované oddělení navrhovatele a tvůrce (ePBS) je naplánováno pro [aktualizaci Glamsterdam](/roadmap/glamsterdam/#epbs).
 
 <ExpandableCard title="Proč danksharding vyžaduje oddělení navrhovatele a tvůrce?" eventCategory="/roadmap/danksharding" eventName="clicked why does danksharding require proposer-builder separation?">
 
-Oddělení navrhovatele a tvůrce (PBS) je vyžadováno, aby se zabránilo tomu, že by jednotliví validátoři museli generovat drahé závazky a důkazy pro 32 MB dat v blobech. To by příliš zatěžovalo domácí stakery a vyžadovalo by to od nich investice do výkonnějšího hardwaru, což poškozuje decentralizaci. Místo toho přebírají odpovědnost za tuto nákladnou výpočetní práci specializovaní tvůrci bloků. Poté zpřístupní své bloky navrhovatelům bloků k vysílání. Navrhovatel bloku si jednoduše vybere blok, který je nejziskovější. Kdokoli může bloby levně a rychle ověřit, což znamená, že jakýkoli běžný validátor může zkontrolovat, zda se tvůrci bloků chovají poctivě. To umožňuje zpracovávat velké bloby bez obětování decentralizace. Nepoctiví tvůrci bloků by mohli být jednoduše vyloučeni ze sítě a penalizováni – na jejich místo nastoupí jiní, protože vytváření bloků je zisková činnost.
+Specializovaní tvůrci mohou převzít práci na sestavování a distribuci bloků s mnohem větším množstvím dat v blobech. To umožňuje validátorům navrhovat bloky, aniž by je museli sami sestavovat. Validátoři stále kontrolují bloky podle pravidel protokolu.
 
 </ExpandableCard>
 
@@ -80,7 +82,11 @@ Vzorkování dostupnosti dat je vyžadováno, aby validátoři mohli rychle a ef
 
 ### Současný pokrok {#current-progress}
 
-Plný danksharding je vzdálen několik let. Mezitím byl ceremoniál KZG ukončen s více než 140 000 příspěvky a [EIP](https://eips.ethereum.org/EIPS/eip-4844) pro proto-danksharding dospěl. Tento návrh byl plně implementován ve všech testnetech a byl spuštěn na Mainnetu s aktualizací sítě Cancun-Deneb („Dencun“) v březnu 2024.
+Ceremoniál KZG byl ukončen s více než 140 000 příspěvky a [EIP](https://eips.ethereum.org/EIPS/eip-4844) pro proto-danksharding byl spuštěn na Mainnetu s aktualizací sítě Cancun-Deneb („Dencun“) v březnu 2024.
+
+Další krok, [PeerDAS](/roadmap/fusaka/peerdas/) (EIP-7594), byl spuštěn s [aktualizací Fusaka](/roadmap/fusaka/) 3. prosince 2025. S PeerDAS mohou uzly kontrolovat dostupnost ukládáním a vzorkováním podmnožiny dat v blobech. Kolik dat ukládají, závisí na jejich požadavcích na úschovu. Dva forky zaměřené pouze na parametry blobů (BPO) poté zvýšily kapacitu blobů: BPO1 9. prosince 2025 (cíl 10, maximum 15) a BPO2 7. ledna 2026 (cíl 14, maximum 21).
+
+Plný danksharding zůstává výzkumným cílem. PeerDAS aplikuje výmazové kódování na každý blob individuálně; plný danksharding by rozšířil data ve dvou dimenzích napříč všemi bloby v bloku ([FullDAS](https://ethresear.ch/t/fulldas-towards-massive-scalability-with-32mb-blocks-and-beyond/19529)), což by umožnilo mnohem více dat v blobech na blok.
 
 ### Další čtení {#further-reading}
 

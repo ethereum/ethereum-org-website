@@ -17,11 +17,13 @@ template: roadmap
 
 <ButtonLink variant="outline-color" href="/roadmap/account-abstraction/">更多关于账户抽象的信息</ButtonLink>
 
+改变钱包签署交易的方式也提出了一个设计问题。在升级之后，人们如何检查哪些密钥仍然控制着他们的账户？当钱包添加对[抗量子签名](/roadmap/security/quantum-resistance/#protecting-accounts)的支持时，这一点很重要。
+
 ## 适合所有人的节点 {#nodes-for-everyone}
 
 运行[节点](/glossary/#node)的用户不必信任第三方为他们提供数据，并且他们可以快速、私密且无需许可地与以太坊[区块链](/glossary/#blockchain)进行交互。 然而，目前运行节点需要技术知识和大量的磁盘空间，这意味着许多人必须转而信任中介机构。
 
-有几项升级将使运行节点变得更加容易，并且大大降低资源消耗。 以太坊的状态预计将转移到一种新的树结构，目前在 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) 中提议为二叉树，它能生成小得多的证明。 此外，通过[无状态](/roadmap/statelessness)或[数据过期](/roadmap/statelessness/#data-expiry)，以太坊节点将不需要存储整个以太坊状态数据的副本，从而大幅降低硬盘空间要求。 [轻节点](/developers/docs/nodes-and-clients/light-clients/)将提供运行全节点的许多好处，但可以轻松地在手机上或简单的浏览器应用程序中运行。
+有几项升级将使运行节点变得更加容易，并且大大降低资源消耗。以太坊的状态预计将转移到一种新的树结构，目前在 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) 中提议为分区二叉树，它能生成小得多的证明。此外，通过[无状态](/roadmap/statelessness)或[数据过期](/roadmap/statelessness/#data-expiry)，以太坊节点将不需要存储整个以太坊状态数据的副本，从而大幅降低硬盘空间要求。[轻节点](/developers/docs/nodes-and-clients/light-clients/)将提供运行全节点的许多好处，但可以轻松地在手机或简单的浏览器应用程序中运行。
 
 <ButtonLink variant="outline" href="/roadmap/statelessness/">更多关于无状态的信息</ButtonLink>
 
@@ -29,8 +31,8 @@ template: roadmap
 
 ## 当前进展 {#current-progress}
 
-智能合约钱包已经可用，但需要更多升级才能使其尽可能去中心化和无需许可。 EIP-4337 是一个成熟的提案，不需要对以太坊协议进行任何更改。 EIP-4337 所需的主要智能合约已于 **2023 年 3 月部署**。
+智能合约钱包已经可用，但需要更多升级才能使其尽可能去中心化和无需许可。EIP-4337 是一个成熟的提案，不需要对以太坊协议进行任何更改。EIP-4337 所需的主要智能合约已于 **2023 年 3 月部署**。[EIP-7702](/roadmap/pectra/7702/) 允许现有的 EOA 使用智能合约代码，已于 2025 年 5 月 7 日随佩克特拉升级上线。[框架交易](/roadmap/hegota/#frame-transactions)（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)）允许账户自行决定什么算作有效交易，目前计划在 Hegotá 升级中进行。
 
-**完全无状态仍处于研究阶段**，可能还需要几年时间才能实现。 在实现完全无状态的道路上有几个里程碑，包括数据过期，可能会更早实现。 其他路线图项目，例如新的状态树（目前在 [EIP-7864](https://eips.ethereum.org/EIPS/eip-7864) 中提议为二叉树）和[提议者-构建者分离](/roadmap/pbs/)需要首先完成。
+**完全无状态仍处于研究阶段**，可能还需要几年时间才能实现。在实现完全无状态的道路上有几个里程碑，包括数据过期，可能会更早实现。其他路线图项目，例如新的状态树（目前在 [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) 中提议为分区二叉树）和[提议者-构建者分离](/roadmap/pbs/) 需要首先完成。
 
-[沃克尔树](/roadmap/verkle-trees/)曾被探索用于此角色，但沃克尔树提案（[EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)）目前处于停滞状态。 EIP-7864 仍是草案，尚未安排进行网络升级。
+[沃克尔树](/roadmap/verkle-trees/)曾被探索用于此角色，但沃克尔树提案（[EIP-6800](https://eips.ethereum.org/EIPS/eip-6800)）目前处于停滞状态。EIP-8297 仍是草案，尚未安排进行网络升级。

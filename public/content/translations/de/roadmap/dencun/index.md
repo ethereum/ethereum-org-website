@@ -23,7 +23,7 @@ Dies reduziert die Kosten von Rollups erheblich, begrenzt das Chain-Wachstum und
 - **Keine Aktion für Ihre ETH erforderlich**: Nach dem Ethereum Dencun-Upgrade müssen Sie Ihre ETH nicht konvertieren oder aktualisieren. Ihre Kontostände bleiben gleich und die ETH, die Sie derzeit halten, bleiben nach dem Hard Fork in ihrer bestehenden Form zugänglich.
 - **Vorsicht vor Betrug!** <Emoji text="⚠️" /> jeder, der Sie anweist, Ihre ETH zu „aktualisieren“, versucht, Sie zu betrügen.** Sie müssen im Zusammenhang mit diesem Upgrade nichts tun. Ihre Vermögenswerte bleiben völlig unberührt. Denken Sie daran: Informiert zu bleiben ist der beste Schutz vor Betrug.
 
-[Mehr zum Erkennen und Vermeiden von Betrug](/security/)
+[Mehr zum Erkennen und Vermeiden von Betrug](/security/scams/)
 
 ## Welches Problem löst das Dencun-Netzwerk-Upgrade? {#network-impact}
 
@@ -69,8 +69,8 @@ Die Konsens-Clients verwalten die _Validator_-Software, die vollständig aktuali
 
 ## Wie wirkt sich Cancun-Deneb (Dencun) auf Ethereum-Testnetze aus? {#testnet-impact}
 
-- Devnets, Sepolia und Holesky haben alle das Dencun-Upgrade durchlaufen und Proto-Danksharding ist vollständig funktionsfähig.
-- Rollup-Entwickler können diese Netzwerke für EIP-4844-Tests verwenden.
+- Devnets, Sepolia und Holesky haben alle das Dencun-Upgrade durchlaufen und Proto-Danksharding ausgeführt. Holesky wurde inzwischen [abgeschaltet](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia wird für Anwendungs- und Tooling-Tests empfohlen, einschließlich EIP-4844. Hoodi unterstützt ebenfalls Blobs und ist für Protokoll- und Infrastrukturtests vorgesehen.
 - Die meisten Benutzer werden von dieser Änderung an den jeweiligen Testnetzen völlig unberührt bleiben.
 
 ## Werden nun alle Transaktionen auf L2s temporären Blob-Speicherplatz verwenden, oder kann man wählen? {#calldata-vs-blobs}

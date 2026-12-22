@@ -99,7 +99,7 @@ Hizi zinatumia mashine pepe zinazotegemea RISC-V kutekeleza msimbo wa baiti wa E
 
 Uthibitishaji wa tabaka la 1 (L1) wa zkEVM unaungana na vipengele vingine kadhaa vya ramani ya njia ya Ethereum:
 
-- **Mti mpya wa hali**: Mti wa jozi uliounganishwa ([EIP-7864](https://eips.ethereum.org/EIPS/eip-7864)), uliopendekezwa badala ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/), ungewezesha mashahidi wadogo kwa ajili ya uthibitishaji wa ubilahali na umeundwa kuwa rahisi zaidi kuthibitisha
+- **Mti mpya wa hali**: Mti wa jozi uliogawanywa ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), uliopendekezwa badala ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/), ungewezesha mashahidi wadogo kwa ajili ya uthibitishaji wa ubilahali na umeundwa kuwa rahisi zaidi kuthibitisha
 - **[Ubilahali](/roadmap/statelessness/)**: zkEVM ni kiwezeshaji kikuu—kukiwa na uthibitisho wa ZK wa utekelezaji, nodi hazihitaji hali kamili ili kuthibitisha vitalu
 - **[PBS](/roadmap/pbs/)**: Wajengaji wa kitalu wangeweza kujumuisha uzalishaji wa uthibitisho, au soko tofauti la wathibitishaji lingeweza kuibuka
 - **[Uthibitisho wa mwisho wa sloti moja](/roadmap/single-slot-finality/)**: Uzalishaji wa uthibitisho wa haraka zaidi ungeweza kuwezesha uthibitisho wa mwisho wa sloti moja ukiwa na dhamana za kificho

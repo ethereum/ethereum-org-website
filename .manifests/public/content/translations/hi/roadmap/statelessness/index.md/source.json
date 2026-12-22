@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/statelessness/index.md",
-  "generatedAt": "2026-11-27T14:23:59.676Z",
-  "rootHash": "d2fe718fb606",
+  "generatedAt": "2026-12-20T15:30:54.622Z",
+  "rootHash": "c428bef67e70",
   "tree": {
-    "contentHash": "5cc4d343b0e6",
-    "anchorHash": "3ee3ca6ac8d9",
+    "contentHash": "5e71be93f0ef",
+    "anchorHash": "0678b88ac59e",
     "children": {
       "frontmatter:title": {
         "contentHash": "cc2bc5908f84",
@@ -159,8 +159,8 @@
         ]
       },
       "statelessness-2": {
-        "contentHash": "487108e62f63",
-        "anchorHash": "4823df9b03a9",
+        "contentHash": "722aed06cd6c",
+        "anchorHash": "ebe306c84bf9",
         "labelHash": "6c88f20571b1",
         "children": {
           "_label": {
@@ -172,8 +172,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "weak-statelessness": {
-            "contentHash": "ce0b8dd2d7e0",
-            "anchorHash": "31ba0b3f8ce5",
+            "contentHash": "88c8d1c6313b",
+            "anchorHash": "a75f82fd908b",
             "labelHash": "ab0644f98a87",
             "children": {
               "_label": {
@@ -181,7 +181,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:3": {
-                "contentHash": "6cfc7530df8f",
+                "contentHash": "e4e8b5ac2d2d",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
@@ -293,8 +293,8 @@
         ]
       },
       "current-progress": {
-        "contentHash": "c21d8c750d01",
-        "anchorHash": "56ff6736d271",
+        "contentHash": "f34a3c5a522b",
+        "anchorHash": "a172b3136a8a",
         "labelHash": "46814fcae9de",
         "children": {
           "_label": {
@@ -302,12 +302,12 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:2": {
-            "contentHash": "4085805fd53a",
+            "contentHash": "09f36861bb14",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "f7b332825bb2",
-            "anchorHash": "d95e7bf1ea74"
+            "contentHash": "70de463e747e",
+            "anchorHash": "858a2069f2b6"
           },
           "prose:3": {
             "contentHash": "177e9e7313d9",
@@ -481,5 +481,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "e1842064dd65585ac4ee544d57ed98f2215f78ff"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

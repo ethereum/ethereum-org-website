@@ -14,7 +14,7 @@ template: roadmap
 
 Chưa có máy tính lượng tử nào được công bố công khai có thể phá vỡ mật mã học của Ethereum. Những cỗ máy mạnh mẽ hơn một ngày nào đó có thể phá vỡ một phần trong số đó, vì vậy Ethereum đang chuẩn bị từ rất sớm.
 
-Tính đến tháng 12 năm 2026, [mục tiêu trong lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) là nửa đầu năm 2027 cho các giao dịch kháng lượng tử trên Mạng chính. Đây là một mục tiêu, không phải là một ngày cố định. Các ví, ứng dụng và người dùng sẽ chuyển sang các phương thức mới sau đó.
+Tính đến tháng 12 năm 2026, [mục tiêu trong kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) là nửa đầu năm 2027 cho một lớp cơ sở Ethereum hậu lượng tử. Đây là mục tiêu cho mạng lưới, không phải là thời hạn cho người dùng ví. Các ví, ứng dụng và người dùng sẽ chuyển đổi theo thời gian.
 
 </AlertDescription>
 </AlertContent>
@@ -30,11 +30,11 @@ Nâng cấp sớm giống như thay ổ khóa trước khi có ai đó có chìa
 
 ## Ethereum đang chuẩn bị như thế nào? {#the-plan}
 
-Ethereum có kế hoạch thay thế các phần có nguy cơ bằng các phương thức dựa trên các hàm băm. Đây là một loại mật mã học mà Ethereum đã sử dụng và chưa có thông tin nào cho thấy máy tính lượng tử có thể phá vỡ. Công việc này bao gồm ba lĩnh vực.
+Ethereum có kế hoạch thay thế các phần có nguy cơ bằng các phương thức dựa trên hàm băm. Đây là một loại mật mã học mà Ethereum đã sử dụng, và được kỳ vọng sẽ duy trì tính bảo mật trước các máy tính lượng tử khi được sử dụng với các tham số đủ lớn. Công việc này bao gồm ba lĩnh vực.
 
 ### Bảo vệ các tài khoản {#protecting-accounts}
 
-Một bản nâng cấp theo kế hoạch sẽ cho phép các ví thêm các loại chữ ký mới, bao gồm cả những chữ ký kháng lượng tử. Mục đích là để bạn giữ nguyên tài khoản hiện tại của mình và chuyển đổi cách thức bảo mật, thay vì chuyển mọi token sang một địa chỉ mới. Một số ứng dụng, chẳng hạn như các giao thức DeFi và cầu nối, cũng có thể cần các bản cập nhật bảo mật của riêng chúng.
+Một bản nâng cấp theo kế hoạch sẽ cho phép các ví thêm các loại chữ ký mới, bao gồm cả những chữ ký kháng lượng tử. Mục đích là để bạn giữ nguyên tài khoản hiện tại của mình và chuyển đổi cách thức bảo mật, thay vì chuyển mọi token sang một địa chỉ mới. Việc thêm một loại chữ ký mới tự nó là chưa đủ: khóa ban đầu của tài khoản cũng phải được loại bỏ để nó không thể vượt qua khóa mới. Các thay đổi [được lên lịch cho bản nâng cấp Hegotá](/roadmap/hegota/#other-scheduled-changes) được thiết kế để biến điều đó thành hiện thực. Một số ứng dụng, chẳng hạn như các giao thức DeFi và cầu nối, cũng có thể cần các bản cập nhật bảo mật của riêng chúng.
 
 ### Bảo vệ mạng lưới {#protecting-the-network}
 
@@ -42,20 +42,21 @@ Các trình xác thực sẽ chuyển sang các chữ ký kháng lượng tử. 
 
 ### Bảo vệ các mạng lưới mở rộng quy mô {#protecting-scaling-networks}
 
-Các mạng lưới [lớp 2](/layer-2/) công bố dữ liệu lên Ethereum để bất kỳ ai cũng có thể kiểm tra. Phương thức mà Ethereum sử dụng để xác minh dữ liệu đó có thể bị phá vỡ bởi một máy tính lượng tử, vì vậy nó sẽ được thay thế. Mỗi mạng lưới lớp 2 cũng sẽ cần nâng cấp các hệ thống của riêng mình, chẳng hạn như các cầu nối và khóa quản trị.
+Các mạng lưới [lớp 2](/layer-2/) công bố dữ liệu lên Ethereum để bất kỳ ai cũng có thể kiểm tra. Phương thức mà Ethereum sử dụng để xác minh dữ liệu đó, [các cam kết KZG](/roadmap/danksharding/#what-is-kzg), có thể bị phá vỡ bởi một máy tính lượng tử, vì vậy nó sẽ được thay thế. Mỗi mạng lưới lớp 2 cũng sẽ cần nâng cấp các hệ thống của riêng mình, chẳng hạn như các cầu nối và khóa quản trị.
 
 ## Khi nào những thay đổi sẽ diễn ra? {#timeline}
 
 Những thay đổi sẽ đến từng bước, thông qua một số bản nâng cấp mạng lưới. Các bản nâng cấp theo kế hoạch vẫn có thể thay đổi trước khi chúng chính thức hoạt động.
 
-Tính đến tháng 12 năm 2026, [lộ trình hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) đặt ra các bước sau:
+Tính đến tháng 12 năm 2026, [kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) đặt ra các bước sau:
 
-- **Hiện tại**: Các nhà nghiên cứu và một số nhóm độc lập đang xây dựng và thử nghiệm các phương thức mới trên các mạng lưới thử nghiệm.
-- **Quý đầu tiên của năm 2027 (dự kiến)**: Bước đầu tiên, cho phép các ví áp dụng các loại chữ ký mới, được lên lịch cho [bản nâng cấp mạng lưới Hegotá](/roadmap/hegota/).
-- **Nửa đầu năm 2027 (mục tiêu)**: Các giao dịch kháng lượng tử trên Mạng chính, với bản nâng cấp cho các trình xác thực sẵn sàng theo sau.
+- **Hiện tại**: Các nhóm nghiên cứu và client đang thử nghiệm các phương thức mới trên các mạng lưới thử nghiệm.
+- **Quý đầu tiên của năm 2027 (được ưu tiên)**: [Bản nâng cấp mạng lưới Hegotá](/roadmap/hegota/) được thiết lập để cho phép các tài khoản chọn tham gia vào các chữ ký an toàn trước lượng tử. Tổ chức Ethereum ưu tiên phát hành nó trong quý này, nhưng các nhà phát triển cốt lõi chưa ấn định ngày. Các ví sẽ cần hỗ trợ các phương thức mới trước khi mọi người có thể sử dụng chúng.
+- **Chữ ký của trình xác thực (chưa được chọn)**: Hegotá được thiết lập để cho phép các trình xác thực đăng ký các khóa kháng lượng tử cùng với các khóa hiện tại của họ ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Việc đăng ký một khóa tự nó không thay đổi điều gì, nhưng mọi trình xác thực sẽ cần đăng ký một khóa trước khi chuyển đổi. Cách các trình xác thực sau đó chuyển đổi, và liệu điều đó xảy ra trong Izar hay một bản nâng cấp muộn hơn, vẫn đang được quyết định.
+- **Nửa đầu năm 2027 (mục tiêu)**: Một lớp cơ sở Ethereum hậu lượng tử, mục tiêu mà Ethlabs đặt ra vào ngày 8 tháng 12 năm 2026.
 - **Sau đó**: Các ví, ứng dụng và người dùng chuyển sang các phương thức mới. Điều này sẽ mất thời gian và không có ngày cố định.
 
-Chưa có bản nâng cấp nào trong số này có ngày xác nhận. Hãy kiểm tra lộ trình để biết thông tin mới nhất.
+Chưa có bản nâng cấp nào trong số này có ngày xác nhận và không có bản nâng cấp nào là thời hạn cho người dùng ví.
 
 ## Người dùng cần làm gì? {#what-users-need-to-do}
 
@@ -71,7 +72,7 @@ Nếu bạn nắm giữ một lượng ETH đáng kể, hoặc giữ các khóa 
 
 - **"Máy tính lượng tử đã có thể đánh cắp tiền mã hóa."** Chưa có máy tính lượng tử nào được công bố công khai có thể phá vỡ các chữ ký bảo vệ các tài khoản Ethereum.
 - **"Máy tính lượng tử sẽ phá vỡ toàn bộ Ethereum."** Chỉ một phần mật mã học của nó gặp rủi ro. Các hàm băm mà các phương thức mới của Ethereum sử dụng chưa có thông tin nào cho thấy có thể bị phá vỡ bởi máy tính lượng tử.
-- **"Ethereum sẽ hoàn toàn kháng lượng tử vào nửa đầu năm 2027."** Đó là mục tiêu hiện tại cho các bản nâng cấp mạng lưới, không phải là một ngày cố định. Các ví, ứng dụng và người dùng sẽ chuyển đổi sau đó.
+- **"Mọi người phải chuyển đổi ví trước nửa đầu năm 2027."** Không. [Kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/) đặt ra mục tiêu cho lớp cơ sở của Ethereum, không phải là thời hạn để tất cả các ví, ứng dụng hoặc người dùng phải chuyển đổi. [Hầu hết người nắm giữ chưa cần phải hành động ngay hôm nay](https://pq.ethereum.org/for-you/).
 - **"Tôi cần mua một ví hoặc token an toàn trước lượng tử."** Không có gì bạn cần phải mua. Hãy cảnh giác với bất kỳ ai bán chúng.
 - **"Tôi sẽ phải chuyển tất cả token của mình sang một địa chỉ mới."** Kế hoạch là để bạn giữ nguyên tài khoản của mình và thay đổi cách thức bảo mật.
 

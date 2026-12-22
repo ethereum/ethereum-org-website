@@ -97,7 +97,7 @@ summaryPoints:
 
 غالبًا ما تتعلق مشكلات الأمان المتعلقة بـ <span dir="ltr">NFTs</span> بعمليات الاحتيال التصيدية، أو نقاط الضعف في العقود الذكية، أو أخطاء المستخدم (مثل كشف المفاتيح الخاصة عن غير قصد)، مما يجعل أمان المحفظة الجيد أمرًا بالغ الأهمية لمالكي <span dir="ltr">NFT</span>.
 
-<ButtonLink href="/security/">
+<ButtonLink href="/security/ethereum/">
   المزيد حول الأمان
 </ButtonLink>
 
