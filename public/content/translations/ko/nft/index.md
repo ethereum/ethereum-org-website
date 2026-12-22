@@ -17,7 +17,7 @@ summaryPoints:
 
 NFT(대체 불가능 토큰)는 다른 토큰과 구별할 수 있는 디지털 토큰입니다. 같은 공연의 콘서트 티켓 두 장을 생각해 보세요. 하나는 A1 좌석이고 다른 하나는 B4 좌석입니다. 가격이 같더라도 두 티켓을 바꾸면 앉는 자리가 달라집니다.
 
-이에 비해 1 [ETH](/glossary/#ether)는 다른 ETH와 상호 교환이 가능합니다. 이러한 속성을 <strong>대체 가능성</strong>이라고 합니다.
+이에 비해 1 [ETH](/glossary/#ether)는 다른 ETH와 상호 교환이 가능합니다. 이러한 속성을 **대체 가능성**이라고 합니다.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
