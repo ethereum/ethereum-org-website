@@ -15,11 +15,11 @@ Bạn sẽ thấy một bảng điều khiển có thể hiển thị số dư c
 
 Bạn có muốn nhận tiền mã hóa vào ví của mình không?
 
-Mỗi tài khoản Ethereum có địa chỉ nhận riêng, là một chuỗi số và chữ cái duy nhất. Địa chỉ này hoạt động giống như số tài khoản ngân hàng. Các địa chỉ Ethereum sẽ luôn bắt đầu bằng "0x". Bạn có thể chia sẻ địa chỉ này với bất kỳ ai: việc này rất an toàn.
+Mỗi tài khoản Ethereum có một địa chỉ nhận riêng, đó là một chuỗi số và chữ cái duy nhất. Địa chỉ này hoạt động giống như một số tài khoản ngân hàng. Các địa chỉ Ethereum sẽ luôn bắt đầu bằng "0x". Bạn có thể chia sẻ địa chỉ này với bất kỳ ai: việc này là an toàn.
 
-Địa chỉ của bạn giống như địa chỉ nhà của bạn: bạn cần cho mọi người biết nó là gì để họ có thể tìm thấy bạn. Việc này rất an toàn, vì bạn vẫn có thể khóa cửa trước bằng một khóa khác mà chỉ bạn mới kiểm soát được để không ai có thể vào, ngay cả khi họ biết bạn sống ở đâu.
+Địa chỉ của bạn giống như địa chỉ nhà của bạn: bạn cần cho mọi người biết nó là gì để họ có thể tìm thấy bạn. Việc này là an toàn, bởi vì bạn vẫn có thể khóa cửa trước bằng một khóa khác mà chỉ bạn mới kiểm soát được để không ai có thể vào, ngay cả khi họ biết bạn sống ở đâu.
 
-Bạn cần cung cấp địa chỉ công khai của mình cho bất kỳ ai muốn gửi tiền cho bạn. Nhiều ứng dụng ví cho phép bạn sao chép địa chỉ của mình hoặc hiển thị mã QR để quét nhằm sử dụng dễ dàng hơn. Tránh nhập bất kỳ địa chỉ Ethereum nào theo cách thủ công. Điều này có thể dễ dàng dẫn đến lỗi đánh máy và mất tiền.
+Bạn cần cung cấp địa chỉ công khai của mình cho bất kỳ ai muốn gửi tiền cho bạn. Nhiều ứng dụng ví cho phép bạn sao chép địa chỉ của mình hoặc hiển thị mã QR để quét cho dễ sử dụng hơn. Tránh nhập bất kỳ địa chỉ Ethereum nào theo cách thủ công. Điều này có thể dễ dàng dẫn đến lỗi đánh máy và mất tiền.
 
 Các ứng dụng khác nhau có thể khác nhau hoặc sử dụng ngôn ngữ khác nhau, nhưng chúng sẽ đưa bạn qua một quy trình tương tự nếu bạn đang cố gắng nhận tiền mã hóa.
 

@@ -59,8 +59,8 @@
   "page-gas-faq-question-2-a-2": "Thêm về ETH",
   "page-gas-faq-question-3-q": "Gwei là gì?",
   "page-gas-faq-question-3-a-1": "Trong hầu hết các ví hoặc trình theo dõi Gas, bạn sẽ thấy giá Gas được tính bằng 'Gwei'.",
-  "page-gas-faq-question-3-a-2": "Một Gwei bằng một phần tỷ của một ETH. Giá gas là 10 Gwei có nghĩa là mỗi đơn vị Gas có giá 0.00000001 ETH.",
-  "page-gas-fee-example": "Ví dụ, một giao dịch chuyển sử dụng 21.000 Gas với giá 10 Gwei mỗi đơn vị sẽ có giá 210.000 Gwei, hoặc 0.00021 ETH. Ví của bạn sẽ hiển thị một ước tính trước khi bạn xác nhận.",
+  "page-gas-faq-question-3-a-2": "Một Gwei bằng một phần tỷ của một ETH. Giá gas là 10 Gwei có nghĩa là mỗi đơn vị Gas có giá 0,00000001 ETH.",
+  "page-gas-fee-example": "Ví dụ, một giao dịch chuyển sử dụng 21.000 Gas với giá 10 Gwei mỗi đơn vị sẽ có giá 210.000 Gwei, hoặc 0,00021 ETH. Ví của bạn sẽ hiển thị một ước tính trước khi bạn xác nhận.",
   "page-gas-faq-question-4-q": "Tại sao tôi phải trả phí cho một giao dịch thất bại?",
   "page-gas-faq-question-4-a": "Nếu một giao dịch được đưa vào một khối và hoàn nguyên, mạng lưới đã thực hiện công việc. Bạn phải trả cho lượng Gas đã sử dụng mặc dù các thay đổi dự kiến đã bị hủy bỏ. Việc từ chối một yêu cầu trong Ví của bạn trước khi nó được gửi đi sẽ không tốn Gas.",
   "page-gas-use-layer-2": "Sử dụng lớp 2 (l2)"
