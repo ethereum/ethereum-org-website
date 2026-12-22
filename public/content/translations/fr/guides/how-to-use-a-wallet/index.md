@@ -21,12 +21,12 @@ Votre adresse est comme votre adresse postale : vous devez la communiquer aux ge
 
 Vous devez fournir votre adresse publique à quiconque souhaite vous envoyer de l'argent. De nombreuses applications de portefeuille vous permettent de copier votre adresse ou d'afficher un code QR à scanner pour faciliter son utilisation. Évitez de saisir manuellement une adresse Ethereum. Cela peut facilement entraîner des erreurs de saisie et la perte de fonds.
 
-Les différentes applications peuvent varier ou utiliser un vocabulaire différent, mais elles devraient vous guider à travers un processus similaire si vous essayez de transférer des fonds.
+Les différentes applications peuvent varier ou utiliser un vocabulaire différent, mais elles devraient vous guider à travers un processus similaire si vous essayez de recevoir de la crypto.
 
 1. Ouvrez votre application de portefeuille.
 2. Cliquez sur « Recevoir » (ou une option formulée de manière similaire).
 3. Copiez votre adresse Ethereum dans le presse-papiers.
-4. Fournissez à l'expéditeur votre adresse de réception Ethereum.
+4. Partagez votre adresse de réception et le nom du réseau avec l'expéditeur.
 
 ## Envoyer de la cryptomonnaie {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Votre adresse sera la même dans tous les projets Ethereum. Vous n'avez pas beso
 </Alert>
 
 ## Foire aux questions {#frequently-asked-questions}
+
+### Qu'est-ce qu'une phrase mnémonique ? {#what-is-a-seed-phrase}
+
+Une phrase mnémonique, également appelée phrase de récupération, est une liste de mots qui permet de restaurer l'accès à vos comptes. Vous n'avez jamais besoin de la partager pour recevoir des ETH ou vous connecter à une application. [Découvrez comment protéger votre phrase de récupération](/security/ethereum/#protect-your-recovery-phrase).
+
+### Que faire si je perds ma phrase de récupération ? {#lost-recovery-phrase}
+
+Si vous avez toujours accès à votre portefeuille, vérifiez ses options de sauvegarde avant de vous déconnecter ou de supprimer l'application. Si la phrase était votre seule méthode de récupération et que vous n'y avez plus accès, l'assistance ne peut pas la réinitialiser pour vous. Pour éviter de dépendre d'une seule phrase, [consultez les portefeuilles offrant d'autres options de récupération](/security/ethereum/#go-beyond-a-single-key).
 
 ### Si je possède une adresse ETH, est-ce que je possède la même adresse sur d'autres chaînes de blocs ? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
