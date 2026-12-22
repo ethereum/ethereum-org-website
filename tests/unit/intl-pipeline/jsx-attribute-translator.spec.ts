@@ -574,4 +574,22 @@ Más texto en español.
     expect(result.content).toContain(`title= "¿Pueden robar mi ETH?"`)
     expect(result.content).toContain(`description = 'Lee sobre los riesgos'`)
   })
+
+  test("leaves = inside quoted attr values untouched", async () => {
+    const md = `<ExpandableCard description="Set limit = 'high' to save gas">\n\nBody\n\n</ExpandableCard>\n`
+    const leaves = extractAttributeLeaves(md)
+    expect(
+      leaves.find((l) => l.attributeName === "description")?.englishValue
+    ).toBe("Set limit = 'high' to save gas")
+    const result = await translateJsxAttributes({
+      leaves,
+      localeContent: md,
+      targetLanguage: "es",
+      glossary: new Map(),
+      llmOverride: async () => "1. Pon limit = 'high' para ahorrar gas",
+    })
+    expect(result.content).toContain(
+      `description="Pon limit = 'high' para ahorrar gas"`
+    )
+  })
 })

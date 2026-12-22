@@ -49,7 +49,7 @@ export interface AttributeLeaf {
 export function extractAttributeLeaves(source: string): AttributeLeaf[] {
   // intl-content-tree only matches `attr="`, so `title= "x"` would be dropped.
   const tree = parseMarkdown(
-    source.replace(/(\w[\w-]*)\s*=\s*(?=["'{])/g, "$1="),
+    source.replace(/(\w[\w-]*)\s*=\s*("[^"]*"|'[^']*'|\{)/g, "$1=$2"),
     {
       translatableAttributes: [...TRANSLATABLE_ATTRIBUTES],
     }
