@@ -5,7 +5,7 @@ lang: zh-tw
 authors: ["Nixo", "馬里奧·哈維爾"]
 ---
 
-[以太坊](/)協定正在經歷自[透過 EIP-4844 引入資料塊 (blob) 交易](/roadmap/danksharding/)以來最重大的擴容升級。作為[富薩卡 (Fusaka) 升級](/roadmap/fusaka/)的一部分，PeerDAS 引入了一種處理資料塊資料的新方法，為第二層 (L2) 提供了大約一個數量級的**[資料可用性 (DA)](/developers/docs/data-availability/)** 容量增長。
+[以太坊](/)協定正在經歷自[透過 EIP-4844 引入資料塊 (blob) 交易](/roadmap/danksharding/)以來最重大的擴容升級。作為[富薩卡 (Fusaka) 升級](/roadmap/fusaka/)的一部分，PeerDAS 引入了一種處理資料塊資料的新方法，為第二層 (L2) 提供了大約一個數量級的<strong>[資料可用性 (DA)](/developers/docs/data-availability/)</strong> 容量增長。
 
 [更多關於資料塊擴容路線圖的資訊](https://blog.ethereum.org/2025/08/22/protocol-update-002)
 
@@ -71,7 +71,7 @@ DAS 是建立在此基礎上的機制，可確保資料既正確又可用。抽�
 
 理論上，網路將能夠處理 8 倍以上的資料塊，但資料塊的增加是一項需要經過適當測試並以逐步方式安全執行的變更。測試網提供了足夠的信心將這些功能部署到主網上，但在啟用數量明顯更多的資料塊之前，我們需要確保 P2P 網路的穩定性。 
 
-為了在不使網路不堪重負的情況下逐步提高每個區塊的目標資料塊數量，富薩卡 (Fusaka) 引入了**[僅資料塊參數 (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)** 分叉。與需要廣泛生態系統協調、協議和軟體更新的常規分叉不同，[BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) 是預先編程的升級，會隨著時間的推移在無需干預的情況下增加資料塊的最大數量。
+為了在不使網路不堪重負的情況下逐步提高每個區塊的目標資料塊數量，富薩卡 (Fusaka) 引入了<strong>[僅資料塊參數 (BPO)](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)</strong> 分叉。與需要廣泛生態系統協調、協議和軟體更新的常規分叉不同，[BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) 是預先編程的升級，會隨著時間的推移在無需干預的情況下增加資料塊的最大數量。
 
 這意味著在富薩卡 (Fusaka) 啟動且 PeerDAS 上線後，資料塊的數量將立即保持不變。資料塊的數量將開始每隔幾週翻倍，直到達到最大值 48 個，同時開發人員會進行監控，以確保機制按預期運作，並且不會對運行網路的節點產生不良影響。
 

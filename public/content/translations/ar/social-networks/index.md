@@ -98,7 +98,7 @@ summaryPoints:
 
 - **[<span dir="ltr">Audius</span>](https://audius.co/)** هي منصة بث موسيقى تستخدم تقنية سلسلة كتل إيثيريوم لربط الفنانين مباشرة بالمعجبين.
 
-- تتميز المنصة ببنية لامركزية هجينة حيث يتم تخزين المحتوى على IPFS مع استخدام سلسلة الكتل لحقوق الملكية و**[الرمز المميز <span dir="ltr">AUDIO</span>](https://eth.blockscout.com/token/0x18aaa7115705e8be94bffebde57af9bfc265b998)**.
+- تتميز المنصة ببنية لامركزية هجينة حيث يتم تخزين المحتوى على IPFS مع استخدام سلسلة الكتل لحقوق الملكية و<strong>[الرمز المميز <span dir="ltr">AUDIO</span>](https://eth.blockscout.com/token/0x18aaa7115705e8be94bffebde57af9bfc265b998)</strong>.
 
 - أقامت <span dir="ltr">Audius</span> **[شراكة مع تيك توك (<span dir="ltr">TikTok</span>)](https://audius.co/tiktok)**، مما جلب وظائف Web3 إلى الجماهير السائدة والسماح للفنانين بتحقيق الدخل من محتواهم من خلال تقنية سلسلة الكتل.
 

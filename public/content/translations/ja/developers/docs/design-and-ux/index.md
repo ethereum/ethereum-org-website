@@ -12,7 +12,7 @@ lang: ja
 
 効果的なデザインは、視覚的に魅力的なユーザーインターフェースを作成するだけにとどまりません。ユーザーのニーズ、目的、および推進要因を深く理解することが含まれます。したがって、すべてのデザイナーが[**ダブルダイヤモンドプロセス**](<https://en.wikipedia.org/wiki/Double_Diamond_(design_process_model)>)などのデザインプロセスを採用し、意図的かつ計画的に作業を進めることを強くお勧めします。
 
-現在最も差し迫ったUXの課題（ペインポイント）を確認したい場合は、こちらの**[現在のUX課題マップ](https://ethux.design/)**をご覧ください。
+現在最も差し迫ったUXの課題（ペインポイント）を確認したい場合は、こちらの<strong>[現在のUX課題マップ](https://ethux.design/)</strong>をご覧ください。
 
 - [Web3にはより多くのUXリサーチャーとデザイナーが必要](https://blog.akasha.org/akasha-conversations-9-web3-needs-more-ux-researchers-and-designers) - 現在のデザイン成熟度の概要
 - [Web3におけるUXリサーチのシンプルなガイド](https://uxplanet.org/a-complete-guide-to-ux-research-for-web-3-0-products-d6bead20ebb1) - リサーチの進め方に関するシンプルなガイド

@@ -145,7 +145,7 @@ const greeterABI = [
 
 コントラクトを使用するには、そのアドレスと[ABI](/glossary/#abi)が必要です。ここではその両方を提供します。
 
-JavaScript（およびTypeScript）では、定数に新しい値を割り当てることはできませんが、そこに保存されているオブジェクトを変更することは_可能_です。接尾辞`as const`を使用することで、リスト自体が定数であり変更できないことをTypeScriptに伝えます。
+JavaScript（およびTypeScript）では、定数に新しい値を割り当てることはできませんが、そこに保存されているオブジェクトを変更することは<em>可能</em>です。接尾辞`as const`を使用することで、リスト自体が定数であり変更できないことをTypeScriptに伝えます。
 
 ```typescript
 const publicClient = createPublicClient({
@@ -248,7 +248,7 @@ console.log(
 })
 ```
 
-送信者がこのサーバーで_ない_場合は、`setGreeting`を使用して挨拶を変更します。
+送信者がこのサーバーで<em>ない</em>場合は、`setGreeting`を使用して挨拶を変更します。
 
 #### `package.json` {#package-json}
 

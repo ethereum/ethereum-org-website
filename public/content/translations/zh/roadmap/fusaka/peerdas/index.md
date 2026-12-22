@@ -5,7 +5,7 @@ lang: zh
 authors: ["Nixo", "马里奥·哈维尔"]
 ---
 
-[以太坊](/)协议正在经历自[通过 EIP-4844 引入斑点（blob）交易](/roadmap/danksharding/)以来最重大的扩容升级。作为[弗萨卡升级](/roadmap/fusaka/)的一部分，PeerDAS 引入了一种处理斑点数据的新方法，为二层网络（l2）提供了大约一个数量级的**[数据可用性（DA）](/developers/docs/data-availability/)**容量提升。
+[以太坊](/)协议正在经历自[通过 EIP-4844 引入斑点（blob）交易](/roadmap/danksharding/)以来最重大的扩容升级。作为[弗萨卡升级](/roadmap/fusaka/)的一部分，PeerDAS 引入了一种处理斑点数据的新方法，为二层网络（l2）提供了大约一个数量级的<strong>[数据可用性（DA）](/developers/docs/data-availability/)</strong>容量提升。
 
 [了解更多关于斑点扩容路线图的信息](https://blog.ethereum.org/2025/08/22/protocol-update-002)
 
@@ -71,7 +71,7 @@ DAS 是一种建立在此基础之上的机制，可确保数据既正确又可�
 
 理论上，网络将能够处理 8 倍以上的斑点，但斑点数量的增加是一项需要经过适当测试并以逐步方式安全执行的变更。测试网提供了足够的信心在主网上部署这些功能，但在启用数量显著增加的斑点之前，我们需要确保 p2p 网络的稳定性。 
 
-为了在不压垮网络的情况下逐步提高每个区块的目标斑点数量，弗萨卡引入了**[仅斑点参数（BPO）](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)**分叉。与需要广泛的生态系统协调、达成一致和软件更新的常规分叉不同，[BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) 是预先编程的升级，随着时间的推移在无需干预的情况下增加斑点的最大数量。
+为了在不压垮网络的情况下逐步提高每个区块的目标斑点数量，弗萨卡引入了<strong>[仅斑点参数（BPO）](https://ethereum-magicians.org/t/blob-parameter-only-bpo-forks/22623)</strong>分叉。与需要广泛的生态系统协调、达成一致和软件更新的常规分叉不同，[BPO (EIP-7892)](https://eips.ethereum.org/EIPS/eip-7892) 是预先编程的升级，随着时间的推移在无需干预的情况下增加斑点的最大数量。
 
 这意味着在弗萨卡激活且 PeerDAS 上线后，斑点的数量将立即保持不变。斑点数量将开始每隔几周翻一番，直到达到最大值 48 个，同时开发人员会进行监控，以确保该机制按预期工作，并且不会对运行网络的节点产生不利影响。
 

@@ -13,7 +13,7 @@ author: "デブコネクト"
 breadcrumb: "プライバシー"
 ---
 
-Coin Centerのエグゼクティブ・ディレクターである**ピーター・ヴァン・ヴァルケンバーグ（Peter Van Valkenburgh）**による、Ethereum Day（Devconnect Argentina 2025）でのプレゼンテーション。なぜプライバシーがイーサリアムにとって存亡に関わるのかについて語ります。ピーターは、ICOの警告からTornado Cashの制裁、MEV、バリデータの法的責任に至るまでの法的な歴史をたどり、真に中立的なインフラにはベースレイヤーのプライバシーが必要であると主張します。
+Coin Centerのエグゼクティブ・ディレクターである<strong>ピーター・ヴァン・ヴァルケンバーグ（Peter Van Valkenburgh）</strong>による、Ethereum Day（Devconnect Argentina 2025）でのプレゼンテーション。なぜプライバシーがイーサリアムにとって存亡に関わるのかについて語ります。ピーターは、ICOの警告からTornado Cashの制裁、MEV、バリデータの法的責任に至るまでの法的な歴史をたどり、真に中立的なインフラにはベースレイヤーのプライバシーが必要であると主張します。
 
 *このトランスクリプトは、イーサリアム財団が公開した[元のビデオトランスクリプト](https://www.youtube.com/watch?v=GQML0c1_4Gs)のアクセシブルなコピーです。読みやすさのために軽く編集されています。*
 

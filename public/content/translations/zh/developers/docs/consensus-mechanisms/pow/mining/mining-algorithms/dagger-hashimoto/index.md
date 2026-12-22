@@ -266,7 +266,7 @@ _知道对您有帮助的社区资源吗？编辑本页面并添加它！_
 
 虽然 `produce_dag` 函数不需要生成无偏随机数，但一个潜在的威胁是 `seed**i % P` 只能取少数几个值。这可能会给识别出该模式的矿工带来优势，而未识别出的矿工则处于劣势。
 
-为了避免这种情况，我们求助于数论中的一个结果。[_安全素数 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime) 定义为一个素数 `P`，使得 `(P-1)/2` 也是素数。[乘法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) `ℤ/nℤ` 的成员 `x` 的_阶 (order)_ 定义为满足以下条件的最小 `m`：<pre>xᵐ mod P ≡ 1</pre>
+为了避免这种情况，我们求助于数论中的一个结果。[_安全素数 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime) 定义为一个素数 `P`，使得 `(P-1)/2` 也是素数。[乘法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) `ℤ/nℤ` 的成员 `x` 的<em>阶 (order)</em> 定义为满足以下条件的最小 `m`：<pre>xᵐ mod P ≡ 1</pre>
 基于这些定义，我们得出：
 
 > 观察 1。设 `x` 为安全素数 `P` 的乘法群 `ℤ/Pℤ` 的成员。如果 `x mod P ≠ 1 mod P` 且 `x mod P ≠ P-1 mod P`，则 `x` 的阶要么是 `P-1`，要么是 `(P-1)/2`。

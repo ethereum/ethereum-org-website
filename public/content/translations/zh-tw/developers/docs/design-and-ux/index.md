@@ -12,7 +12,7 @@ lang: zh-tw
 
 有效的設計不僅僅是建立具有視覺吸引力的使用者介面。它還需要深入了解使用者的需求、目標和驅動因素。因此，我們強烈建議所有設計師採用一套設計流程，例如 [**雙鑽石流程 (double diamond process)**](<https://en.wikipedia.org/wiki/Double_Diamond_(design_process_model)>)，以確保他們的工作是經過深思熟慮且有目的性的。
 
-如果您想了解目前最迫切的 UX 痛點是什麼，請查看這份**[當前 UX 問題地圖](https://ethux.design/)**。
+如果您想了解目前最迫切的 UX 痛點是什麼，請查看這份<strong>[當前 UX 問題地圖](https://ethux.design/)</strong>。
 
 - [Web3 需要更多 UX 研究員與設計師](https://blog.akasha.org/akasha-conversations-9-web3-needs-more-ux-researchers-and-designers) - 當前設計成熟度概覽
 - [Web3 UX 研究簡易指南](https://uxplanet.org/a-complete-guide-to-ux-research-for-web-3-0-products-d6bead20ebb1) - 如何進行研究的簡易指南

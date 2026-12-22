@@ -80,7 +80,7 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/blob/master/devel
 
 - **使用沒有已知嚴重錯誤的近期 Solidity 0.8.x 版本。** Solidity 0.8 預設會檢查算術的溢位與下溢，而較舊的版本則缺少較新的編譯器安全檢查。請參閱 Slither 的 [solc 版本建議](https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity)。
 - **使用穩定版本進行編譯；使用最新版本檢查警告。** 檢查你的程式碼在最新編譯器版本中沒有被回報問題。然而，Solidity 的發布週期很快，且有編譯器錯誤的歷史，因此請避免使用幾天前才發布的版本進行部署。請檢查你選擇的版本的[已知編譯器錯誤清單](https://docs.soliditylang.org/en/latest/bugs.html)。
-- **不要使用行內組合語言。** 組合語言需要 EVM 專業知識。如果你還沒有_精通_黃皮書，請不要編寫 EVM 程式碼。
+- **不要使用行內組合語言。** 組合語言需要 EVM 專業知識。如果你還沒有<em>精通</em>黃皮書，請不要編寫 EVM 程式碼。
 
 ## 部署指南 {#deployment-guidelines}
 

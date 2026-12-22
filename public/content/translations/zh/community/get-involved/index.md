@@ -27,7 +27,7 @@ lang: zh
 - 撰写或审查以太坊改进提案 (EIP)
   - 撰写 EIP
     1. 在 [Ethereum Magicians](https://ethereum-magicians.org) 上提交你的想法
-    2. 阅读 [EIP-1](https://eips.ethereum.org/EIPS/eip-1) - **是的，那是_整篇_文档。**
+    2. 阅读 [EIP-1](https://eips.ethereum.org/EIPS/eip-1) - **是的，那是<em>整篇</em>文档。**
     3. 遵循 EIP-1 中的指示。在撰写草案时参考它。
   - 了解如何成为一名 [EIP 编辑](https://eips.ethereum.org/EIPS/eip-5069)
     - 你现在就可以对 EIP 进行同行评审！查看[带有 `e-review` 标签的未合并拉取请求 (PR)](https://github.com/ethereum/EIPs/pulls?q=is%3Apr+is%3Aopen+label%3Ae-review)。在 `discussion-to` 链接上提供技术反馈。

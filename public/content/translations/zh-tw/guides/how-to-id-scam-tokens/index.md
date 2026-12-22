@@ -53,7 +53,7 @@ contentPreview=''>
 
 - **合法的所有者**。詐騙代幣通常會將大量餘額空投到預期為真實代幣合法持有者的地址。
 
-  例如，讓我們再看看 `wARB`。[大約 16% 的代幣](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)由一個公開標籤為 [Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F) 的地址持有。這_不是_一個假地址，它確實是[在以太坊主網上部署真實 ARB 合約](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)的地址。
+  例如，讓我們再看看 `wARB`。[大約 16% 的代幣](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)由一個公開標籤為 [Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F) 的地址持有。這<em>不是</em>一個假地址，它確實是[在以太坊主網上部署真實 ARB 合約](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)的地址。
 
   因為地址的 ERC-20 餘額是 ERC-20 合約儲存的一部分，所以合約開發者可以將其指定為任何他們想要的值。合約也有可能禁止轉帳，這樣合法使用者就無法擺脫這些詐騙代幣。
 
@@ -90,6 +90,6 @@ contentPreview=''>
 只要世界上存在價值，就會有詐騙者試圖將其據為己有，而在一個去中心化的世界裡，除了你自己，沒有人能保護你。希望你能記住這些要點，以幫助區分合法代幣和詐騙代幣：
 
 - 詐騙代幣會冒充合法代幣，它們可以使用相同的名稱、代號等。
-- 詐騙代幣_不能_使用相同的合約地址。
+- 詐騙代幣<em>不能</em>使用相同的合約地址。
 - 獲取合法代幣地址的最佳來源是發行該代幣的組織。
 - 如果無法做到這一點，你可以使用受歡迎且值得信賴的應用程式，例如 [尤尼斯瓦普](https://app.uniswap.org/#/swap) 和 [Blockscout](https://eth.blockscout.com/)。

@@ -42,7 +42,7 @@ sidebarDepth: 3
 
 默克爾根是能夠壓縮大量資訊的密碼學原語。默克爾根（在這種情況下也稱為「區塊根」）可以代表一個區塊中的所有交易。默克爾根還使得驗證一小段資料是否為較大資料集的一部分變得更加容易。例如，使用者可以產生一個[默克爾證明](/developers/tutorials/merkle-proofs-for-offline-data-integrity/#main-content)，以證明某筆交易包含在特定區塊中。
 
-默克爾根對於向以太坊提供有關鏈下狀態的資訊非常重要。您可以將默克爾根視為「儲存點」：營運者在說：「這是電漿鏈在 x 時間點的狀態，這是作為證明的默克爾根。」營運者使用默克爾根對電漿鏈的_當前狀態_做出承諾，這就是為什麼它被稱為「狀態承諾」。
+默克爾根對於向以太坊提供有關鏈下狀態的資訊非常重要。您可以將默克爾根視為「儲存點」：營運者在說：「這是電漿鏈在 x 時間點的狀態，這是作為證明的默克爾根。」營運者使用默克爾根對電漿鏈的<em>當前狀態</em>做出承諾，這就是為什麼它被稱為「狀態承諾」。
 
 ### 進入和退出 {#entries-and-exits}
 
@@ -125,7 +125,7 @@ sidebarDepth: 3
 
 電漿框架的另一個問題是[無法支援以太坊智能合約的執行](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598/4)。因此，大多數電漿的實作主要是為了簡單的支付或 ERC-20 代幣的交換而建立的。
 
-相反，樂觀匯總與[以太坊虛擬機](/developers/docs/evm/)相容，並且可以運行以太坊原生的[智能合約](/developers/docs/smart-contracts/)，使其成為擴展[去中心化應用程式 (dapp)](/developers/docs/dapps/) 的有用且_安全_的解決方案。同樣，目前正在計畫[創建 EVM 的零知識實作 (zkEVM)](https://ethresear.ch/t/a-zk-evm-specification/11549)，這將允許 ZK 匯總處理任意邏輯並執行智能合約。
+相反，樂觀匯總與[以太坊虛擬機](/developers/docs/evm/)相容，並且可以運行以太坊原生的[智能合約](/developers/docs/smart-contracts/)，使其成為擴展[去中心化應用程式 (dapp)](/developers/docs/dapps/) 的有用且<em>安全</em>的解決方案。同樣，目前正在計畫[創建 EVM 的零知識實作 (zkEVM)](https://ethresear.ch/t/a-zk-evm-specification/11549)，這將允許 ZK 匯總處理任意邏輯並執行智能合約。
 
 ### 資料不可用性 {#data-unavailability}
 

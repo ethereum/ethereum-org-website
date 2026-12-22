@@ -266,7 +266,7 @@ _知道有幫助過您的社群資源嗎？編輯此頁面並加入它！_
 
 雖然 `produce_dag` 函數不需要產生無偏差的隨機數，但潛在的威脅是 `seed**i % P` 僅採用少數幾個值。這可能會為識別出該模式的礦工提供優於未識別出該模式的礦工的優勢。
 
-為了避免這種情況，我們引用了數論中的一個結果。[_安全質數 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime) 定義為一個質數 `P`，使得 `(P-1)/2` 也是質數。[乘法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) `ℤ/nℤ` 的成員 `x` 的_階 (order)_ 定義為最小的 `m`，使得 <pre>xᵐ mod P ≡ 1</pre>
+為了避免這種情況，我們引用了數論中的一個結果。[_安全質數 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime) 定義為一個質數 `P`，使得 `(P-1)/2` 也是質數。[乘法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n) `ℤ/nℤ` 的成員 `x` 的<em>階 (order)</em> 定義為最小的 `m`，使得 <pre>xᵐ mod P ≡ 1</pre>
 根據這些定義，我們得出：
 
 > 觀察 1。令 `x` 為安全質數 `P` 的乘法群 `ℤ/Pℤ` 的成員。如果 `x mod P ≠ 1 mod P` 且 `x mod P ≠ P-1 mod P`，則 `x` 的階為 `P-1` 或 `(P-1)/2`。

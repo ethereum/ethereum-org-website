@@ -27,7 +27,7 @@ lang: ja
 - イーサリアム改善提案 (EIP) を執筆またはレビューする
   - EIPを執筆する
     1. [Ethereum Magicians](https://ethereum-magicians.org)でアイデアを提出する
-    2. [EIP-1](https://eips.ethereum.org/EIPS/eip-1)を読む - **はい、それがドキュメントの_すべて_です。**
+    2. [EIP-1](https://eips.ethereum.org/EIPS/eip-1)を読む - **はい、それがドキュメントの<em>すべて</em>です。**
     3. EIP-1の指示に従う。ドラフトを書く際に参照してください。
   - [EIPエディター](https://eips.ethereum.org/EIPS/eip-5069)になる方法を学ぶ
     - 今すぐEIPのピアレビューができます！[`e-review`タグが付いたオープンなPR](https://github.com/ethereum/EIPs/pulls?q=is%3Apr+is%3Aopen+label%3Ae-review)をご覧ください。`discussion-to`リンクで技術的なフィードバックを提供してください。

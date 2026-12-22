@@ -15,7 +15,7 @@ lang: zh
 
 基于此背景，当您建议添加交易所时，我们需要一些具体信息。
 
-**注意：**如果您想列出一家去中心化交易所，请查看我们的[列出钱包和去中心化应用 (dapp) 的政策](/contributing/adding-products/)。
+<strong>注意：</strong>如果您想列出一家去中心化交易所，请查看我们的[列出钱包和去中心化应用 (dapp) 的政策](/contributing/adding-products/)。
 
 ## 我们需要什么 {#what-we-need}
 

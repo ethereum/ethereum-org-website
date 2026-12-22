@@ -9,7 +9,7 @@ lang: ja
 published: 2024-06-29
 ---
 
-あなたは素晴らしい新しいdappを作成しました。そのための[ユーザーインターフェース](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/)も作成しました。しかし今、クラウド上の1つのサーバーにすぎないユーザーインターフェースをダウンさせることで、誰かがそれを検閲しようとするのではないかと心配しています。このチュートリアルでは、ユーザーインターフェースを**[interplanetary file system (IPFS)](https://docs.ipfs.tech/)**に配置して検閲を回避し、興味のある人が将来のアクセスのためにサーバーにピン留めできるようにする方法を学びます。
+あなたは素晴らしい新しいdappを作成しました。そのための[ユーザーインターフェース](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/)も作成しました。しかし今、クラウド上の1つのサーバーにすぎないユーザーインターフェースをダウンさせることで、誰かがそれを検閲しようとするのではないかと心配しています。このチュートリアルでは、ユーザーインターフェースを<strong>[interplanetary file system (IPFS)](https://docs.ipfs.tech/)</strong>に配置して検閲を回避し、興味のある人が将来のアクセスのためにサーバーにピン留めできるようにする方法を学びます。
 
 サードパーティのホスティングサービスを使用して、すべての作業を行うこともできます。このチュートリアルは、たとえ手間がかかっても、自分が何をしているのかを理解するのに十分な作業を行いたい人向けです。
 
@@ -41,7 +41,7 @@ published: 2024-06-29
 
 これで、IPFSを使用してローカルでファイルを提供できるようになりましたが、これだけではあまり面白くありません。次のステップは、オフラインのときでも世界中から利用できるようにすることです。
 
-よく知られている[ピン留めサービス](https://docs.ipfs.tech/concepts/persistence/#pinning-services)がいくつかあります。そのうちの1つを選択してください。どのサービスを使用する場合でも、アカウントを作成し、IPFSデスクトップの**content identifier (CID)**を提供する必要があります。
+よく知られている[ピン留めサービス](https://docs.ipfs.tech/concepts/persistence/#pinning-services)がいくつかあります。そのうちの1つを選択してください。どのサービスを使用する場合でも、アカウントを作成し、IPFSデスクトップの<strong>content identifier (CID)</strong>を提供する必要があります。
 
 個人的には、[4EVERLAND](https://docs.4everland.org/storage/4ever-pin/guides)が最も使いやすいと感じました。手順は次のとおりです。
 
