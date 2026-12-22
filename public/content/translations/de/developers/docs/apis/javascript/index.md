@@ -31,13 +31,13 @@ Mithilfe von Providern ermöglichen Ihnen diese Bibliotheken, sich mit Ethereum 
 **Ethers-Beispiel**
 
 ```js
-// Ein BrowserProvider umhüllt einen Standard-Web3-Provider, was
-// das ist, was MetaMask als window.ethereum in jede Seite einfügt
+// Ein BrowserProvider umschließt einen Standard-Web3-Provider, also
+// das, was MetaMask als window.ethereum in jede Seite einfügt
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// Das MetaMask-Plugin erlaubt auch das Signieren von Transaktionen, um
-// Ether zu senden und zu bezahlen, um den Zustand innerhalb der Blockchain zu ändern.
-// Dafür benötigen wir den Konto-Signer...
+// Das MetaMask-Plugin ermöglicht auch das Signieren von Transaktionen, um
+// Ether zu senden und für Zustandsänderungen innerhalb der Blockchain zu bezahlen.
+// Dafür benötigen wir den Account-Signer...
 const signer = await provider.getSigner()
 ```
 
@@ -45,21 +45,21 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// oder
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// Provider ändern
+// Provider wechseln
 web3.setProvider("ws://localhost:8546")
-// oder
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Verwendung des IPC-Providers in node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // Mac OS Pfad
-// oder
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // macOS-Pfad
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // Mac OS Pfad
+) // macOS-Pfad
 // unter Windows ist der Pfad: "\\\\.\\pipe\\geth.ipc"
 // unter Linux ist der Pfad: "/users/myuser/.ethereum/geth.ipc"
 ```
@@ -79,7 +79,7 @@ Diese Bibliotheken bieten Ihnen Funktionen zum Erstellen von Wallets, Verwalten 
 Hier ist ein Beispiel von Ethers
 
 ```js
-// Erstelle eine Wallet-Instanz aus einem Mnemonic...
+// Erstellen einer Wallet-Instanz aus einem Mnemonic...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Die Adresse als Promise gemäß der Signer API
+// Die Adresse als Promise gemäß der Signer-API
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -222,12 +222,12 @@ ETH-Werte sind standardmäßig in Wei angegeben. 1 ETH = 1.000.000.000.000.000.0
 Und in Ethers sieht das so aus:
 
 ```js
-// Den Kontostand eines Kontos abrufen (nach Adresse oder ENS-Namen)
+// Abrufen des Guthabens eines Kontos (über Adresse oder ENS-Namen)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // Oft müssen Sie die Ausgabe für den Benutzer formatieren,
-// die es vorziehen, Werte in Ether (anstatt in Wei) zu sehen
+// der Werte lieber in Ether (anstatt in Wei) sieht
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

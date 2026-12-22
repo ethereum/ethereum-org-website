@@ -293,7 +293,7 @@ Aqui está uma lista de alguns dos provedores de nó do Ethereum mais populares,
 - [**Pocket Network**](https://pocket.network/)
   - [Documentação](https://docs.pocket.network/)
   - Recursos
-    - Rede RPC descentralizada servida por fornecedores independentes
+    - Rede RPC descentralizada servida por provedores independentes
     - Endpoints públicos gratuitos e sem chave com limites de taxa publicados
     - Ethereum Mainnet, Sepolia e camadas 2, incluindo Arbitrum, Base, Optimism, Linea, Scroll e zkSync Era
     - Suporte a dados de arquivo

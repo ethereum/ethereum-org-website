@@ -295,7 +295,7 @@ Oto lista niektórych z najpopularniejszych dostawców węzłów Ethereum. Śmia
   - Funkcje
     - Zdecentralizowana sieć RPC obsługiwana przez niezależnych dostawców
     - Darmowe, publiczne punkty końcowe bez kluczy z opublikowanymi limitami zapytań
-    - Sieć główna Ethereum, Sepolia i warstwy 2, w tym Arbitrum, Base, Optimism, Linea, Scroll i ZKsync Era
+    - Sieć główna Ethereum, Sepolia i warstwy 2, w tym Arbitrum, Base, Optimism, Linea, Scroll i zkSync Era
     - Obsługa danych archiwalnych
     - Automatyczne przekierowywanie żądań w przypadku problemów
     - [Publiczny portal API](https://api.pocket.network/)
