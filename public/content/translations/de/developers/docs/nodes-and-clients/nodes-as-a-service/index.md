@@ -290,25 +290,15 @@ Hier ist eine Liste einiger der beliebtesten Ethereum-Knoten-Anbieter. Fügen Si
     - Persönlicher Account-Manager
     - Geteilte, Archiv-, Backup- und dedizierte Knoten
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Dokumentation](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Dokumentation](https://docs.pocket.network/)
   - Funktionen
-    - Dezentrales RPC-Protokoll und Marktplatz
-    - Kostenloser Tarif mit 1 Mio. Anfragen pro Tag (pro Endpunkt, max. 2)
-    - Pre-Stake+-Programm (wenn Sie mehr als 1 Mio. Anfragen pro Tag benötigen)
-    - 15+ unterstützte Blockchains
-    - 6400+ Knoten, die POKT für die Bereitstellung von Anwendungen verdienen
-    - Unterstützung für Archiv-Knoten, Archiv-Knoten mit Tracing & Testnetz-Knoten
-    - Client-Diversität für Ethereum Mainnet-Knoten
-    - Kein Single Point of Failure
-    - Keine Ausfallzeiten
-    - Kostengünstige Near-Zero-Tokenomics (einmaliges Staking von POKT für Netzwerkbandbreite)
-    - Keine monatlichen versunkenen Kosten, machen Sie Ihre Infrastruktur zu einem Vermögenswert
-    - In das Protokoll integrierter Lastausgleich
-    - Unendliche Skalierung der Anzahl von Anfragen pro Tag und Knoten pro Stunde nach Bedarf
-    - Die privateste, zensurresistenteste Option
-    - Praktischer Entwickler-Support
-    - [Pocket Portal](https://bit.ly/ETHorg_POKTportal)-Dashboard und Analysen
+    - Dezentrales RPC-Netzwerk, das von unabhängigen Anbietern bereitgestellt wird
+    - Kostenlose, schlüssellose öffentliche Endpunkte mit veröffentlichten Ratenbegrenzungen
+    - Ethereum Mainnet, Sepolia und Layer 2s einschließlich Arbitrum, Base, Optimism, Linea, Scroll und ZKsync Era
+    - Unterstützung für Archivdaten
+    - Anfragen werden bei Problemen automatisch umgeleitet
+    - [Öffentliches API-Portal](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentation](https://www.quicknode.com/docs/)
