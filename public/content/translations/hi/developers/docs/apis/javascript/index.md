@@ -31,13 +31,13 @@ JavaScript को समझने के साथ-साथ, [इथेरि�
 **Ethers का उदाहरण**
 
 ```js
-// एक BrowserProvider एक मानक वेब3 प्रदाता को लपेटता है, जो कि
-// वह है जिसे MetaMask प्रत्येक पृष्ठ में window.ethereum के रूप में इंजेक्ट करता है
+// एक BrowserProvider एक मानक Web3 प्रदाता को रैप करता है, जो कि
+// मेटामास्क प्रत्येक पेज में window.ethereum के रूप में इंजेक्ट करता है
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// MetaMask प्लगइन लेन-देन पर हस्ताक्षर करने की भी अनुमति देता है ताकि
+// मेटामास्क प्लगइन लेनदेन पर हस्ताक्षर करने की भी अनुमति देता है ताकि
 // ईथर भेजा जा सके और ब्लॉकचेन के भीतर स्थिति बदलने के लिए भुगतान किया जा सके।
-// इसके लिए, हमें खाता हस्ताक्षरकर्ता की आवश्यकता है...
+// इसके लिए, हमें अकाउंट हस्ताक्षरकर्ता की आवश्यकता है...
 const signer = await provider.getSigner()
 ```
 
@@ -53,10 +53,10 @@ web3.setProvider("ws://localhost:8546")
 // या
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js में IPC प्रदाता का उपयोग करना
+// नोड.js में IPC प्रदाता का उपयोग करना
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os पथ
-// या
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os पथ
@@ -79,7 +79,7 @@ var web3 = new Web3(
 यहाँ Ethers का एक उदाहरण दिया गया है
 
 ```js
-// एक निमोनिक से एक वॉलेट इंस्टेंस बनाएं...
+// निमोनिक से एक वॉलेट इंस्टेंस बनाएँ...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -110,7 +110,7 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// नोट: एक निजी कुंजी के साथ बनाए गए वॉलेट में
+// नोट: निजी कुंजी के साथ बनाए गए वॉलेट में
 //       निमोनिक नहीं होता है (व्युत्पत्ति इसे रोकती है)
 walletPrivateKey.mnemonic
 // undefined
@@ -124,15 +124,15 @@ tx = {
   value: ethers.parseEther("1.0"),
 }
 
-// एक लेन-देन पर हस्ताक्षर करना
+// एक लेनदेन पर हस्ताक्षर करना
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect विधि एक नया इंस्टेंस लौटाती है जो
+// connect विधि एक नया इंस्टेंस लौटाती है
 // एक प्रदाता से जुड़े वॉलेट का
 wallet = walletMnemonic.connect(provider)
 
-// नेटवर्क से पूछताछ करना
+// नेटवर्क को क्वेरी करना
 await provider.getBalance(wallet.address)
 // 42n
 await wallet.getNonce()
@@ -222,12 +222,12 @@ ETH मान डिफ़ॉल्ट रूप से Wei में होत�
 और ethers में यह इस तरह दिखता है:
 
 ```js
-// किसी खाते का बैलेंस प्राप्त करें (पता या ENS नाम द्वारा)
+// किसी अकाउंट का बैलेंस प्राप्त करें (पते या ENS नाम द्वारा)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// अक्सर आपको उपयोगकर्ता के लिए आउटपुट को स्वरूपित करने की आवश्यकता होगी
-// जो Wei के बजाय ईथर में मान देखना पसंद करते हैं
+// अक्सर आपको उपयोगकर्ता के लिए आउटपुट को फ़ॉर्मेट करने की आवश्यकता होगी
+// जो मानों को ईथर में देखना पसंद करते हैं (Wei के बजाय)
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
