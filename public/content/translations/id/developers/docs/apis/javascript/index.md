@@ -31,13 +31,13 @@ Menggunakan penyedia (provider), pustaka-pustaka ini memungkinkan Anda untuk ter
 **Contoh Ethers**
 
 ```js
-// Sebuah BrowserProvider membungkus penyedia Web3 standar, yang mana
-// apa yang MetaMask suntikkan sebagai window.ethereum ke setiap halaman
+// Sebuah BrowserProvider membungkus penyedia Web3 standar, yaitu
+// apa yang disuntikkan MetaMask sebagai window.ethereum ke setiap halaman
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Plugin MetaMask juga memungkinkan penandatanganan transaksi untuk
-// mengirim Ether dan membayar untuk mengubah status di dalam rantai blok.
-// Untuk ini, kita membutuhkan penandatangan akun...
+// mengirim ether dan membayar untuk mengubah status di dalam rantai blok.
+// Untuk ini, kita memerlukan penandatangan akun...
 const signer = await provider.getSigner()
 ```
 
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// atau
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // ubah penyedia
 web3.setProvider("ws://localhost:8546")
-// atau
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Menggunakan penyedia IPC di node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // jalur mac os
-// atau
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // jalur mac os
@@ -79,22 +79,22 @@ Pustaka-pustaka ini memberi Anda fungsionalitas untuk membuat dompet, mengelola 
 Berikut adalah contoh dari Ethers
 
 ```js
-// Buat instans dompet dari sebuah mnemonik...
+// Buat instans dompet dari mnemonik...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...atau dari sebuah kunci privat
+// ...atau dari kunci privat
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Alamat sebagai sebuah Promise sesuai API Signer
+// Alamat sebagai Promise sesuai API Signer
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Sebuah alamat dompet juga tersedia secara sinkron
+// Alamat Dompet juga tersedia secara sinkron
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -110,12 +110,12 @@ walletMnemonic.mnemonic.phrase
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// Catatan: Sebuah dompet yang dibuat dengan sebuah kunci privat tidak
-//       memiliki sebuah mnemonik (derivasi mencegahnya)
+// Catatan: Sebuah dompet yang dibuat dengan kunci privat tidak
+//       memiliki mnemonik (derivasi mencegahnya)
 walletPrivateKey.mnemonic
 // undefined
 
-// Menandatangani sebuah pesan
+// Menandatangani pesan
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
@@ -124,21 +124,21 @@ tx = {
   value: ethers.parseEther("1.0"),
 }
 
-// Menandatangani sebuah transaksi
+// Menandatangani transaksi
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// Metode connect mengembalikan sebuah instans baru dari
-// Dompet yang terhubung ke sebuah penyedia
+// Metode connect mengembalikan instans baru dari
+// Dompet yang terhubung ke penyedia
 wallet = walletMnemonic.connect(provider)
 
-// Melakukan kueri pada jaringan
+// Mengekueri jaringan
 await provider.getBalance(wallet.address)
 // 42n
 await wallet.getNonce()
 // 0
 
-// Mengirim Ether
+// Mengirim ether
 wallet.sendTransaction(tx)
 ```
 
@@ -222,12 +222,12 @@ Nilai ETH secara bawaan berada dalam Wei. 1 ETH = 1.000.000.000.000.000.000 WEI 
 Dan di Ethers tampilannya seperti ini:
 
 ```js
-// Dapatkan saldo dari sebuah akun (berdasarkan alamat atau nama ENS)
+// Dapatkan saldo akun (berdasarkan alamat atau nama ENS)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // Sering kali Anda perlu memformat keluaran untuk pengguna
-// yang lebih suka melihat nilai dalam Ether (daripada Wei)
+// yang lebih suka melihat nilai dalam ether (alih-alih Wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

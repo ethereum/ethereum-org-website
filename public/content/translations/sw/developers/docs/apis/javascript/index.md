@@ -32,11 +32,11 @@ Kwa kutumia watoa huduma, maktaba hizi hukuruhusu kuunganisha kwenye Ethereum na
 
 ```js
 // BrowserProvider hufunika mtoa huduma wa kawaida wa Web3, ambaye ni
-// kile ambacho MetaMask huingiza kama window.ethereum katika kila ukurasa
+// kile ambacho MetaMask huingiza kama window.ethereum kwenye kila ukurasa
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Programu-jalizi ya MetaMask pia inaruhusu kutia saini miamala ili
-// kutuma Etha na kulipa ili kubadilisha hali ndani ya mnyororo wa vitalu.
+// kutuma ether na kulipa ili kubadilisha hali ndani ya mnyororo wa vitalu.
 // Kwa hili, tunahitaji mtia saini wa akaunti...
 const signer = await provider.getSigner()
 ```
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// au
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // badilisha mtoa huduma
 web3.setProvider("ws://localhost:8546")
-// au
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// Kutumia mtoa huduma wa IPC katika node.js
+// Kutumia mtoa huduma wa IPC katika Node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // njia ya mac os
-// au
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // njia ya mac os
@@ -79,7 +79,7 @@ Maktaba hizi hukupa utendaji wa kuunda mikoba, kudhibiti funguo na kutia saini m
 Huu hapa ni mfano kutoka Ethers
 
 ```js
-// Unda mfano wa mkoba kutoka kwa mnemoniki...
+// Unda mfano wa mkoba kutoka kwa nimoniki...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -88,13 +88,13 @@ walletMnemonic = Wallet.fromPhrase(mnemonic)
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
-// true
+// kweli
 
-// Anwani kama Promise kulingana na API ya Mtia saini
+// Anwani kama Ahadi kulingana na API ya Mtia Saini
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Anwani ya mkoba inapatikana pia kwa usawazishaji
+// Anwani ya Mkoba inapatikana pia kwa usawazishaji
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -104,14 +104,14 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Mnemoniki ya mkoba
+// Nimoniki ya mkoba
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // Kumbuka: Mkoba ulioundwa na ufunguo wa kibinafsi hauna
-//       mnemoniki (unyambulishaji unazuia hilo)
+//       nimoniki (mnyambuliko unazuia hilo)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -128,7 +128,7 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// Mbinu ya connect inarejesha mfano mpya wa
+// Mbinu ya kuunganisha inarejesha mfano mpya wa
 // Mkoba uliounganishwa na mtoa huduma
 wallet = walletMnemonic.connect(provider)
 
@@ -138,7 +138,7 @@ await provider.getBalance(wallet.address)
 await wallet.getNonce()
 // 0
 
-// Kutuma Etha
+// Kutuma ether
 wallet.sendTransaction(tx)
 ```
 
@@ -227,7 +227,7 @@ balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
 // Mara nyingi utahitaji kupangilia matokeo kwa ajili ya mtumiaji
-// ambao wanapendelea kuona thamani katika Etha (badala ya Wei)
+// ambaye anapendelea kuona thamani katika ether (badala ya Wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

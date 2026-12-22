@@ -295,7 +295,7 @@ Berikut adalah daftar beberapa penyedia node Ethereum paling populer, jangan rag
   - Fitur
     - Jaringan RPC terdesentralisasi yang dilayani oleh penyedia independen
     - Titik akhir publik gratis tanpa kunci dengan batas laju yang dipublikasikan
-    - Mainnet Ethereum, Sepolia, dan layer 2 termasuk Arbitrum, Base, Optimism, Linea, Scroll, dan ZKsync Era
+    - Mainnet Ethereum, Sepolia, dan lapisan 2 termasuk Arbitrum, Base, Optimism, Linea, Scroll, dan zkSync Era
     - Dukungan data arsip
     - Permintaan dialihkan secara otomatis untuk menghindari masalah
     - [Portal API publik](https://api.pocket.network/)

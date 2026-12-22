@@ -31,13 +31,13 @@ lang: uk
 **Приклад Ethers**
 
 ```js
-// BrowserProvider обгортає стандартний провайдер Веб3, який є
-// тим, що MetaMask ін'єктує як window.ethereum на кожну сторінку
+// BrowserProvider обгортає стандартний провайдер Web3, який
+// те, що МетаМаск впроваджує як window.ethereum на кожну сторінку
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// Плагін MetaMask також дозволяє підписувати транзакції, щоб
+// Плагін МетаМаск також дозволяє підписувати транзакції, щоб
 // відправляти етер та платити за зміну стану в блокчейні.
-// Для цього нам потрібен підписант акаунта...
+// Для цього нам потрібен підписант облікового запису...
 const signer = await provider.getSigner()
 ```
 
@@ -55,13 +55,13 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Використання IPC-провайдера в node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // шлях для mac os
-// або
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // шлях у mac os
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // шлях для mac os
-// на windows шлях такий: "\\\\.\\pipe\\geth.ipc"
-// на linux шлях такий: "/users/myuser/.ethereum/geth.ipc"
+) // шлях у mac os
+// у windows шлях такий: "\\\\.\\pipe\\geth.ipc"
+// у linux шлях такий: "/users/myuser/.ethereum/geth.ipc"
 ```
 
 Після налаштування ви зможете запитувати в блокчейні:
@@ -79,7 +79,7 @@ var web3 = new Web3(
 Ось приклад з Ethers
 
 ```js
-// Створити екземпляр гаманця з мнемоніки...
+// Створення екземпляра гаманця з мнемонічної фрази...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Адреса як Promise згідно з API Signer
+// Адреса як Promise згідно з API підписанта
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -104,14 +104,14 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Мнемоніка гаманця
+// Мнемонічна фраза гаманця
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // Примітка: гаманець, створений за допомогою приватного ключа, не
-//       має мнемоніки (деривація запобігає цьому)
+//       має мнемонічної фрази (деривація запобігає цьому)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -222,12 +222,12 @@ contract Test {
 А в Ethers це виглядає так:
 
 ```js
-// Отримати баланс акаунта (за адресою або іменем ENS)
+// Отримання балансу облікового запису (за адресою або іменем ENS)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// Часто вам потрібно буде форматувати вивід для користувача,
-// який віддає перевагу бачити значення в етері (замість Wei)
+// Часто вам потрібно буде відформатувати вивід для користувача,
+// який віддає перевагу бачити значення в етерах (замість Wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

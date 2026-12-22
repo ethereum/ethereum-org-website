@@ -100,7 +100,7 @@ Hệ sinh thái Ethereum đang thực hiện sứ mệnh tài trợ cho các hà
 
 **Bạn muốn tìm một công việc làm việc trong Ethereum?**
 
-- [Việc làm tại ethereum.org](/about/#open-jobs)
+- [Việc làm trên ethereum.org](/about/#open-jobs)
 - [Bảng việc làm của Tổ chức Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Bảng việc làm Ethereum](https://www.ethereumjobboard.com/)
 - [Việc làm Tiền mã hóa](https://cryptocurrencyjobs.co/ethereum/)

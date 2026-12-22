@@ -36,8 +36,8 @@ Sağlayıcıları kullanarak bu kütüphaneler, ister JSON-RPC, ister INFURA, Et
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // MetaMask eklentisi ayrıca şunlar için işlemleri imzalamaya olanak tanır:
-// Ether göndermek ve Blokzincir içindeki durumu değiştirmek için ödeme yapmak.
-// Bunun için Hesap imzalayıcısına ihtiyacımız var...
+// ether göndermek ve Blokzincir içindeki durumu değiştirmek için ödeme yapmak.
+// Bunun için hesap imzalayıcısına ihtiyacımız var...
 const signer = await provider.getSigner()
 ```
 
@@ -45,18 +45,18 @@ const signer = await provider.getSigner()
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// veya
+// or
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // sağlayıcıyı değiştir
 web3.setProvider("ws://localhost:8546")
-// veya
+// or
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js'de IPC sağlayıcısını kullanmak
+// node.js'te IPC sağlayıcısını kullanma
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os yolu
-// veya
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os yolu
@@ -79,7 +79,7 @@ Bu kütüphaneler size cüzdan oluşturma, anahtarları yönetme ve işlemleri i
 İşte Ethers'tan bir örnek
 
 ```js
-// Bir mnemonic'ten bir Cüzdan örneği oluşturun...
+// Bir anımsatıcıdan bir Cüzdan örneği oluşturun...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API'sine göre bir Promise olarak Adres
+// İmzalayıcı API'sine göre bir Promise olarak adres
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Bir Cüzdan Adresi senkron olarak da mevcuttur
+// Bir Cüzdan adresi senkron olarak da mevcuttur
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -104,14 +104,14 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Cüzdan mnemonic'i
+// Cüzdan anımsatıcısı
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
-// Not: Özel bir anahtar ile oluşturulan bir Cüzdan
-//       bir mnemonic'e sahip değildir (türetme bunu engeller)
+// Not: Özel anahtarla oluşturulan bir Cüzdan
+//       bir anımsatıcıya sahip değildir (türetme bunu engeller)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -128,8 +128,8 @@ tx = {
 walletMnemonic.signTransaction(tx)
 // { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect yöntemi, şunun yeni bir örneğini döndürür:
-// bir sağlayıcıya bağlı Cüzdan
+// connect yöntemi, bir sağlayıcıya bağlı
+// Cüzdanın yeni bir örneğini döndürür
 wallet = walletMnemonic.connect(provider)
 
 // Ağı sorgulama
@@ -222,12 +222,12 @@ ETH değerleri varsayılan olarak Wei cinsindendir. 1 ETH = 1.000.000.000.000.00
 Ve ethers'ta şu şekilde görünür:
 
 ```js
-// Bir Hesabın bakiyesini alma (Adres veya ENS adına göre)
+// Bir hesabın bakiyesini alma (adres veya ENS adına göre)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// Genellikle çıktıyı kullanıcı için biçimlendirmeniz gerekecektir
-// ki bu kullanıcılar değerleri (Wei yerine) Ether cinsinden görmeyi tercih eder
+// Genellikle çıktıyı, değerleri ether (Wei yerine) cinsinden
+// görmeyi tercih eden kullanıcı için biçimlendirmeniz gerekecektir
 ethers.formatEther(balance)
 // '2.337132817842795605'
 ```

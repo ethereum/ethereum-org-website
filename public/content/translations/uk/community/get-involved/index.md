@@ -98,7 +98,7 @@ lang: uk
 
 ## Робота в Етеріумі {#ethereum-jobs}
 
-**Хочете знайти роботу в Етеріумі?**
+**Хочете знайти роботу в сфері Етеріуму?**
 
 - [Вакансії на ethereum.org](/about/#open-jobs)
 - [Дошка вакансій Фундації Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)

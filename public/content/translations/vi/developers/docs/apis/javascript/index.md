@@ -32,12 +32,12 @@ Sử dụng các nhà cung cấp (providers), các thư viện này cho phép b�
 
 ```js
 // Một BrowserProvider bao bọc một nhà cung cấp Web3 tiêu chuẩn, đó là
-// những gì MetaMask tiêm vào dưới dạng window.ethereum vào mỗi trang
+// những gì MetaMask tiêm vào dưới dạng window.ethereum trong mỗi trang
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Plugin MetaMask cũng cho phép ký các giao dịch để
-// gửi ether và trả phí để thay đổi trạng thái trong Chuỗi khối.
-// Đối với điều này, chúng ta cần người ký của Tài khoản...
+// gửi ether và trả tiền để thay đổi trạng thái trong Chuỗi khối.
+// Đối với điều này, chúng ta cần người ký tài khoản...
 const signer = await provider.getSigner()
 ```
 
@@ -56,7 +56,7 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // Sử dụng nhà cung cấp IPC trong node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // đường dẫn mac os
-// hoặc
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // đường dẫn mac os
@@ -79,7 +79,7 @@ Các thư viện này cung cấp cho bạn chức năng để tạo ví, quản 
 Dưới đây là một ví dụ từ Ethers
 
 ```js
-// Tạo một phiên bản Ví từ một cụm từ gợi nhớ...
+// Tạo một phiên bản Ví từ một cụm từ ghi nhớ...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Địa chỉ dưới dạng một Promise theo Signer API
+// Địa chỉ dưới dạng một Promise theo API Signer
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Một Địa chỉ Ví cũng có sẵn một cách đồng bộ
+// Một địa chỉ Ví cũng có sẵn một cách đồng bộ
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -104,14 +104,14 @@ walletMnemonic.privateKey
 walletMnemonic.publicKey
 // '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Cụm từ gợi nhớ của Ví
+// Cụm từ ghi nhớ của Ví
 walletMnemonic.mnemonic.phrase
 // 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
 walletMnemonic.path
 // "m/44'/60'/0'/0/0"
 
 // Lưu ý: Một Ví được tạo bằng khóa riêng tư không
-//       có cụm từ gợi nhớ (việc dẫn xuất ngăn cản điều đó)
+//       có cụm từ ghi nhớ (việc dẫn xuất ngăn cản điều đó)
 walletPrivateKey.mnemonic
 // undefined
 
@@ -222,7 +222,7 @@ Các giá trị ETH mặc định tính bằng Wei. 1 ETH = 1.000.000.000.000.00
 Và trong ethers, nó trông như thế này:
 
 ```js
-// Lấy số dư của một Tài khoản (theo Địa chỉ hoặc tên ENS)
+// Lấy số dư của một tài khoản (theo địa chỉ hoặc tên ENS)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 

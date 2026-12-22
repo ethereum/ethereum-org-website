@@ -100,16 +100,16 @@ Ekosistem Ethereum memiliki misi untuk mendanai barang publik dan proyek-proyek 
 
 **Ingin mencari pekerjaan di Ethereum?**
 
-- [Lowongan pekerjaan ethereum.org](/about/#open-jobs)
+- [Pekerjaan ethereum.org](/about/#open-jobs)
 - [Papan lowongan kerja Yayasan Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [Ethereum Job Board](https://www.ethereumjobboard.com/)
+- [Papan Lowongan Kerja Ethereum](https://www.ethereumjobboard.com/)
 - [Pekerjaan Mata Uang Kripto](https://cryptocurrencyjobs.co/ethereum/)
 - [Karier di ConsenSys](https://consensys.net/careers/)
 - [Daftar Pekerjaan Kripto](https://cryptojobslist.com/ethereum-jobs)
-- [Bursa kerja Bankless](https://www.bankless.com/jobs)
-- [Web3 Jobs](https://web3.career)
-- [Crypto Valley Jobs](https://cryptovalley.jobs/)
-- [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
+- [Papan lowongan kerja Bankless](https://www.bankless.com/jobs)
+- [Pekerjaan Web3](https://web3.career)
+- [Pekerjaan Crypto Valley](https://cryptovalley.jobs/)
+- [Pekerjaan Ethereum](https://startup.jobs/ethereum-jobs)
 
 ## Bergabung dengan DAO {#decentralized-autonomous-organizations-daos}
 

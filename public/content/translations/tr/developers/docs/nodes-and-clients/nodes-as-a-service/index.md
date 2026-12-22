@@ -295,7 +295,7 @@ Bir düğüm hizmeti kullanarak ürününüzün altyapı yönünü merkezileşti
   - Özellikler
     - Bağımsız sağlayıcılar tarafından sunulan merkeziyetsiz RPC ağı
     - Yayınlanmış oran sınırlarına sahip ücretsiz, anahtarsız genel uç noktalar
-    - Ethereum Ana Ağı, Sepolia ve Arbitrum, Base, Optimism, Linea, Scroll ve ZKsync Era dahil olmak üzere katman 2'ler
+    - Ethereum Ana Ağı, Sepolia ve Arbitrum, Base, Optimism, Linea, Scroll ve zkSync Era dahil olmak üzere katman 2'ler
     - Arşiv verisi desteği
     - İstekler sorunların etrafından otomatik olarak yönlendirilir
     - [Genel API portalı](https://api.pocket.network/)

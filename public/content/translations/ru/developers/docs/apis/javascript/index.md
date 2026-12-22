@@ -31,13 +31,13 @@ lang: ru
 **Пример Ethers**
 
 ```js
-// BrowserProvider оборачивает стандартный провайдер Веб3, который является
-// тем, что MetaMask внедряет как window.ethereum на каждую страницу
+// BrowserProvider оборачивает стандартный провайдер Web3, который
+// МетаМаск внедряет как window.ethereum на каждую страницу
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// Плагин MetaMask также позволяет подписывать транзакции, чтобы
-// отправлять эфир и платить за изменение состояния внутри Блокчейна.
-// Для этого нам нужен подписант Аккаунта...
+// Плагин МетаМаск также позволяет подписывать транзакции, чтобы
+// отправлять эфир и платить за изменение состояния в Блокчейне.
+// Для этого нам нужен подписант аккаунта...
 const signer = await provider.getSigner()
 ```
 
@@ -48,7 +48,7 @@ var web3 = new Web3("http://localhost:8545")
 // или
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// изменить провайдер
+// изменить провайдера
 web3.setProvider("ws://localhost:8546")
 // или
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
@@ -56,7 +56,7 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // Использование IPC-провайдера в node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // путь в mac os
-// или
+// or
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // путь в mac os
@@ -222,11 +222,11 @@ contract Test {
 А в Ethers это выглядит так:
 
 ```js
-// Получить баланс Аккаунта (по Адресу или имени ENS)
+// Получить баланс аккаунта (по адресу или имени ENS)
 balance = await provider.getBalance("ethers.eth")
 // 2337132817842795605n
 
-// Часто вам потребуется форматировать вывод для пользователя,
+// Часто вам нужно будет отформатировать вывод для пользователя,
 // который предпочитает видеть значения в эфире (вместо Wei)
 ethers.formatEther(balance)
 // '2.337132817842795605'

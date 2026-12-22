@@ -295,7 +295,7 @@ Dưới đây là danh sách một số nhà cung cấp nút Ethereum phổ bi�
   - Các tính năng
     - Mạng lưới RPC phi tập trung được phục vụ bởi các nhà cung cấp độc lập
     - Các điểm cuối công khai miễn phí, không cần khóa với giới hạn tần suất được công bố
-    - Mạng chính Ethereum, Sepolia và các layer 2 bao gồm Arbitrum, Base, Optimism, Linea, Scroll và ZKsync Era
+    - Mạng chính Ethereum, Sepolia và các lớp 2 bao gồm Arbitrum, Base, Optimism, Linea, Scroll và zkSync Era
     - Hỗ trợ dữ liệu lưu trữ
     - Các yêu cầu tự động định tuyến để tránh sự cố
     - [Cổng API công khai](https://api.pocket.network/)
