@@ -32,6 +32,12 @@ import { getLanguageGroup, getSiteSpecificNotes } from "./language-groups"
 import { formatGlossary, IMAGE_ALT_RULE } from "./prompt-builder"
 
 // Types for section-level translation
+/** A modified unit's previous English and existing translation, normalized as the section is */
+interface SectionReference {
+  english: string
+  existing: string
+}
+
 interface SectionForPrompt {
   /** Section heading ID */
   id: string
@@ -43,6 +49,8 @@ interface SectionForPrompt {
   headingText?: string
   /** Heading level */
   level?: number
+  /** TRANSLATE only: the model revises the existing translation instead of translating anew */
+  reference?: SectionReference
 }
 
 interface IncrementalTranslateOptions {
@@ -82,12 +90,27 @@ export function renderSectionBlock(s: {
   content: string
   headingText?: string
   level?: number
+  reference?: SectionReference
 }): string {
   const headingAttr = s.headingText
     ? ` heading="${(s.level ? "#".repeat(s.level) + " " : "") + s.headingText.replace(/"/g, "&quot;")}"`
     : ""
-  return `<SECTION id="${s.id}" action="${s.action}"${headingAttr}>\n${s.content}\n</SECTION>`
+  const reference = s.reference
+    ? `<REFERENCE id="${s.id}">\n<OLD_ENGLISH>\n${s.reference.english}\n</OLD_ENGLISH>\n<EXISTING_TRANSLATION>\n${s.reference.existing}\n</EXISTING_TRANSLATION>\n</REFERENCE>\n`
+    : ""
+  return `${reference}<SECTION id="${s.id}" action="${s.action}"${headingAttr}>\n${s.content}\n</SECTION>`
 }
+
+/** Rules for batches that carry a <REFERENCE>; absent otherwise, so other prompts are unchanged. */
+const REVISE_RULES = `
+REVISING EXISTING TRANSLATIONS:
+A <REFERENCE id="..."> block before a TRANSLATE section holds that section's previous English (<OLD_ENGLISH>) and its existing translation (<EXISTING_TRANSLATION>). The English was edited: revise the existing translation to match the TRANSLATE section instead of translating it anew.
+- Change only what the English edit requires. Copy every sentence, list item and table row whose English did not change from the existing translation exactly, character for character.
+- Translate new or changed English in the voice and terminology of the existing translation.
+- Where a sentence or item of the existing translation was left untranslated (entirely in English), translate it. Names and terms that stay in English stay as they are. <HTML-PLACEHOLDER-TRANSLATE-ANEW /> stands for an existing unit that must not be reused: translate that unit from the TRANSLATE section, and never output it.
+- The TRANSLATE section is the source of truth for structure: take every placeholder, marker, code span, link URL, number and name from it, never from the reference. <HTML-PLACEHOLDER-REFERENCE-ONLY /> marks content the TRANSLATE section does not carry; never output it.
+- Return nothing for REFERENCE blocks.
+`
 
 /**
  * Build a batched section-level translation prompt.
@@ -127,6 +150,9 @@ export function buildIncrementalPrompt(
   const translateIds = translateSections.map((s) => s.id)
 
   const sectionBlocks = sections.map(renderSectionBlock).join("\n\n")
+  const reviseRules = translateSections.some((s) => s.reference)
+    ? REVISE_RULES
+    : ""
 
   return `You are updating an existing translation. Some sections of this file changed in English and need retranslation. Other sections are provided as CONTEXT ONLY -- they show the existing translation voice and terminology.
 
@@ -153,7 +179,7 @@ Self-closing placeholders (preserve exactly): <HTML-PLACEHOLDER-CODEBLOCK-******
 Wrapper placeholders (translate text between tags): <HTML-PLACEHOLDER-LINK-******>text</...>, <HTML-PLACEHOLDER-HTMLTAG-******>text</...>, <HTML-PLACEHOLDER-COMPONENT-******>text</...>
 <HTML-PLACEHOLDER-IMAGE-******>text</...> holds ${IMAGE_ALT_RULE}
 You MAY reorder wrapper placeholders to match natural ${targetLanguage} word order.
-
+${reviseRules}
 OUTPUT FORMAT:
 Return one <SECTION> block per section ID in the TRANSLATE list, with the opening and closing tags each on their own line. Carry the id attribute only -- do not repeat action or heading. Example:
 
@@ -917,6 +943,7 @@ export type {
   IncrementalTranslateOptions,
   IncrementalTranslateResult,
   SectionForPrompt,
+  SectionReference,
 }
 
 // ---------------------------------------------------------------------------
@@ -932,6 +959,7 @@ type BatchSection = {
   /** Markdown only; feeds the heading="..." attribute and its wire cost */
   headingText?: string
   level?: number
+  reference?: SectionReference
 }
 
 /**
@@ -947,6 +975,7 @@ export function sectionWireBytes(section: {
   action?: "TRANSLATE" | "CONTEXT"
   headingText?: string
   level?: number
+  reference?: SectionReference
 }): number {
   // Measures the rendered block rather than approximating it, so the batcher
   // and the prompt builder cannot disagree about what a section costs. Both
@@ -960,6 +989,7 @@ export function sectionWireBytes(section: {
         action,
         headingText: section.headingText,
         level: section.level,
+        reference: section.reference,
       }),
       "utf-8"
     ) + 2

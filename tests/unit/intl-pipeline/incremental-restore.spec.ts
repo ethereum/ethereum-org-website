@@ -384,7 +384,10 @@ test.describe("units lifted before the model sees a changed section", () => {
     )
     const zh =
       "| 术语 | 含义 |\n|---|---|\n| 节点 | 运行客户端的计算机 |\n| 区块 | 一批交易 |"
-    expect(liftUnchangedBlocks(enB, enA, zh)).toEqual({ prose: enB, kept: [] })
+    expect(liftUnchangedBlocks(enB, enA, zh)).toMatchObject({
+      prose: enB,
+      kept: [],
+    })
   })
 })
 

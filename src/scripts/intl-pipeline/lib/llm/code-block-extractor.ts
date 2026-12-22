@@ -19,6 +19,8 @@ import {
   rebuildImage,
 } from "../shared-patterns"
 
+import type { SectionReference } from "./incremental-translate"
+
 /** A single extracted code block */
 export interface CodeBlock {
   index: number
@@ -146,16 +148,25 @@ export function liftInlineCode(markdown: string): {
   spans: string[]
 } {
   const spans: string[] = []
-  const lift = (text: string) =>
+  const prose = outsideFences(markdown, (text) =>
     text.replace(INLINE_CODE_RE, (span) => inlineCodeTag(spans.push(span) - 1))
-  let prose = ""
+  )
+  return { prose, spans }
+}
+
+/** `markdown` with `lift` applied to the text between fences only. */
+function outsideFences(
+  markdown: string,
+  lift: (text: string) => string
+): string {
+  let out = ""
   let last = 0
   FENCED_BLOCK_RE.lastIndex = 0
   for (const m of markdown.matchAll(FENCED_BLOCK_RE)) {
-    prose += lift(markdown.slice(last, m.index)) + m[0]
+    out += lift(markdown.slice(last, m.index)) + m[0]
     last = m.index + m[0].length
   }
-  return { prose: prose + lift(markdown.slice(last)), spans }
+  return out + lift(markdown.slice(last))
 }
 
 const imageTag = (i: number, alt: string) =>
@@ -176,18 +187,12 @@ export function liftImages(markdown: string): {
   images: string[]
 } {
   const images: string[] = []
-  const lift = (text: string) =>
+  const prose = outsideFences(markdown, (text) =>
     text.replace(IMAGE_RE, (image, alt: string) =>
       imageTag(images.push(image) - 1, alt)
     )
-  let prose = ""
-  let last = 0
-  FENCED_BLOCK_RE.lastIndex = 0
-  for (const m of markdown.matchAll(FENCED_BLOCK_RE)) {
-    prose += lift(markdown.slice(last, m.index)) + m[0]
-    last = m.index + m[0].length
-  }
-  return { prose: prose + lift(markdown.slice(last)), images }
+  )
+  return { prose, images }
 }
 
 /** Rebuild lifted images around the reply's alt text; a tag the reply mangled stays for the checks to see. */
@@ -275,6 +280,111 @@ export function liftSectionProse(markdown: string): {
   const code = liftInlineCode(markdown)
   const { prose, images } = liftImages(code.prose)
   return { prose, spans: code.spans, images }
+}
+
+/** Stands in a revise reference for what the TRANSLATE section does not carry; a reply that keeps it fails the residue check. */
+export const REFERENCE_ONLY_TAG = "<HTML-PLACEHOLDER-REFERENCE-ONLY />"
+
+/** Stands in a revise reference for an existing unit not fit to copy (still English, unproven order, lost numbers). */
+export const TRANSLATE_ANEW_TAG = "<HTML-PLACEHOLDER-TRANSLATE-ANEW />"
+
+/** A revise reference lifted as its section was; code and images the section lacks become REFERENCE_ONLY_TAG. */
+export function liftReference(
+  reference: SectionReference,
+  sent: string,
+  blocks: CodeBlock[],
+  spans: string[],
+  images: string[]
+): SectionReference {
+  const [en, loc] = [reference.english, reference.existing].map(
+    extractCodeFencesOnly
+  )
+  const unused = [...blocks]
+  // Locale fences pair with old English by order: translated comments keep them from matching by content
+  const targets = en.blocks.map((b) => {
+    const k = unused.findIndex(
+      (s) => s.language === b.language && s.content === b.content
+    )
+    return k < 0 ? undefined : unused.splice(k, 1)[0].index
+  })
+  const srcs = images.map((image) => imagesIn(image)[0]?.src)
+  const lift = ({ prose, blocks: own }: ExtractionResult) => {
+    const target = new Map(
+      own.map((b, k) => [
+        b.index,
+        own.length === en.blocks.length ? targets[k] : undefined,
+      ])
+    )
+    const fenced = prose.replace(/<!-- CODE_BLOCK_(\d+) -->/g, (_, n) => {
+      const t = target.get(Number(n))
+      return t === undefined ? REFERENCE_ONLY_TAG : makePlaceholder(t)
+    })
+    const code = outsideFences(fenced, (text) =>
+      text.replace(INLINE_CODE_RE, (span) => {
+        const i = spans.indexOf(span)
+        return i < 0 ? REFERENCE_ONLY_TAG : inlineCodeTag(i)
+      })
+    )
+    const used = new Set<number>()
+    return outsideFences(code, (text) =>
+      text.replace(IMAGE_RE, (_, alt: string, src: string) => {
+        const i = srcs.findIndex((s, k) => s === src && !used.has(k))
+        if (i < 0) return REFERENCE_ONLY_TAG
+        used.add(i)
+        return imageTag(i, alt)
+      })
+    )
+  }
+  return liftReferenceLinks({ english: lift(en), existing: lift(loc) }, sent)
+}
+
+// Link targets, hrefs and bare URLs (ASCII, trailing punctuation left out): links are not lifted on the incremental path
+const LINK_TARGET_RE =
+  /(\]\(<?)([^)\s>]+)|(\bhref=["'])([^"']+)|()(https?:\/\/[^\s)"'<>\]\u0080-\uffff]*[^\s)"'<>\]\u0080-\uffff.,;:!?])/g
+
+// Bare URLs left out: CJK text and trailing punctuation blur where they end
+const MARKUP_TARGET_RE = /\]\(<?([^)\s>]+)|\bhref=["']([^"']+)/g
+
+/** Link and href targets `reply` carries more often than `sent`: stale ones copied from a reference. */
+export function extraLinkTargets(sent: string, reply: string): string[] {
+  const targets = (text: string) =>
+    [...text.matchAll(MARKUP_TARGET_RE)].map((m) => m[1] ?? m[2])
+  const left = targets(sent)
+  return targets(reply).filter((t) => {
+    const k = left.indexOf(t)
+    if (k !== -1) left.splice(k, 1)
+    return k === -1
+  })
+}
+
+const TAG_RE = /<\/?([A-Za-z][\w.-]*)(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/g
+
+/** A reference with elements and link targets the section lacks as REFERENCE_ONLY_TAG. */
+export function liftReferenceLinks(
+  reference: SectionReference,
+  sent: string
+): SectionReference {
+  const have = new Set(
+    [...sent.matchAll(LINK_TARGET_RE)].map((m) => m[2] ?? m[4] ?? m[6])
+  )
+  const tags = new Set([...sent.matchAll(TAG_RE)].map((m) => m[1]))
+  // Placeholders are the section's own; span is the RTL direction wrapper
+  const ownTag = (name: string) =>
+    tags.has(name) || name === "span" || name.startsWith("HTML-PLACEHOLDER")
+  const lift = (text: string) =>
+    text
+      .replace(TAG_RE, (whole, name: string) =>
+        ownTag(name) ? whole : REFERENCE_ONLY_TAG
+      )
+      .replace(LINK_TARGET_RE, (whole, ...m: Array<string | undefined>) => {
+        const target = m[1] ?? m[3] ?? m[5] ?? ""
+        if (have.has(target)) return whole
+        return (m[0] ?? m[2] ?? "") + REFERENCE_ONLY_TAG
+      })
+  return {
+    english: lift(reference.english),
+    existing: lift(reference.existing),
+  }
 }
 
 /** Undo {@link liftSectionProse} on a reply: images, then inline code. */
