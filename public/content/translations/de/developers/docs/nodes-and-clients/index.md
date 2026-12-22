@@ -270,7 +270,7 @@ Snap Syncs verifizieren die Chain ebenfalls Block für Block. Anstatt jedoch bei
 - Schnellste Synchronisierungsstrategie, derzeit Standard im Ethereum Mainnet.
 - Spart viel Speicherplatz und Netzwerkbandbreite, ohne die Sicherheit zu beeinträchtigen.
 
-[Mehr zu Snap Sync](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Mehr zu Snap Sync](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Light Sync {#light-sync}
 
