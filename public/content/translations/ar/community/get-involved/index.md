@@ -104,11 +104,10 @@ lang: ar
 - [لوحة وظائف مؤسسة إيثيريوم](https://jobs.ashbyhq.com/ethereum-foundation)
 - [لوحة وظائف إيثيريوم](https://www.ethereumjobboard.com/)
 - [وظائف العملات المشفرة](https://cryptocurrencyjobs.co/ethereum/)
-- [الوظائف في كونسينسيس](https://consensys.net/careers/)
+- [الوظائف في ConsenSys](https://consensys.net/careers/)
 - [قائمة وظائف الكريبتو](https://cryptojobslist.com/ethereum-jobs)
 - [لوحة وظائف Bankless](https://www.bankless.com/jobs)
-- [وظائف Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
+- [وظائف ويب 3](https://web3.career)
 - [وظائف Crypto Valley](https://cryptovalley.jobs/)
 - [وظائف إيثيريوم](https://startup.jobs/ethereum-jobs)
 
