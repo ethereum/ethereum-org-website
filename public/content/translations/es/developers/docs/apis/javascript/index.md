@@ -31,32 +31,32 @@ Usando proveedores, estas bibliotecas te permiten conectarte a Ethereum y leer s
 **Ejemplo con Ethers**
 
 ```js
-// Un BrowserProvider envuelve un proveedor estándar de Web3, que es
+// Un BrowserProvider envuelve un proveedor Web3 estándar, el cual es
 // lo que MetaMask inyecta como window.ethereum en cada página
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // El complemento de MetaMask también permite firmar transacciones para
 // enviar ether y pagar para cambiar el estado dentro de la cadena de bloques.
 // Para esto, necesitamos el firmante de la cuenta...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Ejemplo con Web3js**
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// or
+// o
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// cambiar de proveedor
+// cambiar proveedor
 web3.setProvider("ws://localhost:8546")
-// or
+// o
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Usando el proveedor IPC en node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // ruta de mac os
-// or
+// o
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // ruta de mac os
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// La dirección como una Promesa según la API del Firmante
+// La dirección como una Promise según la API de Signer
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Una dirección de Billetera también está disponible de forma síncrona
+// Una dirección de billetera también está disponible de forma síncrona
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // El mnemónico de la billetera
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // Nota: Una billetera creada con una clave privada no
 //       tiene un mnemónico (la derivación lo impide)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // Firmando un mensaje
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Firmando una transacción
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // El método connect devuelve una nueva instancia de la
-// Billetera conectada a un proveedor
+// billetera conectada a un proveedor
 wallet = walletMnemonic.connect(provider)
 
 // Consultando la red
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Enviando ether
 wallet.sendTransaction(tx)
 ```
 
-[Lee la documentación completa](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Lee la documentación completa](https://docs.ethers.org/v6/api/wallet/)
 
 Una vez configurado, podrás:
 
@@ -226,11 +224,11 @@ Y en ethers se ve así:
 ```js
 // Obtener el saldo de una cuenta (por dirección o nombre ENS)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // A menudo necesitarás formatear la salida para el usuario
 // que prefiere ver los valores en ether (en lugar de Wei)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_Implementación completa de billetera de Ethereum y utilidades en JavaScript y TypeScript._**
 
 - [Página principal de Ethers.js](https://ethers.org/)
-- [Documentación](https://docs.ethers.io)
+- [Documentación](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_Un protocolo para indexar datos de Ethereum e IPFS y consultarlos usando GraphQL._**
