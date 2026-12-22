@@ -290,25 +290,15 @@ Voici une liste de certains des fournisseurs de nœuds Ethereum les plus populai
     - Gestionnaire de compte personnel
     - Nœuds partagés, d'archives, de sauvegarde et dédiés
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Documentation](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Documentation](https://docs.pocket.network/)
   - Fonctionnalités
-    - Protocole RPC décentralisé et place de marché
-    - Niveau gratuit de 1 million de requêtes par jour (par point de terminaison, max 2)
-    - Programme Pre-Stake+ (si vous avez besoin de plus d'un million de requêtes par jour)
-    - Plus de 15 chaînes de blocs prises en charge
-    - Plus de 6 400 nœuds gagnant des POKT pour servir des applications
-    - Prise en charge des nœuds d'archives, des nœuds d'archives avec traçage et des nœuds de réseau de test
-    - Diversité des clients de nœuds du réseau principal Ethereum
-    - Aucun point de défaillance unique
-    - Zéro temps d'arrêt
-    - Tokenomics rentables proches de zéro (stakez des POKT une fois pour la bande passante du réseau)
-    - Aucun coût irrécupérable mensuel, transformez votre infrastructure en un actif
-    - Équilibrage de charge intégré au protocole
-    - Faites évoluer à l'infini le nombre de requêtes par jour et de nœuds par heure à la demande
-    - L'option la plus privée et résistante à la censure
-    - Support pratique pour les développeurs
-    - Tableau de bord et analyses [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Réseau RPC décentralisé desservi par des fournisseurs indépendants
+    - Points de terminaison publics gratuits et sans clé avec des limites de débit publiées
+    - Réseau principal Ethereum, Sepolia et les couches 2, notamment Arbitrum, Base, Optimism, Linea, Scroll et ZKsync Era
+    - Prise en charge des données d'archive
+    - Les requêtes contournent automatiquement les problèmes
+    - [Portail d'API publique](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Documentation](https://www.quicknode.com/docs/)
