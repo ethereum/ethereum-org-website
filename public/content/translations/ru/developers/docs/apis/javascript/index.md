@@ -31,14 +31,14 @@ lang: ru
 **Пример Ethers**
 
 ```js
-// BrowserProvider оборачивает стандартный провайдер Web3, который
-// МетаМаск внедряет как window.ethereum на каждую страницу
+// BrowserProvider оборачивает стандартный провайдер Веб3, который является
+// тем, что MetaMask внедряет как window.ethereum на каждую страницу
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// Плагин МетаМаск также позволяет подписывать транзакции, чтобы
-// отправлять эфир и платить за изменение состояния в Блокчейне.
-// Для этого нам нужен подписант аккаунта...
-const signer = provider.getSigner()
+// Плагин MetaMask также позволяет подписывать транзакции, чтобы
+// отправлять эфир и платить за изменение состояния внутри Блокчейна.
+// Для этого нам нужен подписант Аккаунта...
+const signer = await provider.getSigner()
 ```
 
 **Пример Web3js**
@@ -48,7 +48,7 @@ var web3 = new Web3("http://localhost:8545")
 // или
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// изменить провайдера
+// изменить провайдер
 web3.setProvider("ws://localhost:8546")
 // или
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
@@ -56,7 +56,7 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // Использование IPC-провайдера в node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // путь в mac os
-// or
+// или
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // путь в mac os
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // Мнемоническая фраза Кошелька
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // Примечание: Кошелек, созданный с помощью приватного ключа, не
 //       имеет мнемонической фразы (деривация предотвращает это)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // Подписание сообщения
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Подписание транзакции
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // Метод connect возвращает новый экземпляр
 // Кошелька, подключенного к провайдеру
 wallet = walletMnemonic.connect(provider)
 
 // Запрос к сети
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Отправка эфира
 wallet.sendTransaction(tx)
 ```
 
-[Прочитать полную документацию](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Прочитать полную документацию](https://docs.ethers.org/v6/api/wallet/)
 
 После настройки вы сможете:
 
@@ -224,13 +222,13 @@ contract Test {
 А в Ethers это выглядит так:
 
 ```js
-// Получить баланс аккаунта (по адресу или имени ENS)
+// Получить баланс Аккаунта (по Адресу или имени ENS)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
-// Часто вам нужно будет отформатировать вывод для пользователя,
+// Часто вам потребуется форматировать вывод для пользователя,
 // который предпочитает видеть значения в эфире (вместо Wei)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js —** **_Полная реализация кошелька Эфириума и утилиты на JavaScript и TypeScript._**
 
 - [Главная страница Ethers.js](https://ethers.org/)
-- [Документация](https://docs.ethers.io)
+- [Документация](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph —** **_Протокол для индексирования данных Эфириума и IPFS и их запроса с использованием GraphQL._**

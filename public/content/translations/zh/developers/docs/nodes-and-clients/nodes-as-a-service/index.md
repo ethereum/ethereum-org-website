@@ -290,25 +290,15 @@ sidebarDepth: 2
     - 个人客户经理
     - 共享、归档、备份和专用节点
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [文档](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [文档](https://docs.pocket.network/)
   - 功能
-    - 去中心化 RPC 协议和市场
-    - 每天 100 万次请求的免费层级（每个端点，最多 2 个）
-    - Pre-Stake+ 计划（如果你每天需要超过 100 万次请求）
-    - 支持 15 条以上区块链
-    - 6400 多个节点通过为应用提供服务赚取 POKT
-    - 归档节点、带 Tracing 的归档节点和测试网节点支持
-    - 以太坊主网节点客户端多样性
-    - 无单点故障
-    - 零停机时间
-    - 经济高效的近零代币经济学（质押一次 POKT 即可获得网络带宽）
-    - 无每月沉没成本，将你的基础设施转化为资产
-    - 协议内置负载均衡
-    - 随用随无限扩展每天的请求数和每小时的节点数
-    - 最私密、最抗审查的选项
-    - 实践开发者支持
-    - [Pocket Portal](https://bit.ly/ETHorg_POKTportal) 仪表板和分析
+    - 由独立供应商提供服务的去中心化 RPC 网络
+    - 免费、无密钥的公共端点，具有公开的速率限制
+    - 以太坊主网、Sepolia 以及包括 Arbitrum、Base、Optimism、Linea、Scroll 和 ZKsync Era 在内的 layer 2
+    - 归档数据支持
+    - 请求自动绕过问题进行路由
+    - [公共 API 门户](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [文档](https://www.quicknode.com/docs/)
@@ -355,7 +345,7 @@ sidebarDepth: 2
 - [**Tenderly**](https://tenderly.co/web3-gateway)
   - [文档](https://docs.tenderly.co/web3-gateway/web3-gateway)
   - 功能
-    - 免费层级，包括每月 2500 万个 Tenderly 单元
+    - 免费层级，每月包含 2500 万个 Tenderly 单元
     - 免费访问历史数据
     - 读取密集型工作负载速度提升高达 8 倍
     - 100% 一致的读取访问
@@ -364,7 +354,7 @@ sidebarDepth: 2
     - 与 Tenderly 的开发、调试和测试工具紧密集成
     - 交易模拟
     - 使用情况分析和过滤
-    - 轻松的访问密钥管理
+    - 简便的访问密钥管理
     - 通过聊天、电子邮件和 Discord 提供专门的工程支持
 
 - [**Tokenview**](https://services.tokenview.io/)

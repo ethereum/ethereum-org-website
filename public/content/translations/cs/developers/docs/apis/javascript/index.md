@@ -35,31 +35,31 @@ Pomocí poskytovatelů (providers) vám tyto knihovny umožňují připojit se k
 // to, co MetaMask vkládá jako window.ethereum do každé stránky
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// Plugin MetaMask také umožňuje podepisovat transakce pro
+// Plugin MetaMask také umožňuje podepisování transakcí pro
 // odesílání etheru a placení za změnu stavu v rámci blockchainu.
 // K tomu potřebujeme podepisovatele účtu...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Příklad ve Web3.js**
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// or
+// nebo
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // změnit poskytovatele
 web3.setProvider("ws://localhost:8546")
-// or
+// nebo
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// Použití poskytovatele IPC v node.js
+// Použití IPC poskytovatele v node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // cesta v mac os
-// or
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // cesta pro mac os
+// nebo
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // cesta v mac os
+) // cesta pro mac os
 // ve windows je cesta: "\\\\.\\pipe\\geth.ipc"
 // v linuxu je cesta: "/users/myuser/.ethereum/geth.ipc"
 ```
@@ -79,7 +79,7 @@ Tyto knihovny vám poskytují funkcionalitu pro vytváření peněženek, správ
 Zde je příklad z Ethers
 
 ```js
-// Vytvoření instance peněženky z mnemoniky...
+// Vytvořit instanci peněženky z mnemoniky...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Adresa jako Promise podle API podepisovatele
+// Adresa jako Promise podle Signer API
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Adresa peněženky je k dispozici také synchronně
+// Adresa peněženky je také dostupná synchronně
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,49 +102,47 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // Mnemonika peněženky
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // Poznámka: Peněženka vytvořená pomocí soukromého klíče nemá
 //       mnemoniku (odvození tomu brání)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
-// Podepsání zprávy
+// Podepisování zprávy
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
-// Podepsání transakce
+// Podepisování transakce
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // Metoda connect vrací novou instanci
 // peněženky připojené k poskytovateli
 wallet = walletMnemonic.connect(provider)
 
 // Dotazování sítě
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Odesílání etheru
 wallet.sendTransaction(tx)
 ```
 
-[Přečtěte si celou dokumentaci](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Přečtěte si celou dokumentaci](https://docs.ethers.org/v6/api/wallet/)
 
 Po nastavení budete moci:
 
@@ -224,13 +222,13 @@ Hodnoty v ETH jsou ve výchozím nastavení ve Wei. 1 ETH = 1 000 000 000 000 00
 A v Ethers to vypadá takto:
 
 ```js
-// Získání zůstatku účtu (podle adresy nebo jména ENS)
+// Získat zůstatek účtu (podle adresy nebo jména ENS)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // Často budete muset formátovat výstup pro uživatele,
-// kteří preferují vidět hodnoty v etherech (místo Wei)
-ethers.utils.formatEther(balance)
+// kteří preferují vidět hodnoty v etheru (místo Wei)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_Kompletní implementace peněženky pro Ethereum a pomocné funkce v JavaScriptu a TypeScriptu._**
 
 - [Domovská stránka Ethers.js](https://ethers.org/)
-- [Dokumentace](https://docs.ethers.io)
+- [Dokumentace](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_Protokol pro indexování dat z Etherea a IPFS a jejich dotazování pomocí GraphQL._**

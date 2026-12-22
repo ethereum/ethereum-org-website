@@ -31,14 +31,14 @@ JavaScript-ஐப் புரிந்துகொள்வதோடு, [எ�
 **Ethers எடுத்துக்காட்டு**
 
 ```js
-// ஒரு BrowserProvider ஒரு நிலையான Web3 வழங்குநரை மூடுகிறது, இது
-// மெட்டாமேஸ்க் ஒவ்வொரு பக்கத்திலும் window.ethereum ஆக உட்செலுத்துகிறது
+// ஒரு BrowserProvider ஒரு நிலையான வெப்3 வழங்குநரை உள்ளடக்குகிறது, இது
+// MetaMask ஒவ்வொரு பக்கத்திலும் window.ethereum ஆக செலுத்துவதாகும்
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// மெட்டாமேஸ்க் செருகுநிரல் பரிவர்த்தனைகளில் கையொப்பமிடவும் அனுமதிக்கிறது
-// ஈதரை அனுப்பவும், தொகுதிச்சங்கிலிக்குள் நிலையை மாற்ற பணம் செலுத்தவும்.
+// MetaMask செருகுநிரல் பரிவர்த்தனைகளில் கையொப்பமிடவும் அனுமதிக்கிறது
+// தொகுதிச்சங்கிலிக்குள் ஈதரை அனுப்பவும் மற்றும் நிலையை மாற்ற பணம் செலுத்தவும்.
 // இதற்கு, நமக்கு கணக்கு கையொப்பமிடுபவர் தேவை...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Web3.js எடுத்துக்காட்டு**
@@ -53,10 +53,10 @@ web3.setProvider("ws://localhost:8546")
 // அல்லது
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js இல் IPC வழங்குநரைப் பயன்படுத்துதல்
+// node.js இல் IPC வழங்குநரை பயன்படுத்துதல்
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os பாதை
-// or
+// அல்லது
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os பாதை
@@ -79,12 +79,12 @@ var web3 = new Web3(
 Ethers-லிருந்து ஒரு எடுத்துக்காட்டு இங்கே
 
 ```js
-// நினைவூட்டலிலிருந்து ஒரு பணப்பை நிகழ்வை உருவாக்கவும்...
+// ஒரு நினைவூட்டியில் இருந்து ஒரு பணப்பை நிகழ்வை உருவாக்கவும்...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
 
-// ...அல்லது தனிப்பட்ட திறவுகோலிலிருந்து
+// ...அல்லது ஒரு தனிப்பட்ட திறவுகோலில் இருந்து
 walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 
 walletMnemonic.address === walletPrivateKey.address
@@ -98,24 +98,22 @@ walletMnemonic.getAddress()
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
-// உள் கிரிப்டோகிராஃபிக் கூறுகள்
+// உள் மறையீட்டு கூறுகள்
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// பணப்பை நினைவூட்டல்
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+// பணப்பை நினைவூட்டி
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
-// குறிப்பு: தனிப்பட்ட திறவுகோலைக் கொண்டு உருவாக்கப்பட்ட பணப்பை
-//       நினைவூட்டலைக் கொண்டிருக்காது (வழித்தோன்றல் அதைத் தடுக்கிறது)
+// குறிப்பு: ஒரு தனிப்பட்ட திறவுகோலைக் கொண்டு உருவாக்கப்பட்ட ஒரு பணப்பை
+//       ஒரு நினைவூட்டியைக் கொண்டிருக்காது (வழித்தோன்றல் அதைத் தடுக்கிறது)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // ஒரு செய்தியில் கையொப்பமிடுதல்
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // ஒரு பரிவர்த்தனையில் கையொப்பமிடுதல்
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // connect முறையானது இதன் புதிய நிகழ்வை வழங்குகிறது
-// வழங்குநருடன் இணைக்கப்பட்ட பணப்பை
+// ஒரு வழங்குநருடன் இணைக்கப்பட்ட பணப்பை
 wallet = walletMnemonic.connect(provider)
 
 // பிணையத்தை வினவுதல்
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
-// ஈதரை அனுப்புதல்
+// ஈதர் அனுப்புதல்
 wallet.sendTransaction(tx)
 ```
 
-[முழு ஆவணங்களையும் படிக்கவும்](https://docs.ethers.io/v5/api/signer/#Wallet)
+[முழு ஆவணங்களையும் படிக்கவும்](https://docs.ethers.org/v6/api/wallet/)
 
 அமைக்கப்பட்டதும் உங்களால் பின்வருவனவற்றைச் செய்ய முடியும்:
 
@@ -226,11 +224,11 @@ ETH மதிப்புகள் இயல்பாகவே Wei-இல் இ
 ```js
 // ஒரு கணக்கின் இருப்பைப் பெறவும் (முகவரி அல்லது ENS பெயர் மூலம்)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
-// பெரும்பாலும் நீங்கள் பயனருக்கான வெளியீட்டை வடிவமைக்க வேண்டும்
-// அவர்கள் மதிப்புகளை (Wei க்கு பதிலாக) ஈதரில் பார்க்க விரும்புவார்கள்
-ethers.utils.formatEther(balance)
+// பெரும்பாலும் பயனருக்காக வெளியீட்டை நீங்கள் வடிவமைக்க வேண்டியிருக்கும்
+// அவர்கள் மதிப்புகளை (Wei-க்கு பதிலாக) ஈதரில் பார்க்க விரும்புகிறார்கள்
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_JavaScript மற்றும் TypeScript-இல் முழுமையான எத்திரியம் பணப்பைச் செயலாக்கம் மற்றும் பயன்பாடுகள்._**
 
 - [Ethers.js முகப்பு](https://ethers.org/)
-- [ஆவணங்கள்](https://docs.ethers.io)
+- [ஆவணங்கள்](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_எத்திரியம் மற்றும் IPFS தரவை அட்டவணைப்படுத்துவதற்கும் GraphQL-ஐப் பயன்படுத்தி அதை வினவுவதற்குமான ஒரு நெறிமுறை._**

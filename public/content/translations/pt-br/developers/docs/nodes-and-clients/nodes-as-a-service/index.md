@@ -290,25 +290,15 @@ Aqui está uma lista de alguns dos provedores de nó do Ethereum mais populares,
     - Gerente de conta pessoal
     - Nós compartilhados, de arquivo, de backup e dedicados
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Documentação](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Documentação](https://docs.pocket.network/)
   - Recursos
-    - Protocolo RPC descentralizado e mercado
-    - Nível gratuito de 1 milhão de solicitações por dia (por endpoint, máximo de 2)
-    - Programa Pre-Stake+ (se você precisar de mais de 1 milhão de solicitações por dia)
-    - Mais de 15 blockchains suportadas
-    - Mais de 6.400 nós ganhando POKT por servir aplicativos
-    - Suporte a nó de arquivo, nó de arquivo com rastreamento e nó de rede de teste
-    - Diversidade de clientes de nó da Mainnet do Ethereum
-    - Nenhum ponto único de falha
-    - Zero tempo de inatividade
-    - Tokenomics quase zero com boa relação custo-benefício (faça stake de POKT uma vez para largura de banda da rede)
-    - Sem custos irrecuperáveis mensais, transforme sua infraestrutura em um ativo
-    - Balanceamento de carga integrado ao protocolo
-    - Escale infinitamente o número de solicitações por dia e nós por hora conforme o uso
-    - A opção mais privada e resistente à censura
-    - Suporte prático ao desenvolvedor
-    - Painel e análises do [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Rede RPC descentralizada servida por fornecedores independentes
+    - Endpoints públicos gratuitos e sem chave com limites de taxa publicados
+    - Ethereum Mainnet, Sepolia e camadas 2, incluindo Arbitrum, Base, Optimism, Linea, Scroll e zkSync Era
+    - Suporte a dados de arquivo
+    - As solicitações contornam problemas automaticamente
+    - [Portal de API pública](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Documentação](https://www.quicknode.com/docs/)

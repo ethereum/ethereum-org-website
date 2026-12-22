@@ -100,15 +100,14 @@ Ekolojia ya Ethereum ina dhamira ya kufadhili bidhaa za umma na miradi yenye ath
 
 **Unataka kupata kazi ya kufanya katika Ethereum?**
 
-- [kazi za ethereum.org](/about/#open-jobs)
+- [Kazi za ethereum.org](/about/#open-jobs)
 - [Bodi ya kazi ya Taasisi ya Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
 - [Bodi ya Kazi ya Ethereum](https://www.ethereumjobboard.com/)
 - [Kazi za Sarafu-fiche](https://cryptocurrencyjobs.co/ethereum/)
-- [Kazi katika ConsenSys](https://consensys.net/careers/)
+- [Ajira katika ConsenSys](https://consensys.net/careers/)
 - [Orodha ya Kazi za Kripto](https://cryptojobslist.com/ethereum-jobs)
 - [Bodi ya kazi ya Bankless](https://www.bankless.com/jobs)
 - [Kazi za Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Kazi za Crypto Valley](https://cryptovalley.jobs/)
 - [Kazi za Ethereum](https://startup.jobs/ethereum-jobs)
 

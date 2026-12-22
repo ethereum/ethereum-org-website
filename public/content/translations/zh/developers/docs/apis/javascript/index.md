@@ -31,14 +31,14 @@ lang: zh
 **Ethers 示例**
 
 ```js
-// BrowserProvider 包装了一个标准的 Web3 提供者，也就是
-// 梅塔马斯克作为 window.ethereum 注入到每个页面的内容
+// BrowserProvider 包装了一个标准的 Web3 provider，它是
+// MetaMask 作为 window.ethereum 注入到每个页面的内容
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// 梅塔马斯克插件还允许对交易进行签名，以
+// MetaMask 插件还允许签署交易来
 // 发送以太币并支付费用以改变区块链内的状态。
 // 为此，我们需要账户签名者...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Web3.js 示例**
@@ -48,15 +48,15 @@ var web3 = new Web3("http://localhost:8545")
 // 或者
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// 更改提供者
+// 更改 provider
 web3.setProvider("ws://localhost:8546")
 // 或者
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// 在 node.js 中使用 IPC 提供者
+// 在 node.js 中使用 IPC provider
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os 路径
-// or
+// 或者
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os 路径
@@ -76,7 +76,7 @@ var web3 = new Web3(
 
 这些库为你提供了创建钱包、管理密钥和签署交易的功能。
 
-以下是 Ethers 的一个示例
+以下是 Ethers 的一个示例：
 
 ```js
 // 从助记词创建一个钱包实例...
@@ -90,7 +90,7 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// 根据 Signer API，地址作为一个 Promise 返回
+// 根据 Signer API 作为 Promise 的地址
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
@@ -102,49 +102,47 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // 钱包助记词
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // 注意：使用私钥创建的钱包没有
-//       助记词（派生过程阻止了这一点）
+//       助记词（派生过程阻止了它）
 walletPrivateKey.mnemonic
-// null
+// undefined
 
-// 签名消息
+// 签署消息
 walletMnemonic.signMessage("Hello World")
 // { Promise: '0x14280e5885a19f60e536de50097e96e3738c7acae4e9e62d67272d794b8127d31c03d9cd59781d4ee31fb4e1b893bd9b020ec67dfa65cfb51e2bdadbb1de26d91c' }
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
-// 签名交易
+// 签署交易
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // connect 方法返回一个新的
-// 连接到提供者的钱包实例
+// 连接到 provider 的钱包实例
 wallet = walletMnemonic.connect(provider)
 
 // 查询网络
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // 发送以太币
 wallet.sendTransaction(tx)
 ```
 
-[阅读完整文档](https://docs.ethers.io/v5/api/signer/#Wallet)
+[阅读完整文档](https://docs.ethers.org/v6/api/wallet/)
 
 设置完成后，你将能够：
 
@@ -224,13 +222,13 @@ ETH 的值默认以 Wei 为单位。1 ETH = 1,000,000,000,000,000,000 WEI ——
 在 Ethers 中，它看起来像这样：
 
 ```js
-// 获取账户余额（通过地址或 ENS 名称）
+// 获取账户的余额（通过地址或 ENS 名称）
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // 通常你需要为用户格式化输出
-// 他们更喜欢看到以太币的值（而不是 Wei）
-ethers.utils.formatEther(balance)
+// 他们更喜欢看到以太币（而不是 Wei）的值
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_使用 JavaScript 和 TypeScript 编写的完整以太坊钱包实现和实用工具。_**
 
 - [Ethers.js 首页](https://ethers.org/)
-- [文档](https://docs.ethers.io)
+- [文档](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_用于索引以太坊和 IPFS 数据并使用 GraphQL 进行查询的协议。_**

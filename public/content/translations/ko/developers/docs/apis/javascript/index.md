@@ -31,14 +31,14 @@ JavaScript를 이해하는 것 외에도 [이더리움 스택](/developers/docs/
 **Ethers 예시**
 
 ```js
-// BrowserProvider는 표준 Web3 공급자를 래핑하며, 이는
-// 메타마스크가 각 페이지에 window.ethereum으로 주입하는 것입니다.
+// BrowserProvider는 표준 웹3 provider를 래핑하며, 이는
+// MetaMask가 각 페이지에 window.ethereum으로 주입하는 것입니다
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// 메타마스크 플러그인은 또한 트랜잭션 서명을 허용하여
-// 이더를 전송하고 블록체인 내의 상태를 변경하기 위해 지불할 수 있게 합니다.
-// 이를 위해 계정 서명자가 필요합니다...
-const signer = provider.getSigner()
+// MetaMask 플러그인은 또한 트랜잭션에 서명하여
+// 이더를 전송하고 블록체인 내의 상태를 변경하기 위해 지불하는 것을 허용합니다.
+// 이를 위해, 우리는 계정 서명자가 필요합니다...
+const signer = await provider.getSigner()
 ```
 
 **Web3js 예시**
@@ -48,15 +48,15 @@ var web3 = new Web3("http://localhost:8545")
 // 또는
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
-// 공급자 변경
+// provider 변경
 web3.setProvider("ws://localhost:8546")
 // 또는
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js에서 IPC 공급자 사용
+// node.js에서 IPC provider 사용
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os 경로
-// or
+// 또는
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os 경로
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Signer API에 따른 Promise 형태의 주소
+// Signer API에 따른 Promise로서의 주소
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// 지갑 주소는 동기식으로도 사용할 수 있습니다.
+// 지갑 주소는 동기적으로도 사용할 수 있습니다
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // 지갑 니모닉
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // 참고: 프라이빗 키로 생성된 지갑은
 //       니모닉을 가지지 않습니다 (파생으로 인해 방지됨)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // 메시지 서명
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // 트랜잭션 서명
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect 메서드는 다음의 새 인스턴스를 반환합니다.
-// 공급자에 연결된 지갑
+// connect 메서드는 다음의 새 인스턴스를 반환합니다
+// provider에 연결된 지갑
 wallet = walletMnemonic.connect(provider)
 
 // 네트워크 쿼리
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // 이더 전송
 wallet.sendTransaction(tx)
 ```
 
-[전체 문서 읽기](https://docs.ethers.io/v5/api/signer/#Wallet)
+[전체 문서 읽기](https://docs.ethers.org/v6/api/wallet/)
 
 설정이 완료되면 다음을 수행할 수 있습니다.
 
@@ -226,11 +224,11 @@ ETH 값은 기본적으로 Wei 단위입니다. 1 ETH = 1,000,000,000,000,000,00
 ```js
 // 계정의 잔액 가져오기 (주소 또는 ENS 이름으로)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
-// 종종 사용자를 위해 출력을 포맷해야 할 필요가 있습니다.
-// 사용자는 (Wei 대신) 이더로 값을 보는 것을 선호합니다.
-ethers.utils.formatEther(balance)
+// 종종 사용자를 위해 출력을 포맷해야 할 것입니다
+// 그들은 (Wei 대신) 이더로 값을 보는 것을 선호합니다
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_JavaScript 및 TypeScript로 작성된 완전한 이더리움 지갑 구현 및 유틸리티._**
 
 - [Ethers.js 홈](https://ethers.org/)
-- [문서](https://docs.ethers.io)
+- [문서](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_이더리움 및 IPFS 데이터를 인덱싱하고 GraphQL을 사용하여 쿼리하기 위한 프로토콜._**

@@ -102,13 +102,12 @@ lang: ru
 
 - [Вакансии ethereum.org](/about/#open-jobs)
 - [Доска вакансий Фонда Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [Доска вакансий Эфириума](https://www.ethereumjobboard.com/)
+- [Ethereum Job Board](https://www.ethereumjobboard.com/)
 - [Cryptocurrency Jobs](https://cryptocurrencyjobs.co/ethereum/)
 - [Карьера в ConsenSys](https://consensys.net/careers/)
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Доска вакансий Bankless](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

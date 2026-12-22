@@ -36,27 +36,27 @@ Sağlayıcıları kullanarak bu kütüphaneler, ister JSON-RPC, ister INFURA, Et
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // MetaMask eklentisi ayrıca şunlar için işlemleri imzalamaya olanak tanır:
-// ether göndermek ve Blokzincir içindeki durumu değiştirmek için ödeme yapmak.
-// Bunun için hesap imzalayıcısına ihtiyacımız var...
-const signer = provider.getSigner()
+// Ether göndermek ve Blokzincir içindeki durumu değiştirmek için ödeme yapmak.
+// Bunun için Hesap imzalayıcısına ihtiyacımız var...
+const signer = await provider.getSigner()
 ```
 
 **Web3js örneği**
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// or
+// veya
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // sağlayıcıyı değiştir
 web3.setProvider("ws://localhost:8546")
-// or
+// veya
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
-// node.js'te IPC sağlayıcısını kullanma
+// node.js'de IPC sağlayıcısını kullanmak
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // mac os yolu
-// or
+// veya
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // mac os yolu
@@ -79,7 +79,7 @@ Bu kütüphaneler size cüzdan oluşturma, anahtarları yönetme ve işlemleri i
 İşte Ethers'tan bir örnek
 
 ```js
-// Bir anımsatıcıdan bir Cüzdan örneği oluşturun...
+// Bir mnemonic'ten bir Cüzdan örneği oluşturun...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// İmzalayıcı API'sine göre bir Promise olarak adres
+// Signer API'sine göre bir Promise olarak Adres
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Bir Cüzdan adresi senkron olarak da mevcuttur
+// Bir Cüzdan Adresi senkron olarak da mevcuttur
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Cüzdan anımsatıcısı
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+// Cüzdan mnemonic'i
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
-// Not: Özel anahtarla oluşturulan bir Cüzdan
-//       bir anımsatıcıya sahip değildir (türetme bunu engeller)
+// Not: Özel bir anahtar ile oluşturulan bir Cüzdan
+//       bir mnemonic'e sahip değildir (türetme bunu engeller)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // Bir mesajı imzalama
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Bir işlemi imzalama
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
-// connect yöntemi, bir sağlayıcıya bağlı
-// Cüzdanın yeni bir örneğini döndürür
+// connect yöntemi, şunun yeni bir örneğini döndürür:
+// bir sağlayıcıya bağlı Cüzdan
 wallet = walletMnemonic.connect(provider)
 
 // Ağı sorgulama
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Ether gönderme
 wallet.sendTransaction(tx)
 ```
 
-[Tüm belgeleri okuyun](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Tüm belgeleri okuyun](https://docs.ethers.org/v6/api/wallet/)
 
 Kurulum tamamlandıktan sonra şunları yapabileceksiniz:
 
@@ -224,13 +222,13 @@ ETH değerleri varsayılan olarak Wei cinsindendir. 1 ETH = 1.000.000.000.000.00
 Ve ethers'ta şu şekilde görünür:
 
 ```js
-// Bir hesabın bakiyesini alma (adres veya ENS adına göre)
+// Bir Hesabın bakiyesini alma (Adres veya ENS adına göre)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
-// Genellikle çıktıyı, değerleri ether (Wei yerine) cinsinden
-// görmeyi tercih eden kullanıcı için biçimlendirmeniz gerekecektir
-ethers.utils.formatEther(balance)
+// Genellikle çıktıyı kullanıcı için biçimlendirmeniz gerekecektir
+// ki bu kullanıcılar değerleri (Wei yerine) Ether cinsinden görmeyi tercih eder
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_JavaScript ve TypeScript'te tam Ethereum cüzdan uygulaması ve yardımcı programları._**
 
 - [Ethers.js ana sayfası](https://ethers.org/)
-- [Belgeler](https://docs.ethers.io)
+- [Belgeler](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_Ethereum ve IPFS verilerini indekslemek ve GraphQL kullanarak sorgulamak için bir protokol._**

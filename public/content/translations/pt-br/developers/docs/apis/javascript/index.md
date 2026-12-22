@@ -32,34 +32,34 @@ Usando provedores, essas bibliotecas permitem que você se conecte ao Ethereum e
 
 ```js
 // Um BrowserProvider envolve um provedor Web3 padrão, que é
-// o que a MetaMask injeta como window.ethereum em cada página
+// o que o MetaMask injeta como window.ethereum em cada página
 const provider = new ethers.BrowserProvider(window.ethereum)
 
-// O plugin da MetaMask também permite assinar transações para
+// O plugin do MetaMask também permite assinar transações para
 // enviar ether e pagar para alterar o estado dentro da blockchain.
-// Para isso, precisamos do assinante da conta...
-const signer = provider.getSigner()
+// Para isso, precisamos do signatário da conta...
+const signer = await provider.getSigner()
 ```
 
 **Exemplo com Web3js**
 
 ```js
 var web3 = new Web3("http://localhost:8545")
-// or
+// ou
 var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"))
 
 // alterar provedor
 web3.setProvider("ws://localhost:8546")
-// or
+// ou
 web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 
 // Usando o provedor IPC no node.js
 var net = require("net")
-var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // caminho no mac os
-// or
+var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // caminho do mac os
+// ou
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
-) // caminho no mac os
+) // caminho do mac os
 // no windows o caminho é: "\\\\.\\pipe\\geth.ipc"
 // no linux o caminho é: "/users/myuser/.ethereum/geth.ipc"
 ```
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // O mnemônico da carteira
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // Nota: Uma carteira criada com uma chave privada não
 //       possui um mnemônico (a derivação impede isso)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // Assinando uma mensagem
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Assinando uma transação
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // O método connect retorna uma nova instância da
 // Carteira conectada a um provedor
 wallet = walletMnemonic.connect(provider)
 
 // Consultando a rede
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Enviando ether
 wallet.sendTransaction(tx)
 ```
 
-[Leia a documentação completa](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Leia a documentação completa](https://docs.ethers.org/v6/api/wallet/)
 
 Uma vez configurado, você poderá:
 
@@ -226,11 +224,11 @@ E no ethers fica assim:
 ```js
 // Obter o saldo de uma conta (por endereço ou nome ENS)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // Frequentemente você precisará formatar a saída para o usuário
 // que prefere ver os valores em ether (em vez de Wei)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_Implementação completa de carteira Ethereum e utilitários em JavaScript e TypeScript._**
 
 - [Página inicial do Ethers.js](https://ethers.org/)
-- [Documentação](https://docs.ethers.io)
+- [Documentação](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_Um protocolo para indexar dados do Ethereum e IPFS e consultá-los usando GraphQL._**
