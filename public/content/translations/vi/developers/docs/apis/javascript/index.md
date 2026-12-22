@@ -32,13 +32,13 @@ Sử dụng các nhà cung cấp (providers), các thư viện này cho phép b�
 
 ```js
 // Một BrowserProvider bao bọc một nhà cung cấp Web3 tiêu chuẩn, đó là
-// những gì MetaMask tiêm vào dưới dạng window.ethereum trong mỗi trang
+// những gì MetaMask tiêm vào dưới dạng window.ethereum vào mỗi trang
 const provider = new ethers.BrowserProvider(window.ethereum)
 
 // Plugin MetaMask cũng cho phép ký các giao dịch để
-// gửi ether và trả tiền để thay đổi trạng thái trong Chuỗi khối.
-// Đối với điều này, chúng ta cần người ký tài khoản...
-const signer = provider.getSigner()
+// gửi ether và trả phí để thay đổi trạng thái trong Chuỗi khối.
+// Đối với điều này, chúng ta cần người ký của Tài khoản...
+const signer = await provider.getSigner()
 ```
 
 **Ví dụ về Web3js**
@@ -56,7 +56,7 @@ web3.setProvider(new Web3.providers.WebsocketProvider("ws://localhost:8546"))
 // Sử dụng nhà cung cấp IPC trong node.js
 var net = require("net")
 var web3 = new Web3("/Users/myuser/Library/Ethereum/geth.ipc", net) // đường dẫn mac os
-// or
+// hoặc
 var web3 = new Web3(
   new Web3.providers.IpcProvider("/Users/myuser/Library/Ethereum/geth.ipc", net)
 ) // đường dẫn mac os
@@ -79,7 +79,7 @@ Các thư viện này cung cấp cho bạn chức năng để tạo ví, quản 
 Dưới đây là một ví dụ từ Ethers
 
 ```js
-// Tạo một phiên bản Ví từ một cụm từ ghi nhớ...
+// Tạo một phiên bản Ví từ một cụm từ gợi nhớ...
 mnemonic =
   "announce room limb pattern dry unit scale effort smooth jazz weasel alcohol"
 walletMnemonic = Wallet.fromPhrase(mnemonic)
@@ -90,11 +90,11 @@ walletPrivateKey = new Wallet(walletMnemonic.privateKey)
 walletMnemonic.address === walletPrivateKey.address
 // true
 
-// Địa chỉ dưới dạng một Promise theo API Signer
+// Địa chỉ dưới dạng một Promise theo Signer API
 walletMnemonic.getAddress()
 // { Promise: '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1' }
 
-// Một địa chỉ Ví cũng có sẵn một cách đồng bộ
+// Một Địa chỉ Ví cũng có sẵn một cách đồng bộ
 walletMnemonic.address
 // '0x71CB05EE1b1F506fF321Da3dac38f25c0c9ce6E1'
 
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
-// Cụm từ ghi nhớ của Ví
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+// Cụm từ gợi nhớ của Ví
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // Lưu ý: Một Ví được tạo bằng khóa riêng tư không
-//       có cụm từ ghi nhớ (việc dẫn xuất ngăn cản điều đó)
+//       có cụm từ gợi nhớ (việc dẫn xuất ngăn cản điều đó)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // Ký một tin nhắn
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // Ký một giao dịch
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // Phương thức connect trả về một phiên bản mới của
 // Ví được kết nối với một nhà cung cấp
 wallet = walletMnemonic.connect(provider)
 
 // Truy vấn mạng lưới
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // Gửi ether
 wallet.sendTransaction(tx)
 ```
 
-[Đọc toàn bộ tài liệu](https://docs.ethers.io/v5/api/signer/#Wallet)
+[Đọc toàn bộ tài liệu](https://docs.ethers.org/v6/api/wallet/)
 
 Sau khi thiết lập, bạn sẽ có thể:
 
@@ -224,13 +222,13 @@ Các giá trị ETH mặc định tính bằng Wei. 1 ETH = 1.000.000.000.000.00
 Và trong ethers, nó trông như thế này:
 
 ```js
-// Lấy số dư của một tài khoản (theo địa chỉ hoặc tên ENS)
+// Lấy số dư của một Tài khoản (theo Địa chỉ hoặc tên ENS)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // Thường thì bạn sẽ cần định dạng đầu ra cho người dùng
 // những người thích xem các giá trị bằng ether (thay vì Wei)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_Triển khai ví Ethereum hoàn chỉnh và các tiện ích bằng JavaScript và TypeScript._**
 
 - [Trang chủ Ethers.js](https://ethers.org/)
-- [Tài liệu](https://docs.ethers.io)
+- [Tài liệu](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_Một giao thức để lập chỉ mục dữ liệu Ethereum và IPFS và truy vấn dữ liệu đó bằng GraphQL._**
