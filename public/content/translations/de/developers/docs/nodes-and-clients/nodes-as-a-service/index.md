@@ -295,7 +295,7 @@ Hier ist eine Liste einiger der beliebtesten Ethereum-Knoten-Anbieter. Fügen Si
   - Funktionen
     - Dezentrales RPC-Netzwerk, das von unabhängigen Anbietern bereitgestellt wird
     - Kostenlose, schlüssellose öffentliche Endpunkte mit veröffentlichten Ratenbegrenzungen
-    - Ethereum Mainnet, Sepolia und Layer 2s einschließlich Arbitrum, Base, Optimism, Linea, Scroll und ZKsync Era
+    - Ethereum Mainnet, Sepolia und Layer 2s einschließlich Arbitrum, Base, Optimism, Linea, Scroll und zkSync Era
     - Unterstützung für Archivdaten
     - Anfragen werden bei Problemen automatisch umgeleitet
     - [Öffentliches API-Portal](https://api.pocket.network/)
