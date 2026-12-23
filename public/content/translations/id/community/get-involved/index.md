@@ -108,7 +108,6 @@ Ekosistem Ethereum memiliki misi untuk mendanai barang publik dan proyek-proyek 
 - [Daftar Pekerjaan Kripto](https://cryptojobslist.com/ethereum-jobs)
 - [Papan lowongan kerja Bankless](https://www.bankless.com/jobs)
 - [Pekerjaan Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Pekerjaan Crypto Valley](https://cryptovalley.jobs/)
 - [Pekerjaan Ethereum](https://startup.jobs/ethereum-jobs)
 

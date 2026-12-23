@@ -290,25 +290,15 @@ Berikut adalah daftar beberapa penyedia node Ethereum paling populer, jangan rag
     - Manajer Akun Pribadi
     - Node bersama, arsip, cadangan, dan khusus
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Dokumentasi](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Dokumentasi](https://docs.pocket.network/)
   - Fitur
-    - Protokol dan Pasar RPC Terdesentralisasi
-    - Tingkat Gratis 1 Juta Permintaan Per Hari (per titik akhir, maks 2)
-    - Program Pre-Stake+ (jika Anda membutuhkan lebih dari 1 juta permintaan per hari)
-    - 15+ Rantai Blok Didukung
-    - 6400+ Node menghasilkan POKT untuk melayani aplikasi
-    - Dukungan Node Arsip, Node Arsip dengan Tracing, & Node Testnet
-    - Keragaman Klien Node Mainnet Ethereum
-    - Tidak Ada Titik Kegagalan Tunggal
-    - Waktu Henti Nol
-    - Tokenomik Mendekati Nol yang Hemat Biaya (stake POKT sekali untuk bandwidth jaringan)
-    - Tidak ada biaya hangus bulanan, ubah infrastruktur Anda menjadi aset
-    - Penyeimbangan Beban yang dibangun ke dalam Protokol
-    - Skalakan jumlah permintaan per hari dan node per jam tanpa batas sesuai kebutuhan Anda
-    - Opsi paling privat dan tahan sensor
-    - Dukungan pengembang langsung
-    - Dasbor dan analitik [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Jaringan RPC terdesentralisasi yang dilayani oleh penyedia independen
+    - Titik akhir publik gratis tanpa kunci dengan batas laju yang dipublikasikan
+    - Mainnet Ethereum, Sepolia, dan lapisan 2 termasuk Arbitrum, Base, Optimism, Linea, Scroll, dan zkSync Era
+    - Dukungan data arsip
+    - Permintaan dialihkan secara otomatis untuk menghindari masalah
+    - [Portal API publik](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentasi](https://www.quicknode.com/docs/)

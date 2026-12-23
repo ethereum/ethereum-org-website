@@ -290,25 +290,15 @@ Bir düğüm hizmeti kullanarak ürününüzün altyapı yönünü merkezileşti
     - Kişisel Hesap Yöneticisi
     - Paylaşımlı, arşiv, yedekleme ve özel düğümler
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Belgeler](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Belgeler](https://docs.pocket.network/)
   - Özellikler
-    - Merkeziyetsiz RPC Protokolü ve Pazaryeri
-    - Günde 1 Milyon İstek Ücretsiz Katmanı (uç nokta başına, maks. 2)
-    - Pre-Stake+ Programı (günde 1 milyondan fazla isteğe ihtiyacınız varsa)
-    - 15'ten Fazla Blokzincir Desteklenir
-    - Uygulamalara hizmet vererek POKT kazanan 6400'den fazla Düğüm
-    - Arşiv Düğümü, İzlemeli Arşiv Düğümü ve Test Ağı Düğümü Desteği
-    - Ethereum Ana Ağı Düğüm İstemci Çeşitliliği
-    - Tek Hata Noktası Yok
-    - Sıfır Kesinti Süresi
-    - Uygun Maliyetli Sıfıra Yakın Tokenomik (ağ bant genişliği için bir kez POKT stake edin)
-    - Aylık batık maliyet yok, altyapınızı bir varlığa dönüştürün
-    - Protokole yerleşik Yük Dengeleme
-    - Kullandıkça günlük istek sayısını ve saatlik düğüm sayısını sonsuz bir şekilde ölçeklendirin
-    - En gizli, sansüre dirençli seçenek
-    - Uygulamalı geliştirici desteği
-    - [Pocket Portal](https://bit.ly/ETHorg_POKTportal) kontrol paneli ve analitik
+    - Bağımsız sağlayıcılar tarafından sunulan merkeziyetsiz RPC ağı
+    - Yayınlanmış oran sınırlarına sahip ücretsiz, anahtarsız genel uç noktalar
+    - Ethereum Ana Ağı, Sepolia ve Arbitrum, Base, Optimism, Linea, Scroll ve zkSync Era dahil olmak üzere katman 2'ler
+    - Arşiv verisi desteği
+    - İstekler sorunların etrafından otomatik olarak yönlendirilir
+    - [Genel API portalı](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Belgeler](https://www.quicknode.com/docs/)

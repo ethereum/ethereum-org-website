@@ -108,7 +108,6 @@ Ethereum ekosistemi, kamusal malları ve etkili projeleri finanse etme misyonund
 - [Kripto İş İlanları Listesi](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless iş panosu](https://www.bankless.com/jobs)
 - [Web3 İş İlanları](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley İş İlanları](https://cryptovalley.jobs/)
 - [Ethereum İş İlanları](https://startup.jobs/ethereum-jobs)
 

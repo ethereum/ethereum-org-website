@@ -108,7 +108,6 @@ lang: zh
 - [加密货币工作列表](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless 招聘公告板](https://www.bankless.com/jobs)
 - [Web3 工作机会](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [加密谷工作机会](https://cryptovalley.jobs/)
 - [以太坊工作机会](https://startup.jobs/ethereum-jobs)
 
