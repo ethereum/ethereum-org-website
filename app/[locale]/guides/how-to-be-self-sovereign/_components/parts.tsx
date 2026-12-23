@@ -320,28 +320,70 @@ const node: Part = {
         address, with no open ports
       </li>
     </ul>,
+    <div key="small-disk" className="flow">
+      <p>
+        <strong>Only have a 1 TB disk?</strong> Run a node that keeps recent
+        history and drops the rest. The BuidlGuidl Client can&apos;t do this
+        yet, so use one of these:
+      </p>
+      <ul>
+        <li>
+          <strong>Nethermind</strong>: about 500 GB with a consensus client, and
+          keeps about 5 months. Set it up with{" "}
+          <InlineLink href="https://ethdocker.com/Usage/NodeTypes">
+            Eth Docker
+          </InlineLink>{" "}
+          and its <Code>rolling-expiry</Code> node type.
+        </li>
+        <li>
+          <strong>Erigon</strong>: about 525 GB, and keeps about 2 weeks. Start
+          it with{" "}
+          <InlineLink href="https://docs.erigon.tech/fundamentals/pruning-modes">
+            <Code>--prune.mode=minimal</Code>
+          </InlineLink>
+          . Proofs for the light client need an extra setting and about 32 GB
+          more memory.
+        </li>
+      </ul>
+      <p>
+        Balances, sending, names and previews only need the current state, so a
+        smaller node can serve them. You lose older history: past activity, old
+        approvals, and lesser-known tokens and NFTs you received before the
+        node&apos;s history starts.
+      </p>
+      <p>
+        If you use Instant Wallet with a smaller node, leave its Alchemy key
+        empty. With a key, it sends the history search your node can&apos;t
+        answer to Alchemy. The full kit was tested on an archive node, not on a
+        1 TB one.
+      </p>
+    </div>,
   ],
   commands: [
     {
-      label: "Install",
+      label: "Install the BuidlGuidl Client (4 TB disk)",
       code: '/bin/bash -c "$(curl -fsSL https://bgclient.io)"',
     },
     {
-      label: "Start, from the buidlguidl-client folder",
+      label: "Start it, from the buidlguidl-client folder",
       code: "node index.js --archive --debug-trace --proofs --tor",
     },
   ],
   needs: (
     <>
-      A computer you leave running, with a large, fast SSD and plenty of memory,
-      and a few days to sync. See{" "}
+      A computer you leave running, with plenty of memory, a few days to sync,
+      and a fast SSD: 4 TB for all history, or 1 TB for recent history only. See{" "}
       <InlineLink href="/run-a-node/">run a node</InlineLink> for current
       hardware. One node per network: Base needs its own.
     </>
   ),
   options: [
     { name: "DAppNode", href: "https://github.com/dappnode/DAppNode" },
-    { name: "eth-docker", href: "https://github.com/ethstaker/eth-docker" },
+    {
+      name: "Eth Docker",
+      href: "https://github.com/ethstaker/eth-docker",
+      note: "Any client pair, and can keep recent history only, for a 1 TB disk",
+    },
     { name: "Sedge", href: "https://github.com/NethermindEth/sedge" },
     {
       name: "Execution clients",
@@ -934,82 +976,6 @@ const yourWalletGroups = [
   { title: "For builders (optional)", parts: [testBox] },
 ]
 
-export const stages: Stage[] = [
-  {
-    id: "look",
-    title: "See what leaks, and protect your money",
-    intro:
-      "Neither is required, and neither needs a node. The leak watcher shows what your current wallet sends today, so you can check what each level changes. A smart account doesn't make you more private, but it protects your money: a daily limit for your phone key, a way to swap a key, and recovery without a seed phrase. The exit drill's last two steps use it.",
-    parts: [watcher, account, signer],
-    groups: [
-      { title: "See what leaks", parts: [watcher] },
-      {
-        title: "Protect your money with a smart account",
-        parts: [account, signer],
-      },
-    ],
-  },
-  {
-    id: "your-node",
-    title: "Run your own node",
-    intro:
-      "Everything after this stands on it. A light client then checks every answer, so even your own node can't mislead you.",
-    parts: [node, lightClient],
-    level: {
-      outcome:
-        "No node company answers your wallet's questions, and no node can show you a balance that isn't true.",
-      why: "No company sees what you look up or can feed you a wrong balance.",
-      gain: "Closes 3 of 10 leaks",
-      effort:
-        "Hard: a computer you leave running, a 4 TB disk and days of syncing",
-    },
-  },
-  {
-    id: "your-wallet",
-    title: "Run the wallet and its services yourself",
-    intro:
-      "Serve the wallet from your own computer, with every service it normally rents from a company rebuilt to read only your node. Anything that still reaches out fails loudly.",
-    parts: yourWalletGroups.flatMap((group) => group.parts),
-    groups: yourWalletGroups,
-    level: {
-      outcome:
-        "Your wallet works even when every company's server is down, blocked or lying.",
-      why: "Your wallet keeps working when company servers are down or blocked.",
-      gain: "Closes 6 more leaks",
-      effort: "Medium: one script on a Mac, pointed at your node",
-    },
-  },
-  {
-    id: "hide",
-    title: "Hide where you are",
-    intro: "For when your node isn't on your own network.",
-    parts: [tor],
-    level: {
-      outcome:
-        "Your node can sit on someone else's network without them seeing where you are.",
-      why: "Reach your node from anywhere without showing where it is.",
-      gain: "Hides where you are",
-      effort: "Easy: one node setting and one address to paste",
-    },
-  },
-]
-
-export const exitDrillLevel = {
-  id: "exit-drill",
-  title: "Prove it: the exit drill",
-  outcome: "Nobody stands between you and your funds.",
-  why: "Check that you can still use your funds with every company cut off.",
-  gain: "Proves it works",
-  effort: "Easy: block outside servers, then run the five steps",
-} satisfies LevelInfo & { id: string; title: string }
-
-export const levels = [
-  ...stages.flatMap((stage) =>
-    stage.level ? [{ id: stage.id, title: stage.title, ...stage.level }] : []
-  ),
-  exitDrillLevel,
-]
-
 export const leaks = [
   {
     need: "Your balances",
@@ -1045,13 +1011,13 @@ export const leaks = [
     need: "Sending the transaction",
     who: "a hosted node or relay",
     learns: "your IP, tied to the transaction",
-    fix: "relay",
+    fix: "node",
   },
   {
     need: "Names (ENS)",
     who: "a hosted node",
     learns: "who you're about to pay",
-    fix: "names",
+    fix: "node",
   },
   {
     need: "What a transaction means",
@@ -1073,10 +1039,104 @@ export const leaks = [
   },
 ]
 
-export const requirements: { label: string; value: string }[] = [
+// Counted from the table, so the level cards always match it.
+const leaksClosedBy = (parts: Part[]) =>
+  leaks.filter((leak) => parts.some((part) => part.id === leak.fix)).length
+
+const yourNodeParts = [node, lightClient]
+const yourWalletParts = yourWalletGroups.flatMap((group) => group.parts)
+
+export const stages: Stage[] = [
+  {
+    id: "look",
+    title: "See what leaks, and protect your money",
+    intro:
+      "Neither is required, and neither needs a node. The leak watcher shows what your current wallet sends today, so you can check what each level changes. A smart account doesn't make you more private, but it protects your money: a daily limit for your phone key, a way to swap a key, and recovery without a seed phrase. The exit drill's last two steps use it.",
+    parts: [watcher, account, signer],
+    groups: [
+      { title: "See what leaks", parts: [watcher] },
+      {
+        title: "Protect your money with a smart account",
+        parts: [account, signer],
+      },
+    ],
+  },
+  {
+    id: "your-node",
+    title: "Run your own node",
+    intro:
+      "Everything after this stands on it. A light client then checks every answer, so even your own node can't mislead you.",
+    parts: yourNodeParts,
+    level: {
+      outcome:
+        "No node company answers your wallet's questions, and no node can show you a balance that isn't true.",
+      why: "No company sees what you look up or can feed you a wrong balance.",
+      gain: `Closes ${leaksClosedBy(yourNodeParts)} of ${leaks.length} leaks`,
+      effort:
+        "Hard: a computer you leave running, a 1 TB or 4 TB disk, and up to a few days of syncing",
+    },
+  },
+  {
+    id: "your-wallet",
+    title: "Run the wallet and its services yourself",
+    intro:
+      "Serve the wallet from your own computer, with every service it normally rents from a company rebuilt to read only your node. Anything that still reaches out fails loudly.",
+    parts: yourWalletParts,
+    groups: yourWalletGroups,
+    level: {
+      outcome:
+        "Your wallet works even when every company's server is down, blocked or lying.",
+      why: "Your wallet keeps working when company servers are down or blocked.",
+      gain: `Closes ${leaksClosedBy(yourWalletParts)} more leaks`,
+      effort: "Medium: one script on a Mac, pointed at your node",
+    },
+  },
+  {
+    id: "hide",
+    title: "Hide where you are",
+    intro: "For when your node isn't on your own network.",
+    parts: [tor],
+    level: {
+      outcome:
+        "Your node can sit on someone else's network without them seeing where you are.",
+      why: "Reach your node from anywhere without showing where it is.",
+      gain: "Hides where you are",
+      effort: "Easy: one node setting and one address to paste",
+    },
+  },
+]
+
+export const exitDrillLevel = {
+  id: "exit-drill",
+  title: "Prove it: the exit drill",
+  outcome: "Nobody stands between you and your funds.",
+  why: "Check that you can still use your funds with every company cut off.",
+  gain: "Proves it works",
+  effort: "Easy: block outside servers, then run the five steps",
+} satisfies LevelInfo & { id: string; title: string }
+
+export const levels = [
+  ...stages.flatMap((stage) =>
+    stage.level ? [{ id: stage.id, title: stage.title, ...stage.level }] : []
+  ),
+  exitDrillLevel,
+]
+
+export const requirements: { label: string; value: ReactNode }[] = [
   {
     label: "Disk",
-    value: "A 4 TB NVMe SSD with a DRAM cache, not QLC. This is the big one",
+    value:
+      "A 4 TB NVMe SSD with a DRAM cache, not QLC. This is the big one. The commands here keep all history, so they need it",
+  },
+  {
+    label: "Or a 1 TB disk",
+    value: (
+      <>
+        Enough for a node that keeps only recent history. You won&apos;t see
+        older activity, and the first command here doesn&apos;t set it up: see{" "}
+        <InlineLink href="#node">your own node</InlineLink>
+      </>
+    ),
   },
   { label: "Memory", value: "32 GB (16 GB at the very least)" },
   { label: "Internet", value: "A stable 24 Mbps or more" },
@@ -1093,6 +1153,7 @@ export const quickStart: {
   where: string
   code: string
   after?: string
+  unaudited?: boolean
 }[] = [
   {
     title: "Start your node",
@@ -1101,6 +1162,7 @@ export const quickStart: {
   },
   {
     title: "Run the wallet and its services",
+    unaudited: true,
     where:
       "On a Mac with Homebrew. The wallet's local mode is Mac-only for now, in desktop Chrome or Safari.",
     code: "git clone https://github.com/clawdbotatg/instant-wallet.git\ncd instant-wallet && ./run-local.sh",
@@ -1108,6 +1170,7 @@ export const quickStart: {
   },
   {
     title: "Start the leak watcher",
+    unaudited: true,
     where: "On the same machine as the wallet.",
     code: "git clone https://github.com/austintgriffith/trainspotter\ncd trainspotter && go build -o trainspotter ./cmd/trainspotter && ./trainspotter",
   },
@@ -1116,7 +1179,10 @@ export const quickStart: {
 export const exitDrill = [
   { title: "Read", text: "See what you have." },
   { title: "Send", text: "Send everything to another address." },
-  { title: "Revoke", text: "Revoke every old approval." },
+  {
+    title: "Revoke",
+    text: "Revoke every old approval. Finding them still needs an outside service.",
+  },
   { title: "Rotate", text: "Swap a key." },
   { title: "Recover", text: "Get back in with a lost key." },
 ]
@@ -1174,7 +1240,7 @@ export const limits: {
   },
   {
     title: "A node still needs a big disk",
-    text: "A light node that needs little disk and still serves a wallet well isn't ready. Several teams are close.",
+    text: "All history takes a 4 TB disk, and recent history alone still takes 1 TB. A light node that needs far less and still serves a wallet well isn't ready. Several teams are close.",
     coming: (
       <>
         <InlineLink href="/roadmap/statelessness/">Statelessness</InlineLink>{" "}

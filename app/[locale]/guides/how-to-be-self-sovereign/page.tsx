@@ -131,11 +131,7 @@ const toRow = (part: Part): PartRowItem => ({
         {part.uses.map((tool) => (
           <span key={tool.name} className="inline-flex items-center gap-2">
             <InlineLink href={tool.href}>{tool.name}</InlineLink>
-            {tool.unaudited && (
-              <Tag size="small" variant="subtle" status="tag-yellow">
-                Not audited
-              </Tag>
-            )}
+            {tool.unaudited && <UnauditedTag />}
           </span>
         ))}
       </dd>
@@ -143,6 +139,12 @@ const toRow = (part: Part): PartRowItem => ({
   ),
   sections: partSections(part),
 })
+
+const UnauditedTag = () => (
+  <Tag size="small" variant="subtle" status="tag-yellow">
+    Not audited
+  </Tag>
+)
 
 const Effort = ({ text }: { text: string }) => {
   const [grade, ...rest] = text.split(": ")
@@ -432,10 +434,14 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                   the leak watcher.
                 </p>
                 <p>
-                  They don&apos;t do everything. Hiding where you are (level 3)
-                  and the exit drill (level 4) are separate steps, and the node
-                  takes a few days to sync before the wallet can use it. Rather
-                  go one piece at a time? Start at{" "}
+                  The wallet and the leak watcher haven&apos;t been audited, so
+                  start with a small amount.
+                </p>
+                <p>
+                  The commands don&apos;t do everything. Hiding where you are
+                  (level 3) and the exit drill (level 4) are separate steps, and
+                  the node takes a few days to sync before the wallet can use
+                  it. Rather go one piece at a time? Start at{" "}
                   <InlineLink href="#your-node">level 1</InlineLink>.
                 </p>
                 <Disclosure
@@ -487,10 +493,13 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                       {i + 1}
                     </span>
                     <div className="pt-1">
-                      <h3 className="m-0 text-h5">
-                        <span className="sr-only">{i + 1}. </span>
-                        {item.title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h3 className="m-0 text-h5">
+                          <span className="sr-only">{i + 1}. </span>
+                          {item.title}
+                        </h3>
+                        {item.unaudited && <UnauditedTag />}
+                      </div>
                       <p className="mt-1 mb-0 text-body-medium">{item.where}</p>
                       <div className="mt-4">
                         <CommandBlock code={item.code} />
@@ -589,7 +598,9 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                   </ol>
                   <p className="mt-6 mb-0">
                     In the reference setup, reading and sending work from the
-                    node alone today; the full drill hasn&apos;t been run.{" "}
+                    node alone today. Revoke can&apos;t pass yet, because the
+                    wallet still asks Safe&apos;s servers for your approvals.
+                    The full drill hasn&apos;t been run.{" "}
                     <InlineLink href="/guides/how-to-revoke-token-access/">
                       How to revoke approvals
                     </InlineLink>
