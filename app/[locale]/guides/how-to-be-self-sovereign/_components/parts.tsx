@@ -162,8 +162,8 @@ const testBox: Part = {
 
 const account: Part = {
   id: "account",
-  title: "The account: keys, limits, recovery",
-  does: "Decides who can move the money: more than one key, a daily limit for the phone, and a way back in when a key is lost.",
+  title: "Move to a smart account",
+  does: "It decides who can move the money: more than one key, a daily limit for the phone, and a way back in when a key is lost.",
   replaces: "One seed phrase, and a company that can lock you out.",
   needsNode: false,
   uses: [
@@ -1051,7 +1051,7 @@ export const stages: Stage[] = [
     id: "look",
     title: "See what leaks, and protect your money",
     intro:
-      "Neither is required, and neither needs a node. The leak watcher shows what your current wallet sends today, so you can check what each level changes. A smart account doesn't make you more private, but it protects your money: a daily limit for your phone key, a way to swap a key, and recovery without a seed phrase. The exit drill's last two steps use it.",
+      "The leak watcher shows what your current wallet sends today, so you can check what each level changes. A smart account doesn't make you more private, but it protects your money: a daily limit for your phone key, a way to swap a key, and recovery without a seed phrase. The exit drill's last two steps use it.",
     parts: [watcher, account, signer],
     groups: [
       { title: "See what leaks", parts: [watcher] },
@@ -1169,7 +1169,7 @@ export const quickStart: {
     after: "In Settings: turn on No external traffic, and make Your relay.",
   },
   {
-    title: "Start the leak watcher",
+    title: "Leak watcher",
     unaudited: true,
     where: "On the same machine as the wallet.",
     code: "git clone https://github.com/austintgriffith/trainspotter\ncd trainspotter && go build -o trainspotter ./cmd/trainspotter && ./trainspotter",

@@ -86,7 +86,7 @@ const CollapsibleList = ({
           ref={listRef}
           id={id}
           style={{
-            maxHeight: open ? heights?.full : (heights?.peek ?? "22rem"),
+            maxHeight: open ? heights?.full : (heights?.peek ?? "17rem"),
           }}
           className="relative ms-0 mb-0 list-none divide-y overflow-hidden p-0 transition-[max-height] duration-300 ease-out motion-reduce:transition-none"
         >

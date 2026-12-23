@@ -309,6 +309,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
 
             <CollapsibleList
               total={leaks.length}
+              visible={3}
               header={
                 <div
                   aria-hidden
@@ -441,8 +442,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                   The commands don&apos;t do everything. Hiding where you are
                   (level 3) and the exit drill (level 4) are separate steps, and
                   the node takes a few days to sync before the wallet can use
-                  it. Rather go one piece at a time? Start at{" "}
-                  <InlineLink href="#your-node">level 1</InlineLink>.
+                  it.
                 </p>
                 <Disclosure
                   className="rounded-2xl border bg-background"
@@ -596,16 +596,6 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-6 mb-0">
-                    In the reference setup, reading and sending work from the
-                    node alone today. Revoke can&apos;t pass yet, because the
-                    wallet still asks Safe&apos;s servers for your approvals.
-                    The full drill hasn&apos;t been run.{" "}
-                    <InlineLink href="/guides/how-to-revoke-token-access/">
-                      How to revoke approvals
-                    </InlineLink>
-                    .
-                  </p>
                 </Section>
               </TimelineStep>
             </ol>
