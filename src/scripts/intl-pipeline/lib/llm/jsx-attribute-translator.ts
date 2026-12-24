@@ -47,9 +47,13 @@ export interface AttributeLeaf {
  * so callers don't need to re-check.
  */
 export function extractAttributeLeaves(source: string): AttributeLeaf[] {
-  const tree = parseMarkdown(source, {
-    translatableAttributes: [...TRANSLATABLE_ATTRIBUTES],
-  })
+  // intl-content-tree only matches `attr="`, so `title= "x"` would be dropped.
+  const tree = parseMarkdown(
+    source.replace(/(\w[\w-]*)\s*=\s*("[^"]*"|'[^']*'|\{)/g, "$1=$2"),
+    {
+      translatableAttributes: [...TRANSLATABLE_ATTRIBUTES],
+    }
+  )
   const leaves: AttributeLeaf[] = []
 
   // Recursive tree walk. component-attribute nodes carry meta.name (the
@@ -204,10 +208,7 @@ export function applyAttributeTranslations(
     // -- otherwise translations that contain quote marks (e.g. quoting an
     // English phrase) break JSX attribute syntax: title="ما هو "X"؟" is
     // invalid; title="ما هو &quot;X&quot;؟" is valid.
-    const dqPattern = new RegExp(
-      `(${escapeRegex(leaf.attributeName)}=")${escapeRegex(leaf.englishValue)}"`,
-      "g"
-    )
+    const dqPattern = attrPattern(leaf, '"', "g")
     if (dqPattern.test(result)) {
       const escaped = newValue.replace(/"/g, "&quot;")
       // Function replacer: the translated value may contain `$` sequences
@@ -218,10 +219,7 @@ export function applyAttributeTranslations(
       continue
     }
 
-    const sqPattern = new RegExp(
-      `(${escapeRegex(leaf.attributeName)}=')${escapeRegex(leaf.englishValue)}'`,
-      "g"
-    )
+    const sqPattern = attrPattern(leaf, "'", "g")
     if (sqPattern.test(result)) {
       const escaped = newValue.replace(/'/g, "&apos;")
       result = result.replace(sqPattern, (_, p1) => `${p1}${escaped}'`)
@@ -237,6 +235,13 @@ export function applyAttributeTranslations(
 
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
+function attrPattern(leaf: AttributeLeaf, quote: string, flags = ""): RegExp {
+  return new RegExp(
+    `(${escapeRegex(leaf.attributeName)}\\s*=\\s*${quote})${escapeRegex(leaf.englishValue)}${quote}`,
+    flags
+  )
 }
 
 /**
@@ -273,16 +278,11 @@ export async function translateJsxAttributes(opts: {
   // English string won't match and there's nothing to do for that leaf.
   // This is the self-healing mechanism that makes the pass idempotent: it
   // translates first-time and skips subsequent runs without needing a flag.
-  const untranslated = leaves.filter((l) => {
-    const dq = new RegExp(
-      `${escapeRegex(l.attributeName)}="${escapeRegex(l.englishValue)}"`
-    )
-    if (dq.test(localeContent)) return true
-    const sq = new RegExp(
-      `${escapeRegex(l.attributeName)}='${escapeRegex(l.englishValue)}'`
-    )
-    return sq.test(localeContent)
-  })
+  const untranslated = leaves.filter(
+    (l) =>
+      attrPattern(l, '"').test(localeContent) ||
+      attrPattern(l, "'").test(localeContent)
+  )
 
   if (untranslated.length === 0) {
     return {

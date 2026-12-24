@@ -557,4 +557,39 @@ Más texto en español.
       expect(result.appliedCount).toBe(0)
     })
   })
+
+  test("translates attrs with whitespace around =", async () => {
+    const md = `<ExpandableCard title= "Can quantum computers steal my ETH?" description = 'Read about the risks today'>\n\nBody\n\n</ExpandableCard>\n`
+    const leaves = extractAttributeLeaves(md)
+    expect(leaves.map((l) => l.attributeName)).toEqual(["title", "description"])
+    const result = await translateJsxAttributes({
+      leaves,
+      localeContent: md,
+      targetLanguage: "es",
+      glossary: new Map(),
+      llmOverride: async () =>
+        "1. ¿Pueden robar mi ETH?\n2. Lee sobre los riesgos",
+    })
+    expect(result.appliedCount).toBe(2)
+    expect(result.content).toContain(`title= "¿Pueden robar mi ETH?"`)
+    expect(result.content).toContain(`description = 'Lee sobre los riesgos'`)
+  })
+
+  test("leaves = inside quoted attr values untouched", async () => {
+    const md = `<ExpandableCard description="Set limit = 'high' to save gas">\n\nBody\n\n</ExpandableCard>\n`
+    const leaves = extractAttributeLeaves(md)
+    expect(
+      leaves.find((l) => l.attributeName === "description")?.englishValue
+    ).toBe("Set limit = 'high' to save gas")
+    const result = await translateJsxAttributes({
+      leaves,
+      localeContent: md,
+      targetLanguage: "es",
+      glossary: new Map(),
+      llmOverride: async () => "1. Pon limit = 'high' para ahorrar gas",
+    })
+    expect(result.content).toContain(
+      `description="Pon limit = 'high' para ahorrar gas"`
+    )
+  })
 })
