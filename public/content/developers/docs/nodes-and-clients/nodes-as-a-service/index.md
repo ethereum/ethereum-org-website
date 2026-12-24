@@ -147,6 +147,15 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Pay in crypto
     - Direct support & Technical support
 
+- [**BlockRazor**](https://blockrazor.io/)
+  - [Docs](https://docs.blockrazor.io/)
+  - Features
+    - Multi-chain low-latency infrastructure
+    - Transaction submission services and real-time blockchain data streams
+    - Mempool, block, and node synchronization streams, with availability varying by network
+    - Ethereum JSON-RPC for blockchain data queries and private transaction submission
+    - Free public Ethereum RPC endpoint without authentication
+
 - [**Chainbase**](https://www.chainbase.com/)
   - [Docs](https://docs.chainbase.com)
   - Features
