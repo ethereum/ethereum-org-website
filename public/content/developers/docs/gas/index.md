@@ -29,7 +29,7 @@ The word 'gwei' is a contraction of 'giga-wei', meaning 'billion wei'. One gwei 
 
 ## How are gas fees calculated? {#how-are-gas-fees-calculated}
 
-You can set the gas price (wei/gas) you are willing to pay when you submit a transaction. By offering a certain gas price (`maxFeePerGas`, `maxPriorityFeePerGas`), you are bidding for your transaction to be included in the next block. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much priority fee, you might waste some ETH. So, how can you tell how much to pay?
+You can set the gas price you are willing to pay when you submit a transaction. By offering a certain gas price (`maxFeePerGas`, `maxPriorityFeePerGas`; see below), you are bidding for your transaction to be included in the next block. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much priority fee, you might waste some ETH. So, how can you tell how much to pay?
 
 The price you pay per unit of gas is divided into two components: the `base fee` and the `priority fee` (tip).
 
