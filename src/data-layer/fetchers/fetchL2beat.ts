@@ -1,5 +1,7 @@
 import type { L2beatData } from "@/lib/types"
 
+import { LAYER2_L2BEAT_IDS } from "@/data/networks/growthepieIds"
+
 import { fetchRetry } from "./fetchRetry"
 
 export const FETCH_L2BEAT_TASK_ID = "fetch-l2beat"
@@ -34,6 +36,15 @@ export async function fetchL2beat(): Promise<L2beatData> {
 
   const data: EthbeatProject[] = await response.json()
 
+  // Fail so the last good blob survives, rather than list a network at $0
+  const missing = LAYER2_L2BEAT_IDS.filter(
+    (listed) =>
+      !data.some(({ id, layer, tvs }) => id === listed && layer && tvs)
+  )
+  if (missing.length) {
+    throw new Error(`ETHBEAT API has no data for: ${missing.join(", ")}`)
+  }
+
   const projects: L2beatData["projects"] = {}
   for (const { id, layer, stage, risks, tvs } of data) {
     // The endpoint also lists bridges and other projects, which have no layer
@@ -52,12 +63,9 @@ export async function fetchL2beat(): Promise<L2beatData> {
     }
   }
 
-  const projectsCount = Object.keys(projects).length
-  if (!projectsCount) {
-    throw new Error("ETHBEAT API returned no layer 2 projects")
-  }
-
-  console.log("Successfully fetched ETHBEAT data", { projectsCount })
+  console.log("Successfully fetched ETHBEAT data", {
+    projectsCount: Object.keys(projects).length,
+  })
 
   return { projects }
 }

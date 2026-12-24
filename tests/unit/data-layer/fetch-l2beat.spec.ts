@@ -1,9 +1,15 @@
+import { readFileSync } from "fs"
+
 import { expect, test } from "@playwright/test"
 
 import { sumL2Breakdown } from "@/lib/utils/l2beat"
 import { compileNetworks, type NetworkSources } from "@/lib/utils/networkData"
 import { networkMaturity } from "@/lib/utils/networkMaturity"
 
+import {
+  LAYER2_GROWTHEPIE_IDS,
+  LAYER2_L2BEAT_IDS,
+} from "@/data/networks/growthepieIds"
 import type { Rollup } from "@/data/networks/networks"
 import { fetchL2beat } from "@/data-layer/fetchers/fetchL2beat"
 import { fetchL2beatActivity } from "@/data-layer/fetchers/fetchL2beatActivity"
@@ -29,6 +35,8 @@ const project = (id: string, layer: string | undefined, total?: number) => ({
       : { timestamp: 1, breakdown: { total, stablecoin: total / 2 } },
 })
 
+const LISTED = LAYER2_L2BEAT_IDS.map((id) => project(id, "layer2", 10))
+
 const originalFetch = globalThis.fetch
 
 const respondWith = (body: unknown, status = 200) => {
@@ -43,28 +51,30 @@ test.afterEach(() => {
 test.describe("fetchL2beat", () => {
   test("keys layer 2 and layer 3 projects by id and drops the rest", async () => {
     respondWith([
-      project("optimism", "layer2", 100),
+      ...LISTED,
       project("degen", "layer3", 10),
       project("some-bridge", undefined, 1000),
     ])
     const { projects } = await fetchL2beat()
-    expect(Object.keys(projects)).toEqual(["optimism", "degen"])
+    expect(Object.keys(projects)).toEqual([...LAYER2_L2BEAT_IDS, "degen"])
     expect(projects.degen.type).toBe("layer3")
   })
 
   test("L2 totals leave out layer 3 projects", async () => {
     respondWith([
-      project("optimism", "layer2", 100),
-      project("base", "layer2", 50),
-      project("degen", "layer3", 10),
+      ...LISTED,
+      project("other", "layer2", 50),
+      project("degen", "layer3", 1000),
     ])
     const data = await fetchL2beat()
-    expect(sumL2Breakdown(data, "total")).toBe(150)
-    expect(sumL2Breakdown(data, "stablecoin")).toBe(75)
+    const total = LISTED.length * 10 + 50
+    expect(sumL2Breakdown(data, "total")).toBe(total)
+    expect(sumL2Breakdown(data, "stablecoin")).toBe(total / 2)
   })
 
   test("maturity uses the value secured of a Stage 2 project", async () => {
     respondWith([
+      ...LISTED,
       project("large", "layer2", 2e9),
       project("small", "layer2", 5e8),
       project("unknown", "layer2"),
@@ -75,11 +85,8 @@ test.describe("fetchL2beat", () => {
     expect(networkMaturity(projects.unknown)).toBe("maturing")
   })
 
-  test("a listed network without a value or a project still compiles", async () => {
-    respondWith([
-      project("optimism", "layer2", 100),
-      project("no-value", "layer2"),
-    ])
+  test("a network missing from the stored data still compiles", async () => {
+    respondWith(LISTED)
     const sources = {
       l2beat: await fetchL2beat(),
       growThePie: { dailyTxCosts: {}, activeAddresses: {} },
@@ -87,20 +94,36 @@ test.describe("fetchL2beat", () => {
       master: null,
       ethereumMarketcap: 0,
     } as unknown as NetworkSources
-    const rollups = ["optimism", "no-value", "delisted"].map((l2beatID) => ({
+    const rollups = ["optimism", "delisted"].map((l2beatID) => ({
       l2beatID,
       growthepieID: l2beatID,
     })) as Rollup[]
-    expect(compileNetworks(rollups, sources, []).map(({ tvl }) => tvl)).toEqual(
-      [100, 0, 0]
-    )
+    const tvls = compileNetworks(rollups, sources, []).map(({ tvl }) => tvl)
+    expect(tvls).toEqual([10, 0])
   })
 
-  test("throws on an error status or an empty list", async () => {
+  test("throws on an error status", async () => {
     respondWith({ error: "gone" }, 410)
     await expect(fetchL2beat()).rejects.toThrow("410")
-    respondWith([])
-    await expect(fetchL2beat()).rejects.toThrow("no layer 2 projects")
+  })
+
+  test("throws when a listed network is missing or has no value", async () => {
+    const rest = LISTED.filter(({ id }) => id !== "starknet")
+    respondWith(rest)
+    await expect(fetchL2beat()).rejects.toThrow("no data for: starknet")
+    respondWith([...rest, project("starknet", "layer2")])
+    await expect(fetchL2beat()).rejects.toThrow("no data for: starknet")
+  })
+
+  // Read as text: networks.ts imports logo images, which don't resolve in Node
+  test("the fetcher id lists match networks.ts", () => {
+    const source = readFileSync("src/data/networks/networks.ts", "utf-8")
+    const idsOf = (field: string) =>
+      [...source.matchAll(new RegExp(`^ {4}${field}: "([^"]+)",$`, "gm"))]
+        .map(([, id]) => id)
+        .sort()
+    expect(idsOf("l2beatID")).toEqual([...LAYER2_L2BEAT_IDS].sort())
+    expect(idsOf("growthepieID")).toEqual([...LAYER2_GROWTHEPIE_IDS].sort())
   })
 })
 
