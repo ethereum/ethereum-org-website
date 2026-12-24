@@ -29,9 +29,9 @@ The word 'gwei' is a contraction of 'giga-wei', meaning 'billion wei'. One gwei 
 
 ## How are gas fees calculated? {#how-are-gas-fees-calculated}
 
-You can set the maximum amount of gas you are willing to spend when you submit a transaction. This `gas limit` is an execution budget: it caps how much gas the transaction may consume, but it does not set the price you pay per unit of gas. Raising it is not a higher bid for inclusion.
+You can set the maximum amount of gas you are willing to spend when you submit a transaction. This [gas limit](#what-is-gas-limit) is an execution budget: it caps how much gas the transaction may consume, but it does not set the price you pay per unit of gas. Raising it is not a higher bid for inclusion.
 
-What you bid for inclusion is the price you pay per unit of gas. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
+What you bid for inclusion is the `priority fee` (tip): the amount per unit of gas you add on top of the `base fee`. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
 
 The price you pay per unit of gas is divided into two components: the `base fee` and the `priority fee` (tip).
 
@@ -89,8 +89,6 @@ The priority fee (tip) incentivizes validators to maximize the number of transac
 ### Max fee {#maxfee}
 
 To execute a transaction on the network, users can specify a maximum limit they are willing to pay for their transaction to be executed. This optional parameter is known as the `maxFeePerGas`. For a transaction to be executed, the max fee must be at least the base fee, and the tip paid is capped so that the base fee plus the tip never exceeds the max fee. The transaction sender is refunded the difference between the max fee and the sum of the base fee and tip.
-
-For a transaction that is eligible for inclusion, the priority fee actually paid per gas is capped by the max fee: `min(maxPriorityFeePerGas, maxFeePerGas - baseFeePerGas)`, as defined in [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559#specification).
 ### Block size {#block-size}
 
 
