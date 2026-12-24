@@ -116,8 +116,6 @@ const quizzes = {
       "defi-6",
       "defi-7",
       "defi-8",
-      "defi-9",
-      "defi-10",
     ],
   },
   "smart-contracts": {
