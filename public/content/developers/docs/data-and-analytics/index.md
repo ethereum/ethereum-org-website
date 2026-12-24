@@ -78,6 +78,12 @@ EVM Query Language (EQL) is an SQL-like language designed to query EVM (Ethereum
 
 To get started, follow the [HyperIndex quickstart](https://docs.envio.dev/docs/HyperIndex/quickstart) to create, deploy, and query an indexer.
 
+## GoldRush {#goldrush}
+
+[GoldRush](https://goldrush.dev/) is blockchain data infrastructure that serves structured onchain data for Ethereum and over 100 chains through one API. Developers can read token and NFT balances, full transaction history with decoded event logs, historical portfolio value and token prices over REST, without running nodes or building indexers. An MCP server exposes the same data to AI agents.
+
+To get started, visit the [documentation](https://goldrush.dev/docs/overview/) or read the [Ethereum chain page](https://goldrush.dev/docs/chains/ethereum/).
+
 ## Further Reading {#further-reading}
 
 - [Exploring Crypto Data I: Data Flow Architectures](https://web.archive.org/web/20250125012042/https://research.2077.xyz/exploring-crypto-data-1-data-flow-architectures)
