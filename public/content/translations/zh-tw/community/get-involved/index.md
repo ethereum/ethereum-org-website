@@ -27,7 +27,7 @@ lang: zh-tw
 - 撰寫或審查以太坊改進提案 (EIP)
   - 撰寫 EIP
     1. 在 [Ethereum Magicians](https://ethereum-magicians.org) 上提交你的想法
-    2. 閱讀 [EIP-1](https://eips.ethereum.org/EIPS/eip-1) - **是的，那是_整份_文件。**
+    2. 閱讀 [EIP-1](https://eips.ethereum.org/EIPS/eip-1) - **是的，那是<em>整份</em>文件。**
     3. 遵循 EIP-1 中的指示。在撰寫草稿時參考它。
   - 了解如何成為 [EIP 編輯者](https://eips.ethereum.org/EIPS/eip-5069)
     - 你現在就可以對 EIP 進行同儕審查！查看[帶有 `e-review` 標籤的開放 PR](https://github.com/ethereum/EIPs/pulls?q=is%3Apr+is%3Aopen+label%3Ae-review)。在 `discussion-to` 連結上提供技術回饋。
@@ -108,7 +108,6 @@ lang: zh-tw
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless 職缺看板](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

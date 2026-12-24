@@ -108,7 +108,6 @@ ETH를 스테이킹하면 보상을 받는 동시에 이더리움 네트워크�
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless 채용 게시판](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

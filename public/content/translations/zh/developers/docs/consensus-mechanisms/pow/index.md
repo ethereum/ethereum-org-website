@@ -4,7 +4,7 @@ description: "解释工作量证明共识协议及其在以太坊中的作用。
 lang: zh
 ---
 
-[以太坊](/)网络最初使用包含**[工作量证明 (PoW)](/developers/docs/consensus-mechanisms/pow)**的共识机制。这使得以太坊网络的节点能够对记录在以太坊区块链上的所有信息的状态达成共识，并防止了某些类型的经济攻击。然而，以太坊在 2022 年关闭了工作量证明，并开始使用[权益证明](/developers/docs/consensus-mechanisms/pos)。
+[以太坊](/)网络最初使用包含<strong>[工作量证明 (PoW)](/developers/docs/consensus-mechanisms/pow)</strong>的共识机制。这使得以太坊网络的节点能够对记录在以太坊区块链上的所有信息的状态达成共识，并防止了某些类型的经济攻击。然而，以太坊在 2022 年关闭了工作量证明，并开始使用[权益证明](/developers/docs/consensus-mechanisms/pos)。
 
 <Alert variant="update">
 <AlertEmoji text=":wave:"/>

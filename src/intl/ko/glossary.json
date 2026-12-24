@@ -316,7 +316,7 @@
   "receipt-term": "영수증",
   "receipt-definition": "특정 <a href=\"/glossary/#transaction\">트랜잭션</a>의 결과를 나타내기 위해 이더리움 클라이언트가 반환하는 데이터로, 트랜잭션의 <a href=\"/glossary/#hash\">해시</a>, <a href=\"/glossary/#block\">블록</a> 번호, 사용된 <a href=\"/glossary/#gas\">가스</a> 양, 그리고 <a href=\"/glossary/#smart-contract\">스마트 컨트랙트</a> 배포의 경우 컨트랙트의 <a href=\"/glossary/#address\">주소</a>를 포함합니다.",
   "recovery-phrase-term": "시드 구문/복구 구문",
-  "recovery-phrase-definition": "디지털 지갑을 생성할 때 제공되는 단어 목록입니다. 접근 권한을 잃었을 때 지갑을 복구할 수 있도록 도와주는 비밀번호 역할을 하여 디지털 자산이나 토큰을 잃지 않게 해줍니다.",
+  "recovery-phrase-definition": "지갑의 계정에 대한 접근 권한을 복구할 수 있는 단어 목록입니다. 이 구문을 아는 사람은 누구나 사용할 수 있으므로 비공개로 보관하세요. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">복구 구문을 보호하는 방법 알아보기</a>.",
   "re-entrancy-attack-term": "재진입 공격",
   "re-entrancy-attack-definition": "공격자 컨트랙트가 피해자 컨트랙트 함수를 호출하여 실행 중에 피해자가 공격자 컨트랙트를 재귀적으로 다시 호출하게 만드는 공격입니다. 이로 인해 잔고를 업데이트하거나 인출 금액을 계산하는 피해자 컨트랙트의 일부를 건너뛰어 자금을 탈취하는 등의 결과가 발생할 수 있습니다. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">재진입에 대해 더 알아보기</a>.",
   "reward-term": "보상",

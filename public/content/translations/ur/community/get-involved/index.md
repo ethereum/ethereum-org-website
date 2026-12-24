@@ -108,7 +108,6 @@ lang: ur
 - [کرپٹو جابز کی فہرست](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless جابز بورڈ](https://www.bankless.com/jobs)
 - [Web3 کی نوکریاں](https://web3.career)
-- [<span dir="ltr">Web3 Army</span>](https://web3army.xyz/)
 - [کرپٹو ویلی کی نوکریاں](https://cryptovalley.jobs/)
 - [ایتھیریم کی نوکریاں](https://startup.jobs/ethereum-jobs)
 

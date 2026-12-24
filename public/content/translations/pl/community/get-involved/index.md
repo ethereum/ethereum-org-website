@@ -108,7 +108,6 @@ Ekosystem Ethereum ma misję finansowania dóbr publicznych i wpływowych projek
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Tablica ogłoszeń o pracę Bankless](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

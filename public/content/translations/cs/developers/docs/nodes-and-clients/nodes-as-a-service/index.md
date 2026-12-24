@@ -290,25 +290,15 @@ Zde je seznam některých z nejoblíbenějších poskytovatelů uzlů Etherea, n
     - Osobní správce účtu
     - Sdílené, archivní, záložní a vyhrazené uzly
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Dokumentace](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Dokumentace](https://docs.pocket.network/)
   - Funkce
-    - Decentralizovaný protokol RPC a tržiště
-    - Bezplatná úroveň 1 milion požadavků denně (na koncový bod, max. 2)
-    - Program Pre-Stake+ (pokud potřebujete více než 1 milion požadavků denně)
-    - Podpora více než 15 blockchainů
-    - Více než 6400 uzlů vydělávajících POKT za obsluhu aplikací
-    - Podpora archivního uzlu, archivního uzlu s trasováním a testnetového uzlu
-    - Klientská diverzita uzlů na Ethereum Mainnet
-    - Žádný jediný bod selhání
-    - Nulové prostoje
-    - Nákladově efektivní tokenomika blížící se nule (jednorázový stake POKT pro šířku pásma sítě)
-    - Žádné měsíční utopené náklady, proměňte svou infrastrukturu v aktivum
-    - Vyrovnávání zátěže zabudované do protokolu
-    - Nekonečné škálování počtu požadavků za den a uzlů za hodinu podle potřeby
-    - Nejsoukromější možnost odolná vůči cenzuře
-    - Praktická podpora pro vývojáře
-    - Ovládací panel a analytika [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Decentralizovaná síť RPC obsluhovaná nezávislými poskytovateli
+    - Bezplatné veřejné koncové body bez nutnosti klíče se zveřejněnými limity počtu požadavků
+    - Ethereum Mainnet, Sepolia a vrstvy 2 včetně Arbitrum, Base, Optimism, Linea, Scroll a zkSync Era
+    - Podpora archivních dat
+    - Požadavky automaticky obcházejí problémy
+    - [Veřejný portál API](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Dokumentace](https://www.quicknode.com/docs/)

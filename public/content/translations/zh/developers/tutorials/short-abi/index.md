@@ -227,7 +227,7 @@ contract CalldataInterpreter {
 ```
 
 当对 Solidity 合约的调用与任何函数签名都不匹配时，它会调用 [`fallback()` 函数](https://docs.soliditylang.org/en/v0.8.12/contracts.html#fallback-function)（假设存在该函数）。
-在 `CalldataInterpreter` 的情况下，_任何_调用都会到达这里，因为没有其他 `external` 或 `public` 函数。
+在 `CalldataInterpreter` 的情况下，<em>任何</em>调用都会到达这里，因为没有其他 `external` 或 `public` 函数。
 
 ```solidity
         uint _func;

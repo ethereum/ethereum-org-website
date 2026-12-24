@@ -191,7 +191,7 @@ if (recoveredAddress.toLowerCase() === claimedAddress.toLowerCase()) {
 
 ## 탈중앙화 신원증명 (DID) {#decentralized-identity}
 
-이더리움 인증은 **자기 주권 신원(self-sovereign identity)**을 향한 더 광범위한 움직임의 일부입니다. 이 분야의 표준 및 프로젝트는 다음과 같습니다.
+이더리움 인증은 <strong>자기 주권 신원(self-sovereign identity)</strong>을 향한 더 광범위한 움직임의 일부입니다. 이 분야의 표준 및 프로젝트는 다음과 같습니다.
 
 - **[이더리움 네임 서비스 (ENS)](https://ens.domains/)** - 주소로 확인되는 사람이 읽을 수 있는 이름 (예: `vitalik.eth`)
 - **[이더리움 증명 서비스 (EAS)](https://attest.org/)** - 신원 및 자격 증명에 대한 온체인 증명

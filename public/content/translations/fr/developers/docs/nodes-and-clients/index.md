@@ -269,7 +269,7 @@ Les synchronisations snap vérifient également la chaîne bloc par bloc. Cepend
 - Stratégie de synchronisation la plus rapide, actuellement par défaut sur le réseau principal Ethereum.
 - Économise beaucoup d'utilisation du disque et de bande passante réseau sans sacrifier la sécurité.
 
-[En savoir plus sur la synchronisation snap](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[En savoir plus sur la synchronisation snap](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Synchronisation légère {#light-sync}
 

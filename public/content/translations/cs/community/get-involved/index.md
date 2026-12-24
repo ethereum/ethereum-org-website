@@ -108,7 +108,6 @@ Ekosystém Etherea má za cíl financovat veřejné statky a projekty s velkým 
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Pracovní nabídky Bankless](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

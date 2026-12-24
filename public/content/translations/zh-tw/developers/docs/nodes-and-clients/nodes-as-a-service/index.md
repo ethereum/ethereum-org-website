@@ -290,25 +290,15 @@ sidebarDepth: 2
     - 個人客戶經理
     - 共享、歸檔、備份和專屬節點
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [文件](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [文件](https://docs.pocket.network/)
   - 功能
-    - 去中心化 RPC 協定和市場
-    - 每天 100 萬次請求的免費方案（每個端點，最多 2 個）
-    - Pre-Stake+ 計畫（如果你每天需要超過 100 萬次請求）
-    - 支援超過 15 條區塊鏈
-    - 超過 6400 個節點透過為應用程式提供服務來賺取 POKT
-    - 支援歸檔節點、具備追蹤功能的歸檔節點和測試網節點
-    - 以太坊主網節點客戶端多樣性
-    - 無單點故障
-    - 零停機時間
-    - 具成本效益的近乎零代幣經濟學（質押一次 POKT 即可獲得網路頻寬）
-    - 無每月沉沒成本，將你的基礎設施轉化為資產
-    - 協定內建負載平衡
-    - 隨需無限擴展每天的請求數量和每小時的節點數量
-    - 最具隱私、抗審查的選項
-    - 實務開發者支援
-    - [Pocket Portal](https://bit.ly/ETHorg_POKTportal) 儀表板和分析
+    - 由獨立供應商提供服務的去中心化 RPC 網路
+    - 免費、無金鑰的公共端點，並具有公開的速率限制
+    - 以太坊主網、Sepolia 以及包含 Arbitrum、Base、Optimism、Linea、Scroll 和 zkSync Era 的 layer 2
+    - 支援歸檔資料
+    - 請求會自動繞過問題進行路由
+    - [公共 API 入口網站](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [文件](https://www.quicknode.com/docs/)

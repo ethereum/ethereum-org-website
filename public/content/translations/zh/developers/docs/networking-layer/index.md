@@ -29,7 +29,7 @@ sidebarDepth: 2
 
 发现是在网络中寻找其他节点的过程。这是使用一小部分引导节点（其地址被[硬编码](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go)到客户端中的节点，因此可以立即找到它们并将客户端连接到对等节点）来引导的。这些引导节点的存在仅仅是为了将新节点介绍给一组对等节点——这是它们的唯一目的，它们不参与同步链等正常的客户端任务，并且仅在客户端首次启动时使用。
 
-用于节点与引导节点交互的协议是 [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f) 的修改形式，它使用[分布式哈希表](https://en.wikipedia.org/wiki/Distributed_hash_table)来共享节点列表。每个节点都有该表的一个版本，其中包含连接到其最近对等节点所需的信息。这种“接近度”不是地理上的——距离是由节点 ID 的相似性定义的。作为一项安全功能，每个节点的表都会定期刷新。例如，在 [discv5](https://github.com/ethereum/devp2p/tree/master/discv5) 中，发现协议节点还能够发送显示客户端支持的子协议的“广告”，允许对等节点协商它们都可以用来通信的协议。
+用于节点与引导节点交互的协议是 [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f) 的修改形式，它使用[分布式哈希表](https://en.wikipedia.org/wiki/Distributed_hash_table)来共享节点列表。每个节点都有该表的一个版本，其中包含连接到其最近对等节点所需的信息。这种“接近度”不是地理上的——距离是由节点 ID 的相似性定义的。作为一项安全功能，每个节点的表都会定期刷新。例如，在 [discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) 中，发现协议节点还能够发送显示客户端支持的子协议的“广告”，允许对等节点协商它们都可以用来通信的协议。
 
 发现过程从 PING-PONG 游戏开始。一次成功的 PING-PONG 会将新节点与引导节点“绑定”。提醒引导节点有新节点进入网络的初始消息是 `PING`。此 `PING` 包含有关新节点、引导节点和过期时间戳的哈希信息。引导节点接收 `PING` 并返回包含 `PING` 哈希的 `PONG`。如果 `PING` 和 `PONG` 哈希匹配，则新节点和引导节点之间的连接得到验证，它们被称为已“绑定”。
 
@@ -41,7 +41,7 @@ sidebarDepth: 2
 start client --> connect to bootnode --> bond to bootnode --> find neighbours --> bond to neighbours
 ```
 
-执行客户端目前使用的是 [Discv4](https://github.com/ethereum/devp2p/blob/master/discv4.md) 发现协议，并且正在积极努力迁移到 [discv5](https://github.com/ethereum/devp2p/tree/master/discv5) 协议。
+执行客户端目前使用的是 [Discv4](https://github.com/ethereum/network-specs/blob/master/discovery/discv4/discv4.md) 发现协议，并且正在积极努力迁移到 [discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) 协议。
 
 #### ENR：以太坊节点记录 {#enr}
 
@@ -53,7 +53,7 @@ UDP 不支持任何错误检查、重发失败的数据包或动态打开和关�
 
 ### devp2p {#devp2p}
 
-devp2p 本身是以太坊为建立和维护点对点网络而实现的一整套协议栈。新节点进入网络后，它们的交互由 [devp2p](https://github.com/ethereum/devp2p) 栈中的协议控制。这些协议都位于 TCP 之上，包括 RLPx 传输协议、有线协议和几个子协议。[RLPx](https://github.com/ethereum/devp2p/blob/master/rlpx.md) 是控制节点之间发起、验证和维护会话的协议。RLPx 使用递归长度前缀 (RLP) 对消息进行编码，这是一种非常节省空间的方法，可将数据编码为最小结构以便在节点之间发送。
+devp2p 本身是以太坊为建立和维护点对点网络而实现的一整套协议栈。新节点进入网络后，它们的交互由 [devp2p](https://github.com/ethereum/devp2p) 栈中的协议控制。这些协议都位于 TCP 之上，包括 RLPx 传输协议、有线协议和几个子协议。[RLPx](https://github.com/ethereum/network-specs/blob/master/transport/rlpx.md) 是控制节点之间发起、验证和维护会话的协议。RLPx 使用递归长度前缀 (RLP) 对消息进行编码，这是一种非常节省空间的方法，可将数据编码为最小结构以便在节点之间发送。
 
 两个节点之间的 RLPx 会话从初始的加密握手开始。这涉及节点发送身份验证消息，然后由对等节点进行验证。验证成功后，对等节点生成身份验证确认消息以返回给发起节点。这是一个密钥交换过程，使节点能够私密且安全地进行通信。成功的加密握手随后会触发两个节点“在有线上”向彼此发送“hello”消息。有线协议由成功交换 hello 消息而启动。
 
@@ -73,19 +73,19 @@ hello 消息包含：
 
 #### 有线协议 {#wire-protocol}
 
-一旦对等节点连接并且 RLPx 会话已经开始，有线协议就定义了对等节点如何通信。最初，有线协议定义了三个主要任务：链同步、区块传播和交易交换。然而，一旦以太坊切换到权益证明 (PoS)，区块传播和链同步就成为共识层的一部分。交易交换仍然属于执行客户端的职权范围。交易交换是指在节点之间交换待处理交易，以便区块构建者可以选择其中一些包含在下一个区块中。有关这些任务的详细信息，请参见[此处](https://github.com/ethereum/devp2p/blob/master/caps/eth.md)。支持这些子协议的客户端通过 [JSON-RPC](/developers/docs/apis/json-rpc/) 暴露它们。
+一旦对等节点连接并且 RLPx 会话已经开始，有线协议就定义了对等节点如何通信。最初，有线协议定义了三个主要任务：链同步、区块传播和交易交换。然而，一旦以太坊切换到权益证明 (PoS)，区块传播和链同步就成为共识层的一部分。交易交换仍然属于执行客户端的职权范围。交易交换是指在节点之间交换待处理交易，以便区块构建者可以选择其中一些包含在下一个区块中。有关这些任务的详细信息，请参见[此处](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)。支持这些子协议的客户端通过 [JSON-RPC](/developers/docs/apis/json-rpc/) 暴露它们。
 
 #### les（轻以太坊子协议） {#les}
 
-这是用于同步轻客户端的最小协议。传统上，该协议很少被使用，因为全节点需要在没有激励的情况下向轻客户端提供数据。执行客户端的默认行为是不通过 les 提供轻客户端数据。更多信息请参见 les [规范](https://github.com/ethereum/devp2p/blob/master/caps/les.md)。
+这是用于同步轻客户端的最小协议。传统上，该协议很少被使用，因为全节点需要在没有激励的情况下向轻客户端提供数据。执行客户端的默认行为是不通过 les 提供轻客户端数据。更多信息请参见 les [规范](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/les.md)。
 
 #### Snap {#snap}
 
-[snap 协议](https://github.com/ethereum/devp2p/blob/master/caps/snap.md#ethereum-snapshot-protocol-snap)是一个可选扩展，允许对等节点交换近期状态的快照，使对等节点能够验证账户和存储数据，而无需下载中间的默克尔前缀树节点。
+[snap 协议](https://github.com/ethereum/network-specs/blob/master/execution/snap.md#ethereum-snapshot-protocol-snap)是一个可选扩展，允许对等节点交换近期状态的快照，使对等节点能够验证账户和存储数据，而无需下载中间的默克尔前缀树节点。
 
 #### Wit（见证数据协议） {#wit}
 
-[见证数据协议](https://github.com/ethereum/devp2p/blob/master/caps/wit.md#ethereum-witness-protocol-wit)是一个可选扩展，支持在对等节点之间交换状态见证数据，帮助将客户端同步到链的顶端。
+[见证数据协议](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/wit.md#ethereum-witness-protocol-wit)是一个可选扩展，支持在对等节点之间交换状态见证数据，帮助将客户端同步到链的顶端。
 
 #### Whisper {#whisper}
 

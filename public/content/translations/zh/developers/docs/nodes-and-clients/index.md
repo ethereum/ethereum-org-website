@@ -269,7 +269,7 @@ Grandine 是一个共识客户端实现，用 Rust 编写，采用 GPL-3.0 许�
 - 最快的同步策略，目前是以太坊主网的默认策略。
 - 在不牺牲安全性的情况下节省大量磁盘使用量和网络带宽。
 
-[有关快照同步的更多信息](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)。
+[有关快照同步的更多信息](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)。
 
 #### 轻同步 {#light-sync}
 
@@ -286,7 +286,7 @@ Grandine 是一个共识客户端实现，用 Rust 编写，采用 GPL-3.0 许�
 
 #### 乐观同步 {#optimistic-sync}
 
-乐观同步是一种合并后的同步策略，旨在成为可选且向后兼容的，允许执行节点通过既定方法进行同步。执行引擎可以_乐观地_导入信标区块而无需完全验证它们，找到最新的头部，然后开始使用上述方法同步链。然后，在执行客户端赶上之后，它将通知共识客户端信标链中交易的有效性。
+乐观同步是一种合并后的同步策略，旨在成为可选且向后兼容的，允许执行节点通过既定方法进行同步。执行引擎可以<em>乐观地</em>导入信标区块而无需完全验证它们，找到最新的头部，然后开始使用上述方法同步链。然后，在执行客户端赶上之后，它将通知共识客户端信标链中交易的有效性。
 
 [有关乐观同步的更多信息](https://github.com/ethereum/consensus-specs/blob/master/specs/bellatrix/optimistic-sync.md)
 

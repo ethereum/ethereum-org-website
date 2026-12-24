@@ -29,7 +29,7 @@ sidebarDepth: 2
 
 節點發現是在網路中尋找其他節點的過程。這是使用一小組引導節點（其地址被[硬編碼](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go)到客戶端中的節點，因此可以立即找到它們並將客戶端連接到對等節點）來引導的。這些引導節點的存在只是為了將新節點介紹給一組對等節點——這是它們的唯一目的，它們不參與同步鏈等正常的客戶端任務，並且僅在客戶端首次啟動時使用。
 
-用於節點與引導節點互動的協定是 [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f) 的修改形式，它使用[分散式雜湊表](https://en.wikipedia.org/wiki/Distributed_hash_table)來分享節點列表。每個節點都有一個此表的版本，其中包含連接到其最近對等節點所需的資訊。這種「接近度」不是地理上的——距離是由節點 ID 的相似性定義的。作為一項安全功能，每個節點的表都會定期重新整理。例如，在 [Discv5](https://github.com/ethereum/devp2p/tree/master/discv5) 中，節點發現協定節點還能夠發送顯示客戶端支援的子協定的「廣告」，允許對等節點協商它們都可以用來通訊的協定。
+用於節點與引導節點互動的協定是 [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f) 的修改形式，它使用[分散式雜湊表](https://en.wikipedia.org/wiki/Distributed_hash_table)來分享節點列表。每個節點都有一個此表的版本，其中包含連接到其最近對等節點所需的資訊。這種「接近度」不是地理上的——距離是由節點 ID 的相似性定義的。作為一項安全功能，每個節點的表都會定期重新整理。例如，在 [Discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) 中，節點發現協定節點還能夠發送顯示客戶端支援的子協定的「廣告」，允許對等節點協商它們都可以用來通訊的協定。
 
 節點發現從 PING-PONG 遊戲開始。成功的 PING-PONG 會將新節點與引導節點「綁定」。提醒引導節點有新節點進入網路的初始訊息是 `PING`。此 `PING` 包含有關新節點、引導節點的雜湊資訊以及過期時間戳記。引導節點接收 `PING` 並返回包含 `PING` 雜湊的 `PONG`。如果 `PING` 和 `PONG` 雜湊相符，則新節點和引導節點之間的連線即被驗證，它們被稱為已「綁定」。
 
@@ -41,7 +41,7 @@ sidebarDepth: 2
 start client --> connect to bootnode --> bond to bootnode --> find neighbours --> bond to neighbours
 ```
 
-執行客戶端目前使用 [Discv4](https://github.com/ethereum/devp2p/blob/master/discv4.md) 節點發現協定，並且正在積極努力遷移到 [Discv5](https://github.com/ethereum/devp2p/tree/master/discv5) 協定。
+執行客戶端目前使用 [Discv4](https://github.com/ethereum/network-specs/blob/master/discovery/discv4/discv4.md) 節點發現協定，並且正在積極努力遷移到 [Discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) 協定。
 
 #### ENR：以太坊節點記錄 {#enr}
 
@@ -53,7 +53,7 @@ UDP 不支援任何錯誤檢查、重新發送失敗的封包，或動態開啟�
 
 ### DevP2P {#devp2p}
 
-DevP2P 本身就是以太坊為建立和維護點對點網路而實作的完整協定堆疊。新節點進入網路後，它們的互動由 [DevP2P](https://github.com/ethereum/devp2p) 堆疊中的協定管理。這些協定都位於 TCP 之上，包括 RLPx 傳輸協定、線路協定 (wire protocol) 和幾個子協定。[RLPx](https://github.com/ethereum/devp2p/blob/master/rlpx.md) 是管理節點之間啟動、驗證和維護工作階段的協定。RLPx 使用遞迴長度前綴 (RLP) 對訊息進行編碼，這是一種非常節省空間的方法，可將資料編碼為最小結構以便在節點之間發送。
+DevP2P 本身就是以太坊為建立和維護點對點網路而實作的完整協定堆疊。新節點進入網路後，它們的互動由 [DevP2P](https://github.com/ethereum/devp2p) 堆疊中的協定管理。這些協定都位於 TCP 之上，包括 RLPx 傳輸協定、線路協定 (wire protocol) 和幾個子協定。[RLPx](https://github.com/ethereum/network-specs/blob/master/transport/rlpx.md) 是管理節點之間啟動、驗證和維護工作階段的協定。RLPx 使用遞迴長度前綴 (RLP) 對訊息進行編碼，這是一種非常節省空間的方法，可將資料編碼為最小結構以便在節點之間發送。
 
 兩個節點之間的 RLPx 工作階段從初始的密碼學握手開始。這涉及節點發送驗證訊息，然後由對等節點進行驗證。驗證成功後，對等節點會產生一個驗證確認訊息返回給發起節點。這是一個金鑰交換過程，使節點能夠私密且安全地通訊。成功的密碼學握手隨後會觸發兩個節點在「線路」上互相發送「hello」訊息。線路協定由成功交換 hello 訊息啟動。
 
@@ -73,19 +73,19 @@ hello 訊息包含：
 
 #### 線路協定 {#wire-protocol}
 
-一旦對等節點連接並啟動了 RLPx 工作階段，線路協定就會定義對等節點如何通訊。最初，線路協定定義了三個主要任務：鏈同步、區塊傳播和交易交換。然而，一旦以太坊切換到權益證明 (PoS)，區塊傳播和鏈同步就成為共識層的一部分。交易交換仍然屬於執行客戶端的職責範圍。交易交換是指在節點之間交換待處理交易，以便區塊建構者可以選擇其中一些包含在下一個區塊中。有關這些任務的詳細資訊可參閱[此處](https://github.com/ethereum/devp2p/blob/master/caps/eth.md)。支援這些子協定的客戶端透過 [JSON-RPC](/developers/docs/apis/json-rpc/) 公開它們。
+一旦對等節點連接並啟動了 RLPx 工作階段，線路協定就會定義對等節點如何通訊。最初，線路協定定義了三個主要任務：鏈同步、區塊傳播和交易交換。然而，一旦以太坊切換到權益證明 (PoS)，區塊傳播和鏈同步就成為共識層的一部分。交易交換仍然屬於執行客戶端的職責範圍。交易交換是指在節點之間交換待處理交易，以便區塊建構者可以選擇其中一些包含在下一個區塊中。有關這些任務的詳細資訊可參閱[此處](https://github.com/ethereum/network-specs/blob/master/execution/eth.md)。支援這些子協定的客戶端透過 [JSON-RPC](/developers/docs/apis/json-rpc/) 公開它們。
 
 #### les（輕以太坊子協定） {#les}
 
-這是一個用於同步輕客戶端的最小協定。傳統上，這個協定很少被使用，因為全節點需要在沒有激勵的情況下向輕客戶端提供資料。執行客戶端的預設行為是不透過 les 提供輕客戶端資料。更多資訊可在 les [規範](https://github.com/ethereum/devp2p/blob/master/caps/les.md)中找到。
+這是一個用於同步輕客戶端的最小協定。傳統上，這個協定很少被使用，因為全節點需要在沒有激勵的情況下向輕客戶端提供資料。執行客戶端的預設行為是不透過 les 提供輕客戶端資料。更多資訊可在 les [規範](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/les.md)中找到。
 
 #### Snap {#snap}
 
-[snap 協定](https://github.com/ethereum/devp2p/blob/master/caps/snap.md#ethereum-snapshot-protocol-snap)是一個可選的擴充功能，允許對等節點交換近期狀態的快照，使對等節點能夠驗證帳戶和儲存資料，而無需下載中間的默克爾樹 (Merkle trie) 節點。
+[snap 協定](https://github.com/ethereum/network-specs/blob/master/execution/snap.md#ethereum-snapshot-protocol-snap)是一個可選的擴充功能，允許對等節點交換近期狀態的快照，使對等節點能夠驗證帳戶和儲存資料，而無需下載中間的默克爾樹 (Merkle trie) 節點。
 
 #### Wit（見證協定） {#wit}
 
-[見證協定](https://github.com/ethereum/devp2p/blob/master/caps/wit.md#ethereum-witness-protocol-wit)是一個可選的擴充功能，可在對等節點之間交換狀態見證，幫助將客戶端同步到鏈的頂端。
+[見證協定](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/wit.md#ethereum-witness-protocol-wit)是一個可選的擴充功能，可在對等節點之間交換狀態見證，幫助將客戶端同步到鏈的頂端。
 
 #### Whisper {#whisper}
 

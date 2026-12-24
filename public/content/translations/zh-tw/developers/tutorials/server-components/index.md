@@ -146,7 +146,7 @@ const greeterABI = [
 
 要使用合約，我們需要它的地址和它的 [ABI](/glossary/#abi)。我們在這裡提供了這兩者。
 
-在 JavaScript（以及 TypeScript）中，你不能將新值指派給常數，但你_可以_修改儲存在其中的物件。透過使用後綴 `as const`，我們告訴 TypeScript 這個列表本身是常數，且不能被更改。
+在 JavaScript（以及 TypeScript）中，你不能將新值指派給常數，但你<em>可以</em>修改儲存在其中的物件。透過使用後綴 `as const`，我們告訴 TypeScript 這個列表本身是常數，且不能被更改。
 
 ```typescript
 const publicClient = createPublicClient({
@@ -249,7 +249,7 @@ console.log(
 })
 ```
 
-如果發送者_不是_這個伺服器，請使用 `setGreeting` 來更改問候語。
+如果發送者<em>不是</em>這個伺服器，請使用 `setGreeting` 來更改問候語。
 
 #### `package.json` {#package-json}
 

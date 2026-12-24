@@ -21,12 +21,12 @@ Deine Adresse ist wie deine Wohnadresse: Du musst den Leuten mitteilen, wie sie 
 
 Du musst jedem, der dir Geld senden möchte, deine öffentliche Adresse mitteilen. Viele Wallet-Apps ermöglichen es dir, deine Adresse zu kopieren oder einen QR-Code zum Scannen anzuzeigen, um die Nutzung zu erleichtern. Vermeide es, eine Ethereum-Adresse manuell einzutippen. Dies kann leicht zu Tippfehlern und verlorenen Geldern führen.
 
-Verschiedene Apps können variieren oder eine andere Sprache verwenden, aber sie sollten dich durch einen ähnlichen Prozess führen, wenn du versuchst, Gelder zu transferieren.
+Verschiedene Apps können variieren oder eine andere Sprache verwenden, aber sie sollten dich durch einen ähnlichen Prozess führen, wenn du versuchst, Krypto zu empfangen.
 
 1. Öffne deine Wallet-App.
 2. Klicke auf "Empfangen" (oder eine ähnlich formulierte Option).
 3. Kopiere deine Ethereum-Adresse in die Zwischenablage.
-4. Teile dem Absender deine Ethereum-Empfangsadresse mit.
+4. Teile dem Absender deine Empfangsadresse und den Netzwerknamen mit.
 
 ## Kryptowährung senden {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Deine Adresse ist in allen Ethereum-Projekten dieselbe. Du musst dich bei keinem
 </Alert>
 
 ## Häufig gestellte Fragen {#frequently-asked-questions}
+
+### Was ist eine Seed-Phrase? {#what-is-a-seed-phrase}
+
+Eine Seed-Phrase, auch Wiederherstellungsphrase genannt, ist eine Liste von Wörtern, die den Zugriff auf deine Konten wiederherstellen kann. Du musst sie niemals weitergeben, um ETH zu empfangen oder dich mit einer App zu verbinden. [Erfahre, wie du deine Wiederherstellungsphrase schützt](/security/ethereum/#protect-your-recovery-phrase).
+
+### Was passiert, wenn ich meine Wiederherstellungsphrase verliere? {#lost-recovery-phrase}
+
+Wenn du noch Zugriff auf deine Wallet hast, überprüfe deren Backup-Optionen, bevor du dich abmeldest oder die App entfernst. Wenn die Phrase deine einzige Wiederherstellungsmethode war und du keinen Zugriff mehr hast, kann der Support sie nicht für dich zurücksetzen. Um dich nicht auf eine einzige Phrase verlassen zu müssen, [sieh dir Wallets mit anderen Wiederherstellungsoptionen an](/security/ethereum/#go-beyond-a-single-key).
 
 ### Wenn ich eine ETH-Adresse besitze, besitze ich dann dieselbe Adresse auf anderen Blockchains? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 
