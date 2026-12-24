@@ -29,7 +29,7 @@ const tagVariants = cva(
         "tag-green":
           "bg-success/10 dark:bg-success-light/10 !text-success hover:shadow-success",
         "tag-yellow":
-          "bg-warning/25 dark:bg-warning-light/20 !text-warning-dark dark:!text-yellow-500 hover:shadow-warning",
+          "bg-warning/25 dark:bg-warning-light/20 !text-warning-dark dark:!text-warning hover:shadow-warning",
         "tag-red":
           "bg-error/10 dark:bg-error-dark/20 !text-error hover:shadow-error",
       },
