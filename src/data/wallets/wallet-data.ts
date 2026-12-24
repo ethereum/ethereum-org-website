@@ -3,6 +3,7 @@ import { WalletData } from "@/lib/types"
 import { getWalletDevices } from "@/data/wallets/devices"
 import { getLicenseGrade } from "@/data/wallets/licenses"
 import { newToCrypto } from "@/data/wallets/new-to-crypto"
+import walletbeat from "@/data/wallets/walletbeat.json"
 
 import OneInchWalletImage from "@/public/images/wallets/1inch.png"
 import AlphaWalletImage from "@/public/images/wallets/alpha.png"
@@ -61,6 +62,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Keystone",
+    walletbeat_slug: "keystone",
     fees: [{ type: "device", usd: 149 }],
     image: KeystoneImage,
     twBackgroundColor: "bg-[#FFFFFF]",
@@ -210,6 +212,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Coinbase Wallet",
+    walletbeat_slug: "coinbaseWallet",
     fees: [{ type: "swap", percent: 1 }],
     image: CoinbaseImage,
     twBackgroundColor: "bg-[#0052FF]",
@@ -273,6 +276,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "MetaMask",
+    walletbeat_slug: "metamask",
     fees: [
       { type: "swap-bridge", percent: 0.875 },
       { type: "buy-sell", percent: 1 },
@@ -379,6 +383,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Safe",
+    walletbeat_slug: "safe",
     fees: [
       { type: "swap", percent: [0.05, 0.7] },
       { type: "staking", percent: 20, qualifier: "of-rewards" },
@@ -521,6 +526,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Ambire",
+    walletbeat_slug: "ambire",
     fees: [{ type: "swap-bridge", percent: 0.5 }],
     image: AmbireImage,
     twBackgroundColor: "bg-[#aa6aff]",
@@ -578,6 +584,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "imToken",
+    walletbeat_slug: "imtoken",
     fees: [
       {
         type: "swap",
@@ -836,6 +843,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "PillarX",
+    walletbeat_slug: "pillarx",
     fees: [{ type: "swap", percent: 1 }],
     image: PillarXImage,
     twBackgroundColor: "bg-[#000000]",
@@ -1172,6 +1180,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Rainbow",
+    walletbeat_slug: "rainbow",
     fees: [{ type: "swap", percent: 0.85 }],
     image: RainbowImage,
     twBackgroundColor: "bg-[#001A4D]",
@@ -1240,6 +1249,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Trezor",
+    walletbeat_slug: "trezor",
     fees: [
       { type: "device", usd: [59, 129] },
       { type: "swap", text: "variable" },
@@ -1317,6 +1327,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Ledger",
+    walletbeat_slug: "ledger",
     fees: [
       { type: "device", usd: [79, 399] },
       { type: "swap", text: "variable" },
@@ -1443,6 +1454,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Rabby Wallet",
+    walletbeat_slug: "rabby",
     fees: [{ type: "swap", percent: 0.25 }],
     image: RabbyWalletImage,
     twBackgroundColor: "bg-[#FFFFFF]",
@@ -1507,6 +1519,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Zerion Wallet",
+    walletbeat_slug: "zerion",
     fees: [
       { type: "swap-bridge", percent: 0.67, qualifier: "lower-with-premium" },
       { type: "buy", text: "set-by-provider" },
@@ -1639,6 +1652,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "GridPlus Lattice1",
+    walletbeat_slug: "gridplus",
     fees: [{ type: "device", usd: 397 }],
     image: GridPlusImage,
     twBackgroundColor: "bg-[#ffffff]",
@@ -1685,6 +1699,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Bitget Wallet",
+    walletbeat_slug: "bitget",
     fees: [{ type: "swap", text: "variable" }],
     image: BitgetImage,
     twBackgroundColor: "bg-[#00F0FF]",
@@ -1762,6 +1777,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "OneKey",
+    walletbeat_slug: "onekey",
     fees: [{ type: "swap-bridge", percent: 0.85 }],
     image: OneKeyImage,
     twBackgroundColor: "bg-[#00B812]",
@@ -1889,6 +1905,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2024-12-11",
     name: "Phantom",
+    walletbeat_slug: "phantom",
     fees: [{ type: "swap", percent: 0.85 }],
     image: PhantomImage,
     twBackgroundColor: "bg-[#AB9FF2]",
@@ -1963,6 +1980,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Trust Wallet",
+    walletbeat_slug: "trustWallet",
     fees: [{ type: "buy", text: "set-by-provider" }],
     image: TrustWalletImage,
     twBackgroundColor: "bg-[#0500FF]",
@@ -2110,6 +2128,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Gem Wallet",
+    walletbeat_slug: "gemwallet",
     fees: [
       { type: "swap", percent: 0 },
       { type: "buy", text: "set-by-provider" },
@@ -2203,6 +2222,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2024-11-21",
     name: "Cypherock X1",
+    walletbeat_slug: "cypherock",
     fees: [{ type: "device", usd: [99, 179] }],
     image: CypherockX1Image,
     twBackgroundColor: "bg-[#e9b873]",
@@ -2588,6 +2608,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "NuFi",
+    walletbeat_slug: "nufi",
     fees: [{ type: "swap", percent: 0.75 }],
     image: NuFiImage,
     twBackgroundColor: "bg-[#bae440]",
@@ -2687,6 +2708,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "Uniswap Wallet",
+    walletbeat_slug: "uniswapWallet",
     fees: [{ type: "swap", percent: 0 }],
     image: UniswapWalletImage,
     twBackgroundColor: "bg-[#EF03AC]",
@@ -2752,6 +2774,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
   {
     last_updated: "2026-12-04",
     name: "imKey Pro Hardware Wallet",
+    walletbeat_slug: "imkey",
     fees: [
       { type: "device", usd: 110 },
       { type: "swap", percent: 0 },
@@ -2821,6 +2844,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     // https://github.com/ethereum/ethereum-org-website/issues/17586
     last_updated: "2026-02-23",
     name: "Infinex Wallet & Crypto Superapp",
+    walletbeat_slug: "infinex",
     fees: [{ type: "swap-bridge", percent: [0.03, 0.3] }],
     image: InfinexImage,
     twBackgroundColor: "bg-[#FE6F39]",
@@ -2884,11 +2908,23 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
 
 export type WalletName = (typeof walletsData)[number]["name"]
 
-const allWalletData = walletsData.map((wallet) => ({
-  ...wallet,
-  new_to_crypto: newToCrypto.includes(wallet.name),
-  open_source:
-    getLicenseGrade(wallet.license, getWalletDevices(wallet)) === "open-source",
-})) as WalletData[]
+// Walletbeat's values win where it rates the wallet (synced weekly by walletbeat-sync).
+// walletbeat-sync rejects licenses outside WALLET_LICENSES, so the cast holds.
+const synced = walletbeat.wallets as Record<string, Partial<WalletData>>
+
+const allWalletData = walletsData.map((data) => {
+  const { walletbeat_slug } = data as Pick<WalletData, "walletbeat_slug">
+  const wallet = {
+    ...data,
+    ...(walletbeat_slug && synced[walletbeat_slug]),
+  } as Omit<WalletData, "new_to_crypto" | "open_source">
+  return {
+    ...wallet,
+    new_to_crypto: newToCrypto.includes(wallet.name),
+    open_source:
+      getLicenseGrade(wallet.license, getWalletDevices(wallet)) ===
+      "open-source",
+  }
+}) as WalletData[]
 
 export default allWalletData

@@ -1,0 +1,70 @@
+name: Walletbeat sync
+
+on:
+  schedule:
+    - cron: '40 16 * * FRI' # Runs every Friday at 16:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: automated/walletbeat-sync
+
+jobs:
+  walletbeat-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: dev
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Sync Walletbeat values
+        run: pnpm walletbeat-sync > pr_body.md
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/wallets/walletbeat.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            cat pr_body.md
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config --global user.email "actions@github.com"
+          git config --global user.name "GitHub Action"
+          pnpm exec prettier --write src/data/wallets/walletbeat.json
+          git checkout -B "$BRANCH"
+          git add src/data/wallets/walletbeat.json
+          git commit -m "Sync wallet values from Walletbeat"
+          git push --force origin "$BRANCH"
+
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh pr view "$BRANCH" --json state --jq .state | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body-file pr_body.md
+          else
+            gh pr create --base dev --head "$BRANCH" --title "Sync wallet values from Walletbeat" --body-file pr_body.md --label "update 🔄"
+          fi
