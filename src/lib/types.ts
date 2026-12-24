@@ -620,15 +620,10 @@ export type L2beatData = {
     {
       stage: string
       type?: "layer2" | "layer3"
-      tvl: { total: number }
       tvs: { breakdown: { total: number; stablecoin?: number } }
       risks: Array<{ name: string; sentiment: string }>
     }
   >
-  chart?: {
-    types: string[]
-    data: number[][]
-  }
 }
 
 export type EnterpriseActivityMetric =

@@ -4,18 +4,16 @@ import { fetchRetry } from "./fetchRetry"
 
 const DAYS = 30
 
-type L2beatActivityResponse = {
-  data: { chart: { types: string[]; data: number[][] } }
-}
+type ActivityPoint = { timestamp: number; txCount: number; uopsCount: number }
 
 /**
  * Average daily user operations across L2s over the last 30 days.
- * ETHBEAT's chart rows are daily counts, not per-second rates.
+ * ETHBEAT's chart points are daily counts, not per-second rates.
  *
- * @see https://ethbeat.org/api/scaling/activity
+ * @see https://api.ethbeat.org/docs
  */
 export async function fetchL2beatActivity(): Promise<MetricReturnData> {
-  const url = "https://ethbeat.org/api/scaling/activity"
+  const url = "https://api.ethbeat.org/v1/activity?range=30d"
 
   const response = await fetchRetry(url)
 
@@ -24,17 +22,15 @@ export async function fetchL2beatActivity(): Promise<MetricReturnData> {
     throw new Error(`ETHBEAT activity API responded with ${response.status}`)
   }
 
-  const json: L2beatActivityResponse = await response.json()
-  const { types, data } = json.data.chart
-  const uopsIdx = types.indexOf("uopsCount")
-  // The last row is today's partial day
-  const rows = data.slice(-DAYS - 1, -1)
+  const points: ActivityPoint[] = await response.json()
+  // The last day can be partial while some projects are still syncing
+  const days = points.slice(-DAYS - 1, -1)
+  const value =
+    days.reduce((sum, { uopsCount }) => sum + uopsCount, 0) / days.length
 
-  if (uopsIdx < 0 || rows.length === 0) {
+  if (!value) {
     throw new Error("ETHBEAT activity response has no uopsCount data")
   }
-
-  const value = rows.reduce((sum, row) => sum + row[uopsIdx], 0) / rows.length
 
   return { value, timestamp: Date.now() }
 }

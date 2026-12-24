@@ -59,7 +59,7 @@ export const networkMaturity = (l2beatData): MaturityLevel => {
   if (
     maturityPoints >= 5 &&
     l2beatData.stage === "Stage 2" &&
-    l2beatData.tvl.total > 1000000000
+    l2beatData.tvs.breakdown.total > 1000000000
   ) {
     return "robust"
   }
