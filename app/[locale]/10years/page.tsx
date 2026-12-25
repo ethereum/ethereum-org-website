@@ -234,7 +234,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             </div>
           </div>
 
-          <TorchHistorySwiper holders={torchHolders} />
+          <I18nProvider locale={locale} messages={messages}>
+            <TorchHistorySwiper holders={torchHolders} />
+          </I18nProvider>
 
           <div className="flex flex-col gap-12 px-8 pt-12 pb-24 text-body-inverse sm:px-16 md:flex-row dark:text-body">
             <div className="flex flex-1 flex-col gap-8">
@@ -282,7 +284,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <p>{t("page-10-year-innovation-description-3")}</p>
           </div>
           {/* CLIENT SIDE, lazy loaded */}
-          <InnovationSwiper innovationCards={innovationCards} />
+          <I18nProvider locale={locale} messages={messages}>
+            <InnovationSwiper innovationCards={innovationCards} />
+          </I18nProvider>
         </div>
 
         <div className="flex w-full flex-col gap-8 px-8 py-8 pt-32 lg:flex-row">
@@ -303,10 +307,12 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             </div>
           </div>
           {/* CLIENT SIDE, lazy loaded */}
-          <AdoptionSwiper
-            adoptionCards={adoptionCards}
-            adoptionStyles={adoptionStyles}
-          />
+          <I18nProvider locale={locale} messages={messages}>
+            <AdoptionSwiper
+              adoptionCards={adoptionCards}
+              adoptionStyles={adoptionStyles}
+            />
+          </I18nProvider>
           <div className="hidden flex-1 flex-col gap-6 md:flex">
             {adoptionCards.map((card, index) => (
               <div

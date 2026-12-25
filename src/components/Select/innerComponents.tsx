@@ -31,7 +31,7 @@ export const selectVariants = tv({
       "text-sm leading-none transition-transform [*[data-expanded=true]_&]:rotate-180",
     menu: "-z-[1] absolute w-full",
     menuList:
-      "overflow-y-auto bg-background-highlight w-full max-h-80 border-x-[length:--border-base-width] border-b-[length:--border-base-width] rounded-b",
+      "overflow-y-auto bg-background-highlight w-full max-h-80 border-x-[length:var(--border-base-width)] border-b-[length:var(--border-base-width)] rounded-b",
     option:
       "text-body p-2 [&[data-focused=true]]:bg-primary-low-contrast [&[data-focused=true]]:text-primary [&[data-active=true]]:bg-body-light [&[data-active=true]]:text-primary-visited",
     groupHeading: "text-body-medium text-xs",
@@ -39,9 +39,10 @@ export const selectVariants = tv({
   variants: {
     variant: {
       flushed: {
-        container: "[--border-top-radius:4px] rounded-t-[--border-top-radius]",
+        container:
+          "[--border-top-radius:4px] rounded-t-[var(--border-top-radius)]",
         control:
-          "border-t-transparent border-x-transparent rounded-t-[--border-top-radius] hover:border-t-transparent hover:border-x-transparent [&[data-expanded=true]]:border-body-light [&[data-expanded=true]]:border-b-primary",
+          "border-t-transparent border-x-transparent rounded-t-[var(--border-top-radius)] hover:border-t-transparent hover:border-x-transparent [&[data-expanded=true]]:border-body-light [&[data-expanded=true]]:border-b-primary",
         menuList: "border-body-light",
       },
       outline: {
@@ -180,12 +181,7 @@ const MenuList = <
 
   if (!shouldVirtualize) {
     return (
-      <div
-        ref={innerRef}
-        {...innerProps}
-        className={menuList()}
-        id="react-select-menu-list"
-      >
+      <div ref={innerRef} {...innerProps} className={menuList()}>
         {children}
       </div>
     )
@@ -248,7 +244,6 @@ function VirtualizedMenuListInner({
       }}
       {...innerProps}
       className={className}
-      id="react-select-menu-list"
     >
       <div
         style={{
@@ -293,7 +288,6 @@ const Option = <
       data-active={isSelected}
       {...innerProps}
       className={option()}
-      id="react-select-option"
     >
       {children}
     </div>
