@@ -23,6 +23,7 @@ export const ReceivedEther = ({
   sender,
 }: ReceivedEtherProps) => {
   const t = useTranslations("component-wallet-simulator")
+  const tCommon = useTranslations("common")
   const locale = useLocale()
   const [received, setReceived] = useState(false)
   const [hideToast, setHideToast] = useState(false)
@@ -101,7 +102,14 @@ export const ReceivedEther = ({
                     usdAmount: displayUsd,
                   })}
             </p>
-            <X className="text-xl" onClick={() => setHidden(true)} />
+            <button
+              type="button"
+              className="flex size-6 shrink-0 items-center justify-center"
+              onClick={() => setHidden(true)}
+              aria-label={tCommon("close")}
+            >
+              <X className="size-4" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

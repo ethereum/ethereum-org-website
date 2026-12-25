@@ -4,7 +4,7 @@ import { tv, type VariantProps } from "tailwind-variants"
 import { ListItem } from "@/components/ui/list"
 
 const wordStyle = tv({
-  base: "relative transition duration-1000 ease-in-out",
+  base: "relative mb-0 list-inside text-sm leading-9 transition duration-1000 ease-in-out",
   variants: {
     variant: {
       initial: "border-b border-body-medium mt-1.5 md:mt-4 z-[1]",
@@ -21,17 +21,15 @@ const wordStyle = tv({
 
 export type WordStyleVariantProps = VariantProps<typeof wordStyle>
 
-type WordDisplayProps = WordStyleVariantProps & HTMLAttributes<HTMLDivElement>
+type WordDisplayProps = WordStyleVariantProps & HTMLAttributes<HTMLLIElement>
 
 export const WordDisplay = ({
   children,
   variant,
   className,
-  ...boxProps
+  ...props
 }: WordDisplayProps) => (
-  <div className={wordStyle({ variant, className })} {...boxProps}>
-    <ListItem className="mb-0 list-inside text-sm leading-9">
-      {children}
-    </ListItem>
-  </div>
+  <ListItem className={wordStyle({ variant, className })} {...props}>
+    {children}
+  </ListItem>
 )

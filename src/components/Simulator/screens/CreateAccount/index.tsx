@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useCallback, useState } from "react"
 
 import type { PhoneScreenProps } from "@/lib/types"
 
@@ -20,9 +20,9 @@ export const CreateAccount = ({ nav, ctaLabel }: PhoneScreenProps) => {
   const { progressStepper, step } = nav
   const [words, setWords] = useState<Array<string>>(generateInvalidSafeSeed())
   const [categoryIndex, setCategoryIndex] = useState(0)
-  const generateNewWords = () => {
+  const generateNewWords = useCallback(() => {
     setWords(generateInvalidSafeSeed())
-  }
+  }, [])
 
   return (
     <>

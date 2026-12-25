@@ -1,6 +1,7 @@
 import { type HTMLAttributes } from "react"
 import { ArrowDown } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
+import { useTranslations } from "next-intl"
 
 import type { SimulatorNavProps } from "@/lib/types"
 
@@ -11,6 +12,7 @@ import { EthGlyphIcon } from "../../icons"
 type HomeScreenProps = HTMLAttributes<HTMLDivElement> & SimulatorNavProps
 
 export const HomeScreen = ({ nav, ...props }: HomeScreenProps) => {
+  const t = useTranslations("component-wallet-simulator")
   const { step } = nav
   const ICON_COUNT = 8
   const sharedIconClasses =
@@ -26,13 +28,14 @@ export const HomeScreen = ({ nav, ...props }: HomeScreenProps) => {
         {step === 1 ? (
           <motion.button
             className={cn(
-              "hover:outline-primary-hover, grid border-body bg-body shadow-md duration-300 hover:outline hover:outline-2 hover:outline-offset-2",
+              "grid border-body bg-body shadow-md duration-300 hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-primary-hover",
               sharedIconClasses
             )}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={nav.progressStepper}
+            aria-label={t("sim-ca-cta-2")}
           >
             <EthGlyphIcon className="size-[1em] text-2xl text-background sm:text-3xl" />
           </motion.button>
