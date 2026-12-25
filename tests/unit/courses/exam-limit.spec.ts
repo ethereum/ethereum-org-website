@@ -1,7 +1,8 @@
 /**
  * Course Mastery's daily limit follows the learner's own calendar day, and
- * switching time zones can't stack extra days. Attempts close after a while,
- * answers compare as sets, and the key must grade every question.
+ * switching time zones can't stack extra days. Answers keep to a minimum pace
+ * and compare as sets, attempts close after a while, and the key must grade
+ * every question.
  */
 
 import { expect, test } from "@playwright/test"
@@ -9,9 +10,11 @@ import { expect, test } from "@playwright/test"
 import type { Course } from "../../../src/data/courses"
 import { examKeyCovers } from "../../../src/lib/courses/exam-key"
 import {
+  answerWaitMs,
   EXAM_ATTEMPT_TTL_MS,
   examAttemptExpired,
   examAttemptsLeft,
+  MIN_ANSWER_MS,
   resumableAttempt,
   samePicks,
 } from "../../../src/lib/courses/rules"
@@ -92,6 +95,42 @@ test.describe("samePicks", () => {
     expect(samePicks(["a"], ["a", "b"])).toBe(false)
     expect(samePicks(["a", "b", "c"], ["a", "b"])).toBe(false)
     expect(samePicks([], ["a"])).toBe(false)
+  })
+})
+
+test.describe("answerWaitMs", () => {
+  const start = at("2026-11-13T10:00:00Z")
+  const later = (ms: number) => new Date(start.getTime() + ms)
+
+  test("the k-th answer opens k paces after the start, to the millisecond", () => {
+    for (const k of [1, 2, 12]) {
+      const saved = Array.from({ length: k - 1 }, (_, i) =>
+        later((i + 1) * MIN_ANSWER_MS)
+      )
+      const opens = k * MIN_ANSWER_MS
+      expect(answerWaitMs(k - 1, start, saved, later(opens - 1))).toBe(1)
+      expect(answerWaitMs(k - 1, start, saved, later(opens))).toBe(0)
+    }
+  })
+
+  test("late answers catch up at once, but never get ahead of the pace", () => {
+    const now = later(5 * MIN_ANSWER_MS)
+    const saved: Date[] = []
+    while (answerWaitMs(saved.length, start, saved, now) <= 0) saved.push(now)
+    expect(saved).toHaveLength(5)
+    expect(answerWaitMs(5, start, saved, now)).toBe(MIN_ANSWER_MS)
+  })
+
+  test("a change waits after the latest save, however old the attempt", () => {
+    const latest = 100 * MIN_ANSWER_MS
+    const saved = [later(MIN_ANSWER_MS), later(latest)]
+    for (const changed of [0, 1]) {
+      const wait = (now: number) =>
+        answerWaitMs(changed, start, saved, later(now))
+      expect(wait(latest)).toBe(MIN_ANSWER_MS)
+      expect(wait(latest + MIN_ANSWER_MS - 1)).toBe(1)
+      expect(wait(latest + MIN_ANSWER_MS)).toBe(0)
+    }
   })
 })
 

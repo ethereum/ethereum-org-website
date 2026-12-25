@@ -25,8 +25,28 @@ export const MIN_STEP_MS = 2000
  * a completion after this saves to the browser only, unverified */
 export const LESSON_TOKEN_TTL_MS = 24 * 60 * 60_000
 
-/** Shortest believable time between Course Mastery answers */
+/** Shortest believable time per Course Mastery answer (see `answerWaitMs`) */
 export const MIN_ANSWER_MS = 3000
+
+/**
+ * How long until the answer to question `at` (from 0) may be saved: now, if
+ * 0 or less. A first save is paced from the start of the attempt, so answers
+ * held up by a lost connection catch up at once, yet no attempt gets shorter.
+ * Changing a saved answer is paced from the latest save (`savedAt`, oldest
+ * first).
+ */
+export const answerWaitMs = (
+  at: number,
+  startedAt: Date,
+  savedAt: Date[],
+  now = new Date()
+) => {
+  const opensAt =
+    at < savedAt.length
+      ? savedAt[savedAt.length - 1].getTime() + MIN_ANSWER_MS
+      : startedAt.getTime() + (at + 1) * MIN_ANSWER_MS
+  return opensAt - now.getTime()
+}
 
 /** Course Mastery attempts per course per calendar day */
 export const EXAM_ATTEMPTS_PER_DAY = 2
