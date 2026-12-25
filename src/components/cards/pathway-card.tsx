@@ -82,7 +82,7 @@ const PathwayCard = ({
         <ChevronNext
           className={cn(
             "size-6 shrink-0 text-body-medium",
-            "transition-transform duration-100 group-hover/link:translate-x-1 group-hover/link:text-primary"
+            "transition-transform duration-100 group-hover/link:translate-x-1 group-hover/link:text-primary rtl:group-hover/link:-translate-x-1"
           )}
         />
       </CardContent>

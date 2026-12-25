@@ -9,7 +9,6 @@ import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
-import { existsNamespace } from "@/lib/utils/existsNamespace"
 import { getTutorialsData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
@@ -38,9 +37,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   )
   const messages = pick(allMessages, requiredNamespaces)
 
-  const contentNotTranslated = !existsNamespace(locale!, requiredNamespaces[2])
-  const dir = contentNotTranslated ? "ltr" : "unset"
-
   const internalTutorials = await getTutorialsData(locale)
   const tutorials = filterTutorialsByLang(
     internalTutorials,
@@ -68,16 +64,13 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           title={t("page-tutorial-title")}
           description={t("page-tutorial-subtitle")}
           buttons={[
-            <TutorialSubmitModal key="submit" dir={dir}>
+            <TutorialSubmitModal key="submit">
               {t("page-tutorial-submit-btn")}
             </TutorialSubmitModal>,
           ]}
         />
 
-        <MainArticle
-          className="mx-auto my-page w-full max-w-screen-lg shadow-xl"
-          dir={dir}
-        >
+        <MainArticle className="mx-auto my-page w-full max-w-screen-lg shadow-xl">
           <TutorialsList tutorials={tutorials} />
         </MainArticle>
       </I18nProvider>
