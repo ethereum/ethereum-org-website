@@ -10,6 +10,7 @@ import { List, ListItem } from "@/components/ui/list"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { numberFormat } from "@/lib/utils/numbers"
 
 import allTimeData from "@/data/translation-reports/alltime/alltime-data.json"
 
@@ -49,7 +50,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 {t(
                   "page-contributing-translation-program-contributors-number-of-contributors"
                 )}{" "}
-                {translators.length}
+                {numberFormat(locale).format(translators.length)}
               </strong>
             </p>
             <p>

@@ -209,7 +209,9 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                 className="*:max-w-64 *:py-0 **:data-[label=value]:text-primary"
               >
                 <BigNumber
-                  value={t("page-privacy-metric-value-times", { value: 747 })}
+                  value={t("page-privacy-metric-value-times", {
+                    value: numberFormat(locale).format(747),
+                  })}
                 >
                   {t("page-privacy-metric-1-description")}
                 </BigNumber>

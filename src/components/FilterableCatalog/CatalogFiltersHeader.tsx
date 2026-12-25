@@ -2,6 +2,9 @@
 
 import { useCallback } from "react"
 import { RotateCcw } from "lucide-react"
+import { useLocale } from "next-intl"
+
+import { numberFormat } from "@/lib/utils/numbers"
 
 import type { CatalogFilterState, CatalogSetFilter } from "./types"
 import { asArray } from "./utils"
@@ -24,6 +27,7 @@ export default function CatalogFiltersHeader({
   labels,
   onReset,
 }: CatalogFiltersHeaderProps) {
+  const nf = numberFormat(useLocale())
   const activeCount = keys.reduce(
     (total, key) => total + asArray(state[key]).length,
     0
@@ -39,7 +43,7 @@ export default function CatalogFiltersHeader({
   return (
     <div className="flex items-center justify-between px-1">
       <p className="text-sm font-bold">
-        {labels.filters} ({activeCount})
+        {labels.filters} ({nf.format(activeCount)})
       </p>
       <button
         type="button"
