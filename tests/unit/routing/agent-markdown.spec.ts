@@ -10,6 +10,8 @@ import { expect, test } from "@playwright/test"
 import { AGENT_TAG_TEXT } from "@/components/agent-tag-text"
 import { DIAGRAM_FIGURE_TEXT } from "@/components/Diagrams/figure-text"
 
+import { getFirstSentence, getVideoData } from "@/lib/utils/videos"
+
 import en from "@/intl/en/component-diagrams.json"
 import {
   componentAgentTags,
@@ -346,6 +348,23 @@ test("a video reads as its title, first sentence and transcript link", async () 
     await write('<VideoWatch slug="defi-future-of-finance" startTime="263" />')
   ).toMatch(/\?v=[\w-]+&t=263\)/)
   await expect(write('<VideoWatch slug="no-such-video" />')).rejects.toThrow()
+})
+
+test("a video's first sentence ends at the locale's own full stop", async () => {
+  for (const [first, rest] of [
+    ["Version 1.5 is out.", " More follows."],
+    ["这是第一句。", "这是第二句。"],
+    ["यह पहला वाक्य है।", " यह दूसरा वाक्य है।"],
+    ["یہ پہلا جملہ ہے۔", " یہ دوسرا جملہ ہے۔"],
+  ])
+    expect(getFirstSentence(first + rest)).toBe(first)
+
+  const { frontmatter } = await getVideoData("ai-agents-interview-luna", "zh")
+  const first = getFirstSentence(frontmatter.description)
+  expect(first).not.toBe(frontmatter.description)
+  expect(
+    await write('<VideoWatch slug="ai-agents-interview-luna" />', "zh")
+  ).toContain(`\n\n${first}\n\n`)
 })
 
 test("an EIP tag reads as its status, or nothing", async () => {

@@ -14,7 +14,7 @@ import { LinkWithArrow } from "@/components/ui/Link"
 import YouTube from "@/components/YouTube"
 
 import { cn } from "@/lib/utils/cn"
-import { getVideoData } from "@/lib/utils/videos"
+import { getFirstSentence, getVideoData } from "@/lib/utils/videos"
 
 // TODO: Accept `portrait` prop and pass to YouTube component
 interface VideoWatchProps {
@@ -58,7 +58,7 @@ const VideoWatch = async ({ slug, startTime, className }: VideoWatchProps) => {
       <CardContent spacing="sm">
         <CardTitle size="sm">{frontmatter.title}</CardTitle>
         <CardParagraph>
-          {frontmatter.description.split(/(?<=[.।۔])\s|(?<=。)/)[0]}
+          {getFirstSentence(frontmatter.description)}
         </CardParagraph>
         {hasTranscript && (
           <LinkWithArrow href={`/videos/${slug}/`}>
