@@ -44,13 +44,9 @@ function buildHubSchemaNodes(
   if (schema.address) {
     placeNode.address = {
       "@type": "PostalAddress" as const,
-      ...(schema.address.streetAddress && {
-        streetAddress: schema.address.streetAddress,
-      }),
+      streetAddress: schema.address.streetAddress,
       addressLocality: schema.address.addressLocality,
-      ...(schema.address.postalCode && {
-        postalCode: schema.address.postalCode,
-      }),
+      postalCode: schema.address.postalCode,
       addressCountry: schema.address.addressCountry,
     }
   }
@@ -59,9 +55,7 @@ function buildHubSchemaNodes(
     placeNode.containedInPlace = {
       "@type": "Place" as const,
       name: schema.containedInPlace.name,
-      ...(schema.containedInPlace.url && {
-        url: schema.containedInPlace.url,
-      }),
+      url: schema.containedInPlace.url,
     }
   }
 
@@ -80,15 +74,9 @@ function buildHubSchemaNodes(
     location: { "@id": placeId },
     eventSchedule: {
       "@type": "Schedule" as const,
-      ...(schema.schedule.startDate && {
-        startDate: schema.schedule.startDate,
-      }),
-      ...(schema.schedule.startTime && {
-        startTime: schema.schedule.startTime,
-      }),
-      ...(schema.schedule.endTime && {
-        endTime: schema.schedule.endTime,
-      }),
+      startDate: schema.schedule.startDate,
+      startTime: schema.schedule.startTime,
+      endTime: schema.schedule.endTime,
       repeatFrequency: schema.schedule.repeatFrequency,
       byDay: schema.schedule.byDay,
       scheduleTimezone: schema.schedule.scheduleTimezone,

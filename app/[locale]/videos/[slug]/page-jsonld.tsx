@@ -8,7 +8,10 @@ import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { resolveAuthorsFromFrontmatter } from "@/lib/jsonld/utils"
+import {
+  getWebPageJsonLd,
+  resolveAuthorsFromFrontmatter,
+} from "@/lib/jsonld/utils"
 
 export default async function VideoPageJsonLD({
   locale,
@@ -40,24 +43,18 @@ export default async function VideoPageJsonLD({
       ...authorGraphNodes,
       // Type-assertion node for "isPartOf" references
       { "@type": "VideoGallery", "@id": videoGalleryUrl },
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: frontmatter.title,
         description: frontmatter.description,
         url,
         inLanguage: locale,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(
           locale,
           `/videos/${slug}`,
           frontmatter.breadcrumb || slug.replaceAll("-", " ")
         ),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: videoObjectId,
-      },
+      }),
       {
         "@type": "VideoObject",
         ...videoObjectId,

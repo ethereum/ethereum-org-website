@@ -7,7 +7,7 @@ import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
+import { getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function NetworkDetailPageJsonLD({
   locale,
@@ -24,22 +24,16 @@ export default async function NetworkDetailPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: network.name,
         description,
         url,
         inLanguage: locale,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(
           locale,
           `/layer-2/networks/${network.slug}`,
           network.name
         ),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
           name: network.name,
@@ -47,7 +41,7 @@ export default async function NetworkDetailPageJsonLD({
           url: network.website,
           sameAs: [network.l2BeatLink, network.growthepieLink],
         },
-      },
+      }),
     ],
   }
 

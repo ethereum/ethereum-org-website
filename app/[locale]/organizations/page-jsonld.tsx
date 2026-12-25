@@ -8,7 +8,7 @@ import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function OrganizationsPageJsonLD({
   locale,
@@ -20,12 +20,6 @@ export default async function OrganizationsPageJsonLD({
   const t = await getTranslations("page-organizations")
 
   const url = normalizeUrlForJsonLd(locale, "/organizations/")
-
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
 
   const faq = [1, 2, 3, 4].map((n) => ({
     "@type": "Question",
@@ -40,20 +34,14 @@ export default async function OrganizationsPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-organizations-hub-meta-title"),
         description: t("page-organizations-hub-meta-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+        contributor: getContributorNodes(contributors),
         breadcrumb: await getBreadcrumbListJsonLd(locale, "organizations"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
-      },
+      }),
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,

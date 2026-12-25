@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/constants"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function CommunityJsonLD({
   locale,
@@ -24,12 +25,6 @@ export default async function CommunityJsonLD({
   const t = await getTranslations("page-community")
 
   const url = normalizeUrlForJsonLd(locale, `/community/`)
-
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
 
   // Featured stories surfaced by the "Community stories" section, modeled as
   // Articles so the curated set is discoverable from the hub's graph.
@@ -56,21 +51,15 @@ export default async function CommunityJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-community-meta-title"),
         description: t("page-community-meta-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+        contributor: getContributorNodes(contributors),
         breadcrumb: await getBreadcrumbListJsonLd(locale, "community"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#resources` },
-      },
+      }),
       {
         "@type": "ItemList",
         "@id": `${url}#resources`,
