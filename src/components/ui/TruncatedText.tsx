@@ -6,10 +6,7 @@ import type { MatomoEventOptions } from "@/lib/types"
 
 import { Button } from "@/components/ui/buttons/Button"
 
-import { cn } from "@/lib/utils/cn"
 import { trackCustomEvent } from "@/lib/utils/matomo"
-
-import { LINE_CLAMP_CLASS_MAPPING } from "@/lib/constants"
 
 interface TruncatedTextProps
   extends Pick<
@@ -34,10 +31,7 @@ const TruncatedText = ({
   return (
     <div className={className}>
       <p
-        className={cn(
-          "break-words text-body",
-          !isExpanded && `${LINE_CLAMP_CLASS_MAPPING[maxLines]} overflow-hidden`
-        )}
+        className="break-words text-body"
         style={
           !isExpanded
             ? {

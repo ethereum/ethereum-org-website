@@ -48,8 +48,6 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <p className="mb-2 font-mono text-xs text-body-medium">{children}</p>
 )
 
-// ---------- Variants (size axis) ----------
-
 const VARIANTS = ["base", "sm"] as const
 
 export const Variants: Story = {
@@ -74,8 +72,6 @@ export const Variants: Story = {
     </div>
   ),
 }
-
-// ---------- Banner shape (image vs emoji vs neither) ----------
 
 export const BannerShapes: Story = {
   render: () => (
@@ -109,8 +105,6 @@ export const BannerShapes: Story = {
   ),
 }
 
-// ---------- Heading element (`as`) ----------
-
 export const HeadingLevels: Story = {
   render: () => (
     <div className="max-w-5xl space-y-8">
@@ -140,8 +134,6 @@ export const HeadingLevels: Story = {
     </div>
   ),
 }
-
-// ---------- Children variations ----------
 
 export const ChildrenVariations: Story = {
   render: () => (
@@ -181,8 +173,6 @@ export const ChildrenVariations: Story = {
   ),
 }
 
-// ---------- Side-by-side (equal-height + bottom-aligned buttons) ----------
-
 export const SideBySide: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (
@@ -214,8 +204,6 @@ export const SideBySide: Story = {
   ),
 }
 
-// ---------- Primitives (direct sub-component composition) ----------
-
 export const Primitives: Story = {
   render: () => (
     <div className="max-w-5xl">
@@ -245,8 +233,6 @@ export const Primitives: Story = {
     </div>
   ),
 }
-
-// ---------- Composites (production-shape, intl-wired) ----------
 
 export const Composites: Story = {
   parameters: { chromatic: { disableSnapshot: false } },

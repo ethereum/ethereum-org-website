@@ -8,21 +8,14 @@ const variants = cva("my-space-3x", {
     variant: {
       narrow: "h-1 w-1/10 bg-primary-high-contrast",
     },
-    position: {
-      indent: "mx-page",
-    },
   },
 })
 
 const HR = forwardRef<
   HTMLHRElement,
   React.HTMLAttributes<HTMLHRElement> & VariantProps<typeof variants>
->(({ variant, position, className, ...props }, ref) => (
-  <hr
-    ref={ref}
-    className={cn(variants({ variant, position }), className)}
-    {...props}
-  />
+>(({ variant, className, ...props }, ref) => (
+  <hr ref={ref} className={cn(variants({ variant }), className)} {...props} />
 ))
 HR.displayName = "HR"
 

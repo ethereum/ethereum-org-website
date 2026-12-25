@@ -84,10 +84,6 @@ export const Default: Story = {
   render: () => <PanelDemo ariaLabel="Default panel" />,
 }
 
-export const SideLeft: Story = {
-  render: () => <PanelDemo side="left" ariaLabel="Left panel" />,
-}
-
 export const SideRight: Story = {
   render: () => <PanelDemo side="right" ariaLabel="Right panel" />,
 }
@@ -101,18 +97,17 @@ export const SideBottom: Story = {
 }
 
 const LazyMountProbe = () => {
-  const [renderCount, setRenderCount] = useState(0)
+  const [count, setCount] = useState(0)
 
-  // Counts every render of the panel children
   return (
     <div>
       <p className="text-sm text-body-medium">
-        Render count: <strong>{renderCount}</strong>
+        Count: <strong>{count}</strong>
       </p>
       <Button
         size="sm"
         variant="outline"
-        onClick={() => setRenderCount((n) => n + 1)}
+        onClick={() => setCount((n) => n + 1)}
       >
         Bump
       </Button>
@@ -125,7 +120,7 @@ export const LazyMountAndPersistence: Story = {
     docs: {
       description: {
         story:
-          "Open the panel, bump the counter, close, then reopen — the counter retains its value because children are not unmounted. Compare this against `Sheet`, where each open is a fresh mount.",
+          "Open the panel, bump the counter, close, then reopen — the counter retains its value because children are not unmounted. Compare this against `Sheet`, where each open is a fresh mount. Inspect the DOM before the first open: there is no panel element until then.",
       },
     },
   },
@@ -135,24 +130,6 @@ export const LazyMountAndPersistence: Story = {
       initialOpen={false}
       ariaLabel="Lazy-mount probe"
       body={<LazyMountProbe />}
-    />
-  ),
-}
-
-export const StartsClosed: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Demonstrates lazy mount: the panel children do not render until the first open. Inspect the DOM before clicking — there is no panel element until then.",
-      },
-    },
-  },
-  render: () => (
-    <PanelDemo
-      side="left"
-      initialOpen={false}
-      ariaLabel="Initially-closed panel"
     />
   ),
 }

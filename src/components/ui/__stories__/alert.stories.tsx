@@ -6,7 +6,6 @@ import {
   AlertCloseButton,
   AlertContent,
   AlertDescription,
-  AlertEmoji,
   AlertIcon,
   AlertTitle,
 } from "../alert"
@@ -140,41 +139,6 @@ export const TitleSizes: Story = {
         <AlertContent>
           <AlertTitle size="lg">{DEMO_TITLE}</AlertTitle>
           <AlertDescription>{DEMO_DESC}</AlertDescription>
-        </AlertContent>
-      </Alert>
-    </div>
-  ),
-}
-
-export const WithEmoji: Story = {
-  parameters: {
-    chromatic: { disableSnapshot: true },
-    docs: {
-      description: {
-        story:
-          "**Deprecated** -- use `AlertIcon` with a Lucide icon for new content. `AlertEmoji` renders the project's `Emoji` component at `text-4xl` aligned to the start of the alert.",
-      },
-    },
-  },
-  render: (args) => (
-    <div className="flex w-lg flex-col gap-4">
-      <Alert variant="update" {...args}>
-        <AlertEmoji text=":party_popper:" />
-        <AlertContent>
-          <AlertTitle>New feature</AlertTitle>
-          <AlertDescription>
-            Layer 2 network filtering is now live across the dapps directory.
-          </AlertDescription>
-        </AlertContent>
-      </Alert>
-      <Alert variant="info" {...args}>
-        <AlertEmoji text=":information_source:" />
-        <AlertContent>
-          <AlertTitle>Did you know?</AlertTitle>
-          <AlertDescription>
-            Validators secure the Ethereum network by proposing and attesting to
-            blocks.
-          </AlertDescription>
         </AlertContent>
       </Alert>
     </div>

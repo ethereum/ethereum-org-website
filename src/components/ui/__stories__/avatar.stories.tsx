@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
-import {
-  Avatar,
-  AvatarBase,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarImage,
-} from "../avatar"
+import { Avatar, AvatarBase, AvatarFallback, AvatarImage } from "../avatar"
 import { HStack, VStack } from "../flex"
 
 const SAMPLE = {
@@ -24,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "User avatar built on Radix Avatar. `Avatar` is the high-level component (link + image + fallback + optional label). The lower-level `AvatarBase` + `AvatarImage` + `AvatarFallback` primitives are exposed for custom compositions. `AvatarGroup` stacks avatars with overlap and an optional `max` cap.",
+          "User avatar built on Radix Avatar. `Avatar` is the high-level component (link + image + fallback + optional label). The lower-level `AvatarBase` + `AvatarImage` + `AvatarFallback` primitives are exposed for custom compositions.",
       },
     },
   },
@@ -36,7 +30,6 @@ type Story = StoryObj<typeof meta>
 
 export const Sizes: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: SAMPLE,
   render: (args) => (
     <HStack className="items-center gap-4">
       {(["xs", "sm", "md", "lg"] as const).map((size) => (
@@ -57,7 +50,6 @@ export const WithLabel: Story = {
     },
   },
   args: {
-    ...SAMPLE,
     href: "https://github.com/samajammin",
     label: "samajammin",
   },
@@ -77,33 +69,8 @@ export const WithLabel: Story = {
   ),
 }
 
-export const Group: Story = {
-  args: SAMPLE,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "`AvatarGroup` overlaps avatars and renders a `+N` overflow fallback when `max` is exceeded.",
-      },
-    },
-  },
-  render: (args) => (
-    <VStack className="items-start gap-4">
-      {(["sm", "md"] as const).map((size) => (
-        <AvatarGroup key={size} size={size} max={3}>
-          <Avatar dataTest="one" {...args} />
-          <Avatar dataTest="two" {...args} />
-          <Avatar dataTest="three" {...args} />
-          <Avatar {...args} />
-        </AvatarGroup>
-      ))}
-    </VStack>
-  ),
-}
-
 export const BrokenImageFallback: Story = {
   args: {
-    ...SAMPLE,
     src: "https://placehold.co/404error",
   },
   parameters: {

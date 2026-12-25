@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
-import {
-  Section,
-  SectionBanner,
-  SectionContent,
-  SectionHeader,
-  SectionTag,
-} from "../section"
+import { Section, SectionContent, SectionHeader, SectionTag } from "../section"
 
 const meta = {
   title: "UI / Layout / Section",
@@ -17,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Top-level page section. `variant: responsiveFlex` enables a column-on-mobile / row-on-desktop layout. `scrollMargin: tabNav` adds extra scroll-margin so sticky-nav layouts land below the nav. Sub-components: `SectionBanner`, `SectionTag`, `SectionHeader`, `SectionContent`.",
+          "Top-level page section. `variant: responsiveFlex` enables a column-on-mobile / row-on-desktop layout. `scrollMargin: tabNav` adds extra scroll-margin so sticky-nav layouts land below the nav. Sub-components: `SectionTag`, `SectionHeader`, `SectionContent`.",
       },
     },
   },
@@ -53,11 +47,9 @@ export const ResponsiveFlex: Story = {
   },
   render: () => (
     <Section id="responsive" variant="responsiveFlex">
-      <SectionBanner>
-        <div className="grid h-48 place-items-center text-sm text-body-medium">
-          Banner area
-        </div>
-      </SectionBanner>
+      <div className="grid h-48 w-full place-items-center rounded-4xl bg-tint-accent-a text-sm text-body-medium md:max-w-96 lg:max-w-128">
+        Banner area
+      </div>
       <SectionContent>
         <SectionTag>Layer 2</SectionTag>
         <SectionHeader>Scaling Ethereum</SectionHeader>

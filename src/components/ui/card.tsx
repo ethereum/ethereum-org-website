@@ -47,7 +47,6 @@ const cardVariants = cva(
       // Resting outline matches the global link focus ring so `transition-all` doesn't fade it in from black.
       interactive: {
         true: "group/link outline-offset-2 outline-primary-hover [outline-width:2px]",
-        false: "",
       },
     },
     compoundVariants: [
@@ -138,7 +137,6 @@ Card.displayName = "Card"
 const childSpacingVariants = cva("", {
   variants: {
     spacing: {
-      lg: "[--content-space:--spacing(4)] md:[--content-space:--spacing(6)]",
       md: "[--content-space:--spacing(4)]",
       sm: "[--content-space:--spacing(2.5)]",
       xs: "[--content-space:--spacing(1)]",
@@ -338,7 +336,6 @@ const cardBannerVariants = cva(
     variants: {
       background: {
         "accent-a": "bg-tint-accent-a",
-        primary: "bg-tint-primary",
         body: "bg-tint-body",
         none: "",
       },
@@ -430,7 +427,6 @@ const titleVariants = cva("text-pretty text-2xl", {
       quarter:
         "[&:has(+[data-label=card-paragraph])]:mb-[calc(var(--content-space)_/_4)]",
       none: "[&:has(+[data-label=card-paragraph])]:mb-0",
-      inherit: "",
     },
   },
 
@@ -461,7 +457,6 @@ CardTitle.displayName = "CardTitle"
 const paragraphVariants = cva("text-body-medium", {
   variants: {
     variant: {
-      uppercase: "uppercase",
       subtitle: "italic",
     },
     textColor: {
