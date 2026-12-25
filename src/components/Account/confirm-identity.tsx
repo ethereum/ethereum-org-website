@@ -14,18 +14,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog-modal"
 
-import { needsFreshSession } from "./api"
+import { isCancelled, needsFreshSession } from "./api"
 
 import { authClient } from "@/lib/auth/client"
 
 const WalletSign = dynamic(() => import("./wallet-sign"), { ssr: false })
-
-/** The browser closed the passkey prompt: nothing to report */
-const PASSKEY_CANCELS = [
-  "AUTH_CANCELLED",
-  "ERROR_CEREMONY_ABORTED",
-  "ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",
-]
 
 interface SignInMethods {
   passkey: boolean
@@ -83,9 +76,7 @@ export const useConfirmIdentity = (methods: SignInMethods) => {
       .catch(() => ({ error: { code: "UNKNOWN_ERROR" } }))
     setBusy(false)
     if (!failed) return settle(true)
-    const code = "code" in failed ? failed.code : undefined
-    if (!PASSKEY_CANCELS.includes(code ?? ""))
-      setError(t("account-confirm-failed"))
+    if (!isCancelled(failed)) setError(t("account-confirm-failed"))
   }
 
   const confirmDialog = (

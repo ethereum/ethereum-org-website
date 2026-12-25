@@ -65,7 +65,8 @@ const getTransports = () => {
 
 const walletGroups = [
   {
-    groupName: "New to crypto",
+    // One of the group names RainbowKit translates; others show as written
+    groupName: "Popular",
     wallets: [
       coinbaseWallet,
       rainbowWallet,
@@ -77,9 +78,20 @@ const walletGroups = [
   },
 ]
 
+const getProjectId = () => {
+  const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
+  if (projectId) return projectId
+
+  console.warn(
+    "NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID not found, falling back to RainbowKit's example project"
+  )
+  // RainbowKit throws on an empty id and swaps this one for its example project
+  return "YOUR_PROJECT_ID"
+}
+
 export const rainbowkitConfig = getDefaultConfig({
   appName: "ethereum.org",
-  projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID!,
+  projectId: getProjectId(),
   chains: getTargetChains(),
   transports: getTransports(),
   wallets: walletGroups,

@@ -57,7 +57,7 @@ import ZerionImage from "@/public/images/wallets/zerion.png"
 
 // Each wallet also needs `wallet-{slug}-description` in src/intl/en/page-wallet-descriptions.json,
 // copied from the "Wallet description" field of its listing issue.
-export const walletsData: Omit<WalletData, "open_source">[] = [
+export const walletsData = [
   {
     last_updated: "2026-12-04",
     name: "Keystone",
@@ -496,7 +496,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     connect_to_dapps: true,
     staking: true,
     swaps: true,
-    layer_2: false,
+    layer_2: true,
     gas_fee_customization: true,
     ens_support: true,
     erc_20_support: true,
@@ -783,7 +783,6 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
       "es",
       "id",
       "ja",
-      "es",
       "hi",
       "vi",
       "tr",
@@ -1423,7 +1422,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     staking: false,
     swaps: true,
     multichain: true,
-    layer_2: false,
+    layer_2: true,
     gas_fee_customization: true,
     ens_support: false,
     erc_20_support: true,
@@ -1947,7 +1946,7 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     staking: false,
     swaps: true,
     multichain: true,
-    layer_2: false,
+    layer_2: true,
     gas_fee_customization: true,
     ens_support: true,
     erc_20_support: true,

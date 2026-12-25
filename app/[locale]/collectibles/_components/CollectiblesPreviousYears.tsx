@@ -7,16 +7,19 @@ import IdAnchor from "@/components/IdAnchor"
 import { Image } from "@/components/Image"
 import { Grid } from "@/components/ui/grid"
 import Link, { ExternalLinkIcon } from "@/components/ui/Link"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Tag } from "@/components/ui/tag"
 
 import type { Badge } from "../types"
 
 interface CollectiblesPreviousYearsProps {
   badges: Badge[]
+  isLoading?: boolean
 }
 
 const CollectiblesPreviousYears = ({
   badges,
+  isLoading,
 }: CollectiblesPreviousYearsProps) => {
   const t = useTranslations("page-collectibles")
   const currentYear = new Date().getFullYear().toString()
@@ -41,7 +44,9 @@ const CollectiblesPreviousYears = ({
       <h2 className="text-2xl xl:text-3xl">
         {t("page-collectibles-previous-years")}
       </h2>
-      {years.length > 0 ? (
+      {isLoading ? (
+        <Skeleton className="h-40 w-full rounded-base" />
+      ) : years.length > 0 ? (
         years.map((year) => {
           const badgeCount = grouped[year].length
           // Sum collectorsCount for all badges in this year

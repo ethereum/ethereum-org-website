@@ -108,7 +108,16 @@ export const needsFreshSession = (result: unknown) => {
   return code === "SESSION_NOT_FRESH" || code === "SESSION_EXPIRED"
 }
 
-/** A passkey prompt the person closed or let time out: not an error to show */
+/** Better Auth returns these, rather than throwing, for a closed prompt */
+const PASSKEY_CANCELS: unknown[] = [
+  "AUTH_CANCELLED",
+  "ERROR_CEREMONY_ABORTED",
+  "ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",
+]
+
+/** A passkey prompt the person closed or let time out: not an error to show.
+ * Takes a thrown error or the `error` of a Better Auth client result. */
 export const isCancelled = (error: unknown) =>
-  error instanceof DOMException &&
-  (error.name === "NotAllowedError" || error.name === "AbortError")
+  error instanceof DOMException
+    ? error.name === "NotAllowedError" || error.name === "AbortError"
+    : PASSKEY_CANCELS.includes((error as { code?: unknown } | null)?.code)
