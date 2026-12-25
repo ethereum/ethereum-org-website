@@ -22,6 +22,7 @@ export default async function WhatIsEtherPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-what-is-ether")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/what-is-ether/`)
 
@@ -66,15 +67,13 @@ export default async function WhatIsEtherPageJsonLD({
         about: [
           {
             "@type": "Thing",
-            name: "Ether (ETH)",
-            description:
-              "The native cryptocurrency of the Ethereum network used for transactions, staking, and powering applications",
+            name: tCommon("nav-ether-label"),
+            description: t("page-what-is-ether-meta-description"),
           },
           {
             "@type": "Thing",
             name: "Ethereum",
-            description:
-              "A decentralized platform for applications and digital economies powered by smart contracts",
+            description: tCommon("site-description"),
           },
         ],
         dateModified: lastEditDate,

@@ -20,6 +20,7 @@ export default async function Layer2PageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-layer-2")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/layer-2/`)
 
@@ -57,7 +58,7 @@ export default async function Layer2PageJsonLD({
         isPartOf: webPageId,
         headline: t("page-layer-2-hero-title"),
         description: t("page-layer-2-meta-description"),
-        image: `${SITE_URL}/images/layer-2/learn-hero.png`, // TODO: adjust value when the old theme breakpoints are removed (src/theme.ts)
+        image: `${SITE_URL}/images/network-column-rooftop-piping-construction.png`, // TODO: adjust value when the old theme breakpoints are removed (src/theme.ts)
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         contributor: contributorList,
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
@@ -71,7 +72,7 @@ export default async function Layer2PageJsonLD({
             name: t("page-layer-2-faq-ExpandableCard-1-title"),
             acceptedAnswer: {
               "@type": "Answer",
-              text: `${t("page-layer-2-faq-ExpandableCard-1-description-1")} ${t("page-layer-2-faq-ExpandableCard-1-description-2")}`,
+              text: `${t("page-layer-2-faq-ExpandableCard-1-description-1")} ${tCommon("nav-ethereum-networks")}${t("page-layer-2-period")} ${t("page-layer-2-faq-ExpandableCard-1-description-2")}`,
             },
           },
           {
@@ -79,7 +80,7 @@ export default async function Layer2PageJsonLD({
             name: t("page-layer-2-faq-ExpandableCard-2-title"),
             acceptedAnswer: {
               "@type": "Answer",
-              text: `${t("page-layer-2-faq-ExpandableCard-2-description-1")} ${t("page-layer-2-faq-ExpandableCard-2-description-2")}`,
+              text: `${t("page-layer-2-faq-ExpandableCard-2-description-1")} ${t("page-layer-2-faq-ExpandableCard-2-link")}${t("page-layer-2-period")} ${t("page-layer-2-faq-ExpandableCard-2-description-2")}`,
             },
           },
           {

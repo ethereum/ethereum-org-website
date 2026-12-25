@@ -22,6 +22,7 @@ export default async function OpenSourcePageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-open-source")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/open-source/`)
 
@@ -66,15 +67,15 @@ export default async function OpenSourcePageJsonLD({
         about: [
           {
             "@type": "Thing",
-            name: "Open source software",
-            description:
-              "Software whose source code is public for anyone to run, study, share, and improve",
+            name: tCommon("open-source"),
+            description: t
+              .raw("page-open-source-summary-item-1")
+              .replace(/<[^>]*>/g, ""),
           },
           {
             "@type": "Thing",
             name: "Ethereum",
-            description:
-              "A decentralized platform for applications and digital economies powered by smart contracts",
+            description: tCommon("site-description"),
           },
         ],
         dateModified: lastEditDate,

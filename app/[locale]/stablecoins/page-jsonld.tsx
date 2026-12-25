@@ -55,9 +55,8 @@ export default async function StablecoinsPageJsonLD({ locale, contributors }) {
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Stablecoins",
-          description:
-            "Digital currencies pegged to stable assets like the US dollar",
+          name: t("page-stablecoins-title"),
+          description: t("page-stablecoins-hero-subtitle"),
         },
       },
     ],

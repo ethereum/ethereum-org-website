@@ -22,6 +22,7 @@ export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-ethereum-history-founder-and-ownership")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(
     locale,
@@ -77,20 +78,23 @@ export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
           {
             "@type": "Thing",
             name: "Ethereum",
-            description:
-              "A decentralized platform for applications and digital economies powered by smart contracts",
+            description: tCommon("site-description"),
           },
           {
             "@type": "Person",
             name: "Vitalik Buterin",
-            description:
-              "The founder of Ethereum who conceived the idea in late 2013 and published the Ethereum whitepaper in 2014",
+            description: t
+              .raw(
+                "page-ethereum-history-founder-and-ownership-who-founded-ethereum-launch-description-1"
+              )
+              .replace(/<[^>]*>/g, ""),
           },
           {
             "@type": "Thing",
-            name: "Blockchain History",
-            description:
-              "The historical development and launch of the Ethereum blockchain network",
+            name: t("page-ethereum-history-founder-and-ownership-title"),
+            description: t(
+              "page-ethereum-history-founder-and-ownership-meta-description"
+            ),
           },
         ],
         dateModified: lastEditDate,

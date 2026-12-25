@@ -63,9 +63,8 @@ export default async function RoadmapPageJsonLD({
         contributor: contributorList,
         about: {
           "@type": "Thing",
-          name: "Ethereum Roadmap",
-          description:
-            "The future development and upgrade path of the Ethereum blockchain",
+          name: t("page-roadmap-title"),
+          description: t("page-roadmap-meta-description"),
         },
       },
       {
