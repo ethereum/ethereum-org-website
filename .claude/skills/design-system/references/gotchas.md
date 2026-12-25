@@ -138,7 +138,7 @@ Use logical equivalents: `inset-s-`, `inset-e-`, `ms-`, `me-`, `ps-`, `pe-`. The
 
 The root layout ships only `common`. A nested `I18nProvider` keeps the outer namespaces and adds its own, so pass just the ones the client components inside it need (e.g. `glossary-tooltip`) and don't re-list `common`.
 
-**Always include every namespace the subtree needs, `common` included.** The markdown route models this: `getRequiredNamespacesForPage` starts from `baseNamespaces = ["common"]` and adds the rest. The tell for a missing namespace is lowercase, hyphenated key-tail text where a label belongs -- and it only shows after hydration, since server rendering resolves messages from the request context regardless.
+The tell for a missing namespace is lowercase, hyphenated key-tail text where a label belongs, in the server-rendered HTML as well as after hydration.
 
 ### `toLocaleString` / `Intl.NumberFormat` without locale wrappers
 
