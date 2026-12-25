@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Prose with a clamped line count and a Show more / Show less toggle. `maxLines` accepts 1-4 (the values supported by `LINE_CLAMP_CLASS_MAPPING`). The toggle button is always rendered; click to expand or collapse.",
+          "Prose with a clamped line count and a Show more / Show less toggle. `maxLines` sets the line count (default 2). The toggle button is always rendered; click to expand or collapse.",
       },
     },
   },
@@ -37,39 +37,11 @@ export const Default: Story = {
   ),
 }
 
-export const OneLine: Story = {
-  args: { children: LONG_TEXT, maxLines: 1 },
-  render: (args) => (
-    <div className="w-[480px]">
-      <TruncatedText {...args} />
-    </div>
-  ),
-}
-
-export const ThreeLines: Story = {
-  args: { children: LONG_TEXT, maxLines: 3 },
-  render: (args) => (
-    <div className="w-[480px]">
-      <TruncatedText {...args} />
-    </div>
-  ),
-}
-
-export const FourLines: Story = {
-  args: { children: LONG_TEXT, maxLines: 4 },
-  render: (args) => (
-    <div className="w-[480px]">
-      <TruncatedText {...args} />
-    </div>
-  ),
-}
-
 export const LineCounts: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          "All four supported `maxLines` values side-by-side for visual comparison.",
+        story: "`maxLines` from 1 to 4 side-by-side for visual comparison.",
       },
     },
   },

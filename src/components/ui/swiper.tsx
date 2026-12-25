@@ -157,9 +157,6 @@ const Swiper = React.forwardRef<SwiperRef, SwiperProps>(
         }}
         keyboard
         modules={[Navigation, Pagination, Keyboard, EffectCards, Grid]}
-        slidesPerView={1}
-        slidesPerGroup={1}
-        lazyPreloadPrevNext={0}
         className={cn(variants({ navigationPlacement, className }))}
         {...props}
       >

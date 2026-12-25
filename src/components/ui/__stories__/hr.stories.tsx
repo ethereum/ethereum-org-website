@@ -39,19 +39,3 @@ export const Default: Story = {
     </div>
   ),
 }
-
-export const Indented: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`position="indent"` insets both ends by the responsive page gutter (`mx-page`). Only for a full-bleed rule -- inside an already-padded section it doubles the gutter. The inset uses margin, not padding: a default `HR` draws its line as the top border, which spans the full border-box and ignores padding.',
-      },
-    },
-  },
-  render: () => (
-    <div className="w-full">
-      <HR position="indent" />
-    </div>
-  ),
-}

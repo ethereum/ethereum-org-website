@@ -7,7 +7,6 @@ import {
   Fragment,
   isValidElement,
   type ReactElement,
-  useMemo,
 } from "react"
 import { Slot } from "@radix-ui/react-slot"
 
@@ -41,38 +40,32 @@ const Center = forwardRef<FlexElement, FlexProps>(
 
 Center.displayName = "Center"
 
-type StackProps = FlexProps & { separator?: ReactElement<unknown> }
+type StackProps = FlexProps & {
+  separator?: ReactElement<{ className?: string }>
+}
 
 const Stack = forwardRef<FlexElement, StackProps>(
   ({ className, separator, children, asChild, ...props }, ref) => {
-    const cloneChildren = useMemo(() => {
+    const withSeparators = () => {
       if (asChild || !separator) return children
 
-      const validChildren = Children.toArray(children).filter((child) =>
-        isValidElement(child)
-      )
+      const sep = cloneElement(separator, {
+        className: cn(
+          separator.props.className,
+          "size-auto border self-stretch"
+        ),
+      })
 
-      const sep = cloneElement(
-        separator as ReactElement<{ className?: string }>,
-        {
-          className: cn(
-            (separator as ReactElement<{ className?: string }>).props.className,
-            "size-auto border self-stretch"
-          ),
-        }
-      )
-
-      return validChildren.map((child, index) => {
-        const key = typeof child.key !== "undefined" ? child.key : index
-
-        return (
-          <Fragment key={key}>
+      return Children.toArray(children)
+        .filter((child) => isValidElement(child))
+        .map((child, index) => (
+          <Fragment key={child.key}>
             {index === 0 ? null : sep}
             {child}
           </Fragment>
-        )
-      })
-    }, [separator, children, asChild])
+        ))
+    }
+
     return (
       <Flex
         ref={ref}
@@ -80,7 +73,7 @@ const Stack = forwardRef<FlexElement, StackProps>(
         asChild={asChild}
         {...props}
       >
-        {cloneChildren}
+        {withSeparators()}
       </Flex>
     )
   }

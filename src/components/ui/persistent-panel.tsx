@@ -12,9 +12,7 @@ interface PersistentPanelProps {
   onOpenChange?: (open: boolean) => void
   /** Ref to the trigger element - focus returns here on close */
   triggerRef?: React.RefObject<HTMLElement | null>
-  /** Accessible label for the dialog */
   "aria-label"?: string
-  /** Test ID for the dialog */
   "data-testid"?: string
 }
 
@@ -46,10 +44,8 @@ const PersistentPanel = ({
   // Track CSS visibility state for animations (separate from open to allow animation timing)
   const [showContent, setShowContent] = React.useState(false)
 
-  const overlayRef = React.useRef<HTMLDivElement>(null)
   const contentRef = React.useRef<HTMLDivElement>(null)
 
-  // Mount component on first open
   React.useEffect(() => {
     if (open && !isMounted) {
       setIsMounted(true)
@@ -73,14 +69,6 @@ const PersistentPanel = ({
     }
   }, [open, isMounted])
 
-  // Handle overlay click to close
-  const handleOverlayClick = (e: React.MouseEvent) => {
-    if (e.target === overlayRef.current && onOpenChange) {
-      onOpenChange(false)
-    }
-  }
-
-  // Handle escape key
   React.useEffect(() => {
     if (!isMounted || !open) return
 
@@ -94,7 +82,6 @@ const PersistentPanel = ({
     return () => document.removeEventListener("keydown", handleEscape)
   }, [isMounted, open, onOpenChange])
 
-  // Lock body scroll when panel is visible
   React.useEffect(() => {
     if (!isMounted || !showContent) return
 
@@ -128,7 +115,6 @@ const PersistentPanel = ({
     }
   }, [showContent, triggerRef])
 
-  // Don't render until first open
   if (!isMounted) {
     return null
   }
@@ -144,7 +130,6 @@ const PersistentPanel = ({
     side === "right" && "inset-y-0 right-0 h-full w-full sm:max-w-lg",
     side === "top" && "inset-x-0 top-0",
     side === "bottom" && "inset-x-0 bottom-0",
-    // Slide animations based on visibility
     side === "left" && (showContent ? "translate-x-0" : "-translate-x-full"),
     side === "right" && (showContent ? "translate-x-0" : "translate-x-full"),
     side === "top" && (showContent ? "translate-y-0" : "-translate-y-full"),
@@ -155,9 +140,8 @@ const PersistentPanel = ({
   return createPortal(
     <>
       <div
-        ref={overlayRef}
         className={overlayClasses}
-        onClick={handleOverlayClick}
+        onClick={() => onOpenChange?.(false)}
         aria-hidden="true"
       />
 

@@ -131,9 +131,7 @@ Top-level `<section>` wrapper with scroll-margin pre-set for sticky-nav offset.
 
 **Common usage**: high-level `Section` with an `id` (for hash navigation) and a `space-y-n` class for vertical rhythm. Don't try to convert page sections into flex containers unless the layout calls for it -- vertical stacking with `space-y-*` is the dominant pattern across the site.
 
-**Sub-components** (`SectionBanner`, `SectionContent`, `SectionHeader`, `SectionTag`): exist in the file but are only meaningfully used on the homepage. Other pages tend to compose `Section` with raw heading + content. Don't reach for the sub-components for new work without confirming the homepage pattern is what you want.
-
-> File header has a `// TODO: Add to design system` comment -- vestigial from prior DS attempts; the component is stable, ignore the TODO.
+**Sub-components** (`SectionContent`, `SectionHeader`, `SectionTag`): exist in the file but are only meaningfully used on the homepage. Other pages tend to compose `Section` with raw heading + content. Don't reach for the sub-components for new work without confirming the homepage pattern is what you want.
 
 ### `Flex` / `Center` / `Stack` / `HStack` / `VStack`
 
@@ -204,7 +202,6 @@ Higher-level convenience for typical modal needs. `tv` slots with `size` and `va
 ```tsx
 <Modal
   title="Are you sure?"
-  actionButton={{ label: "Confirm", onClick: handleConfirm }}
   isOpen={isOpen}
   setIsOpen={setIsOpen}
 >
@@ -213,7 +210,7 @@ Higher-level convenience for typical modal needs. `tv` slots with `size` and `va
 ```
 
 **`size`**: `md | lg | xl`
-**`variant`**: `simulator | unstyled`
+**`variant`**: `simulator | stacked`
 
 **`fullscreenMobile`**: boolean. Full-bleed below `md` (no overlay padding, no max-width, no radius); identical to the default above `md`. For stepped or long-form dialogs where a centered card at phone width is just a worse page.
 
@@ -464,7 +461,6 @@ import {
   AvatarBase,
   AvatarImage,
   AvatarFallback,
-  AvatarGroup,
 } from "@/components/ui/avatar"
 ```
 
@@ -555,14 +551,12 @@ Wraps `Loader2` from Lucide.
 import HR from "@/components/ui/hr" // default export
 ```
 
-The canonical horizontal rule, also wired as the `hr` MDX element. Always carries `my-space-3x` vertical rhythm. Default (no props) is a plain full-width rule. Two optional axes:
+The canonical horizontal rule, also wired as the `hr` MDX element. Always carries `my-space-3x` vertical rhythm. Default (no props) is a plain full-width rule. One optional axis:
 
 - **`variant`**: `narrow` -- the short legacy purple bar (`h-1 w-1/10 bg-primary-high-contrast`). **Deprecated direction** (per design); it exists only to back the `Divider` wrapper. Don't reach for it in new work -- a plain `<HR />` is the going-forward separator.
-- **`position`**: `indent` -- insets both sides by the responsive `page` padding token via `mx-page` (`--spacing-page`, the same `--page-pad` used for page gutters). Use margin (`mx-`), not padding (`px-`): a default `HR` renders its line as the top border, which spans the full border-box and ignores padding -- only margin shortens it. Only for a full-bleed `HR`; skip it when the rule already sits inside a padded section (e.g. a `px-page` `Section`), or you'll double the gutter.
 
 ```tsx
 <HR />               // plain full-width rule
-<HR position="indent" /> // inset on both sides by the page gutter
 ```
 
 **`Divider` is deprecated** -- a thin `forwardRef` wrapper that renders `<HR variant="narrow" />`, kept only for backward compatibility and exported (named) from the same file: `import { Divider } from "@/components/ui/hr"`. Don't introduce new `Divider` usage; reach for `HR` directly. For plain section separation, a border on a following element (`border-t border-border`) is still lighter than rendering a rule.
@@ -649,7 +643,7 @@ import TerminalTypewriter from "@/components/ui/terminal-typewriter"
 import TruncatedText from "@/components/ui/TruncatedText"
 ```
 
-`"use client"`. Show-more/show-less expansion. Uses `LINE_CLAMP_CLASS_MAPPING` constant -- pass an integer line count via prop.
+`"use client"`. Show-more/show-less expansion. Pass an integer line count via `maxLines` (default 2).
 
 ### `Chart`
 

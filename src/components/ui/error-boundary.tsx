@@ -14,8 +14,7 @@ type ErrorBoundaryState = {
 
 /**
  * Generic error boundary component.
- * Class component is required — React 18 has no hook equivalent for
- * getDerivedStateFromError.
+ * Must be a class: React has no hook for getDerivedStateFromError.
  *
  * Usage:
  * ```tsx

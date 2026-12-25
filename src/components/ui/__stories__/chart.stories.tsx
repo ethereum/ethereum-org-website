@@ -23,10 +23,16 @@ import {
   ChartTooltipContent,
 } from "../chart"
 
+const monthlyConfig = {
+  mainnet: { label: "Mainnet", color: "hsl(var(--primary))" },
+  l2: { label: "Layer 2", color: "hsl(var(--accent-a))" },
+} satisfies ChartConfig
+
 const meta = {
   title: "UI / Data Display / Chart",
   component: ChartContainer,
   tags: ["autodocs"],
+  args: { config: monthlyConfig, children: <></> },
   parameters: {
     chromatic: { disableSnapshot: true },
     docs: {
@@ -51,19 +57,9 @@ const monthlyData = [
   { month: "Jun", mainnet: 214, l2: 140 },
 ]
 
-const monthlyConfig = {
-  mainnet: { label: "Mainnet", color: "hsl(var(--primary))" },
-  l2: { label: "Layer 2", color: "hsl(var(--accent-a))" },
-} satisfies ChartConfig
-
 export const BarUsage: Story = {
-  args: { config: monthlyConfig, children: <></> },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={monthlyConfig}
-      className="h-[280px] w-[640px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[640px]">
       <BarChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
@@ -78,13 +74,8 @@ export const BarUsage: Story = {
 }
 
 export const LineUsage: Story = {
-  args: { config: monthlyConfig, children: <></> },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={monthlyConfig}
-      className="h-[280px] w-[640px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[640px]">
       <LineChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
@@ -109,13 +100,8 @@ export const LineUsage: Story = {
 }
 
 export const AreaUsage: Story = {
-  args: { config: monthlyConfig, children: <></> },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={monthlyConfig}
-      className="h-[280px] w-[640px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[640px]">
       <AreaChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
@@ -158,13 +144,9 @@ const pieConfig = {
 } satisfies ChartConfig
 
 export const PieUsage: Story = {
-  args: { config: pieConfig, children: <></> },
+  args: { config: pieConfig },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={pieConfig}
-      className="h-[280px] w-[420px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[420px]">
       <PieChart>
         <ChartTooltip content={<ChartTooltipContent hideLabel />} />
         <ChartLegend content={<ChartLegendContent />} />
@@ -179,7 +161,6 @@ export const PieUsage: Story = {
 }
 
 export const TooltipIndicators: Story = {
-  args: { config: monthlyConfig, children: <></> },
   parameters: {
     docs: {
       description: {
@@ -189,11 +170,7 @@ export const TooltipIndicators: Story = {
     },
   },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={monthlyConfig}
-      className="h-[280px] w-[640px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[640px]">
       <BarChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
@@ -207,7 +184,6 @@ export const TooltipIndicators: Story = {
 }
 
 export const HiddenLabel: Story = {
-  args: { config: monthlyConfig, children: <></> },
   parameters: {
     docs: {
       description: {
@@ -217,11 +193,7 @@ export const HiddenLabel: Story = {
     },
   },
   render: (args) => (
-    <ChartContainer
-      {...args}
-      config={monthlyConfig}
-      className="h-[280px] w-[640px]"
-    >
+    <ChartContainer {...args} className="h-[280px] w-[640px]">
       <BarChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />

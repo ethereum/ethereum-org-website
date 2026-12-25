@@ -142,15 +142,12 @@ Tag.displayName = "Tag"
 
 export interface TagButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof tagVariants> {
-  asChild?: boolean
-}
+    VariantProps<typeof tagVariants> {}
 
 const TagButton = forwardRef<HTMLButtonElement, TagButtonProps>(
-  ({ className, asChild, variant, status, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
+  ({ className, variant, status, ...props }, ref) => {
     return (
-      <Comp
+      <button
         ref={ref}
         className={cn(
           "hover:shadow-[2px_2px] focus-visible:outline-4 focus-visible:-outline-offset-1 focus-visible:outline-inherit",
