@@ -113,7 +113,6 @@ const ProofCheckWidget = ({ onComplete }: WidgetProps) => {
         <Button
           variant="ghost"
           onClick={toggleTamper}
-          aria-pressed={tampered}
           className={chunkyButtonSecondary}
         >
           {tampered ? (
