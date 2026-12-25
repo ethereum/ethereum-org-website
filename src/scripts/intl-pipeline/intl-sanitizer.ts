@@ -18,6 +18,7 @@ import {
   FENCE_SPLIT_RE,
   FENCED_BLOCK_RE,
   fenceLanguage,
+  INLINE_CODE_RE,
   PROSE_FENCE_TAGS,
   proseLineMask,
   replaceOutsideInlineCode,
@@ -51,6 +52,7 @@ async function loadFranc(): Promise<void> {
 
 const ROOT = process.cwd()
 const CONTENT_ROOT = path.join(ROOT, "public", "content")
+const INTL_ROOT = path.join(ROOT, "src", "intl")
 
 const BLOCK_HTML_TAGS = [
   "section",
@@ -331,7 +333,11 @@ function fixMissingOpeningSup(content: string): {
     // Use negative lookbehind for <sup>
     parts[i] = parts[i].replace(
       /(?<!<sup>)(\[[^\]]+\]\([^)]+\)<\/sup>)/g,
-      (_, group) => {
+      (group: string, _: string, offset: number) => {
+        // `<sup>[1](#a), [2](#b)</sup>`: the opener is further up the line
+        const before = parts.slice(0, i).join("") + parts[i].slice(0, offset)
+        const line = before.slice(before.lastIndexOf("\n") + 1)
+        if (line.lastIndexOf("<sup") > line.lastIndexOf("</sup>")) return group
         fixCount++
         return `<sup>${group}`
       }
@@ -372,15 +378,19 @@ function fixMergedSupDigits(
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
 
-    // Find <sup>DIGITS</sup> where DIGITS matches a merged base+exp from English
-    parts[i] = parts[i].replace(/<sup>(\d+)<\/sup>/g, (match, digits) => {
-      const eng = engExponents.find((e) => e.merged === digits)
-      if (eng) {
-        fixCount++
-        return `${eng.base}<sup>${eng.exp}</sup>`
+    // Find <sup>DIGITS</sup> where DIGITS matches a merged base+exp from English.
+    // A digit before the tag is the base, so nothing was merged.
+    parts[i] = parts[i].replace(
+      /(?<!\d)<sup>(\d+)<\/sup>/g,
+      (match, digits) => {
+        const eng = engExponents.find((e) => e.merged === digits)
+        if (eng) {
+          fixCount++
+          return `${eng.base}<sup>${eng.exp}</sup>`
+        }
+        return match
       }
-      return match
-    })
+    )
   }
 
   return { content: parts.join(""), fixCount }
@@ -473,24 +483,16 @@ function fixCrowdinNumberedTags(
     if (i % 2 === 1) continue // Skip code blocks
 
     for (const [num, tags] of tagMap) {
-      // Replace </N>text<N> (inverted) or </N>text&lt;N> (inverted + escaped)
-      const invertedRe = new RegExp(
-        `</${num}>([\\s\\S]*?)(?:&lt;${num}>|<${num}>)`,
+      // <N>text</N>, or </N>text<N> (inverted), whichever comes first: one
+      // left-to-right pass, so a closer never pairs with the next tag's opener
+      const opener = `(?:&lt;|<)${num}>`
+      const pairRe = new RegExp(
+        `${opener}([\\s\\S]*?)</${num}>|</${num}>([\\s\\S]*?)${opener}`,
         "g"
       )
-      parts[i] = parts[i].replace(invertedRe, (_, inner) => {
+      parts[i] = parts[i].replace(pairRe, (_, inner, inverted) => {
         fixCount++
-        return `${tags.open}${inner}${tags.close}`
-      })
-
-      // Replace <N>text</N> (correct order but numbered)
-      const normalRe = new RegExp(
-        `(?:&lt;${num}>|<${num}>)([\\s\\S]*?)</${num}>`,
-        "g"
-      )
-      parts[i] = parts[i].replace(normalRe, (_, inner) => {
-        fixCount++
-        return `${tags.open}${inner}${tags.close}`
+        return `${tags.open}${inner ?? inverted}${tags.close}`
       })
     }
   }
@@ -523,7 +525,9 @@ function fixSplitBoldMarkers(content: string): {
     for (let j = 0; j < lines.length; j++) {
       // Match: **text1.** text2.\*\* on the same line
       // Opening ** at start/after whitespace, premature ** close, then escaped \*\* at end
-      const re = /(\*\*)((?:(?!\*\*).)+?)\*\*((?:(?!\\\*\\\*).)+?)\\\*\\\*/g
+      // An escaped \*\* between digits is an exponent (2\*\*256), not a marker
+      const re =
+        /(\*\*)((?:(?!\*\*).)+?)\*\*((?:(?<=\d)\\\*\\\*(?=\d)|(?!\\\*\\\*).)+?)(?!(?<=\d)\\\*\\\*\d)\\\*\\\*/g
       lines[j] = lines[j].replace(re, (_, open, inner1, inner2) => {
         fixCount++
         return `${open}${inner1}${inner2}**`
@@ -694,7 +698,7 @@ function restoreStrippedAbbreviations(
 
   if (fixCount === 0) return { content: translatedContent, fixCount: 0 }
 
-  const content = translatedContent.replace(fmRe, `---\n${transFm}\n---`)
+  const content = translatedContent.replace(fmRe, () => `---\n${transFm}\n---`)
   return { content, fixCount }
 }
 
@@ -1097,7 +1101,7 @@ function fixBrandTags(
 
   const content = translatedContent.replace(
     frontmatterRe,
-    `---\n${updatedFm}\n---`
+    () => `---\n${updatedFm}\n---`
   )
 
   return { content, fixCount }
@@ -1975,13 +1979,19 @@ function fixBrokenMarkdownLinks(content: string): {
 } {
   let fixCount = 0
 
-  // Match ] followed by space(s) then ( - this breaks markdown links
-  const result = content.replace(/\]\s+\(/g, () => {
-    fixCount++
-    return "]("
-  })
+  const parts = content.split(CODE_SPLIT_RE)
+  for (let i = 0; i < parts.length; i += 2) {
+    // Only when the parentheses hold a URL, path or anchor: `[1] (note)` is prose
+    parts[i] = parts[i].replace(
+      /\][^\S\n]+(?=\((?:https?:\/\/|mailto:|\.{0,2}\/|<|#(?!\d+\)))[^\s]*(?:\s+"[^"\n]*")?\))/g,
+      () => {
+        fixCount++
+        return "]"
+      }
+    )
+  }
 
-  return { content: result, fixCount }
+  return { content: parts.join(""), fixCount }
 }
 
 /**
@@ -2136,6 +2146,8 @@ function fixMissingLinkBrackets(
   // Extract all markdown links from English
   const englishLinkRe = /\[([^\]]+)\]\(([^)]+)\)/g
   const englishHrefs: string[] = []
+  const linkCount = (text: string, href: string) =>
+    text.split(`](${href})`).length - 1
   let linkMatch
   while ((linkMatch = englishLinkRe.exec(englishContent))) {
     englishHrefs.push(linkMatch[2])
@@ -2149,6 +2161,12 @@ function fixMissingLinkBrackets(
   const parts = translatedContent.split(CODE_SPLIT_RE)
   let fixCount = 0
 
+  // Checked on the whole document: a tag can contain a code span
+  const inTagAttribute = (part: number, pos: number) => {
+    const before = parts.slice(0, part).join("")
+    return insideQuotedTagValue(before + parts[part], before.length + pos)
+  }
+
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
 
@@ -2159,6 +2177,11 @@ function fixMissingLinkBrackets(
 
       // Skip if translation already has this href in a proper link
       if (parts[i].includes(`](${href})`)) continue
+      if (!parts[i].includes(href)) continue
+      // Every English link to it is there, so this mention is something else
+      if (linkCount(parts.join(""), href) >= linkCount(englishContent, href)) {
+        continue
+      }
 
       const escapedHref = escapeRegex(href)
 
@@ -2168,6 +2191,7 @@ function fixMissingLinkBrackets(
       let pMatch
       while ((pMatch = parenPattern.exec(parts[i]))) {
         const parenPos = pMatch.index
+        if (inTagAttribute(i, parenPos)) continue
         // Walk backwards to find link text start
         const textStart = findLinkTextStart(parts[i], parenPos)
         const linkText = parts[i].substring(textStart, parenPos).trim()
@@ -2194,6 +2218,7 @@ function fixMissingLinkBrackets(
           hrefPos
         )
         if (precedingChars.includes("](")) continue
+        if (inTagAttribute(i, hrefPos)) continue
 
         const textStart = findLinkTextStart(parts[i], hrefPos)
         const linkText = parts[i].substring(textStart, hrefPos).trim()
@@ -2268,13 +2293,13 @@ interface HeaderInfo {
   level: number // Number of # symbols
   text: string // Header text (translated or English)
   id: string // Custom ID from {#id}, empty if none
-  fullMatch: string // Full matched string for replacement
+  line: number // 0-based line index
 }
 
 function extractHeaderStructure(md: string): HeaderInfo[] {
   const headers: HeaderInfo[] = []
   let inFence = false
-  for (const line of md.split("\n")) {
+  for (const [index, line] of md.split("\n").entries()) {
     if (line.startsWith("```")) {
       inFence = !inFence
       continue
@@ -2286,7 +2311,7 @@ function extractHeaderStructure(md: string): HeaderInfo[] {
         level: m[1].length,
         text: m[2].trim(),
         id: (m[3] || "").trim(),
-        fullMatch: m[0],
+        line: index,
       })
     }
   }
@@ -2389,7 +2414,7 @@ function syncHeaderIdsWithEnglish(
     return translatedMd
   }
 
-  let result = translatedMd
+  const lines = translatedMd.split("\n")
   // Match headers by index - same position = same semantic header
   for (let i = 0; i < translatedHeaders.length; i++) {
     const translatedHeader = translatedHeaders[i]
@@ -2404,13 +2429,11 @@ function syncHeaderIdsWithEnglish(
 
     // Replace the translated header's ID with the English ID (ASCII-normalized)
     const asciiId = toAsciiId(englishHeader.id)
-    const updatedHeader = `${"#".repeat(translatedHeader.level)} ${translatedHeader.text} {#${asciiId}}`
-
-    // Use a more specific replacement to avoid affecting other occurrences
-    result = result.replace(translatedHeader.fullMatch, updatedHeader)
+    lines[translatedHeader.line] =
+      `${"#".repeat(translatedHeader.level)} ${translatedHeader.text} {#${asciiId}}`
   }
 
-  return result
+  return lines.join("\n")
 }
 
 /** Predicate: does an offset of `md` fall inside a code fence or inline code? */
@@ -2765,9 +2788,11 @@ function repairUnclosedBackticks(
 ): { content: string; fixCount: number } {
   const translatedLines = translatedMd.split("\n")
   const englishLines = englishMd.split("\n")
+  const prose = proseLineMask(translatedLines)
   let fixCount = 0
 
   for (let i = 0; i < translatedLines.length; i++) {
+    if (!prose[i]) continue
     const line = translatedLines[i]
     const backtickCount = (line.match(/`/g) || []).length
 
@@ -2777,6 +2802,7 @@ function repairUnclosedBackticks(
       line.includes("<") &&
       !line.includes("```")
     ) {
+      let repaired = false
       // Try to find a matching English line with similar structure
       for (const engLine of englishLines) {
         // Look for English lines with balanced backticks containing similar patterns
@@ -2810,13 +2836,14 @@ function repairUnclosedBackticks(
                       .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
                       .replace(/\s+/g, "\\s*")
                 ),
-                "`" + engCode + "`"
+                () => "`" + engCode + "`"
               )
+              repaired = true
               fixCount++
               break
             }
           }
-          if (fixCount > 0) break
+          if (repaired) break
         }
       }
     }
@@ -2843,6 +2870,7 @@ function fixCrowdinSplitBackticks(
 ): { content: string; fixCount: number } {
   const translatedLines = translatedMd.split("\n")
   const englishLines = englishMd.split("\n")
+  const prose = proseLineMask(translatedLines)
   let fixCount = 0
 
   // Extract all inline code spans from English
@@ -2856,12 +2884,13 @@ function fixCrowdinSplitBackticks(
   }
 
   for (let i = 0; i < translatedLines.length; i++) {
+    if (!prose[i]) continue
     const line = translatedLines[i]
-    if (line.startsWith("```") || line.startsWith("~~~")) continue
     // A premature close leaves an odd backtick count; on an even line the gap
     // between two correct spans would otherwise read as a split span.
     if ((line.match(/`/g) ?? []).length % 2 === 0) continue
 
+    let repaired = false
     for (const engCode of engCodeSpans) {
       // Build a pattern that matches the English code content split by
       // a premature backtick close+reopen: `part1` part2`
@@ -2877,12 +2906,16 @@ function fixCrowdinSplitBackticks(
           "`" + prefixEsc + "`\\s*" + suffixEsc + "`"
         )
         if (splitPattern.test(line)) {
-          translatedLines[i] = line.replace(splitPattern, "`" + engCode + "`")
+          translatedLines[i] = line.replace(
+            splitPattern,
+            () => "`" + engCode + "`"
+          )
+          repaired = true
           fixCount++
           break
         }
       }
-      if (fixCount > 0) break
+      if (repaired) break
     }
   }
 
@@ -3439,6 +3472,21 @@ function fixMangledDocLinks(content: string): {
 }
 
 /**
+ * True for a value that opens with a quoted word (`"A" gegen "B"`), which YAML
+ * rejects. An even quote count tells it from one outer pair around an
+ * apostrophe (`'the users' keys'`).
+ */
+function opensWithQuotedWord(value: string): boolean {
+  const quote = value[0]
+  if (quote !== '"' && quote !== "'") return false
+  if (/^(?:"(?:[^"\\]|\\.)*"|'(?:[^']|'')*')$/.test(value)) return false
+  return (
+    value.split(quote).length % 2 === 1 &&
+    /^(["'])(?:(?!\1)[^\\])*[^\s\\]\1[^\p{L}\p{N}"'\\]\s*\S/u.test(value)
+  )
+}
+
+/**
  * Wrap frontmatter string values in double quotes when they contain characters
  * that break YAML parsing: non-ASCII characters, colon-space (`: `), or
  * space-hash (` #`) sequences.
@@ -3484,9 +3532,11 @@ function quoteFrontmatterNonAscii(content: string): {
       }
 
       // Skip if already quoted (starts and ends with matching quotes)
+      const quotedWord = opensWithQuotedWord(trimmedValue)
       if (
-        (trimmedValue.startsWith('"') && trimmedValue.endsWith('"')) ||
-        (trimmedValue.startsWith("'") && trimmedValue.endsWith("'"))
+        !quotedWord &&
+        ((trimmedValue.startsWith('"') && trimmedValue.endsWith('"')) ||
+          (trimmedValue.startsWith("'") && trimmedValue.endsWith("'")))
       ) {
         continue
       }
@@ -3507,7 +3557,9 @@ function quoteFrontmatterNonAscii(content: string): {
       // 2. Contains YAML-special sequences that break parsing
       //    - `: ` (colon-space) triggers nested mapping error
       //    - ` #` (space-hash) triggers inline comment
+      // 3. Opens with a quoted word
       const needsQuoting =
+        quotedWord ||
         // eslint-disable-next-line no-control-regex
         /[^\x00-\x7F]/.test(value) ||
         /: /.test(trimmedValue) ||
@@ -3560,7 +3612,7 @@ const CROSS_SCRIPT_DETECTORS: Record<
     name: "Devanagari/CJK/Cyrillic/Arabic",
     pattern: /[\u0900-\u097F\u4E00-\u9FFF\u0400-\u04FF\u0600-\u06FF]/g,
   },
-  pt: {
+  "pt-br": {
     name: "Devanagari/CJK/Cyrillic/Arabic",
     pattern: /[\u0900-\u097F\u4E00-\u9FFF\u0400-\u04FF\u0600-\u06FF]/g,
   },
@@ -3617,6 +3669,10 @@ const CROSS_SCRIPT_DETECTORS: Record<
     pattern: /[\u0900-\u097F\u0600-\u06FF\u0400-\u04FF]/g,
   },
   ko: {
+    name: "Devanagari/Arabic/Cyrillic",
+    pattern: /[\u0900-\u097F\u0600-\u06FF\u0400-\u04FF]/g,
+  },
+  zh: {
     name: "Devanagari/Arabic/Cyrillic",
     pattern: /[\u0900-\u097F\u0600-\u06FF\u0400-\u04FF]/g,
   },
@@ -3838,8 +3894,6 @@ function fixBareRtlValues(
   const frontmatter = fmMatch ? fmMatch[1] : ""
   let body = fmMatch ? content.slice(frontmatter.length) : content
 
-  const parts = body.split(RTL_SKIP_PATTERN)
-
   // Common Latin units that appear after numbers in ethereum.org content
   const UNITS =
     "ETH|BTC|Gwei|gwei|Wei|wei|USD|EUR|GBP|MB|GB|TB|KB|TH\\/s|MH\\/s|GH\\/s|APR|APY"
@@ -3848,12 +3902,14 @@ function fixBareRtlValues(
 
   // Pattern 1: Currency with $ symbol ($100,000, $2,500 USD)
   const currencyRe =
-    /(?<!<span dir="ltr">)(\$\d[\d,.]*(?:\s*(?:USD|EUR|GBP))?)(?!\s*<\/span>)/g
+    /(?<!<span dir="ltr">)(\$\d[\d,.]*(?:[^\S\n]*(?:USD|EUR|GBP)\b)?)(?!\s*<\/span>)/g
 
-  // Pattern 2: Number + Latin unit (32 ETH, 100 Gwei, 2 TB, 13s, 24h)
-  // Negative lookbehind for $ prevents double-wrapping currency amounts
+  // Pattern 2: Number or range + Latin unit (32 ETH, 2-3 TB, 13s, 5.x)
+  // The number ends on a digit and shares a line with the unit, so neither a
+  // list marker (`6. USD`) nor part of a word (`L2s`, `ERC-20s`) is wrapped
+  const NUM = "\\d(?:[\\d,.]*\\d)?"
   const numUnitRe = new RegExp(
-    `(?<!<span dir="ltr">)(?<!\\$)(-?\\d[\\d,.]*\\s*(?:${UNITS}|[smh]\\b|x\\b))(?!\\s*<\\/span>)`,
+    `(?<!<span dir="ltr">)(?<![\\w$]|[A-Za-z]-)(-?(?:${NUM}-)?${NUM}(?:\\.x|[^\\S\\n]*(?:${UNITS}|[smhx]))\\b)(?!\\s*<\\/span>)`,
     "g"
   )
 
@@ -3862,40 +3918,24 @@ function fixBareRtlValues(
 
   // Pattern 4: Version/protocol IDs (v1.10.8, EIP-1559, ERC-721)
   const versionRe =
-    /(?<!<span dir="ltr">)((?:v\d+\.\d+(?:\.\d+)*|(?:EIP|ERC|BLS)-\d+))(?!\s*<\/span>)/g
+    /(?<!<span dir="ltr">)(\b(?:v\d+\.\d+(?:\.\d+)*|(?:EIP|ERC|BLS)-\d+)\b)(?!\s*<\/span>)/g
 
   // Pattern 5: Large formatted numbers standing alone (21,000 but not inside other patterns)
   const largeNumRe =
-    /(?<!<span dir="ltr">)(?<!\d)(\d{1,3}(?:,\d{3})+)(?!\s*(?:[a-zA-Z%$]|<\/span>))/g
+    /(?<!<span dir="ltr">)(?<!\d)(\d{1,3}(?:,\d{3})+(?:\.\d+)?)(?![\d,.]*\d|\s*(?:[a-zA-Z%$]|<\/span>))/g
 
-  for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 1) continue // Skip protected zones
-
-    let part = parts[i]
-    part = part.replace(currencyRe, (match) => {
-      fixCount++
-      return `<span dir="ltr">${match}</span>`
-    })
-    part = part.replace(numUnitRe, (match) => {
-      fixCount++
-      return `<span dir="ltr">${match}</span>`
-    })
-    part = part.replace(pctRe, (match) => {
-      fixCount++
-      return `<span dir="ltr">${match}</span>`
-    })
-    part = part.replace(versionRe, (match) => {
-      fixCount++
-      return `<span dir="ltr">${match}</span>`
-    })
-    part = part.replace(largeNumRe, (match) => {
-      fixCount++
-      return `<span dir="ltr">${match}</span>`
-    })
-    parts[i] = part
+  // Split again for each pattern so none reaches into a span added before it
+  for (const re of [currencyRe, numUnitRe, pctRe, versionRe, largeNumRe]) {
+    const parts = body.split(RTL_SKIP_PATTERN)
+    for (let i = 0; i < parts.length; i += 2) {
+      parts[i] = parts[i].replace(re, (match) => {
+        fixCount++
+        return `<span dir="ltr">${match}</span>`
+      })
+    }
+    body = parts.join("")
   }
 
-  body = parts.join("")
   return { content: frontmatter + body, fixCount }
 }
 
@@ -3913,7 +3953,7 @@ function fixUnitOutsideSpan(
 
   const UNITS = "ETH|BTC|Gwei|gwei|Wei|wei|USD|EUR|GBP|MB|GB|TB|KB"
   const re = new RegExp(
-    `(<span dir="ltr">)([^<]+)(<\\/span>)\\s*(${UNITS})`,
+    `(<span dir="ltr">)([^<]+)(<\\/span>)[^\\S\\n]*(${UNITS})\\b`,
     "g"
   )
 
@@ -4049,27 +4089,21 @@ function fixCrossScriptPunctuation(
 
   // Determine the replacement character based on locale script
   let replacement: string
-  if (locale === "ar" || locale === "ur") {
-    replacement = "\u06D4" // Arabic full stop
+  if (locale === "ur") {
+    replacement = "\u06D4" // Urdu full stop
   } else if (locale === "hi" || locale === "mr" || locale === "bn") {
     replacement = "\u0964" // Devanagari danda
   } else {
-    replacement = "." // Latin/Cyrillic/Tamil/Telugu/etc.
+    replacement = "." // Latin/Cyrillic/Arabic/Tamil/Telugu/etc.
   }
 
   let fixCount = 0
   const lines = content.split("\n")
-  let inFencedBlock = false
+  const prose = proseLineMask(lines)
 
   for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+    if (!prose[lineIdx]) continue
     const line = lines[lineIdx]
-
-    // Track fenced code block boundaries
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inFencedBlock = !inFencedBlock
-      continue
-    }
-    if (inFencedBlock) continue
 
     // Split on inline code spans to avoid touching code
     const inlineCodePattern = /(`[^`\n]+`)/g
@@ -4141,16 +4175,11 @@ function fixMisplacedBacktickAroundJsxFragment(content: string): {
 
   // Process line-by-line, skip fenced code blocks
   const lines = content.split("\n")
-  let inFencedBlock = false
+  const prose = proseLineMask(lines)
 
   for (let i = 0; i < lines.length; i++) {
+    if (!prose[i]) continue
     const line = lines[i]
-
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inFencedBlock = !inFencedBlock
-      continue
-    }
-    if (inFencedBlock) continue
 
     // Match: `<content>` </>) or `<content>` \</>) -- backtick closed too early
     // The closing backtick should wrap the </> too.
@@ -4183,17 +4212,11 @@ function escapeMdxAngleBrackets(content: string): {
   // This avoids a global split where a broken backtick on one line
   // (odd count from Crowdin artifacts) cascades to corrupt later lines.
   const lines = content.split("\n")
-  let inFencedBlock = false
+  const prose = proseLineMask(lines)
 
   for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+    if (!prose[lineIdx]) continue
     const line = lines[lineIdx]
-
-    // Track fenced code block boundaries
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inFencedBlock = !inFencedBlock
-      continue
-    }
-    if (inFencedBlock) continue
 
     // Split this single line on inline code spans.
     // Per-line splitting ensures broken backticks don't cascade across lines.
@@ -4273,17 +4296,11 @@ function fixUnclosedParagraphTags(content: string): {
   let fixCount = 0
 
   const lines = content.split("\n")
-  let inFencedBlock = false
+  const prose = proseLineMask(lines)
 
   for (let i = 0; i < lines.length; i++) {
+    if (!prose[i]) continue
     const line = lines[i]
-
-    // Track fenced code block boundaries
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inFencedBlock = !inFencedBlock
-      continue
-    }
-    if (inFencedBlock) continue
 
     const trimmed = line.trim()
     if (!/^<p(\s|>)/.test(trimmed)) continue
@@ -4421,17 +4438,11 @@ function fixAsymmetricBackticks(content: string): {
 } {
   let fixCount = 0
   const lines = content.split("\n")
-  let inFencedBlock = false
+  const prose = proseLineMask(lines)
 
   for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+    if (!prose[lineIdx]) continue
     const line = lines[lineIdx]
-
-    // Track fenced code block boundaries
-    if (/^(`{3,}|~{3,})/.test(line)) {
-      inFencedBlock = !inFencedBlock
-      continue
-    }
-    if (inFencedBlock) continue
 
     // Match single-open, double-close: `content`` (not preceded or followed by `)
     // (?<!`) ensures the opening backtick is single (not part of ``)
@@ -5296,6 +5307,28 @@ function warnExposedMdxTags(content: string): string[] {
   return warnings
 }
 
+/**
+ * Cut the closers at `positions` out of a line, tidying only each cut:
+ * `word.</em>.` leaves one period and `a </em> b` one space.
+ */
+function cutOrphans(line: string, positions: number[], length: number): string {
+  let out = ""
+  let last = 0
+  for (const pos of positions) {
+    out += line.slice(last, pos)
+    last = pos + length
+
+    const mark = out.match(/([.!?,;:])\s*$/)?.[1]
+    const repeated = line.slice(last).match(/^\s*([.!?,;:])(?!\1)/)
+    if (mark && repeated?.[1] === mark) last += repeated[0].length
+
+    const rest = line.slice(last)
+    if (!rest.trim()) out = out.trimEnd()
+    else if (/\s$/.test(out)) last += rest.length - rest.trimStart().length
+  }
+  return out + line.slice(last)
+}
+
 function removeOrphanedClosingTags(content: string): {
   content: string
   fixCount: number
@@ -5318,87 +5351,24 @@ function removeOrphanedClosingTags(content: string): {
       let unclosedFromPrev = 0
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i]
-        // Strip inline code spans for counting only -- tags inside
-        // backticks are literal text, not real HTML
-        const lineForCounting = line.replace(/`[^`\n]+`/g, "")
-        const closeRe = new RegExp(`</${tag}>`, "g")
-        const openRe = new RegExp(`<${tag}[\\s>]`, "g")
-        const closeCount = (lineForCounting.match(closeRe) || []).length
-        const openCount = (lineForCounting.match(openRe) || []).length
+        // Blank out inline code: tags inside backticks are literal text. Same
+        // length, so positions hold for the original line.
+        const masked = line.replace(INLINE_CODE_RE, (c) => " ".repeat(c.length))
 
-        // Scan left-to-right tracking opener/closer balance.
-        // Include carry-over from previous lines (dev) so multi-line
-        // spans are not treated as orphaned.
-        // A closer is orphaned if no unmatched opener precedes it.
-        if (closeCount > 0) {
-          // Build a list of opener and closer positions for this tag
-          const openPosRe = new RegExp(`<${tag}[\\s>]`, "g")
-          const closePosRe = new RegExp(`</${tag}>`, "g")
-          type TagEvent = { pos: number; type: "open" | "close" }
-          const events: TagEvent[] = []
-          let m: RegExpExecArray | null
-          while ((m = openPosRe.exec(lineForCounting)) !== null) {
-            events.push({ pos: m.index, type: "open" })
-          }
-          while ((m = closePosRe.exec(lineForCounting)) !== null) {
-            events.push({ pos: m.index, type: "close" })
-          }
-          events.sort((a, b) => a.pos - b.pos)
-
-          // Walk events left-to-right: closers without a pending opener
-          // are orphans. Start pendingOpeners with carry-over from prev lines.
-          let pendingOpeners = unclosedFromPrev
-          const orphanCloserPositions: number[] = []
-          for (const ev of events) {
-            if (ev.type === "open") {
-              pendingOpeners++
-            } else {
-              if (pendingOpeners > 0) {
-                pendingOpeners-- // Paired
-              } else {
-                orphanCloserPositions.push(ev.pos)
-              }
-            }
-          }
-
-          if (orphanCloserPositions.length > 0) {
-            // Remove orphaned closers from the ORIGINAL line (not lineForCounting)
-            const closeTag = `</${tag}>`
-            // Map orphan positions from lineForCounting to indices in original line
-            const countingPositions: number[] = []
-            const cRe = new RegExp(escapeRegex(closeTag), "g")
-            let cm: RegExpExecArray | null
-            while ((cm = cRe.exec(lineForCounting)) !== null) {
-              countingPositions.push(cm.index)
-            }
-            const toRemoveIndices = new Set(
-              orphanCloserPositions.map((pos) => countingPositions.indexOf(pos))
-            )
-
-            let result = ""
-            let closerIdx = 0
-            const closeReForReplace = new RegExp(escapeRegex(closeTag), "g")
-            let lastEnd = 0
-            let rm: RegExpExecArray | null
-            while ((rm = closeReForReplace.exec(line)) !== null) {
-              if (toRemoveIndices.has(closerIdx)) {
-                result += line.slice(lastEnd, rm.index)
-                lastEnd = rm.index + rm[0].length
-                fixCount++
-              }
-              closerIdx++
-            }
-            result += line.slice(lastEnd)
-            // Collapse doubled punctuation left behind after tag removal
-            // e.g., "word.</em>." becomes "word.." after removal, fix to "word."
-            result = result.replace(/([.!?,;:])(\s*)\1/g, "$1$2")
-            lines[i] = result.replace(/  +/g, " ").trimEnd()
-          }
+        // Scan left-to-right: a closer with no unmatched opener before it, on
+        // this line or carried over from previous ones, is orphaned.
+        const orphanPositions: number[] = []
+        for (const m of masked.matchAll(
+          new RegExp(`<${tag}[\\s>]|</${tag}>`, "g")
+        )) {
+          if (!m[0].startsWith("</")) unclosedFromPrev++
+          else if (unclosedFromPrev > 0) unclosedFromPrev--
+          else orphanPositions.push(m.index)
         }
+        if (orphanPositions.length === 0) continue
 
-        // Update carry-over: unclosed openers from this line
-        const effectiveOpen = openCount + unclosedFromPrev
-        unclosedFromPrev = Math.max(0, effectiveOpen - closeCount)
+        fixCount += orphanPositions.length
+        lines[i] = cutOrphans(line, orphanPositions, `</${tag}>`.length)
       }
       parts[partIdx] = lines.join("\n")
     }
@@ -6417,14 +6387,10 @@ export async function runSanitizer(
         )
       return true
     })
-    const jsonFilePaths = listFiles(CONTENT_ROOT, (f) => {
+    const jsonFilePaths = listFiles(INTL_ROOT, (f) => {
       if (!f.endsWith(".json")) return false
-      if (!f.includes(`${path.sep}translations${path.sep}`)) return false
-      if (effectiveLangs)
-        return effectiveLangs.some((l) =>
-          f.includes(`${path.sep}translations${path.sep}${l}${path.sep}`)
-        )
-      return true
+      const lang = path.relative(INTL_ROOT, f).split(path.sep)[0]
+      return lang !== "en" && (effectiveLangs?.includes(lang) ?? true)
     })
     // Convert file paths to objects without content (will be read from disk)
     mdFilesToProcess = mdFilePaths.map((p) => ({ path: p, content: "" }))
@@ -6963,5 +6929,8 @@ export const _testOnly = {
 }
 
 if (require.main === module) {
-  runSanitizer().catch(console.error)
+  runSanitizer().catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })
 }

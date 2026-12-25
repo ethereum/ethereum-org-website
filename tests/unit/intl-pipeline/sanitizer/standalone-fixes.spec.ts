@@ -118,9 +118,9 @@ test.describe("Standalone Fixes", () => {
     })
 
     test("fixes multiple broken links in one string", () => {
-      const input = "See [link1] (url1) and [link2]  (url2) for more."
+      const input = "See [link1] (/url1) and [link2]  (/url2) for more."
       const { content, fixCount } = fixBrokenMarkdownLinks(input)
-      expect(content).toBe("See [link1](url1) and [link2](url2) for more.")
+      expect(content).toBe("See [link1](/url1) and [link2](/url2) for more.")
       expect(fixCount).toBe(2)
     })
   })
@@ -3025,10 +3025,10 @@ author: Ori Pomerantz
       expect(fixCount).toBe(1)
     })
 
-    test("replaces \u3002 with \u06D4 for locale ar", () => {
+    test("replaces \u3002 with . for locale ar", () => {
       const input = "\u0647\u0630\u0627 \u0646\u0635\u3002"
       const { content, fixCount } = fixCrossScriptPunctuation(input, "ar")
-      expect(content).toBe("\u0647\u0630\u0627 \u0646\u0635\u06D4")
+      expect(content).toBe("\u0647\u0630\u0627 \u0646\u0635.")
       expect(fixCount).toBe(1)
     })
 
