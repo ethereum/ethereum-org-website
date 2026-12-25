@@ -6,6 +6,8 @@ import { FeedbackWidgetContextType } from "@/lib/types"
 export const FeedbackWidgetContext = createContext<FeedbackWidgetContextType>({
   showFeedbackWidget: true,
   setShowFeedbackWidget: () => {},
+  hasBottomBar: false,
+  setHasBottomBar: () => {},
 })
 
 export const FeedbackWidgetProvider = ({
@@ -14,10 +16,16 @@ export const FeedbackWidgetProvider = ({
   children: React.ReactNode
 }) => {
   const [showFeedbackWidget, setShowFeedbackWidget] = useState(true)
+  const [hasBottomBar, setHasBottomBar] = useState(false)
 
   return (
     <FeedbackWidgetContext.Provider
-      value={{ showFeedbackWidget, setShowFeedbackWidget }}
+      value={{
+        showFeedbackWidget,
+        setShowFeedbackWidget,
+        hasBottomBar,
+        setHasBottomBar,
+      }}
     >
       {children}
     </FeedbackWidgetContext.Provider>
