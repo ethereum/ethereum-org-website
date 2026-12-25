@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Link variants. `InlineLink` (default export) is the in-prose link with visited styling. `BaseLink` is the underlying primitive without visited styling -- use for nav/CTA contexts. `LinkWithArrow` appends a chevron that flips for RTL locales. All three auto-detect external URLs (open in new tab + external icon), `mailto:` (mail icon), and recognized file extensions (download icon).",
+          "Link variants. `InlineLink` (default export) is the in-prose link with visited styling. `BaseLink` is the underlying primitive without visited styling -- use for nav/CTA contexts. `LinkWithArrow` appends a chevron that flips for RTL locales. All three auto-detect external URLs (open in new tab + external icon), `mailto:` (mail icon), and files on this site (open in new tab, no icon).",
       },
     },
   },
@@ -131,14 +131,14 @@ export const FileExtensionDetection: Story = {
     docs: {
       description: {
         story:
-          "Recognized file extensions (e.g. `.pdf`) trigger download styling and a new-tab open behavior.",
+          "Links to files on this site (e.g. `.pdf`) open in a new tab. No icon is added.",
       },
     },
   },
   render: () => (
     <p>
       Read the{" "}
-      <InlineLink href="/ethereum-whitepaper.pdf">
+      <InlineLink href="/content/whitepaper/whitepaper-pdf/Ethereum_Whitepaper_-_Buterin_2014.pdf">
         Ethereum whitepaper
       </InlineLink>{" "}
       for the original design rationale.

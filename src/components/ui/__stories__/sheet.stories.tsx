@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Side-panel overlay built on Radix Dialog. Use `side` to choose entry edge, and `hideOverlay` when the sheet should appear without dimming the page (e.g., persistent filter panels). For lazy-mount + stay-mounted behavior, see `PersistentPanel`.",
+          "Side-panel overlay built on Radix Dialog. Use `side` to choose entry edge, and `hideOverlay` when the sheet should appear without dimming the page. Add `modal={false}` on `Sheet` if the page behind must stay usable. For lazy-mount + stay-mounted behavior, see `PersistentPanel`.",
       },
     },
   },
@@ -125,12 +125,12 @@ export const SideBottom: Story = {
 }
 
 export const WithoutOverlay: Story = {
-  args: { defaultOpen: true },
+  args: { defaultOpen: true, modal: false },
   parameters: {
     docs: {
       description: {
         story:
-          "`hideOverlay` skips the dimmed backdrop so the sheet sits beside live page content.",
+          "`hideOverlay` only skips the dimmed backdrop. `modal={false}` on `Sheet` is what keeps the page behind usable; a click outside still closes the sheet unless `onInteractOutside` is prevented on `SheetContent`.",
       },
     },
   },
