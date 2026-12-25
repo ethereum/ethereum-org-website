@@ -24,7 +24,7 @@ import { getNewToCryptoWallets } from "@/lib/utils/wallets"
 import { PERSONA_STYLES, PERSONA_TITLE_KEYS } from "@/data/wallets/personas"
 import walletsData from "@/data/wallets/wallet-data"
 
-import ConnectWallet from "./_components/ConnectWallet"
+import ConnectWallet from "./_components/ConnectWallet/lazy"
 import ShareModal from "./_components/ShareModal"
 import PageJsonLD from "./page-jsonld"
 

@@ -10,10 +10,7 @@ const ConnectToEthereumButton = ({ onClick }: { onClick: () => void }) => {
   return (
     <ConnectButton.Custom>
       {({ account, chain, openConnectModal, mounted }) => {
-        const ready = mounted
-        if (!ready) return null
-
-        if (account && chain) {
+        if (mounted && account && chain) {
           return <ConnectButton />
         }
 
