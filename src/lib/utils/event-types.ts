@@ -5,6 +5,7 @@ import type { EventItem, EventType } from "@/lib/types"
 const DAY_MS = 86_400_000
 const MIDNIGHT_UTC_RE = /T00:00:00(\.000)?(Z|\+00:00)$/
 
+// In priority order: getEventTypes lists an event's types in this order
 export const EVENT_TYPES = [
   "conference",
   "hackathon",
@@ -13,15 +14,6 @@ export const EVENT_TYPES = [
   "group",
   "other",
 ] as const satisfies readonly EventType[]
-
-// Priority order for eventTypes
-export const EVENT_TYPE_PRIORITY: EventType[] = [
-  "conference",
-  "hackathon",
-  "meetup",
-  "popup",
-  "group",
-]
 
 // Map feed tags to EventType values
 export const TAG_TO_TYPE: Record<string, EventType> = {
@@ -34,7 +26,7 @@ export const TAG_TO_TYPE: Record<string, EventType> = {
 
 export function getEventTypes(tags: string[]): EventType[] {
   const lowerTags = tags.map((t) => t.toLowerCase())
-  const types = EVENT_TYPE_PRIORITY.filter((type) =>
+  const types: EventType[] = EVENT_TYPES.filter((type) =>
     lowerTags.some((tag) => TAG_TO_TYPE[tag] === type)
   )
   return types.length > 0 ? types : ["other"]

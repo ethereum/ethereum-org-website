@@ -55,26 +55,12 @@ export const getAppPageContributorInfo = async (
   const contributorsData = await getStaticGitHubContributors()
   const gitHubContributors = contributorsData?.appPages[pagePath] ?? []
 
-  const uniqueGitHubContributors = gitHubContributors.filter(
-    (contributor, index, self) =>
-      index === self.findIndex((t) => t.login === contributor.login)
-  )
-
   const latestCommitDate = getAppPageLastCommitDate(gitHubContributors)
   // Guard the empty sentinel: getLocaleTimestamp(locale, "") would format an
   // Invalid Date, so keep the timestamp empty when there is no commit date.
   const lastEditLocaleTimestamp = latestCommitDate
     ? getLocaleTimestamp(locale, latestCommitDate)
     : ""
-
-  // if (
-  //   (!uniqueGitHubContributors.length || !lastEditLocaleTimestamp) &&
-  //   process.env.NODE_ENV === "production"
-  // ) {
-  //   throw new Error(
-  //     `No contributors found, path: ${pagePath}, locale: ${locale}`
-  //   )
-  // }
 
   // Pages rebuilt from markdown keep their Crowdin translators
   const crowdinContributors = convertToFileContributorFromCrowdin(
@@ -84,7 +70,7 @@ export const getAppPageContributorInfo = async (
   return {
     contributors: [
       ...crowdinContributors,
-      ...sortTeamToEnd(uniqueGitHubContributors),
+      ...sortTeamToEnd(gitHubContributors),
     ],
     lastEditDate: latestCommitDate,
     lastEditLocaleTimestamp,

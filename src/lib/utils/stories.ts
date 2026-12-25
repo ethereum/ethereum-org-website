@@ -3,30 +3,13 @@ import { getTranslations } from "next-intl/server"
 
 import type { Story, StoryData } from "@/lib/types"
 
-import { formatDate, isValidDate } from "@/lib/utils/date"
+import { formatDate } from "@/lib/utils/date"
 
 import tenYearStories, { newStories } from "@/data/tenYearStories"
 
 import { DEFAULT_LOCALE } from "@/lib/constants"
 
 import { loadMessages } from "@/lib/i18n/loadMessages"
-
-const parseDate = (date: string, locale = DEFAULT_LOCALE): string => {
-  // TODO: Remove this check when spreadsheet is fixed
-  // Currently dates are in the formatted as "DD.MM." which is not parsable by Date.parse
-  // If partially valid date, reformat it
-  const partiallyValidDate = /^(\d{1,2})\.(\d{1})\.$/
-  if (partiallyValidDate.test(date)) {
-    const [, day, month] = date.match(partiallyValidDate) || []
-    const newDate = `2025-${month.padStart(2, "0")}-${day.padStart(2, "0")}`
-    return formatDate(newDate, locale)
-  }
-
-  // If the date is already in a valid format, return it
-  if (isValidDate(date)) return formatDate(date, locale)
-  // If the date is not recognized, return original value
-  return date
-}
 
 /**
  * A story's text in `locale`. Prefers the author's verbatim words when the
@@ -90,7 +73,7 @@ const resolveStories = async (
         storyOriginal: storyOriginal || null,
         twitter: twitter || null,
         country: country || null,
-        date: parseDate(date, locale),
+        date: formatDate(date, locale),
         category,
       }
     }

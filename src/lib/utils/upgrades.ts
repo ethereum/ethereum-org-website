@@ -1,12 +1,11 @@
 /**
  * Reader-facing derivations over the Forkcast-backed upgrade store.
  *
- * Two surfaces describe the same upgrade: the release carousel on `/roadmap`
- * and the `UpgradeSummary` block on each upgrade page. They used to disagree —
- * the carousel called Glamsterdam "In development" from a hardcoded date while
- * its own page said "Testing on devnets" from the data — so the stage, the
- * labels and the date formatting all live here rather than in either component.
+ * The release carousel on `/roadmap` and the `UpgradeSummary` block on each
+ * upgrade page share these, so they always describe an upgrade the same way.
  */
+import type { TranslateFn } from "@/lib/types"
+
 import type { Milestone, PartialDate, UpgradeData } from "@/data/upgrades/types"
 
 import { formatPartialDate } from "./date"
@@ -63,11 +62,7 @@ export const getUpgradeStage = (upgrade: UpgradeData): UpgradeStage => {
   }
 }
 
-/**
- * Every stage has a label because the carousel always shows one. Where a
- * string already existed for the same idea it is reused, so switching the
- * carousel onto this map costs two new translation keys rather than seven.
- */
+/** Every stage has a label because the carousel always shows one. */
 export const UPGRADE_STAGE_LABEL_KEYS: Record<UpgradeStage, string> = {
   live: "page-roadmap-release-status-prod",
   scheduled: "page-roadmap-release-status-soon",
@@ -148,12 +143,6 @@ export const getMainnetActivationDate = (upgrade: UpgradeData): Date | null => {
   if (!month || !day) return null
   return new Date(Date.UTC(year, month - 1, day))
 }
-
-/** `t` from either `getTranslations` (server) or `useTranslations` (client). */
-type TranslateFn = (
-  key: string,
-  values?: Record<string, string | number>
-) => string
 
 /**
  * A {@link PartialDate} at whatever precision it carries, with quarters going

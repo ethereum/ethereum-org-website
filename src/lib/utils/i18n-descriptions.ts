@@ -7,11 +7,6 @@ import { slugify } from "@/lib/utils/url"
  * Used for externally-sourced data (apps, developer tools) where descriptions
  * are extracted into i18n namespace files by the sync-external-descriptions
  * GitHub Action.
- *
- * @param translator - A next-intl translator for the description namespace
- * @param prefix - Key prefix ("app" or "tool")
- * @param name - The item name (slugified to form the key)
- * @param fallback - The original English description from the data source
  */
 export function getLocalizedDescription(
   translator: { has: (key: string) => boolean; (key: string): string },

@@ -65,6 +65,12 @@ export type Frontmatter = TopicFrontmatter &
   BlogFrontmatter &
   VideoFrontmatter
 
+/** A namespace-bound `t`, from either `getTranslations` or `useTranslations`. */
+export type TranslateFn = (
+  key: string,
+  values?: Record<string, string | number>
+) => string
+
 export type LayoutMappingType = typeof layoutMapping
 export type Layout = keyof LayoutMappingType | "docs" | "tutorial"
 
@@ -1257,7 +1263,6 @@ export interface ITutorial {
   published?: string | null
   lang: string
   isExternal: boolean
-  isTranslated?: boolean
 }
 
 export enum AppCategoryEnum {
@@ -1311,8 +1316,6 @@ export type App = {
   lastUpdated: string
   ready: string
   devconnect: string
-  appOfTheWeekStartDate: Date | null
-  appOfTheWeekEndDate: Date | null
 }
 
 export type DefiApp = App & {

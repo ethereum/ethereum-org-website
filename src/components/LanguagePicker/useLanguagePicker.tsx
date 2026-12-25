@@ -3,12 +3,7 @@ import { useLocale } from "next-intl"
 
 import type { Lang, LocaleDisplayInfo } from "@/lib/types"
 
-import { filterRealLocales } from "@/lib/utils/translations"
-
 import { LOCALES_CODES } from "@/lib/constants"
-
-// Move locales computation outside component to make it stable
-const FILTERED_LOCALES = filterRealLocales(LOCALES_CODES)
 
 export const useLanguagePicker = (languages: LocaleDisplayInfo[]) => {
   const locale = useLocale()
@@ -20,7 +15,7 @@ export const useLanguagePicker = (languages: LocaleDisplayInfo[]) => {
     const preferences: Lang[] = []
 
     for (const navLang of navLangs) {
-      const match = FILTERED_LOCALES?.find((locale) => {
+      const match = LOCALES_CODES.find((locale) => {
         // Exact match first
         if (locale.toLowerCase() === navLang.toLowerCase()) return true
         // Then partial match (e.g., 'en-US' matches 'en')

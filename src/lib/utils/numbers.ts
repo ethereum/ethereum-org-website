@@ -10,28 +10,11 @@ export function numberFormat(
   locale: string,
   options?: Intl.NumberFormatOptions
 ): Intl.NumberFormat {
-  // If numberingSystem explicitly passed, respect it.
-  // Otherwise, apply our localization rules.
-  let numberingSystem = options?.numberingSystem
-
-  if (!numberingSystem) {
-    if (locale === "ur") {
-      // Force Extended Arabic numerals for Urdu
-      numberingSystem = "arabext"
-    } else {
-      // Force Western Arabic numerals ('latn') for Arabic and all other locales
-      // to override browser defaults that might try to use native scripts.
-      numberingSystem = "latn"
-    }
-  }
-
-  // Merge the resolved numbering system into the options
-  const finalOptions: Intl.NumberFormatOptions = {
+  return new Intl.NumberFormat(safeLocale(locale), {
     ...options,
-    ...(numberingSystem && { numberingSystem }),
-  }
-
-  return new Intl.NumberFormat(safeLocale(locale), finalOptions)
+    numberingSystem:
+      options?.numberingSystem || (locale === "ur" ? "arabext" : "latn"),
+  })
 }
 
 export const formatLargeUSD = (value: number, locale: string): string => {
@@ -51,14 +34,6 @@ export const formatSmallUSD = (value: number, locale: string): string => {
     notation: "compact",
     minimumSignificantDigits: 2,
     maximumSignificantDigits: 2,
-  }).format(value)
-}
-
-export const formatLargeNumber = (value: number, locale: string): string => {
-  return numberFormat(locale, {
-    notation: "compact",
-    minimumSignificantDigits: 3,
-    maximumSignificantDigits: 4,
   }).format(value)
 }
 

@@ -10,8 +10,6 @@ type DirectionData = {
 
 /**
  * Determines the direction and transformation for right-to-left (RTL) languages.
- * @param locale The language locale
- * @returns An object containing the Tailwind className, RTL flag, and direction.
  * @example const { twFlipForRtl } = getDirection('ar');
  */
 export const getDirection = (locale: Lang): DirectionData => {

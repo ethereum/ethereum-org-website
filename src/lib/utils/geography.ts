@@ -136,29 +136,9 @@ export const CONTINENT_COUNTRIES: Record<Continent, string[]> = {
   oceania: ["Australia", "New Zealand"],
 }
 
-// Derive reverse mapping for lookups
-export const COUNTRY_TO_CONTINENT: Record<string, Continent> = Object.entries(
-  CONTINENT_COUNTRIES
-).reduce(
-  (acc, [continent, countries]) => {
-    for (const country of countries) {
-      acc[country] = continent as Continent
-    }
-    return acc
-  },
-  {} as Record<string, Continent>
-)
-
-/**
- * Sentinel location strings that indicate a virtual/remote event rather
- * than a physical location. Matched case-insensitively.
- */
 const ONLINE_LOCATION_VALUES = new Set(["online", "remote"])
 
-/**
- * Returns true if the location string represents a virtual event
- * (e.g., "Online", "Remote") rather than a physical location.
- */
+/** True for a virtual event ("Online", "Remote"), matched case-insensitively. */
 export function isOnlineLocation(location: string): boolean {
   return ONLINE_LOCATION_VALUES.has(location?.trim().toLowerCase() ?? "")
 }
@@ -174,10 +154,7 @@ export function parseLocationToContinent(
   const parts = location.split(/,\s*/)
   const country = parts[parts.length - 1]?.trim()
   if (!country) return null
-  return (
-    COUNTRY_TO_CONTINENT[country] ??
-    getContinentByCountryCode(getCountryCode(country))
-  )
+  return getContinentByCountryCode(getCountryCode(country))
 }
 
 /**
@@ -188,6 +165,7 @@ const COUNTRY_NAME_ALIASES: Record<string, string> = {
   "Hong Kong SAR": "Hong Kong",
   England: "United Kingdom",
   Korea: "South Korea",
+  Moldova: "Moldova, Republic of",
   UK: "United Kingdom",
 }
 
@@ -197,10 +175,9 @@ export function getCountryCode(country: string): string | undefined {
 }
 
 const COUNTRY_CODE_TO_CONTINENT: Record<string, Continent> = Object.fromEntries(
-  Object.entries(COUNTRY_TO_CONTINENT).flatMap(([country, continent]) => {
-    const code = getCountryCode(country)
-    return code ? [[code, continent]] : []
-  })
+  Object.entries(CONTINENT_COUNTRIES).flatMap(([continent, names]) =>
+    names.map((name) => [getCountryCode(name), continent])
+  )
 )
 
 export function getContinentByCountryCode(
@@ -234,16 +211,7 @@ function getRegionName(code: string, locale: string): string | undefined {
   return displayNames.of(code)
 }
 
-/**
- * Translate an English country name into the target locale.
- *
- * Accepts informal English country names (e.g., "USA", "United States",
- * "Hong Kong SAR") and returns the localized name.
- *
- * @param country - English country name (informal forms accepted)
- * @param locale - Target locale code (e.g., "ja", "es", "ar")
- * @returns Localized country name, or the original string if not recognized
- */
+/** Localized name for an English country name; unrecognized input comes back unchanged. */
 export function getCountryTranslation(country: string, locale: string): string {
   if (!country) return country
 
@@ -267,25 +235,11 @@ export function getCountryNameByCode(
 }
 
 /**
- * Localize an event location string by translating the country portion.
- *
- * Parses "City, Country" format, translates the country into the target
- * locale, and reassembles. City names are left in their original script.
- *
- * Returns the original string unchanged if:
- * - The location is a virtual event sentinel (e.g., "Online", "Remote") --
- *   these are handled separately by i18n keys via the isOnline flag
- * - The country cannot be identified or translated
- * - The locale is "en" (no translation needed)
- *
- * @param location - Raw location string (e.g., "Denver, USA")
- * @param locale - Target locale code (e.g., "ja", "es", "ar")
- * @returns Localized location string (e.g., "Denver, アメリカ合衆国")
+ * Translates the country in a "City, Country" location. "Online", "Remote" and
+ * unknown countries come back unchanged.
  */
 export function localizeLocation(location: string, locale: string): string {
   if (!location || locale === "en") return location
-
-  if (isOnlineLocation(location)) return location
 
   const parts = location.split(/,\s*/)
   const rawCountry = parts[parts.length - 1].trim()
@@ -295,12 +249,5 @@ export function localizeLocation(location: string, locale: string): string {
   // Country wasn't translated -- return original
   if (localizedCountry === rawCountry) return location
 
-  if (parts.length === 1) {
-    // No comma -- the whole string was the country (e.g., "Hong Kong SAR")
-    return localizedCountry
-  }
-
-  // Reassemble: "City, TranslatedCountry"
-  const city = parts.slice(0, -1).join(", ")
-  return `${city}, ${localizedCountry}`
+  return [...parts.slice(0, -1), localizedCountry].join(", ")
 }
