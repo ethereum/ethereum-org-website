@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 
 import { IS_PROD } from "@/lib/utils/env"
 
@@ -13,12 +14,26 @@ import { listenForInstallPrompt } from "./install-prompt"
  * session's progress on every course page
  */
 const CourseAppRegistration = ({ scope }: { scope: string }) => {
+  const pathname = usePathname()
+  const loadedPath = useRef(pathname)
+
   useEffect(() => {
     if (!IS_PROD || !("serviceWorker" in navigator)) return
-    navigator.serviceWorker.register("/courses-sw.js", { scope }).catch(() => {
-      // Offline support is a bonus; the lessons work without it
-    })
-  }, [scope])
+    const { serviceWorker } = navigator
+    // A page loaded through the worker is already kept for offline; one
+    // reached by a link, or loaded before the worker existed, is not
+    const kept = pathname === loadedPath.current && !!serviceWorker.controller
+    const url = window.location.origin + window.location.pathname
+    serviceWorker
+      .register("/courses-sw.js", { scope })
+      .then(({ active, waiting, installing }) => {
+        if (!kept)
+          (active ?? waiting ?? installing)?.postMessage({ cachePage: url })
+      })
+      .catch(() => {
+        // Offline support is a bonus; the lessons work without it
+      })
+  }, [scope, pathname])
 
   // Lives in the layout so a prompt fired on any course page reaches the hub notice
   useEffect(() => listenForInstallPrompt(), [])

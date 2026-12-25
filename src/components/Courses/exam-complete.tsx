@@ -186,7 +186,7 @@ const ExamComplete = ({
 
   return (
     <div className="flex flex-col items-center gap-6 pt-2 text-center">
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait">
         {stage === "summary" && (
           <motion.div
             key="summary"

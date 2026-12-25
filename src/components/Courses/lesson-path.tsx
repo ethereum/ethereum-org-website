@@ -180,6 +180,7 @@ const LessonPath = ({
           const isNext = i === upNext
           const labelOnLeft = sway(i) > 0
           const title = t(`${lessonCourse}-${id}-title`)
+          const name = `${t("page-courses-lesson-label", { number: i + 1 })}: ${title}`
           return (
             <li
               key={`${lessonCourse}-${id}`}
@@ -215,7 +216,11 @@ const LessonPath = ({
                 <PopoverPrimitive.Trigger asChild>
                   <Button
                     variant="ghost"
-                    aria-label={`${t("page-courses-lesson-label", { number: i + 1 })}: ${title}`}
+                    aria-label={
+                      done[i]
+                        ? t("page-courses-streak-day-done", { day: name })
+                        : name
+                    }
                     className={cn(
                       "group relative rounded-2xl border-0 bg-transparent p-0 hover:bg-transparent active:bg-transparent",
                       done[i] || isNext
