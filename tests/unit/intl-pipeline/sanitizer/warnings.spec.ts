@@ -3,6 +3,8 @@
  * These functions detect issues and return warnings without modifying content.
  */
 
+import * as fs from "fs"
+
 import { expect, test } from "@playwright/test"
 
 import { _testOnly } from "@/scripts/intl-pipeline/intl-sanitizer"
@@ -239,6 +241,15 @@ test.describe("Warning Functions", () => {
   })
 
   test.describe("detectCrossScriptContamination", () => {
+    test("checks every translated locale", () => {
+      for (const locale of fs.readdirSync("public/content/translations")) {
+        const warnings = ["\u0939", "\u0434"].flatMap((c) =>
+          detectCrossScriptContamination(c, locale)
+        )
+        expect(warnings.length, locale).toBeGreaterThan(0)
+      }
+    })
+
     test("warns on Cyrillic chars in Japanese content", () => {
       const content =
         "\u30A4\u30FC\u30B5\u30EA\u30A2\u30E0\u306F \u0410\u0411\u0412 \u3067\u3059"
