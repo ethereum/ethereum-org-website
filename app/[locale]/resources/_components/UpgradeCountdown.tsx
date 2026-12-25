@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import type { NetworkUpgradeDetails } from "@/lib/types"
 
@@ -43,10 +43,11 @@ const getLatestNetworkUpgradeDate = () => {
 }
 
 const UpgradeCountdown = () => {
+  const t = useTranslations("common")
   const locale = useLocale()
   const [scalingUpgradeCountdown, setUpgradeCountdown] = useState<
     string | null
-  >("Loading...")
+  >(t("loading"))
   const [upgrade, upgradeDate] = getLatestNetworkUpgradeDate()
 
   useEffect(() => {
@@ -98,7 +99,9 @@ const UpgradeCountdown = () => {
           scalingUpgradeCountdown
         ) : (
           <div className="rounded-full bg-success px-2 py-1 text-xs font-normal text-success-light uppercase">
-            Live Since {formatDateTime(locale, new Date(upgradeDate))}
+            {t("live-since", {
+              date: formatDateTime(locale, new Date(upgradeDate)),
+            })}
           </div>
         )}
       </div>

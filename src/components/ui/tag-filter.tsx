@@ -26,6 +26,8 @@ export interface TagFilterProps {
    * Defaults to showing all tags.
    */
   defaultVisible?: number
+  /** Visible label for a tag name. Defaults to the name itself. */
+  getLabel?: (name: string) => string
   /** Render the occurrence count next to each tag name. Defaults to `true`. */
   showCount?: boolean
   className?: string
@@ -42,6 +44,7 @@ const TagFilter = ({
   value,
   onChange,
   defaultVisible,
+  getLabel = (name) => name,
   showCount = true,
   className,
 }: TagFilterProps) => {
@@ -86,7 +89,9 @@ const TagFilter = ({
             aria-pressed={isActive}
             onClick={() => toggle(name)}
           >
-            {showCount ? `${name} (${formatCount(count)})` : name}
+            {showCount
+              ? `${getLabel(name)} (${formatCount(count)})`
+              : getLabel(name)}
           </TagButton>
         )
       })}

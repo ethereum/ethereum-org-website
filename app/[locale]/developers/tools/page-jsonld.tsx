@@ -15,11 +15,13 @@ export default async function DevelopersToolsJsonLD({
   contributors,
   categories,
   categoryLabels,
+  categoryDescriptions,
 }: {
   locale: string
   contributors: FileContributor[]
-  categories: { id: string; name: string; description: string }[]
+  categories: { id: string; name: string }[]
   categoryLabels: Record<string, string>
+  categoryDescriptions: Record<string, string>
 }) {
   const t = await getTranslations({
     locale,
@@ -64,7 +66,7 @@ export default async function DevelopersToolsJsonLD({
           "@type": "ListItem",
           position: index + 1,
           name: categoryLabels[category.id] || category.name,
-          description: category.description,
+          description: categoryDescriptions[category.id],
           url: normalizeUrlForJsonLd(
             locale,
             `/developers/tools/categories/${category.id}/`

@@ -1,4 +1,8 @@
+import { useLocale, useTranslations } from "next-intl"
+
 import { Flex } from "@/components/ui/flex"
+
+import { numberFormat } from "@/lib/utils/numbers"
 
 export interface Contributor {
   login: string
@@ -58,19 +62,25 @@ const ContributorCard = ({ contributor }: { contributor: Contributor }) => {
   return <div>{body}</div>
 }
 
-const ContributorsView = ({ contributors }: ContributorsViewProps) => (
-  <>
-    <p>
-      Thanks to our {contributors.length} Ethereum community members who have
-      contributed so far!
-    </p>
+const ContributorsView = ({ contributors }: ContributorsViewProps) => {
+  const t = useTranslations("common")
+  const locale = useLocale()
 
-    <Flex className={gridClassName}>
-      {contributors.map((contributor) => (
-        <ContributorCard key={contributor.login} contributor={contributor} />
-      ))}
-    </Flex>
-  </>
-)
+  return (
+    <>
+      <p>
+        {t("contributors-total-thanks", {
+          count: numberFormat(locale).format(contributors.length),
+        })}
+      </p>
+
+      <Flex className={gridClassName}>
+        {contributors.map((contributor) => (
+          <ContributorCard key={contributor.login} contributor={contributor} />
+        ))}
+      </Flex>
+    </>
+  )
+}
 
 export default ContributorsView

@@ -6,7 +6,7 @@ import useColorModeValue from "@/hooks/useColorModeValue"
 import darkThemeCertificateImg from "@/public/images/certificates/dark-certificate.png"
 import lightThemeCertificateImg from "@/public/images/certificates/light-certificate.png"
 
-export const ThemedCertificate = () => {
+export const ThemedCertificate = ({ alt }: { alt: string }) => {
   const themedCertificateImage = useColorModeValue(
     lightThemeCertificateImg,
     darkThemeCertificateImg
@@ -14,7 +14,7 @@ export const ThemedCertificate = () => {
   return (
     <Image
       src={themedCertificateImage}
-      alt="translator certificate"
+      alt={alt}
       sizes="(max-width: 880px) calc(100vw - 80px), 720px"
     />
   )

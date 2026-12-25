@@ -54,13 +54,10 @@ const Page = async (props: {
   )
   const countByCategory = countTools(allTools, "categoryId")
   const countBySubcategory = countTools(allTools, "subcategory_id")
-  const { categoryLabels, subcategoryLabels } = buildToolLabels(
-    t,
-    normalized.taxonomy
-  )
+  const { categoryLabels, categoryDescriptions, subcategoryLabels } =
+    buildToolLabels(t, normalized.taxonomy)
 
-  const currentCategory = categories.find(({ id }) => id === category)
-  if (!currentCategory) notFound()
+  if (!categories.some(({ id }) => id === category)) notFound()
 
   const categoryTools = allTools.filter((tool) => tool.categoryId === category)
 
@@ -77,14 +74,14 @@ const Page = async (props: {
         locale={locale}
         category={category}
         categoryLabel={categoryLabels[category]}
-        categoryDescription={currentCategory.description}
+        categoryDescription={categoryDescriptions[category]}
         categoryTools={categoryTools}
         contributors={contributors}
       />
       <PageHero
         breadcrumbs={breadcrumb}
         title={categoryLabels[category]}
-        description={currentCategory.description}
+        description={categoryDescriptions[category]}
         variant="no-divider"
       />
       <ToolsPageBody

@@ -15,6 +15,7 @@ import {
   getDiscoverableAppsData,
   getDiscoverApps,
   getHighlightedApps,
+  translateSubcategory,
 } from "@/lib/utils/apps"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
@@ -63,11 +64,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const appDescriptions = await getTranslations("page-app-descriptions")
   const tSubcategory = await getTranslations("app-subcategories")
 
-  // Translate subcategory tags, falling back to the raw string
-  const translateSubcategories = (tag: string) => {
-    const key = `subcategory-${slugify(tag)}`
-    return tSubcategory.has(key) ? tSubcategory(key) : tag
-  }
+  const translateSubcategories = (tag: string) =>
+    translateSubcategory(tSubcategory, tag)
 
   const translateApp = (app: AppData) =>
     ({

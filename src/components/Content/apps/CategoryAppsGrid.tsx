@@ -7,7 +7,7 @@ import AppCard from "@/components/AppCard"
 import FilterableCategoryAppsGrid from "@/components/Content/apps/FilterableCategoryAppsGrid"
 import { Grid } from "@/components/ui/grid"
 
-import { isAppDiscoverable } from "@/lib/utils/apps"
+import { isAppDiscoverable, translateSubcategory } from "@/lib/utils/apps"
 import { getDayOfYear } from "@/lib/utils/date"
 import { seededShuffle } from "@/lib/utils/random"
 import { slugify } from "@/lib/utils/url"
@@ -102,10 +102,7 @@ const CategoryAppsGrid = async ({
     const t = await getTranslations("app-subcategories")
     translatedApps = apps.map((app) => ({
       ...app,
-      subCategory: app.subCategory.map((tag) => {
-        const key = `subcategory-${slugify(tag)}`
-        return t.has(key) ? t(key) : tag
-      }),
+      subCategory: app.subCategory.map((tag) => translateSubcategory(t, tag)),
     })) as AppData[]
   } catch {
     // Translation lookup failed; render raw tags

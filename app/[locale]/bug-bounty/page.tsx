@@ -472,14 +472,16 @@ export default async function Page(props: { params: Promise<Params> }) {
                 <UnorderedList>
                   <ListItem>
                     <InlineLink href="https://benjaminion.xyz/eth2-annotated-spec/">
-                      Ben Edgington&apos;s{" "}
-                      {t("page-upgrades-bug-bounty-annotated-specs")}
+                      {t("page-upgrades-bug-bounty-annotated-specs-by", {
+                        author: "Ben Edgington",
+                      })}
                     </InlineLink>
                   </ListItem>
                   <ListItem>
                     <InlineLink href="https://github.com/ethereum/annotated-spec">
-                      Vitalik Buterin&apos;s{" "}
-                      {t("page-upgrades-bug-bounty-annotated-specs")}
+                      {t("page-upgrades-bug-bounty-annotated-specs-by", {
+                        author: "Vitalik Buterin",
+                      })}
                     </InlineLink>
                   </ListItem>
                 </UnorderedList>

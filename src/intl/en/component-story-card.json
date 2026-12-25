@@ -4,5 +4,13 @@
   "show-original": "Show original",
   "show-translation": "Show translation",
   "original-language": "Original language",
-  "translation": "Translation"
+  "translation": "Translation",
+  "category-builder-culture": "Builder Culture",
+  "category-community-collaboration": "Community Collaboration",
+  "category-financial-inclusion": "Financial Inclusion",
+  "category-international-transfers": "International Transfers",
+  "category-open-access": "Open Access",
+  "category-payments": "Payments",
+  "category-self-custody": "Self-Custody",
+  "category-transparency": "Transparency"
 }

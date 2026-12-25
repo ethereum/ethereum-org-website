@@ -16,12 +16,15 @@ import I18nProvider from "@/components/I18nProvider"
 import MainArticle from "@/components/MainArticle"
 import TabNav from "@/components/ui/TabNav"
 
-import { getDiscoverableAppsData, getHighlightedApps } from "@/lib/utils/apps"
+import {
+  getDiscoverableAppsData,
+  getHighlightedApps,
+  translateSubcategory,
+} from "@/lib/utils/apps"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocalizedDescription } from "@/lib/utils/i18n-descriptions"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
-import { slugify } from "@/lib/utils/url"
 
 import { appsCategories } from "@/data/apps/categories"
 
@@ -97,11 +100,8 @@ const Page = async (props: {
     notFound()
   }
 
-  // Translate subcategory tags, falling back to the raw string
-  const translateSubcategories = (tag: string) => {
-    const key = `subcategory-${slugify(tag)}`
-    return tSubcategory.has(key) ? tSubcategory(key) : tag
-  }
+  const translateSubcategories = (tag: string) =>
+    translateSubcategory(tSubcategory, tag)
 
   // Get highlighted apps (apps with highlight=true)
   const highlightedApps = getHighlightedApps(
@@ -162,10 +162,7 @@ const Page = async (props: {
                 apps={localizeApps(
                   highlightedApps.map((app) => ({
                     ...app,
-                    subCategory: app.subCategory.map((tag: string) => {
-                      const key = `subcategory-${slugify(tag)}`
-                      return tSubcategory.has(key) ? tSubcategory(key) : tag
-                    }),
+                    subCategory: app.subCategory.map(translateSubcategories),
                   })) as AppData[]
                 )}
                 matomoCategory={`category_page`}

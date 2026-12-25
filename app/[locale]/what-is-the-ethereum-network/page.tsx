@@ -173,7 +173,9 @@ const Page = async ({ params }: { params: Promise<{ locale: Lang }> }) => {
               "page-what-is-ethereum-network-gas-section-description-3"
             )}
             name="Tim Beiko"
-            title="Protocol Coordination, Ethereum Foundation (2025)"
+            title={t(
+              "page-what-is-ethereum-network-gas-section-description-3-author-title"
+            )}
           />
           <p>
             {t.rich("page-what-is-ethereum-network-gas-section-description-4", {
@@ -251,7 +253,9 @@ const Page = async ({ params }: { params: Promise<{ locale: Lang }> }) => {
               "page-what-is-ethereum-network-staking-section-description-6"
             )}
             name="Barnabé Monnot"
-            title="Protocol Architecture, Ethereum Foundation (2025)"
+            title={t(
+              "page-what-is-ethereum-network-staking-section-description-6-author-title"
+            )}
           />
           <p>
             {t.rich(
