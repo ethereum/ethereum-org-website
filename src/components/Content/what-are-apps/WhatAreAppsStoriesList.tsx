@@ -11,6 +11,7 @@ import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 import { Grid } from "@/components/ui/grid"
 
 import { cn } from "@/lib/utils/cn"
+import { getSocialPlatformName } from "@/lib/utils/url"
 
 type WhatAreAppsStoriesListProps = {
   stories: Story[]
@@ -18,6 +19,7 @@ type WhatAreAppsStoriesListProps = {
 
 const WhatAreAppsStoriesList = ({ stories }: WhatAreAppsStoriesListProps) => {
   const t = useTranslations("component-story-card")
+  const tItem = useTranslations("component-catalog-item")
   const [expandedStories, setExpandedStories] = useState<
     Record<number, boolean>
   >({})
@@ -73,7 +75,13 @@ const WhatAreAppsStoriesList = ({ stories }: WhatAreAppsStoriesListProps) => {
                   className="justify-start px-0 text-body"
                   hideArrow
                 >
-                  <Twitter />
+                  <Twitter aria-hidden />
+                  <span className="sr-only">
+                    {tItem("catalog-item-link-label", {
+                      name: story.name,
+                      platform: getSocialPlatformName(story.twitter),
+                    })}
+                  </span>
                 </ButtonLink>
               )}
             </div>
@@ -81,7 +89,7 @@ const WhatAreAppsStoriesList = ({ stories }: WhatAreAppsStoriesListProps) => {
           <div>
             <p
               className={cn(
-                "mb-1 line-clamp-6",
+                "mb-1 line-clamp-6 whitespace-pre-line",
                 expandedStories[index] && "line-clamp-none"
               )}
             >

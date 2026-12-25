@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test"
 
-import { normalizeUrlForJsonLd, slugify } from "@/lib/utils/url"
+import {
+  getSocialPlatformName,
+  normalizeUrlForJsonLd,
+  slugify,
+} from "@/lib/utils/url"
 
 const cases: Array<
   [locale: string | undefined, path: string, expected: string]
@@ -58,3 +62,11 @@ for (const [text, expected] of unicodeCases) {
     expect(slugify(text, { unicode: true })).toBe(expected)
   })
 }
+
+test("getSocialPlatformName tells Farcaster profiles from X ones", () => {
+  expect(getSocialPlatformName("https://farcaster.xyz/guinoki.eth")).toBe(
+    "Farcaster"
+  )
+  expect(getSocialPlatformName("https://x.com/yamiyami_eth")).toBe("X")
+  expect(getSocialPlatformName("https://twitter.com/0xCasio")).toBe("X")
+})

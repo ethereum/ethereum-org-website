@@ -167,6 +167,10 @@ const toWebUrl = (href: string | null | undefined): URL | undefined => {
 export const toWebHref = (href: string | null | undefined) =>
   toWebUrl(href)?.href
 
+/** Community stories keep Farcaster profiles in their `twitter` field. */
+export const getSocialPlatformName = (href: string): string =>
+  toWebUrl(href)?.hostname.endsWith("farcaster.xyz") ? "Farcaster" : "X"
+
 /**
  * Normalises hand-entered links (bare domains, `@handle` for X) and drops
  * anything that isn't http(s); a repo off github.com gets the generic code icon.

@@ -1,6 +1,7 @@
 "use client"
 
 import { Copy, CopyCheck } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import type { MatomoEventOptions } from "@/lib/types"
 
@@ -63,16 +64,23 @@ type CopyButtonProps = ButtonProps & {
 }
 
 export const CopyButton = ({ message, ...props }: CopyButtonProps) => {
+  const t = useTranslations("common")
   const { onCopy, hasCopied } = useClipboard({ timeout: 1500 })
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      onClick={() => onCopy(message)}
-      {...props}
-    >
-      <CopyIcon copied={hasCopied} />
-    </Button>
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        aria-label={t("copy")}
+        onClick={() => onCopy(message)}
+        {...props}
+      >
+        <CopyIcon copied={hasCopied} />
+      </Button>
+      <span role="status" className="sr-only">
+        {hasCopied && t("copied")}
+      </span>
+    </>
   )
 }
 

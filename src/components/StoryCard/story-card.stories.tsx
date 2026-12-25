@@ -10,6 +10,7 @@ const SHORT: CommunityStory = {
   story:
     "I sent my first transaction on a bus in Accra and it settled before my stop. That was the moment it stopped being theory.",
   storyOriginal: null,
+  originalLocale: "en",
   twitter: null,
   country: "Ghana",
   date: "2025-03-14",
@@ -28,6 +29,7 @@ const LONG: CommunityStory = {
     "Dos anos despues mantengo una pequena libreria de la que dependen otras personas. Nunca conoci a la mayoria, y hemos publicado juntos en seis zonas horarias.",
     "Lo que me mantuvo aqui no fue el precio. Fue que nadie tuvo que darme permiso para empezar.",
   ].join("\n\n"),
+  originalLocale: "es",
   twitter: "https://twitter.com/ethereum",
   country: "Argentina",
   date: "2024-11-02",
