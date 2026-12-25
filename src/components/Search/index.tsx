@@ -7,6 +7,7 @@ import { useDocSearchKeyboardEvents } from "typesense-docsearch-react"
 import * as Portal from "@radix-ui/react-portal"
 import { Slot } from "@radix-ui/react-slot"
 
+import { Button } from "@/components/ui/buttons/Button"
 import { ErrorBoundary } from "@/components/ui/error-boundary"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
@@ -84,18 +85,12 @@ const Search = ({ asChild = false, children }: SearchProps) => {
                     {t("loading-error-refresh")}
                   </p>
                   <div className="flex gap-3">
-                    <button
-                      className="rounded-md bg-primary px-4 py-2 text-sm text-white hover:bg-primary-hover"
-                      onClick={() => window.location.reload()}
-                    >
+                    <Button onClick={() => window.location.reload()}>
                       {t("refresh")}
-                    </button>
-                    <button
-                      className="rounded-md border border-body-light px-4 py-2 text-sm text-body hover:bg-background-highlight"
-                      onClick={onClose}
-                    >
+                    </Button>
+                    <Button variant="outline" onClick={onClose}>
                       {t("close")}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>

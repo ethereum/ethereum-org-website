@@ -1,5 +1,3 @@
-"use client"
-
 import { useTranslations } from "next-intl"
 
 import Tools from "@/components/icons/tools.svg"

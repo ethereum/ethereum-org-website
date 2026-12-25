@@ -1,4 +1,3 @@
-"use client"
 import { Cloud, Cpu, Droplets } from "lucide-react"
 import { useTranslations } from "next-intl"
 import type { JSX } from "react"
